@@ -45,11 +45,15 @@ def block(path, name):
 
 FOUNDATION = '20261122130100_geo_foundation.sql'
 JOBQUEUE = '20261122120200_job_queue_system.sql'
-ETA = '20261122131000_geo_eta_delay.sql'
+# Etapa 246 (PR #537): o corpo vigente do trigger saiu da 20261122131000 para a
+# versao que fecha o vocabulario de status (PENDING na coleta, DELIVERING na entrega).
+ETA = '20261231120000_geo_status_live_vocabulary.sql'
 # Lockout de login (etapa 184): as duas RPCs que o front chama e o reset de sucesso.
 LOCKOUT = '20260109204414_4f9e55d1-a4a0-41ad-b2c3-e7bc13f39347.sql'
 # Etapa 234: versao canonica (ACTIVE/ENDED) do encerramento de tracking.
 OPTEND = '20261208140100_tracking_status_normalizacao.sql'
+# Etapa 61: job travado passa a somar a tentativa (cenario 19).
+PROCJOB = '20261231140000_process_job_queue_stale_attempts.sql'
 CLEAR = '20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql'
 
 parts = ['-- GERADO por supabase/tests/run.sh — nao editar a mao.',
@@ -59,12 +63,17 @@ for fn, src in [('geo_haversine_m', FOUNDATION),
                 ('geo_point_to_polyline_m', FOUNDATION),
                 ('geo_emit_event', FOUNDATION),
                 ('add_job', JOBQUEUE),
+                ('process_job_queue', PROCJOB),
                 ('geo_evaluate_tracking', ETA),
                 ('end_order_tracking', OPTEND),
                 ('check_login_lockout_v2', LOCKOUT),
                 ('record_failed_login_v2', LOCKOUT),
                 ('clear_login_attempts', CLEAR)]:
-    parts += [f'-- {fn} <- {src}', block(src, fn), '']
+    txt = block(src, fn)
+    # O harness nao cria os roles anon/authenticated (nao tem RLS): o REVOKE da
+    # migration nao e logica da funcao e derrubaria o carregamento.
+    txt = '\n'.join(l for l in txt.split('\n') if not l.startswith('REVOKE ALL ON FUNCTION'))
+    parts += [f'-- {fn} <- {src}', txt, '']
 (here / '01_functions.sql').write_text('\n'.join(parts) + '\n', encoding='utf-8')
 print('01_functions.sql regenerado a partir das migrations')
 PY
