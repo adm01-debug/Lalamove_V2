@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation, useNavigate, matchPath } from 'react-router-dom';
+import { Link, useLocation, matchPath } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import {
   ChevronLeft,
@@ -43,10 +43,10 @@ import { useSidebarCounts } from '@/hooks/useSidebarCounts';
 import { useSidebarCountsRealtime } from '@/hooks/useRealtimeSubscriptions';
 import { BounceBadge } from '@/components/ui/micro-interactions';
 import { getDisplayName, getDisplayInitials } from '@/lib/user-display';
+import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
 
 export function Sidebar() {
   const location = useLocation();
-  const navigate = useNavigate();
   const { user, signOut } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const { getPrefetchProps } = usePrefetch();
@@ -58,6 +58,10 @@ export function Sidebar() {
   const getUserInitials = () => getDisplayInitials(user);
 
   const { unreadAlerts, pendingApprovals, openIncidents, refetchCounts } = useSidebarCounts();
+
+  // Item 278 / UX-125: quem pergunta antes de sair com dado nao salvo e o
+  // provider do layout; aqui so passamos a navegacao por ele.
+  const { sairPara } = useSaidaProtegida();
   useSidebarCountsRealtime(refetchCounts);
   const isActive = (path: string) =>
     path === '/' ? location.pathname === '/' : !!matchPath({ path, end: false }, location.pathname);
@@ -109,6 +113,11 @@ export function Sidebar() {
         key={item.id}
         to={item.path}
         {...prefetchProps}
+        onClick={(evento) => {
+          // Item 278: o prefetch do link segue; so a navegacao passa pelo bloqueio.
+          evento.preventDefault();
+          sairPara(item.path);
+        }}
         aria-current={active ? 'page' : undefined}
         aria-label={
           collapsed ? `${item.label}${badgeCount > 0 ? ` (${badgeCount})` : ''}` : undefined
@@ -178,11 +187,11 @@ export function Sidebar() {
         </div>
       </DropdownMenuLabel>
       <DropdownMenuSeparator />
-      <DropdownMenuItem onClick={() => navigate('/profile')}>
+      <DropdownMenuItem onClick={() => sairPara('/profile')}>
         <User className="mr-2 h-4 w-4" />
         Meu Perfil
       </DropdownMenuItem>
-      <DropdownMenuItem onClick={() => navigate('/settings')}>
+      <DropdownMenuItem onClick={() => sairPara('/settings')}>
         <Settings className="mr-2 h-4 w-4" />
         Configurações
       </DropdownMenuItem>
