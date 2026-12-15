@@ -223,3 +223,113 @@ export function validatePriorityFee(raw: string, currentFee = 0): PriorityFeeVal
 
   return { valid: true, amount: Number(amount.toFixed(2)), error: null };
 }
+
+/** Parada como o operador ve no modal (dados de `lalamove_stops`). */
+export interface EditableStop {
+  stopIndex: number;
+  stopId?: string | null;
+  address: string;
+  contactName: string;
+  contactPhone: string;
+  remarks: string;
+}
+
+/** Parada no formato que a v3 devolve no `ORDER_EDITED` (`{ address, name, phone }`). */
+export interface StopEditPayload {
+  stopIndex: number;
+  stopId: string | null;
+  address: string;
+  name: string;
+  phone: string;
+  remarks: string;
+}
+
+export interface EditOrderValidation {
+  valid: boolean;
+  error: string | null;
+  changedIndexes: number[];
+}
+
+const STOP_ADDRESS_MIN = 8;
+const STOP_REMARKS_MAX = 200;
+
+/**
+ * Valida a edição antes de gastar a chamada: a v3 recusa telefone fora do
+ * formato (`ERR_INVALID_FIELD`) e endereco vazio quebra o geocode da parada.
+ * Devolve tambem quais paradas mudaram, para o resumo da confirmacao.
+ */
+export function validateEditOrderStops(
+  current: EditableStop[],
+  edited: EditableStop[],
+): EditOrderValidation {
+  const changedIndexes: number[] = [];
+
+  for (const stop of edited) {
+    const original = current.find((s) => s.stopIndex === stop.stopIndex);
+    if (!original) continue;
+
+    if (
+      stop.address !== original.address ||
+      stop.contactName !== original.contactName ||
+      stop.contactPhone !== original.contactPhone ||
+      stop.remarks !== original.remarks
+    ) {
+      changedIndexes.push(stop.stopIndex);
+    }
+
+    if (stop.address.trim().length < STOP_ADDRESS_MIN) {
+      return {
+        valid: false,
+        error: `Parada ${stop.stopIndex + 1}: informe o endereço completo (mínimo ${STOP_ADDRESS_MIN} caracteres).`,
+        changedIndexes,
+      };
+    }
+    if (stop.contactName.trim().length < 2) {
+      return {
+        valid: false,
+        error: `Parada ${stop.stopIndex + 1}: informe o nome do contato.`,
+        changedIndexes,
+      };
+    }
+    const digits = stop.contactPhone.replace(/\D/g, '');
+    if (digits.length < 10 || digits.length > 13) {
+      return {
+        valid: false,
+        error: `Parada ${stop.stopIndex + 1}: telefone deve ter DDD + número (10 a 13 dígitos).`,
+        changedIndexes,
+      };
+    }
+    if (stop.remarks.trim().length > STOP_REMARKS_MAX) {
+      return {
+        valid: false,
+        error: `Parada ${stop.stopIndex + 1}: observação acima de ${STOP_REMARKS_MAX} caracteres.`,
+        changedIndexes,
+      };
+    }
+  }
+
+  if (changedIndexes.length === 0) {
+    return { valid: false, error: 'Nada foi alterado.', changedIndexes };
+  }
+
+  return { valid: true, error: null, changedIndexes };
+}
+
+/**
+ * Monta o `stops` do PATCH /v3/orders/{id}. Vai o array inteiro (com o
+ * `stopId` de cada parada) porque a v3 substitui a lista, nao faz merge item a
+ * item; parada sem `stopId` no banco sai sem o campo para nao enviar `null`.
+ */
+export function buildEditOrderStopsPatch(edited: EditableStop[]): StopEditPayload[] {
+  return [...edited]
+    .sort((a, b) => a.stopIndex - b.stopIndex)
+    .map((stop) => ({
+      stopIndex: stop.stopIndex,
+      stopId: stop.stopId ?? null,
+      address: stop.address.trim(),
+      name: stop.contactName.trim(),
+      phone: stop.contactPhone.trim(),
+      remarks: stop.remarks.trim(),
+    }));
+}
+

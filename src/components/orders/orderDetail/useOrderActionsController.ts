@@ -1,12 +1,15 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import type { Order } from '@/types';
 import { supabase } from '@/integrations/supabase/client';
 import {
+  buildEditOrderStopsPatch,
   evaluateOrderOperation,
   normalizeOrderStatus,
+  validateEditOrderStops,
   validatePriorityFee,
+  type EditableStop,
 } from '@/lib/lalamoveOrderEdit';
 import { changeDriverReasonOptions, cancelOrderReasonOptions } from '@/lib/lalamoveReasons';
 import { parseBRLInput } from '@/lib/money';
@@ -29,6 +32,8 @@ export function useOrderActionsController(order: Order, onOpenChange: (open: boo
   const [cancelReason, setCancelReason] = useState<string>('');
   const [cancelNotes, setCancelNotes] = useState<string>('');
   const [blockConfirmOpen, setBlockConfirmOpen] = useState(false);
+  const [showEdit, setShowEdit] = useState(false);
+  const [stopEdits, setStopEdits] = useState<Record<number, Partial<EditableStop>>>({});
 
   // Etapa 78: as chamadas de cancelar/trocar motorista/bonus mudam o pedido na
   // Lalamove, mas nenhuma query era invalidada — o modal e a lista seguiam
@@ -161,6 +166,80 @@ export function useOrderActionsController(order: Order, onOpenChange: (open: boo
     onError: (err: Error) => toast.error('Erro ao adicionar bonus', { description: err.message }),
   });
 
+  // Edicao do pedido (PATCH /v3/orders/{id}). O backender ja existia — case
+  // 'edit-order' em lalamove-api e ORDER_EDITED no webhook —, mas nenhuma tela
+  // chamava; o operador so via "Editar: motivo" quando a janela fechava.
+  // As paradas vem de `lalamove_stops` (mesma query key do useOrderDetailData,
+  // entao o cache e compartilhado e a invalidacao vale para os dois).
+  const { data: editStopsData, isLoading: editStopsLoading } = useQuery({
+    queryKey: ['order-stops', order.id],
+    queryFn: async (): Promise<EditableStop[]> => {
+      const { data, error } = await supabase
+        .from('lalamove_stops')
+        .select('stop_index,stop_id,address,contact_name,contact_phone,remarks')
+        .eq('order_id', order.id)
+        .order('stop_index');
+      if (error) throw error;
+      return (data ?? []).map((s) => ({
+        stopIndex: s.stop_index,
+        stopId: s.stop_id,
+        address: s.address ?? '',
+        contactName: s.contact_name ?? '',
+        contactPhone: s.contact_phone ?? '',
+        remarks: s.remarks ?? '',
+      }));
+    },
+    enabled: !!order.id && showEdit,
+  });
+
+  const openEdit = () => {
+    setStopEdits({});
+    setShowEdit(true);
+  };
+
+  const clearEdit = () => {
+    setShowEdit(false);
+    setStopEdits({});
+  };
+
+  // O rascunho e um overlay por parada: o formulario nao precisa de useEffect
+  // para semear estado, porque o dado vem do query (ja cacheado por order.id).
+  const editedStops = useMemo(
+    () => (editStopsData ?? []).map((s) => ({ ...s, ...stopEdits[s.stopIndex] })),
+    [editStopsData, stopEdits],
+  );
+
+  const updateStop = (
+    stopIndex: number,
+    field: 'address' | 'contactName' | 'contactPhone' | 'remarks',
+    value: string,
+  ) =>
+    setStopEdits((prev) => ({ ...prev, [stopIndex]: { ...prev[stopIndex], [field]: value } }));
+
+  const editCheck = validateEditOrderStops(editStopsData ?? [], editedStops);
+
+  const editMutation = useMutation({
+    mutationFn: async ({ orderId, stops }: { orderId: string; stops: EditableStop[] }) => {
+      const { data, error } = await supabase.functions.invoke('lalamove-api', {
+        body: { action: 'edit-order', orderId, stops: buildEditOrderStopsPatch(stops) },
+      });
+      if (error) throw error;
+      if (data && typeof data === 'object' && 'error' in data && (data as { error?: string }).error) {
+        throw new Error((data as { error: string }).error);
+      }
+      return data;
+    },
+    onSuccess: (_data, vars) => {
+      toast.success('Pedido editado', {
+        description: 'A Lalamove aplica a mudança e avisa o motorista pelo webhook ORDER_EDITED.',
+      });
+      clearEdit();
+      void queryClient.invalidateQueries({ queryKey: ['order-stops', order.id] });
+      invalidarPedido(vars.orderId);
+    },
+    onError: (err: Error) => toast.error('Erro ao editar pedido', { description: err.message }),
+  });
+
   // Bloco B — a janela de cada operacao vem da matriz canonica (ERR_ORDER_EDIT
   // e afins sao previstos localmente, antes de gastar uma chamada na Lalamove).
   // FA-58: a troca de motorista só vale 15 min após o aceite; o aceite é a
@@ -235,6 +314,15 @@ export function useOrderActionsController(order: Order, onOpenChange: (open: boo
     canChangeDriver,
     isTerminal,
     priorityCheck,
+    showEdit,
+    openEdit,
+    clearEdit,
+    editStopsData,
+    editStopsLoading,
+    editedStops,
+    updateStop,
+    editCheck,
+    editMutation,
   };
 }
 
