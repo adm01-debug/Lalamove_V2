@@ -632,7 +632,7 @@ export function ApprovalsPage() {
                             isProcessing={isProcessing}
                             selecionado={itemFoco === approval.id}
                           />
-                        )
+                        )}
                       </motion.div>
                     ))}
                   </AnimatePresence>
