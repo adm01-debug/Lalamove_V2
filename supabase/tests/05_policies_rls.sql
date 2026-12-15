@@ -581,6 +581,87 @@ CREATE POLICY "Public can insert alerts sent" ON public.alerts_sent FOR INSERT T
 -- 20260828000001_seed_fix_rls.sql:104
 CREATE POLICY "Service role full access alerts sent" ON public.alerts_sent FOR ALL TO service_role USING (true) WITH CHECK (true);
 
+-- 20261122005320_fix_public_rls_bypass.sql:7
+DROP POLICY IF EXISTS "Public can view drivers" ON public.drivers;
+
+-- 20261122005320_fix_public_rls_bypass.sql:8
+DROP POLICY IF EXISTS "Public can insert drivers" ON public.drivers;
+
+-- 20261122005320_fix_public_rls_bypass.sql:9
+DROP POLICY IF EXISTS "Public can update drivers" ON public.drivers;
+
+-- 20261122005320_fix_public_rls_bypass.sql:10
+DROP POLICY IF EXISTS "Public can view orders" ON public.lalamove_orders;
+
+-- 20261122005320_fix_public_rls_bypass.sql:11
+DROP POLICY IF EXISTS "Public can insert orders" ON public.lalamove_orders;
+
+-- 20261122005320_fix_public_rls_bypass.sql:12
+DROP POLICY IF EXISTS "Public can update orders" ON public.lalamove_orders;
+
+-- 20261122005320_fix_public_rls_bypass.sql:13
+DROP POLICY IF EXISTS "Public can view stops" ON public.lalamove_stops;
+
+-- 20261122005320_fix_public_rls_bypass.sql:14
+DROP POLICY IF EXISTS "Public can insert stops" ON public.lalamove_stops;
+
+-- 20261122005320_fix_public_rls_bypass.sql:15
+DROP POLICY IF EXISTS "Public can view status history" ON public.lalamove_status_history;
+
+-- 20261122005320_fix_public_rls_bypass.sql:16
+DROP POLICY IF EXISTS "Public can insert status history" ON public.lalamove_status_history;
+
+-- 20261122005320_fix_public_rls_bypass.sql:17
+DROP POLICY IF EXISTS "Public can view incidents" ON public.driver_incidents;
+
+-- 20261122005320_fix_public_rls_bypass.sql:18
+DROP POLICY IF EXISTS "Public can insert incidents" ON public.driver_incidents;
+
+-- 20261122005320_fix_public_rls_bypass.sql:19
+DROP POLICY IF EXISTS "Public can view approvals" ON public.driver_approval_queue;
+
+-- 20261122005320_fix_public_rls_bypass.sql:20
+DROP POLICY IF EXISTS "Public can insert approvals" ON public.driver_approval_queue;
+
+-- 20261122005320_fix_public_rls_bypass.sql:21
+DROP POLICY IF EXISTS "Public can update approvals" ON public.driver_approval_queue;
+
+-- 20261122005320_fix_public_rls_bypass.sql:22
+DROP POLICY IF EXISTS "Public can view tracking" ON public.active_tracking;
+
+-- 20261122005320_fix_public_rls_bypass.sql:23
+DROP POLICY IF EXISTS "Public can insert tracking" ON public.active_tracking;
+
+-- 20261122005320_fix_public_rls_bypass.sql:24
+DROP POLICY IF EXISTS "Public can update tracking" ON public.active_tracking;
+
+-- 20261122005320_fix_public_rls_bypass.sql:25
+DROP POLICY IF EXISTS "Public can delete tracking" ON public.active_tracking;
+
+-- 20261122005320_fix_public_rls_bypass.sql:26
+DROP POLICY IF EXISTS "Public can view tracking events" ON public.tracking_events;
+
+-- 20261122005320_fix_public_rls_bypass.sql:27
+DROP POLICY IF EXISTS "Public can insert tracking events" ON public.tracking_events;
+
+-- 20261122005320_fix_public_rls_bypass.sql:28
+DROP POLICY IF EXISTS "Public can view alerts" ON public.alerts;
+
+-- 20261122005320_fix_public_rls_bypass.sql:29
+DROP POLICY IF EXISTS "Public can insert alerts" ON public.alerts;
+
+-- 20261122005320_fix_public_rls_bypass.sql:30
+DROP POLICY IF EXISTS "Public can update alerts" ON public.alerts;
+
+-- 20261122005320_fix_public_rls_bypass.sql:31
+DROP POLICY IF EXISTS "Public can delete alerts" ON public.alerts;
+
+-- 20261122005320_fix_public_rls_bypass.sql:32
+DROP POLICY IF EXISTS "Public can view alerts sent" ON public.alerts_sent;
+
+-- 20261122005320_fix_public_rls_bypass.sql:33
+DROP POLICY IF EXISTS "Public can insert alerts sent" ON public.alerts_sent;
+
 -- 20261122150100_fix_public_rls_bypass.sql:23
 DROP POLICY IF EXISTS "Public can view drivers" ON public.drivers;
 
