@@ -40,8 +40,17 @@ export const getAccessibilitySettings = (): AccessibilitySettings => {
   return DEFAULT_ACCESSIBILITY_SETTINGS;
 };
 
-/** Grava as preferencias em <html> para o CSS reagir. */
-const applyAccessibility = (settings: AccessibilitySettings) => {
+/**
+ * Grava as preferencias em <html> para o CSS reagir.
+ *
+ * Exportada porque o ajuste salvo precisa valer **na abertura do app**: antes so
+ * rodava dentro do efeito do hook, entao quem tinha reduzido animacao ou fonte
+ * grande so via o efeito enquanto a tela de preferencias estava montada (QA-154).
+ * Sem argumento, le o que esta salvo.
+ */
+export const applyAccessibility = (
+  settings: AccessibilitySettings = getAccessibilitySettings(),
+) => {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
   if (settings.reducedMotion === 'auto') delete root.dataset.reducedMotion;

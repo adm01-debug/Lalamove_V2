@@ -107,3 +107,23 @@ Deno.test("etapa 068: transicao ignorada devolve applied=false e nao dispara efe
   const r = await applyOrderStatusUpdate({ supabase: client, logger, eventType: "ORDER_STATUS_CHANGED" }, "o1", "COMPLETED");
   assertEquals(r.applied, false);
 });
+Deno.test("QA-126: o status cru da Lalamove vai para lalamove_orders.lalamove_status", async () => {
+  const { client, registros } = fakeSupabase("ON_GOING");
+  await applyOrderStatusUpdate({ supabase: client, logger, eventType: "ORDER_STATUS_CHANGED" }, "o1", "PICKED_UP", {
+    lalamove_status: "PICKED_UP",
+    previous_status: "ON_GOING",
+  });
+  const update = registros.find((r) => r.tabela === "lalamove_orders" && r.acao === "update");
+  assertEquals(update?.dados.status, "PICKED_UP");
+  assertEquals(update?.dados.lalamove_status, "PICKED_UP");
+});
+
+Deno.test("QA-126: evento sem status cru nao sobrescreve lalamove_status com undefined", async () => {
+  const { client, registros } = fakeSupabase("PENDING");
+  await applyOrderStatusUpdate({ supabase: client, logger, eventType: "DRIVER_ASSIGNED" }, "o1", "MATCHED", {
+    driver_id: "d1",
+  });
+  const update = registros.find((r) => r.tabela === "lalamove_orders" && r.acao === "update");
+  assertEquals(update?.dados.status, "MATCHED");
+  assertEquals("lalamove_status" in (update?.dados ?? {}), false);
+});

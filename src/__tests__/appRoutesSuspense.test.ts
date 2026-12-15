@@ -28,3 +28,23 @@ describe('App.tsx — toda rota lazy tem Suspense (M-101)', () => {
     expect(bare).toEqual([]);
   });
 });
+
+/**
+ * Etapa 175: o cartao "Esta tela falhou" existia em `ErrorBoundary` (prop `scope`)
+ * e tinha teste proprio, mas nenhuma rota passava `scope` — o boundary de rota
+ * nunca era usado e um erro numa pagina derrubava a app inteira.
+ */
+describe('App.tsx — boundary por rota dentro do SuspenseWrapper (etapa 175)', () => {
+  const wrapper = appSource.match(/function SuspenseWrapper\([\s\S]*?\n}/)?.[0] ?? '';
+
+  it('o SuspenseWrapper envolve o Suspense num ErrorBoundary com scope', () => {
+    expect(wrapper).not.toBe('');
+    expect(wrapper).toContain('<ErrorBoundary');
+    expect(wrapper).toMatch(/scope=\{/);
+    expect(wrapper).toContain('<Suspense');
+  });
+
+  it('o boundary remonta ao trocar de rota para o erro nao grudar', () => {
+    expect(wrapper).toMatch(/key=\{pathname\}/);
+  });
+});

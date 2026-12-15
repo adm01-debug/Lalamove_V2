@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Bell, CheckCheck, Loader2, Settings, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DataRefreshIndicator } from '@/components/ui/data-refresh-indicator';
+import { NotificationPreferences } from '@/components/notifications/NotificationPreferences';
 
 interface AlertsHeaderProps {
   lastUpdated: Date | null;
@@ -66,10 +67,14 @@ export function AlertsHeader({
           )}
           <span className="hidden sm:inline">Marcar todos</span>
         </Button>
-        <Button variant="outline" size="sm" className="bg-background/50 backdrop-blur-sm">
-          <Settings className="w-4 h-4 sm:mr-2" />
-          <span className="hidden sm:inline">Configurar</span>
-        </Button>
+        <NotificationPreferences
+          trigger={
+            <Button variant="outline" size="sm" className="bg-background/50 backdrop-blur-sm">
+              <Settings className="w-4 h-4 sm:mr-2" />
+              <span className="hidden sm:inline">Configurar</span>
+            </Button>
+          }
+        />
       </div>
     </motion.div>
   );

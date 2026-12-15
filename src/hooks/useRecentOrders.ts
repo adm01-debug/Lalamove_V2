@@ -48,7 +48,8 @@ async function fetchOrders(
       *,
       drivers:driver_id (
         name,
-        phone
+        phone,
+        lalamove_id
       )
     `, { count: 'exact' });
 
@@ -74,7 +75,7 @@ async function fetchOrders(
 }
 
 function mapOrder(order: Record<string, unknown>): Order {
-  const drivers = order.drivers as { name?: string; phone?: string } | null | undefined;
+  const drivers = order.drivers as { name?: string; phone?: string; lalamove_id?: string | null } | null | undefined;
   const data = (v: unknown) => (v ? new Date(v as string) : undefined);
   return {
     id: order.id as string,
@@ -89,6 +90,7 @@ function mapOrder(order: Record<string, unknown>): Order {
     estimatedDelivery: data(order.estimated_delivery),
     actualDelivery: data(order.actual_delivery),
     driverId: (order.driver_id as string) ?? undefined,
+    driverLalamoveId: drivers?.lalamove_id ?? undefined,
     driverName: drivers?.name ?? undefined,
     driverPhone: drivers?.phone ?? undefined,
     vehicleType: order.vehicle_type as VehicleType,
@@ -133,7 +135,7 @@ export async function fetchAllOrders(status?: OrderStatusFilter, query?: string)
     const from = pagina * EXPORT_PAGE_SIZE;
     let q = supabase
       .from('lalamove_orders')
-      .select(`*, drivers:driver_id (name, phone)`);
+      .select(`*, drivers:driver_id (name, phone, lalamove_id)`);
     if (status && status !== 'ALL') q = q.eq('status', status);
     if (searchFilter) q = q.or(searchFilter);
     const { data, error } = await q

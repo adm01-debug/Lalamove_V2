@@ -16,6 +16,7 @@ import { requireRole } from "../_shared/auth.ts";
 const MAP_ROLES = ["admin", "manager", "operator"];
 
 import { corsFor } from "../_shared/cors.ts";
+import { checkPublicMapboxToken } from "./token-guard.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
 serve(async (req) => {
@@ -28,7 +29,7 @@ serve(async (req) => {
 
   try {
     const mapboxToken = Deno.env.get('MAPBOX_ACCESS_TOKEN');
-    // Contrato de entrada (formato único de erro 422 + versão v1/v2):
+    // Contrato de entrada (formato Ãºnico de erro 422 + versÃ£o v1/v2):
     // supabase/functions/_shared/contract.ts e _shared/schemas.ts.
     const contractVersion = resolveContractVersion(req);
     trackContractUsage("get-mapbox-token", contractVersion);
@@ -58,10 +59,22 @@ serve(async (req) => {
       );
     }
 
-    if (!mapboxToken) {
-      console.error('MAPBOX_ACCESS_TOKEN not configured');
+    // MB-002/MB-088: o secret tem de ser o token publicavel (`pk.`). Se alguem
+    // cadastrar o token secreto aqui, ele iria para o navegador — recusar e o
+    // unico comportamento seguro.
+    const tokenCheck = checkPublicMapboxToken(mapboxToken);
+    if (!tokenCheck.ok) {
+      console.error(
+        tokenCheck.reason === 'missing'
+          ? 'MAPBOX_ACCESS_TOKEN not configured'
+          : 'MAPBOX_ACCESS_TOKEN is not a public (pk.) token — refusing to expose it',
+      );
       return new Response(
-        JSON.stringify({ error: 'Mapbox token not configured' }),
+        JSON.stringify({
+          error: tokenCheck.reason === 'missing'
+            ? 'Mapbox token not configured'
+            : 'Mapbox token is not public',
+        }),
         {
           status: 500,
           headers: { ...corsFor(req), 'Content-Type': 'application/json' }

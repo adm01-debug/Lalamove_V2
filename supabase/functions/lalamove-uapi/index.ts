@@ -197,51 +197,26 @@ async function getActiveToken(supabase: any): Promise<{
     };
   }
 
-  // Token is 20-24h old, try refresh
-  // Sem refresh_token nao ha renovacao possivel: tentar a cada requisicao so
-  // soma latencia e enche o log de erro. Nesse cenario quem mantem o token vivo
-  // e o coletor do navegador (login manual), que grava o par novo.
-  if (!s.refresh_token) {
-    return {
-      accessToken: s.access_token,
-      refreshToken: '',
-      userFid: s.user_fid || '',
-      wasRefreshed: false,
-    };
-  }
-  logger.log('Token needs refresh, attempting refresh_token...');
-  const refreshResult = await refreshUapiToken(s.access_token, s.refresh_token);
-  
-  if (refreshResult) {
-    // Update in database
-    await supabase
-      .from('lalamove_uapi_sessions')
-      .update({
-        access_token: refreshResult.newAccessToken,
-        refresh_token: refreshResult.newRefreshToken,
-        token_obtained_at: new Date().toISOString(),
-        token_expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
-        last_refreshed_at: new Date().toISOString(),
-        refresh_method: 'refresh_token',
-        updated_at: new Date().toISOString(),
-      })
-      // Escopo pelo token lido, não só por `is_active`: se o dono gravar uma
-      // sessão nova (`set-token`) enquanto esta renovação está em voo, o update
-      // não pode cair na sessão nova — antes ele pegava "a linha ativa do
-      // momento" e sobrescrevia os tokens recém-colados com os da sessão antiga.
-      .eq('is_active', true)
-      .eq('access_token', s.access_token);
-
-    return {
-      accessToken: refreshResult.newAccessToken,
-      refreshToken: refreshResult.newRefreshToken,
-      userFid: s.user_fid || '',
-      wasRefreshed: true,
-    };
+  // AI-B8 (AI-4.2r): este caminho era o SEGUNDO dono do token. Alem dele, o
+  // worker `lalamove-token-refresh` tambem renovava — dois escritores na mesma
+  // linha de `lalamove_uapi_sessions`, com o refresh de uso unico podendo ser
+  // consumido por um e invalidar o outro.
+  //
+  // A renovacao saiu daqui por um motivo concreto: a chamada direta ao gateway
+  // responde `ret 10010 "Gateway signature error"` fora de uma pagina de
+  // web.lalamove.com, com ou sem refresh_token. Tentar a cada requisicao que
+  // passasse de 20 h so somava latencia e enchia o log de erro, sem nunca
+  // renovar. Quem renova de verdade e o coletor (scripts/uapi-collector), e o
+  // worker apenas vigia e grava o token quando a renovacao acontece.
+  //
+  // `needs_refresh` continua vindo da RPC e serve de sinal: o token pode estar
+  // vencendo. A edge segue usando o token atual enquanto ele funcionar.
+  if (s.needs_refresh) {
+    logger.warn(
+      'Token UAPI passou da janela segura; renovacao depende do coletor/worker (lalamove-token-refresh)',
+    );
   }
 
-  // Refresh failed but token might still work (< 24h)
-  logger.warn('Token refresh failed, using existing token');
   return {
     accessToken: s.access_token,
     refreshToken: s.refresh_token,
@@ -250,39 +225,6 @@ async function getActiveToken(supabase: any): Promise<{
   };
 }
 
-// Refresh token via UAPI
-async function refreshUapiToken(
-  accessToken: string,
-  currentRefreshToken: string
-): Promise<{ newAccessToken: string; newRefreshToken: string } | null> {
-  try {
-    const url = buildUapiUrl('refresh_token');
-    const body = buildUapiBody(accessToken, { refresh_token: currentRefreshToken });
-
-    const response = await fetchComTimeout(url, {
-      method: 'POST',
-      headers: UAPI_HEADERS,
-      body,
-      // Etapa 183: prazo na chamada ao terceiro.
-      signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS),
-    });
-
-    const data = await response.json();
-    
-    if (data.ret !== 0) {
-      logger.error('Token refresh failed:', data);
-      return null;
-    }
-
-    return {
-      newAccessToken: data.data.token,
-      newRefreshToken: data.data.raw?.refresh_token || currentRefreshToken,
-    };
-  } catch (error) {
-    logger.error('Token refresh error:', error);
-    return null;
-  }
-}
 
 // Make UAPI request
 async function uapiRequest(
@@ -1094,36 +1036,48 @@ serve(async (req) => {
 
       // --- Force Token Refresh ---
       case 'refresh-token': {
-        // AI-B9: sem esta guarda qualquer usuario autenticado forcava a renovacao
-        // da UNICA sessao UAPI — rotaciona o refresh_token e derruba o token de
-        // todos. Acao administrativa, como set-token/token-status.
+        // AI-B8: a renovacao saiu desta edge. A chamada direta ao gateway
+        // responde `ret 10010 "Gateway signature error"` fora de uma pagina de
+        // web.lalamove.com, com ou sem refresh_token — nunca funcionou aqui.
+        // O dono unico passou a ser `lalamove-token-refresh` (que chama o
+        // coletor). A acao fica como ponte: invoca o worker com service_role e
+        // devolve o resultado dele, em vez de tentar sozinha e falhar.
+        //
+        // A guarda de admin continua: forcava a renovacao da UNICA sessao UAPI
+        // e, quando a renovacao funcionava, derrubava o token de todos.
         const adminCheck = await requireRole(req, ['admin'], corsFor(req));
         if (adminCheck.error) return adminCheck.error;
 
-        const refreshed = await refreshUapiToken(accessToken, tokenData.refreshToken);
-        if (refreshed) {
-          await supabase
-            .from('lalamove_uapi_sessions')
-            .update({
-              access_token: refreshed.newAccessToken,
-              refresh_token: refreshed.newRefreshToken,
-              token_obtained_at: new Date().toISOString(),
-              token_expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
-              last_refreshed_at: new Date().toISOString(),
-              refresh_method: 'manual_refresh',
-              updated_at: new Date().toISOString(),
-            })
-            .eq('is_active', true);
-
+        const workerUrl = `${Deno.env.get('SUPABASE_URL')}/functions/v1/lalamove-token-refresh`;
+        try {
+          const workerRes = await fetchComTimeout(workerUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`,
+            },
+            body: JSON.stringify({ force: true }),
+            signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS),
+          });
+          const workerBody = await workerRes.json().catch(() => null);
           return new Response(
-            JSON.stringify({ success: true, message: 'Token refreshed successfully' }),
-            { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+            JSON.stringify({
+              success: workerRes.ok && (workerBody?.refreshed === true || workerBody?.ok === true),
+              via: 'lalamove-token-refresh',
+              worker: workerBody,
+              message: workerRes.ok && workerBody?.refreshed === true
+                ? 'Token renovado'
+                : 'Renovacao nao ocorreu agora. Veja `worker.reason` — normalmente depende do coletor.',
+            }),
+            { status: workerRes.ok ? 200 : 502, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
+          );
+        } catch (err) {
+          logger.error('Falha ao invocar lalamove-token-refresh:', err);
+          return new Response(
+            JSON.stringify({ success: false, error: 'Falha ao invocar o worker de renovacao' }),
+            { status: 502, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
           );
         }
-        return new Response(
-          JSON.stringify({ success: false, error: 'Token refresh failed. Token may be expired (>24h). Manual re-login required.' }),
-          { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-        );
       }
 
       default:
