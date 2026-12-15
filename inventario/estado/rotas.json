@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 206,
+    "hooks_distintos": 207,
     "problemas": 0
   },
   "rotas": [
@@ -2082,7 +2082,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAdvancedReports",
@@ -2091,6 +2091,10 @@
         {
           "nome": "useMapboxToken",
           "arquivo": "src/components/map/hooks/useMapboxToken.ts"
+        },
+        {
+          "nome": "usePerformanceAgregada",
+          "arquivo": "src/hooks/advancedReports/usePerformanceAgregada.ts"
         },
         {
           "nome": "useRegionResolution",
@@ -2110,6 +2114,7 @@
         "geo-gateway"
       ],
       "rpcs": [
+        "get_performance_por_periodo",
         "upsert_runtime_error"
       ],
       "tabelas": [
@@ -3897,6 +3902,12 @@
       "arquivo": "src/hooks/useNotificationHistory.ts",
       "rotas": [
         "/notification-history"
+      ]
+    },
+    "usePerformanceAgregada": {
+      "arquivo": "src/hooks/advancedReports/usePerformanceAgregada.ts",
+      "rotas": [
+        "/reports/advanced"
       ]
     },
     "usePermissions": {
