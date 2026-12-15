@@ -555,16 +555,41 @@ serve(async (req) => {
     } else if (result.requiresManualApproval && orderId) {
       logger.log('[evaluate-driver] Creating MANUAL APPROVAL request');
       
-      const { error: queueError } = await supabase.from('driver_approval_queue').insert({
-        driver_id: driverId,
+      // `uq_driver_approval_queue_pendente` (20261201160000) so aceita uma linha
+      // PENDING por (driver_id, order_id). Reavaliacao do mesmo motorista no
+      // mesmo pedido — o caso comum de DRIVER_CHANGED/reprocessamento do
+      // job-worker — estourava o indice e a solicitacao nao era criada: o
+      // motorista ficava sem fila para o gestor aprovar.
+      //
+      // Nao da para usar upsert/onConflict aqui: o indice e PARCIAL
+      // (WHERE status = 'PENDING') e o ON CONFLICT do PostgREST nao casa com
+      // indice parcial. Atualiza a pendente existente; so insere se nao houver.
+      const dadosDaSolicitacao = {
         driver_name: evaluatedDriver.name,
-        order_id: orderId,
         risk_score: result.riskScore,
         risk_factors: result.riskReasons,
-        status: 'PENDING',
         approval_priority: result.riskLevel === 'HIGH' ? 'HIGH' : result.riskLevel === 'CRITICAL' ? 'CRITICAL' : 'MEDIUM',
         notes: result.recommendation
-      });
+      };
+
+      const { data: pendenteAtualizada, error: updateError } = await supabase
+        .from('driver_approval_queue')
+        .update(dadosDaSolicitacao)
+        .eq('driver_id', driverId)
+        .eq('order_id', orderId)
+        .eq('status', 'PENDING')
+        .select('id');
+
+      let queueError = updateError;
+      if (!queueError && (!pendenteAtualizada || pendenteAtualizada.length === 0)) {
+        const { error: insertError } = await supabase.from('driver_approval_queue').insert({
+          driver_id: driverId,
+          order_id: orderId,
+          status: 'PENDING',
+          ...dadosDaSolicitacao
+        });
+        queueError = insertError;
+      }
 
       if (queueError) {
         logger.error('[evaluate-driver] Falha ao enfileirar aprovação manual:', queueError);
