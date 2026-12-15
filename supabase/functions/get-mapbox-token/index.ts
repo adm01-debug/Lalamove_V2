@@ -13,7 +13,9 @@ import { requireRole } from "../_shared/auth.ts";
 // pessoa com a chave publicavel do site (que vai no bundle) levava o segredo.
 // admin/manager/operator = quem abre o mapa operacional no painel
 // (src/components/map/LiveMap.tsx -> useMapboxToken).
-const MAP_ROLES = ["admin", "manager", "operator"];
+// Item 858: /live-map, /heatmap e o mapa do dashboard sao liberados para
+// viewer em App.tsx. Sem viewer aqui o token era negado e a tela abria vazia.
+const MAP_ROLES = ["admin", "manager", "operator", "viewer"];
 
 import { corsFor } from "../_shared/cors.ts";
 import { checkPublicMapboxToken } from "./token-guard.ts";

@@ -18,6 +18,7 @@ import { useSoundSettings } from '@/hooks/useSoundSettings';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { useAccessibilitySettings } from '@/hooks/useAccessibilitySettings';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
+import { NotificationPreferences } from '@/components/notifications/NotificationPreferences';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -257,6 +258,35 @@ export default function UserPreferencesPage() {
                     {t('settings.enablePushButton', 'Ativar notificações')}
                   </Button>
                 )}
+              </CardContent>
+            </Card>
+          </motion.div>
+          <motion.div variants={itemVariants}>
+            <Card variant="glass" hover="lift">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Clock className="w-5 h-5 text-primary" />
+                  {t('settings.quietHoursTitle', 'Horário de Silêncio e Tipos')}
+                </CardTitle>
+                <CardDescription>
+                  {t(
+                    'settings.quietHoursDesc',
+                    'Defina quando e quais avisos você quer receber — o sistema respeita estas escolhas',
+                  )}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {/* Item 738: o painel ja existia e ja era lido por
+                    useRealtimeSubscriptions, mas so abria por um botao dentro
+                    da pagina de Alertas. Aqui e onde o usuario procura. */}
+                <NotificationPreferences
+                  trigger={
+                    <Button variant="outline" className="gap-2">
+                      <Bell className="w-4 h-4" />
+                      {t('settings.configureNotifications', 'Configurar horário e tipos')}
+                    </Button>
+                  }
+                />
               </CardContent>
             </Card>
           </motion.div>

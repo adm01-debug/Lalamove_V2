@@ -68,6 +68,8 @@ JOBQUEUE = '20261122120200_job_queue_system.sql'
 # ETA aponta para a ultima migration que redefine geo_evaluate_tracking.
 # 20261122131000 e apenas a versao original; 20261231120000 traz o vocabulario
 # de status live; testar a antiga esconderia a regra que roda em producao.
+# (A recuperacao #1197 apontava para 20261128230000, que perdeu v_notify_del/
+# v_driver_name — a 20261231120000 e posterior e mantem ambos.)
 ETA = '20261231120000_geo_status_live_vocabulary.sql'
 PROCJOB = '20261231140000_process_job_queue_stale_attempts.sql'
 # Lockout de login (etapa 184): as duas RPCs que o front chama e o reset de sucesso.
