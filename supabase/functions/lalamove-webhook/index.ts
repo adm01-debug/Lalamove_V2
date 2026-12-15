@@ -25,7 +25,7 @@ import { enfileirarNotificacao, descreverResultadoDaFila } from "./notificationQ
 import { diffOrderEdit, type StoredStop } from "./editSummary.ts";
 import { normalizePhone } from "../_shared/phone.ts";
 import { corsFor } from "../_shared/cors.ts";
-import { TIMEOUT_CURTO_MS, TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
+import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { shouldSendNextStop } from "../_shared/messaging/auto-notices.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
