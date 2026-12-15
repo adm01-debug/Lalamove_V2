@@ -71,8 +71,9 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
     );
   };
 
-  const handleNavigation = (_: string) => {
+  const handleNavigation = (path: string) => {
     onOpenChange(false);
+    sairPara(path);
   };
 
   return (
