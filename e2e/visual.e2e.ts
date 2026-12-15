@@ -76,6 +76,13 @@ const motivoSemSessao = 'Sem sessao admin (E2E_ADMIN_EMAIL/E2E_ADMIN_PASSWORD na
  * o `toHaveScreenshot` escreve o arquivo e FALHA, deixando o run autenticado
  * vermelho para sempre. Enquanto o quadro nao existir, o teste se declara pulado
  * com motivo — e volta a rodar sozinho assim que alguem versionar o `.png`.
+ *
+ * Os dois quadros existem em `refs/autosave/claude/feat-testes-visuais-261209-1450`
+ * (e na tag `arquivo/20261216/feat-testes-visuais-261209-1450`), gerados antes da
+ * reforma do dashboard: servem de referencia visual, mas NAO como baseline —
+ * versionar um quadro velho transformaria o run autenticado em vermelho por
+ * diferenca de layout. O baseline tem de ser regerado com
+ * `--update-snapshots` quando houver sessao (`E2E_ADMIN_EMAIL`/`E2E_ADMIN_PASSWORD`).
  */
 const DIR_SNAPSHOTS = resolve(dirname(fileURLToPath(import.meta.url)), 'visual.e2e.ts-snapshots');
 
