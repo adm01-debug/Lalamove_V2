@@ -6,6 +6,8 @@ export interface SaidaProtegida {
   sairPara: (destino: string) => void;
 }
 
+// Fica fora de `saida-protegida.tsx` porque aquele arquivo exporta o provide
+// (componente) e o react-refresh so aceita componentes ali.
 export const CtxSaida = createContext<SaidaProtegida | null>(null);
 
 /** Fora do provider (testes, telas soltas) navega direto, sem bloquear. */
