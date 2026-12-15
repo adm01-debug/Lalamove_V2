@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 76bcf90109ff1c4f1c087b3fd46367f116a33c725f832d239dcb0af655266586)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 00dc35e7db1c95b4d30be5c25cfcf6726bd788d3fa8e053544d93e8b89593da1)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -1137,6 +1137,19 @@ const sendManualMessageV1 = z.object({
 });
 const sendManualMessageV2 = sendManualMessageV1;
 
+// "Esqueci minha senha": a edge e publica (verify_jwt = false) e so recebe o
+// e-mail. O schema nao promete nada sobre o cadastro existir - a resposta e a
+// mesma nos dois casos, de proposito.
+const passwordResetRequestV1 = z.object({
+  email: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .email("email invalido")
+    .max(254, "email acima de 254 caracteres"),
+});
+const passwordResetRequestV2 = passwordResetRequestV1;
+
 export type ContractName =
   | "lalamove-webhook"
   | "evaluate-driver"
@@ -1168,7 +1181,8 @@ export type ContractName =
   | "login-guard"
   | "web-vitals"
   | "sms-callback"
-  | "send-manual-message";
+  | "send-manual-message"
+  | "password-reset-request";
 
 type VersionedSchema = Record<ContractVersion, z.ZodTypeAny>;
 
@@ -1213,6 +1227,10 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
   "web-vitals": { v1: webVitalsV1, v2: webVitalsV2 },
   "sms-callback": { v1: smsCallbackV1, v2: smsCallbackV2 },
   "send-manual-message": { v1: sendManualMessageV1, v2: sendManualMessageV2 },
+  "password-reset-request": {
+    v1: passwordResetRequestV1,
+    v2: passwordResetRequestV2,
+  },
 };
 
 /**
