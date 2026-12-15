@@ -58,6 +58,12 @@ export interface SendOptions {
    * endereço do grupo é do Zapp, como o telefone do colaborador é do DP).
    */
   groupKey?: string;
+  /**
+   * Público da porta (`collaborator` | `driver`). Motorista não é colaborador:
+   * a porta aplica regra de sistema e opt-out próprios por público (item 3 do
+   * REPROVADO da #1088).
+   */
+  audience?: "collaborator" | "driver";
 }
 
 export interface TextChannelResult {
@@ -348,9 +354,9 @@ export function createZappChannel(config: ZappConfig): TextChannel {
   /**
    * Envia pela porta única do ecossistema (`external-send-message`).
    *
-   * `null` só significa "não há porta configurada" (ou o destino não tem
-   * endereço que a porta aceite) — nesse caso quem chama decide. Falha da porta
-   * é resultado, nunca convite para reenviar por outro caminho.
+   * `null` só significa "não há porta configurada" — nesse caso quem chama
+   * decide. Falha da porta é resultado, nunca convite para reenviar por outro
+   * caminho.
    */
   async function postViaPort(
     formattedDestination: string,
@@ -363,8 +369,17 @@ export function createZappChannel(config: ZappConfig): TextChannel {
     const isGroup = isWhatsAppGroupJid(formattedDestination);
     const groupKey = options?.groupKey ?? (isGroup ? formattedDestination : undefined);
     // Telefone não é endereço aceito pela porta: quem resolve o número é o Zapp
-    // a partir do e-mail/DP do colaborador (decisão do coordenador 15/12).
-    if (!isGroup && !groupKey) return null;
+    // a partir do e-mail/DP do colaborador (decisão do coordenador 15/12). Sem
+    // endereço aceito a recusa é explícita — `null` aqui viraria transporte
+    // direto, que é o caminho alternativo reprovado (item 2 da #1088).
+    if (!isGroup && !groupKey) {
+      return {
+        success: false,
+        error: "Endereço não aceito pela porta do Zapp: use e-mail/id de colaborador ou group_keys",
+        errorCode: "invalid_number",
+        action: "fallback",
+      };
+    }
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
@@ -384,7 +399,7 @@ export function createZappChannel(config: ZappConfig): TextChannel {
             : { group_jids: [formattedDestination] }),
           // Grupo de trabalho não tem "audience" de colaborador: a porta separa
           // os dois públicos para aplicar regra de sistema e de opt-out.
-          ...(isGroup ? {} : { audience: port.audience ?? "collaborator" }),
+          ...(isGroup ? {} : { audience: options?.audience ?? port.audience ?? "collaborator" }),
           // Idempotência do Zapp: repetir o mesmo alerta não duplica a mensagem.
           ...(options?.clientMessageId ? { request_id: options.clientMessageId } : {}),
         }),
