@@ -57,7 +57,6 @@ export function usePerformanceAgregada(fromIso: string, toIso: string) {
 
   useEffect(() => {
     let cancelado = false;
-    setCarregando(true);
 
     supabase
       .rpc('get_performance_por_periodo', { p_from: fromIso, p_to: toIso })
