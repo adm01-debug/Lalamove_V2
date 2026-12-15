@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { SaidaProtegidaProvider, useSaidaProtegida } from '../saida-protegida';
+import { SaidaProtegidaProvider } from '../saida-protegida';
+import { useSaidaProtegida } from '../saida-protegida-contexto';
 import { useBloqueioDeSaida } from '@/hooks/useDirtyTracker';
 
 function Tela({ sujo, aoDescartar }: { sujo: boolean; aoDescartar: () => void }) {
