@@ -20,14 +20,15 @@ export function SaidaProtegidaProvider({ children }: { children: React.ReactNode
   const navigate = useNavigate();
   const [telasSujas, setTelasSujas] = useState(0);
   const [destinoPendente, setDestinoPendente] = useState<string | null>(null);
-  const descartarRef = useRef<(() => void) | null>(null);
+  // Mesma caixa para as duas pontas: a tela grava o "descartar" e o aviso lê.
+  const registro = useRef<{ atual: (() => void) | null }>({ atual: null });
 
   const marcar = useCallback((sujo: boolean) => {
     setTelasSujas((atual) => Math.max(0, atual + (sujo ? 1 : -1)));
   }, []);
 
   const bloqueio = useMemo<ContextoBloqueio>(
-    () => ({ marcar, descartar: descartarRef }),
+    () => ({ marcar, registro }),
     [marcar],
   );
 
@@ -41,7 +42,7 @@ export function SaidaProtegidaProvider({ children }: { children: React.ReactNode
 
   const confirmarDescarte = () => {
     const destino = destinoPendente;
-    descartarRef.current?.();
+    registro.current.atual?.();
     setDestinoPendente(null);
     if (destino) navigate(destino);
   };
