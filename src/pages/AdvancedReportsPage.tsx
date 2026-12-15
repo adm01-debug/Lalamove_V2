@@ -1,10 +1,13 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import { startOfDay, endOfDay, subDays } from 'date-fns';
 import { DollarSign, Gauge, Loader2, MapPin, PackageCheck } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   useAdvancedReports, DEFAULT_FILTERS, type AdvancedReportFilters,
 } from '@/hooks/useAdvancedReports';
+import { usePerformanceAgregada } from '@/hooks/advancedReports/usePerformanceAgregada';
+import { MAX_PAGES } from '@/hooks/advancedReports/tipos';
 import { useReportPresets } from '@/hooks/useReportPresets';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
 import { exportToCSV, exportToJSON, exportToPDFText } from '@/lib/exportUtils';
@@ -30,11 +33,33 @@ export default function AdvancedReportsPage() {
   const { presets, savePreset, deletePreset } = useReportPresets();
   const {
     loading, refreshing, error, fetchData, filterOptions, filteredRows,
-    cost, performance, geography, daily, dailyComparison, comparison, geoResolution, geoPoints,
+    cost, performance: performanceLocal, geography, daily, dailyComparison, comparison, geoResolution, geoPoints,
   } = useAdvancedReports(filters);
 
   const setFilter = <K extends keyof AdvancedReportFilters>(key: K, value: AdvancedReportFilters[K]) =>
     setFilters((prev) => ({ ...prev, [key]: value }));
+
+  // Mesma janela que `useAdvancedReports` usa para buscar as linhas. Serve para
+  // pedir ao banco os KPIs de Performance ja agregados.
+  const { deIso, ateIso } = useMemo(() => {
+    const dias = parseInt(filters.period, 10) || 30;
+    const agora = new Date();
+    return {
+      deIso: startOfDay(subDays(agora, dias)).toISOString(),
+      ateIso: endOfDay(agora).toISOString(),
+    };
+  }, [filters.period]);
+  const { performance: performanceAgregada } = usePerformanceAgregada(deIso, ateIso);
+
+  // Com filtro ativo o banco nao sabe quais linhas sobraram (rota, motorista,
+  // status, veiculo), entao o calculo local e o que vale. Sem filtro, a RPC
+  // descreve o periodo inteiro mesmo que a paginacao tenha truncado em MAX_PAGES.
+  const temFiltroAtivo = filters.driver !== 'all' || filters.status !== 'all'
+    || filters.vehicleType !== 'all' || filters.costCenter !== 'all'
+    || filters.department !== 'all' || filters.urgency !== 'all'
+    || filters.search.trim() !== '' || filters.costMin !== '' || filters.costMax !== '';
+  const performance = !temFiltroAtivo && performanceAgregada ? performanceAgregada : performanceLocal;
+  const linhasTruncadas = filteredRows.length >= MAX_PAGES * 1000;
 
   // Variação percentual total da métrica selecionada (atual vs. anterior).
   const compareDelta = useMemo(() => {
@@ -228,7 +253,14 @@ export default function AdvancedReportsPage() {
 
       {/* KPIs globais */}
       <motion.div variants={containerVariants} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard icon={PackageCheck} label="Entregas (filtradas)" value={String(performance.total)} hint={`${performance.completed} concluídas`} />
+        <KpiCard
+          icon={PackageCheck}
+          label="Entregas (filtradas)"
+          value={String(performance.total)}
+          hint={linhasTruncadas
+            ? `${performance.completed} concluídas · amostra limitada a ${MAX_PAGES} páginas`
+            : `${performance.completed} concluídas`}
+        />
         <KpiCard icon={DollarSign} label="Custo total" value={fmtCurrency(cost.totalCost, cost.currency)} hint={`${fmtCurrency(cost.avgCost, cost.currency)} / entrega`} />
         <KpiCard icon={Gauge} label="Pontualidade" value={`${performance.onTimeRate}%`} hint={`Atraso médio ${performance.avgDelay} min`} />
         <KpiCard icon={MapPin} label="Regiões atendidas" value={String(geography.length)} hint={`Custo/km ${fmtCurrency(cost.costPerKm, cost.currency)}`} />
