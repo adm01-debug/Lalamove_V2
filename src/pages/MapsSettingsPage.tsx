@@ -17,7 +17,7 @@ import { Switch } from '@/components/ui/switch';
 import { QueryState } from '@/components/ui/query-state';
 import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { useDirtyTracker, useGuardDeSaida } from '@/hooks/useDirtyTracker';
+import { useBloqueioDeSaida, useDirtyTracker, useGuardDeSaida } from '@/hooks/useDirtyTracker';
 import { fmtMoney, providerLabel } from './mapsSettings/constantes';
 import { formatDateTime } from '@/lib/format';
 import { useMapsSettingsController } from './mapsSettings/useMapsSettingsController';
@@ -65,6 +65,11 @@ export default function MapsSettingsPage() {
   // UX-127: sair da tela com teto/padrao editado e nao salvo pede confirmacao.
   const sujo = useDirtyTracker(defaultsEdits, defaults);
   useGuardDeSaida(sujo);
+  // Item 278: trocar de tela pelo menu tambem pergunta antes de perder os tetos.
+  useBloqueioDeSaida(sujo, () => {
+    setConfirmarDescarte(false);
+    setDefaultsEdits({});
+  });
 
   const pedirSaida = () => {
     if (sujo) {

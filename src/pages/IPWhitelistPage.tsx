@@ -18,7 +18,7 @@ import { z } from 'zod';
 import { ipWhitelistFormSchema, toStoredIp } from '@/lib/ipValidation';
 import { AddEditIPDialog, DeleteIPDialog } from './ip-whitelist/IPWhitelistDialogs';
 import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
-import { useDirtyTracker, useGuardDeSaida } from '@/hooks/useDirtyTracker';
+import { useBloqueioDeSaida, useDirtyTracker, useGuardDeSaida } from '@/hooks/useDirtyTracker';
 import { qk } from '@/lib/queryKeys';
 import { QueryState } from '@/components/ui/query-state';
 
@@ -60,6 +60,9 @@ export default function IPWhitelistPage() {
     setShowAddDialog(false);
     setFormData(initialFormData);
   };
+
+  // Item 278: sair pelo menu com o IP em digitacao tambem pede confirmacao.
+  useBloqueioDeSaida(sujo && showAddDialog, descartar);
 
   const { data: entries, isLoading, refetch, error } = useQuery({
     queryKey: qk.ipWhitelist.all(),
