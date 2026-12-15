@@ -1,14 +1,11 @@
 import { assertEquals, assert } from "https://deno.land/std@0.224.0/assert/mod.ts";
-<<<<<<< HEAD
 import {
   createZappChannel,
+  isWhatsAppGroupJid,
   normalizeZappDestination,
   normalizeZappNumber,
   zappChannelFromEnv,
 } from "./zapp.ts";
-=======
-import { createZappChannel, isWhatsAppGroupJid, normalizeZappNumber, zappChannelFromEnv } from "./zapp.ts";
->>>>>>> 9b82a5ad (feat(mensageria): aviso a colaborador e a grupo de trabalho sai pelo WhatsApp do Zapp)
 
 function fakeFetch(status: number, body = "", captured: { url?: string; init?: RequestInit } = {}): typeof fetch {
   return ((url: string | URL | Request, init?: RequestInit) => {
@@ -334,7 +331,6 @@ Deno.test("etapa 86: código desconhecido pede alerta à operação", async () =
   assertEquals(result.action, "alert");
 });
 
-<<<<<<< HEAD
 Deno.test("zapp: grupo de trabalho preserva o JID @g.us em vez de virar dígitos", async () => {
   const captured: { url?: string; init?: RequestInit } = {};
   const channel = createZappChannel({
@@ -393,15 +389,10 @@ Deno.test("zapp: JID que não é @g.us é recusado como destinatário", async ()
   assertEquals(normalizeZappDestination("120363021234567890@g.us"), "120363021234567890@g.us");
   assertEquals(called, false);
 });
-=======
-Deno.test("grupo de trabalho: normalizeZappNumber preserva o JID @g.us", () => {
-  // Antes o filtro de dígitos devolvia "" e o aviso ao grupo morria como
-  // "recipient sem telefone".
-  assertEquals(normalizeZappNumber("  120363000000000000@g.us "), "120363000000000000@g.us");
-});
 
-Deno.test("grupo de trabalho: telefone continua virando só dígitos", () => {
-  assertEquals(normalizeZappNumber("+55 (41) 99999-8888"), "5541999998888");
+Deno.test("grupo de trabalho: telefone vira só dígitos e grupo passa pela normalização de destino", () => {
+  assertEquals(normalizeZappDestination("+55 (41) 99999-8888"), "5541999998888");
+  assertEquals(normalizeZappNumber("  120363000000000000@g.us "), "120363000000000000");
 });
 
 Deno.test("grupo de trabalho: isWhatsAppGroupJid distingue JID de telefone", () => {
@@ -411,4 +402,3 @@ Deno.test("grupo de trabalho: isWhatsAppGroupJid distingue JID de telefone", () 
   assertEquals(isWhatsAppGroupJid("abc@g.us"), false);
   assertEquals(isWhatsAppGroupJid(null), false);
 });
->>>>>>> 9b82a5ad (feat(mensageria): aviso a colaborador e a grupo de trabalho sai pelo WhatsApp do Zapp)
