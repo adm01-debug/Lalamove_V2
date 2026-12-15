@@ -1,0 +1,11 @@
+-- Fecha a leitura de alert_configurations por visitante sem login.
+--
+-- 20260828000001_seed_fix_rls.sql:111 criou a policy "Public can view alert
+-- configs" (FOR SELECT TO anon USING true). A de INSERT caiu em
+-- 20261122005314_fix_alert_configs_anon_insert.sql, mas a de SELECT nunca foi
+-- derrubada: em banco recriado pelo replay das migrations, qualquer anonimo lia
+-- destinatarios e canais de alerta.
+--
+-- Quem opera o painel continua lendo pelas policies de papel ja existentes
+-- ("Viewers can view alert configs", "Admins managers can view alert configs").
+DROP POLICY IF EXISTS "Public can view alert configs" ON public.alert_configurations;
