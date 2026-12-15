@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { PullToRefresh } from '@/components/ui/pull-to-refresh';
 import { DataRefreshIndicator } from '@/components/ui/data-refresh-indicator';
@@ -28,7 +28,7 @@ import {
   useApprovalStats,
   useApprovalActions,
 } from '@/hooks/usePendingApprovals';
-import { useApprovalAchievements } from '@/hooks/useAchievementsSystem';
+import { AchievementPoints, useApprovalAchievements } from '@/hooks/useAchievementsSystem';
 import { useApprovalRealtime } from '@/hooks/useApprovalRealtime';
 import { DriverApproval } from '@/types';
 import { cn } from '@/lib/utils';
@@ -36,6 +36,13 @@ import { useQueryClient } from '@tanstack/react-query';
 import { ApprovalCard, HistoryCard } from './approvals/ApprovalCard';
 import { PermanentDecisionDialog } from './approvals/PermanentDecisionDialog';
 import { qk } from '@/lib/queryKeys';
+import { useHighlightParam } from '@/hooks/useHighlightParam';
+import { useHighlightScroll } from '@/hooks/useHighlightScroll';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
+import { proximoDaFila } from '@/lib/filaAprovacoes';
+import { decidirAtalhoFila, vizinhoNaFila } from '@/lib/atalhosFila';
+
+const ABA_VALIDAS = ['pending', 'history'] as const;
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -85,11 +92,31 @@ export function ApprovalsPage() {
     approval: DriverApproval;
   } | null>(null);
   const [page, setPage] = useState(1);
+  // UX-133/UX-154: a aba e controlada (atalhos da fila valem so na lista de
+  // pendentes) e vive na URL, para o F5 e o link copiado reabrirem a mesma aba.
+  const [aba, setAba] = useSearchParamsState<string>('aba', 'pending', ABA_VALIDAS);
+  // UX-132: o item em foco vive na URL (`?item=<id>`), para o F5 e o link copiado
+  // reabrirem a mesma linha da fila.
+  const [itemFoco, setItemFoco] = useSearchParamsState<string>('item', '');
   const queryClient = useQueryClient();
   const { data: pendingData, isLoading, error, refetch, isFetching } = usePendingApprovals(page);
-  const pendingApprovals = pendingData?.approvals ?? [];
+  // A lista alimenta o efeito dos atalhos: sem memo ela vira identidade nova a
+  // cada render e o listener seria religado o tempo todo.
+  const pendingApprovals = useMemo(() => pendingData?.approvals ?? [], [pendingData]);
   const totalPending = pendingData?.totalCount ?? 0;
   const totalPages = pendingData?.totalPages ?? 1;
+
+  // UX-146: `?highlight=<id>` vem da busca global. Esta página não tem modal de
+  // detalhe, então rola até o card pedido e o destaca.
+  const { highlightId, clearHighlight } = useHighlightParam();
+  useHighlightScroll(highlightId);
+  const highlightConsumidoRef = useRef(false);
+  useEffect(() => {
+    if (!highlightId || highlightConsumidoRef.current || !pendingApprovals.length) return;
+    if (!pendingApprovals.some((a) => a.id === highlightId)) return;
+    highlightConsumidoRef.current = true;
+    clearHighlight();
+  }, [highlightId, pendingApprovals, clearHighlight]);
   const {
     data: historyApprovals = [],
     isLoading: historyLoading,
@@ -113,28 +140,56 @@ export function ApprovalsPage() {
     pendingData && pendingData.approvals.length === 0 && totalPending > 0
       ? Math.max(1, Math.min(page - 1, totalPages))
       : page;
+  // UX-132: o item da URL e o foco de quem decide -- rola ate ele e devolve o foco
+  // do teclado, para o fluxo aprovar-seguinte nao exigir mouse.
+  useEffect(() => {
+    if (!itemFoco) return;
+    const alvo = document.getElementById(`aprovacao-${itemFoco}`);
+    if (!alvo) return;
+    alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    alvo.focus({ preventScroll: true });
+  }, [itemFoco, pendingApprovals.length]);
   const handleRefresh = useCallback(async () => {
     await queryClient.invalidateQueries({ queryKey: qk.pendingApprovals.all() });
     await queryClient.invalidateQueries({ queryKey: qk.approvalHistory.all() });
     setLastUpdated(new Date());
   }, [queryClient]);
   // Conquistas (etapa 170): riskScore do pedido vai de 0-100 e o hook espera 0-10.
-  const handleApprove = (approval: DriverApproval, notes?: string) => {
-    approveMutation.mutate(
-      { approvalId: approval.id, driverId: approval.driverId, notes },
-      {
-        onSuccess: () => onApprovalSuccess(approval.riskScore / 10),
-      },
-    );
-  };
-  const handleReject = (approval: DriverApproval, notes?: string) => {
-    rejectMutation.mutate(
-      { approvalId: approval.id, driverId: approval.driverId, notes },
-      {
-        onSuccess: () => onRejectionSuccess(approval.riskScore / 10),
-      },
-    );
-  };
+  // UX-132: decidido o item, o foco anda para quem assume o lugar dele.
+  const avancarNaFila = useCallback(
+    (decidido: DriverApproval) => {
+      setItemFoco(proximoDaFila(pendingData?.approvals ?? [], decidido.id)?.id ?? '');
+    },
+    [pendingData, setItemFoco],
+  );
+  const handleApprove = useCallback(
+    (approval: DriverApproval, notes?: string) => {
+      approveMutation.mutate(
+        { approvalId: approval.id, driverId: approval.driverId, notes },
+        {
+          onSuccess: () => {
+            onApprovalSuccess(approval.riskScore / 10);
+            avancarNaFila(approval);
+          },
+        },
+      );
+    },
+    [approveMutation, onApprovalSuccess, avancarNaFila],
+  );
+  const handleReject = useCallback(
+    (approval: DriverApproval, notes?: string) => {
+      rejectMutation.mutate(
+        { approvalId: approval.id, driverId: approval.driverId, notes },
+        {
+          onSuccess: () => {
+            onRejectionSuccess(approval.riskScore / 10);
+            avancarNaFila(approval);
+          },
+        },
+      );
+    },
+    [rejectMutation, onRejectionSuccess, avancarNaFila],
+  );
   const handleWhitelist = (approval: DriverApproval) => {
     setPermanent({ kind: 'whitelist', approval });
   };
@@ -149,6 +204,40 @@ export function ApprovalsPage() {
       whitelistMutation.mutate({ approvalId: approval.id, driverId: approval.driverId });
     else blacklistMutation.mutate({ approvalId: approval.id, driverId: approval.driverId, reason });
   };
+
+  // UX-133 / UX-132: `j`/`k` andam o foco (que vive em `?item=`), `a`/`x` decidem
+  // o item em foco. Ignorado com modificador, dentro de campo de texto e com o
+  // dialogo de decisao permanente aberto.
+  useEffect(() => {
+    if (aba !== 'pending') return;
+    const aoTeclar = (evento: KeyboardEvent) => {
+      const acao = decidirAtalhoFila({
+        tecla: evento.key,
+        alvo: evento.target,
+        ctrlKey: evento.ctrlKey,
+        metaKey: evento.metaKey,
+        altKey: evento.altKey,
+      });
+      if (!acao) return;
+      evento.preventDefault();
+      if (acao === 'proximo' || acao === 'anterior') {
+        const proximo = vizinhoNaFila(
+          pendingApprovals,
+          itemFoco,
+          acao === 'proximo' ? 1 : -1,
+        );
+        if (proximo) setItemFoco(proximo);
+        return;
+      }
+      if (isProcessing || permanent) return;
+      const alvo = pendingApprovals.find((a) => a.id === itemFoco);
+      if (!alvo) return;
+      if (acao === 'aprovar') handleApprove(alvo);
+      else handleReject(alvo);
+    };
+    window.addEventListener('keydown', aoTeclar);
+    return () => window.removeEventListener('keydown', aoTeclar);
+  }, [aba, itemFoco, pendingApprovals, isProcessing, permanent, setItemFoco, handleApprove, handleReject]);
 
   const statsCards = [
     {
@@ -215,6 +304,10 @@ export function ApprovalsPage() {
               </p>
             </div>
           </div>
+          {/* Etapa 170: placar das conquistas. O contexto era montado no App e
+              alimentado em handleApprove/handleReject, mas nenhuma tela exibia
+              pontos nem progresso — o placar liga o sistema que ja funcionava. */}
+          <AchievementPoints className="text-xs sm:text-sm whitespace-nowrap" />
           <div className="sm:hidden">
             <DataRefreshIndicator
               lastUpdated={lastUpdated}
@@ -288,7 +381,7 @@ export function ApprovalsPage() {
 
         {/* Tabs */}
         <motion.div variants={itemVariants} className="flex-1 flex flex-col">
-          <Tabs defaultValue="pending" className="flex-1 flex flex-col">
+          <Tabs value={aba} onValueChange={setAba} className="flex-1 flex flex-col">
             <TabsList className="bg-background/80 backdrop-blur-sm border border-border/50 p-1 w-fit">
               <TabsTrigger
                 value="pending"
@@ -378,9 +471,13 @@ export function ApprovalsPage() {
                     {pendingApprovals.map((approval) => (
                       <motion.div
                         key={approval.id}
+                        data-highlight-id={approval.id}
                         variants={itemVariants}
                         layout
                         exit={{ opacity: 0, x: -50, transition: { duration: 0.3 } }}
+                        onFocusCapture={() => {
+                          if (itemFoco !== approval.id) setItemFoco(approval.id);
+                        }}
                       >
                         <ApprovalCard
                           approval={approval}
@@ -389,6 +486,7 @@ export function ApprovalsPage() {
                           onWhitelist={handleWhitelist}
                           onBlacklist={handleBlacklist}
                           isProcessing={isProcessing}
+                          selecionado={itemFoco === approval.id}
                         />
                       </motion.div>
                     ))}

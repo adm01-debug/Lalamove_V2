@@ -11,7 +11,7 @@ export const UAPI_STATUS_PARA_LOCAL: Record<number, string> = {
   0: 'ASSIGNING_DRIVER', // Matching
   1: 'ON_GOING',         // Em andamento
   2: 'COMPLETED',        // Concluído
-  3: 'CANCELED',         // Cancelado
+  3: 'CANCELLED',        // Cancelado (grafia do enum order_status; a API v3 usa CANCELED)
 };
 
 /** Ordem de progressão do pedido; espelha ORDER_STATUS_RANK de src/types/lalamove.ts. */
@@ -23,6 +23,7 @@ export const ORDEM_STATUS: Record<string, number> = {
   DELIVERING: 3,
   COMPLETED: 4,
   CANCELED: 4,
+  CANCELLED: 4,
   REJECTED: 4,
   EXPIRED: 4,
 };

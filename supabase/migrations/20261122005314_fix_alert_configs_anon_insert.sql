@@ -1,8 +1,7 @@
--- Reconciliacao de historico (nao executa DDL).
+-- SQL recuperado do ledger de producao (supabase_migrations.schema_migrations).
 --
--- Esta versao foi aplicada diretamente no banco de producao (via MCP/dashboard)
--- antes de existir arquivo no repositorio. O check "Supabase Preview" falhava
--- com "Remote migration versions not found in local migrations directory"
--- justamente por causa destas versoes.
---
--- DDL equivalente no repositorio: supabase/migrations/20261122150000_fix_alert_configs_anon_insert.sql
+-- A versao foi aplicada direto no banco e o arquivo do repositorio ficou so com comentario.
+-- Sem o SQL aqui o check-migration-drift acusa divergencia de conteudo. O texto abaixo e o
+-- statement exato registrado no ledger, entao rodar de novo nao tem efeito (DROP IF EXISTS / REVOKE).
+
+DROP POLICY IF EXISTS "Public can insert alert configs" ON public.alert_configurations;

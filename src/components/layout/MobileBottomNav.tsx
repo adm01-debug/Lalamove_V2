@@ -169,7 +169,7 @@ export function MobileBottomNav() {
     <>
       {/* Bottom Navigation Bar */}
       <nav aria-label="Navegação inferior" className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-background/95 backdrop-blur-xl border-t border-border/50 safe-area-bottom">
-        <div className="flex items-center justify-around h-16 px-2">
+        <div className="flex items-stretch justify-around min-h-16 px-2">
           {mainNavItems.map((item) => {
             const active = item.path !== '#more' && isActive(item.path);
             const isMoreActive = item.path === '#more' && moreOpen;
@@ -178,9 +178,10 @@ export function MobileBottomNav() {
               <button
                 key={item.id}
                 onClick={() => handleNavigation(item.path)}
+                aria-current={active ? 'page' : undefined}
                 aria-label={item.badge && item.badge > 0 ? `${item.label}, ${item.badge} pendências` : undefined}
                 className={cn(
-                  "flex flex-col items-center justify-center flex-1 h-full min-w-0 py-1 px-1 relative transition-all duration-200",
+                  "flex flex-col items-center justify-center flex-1 min-h-16 min-w-0 py-1.5 px-1 relative transition-all duration-200",
                   "touch-manipulation active:scale-95",
                   (active || isMoreActive) ? "text-primary" : "text-muted-foreground"
                 )}
@@ -217,7 +218,7 @@ export function MobileBottomNav() {
                 
                 {/* Label */}
                 <span className={cn(
-                  "text-xs mt-0.5 font-medium truncate w-full text-center",
+                  "text-xs mt-0.5 font-medium w-full text-center leading-tight break-words",
                   (active || isMoreActive) && "text-primary font-semibold"
                 )}>
                   {item.label}
@@ -288,6 +289,7 @@ export function MobileBottomNav() {
                       <button
                         key={item.id}
                         onClick={() => handleNavigation(item.path)}
+                        aria-current={active ? 'page' : undefined}
                         {...prefetchHandlers}
                         className={cn(
                           "flex flex-col items-center justify-center p-3 rounded-xl transition-all duration-200",

@@ -1,11 +1,13 @@
 # ⏱️ Cron Jobs & Rotinas de Manutenção
 
 Documentação viva dos jobs `pg_cron` e das rotinas de manutenção do banco de dados.
-Fonte de verdade: `cron.job` / `cron.job_run_details`. Última auditoria: 24/11/2026.
+Fonte de verdade: `cron.job` / `cron.job_run_details`. Última auditoria: 14/12/2026
+(26 jobs ativos, lidos direto de `cron.job` em produção).
 
 > Para o estado real em produção rode
 > `select jobname, schedule, active from cron.job order by jobname;`.
-> Este documento reflete o que as migrations do repositório agendam.
+> As tabelas abaixo refletem o `cron.job` real (conferido em 14/12/2026); o que
+> existe só em migration, sem estar agendado, aparece marcado na própria linha.
 
 ---
 
@@ -15,11 +17,14 @@ Fonte de verdade: `cron.job` / `cron.job_run_details`. Última auditoria: 24/11/
 
 | Job | Schedule | Frequência | Alvo |
 |-----|----------|------------|------|
-| `process-job-queue` | `* * * * *` | 1 min | `public.process_job_queue(10)` → drena `job_queue` para `job-worker` |
+| `process-job-queue` | `* * * * *` | 1 min | `public.process_job_queue(20)` → drena `job_queue` para `job-worker` |
 | `check-driver-alerts` | `*/2 * * * *` | 2 min | `/functions/v1/check-driver-alerts` (Guardian System) |
 | `escalate-unacknowledged-alerts` | `*/5 * * * *` | 5 min | `/functions/v1/escalate-alerts` |
 | `lalamove_uapi_token_refresh_hourly` | `17 * * * *` | 1 h | `/functions/v1/lalamove-token-refresh` |
 | `bitrix24-process-queue-drain` | `*/5 * * * *` | 5 min | `/functions/v1/bitrix24-process-queue` — **só quando** existe linha `sync_status = 'pending'` em `bitrix24_sync` |
+| `bitrix24_rotate_tokens_hourly` | `5 * * * *` | 1 h | `/functions/v1/rotate-tokens` (jobid 51) |
+| `singu-sync-espelho` | `5 * * * *` | 1 h | `/functions/v1/singu-sync` (jobid 54) |
+| `dp-sync-espelho` | `7 6,18 * * *` | 2×/dia | `/functions/v1/dp-sync` (jobid 55) |
 
 Migrations: `20261122140000_fix_crons_dispatcher.sql` (`process-job-queue`,
 `escalate-unacknowledged-alerts`, `lalamove_uapi_token_refresh_hourly`),
@@ -46,6 +51,7 @@ Guarda de recência de 7 dias: pedidos parados há mais tempo não geram sync ne
 |-----|----------|------------|------------------|
 | `geo-jobs-refresh` | `1-59/5 * * * *` | 5 min | `public.refresh_geo_jobs()` — enfileira `eta_refresh` e `route_plan` |
 | `geo-cache-prune` | `15 3 * * *` | diário 03:15 | `DELETE FROM public.geo_cache WHERE expires_at < now()` |
+| `geo-budget-notify` | `0 */6 * * *` | 6 h | `public.geo_budget_notify_if_needed()` — avisa quando o orçamento geo estoura |
 
 Migrations: `20261121194500_geo_jobs_scheduler.sql`, `20261122130100_geo_foundation.sql:200`.
 
@@ -73,13 +79,20 @@ Migrations: `20261121194500_geo_jobs_scheduler.sql`, `20261122130100_geo_foundat
 
 | Job | Schedule | Frequência | O que remove |
 |-----|----------|------------|--------------|
-| `cleanup-old-jobs` | `0 3 * * *` | diário 03:00 | Jobs antigos da fila |
-| `daily-cleanup-with-logging` | `45 3 * * *` | diário 03:45 | Tokens de reset expirados, tentativas de login antigas, com log em `cron_job_logs` |
-| `cleanup_audit_logs_daily` | `45 3 * * *` | diário 03:45 | Audit logs fora da janela de retenção |
-| `cleanup-old-region-cache` | `50 3 * * *` | diário 03:50 | Cache de região antigo |
-| `cleanup-processing-logs` | `0 4 * * *` | diário 04:00 | `job_queue_processing_log` antigo |
-| `cleanup-old-cron-logs` | `15 4 * * 0` | domingo 04:15 | `cron_job_logs` com mais de 30 dias |
+| `cleanup_observability_logs_daily` | `15 3 * * *` | diário 03:15 | `public.cleanup_old_observability_logs(30, 14)` (jobid 7) |
+| `daily-cleanup-with-logging` | `45 3 * * *` | diário 03:45 | `public.run_daily_cleanup_with_logging()` — tokens de reset expirados e tentativas de login antigas, com registro em `cron_job_logs` |
+| `cleanup_audit_logs_daily` | `45 3 * * *` | diário 03:45 | `public.cleanup_old_audit_logs()` — audit logs fora da janela de retenção (jobid 8) |
+| `cleanup-old-region-cache` | `50 3 * * *` | diário 03:50 | `public.cleanup_old_region_cache(90)` — cache de região com mais de 90 dias |
+| `cleanup_processing_logs_daily` | `35 3 * * *` | diário 03:35 | `public.cleanup_processing_logs()` — `job_queue_processing_log` com mais de 7 dias (jobid 50) |
+| `cleanup-old-cron-logs` | `15 4 * * 0` | domingo 04:15 | `public.cleanup_old_cron_logs()` — `cron_job_logs` com mais de 30 dias |
 | `web-vitals-retencao` | `30 4 * * *` | diário 04:30 | `public.limpar_web_vitals_antigas()` — beacons de Web Vitals com mais de 90 dias |
+| `notification_messages_scrub_bodies` | `25 4 * * *` | diário 04:25 | `public.notification_messages_scrub_bodies(90)` — corpo das mensagens com mais de 90 dias (jobid 30) |
+| `webhook-events-retencao` | `40 4 * * *` | diário 04:40 | `public.limpar_webhook_events_antigos()` (jobid 57) |
+
+`cleanup-old-jobs` (`0 3 * * *`, "jobs antigos da fila") **não existe** em
+`cron.job` — foi substituído por `cleanup_processing_logs_daily`. O nome antigo
+`cleanup-processing-logs` também não existe: o real é
+`cleanup_processing_logs_daily`, com schedule `35 3 * * *` e não `0 4 * * *`.
 
 Migration de `web-vitals-retencao`: `20261219093100_cron_web_vitals_retencao.sql`.
 A função nasceu em `20261219093000_web_vitals.sql` com o comentário "(cron diario)",
@@ -89,6 +102,7 @@ mas nenhuma migration a agendava — `public.web_vitals` crescia sem limite.
 
 | Job | Schedule | Frequência | Função executada |
 |-----|----------|------------|------------------|
+| `rollup-contract-version-usage` | `30 0 3 * *` | diário 03:30 | `public.rollup_contract_version_usage(90)` — consolida o uso por versão de contrato (jobid 3) |
 | `provision-tracking-partitions` | `5 0 1 * *` | dia 1 de cada mês, 00:05 | `public.provision_tracking_partitions()` |
 | `prune-tracking-partitions` | `20 0 2 * *` | dia 2 de cada mês, 00:20 | `public.prune_tracking_events_partitions(6)` |
 

@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { AlertTriangle, CheckCircle2, Clock, Sparkles, Trash2 } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Clock, Pencil, Sparkles, Trash2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -21,12 +21,14 @@ import { severityConfig, typeIcons, typeLabels } from './incidentLabels';
 interface IncidentDesktopTableProps {
   incidents: (Incident & WithMatches<Incident>)[];
   onResolve: (incident: Incident) => void;
+  onEdit: (incident: Incident) => void;
   onDelete: (id: string) => void;
 }
 
 export function IncidentDesktopTable({
   incidents,
   onResolve,
+  onEdit,
   onDelete,
 }: IncidentDesktopTableProps) {
   return (
@@ -123,6 +125,15 @@ export function IncidentDesktopTable({
                             <CheckCircle2 className="w-4 h-4" />
                           </Button>
                         )}
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          aria-label="Editar incidente"
+                          className="text-muted-foreground hover:text-foreground hover:bg-primary/10"
+                          onClick={() => onEdit(incident)}
+                        >
+                          <Pencil className="w-4 h-4" />
+                        </Button>
                         <Button
                           size="sm"
                           variant="ghost"

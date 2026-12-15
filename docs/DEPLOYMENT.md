@@ -89,16 +89,55 @@ supabase secrets list
 
 ## Rollback
 
-### Via Git
+Cada peça tem um caminho próprio — não existe "rollback do sistema" num botão só. A ordem abaixo é a
+de menor risco: front primeiro (mais rápido e reversível), banco por último (só para frente).
+
+### Front (Vercel) — promover o deploy anterior
+
+Não precisa de commit. O Vercel guarda os deploys anteriores e o alias de produção pode apontar de volta:
+
 ```bash
-git revert HEAD
-git push origin main
+# lista os deploys do projeto e pega a URL do anterior que estava bom
+npx vercel ls lalamove-v2-pro
+# devolve o alias de produção para aquele deploy
+npx vercel rollback <url-do-deploy-anterior>
 ```
 
-### Via Lovable UI
-1. Acessar "Deployments"
-2. Selecionar versão anterior
-3. "Redeploy"
+No painel: projeto `lalamove-v2-pro` > *Deployments* > no deploy anterior, menu `⋯` > **Promote to
+Production** (ou **Instant Rollback**). O alias `lalamove-v2.vercel.app` passa a servir o build antigo em
+poucos segundos, sem rebuild.
+
+### Edge functions — reverter o commit e deixar o workflow republicar
+
+`deploy-edges.yml` publica **todas** as funções a partir do commit que disparou o `push` em `main`.
+Então o rollback correto é reverter o commit que quebrou a função:
+
+```bash
+git revert <sha-do-commit-da-edge>
+git push origin main          # deploy-edges.yml republica todas as edges a partir do novo HEAD
+```
+
+Verificação (o que prova que voltou): `supabase functions list --project-ref iecgydonctmabiijadsf` mostra
+a `version` nova e a função responde no formato antigo.
+
+Republicar **um SHA antigo sem reverter a `main`** exige token do Supabase na máquina
+(`supabase functions deploy <nome> --project-ref iecgydonctmabiijadsf` a partir de um worktree no SHA
+anterior) — caminho manual, não automatizado no repo. Prefira o revert: o `main` continua sendo a fonte
+de verdade e ninguém esquece a função publicada à mão.
+
+### Migrations — só para frente
+
+Não há rollback de migration: uma migration aplicada fica no ledger
+(`supabase_migrations.schema_migrations`) e o `apply-migrations.yml` roda cada arquivo em transação
+própria. Para desfazer um efeito, escreva **outra** migration que reverte o DDL (drop da coluna/tabela,
+`CREATE OR REPLACE` da function anterior) e aplique pelo mesmo caminho (`workflow_dispatch` com `files`).
+Antes de qualquer DDL destrutivo, faça backup (`make backup`).
+
+### Via Git (o que o revert NÃO faz)
+
+`git revert` restaura o código; ele **não** desfaz migration aplicada nem deploy já promovido. Depois do
+revert, confirme: (a) o run de `deploy-edges.yml` ficou verde, (b) o Vercel promoveu o build novo,
+(c) o ledger não ganhou migration inesperada.
 
 ## Checklist Pós-Deploy
 

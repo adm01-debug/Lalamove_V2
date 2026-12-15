@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { AlertTriangle, CheckCircle2, Clock, Trash2 } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Clock, Pencil, Trash2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -15,6 +15,7 @@ interface IncidentMobileListProps {
   incidents: (Incident & WithMatches<Incident>)[];
   searchQuery: string;
   onResolve: (incident: Incident) => void;
+  onEdit: (incident: Incident) => void;
   onDelete: (id: string) => void;
 }
 
@@ -22,6 +23,7 @@ export function IncidentMobileList({
   incidents,
   searchQuery,
   onResolve,
+  onEdit,
   onDelete,
 }: IncidentMobileListProps) {
   return (
@@ -113,6 +115,15 @@ export function IncidentMobileList({
                           <CheckCircle2 className="w-3.5 h-3.5" />
                         </Button>
                       )}
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        aria-label="Editar incidente"
+                        className="text-muted-foreground hover:text-foreground hover:bg-primary/10 h-7 w-7 p-0"
+                        onClick={() => onEdit(incident)}
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
+                      </Button>
                       <Button
                         size="sm"
                         variant="ghost"
