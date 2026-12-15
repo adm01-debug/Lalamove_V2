@@ -59,6 +59,7 @@ import {
 import { corsFor } from "../_shared/cors.ts";
 import { isFallbackChannelSuportado } from "./fallback-channels.ts";
 import { escalacaoAutorizada, isServiceRoleCaller } from "./escalation.ts";
+import { payloadDoReenvio } from "./quiet-hours-payload.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
 /** Arredonda o resultado de um envio para o status persistido em `order_geo_events`. */
@@ -230,7 +231,13 @@ serve(async (req) => {
           // Repassa o corpo validado inteiro: remontar campo a campo perdia
           // `recipients` (contrato v2), `dedup_key`, `skip_dedup` e `channels`,
           // então o aviso reenfileirado saía só para os destinatários fixos.
-          payload: { ...validation.data, metadata },
+          // Item 763: o worker reenvia como `service_role`, então `recipients`
+          // ad-hoc de chamador comum não podem viajar no payload.
+          payload: payloadDoReenvio(
+            validation.data as Record<string, unknown>,
+            metadata as Record<string, unknown>,
+            isServiceRoleCaller(req),
+          ),
           priority: 3,
           max_attempts: 3,
           dedup_key: `deferred:${alert_id}`,

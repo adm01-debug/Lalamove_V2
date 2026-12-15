@@ -4,6 +4,7 @@ import { logger } from "../_shared/logger.ts";
 import { persistOrderCoordinates, stopsCoords } from './coordinates.ts';
 import { upsertDriverPosition } from './driverPosition.ts';
 import { geocodeOrderFallback } from './geocode-fallback.ts';
+import { AUTH_FAILURE_LABEL, isAuthFailureStatus } from './authFailure.ts';
 import {
   authorizationHeader,
   bodyForSignature,
@@ -18,12 +19,14 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
+import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 
 import { corsFor } from "../_shared/cors.ts";
 import { checkNetworkAccess, mensagemDeRecusa, type NetworkAccess } from "../_shared/networkGuard.ts";
 import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 import { normalizePhone } from "../_shared/phone.ts";
+import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { mapLalamoveStatus } from "../_shared/orderStatus.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
@@ -122,6 +125,8 @@ interface ApiResult {
   attempts?: number;
   /** Cancelamento: pedido cancelado na Lalamove mas gravacao local falhou. */
   warning?: string;
+  /** Etapa 28/item 808: credencial recusada — nao e indisponibilidade. */
+  auth_failure?: boolean;
   db_sync?: boolean;
 }
 
@@ -170,6 +175,47 @@ export async function fetchComTimeout(
  */
 const isRetryableStatus = (status: number): boolean =>
   status === 429 || status === 500 || status === 502 || status === 503 || status === 504;
+
+/**
+ * Alerta de credencial recusada (Etapa 28). Antes so o `lalamove-gateway`
+ * avisava, e os fluxos de pedido falam direto com esta edge — sem isto, chave
+ * revogada aparecia como "Lalamove indisponivel" e ninguem era avisado.
+ */
+async function raiseAuthFailureAlert(context: {
+  method: string;
+  endpoint: string;
+  detail: string;
+  requestId: string;
+}): Promise<void> {
+  try {
+    const { data, error } = await adminDb.rpc('claim_alert_notification', {
+      p_dedup_key: 'lalamove_auth_failure:lalamove-api',
+      p_alert_type: 'INTEGRATION_FAILURE',
+      p_window_seconds: 900,
+    });
+    if (error) {
+      logger.error('[lalamove-api] dedup do alerta de credencial falhou', error.message);
+      return;
+    }
+    const shouldSend = Array.isArray(data) ? data[0]?.should_send : undefined;
+    if (!shouldSend) return;
+
+    await adminDb.from('alerts').insert({
+      type: 'INTEGRATION_FAILURE',
+      severity: 'CRITICAL',
+      title: 'Falha de autenticação Lalamove (lalamove-api)',
+      message: `A ação "${context.method} ${context.endpoint}" falhou por autenticação: ${context.detail}. Renove LALAMOVE_API_KEY e LALAMOVE_API_SECRET.`,
+      metadata: {
+        subtype: 'LALAMOVE_AUTH_FAILURE',
+        target: 'lalamove-api',
+        action: `${context.method} ${context.endpoint}`,
+        request_id: context.requestId,
+      },
+    });
+  } catch (err) {
+    logger.error('[lalamove-api] alerta de credencial falhou', err);
+  }
+}
 
 async function lalamoveRequest(
   method: string,
@@ -258,6 +304,35 @@ let lastError = '';
 
         lastError = errorDetail;
         lastStatus = response.status;
+
+        // Etapa 28/item 808: credencial recusada nao e indisponibilidade —
+        // repetir nao conserta chave revogada, so queima cota e esconde a acao
+        // necessaria. Para aqui, avisa e devolve o rotulo de credencial.
+        if (isAuthFailureStatus(response.status, responseText)) {
+          const detalhe = `HTTP ${response.status}: ${errorDetail}`.slice(0, 500);
+          logger.error(`[lalamove-api] credencial recusada em ${method} ${endpoint}: ${detalhe}`);
+          await raiseAuthFailureAlert({
+            method,
+            endpoint,
+            detail: detalhe,
+            requestId,
+          });
+          persistRateLimit({
+            method,
+            endpoint,
+            status: response.status,
+            attempts: attempt,
+            requestId,
+            headers: rateLimits,
+          });
+          return {
+            error: AUTH_FAILURE_LABEL,
+            status: response.status,
+            rateLimits,
+            attempts: attempt,
+            auth_failure: true,
+          };
+        }
 
         // Retry only on transient statuses and if attempts remain.
         if (isRetryableStatus(response.status) && attempt < maxAttempts) {
@@ -1172,6 +1247,14 @@ serve(async (req) => {
           // 'CANCELLED' (dois L) — 'CANCELED' (grafia da API v3) e rejeitado com
           // 22P02 e o UPDATE inteiro voltava atras. Ver statusMap acima e
           // lalamove-webhook/index.ts, que ja traduzem a grafia.
+          // 843: o aviso ao motorista depende de quem estava dirigindo o pedido.
+          // Leitura separada porque `.update().select()` bate na RLS (item 856).
+          const { data: pedidoCancelado } = await supabase
+            .from('lalamove_orders')
+            .select('id, driver_id')
+            .eq('lalamove_id', cancelOrderId)
+            .maybeSingle();
+
           const { error: cancelUpdateError } = await supabase
             .from('lalamove_orders')
             .update({
@@ -1212,6 +1295,118 @@ serve(async (req) => {
               warning: 'Pedido cancelado na Lalamove, mas a gravacao local falhou; a reconciliacao corrige no proximo sync.',
               db_sync: false,
             };
+          } else {
+            const pedido = pedidoCancelado as { id?: string | null; driver_id?: string | null } | null;
+            const pedidoId = pedido?.id ?? null;
+            const motoristaId = pedido?.driver_id ?? null;
+
+            // 843: cancelar pelo painel nao avisava o motorista — ele seguia para
+            // uma coleta que nao existia mais. Aviso pelo motor de mensageria
+            // (rota do banco: WhatsApp via Zapp, SMS como reserva).
+            if (motoristaId) {
+              try {
+                const aviso = await notifyDriver(supabase, {
+                  event: 'ORDER_CANCELLED',
+                  driverId: motoristaId,
+                  orderId: pedidoId,
+                  variables: { cancellation_reason: cancellationReason },
+                });
+                logger.log('Cancel: aviso ao motorista', {
+                  orderId: cancelOrderId,
+                  outcome: aviso.outcome,
+                  reason: aviso.reason,
+                  channel: aviso.channel,
+                });
+              } catch (erro) {
+                logger.error('Cancel: aviso ao motorista falhou', {
+                  orderId: cancelOrderId,
+                  erro: String(erro),
+                });
+              }
+            }
+
+            try {
+              await supabase.from('alerts').insert({
+                type: 'ORDER_CANCELLED',
+                severity: 'WARNING',
+                title: 'Pedido cancelado pelo painel',
+                message: `Pedido ${cancelOrderId} cancelado pelo painel. Motivo: ${cancellationReason}` +
+                  (cancellationNotes ? ` — ${cancellationNotes}` : ''),
+                driver_id: motoristaId,
+                metadata: {
+                  lalamove_id: cancelOrderId,
+                  cancellation_reason: cancellationReason,
+                  cancelled_by: cancelledBy,
+                  driver_id: motoristaId,
+                  db_sync: true,
+                },
+              });
+            } catch (_) { /* o alerta e best-effort; o cancelamento ja aconteceu */ }
+          }
+
+          // Cancelamento feito no painel nao passava pelos avisos: o webhook
+          // avisa motorista e equipe em efeitoCancelled, mas quando o operador
+          // cancelava aqui o motorista seguia para uma coleta que nao existia
+          // mais e ninguem da equipe ficava sabendo.
+          try {
+            const { data: cancelOrderRow } = await supabase
+              .from('lalamove_orders')
+              .select('id, customer_name, driver_id')
+              .eq('lalamove_id', cancelOrderId)
+              .maybeSingle();
+            const cancelRow = cancelOrderRow as
+              { id: string; customer_name: string | null; driver_id: string | null } | null;
+            const avisoMensagem =
+              `Pedido ${cancelOrderId} para ${cancelRow?.customer_name || 'cliente'} cancelado no painel. ` +
+              `Motivo: ${cancellationNotes || cancellationReason}`;
+
+            const { data: cancelAlert } = await supabase
+              .from('alerts')
+              .insert({
+                type: 'ORDER_CANCELLED',
+                severity: 'WARNING',
+                title: 'Pedido Cancelado',
+                message: avisoMensagem,
+                driver_id: cancelRow?.driver_id ?? null,
+                order_id: cancelRow?.id ?? null,
+              })
+              .select('id')
+              .single();
+
+            if (cancelAlert) {
+              // Mesmo contrato v1 de send-notification usado pelo webhook.
+              await fetch(`${Deno.env.get('SUPABASE_URL')}/functions/v1/send-notification`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`,
+                },
+                body: JSON.stringify({
+                  alert_id: (cancelAlert as { id: string }).id,
+                  type: 'ORDER_CANCELLED',
+                  severity: 'WARNING',
+                  title: 'Pedido Cancelado',
+                  message: avisoMensagem,
+                  driver_id: cancelRow?.driver_id ?? null,
+                  order_id: cancelRow?.id ?? null,
+                }),
+              });
+            }
+
+            if (cancelRow?.driver_id) {
+              const aviso = await notifyDriver(supabase, {
+                event: 'ORDER_CANCELLED',
+                driverId: cancelRow.driver_id,
+                orderId: cancelRow.id,
+              });
+              logger.log(
+                `Cancel: aviso ORDER_CANCELLED ao motorista: ${aviso.outcome}` +
+                `${aviso.reason ? ` (${aviso.reason})` : ''}`,
+              );
+            }
+          } catch (avisoError) {
+            // Aviso e acessorio: nunca pode desfazer um cancelamento ja feito.
+            logger.error('Cancel: aviso ao motorista/equipe falhou', avisoError);
           }
         }
         break;

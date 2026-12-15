@@ -1,4 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
+import { exigirLinhasGravadas } from '@/lib/writeGuard';
 import { supabase } from '@/integrations/supabase/client';
 import { qk } from '@/lib/queryKeys';
 
@@ -122,24 +124,28 @@ async function reprocessWebhook(id: string): Promise<void> {
 }
 
 async function markAsProcessed(id: string): Promise<void> {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('webhook_events')
     .update({ 
       processed: true, 
       processed_at: new Date().toISOString() 
     })
-    .eq('id', id);
+    .eq('id', id)
+    .select('id');
 
   if (error) throw error;
+  exigirLinhasGravadas(data, 'marcar este evento como processado');
 }
 
 async function deleteWebhook(id: string): Promise<void> {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('webhook_events')
     .delete()
-    .eq('id', id);
+    .eq('id', id)
+    .select('id');
 
   if (error) throw error;
+  exigirLinhasGravadas(data, 'excluir este evento');
 }
 
 async function fetchEventTypes(): Promise<string[]> {
@@ -198,6 +204,9 @@ export function useMarkWebhookProcessed() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: qk.webhookEvents.all() });
     },
+    onError: (error) => {
+      toast.error(error.message);
+    },
   });
 }
 
@@ -208,6 +217,9 @@ export function useDeleteWebhook() {
     mutationFn: deleteWebhook,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: qk.webhookEvents.all() });
+    },
+    onError: (error) => {
+      toast.error(error.message);
     },
   });
 }

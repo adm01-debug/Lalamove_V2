@@ -90,7 +90,7 @@ describe('OrdersTable - selo de Guardian', () => {
 
   // QA-125: o limiar configurado era lido como desvio medido.
   it('nao marca Motorista Parado so porque o limiar configurado passa de 15 min', () => {
-    const o = pedido({ status: 'ON_GOING', vehicleType: 'CAR', stalled_threshold_minutes: 30 });
+    const o = pedido({ status: 'ON_GOING', vehicleType: 'CAR', stalledThresholdMinutes: 30 });
     render(<OrdersTable orders={[o]} alerts={[]} />);
     expect(screen.queryByText('Motorista Parado')).toBeNull();
   });
