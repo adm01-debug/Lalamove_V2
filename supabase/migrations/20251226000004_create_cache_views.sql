@@ -1,0 +1,7 @@
+-- Reconciliacao de historico (nao executa DDL).
+--
+-- Versao aplicada direto no banco antes de existir arquivo no repositorio. O ledger de producao
+-- registra a versao sem nenhum statement, e o SQL original foi aposentado em
+-- supabase/migrations/_superseded/ (referenciava a modelagem antiga orders/delivery_value).
+--
+-- Substituida por: supabase/migrations/20261122090000_cache_system_backend.sql
