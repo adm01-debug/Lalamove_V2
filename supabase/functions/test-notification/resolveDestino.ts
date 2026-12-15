@@ -1,6 +1,6 @@
 import type { WebhookLookupClient } from "./webhook.ts";
 
-export type Canal = "whatsapp" | "email" | "slack" | "zapp" | "n8n";
+export type Canal = "whatsapp" | "email" | "slack" | "zapp" | "zapp_grupo" | "n8n";
 
 type ColunasAlerta = {
   whatsapp_numbers: string[] | null;
@@ -61,7 +61,7 @@ async function lerAlerta(
     ? "email_addresses"
     : channel === "slack"
     ? "slack_channels"
-    : channel === "zapp"
+    : channel === "zapp" || channel === "zapp_grupo"
     ? "zapp_recipients"
     : null;
   if (!coluna) return [];

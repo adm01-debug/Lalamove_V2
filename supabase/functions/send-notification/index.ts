@@ -61,10 +61,7 @@ import {
   isServiceRoleCaller,
   skipDedupAutorizado,
 } from "./escalation.ts";
-import {
-  aplicarNomeDoContato,
-  payloadDoReenvio,
-} from "./quiet-hours-payload.ts";
+import { aplicarNomeDoContato } from "./quiet-hours-payload.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 import { remetenteObrigatorio } from "../_shared/emailSender.ts";
 
