@@ -2,8 +2,26 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { QueryState } from '@/components/ui/query-state';
-import { useQueueStatistics, useJobQueue, useRetryJob, useProcessQueue } from '@/hooks/useJobQueue';
-import { AlertCircle, CheckCircle2, Clock, Loader2, RefreshCw } from 'lucide-react';
+import { useQueueStatistics, useJobQueue, useRetryJob, useProcessQueue, useAddJob, JOB_TYPES, type JobType } from '@/hooks/useJobQueue';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { AlertCircle, CheckCircle2, Clock, Loader2, Plus, RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import {
@@ -21,7 +39,49 @@ export default function JobQueuePage() {
   const { data: jobs, isLoading: jobsLoading, refetch, isError: jobsError } = useJobQueue(selectedStatus, 100);
   const { retryJob } = useRetryJob();
   const { processQueue } = useProcessQueue();
+  const { addJob } = useAddJob();
   const [refreshing, setRefreshing] = useState(false);
+
+  // Formulario de enfileirar job: antes nao existia, e o hook que criava job
+  // (useAddJob) nunca era usado — ficava sem tela. Item 857.
+  const [enfileirarAberto, setEnfileirarAberto] = useState(false);
+  const [novoTipo, setNovoTipo] = useState<string>('notification');
+  const [novaPrioridade, setNovaPrioridade] = useState('5');
+  const [novoPayload, setNovoPayload] = useState('{}');
+  const [enfileirando, setEnfileirando] = useState(false);
+
+  const handleEnfileirar = async () => {
+    let payload: unknown;
+    try {
+      payload = JSON.parse(novoPayload);
+    } catch {
+      toast.error('O conteúdo do job precisa ser um JSON válido');
+      return;
+    }
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+      toast.error('O conteúdo do job precisa ser um objeto JSON');
+      return;
+    }
+    const prioridade = Number(novaPrioridade);
+    if (!Number.isInteger(prioridade) || prioridade < 1 || prioridade > 10) {
+      toast.error('A prioridade precisa ser um número entre 1 e 10');
+      return;
+    }
+
+    setEnfileirando(true);
+    try {
+      await addJob(novoTipo as JobType, payload as Record<string, unknown>, prioridade);
+      toast.success('Job enfileirado');
+      setEnfileirarAberto(false);
+      setNovoPayload('{}');
+      refetch();
+    } catch (error) {
+      // A RPC devolve o motivo real (sem_permissao, tipo_invalido, payload_invalido).
+      toast.error(error instanceof Error ? error.message : 'Erro ao enfileirar o job');
+    } finally {
+      setEnfileirando(false);
+    }
+  };
 
   const handleRetryJob = async (jobId: string) => {
     try {
@@ -29,7 +89,9 @@ export default function JobQueuePage() {
       toast.success('Job marcado para retry');
       refetch();
     } catch (error) {
-      toast.error('Erro ao fazer retry do job');
+      // Antes a tela dizia sempre "Erro ao fazer retry": o motivo (sem permissao,
+      // job em andamento) nunca chegava ao operador.
+      toast.error(error instanceof Error ? error.message : 'Erro ao fazer retry do job');
     }
   };
 
@@ -67,6 +129,8 @@ export default function JobQueuePage() {
       webhook: 'bg-accent/10 text-accent border-accent',
       notification: 'bg-info/10 text-info border-info',
       evaluation: 'bg-warning/10 text-warning border-warning',
+      bitrix_sync: 'bg-primary/10 text-primary border-primary',
+      bitrix_activity: 'bg-primary/10 text-primary border-primary',
       sync_bitrix24: 'bg-primary/10 text-primary border-primary',
       cleanup: 'bg-muted text-muted-foreground border-border',
     };
@@ -120,15 +184,79 @@ export default function JobQueuePage() {
             Monitoramento e gerenciamento da fila assíncrona
           </p>
         </div>
-        <Button onClick={handleRefresh} disabled={refreshing} variant="outline" title="Recarrega as estatisticas e a lista do banco">
-          {refreshing ? (
-            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-          ) : (
-            <RefreshCw className="w-4 h-4 mr-2" />
-          )}
-          Atualizar
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button onClick={() => setEnfileirarAberto(true)} title="Cria um job manual na fila (admin ou gerente)">
+            <Plus className="w-4 h-4 mr-2" />
+            Enfileirar job
+          </Button>
+          <Button onClick={handleRefresh} disabled={refreshing} variant="outline" title="Recarrega as estatisticas e a lista do banco">
+            {refreshing ? (
+              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+            ) : (
+              <RefreshCw className="w-4 h-4 mr-2" />
+            )}
+            Atualizar
+          </Button>
+        </div>
       </div>
+
+      <Dialog open={enfileirarAberto} onOpenChange={setEnfileirarAberto}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Enfileirar job</DialogTitle>
+            <DialogDescription>
+              O job entra como pendente e é processado pelo job-worker, igual a um job criado por evento.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="job-tipo">Tipo</Label>
+              <Select value={novoTipo} onValueChange={setNovoTipo}>
+                <SelectTrigger id="job-tipo">
+                  <SelectValue placeholder="Tipo do job" />
+                </SelectTrigger>
+                <SelectContent>
+                  {JOB_TYPES.map((tipo) => (
+                    <SelectItem key={tipo} value={tipo}>
+                      {tipo}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="job-prioridade">Prioridade (1 = mais urgente, 10 = menos)</Label>
+              <Input
+                id="job-prioridade"
+                type="number"
+                min={1}
+                max={10}
+                value={novaPrioridade}
+                onChange={(e) => setNovaPrioridade(e.target.value)}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="job-payload">Conteúdo (JSON)</Label>
+              <Textarea
+                id="job-payload"
+                rows={6}
+                className="font-mono text-xs"
+                value={novoPayload}
+                onChange={(e) => setNovoPayload(e.target.value)}
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setEnfileirarAberto(false)} disabled={enfileirando}>
+              Cancelar
+            </Button>
+            <Button onClick={handleEnfileirar} disabled={enfileirando}>
+              {enfileirando ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
+              Enfileirar
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* Statistics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
