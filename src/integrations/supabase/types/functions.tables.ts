@@ -392,21 +392,6 @@ export type functions_t = {
         Returns: boolean
       }
       mark_job_processing: { Args: { p_job_id: string }; Returns: boolean }
-      get_performance_por_periodo: {
-        Args: { p_from: string; p_to: string }
-        Returns: {
-          total: number
-          completed: number
-          cancelled: number
-          measured: number
-          on_time: number
-          avg_duration_minutes: number | null
-          avg_delay_minutes: number | null
-          total_cost: number
-          pod_required: number
-          pod_received: number
-        }[]
-      }
       mcp_exec: { Args: { max_rows?: number; sql: string }; Returns: Json }
       mcp_exec_many: {
         Args: { max_rows?: number; statements: string[] }
@@ -528,6 +513,21 @@ export type functions_t = {
       use_reset_token: {
         Args: { p_ip_address?: unknown; p_token_hash: string }
         Returns: boolean
+      }
+      get_performance_por_periodo: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          total: number
+          completed: number
+          cancelled: number
+          measured: number
+          on_time: number
+          avg_duration_minutes: number | null
+          avg_delay_minutes: number | null
+          total_cost: number | null
+          pod_required: number
+          pod_received: number
+        }[]
       }
       web_vitals_resumo: {
         Args: { _horas?: number }
