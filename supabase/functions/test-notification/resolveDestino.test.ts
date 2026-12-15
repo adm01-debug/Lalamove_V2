@@ -99,6 +99,18 @@ Deno.test("canal n8n nao passa pela checagem de destinatario", async () => {
   assertEquals(calls.length, 0);
 });
 
+Deno.test("canal zapp checa destinatario contra zapp_recipients", async () => {
+  const { client, calls } = fake([
+    { zapp_recipients: ["+5511999990000", "120363000000000000@g.us"] },
+  ]);
+  assertEquals(
+    await resolveDestino(client, "X", "zapp", ["120363000000000000@g.us"]),
+    { ok: true, recipients: ["120363000000000000@g.us"] },
+  );
+  assertEquals(calls[1], "select:zapp_recipients");
+  assertEquals((await resolveDestino(fake(null).client, "X", "zapp", ["+5511999990000"])).ok, false);
+});
+
 Deno.test("alerta com mais de uma linha por canal: uniao das linhas e aceita", async () => {
   const { client } = fake([
     { whatsapp_numbers: ["+5511999990000"] },
