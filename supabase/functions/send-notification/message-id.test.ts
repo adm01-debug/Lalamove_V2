@@ -57,3 +57,19 @@ Deno.test("etapa 86: sem pedido a correlação usa o telefone", () => {
     "DRIVER_DELAYED:5541999998888:driver:whatsapp",
   );
 });
+
+Deno.test("item 4 da #1088: dois alertas do mesmo tipo no mesmo pedido não viram duplicate", () => {
+  // Sem o id do alerta o segundo aviso voltava `duplicate` do Zapp e contava
+  // como sucesso sem nunca ter saído.
+  assertNotEquals(
+    buildClientMessageId({ ...base, alertId: "alert-1" }),
+    buildClientMessageId({ ...base, alertId: "alert-2" }),
+  );
+});
+
+Deno.test("item 4 da #1088: reenvio do mesmo alerta mantém o id", () => {
+  assertEquals(
+    buildClientMessageId({ ...base, alertId: "alert-1" }),
+    buildClientMessageId({ ...base, alertId: "alert-1" }),
+  );
+});
