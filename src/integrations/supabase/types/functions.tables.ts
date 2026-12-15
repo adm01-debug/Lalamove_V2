@@ -514,6 +514,21 @@ export type functions_t = {
         Args: { p_ip_address?: unknown; p_token_hash: string }
         Returns: boolean
       }
+      get_performance_por_periodo: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          total: numbe
+          completed: numbe
+          cancelled: numbe
+          measured: numbe
+          on_time: numbe
+          avg_duration_minutes: number | null
+          avg_delay_minutes: number | null
+          total_cost: number | null
+          pod_required: numbe
+          pod_received: numbe
+        }[]
+      }
       web_vitals_resumo: {
         Args: { _horas?: number }
         Returns: {

@@ -2,7 +2,13 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { startOfDay, endOfDay, subDays } from 'date-fns';
 import { logger } from '@/utils/logger';
 import { useRegionResolution, type Coord } from '@/hooks/useRegionResolver';
-import { DEFAULT_FILTERS, type AdvancedReportFilters, type OrderRow } from './advancedReports/tipos';
+import {
+  DEFAULT_FILTERS,
+  type AdvancedReportFilters,
+  type ComparisonSummary,
+  type OrderRow,
+  type PerformanceSummary,
+} from './advancedReports/tipos';
 import { fetchPeriodRange } from './advancedReports/fetchPeriodRange';
 import { fetchPerformance } from './advancedReports/fetchPerformance';
 import {
