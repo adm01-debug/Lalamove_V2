@@ -1,20 +1,24 @@
-import { useCallback } from 'react';
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { SaidaProtegidaProvider, useSaidaProtegida } from '../saida-protegida';
 import { useBloqueioDeSaida } from '@/hooks/useDirtyTracker';
 
 function Tela({ sujo, aoDescartar }: { sujo: boolean; aoDescartar: () => void }) {
-  // A tela real passa o `descartar` memoizado (useCallback/const); inline faria
-  // o efeito do hook re-registrar a cada render, que nao e o caso de uso.
-  const descartar = useCallback(aoDescartar, [aoDescartar]);
-  useBloqueioDeSaida(sujo, descartar);
+  (window as any).__probe = () => console.log("PROBE CALLS", (aoDescartar as any).mock?.calls?.length, aoDescartar === aoDescartar);
+  useBloqueioDeSaida(sujo, aoDescartar);
   const { sairPara } = useSaidaProtegida();
+  const [contador, setContador] = useState(0);
   return (
-    <button type="button" onClick={() => sairPara('/outra')}>
-      ir para outra
-    </button>
+    <>
+      <button type="button" onClick={() => sairPara('/outra')}>
+        ir para outra
+      </button>
+      <button type="button" onClick={() => setContador((c) => c + 1)}>
+        redesenhar {contador}
+      </button>
+    </>
   );
 }
 
@@ -62,17 +66,25 @@ describe('SaidaProtegidaProvider (item 278)', () => {
     expect(descartar).not.toHaveBeenCalled();
   });
 
-  it('sair sem salvar descarta o formulario e conclui a navegacao', () => {
+  it('sair sem salvar descarta o formulario e conclui a navegacao', async () => {
     const descartar = montar(true);
-    console.log('MOCK', typeof descartar, descartar._isMockFunction);
+    (globalThis as any).__dbg = () => (window as any).__probe?.();
     fireEvent.click(screen.getByRole('button', { name: /ir para outra/i }));
     fireEvent.click(screen.getByRole('button', { name: /sair sem salvar/i }));
-    console.log('MOCK RESULT', descartar.mock.calls.length);
-    // O AlertDialogAction fecha o proprio alerta ao clicar e o provider so
-    // descarta se ele ainda estiver aberto — o aviso continua na tela ate o
-    // usuario decidir, entao aqui a confirmacao vem pelo onDescartar.
-    expect(descartar).toHaveBeenCalledTimes(1);
-    expect(screen.getByText('estou em /outra')).toBeTruthy();
+    // O `AlertDialogAction` e um `Close` do Radix: o alerta sai do DOM antes de
+    // rodar o `onClick`, entao o provider le o "descartar" da tela pelo registro
+    // em ref, nao pelo estado do React (que ainda estaria no render antigo).
+    await waitFor(() => expect(descartar).toHaveBeenCalledTimes(1));
+    expect(await screen.findByText('estou em /outra')).toBeTruthy();
+  });
+
+  it('continuar editando nao navega e libera a escolha de novo', async () => {
+    montar(true);
+    fireEvent.click(screen.getByRole('button', { name: /ir para outra/i }));
+    fireEvent.click(screen.getByRole('button', { name: /continuar editando/i }));
+    await waitFor(() => expect(screen.queryByText(/sair desta tela/i)).toBeNull());
+    fireEvent.click(screen.getByRole('button', { name: /ir para outra/i }));
+    expect(await screen.findByText(/sair desta tela/i)).toBeTruthy();
   });
 
   it('tela que deixou de estar suja libera a saida', () => {

@@ -73,9 +73,7 @@ export function useBloqueioDeSaida(
   // Sem cleanup: trocar de tela desmonta esta tela antes da confirmacao
   // resolver, e limpar a ref aqui deixaria o aviso sem o que descartar.
   useEffect(() => {
-    console.log('REG', sujo, Boolean(registro));
     if (!registro) return;
-    console.log('SET', sujo);
     // eslint-disable-next-line react-hooks/immutability -- `registro` e uma ref do provider, nao estado
     registro.atual = sujo
       ? () => {
