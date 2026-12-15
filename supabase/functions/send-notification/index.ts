@@ -66,6 +66,7 @@ import { isFallbackChannelSuportado } from "./fallback-channels.ts";
 import { escalacaoAutorizada, isServiceRoleCaller, skipDedupAutorizado } from "./escalation.ts";
 import { payloadDoReenvio } from "./quiet-hours-payload.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { remetenteObrigatorio } from "../_shared/emailSender.ts";
 
 /** Arredonda o resultado de um envio para o status persistido em `order_geo_events`. */
 function geoDeliveryStatus(results: Array<{ success: boolean }>): string {
@@ -1634,7 +1635,7 @@ async function sendEmail(
         "Authorization": `Bearer ${resendKey}`,
       },
       body: JSON.stringify({
-        from: Deno.env.get("EMAIL_FROM") || "Alertas <noreply@resend.dev>",
+        from: remetenteObrigatorio(),
         to: [email],
         subject: `[${severity}] ${title}`,
         html,

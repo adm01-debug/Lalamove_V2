@@ -669,6 +669,10 @@ async function syncOrderToDatabase(
     updated_at: new Date().toISOString(),
   };
 
+  // Item 840: `getDriver` e a unica chamada que traz `location`; sem ler
+  // daqui a posicao do motorista nunca chegava ao banco.
+  let posicao = lerPosicao(null);
+
   // ERRATA: driverId is always string, "" when no driver, never null
   const driverIdStr = orderData.driverId as string;
   if (driverIdStr && driverIdStr !== "") {
@@ -676,7 +680,7 @@ async function syncOrderToDatabase(
     const driverResult = await getDriver(orderData.orderId as string, driverIdStr);
     if (driverResult.data && !driverResult.error) {
       const driverData = (driverResult.data as Record<string, unknown>).data as Record<string, unknown>;
-      const posicao = lerPosicao(driverData?.location);
+      posicao = lerPosicao(driverData?.location);
       
       // Upsert driver
       // Etapa 7 do plano de mensageria: a UAPI manda telefone cru. Gravar assim
@@ -741,7 +745,7 @@ async function syncOrderToDatabase(
   // precisa do order_id em UUID.
   if (posicao && updatedOrder) {
     await upsertDriverPosition(supabase, {
-      orderUuid: updatedOrder as string,
+      orderUuid: updatedOrder.id as string,
       lalamoveOrderId: orderData.orderId as string,
       driverId: (updatedOrder.driver_id as string | null) ?? null,
       latitude: posicao.latitude,
