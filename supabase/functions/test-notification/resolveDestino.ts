@@ -1,12 +1,12 @@
 import type { WebhookLookupClient } from "./webhook.ts";
 
-export type Canal = "whatsapp" | "email" | "slack" | "n8n" | "zapp_grupo";
+export type Canal = "whatsapp" | "email" | "slack" | "zapp" | "n8n";
 
 type ColunasAlerta = {
   whatsapp_numbers: string[] | null;
   email_addresses: string[] | null;
   slack_channels: string[] | null;
-  zapp_group_jids: string[] | null;
+  zapp_recipients: string[] | null;
 };
 
 /**
@@ -61,8 +61,8 @@ async function lerAlerta(
     ? "email_addresses"
     : channel === "slack"
     ? "slack_channels"
-    : channel === "zapp_grupo"
-    ? "zapp_group_jids"
+    : channel === "zapp"
+    ? "zapp_recipients"
     : null;
   if (!coluna) return [];
   const { data, error } = await supabase

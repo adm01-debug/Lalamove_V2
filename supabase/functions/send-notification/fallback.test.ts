@@ -1,7 +1,6 @@
-// B-043 / etapa 263: o CHECK de fallback_channel aceita 'bitrix24', mas o canal
-// Bitrix24 saiu do despacho (aviso interno agora e WhatsApp pelo Zapp Web V2).
-// Antes, o alerta caia no default com "Unsupported channel: bitrix24" e nao saia
-// nada.
+// B-043 / etapa 263: o CHECK de fallback_channel aceita 'bitrix24', mas o
+// Bitrix24 nao e despachavel pelo `dispatch` (precisa de ids numericos). Antes,
+// o alerta caia no default com "Unsupported channel: bitrix24" e nao saia nada.
 import { assertEquals, assert } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { FALLBACK_CHANNELS, isFallbackChannelSuportado } from "./fallback-channels.ts";
 
@@ -30,7 +29,14 @@ Deno.test("a lista cobre exatamente os cases do switch de dispatch", () => {
   const fim = fonte.indexOf("default:", i);
   const bloco = fonte.slice(i, fim);
   const cases = [...bloco.matchAll(/case "([a-z0-9]+)":/g)].map((m) => m[1]);
-  assertEquals(cases.sort(), [...FALLBACK_CHANNELS].sort());
+  // `zapp` esta no switch mas nao em FALLBACK_CHANNELS: ele nao e contingencia,
+  // e canal primario com coluna propria (`notify_zapp_message`) e o CHECK do
+  // banco nao aceita 'zapp' em `fallback_channel`.
+  assertEquals(
+    cases.filter((c) => c !== "zapp").sort(),
+    [...FALLBACK_CHANNELS].sort(),
+  );
+  assert(cases.includes("zapp"), "o switch precisa saber despachar o Zapp");
 });
 
 Deno.test("o laco de fallback recusa antes de chamar dispatch e registra o motivo", () => {
@@ -103,14 +109,28 @@ Deno.test("etapa 236: a contingencia exige zero entregue E zero suprimido", () =
 });
 
 Deno.test("etapa 236: os canais fora dos lacos tambem contam o desfecho", () => {
-  for (const canal of ["n8n"]) {
-    const i = fonte.indexOf(`"${canal}"`, fonte.indexOf("// N8N Webhook"));
-    assert(i > 0, `${canal} nao encontrado`);
-    const proximoBloco = fonte.indexOf("sendN8NWebhook", i + 1);
-    const trecho = fonte.slice(Math.max(0, i - 400), proximoBloco > i ? proximoBloco : i + 900);
-    assert(
-      trecho.includes("acct("),
-      `${canal} nao contabiliza o resultado (falha ali nunca liberaria a contingencia)`,
-    );
-  }
+  // Zapp: passa por `dispatchIfNew`, que delega ao `dispatch` (onde o `acct`
+  // conta sucesso, falha e supressao).
+  const inicioZapp = fonte.indexOf("// Zapp Web");
+  assert(inicioZapp > 0, "bloco do Zapp nao encontrado");
+  const blocoZapp = fonte.slice(inicioZapp, fonte.indexOf("// N8N Webhook", inicioZapp));
+  assert(
+    blocoZapp.includes('dispatchIfNew("zapp"'),
+    "o Zapp nao passa pelo despacho contabilizado",
+  );
+  assert(
+    blocoZapp.includes("notify_zapp_message"),
+    "o bloco do Zapp nao checa a coluna da configuracao",
+  );
+
+  // N8N nao tem destinatario unico: chama `dispatchUnaccounted` direto e conta
+  // o desfecho na mao.
+  const inicioN8n = fonte.indexOf("// N8N Webhook");
+  assert(inicioN8n > 0, "bloco do N8N nao encontrado");
+  const fimN8n = fonte.indexOf("// ── Fallback channel", inicioN8n);
+  const blocoN8n = fonte.slice(inicioN8n, fimN8n > inicioN8n ? fimN8n : inicioN8n + 900);
+  assert(
+    blocoN8n.includes("acct("),
+    "o N8N nao contabiliza o resultado (falha ali nunca liberaria a contingencia)",
+  );
 });

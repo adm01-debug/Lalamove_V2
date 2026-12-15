@@ -1,5 +1,4 @@
 import { useMemo, useState, useId } from 'react';
-import { toast } from 'sonner';
 import { Bell, Webhook, X, Plus, Loader2 } from 'lucide-react';
 import {
   useAlertConfigurations,
@@ -30,7 +29,6 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { AlertConfigCard } from './alert-configurations/AlertConfigCard';
-import { separarDestinos } from './alert-configurations/separarDestinos';
 import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
 import { useGuardDeSaida } from '@/hooks/useDirtyTracker';
 
@@ -111,18 +109,13 @@ export function AlertConfigurationsPage() {
         : key === 'email'
           ? (c.email_addresses?.length ?? 0) > 0
           : (c.whatsapp_numbers?.length ?? 0) > 0;
-    // QA-155: o aviso precisa apontar para o cartao que resolve o problema. Antes o
-    // botao "Configurar" levava a `#configuracoes`, ancora que nao existe em nenhum
-    // lugar do app — clicar nao fazia nada. Cada entrada carrega o id do primeiro
-    // alerta que esta ligado sem destino.
     return defs
-      .map((d) => {
-        const c = (configs ?? []).find(
-          (cfg) => Boolean(cfg[d.enabled as keyof typeof cfg]) && !comDestino(cfg, d.key),
-        );
-        return c ? { key: d.key, label: d.label, secret: d.secret, alertaId: `alerta-${c.id}` } : null;
-      })
-      .filter((d): d is NonNullable<typeof d> => d !== null);
+      .filter((d) =>
+        (configs ?? []).some(
+          (c) => Boolean(c[d.enabled as keyof typeof c]) && !comDestino(c, d.key),
+        ),
+      )
+      .map((d) => ({ key: d.key, label: d.label, secret: d.secret }));
   }, [configs]);
   const [newSlack, setNewSlack] = useState('');
 
@@ -164,11 +157,6 @@ export function AlertConfigurationsPage() {
 
   const handleCreate = () => {
     if (!newType) return;
-    const { numeros, grupos, invalidos } = separarDestinos(newWhatsapp);
-    if (invalidos.length > 0) {
-      toast.error(`Grupo do Zapp inválido: ${invalidos.join(', ')}. Use <id do grupo>@g.us.`);
-      return;
-    }
     createMutation.mutate(
       {
         alert_type: newType as AlertConfigurationDbType,
@@ -176,16 +164,19 @@ export function AlertConfigurationsPage() {
         name: ALL_ALERT_TYPES.find((t) => t.value === newType)?.label ?? newType,
         is_enabled: true,
         message_template: null,
-        notify_whatsapp: numeros.length > 0,
+        notify_whatsapp: newWhatsapp.trim().length > 0,
         notify_email: newEmails.trim().length > 0,
         notify_slack: newSlack.trim().length > 0,
-        notify_bitrix24_task: false,
+        notify_zapp_message: false,
         notify_n8n_webhook: false,
         notify_sms: false,
-        notify_zapp_group: grupos.length > 0,
-        zapp_group_jids: grupos,
         sms_numbers: [],
-        whatsapp_numbers: numeros,
+        whatsapp_numbers: newWhatsapp
+          ? newWhatsapp
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean)
+          : [],
         email_addresses: newEmails
           ? newEmails
               .split(',')
@@ -198,7 +189,7 @@ export function AlertConfigurationsPage() {
               .map((s) => s.trim())
               .filter(Boolean)
           : [],
-        bitrix24_user_ids: [],
+        zapp_recipients: [],
         n8n_webhook_url: null,
         min_interval_seconds: 300,
         dedup_window_seconds: 300,
@@ -275,7 +266,7 @@ export function AlertConfigurationsPage() {
               </p>
             </div>
             <Button variant="warning" size="sm" asChild>
-              <a href={`#${pendingChannels[0].alertaId}`}>Configurar</a>
+              <a href="#configuracoes">Configurar</a>
             </Button>
           </CardContent>
         </Card>
@@ -317,12 +308,8 @@ export function AlertConfigurationsPage() {
         </Card>
       ) : (
         <div className="space-y-4">
-          {/* QA-155: id por cartao para o aviso de canal sem destino conseguir
-              levar o operador ate a configuracao que precisa ser corrigida. */}
           {configs?.map((config, index) => (
-            <div key={config.id} id={`alerta-${config.id}`} className="scroll-mt-24">
-              <AlertConfigCard config={config} index={index} />
-            </div>
+            <AlertConfigCard key={config.id} config={config} index={index} />
           ))}
         </div>
       )}
@@ -357,12 +344,12 @@ export function AlertConfigurationsPage() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor={`${newAlertUid}-whatsapp`}>WhatsApp (números ou grupo, separados por vírgula)</Label>
+              <Label htmlFor={`${newAlertUid}-whatsapp`}>WhatsApp (números, separados por vírgula)</Label>
               <Input
                 id={`${newAlertUid}-whatsapp`}
                 value={newWhatsapp}
                 onChange={(e) => setNewWhatsapp(e.target.value)}
-                placeholder="5511999999999, 120363000000000000@g.us"
+                placeholder="5511999999999"
               />
             </div>
             <div className="space-y-2">
