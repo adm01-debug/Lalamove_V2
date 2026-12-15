@@ -145,7 +145,10 @@ export function cadeiaDeAncestrais(path: string): string[] {
 export function destinoDeVoltar(pathname: string, previous: string | null): string {
   const pai = rotaPorPath(pathname)?.parent;
   if (pai) return pai;
-  if (previous && previous !== pathname) return previous;
+  // UX-034: `previous` guarda a URL inteira para o Voltar devolver os filtros
+  // aplicados; a comparacao de "mesma tela" usa so o caminho.
+  const caminhoAnterior = previous?.split('?')[0];
+  if (previous && caminhoAnterior !== pathname) return previous;
   return '/';
 }
 

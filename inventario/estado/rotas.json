@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 204,
+    "hooks_distintos": 206,
     "problemas": 0
   },
   "rotas": [
@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 54,
+      "arquivos_lidos": 56,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -108,16 +108,8 @@
           "arquivo": "src/hooks/usePredictiveAnalysis.ts"
         },
         {
-          "nome": "usePushNotifications",
-          "arquivo": "src/hooks/usePushNotifications.ts"
-        },
-        {
           "nome": "useRecentOrders",
           "arquivo": "src/hooks/useRecentOrders.ts"
-        },
-        {
-          "nome": "useSoundSettings",
-          "arquivo": "src/hooks/useSoundSettings.ts"
         },
         {
           "nome": "useWallet",
@@ -177,6 +169,10 @@
           "arquivo": "src/hooks/useAlertConfigurations.ts"
         },
         {
+          "nome": "useBloqueioDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
+        },
+        {
           "nome": "useCreateAlertConfiguration",
           "arquivo": "src/hooks/useAlertConfigurations.ts"
         },
@@ -226,7 +222,7 @@
         "papel_efetivo": "operator",
         "badge": "alerts"
       },
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -340,7 +336,7 @@
         "papel_efetivo": "manager",
         "badge": "approvals"
       },
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 39,
       "hooks": [
         {
           "nome": "useApprovalAchievements",
@@ -375,20 +371,20 @@
           "arquivo": "src/hooks/useHighlightScroll.ts"
         },
         {
+          "nome": "useIsMobile",
+          "arquivo": "src/hooks/use-mobile.tsx"
+        },
+        {
+          "nome": "useOfflineStorage",
+          "arquivo": "src/hooks/useOfflineStorage.ts"
+        },
+        {
           "nome": "usePendingApprovals",
           "arquivo": "src/hooks/usePendingApprovals.ts"
         },
         {
-          "nome": "usePushNotifications",
-          "arquivo": "src/hooks/usePushNotifications.ts"
-        },
-        {
           "nome": "useSearchParamsState",
           "arquivo": "src/hooks/useSearchParamsState.ts"
-        },
-        {
-          "nome": "useSoundSettings",
-          "arquivo": "src/hooks/useSoundSettings.ts"
         }
       ],
       "buckets": [],
@@ -1097,6 +1093,10 @@
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.tsx"
+        },
+        {
+          "nome": "useBloqueioDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
         },
         {
           "nome": "useDirtyTracker",
@@ -1861,7 +1861,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAccessibilitySettings",
@@ -2164,6 +2164,10 @@
       "arquivos_lidos": 9,
       "hooks": [
         {
+          "nome": "useBloqueioDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
+        },
+        {
           "nome": "useCreateRiskRule",
           "arquivo": "src/hooks/useRiskRules.ts"
         },
@@ -2405,7 +2409,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useLalamoveStatus",
@@ -2453,7 +2457,9 @@
         "lalamove-gateway",
         "lalamove-uapi"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "upsert_runtime_error"
+      ],
       "tabelas": [],
       "imports_quebrados": []
     },
@@ -2481,6 +2487,10 @@
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.tsx"
+        },
+        {
+          "nome": "useBloqueioDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
         },
         {
           "nome": "useDirtyTracker",
@@ -2702,7 +2712,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useUAPIStatus",
@@ -2726,7 +2736,9 @@
         "lalamove-gateway",
         "lalamove-uapi"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "upsert_runtime_error"
+      ],
       "tabelas": [],
       "imports_quebrados": []
     },
@@ -2749,12 +2761,8 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 16,
       "hooks": [
-        {
-          "nome": "usePushNotifications",
-          "arquivo": "src/hooks/usePushNotifications.ts"
-        },
         {
           "nome": "useSLAMetrics",
           "arquivo": "src/hooks/useSLAMetrics.ts"
@@ -2762,10 +2770,6 @@
         {
           "nome": "useSLAMetricsRealtime",
           "arquivo": "src/hooks/useRealtimeSubscriptions.ts"
-        },
-        {
-          "nome": "useSoundSettings",
-          "arquivo": "src/hooks/useSoundSettings.ts"
         }
       ],
       "buckets": [],
@@ -3201,6 +3205,15 @@
         "/drivers"
       ]
     },
+    "useBloqueioDeSaida": {
+      "arquivo": "src/hooks/useDirtyTracker.ts",
+      "rotas": [
+        "/alert-configurations",
+        "/ip-whitelist",
+        "/risk-rules",
+        "/settings/maps"
+      ]
+    },
     "useCacheStats": {
       "arquivo": "src/hooks/useCacheViews.ts",
       "rotas": [
@@ -3592,7 +3605,8 @@
     "useIsMobile": {
       "arquivo": "src/hooks/use-mobile.tsx",
       "rotas": [
-        "/"
+        "/",
+        "/approvals"
       ]
     },
     "useJobQueue": {
@@ -3824,6 +3838,12 @@
         "/notification-history"
       ]
     },
+    "useOfflineStorage": {
+      "arquivo": "src/hooks/useOfflineStorage.ts",
+      "rotas": [
+        "/approvals"
+      ]
+    },
     "useOrderActionsController": {
       "arquivo": "src/components/orders/orderDetail/useOrderActionsController.ts",
       "rotas": [
@@ -3907,12 +3927,9 @@
     "usePushNotifications": {
       "arquivo": "src/hooks/usePushNotifications.ts",
       "rotas": [
-        "/",
         "/alerts",
-        "/approvals",
         "/preferences",
-        "/settings",
-        "/sla"
+        "/settings"
       ]
     },
     "useQueryTelemetry": {
@@ -4107,12 +4124,9 @@
     "useSoundSettings": {
       "arquivo": "src/hooks/useSoundSettings.ts",
       "rotas": [
-        "/",
         "/alerts",
-        "/approvals",
         "/preferences",
-        "/settings",
-        "/sla"
+        "/settings"
       ]
     },
     "useSystemHealthExpanded": {

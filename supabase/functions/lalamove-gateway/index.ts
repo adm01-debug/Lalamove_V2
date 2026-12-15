@@ -1,4 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { recordQueryTelemetry } from "../_shared/queryTelemetry.ts";
 import { corsFor } from "../_shared/cors.ts";
 import { isUnsupported, routeAction, translateParams } from './route.ts';
 import {
@@ -79,35 +80,24 @@ async function recordRateLimits(
 }
 
 /**
- * Etapa 27 — telemetria por endpoint em `query_telemetry`.
- * Best-effort: nunca deve derrubar a requisição principal.
+ * Etapa 27 — telemetria por endpoint em `query_telemetry` (best-effort).
+ * Item 803: a gravacao em si saiu para `_shared/queryTelemetry.ts`, para que
+ * `lalamove-api` e `lalamove-uapi` usem a mesma linha de tabela.
  */
-async function recordQueryTelemetry(context: {
+function recordGatewayTelemetry(context: {
   action: string;
   durationMs: number;
   status: number;
   errorMessage?: string | null;
 }): Promise<void> {
-  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-  if (!serviceKey) return;
-
-  const severity =
-    context.status >= 400 ? 'error' : context.durationMs >= 3000 ? 'slow' : 'normal';
-
-  try {
-    const admin = createClient(Deno.env.get('SUPABASE_URL')!, serviceKey);
-    const { error } = await admin.from('query_telemetry').insert({
-      operation: 'lalamove',
-      table_name: 'lalamove_gateway',
-      rpc_name: context.action,
-      duration_ms: Math.max(0, Math.round(context.durationMs)),
-      severity,
-      error_message: context.errorMessage ?? null,
-    });
-    if (error) console.error('[lalamove-gateway] telemetry insert failed', error.message);
-  } catch (err) {
-    console.error('[lalamove-gateway] telemetry error', err);
-  }
+  return recordQueryTelemetry({
+    operation: 'lalamove',
+    tableName: 'lalamove_gateway',
+    action: context.action,
+    durationMs: context.durationMs,
+    status: context.status,
+    errorMessage: context.errorMessage ?? null,
+  });
 }
 
 /**
@@ -316,7 +306,7 @@ Deno.serve(async (req) => {
       const failureMessage = aborted
         ? 'Tempo limite excedido ao contatar a Lalamove'
         : 'Falha de rede ao contatar a Lalamove';
-      await recordQueryTelemetry({
+      await recordGatewayTelemetry({
         action,
         durationMs: Date.now() - startedAt,
         status: aborted ? 504 : 502,
@@ -341,7 +331,7 @@ Deno.serve(async (req) => {
     try {
       parsed = text ? JSON.parse(text) : {};
     } catch {
-      await recordQueryTelemetry({
+      await recordGatewayTelemetry({
         action,
         durationMs,
         status: 502,
@@ -359,7 +349,7 @@ Deno.serve(async (req) => {
     const isAuthFailure =
       (upstream.status === 401 || upstream.status === 502) || uapiRet === 10007 || uapiRet === 10001;
 
-    await recordQueryTelemetry({
+    await recordGatewayTelemetry({
       action,
       durationMs,
       status: upstream.ok && !uapiRet ? 200 : upstream.status,
