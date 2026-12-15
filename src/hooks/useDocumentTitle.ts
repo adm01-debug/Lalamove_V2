@@ -8,17 +8,31 @@ import { useEffect } from 'react';
  */
 export const TITULO_BASE = 'Lalamove Guardian - Monitoramento de Entregas';
 
-export function formatarTituloDaAba(titulo: string | null | undefined): string {
+/**
+ * UX-056: entre o titulo da tela e o nome do produto entra a secao do menu
+ * ("Pedidos · Operacoes · Lalamove Guardian..."), que e o que diz ao dono em
+ * qual area ele esta quando ha varias abas abertas. Secao vazia nao deixa
+ * separador solto, e rota sem secao continua no formato antigo.
+ */
+export function formatarTituloDaAba(
+  titulo: string | null | undefined,
+  secao?: string | null,
+): string {
   const limpo = (titulo ?? '').trim();
-  return limpo ? `${limpo} | ${TITULO_BASE}` : TITULO_BASE;
+  const area = (secao ?? '').trim();
+  if (!limpo) return TITULO_BASE;
+  return area ? `${limpo} · ${area} · ${TITULO_BASE}` : `${limpo} | ${TITULO_BASE}`;
 }
 
-export function useDocumentTitle(titulo: string | null | undefined): void {
+export function useDocumentTitle(
+  titulo: string | null | undefined,
+  secao?: string | null,
+): void {
   useEffect(() => {
     const anterior = document.title;
-    document.title = formatarTituloDaAba(titulo);
+    document.title = formatarTituloDaAba(titulo, secao);
     return () => {
       document.title = anterior;
     };
-  }, [titulo]);
+  }, [titulo, secao]);
 }

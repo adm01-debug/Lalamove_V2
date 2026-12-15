@@ -105,10 +105,16 @@ function getQueryClient() {
 
 // Suspense wrapper component
 function SuspenseWrapper({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
   return (
-    <Suspense fallback={<PageLoader />}>
-      {children}
-    </Suspense>
+    // Etapa 175: boundary por rota — um erro numa pagina vira um cartao no
+    // lugar do conteudo e o layout (sidebar, menu) continua utilizavel.
+    // A `key` remonta o boundary ao navegar, senao o erro gruda na proxima tela.
+    <ErrorBoundary key={pathname} scope={pathname}>
+      <Suspense fallback={<PageLoader />}>
+        {children}
+      </Suspense>
+    </ErrorBoundary>
   );
 }
 

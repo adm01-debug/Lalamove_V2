@@ -41,7 +41,15 @@ describe('newOrder/constantes', () => {
     for (const option of options) {
       expect(option.label).toBeTruthy();
       expect(option.description).toContain('kg');
+      expect(option.description).toMatch(/× .* m/);
     }
+  });
+
+  it('vehicleTypesForCity mostra as dimensões do veículo com a exceção da cidade', () => {
+    const cwb = vehicleTypesForCity('BR CWB').find(o => o.value === 'TRUCK330');
+    const rio = vehicleTypesForCity('BR RIO').find(o => o.value === 'TRUCK330');
+    expect(cwb?.description).toContain('3 × 1,8 × 2 m');
+    expect(rio?.description).toContain('2 × 2 × 2,5 m');
   });
 
   it('stopCoordinates não envia coordenada quando o autocomplete não resolveu', () => {

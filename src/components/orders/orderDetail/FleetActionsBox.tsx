@@ -13,7 +13,9 @@ import { Ban, Star } from 'lucide-react';
 import type { OrderActionsController } from './useOrderActionsController';
 
 export function FleetActionsBox({ c }: { c: OrderActionsController }) {
-  if (!c.order.driverId) return null;
+  // Sem `lalamove_id` do motorista nao existe `driver_fid`: favoritar/bloquear
+  // mandaria um UUID local para a UAPI, que responde 400 e nao muda nada.
+  if (!c.order.driverLalamoveId) return null;
 
   return (
     <div className="flex flex-wrap items-center gap-2">

@@ -1,0 +1,5 @@
+rota,categoria,evidencia
+/cache-status,D,App.tsx:172 é só Navigate para /cache-monitoring (rota legada)
+/reset-password,D,aberta pelo link de e-mail: ForgotPasswordPage.tsx:37 e usePasswordResetActions.ts:48 (redirectTo)
+/auth /forgot-password /mfa-enroll /mfa-verify /unauthorized,D,fluxo de autenticação: ProtectedRoute.tsx e AuthPage.tsx redirecionam para elas
+/system-health-expanded,D,"redirect legado (App.tsx:171 → /system-health, PR #802); sem link, só por URL/favorito"

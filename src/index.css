@@ -18,6 +18,22 @@
   @apply absolute left-0 top-0 z-[9999] -translate-y-full bg-primary px-4 py-2 text-primary-foreground font-medium transition-transform focus:translate-y-0;
 }
 
+/* UX-102: pilha com conteudo, menu e busca. A pilha inteira sai da tela ate o
+   teclado entrar nela, para os tres links aparecerem juntos e nao sobrepostos. */
+.skip-links {
+  @apply absolute left-2 top-2 z-[9999] flex flex-col gap-2;
+  transform: translateY(-200%);
+}
+
+.skip-links:focus-within {
+  transform: translateY(0);
+}
+
+.skip-links .skip-link {
+  position: static;
+  transform: none;
+}
+
 /* Screen reader only content */
 .sr-only {
   @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
@@ -953,4 +969,23 @@ html[data-high-contrast='true'] *::after {
 html[data-focus-indicators='false'] :focus-visible {
   outline: none !important;
   box-shadow: none !important;
+}
+
+
+/* UX-146: destaque do item trazido por `?highlight=<id>` (busca global).
+   Usado em páginas sem modal de detalhe (approvals) — some sozinho depois de ~2,6 s. */
+.highlight-target {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+  border-radius: var(--radius);
+  animation: highlight-pulse 1.3s ease-in-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight-target { animation: none; }
+}
+
+@keyframes highlight-pulse {
+  0%, 100% { outline-color: hsl(var(--primary) / 0.35); }
+  50% { outline-color: hsl(var(--primary)); }
 }
