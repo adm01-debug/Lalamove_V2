@@ -34,4 +34,20 @@ describe('Fila de Jobs nao confirma acao que nao aconteceu (M-085)', () => {
   it('a assinatura de processQueue nao promete contagem que nao mede', () => {
     expect(hook).not.toContain('return { processed: 0, errors: 0 };');
   });
+
+  it('enfileirar job passa pela RPC com validacao de papel, nao por INSERT direto', () => {
+    // job_queue tem RLS de escrita so para service_role: INSERT do browser falhava
+    // sempre e o botao nunca existia na tela.
+    expect(hook).toContain("supabase.rpc('enfileirar_job'");
+    expect(hook).not.toContain("from('job_queue').insert");
+    expect(page).toContain('Enfileirar job');
+    expect(page).toContain('useAddJob');
+    expect(hook).toContain('export const JOB_TYPES');
+  });
+
+  it('os tipos de job oferecidos sao os aceitos pelo CHECK da tabela', () => {
+    expect(hook).toContain("'bitrix_activity'");
+    expect(hook).not.toContain("'sync_bitrix24'");
+    expect(hook).not.toContain("'cleanup'");
+  });
 });
