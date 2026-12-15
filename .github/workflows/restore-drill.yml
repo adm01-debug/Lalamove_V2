@@ -79,7 +79,7 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ID/zip" > ./backups/backup.zip
           unzip -o -q ./backups/backup.zip -d ./backups
           rm -f ./backups/backup.zip
-          ARQUIVO=$(ls ./backups/*.sql.gz | head -1)
+          ARQUIVO=$(find ./backups -maxdepth 1 -name '*.sql.gz' | sort | head -1)
           echo "arquivo=$ARQUIVO" >> "$GITHUB_OUTPUT"
           echo "artefato=$ID" >> "$GITHUB_OUTPUT"
           echo "Backup escolhido: $ARQUIVO (artefato $ID)"
