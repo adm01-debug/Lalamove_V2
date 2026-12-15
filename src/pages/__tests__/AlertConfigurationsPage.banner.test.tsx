@@ -10,10 +10,11 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
  * alerta que precisa de destino.
  */
 const useAlertConfigurationsMock = vi.fn();
+const createMutateMock = vi.fn();
 
 vi.mock('@/hooks/useAlertConfigurations', () => ({
   useAlertConfigurations: () => useAlertConfigurationsMock(),
-  useCreateAlertConfiguration: () => ({ mutate: vi.fn(), isPending: false }),
+  useCreateAlertConfiguration: () => ({ mutate: createMutateMock, isPending: false }),
   useUpdateAlertConfiguration: () => ({ mutate: vi.fn(), isPending: false }),
   useDeleteAlertConfiguration: () => ({ mutate: vi.fn(), isPending: false }),
 }));

@@ -1,4 +1,5 @@
 import { useMemo, useState, useId } from 'react';
+import { toast } from 'sonner';
 import { Bell, Webhook, X, Plus, Loader2 } from 'lucide-react';
 import {
   useAlertConfigurations,
@@ -29,6 +30,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { AlertConfigCard } from './alert-configurations/AlertConfigCard';
+import { normalizeGroupJid } from '../../supabase/functions/_shared/phone';
 import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
 import { useGuardDeSaida } from '@/hooks/useDirtyTracker';
 
@@ -162,6 +164,31 @@ export function AlertConfigurationsPage() {
 
   const handleCreate = () => {
     if (!newType) return;
+    // O campo rápido aceita telefone e grupo na mesma lista: o que vem com `@`
+    // é grupo de trabalho (JID `@g.us`) e vai para `zapp_group_jids`; o resto
+    // continua em `whatsapp_numbers`. Só entrada com `@` vira grupo — número com
+    // DDI também é longo, e adivinhar pelo tamanho transformaria telefone em
+    // grupo. Grupo com JID inválido barra o salvar e avisa, em vez de sumir.
+    const digitados = newWhatsapp
+      ? newWhatsapp
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+      : [];
+    const numeros: string[] = [];
+    const grupos: string[] = [];
+    for (const item of digitados) {
+      if (!item.includes('@')) {
+        numeros.push(item);
+        continue;
+      }
+      const jid = normalizeGroupJid(item);
+      if (jid) grupos.push(jid);
+      else {
+        toast.error(`Grupo do Zapp inválido: ${item}. Use <id do grupo>@g.us.`);
+        return;
+      }
+    }
     createMutation.mutate(
       {
         alert_type: newType as AlertConfigurationDbType,
@@ -169,21 +196,16 @@ export function AlertConfigurationsPage() {
         name: ALL_ALERT_TYPES.find((t) => t.value === newType)?.label ?? newType,
         is_enabled: true,
         message_template: null,
-        notify_whatsapp: newWhatsapp.trim().length > 0,
+        notify_whatsapp: numeros.length > 0,
         notify_email: newEmails.trim().length > 0,
         notify_slack: newSlack.trim().length > 0,
         notify_bitrix24_task: false,
         notify_n8n_webhook: false,
         notify_sms: false,
-        notify_zapp_group: false,
-        zapp_group_jids: [],
+        notify_zapp_group: grupos.length > 0,
+        zapp_group_jids: grupos,
         sms_numbers: [],
-        whatsapp_numbers: newWhatsapp
-          ? newWhatsapp
-              .split(',')
-              .map((s) => s.trim())
-              .filter(Boolean)
-          : [],
+        whatsapp_numbers: numeros,
         email_addresses: newEmails
           ? newEmails
               .split(',')
