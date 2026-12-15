@@ -23,6 +23,7 @@ import { checkNetworkAccess, mensagemDeRecusa, type NetworkAccess } from "../_sh
 import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 import { normalizePhone } from "../_shared/phone.ts";
+import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { mapLalamoveStatus } from "../_shared/orderStatus.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
@@ -1127,6 +1128,14 @@ serve(async (req) => {
           // 'CANCELLED' (dois L) — 'CANCELED' (grafia da API v3) e rejeitado com
           // 22P02 e o UPDATE inteiro voltava atras. Ver statusMap acima e
           // lalamove-webhook/index.ts, que ja traduzem a grafia.
+          // 843: o aviso ao motorista depende de quem estava dirigindo o pedido.
+          // Leitura separada porque `.update().select()` bate na RLS (item 856).
+          const { data: pedidoCancelado } = await supabase
+            .from('lalamove_orders')
+            .select('id, driver_id')
+            .eq('lalamove_id', cancelOrderId)
+            .maybeSingle();
+
           const { error: cancelUpdateError } = await supabase
             .from('lalamove_orders')
             .update({
@@ -1167,6 +1176,53 @@ serve(async (req) => {
               warning: 'Pedido cancelado na Lalamove, mas a gravacao local falhou; a reconciliacao corrige no proximo sync.',
               db_sync: false,
             };
+          } else {
+            const pedido = pedidoCancelado as { id?: string | null; driver_id?: string | null } | null;
+            const pedidoId = pedido?.id ?? null;
+            const motoristaId = pedido?.driver_id ?? null;
+
+            // 843: cancelar pelo painel nao avisava o motorista — ele seguia para
+            // uma coleta que nao existia mais. Aviso pelo motor de mensageria
+            // (rota do banco: WhatsApp via Zapp, SMS como reserva).
+            if (motoristaId) {
+              try {
+                const aviso = await notifyDriver(supabase, {
+                  event: 'ORDER_CANCELLED',
+                  driverId: motoristaId,
+                  orderId: pedidoId,
+                  variables: { cancellation_reason: cancellationReason },
+                });
+                logger.log('Cancel: aviso ao motorista', {
+                  orderId: cancelOrderId,
+                  outcome: aviso.outcome,
+                  reason: aviso.reason,
+                  channel: aviso.channel,
+                });
+              } catch (erro) {
+                logger.error('Cancel: aviso ao motorista falhou', {
+                  orderId: cancelOrderId,
+                  erro: String(erro),
+                });
+              }
+            }
+
+            try {
+              await supabase.from('alerts').insert({
+                type: 'ORDER_CANCELLED',
+                severity: 'WARNING',
+                title: 'Pedido cancelado pelo painel',
+                message: `Pedido ${cancelOrderId} cancelado pelo painel. Motivo: ${cancellationReason}` +
+                  (cancellationNotes ? ` — ${cancellationNotes}` : ''),
+                driver_id: motoristaId,
+                metadata: {
+                  lalamove_id: cancelOrderId,
+                  cancellation_reason: cancellationReason,
+                  cancelled_by: cancelledBy,
+                  driver_id: motoristaId,
+                  db_sync: true,
+                },
+              });
+            } catch (_) { /* o alerta e best-effort; o cancelamento ja aconteceu */ }
           }
         }
         break;
