@@ -399,6 +399,7 @@ interface OrderStop {
 
 /** Repete a cotacao original com o que o pedido guardou, para o operador nao recotar na mao. */
 async function requeriedQuotation(previous: Record<string, unknown>): Promise<Record<string, unknown> | null> {
+  const itemAnterior = previous.item as QuotationRequest['item'] | undefined;
   const stops = Array.isArray(previous.stops) ? (previous.stops as OrderStop[]) : [];
   if (stops.length < 2) return null;
   // A Lalamove responde 422 ERR_OUT_OF_SERVICE_AREA para coordenada 0,0
@@ -423,9 +424,7 @@ async function requeriedQuotation(previous: Record<string, unknown>): Promise<Re
         lng: String(s.coordinates?.lng ?? ''),
       },
     })),
-    ...(previous.item && typeof previous.item === 'object' && {
-      item: previous.item as { quantity: string; weight: string },
-    }),
+    ...(itemAnterior && typeof itemAnterior === 'object' && { item: itemAnterior }),
   });
   if (result.error || !result.data) return null;
   const data = (result.data as Record<string, unknown>).data as Record<string, unknown> | undefined;
