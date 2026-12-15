@@ -341,6 +341,7 @@ serve(async (req) => {
       recipient: string,
       effectiveMessage: string = message,
       role: string = "recipient",
+      extra?: { collaboratorEmail?: string | null },
     ): Promise<{ success: boolean; error?: string }> => {
       // Etapa 174: o opt-out mora aqui, no ponto unico de saida — nao nos laços
       // de destinatario. O laço de `fallback_recipients` chama `dispatch` por
@@ -348,7 +349,7 @@ serve(async (req) => {
       // continuava sendo avisado pelo canal de contingencia (exposicao de LGPD).
       // Etapa 236: todo desfecho (inclusive supressao) passa por aqui.
       try {
-        const r = await dispatchUnaccounted(channel, recipient, effectiveMessage, role);
+        const r = await dispatchUnaccounted(channel, recipient, effectiveMessage, role, extra);
         acct(r.success, r.error);
         return r;
       } catch (e) {
@@ -362,6 +363,7 @@ serve(async (req) => {
       recipient: string,
       effectiveMessage: string,
       role: string = "recipient",
+      extra?: { collaboratorEmail?: string | null },
     ): Promise<{ success: boolean; error?: string }> => {
       const isGroupDestination = channel === "whatsapp" && isWhatsAppGroupJid(recipient);
       if (!isGroupDestination && (channel === "whatsapp" || channel === "sms")) {
@@ -425,6 +427,9 @@ serve(async (req) => {
                 { orderId: order_id, event: type, role, phone: recipient },
                 "whatsapp",
               ),
+              ...(extra?.collaboratorEmail
+                ? { collaboratorEmail: extra.collaboratorEmail }
+                : {}),
             },
           );
           break;
@@ -953,7 +958,13 @@ serve(async (req) => {
       // reenviado, e o mesmo destino repetido dentro da própria config também
       // não. Sem isso o contato da coleta podia receber o alerta duas vezes
       // quando estava nos dois lugares.
-      const dispatchIfNew = async (channel: string, rawDestination: string) => {
+      const dispatchIfNew = async (
+        channel: string,
+        rawDestination: string,
+        // Endereço aceito pela porta do Zapp (e-mail do colaborador). Sem ele a
+        // porta recusa o telefone cru (item 5 do REPROVADO da #1088).
+        extra?: { collaboratorEmail?: string | null },
+      ) => {
         anyAttempted = true;
         // Etapa 69: a configuração guarda o telefone como o operador digitou.
         // Antes, o normalizado só servia para dedup e opt-out — o valor cru ia
@@ -1024,6 +1035,7 @@ serve(async (req) => {
           destination,
           effectiveMessage,
           "config",
+          extra,
         );
         anySucceeded = anySucceeded || r.success;
       };
@@ -1089,7 +1101,9 @@ serve(async (req) => {
         }
 
         for (const destino of resolucao.destinos) {
-          await dispatchIfNew("whatsapp", destino.phone);
+          await dispatchIfNew("whatsapp", destino.phone, {
+            collaboratorEmail: destino.email,
+          });
         }
 
         // `recipient_unmapped`: sem telefone em nenhuma fonte, o motivo fica
