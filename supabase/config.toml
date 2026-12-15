@@ -216,3 +216,9 @@ verify_jwt = true
 # Botao "enviar notificacao de teste" no painel (JWT da sessao).
 [functions.test-notification]
 verify_jwt = true
+
+# "Esqueci minha senha": roda antes de existir sessao (usuario nao logado),
+# entao e publica. O corpo so traz o e-mail; a resposta e 202 nos dois casos
+# para nao revelar se o cadastro existe.
+[functions.password-reset-request]
+verify_jwt = false
