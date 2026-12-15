@@ -25,7 +25,7 @@ import { menuCategories } from './sidebar-config';
 import { destinoDeVoltar } from '@/routes/route-config';
 import { acaoPrimariaDaRota } from '@/routes/acoes-primarias';
 import { useNavigationHistory, useOverlayRegistrado, useOverlayStack } from '@/hooks/navegacao';
-import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
+import { useSaidaProtegida } from '@/components/layout/saida-protegida';
 
 interface NavItem {
   id: string;
@@ -153,7 +153,7 @@ export function MobileBottomNav() {
     }
     sairPara(path);
     setMoreOpen(false);
-  }, [sairPara, location.pathname, previous, fecharTopo, navigate]);
+  }, [sairPara, location.pathname, previous, fecharTopo]);
 
   // Group more menu items by category
   const visibleMoreMenuItems = moreMenuItems.filter((item) =>

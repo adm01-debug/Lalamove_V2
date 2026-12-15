@@ -5,7 +5,7 @@ import { BounceBadge } from '@/components/ui/micro-interactions';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { useOverlayRegistrado } from '@/hooks/navegacao';
-import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
+import { useSaidaProtegida } from '@/components/layout/saida-protegida';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useState, useEffect } from 'react';
 import { BackButton } from '@/components/ui/back-button';
@@ -71,12 +71,8 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
     );
   };
 
-  // Item 278: menu mobile pergunta antes de descartar formulario sujo.
-  const { sairPara } = useSaidaProtegida();
-
-  const handleNavigation = (path: string) => {
+  const handleNavigation = (_: string) => {
     onOpenChange(false);
-    sairPara(path);
   };
 
   return (
