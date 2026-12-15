@@ -1,3 +1,5 @@
+import { isWhatsAppGroupJid, normalizePhone } from "../_shared/phone.ts";
+
 /**
  * Etapa 66 do plano Google Maps: destinatários por pedido.
  *
@@ -78,4 +80,24 @@ export function firstByRole(
   role: RecipientRole,
 ): NotificationRecipient | undefined {
   return list.find((r) => r.role === role);
+}
+
+/**
+ * Zapp Web V2 (regra do dono, 14/12/2026): mensagem para a equipe da Promo sai
+ * no grupo de trabalho. O destino de grupo é JID (`<digitos>@g.us`), não
+ * telefone — `normalizePhone` o reduzia a dígitos soltos e o provedor entregava
+ * em número inexistente, então todo aviso ao grupo virava `invalid_phone`.
+ *
+ * Resolve o destino uma única vez por destinatário: JID de grupo passa intacto,
+ * telefone vira E.164, canal que não é telefone segue como veio. `null` só
+ * quando o telefone é inutilizável (o chamador registra `invalid_phone`).
+ */
+export function resolveChannelDestination(
+  channel: string,
+  rawDestination: string,
+): string | null {
+  const raw = rawDestination ?? "";
+  if (channel === "whatsapp" && isWhatsAppGroupJid(raw)) return raw.trim();
+  if (channel === "whatsapp" || channel === "sms") return normalizePhone(raw);
+  return raw;
 }
