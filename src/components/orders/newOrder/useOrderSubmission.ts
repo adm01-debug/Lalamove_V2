@@ -208,6 +208,8 @@ export function useOrderSubmission({
       const cotacaoTemData = Boolean(activeQuotation.expiresAt);
       if (cotacaoTemData && !isQuotationFresh(activeQuotation)) {
         const refreshed = await requestQuotation();
+        // Item 99: a tela troca a cotacao inteira — com `stopIds` da nova. Antes
+        // so o preco era atualizado e o pedido saia com os stops da cotacao velha.
         setQuotation(refreshed);
 
         const previousFee = Number.parseFloat(activeQuotation.totalFee);

@@ -68,3 +68,19 @@ Deno.test("recotacao nao envia coordenada 0,0 (422 ERR_OUT_OF_SERVICE_AREA)", ()
   assert(bloco.includes("lat !== 0"), "coordenada 0,0 e recusada pela Lalamove em producao");
   assert(bloco.includes("ERR_OUT_OF_SERVICE_AREA"), "o porque fica registrado no codigo");
 });
+
+Deno.test("recotacao repete TODAS as paradas e o limite de idade e parametro", () => {
+  const inicio = fonte.indexOf("async function requeriedQuotation");
+  const bloco = fonte.slice(inicio, inicio + 1600);
+  assert(
+    !bloco.includes("stops.slice(0, 2)"),
+    "recotar so as duas primeiras paradas muda a rota e o preco de pedido multi-parada",
+  );
+  assert(bloco.includes("stops.map("), "a recotacao precisa repetir os stops como vieram");
+  const guarda = fonte.slice(fonte.indexOf("case 'order': {"), fonte.indexOf("case 'order': {") + 3000);
+  assert(
+    !/idade\s*>\s*QUOTATION_REVALIDATE_AFTER_MS/.test(guarda),
+    "o limite de idade nao pode ficar cravado no codigo",
+  );
+  assert(guarda.includes("limiteDeIdadeDaCotacao("), "o limite vem do body (quotationMaxAgeMs)");
+});

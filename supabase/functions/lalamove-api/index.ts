@@ -413,7 +413,9 @@ async function requeriedQuotation(previous: Record<string, unknown>): Promise<Re
   if (stops.length < 2) return null;
   // A Lalamove responde 422 ERR_OUT_OF_SERVICE_AREA para coordenada 0,0
   // (verificado em producao 21/11/2026) — sem coordenada real, nao recotiza.
-  const validas = stops.slice(0, 2).every((s) => {
+  // Item 99: todos os stops, nao so os dois primeiros — rota multi-parada perdia
+  // as paradas extras na recotacao.
+  const validas = stops.every((s) => {
     const lat = Number(s.coordinates?.lat);
     const lng = Number(s.coordinates?.lng);
     return Number.isFinite(lat) && lat !== 0 && Number.isFinite(lng) && lng !== 0;
@@ -426,7 +428,7 @@ async function requeriedQuotation(previous: Record<string, unknown>): Promise<Re
     language: typeof previous.language === 'string' ? previous.language : 'pt_BR',
     ...(typeof previous.scheduleAt === 'string' && { scheduleAt: previous.scheduleAt }),
     specialRequests: Array.isArray(previous.specialRequests) ? (previous.specialRequests as string[]) : undefined,
-    stops: stops.slice(0, 2).map((s) => ({
+    stops: stops.map((s) => ({
       address: s.address ?? '',
       coordinates: {
         lat: String(s.coordinates?.lat ?? ''),
@@ -952,7 +954,7 @@ serve(async (req) => {
         if (cotacaoDados) {
           const vencida = quotationExpired(cotacaoDados.expiresAt);
           const idade = quotationAgeMs(cotacaoDados.expiresAt);
-          if (vencida || (idade !== null && idade > QUOTATION_REVALIDATE_AFTER_MS)) {
+          if (vencida || (idade !== null && idade > limiteDeIdadeDaCotacao((body as unknown as Record<string, unknown>).quotationMaxAgeMs))) {
             const recotacao = await requeriedQuotation(cotacaoDados);
             if (!recotacao?.quotationId) {
               return new Response(
