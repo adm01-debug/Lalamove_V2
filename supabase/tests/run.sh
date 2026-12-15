@@ -258,6 +258,12 @@ fi
 echo "--- geo_functions.test.sql"
 run_sql < "$HERE/geo_functions.test.sql"
 
+# Casos do trigger geo que ficaram sem cobertura na etapa 225 (chegou exige 2
+# ciclos, aviso de entrega ligado/desligado, pedido sem coordenada, geometria
+# de rota e desvio). Ver docs/ci/AUDITORIA_BRANCHES.md, revisao 2026-12-13.
+echo "--- geo_trigger_recuperado.test.sql"
+run_sql < "$HERE/geo_trigger_recuperado.test.sql"
+
 # Retry manual da Fila de Jobs (retry_job). Roda aqui porque reaproveita o
 # Postgres descartavel e as tabelas de 00_stubs.sql.
 echo "--- retry_job.test.sql"
