@@ -25,11 +25,18 @@ AS $function$
 DECLARE
   v_count integer;
 BEGIN
+  -- `acknowledged_by` e uuid (quem reconheceu); a automacao nao tem usuario,
+  -- entao o autor do fechamento vai no metadata.
   WITH fechados AS (
     UPDATE public.alerts a
-       SET is_dismissed   = TRUE,
+       SET is_dismissed    = TRUE,
            acknowledged_at = now(),
-           acknowledged_by = p_resolved_by
+           metadata        = COALESCE(a.metadata, '{}'::jsonb)
+                             || jsonb_build_object(
+                                  'auto_resolved', true,
+                                  'auto_resolved_by', p_resolved_by,
+                                  'auto_resolved_at', now()
+                                )
      WHERE a.type = p_alert_type
        AND a.title = ANY(p_titles)
        AND a.is_dismissed = FALSE
