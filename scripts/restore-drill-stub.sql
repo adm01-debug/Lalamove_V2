@@ -25,3 +25,13 @@ create or replace function auth.role() returns text
   language sql stable as $$ select 'authenticated'::text $$;
 
 grant usage on schema auth to public;
+
+-- O backup cobre so `public`: `auth.users` nunca vem junto (nem os ids que as
+-- FKs de `contacts`/`user_preferences` referenciam). Com a tabela vazia, essas
+-- FKs reprovavam dados validos. Em vez de criar a tabela vazia e derrubar as
+-- constraints depois (o dump pode falhar antes e o restore nao aborta com
+-- ON_ERROR_STOP=0), `auth.users` nasce sendo uma view: nenhuma FK pode ser
+-- criada contra ela, e o dump carrega os dados como estao em producao.
+drop table if exists auth.users cascade;
+create or replace view auth.users as
+  select null::uuid as id, null::text as email where false;
