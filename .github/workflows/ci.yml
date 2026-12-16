@@ -502,7 +502,7 @@ jobs:
     # apareceria com o motorista na rua. Este job roda o harness de verdade.
     services:
       postgres:
-        image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+        image: postgres:16-alpine@sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585
         env:
           POSTGRES_PASSWORD: x
         ports:
@@ -557,7 +557,7 @@ jobs:
     needs: lint-and-typecheck
     services:
       postgres:
-        image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+        image: postgres:16-alpine@sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585
         env:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: geotest
@@ -594,7 +594,7 @@ jobs:
     needs: lint-and-typecheck
     services:
       postgres:
-        image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+        image: postgres:16-alpine@sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585
         env:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: geotest
