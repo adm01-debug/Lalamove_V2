@@ -697,7 +697,11 @@
         "papel_efetivo": "operator",
         "badge": null
       },
+<<<<<<< HEAD
       "arquivos_lidos": 32,
+=======
+      "arquivos_lidos": 31,
+>>>>>>> 96ea904e (fix(inventario): rotas.json acompanha o novo arquivo da pagina principal)
       "hooks": [
         {
           "nome": "useAddToBlacklist",
