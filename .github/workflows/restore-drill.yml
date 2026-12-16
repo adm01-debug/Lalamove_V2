@@ -46,6 +46,12 @@ jobs:
         env:
           POSTGRES_PASSWORD: drill
           POSTGRES_DB: restored
+        # Sem `ports` o runner nao mapeia a 5432 nem publica o alias de rede do
+        # servico (a imagem alpine nao declara EXPOSE), e `postgres:5432` fica
+        # irresolvivel dentro do job - o drill falhava com "could not translate
+        # host name postgres".
+        ports:
+          - 5432:5432
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
