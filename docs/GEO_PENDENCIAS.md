@@ -13,8 +13,11 @@ destrava** — para não virar dívida invisível.
 
 ## Provedores
 
-- **Google inteiro**: nunca ativado em produção. Falta `GOOGLE_MAPS_SERVER_KEY`. O código já
-  suporta (`resolver.ts` escolhe por `geo_settings` + orçamento), então é só cadastrar a chave.
+- **Google**: a chave `GOOGLE_MAPS_SERVER_KEY` **existe** no projeto Supabase (conferido via
+  Management API em 16/12/2026) e `resolver.ts` escolhe por `geo_settings` + orçamento, então a
+  condição de código e de credencial está satisfeita. O que segue desligada é cada função
+  `provider: 'off'` cuja ativação é decisão de negócio (ver primeira tabela deste documento).
+  A frase antiga ("nunca ativado, falta a chave") estava desatualizada.
 - **3º provedor (etapa 82)**: a interface `GeoProvider` está pronta para receber outro provedor,
   mas nenhum foi implementado. Sem demanda de negócio no momento.
 
@@ -29,12 +32,15 @@ destrava** — para não virar dívida invisível.
 ## Dependências do dono (sem rota MCP)
 
 1. `MAPBOX_SERVER_TOKEN` (`sk.` com scopes mínimos, nenhum `*:write`) — habilita Search Box e
-   Geocoding v6 no servidor, além de tirar o `pk.` do backend.
+   Geocoding v6 no servidor, além de tirar o `pk.` do backend. **Status em 16/12/2026: ausente**
+   (conferido na lista de secrets do projeto).
 2. Restringir `allowedUrls` do `pk.` no painel Mapbox — hoje o token público aceita qualquer origem.
-3. `GOOGLE_MAPS_SERVER_KEY` — liga o provedor Google e o `validate`.
-4. Remover a edge `mapbox-proxy` em produção — o front não a chama mais (etapa 60/61 concluída).
+3. `GOOGLE_MAPS_SERVER_KEY` — **já cadastrada** (16/12/2026); não é mais pendência.
+4. Remover a edge `mapbox-proxy` em produção — **feito**: ela não está no repositório (etapa 61) nem
+   entre as 38 functions deployadas (conferido na Management API em 16/12/2026).
 
 ## Bloqueios de infraestrutura
 
-- **GitHub Actions com budget esgotado**: todo job falha em ~2 s. Nenhuma PR consegue rodar CI
-  até o limite ser elevado — isso segura merge e deploy, não o código.
+- ~~GitHub Actions com budget esgotado~~ — **resolvido**: o CI da `main` roda e fica verde
+  (as PRs do projeto mergearam com `state=CLEAN` em 16/12/2026). A frase anterior estava
+  desatualizada e chegou a orientar PRs a esperar um limite que não é mais problema.
