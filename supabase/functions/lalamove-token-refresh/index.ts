@@ -83,7 +83,7 @@ async function closeResolvedAlerts(admin: Admin, since: string): Promise<void> {
     if (error) throw new Error(error.message);
   } catch (error) {
     // Nunca derrubar o worker por causa da faxina de alertas.
-    logger.warn('fechar alertas resolvidos falhou', { error: String(error) });
+    console.error('fechar alertas resolvidos falhou', String(error));
   }
 }
 
@@ -268,6 +268,12 @@ Deno.serve(async (req) => {
     // há nada a avisar.
     const collectorHealthy =
       snapshotAgeMinutes !== null && snapshotAgeMinutes <= SNAPSHOT_STALE_MINUTES;
+
+    // Coleta saudavel = carteira/extrato/cupons/frota voltaram. Tudo que foi
+    // avisado antes desta coleta esta resolvido e sai da tela.
+    if (collectorHealthy) {
+      await closeResolvedAlerts(admin, new Date().toISOString());
+    }
 
     // ── 1. Sessão ativa ────────────────────────────────────────────────────
     const { data: sessions, error: sessionError } = await admin
