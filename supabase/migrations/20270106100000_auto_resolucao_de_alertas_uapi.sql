@@ -61,4 +61,6 @@ COMMENT ON FUNCTION public.resolve_alerts_por_titulo(alert_type, text[], timesta
   'Fecha alertas cuja condicao deixou de ocorrer. Usa metadata.last_seen_at como marcador; sem ele, created_at.';
 
 REVOKE ALL ON FUNCTION public.resolve_alerts_por_titulo(alert_type, text[], timestamptz, text) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.resolve_alerts_por_titulo(alert_type, text[], timestamptz, text) FROM anon;
+REVOKE ALL ON FUNCTION public.resolve_alerts_por_titulo(alert_type, text[], timestamptz, text) FROM authenticated;
 GRANT EXECUTE ON FUNCTION public.resolve_alerts_por_titulo(alert_type, text[], timestamptz, text) TO service_role;
