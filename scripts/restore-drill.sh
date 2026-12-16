@@ -28,6 +28,13 @@ psql "$URL" -v ON_ERROR_STOP=1 -q -f "$(dirname "$0")/restore-drill-stub.sql"
 
 echo "Restaurando (erros de ambiente ausente sao tolerados e listados)"
 psql "$URL" -v ON_ERROR_STOP=0 -q -f "$SQL" > "$TMP/out.log" 2> "$TMP/err.log" || true
+# As FKs para `auth.users` reprovam porque o backup cobre so `public` e o stub
+# cria `auth.users` vazio. So podem ser derrubadas depois que as tabelas existem
+# (o stub roda antes do dump), senao o proprio stub aborta.
+psql "$URL" -v ON_ERROR_STOP=1 -q -c '
+  alter table public.contacts drop constraint if exists contacts_owner_id_fkey;
+  alter table public.user_preferences drop constraint if exists user_preferences_user_id_fkey;
+'
 
 # Erros de ambiente ausente: o runner nao tem pg_cron/pgtap nem o schema cron.
 # "schema public already exists" e "extension already exists" sao bootstrap do
