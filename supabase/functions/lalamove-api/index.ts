@@ -940,7 +940,6 @@ async function registrarPedidoAusenteNoProvedor(
     .from('lalamove_orders')
     .update({
       status: 'EXPIRED',
-      actual_delivery: atual.status === 'PICKED_UP' ? undefined : null,
       updated_at: agora,
       metadata: {
         ...meta,
