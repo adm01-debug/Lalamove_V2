@@ -55,10 +55,11 @@ AS $$
       o.actual_delivery,
       o.scheduled_at,
       o.estimated_delivery,
-      -- enum order_status em producao: PENDING, MATCHED, PICKED_UP, ON_GOING,
-      -- COMPLETED, CANCELLED, REJECTED, EXPIRED. Nao existe DELIVERED/FINISHED.
+      -- Conta como entregue o que src/lib/onTimeRate.ts:19 (STATUS_ENTREGUE) ja
+      -- considerava entregue: COMPLETED, DELIVERED e FINISHED. So 'COMPLETED'
+      -- subestimava a pontualidade quando o pedido fecha com outro status final.
       (o.actual_delivery IS NOT NULL
-        AND o.status = 'COMPLETED')                                                AS entregue,
+        AND o.status IN ('COMPLETED', 'DELIVERED', 'FINISHED'))                    AS entregue,
       -- isCompleted de tipos.ts considera so COMPLETED; as taxas do card de
       -- Performance usam essa definicao, e a pontualidade usa `entregue` acima.
       (o.status = 'COMPLETED')                                                     AS concluido,
