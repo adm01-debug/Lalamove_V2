@@ -632,8 +632,8 @@ Supabase edge lalamove-uapi  ── métodos livres ──► br-uapi.lalamove.c
 | 4.1 | **Prova de conceito da assinatura Argus** (1 dia): com o Playwright MCP ou o worker em dev, logar, capturar os headers de `price_calculate`/`order_detail` e medir: nome exato dos headers, validade, se dependem da rota/corpo | tabela "método × precisa de browser?" validada com `ret=0` real |
 | 4.2 | Worker v1 (Docker, volume de sessão, `/health`, `/session`, `/uapi/{method}`, login/refresh automáticos, allowlist, auditoria) publicado no Swarm atrás do Traefik com chave | `GET /session` = `{logged: true, token_age_h < 20}`; `POST /uapi/get_user_info` = `ret 0` |
 | 4.3 | `lalamove-uapi` reescrita: cliente fino + roteamento livre/Argus + `requireAdmin` em escrita; remover ações mortas | `order-detail` e `cancel-eligibility` voltam a funcionar via worker |
-| 4.4 | Importação do histórico (7.740) com cursor persistido; `source='uapi_import'`; mapeamento de `order_vehicle_id` → `service_type` (120767 Carro, 121120 Carro Hatch, 666 Utilitário, LalaPro/LalaGo/Van/Carreto a confirmar em `city_info`) | `lalamove_orders` com histórico real; relatórios por veículo batem com `lalamove_order_history_full.md` (R$ 536.358,03; 86,2% concluídos) |
-| 4.5 | Financeiro: saldo + extrato + comprovante PDF + alerta de saldo baixo (hoje R$ 2.574,80) e de top-up | tela `/lalamove-operations` com dados reais |
+| 4.4 | Importação do histórico (7.740) com cursor persistido; `source='uapi_import'`; mapeamento de `order_vehicle_id` → `service_type` (120767 Carro, 121120 Carro Hatch, 666 Utilitário, LalaPro/LalaGo/Van/Carreto a confirmar em `city_info`) | `lalamove_orders` com histórico real; relatórios por veículo batem com `lalamove_order_history_full.md` (faturamento total conferido no arquivo original, fora do repo) |
+| 4.5 | Financeiro: saldo + extrato + comprovante PDF + alerta de saldo baixo (saldo atual do portal) e de top-up | tela `/lalamove-operations` com dados reais |
 | 4.6 | Frota e avaliação: favoritar/bloquear com `driver_fid` real (vindo de `order_detail`/`order_status`, não do `driverId` v3), `user_rating` após COMPLETED | ação no modal reflete no portal |
 | 4.7 | Cotação comparativa: `price_calculate` (REGULAR/SAVER/PRIORITY + cupom) ao lado da v3 antes de confirmar | operador escolhe o plano mais barato |
 | 4.8 | Runbook do worker: janela perdida, mudança de bundle (`version 5.37.0`/`revision 53700` precisam acompanhar o portal), hCaptcha no login, bloqueio de conta | `docs/RUNBOOK_LALAMOVE.md` |
@@ -679,7 +679,7 @@ Cada item é verificável por query, request ou log — nada se marca por leitur
 - [ ] Prova de conceito do Argus concluída: tabela método × precisa-de-browser com `ret=0` real para `price_calculate`, `order_detail`, `order_cancellation_eligibility`
 - [ ] Worker no Swarm: `/session` = logado, token < 20 h, `device_id` estável; renovação às 20 h grava novo par em `lalamove_uapi_sessions` (uma única linha ativa)
 - [ ] Zero alertas "Nenhuma sessão UAPI ativa" em 48 h; `lalamove-token-refresh` removido do cron
-- [ ] Histórico importado: `count(*) where source='uapi_import'` ≈ 7.740; soma de `total_cost` dos COMPLETED ≈ R$ 536.358,03
+- [ ] Histórico importado: `count(*) where source='uapi_import'` ≈ 7.740; soma de `total_cost` dos COMPLETED bate com o total do histórico exportado do portal
 - [ ] Saldo da carteira na tela = valor do portal; comprovante PDF baixa
 - [ ] Favoritar/bloquear usa `driver_fid` real e reflete em `get_fleet`
 
