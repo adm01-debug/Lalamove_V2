@@ -54,8 +54,30 @@ jobs:
           persist-credentials: false
           fetch-depth: 1
 
+      # O runner ubuntu-24.04 traz o cliente 16 e o Supabase roda o servidor 17.
+      # `pg_dump` 16 aborta com "server version mismatch" e NUNCA gera o dump:
+      # o backup diario ficava vermelho todas as vezes desde que o projeto subiu
+      # para o Postgres 17. O cliente 17 vem do repositorio oficial do PGDG.
+      - name: Instala pg_dump 17 (cliente do PGDG, igual ao servidor)
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
+            https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17
+
+      # Guarda de versao: falhar aqui com a versao visivel e melhor que falhar
+      # no meio do dump. MAJOR do cliente precisa alcancar o do servidor (17.x).
       - name: Versao do pg_dump
-        run: pg_dump --version
+        run: |
+          pg_dump --version
+          major=$(pg_dump --version | grep -oE '[0-9]+' | head -1)
+          if [ "$major" -lt 17 ]; then
+            echo "::error::pg_dump $major < 17 (versao do servidor); o dump vai abortar"
+            exit 1
+          fi
 
       - name: Gerar e verificar o backup
         id: dump
