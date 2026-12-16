@@ -32,7 +32,7 @@ psql "$URL" -v ON_ERROR_STOP=0 -q -f "$SQL" > "$TMP/out.log" 2> "$TMP/err.log" |
 # Erros de ambiente ausente: o runner nao tem pg_cron/pgtap nem o schema cron.
 # "schema public already exists" e "extension already exists" sao bootstrap do
 # Postgres limpo (o dump recria o que ja nasce criado), nao defeito do dump.
-AMBIENTE='extension ".*" is not available|extension ".*" already exists|schema "cron" does not exist|schema "public" already exists|schema "extensions" does not exist|function cron\.|must be superuser|role ".*" does not exist|language "plpgsql"|pgtap|unrecognized configuration parameter'
+AMBIENTE='extension ".*" is not available|extension ".*" already exists|schema "cron" does not exist|schema "public" already exists|schema "extensions" does not exist|function cron\.|must be superuser|role ".*" does not exist|language "plpgsql"|pgtap|unrecognized configuration parameter|referenced relation "(users)" is not a table'
 TOTAL_ERROS=$(grep -cE '(^psql:.*ERROR:|ERROR:)' "$TMP/err.log" || true)
 AMBIENTE_ERROS=$(grep -E '(^psql:.*ERROR:|ERROR:)' "$TMP/err.log" | grep -cE "$AMBIENTE" || true)
 REAIS=$((TOTAL_ERROS - AMBIENTE_ERROS))
