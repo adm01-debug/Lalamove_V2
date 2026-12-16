@@ -1126,6 +1126,173 @@ BEGIN
   RAISE NOTICE 'cenario 26: pedido sem coordenada nao emite OK';
 END; $test$;
 
+-- Cenarios 19 a 21 — fecham a absorcao de supabase/tests/geo_trigger.test.sql
+-- (etapa 225). A absorcao levou so os casos 3 e 4 (por raio/ETA); ficaram de
+-- fora o enfileiramento com chave `geo:`, a idempotencia da aproximacao, o
+-- "chegou" exigindo 2 ciclos, a notificacao de ENTREGA (ligada e desligada) e o
+-- pedido sem coordenada de parada. Sem eles, uma regressao nesses caminhos so
+-- aparecia no arquivo antigo, que nao roda mais no harness.
+-- ===========================================================================
+
+-- Cenario 19 — aproximacao: 1 evento, 1 job com chave `geo:`, destinatario da
+--               coleta e idempotencia; "chegou" so no 2o ciclo dentro do raio.
+DO $test$
+DECLARE
+  v_order uuid := '77777777-0000-4000-8000-000000000019';
+  v_n integer;
+  v_job text;
+  v_to text;
+  v_dist numeric;
+BEGIN
+  DELETE FROM active_tracking WHERE order_id = v_order;
+  DELETE FROM order_geo_events WHERE order_id = v_order;
+  DELETE FROM alerts WHERE order_id = v_order;
+  DELETE FROM lalamove_stops WHERE order_id = v_order;
+  DELETE FROM lalamove_orders WHERE id = v_order;
+
+  INSERT INTO lalamove_orders (id, lalamove_id, lalamove_status, status,
+      pickup_latitude, pickup_longitude, delivery_latitude, delivery_longitude,
+      pickup_contact_phone, driver_name, driver_plate)
+  VALUES (v_order, 'LM-APR-19', 'ON_GOING', 'ON_GOING',
+      -25.4295963, -49.2712724, -25.4433, -49.2288,
+      '+5541999998888', 'Motorista Apr', 'APR1C19');
+
+  -- ~6 m da coleta: dentro do raio de aproximacao (500 m) E do raio de chegada (100 m).
+  INSERT INTO active_tracking (order_id, driver_id, current_latitude, current_longitude,
+      eta_minutes, tracking_status)
+  VALUES (v_order, '77777777-1111-4000-8000-000000000019', -25.4296500, -49.2712724, 2, 'ACTIVE');
+
+  SELECT count(*) INTO v_n FROM order_geo_events
+   WHERE order_id = v_order AND event_type = 'DRIVER_APPROACHING_PICKUP';
+  ASSERT v_n = 1, format('cenario 19: 1 evento de aproximacao no 1o ciclo, veio %s', v_n);
+
+  SELECT distance_to_next_stop_m INTO v_dist FROM active_tracking WHERE order_id = v_order;
+  ASSERT v_dist IS NOT NULL AND v_dist < 500,
+    format('cenario 19: distancia a coleta deve ser < 500 m, veio %s', v_dist);
+
+  SELECT j.dedup_key INTO v_job FROM job_queue j
+    JOIN order_geo_events e ON e.job_id = j.id
+   WHERE e.order_id = v_order AND e.event_type = 'DRIVER_APPROACHING_PICKUP';
+  ASSERT v_job IS NOT NULL AND v_job LIKE 'geo:%',
+    format('cenario 19: job de notificacao com chave geo: esperado, veio %s', v_job);
+
+  SELECT e.payload -> 'recipients' -> 0 ->> 'to' INTO v_to FROM order_geo_events e
+   WHERE e.order_id = v_order AND e.event_type = 'DRIVER_APPROACHING_PICKUP';
+  ASSERT v_to = '+5541999998888',
+    format('cenario 19: destinatario da coleta deve ser o telefone do pedido, veio %s', v_to);
+
+  -- 1 ciclo dentro de 100 m ainda nao e "chegou": um ping solto pode ser ruido de GPS.
+  SELECT count(*) INTO v_n FROM order_geo_events
+   WHERE order_id = v_order AND event_type = 'DRIVER_ARRIVED_PICKUP';
+  ASSERT v_n = 0, format('cenario 19: 1 ciclo nao deve emitir "chegou", veio %s', v_n);
+
+  UPDATE active_tracking SET current_latitude = -25.4296600 WHERE order_id = v_order;   -- 2o ciclo
+
+  SELECT count(*) INTO v_n FROM order_geo_events
+   WHERE order_id = v_order AND event_type = 'DRIVER_ARRIVED_PICKUP';
+  ASSERT v_n = 1, format('cenario 19: 2 ciclos dentro de 100 m devem emitir "chegou", veio %s', v_n);
+
+  -- idempotencia: outro ping dentro do raio nao duplica o aviso de aproximacao
+  UPDATE active_tracking SET current_latitude = -25.4296700 WHERE order_id = v_order;
+  SELECT count(*) INTO v_n FROM order_geo_events
+   WHERE order_id = v_order AND event_type = 'DRIVER_APPROACHING_PICKUP';
+  ASSERT v_n = 1, format('cenario 19: aproximacao nao duplica em pings seguidos, veio %s', v_n);
+
+  RAISE NOTICE 'cenario 19: aproximacao + chegou em 2 ciclos OK';
+END; $test$;
+
+-- Cenario 20 — notificacao da ENTREGA: com notify_delivery_contact=false o
+--               evento fica registrado mas sem job ('skipped'); com true,
+--               enfileira com chave `geo:`. Cobre a perda de v_notify_del na
+--               reescrita da 20261122131000 (corrigida em 20261128230000).
+DO $test$
+DECLARE
+  v_off uuid := '77777777-0000-4000-8000-000000000020';
+  v_on  uuid := '77777777-0000-4000-8000-000000000021';
+  v_status text;
+  v_job text;
+BEGIN
+  DELETE FROM active_tracking WHERE order_id IN (v_off, v_on);
+  DELETE FROM order_geo_events WHERE order_id IN (v_off, v_on);
+  DELETE FROM alerts WHERE order_id IN (v_off, v_on);
+  DELETE FROM lalamove_stops WHERE order_id IN (v_off, v_on);
+  DELETE FROM lalamove_orders WHERE id IN (v_off, v_on);
+
+  -- 20a: comportamento padrao (D5) — entrega desligada.
+  INSERT INTO lalamove_orders (id, lalamove_id, lalamove_status, status,
+      pickup_latitude, pickup_longitude, delivery_latitude, delivery_longitude,
+      notify_delivery_contact)
+  VALUES (v_off, 'LM-DLV-20A', 'PICKED_UP', 'PICKED_UP',
+      -25.4284, -49.2733, -25.4480, -49.2380, false);
+  INSERT INTO lalamove_stops (order_id, stop_index, latitude, longitude, contact_name, contact_phone)
+  VALUES (v_off, 1, -25.4480, -49.2380, 'Cliente 20A', '+5541999992020');
+  INSERT INTO active_tracking (order_id, driver_id, current_latitude, current_longitude,
+      eta_minutes, tracking_status, next_stop_index)
+  VALUES (v_off, '77777777-1111-4000-8000-000000000020', -25.4480, -49.2378, 3, 'ACTIVE', 1);
+
+  SELECT notification_status INTO v_status FROM order_geo_events
+   WHERE order_id = v_off AND event_type = 'DRIVER_APPROACHING_DELIVERY';
+  ASSERT v_status = 'skipped', format('cenario 20: entrega desligada deve registrar skipped, veio %s', v_status);
+
+  SELECT j.dedup_key INTO v_job FROM job_queue j
+    JOIN order_geo_events e ON e.job_id = j.id
+   WHERE e.order_id = v_off AND e.event_type = 'DRIVER_APPROACHING_DELIVERY';
+  ASSERT v_job IS NULL, format('cenario 20: entrega desligada nao pode enfileirar, veio %s', v_job);
+
+  -- 20b: entrega ligada — precisa enfileirar, senao o cliente nunca recebe o aviso.
+  INSERT INTO lalamove_orders (id, lalamove_id, lalamove_status, status,
+      pickup_latitude, pickup_longitude, delivery_latitude, delivery_longitude,
+      notify_delivery_contact)
+  VALUES (v_on, 'LM-DLV-20B', 'PICKED_UP', 'PICKED_UP',
+      -25.4284, -49.2733, -25.4480, -49.2380, true);
+  INSERT INTO lalamove_stops (order_id, stop_index, latitude, longitude, contact_name, contact_phone)
+  VALUES (v_on, 1, -25.4480, -49.2380, 'Cliente 20B', '+5541999992021');
+  INSERT INTO active_tracking (order_id, driver_id, current_latitude, current_longitude,
+      eta_minutes, tracking_status, next_stop_index)
+  VALUES (v_on, '77777777-1111-4000-8000-000000000021', -25.4480, -49.2378, 3, 'ACTIVE', 1);
+
+  SELECT notification_status INTO v_status FROM order_geo_events
+   WHERE order_id = v_on AND event_type = 'DRIVER_APPROACHING_DELIVERY';
+  ASSERT v_status = 'queued', format('cenario 20: entrega ligada deve ficar queued, veio %s', v_status);
+
+  SELECT j.dedup_key INTO v_job FROM job_queue j
+    JOIN order_geo_events e ON e.job_id = j.id
+   WHERE e.order_id = v_on AND e.event_type = 'DRIVER_APPROACHING_DELIVERY';
+  ASSERT v_job IS NOT NULL AND v_job LIKE 'geo:%',
+    format('cenario 20: entrega ligada deve enfileirar com chave geo:, veio %s', v_job);
+
+  RAISE NOTICE 'cenario 20: notificacao de entrega ligada/desligada OK';
+END; $test$;
+
+-- Cenario 21 — pedido sem coordenada de parada: nenhum evento e nenhuma
+--               excecao. Sem ponto de referencia a distancia seria inventada.
+DO $test$
+DECLARE
+  v_order uuid := '77777777-0000-4000-8000-000000000022';
+  v_n integer;
+  v_dist numeric;
+BEGIN
+  DELETE FROM active_tracking WHERE order_id = v_order;
+  DELETE FROM order_geo_events WHERE order_id = v_order;
+  DELETE FROM alerts WHERE order_id = v_order;
+  DELETE FROM lalamove_stops WHERE order_id = v_order;
+  DELETE FROM lalamove_orders WHERE id = v_order;
+
+  INSERT INTO lalamove_orders (id, lalamove_id, lalamove_status, status)
+  VALUES (v_order, 'LM-NOCOORD-21', 'ON_GOING', 'ON_GOING');
+
+  INSERT INTO active_tracking (order_id, driver_id, current_latitude, current_longitude,
+      eta_minutes, tracking_status)
+  VALUES (v_order, '77777777-1111-4000-8000-000000000022', -25.4284, -49.2733, 2, 'ACTIVE');
+
+  SELECT count(*) INTO v_n FROM order_geo_events WHERE order_id = v_order;
+  ASSERT v_n = 0, format('cenario 21: sem coordenada de parada nao deve emitir, veio %s', v_n);
+
+  SELECT distance_to_next_stop_m INTO v_dist FROM active_tracking WHERE order_id = v_order;
+  ASSERT v_dist IS NULL, format('cenario 21: distancia deve ficar nula, veio %s', v_dist);
+
+  RAISE NOTICE 'cenario 21: pedido sem coordenada nao emite OK';
+END; $test$;
 \echo '================================================'
 \echo ' TUDO OK — todos os cenarios passaram'
 \echo '================================================'
