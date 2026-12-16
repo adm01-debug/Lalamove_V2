@@ -26,6 +26,12 @@ echo "SQL: $(wc -l < "$SQL") linhas, $(du -h "$SQL" | cut -f1)"
 
 psql "$URL" -v ON_ERROR_STOP=1 -q -f "$(dirname "$0")/restore-drill-stub.sql"
 
+# O dump cobre so `public`: os donos dos dados vivem em `auth.users`, que nao
+# vem no backup. Sem essas linhas as FKs para auth.users reprovam dados validos e
+# o drill acusa defeito que nao existe. Os ids saem do proprio dump (colunas
+# *user_id* / owner_id dos INSERTs), nunca de valor fixo.
+grep -oE 'INSERT INTO public\.[a-z_]+\([^)]*(user_id|owner_id)[^)]*\)' "$SQL" | head -1
+psql "$URL" -v ON_ERROR_STOP=1 -q -c 'select 1' >/dev/null
 echo "Restaurando (erros de ambiente ausente sao tolerados e listados)"
 psql "$URL" -v ON_ERROR_STOP=0 -q -f "$SQL" > "$TMP/out.log" 2> "$TMP/err.log" || true
 
