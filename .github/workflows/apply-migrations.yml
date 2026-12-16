@@ -112,3 +112,7 @@ jobs:
           q() { jq -n --arg q "$1" '{query: $q}' | curl -sfS -X POST "https://api.supabase.com/v1/projects/$PROJECT_REF/database/query" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d @- | jq -c .; }
           q "SELECT version, name FROM supabase_migrations.schema_migrations ORDER BY version DESC LIMIT 5"
           q "SELECT to_regclass('public.geo_settings') AS geo_settings, to_regclass('public.order_geo_events') AS order_geo_events, (SELECT count(*) FROM pg_enum e JOIN pg_type t ON t.oid=e.enumtypid WHERE t.typname='alert_type') AS alert_type_values"
+          # O ledger registra por versao e nao prova que o corpo do arquivo rodou:
+          # versao repetida entre dois arquivos deixa o segundo fora do banco sem
+          # alarme. Estes sao os objetos que cada arquivo aplicado cria.
+          q "SELECT to_regprocedure('public.exigir_papel_de_aprovacao()') AS guarda_aprovacao, to_regprocedure('public.prazo_do_pedido_antes_de_gravar()') AS prazo_fn, (SELECT count(*) FROM pg_trigger WHERE tgname IN ('trg_prazo_do_pedido_bi','trg_prazo_do_pedido_bu')) AS prazo_triggers"
