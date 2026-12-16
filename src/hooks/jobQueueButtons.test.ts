@@ -52,4 +52,12 @@ describe('Fila de Jobs nao confirma acao que nao aconteceu (M-085)', () => {
     expect(bloco).not.toContain("'sync_bitrix24'");
     expect(bloco).not.toContain("'cleanup'");
   });
+
+  it('todo motivo devolvido pela RPC tem mensagem propria, sem cair no generico', () => {
+    // 20270105091000 devolve tipo_requer_admin para gerente nos tipos que
+    // disparam envio externo (email/whatsapp/slack/webhook/notification).
+    for (const motivo of ['sem_permissao', 'tipo_invalido', 'payload_invalido', 'tipo_requer_admin']) {
+      expect(hook).toContain(`${motivo}:`);
+    }
+  });
 });

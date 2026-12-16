@@ -227,6 +227,8 @@ export const useAddJob = () => {
 
 const MENSAGEM_ENFILEIRAR: Record<string, string> = {
   sem_permissao: 'Apenas administradores e gerentes podem enfileirar um job.',
+  tipo_requer_admin:
+    'Este tipo dispara envio externo ou URL escolhida: so administradores podem enfileirar.',
   tipo_invalido: 'Tipo de job não reconhecido pelo processador.',
   payload_invalido: 'O conteúdo do job precisa ser um objeto JSON.',
 };
