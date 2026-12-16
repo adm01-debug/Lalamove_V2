@@ -57,6 +57,36 @@ interface ActiveToken {
 
 type Admin = SupabaseClient;
 
+// Condicao que deixou de existir fecha o proprio alerta. A deduplicacao de
+// `claim_alert_notification` limita a 1 aviso/24 h por condicao, mas nao impede
+// o acumulo diario: 21 dias de sessao UAPI morta viraram 76 alertas abertos
+// para 4 sintomas do mesmo problema. `p_since` e o instante da coleta que
+// acabou de dar certo — alerta cuja ultima ocorrencia e anterior a ele esta
+// resolvido (se voltar depois, o alerta novo fica aberto normalmente).
+const TITULOS_QUE_A_COLETA_SAUDAVEL_RESOLVE = [
+  'Token UAPI expirado',
+  'Sessão UAPI sem renovação automática',
+  'Snapshot UAPI desatualizado',
+  'Snapshot UAPI incompleto',
+  'Coleta UAPI falhou',
+  'Nenhuma sessão UAPI ativa',
+];
+
+async function closeResolvedAlerts(admin: Admin, since: string): Promise<void> {
+  try {
+    const { error } = await admin.rpc('resolve_alerts_por_titulo', {
+      p_alert_type: 'INTEGRATION_FAILURE',
+      p_titles: TITULOS_QUE_A_COLETA_SAUDAVEL_RESOLVE,
+      p_since: since,
+      p_resolved_by: 'collector-healthy',
+    });
+    if (error) throw new Error(error.message);
+  } catch (error) {
+    // Nunca derrubar o worker por causa da faxina de alertas.
+    logger.warn('fechar alertas resolvidos falhou', { error: String(error) });
+  }
+}
+
 // Repeticao de uma condicao ja avisada nao abre alerta novo: incrementa o
 // contador do aviso em aberto para o painel mostrar "1 alerta, N repeticoes".
 async function bumpOpenAlert(admin: Admin, title: string, occurrenceCount: number): Promise<void> {
