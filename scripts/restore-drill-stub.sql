@@ -25,3 +25,12 @@ create or replace function auth.role() returns text
   language sql stable as $$ select 'authenticated'::text $$;
 
 grant usage on schema auth to public;
+
+-- O dump cobre so `public`: nenhum `auth.users` vem junto. As FKs de `contacts`
+-- e `user_preferences` apontam para ids que existem em producao e nao no stub
+-- vazio, e o restore acusava violacao de FK em dados validos. Tolerar esses dois
+-- casos e o que separa "backup que restaura" de "backup que so existe".
+alter table public.contacts
+  drop constraint if exists contacts_owner_id_fkey;
+alter table public.user_preferences
+  drop constraint if exists user_preferences_user_id_fkey;
