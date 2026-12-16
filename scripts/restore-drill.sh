@@ -32,8 +32,8 @@ psql "$URL" -v ON_ERROR_STOP=0 -q -f "$SQL" > "$TMP/out.log" 2> "$TMP/err.log" |
 # cria `auth.users` vazio. So podem ser derrubadas depois que as tabelas existem
 # (o stub roda antes do dump), senao o proprio stub aborta.
 psql "$URL" -v ON_ERROR_STOP=1 -q -c '
-  alter table public.contacts drop constraint if exists contacts_owner_id_fkey;
-  alter table public.user_preferences drop constraint if exists user_preferences_user_id_fkey;
+  alter table if exists public.contacts drop constraint if exists contacts_owner_id_fkey;
+  alter table if exists public.user_preferences drop constraint if exists user_preferences_user_id_fkey;
 '
 
 # Erros de ambiente ausente: o runner nao tem pg_cron/pgtap nem o schema cron.
