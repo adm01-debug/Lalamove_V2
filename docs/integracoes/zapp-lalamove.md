@@ -87,14 +87,29 @@ Implementado em `_shared/channels/zapp.ts` (`postViaPort`):
 | `ZAPP_EXTERNAL_SEND_SECRET` | `EXTERNAL_SEND_SECRET` do Zapp (>= 16 caracteres) |
 | `ZAPP_EXTERNAL_SEND_PROJECT` | slug do consumidor; padrao `lalamove` (ja aceito pelo CHECK) |
 
-Payload montado pelo Lalamove: `action: "send"`, `project`, `audience` (`collaborator` para
-telefone, `group` para JID `@g.us`), `text`, `recipients: [{phone}]` ou `group_jids: [jid]` e
-`request_id` = `clientMessageId` do ledger (idempotencia: retentativa do mesmo alerta nao
-duplica mensagem).
+Payload montado pelo Lalamove: `action: "send"`, `project`, `text`, `request_id` =
+`clientMessageId` do ledger (que inclui o **id do alerta**: dois alertas do mesmo tipo no
+mesmo pedido sao dois avisos) e o publico, sempre explicito:
 
-Sem as duas variaveis o canal continua no transporte direto `/messages/send-text` — nenhum
-ambiente fica sem envio. Se a porta responder 401/403/404/503 ou cair, o texto cai no
-transporte direto com `console.warn`; se a porta responder 2xx com o destinatario recusado
-(`results[].status = "failed"`), o veredito vale e **nao** ha reenvio por baixo dela.
-Imagem de trajeto (`sendMedia`) continua no `/messages/send-media`: a porta recebe `media.url`,
-nao o data URL base64 que o `geo-gateway` produz.
+| Destino | Campos |
+| --- | --- |
+| Grupo de trabalho | `audience: "group"` + `group_keys: [chave cadastrada]`; sem chave cadastrada, `group_jids: ["<digitos>@g.us"]` |
+| Colaborador | `audience: "collaborator"` + `recipients: [{ email }]` (e-mail do portal/espelho do DP) |
+| Motorista / cliente, colaborador sem e-mail | `audience: "collaborator"` + `recipients: [{ phone }]` (E.164) |
+
+`driver` **nao existe** como publico no contrato: motorista e cliente sempre saem como pessoa
+(`audience: "collaborator"`), identificados pelo telefone. O e-mail e o caminho normal — ele
+resolve o colaborador em `external_collaborators` (ativo), enquanto o telefone E.164 funciona
+como caminho legado e depende de o numero ja estar vinculado a uma instancia. Por isso o
+Lalamove manda e-mail quando o colaborador tem um, e cai no telefone so quando nao tem;
+sem telefone **e** sem e-mail o destino vira `recipient_unmapped`. Telefone nunca e inferido a
+partir do e-mail (o Zapp nao faz essa ponte).
+
+Com a porta configurada **nao existe caminho alternativo**: porta fora do ar ou recusa e falha
+da entrega (registrada no ledger), nunca transporte direto. Sem
+`ZAPP_EXTERNAL_SEND_URL`/`SECRET` (so desenvolvimento) o canal segue em `/messages/send-text`.
+
+Midia (`sendMedia`) tambem sai pela porta: `text` vira a legenda e a imagem vai em
+`media.url`. O contrato aceita **URL** de ate 2048 caracteres, nao base64 — imagem maior e
+recusada com `media_unsupported_by_port` (o texto do alerta continua saindo), nunca enviada por
+baixo da porta.

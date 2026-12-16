@@ -4,7 +4,10 @@ import {
   isTerminalStatus,
   normalizeOrderStatus,
   validatePriorityFee,
+  validateEditOrderStops,
+  buildEditOrderStopsPatch,
   MAX_PRIORITY_FEE_BRL,
+  type EditableStop,
 } from '../lalamoveOrderEdit';
 
 describe('normalizeOrderStatus', () => {
@@ -136,5 +139,54 @@ describe('validatePriorityFee', () => {
   it('respeita o teto de R$ 500', () => {
     expect(validatePriorityFee(String(MAX_PRIORITY_FEE_BRL + 1)).valid).toBe(false);
     expect(validatePriorityFee(String(MAX_PRIORITY_FEE_BRL)).valid).toBe(true);
+  });
+});
+
+describe('validateEditOrderStops', () => {
+  const stops: EditableStop[] = [
+    { stopIndex: 0, stopId: 'a', address: 'Rua A, 100 - Centro', contactName: 'Ana', contactPhone: '11987654321', remarks: '' },
+    { stopIndex: 1, stopId: 'b', address: 'Rua B, 200 - Vila', contactName: 'Bruno', contactPhone: '21987654321', remarks: '' },
+  ];
+
+  it('recusa quando nada mudou', () => {
+    const v = validateEditOrderStops(stops, stops.map((s) => ({ ...s })));
+    expect(v.valid).toBe(false);
+    expect(v.error).toContain('Nada foi alterado');
+  });
+
+  it('aceita e devolve so as paradas alteradas', () => {
+    const edited = stops.map((s) => ({ ...s }));
+    edited[1].address = 'Rua B, 250 - Vila';
+    const v = validateEditOrderStops(stops, edited);
+    expect(v).toEqual({ valid: true, error: null, changedIndexes: [1] });
+  });
+
+  it('recusa telefone sem DDD', () => {
+    const edited = stops.map((s) => ({ ...s }));
+    edited[0].contactPhone = '987654321';
+    const v = validateEditOrderStops(stops, edited);
+    expect(v.valid).toBe(false);
+    expect(v.error).toContain('telefone');
+  });
+
+  it('recusa endereço curto demais', () => {
+    const edited = stops.map((s) => ({ ...s }));
+    edited[0].address = 'Rua A';
+    const v = validateEditOrderStops(stops, edited);
+    expect(v.valid).toBe(false);
+    expect(v.error).toContain('endere');
+  });
+});
+
+describe('buildEditOrderStopsPatch', () => {
+  it('monta o payload da v3 em ordem, com trim e stopId preservado', () => {
+    const patch = buildEditOrderStopsPatch([
+      { stopIndex: 1, stopId: 'b', address: ' Rua B, 200 ', contactName: ' Bruno ', contactPhone: ' 21987654321 ', remarks: ' campainha ' },
+      { stopIndex: 0, stopId: null, address: 'Rua A, 100', contactName: 'Ana', contactPhone: '11987654321', remarks: '' },
+    ]);
+    expect(patch).toEqual([
+      { stopIndex: 0, stopId: null, address: 'Rua A, 100', name: 'Ana', phone: '11987654321', remarks: '' },
+      { stopIndex: 1, stopId: 'b', address: 'Rua B, 200', name: 'Bruno', phone: '21987654321', remarks: 'campainha' },
+    ]);
   });
 });

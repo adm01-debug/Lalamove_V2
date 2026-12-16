@@ -32,6 +32,12 @@ export interface MessageIdParts {
   phone: string;
   /** Contador da janela de deduplicação; 0 é o envio original. */
   seq?: number;
+  /**
+   * Id do alerta. Dois alertas do mesmo tipo no mesmo pedido são dois avisos
+   * legítimos — sem ele o segundo voltava `duplicate` do Zapp e contava como
+   * sucesso sem nunca ter saído (item 4 do REPROVADO da #1088).
+   */
+  alertId?: string | null;
 }
 
 /**
@@ -46,6 +52,7 @@ export function buildClientMessageId(parts: MessageIdParts): string {
     parts.role,
     phone || "-",
     String(parts.seq ?? 0),
+    parts.alertId ?? "-",
   ].join("|");
   const digest = hash64(key);
   return `${digest.slice(0, 8)}-${digest.slice(8, 16)}-${parts.event.length.toString(16).padStart(4, "0")}`;
