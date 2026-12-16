@@ -74,11 +74,11 @@ Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 | `lint-and-typecheck` | (id) | `npm ci`, `npm run lint`, `npx tsc --noEmit` | — | sim |
 | `test` | (id) | `npx vitest run --reporter=verbose` | `lint-and-typecheck` | sim |
 | `e2e` | `E2E (Playwright)` | Playwright chromium com `VITE_SUPABASE_*` dos secrets; sobe artifact `playwright-report` | `lint-and-typecheck` | sim |
-| `build` | (id) | `npm run build` (o `dist/` é consumido por `bundle-budget`, `check-bundle-secrets` e `check-sourcemap-publico`) | `test`, `contract-tests` | sim |
+| `build` | (id) | `npm run build` **uma vez por run** e publica o `dist/` no artifact `dist-build` (retenção de 1 dia), que `guards-qualidade` e `guards-seguranca` baixam | `test`, `contract-tests` | sim |
 | `guard-agents-md` | `Guarda AGENTS.md / docs/agentes` | `node scripts/ci/check-agents-md-integrity.mjs` | — | sim |
-| `guards-seguranca` | `Guardas de seguranca (bundle, e2e, edge, workflow)` | `check-bundle-secrets`, `check-e2e-artifact-secrets`, `check-edge-error-exposure`, `check-pr-workflow-secrets` | — | não |
+| `guards-seguranca` | `Guardas de seguranca (bundle, e2e, edge, workflow)` | `check-bundle-secrets`, `check-e2e-artifact-secrets`, `check-edge-error-exposure`, `check-pr-workflow-secrets` | — | `build` |
 | `guards-perimetro` | `Guardas de perimetro (pins, invariantes, matriz edge, settings)` | `check-workflow-pins(+resolvem)`, `workflow-invariants`, `gerar-matriz-edge-tabela --check`, `github-settings-guard` | — | não |
-| `guards-qualidade` | `Guardas de qualidade (lint, tipos, a11y, i18n, bundle)` | `lint-ratchet`, `typecheck-ratchet`, `implicit-any-ratchet`, `a11y-button-name-ratchet`, `check-i18n-parity`, `bundle-budget`, `check-edge-contracts`, `check-test-inventory` | — | não |
+| `guards-qualidade` | `Guardas de qualidade (lint, tipos, a11y, i18n, bundle)` | `lint-ratchet`, `typecheck-ratchet`, `implicit-any-ratchet`, `a11y-button-name-ratchet`, `check-i18n-parity`, `bundle-budget`, `check-edge-contracts`, `check-test-inventory` | — | `build` |
 | `migrations-gate` | `Migrations da PR ja estao em producao` | confere o `supabase/migrations-ledger.txt` contra os arquivos da PR | — | não |
 | `security` | (id) | `npm audit --audit-level=critical` | — | sim |
 | `contract-tests` | `Deno Contract Tests` | `deno test` em `_shared/contract.test.ts` + `lalamove-webhook/security.test.ts` | — | sim |
@@ -86,6 +86,12 @@ Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 | `geo-sql-tests` | `Geo geometry SQL tests` | testes SQL de geometria geo | `lint-and-typecheck` | sim |
 | `geo-trigger-sql-tests` | `Geo trigger SQL tests` | testes SQL de trigger geo | `lint-and-typecheck` | sim |
 | `edge-integration-tests` | `Deno Edge Function I/O Integration Tests` | `deno test` de I/O **contra as edges implantadas**, só em `refs/heads/main` | `contract-tests` | não |
+
+> **Um build por run.** `guards-qualidade` e `guards-seguranca` rodavam `npm run build` cada um, e o
+> `build` tambem: tres builds identicos do mesmo commit. Agora so o `build` compila; o `dist/` sobe como
+> artifact `dist-build` (retention-days 1, protegido por `if: !cancelled()`) e os dois guardas o baixam
+> antes de rodar `bundle-budget`, `check-bundle-secrets` e `check-sourcemap-publico`. Os tres leem `dist/`
+> recursivamente, entao a cobertura e a mesma.
 
 **15 jobs** — os 15 são jobs de verdade; conte com `grep -cE '^  [a-z0-9_-]+:$' .github/workflows/ci.yml` e desconte
 `push`/`pull_request` (blocos do `on:`). O job `deploy` foi apagado na PR #725: ele só imprimia
