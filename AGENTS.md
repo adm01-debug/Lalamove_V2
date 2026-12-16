@@ -67,8 +67,10 @@ Suplemento operacional do Hermes: `.hermes.md` (pastas de chat, cadeado do proje
   `Próximos passos: nada pendente neste escopo.`
 
 ## Fluxo Git — detalhe em `docs/agentes/github-ci.md`
-- Repo `adm01-debug/Lalamove_V2`, `main`, **privado**. Escrita no GitHub: MCP **`GITHUB - MCP - FOREVER`**
+- Repo `adm01-debug/Lalamove_V2`, `main`, **público**. Escrita no GitHub: MCP **`GITHUB - MCP - FOREVER`**
   (`github_push_files`: `files` + `delete` num commit); `git push`/`gh` só em repo autorizado na sessão.
+  Por ser público: nunca cite dado pessoal, credencial ou valor de secret em commit, PR, issue ou
+  comentário — nem em arquivos que só "documentam" a configuração.
 - Nunca commite em `main`. Só escreva em branch que **você** criou nesta sessão; branch alheia ou já
   existente é somente leitura. Antes do push, confira que o último commit é seu.
 - PR aberta nos mesmos arquivos → pare e avise o dono (liste via `github_graphql`).
