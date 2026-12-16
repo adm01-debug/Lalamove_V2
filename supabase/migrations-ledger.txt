@@ -306,3 +306,4 @@
 20270105090000
 20270105091000
 20270105092000
+supabase/migrations/20270106090000_liga_escalonamento_das_configuracoes.sql
