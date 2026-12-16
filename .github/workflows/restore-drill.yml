@@ -103,7 +103,10 @@ jobs:
         if: env.SEM_BACKUP != '1'
         id: drill
         env:
-          RESTORE_DRILL_URL: postgres://postgres:drill@postgres:5432/restored
+          # localhost e nao `postgres`: o alias de rede do servico nao resolve
+          # de dentro do job (o container sobe na github_network, o job nao).
+          # Com `ports: 5432:5432` a porta publicada responde em 127.0.0.1.
+          RESTORE_DRILL_URL: postgres://postgres:drill@127.0.0.1:5432/restored
           ARQUIVO: ${{ steps.baixar.outputs.arquivo }}
         run: bash scripts/restore-drill.sh "$ARQUIVO"
 
