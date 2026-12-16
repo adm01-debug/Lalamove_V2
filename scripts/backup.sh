@@ -52,9 +52,16 @@ if ! gzip -t "$BACKUP_FILE"; then
 fi
 
 # Prova de que o conteudo e um dump de verdade: precisa ter as tabelas centrais.
+# Descomprime uma vez para um arquivo temporario: `zcat | grep -q` faz o grep
+# sair no primeiro acerto e o zcat morrer de SIGPIPE, o que sob `pipefail`
+# devolve falha em todo backup valido - o dump era descartado sempre.
+DUMP_TMP=$(mktemp)
+trap 'rm -f "$DUMP_TMP"' EXIT
+zcat "$BACKUP_FILE" > "$DUMP_TMP"
+
 TABELAS_CENTRAIS=0
 for tabela in lalamove_orders drivers alerts; do
-  if zcat "$BACKUP_FILE" | grep -q "CREATE TABLE public.$tabela"; then
+  if grep -q "CREATE TABLE public.$tabela" "$DUMP_TMP"; then
     TABELAS_CENTRAIS=$((TABELAS_CENTRAIS + 1))
   fi
 done
