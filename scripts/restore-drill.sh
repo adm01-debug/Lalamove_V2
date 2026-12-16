@@ -26,6 +26,47 @@ echo "SQL: $(wc -l < "$SQL") linhas, $(du -h "$SQL" | cut -f1)"
 
 psql "$URL" -v ON_ERROR_STOP=1 -q -f "$(dirname "$0")/restore-drill-stub.sql"
 
+
+# Donos dos dados: o dump cobre so `public`, entao todo id que as FKs apontam
+# para `auth.users` precisa nascer no stub ANTES do restore, senao o drill acusa
+# violacao de FK em dado valido. Os ids saem do proprio dump: le as colunas que
+# o dump declara como FOREIGN KEY para auth.users(id) e o bloco COPY de cada
+# tabela. Nenhum valor fixo, nada alem do que o backup ja contem.
+semear_auth() {
+  python3 - "$SQL" <<'PY_'
+import re, sys
+linhas = open(sys.argv[1], encoding='utf-8', errors='replace').read().split('\n')
+colunas = set()
+for l in linhas:
+    m = re.search(r'FOREIGN KEY \((\w+)\) REFERENCES auth\.users\(id\)', l)
+    if m:
+        colunas.add(m.group(1))
+ids = set()
+indices = None
+for l in linhas:
+    m = re.match(r'COPY public\.\w+ \(([^)]*)\) FROM stdin;', l)
+    if m:
+        campos = [c.strip() for c in m.group(1).split(',')]
+        pos = [i for i, c in enumerate(campos) if c in colunas]
+        indices = pos or None
+        continue
+    if l == chr(92) + ".":
+        indices = None
+        continue
+    if indices and l.strip():
+        partes = l.split('\t')
+        for i in indices:
+            if i < len(partes) and re.fullmatch(r'[0-9a-f-]{36}', partes[i]):
+                ids.add(partes[i])
+for i in sorted(ids):
+    print("('%s')" % i)
+PY_
+}
+IDS=$(semear_auth | paste -sd, -)
+if [ -n "$IDS" ]; then
+  echo "auth.users: $(semear_auth | wc -l) donos semeados a partir do dump"
+  psql "$URL" -v ON_ERROR_STOP=1 -q -c "INSERT INTO auth.users (id) VALUES $IDS ON CONFLICT DO NOTHING"
+fi
 echo "Restaurando (erros de ambiente ausente sao tolerados e listados)"
 psql "$URL" -v ON_ERROR_STOP=0 -q -f "$SQL" > "$TMP/out.log" 2> "$TMP/err.log" || true
 
