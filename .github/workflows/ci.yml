@@ -191,6 +191,10 @@ jobs:
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: dist-build
+          # O upload usa `path: dist`, entao o conteudo do diretorio vai para a
+          # raiz do artefato. Sem este `path`, o download despeja index.html e
+          # assets/ na raiz do workspace e os guardas nao acham dist/.
+          path: dist
       - name: Bundle nao carrega segredo (service_role, .env de producao)
         run: node scripts/ci/check-bundle-secrets.mjs
       - name: Artefato de E2E nao publica credencial
@@ -255,6 +259,10 @@ jobs:
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: dist-build
+          # O upload usa `path: dist`, entao o conteudo do diretorio vai para a
+          # raiz do artefato. Sem este `path`, o download despeja index.html e
+          # assets/ na raiz do workspace e os guardas nao acham dist/.
+          path: dist
       - name: Lint nao ganha divida nova
         run: node scripts/ci/lint-ratchet.mjs --base origin/main
       - name: Tipos nao ganham erro novo
