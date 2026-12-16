@@ -1,0 +1,111 @@
+# docs:
+#   gatilho: agendado (dia 1 de cada mes, 05:47 UTC) e dispatch
+#   prova:   o ultimo artefato backup-banco volta: restaura num Postgres descartavel e a contagem de linhas de cada tabela bate com a que o dump declara
+#   falha:   o job fica vermelho, nomeando a tabela cuja contagem divergiu ou o erro de restore que nao e de ambiente
+#   avisa:   o resumo do run
+# nao-e-bug:
+#   - sem-artefato: sem artefato backup-banco no mes o drill sai verde com aviso (o backup diario nao rodou por falta do secret)
+#   - erros-de-ambiente: falhas de pg_cron, pgtap, schema cron e bootstrap do public sao esperadas no runner e contadas, nao reprovam
+# SC-16: restore drill mensal.
+#
+# O backup diario (SC-15) provou que o dump e gerado; este workflow prova que ele
+# VOLTA. Roda no dia 1 de cada mes, baixa o ultimo artefato `backup-banco`,
+# restaura num Postgres descartavel do runner e compara, tabela por tabela, a
+# contagem de linhas com a que o proprio dump declara nos blocos COPY.
+#
+# Nunca toca producao: `RESTORE_DRILL_URL` aponta para o servico `postgres` do
+# job, que morre com o runner.
+name: Restore drill mensal
+
+on:
+  schedule:
+    # Dia 1, 05:47 UTC (02:47 BRT) — depois do backup das 05:17, antes do snapshot das 06:03.
+    - cron: '47 5 1 * *'
+  workflow_dispatch:
+
+concurrency:
+  group: restore-drill
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read # listar e baixar o artefato backup-banco
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  drill:
+    name: Restaurar o ultimo backup
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+        env:
+          POSTGRES_PASSWORD: drill
+          POSTGRES_DB: restored
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Cliente do Postgres
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client
+
+      - name: Baixar o ultimo backup publicado
+        id: baixar
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=backup-banco&per_page=100" \
+                 --jq '.artifacts | map(select(.expired == false)) | sort_by(.created_at) | reverse | .[0].id // empty')
+          if [ -z "$ID" ]; then
+            echo "::warning::Nenhum artefato backup-banco disponivel — drill pulado (o backup diario precisa ter rodado com o secret SUPABASE_DB_URL)"
+            echo "SEM_BACKUP=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          mkdir -p ./backups
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ID/zip" > ./backups/backup.zip
+          unzip -o -q ./backups/backup.zip -d ./backups
+          rm -f ./backups/backup.zip
+          ARQUIVO=$(find ./backups -maxdepth 1 -name '*.sql.gz' | sort | head -1)
+          echo "arquivo=$ARQUIVO" >> "$GITHUB_OUTPUT"
+          echo "artefato=$ID" >> "$GITHUB_OUTPUT"
+          echo "Backup escolhido: $ARQUIVO (artefato $ID)"
+
+      - name: Rodar o drill de restore
+        if: env.SEM_BACKUP != '1'
+        id: drill
+        env:
+          RESTORE_DRILL_URL: postgres://postgres:drill@postgres:5432/restored
+          ARQUIVO: ${{ steps.baixar.outputs.arquivo }}
+        run: bash scripts/restore-drill.sh "$ARQUIVO"
+
+      - name: Resumo do run
+        if: always()
+        env:
+          ARTEFATO: ${{ steps.baixar.outputs.artefato }}
+          TABELAS: ${{ steps.drill.outputs.tabelas }}
+        run: |
+          {
+            echo "### Restore drill"
+            echo ""
+            if [ -n "${ARTEFATO:-}" ]; then
+              echo "- Artefato restaurado: \`$ARTEFATO\`"
+              echo "- Tabelas conferidas: ${TABELAS:-0}"
+            else
+              echo "- Sem artefato de backup para restaurar neste mes."
+            fi
+            echo "- Procedimento manual: docs/BACKUP_E_RESTORE.md"
+          } >> "$GITHUB_STEP_SUMMARY"

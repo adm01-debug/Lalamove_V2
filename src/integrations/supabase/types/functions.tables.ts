@@ -485,6 +485,15 @@ export type functions_t = {
         }[]
       }
       retry_job: { Args: { p_job_id: string }; Returns: Json }
+      enfileirar_job: {
+        Args: {
+          p_type: string
+          p_payload: Json
+          p_priority?: number
+          p_max_attempts?: number
+        }
+        Returns: Json
+      }
       rollup_contract_version_usage: {
         Args: { p_retention_days?: number }
         Returns: Json
