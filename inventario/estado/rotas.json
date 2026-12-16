@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 207,
+    "hooks_distintos": 208,
     "problemas": 0
   },
   "rotas": [
@@ -2087,7 +2087,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 32,
       "hooks": [
         {
           "nome": "useAdvancedReports",
