@@ -95,4 +95,21 @@ describe('fetchPeriodRange (etapa 217)', () => {
     const { fetchPeriodRange } = await import('../useAdvancedReports');
     await expect(fetchPeriodRange('2026-01-01T00:00:00Z', '2026-12-31T23:59:59Z')).rejects.toThrow('boom');
   });
+
+  it('avisa quando o periodo passa do teto de paginas em vez de devolver fatia silenciosa', async () => {
+    const chain: Record<string, unknown> = {};
+    for (const m of ['select', 'gte', 'lte', 'order', 'range']) chain[m] = vi.fn().mockReturnValue(chain);
+    Object.defineProperty(chain, Symbol.toStringTag, { value: 'Promise' });
+    // Toda pagina volta cheia (1000 linhas): o periodo tem mais do que MAX_PAGES lotes.
+    chain.then = vi.fn().mockImplementation((resolve: (v: unknown) => void) =>
+      Promise.resolve({ data: Array.from({ length: 1000 }, (_, i) => ({ id: `o${i}` })), error: null }).then(resolve)
+    );
+    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() => chain);
+
+    const { fetchPeriodRange } = await import('../useAdvancedReports');
+    await expect(fetchPeriodRange('2026-01-01T00:00:00Z', '2026-12-31T23:59:59Z')).rejects.toThrow(
+      /mais de 20\.000 pedidos/
+    );
+    expect(chain.range).toHaveBeenCalledTimes(20);
+  });
 });
