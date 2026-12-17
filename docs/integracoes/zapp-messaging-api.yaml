@@ -495,6 +495,46 @@ webhooks:
         '401':
           description: Assinatura invalida.
 
+  contact.optout:
+    post:
+      tags: [callbacks]
+      operationId: onContactOptout
+      summary: Contato pediu para sair pelo Zapp (item 396)
+      description: |
+        Gravado em `notification_optouts`, o mesmo livro que a resposta "SAIR" usa.
+        Telefone duplicado e sucesso: o estado desejado ja vale.
+      parameters:
+        - $ref: '#/components/parameters/Assinatura'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [event, data]
+              properties:
+                event:
+                  type: string
+                  const: contact.optout
+                data:
+                  type: object
+                  properties:
+                    phone:
+                      type: string
+                      description: 'Digitos, `+55...` ou JID `@s.whatsapp.net`; normalizado.'
+                    reason:
+                      type: string
+                    occurred_at:
+                      type: string
+                      format: date-time
+      responses:
+        '200':
+          description: Gravado em `notification_optouts`.
+        '401':
+          description: Assinatura invalida.
+        '500':
+          description: Falha ao gravar; o Zapp reenvia.
+
 components:
   securitySchemes:
     BearerAuth:

@@ -13,13 +13,13 @@
  * logistica caiu ou voltou. Sem ele o Lalamove so descobria o canal morto
  * quando a proxima mensagem falhasse, e o painel de saude mostrava "ok" por
  * ausencia de erro.
+ * Item 396: `contact.optout` avisa que o contato pediu para sair pelo lado do Zapp.
  */
 export const CALLBACK_EVENTS = [
   "message.status",
   "message.inbound",
   "message.outbound_manual",
   "channel.status",
-  /** Item 396: o Zapp avisa quando o contato pediu para sair pelo lado dele. */
   "contact.optout",
 ] as const;
 
