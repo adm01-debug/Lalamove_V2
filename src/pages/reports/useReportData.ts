@@ -1,5 +1,5 @@
 import { logger } from '@/utils/logger';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { fetchReportOrders, fetchReportDrivers, fetchReportIncidentDriverIds } from '@/services/reportData';
 import { startOfDay, endOfDay, subDays } from 'date-fns';
 import { averageDeliveryMinutes, deliveryDurationMinutes, type DeliveryTimes } from '@/lib/deliveryDuration';
@@ -94,7 +94,7 @@ export function useReportData(period: string) {
     return labels[status] || status;
   };
 
-  const fetchReportData = async () => {
+  const fetchReportData = useCallback(async () => {
     setRefreshing(true);
     // Limpa a falha anterior: sem isso o "tentar novamente" que da certo
     // continuaria mostrando a tela de erro.
@@ -196,10 +196,10 @@ export function useReportData(period: string) {
       setLoading(false);
       setRefreshing(false);
     }
-  };
+  }, [period]);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { fetchReportData(); }, [period]);
+  useEffect(() => { fetchReportData(); }, [fetchReportData]);
 
   return { loading, refreshing, erro, stats, dailyStats, driverPerformance, vehicleDistribution, statusDistribution, fetchReportData };
 }
