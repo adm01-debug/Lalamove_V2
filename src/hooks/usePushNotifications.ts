@@ -1,4 +1,6 @@
 import { logger } from '@/utils/logger';
+import { isInQuietHours } from '@/components/notifications/quietHours';
+import { isTypeEnabled } from '@/components/notifications/typePreferences';
 import { useState, useEffect, useCallback } from 'react';
 
 
@@ -128,36 +130,19 @@ const mensagemDe = (options: NotificationOptions): PushMessage | null => {
     return null;
   }
 
-  // Check quiet hours
-  try {
-    const quietHours = JSON.parse(localStorage.getItem('notification_quiet_hours') || '{}');
-    if (quietHours.enabled) {
-      const now = new Date().getHours();
-      const { startHour, endHour } = quietHours;
-      const isQuiet = startHour > endHour 
-        ? (now >= startHour || now < endHour)
-        : (now >= startHour && now < endHour);
-      
-      // Only block non-critical notifications during quiet hours
-      if (isQuiet && options.data?.priority !== 'CRITICAL') {
-        logger.log('Notification blocked during quiet hours');
-        return null;
-      }
-    }
-  } catch {
-    // Ignore quiet hours errors
+  // A8: horas de silencio e tipos desligados vem dos modulos que a tela edita
+  // (`quietHours.ts` / `typePreferences.ts`). Antes esta funcao relia o
+  // localStorage por conta propria — e comparava a hora em formato 12h,
+  // enquanto o seletor grava 24h, entao o silencio nunca batia a hora certa.
+  if (isInQuietHours() && options.data?.priority !== 'CRITICAL') {
+    logger.log('Notification blocked during quiet hours');
+    return null;
   }
 
-  // Check type preferences
-  try {
-    const typePrefs = JSON.parse(localStorage.getItem('notification_type_preferences') || '{}');
-    const notificationType = options.data?.notificationType as string;
-    if (notificationType && typePrefs[notificationType] === false) {
-      logger.log(`Notification type ${notificationType} is disabled`);
-      return null;
-    }
-  } catch {
-    // Ignore type preferences errors
+  const notificationType = options.data?.notificationType as string | undefined;
+  if (notificationType && !isTypeEnabled(notificationType)) {
+    logger.log(`Notification type ${notificationType} is disabled`);
+    return null;
   }
 
   return {
@@ -198,9 +183,9 @@ const rotaDaNotificacao = (data?: Record<string, unknown>): string => {
  * o app em segundo plano; sem service worker (ou em navegador sem registro),
  * cai de volta para a janela para nao perder o aviso.
  */
-export const showNotification = async (options: NotificationOptions): Promise<void> => {
+export const showNotification = async (options: NotificationOptions): Promise<Notification | null> => {
   const mensagem = mensagemDe(options);
-  if (!mensagem) return;
+  if (!mensagem) return null;
 
   const settings = getPushSettings();
   const prioridade = mensagem.data?.priority as string | undefined;
@@ -223,14 +208,15 @@ export const showNotification = async (options: NotificationOptions): Promise<vo
       silent: mensagem.silent,
       data: mensagem.data,
     } as NotificationOptions & { renotify?: boolean });
-    return;
+    // O SW exibiu; nao ha objeto Notification para devolver no app.
+    return null;
   }
 
-  mostrarNaJanela(mensagem);
+  return mostrarNaJanela(mensagem);
 };
 
 /** Fallback: sem service worker, a notificacao nasce da propria aba. */
-const mostrarNaJanela = (mensagem: PushMessage): void => {
+const mostrarNaJanela = (mensagem: PushMessage): Notification | null => {
   try {
     const priority = mensagem.data?.priority as string;
 
@@ -360,13 +346,13 @@ export const usePushNotifications = () => {
     updateSettings({ showBadge: !settings.showBadge });
   }, [settings.showBadge, updateSettings]);
 
-  const sendTestNotification = useCallback(() => {
+  const sendTestNotification = useCallback(async (): Promise<boolean> => {
     if (permission !== 'granted') {
       logger.warn('Permission not granted for test notification');
-      return null;
+      return false;
     }
 
-    return showNotification({
+    await showNotification({
       title: '🔔 Teste de Notificação',
       body: 'As notificações push estão funcionando corretamente!',
       tag: 'test-notification',
@@ -376,6 +362,7 @@ export const usePushNotifications = () => {
         priority: 'MEDIUM',
       },
     });
+    return true;
   }, [permission]);
 
   // Show alert notification with severity-based styling

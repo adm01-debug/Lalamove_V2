@@ -248,8 +248,8 @@ export function useOfflineSettings() {
 export type OfflineSyncStatus = 'syncing' | 'synced' | 'error';
 
 export interface SyncableAction {
-  type: string;
-  entityType: string;
+  type: PendingAction['type'];
+  entityType: PendingAction['entityType'];
   entityId: string;
   payload: unknown;
 }
