@@ -15,6 +15,12 @@
 
 **Data da Auditoria:** 14 de maio de 2026  
 **Status Geral:** 🟢 **Operacional e Seguro**  
+
+> **Correção de 2026-12-17 (item 812):** este relatório é de **14/05/2026** e descreve um sistema que não
+> é o de hoje — afirma capacidades que não existem no código atual (ele ainda era citado como origem da
+> auditoria). Ele fica como registro histórico. O estado real, item por item, com arquivo:linha, está em
+> `docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv`.
+
 **Escopo:** Mapeamento completo de código, banco de dados e integrações do sistema Lalamove Guardian.
 
 ### 🎯 Visão Geral

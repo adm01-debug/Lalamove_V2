@@ -6,8 +6,11 @@
 >
 > Reescrita em 2026-12-05 pelo agente (etapa 272 do `docs/qa/04-PLANO.md`):
 > a versão anterior trazia carimbo de data errado e um inventário quantitativo
-> que já nascia desatualizado. O inventário mora em `docs/mapa-repo.md`, que é
-> o lugar certo — aqui fica só o que se prova rodando comando.
+> que já nascia desatualizado. O inventário mora em `inventario/estado/`, que é
+> o lugar certo (ver `inventario/estado/README.md`) — aqui fica só o que se prova rodando comando.
+>
+> **Correção de 2026-12-17 (item 827):** a versão anterior apontava para `docs/mapa-repo.md`, arquivo que
+> não existe. O inventário de fato é gerado por `scripts/inventario/` e versionado em `inventario/estado/`.
 
 ## Comandos de validação
 
