@@ -2,6 +2,7 @@ import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   actionForErrorCode,
   nextStatus,
+  normalizeOptOutPhone,
   parseCallback,
   timestampColumnFor,
   truncatePreview,
@@ -200,37 +201,47 @@ Deno.test("394: mensagem comum sem id continua ignorada", () => {
   assertEquals(write.ignore, true);
   assertEquals(write.ignoreReason, "sem_identificador");
 });
-/** Item 394: aviso de instancia do Zapp. */
 
-Deno.test("394: channel.status down vira escrita de canal", () => {
+/** Item 396: descadastro avisado pelo proprio Zapp. */
+
+Deno.test("396: contact.optout vira escrita de opt-out com telefone so de digitos", () => {
   const write = parseCallback({
-    event: "channel.status",
-    state: "down",
-    instance: "logistica",
-    occurred_at: "2026-12-17T12:00:00Z",
+    event: "contact.optout",
+    phone: "5511999998888@s.whatsapp.net",
+    reason: "usuario pediu SAIR no WhatsApp",
   });
   assertEquals(write.ignore, false);
-  assertEquals(write.kind, "channel_status");
-  assertEquals(write.channelState, "down");
-  assertEquals(write.channelInstance, "logistica");
-  assertEquals(write.occurredAt, "2026-12-17T12:00:00Z");
+  assertEquals(write.kind, "contact_optout");
+  assertEquals(write.optoutPhone, "5511999998888");
 });
 
-Deno.test("394: channel.status aceita status/connected e nao exige message_id", () => {
-  const write = parseCallback({ event: "channel.status", status: "CONNECTED" });
-  assertEquals(write.ignore, false);
-  assertEquals(write.channelState, "connected");
-  assertEquals(write.providerMessageId, null);
+Deno.test("396: contact.optout aceita +55 e contato em outros campos", () => {
+  assertEquals(
+    parseCallback({ event: "contact.optout", number: "+55 (11) 99999-8888" }).optoutPhone,
+    "5511999998888",
+  );
+  assertEquals(
+    parseCallback({ event: "contact.optout", contact_phone: "11999998888" }).optoutPhone,
+    "11999998888",
+  );
 });
 
-Deno.test("394: channel.status com estado desconhecido e ignorado", () => {
-  const write = parseCallback({ event: "channel.status", state: "banana" });
+Deno.test("396: contact.optout sem telefone e ignorado", () => {
+  const write = parseCallback({ event: "contact.optout" });
   assertEquals(write.ignore, true);
-  assertEquals(write.ignoreReason, "estado_de_canal_desconhecido");
+  assertEquals(write.ignoreReason, "optout_sem_telefone");
 });
 
-Deno.test("394: mensagem comum sem id continua ignorada", () => {
-  const write = parseCallback({ event: "message.status", status: "sent" });
+Deno.test("396: telefone curto demais nao vira opt-out", () => {
+  const write = parseCallback({ event: "contact.optout", phone: "119" });
   assertEquals(write.ignore, true);
-  assertEquals(write.ignoreReason, "sem_identificador");
+  assertEquals(write.ignoreReason, "optout_sem_telefone");
+});
+
+Deno.test("396: normalizeOptOutPhone tira JID, simbolos e espacos", () => {
+  assertEquals(normalizeOptOutPhone("5511999998888@s.whatsapp.net"), "5511999998888");
+  assertEquals(normalizeOptOutPhone("+55 11 99999-8888"), "5511999998888");
+  assertEquals(normalizeOptOutPhone("   "), null);
+  assertEquals(normalizeOptOutPhone(null), null);
+  assertEquals(normalizeOptOutPhone("12345"), null);
 });
