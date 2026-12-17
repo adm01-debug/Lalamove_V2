@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 217,
+    "hooks_distintos": 219,
     "problemas": 0
   },
   "rotas": [
@@ -2815,8 +2815,12 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 19,
+      "arquivos_lidos": 21,
       "hooks": [
+        {
+          "nome": "useImportarHistoricoUAPI",
+          "arquivo": "src/hooks/useUAPIImport.ts"
+        },
         {
           "nome": "useLalamoveConfigSync",
           "arquivo": "src/hooks/useLalamoveConfig.ts"
@@ -2824,6 +2828,10 @@
         {
           "nome": "useLalamoveConfigured",
           "arquivo": "src/hooks/useLalamoveConfig.ts"
+        },
+        {
+          "nome": "useUAPIImportacao",
+          "arquivo": "src/hooks/useUAPIImport.ts"
         },
         {
           "nome": "useUAPIStatus",
@@ -2851,7 +2859,9 @@
       "rpcs": [
         "upsert_runtime_error"
       ],
-      "tabelas": [],
+      "tabelas": [
+        "lalamove_uapi_sessions"
+      ],
       "imports_quebrados": []
     },
     {
@@ -3735,6 +3745,12 @@
         "/system-health"
       ]
     },
+    "useImportarHistoricoUAPI": {
+      "arquivo": "src/hooks/useUAPIImport.ts",
+      "rotas": [
+        "/settings/uapi"
+      ]
+    },
     "useIncidentCounts": {
       "arquivo": "src/hooks/useIncidents.ts",
       "rotas": [
@@ -4339,6 +4355,12 @@
       "arquivo": "src/hooks/useTrackingHistory.ts",
       "rotas": [
         "/live-map"
+      ]
+    },
+    "useUAPIImportacao": {
+      "arquivo": "src/hooks/useUAPIImport.ts",
+      "rotas": [
+        "/settings/uapi"
       ]
     },
     "useUAPIStatus": {
