@@ -27,7 +27,7 @@ import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 import { normalizePhone } from "../_shared/phone.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
-import { mapLalamoveStatus } from "../_shared/orderStatus.ts";
+import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
@@ -726,6 +726,37 @@ async function syncOrderToDatabase(
     }
   }
 
+  // Item F-12: o sync de reconciliacao (cron `lalamove-sync-active`, a cada 10
+  // min) fazia UPDATE cru. Quando o webhook se perdia, o pedido fechava por
+  // aqui e ficava sem `actual_delivery` e sem contar para o motorista — tempo
+  // medio e pontualidade saiam distorcidos por pedido, sem erro nenhum.
+  //
+  // Agora o sync reaproveita a mesma decisao do webhook: le o status atual,
+  // consulta `decideTransition` e, quando a transicao e real para COMPLETED,
+  // grava a hora da entrega e sobe os contadores. As guardas evitam o defeito
+  // inverso: `TERMINAL` impede que o sync reabra pedido ja fechado, e
+  // `oldStatus !== 'COMPLETED'` impede contar a mesma entrega duas vezes
+  // (webhook e sync chegam ao mesmo pedido).
+  let oldStatus: string | null = null;
+  if (mappedStatus) {
+    const { data: atual } = await supabase
+      .from('lalamove_orders')
+      .select('status')
+      .eq('lalamove_id', orderData.orderId as string)
+      .maybeSingle();
+    oldStatus = (atual?.status as string | null) ?? null;
+
+    const decisao = decideTransition(oldStatus, mappedStatus);
+    if (!decisao.apply) {
+      // Nao aplica o status, mas as demais colunas (custo, link, motorista)
+      // continuam valendo: so o status fica como esta.
+      delete order.status;
+      logger.log(`[Sync] Transicao ignorada (${decisao.reason}): ${oldStatus} -> ${mappedStatus}`);
+    } else if (mappedStatus === 'COMPLETED' && oldStatus !== 'COMPLETED') {
+      order.actual_delivery = new Date().toISOString();
+    }
+  }
+
   // Update order
   const { data: updatedOrder, error } = await supabase
     .from('lalamove_orders')
@@ -737,6 +768,23 @@ async function syncOrderToDatabase(
   if (error) {
     logger.error('Error updating order:', error);
     return null;
+  }
+
+  // `actual_delivery` so foi gravado quando a transicao para COMPLETED era
+  // real; o contador do motorista segue a mesma condicao do webhook.
+  if (mappedStatus === 'COMPLETED' && oldStatus !== 'COMPLETED' && updatedOrder?.driver_id) {
+    const { data: driver } = await supabase
+      .from('drivers')
+      .select('completed_deliveries, total_deliveries')
+      .eq('id', updatedOrder.driver_id)
+      .maybeSingle();
+    if (driver) {
+      await supabase.from('drivers').update({
+        completed_deliveries: ((driver.completed_deliveries as number) || 0) + 1,
+        total_deliveries: ((driver.total_deliveries as number) || 0) + 1,
+        last_active_at: new Date().toISOString(),
+      }).eq('id', updatedOrder.driver_id);
+    }
   }
 
   // Insert status history
