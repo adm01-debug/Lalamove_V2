@@ -34,6 +34,10 @@ serve(async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   const secret = Deno.env.get("ZAPP_CALLBACK_SECRET") ?? "";
+  // Etapa 400: durante a rotação o Zapp ainda assina com o segredo antigo.
+  // Enquanto ZAPP_CALLBACK_SECRET_PREVIOUS existir, os dois valem.
+  const previousSecret = (Deno.env.get("ZAPP_CALLBACK_SECRET_PREVIOUS") ?? "").trim();
+  const knownSecrets = [secret, previousSecret].filter((value) => value.length > 0);
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!supabaseUrl || !serviceKey) {
@@ -47,7 +51,9 @@ serve(async (req: Request): Promise<Response> => {
   if (req.method === "GET") {
     const auth = req.headers.get("authorization") ?? "";
     const apiKey = req.headers.get("x-zapp-key") ?? "";
-    if (!secret || (apiKey !== secret && auth !== `Bearer ${secret}`)) {
+    const bearer = auth.startsWith("Bearer ") ? auth.slice("Bearer ".length) : "";
+    const presented = apiKey || bearer;
+    if (!presented || !knownSecrets.includes(presented)) {
       return json({ error: "unauthorized" }, 401);
     }
     const orderId = new URL(req.url).searchParams.get("order_id");
@@ -72,6 +78,7 @@ serve(async (req: Request): Promise<Response> => {
 
   const verified = await verifyCallbackSignature({
     secret,
+    previousSecret,
     rawBody,
     header: req.headers.get("x-zapp-signature"),
   });
@@ -80,6 +87,11 @@ serve(async (req: Request): Promise<Response> => {
     // chamador (quem forjou a assinatura nao precisa de dica).
     logger.error("[zapp-callback] assinatura rejeitada:", verified.reason);
     return json({ error: "unauthorized" }, 401);
+  }
+  if (verified.keyId === "previous") {
+    // Etapa 400: aviso para fechar a rotacao - trocar o segredo no Zapp e
+    // remover ZAPP_CALLBACK_SECRET_PREVIOUS.
+    logger.warn("[zapp-callback] callback assinado com o segredo anterior; rotacao pendente");
   }
 
   let payload: unknown;

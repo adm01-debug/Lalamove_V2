@@ -73,6 +73,12 @@ export async function computeSignature(
 
 export interface VerifyOptions {
   secret: string;
+  /**
+   * Etapa 400: segredo secundário aceito só durante a rotação. O Zapp assina
+   * com o novo enquanto o antigo ainda vale; sem isso a troca derruba os
+   * callbacks entre o deploy da edge e a atualização do lado do Zapp.
+   */
+  previousSecret?: string;
   rawBody: string;
   header: string | null | undefined;
   /** Injetado nos testes; default Date.now. */
@@ -85,6 +91,8 @@ export interface VerifyResult {
   reason?: string;
   /** Presente so quando a assinatura e valida - o handler grava para auditoria. */
   timestamp?: number;
+  /** Etapa 400: qual segredo validou. "previous" pede log para fechar a rotação. */
+  keyId?: "current" | "previous";
 }
 
 export async function verifyCallbackSignature(options: VerifyOptions): Promise<VerifyResult> {
@@ -106,8 +114,17 @@ export async function verifyCallbackSignature(options: VerifyOptions): Promise<V
   }
 
   const expected = await computeSignature(parsed.timestamp, rawBody, secret);
-  if (!timingSafeEqual(expected, parsed.signature)) {
-    return { valid: false, reason: "signature_mismatch" };
+  if (timingSafeEqual(expected, parsed.signature)) {
+    return { valid: true, timestamp: parsed.timestamp, keyId: "current" };
   }
-  return { valid: true, timestamp: parsed.timestamp };
+
+  const previous = options.previousSecret?.trim();
+  if (previous && previous !== secret) {
+    const legacy = await computeSignature(parsed.timestamp, rawBody, previous);
+    if (timingSafeEqual(legacy, parsed.signature)) {
+      return { valid: true, timestamp: parsed.timestamp, keyId: "previous" };
+    }
+  }
+
+  return { valid: false, reason: "signature_mismatch" };
 }
