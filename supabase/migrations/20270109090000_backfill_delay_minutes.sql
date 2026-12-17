@@ -57,3 +57,36 @@ UPDATE public.lalamove_orders
  WHERE actual_delivery IS NOT NULL
    AND COALESCE(estimated_delivery, scheduled_at) IS NOT NULL
    AND delay_minutes IS NULL;
+
+-- ---------------------------------------------------------------------------
+-- PARTE 3 - trava a regressao
+-- ---------------------------------------------------------------------------
+-- Guarda o contrato que o CHECK antigo quebrava: entrega adiantada grava
+-- negativo. Roda numa transacao que desfaz tudo no fim, entao nao deixa linha.
+DO $$
+DECLARE
+  v_delay integer;
+BEGIN
+  BEGIN
+    INSERT INTO public.lalamove_orders (
+      lalamove_id, customer_name, pickup_address, delivery_address,
+      scheduled_at, estimated_delivery, actual_delivery, status
+    ) VALUES (
+      'MIG-20270109090000-SELFTEST', 'selftest', 'A', 'B',
+      now() + interval '2 hours', now() + interval '2 hours', now(), 'COMPLETED'
+    )
+    RETURNING delay_minutes INTO v_delay;
+
+    IF v_delay IS NULL OR v_delay >= 0 THEN
+      RAISE EXCEPTION 'selftest: entrega adiantada deveria gravar negativo, veio %', v_delay;
+    END IF;
+
+    RAISE EXCEPTION USING MESSAGE = 'selftest-ok', ERRCODE = 'P0001';
+  EXCEPTION
+    WHEN SQLSTATE 'P0001' THEN
+      IF SQLERRM <> 'selftest-ok' THEN
+        RAISE;
+      END IF;
+  END;
+END
+$$;
