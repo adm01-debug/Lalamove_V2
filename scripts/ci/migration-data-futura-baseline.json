@@ -321,5 +321,8 @@
   "20270109150000_auditoria_de_acoes_administrativas.sql",
   "20270110001000_rls_auth_initplan_restantes.sql",
   "20270110002000_grant_execute_helpers_para_authenticated.sql",
-  "20270110003000_mfa_em_permissions_e_mensageria.sql"
+  "20270110003000_mfa_em_permissions_e_mensageria.sql",
+  "20270110004000_cron_observabilidade_e_rollup.sql",
+  "20270110005000_driver_stats_cache_versao_correta.sql",
+  "20270110006000_remove_mvs_mortas_do_replay.sql"
 ]

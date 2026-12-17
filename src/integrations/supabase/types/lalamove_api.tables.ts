@@ -48,6 +48,7 @@ export type lalamove_api_t = {
   },
   lalamove_uapi_sessions: {
         Row: {
+          cursor_import: Json
           access_token: string
           city_id: number | null
           created_at: string | null
@@ -63,6 +64,7 @@ export type lalamove_api_t = {
           user_fid: string | null
         }
         Insert: {
+          cursor_import?: Json | null
           access_token: string
           city_id?: number | null
           created_at?: string | null
@@ -78,6 +80,7 @@ export type lalamove_api_t = {
           user_fid?: string | null
         }
         Update: {
+          cursor_import?: Json | null
           access_token?: string
           city_id?: number | null
           created_at?: string | null
