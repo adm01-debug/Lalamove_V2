@@ -377,10 +377,16 @@ export async function applyCallback(options: ApplyOptions): Promise<ApplyResult>
   // outbound_manual: resposta humana do operador. So registra quando a linha da
   // conversa existe; sem ela nao ha o que atualizar.
   if (!existing) return { outcome: "not_found", reason: "conversa_desconhecida" };
+  // B-EDGE-12: `update({ metadata })` troca o jsonb inteiro. A mensagem original
+  // guarda `integration.choices` (usado por choicesFromMetadata), media_url,
+  // correlation e in_reply_to — o operador respondendo apagava tudo isso.
+  const metadataAtual = existing.metadata && typeof existing.metadata === "object"
+    ? existing.metadata as Record<string, unknown>
+    : {};
   const { error } = await client
     .from("notification_messages")
     .update({
-      metadata: { manual_reply_at: write.occurredAt ?? new Date().toISOString() },
+      metadata: { ...metadataAtual, manual_reply_at: write.occurredAt ?? new Date().toISOString() },
     })
     .eq("id", existing.id);
   if (error) return { outcome: "ignored", reason: "update_falhou: " + error.message };

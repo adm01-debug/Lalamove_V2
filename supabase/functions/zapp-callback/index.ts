@@ -18,7 +18,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
 import { corsHeaders } from "../_shared/cors.ts";
 import { logger } from "../_shared/logger.ts";
 import { DEFAULT_VERSION, jsonResponse } from "../_shared/contract.ts";
-import { verifyCallbackSignature } from "./security.ts";
+import { matchesAnySecret, readSecrets, verifyCallbackSignature } from "./security.ts";
 import { parseCallback } from "./payload.ts";
 import { applyCallback, type LedgerClient } from "./ledger.ts";
 
@@ -37,7 +37,7 @@ serve(async (req: Request): Promise<Response> => {
   // Etapa 400: durante a rotação o Zapp ainda assina com o segredo antigo.
   // Enquanto ZAPP_CALLBACK_SECRET_PREVIOUS existir, os dois valem.
   const previousSecret = (Deno.env.get("ZAPP_CALLBACK_SECRET_PREVIOUS") ?? "").trim();
-  const knownSecrets = [secret, previousSecret].filter((value) => value.length > 0);
+  const readSecretList = readSecrets((key) => Deno.env.get(key));
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!supabaseUrl || !serviceKey) {
@@ -53,7 +53,7 @@ serve(async (req: Request): Promise<Response> => {
     const apiKey = req.headers.get("x-zapp-key") ?? "";
     const bearer = auth.startsWith("Bearer ") ? auth.slice("Bearer ".length) : "";
     const presented = apiKey || bearer;
-    if (!presented || !knownSecrets.includes(presented)) {
+    if (!matchesAnySecret(presented, readSecretList)) {
       return json({ error: "unauthorized" }, 401);
     }
     const orderId = new URL(req.url).searchParams.get("order_id");

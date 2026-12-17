@@ -128,3 +128,37 @@ export async function verifyCallbackSignature(options: VerifyOptions): Promise<V
 
   return { valid: false, reason: "signature_mismatch" };
 }
+
+// ── B-EDGE-23: segredo da LEITURA separado do segredo da ESCRITA ──
+// Antes: `knownSecrets.includes(presented)` (comparacao por valor dentro do
+// array, que sai cedo) e o GET aceitava o MESMO segredo que assina os POSTs —
+// quem tinha o de escrita ganhava leitura e vice-versa.
+
+/**
+ * Segredos aceitos para LER o cartao do pedido (GET).
+ * Se ZAPP_CALLBACK_READ_SECRET estiver configurado, o segredo de escrita (que
+ * assina os POSTs) deixa de valer para leitura. Sem ele, cai no comportamento
+ * antigo para nao quebrar o Zapp durante a rotacao.
+ */
+export function readSecrets(env: (key: string) => string | undefined): string[] {
+  const leitura = (env("ZAPP_CALLBACK_READ_SECRET") ?? "").trim();
+  if (leitura.length > 0) return [leitura];
+  return writeSecrets(env);
+}
+
+/** Segredos aceitos para ESCREVER no ledger (assinatura dos POSTs). */
+export function writeSecrets(env: (key: string) => string | undefined): string[] {
+  return [(env("ZAPP_CALLBACK_SECRET") ?? "").trim(), (env("ZAPP_CALLBACK_SECRET_PREVIOUS") ?? "").trim()]
+    .filter((value) => value.length > 0);
+}
+
+/** Confere o segredo apresentado contra a lista, sem vazar tempo por posicao. */
+export function matchesAnySecret(presented: string, secrets: string[]): boolean {
+  if (!presented) return false;
+  let matched = false;
+  // Sem curto-circuito: avalia todos os candidatos.
+  for (const secret of secrets) {
+    if (timingSafeEqual(presented, secret)) matched = true;
+  }
+  return matched;
+}
