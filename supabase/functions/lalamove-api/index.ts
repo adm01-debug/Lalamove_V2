@@ -159,6 +159,22 @@ interface RequestOptions {
   baseDelayMs?: number;
   /** Opt out of retries entirely (e.g. read-only paths where you prefer fast-fail). */
   noRetry?: boolean;
+  /**
+   * Item 804 - `x-request-id` recebido do front. Reaproveitado como `Request-ID`
+   * da Lalamove para o mesmo codigo de rastreio ir da tela ate o provedor.
+   */
+  requestId?: string;
+}
+
+/**
+ * Item 804 - UUID de correlacao aceito do front. Qualquer coisa fora do formato
+ * UUID e descartada: o header vai para a Lalamove e nao pode levar texto livre
+ * do cliente (vira injecao de log e quebra a comparacao com o gateway).
+ */
+function acceptRequestId(raw: string | null | undefined): string | undefined {
+  if (!raw) return undefined;
+  const v = raw.trim();
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v) ? v : undefined;
 }
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -239,6 +255,15 @@ async function raiseAuthFailureAlert(context: {
   }
 }
 
+/**
+ * Item 804 - correlacao ponta a ponta. O handler do `serve` grava aqui o
+ * `x-request-id` recebido do front antes de chamar as funcoes de dominio; assim
+ * as assinaturas publicas (`createOrder`, `editOrder`...) nao mudam e todas as
+ * chamadas feitas dentro de uma requisicao herdam o mesmo codigo de rastreio.
+ * O valor e limpo no `finally` do handler; chamada sem contexto gera UUID novo.
+ */
+let requestIdDaRequisicao: string | undefined;
+
 async function lalamoveRequest(
   method: string,
   endpoint: string,
@@ -254,8 +279,10 @@ async function lalamoveRequest(
   const maxAttempts = options.noRetry ? 1 : Math.max(1, options.maxAttempts ?? 3);
   const baseDelay = Math.max(100, options.baseDelayMs ?? 500);
 
-  // One stable Request-ID for all attempts of this logical call → idempotency.
-  const requestId = crypto.randomUUID();
+  // One stable Request-ID for all attempts of this logical call -> idempotency.
+  // Item 804: quando o front manda `x-request-id`, ele vence - o mesmo codigo
+  // de rastreio identifica a tela e a chamada na Lalamove.
+  const requestId = options.requestId ?? requestIdDaRequisicao ?? crypto.randomUUID();
 
   // Rotulo publico para resposta da Lalamove fora do formato documentado. O texto
 // cru fica so no log; o cliente nao precisa ver HTML de WAF nem detalhe interno.
@@ -1212,6 +1239,10 @@ serve(async (req) => {
       }
     }
 
+    // Item 804: o UUID de correlacao que o front mandou em `x-request-id` vira o
+    // `Request-ID` enviado a Lalamove. Invalido/ausente -> UUID novo (padrao).
+    requestIdDaRequisicao = acceptRequestId(req.headers.get('x-request-id'));
+
     let result: ApiResult;
 
     switch (action) {
@@ -2032,5 +2063,8 @@ serve(async (req) => {
       JSON.stringify({ error: 'Internal server error' }),
       { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
     );
+  } finally {
+    // Nao deixa a correlacao de uma requisicao vazar para a proxima (item 804).
+    requestIdDaRequisicao = undefined;
   }
 });
