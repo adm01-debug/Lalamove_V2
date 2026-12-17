@@ -21,6 +21,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { getDisplayName } from '@/lib/user-display';
 import { toast } from 'sonner';
 import { useFocusOnMount } from '@/hooks/useFocusOnMount';
+import { AchievementsGallery } from './profile/AchievementsGallery';
 
 const ROLE_LABELS: Record<AppRole, string> = {
   admin: 'Administrador',
@@ -350,6 +351,8 @@ function ProfilePage() {
           </div>
         </CardContent>
       </Card>
+
+      <AchievementsGallery />
 
       <Card>
         <CardHeader>
