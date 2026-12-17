@@ -146,8 +146,11 @@ export function useContacts() {
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from('contacts').delete().eq('id', id);
+      // RLS que barra o DELETE responde sucesso com zero linhas; o contato continuava
+      // na lista depois de "excluido" (item 856).
+      const { error, count } = await supabase.from('contacts').delete({ count: 'exact' }).eq('id', id);
       if (error) throw error;
+      if (!count) throw new Error('Nenhum contato foi excluido (sem permissao ou ja removido).');
       return id;
     },
     onSuccess: () => {
