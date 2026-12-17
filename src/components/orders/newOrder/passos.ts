@@ -1,3 +1,4 @@
+import { isValidPhoneKind } from '@/lib/masks';
 import type { NewOrderController } from './useNewOrderController';
 
 /**
@@ -21,7 +22,10 @@ export const PASSOS_DO_PEDIDO: PassoDoPedido[] = [
     descricao: 'Quem envia e onde a coleta acontece.',
     bloqueio: (c) => {
       if (!c.form.senderName.trim()) return 'Informe o nome de quem envia.';
-      if (!c.senderPhoneValidation.valid) return c.senderPhoneValidation.error;
+      // Item 553: remetente aceita fixo da empresa.
+      if (!isValidPhoneKind(c.senderPhoneValidation, 'landline')) {
+        return c.senderPhoneValidation.valid ? null : c.senderPhoneValidation.error;
+      }
       if (!c.form.pickupAddress.trim()) return 'Informe o endereco de coleta.';
       return null;
     },
@@ -32,7 +36,12 @@ export const PASSOS_DO_PEDIDO: PassoDoPedido[] = [
     descricao: 'Quem recebe e onde entregar.',
     bloqueio: (c) => {
       if (!c.form.recipientName.trim()) return 'Informe o nome de quem recebe.';
-      if (!c.recipientPhoneValidation.valid) return c.recipientPhoneValidation.error;
+      // Item 553: destinatario recebe SMS de status, entao continua celular.
+      if (!isValidPhoneKind(c.recipientPhoneValidation, 'mobile')) {
+        return c.recipientPhoneValidation.valid
+          ? 'O telefone de quem recebe precisa ser celular.'
+          : c.recipientPhoneValidation.error;
+      }
       if (!c.form.deliveryAddress.trim()) return 'Informe o endereco de entrega.';
       return null;
     },

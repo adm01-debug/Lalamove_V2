@@ -5,6 +5,7 @@ import { useContacts } from '@/hooks/useContacts';
 import type { GeoAddress } from '@/hooks/useGeoSearch';
 import { parseOrderError } from '@/lib/orderErrors';
 import { mensagemDeErro, parseEdgeError } from '@/lib/edge-error';
+import { isValidPhoneKind } from '@/lib/masks';
 import { stopCoordinates } from './constantes';
 import type {
   NewOrderFormState,
@@ -240,7 +241,10 @@ export function useOrderSubmission({
           sender: {
             stopId: activeQuotation.stopIds[0],
             name: form.senderName.trim(),
-            phone: senderPhoneValidation.valid ? senderPhoneValidation.e164 : '',
+            // Item 553: o remetente pode ser o fixo da empresa.
+            phone: isValidPhoneKind(senderPhoneValidation, 'landline')
+              ? senderPhoneValidation.e164
+              : '',
           },
           recipients: [{
             stopId: activeQuotation.stopIds[1],
@@ -341,10 +345,11 @@ export function useOrderSubmission({
       toast.success('Pedido criado com sucesso na Lalamove!');
 
       // Salva/atualiza contatos reutilizáveis (dedup por telefone E.164).
-      if (senderPhoneValidation.valid && form.senderName.trim()) {
+      const senderAceito = isValidPhoneKind(senderPhoneValidation, 'landline');
+      if (senderAceito && form.senderName.trim()) {
         void upsertContact({
           name: form.senderName.trim(),
-          phoneE164: senderPhoneValidation.e164,
+          phoneE164: senderPhoneValidation.e164 as string,
           address: form.pickupAddress.trim() || null,
           kind: 'sender',
         }).catch(() => {/* silencioso: não deve bloquear o fluxo do pedido */});

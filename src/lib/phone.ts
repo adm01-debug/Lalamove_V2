@@ -4,7 +4,7 @@
  * Referência oficial: https://developers.lalamove.com/
  * Requisitos do endpoint /quotations e /orders:
  *   - `phone` deve estar em E.164 (`+` seguido de 8–15 dígitos).
- *   - Para BR o operador é celular (9 dígitos após o DDD).
+ *   - Para BR: celular (9 dígitos após o DDD) ou fixo (8 dígitos) — item 553.
  *
  * A função é pura, sem side effects, e retorna sempre a mesma forma
  * canônica para o telefone quando válido.
@@ -13,8 +13,31 @@
 import { toZappConversaUrl } from '@/lib/zappWeb';
 
 export type PhoneValidationResult =
-  | { valid: true; e164: string; national: string; country: 'BR' }
+  | {
+      valid: true;
+      e164: string;
+      national: string;
+      country: 'BR';
+      /** Item 553: `false` = fixo (10 digitos). Tem campo em `isValidPhoneKind`. */
+      isMobile: boolean;
+    }
   | { valid: false; error: string; e164: null };
+
+/**
+ * Item 553 (AI-B33): a Lalamove so aceita celular, mas a empresa tem fixo e
+ * precisa usa-lo como remetente. Em vez de bloquear na tela, o numero passa a
+ * ser aceito e cada ponto decide: remetente/contato da coleta aceitam fixo;
+ * destinatario continua exigindo celular (o SMS de status vai para ele).
+ */
+export type PhoneKind = 'mobile' | 'landline';
+
+export function isValidPhoneKind(
+  result: PhoneValidationResult,
+  aceita: PhoneKind,
+): boolean {
+  if (!result.valid) return false;
+  return aceita === 'landline' || result.isMobile;
+}
 
 /**
  * Normaliza um telefone brasileiro para E.164.
@@ -25,10 +48,13 @@ export type PhoneValidationResult =
  *   - "+55 11 98765-4321"
  *   - "5511987654321"
  *
+ * Aceita também fixo de 10 dígitos (item 553), marcado com `isMobile: false`.
+ *
  * Rejeita:
- *   - Fixos (8 dígitos após DDD) — Lalamove exige celular para SMS de status.
+ *   - Tamanho diferente de 10 (fixo) ou 11 (celular) dígitos após o DDD.
  *   - DDD inválido (< 11 ou > 99).
- *   - Nono dígito ausente.
+ *   - Celular de 11 dígitos sem o nono dígito.
+ *   - Fixo cujo primeiro dígito não é 2, 3, 4 ou 5.
  */
 export function validateBrazilianPhone(input: string): PhoneValidationResult {
   const raw = (input ?? '').trim();
@@ -48,25 +74,35 @@ export function validateBrazilianPhone(input: string): PhoneValidationResult {
     national = digits.slice(2);
   }
 
-  // Celular BR: 11 dígitos (DDD 2 + 9 + 8 dígitos do assinante).
-  if (national.length !== 11) {
+  // Celular BR: 11 dígitos (DDD 2 + 9 + 8 do assinante).
+  // Fixo BR: 10 dígitos (DDD 2 + 8 do assinante) — item 553.
+  if (national.length !== 11 && national.length !== 10) {
     return {
       valid: false,
-      error: 'Celular brasileiro deve conter DDD + 9 dígitos (ex.: 11 98765-4321)',
+      error:
+        'Telefone brasileiro deve conter DDD + 8 ou 9 dígitos (ex.: 11 98765-4321)',
       e164: null,
     };
   }
+  const isMobile = national.length === 11;
 
   const ddd = Number.parseInt(national.slice(0, 2), 10);
   if (Number.isNaN(ddd) || ddd < 11 || ddd > 99) {
     return { valid: false, error: 'DDD inválido', e164: null };
   }
 
-  // Nono dígito obrigatório para celular (primeiro dígito do assinante = 9).
-  if (national[2] !== '9') {
+  // Celular: primeiro dígito do assinante é 9. Fixo: 2 a 5 (regra da Anatel).
+  if (isMobile && national[2] !== '9') {
     return {
       valid: false,
-      error: 'Número deve ser celular (nono dígito obrigatório após o DDD)',
+      error: 'Celular precisa do nono dígito 9 após o DDD',
+      e164: null,
+    };
+  }
+  if (!isMobile && !'2345'.includes(national[2])) {
+    return {
+      valid: false,
+      error: 'Primeiro dígito de telefone fixo deve ser 2, 3, 4 ou 5',
       e164: null,
     };
   }
@@ -77,7 +113,7 @@ export function validateBrazilianPhone(input: string): PhoneValidationResult {
     return { valid: false, error: 'Número excede 15 dígitos (E.164)', e164: null };
   }
 
-  return { valid: true, e164, national, country: 'BR' };
+  return { valid: true, e164, national, country: 'BR', isMobile };
 }
 
 /**
@@ -87,7 +123,11 @@ export function validateBrazilianPhone(input: string): PhoneValidationResult {
 export function maskBrazilianPhone(input: string): string {
   const digits = input.replace(/\D/g, '').replace(/^55/, '').slice(0, 11);
   if (digits.length <= 2) return digits;
-  if (digits.length <= 7) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+  // Item 553: fixo tem 8 digitos no assinante e quebra 4-4, nao 5-4.
+  if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+  if (digits.length <= 10) {
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+  }
   return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
 }
 
