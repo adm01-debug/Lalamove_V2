@@ -1,6 +1,6 @@
 # Fechamento 17/12/2026 — o que a sessão fechou, o que continua aberto
 
-Base: `main` em `dcff432c` (17/12, 13:5x UTC). Complementa
+Base: `main` em `dcff432c` (17/12, 14:0x UTC). Complementa
 [`orfaos-2026-12-17/FECHAMENTO.md`](orfaos-2026-12-17/FECHAMENTO.md), que trata só dos órfãos.
 Toda afirmação abaixo tem comando, id de run ou consulta real; sem isso está **NÃO VERIFICADO**.
 
@@ -8,7 +8,7 @@ Toda afirmação abaixo tem comando, id de run ou consulta real; sem isso está 
 
 | Item | Evidência |
 |---|---|
-| 22 PRs mergeadas, incluindo as duas causas-raiz de 17/12 | #1338 (versão de migration duplicada), #1330 (health check das edges), #1339 (edge `evaluate-driver` fora do ar), #1340 (`fetch-depth` do health check), #1310 (`deno check` das edges no CI), #1341 (baseline de least privilege), #1331 (auditoria de ações administrativas) |
+| 29 PRs mergeadas na sessão, incluindo as duas causas-raiz de 17/12 | #1338 (versão de migration duplicada), #1330 (health check das edges), #1339 (edge `evaluate-driver` fora do ar), #1340 (`fetch-depth` do health check), #1310 (`deno check` das edges no CI), #1341 (baseline de least privilege), #1331 (auditoria de ações administrativas) |
 | `evaluate-driver` voltou a responder | `curl -X OPTIONS .../functions/v1/evaluate-driver` → **HTTP 200** (era 503 por marcador de conflito commitado na #1329) |
 | Todas as 38 edges compilam | `deno check` das 38 `index.ts` sobre `origin/main` → **exit 0**, nenhum `TS####` |
 | Repositório e produção reconciliados nas migrations | repo **320** arquivos = ledger **320** = produção **320**; `no repo e NAO em producao: []`, `em producao e NAO no repo: []` |
