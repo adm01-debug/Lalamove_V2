@@ -99,11 +99,24 @@ describe('GuardianIntelligenceSection', () => {
     expect(screen.queryByText('Guardian Intelligence')).toBeNull();
   });
 
-  it('fornecedor presente permite contato', () => {
-    toastInfo.mockReset();
-    render(<GuardianIntelligenceSection order={makeOrder({ supplierContact: 'Fornecedor X' })} />);
+  // Item 555: o botão só mostrava um toast. Agora abre a conversa de verdade.
+  it('fornecedor com celular abre a conversa no WhatsApp/Zapp', () => {
+    const abrir = vi.spyOn(window, 'open').mockReturnValue(null);
+    render(<GuardianIntelligenceSection order={makeOrder({ supplierContact: '11987654321' })} />);
     fireEvent.click(screen.getByRole('button', { name: 'Contatar via WhatsApp' }));
-    expect(toastInfo).toHaveBeenCalledWith('Contatando fornecedor: Fornecedor X');
+    expect(abrir).toHaveBeenCalledTimes(1);
+    expect(String(abrir.mock.calls[0][0])).toContain('5511987654321');
+    abrir.mockRestore();
+  });
+
+  it('fornecedor com telefone que não serve para WhatsApp avisa o operador', () => {
+    const abrir = vi.spyOn(window, 'open').mockReturnValue(null);
+    toastError.mockReset();
+    render(<GuardianIntelligenceSection order={makeOrder({ supplierContact: '1132234567' })} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Contatar via WhatsApp' }));
+    expect(abrir).not.toHaveBeenCalled();
+    expect(toastError).toHaveBeenCalled();
+    abrir.mockRestore();
   });
 });
 
