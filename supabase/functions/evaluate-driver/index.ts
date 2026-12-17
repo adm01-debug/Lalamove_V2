@@ -11,6 +11,7 @@ import { corsFor } from "../_shared/cors.ts";
 import { checkNetworkAccess, mensagemDeRecusa } from "../_shared/networkGuard.ts";
 import { riskLevelFromScore, type RiskLevel } from "../_shared/risk.ts";
 import { calculateRiskAnalysis, type RiskAnalysis, type RiskFactor } from "./risk.ts";
+import { evaluateCondition, type CondicaoDeRegra } from "./condicao.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
 // ============= TYPES =============
@@ -200,96 +201,6 @@ function calculateStatsFromDriver(driver: Driver): DriverStats {
 }
 
 // ============= RULE EVALUATOR =============
-
-function evaluateCondition(driver: Driver, incidentCount: number, rule: RiskRule): boolean {
-  const { field, operator, value } = rule.condition;
-  
-  let fieldValue: number;
-  
-  switch (field) {
-    case 'total_deliveries':
-      fieldValue = driver.total_deliveries || 0;
-      break;
-    case 'completed_deliveries':
-      fieldValue = driver.completed_deliveries || 0;
-      break;
-    case 'failed_deliveries':
-      fieldValue = driver.failed_deliveries || 0;
-      break;
-    case 'cancelled_deliveries':
-      fieldValue = driver.cancelled_deliveries || 0;
-      break;
-    case 'rating':
-      fieldValue = driver.rating || 5;
-      break;
-    case 'risk_score':
-      fieldValue = driver.risk_score || 0;
-      break;
-    case 'failure_rate':
-      fieldValue = driver.failure_rate || 0;
-      break;
-    case 'success_rate':
-      fieldValue = driver.success_rate || 100;
-      break;
-    case 'avg_delay_minutes':
-      fieldValue = driver.avg_delay_minutes || 0;
-      break;
-    case 'incident_count':
-      fieldValue = incidentCount;
-      break;
-    // A-040: estes três eram oferecidos na tela de regras e caíam no `default`,
-    // deixando a regra "Ativa" e muda. Implementados aqui, que é quem decide.
-    case 'completion_rate': {
-      const base = driver.total_deliveries || 0;
-      // Sem histórico não há taxa a acusar: regra não casa em vez de punir o novo.
-      if (base === 0) return false;
-      fieldValue = ((driver.completed_deliveries || 0) / base) * 100;
-      break;
-    }
-    case 'days_since_registration': {
-      const cadastro = driver.created_at ? new Date(driver.created_at).getTime() : NaN;
-      // Sem data de cadastro não há como afirmar que o motorista é novo: regra não casa.
-      if (!Number.isFinite(cadastro)) return false;
-      fieldValue = (Date.now() - cadastro) / 86_400_000;
-      break;
-    }
-    case 'external_rating':
-      fieldValue = driver.external_rating ?? 0;
-      break;
-    case 'external_total_deliveries':
-      fieldValue = driver.external_total_deliveries ?? 0;
-      break;
-    case 'external_success_rate':
-      fieldValue = driver.external_success_rate ?? 0;
-      break;
-    default:
-      return false;
-  }
-
-  switch (operator) {
-    case 'less_than':
-    case '<':
-      return fieldValue < value;
-    case 'less_than_or_equal':
-    case '<=':
-      return fieldValue <= value;
-    case 'greater_than':
-    case '>':
-      return fieldValue > value;
-    case 'greater_than_or_equal':
-    case '>=':
-      return fieldValue >= value;
-    case 'equals':
-    case '=':
-    case '==':
-      return fieldValue === value;
-    case 'not_equals':
-    case '!=':
-      return fieldValue !== value;
-    default:
-      return false;
-  }
-}
 
 // ============= MAIN HANDLER =============
 
@@ -555,7 +466,7 @@ serve(async (req) => {
 
     for (const rule of (rules || [])) {
       try {
-        if (evaluateCondition(evaluatedDriver, incidentCount, rule as RiskRule)) {
+        if (evaluateCondition(evaluatedDriver, incidentCount, rule.condition as unknown as CondicaoDeRegra)) {
           ruleBonus += (rule as RiskRule).score_impact;
           ruleFactors.push(`Regra "${rule.name}": +${rule.score_impact} pontos`);
           logger.log(`[evaluate-driver] Rule "${rule.name}" matched, impact: ${rule.score_impact}`);
@@ -644,33 +555,49 @@ serve(async (req) => {
     } else if (result.requiresManualApproval && orderId) {
       logger.log('[evaluate-driver] Creating MANUAL APPROVAL request');
       
-      const { error: queueError } = await supabase.from('driver_approval_queue').insert({
-        driver_id: driverId,
-        driver_name: evaluatedDriver.name,
-        order_id: orderId,
-        risk_score: result.riskScore,
-        risk_factors: result.riskReasons,
-        status: 'PENDING',
-        approval_priority: result.riskLevel === 'HIGH' ? 'HIGH' : result.riskLevel === 'CRITICAL' ? 'CRITICAL' : 'MEDIUM',
-        notes: result.recommendation
-      });
+      // QA-131: o indice unico `uq_driver_approval_queue_pendente`
+      // (driver_id, order_id) WHERE status='PENDING' recusava o segundo par
+      // avaliado e o erro virava so log — o gestor recebia o alerta
+      // 'aprovação necessária' repetido sem pendencia nenhuma na fila.
+      // `ignoreDuplicates` mantem a pendencia que ja existe e conta se nasceu
+      // uma nova, que e o que decide o alerta.
+      const { data: filaCriada, error: queueError } = await supabase
+        .from('driver_approval_queue')
+        .upsert({
+          driver_id: driverId,
+          driver_name: evaluatedDriver.name,
+          order_id: orderId,
+          risk_score: result.riskScore,
+          risk_factors: result.riskReasons,
+          status: 'PENDING',
+          approval_priority: result.riskLevel === 'HIGH' ? 'HIGH' : result.riskLevel === 'CRITICAL' ? 'CRITICAL' : 'MEDIUM',
+          notes: result.recommendation
+        }, {
+          onConflict: 'driver_id,order_id',
+          ignoreDuplicates: true,
+        })
+        .select('id');
 
       if (queueError) {
         logger.error('[evaluate-driver] Falha ao enfileirar aprovação manual:', queueError);
       }
 
-      const { error: approvalAlertError } = await supabase.from('alerts').insert({
-        type: 'APPROVAL_REQUIRED',
-        severity: 'WARNING',
-        title: 'Aprovação Manual Necessária',
-        message: `Motorista ${evaluatedDriver.name} (Score: ${result.riskScore.toFixed(1)}) requer aprovação manual.`,
-        driver_id: driverId,
-        order_id: orderId,
-        metadata: { riskFactors: result.riskFactors, riskReasons: result.riskReasons }
-      });
+      if (!queueError && (filaCriada?.length ?? 0) === 0) {
+        logger.log('[evaluate-driver] Aprovação já estava pendente para este motorista/pedido; alerta não repetido');
+      } else {
+        const { error: approvalAlertError } = await supabase.from('alerts').insert({
+          type: 'APPROVAL_REQUIRED',
+          severity: 'WARNING',
+          title: 'Aprovação Manual Necessária',
+          message: `Motorista ${evaluatedDriver.name} (Score: ${result.riskScore.toFixed(1)}) requer aprovação manual.`,
+          driver_id: driverId,
+          order_id: orderId,
+          metadata: { riskFactors: result.riskFactors, riskReasons: result.riskReasons }
+        });
 
-      if (approvalAlertError) {
-        logger.error('[evaluate-driver] Falha ao registrar alerta de aprovação:', approvalAlertError);
+        if (approvalAlertError) {
+          logger.error('[evaluate-driver] Falha ao registrar alerta de aprovação:', approvalAlertError);
+        }
       }
     }
 

@@ -4,17 +4,19 @@
 > `--check` falha se este arquivo divergir do bloco `# docs:` de cada workflow.
 > Para mudar o que está aqui, mude o bloco no YAML.
 
-**7 workflows.**
+**9 workflows.**
 
 | Workflow | Arquivo | Gatilho | O que prova | Quando falha | Quem é avisado | Custo/sem (min) | Falha (7 d) |
 |---|---|---|---|---|---|---|---|
 | Apply Migrations (manual) | [`apply-migrations.yml`](../../.github/workflows/apply-migrations.yml) | dispatch manual, com o token do Supabase que a CI nao tem (o apply de DDL em producao e decisao do dono) | cada arquivo de supabase/migrations/ listado foi aplicado em requisicao propria e registrado no ledger supabase_migrations.schema_migrations | o apply para naquele arquivo e a etapa fica vermelha com o erro da Management API no log; os anteriores ja registrados permanecem | o dono, pelo proprio run vermelho do dispatch | — | — |
+| Backup diario do banco | [`backup-diario.yml`](../../.github/workflows/backup-diario.yml) | agendado (diario 05:17 UTC) e dispatch | pg_dump de public e gerado, comprimido e verificado (gzip integro, tabelas centrais presentes) e publicado como artefato backup-banco | o job fica vermelho e o dump invalido e descartado — nenhum artefato e publicado | o resumo do run; no dispatch manual a falta do secret derruba o job | — | — |
 | CI/CD | [`ci.yml`](../../.github/workflows/ci.yml) | push em main/develop e pull request para main | tipagem, testes, build, seguranca, contrato das edges, guarda de AGENTS.md/docs/agentes e as suites SQL de geo passam; na main roda tambem o teste de I/O das edges (o deploy de verdade sai pelo deploy-edges.yml e pelo Vercel/Lovable) | o job fica vermelho e o required check da PR bloqueia o merge enquanto nao ficar verde | o autor do push pelo PR e pelo e-mail do GitHub Actions; o dono, pelo run vermelho em main | — | — |
 | Contexto para agentes de IA (diário) | [`contexto.yml`](../../.github/workflows/contexto.yml) | push em main que toque código, banco, scripts das automações, e2e ou docs/contexto/regras/manual/; 1x/dia às 06:03 UTC; dispatch | branch contexto com docs/contexto/{codigo,supabase,regras}/ regerados das três fontes de verdade (código em main, banco oficial iecgydonctmabiijadsf, código+migrations+manual/) e docs/contexto/00-INDEX.md montado a partir dos manifests | falha fatal de produtor reprova o workflow; fontes com artefato publicam e as demais mantêm a última versão; erro de download impede a publicação | ninguém (a branch contexto é a prova; errors.md em supabase/ e 11-GLOSSARIO-E-LACUNAS.md em regras/ listam seções com falha e lacunas) | — | — |
 | Deploy Edge Functions | [`deploy-edges.yml`](../../.github/workflows/deploy-edges.yml) | push em main que mexa em supabase/functions/** ou no config.toml; dispatch manual | cada edge alterada foi publicada no projeto iecgydonctmabiijadsf com o SUPABASE_ACCESS_TOKEN de secret e respondeu ao health check | a publicacao para na function que falhou e o run fica vermelho; as ja publicadas permanecem no ar | o autor do push pelo run vermelho em main — o token do Supabase nunca aparece no log | — | — |
 | E2E autenticado por papel | [`e2e-autenticado.yml`](../../.github/workflows/e2e-autenticado.yml) | push em main e dispatch manual — roda onde secret privilegiado é permitido | o RBAC autenticado funciona por papel (admin, manager, operator e viewer); sem as credenciais E2E_* o passo de conferência falha, nunca passa em falso | o run fica vermelho; verde aqui significa que a suíte autenticada rodou de fato | o autor do push em main pelo run vermelho | — | — |
 | Inventário do estado real (semanal) | [`inventario-estado-semanal.yml`](../../.github/workflows/inventario-estado-semanal.yml) | agendado (seg 09:37 UTC) e dispatch | inventario/estado (rotas, edges e, com token, banco) regerado do codigo e do banco oficial | o job fica vermelho e o inventario nao e atualizado | PR automation/inventario-estado com o inventario novo | — | — |
 | Migrations pendentes (aviso no merge) | [`migrations-pendentes.yml`](../../.github/workflows/migrations-pendentes.yml) | push na main e execucao manual | compara supabase/migrations/ com o ledger de producao e lista o que nao foi aplicado | o nome da migration pendente aparece no resumo do run e no issue fixo; o job nao aplica DDL | o dono, pelo issue fixo e pela anotacao no run | — | — |
+| Restore drill mensal | [`restore-drill.yml`](../../.github/workflows/restore-drill.yml) | agendado (dia 1 de cada mes, 05:47 UTC) e dispatch | o ultimo artefato backup-banco volta: restaura num Postgres descartavel e a contagem de linhas de cada tabela bate com a que o dump declara | o job fica vermelho, nomeando a tabela cuja contagem divergiu ou o erro de restore que nao e de ambiente | o resumo do run | — | — |
 
 ## Detalhe
 
@@ -24,6 +26,13 @@
 - **O que prova:** cada arquivo de supabase/migrations/ listado foi aplicado em requisicao propria e registrado no ledger supabase_migrations.schema_migrations
 - **Quando falha:** o apply para naquele arquivo e a etapa fica vermelha com o erro da Management API no log; os anteriores ja registrados permanecem
 - **Quem é avisado:** o dono, pelo proprio run vermelho do dispatch
+
+### Backup diario do banco (`backup-diario.yml`)
+
+- **Gatilho:** agendado (diario 05:17 UTC) e dispatch
+- **O que prova:** pg_dump de public e gerado, comprimido e verificado (gzip integro, tabelas centrais presentes) e publicado como artefato backup-banco
+- **Quando falha:** o job fica vermelho e o dump invalido e descartado — nenhum artefato e publicado
+- **Quem é avisado:** o resumo do run; no dispatch manual a falta do secret derruba o job
 
 ### CI/CD (`ci.yml`)
 
@@ -67,6 +76,13 @@
 - **Quando falha:** o nome da migration pendente aparece no resumo do run e no issue fixo; o job nao aplica DDL
 - **Quem é avisado:** o dono, pelo issue fixo e pela anotacao no run
 
+### Restore drill mensal (`restore-drill.yml`)
+
+- **Gatilho:** agendado (dia 1 de cada mes, 05:47 UTC) e dispatch
+- **O que prova:** o ultimo artefato backup-banco volta: restaura num Postgres descartavel e a contagem de linhas de cada tabela bate com a que o dump declara
+- **Quando falha:** o job fica vermelho, nomeando a tabela cuja contagem divergiu ou o erro de restore que nao e de ambiente
+- **Quem é avisado:** o resumo do run
+
 ## O que NÃO é bug
 
 > Comportamentos que parecem erros mas são design intencional.
@@ -74,7 +90,11 @@
 
 | Workflow | Situação | Por quê não é bug |
 |---|---|---|
+| [`backup-diario.yml`](../../.github/workflows/backup-diario.yml) | **sem-secret-verde** | sem SUPABASE_DB_URL o job sai verde com aviso, para a falta do secret nao pintar 30 runs vermelhos por mes |
+| [`backup-diario.yml`](../../.github/workflows/backup-diario.yml) | **auth-e-storage** | o dump cobre so public; usuarios e arquivos voltam pelo backup nativo do Supabase |
 | [`contexto.yml`](../../.github/workflows/contexto.yml) | **sem-commit** | "nada mudou" no publicar significa que nenhuma das três fontes mudou desde a última publicação |
 | [`contexto.yml`](../../.github/workflows/contexto.yml) | **metricas** | métricas/manifests do banco aguardam 60 min desde a coleta publicada; commits de código não reiniciam o prazo; data ausente/inválida/futura e mudanças de saúde/estado do índice publicam sem espera |
 | [`contexto.yml`](../../.github/workflows/contexto.yml) | **banco-pulado** | sem o secret SUPABASE_DB_URL o job do banco sai verde com aviso (só roda a suíte offline) e a pasta supabase/ fica como estava |
 | [`contexto.yml`](../../.github/workflows/contexto.yml) | **codigo-pulado** | enquanto scripts/ai-context/gerar.mjs não existir neste repo o job de código sai verde com aviso e a pasta codigo/ fica como estava |
+| [`restore-drill.yml`](../../.github/workflows/restore-drill.yml) | **sem-artefato** | sem artefato backup-banco no mes o drill sai verde com aviso (o backup diario nao rodou por falta do secret) |
+| [`restore-drill.yml`](../../.github/workflows/restore-drill.yml) | **erros-de-ambiente** | falhas de pg_cron, pgtap, schema cron e bootstrap do public sao esperadas no runner e contadas, nao reprovam |

@@ -23,7 +23,13 @@ export async function fetchPeriodRange(startISO: string, endISO: string): Promis
     if (error) throw error;
     const lote = (data as unknown as OrderRow[]) ?? [];
     todas.push(...lote);
-    if (lote.length < PAGE_SIZE) break;
+    if (lote.length < PAGE_SIZE) return todas;
   }
-  return todas;
+  // Chegou ao teto de lotes com a ultima pagina cheia: ainda ha linhas no periodo.
+  // Devolver a fatia em silencio faria o painel (e o export) mentir sobre o total.
+  const limite = MAX_PAGES * PAGE_SIZE;
+  throw new Error(
+    `O periodo tem mais de ${limite.toLocaleString('pt-BR')} pedidos e nao pode ser carregado ` +
+      'de uma vez. Reduza o periodo e tente novamente.',
+  );
 }

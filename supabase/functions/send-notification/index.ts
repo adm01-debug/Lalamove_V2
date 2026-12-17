@@ -43,7 +43,12 @@ import {
 } from "../_shared/messaging/router.ts";
 
 import { buildClientMessageId, buildCorrelation } from "./message-id.ts";
-import { isWhatsAppGroupJid, maskPhone, normalizePhone } from "../_shared/phone.ts";
+import {
+  isWhatsAppGroupJid,
+  maskPhone,
+  normalizeGroupJid,
+  normalizePhone,
+} from "../_shared/phone.ts";
 import {
   normalizeRecipients,
   resolveChannelDestination,
@@ -58,7 +63,7 @@ import {
 
 import { corsFor } from "../_shared/cors.ts";
 import { isFallbackChannelSuportado } from "./fallback-channels.ts";
-import { escalacaoAutorizada, isServiceRoleCaller } from "./escalation.ts";
+import { escalacaoAutorizada, isServiceRoleCaller, skipDedupAutorizado } from "./escalation.ts";
 import {
   aplicarNomeDoContato,
   payloadDoReenvio,
@@ -196,6 +201,17 @@ serve(async (req) => {
       );
     }
 
+    // Item 16: `skip_dedup` tambem pula a deduplicacao, entao vale a mesma
+    // regra da escalacao — so o chamador de servico. Pedido de sessao comum e
+    // ignorado (o alerta segue com dedup normal em vez de virar 403: quem ja
+    // mandava alerta continua mandando, sem poder repetir).
+    const furaDedup = skipDedupAutorizado(extra.skip_dedup, req);
+    if (extra.skip_dedup === true && !furaDedup) {
+      logger.warn(
+        "[Notification] skip_dedup ignorado: chamador nao e service_role",
+      );
+    }
+
     logger.log(
       `[Notification] Sending ${severity} alert: ${type}${
         isEscalation ? " (ESCALATION)" : ""
@@ -204,7 +220,7 @@ serve(async (req) => {
 
     // ── Deduplication ──────────────────────────────────────────────────────
     // Escalations always bypass dedup (they are intentional re-sends).
-    if (!isEscalation && extra.skip_dedup !== true) {
+    if (!isEscalation && !furaDedup) {
       // Etapa 94: evento de rastreio nao leva a severidade na chave — o ETA
       // oscila entre WARNING e CRITICAL a cada atualizacao de posicao e cada
       // oscilacao abria uma mensagem nova para o mesmo pedido.
@@ -390,6 +406,7 @@ serve(async (req) => {
       recipient: string,
       effectiveMessage: string = message,
       role: string = "recipient",
+      extra?: { collaboratorEmail?: string | null },
     ): Promise<{ success: boolean; error?: string }> => {
       // Etapa 174: o opt-out mora aqui, no ponto unico de saida — nao nos laços
       // de destinatario. O laço de `fallback_recipients` chama `dispatch` por
@@ -397,7 +414,7 @@ serve(async (req) => {
       // continuava sendo avisado pelo canal de contingencia (exposicao de LGPD).
       // Etapa 236: todo desfecho (inclusive supressao) passa por aqui.
       try {
-        const r = await dispatchUnaccounted(channel, recipient, effectiveMessage, role);
+        const r = await dispatchUnaccounted(channel, recipient, effectiveMessage, role, extra);
         acct(r.success, r.error);
         return r;
       } catch (e) {
@@ -411,6 +428,7 @@ serve(async (req) => {
       recipient: string,
       effectiveMessage: string,
       role: string = "recipient",
+      extra?: { collaboratorEmail?: string | null },
     ): Promise<{ success: boolean; error?: string }> => {
       const isGroupDestination = channel === "whatsapp" && isWhatsAppGroupJid(recipient);
       if (!isGroupDestination && (channel === "whatsapp" || channel === "sms")) {
@@ -468,11 +486,15 @@ serve(async (req) => {
                 event: type,
                 role,
                 phone: recipient,
+                alertId: alert_id,
               }),
               correlation: buildCorrelation(
                 { orderId: order_id, event: type, role, phone: recipient },
                 "whatsapp",
               ),
+              ...(extra?.collaboratorEmail
+                ? { collaboratorEmail: extra.collaboratorEmail }
+                : {}),
             },
           );
           break;
@@ -521,6 +543,7 @@ serve(async (req) => {
                 event: type,
                 role,
                 phone: recipient,
+                alertId: alert_id,
               }),
               correlation: buildCorrelation(
                 { orderId: order_id, event: type, role, phone: recipient },
@@ -1000,7 +1023,13 @@ serve(async (req) => {
       // reenviado, e o mesmo destino repetido dentro da própria config também
       // não. Sem isso o contato da coleta podia receber o alerta duas vezes
       // quando estava nos dois lugares.
-      const dispatchIfNew = async (channel: string, rawDestination: string) => {
+      const dispatchIfNew = async (
+        channel: string,
+        rawDestination: string,
+        // E-mail do colaborador: e por ele que a porta do Zapp resolve o contato
+        // no espelho do DP (o telefone e o caminho legado).
+        extra?: { collaboratorEmail?: string | null },
+      ) => {
         anyAttempted = true;
         // Etapa 69: a configuração guarda o telefone como o operador digitou.
         // Antes, o normalizado só servia para dedup e opt-out — o valor cru ia
@@ -1071,6 +1100,7 @@ serve(async (req) => {
           destination,
           effectiveMessage,
           "config",
+          extra,
         );
         anySucceeded = anySucceeded || r.success;
       };
@@ -1136,7 +1166,9 @@ serve(async (req) => {
         }
 
         for (const destino of resolucao.destinos) {
-          await dispatchIfNew("whatsapp", destino.phone);
+          await dispatchIfNew("whatsapp", destino.phone, {
+            collaboratorEmail: destino.email,
+          });
         }
 
         // `recipient_unmapped`: sem telefone em nenhuma fonte, o motivo fica
@@ -1523,7 +1555,12 @@ async function sendZappGroup(
     (driverId ? `🚗 *Motorista:* ${driverId}\n` : "") +
     `\n⏰ ${new Date().toLocaleString("pt-BR")}`;
 
-  const result = await zapp.sendGroup(groupId, text, options);
+  // Sem `groupKey` cadastrada a porta roteia pelo JID (`group_jids`), que
+  // precisa ir completo: o operador pode ter colado so o id numerico.
+  const jid = isWhatsAppGroupJid(groupId)
+    ? groupId.trim()
+    : (normalizeGroupJid(groupId) ?? groupId);
+  const result = await zapp.sendGroup(jid, text, options);
   if (result.success) {
     logger.log(
       `[ZappGrupo] Sent to ${groupId}` +
@@ -1591,6 +1628,17 @@ async function sendEmail(
     return { success: false, error: "Resend API not configured" };
   }
 
+  // `remetenteObrigatorio` lanca: sem esta guarda a falta de `EMAIL_FROM` saia
+  // como "Erro desconhecido" em vez do motivo real.
+  let remetente: string;
+  try {
+    remetente = remetenteObrigatorio();
+  } catch (error) {
+    const motivo = error instanceof Error ? error.message : String(error);
+    logger.error("[Email] Remetente nao configurado:", motivo);
+    return { success: false, error: motivo };
+  }
+
   try {
     const colorMap: Record<string, string> = {
       "CRITICAL": "#dc2626",
@@ -1633,7 +1681,7 @@ async function sendEmail(
         "Authorization": `Bearer ${resendKey}`,
       },
       body: JSON.stringify({
-        from: remetenteObrigatorio(),
+        from: remetente,
         to: [email],
         subject: `[${severity}] ${title}`,
         html,

@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 205,
+    "hooks_distintos": 214,
     "problemas": 0
   },
   "rotas": [
@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 55,
+      "arquivos_lidos": 56,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -108,16 +108,8 @@
           "arquivo": "src/hooks/usePredictiveAnalysis.ts"
         },
         {
-          "nome": "usePushNotifications",
-          "arquivo": "src/hooks/usePushNotifications.ts"
-        },
-        {
           "nome": "useRecentOrders",
           "arquivo": "src/hooks/useRecentOrders.ts"
-        },
-        {
-          "nome": "useSoundSettings",
-          "arquivo": "src/hooks/useSoundSettings.ts"
         },
         {
           "nome": "useWallet",
@@ -177,6 +169,10 @@
           "arquivo": "src/hooks/useAlertConfigurations.ts"
         },
         {
+          "nome": "useBloqueioDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
+        },
+        {
           "nome": "useCreateAlertConfiguration",
           "arquivo": "src/hooks/useAlertConfigurations.ts"
         },
@@ -226,7 +222,7 @@
         "papel_efetivo": "operator",
         "badge": "alerts"
       },
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -340,7 +336,7 @@
         "papel_efetivo": "manager",
         "badge": "approvals"
       },
-      "arquivos_lidos": 38,
+      "arquivos_lidos": 39,
       "hooks": [
         {
           "nome": "useApprovalAchievements",
@@ -387,16 +383,8 @@
           "arquivo": "src/hooks/usePendingApprovals.ts"
         },
         {
-          "nome": "usePushNotifications",
-          "arquivo": "src/hooks/usePushNotifications.ts"
-        },
-        {
           "nome": "useSearchParamsState",
           "arquivo": "src/hooks/useSearchParamsState.ts"
-        },
-        {
-          "nome": "useSoundSettings",
-          "arquivo": "src/hooks/useSoundSettings.ts"
         }
       ],
       "buckets": [],
@@ -515,11 +503,19 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 13,
       "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.tsx"
+        },
         {
           "nome": "useCachedStats",
           "arquivo": "src/hooks/useCachedStats.ts"
+        },
+        {
+          "nome": "useCacheRefreshHistory",
+          "arquivo": "src/hooks/useCacheViews.ts"
         },
         {
           "nome": "useCacheStats",
@@ -534,6 +530,10 @@
           "arquivo": "src/hooks/useCachedStats.ts"
         },
         {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
+        },
+        {
           "nome": "useRefreshCache",
           "arquivo": "src/hooks/useCacheViews.ts"
         },
@@ -545,14 +545,21 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "driver_stats_manager",
+        "get_user_permissions",
         "refresh_cache_view",
         "upsert_runtime_error"
       ],
       "tabelas": [
+        "cache_refresh_log",
         "cache_status",
         "delivery_metrics_cache",
-        "hourly_metrics_cache"
+        "hourly_metrics_cache",
+        "permissions",
+        "role_permissions",
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -709,7 +716,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 34,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -732,6 +739,10 @@
           "arquivo": "src/hooks/useDebouncedValue.ts"
         },
         {
+          "nome": "useDriver",
+          "arquivo": "src/hooks/useDrivers.ts"
+        },
+        {
           "nome": "useDriverIncidents",
           "arquivo": "src/hooks/useIncidents.ts"
         },
@@ -750,6 +761,10 @@
         {
           "nome": "useHighlightParam",
           "arquivo": "src/hooks/useHighlightParam.ts"
+        },
+        {
+          "nome": "useLatestDriverEvaluation",
+          "arquivo": "src/hooks/useDriverEvaluations.ts"
         },
         {
           "nome": "useListaProgressiva",
@@ -780,6 +795,7 @@
         "upsert_runtime_error"
       ],
       "tabelas": [
+        "driver_evaluations",
         "driver_incidents",
         "drivers"
       ],
@@ -804,8 +820,16 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 11,
       "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.tsx"
+        },
+        {
+          "nome": "useDeleteErrorLog",
+          "arquivo": "src/hooks/useErrorLogs.ts"
+        },
         {
           "nome": "useErrorLogs",
           "arquivo": "src/hooks/useErrorLogs.ts"
@@ -815,15 +839,27 @@
           "arquivo": "src/hooks/useErrorLogs.ts"
         },
         {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
+        },
+        {
           "nome": "useResolveError",
           "arquivo": "src/hooks/useErrorLogs.ts"
         }
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
+        "get_user_permissions",
+        "upsert_runtime_error"
+      ],
       "tabelas": [
-        "runtime_error_logs"
+        "permissions",
+        "role_permissions",
+        "runtime_error_logs",
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -889,7 +925,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useDebouncedValue",
@@ -897,6 +933,10 @@
         },
         {
           "nome": "useExternalList",
+          "arquivo": "src/hooks/useExternalData.ts"
+        },
+        {
+          "nome": "useExternalRecord",
           "arquivo": "src/hooks/useExternalData.ts"
         },
         {
@@ -1107,6 +1147,10 @@
           "arquivo": "src/hooks/useAuth.tsx"
         },
         {
+          "nome": "useBloqueioDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
+        },
+        {
           "nome": "useDirtyTracker",
           "arquivo": "src/hooks/useDirtyTracker.ts"
         },
@@ -1161,6 +1205,10 @@
       "arquivos_lidos": 5,
       "hooks": [
         {
+          "nome": "useAddJob",
+          "arquivo": "src/hooks/useJobQueue.ts"
+        },
+        {
           "nome": "useJobQueue",
           "arquivo": "src/hooks/useJobQueue.ts"
         },
@@ -1180,6 +1228,7 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "enfileirar_job",
         "retry_job"
       ],
       "tabelas": [
@@ -1869,7 +1918,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 20,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAccessibilitySettings",
@@ -1929,8 +1978,12 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 13,
+      "arquivos_lidos": 17,
       "hooks": [
+        {
+          "nome": "useAchievementsSystem",
+          "arquivo": "src/hooks/useAchievementsSystem.tsx"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.tsx"
@@ -2090,7 +2143,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 32,
       "hooks": [
         {
           "nome": "useAdvancedReports",
@@ -2099,6 +2152,10 @@
         {
           "nome": "useMapboxToken",
           "arquivo": "src/components/map/hooks/useMapboxToken.ts"
+        },
+        {
+          "nome": "usePerformanceAgregada",
+          "arquivo": "src/hooks/advancedReports/usePerformanceAgregada.ts"
         },
         {
           "nome": "useRegionResolution",
@@ -2118,6 +2175,7 @@
         "geo-gateway"
       ],
       "rpcs": [
+        "get_performance_por_periodo",
         "upsert_runtime_error"
       ],
       "tabelas": [
@@ -2171,6 +2229,10 @@
       },
       "arquivos_lidos": 9,
       "hooks": [
+        {
+          "nome": "useBloqueioDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
+        },
         {
           "nome": "useCreateRiskRule",
           "arquivo": "src/hooks/useRiskRules.ts"
@@ -2493,6 +2555,10 @@
           "arquivo": "src/hooks/useAuth.tsx"
         },
         {
+          "nome": "useBloqueioDeSaida",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
+        },
+        {
           "nome": "useDirtyTracker",
           "arquivo": "src/hooks/useDirtyTracker.ts"
         },
@@ -2761,12 +2827,8 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 16,
       "hooks": [
-        {
-          "nome": "usePushNotifications",
-          "arquivo": "src/hooks/usePushNotifications.ts"
-        },
         {
           "nome": "useSLAMetrics",
           "arquivo": "src/hooks/useSLAMetrics.ts"
@@ -2774,10 +2836,6 @@
         {
           "nome": "useSLAMetricsRealtime",
           "arquivo": "src/hooks/useRealtimeSubscriptions.ts"
-        },
-        {
-          "nome": "useSoundSettings",
-          "arquivo": "src/hooks/useSoundSettings.ts"
         }
       ],
       "buckets": [],
@@ -3045,11 +3103,23 @@
         "/preferences"
       ]
     },
+    "useAchievementsSystem": {
+      "arquivo": "src/hooks/useAchievementsSystem.tsx",
+      "rotas": [
+        "/profile"
+      ]
+    },
     "useActiveAlerts": {
       "arquivo": "src/hooks/useActiveAlerts.ts",
       "rotas": [
         "/",
         "/alerts"
+      ]
+    },
+    "useAddJob": {
+      "arquivo": "src/hooks/useJobQueue.ts",
+      "rotas": [
+        "/job-queue"
       ]
     },
     "useAddNotificationOptout": {
@@ -3182,6 +3252,8 @@
         "/alerts",
         "/approvals",
         "/auth",
+        "/cache-monitoring",
+        "/error-monitoring",
         "/ip-whitelist",
         "/mfa-enroll",
         "/mfa-verify",
@@ -3211,6 +3283,21 @@
       "arquivo": "src/hooks/useDrivers.ts",
       "rotas": [
         "/drivers"
+      ]
+    },
+    "useBloqueioDeSaida": {
+      "arquivo": "src/hooks/useDirtyTracker.ts",
+      "rotas": [
+        "/alert-configurations",
+        "/ip-whitelist",
+        "/risk-rules",
+        "/settings/maps"
+      ]
+    },
+    "useCacheRefreshHistory": {
+      "arquivo": "src/hooks/useCacheViews.ts",
+      "rotas": [
+        "/cache-monitoring"
       ]
     },
     "useCacheStats": {
@@ -3323,6 +3410,12 @@
         "/alert-configurations"
       ]
     },
+    "useDeleteErrorLog": {
+      "arquivo": "src/hooks/useErrorLogs.ts",
+      "rotas": [
+        "/error-monitoring"
+      ]
+    },
     "useDeleteIncident": {
       "arquivo": "src/hooks/useIncidents.ts",
       "rotas": [
@@ -3372,6 +3465,12 @@
       "arquivo": "src/hooks/useLalamoveUapi.ts",
       "rotas": [
         "/lalamove-operacoes"
+      ]
+    },
+    "useDriver": {
+      "arquivo": "src/hooks/useDrivers.ts",
+      "rotas": [
+        "/drivers"
       ]
     },
     "useDriverDeliveryStats": {
@@ -3448,6 +3547,12 @@
       ]
     },
     "useExternalList": {
+      "arquivo": "src/hooks/useExternalData.ts",
+      "rotas": [
+        "/external-data"
+      ]
+    },
+    "useExternalRecord": {
       "arquivo": "src/hooks/useExternalData.ts",
       "rotas": [
         "/external-data"
@@ -3631,6 +3736,12 @@
       "arquivo": "src/hooks/useLalamove.ts",
       "rotas": [
         "/settings/lalamove"
+      ]
+    },
+    "useLatestDriverEvaluation": {
+      "arquivo": "src/hooks/useDriverEvaluations.ts",
+      "rotas": [
+        "/drivers"
       ]
     },
     "useLimparQueryTelemetry": {
@@ -3898,10 +4009,18 @@
         "/notification-history"
       ]
     },
+    "usePerformanceAgregada": {
+      "arquivo": "src/hooks/advancedReports/usePerformanceAgregada.ts",
+      "rotas": [
+        "/reports/advanced"
+      ]
+    },
     "usePermissions": {
       "arquivo": "src/hooks/usePermissions.ts",
       "rotas": [
         "/",
+        "/cache-monitoring",
+        "/error-monitoring",
         "/ip-whitelist",
         "/permissions",
         "/profile",
@@ -3926,12 +4045,9 @@
     "usePushNotifications": {
       "arquivo": "src/hooks/usePushNotifications.ts",
       "rotas": [
-        "/",
         "/alerts",
-        "/approvals",
         "/preferences",
-        "/settings",
-        "/sla"
+        "/settings"
       ]
     },
     "useQueryTelemetry": {
@@ -4126,12 +4242,9 @@
     "useSoundSettings": {
       "arquivo": "src/hooks/useSoundSettings.ts",
       "rotas": [
-        "/",
         "/alerts",
-        "/approvals",
         "/preferences",
-        "/settings",
-        "/sla"
+        "/settings"
       ]
     },
     "useSystemHealthExpanded": {

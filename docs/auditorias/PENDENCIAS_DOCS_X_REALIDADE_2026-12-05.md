@@ -1,4 +1,26 @@
 # Pendências catalogadas nos docs × realidade (05/12/2026)
+
+> **Atencao: este documento e um retrato de 05/12/2026 e esta estruturalmente desatualizado.**
+> Antes de agir em qualquer item, confira o estado atual; varios ja foram resolvidos.
+>
+> Conferido em 16/12/2026 nas 108 PRs citadas aqui:
+>
+> | Estado da PR citada | Quantas |
+> | --- | --- |
+> | Ja mergeada | 72 |
+> | Fechada sem merge | 36 |
+> | Aberta | 0 |
+>
+> Ou seja: **nenhuma das PRs que este documento manda aguardar esta aberta.** O que resta de verdade sao
+> os itens que nao sao codigo (segredo, custo, decisao de negocio) e os que nunca tiveram PR.
+>
+> Antes de abrir PR a partir daqui, use `gh pr view <numero>` para ver o estado real e `git log origin/main`
+> para ver se a correcao ja entrou por outra via. Foi o caso das #1034 e #1035, fechadas porque a #1129
+> absorveu as duas com blob identico (`20261231150000_audit_log_insert_fechado.sql`).
+>
+> PRs citadas aqui que ja estao mergeadas:
+>
+> `125`, `135`, `194`, `197`, `392`, `427`, `457`, `476`, `505`, `513`, `531`, `549`, `570`, `588`, `620`, `622`, `633`, `639`, `661`, `670`, `680`, `683`, `697`, `700`, `714`, `725`, `727`, `736`, `740`, `918`, `920`, `922`, `923`, `1008`, `1030`, `1033`, `1036`, `1037`, `1038`, `1039`, `1040`, `1041`, `1043`, `1044`, `1046`, `1049`, `1052`, `1053`, `1054`, `1055`, `1056`, `1057`, `1058`, `1059`, `1060`, `1061`, `1062`, `1063`, `1065`, `1066`, `1067`, `1069`, `1071`, `1072`, `1073`, `1075`, `1076`, `1078`, `1079`, `1080`, `1081`, `1129`
 723 pendências únicas (806 itens brutos de 1.528 conferidos).
 
 ## implementado_errado (57)

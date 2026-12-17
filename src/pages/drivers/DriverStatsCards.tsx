@@ -1,18 +1,30 @@
 import { Card, CardContent } from '@/components/ui/card';
-import { TrendIndicator } from '@/components/ui/sparkline';
 import { cn } from '@/lib/utils';
 import { Users, CheckCircle2, Clock, Ban } from 'lucide-react';
+import { participacao, type DriverStats } from './driverStats';
 
 interface DriverStatsCardsProps {
-  stats: { total: number; approved: number; pending: number; blocked: number };
+  stats: DriverStats;
 }
 
+// Item 732: aqui havia trend: 5.2 / 12.5 / -8.3 / -15.2 fixos no codigo. Nao
+// existe historico de status por data no banco, entao variacao percentual por
+// status seria invencao. O rodape de cada card mostra apenas dado calculado.
 const statItems = [
-  { icon: Users, label: 'Total', variant: 'primary' as const, trend: 5.2, key: 'total' as const },
-  { icon: CheckCircle2, label: 'Aprovados', variant: 'success' as const, trend: 12.5, key: 'approved' as const },
-  { icon: Clock, label: 'Pendentes', variant: 'warning' as const, trend: -8.3, invertColors: true, key: 'pending' as const },
-  { icon: Ban, label: 'Bloqueados', variant: 'destructive' as const, trend: -15.2, invertColors: true, key: 'blocked' as const },
+  { icon: Users, label: 'Total', variant: 'primary' as const, key: 'total' as const },
+  { icon: CheckCircle2, label: 'Aprovados', variant: 'success' as const, key: 'approved' as const },
+  { icon: Clock, label: 'Pendentes', variant: 'warning' as const, key: 'pending' as const },
+  { icon: Ban, label: 'Bloqueados', variant: 'destructive' as const, key: 'blocked' as const },
 ];
+
+function rodape(stat: (typeof statItems)[number], stats: DriverStats): string | null {
+  if (stat.key === 'total') {
+    if (stats.total === 0) return null;
+    return stats.recent30d === 0 ? 'nenhum novo em 30 dias' : `+${stats.recent30d} em 30 dias`;
+  }
+  const pct = participacao(stats[stat.key], stats.total);
+  return pct === null ? null : `${pct}% do total`;
+}
 
 export function DriverStatsCards({ stats }: DriverStatsCardsProps) {
   return (
@@ -41,13 +53,12 @@ export function DriverStatsCards({ stats }: DriverStatsCardsProps) {
                 )} />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2 justify-between">
-                  <p className="text-xl sm:text-3xl font-bold text-foreground">{stats[stat.key]}</p>
-                  <TrendIndicator value={stat.trend} size="xs" invertColors={stat.invertColors} className="hidden sm:flex" />
-                </div>
+                <p className="text-xl sm:text-3xl font-bold text-foreground">{stats[stat.key]}</p>
                 <div className="flex items-center gap-2 justify-between">
                   <p title={stat.label} className="text-xs sm:text-xs text-muted-foreground font-medium truncate">{stat.label}</p>
-                  <TrendIndicator value={stat.trend} size="xs" showValue={false} invertColors={stat.invertColors} className="sm:hidden" />
+                  {rodape(stat, stats) && (
+                    <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">{rodape(stat, stats)}</span>
+                  )}
                 </div>
               </div>
             </div>

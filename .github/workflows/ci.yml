@@ -108,7 +108,17 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
+      # Um unico build por run: guards-qualidade e guards-seguranca reusam este
+      # dist/ em vez de rodar `npm run build` de novo (eram 3 builds identicos).
       - run: npm run build
+      - name: Publica o dist/ para os guardas de bundle
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist-build
+          path: dist
+          if-no-files-found: error
+          retention-days: 1
 
   guard-agents-md:
     timeout-minutes: 15
@@ -165,6 +175,7 @@ jobs:
   guards-seguranca:
     timeout-minutes: 15
     name: Guardas de seguranca (bundle, e2e, edge, workflow)
+    needs: build
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -175,8 +186,15 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
-      # check-bundle-secrets varre o dist/: precisa do build.
-      - run: npm run build
+      # Reaproveita o dist/ do job `build` (um build por run, nao tres).
+      - name: Baixa o dist/ do job build
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: dist-build
+          # O upload usa `path: dist`, entao o conteudo do diretorio vai para a
+          # raiz do artefato. Sem este `path`, o download despeja index.html e
+          # assets/ na raiz do workspace e os guardas nao acham dist/.
+          path: dist
       - name: Bundle nao carrega segredo (service_role, .env de producao)
         run: node scripts/ci/check-bundle-secrets.mjs
       - name: Artefato de E2E nao publica credencial
@@ -225,6 +243,7 @@ jobs:
   guards-qualidade:
     timeout-minutes: 25
     name: Guardas de qualidade (lint, tipos, a11y, i18n, bundle)
+    needs: build
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -235,8 +254,15 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
-      # bundle-budget le o dist/ medido; os ratchets so comparam codigo.
-      - run: npm run build
+      # Reaproveita o dist/ do job `build` (um build por run, nao tres).
+      - name: Baixa o dist/ do job build
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: dist-build
+          # O upload usa `path: dist`, entao o conteudo do diretorio vai para a
+          # raiz do artefato. Sem este `path`, o download despeja index.html e
+          # assets/ na raiz do workspace e os guardas nao acham dist/.
+          path: dist
       - name: Lint nao ganha divida nova
         run: node scripts/ci/lint-ratchet.mjs --base origin/main
       - name: Tipos nao ganham erro novo
@@ -492,17 +518,39 @@ jobs:
       - name: Check test inventory (nenhum teste orfao, etapa 283)
         run: node scripts/ci/check-test-inventory.mjs
 
+  registry-aquecer:
+    timeout-minutes: 10
+    name: Aquece a imagem do Postgres no runner
+    runs-on: ubuntu-24.04
+    needs: lint-and-typecheck
+    permissions:
+      contents: read
+    steps:
+      - name: docker pull com tentativas espacadas
+        run: |
+          IMAGEM='postgres:16-alpine@sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585'
+          for tentativa in 1 2 3; do
+            if docker pull "$IMAGEM"; then
+              echo "imagem no cache local do runner (tentativa $tentativa)"
+              exit 0
+            fi
+            echo "pull recusado (tentativa $tentativa); aguardando 30s"
+            sleep 30
+          done
+          echo "imagem nao pode ser obtida agora; os jobs geo vao tentar de novo"
+
   sql-geo-tests:
     timeout-minutes: 30
     name: SQL Geo Trigger Tests
     runs-on: ubuntu-24.04
+    needs: [lint-and-typecheck, registry-aquecer]
     # O trigger geo_evaluate_tracking e o codigo que decide aproximacao, chegada,
     # avanco de parada e atraso. Nenhum outro job executa SQL, entao uma regressao
     # aqui (ex.: next_stop_index que nao avanca, ETA_DELAY que nunca dispara) so
     # apareceria com o motorista na rua. Este job roda o harness de verdade.
     services:
       postgres:
-        image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+        image: postgres:16-alpine@sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585
         env:
           POSTGRES_PASSWORD: x
         ports:
@@ -554,10 +602,10 @@ jobs:
     # Nome fixado pelo required status check da main (branches/main/protection).
     name: Geo geometry SQL tests
     runs-on: ubuntu-24.04
-    needs: lint-and-typecheck
+    needs: [lint-and-typecheck, registry-aquecer]
     services:
       postgres:
-        image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+        image: postgres:16-alpine@sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585
         env:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: geotest
@@ -591,10 +639,10 @@ jobs:
     # Nome fixado pelo required status check da main (branches/main/protection).
     name: Geo trigger SQL tests
     runs-on: ubuntu-24.04
-    needs: lint-and-typecheck
+    needs: [lint-and-typecheck, registry-aquecer]
     services:
       postgres:
-        image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+        image: postgres:16-alpine@sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585
         env:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: geotest

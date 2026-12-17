@@ -8,6 +8,7 @@ import { exportToCSV } from '@/lib/exportUtils';
 import { createSwipeAction } from '@/components/ui/swipeable-list';
 import { defaultFilters, type DriverFilters } from '@/components/drivers/AdvancedFilters';
 import { filtrosDaUrl, filtrosParaUrl } from '@/lib/driverFiltersUrl';
+import { buildDriverStats } from './driverStats';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useListaProgressiva } from '@/hooks/useListaProgressiva';
@@ -243,16 +244,7 @@ export function useDriversPageController() {
     return n;
   }, [advancedFilters]);
 
-  const stats = useMemo(
-    () => ({
-      total: drivers?.length || 0,
-      approved: drivers?.filter((d) => d.status === 'APPROVED').length || 0,
-      pending: drivers?.filter((d) => d.status === 'PENDING_APPROVAL').length || 0,
-      blocked:
-        drivers?.filter((d) => d.status === 'BLOCKED' || d.status === 'BLACKLIST').length || 0,
-    }),
-    [drivers],
-  );
+  const stats = useMemo(() => buildDriverStats(drivers), [drivers]);
 
   const { execute: executeWithUndo } = useUndoableAction<string>();
 

@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { logger } from "../_shared/logger.ts";
 import { persistOrderCoordinates, stopsCoords } from './coordinates.ts';
+import { upsertDriverPosition } from './driverPosition.ts';
 import { geocodeOrderFallback } from './geocode-fallback.ts';
 import { AUTH_FAILURE_LABEL, isAuthFailureStatus } from './authFailure.ts';
 import {
@@ -147,6 +148,8 @@ interface ApiResult {
   /** Etapa 28/item 808: credencial recusada — nao e indisponibilidade. */
   auth_failure?: boolean;
   db_sync?: boolean;
+  /** O provedor respondeu 404: o pedido nao existe mais na conta Lalamove. */
+  not_found?: boolean;
 }
 
 interface RequestOptions {
@@ -325,6 +328,14 @@ let lastError = '';
 
         lastError = errorDetail;
         lastStatus = response.status;
+        // 404 e definitivo: o pedido nao existe na conta do provedor. Os chamadores
+        // precisam distinguir isso de queda de rede ou limite de uso, senao um
+        // pedido que sumiu do outro lado fica "ativo" aqui para sempre.
+        if (response.status === 404) {
+          persistRateLimit({ method, endpoint, status: 404, attempts: attempt, requestId, headers: rateLimits });
+          recordEndpointTelemetry(endpoint, startedAt, 404, errorDetail);
+          return { error: errorDetail, status: 404, rateLimits, attempts: attempt, not_found: true };
+        }
 
         // Etapa 28/item 808: credencial recusada nao e indisponibilidade —
         // repetir nao conserta chave revogada, so queima cota e esconde a acao
@@ -668,6 +679,12 @@ async function syncOrderToDatabase(
     updated_at: new Date().toISOString(),
   };
 
+  // Item 840: getDriver e a UNICA chamada da API que traz `location` do motorista
+  // (coordenada, heading e speed). Ate aqui ela era descartada e o mapa ao vivo,
+  // o ETA e os alertas de motorista parado dependiam de um evento
+  // DRIVER_LOCATION_UPDATED que a v3 nao emite - nunca chegava posicao real.
+  let posicao: ReturnType<typeof lerPosicao> | null = null;
+
   // ERRATA: driverId is always string, "" when no driver, never null
   const driverIdStr = orderData.driverId as string;
   if (driverIdStr && driverIdStr !== "") {
@@ -696,6 +713,8 @@ async function syncOrderToDatabase(
         .select('id')
         .eq('lalamove_id', driverIdStr)
         .single();
+
+      posicao = lerPosicao(driverData?.location);
 
       if (driverRecord) {
         order.driver_id = driverRecord.id;
@@ -735,12 +754,48 @@ async function syncOrderToDatabase(
     orderData.stops as Array<Record<string, unknown>> | undefined,
   );
 
+  // A posicao so pode ser gravada depois que o pedido existe: active_tracking
+  // precisa do order_id em UUID.
+  if (posicao && updatedOrder?.id) {
+    await upsertDriverPosition(supabase, {
+      orderUuid: updatedOrder.id as string,
+      lalamoveOrderId: orderData.orderId as string,
+      driverId: (updatedOrder.driver_id as string | null) ?? null,
+      latitude: posicao.latitude,
+      longitude: posicao.longitude,
+      heading: posicao.heading,
+      speed: posicao.speed,
+      source: 'get-driver',
+    });
+  }
+
   return { order: updatedOrder, paradas };
 }
 
 // Resultado da gravação das paradas (coordinates.ts) e da sincronização do pedido.
+/** `location` da UAPI: coordenada chega como string e pode vir ausente. */
+function lerPosicao(location: unknown): {
+  latitude: number | null; longitude: number | null; heading: number | null; speed: number | null;
+} {
+  const loc = (location ?? {}) as Record<string, unknown>;
+  const num = (v: unknown): number | null => {
+    const n = Number.parseFloat(String(v));
+    return Number.isFinite(n) ? n : null;
+  };
+  const latitude = num(loc.lat);
+  const longitude = num(loc.lng);
+  // 0,0 e o placeholder que a Lalamove manda quando nao sabe onde esta o motorista.
+  const valido = latitude !== null && longitude !== null && !(latitude === 0 && longitude === 0);
+  return {
+    latitude: valido ? latitude : null,
+    longitude: valido ? longitude : null,
+    heading: num(loc.heading),
+    speed: num(loc.speed),
+  };
+}
+
 type ParadasResultado =
-  | { ok: true; paradas: number }
+  | { ok: true; paradas: number; posicao?: 'gravada' | null }
   | { ok: false; erro: string; mensagem: string };
 
 // Upsert order to database (for importing orders not yet in DB)
@@ -839,7 +894,100 @@ async function upsertOrderToDatabase(
 
 // Sync all active orders
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-async function syncActiveOrders(supabase: any): Promise<{ synced: number; errors: string[] }> {
+/**
+ * Grava que o provedor nao conhece mais este pedido. Na primeira ocorrencia so
+ * registra a contagem em `metadata`; na segunda encerra o pedido local com
+ * `EXPIRED` (o status do enum que significa que o provedor descartou o pedido
+ * sem executar a entrega) e cria um alerta para o operador conferir.
+ *
+ * Nao apaga nada: o pedido, as paradas e o historico continuam na base.
+ */
+async function registrarPedidoAusenteNoProvedor(
+  supabase: any,
+  orderId: string,
+): Promise<{ encerrado: boolean; ocorrencias: number; erro?: string }> {
+  const { data: atual, error: erroLeitura } = await supabase
+    .from('lalamove_orders')
+    .select('id, lalamove_id, status, metadata')
+    .eq('id', orderId)
+    .maybeSingle();
+
+  if (erroLeitura || !atual) {
+    return { encerrado: false, ocorrencias: 0, erro: 'pedido nao encontrado na base local' };
+  }
+
+  const meta = (atual.metadata ?? {}) as Record<string, unknown>;
+  const ocorrencias = Number(meta.sync_404_ocorrencias ?? 0) + 1;
+  const agora = new Date().toISOString();
+
+  if (ocorrencias < SYNC_404_PARA_ENCERRAR) {
+    const { error } = await supabase
+      .from('lalamove_orders')
+      .update({
+        metadata: {
+          ...meta,
+          sync_404_ocorrencias: ocorrencias,
+          sync_404_primeira: meta.sync_404_primeira ?? agora,
+          sync_404_ultima: agora,
+        },
+      })
+      .eq('id', orderId);
+    if (error) return { encerrado: false, ocorrencias, erro: String(error.message ?? error) };
+    return { encerrado: false, ocorrencias };
+  }
+
+  const { error: erroUpdate } = await supabase
+    .from('lalamove_orders')
+    .update({
+      status: 'EXPIRED',
+      updated_at: agora,
+      metadata: {
+        ...meta,
+        sync_404_ocorrencias: ocorrencias,
+        sync_404_ultima: agora,
+        encerrado_por: 'syncActiveOrders',
+        encerrado_em: agora,
+        status_anterior_ao_encerramento: atual.status,
+      },
+    })
+    .eq('id', orderId);
+
+  if (erroUpdate) return { encerrado: false, ocorrencias, erro: String(erroUpdate.message ?? erroUpdate) };
+
+  await supabase.from('alerts').insert({
+    type: 'INTEGRATION_FAILURE',
+    severity: 'WARNING',
+    title: 'Pedido encerrado: o provedor nao reconhece mais este pedido',
+    message:
+      `O pedido ${atual.lalamove_id} estava como ${atual.status} aqui, mas a Lalamove ` +
+      `respondeu 404 em ${ocorrencias} coletas seguidas. Foi marcado como EXPIRED ` +
+      `para parar de contar como entrega em andamento. Confira com a transportadora ` +
+      `se houve entrega sem registro.`,
+    order_id: orderId,
+    metadata: {
+      source: 'lalamove-sync-404',
+      subtype: 'order_not_found_no_provedor',
+      lalamove_id: atual.lalamove_id,
+      status_anterior: atual.status,
+      ocorrencias,
+    },
+  });
+
+  return { encerrado: true, ocorrencias };
+}
+
+/**
+ * Quantas sincronizacoes seguidas o provedor precisa responder 404 antes de o
+ * pedido local ser dado como encerrado. Dois 404 em coletas diferentes (10 min
+ * de intervalo) descartam a hipotese de resposta avulsa. Antes desta regra, 37
+ * de 50 pedidos ficaram "em transito" por quatro meses: a conta Lalamove nao
+ * conhecia mais nenhum deles, mas o sistema os tratava como ativos para sempre.
+ */
+const SYNC_404_PARA_ENCERRAR = 2;
+
+async function syncActiveOrders(
+  supabase: any,
+): Promise<{ synced: number; errors: string[]; encerrados?: number }> {
   const { data: activeOrders, error } = await supabase
     .from('lalamove_orders')
     .select('id, lalamove_id')
@@ -851,11 +999,23 @@ async function syncActiveOrders(supabase: any): Promise<{ synced: number; errors
   }
 
   let synced = 0;
+  let encerrados = 0;
   const errors: string[] = [];
 
   for (const order of activeOrders as { id: string; lalamove_id: string }[]) {
     const result = await getOrder(order.lalamove_id);
-    
+
+    if (result.not_found) {
+      // 404 e definitivo: o pedido saiu da conta do provedor (expirado, arquivado
+      // ou de outra conta). Nao adianta re-tentar para sempre, nem deixar o
+      // pedido "ativo" eternamente ? isso mente na tela e alimenta alerta a cada
+      // rodada do monitor. Conta as ocorrencias e, na segunda, encerra.
+      const nf = await registrarPedidoAusenteNoProvedor(supabase, order.id);
+      if (nf.encerrado) encerrados++;
+      else errors.push(`Order ${order.lalamove_id}: ausente no provedor (${nf.ocorrencias}/${SYNC_404_PARA_ENCERRAR})`);
+      continue;
+    }
+
     if (result.error) {
       errors.push(`Order ${order.lalamove_id}: ${result.error}`);
       continue;
@@ -876,7 +1036,7 @@ async function syncActiveOrders(supabase: any): Promise<{ synced: number; errors
     synced++;
   }
 
-  return { synced, errors };
+  return { synced, errors, encerrados };
 }
 
 /** Grava a recusa em `rate_limit_logs` — a tela Proteção → Rate Limiting lia uma tabela que nada escrevia. */

@@ -485,6 +485,15 @@ export type functions_t = {
         }[]
       }
       retry_job: { Args: { p_job_id: string }; Returns: Json }
+      enfileirar_job: {
+        Args: {
+          p_type: string
+          p_payload: Json
+          p_priority?: number
+          p_max_attempts?: number
+        }
+        Returns: Json
+      }
       rollup_contract_version_usage: {
         Args: { p_retention_days?: number }
         Returns: Json
@@ -513,6 +522,21 @@ export type functions_t = {
       use_reset_token: {
         Args: { p_ip_address?: unknown; p_token_hash: string }
         Returns: boolean
+      }
+      get_performance_por_periodo: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          total: number
+          completed: number
+          cancelled: number
+          measured: number
+          on_time: number
+          avg_duration_minutes: number | null
+          avg_delay_minutes: number | null
+          total_cost: number | null
+          pod_required: number
+          pod_received: number
+        }[]
       }
       web_vitals_resumo: {
         Args: { _horas?: number }
