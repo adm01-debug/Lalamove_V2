@@ -26,6 +26,7 @@ export interface QueryResult {
 export interface LedgerQuery {
   select(columns?: string): LedgerQuery;
   insert(values: Record<string, unknown>): LedgerQuery;
+  upsert(values: Record<string, unknown>, options?: { onConflict?: string }): LedgerQuery;
   update(values: Record<string, unknown>): LedgerQuery;
   eq(column: string, value: unknown): LedgerQuery;
   is(column: string, value: unknown): LedgerQuery;
