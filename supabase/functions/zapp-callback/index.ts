@@ -97,6 +97,35 @@ serve(async (req: Request): Promise<Response> => {
     return json({ ok: true, ignored: write.ignoreReason });
   }
 
+  // Etapa 59: aviso de instancia nao e mensagem — entra no ledger como evento
+  // sem destinatario, so para o painel de saude e o alerta saberem que o
+  // WhatsApp da logistica caiu. `status: queued` de proposito: nao casa com
+  // nenhum filtro de entrega, falha ou mensagem presa.
+  if (write.kind === "channel_status") {
+    const { error } = await supabase.from("notification_messages").insert({
+      event: "channel.status",
+      role: "internal",
+      direction: "inbound",
+      channel: "whatsapp",
+      provider: "zapp",
+      status: "queued",
+      error_code: write.errorCode,
+      occurred_at: write.occurredAt ?? new Date().toISOString(),
+      metadata: {
+        kind: "channel_status",
+        state: write.channelState,
+        instance: write.channelInstance,
+        sequence: write.sequence,
+      },
+    });
+    if (error) {
+      logger.error("[zapp-callback] falha ao gravar canal:", error.message);
+      return json({ ok: true, outcome: "channel_status_nao_gravado" });
+    }
+    logger.log("[zapp-callback] channel.status:", write.channelState, write.channelInstance ?? "");
+    return json({ ok: true, outcome: "channel_status", state: write.channelState });
+  }
+
   const senderPhone = typeof (payload as Record<string, unknown>)?.from === "string"
     ? String((payload as Record<string, unknown>).from)
     : null;
