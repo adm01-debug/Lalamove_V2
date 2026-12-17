@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 208,
+    "hooks_distintos": 210,
     "problemas": 0
   },
   "rotas": [
@@ -697,7 +697,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 34,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -720,6 +720,10 @@
           "arquivo": "src/hooks/useDebouncedValue.ts"
         },
         {
+          "nome": "useDriver",
+          "arquivo": "src/hooks/useDrivers.ts"
+        },
+        {
           "nome": "useDriverIncidents",
           "arquivo": "src/hooks/useIncidents.ts"
         },
@@ -738,6 +742,10 @@
         {
           "nome": "useHighlightParam",
           "arquivo": "src/hooks/useHighlightParam.ts"
+        },
+        {
+          "nome": "useLatestDriverEvaluation",
+          "arquivo": "src/hooks/useDriverEvaluations.ts"
         },
         {
           "nome": "useListaProgressiva",
@@ -768,6 +776,7 @@
         "upsert_runtime_error"
       ],
       "tabelas": [
+        "driver_evaluations",
         "driver_incidents",
         "drivers"
       ],
@@ -3391,6 +3400,12 @@
         "/lalamove-operacoes"
       ]
     },
+    "useDriver": {
+      "arquivo": "src/hooks/useDrivers.ts",
+      "rotas": [
+        "/drivers"
+      ]
+    },
     "useDriverDeliveryStats": {
       "arquivo": "src/hooks/useDeliveryMetrics.ts",
       "rotas": [
@@ -3648,6 +3663,12 @@
       "arquivo": "src/hooks/useLalamove.ts",
       "rotas": [
         "/settings/lalamove"
+      ]
+    },
+    "useLatestDriverEvaluation": {
+      "arquivo": "src/hooks/useDriverEvaluations.ts",
+      "rotas": [
+        "/drivers"
       ]
     },
     "useLimparQueryTelemetry": {
