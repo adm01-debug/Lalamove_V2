@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { RISK_RULE_FIELDS } from '@/pages/RiskRulesPage.dialogs';
+import { RISK_RULE_FIELDS, FIELD_OPTIONS } from '@/pages/RiskRulesPage.dialogs';
 
 /**
  * A-040: a lista de campos da tela e o `switch` do avaliador foram escritos em
@@ -32,5 +32,21 @@ describe('campos de regra de risco x avaliador da edge', () => {
 
   it.each(RISK_RULE_FIELDS)('"%s" oferecido na tela tem case no avaliador', (campo) => {
     expect(cases.has(campo)).toBe(true);
+  });
+
+  // Item 848: campo que existe em `drivers` mas nao tem produtor continua
+  // oferecido (o dado pode passar a ser gravado), porem precisa estar marcado -
+  // senao a tela vende regra que nunca dispara.
+  it('campos sem produtor estao marcados como sem dado', () => {
+    const marcados = FIELD_OPTIONS.filter((o) => 'semDado' in o).map((o) => o.value);
+    for (const campo of ['failed_deliveries', 'cancelled_deliveries', 'external_rating', 'external_total_deliveries', 'external_success_rate']) {
+      expect(marcados).toContain(campo);
+    }
+  });
+
+  it('campo marcado continua tendo case no avaliador', () => {
+    const marcados = FIELD_OPTIONS.filter((o) => 'semDado' in o).map((o) => o.value);
+    expect(marcados.length).toBe(5);
+    for (const campo of marcados) expect(cases.has(campo)).toBe(true);
   });
 });
