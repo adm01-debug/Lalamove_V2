@@ -712,5 +712,5 @@ curl -X POST https://[project].supabase.co/functions/v1/evaluate-driver \
 ---
 
 **Documento mantido por:** Product & Engineering Teams  
-**Próxima revisão:** Q1 2026  
+**Próxima revisão:** Q1 2027 (a marcação anterior dizia Q1 2026 e venceu — item 838)  
 **Feedback:** product@promobrindes.com

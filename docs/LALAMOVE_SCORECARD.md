@@ -2,6 +2,12 @@
 
 > Etapa 30. Avaliação da integração após o roteiro de 30 etapas.
 > Escala: 0 (ausente) a 10 (completo e testado).
+>
+> **Histórico — não use como estado atual (item 811, 2026-12-17).** Este scorecard foi escrito no fim
+> do roteiro e nunca mais foi revisado. Várias notas 10 descrevem arquivos que hoje não são assim: a
+> dimensão 1 fala de "15 ações no `lalamove-gateway`", mas o caminho de criação de pedido do `lalamove-api`
+> fala direto com a Lalamove. Para saber o que está implementado hoje, use
+> `docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv` — cada linha tem a evidência no código.
 
 | # | Dimensão | Nota | Evidência |
 |---|---|---|---|

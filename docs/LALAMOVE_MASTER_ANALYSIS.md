@@ -6,9 +6,14 @@
 - `LALAMOVE_UNIFIED_PROXY_INTEGRATION.md` — Contrato do proxy unificado
 - Código-fonte do Intelligence Hub (`src/`, `supabase/functions/`)
 
-> Este documento é a **fonte única de verdade** para qualquer trabalho de integração Lalamove neste
-> repositório. Toda divergência entre a documentação oficial da Lalamove e este arquivo deve ser
-> resolvida **a favor deste arquivo**, pois aqui estão registradas correções validadas em produção.
+> Documento de referência da integração Lalamove neste repositório, **não** autoridade final.
+>
+> **Correção de 2026-12-17 (item 807):** a versão anterior se declarava "fonte única de verdade" e
+> mandava resolver qualquer divergência "a favor deste arquivo". Isso estava errado em duas frentes:
+> (a) contrato de API quem define é a Lalamove — em divergência de campo, formato ou assinatura, vale a
+> documentação oficial e o payload real; (b) em divergência sobre **o nosso código**, vale o código e o
+> banco de produção, não este texto. O que este arquivo tem de melhor são as correções de campo já
+> validadas em produção — trate essas como dica, confirme no código antes de confiar.
 
 ---
 
