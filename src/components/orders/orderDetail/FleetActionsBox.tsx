@@ -16,6 +16,9 @@ export function FleetActionsBox({ c }: { c: OrderActionsController }) {
   // Sem `lalamove_id` do motorista nao existe `driver_fid`: favoritar/bloquear
   // mandaria um UUID local para a UAPI, que responde 400 e nao muda nada.
   if (!c.order.driverLalamoveId) return null;
+  // F-15: favoritar/bloquear motorista e decisao de frota — `operator` nao tem
+  // essa alca na edge; botao visivel que so devolve erro e ruido na tela.
+  if (!c.podeGerirFrota) return null;
 
   return (
     <div className="flex flex-wrap items-center gap-2">
