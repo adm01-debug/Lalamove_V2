@@ -11,6 +11,8 @@ export const CALLBACK_EVENTS = [
   "message.status",
   "message.inbound",
   "message.outbound_manual",
+  /** Item 396: o Zapp avisa quando o contato pediu para sair pelo lado dele. */
+  "contact.optout",
 ] as const;
 
 export type CallbackEvent = (typeof CALLBACK_EVENTS)[number];
@@ -64,7 +66,7 @@ export interface InboundContent {
 }
 
 export interface LedgerWrite {
-  kind: "status" | "inbound" | "outbound_manual";
+  kind: "status" | "inbound" | "outbound_manual" | "contact_optout";
   clientMessageId: string | null;
   providerMessageId: string | null;
   status: ProviderStatus | null;
@@ -81,6 +83,11 @@ export interface LedgerWrite {
    */
   channel?: string | null;
   provider?: string | null;
+  /**
+   * Item 396: telefone que pediu para sair (`contact.optout`). Vem em E.164 ou
+   * como o Zapp manda; normalizado em `parseCallback`.
+   */
+  optoutPhone?: string | null;
   /** true quando o evento nao altera nada (ex.: status desconhecido). */
   ignore: boolean;
   ignoreReason?: string;
@@ -93,6 +100,18 @@ function asString(value: unknown): string | null {
 function asNumber(value: unknown): number | null {
   const n = typeof value === "number" ? value : Number(value);
   return Number.isFinite(n) ? n : null;
+}
+
+/**
+ * Item 396: o Zapp manda o telefone em formatos diferentes (so digitos,
+ * `+55...`, ou o JID `5511999998888@s.whatsapp.net`). `notification_optouts`
+ * guarda sempre so digitos — mesmo formato que `is_phone_opted_out()` compara.
+ */
+export function normalizeOptOutPhone(raw: string | null): string | null {
+  if (!raw) return null;
+  const digits = raw.split("@")[0].replace(/\D/g, "");
+  // E.164 tem no minimo 10 digitos (DDD + numero); menos que isso e lixo.
+  return digits.length >= 10 ? digits : null;
 }
 
 /** Body do callback pode vir desembrulhado ou dentro de `data` (etapa 15). */
@@ -158,6 +177,26 @@ export function parseCallback(payload: unknown): LedgerWrite {
   const sequence = asNumber(data.sequence);
 
   if (!event) return { ...vazio, ignoreReason: "evento_ausente" };
+
+  // Item 396: o aviso de descadastro nao tem message_id, so o telefone. Fica
+  // antes do gate de identificador por isso.
+  if (event === "contact.optout") {
+    const phone = normalizeOptOutPhone(
+      asString(data.phone ?? data.contact_phone ?? data.number ?? data.remote_jid),
+    );
+    if (!phone) {
+      return { ...vazio, occurredAt, ignoreReason: "optout_sem_telefone" };
+    }
+    return {
+      ...vazio,
+      kind: "contact_optout",
+      occurredAt,
+      bodyPreview: truncatePreview(asString(data.reason ?? data.text)),
+      optoutPhone: phone,
+      ignore: false,
+    };
+  }
+
   if (!clientMessageId && !providerMessageId) {
     return { ...vazio, ignoreReason: "sem_identificador" };
   }
