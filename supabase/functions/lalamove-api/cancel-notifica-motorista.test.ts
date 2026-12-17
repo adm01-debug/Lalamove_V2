@@ -35,15 +35,23 @@ Deno.test("cancel pelo painel avisa o motorista (ORDER_CANCELLED)", () => {
   );
 });
 
-Deno.test("cancel pelo painel alerta a equipe (alerts + send-notification)", () => {
+Deno.test("cancel pelo painel alerta a equipe (alerts + fila de notificacao)", () => {
   const bloco = blocoCancel();
+  // Item 846: a gravacao e o despacho passam pelo helper, que insere em alerts e
+  // enfileira o job de `notification` (drenado pelo process-job-queue para
+  // `send-notification`). O fetch sincrono a edge foi removido de proposito:
+  // prendia o cancelamento na lentidao do envio (AI-B19/DT-06).
   assert(
-    bloco.includes("from('alerts')"),
+    bloco.includes("gravarAlertaComDespacho("),
     "sem a linha em alerts o cancelamento nao aparece no painel nem no telefone",
   );
   assert(
-    bloco.includes("/functions/v1/send-notification"),
-    "o alerta so vira mensagem quando send-notification e chamado",
+    fonte.includes("enfileirarNotificacao("),
+    "o alerta so vira mensagem quando a fila de notificacao e chamada",
+  );
+  assert(
+    !bloco.includes("/functions/v1/send-notification"),
+    "o cancelamento nao pode voltar a chamar send-notification de forma sincrona",
   );
 });
 

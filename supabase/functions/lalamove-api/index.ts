@@ -30,6 +30,7 @@ import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
 import { calcularEsperaDeCota, type CotaRegistrada } from "./cotaPreventiva.ts";
+import { enfileirarNotificacao } from "../lalamove-webhook/notificationQueue.ts";
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
@@ -60,6 +61,57 @@ function recordEndpointTelemetry(
     status,
     errorMessage,
   });
+}
+
+/**
+ * Item 846 (F-8) - alerta gravado em `alerts` sem ninguem ser avisado.
+ *
+ * Os alertas criticos daqui ("pedido pago fora do banco", "cancelamento sem
+ * reflexo") apareciam so no painel: quem operava descobria olhando a tela.
+ * O webhook ja resolvia isso enfileirando a notificacao (AI-B19/DT-06); aqui
+ * o caminho passa a ser o mesmo, com a fila drenada pelo process-job-queue.
+ *
+ * Best-effort: falha na notificacao nunca derruba a acao que gerou o alerta.
+ */
+async function gravarAlertaComDespacho(
+  // deno-lint-ignore no-explicit-any
+  supabase: any,
+  alerta: {
+    type: string;
+    severity: string;
+    title: string;
+    message: string;
+    order_id?: string | null;
+    driver_id?: string | null;
+    metadata?: Record<string, unknown>;
+  },
+): Promise<void> {
+  const { data: alert, error } = await supabase
+    .from('alerts')
+    .insert(alerta)
+    .select('id')
+    .single();
+  if (error) {
+    logger.error(`[lalamove-api] alerts insert failed (${alerta.type}):`, error.message);
+    return;
+  }
+  if (!alert) return;
+  try {
+    const fila = await enfileirarNotificacao(supabase, {
+      alertId: (alert as { id: string }).id,
+      type: alerta.type,
+      severity: alerta.severity,
+      title: alerta.title,
+      message: alerta.message,
+      driverId: alerta.driver_id ?? null,
+      orderId: alerta.order_id ?? null,
+    });
+    if (!fila.enfileirado) {
+      logger.error(`[lalamove-api] alerta ${alerta.type} nao despachado: ${fila.motivo}`);
+    }
+  } catch (e) {
+    logger.error('[lalamove-api] despacho do alerta falhou:', e);
+  }
 }
 
 const adminDb = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
@@ -265,7 +317,7 @@ async function raiseAuthFailureAlert(context: {
     const shouldSend = Array.isArray(data) ? data[0]?.should_send : undefined;
     if (!shouldSend) return;
 
-    await adminDb.from('alerts').insert({
+    await gravarAlertaComDespacho(adminDb, {
       type: 'INTEGRATION_FAILURE',
       severity: 'CRITICAL',
       title: 'Falha de autenticação Lalamove (lalamove-api)',
@@ -1059,7 +1111,7 @@ async function registrarPedidoAusenteNoProvedor(
 
   if (erroUpdate) return { encerrado: false, ocorrencias, erro: String(erroUpdate.message ?? erroUpdate) };
 
-  await supabase.from('alerts').insert({
+  await gravarAlertaComDespacho(supabase, {
     type: 'INTEGRATION_FAILURE',
     severity: 'WARNING',
     title: 'Pedido encerrado: o provedor nao reconhece mais este pedido',
@@ -1457,7 +1509,7 @@ serve(async (req) => {
             // AI-2.3: o 500 na tela some quando o operador fecha o modal — e o
             // pedido ja foi cobrado. O alerta fica no painel ate alguem reconciliar.
             try {
-              await supabase.from('alerts').insert({
+              await gravarAlertaComDespacho(supabase, {
                 type: 'INTEGRATION_FAILURE',
                 severity: 'CRITICAL',
                 title: 'Pedido pago na Lalamove fora do banco',
@@ -1511,7 +1563,7 @@ serve(async (req) => {
                   .from('lalamove_orders').update(patch).eq('id', insertedOrder.id);
                 if (geoErr) logger.error('Error saving geocode fallback:', geoErr);
                 if (patch.requires_address_review === true) {
-                  await supabase.from('alerts').insert({
+                  await gravarAlertaComDespacho(supabase, {
                     type: 'APPROVAL_REQUIRED',
                     severity: 'WARNING',
                     title: 'Endereço impreciso no pedido',
@@ -1686,7 +1738,7 @@ serve(async (req) => {
               code: cancelUpdateError.code,
             });
             try {
-              await supabase.from('alerts').insert({
+              await gravarAlertaComDespacho(supabase, {
                 type: 'ORDER_CANCELLED',
                 severity: 'CRITICAL',
                 title: 'Cancelamento na Lalamove sem reflexo no banco',
@@ -1740,43 +1792,24 @@ serve(async (req) => {
             }
 
             try {
-              const { data: alertaEquipe } = await supabase
-                .from('alerts')
-                .insert({
-                  type: 'ORDER_CANCELLED',
-                  severity: 'WARNING',
-                  title: 'Pedido cancelado pelo painel',
-                  message: `Pedido ${cancelOrderId} para ${pedido?.customer_name || 'cliente'} ` +
-                    `cancelado pelo painel. Motivo: ${motivo}`,
+              // Item 846: mesma fila do webhook (AI-B19/DT-06). O fetch sincrono
+              // a `send-notification` prendia o cancelamento na lentidao da edge.
+              await gravarAlertaComDespacho(supabase, {
+                type: 'ORDER_CANCELLED',
+                severity: 'WARNING',
+                title: 'Pedido cancelado pelo painel',
+                message: `Pedido ${cancelOrderId} para ${pedido?.customer_name || 'cliente'} ` +
+                  `cancelado pelo painel. Motivo: ${motivo}`,
+                driver_id: motoristaId,
+                order_id: null,
+                metadata: {
+                  lalamove_id: cancelOrderId,
+                  cancellation_reason: cancellationReason,
+                  cancelled_by: cancelledBy,
                   driver_id: motoristaId,
-                  metadata: {
-                    lalamove_id: cancelOrderId,
-                    cancellation_reason: cancellationReason,
-                    cancelled_by: cancelledBy,
-                    driver_id: motoristaId,
-                    db_sync: true,
-                  },
-                })
-                .select('id')
-                .maybeSingle();
-
-              if (alertaEquipe) {
-                await fetch(`${Deno.env.get('SUPABASE_URL')}/functions/v1/send-notification`, {
-                  method: 'POST',
-                  headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`,
-                  },
-                  body: JSON.stringify({
-                    alert_id: (alertaEquipe as { id: string }).id,
-                    type: 'ORDER_CANCELLED',
-                    severity: 'WARNING',
-                    title: 'Pedido cancelado pelo painel',
-                    message: `Pedido ${cancelOrderId} cancelado pelo painel. Motivo: ${motivo}`,
-                    driver_id: motoristaId,
-                  }),
-                });
-              }
+                  db_sync: true,
+                },
+              });
             } catch (alertaErro) {
               logger.error('Cancel: alerta da equipe falhou', {
                 orderId: cancelOrderId,

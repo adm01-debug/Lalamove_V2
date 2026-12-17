@@ -15,7 +15,9 @@ Deno.test("insertError emite alerta CRITICAL antes de responder 500", () => {
   assert(fim > inicio, "ORDER_NOT_PERSISTED nao esta mais no bloco de insertError");
   const bloco = fonte.slice(inicio, fim + 200);
   assert(
-    bloco.includes("from('alerts').insert"),
+    // Item 846: a gravacao passa pelo helper que, alem de inserir em alerts,
+    // enfileira a notificacao — o alerta nao fica so no painel.
+    bloco.includes("gravarAlertaComDespacho("),
     "o bloco de insertError precisa gravar em alerts, senao a falha so existe no log",
   );
   assert(bloco.includes("severity: 'CRITICAL'"), "uma cobranca sem pedido local e CRITICAL");
@@ -40,7 +42,7 @@ Deno.test("alertas nao quebram a resposta de erro do create-order", () => {
   // erro de RLS/rede nao troque o 500 ORDER_NOT_PERSISTED por outro erro.
   const inicio = fonte.indexOf("if (insertError) {");
   const bloco = fonte.slice(inicio, fonte.indexOf("ORDER_NOT_PERSISTED", inicio) + 200);
-  const posAlerta = bloco.indexOf("from('alerts').insert");
+  const posAlerta = bloco.indexOf("gravarAlertaComDespacho(");
   const tryAntes = bloco.lastIndexOf("try {", posAlerta);
   assertEquals(tryAntes > -1, true, "o insert do alerta precisa de try/catch");
   assert(
