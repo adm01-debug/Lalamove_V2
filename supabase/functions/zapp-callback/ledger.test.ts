@@ -3,7 +3,7 @@ import { applyCallback, type LedgerClient, type LedgerQuery, type QueryResult } 
 import { parseCallback } from "./payload.ts";
 
 interface Call {
-  op: "select" | "insert" | "update";
+  op: "select" | "insert" | "update" | "upsert";
   table: string;
   values?: Record<string, unknown>;
   filters: Record<string, unknown>;
@@ -28,6 +28,11 @@ function fakeClient(options: {
       select: () => self,
       insert: (v) => {
         call.op = "insert";
+        call.values = v;
+        return self;
+      },
+      upsert: (v) => {
+        call.op = "upsert";
         call.values = v;
         return self;
       },
