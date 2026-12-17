@@ -1121,8 +1121,9 @@ serve(async (req) => {
           .maybeSingle();
 
         if (erroSessao) {
+          logger.error('Falha ao ler a sessão UAPI para o bulk-import:', erroSessao);
           return new Response(
-            JSON.stringify({ error: `Falha ao ler a sessão UAPI: ${erroSessao.message}` }),
+            JSON.stringify({ error: 'Falha ao ler a sessão UAPI' }),
             { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
           );
         }
