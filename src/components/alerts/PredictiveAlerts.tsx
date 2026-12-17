@@ -12,6 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { usePredictiveAnalysis, type PredictiveAlert } from "@/hooks/usePredictiveAnalysis";
+import { ROTULO_DO_NIVEL, pesoDoNivel } from "@/lib/indicadorDeRisco";
 
 const typeConfig: Record<string, { icon: typeof Brain; color: string; bg: string }> = {
   driver_risk: { icon: Users, color: "text-destructive", bg: "bg-destructive/10" },
@@ -140,11 +141,14 @@ export const PredictiveAlerts = forwardRef<HTMLDivElement, PredictiveAlertsProps
                     <p className="text-xs text-muted-foreground line-clamp-2 mb-3">{prediction.description}</p>
                     <div className="flex items-center gap-3">
                       <div className="flex-1">
+                        {/* A-FE-10: era "Probabilidade 87%" com numero inventado
+                            no codigo. O que existe e a gravidade dos dados; a barra
+                            usa o peso do nivel so como leitura visual. */}
                         <div className="flex items-center justify-between text-xs mb-1">
-                          <span className="text-muted-foreground">Probabilidade</span>
-                          <span className={cn("font-medium", config.color)}>{prediction.probability}%</span>
+                          <span className="text-muted-foreground">Nível de risco</span>
+                          <span className={cn("font-medium", config.color)}>{ROTULO_DO_NIVEL[prediction.nivel]}</span>
                         </div>
-                        <Progress value={prediction.probability} className="h-1.5" />
+                        <Progress value={pesoDoNivel(prediction.nivel) * 25} className="h-1.5" />
                       </div>
                       <div className="flex items-center gap-1 text-xs text-muted-foreground shrink-0">
                         <Clock className="w-3 h-3" />{prediction.timeframe}
