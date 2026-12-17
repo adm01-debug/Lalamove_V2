@@ -224,7 +224,7 @@ export function useAlertsRealtime(enabled = true) {
 
           if (hasPermission && pushSettings.enabled && typeEnabled) {
             if (!pushSettings.criticalOnly || alert.severity === 'CRITICAL') {
-              showNotification({
+              void showNotification({
                 title: `${icon} ${alert.title}`,
                 body: alert.message,
                 tag: `alert-${alert.id}`,
@@ -335,7 +335,7 @@ export function useApprovalsRealtime() {
 
           if (getNotificationPermission() === 'granted' && pushSettings.enabled && typeEnabled) {
             if (!pushSettings.criticalOnly || isCriticalOrUrgent) {
-              showCriticalAlertNotification(priority, driverName, riskScore, orderId);
+              void showCriticalAlertNotification(priority, driverName, riskScore, orderId);
             }
           }
 
