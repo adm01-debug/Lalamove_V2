@@ -138,6 +138,26 @@ serve(async (req: Request): Promise<Response> => {
     return json({ ok: true, outcome: "channel_status", state: write.channelState });
   }
 
+  // ── Item 396: descadastro vindo do proprio Zapp ──────────────────────────
+  // O contact.optout diz que o contato pediu para sair pelo lado do Zapp. Grava
+  // no mesmo livro que a resposta "SAIR" usa, para `is_phone_opted_out()` ver
+  // os dois do mesmo jeito.
+  if (write.kind === "contact_optout") {
+    const phone = write.optoutPhone ?? "";
+    const reason = "opt-out no Zapp" + (write.bodyPreview ? ": " + write.bodyPreview : "");
+    const { error } = await supabase
+      .from("notification_optouts")
+      .insert({ phone, reason });
+    // Telefone ja descadastrado e sucesso: o estado desejado vale.
+    const already = error && /duplicate key|unique/i.test(error.message);
+    if (error && !already) {
+      logger.error("[zapp-callback] falha ao gravar opt-out:", error.message);
+      return json({ error: "optout_falhou" }, 500);
+    }
+    logger.warn("[zapp-callback] opt-out do Zapp registrado:", phone, already ? "(ja estava)" : "");
+    return json({ ok: true, outcome: already ? "optout_ja_estava" : "optout" });
+  }
+
   const senderPhone = typeof (payload as Record<string, unknown>)?.from === "string"
     ? String((payload as Record<string, unknown>).from)
     : null;
