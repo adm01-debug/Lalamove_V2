@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLalamoveConfigSync } from '@/hooks/useLalamoveConfig';
 // Etapa 208: `useWalletBalance` agora vem de `@/hooks/useLalamove` (a versão
 // única, com `formatted`). Status e usuário seguem em `useUAPI` porque
 // `getStatus` devolve `{ ok, session }`, formato que esta tela lê.
@@ -13,6 +14,8 @@ import { UapiSnapshotBadge } from '@/components/lalamove/UapiSnapshotBadge';
 import { QueryState } from '@/components/ui/query-state';
 
 export default function UAPISettingsPage() {
+  // Item 554: descobre no servidor se a Lalamove esta configurada.
+  useLalamoveConfigSync();
   const { data: status, isLoading: statusLoading, isError, error, refetch } = useUAPIStatus();
   const { data: user } = useUAPIUser();
   const { data: wallet } = useWalletBalance();

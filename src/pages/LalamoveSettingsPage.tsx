@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLalamoveConfigSync } from '@/hooks/useLalamoveConfig';
 import { useLalamoveStatus, useLalamoveUser, useWallet, useUpdateUapiToken, useV3KeysStatus, useRefreshUapiToken, useWalletHistory, useVehicles, useServiceAreas } from '@/hooks/useLalamove';
 import { Button } from '@/components/ui/button';
 import { UapiTokenPairForm } from '@/components/lalamove/UapiTokenPairForm';
@@ -25,6 +26,8 @@ interface Transaction {
 }
 
 export default function LalamoveSettingsPage() {
+  // Item 554: descobre no servidor se a Lalamove esta configurada.
+  useLalamoveConfigSync();
   const { data: status, isLoading: statusLoading, isError: statusFailed, error: statusError, refetch: refetchStatus } = useLalamoveStatus();
   const { data: user } = useLalamoveUser();
   const { data: wallet } = useWallet();
