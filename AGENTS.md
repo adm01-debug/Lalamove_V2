@@ -89,10 +89,15 @@ Suplemento operacional do Hermes: `.hermes.md` (pastas de chat, cadeado do proje
   `gh run list --repo adm01-debug/Lalamove_V2 --branch main --limit 5`, e leia o job que falhou. Vermelho
   pode ser regressão sua ou dívida herdada; nos dois casos o merge fica bloqueado. **Deixe aberta e chame o dono**:
   DDL/migration em produção; CI/workflows, segredos, Dockerfile; deleção de dado, arquitetura ou custo;
-  conflito com PR de outro agente. **A `main` tem branch protection com 7 required checks**
+  conflito com PR de outro agente. **A `main` tem branch protection com 10 required checks**
   (`lint-and-typecheck`, `test`, `build`, `security`, `Deno Contract Tests`, `E2E (Playwright)`,
-  `Guarda AGENTS.md / docs/agentes`) — verificado em 21/11/2026: o merge é recusado com HTTP 405 enquanto
-  algum check não passa.
+  `Guarda AGENTS.md / docs/agentes`, `SQL Geo Trigger Tests`, `Geo geometry SQL tests`,
+  `Geo trigger SQL tests`) — conferido em 17/12/2026 em
+  `/repos/adm01-debug/Lalamove_V2/branches/main/protection`, com `enforce_admins` ligado: o merge é
+  recusado enquanto algum check não passa. Os 3 checks de Geo dependem do job
+  `Aquece a imagem do Postgres no runner`; quando a fila do Actions cancela esse job, os três ficam
+  `cancelled` e a PR trava mesmo com o resto verde — reexecute com
+  `gh api -X POST repos/adm01-debug/Lalamove_V2/actions/runs/<run_id>/rerun-failed-jobs`.
 - Conflito: rebase em `main`; `--force-with-lease` só na sua branch.
 - Merge = produção: confira o deploy e reporte (`docs/agentes/deploy.md`). CI vermelha → leia o resumo da
   falha antes de qualquer patch; do seu merge → `fix:` em branch nova na mesma sessão.
