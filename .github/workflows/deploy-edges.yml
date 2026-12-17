@@ -39,6 +39,12 @@ jobs:
       GATEWAY_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # O health check compara `github.event.before` com HEAD. Com o clone
+          # raso padrao (depth 1) esse commit nao existe e o `git diff` aborta
+          # com `fatal: bad object` (run 50053386675) — o deploy acontecia e o
+          # run ficava vermelho sem testar edge nenhuma.
+          fetch-depth: 0
 
       - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
         with:
