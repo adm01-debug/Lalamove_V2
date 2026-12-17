@@ -13,6 +13,8 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { buildUapiRefreshRequest, parseUapiRefreshResponse } from "./uapi-direct.ts";
 import { evaluateResourceFreshness, evaluateSnapshotHealth } from "./snapshot-watchdog.ts";
+import { evaluateWalletBalance, evaluateWebhookSilence } from "./integration-watchdog.ts";
+import type { WalletBalance, WebhookSilence } from "./integration-watchdog.ts";
 import { hasUsableRefreshToken } from "./session-renewal.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 import { requireCronCaller } from "../_shared/dispatcher.ts";
@@ -38,6 +40,14 @@ const TIMEOUT_MS = 25_000;
 // 2 h sem coleta ainda deixa 4 h de margem antes de o painel passar a receber
 // o erro cru do gateway.
 const SNAPSHOT_STALE_MINUTES = 120;
+
+// Item 560: a Lalamove pode desligar o webhook do lado dela e nada quebra do
+// nosso — os pedidos simplesmente param de atualizar. 6 h e a mesma janela do
+// coletor (`SNAPSHOT_TTL_HOURS`), curta o bastante para reagir no mesmo turno.
+const WEBHOOK_SILENCE_MINUTES = 360;
+// Mesmo limite que o webhook usa para saldo baixo (50 unidades da moeda),
+// expresso na escala do snapshot, que vem em fen: 50 x 100.
+const WALLET_LOW_FEN = 5000;
 
 // O proxy externo nunca existiu em produção; a checagem é a mesma nos dois
 // pontos que decidem se dá para renovar sem o navegador.
@@ -220,6 +230,85 @@ async function checkSnapshotFreshness(admin: Admin): Promise<number | null> {
   }
 }
 
+// O webhook e o unico caminho pelo qual a Lalamove nos avisa de mudanca de
+// status. Se ele parar (desligado do lado dela, URL trocada, secret rotacionado),
+// nao ha erro para alertar: o pedido fica no status antigo para sempre.
+async function checkWebhookSilence(admin: Admin): Promise<WebhookSilence> {
+  try {
+    const { data, error } = await admin
+      .from('webhook_events')
+      .select('received_at')
+      .order('received_at', { ascending: false })
+      .limit(1);
+
+    if (error) throw new Error(error.message);
+
+    const lastReceivedAt = (data?.[0] as { received_at?: string } | undefined)?.received_at ?? null;
+    const silence = evaluateWebhookSilence(lastReceivedAt, Date.now(), WEBHOOK_SILENCE_MINUTES);
+
+    if (!silence.silent) return silence;
+
+    await raiseAlert(
+      admin,
+      'CRITICAL',
+      'Webhook da Lalamove silencioso',
+      silence.reason === 'never'
+        ? `Nenhum evento de webhook foi recebido até agora. Sem ele, mudança de status de pedido não chega e os pedidos ficam parados no status antigo. Confira se o webhook está ativo no portal da Lalamove e se a URL aponta para \`lalamove-webhook\`.`
+        : `Nenhum evento de webhook há ${Math.round(silence.ageMinutes as number)} min (último: ${lastReceivedAt}). Se a Lalamove desativou o webhook, os pedidos param de atualizar sem nenhum erro aparecer. Confira o cadastro do webhook no portal.`,
+      {
+        last_received_at: lastReceivedAt,
+        age_minutes: silence.ageMinutes,
+        silence_after_minutes: WEBHOOK_SILENCE_MINUTES,
+      },
+      'WEBHOOK_SILENT',
+    );
+
+    return silence;
+  } catch (err) {
+    console.error('watchdog do webhook falhou:', err instanceof Error ? err.message : err);
+    return { silent: false, ageMinutes: null, reason: 'fresh', lastReceivedAt: null };
+  }
+}
+
+// Saldo baixo só era avisado quando chegava evento `WALLET_BALANCE_CHANGED` —
+// conta que para de gastar (ou evento que para de chegar) nunca avisava saldo
+// acabando. O snapshot já traz `data.balance_fen` a cada coleta, então basta ler.
+// Só roda com coleta fresca: saldo velho alertaria para sempre sem dado novo.
+async function checkWalletBalance(admin: Admin, collectorHealthy: boolean): Promise<WalletBalance> {
+  const vazio: WalletBalance = { balanceFen: null, low: false };
+  if (!collectorHealthy) return vazio;
+
+  try {
+    const { data, error } = await admin
+      .from('lalamove_uapi_snapshot')
+      .select('payload')
+      .eq('resource', 'wallet_balance')
+      .order('collected_at', { ascending: false })
+      .limit(1);
+
+    if (error) throw new Error(error.message);
+
+    const payload = (data?.[0] as { payload?: unknown } | undefined)?.payload ?? null;
+    const saldo = evaluateWalletBalance(payload, WALLET_LOW_FEN);
+
+    if (!saldo.low) return saldo;
+
+    await raiseAlert(
+      admin,
+      'WARNING',
+      'Saldo Lalamove baixo',
+      `O saldo do portal está em ${(saldo.balanceFen as number) / 100} (limite de aviso: ${WALLET_LOW_FEN / 100}). Sem recarga, a criação de pedidos pode ser recusada por falta de saldo.`,
+      { balance_fen: saldo.balanceFen, low_fen: WALLET_LOW_FEN },
+      'WALLET_LOW_BALANCE',
+    );
+
+    return saldo;
+  } catch (err) {
+    console.error('watchdog de saldo falhou:', err instanceof Error ? err.message : err);
+    return vazio;
+  }
+}
+
 Deno.serve(async (req) => {
   const contractRes = contractSchemaResponse(req, "lalamove-token-refresh");
   if (contractRes) return contractRes;
@@ -268,6 +357,12 @@ Deno.serve(async (req) => {
     // há nada a avisar.
     const collectorHealthy =
       snapshotAgeMinutes !== null && snapshotAgeMinutes <= SNAPSHOT_STALE_MINUTES;
+
+    // ── 0b. Watchdog do webhook e do saldo ─────────────────────────────────
+    // Independentes da sessão: webhook parado e saldo acabando não têm erro
+    // próprio para alertar, então precisam ser medidos.
+    await checkWebhookSilence(admin);
+    await checkWalletBalance(admin, collectorHealthy);
 
     // Coleta saudavel = carteira/extrato/cupons/frota voltaram. Tudo que foi
     // avisado antes desta coleta esta resolvido e sai da tela.
