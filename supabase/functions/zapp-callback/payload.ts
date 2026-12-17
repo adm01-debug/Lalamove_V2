@@ -7,19 +7,27 @@
  */
 
 /**
+<<<<<<< HEAD
  * Etapa 96: eventos que o Zapp manda (etapas 15, 16, 59 e 68).
  *
  * `channel.status` e o aviso de instancia do Zapp (etapa 59): o WhatsApp de
  * logistica caiu ou voltou. Sem ele o Lalamove so descobria o canal morto
  * quando a proxima mensagem falhasse, e o painel de saude mostrava "ok" por
  * ausencia de erro.
+=======
+ * Etapa 96: eventos que o Zapp manda (etapas 15, 16 e 68).
+ * Item 396: `contact.optout` avisa que o contato pediu para sair pelo lado do Zapp.
+>>>>>>> e2943c46 (fix(contrato): declarar contact.optout no contrato e no guarda (item 396))
  */
 export const CALLBACK_EVENTS = [
   "message.status",
   "message.inbound",
   "message.outbound_manual",
+<<<<<<< HEAD
   "channel.status",
   /** Item 396: o Zapp avisa quando o contato pediu para sair pelo lado dele. */
+=======
+>>>>>>> e2943c46 (fix(contrato): declarar contact.optout no contrato e no guarda (item 396))
   "contact.optout",
 ] as const;
 

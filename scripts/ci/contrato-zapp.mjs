@@ -35,7 +35,11 @@ export const CANAIS_PATH = 'supabase/functions/_shared/channels/zapp.ts';
  * SHA-256 do YAML publicado. Mudou o contrato -> atualize aqui E avise o lado
  * Zapp; os dois repos fixam o mesmo numero.
  */
+<<<<<<< HEAD
 export const CONTRATO_SHA256 = 'bcb240d080e066a0ccc88c5b31c3f6180405d68b3a6c8fc6fce2850b514ca9d7';
+=======
+export const CONTRATO_SHA256 = 'a8b05e8d16cdad7a6b5318a201002da10cc21e29ca8e21be9b6a8a1c73a42934';
+>>>>>>> e2943c46 (fix(contrato): declarar contact.optout no contrato e no guarda (item 396))
 
 /** Valor usado quando o pin ainda nao existe (gera o numero) ou em teste. */
 export const SENTINELA_SEM_PIN = '__HASH__';
@@ -52,7 +56,11 @@ function listaDeStrings(bruto) {
 /** `const: message.status` â€” um por webhook do YAML. */
 export function parseEventosDoYaml(texto) {
   const eventos = new Set();
+<<<<<<< HEAD
   for (const m of texto.matchAll(/^\s+const:\s*((?:message|channel)\.[a-z_]+)\s*$/gmu)) {
+=======
+  for (const m of texto.matchAll(/^\s+const:\s*((?:message|contact)\.[a-z_]+)\s*$/gmu)) {
+>>>>>>> e2943c46 (fix(contrato): declarar contact.optout no contrato e no guarda (item 396))
     eventos.add(m[1]);
   }
   return [...eventos];
@@ -152,7 +160,11 @@ export function compararContrato({ yaml, payload, canais, shaEsperado = CONTRATO
       problemas.push(`C5 x-http-status-map: ${status} -> ${valor} no YAML, ${httpCanais[status]} no codigo`);
     }
   }
+<<<<<<< HEAD
   const webhooks = [...yaml.matchAll(/^  (?:message|channel)\.[a-z_]+:\n/gmu)].length;
+=======
+  const webhooks = [...yaml.matchAll(/^  (?:message|contact)\.[a-z_]+:\n/gmu)].length;
+>>>>>>> e2943c46 (fix(contrato): declarar contact.optout no contrato e no guarda (item 396))
   const envelopes = [...yaml.matchAll(/required: \[event, data\]/gu)].length;
   if (webhooks !== envelopes) {
     problemas.push(`C6 envelope: ${webhooks} webhooks e apenas ${envelopes} declarando required: [event, data]`);
