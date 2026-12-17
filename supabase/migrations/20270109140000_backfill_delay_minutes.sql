@@ -37,6 +37,11 @@
 -- significado, entao a correcao e afrouxa-lo, nao inverter o sinal.
 ALTER TABLE public.lalamove_orders
   DROP CONSTRAINT IF EXISTS lalamove_orders_delay_nonneg;
+-- Esta migration foi aplicada em producao antes de ganhar versao propria
+-- (como 20270109090000), entao o constraint ja existe la. DROP + ADD para
+-- que a reaplicacao nao falhe com 42710.
+ALTER TABLE public.lalamove_orders
+  DROP CONSTRAINT IF EXISTS lalamove_orders_delay_plausivel;
 ALTER TABLE public.lalamove_orders
   ADD CONSTRAINT lalamove_orders_delay_plausivel
   CHECK (delay_minutes IS NULL OR (delay_minutes > -525600 AND delay_minutes < 525600));
@@ -72,7 +77,7 @@ BEGIN
       lalamove_id, customer_name, pickup_address, delivery_address,
       scheduled_at, estimated_delivery, actual_delivery, status
     ) VALUES (
-      'MIG-20270109090000-SELFTEST', 'selftest', 'A', 'B',
+      'MIG-20270109140000-SELFTEST', 'selftest', 'A', 'B',
       now() + interval '2 hours', now() + interval '2 hours', now(), 'COMPLETED'
     )
     RETURNING delay_minutes INTO v_delay;
