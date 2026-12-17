@@ -789,6 +789,7 @@ serve(async (req) => {
           token_expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
           refresh_method: 'manual',
           is_active: true,
+          device_id: generateDeviceId(),
         })
         .select('id')
         .single();
@@ -841,7 +842,7 @@ serve(async (req) => {
 
     const { accessToken, wasRefreshed } = tokenData;
     // AI-1.6: reaproveita o aparelho da sessao; se ela ainda nao tem, grava o
-    // id para os proximos logins da UAPI (o portal passa a ver um aparelho so).
+    // id para os proximos logins da UAPI (o portal volta a ver um aparelho so).
     deviceIdDaSessao = tokenData.deviceId ?? generateDeviceId();
     if (!tokenData.deviceId) {
       const { error: errDevice } = await supabase
