@@ -97,18 +97,31 @@ const vibrationPatterns: Record<string, number[]> = {
   LOW: [100],
 };
 
-// Show a notification with enhanced options
-export const showNotification = (options: NotificationOptions): Notification | null => {
-  if (!isNotificationSupported()) {
-    logger.warn('Notifications not supported');
-    return null;
-  }
+// Mensagem que o app envia ao service worker para exibir a notificacao.
+export interface PushMessage {
+  title: string;
+  body: string;
+  icon?: string;
+  badge?: string;
+  tag?: string;
+  requireInteraction?: boolean;
+  silent?: boolean;
+  data?: Record<string, unknown>;
+}
 
-  if (Notification.permission !== 'granted') {
-    logger.warn('Notification permission not granted');
-    return null;
-  }
+/**
+ * Severidade que vai no payload do service worker. `requireInteraction` sobe
+ * qualquer notificacao para CRITICAL — e o SW usa o mesmo criterio para decidir
+ * se a notificacao fica na tela ate o usuario agir (DT-28).
+ */
+const prioridadeDe = (options: NotificationOptions): string => {
+  const informada = String(options.data?.priority ?? '');
+  if (informada) return informada;
+  return options.requireInteraction ? 'CRITICAL' : '';
+};
 
+/** Passa as preferencias do usuario (gate) e devolve a mensagem pronta para o SW. */
+const mensagemDe = (options: NotificationOptions): PushMessage | null => {
   const settings = getPushSettings();
   if (!settings.enabled) {
     logger.log('Push notifications disabled by user');
@@ -147,35 +160,98 @@ export const showNotification = (options: NotificationOptions): Notification | n
     // Ignore type preferences errors
   }
 
+  return {
+    title: options.title,
+    body: options.body,
+    icon: options.icon || '/favicon.ico',
+    badge: settings.showBadge ? (options.badge || '/favicon.ico') : undefined,
+    tag: options.tag,
+    requireInteraction: options.requireInteraction ?? ['CRITICAL', 'URGENT'].includes(String(options.data?.priority ?? '')),
+    silent: options.silent ?? false,
+    data: { ...options.data, priority: prioridadeDe(options), url: rotaDaNotificacao(options.data) },
+  };
+};
+
+/** Rota do app que o clique na notificacao deve abrir. */
+const rotaDaNotificacao = (data?: Record<string, unknown>): string => {
+  switch (data?.type) {
+    case 'approval':
+      return '/approvals';
+    case 'alert':
+      return '/alerts';
+    case 'driver':
+      return '/drivers';
+    case 'order':
+      return '/orders';
+    default:
+      return '/';
+  }
+};
+
+/**
+ * Mostra a notificacao PELO SERVICE WORKER, nao pela janela.
+ *
+ * Antes (DT-28) o app chamava `new Notification(...)` direto: isso exige uma
+ * aba aberta e em primeiro plano no celular, e morre quando a tela bloqueia ou
+ * o app vai para segundo plano — justamente quando o alerta critico importa.
+ * `registration.showNotification` e o caminho que o Android/Chrome honram com
+ * o app em segundo plano; sem service worker (ou em navegador sem registro),
+ * cai de volta para a janela para nao perder o aviso.
+ */
+export const showNotification = async (options: NotificationOptions): Promise<void> => {
+  const mensagem = mensagemDe(options);
+  if (!mensagem) return;
+
+  const settings = getPushSettings();
+  const prioridade = mensagem.data?.priority as string | undefined;
+  if (settings.vibrate && prioridade && 'vibrate' in navigator) {
+    const pattern = vibrationPatterns[prioridade];
+    if (pattern) navigator.vibrate(pattern);
+  }
+
+  const registration = typeof navigator !== 'undefined' && 'serviceWorker' in navigator
+    ? await navigator.serviceWorker.getRegistration().catch(() => undefined)
+    : undefined;
+
+  if (registration) {
+    await registration.showNotification(mensagem.title, {
+      body: mensagem.body,
+      icon: mensagem.icon,
+      badge: mensagem.badge,
+      tag: mensagem.tag,
+      requireInteraction: mensagem.requireInteraction,
+      silent: mensagem.silent,
+      data: mensagem.data,
+    } as NotificationOptions & { renotify?: boolean });
+    return;
+  }
+
+  mostrarNaJanela(mensagem);
+};
+
+/** Fallback: sem service worker, a notificacao nasce da propria aba. */
+const mostrarNaJanela = (mensagem: PushMessage): void => {
   try {
-    const priority = options.data?.priority as string;
+    const priority = mensagem.data?.priority as string;
 
     const notificationOptions: globalThis.NotificationOptions = {
-      body: options.body,
-      icon: options.icon || '/favicon.ico',
-      badge: settings.showBadge ? (options.badge || '/favicon.ico') : undefined,
-      tag: options.tag,
-      requireInteraction: options.requireInteraction ?? ['CRITICAL', 'URGENT'].includes(priority || ''),
-      silent: options.silent ?? false,
-      data: options.data,
+      body: mensagem.body,
+      icon: mensagem.icon || '/favicon.ico',
+      badge: mensagem.badge,
+      tag: mensagem.tag,
+      requireInteraction: mensagem.requireInteraction ?? ['CRITICAL', 'URGENT'].includes(priority || ''),
+      silent: mensagem.silent ?? false,
+      data: mensagem.data,
     };
 
-    // Vibration is only supported in some browsers
-    if (settings.vibrate && priority && 'vibrate' in navigator) {
-      const pattern = vibrationPatterns[priority];
-      if (pattern) {
-        navigator.vibrate(pattern);
-      }
-    }
-
-    const notification = new Notification(options.title, notificationOptions);
+    const notification = new Notification(mensagem.title, notificationOptions);
 
     notification.onclick = () => {
       window.focus();
       notification.close();
       
       // Navigate based on notification type
-      const data = options.data;
+      const data = mensagem.data;
       if (data?.type === 'approval') {
         window.location.href = '/approvals';
       } else if (data?.type === 'alert') {
@@ -197,20 +273,21 @@ export const showNotification = (options: NotificationOptions): Notification | n
     logger.error('Error showing notification:', error);
     return null;
   }
+
 };
 
 // Show critical alert notification
-export const showCriticalAlertNotification = (
+export const showCriticalAlertNotification = async (
   priority: string,
   driverName: string,
   riskScore: number,
   orderId?: string
-): Notification | null => {
+): Promise<void> => {
   const settings = getPushSettings();
   
   // If criticalOnly is enabled, only show for CRITICAL and URGENT
   if (settings.criticalOnly && !['CRITICAL', 'URGENT'].includes(priority)) {
-    return null;
+    return;
   }
 
   const priorityLabels: Record<string, string> = {
@@ -223,7 +300,7 @@ export const showCriticalAlertNotification = (
 
   const priorityLabel = priorityLabels[priority] || priority;
 
-  return showNotification({
+  await showNotification({
     title: `${priorityLabel}: Aprovação Pendente`,
     body: `${driverName} - Risco: ${riskScore.toFixed(1)}${orderId ? `\nPedido: ${orderId.slice(0, 8)}...` : ''}`,
     tag: `approval-${orderId || Date.now()}`,
