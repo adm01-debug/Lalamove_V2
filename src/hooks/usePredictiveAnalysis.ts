@@ -2,13 +2,21 @@ import { logger } from '@/utils/logger';
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { computeOnTimeRate } from '@/lib/onTimeRate';
+import {
+  type NivelDeRisco,
+  nivelPorContagem,
+  nivelPorImpacto,
+  pesoDoNivel,
+} from '@/lib/indicadorDeRisco';
 
 export interface PredictiveAlert {
   id: string;
   type: "driver_risk" | "delivery_delay" | "sla_breach" | "capacity_issue" | "area_hotspot" | "driver_stopped" | "route_deviation";
   title: string;
   description: string;
-  probability: number;
+  /** A-FE-10: nivel qualitativo derivado dos dados. Nao existe modelo
+   *  estatistico por tras, entao nao ha percentual a exibir. */
+  nivel: NivelDeRisco;
   impact: "low" | "medium" | "high" | "critical";
   timeframe: string;
   recommendation: string;
@@ -99,7 +107,7 @@ function generatePredictions(data: AnalysisData): PredictiveAlert[] {
       id: "pred-driver-risk", type: "driver_risk",
       title: "Alto Risco de Problemas com Motoristas",
       description: `${data.driversAtRisk} motoristas estão em categorias de risco elevado.`,
-      probability: Math.min(65 + data.driversAtRisk * 5, 95),
+      nivel: nivelPorContagem(data.driversAtRisk, 4, 10, data.driversAtRisk > 10),
       impact: data.driversAtRisk > 10 ? "critical" : "high",
       timeframe: "Próximas 24h",
       recommendation: "Revise os motoristas de alto risco e considere suspensões preventivas.",
@@ -113,7 +121,9 @@ function generatePredictions(data: AnalysisData): PredictiveAlert[] {
       id: "pred-sla-breach", type: "sla_breach",
       title: "Risco de Violação de SLA",
       description: `Pontualidade atual em ${data.onTimeRate}%. Tendência de atrasos pode resultar em violações.`,
-      probability: Math.min(100 - data.onTimeRate + 10, 90),
+      // Quanto pior a pontualidade, mais alto o nivel: 90% e o limiar de
+      // disparo e 80% marca a faixa grave (o mesmo corte do `impact`).
+      nivel: data.onTimeRate < 80 ? "CRITICO" : nivelPorContagem(90 - data.onTimeRate, 5, 10),
       impact: data.onTimeRate < 80 ? "critical" : "high",
       timeframe: "Próximas 4h",
       recommendation: "Priorize entregas atrasadas e aloque motoristas adicionais.",
@@ -126,7 +136,7 @@ function generatePredictions(data: AnalysisData): PredictiveAlert[] {
       id: "pred-capacity", type: "capacity_issue",
       title: "Gargalo de Capacidade Previsto",
       description: `${data.pendingApprovals} aprovações pendentes com ${data.activeDeliveries} entregas ativas.`,
-      probability: Math.min(50 + data.pendingApprovals * 3, 85),
+      nivel: nivelPorContagem(data.pendingApprovals, 6, 12),
       impact: "medium", timeframe: "Próximas 2h",
       recommendation: "Acelere aprovações pendentes e monitore a fila.",
       affectedEntities: [`${data.pendingApprovals} aprovações`, `${data.activeDeliveries} entregas`],
@@ -139,7 +149,8 @@ function generatePredictions(data: AnalysisData): PredictiveAlert[] {
       id: "pred-delay", type: "delivery_delay",
       title: "Padrão de Atrasos Detectado",
       description: `Atraso médio de ${Math.round(data.avgDelay)} minutos está acima do normal.`,
-      probability: 75, impact: data.avgDelay > 30 ? "high" : "medium",
+      nivel: nivelPorImpacto(data.avgDelay > 30 ? "high" : "medium"),
+      impact: data.avgDelay > 30 ? "high" : "medium",
       timeframe: "Em andamento",
       recommendation: "Verifique condições de tráfego e redistribua entregas.",
       dataPoints: [{ label: "Atraso médio", value: `${Math.round(data.avgDelay)}min` }, { label: "Entregas ativas", value: data.activeDeliveries }],
@@ -151,7 +162,8 @@ function generatePredictions(data: AnalysisData): PredictiveAlert[] {
       id: "pred-hotspot", type: "area_hotspot",
       title: "Área Problemática Identificada",
       description: `${data.recentIncidents} incidentes recentes sugerem problemas recorrentes.`,
-      probability: 60, impact: "medium", timeframe: "Últimos 7 dias",
+      nivel: nivelPorContagem(data.recentIncidents, 4, 8),
+      impact: "medium", timeframe: "Últimos 7 dias",
       recommendation: "Analise o mapa de calor para identificar áreas específicas.",
       dataPoints: [{ label: "Incidentes recentes", value: data.recentIncidents }],
     });
@@ -164,7 +176,7 @@ function generatePredictions(data: AnalysisData): PredictiveAlert[] {
       type: "driver_stopped",
       title: "Motorista Imobilizado Detectado",
       description: `Motorista no pedido ${mainStalled.lalamoveId} está parado há ${mainStalled.minutes} min.`,
-      probability: 90,
+      nivel: nivelPorContagem(mainStalled.minutes, 15, 30),
       impact: mainStalled.minutes > 30 ? "high" : "medium",
       timeframe: "Imediato",
       recommendation: "Entre em contato com o motorista para verificar problemas técnicos ou de segurança.",
@@ -183,7 +195,7 @@ function generatePredictions(data: AnalysisData): PredictiveAlert[] {
       type: "route_deviation",
       title: "Risco de Desvio de Rota",
       description: `Motorista no pedido ${mainOffRoute.lalamoveId} apresenta padrão de desvio significativo (${mainOffRoute.deviation} min de impacto).`,
-      probability: 95,
+      nivel: "CRITICO",
       impact: "critical",
       timeframe: "Imediato",
       recommendation: "O motorista apresenta um atraso por desvio de rota. Verifique o mapa e contate o motorista.",
@@ -200,13 +212,13 @@ function generatePredictions(data: AnalysisData): PredictiveAlert[] {
       id: "pred-healthy", type: "sla_breach",
       title: "Sistema Operando Normalmente",
       description: "Nenhum risco significativo detectado.",
-      probability: 5, impact: "low", timeframe: "Atual",
+      nivel: "BAIXO", impact: "low", timeframe: "Atual",
       recommendation: "Mantenha as práticas atuais.",
       dataPoints: [{ label: "Pontualidade", value: `data.onTimeRate === null ? "sem dados" : ${data.onTimeRate}%` }, { label: "Entregas ativas", value: data.activeDeliveries }],
     });
   }
 
-  return alerts.sort((a, b) => b.probability - a.probability);
+  return alerts.sort((a, b) => pesoDoNivel(b.nivel) - pesoDoNivel(a.nivel));
 }
 
 export function usePredictiveAnalysis() {
