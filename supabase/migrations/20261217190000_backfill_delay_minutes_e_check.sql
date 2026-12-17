@@ -43,6 +43,8 @@
 ALTER TABLE public.lalamove_orders
   DROP CONSTRAINT IF EXISTS lalamove_orders_delay_nonneg;
 ALTER TABLE public.lalamove_orders
+  DROP CONSTRAINT IF EXISTS lalamove_orders_delay_plausivel;
+ALTER TABLE public.lalamove_orders
   ADD CONSTRAINT lalamove_orders_delay_plausivel
   CHECK (delay_minutes IS NULL OR (delay_minutes > -525600 AND delay_minutes < 525600));
 
