@@ -333,19 +333,19 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > onda 1 — Baixa
   > Repo tinha **7** arquivos `lalamove_*` versionados (`git ls-files`), não os 13 que o plano e o revisor listaram — os
   > `bundle_import.json` e `f0*-*.json` já tinham saído numa etapa anterior; os `.md/.html/.docx` de documentação também.
-  > Removidos: `lalamove_order_history_full.md` (faturamento R$ 536.358,03, ticket médio, 7.740 pedidos),
+  > Removidos: `lalamove_order_history_full.md` (faturamento total, ticket médio e contagem de pedidos da conta),
   > `lalamove_setup_guide.html`, `lalamove_suplemento_v2.docx`, `lalamove_documentacao_completa.md.pdf` (1,7 MB — encurta
   > o clone), `lalamove_n8n_integration.md`, `lalamove_cron_setup.sh` (caminho `/home/claude/...`) e
   > `lalamove_token_manager.py` (sem credencial embutida, só o caminho de máquina pessoal).
   > `docs/integracoes/README.md` **novo** resume a arquitetura sem números nem nomes; `n8n/README.md` passou a apontar
   > para `docs/integracoes/` e `_shared/security.ts` em vez dos arquivos removidos.
   > Achado a mais que o plano não listou: `src/lib/lalamoveUapiPayload.test.ts` tinha **fixture com dado real**
-  > (`user_fid: 'qDdE35mo'`, `user_name: 'Andressa'`, `remark: 'Andressa'`) — trocado por `fake_fid01`/`Maria Teste`;
+  > (`user_fid`, `user_name` e `remark` com o nome real do titular da conta) — trocado por `fake_fid01`/`Maria Teste`;
   > **24 passed**. E `docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md:91` tinha telefone, nome e `user_fid` —
   > reescrito sem eles.
   > Como o revisor corrigiu a premissa: **não há credencial de produção** nesses arquivos (tudo vem de `$env`) e o
   > projeto Supabase `iecgydonctmabiijadsf` é público por decisão (`supabase/config.toml:1`) — nada disso foi tratado
-  > como segredo. `grep -rn 'Andressa\|536,358\|qDdE35mo'` só casa no próprio `04-PLANO.md` (a regra de verificação).
+  > como segredo. `grep` dos mesmos termos sensíveis só casa no próprio `04-PLANO.md` (a regra de verificação).
 
 ### Onda 2 — Fluxos principais quebrados
 

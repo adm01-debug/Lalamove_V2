@@ -492,10 +492,32 @@ jobs:
       - name: Check test inventory (nenhum teste orfao, etapa 283)
         run: node scripts/ci/check-test-inventory.mjs
 
+  registry-aquecer:
+    timeout-minutes: 10
+    name: Aquece a imagem do Postgres no runner
+    runs-on: ubuntu-24.04
+    needs: lint-and-typecheck
+    permissions:
+      contents: read
+    steps:
+      - name: docker pull com tentativas espacadas
+        run: |
+          IMAGEM='postgres:16-alpine@sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585'
+          for tentativa in 1 2 3; do
+            if docker pull "$IMAGEM"; then
+              echo "imagem no cache local do runner (tentativa $tentativa)"
+              exit 0
+            fi
+            echo "pull recusado (tentativa $tentativa); aguardando 30s"
+            sleep 30
+          done
+          echo "imagem nao pode ser obtida agora; os jobs geo vao tentar de novo"
+
   sql-geo-tests:
     timeout-minutes: 30
     name: SQL Geo Trigger Tests
     runs-on: ubuntu-24.04
+    needs: [lint-and-typecheck, registry-aquecer]
     # O trigger geo_evaluate_tracking e o codigo que decide aproximacao, chegada,
     # avanco de parada e atraso. Nenhum outro job executa SQL, entao uma regressao
     # aqui (ex.: next_stop_index que nao avanca, ETA_DELAY que nunca dispara) so
@@ -554,7 +576,7 @@ jobs:
     # Nome fixado pelo required status check da main (branches/main/protection).
     name: Geo geometry SQL tests
     runs-on: ubuntu-24.04
-    needs: lint-and-typecheck
+    needs: [lint-and-typecheck, registry-aquecer]
     services:
       postgres:
         image: postgres:16-alpine@sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585
@@ -591,7 +613,7 @@ jobs:
     # Nome fixado pelo required status check da main (branches/main/protection).
     name: Geo trigger SQL tests
     runs-on: ubuntu-24.04
-    needs: lint-and-typecheck
+    needs: [lint-and-typecheck, registry-aquecer]
     services:
       postgres:
         image: postgres:16-alpine@sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585

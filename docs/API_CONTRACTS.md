@@ -75,7 +75,30 @@ Ciclo de vida de cada versão:
    - **Headers (best-effort):** `Warning: 299`, `Sunset` (RFC 8594), `Deprecation: true` e `Link; rel="deprecation"`.
 3. **Removida** — retirada de `SUPPORTED_VERSIONS` após a data de sunset; passa a resolver como `UNSUPPORTED_VERSION`.
 
-**Estado atual:** `v1` está **descontinuada** (`DEPRECATION_SCHEDULE.v1.sunsetDate = 2026-12-31`) e permanece como default por retrocompatibilidade — logo, chamadas sem header explícito recebem o aviso, acelerando a migração para `v2`.
+**Estado atual:** `v1` está **descontinuada** (`DEPRECATION_SCHEDULE.v1.sunsetDate = 2026-12-31`) e
+permanece como default por retrocompatibilidade — logo, chamadas sem header explícito recebem o aviso,
+acelerando a migração para `v2`.
+
+**O sunset de 31/12/2026 está bloqueado por medicao, não por data.** Em 16/12/2026, medido em produção
+(`contract_version_usage`, 30 dias):
+
+| Versão | Chamadas | Contratos | Última chamada |
+| --- | --- | --- | --- |
+| v1 | 47.242 | 21 | 16/12/2026 |
+| v2 | 2.759 | 8 | 04/12/2026 |
+
+O v1 não vem de integrador externo: vem das **chamadas internas** — o cron `invoke_edge` (Vault) chamando
+`check-driver-alerts`, `new-device-alert` e `escalate-alerts` a cada 2 min, e o front via `supabase.functions.invoke`.
+Nenhum dos dois manda `x-contract-version`, então caem em `DEFAULT_VERSION` (`contract.ts:20`).
+
+**Consequência prática:** seguir o procedimento de "Como remover `v1` no sunset" desta seção derruba esses
+21 contratos — inclusive o cron de alerta de motorista. Antes do sunset, um destes dois caminhos:
+
+1. **Migrar primeiro (preferido):** o cron `invoke_edge` e o front passam a enviar `x-contract-version: v2`,
+   e só depois `DEFAULT_VERSION` vira `v2`.
+2. **Adiar o sunset:** mudar `DEPRECATION_SCHEDULE.v1.sunsetDate` para uma data posterior à migração.
+
+Decisão registrada em `docs/auditorias/PENDENCIAS_DOCS_X_REALIDADE_2026-12-05.md` (FE-040, DT-05), pendente do dono.
 
 Exemplo de `meta.deprecation` num 422 sob `v1`:
 

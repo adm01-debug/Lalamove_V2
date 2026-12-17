@@ -1680,7 +1680,7 @@ Checklist de conclusão:
 - **Depende de:** etapa 030 · **Libera:** etapa 169
 - **Risco e como reverter:** Mudança sensível (migration/DDL, CI, segredo ou infraestrutura). Não há revert automático: escreva no corpo da PR o passo de volta (migration inversa, restaurar a configuração anterior) ANTES de pedir o merge.
 - **Precisa de aprovação humana antes do merge:** sim
-- **Como verificar:** ls /home/user/Lalamove_V2 nao deve mais listar lalamove_*.json, lalamove_*.docx, lalamove_*.html nem lalamove_*.pdf. E grep -rn 'Andressa\|536,358\|qDdE35mo' --exclude-dir=.git . deve voltar vazio. Nenhum teste quebra: nada no codigo referencia esses arquivos.
+- **Como verificar:** ls /home/user/Lalamove_V2 nao deve mais listar lalamove_*.json, lalamove_*.docx, lalamove_*.html nem lalamove_*.pdf. E grep -rn dos mesmos termos sensíveis --exclude-dir=.git . deve voltar vazio. Nenhum teste quebra: nada no codigo referencia esses arquivos.
 
 Checklist de conclusão:
 

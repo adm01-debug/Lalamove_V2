@@ -44,8 +44,8 @@ diz que não recebeu nada.
 - `SMS_PROVIDER` escolhe o provedor (`comtele` padrão, `zenvia`). Sem `SMS_PROVIDER_API_KEY` não há SMS:
   `smsChannelFromEnv()` devolve `null` de propósito, para nunca existir canal quebrado.
 - Trocar de provedor = mudar as duas variáveis e redeployar `send-notification`; nada no banco muda.
-- Custo por segmento vai para `messaging_usage` (etapa 129, pendente de DDL). Enquanto ela não existe, o
-  consumo é lido do próprio provedor.
+- Custo por segmento vai para `messaging_usage` (etapa 129). A tabela **existe** em produção desde a
+  migration `20261126120000_messaging_foundation.sql`; a frase anterior ("pendente de DDL") estava errada.
 
 ## Fila morta de callbacks
 
@@ -75,7 +75,8 @@ Sintoma: mensagem aparece como `sent` e nunca vira `delivered`/`read`.
   recusar aquela corrida, e tratá-lo como saída tirava o motorista do briefing para sempre.
 - O reconhecimento está em `_shared/messaging/inbound.ts` (`isOptOutKeyword`). O leitor do bloqueio é
   `is_phone_opted_out()`, chamado no `send-notification` antes de qualquer envio.
-- Reativar um número é feito pela tela Admin > Opt-outs (etapa 136, pendente de DDL).
+- Reativar um número é feito pela aba Opt-outs da tela Admin > Mensageria
+  (`src/pages/messagingSettings/OptoutsTab.tsx`, etapa 136, implementada).
 
 ## Avisos que não vêm da Lalamove (cron do Guardian)
 
@@ -119,13 +120,20 @@ carrega a regra "motorista com pedido ativo nunca espera" (`router.ts:238-245`) 
 (`dispatch.ts:123`) aplica a mesma isenção. São duas implementações da mesma regra; se uma mudar,
 a outra precisa mudar junto.
 
-## O que ainda não existe
+## O que existe hoje
 
-Não prometa o que não está no ar: tela Admin > Mensageria (133), editor de templates (134), matriz
-evento × papel (135), CRUD de opt-outs (136), uso/custo (137) e a tela de histórico lendo o ledger (138)
-dependem das migrations `messaging_settings`, `message_templates`, `notification_routes` e
-`messaging_usage`, ainda não aplicadas. Até lá, a configuração é por variável de ambiente.
+Foi tudo implementado; a versão anterior deste trecho listava como pendente o que já estava no ar.
 
-O ledger `notification_messages` e a edge `zapp-callback` **existem** (migration
-`20261125120000_notification_ledger.sql`; `supabase/functions/zapp-callback/`). O que não existe é a
-tela que lê esse ledger (138).
+- **Tabelas** (conferidas em produção em 16/12/2026, via Management API): `messaging_settings`,
+  `message_templates`, `notification_routes`, `messaging_usage` e `notification_messages`.
+- **Tela Admin > Mensageria** (`/settings/messaging`, `src/pages/MessagingSettingsPage.tsx`, role admin + MFA)
+  com as abas Templates, Rotas por evento e papel, Opt-outs, Uso/custo, Provedores e Ledger
+  (`src/pages/messagingSettings/`).
+- **Histórico de notificações** (`/notification-history`, `src/pages/NotificationHistoryPage.tsx`,
+  role viewer) lendo o ledger `notification_messages`.
+- **Edge `zapp-callback`** (`supabase/functions/zapp-callback/`) fechando o retorno do Zapp.
+- **Provedor de SMS**: `SMS_PROVIDER` (`comtele`/`zenvia`); sem `SMS_PROVIDER_API_KEY`, `smsChannelFromEnv()`
+  devolve `null` de propósito, para nunca existir canal quebrado.
+
+O que segue valendo é a regra do parágrafo seguinte: a configuração gravada no banco manda; variável de
+ambiente é o padrão de fábrica, não a única forma.
