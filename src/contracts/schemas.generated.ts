@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 f33e6b3f3ec0fb9fbd625f82aa4b09b5299da49397481a7c3d70d919d205cfb9)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 fe8f36ddc3010480e4a35fd860500e2dbf68779fa0734dd03746966fd83914aa)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -884,6 +884,9 @@ const lalamoveApiV1 = z
       quotationId: z.string().min(1, "quotationId é obrigatório"),
       isPODEnabled: z.boolean().optional(),
       serviceType: z.string().optional(),
+      // Item 849: horario agendado da coleta, no mesmo formato UTC ISO-8601 que
+      // ja vai para a cotacao. A edge grava em `lalamove_orders.scheduled_at`.
+      scheduleAt: z.string().optional(),
       sender: z
         .object({
           stopId: z.string().optional(),
