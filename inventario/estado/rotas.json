@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 209,
+    "hooks_distintos": 211,
     "problemas": 0
   },
   "rotas": [
@@ -811,8 +811,16 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 11,
       "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.tsx"
+        },
+        {
+          "nome": "useDeleteErrorLog",
+          "arquivo": "src/hooks/useErrorLogs.ts"
+        },
         {
           "nome": "useErrorLogs",
           "arquivo": "src/hooks/useErrorLogs.ts"
@@ -822,15 +830,27 @@
           "arquivo": "src/hooks/useErrorLogs.ts"
         },
         {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
+        },
+        {
           "nome": "useResolveError",
           "arquivo": "src/hooks/useErrorLogs.ts"
         }
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
+        "get_user_permissions",
+        "upsert_runtime_error"
+      ],
       "tabelas": [
-        "runtime_error_logs"
+        "permissions",
+        "role_permissions",
+        "runtime_error_logs",
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -896,7 +916,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useDebouncedValue",
@@ -904,6 +924,10 @@
         },
         {
           "nome": "useExternalList",
+          "arquivo": "src/hooks/useExternalData.ts"
+        },
+        {
+          "nome": "useExternalRecord",
           "arquivo": "src/hooks/useExternalData.ts"
         },
         {
@@ -3210,6 +3234,7 @@
         "/approvals",
         "/auth",
         "/cache-monitoring",
+        "/error-monitoring",
         "/ip-whitelist",
         "/mfa-enroll",
         "/mfa-verify",
@@ -3366,6 +3391,12 @@
         "/alert-configurations"
       ]
     },
+    "useDeleteErrorLog": {
+      "arquivo": "src/hooks/useErrorLogs.ts",
+      "rotas": [
+        "/error-monitoring"
+      ]
+    },
     "useDeleteIncident": {
       "arquivo": "src/hooks/useIncidents.ts",
       "rotas": [
@@ -3491,6 +3522,12 @@
       ]
     },
     "useExternalList": {
+      "arquivo": "src/hooks/useExternalData.ts",
+      "rotas": [
+        "/external-data"
+      ]
+    },
+    "useExternalRecord": {
       "arquivo": "src/hooks/useExternalData.ts",
       "rotas": [
         "/external-data"
@@ -3952,6 +3989,7 @@
       "rotas": [
         "/",
         "/cache-monitoring",
+        "/error-monitoring",
         "/ip-whitelist",
         "/permissions",
         "/profile",
