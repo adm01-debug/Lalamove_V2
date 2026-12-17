@@ -580,6 +580,67 @@ async function createQuotation(request: QuotationRequest) {
   return lalamoveRequest('POST', '/quotations', body);
 }
 
+/**
+ * Item 557 (AI-2.2): grava a cotacao que a Lalamove acabou de devolver.
+ *
+ * Best-effort de proposito: falha ao gravar nao pode impedir o operador de
+ * cotar. A Lalamove manda `expiresAt`; quando ele falta, vale o TTL padrao de
+ * 5 min que ja e usado na revalidacao (`QUOTATION_TTL_MS`).
+ */
+async function persistirCotacao(
+  req: Request,
+  request: QuotationRequest,
+  result: { data?: unknown; error?: unknown },
+): Promise<void> {
+  if (result.error || !result.data) return;
+  try {
+    const envelope = result.data as Record<string, unknown>;
+    const dados = (envelope.data ?? envelope) as Record<string, unknown>;
+    const quotationId = typeof dados.quotationId === 'string' ? dados.quotationId : '';
+    if (!quotationId) return;
+
+    const expiresAt = quotationExpiration(dados.expiresAt);
+
+    let createdBy: string | null = null;
+    const authHeader = req.headers.get('Authorization') || '';
+    const token = authHeader.replace(/^Bearer\s+/i, '');
+    if (token) {
+      const { data: userData } = await supabase.auth.getUser(token);
+      createdBy = userData.user?.id ?? null;
+    }
+
+    const preco = (dados.priceBreakdown ?? null) as Record<string, unknown> | null;
+    const total = preco && typeof preco.total === 'string' ? Number(preco.total) : null;
+
+    await supabase.from('lalamove_quotations').upsert(
+      {
+        quotation_id: quotationId,
+        service_type: String(dados.serviceType ?? request.serviceType),
+        total_fee: Number.isFinite(total as number) ? total : null,
+        currency: typeof preco?.currency === 'string' ? preco.currency : 'BRL',
+        expires_at: expiresAt,
+        stops: Array.isArray(dados.stops) ? dados.stops : request.stops,
+        price_breakdown: preco,
+        distance: dados.distance ?? null,
+        request_payload: request as unknown as Record<string, unknown>,
+        created_by: createdBy,
+      },
+      { onConflict: 'quotation_id' },
+    );
+  } catch (error) {
+    console.warn('[lalamove-api] Falha ao persistir cotacao (item 557):', error);
+  }
+}
+
+/** `expiresAt` da Lalamove, ou TTL padrao quando ausente/invalido. */
+function quotationExpiration(raw: unknown, now = Date.now()): string {
+  if (typeof raw === 'string' && raw.length > 0) {
+    const t = Date.parse(raw);
+    if (!Number.isNaN(t)) return new Date(t).toISOString();
+  }
+  return new Date(now + QUOTATION_TTL_MS).toISOString();
+}
+
 // GET /v3/quotations/{quotationId}
 async function getQuotation(quotationId: string) {
   return lalamoveRequest('GET', `/quotations/${quotationId}`);
@@ -1348,6 +1409,9 @@ serve(async (req) => {
           }
         }
         result = await createQuotation(body as unknown as QuotationRequest);
+        // Item 557: a cotacao existia so na resposta. Sem gravar, fechar a tela
+        // perdia o preco e o operador nao tinha como saber quando expirava.
+        await persistirCotacao(req, body as unknown as QuotationRequest, result);
         break;
 
       case 'get-quotation': {
