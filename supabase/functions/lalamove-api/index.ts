@@ -29,6 +29,7 @@ import { normalizePhone } from "../_shared/phone.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
+import { calcularEsperaDeCota, type CotaRegistrada } from "./cotaPreventiva.ts";
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
@@ -108,6 +109,32 @@ function persistRateLimit(params: {
     }
   } catch (err) {
     logger.error('persistRateLimit unexpected error:', err instanceof Error ? err.message : err);
+  }
+}
+
+/** Ultima leitura de cota do endpoint. Best-effort: falha -> pode chamar. */
+async function esperarCota(
+  method: string,
+  endpoint: string,
+  deadlineAt: number,
+): Promise<void> {
+  try {
+    const { data, error } = await adminDb
+      .from('lalamove_rate_limits')
+      .select('limit_remaining, limit_reset_at')
+      .eq('endpoint', endpoint)
+      .not('limit_remaining', 'is', null)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (error || !data) return;
+    const espera = calcularEsperaDeCota(data as CotaRegistrada);
+    // Nao dorme alem do prazo: repetiria a espera que o deadline ja corta.
+    if (espera <= 0 || Date.now() + espera > deadlineAt) return;
+    logger.log(`Cota baixa em ${method} ${endpoint} (${(data as CotaRegistrada).limit_remaining} restantes): esperando ${espera}ms`);
+    await sleep(espera);
+  } catch (err) {
+    logger.error('esperarCota falhou (segue a chamada):', err instanceof Error ? err.message : err);
   }
 }
 
@@ -281,6 +308,9 @@ let lastError = '';
     // Re-sign each attempt: timestamp must be fresh (Lalamove rejects stale HMAC).
     const headers = await getAuthHeaders(method, path, body, requestId);
     logger.log(`Lalamove API: ${method} ${url} (attempt ${attempt}/${maxAttempts}) rid=${requestId}`);
+
+    // Item 805/809: cota do endpoint no fim -> espera o reset em vez de levar 429.
+    if (attempt === 1) await esperarCota(method, endpoint, deadlineAt);
 
     try {
       const response = await fetchComTimeout(
