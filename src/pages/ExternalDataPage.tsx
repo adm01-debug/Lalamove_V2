@@ -29,6 +29,7 @@ import {
   Database,
   Warehouse,
   UserCog,
+  Eye,
 } from 'lucide-react';
 import {
   useExternalList,
@@ -38,6 +39,7 @@ import {
   type ExternalRecord,
 } from '@/hooks/useExternalData';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { ExternalRecordDialog } from './externalData/ExternalRecordDialog';
 
 const TABLE_ICONS: Record<ExternalTable, React.ReactNode> = {
   companies: <Building2 className="w-4 h-4" />,
@@ -55,6 +57,7 @@ export default function ExternalDataPage() {
   const [activeTable, setActiveTable] = useState<ExternalTable>('companies');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
+  const [registroAberto, setRegistroAberto] = useState<string | null>(null);
   const debouncedSearch = useDebouncedValue(search, 400);
 
   const { data: stats, isLoading: statsLoading, isError: statsFailed, refetch: refetchStats } = useExternalStats();
@@ -182,6 +185,7 @@ export default function ExternalDataPage() {
                       <TableHead>Cidade/UF</TableHead>
                       <TableHead>Telefone</TableHead>
                       <TableHead>Email</TableHead>
+                      <TableHead className="w-12 text-right">Ver</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -232,6 +236,18 @@ export default function ExternalDataPage() {
                             </span>
                           ) : '—'}
                         </TableCell>
+                        <TableCell className="text-right">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8"
+                            aria-label={`Ver detalhe de ${record.name || record.id}`}
+                            title="Ver detalhe"
+                            onClick={() => setRegistroAberto(String(record.id))}
+                          >
+                            <Eye className="w-4 h-4" />
+                          </Button>
+                        </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
@@ -268,6 +284,12 @@ export default function ExternalDataPage() {
           )}
         </CardContent>
       </Card>
+
+      <ExternalRecordDialog
+        table={activeTable}
+        recordId={registroAberto}
+        onClose={() => setRegistroAberto(null)}
+      />
     </div>
   );
 }

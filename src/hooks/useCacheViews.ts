@@ -26,6 +26,19 @@ export interface CacheView {
   refresh_duration_ms: number;
 }
 
+/** Uma execucao de `refresh_cache_view`, como gravada em `cache_refresh_log`. */
+export interface CacheRefreshLogEntry {
+  id: string;
+  view_name: string;
+  refresh_started_at: string;
+  refresh_completed_at: string | null;
+  refresh_duration_ms: number | null;
+  row_count: number | null;
+  status: string;
+  error_message: string | null;
+  triggered_by: string;
+}
+
 export interface RefreshResult {
   view_refreshed: string;
   duration_ms: number | null;
@@ -78,15 +91,21 @@ export function useCacheStats() {
  * Hook para obter histórico de refreshes de cache
  * Útil para debugging e monitoramento
  */
-export function useCacheRefreshHistory(viewName?: string) {
+export function useCacheRefreshHistory(viewName?: string, limite = 20) {
   return useQuery({
-    queryKey: ['cache-refresh-history', viewName],
-    queryFn: async () => {
-      // Histórico real de refreshes: filtra pelo nome da view quando informado.
+    queryKey: [...qk.cacheRefreshHistory.all(), viewName ?? 'todas', limite],
+    queryFn: async (): Promise<CacheRefreshLogEntry[]> => {
+      // `cache_status` tem UMA linha por view (o estado atual) — lido aqui, o
+      // "historico" nunca passava de uma linha por tabela. O historico de verdade
+      // esta em `cache_refresh_log`, uma linha por execucao, gravada pela
+      // `refresh_cache_view` (migration 20261123150000).
       let query = supabase
-        .from('cache_status')
-        .select('view_name, row_count, last_refresh, refresh_duration_ms, is_stale, status')
-        .order('last_refresh', { ascending: false });
+        .from('cache_refresh_log')
+        .select(
+          'id, view_name, refresh_started_at, refresh_completed_at, refresh_duration_ms, row_count, status, error_message, triggered_by',
+        )
+        .order('refresh_started_at', { ascending: false })
+        .limit(limite);
       if (viewName) {
         query = query.eq('view_name', viewName);
       }
@@ -95,7 +114,7 @@ export function useCacheRefreshHistory(viewName?: string) {
         logger.error('Error fetching cache refresh history:', error);
         throw error;
       }
-      return data || [];
+      return (data ?? []) as CacheRefreshLogEntry[];
     },
     refetchInterval: 60000,
     refetchIntervalInBackground: false, // Atualiza a cada 1 minuto

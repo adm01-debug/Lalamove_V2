@@ -2,6 +2,8 @@ import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useEffect, useRef, useCallback, useState, useMemo } from 'react';
 import { Loader2, Package, Users, AlertTriangle, Map, Settings, FileText, ClipboardCheck } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { usePermissions } from '@/hooks/usePermissions';
+import { getHighestRole } from '@/lib/roles';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { SaidaProtegidaProvider } from '@/components/layout/saida-protegida';
 import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
@@ -22,7 +24,7 @@ import { Badge } from '@/components/ui/badge';
 import { menuCategories } from '@/components/layout/sidebar-config';
 import { cn } from '@/lib/utils';
 import { rotaPorPath } from '@/routes/route-config';
-import { NAVEGACAO_POR_LETRA } from '@/lib/shortcuts';
+import { NAVEGACAO_POR_LETRA, destinoDoAtalho } from '@/lib/shortcuts';
 
 const pageConfig: Record<string, { title: string; subtitle?: string }> = {
   '/': { title: 'Dashboard', subtitle: 'Visão geral do sistema' },
@@ -79,6 +81,8 @@ export function tituloDaPagina(pathname: string): { title: string; subtitle?: st
 
 function AppLayoutInterno() {
   const { user, loading } = useAuth();
+  const { userRoles } = usePermissions();
+  const papelDoUsuario = getHighestRole(userRoles);
   const location = useLocation();
   // Item 278: troca de tela passa pelo provider, que pergunta antes de
   // descartar formulario nao salvo.
@@ -208,10 +212,13 @@ function AppLayoutInterno() {
     // Handle G + letter navigation
     if (gKeyPressed) {
       const key = e.key.toLowerCase();
-      if (navigationShortcuts[key]) {
+      // A-FE-03: so navega se o papel alcanca a rota; antes o viewer era
+      // levado a `/settings` e caia na tela de acesso negado do ProtectedRoute.
+      const destino = destinoDoAtalho(key, papelDoUsuario);
+      if (destino) {
         e.preventDefault();
-        sairPara(navigationShortcuts[key]);
-        announce(`Navegando para ${pageConfig[navigationShortcuts[key]]?.title || navigationShortcuts[key]}`);
+        sairPara(destino);
+        announce(`Navegando para ${pageConfig[destino]?.title || destino}`);
         setGKeyPressed(false);
         if (gKeyTimeoutRef.current) {
           clearTimeout(gKeyTimeoutRef.current);
@@ -265,7 +272,7 @@ function AppLayoutInterno() {
         fabRef.current?.close();
       }
     }
-  }, [fabOpen, fabActions, gKeyPressed, navigationShortcuts, announce, sairPara]);
+  }, [fabOpen, fabActions, gKeyPressed, announce, sairPara, papelDoUsuario]);
 
   useEffect(() => {
     window.addEventListener('keydown', handleKeyDown);

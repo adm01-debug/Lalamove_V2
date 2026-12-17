@@ -16,6 +16,9 @@ const { mockDrivers, approveSpy, restaurarSpy, undoRegistrado } = vi.hoisted(() 
 
 vi.mock('@/hooks/useDrivers', () => ({
   useDrivers: mockDrivers,
+  // O modal de perfil reconsulta o motorista por `['driver', id]`; na lista o teste
+  // so precisa que o hook exista e nao devolva nada.
+  useDriver: () => ({ data: undefined }),
   useApproveDriver: () => ({ mutateAsync: approveSpy, isPending: false }),
   useBlockDriver: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useAddToWhitelist: () => ({ mutateAsync: vi.fn(), isPending: false }),
@@ -23,6 +26,12 @@ vi.mock('@/hooks/useDrivers', () => ({
   useRemoveFromWhitelist: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useRemoveFromBlacklist: () => ({ mutateAsync: vi.fn(), isPending: false }),
   restaurarEstadoMotorista: restaurarSpy,
+}));
+
+// A pagina consulta o papel para decidir se oferece "Editar dados" (RLS de UPDATE
+// em drivers e de manager/admin); aqui basta nao ter papel nenhum.
+vi.mock('@/hooks/usePermissions', () => ({
+  usePermissions: () => ({ hasRole: () => false, isAdmin: () => false, isLoading: false }),
 }));
 
 vi.mock('@/hooks/useGlobalUndo', () => ({

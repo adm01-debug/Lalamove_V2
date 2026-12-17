@@ -7,6 +7,7 @@ import { Order } from '@/types';
 import { openExternal } from '@/lib/html';
 import { toConversaUrl } from '@/lib/phone';
 import { toast } from 'sonner';
+import { destinatariosDoLote } from './batchWhatsApp';
 
 interface BatchActionsToolbarProps {
   selectedOrders: Order[];
@@ -27,26 +28,30 @@ export function BatchActionsToolbar({ selectedOrders, onClear }: BatchActionsToo
   if (count === 0) return null;
 
   const handleWhatsAppBatch = () => {
-    const ordersWithContact = selectedOrders.filter(o => o.supplierContact || o.customerPhone);
-    
-    if (ordersWithContact.length === 0) {
-      toast.error('Nenhum pedido selecionado possui contato de fornecedor/cliente.');
+    // A-FE-06: o aviso de coleta e do fornecedor. Antes o codigo caia em
+    // `order.customerPhone`, e o cliente recebia a mensagem operacional.
+    const { destinatarios, semContato } = destinatariosDoLote(selectedOrders);
+
+    if (destinatarios.length === 0) {
+      toast.error('Nenhum pedido selecionado possui contato de fornecedor.');
       return;
     }
 
     cancelarPendentes();
-    toast.info(`Abrindo conversa de ${ordersWithContact.length} contato(s)...`);
+    toast.info(
+      semContato > 0
+        ? `Abrindo conversa de ${destinatarios.length} fornecedor(es). Sem contato de fornecedor: ${semContato}.`
+        : `Abrindo conversa de ${destinatarios.length} fornecedor(es)...`,
+    );
 
     let abertos = 0;
     let invalidos = 0;
-    ordersWithContact.forEach((order, index) => {
-      const phone = order.supplierContact || order.customerPhone;
-      const message = `Olá! O motorista ${order.driverName || 'atribuído'} está a caminho para a coleta do pedido ${order.internalOrderId || order.lalamoveId}.`;
+    destinatarios.forEach(({ phone, message, rotulo }, index) => {
       const link = toConversaUrl(phone, message);
 
       if (!link) {
         invalidos += 1;
-        toast.error(`Telefone inválido para o pedido ${order.internalOrderId || order.lalamoveId}.`);
+        toast.error(`Telefone inválido para o pedido ${rotulo}.`);
         return;
       }
 
@@ -62,7 +67,7 @@ export function BatchActionsToolbar({ selectedOrders, onClear }: BatchActionsToo
         const timer = window.setTimeout(() => {
           pendentesRef.current = pendentesRef.current.filter((id) => id !== timer);
           abrir();
-          if (abertos + invalidos === ordersWithContact.length) {
+          if (abertos + invalidos === destinatarios.length) {
             toast.success(`Conversas abertas: ${abertos}. Pedidos sem telefone: ${invalidos}.`);
           }
         }, 500 * index);

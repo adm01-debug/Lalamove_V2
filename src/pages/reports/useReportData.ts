@@ -1,5 +1,5 @@
 import { logger } from '@/utils/logger';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { fetchReportOrders, fetchReportDrivers, fetchReportIncidentDriverIds } from '@/services/reportData';
 import { startOfDay, endOfDay, subDays } from 'date-fns';
 import { averageDeliveryMinutes, deliveryDurationMinutes, type DeliveryTimes } from '@/lib/deliveryDuration';
@@ -71,6 +71,9 @@ export function acumularAvgTimeDiario(
 export function useReportData(period: string) {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  // A-FE-20: a falha de rede/permissao ficava so no log e a tela mostrava os
+  // cards com zeros, parecendo "nenhuma entrega no periodo".
+  const [erro, setErro] = useState<string | null>(null);
   const [stats, setStats] = useState<DeliveryStats | null>(null);
   const [dailyStats, setDailyStats] = useState<DailyStats[]>([]);
   const [driverPerformance, setDriverPerformance] = useState<DriverPerformance[]>([]);
@@ -91,8 +94,11 @@ export function useReportData(period: string) {
     return labels[status] || status;
   };
 
-  const fetchReportData = async () => {
+  const fetchReportData = useCallback(async () => {
     setRefreshing(true);
+    // Limpa a falha anterior: sem isso o "tentar novamente" que da certo
+    // continuaria mostrando a tela de erro.
+    setErro(null);
     const days = parseInt(period);
     const startDate = startOfDay(subDays(new Date(), days));
     const endDate = endOfDay(new Date());
@@ -181,14 +187,19 @@ export function useReportData(period: string) {
       );
     } catch (error) {
       logger.error('Error fetching report data:', error);
+      setErro(
+        error instanceof Error && error.message
+          ? error.message
+          : 'Nao foi possivel carregar os relatorios.',
+      );
     } finally {
       setLoading(false);
       setRefreshing(false);
     }
-  };
+  }, [period]);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { fetchReportData(); }, [period]);
+  useEffect(() => { fetchReportData(); }, [fetchReportData]);
 
-  return { loading, refreshing, stats, dailyStats, driverPerformance, vehicleDistribution, statusDistribution, fetchReportData };
+  return { loading, refreshing, erro, stats, dailyStats, driverPerformance, vehicleDistribution, statusDistribution, fetchReportData };
 }

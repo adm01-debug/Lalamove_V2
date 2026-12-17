@@ -9,9 +9,26 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { QueryState } from '@/components/ui/query-state';
 import {
   Bug, AlertTriangle, AlertOctagon, Search, CheckCircle2,
-  XCircle, Clock, Eye, EyeOff, RefreshCw, BarChart3, Layers
+  XCircle, Clock, Eye, EyeOff, RefreshCw, BarChart3, Layers, Trash2
 } from 'lucide-react';
-import { useErrorLogs, useResolveError, useErrorStats, type RuntimeErrorLog } from '@/hooks/useErrorLogs';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import {
+  useErrorLogs,
+  useResolveError,
+  useErrorStats,
+  useDeleteErrorLog,
+  type RuntimeErrorLog,
+} from '@/hooks/useErrorLogs';
+import { usePermissions } from '@/hooks/usePermissions';
 import { formatDistanceToNow, format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -79,7 +96,16 @@ function StatsCards() {
   );
 }
 
-function ErrorRow({ error, onResolve }: { error: RuntimeErrorLog; onResolve: (id: string, resolved: boolean) => void }) {
+function ErrorRow({
+  error,
+  onResolve,
+  onDelete,
+}: {
+  error: RuntimeErrorLog;
+  onResolve: (id: string, resolved: boolean) => void;
+  /** Sem permissao de exclusao (RLS so deixa admin apagar) a prop nao vem e o botao some. */
+  onDelete?: (error: RuntimeErrorLog) => void;
+}) {
   const [expanded, setExpanded] = useState(false);
   const config = severityConfig[error.severity] ?? severityConfig.error;
   const Icon = config.icon;
@@ -146,6 +172,18 @@ function ErrorRow({ error, onResolve }: { error: RuntimeErrorLog; onResolve: (id
           >
             {error.resolved ? <XCircle className="h-3.5 w-3.5" /> : <CheckCircle2 className="h-3.5 w-3.5 text-primary" />}
           </Button>
+          {onDelete && (
+            <Button
+              size="sm"
+              variant="ghost"
+              className="h-7 w-7 p-0 text-destructive hover:text-destructive"
+              onClick={() => onDelete(error)}
+              aria-label={`Excluir ${error.error_name}`}
+              title="Excluir registro"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+            </Button>
+          )}
         </div>
       </div>
 
@@ -192,6 +230,8 @@ export default function ErrorMonitoringPage() {
   const [severity, setSeverity] = useState<string>('all');
   const [source, setSource] = useState<string>('all');
   const [showResolved, setShowResolved] = useState(false);
+  const [errorParaExcluir, setErrorParaExcluir] = useState<RuntimeErrorLog | null>(null);
+  const { isAdmin } = usePermissions();
 
   const { data: errors, isLoading, refetch, error: logsError } = useErrorLogs({
     severity: severity !== 'all' ? severity : undefined,
@@ -201,6 +241,7 @@ export default function ErrorMonitoringPage() {
   });
 
   const resolveError = useResolveError();
+  const deleteError = useDeleteErrorLog();
 
   const handleResolve = (id: string, resolved: boolean) => {
     resolveError.mutate(
@@ -209,6 +250,24 @@ export default function ErrorMonitoringPage() {
         onSuccess: () => toast.success(resolved ? 'Erro marcado como resolvido' : 'Erro reaberto'),
       }
     );
+  };
+
+  // A policy "Admins can delete error logs" (migration 20260306010726, FOR DELETE
+  // USING has_role(admin)) deixa so admin apagar, mas a rota e de manager: sem o
+  // gate o botao sumiria da UI de ninguem e o DELETE voltaria 0 linhas em silencio.
+  const handleDelete = () => {
+    const alvo = errorParaExcluir;
+    if (!alvo) return;
+    deleteError.mutate(alvo.id, {
+      onSuccess: () => {
+        toast.success(`Registro de ${alvo.error_name} excluido`);
+        setErrorParaExcluir(null);
+      },
+      onError: (erro) =>
+        toast.error(
+          erro instanceof Error ? erro.message : 'Nao foi possivel excluir o registro',
+        ),
+    });
   };
 
   return (
@@ -305,7 +364,12 @@ export default function ErrorMonitoringPage() {
               <div className="space-y-3">
                 <AnimatePresence mode="popLayout">
                   {errors?.map((error) => (
-                    <ErrorRow key={error.id} error={error} onResolve={handleResolve} />
+                    <ErrorRow
+                      key={error.id}
+                      error={error}
+                      onResolve={handleResolve}
+                      onDelete={isAdmin() ? setErrorParaExcluir : undefined}
+                    />
                   ))}
                 </AnimatePresence>
               </div>
@@ -313,6 +377,38 @@ export default function ErrorMonitoringPage() {
           )}
         </CardContent>
       </Card>
+
+      <AlertDialog
+        open={errorParaExcluir !== null}
+        onOpenChange={(aberto) => {
+          if (!aberto) setErrorParaExcluir(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir registro de erro</AlertDialogTitle>
+            <AlertDialogDescription>
+              {errorParaExcluir
+                ? `Isso apaga "${errorParaExcluir.error_name}" e as ${errorParaExcluir.occurrence_count} ocorrencias agrupadas nele. Nao da para desfazer.`
+                : ''}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleteError.isPending}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={(evento) => {
+                evento.preventDefault();
+                handleDelete();
+              }}
+              disabled={deleteError.isPending}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              {deleteError.isPending && <RefreshCw className="w-4 h-4 mr-2 animate-spin" />}
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

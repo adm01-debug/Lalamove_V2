@@ -74,3 +74,30 @@ describe("registro de atalhos (etapa 133)", () => {
     }
   });
 });
+// A-FE-03: atalho G+letra respeita o papel da rota
+import { destinoDoAtalho } from '../shortcuts';
+
+describe('destinoDoAtalho', () => {
+  it('leva o operador para rotas que ele alcanca', () => {
+    expect(destinoDoAtalho('o', 'operator')).toBe('/orders');
+    expect(destinoDoAtalho('r', 'operator')).toBe('/reports');
+  });
+
+  it('barra o viewer em /settings, que exige manager', () => {
+    expect(destinoDoAtalho('s', 'viewer')).toBeNull();
+    expect(destinoDoAtalho('s', 'operator')).toBeNull();
+  });
+
+  it('libera /settings para manager e admin', () => {
+    expect(destinoDoAtalho('s', 'manager')).toBe('/settings');
+    expect(destinoDoAtalho('s', 'admin')).toBe('/settings');
+  });
+
+  it('aceita maiuscula, como a tecla chega do teclado', () => {
+    expect(destinoDoAtalho('S', 'admin')).toBe('/settings');
+  });
+
+  it('devolve null para letra sem destino', () => {
+    expect(destinoDoAtalho('z', 'admin')).toBeNull();
+  });
+});
