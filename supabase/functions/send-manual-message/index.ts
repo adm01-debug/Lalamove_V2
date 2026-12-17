@@ -11,6 +11,7 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
 import { corsFor } from "../_shared/cors.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { callerId } from "../_shared/callerId.ts";
 import {
   sendManualDriverMessage,
   type ManualMessageClient,
@@ -36,25 +37,6 @@ async function serviceClient(): Promise<ManualMessageClient> {
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     { auth: { persistSession: false, autoRefreshToken: false } },
   ) as unknown as ManualMessageClient;
-}
-
-/**
- * `requireRole` so devolve o erro; o `sub` do JWT e a identidade que vai para o
- * ledger. Chamada interna (service_role) nao tem `sub`: fica registrada como
- * `service_role`, igual ao resto das edges.
- */
-function callerId(req: Request): string {
-  const bearer = req.headers.get("Authorization")?.replace(/^Bearer\s+/i, "").trim() ?? "";
-  const parts = bearer.split(".");
-  if (parts.length !== 3) return "service_role";
-  try {
-    const payload = JSON.parse(
-      atob(parts[1].replace(/-/g, "+").replace(/_/g, "/")),
-    ) as { sub?: unknown };
-    return typeof payload.sub === "string" ? payload.sub : "service_role";
-  } catch {
-    return "desconhecido";
-  }
 }
 
 function body(status: number, payload: Record<string, unknown>, req: Request): Response {

@@ -14,6 +14,7 @@ import { corsFor } from "../_shared/cors.ts";
 import { requireCronCaller } from "../_shared/dispatcher.ts";
 import { dedupByAlertId } from "../_shared/escalationDedup.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { payloadEscalonado } from "./mensagem.ts";
 
 interface PendingEscalation {
   alert_id: string;
@@ -83,16 +84,7 @@ serve(async (req) => {
     for (const alert of pending) {
       try {
         const { error: invokeError } = await supabase.functions.invoke("send-notification", {
-          body: {
-            alert_id: alert.alert_id,
-            type: alert.alert_type,
-            severity: alert.severity,
-            title: `[ESCALONADO] ${alert.title}`,
-            message: `${alert.message}\n\n⏫ Este alerta não foi reconhecido dentro do prazo de ${alert.escalation_after_seconds}s e foi escalonado automaticamente.`,
-            order_id: alert.order_id,
-            driver_id: alert.driver_id,
-            is_escalation: true,
-          },
+          body: payloadEscalonado(alert),
         });
 
         if (invokeError) {
