@@ -37,6 +37,11 @@
 -- significado, entao a correcao e afrouxa-lo, nao inverter o sinal.
 ALTER TABLE public.lalamove_orders
   DROP CONSTRAINT IF EXISTS lalamove_orders_delay_nonneg;
+-- Esta migration foi aplicada em producao antes de ganhar versao propria
+-- (como 20270109090000), entao o constraint ja existe la. DROP + ADD para
+-- que a reaplicacao nao falhe com 42710.
+ALTER TABLE public.lalamove_orders
+  DROP CONSTRAINT IF EXISTS lalamove_orders_delay_plausivel;
 ALTER TABLE public.lalamove_orders
   ADD CONSTRAINT lalamove_orders_delay_plausivel
   CHECK (delay_minutes IS NULL OR (delay_minutes > -525600 AND delay_minutes < 525600));
