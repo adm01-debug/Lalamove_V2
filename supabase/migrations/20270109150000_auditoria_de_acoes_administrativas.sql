@@ -115,3 +115,14 @@ CREATE TRIGGER trg_auditar_decisao_da_fila
 
 COMMENT ON FUNCTION public.auditar_decisao_da_fila() IS
   'AR-2: grava em audit_log cada decisao (saida de PENDING) da fila de aprovacao de motorista.';
+
+-- Least privilege (guarda check-migrations-least-privilege.mjs): CREATE OR
+-- REPLACE preserva os grants, mas o default privilegios do Supabase entrega
+-- EXECUTE direto a `anon` — foi assim que 10 funcoes SECURITY DEFINER ficaram
+-- chamaveis pela chave publica do bundle. O arquivo precisa fechar o grant.
+REVOKE ALL ON FUNCTION public.admin_assign_user_role(uuid, public.app_role, text, timestamptz, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_assign_user_role(uuid, public.app_role, text, timestamptz, text) TO authenticated, service_role;
+
+-- Trigger function: o Postgres nao permite chamar fora de um trigger, mas o
+-- REVOKE deixa o privilegio explicito.
+REVOKE ALL ON FUNCTION public.auditar_decisao_da_fila() FROM PUBLIC, anon;
