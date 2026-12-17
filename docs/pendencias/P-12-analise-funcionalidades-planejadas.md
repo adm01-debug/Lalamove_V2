@@ -1,6 +1,25 @@
 ﻿# P-12 · Análise exaustiva: funcionalidades planejadas vs. implementadas
 
-**Status:** CONCLUÍDO (2026-11-21) — veredito: **100% do planejado para a V2 está implementado**
+**Status:** CONCLUÍDO (2026-11-21) — veredito original: **100% do planejado para a V2 está implementado**
+
+> **Correção de 2026-12-17 — o veredito original não se sustenta.** A auditoria de
+> `docs/auditorias/orfaos-e-pendencias-2026-12-14/` encontrou 892 itens contra a produção real, e
+> vários contrariam o "100%":
+>
+> - **P-15** (escalonamento de alertas) — as 22 `alert_configurations` estão sem destino; alerta crítico
+>   morre sem ninguém ser avisado.
+> - **P-16** (hooks órfãos) — hooks descritos no levantamento que não existem no código.
+> - **P-17** — migrations 846/847/849/854 pendentes.
+> - Item 41 do quadro: rate limit documentado em `route-analyzer`/`evaluate-driver` não existe — IA paga
+>   por chamada sem teto por usuário.
+> - Item 34: gravação conforme M2 (coordenada da cotação) não implementada.
+> - Item 36: mídia recebida não chega a `lalamove_stop_proofs`.
+> - Item 14: fila de reset de senha sem produtor.
+>
+> Veredito corrigido: **parcial**. O "planejado" deste documento é o levantamento de 15/03/2026; a
+> auditoria de dezembro cruzou o mesmo plano com o banco e o código e achou lacunas que o levantamento
+> não cobria. O quantitativo abaixo continua válido como leitura daquele escopo — não como prova de
+> sistema completo.
 **Origem:** pedido do dono "todas as funcionalidades planejadas para o sistema foram implementadas? faça uma analise exaustiva"
 **Escopo:** V2 (parceira do Lalamove). P-02/P-03 (App Mobile / Chat) são V3 por decisão do dono.
 
