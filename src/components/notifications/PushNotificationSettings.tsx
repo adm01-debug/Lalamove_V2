@@ -9,7 +9,7 @@ export function PushNotificationSettings() {
   const { isSupported, permission, requestPermission, isEnabled, showNotification } = useSecurityPushNotifications();
 
   const handleTestNotification = () => {
-    showNotification({
+    void showNotification({
       title: '🔔 Teste de Notificação',
       body: 'Esta é uma notificação de teste do sistema de segurança.',
       tag: 'test-' + Date.now(),

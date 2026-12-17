@@ -43,7 +43,7 @@ export function useSecurityPushNotifications() {
         toast.success('Notificações push ativadas!');
         // Send a test notification
         // eslint-disable-next-line react-hooks/immutability
-        showNotification({
+        void showNotification({
           title: '🔔 Notificações Ativadas',
           body: 'Você receberá alertas de segurança em tempo real.',
           tag: 'test-notification',
@@ -118,7 +118,7 @@ export function useSecurityPushNotifications() {
         },
         (payload) => {
           if (import.meta.env.DEV) logger.log('New device alert:', payload);
-          showNotification({
+          void showNotification({
             title: '🔐 Novo Dispositivo Detectado',
             body: 'Um login foi feito de um dispositivo desconhecido. Verifique se foi você.',
             tag: 'new-device-' + payload.new.id,
@@ -140,7 +140,7 @@ export function useSecurityPushNotifications() {
         },
         (payload) => {
           if (import.meta.env.DEV) logger.log('New blocked IP:', payload);
-          showNotification({
+          void showNotification({
             title: '🚫 IP Bloqueado',
             body: `Um IP foi bloqueado: ${payload.new.ip_address}. Motivo: ${payload.new.reason}`,
             tag: 'blocked-ip-' + payload.new.id,
@@ -164,7 +164,7 @@ export function useSecurityPushNotifications() {
         (payload) => {
           if (!payload.new.success) {
             if (import.meta.env.DEV) logger.log('Failed login attempt:', payload);
-            showNotification({
+            void showNotification({
               title: '⚠️ Tentativa de Login Falha',
               body: `Uma tentativa de login falhou para sua conta. IP: ${payload.new.ip_address}`,
               tag: 'failed-login-' + payload.new.id,
@@ -188,7 +188,7 @@ export function useSecurityPushNotifications() {
         },
         (payload) => {
           if (payload.eventType === 'INSERT') {
-            showNotification({
+            void showNotification({
               title: '🔒 Nova Sessão MFA',
               body: 'Uma verificação MFA foi iniciada para sua conta.',
               tag: 'mfa-session-' + payload.new.id,

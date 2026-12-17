@@ -248,8 +248,8 @@ export function useOfflineSettings() {
 export type OfflineSyncStatus = 'syncing' | 'synced' | 'error';
 
 export interface SyncableAction {
-  type: string;
-  entityType: string;
+  type: PendingAction['type'];
+  entityType: PendingAction['entityType'];
   entityId: string;
   payload: unknown;
 }
@@ -264,6 +264,23 @@ export class OfflineSyncManager {
       OfflineSyncManager.instance = new OfflineSyncManager();
     }
     return OfflineSyncManager.instance;
+  }
+
+  /**
+   * Grava uma acao na fila unica (`pendingActions` no IndexedDB).
+   * DT-28: antes existia uma segunda fila em `caches.open('pending-actions')`
+   * no service worker que nenhum dreno lia. Canal unico agora.
+   */
+  async enqueue(action: SyncableAction): Promise<boolean> {
+    const gravada = await safe('enqueue', () =>
+      putItem('pendingActions', {
+        ...action,
+        id: `${action.type}-${action.entityId}-${Date.now()}`,
+        timestamp: Date.now(),
+        retries: 0,
+      } satisfies PendingAction)
+    );
+    return gravada != null;
   }
 
   addListener(listener: (status: OfflineSyncStatus) => void) {
