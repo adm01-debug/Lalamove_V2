@@ -9,12 +9,43 @@
 -- trg_prazo_do_pedido_bu, mas o backfill dela so cobriu os pedidos que nao
 -- tinham prazo nenhum (`scheduled_at`/`estimated_delivery` nulos). Os pedidos
 -- que ja tinham `actual_delivery` E prazo ficaram com `delay_minutes` NULL para
--- sempre — e o trigger nunca dispara sem um UPDATE novo na linha. Resultado:
+-- sempre — o trigger nunca dispara sem um UPDATE novo na linha. Resultado:
 -- `src/lib/onTimeRate.ts`, `get_sla_metrics` e os relatorios leem NULL e
 -- classificam esses pedidos como "sem dado", nunca como no prazo ou atrasado.
 --
--- A regra aqui e exatamente a do trigger (prazo = estimated_delivery, caindo
--- para scheduled_at quando o ETA nao existir; positivo = atraso em minutos).
+-- ---------------------------------------------------------------------------
+-- PARTE 1 - o CHECK que contradiz o trigger
+-- ---------------------------------------------------------------------------
+-- A migration 20260712110909 criou
+--   CHECK (delay_minutes IS NULL OR delay_minutes >= 0)
+-- A migration 20270104000100 (depois) fez o trigger gravar
+--   round((actual_delivery - prazo) / 60)
+-- que fica NEGATIVO sempre que a entrega e adiantada. Como o trigger roda
+-- BEFORE INSERT OR UPDATE, todo pedido entregue antes do prazo passou a
+-- estourar o constraint.
+--
+-- Reproduzido em producao (18/12/2026), em BEGIN/Rollback:
+--   * INSERT de pedido entregue 2h adiantado -> 23514 delay_nonneg (-120);
+--   * UPDATE da realizacao para antes do prazo -> 23514 delay_nonneg;
+--   * UPDATE em pedido ja adiantado sem mexer em data -> passa (o trigger so
+--     recalcula quando a data muda; por isso os 4 adiantados atuais existem).
+--
+-- O sinal negativo e o contrato real do sistema:
+-- `src/hooks/advancedReports/resumos.ts:220` e `get_sla_metrics` decidem
+-- pontualidade com `delay_minutes <= 0`, e `0` e "entregue no minuto exato",
+-- nao "adiantado". O constraint nasceu antes de a coluna ganhar esse
+-- significado, entao a correcao e afrouxa-lo, nao inverter o sinal.
+ALTER TABLE public.lalamove_orders
+  DROP CONSTRAINT IF EXISTS lalamove_orders_delay_nonneg;
+ALTER TABLE public.lalamove_orders
+  ADD CONSTRAINT lalamove_orders_delay_plausivel
+  CHECK (delay_minutes IS NULL OR (delay_minutes > -525600 AND delay_minutes < 525600));
+
+-- ---------------------------------------------------------------------------
+-- PARTE 2 - backfill dos 16 entregues antes do trigger
+-- ---------------------------------------------------------------------------
+-- Mesma regra do trigger (prazo = estimated_delivery, caindo para scheduled_at
+-- quando o ETA nao existir; negativo = adiantado, positivo = atrasado).
 -- Nao inventa dado: sem `actual_delivery` ou sem prazo, continua NULL.
 --
 -- Idempotente: o WHERE exige `delay_minutes IS NULL`, entao rodar de novo nao
