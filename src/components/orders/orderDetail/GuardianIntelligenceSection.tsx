@@ -2,7 +2,25 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Clock, Phone, Shield, Camera } from 'lucide-react';
 import { toast } from 'sonner';
+import { toConversaUrl } from '@/lib/phone';
 import type { Order } from './tipos';
+
+/**
+ * Item 555: o botao so mostrava um toast. Agora abre a conversa de verdade no
+ * Zapp/WhatsApp, com o numero do pedido na mensagem para o fornecedor saber do
+ * que se trata. `toConversaUrl` devolve `null` para telefone invalido ou fixo
+ * (WhatsApp so atende celular), e nesse caso o operador e avisado em vez de
+ * ficar sem resposta.
+ */
+function abrirWhatsAppDoFornecedor(contato: string, pedido?: string | null): void {
+  const referencia = pedido ? ` (pedido ${pedido})` : '';
+  const url = toConversaUrl(contato, `Ola! Falo sobre um pedido em andamento${referencia}.`);
+  if (!url) {
+    toast.error('Telefone do fornecedor nao e um celular valido — nao da para abrir o WhatsApp.');
+    return;
+  }
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
 
 export function GuardianIntelligenceSection({ order }: { order: Order }) {
   return (
@@ -61,7 +79,7 @@ export function GuardianIntelligenceSection({ order }: { order: Order }) {
                   variant="ghost"
                   size="sm"
                   className="h-6 text-xs px-2"
-                  onClick={() => toast.info(`Contatando fornecedor: ${order.supplierContact}`)}
+                  onClick={() => abrirWhatsAppDoFornecedor(order.supplierContact!, order.internalOrderId || order.lalamoveId)}
                 >
                   Contatar via WhatsApp
                 </Button>
