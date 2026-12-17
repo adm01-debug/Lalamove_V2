@@ -1327,6 +1327,13 @@ serve(async (req) => {
             approach_radius_m: typeof requestMetadata?.approachRadiusM === 'number' ? requestMetadata.approachRadiusM as number : null,
             approach_eta_min: typeof requestMetadata?.approachEtaMin === 'number' ? requestMetadata.approachEtaMin as number : null,
             notify_delivery_contact: typeof requestMetadata?.notifyDeliveryContact === 'boolean' ? requestMetadata.notifyDeliveryContact as boolean : null,
+            // Item 849: a data agendada era enviada so a cotacao e nunca chegava
+            // ao banco. `scheduled_at` alimenta o lembrete ao motorista
+            // (auto-notices), o alerta de atraso do job-worker e a sincronizacao
+            // com o Bitrix — todos liam null.
+            scheduled_at: typeof (body as Record<string, unknown>).scheduleAt === 'string'
+              ? (body as Record<string, unknown>).scheduleAt as string
+              : null,
           }).select('id').single();
 
           // Pedido pago sem linha local = invisivel para acompanhamento, cobranca e
