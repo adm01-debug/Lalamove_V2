@@ -36,7 +36,7 @@ workflow falhar de forma estranha.
 | Squash | `squash_merge_commit_title=COMMIT_OR_PR_TITLE` · `squash_merge_commit_message=COMMIT_MESSAGES` | `github_get_repo` |
 | Environments | **3**: `copilot` · `Preview` · `Production` — todos sem protection rule e sem política de branch | `github_list_environments` |
 | Actions | `enabled=true` · `allowed_actions=**all**` · `sha_pinning_required=**false**` | `github_get_actions_permissions` |
-| Secrets de Actions | **3**: `VITE_SUPABASE_PROJECT_ID` · `VITE_SUPABASE_PUBLISHABLE_KEY` · `VITE_SUPABASE_URL` | `github_list_actions_secrets` (nomes) |
+| Secrets de Actions | **7** no total: front (3) e deploy de edges (4). Front: `VITE_SUPABASE_URL` · `VITE_SUPABASE_PUBLISHABLE_KEY` · `VITE_SUPABASE_PROJECT_ID`. Deploy (`deploy-edges.yml`): `SUPABASE_ACCESS_TOKEN` · `SUPABASE_URL` · `SUPABASE_SECRET_KEY` · `GATEWAY_KEY`. CI: `SUPABASE_DB_URL`. Fora o `GITHUB_TOKEN` automático. | `github_list_actions_secrets` (nomes) |
 | PRs abertas | **10**, todas do Dependabot (#68–#77), só `package.json` + `package-lock.json` | `github_graphql` |
 | `homepage` do repo | `https://lalamove-v2.vercel.app` → **responde `200` em 13/12/2026** e é alias do deploy de produção; a nota anterior ("provavelmente obsoleto") estava errada, ver `docs/agentes/deploy.md` | `github_get_repo` + `curl -I` |
 
