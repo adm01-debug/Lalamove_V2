@@ -30,6 +30,7 @@ import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
 import { calcularEsperaDeCota, type CotaRegistrada } from "./cotaPreventiva.ts";
+import { descreverCotacao, QUOTATION_TTL_MS } from "./cotacaoPersistida.ts";
 import { enfileirarNotificacao } from "../lalamove-webhook/notificationQueue.ts";
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
@@ -594,51 +595,24 @@ async function persistirCotacao(
 ): Promise<void> {
   if (result.error || !result.data) return;
   try {
-    const envelope = result.data as Record<string, unknown>;
-    const dados = (envelope.data ?? envelope) as Record<string, unknown>;
-    const quotationId = typeof dados.quotationId === 'string' ? dados.quotationId : '';
-    if (!quotationId) return;
-
-    const expiresAt = quotationExpiration(dados.expiresAt);
-
     let createdBy: string | null = null;
     const authHeader = req.headers.get('Authorization') || '';
     const token = authHeader.replace(/^Bearer\s+/i, '');
     if (token) {
-      const { data: userData } = await supabase.auth.getUser(token);
+      const { data: userData } = await adminDb.auth.getUser(token);
       createdBy = userData.user?.id ?? null;
     }
 
-    const preco = (dados.priceBreakdown ?? null) as Record<string, unknown> | null;
-    const total = preco && typeof preco.total === 'string' ? Number(preco.total) : null;
+    const linha = descreverCotacao(result.data, request, createdBy);
+    if (!linha) return;
 
-    await supabase.from('lalamove_quotations').upsert(
-      {
-        quotation_id: quotationId,
-        service_type: String(dados.serviceType ?? request.serviceType),
-        total_fee: Number.isFinite(total as number) ? total : null,
-        currency: typeof preco?.currency === 'string' ? preco.currency : 'BRL',
-        expires_at: expiresAt,
-        stops: Array.isArray(dados.stops) ? dados.stops : request.stops,
-        price_breakdown: preco,
-        distance: dados.distance ?? null,
-        request_payload: request as unknown as Record<string, unknown>,
-        created_by: createdBy,
-      },
+    await adminDb.from('lalamove_quotations').upsert(
+      { ...linha, request_payload: request as unknown as Record<string, unknown> },
       { onConflict: 'quotation_id' },
     );
   } catch (error) {
     console.warn('[lalamove-api] Falha ao persistir cotacao (item 557):', error);
   }
-}
-
-/** `expiresAt` da Lalamove, ou TTL padrao quando ausente/invalido. */
-function quotationExpiration(raw: unknown, now = Date.now()): string {
-  if (typeof raw === 'string' && raw.length > 0) {
-    const t = Date.parse(raw);
-    if (!Number.isNaN(t)) return new Date(t).toISOString();
-  }
-  return new Date(now + QUOTATION_TTL_MS).toISOString();
 }
 
 // GET /v3/quotations/{quotationId}
@@ -666,7 +640,6 @@ function limiteDeIdadeDaCotacao(): number {
  * Validade default de uma cotacao Lalamove (5 min). A API nao informa quando a
  * cotacao nasceu, so quando expira; a idade sai de `expiresAt - validade`.
  */
-const QUOTATION_TTL_MS = 5 * 60 * 1000;
 
 function quotationAgeMs(expiresAt: unknown, now = Date.now()): number | null {
   if (typeof expiresAt !== 'string' || expiresAt.length === 0) return null;
@@ -1560,6 +1533,23 @@ serve(async (req) => {
               ? (body as Record<string, unknown>).scheduleAt as string
               : null,
           }).select('id').single();
+
+          // Item 557: a cotacao que virou pedido nao pode continuar valida —
+          // consumida, ela deixa de aparecer como "cotacao aberta" e passa a
+          // apontar para o pedido que nasceu dela.
+          if (insertedOrder?.id) {
+            const { error: consumoError } = await supabase
+              .from('lalamove_quotations')
+              .update({
+                status: 'CONSUMED',
+                order_id: insertedOrder.id as string,
+                consumed_at: new Date().toISOString(),
+              })
+              .eq('quotation_id', effectiveQuotationId);
+            if (consumoError) {
+              logger.warn('[lalamove-api] Cotacao nao marcada como consumida:', consumoError.message);
+            }
+          }
 
           // Pedido pago sem linha local = invisivel para acompanhamento, cobranca e
           // alertas. Nao adianta engolir: o operador precisa saber que a gravacao falhou.

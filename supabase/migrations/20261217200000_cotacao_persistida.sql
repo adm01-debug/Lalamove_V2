@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS public.lalamove_quotations (
   distance jsonb,
   request_payload jsonb,
   order_id uuid REFERENCES public.lalamove_orders(id) ON DELETE SET NULL,
+  consumed_at timestamptz,
   created_by uuid REFERENCES auth.users(id) ON DELETE SET NULL,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
@@ -81,7 +82,7 @@ AS $$
   SELECT count(*)::integer FROM vencidas;
 $$;
 
-REVOKE ALL ON FUNCTION public.marcar_cotacoes_vencidas() FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.marcar_cotacoes_vencidas() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.marcar_cotacoes_vencidas() TO service_role;
 
 -- Selftest: a tabela e a policy existem e a cotacao nasce QUOTED.
