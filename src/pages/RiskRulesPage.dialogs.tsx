@@ -38,8 +38,8 @@ export const FIELD_OPTIONS = [
 ];
 
 /** Item 848: campos sem produtor conhecido - a tela precisa avisar. */
-export const CAMPOS_SEM_DADO: string[] = FIELD_OPTIONS
-  .filter((o) => 'semDado' in o && o.semDado)
+const CAMPOS_SEM_DADO: string[] = FIELD_OPTIONS
+  .filter((o) => 'semDado' in o)
   .map((o) => o.value);
 
 /**

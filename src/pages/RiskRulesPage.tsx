@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { RiskRuleFormDialog, DeleteRuleConfirm, FIELD_OPTIONS, OPERATOR_OPTIONS, CAMPOS_SEM_DADO } from './RiskRulesPage.dialogs';
+import { RiskRuleFormDialog, DeleteRuleConfirm, FIELD_OPTIONS, OPERATOR_OPTIONS } from './RiskRulesPage.dialogs';
 import { 
   useRiskRules, 
   useCreateRiskRule, 
@@ -157,8 +157,9 @@ export function RiskRulesPage() {
 
   // Item 848: sinaliza na lista que o campo da regra nao tem historico gravado.
   const getFieldLabel = (field: string) => {
-    const rotulo = FIELD_OPTIONS.find(f => f.value === field)?.label || field;
-    return CAMPOS_SEM_DADO.includes(field) ? `${rotulo} (sem histórico)` : rotulo;
+    const opcao = FIELD_OPTIONS.find(f => f.value === field);
+    const rotulo = opcao?.label || field;
+    return opcao && 'semDado' in opcao ? `${rotulo} (sem histórico)` : rotulo;
   };
 
   const getOperatorLabel = (operator: string) => 
