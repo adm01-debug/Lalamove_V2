@@ -30,6 +30,7 @@ import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
 import { calcularEsperaDeCota, type CotaRegistrada } from "./cotaPreventiva.ts";
+import { descreverCotacao, QUOTATION_TTL_MS } from "./cotacaoPersistida.ts";
 import { enfileirarNotificacao } from "../lalamove-webhook/notificationQueue.ts";
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
@@ -580,6 +581,40 @@ async function createQuotation(request: QuotationRequest) {
   return lalamoveRequest('POST', '/quotations', body);
 }
 
+/**
+ * Item 557 (AI-2.2): grava a cotacao que a Lalamove acabou de devolver.
+ *
+ * Best-effort de proposito: falha ao gravar nao pode impedir o operador de
+ * cotar. A Lalamove manda `expiresAt`; quando ele falta, vale o TTL padrao de
+ * 5 min que ja e usado na revalidacao (`QUOTATION_TTL_MS`).
+ */
+async function persistirCotacao(
+  req: Request,
+  request: QuotationRequest,
+  result: { data?: unknown; error?: unknown },
+): Promise<void> {
+  if (result.error || !result.data) return;
+  try {
+    let createdBy: string | null = null;
+    const authHeader = req.headers.get('Authorization') || '';
+    const token = authHeader.replace(/^Bearer\s+/i, '');
+    if (token) {
+      const { data: userData } = await adminDb.auth.getUser(token);
+      createdBy = userData.user?.id ?? null;
+    }
+
+    const linha = descreverCotacao(result.data, request, createdBy);
+    if (!linha) return;
+
+    await adminDb.from('lalamove_quotations').upsert(
+      { ...linha, request_payload: request as unknown as Record<string, unknown> },
+      { onConflict: 'quotation_id' },
+    );
+  } catch (error) {
+    console.warn('[lalamove-api] Falha ao persistir cotacao (item 557):', error);
+  }
+}
+
 // GET /v3/quotations/{quotationId}
 async function getQuotation(quotationId: string) {
   return lalamoveRequest('GET', `/quotations/${quotationId}`);
@@ -605,7 +640,6 @@ function limiteDeIdadeDaCotacao(): number {
  * Validade default de uma cotacao Lalamove (5 min). A API nao informa quando a
  * cotacao nasceu, so quando expira; a idade sai de `expiresAt - validade`.
  */
-const QUOTATION_TTL_MS = 5 * 60 * 1000;
 
 function quotationAgeMs(expiresAt: unknown, now = Date.now()): number | null {
   if (typeof expiresAt !== 'string' || expiresAt.length === 0) return null;
@@ -1348,6 +1382,9 @@ serve(async (req) => {
           }
         }
         result = await createQuotation(body as unknown as QuotationRequest);
+        // Item 557: a cotacao existia so na resposta. Sem gravar, fechar a tela
+        // perdia o preco e o operador nao tinha como saber quando expirava.
+        await persistirCotacao(req, body as unknown as QuotationRequest, result);
         break;
 
       case 'get-quotation': {
@@ -1496,6 +1533,23 @@ serve(async (req) => {
               ? (body as Record<string, unknown>).scheduleAt as string
               : null,
           }).select('id').single();
+
+          // Item 557: a cotacao que virou pedido nao pode continuar valida —
+          // consumida, ela deixa de aparecer como "cotacao aberta" e passa a
+          // apontar para o pedido que nasceu dela.
+          if (insertedOrder?.id) {
+            const { error: consumoError } = await supabase
+              .from('lalamove_quotations')
+              .update({
+                status: 'CONSUMED',
+                order_id: insertedOrder.id as string,
+                consumed_at: new Date().toISOString(),
+              })
+              .eq('quotation_id', effectiveQuotationId);
+            if (consumoError) {
+              logger.warn('[lalamove-api] Cotacao nao marcada como consumida:', consumoError.message);
+            }
+          }
 
           // Pedido pago sem linha local = invisivel para acompanhamento, cobranca e
           // alertas. Nao adianta engolir: o operador precisa saber que a gravacao falhou.
