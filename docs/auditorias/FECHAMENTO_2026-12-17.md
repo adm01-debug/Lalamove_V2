@@ -43,9 +43,9 @@ Resultado aplicado:
 
 | Item | Estado | O que falta |
 |---|---|---|
-| A8 — `useOfflineSettings` (`src/hooks/useOfflineStorage.ts:233`) | **bloqueado** | Ligar cria a 6ª cópia de preferências do usuário (as outras 5 vivem em `localStorage`). Unificar é mudança de arquitetura — decisão do dono. |
-| A9 — `get-driver` (`supabase/functions/lalamove-api/index.ts:1769`) | **bloqueado** | Nenhum chamador. Ligar = polling por pedido aberto, que consome quota paga da API Lalamove. Custo — decisão do dono. |
-| DT-28 — notificações offline (`public/sw.js:280`, `:314`) | **aberto** | Handlers de `sync` e `push` existem no service worker, mas `pushManager.subscribe`/`sync.register`/VAPID em `src` e `supabase/functions` = **0 ocorrências**. A feature nunca teve o lado do app. |
+| A8 — `useOfflineSettings` | **fechado** | Mesma funcao que DT-28: o gate de silencio lia a hora em 12h enquanto o seletor grava 24h (03:00 passava por 22h-07h), e tipo sem entrada contava como ligado. Agora usa `isInQuietHours()` e `isTypeEnabled()`. PR #1344. |
+| A9 — `get-driver` | **sem pendencia** | Reclassificado: a rota tem gate de papel (`PAPEIS_POR_ACAO` com `get-driver: ['viewer']`, `index.ts:1125`) e o app a usa pelo gateway (`lalamove-gateway/route.ts:104`). Os dois motivos do bloqueio — sem chamador e quota paga — nao valem hoje. |
+| DT-28 — notificações offline | **fechado** | `showNotification` passou a entregar por `registration.showNotification` (funciona com o app em segundo plano); a fila paralela em `caches.open(...)` que nenhum dreno lia virou `OfflineSyncManager.enqueue`, na fila unica do IndexedDB. PR #1343. Web Push real (VAPID + tabela de subscriptions) continua decisao do dono e nao foi construido. |
 | 22 configurações de alerta sem destino | **aguarda o dono** | `public.alert_configurations` sem WhatsApp/e-mail; o alerta crítico não chega a ninguém |
 | Rotação `LALOVE_API_KEY` / `API_SECRET` | **aguarda o dono** | Chaves estavam expostas quando o repositório era público |
 | Deploy da Vercel | **bloqueado** | `Deployment was blocked` por cobrança do time `promo-brindes-2027`; o GitHub recebe o código, produção não |
