@@ -12,15 +12,24 @@ import { DriverProfileModal } from '@/components/drivers/DriverProfileModal';
 import { cn } from '@/lib/utils';
 import { DriverCard } from './drivers/DriverCard';
 import { DriverConfirmDialog } from './drivers/DriverConfirmDialog';
+import { DriverEditDialog } from './drivers/DriverEditDialog';
 import { DriverStatsCards } from './drivers/DriverStatsCards';
 import { LoadingSkeleton } from './drivers/LoadingSkeleton';
 import { statusLabels } from './drivers/statusLabels';
 import { useDriversPageController } from './drivers/useDriversPageController';
 import type { DriverStatus } from '@/types';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { usePermissions } from '@/hooks/usePermissions';
+import type { DriverWithIncidents } from '@/hooks/useDrivers';
 import { useHighlightParam } from '@/hooks/useHighlightParam';
 
 export function DriversPage() {
+  // A policy "Managers can update drivers" (migration 20260108144121, FOR UPDATE
+  // USING has_role(admin|manager)) nao cobre operator, e a rota /drivers e de
+  // operator: sem o gate o item de menu apareceria e o UPDATE nao gravaria.
+  const { hasRole } = usePermissions();
+  const podeEditar = hasRole('admin') || hasRole('manager');
+  const [motoristaEmEdicao, setMotoristaEmEdicao] = useState<DriverWithIncidents | null>(null);
   const {
     searchQuery, setSearchQuery, statusFilter, setStatusFilter,
     dialogOpen, setDialogOpen, profileDriver, setProfileDriver,
@@ -238,6 +247,7 @@ export function DriversPage() {
                   rightActions={rightActions}
                   onApprove={(id) => approveMutation.mutate(id)}
                   onOpenDialog={openDialog}
+                  onEdit={podeEditar ? setMotoristaEmEdicao : undefined}
                   onRemoveWhitelist={(id) => removeWhitelistMutation.mutate(id)}
                   onRemoveBlacklist={(id) => removeBlacklistMutation.mutate(id)}
                   onViewProfile={setProfileDriver}
@@ -291,6 +301,14 @@ export function DriversPage() {
           onBlacklist={(id) => {
             addBlacklistMutation.mutate({ id, reason: 'Blacklist pelo perfil do motorista' });
             setProfileDriver(null);
+          }}
+        />
+
+        <DriverEditDialog
+          driver={motoristaEmEdicao}
+          open={motoristaEmEdicao !== null}
+          onOpenChange={(aberto) => {
+            if (!aberto) setMotoristaEmEdicao(null);
           }}
         />
 

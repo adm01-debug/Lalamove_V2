@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 213,
+    "hooks_distintos": 215,
     "problemas": 0
   },
   "rotas": [
@@ -716,7 +716,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 38,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -729,6 +729,10 @@
         {
           "nome": "useApproveDriver",
           "arquivo": "src/hooks/useDrivers.ts"
+        },
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.tsx"
         },
         {
           "nome": "useBlockDriver",
@@ -771,6 +775,10 @@
           "arquivo": "src/hooks/useListaProgressiva.ts"
         },
         {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
+        },
+        {
           "nome": "useRemoveFromBlacklist",
           "arquivo": "src/hooks/useDrivers.ts"
         },
@@ -785,6 +793,10 @@
         {
           "nome": "useUndoableAction",
           "arquivo": "src/components/ui/undo-toast.tsx"
+        },
+        {
+          "nome": "useUpdateDriver",
+          "arquivo": "src/hooks/useDrivers.ts"
         }
       ],
       "buckets": [],
@@ -792,12 +804,18 @@
         "evaluate-driver"
       ],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
+        "get_user_permissions",
         "upsert_runtime_error"
       ],
       "tabelas": [
         "driver_evaluations",
         "driver_incidents",
-        "drivers"
+        "drivers",
+        "permissions",
+        "role_permissions",
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -3253,6 +3271,7 @@
         "/approvals",
         "/auth",
         "/cache-monitoring",
+        "/drivers",
         "/error-monitoring",
         "/ip-whitelist",
         "/mfa-enroll",
@@ -4020,6 +4039,7 @@
       "rotas": [
         "/",
         "/cache-monitoring",
+        "/drivers",
         "/error-monitoring",
         "/ip-whitelist",
         "/permissions",
@@ -4324,6 +4344,12 @@
       "arquivo": "src/hooks/useAlertConfigurations.ts",
       "rotas": [
         "/alert-configurations"
+      ]
+    },
+    "useUpdateDriver": {
+      "arquivo": "src/hooks/useDrivers.ts",
+      "rotas": [
+        "/drivers"
       ]
     },
     "useUpdateGeoBudget": {
