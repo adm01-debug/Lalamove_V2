@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { lalamove, type QuoteParams, type LalamoveStatusResponse, type LalamoveApiResponse, type LalamoveWalletHistoryResponse } from '@/lib/lalamove-api';
 import { parseServiceAreas, parseSnapshotMeta, parseVehicles, parseWallet, parseWalletFlow, uapiData, type LalamoveRawResponse } from '@/lib/lalamoveUapiPayload';
-import { isLalamoveConfigured } from '@/lib/lalamove-config';
+import { useLalamoveConfigured } from '@/hooks/useLalamoveConfig';
 import { uapi } from '@/lib/uapi-proxy';
 import { qk } from '@/lib/queryKeys';
 
@@ -49,6 +49,8 @@ export function buildLalamoveStatus(
 }
 
 export function useLalamoveStatus() {
+  // Item 554: estado vem do servidor, nao do localStorage.
+  const configurada = useLalamoveConfigured();
   return useQuery<LalamoveStatusResponse>({
     queryKey: ['llm', 'status'],
     queryFn: async () => {
@@ -61,7 +63,7 @@ export function useLalamoveStatus() {
     },
     refetchInterval: 60_000,
     refetchIntervalInBackground: false,
-    enabled: isLalamoveConfigured(),
+    enabled: configurada,
     retry: false,
   });
 }
@@ -77,23 +79,27 @@ export function useLalamoveTest() {
 // ── UAPI: Wallet & User ──
 
 export function useWallet() {
+  // Item 554: estado vem do servidor, nao do localStorage.
+  const configurada = useLalamoveConfigured();
   return useQuery({
     queryKey: ['llm', 'wallet'],
     queryFn: lalamove.wallet,
     refetchInterval: 30_000,
     refetchIntervalInBackground: false,
-    enabled: isLalamoveConfigured(),
+    enabled: configurada,
     retry: false,
     select: (d: LalamoveApiResponse) => ({ ...parseWallet(d), freshness: parseSnapshotMeta(d) }),
   });
 }
 
 export function useLalamoveUser() {
+  // Item 554: estado vem do servidor, nao do localStorage.
+  const configurada = useLalamoveConfigured();
   return useQuery({
     queryKey: ['llm', 'user'],
     queryFn: lalamove.user,
     staleTime: 5 * 60_000,
-    enabled: isLalamoveConfigured(),
+    enabled: configurada,
     retry: false,
     select: (d: LalamoveApiResponse) => uapiData<Record<string, unknown>>(d),
   });
@@ -102,11 +108,13 @@ export function useLalamoveUser() {
 // ── V3: Cities ──
 
 export function useCities() {
+  // Item 554: estado vem do servidor, nao do localStorage.
+  const configurada = useLalamoveConfigured();
   return useQuery({
     queryKey: ['llm', 'cities'],
     queryFn: lalamove.cities,
     staleTime: 24 * 60 * 60_000,
-    enabled: isLalamoveConfigured(),
+    enabled: configurada,
     retry: false,
     select: (d: LalamoveApiResponse) => ({ all: uapiData<unknown[]>(d), sp: d.sp_summary }),
   });
@@ -123,10 +131,12 @@ export function useQuote() {
 // ── V3: Order Operations ──
 
 export function useOrderGet(orderId: string | null) {
+  // Item 554: estado vem do servidor, nao do localStorage.
+  const configurada = useLalamoveConfigured();
   return useQuery({
     queryKey: ['llm', 'order', orderId],
     queryFn: () => lalamove.orderGet(orderId!),
-    enabled: !!orderId && isLalamoveConfigured(),
+    enabled: !!orderId && configurada,
     refetchInterval: 15_000,
     refetchIntervalInBackground: false,
     retry: false,
@@ -134,10 +144,12 @@ export function useOrderGet(orderId: string | null) {
 }
 
 export function useDriverLocation(orderId: string | null, driverId: string | null) {
+  // Item 554: estado vem do servidor, nao do localStorage.
+  const configurada = useLalamoveConfigured();
   return useQuery({
     queryKey: ['llm', 'driver-location', orderId, driverId],
     queryFn: () => lalamove.driverLocation(orderId!, driverId!),
-    enabled: !!orderId && !!driverId && isLalamoveConfigured(),
+    enabled: !!orderId && !!driverId && configurada,
     refetchInterval: 15_000,
     refetchIntervalInBackground: false,
     retry: false,
@@ -190,11 +202,13 @@ export function useRefreshUapiToken() {
 // ── Wallet History ──
 
 export function useWalletHistory(page = 1) {
+  // Item 554: estado vem do servidor, nao do localStorage.
+  const configurada = useLalamoveConfigured();
   return useQuery({
     queryKey: ['llm', 'wallet-history', page],
     queryFn: () => lalamove.walletHistory(String(page)) as Promise<LalamoveWalletHistoryResponse>,
     staleTime: 60_000,
-    enabled: isLalamoveConfigured(),
+    enabled: configurada,
     retry: false,
     select: (d: LalamoveWalletHistoryResponse) => parseWalletFlow(d),
   });
@@ -203,11 +217,13 @@ export function useWalletHistory(page = 1) {
 // ── Vehicles (UAPI) ──
 
 export function useVehicles() {
+  // Item 554: estado vem do servidor, nao do localStorage.
+  const configurada = useLalamoveConfigured();
   return useQuery({
     queryKey: ['llm', 'vehicles'],
     queryFn: lalamove.vehicles,
     staleTime: 24 * 60 * 60_000, // 24h
-    enabled: isLalamoveConfigured(),
+    enabled: configurada,
     retry: false,
     select: (d: LalamoveApiResponse) => parseVehicles(d),
   });
@@ -216,11 +232,13 @@ export function useVehicles() {
 // ── Service Areas (UAPI) ──
 
 export function useServiceAreas() {
+  // Item 554: estado vem do servidor, nao do localStorage.
+  const configurada = useLalamoveConfigured();
   return useQuery({
     queryKey: ['llm', 'service-areas'],
     queryFn: lalamove.serviceAreas,
     staleTime: 24 * 60 * 60_000,
-    enabled: isLalamoveConfigured(),
+    enabled: configurada,
     retry: false,
     select: (d: LalamoveApiResponse) => parseServiceAreas(d),
   });
@@ -229,10 +247,12 @@ export function useServiceAreas() {
 // ── Generic V3 Call ──
 
 export function useV3Call(path: string | null, method = 'GET', body?: unknown) {
+  // Item 554: estado vem do servidor, nao do localStorage.
+  const configurada = useLalamoveConfigured();
   return useQuery({
     queryKey: ['llm', 'v3', path, method, body],
     queryFn: () => lalamove.v3Call(path!, method, body),
-    enabled: !!path && isLalamoveConfigured(),
+    enabled: !!path && configurada,
     retry: false,
   });
 }
