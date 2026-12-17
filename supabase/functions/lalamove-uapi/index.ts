@@ -29,13 +29,12 @@ import { corsFor } from "../_shared/cors.ts";
 import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 import { recordQueryTelemetry } from "../_shared/queryTelemetry.ts";
+import { appRevision, appVersion } from "../_shared/uapiVersion.ts";
 
 const UAPI_BASE_URL = 'https://br-uapi.lalamove.com/index.php';
 const HCOUNTRY = '20000';
 const CITY_ID = '21001';
 const HLANG = 'pt_BR';
-const APP_VERSION = '5.37.0';
-const APP_REVISION = '53700';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -92,8 +91,8 @@ function buildUapiUrl(method: string, su?: string): string {
     _su,
     _t,
     device_id: deviceId,
-    version: APP_VERSION,
-    revision: APP_REVISION,
+    version: appVersion(),
+    revision: appRevision(),
     os: 'web',
     device_type: 'web',
   });
@@ -500,7 +499,7 @@ async function getCityInfo(token: string) {
     fetch_spec_req: 1,
     fetch_vehicle_std: 1,
     fetch_vehicle_price: 1,
-    revision: parseInt(APP_REVISION),
+    revision: parseInt(appRevision(), 10),
   });
 }
 
