@@ -1,0 +1,6 @@
+arquivo,exports,importadores,categoria,evidencia,destino
+"src/components/ui/chart.tsx","","",B,"Primitivo shadcn nunca usado; os graficos vivos importam recharts direto (src/components/admin/telemetry/ContractVersionUsagePanel.tsx:9). Decisao registrada em docs/planos/PLANO_FRONTEND_190_ETAPAS.md:966","relatorio; nao tocar"
+"src/contracts/schemas.generated.ts","","src/contracts/fixtures.test.ts src/contracts/formularios.test.ts",D,"Arquivo gerado (linha 1) por scripts/ci/gerar-esquemas-contrato.mjs; src/contracts/formularios.test.ts:4 diz que nada roda em producao","relatorio; nao tocar"
+"src/hooks/useSystemHealth.ts","","",B,"Substituido por useSystemHealthExpanded (src/pages/SystemHealthPage.tsx:5); o vivo cobre 9 sondas contra 4 do orfao","relatorio; nao tocar"
+"src/lib/lalamoveGuards.ts","","src/lib/__tests__/lalamoveCanonical.test.ts",B,"Transicao de status roda na edge: supabase/functions/_shared/orderStatus.ts:8 espelha ORDER_STATUS_RANK/TERMINAL_ORDER_STATUSES; no front o vivo e src/lib/lalamoveTimeline.ts:148","relatorio; nao tocar"
+"src/lib/wcag.ts","","src/__tests__/contraste-alto.test.ts",D,"Cabecalho do proprio arquivo (src/lib/wcag.ts:3): Serve para teste. So src/__tests__/contraste-alto.test.ts:6 importa","relatorio; nao tocar"

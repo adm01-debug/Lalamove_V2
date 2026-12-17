@@ -2,12 +2,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { Package, CheckCircle2, Star, Target, Zap, AlertTriangle, Ban, TrendingUp, TrendingDown, Award, Activity, History, User } from 'lucide-react';
+import { Package, CheckCircle2, Star, Target, Zap, AlertTriangle, Ban, TrendingUp, TrendingDown, Award, Activity, History, User, ShieldAlert } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import type { DriverWithIncidents } from '@/hooks/useDrivers';
 import { useDriverIncidents } from '@/hooks/useIncidents';
+import { useLatestDriverEvaluation } from '@/hooks/useDriverEvaluations';
 import { QueryState } from '@/components/ui/query-state';
 import { severityConfig, typeIcons, typeLabels } from '@/pages/incidents/incidentLabels';
 
@@ -16,6 +17,81 @@ interface TabContentProps {
   completionRate: number;
   failureRate: number;
   failedDeliveries: number;
+}
+
+/** Nivel de risco da ultima avaliacao da edge `evaluate-driver`. */
+const riscoConfig: Record<string, { rotulo: string; classe: string }> = {
+  LOW: { rotulo: 'Baixo', classe: 'bg-success/10 text-success border-success/30' },
+  MEDIUM: { rotulo: 'Médio', classe: 'bg-warning/10 text-warning border-warning/30' },
+  HIGH: { rotulo: 'Alto', classe: 'bg-destructive/10 text-destructive border-destructive/30' },
+  CRITICAL: { rotulo: 'Crítico', classe: 'bg-destructive/20 text-destructive border-destructive/50' },
+};
+
+/**
+ * `useCreateEvaluation` ja invalidava `['driver-evaluation-latest', driverId]`
+ * (useDriverEvaluations.ts:118) para um leitor que nao existia: a aba Visao Geral
+ * mostrava so a nota externa da Lalamove, nunca o risco avaliado aqui dentro.
+ */
+function UltimaAvaliacao({ driverId }: { driverId: string }) {
+  const { data: avaliacao, isLoading, isError, error, refetch } = useLatestDriverEvaluation(driverId);
+
+  return (
+    <Card variant="glass">
+      <CardContent className="p-4 space-y-3">
+        <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
+          <ShieldAlert className="w-4 h-4 text-primary" />Última avaliação de risco
+        </h4>
+
+        {isLoading ? (
+          <QueryState isLoading loadingText="Carregando avaliação..." />
+        ) : isError ? (
+          <QueryState
+            isError
+            error={error}
+            onRetry={() => {
+              void refetch();
+            }}
+            errorText="Não foi possível carregar a avaliação"
+          />
+        ) : !avaliacao ? (
+          <p className="text-sm text-muted-foreground">
+            Motorista ainda não avaliado. Use <span className="font-medium">Avaliar motorista</span> na
+            tela de Avaliações.
+          </p>
+        ) : (
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="outline" className={riscoConfig[avaliacao.riskLevel]?.classe}>
+                Risco {riscoConfig[avaliacao.riskLevel]?.rotulo ?? avaliacao.riskLevel}
+              </Badge>
+              <span className="text-sm font-semibold text-foreground">
+                {avaliacao.riskScore.toFixed(1)}
+              </span>
+              <span className="text-xs text-muted-foreground">
+                {format(avaliacao.evaluatedAt, "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}
+              </span>
+              {avaliacao.autoBlocked && <Badge variant="destructive">Bloqueado na avaliação</Badge>}
+              {avaliacao.requiresManual && <Badge variant="secondary">Exige análise manual</Badge>}
+            </div>
+
+            {avaliacao.recommendation && (
+              <p className="text-sm text-muted-foreground">{avaliacao.recommendation}</p>
+            )}
+            {avaliacao.actionRequired && (
+              <p className="text-sm font-medium text-foreground">{avaliacao.actionRequired}</p>
+            )}
+            {avaliacao.riskReasons.length > 0 && (
+              <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
+                {avaliacao.riskReasons.map((motivo) => (
+                  <li key={motivo}>{motivo}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
 }
 
 export function OverviewTab({ driver, completionRate, failureRate }: TabContentProps) {
@@ -70,6 +146,8 @@ export function OverviewTab({ driver, completionRate, failureRate }: TabContentP
           </div>
         </CardContent>
       </Card>
+
+      <UltimaAvaliacao driverId={driver.id} />
 
       <AnimatePresence>
         {driver.incidentCount > 0 && (
