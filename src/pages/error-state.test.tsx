@@ -38,6 +38,7 @@ vi.mock('@/hooks/useExternalData', () => ({
   useExternalList: () => mockExternalList(),
   TABLE_LABELS: { companies: 'Empresas', customers: 'Clientes' },
   EXTERNAL_TABLE_LABELS: { companies: 'Empresas', customers: 'Clientes' },
+  useExternalRecord: () => ({ data: undefined, isLoading: false, error: null }),
 }));
 
 import { SystemHealthPage } from './SystemHealthPage';
