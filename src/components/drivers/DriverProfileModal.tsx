@@ -11,7 +11,7 @@ import {
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
-import type { DriverWithIncidents } from '@/hooks/useDrivers';
+import { useDriver, type DriverWithIncidents } from '@/hooks/useDrivers';
 import type { DriverStatus } from '@/types';
 import { OverviewTab, PerformanceTab, HistoryTab, IncidentsTab } from './DriverProfileTabs';
 
@@ -38,8 +38,14 @@ const vehicleLabels: Record<string, string> = {
   MOTORCYCLE: 'Moto', CAR: 'Carro', VAN: 'Van', TRUCK: 'Caminhão',
 };
 
-export function DriverProfileModal({ driver, open, onOpenChange, onApprove, onBlock, onWhitelist, onBlacklist }: DriverProfileModalProps) {
+export function DriverProfileModal({ driver: driverDaLista, open, onOpenChange, onApprove, onBlock, onWhitelist, onBlacklist }: DriverProfileModalProps) {
   const [activeTab, setActiveTab] = useState('overview');
+  // Etapa 290: a lista tem `staleTime` de 30s, entao aprovar/bloquear com o modal
+  // aberto deixava o cabecalho com o status de antes. `useDriver` le a chave
+  // `['driver', id]`, que `invalidarMotorista` (useDrivers.ts:306) ja invalidava
+  // sem ninguem para ler. Enquanto a releitura nao volta, vale o dado da lista.
+  const { data: driverDoBanco } = useDriver(driverDaLista?.id ?? '');
+  const driver = driverDoBanco ?? driverDaLista;
   if (!driver) return null;
 
   const status = statusConfig[driver.status];

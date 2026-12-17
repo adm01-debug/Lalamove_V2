@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 209,
+    "hooks_distintos": 213,
     "problemas": 0
   },
   "rotas": [
@@ -697,7 +697,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 34,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -720,6 +720,10 @@
           "arquivo": "src/hooks/useDebouncedValue.ts"
         },
         {
+          "nome": "useDriver",
+          "arquivo": "src/hooks/useDrivers.ts"
+        },
+        {
           "nome": "useDriverIncidents",
           "arquivo": "src/hooks/useIncidents.ts"
         },
@@ -738,6 +742,10 @@
         {
           "nome": "useHighlightParam",
           "arquivo": "src/hooks/useHighlightParam.ts"
+        },
+        {
+          "nome": "useLatestDriverEvaluation",
+          "arquivo": "src/hooks/useDriverEvaluations.ts"
         },
         {
           "nome": "useListaProgressiva",
@@ -768,6 +776,7 @@
         "upsert_runtime_error"
       ],
       "tabelas": [
+        "driver_evaluations",
         "driver_incidents",
         "drivers"
       ],
@@ -792,8 +801,16 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 11,
       "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.tsx"
+        },
+        {
+          "nome": "useDeleteErrorLog",
+          "arquivo": "src/hooks/useErrorLogs.ts"
+        },
         {
           "nome": "useErrorLogs",
           "arquivo": "src/hooks/useErrorLogs.ts"
@@ -803,15 +820,27 @@
           "arquivo": "src/hooks/useErrorLogs.ts"
         },
         {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
+        },
+        {
           "nome": "useResolveError",
           "arquivo": "src/hooks/useErrorLogs.ts"
         }
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
+        "get_user_permissions",
+        "upsert_runtime_error"
+      ],
       "tabelas": [
-        "runtime_error_logs"
+        "permissions",
+        "role_permissions",
+        "runtime_error_logs",
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -877,7 +906,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useDebouncedValue",
@@ -885,6 +914,10 @@
         },
         {
           "nome": "useExternalList",
+          "arquivo": "src/hooks/useExternalData.ts"
+        },
+        {
+          "nome": "useExternalRecord",
           "arquivo": "src/hooks/useExternalData.ts"
         },
         {
@@ -3200,6 +3233,7 @@
         "/alerts",
         "/approvals",
         "/auth",
+        "/error-monitoring",
         "/ip-whitelist",
         "/mfa-enroll",
         "/mfa-verify",
@@ -3350,6 +3384,12 @@
         "/alert-configurations"
       ]
     },
+    "useDeleteErrorLog": {
+      "arquivo": "src/hooks/useErrorLogs.ts",
+      "rotas": [
+        "/error-monitoring"
+      ]
+    },
     "useDeleteIncident": {
       "arquivo": "src/hooks/useIncidents.ts",
       "rotas": [
@@ -3399,6 +3439,12 @@
       "arquivo": "src/hooks/useLalamoveUapi.ts",
       "rotas": [
         "/lalamove-operacoes"
+      ]
+    },
+    "useDriver": {
+      "arquivo": "src/hooks/useDrivers.ts",
+      "rotas": [
+        "/drivers"
       ]
     },
     "useDriverDeliveryStats": {
@@ -3475,6 +3521,12 @@
       ]
     },
     "useExternalList": {
+      "arquivo": "src/hooks/useExternalData.ts",
+      "rotas": [
+        "/external-data"
+      ]
+    },
+    "useExternalRecord": {
       "arquivo": "src/hooks/useExternalData.ts",
       "rotas": [
         "/external-data"
@@ -3658,6 +3710,12 @@
       "arquivo": "src/hooks/useLalamove.ts",
       "rotas": [
         "/settings/lalamove"
+      ]
+    },
+    "useLatestDriverEvaluation": {
+      "arquivo": "src/hooks/useDriverEvaluations.ts",
+      "rotas": [
+        "/drivers"
       ]
     },
     "useLimparQueryTelemetry": {
@@ -3935,6 +3993,7 @@
       "arquivo": "src/hooks/usePermissions.ts",
       "rotas": [
         "/",
+        "/error-monitoring",
         "/ip-whitelist",
         "/permissions",
         "/profile",
