@@ -88,17 +88,16 @@ async function fetchComTimeout(url: string, init: RequestInit): Promise<Response
   }
 }
 
-function buildUapiUrl(method: string, su?: string): string {
+function buildUapiUrl(method: string, su?: string, deviceId?: string): string {
   const _su = su || generateSu();
   const _t = Math.floor(Date.now() / 1000).toString();
-  const deviceId = generateDeviceId();
-  
+
   const params = new URLSearchParams({
     _m: method,
     hcountry: HCOUNTRY,
     _su,
     _t,
-    device_id: deviceId,
+    device_id: deviceId || generateDeviceId(),
     version: appVersion(),
     revision: appRevision(),
     os: 'web',
@@ -183,6 +182,7 @@ async function getActiveToken(supabase: any): Promise<{
   accessToken: string;
   refreshToken: string;
   userFid: string;
+  deviceId: string | null;
   wasRefreshed: boolean;
 } | null> {
   const { data: session, error } = await supabase
@@ -201,6 +201,7 @@ async function getActiveToken(supabase: any): Promise<{
       accessToken: s.access_token,
       refreshToken: s.refresh_token,
       userFid: s.user_fid || '',
+      deviceId: typeof s.device_id === 'string' && s.device_id ? s.device_id : null,
       wasRefreshed: false,
     };
   }
@@ -229,10 +230,18 @@ async function getActiveToken(supabase: any): Promise<{
     accessToken: s.access_token,
     refreshToken: s.refresh_token,
     userFid: s.user_fid || '',
+    deviceId: typeof s.device_id === 'string' && s.device_id ? s.device_id : null,
     wasRefreshed: false,
   };
 }
 
+
+// AI-1.6: o portal Lalamove trata `device_id` como identidade do aparelho.
+// Antes era gerado novo a cada requisicao, entao todo chamado parecia um
+// aparelho recem-chegado. Guardamos o id da sessao ativa por requisicao (a edge
+// e uma instancia so, o `finally` do handler zera) e so geramos um novo quando
+// a sessao ainda nao tem — nesse caso ele e gravado na sessao.
+let deviceIdDaSessao: string | null = null;
 
 // Make UAPI request
 async function uapiRequest(
@@ -240,7 +249,8 @@ async function uapiRequest(
   token: string,
   args: Record<string, unknown> = {}
 ): Promise<{ ret: number; data?: unknown; msg?: string }> {
-  const url = buildUapiUrl(method);
+  if (!deviceIdDaSessao) deviceIdDaSessao = generateDeviceId();
+  const url = buildUapiUrl(method, undefined, deviceIdDaSessao);
   const body = buildUapiBody(token, args);
 
   logger.log(`UAPI Request: ${method}`);
@@ -959,6 +969,16 @@ serve(async (req) => {
     }
 
     const { accessToken, wasRefreshed } = tokenData;
+    // AI-1.6: reaproveita o aparelho da sessao; se ela ainda nao tem, grava o
+    // id para os proximos logins da UAPI (o portal passa a ver um aparelho so).
+    deviceIdDaSessao = tokenData.deviceId ?? generateDeviceId();
+    if (!tokenData.deviceId) {
+      const { error: errDevice } = await supabase
+        .from('lalamove_uapi_sessions')
+        .update({ device_id: deviceIdDaSessao })
+        .eq('is_active', true);
+      if (errDevice) logger.warn('Nao consegui gravar device_id na sessao UAPI', errDevice);
+    }
     let result: { ret: number; data?: unknown; msg?: string };
 
     switch (action) {
