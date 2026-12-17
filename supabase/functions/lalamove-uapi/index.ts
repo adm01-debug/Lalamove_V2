@@ -12,6 +12,14 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
 import { statusPodeAvancar, UAPI_STATUS_PARA_LOCAL } from "./import-status.ts";
+import {
+  iniciarCiclo,
+  lerCursor,
+  MAX_PAGES_PADRAO,
+  montarCursor,
+  proximoCursor,
+  serviceTypeDoVeiculo,
+} from "./import-history.ts";
 import { evaluateSessionHealth } from "./session-health.ts";
 import {
   EMPTY_STATEMENT_PAGE,
@@ -568,14 +576,28 @@ async function getCancelEligibility(token: string, orderUuid: string) {
 async function bulkImportOrders(
   supabase: any,
   token: string,
-  args: { maxPages?: number; pageSize?: number }
-): Promise<{ totalImported: number; totalUpdated: number; totalPages: number; errors: string[] }> {
-  const maxPages = args.maxPages || 10;
+  args: { maxPages?: number; pageSize?: number; cursor?: unknown; sessionId?: string | null }
+): Promise<{
+  totalImported: number;
+  totalUpdated: number;
+  totalPages: number;
+  errors: string[];
+  concluido: boolean;
+  lastId: string;
+  reimportacaoCompleta: boolean;
+}> {
+  // O histórico tem ~7.740 pedidos (≈387 páginas de 20). `maxPages` fixo em 10
+  // parava em 200 e, sem cursor, o ciclo seguinte recomeçava do início e
+  // reescrevia o mesmo trecho, sem nunca chegar ao fim.
+  const maxPages = args.maxPages || MAX_PAGES_PADRAO;
   const pageSize = args.pageSize || 20;
-  let lastId = '';
+  const cursorAnterior = lerCursor(args.cursor);
+  const inicio = iniciarCiclo(cursorAnterior);
+  let lastId = inicio.lastId;
   let totalImported = 0;
   let totalUpdated = 0;
   let totalPages = 0;
+  let concluido = false;
   const errors: string[] = [];
 
   for (let page = 0; page < maxPages; page++) {
@@ -603,10 +625,14 @@ async function bulkImportOrders(
 
         const statusUapi = UAPI_STATUS_PARA_LOCAL[order.order_status as number];
         const totalCost = ((order.final_price_fen as number) || 0) / 100;
+        // Relatório por veículo dependia disso: sem service_type o pedido
+        // histórico entrava como "sem tipo" e o total por veículo não fechava.
+        const serviceType = serviceTypeDoVeiculo(order.order_vehicle_id as number | string | undefined);
         const metadata = {
-          source: 'uapi_bulk_import',
+          source: 'uapi_import',
           uapi_order_status: order.order_status,
           vehicle_name: order.order_vehicle_name,
+          vehicle_id: order.order_vehicle_id,
           pay_type: order.pay_type,
           display_id: order.order_display_id_str,
           created_at_uapi: order.order_create_time,
@@ -645,6 +671,7 @@ async function bulkImportOrders(
             .update({
               total_cost: totalCost,
               metadata,
+              ...(serviceType ? { service_type: serviceType } : {}),
               updated_at: new Date().toISOString(),
               ...(avanco.avanca ? { status: avanco.status } : {}),
             })
@@ -670,6 +697,8 @@ async function bulkImportOrders(
             customer_name: customerName || null,
             updated_at: new Date().toISOString(),
             metadata,
+            source: 'uapi_import',
+            ...(serviceType ? { service_type: serviceType } : {}),
           });
 
         if (erroInsert) {
@@ -682,18 +711,47 @@ async function bulkImportOrders(
       }
     }
 
-    // Check stop conditions
-    if ((data.is_end as number) === 1) break;
-    
-    const newLastId = data.last_id as string;
-    if (!newLastId || newLastId === lastId) break;
-    lastId = newLastId;
+    // Fim do histórico ou cursor que não anda: encerra em vez de girar em falso.
+    const passo = proximoCursor(lastId, {
+      is_end: data.is_end as number | undefined,
+      last_id: data.last_id as string | undefined,
+    });
+    if (!passo.continuar) {
+      concluido = String(data.is_end ?? '0') === '1';
+      break;
+    }
+    lastId = passo.proximoLastId;
 
     // Rate limit respect
     await new Promise(resolve => setTimeout(resolve, 500));
   }
 
-  return { totalImported, totalUpdated, totalPages, errors };
+  // Guarda o cursor para o próximo ciclo continuar de onde este parou — é o que
+  // permite cobrir 7.740 pedidos em várias execuções sem recomeçar do zero.
+  if (args.sessionId) {
+    const cursor = montarCursor({
+      lastId,
+      totalImported: (cursorAnterior?.totalImported ?? 0) + totalImported,
+      totalUpdated: (cursorAnterior?.totalUpdated ?? 0) + totalUpdated,
+      totalPages: (cursorAnterior?.totalPages ?? 0) + totalPages,
+      concluido,
+    });
+    const { error: erroCursor } = await supabase
+      .from('lalamove_uapi_sessions')
+      .update({ cursor_import: cursor, updated_at: new Date().toISOString() })
+      .eq('id', args.sessionId);
+    if (erroCursor) errors.push(`Cursor: falha ao gravar (${erroCursor.message})`);
+  }
+
+  return {
+    totalImported,
+    totalUpdated,
+    totalPages,
+    errors,
+    concluido,
+    lastId,
+    reimportacaoCompleta: inicio.reimportacaoCompleta,
+  };
 }
 
 // ========== Main Handler ==========
@@ -1051,7 +1109,29 @@ serve(async (req) => {
         // checagem — qualquer usuário autenticado reescrevia a base.
         const adminCheck = await requireRole(req, ['admin'], corsFor(req));
         if (adminCheck.error) return adminCheck.error;
-        const importResult = await bulkImportOrders(supabase, accessToken, body);
+
+        // Cursor e id da sessão ativa: é nela que o progresso do histórico fica
+        // guardado (a RPC `get_active_uapi_token` não devolve o `id`).
+        const { data: sessaoAtiva, error: erroSessao } = await supabase
+          .from('lalamove_uapi_sessions')
+          .select('id, cursor_import')
+          .eq('is_active', true)
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+
+        if (erroSessao) {
+          return new Response(
+            JSON.stringify({ error: `Falha ao ler a sessão UAPI: ${erroSessao.message}` }),
+            { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
+          );
+        }
+
+        const importResult = await bulkImportOrders(supabase, accessToken, {
+          ...body,
+          cursor: sessaoAtiva?.cursor_import ?? null,
+          sessionId: sessaoAtiva?.id ?? null,
+        });
         return new Response(
           JSON.stringify({ success: true, ...importResult, tokenRefreshed: wasRefreshed }),
           { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
