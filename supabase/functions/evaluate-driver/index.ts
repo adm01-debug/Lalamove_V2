@@ -561,18 +561,6 @@ serve(async (req) => {
       // passou a aceitar NULL na migration 20270109120000.
       logger.log('[evaluate-driver] Creating MANUAL APPROVAL request');
       
-<<<<<<< HEAD
-      const { error: queueError } = await supabase.from('driver_approval_queue').insert({
-        driver_id: driverId,
-        driver_name: evaluatedDriver.name,
-        order_id: orderId,
-        risk_score: result.riskScore,
-        risk_factors: result.riskReasons,
-        status: 'PENDING',
-        approval_priority: prioridadeDaFila(result.riskLevel),
-        notes: result.recommendation
-      });
-=======
       // QA-131: o indice unico `uq_driver_approval_queue_pendente`
       // (driver_id, order_id) WHERE status='PENDING' recusava o segundo par
       // avaliado e o erro virava so log — o gestor recebia o alerta
@@ -588,14 +576,13 @@ serve(async (req) => {
           risk_score: result.riskScore,
           risk_factors: result.riskReasons,
           status: 'PENDING',
-          approval_priority: result.riskLevel === 'HIGH' ? 'HIGH' : result.riskLevel === 'CRITICAL' ? 'CRITICAL' : 'MEDIUM',
+          approval_priority: prioridadeDaFila(result.riskLevel),
           notes: result.recommendation
         }, {
           onConflict: 'driver_id,order_id',
           ignoreDuplicates: true,
         })
         .select('id');
->>>>>>> 45edd0ba (fix: pedido de aprovação repetido não vira alerta repetido)
 
       if (queueError) {
         logger.error('[evaluate-driver] Falha ao enfileirar aprovação manual:', queueError);
