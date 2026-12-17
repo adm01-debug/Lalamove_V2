@@ -159,9 +159,16 @@ export function useReportPresets() {
   const deletePreset = useCallback(
     async (id: string) => {
       if (remote) {
-        const { error } = await supabase.from('report_presets').delete().eq('id', id);
+        // RLS que barra o DELETE responde sucesso com zero linhas; o preset voltava no
+        // proximo `load()` como se nada tivesse sido excluido (item 856).
+        const { error, count } = await supabase
+          .from('report_presets')
+          .delete({ count: 'exact' })
+          .eq('id', id);
         if (error) {
           logger.error('Erro ao excluir preset no backend:', error);
+        } else if (!count) {
+          logger.error('Preset nao excluido no backend: sem permissao ou ja removido', { id });
         }
         await load();
         return;

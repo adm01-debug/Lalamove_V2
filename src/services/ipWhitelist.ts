@@ -36,6 +36,13 @@ export async function updateIpWhitelist(id: string, data: Partial<IPWhitelistEnt
 }
 
 export async function removeIpWhitelist(id: string): Promise<void> {
-  const { error } = await supabase.from('ip_whitelist').delete().eq('id', id);
+  // `delete()` sem `.select()` nao devolve as linhas removidas, e a RLS que barra
+  // o DELETE responde sucesso com zero linhas -- a tela dizia "excluido" e a
+  // regra continuava la (item 856). Com `.select()->count`, zero linha e erro.
+  const { error, count } = await supabase
+    .from('ip_whitelist')
+    .delete({ count: 'exact' })
+    .eq('id', id);
   if (error) throw error;
+  if (!count) throw new Error('Nenhuma regra de IP foi excluida (sem permissao ou ja removida).');
 }
