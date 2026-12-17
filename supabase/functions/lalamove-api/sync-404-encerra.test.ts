@@ -52,7 +52,7 @@ Deno.test("404 repetido encerra com EXPIRED e avisa o operador", () => {
     "o status anterior precisa ficar no metadata: 8 PICKED_UP tinham entrega registrada",
   );
   assert(
-    bloco.includes("from('alerts').insert"),
+    bloco.includes("gravarAlertaComDespacho("),
     "encerrar pedido sem avisar esconde do operador uma entrega possivelmente realizada",
   );
   assert(
