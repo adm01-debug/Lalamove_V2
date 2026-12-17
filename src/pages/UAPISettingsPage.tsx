@@ -6,6 +6,7 @@ import { useLalamoveConfigSync } from '@/hooks/useLalamoveConfig';
 import { useUAPIStatus, useUAPIUser, useUpdateToken } from '@/hooks/useUAPI';
 import { useWalletBalance } from '@/hooks/useLalamove';
 import { UapiTokenPairForm } from '@/components/lalamove/UapiTokenPairForm';
+import { UapiImportHistoricoCard } from '@/components/lalamove/UapiImportHistoricoCard';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
@@ -203,6 +204,9 @@ export default function UAPISettingsPage() {
           />
         </CardContent>
       </Card>
+
+      {/* Item 558: o importador existia só como chamada direta à edge. */}
+      <UapiImportHistoricoCard />
     </div>
   );
 }
