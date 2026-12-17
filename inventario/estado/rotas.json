@@ -503,11 +503,19 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 13,
       "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.tsx"
+        },
         {
           "nome": "useCachedStats",
           "arquivo": "src/hooks/useCachedStats.ts"
+        },
+        {
+          "nome": "useCacheRefreshHistory",
+          "arquivo": "src/hooks/useCacheViews.ts"
         },
         {
           "nome": "useCacheStats",
@@ -522,6 +530,10 @@
           "arquivo": "src/hooks/useCachedStats.ts"
         },
         {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
+        },
+        {
           "nome": "useRefreshCache",
           "arquivo": "src/hooks/useCacheViews.ts"
         },
@@ -533,14 +545,21 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "driver_stats_manager",
+        "get_user_permissions",
         "refresh_cache_view",
         "upsert_runtime_error"
       ],
       "tabelas": [
+        "cache_refresh_log",
         "cache_status",
         "delivery_metrics_cache",
-        "hourly_metrics_cache"
+        "hourly_metrics_cache",
+        "permissions",
+        "role_permissions",
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -3223,6 +3242,7 @@
         "/alerts",
         "/approvals",
         "/auth",
+        "/cache-monitoring",
         "/error-monitoring",
         "/ip-whitelist",
         "/mfa-enroll",
@@ -3262,6 +3282,12 @@
         "/ip-whitelist",
         "/risk-rules",
         "/settings/maps"
+      ]
+    },
+    "useCacheRefreshHistory": {
+      "arquivo": "src/hooks/useCacheViews.ts",
+      "rotas": [
+        "/cache-monitoring"
       ]
     },
     "useCacheStats": {
@@ -3983,6 +4009,7 @@
       "arquivo": "src/hooks/usePermissions.ts",
       "rotas": [
         "/",
+        "/cache-monitoring",
         "/error-monitoring",
         "/ip-whitelist",
         "/permissions",
