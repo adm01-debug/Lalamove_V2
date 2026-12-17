@@ -186,6 +186,26 @@ jobs:
       - name: Workflow de PR nao recebe secret privilegiado
         run: node scripts/ci/check-pr-workflow-secrets.mjs
 
+  edge-typecheck:
+    name: Deno Check das edge functions
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Deno
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v1.x
+      # Etapa 119 (M-040): os jobs de teste so exercitam as edges que tem teste, e um
+      # erro de tipo numa delas significa pedido nao criado ou rastreamento parado.
+      # `nodeModulesDir: true` porque `esm.sh/@supabase/supabase-js` resolve
+      # `npm:@supabase/realtime-js` pelo node_modules (o repo nao tem deno.json).
+      - name: deno check em todas as edges
+        run: |
+          printf '{ "nodeModulesDir": true }' > "$RUNNER_TEMP/deno.json"
+          find supabase/functions -name index.ts | sort > "$RUNNER_TEMP/edges.txt"
+          xargs deno check --config "$RUNNER_TEMP/deno.json" < "$RUNNER_TEMP/edges.txt"
+
   guards-perimetro:
     timeout-minutes: 15
     name: Guardas de perimetro (pins, invariantes, matriz edge, settings)
