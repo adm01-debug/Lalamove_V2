@@ -3,7 +3,7 @@ import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { BackButton } from '@/components/ui/back-button';
-import { OverlayStackProvider } from '@/hooks/navegacaoProviders';
+import { NavigationHistoryProvider, OverlayStackProvider } from '@/hooks/navegacaoProviders';
 import { useOverlayRegistrado } from '@/hooks/navegacao';
 
 function RotaAtual() {
@@ -48,5 +48,38 @@ describe('BackButton + overlay (UX-028)', () => {
   it('UX-023: tela raiz sem anterior nao mostra Voltar', () => {
     montar('/orders');
     expect(screen.queryByRole('button', { name: /voltar/i })).toBeNull();
+  });
+});
+
+describe('BackButton + navegacao (UX-023/034)', () => {
+  function montarRota(rota: string, label?: string) {
+    return render(
+      <MemoryRouter initialEntries={[rota]}>
+        <TooltipProvider>
+          <NavigationHistoryProvider>
+            <OverlayStackProvider>
+              <BackButton label={label} showLabel={Boolean(label)} />
+              <RotaAtual />
+            </OverlayStackProvider>
+          </NavigationHistoryProvider>
+        </TooltipProvider>
+      </MemoryRouter>,
+    );
+  }
+
+  it('nao aparece em tela raiz, sem pai no route-config', () => {
+    montarRota('/dashboard');
+    expect(screen.queryByRole('button', { name: /voltar/i })).toBeNull();
+  });
+
+  it('aparece em tela filha e volta para o pai declarado', () => {
+    montarRota('/cache-status');
+    act(() => screen.getByRole('button', { name: /voltar/i }).click());
+    expect(screen.getByTestId('rota').textContent).toBe('/settings');
+  });
+
+  it('com rotulo visivel, o leitor de tela ouve o destino', () => {
+    montarRota('/cache-status', 'Voltar para Configuracoes');
+    expect(screen.getByRole('button', { name: /voltar para configuracoes/i })).toBeTruthy();
   });
 });
