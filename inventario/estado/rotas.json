@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 215,
+    "hooks_distintos": 217,
     "problemas": 0
   },
   "rotas": [
@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 57,
+      "arquivos_lidos": 58,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -92,6 +92,10 @@
           "arquivo": "src/hooks/use-mobile.tsx"
         },
         {
+          "nome": "useLalamoveConfigured",
+          "arquivo": "src/hooks/useLalamoveConfig.ts"
+        },
+        {
           "nome": "useLalamoveStatus",
           "arquivo": "src/hooks/useLalamove.ts"
         },
@@ -118,6 +122,7 @@
       ],
       "buckets": [],
       "edges": [
+        "check-external-api",
         "lalamove-gateway",
         "lalamove-uapi",
         "route-analyzer"
@@ -1273,7 +1278,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useDownloadReceipt",
@@ -1290,6 +1295,10 @@
         {
           "nome": "useFleetSearch",
           "arquivo": "src/hooks/useLalamoveUapi.ts"
+        },
+        {
+          "nome": "useLalamoveConfigured",
+          "arquivo": "src/hooks/useLalamoveConfig.ts"
         },
         {
           "nome": "useUapiCoupons",
@@ -1310,6 +1319,7 @@
       ],
       "buckets": [],
       "edges": [
+        "check-external-api",
         "lalamove-uapi"
       ],
       "rpcs": [],
@@ -2493,8 +2503,16 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 19,
+      "arquivos_lidos": 20,
       "hooks": [
+        {
+          "nome": "useLalamoveConfigSync",
+          "arquivo": "src/hooks/useLalamoveConfig.ts"
+        },
+        {
+          "nome": "useLalamoveConfigured",
+          "arquivo": "src/hooks/useLalamoveConfig.ts"
+        },
         {
           "nome": "useLalamoveStatus",
           "arquivo": "src/hooks/useLalamove.ts"
@@ -2538,6 +2556,7 @@
       ],
       "buckets": [],
       "edges": [
+        "check-external-api",
         "lalamove-gateway",
         "lalamove-uapi"
       ],
@@ -2796,8 +2815,16 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 19,
       "hooks": [
+        {
+          "nome": "useLalamoveConfigSync",
+          "arquivo": "src/hooks/useLalamoveConfig.ts"
+        },
+        {
+          "nome": "useLalamoveConfigured",
+          "arquivo": "src/hooks/useLalamoveConfig.ts"
+        },
         {
           "nome": "useUAPIStatus",
           "arquivo": "src/hooks/useUAPI.ts"
@@ -2817,6 +2844,7 @@
       ],
       "buckets": [],
       "edges": [
+        "check-external-api",
         "lalamove-gateway",
         "lalamove-uapi"
       ],
@@ -3736,6 +3764,22 @@
       "arquivo": "src/hooks/useJobQueue.ts",
       "rotas": [
         "/job-queue"
+      ]
+    },
+    "useLalamoveConfigSync": {
+      "arquivo": "src/hooks/useLalamoveConfig.ts",
+      "rotas": [
+        "/settings/lalamove",
+        "/settings/uapi"
+      ]
+    },
+    "useLalamoveConfigured": {
+      "arquivo": "src/hooks/useLalamoveConfig.ts",
+      "rotas": [
+        "/",
+        "/lalamove-operacoes",
+        "/settings/lalamove",
+        "/settings/uapi"
       ]
     },
     "useLalamoveQuota": {

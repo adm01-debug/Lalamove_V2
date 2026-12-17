@@ -8,7 +8,7 @@ import {
 } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { resolveUapiError, isUapiSessionMissing, UAPI_SESSION_MISSING_HINT, UAPI_SESSION_MISSING_MESSAGE } from '@/lib/uapiErrors';
-import { isLalamoveConfigured } from '@/lib/lalamove-config';
+import { useLalamoveConfigured } from '@/hooks/useLalamoveConfig';
 import { parseWalletFlow } from '@/lib/lalamoveUapiPayload';
 import { parseEdgeError } from '@/lib/edge-error';
 import { qk } from '@/lib/queryKeys';
@@ -193,6 +193,8 @@ export function extractOrderPage(payload: unknown): { orders: UapiOrderSummary[]
  * do último item). A página seguinte só existe quando a atual veio cheia.
  */
 export function useUapiOrderHistory(statuses?: number[]) {
+  // Item 554: estado vem do servidor, nao do localStorage.
+  const configurada = useLalamoveConfigured();
   return useInfiniteQuery<OrderListPage, UapiError>({
     queryKey: ['uapi', 'order-history', statuses ?? 'all'],
     initialPageParam: '',
@@ -211,7 +213,7 @@ export function useUapiOrderHistory(statuses?: number[]) {
     },
     getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
     staleTime: 30_000,
-    enabled: isLalamoveConfigured(),
+    enabled: configurada,
     retry: false,
   });
 }
@@ -251,6 +253,8 @@ export interface UapiWalletTransaction {
 }
 
 export function useUapiWalletStatement(page: number, startTime?: string, endTime?: string) {
+  // Item 554: estado vem do servidor, nao do localStorage.
+  const configurada = useLalamoveConfigured();
   return useQuery<UapiList<UapiWalletTransaction>, UapiError>({
     queryKey: ['uapi', 'wallet-statement', page, startTime, endTime],
     queryFn: async () => {
@@ -276,7 +280,7 @@ export function useUapiWalletStatement(page: number, startTime?: string, endTime
     },
     placeholderData: keepPreviousData,
     staleTime: 60_000,
-    enabled: isLalamoveConfigured(),
+    enabled: configurada,
     retry: false,
   });
 }
@@ -320,6 +324,8 @@ export interface UapiCoupon {
 export const COUPONS_PAGE_SIZE = PAGE_SIZE;
 
 export function useUapiCoupons(page = 1) {
+  // Item 554: estado vem do servidor, nao do localStorage.
+  const configurada = useLalamoveConfigured();
   return useQuery<UapiList<UapiCoupon>, UapiError>({
     queryKey: ['uapi', 'coupons', page],
     queryFn: async () => {
@@ -336,7 +342,7 @@ export function useUapiCoupons(page = 1) {
       };
     },
     staleTime: 60_000,
-    enabled: isLalamoveConfigured(),
+    enabled: configurada,
     retry: false,
   });
 }
@@ -388,6 +394,8 @@ export function fleetDriverMatches(driver: RawFleetDriver, search: string): bool
 export const FLEET_PAGE_SIZE = 50;
 
 export function useUapiFleet(kind: FleetKind, search?: string) {
+  // Item 554: estado vem do servidor, nao do localStorage.
+  const configurada = useLalamoveConfigured();
   return useQuery<UapiList<UapiFleetDriver>, UapiError>({
     queryKey: ['uapi', 'fleet', kind, search ?? ''],
     queryFn: async () => {
@@ -424,7 +432,7 @@ export function useUapiFleet(kind: FleetKind, search?: string) {
       };
     },
     staleTime: 60_000,
-    enabled: isLalamoveConfigured(),
+    enabled: configurada,
     retry: false,
   });
 }
