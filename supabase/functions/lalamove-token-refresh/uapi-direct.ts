@@ -9,12 +9,12 @@
  * Funções puras de propósito: a forma da requisição é testável sem rede.
  */
 
+import { appRevision, appVersion } from '../_shared/uapiVersion.ts';
+
 const UAPI_BASE_URL = 'https://br-uapi.lalamove.com/index.php';
 const HCOUNTRY = '20000';
 const HLANG = 'pt_BR';
 const CITY_ID = '21001';
-const APP_VERSION = '5.37.0';
-const APP_REVISION = '53700';
 
 // Anti-WAF: a UAPI rejeita chamadas sem a "cara" do portal web.
 export const UAPI_HEADERS: Record<string, string> = {
@@ -45,8 +45,8 @@ export function buildUapiRefreshRequest(
     _su: `${now}ehll${Math.floor(Math.random() * 1e10)}`,
     _t: Math.floor(now / 1000).toString(),
     device_id: crypto.randomUUID(),
-    version: APP_VERSION,
-    revision: APP_REVISION,
+    version: appVersion(),
+    revision: appRevision(),
     os: 'web',
     device_type: 'web',
   });
