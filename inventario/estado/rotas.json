@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 46,
     "itens_de_menu": 48,
-    "hooks_distintos": 208,
+    "hooks_distintos": 209,
     "problemas": 0
   },
   "rotas": [
@@ -877,7 +877,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useDebouncedValue",
@@ -885,6 +885,10 @@
         },
         {
           "nome": "useExternalList",
+          "arquivo": "src/hooks/useExternalData.ts"
+        },
+        {
+          "nome": "useExternalRecord",
           "arquivo": "src/hooks/useExternalData.ts"
         },
         {
@@ -3465,6 +3469,12 @@
       ]
     },
     "useExternalList": {
+      "arquivo": "src/hooks/useExternalData.ts",
+      "rotas": [
+        "/external-data"
+      ]
+    },
+    "useExternalRecord": {
       "arquivo": "src/hooks/useExternalData.ts",
       "rotas": [
         "/external-data"
