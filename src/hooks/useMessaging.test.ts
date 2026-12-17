@@ -54,3 +54,51 @@ describe('summarizeChannelHealth', () => {
     expect(health.status).toBe('ok');
   });
 });
+
+/**
+ * Item 394: o aviso de instancia do Zapp manda no painel. Sem isso um canal
+ * caido sem trafego aparecia como "sem_dados" e nao alertava ninguem.
+ */
+describe('summarizeChannelHealth com channel.status (item 394)', () => {
+  it('canal caido fica instavel mesmo sem nenhuma mensagem', () => {
+    const health = summarizeChannelHealth([], 'whatsapp', {
+      metadata: { state: 'down', instance: 'logistica' },
+      created_at: '2026-12-17T12:00:00Z',
+    });
+    expect(health.status).toBe('instavel');
+    expect(health.reportedState).toBe('down');
+  });
+
+  it('reconectando fica atencao e nao instavel', () => {
+    const health = summarizeChannelHealth([row('sent')], 'whatsapp', {
+      metadata: { state: 'connecting' },
+      created_at: '2026-12-17T12:00:00Z',
+    });
+    expect(health.status).toBe('atencao');
+  });
+
+  it('conectado nao sobrepoe falhas do ledger', () => {
+    const health = summarizeChannelHealth(
+      [row('failed', 'whatsapp', '2026-12-12T11:00:00Z')],
+      'whatsapp',
+      { metadata: { state: 'connected' }, created_at: '2026-12-17T12:00:00Z' },
+    );
+    expect(health.status).toBe('instavel');
+    expect(health.reportedState).toBe('connected');
+  });
+
+  it('sem aviso o resumo do ledger continua igual', () => {
+    const health = summarizeChannelHealth([], 'whatsapp', null);
+    expect(health.status).toBe('sem_dados');
+    expect(health.reportedState).toBeNull();
+  });
+
+  it('sms nunca herda o estado de whatsapp', () => {
+    const health = summarizeChannelHealth([], 'sms', {
+      metadata: { state: 'down' },
+      created_at: '2026-12-17T12:00:00Z',
+    });
+    expect(health.status).toBe('sem_dados');
+    expect(health.reportedState).toBeNull();
+  });
+});

@@ -12,6 +12,7 @@
  */
 
 import { loadMessagingSettings, type ReadClient } from "./registry.ts";
+import { CHANNEL_STATES, type ChannelState } from "../../zapp-callback/payload.ts";
 
 /** Cliente minimo: leitura do registry + escrita em `alerts`. */
 export interface OpsClient {
@@ -70,6 +71,8 @@ export interface OpsAlertsResult {
   failureRate: number | null;
   stuck: number | null;
   channelDown: boolean | null;
+  /** Etapa 59: estado que o Zapp mandou por `channel.status` (null = sem aviso). */
+  channelReported?: ChannelState | null;
 }
 
 type Severity = "INFO" | "WARNING" | "CRITICAL";
@@ -82,6 +85,85 @@ export interface OpsAlertDraft {
   metadata: Record<string, unknown>;
   /** Preenchido por `raiseAlert` depois do INSERT — `send-notification` exige. */
   alertId?: string;
+}
+
+/**
+ * Etapa 59: o ultimo aviso de instancia que o Zapp mandou. O Zapp so avisa * quando a conexao muda de estado, entao "down" de horas atras continua valendo
+ * ate chegar o "connected".
+ */
+export interface ChannelStatusNotice {
+  state: ChannelState;
+  instance: string | null;
+  occurredAt: string | null;
+}
+
+/** Janela em que um aviso antigo ainda e considerado atual (2 dias). */
+export const CHANNEL_NOTICE_MAX_HOURS = 48;
+
+/**
+ * Le o ultimo `channel.status` gravado em `notification_messages` (etapa 59).
+ *
+ * O evento nao e uma mensagem, mas reusa o ledger: `event = 'channel.status'`,
+ * `status = 'queued'` (nao casa com nenhum filtro de entrega) e o estado real
+ * em `metadata.state`. Assim nao precisa de tabela nova nem de DDL.
+ */
+export async function readChannelStatusNotice(
+  client: OpsClient,
+  now: Date = new Date(),
+  maxHours: number = CHANNEL_NOTICE_MAX_HOURS,
+): Promise<ChannelStatusNotice | null> {
+  try {
+    const { data, error } = await client
+      .from("notification_messages")
+      .select("created_at,metadata")
+      .eq("event", "channel.status")
+      .eq("direction", "inbound")
+      .order("created_at", { ascending: false })
+      .limit(1);
+    if (error || !Array.isArray(data) || data.length === 0) return null;
+    const row = data[0] as { created_at?: unknown; metadata?: unknown };
+    const occurredAt = typeof row.created_at === "string" ? row.created_at : null;
+    if (!occurredAt) return null;
+    if (minutesBetween(occurredAt, now) > maxHours * 60) return null;
+    const meta = row.metadata && typeof row.metadata === "object"
+      ? (row.metadata as Record<string, unknown>)
+      : {};
+    const state = String(meta.state ?? "");
+    if (!(CHANNEL_STATES as readonly string[]).includes(state)) return null;
+    return {
+      state: state as ChannelState,
+      instance: typeof meta.instance === "string" ? meta.instance : null,
+      occurredAt,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Texto do alerta conforme o estado que o Zapp reportou (etapa 59). */
+export function channelNoticeAlert(notice: ChannelStatusNotice): OpsAlertDraft | null {
+  if (notice.state === "connected") return null;
+  const quando = notice.occurredAt ? new Date(notice.occurredAt).toISOString() : "agora";
+  if (notice.state === "down") {
+    return {
+      type: "MESSAGING_CHANNEL_DOWN",
+      severity: "CRITICAL",
+      title: "WhatsApp da logistica caiu",
+      message:
+        `O Zapp reportou a instancia${notice.instance ? ` "${notice.instance}"` : ""} como desconectada ` +
+        `(aviso de ${quando}). O motorista so recebe por SMS ate reconectar.`,
+      metadata: { state: notice.state, instance: notice.instance, reported_at: quando },
+    };
+  }
+  return {
+    type: "MESSAGING_CHANNEL_DOWN",
+    severity: "WARNING",
+    title: "WhatsApp da logistica tentando reconectar",
+    message:
+      `O Zapp reportou a instancia${notice.instance ? ` "${notice.instance}"` : ""} como "conectando" ` +
+      `(aviso de ${quando}). Se passar de alguns minutos, o canal esta instavel.`,
+    metadata: { state: notice.state, instance: notice.instance, reported_at: quando },
+  };
 }
 
 function envValue(key: string): string | null {
@@ -276,6 +358,14 @@ export async function runMessagingOpsAlerts(
     );
   }
 
+  // Etapa 59: o Zapp avisa quando a instancia cai/volta. Vale so quando a
+  // credencial existe — sem credencial o alerta de cima ja explica o canal.
+  const notice = channelDown ? null : await readChannelStatusNotice(client, now);
+  const noticeDraft = notice ? channelNoticeAlert(notice) : null;
+  if (noticeDraft) {
+    await raiseAlert(client, { ...noticeDraft, metadata: { ...noticeDraft.metadata, month } }, month, created, onCreated);
+  }
+
   const sinceIso = new Date(now.getTime() - FAILURE_WINDOW_MIN * 60_000).toISOString();
   const rows = await ledgerSince(client, sinceIso);
   const counts = rows ? settledFailureRate(rows, now) : null;
@@ -317,5 +407,5 @@ export async function runMessagingOpsAlerts(
     );
   }
 
-  return { created, budget, failureRate: rate, stuck, channelDown };
+  return { created, budget, failureRate: rate, stuck, channelDown, channelReported: notice?.state ?? null };
 }

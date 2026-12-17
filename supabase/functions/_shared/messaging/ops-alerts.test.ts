@@ -5,6 +5,8 @@ import {
   failureRate,
   monthKey,
   monthStartDay,
+  CHANNEL_NOTICE_MAX_HOURS,
+  channelNoticeAlert,
   runMessagingOpsAlerts,
   settledFailureRate,
   stuckPending,
@@ -22,6 +24,8 @@ interface FakeOptions {
   settings?: Record<string, unknown> | null;
   usage?: Array<{ cost_cents: number }>;
   ledger?: Array<{ status: string; created_at: string }>;
+  /** Item 394: ultimo aviso de instancia do Zapp (`channel.status`). */
+  channelNotices?: Array<{ created_at: string; metadata: Record<string, unknown> }>;
   openAlerts?: string[];
   inserts?: Array<Record<string, unknown>>;
 }
@@ -45,6 +49,7 @@ function fakeClient(opts: FakeOptions = {}) {
         gte: () => chain,
         lte: () => chain,
         in: () => chain,
+        order: () => chain,
         limit: () => chain,
         maybeSingle: () =>
           Promise.resolve({
@@ -69,6 +74,11 @@ function fakeClient(opts: FakeOptions = {}) {
         },
         then: (resolve: (value: unknown) => void) => {
           let rows = rowsFor(table);
+          // Item 394: a leitura do aviso de instancia filtra por `event`; sem o
+          // filtro o fake devolveria o ledger inteiro como se fosse o aviso.
+          if (table === "notification_messages" && filteredEvent) {
+            rows = (opts.channelNotices ?? []) as unknown as Array<Record<string, unknown>>;
+          }
           // O filtro de tipo do alerta aberto e o unico `.eq` que importa aqui.
           if (table === "alerts" && filteredType) {
             rows = rows.filter((row) => (row as { type?: string }).type === filteredType);
@@ -77,8 +87,10 @@ function fakeClient(opts: FakeOptions = {}) {
         },
       };
       let filteredType: string | null = null;
+      let filteredEvent: string | null = null;
       chain.eq = (column: string, value: unknown) => {
         if (table === "alerts" && column === "type") filteredType = String(value);
+        if (table === "notification_messages" && column === "event") filteredEvent = String(value);
         return chain;
       };
       return chain;
@@ -220,4 +232,76 @@ Deno.test("129: mes corrente comeca no dia 1 em UTC", () => {
   assertEquals(monthStartDay(NOW), "2026-12-01");
   assertEquals(monthKey(NOW), "2026-12");
   assertEquals(monthStartDay(new Date("2026-01-31T23:59:59.000Z")), "2026-01-01");
+});
+
+/** Item 394: aviso de instancia do Zapp (`channel.status`). */
+
+const ZAPP_OK = { ZAPP_API_URL: "https://zapp.local", ZAPP_API_KEY: "chave" };
+
+Deno.test("394: instancia caida vira alerta critico de canal", async () => {
+  const inserts: Array<Record<string, unknown>> = [];
+  const client = fakeClient({
+    settings: { ...OFF, whatsapp_provider: "zapp" },
+    channelNotices: [{ created_at: minutesAgo(5), metadata: { state: "down", instance: "logistica" } }],
+    inserts,
+  });
+  const result = await runMessagingOpsAlerts(client as never, NOW, envOf(ZAPP_OK));
+  assertEquals(result.channelReported, "down");
+  assertEquals(result.created, ["MESSAGING_CHANNEL_DOWN"]);
+  assertEquals(inserts[0].severity, "CRITICAL");
+  assertEquals((inserts[0].metadata as Record<string, unknown>).state, "down");
+});
+
+Deno.test("394: instancia reconectando e aviso, nao critico", async () => {
+  const inserts: Array<Record<string, unknown>> = [];
+  const client = fakeClient({
+    settings: { ...OFF, whatsapp_provider: "zapp" },
+    channelNotices: [{ created_at: minutesAgo(2), metadata: { state: "connecting" } }],
+    inserts,
+  });
+  const result = await runMessagingOpsAlerts(client as never, NOW, envOf(ZAPP_OK));
+  assertEquals(result.channelReported, "connecting");
+  assertEquals(inserts[0].severity, "WARNING");
+});
+
+Deno.test("394: instancia conectada nao gera alerta", async () => {
+  const inserts: Array<Record<string, unknown>> = [];
+  const client = fakeClient({
+    settings: { ...OFF, whatsapp_provider: "zapp" },
+    channelNotices: [{ created_at: minutesAgo(1), metadata: { state: "connected" } }],
+    inserts,
+  });
+  const result = await runMessagingOpsAlerts(client as never, NOW, envOf(ZAPP_OK));
+  assertEquals(result.channelReported, "connected");
+  assertEquals(result.created, []);
+  assertEquals(channelNoticeAlert({ state: "connected", instance: null, occurredAt: null }), null);
+});
+
+Deno.test("394: aviso velho demais nao vale mais", async () => {
+  const inserts: Array<Record<string, unknown>> = [];
+  const client = fakeClient({
+    settings: { ...OFF, whatsapp_provider: "zapp" },
+    channelNotices: [{
+      created_at: minutesAgo(CHANNEL_NOTICE_MAX_HOURS * 60 + 60),
+      metadata: { state: "down" },
+    }],
+    inserts,
+  });
+  const result = await runMessagingOpsAlerts(client as never, NOW, envOf(ZAPP_OK));
+  assertEquals(result.channelReported, null);
+  assertEquals(result.created, []);
+});
+
+Deno.test("394: sem credencial do Zapp o aviso nao e lido", async () => {
+  const inserts: Array<Record<string, unknown>> = [];
+  const client = fakeClient({
+    settings: { ...OFF, whatsapp_provider: "zapp" },
+    channelNotices: [{ created_at: minutesAgo(1), metadata: { state: "down" } }],
+    inserts,
+  });
+  const result = await runMessagingOpsAlerts(client as never, NOW, envOf({}));
+  assertEquals(result.channelDown, true);
+  assertEquals(result.channelReported, null);
+  // Um alerta so: o de credencial, que e a causa raiz.
+  assertEquals(result.created, ["MESSAGING_CHANNEL_DOWN"]);
 });
