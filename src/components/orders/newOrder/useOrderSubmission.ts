@@ -249,6 +249,10 @@ export function useOrderSubmission({
             ...(form.remarks.trim() && { remarks: form.remarks.trim() }),
           }],
           serviceType: form.vehicleType,
+          // Item 849: o horario agendado so ia na cotacao. Sem ele aqui a edge nao
+          // tem de onde gravar `lalamove_orders.scheduled_at`, e o lembrete ao
+          // motorista (auto-notices) e o alerta de atraso nunca disparam.
+          ...(scheduleValidation.iso && { scheduleAt: scheduleValidation.iso }),
           metadata: {
             ...(form.internalOrderId.trim() && { internalOrderId: form.internalOrderId.trim() }),
             // Etapa 36 (D1): quem está no balcão para entregar o material recebe

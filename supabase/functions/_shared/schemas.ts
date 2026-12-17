@@ -881,6 +881,9 @@ const lalamoveApiV1 = z
       quotationId: z.string().min(1, "quotationId é obrigatório"),
       isPODEnabled: z.boolean().optional(),
       serviceType: z.string().optional(),
+      // Item 849: horario agendado da coleta, no mesmo formato UTC ISO-8601 que
+      // ja vai para a cotacao. A edge grava em `lalamove_orders.scheduled_at`.
+      scheduleAt: z.string().optional(),
       sender: z
         .object({
           stopId: z.string().optional(),
