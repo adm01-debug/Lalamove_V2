@@ -18,14 +18,22 @@ export default defineConfig({
       // `github-actions` e a suite cai com ERR_MODULE_NOT_FOUND depois de
       // todos os testes passarem.
       reporter: ['text', 'json', 'html', 'lcov'],
-      // Piso medido em 05/12/2026 com o suite atual (51,46 / 40,19 / 43,46 /
-      // 49). Ratchet: so sobe. Deixar 70 aqui deixava o bloco decorativo — o
-      // vitest ignora thresholds quando a cobertura nao e coletada.
+      // Item 887: `all: true` e o que faz o numero ser o REAL do app. Sem ele
+      // o vitest so conta os arquivos que algum teste importa, e um modulo sem
+      // teste nenhum simplesmente some da conta — foi assim que o piso ficou
+      // em 51% enquanto quase metade de `src/` nao tinha cobertura.
+      all: true,
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/**/*.d.ts', 'src/**/*.test.{ts,tsx}', 'src/**/__tests__/**', 'src/test/**'],
+      // Piso medido em 17/12/2026 com `all: true` sobre todo `src/`
+      // (2.453 testes passando): 46,17 / 46,17 / 37,74 / 39,04. Ratchet: so
+      // sobe. Os valores antigos (51 / 40 / 43 / 49) foram medidos apenas sobre
+      // os arquivos ja importados por teste, por isso pareciam mais altos.
       thresholds: {
-        lines: 51,
-        functions: 40,
-        branches: 43,
-        statements: 49
+        lines: 46,
+        functions: 37,
+        branches: 39,
+        statements: 44
       }
     },
     globals: true,
