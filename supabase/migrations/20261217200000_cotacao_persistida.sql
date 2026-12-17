@@ -82,7 +82,7 @@ AS $$
   SELECT count(*)::integer FROM vencidas;
 $$;
 
-REVOKE ALL ON FUNCTION public.marcar_cotacoes_vencidas() FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.marcar_cotacoes_vencidas() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.marcar_cotacoes_vencidas() TO service_role;
 
 -- Selftest: a tabela e a policy existem e a cotacao nasce QUOTED.
