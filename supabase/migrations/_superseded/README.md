@@ -11,9 +11,9 @@ rode do zero em banco descartável (etapas 240 e 271).
 
 | Arquivo aposentado | Substituído por | No ledger de produção |
 | --- | --- | --- |
-| `20250102000002_cache_system_complete.sql` | `20261122090000_cache_system_backend.sql` | sim, sem statements |
-| `20251226000004_create_cache_views.sql` | `20261122090000_cache_system_backend.sql` | sim, sem statements |
-| `20261121201800_indices_alert_id_created_by.sql` | `20261123170000_indices_fk_faltantes.sql` | sim, sem statements |
+| `20250102000002_cache_system_complete.sql` | `20261122090000_cache_system_backend.sql` | sim, sem statements (stub `comment-only` no topo + exceção `ledger-only/comment-only` em `scripts/db-audit/migration-evidence.json`) |
+| `20251226000004_create_cache_views.sql` | `20261122090000_cache_system_backend.sql` | sim, sem statements (stub `comment-only` no topo + exceção `ledger-only/comment-only` em `scripts/db-audit/migration-evidence.json`) |
+| `20261121201800_indices_alert_id_created_by.sql` | `20261123170000_indices_fk_faltantes.sql` | sim, sem statements (stub `comment-only` no topo + exceção `ledger-only/comment-only` em `scripts/db-audit/migration-evidence.json`) |
 | `20261207120000_mfa_auditoria_corrigida.sql` | arquitetura atual: edge `mfa-session-log` (quem grava a trilha) + `20261212090000_fix_mfa_sessions_contrato.sql` (shape da tabela) | não |
 | `20261231140000_aprovacao_motorista_exige_papel.sql` | volta com versão livre, em PR própria | não (a versão no ledger é `process_job_queue_stale_attempts`) |
 | `20261231150000_etapa_do_pedido_grava_prazo.sql` | volta corrigida e com versão livre, em PR própria | não (a versão no ledger é `audit_log_insert_fechado`) |
