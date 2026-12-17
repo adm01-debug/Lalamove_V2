@@ -417,6 +417,14 @@ jobs:
       # migration nova com SECURITY DEFINER sem revoke de anon E de PUBLIC.
       - name: Guarda de least privilege nas migrations
         run: node scripts/ci/check-migrations-least-privilege.mjs
+      # Item 794: o timestamp do nome define a ordem de aplicacao. Em 18/12/2026
+      # o repo tinha 25 migrations carimbadas com 2027; uma migration criada hoje
+      # nasce "antes" delas e o deploy aplica fora de ordem. O guard reprova
+      # migration nova com carimbo no futuro (dívida antiga congelada na baseline).
+      - name: Guarda de data futura nas migrations
+        run: node scripts/ci/check-migration-data-futura.mjs
+      - name: Testes das guardas de migration
+        run: node --test scripts/ci/check-migration-data-futura.unit.mjs
 
   contract-tests:
     timeout-minutes: 30
