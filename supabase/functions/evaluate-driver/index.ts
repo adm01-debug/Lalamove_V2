@@ -555,33 +555,49 @@ serve(async (req) => {
     } else if (result.requiresManualApproval && orderId) {
       logger.log('[evaluate-driver] Creating MANUAL APPROVAL request');
       
-      const { error: queueError } = await supabase.from('driver_approval_queue').insert({
-        driver_id: driverId,
-        driver_name: evaluatedDriver.name,
-        order_id: orderId,
-        risk_score: result.riskScore,
-        risk_factors: result.riskReasons,
-        status: 'PENDING',
-        approval_priority: result.riskLevel === 'HIGH' ? 'HIGH' : result.riskLevel === 'CRITICAL' ? 'CRITICAL' : 'MEDIUM',
-        notes: result.recommendation
-      });
+      // QA-131: o indice unico `uq_driver_approval_queue_pendente`
+      // (driver_id, order_id) WHERE status='PENDING' recusava o segundo par
+      // avaliado e o erro virava so log — o gestor recebia o alerta
+      // 'aprovação necessária' repetido sem pendencia nenhuma na fila.
+      // `ignoreDuplicates` mantem a pendencia que ja existe e conta se nasceu
+      // uma nova, que e o que decide o alerta.
+      const { data: filaCriada, error: queueError } = await supabase
+        .from('driver_approval_queue')
+        .upsert({
+          driver_id: driverId,
+          driver_name: evaluatedDriver.name,
+          order_id: orderId,
+          risk_score: result.riskScore,
+          risk_factors: result.riskReasons,
+          status: 'PENDING',
+          approval_priority: result.riskLevel === 'HIGH' ? 'HIGH' : result.riskLevel === 'CRITICAL' ? 'CRITICAL' : 'MEDIUM',
+          notes: result.recommendation
+        }, {
+          onConflict: 'driver_id,order_id',
+          ignoreDuplicates: true,
+        })
+        .select('id');
 
       if (queueError) {
         logger.error('[evaluate-driver] Falha ao enfileirar aprovação manual:', queueError);
       }
 
-      const { error: approvalAlertError } = await supabase.from('alerts').insert({
-        type: 'APPROVAL_REQUIRED',
-        severity: 'WARNING',
-        title: 'Aprovação Manual Necessária',
-        message: `Motorista ${evaluatedDriver.name} (Score: ${result.riskScore.toFixed(1)}) requer aprovação manual.`,
-        driver_id: driverId,
-        order_id: orderId,
-        metadata: { riskFactors: result.riskFactors, riskReasons: result.riskReasons }
-      });
+      if (!queueError && (filaCriada?.length ?? 0) === 0) {
+        logger.log('[evaluate-driver] Aprovação já estava pendente para este motorista/pedido; alerta não repetido');
+      } else {
+        const { error: approvalAlertError } = await supabase.from('alerts').insert({
+          type: 'APPROVAL_REQUIRED',
+          severity: 'WARNING',
+          title: 'Aprovação Manual Necessária',
+          message: `Motorista ${evaluatedDriver.name} (Score: ${result.riskScore.toFixed(1)}) requer aprovação manual.`,
+          driver_id: driverId,
+          order_id: orderId,
+          metadata: { riskFactors: result.riskFactors, riskReasons: result.riskReasons }
+        });
 
-      if (approvalAlertError) {
-        logger.error('[evaluate-driver] Falha ao registrar alerta de aprovação:', approvalAlertError);
+        if (approvalAlertError) {
+          logger.error('[evaluate-driver] Falha ao registrar alerta de aprovação:', approvalAlertError);
+        }
       }
     }
 
