@@ -25,3 +25,16 @@ COMMENT ON COLUMN public.driver_approval_queue.order_id IS
 CREATE INDEX IF NOT EXISTS idx_driver_approval_queue_sem_pedido
   ON public.driver_approval_queue (driver_id, requested_at DESC)
   WHERE order_id IS NULL;
+
+-- QA-131: com `order_id` opcional, o indice unico de pendencia por par
+-- (driver_id, order_id) deixa de proteger a revisao sem pedido — em indice
+-- unico um NULL nunca e igual a outro NULL, entao dois incidentes seguidos do
+-- mesmo motorista criam duas linhas PENDING e o gestor recebe o alerta
+-- "aprovacao necessaria" repetido. `NULLS NOT DISTINCT` faz o NULL contar como
+-- valor para fins de unicidade. Provado em producao com ROLLBACK:
+-- primeiro INSERT = 1 linha, segundo = 0 (sem NULLS NOT DISTINCT os dois davam 1).
+DROP INDEX IF EXISTS public.uq_driver_approval_queue_pendente;
+
+CREATE UNIQUE INDEX uq_driver_approval_queue_pendente
+  ON public.driver_approval_queue (driver_id, order_id) NULLS NOT DISTINCT
+  WHERE status = 'PENDING';
