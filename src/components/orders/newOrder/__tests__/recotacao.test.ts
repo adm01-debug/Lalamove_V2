@@ -20,7 +20,8 @@ vi.mock('@/hooks/useContacts', () => ({
 import { useOrderSubmission } from '../useOrderSubmission';
 import { initialNewOrderForm } from '../constantes';
 
-const validacaoOk = { valid: true as const, e164: '+5541999999999', national: '(41) 99999-9999', country: 'BR' as const };
+// Item 553: celular valido agora carrega `isMobile`.
+const validacaoOk = { valid: true as const, e164: '+5541999999999', national: '(41) 99999-9999', country: 'BR' as const, isMobile: true };
 
 function montar() {
   return renderHook(() => useOrderSubmission({
