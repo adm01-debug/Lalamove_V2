@@ -10,6 +10,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { type AuthenticatorAssertion, type PasskeyClient, verifyAssertion } from "./verify.ts";
+import { pedirDesafio } from "./limite.ts";
 
 const allowedOrigins =
   Deno.env.get("ALLOWED_ORIGINS")?.split(",").map((o) => o.trim()).filter(
@@ -98,18 +99,25 @@ serve(async (req) => {
       | ({ action: "login" } & AuthenticatorAssertion);
 
     if (body.action === "challenge") {
-      const challenge = randomChallenge();
-      const { error } = await supabase.from("webauthn_challenges").insert({
-        user_id: null,
-        challenge,
-        type: "authentication",
-        expires_at: new Date(Date.now() + 5 * 60 * 1000).toISOString(),
-      });
-      if (error) {
-        console.error("[passkey-login] challenge insert:", error.message);
-        return json(req, { error: "Falha ao gerar o desafio" }, 500);
+      // Item 770: a gravacao passa pela RPC que conta os pedidos por IP; o
+      // insert direto deixava qualquer um inflar `webauthn_challenges`.
+      const pedido = await pedirDesafio(
+        (fn, args) => supabase.rpc(fn, args),
+        req,
+        randomChallenge,
+      );
+      if (pedido.status !== 200) {
+        if (pedido.status === 500) {
+          console.error("[passkey-login] challenge insert:", pedido.error);
+        }
+        return json(req, { error: pedido.error }, pedido.status);
       }
-      return json(req, { challenge, rpId, origin, timeout: 60000 });
+      return json(req, {
+        challenge: pedido.challenge,
+        rpId,
+        origin,
+        timeout: 60000,
+      });
     }
 
     // O client tipado do Supabase é profundo demais para inferência contra a
