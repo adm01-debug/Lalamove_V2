@@ -120,8 +120,8 @@ COMMENT ON FUNCTION public.auditar_decisao_da_fila() IS
 -- REPLACE preserva os grants, mas o default privilegios do Supabase entrega
 -- EXECUTE direto a `anon` — foi assim que 10 funcoes SECURITY DEFINER ficaram
 -- chamaveis pela chave publica do bundle. O arquivo precisa fechar o grant.
-REVOKE ALL ON FUNCTION public.admin_assign_user_role(uuid, public.app_role, text, timestamptz, text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.admin_assign_user_role(uuid, public.app_role, text, timestamptz, text) TO authenticated, service_role;
+REVOKE ALL ON FUNCTION public.admin_assign_user_role(p_user_id uuid, p_role public.app_role, p_notes text, p_expires_at timestamptz, p_email text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_assign_user_role(p_user_id uuid, p_role public.app_role, p_notes text, p_expires_at timestamptz, p_email text) TO authenticated, service_role;
 
 -- Trigger function: o Postgres nao permite chamar fora de um trigger, mas o
 -- REVOKE deixa o privilegio explicito.
