@@ -166,3 +166,71 @@ Deno.test("actionForErrorCode mapeia a tabela da etapa 14", () => {
   // codigo novo que o Zapp ainda nao documentou: alerta, nao chute
   assertEquals(actionForErrorCode("codigo_novo"), "alert");
 });
+/** Item 394: aviso de instancia do Zapp. */
+
+Deno.test("394: channel.status down vira escrita de canal", () => {
+  const write = parseCallback({
+    event: "channel.status",
+    state: "down",
+    instance: "logistica",
+    occurred_at: "2026-12-17T12:00:00Z",
+  });
+  assertEquals(write.ignore, false);
+  assertEquals(write.kind, "channel_status");
+  assertEquals(write.channelState, "down");
+  assertEquals(write.channelInstance, "logistica");
+  assertEquals(write.occurredAt, "2026-12-17T12:00:00Z");
+});
+
+Deno.test("394: channel.status aceita status/connected e nao exige message_id", () => {
+  const write = parseCallback({ event: "channel.status", status: "CONNECTED" });
+  assertEquals(write.ignore, false);
+  assertEquals(write.channelState, "connected");
+  assertEquals(write.providerMessageId, null);
+});
+
+Deno.test("394: channel.status com estado desconhecido e ignorado", () => {
+  const write = parseCallback({ event: "channel.status", state: "banana" });
+  assertEquals(write.ignore, true);
+  assertEquals(write.ignoreReason, "estado_de_canal_desconhecido");
+});
+
+Deno.test("394: mensagem comum sem id continua ignorada", () => {
+  const write = parseCallback({ event: "message.status", status: "sent" });
+  assertEquals(write.ignore, true);
+  assertEquals(write.ignoreReason, "sem_identificador");
+});
+/** Item 394: aviso de instancia do Zapp. */
+
+Deno.test("394: channel.status down vira escrita de canal", () => {
+  const write = parseCallback({
+    event: "channel.status",
+    state: "down",
+    instance: "logistica",
+    occurred_at: "2026-12-17T12:00:00Z",
+  });
+  assertEquals(write.ignore, false);
+  assertEquals(write.kind, "channel_status");
+  assertEquals(write.channelState, "down");
+  assertEquals(write.channelInstance, "logistica");
+  assertEquals(write.occurredAt, "2026-12-17T12:00:00Z");
+});
+
+Deno.test("394: channel.status aceita status/connected e nao exige message_id", () => {
+  const write = parseCallback({ event: "channel.status", status: "CONNECTED" });
+  assertEquals(write.ignore, false);
+  assertEquals(write.channelState, "connected");
+  assertEquals(write.providerMessageId, null);
+});
+
+Deno.test("394: channel.status com estado desconhecido e ignorado", () => {
+  const write = parseCallback({ event: "channel.status", state: "banana" });
+  assertEquals(write.ignore, true);
+  assertEquals(write.ignoreReason, "estado_de_canal_desconhecido");
+});
+
+Deno.test("394: mensagem comum sem id continua ignorada", () => {
+  const write = parseCallback({ event: "message.status", status: "sent" });
+  assertEquals(write.ignore, true);
+  assertEquals(write.ignoreReason, "sem_identificador");
+});

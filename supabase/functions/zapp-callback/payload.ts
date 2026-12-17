@@ -6,12 +6,25 @@
  * coluna de data preencher, se o evento e ignorado) fica testavel sem banco.
  */
 
-/** Etapa 96: eventos que o Zapp manda (etapas 15, 16 e 68). */
+/**
+ * Etapa 96: eventos que o Zapp manda (etapas 15, 16, 59 e 68).
+ *
+ * `channel.status` e o aviso de instancia do Zapp (etapa 59): o WhatsApp de
+ * logistica caiu ou voltou. Sem ele o Lalamove so descobria o canal morto
+ * quando a proxima mensagem falhasse, e o painel de saude mostrava "ok" por
+ * ausencia de erro.
+ */
 export const CALLBACK_EVENTS = [
   "message.status",
   "message.inbound",
   "message.outbound_manual",
+  "channel.status",
 ] as const;
+
+/** Etapa 59: estados de instancia que o Zapp reporta em `channel.status`. */
+export const CHANNEL_STATES = ["connected", "connecting", "down"] as const;
+
+export type ChannelState = (typeof CHANNEL_STATES)[number];
 
 export type CallbackEvent = (typeof CALLBACK_EVENTS)[number];
 
@@ -64,7 +77,7 @@ export interface InboundContent {
 }
 
 export interface LedgerWrite {
-  kind: "status" | "inbound" | "outbound_manual";
+  kind: "status" | "inbound" | "outbound_manual" | "channel_status";
   clientMessageId: string | null;
   providerMessageId: string | null;
   status: ProviderStatus | null;
@@ -84,6 +97,12 @@ export interface LedgerWrite {
   /** true quando o evento nao altera nada (ex.: status desconhecido). */
   ignore: boolean;
   ignoreReason?: string;
+  /**
+   * Etapa 59: preenchido so em `channel.status`. Fora do ledger de mensagens —
+   * o evento nao tem telefone nem destinatario.
+   */
+  channelState?: ChannelState | null;
+  channelInstance?: string | null;
 }
 
 function asString(value: unknown): string | null {
@@ -158,6 +177,33 @@ export function parseCallback(payload: unknown): LedgerWrite {
   const sequence = asNumber(data.sequence);
 
   if (!event) return { ...vazio, ignoreReason: "evento_ausente" };
+
+  // Etapa 59: aviso de instancia nao tem mensagem nem telefone — o gate de
+  // identificador abaixo o descartaria.
+  if (event === "channel.status") {
+    const rawState = asString(data.state ?? data.status ?? data.channel_status)?.toLowerCase();
+    const state = (CHANNEL_STATES as readonly string[]).includes(rawState ?? "")
+      ? (rawState as ChannelState)
+      : null;
+    if (!state) {
+      return { ...vazio, occurredAt, ignoreReason: "estado_de_canal_desconhecido" };
+    }
+    return {
+      kind: "channel_status",
+      clientMessageId: null,
+      providerMessageId: null,
+      status: null,
+      errorCode: asString(data.code ?? data.error_code),
+      occurredAt,
+      sequence,
+      bodyPreview: null,
+      inbound: null,
+      ignore: false,
+      channelState: state,
+      channelInstance: asString(data.instance ?? data.instance_name ?? data.channel),
+    };
+  }
+
   if (!clientMessageId && !providerMessageId) {
     return { ...vazio, ignoreReason: "sem_identificador" };
   }

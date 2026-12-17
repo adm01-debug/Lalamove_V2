@@ -453,6 +453,48 @@ webhooks:
         '200':
           description: Gravado no ledger como `direction=outbound` com `role=operator`.
 
+  channel.status:
+    post:
+      tags: [callbacks]
+      operationId: onChannelStatus
+      summary: Instancia do WhatsApp caiu ou reconectou (item 394)
+      description: |
+        Gravado em `notification_messages` com `event=channel.status` e o estado real
+        em `metadata.state`. Sem credencial do Zapp configurada, a falta de credencial
+        tem precedencia no alerta por ser a causa raiz.
+      parameters:
+        - $ref: '#/components/parameters/Assinatura'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [event, data]
+              properties:
+                event:
+                  type: string
+                  const: channel.status
+                data:
+                  type: object
+                  properties:
+                    state:
+                      type: string
+                      enum: [connected, connecting, down]
+                    status:
+                      type: string
+                      description: 'Alternativa a `state`, caso o Zapp use o nome do campo status.'
+                    instance:
+                      type: string
+                    occurred_at:
+                      type: string
+                      format: date-time
+      responses:
+        '200':
+          description: Gravado; estado `down` gera alerta critico MESSAGING_CHANNEL_DOWN.
+        '401':
+          description: Assinatura invalida.
+
 components:
   securitySchemes:
     BearerAuth:
