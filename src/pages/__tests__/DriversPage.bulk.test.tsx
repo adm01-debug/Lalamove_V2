@@ -28,6 +28,12 @@ vi.mock('@/hooks/useDrivers', () => ({
   restaurarEstadoMotorista: restaurarSpy,
 }));
 
+// A pagina consulta o papel para decidir se oferece "Editar dados" (RLS de UPDATE
+// em drivers e de manager/admin); aqui basta nao ter papel nenhum.
+vi.mock('@/hooks/usePermissions', () => ({
+  usePermissions: () => ({ hasRole: () => false, isAdmin: () => false, isLoading: false }),
+}));
+
 vi.mock('@/hooks/useGlobalUndo', () => ({
   showUndoToast: (_id: string, _msg: string, fn: () => Promise<void>) => { undoRegistrado.fn = fn; },
 }));
