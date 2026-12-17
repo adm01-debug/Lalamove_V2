@@ -1,5 +1,5 @@
 id,item,simbolos,destino,estado
-A1,"Indicador de conexão no cabeçalho","OfflineStatusBadge@src/components/pwa/OfflineIndicator.tsx:86","src/components/layout/Header.tsx (faixa de ações, ao lado de HeaderNotifications)","pendente"
+A1,"Indicador de conexão no cabeçalho","OfflineStatusBadge@src/components/pwa/OfflineIndicator.tsx:86","src/components/layout/Header.tsx (faixa de ações)","RECLASSIFICADO PARA B — o app já avisa offline com banner fixo no topo (src/App.tsx:148 monta OfflineIndicator, que renderiza o banner em OfflineIndicator.tsx:12-25); um badge no header mostraria a mesma informação ao mesmo tempo"
 A2,"Excluir log de erro","useDeleteErrorLog@src/hooks/useErrorLogs.ts:114","src/pages/ErrorMonitoringPage.tsx (ErrorRow, grupo de botões)","pendente"
 A3,"Detalhe do registro externo","useExternalRecord@src/hooks/useExternalData.ts:69","src/pages/ExternalDataPage.tsx (coluna de ação + Dialog)","pendente"
 A4,"Perfil do motorista lê do banco e mostra última avaliação","useDriver@src/hooks/useDrivers.ts:292 useLatestDriverEvaluation@src/hooks/useDriverEvaluations.ts:78","src/components/drivers/DriverProfileModal.tsx + DriverProfileTabs.tsx","pendente"

@@ -48,9 +48,15 @@ morto**: 233 são tipos/interfaces e boa parte dos 333 valores é função chama
 `export` é que é supérfluo). O recorte que de fato nunca executa está nos itens A abaixo e nos C
 registrados no CSV.
 
-## 4. Itens A — feature perdida (9)
+## 4. Itens A — feature perdida (9 levantados, 6 para ligar)
 
-[`itens-a.csv`](itens-a.csv). Dois não são para ligar sem decisão do dono:
+[`itens-a.csv`](itens-a.csv). Três não viram religação:
+
+- **A1 (indicador de conexão no cabeçalho)** — RECLASSIFICADO PARA B na verificação. O comentário do
+  componente (`src/components/pwa/OfflineIndicator.tsx:84`, "Status badge for header/nav") sugere o header,
+  e o header de fato não tem indicador nenhum — mas o app já avisa: `src/App.tsx:148` monta
+  `OfflineIndicator`, que renderiza um banner fixo no topo quando offline
+  (`src/components/pwa/OfflineIndicator.tsx:12-25`). Ligar o badge duplicaria o aviso.
 
 - **A8 (preferências offline em IndexedDB)** — BLOQUEADO. Ligar `useOfflineSettings` cria uma sexta cópia
   de preferências ao lado do `localStorage` de `useSoundSettings`, `usePushNotifications`,
@@ -62,7 +68,7 @@ registrados no CSV.
   `refetchInterval` de 15 s que o hook órfão previa (`src/hooks/useLalamove.ts:141`) consome quota da API
   Lalamove por pedido aberto — decisão de custo é do dono.
 
-Os outros sete (A1–A7) são religação de ponta a ponta sem DDL, sem segredo e sem custo novo.
+Os outros seis (A2–A7) são religação de ponta a ponta sem DDL, sem segredo e sem custo novo.
 
 ## 5. NÃO VERIFICADO
 
