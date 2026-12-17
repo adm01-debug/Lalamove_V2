@@ -9,6 +9,8 @@ import { useCacheStats, useCacheViews, useRefreshCache, CacheView } from '@/hook
 import { useCachedStats, useDashboardSummary, useTopDrivers } from '@/hooks/useCachedStats';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useState } from 'react';
+import { usePermissions } from '@/hooks/usePermissions';
+import { CacheRefreshHistoryCard } from './cacheMonitoring/CacheRefreshHistoryCard';
 import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -61,6 +63,11 @@ function valorDaMetrica(valor: number, metrica: MetricaTop): string {
 }
 
 export function CacheMonitoringPage() {
+  // A policy "Admins read cache refresh log" (migration 20261123150000) so deixa
+  // admin ler `cache_refresh_log`, e esta rota e de manager (src/App.tsx:179):
+  // sem o gate o card apareceria vazio para o manager sem explicar por que.
+  const { isAdmin } = usePermissions();
+  const ehAdmin = isAdmin();
   const { data: stats, isLoading: statsLoading, isError: statsFailed, error: statsError, refetch } = useCacheStats();
   const { data: views, isLoading: viewsLoading } = useCacheViews();
   const { data: cachedData } = useCachedStats();
@@ -209,6 +216,8 @@ export function CacheMonitoringPage() {
           <Progress value={healthPercentage} className="h-3" />
         </CardContent>
       </Card>
+
+      {ehAdmin && <CacheRefreshHistoryCard />}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {statsFailed ? (
