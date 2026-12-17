@@ -72,7 +72,7 @@ BEGIN
       lalamove_id, customer_name, pickup_address, delivery_address,
       scheduled_at, estimated_delivery, actual_delivery, status
     ) VALUES (
-      'MIG-20270109090000-SELFTEST', 'selftest', 'A', 'B',
+      'MIG-20270109140000-SELFTEST', 'selftest', 'A', 'B',
       now() + interval '2 hours', now() + interval '2 hours', now(), 'COMPLETED'
     )
     RETURNING delay_minutes INTO v_delay;
