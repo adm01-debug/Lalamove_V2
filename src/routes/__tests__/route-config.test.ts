@@ -12,6 +12,7 @@ import {
   ALIASES_DE_ROTA,
 } from '../route-config';
 import { sectionConfig } from '@/components/ui/breadcrumb-config';
+import { ROLE_ORDER } from '@/lib/roles';
 
 const ROTAS_PUBLICAS = [
   '/auth',
