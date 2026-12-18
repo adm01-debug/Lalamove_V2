@@ -153,24 +153,22 @@ export function GeocodingTab() {
           {!recolherSugestoes &&
             endereco.trim().length >= 3 &&
             autocomplete.suggestions.length > 0 && (
-              <div
-                className="rounded-md border divide-y"
-                role="list"
-                aria-label="Sugestões de endereço"
-              >
+              <ul className="rounded-md border divide-y" aria-label="Sugestões de endereço">
                 {autocomplete.suggestions.map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    role="listitem"
-                    className="w-full text-left px-3 py-2 hover:bg-muted text-sm"
-                    onClick={() => escolherSugestao(s.id, s.main_text || s.secondary_text)}
-                  >
-                    <span className="block font-medium">{s.main_text}</span>
-                    <span className="block text-xs text-muted-foreground">{s.secondary_text}</span>
-                  </button>
+                  <li key={s.id}>
+                    <button
+                      type="button"
+                      className="w-full text-left px-3 py-2 hover:bg-muted text-sm"
+                      onClick={() => escolherSugestao(s.id, s.main_text || s.secondary_text)}
+                    >
+                      <span className="block font-medium">{s.main_text}</span>
+                      <span className="block text-xs text-muted-foreground">
+                        {s.secondary_text}
+                      </span>
+                    </button>
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
 
           {detalhe && (
