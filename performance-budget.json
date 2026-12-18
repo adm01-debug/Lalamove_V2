@@ -1,8 +1,9 @@
 {
   "budgets": {
     "initial-js": {
-      "maxKB": 441.8,
-      "description": "Medido em 2026-12-07 (426,7 KB gzip) + 1 KB de folga. Regerado em 2026-12-15 no resgate #1197 (medicao local do build com o codigo parcial recuperado): 432,8 KB gzip medidos; teto = medido + 1 KB. Regerado em 2026-12-15 na main (06ee70a8) com build limpo (`npm ci` + `npm run build`): 438,6 KB gzip, mesmo numero do CI (run 49557973684); teto = 438,6 medido + 1 KB. Regerado em 2026-12-18 (main 79310009): o build local mede 440,8 KB gzip (o teto anterior de 439,6 reprovava as PRs #1554 e #1556 no CI com 439,7 KB); teto = 440,8 medido + 1 KB."
+      "maxKB": 443.1,
+      "description": "Medido em 2026-12-07 (426,7 KB gzip) + 1 KB de folga. Regerado em 2026-12-15 no resgate #1197 (medicao local do build com o codigo parcial recuperado): 432,8 KB gzip medidos; teto = medido + 1 KB. Regerado em 2026-12-15 na main (06ee70a8) com build limpo (`npm ci` + `npm run build`): 438,6 KB gzip, mesmo numero do CI (run 49557973684); teto = 438,6 medido + 1 KB. Regerado em 2026-12-18 (main 79310009): o build local mede 440,8 KB gzip (o teto anterior de 439,6 reprovava as PRs #1554 e #1556 no CI com 439,7 KB); teto = 440,8 medido + 1 KB.",
+      "descricao": "JS inicial do entry (medido 442.1 KB na main pos #1556; novo recurso do item 628) + 1 KB"
     },
     "initial-css": {
       "maxKB": 21.7,
