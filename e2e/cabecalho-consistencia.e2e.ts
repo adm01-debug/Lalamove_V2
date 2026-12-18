@@ -39,7 +39,7 @@ for (const rota of AMOSTRA) {
     const cabecalho = page.locator('[data-titulo-da-rota]');
     await expect(cabecalho).toHaveText(rota.label);
 
-    const voltar = page.getByRole('button', { name: /^Voltar para / });
+    const voltar = page.getByRole('link', { name: /^Voltar para / });
     if (rota.temPai) {
       await expect(voltar).toHaveCount(1);
     } else {
