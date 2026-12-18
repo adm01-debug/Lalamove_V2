@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "76be082bcae8f039ef1f38c924f3f9c7183e59ab",
+  "commit": "41d65c21c9101d59777741cd6a78997fbfcdc26d",
   "branch": "main",
-  "data_commit": "2026-12-18T18:49:23-03:00",
+  "data_commit": "2026-12-18T18:57:27-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "41d65c2",
+    "data": "2026-12-18",
+    "assunto": "test(e2e): mede a duracao da troca de tela nas 5 rotas mais usadas (item 632 / UX-078) (#1563)"
+   },
    {
     "sha": "76be082",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "b45f1ed",
     "data": "2026-12-18",
     "assunto": "docs(navegacao): cria docs/agentes/navegacao.md e cita no AGENTS.md (item 682) (#1546)"
-   },
-   {
-    "sha": "393a0da",
-    "data": "2026-12-18",
-    "assunto": "test(navegacao): cobre o helper de estado na URL useSearchParamsState (item 659) (#1545)"
    }
   ],
-  "arquivos_mudados_7d": 2204,
+  "arquivos_mudados_7d": 2205,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 109
+    "mudancas": 108
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 65
+    "mudancas": 64
    },
    {
     "pasta": "inventario/estado/rotas.json",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
@@ -278,10 +278,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/orders/newOrder/useOrderSubmission.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/ui/back-button.tsx",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/restore-drill-stub.sql",
     "mudancas": 5
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2172,
-  "arquivos_codigo": 1526,
-  "linhas_codigo": 223105,
+  "arquivos_total": 2173,
+  "arquivos_codigo": 1527,
+  "linhas_codigo": 223218,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 607,
+  "testes": 608,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -397,6 +397,10 @@
   "e2e/mobile-shell.e2e.ts": {
    "arquivos": 1,
    "linhas": 139
+  },
+  "e2e/navegacao-desempenho.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 113
   },
   "e2e/navegacao-movimento.e2e.ts": {
    "arquivos": 1,
@@ -691,7 +695,7 @@
  ],
  "qualidade": {
   "any": 164,
-  "console_log": 460,
+  "console_log": 461,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,

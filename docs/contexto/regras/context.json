@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "76be082bcae8f039ef1f38c924f3f9c7183e59ab",
+  "sha": "41d65c21c9101d59777741cd6a78997fbfcdc26d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-18 21:51 UTC",
-  "files_total": 2150,
-  "code_files": 1888,
-  "code_lines": 255815
+  "generated_at": "2026-12-18 21:57 UTC",
+  "files_total": 2151,
+  "code_files": 1889,
+  "code_lines": 255928
  },
  "version": "1.3.2",
- "facts_hash": "110b7489c23aa1b8",
+ "facts_hash": "0fa7e60730ace751",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -210,7 +210,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 889,
+   ".ts": 890,
    ".tsx": 491,
    ".sql": 361,
    ".mjs": 140,
@@ -23736,8 +23736,8 @@
   },
   {
    "module": "e2e",
-   "files": 30,
-   "lines": 2621,
+   "files": 31,
+   "lines": 2734,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -23776,6 +23776,7 @@
     "e2e/login-lockout.e2e.ts",
     "e2e/mfa.e2e.ts",
     "e2e/mobile-shell.e2e.ts",
+    "e2e/navegacao-desempenho.e2e.ts",
     "e2e/navegacao-movimento.e2e.ts",
     "e2e/navegacao-voltar.e2e.ts",
     "e2e/navegacao.e2e.ts",
@@ -78620,6 +78621,25 @@
     "timeout: 30_000,"
    ]
   },
+  "e2e/navegacao-desempenho.e2e.ts": {
+   "path": "e2e/navegacao-desempenho.e2e.ts",
+   "lines": 113,
+   "params": [
+    {
+     "name": "LIMITE_MS",
+     "value": "2500"
+    }
+   ],
+   "rule_comments": [
+    "do teste (run 50393898409). O limite de 2500 ms ja absorve a variacao"
+   ],
+   "temporal": [
+    "await expect(page.locator('#primary-nav')).toBeVisible({ timeout: 30_000 });",
+    "await expect(page.locator('[data-titulo-da-rota]')).toBeVisible({ timeout: 30_000 });",
+    "test.describe.configure({ timeout: 120_000 });",
+    "{ timeout: 10_000 },"
+   ]
+  },
   "e2e/navegacao-movimento.e2e.ts": {
    "path": "e2e/navegacao-movimento.e2e.ts",
    "lines": 105,
@@ -118173,10 +118193,19 @@
   }
  },
  "git": {
-  "sha": "76be082bcae8f039ef1f38c924f3f9c7183e59ab",
+  "sha": "41d65c21c9101d59777741cd6a78997fbfcdc26d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "41d65c2",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "test(e2e): mede a duracao da troca de tela nas 5 rotas mais usadas (item 632 / UX-078) (#1563)",
+    "files": [
+     "e2e/navegacao-desempenho.e2e.ts"
+    ]
+   },
    {
     "sha": "76be082",
     "date": "2026-12-18",
@@ -118540,27 +118569,12 @@
      "src/pages/PermissionsPage.tsx",
      "src/pages/__tests__/PermissionsPage.cardsTeclado.test.tsx"
     ]
-   },
-   {
-    "sha": "dbb9244",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(webhooks): painel de configuracao do webhook Lalamove com registro e autoteste (item 697) (#1533)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "inventario/estado/rotas.json",
-     "src/components/webhooks/WebhookConfigPanel.tsx",
-     "src/components/webhooks/__tests__/WebhookConfigPanel.test.tsx",
-     "src/lib/lalamoveWebhookUrl.ts",
-     "src/lib/queryKeys.ts",
-     "src/pages/WebhooksPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    7
+    6
    ],
    [
     "src/components/layout/Sidebar.tsx",
@@ -118568,10 +118582,6 @@
    ],
    [
     "src/components/layout/Header.tsx",
-    4
-   ],
-   [
-    "inventario/estado/rotas.json",
     4
    ],
    [
@@ -118592,6 +118602,10 @@
    ],
    [
     "docs/agentes/navegacao.md",
+    3
+   ],
+   [
+    "inventario/estado/rotas.json",
     3
    ],
    [
@@ -118631,11 +118645,11 @@
     2
    ],
    [
-    "src/components/layout/__tests__/AppLayout.remontagem.test.tsx",
+    "e2e/navegacao-desempenho.e2e.ts",
     1
    ],
    [
-    "src/components/layout/IndicadorItemAtivo.tsx",
+    "src/components/layout/__tests__/AppLayout.remontagem.test.tsx",
     1
    ]
   ]
