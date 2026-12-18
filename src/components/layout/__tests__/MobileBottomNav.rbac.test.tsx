@@ -54,3 +54,29 @@ describe('MobileBottomNav — RBAC (etapa 258)', () => {
     expect(screen.getByText('Motoristas')).toBeTruthy();
   });
 });
+describe('gaveta Mais derivada do sidebar-config (item 138)', () => {
+  it('traz todas as telas do menu com rotulo, icone e papel da fonte unica', async () => {
+    const { menuCategories } = await import('@/components/layout/sidebar-config');
+    const { moreMenuItems } = await import('@/components/layout/MobileBottomNav');
+    const doMenu = menuCategories.flatMap((c) => c.items.map((i) => i.path));
+    expect(moreMenuItems.map((i) => i.path)).toEqual(doMenu);
+
+    roles = ['manager'];
+    renderNav();
+    fireEvent.click(screen.getByText('Mais'));
+    // Telas que a lista manual escondia no celular.
+    expect(await screen.findByText('Operações Lalamove')).toBeTruthy();
+    expect(screen.getByText('Contatos')).toBeTruthy();
+    expect(screen.getByText('Config. Alertas')).toBeTruthy();
+  });
+
+  it('viewer nao recebe na gaveta tela que exige papel maior', async () => {
+    roles = ['viewer'];
+    renderNav();
+    fireEvent.click(screen.getByText('Mais'));
+    expect(await screen.findByText('Mapa ao Vivo')).toBeTruthy();
+    for (const restrito of ['Operações Lalamove', 'Contatos', 'Config. Alertas', 'Webhooks']) {
+      expect(screen.queryByText(restrito), restrito).toBeNull();
+    }
+  });
+});

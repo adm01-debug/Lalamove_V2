@@ -2,10 +2,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, 
   Package, 
-  Users, 
   Shield, 
   Bell, 
-  Map,
   MoreHorizontal,
   Search,
   X,
@@ -45,7 +43,8 @@ const roleByPath: Record<string, AppRole | undefined> = (() => {
   const map: Record<string, AppRole | undefined> = {};
   for (const category of menuCategories) {
     for (const item of category.items) {
-      if (item.requiredRole) map[item.path] = item.requiredRole;
+      const role = item.requiredRole ?? category.requiredRole;
+      if (role) map[item.path] = role;
     }
   }
   return map;
@@ -63,24 +62,22 @@ interface MoreMenuItem {
   category: string;
 }
 
-const moreMenuItems: MoreMenuItem[] = [
-  // Operações
-  { id: 'incidents', label: 'Incidentes', icon: Shield, path: '/incidents', category: 'Operações', requiredRole: 'operator' },
-  { id: 'evaluations', label: 'Avaliações', icon: Users, path: '/evaluations', category: 'Operações', requiredRole: 'operator' },
-  { id: 'risk-rules', label: 'Regras de Risco', icon: Shield, path: '/risk-rules', category: 'Operações', requiredRole: 'manager' },
-  
-  // Analytics
-  { id: 'metrics', label: 'Métricas', icon: LayoutDashboard, path: '/metrics', category: 'Analytics' },
-  { id: 'delivery-metrics', label: 'Métricas Entregas', icon: Package, path: '/delivery-metrics', category: 'Analytics' },
-  { id: 'sla', label: 'Dashboard SLA', icon: LayoutDashboard, path: '/sla', category: 'Analytics' },
-  { id: 'heatmap', label: 'Mapa de Calor', icon: Map, path: '/heatmap', category: 'Analytics' },
-  { id: 'reports', label: 'Relatórios', icon: Package, path: '/reports', category: 'Analytics' },
-  
-  // Configurações
-  { id: 'alert-config', label: 'Config. Alertas', icon: Bell, path: '/alert-configurations', category: 'Sistema', requiredRole: 'manager' },
-  { id: 'webhooks', label: 'Webhooks', icon: Package, path: '/webhooks', category: 'Sistema', requiredRole: 'manager' },
-  { id: 'settings', label: 'Configurações', icon: LayoutDashboard, path: '/settings', category: 'Sistema' },
-];
+/**
+ * UX-007 (item 138): a gaveta "Mais" tinha tabela propria e escondia 12 telas do
+ * menu (Operacoes Lalamove, Contatos, Mapa ao Vivo...). Agora ela e derivada da
+ * fonte unica: tudo que esta no `sidebar-config` entra, com o rotulo, o icone e o
+ * papel de la — nova tela no menu aparece no celular sem tocar neste arquivo.
+ */
+export const moreMenuItems: MoreMenuItem[] = menuCategories.flatMap((category) =>
+  category.items.map((item) => ({
+    id: item.id,
+    label: item.label,
+    icon: item.icon,
+    path: item.path,
+    category: category.label,
+    requiredRole: requiredRoleFor(item.path, item.requiredRole ?? category.requiredRole),
+  })),
+);
 
 export function MobileBottomNav() {
   const location = useLocation();
@@ -250,34 +247,8 @@ export function MobileBottomNav() {
           </DrawerHeader>
           
           <div className="overflow-y-auto px-4 py-4 space-y-6">
-            {/* Quick actions */}
-            <div className="flex gap-2">
-              {can('operator') && (
-                <Button
-                  variant="outline"
-                  className="flex-1 h-12"
-                  onClick={() => {
-                    setMoreOpen(false);
-                    navigate('/drivers');
-                  }}
-                >
-                  <Users className="h-4 w-4 mr-2" />
-                  Motoristas
-                </Button>
-              )}
-              <Button
-                variant="outline"
-                className="flex-1 h-12"
-                onClick={() => {
-                  setMoreOpen(false);
-                  navigate('/map');
-                }}
-              >
-                <Map className="h-4 w-4 mr-2" />
-                Mapa ao Vivo
-              </Button>
-            </div>
-            
+            {/* Item 138: os atalhos fixos de Motoristas/Mapa sairam — agora o
+                menu derivado ja traz as duas telas (com papel e icone da fonte). */}
             {/* Grouped menu items */}
             {Object.entries(groupedMenuItems).map(([category, items]) => (
               <div key={category}>
