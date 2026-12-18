@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 4cf9771db67d26ef4e8600f296341063cdf821d0b89dad363f54f7d9977bf40e)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 fd88b9d3881211822762b222abed825f9925ecf98752082b2c9d06e5931e5fac)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -310,15 +310,6 @@ const geoGatewayV1 = z.discriminatedUnion("action", [
     radius_m: z.number().int().min(1).max(50).optional(),
     provider: geoProvider,
   }),
-  // Etapa 38: Address Validation. Google-only (o Mapbox não tem equivalente; o gateway
-  // devolve 501 quando o provedor ativo é o Mapbox).
-  z.object({
-    action: z.literal("validate"),
-    address: z.string().min(3).max(300),
-    region: z.string().length(2).optional(),
-    language: z.string().min(2).max(5).optional(),
-    provider: geoProvider,
-  }),
   // Mapbox-only: pass-through validado só no essencial (a tela /map-tools já monta o body)
   z.object({ action: z.literal("isochrone"), lat: z.number(), lng: z.number() })
     .passthrough(),
@@ -506,10 +497,6 @@ const externalCompaniesV1 = z.discriminatedUnion("action", [
     action: z.literal("search_address"),
     search: z.string().optional().nullable(),
     limit: z.number().int().positive().max(200).default(20),
-  }),
-  z.object({
-    action: z.literal("schema"),
-    table: externalCompaniesTable,
   }),
   z.object({ action: z.literal("stats") }),
 ]);
