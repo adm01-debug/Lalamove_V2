@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 17,
     "itens_de_menu": 46,
-    "hooks_distintos": 232,
+    "hooks_distintos": 233,
     "problemas": 0
   },
   "rotas": [
@@ -1789,7 +1789,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 59,
+      "arquivos_lidos": 60,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1885,6 +1885,7 @@
       "rpcs": [
         "get_user_permissions",
         "listar_operadores_mensagem",
+        "registrar_eventos_navegacao",
         "upsert_runtime_error"
       ],
       "tabelas": [
@@ -3129,7 +3130,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useContractV1SunsetReadiness",
@@ -3148,14 +3149,23 @@
           "arquivo": "src/hooks/useQueryTelemetry.ts"
         },
         {
+          "nome": "useNavegacaoVisaoGeral",
+          "arquivo": "src/hooks/useNavegacaoVisaoGeral.ts"
+        },
+        {
           "nome": "useQueryTelemetry",
           "arquivo": "src/hooks/useQueryTelemetry.ts"
+        },
+        {
+          "nome": "useSearchParamsState",
+          "arquivo": "src/hooks/useSearchParamsState.ts"
         }
       ],
       "buckets": [],
       "edges": [],
       "rpcs": [
         "get_contract_v1_sunset_readiness",
+        "navegacao_visao_geral",
         "upsert_runtime_error"
       ],
       "tabelas": [
@@ -4165,6 +4175,12 @@
         "/settings/messaging"
       ]
     },
+    "useNavegacaoVisaoGeral": {
+      "arquivo": "src/hooks/useNavegacaoVisaoGeral.ts",
+      "rotas": [
+        "/telemetria"
+      ]
+    },
     "useNewOrderController": {
       "arquivo": "src/components/orders/newOrder/useNewOrderController.ts",
       "rotas": [
@@ -4505,7 +4521,8 @@
         "/reports",
         "/reports/advanced",
         "/roles",
-        "/settings/messaging"
+        "/settings/messaging",
+        "/telemetria"
       ]
     },
     "useSecurityPushNotifications": {
