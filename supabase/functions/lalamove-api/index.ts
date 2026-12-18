@@ -36,6 +36,8 @@ import { enfileirarNotificacao } from "../lalamove-webhook/notificationQueue.ts"
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
+// Cidade da operacao: Brasilia. Mesmo id que a sessao UAPI usa (`CITY_ID`).
+const CITY_ID = '21001';
 const LALAMOVE_API_KEY = Deno.env.get('LALAMOVE_API_KEY');
 const LALAMOVE_API_SECRET = Deno.env.get('LALAMOVE_API_SECRET');
 const LALAMOVE_BASE_URL = (Deno.env.get('LALAMOVE_BASE_URL') || 'https://rest.lalamove.com').replace(/\/+$/, '');
@@ -538,6 +540,18 @@ let lastError = '';
 // GET /v3/cities — field is "services" NOT "serviceTypes"
 async function getCities() {
   return lalamoveRequest('GET', '/cities');
+}
+
+// ========== Conta (gateway `user`/`vehicles`/`service_areas`) ==========
+// Antes essas tres rotas iam para a lalamove-uapi como `user-info`/`city-info`,
+// duas acoes removidas no #1414 (o servidor nao escreve mais pela UAPI). A v3
+// tem o mesmo dado: /v3/customers e /v3/cities/{id}/vehicles.
+async function getUserInfo() {
+  return lalamoveRequest('GET', '/customers');
+}
+
+async function getCityInfo() {
+  return lalamoveRequest('GET', `/cities/${CITY_ID}/vehicles`);
 }
 
 // ========== Quotations (Doc Section 3) ==========
@@ -1313,7 +1327,8 @@ serve(async (req) => {
       cities: ['viewer'],
       'get-order': ['viewer'],
       'fetch-order': ['viewer'],
-      'get-quotation': ['viewer'],
+      'user-info': ['viewer'],
+      'city-info': ['viewer'],
       'get-driver': ['viewer'],
       quotation: ['operator'],
       order: ['operator'],
@@ -1388,17 +1403,14 @@ serve(async (req) => {
         await persistirCotacao(req, body as unknown as QuotationRequest, result);
         break;
 
-      case 'get-quotation': {
-        const qId = (body.quotationId as string | undefined) ?? null;
-        if (!qId) {
-          return new Response(
-            JSON.stringify({ error: 'quotationId is required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
-        }
-        result = await getQuotation(qId);
+      // --- Conta (gateway `user`/`vehicles`/`service_areas`) ---
+      case 'user-info':
+        result = await getUserInfo();
         break;
-      }
+
+      case 'city-info':
+        result = await getCityInfo();
+        break;
 
       // --- Orders ---
       case 'order': {
@@ -2214,7 +2226,8 @@ serve(async (req) => {
             error: 'Invalid action',
             availableActions: [
               'cities',
-              'quotation', 'get-quotation',
+              'user-info', 'city-info',
+              'quotation',
               'order', 'get-order', 'fetch-order', 'fetch-orders-bulk', 'edit-order', 'cancel',
               'priority-fee',
               'get-driver', 'change-driver',
