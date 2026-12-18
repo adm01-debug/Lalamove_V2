@@ -64,7 +64,22 @@ export function EditDialog({
 }: EditDialogProps) {
   return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-2xl">
+        <DialogContent
+          className="max-w-2xl"
+          /* QA-155: quando a pagina manda corrigir um canal pendente, o foco fica
+             com o campo desse canal. Sem `autoFocus`: o eslint
+             (jsx-a11y/no-autofocus) reprova, e o Radix reverte o foco para o
+             titulo depois de aplicar o dele. */
+          onOpenAutoFocus={
+            focoInicial
+              ? (evento) => {
+                  evento.preventDefault();
+                  const sufixo = focoInicial === 'email' ? 'emails' : focoInicial;
+                  document.getElementById(`${uid}-${sufixo}`)?.focus();
+                }
+              : undefined
+          }
+        >
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <div className="p-2 rounded-lg bg-primary/10">
@@ -109,9 +124,6 @@ export function EditDialog({
                 </Label>
                 <Input
                   id={`${uid}-whatsapp`}
-                  /* QA-155: o aviso de canal sem destino abre aqui; o dialogo
-                     tem de focar este campo, nao o primeiro elemento do titulo. */
-                  autoFocus={focoInicial === 'whatsapp'}
                   value={whatsapp}
                   onChange={(e) => onWhatsappChange(e.target.value)}
                   placeholder="5511999999999, 120363000000000000@g.us"
@@ -138,7 +150,6 @@ export function EditDialog({
                 </Label>
                 <Input
                   id={`${uid}-emails`}
-                  autoFocus={focoInicial === 'email'}
                   value={emails}
                   onChange={(e) => onEmailsChange(e.target.value)}
                   placeholder="email@empresa.com"
@@ -153,7 +164,6 @@ export function EditDialog({
                 </Label>
                 <Input
                   id={`${uid}-slack`}
-                  autoFocus={focoInicial === 'slack'}
                   value={slack}
                   onChange={(e) => onSlackChange(e.target.value)}
                   placeholder="#alertas, #operacoes"

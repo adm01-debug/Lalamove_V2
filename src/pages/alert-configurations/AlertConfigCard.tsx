@@ -63,16 +63,13 @@ export function AlertConfigCard({
   const testMutation = useTestNotification();
   const AlertIcon = alertTypeIcons[config.alert_type] || Bell;
 
-  // Foco no campo do canal que o aviso "Canais ligados sem destino" manda corrigir.
-  // A pagina publica o id do cartao e o canal pendente; ao abrir, o campo do
-  // valor que resolve o problema (numero, e-mail ou webhook) recebe o foco.
+  // QA-155: o aviso "Canais ligados sem destino" publica o id do cartao e o canal
+  // pendente. Ao abrir, rola ate o cartao para o operador ver o formulario aberto.
   useEffect(() => {
-    const alvo = focoChannel;
-    if (!alvo || !isEditing) return;
-    const campo = document.getElementById(`${uid}-${alvo}`);
-    campo?.focus();
-    campo?.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  }, [focoChannel, isEditing, uid]);
+    if (!focoChannel) return;
+    // `scrollIntoView` nao existe no jsdom; guarda para o teste nao quebrar.
+    document.getElementById(`alerta-${config.id}`)?.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+  }, [focoChannel, config.id]);
 
   // Etapa 191: o formulario nasce do config e nunca era resincronizado (a query
   // fica 1h em cache). Reabre sempre com o que esta na tela, e guarda a versao

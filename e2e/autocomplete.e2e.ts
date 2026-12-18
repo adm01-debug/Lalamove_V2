@@ -46,8 +46,9 @@ async function suggestFor(page: Page, input: string): Promise<Suggestion[]> {
 }
 
 test.describe('Autocomplete — retrieve do mapbox_id', () => {
-  // Item 22: mesma troca do new-order-autocomplete — a sessão vem do
-  // `global-setup` por papel, não de `LOVABLE_BROWSER_SUPABASE_*`.
+  // Item 22: a sessão vem do `global-setup` (login por papel com
+  // `E2E_ADMIN_EMAIL`/`E2E_ADMIN_PASSWORD`), não de `LOVABLE_BROWSER_SUPABASE_*`,
+  // que nenhum workflow define — por isso este spec era pulado sempre.
   test.use({ storageState: estadoSeExistir('admin') });
   test.skip(!estadoSeExistir('admin'), 'Sem sessão de admin (E2E_ADMIN_EMAIL/E2E_ADMIN_PASSWORD não geraram e2e/.auth/admin.json).');
 

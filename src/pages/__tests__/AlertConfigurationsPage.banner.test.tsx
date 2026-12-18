@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -90,10 +90,10 @@ describe('AlertConfigurationsPage — aviso de canal sem destino (QA-155)', () =
     expect(container.querySelector('#alerta-cfg-42')).not.toBeNull();
   });
 
-  it('o cartao pendente abre direto no formulario do canal que falta', () => {
-    // QA-155/M-073: antes o botao levava a ancora do cartao e o operador ainda
-    // tinha de descobrir sozinho que precisava clicar em "Editar". Agora o campo
-    // do canal pendente ja vem aberto e com o foco.
+  it('o cartao pendente abre direto no formulario do canal que falta', async () => {
+    // QA-155/M-073: o botao levava a ancora do cartao e o operador ainda tinha
+    // de achar o botao Editar. Agora o formulario do cartao pendente ja abre,
+    // com o foco no campo do canal que falta.
     useAlertConfigurationsMock.mockReturnValue({
       data: [configComCanalSemDestino('cfg-99')],
       isLoading: false,
@@ -104,7 +104,8 @@ describe('AlertConfigurationsPage — aviso de canal sem destino (QA-155)', () =
 
     const campo = document.querySelector('input[placeholder*="5511"]') as HTMLInputElement | null;
     expect(campo, 'formulario do canal pendente nao abriu').not.toBeNull();
-    expect(document.activeElement).toBe(campo);
+    // O foco entra no tick seguinte (depois do foco que o Radix aplica).
+    await waitFor(() => expect(document.activeElement).toBe(campo));
   });
 
   it('nao mostra o aviso quando todos os canais ligados tem destino', () => {
