@@ -1723,8 +1723,12 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 48,
+      "arquivos_lidos": 53,
       "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.tsx"
+        },
         {
           "nome": "useDirtyTracker",
           "arquivo": "src/hooks/useDirtyTracker.ts"
@@ -1732,6 +1736,10 @@
         {
           "nome": "useDriverEvaluation",
           "arquivo": "src/components/orders/orderDetail/useDriverEvaluation.ts"
+        },
+        {
+          "nome": "useFeatureFlag",
+          "arquivo": "src/hooks/useFeatureFlags.ts"
         },
         {
           "nome": "useGuardDeSaida",
@@ -1770,6 +1778,10 @@
           "arquivo": "src/components/orders/newOrder/useOrderSubmission.ts"
         },
         {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
+        },
+        {
           "nome": "useQuotationExpiry",
           "arquivo": "src/hooks/useQuotationExpiry.ts"
         },
@@ -1781,17 +1793,23 @@
       "buckets": [],
       "edges": [
         "geo-gateway",
-        "lalamove-api"
+        "lalamove-api",
+        "route-analyzer"
       ],
       "rpcs": [
+        "get_user_permissions",
         "listar_operadores_mensagem",
         "upsert_runtime_error"
       ],
       "tabelas": [
         "active_tracking",
+        "feature_flags",
         "lalamove_orders",
         "lalamove_stops",
-        "notification_messages"
+        "notification_messages",
+        "permissions",
+        "role_permissions",
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -3301,6 +3319,7 @@
         "/lalamove-operacoes",
         "/mfa-enroll",
         "/mfa-verify",
+        "/orders",
         "/permissions",
         "/preferences",
         "/profile",
@@ -3612,7 +3631,8 @@
       "arquivo": "src/hooks/useFeatureFlags.ts",
       "rotas": [
         "/",
-        "/live-map"
+        "/live-map",
+        "/orders"
       ]
     },
     "useFleetMutation": {
@@ -4090,6 +4110,7 @@
         "/error-monitoring",
         "/ip-whitelist",
         "/lalamove-operacoes",
+        "/orders",
         "/permissions",
         "/profile",
         "/rate-limiting",
