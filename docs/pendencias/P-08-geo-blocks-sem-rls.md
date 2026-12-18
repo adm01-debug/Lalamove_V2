@@ -1,9 +1,18 @@
-﻿# P-08 · geo_blocks sem RLS (acesso do front)
+# P-08 · geo_blocks sem RLS (acesso do front)
 
-**Status:** OBSOLETO — verificado no banco real (2026-11-20, via PAT/PostgREST)
+**Status:** RESOLVIDO — conferido no repo em 2026-12-19 (item 824 da auditoria)
 **Origem:** docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md (linha rls)
 
-> **Verificação real:** `geo_blocks` tem 5 policies RLS ativas no banco de produção: admin INSERT/UPDATE/DELETE/ALL + manager SELECT (query `pg_policies`). O controle de segurança já existe — a lacuna era do doc de contexto, não do banco.
+> **Verificacao real (2026-11-20, banco de producao):** `geo_blocks` tem policies RLS ativas em producao: admin ALL + manager SELECT.
+>
+> **Conferido no repo (2026-12-19, item 824):** a lacuna era de versionamento, nao de seguranca — e esta fechada:
+>
+> - `supabase/migrations/20251226015000_create_geo_blocks.sql` cria a tabela, os indices e liga RLS (`:33`).
+> - `supabase/migrations/20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:215-232` cria as policies de admin.
+> - `supabase/migrations/20270104000400_recupera_policies_geo_blocks.sql:28-44` alinha o repo a producao: `Admins can manage geo blocks` (FOR ALL) + `Managers can view geo blocks` (SELECT) + trigger de `updated_at`.
+> - `supabase/migrations/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql:39,45` exige MFA (AAL2) para admin e manager em `geo_blocks`.
+>
+> Nada pendente nesta frente.
 
 ## Problema
 `geo_blocks` é acessada do front (src/pages/GeoBlockingPage.tsx) sem RLS encontrado nas migrations do repo. As demais telas de admin têm policy por papel; esta pode estar aberta ou depender de camada não documentada.
