@@ -42,6 +42,7 @@ import { useHeaderActions, type HeaderAction } from '@/components/layout/header-
 import { useHighlightParam } from '@/hooks/useHighlightParam';
 import { useOverlayParam } from '@/hooks/useOverlayParam';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
+import { concluirTarefa, iniciarTarefa } from '@/services/navigationTelemetry';
 
 /** `?status=` fora da lista cai em ALL; `normalizarTamanho` ja cobre `size`. */
 const OPCOES_STATUS = { replace: true, resetar: ['page'] } as const;
@@ -185,6 +186,14 @@ export function OrdersPage() {
   // de correcao abaixo (item 572) nao pode reescrever a URL sem precisar.
   const totalPages = Math.max(1, ordersData?.totalPages ?? 1);
   const totalCount = ordersData?.totalCount ?? 0;
+
+  // Etapa 170 (KPI 3): `achar_pedido` vai da digitação ate o pedido aparecer.
+  useEffect(() => {
+    if (searchQuery.trim().length >= 3) iniciarTarefa('achar_pedido');
+  }, [searchQuery]);
+  useEffect(() => {
+    if (q.trim().length >= 3 && !isLoading && orders.length > 0) concluirTarefa('achar_pedido');
+  }, [q, isLoading, orders.length]);
 
   // B-XXX (item 572): `?page=999` levava o range para além do fim e a tela
   // mostrava "nenhum pedido" em vez da última página. Corrige a página na URL

@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 17,
     "itens_de_menu": 46,
-    "hooks_distintos": 233,
+    "hooks_distintos": 234,
     "problemas": 0
   },
   "rotas": [
@@ -292,6 +292,7 @@
       "edges": [],
       "rpcs": [
         "acknowledge_alert",
+        "registrar_eventos_navegacao",
         "upsert_runtime_error"
       ],
       "tabelas": [
@@ -827,6 +828,7 @@
       "rpcs": [
         "classificar_motorista_da_fila",
         "get_user_permissions",
+        "registrar_eventos_navegacao",
         "upsert_runtime_error"
       ],
       "tabelas": [
@@ -1159,6 +1161,7 @@
       ],
       "rpcs": [
         "classificar_motorista_da_fila",
+        "registrar_eventos_navegacao",
         "upsert_runtime_error"
       ],
       "tabelas": [
@@ -3135,7 +3138,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useContractV1SunsetReadiness",
@@ -3154,6 +3157,10 @@
           "arquivo": "src/hooks/useQueryTelemetry.ts"
         },
         {
+          "nome": "useNavegacaoTarefas",
+          "arquivo": "src/hooks/useNavegacaoTarefas.ts"
+        },
+        {
           "nome": "useNavegacaoVisaoGeral",
           "arquivo": "src/hooks/useNavegacaoVisaoGeral.ts"
         },
@@ -3170,6 +3177,7 @@
       "edges": [],
       "rpcs": [
         "get_contract_v1_sunset_readiness",
+        "navegacao_tarefas_resumo",
         "navegacao_visao_geral",
         "upsert_runtime_error"
       ],
@@ -4178,6 +4186,12 @@
       "arquivo": "src/hooks/useMessaging.ts",
       "rotas": [
         "/settings/messaging"
+      ]
+    },
+    "useNavegacaoTarefas": {
+      "arquivo": "src/hooks/useNavegacaoTarefas.ts",
+      "rotas": [
+        "/telemetria"
       ]
     },
     "useNavegacaoVisaoGeral": {
