@@ -12,6 +12,7 @@ import { validateHmacSignature, validateLalamoveV3Signature, classifySignatureFa
 import { apiKeyConfere, apiKeyEsperada } from "./apiKey.ts";
 import { AGGREGATE_WINDOW_MS, buildAggregatePayload, previousWindowStart, windowStart } from "./signatureAggregate.ts";
 import { normalizeLalamoveV3Payload } from "../_shared/lalamove/webhook-payload.ts";
+import { dadosMotoristaDoEvento, veiculoDoEvento } from './assignedDriver.ts';
 // Etapa 186: rate limit, IP confiavel e idempotencia eram privados aqui e
 // nenhum teste os alcancava. Agora vivem em replay.ts (mesmo comportamento).
 import {
@@ -39,7 +40,7 @@ interface WebhookRecord { id: string }
 interface OrderIdRecord { id: string }
 interface OrderStatusRecord { status: string }
 interface OrderDriverRecord { driver_id: string | null; customer_name?: string }
-interface DriverRecord { id: string; name: string; risk_score: number; risk_level: string; total_deliveries: number; status: string }
+interface DriverRecord { id: string; name: string; risk_score: number; risk_level: string; total_deliveries: number; status: string; phone?: string | null; vehicle_type?: string | null; vehicle_plate?: string | null; photo_url?: string | null }
 interface DriverStatsRecord { completed_deliveries: number; total_deliveries: number }
 interface TrackingRecord { id: string; driver_id: string }
 interface AlertRecord { id: string }
@@ -646,10 +647,22 @@ serve((req) => {
         
         if (lalamoveDriverId) {
           const orderUuid = lalamoveOrderId ? await getOrderUuid(lalamoveOrderId) : null;
-          
+          // Item 552: o tipo de veiculo vem do pedido local (service_type/vehicle_type),
+          // nao de um 'MOTORCYCLE' fixo; placa e foto vem do proprio evento.
+          let pedidoVeiculo: { service_type?: unknown; vehicle_type?: unknown } | null = null;
+          if (orderUuid) {
+            const { data: pedidoRow } = await supabase
+              .from('lalamove_orders')
+              .select('service_type, vehicle_type')
+              .eq('id', orderUuid)
+              .maybeSingle();
+            pedidoVeiculo = (pedidoRow as { service_type?: unknown; vehicle_type?: unknown }) ?? null;
+          }
+          const dadosMotorista = dadosMotoristaDoEvento(driverData as Record<string, unknown>, pedidoVeiculo);
+
           const { data: existing } = await supabase
             .from('drivers')
-            .select('id, name, phone, risk_score, risk_level, total_deliveries, status')
+            .select('id, name, phone, risk_score, risk_level, total_deliveries, status, vehicle_type, vehicle_plate, photo_url')
             .eq('lalamove_id', lalamoveDriverId)
             .maybeSingle();
           
@@ -671,12 +684,25 @@ serve((req) => {
             driverId = driver.id;
             logger.log(`[Webhook] Found existing driver: ${driver.name} (ID: ${driverId})`);
             logger.log(`[Webhook] Current stats - Risk: ${driver.risk_score}, Level: ${driver.risk_level}, Deliveries: ${driver.total_deliveries}, Status: ${driver.status}`);
-            if (normalizedDriverPhone && (driver as { phone?: string | null }).phone !== normalizedDriverPhone) {
-              const { error: phoneError } = await supabase
+            const driverPatch: Record<string, unknown> = {};
+            if (normalizedDriverPhone && driver.phone !== normalizedDriverPhone) {
+              driverPatch.phone = normalizedDriverPhone;
+            }
+            if (dadosMotorista.plate && driver.vehicle_plate !== dadosMotorista.plate) {
+              driverPatch.vehicle_plate = dadosMotorista.plate;
+            }
+            if (dadosMotorista.photoUrl && driver.photo_url !== dadosMotorista.photoUrl) {
+              driverPatch.photo_url = dadosMotorista.photoUrl;
+            }
+            if (dadosMotorista.vehicleType && driver.vehicle_type !== dadosMotorista.vehicleType) {
+              driverPatch.vehicle_type = dadosMotorista.vehicleType;
+            }
+            if (Object.keys(driverPatch).length > 0) {
+              const { error: updateError } = await supabase
                 .from('drivers')
-                .update({ phone: normalizedDriverPhone })
+                .update(driverPatch)
                 .eq('id', driverId);
-              if (phoneError) logger.error(`[Webhook] Falha ao atualizar telefone do motorista: ${phoneError.message}`);
+              if (updateError) logger.error(`[Webhook] Falha ao atualizar dados do motorista: ${updateError.message}`);
             }
           } else {
             isNewDriver = true;
@@ -686,7 +712,9 @@ serve((req) => {
                 lalamove_id: lalamoveDriverId,
                 name: driverData.driverName || 'Unknown',
                 phone: normalizedDriverPhone,
-                vehicle_type: 'MOTORCYCLE',
+                vehicle_type: dadosMotorista.vehicleType ?? 'MOTORCYCLE',
+                vehicle_plate: dadosMotorista.plate,
+                photo_url: dadosMotorista.photoUrl,
                 status: 'PENDING_APPROVAL',
                 risk_score: 5.0,
                 risk_level: 'HIGH',
@@ -1238,6 +1266,8 @@ serve((req) => {
           if (!orderUuid) {
             const createData = payload.data || {};
             logger.log(`[Webhook] External ORDER_CREATED ${lalamoveOrderId} — not in our DB, registering minimal record`);
+            const veiculoExterno = veiculoDoEvento(createData as Record<string, unknown>, null);
+            const servicoExterno = veiculoExterno ? String((createData as Record<string, unknown>).serviceType ?? '').trim().toUpperCase() : '';
             await supabase.from('lalamove_orders').insert({
               lalamove_id: lalamoveOrderId,
               status: 'ASSIGNING_DRIVER',
@@ -1245,7 +1275,8 @@ serve((req) => {
               delivery_address: (createData as Record<string, unknown>).deliveryAddress as string ?? 'External',
               customer_name: (createData as Record<string, unknown>).customerName as string ?? 'External',
               customer_phone: (createData as Record<string, unknown>).customerPhone as string ?? '',
-              vehicle_type: 'MOTORCYCLE',
+              vehicle_type: veiculoExterno ?? 'MOTORCYCLE',
+              ...(servicoExterno ? { service_type: servicoExterno } : {}),
               quotation_id: (createData as Record<string, unknown>).quotationId as string ?? null,
               share_link: (createData as Record<string, unknown>).shareLink as string ?? null,
               tags: ['external'],
