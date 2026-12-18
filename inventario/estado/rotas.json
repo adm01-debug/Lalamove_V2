@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 58,
+      "arquivos_lidos": 59,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -167,7 +167,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useAlertConfigurations",
@@ -227,7 +227,7 @@
         "papel_efetivo": "operator",
         "badge": "alerts"
       },
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -2472,7 +2472,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAlertSettings",
