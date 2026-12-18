@@ -171,12 +171,14 @@ export function useWalletHistory(page = 1) {
   });
 }
 
-// ── Generic V3 Call ──
+// ── Ação nomeada da integração (item 79) ──
+// A antiga passagem genérica (`action: 'v3'` com caminho livre) voltava 501:
+// sem o proxy externo, o gateway só atende as ações nomeadas.
 
-export function useV3CallMutation() {
+export function useLalamoveActionMutation() {
   return useMutation({
-    mutationFn: ({ path, method, body }: { path: string; method?: string; body?: unknown }) =>
-      lalamove.v3Call(path, method || 'GET', body),
+    mutationFn: ({ acao, params, corpo }: { acao: string; params?: Record<string, string>; corpo?: unknown }) =>
+      lalamove.executarAcao(acao, params, corpo),
   });
 }
 
