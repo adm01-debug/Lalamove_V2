@@ -33,7 +33,8 @@
     "settings": "Settings",
     "help": "Help",
     "logout": "Logout",
-    "profile": "Profile"
+    "profile": "Profile",
+    "reset": "Restore"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -221,7 +222,51 @@
     "alerts": "Alerts",
     "mfa": "Two-Factor Authentication",
     "devices": "Devices",
-    "passkeys": "Passkeys"
+    "passkeys": "Passkeys",
+    "preferences": "User Preferences",
+    "preferencesDesc": "Customize your experience in the system",
+    "accessibility": "Accessibility",
+    "themeMode": "Theme Mode",
+    "themeModeDesc": "Choose how the theme is applied",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeAuto": "System",
+    "themeScheduled": "Scheduled",
+    "scheduleSettings": "Schedule Settings",
+    "darkModeStart": "Dark mode start",
+    "darkModeEnd": "Dark mode end",
+    "scheduleNote": "Dark theme turns on automatically between the configured times.",
+    "currentTheme": "Current theme",
+    "soundNotifications": "Notification Sounds",
+    "soundNotificationsDesc": "Configure sound alerts",
+    "enableSounds": "Enable sounds",
+    "volume": "Volume",
+    "pushNotifications": "Push Notifications",
+    "pushNotificationsDesc": "Get alerts even when you are away from the page",
+    "enablePush": "Enable push notifications",
+    "criticalOnly": "Critical alerts only",
+    "enablePushButton": "Enable notifications",
+    "quietHoursTitle": "Quiet Hours and Types",
+    "configureNotifications": "Configure hours and types",
+    "selectLanguage": "Select Language",
+    "selectLanguageDesc": "Choose the interface language",
+    "visualSettings": "Visual Settings",
+    "reducedMotion": "Reduce motion",
+    "reducedMotionDesc": "Minimizes motion effects",
+    "highContrast": "High contrast",
+    "highContrastDesc": "Increases color contrast",
+    "largerText": "Larger text",
+    "largerTextDesc": "Increases the font size",
+    "keyboardNavigation": "Keyboard Navigation",
+    "focusIndicators": "Visible focus indicators",
+    "focusIndicatorsDesc": "Highlights focused elements",
+    "shortcuts": "Available Shortcuts",
+    "shortcutSearch": "Quick search",
+    "shortcutTheme": "Toggle theme",
+    "shortcutHelp": "View shortcuts",
+    "languageChanged": "Language changed successfully!",
+    "resetSuccess": "Settings restored!",
+    "quietHoursDesc": "Define when and which alerts you want to receive — the system respects these choices"
   },
   "auth": {
     "login": "Login",
@@ -290,5 +335,14 @@
     "weeks": "weeks",
     "months": "months",
     "ago": "ago"
+  },
+  "search": {
+    "advancedOperators": "Advanced Search Operators",
+    "examples": "Examples",
+    "tip": "Tip: combine operators for more precise searches"
+  },
+  "analytics": {
+    "title": "Analytics Dashboard",
+    "subtitle": "Real system metrics"
   }
 }

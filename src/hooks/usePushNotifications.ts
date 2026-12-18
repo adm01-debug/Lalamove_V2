@@ -134,7 +134,11 @@ const mensagemDe = (options: NotificationOptions): PushMessage | null => {
   // (`quietHours.ts` / `typePreferences.ts`). Antes esta funcao relia o
   // localStorage por conta propria — e comparava a hora em formato 12h,
   // enquanto o seletor grava 24h, entao o silencio nunca batia a hora certa.
-  if (isInQuietHours() && options.data?.priority !== 'CRITICAL') {
+  // `requireInteraction` conta como critico: o service worker usa o mesmo
+  // criterio para escolher a prioridade (DT-28), entao o gate tem que enxergar
+  // a prioridade ja resolvida — senao um alerta critico sem `data.priority`
+  // explicito morre no silencio enquanto o SW o trataria como critico.
+  if (isInQuietHours() && prioridadeDe(options) !== 'CRITICAL') {
     logger.log('Notification blocked during quiet hours');
     return null;
   }

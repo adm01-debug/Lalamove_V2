@@ -217,6 +217,10 @@ NÃO VERIFICADO — executar `scripts/geo/eta-parity.ts` após criar `MAPBOX_SER
 
 Ver `claude/mapbox-x-lalamove-v2-plano-100-etapas-2026-11-21.md` seção "Decisões embutidas".
 
+> **Atenção (item 832, 2026-12-17):** esse arquivo é um plano **histórico** de 21/11 com 114 caixas `[ ]`
+> nunca marcadas. Ele não é checklist pendente — o que foi implementado está no código e o que falta está
+> em `docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv`.
+
 ## Decisões registradas (sem implementação — etapas 10, 50, 59, 79)
 
 - **Etapa 10 — token temporário (`tk.`):** não implementar agora. `get-mapbox-token` continua devolvendo o `pk.` fixo. Um `tk.` (Tokens API, expira em 1h) reduziria exposição, mas custaria 1 chamada à Tokens API por renovação por usuário contra um limite de 100 req/min — com o volume atual (uso interno, poucos usuários simultâneos) o ganho de segurança não paga a complexidade/latência extra. Reavaliar se o `pk.` vazar de novo.

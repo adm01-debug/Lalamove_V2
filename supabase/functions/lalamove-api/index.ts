@@ -1591,7 +1591,43 @@ serve(async (req) => {
           // As coordenadas reais vêm da resposta da Lalamove (a cotação geocodifica).
           // Antes disto pickup_/delivery_latitude ficavam sempre NULL e o /map não
           // desenhava os marcadores de coleta e entrega de nenhum pedido.
+          // Item 36: sem as linhas de `lalamove_stops` nada tipifica a parada, entao
+          // o comprovante que o motorista manda por WhatsApp morria no inbox
+          // ("comprovante_sem_tipificacao") e o webhook de POD/POP nao tinha onde
+          // gravar. O pedido guardava pickup_/delivery_address inline e a tabela
+          // ficava vazia desde sempre.
           if (insertedOrder?.id) {
+            const paradas = stopsCoords(stops);
+            if (paradas.length > 0) {
+              // Nao ha unique (order_id, stop_index) em producao, entao upsert nao
+              // serve: so grava quando o pedido ainda nao tem parada nenhuma.
+              const { count: paradasExistentes } = await supabase
+                .from('lalamove_stops')
+                .select('id', { count: 'exact', head: true })
+                .eq('order_id', insertedOrder.id as string);
+              if ((paradasExistentes ?? 0) === 0) {
+                const { error: stopsError } = await supabase.from('lalamove_stops').insert(
+                  paradas.map((s, index) => ({
+                    order_id: insertedOrder.id as string,
+                    stop_index: index,
+                    stop_id: s.stopId,
+                    address: s.address ?? 'N/A',
+                    latitude: s.lat,
+                    longitude: s.lng,
+                    contact_name: s.name,
+                    contact_phone: s.phone,
+                  })),
+                );
+                if (stopsError) {
+                  logger.error('Paradas do pedido nao gravadas:', {
+                    orderId: orderData.orderId,
+                    code: stopsError.code,
+                    message: stopsError.message,
+                  });
+                }
+              }
+            }
+
             await persistOrderCoordinates(supabase, insertedOrder.id as string, stops, {
               pickupPlaceId: requestMetadata?.pickupPlaceId as string | undefined,
               deliveryPlaceId: requestMetadata?.deliveryPlaceId as string | undefined,

@@ -29,7 +29,7 @@ existem no banco (marcadas aplicadas sem rodar — padrão de sync Lovable):
 |---|---|---|
 | `job_queue` + `add_job`/`get_next_jobs`/`mark_job_*`/`cancel_job`/`cleanup_old_jobs`/`get_queue_stats` | `20251226010000_create_job_queue_system` | **recriada em 21/11** (baseline `20261122120200`, PR #107) |
 | `system_logs` | `20251226000001_create_system_logs` | não — decisão: não recriar |
-| `audit_log` | `20251226000002_create_audit_log` | não — decisão: não recriar |
+| `audit_log` | `20251226000002_create_audit_log` | **decisão revertida** — a tabela foi recriada e endurecida (PR #152; policies restritivas em `20261126190000`). Ver `docs/agentes/banco.md`. Item 816. |
 | `cache_views` | `20251226000004_create_cache_views` | não — substituída pelo cache da PR #106 |
 | `saved_filters` | `20241231000000` / `20250102000001` | não — decisão: não recriar |
 | `entity_versions` | `20241231000001` | não — decisão: não recriar |

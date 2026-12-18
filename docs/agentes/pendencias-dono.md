@@ -21,7 +21,15 @@ Não reabrir nem reaplicar nenhum dos três: qualquer repetição dessas mudanç
 
 A PR #226 encontrou, ao investigar outra coisa, 3 migrations no repo que criam tabelas
 que **não existem hoje em produção**: `cache_refresh_log`, `entity_versions`,
-`job_queue_processing_log`. Falta decidir: recriar (se algum código ainda depende
-delas) ou apagar o arquivo de migration (se é artefato obsoleto de uma versão
-anterior). Mesma categoria do achado sobre `audit_log`, já resolvido na PR #152 —
+`job_queue_processing_log`. Mesma categoria do achado sobre `audit_log`, já resolvido na PR #152 —
 ver `docs/agentes/banco.md`.
+
+> **Resolvido em 2026-12-17 (item 828), conferido no banco de produção e no código:**
+>
+> | Tabela | Em produção | Usada pelo código | Conclusão |
+> |---|---|---|---|
+> | `cache_refresh_log` | **existe**, 1.869 linhas | sim (`useCacheViews.ts:103`, tela de cache) | nada a fazer |
+> | `job_queue_processing_log` | **existe**, 11.268 linhas | sim (`useJobQueue.ts`, cron de limpeza) | nada a fazer |
+> | `entity_versions` | **não existe** | nenhum `.from()` no repo | artefato de versão anterior; a migration fica como história do schema |
+>
+> Não há decisão pendente aqui: duas já existem e são usadas, a terceira não é usada por nada.

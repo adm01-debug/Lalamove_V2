@@ -1,6 +1,11 @@
 # P-10 · Scripts com chaves legacy hardcoded (12+ arquivos de diagnóstico)
 
 **Status:** OBSOLETO quanto ao codigo (limpeza da PR #80 no main); resta a rotacao, que e o P-04
+
+> **Correção de 2026-12-17 (item 825):** a versão anterior desta pendência dizia que `scripts/` só tinha
+> `seed-database`, `pre-commit-secrets` e `ai-context`. Hoje `scripts/` tem **27 scripts** (incluindo
+> `ci/`, `inventario/`, `geo/`, `db-audit/`, `eslint/`, `graphify/`, `docs/`). A varredura de segredo foi
+> refeita e continua limpa: os únicos matches são o padrão do detector e a fixture citada abaixo.
 **Origem:** auditoria de segredos 2026-11-26 (sessão)
 
 ## Contexto
