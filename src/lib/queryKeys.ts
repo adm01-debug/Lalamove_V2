@@ -53,6 +53,7 @@ export const qk = {
   contacts: {
     all: () => ['contacts'] as const,
   },
+  lalamoveWebhookConfig: { all: () => ['lalamove-webhook-config'] as const },
 
   // Etapa 174: chaves que viviam como literal em paginas e hooks.
   activeAlerts: { all: () => ['active-alerts'] as const },

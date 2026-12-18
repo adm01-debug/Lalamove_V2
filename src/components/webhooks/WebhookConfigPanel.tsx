@@ -10,6 +10,7 @@ import { usePermissions } from '@/hooks/usePermissions';
 import { supabase } from '@/integrations/supabase/client';
 import { mensagemDeErro } from '@/lib/edge-error';
 import { urlWebhookLalamove } from '@/lib/lalamoveWebhookUrl';
+import { qk } from '@/lib/queryKeys';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -44,7 +45,7 @@ export function WebhookConfigPanel() {
   const [url, setUrl] = useState(urlWebhookLalamove);
 
   const { data: config, isLoading, error, refetch } = useQuery({
-    queryKey: ['lalamove-webhook-config'],
+    queryKey: qk.lalamoveWebhookConfig.all(),
     enabled: admin,
     queryFn: async () => {
       const { data, error: queryError } = await supabase
@@ -72,7 +73,7 @@ export function WebhookConfigPanel() {
     },
     onSuccess: async () => {
       toast.success('URL do webhook registrada na Lalamove');
-      await queryClient.invalidateQueries({ queryKey: ['lalamove-webhook-config'] });
+      await queryClient.invalidateQueries({ queryKey: qk.lalamoveWebhookConfig.all() });
     },
     onError: async (err) => {
       toast.error('Falha ao registrar a URL do webhook', { description: await mensagemDeErro(err) });
