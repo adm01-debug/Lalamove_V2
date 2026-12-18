@@ -414,17 +414,25 @@ serve(async (req) => {
       .order('created_at', { ascending: false })
       .limit(50);
 
-    // Fetch incidents
-    const { data: incidents } = await supabase
-      .from('driver_incidents')
-      .select('*')
-      .eq('driver_id', driverId)
-      .eq('resolved', false);
-
-    const incidentCount = (incidents || []).length;
-    const hasCriticalIncidents = (incidents || []).some(
-      (i: { severity: string }) => i.severity === 'CRITICAL' || i.severity === 'HIGH'
-    );
+    // Fetch incidents — contados no banco (item 28).
+    //
+    // Antes era `select('*')` + `.length` no cliente. O PostgREST devolve no
+    // maximo `db-max-rows` (padrao 1000) linhas, entao acima disso a contagem
+    // truncava e o risco do motorista saia menor que o real, sem aviso.
+    const { data: statsIncidentes, error: erroIncidentes } = await supabase
+      .rpc('driver_incident_stats', { p_driver_id: driverId });
+    if (erroIncidentes) {
+      // Nao seguir com contagem zero: subestimaria o risco e poderia aprovar
+      // motorista que deveria ser bloqueado.
+      logger.error('[evaluate-driver] Falha ao contar incidentes:', erroIncidentes);
+      return new Response(
+        JSON.stringify({ error: 'Nao foi possivel contar os incidentes do motorista' }),
+        { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
+      );
+    }
+    const linhaIncidentes = Array.isArray(statsIncidentes) ? statsIncidentes[0] : statsIncidentes;
+    const incidentCount = Number(linhaIncidentes?.total ?? 0);
+    const hasCriticalIncidents = Boolean(linhaIncidentes?.has_critical);
 
     logger.log(`[evaluate-driver] Found ${(orders || []).length} orders, ${incidentCount} unresolved incidents (${hasCriticalIncidents ? 'HAS' : 'NO'} critical)`);
 
