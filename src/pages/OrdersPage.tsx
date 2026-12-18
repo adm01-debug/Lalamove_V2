@@ -175,6 +175,19 @@ export function OrdersPage() {
   const totalPages = ordersData?.totalPages ?? 1;
   const totalCount = ordersData?.totalCount ?? 0;
 
+  // B-XXX (item 572): `?page=999` levava o range para além do fim e a tela
+  // mostrava "nenhum pedido" em vez da última página. Corrige a página na URL
+  // (replace, sem criar histórico) quando a resposta já chegou.
+  useEffect(() => {
+    if (!ordersData || currentPage <= totalPages) return;
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (totalPages > 1) next.set('page', String(totalPages));
+      else next.delete('page');
+      return next;
+    }, { replace: true });
+  }, [ordersData, currentPage, totalPages, setSearchParams]);
+
   const handleRefresh = useCallback(async () => {
     await queryClient.invalidateQueries({ queryKey: qk.recentOrders.all() });
     setLastUpdated(new Date());
