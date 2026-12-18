@@ -19,6 +19,7 @@ import { requireAdmin, isServiceRoleCaller } from "../_shared/auth.ts";
 import { corsFor } from "../_shared/cors.ts";
 import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { limiteDaJanela, novaExpiracao } from "./expiracao.ts";
 
 interface BitrixToken {
   id: string;
@@ -110,13 +111,12 @@ Deno.serve(async (req) => {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     // Buscar tokens que expiram nas próximas 2 horas
-    const expirationThreshold = new Date();
-    expirationThreshold.setHours(expirationThreshold.getHours() + 2);
+    const expirationThreshold = limiteDaJanela();
 
     const { data: tokens, error: fetchError } = await supabase
       .from('bitrix24_tokens')
       .select('*')
-      .lt('expires_at', expirationThreshold.toISOString());
+      .lt('expires_at', expirationThreshold);
 
     if (fetchError) {
       logger.error('[rotate-tokens] Error fetching tokens:', fetchError);
@@ -176,8 +176,7 @@ Deno.serve(async (req) => {
         const refreshData: RefreshResponse = await refreshResponse.json();
 
         // Calcular nova data de expiração
-        const newExpiresAt = new Date();
-        newExpiresAt.setSeconds(newExpiresAt.getSeconds() + refreshData.expires_in);
+        const newExpiresAt = novaExpiracao(refreshData.expires_in);
 
         // Atualizar token no banco
         const { error: updateError } = await supabase
@@ -185,7 +184,7 @@ Deno.serve(async (req) => {
           .update({
             access_token: refreshData.access_token,
             refresh_token: refreshData.refresh_token,
-            expires_at: newExpiresAt.toISOString(),
+            expires_at: newExpiresAt,
             updated_at: new Date().toISOString(),
           })
           .eq('id', token.id)

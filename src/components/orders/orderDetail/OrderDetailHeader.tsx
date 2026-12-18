@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Copy, ExternalLink } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Order } from './tipos';
-import { statusConfig, vehicleIcons } from './constantes';
+import { iconeDoVeiculo, statusConfig } from './constantes';
 
 export function OrderDetailHeader({ order }: { order: Order }) {
   const status = statusConfig[order.status];
@@ -13,7 +13,7 @@ export function OrderDetailHeader({ order }: { order: Order }) {
     <DialogHeader>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <span className="text-2xl">{vehicleIcons[order.vehicleType]}</span>
+          <span className="text-2xl">{iconeDoVeiculo(order.vehicleType)}</span>
           <div>
             <DialogTitle className="text-xl">
               {order.internalOrderId || order.lalamoveId}

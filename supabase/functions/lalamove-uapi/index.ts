@@ -11,7 +11,16 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
+import { enfileirarEscrita, resolverEscrita, vaiParaFila } from "./escritaUapi.ts";
 import { statusPodeAvancar, UAPI_STATUS_PARA_LOCAL } from "./import-status.ts";
+import {
+  iniciarCiclo,
+  lerCursor,
+  MAX_PAGES_PADRAO,
+  montarCursor,
+  proximoCursor,
+  serviceTypeDoVeiculo,
+} from "./import-history.ts";
 import { evaluateSessionHealth } from "./session-health.ts";
 import {
   EMPTY_STATEMENT_PAGE,
@@ -29,13 +38,12 @@ import { corsFor } from "../_shared/cors.ts";
 import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 import { recordQueryTelemetry } from "../_shared/queryTelemetry.ts";
+import { appRevision, appVersion } from "../_shared/uapiVersion.ts";
 
 const UAPI_BASE_URL = 'https://br-uapi.lalamove.com/index.php';
 const HCOUNTRY = '20000';
 const CITY_ID = '21001';
 const HLANG = 'pt_BR';
-const APP_VERSION = '5.37.0';
-const APP_REVISION = '53700';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -81,19 +89,18 @@ async function fetchComTimeout(url: string, init: RequestInit): Promise<Response
   }
 }
 
-function buildUapiUrl(method: string, su?: string): string {
+function buildUapiUrl(method: string, su?: string, deviceId?: string): string {
   const _su = su || generateSu();
   const _t = Math.floor(Date.now() / 1000).toString();
-  const deviceId = generateDeviceId();
-  
+
   const params = new URLSearchParams({
     _m: method,
     hcountry: HCOUNTRY,
     _su,
     _t,
-    device_id: deviceId,
-    version: APP_VERSION,
-    revision: APP_REVISION,
+    device_id: deviceId || generateDeviceId(),
+    version: appVersion(),
+    revision: appRevision(),
     os: 'web',
     device_type: 'web',
   });
@@ -176,6 +183,7 @@ async function getActiveToken(supabase: any): Promise<{
   accessToken: string;
   refreshToken: string;
   userFid: string;
+  deviceId: string | null;
   wasRefreshed: boolean;
 } | null> {
   const { data: session, error } = await supabase
@@ -194,6 +202,7 @@ async function getActiveToken(supabase: any): Promise<{
       accessToken: s.access_token,
       refreshToken: s.refresh_token,
       userFid: s.user_fid || '',
+      deviceId: typeof s.device_id === 'string' && s.device_id ? s.device_id : null,
       wasRefreshed: false,
     };
   }
@@ -222,10 +231,18 @@ async function getActiveToken(supabase: any): Promise<{
     accessToken: s.access_token,
     refreshToken: s.refresh_token,
     userFid: s.user_fid || '',
+    deviceId: typeof s.device_id === 'string' && s.device_id ? s.device_id : null,
     wasRefreshed: false,
   };
 }
 
+
+// AI-1.6: o portal Lalamove trata `device_id` como identidade do aparelho.
+// Antes era gerado novo a cada requisicao, entao todo chamado parecia um
+// aparelho recem-chegado. Guardamos o id da sessao ativa por requisicao (a edge
+// e uma instancia so, o `finally` do handler zera) e so geramos um novo quando
+// a sessao ainda nao tem — nesse caso ele e gravado na sessao.
+let deviceIdDaSessao: string | null = null;
 
 // Make UAPI request
 async function uapiRequest(
@@ -233,7 +250,8 @@ async function uapiRequest(
   token: string,
   args: Record<string, unknown> = {}
 ): Promise<{ ret: number; data?: unknown; msg?: string }> {
-  const url = buildUapiUrl(method);
+  if (!deviceIdDaSessao) deviceIdDaSessao = generateDeviceId();
+  const url = buildUapiUrl(method, undefined, deviceIdDaSessao);
   const body = buildUapiBody(token, args);
 
   logger.log(`UAPI Request: ${method}`);
@@ -252,7 +270,10 @@ async function uapiRequest(
     const result = await response.json();
 
     if (result.ret !== 0) {
-      logger.error(`UAPI ${method} error:`, result);
+      // B-EDGE-24: `logger.error` grava sempre (inclusive em producao). Logado
+      // o `result` cru, pedido, motorista, saldo e token de sessao iam para o
+      // log do Supabase. So o codigo e a mensagem saem.
+      logger.error(`UAPI ${method} error: ret=${result.ret} msg=${String(result.msg ?? '').slice(0, 200)}`);
     }
 
     recordQueryTelemetry({
@@ -500,7 +521,7 @@ async function getCityInfo(token: string) {
     fetch_spec_req: 1,
     fetch_vehicle_std: 1,
     fetch_vehicle_price: 1,
-    revision: parseInt(APP_REVISION),
+    revision: parseInt(appRevision(), 10),
   });
 }
 
@@ -569,14 +590,28 @@ async function getCancelEligibility(token: string, orderUuid: string) {
 async function bulkImportOrders(
   supabase: any,
   token: string,
-  args: { maxPages?: number; pageSize?: number }
-): Promise<{ totalImported: number; totalUpdated: number; totalPages: number; errors: string[] }> {
-  const maxPages = args.maxPages || 10;
+  args: { maxPages?: number; pageSize?: number; cursor?: unknown; sessionId?: string | null }
+): Promise<{
+  totalImported: number;
+  totalUpdated: number;
+  totalPages: number;
+  errors: string[];
+  concluido: boolean;
+  lastId: string;
+  reimportacaoCompleta: boolean;
+}> {
+  // O histórico tem ~7.740 pedidos (≈387 páginas de 20). `maxPages` fixo em 10
+  // parava em 200 e, sem cursor, o ciclo seguinte recomeçava do início e
+  // reescrevia o mesmo trecho, sem nunca chegar ao fim.
+  const maxPages = args.maxPages || MAX_PAGES_PADRAO;
   const pageSize = args.pageSize || 20;
-  let lastId = '';
+  const cursorAnterior = lerCursor(args.cursor);
+  const inicio = iniciarCiclo(cursorAnterior);
+  let lastId = inicio.lastId;
   let totalImported = 0;
   let totalUpdated = 0;
   let totalPages = 0;
+  let concluido = false;
   const errors: string[] = [];
 
   for (let page = 0; page < maxPages; page++) {
@@ -604,10 +639,14 @@ async function bulkImportOrders(
 
         const statusUapi = UAPI_STATUS_PARA_LOCAL[order.order_status as number];
         const totalCost = ((order.final_price_fen as number) || 0) / 100;
+        // Relatório por veículo dependia disso: sem service_type o pedido
+        // histórico entrava como "sem tipo" e o total por veículo não fechava.
+        const serviceType = serviceTypeDoVeiculo(order.order_vehicle_id as number | string | undefined);
         const metadata = {
-          source: 'uapi_bulk_import',
+          source: 'uapi_import',
           uapi_order_status: order.order_status,
           vehicle_name: order.order_vehicle_name,
+          vehicle_id: order.order_vehicle_id,
           pay_type: order.pay_type,
           display_id: order.order_display_id_str,
           created_at_uapi: order.order_create_time,
@@ -646,6 +685,7 @@ async function bulkImportOrders(
             .update({
               total_cost: totalCost,
               metadata,
+              ...(serviceType ? { service_type: serviceType } : {}),
               updated_at: new Date().toISOString(),
               ...(avanco.avanca ? { status: avanco.status } : {}),
             })
@@ -671,6 +711,8 @@ async function bulkImportOrders(
             customer_name: customerName || null,
             updated_at: new Date().toISOString(),
             metadata,
+            source: 'uapi_import',
+            ...(serviceType ? { service_type: serviceType } : {}),
           });
 
         if (erroInsert) {
@@ -683,18 +725,47 @@ async function bulkImportOrders(
       }
     }
 
-    // Check stop conditions
-    if ((data.is_end as number) === 1) break;
-    
-    const newLastId = data.last_id as string;
-    if (!newLastId || newLastId === lastId) break;
-    lastId = newLastId;
+    // Fim do histórico ou cursor que não anda: encerra em vez de girar em falso.
+    const passo = proximoCursor(lastId, {
+      is_end: data.is_end as number | undefined,
+      last_id: data.last_id as string | undefined,
+    });
+    if (!passo.continuar) {
+      concluido = String(data.is_end ?? '0') === '1';
+      break;
+    }
+    lastId = passo.proximoLastId;
 
     // Rate limit respect
     await new Promise(resolve => setTimeout(resolve, 500));
   }
 
-  return { totalImported, totalUpdated, totalPages, errors };
+  // Guarda o cursor para o próximo ciclo continuar de onde este parou — é o que
+  // permite cobrir 7.740 pedidos em várias execuções sem recomeçar do zero.
+  if (args.sessionId) {
+    const cursor = montarCursor({
+      lastId,
+      totalImported: (cursorAnterior?.totalImported ?? 0) + totalImported,
+      totalUpdated: (cursorAnterior?.totalUpdated ?? 0) + totalUpdated,
+      totalPages: (cursorAnterior?.totalPages ?? 0) + totalPages,
+      concluido,
+    });
+    const { error: erroCursor } = await supabase
+      .from('lalamove_uapi_sessions')
+      .update({ cursor_import: cursor, updated_at: new Date().toISOString() })
+      .eq('id', args.sessionId);
+    if (erroCursor) errors.push(`Cursor: falha ao gravar (${erroCursor.message})`);
+  }
+
+  return {
+    totalImported,
+    totalUpdated,
+    totalPages,
+    errors,
+    concluido,
+    lastId,
+    reimportacaoCompleta: inicio.reimportacaoCompleta,
+  };
 }
 
 // ========== Main Handler ==========
@@ -902,6 +973,16 @@ serve(async (req) => {
     }
 
     const { accessToken, wasRefreshed } = tokenData;
+    // AI-1.6: reaproveita o aparelho da sessao; se ela ainda nao tem, grava o
+    // id para os proximos logins da UAPI (o portal passa a ver um aparelho so).
+    deviceIdDaSessao = tokenData.deviceId ?? generateDeviceId();
+    if (!tokenData.deviceId) {
+      const { error: errDevice } = await supabase
+        .from('lalamove_uapi_sessions')
+        .update({ device_id: deviceIdDaSessao })
+        .eq('is_active', true);
+      if (errDevice) logger.warn('Nao consegui gravar device_id na sessao UAPI', errDevice);
+    }
     let result: { ret: number; data?: unknown; msg?: string };
 
     switch (action) {
@@ -976,25 +1057,36 @@ serve(async (req) => {
         result = await getFleet(accessToken, { fleet_type_code: 2, ...body });
         break;
 
-      case 'favorite-driver':
+      case 'favorite-driver': {
+        // B-EDGE-04: gerir a frota (favoritar e bloquear motorista) muda quem a
+        // operacao pode escalar. O `lalamove-api` ja exige manager para trocar
+        // motorista e cobrar taxa; aqui a porta estava aberta a qualquer conta
+        // logada — um viewer bloqueava o motorista de todo mundo.
+        const gateFrota = await requireRole(req, ['admin', 'manager'], corsFor(req));
+        if (gateFrota.error) return gateFrota.error;
         if (!body.driver_fid || !body.driver_action) {
           return new Response(
             JSON.stringify({ error: 'driver_fid and driver_action (add/remove) are required' }),
             { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
-        result = await manageFavoriteDriver(accessToken, body.driver_fid, body.driver_action);
+        // B-EDGE-04: a fila executa no coletor; aqui so marcamos sucesso.
+        result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
         break;
+      }
 
-      case 'block-driver':
+      case 'block-driver': {
+        const gateBloqueio = await requireRole(req, ['admin', 'manager'], corsFor(req));
+        if (gateBloqueio.error) return gateBloqueio.error;
         if (!body.driver_fid || !body.driver_action) {
           return new Response(
             JSON.stringify({ error: 'driver_fid and driver_action (block/unblock) are required' }),
             { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
-        result = await manageBlockedDriver(accessToken, body.driver_fid, body.driver_action);
+        result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
         break;
+      }
 
       // --- Driver Rating ---
       case 'rate-driver':
@@ -1004,7 +1096,7 @@ serve(async (req) => {
             { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
-        result = await rateDriver(accessToken, body);
+        result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
         break;
 
       // --- User & Account ---
@@ -1043,7 +1135,7 @@ serve(async (req) => {
             { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
-        result = await exchangeCoupon(accessToken, body.code);
+        result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
         break;
 
       // --- Bulk Import ---
@@ -1052,7 +1144,30 @@ serve(async (req) => {
         // checagem — qualquer usuário autenticado reescrevia a base.
         const adminCheck = await requireRole(req, ['admin'], corsFor(req));
         if (adminCheck.error) return adminCheck.error;
-        const importResult = await bulkImportOrders(supabase, accessToken, body);
+
+        // Cursor e id da sessão ativa: é nela que o progresso do histórico fica
+        // guardado (a RPC `get_active_uapi_token` não devolve o `id`).
+        const { data: sessaoAtiva, error: erroSessao } = await supabase
+          .from('lalamove_uapi_sessions')
+          .select('id, cursor_import')
+          .eq('is_active', true)
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+
+        if (erroSessao) {
+          logger.error('Falha ao ler a sessão UAPI para o bulk-import:', erroSessao);
+          return new Response(
+            JSON.stringify({ error: 'Falha ao ler a sessão UAPI' }),
+            { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
+          );
+        }
+
+        const importResult = await bulkImportOrders(supabase, accessToken, {
+          ...body,
+          cursor: sessaoAtiva?.cursor_import ?? null,
+          sessionId: sessaoAtiva?.id ?? null,
+        });
         return new Response(
           JSON.stringify({ success: true, ...importResult, tokenRefreshed: wasRefreshed }),
           { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
@@ -1168,6 +1283,38 @@ serve(async (req) => {
       }
     }
 
+    // B-EDGE-04: escrita da UAPI nao sai daqui — o gateway assinado recusa
+    // chamada de servidor (ret 10010). Fica na fila para o coletor executar
+    // dentro da pagina autenticada.
+    if (action && vaiParaFila(action) && result.ret === 0) {
+      const pedido = resolverEscrita(action, body);
+      if (!pedido) {
+        return new Response(
+          JSON.stringify({ error: `payload incompleto para ${action}` }),
+          { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+        );
+      }
+      const { data: naFila, error: erroFila } = await enfileirarEscrita(
+        supabase,
+        pedido,
+        String(
+          decodeJwtPayload((req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, ''))?.sub ?? '',
+        ) || null,
+      );
+      if (erroFila || !naFila) {
+        logger.error(`Fila de escrita ${action} indisponivel:`, erroFila ?? 'sem id');
+        return new Response(
+          JSON.stringify({ error: 'Nao foi possivel registrar o pedido' }),
+          { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+        );
+      }
+      result = {
+        ret: 0,
+        msg: 'Pedido registrado',
+        data: { queued: true, queue_id: naFila.id, action },
+      } as { ret: number; data?: unknown; msg?: string };
+    }
+
     return new Response(
       JSON.stringify({
         ...result,
@@ -1183,7 +1330,8 @@ serve(async (req) => {
     );
 
   } catch (error) {
-    logger.error('UAPI Error:', error);
+    // B-EDGE-24: so a mensagem — o objeto pode carregar payload e sessao.
+    logger.error('UAPI Error:', error instanceof Error ? error.message : String(error));
     return new Response(
       JSON.stringify({ error: 'Internal server error' }),
       { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }

@@ -213,9 +213,9 @@ export const SoundSettingsPanel = () => {
     setTimeout(() => setIsTestingSound(false), 1000);
   };
 
-  const handleTestNotification = () => {
-    const result = sendTestNotification();
-    if (result) {
+  const handleTestNotification = async () => {
+    const enviada = await sendTestNotification();
+    if (enviada) {
       toast.success('Notificação de teste enviada!');
     } else {
       toast.error('Não foi possível enviar a notificação');

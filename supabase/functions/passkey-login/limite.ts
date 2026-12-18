@@ -5,6 +5,17 @@ export const LIMITE_DESAFIOS_POR_IP = 10;
 /** Tamanho da janela deslizante, em segundos. */
 export const JANELA_DESAFIOS_SEGUNDOS = 300;
 
+/**
+ * Tipo de cerimonia do desafio. `login` e o padrao (compativel com o fluxo que
+ * ja existia); `registration` amarra o desafio ao usuario que esta cadastrando.
+ */
+export type TipoDesafio = "login" | "registration";
+
+export type OpcoesDesafio = {
+  tipo?: TipoDesafio;
+  userId?: string;
+};
+
 export type ResultadoDesafio = {
   status: 200 | 429 | 500;
   /** Motivo quando `status !== 200`; ausente no sucesso. */
@@ -28,6 +39,7 @@ export async function pedirDesafio(
   ) => PromiseLike<{ data: unknown; error: unknown }>,
   req: Request,
   novoDesafio: () => string,
+  opcoes: OpcoesDesafio = {},
 ): Promise<ResultadoDesafio> {
   const challenge = novoDesafio();
   const { data, error } = await rpc("pedir_desafio_de_passkey", {
@@ -35,6 +47,8 @@ export async function pedirDesafio(
     p_challenge: challenge,
     p_limite: LIMITE_DESAFIOS_POR_IP,
     p_janela_segundos: JANELA_DESAFIOS_SEGUNDOS,
+    p_tipo: opcoes.tipo ?? "login",
+    p_user_id: opcoes.userId ?? null,
   });
   if (error) return { status: 500, error: "Falha ao gerar o desafio" };
   if (data === null) {

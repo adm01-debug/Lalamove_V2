@@ -18,7 +18,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
 import { corsHeaders } from "../_shared/cors.ts";
 import { logger } from "../_shared/logger.ts";
 import { DEFAULT_VERSION, jsonResponse } from "../_shared/contract.ts";
-import { verifyCallbackSignature } from "./security.ts";
+import { matchesAnySecret, readSecrets, verifyCallbackSignature } from "./security.ts";
 import { parseCallback } from "./payload.ts";
 import { applyCallback, type LedgerClient } from "./ledger.ts";
 
@@ -34,6 +34,10 @@ serve(async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   const secret = Deno.env.get("ZAPP_CALLBACK_SECRET") ?? "";
+  // Etapa 400: durante a rotação o Zapp ainda assina com o segredo antigo.
+  // Enquanto ZAPP_CALLBACK_SECRET_PREVIOUS existir, os dois valem.
+  const previousSecret = (Deno.env.get("ZAPP_CALLBACK_SECRET_PREVIOUS") ?? "").trim();
+  const readSecretList = readSecrets((key) => Deno.env.get(key));
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!supabaseUrl || !serviceKey) {
@@ -47,7 +51,9 @@ serve(async (req: Request): Promise<Response> => {
   if (req.method === "GET") {
     const auth = req.headers.get("authorization") ?? "";
     const apiKey = req.headers.get("x-zapp-key") ?? "";
-    if (!secret || (apiKey !== secret && auth !== `Bearer ${secret}`)) {
+    const bearer = auth.startsWith("Bearer ") ? auth.slice("Bearer ".length) : "";
+    const presented = apiKey || bearer;
+    if (!matchesAnySecret(presented, readSecretList)) {
       return json({ error: "unauthorized" }, 401);
     }
     const orderId = new URL(req.url).searchParams.get("order_id");
@@ -72,6 +78,7 @@ serve(async (req: Request): Promise<Response> => {
 
   const verified = await verifyCallbackSignature({
     secret,
+    previousSecret,
     rawBody,
     header: req.headers.get("x-zapp-signature"),
   });
@@ -80,6 +87,11 @@ serve(async (req: Request): Promise<Response> => {
     // chamador (quem forjou a assinatura nao precisa de dica).
     logger.error("[zapp-callback] assinatura rejeitada:", verified.reason);
     return json({ error: "unauthorized" }, 401);
+  }
+  if (verified.keyId === "previous") {
+    // Etapa 400: aviso para fechar a rotacao - trocar o segredo no Zapp e
+    // remover ZAPP_CALLBACK_SECRET_PREVIOUS.
+    logger.warn("[zapp-callback] callback assinado com o segredo anterior; rotacao pendente");
   }
 
   let payload: unknown;
@@ -95,6 +107,55 @@ serve(async (req: Request): Promise<Response> => {
     // eternamente. Fica registrado no log para diagnostico.
     logger.log("[zapp-callback] evento ignorado:", write.ignoreReason);
     return json({ ok: true, ignored: write.ignoreReason });
+  }
+
+  // Etapa 59: aviso de instancia nao e mensagem — entra no ledger como evento
+  // sem destinatario, so para o painel de saude e o alerta saberem que o
+  // WhatsApp da logistica caiu. `status: queued` de proposito: nao casa com
+  // nenhum filtro de entrega, falha ou mensagem presa.
+  if (write.kind === "channel_status") {
+    const { error } = await supabase.from("notification_messages").insert({
+      event: "channel.status",
+      role: "internal",
+      direction: "inbound",
+      channel: "whatsapp",
+      provider: "zapp",
+      status: "queued",
+      error_code: write.errorCode,
+      occurred_at: write.occurredAt ?? new Date().toISOString(),
+      metadata: {
+        kind: "channel_status",
+        state: write.channelState,
+        instance: write.channelInstance,
+        sequence: write.sequence,
+      },
+    });
+    if (error) {
+      logger.error("[zapp-callback] falha ao gravar canal:", error.message);
+      return json({ ok: true, outcome: "channel_status_nao_gravado" });
+    }
+    logger.log("[zapp-callback] channel.status:", write.channelState, write.channelInstance ?? "");
+    return json({ ok: true, outcome: "channel_status", state: write.channelState });
+  }
+
+  // ── Item 396: descadastro vindo do proprio Zapp ──────────────────────────
+  // O contact.optout diz que o contato pediu para sair pelo lado do Zapp. Grava
+  // no mesmo livro que a resposta "SAIR" usa, para `is_phone_opted_out()` ver
+  // os dois do mesmo jeito.
+  if (write.kind === "contact_optout") {
+    const phone = write.optoutPhone ?? "";
+    const reason = "opt-out no Zapp" + (write.bodyPreview ? ": " + write.bodyPreview : "");
+    const { error } = await supabase
+      .from("notification_optouts")
+      .insert({ phone, reason });
+    // Telefone ja descadastrado e sucesso: o estado desejado vale.
+    const already = error && /duplicate key|unique/i.test(error.message);
+    if (error && !already) {
+      logger.error("[zapp-callback] falha ao gravar opt-out:", error.message);
+      return json({ error: "optout_falhou" }, 500);
+    }
+    logger.warn("[zapp-callback] opt-out do Zapp registrado:", phone, already ? "(ja estava)" : "");
+    return json({ ok: true, outcome: already ? "optout_ja_estava" : "optout" });
   }
 
   const senderPhone = typeof (payload as Record<string, unknown>)?.from === "string"

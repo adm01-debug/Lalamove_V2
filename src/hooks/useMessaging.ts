@@ -282,8 +282,14 @@ export function useRemoveNotificationOptout() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (phone: string) => {
-      const { error } = await supabase.from('notification_optouts').delete().eq('phone', phone);
+      // RLS que barra o DELETE responde sucesso com zero linhas; o opt-out continuava
+      // ativo (e o contato seguia sem receber mensagem) sem nenhum aviso (item 856).
+      const { error, count } = await supabase
+        .from('notification_optouts')
+        .delete({ count: 'exact' })
+        .eq('phone', phone);
       if (error) throw error;
+      if (!count) throw new Error('Nenhum opt-out foi removido (sem permissao ou ja removido).');
     },
     onSuccess: () => invalidate(queryClient, [OPTOUTS_KEY]),
   });
@@ -337,16 +343,32 @@ export interface ChannelHealth {
   queued: number;
   lastFailureAt: string | null;
   lastErrorCode: string | null;
+  /**
+   * Item 394: aviso explicito de queda vindo do Zapp (`channel.status`).
+   * `down`/`connecting` tem precedencia sobre o resumo do ledger — sem isso um
+   * canal caido sem trafego aparecia como "sem_dados" ou "ok".
+   */
+  reportedState?: 'connected' | 'connecting' | 'down' | null;
+}
+
+/** Linha de `channel.status` normalizada pelo hook (item 394). */
+export interface ChannelStatusRow {
+  metadata: { state?: string; instance?: string | null } | null;
+  created_at: string;
 }
 
 /**
  * Etapa 133: o painel mostra o estado real do canal a partir das entregas ja
  * registradas. Nao ha sonda externa de `/health` no Zapp, entao o sinal honesto
  * e o proprio ledger: entregou nas ultimas 24h = canal vivo.
+ *
+ * Item 394: quando o Zapp avisa (`channel.status`), o aviso manda — um canal
+ * caido sem trafego aparecia como "sem_dados" e nao alertava ninguem.
  */
 export function summarizeChannelHealth(
   rows: readonly ChannelHealthRow[],
   channel: 'whatsapp' | 'sms',
+  channelStatus: ChannelStatusRow | null = null,
 ): ChannelHealth {
   const mine = rows.filter((row) => row.channel === channel);
   const delivered = mine.filter(
@@ -357,8 +379,14 @@ export function summarizeChannelHealth(
   const queued = mine.filter((row) => row.status === 'queued').length;
   const ordered = [...failures].sort((a, b) => b.created_at.localeCompare(a.created_at));
 
+  const reportedState = channel === 'whatsapp'
+    ? normalizeChannelState(channelStatus?.metadata?.state)
+    : null;
+
   let status: ChannelHealthStatus;
-  if (mine.length === 0) status = 'sem_dados';
+  if (reportedState === 'down') status = 'instavel';
+  else if (reportedState === 'connecting') status = 'atencao';
+  else if (mine.length === 0) status = 'sem_dados';
   else if (failures.length > 0 && delivered === 0) status = 'instavel';
   else if (failures.length > 0) status = 'atencao';
   else status = 'ok';
@@ -371,7 +399,13 @@ export function summarizeChannelHealth(
     queued,
     lastFailureAt: ordered[0]?.created_at ?? null,
     lastErrorCode: ordered[0]?.error_code ?? null,
+    reportedState,
   };
+}
+
+export function normalizeChannelState(value: unknown): 'connected' | 'connecting' | 'down' | null {
+  if (value === 'connected' || value === 'connecting' || value === 'down') return value;
+  return null;
 }
 
 export interface ChannelsHealth {
@@ -385,16 +419,32 @@ export function useChannelHealth() {
     queryKey: CHANNEL_HEALTH_KEY,
     queryFn: async (): Promise<ChannelsHealth> => {
       const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-      const { data, error } = await supabase
-        .from('notification_messages')
-        .select('channel,status,error_code,created_at')
-        .gte('created_at', since)
-        .order('created_at', { ascending: false })
-        .limit(500);
-      if (error) throw error;
-      const rows = (data ?? []) as ChannelHealthRow[];
+      const [ledgerResult, statusResult] = await Promise.all([
+        supabase
+          .from('notification_messages')
+          .select('channel,status,error_code,created_at')
+          .gte('created_at', since)
+          .order('created_at', { ascending: false })
+          .limit(500),
+        // Item 394: ultimo aviso de instancia do Zapp. Janela de 48h porque o
+        // Zapp so avisa quando o estado muda — um "down" de ontem continua
+        // valendo ate chegar o "connected".
+        supabase
+          .from('notification_messages')
+          .select('metadata,created_at')
+          .eq('event', 'channel.status')
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .maybeSingle(),
+      ]);
+      if (ledgerResult.error) throw ledgerResult.error;
+      const rows = (ledgerResult.data ?? []) as ChannelHealthRow[];
+      const status = (statusResult.data ?? null) as ChannelStatusRow | null;
+      const fresh = status && Date.now() - Date.parse(status.created_at) <= 48 * 60 * 60 * 1000
+        ? status
+        : null;
       return {
-        whatsapp: summarizeChannelHealth(rows, 'whatsapp'),
+        whatsapp: summarizeChannelHealth(rows, 'whatsapp', fresh),
         sms: summarizeChannelHealth(rows, 'sms'),
       };
     },

@@ -17,13 +17,36 @@ export const statusConfig: Record<
   DELIVERING: { label: 'Entregando', variant: 'warning' },
 };
 
+/**
+ * Item 555: um icone por `SERVICE_TYPES` de `@/types/lalamove` (os 14 servicos
+ * que a Lalamove Brasil realmente vende). As chaves antigas ficam como apelido
+ * porque `orders.vehicle_type` no banco so conhece MOTORCYCLE/CAR/VAN/TRUCK,
+ * e os dados historicos usam esses valores.
+ */
 export const vehicleIcons: Record<string, string> = {
-  MOTORCYCLE: '🏍️',
+  // Os 14 servicos do catalogo
+  LALAGO: '🏍️',
+  LALAPRO: '🛵',
+  LALAGOFOUR: '🛵',
   CAR: '🚗',
-  MPV: '🚙',
-  VAN: '🚐',
-  UV_FIORINO: '🚚',
-  TRUCK: '🚛',
+  CARFOURH: '🚗',
+  HATCHBACK: '🚙',
+  HATCHFOURH: '🚙',
+  UV_FIORINO: '🚐',
+  UV_4H: '🚐',
+  VAN: '🚚',
+  VANFOURH: '🚚',
   TRUCK330: '🚛',
+  TRUCK3_5T: '🚛',
+  TRUCK_6H: '🚛',
+  // Apelidos legados (dados antigos e o CHECK de orders.vehicle_type)
+  MOTORCYCLE: '🏍️',
+  MPV: '🚙',
+  TRUCK: '🚛',
   TRUCK175: '🚛',
 };
+
+/** Ícone do veículo/serviço; cai no carro quando o valor é desconhecido. */
+export function iconeDoVeiculo(tipo?: string | null): string {
+  return (tipo && vehicleIcons[tipo]) || '🚗';
+}

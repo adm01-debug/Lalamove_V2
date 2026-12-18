@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { useLalamoveConfigSync } from '@/hooks/useLalamoveConfig';
 // Etapa 208: `useWalletBalance` agora vem de `@/hooks/useLalamove` (a versão
 // única, com `formatted`). Status e usuário seguem em `useUAPI` porque
 // `getStatus` devolve `{ ok, session }`, formato que esta tela lê.
 import { useUAPIStatus, useUAPIUser, useUpdateToken } from '@/hooks/useUAPI';
 import { useWalletBalance } from '@/hooks/useLalamove';
 import { UapiTokenPairForm } from '@/components/lalamove/UapiTokenPairForm';
+import { UapiImportHistoricoCard } from '@/components/lalamove/UapiImportHistoricoCard';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
@@ -13,6 +15,8 @@ import { UapiSnapshotBadge } from '@/components/lalamove/UapiSnapshotBadge';
 import { QueryState } from '@/components/ui/query-state';
 
 export default function UAPISettingsPage() {
+  // Item 554: descobre no servidor se a Lalamove esta configurada.
+  useLalamoveConfigSync();
   const { data: status, isLoading: statusLoading, isError, error, refetch } = useUAPIStatus();
   const { data: user } = useUAPIUser();
   const { data: wallet } = useWalletBalance();
@@ -200,6 +204,9 @@ export default function UAPISettingsPage() {
           />
         </CardContent>
       </Card>
+
+      {/* Item 558: o importador existia só como chamada direta à edge. */}
+      <UapiImportHistoricoCard />
     </div>
   );
 }

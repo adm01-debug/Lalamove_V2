@@ -36,14 +36,16 @@ workflow falhar de forma estranha.
 | Squash | `squash_merge_commit_title=COMMIT_OR_PR_TITLE` · `squash_merge_commit_message=COMMIT_MESSAGES` | `github_get_repo` |
 | Environments | **3**: `copilot` · `Preview` · `Production` — todos sem protection rule e sem política de branch | `github_list_environments` |
 | Actions | `enabled=true` · `allowed_actions=**all**` · `sha_pinning_required=**false**` | `github_get_actions_permissions` |
-| Secrets de Actions | **3**: `VITE_SUPABASE_PROJECT_ID` · `VITE_SUPABASE_PUBLISHABLE_KEY` · `VITE_SUPABASE_URL` | `github_list_actions_secrets` (nomes) |
+| Secrets de Actions | **7** no total: front (3) e deploy de edges (4). Front: `VITE_SUPABASE_URL` · `VITE_SUPABASE_PUBLISHABLE_KEY` · `VITE_SUPABASE_PROJECT_ID`. Deploy (`deploy-edges.yml`): `SUPABASE_ACCESS_TOKEN` · `SUPABASE_URL` · `SUPABASE_SECRET_KEY` · `GATEWAY_KEY`. CI: `SUPABASE_DB_URL`. Fora o `GITHUB_TOKEN` automático. | `github_list_actions_secrets` (nomes) |
 | PRs abertas | **10**, todas do Dependabot (#68–#77), só `package.json` + `package-lock.json` | `github_graphql` |
 | `homepage` do repo | `https://lalamove-v2.vercel.app` → **responde `200` em 13/12/2026** e é alias do deploy de produção; a nota anterior ("provavelmente obsoleto") estava errada, ver `docs/agentes/deploy.md` | `github_get_repo` + `curl -I` |
 
 Consequências práticas, não teóricas:
 
-- **Branch protection ativa na `main`**: 10 required checks (`lint-and-typecheck`, `test`, `build`, `security`,
-  `Deno Contract Tests`, `E2E (Playwright)`, `Guarda AGENTS.md / docs/agentes`) e `enforce_admins` ligado —
+- **Branch protection ativa na `main`**: 10 required checks (a lista completa esta na tabela acima:
+  `lint-and-typecheck`, `test`, `build`, `security`, `Deno Contract Tests`, `E2E (Playwright)`,
+  `Guarda AGENTS.md / docs/agentes`, `SQL Geo Trigger Tests`, `Geo geometry SQL tests`,
+  `Geo trigger SQL tests`) e `enforce_admins` ligado —
   merge com required vermelho e recusado. Auto-merge nao esta habilitado (`gh pr merge --auto` recusado).
   no commit da PR (`github_list_check_runs` / `github_get_run_failure_summary`), sem conflito, escopo comum.
   Dúvida → PR aberta e chame o dono.
@@ -146,3 +148,26 @@ Armadilhas deste CI:
 
 Os dois guards ligados ao CI: `check-agents-md-integrity.mjs` já roda em **todo PR** no job
 `guard-agents-md` e é **required check** (barra o merge); `commit-msg-lint.mjs` só roda local/hook.
+
+## Fechar PR sem merge: a prova exigida
+
+Fechar uma PR "porque o conteúdo já está na `main`" só vale com prova, uma PR de cada vez,
+gravada no corpo da PR que fecha. A prova é o **reverse-apply**:
+
+```bash
+MB=$(git merge-base <sha-da-pr> origin/main)
+git diff "$MB" <sha-da-pr> > /tmp/pr.diff
+git apply --check --reverse /tmp/pr.diff   # retorno 0 = a main ainda NÃO tem o conteúdo
+```
+
+- **Retorno 0** → a `main` não tem o conteúdo: a PR **não** pode ser fechada; o trabalho é resgatado em branch nova.
+- **Retorno diferente de 0** → o conteúdo já está na `main` (ou foi reescrito lá) e a PR pode ser fechada,
+  citando o comando e o resultado no corpo.
+- **Diff vazio** → a PR não mudava nada; fechar apontando isso.
+
+Caso especial — **DDL**: reverse-apply nunca prova nada sobre o banco. Para migration, a prova é a consulta
+ao objeto real em produção (`pg_constraint`, `pg_proc`, `pg_indexes`, coluna), citada com o resultado.
+
+Histórico: o fechamento em massa de 03/12/2026 usou uma prova que não demonstrava nada e passou 79 PRs pela
+lista sem essa checagem. A reconferência de 17/12/2026 provou que, das 79, 78 tinham o conteúdo na `main` e
+a #550 estava em produção. Ver `docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv`, item 13.

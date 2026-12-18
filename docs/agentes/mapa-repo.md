@@ -50,7 +50,8 @@ entre doc e código: o código ganha; corrija o doc no mesmo PR.
 O repo usa **npm**: há `package-lock.json` e **não** há `bun.lock` — `npm ci` (é o que o CI roda).
 
 - testes unitários só do que você tocou: `npx vitest run <caminho>` (`vitest.config.ts`: `jsdom`, setup em
-  `src/test/setup.ts`, inclui `src/**/*.{test,spec}.{ts,tsx}`, cobertura mínima de 70% configurada);
+  `src/test/setup.ts`, inclui `src/**/*.{test,spec}.{ts,tsx}`, piso de cobertura 51/40/43/49 — medido só sobre
+  arquivos que algum teste importa, ver item J-01 da auditoria);
 - typecheck: `npx tsc --noEmit -p tsconfig.app.json` (o CI roda `npx tsc --noEmit`, que resolve as
   referências de `tsconfig.json`);
 - lint dos arquivos tocados: `npx eslint <arquivos>` (`eslint.config.js`);

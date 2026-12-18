@@ -6,12 +6,27 @@
  * coluna de data preencher, se o evento e ignorado) fica testavel sem banco.
  */
 
-/** Etapa 96: eventos que o Zapp manda (etapas 15, 16 e 68). */
+/**
+ * Etapa 96: eventos que o Zapp manda (etapas 15, 16, 59 e 68).
+ *
+ * `channel.status` e o aviso de instancia do Zapp (etapa 59): o WhatsApp de
+ * logistica caiu ou voltou. Sem ele o Lalamove so descobria o canal morto
+ * quando a proxima mensagem falhasse, e o painel de saude mostrava "ok" por
+ * ausencia de erro.
+ * Item 396: `contact.optout` avisa que o contato pediu para sair pelo lado do Zapp.
+ */
 export const CALLBACK_EVENTS = [
   "message.status",
   "message.inbound",
   "message.outbound_manual",
+  "channel.status",
+  "contact.optout",
 ] as const;
+
+/** Etapa 59: estados de instancia que o Zapp reporta em `channel.status`. */
+export const CHANNEL_STATES = ["connected", "connecting", "down"] as const;
+
+export type ChannelState = (typeof CHANNEL_STATES)[number];
 
 export type CallbackEvent = (typeof CALLBACK_EVENTS)[number];
 
@@ -64,7 +79,7 @@ export interface InboundContent {
 }
 
 export interface LedgerWrite {
-  kind: "status" | "inbound" | "outbound_manual";
+  kind: "status" | "inbound" | "outbound_manual" | "channel_status" | "contact_optout";
   clientMessageId: string | null;
   providerMessageId: string | null;
   status: ProviderStatus | null;
@@ -81,9 +96,20 @@ export interface LedgerWrite {
    */
   channel?: string | null;
   provider?: string | null;
+  /**
+   * Item 396: telefone que pediu para sair (`contact.optout`). Vem em E.164 ou
+   * como o Zapp manda; normalizado em `parseCallback`.
+   */
+  optoutPhone?: string | null;
   /** true quando o evento nao altera nada (ex.: status desconhecido). */
   ignore: boolean;
   ignoreReason?: string;
+  /**
+   * Etapa 59: preenchido so em `channel.status`. Fora do ledger de mensagens —
+   * o evento nao tem telefone nem destinatario.
+   */
+  channelState?: ChannelState | null;
+  channelInstance?: string | null;
 }
 
 function asString(value: unknown): string | null {
@@ -93,6 +119,18 @@ function asString(value: unknown): string | null {
 function asNumber(value: unknown): number | null {
   const n = typeof value === "number" ? value : Number(value);
   return Number.isFinite(n) ? n : null;
+}
+
+/**
+ * Item 396: o Zapp manda o telefone em formatos diferentes (so digitos,
+ * `+55...`, ou o JID `5511999998888@s.whatsapp.net`). `notification_optouts`
+ * guarda sempre so digitos — mesmo formato que `is_phone_opted_out()` compara.
+ */
+export function normalizeOptOutPhone(raw: string | null): string | null {
+  if (!raw) return null;
+  const digits = raw.split("@")[0].replace(/\D/g, "");
+  // E.164 tem no minimo 10 digitos (DDD + numero); menos que isso e lixo.
+  return digits.length >= 10 ? digits : null;
 }
 
 /** Body do callback pode vir desembrulhado ou dentro de `data` (etapa 15). */
@@ -158,6 +196,52 @@ export function parseCallback(payload: unknown): LedgerWrite {
   const sequence = asNumber(data.sequence);
 
   if (!event) return { ...vazio, ignoreReason: "evento_ausente" };
+
+  // Etapa 59: aviso de instancia nao tem mensagem nem telefone — o gate de
+  // identificador abaixo o descartaria.
+  if (event === "channel.status") {
+    const rawState = asString(data.state ?? data.status ?? data.channel_status)?.toLowerCase();
+    const state = (CHANNEL_STATES as readonly string[]).includes(rawState ?? "")
+      ? (rawState as ChannelState)
+      : null;
+    if (!state) {
+      return { ...vazio, occurredAt, ignoreReason: "estado_de_canal_desconhecido" };
+    }
+    return {
+      kind: "channel_status",
+      clientMessageId: null,
+      providerMessageId: null,
+      status: null,
+      errorCode: asString(data.code ?? data.error_code),
+      occurredAt,
+      sequence,
+      bodyPreview: null,
+      inbound: null,
+      ignore: false,
+      channelState: state,
+      channelInstance: asString(data.instance ?? data.instance_name ?? data.channel),
+    };
+  }
+
+  // Item 396: o aviso de descadastro nao tem message_id, so o telefone. Fica
+  // antes do gate de identificador por isso.
+  if (event === "contact.optout") {
+    const phone = normalizeOptOutPhone(
+      asString(data.phone ?? data.contact_phone ?? data.number ?? data.remote_jid),
+    );
+    if (!phone) {
+      return { ...vazio, occurredAt, ignoreReason: "optout_sem_telefone" };
+    }
+    return {
+      ...vazio,
+      kind: "contact_optout",
+      occurredAt,
+      bodyPreview: truncatePreview(asString(data.reason ?? data.text)),
+      optoutPhone: phone,
+      ignore: false,
+    };
+  }
+
   if (!clientMessageId && !providerMessageId) {
     return { ...vazio, ignoreReason: "sem_identificador" };
   }

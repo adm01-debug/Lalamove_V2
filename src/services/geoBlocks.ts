@@ -39,6 +39,12 @@ export async function allowCountry(countryCode: string, countryName: string): Pr
 }
 
 export async function removeGeoBlock(id: string): Promise<void> {
-  const { error } = await supabase.from('geo_blocks').delete().eq('id', id);
+  // Sem `.select()` a RLS que barra o DELETE responde sucesso com zero linhas e
+  // a tela anunciava exclusao que nao houve (item 856).
+  const { error, count } = await supabase
+    .from('geo_blocks')
+    .delete({ count: 'exact' })
+    .eq('id', id);
   if (error) throw error;
+  if (!count) throw new Error('Nenhum bloqueio geografico foi excluido (sem permissao ou ja removido).');
 }

@@ -35,7 +35,7 @@ export const CANAIS_PATH = 'supabase/functions/_shared/channels/zapp.ts';
  * SHA-256 do YAML publicado. Mudou o contrato -> atualize aqui E avise o lado
  * Zapp; os dois repos fixam o mesmo numero.
  */
-export const CONTRATO_SHA256 = '78b68c1df4e7673d25315ecff76fb6876465341ce6b4588244709b714093b2d1';
+export const CONTRATO_SHA256 = 'fb7250b61477ccbc1cf6843d14f143b6097fb4687083990faf027f4284391746';
 
 /** Valor usado quando o pin ainda nao existe (gera o numero) ou em teste. */
 export const SENTINELA_SEM_PIN = '__HASH__';
@@ -52,7 +52,7 @@ function listaDeStrings(bruto) {
 /** `const: message.status` â€” um por webhook do YAML. */
 export function parseEventosDoYaml(texto) {
   const eventos = new Set();
-  for (const m of texto.matchAll(/^\s+const:\s*(message\.[a-z_]+)\s*$/gmu)) {
+  for (const m of texto.matchAll(/^\s+const:\s*((?:message|contact|channel)\.[a-z_]+)\s*$/gmu)) {
     eventos.add(m[1]);
   }
   return [...eventos];
@@ -152,7 +152,7 @@ export function compararContrato({ yaml, payload, canais, shaEsperado = CONTRATO
       problemas.push(`C5 x-http-status-map: ${status} -> ${valor} no YAML, ${httpCanais[status]} no codigo`);
     }
   }
-  const webhooks = [...yaml.matchAll(/^  message\.[a-z_]+:\n/gmu)].length;
+  const webhooks = [...yaml.matchAll(/^  (?:message|contact|channel)\.[a-z_]+:\n/gmu)].length;
   const envelopes = [...yaml.matchAll(/required: \[event, data\]/gu)].length;
   if (webhooks !== envelopes) {
     problemas.push(`C6 envelope: ${webhooks} webhooks e apenas ${envelopes} declarando required: [event, data]`);

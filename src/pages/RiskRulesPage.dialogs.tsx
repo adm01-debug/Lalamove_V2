@@ -17,8 +17,6 @@ import type { RiskRule, RiskRuleInput } from '@/hooks/useRiskRules';
 export const FIELD_OPTIONS = [
   { value: 'total_deliveries', label: 'Total de Entregas' },
   { value: 'completed_deliveries', label: 'Entregas Concluídas' },
-  { value: 'failed_deliveries', label: 'Entregas Falhadas' },
-  { value: 'cancelled_deliveries', label: 'Entregas Canceladas' },
   { value: 'rating', label: 'Avaliação' },
   { value: 'risk_score', label: 'Score de Risco' },
   { value: 'failure_rate', label: 'Taxa de Falha (%)' },
@@ -27,10 +25,22 @@ export const FIELD_OPTIONS = [
   { value: 'avg_delay_minutes', label: 'Atraso Médio (min)' },
   { value: 'incident_count', label: 'Número de Incidentes' },
   { value: 'days_since_registration', label: 'Dias desde Cadastro' },
-  { value: 'external_rating', label: 'Avaliação Externa' },
-  { value: 'external_total_deliveries', label: 'Entregas Externas' },
-  { value: 'external_success_rate', label: 'Taxa de Sucesso Externa (%)' },
+  // Item 848 (F-10): estes campos existem em `drivers` e tem `case` no avaliador,
+  // mas NENHUM processo os grava - conferido em producao: 20 motoristas, 0 com
+  // failed/cancelled_deliveries e 0 com external_*. Regra sobre eles fica
+  // "Ativa" e nunca dispara, dando falsa seguranca. Continuam na tela (o dado
+  // pode passar a ser gravado sem mudar a UI), mas marcados e com aviso.
+  { value: 'failed_deliveries', label: 'Entregas Falhadas', semDado: true },
+  { value: 'cancelled_deliveries', label: 'Entregas Canceladas', semDado: true },
+  { value: 'external_rating', label: 'Avaliação Externa', semDado: true },
+  { value: 'external_total_deliveries', label: 'Entregas Externas', semDado: true },
+  { value: 'external_success_rate', label: 'Taxa de Sucesso Externa (%)', semDado: true },
 ];
+
+/** Item 848: campos sem produtor conhecido - a tela precisa avisar. */
+const CAMPOS_SEM_DADO: string[] = FIELD_OPTIONS
+  .filter((o) => 'semDado' in o)
+  .map((o) => o.value);
 
 /**
  * Teste de contrato: mantém esta lista e o `evaluateCondition` da edge em sincronia.
@@ -104,7 +114,7 @@ export function RiskRuleFormDialog({ open, onOpenChange, editingRule, formData, 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <Select value={formData.condition.field} onValueChange={(value) => setFormData({ ...formData, condition: { ...formData.condition, field: value } })}>
                 <SelectTrigger aria-label="Campo da condição"><SelectValue /></SelectTrigger>
-                <SelectContent>{FIELD_OPTIONS.map(opt => <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>)}</SelectContent>
+                <SelectContent>{FIELD_OPTIONS.map(opt => <SelectItem key={opt.value} value={opt.value}>{opt.label}{CAMPOS_SEM_DADO.includes(opt.value) ? ' (sem histórico)' : ''}</SelectItem>)}</SelectContent>
               </Select>
               <Select value={formData.condition.operator} onValueChange={(value) => setFormData({ ...formData, condition: { ...formData.condition, operator: value } })}>
                 <SelectTrigger aria-label="Operador da condição"><SelectValue /></SelectTrigger>
@@ -112,6 +122,12 @@ export function RiskRuleFormDialog({ open, onOpenChange, editingRule, formData, 
               </Select>
               <Input type="number" value={formData.condition.value} onChange={(e) => setFormData({ ...formData, condition: { ...formData.condition, value: Number(e.target.value) } })} placeholder="Valor" min={0} step={0.1} />
             </div>
+            {CAMPOS_SEM_DADO.includes(formData.condition.field) && (
+              <p role="status" className="text-xs text-amber-600 dark:text-amber-400">
+                Este campo ainda não tem histórico registrado, então a regra não vai disparar
+                até os dados começarem a ser gravados.
+              </p>
+            )}
             <p className="text-xs text-muted-foreground">
               Se "{getFieldLabel(formData.condition.field)}" {getOperatorLabel(formData.condition.operator).toLowerCase()} {formData.condition.value}
             </p>

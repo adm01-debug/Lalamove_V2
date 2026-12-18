@@ -7,6 +7,6 @@
  * formatacao. BRL nasce em `money.ts` porque e a mesma unidade que arredonda
  * centavos no resto do sistema.
  */
-export { maskBrazilianPhone, validateBrazilianPhone, type PhoneValidationResult } from './phone';
+export { maskBrazilianPhone, validateBrazilianPhone, isValidPhoneKind, type PhoneValidationResult, type PhoneKind } from './phone';
 export { maskCep, sanitizeCep, validateCep, type CepValidation } from './cep';
 export { maskBRLInput, parseBRLInput } from './money';

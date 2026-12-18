@@ -117,6 +117,25 @@ const passkeyLoginV1 = z.discriminatedUnion("action", [
 
 const passkeyLoginV2 = passkeyLoginV1;
 
+// A-FE-26: cadastro de passkey. Mesmo formato do login, com atestado no lugar
+// da assercao — o servidor confere origin/rpIdHash/challenge antes de gravar.
+const passkeyRegisterV1 = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("challenge") }),
+  z.object({
+    action: z.literal("register"),
+    credentialId: z.string().min(1, "credentialId e obrigatorio").max(1024),
+    clientDataJSON: z.string().min(1).max(8192),
+    attestationObject: z.string().min(1).max(16384),
+    deviceType: z.string().max(64).optional(),
+    friendlyName: z.string().max(200).optional(),
+    transports: z.array(z.string().max(32)).max(8).optional(),
+  }),
+]);
+
+const passkeyRegisterV2 = passkeyRegisterV1;
+
+// ── route-analyzer ───────────────────────────────────────────────────────────
+
 // ── route-analyzer ───────────────────────────────────────────────────────────
 
 const routeAnalyzerV1 = z.object({
@@ -881,6 +900,9 @@ const lalamoveApiV1 = z
       quotationId: z.string().min(1, "quotationId é obrigatório"),
       isPODEnabled: z.boolean().optional(),
       serviceType: z.string().optional(),
+      // Item 849: horario agendado da coleta, no mesmo formato UTC ISO-8601 que
+      // ja vai para a cotacao. A edge grava em `lalamove_orders.scheduled_at`.
+      scheduleAt: z.string().optional(),
       sender: z
         .object({
           stopId: z.string().optional(),
@@ -1153,6 +1175,7 @@ export type ContractName =
   | "send-notification"
   | "new-device-alert"
   | "passkey-login"
+  | "passkey-register"
   | "route-analyzer"
   | "check-external-api"
   | "test-notification"
@@ -1189,6 +1212,7 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
   "send-notification": { v1: sendNotificationV1, v2: sendNotificationV2 },
   "new-device-alert": { v1: newDeviceAlertV1, v2: newDeviceAlertV2 },
   "passkey-login": { v1: passkeyLoginV1, v2: passkeyLoginV2 },
+  "passkey-register": { v1: passkeyRegisterV1, v2: passkeyRegisterV2 },
   "route-analyzer": { v1: routeAnalyzerV1, v2: routeAnalyzerV2 },
   "check-external-api": { v1: checkExternalApiV1, v2: checkExternalApiV2 },
   "test-notification": { v1: testNotificationV1, v2: testNotificationV2 },

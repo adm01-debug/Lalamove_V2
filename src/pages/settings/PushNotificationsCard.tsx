@@ -15,7 +15,7 @@ interface PushNotificationsCardProps {
   requestPushPermission: () => Promise<string>;
   togglePushEnabled: () => void;
   togglePushCriticalOnly: () => void;
-  sendTestNotification: () => Notification | null;
+  sendTestNotification: () => Promise<boolean>;
 }
 
 export function PushNotificationsCard({
@@ -31,9 +31,9 @@ export function PushNotificationsCard({
     }
   };
 
-  const handleTestNotification = () => {
-    const notification = sendTestNotification();
-    if (notification) {
+  const handleTestNotification = async () => {
+    const enviada = await sendTestNotification();
+    if (enviada) {
       toast.success('Notificação de teste enviada!');
     } else {
       toast.error('Não foi possível enviar a notificação de teste.');

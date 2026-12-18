@@ -1,6 +1,6 @@
 # docs:
 #   gatilho: push em main que mexa em supabase/functions/** ou no config.toml; dispatch manual
-#   prova: cada edge alterada foi publicada no projeto iecgydonctmabiijadsf com o SUPABASE_ACCESS_TOKEN de secret e respondeu ao health check
+#   prova: cada edge alterada foi publicada no projeto iecgydonctmabiijadsf com o SUPABASE_ACCESS_TOKEN de secret e respondeu ao health check por OPTIONS (preflight CORS, que nao chama provedor pago nem grava nada)
 #   falha: a publicacao para na function que falhou e o run fica vermelho; as ja publicadas permanecem no ar
 #   avisa: o autor do push pelo run vermelho em main — o token do Supabase nunca aparece no log
 name: Deploy Edge Functions
@@ -39,6 +39,12 @@ jobs:
       GATEWAY_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # O health check compara `github.event.before` com HEAD. Com o clone
+          # raso padrao (depth 1) esse commit nao existe e o `git diff` aborta
+          # com `fatal: bad object` (run 50053386675) — o deploy acontecia e o
+          # run ficava vermelho sem testar edge nenhuma.
+          fetch-depth: 0
 
       - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
         with:
@@ -92,6 +98,53 @@ jobs:
       # function respondeu. provider-status e read-only (nao chama provedor pago,
       # nao grava geo_usage) e devolve o mapa de provedor por funcao, entao serve
       # como smoke test do gateway recem-implantado. Falha aqui = deploy sem efeito.
+      # H-CI-03: o cabecalho deste workflow prometia health check de "cada edge
+      # alterada", mas so o geo-gateway era testado — um deploy podia deixar
+      # outra function fora do ar com o run verde. Este passo descobre quais
+      # functions o push tocou e exige HTTP 200 (ou 204) do preflight OPTIONS de
+      # cada uma. OPTIONS responde antes do corpo, nao chama provedor pago e nao
+      # grava nada; 404 significa function fora do ar.
+      - name: Health check das edges alteradas
+        env:
+          EDGE_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          set -euo pipefail
+          # base do diff: push em main usa o commit anterior; dispatch usa o ultimo commit
+          base="${{ github.event.before }}"
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
+            base="HEAD~1"
+          fi
+          changed=$(git diff --name-only "$base" HEAD -- supabase/functions \
+                    | awk -F/ 'NF>2 && $3!="_shared" && $3!="" {print $3}' | sort -u)
+          if [ -z "$changed" ]; then
+            echo "nenhuma edge alterada neste push; nada a testar"
+            exit 0
+          fi
+          echo "edges alteradas: $(printf '%s' "$changed" | tr '\n' ' ')"
+          failed=0
+          for fn in $changed; do
+            if [ ! -d "supabase/functions/$fn" ]; then
+              echo "SKIP $fn (removida)"
+              continue
+            fi
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -X OPTIONS \
+              "$SUPABASE_URL/functions/v1/$fn" \
+              -H "apikey: $EDGE_KEY" \
+              -H "Authorization: Bearer $EDGE_KEY" \
+              -H "Origin: https://lalamove.app" \
+              -H "Access-Control-Request-Method: POST") || code="000"
+            if [ "$code" = "200" ] || [ "$code" = "204" ]; then
+              echo "OK   $fn (HTTP $code)"
+            elif [ "$code" = "401" ] || [ "$code" = "403" ]; then
+              # verify_jwt barrou antes do handler: a function esta no ar
+              echo "OK   $fn (HTTP $code - no ar, jwt exigido)"
+            else
+              echo "FAIL $fn (HTTP $code)"
+              failed=1
+            fi
+          done
+          [ "$failed" = "0" ] || { echo "uma ou mais edges nao responderam apos o deploy"; exit 1; }
+
       - name: Smoke test geo-gateway (provider-status)
         run: |
           set -euo pipefail

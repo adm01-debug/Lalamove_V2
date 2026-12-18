@@ -4,9 +4,9 @@
   "resumo": {
     "rotas": 57,
     "rotas_protegidas": 46,
-    "rotas_com_mfa": 46,
+    "rotas_com_mfa": 17,
     "itens_de_menu": 48,
-    "hooks_distintos": 214,
+    "hooks_distintos": 220,
     "problemas": 0
   },
   "rotas": [
@@ -37,7 +37,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "dashboard",
@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 56,
+      "arquivos_lidos": 58,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -92,6 +92,10 @@
           "arquivo": "src/hooks/use-mobile.tsx"
         },
         {
+          "nome": "useLalamoveConfigured",
+          "arquivo": "src/hooks/useLalamoveConfig.ts"
+        },
+        {
           "nome": "useLalamoveStatus",
           "arquivo": "src/hooks/useLalamove.ts"
         },
@@ -118,6 +122,7 @@
       ],
       "buckets": [],
       "edges": [
+        "check-external-api",
         "lalamove-gateway",
         "lalamove-uapi",
         "route-analyzer"
@@ -150,7 +155,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "alert-config",
@@ -210,7 +215,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "operator",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "alerts",
@@ -287,7 +292,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "analytics",
@@ -324,7 +329,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "approvals",
@@ -427,7 +432,8 @@
       "buckets": [],
       "edges": [
         "login-guard",
-        "passkey-login"
+        "passkey-login",
+        "passkey-register"
       ],
       "rpcs": [
         "check_login_lockout_v2",
@@ -435,8 +441,7 @@
         "upsert_runtime_error"
       ],
       "tabelas": [
-        "user_passkeys",
-        "webauthn_challenges"
+        "user_passkeys"
       ],
       "imports_quebrados": []
     },
@@ -491,7 +496,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "cache-monitoring",
@@ -588,7 +593,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "operator",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "contacts",
@@ -661,7 +666,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "delivery-metrics",
@@ -704,7 +709,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "operator",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "drivers",
@@ -716,7 +721,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 38,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -729,6 +734,10 @@
         {
           "nome": "useApproveDriver",
           "arquivo": "src/hooks/useDrivers.ts"
+        },
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.tsx"
         },
         {
           "nome": "useBlockDriver",
@@ -771,6 +780,10 @@
           "arquivo": "src/hooks/useListaProgressiva.ts"
         },
         {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
+        },
+        {
           "nome": "useRemoveFromBlacklist",
           "arquivo": "src/hooks/useDrivers.ts"
         },
@@ -785,6 +798,10 @@
         {
           "nome": "useUndoableAction",
           "arquivo": "src/components/ui/undo-toast.tsx"
+        },
+        {
+          "nome": "useUpdateDriver",
+          "arquivo": "src/hooks/useDrivers.ts"
         }
       ],
       "buckets": [],
@@ -792,12 +809,18 @@
         "evaluate-driver"
       ],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
+        "get_user_permissions",
         "upsert_runtime_error"
       ],
       "tabelas": [
         "driver_evaluations",
         "driver_incidents",
-        "drivers"
+        "drivers",
+        "permissions",
+        "role_permissions",
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -808,7 +831,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "error-monitoring",
@@ -870,7 +893,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "operator",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "evaluations",
@@ -1018,7 +1041,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "heatmap",
@@ -1061,7 +1084,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "operator",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "incidents",
@@ -1190,7 +1213,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "job-queue",
@@ -1243,7 +1266,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "operator",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "lalamove-ops",
@@ -1255,8 +1278,12 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 30,
       "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.tsx"
+        },
         {
           "nome": "useDownloadReceipt",
           "arquivo": "src/hooks/useLalamoveUapi.ts"
@@ -1274,6 +1301,14 @@
           "arquivo": "src/hooks/useLalamoveUapi.ts"
         },
         {
+          "nome": "useLalamoveConfigured",
+          "arquivo": "src/hooks/useLalamoveConfig.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
+        },
+        {
           "nome": "useUapiCoupons",
           "arquivo": "src/hooks/useLalamoveUapi.ts"
         },
@@ -1288,14 +1323,29 @@
         {
           "nome": "useUapiWalletStatement",
           "arquivo": "src/hooks/useLalamoveUapi.ts"
+        },
+        {
+          "nome": "useUapiWriteQueue",
+          "arquivo": "src/hooks/useLalamoveUapi.ts"
         }
       ],
       "buckets": [],
       "edges": [
+        "check-external-api",
         "lalamove-uapi"
       ],
-      "rpcs": [],
-      "tabelas": [],
+      "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
+        "get_user_permissions",
+        "upsert_runtime_error"
+      ],
+      "tabelas": [
+        "lalamove_uapi_write_queue",
+        "permissions",
+        "role_permissions",
+        "user_roles"
+      ],
       "imports_quebrados": []
     },
     {
@@ -1339,7 +1389,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "live-map",
@@ -1461,7 +1511,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "map-tools",
@@ -1523,7 +1573,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "metrics",
@@ -1637,7 +1687,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "notification-history",
@@ -1689,7 +1739,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "operator",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "orders",
@@ -1701,7 +1751,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 45,
+      "arquivos_lidos": 47,
       "hooks": [
         {
           "nome": "useDirtyTracker",
@@ -1818,7 +1868,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "performance",
@@ -1906,7 +1956,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "preferences",
@@ -1966,7 +2016,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "profile",
@@ -2089,7 +2139,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "reports",
@@ -2131,7 +2181,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "advanced-reports",
@@ -2389,7 +2439,8 @@
       "buckets": [],
       "edges": [
         "mfa-session-log",
-        "passkey-login"
+        "passkey-login",
+        "passkey-register"
       ],
       "rpcs": [
         "admin_assign_user_role",
@@ -2407,8 +2458,7 @@
         "rate_limit_logs",
         "role_permissions",
         "user_passkeys",
-        "user_roles",
-        "webauthn_challenges"
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -2419,7 +2469,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "settings",
@@ -2431,7 +2481,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useAlertSettings",
@@ -2475,8 +2525,16 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 19,
+      "arquivos_lidos": 20,
       "hooks": [
+        {
+          "nome": "useLalamoveConfigSync",
+          "arquivo": "src/hooks/useLalamoveConfig.ts"
+        },
+        {
+          "nome": "useLalamoveConfigured",
+          "arquivo": "src/hooks/useLalamoveConfig.ts"
+        },
         {
           "nome": "useLalamoveStatus",
           "arquivo": "src/hooks/useLalamove.ts"
@@ -2520,6 +2578,7 @@
       ],
       "buckets": [],
       "edges": [
+        "check-external-api",
         "lalamove-gateway",
         "lalamove-uapi"
       ],
@@ -2778,8 +2837,24 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 21,
       "hooks": [
+        {
+          "nome": "useImportarHistoricoUAPI",
+          "arquivo": "src/hooks/useUAPIImport.ts"
+        },
+        {
+          "nome": "useLalamoveConfigSync",
+          "arquivo": "src/hooks/useLalamoveConfig.ts"
+        },
+        {
+          "nome": "useLalamoveConfigured",
+          "arquivo": "src/hooks/useLalamoveConfig.ts"
+        },
+        {
+          "nome": "useUAPIImportacao",
+          "arquivo": "src/hooks/useUAPIImport.ts"
+        },
         {
           "nome": "useUAPIStatus",
           "arquivo": "src/hooks/useUAPI.ts"
@@ -2799,13 +2874,16 @@
       ],
       "buckets": [],
       "edges": [
+        "check-external-api",
         "lalamove-gateway",
         "lalamove-uapi"
       ],
       "rpcs": [
         "upsert_runtime_error"
       ],
-      "tabelas": [],
+      "tabelas": [
+        "lalamove_uapi_sessions"
+      ],
       "imports_quebrados": []
     },
     {
@@ -2815,7 +2893,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "sla",
@@ -2858,7 +2936,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "slo",
@@ -2894,7 +2972,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "system-health",
@@ -3253,8 +3331,10 @@
         "/approvals",
         "/auth",
         "/cache-monitoring",
+        "/drivers",
         "/error-monitoring",
         "/ip-whitelist",
+        "/lalamove-operacoes",
         "/mfa-enroll",
         "/mfa-verify",
         "/permissions",
@@ -3688,6 +3768,12 @@
         "/system-health"
       ]
     },
+    "useImportarHistoricoUAPI": {
+      "arquivo": "src/hooks/useUAPIImport.ts",
+      "rotas": [
+        "/settings/uapi"
+      ]
+    },
     "useIncidentCounts": {
       "arquivo": "src/hooks/useIncidents.ts",
       "rotas": [
@@ -3717,6 +3803,22 @@
       "arquivo": "src/hooks/useJobQueue.ts",
       "rotas": [
         "/job-queue"
+      ]
+    },
+    "useLalamoveConfigSync": {
+      "arquivo": "src/hooks/useLalamoveConfig.ts",
+      "rotas": [
+        "/settings/lalamove",
+        "/settings/uapi"
+      ]
+    },
+    "useLalamoveConfigured": {
+      "arquivo": "src/hooks/useLalamoveConfig.ts",
+      "rotas": [
+        "/",
+        "/lalamove-operacoes",
+        "/settings/lalamove",
+        "/settings/uapi"
       ]
     },
     "useLalamoveQuota": {
@@ -4020,8 +4122,10 @@
       "rotas": [
         "/",
         "/cache-monitoring",
+        "/drivers",
         "/error-monitoring",
         "/ip-whitelist",
+        "/lalamove-operacoes",
         "/permissions",
         "/profile",
         "/rate-limiting",
@@ -4277,6 +4381,12 @@
         "/live-map"
       ]
     },
+    "useUAPIImportacao": {
+      "arquivo": "src/hooks/useUAPIImport.ts",
+      "rotas": [
+        "/settings/uapi"
+      ]
+    },
     "useUAPIStatus": {
       "arquivo": "src/hooks/useUAPI.ts",
       "rotas": [
@@ -4313,6 +4423,12 @@
         "/lalamove-operacoes"
       ]
     },
+    "useUapiWriteQueue": {
+      "arquivo": "src/hooks/useLalamoveUapi.ts",
+      "rotas": [
+        "/lalamove-operacoes"
+      ]
+    },
     "useUndoableAction": {
       "arquivo": "src/components/ui/undo-toast.tsx",
       "rotas": [
@@ -4324,6 +4440,12 @@
       "arquivo": "src/hooks/useAlertConfigurations.ts",
       "rotas": [
         "/alert-configurations"
+      ]
+    },
+    "useUpdateDriver": {
+      "arquivo": "src/hooks/useDrivers.ts",
+      "rotas": [
+        "/drivers"
       ]
     },
     "useUpdateGeoBudget": {

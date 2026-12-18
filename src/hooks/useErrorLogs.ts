@@ -115,8 +115,14 @@ export function useDeleteErrorLog() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (errorId: string) => {
-      const { error } = await supabase.from('runtime_error_logs').delete().eq('id', errorId);
+      // RLS que barra o DELETE responde sucesso com zero linhas; sem a contagem o
+      // log "sumia" da tela e continuava no banco (item 856).
+      const { error, count } = await supabase
+        .from('runtime_error_logs')
+        .delete({ count: 'exact' })
+        .eq('id', errorId);
       if (error) throw new Error(error.message);
+      if (!count) throw new Error('Nenhum log foi excluido (sem permissao ou ja removido).');
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: qk.runtimeErrorLogs.all() });

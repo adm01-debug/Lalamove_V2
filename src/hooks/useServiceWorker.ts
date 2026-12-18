@@ -2,6 +2,7 @@ import { logger } from '@/utils/logger';
 import { useState, useEffect, useCallback } from 'react';
 import { toast } from 'sonner';
 import { isPreviewHost } from '@/lib/previewHosts';
+import { OfflineSyncManager } from '@/hooks/useOfflineStorage';
 
 
 interface ServiceWorkerState {
@@ -244,29 +245,36 @@ export function useServiceWorker() {
   }, [state.registration]);
 
   // Queue action for offline sync
+  //
+  // DT-28: esta funcao gravava em `caches.open('pending-actions')` e pedia
+  // `sync.register`, mas o dreno unico do app (`OfflineSyncManager`) le a fila
+  // do IndexedDB (`pendingActions`). As duas filas nunca se falavam: a acao ia
+  // para o Cache Storage e ficava la para sempre. Agora ela entra na mesma
+  // fila que o app drena — a do IndexedDB — e o dreno e pedido com
+  // Background Sync quando existe, senao no evento `online`.
   const queueOfflineAction = useCallback(async (
-    url: string, 
-    method: string, 
-    headers: Record<string, string>, 
+    url: string,
+    method: string,
+    headers: Record<string, string>,
     body?: string
   ) => {
     try {
-      const cache = await caches.open('pending-actions');
-      const actionId = `action-${Date.now()}`;
-      
-      await cache.put(
-        new Request(actionId),
-        new Response(JSON.stringify({ url, method, headers, body }))
-      );
+      const urlDoApp = new URL(url, window.location.origin);
+      const tipo = urlDoApp.pathname.startsWith('/approvals') ? 'approval' : 'alert';
+      const gravada = await OfflineSyncManager.getInstance().enqueue({
+        type: 'update',
+        entityType: tipo,
+        entityId: urlDoApp.pathname,
+        payload: { url: urlDoApp.pathname + urlDoApp.search, method, headers, body },
+      });
+      if (!gravada) return false;
 
-      // Request background sync
-      if ('sync' in state.registration! && state.registration) {
-        const syncManager = (state.registration as ServiceWorkerRegistration & { sync?: { register: (tag: string) => Promise<void> } }).sync;
-        if (syncManager) {
-          await syncManager.register('sync-pending-actions');
-        }
+      const syncManager = (state.registration as ServiceWorkerRegistration & {
+        sync?: { register: (tag: string) => Promise<void> };
+      } | null)?.sync;
+      if (syncManager) {
+        await syncManager.register('sync-pending-actions').catch(() => undefined);
       }
-
       return true;
     } catch (error) {
       logger.error('[SW Hook] Failed to queue offline action:', error);

@@ -10,7 +10,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Calendar, RefreshCw, FileBarChart, Loader2, Download } from 'lucide-react';
+import { AlertTriangle, Calendar, RefreshCw, FileBarChart, Loader2, Download } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useReportData } from './reports/useReportData';
 import { ReportStatsCards } from './reports/ReportStatsCards';
@@ -41,6 +41,7 @@ export function ReportsPage() {
   const {
     loading,
     refreshing,
+    erro,
     stats,
     dailyStats,
     driverPerformance,
@@ -63,6 +64,33 @@ export function ReportsPage() {
           </div>
           <p className="text-muted-foreground animate-pulse">Carregando relatórios...</p>
         </motion.div>
+      </div>
+    );
+  }
+
+  // A-FE-20: falha de rede ou de permissao nao pode aparecer como "zero
+  // entregas" — o operador leria o painel como se nao houvesse entrega no
+  // periodo. Mostra o motivo e deixa tentar de novo.
+  if (erro) {
+    return (
+      <div className="flex items-center justify-center h-[calc(100vh-4rem)] px-4">
+        <div className="max-w-md text-center space-y-4" role="alert">
+          <AlertTriangle className="w-12 h-12 text-destructive mx-auto" aria-hidden="true" />
+          <div>
+            <h2 className="text-lg font-semibold">Nao foi possivel carregar os relatorios</h2>
+            <p className="text-sm text-muted-foreground mt-1 break-words">{erro}</p>
+          </div>
+          <div className="flex items-center justify-center gap-2">
+            <Button onClick={() => void fetchReportData()} disabled={refreshing}>
+              {refreshing ? (
+                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+              ) : (
+                <RefreshCw className="w-4 h-4 mr-2" />
+              )}
+              Tentar novamente
+            </Button>
+          </div>
+        </div>
       </div>
     );
   }

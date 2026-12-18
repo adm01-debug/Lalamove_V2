@@ -19,11 +19,27 @@ import { PasskeySettings } from '@/components/auth/PasskeySettings';
 
 export default function SecurityDashboardPage() {
   const { userRoles, isAdmin } = usePermissions();
-  const { roleStats } = useRole();
-  const { stats: rateLimitStats } = useRateLimiting();
-  const { isMFAEnabled, factors } = useMFA();
-  const { stats: authStats, authLogs } = useAuthLogs({ limit: 10 });
-  const { hasPasskeys } = useWebAuthn();
+  const { roleStats, isLoading: loadingRoles, isError: rolesError } = useRole();
+  const {
+    stats: rateLimitStats,
+    isLoading: loadingRate,
+    isError: rateError,
+  } = useRateLimiting();
+  const { isMFAEnabled, factors, loadingFactors, mfaCheckFailed } = useMFA();
+  const {
+    stats: authStats,
+    authLogs,
+    isLoading: loadingLogs,
+  } = useAuthLogs({ limit: 10 });
+  const { hasPasskeys, loadingPasskeys } = useWebAuthn();
+
+  // A-FE-21: o score so pode ser dito quando tudo que ele mede foi lido. Antes,
+  // a tela abria em 0 (vermelha) e uma falha virava "sem atividade" — pior,
+  // zerava justamente o item de monitoramento.
+  const carregandoScore =
+    loadingRoles || loadingRate || loadingFactors || loadingPasskeys || loadingLogs;
+  const scoreIndisponivel =
+    rolesError || rateError || mfaCheckFailed;
   const { data: estadoChaveEmail } = useEstadoChaveEmail();
   const chaveEmailAusente = (estadoChaveEmail ?? []).filter((c) => !c.configurada);
 
@@ -96,13 +112,25 @@ export default function SecurityDashboardPage() {
                     stroke="currentColor"
                     strokeWidth="8"
                     fill="none"
-                    strokeDasharray={`${(securityScore / 100) * 352} 352`}
-                    className={getScoreColor(securityScore)}
+                    strokeDasharray={`${
+                      carregandoScore || scoreIndisponivel ? 0 : (securityScore / 100) * 352
+                    } 352`}
+                    className={
+                      carregandoScore || scoreIndisponivel
+                        ? 'text-muted'
+                        : getScoreColor(securityScore)
+                    }
                   />
                 </svg>
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className={`text-3xl font-bold ${getScoreColor(securityScore)}`}>
-                    {securityScore}
+                  <span
+                    className={`text-3xl font-bold ${
+                      carregandoScore || scoreIndisponivel
+                        ? 'text-muted-foreground'
+                        : getScoreColor(securityScore)
+                    }`}
+                  >
+                    {carregandoScore ? '…' : scoreIndisponivel ? '—' : securityScore}
                   </span>
                 </div>
               </div>
@@ -341,8 +369,20 @@ export default function SecurityDashboardPage() {
         </Card>
       )}
 
+      {scoreIndisponivel && (
+        <Card className="glass-card border-warning/20 bg-warning/5">
+          <CardContent className="flex items-center gap-2 pt-6 text-sm text-muted-foreground">
+            <AlertTriangle className="h-4 w-4 text-warning" />
+            <span>
+              Não foi possível lê as proteções da conta agora, então o score fica em branco em vez
+              de aparecer baixo por engano. Recarregue a página para tentar de novo.
+            </span>
+          </CardContent>
+        </Card>
+      )}
+
       {/* Security Recommendations */}
-      {securityScore < 80 && (
+      {!carregandoScore && !scoreIndisponivel && securityScore < 80 && (
         <Card className="glass-card border-warning/20 bg-warning/5">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">

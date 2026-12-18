@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { statusDaBorda } from "./borda.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { logger } from "../_shared/logger.ts";
 import { persistOrderCoordinates, stopsCoords } from './coordinates.ts';
@@ -27,8 +28,11 @@ import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 import { normalizePhone } from "../_shared/phone.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
-import { mapLalamoveStatus } from "../_shared/orderStatus.ts";
+import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
+import { calcularEsperaDeCota, type CotaRegistrada } from "./cotaPreventiva.ts";
+import { descreverCotacao, QUOTATION_TTL_MS } from "./cotacaoPersistida.ts";
+import { enfileirarNotificacao } from "../lalamove-webhook/notificationQueue.ts";
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
@@ -59,6 +63,57 @@ function recordEndpointTelemetry(
     status,
     errorMessage,
   });
+}
+
+/**
+ * Item 846 (F-8) - alerta gravado em `alerts` sem ninguem ser avisado.
+ *
+ * Os alertas criticos daqui ("pedido pago fora do banco", "cancelamento sem
+ * reflexo") apareciam so no painel: quem operava descobria olhando a tela.
+ * O webhook ja resolvia isso enfileirando a notificacao (AI-B19/DT-06); aqui
+ * o caminho passa a ser o mesmo, com a fila drenada pelo process-job-queue.
+ *
+ * Best-effort: falha na notificacao nunca derruba a acao que gerou o alerta.
+ */
+async function gravarAlertaComDespacho(
+  // deno-lint-ignore no-explicit-any
+  supabase: any,
+  alerta: {
+    type: string;
+    severity: string;
+    title: string;
+    message: string;
+    order_id?: string | null;
+    driver_id?: string | null;
+    metadata?: Record<string, unknown>;
+  },
+): Promise<void> {
+  const { data: alert, error } = await supabase
+    .from('alerts')
+    .insert(alerta)
+    .select('id')
+    .single();
+  if (error) {
+    logger.error(`[lalamove-api] alerts insert failed (${alerta.type}):`, error.message);
+    return;
+  }
+  if (!alert) return;
+  try {
+    const fila = await enfileirarNotificacao(supabase, {
+      alertId: (alert as { id: string }).id,
+      type: alerta.type,
+      severity: alerta.severity,
+      title: alerta.title,
+      message: alerta.message,
+      driverId: alerta.driver_id ?? null,
+      orderId: alerta.order_id ?? null,
+    });
+    if (!fila.enfileirado) {
+      logger.error(`[lalamove-api] alerta ${alerta.type} nao despachado: ${fila.motivo}`);
+    }
+  } catch (e) {
+    logger.error('[lalamove-api] despacho do alerta falhou:', e);
+  }
 }
 
 const adminDb = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
@@ -111,6 +166,32 @@ function persistRateLimit(params: {
   }
 }
 
+/** Ultima leitura de cota do endpoint. Best-effort: falha -> pode chamar. */
+async function esperarCota(
+  method: string,
+  endpoint: string,
+  deadlineAt: number,
+): Promise<void> {
+  try {
+    const { data, error } = await adminDb
+      .from('lalamove_rate_limits')
+      .select('limit_remaining, limit_reset_at')
+      .eq('endpoint', endpoint)
+      .not('limit_remaining', 'is', null)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (error || !data) return;
+    const espera = calcularEsperaDeCota(data as CotaRegistrada);
+    // Nao dorme alem do prazo: repetiria a espera que o deadline ja corta.
+    if (espera <= 0 || Date.now() + espera > deadlineAt) return;
+    logger.log(`Cota baixa em ${method} ${endpoint} (${(data as CotaRegistrada).limit_remaining} restantes): esperando ${espera}ms`);
+    await sleep(espera);
+  } catch (err) {
+    logger.error('esperarCota falhou (segue a chamada):', err instanceof Error ? err.message : err);
+  }
+}
+
 // ========== HMAC Authentication (Doc Section 1) ==========
 // RAW_STRING = TIMESTAMP + \r\n + METHOD + \r\n + PATH + \r\n\r\n + BODY_JSON
 // BODY_JSON = "" for GET/DELETE (but \r\n\r\n must be present)
@@ -159,6 +240,22 @@ interface RequestOptions {
   baseDelayMs?: number;
   /** Opt out of retries entirely (e.g. read-only paths where you prefer fast-fail). */
   noRetry?: boolean;
+  /**
+   * Item 804 - `x-request-id` recebido do front. Reaproveitado como `Request-ID`
+   * da Lalamove para o mesmo codigo de rastreio ir da tela ate o provedor.
+   */
+  requestId?: string;
+}
+
+/**
+ * Item 804 - UUID de correlacao aceito do front. Qualquer coisa fora do formato
+ * UUID e descartada: o header vai para a Lalamove e nao pode levar texto livre
+ * do cliente (vira injecao de log e quebra a comparacao com o gateway).
+ */
+function acceptRequestId(raw: string | null | undefined): string | undefined {
+  if (!raw) return undefined;
+  const v = raw.trim();
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v) ? v : undefined;
 }
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -222,7 +319,7 @@ async function raiseAuthFailureAlert(context: {
     const shouldSend = Array.isArray(data) ? data[0]?.should_send : undefined;
     if (!shouldSend) return;
 
-    await adminDb.from('alerts').insert({
+    await gravarAlertaComDespacho(adminDb, {
       type: 'INTEGRATION_FAILURE',
       severity: 'CRITICAL',
       title: 'Falha de autenticação Lalamove (lalamove-api)',
@@ -239,6 +336,15 @@ async function raiseAuthFailureAlert(context: {
   }
 }
 
+/**
+ * Item 804 - correlacao ponta a ponta. O handler do `serve` grava aqui o
+ * `x-request-id` recebido do front antes de chamar as funcoes de dominio; assim
+ * as assinaturas publicas (`createOrder`, `editOrder`...) nao mudam e todas as
+ * chamadas feitas dentro de uma requisicao herdam o mesmo codigo de rastreio.
+ * O valor e limpo no `finally` do handler; chamada sem contexto gera UUID novo.
+ */
+let requestIdDaRequisicao: string | undefined;
+
 async function lalamoveRequest(
   method: string,
   endpoint: string,
@@ -254,8 +360,10 @@ async function lalamoveRequest(
   const maxAttempts = options.noRetry ? 1 : Math.max(1, options.maxAttempts ?? 3);
   const baseDelay = Math.max(100, options.baseDelayMs ?? 500);
 
-  // One stable Request-ID for all attempts of this logical call → idempotency.
-  const requestId = crypto.randomUUID();
+  // One stable Request-ID for all attempts of this logical call -> idempotency.
+  // Item 804: quando o front manda `x-request-id`, ele vence - o mesmo codigo
+  // de rastreio identifica a tela e a chamada na Lalamove.
+  const requestId = options.requestId ?? requestIdDaRequisicao ?? crypto.randomUUID();
 
   // Rotulo publico para resposta da Lalamove fora do formato documentado. O texto
 // cru fica so no log; o cliente nao precisa ver HTML de WAF nem detalhe interno.
@@ -281,6 +389,9 @@ let lastError = '';
     // Re-sign each attempt: timestamp must be fresh (Lalamove rejects stale HMAC).
     const headers = await getAuthHeaders(method, path, body, requestId);
     logger.log(`Lalamove API: ${method} ${url} (attempt ${attempt}/${maxAttempts}) rid=${requestId}`);
+
+    // Item 805/809: cota do endpoint no fim -> espera o reset em vez de levar 429.
+    if (attempt === 1) await esperarCota(method, endpoint, deadlineAt);
 
     try {
       const response = await fetchComTimeout(
@@ -471,6 +582,40 @@ async function createQuotation(request: QuotationRequest) {
   return lalamoveRequest('POST', '/quotations', body);
 }
 
+/**
+ * Item 557 (AI-2.2): grava a cotacao que a Lalamove acabou de devolver.
+ *
+ * Best-effort de proposito: falha ao gravar nao pode impedir o operador de
+ * cotar. A Lalamove manda `expiresAt`; quando ele falta, vale o TTL padrao de
+ * 5 min que ja e usado na revalidacao (`QUOTATION_TTL_MS`).
+ */
+async function persistirCotacao(
+  req: Request,
+  request: QuotationRequest,
+  result: { data?: unknown; error?: unknown },
+): Promise<void> {
+  if (result.error || !result.data) return;
+  try {
+    let createdBy: string | null = null;
+    const authHeader = req.headers.get('Authorization') || '';
+    const token = authHeader.replace(/^Bearer\s+/i, '');
+    if (token) {
+      const { data: userData } = await adminDb.auth.getUser(token);
+      createdBy = userData.user?.id ?? null;
+    }
+
+    const linha = descreverCotacao(result.data, request, createdBy);
+    if (!linha) return;
+
+    await adminDb.from('lalamove_quotations').upsert(
+      { ...linha, request_payload: request as unknown as Record<string, unknown> },
+      { onConflict: 'quotation_id' },
+    );
+  } catch (error) {
+    console.warn('[lalamove-api] Falha ao persistir cotacao (item 557):', error);
+  }
+}
+
 // GET /v3/quotations/{quotationId}
 async function getQuotation(quotationId: string) {
   return lalamoveRequest('GET', `/quotations/${quotationId}`);
@@ -496,7 +641,6 @@ function limiteDeIdadeDaCotacao(): number {
  * Validade default de uma cotacao Lalamove (5 min). A API nao informa quando a
  * cotacao nasceu, so quando expira; a idade sai de `expiresAt - validade`.
  */
-const QUOTATION_TTL_MS = 5 * 60 * 1000;
 
 function quotationAgeMs(expiresAt: unknown, now = Date.now()): number | null {
   if (typeof expiresAt !== 'string' || expiresAt.length === 0) return null;
@@ -726,6 +870,37 @@ async function syncOrderToDatabase(
     }
   }
 
+  // Item F-12: o sync de reconciliacao (cron `lalamove-sync-active`, a cada 10
+  // min) fazia UPDATE cru. Quando o webhook se perdia, o pedido fechava por
+  // aqui e ficava sem `actual_delivery` e sem contar para o motorista — tempo
+  // medio e pontualidade saiam distorcidos por pedido, sem erro nenhum.
+  //
+  // Agora o sync reaproveita a mesma decisao do webhook: le o status atual,
+  // consulta `decideTransition` e, quando a transicao e real para COMPLETED,
+  // grava a hora da entrega e sobe os contadores. As guardas evitam o defeito
+  // inverso: `TERMINAL` impede que o sync reabra pedido ja fechado, e
+  // `oldStatus !== 'COMPLETED'` impede contar a mesma entrega duas vezes
+  // (webhook e sync chegam ao mesmo pedido).
+  let oldStatus: string | null = null;
+  if (mappedStatus) {
+    const { data: atual } = await supabase
+      .from('lalamove_orders')
+      .select('status')
+      .eq('lalamove_id', orderData.orderId as string)
+      .maybeSingle();
+    oldStatus = (atual?.status as string | null) ?? null;
+
+    const decisao = decideTransition(oldStatus, mappedStatus);
+    if (!decisao.apply) {
+      // Nao aplica o status, mas as demais colunas (custo, link, motorista)
+      // continuam valendo: so o status fica como esta.
+      delete order.status;
+      logger.log(`[Sync] Transicao ignorada (${decisao.reason}): ${oldStatus} -> ${mappedStatus}`);
+    } else if (mappedStatus === 'COMPLETED' && oldStatus !== 'COMPLETED') {
+      order.actual_delivery = new Date().toISOString();
+    }
+  }
+
   // Update order
   const { data: updatedOrder, error } = await supabase
     .from('lalamove_orders')
@@ -737,6 +912,23 @@ async function syncOrderToDatabase(
   if (error) {
     logger.error('Error updating order:', error);
     return null;
+  }
+
+  // `actual_delivery` so foi gravado quando a transicao para COMPLETED era
+  // real; o contador do motorista segue a mesma condicao do webhook.
+  if (mappedStatus === 'COMPLETED' && oldStatus !== 'COMPLETED' && updatedOrder?.driver_id) {
+    const { data: driver } = await supabase
+      .from('drivers')
+      .select('completed_deliveries, total_deliveries')
+      .eq('id', updatedOrder.driver_id)
+      .maybeSingle();
+    if (driver) {
+      await supabase.from('drivers').update({
+        completed_deliveries: ((driver.completed_deliveries as number) || 0) + 1,
+        total_deliveries: ((driver.total_deliveries as number) || 0) + 1,
+        last_active_at: new Date().toISOString(),
+      }).eq('id', updatedOrder.driver_id);
+    }
   }
 
   // Insert status history
@@ -954,7 +1146,7 @@ async function registrarPedidoAusenteNoProvedor(
 
   if (erroUpdate) return { encerrado: false, ocorrencias, erro: String(erroUpdate.message ?? erroUpdate) };
 
-  await supabase.from('alerts').insert({
+  await gravarAlertaComDespacho(supabase, {
     type: 'INTEGRATION_FAILURE',
     severity: 'WARNING',
     title: 'Pedido encerrado: o provedor nao reconhece mais este pedido',
@@ -1164,6 +1356,10 @@ serve(async (req) => {
       }
     }
 
+    // Item 804: o UUID de correlacao que o front mandou em `x-request-id` vira o
+    // `Request-ID` enviado a Lalamove. Invalido/ausente -> UUID novo (padrao).
+    requestIdDaRequisicao = acceptRequestId(req.headers.get('x-request-id'));
+
     let result: ApiResult;
 
     switch (action) {
@@ -1187,6 +1383,9 @@ serve(async (req) => {
           }
         }
         result = await createQuotation(body as unknown as QuotationRequest);
+        // Item 557: a cotacao existia so na resposta. Sem gravar, fechar a tela
+        // perdia o preco e o operador nao tinha como saber quando expirava.
+        await persistirCotacao(req, body as unknown as QuotationRequest, result);
         break;
 
       case 'get-quotation': {
@@ -1327,7 +1526,31 @@ serve(async (req) => {
             approach_radius_m: typeof requestMetadata?.approachRadiusM === 'number' ? requestMetadata.approachRadiusM as number : null,
             approach_eta_min: typeof requestMetadata?.approachEtaMin === 'number' ? requestMetadata.approachEtaMin as number : null,
             notify_delivery_contact: typeof requestMetadata?.notifyDeliveryContact === 'boolean' ? requestMetadata.notifyDeliveryContact as boolean : null,
+            // Item 849: a data agendada era enviada so a cotacao e nunca chegava
+            // ao banco. `scheduled_at` alimenta o lembrete ao motorista
+            // (auto-notices), o alerta de atraso do job-worker e a sincronizacao
+            // com o Bitrix — todos liam null.
+            scheduled_at: typeof (body as Record<string, unknown>).scheduleAt === 'string'
+              ? (body as Record<string, unknown>).scheduleAt as string
+              : null,
           }).select('id').single();
+
+          // Item 557: a cotacao que virou pedido nao pode continuar valida —
+          // consumida, ela deixa de aparecer como "cotacao aberta" e passa a
+          // apontar para o pedido que nasceu dela.
+          if (insertedOrder?.id) {
+            const { error: consumoError } = await supabase
+              .from('lalamove_quotations')
+              .update({
+                status: 'CONSUMED',
+                order_id: insertedOrder.id as string,
+                consumed_at: new Date().toISOString(),
+              })
+              .eq('quotation_id', effectiveQuotationId);
+            if (consumoError) {
+              logger.warn('[lalamove-api] Cotacao nao marcada como consumida:', consumoError.message);
+            }
+          }
 
           // Pedido pago sem linha local = invisivel para acompanhamento, cobranca e
           // alertas. Nao adianta engolir: o operador precisa saber que a gravacao falhou.
@@ -1341,7 +1564,7 @@ serve(async (req) => {
             // AI-2.3: o 500 na tela some quando o operador fecha o modal — e o
             // pedido ja foi cobrado. O alerta fica no painel ate alguem reconciliar.
             try {
-              await supabase.from('alerts').insert({
+              await gravarAlertaComDespacho(supabase, {
                 type: 'INTEGRATION_FAILURE',
                 severity: 'CRITICAL',
                 title: 'Pedido pago na Lalamove fora do banco',
@@ -1369,7 +1592,43 @@ serve(async (req) => {
           // As coordenadas reais vêm da resposta da Lalamove (a cotação geocodifica).
           // Antes disto pickup_/delivery_latitude ficavam sempre NULL e o /map não
           // desenhava os marcadores de coleta e entrega de nenhum pedido.
+          // Item 36: sem as linhas de `lalamove_stops` nada tipifica a parada, entao
+          // o comprovante que o motorista manda por WhatsApp morria no inbox
+          // ("comprovante_sem_tipificacao") e o webhook de POD/POP nao tinha onde
+          // gravar. O pedido guardava pickup_/delivery_address inline e a tabela
+          // ficava vazia desde sempre.
           if (insertedOrder?.id) {
+            const paradas = stopsCoords(stops);
+            if (paradas.length > 0) {
+              // Nao ha unique (order_id, stop_index) em producao, entao upsert nao
+              // serve: so grava quando o pedido ainda nao tem parada nenhuma.
+              const { count: paradasExistentes } = await supabase
+                .from('lalamove_stops')
+                .select('id', { count: 'exact', head: true })
+                .eq('order_id', insertedOrder.id as string);
+              if ((paradasExistentes ?? 0) === 0) {
+                const { error: stopsError } = await supabase.from('lalamove_stops').insert(
+                  paradas.map((s, index) => ({
+                    order_id: insertedOrder.id as string,
+                    stop_index: index,
+                    stop_id: s.stopId,
+                    address: s.address ?? 'N/A',
+                    latitude: s.lat,
+                    longitude: s.lng,
+                    contact_name: s.name,
+                    contact_phone: s.phone,
+                  })),
+                );
+                if (stopsError) {
+                  logger.error('Paradas do pedido nao gravadas:', {
+                    orderId: orderData.orderId,
+                    code: stopsError.code,
+                    message: stopsError.message,
+                  });
+                }
+              }
+            }
+
             await persistOrderCoordinates(supabase, insertedOrder.id as string, stops, {
               pickupPlaceId: requestMetadata?.pickupPlaceId as string | undefined,
               deliveryPlaceId: requestMetadata?.deliveryPlaceId as string | undefined,
@@ -1395,7 +1654,7 @@ serve(async (req) => {
                   .from('lalamove_orders').update(patch).eq('id', insertedOrder.id);
                 if (geoErr) logger.error('Error saving geocode fallback:', geoErr);
                 if (patch.requires_address_review === true) {
-                  await supabase.from('alerts').insert({
+                  await gravarAlertaComDespacho(supabase, {
                     type: 'APPROVAL_REQUIRED',
                     severity: 'WARNING',
                     title: 'Endereço impreciso no pedido',
@@ -1570,7 +1829,7 @@ serve(async (req) => {
               code: cancelUpdateError.code,
             });
             try {
-              await supabase.from('alerts').insert({
+              await gravarAlertaComDespacho(supabase, {
                 type: 'ORDER_CANCELLED',
                 severity: 'CRITICAL',
                 title: 'Cancelamento na Lalamove sem reflexo no banco',
@@ -1624,43 +1883,24 @@ serve(async (req) => {
             }
 
             try {
-              const { data: alertaEquipe } = await supabase
-                .from('alerts')
-                .insert({
-                  type: 'ORDER_CANCELLED',
-                  severity: 'WARNING',
-                  title: 'Pedido cancelado pelo painel',
-                  message: `Pedido ${cancelOrderId} para ${pedido?.customer_name || 'cliente'} ` +
-                    `cancelado pelo painel. Motivo: ${motivo}`,
+              // Item 846: mesma fila do webhook (AI-B19/DT-06). O fetch sincrono
+              // a `send-notification` prendia o cancelamento na lentidao da edge.
+              await gravarAlertaComDespacho(supabase, {
+                type: 'ORDER_CANCELLED',
+                severity: 'WARNING',
+                title: 'Pedido cancelado pelo painel',
+                message: `Pedido ${cancelOrderId} para ${pedido?.customer_name || 'cliente'} ` +
+                  `cancelado pelo painel. Motivo: ${motivo}`,
+                driver_id: motoristaId,
+                order_id: null,
+                metadata: {
+                  lalamove_id: cancelOrderId,
+                  cancellation_reason: cancellationReason,
+                  cancelled_by: cancelledBy,
                   driver_id: motoristaId,
-                  metadata: {
-                    lalamove_id: cancelOrderId,
-                    cancellation_reason: cancellationReason,
-                    cancelled_by: cancelledBy,
-                    driver_id: motoristaId,
-                    db_sync: true,
-                  },
-                })
-                .select('id')
-                .maybeSingle();
-
-              if (alertaEquipe) {
-                await fetch(`${Deno.env.get('SUPABASE_URL')}/functions/v1/send-notification`, {
-                  method: 'POST',
-                  headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`,
-                  },
-                  body: JSON.stringify({
-                    alert_id: (alertaEquipe as { id: string }).id,
-                    type: 'ORDER_CANCELLED',
-                    severity: 'WARNING',
-                    title: 'Pedido cancelado pelo painel',
-                    message: `Pedido ${cancelOrderId} cancelado pelo painel. Motivo: ${motivo}`,
-                    driver_id: motoristaId,
-                  }),
-                });
-              }
+                  db_sync: true,
+                },
+              });
             } catch (alertaErro) {
               logger.error('Cancel: alerta da equipe falhou', {
                 orderId: cancelOrderId,
@@ -1966,7 +2206,7 @@ serve(async (req) => {
     return new Response(
       JSON.stringify(result),
       { 
-        status: result.status === 204 ? 200 : (result.status || 200), 
+        status: statusDaBorda(result.status),
         headers: { ...corsFor(req), 'Content-Type': 'application/json' } 
       }
     );
@@ -1977,5 +2217,8 @@ serve(async (req) => {
       JSON.stringify({ error: 'Internal server error' }),
       { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
     );
+  } finally {
+    // Nao deixa a correlacao de uma requisicao vazar para a proxima (item 804).
+    requestIdDaRequisicao = undefined;
   }
 });

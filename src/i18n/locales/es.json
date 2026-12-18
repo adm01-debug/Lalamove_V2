@@ -33,7 +33,8 @@
     "settings": "Configuración",
     "help": "Ayuda",
     "logout": "Salir",
-    "profile": "Perfil"
+    "profile": "Perfil",
+    "reset": "Restaurar"
   },
   "dashboard": {
     "title": "Panel",
@@ -221,7 +222,51 @@
     "alerts": "Alertas",
     "mfa": "Autenticación de Dos Factores",
     "devices": "Dispositivos",
-    "passkeys": "Llaves de Acceso"
+    "passkeys": "Llaves de Acceso",
+    "preferences": "Preferencias del Usuario",
+    "preferencesDesc": "Personalice su experiencia en el sistema",
+    "accessibility": "Accesibilidad",
+    "themeMode": "Modo del Tema",
+    "themeModeDesc": "Elija cómo se aplica el tema",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro",
+    "themeAuto": "Sistema",
+    "themeScheduled": "Programado",
+    "scheduleSettings": "Configuración de Programación",
+    "darkModeStart": "Inicio del modo oscuro",
+    "darkModeEnd": "Fin del modo oscuro",
+    "scheduleNote": "El tema oscuro se activa automáticamente entre las horas configuradas.",
+    "currentTheme": "Tema actual",
+    "soundNotifications": "Sonidos de Notificación",
+    "soundNotificationsDesc": "Configure alertas sonoros",
+    "enableSounds": "Activar sonidos",
+    "volume": "Volumen",
+    "pushNotifications": "Notificaciones Push",
+    "pushNotificationsDesc": "Reciba alertas incluso cuando no esté en la página",
+    "enablePush": "Activar notificaciones push",
+    "criticalOnly": "Solo alertas críticos",
+    "enablePushButton": "Activar notificaciones",
+    "quietHoursTitle": "Horario de Silencio y Tipos",
+    "configureNotifications": "Configurar horario y tipos",
+    "selectLanguage": "Seleccionar Idioma",
+    "selectLanguageDesc": "Elija el idioma de la interfaz",
+    "visualSettings": "Configuración Visual",
+    "reducedMotion": "Reducir animaciones",
+    "reducedMotionDesc": "Minimiza los efectos de movimiento",
+    "highContrast": "Alto contraste",
+    "highContrastDesc": "Aumenta el contraste de los colores",
+    "largerText": "Texto más grande",
+    "largerTextDesc": "Aumenta el tamaño de la fuente",
+    "keyboardNavigation": "Navegación por Teclado",
+    "focusIndicators": "Indicadores de foco visibles",
+    "focusIndicatorsDesc": "Resalta los elementos enfocados",
+    "shortcuts": "Atajos Disponibles",
+    "shortcutSearch": "Búsqueda rápida",
+    "shortcutTheme": "Cambiar tema",
+    "shortcutHelp": "Ver atajos",
+    "languageChanged": "¡Idioma cambiado con éxito!",
+    "resetSuccess": "¡Configuración restaurada!",
+    "quietHoursDesc": "Defina cuándo y qué avisos quiere recibir — el sistema respeta estas elecciones"
   },
   "auth": {
     "login": "Iniciar Sesión",
@@ -290,5 +335,14 @@
     "weeks": "semanas",
     "months": "meses",
     "ago": "atrás"
+  },
+  "search": {
+    "advancedOperators": "Operadores de Busqueda Avanzada",
+    "examples": "Ejemplos",
+    "tip": "Consejo: combine operadores para busquedas mas precisas"
+  },
+  "analytics": {
+    "title": "Panel de Analytics",
+    "subtitle": "Metricas reales del sistema"
   }
 }

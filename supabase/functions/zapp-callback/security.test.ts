@@ -3,6 +3,9 @@ import {
   computeSignature,
   parseSignatureHeader,
   REPLAY_WINDOW_SECONDS,
+  matchesAnySecret,
+  readSecrets,
+  writeSecrets,
   timingSafeEqual,
   verifyCallbackSignature,
 } from "./security.ts";
@@ -129,4 +132,115 @@ Deno.test("janela customizada e respeitada", async () => {
   });
   assertEquals(estrito.valid, false);
   assertEquals(estrito.reason, "timestamp_expired");
+});
+/** Etapa 400: troca de segredo sem derrubar os callbacks. */
+
+const OLD_SECRET = "zapp-callback-secret-anterior-de-teste";
+
+Deno.test("400: rotacao aceita o segredo anterior durante a troca", async () => {
+  const body = JSON.stringify({ event: "message.status" });
+  const result = await verifyCallbackSignature({
+    secret: SECRET,
+    previousSecret: OLD_SECRET,
+    rawBody: body,
+    header: await sign(body, NOW_S, OLD_SECRET),
+    now: NOW_MS,
+  });
+  assertEquals(result.valid, true);
+  assertEquals(result.keyId, "previous");
+});
+
+Deno.test("400: segredo atual continua valendo com o anterior configurado", async () => {
+  const body = JSON.stringify({ event: "message.status" });
+  const result = await verifyCallbackSignature({
+    secret: SECRET,
+    previousSecret: OLD_SECRET,
+    rawBody: body,
+    header: await sign(body, NOW_S, SECRET),
+    now: NOW_MS,
+  });
+  assertEquals(result.valid, true);
+  assertEquals(result.keyId, "current");
+});
+
+Deno.test("400: sem o anterior configurado a rotacao ja esta fechada", async () => {
+  const body = JSON.stringify({ event: "message.status" });
+  const result = await verifyCallbackSignature({
+    secret: SECRET,
+    rawBody: body,
+    header: await sign(body, NOW_S, OLD_SECRET),
+    now: NOW_MS,
+  });
+  assertEquals(result.valid, false);
+  assertEquals(result.reason, "signature_mismatch");
+});
+
+Deno.test("400: anterior vazio ou igual ao atual nao abre porta", async () => {
+  const body = JSON.stringify({ event: "message.status" });
+  const header = await sign(body, NOW_S, OLD_SECRET);
+  for (const previousSecret of ["", "   ", SECRET]) {
+    const result = await verifyCallbackSignature({
+      secret: SECRET,
+      previousSecret,
+      rawBody: body,
+      header,
+      now: NOW_MS,
+    });
+    assertEquals(result.valid, false, `anterior=${JSON.stringify(previousSecret)}`);
+  }
+});
+
+Deno.test("400: segredo estranho nao passa nem com o anterior configurado", async () => {
+  const body = JSON.stringify({ event: "message.status" });
+  const result = await verifyCallbackSignature({
+    secret: SECRET,
+    previousSecret: OLD_SECRET,
+    rawBody: body,
+    header: await sign(body, NOW_S, "segredo-de-terceiro"),
+    now: NOW_MS,
+  });
+  assertEquals(result.valid, false);
+  assertEquals(result.reason, "signature_mismatch");
+});
+
+Deno.test("400: a janela anti-replay vale tambem para o segredo anterior", async () => {
+  const body = JSON.stringify({ event: "message.status" });
+  const old = NOW_S - REPLAY_WINDOW_SECONDS - 10;
+  const result = await verifyCallbackSignature({
+    secret: SECRET,
+    previousSecret: OLD_SECRET,
+    rawBody: body,
+    header: await sign(body, old, OLD_SECRET),
+    now: NOW_MS,
+  });
+  assertEquals(result.valid, false);
+  assertEquals(result.reason, "timestamp_expired");
+});
+
+// ── B-EDGE-23 ────────────────────────────────────────────────────────────────
+const envDe = (mapa: Record<string, string>) => (k: string) => mapa[k];
+
+Deno.test("B-EDGE-23: GET deixa de aceitar o segredo de escrita quando ZAPP_CALLBACK_READ_SECRET existe", () => {
+  const env = envDe({ ZAPP_CALLBACK_SECRET: "escrita-123", ZAPP_CALLBACK_READ_SECRET: "leitura-456" });
+  const lidos = readSecrets((k: string) => env(k));
+  assertEquals(lidos, ["leitura-456"]);
+  assertEquals(matchesAnySecret("escrita-123", lidos), false);
+  assertEquals(matchesAnySecret("leitura-456", lidos), true);
+});
+
+Deno.test("B-EDGE-23: sem segredo de leitura, cai no comportamento antigo (nao quebra o Zapp)", () => {
+  const env = envDe({ ZAPP_CALLBACK_SECRET: "escrita-123", ZAPP_CALLBACK_SECRET_PREVIOUS: "antigo-789" });
+  const lidos = readSecrets((k: string) => env(k));
+  assertEquals(lidos, ["escrita-123", "antigo-789"]);
+  assertEquals(matchesAnySecret("escrita-123", lidos), true);
+  assertEquals(matchesAnySecret("antigo-789", lidos), true);
+});
+
+Deno.test("B-EDGE-23: segredo vazio, ausente ou com tamanho diferente e negado", () => {
+  const lista = writeSecrets(envDe({ ZAPP_CALLBACK_SECRET: "abc" }));
+  assertEquals(matchesAnySecret("", lista), false);
+  assertEquals(matchesAnySecret("abcdef", lista), false);
+  assertEquals(matchesAnySecret("abd", lista), false);
+  assertEquals(matchesAnySecret("abc", []), false);
+  assertEquals(timingSafeEqual("abc", "abc"), true);
 });

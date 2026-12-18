@@ -14,6 +14,7 @@ import {
 import { changeDriverReasonOptions, cancelOrderReasonOptions } from '@/lib/lalamoveReasons';
 import { parseBRLInput } from '@/lib/money';
 import { useFleetMutation, UapiError } from '@/hooks/useLalamoveUapi';
+import { usePermissions } from '@/hooks/usePermissions';
 import { qk } from '@/lib/queryKeys';
 import { mensagemDeErro } from '@/lib/edge-error';
 
@@ -287,7 +288,12 @@ export function useOrderActionsController(order: Order, onOpenChange: (open: boo
 
   const canCancel = cancelVerdict.allowed;
   const canAddPriority = priorityVerdict.allowed;
-  const canChangeDriver = changeDriverVerdict.allowed;
+  // F-15: trocar motorista, bonus e favoritar/bloquear exigem `manager` no
+  // servidor (PAPEIS_POR_ACAO do lalamove-api; lalamove-uapi so barra o que e
+  // admin). A tela mostrava os botoes para `operator` e o clique morria em 403.
+  const { isManagerOrAbove } = usePermissions();
+  const podeGerirFrota = isManagerOrAbove();
+  const canChangeDriver = changeDriverVerdict.allowed && podeGerirFrota;
   const isTerminal = ['COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'].includes(order.status);
 
   const priorityCheck = validatePriorityFee(parseBRLInput(priorityFee));
@@ -328,6 +334,7 @@ export function useOrderActionsController(order: Order, onOpenChange: (open: boo
     canCancel,
     canAddPriority,
     canChangeDriver,
+    podeGerirFrota,
     isTerminal,
     priorityCheck,
     showEdit,

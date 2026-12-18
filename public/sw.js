@@ -332,7 +332,10 @@ self.addEventListener('push', (event) => {
       { action: 'view', title: 'Ver' },
       { action: 'dismiss', title: 'Dispensar' },
     ],
-    requireInteraction: data.severity === 'CRITICAL',
+    // DT-28: so o que e critico fica na tela ate o usuario agir. O app manda
+    // `requireInteraction` no payload; `severity` fica como compatibilidade.
+    requireInteraction: data.requireInteraction === true || data.severity === 'CRITICAL',
+    tag: data.tag,
   };
 
   event.waitUntil(

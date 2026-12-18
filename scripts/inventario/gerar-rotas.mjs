@@ -191,7 +191,12 @@ export function lerRotas(raiz) {
         layout,
         protegida: pedaco.includes('<ProtectedRoute'),
         papel,
-        requer_mfa: /requireMFA(?![A-Za-z0-9_])/.test(pedaco),
+        // D-2.9-MFA: o padrao do componente e `requireMFA = true`
+        // (ProtectedRoute.tsx:24), entao <ProtectedRoute> sem a prop PEDE MFA e
+        // so `requireMFA={false}` dispensa. A regex antiga contava todo
+        // ProtectedRoute como se pedisse, inflando `rotas_com_mfa`.
+        requer_mfa: pedaco.includes('<ProtectedRoute') &&
+          !/requireMFA=\{\s*false\s*\}/.test(pedaco),
         redireciona: (pedaco.match(/<Navigate\s+to=["']([^"']+)["']/) || [])[1] ?? null,
       });
     } else if (componente) {

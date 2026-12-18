@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { type GeoAddress } from '@/hooks/useGeoSearch';
 import type { Contact } from '@/hooks/useContacts';
-import { validateBrazilianPhone, maskBrazilianPhone } from '@/lib/masks';
+import { validateBrazilianPhone, maskBrazilianPhone, isValidPhoneKind } from '@/lib/masks';
 import { validateApproachRadius, validateApproachEta } from '@/lib/approach';
 import { validateScheduleAt } from '@/lib/lalamoveValidation';
 import type { OrderErrorField } from '@/lib/orderErrors';
@@ -184,14 +184,21 @@ export function useNewOrderForm() {
   const approachRadiusValidation = validateApproachRadius(form.approachRadius);
   const approachEtaValidation = validateApproachEta(form.approachEta);
 
+  // Item 553 (AI-B33): o remetente pode ser o fixo da empresa; o destinatario
+  // continua exigindo celular porque o SMS de status vai para ele.
   const senderPhoneValidation = validateBrazilianPhone(form.senderPhone);
+  const senderPhoneAceita = isValidPhoneKind(senderPhoneValidation, 'landline');
   const recipientPhoneValidation = validateBrazilianPhone(form.recipientPhone);
+  const recipientPhoneAceita = isValidPhoneKind(recipientPhoneValidation, 'mobile');
   // Etapa 36: o contato da coleta é opcional — vazio herda do servidor. Só
   // valida quando o operador digitou algo, senão o pedido nunca passaria daqui.
   const pickupContactPhoneValidation =
     form.pickupContactPhone.trim().length === 0
       ? null
       : validateBrazilianPhone(form.pickupContactPhone);
+  const pickupContactPhoneAceita =
+    pickupContactPhoneValidation === null ||
+    isValidPhoneKind(pickupContactPhoneValidation, 'landline');
 
   const isValid = Boolean(
     form.senderName.trim() &&
@@ -201,9 +208,9 @@ export function useNewOrderForm() {
       scheduleValidation.valid &&
       approachRadiusValidation.valid &&
       approachEtaValidation.valid &&
-      senderPhoneValidation.valid &&
-      recipientPhoneValidation.valid &&
-      (pickupContactPhoneValidation === null || pickupContactPhoneValidation.valid),
+      senderPhoneAceita &&
+      recipientPhoneAceita &&
+      pickupContactPhoneAceita,
   );
 
   return {

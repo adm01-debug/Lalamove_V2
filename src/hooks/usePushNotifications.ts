@@ -1,4 +1,6 @@
 import { logger } from '@/utils/logger';
+import { isInQuietHours } from '@/components/notifications/quietHours';
+import { isTypeEnabled } from '@/components/notifications/typePreferences';
 import { useState, useEffect, useCallback } from 'react';
 
 
@@ -97,85 +99,149 @@ const vibrationPatterns: Record<string, number[]> = {
   LOW: [100],
 };
 
-// Show a notification with enhanced options
-export const showNotification = (options: NotificationOptions): Notification | null => {
-  if (!isNotificationSupported()) {
-    logger.warn('Notifications not supported');
-    return null;
-  }
+// Mensagem que o app envia ao service worker para exibir a notificacao.
+export interface PushMessage {
+  title: string;
+  body: string;
+  icon?: string;
+  badge?: string;
+  tag?: string;
+  requireInteraction?: boolean;
+  silent?: boolean;
+  data?: Record<string, unknown>;
+}
 
-  if (Notification.permission !== 'granted') {
-    logger.warn('Notification permission not granted');
-    return null;
-  }
+/**
+ * Severidade que vai no payload do service worker. `requireInteraction` sobe
+ * qualquer notificacao para CRITICAL — e o SW usa o mesmo criterio para decidir
+ * se a notificacao fica na tela ate o usuario agir (DT-28).
+ */
+const prioridadeDe = (options: NotificationOptions): string => {
+  const informada = String(options.data?.priority ?? '');
+  if (informada) return informada;
+  return options.requireInteraction ? 'CRITICAL' : '';
+};
 
+/** Passa as preferencias do usuario (gate) e devolve a mensagem pronta para o SW. */
+const mensagemDe = (options: NotificationOptions): PushMessage | null => {
   const settings = getPushSettings();
   if (!settings.enabled) {
     logger.log('Push notifications disabled by user');
     return null;
   }
 
-  // Check quiet hours
-  try {
-    const quietHours = JSON.parse(localStorage.getItem('notification_quiet_hours') || '{}');
-    if (quietHours.enabled) {
-      const now = new Date().getHours();
-      const { startHour, endHour } = quietHours;
-      const isQuiet = startHour > endHour 
-        ? (now >= startHour || now < endHour)
-        : (now >= startHour && now < endHour);
-      
-      // Only block non-critical notifications during quiet hours
-      if (isQuiet && options.data?.priority !== 'CRITICAL') {
-        logger.log('Notification blocked during quiet hours');
-        return null;
-      }
-    }
-  } catch {
-    // Ignore quiet hours errors
+  // A8: horas de silencio e tipos desligados vem dos modulos que a tela edita
+  // (`quietHours.ts` / `typePreferences.ts`). Antes esta funcao relia o
+  // localStorage por conta propria — e comparava a hora em formato 12h,
+  // enquanto o seletor grava 24h, entao o silencio nunca batia a hora certa.
+  // `requireInteraction` conta como critico: o service worker usa o mesmo
+  // criterio para escolher a prioridade (DT-28), entao o gate tem que enxergar
+  // a prioridade ja resolvida — senao um alerta critico sem `data.priority`
+  // explicito morre no silencio enquanto o SW o trataria como critico.
+  if (isInQuietHours() && prioridadeDe(options) !== 'CRITICAL') {
+    logger.log('Notification blocked during quiet hours');
+    return null;
   }
 
-  // Check type preferences
-  try {
-    const typePrefs = JSON.parse(localStorage.getItem('notification_type_preferences') || '{}');
-    const notificationType = options.data?.notificationType as string;
-    if (notificationType && typePrefs[notificationType] === false) {
-      logger.log(`Notification type ${notificationType} is disabled`);
-      return null;
-    }
-  } catch {
-    // Ignore type preferences errors
+  const notificationType = options.data?.notificationType as string | undefined;
+  if (notificationType && !isTypeEnabled(notificationType)) {
+    logger.log(`Notification type ${notificationType} is disabled`);
+    return null;
   }
 
+  return {
+    title: options.title,
+    body: options.body,
+    icon: options.icon || '/favicon.ico',
+    badge: settings.showBadge ? (options.badge || '/favicon.ico') : undefined,
+    tag: options.tag,
+    requireInteraction: options.requireInteraction ?? ['CRITICAL', 'URGENT'].includes(String(options.data?.priority ?? '')),
+    silent: options.silent ?? false,
+    data: { ...options.data, priority: prioridadeDe(options), url: rotaDaNotificacao(options.data) },
+  };
+};
+
+/** Rota do app que o clique na notificacao deve abrir. */
+const rotaDaNotificacao = (data?: Record<string, unknown>): string => {
+  switch (data?.type) {
+    case 'approval':
+      return '/approvals';
+    case 'alert':
+      return '/alerts';
+    case 'driver':
+      return '/drivers';
+    case 'order':
+      return '/orders';
+    default:
+      return '/';
+  }
+};
+
+/**
+ * Mostra a notificacao PELO SERVICE WORKER, nao pela janela.
+ *
+ * Antes (DT-28) o app chamava `new Notification(...)` direto: isso exige uma
+ * aba aberta e em primeiro plano no celular, e morre quando a tela bloqueia ou
+ * o app vai para segundo plano — justamente quando o alerta critico importa.
+ * `registration.showNotification` e o caminho que o Android/Chrome honram com
+ * o app em segundo plano; sem service worker (ou em navegador sem registro),
+ * cai de volta para a janela para nao perder o aviso.
+ */
+export const showNotification = async (options: NotificationOptions): Promise<Notification | null> => {
+  const mensagem = mensagemDe(options);
+  if (!mensagem) return null;
+
+  const settings = getPushSettings();
+  const prioridade = mensagem.data?.priority as string | undefined;
+  if (settings.vibrate && prioridade && 'vibrate' in navigator) {
+    const pattern = vibrationPatterns[prioridade];
+    if (pattern) navigator.vibrate(pattern);
+  }
+
+  const registration = typeof navigator !== 'undefined' && 'serviceWorker' in navigator
+    ? await navigator.serviceWorker.getRegistration().catch(() => undefined)
+    : undefined;
+
+  if (registration) {
+    await registration.showNotification(mensagem.title, {
+      body: mensagem.body,
+      icon: mensagem.icon,
+      badge: mensagem.badge,
+      tag: mensagem.tag,
+      requireInteraction: mensagem.requireInteraction,
+      silent: mensagem.silent,
+      data: mensagem.data,
+    } as NotificationOptions & { renotify?: boolean });
+    // O SW exibiu; nao ha objeto Notification para devolver no app.
+    return null;
+  }
+
+  return mostrarNaJanela(mensagem);
+};
+
+/** Fallback: sem service worker, a notificacao nasce da propria aba. */
+const mostrarNaJanela = (mensagem: PushMessage): Notification | null => {
   try {
-    const priority = options.data?.priority as string;
+    const priority = mensagem.data?.priority as string;
 
     const notificationOptions: globalThis.NotificationOptions = {
-      body: options.body,
-      icon: options.icon || '/favicon.ico',
-      badge: settings.showBadge ? (options.badge || '/favicon.ico') : undefined,
-      tag: options.tag,
-      requireInteraction: options.requireInteraction ?? ['CRITICAL', 'URGENT'].includes(priority || ''),
-      silent: options.silent ?? false,
-      data: options.data,
+      body: mensagem.body,
+      icon: mensagem.icon || '/favicon.ico',
+      badge: mensagem.badge,
+      tag: mensagem.tag,
+      requireInteraction: mensagem.requireInteraction ?? ['CRITICAL', 'URGENT'].includes(priority || ''),
+      silent: mensagem.silent ?? false,
+      data: mensagem.data,
     };
 
-    // Vibration is only supported in some browsers
-    if (settings.vibrate && priority && 'vibrate' in navigator) {
-      const pattern = vibrationPatterns[priority];
-      if (pattern) {
-        navigator.vibrate(pattern);
-      }
-    }
-
-    const notification = new Notification(options.title, notificationOptions);
+    const notification = new Notification(mensagem.title, notificationOptions);
 
     notification.onclick = () => {
       window.focus();
       notification.close();
       
       // Navigate based on notification type
-      const data = options.data;
+      const data = mensagem.data;
       if (data?.type === 'approval') {
         window.location.href = '/approvals';
       } else if (data?.type === 'alert') {
@@ -197,20 +263,21 @@ export const showNotification = (options: NotificationOptions): Notification | n
     logger.error('Error showing notification:', error);
     return null;
   }
+
 };
 
 // Show critical alert notification
-export const showCriticalAlertNotification = (
+export const showCriticalAlertNotification = async (
   priority: string,
   driverName: string,
   riskScore: number,
   orderId?: string
-): Notification | null => {
+): Promise<void> => {
   const settings = getPushSettings();
   
   // If criticalOnly is enabled, only show for CRITICAL and URGENT
   if (settings.criticalOnly && !['CRITICAL', 'URGENT'].includes(priority)) {
-    return null;
+    return;
   }
 
   const priorityLabels: Record<string, string> = {
@@ -223,7 +290,7 @@ export const showCriticalAlertNotification = (
 
   const priorityLabel = priorityLabels[priority] || priority;
 
-  return showNotification({
+  await showNotification({
     title: `${priorityLabel}: Aprovação Pendente`,
     body: `${driverName} - Risco: ${riskScore.toFixed(1)}${orderId ? `\nPedido: ${orderId.slice(0, 8)}...` : ''}`,
     tag: `approval-${orderId || Date.now()}`,
@@ -283,13 +350,13 @@ export const usePushNotifications = () => {
     updateSettings({ showBadge: !settings.showBadge });
   }, [settings.showBadge, updateSettings]);
 
-  const sendTestNotification = useCallback(() => {
+  const sendTestNotification = useCallback(async (): Promise<boolean> => {
     if (permission !== 'granted') {
       logger.warn('Permission not granted for test notification');
-      return null;
+      return false;
     }
 
-    return showNotification({
+    await showNotification({
       title: '🔔 Teste de Notificação',
       body: 'As notificações push estão funcionando corretamente!',
       tag: 'test-notification',
@@ -299,6 +366,7 @@ export const usePushNotifications = () => {
         priority: 'MEDIUM',
       },
     });
+    return true;
   }, [permission]);
 
   // Show alert notification with severity-based styling

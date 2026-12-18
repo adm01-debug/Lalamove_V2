@@ -73,6 +73,12 @@ export async function computeSignature(
 
 export interface VerifyOptions {
   secret: string;
+  /**
+   * Etapa 400: segredo secundário aceito só durante a rotação. O Zapp assina
+   * com o novo enquanto o antigo ainda vale; sem isso a troca derruba os
+   * callbacks entre o deploy da edge e a atualização do lado do Zapp.
+   */
+  previousSecret?: string;
   rawBody: string;
   header: string | null | undefined;
   /** Injetado nos testes; default Date.now. */
@@ -85,6 +91,8 @@ export interface VerifyResult {
   reason?: string;
   /** Presente so quando a assinatura e valida - o handler grava para auditoria. */
   timestamp?: number;
+  /** Etapa 400: qual segredo validou. "previous" pede log para fechar a rotação. */
+  keyId?: "current" | "previous";
 }
 
 export async function verifyCallbackSignature(options: VerifyOptions): Promise<VerifyResult> {
@@ -106,8 +114,51 @@ export async function verifyCallbackSignature(options: VerifyOptions): Promise<V
   }
 
   const expected = await computeSignature(parsed.timestamp, rawBody, secret);
-  if (!timingSafeEqual(expected, parsed.signature)) {
-    return { valid: false, reason: "signature_mismatch" };
+  if (timingSafeEqual(expected, parsed.signature)) {
+    return { valid: true, timestamp: parsed.timestamp, keyId: "current" };
   }
-  return { valid: true, timestamp: parsed.timestamp };
+
+  const previous = options.previousSecret?.trim();
+  if (previous && previous !== secret) {
+    const legacy = await computeSignature(parsed.timestamp, rawBody, previous);
+    if (timingSafeEqual(legacy, parsed.signature)) {
+      return { valid: true, timestamp: parsed.timestamp, keyId: "previous" };
+    }
+  }
+
+  return { valid: false, reason: "signature_mismatch" };
+}
+
+// ── B-EDGE-23: segredo da LEITURA separado do segredo da ESCRITA ──
+// Antes: `knownSecrets.includes(presented)` (comparacao por valor dentro do
+// array, que sai cedo) e o GET aceitava o MESMO segredo que assina os POSTs —
+// quem tinha o de escrita ganhava leitura e vice-versa.
+
+/**
+ * Segredos aceitos para LER o cartao do pedido (GET).
+ * Se ZAPP_CALLBACK_READ_SECRET estiver configurado, o segredo de escrita (que
+ * assina os POSTs) deixa de valer para leitura. Sem ele, cai no comportamento
+ * antigo para nao quebrar o Zapp durante a rotacao.
+ */
+export function readSecrets(env: (key: string) => string | undefined): string[] {
+  const leitura = (env("ZAPP_CALLBACK_READ_SECRET") ?? "").trim();
+  if (leitura.length > 0) return [leitura];
+  return writeSecrets(env);
+}
+
+/** Segredos aceitos para ESCREVER no ledger (assinatura dos POSTs). */
+export function writeSecrets(env: (key: string) => string | undefined): string[] {
+  return [(env("ZAPP_CALLBACK_SECRET") ?? "").trim(), (env("ZAPP_CALLBACK_SECRET_PREVIOUS") ?? "").trim()]
+    .filter((value) => value.length > 0);
+}
+
+/** Confere o segredo apresentado contra a lista, sem vazar tempo por posicao. */
+export function matchesAnySecret(presented: string, secrets: string[]): boolean {
+  if (!presented) return false;
+  let matched = false;
+  // Sem curto-circuito: avalia todos os candidatos.
+  for (const secret of secrets) {
+    if (timingSafeEqual(presented, secret)) matched = true;
+  }
+  return matched;
 }

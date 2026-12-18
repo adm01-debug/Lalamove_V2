@@ -11,6 +11,7 @@ import { corsFor } from "../_shared/cors.ts";
 import { checkNetworkAccess, mensagemDeRecusa } from "../_shared/networkGuard.ts";
 import { riskLevelFromScore, type RiskLevel } from "../_shared/risk.ts";
 import { calculateRiskAnalysis, type RiskAnalysis, type RiskFactor } from "./risk.ts";
+import { destinoDaAvaliacao, prioridadeDaFila } from "./fila.ts";
 import { evaluateCondition, type CondicaoDeRegra } from "./condicao.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
@@ -552,7 +553,12 @@ serve(async (req) => {
       if (blockedAlertError) {
         logger.error('[evaluate-driver] Falha ao registrar alerta de bloqueio:', blockedAlertError);
       }
-    } else if (result.requiresManualApproval && orderId) {
+    } else if (destinoDaAvaliacao(result) === "FILA_MANUAL") {
+      // Item F-9: a reavaliacao disparada por incidente chega sem pedido
+      // (`{driverId, triggeredBy:'MANUAL'}`). Antes a guarda era
+      // `requiresManualApproval && orderId`, entao incidente grave subia o
+      // risco do motorista e a fila de revisao nunca era criada. `order_id`
+      // passou a aceitar NULL na migration 20270109120000.
       logger.log('[evaluate-driver] Creating MANUAL APPROVAL request');
       
       // QA-131: o indice unico `uq_driver_approval_queue_pendente`
@@ -570,7 +576,7 @@ serve(async (req) => {
           risk_score: result.riskScore,
           risk_factors: result.riskReasons,
           status: 'PENDING',
-          approval_priority: result.riskLevel === 'HIGH' ? 'HIGH' : result.riskLevel === 'CRITICAL' ? 'CRITICAL' : 'MEDIUM',
+          approval_priority: prioridadeDaFila(result.riskLevel),
           notes: result.recommendation
         }, {
           onConflict: 'driver_id,order_id',
