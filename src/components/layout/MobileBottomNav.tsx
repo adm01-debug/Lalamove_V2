@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useTransicaoDeRota } from '@/hooks/useTransicaoDeRota';
+import { ESTADO_VOLTA } from '@/lib/voltaNavegacao';
 import { 
   LayoutDashboard, 
   Package, 
@@ -103,7 +104,7 @@ export function MobileBottomNav() {
       if (fecharTopo()) return;
       // UX-012/U1: pilha propria em vez de window.history.length, que conta a
       // sessao do navegador e fazia o Voltar sair do sistema em aba nova.
-      navigate(destinoDeVoltar(location.pathname, previous));
+      navigate(destinoDeVoltar(location.pathname, previous), { state: ESTADO_VOLTA });
       return;
     }
     sairPara(path);

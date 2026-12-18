@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { destinoDeVoltar, rotaPorPath } from '@/routes/route-config';
 import { useNavigationHistory, useOverlayStack } from '@/hooks/navegacao';
+import { ESTADO_VOLTA } from '@/lib/voltaNavegacao';
 
 /**
  * Itens 607 (UX-031), 610 (UX-036) e 606 (UX-024): o mesmo Voltar do botao,
@@ -49,7 +50,7 @@ export function useVoltarComAtalho() {
 
   return useCallback(() => {
     if (fecharTopo()) return;
-    navigate(destinoDeVoltar(location.pathname, previous));
+    navigate(destinoDeVoltar(location.pathname, previous), { state: ESTADO_VOLTA });
   }, [fecharTopo, navigate, location.pathname, previous]);
 }
 

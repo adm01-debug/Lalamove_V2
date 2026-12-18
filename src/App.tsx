@@ -9,6 +9,7 @@ import { AuthProvider } from "@/hooks/useAuth";
 import { AchievementsProvider } from "@/hooks/useAchievementsSystem";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { NavigationHistoryProvider, OverlayStackProvider } from "@/hooks/navegacaoProviders";
+import { estaVoltandoNoNavegador } from "@/lib/voltaNavegacao";
 import { useNavigationHistory } from "@/hooks/navegacao";
 import { DeviceDetector } from "@/components/auth/DeviceDetector";
 import { CommandPaletteEnhanced } from "@/components/CommandPaletteEnhanced";
@@ -96,6 +97,9 @@ const makeQueryClient = () =>
         staleTime: 30_000,
         gcTime: 5 * 60 * 1000,
         refetchOnWindowFocus: true,
+        // Item 609 (UX-033): ao voltar, reaproveita o cache em vez de repetir a busca.
+        // Query invalidada (ex.: pedido criado) continua atualizando.
+        refetchOnMount: (query) => !estaVoltandoNoNavegador() || query.state.isInvalidated,
         retry: 1,
       },
     },

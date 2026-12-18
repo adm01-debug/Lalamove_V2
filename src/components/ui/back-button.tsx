@@ -6,6 +6,7 @@ import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { ESTADO_VOLTA } from '@/lib/voltaNavegacao';
 
 interface BackButtonProps {
   className?: string;
@@ -46,7 +47,7 @@ export function BackButton({
     if (fecharTopo()) return;
     // U1: sobe a hierarquia do route-config; o `window.history.length` antigo
     // contava a sessao do navegador e fazia o Voltar sair do sistema.
-    navigate(destino);
+    navigate(destino, { state: ESTADO_VOLTA });
   };
 
   return (
