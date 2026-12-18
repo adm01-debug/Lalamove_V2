@@ -4,6 +4,7 @@ import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
 import { Stepper } from '@/components/ui/stepper';
 import { CheckCircle2, Loader2, Zap } from 'lucide-react';
 import { useDirtyTracker, useGuardDeSaida } from '@/hooks/useDirtyTracker';
+import { useBloquearVoltar } from '@/components/layout/voltar-bloqueado-contexto';
 import { NewOrderFormView } from './newOrder/NewOrderFormView';
 import { QuotedStep } from './newOrder/QuotedStep';
 import { initialNewOrderForm } from './newOrder/constantes';
@@ -38,6 +39,8 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
   const [confirmarSaida, setConfirmarSaida] = useState(false);
 
   useGuardDeSaida(open && sujo);
+  // Item 611 (UX-037): durante cotacao/criacao o Voltar global fica travado.
+  useBloquearVoltar(open && busy, 'Aguarde a cotacao terminar para voltar');
 
   const fecharSemSalvar = () => {
     setConfirmarSaida(false);

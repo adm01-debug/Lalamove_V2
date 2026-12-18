@@ -54,7 +54,7 @@ describe('Voltar sem repetir requisicao (item 609 / UX-033)', () => {
 
   it('o botao Voltar navega para o pai marcando state.via = back', () => {
     montar('/cache-status');
-    act(() => screen.getByRole('button', { name: /voltar/i }).click());
+    act(() => screen.getByRole('link', { name: /voltar/i }).click());
     expect(screen.getByTestId('rota').textContent).toBe('/settings');
     expect(screen.getByTestId('via').textContent).toBe('back');
   });

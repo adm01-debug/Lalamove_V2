@@ -6,6 +6,7 @@ import { usePermissions } from '@/hooks/usePermissions';
 import { getHighestRole } from '@/lib/roles';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { SaidaProtegidaProvider } from '@/components/layout/saida-protegida';
+import { VoltarBloqueadoProvider } from '@/components/layout/voltar-bloqueado';
 import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
 import { MobileSidebar } from '@/components/layout/MobileSidebar';
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
@@ -392,7 +393,9 @@ function AppLayoutInterno() {
 export function AppLayout() {
   return (
     <SaidaProtegidaProvider>
+      <VoltarBloqueadoProvider>
       <AppLayoutInterno />
+      </VoltarBloqueadoProvider>
     </SaidaProtegidaProvider>
   );
 }

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { destinoDeVoltar, rotaPorPath } from '@/routes/route-config';
 import { useNavigationHistory, useOverlayStack } from '@/hooks/navegacao';
 import { ESTADO_VOLTA } from '@/lib/voltaNavegacao';
+import { useVoltarBloqueado } from '@/components/layout/voltar-bloqueado-contexto';
 
 /**
  * Itens 607 (UX-031), 610 (UX-036) e 606 (UX-024): o mesmo Voltar do botao,
@@ -47,11 +48,14 @@ export function useVoltarComAtalho() {
   const location = useLocation();
   const [previous] = useNavigationHistory();
   const { fecharTopo } = useOverlayStack();
+  // Item 611 (UX-037): o atalho respeita o mesmo bloqueio do botao.
+  const { bloqueado } = useVoltarBloqueado();
 
   return useCallback(() => {
+    if (bloqueado) return;
     if (fecharTopo()) return;
     navigate(destinoDeVoltar(location.pathname, previous), { state: ESTADO_VOLTA });
-  }, [fecharTopo, navigate, location.pathname, previous]);
+  }, [bloqueado, fecharTopo, navigate, location.pathname, previous]);
 }
 
 /** Tela sem pai declarado no route-config nao tem Voltar (UX-023). */
