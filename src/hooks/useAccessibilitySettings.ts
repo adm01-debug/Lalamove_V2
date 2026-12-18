@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { assinarUi, publicarUi } from '@/lib/uiChannel';
 
 const STORAGE_KEY = 'accessibility_settings';
 
@@ -87,15 +88,34 @@ export const applyAccessibility = (
 
 export function useAccessibilitySettings() {
   const [settings, setSettings] = useState<AccessibilitySettings>(getAccessibilitySettings);
+  const ultimoPublicado = useRef(JSON.stringify(settings));
 
   useEffect(() => {
     applyAccessibility(settings);
+    const serializado = JSON.stringify(settings);
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+      localStorage.setItem(STORAGE_KEY, serializado);
     } catch {
       // sem persistencia: o ajuste vale para esta sessao
     }
+    // Item 658 (etapa 161): outra aba precisa receber o novo tamanho de fonte,
+    // contraste e movimento sem recarregar.
+    if (serializado !== ultimoPublicado.current) {
+      ultimoPublicado.current = serializado;
+      publicarUi({ tipo: 'acessibilidade-alterada', settings });
+    }
   }, [settings]);
+
+  useEffect(
+    () =>
+      assinarUi((evento) => {
+        if (evento.tipo !== 'acessibilidade-alterada') return;
+        const serializado = JSON.stringify(evento.settings);
+        ultimoPublicado.current = serializado;
+        setSettings((prev) => (JSON.stringify(prev) === serializado ? prev : evento.settings));
+      }),
+    [],
+  );
 
   const update = useCallback(
     <K extends keyof AccessibilitySettings>(key: K, value: AccessibilitySettings[K]) => {
