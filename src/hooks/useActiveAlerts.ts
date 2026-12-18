@@ -28,7 +28,7 @@ function mapAlert(alert: AlertRow): Alert {
   };
 }
 
-async function fetchActiveAlerts(): Promise<Alert[]> {
+export async function fetchActiveAlerts(): Promise<Alert[]> {
   const { data, error } = await supabase
     .from('alerts')
     .select(ALERTS_COLUNAS)
