@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { toastErroComRetry } from '@/lib/toastErroComRetry';
 import { exigirLinhasGravadas } from '@/lib/writeGuard';
 import type { Database, Json } from '@/integrations/supabase/types';
 import { qk } from '@/lib/queryKeys';
@@ -155,7 +156,7 @@ export function useAlertConfigurations() {
 export function useUpdateAlertConfiguration() {
   const queryClient = useQueryClient();
 
-  return useMutation({
+  const updateMutation = useMutation({
     mutationFn: ({ id, updates, esperadoUpdatedAt }: {
       id: string;
       updates: Partial<AlertConfiguration>;
@@ -167,7 +168,7 @@ export function useUpdateAlertConfiguration() {
         description: 'A configuração de alerta foi salva com sucesso.',
       });
     },
-    onError: (error) => {
+    onError: (error, variables) => {
       if (error instanceof AlertConfigConflictError) {
         // Recarrega para o gestor ver o que a outra aba salvou antes de tentar de novo.
         queryClient.invalidateQueries({ queryKey: qk.alertConfigurations.all() });
@@ -176,17 +177,17 @@ export function useUpdateAlertConfiguration() {
         });
         return;
       }
-      toast.error('Erro ao atualizar', {
-        description: error.message,
-      });
+      toastErroComRetry('Erro ao atualizar', error.message, () => updateMutation.mutate(variables));
     },
   });
+
+  return updateMutation;
 }
 
 export function useCreateAlertConfiguration() {
   const queryClient = useQueryClient();
 
-  return useMutation({
+  const createMutation = useMutation({
     mutationFn: createAlertConfiguration,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: qk.alertConfigurations.all() });
@@ -194,18 +195,18 @@ export function useCreateAlertConfiguration() {
         description: 'Nova configuração de alerta criada com sucesso.',
       });
     },
-    onError: (error) => {
-      toast.error('Erro ao criar', {
-        description: error.message,
-      });
+    onError: (error, variables) => {
+      toastErroComRetry('Erro ao criar', error.message, () => createMutation.mutate(variables));
     },
   });
+
+  return createMutation;
 }
 
 export function useDeleteAlertConfiguration() {
   const queryClient = useQueryClient();
 
-  return useMutation({
+  const deleteMutation = useMutation({
     mutationFn: deleteAlertConfiguration,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: qk.alertConfigurations.all() });
@@ -213,10 +214,10 @@ export function useDeleteAlertConfiguration() {
         description: 'A configuração foi removida com sucesso.',
       });
     },
-    onError: (error) => {
-      toast.error('Erro ao excluir', {
-        description: error.message,
-      });
+    onError: (error, id) => {
+      toastErroComRetry('Erro ao excluir', error.message, () => deleteMutation.mutate(id));
     },
   });
+
+  return deleteMutation;
 }

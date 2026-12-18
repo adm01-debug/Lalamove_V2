@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Alert, AlertType } from '@/types';
 import { toast } from 'sonner';
+import { toastErroComRetry } from '@/lib/toastErroComRetry';
 import { useAlertsRealtime } from './useRealtimeSubscriptions';
 import type { Database } from '@/integrations/supabase/types';
 import { useAuth } from '@/hooks/useAuth';
@@ -93,7 +94,7 @@ export function useAlertActions() {
       // O alerta tem de aparecer no log: sem o id, um chamado que diga
       // "nao consigo dispensar" era impossivel de rastrear.
       logger.error('Error dismissing alert:', { error, alertId });
-      toast.error('Falha ao dispensar alerta.');
+      toastErroComRetry('Falha ao dispensar alerta.', undefined, () => dismissMutation.mutate(alertId));
     },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: qk.dashboardStats.all() });
@@ -115,9 +116,9 @@ export function useAlertActions() {
       queryClient.invalidateQueries({ queryKey: qk.activeAlerts.all() });
       queryClient.invalidateQueries({ queryKey: qk.dashboardStats.all() });
     },
-    onError: (error) => {
+    onError: (error, alertId) => {
       logger.error('Error restoring alert:', error);
-      toast.error('Falha ao restaurar alerta.');
+      toastErroComRetry('Falha ao restaurar alerta.', undefined, () => restoreMutation.mutate(alertId));
     },
   });
 
@@ -165,9 +166,9 @@ export function useAlertActions() {
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: qk.activeAlerts.all() });
     },
-    onError: (error) => {
+    onError: (error, alertId) => {
       logger.error('Error marking alert as unread:', error);
-      toast.error('Falha ao desfazer a leitura do alerta.');
+      toastErroComRetry('Falha ao desfazer a leitura do alerta.', undefined, () => markAsUnreadMutation.mutate(alertId));
     },
   });
 
@@ -187,7 +188,7 @@ export function useAlertActions() {
     },
     onError: (error) => {
       logger.error('Error marking all as read:', error);
-      toast.error('Falha ao marcar alertas como lidos.');
+      toastErroComRetry('Falha ao marcar alertas como lidos.', undefined, () => markAllAsReadMutation.mutate());
     },
   });
 
@@ -209,9 +210,9 @@ export function useAlertActions() {
       }
       toast.success('Alerta reconhecido. Escalonamento cancelado.');
     },
-    onError: (error) => {
+    onError: (error, alertId) => {
       logger.error('Error acknowledging alert:', error);
-      toast.error('Falha ao reconhecer alerta.');
+      toastErroComRetry('Falha ao reconhecer alerta.', undefined, () => acknowledgeMutation.mutate(alertId));
     },
   });
 
