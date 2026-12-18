@@ -18,6 +18,7 @@ import { usePermissions } from '@/hooks/usePermissions';
 import { UapiSessionRequired } from '@/components/lalamove/UapiSessionRequired';
 import { UapiSnapshotBadge } from '@/components/lalamove/UapiSnapshotBadge';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
+import { UapiWriteQueueNotice } from '@/components/lalamove/UapiWriteQueueNotice';
 
 interface FleetListProps {
   kind: FleetKind;
@@ -39,8 +40,14 @@ function FleetList({ kind, search }: FleetListProps) {
   const handleAction = async (driverFid: string) => {
     const action = kind === 'favorites' ? 'remove' : 'unblock';
     try {
-      await mutate.mutateAsync({ driverFid, action });
-      toast.success(kind === 'favorites' ? 'Motorista removido dos favoritos.' : 'Motorista desbloqueado.');
+      const r = await mutate.mutateAsync({ driverFid, action });
+      toast.success(
+        r.queued
+          ? 'Pedido registrado — a Lalamove aplica em instantes. Acompanhe abaixo.'
+          : kind === 'favorites'
+            ? 'Motorista removido dos favoritos.'
+            : 'Motorista desbloqueado.',
+      );
     } catch (err) {
       toast.error(err instanceof UapiError ? err.message : 'Falha ao atualizar a frota.');
     }
@@ -146,6 +153,7 @@ export function UapiFleetPanel() {
             <FleetList kind="blocked" search={term} />
           </TabsContent>
         </Tabs>
+        <UapiWriteQueueNotice actions={['favorite-driver', 'block-driver']} />
       </CardContent>
     </Card>
   );

@@ -33,11 +33,19 @@ const fmt = (m: number) => m < 60 ? `${Math.round(m)} min` : `${Math.floor(m / 6
 
 export function DeliveryMetricsPage() {
   const { data: dm, isLoading: l1, isError: e1, refetch: refetch1 } = useDeliveryMetrics();
-  const { data: ds, isLoading: l2, isError: e2 } = useDriverDeliveryStats();
-  const { data: trends, isLoading: l3, isError: e3 } = useDeliveryTrends(7);
+  const { data: ds, isLoading: l2, isError: e2, refetch: refetch2 } = useDriverDeliveryStats();
+  const { data: trends, isLoading: l3, isError: e3, refetch: refetch3 } = useDeliveryTrends(7);
 
   if (l1 || l2 || l3) return <QueryState isLoading />;
-  if (e1 || e2 || e3) return <QueryState isError onRetry={refetch1} errorText="Não foi possível carregar as métricas de entrega." />;
+  // A-FE-22: as tres consultas alimentam a tela; refazer so a primeira deixava
+  // a tela em erro quando a falha vinha das estatisticas ou da tendencia.
+  if (e1 || e2 || e3) return (
+    <QueryState
+      isError
+      onRetry={() => { void refetch1(); void refetch2(); void refetch3(); }}
+      errorText="Não foi possível carregar as métricas de entrega."
+    />
+  );
 
   const statusData = dm ? Object.entries(dm.byStatus).map(([s, c]) => ({ name: STATUS_LABELS[s] || s, value: c, color: STATUS_COLORS[s] || 'hsl(var(--muted))' })).filter(d => d.value > 0) : [];
   const vehicleData = dm ? Object.entries(dm.byVehicleType).map(([t, c]) => ({ name: VEHICLE_LABELS[t] || t, value: c, color: VEHICLE_COLORS[t] || 'hsl(var(--primary))' })).filter(d => d.value > 0) : [];
