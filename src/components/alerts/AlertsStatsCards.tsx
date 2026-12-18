@@ -83,7 +83,7 @@ export function AlertsStatsCards({
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="grid grid-cols-4 gap-2 sm:gap-4"
+      className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-4"
     >
       {statsCards.map((stat) => (
         <motion.div key={stat.key} variants={itemVariants}>

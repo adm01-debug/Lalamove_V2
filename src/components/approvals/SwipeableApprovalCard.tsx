@@ -297,7 +297,7 @@ function CardInner({
       {/* Card Content */}
       <CardContent className="p-3 sm:p-4 space-y-3">
         {/* Quick Stats */}
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {[
             { value: approval.driver?.totalDeliveries, label: 'Total' },
             { value: approval.driver?.completedDeliveries, label: 'Feitas' },

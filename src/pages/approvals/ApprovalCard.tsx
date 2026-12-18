@@ -170,7 +170,7 @@ export const ApprovalCard = memo(function ApprovalCard({
       </div>
 
       <CardContent className="p-3 sm:p-4 space-y-3 sm:space-y-4">
-        <div className="grid grid-cols-4 gap-2 sm:gap-3">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
           {[
             {
               value: approval.driver?.totalDeliveries,
