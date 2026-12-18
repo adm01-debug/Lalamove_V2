@@ -130,7 +130,7 @@ Regra para qualquer agente: **nunca imprima esses valores** (nem em chat, commit
 
 ## Armadilhas já pagas
 
-- **`scripts/apply-sql-via-management-api.ts` e irmãos criam policy `FOR ALL TO authenticated USING (true)
+- **`scripts/legacy/apply-sql-via-management-api.ts` e irmãos (arquivados no item 78) criam policy `FOR ALL TO authenticated USING (true)
   WITH CHECK (true)` e `GRANT ALL ... TO anon`** — o oposto do que a migration
   `20260902000000_harden_revoke_anon_grants.sql` passou a garantir (REVOKE de `anon` + default privileges).
   Rodar esses scripts "para destravar" reabre a superfície. Não rode; se precisar do efeito, escreva
