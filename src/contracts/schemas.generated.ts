@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 6d478dbcfcf18211fe3f317e849db3729a9f955c70b8a5ee232b1214b9fed4b3)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 4cf9771db67d26ef4e8600f296341063cdf821d0b89dad363f54f7d9977bf40e)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -752,7 +752,6 @@ const lalamoveUapiV1 = z.discriminatedUnion("action", [
     ep_role: z.coerce.number().int().optional(),
     city_id: z.coerce.number().int().optional(),
   }),
-  z.object({ action: z.literal("token-status") }),
   z.object({ action: z.literal("status") }),
   z.object({ action: z.literal("refresh-token") }),
   // ── pedidos ──
@@ -762,17 +761,6 @@ const lalamoveUapiV1 = z.discriminatedUnion("action", [
     last_id: uapiCursor,
     order_statuses: z.array(z.number()).optional(),
   }),
-  z.object({ action: z.literal("order-detail"), order_uuid: uapiId }),
-  z.object({ action: z.literal("order-status"), order_uuid: uapiId }),
-  z.object({ action: z.literal("search-orders") }).passthrough(),
-  z.object({
-    action: z.literal("cancel-order"),
-    order_uuid: uapiId,
-    reason: z.string().optional(),
-    reason_id: z.number().optional(),
-  }),
-  z.object({ action: z.literal("cancel-eligibility"), order_uuid: uapiId }),
-  z.object({ action: z.literal("last-order") }),
   // ── carteira ──
   z.object({ action: z.literal("wallet-balance") }),
   z.object({
@@ -813,10 +801,6 @@ const lalamoveUapiV1 = z.discriminatedUnion("action", [
     comment_ids: z.array(z.number()).optional(),
     custom_comment: z.string().optional(),
   }),
-  // ── conta ──
-  z.object({ action: z.literal("user-info") }),
-  z.object({ action: z.literal("corporate-info") }),
-  z.object({ action: z.literal("city-info") }),
   // ── recibos / cupons ──
   z.object({ action: z.literal("download-receipt"), order_uuid: uapiId }),
   z.object({
@@ -890,10 +874,9 @@ const lalamoveApiV1 = z
         .optional(),
     }),
 
-    z.object({
-      action: z.literal("get-quotation"),
-      quotationId: z.string().min(1, "quotationId é obrigatório"),
-    }),
+    // Conta — o gateway roteia `user`/`vehicles`/`service_areas` para cá.
+    z.object({ action: z.literal("user-info") }),
+    z.object({ action: z.literal("city-info") }),
 
     // POST /v3/orders — createOrder (index.ts:377-391). O único check runtime é
     // assertE164 no telefone; name/stopId/recipients NÃO são exigidos pelo

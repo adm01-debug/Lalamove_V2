@@ -75,17 +75,32 @@ Deno.test('ações da API v3 vão para lalamove-api', () => {
 
 Deno.test('ações da UAPI vão para lalamove-uapi', () => {
   const casos: Array<[string, string]> = [
-    ['user', 'user-info'],
     ['wallet', 'wallet-balance'],
     ['wallet_flow_list', 'wallet-transactions'],
-    ['vehicles', 'city-info'],
-    ['service_areas', 'city-info'],
     ['refresh_token', 'refresh-token'],
   ];
   for (const [entrada, esperado] of casos) {
     const r = routeAction('unified', entrada);
     if (isUnsupported(r) || r === null) throw new Error(`${entrada} deveria rotear`);
     assertEquals(r.fn, 'lalamove-uapi');
+    assertEquals(r.action, esperado);
+  }
+});
+
+Deno.test('conta e cidade usam a API v3, que e rota ativa do gateway', () => {
+  // user-info/city-info saíram da lalamove-uapi no #1414 (o servidor não
+  // escreve mais pela UAPI). O gateway seguia roteando `user`, `vehicles` e
+  // `service_areas` para lá, então Usuário/Veículos/Áreas de
+  // /settings/lalamove respondiam "Invalid action".
+  const casos: Array<[string, string]> = [
+    ['user', 'user-info'],
+    ['vehicles', 'city-info'],
+    ['service_areas', 'city-info'],
+  ];
+  for (const [entrada, esperado] of casos) {
+    const r = routeAction('unified', entrada);
+    if (isUnsupported(r) || r === null) throw new Error(`${entrada} deveria rotear`);
+    assertEquals(r.fn, 'lalamove-api');
     assertEquals(r.action, esperado);
   }
 });
