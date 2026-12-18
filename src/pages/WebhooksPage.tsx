@@ -36,6 +36,7 @@ import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { WebhookSecurityPanel } from '@/components/webhooks/WebhookSecurityPanel';
+import { WebhookConfigPanel } from '@/components/webhooks/WebhookConfigPanel';
 
 export function WebhooksPage() {
   const [filters, setFilters] = useState({
@@ -172,6 +173,9 @@ export function WebhooksPage() {
 
       {/* Segurança de webhooks (Etapa 20) */}
       <WebhookSecurityPanel />
+
+      {/* Configuracao do webhook (item 697 / AI-5.4) */}
+      <WebhookConfigPanel />
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
