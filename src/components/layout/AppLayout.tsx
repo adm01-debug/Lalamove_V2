@@ -320,7 +320,7 @@ function AppLayoutInterno() {
         >
           <div
             key={location.pathname}
-            className="min-h-full animate-fade-in"
+            className="min-h-full animate-fade-in rota-conteudo"
           >
             <Outlet />
           </div>

@@ -1,8 +1,8 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
 import { CtxBloqueio, type ContextoBloqueio } from '@/hooks/useDirtyTracker';
 import { CtxSaida } from '@/components/layout/saida-protegida-contexto';
+import { useTransicaoDeRota } from '@/hooks/useTransicaoDeRota';
 
 /**
  * Item 278 / UX-125: o `BrowserRouter` nao tem `useBlocker`, entao trocar de
@@ -11,7 +11,9 @@ import { CtxSaida } from '@/components/layout/saida-protegida-contexto';
  * qualquer navegacao programatica passa por `sairPara`.
  */
 export function SaidaProtegidaProvider({ children }: { children: React.ReactNode }) {
-  const navigate = useNavigate();
+  // UX-060: toda troca de tela pelo menu, FAB ou atalho passa por aqui e ganha
+  // View Transition quando o movimento nao foi reduzido.
+  const navigate = useTransicaoDeRota();
   const [destinoPendente, setDestinoPendente] = useState<string | null>(null);
   // Contador de telas sujas: o clique do aviso e o do menu chegam antes do React
   // repintar, entao a fonte de verdade e uma ref (nao alimenta o render).
