@@ -187,7 +187,7 @@ export default function PermissionsPage() {
             {hasPendingChanges && (
               <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className="flex gap-2">
                 <Button variant="outline" onClick={discardChanges} disabled={saving}><RotateCcw className="h-4 w-4 mr-2" />Descartar</Button>
-                <Button onClick={saveChanges} disabled={saving} className="bg-success hover:bg-success/90"><Save className="h-4 w-4 mr-2" />{saving ? 'Salvando...' : 'Salvar Alterações'}</Button>
+                <Button onClick={saveChanges} carregando={saving} className="bg-success hover:bg-success/90"><Save className="h-4 w-4 mr-2" />{saving ? 'Salvando...' : 'Salvar Alterações'}</Button>
               </motion.div>
             )}
           </AnimatePresence>
