@@ -115,6 +115,8 @@ const SUBTITULOS_DA_PAGINA: Record<string, string> = {
  */
 export const ALIASES_DE_ROTA: Record<string, string> = {
   '/dashboard': '/',
+  // item 50: `/map` e o link legado do mapa; a tela mora em `/live-map`.
+  '/map': '/live-map',
 };
 
 /** Telas internas com rota em `App.tsx` que nao aparecem no menu lateral. */

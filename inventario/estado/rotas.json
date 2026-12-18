@@ -5,7 +5,7 @@
     "rotas": 57,
     "rotas_protegidas": 46,
     "rotas_com_mfa": 17,
-    "itens_de_menu": 47,
+    "itens_de_menu": 46,
     "hooks_distintos": 219,
     "problemas": 0
   },
@@ -1467,16 +1467,7 @@
       "papel": null,
       "requer_mfa": false,
       "redireciona": "/live-map",
-      "menu": {
-        "id": "map",
-        "rotulo": "Mapa ao Vivo",
-        "categoria": "operations",
-        "categoria_rotulo": "Operações",
-        "papel": null,
-        "papel_categoria": null,
-        "papel_efetivo": null,
-        "badge": null
-      },
+      "menu": null,
       "arquivos_lidos": 0,
       "hooks": [],
       "buckets": [],
