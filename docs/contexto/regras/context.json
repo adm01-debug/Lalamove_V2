@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "025b1b9834b31391b8291914b9b008d0308fabe2",
+  "sha": "8e472d2b6c217fc616270ee8c35697f80bad2cad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-18 21:37 UTC",
-  "files_total": 2146,
-  "code_files": 1884,
-  "code_lines": 255458
+  "generated_at": "2026-12-18 21:41 UTC",
+  "files_total": 2147,
+  "code_files": 1885,
+  "code_lines": 255514
  },
  "version": "1.3.2",
- "facts_hash": "b5b40f8655d8db80",
+ "facts_hash": "f00b72bca09775b3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -210,7 +210,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 888,
+   ".ts": 889,
    ".tsx": 488,
    ".sql": 361,
    ".mjs": 140,
@@ -23722,8 +23722,8 @@
   },
   {
    "module": "e2e",
-   "files": 29,
-   "lines": 2565,
+   "files": 30,
+   "lines": 2621,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -23749,6 +23749,7 @@
     "e2e/a11y.e2e.ts",
     "e2e/autocomplete.e2e.ts",
     "e2e/breadcrumb.e2e.ts",
+    "e2e/cabecalho-consistencia.e2e.ts",
     "e2e/fluxo-alertas.e2e.ts",
     "e2e/fluxo-aprovacoes.e2e.ts",
     "e2e/fluxo-busca-global.e2e.ts",
@@ -78379,6 +78380,14 @@
     "timeout: 30_000,"
    ]
   },
+  "e2e/cabecalho-consistencia.e2e.ts": {
+   "path": "e2e/cabecalho-consistencia.e2e.ts",
+   "lines": 56,
+   "temporal": [
+    "await expect(h1).toHaveCount(1, { timeout: 30_000 });",
+    "test.describe.configure({ timeout: 60_000 });"
+   ]
+  },
   "e2e/fluxo-alertas.e2e.ts": {
    "path": "e2e/fluxo-alertas.e2e.ts",
    "lines": 41,
@@ -118018,10 +118027,20 @@
   }
  },
  "git": {
-  "sha": "025b1b9834b31391b8291914b9b008d0308fabe2",
+  "sha": "8e472d2b6c217fc616270ee8c35697f80bad2cad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "8e472d2",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "test(e2e): confere cabecalho consistente em 12 rotas (item 640 / UX-095) (#1559)",
+    "files": [
+     "e2e/cabecalho-consistencia.e2e.ts",
+     "src/components/layout/Sidebar.tsx"
+    ]
+   },
    {
     "sha": "025b1b9",
     "date": "2026-12-18",
@@ -118396,25 +118415,20 @@
      "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
      "src/hooks/__tests__/useOverlayParam.test.tsx"
     ]
-   },
-   {
-    "sha": "d21879d",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "docs(csv): marca item 57 (DT-45) como resolvido pelo PR #1069 (#1535)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    11
+    10
    ],
    [
     "src/components/layout/Header.tsx",
     5
+   ],
+   [
+    "src/components/layout/Sidebar.tsx",
+    4
    ],
    [
     "src/components/layout/MobileSidebar.tsx",
@@ -118426,10 +118440,6 @@
    ],
    [
     "src/components/layout/MobileBottomNav.tsx",
-    3
-   ],
-   [
-    "src/components/layout/Sidebar.tsx",
     3
    ],
    [

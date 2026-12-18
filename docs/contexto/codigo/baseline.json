@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "025b1b9834b31391b8291914b9b008d0308fabe2",
+  "commit": "8e472d2b6c217fc616270ee8c35697f80bad2cad",
   "branch": "main",
-  "data_commit": "2026-12-18T18:35:47-03:00",
+  "data_commit": "2026-12-18T18:40:52-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "8e472d2",
+    "data": "2026-12-18",
+    "assunto": "test(e2e): confere cabecalho consistente em 12 rotas (item 640 / UX-095) (#1559)"
+   },
    {
     "sha": "025b1b9",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "2eb3fab",
     "data": "2026-12-18",
     "assunto": "feat(acessibilidade): cards de papel e linhas de pedidos acessiveis por teclado (item 443) (#1540)"
-   },
-   {
-    "sha": "dbb9244",
-    "data": "2026-12-18",
-    "assunto": "feat(webhooks): painel de configuracao do webhook Lalamove com registro e autoteste (item 697) (#1533)"
    }
   ],
-  "arquivos_mudados_7d": 2200,
+  "arquivos_mudados_7d": 2201,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 110
+    "mudancas": 111
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "inventario/estado/rotas.json",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "pasta": "src/lib/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -226,12 +226,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/routes/route-config.ts",
+    "arquivo": "src/components/layout/Sidebar.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/layout/Sidebar.tsx",
-    "mudancas": 10
+    "arquivo": "src/routes/route-config.ts",
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2168,
-  "arquivos_codigo": 1522,
-  "linhas_codigo": 222748,
+  "arquivos_total": 2169,
+  "arquivos_codigo": 1523,
+  "linhas_codigo": 222804,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 604,
+  "testes": 605,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -341,6 +341,10 @@
   "e2e/breadcrumb.e2e.ts": {
    "arquivos": 1,
    "linhas": 41
+  },
+  "e2e/cabecalho-consistencia.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 56
   },
   "e2e/fluxo-alertas.e2e.ts": {
    "arquivos": 1,

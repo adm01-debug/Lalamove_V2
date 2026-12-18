@@ -14,10 +14,10 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 604,
+ "total": 605,
  "por_tipo": {
   "contrato (deno)": 8,
-  "e2e (playwright)": 29,
+  "e2e (playwright)": 30,
   "edge (deno)": 162,
   "guard (node --test)": 47,
   "unit (vitest)": 348
@@ -41,7 +41,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 29
+   "arquivos": 30
   },
   {
    "padrao": "outro",
@@ -71,6 +71,13 @@
    "linhas": 41,
    "testa": [],
    "casos": 2
+  },
+  {
+   "arquivo": "e2e/cabecalho-consistencia.e2e.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 56,
+   "testa": [],
+   "casos": 1
   },
   {
    "arquivo": "e2e/fluxo-alertas.e2e.ts",
