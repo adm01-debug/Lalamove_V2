@@ -85,3 +85,22 @@ describe("alto contraste pedido pelo sistema (etapa 135)", () => {
     expect(razao(fg, bg, ESCURO_FORTE, BASE_ESCURO)).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe("forced-colors: alto contraste forcado do Windows (UX-113)", () => {
+  const blocoForcado = bloco("@media (forced-colors: active)", CSS);
+
+  it("existe a regra @media (forced-colors: active)", () => {
+    expect(blocoForcado.length).toBeGreaterThan(0);
+  });
+
+  it("o item ativo da navegacao ganha contorno visivel", () => {
+    expect(blocoForcado).toContain("[aria-current='page']");
+    expect(blocoForcado).toMatch(/outline:\s*2px solid Highlight/);
+  });
+
+  it("desliga o desfoque (backdrop-filter) e as sombras", () => {
+    expect(blocoForcado).toMatch(/backdrop-filter:\s*none !important/);
+    expect(blocoForcado).toMatch(/box-shadow:\s*none !important/);
+    expect(blocoForcado).toMatch(/filter:\s*none !important/);
+  });
+});

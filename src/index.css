@@ -1033,6 +1033,37 @@ html[data-high-contrast='true'] *::after {
   border-color: hsl(var(--border));
 }
 
+/* UX-113 (item 644): alto contraste forcado do Windows (forced-colors).
+   O sistema troca as cores por cores do usuario; gradientes, sombras e
+   desfoque somem ou viram manchas. Aqui o item ativo do menu ganha contorno
+   visivel e os efeitos decorativos de blur/sombra sao desligados. */
+@media (forced-colors: active) {
+  [aria-current='page'] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    forced-color-adjust: auto;
+  }
+
+  .glass-card,
+  .glass,
+  .backdrop-blur,
+  .backdrop-blur-sm,
+  .backdrop-blur-md,
+  .backdrop-blur-lg,
+  .backdrop-blur-xl {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+}
+
 html[data-focus-indicators='false'] :focus-visible {
   outline: none !important;
   box-shadow: none !important;
