@@ -7,6 +7,7 @@ import { OrderSummarySection } from './orderDetail/OrderSummarySection';
 import { RouteSection } from './orderDetail/RouteSection';
 import { DriverSection } from './orderDetail/DriverSection';
 import { GuardianIntelligenceSection } from './orderDetail/GuardianIntelligenceSection';
+import { OrderAiAnalysisBox } from './orderDetail/OrderAiAnalysisBox';
 import { OrderFactsCard } from './orderDetail/OrderFactsCard';
 import { DeliveryCodesSection } from './orderDetail/DeliveryCodesSection';
 import { DeliveryProofsSection } from './orderDetail/DeliveryProofsSection';
@@ -34,6 +35,7 @@ export const OrderDetailModal = forwardRef<HTMLDivElement, OrderDetailModalProps
             <RouteSection order={order} trackingMapData={trackingMapData} />
             {hasDriver && <DriverSection order={order} hasDriver={hasDriver} />}
             <GuardianIntelligenceSection order={order} />
+            <OrderAiAnalysisBox order={order} />
             <OrderFactsCard order={order} />
             <DeliveryCodesSection
               stopsData={stopsData}

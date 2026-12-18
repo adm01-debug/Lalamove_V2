@@ -43,7 +43,7 @@ export const PRIMARY_SKU: Record<ProviderName, Partial<Record<GeoFunction, strin
   },
   google: {
     tiles: "dynamic_maps", autocomplete: "places_autocomplete_request", geocode: "geocoding", reverse: "geocoding",
-    route: "routes_compute_routes", matrix: "routes_matrix", static: "static_maps", snap: "roads_nearest_road", validate: "address_validation",
+    route: "routes_compute_routes", matrix: "routes_matrix", static: "static_maps", snap: "roads_nearest_road",
   },
 };
 

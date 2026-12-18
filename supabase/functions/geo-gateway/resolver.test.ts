@@ -8,7 +8,7 @@ function make(opts: { settings: GeoSettingRow[]; budget?: BudgetRow[]; quota?: Q
     loadBudget: () => Promise.resolve(opts.budget ?? []),
     loadQuota: () => Promise.resolve(opts.quota ?? []),
     isConfigured: (p) => (opts.configured ?? ["mapbox"]).includes(p),
-    supports: (p, fn) => p === "mapbox" ? fn !== "validate" : fn !== "isochrone",
+    supports: (p, fn) => p === "mapbox" ? true : fn !== "isochrone",
   });
 }
 const S = (fn: string, provider: string, fallback: string | null = null) => ({ function: fn, provider, fallback_provider: fallback, config: {} }) as GeoSettingRow;
@@ -29,11 +29,11 @@ Deno.test("orçamento estourado: fallback usável assume; sem fallback → 429",
   assertEquals(e.status, 429);
 });
 
-Deno.test("off → 503 com mensagem clara; validate só existe no Google", async () => {
-  const r = make({ settings: [S("snap", "off"), S("validate", "mapbox", "google")], configured: ["mapbox", "google"] });
+Deno.test("off → 503 com mensagem clara; fallback cobre função que o primário não tem", async () => {
+  const r = make({ settings: [S("snap", "off"), S("isochrone", "google", "mapbox")], configured: ["mapbox", "google"] });
   const e = await assertRejects(() => r.resolve("snap"), ResolveError);
   assertEquals(e.status, 503);
-  assertEquals((await r.resolve("validate")).provider, "google");
+  assertEquals((await r.resolve("isochrone")).provider, "mapbox");
 });
 
 Deno.test("auto: escolhe quem tem cota grátis; empate → mapbox; sem cota → o primeiro usável", async () => {
