@@ -9,6 +9,7 @@ import { resolveContractVersion, parseJsonBody, validateContract, errorResponse 
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { validateHmacSignature, validateLalamoveV3Signature, classifySignatureFailure } from "./security.ts";
+import { apiKeyConfere, apiKeyEsperada } from "./apiKey.ts";
 import { AGGREGATE_WINDOW_MS, buildAggregatePayload, previousWindowStart, windowStart } from "./signatureAggregate.ts";
 import { normalizeLalamoveV3Payload } from "../_shared/lalamove/webhook-payload.ts";
 // Etapa 186: rate limit, IP confiavel e idempotencia eram privados aqui e
@@ -279,6 +280,25 @@ serve((req) => {
     const signature = req.headers.get("x-lalamove-signature") || req.headers.get("X-Lalamove-Signature");
     let preParsed: Record<string, unknown> | null = null;
     try { preParsed = JSON.parse(rawBody); } catch { preParsed = null; }
+    // Item 181: a Lalamove manda `apiKey` no topo do payload - e a chave com que
+    // a conta assina. Com a chave configurada, chave de outra conta e recusada
+    // antes da HMAC (secret real: `supabase secrets set LALAMOVE_API_KEY=...`).
+    const chaveRecebida = (preParsed && typeof preParsed === 'object')
+      ? (preParsed as Record<string, unknown>).apiKey
+      : undefined;
+    if (!apiKeyConfere(chaveRecebida, apiKeyEsperada())) {
+      logger.warn("[Webhook] apiKey do payload nao e a chave da conta - recusado");
+      await recordRejectedSignature(supabase, {
+        eventType: classifySignatureFailure(true),
+        reason: "apiKey de outra conta",
+        body: rawBody,
+        signature,
+      });
+      return new Response(
+        JSON.stringify({ error: "Invalid apiKey" }),
+        { status: 401, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
+      );
+    }
     // Etapa 048: o proxy llm-wh repassa a requisicao, mas a assinatura v3 foi calculada
     // com o caminho registrado na Lalamove (o do proxy). Ele manda esse caminho em
     // `x-original-path`; so entra na lista se estiver na allowlist — assim um caller
