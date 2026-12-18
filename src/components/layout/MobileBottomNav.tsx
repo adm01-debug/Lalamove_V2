@@ -37,10 +37,23 @@ interface NavItem {
   requiredRole?: AppRole;
 }
 
-// Etapa 258 (M-134): o drawer mobile nao mantem tabela propria. Rotulo, icone,
-// papel e categoria de cada atalho vem do menu lateral (`sidebar-config`), a
-// mesma fonte do resto da navegacao (item 239). Item sem papel explicito herda
-// o papel da categoria, igual ao `routeConfig`.
+// Etapa 258 (M-134): o drawer mobile tinha a sua própria tabela de itens e
+// mostrava Aprovações, Webhooks, Regras de Risco e Configurações para todo
+// mundo. Agora `requiredRole` de cada item vem da fonte única
+// (sidebar-config), por path, e a lista só é montada depois do filtro de papel.
+const roleByPath: Record<string, AppRole | undefined> = (() => {
+  const map: Record<string, AppRole | undefined> = {};
+  for (const category of menuCategories) {
+    for (const item of category.items) {
+      if (item.requiredRole) map[item.path] = item.requiredRole;
+    }
+  }
+  return map;
+})();
+
+const requiredRoleFor = (path: string, fallback?: AppRole): AppRole | undefined =>
+  roleByPath[path] ?? fallback;
+
 interface MoreMenuItem {
   id: string;
   label: string;
@@ -50,35 +63,24 @@ interface MoreMenuItem {
   category: string;
 }
 
-const PATHS_DO_MAIS = [
-  '/incidents',
-  '/evaluations',
-  '/risk-rules',
-  '/metrics',
-  '/delivery-metrics',
-  '/sla',
-  '/heatmap',
-  '/reports',
-  '/alert-configurations',
-  '/webhooks',
-  '/settings',
-] as const;
-
-const moreMenuItems: MoreMenuItem[] = PATHS_DO_MAIS.flatMap((path) => {
-  for (const categoria of menuCategories) {
-    const item = categoria.items.find((i) => i.path === path);
-    if (!item) continue;
-    return [{
-      id: item.id,
-      label: item.label,
-      icon: item.icon,
-      path: item.path,
-      category: categoria.label,
-      requiredRole: item.requiredRole ?? categoria.requiredRole,
-    }];
-  }
-  return [];
-});
+const moreMenuItems: MoreMenuItem[] = [
+  // Operações
+  { id: 'incidents', label: 'Incidentes', icon: Shield, path: '/incidents', category: 'Operações', requiredRole: 'operator' },
+  { id: 'evaluations', label: 'Avaliações', icon: Users, path: '/evaluations', category: 'Operações', requiredRole: 'operator' },
+  { id: 'risk-rules', label: 'Regras de Risco', icon: Shield, path: '/risk-rules', category: 'Operações', requiredRole: 'manager' },
+  
+  // Analytics
+  { id: 'metrics', label: 'Métricas', icon: LayoutDashboard, path: '/metrics', category: 'Analytics' },
+  { id: 'delivery-metrics', label: 'Métricas Entregas', icon: Package, path: '/delivery-metrics', category: 'Analytics' },
+  { id: 'sla', label: 'Dashboard SLA', icon: LayoutDashboard, path: '/sla', category: 'Analytics' },
+  { id: 'heatmap', label: 'Mapa de Calor', icon: Map, path: '/heatmap', category: 'Analytics' },
+  { id: 'reports', label: 'Relatórios', icon: Package, path: '/reports', category: 'Analytics' },
+  
+  // Configurações
+  { id: 'alert-config', label: 'Config. Alertas', icon: Bell, path: '/alert-configurations', category: 'Sistema', requiredRole: 'manager' },
+  { id: 'webhooks', label: 'Webhooks', icon: Package, path: '/webhooks', category: 'Sistema', requiredRole: 'manager' },
+  { id: 'settings', label: 'Configurações', icon: LayoutDashboard, path: '/settings', category: 'Sistema' },
+];
 
 export function MobileBottomNav() {
   const location = useLocation();
@@ -155,7 +157,7 @@ export function MobileBottomNav() {
 
   // Group more menu items by category
   const visibleMoreMenuItems = moreMenuItems.filter((item) =>
-    can(item.requiredRole),
+    can(requiredRoleFor(item.path, item.requiredRole)),
   );
 
   const groupedMenuItems = visibleMoreMenuItems.reduce((acc, item) => {

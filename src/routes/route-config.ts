@@ -19,8 +19,6 @@ export interface RouteConfig {
   path: string;
   label: string;
   description: string;
-  /** Texto de apoio do cabecalho da tela (PageHeader). */
-  subtitle?: string;
   section: string;
   /** Rota acima na hierarquia; alimenta o breadcrumb (UX-041). */
   parent?: string;
@@ -87,45 +85,6 @@ const ROTULOS_SEM_SUFIXO_DE_MENU: Record<string, string> = {
   '/dashboard': 'Dashboard',
 };
 
-/**
- * Item 239: a tabela manual de titulos que vivia no AppLayout (`pageConfig`)
- * veio para ca, para o nome de cada tela ficar no mesmo arquivo do mapa de
- * rotas. `title` vence o rotulo do menu (o menu usa rotulos de apresentacao,
- * como `Perfil`, que nao servem de titulo de pagina) e `subtitle` alimenta o
- * PageHeader; os dois tambem servem de padrao para as rotas sem entrada aqui.
- */
-export const TITULOS_DE_PAGINA: Record<string, { title: string; subtitle: string }> = {
-  '/': { title: 'Dashboard', subtitle: 'Visão geral do sistema' },
-  '/dashboard': { title: 'Dashboard', subtitle: 'Visão geral do sistema' },
-  '/orders': { title: 'Pedidos', subtitle: 'Gerencie entregas Lalamove' },
-  '/drivers': { title: 'Motoristas', subtitle: 'Avaliação e screening' },
-  '/approvals': { title: 'Aprovações', subtitle: 'Fila de aprovação manual' },
-  '/incidents': { title: 'Incidentes', subtitle: 'Gestão de ocorrências' },
-  '/metrics': { title: 'Métricas', subtitle: 'Dashboard de performance' },
-  '/live-map': { title: 'Mapa ao Vivo', subtitle: 'Rastreamento em tempo real' },
-  '/alerts': { title: 'Alertas', subtitle: 'Central de notificações' },
-  '/reports': { title: 'Relatórios', subtitle: 'Análises e métricas' },
-  '/heatmap': { title: 'Mapa de Calor', subtitle: 'Regiões com maior volume' },
-  '/sla': { title: 'Dashboard SLA', subtitle: 'Métricas de performance em tempo real' },
-  '/risk-rules': { title: 'Regras de Risco', subtitle: 'Configure o cálculo de score' },
-  '/webhooks': { title: 'Webhooks', subtitle: 'Eventos recebidos do Lalamove' },
-  '/bitrix24': { title: 'Bitrix24', subtitle: 'Integração com CRM' },
-  '/settings': { title: 'Configurações', subtitle: 'Preferências do sistema' },
-  '/profile': { title: 'Meu Perfil', subtitle: 'Informações da sua conta' },
-  '/delivery-metrics': { title: 'Métricas de Entrega', subtitle: 'Análise detalhada de performance' },
-  '/evaluations': { title: 'Avaliações', subtitle: 'Histórico de avaliações de motoristas' },
-  '/alert-configurations': { title: 'Configurações de Alertas', subtitle: 'Canais e templates de notificação' },
-  '/system-health': { title: 'Saúde do Sistema', subtitle: 'Monitoramento de serviços' },
-  '/system-health-expanded': { title: 'Saúde Detalhada', subtitle: 'Métricas detalhadas dos serviços' },
-  '/cache-status': { title: 'Status do Cache', subtitle: 'Origem e validade dos dados em cache' },
-  '/cache-monitoring': { title: 'Monitoramento de Cache', subtitle: 'Performance e estatísticas' },
-  '/job-queue': { title: 'Fila de Jobs', subtitle: 'Tarefas em processamento' },
-  '/notification-history': { title: 'Histórico de Notificações', subtitle: 'Registro de alertas enviados' },
-  '/contacts': { title: 'Contatos salvos', subtitle: 'Busca, edição e exclusão de contatos' },
-  '/lalamove-quota': { title: 'Quota Lalamove', subtitle: 'Painel de rate limit' },
-  '/lalamove-operacoes': { title: 'Operações Lalamove', subtitle: 'Histórico, extratos, cupons e frota' },
-};
-
 export function segmentoDePath(path: string): string {
   return path.split('/').filter(Boolean).pop() ?? '';
 }
@@ -148,9 +107,8 @@ export const routeConfig: RouteConfig[] = [
   ...menuCategories.flatMap((categoria) =>
     categoria.items.map((item): RouteConfig => ({
       path: item.path,
-      label: TITULOS_DE_PAGINA[item.path]?.title ?? ROTULOS_SEM_SUFIXO_DE_MENU[item.path] ?? item.label,
+      label: ROTULOS_SEM_SUFIXO_DE_MENU[item.path] ?? item.label,
       description: DESCRICOES[segmentoDePath(item.path)] ?? '',
-      subtitle: TITULOS_DE_PAGINA[item.path]?.subtitle,
       section: categoria.label,
       parent: PAIS_FORA_DO_PREFIXO[item.path] ?? paiDoPath(item.path),
       // Item 465: item sem papel explicito herda o papel da categoria (e o que a
@@ -165,21 +123,6 @@ export const routeConfig: RouteConfig[] = [
 
 export function rotaPorPath(path: string): RouteConfig | undefined {
   return routeConfig.find((rota) => rota.path === path);
-}
-
-/**
- * Titulo e subtitulo do cabecalho de uma tela: a tabela manual vence, depois o
- * rotulo da rota no menu e, por fim, o rotulo do menu lateral inteiro (cobre
- * rota que ainda nao entrou no `routeConfig`).
- */
-export function tituloDaRota(pathname: string): { title: string; subtitle?: string } {
-  const daTabela = TITULOS_DE_PAGINA[pathname];
-  if (daTabela) return daTabela;
-  const rota = rotaPorPath(pathname);
-  if (rota) return { title: rota.label, subtitle: rota.subtitle || rota.description || undefined };
-  const doMenu = menuCategories.flatMap((c) => c.items).find((item) => item.path === pathname);
-  if (doMenu) return { title: doMenu.label };
-  return { title: 'Dashboard' };
 }
 
 /**
