@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Download, FileBarChart, FileSpreadsheet, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { itemVariants } from './constantes';
 
 interface ReportsHeaderProps {
@@ -22,17 +23,18 @@ export function ReportsHeader({
 }: ReportsHeaderProps) {
   return (
     <motion.div variants={itemVariants} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-<div className="flex items-center gap-4">
-  <div className="relative">
+<div className="flex items-center gap-4 min-w-0">
+  <div className="relative shrink-0">
     <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-info/30 blur-xl rounded-2xl" />
     <div className="relative p-3 rounded-2xl bg-gradient-to-br from-primary to-info shadow-lg">
       <FileBarChart className="w-7 h-7 text-primary-foreground" />
     </div>
   </div>
-  <div>
-    <h1 className="text-2xl font-bold text-foreground">Relatórios Avançados</h1>
-    <p className="text-muted-foreground">Custo, performance e geografia com filtros e exportação</p>
-  </div>
+  <PageHeader
+    className="flex-1"
+    titulo="Relatórios Avançados"
+    descricao="Custo, performance e geografia com filtros e exportação"
+  />
 </div>
 <div className="flex items-center gap-2 flex-wrap">
   <Button variant="outline" size="icon" onClick={onRefresh} disabled={refreshing} aria-label="Atualizar">

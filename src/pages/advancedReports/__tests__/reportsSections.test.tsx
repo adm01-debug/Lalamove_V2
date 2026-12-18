@@ -92,6 +92,8 @@ describe('ReportsHeader', () => {
       onExportPDF: vi.fn(),
     };
     render(<ReportsHeader refreshing={false} {...handlers} />);
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Relatórios Avançados');
     ['CSV', 'Excel', 'JSON', 'PDF'].forEach((label, i) => {
       const keys = ['onExportCSV', 'onExportExcel', 'onExportJSON', 'onExportPDF'] as const;
       fireEvent.click(screen.getByRole('button', { name: new RegExp(label, 'i') }));
