@@ -196,3 +196,39 @@ Deno.test('demais ações da UAPI continuam com page_no/page_size', () => {
     page_size: 25,
   });
 });
+
+// Item 698 (AI-12.1-reqid): `x-request-id` do cliente so vale se for UUID —
+// texto livre nao pode virar header devolvido nem linha de log.
+const FONTE_GATEWAY = await Deno.readTextFile(new URL('./index.ts', import.meta.url));
+const UUID = '123e4567-e89b-42d3-a456-426614174000';
+
+function carregarAceitadorRequestId(): (raw: string | null | undefined) => string | undefined {
+  const inicio = FONTE_GATEWAY.indexOf('function acceptRequestId');
+  assertExists(inicio > -1 ? inicio : undefined, 'acceptRequestId sumiu do gateway');
+  const fim = FONTE_GATEWAY.indexOf('\n}', inicio!);
+  const corpo = FONTE_GATEWAY
+    .slice(inicio, fim + 2)
+    .replace(/: string \| null \| undefined/g, '')
+    .replace(/\): string \| undefined \{/, ') {');
+  return new Function(`${corpo}\nreturn acceptRequestId;`)() as (
+    raw: string | null | undefined,
+  ) => string | undefined;
+}
+
+Deno.test('gateway valida o x-request-id do cliente contra UUID', () => {
+  assertEquals(
+    FONTE_GATEWAY.includes("acceptRequestId(req.headers.get('x-request-id')) ?? crypto.randomUUID()"),
+    true,
+  );
+});
+
+Deno.test('x-request-id: UUID e aceito, texto livre e descartado', () => {
+  const aceitar = carregarAceitadorRequestId();
+  assertEquals(aceitar(UUID), UUID);
+  assertEquals(aceitar(`  ${UUID.toUpperCase()}  `), UUID.toUpperCase());
+  assertEquals(aceitar(null), undefined);
+  assertEquals(aceitar(''), undefined);
+  assertEquals(aceitar('abc'), undefined);
+  assertEquals(aceitar("'; DROP TABLE orders; --"), undefined);
+  assertEquals(aceitar('123e4567-e89b-42d3-a456-42661417400'), undefined);
+});

@@ -25,6 +25,17 @@ import { contractSchemaResponse } from "../_shared/describe.ts";
  *  - propaga um `x-request-id` para correlação ponta a ponta.
  */
 
+/**
+ * Item 698 (AI-12.1-reqid): UUID de correlacao aceito do front. Qualquer coisa
+ * fora do formato UUID e descartada para nao injetar texto livre nos logs nem
+ * no header devolvido ao cliente.
+ */
+function acceptRequestId(raw: string | null | undefined): string | undefined {
+  if (!raw) return undefined;
+  const v = raw.trim();
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v) ? v : undefined;
+}
+
 type Target = 'unified' | 'uapi';
 
 interface GatewayRequest {
@@ -180,7 +191,8 @@ Deno.serve(async (req) => {
     return new Response('ok', { headers: corsFor(req) });
   }
 
-  const requestId = req.headers.get('x-request-id') ?? crypto.randomUUID();
+  // Item 698 (AI-12.1-reqid): so aceita UUID do cliente; texto livre vira UUID novo.
+  const requestId = acceptRequestId(req.headers.get('x-request-id')) ?? crypto.randomUUID();
 
   try {
     // ── 1. Autenticação obrigatória ────────────────────────────────────────
