@@ -18,7 +18,7 @@ import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { OfflineIndicator, InstallPrompt } from "@/components/pwa/OfflineIndicator";
 import { KeyboardShortcutsHelp } from "@/components/ui/keyboard-shortcuts-help";
 import { HintProvider } from "@/components/ui/contextual-hints";
-import { PageLoader } from "@/components/ui/page-loader";
+import { FallbackDeRota, RouteProgressBar } from "@/components/layout/RouteProgressBar";
 
 // Lazy loaded pages - Auth
 const AuthPage = lazyWithRetry(() => import('./pages/AuthPage').then(m => ({ default: m.AuthPage })));
@@ -125,7 +125,8 @@ function SuspenseWrapper({ children }: { children: React.ReactNode }) {
       aoVoltar={() => navigate(destino)}
     >
       <RouteLoadingGuard>
-        <Suspense fallback={<PageLoader />}>
+        <RouteProgressBar />
+        <Suspense fallback={<FallbackDeRota pathname={pathname} />}>
           {children}
         </Suspense>
       </RouteLoadingGuard>
