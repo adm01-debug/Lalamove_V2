@@ -5,12 +5,14 @@ import { HoverPreview } from '@/components/ui/hover-preview';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { Clock, Eye, MapPin, MessageSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { hrefDoPedido } from '@/lib/linksPedido';
 import { formatCurrency, formatTime } from '@/lib/format';
 import { buildOpenAlertsByOrder, getGuardianAlert, statusConfig, vehicleIcons } from './config';
 import type { OrdersTableProps } from './config';
 import type { Order } from '@/types';
 import { OrderPreviewCard } from './OrderPreviewCard';
 import { memo, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 
 export interface DesktopProps extends OrdersTableProps {
   selectedIds: Set<string>;
@@ -56,6 +58,7 @@ const OrderRow = memo(function OrderRow({
       tabIndex={0}
       aria-selected={isSelected}
       onKeyDown={(e) => {
+        if (e.target !== e.currentTarget) return;
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           onToggleSelect(order.id, !isSelected);
@@ -78,9 +81,14 @@ const OrderRow = memo(function OrderRow({
             <div className="flex items-center gap-3 cursor-pointer">
               <span className="text-xl">{vehicleIcons[order.vehicleType] ?? '📦'}</span>
               <div>
-                <p className="font-medium text-foreground font-mono text-sm">
+                <Link
+                  to={hrefDoPedido(order)}
+                  className="font-medium text-foreground font-mono text-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+                  onClick={(e) => e.stopPropagation()}
+                  title="Abrir o pedido (Ctrl+clique abre em nova aba)"
+                >
                   {order.internalOrderId || order.lalamoveId}
-                </p>
+                </Link>
                 <p className="text-xs text-muted-foreground">{order.customerName}</p>
               </div>
             </div>
