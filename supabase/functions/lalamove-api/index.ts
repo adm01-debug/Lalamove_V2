@@ -592,10 +592,22 @@ interface QuotationRequest {
 }
 
 async function createQuotation(request: QuotationRequest) {
-  const { clean, dropped } = sanitizeSpecialRequests(request.serviceType, request.specialRequests);
+  const { clean, dropped, incompatible } = sanitizeSpecialRequests(
+    request.serviceType,
+    request.specialRequests,
+  );
+  // Item 252: extra que existe no catalogo mas nao vale para este veiculo e
+  // recusado com 400. Antes era descartado em silencio e a cotacao saia sem o
+  // extra (o operador pedia ajudante e o preco vinha sem ajudante).
+  if (incompatible.length > 0) {
+    return {
+      status: 400,
+      error: `Pedido especial não disponível para o veículo ${request.serviceType}: ${incompatible.join(', ')}. Remova o extra ou escolha um veículo compatível.`,
+    };
+  }
   if (dropped.length > 0) {
     console.warn(
-      `[lalamove-api] Dropping incompatible specialRequests for ${request.serviceType}:`,
+      `[lalamove-api] Dropping unknown specialRequests for ${request.serviceType}:`,
       dropped
     );
   }
