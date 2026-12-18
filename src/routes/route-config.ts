@@ -1,3 +1,4 @@
+import type React from 'react';
 import { matchPath } from 'react-router-dom';
 import { menuCategories } from '@/components/layout/sidebar-config';
 import type { AppRole } from '@/lib/roles';
@@ -27,6 +28,13 @@ export interface RouteConfig {
   parent?: string;
   requiredRole?: AppRole;
   menu: boolean;
+  /** Icone do item de menu; usado tambem no atalho rapido derivado (item 617). */
+  icon?: React.ElementType;
+  /**
+   * Item 617: pai apenas para o atalho rapido do breadcrumb (irma de negocio em
+   * outra secao). Nao mexe na trilha nem no Voltar.
+   */
+  acoesDePai?: string;
 }
 
 const DESCRICOES: Record<string, string> = {
@@ -80,6 +88,53 @@ const TITULOS_DA_PAGINA: Record<string, string> = {
   '/notification-history': 'Histórico de Notificações',
   '/profile': 'Meu Perfil',
 };
+
+/** Item 617: texto de cada atalho rapido (o `label` da rota e curto demais). */
+export const ROTULOS_DE_ACAO_RAPIDA: Record<string, string> = {
+  '/approvals': 'Aprovações Pendentes',
+  '/evaluations': 'Avaliações',
+  '/live-map': 'Mapa ao Vivo',
+  '/delivery-metrics': 'Métricas',
+  '/alert-configurations': 'Configurar Alertas',
+  '/notification-history': 'Histórico',
+  '/drivers': 'Motoristas',
+  '/risk-rules': 'Regras de Risco',
+  '/incidents': 'Incidentes',
+};
+
+/** Item 617: quantos atalhos a trilha mostra no maximo. */
+export const MAX_ACOES_RAPIDAS = 2;
+
+/**
+ * Item 617: atalhos rapidos derivados das rotas irmas no route-config. Sao as
+ * telas cujo pai (de trilha ou de atalho) e a tela atual, mais as que dividem o
+ * mesmo pai de atalho; no maximo `MAX_ACOES_RAPIDAS`. Antes era um record
+ * escrito a mao que ficava desatualizado quando uma tela saia do menu.
+ */
+export function acoesRapidasDePath(pathname: string): RouteConfig[] {
+  const path = ALIASES_DE_ROTA[pathname] ?? pathname;
+  const rota = rotaPorPath(path);
+  if (!rota) return [];
+  const paiDoAtalho = (r: RouteConfig) => r.acoesDePai ?? r.parent;
+  const grupo = paiDoAtalho(rota);
+  const ordenar = (lista: RouteConfig[]) =>
+    [...lista].sort((a, b) => {
+      const ia = Object.keys(ROTULOS_DE_ACAO_RAPIDA).indexOf(a.path);
+      const ib = Object.keys(ROTULOS_DE_ACAO_RAPIDA).indexOf(b.path);
+      const oa = ia === -1 ? Number.MAX_SAFE_INTEGER : ia;
+      const ob = ib === -1 ? Number.MAX_SAFE_INTEGER : ib;
+      return oa - ob || a.path.localeCompare(b.path);
+    });
+  const filhas = ordenar(routeConfig.filter((outra) => outra.path !== path && paiDoAtalho(outra) === path));
+  const irmas = ordenar(
+    routeConfig.filter((outra) => {
+      if (outra.path === path) return false;
+      const pai = paiDoAtalho(outra);
+      return grupo !== undefined && pai === grupo && pai !== path;
+    }),
+  );
+  return [...filhas, ...irmas].slice(0, MAX_ACOES_RAPIDAS);
+}
 
 const SUBTITULOS_DA_PAGINA: Record<string, string> = {
   '/': 'Visão geral do sistema',
@@ -199,6 +254,19 @@ const PAIS_FORA_DO_PREFIXO: Record<string, string> = {
   '/lalamove-quota': '/lalamove-operacoes',
 };
 
+/**
+ * Item 617: irmao de negocio que mora em outra secao (`/drivers` e resolvido em
+ * Operacoes). So o atalho rapido le este mapa; a trilha de `/drivers` e
+ * `/orders` continua parando na raiz da secao.
+ */
+const PAIS_DOS_ATALHOS: Record<string, string> = {
+  '/approvals': '/drivers',
+  '/evaluations': '/drivers',
+  '/drivers': '/approvals',
+  '/live-map': '/orders',
+  '/delivery-metrics': '/orders',
+};
+
 export const routeConfig: RouteConfig[] = [
   ...menuCategories.flatMap((categoria) =>
     categoria.items.map((item): RouteConfig => ({
@@ -208,11 +276,13 @@ export const routeConfig: RouteConfig[] = [
       subtitle: TITULOS_DE_PAGINA[item.path]?.subtitle,
       section: categoria.label,
       parent: PAIS_FORA_DO_PREFIXO[item.path] ?? paiDoPath(item.path),
+      acoesDePai: PAIS_DOS_ATALHOS[item.path],
       // Item 465: item sem papel explicito herda o papel da categoria (e o que a
       // lateral ja aplica). Sem herdar, `/settings` e `/risk-rules` entravam na
       // config como viewer enquanto o App.tsx exige manager.
       requiredRole: item.requiredRole ?? categoria.requiredRole,
       menu: true,
+      icon: item.icon,
     })),
   ),
   ...ROTAS_FORA_DO_MENU,

@@ -70,9 +70,8 @@ export function SmartBreadcrumbs({
 
   // Item 462: um so lugar resolve "onde estou" (alias, rotulo, secao, segmento).
   const meta = useRouteMeta();
-  const currentSegment = meta.segmento;
   const currentPageInfo = { label: meta.label, description: meta.description };
-  const quickActions = pageQuickActions[currentSegment] || [];
+  const quickActions = useMemo(() => pageQuickActions(meta.path), [meta.path]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
