@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { montarAlertaManual, TIPO_ALERTA_MANUAL } from '../MapHUD';
+import { montarAlertaManual, TIPO_ALERTA_MANUAL } from '../mapHudAlertaCritico';
 
 const base = {
   driver: { name: 'João Silva' },
