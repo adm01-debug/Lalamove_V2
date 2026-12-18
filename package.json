@@ -21,7 +21,8 @@
     "test:e2e:report": "playwright show-report",
     "seed": "tsx scripts/seed-database.ts",
     "graph:setup": "bash scripts/graphify/setup.sh",
-    "graph:update": "graphify update ."
+    "graph:update": "graphify update .",
+    "prepare": "node scripts/ci/install-git-hooks.mjs"
   },
   "dependencies": {
     "@date-fns/tz": "^1.5.0",

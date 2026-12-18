@@ -1,0 +1,6 @@
+#!/bin/sh
+# Item 76 (SC-9): impedem que credencial versionada chegue ao commit.
+# Ativado por `npm install` (scripts/ci/install-git-hooks.mjs -> core.hooksPath).
+RAIZ="$(git rev-parse --show-toplevel)"
+node "$RAIZ/scripts/ci/check-repo-secrets.mjs" --root "$RAIZ" || exit 1
+exec bash "$RAIZ/scripts/pre-commit-secrets.sh"

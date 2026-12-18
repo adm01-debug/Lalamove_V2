@@ -18,9 +18,10 @@ workflow falhar de forma estranha.
 - Commits: `<tipo>(<escopo>): <assunto>` com assunto ≥ 10 caracteres e sem ponto final; tipos aceitos por
   `scripts/ci/commit-msg-lint.mjs`: `feat fix docs style refactor perf test build ci chore security
   revert`. `infra` existe só como tipo de **branch** (`claude/infra-...`); no commit use `ci:` ou `chore:`.
-  **Não há hook `commit-msg` instalado** (`package.json` não tem husky nem `prepare`, e `.git/hooks` só
-  tem os `*.sample`) — o `.lintstagedrc` da raiz também é inerte. Rode o lint à mão quando quiser a
-  conferência: `node scripts/ci/commit-msg-lint.mjs .git/COMMIT_EDITMSG`.
+  Os hooks versionados em `.githooks/` (`pre-commit` com `check-repo-secrets.mjs` +
+  `scripts/pre-commit-secrets.sh`; `commit-msg` com `commit-msg-lint.mjs`) são ligados pelo `prepare`
+  do `npm install` (`scripts/ci/install-git-hooks.mjs` grava `core.hooksPath=.githooks`). Sem instalar
+  as dependências, rode à mão: `node scripts/ci/commit-msg-lint.mjs .git/COMMIT_EDITMSG`.
 
 ## Perímetro do GitHub — estado canônico (lido em 2026-11-08, HEAD `924454e`)
 

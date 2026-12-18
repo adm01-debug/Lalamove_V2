@@ -64,8 +64,10 @@ O repo usa **npm**: há `package-lock.json` e **não** há `bun.lock` — `npm c
   ordem de nome de arquivo — a contagem sai de `ls supabase/migrations/*.sql | wc -l`, nao de um numero
   fixo neste doc).
 
-**Não há hook de git instalado** (sem husky no `package.json`, `.git/hooks` só com `*.sample`): o
-`.lintstagedrc` e o `scripts/pre-commit-secrets.sh` não rodam sozinhos.
+**Hooks de git versionados em `.githooks/`** (`pre-commit` roda `scripts/ci/check-repo-secrets.mjs` e
+`scripts/pre-commit-secrets.sh`; `commit-msg` roda `scripts/ci/commit-msg-lint.mjs`). São ligados por
+`npm install` (`prepare` → `scripts/ci/install-git-hooks.mjs`, que grava `core.hooksPath=.githooks`);
+num clone sem `npm install`, ative com `node scripts/ci/install-git-hooks.mjs`.
 
 ## Grafo de código (graphify) — detalhes
 
