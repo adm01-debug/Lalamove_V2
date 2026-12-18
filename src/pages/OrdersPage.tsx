@@ -38,6 +38,7 @@ import { Input } from '@/components/ui/input';
 import { usesUnsupportedOperator } from '@/lib/orderSearch';
 import { OrderCard, statusConfig } from './orders/OrderCard';
 import { qk } from '@/lib/queryKeys';
+import { useHeaderActions, type HeaderAction } from '@/components/layout/header-actions-contexto';
 import { useHighlightParam } from '@/hooks/useHighlightParam';
 import { useOverlayParam } from '@/hooks/useOverlayParam';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
@@ -151,6 +152,12 @@ export function OrdersPage() {
     setNovoJaAberto(true);
     setNewOrderDialogOpen(true);
   }, []);
+  // Item 633 (UX-081): acao primaria no canto superior direito do cabecalho.
+  const acoesDoCabecalho = useMemo<HeaderAction[]>(
+    () => [{ label: 'Novo Pedido', icon: Plus, onClick: abrirNovoPedido, variant: 'gradient' }],
+    [abrirNovoPedido],
+  );
+  useHeaderActions(acoesDoCabecalho);
   // UX-105: o FAB do mobile dispara a acao primaria da rota como evento, para
   // nao acoplar o layout ao dialog desta pagina.
   useEffect(() => {
@@ -344,7 +351,6 @@ export function OrdersPage() {
                 <DropdownMenuItem onClick={() => void handleExport('xlsx')}>Excel (.xlsx)</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button variant="gradient" size="sm" className="h-9 sm:h-10 px-2.5 sm:px-4" onClick={abrirNovoPedido}><Plus className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Novo Pedido</span></Button>
           </div>
         </div>
 

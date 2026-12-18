@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 17,
     "itens_de_menu": 46,
-    "hooks_distintos": 231,
+    "hooks_distintos": 232,
     "problemas": 0
   },
   "rotas": [
@@ -1789,7 +1789,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 58,
+      "arquivos_lidos": 59,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1814,6 +1814,10 @@
         {
           "nome": "useGuardDeSaida",
           "arquivo": "src/hooks/useDirtyTracker.ts"
+        },
+        {
+          "nome": "useHeaderActions",
+          "arquivo": "src/components/layout/header-actions-contexto.ts"
         },
         {
           "nome": "useHighlightParam",
@@ -3874,6 +3878,12 @@
         "/orders",
         "/risk-rules",
         "/settings/maps"
+      ]
+    },
+    "useHeaderActions": {
+      "arquivo": "src/components/layout/header-actions-contexto.ts",
+      "rotas": [
+        "/orders"
       ]
     },
     "useHighlightParam": {
