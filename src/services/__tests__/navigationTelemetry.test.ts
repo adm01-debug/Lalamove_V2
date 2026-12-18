@@ -7,8 +7,11 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 import {
   EVENTOS_DE_NAVEGACAO,
+  cancelarTarefa,
+  concluirTarefa,
   descarregar,
   idDaSessao,
+  iniciarTarefa,
   normalizarRota,
   telemetriaDeNavegacaoParaTeste,
   trackNavigation,
@@ -84,7 +87,9 @@ describe('navigationTelemetry (etapas 166/167)', () => {
   });
 
   it('preserva a lista completa de eventos da etapa 167', () => {
-    expect(EVENTOS_DE_NAVEGACAO).toHaveLength(10);
+    expect(EVENTOS_DE_NAVEGACAO).toHaveLength(12);
+    expect(EVENTOS_DE_NAVEGACAO).toContain('task_start');
+    expect(EVENTOS_DE_NAVEGACAO).toContain('task_end');
     expect(EVENTOS_DE_NAVEGACAO).toContain('wizard_abandon');
     expect(EVENTOS_DE_NAVEGACAO).toContain('dead_end');
   });
@@ -106,5 +111,51 @@ describe('normalizarRota (etapa 175)', () => {
   it('nao grava termo de busca nem valor longo', () => {
     expect(normalizarRota('/orders?q=cliente+tal')).toBe('/orders');
     expect(normalizarRota('/orders?status=busca-livre-do-cliente-com-mais-de-trinta')).toBe('/orders?status=:id');
+  });
+});
+
+describe('tempo de tarefa (etapa 170)', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    telemetriaDeNavegacaoParaTeste.limpar();
+    rpc.mockReset().mockResolvedValue({ data: 1, error: null });
+    sessionStorage.clear();
+  });
+
+  afterEach(() => {
+    telemetriaDeNavegacaoParaTeste.limpar();
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+  });
+
+  it('emite task_start no inicio e task_end com a duracao medida', () => {
+    const agora = vi.spyOn(performance, 'now').mockReturnValueOnce(1000).mockReturnValueOnce(4500);
+    iniciarTarefa('criar_pedido');
+    expect(concluirTarefa('criar_pedido')).toBe(3500);
+    expect(agora).toHaveBeenCalledTimes(2);
+    const buffer = telemetriaDeNavegacaoParaTeste.buffer();
+    expect(buffer[0]).toMatchObject({ event: 'task_start', task_id: 'criar_pedido' });
+    expect(buffer[1]).toMatchObject({ event: 'task_end', task_id: 'criar_pedido', duration_ms: 3500 });
+  });
+
+  it('nao reinicia o relogio se a tarefa ja esta em andamento', () => {
+    vi.spyOn(performance, 'now').mockReturnValueOnce(100).mockReturnValueOnce(2100);
+    iniciarTarefa('aprovar_motorista');
+    iniciarTarefa('aprovar_motorista');
+    expect(concluirTarefa('aprovar_motorista')).toBe(2000);
+    expect(telemetriaDeNavegacaoParaTeste.buffer().filter((e) => e.event === 'task_start')).toHaveLength(1);
+  });
+
+  it('nao emite task_end sem inicio registrado', () => {
+    expect(concluirTarefa('achar_pedido')).toBeNull();
+    expect(telemetriaDeNavegacaoParaTeste.buffer()).toHaveLength(0);
+  });
+
+  it('cancelar descarta a tarefa sem contar conclusao', () => {
+    vi.spyOn(performance, 'now').mockReturnValue(100);
+    iniciarTarefa('responder_alerta');
+    cancelarTarefa('responder_alerta');
+    expect(concluirTarefa('responder_alerta')).toBeNull();
+    expect(telemetriaDeNavegacaoParaTeste.buffer().some((e) => e.event === 'task_end')).toBe(false);
   });
 });

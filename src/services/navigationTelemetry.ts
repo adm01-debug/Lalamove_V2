@@ -29,9 +29,21 @@ export const EVENTOS_DE_NAVEGACAO = [
   'guard_blocked',
   'dead_end',
   'rage_click',
+  'task_start',
+  'task_end',
 ] as const;
 
 export type EventoDeNavegacao = (typeof EVENTOS_DE_NAVEGACAO)[number];
+
+/** Etapa 170 (KPI 3): as 4 tarefas de ponta a ponta medidas no app. */
+export const TAREFAS_CHAVE = [
+  'criar_pedido',
+  'aprovar_motorista',
+  'achar_pedido',
+  'responder_alerta',
+] as const;
+
+export type TarefaChave = (typeof TAREFAS_CHAVE)[number];
 
 /** Como o usuario saiu da tela anterior (etapa 167). */
 export type ViaDeNavegacao =
@@ -54,7 +66,49 @@ export interface EventoNavegacao {
   to_path?: string;
   via?: ViaDeNavegacao | string;
   duration_ms?: number;
+  task_id?: TarefaChave;
   viewport?: string;
+}
+
+const tarefasEmAndamento = new Map<TarefaChave, number>();
+
+function viewportAtual(): string | undefined {
+  if (typeof window === 'undefined') return undefined;
+  return `${window.innerWidth}x${window.innerHeight}`;
+}
+
+function caminhoAtual(): string | undefined {
+  if (typeof window === 'undefined') return undefined;
+  return window.location.pathname;
+}
+
+/**
+ * Etapa 170 (KPI 3): marca o inicio de uma tarefa-chave. Idempotente: se a
+ * tarefa ja esta em andamento, mantem o inicio original (nao reinicia o relogio).
+ */
+export function iniciarTarefa(task_id: TarefaChave): void {
+  if (tarefasEmAndamento.has(task_id)) return;
+  tarefasEmAndamento.set(task_id, performance.now());
+  trackNavigation({ event: 'task_start', task_id, to_path: caminhoAtual() });
+}
+
+/**
+ * Fecha a tarefa-chave medindo do primeiro passo ao evento de conclusao.
+ * Sem inicio registrado nao emite nada — evita duracao de uma tarefa que o
+ * operador nem comecou nesta visita.
+ */
+export function concluirTarefa(task_id: TarefaChave): number | null {
+  const inicio = tarefasEmAndamento.get(task_id);
+  if (inicio === undefined) return null;
+  tarefasEmAndamento.delete(task_id);
+  const duration_ms = Math.max(0, Math.round(performance.now() - inicio));
+  trackNavigation({ event: 'task_end', task_id, duration_ms, to_path: caminhoAtual() });
+  return duration_ms;
+}
+
+/** Abandono (fechou o wizard, cancelou): descarta sem contar como conclusao. */
+export function cancelarTarefa(task_id: TarefaChave): void {
+  tarefasEmAndamento.delete(task_id);
 }
 
 const TAMANHO_DO_LOTE = 10;
@@ -84,11 +138,6 @@ export function idDaSessao(): string {
     assinaturaDeSessao = `memoria-${Date.now().toString(36)}`;
     return assinaturaDeSessao;
   }
-}
-
-function viewportAtual(): string | undefined {
-  if (typeof window === 'undefined') return undefined;
-  return `${window.innerWidth}x${window.innerHeight}`;
 }
 
 /**
@@ -182,6 +231,7 @@ export const telemetriaDeNavegacaoParaTeste = {
     relogioDoLote = null;
     assinaturaDeSessao = null;
     enviando = false;
+    tarefasEmAndamento.clear();
   },
 };
 

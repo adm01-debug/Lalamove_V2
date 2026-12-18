@@ -568,4 +568,14 @@ export type functions_t = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      navegacao_tarefas_resumo: {
+        Args: { _semanas?: number }
+        Returns: {
+          task_id: string
+          semana: string
+          amostras: number
+          p50: number
+          p90: number
+        }[]
+      }
 };

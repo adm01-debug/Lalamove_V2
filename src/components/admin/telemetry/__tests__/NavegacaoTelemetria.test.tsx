@@ -26,21 +26,28 @@ const linha = (over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
+// A aba agora tambem carrega o card de tempo por tarefa (etapa 170).
+const resposta = (linhas: unknown[] | null, error: unknown = null) => (nome: string) =>
+  Promise.resolve(
+    error
+      ? { data: null, error }
+      : { data: nome === 'navegacao_tarefas_resumo' ? [] : linhas, error: null },
+  );
+
 describe('NavegacaoTelemetria (etapa 174)', () => {
   beforeEach(() => rpc.mockReset());
 
   it('chama a RPC da navegacao com a janela de 24 h', async () => {
-    rpc.mockResolvedValue({ data: [linha()], error: null });
+    rpc.mockImplementation(resposta([linha()]));
     const { findByText } = render(createElement(NavegacaoTelemetria), { wrapper });
     await findByText('/orders');
     expect(rpc).toHaveBeenCalledWith('navegacao_visao_geral', { _horas: 24 });
   });
 
   it('soma os totais e mostra a mediana formatada', async () => {
-    rpc.mockResolvedValue({
-      data: [linha(), linha({ to_path: '/drivers', visitas: 5, voltar_app: 1, voltar_navegador: 2, ms_mediana_troca: 1500 })],
-      error: null,
-    });
+    rpc.mockImplementation(
+      resposta([linha(), linha({ to_path: '/drivers', visitas: 5, voltar_app: 1, voltar_navegador: 2, ms_mediana_troca: 1500 })]),
+    );
     const { findByText, getByText } = render(createElement(NavegacaoTelemetria), { wrapper });
     await findByText('/drivers');
     expect(getByText('15')).toBeTruthy(); // visitas somadas
@@ -49,13 +56,13 @@ describe('NavegacaoTelemetria (etapa 174)', () => {
   });
 
   it('mostra o vazio quando nao ha evento no periodo', async () => {
-    rpc.mockResolvedValue({ data: [], error: null });
+    rpc.mockImplementation(resposta([]));
     const { findByText } = render(createElement(NavegacaoTelemetria), { wrapper });
     await findByText(/Nenhuma navegação registrada/);
   });
 
   it('mostra erro com opcao de tentar de novo', async () => {
-    rpc.mockResolvedValue({ data: null, error: { message: 'funcao ausente' } });
+    rpc.mockImplementation(resposta(null, { message: 'funcao ausente' }));
     const { findByText } = render(createElement(NavegacaoTelemetria), { wrapper });
     await findByText(/Não foi possível carregar a navegação/);
   });
