@@ -3,8 +3,10 @@
  * Inventario das rotas do front -> inventario/estado/rotas.json (fonte de consulta dos agentes).
  *
  * Le o codigo, nao documentacao:
- *  - Rotas: src/App.tsx (path, componente lazy, <ProtectedRoute requiredRole/requireMFA>,
- *    <Navigate> e o envoltorio de layout em que a rota esta).
+ *  - Rotas: src/routes/route-config.ts (item 458/UX-002: ROTAS_PUBLICAS, ROTAS_INTERNAS
+ *    com papel + requireMFA, ROTAS_ADMIN/ROTAS_COM_MFA/ROTAS_SEM_MFA e REDIRECIONAMENTOS;
+ *    o App.tsx so percorre essas tabelas) e o catch-all literal em src/App.tsx, cujos
+ *    componentes lazy ainda sao declarados la (`lazyWithRetry` -> import).
  *  - Menu:  src/components/layout/sidebar-config.ts (menuCategories: categoria, rotulo, badge e
  *    requiredRole do item e da categoria).
  *  - Para cada rota: segue os imports a partir do arquivo da pagina (src/hooks/, src/lib/,
@@ -27,6 +29,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const RAIZ_PADRAO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SAIDA_REL = 'inventario/estado/rotas.json';
 const ARQUIVO_ROTAS = 'src/App.tsx';
+const ARQUIVO_TABELA_ROTAS = 'src/routes/route-config.ts';
 const ARQUIVO_MENU = 'src/components/layout/sidebar-config.ts';
 const EXTENSOES = ['.tsx', '.ts', '.jsx', '.js', '/index.tsx', '/index.ts'];
 // Componentes de estrutura do App.tsx: nunca sao "a pagina" da rota.
@@ -158,52 +161,86 @@ export function componentesDoApp(texto) {
   return mapa;
 }
 
+/** Conteudo de `const NOME[: tipo] = [...]` (ou `= { ... };`) em `texto`, sem as chaves externas. */
+function blocoDeTabela(texto, nome) {
+  const m = new RegExp(`(?:export\\s+)?const\\s+${nome}\\b[^=]*=\\s*([\\[{])`).exec(texto);
+  if (!m) return '';
+  const abre = m[1];
+  const fecha = abre === '[' ? ']' : '}';
+  let nivel = 1;
+  let i = m.index + m[0].length;
+  for (; i < texto.length && nivel > 0; i += 1) {
+    if (texto[i] === abre) nivel += 1;
+    else if (texto[i] === fecha) nivel -= 1;
+  }
+  return texto.slice(m.index + m[0].length, i - 1);
+}
+
 /**
- * Rotas do react-router em src/App.tsx, na ordem do arquivo.
- * `layout` sai do aninhamento: a rota sem `path` (ex.: <Route element={<AppLayout />}>) abre um
- * grupo que vale para as rotas seguintes ate o `</Route>` que o fecha. As publicas (/auth e
- * companhia) e o catch-all ficam com `layout: null`.
+ * Rotas do react-router (item 458/UX-002): a fonte e `src/routes/route-config.ts`,
+ * que o `App.tsx` percorre para montar os `<Route>`. Cada interna ja carrega o
+ * papel e a decisao de MFA que o `ProtectedRoute` aplica; as publicas ficam fora
+ * do `AppLayout` e os redirecionamentos sao `<Navigate replace>`.
+ * `layout` = 'AppLayout' para tudo que o `App.tsx` monta dentro do grupo protegido.
  */
 export function lerRotas(raiz) {
-  const texto = ler(raiz, ARQUIVO_ROTAS);
-  const abs = path.join(raiz, ARQUIVO_ROTAS);
-  const componentes = componentesDoApp(texto);
-  const inicio = texto.search(/<Routes[\s>]/);
-  const corpo = texto.slice(inicio, texto.indexOf('</Routes>'));
-  const rotas = [];
-  const pilha = [];
-  for (const pedaco of corpo.split(/<Route\b/).slice(1)) {
-    const caminho = (pedaco.match(/path=["']([^"']+)["']/) || [])[1] ?? null;
-    const nomes = [...pedaco.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1])
-      .filter((n) => !ESTRUTURA.includes(n));
-    // Rota de layout pode vir embrulhada em provider (ex.: <NavigationHistoryProvider><AppLayout /></...>):
-    // o layout continua sendo o componente *Layout, nao o primeiro nome encontrado.
-    const componente = nomes.find((n) => n.endsWith('Layout')) ?? nomes[0] ?? null;
-    const papel = (pedaco.match(/requiredRole=["']([^"']+)["']/) || [])[1] ?? null;
+  const app = ler(raiz, ARQUIVO_ROTAS);
+  const config = ler(raiz, ARQUIVO_TABELA_ROTAS);
+  const absApp = path.join(raiz, ARQUIVO_ROTAS);
+  const componentes = componentesDoApp(app);
+  const registro = (caminho, componente, extras = {}) => {
     const esp = componente ? componentes[componente] : null;
-    const alvo = esp ? resolverImport(raiz, abs, esp) : null;
-    const layout = pilha[pilha.length - 1] ?? null;
-    if (caminho) {
-      rotas.push({
-        caminho,
-        componente,
-        arquivo: alvo ? rel(raiz, alvo) : null,
-        layout,
-        protegida: pedaco.includes('<ProtectedRoute'),
-        papel,
-        // D-2.9-MFA: o padrao do componente e `requireMFA = true`
-        // (ProtectedRoute.tsx:24), entao <ProtectedRoute> sem a prop PEDE MFA e
-        // so `requireMFA={false}` dispensa. A regex antiga contava todo
-        // ProtectedRoute como se pedisse, inflando `rotas_com_mfa`.
-        requer_mfa: pedaco.includes('<ProtectedRoute') &&
-          !/requireMFA=\{\s*false\s*\}/.test(pedaco),
-        redireciona: (pedaco.match(/<Navigate\s+to=["']([^"']+)["']/) || [])[1] ?? null,
-      });
-    } else if (componente) {
-      pilha.push(componente); // rota de layout: envolve as proximas
-    }
-    for (let i = (pedaco.match(/<\/Route>/g) || []).length; i > 0; i -= 1) pilha.pop();
+    const alvo = esp ? resolverImport(raiz, absApp, esp) : null;
+    return {
+      caminho,
+      componente,
+      arquivo: alvo ? rel(raiz, alvo) : null,
+      layout: null,
+      protegida: false,
+      papel: null,
+      requer_mfa: false,
+      redireciona: null,
+      ...extras,
+    };
+  };
+  const rotas = [];
+
+  // Publicas: fora do ProtectedRoute e do AppLayout.
+  for (const m of blocoDeTabela(config, 'ROTAS_PUBLICAS').matchAll(/\{\s*path:\s*'([^']+)'\s*,\s*componente:\s*'([^']+)'\s*\}/g)) {
+    rotas.push(registro(m[1], m[2]));
   }
+
+  // Internas: ROTA_INICIAL + ROTAS_ADMIN + ROTAS_COM_MFA + ROTAS_SEM_MFA.
+  // ROTA_INICIAL e um objeto solto (o blocoDeTabela tira as chaves externas); as demais sao listas.
+  const internas = ['ROTAS_ADMIN', 'ROTAS_COM_MFA', 'ROTAS_SEM_MFA']
+    .map((nome) => blocoDeTabela(config, nome))
+    .concat(`{${blocoDeTabela(config, 'ROTA_INICIAL')}}`)
+    .join('\n');
+  for (const m of internas.matchAll(/\{\s*path:\s*'([^']+)'([^}]*)\}/g)) {
+    const attrs = m[2];
+    const componente = (attrs.match(/componente:\s*'([^']+)'/) || [])[1] ?? null;
+    rotas.push(registro(m[1], componente, {
+      layout: 'AppLayout',
+      protegida: true,
+      papel: (attrs.match(/papel:\s*'([^']+)'/) || [])[1] ?? null,
+      // O padrao do ProtectedRoute e exigir MFA (ProtectedRoute.tsx:24); so `requireMFA: false` dispensa.
+      requer_mfa: attrs.includes('requireMFA: true'),
+    }));
+  }
+
+  // Redirecionamentos: aliases legados (ALIASES_DE_ROTA) + os literais da tabela.
+  const redireciona = (de, para) => rotas.push(registro(de, null, { layout: 'AppLayout', redireciona: para }));
+  for (const m of blocoDeTabela(config, 'ALIASES_DE_ROTA').matchAll(/(['"])([^'"]+)\1:\s*(['"])([^'"]+)\3/g)) {
+    redireciona(m[2], m[4]);
+  }
+  for (const m of blocoDeTabela(config, 'REDIRECIONAMENTOS').matchAll(/\{\s*de:\s*'([^']+)'\s*,\s*para:\s*'([^']+)'\s*\}/g)) {
+    redireciona(m[1], m[2]);
+  }
+
+  // Catch-all (404): continua literal no App.tsx, dentro do AppLayout.
+  const coringa = app.match(/<Route\s+path="\*"\s+element=\{<SuspenseWrapper><(\w+)\s*\/>/);
+  if (coringa) rotas.push(registro('*', coringa[1], { layout: 'AppLayout' }));
+
   return rotas;
 }
 
@@ -276,7 +313,7 @@ export function gerarRotas(raiz = RAIZ_PADRAO) {
 
   return {
     format_version: 1,
-    fonte: `scripts/inventario/gerar-rotas.mjs (le ${ARQUIVO_ROTAS}, ${ARQUIVO_MENU} e os imports de cada pagina)`,
+    fonte: `scripts/inventario/gerar-rotas.mjs (le ${ARQUIVO_TABELA_ROTAS}, ${ARQUIVO_ROTAS}, ${ARQUIVO_MENU} e os imports de cada pagina)`,
     resumo: {
       rotas: rotas.length,
       rotas_protegidas: rotas.filter((r) => r.protegida).length,

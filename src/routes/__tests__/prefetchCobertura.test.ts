@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { pageImports } from '../pageImports';
+import { ROTAS_PUBLICAS, ROTAS_INTERNAS } from '../route-config';
 
 /**
  * Item 605 (UX-008): o prefetch da tela tem que sair das rotas reais.
@@ -17,14 +18,15 @@ const LAZY: Record<string, string> = Object.fromEntries(
   [...APP.matchAll(/const (\w+) = lazyWithRetry\(\(\) => import\(['"]([^'"]+)['"]\)/g)].map((m) => [m[1], m[2]]),
 );
 
+/**
+ * Item 458 (UX-002): as rotas nascem das tabelas de `route-config`, entao o mapa
+ * de chunks e lido das tabelas (fonte unica) em vez do `<Route>` do `App.tsx`.
+ */
 function rotasComChunk(): Record<string, string> {
   const rotas: Record<string, string> = {};
-  for (const linha of APP.split('\n')) {
-    const rota = /<Route path="([^"]+)"/.exec(linha);
-    if (!rota) continue;
-    const componente = /<(\w+) \/>/.exec(linha);
-    const modulo = componente ? LAZY[componente[1]] : undefined;
-    if (modulo) rotas[rota[1]] = modulo.replace('./pages/', '@/pages/');
+  for (const { path, componente } of [...ROTAS_PUBLICAS, ...ROTAS_INTERNAS]) {
+    const modulo = LAZY[componente];
+    if (modulo) rotas[path] = modulo.replace('./pages/', '@/pages/');
   }
   return rotas;
 }
@@ -47,8 +49,11 @@ describe('prefetch cobre todas as telas do App.tsx (item 605)', () => {
   });
 
   it('o mapa nao guarda caminho que nao e rota do App.tsx', () => {
+    // `*` e o catch-all do App.tsx (NotFound), que fica fora das tabelas de rota.
     const nomes = new Set(
-      [...Object.values(rotasComChunk()), '@/pages/LiveMapPage'].map((m) => /pages\/([A-Za-z0-9_]+)/.exec(m)?.[1]),
+      [...Object.values(rotasComChunk()), '@/pages/LiveMapPage', '@/pages/NotFound'].map(
+        (m) => /pages\/([A-Za-z0-9_]+)/.exec(m)?.[1],
+      ),
     );
     const orfas = Object.entries(pageImports)
       .filter(([, fn]) => !nomes.has(caminhoDe(fn) ?? ''))
