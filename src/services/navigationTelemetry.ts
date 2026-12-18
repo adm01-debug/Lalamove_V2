@@ -14,7 +14,7 @@ import { logger } from '@/utils/logger';
  * cancelado pelo navegador.
  *
  * O `user_id` nunca vem do cliente: a RPC `registrar_eventos_navegacao`
- * (migration 20270110120000) grava `auth.uid()`. Sem sessao, o evento e
+ * (migration 20261218191000) grava `auth.uid()`. Sem sessao, o evento e
  * descartado — telemetria de usuario anonimo nao interessa a operacao.
  */
 
