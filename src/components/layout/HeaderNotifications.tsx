@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { Bell, CheckCircle, Clock, ChevronRight, Trash2 } from 'lucide-react';
+import { Bell, BellRing, CheckCircle, Clock, ChevronRight, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -10,6 +10,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { NotificationPreferences } from '@/components/notifications/NotificationPreferences';
 
 /**
  * Sino com os alertas ativos. `useActiveAlerts` refaz a consulta a cada 30 s;
@@ -201,6 +202,23 @@ export function HeaderNotifications() {
         </PopoverContent>
       </Popover>
 
+      {/* Item 738: a tela de preferencias existia mas nunca era renderizada —
+          o silencio e os tipos ficavam gravados sem o usuario ter onde mexer.
+          Fica fora do Popover para o clique na gaveta nao fechar o popover; e
+          e uma gaveta sem guarda de papel, porque `/settings` exige manager. */}
+      <NotificationPreferences
+        trigger={
+          <Button
+            variant="ghost"
+            size="icon"
+            className="rounded-xl bg-secondary/30 border border-border/30 hover:bg-secondary/50 hover:border-primary/30 transition-all duration-200 h-10 w-10"
+            aria-label="Preferências de notificação"
+            title="Preferências de notificação"
+          >
+            <BellRing className="w-4 h-4" />
+          </Button>
+        }
+      />
     </>
   );
 }
