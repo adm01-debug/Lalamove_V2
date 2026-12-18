@@ -70,7 +70,7 @@ describe('GeocodingTab', () => {
     fireEvent.change(screen.getByLabelText('Endereço'), { target: { value: 'Avenida Paulista' } });
 
     expect(screen.getByRole('list', { name: 'Sugestões de endereço' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('listitem'));
+    fireEvent.click(screen.getByRole('button', { name: /Avenida Paulista, 1000/ }));
 
     await waitFor(() => expect(autocompleteState.retrieve).toHaveBeenCalledWith('mapbox:1'));
     expect(await screen.findByText('Avenida Paulista, 1000, São Paulo, SP')).toBeTruthy();
