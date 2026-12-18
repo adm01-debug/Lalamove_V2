@@ -107,7 +107,7 @@ export const menuCategories: MenuCategory[] = [
       { id: 'performance', path: '/performance', label: 'Performance', icon: Gauge, requiredRole: 'manager' },
       { id: 'slo', path: '/slo', label: 'Dashboard SLO', icon: Activity, requiredRole: 'manager' },
       { id: 'telemetria', path: '/telemetria', label: 'Telemetria BD', icon: Activity, requiredRole: 'admin' },
-      { id: 'settings', path: '/settings', label: 'Configurações', icon: Settings },
+      { id: 'settings', path: '/settings', label: 'Configurações', icon: Settings, requiredRole: 'manager' },
     ]
   },
   {

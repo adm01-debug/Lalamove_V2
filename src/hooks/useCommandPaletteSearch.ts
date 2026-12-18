@@ -177,7 +177,7 @@ export function useCommandPaletteSearch() {
     { id: 'password-reset', label: 'Reset de Senha', icon: KeyRound, path: '/password-reset-approvals', keywords: ['usuarios', 'senha'], category: 'security', requiredRole: 'admin' },
     { id: 'cache-monitoring', label: 'Cache Monitor', icon: HardDrive, path: '/cache-monitoring', keywords: ['performance', 'sistema', 'memoria'], category: 'settings', requiredRole: 'manager' },
     { id: 'system-health', label: 'Saúde do Sistema', icon: Activity, path: '/system-health', keywords: ['status', 'monitoramento'], category: 'settings', requiredRole: 'manager' },
-    { id: 'settings', label: 'Configurações', icon: Settings, path: '/settings', keywords: ['preferencias', 'conta'], shortcut: 'G ,', category: 'settings' },
+    { id: 'settings', label: 'Configurações', icon: Settings, path: '/settings', keywords: ['preferencias', 'conta'], shortcut: 'G ,', category: 'settings', requiredRole: 'manager' },
   ] as NavigationItem[]).filter((item) => meetsRole(userRole, item.requiredRole)), [userRole]);
 
   const quickActions: QuickAction[] = useMemo(() => ([
