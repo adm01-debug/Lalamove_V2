@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "f3fba1e7160378dbdcbfa0c463813a2c20484f78",
+  "commit": "73dfa9bc405324b71124e579c95947bef54083c7",
   "branch": "main",
-  "data_commit": "2026-12-18T18:32:01-03:00",
+  "data_commit": "2026-12-18T18:35:41-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "73dfa9b",
+    "data": "2026-12-18",
+    "assunto": "feat(ux): hover no menu prepara tambem os dados da rota (item 628 / UX-070) (#1560)"
+   },
    {
     "sha": "f3fba1e",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "8a39618",
     "data": "2026-12-18",
     "assunto": "feat(ui): estado carregando (aria-busy) no Button e no salvar de Permissoes (item 230 / UX-093) (#1539)"
-   },
-   {
-    "sha": "fbdd182",
-    "data": "2026-12-18",
-    "assunto": "feat(a11y): teclado na gaveta mobile e atalhos do menu Mais como links (item 645 / UX-114) (#1538)"
    }
   ],
-  "arquivos_mudados_7d": 2198,
+  "arquivos_mudados_7d": 2199,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 83
+    "mudancas": 84
    },
    {
     "pasta": "src/components/map",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 69
+    "mudancas": 66
    },
    {
     "pasta": "inventario/estado/rotas.json",
-    "mudancas": 49
+    "mudancas": 48
    },
    {
     "pasta": "src/lib/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 49
+    "mudancas": 48
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2166,
-  "arquivos_codigo": 1520,
-  "linhas_codigo": 222523,
+  "arquivos_total": 2167,
+  "arquivos_codigo": 1521,
+  "linhas_codigo": 222627,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 602,
+  "testes": 603,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -523,8 +523,8 @@
    "linhas": 1392
   },
   "src/hooks": {
-   "arquivos": 216,
-   "linhas": 30416
+   "arquivos": 217,
+   "linhas": 30520
   },
   "src/i18n": {
    "arquivos": 2,

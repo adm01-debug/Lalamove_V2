@@ -1987,6 +1987,11 @@
    "src/utils/logger.ts"
   ],
   "src/hooks/usePrefetch.ts": [
+   "src/hooks/useActiveAlerts.ts",
+   "src/hooks/useDrivers.ts",
+   "src/hooks/usePendingApprovals.ts",
+   "src/hooks/useRecentOrders.ts",
+   "src/lib/queryKeys.ts",
    "src/pages/AlertConfigurationsPage.tsx",
    "src/pages/AlertsPage.tsx",
    "src/pages/AnalyticsDashboardPage.tsx",

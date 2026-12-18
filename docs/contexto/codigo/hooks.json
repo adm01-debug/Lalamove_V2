@@ -903,11 +903,12 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/layout/AppLayout.tsx",
     "src/components/layout/HeaderNotifications.tsx",
     "src/components/layout/MobileBottomNav.tsx",
+    "src/hooks/usePrefetch.ts",
     "src/pages/AlertsPage.tsx",
     "src/pages/DashboardRedesigned.tsx"
    ],
@@ -1708,10 +1709,11 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_arquivos": [
     "src/components/drivers/DriverProfileModal.tsx",
     "src/components/drivers/DriverProfileTabs.tsx",
+    "src/hooks/usePrefetch.ts",
     "src/pages/DriversPage.tsx",
     "src/pages/IncidentsPage.tsx",
     "src/pages/drivers/DriverCard.tsx",
@@ -2745,10 +2747,11 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/layout/AppLayout.tsx",
     "src/components/layout/MobileBottomNav.tsx",
+    "src/hooks/usePrefetch.ts",
     "src/pages/ApprovalsPage.tsx",
     "src/pages/DashboardRedesigned.tsx"
    ],
@@ -2842,13 +2845,14 @@
    "hooks_exportados": [
     "usePrefetch"
    ],
-   "linhas": 163,
+   "linhas": 182,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useCallback"
+    "useCallback",
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 2,
@@ -2856,7 +2860,7 @@
     "src/components/layout/MobileBottomNav.tsx",
     "src/components/layout/Sidebar.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/usePushNotifications.ts",
@@ -3027,8 +3031,9 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
+    "src/hooks/usePrefetch.ts",
     "src/pages/DashboardRedesigned.tsx",
     "src/pages/OrdersPage.tsx",
     "src/pages/dashboard/useDashboardDerived.ts"

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3fba1e716` · branch `main` · 2026-12-18 21:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `73dfa9bc40` · branch `main` · 2026-12-18 21:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2193,7 +2193,7 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useOrderMessages.ts` |
 | `const interval = setInterval(() => runAnalysis(true), 5 * 60 * 1000);` | `src/hooks/usePredictiveAnalysis.ts` |
 | `supabase.from("driver_incidents").select("id, severity, created_at").eq("resolved", false).gte("created_at", new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toIS …` | `src/hooks/usePredictiveAnalysis.ts` |
-| `}, { timeout: 2000 });` | `src/hooks/usePrefetch.ts` |
+| `window.requestIdleCallback(carregar, { timeout: 2000 });` | `src/hooks/usePrefetch.ts` |
 | `setTimeout(() => notification.close(), 10000);` | `src/hooks/usePushNotifications.ts` |
 | `"1h": 60 * 60 * 1000,` | `src/hooks/useQueryTelemetry.ts` |
 | `"24h": 24 * 60 * 60 * 1000,` | `src/hooks/useQueryTelemetry.ts` |
@@ -2718,7 +2718,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (4182 testes em 514 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4186 testes em 515 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3022,7 +3022,7 @@ _nenhum item encontrado_
 | `src/components/ui/__tests__/smart-breadcrumbs.nivel.test.tsx` | 5 | item 614 (UX-043): breadcrumb some em telas de 1º nível · nao mostra trilha em /orders nem na versao compacta · nao mostra trilha mobile em /orders · mostra a trilha quando a tela tem tela-pai (/alert-configurations) … |
 | `src/hooks/useCacheViews.test.ts` | 5 | toCacheViews · mantem as views com falha na lista, para o operador ver e poder atualizar · mantem a view que nunca foi atualizada · marca desatualizada quando is_stale, mesmo com status success … |
 | `src/hooks/usePermissions.gate-error.test.ts` | 5 | usePermissions — resiliencia da query que sustenta o gate de acesso · a query de papeis tenta mais de uma vez antes de desistir · o hook expoe o erro da query de papeis para o gate diferenciar de negacao · o refetch manual inclui a query de papeis … |
-| … +214 linhas — lista completa em `context.json` | | |
+| … +215 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
