@@ -548,4 +548,24 @@ export type functions_t = {
           fora_do_bom: number
         }[]
       }
+      registrar_eventos_navegacao: {
+        Args: { _eventos: Json }
+        Returns: number
+      }
+      navegacao_visao_geral: {
+        Args: { _horas?: number }
+        Returns: {
+          to_path: string
+          visitas: number
+          voltar_app: number
+          voltar_navegador: number
+          becos_sem_saida: number
+          cliques_de_frustracao: number
+          ms_mediana_troca: number | null
+        }[]
+      }
+      limpar_eventos_de_navegacao_antigos: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
 };

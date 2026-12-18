@@ -1,4 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
+import type { Json } from '@/integrations/supabase/types';
 import { logger } from '@/utils/logger';
 
 /**
@@ -51,7 +52,7 @@ export interface EventoNavegacao {
   session_id?: string;
   from_path?: string;
   to_path?: string;
-  via?: ViaDeNavegacao;
+  via?: ViaDeNavegacao | string;
   duration_ms?: number;
   viewport?: string;
 }
@@ -90,17 +91,42 @@ function viewportAtual(): string | undefined {
   return `${window.innerWidth}x${window.innerHeight}`;
 }
 
+/**
+ * Etapa 175: troca id e valor de filtro por `:id`, para que a tabela de metrica
+ * nao guarde codigo de pedido nem termo de busca de cliente. So preserva a
+ * primeira chave de filtro conhecida (`status`, `aba`, `page`) — o resto sai.
+ */
+const CHAVES_PRESERVADAS = new Set(['status', 'aba', 'page', 'severity']);
+
+export function normalizarRota(rota: string): string {
+  const [caminho, consulta = ''] = rota.split('?');
+  // UUID, LAL-xxxx, numero com 4+ digitos e id alfanumerico longo viram `:id`.
+  const caminhoLimpo = caminho.replace(
+    /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|\bLAL-?[A-Za-z0-9]{3,}\b|\b\d{4,}\b|\b(?=[A-Za-z0-9-]*\d)(?=[A-Za-z0-9-]*[A-Za-z])[A-Za-z0-9-]{12,}\b/gi,
+    ':id',
+  );
+  if (!consulta) return caminhoLimpo;
+  const manter: string[] = [];
+  for (const [chave, valor] of new URLSearchParams(consulta)) {
+    if (CHAVES_PRESERVADAS.has(chave)) manter.push(`${chave}=${valor.length > 30 ? ':id' : valor}`);
+  }
+  return manter.length > 0 ? `${caminhoLimpo}?${manter.join('&')}` : caminhoLimpo;
+}
+
 function comPadroes(evento: EventoNavegacao): EventoNavegacao {
   return {
     ...evento,
     session_id: evento.session_id ?? idDaSessao(),
     viewport: evento.viewport ?? viewportAtual(),
+    // Etapa 175: nenhum id real de pedido/motorista vai para a tabela de metrica.
+    from_path: evento.from_path ? normalizarRota(evento.from_path) : undefined,
+    to_path: evento.to_path ? normalizarRota(evento.to_path) : undefined,
   };
 }
 
 async function enviarLote(pendentes: EventoNavegacao[]): Promise<void> {
   if (pendentes.length === 0) return;
-  const { error } = await supabase.rpc('registrar_eventos_navegacao', { _eventos: pendentes });
+  const { error } = await supabase.rpc('registrar_eventos_navegacao', { _eventos: pendentes as unknown as Json });
   // Falha de telemetria nunca aparece para o operador (mesma regra do web-vitals).
   if (error) logger.warn('[nav-telemetry] lote descartado', error.message);
 }

@@ -44,11 +44,39 @@ export function instalarDeteccaoDePopstate(
   return () => target.removeEventListener('popstate', aoVoltar);
 }
 
+/**
+ * Etapa 172 (KPI 5): 3 ou mais cliques no mesmo controle em 1 s viram um
+ * `rage_click`. O alvo e o `data-track-id` mais proximo (ou o proprio elemento,
+ * quando o controle nao tem marcador): aponta o botao que parece clicavel e nao e,
+ * ou a lentidao que fez o operador clicar de novo.
+ */
+export function instalarDeteccaoDeRageClick(target: Document = document): () => void {
+  let ultimo: { alvo: string; quando: number; vezes: number } | null = null;
+  const aoClicar = (evento: MouseEvent) => {
+    const elemento = (evento.target as Element | null)?.closest('button, a, [role="button"], [data-track-id]');
+    if (!elemento) return;
+    const alvo = elemento.getAttribute('data-track-id') || elemento.tagName.toLowerCase();
+    const agora = Date.now();
+    if (ultimo && ultimo.alvo === alvo && agora - ultimo.quando <= 1_000) {
+      ultimo.vezes += 1;
+      ultimo.quando = agora;
+      if (ultimo.vezes === 3) {
+        trackNavigation({ event: 'rage_click', to_path: window.location.pathname, via: alvo.slice(0, 40) as ViaDeNavegacao });
+      }
+      return;
+    }
+    ultimo = { alvo, quando: agora, vezes: 1 };
+  };
+  target.addEventListener('click', aoClicar);
+  return () => target.removeEventListener('click', aoClicar);
+}
+
 export function useRegistroDeNavegacao(): void {
   const location = useLocation();
   const anteriorRef = useRef<{ path: string; desde: number } | null>(null);
 
   useEffect(() => instalarEnvioAoFechar(), []);
+  useEffect(() => instalarDeteccaoDeRageClick(), []);
 
   useEffect(() => {
     const agora = performance.now();

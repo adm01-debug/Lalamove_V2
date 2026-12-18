@@ -487,6 +487,45 @@ export type sistema_t = {
         }
         Relationships: []
     }
+  ui_navigation_events: {
+        Row: {
+          created_at: string
+          duration_ms: number | null
+          event: string
+          from_path: string | null
+          id: number
+          session_id: string | null
+          to_path: string | null
+          user_id: string
+          via: string | null
+          viewport: string | null
+        }
+        Insert: {
+          created_at?: string
+          duration_ms?: number | null
+          event: string
+          from_path?: string | null
+          id?: number
+          session_id?: string | null
+          to_path?: string | null
+          user_id?: string
+          via?: string | null
+          viewport?: string | null
+        }
+        Update: {
+          created_at?: string
+          duration_ms?: number | null
+          event?: string
+          from_path?: string | null
+          id?: number
+          session_id?: string | null
+          to_path?: string | null
+          user_id?: string
+          via?: string | null
+          viewport?: string | null
+        }
+        Relationships: []
+    }
   edge_secrets: {
         Row: {
           name: string
