@@ -11,6 +11,13 @@
  */
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
 import { corsFor } from "../_shared/cors.ts";
+import {
+  errorResponse,
+  parseJsonBody,
+  resolveContractVersion,
+  validateContract,
+} from "../_shared/contract.ts";
+import { getSchema } from "../_shared/schemas.ts";
 import { clientIp } from "../_shared/networkGuard.ts";
 import {
   JANELA_DESAFIOS_SEGUNDOS,
@@ -97,12 +104,16 @@ Deno.serve(async (req) => {
       return json(req, { error: "Sessao invalida" }, 401);
     }
 
-    let corpo: Corpo;
-    try {
-      corpo = (await req.json()) as Corpo;
-    } catch {
-      return json(req, { error: "Corpo invalido" }, 400);
-    }
+    const versao = resolveContractVersion(req);
+    const lido = await parseJsonBody(req, versao);
+    if (!lido.ok) return errorResponse(lido, corsFor(req));
+    const validado = validateContract(
+      getSchema("passkey-register", versao),
+      lido.value,
+      versao,
+    );
+    if (!validado.ok) return errorResponse(validado, corsFor(req));
+    const corpo = validado.data as Corpo;
 
     if (corpo.action === "challenge") {
       // Mesmo limite por IP do login, mas o desafio sai marcado como

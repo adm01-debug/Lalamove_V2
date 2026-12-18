@@ -651,6 +651,35 @@
       }
     },
     {
+      "contrato": "passkey-register",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "action": "register",
+        "credentialId": "cred",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIn0",
+        "attestationObject": "o2NmbXRkbm9uZQ"
+      }
+    },
+    {
+      "contrato": "passkey-register",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "action",
+      "payload": {
+        "action": 123
+      }
+    },
+    {
+      "contrato": "passkey-register",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "action",
+      "payload": {
+        "action": ""
+      }
+    },
+    {
       "contrato": "password-reset-request",
       "versao": "v1",
       "tipo": "valido",
