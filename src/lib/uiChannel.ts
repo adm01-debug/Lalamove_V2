@@ -1,3 +1,4 @@
+import * as z from 'zod/mini';
 import type { ThemeState } from '@/hooks/themeSettings';
 
 /**
@@ -20,21 +21,40 @@ function temBroadcastChannel(): boolean {
   return typeof BroadcastChannel !== 'undefined';
 }
 
-function ehEventoUi(valor: unknown): valor is EventoUi {
-  if (!valor || typeof valor !== 'object') return false;
-  const evento = valor as Record<string, unknown>;
-  switch (evento.tipo) {
-    case 'pedido-criado':
-      return evento.lalamoveId === undefined || evento.lalamoveId === null || typeof evento.lalamoveId === 'string';
-    case 'tema-alterado':
-      return Boolean(evento.state) && typeof evento.state === 'object';
-    case 'menu-lateral':
-      return typeof evento.collapsed === 'boolean';
-    case 'menu-categorias':
-      return Array.isArray(evento.ids) && evento.ids.every((id) => typeof id === 'string');
-    default:
-      return false;
-  }
+const eventoSchema = z.discriminatedUnion('tipo', [
+  z.object({
+    tipo: z.literal('pedido-criado'),
+    lalamoveId: z.optional(z.nullable(z.string())),
+  }),
+  z.object({
+    tipo: z.literal('tema-alterado'),
+    state: z.object({
+      mode: z.enum(['light', 'dark', 'auto', 'scheduled']),
+      schedule: z.object({
+        enabled: z.boolean(),
+        darkModeStart: z.string(),
+        darkModeEnd: z.string(),
+        useSystemTheme: z.boolean(),
+      }),
+    }),
+  }),
+  z.object({
+    tipo: z.literal('menu-lateral'),
+    collapsed: z.boolean(),
+  }),
+  z.object({
+    tipo: z.literal('menu-categorias'),
+    ids: z.array(z.string()),
+  }),
+]);
+
+/**
+ * Item 657: toda mensagem recebida do canal entre abas passa por validacao
+ * zod antes de qualquer efeito. Payload malformado ou de outra versao e
+ * ignorado sem derrubar a tela. Usa `zod/mini` para nao pesar o bundle inicial.
+ */
+export function ehEventoUi(valor: unknown): valor is EventoUi {
+  return eventoSchema.safeParse(valor).success;
 }
 
 export function publicarUi(evento: EventoUi): void {
