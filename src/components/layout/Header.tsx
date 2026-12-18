@@ -1,4 +1,6 @@
-import { Sun, Moon, Monitor, Check, Sparkles, Menu } from 'lucide-react';
+import { useContext } from 'react';
+import { QueryClientContext, useIsFetching, useIsMutating } from '@tanstack/react-query';
+import { Sun, Moon, Monitor, Check, Sparkles, Menu, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTheme, ThemeMode } from '@/hooks/useTheme';
 import { SmartBreadcrumbs, MobileBreadcrumbs } from '@/components/ui/smart-breadcrumbs';
@@ -14,6 +16,28 @@ import { HeaderSearch } from './HeaderSearch';
 import { HeaderNotifications } from './HeaderNotifications';
 import { HeaderUser } from './HeaderUser';
 
+/**
+ * UX-072: indicador proprio de dados em atualizacao (buscas e gravacoes em
+ * segundo plano), separado do indicador de navegacao entre telas.
+ */
+function IndicadorDadosAtualizando() {
+  const buscando = useIsFetching();
+  const gravando = useIsMutating();
+  if (buscando + gravando === 0) return null;
+  return (
+    <span
+      role="status"
+      aria-live="polite"
+      data-testid="indicador-dados-atualizando"
+      title="Atualizando dados em segundo plano"
+      className="inline-flex items-center gap-1.5 rounded-lg border border-border/40 bg-secondary/40 px-2 py-1 text-xs font-medium text-muted-foreground shrink-0"
+    >
+      <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+      <span className="hidden sm:inline">Atualizando…</span>
+    </span>
+  );
+}
+
 interface HeaderProps {
   title: string;
   subtitle?: string;
@@ -28,6 +52,7 @@ const themeOptions: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
 
 export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
   const { mode, setMode, isDark } = useTheme();
+  const queryClient = useContext(QueryClientContext);
 
   return (
     <header className="relative flex flex-col border-b border-border/50 bg-background/60 backdrop-blur-xl safe-area-top sticky top-0 z-50">
@@ -122,6 +147,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
 
           {/* Right section: Actions */}
           <div className="flex items-center gap-1.5 md:gap-3 shrink-0">
+            {queryClient ? <IndicadorDadosAtualizando /> : null}
             <HeaderSearch />
 
             <HeaderNotifications />
