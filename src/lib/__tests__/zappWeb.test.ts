@@ -5,7 +5,7 @@ import { toZappConversaUrl, zappBaseUrl } from '@/lib/zappWeb';
 
 describe('zappBaseUrl', () => {
   it('usa o endereço de produção quando VITE_ZAPP_URL não está definida', () => {
-    expect(zappBaseUrl()).toBe('https://zapp-web-v2.vercel.app');
+    expect(zappBaseUrl()).toBe('https://app.zappweb.app.br');
   });
 });
 
@@ -13,7 +13,7 @@ describe('toZappConversaUrl', () => {
   it('monta a rota da inbox com a chave do contato', () => {
     const url = toZappConversaUrl('+5511999998888');
     expect(url).toBe(
-      'https://zapp-web-v2.vercel.app/?view=inbox&telefone=5511999998888&origem=lalamove',
+      'https://app.zappweb.app.br/?view=inbox&telefone=5511999998888&origem=lalamove',
     );
   });
 
@@ -42,7 +42,7 @@ describe('toConversaUrl', () => {
   it('aponta para o Zapp, não para o wa.me', () => {
     const url = toConversaUrl('11999998888');
     expect(url).toBe(
-      'https://zapp-web-v2.vercel.app/?view=inbox&telefone=5511999998888&origem=lalamove',
+      'https://app.zappweb.app.br/?view=inbox&telefone=5511999998888&origem=lalamove',
     );
     expect(url).not.toContain('wa.me');
   });
