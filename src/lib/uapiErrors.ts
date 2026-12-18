@@ -110,11 +110,6 @@ export function resolveUapiError(ret: number, rawMessage?: string | null): UapiE
   };
 }
 
-/** `true` quando o erro indica falha de autenticação e deve gerar alerta. */
-export function isUapiAuthFailure(ret: number): boolean {
-  return UAPI_ERROR_MAP[ret]?.critical === true;
-}
-
 // ─────────────────────────────────────────────────────────────────────────────
 // Falta de sessão: não é falha, é configuração pendente
 // ─────────────────────────────────────────────────────────────────────────────

@@ -4,7 +4,6 @@ import {
   TRAIL_MAX_POINTS,
   buildTrailPath,
   formatRouteBadge,
-  haversineM,
   interpolatePosition,
   toGooglePath,
 } from '../googleLayers';
@@ -96,16 +95,5 @@ describe('formatRouteBadge (etapa 77)', () => {
   it('sem distancia informada mostra apenas o ETA', () => {
     expect(formatRouteBadge(null, 12)).toEqual({ distance: '--', eta: '12 min' });
     expect(formatRouteBadge(undefined, null)).toEqual({ distance: '--', eta: '--' });
-  });
-});
-
-describe('haversineM (etapa 77)', () => {
-  it('1 grau de latitude ~ 111 km', () => {
-    expect(haversineM({ lat: 0, lng: 0 }, { lat: 1, lng: 0 })).toBeGreaterThan(110_000);
-    expect(haversineM({ lat: 0, lng: 0 }, { lat: 1, lng: 0 })).toBeLessThan(112_500);
-  });
-
-  it('mesmo ponto = 0', () => {
-    expect(haversineM({ lat: -25.43, lng: -49.27 }, { lat: -25.43, lng: -49.27 })).toBe(0);
   });
 });

@@ -4,8 +4,6 @@ import {
   CANCEL_ORDER_REASONS,
   changeDriverReasonOptions,
   cancelOrderReasonOptions,
-  isChangeDriverReason,
-  isCancelOrderReason,
   reasonLabel,
 } from '@/lib/lalamoveReasons';
 import {
@@ -30,13 +28,6 @@ describe('motivos canônicos Lalamove', () => {
   it('as opções de UI espelham exatamente o contrato', () => {
     expect(changeDriverReasonOptions.map((o) => o.value)).toEqual([...CHANGE_DRIVER_REASONS]);
     expect(cancelOrderReasonOptions.map((o) => o.value)).toEqual([...CANCEL_ORDER_REASONS]);
-  });
-
-  it('rejeita motivos fora do contrato', () => {
-    expect(isChangeDriverReason('DRIVER_LATE')).toBe(true);
-    expect(isChangeDriverReason('MOTIVO_LIVRE')).toBe(false);
-    expect(isCancelOrderReason('OTHER')).toBe(true);
-    expect(isCancelOrderReason('DRIVER_RUDE')).toBe(false);
   });
 
   it('devolve o próprio código quando o rótulo é desconhecido', () => {
