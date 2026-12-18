@@ -1,5 +1,6 @@
 import { useEffect, useCallback, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { deveAnimarTrocaDeRota } from '@/lib/reducedMotion';
 
 /**
  * Hook para melhorar acessibilidade global da aplicação.
@@ -81,7 +82,8 @@ export function SkipLink() {
       alvo.querySelector<HTMLElement>('button, a, input, [tabindex]:not([tabindex="-1"])') ?? alvo;
     if (foco === alvo) alvo.setAttribute('tabindex', '-1');
     foco.focus();
-    alvo.scrollIntoView({ behavior: 'smooth' });
+    // Item 642: rolagem suave so quando o usuario (ou o sistema) nao pediu menos movimento.
+    alvo.scrollIntoView({ behavior: deveAnimarTrocaDeRota() ? 'smooth' : 'auto' });
   };
 
   return (
