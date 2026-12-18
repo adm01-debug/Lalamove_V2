@@ -1165,8 +1165,10 @@ serve(async (req) => {
 
     // B-EDGE-04: escrita da UAPI nao sai daqui — o gateway assinado recusa
     // chamada de servidor (ret 10010). Fica na fila para o coletor executar
-    // dentro da pagina autenticada.
-    if (action && vaiParaFila(action) && result.ret === 0) {
+    // dentro da pagina autenticada. Item 753: a chamada acima sempre volta com
+    // ret != 0 (o servidor nao consegue escrever), entao a fila nao pode
+    // depender de `ret === 0` — era isso que fazia o botao sempre dar erro.
+    if (action && vaiParaFila(action)) {
       const pedido = resolverEscrita(action, body);
       if (!pedido) {
         return new Response(
