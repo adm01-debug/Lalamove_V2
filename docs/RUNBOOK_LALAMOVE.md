@@ -146,6 +146,13 @@ nunca reenviar o `quotationId` antigo.
 - Replay rejeitado: geralmente clock skew. Verifique o relógio do emissor antes
   de alargar a janela.
 
+**Relógio das nossas edges (item 195).** A assinatura HMAC v3 leva o horário
+local. Se o relógio da edge estiver mais de 30 s fora do relógio da Lalamove, a
+API recusa como se a chave estivesse inválida. Nesse caso o alerta sai com o
+subtipo `LALAMOVE_CLOCK_SKEW` (não `LALAMOVE_AUTH_FAILURE`) e a mensagem diz a
+direção e quantos segundos. Ação: sincronizar o relógio do ambiente e só depois
+suspeitar da chave. Sem `Date` na resposta, o diagnóstico não afirma nada.
+
 ---
 
 ## 6. Pico de `ERR_*` em um único endpoint
