@@ -61,7 +61,10 @@ describe('OrderDetailHeader', () => {
 
   it('com link de rastreio aparece o botao Rastrear', () => {
     render(withDialog(<OrderDetailHeader order={makeOrder({ shareLink: 'https://x/abc' })} />));
-    expect(screen.getByRole('button', { name: 'Abrir link de rastreio Lalamove' })).toBeTruthy();
+    // item 236: o nome acessivel avisa que abre em nova aba
+    expect(
+      screen.getByRole('button', { name: /Abrir link de rastreio Lalamove em nova aba/ }),
+    ).toBeTruthy();
   });
 });
 
