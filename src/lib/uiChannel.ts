@@ -1,4 +1,3 @@
-import * as z from 'zod/mini';
 import type { ThemeState } from '@/hooks/themeSettings';
 
 /**
@@ -21,40 +20,48 @@ function temBroadcastChannel(): boolean {
   return typeof BroadcastChannel !== 'undefined';
 }
 
-const eventoSchema = z.discriminatedUnion('tipo', [
-  z.object({
-    tipo: z.literal('pedido-criado'),
-    lalamoveId: z.optional(z.nullable(z.string())),
-  }),
-  z.object({
-    tipo: z.literal('tema-alterado'),
-    state: z.object({
-      mode: z.enum(['light', 'dark', 'auto', 'scheduled']),
-      schedule: z.object({
-        enabled: z.boolean(),
-        darkModeStart: z.string(),
-        darkModeEnd: z.string(),
-        useSystemTheme: z.boolean(),
-      }),
-    }),
-  }),
-  z.object({
-    tipo: z.literal('menu-lateral'),
-    collapsed: z.boolean(),
-  }),
-  z.object({
-    tipo: z.literal('menu-categorias'),
-    ids: z.array(z.string()),
-  }),
-]);
+const MODOS_TEMA = new Set(['light', 'dark', 'auto', 'scheduled']);
+
+function ehEstadoTema(valor: unknown): valor is ThemeState {
+  if (!valor || typeof valor !== 'object') return false;
+  const estado = valor as Record<string, unknown>;
+  if (typeof estado.mode !== 'string' || !MODOS_TEMA.has(estado.mode)) return false;
+  const agenda = estado.schedule;
+  if (!agenda || typeof agenda !== 'object') return false;
+  const s = agenda as Record<string, unknown>;
+  return (
+    typeof s.enabled === 'boolean' &&
+    typeof s.darkModeStart === 'string' &&
+    typeof s.darkModeEnd === 'string' &&
+    typeof s.useSystemTheme === 'boolean'
+  );
+}
 
 /**
- * Item 657: toda mensagem recebida do canal entre abas passa por validacao
- * zod antes de qualquer efeito. Payload malformado ou de outra versao e
- * ignorado sem derrubar a tela. Usa `zod/mini` para nao pesar o bundle inicial.
+ * Item 657: toda mensagem do canal passa por validacao estrita antes de
+ * qualquer efeito. Payload malformado ou de outra versao e ignorado sem
+ * derrubar a tela.
+ *
+ * A validacao e escrita a mao (sem `zod`) de proposito: `src/lib/uiChannel.ts`
+ * entra no bundle inicial por `useTheme`, e subir `zod` completo ou `zod/mini`
+ * aqui custava ~38 KB gzip e estourava o budget de `initial-js` (medido na CI
+ * da PR #1544: 449.8 KB contra teto de 439.6 KB).
  */
 export function ehEventoUi(valor: unknown): valor is EventoUi {
-  return eventoSchema.safeParse(valor).success;
+  if (!valor || typeof valor !== 'object') return false;
+  const evento = valor as Record<string, unknown>;
+  switch (evento.tipo) {
+    case 'pedido-criado':
+      return evento.lalamoveId === undefined || evento.lalamoveId === null || typeof evento.lalamoveId === 'string';
+    case 'tema-alterado':
+      return ehEstadoTema(evento.state);
+    case 'menu-lateral':
+      return typeof evento.collapsed === 'boolean';
+    case 'menu-categorias':
+      return Array.isArray(evento.ids) && evento.ids.every((id) => typeof id === 'string');
+    default:
+      return false;
+  }
 }
 
 export function publicarUi(evento: EventoUi): void {

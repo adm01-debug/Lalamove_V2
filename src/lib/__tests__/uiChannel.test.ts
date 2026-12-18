@@ -121,12 +121,13 @@ describe('uiChannel (item 509)', () => {
     parar();
   });
 
-  it('valida com zod e ignora payload malformado do BroadcastChannel (item 657)', () => {
+  it('valida (item 657) e ignora payload malformado do BroadcastChannel (item 657)', () => {
     const ouvinte = vi.fn();
     const parar = assinarUi(ouvinte);
     const canal = new BroadcastChannel('lalamove-ui') as unknown as FakeBroadcastChannel;
     canal.postMessage({ tipo: 'menu-lateral', collapsed: 'sim' });
     canal.postMessage({ tipo: 'tema-alterado', state: { mode: 'neon', schedule: {} } });
+    canal.postMessage({ tipo: 'tema-alterado', state: { mode: 'dark', schedule: { enabled: 'sim', darkModeStart: '18:00', darkModeEnd: '06:00', useSystemTheme: false } } });
     canal.postMessage({ tipo: 'pedido-criado', lalamoveId: 42 });
     canal.postMessage(null);
     canal.postMessage('texto solto');
@@ -135,7 +136,7 @@ describe('uiChannel (item 509)', () => {
     parar();
   });
 
-  it('aceita payload valido do BroadcastChannel apos a validacao zod', () => {
+  it('aceita payload valido do BroadcastChannel apos a validacao (item 657)', () => {
     const ouvinte = vi.fn();
     const parar = assinarUi(ouvinte);
     const canal = new BroadcastChannel('lalamove-ui') as unknown as FakeBroadcastChannel;
