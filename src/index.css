@@ -976,7 +976,18 @@ html[data-reduced-motion='off'] *::after {
   scroll-behavior: revert !important;
 }
 
-html[data-larger-text='true'] {
+/* Item 233: tres tamanhos de fonte (pequeno/medio/grande). O percentual
+   muda o rem base, entao todo texto do Tailwind (text-sm, text-base...) e a
+   navegacao acompanham sem regra por componente. */
+html[data-font-size='small'] {
+  font-size: 87.5%;
+}
+
+html[data-font-size='medium'] {
+  font-size: 100%;
+}
+
+html[data-font-size='large'] {
   font-size: 112.5%;
 }
 

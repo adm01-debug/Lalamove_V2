@@ -363,15 +363,36 @@ export default function UserPreferencesPage() {
                   />
                 </div>
                 <Separator />
-                <div className="flex items-center justify-between">
+                <div className="space-y-2">
                   <div className="space-y-0.5">
-                    <Label id="pref-settings-largertext">{t('settings.largerText', 'Texto maior')}</Label>
-                    <p className="text-xs text-muted-foreground">{t('settings.largerTextDesc', 'Aumenta o tamanho da fonte')}</p>
+                    <Label id="pref-settings-fontsize">{t('settings.fontSize', 'Tamanho do texto')}</Label>
+                    <p className="text-xs text-muted-foreground">{t('settings.fontSizeDesc', 'Ajusta o tamanho da fonte em todo o app')}</p>
                   </div>
-                  <Switch aria-labelledby="pref-settings-largertext"
-                    checked={accessibility.settings.largerText}
-                    onCheckedChange={(checked) => accessibility.update('largerText', checked)}
-                  />
+                  <RadioGroup
+                    aria-labelledby="pref-settings-fontsize"
+                    value={accessibility.settings.fontSize}
+                    onValueChange={(value) => accessibility.update('fontSize', value as 'small' | 'medium' | 'large')}
+                    className="grid grid-cols-3 gap-2"
+                  >
+                    {[
+                      { value: 'small', label: t('settings.fontSizeSmall', 'Pequeno') },
+                      { value: 'medium', label: t('settings.fontSizeMedium', 'Médio') },
+                      { value: 'large', label: t('settings.fontSizeLarge', 'Grande') },
+                    ].map(({ value, label }) => (
+                      <Label
+                        key={value}
+                        className={`flex items-center justify-center gap-2 p-3 rounded-xl border cursor-pointer transition-all ${
+                          accessibility.settings.fontSize === value
+                            ? 'border-primary bg-primary/10 text-primary'
+                            : 'border-border hover:border-primary/50 hover:bg-muted/50'
+                        }`}
+                      >
+                        <RadioGroupItem value={value} className="sr-only" />
+                        <span className="font-medium">{label}</span>
+                        {accessibility.settings.fontSize === value && <Check className="w-4 h-4" />}
+                      </Label>
+                    ))}
+                  </RadioGroup>
                 </div>
               </CardContent>
             </Card>

@@ -8,17 +8,26 @@ const STORAGE_KEY = 'accessibility_settings';
  */
 export type MotionPreference = 'auto' | 'on' | 'off';
 
+/**
+ * Item 233: tres tamanhos de fonte da app. O CSS aplica o percentual em
+ * `html[data-font-size]`; como Tailwind mede texto em rem, a tela inteira
+ * (inclusive a navegacao) acompanha.
+ */
+export type FontSizePreference = 'small' | 'medium' | 'large';
+
+const FONT_SIZES: readonly FontSizePreference[] = ['small', 'medium', 'large'];
+
 export interface AccessibilitySettings {
   reducedMotion: MotionPreference;
   highContrast: boolean;
-  largerText: boolean;
+  fontSize: FontSizePreference;
   focusIndicators: boolean;
 }
 
 export const DEFAULT_ACCESSIBILITY_SETTINGS: AccessibilitySettings = {
   reducedMotion: 'auto',
   highContrast: false,
-  largerText: false,
+  fontSize: 'medium',
   focusIndicators: true,
 };
 
@@ -26,12 +35,23 @@ export const getAccessibilitySettings = (): AccessibilitySettings => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) {
-      const parsed = JSON.parse(stored) as Partial<AccessibilitySettings>;
+      const parsed = JSON.parse(stored) as Partial<AccessibilitySettings> & {
+        largerText?: boolean;
+      };
       const motion = parsed.reducedMotion;
+      // Quem tinha o antigo booleano "Texto maior" salvo continua com a fonte
+      // grande: o valor legado vira `fontSize: 'large'` na primeira leitura.
+      const fontSize = FONT_SIZES.includes(parsed.fontSize as FontSizePreference)
+        ? (parsed.fontSize as FontSizePreference)
+        : parsed.largerText === true
+          ? 'large'
+          : 'medium';
+      const { largerText: _legado, ...restante } = parsed;
       return {
         ...DEFAULT_ACCESSIBILITY_SETTINGS,
-        ...parsed,
+        ...restante,
         reducedMotion: motion === 'on' || motion === 'off' || motion === 'auto' ? motion : 'auto',
+        fontSize,
       };
     }
   } catch {
@@ -57,7 +77,7 @@ export const applyAccessibility = (
   else root.dataset.reducedMotion = settings.reducedMotion;
 
   root.dataset.highContrast = settings.highContrast ? 'true' : 'false';
-  root.dataset.largerText = settings.largerText ? 'true' : 'false';
+  root.dataset.fontSize = settings.fontSize;
   root.dataset.focusIndicators = settings.focusIndicators ? 'true' : 'false';
 };
 
