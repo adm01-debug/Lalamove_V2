@@ -73,13 +73,13 @@ export function saveRecentSearch(query: string): void {
   const recent = getRecentSearches();
   const filtered = recent.filter(s => s.query.toLowerCase() !== query.toLowerCase());
   const updated = [{ query, timestamp: Date.now() }, ...filtered].slice(0, MAX_RECENT_SEARCHES);
-  try { localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(updated)); } catch {}
+  try { localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(updated)); } catch { /* Item 256: historico local opcional (modo privado/cota). */ }
 }
 
 export function removeRecentSearch(query: string): RecentSearch[] {
   const recent = getRecentSearches();
   const updated = recent.filter(s => s.query !== query);
-  try { localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(updated)); } catch {}
+  try { localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(updated)); } catch { /* Item 256: historico local opcional (modo privado/cota). */ }
   return updated;
 }
 
@@ -94,7 +94,7 @@ export function getFavorites(): string[] {
 export function toggleFavorite(path: string): string[] {
   const favorites = getFavorites();
   const updated = favorites.includes(path) ? favorites.filter(f => f !== path) : [...favorites, path];
-  try { localStorage.setItem(FAVORITES_KEY, JSON.stringify(updated)); } catch {}
+  try { localStorage.setItem(FAVORITES_KEY, JSON.stringify(updated)); } catch { /* Item 256: favoritos locais opcionais (modo privado/cota). */ }
   return updated;
 }
 
