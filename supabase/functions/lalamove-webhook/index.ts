@@ -1188,11 +1188,12 @@ serve((req) => {
           if (orderUuid) {
             // Etapa 107: o "antes" tem que ser lido antes de gravar o total novo.
             const [{ data: editedOrder }, { data: previousStops }] = await Promise.all([
-              supabase.from('lalamove_orders').select('driver_id,total_cost').eq('id', orderUuid).maybeSingle(),
+              supabase.from('lalamove_orders').select('driver_id,total_cost,scheduled_at').eq('id', orderUuid).maybeSingle(),
               supabase.from('lalamove_stops').select('stop_index,address,contact_name,contact_phone').eq('order_id', orderUuid),
             ]);
             const totalBefore = (editedOrder as { total_cost?: number | null } | null)?.total_cost;
-            const diff = diffOrderEdit(editData as Record<string, unknown>, (previousStops ?? []) as StoredStop[], totalBefore);
+            const scheduledBefore = (editedOrder as { scheduled_at?: string | null } | null)?.scheduled_at;
+            const diff = diffOrderEdit(editData as Record<string, unknown>, (previousStops ?? []) as StoredStop[], totalBefore, scheduledBefore);
 
             if (priceBreakdown?.total !== undefined) {
               const totalNum = Number(priceBreakdown.total);
@@ -1201,6 +1202,14 @@ serve((req) => {
                   .update({ total_cost: totalNum, updated_at: new Date().toISOString() })
                   .eq('id', orderUuid);
               }
+            }
+            // M7: horario agendado tambem muda no ORDER_EDITED; gravar para a
+            // proxima edicao comparar com o valor certo.
+            if (diff.scheduledAt) {
+              const { error: scheduleError } = await supabase.from('lalamove_orders')
+                .update({ scheduled_at: diff.scheduledAt, updated_at: new Date().toISOString() })
+                .eq('id', orderUuid);
+              if (scheduleError) logger.warn(`[Webhook] Order ${lalamoveOrderId} scheduled_at not updated: ${scheduleError.message}`);
             }
             // Etapa 130: editar o pedido nao muda o estado.
             const editStatusAtual = await statusAtualDoPedido(lalamoveOrderId);

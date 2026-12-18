@@ -74,3 +74,35 @@ Deno.test("etapa 107: payload sem paradas nao inventa resumo de parada", () => {
   assertEquals(diff.summary, null);
   assertEquals(diff.patches, []);
 });
+Deno.test("etapa 107: mudanca de horario agendado entra no resumo e devolve scheduledAt", () => {
+  const diff = diffOrderEdit(
+    { scheduleAt: "2026-03-04T13:00:00.000Z" },
+    [],
+    null,
+    "2026-03-04T10:00:00.000Z",
+  );
+  assertEquals(diff.summary, "Horario agora 04/03 10:00.");
+  assertEquals(diff.scheduledAt, "2026-03-04T13:00:00.000Z");
+});
+
+Deno.test("etapa 107: mesmo horario em formato diferente nao gera aviso", () => {
+  const diff = diffOrderEdit(
+    { scheduleAt: "2026-03-04T10:00:00.00Z" },
+    [],
+    null,
+    "2026-03-04T10:00:00.000Z",
+  );
+  assertEquals(diff.summary, null);
+  assertEquals(diff.scheduledAt, undefined);
+});
+
+Deno.test("etapa 107: horario novo quando antes nao havia agendamento", () => {
+  const diff = diffOrderEdit(
+    { scheduled_at: "2026-03-04T13:00:00.000Z" },
+    [],
+    null,
+    null,
+  );
+  assertEquals(diff.summary, "Horario agora 04/03 10:00.");
+  assertEquals(diff.scheduledAt, "2026-03-04T13:00:00.000Z");
+});
