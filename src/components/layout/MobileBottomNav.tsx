@@ -215,6 +215,7 @@ export function MobileBottomNav() {
               <Button
                 variant="ghost"
                 size="icon"
+                className="touch-target"
                 aria-label="Fechar menu"
                 onClick={() => setMoreOpen(false)}
               >
@@ -244,7 +245,7 @@ export function MobileBottomNav() {
                         {...prefetchHandlers}
                         className={cn(
                           "flex flex-col items-center justify-center p-3 rounded-xl transition-all duration-200",
-                          "touch-manipulation active:scale-95",
+                          "touch-manipulation active:scale-95 touch-target",
                           active 
                             ? "bg-primary/10 text-primary border border-primary/20" 
                             : "bg-muted/50 hover:bg-muted text-foreground"
@@ -264,7 +265,7 @@ export function MobileBottomNav() {
             {/* Search button */}
             <Button
               variant="secondary"
-              className="w-full h-12 mt-4"
+              className="w-full h-12 mt-4 touch-target"
               onClick={() => {
                 setMoreOpen(false);
                 // Trigger command palette

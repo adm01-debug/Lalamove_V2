@@ -87,6 +87,38 @@ test.describe('Navegacao logada no celular', () => {
     await expect(dialogo.getByText(/Novo Pedido \(Lalamove Guardian\)/)).toBeVisible();
   });
 
+  test('botoes do menu Mais respeitam alvo de toque 44x44', async ({ page }) => {
+    const abriu = await abrirFluxo(page, '/');
+    exigirAcesso(abriu);
+    await expect(page.locator('[data-titulo-da-rota]')).toHaveText('Dashboard', {
+      timeout: 30_000,
+    });
+
+    const barra = page.getByRole('navigation', { name: 'Navegação inferior' });
+    const abas = barra.locator('a, button');
+    const totalAbas = await abas.count();
+    expect(totalAbas).toBeGreaterThan(0);
+    for (let i = 0; i < totalAbas; i++) {
+      const caixa = await abas.nth(i).boundingBox();
+      expect(caixa, `aba ${i} da barra inferior sem caixa`).not.toBeNull();
+      expect(caixa!.width, `largura da aba ${i}`).toBeGreaterThanOrEqual(44);
+      expect(caixa!.height, `altura da aba ${i}`).toBeGreaterThanOrEqual(44);
+    }
+    await barra.getByRole('button', { name: /^Mais/ }).click();
+    const menu = page.getByRole('dialog');
+    await expect(menu).toBeVisible({ timeout: 30_000 });
+
+    const botoes = menu.locator('button');
+    const total = await botoes.count();
+    expect(total).toBeGreaterThan(0);
+    for (let i = 0; i < total; i++) {
+      const caixa = await botoes.nth(i).boundingBox();
+      expect(caixa, `botao ${i} do menu Mais sem caixa`).not.toBeNull();
+      expect(caixa!.width, `largura do botao ${i}`).toBeGreaterThanOrEqual(44);
+      expect(caixa!.height, `altura do botao ${i}`).toBeGreaterThanOrEqual(44);
+    }
+  });
+
   test('Voltar da barra inferior sobe de /reports/advanced para /reports', async ({ page }) => {
     const abriu = await abrirFluxo(page, '/reports/advanced');
     exigirAcesso(abriu);
