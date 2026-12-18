@@ -129,6 +129,14 @@ listada — ao mexer, mantenha a prova junto do item; `[ ]` é dívida aberta.
 - [x] Backups automáticos — `backup-diario.yml` (diário, 05:17 UTC) e `restore-drill.yml` (mensal) provam dump e volta.
 - [x] 2FA habilitado — `useMFA` + `ProtectedRoute` exigem `aal2` (17 no inventário de rotas); teste `src/components/auth/ProtectedRoute.mfaDefault.test.tsx`.
 
+### Mensageria (Zapp / SMS)
+- [x] Callback Zapp autenticado por HMAC — `supabase/config.toml:146-147` (`verify_jwt=false` em `zapp-callback`) e `zapp-callback/security.ts` (assinatura `t=,v1=`, janela anti-replay `REPLAY_WINDOW_SECONDS`, segredo de leitura separado do de escrita); coberto por `zapp-callback/security.test.ts`.
+- [x] Envio Lalamove -> Zapp autenticado — `_shared/channels/zapp.ts:612-626` usa a porta `external-send-message` com `x-cron-secret` (`ZAPP_EXTERNAL_SEND_SECRET`) quando configurada, ou `ZAPP_API_KEY` no canal direto; teste `_shared/channels/zapp.test.ts:411-551`.
+- [x] Rotacao de segredo sem queda — `ZAPP_CALLBACK_SECRET_PREVIOUS` aceita o segredo anterior durante a troca (`zapp-callback/security.test.ts:140-221`, seis testes); procedimento em `docs/agentes/mensageria.md` secao "Rotação de chave".
+- [x] MFA na configuracao de mensageria — rota `/settings/messaging` exige `requiredRole="admin"` + `requireMFA` (`src/App.tsx:223`).
+- [x] Nenhuma chave de mensageria no bundle — `ZAPP_API_KEY`, `ZAPP_CALLBACK_SECRET`, `ZAPP_EXTERNAL_SEND_SECRET` e `SMS_PROVIDER_API_KEY` sao lidos so em edge functions (`Deno.env`); `scripts/ci/check-bundle-secrets.mjs` reprova segredo no bundle (`ci.yml:199`).
+- [ ] Troca de segredo em producao — so o painel de secrets prova a troca real (fora do alcance do repo).
+
 ## Vulnerabilidades
 
 **NÃƒO criar issue pÃºblica**
