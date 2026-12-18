@@ -7,6 +7,7 @@ import {
   type NavigationHistory,
   type OverlayStack,
 } from '@/hooks/navegacao';
+import { trackNavigation } from '@/services/navigationTelemetry';
 
 /** UX-013: a pilha sobrevive a recarga da pagina dentro da aba (F5). */
 const CHAVE_HISTORICO = 'lalamove:navegacao:historico';
@@ -82,7 +83,13 @@ export function OverlayStackProvider({ children }: { children: ReactNode }) {
     proximoId.current += 1;
     const id = proximoId.current;
     setPilha((atual) => [...atual, { id, fechar }]);
-    return () => setPilha((atual) => atual.filter((o) => o.id !== id));
+    // Etapa 166: quantos overlays a tela abriu — e se o usuario nunca os fechou
+    // (a tela desmontou com o modal aberto).
+    trackNavigation({ event: 'overlay_open' });
+    return () => {
+      setPilha((atual) => atual.filter((o) => o.id !== id));
+      trackNavigation({ event: 'overlay_close' });
+    };
   }, []);
 
   const fecharTopo = useCallback(() => {

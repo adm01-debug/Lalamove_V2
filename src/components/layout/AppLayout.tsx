@@ -16,6 +16,7 @@ import { useAccessibility, SkipLink, useAnnounce } from '@/hooks/useAccessibilit
 import { useContextualHints } from '@/hooks/useContextualHints';
 import { useAcessibilidadeDeRota } from '@/hooks/useFocoDeRota';
 import { useSincroniaEntreAbas } from '@/hooks/useSincroniaEntreAbas';
+import { useRegistroDeNavegacao } from '@/hooks/useRegistroDeNavegacao';
 import { FloatingActionButton, FloatingActionButtonRef } from '@/components/ui/floating-action-button';
 import { KeyboardShortcutsModal } from '@/components/ui/keyboard-shortcuts-modal';
 import { useActiveAlerts, useAlertsRealtimeSubscription } from '@/hooks/useActiveAlerts';
@@ -70,6 +71,8 @@ function AppLayoutInterno() {
   useAccessibility();
   useContextualHints();
   useSincroniaEntreAbas();
+  // Etapas 166/167: toda troca de tela vira evento de telemetria (em lote).
+  useRegistroDeNavegacao();
   const { announce } = useAnnounce();
   useAcessibilidadeDeRota(
     location.pathname,
