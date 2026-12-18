@@ -201,6 +201,11 @@ verify_jwt = false
 [functions.passkey-login]
 verify_jwt = true
 
+# A-FE-26: cadastro de passkey. Exige sessao (o desafio e amarrado ao usuario),
+# entao o JWT e obrigatorio — diferente do login.
+[functions.passkey-register]
+verify_jwt = true
+
 # Rotacao de tokens, operacao administrativa (admin/manager no codigo).
 [functions.rotate-tokens]
 verify_jwt = true
