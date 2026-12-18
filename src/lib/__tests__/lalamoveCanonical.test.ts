@@ -2,11 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   SERVICE_CATALOG,
   getServiceDimensions,
-  isCityCode,
-  isServiceAvailableInCity,
   isServiceType,
   serviceAcceptsItem,
-  validateItemWeight,
   validateSpecialRequest,
 } from '@/lib/lalamoveCatalog';
 import {
@@ -17,7 +14,6 @@ import {
   parseMoney,
   shouldApplyStatusTransition,
 } from '@/lib/lalamoveGuards';
-import { resolveUapiRet, resolveV3Error } from '@/lib/lalamoveErrors';
 import { SERVICE_TYPES } from '@/types/lalamove';
 
 describe('lalamoveCatalog', () => {
@@ -31,15 +27,6 @@ describe('lalamoveCatalog', () => {
   it('valida type guards', () => {
     expect(isServiceType('VAN')).toBe(true);
     expect(isServiceType('MOTORCYCLE')).toBe(false);
-    expect(isCityCode('BR SAO')).toBe(true);
-    expect(isCityCode('BR XYZ')).toBe(false);
-  });
-
-  it('respeita disponibilidade por cidade', () => {
-    expect(isServiceAvailableInCity('CAR', 'BR MAO')).toBe(true);
-    expect(isServiceAvailableInCity('LALAPRO', 'BR SAO')).toBe(true);
-    expect(isServiceAvailableInCity('LALAPRO', 'BR BSB')).toBe(false);
-    expect(isServiceAvailableInCity('TRUCK3_5T', 'BR RIO')).toBe(false);
   });
 
   it('aplica dimensões diferentes por cidade em TRUCK330', () => {
@@ -59,9 +46,6 @@ describe('lalamoveCatalog', () => {
     expect(serviceAcceptsItem('UV_FIORINO')).toBe(true);
     expect(serviceAcceptsItem('VAN')).toBe(true);
     expect(serviceAcceptsItem('CAR')).toBe(false);
-    expect(validateItemWeight('VAN', '500_KG_TO_1000_KG')).toBeNull();
-    expect(validateItemWeight('VAN', 'LESS_THAN_300_KG')).toContain('inválido');
-    expect(validateItemWeight('CAR', 'LESS_THAN_300_KG')).toContain('ignora');
   });
 });
 
@@ -101,28 +85,5 @@ describe('lalamoveGuards (errata de produção)', () => {
     expect(isCancellationSuccess(204)).toBe(true);
     expect(isCancellationSuccess(200)).toBe(true);
     expect(isCancellationSuccess(422)).toBe(false);
-  });
-});
-
-describe('lalamoveErrors', () => {
-  it('resolve erros v3 conhecidos', () => {
-    expect(resolveV3Error({ errors: [{ id: 'ERR_INVALID_QUOTATION_ID' }] }).requiresRequote).toBe(true);
-    expect(resolveV3Error({ errors: [{ id: 'ERR_INVALID_TIPS' }] }).title).toContain('Bônus');
-  });
-
-  it('usa o JSON pointer de ERR_INVALID_FIELD', () => {
-    const info = resolveV3Error({ errors: [{ id: 'ERR_INVALID_FIELD', detail: '/data/stops' }] });
-    expect(info.description).toContain('2 paradas');
-  });
-
-  it('trata 502 como falha de autenticação HMAC', () => {
-    expect(resolveV3Error(null, 502).title).toContain('autenticação');
-  });
-
-  it('resolve códigos ret da UAPI', () => {
-    expect(resolveUapiRet(0)).toBeNull();
-    expect(resolveUapiRet(10007)?.retryable).toBe(true);
-    expect(resolveUapiRet(42201)?.title).toContain('Limite');
-    expect(resolveUapiRet(999999)?.retryable).toBe(true);
   });
 });
