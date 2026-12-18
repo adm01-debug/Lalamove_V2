@@ -5,7 +5,7 @@
     "rotas": 57,
     "rotas_protegidas": 46,
     "rotas_com_mfa": 17,
-    "itens_de_menu": 48,
+    "itens_de_menu": 47,
     "hooks_distintos": 220,
     "problemas": 0
   },
@@ -641,16 +641,7 @@
       "papel": null,
       "requer_mfa": false,
       "redireciona": "/",
-      "menu": {
-        "id": "dashboard-alias",
-        "rotulo": "Dashboard (alias)",
-        "categoria": "main",
-        "categoria_rotulo": "Principal",
-        "papel": null,
-        "papel_categoria": null,
-        "papel_efetivo": null,
-        "badge": null
-      },
+      "menu": null,
       "arquivos_lidos": 0,
       "hooks": [],
       "buckets": [],
