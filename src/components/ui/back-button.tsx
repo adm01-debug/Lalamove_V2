@@ -8,6 +8,8 @@ import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { ESTADO_VOLTA } from '@/lib/voltaNavegacao';
 import { useVoltarBloqueado } from '@/components/layout/voltar-bloqueado-contexto';
+import { marcarVia } from '@/hooks/useRegistroDeNavegacao';
+import { trackNavigation } from '@/services/navigationTelemetry';
 
 interface BackButtonProps {
   className?: string;
@@ -63,7 +65,15 @@ export function BackButton({
     }
     // UX-028: com overlay aberto o Voltar fecha o overlay; navegar por baixo
     // deixava o modal aberto por cima de outra tela.
-    if (fecharTopo()) evento.preventDefault();
+    if (fecharTopo()) {
+      evento.preventDefault();
+      // Etapa 166: o Voltar fechou um overlay em vez de trocar de tela.
+      trackNavigation({ event: 'back_click', from_path: location.pathname, via: 'back-button' });
+      return;
+    }
+    // Etapa 167: a proxima troca de rota veio do Voltar do cabecalho.
+    marcarVia('back-button');
+    trackNavigation({ event: 'back_click', from_path: location.pathname, to_path: destino, via: 'back-button' });
   };
 
   const conteudo = (
