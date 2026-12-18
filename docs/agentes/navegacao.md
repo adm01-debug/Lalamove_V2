@@ -105,7 +105,7 @@ Divergiu do código → corrija este arquivo no mesmo PR.
 - Eventos instrumentados: `route_change`, `back_click` (`BackButton`), `overlay_open/close` (pilha central),
   `wizard_step`/`wizard_abandon` (`NewOrderDialog`), `guard_blocked` (`SaidaProtegidaProvider`), `rage_click`.
   `dead_end` e `browser_back` são derivados dos eventos já gravados (POP + duração), não emitidos à parte.
-- Tabela `ui_navigation_events` (migration `20270110120000`): leitura só admin; escrita só pela RPC (user_id
+- Tabela `ui_navigation_events` (migration `20261218191000`): leitura só admin; escrita só pela RPC (user_id
   = `auth.uid()`); retenção de 90 dias pelo cron `ui-navigation-retencao` (04:40). Leitura da tela:
   RPC `navegacao_visao_geral(_horas)` → aba **Navegação** em `/telemetria?aba=navegacao`
   (`src/components/admin/telemetry/NavegacaoTelemetria.tsx`).
