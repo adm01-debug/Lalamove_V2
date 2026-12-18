@@ -1,5 +1,5 @@
 import { test, expect, type Page, type Route } from '@playwright/test';
-import { getInjectedSession, restoreSession } from './helpers/auth';
+import { estadoSeExistir } from './helpers/papeis';
 
 /**
  * Criar pedido com autocomplete → coordenadas preenchidas (etapa 84).
@@ -60,11 +60,13 @@ interface CapturedQuotation {
 }
 
 test.describe('Novo pedido — autocomplete preenche a coordenada da cotação', () => {
-  const session = getInjectedSession();
-  test.skip(!session, 'Sem sessão autenticada (LOVABLE_BROWSER_SUPABASE_SESSION_JSON ou e2e/.auth/).');
+  // Item 22: a sessão vem do `global-setup` (login por papel com
+  // `E2E_ADMIN_EMAIL`/`E2E_ADMIN_PASSWORD`), não de `LOVABLE_BROWSER_SUPABASE_*`,
+  // que nenhum workflow define — por isso este spec era pulado sempre.
+  test.use({ storageState: estadoSeExistir('admin') });
+  test.skip(!estadoSeExistir('admin'), 'Sem sessão de admin (E2E_ADMIN_EMAIL/E2E_ADMIN_PASSWORD não geraram e2e/.auth/admin.json).');
 
   test('a coordenada escolhida no autocomplete chega ao corpo da cotação', async ({ page }) => {
-    await restoreSession(page, session!);
     await page.goto('/orders');
 
     const pickup = await resolveAddress(page, PICKUP_ADDRESS);

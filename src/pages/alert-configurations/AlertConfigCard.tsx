@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { toast } from "sonner";
 import { normalizePhone, isWhatsAppGroupJid } from "../../../supabase/functions/_shared/phone";
 import {
@@ -36,9 +36,19 @@ import { RecipientsAccordion } from "./alertConfigCard/RecipientsAccordion";
 import { TemplatePreview } from "./alertConfigCard/TemplatePreview";
 import { EditDialog } from "./alertConfigCard/EditDialog";
 
-export function AlertConfigCard({ config, index }: { config: AlertConfiguration; index: number }) {
+export function AlertConfigCard({
+  config,
+  index,
+  focoChannel = null,
+}: {
+  config: AlertConfiguration;
+  index: number;
+  /** Canal que o aviso da pagina mandou corrigir; abre o dialogo no campo certo. */
+  focoChannel?: 'whatsapp' | 'email' | 'slack' | null;
+}) {
   const uid = useId();
-  const [isEditing, setIsEditing] = useState(false);
+  // QA-155: `focoChannel` abre o cartao direto no formulario do canal pendente.
+  const [isEditing, setIsEditing] = useState(focoChannel !== null);
   const [editedTemplate, setEditedTemplate] = useState(config.message_template || '');
   const [editedWhatsapp, setEditedWhatsapp] = useState(config.whatsapp_numbers?.join(', ') || '');
   const [editedEmails, setEditedEmails] = useState(config.email_addresses?.join(', ') || '');
@@ -52,6 +62,17 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
   const deleteMutation = useDeleteAlertConfiguration();
   const testMutation = useTestNotification();
   const AlertIcon = alertTypeIcons[config.alert_type] || Bell;
+
+  // Foco no campo do canal que o aviso "Canais ligados sem destino" manda corrigir.
+  // A pagina publica o id do cartao e o canal pendente; ao abrir, o campo do
+  // valor que resolve o problema (numero, e-mail ou webhook) recebe o foco.
+  useEffect(() => {
+    const alvo = focoChannel;
+    if (!alvo || !isEditing) return;
+    const campo = document.getElementById(`${uid}-${alvo}`);
+    campo?.focus();
+    campo?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }, [focoChannel, isEditing, uid]);
 
   // Etapa 191: o formulario nasce do config e nunca era resincronizado (a query
   // fica 1h em cache). Reabre sempre com o que esta na tela, e guarda a versao
@@ -364,6 +385,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
         open={isEditing}
         onOpenChange={setIsEditing}
         uid={uid}
+        focoInicial={focoChannel}
         alertType={config.alert_type}
         icon={AlertIcon}
         template={editedTemplate}

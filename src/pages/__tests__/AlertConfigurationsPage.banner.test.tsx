@@ -90,6 +90,23 @@ describe('AlertConfigurationsPage — aviso de canal sem destino (QA-155)', () =
     expect(container.querySelector('#alerta-cfg-42')).not.toBeNull();
   });
 
+  it('o cartao pendente abre direto no formulario do canal que falta', () => {
+    // QA-155/M-073: antes o botao levava a ancora do cartao e o operador ainda
+    // tinha de descobrir sozinho que precisava clicar em "Editar". Agora o campo
+    // do canal pendente ja vem aberto e com o foco.
+    useAlertConfigurationsMock.mockReturnValue({
+      data: [configComCanalSemDestino('cfg-99')],
+      isLoading: false,
+      error: null,
+      refetch: vi.fn(),
+    });
+    renderizar();
+
+    const campo = document.querySelector('input[placeholder*="5511"]') as HTMLInputElement | null;
+    expect(campo, 'formulario do canal pendente nao abriu').not.toBeNull();
+    expect(document.activeElement).toBe(campo);
+  });
+
   it('nao mostra o aviso quando todos os canais ligados tem destino', () => {
     useAlertConfigurationsMock.mockReturnValue({
       data: [{ ...configComCanalSemDestino('cfg-7'), whatsapp_numbers: ['+5511999999999'] }],

@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { getInjectedSession, restoreSession } from './helpers/auth';
+import { estadoSeExistir } from './helpers/papeis';
 
 /**
  * Autocomplete de endereço — round-trip real `autocomplete` → `place-details` (etapa 85).
@@ -46,11 +46,12 @@ async function suggestFor(page: Page, input: string): Promise<Suggestion[]> {
 }
 
 test.describe('Autocomplete — retrieve do mapbox_id', () => {
-  const session = getInjectedSession();
-  test.skip(!session, 'Sem sessão autenticada (LOVABLE_BROWSER_SUPABASE_SESSION_JSON ou e2e/.auth/).');
+  // Item 22: mesma troca do new-order-autocomplete — a sessão vem do
+  // `global-setup` por papel, não de `LOVABLE_BROWSER_SUPABASE_*`.
+  test.use({ storageState: estadoSeExistir('admin') });
+  test.skip(!estadoSeExistir('admin'), 'Sem sessão de admin (E2E_ADMIN_EMAIL/E2E_ADMIN_PASSWORD não geraram e2e/.auth/admin.json).');
 
   test('sugestões reais expõem id utilizável e o retrieve devolve coordenada', async ({ page }) => {
-    await restoreSession(page, session!);
     await page.goto('/map');
 
     let suggestions: Suggestion[] = [];
@@ -88,7 +89,6 @@ test.describe('Autocomplete — retrieve do mapbox_id', () => {
   });
 
   test('place_id acima de 1024 é rejeitado com validação, não com erro de rede', async ({ page }) => {
-    await restoreSession(page, session!);
     await page.goto('/map');
 
     const outcome = await page.evaluate(async () => {
