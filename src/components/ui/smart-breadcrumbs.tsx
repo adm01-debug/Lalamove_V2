@@ -25,9 +25,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import {
-  routeLabels,
   sectionConfig,
-  routeToSection,
   pageQuickActions,
   getRecentPages,
   saveRecentPage,
@@ -38,7 +36,7 @@ import {
   type RecentPage,
   type FavoritePage,
 } from './breadcrumb-config';
-import { breadcrumbDoPath } from '@/routes/route-config';
+import { trilhaDoPath, useRouteMeta } from '@/hooks/useRouteMeta';
 
 interface SmartBreadcrumbsProps {
   className?: string;
@@ -61,11 +59,11 @@ export function SmartBreadcrumbs({
   const [favoritePages, setFavoritePages] = useState<FavoritePage[]>([]);
   const [isFav, setIsFav] = useState(false);
 
-  const pathSegments = location.pathname.split('/').filter(Boolean);
-  const currentSegment = pathSegments[pathSegments.length - 1] || 'dashboard';
-  const currentPageInfo = routeLabels[currentSegment] || { label: currentSegment, description: '' };
-  const currentSection = routeToSection[currentSegment];
-  const sectionInfo = currentSection ? sectionConfig[currentSection] : null;
+  // Item 462: um so lugar resolve "onde estou" (alias, rotulo, secao, segmento).
+  const meta = useRouteMeta();
+  const currentSegment = meta.segmento;
+  const currentPageInfo = { label: meta.label, description: meta.description };
+  const sectionInfo = meta.section ? sectionConfig[meta.section] : null;
   const quickActions = pageQuickActions[currentSegment] || [];
 
   useEffect(() => {
@@ -83,7 +81,7 @@ export function SmartBreadcrumbs({
     const items: BreadcrumbItem[] = [{ label: 'Home', path: '/', icon: Home }];
     // UX-041: a trilha vem da cadeia de `parent` do route-config, não do split da
     // URL — `/cache-status` aparece sob Configurações mesmo sem morar em /settings.
-    for (const rota of breadcrumbDoPath(location.pathname)) {
+    for (const rota of trilhaDoPath(location.pathname)) {
       items.push({
         label: rota.label,
         path: rota.path,
@@ -355,13 +353,11 @@ function CompactBreadcrumbs({
 
 export const MobileBreadcrumbs = forwardRef<HTMLElement, { className?: string }>(
   function MobileBreadcrumbs({ className }, _ref) {
-    const location = useLocation();
-    const pathSegments = location.pathname.split('/').filter(Boolean);
-    if (pathSegments.length === 0) return null;
-    const currentSegment = pathSegments[pathSegments.length - 1];
-    const currentPage = routeLabels[currentSegment]?.label || currentSegment;
-    const currentSection = routeToSection[currentSegment];
-    const sectionInfo = currentSection ? sectionConfig[currentSection] : null;
+    // Item 462: titulo pelo route-config (nao pelo pedaco cru da URL).
+    const meta = useRouteMeta();
+    if (meta.path === '/') return null;
+    const currentPage = meta.label;
+    const sectionInfo = meta.section ? sectionConfig[meta.section] : null;
     return (
       <nav
         aria-label="Navegação"
