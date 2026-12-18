@@ -10,10 +10,20 @@ import { abrirFluxo, exigirAcesso } from './helpers/fluxo';
  * da barra inferior.
  */
 
+// O dev server compila o chunk da rota na primeira abertura; 60 s cobrem a
+// carga a frio com os tres viewports rodando em paralelo.
+test.describe.configure({ timeout: 60_000 });
+
 async function abrirRelatoriosAvancados(page: Page) {
   const abriu = await abrirFluxo(page, '/reports/advanced');
   exigirAcesso(abriu);
   await expect(page).toHaveURL(/\/reports\/advanced/);
+}
+
+async function clicarVoltarDoCabecalho(page: Page) {
+  const botao = page.getByRole('button', { name: 'Voltar para a página anterior' }).first();
+  await expect(botao).toBeVisible({ timeout: 30_000 });
+  await botao.click();
 }
 
 test.describe('Voltar em /reports/advanced — desktop', () => {
@@ -22,7 +32,7 @@ test.describe('Voltar em /reports/advanced — desktop', () => {
   test('desktop: o botao do cabecalho leva a tela pai (/reports)', async ({ page }) => {
     await abrirRelatoriosAvancados(page);
 
-    await page.getByRole('button', { name: 'Voltar para a página anterior' }).first().click();
+    await clicarVoltarDoCabecalho(page);
     await expect(page).toHaveURL(/\/reports$/);
   });
 });
@@ -33,7 +43,7 @@ test.describe('Voltar em /reports/advanced — celular', () => {
   test('celular: o botao Voltar da barra inferior leva a tela pai (/reports)', async ({ page }) => {
     await abrirRelatoriosAvancados(page);
     const barra = page.getByRole('navigation', { name: 'Navegação inferior' });
-    await expect(barra).toBeVisible();
+    await expect(barra).toBeVisible({ timeout: 30_000 });
 
     await barra.getByRole('button', { name: /^Voltar/ }).click();
     await expect(page).toHaveURL(/\/reports$/);
@@ -48,7 +58,7 @@ test.describe('Voltar em /reports/advanced — tablet', () => {
 
     // Em 768px o menu inferior (md:hidden) ja sumiu; o cabecalho continua.
     await expect(page.getByRole('navigation', { name: 'Navegação inferior' })).toBeHidden();
-    await page.getByRole('button', { name: 'Voltar para a página anterior' }).first().click();
+    await clicarVoltarDoCabecalho(page);
     await expect(page).toHaveURL(/\/reports$/);
   });
 });
