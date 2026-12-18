@@ -207,7 +207,7 @@ export function RouteTab() {
                         {linha.map((distancia, j) => (
                           <td key={j} className="px-2 py-1 border-t">
                             {formatarDistancia(distancia)}
-                            <span className="block text-[10px] text-muted-foreground">
+                            <span className="block text-xs text-muted-foreground">
                               {formatarDuracao(resultadoMatriz.durations_s[i]?.[j])}
                             </span>
                           </td>

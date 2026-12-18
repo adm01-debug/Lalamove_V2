@@ -28,7 +28,7 @@ function DetalheEndereco({ endereco }: { endereco: GeoAddress }) {
           Precisão: {PRECISAO[endereco.precision] ?? endereco.precision}
         </Badge>
         {endereco.place_id && (
-          <Badge variant="secondary" className="font-mono text-[10px]">
+          <Badge variant="secondary" className="font-mono text-xs">
             {endereco.place_id}
           </Badge>
         )}
