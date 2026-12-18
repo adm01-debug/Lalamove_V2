@@ -1,7 +1,6 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
-import { toast } from 'sonner';
 import { qk } from '@/lib/queryKeys';
 import type { AppRole } from '@/lib/roles';
 
@@ -39,7 +38,6 @@ export interface RolePermission {
 
 export function usePermissions() {
   const { user } = useAuth();
-  const queryClient = useQueryClient();
 
   // Buscar roles do usuário atual
   const { data: userRoles, isLoading: rolesLoading, isError: rolesError, refetch: refetchRoles } = useQuery({
@@ -130,53 +128,6 @@ export function usePermissions() {
   // Verificar se é manager ou superior
   const isManagerOrAbove = (): boolean => hasRole('admin') || hasRole('manager');
 
-  // Atribuir role a usuário
-  const assignRoleMutation = useMutation({
-    mutationFn: async ({ userId, role, notes }: { userId: string; role: AppRole; notes?: string }) => {
-      // RPC: as policies de user_roles exigem is_aal2() e o insert direto falha.
-      const { data, error } = await supabase.rpc('admin_assign_user_role', {
-        p_user_id: userId,
-        p_role: role,
-        p_notes: notes ?? null,
-        p_expires_at: null,
-        p_email: null,
-      });
-      
-      if (error) throw error;
-      return data;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: qk.userRoles.all() });
-      queryClient.invalidateQueries({ queryKey: qk.userPermissions.all() });
-      queryClient.invalidateQueries({ queryKey: qk.rolePermissions.all() });
-      toast.success('Role atribuída com sucesso');
-    },
-    onError: (error: Error) => {
-      toast.error(`Erro ao atribuir role: ${error.message}`);
-    },
-  });
-
-  // Revogar role de usuário
-  const revokeRoleMutation = useMutation({
-    mutationFn: async ({ userId, role }: { userId: string; role: AppRole }) => {
-      const { error } = await supabase.rpc('admin_revoke_user_role', {
-        p_user_id: userId,
-        p_role: role,
-      });
-      
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: qk.userRoles.all() });
-      queryClient.invalidateQueries({ queryKey: qk.userPermissions.all() });
-      queryClient.invalidateQueries({ queryKey: qk.rolePermissions.all() });
-      toast.success('Role revogada com sucesso');
-    },
-    onError: (error: Error) => {
-      toast.error(`Erro ao revogar role: ${error.message}`);
-    },
-  });
-
   return {
     userRoles,
     userPermissions,
@@ -196,7 +147,5 @@ export function usePermissions() {
     canAccess,
     isAdmin,
     isManagerOrAbove,
-    assignRole: assignRoleMutation.mutate,
-    revokeRole: revokeRoleMutation.mutate,
   };
 }
