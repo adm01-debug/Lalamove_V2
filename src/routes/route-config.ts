@@ -64,6 +64,51 @@ const DESCRICOES: Record<string, string> = {
 };
 
 /**
+ * Item 604: titulo e subtitulo exibidos no cabecalho da pagina. Eram uma tabela
+ * paralela (`pageConfig`) dentro do AppLayout, que divergia do rotulo do menu ao
+ * renomear uma tela. Agora vivem aqui, no mesmo registro que alimenta menu,
+ * breadcrumb e busca: onde nao ha entrada propria, o titulo e o `label`.
+ */
+const TITULOS_DA_PAGINA: Record<string, string> = {
+  '/alert-configurations': 'Configurações de Alertas',
+  '/cache-monitoring': 'Monitoramento de Cache',
+  '/contacts': 'Contatos salvos',
+  '/delivery-metrics': 'Métricas de Entrega',
+  '/lalamove-quota': 'Quota Lalamove',
+  '/notification-history': 'Histórico de Notificações',
+  '/profile': 'Meu Perfil',
+};
+
+const SUBTITULOS_DA_PAGINA: Record<string, string> = {
+  '/': 'Visão geral do sistema',
+  '/orders': 'Gerencie entregas Lalamove',
+  '/drivers': 'Avaliação e screening',
+  '/approvals': 'Fila de aprovação manual',
+  '/incidents': 'Gestão de ocorrências',
+  '/metrics': 'Dashboard de performance',
+  '/live-map': 'Rastreamento em tempo real',
+  '/alerts': 'Central de notificações',
+  '/reports': 'Análises e métricas',
+  '/heatmap': 'Regiões com maior volume',
+  '/sla': 'Métricas de performance em tempo real',
+  '/risk-rules': 'Configure o cálculo de score',
+  '/webhooks': 'Eventos recebidos do Lalamove',
+  '/bitrix24': 'Integração com CRM',
+  '/settings': 'Preferências do sistema',
+  '/profile': 'Informações da sua conta',
+  '/delivery-metrics': 'Análise detalhada de performance',
+  '/evaluations': 'Histórico de avaliações de motoristas',
+  '/alert-configurations': 'Canais e templates de notificação',
+  '/system-health': 'Monitoramento de serviços',
+  '/cache-monitoring': 'Performance e estatísticas',
+  '/job-queue': 'Tarefas em processamento',
+  '/notification-history': 'Registro de alertas enviados',
+  '/contacts': 'Busca, edição e exclusão de contatos',
+  '/lalamove-quota': 'Painel de rate limit',
+  '/lalamove-operacoes': 'Histórico, extratos, cupons e frota',
+};
+
+/**
  * UX-019: rotas que só existem por compatibilidade e redirecionam para a
  * canônica (`App.tsx` usa `<Navigate replace>`). Recentes, favoritos e
  * prefetch gravam a canônica, para o menu não ter a mesma tela duas vezes.
@@ -131,6 +176,14 @@ export const routeConfig: RouteConfig[] = [
 
 export function rotaPorPath(path: string): RouteConfig | undefined {
   return routeConfig.find((rota) => rota.path === path);
+}
+
+export function tituloDaPagina(pathname: string): { title: string; subtitle?: string } {
+  const canonico = ALIASES_DE_ROTA[pathname] ?? pathname;
+  const rota = rotaPorPath(canonico);
+  const title = TITULOS_DA_PAGINA[canonico] ?? rota?.label ?? 'Dashboard';
+  const subtitle = SUBTITULOS_DA_PAGINA[canonico];
+  return subtitle ? { title, subtitle } : { title };
 }
 
 /**
