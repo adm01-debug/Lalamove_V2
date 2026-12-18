@@ -11,7 +11,8 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  MessageSquare
+  MessageSquare,
+  ArrowLeft
 } from "lucide-react";
 
 interface Props {
@@ -20,6 +21,9 @@ interface Props {
   onError?: (error: Error, errorInfo: ErrorInfo) => void;
   /** Etapa 175: identificador da rota que o boundary protege (vai no relatorio). */
   scope?: string;
+  /** Item 483: destino do botao "Voltar para <rotulo>" no cartao de rota. */
+  rotuloVoltar?: string;
+  aoVoltar?: () => void;
 }
 
 interface State {
@@ -175,11 +179,15 @@ ${errorInfo?.componentStack || "N/A"}
               <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                 <Button onClick={this.handleReload} className="flex-1 gap-2">
                   <RefreshCw className="h-4 w-4" />
-                  Recarregar
+                  Tentar de novo
                 </Button>
-                <Button variant="outline" onClick={this.handleGoHome} className="flex-1 gap-2">
-                  <Home className="h-4 w-4" />
-                  Ir para início
+                <Button
+                  variant="outline"
+                  onClick={this.props.aoVoltar ?? this.handleGoHome}
+                  className="flex-1 gap-2"
+                >
+                  {this.props.aoVoltar ? <ArrowLeft className="h-4 w-4" /> : <Home className="h-4 w-4" />}
+                  {this.props.rotuloVoltar ?? 'Ir para início'}
                 </Button>
               </div>
             </div>
