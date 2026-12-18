@@ -3,7 +3,6 @@ import {
   assertEquals,
 } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
-  isDeliverablePhone,
   isWhatsAppGroupJid,
   maskPhone,
   normalizeGroupJid,
@@ -66,11 +65,6 @@ Deno.test("rejeita DDD inexistente", () => {
 Deno.test("celular de 11 dígitos precisa ter 9 após o DDD", () => {
   assertEquals(normalizePhone("41899998888"), null);
   assertEquals(normalizePhone("41999998888"), "+5541999998888");
-});
-
-Deno.test("isDeliverablePhone reflete normalizePhone", () => {
-  assert(isDeliverablePhone("(41) 99999-8888"));
-  assert(!isDeliverablePhone("****"));
 });
 
 Deno.test("resolve: contato da coleta tem prioridade", () => {

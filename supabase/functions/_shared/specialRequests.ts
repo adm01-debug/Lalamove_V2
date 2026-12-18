@@ -55,9 +55,6 @@ export const SPECIAL_REQUESTS_BY_SERVICE: Readonly<Record<string, readonly strin
   ],
 };
 
-/** Todas as serviceTypes do catálogo BR. */
-export const SERVICE_TYPES: readonly string[] = Object.keys(SPECIAL_REQUESTS_BY_SERVICE);
-
 export function isKnownServiceType(serviceType: string): boolean {
   return serviceType in SPECIAL_REQUESTS_BY_SERVICE;
 }
