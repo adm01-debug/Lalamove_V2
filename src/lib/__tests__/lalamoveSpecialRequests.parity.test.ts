@@ -70,7 +70,7 @@ describe('sanitizeSpecialRequests', () => {
   });
 
   it('sem extras devolve listas vazias', () => {
-    expect(sanitizeSpecialRequests('CAR')).toEqual({ clean: [], dropped: [] });
-    expect(sanitizeSpecialRequests('CAR', [])).toEqual({ clean: [], dropped: [] });
+    expect(sanitizeSpecialRequests('CAR')).toEqual({ clean: [], dropped: [], incompatible: [] });
+    expect(sanitizeSpecialRequests('CAR', [])).toEqual({ clean: [], dropped: [], incompatible: [] });
   });
 });
