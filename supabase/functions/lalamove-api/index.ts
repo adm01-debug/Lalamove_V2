@@ -842,6 +842,44 @@ async function setWebhookUrl(url: string) {
   return lalamoveRequest('PATCH', '/webhook', { data: { url } });
 }
 
+/**
+ * Item 253: a Lalamove nao tem GET /webhook (405). Sem gravar aqui, o painel
+ * mostrava um registro feito a mao e nunca a URL que esta edge acabou de
+ * registrar. Best-effort: falha ao gravar nao muda o sucesso do PATCH.
+ */
+async function registrarWebhookConfig(
+  req: Request,
+  url: string,
+  result: { data?: unknown; error?: unknown },
+): Promise<void> {
+  if (result.error) return;
+  try {
+    let registeredBy: string | null = null;
+    const authHeader = req.headers.get('Authorization') || '';
+    const token = authHeader.replace(/^Bearer\s+/i, '');
+    if (token) {
+      const { data: userData } = await adminDb.auth.getUser(token);
+      registeredBy = userData.user?.id ?? null;
+    }
+    const environment = Deno.env.get('LALAMOVE_ENVIRONMENT') === 'sandbox' ? 'sandbox' : 'production';
+    await adminDb
+      .from('lalamove_webhook_config')
+      .update({ is_active: false, updated_at: new Date().toISOString() })
+      .eq('environment', environment)
+      .eq('is_active', true);
+    const { error } = await adminDb.from('lalamove_webhook_config').insert({
+      environment,
+      url,
+      is_active: true,
+      registered_at: new Date().toISOString(),
+      registered_by: registeredBy,
+    });
+    if (error) console.warn('[lalamove-api] Falha ao registrar webhook config (item 253):', error);
+  } catch (error) {
+    console.warn('[lalamove-api] Falha ao registrar webhook config (item 253):', error);
+  }
+}
+
 // ========== Database Sync ==========
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function syncOrderToDatabase(
@@ -2185,6 +2223,7 @@ serve(async (req) => {
           );
         }
         result = await setWebhookUrl(webhookUrl);
+        await registrarWebhookConfig(req, webhookUrl, result);
         break;
       }
 
