@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `66167b47c8dada132cab100c2bf7ec2550039ff8` (2026-12-18T18:31:50-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `f3fba1e7160378dbdcbfa0c463813a2c20484f78` (2026-12-18T18:32:01-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1374), SQL (361), Markdown (155), JavaScript (146), JSON (50), YAML (13), Shell (10), Python (7)
+- linguagens: TypeScript (1375), SQL (361), Markdown (155), JavaScript (146), JSON (50), YAML (13), Shell (10), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2165 |
-| arquivos_codigo | 1519 |
-| linhas_codigo | 222417 |
+| arquivos_total | 2166 |
+| arquivos_codigo | 1520 |
+| linhas_codigo | 222523 |
 | rotas | 57 |
 | rotas_protegidas | 46 |
 | rotas_com_mfa | 17 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 101 |
 | migrations | 340 |
 | cron_jobs | 37 |
-| testes | 601 |
+| testes | 602 |
 | workflows | 9 |
 | scripts | 125 |
 | docs_md | 155 |
@@ -328,26 +328,26 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14253 nós · 32755 arestas · 999 comunidades · grafo do commit `66167b47`
-- comunidades maiores: cn (286), lucide-react (251), vitest (246), @tanstack/react-query (214), contract.ts (200), AppLayout.tsx (194), App.tsx (192), react (183), send-notification/index.ts (148), 4. Componentes, hooks, libs e estado — **revisado** (126), useDrivers.ts (122), Order (120)
+- 14257 nós · 32764 arestas · 952 comunidades · grafo do commit `f3fba1e7`
+- comunidades maiores: cn (237), contract.ts (200), card.tsx (173), vitest (169), send-notification/index.ts (165), @tanstack/react-query (158), button.tsx (154), ApprovalsPage.tsx (146), react (139), ref_node_fs (122), lalamove-api/index.ts (121), lalamove-webhook/index.ts (120)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (131)
 - inventario/estado/rotas.json (49)
 - supabase/migrations-ledger.txt (29)
-- supabase/functions/lalamove-api/index.ts (25)
+- supabase/functions/lalamove-api/index.ts (24)
 - src/components/layout/AppLayout.tsx (13)
 - supabase/functions/send-notification/index.ts (12)
+- src/components/layout/MobileBottomNav.tsx (11)
 - src/routes/route-config.ts (11)
-- src/components/layout/MobileBottomNav.tsx (10)
+- src/components/layout/Sidebar.tsx (10)
 - src/components/ui/smart-breadcrumbs.tsx (10)
-- supabase/functions/lalamove-uapi/index.ts (10)
 - docs/ci/MATRIZ_EDGE_TABELA.md (9)
-- src/components/layout/Sidebar.tsx (9)
+- src/components/layout/Header.tsx (9)
+- supabase/functions/lalamove-uapi/index.ts (9)
 - src/App.tsx (8)
-- src/components/layout/Header.tsx (8)
-- supabase/functions/lalamove-webhook/index.ts (8)
+- src/components/layout/MobileSidebar.tsx (8)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -439,6 +439,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-18 `f3fba1e` feat(ux): centraliza medidas da navegacao em tokens CSS (item 634 / UX-083) (#1564)
+- 2026-12-18 `5eb3758` test(e2e): cobre voltar ao topo na troca de tela e movimento reduzido (item 631 / UX-077) (#1562)
 - 2026-12-18 `66167b4` feat(ux): reduz ruido da faixa superior e leva favorito ao menu Mais (item 639 / UX-089) (#1558)
 - 2026-12-18 `0c06632` feat(navegacao): acoes de pagina no cabecalho via contexto (item 633 / UX-081) (#1556)
 - 2026-12-18 `909fda3` chore(ci): reajusta teto do bundle inicial para o medido na main + 1 KB (#1561)
@@ -452,8 +454,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-18 `062b84b` fix(lalamove): Explorador chama acoes nomeadas reais do gateway (item 79) (#1550)
 - 2026-12-18 `c3e6631` chore(ci): ativa hooks de git versionados (item 76) (#1551)
 - 2026-12-18 `2827c7a` feat(navegacao): categorias abertas do menu sincronizam entre abas (item 658 / UX-161) (#1549)
-- 2026-12-18 `4169154` docs(csv): fecha itens 224, 261, 575, 637, 638, 645 e 653 ja mergeados na main (#1543)
-- 2026-12-18 `b45f1ed` docs(navegacao): cria docs/agentes/navegacao.md e cita no AGENTS.md (item 682) (#1546)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

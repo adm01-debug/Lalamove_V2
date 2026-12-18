@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
+   "feat(ux): centraliza medidas da navegacao em tokens CSS (item 634 / UX-083) (#1564)",
+   "test(e2e): cobre voltar ao topo na troca de tela e movimento reduzido (item 631 / UX-077) (#1562)",
    "feat(ux): reduz ruido da faixa superior e leva favorito ao menu Mais (item 639 / UX-089) (#1558)",
    "feat(navegacao): acoes de pagina no cabecalho via contexto (item 633 / UX-081) (#1556)",
-   "chore(ci): reajusta teto do bundle inicial para o medido na main + 1 KB (#1561)",
-   "feat(navegacao): indicador de dados em segundo plano no cabecalho (UX-072) (#1554)",
-   "feat(a11y): avisa abre em nova aba nos links externos do pedido (item 236 / UX-156) (#1557)"
+   "chore(ci): reajusta teto do bundle inicial para o medido na main + 1 KB (#1561)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

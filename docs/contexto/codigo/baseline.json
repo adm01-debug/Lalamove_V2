@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "66167b47c8dada132cab100c2bf7ec2550039ff8",
+  "commit": "f3fba1e7160378dbdcbfa0c463813a2c20484f78",
   "branch": "main",
-  "data_commit": "2026-12-18T18:31:50-03:00",
+  "data_commit": "2026-12-18T18:32:01-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "f3fba1e",
+    "data": "2026-12-18",
+    "assunto": "feat(ux): centraliza medidas da navegacao em tokens CSS (item 634 / UX-083) (#1564)"
+   },
+   {
+    "sha": "5eb3758",
+    "data": "2026-12-18",
+    "assunto": "test(e2e): cobre voltar ao topo na troca de tela e movimento reduzido (item 631 / UX-077) (#1562)"
+   },
    {
     "sha": "66167b4",
     "data": "2026-12-18",
@@ -121,19 +131,9 @@
     "sha": "fbdd182",
     "data": "2026-12-18",
     "assunto": "feat(a11y): teclado na gaveta mobile e atalhos do menu Mais como links (item 645 / UX-114) (#1538)"
-   },
-   {
-    "sha": "b09e97b",
-    "data": "2026-12-18",
-    "assunto": "feat(ux): feedback de clique na navegacao e h1 sem gradiente (itens 637 e 638) (#1536)"
-   },
-   {
-    "sha": "a760931",
-    "data": "2026-12-18",
-    "assunto": "test(ux): prova que Esc fecha o overlay e limpa o parametro da URL (item 653 / UX-150) (#1534)"
    }
   ],
-  "arquivos_mudados_7d": 2197,
+  "arquivos_mudados_7d": 2198,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 146
+    "mudancas": 144
    },
    {
     "pasta": "src/components/orders",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 105
+    "mudancas": 109
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 70
+    "mudancas": 69
    },
    {
     "pasta": "inventario/estado/rotas.json",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
@@ -222,11 +222,15 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/components/layout/MobileBottomNav.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/routes/route-config.ts",
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/layout/MobileBottomNav.tsx",
+    "arquivo": "src/components/layout/Sidebar.tsx",
     "mudancas": 10
    },
    {
@@ -234,15 +238,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/layout/Sidebar.tsx",
+    "arquivo": "src/components/layout/Header.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
     "mudancas": 9
    },
    {
@@ -250,7 +254,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/layout/Header.tsx",
+    "arquivo": "src/components/layout/MobileSidebar.tsx",
     "mudancas": 8
    },
    {
@@ -270,10 +274,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/layout/MobileSidebar.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/evaluate-driver/index.ts",
     "mudancas": 7
    },
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/index.css",
+    "mudancas": 6
+   },
+   {
     "arquivo": ".github/workflows/restore-drill.yml",
     "mudancas": 5
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "scripts/restore-drill-stub.sql",
     "mudancas": 5
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2165,
-  "arquivos_codigo": 1519,
-  "linhas_codigo": 222417,
+  "arquivos_total": 2166,
+  "arquivos_codigo": 1520,
+  "linhas_codigo": 222523,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 601,
+  "testes": 602,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -393,6 +393,10 @@
   "e2e/mobile-shell.e2e.ts": {
    "arquivos": 1,
    "linhas": 139
+  },
+  "e2e/navegacao-movimento.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 105
   },
   "e2e/navegacao-voltar.e2e.ts": {
    "arquivos": 1,
@@ -508,7 +512,7 @@
   },
   "src/__tests__": {
    "arquivos": 11,
-   "linhas": 661
+   "linhas": 662
   },
   "src/components": {
    "arquivos": 371,
