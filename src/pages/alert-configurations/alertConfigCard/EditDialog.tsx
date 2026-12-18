@@ -22,6 +22,8 @@ interface EditDialogProps {
   onTemplateChange: (value: string) => void;
   whatsapp: string;
   onWhatsappChange: (value: string) => void;
+  /** Canal que o aviso da pagina mandou corrigir: recebe o foco ao abrir. */
+  focoInicial?: 'whatsapp' | 'email' | 'slack' | null;
   sms: string;
   onSmsChange: (value: string) => void;
   emails: string;
@@ -46,6 +48,7 @@ export function EditDialog({
   onTemplateChange,
   whatsapp,
   onWhatsappChange,
+  focoInicial = null,
   sms,
   onSmsChange,
   emails,
@@ -61,7 +64,21 @@ export function EditDialog({
 }: EditDialogProps) {
   return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-2xl">
+        <DialogContent
+          className="max-w-2xl"
+          /* QA-155: quando a pagina manda corrigir um canal pendente, o foco fica
+             com o campo desse canal. O Radix reverte o foco para o titulo depois
+             de aplicar o dele, entao o foco automatico e cancelado e refeito. */
+          onOpenAutoFocus={
+            focoInicial
+              ? (evento) => {
+                  evento.preventDefault();
+                  const sufixo = focoInicial === 'email' ? 'emails' : focoInicial;
+                  document.getElementById(`${uid}-${sufixo}`)?.focus();
+                }
+              : undefined
+          }
+        >
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <div className="p-2 rounded-lg bg-primary/10">

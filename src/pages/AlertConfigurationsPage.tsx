@@ -324,7 +324,14 @@ export function AlertConfigurationsPage() {
               levar o operador ate a configuracao que precisa ser corrigida. */}
           {configs?.map((config, index) => (
             <div key={config.id} id={`alerta-${config.id}`} className="scroll-mt-24">
-              <AlertConfigCard config={config} index={index} />
+              <AlertConfigCard
+                config={config}
+                index={index}
+                /* QA-155: abre direto no campo do canal pendente. */
+                focoChannel={
+                  pendingChannels.find((c) => c.alertaId === `alerta-${config.id}`)?.key ?? null
+                }
+              />
             </div>
           ))}
         </div>
