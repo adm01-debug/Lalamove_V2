@@ -203,7 +203,21 @@ export default function PermissionsPage() {
             const enabled = allPermissions?.filter(p => permissionMatrix[role]?.[p.id]).length || 0;
             return (
               <motion.div key={role} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                <Card className={cn("cursor-pointer transition-all border-2", isSelected ? `bg-gradient-to-br ${cfg.color}` : "hover:border-primary/30")} onClick={() => setSelectedRole(role)}>
+                <Card
+                  className={cn("cursor-pointer transition-all border-2", isSelected ? `bg-gradient-to-br ${cfg.color}` : "hover:border-primary/30")}
+                  onClick={() => setSelectedRole(role)}
+                  /* FE-116: quem usa so teclado precisa focar e escolher o papel. */
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isSelected}
+                  aria-label={`Selecionar papel ${cfg.label}`}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedRole(role);
+                    }
+                  }}
+                >
                   <CardContent className="pt-4">
                     <div className="flex items-start justify-between">
                       <div className={cn("p-2 rounded-lg", isSelected ? "bg-background/50" : "bg-secondary")}><Icon className={cn("h-5 w-5", isSelected && cfg.color.split(' ').pop())} /></div>
