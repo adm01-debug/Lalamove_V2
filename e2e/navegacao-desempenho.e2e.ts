@@ -39,18 +39,47 @@ async function medirTrocaDeTela(page: Page, rota: string, titulo: string): Promi
     }
   }
   await expect(link).toBeVisible();
-  const inicio = await page.evaluate(() => performance.now());
+  // Marca o instante do clique e o primeiro quadro em que o h1 da rota nova
+  // aparece, tudo dentro da pagina: o tempo de ida e volta do Playwright nao
+  // entra na metrica.
+  await page.evaluate(
+    ({ alvo, esperada }) => {
+      const janela = window as Window & { __duracaoNav?: number | null };
+      janela.__duracaoNav = null;
+      const link = document.querySelector(`nav#primary-nav a[href="${alvo}"]`);
+      if (!link) return;
+      link.addEventListener(
+        'click',
+        () => {
+          const inicio = performance.now();
+          const conferir = () => {
+            const h1 = document.querySelector('h1[data-titulo-da-rota]');
+            if (location.pathname === alvo && h1?.textContent?.trim() === esperada) {
+              janela.__duracaoNav = performance.now() - inicio;
+              return;
+            }
+            requestAnimationFrame(conferir);
+          };
+          requestAnimationFrame(conferir);
+        },
+        { capture: true, once: true },
+      );
+    },
+    { alvo: rota, esperada: titulo },
+  );
   await link.click();
   await page.waitForFunction(
-    ({ esperada, alvo }) => {
-      const h1 = document.querySelector('h1[data-titulo-da-rota]');
-      return location.pathname === alvo && h1?.textContent?.trim() === esperada;
+    () => {
+      const janela = window as Window & { __duracaoNav?: number | null };
+      return typeof janela.__duracaoNav === 'number';
     },
-    { esperada: titulo, alvo: rota },
+    undefined,
     { timeout: 10_000 },
   );
-  const fim = await page.evaluate(() => performance.now());
-  return fim - inicio;
+  return await page.evaluate(() => {
+    const janela = window as Window & { __duracaoNav?: number | null };
+    return janela.__duracaoNav ?? 0;
+  });
 }
 
 test.describe('duracao da troca de tela (clique no menu -> h1 da rota)', () => {
