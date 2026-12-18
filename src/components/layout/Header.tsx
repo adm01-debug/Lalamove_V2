@@ -30,7 +30,7 @@ function IndicadorDadosAtualizando() {
       aria-live="polite"
       data-testid="indicador-dados-atualizando"
       title="Atualizando dados em segundo plano"
-      className="inline-flex items-center gap-1.5 rounded-lg border border-border/40 bg-secondary/40 px-2 py-1 text-[11px] font-medium text-muted-foreground shrink-0"
+      className="inline-flex items-center gap-1.5 rounded-lg border border-border/40 bg-secondary/40 px-2 py-1 text-xs font-medium text-muted-foreground shrink-0"
     >
       <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
       <span className="hidden sm:inline">Atualizando…</span>
