@@ -67,9 +67,8 @@ export function EditDialog({
         <DialogContent
           className="max-w-2xl"
           /* QA-155: quando a pagina manda corrigir um canal pendente, o foco fica
-             com o campo desse canal. Sem `autoFocus`: o eslint
-             (jsx-a11y/no-autofocus) reprova, e o Radix reverte o foco para o
-             titulo depois de aplicar o dele. */
+             com o campo desse canal. O Radix reverte o foco para o titulo depois
+             de aplicar o dele, entao o foco automatico e cancelado e refeito. */
           onOpenAutoFocus={
             focoInicial
               ? (evento) => {
