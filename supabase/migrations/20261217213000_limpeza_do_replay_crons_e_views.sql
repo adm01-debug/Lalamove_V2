@@ -23,7 +23,9 @@ DROP TRIGGER IF EXISTS trigger_job_queue_updated_at ON public.job_queue;
 -- Agendados em 20251226020000:358/365/372 e nunca desagendados.
 DO $$
 BEGIN
-  IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_cron') THEN
+  -- Guard pelo objeto, nao pela extensao: ela pode estar ativa sem aparecer
+  -- no catalogo de extensoes, e `cron.unschedule` so existe quando esta ativa.
+  IF to_regclass('cron.job') IS NOT NULL THEN
     PERFORM cron.unschedule(jobid)
     FROM cron.job
     WHERE jobname IN (
@@ -42,7 +44,9 @@ DROP MATERIALIZED VIEW IF EXISTS public.risk_level_distribution_cache;
 -- agendou 'cleanup_processing_logs_daily' e so desagendou o proprio nome.
 DO $$
 BEGIN
-  IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_cron') THEN
+  -- Guard pelo objeto, nao pela extensao: ela pode estar ativa sem aparecer
+  -- no catalogo de extensoes, e `cron.unschedule` so existe quando esta ativa.
+  IF to_regclass('cron.job') IS NOT NULL THEN
     PERFORM cron.unschedule(jobid)
     FROM cron.job
     WHERE jobname = 'cleanup-processing-logs';

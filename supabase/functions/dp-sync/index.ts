@@ -7,6 +7,10 @@ import {
   resolveContractVersion,
 } from "../_shared/contract.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { comPrazo, TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
+
+/** Leitura paginada no banco de origem com prazo por pagina. */
+const fetchComPrazo = comPrazo(fetch, TIMEOUT_MEDIO_MS);
 
 /**
  * Espelha os colaboradores da Promo Brindes do Departamento_Pessoal_V3 nas
@@ -81,7 +85,9 @@ async function fetchAll<T>(
   for (let from = 0; ; from += PAGE) {
     const url = `${baseUrl}/rest/v1/${table}?select=${encodeURIComponent(select)}` +
       `&order=${order}&limit=${PAGE}&offset=${from}`;
-    const res = await fetch(url, {
+    // Etapa 183/B-EDGE-27: leitura paginada no banco de origem sem prazo
+    // prendia a sincronizacao inteira se o PostgREST nao respondesse.
+    const res = await fetchComPrazo(url, {
       headers: {
         apikey: key,
         Authorization: `Bearer ${key}`,

@@ -14,6 +14,7 @@ import {
   type FleetKind,
 } from '@/hooks/useLalamoveUapi';
 import { isUapiSessionMissing } from '@/lib/uapiErrors';
+import { usePermissions } from '@/hooks/usePermissions';
 import { UapiSessionRequired } from '@/components/lalamove/UapiSessionRequired';
 import { UapiSnapshotBadge } from '@/components/lalamove/UapiSnapshotBadge';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
@@ -29,6 +30,9 @@ function FleetList({ kind, search }: FleetListProps) {
     search || undefined,
   );
   const mutate = useFleetMutation();
+  // B-EDGE-04: o endpoint passou a exigir admin/manager; esconder o botao evita
+  // o operador clicar e receber 403.
+  const podeGerirFrota = usePermissions().isManagerOrAbove();
 
   const drivers = data?.items ?? [];
 
@@ -87,14 +91,16 @@ function FleetList({ kind, search }: FleetListProps) {
                 {typeof driver.rating === 'number' ? ` · nota ${driver.rating.toFixed(2)}` : ''}
               </p>
             </div>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => handleAction(driver.driver_fid)}
-              disabled={mutate.isPending}
-            >
-              {kind === 'favorites' ? 'Remover' : 'Desbloquear'}
-            </Button>
+            {podeGerirFrota && (
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => handleAction(driver.driver_fid)}
+                disabled={mutate.isPending}
+              >
+                {kind === 'favorites' ? 'Remover' : 'Desbloquear'}
+              </Button>
+            )}
           </li>
         ))}
       </ul>
