@@ -286,20 +286,50 @@ async function applyEffect(
     }
 
     case "stop_proof": {
-      // `lalamove_stop_proofs` existe, mas separa POP (coleta) de POD (entrega) e
-      // `lalamove_stops` nao diz de que tipo e a parada — sem isso a foto iria
-      // para a coluna errada. Fica no inbox ate a parada ser tipificada.
-      //
-      // Etapa 109: o que a foto ja resolve e o lembrete. Sem isso a M9 cobraria
-      // comprovante que o motorista acabou de mandar, a cada rodada do cron.
-      const { error } = await client
+      // Item 36: `lalamove_stops` passou a ser populada na criacao do pedido, e
+      // `stop_index` 0 e a coleta — as demais sao entrega. Com isso a foto tem
+      // destino certo: POP (picked_up) para a coleta, POD (delivered) para a entrega.
+      // Antes so o alerta era dispensado e a imagem se perdia.
+      const { error: dismissError } = await client
         .from("alerts")
         .update({ is_dismissed: true })
         .eq("order_id", row.orderId)
         .eq("type", "MISSING_POD")
         .eq("is_dismissed", false);
-      if (error) return { failed: { reason: "update_falhou: " + error.message, effect: "stop_proof" } };
-      return { skipped: { reason: "comprovante_sem_tipificacao", effect: "stop_proof" } };
+      if (dismissError) return { failed: { reason: "update_falhou: " + dismissError.message, effect: "stop_proof" } };
+
+      if (!row.mediaUrl && !effect.imageUrl) {
+        return { skipped: { reason: "comprovante_sem_imagem", effect: "stop_proof" } };
+      }
+
+      const { data: paradaBruta, error: paradaErr } = await client
+        .from("lalamove_stops")
+        .select("id, stop_index")
+        .eq("id", row.stopId)
+        .maybeSingle();
+      if (paradaErr) return { failed: { reason: "consulta_parada_falhou: " + paradaErr.message, effect: "stop_proof" } };
+
+      const parada = paradaBruta as { id?: string; stop_index?: number } | null;
+      const indice = typeof parada?.stop_index === "number" ? parada.stop_index : null;
+      if (!parada?.id || indice === null) {
+        // Sem a parada nao da para saber se a foto e coleta ou entrega: fica no inbox.
+        return { skipped: { reason: "comprovante_sem_tipificacao", effect: "stop_proof" } };
+      }
+
+      const agora = new Date().toISOString();
+      const prova = indice === 0
+        ? { pop_status: "picked_up", pop_image_url: effect.imageUrl ?? row.mediaUrl, pop_picked_up_at: agora }
+        : { pod_status: "delivered", pod_image_url: effect.imageUrl ?? row.mediaUrl, pod_delivered_at: agora };
+
+      const { error: proofError } = await client.from("lalamove_stop_proofs").upsert({
+        stop_id: parada.id,
+        order_id: row.orderId,
+        ...prova,
+        raw_payload: { source: "inbound_reply", message_id: row.messageId, media_url: effect.imageUrl ?? row.mediaUrl },
+      }, { onConflict: "stop_id" });
+      if (proofError) return { failed: { reason: "comprovante_falhou: " + proofError.message, effect: "stop_proof" } };
+
+      return { applied: `stop_proof:${indice === 0 ? "pop" : "pod"}#${indice}` };
     }
   }
 }

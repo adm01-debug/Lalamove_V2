@@ -54,7 +54,8 @@ export function BackButton({
                   !showLabel && "rounded-xl h-10 w-10",
                   className
                 )}
-                aria-label="Voltar para a página anterior"
+                /* UX-030: o leitor de tela precisa ouvir o destino, nao so "voltar" */
+                aria-label={showLabel ? label : 'Voltar para a página anterior'}
               >
                 {/* Hover glow effect */}
                 <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

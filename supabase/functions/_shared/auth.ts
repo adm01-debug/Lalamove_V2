@@ -199,15 +199,16 @@ export async function fetchRoleResolution(
 
   let userId: string | null = null;
   let aal: string | null = null;
+  // Item 861: o papel do claim so decide quando o banco nao tem nenhuma linha
+  // para o usuario. Antes ele vencia o banco e um papel temporario vencido
+  // seguia valido na edge ate o JWT expirar.
+  let claimRole: string | null = null;
   const userResult = await anonClient.auth.getUser();
   const user = userResult.data?.user;
   if (!userResult.error && user?.id) {
     userId = user.id;
     const appMetadata = (user.app_metadata ?? {}) as Record<string, unknown>;
-    const claimRole = appMetadata.role as string | undefined;
-    if (claimRole && roles.includes(claimRole)) {
-      return { status: 200, userId, aal: await resolveAal(anonClient, authHeader) };
-    }
+    if (typeof appMetadata.role === "string") claimRole = appMetadata.role;
   } else {
     // `getUser()` fala com a Auth API; quando ela não devolve o usuário, o
     // `getClaims` confere a assinatura do JWT localmente (HS256 do projeto).
@@ -237,12 +238,27 @@ export async function fetchRoleResolution(
   });
   const { data: rows } = await adminClient
     .from("user_roles")
-    .select("role")
+    .select("role, expires_at")
     .eq("user_id", userId)
     .eq("is_active", true);
 
-  const dbRoles = new Set((rows ?? []).map((row) => (row as { role: string }).role));
-  return roles.some((role) => dbRoles.has(role))
+  // Item 861: `user_roles.expires_at` existe desde 20261203190000 e `has_role()`
+  // no banco ja respeita (`expires_at IS NULL OR expires_at > now()`), mas este
+  // gate so olhava `is_active`. Um papel temporario vencido seguia dando acesso
+  // a edge depois de perder o acesso ao banco — as duas barreiras divergiam.
+  const agora = Date.now();
+  const linhas = (rows ?? []) as { role: string; expires_at: string | null }[];
+  const dbRoles = new Set(
+    linhas
+      .filter((row) => !row.expires_at || Date.parse(row.expires_at) > agora)
+      .map((row) => row.role),
+  );
+  // Com linha no banco, o banco manda (inclusive quando ela venceu). Sem linha
+  // nenhuma, cai no claim do JWT — provisionamento antigo e service tokens.
+  const autorizado = linhas.length > 0
+    ? roles.some((role) => dbRoles.has(role))
+    : claimRole !== null && roles.includes(claimRole);
+  return autorizado
     ? { status: 200, userId, aal: aal ?? (await resolveAal(anonClient, authHeader)) }
     : { status: 403, userId, aal: null };
 }

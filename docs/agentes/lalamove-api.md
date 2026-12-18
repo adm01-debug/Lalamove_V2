@@ -45,7 +45,8 @@ Ler quando mexer em cotação, pedido, rastreamento, POD, token de sessão ou we
 
 O antigo servidor de token (`lalamove_token_manager.py`), o `lalamove_cron_setup.sh` e os guias HTML/PDF/DOCX
 da raiz foram removidos na etapa 057 do plano de QA: carregavam dado de negócio e identificação de conta. A
-referência viva da assinatura HMAC é `supabase/functions/_shared/security.ts`; visão geral em
+referência viva da assinatura HMAC é `supabase/functions/lalamove-webhook/security.ts` (o caminho
+`_shared/security.ts` não existe — item 883); visão geral em
 `docs/integracoes/README.md`. Os workflows do n8n (bootstrap, cotação, pedido, rastreamento, POD) estão
 versionados em `n8n/workflows/`. Nada disso entra no build do front; mexer lá é mexer na automação do n8n,
 não no app — e as chaves usadas lá são as mesmas da conta Lalamove.

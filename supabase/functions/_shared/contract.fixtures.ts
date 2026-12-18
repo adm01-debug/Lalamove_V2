@@ -44,6 +44,12 @@ export const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
     authenticatorData: "AAAA",
     signature: "AAA",
   },
+  "passkey-register": {
+    action: "register",
+    credentialId: "cred",
+    clientDataJSON: "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIn0",
+    attestationObject: "o2NmbXRkbm9uZQ",
+  },
   "route-analyzer": { action: "analyze-routes" },
   "check-external-api": { service: "lalamove" },
   "test-notification": { channel: "email", alertType: "STOP" },
@@ -117,6 +123,7 @@ export const WRONG_TYPE: Record<ContractName, FieldCase> = {
     field: "userEmail",
   },
   "passkey-login": { payload: { action: 123 }, field: "action" },
+  "passkey-register": { payload: { action: 123 }, field: "action" },
   "route-analyzer": { payload: { action: 123 }, field: "action" },
   "check-external-api": { payload: { service: 123 }, field: "service" },
   "test-notification": {
@@ -201,6 +208,7 @@ export const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
     field: "userEmail",
   },
   "passkey-login": { payload: { action: "" }, field: "action" },
+  "passkey-register": { payload: { action: "" }, field: "action" },
   "route-analyzer": { payload: { action: "" }, field: "action" },
   "check-external-api": { payload: { service: "" }, field: "service" },
   "test-notification": {

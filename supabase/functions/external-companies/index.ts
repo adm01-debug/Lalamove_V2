@@ -105,7 +105,15 @@ serve(async (req) => {
     return new Response(null, { headers: corsFor(req) });
   }
 
-  const authCheck = await requireRole(req, ['admin', 'manager', 'operator']);
+  // D-2.10 / G-14: a unica tela destes dados e `/external-data`, que exige
+  // `manager` com MFA (App.tsx:216). Aceitar `operator` aqui deixava um perfil
+  // sem acesso a tela puxar os mesmos dados pela API.
+  const authCheck = await requireRole(
+    req,
+    ['admin', 'manager'],
+    corsFor(req),
+    { requireMfa: true },
+  );
   if (authCheck.error) return authCheck.error;
 
   const supabase = createClient(

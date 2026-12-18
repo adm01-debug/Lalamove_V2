@@ -3,6 +3,9 @@ import {
   computeSignature,
   parseSignatureHeader,
   REPLAY_WINDOW_SECONDS,
+  matchesAnySecret,
+  readSecrets,
+  writeSecrets,
   timingSafeEqual,
   verifyCallbackSignature,
 } from "./security.ts";
@@ -212,4 +215,32 @@ Deno.test("400: a janela anti-replay vale tambem para o segredo anterior", async
   });
   assertEquals(result.valid, false);
   assertEquals(result.reason, "timestamp_expired");
+});
+
+// ── B-EDGE-23 ────────────────────────────────────────────────────────────────
+const envDe = (mapa: Record<string, string>) => (k: string) => mapa[k];
+
+Deno.test("B-EDGE-23: GET deixa de aceitar o segredo de escrita quando ZAPP_CALLBACK_READ_SECRET existe", () => {
+  const env = envDe({ ZAPP_CALLBACK_SECRET: "escrita-123", ZAPP_CALLBACK_READ_SECRET: "leitura-456" });
+  const lidos = readSecrets((k: string) => env(k));
+  assertEquals(lidos, ["leitura-456"]);
+  assertEquals(matchesAnySecret("escrita-123", lidos), false);
+  assertEquals(matchesAnySecret("leitura-456", lidos), true);
+});
+
+Deno.test("B-EDGE-23: sem segredo de leitura, cai no comportamento antigo (nao quebra o Zapp)", () => {
+  const env = envDe({ ZAPP_CALLBACK_SECRET: "escrita-123", ZAPP_CALLBACK_SECRET_PREVIOUS: "antigo-789" });
+  const lidos = readSecrets((k: string) => env(k));
+  assertEquals(lidos, ["escrita-123", "antigo-789"]);
+  assertEquals(matchesAnySecret("escrita-123", lidos), true);
+  assertEquals(matchesAnySecret("antigo-789", lidos), true);
+});
+
+Deno.test("B-EDGE-23: segredo vazio, ausente ou com tamanho diferente e negado", () => {
+  const lista = writeSecrets(envDe({ ZAPP_CALLBACK_SECRET: "abc" }));
+  assertEquals(matchesAnySecret("", lista), false);
+  assertEquals(matchesAnySecret("abcdef", lista), false);
+  assertEquals(matchesAnySecret("abd", lista), false);
+  assertEquals(matchesAnySecret("abc", []), false);
+  assertEquals(timingSafeEqual("abc", "abc"), true);
 });
