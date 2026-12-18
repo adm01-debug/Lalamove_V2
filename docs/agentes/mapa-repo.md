@@ -41,9 +41,9 @@ entre doc e código: o código ganha; corrija o doc no mesmo PR.
 | `supabase/migrations/` | Um `.sql` por mudanca de schema. A contagem muda a cada PR: `ls supabase/migrations/*.sql | wc -l` (277 em 2026-12-14, faixa `20241231000000` … `20261228130000`) |
 | `supabase/config.toml` | `project_id` + `verify_jwt` por função — leia antes de criar edge nova |
 | `e2e/` | Playwright, specs `*.e2e.ts` + `helpers/auth.ts`. Contagem: `ls e2e/*.e2e.ts | wc -l` (17 em 2026-12-14) |
-| `scripts/` | 30 scripts soltos de sessões antigas (`apply-*`, `fix-*`, `list-tables*`, `seed-*`, `test-*`, `backup.sh`, `deploy.sh`, `health-check.sh`, `pre-commit-secrets.sh`). Os segredos hardcoded foram removidos (PR #80 — `docs/agentes/banco.md` > Segredos commitados) e **alguns ainda reabrem RLS permissiva** (`apply-sql-via-management-api.ts` e irmãos) — não rode por impulso e não crie novos aqui. As subpastas (`scripts/ci/` = guards que o CI roda, `scripts/inventario/`, `scripts/ai-context/`, `scripts/graphify/`) são o caminho certo |
+| `scripts/` | 30 scripts soltos de sessões antigas (`apply-*`, `fix-*`, `list-tables*`, `seed-*`, `test-*`, `backup.sh`, `health-check.sh`, `pre-commit-secrets.sh`; `deploy.sh` e `deploy-gateway.ps1` foram removidos em 18/12/2026 — o deploy e por merge na main via CI/Vercel/deploy-edges.yml). Os segredos hardcoded foram removidos (PR #80 — `docs/agentes/banco.md` > Segredos commitados) e **alguns ainda reabrem RLS permissiva** (`apply-sql-via-management-api.ts` e irmãos) — não rode por impulso e não crie novos aqui. As subpastas (`scripts/ci/` = guards que o CI roda, `scripts/inventario/`, `scripts/ai-context/`, `scripts/graphify/`) são o caminho certo |
 | raiz | só código e config do app; entregáveis de análise e dados de negócio saíram da raiz na etapa 057 (`docs/integracoes/README.md`). Workflows do **n8n** ficam em `n8n/workflows/`, fora do build do front |
-| `Makefile` | atalhos de Supabase local (`make start/stop/db-reset/db-migrate/backup/deploy`) |
+| `Makefile` | atalhos de desenvolvimento e Supabase local (`make dev/test/typecheck/start/stop/db-reset/db-migrate/backup`; `make deploy` dispara o `deploy-edges.yml`, nunca faz push na main) |
 
 ## Comandos
 
