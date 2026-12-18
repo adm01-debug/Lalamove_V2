@@ -487,4 +487,25 @@ export type sistema_t = {
         }
         Relationships: []
     }
+  edge_secrets: {
+        Row: {
+          name: string
+          value: string
+          description: string | null
+          updated_at: string
+        }
+        Insert: {
+          name: string
+          value?: string
+          description?: string | null
+          updated_at?: string
+        }
+        Update: {
+          name?: string
+          value?: string
+          description?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+  },
 };

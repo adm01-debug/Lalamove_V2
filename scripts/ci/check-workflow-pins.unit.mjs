@@ -80,7 +80,7 @@ test('fonte única ausente lança erro com o caminho no texto', () => {
   assert.throws(() => loadToolchain('/tmp/raiz-que-nao-existe'), /\.github\/toolchain\.json/);
 });
 
-test('ci.yml real não tem drift de toolchain (node 22 / deno v1.x)', async () => {
+test('ci.yml real não tem drift de toolchain (node 22 / deno v2.x)', async () => {
   const fs = await import('node:fs');
   const ci = fs.readFileSync(`${RAIZ}/.github/workflows/ci.yml`, 'utf8');
   assert.deepEqual(findToolchainDrift(ci, 'ci.yml', loadToolchain(RAIZ)), []);

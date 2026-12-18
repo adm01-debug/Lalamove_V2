@@ -43,6 +43,7 @@ export type geo_t = {
   geo_budget: {
         Row: {
           alert_at_pct: number
+          blocked_warned_month: string | null
           hard_stop: boolean
           monthly_limit_usd: number
           provider: string
@@ -52,6 +53,7 @@ export type geo_t = {
         }
         Insert: {
           alert_at_pct?: number
+          blocked_warned_month?: string | null
           hard_stop?: boolean
           monthly_limit_usd?: number
           provider: string
@@ -61,6 +63,7 @@ export type geo_t = {
         }
         Update: {
           alert_at_pct?: number
+          blocked_warned_month?: string | null
           hard_stop?: boolean
           monthly_limit_usd?: number
           provider?: string

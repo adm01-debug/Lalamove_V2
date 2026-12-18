@@ -39,8 +39,6 @@ export type views_t = {
           driver_name: string | null
           driver_status: Database["public"]["Enums"]["driver_status"] | null
           failed_deliveries: number | null
-          is_blacklisted: boolean | null
-          is_whitelisted: boolean | null
           lalamove_driver_id: string | null
           last_active_at: string | null
           last_delivery_at: string | null
@@ -48,6 +46,7 @@ export type views_t = {
           risk_level: string | null
           risk_score: number | null
           total_deliveries: number | null
+          vehicle_plate: string | null
           vehicle_type: Database["public"]["Enums"]["vehicle_type"] | null
         }
         Relationships: []
@@ -456,4 +455,55 @@ export type views_t = {
           },
         ]
     }
+  vw_cadastros_externos: {
+        Row: {
+          id: string | null
+          name: string | null
+          trading_name: string | null
+          razao_social: string | null
+          cnpj: string | null
+          website: string | null
+          ramo_atividade: string | null
+          status: string | null
+          papeis: string[] | null
+          contact_name: string | null
+          email: string | null
+          phone: string | null
+          whatsapp: string | null
+          cargo: string | null
+          departamento: string | null
+          city: string | null
+          estados_atendidos: string[] | null
+          cidades_atendidas: string[] | null
+          tipo_transporte: string | null
+          tipo_frete: string | null
+          transportadora_validada: boolean | null
+          categoria: string | null
+          tipo_fornecedor: string | null
+          prazo_entrega_medio: number | null
+          tem_integracao: boolean | null
+          sincronizado_em: string | null
+        }
+        Relationships: []
+  },
+  vw_colaboradores: {
+        Row: {
+          id: string | null
+          nome: string | null
+          nome_social: string | null
+          nome_exibicao: string | null
+          email: string | null
+          telefone: string | null
+          celular: string | null
+          cargo: string | null
+          departamento: string | null
+          cbo: string | null
+          data_admissao: string | null
+          data_demissao: string | null
+          status: string | null
+          foto_url: string | null
+          sincronizado_em: string | null
+        }
+        Relationships: []
+  },
 };
