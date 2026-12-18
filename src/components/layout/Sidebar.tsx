@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation, matchPath } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import {
   ChevronLeft,
@@ -37,7 +37,7 @@ import {
   type MenuItem,
 } from './sidebar-config';
 import { getHighestRole } from '@/lib/roles';
-import { cadeiaDeAncestrais } from '@/routes/route-config';
+import { cadeiaDeAncestrais, rotaAtiva } from '@/routes/route-config';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useSidebarCounts } from '@/hooks/useSidebarCounts';
 import { useSidebarCountsRealtime } from '@/hooks/useRealtimeSubscriptions';
@@ -63,10 +63,10 @@ export function Sidebar() {
   // provider do layout; aqui so passamos a navegacao por ele.
   const { sairPara } = useSaidaProtegida();
   useSidebarCountsRealtime(refetchCounts);
-  const isActive = (path: string) =>
-    path === '/' ? location.pathname === '/' : !!matchPath({ path, end: false }, location.pathname);
   // UX-050: pais declarados (ex.: /alerts quando se esta em /alert-configurations).
   const ancestraisAtivos = new Set(cadeiaDeAncestrais(location.pathname));
+  // Item 620: a mesma regra do menu mobile e da barra inferior.
+  const isActive = (path: string) => rotaAtiva(path, location.pathname);
   const isAncestral = (path: string) => !isActive(path) && ancestraisAtivos.has(path);
 
   useEffect(() => {
