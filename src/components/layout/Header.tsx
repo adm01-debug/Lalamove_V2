@@ -62,7 +62,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
               <h1
                 data-titulo-da-rota
                 tabIndex={-1}
-                className="outline-none text-base md:text-xl font-bold bg-gradient-to-r from-foreground via-foreground to-muted-foreground bg-clip-text text-transparent truncate">
+                className="outline-none text-base md:text-xl font-bold text-foreground truncate">
                 {title}
               </h1>
               {subtitle && (

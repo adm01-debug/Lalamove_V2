@@ -234,7 +234,7 @@ export function SmartBreadcrumbs({
                 ) : (
                   <Link
                     to={item.path}
-                    className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground px-1.5 py-1 rounded-md transition-all duration-200 hover:bg-muted/50"
+                    className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground px-1.5 py-1 rounded-md transition-all duration-200 hover:bg-muted/50 active:scale-[0.98] motion-reduce:transition-none"
                   >
                     {Icon && <Icon className="w-3.5 h-3.5" />}
                     {item.label}

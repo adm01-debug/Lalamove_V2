@@ -150,7 +150,7 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
                             }}
                             aria-current={active ? 'page' : undefined}
                             className={cn(
-                              "flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all touch-manipulation min-h-[44px]",
+                              "flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all touch-manipulation min-h-[44px] active:scale-[0.98] motion-reduce:transition-none",
                               active
                                 ? "bg-primary/15 text-primary"
                                 : ancestral
