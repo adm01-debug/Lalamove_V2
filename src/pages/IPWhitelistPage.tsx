@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { IconButton } from '@/components/ui/icon-button';
 import { Switch } from '@/components/ui/switch';
 import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
-import { Shield, Plus, Trash2, Globe, Check, X, Network, RefreshCw, Edit2 } from 'lucide-react';
+import { Shield, Plus, Trash2, Globe, Check, X, Network, RefreshCw, Edit2, Upload } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PermissionGate } from '@/components/auth/PermissionGate';
 import { cn } from '@/lib/utils';
@@ -17,6 +17,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { z } from 'zod';
 import { ipWhitelistFormSchema, toStoredIp } from '@/lib/ipValidation';
 import { AddEditIPDialog, DeleteIPDialog } from './ip-whitelist/IPWhitelistDialogs';
+import { ImportIPsDialog } from './ip-whitelist/ImportIPsDialog';
 import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
 import { useBloqueioDeSaida, useDirtyTracker, useGuardDeSaida } from '@/hooks/useDirtyTracker';
 import { qk } from '@/lib/queryKeys';
@@ -36,6 +37,7 @@ export default function IPWhitelistPage() {
   const queryClient = useQueryClient();
   const [searchTerm, setSearchTerm] = useState('');
   const [showAddDialog, setShowAddDialog] = useState(false);
+  const [showImportDialog, setShowImportDialog] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [selectedEntry, setSelectedEntry] = useState<IPWhitelistEntry | null>(null);
   const [formData, setFormData] = useState({ ip_address: '', description: '', cidr_range: '' });
@@ -177,6 +179,7 @@ export default function IPWhitelistPage() {
           </div>
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => refetch()}><RefreshCw className="h-4 w-4 mr-2" />Atualizar</Button>
+            <Button variant="outline" onClick={() => setShowImportDialog(true)}><Upload className="h-4 w-4 mr-2" />Importar CSV</Button>
             <Button onClick={() => { resetForm(); setShowAddDialog(true); }}><Plus className="h-4 w-4 mr-2" />Adicionar IP</Button>
           </div>
         </div>
@@ -250,6 +253,7 @@ export default function IPWhitelistPage() {
           onOpenChange={setConfirmarDescarte}
           onDescartar={descartar}
         />
+        <ImportIPsDialog open={showImportDialog} onOpenChange={setShowImportDialog} />
         <DeleteIPDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog} ipAddress={selectedEntry?.ip_address} isPending={deleteMutation.isPending} onConfirm={() => selectedEntry && deleteMutation.mutate(selectedEntry.id)} />
       </div>
     </PermissionGate>

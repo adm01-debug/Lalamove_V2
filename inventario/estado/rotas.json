@@ -617,7 +617,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 20,
       "hooks": [
         {
           "nome": "useContacts",
@@ -1174,7 +1174,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1751,7 +1751,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 56,
+      "arquivos_lidos": 57,
       "hooks": [
         {
           "nome": "useAuth",

@@ -1,5 +1,4 @@
 import { useState, useRef, useMemo, useEffect } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
@@ -7,9 +6,17 @@ import { Upload, FileText, Loader2, AlertTriangle, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import Papa from 'papaparse';
+import { ImportWizard } from '@/components/import/ImportWizard';
 import { CSV_MAX_ROWS, CSV_MAX_BYTES, extractOrderIds, detectIdColumn, linhasInvalidas, validarArquivo } from './csvImport';
 
 const BATCH_SIZE = 20;
+
+const ETAPAS = [
+  { id: 'arquivo', rotulo: 'Arquivo' },
+  { id: 'conferir', rotulo: 'Conferir' },
+  { id: 'importar', rotulo: 'Importar' },
+  { id: 'resultado', rotulo: 'Resultado' },
+] as const;
 
 /**
  * Lido no momento do clique (nao no render): e o que torna o botao Cancelar
@@ -33,6 +40,7 @@ interface ImportResult {
 export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDialogProps) {
   const [file, setFile] = useState<File | null>(null);
   const [orderIds, setOrderIds] = useState<string[]>([]);
+  const [passo, setPasso] = useState<'arquivo' | 'conferir'>('arquivo');
   const [importing, setImporting] = useState(false);
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<ImportResult | null>(null);
@@ -83,6 +91,7 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
 
     setFile(selectedFile);
     setResult(null);
+    setPasso('conferir');
 
     Papa.parse(selectedFile, {
       header: true,
@@ -187,6 +196,7 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
     setRows([]);
     setIdColumn(null);
     setCancelled(false);
+    setPasso('arquivo');
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
@@ -208,22 +218,54 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
     toast.info('Cancelando após o lote em andamento...');
   };
 
-  return (
-    <Dialog open={open} onOpenChange={(v) => { if (!importing) { onOpenChange(v); if (!v) reset(); } }}>
-      <DialogContent className="sm:max-w-lg">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <Upload className="w-5 h-5 text-primary" />
-            Importar Histórico via CSV
-          </DialogTitle>
-          <DialogDescription>
-            Exporte o histórico do Partner Portal Lalamove como CSV e importe aqui.
-          </DialogDescription>
-        </DialogHeader>
+  const etapaAtual = result ? 'resultado' : importing ? 'importar' : passo;
 
-        <div className="space-y-4">
-          {/* File Upload */}
-          <div 
+  return (
+    <ImportWizard
+      open={open}
+      onOpenChange={onOpenChange}
+      titulo="Importar Histórico via CSV"
+      descricao="Exporte o histórico do Partner Portal Lalamove como CSV e importe aqui."
+      icone={<Upload className="w-5 h-5 text-primary" />}
+      etapas={ETAPAS}
+      etapaAtual={etapaAtual}
+      bloqueado={importing}
+      aoFechar={reset}
+      rodape={
+        result ? (
+          <>
+            <Button variant="outline" onClick={reset}>Nova Importação</Button>
+            <Button onClick={() => onOpenChange(false)}>Fechar</Button>
+          </>
+        ) : passo === 'arquivo' ? null : (
+          <>
+            <Button variant="outline" disabled={importing} onClick={() => setPasso('arquivo')}>
+              Voltar
+            </Button>
+            <Button
+              variant="gradient"
+              onClick={handleImport}
+              disabled={!orderIds.length || importing}
+            >
+              {importing ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Importando...
+                </>
+              ) : (
+                <>
+                  <Upload className="w-4 h-4 mr-2" />
+                  Importar {orderIds.length} corrida{orderIds.length > 1 ? 's' : ''}
+                </>
+              )}
+            </Button>
+          </>
+        )
+      }
+    >
+      {passo === 'arquivo' && !result && (
+        <>
+          <div
             role="button"
             tabIndex={importing ? -1 : 0}
             aria-disabled={importing}
@@ -243,6 +285,7 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
               accept=".csv,.txt"
               onChange={handleFileSelect}
               className="hidden"
+              aria-label="Arquivo CSV do histórico Lalamove"
               disabled={importing}
             />
             {file ? (
@@ -267,9 +310,16 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
               </>
             )}
           </div>
+          <p className="text-xs text-muted-foreground">
+            Cada ID do arquivo vira uma consulta paga ao Partner Portal; revise a prévia antes de importar.
+          </p>
+        </>
+      )}
 
+      {passo === 'conferir' && !result && (
+        <>
           {/* Escolha da coluna quando o cabecalho nao e reconhecido */}
-          {headers.length > 0 && !idColumn && !result && (
+          {headers.length > 0 && !idColumn && (
             <div className="space-y-2 p-3 rounded-lg border border-warning/40 bg-warning/5">
               <p className="text-sm font-medium text-foreground">Qual coluna tem o número da corrida?</p>
               <p className="text-xs text-muted-foreground">
@@ -286,7 +336,7 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
           )}
 
           {/* Aviso de formato: o ID costuma ser numerico e longo, mas IDs internos podem nao ser */}
-          {idColumn && offFormat > 0 && !result && (
+          {idColumn && offFormat > 0 && (
             <div className="flex items-start gap-2 p-3 rounded-lg border border-warning/40 bg-warning/5">
               <AlertTriangle className="w-4 h-4 text-warning mt-0.5 shrink-0" />
               <p className="text-xs text-muted-foreground">
@@ -297,12 +347,12 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
           )}
 
           {/* Etapa 153: linhas que vao gastar consulta sem trazer nada */}
-          {idColumn && !result && (
+          {idColumn && (
             <PreviewLinhasInvalidas rows={rows} idColumn={idColumn} />
           )}
 
           {/* Preview */}
-          {orderIds.length > 0 && !result && (
+          {orderIds.length > 0 && (
             <div className="space-y-2">
               <p className="text-sm font-medium text-foreground">
                 Prévia — {orderIds.length} corrida{orderIds.length > 1 ? 's' : ''}
@@ -319,82 +369,57 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
               </div>
             </div>
           )}
+        </>
+      )}
 
-          {/* Progress */}
-          {importing && (
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <Loader2 className="w-4 h-4 animate-spin text-primary" />
-                <span className="text-sm text-muted-foreground">Importando corridas...</span>
-                <Button variant="outline" size="sm" className="ml-auto" onClick={handleCancel}>
-                  Cancelar
-                </Button>
-              </div>
-              <Progress value={progress} className="h-2" />
-              <p className="text-xs text-muted-foreground text-right">{progress}%</p>
-            </div>
-          )}
-
-          {/* Results */}
-          {result && (
-            <div className="space-y-3 p-4 rounded-lg border bg-secondary/30">
-              <p className="font-medium text-foreground">
-                Resultado da importação{cancelled ? ' (interrompida)' : ''}
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
-                <div className="p-2 rounded-lg bg-muted/50">
-                  <p className="text-lg font-bold text-foreground">{result.total}</p>
-                  <p className="text-xs text-muted-foreground">Total</p>
-                </div>
-                <div className="p-2 rounded-lg bg-success/10">
-                  <p className="text-lg font-bold text-success">{result.success}</p>
-                  <p className="text-xs text-muted-foreground">Sucesso</p>
-                </div>
-                <div className="p-2 rounded-lg bg-destructive/10">
-                  <p className="text-lg font-bold text-destructive">{result.failed}</p>
-                  <p className="text-xs text-muted-foreground">Falhas</p>
-                </div>
-              </div>
-              {result.errors.length > 0 && (
-                <div className="max-h-32 overflow-y-auto space-y-1">
-                  {result.errors.map((err, i) => (
-                    <p key={i} className="text-xs text-destructive flex items-start gap-1">
-                      <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" />
-                      {err}
-                    </p>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Actions */}
-          <div className="flex justify-end gap-2">
-            {result ? (
-              <Button variant="outline" onClick={reset}>Nova Importação</Button>
-            ) : (
-              <Button 
-                variant="gradient" 
-                onClick={handleImport} 
-                disabled={!orderIds.length || importing}
-              >
-                {importing ? (
-                  <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Importando...
-                  </>
-                ) : (
-                  <>
-                    <Upload className="w-4 h-4 mr-2" />
-                    Importar {orderIds.length} corrida{orderIds.length > 1 ? 's' : ''}
-                  </>
-                )}
-              </Button>
-            )}
+      {/* Progress */}
+      {importing && (
+        <div className="space-y-2">
+          <div className="flex items-center gap-2">
+            <Loader2 className="w-4 h-4 animate-spin text-primary" />
+            <span className="text-sm text-muted-foreground">Importando corridas...</span>
+            <Button variant="outline" size="sm" className="ml-auto" onClick={handleCancel}>
+              Cancelar
+            </Button>
           </div>
+          <Progress value={progress} className="h-2" />
+          <p className="text-xs text-muted-foreground text-right">{progress}%</p>
         </div>
-      </DialogContent>
-    </Dialog>
+      )}
+
+      {/* Results */}
+      {result && (
+        <div className="space-y-3 p-4 rounded-lg border bg-secondary/30">
+          <p className="font-medium text-foreground">
+            Resultado da importação{cancelled ? ' (interrompida)' : ''}
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
+            <div className="p-2 rounded-lg bg-muted/50">
+              <p className="text-lg font-bold text-foreground">{result.total}</p>
+              <p className="text-xs text-muted-foreground">Total</p>
+            </div>
+            <div className="p-2 rounded-lg bg-success/10">
+              <p className="text-lg font-bold text-success">{result.success}</p>
+              <p className="text-xs text-muted-foreground">Sucesso</p>
+            </div>
+            <div className="p-2 rounded-lg bg-destructive/10">
+              <p className="text-lg font-bold text-destructive">{result.failed}</p>
+              <p className="text-xs text-muted-foreground">Falhas</p>
+            </div>
+          </div>
+          {result.errors.length > 0 && (
+            <div className="max-h-32 overflow-y-auto space-y-1">
+              {result.errors.map((err, i) => (
+                <p key={i} className="text-xs text-destructive flex items-start gap-1">
+                  <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" />
+                  {err}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </ImportWizard>
   );
 }
 
