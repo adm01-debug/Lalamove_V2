@@ -27,7 +27,8 @@ describe('Header em tablet — cabecalho sem sobreposicao (item 474)', () => {
     // axe (label-content-name-mismatch): nome e e-mail sao elementos separados, entao
     // qualquer aria-label concatenando os dois deixa o texto visivel fora do nome
     // acessivel. Nome e e-mail continuam visiveis e no leitor de tela (dentro do menu).
-    expect(user).toContain('aria-label="Menu da conta"');
+    expect(user).toContain('<span className="sr-only">Menu da conta</span>');
+    expect(user).not.toContain('aria-label="Menu da conta"');
     expect(user).not.toMatch(/aria-label=\{`Menu da conta de/);
   });
 });
