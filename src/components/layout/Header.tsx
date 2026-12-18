@@ -1,5 +1,4 @@
 import { Sun, Moon, Monitor, Check, Sparkles, Menu } from 'lucide-react';
-import { useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useTheme, ThemeMode } from '@/hooks/useTheme';
 import { SmartBreadcrumbs, MobileBreadcrumbs } from '@/components/ui/smart-breadcrumbs';
@@ -28,7 +27,6 @@ const themeOptions: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
 ];
 
 export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
-  const location = useLocation();
   const { mode, setMode, isDark } = useTheme();
 
   return (
@@ -132,17 +130,15 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
           </div>
         </div>
 
-      {/* Smart Breadcrumbs - Desktop */}
-      <div className="px-3 md:px-6 pb-2 hidden md:block">
+      {/* Smart Breadcrumbs - Desktop: item 627 reserva a altura mesmo sem trilha para o conteudo nao pular */}
+      <div className="px-3 md:px-6 pb-2 hidden md:block min-h-[32px]">
         <SmartBreadcrumbs showQuickActions showFavorites showRecent />
       </div>
-      
-      {/* Mobile Breadcrumbs - only on deep pages */}
-      {location.pathname !== '/' && location.pathname !== '/dashboard' && (
-        <div className="px-3 pb-2 md:hidden">
-          <MobileBreadcrumbs />
-        </div>
-      )}
+
+      {/* Mobile Breadcrumbs: sempre montado e com altura reservada (item 627) */}
+      <div className="px-3 pb-2 md:hidden min-h-[32px]">
+        <MobileBreadcrumbs />
+      </div>
     </header>
   );
 }
