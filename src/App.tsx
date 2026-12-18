@@ -3,14 +3,17 @@ import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType, useNavigate } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
 import { AchievementsProvider } from "@/hooks/useAchievementsSystem";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { NavigationHistoryProvider, OverlayStackProvider } from "@/hooks/navegacaoProviders";
+import { useNavigationHistory } from "@/hooks/navegacao";
 import { DeviceDetector } from "@/components/auth/DeviceDetector";
 import { CommandPaletteEnhanced } from "@/components/CommandPaletteEnhanced";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { RouteLoadingGuard } from "@/components/RouteLoadingGuard";
+import { destinoDeVoltar, rotaPorPath } from "@/routes/route-config";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { OfflineIndicator, InstallPrompt } from "@/components/pwa/OfflineIndicator";
 import { KeyboardShortcutsHelp } from "@/components/ui/keyboard-shortcuts-help";
@@ -106,14 +109,26 @@ function getQueryClient() {
 // Suspense wrapper component
 function SuspenseWrapper({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const [anterior] = useNavigationHistory();
+  const destino = destinoDeVoltar(pathname, anterior);
+  const rotulo = rotaPorPath(destino)?.label ?? (destino === '/' ? 'Início' : destino);
   return (
     // Etapa 175: boundary por rota — um erro numa pagina vira um cartao no
     // lugar do conteudo e o layout (sidebar, menu) continua utilizavel.
     // A `key` remonta o boundary ao navegar, senao o erro gruda na proxima tela.
-    <ErrorBoundary key={pathname} scope={pathname}>
-      <Suspense fallback={<PageLoader />}>
-        {children}
-      </Suspense>
+    // Item 483: o carregamento tem limite de 10 s e oferece Tentar de novo/Voltar.
+    <ErrorBoundary
+      key={pathname}
+      scope={pathname}
+      rotuloVoltar={`Voltar para ${rotulo}`}
+      aoVoltar={() => navigate(destino)}
+    >
+      <RouteLoadingGuard>
+        <Suspense fallback={<PageLoader />}>
+          {children}
+        </Suspense>
+      </RouteLoadingGuard>
     </ErrorBoundary>
   );
 }

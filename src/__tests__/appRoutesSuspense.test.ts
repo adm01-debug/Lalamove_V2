@@ -47,4 +47,10 @@ describe('App.tsx — boundary por rota dentro do SuspenseWrapper (etapa 175)', 
   it('o boundary remonta ao trocar de rota para o erro nao grudar', () => {
     expect(wrapper).toMatch(/key=\{pathname\}/);
   });
+
+  it('item 483: o Voltar do cartao de erro leva para o pai da rota, nao recarrega', () => {
+    expect(wrapper).toContain('aoVoltar={() => navigate(destino)}');
+    expect(wrapper).toContain('destinoDeVoltar(pathname, anterior)');
+    expect(wrapper).toContain('Voltar para ${rotulo}');
+  });
 });
