@@ -6,6 +6,7 @@ import { persistOrderCoordinates, stopsCoords } from './coordinates.ts';
 import { upsertDriverPosition } from './driverPosition.ts';
 import { geocodeOrderFallback } from './geocode-fallback.ts';
 import { AUTH_FAILURE_LABEL, isAuthFailureStatus } from './authFailure.ts';
+import { descreverClockSkew, medirClockSkew, type ClockSkew } from './clockSkew.ts';
 import {
   authorizationHeader,
   bodyForSignature,
@@ -307,10 +308,13 @@ async function raiseAuthFailureAlert(context: {
   endpoint: string;
   detail: string;
   requestId: string;
+  /** Item 195: diferenca de relogio medida no `Date` da resposta recusada. */
+  clockSkew?: ClockSkew | null;
 }): Promise<void> {
+  const skew = context.clockSkew && context.clockSkew.acimaDoLimite ? context.clockSkew : null;
   try {
     const { data, error } = await adminDb.rpc('claim_alert_notification', {
-      p_dedup_key: 'lalamove_auth_failure:lalamove-api',
+      p_dedup_key: skew ? 'lalamove_clock_skew:lalamove-api' : 'lalamove_auth_failure:lalamove-api',
       p_alert_type: 'INTEGRATION_FAILURE',
       p_window_seconds: 900,
     });
@@ -324,13 +328,18 @@ async function raiseAuthFailureAlert(context: {
     await gravarAlertaComDespacho(adminDb, {
       type: 'INTEGRATION_FAILURE',
       severity: 'CRITICAL',
-      title: 'Falha de autenticação Lalamove (lalamove-api)',
-      message: `A ação "${context.method} ${context.endpoint}" falhou por autenticação: ${context.detail}. Renove LALAMOVE_API_KEY e LALAMOVE_API_SECRET.`,
+      title: skew
+        ? 'Relógio fora de sincronia impede a autenticação Lalamove'
+        : 'Falha de autenticação Lalamove (lalamove-api)',
+      message: skew
+        ? `A ação "${context.method} ${context.endpoint}" foi recusada (${context.detail}) e o diagnóstico aponta relógio errado. ${descreverClockSkew(skew)}`
+        : `A ação "${context.method} ${context.endpoint}" falhou por autenticação: ${context.detail}. Renove LALAMOVE_API_KEY e LALAMOVE_API_SECRET.`,
       metadata: {
-        subtype: 'LALAMOVE_AUTH_FAILURE',
+        subtype: skew ? 'LALAMOVE_CLOCK_SKEW' : 'LALAMOVE_AUTH_FAILURE',
         target: 'lalamove-api',
         action: `${context.method} ${context.endpoint}`,
         request_id: context.requestId,
+        ...(skew ? { clock_skew_ms: skew.skewMs, clock_direction: skew.direcao } : {}),
       },
     });
   } catch (err) {
@@ -456,11 +465,18 @@ let lastError = '';
         if (isAuthFailureStatus(response.status, responseText)) {
           const detalhe = `HTTP ${response.status}: ${errorDetail}`.slice(0, 500);
           logger.error(`[lalamove-api] credencial recusada em ${method} ${endpoint}: ${detalhe}`);
+          // Item 195: relogio errado tambem recusa o HMAC. Medir antes de alertar
+          // evita mandar trocar a chave quando a causa e sincronismo.
+          const clockSkew = medirClockSkew(response.headers.get('date'), Date.now());
+          if (clockSkew?.acimaDoLimite) {
+            logger.error(`[lalamove-api] clock skew de ${clockSkew.skewMs}ms (${clockSkew.direcao}) em ${method} ${endpoint}`);
+          }
           await raiseAuthFailureAlert({
             method,
             endpoint,
             detail: detalhe,
             requestId,
+            clockSkew,
           });
           persistRateLimit({
             method,
