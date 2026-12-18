@@ -11,20 +11,10 @@ import { qk } from '@/lib/queryKeys';
 
 type AlertRow = Database['public']['Tables']['alerts']['Row'];
 
-async function fetchActiveAlerts(): Promise<Alert[]> {
-  const { data, error } = await supabase
-    .from('alerts')
-    .select('acknowledged_at,acknowledged_by,created_at,driver_id,escalated_at,escalation_level,id,is_dismissed,is_read,message,metadata,order_id,severity,title,type')
-    .eq('is_dismissed', false)
-    .order('created_at', { ascending: false })
-    .limit(20);
+const ALERTS_COLUNAS = 'acknowledged_at,acknowledged_by,created_at,driver_id,escalated_at,escalation_level,id,is_dismissed,is_read,message,metadata,order_id,severity,title,type';
 
-  if (error) {
-    logger.error('Error fetching alerts:', error);
-    throw error;
-  }
-
-  return (data || []).map((alert: AlertRow): Alert => ({
+function mapAlert(alert: AlertRow): Alert {
+  return {
     id: alert.id,
     type: alert.type as AlertType,
     severity: alert.severity as Alert['severity'],
@@ -35,7 +25,40 @@ async function fetchActiveAlerts(): Promise<Alert[]> {
     isRead: alert.is_read ?? false,
     createdAt: new Date(alert.created_at),
     acknowledgedAt: alert.acknowledged_at ? new Date(alert.acknowledged_at) : undefined,
-  }));
+  };
+}
+
+async function fetchActiveAlerts(): Promise<Alert[]> {
+  const { data, error } = await supabase
+    .from('alerts')
+    .select(ALERTS_COLUNAS)
+    .eq('is_dismissed', false)
+    .order('created_at', { ascending: false })
+    .limit(20);
+
+  if (error) {
+    logger.error('Error fetching alerts:', error);
+    throw error;
+  }
+
+  return (data || []).map(mapAlert);
+}
+
+/** UX-147: a lista de alertas ativos para em 20. Link direto para um alerta fora
+ *  dessa janela (ou ja dispensado) precisa buscá-lo pelo id para abrir. */
+export async function fetchAlertById(id: string): Promise<Alert | null> {
+  const { data, error } = await supabase
+    .from('alerts')
+    .select(ALERTS_COLUNAS)
+    .eq('id', id)
+    .maybeSingle();
+
+  if (error) {
+    logger.error('Error fetching alert by id:', error);
+    throw error;
+  }
+
+  return data ? mapAlert(data) : null;
 }
 
 /**
@@ -61,6 +84,32 @@ export function useActiveAlerts(options?: { enabled?: boolean }) {
   });
 
   return query;
+}
+
+export function useAlertById(id: string | null) {
+  return useQuery({
+    queryKey: ['alerts', 'detail', id],
+    queryFn: () => fetchAlertById(id as string),
+    enabled: Boolean(id),
+    staleTime: 30000,
+  });
+}
+
+/** Mesma estrategia do pedido: usa o que ja esta na lista e so vai ao banco
+ *  quando o id nao esta entre os carregados. */
+export function useAlertaPorId(
+  id: string | null,
+  lista: Alert[] | undefined,
+): { alerta: Alert | null; buscando: boolean; naoEncontrado: boolean } {
+  const naLista = id && lista ? lista.find((a) => a.id === id) ?? null : null;
+  const { data: doBanco } = useAlertById(id && !naLista ? id : null);
+
+  if (!id) return { alerta: null, buscando: false, naoEncontrado: false };
+  if (naLista) return { alerta: naLista, buscando: false, naoEncontrado: false };
+  if (doBanco === undefined) return { alerta: null, buscando: true, naoEncontrado: false };
+  return doBanco
+    ? { alerta: doBanco, buscando: false, naoEncontrado: false }
+    : { alerta: null, buscando: false, naoEncontrado: true };
 }
 
 export function useAlertActions() {

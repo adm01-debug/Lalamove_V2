@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { logger } from '@/utils/logger';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -27,6 +28,15 @@ interface OrdersResult {
   totalPages: number;
 }
 
+const ORDERS_COLUNAS = `
+  *,
+  drivers:driver_id (
+    name,
+    phone,
+    lalamove_id
+  )
+`;
+
 /** Guarda defensiva: o hook também é chamado de fora da página, e NaN/0/negativo gera intervalo inválido. */
 function normalizarPagina(page: number): number {
   return Number.isFinite(page) ? Math.max(1, Math.trunc(page)) : 1;
@@ -44,14 +54,7 @@ async function fetchOrders(
 
   let supabaseQuery = supabase
     .from('lalamove_orders')
-    .select(`
-      *,
-      drivers:driver_id (
-        name,
-        phone,
-        lalamove_id
-      )
-    `, { count: 'exact' });
+    .select(ORDERS_COLUNAS, { count: 'exact' });
 
   if (status && status !== 'ALL') {
     supabaseQuery = supabaseQuery.eq('status', status);
@@ -124,6 +127,21 @@ function buildResult(
     pageSize,
     totalPages: Math.ceil(totalCount / pageSize),
   };
+}
+
+/** Busca um pedido pelo id do banco, fora da pagina carregada (para `?pedido=<id>`). */
+export async function fetchOrderById(id: string): Promise<Order | null> {
+  const { data, error } = await supabase
+    .from('lalamove_orders')
+    .select(ORDERS_COLUNAS)
+    .eq('id', id)
+    .maybeSingle();
+
+  if (error) {
+    logger.error('Error fetching order by id:', error);
+    throw error;
+  }
+  return data ? mapOrder(data as Record<string, unknown>) : null;
 }
 
 const EXPORT_PAGE_SIZE = 1000;
@@ -208,6 +226,53 @@ export function useOrderStats(status?: OrderStatusFilter, query?: string) {
     refetchIntervalInBackground: false,
     staleTime: 10000,
   });
+}
+
+/**
+ * UX-147: a busca global e o link `?pedido=<id>` precisam abrir o detalhe mesmo
+ * quando o pedido nao esta na pagina carregada (filtro, status ou pagina 7).
+ * A chave fica sob `['recent-orders']`, entao o `handleRefresh` da tela ja a
+ * revalida junto com a lista.
+ */
+export function useOrderById(id: string | null) {
+  return useQuery({
+    queryKey: ['recent-orders', 'detail', id],
+    queryFn: () => fetchOrderById(id as string),
+    enabled: Boolean(id),
+    staleTime: 30000,
+  });
+}
+
+export interface PedidoPorIdResultado {
+  pedido: Order | null;
+  /** true enquanto a consulta por id nao terminou (a tela mostra o esqueleto). */
+  buscando: boolean;
+  /** true quando a consulta terminou e o id nao existe mais no banco. */
+  naoEncontrado: boolean;
+}
+
+/**
+ * Abre o detalhe de um pedido a partir do id na URL. Se o pedido ja esta na
+ * lista carregada usa o objeto da lista (sem consulta extra); senao busca no
+ * banco pelo id (UX-147).
+ */
+export function usePedidoPorId(
+  id: string | null,
+  lista: Order[] | undefined,
+): PedidoPorIdResultado {
+  const naLista = useMemo(
+    () => (id && lista ? lista.find((o) => o.id === id) ?? null : null),
+    [id, lista],
+  );
+  const precisaBuscar = Boolean(id) && !naLista;
+  const { data: doBanco } = useOrderById(precisaBuscar ? id : null);
+
+  if (!id) return { pedido: null, buscando: false, naoEncontrado: false };
+  if (naLista) return { pedido: naLista, buscando: false, naoEncontrado: false };
+  if (doBanco === undefined) return { pedido: null, buscando: true, naoEncontrado: false };
+  return doBanco
+    ? { pedido: doBanco, buscando: false, naoEncontrado: false }
+    : { pedido: null, buscando: false, naoEncontrado: true };
 }
 
 export function useRecentOrders(

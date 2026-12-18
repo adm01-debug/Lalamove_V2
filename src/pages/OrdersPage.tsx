@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo, useEffect, lazy, Suspense } from 'react';
+import { useState, useCallback, useMemo, useEffect, useRef, lazy, Suspense } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -16,7 +16,10 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
-import { useRecentOrders, useOrderStats, PAGE_SIZE_OPTIONS, normalizarTamanho, type PageSize } from '@/hooks/useRecentOrders';
+import {
+  useRecentOrders, useOrderStats, usePedidoPorId, PAGE_SIZE_OPTIONS, normalizarTamanho,
+  type PageSize,
+} from '@/hooks/useRecentOrders';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Order, OrderStatus } from '@/types';
 import { cn } from '@/lib/utils';
@@ -36,19 +39,40 @@ import { usesUnsupportedOperator } from '@/lib/orderSearch';
 import { OrderCard, statusConfig } from './orders/OrderCard';
 import { qk } from '@/lib/queryKeys';
 import { useHighlightParam } from '@/hooks/useHighlightParam';
+import { useOverlayParam } from '@/hooks/useOverlayParam';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
+
+/** `?status=` fora da lista cai em ALL; `normalizarTamanho` ja cobre `size`. */
+const STATUS_VALIDOS = [
+  'PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED',
+  'CANCELLED', 'REJECTED', 'EXPIRED', 'QUOTED', 'ASSIGNING_DRIVER', 'DELIVERING',
+] as const;
 
 export function OrdersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { highlightId, clearHighlight } = useHighlightParam();
-  
+  // UX-149: o detalhe aberto mora na URL (`?pedido=<id>`), entao F5 e link
+  // compartilhado reabrem o mesmo pedido — inclusive um que nao esta na pagina.
+  const [pedidoId, abrirPedido, fecharPedido] = useOverlayParam('pedido');
+  // UX-148: `?novo=1` abre o dialog de novo pedido (atalho, botao e link).
+  const [novoParam, setNovoParam] = useSearchParamsState<string>('novo', '');
+
+  // UX-145: q/status/page/size passam pelo mesmo helper das outras telas.
   const q = searchParams.get('q') || '';
-  const statusFilter = (searchParams.get('status') as OrderStatus | 'ALL') || 'ALL';
+  const [statusFilter] = useSearchParamsState<OrderStatus | 'ALL'>('status', 'ALL', STATUS_VALIDOS);
   // ?page=abc/0/-3 virava NaN/-20 no .range() e derrubava a tela inteira em "Erro ao Carregar".
   const parsedPage = Number.parseInt(searchParams.get('page') ?? '1', 10);
   const currentPage = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
   const pageSize = normalizarTamanho(searchParams.get('size'));
 
   const [searchQuery, setSearchQuery] = useState(q);
+
+  // UX-151: a busca global navega para `/orders?q=<termo>`; se a tela ja estava
+  // montada (estavamos em Pedidos), o campo precisa receber o termo da URL.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSearchQuery((atual) => (atual === q ? atual : q));
+  }, [q]);
   
   // Sync local search to URL with debounce
   useEffect(() => {
@@ -69,13 +93,17 @@ export function OrdersPage() {
     return () => clearTimeout(timer);
   }, [searchQuery, setSearchParams, searchParams]);
 
-  const setStatusFilter = useCallback((status: OrderStatus | 'ALL') => {
-    const newParams = new URLSearchParams(searchParams);
-    if (status !== 'ALL') newParams.set('status', status);
-    else newParams.delete('status');
-    newParams.set('page', '1');
-    setSearchParams(newParams, { replace: true });
-  }, [searchParams, setSearchParams]);
+  const trocarStatus = useCallback((status: OrderStatus | 'ALL') => {
+    // Atualizacao atomica: setar o status e zerar a pagina no mesmo updater
+    // (dois setSearchParams seguidos no mesmo evento partem do mesmo valor).
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (status === 'ALL') next.delete('status');
+      else next.set('status', status);
+      next.delete('page');
+      return next;
+    }, { replace: true });
+  }, [setSearchParams]);
 
   const setCurrentPage = useCallback((updater: number | ((prev: number) => number)) => {
     const nextItem = typeof updater === 'function' ? updater(currentPage) : updater;
@@ -104,11 +132,21 @@ export function OrdersPage() {
   // montado (so o Dialog fica fechado) para a animacao de saida nao ser cortada.
   const [detailJaAberto, setDetailJaAberto] = useState(false);
   const [novoJaAberto, setNovoJaAberto] = useState(false);
+  const pedidoAvisado = useRef<string | null>(null);
   const abrirDetalhe = useCallback((o: Order) => {
     setSelectedOrder(o);
     setDetailJaAberto(true);
     setDetailModalOpen(true);
-  }, []);
+    // Grava o id na URL para F5 e link compartilhado reabrirem o mesmo pedido.
+    abrirPedido(o.id);
+  }, [abrirPedido]);
+  const fecharDetalhe = useCallback((aberto: boolean) => {
+    setDetailModalOpen(aberto);
+    if (!aberto) {
+      setSelectedOrder(null);
+      fecharPedido();
+    }
+  }, [fecharPedido]);
   const abrirNovoPedido = useCallback(() => {
     setNovoJaAberto(true);
     setNewOrderDialogOpen(true);
@@ -119,6 +157,15 @@ export function OrdersPage() {
     document.addEventListener('lalamove:novo-pedido', abrirNovoPedido);
     return () => document.removeEventListener('lalamove:novo-pedido', abrirNovoPedido);
   }, [abrirNovoPedido]);
+  // UX-148: `?novo=1` abre o dialog. Fechar limpa o parametro para que um F5
+  // (ou Voltar) nao reabra a tela de criacao sozinho.
+  useEffect(() => {
+    if (novoParam !== '1') return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setNovoJaAberto(true);
+    setNewOrderDialogOpen(true);
+    setNovoParam('');
+  }, [novoParam, setNovoParam]);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
   const queryClient = useQueryClient();
@@ -133,20 +180,36 @@ export function OrdersPage() {
     setLastUpdated(new Date());
   }, [queryClient]);
 
-  // UX-146: a busca global manda `?highlight=<id>` para cá. Sem isto o resultado
-  // caía na lista sem abrir nada. Abre o detalhe assim que o pedido aparece na
-  // página carregada e limpa o parâmetro para não reabrir a cada render.
+  // UX-146/UX-147: a busca global manda `?highlight=<id>` para cá. Vira
+  // `?pedido=<id>` (id em estado, não objeto parcial) e o `usePedidoPorId`
+  // abaixo busca o registro completo — na página carregada ou fora dela.
   useEffect(() => {
-    if (!highlightId || !ordersData) return;
-    const alvo = ordersData.orders?.find((o) => o.id === highlightId);
-    if (!alvo) return;
-    // Regra desligada: o modal e estado da UI aberto em reacao a URL (?highlight=),
-    // nao ha sistema externo para sincronizar aqui.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    abrirDetalhe(alvo);
+    if (!highlightId) return;
+    abrirPedido(highlightId);
     clearHighlight();
-  }, [highlightId, ordersData, abrirDetalhe, clearHighlight]);
+  }, [highlightId, abrirPedido, clearHighlight]);
 
+  // O detalhe é dirigido pela URL: enquanto `?pedido=` existir, o modal mostra
+  // o registro completo (da página carregada ou buscado no banco).
+  const { pedido: pedidoDaUrl, buscando: buscandoPedido, naoEncontrado: pedidoNaoEncontrado } =
+    usePedidoPorId(pedidoId, ordersData?.orders);
+
+  useEffect(() => {
+    if (!pedidoDaUrl) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSelectedOrder(pedidoDaUrl);
+    setDetailJaAberto(true);
+    setDetailModalOpen(true);
+  }, [pedidoDaUrl]);
+
+  useEffect(() => {
+    if (!pedidoId || !pedidoNaoEncontrado || pedidoAvisado.current === pedidoId) return;
+    pedidoAvisado.current = pedidoId;
+    toast.error('Pedido não encontrado', {
+      description: 'O link aponta para um pedido que não existe mais neste sistema.',
+    });
+    fecharPedido();
+  }, [pedidoId, pedidoNaoEncontrado, fecharPedido]);
   // A busca é feita no banco (useRecentOrders), que pagina de 20 em 20: filtrar
   // de novo aqui esconderia pedidos de outras páginas.
   const filteredOrders = orders;
@@ -340,7 +403,7 @@ export function OrdersPage() {
               <div className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-none">
                 {['ALL', 'PENDING', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED'].map((status) => (
                   <Button key={status} variant={statusFilter === status ? 'gradient' : 'outline'} size="sm"
-                    onClick={() => setStatusFilter(status as OrderStatus | 'ALL')}
+                    onClick={() => trocarStatus(status as OrderStatus | 'ALL')}
                     className={cn("shrink-0 h-8 px-2.5 sm:px-3 text-xs sm:text-sm", statusFilter !== status ? 'bg-secondary/50' : '')}
                   >
                     {status === 'ALL' ? 'Todos' : statusConfig[status as OrderStatus].label}
@@ -395,9 +458,10 @@ export function OrdersPage() {
 
         {detailJaAberto && (
           <Suspense fallback={<DialogSkeleton rotulo="Carregando detalhes do pedido" />}>
-            <OrderDetailModal order={selectedOrder} open={detailModalOpen} onOpenChange={setDetailModalOpen} />
+            <OrderDetailModal order={selectedOrder} open={detailModalOpen} onOpenChange={fecharDetalhe} />
           </Suspense>
         )}
+        {buscandoPedido && <DialogSkeleton rotulo="Buscando o pedido do link" />}
         <FetchOrderDialog open={fetchDialogOpen} onOpenChange={setFetchDialogOpen} onSuccess={handleRefresh} />
         <ImportCSVDialog open={importDialogOpen} onOpenChange={setImportDialogOpen} onSuccess={handleRefresh} />
         {novoJaAberto && (

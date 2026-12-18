@@ -143,7 +143,17 @@ export function useCommandPaletteSearch() {
 
   const handleSelectResult = useCallback((path: string, searchQuery?: string) => {
     if (searchQuery) saveRecentSearch(searchQuery);
-    navigateTo(path);
+    // UX-151: o termo digitado vai junto (`?q=`) para a tela de destino filtrar
+    // a lista e o link continuar reproduzindo a busca. `?highlight=` e mantido.
+    const termo = searchQuery?.trim();
+    let destino = path;
+    if (termo) {
+      const [caminho, queryString = ''] = path.split('?');
+      const params = new URLSearchParams(queryString);
+      if (!params.has('q')) params.set('q', termo);
+      destino = `${caminho}?${params.toString()}`;
+    }
+    navigateTo(destino);
   }, [navigateTo]);
 
   const handleToggleTheme = useCallback(() => { themeToggle(); setOpen(false); }, [themeToggle]);

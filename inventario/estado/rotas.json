@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 17,
     "itens_de_menu": 46,
-    "hooks_distintos": 219,
+    "hooks_distintos": 223,
     "problemas": 0
   },
   "rotas": [
@@ -225,7 +225,7 @@
         "papel_efetivo": "operator",
         "badge": "alerts"
       },
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 34,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -233,6 +233,10 @@
         },
         {
           "nome": "useAlertActions",
+          "arquivo": "src/hooks/useActiveAlerts.ts"
+        },
+        {
+          "nome": "useAlertaPorId",
           "arquivo": "src/hooks/useActiveAlerts.ts"
         },
         {
@@ -260,8 +264,16 @@
           "arquivo": "src/hooks/useHighlightParam.ts"
         },
         {
+          "nome": "useOverlayParam",
+          "arquivo": "src/hooks/useOverlayParam.ts"
+        },
+        {
           "nome": "usePushNotifications",
           "arquivo": "src/hooks/usePushNotifications.ts"
+        },
+        {
+          "nome": "useSearchParamsState",
+          "arquivo": "src/hooks/useSearchParamsState.ts"
         },
         {
           "nome": "useSoundSettings",
@@ -708,7 +720,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 38,
+      "arquivos_lidos": 40,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -765,6 +777,10 @@
         {
           "nome": "useListaProgressiva",
           "arquivo": "src/hooks/useListaProgressiva.ts"
+        },
+        {
+          "nome": "useOverlayParam",
+          "arquivo": "src/hooks/useOverlayParam.ts"
         },
         {
           "nome": "usePermissions",
@@ -1079,7 +1095,7 @@
         "papel_efetivo": "operator",
         "badge": "incidents"
       },
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useCreateIncident",
@@ -1098,12 +1114,20 @@
           "arquivo": "src/hooks/useFuseSearch.ts"
         },
         {
+          "nome": "useIncidentById",
+          "arquivo": "src/hooks/useIncidents.ts"
+        },
+        {
           "nome": "useIncidentCounts",
           "arquivo": "src/hooks/useIncidents.ts"
         },
         {
           "nome": "useIncidents",
           "arquivo": "src/hooks/useIncidents.ts"
+        },
+        {
+          "nome": "useOverlayParam",
+          "arquivo": "src/hooks/useOverlayParam.ts"
         },
         {
           "nome": "useResolveIncident",
@@ -1723,7 +1747,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 53,
+      "arquivos_lidos": 55,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1778,6 +1802,14 @@
           "arquivo": "src/components/orders/newOrder/useOrderSubmission.ts"
         },
         {
+          "nome": "useOverlayParam",
+          "arquivo": "src/hooks/useOverlayParam.ts"
+        },
+        {
+          "nome": "usePedidoPorId",
+          "arquivo": "src/hooks/useRecentOrders.ts"
+        },
+        {
           "nome": "usePermissions",
           "arquivo": "src/hooks/usePermissions.ts"
         },
@@ -1788,6 +1820,10 @@
         {
           "nome": "useRecentOrders",
           "arquivo": "src/hooks/useRecentOrders.ts"
+        },
+        {
+          "nome": "useSearchParamsState",
+          "arquivo": "src/hooks/useSearchParamsState.ts"
         }
       ],
       "buckets": [],
@@ -3237,6 +3273,12 @@
         "/settings"
       ]
     },
+    "useAlertaPorId": {
+      "arquivo": "src/hooks/useActiveAlerts.ts",
+      "rotas": [
+        "/alerts"
+      ]
+    },
     "useAlertsRealtime": {
       "arquivo": "src/hooks/useRealtimeSubscriptions.ts",
       "rotas": [
@@ -3758,6 +3800,12 @@
         "/settings/uapi"
       ]
     },
+    "useIncidentById": {
+      "arquivo": "src/hooks/useIncidents.ts",
+      "rotas": [
+        "/incidents"
+      ]
+    },
     "useIncidentCounts": {
       "arquivo": "src/hooks/useIncidents.ts",
       "rotas": [
@@ -4070,10 +4118,25 @@
         "/orders"
       ]
     },
+    "useOverlayParam": {
+      "arquivo": "src/hooks/useOverlayParam.ts",
+      "rotas": [
+        "/alerts",
+        "/drivers",
+        "/incidents",
+        "/orders"
+      ]
+    },
     "usePasswordResetActions": {
       "arquivo": "src/hooks/usePasswordResetActions.ts",
       "rotas": [
         "/password-reset-approvals"
+      ]
+    },
+    "usePedidoPorId": {
+      "arquivo": "src/hooks/useRecentOrders.ts",
+      "rotas": [
+        "/orders"
       ]
     },
     "usePedidosParaPrevia": {
@@ -4296,12 +4359,14 @@
     "useSearchParamsState": {
       "arquivo": "src/hooks/useSearchParamsState.ts",
       "rotas": [
+        "/alerts",
         "/approvals",
         "/bitrix24",
         "/contacts",
         "/drivers",
         "/map-tools",
         "/notification-history",
+        "/orders",
         "/preferences",
         "/rate-limiting",
         "/reports",

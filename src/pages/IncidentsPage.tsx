@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
 import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
@@ -6,6 +6,7 @@ import { AlertTriangle, CheckCircle2, Clock, Filter, Loader2, Plus, XCircle } fr
 import {
   useIncidents,
   useIncidentCounts,
+  useIncidentById,
   useCreateIncident,
   useResolveIncident,
   useDeleteIncident,
@@ -25,6 +26,8 @@ import { IncidentMobileList } from './incidents/IncidentMobileList';
 import { IncidentDesktopTable } from './incidents/IncidentDesktopTable';
 import { Card, CardContent } from '@/components/ui/card';
 import { qk } from '@/lib/queryKeys';
+import { useOverlayParam } from '@/hooks/useOverlayParam';
+import { toast } from 'sonner';
 
 export function IncidentsPage() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -49,6 +52,45 @@ export function IncidentsPage() {
   const deleteMutation = useDeleteIncident();
   const updateMutation = useUpdateIncident();
   const queryClient = useQueryClient();
+
+  // UX-149: `?incidente=<id>` abre o incidente (formulario de detalhe/edicao)
+  // direto pelo link. Se o id nao estiver na lista carregada, busca no banco.
+  const [incidenteId, abrirIncidente, fecharIncidente] = useOverlayParam('incidente');
+  const incidenteNaLista = useMemo(
+    () => (incidenteId ? (incidents || []).find((i) => i.id === incidenteId) ?? null : null),
+    [incidenteId, incidents],
+  );
+  const { data: incidenteDoBanco } = useIncidentById(
+    incidenteId && !incidenteNaLista ? incidenteId : null,
+  );
+  const incidenteDaUrl = incidenteNaLista ?? incidenteDoBanco ?? null;
+  useEffect(() => {
+    if (!incidenteDaUrl) return;
+    // Regra desligada: o dialogo e estado da UI aberto em reacao a URL (?incidente=),
+    // nao ha sistema externo para sincronizar aqui.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setEditingIncident(incidenteDaUrl);
+  }, [incidenteDaUrl]);
+  const incidenteNaoEncontrado =
+    Boolean(incidenteId) && !incidenteNaLista && incidenteDoBanco === null;
+  const incidenteAvisado = useRef<string | null>(null);
+  useEffect(() => {
+    if (!incidenteNaoEncontrado || incidenteAvisado.current === incidenteId) return;
+    incidenteAvisado.current = incidenteId;
+    toast.error('Incidente não encontrado', {
+      description: 'O link aponta para um incidente que não existe mais neste sistema.',
+    });
+    fecharIncidente();
+  }, [incidenteId, incidenteNaoEncontrado, fecharIncidente]);
+
+  const abrirDetalheIncidente = useCallback((incident: Incident) => {
+    setEditingIncident(incident);
+    abrirIncidente(incident.id);
+  }, [abrirIncidente]);
+  const fecharDetalheIncidente = useCallback(() => {
+    setEditingIncident(null);
+    fecharIncidente();
+  }, [fecharIncidente]);
 
   const handleRefresh = useCallback(async () => {
     setIsRefreshing(true);
@@ -308,7 +350,7 @@ export function IncidentsPage() {
             incidents={filteredIncidents}
             searchQuery={searchQuery}
             onResolve={openResolveDialog}
-            onEdit={setEditingIncident}
+            onEdit={abrirDetalheIncidente}
             onDelete={(id) => deleteMutation.mutate(id)}
           />
         </div>
@@ -318,7 +360,7 @@ export function IncidentsPage() {
           <IncidentDesktopTable
             incidents={filteredIncidents}
             onResolve={openResolveDialog}
-            onEdit={setEditingIncident}
+            onEdit={abrirDetalheIncidente}
             onDelete={(id) => deleteMutation.mutate(id)}
           />
         </div>
@@ -340,12 +382,12 @@ export function IncidentsPage() {
         />
         <EditIncidentDialog
           incident={editingIncident}
-          onOpenChange={(open) => { if (!open) setEditingIncident(null); }}
+          onOpenChange={(open) => { if (!open) fecharDetalheIncidente(); }}
           onSave={(data) => {
             if (!editingIncident) return;
             updateMutation.mutate(
               { id: editingIncident.id, data },
-              { onSuccess: () => setEditingIncident(null) },
+              { onSuccess: () => fecharDetalheIncidente() },
             );
           }}
           isPending={updateMutation.isPending}
