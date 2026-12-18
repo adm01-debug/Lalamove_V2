@@ -25,7 +25,7 @@ describe('Header — ruido da faixa superior (UX-089)', () => {
       </MemoryRouter>,
     );
     expect(container.querySelector('.lucide-sparkles')).toBeNull();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Pedidos');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Pedidos');
   });
 
   it('mantem poucos alvos de clique que nao navegam', () => {
