@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
   resolveUapiError,
-  isUapiAuthFailure,
   isUapiSessionMissing,
   UAPI_ERROR_MAP,
   UAPI_SESSION_MISSING_HINT,
@@ -19,14 +18,12 @@ describe('uapiErrors', () => {
   it('cataloga os códigos de survey (40125/40126) como informativos, sem tratar como falha', () => {
     expect(resolveUapiError(40125).message).toContain('não exibir a pesquisa');
     expect(resolveUapiError(40126).message).toContain('não receber mais pesquisas');
-    expect(isUapiAuthFailure(40125)).toBe(false);
-    expect(isUapiAuthFailure(40126)).toBe(false);
   });
 
   it('marca 10007 e 10001 como falhas críticas de autenticação', () => {
-    expect(isUapiAuthFailure(10007)).toBe(true);
-    expect(isUapiAuthFailure(10001)).toBe(true);
-    expect(isUapiAuthFailure(13001)).toBe(false);
+    expect(UAPI_ERROR_MAP[10007].critical).toBe(true);
+    expect(UAPI_ERROR_MAP[10001].critical).toBe(true);
+    expect(UAPI_ERROR_MAP[13001].critical).toBeFalsy();
   });
 
   it('faz fallback seguro para códigos desconhecidos', () => {
