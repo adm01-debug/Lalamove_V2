@@ -105,7 +105,7 @@ export function DeliveryMetricsPage() {
           <Table><TableHeader><TableRow>
             <TableHead>Motorista</TableHead><TableHead className="text-center">Total</TableHead>
             <TableHead className="text-center"><div className="flex items-center justify-center gap-1"><CheckCircle2 className="w-4 h-4 text-success" />OK</div></TableHead>
-            <TableHead className="text-center"><div className="flex items-center justify-center gap-1"><XCircle className="w-4 h-4 text-destructive" />Cancel</div></TableHead>
+            <TableHead className="text-center"><div className="flex items-center justify-center gap-1"><XCircle className="w-4 h-4 text-destructive" />Cancel.</div></TableHead>
             <TableHead className="text-center">Taxa</TableHead><TableHead className="text-center"><div className="flex items-center justify-center gap-1"><Clock className="w-4 h-4" />Tempo</div></TableHead>
             <TableHead className="text-center">Rating</TableHead><TableHead className="text-center">Risco</TableHead>
           </TableRow></TableHeader>
