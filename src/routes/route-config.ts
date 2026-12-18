@@ -101,6 +101,13 @@ function paiDoPath(path: string): string | undefined {
  */
 const PAIS_FORA_DO_PREFIXO: Record<string, string> = {
   '/alert-configurations': '/alerts',
+  // UX-016 (item 460): telas de URL plana que pertencem a uma tela-mae. Sem o
+  // pai declarado o Voltar e a trilha caem na rota anterior em vez de subir.
+  '/notification-history': '/alerts',
+  '/delivery-metrics': '/metrics',
+  '/risk-rules': '/approvals',
+  '/password-reset-approvals': '/profile',
+  '/lalamove-quota': '/lalamove-operacoes',
 };
 
 export const routeConfig: RouteConfig[] = [

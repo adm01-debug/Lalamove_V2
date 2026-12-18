@@ -10,6 +10,7 @@ import {
   rotaPorPath,
   cadeiaDeAncestrais,
   ALIASES_DE_ROTA,
+  destinoDeVoltar,
 } from '../route-config';
 import { sectionConfig } from '@/components/ui/breadcrumb-config';
 
