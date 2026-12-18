@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { OrdersTable } from '../OrdersTable';
 import type { Alert, Order, OrderStatus, VehicleType } from '@/types';
 
@@ -119,5 +119,18 @@ describe('OrdersTable - selo de Guardian', () => {
       />,
     );
     expect(screen.queryByText('Motorista Parado')).toBeNull();
+  });
+});
+
+describe('OrdersTable - acessibilidade da linha (FE-116)', () => {
+  it('a linha da tabela recebe foco e alterna a selecao com Enter/Espaco', () => {
+    render(<OrdersTable orders={[pedido({ status: 'MATCHED', vehicleType: 'CAR' })]} />);
+    const linha = screen.getByText('LM-1').closest('tr');
+    expect(linha).not.toBeNull();
+    expect(linha?.tabIndex).toBe(0);
+    fireEvent.keyDown(linha!, { key: 'Enter' });
+    expect(linha?.getAttribute('aria-selected')).toBe('true');
+    fireEvent.keyDown(linha!, { key: ' ' });
+    expect(linha?.getAttribute('aria-selected')).toBe('false');
   });
 });
