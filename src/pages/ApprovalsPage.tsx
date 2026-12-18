@@ -468,7 +468,7 @@ export function ApprovalsPage() {
         </motion.div>
 
         {/* Stats */}
-        <motion.div className="grid grid-cols-4 gap-2 sm:gap-4" variants={containerVariants}>
+        <motion.div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-4" variants={containerVariants}>
           {statsCards.map((stat, index) => {
             const tone = STAT_TONES[stat.tone] ?? STAT_TONES.warning;
             return (
