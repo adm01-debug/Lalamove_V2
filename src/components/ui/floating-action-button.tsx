@@ -4,9 +4,6 @@ import { Plus, X, GripVertical } from 'lucide-react';
 import { Button } from './button';
 import type { LucideIcon } from 'lucide-react';
 
-// Re-export variant FABs from dedicated file
-export { ExtendedFAB, MiniFAB, SpeedDialFAB } from './fab-variants';
-
 interface FABAction {
   icon: LucideIcon;
   label: string;
