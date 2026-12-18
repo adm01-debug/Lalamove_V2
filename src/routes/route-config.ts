@@ -143,13 +143,29 @@ export function cadeiaDeAncestrais(path: string): string[] {
  * anterior, vai para o inicio. Nunca `navigate(-1)` cego.
  */
 export function destinoDeVoltar(pathname: string, previous: string | null): string {
-  const pai = rotaPorPath(pathname)?.parent;
-  if (pai) return pai;
+  const rota = rotaPorPath(pathname);
+  const pai = rota?.parent;
+  if (pai && pai !== pathname) return pai;
   // UX-034: `previous` guarda a URL inteira para o Voltar devolver os filtros
   // aplicados; a comparacao de "mesma tela" usa so o caminho.
   const caminhoAnterior = previous?.split('?')[0];
   if (previous && caminhoAnterior !== pathname) return previous;
+  // Item 470: tela sem pai, aberta por link direto, volta para a primeira tela
+  // da sua secao no menu (ex.: /incidents -> /approvals) em vez do inicio.
+  const secao = rota?.section ? rotaDaSecao(rota.section) : undefined;
+  if (secao && secao !== pathname) return secao;
   return '/';
+}
+
+/** Primeira tela do menu de cada secao — o "inicio" daquela secao. */
+const ROTA_DA_SECAO: Record<string, string> = Object.fromEntries(
+  menuCategories
+    .filter((categoria) => categoria.items.length > 0)
+    .map((categoria) => [categoria.label, categoria.items[0].path]),
+);
+
+export function rotaDaSecao(section: string): string | undefined {
+  return ROTA_DA_SECAO[section];
 }
 
 /**
