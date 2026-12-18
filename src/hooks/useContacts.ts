@@ -22,14 +22,31 @@ export type ContactKind = Contact['kind'];
 
 const CONTACTS_QUERY_KEY = ['contacts'] as const;
 
+/**
+ * Item 135: o PostgREST corta a resposta em 1000 linhas sem devolver erro, e o
+ * `.limit(500)` fixo deixava o contato mais antigo — o que mais se reusa num
+ * orcamento — fora da busca. Pagina ate o fim; o teto de paginas protege
+ * contra laco infinito se o servidor ignorar o `range`.
+ */
+const CONTACTS_PAGE_SIZE = 1000;
+const CONTACTS_MAX_PAGES = 50;
+
 async function fetchContacts(): Promise<Contact[]> {
-  const { data, error } = await supabase
-    .from('contacts')
-    .select('address,created_at,id,kind,last_used_at,name,owner_id,phone_e164,updated_at,usage_count')
-    .order('last_used_at', { ascending: false })
-    .limit(500);
-  if (error) throw error;
-  return (data ?? []) as Contact[];
+  const todos: Contact[] = [];
+  for (let pagina = 0; pagina < CONTACTS_MAX_PAGES; pagina++) {
+    const inicio = pagina * CONTACTS_PAGE_SIZE;
+    const { data, error } = await supabase
+      .from('contacts')
+      .select('address,created_at,id,kind,last_used_at,name,owner_id,phone_e164,updated_at,usage_count')
+      .order('last_used_at', { ascending: false })
+      .order('id', { ascending: true })
+      .range(inicio, inicio + CONTACTS_PAGE_SIZE - 1);
+    if (error) throw error;
+    const lote = (data ?? []) as Contact[];
+    todos.push(...lote);
+    if (lote.length < CONTACTS_PAGE_SIZE) break;
+  }
+  return todos;
 }
 
 export function useContacts() {
