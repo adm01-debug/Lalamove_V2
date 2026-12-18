@@ -10,7 +10,7 @@ export type GeoSettingProvider = GeoProviderName | 'auto' | 'off';
 /** Funções do domínio geo (espelha o CHECK de `geo_settings.function`). */
 export type GeoFunction =
   | 'tiles' | 'autocomplete' | 'geocode' | 'reverse' | 'route'
-  | 'matrix' | 'static' | 'snap' | 'validate' | 'isochrone' | 'optimization' | 'tilequery';
+  | 'matrix' | 'static' | 'snap' | 'isochrone' | 'optimization' | 'tilequery';
 
 export interface GeoSettingRow {
   function: GeoFunction;

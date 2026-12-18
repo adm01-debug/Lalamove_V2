@@ -21,7 +21,6 @@ export type GeoFunction =
   | 'matrix'
   | 'static'
   | 'snap'
-  | 'validate'
   | 'isochrone'
   | 'optimization'
   | 'tilequery';
