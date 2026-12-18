@@ -15,7 +15,7 @@ const root = document.documentElement;
 const limparDataset = () => {
   delete root.dataset.reducedMotion;
   delete root.dataset.highContrast;
-  delete root.dataset.largerText;
+  delete root.dataset.fontSize;
   delete root.dataset.focusIndicators;
 };
 
@@ -28,12 +28,12 @@ describe('applyAccessibility na abertura do app (QA-154)', () => {
   it('aplica o que esta salvo sem a tela de preferencias montada', () => {
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ reducedMotion: 'on', highContrast: true, largerText: true, focusIndicators: false }),
+      JSON.stringify({ reducedMotion: 'on', highContrast: true, fontSize: 'large', focusIndicators: false }),
     );
     applyAccessibility();
     expect(root.dataset.reducedMotion).toBe('on');
     expect(root.dataset.highContrast).toBe('true');
-    expect(root.dataset.largerText).toBe('true');
+    expect(root.dataset.fontSize).toBe('large');
     expect(root.dataset.focusIndicators).toBe('false');
   });
 
@@ -41,7 +41,7 @@ describe('applyAccessibility na abertura do app (QA-154)', () => {
     applyAccessibility();
     expect(root.dataset.reducedMotion).toBeUndefined();
     expect(root.dataset.highContrast).toBe('false');
-    expect(root.dataset.largerText).toBe('false');
+    expect(root.dataset.fontSize).toBe('medium');
     expect(root.dataset.focusIndicators).toBe('true');
   });
 
@@ -53,9 +53,36 @@ describe('applyAccessibility na abertura do app (QA-154)', () => {
 
   it('o hook continua aplicando enquanto a tela de preferencias edita', () => {
     const { result } = renderHook(() => useAccessibilitySettings());
-    act(() => result.current.update('largerText', true));
-    expect(root.dataset.largerText).toBe('true');
-    expect(getAccessibilitySettings().largerText).toBe(true);
+    act(() => result.current.update('fontSize', 'large'));
+    expect(root.dataset.fontSize).toBe('large');
+    expect(getAccessibilitySettings().fontSize).toBe('large');
+  });
+
+  it('item 233: os tres tamanhos de fonte viram data-font-size no html', () => {
+    for (const tamanho of ['small', 'medium', 'large'] as const) {
+      applyAccessibility({ ...DEFAULT_ACCESSIBILITY_SETTINGS, fontSize: tamanho });
+      expect(root.dataset.fontSize).toBe(tamanho);
+    }
+  });
+
+  it('item 233: quem tinha o antigo Texto maior salvo continua em fonte grande', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ largerText: true }));
+    expect(getAccessibilitySettings().fontSize).toBe('large');
+    applyAccessibility();
+    expect(root.dataset.fontSize).toBe('large');
+  });
+
+  it('item 233: valor invalido salvo cai em medio', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ fontSize: 'gigante' }));
+    expect(getAccessibilitySettings().fontSize).toBe('medium');
+  });
+
+  it('item 233: o CSS tem regra para os tres tamanhos e nao usa mais data-larger-text', () => {
+    const css = readFileSync(join(process.cwd(), 'src/index.css'), 'utf8');
+    expect(css).toContain("html[data-font-size='small']");
+    expect(css).toContain("html[data-font-size='medium']");
+    expect(css).toContain("html[data-font-size='large']");
+    expect(css).not.toContain('data-larger-text');
   });
 
   it('main.tsx chama applyAccessibility antes de montar o React', () => {
