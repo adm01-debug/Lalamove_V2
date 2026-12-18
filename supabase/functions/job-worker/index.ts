@@ -6,7 +6,12 @@
 // ============================================================================
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.3';
-import { logger } from '../_shared/logger.ts';
+import { logger, comRequestId, requestIdAtual } from '../_shared/logger.ts';
+import {
+  headersComRequestId,
+  requestIdDoJob,
+  requestIdFrom,
+} from '../_shared/request-id.ts';
 import {
   errorResponse,
   parseJsonBody,
@@ -73,6 +78,7 @@ function internalLogger(level: 'info' | 'warn' | 'error', message: string, metad
     timestamp,
     level,
     message,
+    ...(requestIdAtual() ? { request_id: requestIdAtual() } : {}),
     ...metadata
   };
   
@@ -94,7 +100,8 @@ async function processWebhook(supabase: any, payload: any): Promise<any> {
   
   // Chamar Edge Function evaluate-driver
   const { data, error } = await supabase.functions.invoke('evaluate-driver', {
-    body: payload
+    body: payload,
+    headers: headersComRequestId(requestIdAtual()),
   });
   
   if (error) throw error;
@@ -136,7 +143,8 @@ async function processNotification(supabase: any, payload: any): Promise<any> {
 
   // Chamar Edge Function send-notification
   const { data, error } = await supabase.functions.invoke('send-notification', {
-    body: payload
+    body: payload,
+    headers: headersComRequestId(requestIdAtual()),
   });
   
   if (error) throw error;
@@ -153,7 +161,8 @@ async function processEvaluation(supabase: any, payload: any): Promise<any> {
       driverId: payload.driverId,
       orderId: payload.orderId,
       ...payload
-    }
+    },
+    headers: headersComRequestId(requestIdAtual()),
   });
   
   if (error) throw error;
@@ -295,6 +304,7 @@ async function processChannelNotification(
 
   const { data, error } = await supabase.functions.invoke('send-notification', {
     body: notificationBody,
+    headers: headersComRequestId(requestIdAtual()),
   });
 
   if (error) throw error;
@@ -308,7 +318,10 @@ async function processChannelNotification(
 
 /** Resposta JSON de uma edge function invocada por dentro do worker. */
 async function invokeEdge(supabase: any, fn: string, body: Record<string, unknown>): Promise<any> {
-  const { data, error } = await supabase.functions.invoke(fn, { body });
+  const { data, error } = await supabase.functions.invoke(fn, {
+    body,
+    headers: headersComRequestId(requestIdAtual()),
+  });
   if (error) {
     // FunctionsHttpError guarda o corpo do erro em context — sem isso o log fica "non-2xx".
     let detail = error.message ?? String(error);
@@ -1427,6 +1440,10 @@ Deno.serve(async (req: Request) => {
   const semPermissao = await requireCronCaller(req);
   if (semPermissao) return semPermissao;
 
+  // AT-14: id do job (metadata.request_id ou o proprio uuid da linha) vira o
+  // request-id das edges invocadas por ele — o log do envio volta ate o clique.
+  let requestId = requestIdFrom(req);
+
   try {
     
     // Contrato de entrada (422 no formato único + versão v1/v2). O contrato
@@ -1466,6 +1483,7 @@ Deno.serve(async (req: Request) => {
     }
 
     const jobPayload = contract.data as JobPayload;
+    requestId = requestIdDoJob(jobPayload.metadata, jobPayload.jobId);
     
     internalLogger('info', 'Job worker invoked', {
       jobId: jobPayload.jobId,
@@ -1473,7 +1491,7 @@ Deno.serve(async (req: Request) => {
     });
     
     // Processar job
-    const result = await processJob(jobPayload);
+    const result = await comRequestId(requestId, () => processJob(jobPayload));
     
     return new Response(
       JSON.stringify(result),
@@ -1481,6 +1499,7 @@ Deno.serve(async (req: Request) => {
         status: result.success ? 200 : 500,
         headers: {
           'Content-Type': 'application/json',
+          'x-request-id': requestId,
           ...corsFor(req),
         }
       }
@@ -1497,6 +1516,7 @@ Deno.serve(async (req: Request) => {
         status: 500,
         headers: {
           'Content-Type': 'application/json',
+          'x-request-id': requestId,
           ...corsFor(req),
         }
       }

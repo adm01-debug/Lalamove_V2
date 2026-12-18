@@ -8,7 +8,8 @@
  * motorista ja usava — e o `processNotification` do job-worker repassa o
  * payload inteiro para `send-notification`.
  */
-import { logger } from '../_shared/logger.ts';
+import { logger, requestIdAtual } from '../_shared/logger.ts';
+import { acceptRequestId } from '../_shared/request-id.ts';
 
 export type NotificacaoParaFila = {
   alertId: string;
@@ -20,6 +21,8 @@ export type NotificacaoParaFila = {
   orderId?: string | null;
   recipients?: Array<{ role: string; channel: string; to: string }>;
   event?: string;
+  /** AT-14: request-id do clique/webhook que originou o aviso. */
+  requestId?: string | null;
 };
 
 export type ResultadoDaFila =
@@ -53,6 +56,9 @@ export async function enfileirarNotificacao(
   supabase: any,
   n: NotificacaoParaFila,
 ): Promise<ResultadoDaFila> {
+  // AT-14: o request-id do clique/webhook viaja no metadata do job; o
+  // job-worker o devolve ao send-notification, que o escreve nos logs.
+  const requestId = acceptRequestId(n.requestId) ?? acceptRequestId(requestIdAtual());
   const { data, error } = await supabase.rpc('add_job', {
     p_type: 'notification',
     p_payload: payloadDoJob(n),
@@ -61,7 +67,11 @@ export async function enfileirarNotificacao(
     p_priority: 5,
     p_max_attempts: 3,
     p_dedup_key: `notification:${n.alertId}`,
-    p_metadata: { source: 'lalamove-webhook', event: n.event ?? null },
+    p_metadata: {
+      source: 'lalamove-webhook',
+      event: n.event ?? null,
+      ...(requestId ? { request_id: requestId } : {}),
+    },
   });
 
   if (error) {

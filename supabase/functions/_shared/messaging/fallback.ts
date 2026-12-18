@@ -63,6 +63,8 @@ export interface FallbackJobParams {
   text: string;
   fallbackAfterMin: number;
   now: Date;
+  /** AT-14: request-id a propagar para o job de fallback. */
+  requestId?: string | null;
 }
 
 export interface FallbackJobRow {
@@ -104,6 +106,7 @@ export function buildFallbackJob(params: FallbackJobParams): FallbackJobRow {
       source: "notify-driver:fallback",
       after_min: params.fallbackAfterMin,
       scheduled_from: params.now.toISOString(),
+      ...(params.requestId ? { request_id: params.requestId } : {}),
     },
   };
 }

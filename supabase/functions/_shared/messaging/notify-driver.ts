@@ -33,6 +33,7 @@ import { smsSegments } from "../channels/sms.ts";
 import { maskPhone } from "../phone.ts";
 import { zappChannelFromEnv } from "../channels/zapp.ts";
 import { smsChannelFromEnv } from "../channels/sms.ts";
+import { requestIdAtual } from "../logger.ts";
 
 export interface MessagingClient extends ReadClient {
   // deno-lint-ignore no-explicit-any
@@ -49,6 +50,8 @@ export interface NotifyDriverRequest {
   seq?: number;
   /** Etapa 103: template fixo do evento (M3 no mesmo DRIVER_ASSIGNED do M1). */
   templateKey?: string;
+  /** AT-14: request-id da requisicao que originou o aviso (fallback herda). */
+  requestId?: string;
 }
 
 export interface NotifyDriverResult {
@@ -371,6 +374,7 @@ async function scheduleFallback(
       text: params.text as string,
       fallbackAfterMin: params.settings.smsFallbackAfterMin,
       now: params.now,
+      requestId: params.req.requestId ?? requestIdAtual(),
     });
     const { error } = await supabase.from("job_queue").insert(job);
     // 23505 = o mesmo evento ja agendou o fallback (webhook repetido).
