@@ -40,22 +40,22 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
       <div className="flex items-center justify-between min-h-14 md:min-h-16 py-1 px-3 md:px-6 gap-2">
         {/* Left section: Menu + Title */}
         <div className="flex items-center gap-2 md:gap-3 min-w-0 flex-1">
-          {/* Mobile menu button */}
-          {onMenuClick && (
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={onMenuClick}
-              className="md:hidden h-10 w-10 shrink-0"
-              aria-label="Abrir menu"
-            >
-              <Menu className="w-5 h-5" />
-            </Button>
-          )}
-
           {/* Back Button & Title Section */}
           <div className="flex items-center gap-2 md:gap-4 min-w-0">
-            <BackButton variant="ghost" size="icon" className="h-10 w-10" />
+            <BackButton variant="ghost" size="icon" className="h-11 w-11 md:h-10 md:w-10" />
+
+            {/* Mobile menu button */}
+            {onMenuClick && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={onMenuClick}
+                className="md:hidden h-11 w-11 shrink-0"
+                aria-label="Abrir menu"
+              >
+                <Menu className="w-5 h-5" />
+              </Button>
+            )}
           <div className="flex items-center gap-2 md:gap-3 min-w-0 animate-fade-in">
             <div className="hidden sm:flex w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 via-accent/20 to-info/20 items-center justify-center border border-primary/20 shadow-lg shadow-primary/5 shrink-0">
               <Sparkles className="w-5 h-5 text-primary" />

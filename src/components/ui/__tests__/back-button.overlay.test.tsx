@@ -82,4 +82,18 @@ describe('BackButton + navegacao (UX-023/034)', () => {
     montarRota('/cache-status', 'Voltar para Configuracoes');
     expect(screen.getByRole('button', { name: /voltar para configuracoes/i })).toBeTruthy();
   });
+
+  // Itens 610 (UX-036) e 606 (UX-024).
+  it('sem rotulo visivel o botao anuncia o destino real, nao "pagina anterior"', () => {
+    montarRota('/cache-status');
+    const botao = screen.getByRole('button', { name: /voltar/i });
+    expect(botao.getAttribute('aria-label')).toBe('Voltar para Configurações');
+    expect(botao.getAttribute('aria-label')).not.toMatch(/página anterior/);
+  });
+
+  it('o botao declara o atalho de Voltar em aria-keyshortcuts', () => {
+    montarRota('/cache-status');
+    const botao = screen.getByRole('button', { name: /voltar/i });
+    expect(botao.getAttribute('aria-keyshortcuts')).toMatch(/^(Alt|Meta)\+ArrowLeft$/);
+  });
 });

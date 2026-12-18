@@ -25,6 +25,7 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { rotaPorPath, tituloDaRota } from '@/routes/route-config';
 import { NAVEGACAO_POR_LETRA, destinoDoAtalho } from '@/lib/shortcuts';
+import { ehAtalhoDeVoltar, temVoltar, useVoltarComAtalho } from '@/hooks/useVoltarComAtalho';
 
 // Item 239: o titulo/subtitulo de cada tela mora em `routes/route-config.ts`
 // (`TITULOS_DE_PAGINA`) junto com o restante do mapa de rotas; nao ha mais
@@ -42,6 +43,8 @@ function AppLayoutInterno() {
   // Item 278: troca de tela passa pelo provider, que pergunta antes de
   // descartar formulario nao salvo.
   const { sairPara } = useSaidaProtegida();
+  // Item 607 (UX-031): Alt+← (Cmd+← no macOS) faz o mesmo que o botao Voltar.
+  const voltarComAtalho = useVoltarComAtalho();
   const isMobile = useIsMobile();
   const config = tituloDaPagina(location.pathname);
   const fabRef = useRef<FloatingActionButtonRef>(null);
@@ -165,6 +168,14 @@ function AppLayoutInterno() {
       return;
     }
     
+    // Item 607: Voltar por teclado; tela raiz nao tem Voltar (UX-023).
+    if (ehAtalhoDeVoltar(e)) {
+      if (!temVoltar(location.pathname)) return;
+      e.preventDefault();
+      voltarComAtalho();
+      return;
+    }
+
     // Handle G + letter navigation
     if (gKeyPressed) {
       const key = e.key.toLowerCase();
@@ -228,7 +239,7 @@ function AppLayoutInterno() {
         fabRef.current?.close();
       }
     }
-  }, [fabOpen, fabActions, gKeyPressed, announce, sairPara, papelDoUsuario]);
+  }, [fabOpen, fabActions, gKeyPressed, announce, sairPara, papelDoUsuario, location.pathname, voltarComAtalho]);
 
   useEffect(() => {
     window.addEventListener('keydown', handleKeyDown);
