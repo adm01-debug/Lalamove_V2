@@ -3,6 +3,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Badge } from '@/components/ui/badge';
 import { ChevronRight, Clock } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Link } from 'react-router-dom';
+import { hrefDoPedido } from '@/lib/linksPedido';
 import { formatCurrency, formatTime } from '@/lib/format';
 import type { Order } from '@/types';
 import { getGuardianAlert, statusConfig, vehicleIcons, type OpenAlertsByOrder } from './config';
@@ -57,9 +59,14 @@ export function OrderCard({
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                <p className="font-mono text-xs sm:text-sm font-medium text-foreground truncate max-w-[100px] sm:max-w-none">
+                <Link
+                  to={hrefDoPedido(order)}
+                  onClick={(e) => e.stopPropagation()}
+                  className="font-mono text-xs sm:text-sm font-medium text-foreground truncate max-w-[100px] sm:max-w-none hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+                  title="Abrir o pedido (Ctrl+clique abre em nova aba)"
+                >
                   {order.internalOrderId || order.lalamoveId}
-                </p>
+                </Link>
                 <div className="flex gap-1">
                   <Badge
                     variant={status.variant}
