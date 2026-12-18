@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { exportToCSV, exportToJSON, exportToPDFText } from '@/lib/exportUtils';
 import { Button } from '@/components/ui/button';
@@ -17,6 +16,8 @@ import { ReportStatsCards } from './reports/ReportStatsCards';
 import { ReportOverviewTab } from './reports/ReportOverviewTab';
 import { ReportDriversTab } from './reports/ReportDriversTab';
 import { ReportDistributionTab } from './reports/ReportDistributionTab';
+
+const PERIODOS = ['7', '14', '30', '60', '90'] as const;
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -37,7 +38,9 @@ export function ReportsPage() {
   // reabrirem a mesma secao em vez de voltar sempre para a primeira.
   const [aba, setAba] = useSearchParamsState<string>('aba', 'overview', ['overview', 'drivers', 'distribution'] as const);
 
-  const [period, setPeriod] = useState('7');
+  // UX-151 (item 224): o periodo vive na URL (`?periodo=`), para o link copiado
+  // abrir no mesmo periodo em vez de voltar sempre para 7 dias.
+  const [period, setPeriod] = useSearchParamsState<string>('periodo', '7', PERIODOS);
   const {
     loading,
     refreshing,

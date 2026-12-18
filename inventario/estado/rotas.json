@@ -318,11 +318,15 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useAnalyticsData",
           "arquivo": "src/hooks/useAnalyticsData.ts"
+        },
+        {
+          "nome": "useSearchParamsState",
+          "arquivo": "src/hooks/useSearchParamsState.ts"
         }
       ],
       "buckets": [],
@@ -4442,6 +4446,7 @@
       "arquivo": "src/hooks/useSearchParamsState.ts",
       "rotas": [
         "/alerts",
+        "/analytics",
         "/approvals",
         "/bitrix24",
         "/contacts",

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import {
@@ -44,8 +43,11 @@ import {
 } from 'recharts';
 import { toast } from 'sonner';
 import { useAnalyticsData } from '@/hooks/useAnalyticsData';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { exportToCSV, exportToJSON, exportToPDFText } from '@/lib/exportUtils';
 import { toneClasses } from '@/lib/toneClasses';
+
+const PERIODOS = ['7', '14', '30', '90'] as const;
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -55,7 +57,8 @@ const itemVariants = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 
 
 export default function AnalyticsDashboardPage() {
   const { t } = useTranslation();
-  const [period, setPeriod] = useState('7');
+  // UX-151 (item 224): o periodo vive na URL (`?periodo=`), igual a /reports.
+  const [period, setPeriod] = useSearchParamsState<string>('periodo', '7', PERIODOS);
   const { data, isLoading, isError, error, refetch, isRefetching } = useAnalyticsData(
     parseInt(period),
   );
