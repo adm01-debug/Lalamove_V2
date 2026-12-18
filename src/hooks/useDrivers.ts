@@ -31,12 +31,39 @@ export interface DriverWithIncidents {
   incidentCount: number;
 }
 
+const DRIVERS_PAGE_SIZE = 1000;
+const DRIVERS_MAX_PAGES = 50;
+
+const DRIVERS_COLUNAS = 'avg_delay_minutes,blacklist_reason,blacklisted,cancelled_deliveries,completed_deliveries,created_at,external_rating,external_success_rate,external_total_deliveries,failed_deliveries,failure_rate,first_seen_at,id,lalamove_id,last_active_at,last_delivery_at,last_evaluated_at,last_reply_at,name,notes,phone,photo_url,preferred_channel,rating,risk_level,risk_reasons,risk_score,status,success_rate,total_deliveries,updated_at,vehicle_plate,vehicle_type,whatsapp_checked_at,whatsapp_status,whitelisted';
+
+function consultaDrivers() {
+  return supabase.from('drivers').select(DRIVERS_COLUNAS);
+}
+
+async function carregarPaginaDeDrivers(inicio: number) {
+  const { data, error } = await consultaDrivers()
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: true })
+    .range(inicio, inicio + DRIVERS_PAGE_SIZE - 1);
+  return { data: data ?? [], error };
+}
+
 async function fetchDrivers(): Promise<DriverWithIncidents[]> {
   // Fetch drivers
-  const { data: drivers, error: driversError } = await supabase
-    .from('drivers')
-    .select('avg_delay_minutes,blacklist_reason,blacklisted,cancelled_deliveries,completed_deliveries,created_at,external_rating,external_success_rate,external_total_deliveries,failed_deliveries,failure_rate,first_seen_at,id,lalamove_id,last_active_at,last_delivery_at,last_evaluated_at,last_reply_at,name,notes,phone,photo_url,preferred_channel,rating,risk_level,risk_reasons,risk_score,status,success_rate,total_deliveries,updated_at,vehicle_plate,vehicle_type,whatsapp_checked_at,whatsapp_status,whitelisted')
-    .order('created_at', { ascending: false });
+  // Item 135: a lista de motoristas vinha inteira e o PostgREST corta em 1000
+  // linhas sem erro — acima disso o motorista mais antigo desaparecia da tela.
+  type DriverRow = Awaited<
+    ReturnType<typeof carregarPaginaDeDrivers>
+  >['data'][number];
+  const linhasDriver: DriverRow[] = [];
+  let driversError: unknown = null;
+  for (let pagina = 0; pagina < DRIVERS_MAX_PAGES; pagina++) {
+    const inicio = pagina * DRIVERS_PAGE_SIZE;
+    const { data: linhas, error: erroLote } = await carregarPaginaDeDrivers(inicio);
+    if (erroLote) { driversError = erroLote; break; }
+    linhasDriver.push(...linhas);
+    if (linhas.length < DRIVERS_PAGE_SIZE) break;
+  }
 
   if (driversError) {
     logger.error('Error fetching drivers:', driversError);
@@ -74,7 +101,7 @@ async function fetchDrivers(): Promise<DriverWithIncidents[]> {
     incidentMap.set(inc.driver_id, count + 1);
   });
 
-  return (drivers || []).map((driver): DriverWithIncidents => ({
+  return (linhasDriver || []).map((driver): DriverWithIncidents => ({
     id: driver.id,
     lalamoveId: driver.lalamove_id,
     name: driver.name,
