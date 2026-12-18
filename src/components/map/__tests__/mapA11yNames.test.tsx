@@ -49,6 +49,21 @@ describe('etapa 82 — aria-label dos controles de mapa vem do i18n', () => {
     expect(screen.getByRole('button', { name: 'Disparar alerta crítico' })).toBeTruthy();
   });
 
+  it('MapHUD: em desvio de rota descreve o fato, sem afirmar alerta ou protocolo disparado (item 734)', async () => {
+    await i18n.changeLanguage('pt-BR');
+    render(
+      <MapHUD
+        selectedTracking={{ ...(tracking as Record<string, unknown>), is_on_route: false } as never}
+        offRoute
+        stoppedTime={0}
+        offRouteThreshold={500}
+      />,
+    );
+    expect(screen.queryByText(/Alerta enviado/i)).toBeNull();
+    expect(screen.queryByText(/Protocolo de/i)).toBeNull();
+    expect(screen.getByText(/Desvio acima de 500 m/)).toBeTruthy();
+  });
+
   it('MapHUD: sem motorista selecionado não renderiza nada (guard preservado)', () => {
     const { container } = render(<MapHUD selectedTracking={null} offRoute={false} stoppedTime={0} />);
     expect(container.childElementCount).toBe(0);
