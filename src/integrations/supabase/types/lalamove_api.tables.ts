@@ -48,10 +48,11 @@ export type lalamove_api_t = {
   },
   lalamove_uapi_sessions: {
         Row: {
-          cursor_import: Json
           access_token: string
           city_id: number | null
           created_at: string | null
+          cursor_import: Json
+          device_id: string | null
           ep_role: number | null
           id: string
           is_active: boolean | null
@@ -64,10 +65,11 @@ export type lalamove_api_t = {
           user_fid: string | null
         }
         Insert: {
-          cursor_import?: Json | null
           access_token: string
           city_id?: number | null
           created_at?: string | null
+          cursor_import?: Json | null
+          device_id?: string | null
           ep_role?: number | null
           id?: string
           is_active?: boolean | null
@@ -80,10 +82,11 @@ export type lalamove_api_t = {
           user_fid?: string | null
         }
         Update: {
-          cursor_import?: Json | null
           access_token?: string
           city_id?: number | null
           created_at?: string | null
+          cursor_import?: Json | null
+          device_id?: string | null
           ep_role?: number | null
           id?: string
           is_active?: boolean | null
@@ -175,4 +178,118 @@ export type lalamove_api_t = {
         }
         Relationships: []
     }
+  lalamove_quotations: {
+        Row: {
+          id: string
+          quotation_id: string
+          service_type: string
+          status: string
+          total_fee: number | null
+          currency: string
+          expires_at: string
+          stops: Json
+          price_breakdown: Json | null
+          distance: Json | null
+          request_payload: Json | null
+          order_id: string | null
+          consumed_at: string | null
+          created_by: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          quotation_id: string
+          service_type: string
+          status?: string
+          total_fee?: number | null
+          currency?: string
+          expires_at: string
+          stops?: Json
+          price_breakdown?: Json | null
+          distance?: Json | null
+          request_payload?: Json | null
+          order_id?: string | null
+          consumed_at?: string | null
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          quotation_id?: string
+          service_type?: string
+          status?: string
+          total_fee?: number | null
+          currency?: string
+          expires_at?: string
+          stops?: Json
+          price_breakdown?: Json | null
+          distance?: Json | null
+          request_payload?: Json | null
+          order_id?: string | null
+          consumed_at?: string | null
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+  },
+  lalamove_uapi_snapshot: {
+        Row: {
+          resource: string
+          payload: Json
+          city_id: number | null
+          collected_at: string
+          expires_at: string
+          collected_by: string
+          updated_at: string
+        }
+        Insert: {
+          resource: string
+          payload: Json
+          city_id?: number | null
+          collected_at?: string
+          expires_at?: string
+          collected_by?: string
+          updated_at?: string
+        }
+        Update: {
+          resource?: string
+          payload?: Json
+          city_id?: number | null
+          collected_at?: string
+          expires_at?: string
+          collected_by?: string
+          updated_at?: string
+        }
+        Relationships: []
+  },
+  lalamove_uapi_statement_item: {
+        Row: {
+          item_key: string
+          city_id: number | null
+          occurred_at_local: string
+          payload: Json
+          first_seen_at: string
+          last_seen_at: string
+        }
+        Insert: {
+          item_key: string
+          city_id?: number | null
+          occurred_at_local: string
+          payload: Json
+          first_seen_at?: string
+          last_seen_at?: string
+        }
+        Update: {
+          item_key?: string
+          city_id?: number | null
+          occurred_at_local?: string
+          payload?: Json
+          first_seen_at?: string
+          last_seen_at?: string
+        }
+        Relationships: []
+  },
 };
