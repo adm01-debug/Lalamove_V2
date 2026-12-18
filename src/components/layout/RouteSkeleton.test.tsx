@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { RouteSkeleton, tipoDeEsqueleto } from './RouteSkeleton';
+import { RouteSkeleton } from './RouteSkeleton';
+import { tipoDeEsqueleto } from './route-skeleton-tipos';
 
 describe('RouteSkeleton (item 481)', () => {
   it.each([
