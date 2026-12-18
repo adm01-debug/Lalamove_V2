@@ -43,6 +43,19 @@ export const pageQuickActions: Record<string, Array<{ label: string; path: strin
   "approvals": [{ label: "Motoristas", path: "/drivers", icon: ExternalLink }, { label: "Regras de Risco", path: "/risk-rules", icon: ExternalLink }],
 };
 
+/**
+ * Item 616 (UX-045): o selo da secao so entra quando a trilha ainda nao disse a
+ * mesma coisa. Se algum ancestral visivel ja e da mesma secao (ou a rota fica no
+ * prefixo da secao, como `/alert-configurations` em `/alerts`), o selo e ruido.
+ */
+export function seloDeSecaoAgrega(secao: string | undefined, pathsDaTrilha: readonly string[]): boolean {
+  if (!secao) return false;
+  const sectionOf = (path: string) => rotaPorPath(ALIASES_DE_ROTA[path] ?? path)?.section;
+  return !pathsDaTrilha.some(
+    (path) => path !== '/' && (sectionOf(path) === secao || path.startsWith(`/${secao.toLowerCase()}`)),
+  );
+}
+
 const RECENT_PAGES_KEY = "smart-breadcrumbs-recent";
 const FAVORITE_PAGES_KEY = "smart-breadcrumbs-favorites";
 const MAX_RECENT_PAGES = 5;
