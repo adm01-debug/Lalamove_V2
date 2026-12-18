@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 17,
     "itens_de_menu": 47,
-    "hooks_distintos": 220,
+    "hooks_distintos": 219,
     "problemas": 0
   },
   "rotas": [
@@ -2839,7 +2839,7 @@
           "arquivo": "src/hooks/useUAPI.ts"
         },
         {
-          "nome": "useWalletBalance",
+          "nome": "useWallet",
           "arquivo": "src/hooks/useLalamove.ts"
         }
       ],
@@ -4513,12 +4513,7 @@
       "arquivo": "src/hooks/useLalamove.ts",
       "rotas": [
         "/",
-        "/settings/lalamove"
-      ]
-    },
-    "useWalletBalance": {
-      "arquivo": "src/hooks/useLalamove.ts",
-      "rotas": [
+        "/settings/lalamove",
         "/settings/uapi"
       ]
     },
