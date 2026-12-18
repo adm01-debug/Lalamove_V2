@@ -8,10 +8,6 @@ let estado: EstadoProgresso = { ativo: false, valor: 0 };
 const ouvintes = new Set<() => void>();
 let avanco: ReturnType<typeof setInterval> | undefined;
 let encerramento: ReturnType<typeof setTimeout> | undefined;
-let atraso: ReturnType<typeof setTimeout> | undefined;
-
-/** A barra so aparece se a troca de tela demorar mais que isso (UX-101). */
-export const ATRASO_BARRA_MS = 150;
 
 function publicar(proximo: EstadoProgresso) {
   estado = proximo;
@@ -24,22 +20,14 @@ export function iniciarProgresso() {
     encerramento = undefined;
   }
   if (avanco) clearInterval(avanco);
-  if (estado.ativo || atraso) return;
-  atraso = setTimeout(() => {
-    atraso = undefined;
-    publicar({ ativo: true, valor: 12 });
-    avanco = setInterval(() => {
-      if (!estado.ativo) return;
-      publicar({ ativo: true, valor: Math.min(90, estado.valor + 8) });
-    }, 200);
-  }, ATRASO_BARRA_MS);
+  publicar({ ativo: true, valor: 12 });
+  avanco = setInterval(() => {
+    if (!estado.ativo) return;
+    publicar({ ativo: true, valor: Math.min(90, estado.valor + 8) });
+  }, 200);
 }
 
 export function concluirProgresso() {
-  if (atraso) {
-    clearTimeout(atraso);
-    atraso = undefined;
-  }
   if (avanco) {
     clearInterval(avanco);
     avanco = undefined;
