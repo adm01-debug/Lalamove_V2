@@ -53,10 +53,6 @@ export function Sidebar() {
   const { theme, toggleTheme } = useTheme();
   const { getPrefetchProps } = usePrefetch();
   const [collapsed, setCollapsed] = useState<boolean>(lerMenuRecolhido);
-  // Item 509 (UX-157): recolher/expandir o menu em uma aba vale para as outras.
-  useEffect(() => assinarUi((evento) => {
-    if (evento.tipo === 'menu-lateral') setCollapsed(evento.collapsed);
-  }), []);
   const alternarMenuLateral = () => {
     const proximo = !collapsed;
     setCollapsed(proximo);
@@ -64,6 +60,12 @@ export function Sidebar() {
     publicarUi({ tipo: 'menu-lateral', collapsed: proximo });
   };
   const [openCategories, setOpenCategories] = useState<string[]>(lerCategoriasAbertas);
+  // Item 509 (UX-157): recolher/expandir o menu em uma aba vale para as outras.
+  useEffect(() => assinarUi((evento) => {
+    if (evento.tipo === 'menu-lateral') setCollapsed(evento.collapsed);
+    // Item 658: categorias abertas/fechadas tambem acompanham nas outras abas.
+    if (evento.tipo === 'menu-categorias') setOpenCategories(evento.ids);
+  }), []);
   const { userRoles } = usePermissions();
   const userRole = getHighestRole(userRoles);
 
@@ -112,8 +114,13 @@ export function Sidebar() {
   const getBadgeVariant = (badgeType?: string) =>
     badgeType ? (badgeVariants[badgeType] ?? 'default') : 'default';
 
-  const toggleCategory = (id: string) =>
-    setOpenCategories((prev) => (prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]));
+  const toggleCategory = (id: string) => {
+    const proximo = openCategories.includes(id)
+      ? openCategories.filter((i) => i !== id)
+      : [...openCategories, id];
+    setOpenCategories(proximo);
+    publicarUi({ tipo: 'menu-categorias', ids: proximo });
+  };
   // Etapa 135 (M-056): o recorte de menu por papel virou funcao pura para poder ser
   // testada importando o app. Antes so um teste que copiava a regra para dentro
   // dele (src/__tests__/improvements-validation.test.tsx) dizia cobrir isso.

@@ -13,7 +13,8 @@ export const CHAVE_STORAGE_UI = 'lalamove-ui-evento';
 export type EventoUi =
   | { tipo: 'pedido-criado'; lalamoveId?: string | null }
   | { tipo: 'tema-alterado'; state: ThemeState }
-  | { tipo: 'menu-lateral'; collapsed: boolean };
+  | { tipo: 'menu-lateral'; collapsed: boolean }
+  | { tipo: 'menu-categorias'; ids: string[] };
 
 function temBroadcastChannel(): boolean {
   return typeof BroadcastChannel !== 'undefined';
@@ -29,6 +30,8 @@ function ehEventoUi(valor: unknown): valor is EventoUi {
       return Boolean(evento.state) && typeof evento.state === 'object';
     case 'menu-lateral':
       return typeof evento.collapsed === 'boolean';
+    case 'menu-categorias':
+      return Array.isArray(evento.ids) && evento.ids.every((id) => typeof id === 'string');
     default:
       return false;
   }
