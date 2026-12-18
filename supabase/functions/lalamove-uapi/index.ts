@@ -269,7 +269,10 @@ async function uapiRequest(
     const result = await response.json();
 
     if (result.ret !== 0) {
-      logger.error(`UAPI ${method} error:`, result);
+      // B-EDGE-24: `logger.error` grava sempre (inclusive em producao). Logado
+      // o `result` cru, pedido, motorista, saldo e token de sessao iam para o
+      // log do Supabase. So o codigo e a mensagem saem.
+      logger.error(`UAPI ${method} error: ret=${result.ret} msg=${String(result.msg ?? '').slice(0, 200)}`);
     }
 
     recordQueryTelemetry({
@@ -1283,7 +1286,8 @@ serve(async (req) => {
     );
 
   } catch (error) {
-    logger.error('UAPI Error:', error);
+    // B-EDGE-24: so a mensagem — o objeto pode carregar payload e sessao.
+    logger.error('UAPI Error:', error instanceof Error ? error.message : String(error));
     return new Response(
       JSON.stringify({ error: 'Internal server error' }),
       { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
