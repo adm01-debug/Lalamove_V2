@@ -9,6 +9,7 @@ export type acesso_t = {
           id: string
           ip_address: string | null
           resource_id: string
+          resource_key: string | null
           resource_type: string
           user_agent: string | null
           user_id: string | null
@@ -20,6 +21,7 @@ export type acesso_t = {
           id?: string
           ip_address?: string | null
           resource_id: string
+          resource_key?: string | null
           resource_type: string
           user_agent?: string | null
           user_id?: string | null
@@ -31,6 +33,7 @@ export type acesso_t = {
           id?: string
           ip_address?: string | null
           resource_id?: string
+          resource_key?: string | null
           resource_type?: string
           user_agent?: string | null
           user_id?: string | null

@@ -8,7 +8,9 @@ export type bitrix24_t = {
           created_at: string
           deal_id: number
           id: string
+          notification_message_id: string | null
           order_id: string | null
+          spa_id: number | null
           subject: string
         }
         Insert: {
@@ -17,7 +19,9 @@ export type bitrix24_t = {
           created_at?: string
           deal_id: number
           id?: string
+          notification_message_id?: string | null
           order_id?: string | null
+          spa_id?: number | null
           subject: string
         }
         Update: {
@@ -26,7 +30,9 @@ export type bitrix24_t = {
           created_at?: string
           deal_id?: number
           id?: string
+          notification_message_id?: string | null
           order_id?: string | null
+          spa_id?: number | null
           subject?: string
         }
         Relationships: [

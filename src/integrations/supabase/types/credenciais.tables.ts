@@ -119,6 +119,7 @@ export type credenciais_t = {
         Row: {
           challenge: string
           created_at: string
+          created_by_ip: string | null
           expires_at: string
           id: string
           type: string
@@ -127,6 +128,7 @@ export type credenciais_t = {
         Insert: {
           challenge: string
           created_at?: string
+          created_by_ip?: string | null
           expires_at: string
           id?: string
           type: string
@@ -135,6 +137,7 @@ export type credenciais_t = {
         Update: {
           challenge?: string
           created_at?: string
+          created_by_ip?: string | null
           expires_at?: string
           id?: string
           type?: string
