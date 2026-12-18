@@ -28,12 +28,6 @@ function base64URLToBuffer(base64URL: string): ArrayBuffer {
   return bytes.buffer;
 }
 
-function generateChallenge(): string {
-  const array = new Uint8Array(32);
-  crypto.getRandomValues(array);
-  return bufferToBase64URL(array.buffer);
-}
-
 export interface Passkey {
   id: string;
   credential_id: string;
@@ -88,21 +82,15 @@ export function useWebAuthn() {
         throw new Error('WebAuthn não é suportado neste navegador');
       }
 
-      // Generate challenge
-      const challenge = generateChallenge();
-      const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString(); // 5 minutes
-
-      // Store challenge in database
-      const { error: challengeError } = await supabase
-        .from('webauthn_challenges')
-        .insert({
-          user_id: user.id,
-          challenge,
-          type: 'registration',
-          expires_at: expiresAt,
-        });
-
-      if (challengeError) throw challengeError;
+      // A-FE-26: o desafio e o registro da chave sao do servidor. Antes o
+      // navegador gravava em `webauthn_challenges` e inseria em `user_passkeys`
+      // sozinho, sem conferir nada — qualquer POST direto registrava uma chave.
+      const { data: opcoes, error: opcoesError } = await supabase.functions.invoke(
+        'passkey-register',
+        { body: { action: 'challenge' } },
+      );
+      if (opcoesError) throw opcoesError;
+      if (!opcoes?.challenge) throw new Error('Falha ao obter o desafio');
 
       // Get existing credentials to exclude
       const existingCredentials = passkeys?.map(p => ({
@@ -112,10 +100,10 @@ export function useWebAuthn() {
 
       // Create credential options
       const publicKeyCredentialCreationOptions: PublicKeyCredentialCreationOptions = {
-        challenge: base64URLToBuffer(challenge),
+        challenge: base64URLToBuffer(opcoes.challenge),
         rp: {
           name: 'Lalamove Guardian',
-          id: window.location.hostname,
+          id: opcoes.rpId ?? window.location.hostname,
         },
         user: {
           id: new TextEncoder().encode(user.id),
@@ -126,7 +114,7 @@ export function useWebAuthn() {
           { alg: -7, type: 'public-key' },   // ES256
           { alg: -257, type: 'public-key' }, // RS256
         ],
-        timeout: 60000,
+        timeout: opcoes.timeout ?? 60000,
         attestation: 'none',
         authenticatorSelection: {
           authenticatorAttachment: 'platform',
@@ -146,12 +134,6 @@ export function useWebAuthn() {
       }
 
       const response = credential.response as AuthenticatorAttestationResponse;
-      
-      // Extract public key
-      const publicKeyBuffer = response.getPublicKey();
-      if (!publicKeyBuffer) {
-        throw new Error('Falha ao obter chave pública');
-      }
 
       // Detect device type
       let deviceType = 'unknown';
@@ -169,29 +151,25 @@ export function useWebAuthn() {
       // Get transports if available
       const transports = response.getTransports?.() || [];
 
-      // Store the passkey
-      const { error: saveError } = await supabase
-        .from('user_passkeys')
-        .insert({
-          user_id: user.id,
-          credential_id: bufferToBase64URL(credential.rawId),
-          public_key: bufferToBase64URL(publicKeyBuffer),
-          counter: 0,
-          device_type: deviceType,
-          transports,
-          friendly_name: friendlyName || deviceType,
-          backed_up: false,
-        });
+      // Servidor confere desafio/origin/rpIdHash e grava a chave publica.
+      const { data: registrada, error: registraError } = await supabase.functions.invoke(
+        'passkey-register',
+        {
+          body: {
+            action: 'register',
+            credentialId: bufferToBase64URL(credential.rawId),
+            clientDataJSON: bufferToBase64URL(response.clientDataJSON),
+            attestationObject: bufferToBase64URL(response.attestationObject),
+            deviceType,
+            transports,
+            friendlyName: friendlyName || deviceType,
+          },
+        },
+      );
+      if (registraError) throw registraError;
+      if (!registrada?.credentialId) throw new Error('Falha ao registrar a passkey');
 
-      if (saveError) throw saveError;
-
-      // Clean up challenge
-      await supabase
-        .from('webauthn_challenges')
-        .delete()
-        .eq('challenge', challenge);
-
-      return { credentialId: bufferToBase64URL(credential.rawId) };
+      return { credentialId: registrada.credentialId as string };
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: qk.passkeys.all() });
