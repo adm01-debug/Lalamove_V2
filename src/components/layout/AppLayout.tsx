@@ -21,64 +21,16 @@ import { enableAudioOnInteraction } from '@/utils/alertSounds';
 import { toast } from 'sonner';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Badge } from '@/components/ui/badge';
-import { menuCategories } from '@/components/layout/sidebar-config';
 import { cn } from '@/lib/utils';
-import { rotaPorPath } from '@/routes/route-config';
+import { rotaPorPath, tituloDaRota } from '@/routes/route-config';
 import { NAVEGACAO_POR_LETRA, destinoDoAtalho } from '@/lib/shortcuts';
 
-const pageConfig: Record<string, { title: string; subtitle?: string }> = {
-  '/': { title: 'Dashboard', subtitle: 'Visão geral do sistema' },
-  '/dashboard': { title: 'Dashboard', subtitle: 'Visão geral do sistema' },
-  '/orders': { title: 'Pedidos', subtitle: 'Gerencie entregas Lalamove' },
-  '/drivers': { title: 'Motoristas', subtitle: 'Avaliação e screening' },
-  '/approvals': { title: 'Aprovações', subtitle: 'Fila de aprovação manual' },
-  '/incidents': { title: 'Incidentes', subtitle: 'Gestão de ocorrências' },
-  '/metrics': { title: 'Métricas', subtitle: 'Dashboard de performance' },
-  '/live-map': { title: 'Mapa ao Vivo', subtitle: 'Rastreamento em tempo real' },
-  '/alerts': { title: 'Alertas', subtitle: 'Central de notificações' },
-  '/reports': { title: 'Relatórios', subtitle: 'Análises e métricas' },
-  '/heatmap': { title: 'Mapa de Calor', subtitle: 'Regiões com maior volume' },
-  '/sla': { title: 'Dashboard SLA', subtitle: 'Métricas de performance em tempo real' },
-  '/risk-rules': { title: 'Regras de Risco', subtitle: 'Configure o cálculo de score' },
-  '/webhooks': { title: 'Webhooks', subtitle: 'Eventos recebidos do Lalamove' },
-  '/bitrix24': { title: 'Bitrix24', subtitle: 'Integração com CRM' },
-  '/settings': { title: 'Configurações', subtitle: 'Preferências do sistema' },
-  '/profile': { title: 'Meu Perfil', subtitle: 'Informações da sua conta' },
-  '/delivery-metrics': { title: 'Métricas de Entrega', subtitle: 'Análise detalhada de performance' },
-  '/evaluations': { title: 'Avaliações', subtitle: 'Histórico de avaliações de motoristas' },
-  '/alert-configurations': { title: 'Configurações de Alertas', subtitle: 'Canais e templates de notificação' },
-  '/system-health': { title: 'Saúde do Sistema', subtitle: 'Monitoramento de serviços' },
-  '/system-health-expanded': { title: 'Saúde Detalhada', subtitle: 'Métricas detalhadas dos serviços' },
-  '/cache-status': { title: 'Status do Cache', subtitle: 'Origem e validade dos dados em cache' },
-  '/cache-monitoring': { title: 'Monitoramento de Cache', subtitle: 'Performance e estatísticas' },
-  '/job-queue': { title: 'Fila de Jobs', subtitle: 'Tarefas em processamento' },
-  '/notification-history': { title: 'Histórico de Notificações', subtitle: 'Registro de alertas enviados' },
-  // UX-067: os títulos abaixo já existiam em `document.title` dentro das próprias
-  // páginas; ficam aqui para o cabeçalho e a aba dizerem a mesma coisa depois da
-  // centralização em `useDocumentTitle`.
-  '/contacts': { title: 'Contatos salvos', subtitle: 'Busca, edição e exclusão de contatos' },
-  '/lalamove-quota': { title: 'Quota Lalamove', subtitle: 'Painel de rate limit' },
-  '/lalamove-operacoes': { title: 'Operações Lalamove', subtitle: 'Histórico, extratos, cupons e frota' },
-};
-
-/**
- * Etapa 213: o `pageConfig` acima e uma tabela manual que ficou para tras — 25
- * das 49 rotas internas caiam no literal 'Dashboard' no cabecalho. O menu lateral
- * ja tem rotulo para todas as rotas, entao ele vira o fallback; `pageConfig` vence
- * sempre que a chave existir (o menu tem rotulos de apresentacao, como
- * 'Perfil', que nao servem de titulo de pagina).
- */
-const menuTitleByPath: Record<string, string> = Object.fromEntries(
-  menuCategories.flatMap((categoria) =>
-    categoria.items
-      .filter((item) => item.path && !(item.path in pageConfig))
-      .map((item) => [item.path, item.label] as const),
-  ),
-);
-
+// Item 239: o titulo/subtitulo de cada tela mora em `routes/route-config.ts`
+// (`TITULOS_DE_PAGINA`) junto com o restante do mapa de rotas; nao ha mais
+// tabela manual aqui.
 // eslint-disable-next-line react-refresh/only-export-components -- exportado para o teste que percorre as rotas (UX-003)
 export function tituloDaPagina(pathname: string): { title: string; subtitle?: string } {
-  return pageConfig[pathname] ?? { title: menuTitleByPath[pathname] ?? 'Dashboard' };
+  return tituloDaRota(pathname);
 }
 
 function AppLayoutInterno() {
@@ -220,7 +172,7 @@ function AppLayoutInterno() {
       if (destino) {
         e.preventDefault();
         sairPara(destino);
-        announce(`Navegando para ${pageConfig[destino]?.title || destino}`);
+        announce(`Navegando para ${tituloDaRota(destino).title || destino}`);
         setGKeyPressed(false);
         if (gKeyTimeoutRef.current) {
           clearTimeout(gKeyTimeoutRef.current);

@@ -795,7 +795,6 @@ Deno.test("[external-companies] supplier_branches é uma tabela válida", () => 
         table: "supplier_branches",
         id: "e774f024-0000-4000-8000-000000000000",
       },
-      { action: "schema", table: "supplier_branches" },
     ]
   ) {
     const result = validateContract(
