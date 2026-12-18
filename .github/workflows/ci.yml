@@ -245,6 +245,8 @@ jobs:
         run: node scripts/ci/check-workflow-pins-resolvem.mjs
       - name: Matriz edge x tabela atualizada
         run: node scripts/ci/gerar-matriz-edge-tabela.mjs --check
+      - name: Edge nova sem bloco no config.toml
+        run: node scripts/ci/check-functions-config.mjs
       # Etapa 161: o inventario e o mapa que um agente le para saber o que existe.
       # Sem este gate ele apontava 20 problemas ja corrigidos e escondia rotas novas.
       - name: Inventario de rotas atualizado
