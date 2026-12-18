@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "5d994eef933befe2f777826d805a1a2bdbd7f454",
+  "commit": "0c06632606eab55637916503da04be69d08bbfcb",
   "branch": "main",
-  "data_commit": "2026-12-18T18:08:23-03:00",
+  "data_commit": "2026-12-18T18:25:45-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "0c06632",
+    "data": "2026-12-18",
+    "assunto": "feat(navegacao): acoes de pagina no cabecalho via contexto (item 633 / UX-081) (#1556)"
+   },
+   {
+    "sha": "909fda3",
+    "data": "2026-12-18",
+    "assunto": "chore(ci): reajusta teto do bundle inicial para o medido na main + 1 KB (#1561)"
+   },
    {
     "sha": "5d994ee",
     "data": "2026-12-18",
@@ -121,19 +131,9 @@
     "sha": "d21879d",
     "data": "2026-12-18",
     "assunto": "docs(csv): marca item 57 (DT-45) como resolvido pelo PR #1069 (#1535)"
-   },
-   {
-    "sha": "9414907",
-    "data": "2026-12-18",
-    "assunto": "feat(filtros): periodo de Relatorios e Analytics passa a viver na URL (item 224) (#1532)"
-   },
-   {
-    "sha": "031bdc7",
-    "data": "2026-12-18",
-    "assunto": "fix(edges): respostas JSON das edges via jsonResponse com versao de contrato (item 575) (#1531)"
    }
   ],
-  "arquivos_mudados_7d": 2193,
+  "arquivos_mudados_7d": 2196,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -149,15 +149,15 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 114
+    "mudancas": 112
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 98
+    "mudancas": 103
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 84
+    "mudancas": 83
    },
    {
     "pasta": "src/components/map",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "inventario/estado/rotas.json",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "src/lib/__tests__",
@@ -180,12 +180,12 @@
     "mudancas": 40
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": "supabase/functions/send-notification",
     "mudancas": 38
    },
    {
-    "pasta": "supabase/functions/send-notification",
-    "mudancas": 38
+    "pasta": "src/components/dashboard",
+    "mudancas": 34
    },
    {
     "pasta": "src/integrations/supabase",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/send-notification/index.ts",
@@ -266,6 +266,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/layout/Header.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/layout/MobileSidebar.tsx",
     "mudancas": 7
    },
@@ -274,15 +278,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/layout/Header.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/orders/newOrder/useOrderSubmission.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/orders/orderDetail/__tests__/orderDetailSections.test.tsx",
     "mudancas": 6
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/restore-drill-stub.sql",
     "mudancas": 5
    }
   ],
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2161,
-  "arquivos_codigo": 1515,
-  "linhas_codigo": 222161,
+  "arquivos_total": 2164,
+  "arquivos_codigo": 1518,
+  "linhas_codigo": 222395,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
   "itens_menu": 51,
   "modulos": 58,
-  "componentes": 336,
-  "hooks": 147,
+  "componentes": 337,
+  "hooks": 148,
   "edge_functions": 39,
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 599,
+  "testes": 600,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -511,8 +511,8 @@
    "linhas": 661
   },
   "src/components": {
-   "arquivos": 367,
-   "linhas": 46984
+   "arquivos": 370,
+   "linhas": 47212
   },
   "src/contracts": {
    "arquivos": 3,
@@ -540,7 +540,7 @@
   },
   "src/pages": {
    "arquivos": 186,
-   "linhas": 33418
+   "linhas": 33424
   },
   "src/routes": {
    "arquivos": 6,
@@ -710,7 +710,7 @@
   },
   {
    "arquivo": "src/pages/OrdersPage.tsx",
-   "linha": 178,
+   "linha": 185,
    "tipo": "XXX",
    "texto": "(item 572): `?page=999` levava o range para além do fim e a tela"
   },

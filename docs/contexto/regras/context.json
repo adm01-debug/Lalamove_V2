@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5d994eef933befe2f777826d805a1a2bdbd7f454",
+  "sha": "0c06632606eab55637916503da04be69d08bbfcb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-18 21:09 UTC",
-  "files_total": 2139,
-  "code_files": 1877,
-  "code_lines": 254871
+  "generated_at": "2026-12-18 21:26 UTC",
+  "files_total": 2142,
+  "code_files": 1880,
+  "code_lines": 255105
  },
  "version": "1.3.2",
- "facts_hash": "2071db7a1a7a4da7",
+ "facts_hash": "89f2d0f73e43f1b3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -210,8 +210,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 886,
-   ".tsx": 483,
+   ".ts": 887,
+   ".tsx": 485,
    ".sql": 361,
    ".mjs": 140,
    ".py": 7,
@@ -19796,7 +19796,7 @@
     "rpc_transitive": [
      "upsert_runtime_error"
     ],
-    "deps_count": 66
+    "deps_count": 67
    },
    {
     "path": "",
@@ -22205,7 +22205,7 @@
     "file": ".github/workflows/restore-drill.yml"
    }
   ],
-  "components_count": 368,
+  "components_count": 371,
   "hooks": [
    {
     "name": "useOrders",
@@ -22214,6 +22214,14 @@
    {
     "name": "useErrorHandler",
     "file": "src/components/ErrorBoundary.tsx"
+   },
+   {
+    "name": "useHeaderActions",
+    "file": "src/components/layout/header-actions-contexto.ts"
+   },
+   {
+    "name": "useHeaderActionsLista",
+    "file": "src/components/layout/header-actions-contexto.ts"
    },
    {
     "name": "useSaidaProtegida",
@@ -24054,8 +24062,8 @@
   },
   {
    "module": "src/components",
-   "files": 367,
-   "lines": 46984,
+   "files": 370,
+   "lines": 47212,
    "tables": [
     "active_tracking",
     "alerts",
@@ -24741,7 +24749,7 @@
   {
    "module": "src/pages",
    "files": 186,
-   "lines": 33418,
+   "lines": 33424,
    "tables": [],
    "exports": [
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
@@ -47518,6 +47526,22 @@
    {
     "file": "src/components/layout/__tests__/etapa-108-header-dividido.test.tsx",
     "name": "a barra continua mostrando titulo, sino com a contagem e o usuario"
+   },
+   {
+    "file": "src/components/layout/__tests__/header-actions.test.tsx",
+    "name": "useHeaderActions (item 633 / UX-081)"
+   },
+   {
+    "file": "src/components/layout/__tests__/header-actions.test.tsx",
+    "name": "registra acoes da tela e limpa ao desmontar"
+   },
+   {
+    "file": "src/components/layout/__tests__/header-actions.test.tsx",
+    "name": "atualiza a acao quando o handler muda, sem duplicar"
+   },
+   {
+    "file": "src/components/layout/__tests__/header-actions.test.tsx",
+    "name": "preserva acoes de duas telas montadas na ordem de registro"
    },
    {
     "file": "src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts",
@@ -85132,7 +85156,7 @@
   },
   "src/components/layout/AppLayout.tsx": {
    "path": "src/components/layout/AppLayout.tsx",
-   "lines": 402,
+   "lines": 405,
    "exports": [
     "function tituloDaPagina",
     "function AppLayout"
@@ -85146,9 +85170,16 @@
   },
   "src/components/layout/Header.tsx": {
    "path": "src/components/layout/Header.tsx",
-   "lines": 171,
+   "lines": 195,
    "exports": [
     "function Header"
+   ]
+  },
+  "src/components/layout/HeaderActionsProvider.tsx": {
+   "path": "src/components/layout/HeaderActionsProvider.tsx",
+   "lines": 64,
+   "exports": [
+    "function HeaderActionsProvider"
    ]
   },
   "src/components/layout/HeaderNotifications.tsx": {
@@ -85312,6 +85343,22 @@
     "Item 620: a mesma regra do menu mobile e da barra inferior.",
     "testada importando o app. Antes so um teste que copiava a regra para dentro",
     "dele (src/__tests__/improvements-validation.test.tsx) dizia cobrir isso."
+   ]
+  },
+  "src/components/layout/header-actions-contexto.ts": {
+   "path": "src/components/layout/header-actions-contexto.ts",
+   "lines": 56,
+   "exports": [
+    "interface HeaderAction",
+    "interface HeaderActionsApi",
+    "const HeaderActionsApiContext",
+    "const HeaderActionsListaContext",
+    "function useHeaderActions",
+    "function useHeaderActionsLista"
+   ],
+   "hooks": [
+    "useHeaderActions",
+    "useHeaderActionsLista"
    ]
   },
   "src/components/layout/more-menu-items.ts": {
@@ -85650,6 +85697,17 @@
     "o Header nao consome mais alerts nem sessao - so compoe os irmaos",
     "cada pedaco consome o hook que provoca o re-render",
     "a barra continua mostrando titulo, sino com a contagem e o usuario"
+   ]
+  },
+  "src/components/layout/__tests__/header-actions.test.tsx": {
+   "path": "src/components/layout/__tests__/header-actions.test.tsx",
+   "lines": 81,
+   "is_test": true,
+   "tests": [
+    "useHeaderActions (item 633 / UX-081)",
+    "registra acoes da tela e limpa ao desmontar",
+    "atualiza a acao quando o handler muda, sem duplicar",
+    "preserva acoes de duas telas montadas na ordem de registro"
    ]
   },
   "src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts": {
@@ -101614,7 +101672,7 @@
   },
   "src/pages/OrdersPage.tsx": {
    "path": "src/pages/OrdersPage.tsx",
-   "lines": 489,
+   "lines": 495,
    "exports": [
     "function OrdersPage"
    ],
@@ -117856,10 +117914,35 @@
   }
  },
  "git": {
-  "sha": "5d994eef933befe2f777826d805a1a2bdbd7f454",
+  "sha": "0c06632606eab55637916503da04be69d08bbfcb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "0c06632",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(navegacao): acoes de pagina no cabecalho via contexto (item 633 / UX-081) (#1556)",
+    "files": [
+     "docs/agentes/navegacao.md",
+     "inventario/estado/rotas.json",
+     "src/components/layout/AppLayout.tsx",
+     "src/components/layout/Header.tsx",
+     "src/components/layout/HeaderActionsProvider.tsx",
+     "src/components/layout/__tests__/header-actions.test.tsx",
+     "src/components/layout/header-actions-contexto.ts",
+     "src/pages/OrdersPage.tsx"
+    ]
+   },
+   {
+    "sha": "909fda3",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "chore(ci): reajusta teto do bundle inicial para o medido na main + 1 KB (#1561)",
+    "files": [
+     "performance-budget.json"
+    ]
+   },
    {
     "sha": "5d994ee",
     "date": "2026-12-18",
@@ -118258,39 +118341,23 @@
      "src/components/ui/smart-breadcrumbs.tsx",
      "src/routes/route-config.ts"
     ]
-   },
-   {
-    "sha": "c03eb45",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "chore(auditoria): marca item 654 como ja resolvido na PR #1059 (#1527)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
-   },
-   {
-    "sha": "3334e66",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(mobile): alvo de toque 44x44 nos botoes do menu Mais (item 636) (#1526)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "e2e/mobile-shell.e2e.ts",
-     "src/components/layout/MobileBottomNav.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    18
+    16
    ],
    [
     "inventario/estado/rotas.json",
-    5
+    6
    ],
    [
-    "src/components/layout/MobileBottomNav.tsx",
+    "docs/agentes/navegacao.md",
+    3
+   ],
+   [
+    "src/components/layout/Header.tsx",
     3
    ],
    [
@@ -118298,11 +118365,7 @@
     3
    ],
    [
-    "src/components/layout/Header.tsx",
-    2
-   ],
-   [
-    "docs/agentes/navegacao.md",
+    "src/components/layout/AppLayout.tsx",
     2
    ],
    [
@@ -118323,6 +118386,10 @@
    ],
    [
     "scripts/ci/install-git-hooks.mjs",
+    2
+   ],
+   [
+    "src/components/layout/MobileBottomNav.tsx",
     2
    ],
    [
@@ -118354,11 +118421,7 @@
     2
    ],
    [
-    "src/components/layout/__tests__/Header.indicador-dados.test.tsx",
-    1
-   ],
-   [
-    "src/components/lalamove/UapiOrderHistoryPanel.tsx",
+    "src/components/layout/HeaderActionsProvider.tsx",
     1
    ]
   ]

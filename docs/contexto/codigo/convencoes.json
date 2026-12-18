@@ -6,13 +6,13 @@
    "src/pages (53)"
   ],
   "componentes": [
-   "src/components (202)",
+   "src/components (203)",
    "src/pages (129)",
    "src/hooks (4)"
   ],
   "hooks": [
    "src/hooks (114)",
-   "src/components (27)",
+   "src/components (28)",
    "src/pages (4)"
   ],
   "servicos_logica": [
@@ -21,7 +21,7 @@
    "src/services (7)"
   ],
   "testes": [
-   "co-localizado (__tests__) (260)",
+   "co-localizado (__tests__) (261)",
    "supabase/functions/<edge> (165)",
    "co-localizado (*.test) (73)"
   ],
@@ -57,7 +57,7 @@
  },
  "barrels_index": 5,
  "extensao_componentes": [
-  ".tsx (336)"
+  ".tsx (337)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
+   "feat(navegacao): acoes de pagina no cabecalho via contexto (item 633 / UX-081) (#1556)",
+   "chore(ci): reajusta teto do bundle inicial para o medido na main + 1 KB (#1561)",
    "feat(navegacao): indicador de dados em segundo plano no cabecalho (UX-072) (#1554)",
    "feat(a11y): avisa abre em nova aba nos links externos do pedido (item 236 / UX-156) (#1557)",
-   "fix(seguranca): valida estritamente as mensagens do canal entre abas (item 657) (#1544)",
-   "fix(infra): garante bit executavel dos hooks de git no clone (item 76) (#1555)",
-   "fix(seguranca): limita x-request-id do gateway a UUID (item 698) (#1553)"
+   "fix(seguranca): valida estritamente as mensagens do canal entre abas (item 657) (#1544)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

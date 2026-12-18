@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 336,
+ "total": 337,
  "orfaos": 0,
  "nomes_duplicados": {
   "LiveIndicator": [
@@ -946,7 +946,7 @@
     "AppLayout"
    ],
    "export_default": null,
-   "linhas": 402,
+   "linhas": 405,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAccessibility",
@@ -974,11 +974,26 @@
     "Header"
    ],
    "export_default": null,
-   "linhas": 171,
+   "linhas": 195,
    "dominio": "components/layout",
    "hooks_locais": [
+    "useHeaderActionsLista",
     "useTheme"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/layout/HeaderActionsProvider.tsx",
+   "exports": [
+    "HeaderActionsProvider"
+   ],
+   "export_default": null,
+   "linhas": 64,
+   "dominio": "components/layout",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -2298,7 +2313,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 178,
+   "usado_por": 179,
    "orfao": false
   },
   {
@@ -4905,9 +4920,10 @@
     "OrdersPage"
    ],
    "export_default": null,
-   "linhas": 489,
+   "linhas": 495,
    "dominio": "pages",
    "hooks_locais": [
+    "useHeaderActions",
     "useHighlightParam",
     "useOrderStats",
     "useOverlayParam",

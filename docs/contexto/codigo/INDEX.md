@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `5d994eef933befe2f777826d805a1a2bdbd7f454` (2026-12-18T18:08:23-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `0c06632606eab55637916503da04be69d08bbfcb` (2026-12-18T18:25:45-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1370), SQL (361), Markdown (155), JavaScript (146), JSON (50), YAML (13), Shell (10), Python (7)
+- linguagens: TypeScript (1373), SQL (361), Markdown (155), JavaScript (146), JSON (50), YAML (13), Shell (10), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,31 +35,31 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2161 |
-| arquivos_codigo | 1515 |
-| linhas_codigo | 222161 |
+| arquivos_total | 2164 |
+| arquivos_codigo | 1518 |
+| linhas_codigo | 222395 |
 | rotas | 57 |
 | rotas_protegidas | 46 |
 | rotas_com_mfa | 17 |
 | itens_menu | 51 |
 | modulos | 58 |
-| componentes | 336 |
-| hooks | 147 |
+| componentes | 337 |
+| hooks | 148 |
 | edge_functions | 39 |
 | tabelas | 101 |
 | migrations | 340 |
 | cron_jobs | 37 |
-| testes | 599 |
+| testes | 600 |
 | workflows | 9 |
 | scripts | 125 |
 | docs_md | 155 |
 
 ## Onde ficam as coisas
 - telas: src/pages (53)
-- componentes: src/components (202), src/pages (129), src/hooks (4)
-- hooks: src/hooks (114), src/components (27), src/pages (4)
+- componentes: src/components (203), src/pages (129), src/hooks (4)
+- hooks: src/hooks (114), src/components (28), src/pages (4)
 - servicos_logica: src/lib (73), src/integrations (22), src/services (7)
-- testes: co-localizado (__tests__) (260), supabase/functions/<edge> (165), co-localizado (*.test) (73)
+- testes: co-localizado (__tests__) (261), supabase/functions/<edge> (165), co-localizado (*.test) (73)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (43), scripts/legacy (21), scripts/db-audit (20)
@@ -76,17 +76,17 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | components/auth | 0 | 0 | 9 | 5 | 3 | 4 |
 | components/dashboard | 0 | 0 | 19 | 46 | 6 | 9 |
 | components/lalamove | 0 | 0 | 9 | 15 | 2 | 5 |
-| components/layout | 0 | 0 | 21 | 232 | 18 | 42 |
+| components/layout | 0 | 0 | 23 | 234 | 18 | 42 |
 | components/map | 0 | 0 | 36 | 28 | 2 | 5 |
 | components/notifications | 0 | 0 | 6 | 4 | 0 | 0 |
 | components/orders | 0 | 0 | 52 | 66 | 10 | 15 |
 | components/ui | 0 | 0 | 71 | 19 | 0 | 4 |
 | functions | 0 | 0 | 172 | 0 | 9 | 65 |
-| hooks | 0 | 0 | 117 | 284 | 21 | 58 |
+| hooks | 0 | 0 | 117 | 286 | 21 | 58 |
 | hooks/advancedReports | 0 | 0 | 5 | 3 | 1 | 2 |
 | integrations/supabase | 0 | 0 | 21 | 0 | 0 | 0 |
 | lib | 0 | 0 | 73 | 12 | 5 | 2 |
-| pages | 46 | 53 | 55 | 269 | 21 | 58 |
+| pages | 46 | 53 | 55 | 271 | 21 | 58 |
 | pages/advancedReports | 0 | 0 | 8 | 5 | 2 | 3 |
 | pages/alert-configurations | 0 | 0 | 8 | 8 | 1 | 1 |
 | pages/drivers | 0 | 0 | 8 | 16 | 0 | 2 |
@@ -328,16 +328,16 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14238 nós · 32701 arestas · 958 comunidades · grafo do commit `5d994eef`
-- comunidades maiores: @tanstack/react-query (214), contract.ts (208), react (189), react-router-dom (186), card.tsx (172), vitest (166), cn (163), send-notification/index.ts (153), ref_node_fs (138), ApprovalsPage.tsx (132), App.tsx (132), ref_node_url (132)
+- 14252 nós · 32750 arestas · 991 comunidades · grafo do commit `0c066326`
+- comunidades maiores: cn (231), card.tsx (184), contract.ts (182), @tanstack/react-query (168), App.tsx (164), vitest (158), button.tsx (152), send-notification/index.ts (129), ref_node_fs (128), ref_node_url (125), 4. Componentes, hooks, libs e estado — **revisado** (124), schemas.ts (124)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (131)
-- inventario/estado/rotas.json (48)
+- inventario/estado/rotas.json (49)
 - supabase/migrations-ledger.txt (29)
 - supabase/functions/lalamove-api/index.ts (25)
-- src/components/layout/AppLayout.tsx (12)
+- src/components/layout/AppLayout.tsx (13)
 - supabase/functions/send-notification/index.ts (12)
 - src/routes/route-config.ts (11)
 - src/components/layout/MobileBottomNav.tsx (10)
@@ -439,6 +439,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-18 `0c06632` feat(navegacao): acoes de pagina no cabecalho via contexto (item 633 / UX-081) (#1556)
+- 2026-12-18 `909fda3` chore(ci): reajusta teto do bundle inicial para o medido na main + 1 KB (#1561)
 - 2026-12-18 `5d994ee` feat(navegacao): indicador de dados em segundo plano no cabecalho (UX-072) (#1554)
 - 2026-12-18 `7931000` feat(a11y): avisa abre em nova aba nos links externos do pedido (item 236 / UX-156) (#1557)
 - 2026-12-18 `3c6fbb3` fix(seguranca): valida estritamente as mensagens do canal entre abas (item 657) (#1544)
@@ -452,8 +454,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-18 `4169154` docs(csv): fecha itens 224, 261, 575, 637, 638, 645 e 653 ja mergeados na main (#1543)
 - 2026-12-18 `b45f1ed` docs(navegacao): cria docs/agentes/navegacao.md e cita no AGENTS.md (item 682) (#1546)
 - 2026-12-18 `393a0da` test(navegacao): cobre o helper de estado na URL useSearchParamsState (item 659) (#1545)
-- 2026-12-18 `3055c57` feat(pedidos): identificador do pedido vira link real para abrir em nova aba (item 655) (#1542)
-- 2026-12-18 `c33afcf` feat(navegacao): barra de progresso so aparece apos 150ms e e anunciada a leitores de tela (item 641) (#1541)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

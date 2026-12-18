@@ -2135,6 +2135,8 @@
     "useGeocode",
     "useGoogleMapsLoader",
     "useGuardDeSaida",
+    "useHeaderActions",
+    "useHeaderActionsLista",
     "useHighlightParam",
     "useId",
     "useLalamoveConfigSync",
@@ -2225,6 +2227,8 @@
     "useGeocode",
     "useGoogleMapsLoader",
     "useGuardDeSaida",
+    "useHeaderActions",
+    "useHeaderActionsLista",
     "useHighlightParam",
     "useLalamoveConfigSync",
     "useLalamoveConfigured",
@@ -2321,7 +2325,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 193
+   "arquivos_puxados": 194
   },
   {
    "caminho": "/password-reset-approvals",
@@ -3826,6 +3830,8 @@
     "useGlobalUndo",
     "useGoogleMapsLoader",
     "useGuardDeSaida",
+    "useHeaderActions",
+    "useHeaderActionsLista",
     "useHighlightParam",
     "useHighlightScroll",
     "useHints",
@@ -4082,6 +4088,8 @@
     "useGlobalUndo",
     "useGoogleMapsLoader",
     "useGuardDeSaida",
+    "useHeaderActions",
+    "useHeaderActionsLista",
     "useHighlightParam",
     "useHighlightScroll",
     "useHints",
@@ -4328,7 +4336,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 518
+   "arquivos_puxados": 520
   }
  ],
  "menu": [

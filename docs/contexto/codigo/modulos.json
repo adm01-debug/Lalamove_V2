@@ -731,13 +731,13 @@
   },
   {
    "modulo": "components/layout",
-   "arquivos": 21,
-   "testes": 22,
-   "linhas": 2613,
+   "arquivos": 23,
+   "testes": 23,
+   "linhas": 2760,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
-   "componentes": 13,
+   "componentes": 14,
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilitySettings",
@@ -839,6 +839,8 @@
     "useGlobalUndo",
     "useGoogleMapsLoader",
     "useGuardDeSaida",
+    "useHeaderActions",
+    "useHeaderActionsLista",
     "useHighlightParam",
     "useHighlightScroll",
     "useHints",
@@ -973,6 +975,8 @@
     "useWebhookSecurityMetrics"
    ],
    "hooks_definidos": [
+    "useHeaderActions",
+    "useHeaderActionsLista",
     "useSaidaProtegida",
     "useBloquearVoltar",
     "useVoltarBloqueado"
@@ -2326,6 +2330,8 @@
     "useGlobalUndo",
     "useGoogleMapsLoader",
     "useGuardDeSaida",
+    "useHeaderActions",
+    "useHeaderActionsLista",
     "useHighlightParam",
     "useHighlightScroll",
     "useHints",
@@ -3422,7 +3428,7 @@
    "modulo": "pages",
    "arquivos": 55,
    "testes": 5,
-   "linhas": 18157,
+   "linhas": 18163,
    "itens_menu": [
     "Alertas",
     "Aprovações",
@@ -3648,6 +3654,8 @@
     "useGlobalUndo",
     "useGoogleMapsLoader",
     "useGuardDeSaida",
+    "useHeaderActions",
+    "useHeaderActionsLista",
     "useHighlightParam",
     "useHighlightScroll",
     "useHourlyMetricsCache",

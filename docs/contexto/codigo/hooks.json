@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 147,
+ "total": 148,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -70,6 +70,31 @@
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/dashboard/CardBoundary.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/components/layout/header-actions-contexto.ts",
+   "hooks_exportados": [
+    "useHeaderActions",
+    "useHeaderActionsLista"
+   ],
+   "linhas": 56,
+   "dominio": "components/layout",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useContext",
+    "useEffect",
+    "useId"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/layout/Header.tsx",
+    "src/components/layout/HeaderActionsProvider.tsx",
+    "src/pages/OrdersPage.tsx"
    ],
    "coberto_por_testes": 1
   },

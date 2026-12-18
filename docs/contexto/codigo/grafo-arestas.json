@@ -582,6 +582,7 @@
   ],
   "src/components/layout/AppLayout.tsx": [
    "src/components/layout/Header.tsx",
+   "src/components/layout/HeaderActionsProvider.tsx",
    "src/components/layout/MobileBottomNav.tsx",
    "src/components/layout/MobileSidebar.tsx",
    "src/components/layout/Sidebar.tsx",
@@ -611,12 +612,16 @@
    "src/components/layout/HeaderNotifications.tsx",
    "src/components/layout/HeaderSearch.tsx",
    "src/components/layout/HeaderUser.tsx",
+   "src/components/layout/header-actions-contexto.ts",
    "src/components/ui/back-button.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/language-selector.tsx",
    "src/components/ui/smart-breadcrumbs.tsx",
    "src/hooks/useTheme.ts"
+  ],
+  "src/components/layout/HeaderActionsProvider.tsx": [
+   "src/components/layout/header-actions-contexto.ts"
   ],
   "src/components/layout/HeaderNotifications.tsx": [
    "src/components/layout/header/header-utils.ts",
@@ -704,6 +709,9 @@
    "src/lib/user-display.ts",
    "src/lib/utils.ts",
    "src/routes/route-config.ts"
+  ],
+  "src/components/layout/header-actions-contexto.ts": [
+   "src/components/ui/button.tsx"
   ],
   "src/components/layout/more-menu-items.ts": [
    "src/components/layout/sidebar-config.ts",
@@ -2829,6 +2837,7 @@
    "src/pages/notificationHistory/StatsCards.tsx"
   ],
   "src/pages/OrdersPage.tsx": [
+   "src/components/layout/header-actions-contexto.ts",
    "src/components/orders/DialogSkeleton.tsx",
    "src/components/orders/FetchOrderDialog.tsx",
    "src/components/orders/ImportCSVDialog.tsx",
