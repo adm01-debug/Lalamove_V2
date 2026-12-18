@@ -36,9 +36,9 @@ import {
   type RecentPage,
   type FavoritePage,
 } from './breadcrumb-config';
-import { rotaPorPath } from '@/routes/route-config';
 import { getHighestRole, meetsRole } from '@/lib/roles';
 import { usePermissions } from '@/hooks/usePermissions';
+import { ALIASES_DE_ROTA, breadcrumbDoPath, rotaPorPath } from '@/routes/route-config';
 import { trilhaDoPath, useRouteMeta } from '@/hooks/useRouteMeta';
 
 interface SmartBreadcrumbsProps {
@@ -84,6 +84,13 @@ export function SmartBreadcrumbs({
     }, 1000);
     return () => clearTimeout(timer);
   }, [location.pathname, currentPageInfo.label]);
+
+  // Item 614 (UX-043): tela sem tela-pai nao ganha trilha — "Inicio > Pedidos"
+  // some, porque o Dashboard ja esta no menu e no proprio Voltar.
+  const temTelaPai = useMemo(() => {
+    const canonico = ALIASES_DE_ROTA[location.pathname] ?? location.pathname;
+    return Boolean(rotaPorPath(canonico)?.parent);
+  }, [location.pathname]);
 
   const breadcrumbs = useMemo<BreadcrumbItem[]>(() => {
     const items: BreadcrumbItem[] = [{ label: 'Home', path: '/', icon: Home }];
@@ -136,7 +143,7 @@ export function SmartBreadcrumbs({
     }
   };
 
-  if (breadcrumbs.length <= 1) return null;
+  if (!temTelaPai || breadcrumbs.length <= 1) return null;
 
   if (compact)
     return (
@@ -163,6 +170,36 @@ export function SmartBreadcrumbs({
           {breadcrumbs.map((item, index) => {
             const isLast = index === breadcrumbs.length - 1;
             const Icon = item.icon;
+            // Item 615 (UX-044): trilha longa colapsa os intermediarios num menu "...",
+            // mantendo sempre Home (primeiro) e a tela atual (ultimo) visiveis.
+            if (breadcrumbs.length > 3 && index >= 1 && index < breadcrumbs.length - 1) {
+              if (index > 1) return null;
+              const ocultos = breadcrumbs.slice(1, -1);
+              return (
+                <li key="trilha-colapsada" className="flex items-center animate-fade-in">
+                  <ChevronRight className="w-3.5 h-3.5 mx-1 text-muted-foreground/40" aria-hidden="true" />
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7"
+                        aria-label={`Mostrar ${ocultos.length} itens ocultos da trilha`}
+                      >
+                        <MoreHorizontal className="w-3.5 h-3.5" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="start">
+                      {ocultos.map((oculto) => (
+                        <DropdownMenuItem key={oculto.path} asChild>
+                          <Link to={oculto.path}>{oculto.label}</Link>
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </li>
+              );
+            }
             return (
               <li
                 key={item.path}
@@ -366,7 +403,8 @@ export const MobileBreadcrumbs = forwardRef<HTMLElement, { className?: string }>
   function MobileBreadcrumbs({ className }, ref) {
     // Item 462: titulo pelo route-config (nao pelo pedaco cru da URL).
     const meta = useRouteMeta();
-    if (meta.path === '/') return null;
+    // Item 614: a trilha mobile repete a regra do desktop (sem tela-pai, sem trilha).
+    if (!breadcrumbDoPath(meta.path).at(-1)?.parent) return null;
     const currentPage = meta.label;
     const sectionInfo = meta.section ? sectionConfig[meta.section] : null;
     return (
