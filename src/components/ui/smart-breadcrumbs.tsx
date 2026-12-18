@@ -360,7 +360,7 @@ function CompactBreadcrumbs({
 }
 
 export const MobileBreadcrumbs = forwardRef<HTMLElement, { className?: string }>(
-  function MobileBreadcrumbs({ className }, _ref) {
+  function MobileBreadcrumbs({ className }, ref) {
     // Item 462: titulo pelo route-config (nao pelo pedaco cru da URL).
     const meta = useRouteMeta();
     if (meta.path === '/') return null;
@@ -368,6 +368,7 @@ export const MobileBreadcrumbs = forwardRef<HTMLElement, { className?: string }>
     const sectionInfo = meta.section ? sectionConfig[meta.section] : null;
     return (
       <nav
+        ref={ref}
         aria-label="Navegação"
         className={cn('flex items-center gap-2', className)}
       >
