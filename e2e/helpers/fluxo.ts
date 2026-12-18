@@ -24,6 +24,8 @@ const TABELAS_VAZIAS = [
   'permissions',
   'role_permissions',
   'drivers',
+  'notification_messages',
+  'lalamove_status_history',
 ];
 
 function sessaoSintetica(): { storageKey: string; sessionJson: string } {
@@ -78,17 +80,31 @@ async function instalarFixtures(page: Page, linhas: LinhasFixture = {}): Promise
       ]),
     }),
   );
-  const regexTabelas = new RegExp(`/rest/v1/(${TABELAS_VAZIAS.join('|')})(\\?|$)`);
+  // Item 547: tabela extra pedida pela fixture (ex.: notification_messages,
+  // lalamove_status_history) tambem responde o corpo da fixture.
+  const tabelas = Array.from(new Set([...TABELAS_VAZIAS, ...Object.keys(linhas)]));
+  const regexTabelas = new RegExp(`/rest/v1/(${tabelas.join('|')})(\\?|$)`);
   await page.route(regexTabelas, (rota) => {
     const tabela = rota.request().url().match(/\/rest\/v1\/([a-z_]+)/)?.[1] ?? '';
     const corpo = linhas[tabela] ?? [];
+    // `.maybeSingle()` pede o objeto unico no cabecalho Accept: o PostgREST real
+    // responde 406 quando chega uma lista nesse caso.
+    const objetoUnico = (rota.request().headers()['accept'] ?? '').includes('vnd.pgrst.object');
+    if (objetoUnico && corpo.length === 0) {
+      return rota.fulfill({
+        status: 406,
+        contentType: 'application/json',
+        headers: { 'content-range': '*/0' },
+        body: JSON.stringify({ code: 'PGRST116', message: 'Nenhuma linha encontrada' }),
+      });
+    }
     // `count: 'exact'` (head:true) le o total do Content-Range, nao do corpo.
     const faixa = corpo.length === 0 ? '0-0/0' : `0-${corpo.length - 1}/${corpo.length}`;
     return rota.fulfill({
       status: 200,
       contentType: 'application/json',
       headers: { 'content-range': faixa },
-      body: JSON.stringify(corpo),
+      body: JSON.stringify(objetoUnico ? corpo[0] : corpo),
     });
   });
   await page.route(/\/auth\/v1\/user(\?|$)/, (rota) =>
