@@ -111,7 +111,10 @@ export const routeConfig: RouteConfig[] = [
       description: DESCRICOES[segmentoDePath(item.path)] ?? '',
       section: categoria.label,
       parent: PAIS_FORA_DO_PREFIXO[item.path] ?? paiDoPath(item.path),
-      requiredRole: item.requiredRole,
+      // Item 465: item sem papel explicito herda o papel da categoria (e o que a
+      // lateral ja aplica). Sem herdar, `/settings` e `/risk-rules` entravam na
+      // config como viewer enquanto o App.tsx exige manager.
+      requiredRole: item.requiredRole ?? categoria.requiredRole,
       menu: true,
     })),
   ),
