@@ -2,6 +2,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { AlertTriangle, Clock, DollarSign, MapPin, RefreshCw, Zap } from 'lucide-react';
 import { useQuotationExpiry } from '@/hooks/useQuotationExpiry';
+import { formatCurrency } from '@/lib/format';
 import type { NewOrderFormState, PriceChange, QuotationResult } from './tipos';
 
 interface QuotedStepProps {
@@ -65,7 +66,7 @@ export function QuotedStep({
         <div className="flex items-center gap-2">
           <DollarSign className="w-5 h-5 text-success" />
           <span className="text-2xl font-bold text-foreground">
-            {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: quotation.totalFeeCurrency }).format(parseFloat(quotation.totalFee))}
+            {formatCurrency(parseFloat(quotation.totalFee), quotation.totalFeeCurrency)}
           </span>
         </div>
         <div className="text-xs text-muted-foreground space-y-1">

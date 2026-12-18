@@ -5,6 +5,7 @@ import { useOrderMessages, type OrderMessage } from '@/hooks/useOrderMessages';
 import { mascararTelefone } from './mascararTelefone';
 import { ManualMessageComposer } from './ManualMessageComposer';
 import { aguardandoOperador } from './aguardandoOperador';
+import { formatCurrency } from '@/lib/format';
 
 const ROTULO_CANAL: Record<string, string> = {
   whatsapp: 'WhatsApp',
@@ -38,7 +39,7 @@ const COR_STATUS: Record<string, string> = {
 
 
 function formatarCusto(centavos: number): string {
-  return (centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  return formatCurrency(centavos / 100);
 }
 
 function LinhaMensagem({ mensagem }: { mensagem: OrderMessage }) {

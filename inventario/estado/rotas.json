@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 59,
+      "arquivos_lidos": 60,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -2855,7 +2855,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useImportarHistoricoUAPI",
