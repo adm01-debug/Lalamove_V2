@@ -129,8 +129,6 @@
       ],
       "rpcs": [
         "acknowledge_alert",
-        "admin_assign_user_role",
-        "admin_revoke_user_role",
         "classificar_motorista_da_fila",
         "get_user_permissions",
         "upsert_runtime_error"
@@ -550,8 +548,6 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
-        "admin_assign_user_role",
-        "admin_revoke_user_role",
         "driver_stats_manager",
         "get_user_permissions",
         "refresh_cache_view",
@@ -800,8 +796,6 @@
         "evaluate-driver"
       ],
       "rpcs": [
-        "admin_assign_user_role",
-        "admin_revoke_user_role",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
@@ -864,8 +858,6 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
-        "admin_assign_user_role",
-        "admin_revoke_user_role",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
@@ -1184,8 +1176,6 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
-        "admin_assign_user_role",
-        "admin_revoke_user_role",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
@@ -1326,8 +1316,6 @@
         "lalamove-uapi"
       ],
       "rpcs": [
-        "admin_assign_user_role",
-        "admin_revoke_user_role",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
@@ -1928,8 +1916,6 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
-        "admin_assign_user_role",
-        "admin_revoke_user_role",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
@@ -2049,8 +2035,6 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
-        "admin_assign_user_role",
-        "admin_revoke_user_role",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
@@ -2108,8 +2092,6 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
-        "admin_assign_user_role",
-        "admin_revoke_user_role",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
@@ -2680,8 +2662,6 @@
         "geo-gateway"
       ],
       "rpcs": [
-        "admin_assign_user_role",
-        "admin_revoke_user_role",
         "geo_budget_status",
         "get_user_permissions",
         "upsert_runtime_error"
