@@ -63,9 +63,9 @@ Sintoma: mensagem aparece como `sent` e nunca vira `delivered`/`read`.
 
 ## Rotação de chave
 
-- `ZAPP_CALLBACK_SECRET`: gere ≥32 caracteres. A troca é **sem janela de queda**: ponha o segredo atual em
-  `ZAPP_CALLBACK_SECRET_PREVIOUS`, troque `ZAPP_CALLBACK_SECRET` pelo novo, troque no painel do Zapp e, quando o
-  log parar de emitir `rotacao pendente`, remova o `_PREVIOUS`. Enquanto os dois existirem, os dois valem.
+- `ZAPP_CALLBACK_SECRET`: gere ≥32 caracteres, troque em `supabase secrets set` **e** no painel do Zapp na
+  mesma janela. Durante a troca, callbacks com assinatura antiga são recusados — nenhum dado se perde, o
+  Zapp reenvia.
 - `SMS_PROVIDER_API_KEY`: rotacione no provedor, atualize o secret e redeploye `send-notification`.
 - `ZAPP_API_KEY`: idem. Depois de qualquer rotação, mande uma mensagem de teste pela tela Admin > Mensageria.
 
@@ -75,8 +75,6 @@ Sintoma: mensagem aparece como `sent` e nunca vira `delivered`/`read`.
   recusar aquela corrida, e tratá-lo como saída tirava o motorista do briefing para sempre.
 - O reconhecimento está em `_shared/messaging/inbound.ts` (`isOptOutKeyword`). O leitor do bloqueio é
   `is_phone_opted_out()`, chamado no `send-notification` antes de qualquer envio.
-- O descadastro feito no próprio Zapp chega por `contact.optout` e é gravado em `notification_optouts`
-  (`zapp-callback/payload.ts`), junto com o da resposta SAIR — os dois valem no mesmo bloqueio.
 - Reativar um número é feito pela aba Opt-outs da tela Admin > Mensageria
   (`src/pages/messagingSettings/OptoutsTab.tsx`, etapa 136, implementada).
 
