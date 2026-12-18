@@ -16,7 +16,7 @@ import SmartBreadcrumbs, { MobileBreadcrumbs } from '../smart-breadcrumbs';
 describe('trilha de navegacao anuncia a pagina atual (item 613)', () => {
   it('marca so o ultimo item com aria-current="page"', () => {
     render(
-      <MemoryRouter initialEntries={['/drivers']}>
+      <MemoryRouter initialEntries={['/alert-configurations']}>
         <TooltipProvider>
           <SmartBreadcrumbs showFavorites={false} showRecent={false} showQuickActions={false} />
         </TooltipProvider>
@@ -32,7 +32,7 @@ describe('trilha de navegacao anuncia a pagina atual (item 613)', () => {
 
   it('versao compacta tambem nomeia a trilha e marca o item atual', () => {
     render(
-      <MemoryRouter initialEntries={['/drivers']}>
+      <MemoryRouter initialEntries={['/alert-configurations']}>
         <TooltipProvider>
           <SmartBreadcrumbs compact showFavorites={false} showRecent={false} showQuickActions={false} />
         </TooltipProvider>
@@ -45,7 +45,7 @@ describe('trilha de navegacao anuncia a pagina atual (item 613)', () => {
 
   it('versao mobile marca o texto da tela atual', () => {
     render(
-      <MemoryRouter initialEntries={['/drivers']}>
+      <MemoryRouter initialEntries={['/alert-configurations']}>
         <TooltipProvider>
           <MobileBreadcrumbs />
         </TooltipProvider>

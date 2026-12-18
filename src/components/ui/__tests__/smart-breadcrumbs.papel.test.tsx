@@ -21,7 +21,7 @@ function abrirMenu() {
 
 function montar() {
   return render(
-    <MemoryRouter initialEntries={['/alerts']}>
+    <MemoryRouter initialEntries={['/alert-configurations']}>
       <TooltipProvider>
         <SmartBreadcrumbs />
       </TooltipProvider>

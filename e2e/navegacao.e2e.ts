@@ -57,9 +57,14 @@ async function conferirTela(page: Page, rota: RotaPrincipal) {
   await expect(page).toHaveURL(new RegExp(`${rota.rota.replace(/\//g, '\\/')}$`));
   await expect(tituloDoCabecalho(page)).toHaveText(rota.titulo, { timeout: 30_000 });
   await expect(menuAtivo(page, rota.rota)).toBeVisible();
-  const trilhaAtual = trilha(page);
-  await expect(trilhaAtual).toBeVisible();
-  await expect(trilhaAtual.locator('[aria-current="page"]')).toHaveText(rota.titulo);
+  if (rota.pai) {
+    const trilhaAtual = trilha(page);
+    await expect(trilhaAtual).toBeVisible();
+    await expect(trilhaAtual.locator('[aria-current="page"]')).toHaveText(rota.titulo);
+  } else {
+    // Item 614: tela de 1o nivel nao tem tela-pai, entao a trilha fica oculta.
+    await expect(trilha(page)).toHaveCount(0);
+  }
 }
 
 for (const rota of ROTAS_PRINCIPAIS) {
