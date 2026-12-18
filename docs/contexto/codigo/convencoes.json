@@ -21,7 +21,7 @@
    "src/services (7)"
   ],
   "testes": [
-   "co-localizado (__tests__) (259)",
+   "co-localizado (__tests__) (260)",
    "supabase/functions/<edge> (165)",
    "co-localizado (*.test) (73)"
   ],
@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
+   "feat(navegacao): indicador de dados em segundo plano no cabecalho (UX-072) (#1554)",
+   "feat(a11y): avisa abre em nova aba nos links externos do pedido (item 236 / UX-156) (#1557)",
    "fix(seguranca): valida estritamente as mensagens do canal entre abas (item 657) (#1544)",
    "fix(infra): garante bit executavel dos hooks de git no clone (item 76) (#1555)",
-   "fix(seguranca): limita x-request-id do gateway a UUID (item 698) (#1553)",
-   "fix(navegacao): Voltar como link real, trava durante operacao e reaproveita cache (itens 609, 611 e 612) (#1548)",
-   "chore(scripts): arquiva one-offs permissivos em scripts/legacy (item 78) (#1552)"
+   "fix(seguranca): limita x-request-id do gateway a UUID (item 698) (#1553)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "3c6fbb300dcfb78e91387231a684700e80a44591",
+  "commit": "5d994eef933befe2f777826d805a1a2bdbd7f454",
   "branch": "main",
-  "data_commit": "2026-12-18T18:02:30-03:00",
+  "data_commit": "2026-12-18T18:08:23-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "5d994ee",
+    "data": "2026-12-18",
+    "assunto": "feat(navegacao): indicador de dados em segundo plano no cabecalho (UX-072) (#1554)"
+   },
+   {
+    "sha": "7931000",
+    "data": "2026-12-18",
+    "assunto": "feat(a11y): avisa abre em nova aba nos links externos do pedido (item 236 / UX-156) (#1557)"
+   },
    {
     "sha": "3c6fbb3",
     "data": "2026-12-18",
@@ -121,19 +131,9 @@
     "sha": "031bdc7",
     "data": "2026-12-18",
     "assunto": "fix(edges): respostas JSON das edges via jsonResponse com versao de contrato (item 575) (#1531)"
-   },
-   {
-    "sha": "0aa4255",
-    "data": "2026-12-18",
-    "assunto": "test(e2e): fluxo de mensageria pedido -> M1 -> resposta -> timeline (item 547) (#1530)"
-   },
-   {
-    "sha": "6c55a46",
-    "data": "2026-12-18",
-    "assunto": "feat(deep-link): links canonicos do pedido, motorista, aprovacao e alerta (item 511) (#1529)"
    }
   ],
-  "arquivos_mudados_7d": 2192,
+  "arquivos_mudados_7d": 2193,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 108
+    "mudancas": 114
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 96
+    "mudancas": 98
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -274,7 +274,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/layout/Header.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/orders/newOrder/useOrderSubmission.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/orders/orderDetail/__tests__/orderDetailSections.test.tsx",
     "mudancas": 6
    },
    {
@@ -287,14 +295,6 @@
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "scripts/restore-drill-stub.sql",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/components/dashboard/ordersTable/OrdersTableDesktop.tsx",
     "mudancas": 5
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2160,
-  "arquivos_codigo": 1514,
-  "linhas_codigo": 222064,
+  "arquivos_total": 2161,
+  "arquivos_codigo": 1515,
+  "linhas_codigo": 222161,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 598,
+  "testes": 599,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -511,8 +511,8 @@
    "linhas": 661
   },
   "src/components": {
-   "arquivos": 366,
-   "linhas": 46887
+   "arquivos": 367,
+   "linhas": 46984
   },
   "src/contracts": {
    "arquivos": 3,

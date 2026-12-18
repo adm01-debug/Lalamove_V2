@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3c6fbb300dcfb78e91387231a684700e80a44591",
+  "sha": "5d994eef933befe2f777826d805a1a2bdbd7f454",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-18 21:03 UTC",
-  "files_total": 2138,
-  "code_files": 1876,
-  "code_lines": 254774
+  "generated_at": "2026-12-18 21:09 UTC",
+  "files_total": 2139,
+  "code_files": 1877,
+  "code_lines": 254871
  },
  "version": "1.3.2",
- "facts_hash": "1da6f7a0378bb521",
+ "facts_hash": "2071db7a1a7a4da7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 886,
-   ".tsx": 482,
+   ".tsx": 483,
    ".sql": 361,
    ".mjs": 140,
    ".py": 7,
@@ -22205,7 +22205,7 @@
     "file": ".github/workflows/restore-drill.yml"
    }
   ],
-  "components_count": 367,
+  "components_count": 368,
   "hooks": [
    {
     "name": "useOrders",
@@ -24054,8 +24054,8 @@
   },
   {
    "module": "src/components",
-   "files": 366,
-   "lines": 46887,
+   "files": 367,
+   "lines": 46984,
    "tables": [
     "active_tracking",
     "alerts",
@@ -47262,6 +47262,22 @@
    {
     "file": "src/components/layout/__tests__/Header.breadcrumb-altura.test.tsx",
     "name": "nao desmonta o breadcrumb mobile na home"
+   },
+   {
+    "file": "src/components/layout/__tests__/Header.indicador-dados.test.tsx",
+    "name": "Header — indicador de dados separado do de navegacao (UX-072)"
+   },
+   {
+    "file": "src/components/layout/__tests__/Header.indicador-dados.test.tsx",
+    "name": "sem busca em andamento nao mostra o indicador"
+   },
+   {
+    "file": "src/components/layout/__tests__/Header.indicador-dados.test.tsx",
+    "name": "aparece enquanto uma consulta atualiza em segundo plano"
+   },
+   {
+    "file": "src/components/layout/__tests__/Header.indicador-dados.test.tsx",
+    "name": "fora do QueryClient o cabecalho continua renderizando sem o indicador"
    },
    {
     "file": "src/components/layout/__tests__/Header.split.test.tsx",
@@ -85023,7 +85039,7 @@
   },
   "src/components/lalamove/UapiOrderHistoryPanel.tsx": {
    "path": "src/components/lalamove/UapiOrderHistoryPanel.tsx",
-   "lines": 148,
+   "lines": 149,
    "exports": [
     "function UapiOrderHistoryPanel"
    ]
@@ -85130,7 +85146,7 @@
   },
   "src/components/layout/Header.tsx": {
    "path": "src/components/layout/Header.tsx",
-   "lines": 145,
+   "lines": 171,
    "exports": [
     "function Header"
    ]
@@ -85449,6 +85465,17 @@
     "item 627 — Header reserva a altura do breadcrumb",
     "mantem os dois slots de breadcrumb com min-h de 32px",
     "nao desmonta o breadcrumb mobile na home"
+   ]
+  },
+  "src/components/layout/__tests__/Header.indicador-dados.test.tsx": {
+   "path": "src/components/layout/__tests__/Header.indicador-dados.test.tsx",
+   "lines": 57,
+   "is_test": true,
+   "tests": [
+    "Header — indicador de dados separado do de navegacao (UX-072)",
+    "sem busca em andamento nao mostra o indicador",
+    "aparece enquanto uma consulta atualiza em segundo plano",
+    "fora do QueryClient o cabecalho continua renderizando sem o indicador"
    ]
   },
   "src/components/layout/__tests__/Header.split.test.tsx": {
@@ -87822,14 +87849,14 @@
   },
   "src/components/orders/orderDetail/DeliveryProofsSection.tsx": {
    "path": "src/components/orders/orderDetail/DeliveryProofsSection.tsx",
-   "lines": 86,
+   "lines": 90,
    "exports": [
     "function DeliveryProofsSection"
    ]
   },
   "src/components/orders/orderDetail/DriverSection.tsx": {
    "path": "src/components/orders/orderDetail/DriverSection.tsx",
-   "lines": 109,
+   "lines": 112,
    "exports": [
     "function DriverSection"
    ]
@@ -87853,7 +87880,7 @@
   },
   "src/components/orders/orderDetail/GuardianIntelligenceSection.tsx": {
    "path": "src/components/orders/orderDetail/GuardianIntelligenceSection.tsx",
-   "lines": 119,
+   "lines": 123,
    "exports": [
     "function GuardianIntelligenceSection"
    ],
@@ -87934,7 +87961,7 @@
   },
   "src/components/orders/orderDetail/OrderDetailHeader.tsx": {
    "path": "src/components/orders/orderDetail/OrderDetailHeader.tsx",
-   "lines": 62,
+   "lines": 63,
    "exports": [
     "function OrderDetailHeader"
    ],
@@ -87965,7 +87992,7 @@
   },
   "src/components/orders/orderDetail/RouteSection.tsx": {
    "path": "src/components/orders/orderDetail/RouteSection.tsx",
-   "lines": 58,
+   "lines": 59,
    "exports": [
     "function RouteSection"
    ]
@@ -117829,10 +117856,35 @@
   }
  },
  "git": {
-  "sha": "3c6fbb300dcfb78e91387231a684700e80a44591",
+  "sha": "5d994eef933befe2f777826d805a1a2bdbd7f454",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "5d994ee",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(navegacao): indicador de dados em segundo plano no cabecalho (UX-072) (#1554)",
+    "files": [
+     "src/components/layout/Header.tsx",
+     "src/components/layout/__tests__/Header.indicador-dados.test.tsx"
+    ]
+   },
+   {
+    "sha": "7931000",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(a11y): avisa abre em nova aba nos links externos do pedido (item 236 / UX-156) (#1557)",
+    "files": [
+     "src/components/lalamove/UapiOrderHistoryPanel.tsx",
+     "src/components/orders/orderDetail/DeliveryProofsSection.tsx",
+     "src/components/orders/orderDetail/DriverSection.tsx",
+     "src/components/orders/orderDetail/GuardianIntelligenceSection.tsx",
+     "src/components/orders/orderDetail/OrderDetailHeader.tsx",
+     "src/components/orders/orderDetail/RouteSection.tsx",
+     "src/components/orders/orderDetail/__tests__/orderDetailSections.test.tsx"
+    ]
+   },
    {
     "sha": "3c6fbb3",
     "date": "2026-12-18",
@@ -118226,49 +118278,12 @@
      "e2e/mobile-shell.e2e.ts",
      "src/components/layout/MobileBottomNav.tsx"
     ]
-   },
-   {
-    "sha": "8da343a",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(movimento): tokens unicos de duracao e curva (item 625) (#1525)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "src/components/ui/back-button.tsx",
-     "src/components/ui/button.tsx",
-     "src/components/ui/dialog.tsx",
-     "src/components/ui/hover-preview.tsx",
-     "src/components/ui/micro-interactions.tsx",
-     "src/components/ui/motion-variants.ts",
-     "src/components/ui/motion.tsx",
-     "src/components/ui/pull-to-refresh.tsx",
-     "src/components/ui/search-help-tooltip.tsx",
-     "src/components/ui/sheet.tsx",
-     "src/components/ui/sparkline.tsx",
-     "src/components/ui/timeline-item.tsx",
-     "src/index.css",
-     "src/lib/__tests__/motionTokens.test.ts",
-     "src/lib/motion.ts",
-     "tailwind.config.ts"
-    ]
-   },
-   {
-    "sha": "06a98d4",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(breadcrumb): selo de secao so quando agrega (item 616) (#1523)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "src/components/ui/__tests__/smart-breadcrumbs.selo.test.tsx",
-     "src/components/ui/breadcrumb-config.ts",
-     "src/components/ui/smart-breadcrumbs.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    20
+    18
    ],
    [
     "inventario/estado/rotas.json",
@@ -118283,8 +118298,8 @@
     3
    ],
    [
-    "src/components/ui/smart-breadcrumbs.tsx",
-    3
+    "src/components/layout/Header.tsx",
+    2
    ],
    [
     "docs/agentes/navegacao.md",
@@ -118311,10 +118326,6 @@
     2
    ],
    [
-    "src/components/ui/back-button.tsx",
-    2
-   ],
-   [
     "docs/agentes/mapa-repo.md",
     2
    ],
@@ -118331,20 +118342,24 @@
     2
    ],
    [
-    "src/index.css",
-    2
-   ],
-   [
     "src/pages/PermissionsPage.tsx",
     2
    ],
    [
-    "src/components/ui/button.tsx",
+    "src/components/ui/smart-breadcrumbs.tsx",
     2
    ],
    [
     "supabase/functions/send-notification/index.ts",
     2
+   ],
+   [
+    "src/components/layout/__tests__/Header.indicador-dados.test.tsx",
+    1
+   ],
+   [
+    "src/components/lalamove/UapiOrderHistoryPanel.tsx",
+    1
    ]
   ]
  }

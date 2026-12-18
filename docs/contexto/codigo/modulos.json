@@ -658,7 +658,7 @@
    "modulo": "components/lalamove",
    "arquivos": 9,
    "testes": 3,
-   "linhas": 1040,
+   "linhas": 1041,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -732,8 +732,8 @@
   {
    "modulo": "components/layout",
    "arquivos": 21,
-   "testes": 21,
-   "linhas": 2587,
+   "testes": 22,
+   "linhas": 2613,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -1121,6 +1121,7 @@
     "utils"
    ],
    "pacotes_externos": [
+    "@tanstack/react-query",
     "date-fns",
     "lucide-react",
     "react-router-dom",
@@ -1309,7 +1310,7 @@
    "modulo": "components/orders",
    "arquivos": 52,
    "testes": 21,
-   "linhas": 6328,
+   "linhas": 6341,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],

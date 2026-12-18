@@ -855,7 +855,7 @@
     "UapiOrderHistoryPanel"
    ],
    "export_default": null,
-   "linhas": 148,
+   "linhas": 149,
    "dominio": "components/lalamove",
    "hooks_locais": [
     "useDownloadReceipt",
@@ -974,7 +974,7 @@
     "Header"
    ],
    "export_default": null,
-   "linhas": 145,
+   "linhas": 171,
    "dominio": "components/layout",
    "hooks_locais": [
     "useTheme"
@@ -1825,7 +1825,7 @@
     "DeliveryProofsSection"
    ],
    "export_default": null,
-   "linhas": 86,
+   "linhas": 90,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -1839,7 +1839,7 @@
     "DriverSection"
    ],
    "export_default": null,
-   "linhas": 109,
+   "linhas": 112,
    "dominio": "components/orders",
    "hooks_locais": [
     "useDriverEvaluation"
@@ -1883,7 +1883,7 @@
     "GuardianIntelligenceSection"
    ],
    "export_default": null,
-   "linhas": 119,
+   "linhas": 123,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -1948,7 +1948,7 @@
     "OrderDetailHeader"
    ],
    "export_default": null,
-   "linhas": 62,
+   "linhas": 63,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -2004,7 +2004,7 @@
     "RouteSection"
    ],
    "export_default": null,
-   "linhas": 58,
+   "linhas": 59,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
