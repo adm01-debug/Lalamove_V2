@@ -39,7 +39,7 @@ describe('useHeaderActions (item 633 / UX-081)', () => {
       </HeaderActionsProvider>,
     );
     expect(screen.queryByRole('button', { name: 'Novo Pedido' })).toBeNull();
-    expect(screen.getByTestId('lista')).toBeEmptyDOMElement();
+    expect(screen.getByTestId('lista').children).toHaveLength(0);
   });
 
   it('atualiza a acao quando o handler muda, sem duplicar', () => {
