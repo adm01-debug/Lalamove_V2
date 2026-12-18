@@ -2467,7 +2467,7 @@
         "rotulo": "Configurações",
         "categoria": "system",
         "categoria_rotulo": "Sistema",
-        "papel": null,
+        "papel": "manager",
         "papel_categoria": "manager",
         "papel_efetivo": "manager",
         "badge": null
