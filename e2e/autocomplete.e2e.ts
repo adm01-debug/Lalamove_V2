@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { estadoSeExistir } from './helpers/papeis';
+import { autorizarGeoLocalhost } from './helpers/geo';
 
 /**
  * Autocomplete de endereço — round-trip real `autocomplete` → `place-details` (etapa 85).
@@ -51,6 +52,11 @@ test.describe('Autocomplete — retrieve do mapbox_id', () => {
   // que nenhum workflow define — por isso este spec era pulado sempre.
   test.use({ storageState: estadoSeExistir('admin') });
   test.skip(!estadoSeExistir('admin'), 'Sem sessão de admin (E2E_ADMIN_EMAIL/E2E_ADMIN_PASSWORD não geraram e2e/.auth/admin.json).');
+
+  // O app roda em localhost:8080, origem que a edge de produção não autoriza no CORS.
+  test.beforeEach(async ({ page }) => {
+    await autorizarGeoLocalhost(page);
+  });
 
   test('sugestões reais expõem id utilizável e o retrieve devolve coordenada', async ({ page }) => {
     await page.goto('/map');
