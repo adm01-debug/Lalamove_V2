@@ -114,7 +114,7 @@ export function UapiOrderHistoryPanel() {
                   variant="outline"
                   onClick={() => handleReceipt(order.order_uuid)}
                   disabled={receipt.isPending}
-                  aria-label={`Baixar comprovante do pedido ${order.order_display_id || order.order_uuid}`}
+                  aria-label={`Baixar comprovante do pedido ${order.order_display_id || order.order_uuid} - abre em nova aba`}
                 >
                   <Download className="mr-1 h-3.5 w-3.5" />
                   Comprovante

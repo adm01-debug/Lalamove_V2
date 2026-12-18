@@ -29,7 +29,7 @@ export function OrderDetailHeader({ order }: { order: Order }) {
                 variant="outline"
                 className="gap-1.5 h-8"
                 onClick={() => window.open(order.shareLink, '_blank', 'noopener,noreferrer')}
-                aria-label="Abrir link de rastreio Lalamove"
+                aria-label="Abrir link de rastreio Lalamove em nova aba"
               >
                 <ExternalLink className="w-3.5 h-3.5" /> Rastrear
               </Button>
