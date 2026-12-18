@@ -18,6 +18,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Loader2, User } from 'lucide-react';
+import { reasonLabel } from '@/lib/lalamoveReasons';
 import type { OrderActionsController } from './useOrderActionsController';
 
 export function ChangeDriverBox({ c }: { c: OrderActionsController }) {
@@ -69,8 +70,30 @@ export function ChangeDriverBox({ c }: { c: OrderActionsController }) {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Trocar motorista</AlertDialogTitle>
-            <AlertDialogDescription>
-              Confirmar solicitação de troca de motorista?
+            {/* UX-130/UX-138: o operador precisa ver o que muda antes de
+                confirmar — pedido, quem sai, motivo escolhido e o que acontece
+                depois (motorista novo, mesmo valor, sem desfazer). */}
+            <AlertDialogDescription asChild>
+              <div className="space-y-2">
+                <p>Confirmar a solicitação de troca de motorista?</p>
+                <ul className="list-disc pl-5 space-y-1 text-left">
+                  <li>
+                    Pedido: <strong>{c.order.internalOrderId || c.order.lalamoveId}</strong>
+                  </li>
+                  <li>
+                    Sai: <strong>{c.order.driverName || 'o motorista atual'}</strong>
+                  </li>
+                  <li>
+                    Motivo informado: <strong>{reasonLabel(c.changeDriverReason)}</strong>
+                  </li>
+                </ul>
+                <p>
+                  A Lalamove procura outro motorista para este mesmo pedido, com o mesmo endereço e
+                  o mesmo valor. O pedido <strong>não é cancelado</strong> e a troca{' '}
+                  <strong>não pode ser desfeita</strong> pelo sistema: volte a procurar o motorista
+                  anterior no painel de frota.
+                </p>
+              </div>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

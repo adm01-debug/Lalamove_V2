@@ -102,7 +102,10 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
   const handleReset = () => {
     setConfirmacao({
       titulo: "Resetar configuracoes",
-      descricao: "Deseja resetar para os valores padrao do Guardian?",
+      // UX-130: a consequencia e escrita — quais limites voltam e que o valor
+      // atual e descartado.
+      descricao:
+        "Os três limites deste contexto voltam ao padrão de fábrica: desvio de rota 500 m, parada 15 min e cerca virtual 300 m. O que está definido hoje é descartado.",
       acao: () => {
         resetToDefaults();
         toast.success("Valores Restaurados", {
@@ -115,7 +118,12 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
   const handleResetItem = (item: 'threshold' | 'stop' | 'geofence') => {
     setConfirmacao({
       titulo: "Resetar limite",
-      descricao: "Deseja resetar este item para o padrao?",
+      descricao:
+        item === 'threshold'
+          ? "O limite de desvio de rota volta ao padrão de 500 m. O valor definido hoje é descartado."
+          : item === 'stop'
+            ? "O limite de parada não planejada volta ao padrão de 15 min. O valor definido hoje é descartado."
+            : "O raio da cerca virtual volta ao padrão de 300 m. O valor definido hoje é descartado.",
       acao: () => {
         if (item === 'threshold') setOffRouteThreshold(500);
         if (item === 'stop') setStoppedThreshold(15);

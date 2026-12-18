@@ -1,13 +1,28 @@
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { MessageSquare, Share2, X } from 'lucide-react';
 import { Order } from '@/types';
 import { openExternal } from '@/lib/html';
 import { toConversaUrl } from '@/lib/phone';
 import { toast } from 'sonner';
-import { destinatariosDoLote } from './batchWhatsApp';
+import { destinatariosDoLote, type DestinatarioDoLote } from './batchWhatsApp';
+
+/** Quantas janelas o navegador costuma liberar por gesto do usuario. */
+const LIMITE_JANELAS_NAVEGADOR = 5;
+
+type ResumoLote = { destinatarios: DestinatarioDoLote[]; semContato: number };
 
 interface BatchActionsToolbarProps {
   selectedOrders: Order[];
@@ -19,6 +34,9 @@ export function BatchActionsToolbar({ selectedOrders, onClear }: BatchActionsToo
   // `setTimeout` + `confirm()`. Os timers seguiam vivos depois de fechar a
   // barra ou trocar a selecao, e cada `confirm` travava a thread.
   const pendentesRef = useRef<number[]>([]);
+  // UX-139: resumo do lote (quantos abrem, quantos ficam sem contato) antes de
+  // disparar as janelas do WhatsApp.
+  const [resumoLote, setResumoLote] = useState<ResumoLote | null>(null);
   const cancelarPendentes = () => {
     pendentesRef.current.forEach((id) => window.clearTimeout(id));
     pendentesRef.current = [];
@@ -37,12 +55,15 @@ export function BatchActionsToolbar({ selectedOrders, onClear }: BatchActionsToo
       return;
     }
 
+    // UX-139: abrir N conversas de uma vez e irreversivel na tela; o resumo vem
+    // antes, com quantos abrem, quantos ficam sem contato e o limite do navegador.
+    setResumoLote({ destinatarios, semContato });
+  };
+
+  const abrirConversasDoLote = (destinatarios: DestinatarioDoLote[]) => {
+    setResumoLote(null);
     cancelarPendentes();
-    toast.info(
-      semContato > 0
-        ? `Abrindo conversa de ${destinatarios.length} fornecedor(es). Sem contato de fornecedor: ${semContato}.`
-        : `Abrindo conversa de ${destinatarios.length} fornecedor(es)...`,
-    );
+    toast.info(`Abrindo conversa de ${destinatarios.length} fornecedor(es)...`);
 
     let abertos = 0;
     let invalidos = 0;
@@ -158,6 +179,50 @@ export function BatchActionsToolbar({ selectedOrders, onClear }: BatchActionsToo
           </div>
         </div>
       </motion.div>
+
+      {/* UX-139: resumo antes de abrir as conversas. Fora do motion.div para o
+          dialogo nao herdar a animacao de entrada da barra. */}
+      <AlertDialog open={resumoLote !== null} onOpenChange={(aberto) => !aberto && setResumoLote(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Enviar aviso de coleta aos fornecedores?</AlertDialogTitle>
+            <AlertDialogDescription asChild>
+              <div className="space-y-2">
+                <p>O resumo do lote é:</p>
+                <ul className="list-disc pl-5 space-y-1 text-left">
+                  <li>
+                    Abre <strong>{resumoLote?.destinatarios.length ?? 0}</strong> conversa(s) no
+                    WhatsApp.
+                  </li>
+                  <li>
+                    <strong>{resumoLote?.semContato ?? 0}</strong> pedido(s) ficam de fora por não
+                    ter contato de fornecedor — o cliente nunca recebe este aviso.
+                  </li>
+                  <li>
+                    Cada conversa fica <strong>aberta na sua tela</strong> com o aviso de coleta já
+                    escrito.
+                  </li>
+                  {(resumoLote?.destinatarios.length ?? 0) > LIMITE_JANELAS_NAVEGADOR && (
+                    <li>
+                      Acima de {LIMITE_JANELAS_NAVEGADOR} conversas o navegador pode bloquear as
+                      janelas; confira a aba de bloqueio de pop-up.
+                    </li>
+                  )}
+                </ul>
+                <p>Nada é enviado sozinho: quem aperta enviar em cada conversa é você.</p>
+              </div>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => resumoLote && abrirConversasDoLote(resumoLote.destinatarios)}
+            >
+              Abrir conversas
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </AnimatePresence>
   );
 }

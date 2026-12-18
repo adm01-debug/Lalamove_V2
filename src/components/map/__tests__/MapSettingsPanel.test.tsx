@@ -159,6 +159,9 @@ describe('MapSettingsPanel Integration', () => {
     // Etapa 139: a confirmacao e um AlertDialog acessivel, nao window.confirm.
     expect(global.window.confirm).not.toHaveBeenCalled();
 
+    // UX-130: o dialogo diz a consequencia concreta do reset, com o valor de fabrica.
+    expect(result.getByText(/volta ao padrão de 500 m/)).toBeTruthy();
+
     const confirmar = await result.findByRole('button', { name: 'Confirmar' });
     await act(async () => {
       fireEvent.click(confirmar);
