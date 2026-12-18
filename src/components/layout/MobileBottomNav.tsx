@@ -22,7 +22,7 @@ import { usePrefetch } from '@/hooks/usePrefetch';
 import { usePermissions } from '@/hooks/usePermissions';
 import { getHighestRole, meetsRole, type AppRole } from '@/lib/roles';
 import { menuCategories } from './sidebar-config';
-import { destinoDeVoltar } from '@/routes/route-config';
+import { destinoDeVoltar, rotaAtiva } from '@/routes/route-config';
 import { acaoPrimariaDaRota } from '@/routes/acoes-primarias';
 import { useNavigationHistory, useOverlayRegistrado, useOverlayStack } from '@/hooks/navegacao';
 import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
@@ -133,10 +133,10 @@ export function MobileBottomNav() {
     // Sem "Aprovações" no meio, os botões ficam melhor distribuídos.
     .map((item) => ({ ...item, requiredRole: item.requiredRole }));
   
-  const isActive = (path: string) => {
-    if (path === '/') return location.pathname === '/';
-    return location.pathname.startsWith(path);
-  };
+  // Item 619/620: mesma regra dos menus laterais. `startsWith` acendia a aba
+  // errada (/cache-status acendia Configuracoes, /orders/fila acendia Pedidos
+  // mesmo quando a rota pertencia a outra secao).
+  const isActive = (path: string) => rotaAtiva(path, location.pathname);
 
   const handleNavigation = useCallback((path: string) => {
     if (path === '#more') {
