@@ -72,6 +72,45 @@ export function translateParams(params: Record<string, string> = {}): Record<str
 }
 
 /**
+ * Corpo que a edge de destino recebe quando o cliente manda paginação por
+ * querystring (contrato `page`/`size`, ex.: `uapi.getOrders`).
+ *
+ * A UAPI pagina por cursor (`limit` + `last_id`), não por número de página:
+ * `list-orders` precisa de `limit` e do `last_id` repassado, senão o
+ * "carregar mais" reenvia a página 1 para sempre. As demais ações da UAPI
+ * usam `page_no`/`page_size`.
+ */
+export function localBodyFor(
+  action: string,
+  params: Record<string, string> = {},
+): Record<string, unknown> | undefined {
+  const size = Number(params.size);
+  const sizeValido = Number.isFinite(size) && size > 0;
+
+  if (action === 'list-orders') {
+    const cursor =
+      typeof params.last_id === 'string' && params.last_id
+        ? params.last_id
+        : typeof params.cursor === 'string' && params.cursor
+          ? params.cursor
+          : '';
+    if (!sizeValido && !cursor) return undefined;
+    return {
+      ...(sizeValido ? { limit: size } : {}),
+      ...(cursor ? { last_id: cursor } : {}),
+    };
+  }
+
+  const page = Number(params.page);
+  const pageValida = Number.isFinite(page) && page > 0;
+  if (!pageValida && !sizeValido) return undefined;
+  return {
+    ...(pageValida ? { page_no: page } : {}),
+    ...(sizeValido ? { page_size: size } : {}),
+  };
+}
+
+/**
  * Resolve a ação do gateway. Devolve `null` quando a ação é desconhecida.
  */
 export function routeAction(target: GatewayTarget, action: string): RouteResult {
@@ -117,11 +156,9 @@ export function routeAction(target: GatewayTarget, action: string): RouteResult 
     case 'refresh_token':
       return { fn: 'lalamove-uapi', action: 'refresh-token' };
     case 'orders':
-      // uapi-proxy.ts (getOrders) manda page/size por querystring, GET sem
-      // corpo. A edge lalamove-uapi só lê paginação de `body` (list-orders
-      // usa cursor `last_id`, não número de página) e GET chega com corpo
-      // vazio — a 1ª página funciona, "carregar mais" ainda não avança.
-      // Preferível a 400 total por ação não mapeada (painel ficava inoperante).
+      // uapi-proxy.ts (getOrders) manda page/size/last_id por querystring, GET
+      // sem corpo. `localBodyFor` traduz para o corpo que a edge lê: na
+      // listagem por cursor (`list-orders`) isso é `limit` + `last_id`.
       return { fn: 'lalamove-uapi', action: 'list-orders', passBody: true };
 
     // ── passagem genérica: só o proxy externo sabia fazer ────────────────

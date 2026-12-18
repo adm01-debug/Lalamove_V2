@@ -1,7 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { TooltipProvider } from '@/components/ui/tooltip';
+
+vi.mock('@/hooks/usePermissions', () => ({
+  usePermissions: () => ({ userRoles: [{ role: 'admin', is_active: true, expires_at: null }] }),
+}));
 
 import SmartBreadcrumbs from '../smart-breadcrumbs';
 
