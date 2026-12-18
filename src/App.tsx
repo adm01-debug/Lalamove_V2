@@ -130,6 +130,7 @@ function SuspenseWrapper({ children }: { children: React.ReactNode }) {
       aoVoltar={() => navigate(destino)}
     >
       <RouteLoadingGuard>
+        <RouteProgressBar />
         <Suspense fallback={<FallbackDeRota pathname={pathname} />}>
           {children}
         </Suspense>
