@@ -149,4 +149,22 @@ describe('uiChannel (item 509)', () => {
     expect(ouvinte).toHaveBeenCalledWith(expect.objectContaining({ tipo: 'tema-alterado' }));
     parar();
   });
+
+  it('entrega e valida preferencias de acessibilidade entre abas (item 658)', () => {
+    const ouvinte = vi.fn();
+    const parar = assinarUi(ouvinte);
+    const settings = { reducedMotion: 'on' as const, highContrast: true, fontSize: 'large' as const, focusIndicators: false };
+
+    publicarUi({ tipo: 'acessibilidade-alterada', settings });
+    expect(ouvinte).toHaveBeenCalledWith({ tipo: 'acessibilidade-alterada', settings });
+
+    ouvinte.mockClear();
+    const canal = new BroadcastChannel('lalamove-ui') as unknown as FakeBroadcastChannel;
+    canal.postMessage({ tipo: 'acessibilidade-alterada', settings: { ...settings, fontSize: 'gigante' } });
+    canal.postMessage({ tipo: 'acessibilidade-alterada', settings: { ...settings, reducedMotion: 'sim' } });
+    canal.postMessage({ tipo: 'acessibilidade-alterada', settings: { ...settings, highContrast: 'sim' } });
+    canal.postMessage({ tipo: 'acessibilidade-alterada', settings: null });
+    expect(ouvinte).not.toHaveBeenCalled();
+    parar();
+  });
 });

@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
+import { CHAVE_STORAGE_UI } from '@/lib/uiChannel';
 import {
   DEFAULT_ACCESSIBILITY_SETTINGS,
   applyAccessibility,
@@ -92,5 +93,25 @@ describe('applyAccessibility na abertura do app (QA-154)', () => {
     expect(chamada).toBeGreaterThan(-1);
     expect(montagem).toBeGreaterThan(-1);
     expect(chamada).toBeLessThan(montagem);
+  });
+
+  it('item 658: preferencias de acessibilidade mudadas em outra aba valem nesta sem recarregar', () => {
+    vi.stubGlobal('BroadcastChannel', undefined);
+    try {
+      const { result } = renderHook(() => useAccessibilitySettings());
+      const novas = { reducedMotion: 'on' as const, highContrast: true, fontSize: 'large' as const, focusIndicators: false };
+      act(() => {
+        window.dispatchEvent(new StorageEvent('storage', {
+          key: CHAVE_STORAGE_UI,
+          newValue: JSON.stringify({ tipo: 'acessibilidade-alterada', settings: novas }),
+        }));
+      });
+      expect(result.current.settings).toEqual(novas);
+      expect(root.dataset.fontSize).toBe('large');
+      expect(root.dataset.reducedMotion).toBe('on');
+      expect(getAccessibilitySettings().fontSize).toBe('large');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

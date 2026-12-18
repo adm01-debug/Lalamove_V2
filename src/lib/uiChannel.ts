@@ -14,13 +14,36 @@ export type EventoUi =
   | { tipo: 'pedido-criado'; lalamoveId?: string | null }
   | { tipo: 'tema-alterado'; state: ThemeState }
   | { tipo: 'menu-lateral'; collapsed: boolean }
-  | { tipo: 'menu-categorias'; ids: string[] };
+  | { tipo: 'menu-categorias'; ids: string[] }
+  | { tipo: 'acessibilidade-alterada'; settings: PreferenciasAcessibilidade };
+
+export interface PreferenciasAcessibilidade {
+  reducedMotion: 'auto' | 'on' | 'off';
+  highContrast: boolean;
+  fontSize: 'small' | 'medium' | 'large';
+  focusIndicators: boolean;
+}
 
 function temBroadcastChannel(): boolean {
   return typeof BroadcastChannel !== 'undefined';
 }
 
 const MODOS_TEMA = new Set(['light', 'dark', 'auto', 'scheduled']);
+const MODOS_MOVIMENTO = new Set(['auto', 'on', 'off']);
+const TAMANHOS_FONTE = new Set(['small', 'medium', 'large']);
+
+function ehPreferenciasAcessibilidade(valor: unknown): valor is PreferenciasAcessibilidade {
+  if (!valor || typeof valor !== 'object') return false;
+  const p = valor as Record<string, unknown>;
+  return (
+    typeof p.reducedMotion === 'string' &&
+    MODOS_MOVIMENTO.has(p.reducedMotion) &&
+    typeof p.highContrast === 'boolean' &&
+    typeof p.fontSize === 'string' &&
+    TAMANHOS_FONTE.has(p.fontSize) &&
+    typeof p.focusIndicators === 'boolean'
+  );
+}
 
 function ehEstadoTema(valor: unknown): valor is ThemeState {
   if (!valor || typeof valor !== 'object') return false;
@@ -59,6 +82,8 @@ export function ehEventoUi(valor: unknown): valor is EventoUi {
       return typeof evento.collapsed === 'boolean';
     case 'menu-categorias':
       return Array.isArray(evento.ids) && evento.ids.every((id) => typeof id === 'string');
+    case 'acessibilidade-alterada':
+      return ehPreferenciasAcessibilidade(evento.settings);
     default:
       return false;
   }
