@@ -10,6 +10,7 @@ import {
   rotaPorPath,
   cadeiaDeAncestrais,
   ALIASES_DE_ROTA,
+  destinoDeVoltar,
 } from '../route-config';
 import { sectionConfig } from '@/components/ui/breadcrumb-config';
 import { ROLE_ORDER } from '@/lib/roles';
@@ -132,5 +133,29 @@ describe('route-config valida a si mesma (item 461)', () => {
     const internas = new Set(rotasInternasDoApp());
     const fantasmas = routeConfig.filter((r) => r.menu && !internas.has(r.path)).map((r) => r.path);
     expect(fantasmas).toEqual([]);
+  });
+});
+
+describe('route-config: telas de URL plana com tela-mae declarada (item 460)', () => {
+  it.each([
+    ['/notification-history', '/alerts'],
+    ['/delivery-metrics', '/metrics'],
+    ['/alert-configurations', '/alerts'],
+    ['/risk-rules', '/approvals'],
+    ['/password-reset-approvals', '/profile'],
+    ['/lalamove-quota', '/lalamove-operacoes'],
+  ])('%s tem pai %s', (filha, pai) => {
+    expect(rotaPorPath(filha)?.parent).toBe(pai);
+    expect(rotaPorPath(pai)).toBeDefined();
+    expect(breadcrumbDoPath(filha).map((rota) => rota.path)).toEqual([pai, filha]);
+    expect(destinoDeVoltar(filha, '/orders')).toBe(pai);
+  });
+
+  it('nenhum parent aponta para a propria rota nem gera ciclo', () => {
+    for (const rota of routeConfig) {
+      expect(rota.parent, rota.path).not.toBe(rota.path);
+      const ancestrais = cadeiaDeAncestrais(rota.path);
+      expect(new Set(ancestrais).size, rota.path).toBe(ancestrais.length);
+    }
   });
 });
