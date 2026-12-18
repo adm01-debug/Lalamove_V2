@@ -46,7 +46,11 @@ export const getAccessibilitySettings = (): AccessibilitySettings => {
         : parsed.largerText === true
           ? 'large'
           : 'medium';
-      const { largerText: _legado, ...restante } = parsed;
+      // `fontSize` e recalculado abaixo; `largerText` e legado e nao pode sobreviver
+      // no objeto salvo (senao volta a ser gravado no proximo save).
+      const { largerText, fontSize: _fontSizeSalvo, ...restante } = parsed;
+      void largerText;
+      void _fontSizeSalvo;
       return {
         ...DEFAULT_ACCESSIBILITY_SETTINGS,
         ...restante,
