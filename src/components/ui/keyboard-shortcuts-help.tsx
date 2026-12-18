@@ -16,8 +16,13 @@ import { cn } from '@/lib/utils';
 
 import { SHORTCUTS, SHORTCUT_CATEGORY_ORDER, type ShortcutEntry } from '@/lib/shortcuts';
 
-export function KeyboardShortcutsHelp() {
-  const [open, setOpen] = useState(false);
+interface KeyboardShortcutsHelpProps {
+  /** Item 491: o `?` e o botao flutuante abrem esta ajuda; o estado mora no AppLayout. */
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+export function KeyboardShortcutsHelp({ open, onOpenChange }: KeyboardShortcutsHelpProps) {
   const [search, setSearch] = useState('');
 
   // Etapa 133: o atalho `?` e tratado num lugar so (AppLayout, que abre o
@@ -45,7 +50,7 @@ export function KeyboardShortcutsHelp() {
       {/* Floating help button */}
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => onOpenChange(true)}
         className={cn(
           "fixed bottom-20 left-4 z-40 p-3 rounded-full",
           "bg-card/80 backdrop-blur-xl border border-border shadow-lg",
@@ -57,7 +62,13 @@ export function KeyboardShortcutsHelp() {
         <Keyboard className="h-5 w-5 text-muted-foreground" />
       </button>
 
-      <Dialog open={open} onOpenChange={setOpen}>
+      <Dialog
+        open={open}
+        onOpenChange={(aberto) => {
+          onOpenChange(aberto);
+          if (!aberto) setSearch('');
+        }}
+      >
         <DialogContent className="max-w-2xl max-h-[80vh] p-0 overflow-hidden">
           <DialogHeader className="p-6 pb-4 border-b">
             <DialogTitle className="flex items-center gap-2">

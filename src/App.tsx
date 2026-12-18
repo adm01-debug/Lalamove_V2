@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -141,6 +141,9 @@ const AppContent = () => {
   useScrollRestoration();
 
   const isAuthPage = location.pathname.startsWith('/auth');
+  // Item 491: havia duas telas de atalhos (esta e o KeyboardShortcutsModal do
+  // AppLayout). O `?` abre o modal, entao o botao flutuante daqui tambem abre ele.
+  const [atalhosAbertos, setAtalhosAbertos] = useState(false);
 
   return (
     <ErrorBoundary>
@@ -155,7 +158,9 @@ const AppContent = () => {
                 <CommandPaletteEnhanced />
                 <OfflineIndicator />
                 <InstallPrompt />
-                {!isAuthPage && <KeyboardShortcutsHelp />}
+                {!isAuthPage && (
+                  <KeyboardShortcutsHelp open={atalhosAbertos} onOpenChange={setAtalhosAbertos} />
+                )}
                   <RouteProgressBar />
                   <Routes location={location}>
                     {/* Public auth routes */}
