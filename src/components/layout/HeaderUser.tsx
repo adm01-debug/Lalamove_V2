@@ -31,9 +31,14 @@ export function HeaderUser() {
         <DropdownMenuTrigger asChild>
           <Button
             variant="ghost"
-            className="flex items-center gap-2 md:gap-3 md:pl-4 md:ml-2 md:border-l md:border-border/30 h-10 md:h-auto py-2 hover:bg-secondary/30 rounded-xl transition-all duration-200"
+            className="flex items-center gap-2 xl:gap-3 xl:pl-4 xl:ml-2 xl:border-l xl:border-border/30 h-10 xl:h-auto py-2 hover:bg-secondary/30 rounded-xl transition-all duration-200"
           >
-            <div className="text-right hidden md:block">
+            {/* Item 474/a11y: o texto visivel (nome + e-mail) so aparece em `xl`. O nome
+                acessivel precisa CONTER o texto visivel (axe label-content-name-mismatch),
+                entao nao usamos aria-label: o rotulo vem do proprio conteudo, com um
+                sr-only para quando nome/e-mail estao ocultos. */}
+            <span className="sr-only">Menu da conta</span>
+            <div className="text-right hidden xl:block">
               <p className="text-sm font-medium text-foreground">
                 {getDisplayName(user) ?? 'Usuário'}
               </p>
