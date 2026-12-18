@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "01db6c2fb234f5b6bd8ab21ae1e937bf4e769efe",
+  "commit": "76be082bcae8f039ef1f38c924f3f9c7183e59ab",
   "branch": "main",
-  "data_commit": "2026-12-18T18:49:18-03:00",
+  "data_commit": "2026-12-18T18:49:23-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "76be082",
+    "data": "2026-12-18",
+    "assunto": "test(layout): trava remontagem do menu e cabecalho na troca de rota (item 680 / UX-190) (#1569)"
+   },
    {
     "sha": "01db6c2",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "393a0da",
     "data": "2026-12-18",
     "assunto": "test(navegacao): cobre o helper de estado na URL useSearchParamsState (item 659) (#1545)"
-   },
-   {
-    "sha": "3055c57",
-    "data": "2026-12-18",
-    "assunto": "feat(pedidos): identificador do pedido vira link real para abrir em nova aba (item 655) (#1542)"
    }
   ],
-  "arquivos_mudados_7d": 2203,
+  "arquivos_mudados_7d": 2204,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 116
+    "mudancas": 117
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 112
+    "mudancas": 109
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "pasta": "supabase/functions/lalamove-webhook",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2171,
-  "arquivos_codigo": 1525,
-  "linhas_codigo": 222990,
+  "arquivos_total": 2172,
+  "arquivos_codigo": 1526,
+  "linhas_codigo": 223105,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 606,
+  "testes": 607,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -519,8 +519,8 @@
    "linhas": 662
   },
   "src/components": {
-   "arquivos": 374,
-   "linhas": 47457
+   "arquivos": 375,
+   "linhas": 47572
   },
   "src/contracts": {
    "arquivos": 3,

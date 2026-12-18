@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 606,
+ "total": 607,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 30,
   "edge (deno)": 162,
   "guard (node --test)": 47,
-  "unit (vitest)": 349
+  "unit (vitest)": 350
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 265
+   "arquivos": 266
   },
   {
    "padrao": "supabase/functions/<edge>",
@@ -1071,6 +1071,15 @@
     "src/components/lalamove/UapiTokenPairForm.tsx"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/components/layout/__tests__/AppLayout.remontagem.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 115,
+   "testa": [
+    "src/components/layout/AppLayout.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/components/layout/__tests__/etapa-108-header-dividido.test.tsx",
@@ -5572,7 +5581,7 @@
   "src/components/lalamove/UapiSessionRequired.tsx": 1,
   "src/components/lalamove/UapiStatementPanel.tsx": 1,
   "src/components/lalamove/UapiTokenPairForm.tsx": 1,
-  "src/components/layout/AppLayout.tsx": 2,
+  "src/components/layout/AppLayout.tsx": 3,
   "src/components/layout/Header.tsx": 5,
   "src/components/layout/HeaderActionsProvider.tsx": 1,
   "src/components/layout/MobileBottomNav.tsx": 5,

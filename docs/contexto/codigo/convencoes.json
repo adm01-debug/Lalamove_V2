@@ -21,7 +21,7 @@
    "src/services (7)"
   ],
   "testes": [
-   "co-localizado (__tests__) (265)",
+   "co-localizado (__tests__) (266)",
    "supabase/functions/<edge> (165)",
    "co-localizado (*.test) (73)"
   ],
@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
+   "test(layout): trava remontagem do menu e cabecalho na troca de rota (item 680 / UX-190) (#1569)",
    "feat(ux): unifica indicador de item ativo nas navegacoes (item 635 / UX-084) (#1565)",
    "docs(auditoria): marca itens 628-658 resolvidos com a PR de cada um (#1568)",
    "feat(ux): sincroniza preferencias de acessibilidade entre abas (item 658 / UX-161) (#1567)",
-   "test(e2e): confere cabecalho consistente em 12 rotas (item 640 / UX-095) (#1559)",
-   "test(a11y): cobre foco, anuncio, item ativo e menus da navegacao (item 646 / UX-115) (#1566)"
+   "test(e2e): confere cabecalho consistente em 12 rotas (item 640 / UX-095) (#1559)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
