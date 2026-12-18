@@ -112,18 +112,22 @@ const signature = crypto
 
 ## Checklist
 
-### Desenvolvimento
-- [ ] `.env` no `.gitignore`
-- [ ] Secrets no Supabase
-- [ ] RLS habilitado
-- [ ] Sem senhas hardcoded
+Este checklist é o **único** do repositório (não existe `SECURITY_CHECKLIST.md`). `[x]` só com a prova
+listada — ao mexer, mantenha a prova junto do item; `[ ]` é dívida aberta.
 
-### ProduÃ§Ã£o
-- [ ] HTTPS ativo
-- [ ] Rate limiting configurado
-- [ ] Logs sem dados sensÃ­veis
-- [ ] Backups automÃ¡ticos
-- [ ] 2FA habilitado
+### Desenvolvimento
+- [x] `.env` no `.gitignore` — `.gitignore:15-18` bloqueia `.env` e `.env.*`, libera `.env.example`; nenhum `.env` versionado.
+- [ ] Secrets no Supabase — só o próprio painel prova o conjunto atual (fora do alcance do repo).
+- [x] RLS habilitado — migrations + guardas `scripts/ci/check-migrations-least-privilege.mjs` e testes SQL de RLS.
+- [x] Sem senhas hardcoded — `scripts/ci/check-repo-secrets.mjs` (`ci.yml:414`) e `check-bundle-secrets.mjs` (`:199`) reprovam chave no repo e no bundle.
+
+### Produção
+- [x] HTTPS ativo — `vercel.json:19` manda `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`.
+- [ ] Rate limiting configurado — `lalamove_rate_limits` cobre a **cota da API Lalamove**; o webhook não tem
+      contador de requisições por IP (a aba Rate Limiting do painel não registra chamada de edge).
+- [x] Logs sem dados sensíveis — `telemetry-csp-report` + mascaramento por view (`orders_safe_view`, `drivers_safe_view`).
+- [x] Backups automáticos — `backup-diario.yml` (diário, 05:17 UTC) e `restore-drill.yml` (mensal) provam dump e volta.
+- [x] 2FA habilitado — `useMFA` + `ProtectedRoute` exigem `aal2` (17 no inventário de rotas); teste `src/components/auth/ProtectedRoute.mfaDefault.test.tsx`.
 
 ## Vulnerabilidades
 
