@@ -35,7 +35,7 @@ export function NotificationRow({ notification }: { notification: NotificationSe
           </div>
         </TableCell>
         <TableCell>
-          <div className="max-w-[200px] truncate text-sm">{notification.recipient}</div>
+          <div className="max-w-[200px] truncate text-sm" title={notification.recipient}>{notification.recipient}</div>
         </TableCell>
         <TableCell>
           <TooltipProvider>

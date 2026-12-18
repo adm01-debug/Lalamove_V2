@@ -271,7 +271,7 @@ function CardInner({
             </div>
             
             <div className="min-w-0 flex-1">
-              <h3 className="font-semibold text-foreground truncate">{approval.driver?.name}</h3>
+              <h3 className="font-semibold text-foreground truncate" title={approval.driver?.name ?? undefined}>{approval.driver?.name}</h3>
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 <Truck className="w-3.5 h-3.5 flex-shrink-0" />
                 <span>{approval.driver?.vehicleType}</span>

@@ -333,12 +333,18 @@ export function Sidebar() {
                       />
                     </div>
                     <div className="flex-1 text-left min-w-0">
-                      <p className="text-sm font-medium truncate text-foreground">
+                      <p
+                        className="text-sm font-medium truncate text-foreground"
+                        title={getDisplayName(user) ?? user?.email ?? 'Usuário'}
+                      >
                         {getDisplayName(user) ?? user?.email ?? 'Usuário'}
                       </p>
                       <div className="flex items-center gap-1.5">
                         <Circle className={cn('h-2 w-2 fill-current', getRoleColor(userRole))} />
-                        <p className={cn('text-xs truncate', getRoleColor(userRole))}>
+                        <p
+                          className={cn('text-xs truncate', getRoleColor(userRole))}
+                          title={getRoleDisplayName(userRole)}
+                        >
                           {getRoleDisplayName(userRole)}
                         </p>
                       </div>
