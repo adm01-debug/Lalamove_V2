@@ -79,7 +79,7 @@ describe('uiChannel (item 509)', () => {
 
     window.dispatchEvent(new StorageEvent('storage', {
       key: CHAVE_STORAGE_UI,
-      newValue: JSON.stringify({ tipo: 'tema-alterado', state: { mode: 'dark', schedule: {} } }),
+      newValue: JSON.stringify({ tipo: 'tema-alterado', state: { mode: 'dark', schedule: { enabled: false, darkModeStart: '18:00', darkModeEnd: '06:00', useSystemTheme: true } } }),
     }));
     window.dispatchEvent(new StorageEvent('storage', {
       key: 'outra-chave',
@@ -88,7 +88,7 @@ describe('uiChannel (item 509)', () => {
     window.dispatchEvent(new StorageEvent('storage', { key: CHAVE_STORAGE_UI, newValue: 'nao-e-json' }));
 
     expect(ouvinte).toHaveBeenCalledTimes(1);
-    expect(ouvinte).toHaveBeenCalledWith({ tipo: 'tema-alterado', state: { mode: 'dark', schedule: {} } });
+    expect(ouvinte).toHaveBeenCalledWith({ tipo: 'tema-alterado', state: { mode: 'dark', schedule: { enabled: false, darkModeStart: '18:00', darkModeEnd: '06:00', useSystemTheme: true } } });
     parar();
   });
 
@@ -118,6 +118,35 @@ describe('uiChannel (item 509)', () => {
     canal.postMessage({ tipo: 'menu-categorias', ids: [1, 2] });
 
     expect(ouvinte).not.toHaveBeenCalled();
+    parar();
+  });
+
+  it('valida (item 657) e ignora payload malformado do BroadcastChannel (item 657)', () => {
+    const ouvinte = vi.fn();
+    const parar = assinarUi(ouvinte);
+    const canal = new BroadcastChannel('lalamove-ui') as unknown as FakeBroadcastChannel;
+    canal.postMessage({ tipo: 'menu-lateral', collapsed: 'sim' });
+    canal.postMessage({ tipo: 'tema-alterado', state: { mode: 'neon', schedule: {} } });
+    canal.postMessage({ tipo: 'tema-alterado', state: { mode: 'dark', schedule: { enabled: 'sim', darkModeStart: '18:00', darkModeEnd: '06:00', useSystemTheme: false } } });
+    canal.postMessage({ tipo: 'pedido-criado', lalamoveId: 42 });
+    canal.postMessage(null);
+    canal.postMessage('texto solto');
+
+    expect(ouvinte).not.toHaveBeenCalled();
+    parar();
+  });
+
+  it('aceita payload valido do BroadcastChannel apos a validacao (item 657)', () => {
+    const ouvinte = vi.fn();
+    const parar = assinarUi(ouvinte);
+    const canal = new BroadcastChannel('lalamove-ui') as unknown as FakeBroadcastChannel;
+    canal.postMessage({
+      tipo: 'tema-alterado',
+      state: { mode: 'scheduled', schedule: { enabled: true, darkModeStart: '18:00', darkModeEnd: '06:00', useSystemTheme: false } },
+    });
+
+    expect(ouvinte).toHaveBeenCalledTimes(1);
+    expect(ouvinte).toHaveBeenCalledWith(expect.objectContaining({ tipo: 'tema-alterado' }));
     parar();
   });
 });

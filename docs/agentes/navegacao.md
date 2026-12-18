@@ -76,11 +76,12 @@ Divergiu do código → corrija este arquivo no mesmo PR.
 ## Sincronia entre abas
 
 - `src/lib/uiChannel.ts`: canal único `lalamove-ui` via `BroadcastChannel`, com fallback pelo
-  evento `storage` (`lalamove-ui-evento`). Todo payload recebido passa por validação zod
-  (`eventoSchema`) antes de qualquer efeito.
+  evento `storage` (`lalamove-ui-evento`). Todo payload recebido passa por validação estrita em
+  `ehEventoUi` antes de qualquer efeito (escrita à mão, sem `zod`: `uiChannel` entra no bundle
+  inicial por `useTheme` e `zod`/`zod/mini` estourava o budget de `initial-js`).
 - Eventos: `pedido-criado` (invalida pedidos em `useSincroniaEntreAbas`), `tema-alterado`
-  (`useTheme`), `menu-lateral` (`Sidebar`). Publicar/assinar novos eventos
-  adicionando o tipo em `EventoUi` e no `eventoSchema`.
+  (`useTheme`), `menu-lateral` (`Sidebar`), `menu-categorias` (`Sidebar`/`MobileSidebar`). Publicar/assinar
+  novos eventos adicionando o tipo em `EventoUi` e o caso correspondente em `ehEventoUi`.
 
 ## Onde estão os testes
 
