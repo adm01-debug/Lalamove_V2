@@ -15,7 +15,11 @@ export default function MFAVerifyPage() {
         <h1 className="sr-only">Verificação em duas etapas</h1>
         <MFAVerify 
           onSuccess={() => navigate(from, { replace: true })}
-          onCancel={() => navigate('/auth')}
+          // Item 464: cancelar nao pode jogar quem ja esta logado de volta na
+          // tela de login — antes o destino guardado por ProtectedRoute era
+          // perdido e o usuario tinha que refazer o caminho. `replace` evita
+          // que o botao Voltar reabra a verificacao cancelada.
+          onCancel={() => navigate(from, { replace: true })}
         />
       </div>
     </div>
