@@ -38,7 +38,9 @@ import {
   type RecentPage,
   type FavoritePage,
 } from './breadcrumb-config';
-import { breadcrumbDoPath } from '@/routes/route-config';
+import { breadcrumbDoPath, rotaPorPath } from '@/routes/route-config';
+import { getHighestRole, meetsRole, type AppRole } from '@/lib/roles';
+import { usePermissions } from '@/hooks/usePermissions';
 
 interface SmartBreadcrumbsProps {
   className?: string;
@@ -57,6 +59,11 @@ export function SmartBreadcrumbs({
 }: SmartBreadcrumbsProps) {
   const location = useLocation();
   const navigate = useNavigate();
+  const { userRoles } = usePermissions();
+  const papelDoUsuario = getHighestRole(userRoles);
+  // Item 475: atalho de recente/favorito não pode levar a rota que o papel não abre.
+  const podeAbrir = (path: string) =>
+    meetsRole(papelDoUsuario, rotaPorPath(path)?.requiredRole);
   const [recentPages, setRecentPages] = useState<RecentPage[]>([]);
   const [favoritePages, setFavoritePages] = useState<FavoritePage[]>([]);
   const [isFav, setIsFav] = useState(false);
@@ -249,7 +256,7 @@ export function SmartBreadcrumbs({
               <Bookmark className={cn('w-4 h-4 mr-2', isFav && 'fill-current')} />
               {isFav ? 'Remover Favorito' : 'Adicionar Favorito'}
             </DropdownMenuItem>
-            {showRecent && recentPages.length > 0 && (
+            {showRecent && recentPages.some((p) => p.path !== location.pathname && podeAbrir(p.path)) && (
               <>
                 <DropdownMenuSeparator />
                 <DropdownMenuLabel className="text-xs text-muted-foreground flex items-center gap-1.5">
@@ -257,7 +264,7 @@ export function SmartBreadcrumbs({
                   Páginas Recentes
                 </DropdownMenuLabel>
                 {recentPages
-                  .filter((p) => p.path !== location.pathname)
+                  .filter((p) => p.path !== location.pathname && podeAbrir(p.path))
                   .slice(0, 3)
                   .map((page) => (
                     <DropdownMenuItem key={page.path} onClick={() => navigate(page.path)}>
@@ -266,7 +273,7 @@ export function SmartBreadcrumbs({
                   ))}
               </>
             )}
-            {showFavorites && favoritePages.length > 0 && (
+            {showFavorites && favoritePages.some((p) => p.path !== location.pathname && podeAbrir(p.path)) && (
               <>
                 <DropdownMenuSeparator />
                 <DropdownMenuLabel className="text-xs text-muted-foreground flex items-center gap-1.5">
@@ -274,7 +281,7 @@ export function SmartBreadcrumbs({
                   Favoritos
                 </DropdownMenuLabel>
                 {favoritePages
-                  .filter((p) => p.path !== location.pathname)
+                  .filter((p) => p.path !== location.pathname && podeAbrir(p.path))
                   .slice(0, 3)
                   .map((page) => (
                     <DropdownMenuItem key={page.path} onClick={() => navigate(page.path)}>
