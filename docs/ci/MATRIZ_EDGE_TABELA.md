@@ -26,7 +26,7 @@
 | `geo-gateway` | `alerts`, `geo_budget`, `geo_cache`, `geo_price_list`, `geo_settings`, `geo_usage_month`, `query_telemetry` |
 | `get-mapbox-token` | — |
 | `job-worker` | `active_tracking`, `alert_configurations`, `driver_locations`, `geo_defaults`, `lalamove_orders`, `lalamove_stops`, `notification_messages`, `tracking_events` |
-| `lalamove-api` | `active_tracking`, `alerts`, `drivers`, `lalamove_orders`, `lalamove_priority_fee_history`, `lalamove_quotations`, `lalamove_rate_limits`, `lalamove_status_history`, `lalamove_stop_proofs`, `lalamove_stops`, `rate_limit_logs` |
+| `lalamove-api` | `active_tracking`, `alerts`, `drivers`, `lalamove_orders`, `lalamove_priority_fee_history`, `lalamove_quotations`, `lalamove_rate_limits`, `lalamove_status_history`, `lalamove_stop_proofs`, `lalamove_stops`, `lalamove_webhook_config`, `rate_limit_logs` |
 | `lalamove-gateway` | `alerts`, `lalamove_rate_limits` |
 | `lalamove-token-refresh` | `alerts`, `lalamove_uapi_sessions`, `lalamove_uapi_snapshot`, `webhook_events` |
 | `lalamove-uapi` | `lalamove_orders`, `lalamove_uapi_sessions`, `lalamove_uapi_snapshot`, `lalamove_uapi_statement_item`, `lalamove_uapi_write_queue` |
@@ -98,6 +98,7 @@
 | `lalamove_uapi_snapshot` | `lalamove-token-refresh`, `lalamove-uapi` |
 | `lalamove_uapi_statement_item` | `lalamove-uapi` |
 | `lalamove_uapi_write_queue` | `lalamove-uapi` |
+| `lalamove_webhook_config` | `lalamove-api` |
 | `mfa_sessions` | `mfa-session-log` |
 | `new_device_alerts` | `new-device-alert` |
 | `notification_messages` | `bitrix24-spa-sync`, `job-worker`, `zapp-callback` |
