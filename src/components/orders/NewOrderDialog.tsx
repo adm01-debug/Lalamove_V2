@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
 import { Stepper } from '@/components/ui/stepper';
@@ -9,6 +9,7 @@ import { NewOrderFormView } from './newOrder/NewOrderFormView';
 import { QuotedStep } from './newOrder/QuotedStep';
 import { initialNewOrderForm } from './newOrder/constantes';
 import { useNewOrderController } from './newOrder/useNewOrderController';
+import { trackNavigation } from '@/services/navigationTelemetry';
 
 /** UX-118: etapas visiveis no wizard; `quoting`/`quoted` caem na cotacao. */
 const ETAPAS_PEDIDO = [
@@ -42,7 +43,14 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
   // Item 611 (UX-037): durante cotacao/criacao o Voltar global fica travado.
   useBloquearVoltar(open && busy, 'Aguarde a cotacao terminar para voltar');
 
+  // Etapa 171 (KPI 4): em que passo do novo pedido o operador para.
+  useEffect(() => {
+    if (!open) return;
+    trackNavigation({ event: 'wizard_step', to_path: '/orders', via: c.step });
+  }, [open, c.step]);
+
   const fecharSemSalvar = () => {
+    if (open) trackNavigation({ event: 'wizard_abandon', to_path: '/orders', via: c.step });
     setConfirmarSaida(false);
     onOpenChange(false);
     c.resetAll();

@@ -9,6 +9,7 @@ import {
   EVENTOS_DE_NAVEGACAO,
   descarregar,
   idDaSessao,
+  normalizarRota,
   telemetriaDeNavegacaoParaTeste,
   trackNavigation,
 } from '@/services/navigationTelemetry';
@@ -86,5 +87,24 @@ describe('navigationTelemetry (etapas 166/167)', () => {
     expect(EVENTOS_DE_NAVEGACAO).toHaveLength(10);
     expect(EVENTOS_DE_NAVEGACAO).toContain('wizard_abandon');
     expect(EVENTOS_DE_NAVEGACAO).toContain('dead_end');
+  });
+});
+
+describe('normalizarRota (etapa 175)', () => {
+  it('troca id de pedido por :id', () => {
+    expect(normalizarRota('/orders/LAL-12345')).toBe('/orders/:id');
+    expect(normalizarRota('/drivers/8f14e45f-ceea-467a-9d5b-2c1c0e1f0000')).toBe('/drivers/:id');
+    expect(normalizarRota('/orders/4321')).toBe('/orders/:id');
+  });
+
+  it('mantem rota sem id e so os filtros conhecidos', () => {
+    expect(normalizarRota('/orders')).toBe('/orders');
+    expect(normalizarRota('/orders?q=Joao+da+Silva&status=pending')).toBe('/orders?status=pending');
+    expect(normalizarRota('/telemetria?aba=navegacao')).toBe('/telemetria?aba=navegacao');
+  });
+
+  it('nao grava termo de busca nem valor longo', () => {
+    expect(normalizarRota('/orders?q=cliente+tal')).toBe('/orders');
+    expect(normalizarRota('/orders?status=busca-livre-do-cliente-com-mais-de-trinta')).toBe('/orders?status=:id');
   });
 });
