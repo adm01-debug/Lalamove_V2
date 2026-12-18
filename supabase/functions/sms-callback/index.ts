@@ -31,6 +31,10 @@ import { corsHeaders } from "../_shared/cors.ts";
 import { logger } from "../_shared/logger.ts";
 import { DEFAULT_VERSION, jsonResponse } from "../_shared/contract.ts";
 import { smsChannelFromEnv } from "../_shared/channels/sms.ts";
+import {
+  loadMessagingSettings,
+  type ReadClient,
+} from "../_shared/messaging/registry.ts";
 import { timingSafeEqual } from "../zapp-callback/security.ts";
 import { applyCallback, type LedgerClient } from "../zapp-callback/ledger.ts";
 import { deliveryReportToWrite } from "./convert.ts";
@@ -64,17 +68,24 @@ serve(async (req: Request): Promise<Response> => {
     return json({ error: "unauthorized" }, 401);
   }
 
-  const channel = smsChannelFromEnv();
-  if (!channel) {
-    logger.error("[sms-callback] provedor de SMS nao configurado (SMS_PROVIDER/SMS_PROVIDER_API_KEY)");
-    return json({ error: "sms_nao_configurado" }, 503);
-  }
-
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!supabaseUrl || !serviceKey) {
     logger.error("[sms-callback] SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY ausentes");
     return json({ error: "server_misconfigured" }, 500);
+  }
+
+  const supabase = createClient(supabaseUrl, serviceKey);
+  // Etapa 121: o recibo tem o formato do provedor escolhido pelo admin em
+  // `messaging_settings`; ler com o provedor do ambiente quebraria o parse
+  // quando a tela troca o seletor.
+  const settings = await loadMessagingSettings(
+    supabase as unknown as ReadClient,
+  );
+  const channel = smsChannelFromEnv(undefined, undefined, settings.smsProvider);
+  if (!channel) {
+    logger.error("[sms-callback] provedor de SMS nao configurado (SMS_PROVIDER/SMS_PROVIDER_API_KEY)");
+    return json({ error: "sms_nao_configurado" }, 503);
   }
 
   let payload: unknown;
@@ -92,7 +103,6 @@ serve(async (req: Request): Promise<Response> => {
     return json({ ok: true, ignored: write.ignoreReason });
   }
 
-  const supabase = createClient(supabaseUrl, serviceKey);
   const ledger = supabase as unknown as LedgerClient;
   const senderPhone = report?.to ?? inbound?.from ?? null;
   const result = await applyCallback({ client: ledger, write, senderPhone });
