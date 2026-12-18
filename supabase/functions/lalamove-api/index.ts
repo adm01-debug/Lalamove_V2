@@ -3,6 +3,7 @@ import { statusDaBorda } from "./borda.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { logger } from "../_shared/logger.ts";
 import { persistOrderCoordinates, stopsCoords } from './coordinates.ts';
+import { persistStopProofs } from './proofsSync.ts';
 import { upsertDriverPosition } from './driverPosition.ts';
 import { geocodeOrderFallback } from './geocode-fallback.ts';
 import { AUTH_FAILURE_LABEL, isAuthFailureStatus } from './authFailure.ts';
@@ -989,6 +990,17 @@ async function syncOrderToDatabase(
     orderData.stops as Array<Record<string, unknown>> | undefined,
   );
 
+  // Item 179: o comprovante tambem vem no GET do pedido (stops[].POD.status e
+  // delivery_code); gravar aqui cobre o caso em que o webhook POD se perdeu.
+  const comprovantes = await persistStopProofs(
+    supabase,
+    updatedOrder.id as string,
+    orderData.stops as Array<Record<string, unknown>> | undefined,
+  );
+  if (!comprovantes.ok) {
+    logger.error(`[Sync] Comprovantes nao gravados: ${comprovantes.erro}: ${comprovantes.mensagem}`);
+  }
+
   // A posicao so pode ser gravada depois que o pedido existe: active_tracking
   // precisa do order_id em UUID.
   if (posicao && updatedOrder?.id) {
@@ -1123,6 +1135,12 @@ async function upsertOrderToDatabase(
   if (!upsertedOrder?.id) return null;
 
   const paradas = await persistOrderCoordinates(supabase, upsertedOrder.id as string, stops);
+
+  // Item 179: pedido importado (fetch-order/bulk) tambem traz POD e delivery_code.
+  const comprovantes = await persistStopProofs(supabase, upsertedOrder.id as string, stops);
+  if (!comprovantes.ok) {
+    logger.error(`[Sync] Comprovantes nao gravados: ${comprovantes.erro}: ${comprovantes.mensagem}`);
+  }
 
   return { order: upsertedOrder, paradas };
 }
