@@ -47,10 +47,10 @@ export function useUAPIUser() {
  */
 export { useWalletBalance } from './useLalamove';
 
-export function useUAPIOrders(page = 1, size = 10) {
+export function useUAPIOrders(page = 1, size = 10, lastId = '') {
   return useQuery({
-    queryKey: ['uapi', 'orders', page, size],
-    queryFn: () => uapi.getOrders(page, size),
+    queryKey: ['uapi', 'orders', page, size, lastId],
+    queryFn: () => uapi.getOrders(page, size, lastId),
   });
 }
 
