@@ -195,10 +195,16 @@ export const lalamove = {
 
   // V3 Official
   cities: () => api('cities'),
-  v3Call: (path: string, method = 'GET', body?: unknown) =>
-    method === 'GET'
-      ? api('v3', { path, http_method: method })
-      : apiPost('v3', body, { path, http_method: method }),
+  /**
+   * Item 79: executa uma ação nomeada do gateway (`cities`, `quote`,
+   * `order_create`, `order_get`, `order_cancel`, `order_priority`,
+   * `driver_location`). A passagem genérica `v3` não existe sem o proxy
+   * externo — era ela que deixava o Explorer em 501.
+   */
+  executarAcao: (acao: string, params: Record<string, string> = {}, body?: unknown) =>
+    body === undefined
+      ? api(acao, params)
+      : apiPost(acao, body, params),
 
   // UAPI
   user: () => api('user'),
