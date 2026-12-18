@@ -272,9 +272,11 @@ export function Sidebar() {
                     hasActiveItem && 'text-foreground font-medium',
                   )}
                 >
-                  <CategoryIcon className="w-4 h-4" />
+                  <CategoryIcon className="w-4 h-4" aria-hidden="true" />
                   <span className="flex-1 text-left text-sm font-medium">{category.label}</span>
+                  {/* Item 232: seta decorativa — quem anuncia aberto/fechado e o aria-expanded do trigger. */}
                   <ChevronDown
+                    aria-hidden="true"
                     className={cn(
                       'w-4 h-4 transition-transform duration-200',
                       isOpen && 'rotate-180',
