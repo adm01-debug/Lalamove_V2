@@ -83,7 +83,7 @@ export function Sidebar() {
 
   useEffect(() => {
     menuCategories.forEach((cat) => {
-      if (cat.items.some((item) => isActive(item.path)))
+      if (cat.items.some((item) => rotaAtiva(item.path, location.pathname)))
         setOpenCategories((prev) => (prev.includes(cat.id) ? prev : [...prev, cat.id]));
     });
   }, [location.pathname]);
