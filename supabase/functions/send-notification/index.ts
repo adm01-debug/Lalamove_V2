@@ -31,6 +31,10 @@ import {
   type TokenBitrix,
 } from "../_shared/messaging/bitrix-colaboradores.ts";
 import { smsChannelFromEnv } from "../_shared/channels/sms.ts";
+import {
+  loadMessagingSettings,
+  type ReadClient,
+} from "../_shared/messaging/registry.ts";
 import { DEFAULT_TIMEOUT_MS, postRaw } from "../_shared/http.ts";
 import { dispatchSms } from "./sms-dispatch.ts";
 import {
@@ -152,6 +156,13 @@ serve((req) => {
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
+    // Etapa 121: o seletor de provedor em `messaging_settings` vale tambem
+    // para o envio direto e para a contingencia imediata, nao so no fallback
+    // do job-worker.
+    const messagingSettings = await loadMessagingSettings(
+      supabase as unknown as ReadClient,
+    );
+    const smsProvider = messagingSettings.smsProvider;
 
     const version = resolveContractVersion(req);
     trackContractUsage("send-notification", version);
@@ -531,6 +542,7 @@ serve((req) => {
             effectiveMessage,
             order_id ?? undefined,
             shareLink,
+            smsProvider,
           );
           break;
         case "zapp_grupo":
@@ -584,7 +596,7 @@ serve((req) => {
         // Etapa 174: SMS desligado pelo operador nao pode ser cobrado por aqui.
         deveFallbackImediatoSms({
           waErrorCode,
-          smsConfigurado: !!smsChannelFromEnv(),
+          smsConfigurado: !!smsChannelFromEnv(undefined, undefined, smsProvider),
           smsDesligado: isChannelDisabled("sms"),
         })
       ) {
@@ -597,6 +609,7 @@ serve((req) => {
           effectiveMessage,
           order_id ?? undefined,
           shareLink,
+          smsProvider,
         );
         await recordNotificationLog(
           supabase,
@@ -1600,8 +1613,9 @@ async function sendSms(
   message: string,
   orderId?: string | null,
   shareLink?: string | null,
+  providerOverride?: string | null,
 ): Promise<{ success: boolean; error?: string }> {
-  const channel = smsChannelFromEnv();
+  const channel = smsChannelFromEnv(undefined, undefined, providerOverride);
   const result = await dispatchSms({
     channel,
     number,
