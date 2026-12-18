@@ -4,7 +4,7 @@
   "resumo": {
     "rotas": 57,
     "rotas_protegidas": 46,
-    "rotas_com_mfa": 46,
+    "rotas_com_mfa": 17,
     "itens_de_menu": 48,
     "hooks_distintos": 219,
     "problemas": 0
@@ -37,7 +37,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "dashboard",
@@ -155,7 +155,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "alert-config",
@@ -215,7 +215,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "operator",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "alerts",
@@ -292,7 +292,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "analytics",
@@ -329,7 +329,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "approvals",
@@ -496,7 +496,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "cache-monitoring",
@@ -593,7 +593,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "operator",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "contacts",
@@ -666,7 +666,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "delivery-metrics",
@@ -709,7 +709,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "operator",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "drivers",
@@ -831,7 +831,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "error-monitoring",
@@ -893,7 +893,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "operator",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "evaluations",
@@ -1041,7 +1041,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "heatmap",
@@ -1084,7 +1084,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "operator",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "incidents",
@@ -1213,7 +1213,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "job-queue",
@@ -1266,7 +1266,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "operator",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "lalamove-ops",
@@ -1367,7 +1367,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "live-map",
@@ -1489,7 +1489,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "map-tools",
@@ -1551,7 +1551,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "metrics",
@@ -1665,7 +1665,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "notification-history",
@@ -1717,7 +1717,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "operator",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "orders",
@@ -1846,7 +1846,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "performance",
@@ -1934,7 +1934,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "preferences",
@@ -1994,7 +1994,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "profile",
@@ -2117,7 +2117,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "reports",
@@ -2159,7 +2159,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "advanced-reports",
@@ -2447,7 +2447,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "settings",
@@ -2871,7 +2871,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "viewer",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "sla",
@@ -2914,7 +2914,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "slo",
@@ -2950,7 +2950,7 @@
       "layout": "AppLayout",
       "protegida": true,
       "papel": "manager",
-      "requer_mfa": true,
+      "requer_mfa": false,
       "redireciona": null,
       "menu": {
         "id": "system-health",
