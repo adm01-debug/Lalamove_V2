@@ -30,6 +30,7 @@ import { qk } from '@/lib/queryKeys';
 import { useHighlightParam } from '@/hooks/useHighlightParam';
 import { useOverlayParam } from '@/hooks/useOverlayParam';
 import { DialogSkeleton } from '@/components/orders/DialogSkeleton';
+import { concluirTarefa, iniciarTarefa } from '@/services/navigationTelemetry';
 
 export function AlertsPage() {
   const queryClient = useQueryClient();
@@ -58,6 +59,16 @@ export function AlertsPage() {
       return severityFilter === 'ALL' || alert.severity === severityFilter;
     });
   }, [alerts, severityFilter]);
+
+  // Etapa 170 (KPI 3): a tarefa de responder alerta critico comeca quando a
+  // tela mostra pelo menos um critico e fecha no reconhecimento confirmado.
+  const temCritico = useMemo(
+    () => alerts.some((alert) => alert.severity === 'CRITICAL'),
+    [alerts],
+  );
+  useEffect(() => {
+    if (temCritico) iniciarTarefa('responder_alerta');
+  }, [temCritico]);
 
   // UX-146/UX-149: `?highlight=<id>` vem da busca global. Vira `?alerta=<id>`
   // (o detalhe aberto mora na URL) e o efeito abaixo abre o alerta — inclusive
@@ -146,8 +157,12 @@ export function AlertsPage() {
   };
 
   // Reconhecer para o escalonamento automatico (RPC acknowledge_alert).
+  // Etapa 170 (KPI 3): `responder_alerta` mede da tela com alerta critico aberto
+  // ate o reconhecimento confirmado.
   const handleAcknowledge = useCallback((alertId: string) => {
-    acknowledgeMutation.mutate(alertId);
+    acknowledgeMutation.mutate(alertId, {
+      onSuccess: () => concluirTarefa('responder_alerta'),
+    });
   }, [acknowledgeMutation]);
 
   const handleBulkMarkAsRead = () => {

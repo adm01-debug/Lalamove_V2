@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import type { DriverStatus, VehicleType } from '@/types';
 import { qk } from '@/lib/queryKeys';
 import { exigirLinhasGravadas, mensagemDeErroGravacao } from '@/lib/writeGuard';
+import { cancelarTarefa, concluirTarefa, iniciarTarefa } from '@/services/navigationTelemetry';
 
 
 export interface DriverWithIncidents {
@@ -422,14 +423,19 @@ export function useApproveDriver() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (id: string) => approveDriver(id),
+    mutationFn: (id: string) => {
+      iniciarTarefa('aprovar_motorista');
+      return approveDriver(id);
+    },
     onSuccess: (_data, id) => {
+      concluirTarefa('aprovar_motorista');
       invalidarMotorista(queryClient, id);
       queryClient.invalidateQueries({ queryKey: qk.pendingApprovals.all() });
       queryClient.invalidateQueries({ queryKey: qk.dashboardStats.all() });
       toast.success('Motorista aprovado.');
     },
     onError: (error) => {
+      cancelarTarefa('aprovar_motorista');
       logger.error('Error approving driver:', error);
       toast.error(mensagemDeErroGravacao(error, 'Falha ao aprovar motorista.'));
     },

@@ -4,6 +4,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { QueryState } from '@/components/ui/query-state';
 import { useNavegacaoVisaoGeral, type NavegacaoVisaoGeral } from '@/hooks/useNavegacaoVisaoGeral';
 import { Compass, Route } from 'lucide-react';
+import { TempoPorTarefa } from '@/components/admin/telemetry/TempoPorTarefa';
 
 /**
  * Etapa 174 (UX-174): aba "Navegacao" de /telemetria.
@@ -147,6 +148,8 @@ export function NavegacaoTelemetria() {
           </CardContent>
         </Card>
       </QueryState>
+
+      <TempoPorTarefa />
 
       <p className="text-xs text-muted-foreground flex items-center gap-1.5">
         <Compass className="h-3.5 w-3.5" />

@@ -495,6 +495,7 @@ export type sistema_t = {
           from_path: string | null
           id: number
           session_id: string | null
+          task_id: string | null
           to_path: string | null
           user_id: string
           via: string | null
@@ -507,6 +508,7 @@ export type sistema_t = {
           from_path?: string | null
           id?: number
           session_id?: string | null
+          task_id?: string | null
           to_path?: string | null
           user_id?: string
           via?: string | null
@@ -519,6 +521,7 @@ export type sistema_t = {
           from_path?: string | null
           id?: number
           session_id?: string | null
+          task_id?: string | null
           to_path?: string | null
           user_id?: string
           via?: string | null
