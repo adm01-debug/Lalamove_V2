@@ -482,6 +482,92 @@ async function renewSessionToken(page, session, { deviceId, su }) {
  * atualizar ate vencer. O worker `lalamove-token-refresh` avisa quando ele
  * envelhece; este alerta chega antes e com o erro cru do gateway.
  */
+// ── Fila de escrita (B-EDGE-04) ──
+// O gateway assinado recusa escrita vinda de servidor (`ret 10010`), entao a
+// edge parou de tentar: favoritar/bloquear motorista, avaliar e resgatar cupom
+// entram em `lalamove_uapi_write_queue` e sao executados AQUI, dentro da pagina
+// autenticada, que e o unico lugar de onde o gateway aceita.
+//
+// `processando` e reivindicado antes de chamar o gateway: dois ciclos
+// sobrepostos nao executam o mesmo pedido duas vezes. Pedido preso em
+// `processando` de um ciclo morto volta para a fila depois de 10 min.
+
+const FILA_MAX_TENTATIVAS = 3;
+const FILA_STALE_MS = 10 * 60_000;
+
+function filaArgs(pedido) {
+  const args = pedido?.uapi_args;
+  return args && typeof args === 'object' && !Array.isArray(args) ? args : {};
+}
+
+async function drainWriteQueue(page, token, deviceId, su) {
+  const stale = new Date(Date.now() - FILA_STALE_MS).toISOString();
+  // Devolve a fila o que ficou preso em processando num ciclo interrompido.
+  await sbFetch(
+    `/rest/v1/lalamove_uapi_write_queue?status=eq.processando&created_at=lt.${stale}`,
+    {
+      method: 'PATCH',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({ status: 'pendente' }),
+    },
+  );
+
+  const pendentes = await sbFetch(
+    '/rest/v1/lalamove_uapi_write_queue?status=eq.pendente&order=created_at.asc&limit=20' +
+      '&select=id,action,uapi_method,uapi_args,attempts',
+  );
+  if (!pendentes?.length) return { feitos: 0, falhos: 0 };
+
+  let feitos = 0;
+  let falhos = 0;
+  for (const pedido of pendentes) {
+    const tentativas = (pedido.attempts ?? 0) + 1;
+    await sbFetch(`/rest/v1/lalamove_uapi_write_queue?id=eq.${pedido.id}`, {
+      method: 'PATCH',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({ status: 'processando', attempts: tentativas }),
+    });
+
+    let payload = null;
+    let erro = null;
+    try {
+      const raw = await page.evaluate(
+        async (u) => (await fetch(u, { credentials: 'include' })).text(),
+        buildUrl(pedido.uapi_method, filaArgs(pedido), { token, deviceId, su }),
+      );
+      payload = JSON.parse(raw);
+      if (payload?.ret !== 0) {
+        erro = `ret ${payload?.ret} ${payload?.msg ?? ''}`.trim();
+      }
+    } catch (err) {
+      erro = err instanceof Error ? err.message : String(err);
+    }
+
+    // Tentativa nova antes de desistir: blip de rede nao pode queimar o pedido
+    // do operador. Depois do teto vira `falhou` com o erro cru do gateway.
+    const desistiu = Boolean(erro) && tentativas >= FILA_MAX_TENTATIVAS;
+    await sbFetch(`/rest/v1/lalamove_uapi_write_queue?id=eq.${pedido.id}`, {
+      method: 'PATCH',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        status: erro ? (desistiu ? 'falhou' : 'pendente') : 'feito',
+        result: erro ? null : payload,
+        error: erro,
+        processed_at: erro && !desistiu ? null : new Date().toISOString(),
+      }),
+    });
+
+    if (erro) {
+      falhos += 1;
+      console.log(`fila: ${pedido.action} (#${pedido.id}) ${desistiu ? 'falhou' : 'nova tentativa'}: ${erro}`);
+    } else {
+      feitos += 1;
+      console.log(`fila: ${pedido.action} (#${pedido.id}) executado`);
+    }
+  }
+  return { feitos, falhos };
+}
+
 async function notifyCollectorFailure(tokenOrigin, failures) {
   const title = 'Coleta UAPI falhou';
   try {
@@ -669,6 +755,14 @@ async function main() {
       collected.push(resource);
       return payload;
     };
+
+    // B-EDGE-04: a escrita pedida na tela espera esta passagem. Drena antes da
+    // coleta para o efeito aparecer no snapshot do mesmo ciclo.
+    try {
+      await drainWriteQueue(page, activeToken, deviceId, su);
+    } catch (err) {
+      failed.push(`fila de escrita: ${err instanceof Error ? err.message : String(err)}`);
+    }
 
     for (const target of TARGETS) {
       await collectResource(target.resource, target.method, target.args(city), activeToken);

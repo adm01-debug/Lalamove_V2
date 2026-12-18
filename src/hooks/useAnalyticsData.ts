@@ -17,7 +17,7 @@ interface DailyChartData {
 export interface AnalyticsData {
   chartData: DailyChartData[];
   pieData: { name: string; value: number; color: string }[];
-  performanceData: { metric: string; value: string; change: number; trend: 'up' | 'down' }[];
+  performanceData: { metric: string; value: string; change: number; trend: 'up' | 'down'; melhorMenor?: boolean }[];
   driverRanking: { name: string; entregas: number; rating: number | null; taxa: number }[];
   totals: { pedidos: number; entregas: number; aprovacoes: number; alertas: number };
   /** Variação percentual vs janela anterior. `null` = não havia base de comparação. */
@@ -134,9 +134,14 @@ async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
       metric: 'Tempo médio de entrega',
       value: avgDeliveryMins === null ? 'sem dados' : `${avgDeliveryMins}min`,
       change: avgDeliveryMins === null || prevAvgDeliveryMins === null ? 0 : calcChange(avgDeliveryMins, prevAvgDeliveryMins),
-      trend: 'down' as const,
+      // A-FE-12: tempo menor e melhor. A seta da tela sai de `change`; este campo
+      // diz para que lado fica o verde quando o indicador e de "menor e melhor".
+      trend: (avgDeliveryMins === null || prevAvgDeliveryMins === null || avgDeliveryMins <= prevAvgDeliveryMins ? 'up' : 'down') as 'up' | 'down',
+      melhorMenor: true,
     },
     { metric: 'Taxa de sucesso', value: `${successRate}%`, change: calcChange(parseFloat(successRate), prevSuccessRate), trend: parseFloat(successRate) >= prevSuccessRate ? 'up' as const : 'down' as const },
+    // Total de motoristas e foto do agora: a frota total nao tem recorte por
+    // periodo, entao nao existe janela anterior para comparar.
     { metric: 'Total de motoristas', value: `${driverCount}`, change: 0, trend: 'up' as const },
     { metric: 'Aprovações no período', value: `${approvals.length}`, change: calcChange(approvals.length, (prevApprovalsRes.data || []).length), trend: approvals.length >= (prevApprovalsRes.data || []).length ? 'up' as const : 'down' as const },
   ];

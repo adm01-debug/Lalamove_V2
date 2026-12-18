@@ -3,7 +3,7 @@ import { applyCallback, type LedgerClient, type LedgerQuery, type QueryResult } 
 import { parseCallback } from "./payload.ts";
 
 interface Call {
-  op: "select" | "insert" | "update";
+  op: "select" | "insert" | "update" | "upsert";
   table: string;
   values?: Record<string, unknown>;
   filters: Record<string, unknown>;
@@ -28,6 +28,11 @@ function fakeClient(options: {
       select: () => self,
       insert: (v) => {
         call.op = "insert";
+        call.values = v;
+        return self;
+      },
+      upsert: (v) => {
+        call.op = "upsert";
         call.values = v;
         return self;
       },
@@ -219,6 +224,33 @@ Deno.test("outbound_manual atualiza quando a conversa existe", async () => {
   const update = calls.find((c) => c.op === "update");
   const meta = update?.values?.metadata as Record<string, unknown>;
   assertEquals(typeof meta.manual_reply_at, "string");
+});
+
+// B-EDGE-12: o update substituia o metadata inteiro e a resposta do operador
+// apagava `integration.choices`, media_url, correlation e in_reply_to.
+Deno.test("outbound_manual mescla o metadata em vez de sobrescrever", async () => {
+  const calls: Call[] = [];
+  const client = fakeClient({
+    selectResult: {
+      id: "msg-6",
+      status: "sent",
+      metadata: {
+        media_url: "https://cdn/y.jpg",
+        correlation: { order_id: "ord-1" },
+        integration: { choices: [{ id: "1", label: "Confirmar" }] },
+      },
+    },
+    calls,
+  });
+  const write = parseCallback({ event: "message.outbound_manual", client_message_id: "cm-6", text: "ok" });
+  const result = await applyCallback({ client, write });
+  assertEquals(result.outcome, "updated");
+  const update = calls.find((c) => c.op === "update");
+  const meta = update?.values?.metadata as Record<string, unknown>;
+  assertEquals(typeof meta.manual_reply_at, "string");
+  assertEquals(meta.media_url, "https://cdn/y.jpg");
+  assertEquals((meta.correlation as { order_id?: string }).order_id, "ord-1");
+  assertEquals((meta.integration as { choices?: unknown[] }).choices?.length, 1);
 });
 
 Deno.test("outbound_manual sem conversa e not_found", async () => {
