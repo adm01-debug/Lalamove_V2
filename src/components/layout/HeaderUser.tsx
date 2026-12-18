@@ -31,7 +31,7 @@ export function HeaderUser() {
         <DropdownMenuTrigger asChild>
           <Button
             variant="ghost"
-            aria-label="Menu da conta"
+            aria-label={`Menu da conta de ${getDisplayName(user) ?? 'Usuário'} ${user?.email || 'user@email.com'}`}
             className="flex items-center gap-2 xl:gap-3 xl:pl-4 xl:ml-2 xl:border-l xl:border-border/30 h-10 xl:h-auto py-2 hover:bg-secondary/30 rounded-xl transition-all duration-200"
           >
             <div className="text-right hidden xl:block">
