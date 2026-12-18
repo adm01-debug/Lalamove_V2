@@ -180,7 +180,7 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
                             onKeyDown={aoTeclarNoMenu}
                             aria-current={active ? 'page' : undefined}
                             className={cn(
-                              "flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all touch-manipulation min-h-[44px] active:scale-[0.98] motion-reduce:transition-none",
+                              "flex items-center gap-[var(--nav-gap)] px-3 py-2.5 rounded-lg transition-all touch-manipulation min-h-[max(44px,var(--nav-item-h))] active:scale-[0.98] motion-reduce:transition-none relative",
                               active
                                 ? "bg-primary/15 text-primary"
                                 : ancestral
@@ -190,15 +190,15 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
                           >
                             {active && (
                               <div
-                                className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-full bg-primary"
+                                className="absolute left-0 top-1/2 -translate-y-1/2 w-[var(--nav-indicator-w)] h-[calc(var(--nav-item-h)/2)] rounded-full bg-primary"
                               />
                             )}
                             
                             <div className={cn(
-                              "w-8 h-8 rounded-md flex items-center justify-center transition-all",
+                              "w-[calc(var(--nav-icon)+12px)] h-[calc(var(--nav-icon)+12px)] rounded-md flex items-center justify-center transition-all",
                               active ? "bg-primary/20" : "bg-secondary/50"
                             )}>
-                              <item.icon className="w-4 h-4" />
+                              <item.icon className="w-[var(--nav-icon)] h-[var(--nav-icon)]" />
                             </div>
                             
                             <span className="flex-1 text-sm font-medium">

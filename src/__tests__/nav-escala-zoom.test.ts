@@ -13,7 +13,8 @@ const ler = (caminho: string) => readFileSync(join(ROOT, caminho), 'utf8');
 describe('navegacao escala com fonte ampliada (UX-111)', () => {
   it('o cabecalho usa min-h em vez de altura fixa', () => {
     const fonte = ler('components/layout/Header.tsx');
-    expect(fonte).toContain('min-h-14 md:min-h-16');
+    expect(fonte).toContain('min-h-[var(--header-h)]');
+    expect(fonte).not.toMatch(/min-h-14\b/);
     expect(fonte).not.toMatch(/justify-between h-14 md:h-16/);
   });
 

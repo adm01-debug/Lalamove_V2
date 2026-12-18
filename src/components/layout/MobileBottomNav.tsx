@@ -161,14 +161,14 @@ export function MobileBottomNav() {
                 {/* Active indicator */}
                 {active && (
                   <div
-                    className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-1 bg-primary rounded-b-full"
+                    className="absolute top-0 left-1/2 -translate-x-1/2 w-[calc(var(--nav-item-h)*0.8)] h-[calc(var(--nav-indicator-w)*2)] bg-primary rounded-b-full"
                   />
                 )}
 
                 {/* Icon with badge */}
                 <div className="relative">
                   <item.icon className={cn(
-                    "h-5 w-5 transition-transform duration-200",
+                    "h-[var(--nav-icon)] w-[var(--nav-icon)] transition-transform duration-200",
                     (active || isMoreActive) && "scale-110"
                   )} />
 
@@ -224,7 +224,7 @@ export function MobileBottomNav() {
                 aria-label="Fechar menu"
                 onClick={() => setMoreOpen(false)}
               >
-                <X className="h-5 w-5" />
+                <X className="h-[var(--nav-icon)] w-[var(--nav-icon)]" />
               </Button>
             </div>
           </DrawerHeader>
@@ -261,7 +261,7 @@ export function MobileBottomNav() {
                             : "bg-muted/50 hover:bg-muted text-foreground"
                         )}
                       >
-                        <item.icon className="h-5 w-5 mb-1" />
+                        <item.icon className="h-[var(--nav-icon)] w-[var(--nav-icon)] mb-1" />
                         <span className="text-xs font-medium text-center leading-tight">
                           {item.label}
                         </span>
