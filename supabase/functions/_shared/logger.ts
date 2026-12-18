@@ -1,6 +1,16 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 
-const isDev = Deno.env.get('ENVIRONMENT') === 'development' || Deno.env.get('SUPABASE_URL')?.includes('localhost');
+let isDevCache: boolean | undefined;
+function isDev(): boolean {
+  if (isDevCache === undefined) {
+    try {
+      isDevCache = Deno.env.get('ENVIRONMENT') === 'development' || Deno.env.get('SUPABASE_URL')?.includes('localhost');
+    } catch {
+      isDevCache = false;
+    }
+  }
+  return isDevCache === true;
+}
 
 /**
  * AT-14 - correlacao request-id ponta a ponta.
@@ -31,16 +41,16 @@ function prefixo(): string {
 
 export const logger = {
   log: (...args: unknown[]) => {
-    if (isDev) console.log(prefixo(), ...args);
+    if (isDev()) console.log(prefixo(), ...args);
   },
   warn: (...args: unknown[]) => {
-    if (isDev) console.warn(prefixo(), ...args);
+    if (isDev()) console.warn(prefixo(), ...args);
   },
   error: (...args: unknown[]) => {
     // Errors are always logged
     console.error(prefixo(), ...args);
   },
   info: (...args: unknown[]) => {
-    if (isDev) console.info(prefixo(), ...args);
+    if (isDev()) console.info(prefixo(), ...args);
   },
 };
