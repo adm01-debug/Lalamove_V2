@@ -1,5 +1,5 @@
 import { Badge } from '@/components/ui/badge';
-import { Camera } from 'lucide-react';
+import { Camera, ExternalLink } from 'lucide-react';
 import type { Stop } from './tipos';
 
 interface DeliveryProofsData {
@@ -55,6 +55,10 @@ export function DeliveryProofsSection({ stopsData }: DeliveryProofsData) {
                         width={320}
                         height={128}
                       />
+                      {/* UX-156: avisa que a foto abre fora da tela */}
+                      <span className="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground">
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" /> Abre em nova aba
+                      </span>
                     </a>
                     {timestamp && (
                       <p className="text-xs text-muted-foreground">

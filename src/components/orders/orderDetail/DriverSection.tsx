@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Phone, PhoneCall, User, AlertTriangle, CheckCircle, Loader2, Shield } from 'lucide-react';
+import { Phone, PhoneCall, User, AlertTriangle, CheckCircle, Loader2, Shield, ExternalLink } from 'lucide-react';
 import { RiskScoreGauge } from '@/components/dashboard/RiskScoreGauge';
 import type { Order } from './tipos';
 import { toChamadaUrl } from '@/lib/phone';
@@ -66,9 +66,12 @@ export function DriverSection({ order, hasDriver }: { order: Order; hasDriver: b
                       size="sm"
                       className="h-6 gap-1 px-2 text-xs"
                       onClick={() => window.open(urlChamada, '_blank', 'noopener,noreferrer')}
+                      aria-label="Ligar para o motorista pela central - abre em nova aba"
                     >
-                      <PhoneCall className="w-3 h-3" />
+                      <PhoneCall className="w-3 h-3" aria-hidden="true" />
                       Ligar
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      <span className="sr-only">(abre em nova aba)</span>
                     </Button>
                   )}
                 </div>

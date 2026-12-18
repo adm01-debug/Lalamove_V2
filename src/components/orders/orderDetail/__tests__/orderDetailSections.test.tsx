@@ -111,7 +111,7 @@ describe('GuardianIntelligenceSection', () => {
   it('fornecedor com celular abre a conversa no WhatsApp/Zapp', () => {
     const abrir = vi.spyOn(window, 'open').mockReturnValue(null);
     render(<GuardianIntelligenceSection order={makeOrder({ supplierContact: '11987654321' })} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Contatar via WhatsApp' }));
+    fireEvent.click(screen.getByRole('button', { name: /Contatar via WhatsApp/ }));
     expect(abrir).toHaveBeenCalledTimes(1);
     expect(String(abrir.mock.calls[0][0])).toContain('5511987654321');
     abrir.mockRestore();
@@ -122,7 +122,7 @@ describe('GuardianIntelligenceSection', () => {
   it('fornecedor com celular tambem abre a central do Hello pelo botao Ligar', () => {
     const abrir = vi.spyOn(window, 'open').mockReturnValue(null);
     render(<GuardianIntelligenceSection order={makeOrder({ supplierContact: '11987654321' })} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Ligar' }));
+    fireEvent.click(screen.getByRole('button', { name: /Ligar/ }));
     expect(abrir).toHaveBeenCalledTimes(1);
     expect(String(abrir.mock.calls[0][0])).toBe(
       'https://hello-v3.vercel.app/calls?tel=5511987654321&origem=lalamove&ref=PV-900',
@@ -133,7 +133,7 @@ describe('GuardianIntelligenceSection', () => {
   it('fornecedor so com fixo nao tem WhatsApp, mas tem Ligar', () => {
     const abrir = vi.spyOn(window, 'open').mockReturnValue(null);
     render(<GuardianIntelligenceSection order={makeOrder({ supplierContact: '1132234567' })} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Ligar' }));
+    fireEvent.click(screen.getByRole('button', { name: /Ligar/ }));
     expect(String(abrir.mock.calls[0][0])).toContain('tel=551132234567');
     abrir.mockRestore();
   });
@@ -142,7 +142,7 @@ describe('GuardianIntelligenceSection', () => {
     const abrir = vi.spyOn(window, 'open').mockReturnValue(null);
     toastError.mockReset();
     render(<GuardianIntelligenceSection order={makeOrder({ supplierContact: '1132234567' })} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Contatar via WhatsApp' }));
+    fireEvent.click(screen.getByRole('button', { name: /Contatar via WhatsApp/ }));
     expect(abrir).not.toHaveBeenCalled();
     expect(toastError).toHaveBeenCalled();
     abrir.mockRestore();

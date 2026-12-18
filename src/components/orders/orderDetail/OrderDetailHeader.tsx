@@ -31,7 +31,8 @@ export function OrderDetailHeader({ order }: { order: Order }) {
                 onClick={() => window.open(order.shareLink, '_blank', 'noopener,noreferrer')}
                 aria-label="Abrir link de rastreio Lalamove em nova aba"
               >
-                <ExternalLink className="w-3.5 h-3.5" /> Rastrear
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" /> Rastrear
+                <span className="sr-only">(abre em nova aba)</span>
               </Button>
               <Button
                 size="icon"
