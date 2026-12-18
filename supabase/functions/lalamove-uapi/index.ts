@@ -12,14 +12,6 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
 import { statusPodeAvancar, UAPI_STATUS_PARA_LOCAL } from "./import-status.ts";
-import {
-  iniciarCiclo,
-  lerCursor,
-  MAX_PAGES_PADRAO,
-  montarCursor,
-  proximoCursor,
-  serviceTypeDoVeiculo,
-} from "./import-history.ts";
 import { evaluateSessionHealth } from "./session-health.ts";
 import {
   EMPTY_STATEMENT_PAGE,
@@ -88,16 +80,17 @@ async function fetchComTimeout(url: string, init: RequestInit): Promise<Response
   }
 }
 
-function buildUapiUrl(method: string, su?: string, deviceId?: string): string {
+function buildUapiUrl(method: string, su?: string): string {
   const _su = su || generateSu();
   const _t = Math.floor(Date.now() / 1000).toString();
-
+  const deviceId = generateDeviceId();
+  
   const params = new URLSearchParams({
     _m: method,
     hcountry: HCOUNTRY,
     _su,
     _t,
-    device_id: deviceId || generateDeviceId(),
+    device_id: deviceId,
     version: appVersion(),
     revision: appRevision(),
     os: 'web',
@@ -182,7 +175,6 @@ async function getActiveToken(supabase: any): Promise<{
   accessToken: string;
   refreshToken: string;
   userFid: string;
-  deviceId: string | null;
   wasRefreshed: boolean;
 } | null> {
   const { data: session, error } = await supabase
@@ -201,7 +193,6 @@ async function getActiveToken(supabase: any): Promise<{
       accessToken: s.access_token,
       refreshToken: s.refresh_token,
       userFid: s.user_fid || '',
-      deviceId: typeof s.device_id === 'string' && s.device_id ? s.device_id : null,
       wasRefreshed: false,
     };
   }
@@ -230,18 +221,10 @@ async function getActiveToken(supabase: any): Promise<{
     accessToken: s.access_token,
     refreshToken: s.refresh_token,
     userFid: s.user_fid || '',
-    deviceId: typeof s.device_id === 'string' && s.device_id ? s.device_id : null,
     wasRefreshed: false,
   };
 }
 
-
-// AI-1.6: o portal Lalamove trata `device_id` como identidade do aparelho.
-// Antes era gerado novo a cada requisicao, entao todo chamado parecia um
-// aparelho recem-chegado. Guardamos o id da sessao ativa por requisicao (a edge
-// e uma instancia so, o `finally` do handler zera) e so geramos um novo quando
-// a sessao ainda nao tem — nesse caso ele e gravado na sessao.
-let deviceIdDaSessao: string | null = null;
 
 // Make UAPI request
 async function uapiRequest(
@@ -249,8 +232,7 @@ async function uapiRequest(
   token: string,
   args: Record<string, unknown> = {}
 ): Promise<{ ret: number; data?: unknown; msg?: string }> {
-  if (!deviceIdDaSessao) deviceIdDaSessao = generateDeviceId();
-  const url = buildUapiUrl(method, undefined, deviceIdDaSessao);
+  const url = buildUapiUrl(method);
   const body = buildUapiBody(token, args);
 
   logger.log(`UAPI Request: ${method}`);
@@ -586,28 +568,14 @@ async function getCancelEligibility(token: string, orderUuid: string) {
 async function bulkImportOrders(
   supabase: any,
   token: string,
-  args: { maxPages?: number; pageSize?: number; cursor?: unknown; sessionId?: string | null }
-): Promise<{
-  totalImported: number;
-  totalUpdated: number;
-  totalPages: number;
-  errors: string[];
-  concluido: boolean;
-  lastId: string;
-  reimportacaoCompleta: boolean;
-}> {
-  // O histórico tem ~7.740 pedidos (≈387 páginas de 20). `maxPages` fixo em 10
-  // parava em 200 e, sem cursor, o ciclo seguinte recomeçava do início e
-  // reescrevia o mesmo trecho, sem nunca chegar ao fim.
-  const maxPages = args.maxPages || MAX_PAGES_PADRAO;
+  args: { maxPages?: number; pageSize?: number }
+): Promise<{ totalImported: number; totalUpdated: number; totalPages: number; errors: string[] }> {
+  const maxPages = args.maxPages || 10;
   const pageSize = args.pageSize || 20;
-  const cursorAnterior = lerCursor(args.cursor);
-  const inicio = iniciarCiclo(cursorAnterior);
-  let lastId = inicio.lastId;
+  let lastId = '';
   let totalImported = 0;
   let totalUpdated = 0;
   let totalPages = 0;
-  let concluido = false;
   const errors: string[] = [];
 
   for (let page = 0; page < maxPages; page++) {
@@ -635,14 +603,10 @@ async function bulkImportOrders(
 
         const statusUapi = UAPI_STATUS_PARA_LOCAL[order.order_status as number];
         const totalCost = ((order.final_price_fen as number) || 0) / 100;
-        // Relatório por veículo dependia disso: sem service_type o pedido
-        // histórico entrava como "sem tipo" e o total por veículo não fechava.
-        const serviceType = serviceTypeDoVeiculo(order.order_vehicle_id as number | string | undefined);
         const metadata = {
-          source: 'uapi_import',
+          source: 'uapi_bulk_import',
           uapi_order_status: order.order_status,
           vehicle_name: order.order_vehicle_name,
-          vehicle_id: order.order_vehicle_id,
           pay_type: order.pay_type,
           display_id: order.order_display_id_str,
           created_at_uapi: order.order_create_time,
@@ -681,7 +645,6 @@ async function bulkImportOrders(
             .update({
               total_cost: totalCost,
               metadata,
-              ...(serviceType ? { service_type: serviceType } : {}),
               updated_at: new Date().toISOString(),
               ...(avanco.avanca ? { status: avanco.status } : {}),
             })
@@ -707,8 +670,6 @@ async function bulkImportOrders(
             customer_name: customerName || null,
             updated_at: new Date().toISOString(),
             metadata,
-            source: 'uapi_import',
-            ...(serviceType ? { service_type: serviceType } : {}),
           });
 
         if (erroInsert) {
@@ -721,47 +682,18 @@ async function bulkImportOrders(
       }
     }
 
-    // Fim do histórico ou cursor que não anda: encerra em vez de girar em falso.
-    const passo = proximoCursor(lastId, {
-      is_end: data.is_end as number | undefined,
-      last_id: data.last_id as string | undefined,
-    });
-    if (!passo.continuar) {
-      concluido = String(data.is_end ?? '0') === '1';
-      break;
-    }
-    lastId = passo.proximoLastId;
+    // Check stop conditions
+    if ((data.is_end as number) === 1) break;
+    
+    const newLastId = data.last_id as string;
+    if (!newLastId || newLastId === lastId) break;
+    lastId = newLastId;
 
     // Rate limit respect
     await new Promise(resolve => setTimeout(resolve, 500));
   }
 
-  // Guarda o cursor para o próximo ciclo continuar de onde este parou — é o que
-  // permite cobrir 7.740 pedidos em várias execuções sem recomeçar do zero.
-  if (args.sessionId) {
-    const cursor = montarCursor({
-      lastId,
-      totalImported: (cursorAnterior?.totalImported ?? 0) + totalImported,
-      totalUpdated: (cursorAnterior?.totalUpdated ?? 0) + totalUpdated,
-      totalPages: (cursorAnterior?.totalPages ?? 0) + totalPages,
-      concluido,
-    });
-    const { error: erroCursor } = await supabase
-      .from('lalamove_uapi_sessions')
-      .update({ cursor_import: cursor, updated_at: new Date().toISOString() })
-      .eq('id', args.sessionId);
-    if (erroCursor) errors.push(`Cursor: falha ao gravar (${erroCursor.message})`);
-  }
-
-  return {
-    totalImported,
-    totalUpdated,
-    totalPages,
-    errors,
-    concluido,
-    lastId,
-    reimportacaoCompleta: inicio.reimportacaoCompleta,
-  };
+  return { totalImported, totalUpdated, totalPages, errors };
 }
 
 // ========== Main Handler ==========
@@ -969,16 +901,6 @@ serve(async (req) => {
     }
 
     const { accessToken, wasRefreshed } = tokenData;
-    // AI-1.6: reaproveita o aparelho da sessao; se ela ainda nao tem, grava o
-    // id para os proximos logins da UAPI (o portal passa a ver um aparelho so).
-    deviceIdDaSessao = tokenData.deviceId ?? generateDeviceId();
-    if (!tokenData.deviceId) {
-      const { error: errDevice } = await supabase
-        .from('lalamove_uapi_sessions')
-        .update({ device_id: deviceIdDaSessao })
-        .eq('is_active', true);
-      if (errDevice) logger.warn('Nao consegui gravar device_id na sessao UAPI', errDevice);
-    }
     let result: { ret: number; data?: unknown; msg?: string };
 
     switch (action) {
@@ -1129,30 +1051,7 @@ serve(async (req) => {
         // checagem — qualquer usuário autenticado reescrevia a base.
         const adminCheck = await requireRole(req, ['admin'], corsFor(req));
         if (adminCheck.error) return adminCheck.error;
-
-        // Cursor e id da sessão ativa: é nela que o progresso do histórico fica
-        // guardado (a RPC `get_active_uapi_token` não devolve o `id`).
-        const { data: sessaoAtiva, error: erroSessao } = await supabase
-          .from('lalamove_uapi_sessions')
-          .select('id, cursor_import')
-          .eq('is_active', true)
-          .order('created_at', { ascending: false })
-          .limit(1)
-          .maybeSingle();
-
-        if (erroSessao) {
-          logger.error('Falha ao ler a sessão UAPI para o bulk-import:', erroSessao);
-          return new Response(
-            JSON.stringify({ error: 'Falha ao ler a sessão UAPI' }),
-            { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
-          );
-        }
-
-        const importResult = await bulkImportOrders(supabase, accessToken, {
-          ...body,
-          cursor: sessaoAtiva?.cursor_import ?? null,
-          sessionId: sessaoAtiva?.id ?? null,
-        });
+        const importResult = await bulkImportOrders(supabase, accessToken, body);
         return new Response(
           JSON.stringify({ success: true, ...importResult, tokenRefreshed: wasRefreshed }),
           { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }

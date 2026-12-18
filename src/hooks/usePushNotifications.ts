@@ -1,6 +1,4 @@
 import { logger } from '@/utils/logger';
-import { isInQuietHours } from '@/components/notifications/quietHours';
-import { isTypeEnabled } from '@/components/notifications/typePreferences';
 import { useState, useEffect, useCallback } from 'react';
 
 
@@ -130,19 +128,36 @@ const mensagemDe = (options: NotificationOptions): PushMessage | null => {
     return null;
   }
 
-  // A8: horas de silencio e tipos desligados vem dos modulos que a tela edita
-  // (`quietHours.ts` / `typePreferences.ts`). Antes esta funcao relia o
-  // localStorage por conta propria — e comparava a hora em formato 12h,
-  // enquanto o seletor grava 24h, entao o silencio nunca batia a hora certa.
-  if (isInQuietHours() && options.data?.priority !== 'CRITICAL') {
-    logger.log('Notification blocked during quiet hours');
-    return null;
+  // Check quiet hours
+  try {
+    const quietHours = JSON.parse(localStorage.getItem('notification_quiet_hours') || '{}');
+    if (quietHours.enabled) {
+      const now = new Date().getHours();
+      const { startHour, endHour } = quietHours;
+      const isQuiet = startHour > endHour 
+        ? (now >= startHour || now < endHour)
+        : (now >= startHour && now < endHour);
+      
+      // Only block non-critical notifications during quiet hours
+      if (isQuiet && options.data?.priority !== 'CRITICAL') {
+        logger.log('Notification blocked during quiet hours');
+        return null;
+      }
+    }
+  } catch {
+    // Ignore quiet hours errors
   }
 
-  const notificationType = options.data?.notificationType as string | undefined;
-  if (notificationType && !isTypeEnabled(notificationType)) {
-    logger.log(`Notification type ${notificationType} is disabled`);
-    return null;
+  // Check type preferences
+  try {
+    const typePrefs = JSON.parse(localStorage.getItem('notification_type_preferences') || '{}');
+    const notificationType = options.data?.notificationType as string;
+    if (notificationType && typePrefs[notificationType] === false) {
+      logger.log(`Notification type ${notificationType} is disabled`);
+      return null;
+    }
+  } catch {
+    // Ignore type preferences errors
   }
 
   return {

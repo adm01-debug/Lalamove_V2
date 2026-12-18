@@ -11,6 +11,7 @@ import {
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
+import { buildUapiRefreshRequest, parseUapiRefreshResponse } from "./uapi-direct.ts";
 import { evaluateResourceFreshness, evaluateSnapshotHealth } from "./snapshot-watchdog.ts";
 import { evaluateWalletBalance, evaluateWebhookSilence } from "./integration-watchdog.ts";
 import type { WalletBalance, WebhookSilence } from "./integration-watchdog.ts";
@@ -19,19 +20,15 @@ import { contractSchemaResponse } from "../_shared/describe.ts";
 import { requireCronCaller } from "../_shared/dispatcher.ts";
 
 /**
- * Etapa 24 — Vigia do token UAPI (não é o dono da renovação).
+ * Etapa 24 — Auto-refresh do token UAPI com fallback.
  *
- * O token UAPI vive ~24 h e o refresh é de uso único. O dono da renovação é o
- * coletor (scripts/uapi-collector/collect.mjs), que renova dentro da página
- * web.lalamove.com; este worker roda de hora em hora (pg_cron) e:
+ * O token UAPI vive ~24 h e o refresh é de uso único. Este worker roda de hora
+ * em hora (pg_cron) e:
  *  1. lê a sessão ativa e sua idade;
- *  2. usa um claim de deduplicação quando passa de 20 h, para que duas
- *     execuções não tentem renovar ao mesmo tempo;
- *  3. renova SÓ pelo proxy externo, se ele estiver configurado — a via direta
- *     ao gateway não funciona fora da página (ret 10010) e queimaria o refresh
- *     de uso único do coletor (item 86);
- *  4. dispara alerta CRITICAL quando a janela é perdida, quando a sessão ficou
- *     sem renovação automática ou quando o proxy falha.
+ *  2. renova quando passa de 20 h (janela segura);
+ *  3. usa um claim de deduplicação para evitar duas renovações simultâneas
+ *     (o refresh de uso único seria queimado por uma corrida);
+ *  4. dispara alerta CRITICAL quando a janela é perdida ou o refresh falha.
  */
 
 const REFRESH_AFTER_HOURS = 20;
@@ -475,43 +472,62 @@ Deno.serve(async (req) => {
     const baseUrl = Deno.env.get('LALAMOVE_UNIFIED_PROXY_URL');
     const proxyKey = Deno.env.get('LALAMOVE_UNIFIED_PROXY_KEY');
 
-    // Item 86: a renovacao do token UAPI tem UM dono - o coletor
-    // (scripts/uapi-collector/collect.mjs), que chama `_m=refresh_token` dentro da
-    // pagina web.lalamove.com. Este worker NAO tenta a via direta: o gateway responde
-    // `ret 10010 "Gateway signature error"` a qualquer chamada fora da pagina, com ou
-    // sem refresh_token. Pior que nao funcionar, o refresh e de uso unico - se a
-    // chamada fosse aceita, queimaria o token do coletor e derrubaria carteira,
-    // extrato, cupons e frota. Sem proxy configurado, o worker so vigia e alerta; o
-    // watchdog do snapshot fala quando a sessao envelhece.
-    if (!useProxy) {
-      console.log('renovacao pertence ao coletor; worker so vigia');
+    if (!useProxy && !hasRefreshToken) {
+      console.log('sem refresh_token e sem proxy: renovação depende do coletor');
       return json({
         ok: true,
         refreshed: false,
-        reason: 'collector_owns_refresh',
-        has_refresh_token: hasRefreshToken,
+        reason: 'no_refresh_token',
         age_hours: Number(ageHours.toFixed(2)),
       });
     }
 
-    const url = new URL(baseUrl!);
-    if (proxyKey) url.searchParams.set('key', proxyKey);
-    url.searchParams.set('action', 'refresh_token');
+    const url = useProxy ? new URL(baseUrl!) : null;
+    if (url && proxyKey) {
+      url.searchParams.set('key', proxyKey);
+      url.searchParams.set('action', 'refresh_token');
+    }
+    const direct = useProxy
+      ? null
+      : buildUapiRefreshRequest(session.access_token, session.refresh_token);
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     let ok = false;
     let detail = '';
+    let renewedTokens: { accessToken: string; refreshToken: string } | null = null;
 
     try {
-      const resp = await fetch(url.toString(), {
-        headers: { 'x-request-id': crypto.randomUUID() },
-        signal: controller.signal,
-      });
+      const resp = direct
+        ? await fetch(direct.url, {
+          method: 'POST',
+          headers: direct.headers,
+          body: direct.body,
+          signal: controller.signal,
+        })
+        : await fetch(url!.toString(), {
+          headers: { 'x-request-id': crypto.randomUUID() },
+          signal: controller.signal,
+        });
       const text = await resp.text();
       ok = resp.ok;
       detail = text.slice(0, 500);
-      if (ok) {
+      if (direct) {
+        let parsed: unknown = null;
+        try {
+          parsed = JSON.parse(text);
+        } catch {
+          ok = false;
+        }
+        if (ok) {
+          const result = parseUapiRefreshResponse(parsed, session.refresh_token);
+          ok = result.ok;
+          detail = result.detail;
+          if (ok && result.accessToken && result.refreshToken) {
+            renewedTokens = { accessToken: result.accessToken, refreshToken: result.refreshToken };
+          }
+        }
+      } else if (ok) {
         try {
           const parsed = JSON.parse(text) as { ok?: boolean; error?: string };
           if (parsed.ok === false) {
@@ -519,7 +535,7 @@ Deno.serve(async (req) => {
             detail = parsed.error ?? detail;
           }
         } catch {
-          // resposta nao-JSON do proxy: trata como sucesso silencioso
+          // resposta não-JSON do proxy: trata como sucesso silencioso
         }
       }
     } catch (err) {
@@ -535,22 +551,30 @@ Deno.serve(async (req) => {
         'CRITICAL',
         'Falha ao renovar token UAPI',
         `A renovação automática falhou com ${ageHours.toFixed(1)} h de idade. Restam ~${(EXPIRY_HOURS - ageHours).toFixed(1)} h antes da expiração. Detalhe: ${detail}`,
-        { session_id: session.id, age_hours: Number(ageHours.toFixed(2)), detail, via: 'proxy' },
+        { session_id: session.id, age_hours: Number(ageHours.toFixed(2)), detail, via: useProxy ? 'proxy' : 'uapi_direta' },
       );
       return json({ ok: false, reason: 'refresh_failed', detail }, 200);
     }
 
-    // O proxy grava os tokens novos por conta propria; aqui so marcamos a marca temporal.
-    await admin
-      .from('lalamove_uapi_sessions')
-      .update({ last_refreshed_at: new Date().toISOString(), refresh_method: 'auto' })
-      .eq('id', session.id);
+    // O proxy grava a sessão por conta própria; na via direta somos nós.
+    const patch: Record<string, unknown> = {
+      last_refreshed_at: new Date().toISOString(),
+      refresh_method: 'auto',
+    };
+    if (renewedTokens) {
+      patch.access_token = renewedTokens.accessToken;
+      patch.refresh_token = renewedTokens.refreshToken;
+      patch.token_obtained_at = new Date().toISOString();
+      patch.token_expires_at = new Date(Date.now() + EXPIRY_HOURS * 60 * 60 * 1000).toISOString();
+    }
+
+    await admin.from('lalamove_uapi_sessions').update(patch).eq('id', session.id);
 
     return json({
       ok: true,
       refreshed: true,
       age_hours: Number(ageHours.toFixed(2)),
-      via: 'proxy',
+      via: useProxy ? 'proxy' : 'uapi_direta',
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Erro desconhecido';
