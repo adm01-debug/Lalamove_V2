@@ -4,7 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 /**
  * Etapa 174 (UX-174): numeros da aba "Navegacao" de /telemetria.
  *
- * Le pela RPC `navegacao_visao_geral` (migration 20270110120000), que exige papel
+ * Le pela RPC `navegacao_visao_geral` (migration 20261218191000), que exige papel
  * admin — a mesma exigencia da rota /telemetria (MFA incluso). Devolve uma linha
  * por rota de destino, ja ordenada por visitas.
  */
