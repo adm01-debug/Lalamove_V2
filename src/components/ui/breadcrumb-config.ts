@@ -1,6 +1,6 @@
 import { Clock, Star, ExternalLink } from "lucide-react";
 import type React from "react";
-import { ALIASES_DE_ROTA } from "@/routes/route-config";
+import { ALIASES_DE_ROTA, rotaPorPath } from "@/routes/route-config";
 
 export interface BreadcrumbItem {
   label: string;
@@ -47,8 +47,20 @@ const RECENT_PAGES_KEY = "smart-breadcrumbs-recent";
 const FAVORITE_PAGES_KEY = "smart-breadcrumbs-favorites";
 const MAX_RECENT_PAGES = 5;
 
+/**
+ * Item 618: so devolve atalhos cuja rota ainda existe em `routeConfig` (aceita
+ * o alias e valida o destino canonico). Favorito/recente de tela removida ou
+ * renomeada deixava de existir na config mas continuava no localStorage.
+ */
+function atalhosComRotaValida<T extends { path: string }>(lista: unknown): T[] {
+  if (!Array.isArray(lista)) return [];
+  return (lista as T[]).filter(
+    (p) => p !== null && typeof p === 'object' && typeof p.path === 'string' && Boolean(rotaPorPath(ALIASES_DE_ROTA[p.path] ?? p.path)),
+  );
+}
+
 export function getRecentPages(): RecentPage[] {
-  try { const stored = localStorage.getItem(RECENT_PAGES_KEY); return stored ? JSON.parse(stored) : []; } catch { return []; }
+  try { const stored = localStorage.getItem(RECENT_PAGES_KEY); return stored ? atalhosComRotaValida<RecentPage>(JSON.parse(stored)) : []; } catch { return []; }
 }
 
 export function saveRecentPage(path: string, label: string) {
@@ -63,7 +75,7 @@ export function saveRecentPage(path: string, label: string) {
 }
 
 export function getFavoritePages(): FavoritePage[] {
-  try { const stored = localStorage.getItem(FAVORITE_PAGES_KEY); return stored ? JSON.parse(stored) : []; } catch { return []; }
+  try { const stored = localStorage.getItem(FAVORITE_PAGES_KEY); return stored ? atalhosComRotaValida<FavoritePage>(JSON.parse(stored)) : []; } catch { return []; }
 }
 
 export function toggleFavoritePage(path: string, label: string): boolean {
