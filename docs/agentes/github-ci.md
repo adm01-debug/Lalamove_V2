@@ -148,3 +148,26 @@ Armadilhas deste CI:
 
 Os dois guards ligados ao CI: `check-agents-md-integrity.mjs` já roda em **todo PR** no job
 `guard-agents-md` e é **required check** (barra o merge); `commit-msg-lint.mjs` só roda local/hook.
+
+## Fechar PR sem merge: a prova exigida
+
+Fechar uma PR "porque o conteúdo já está na `main`" só vale com prova, uma PR de cada vez,
+gravada no corpo da PR que fecha. A prova é o **reverse-apply**:
+
+```bash
+MB=$(git merge-base <sha-da-pr> origin/main)
+git diff "$MB" <sha-da-pr> > /tmp/pr.diff
+git apply --check --reverse /tmp/pr.diff   # retorno 0 = a main ainda NÃO tem o conteúdo
+```
+
+- **Retorno 0** → a `main` não tem o conteúdo: a PR **não** pode ser fechada; o trabalho é resgatado em branch nova.
+- **Retorno diferente de 0** → o conteúdo já está na `main` (ou foi reescrito lá) e a PR pode ser fechada,
+  citando o comando e o resultado no corpo.
+- **Diff vazio** → a PR não mudava nada; fechar apontando isso.
+
+Caso especial — **DDL**: reverse-apply nunca prova nada sobre o banco. Para migration, a prova é a consulta
+ao objeto real em produção (`pg_constraint`, `pg_proc`, `pg_indexes`, coluna), citada com o resultado.
+
+Histórico: o fechamento em massa de 03/12/2026 usou uma prova que não demonstrava nada e passou 79 PRs pela
+lista sem essa checagem. A reconferência de 17/12/2026 provou que, das 79, 78 tinham o conteúdo na `main` e
+a #550 estava em produção. Ver `docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv`, item 13.
