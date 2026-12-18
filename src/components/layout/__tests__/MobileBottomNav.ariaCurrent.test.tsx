@@ -13,7 +13,8 @@ vi.mock('@/hooks/usePrefetch', () => ({ usePrefetch: () => ({ getPrefetchProps: 
 
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 
-const marcar = (container: HTMLElement) => container.querySelectorAll('nav button[aria-current="page"]');
+const marcar = (container: HTMLElement) =>
+  container.querySelectorAll('nav a[aria-current="page"], nav button[aria-current="page"]');
 
 describe('ux-055 - a barra inferior declara aria-current', () => {
   it('a rota atual e a unica marcada', () => {
@@ -25,6 +26,27 @@ describe('ux-055 - a barra inferior declara aria-current', () => {
     const marcados = marcar(container);
     expect(marcados.length).toBe(1);
     expect(marcados[0].textContent ?? '').toContain('Home');
+  });
+
+  // Item 492: aba de navegacao abre em nova aba com Ctrl/clique e o leitor
+  // anuncia "link"; "#more"/"#back" nao navegam e continuam botoes.
+  it('abas de navegacao sao links e as acoes do drawer continuam botoes', () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <MobileBottomNav />
+      </MemoryRouter>,
+    );
+    const pedidos = container.querySelector('nav a[href="/orders"]');
+    expect(pedidos).not.toBeNull();
+    expect(pedidos?.textContent ?? '').toContain('Pedidos');
+    // "#more" abre o drawer; "#back" (Home sem rota publica) volta no historico.
+    expect(container.querySelector('nav a[href="#more"]')).toBeNull();
+    // "#more" abre o drawer, "#back" (nao-raiz) volta no historico: ambos seguem
+    // sendo botoes, sem href de destino.
+    const acoesDoMenu = Array.from(container.querySelectorAll('nav button'));
+    expect(acoesDoMenu.length).toBe(1);
+    expect(acoesDoMenu[0].textContent ?? '').toContain('Mais');
+    expect(container.querySelector('nav a[href="/"]')).not.toBeNull();
   });
 
   it('em outra rota a marca acompanha', () => {

@@ -130,40 +130,49 @@ export function MobileBottomNav() {
             const active = item.path !== '#more' && isActive(item.path);
             const isMoreActive = item.path === '#more' && moreOpen;
             
-            return (
-              <button
-                key={item.id}
-                onClick={() => handleNavigation(item.path)}
-                aria-current={active ? 'page' : undefined}
-                aria-label={item.badge && item.badge > 0 ? `${item.label}, ${item.badge} pendências` : undefined}
-                className={cn(
-                  "flex flex-col items-center justify-center flex-1 min-h-16 min-w-0 py-1.5 px-1 relative transition-all duration-200",
-                  "touch-manipulation active:scale-95",
-                  (active || isMoreActive) ? "text-primary" : "text-muted-foreground"
-                )}
-              >
+            // Item 492: cada aba e um `<a href>` — Ctrl/clique abre em outra aba e o
+            // leitor anuncia "link". "#more" e "#back" continuam botoes porque nao
+            // navegam (abrem o drawer / voltam no historico).
+            const abrir = (e: React.MouseEvent<HTMLElement>) => {
+              e.preventDefault();
+              handleNavigation(item.path);
+            };
+            const comuns = {
+              onClick: abrir,
+              'aria-current': active ? ('page' as const) : undefined,
+              'aria-label': item.badge && item.badge > 0 ? `${item.label}, ${item.badge} pendências` : undefined,
+              'aria-haspopup': item.path === '#more' ? ('dialog' as const) : undefined,
+              'aria-expanded': item.path === '#more' ? moreOpen : undefined,
+            };
+            const classes = cn(
+              "flex flex-col items-center justify-center flex-1 min-h-16 min-w-0 py-1.5 px-1 relative transition-all duration-200",
+              "touch-manipulation active:scale-95",
+              (active || isMoreActive) ? "text-primary" : "text-muted-foreground"
+            );
+            const conteudo = (
+              <>
                 {/* Active indicator */}
                 {active && (
                   <div
                     className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-1 bg-primary rounded-b-full"
                   />
                 )}
-                
+
                 {/* Icon with badge */}
                 <div className="relative">
                   <item.icon className={cn(
                     "h-5 w-5 transition-transform duration-200",
                     (active || isMoreActive) && "scale-110"
                   )} />
-                  
+
                   {/* Badge */}
                   {item.badge !== undefined && item.badge > 0 && (
                     <div
                       aria-hidden
                       className={cn(
                         "absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] flex items-center justify-center rounded-full text-xs font-bold animate-scale-in",
-                        item.critical 
-                          ? "bg-destructive text-destructive-foreground animate-pulse" 
+                        item.critical
+                          ? "bg-destructive text-destructive-foreground animate-pulse"
                           : "bg-primary text-primary-foreground"
                       )}
                     >
@@ -171,7 +180,7 @@ export function MobileBottomNav() {
                     </div>
                   )}
                 </div>
-                
+
                 {/* Label */}
                 <span className={cn(
                   "text-xs mt-0.5 font-medium w-full text-center leading-tight break-words",
@@ -179,7 +188,17 @@ export function MobileBottomNav() {
                 )}>
                   {item.label}
                 </span>
+              </>
+            );
+
+            return item.path.startsWith('#') ? (
+              <button key={item.id} type="button" {...comuns} className={classes}>
+                {conteudo}
               </button>
+            ) : (
+              <a key={item.id} href={item.path} {...comuns} className={classes}>
+                {conteudo}
+              </a>
             );
           })}
         </div>
