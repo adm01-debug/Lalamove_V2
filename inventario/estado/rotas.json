@@ -3190,8 +3190,12 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 12,
+      "arquivos_lidos": 20,
       "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.tsx"
+        },
         {
           "nome": "useDeleteWebhook",
           "arquivo": "src/hooks/useWebhookEvents.ts"
@@ -3203,6 +3207,10 @@
         {
           "nome": "useMarkWebhookProcessed",
           "arquivo": "src/hooks/useWebhookEvents.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "useReprocessWebhook",
@@ -3222,9 +3230,19 @@
         }
       ],
       "buckets": [],
-      "edges": [],
-      "rpcs": [],
+      "edges": [
+        "lalamove-api",
+        "lalamove-webhook"
+      ],
+      "rpcs": [
+        "get_user_permissions",
+        "upsert_runtime_error"
+      ],
       "tabelas": [
+        "lalamove_webhook_config",
+        "permissions",
+        "role_permissions",
+        "user_roles",
         "webhook_events"
       ],
       "imports_quebrados": []
@@ -3412,7 +3430,8 @@
         "/rate-limiting",
         "/roles",
         "/security",
-        "/settings/maps"
+        "/settings/maps",
+        "/webhooks"
       ]
     },
     "useAuthLogs": {
@@ -4255,7 +4274,8 @@
         "/rate-limiting",
         "/roles",
         "/security",
-        "/settings/maps"
+        "/settings/maps",
+        "/webhooks"
       ]
     },
     "usePredictiveAnalysis": {
