@@ -56,7 +56,9 @@ async function auditar(page: Page): Promise<string[]> {
 /** Espera a tela assentar: skeleton/loader fora e conteudo principal visivel. */
 async function aguardarTela(page: Page): Promise<void> {
   await expect(page.getByRole("main")).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator(".skeleton, [data-loading=\"true\"]")).toHaveCount(0, {
+  await expect(
+    page.locator(".skeleton, [data-loading=\"true\"], [data-esqueleto]"),
+  ).toHaveCount(0, {
     timeout: 15_000,
   });
 }

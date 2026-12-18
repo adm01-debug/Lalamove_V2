@@ -24,6 +24,15 @@ describe('RouteSkeleton (item 481)', () => {
     expect(screen.getByText('Carregando a tela...')).toBeTruthy();
   });
 
+  it('nao estoura o conteudo principal enquanto carrega (axe scrollable-region-focusable)', () => {
+    const { container } = render(<RouteSkeleton pathname="/live-map" />);
+    const status = screen.getByRole('status');
+    // O status fica em um layer absoluto: nao empurra a altura do `<main>`.
+    expect(status.className).toContain('absolute');
+    expect(status.className).toContain('overflow-hidden');
+    expect(container.firstElementChild?.className).toContain('relative');
+  });
+
   it('telas de lista e de painel nao mostram o mesmo esqueleto', () => {
     const { container: a } = render(<RouteSkeleton pathname="/orders" />);
     const { container: b } = render(<RouteSkeleton pathname="/" />);

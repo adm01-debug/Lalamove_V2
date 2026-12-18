@@ -126,7 +126,6 @@ function SuspenseWrapper({ children }: { children: React.ReactNode }) {
       aoVoltar={() => navigate(destino)}
     >
       <RouteLoadingGuard>
-        <RouteProgressBar />
         <Suspense fallback={<FallbackDeRota pathname={pathname} />}>
           {children}
         </Suspense>
@@ -157,6 +156,7 @@ const AppContent = () => {
                 <OfflineIndicator />
                 <InstallPrompt />
                 {!isAuthPage && <KeyboardShortcutsHelp />}
+                  <RouteProgressBar />
                   <Routes location={location}>
                     {/* Public auth routes */}
                     <Route path="/auth" element={<SuspenseWrapper><AuthPage /></SuspenseWrapper>} />
