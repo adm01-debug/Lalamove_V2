@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 600,
+ "total": 601,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 28,
   "edge (deno)": 162,
   "guard (node --test)": 47,
-  "unit (vitest)": 345
+  "unit (vitest)": 346
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 261
+   "arquivos": 262
   },
   {
    "padrao": "supabase/functions/<edge>",
@@ -1077,6 +1077,15 @@
     "src/components/layout/header-actions-contexto.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/layout/__tests__/header-ruido-ux089.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 41,
+   "testa": [
+    "src/components/layout/Header.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/layout/__tests__/Header.breadcrumb-altura.test.tsx",
@@ -5514,7 +5523,7 @@
   "src/components/lalamove/UapiStatementPanel.tsx": 1,
   "src/components/lalamove/UapiTokenPairForm.tsx": 1,
   "src/components/layout/AppLayout.tsx": 2,
-  "src/components/layout/Header.tsx": 4,
+  "src/components/layout/Header.tsx": 5,
   "src/components/layout/HeaderActionsProvider.tsx": 1,
   "src/components/layout/MobileBottomNav.tsx": 3,
   "src/components/layout/MobileSidebar.tsx": 2,

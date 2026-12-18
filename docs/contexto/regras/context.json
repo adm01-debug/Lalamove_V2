@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0c06632606eab55637916503da04be69d08bbfcb",
+  "sha": "66167b47c8dada132cab100c2bf7ec2550039ff8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-18 21:26 UTC",
-  "files_total": 2142,
-  "code_files": 1880,
-  "code_lines": 255105
+  "generated_at": "2026-12-18 21:32 UTC",
+  "files_total": 2143,
+  "code_files": 1881,
+  "code_lines": 255127
  },
  "version": "1.3.2",
- "facts_hash": "89f2d0f73e43f1b3",
+ "facts_hash": "df5454186accd8fa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 887,
-   ".tsx": 485,
+   ".tsx": 486,
    ".sql": 361,
    ".mjs": 140,
    ".py": 7,
@@ -22205,7 +22205,7 @@
     "file": ".github/workflows/restore-drill.yml"
    }
   ],
-  "components_count": 371,
+  "components_count": 372,
   "hooks": [
    {
     "name": "useOrders",
@@ -24062,8 +24062,8 @@
   },
   {
    "module": "src/components",
-   "files": 370,
-   "lines": 47212,
+   "files": 371,
+   "lines": 47234,
    "tables": [
     "active_tracking",
     "alerts",
@@ -47542,6 +47542,18 @@
    {
     "file": "src/components/layout/__tests__/header-actions.test.tsx",
     "name": "preserva acoes de duas telas montadas na ordem de registro"
+   },
+   {
+    "file": "src/components/layout/__tests__/header-ruido-ux089.test.tsx",
+    "name": "Header — ruido da faixa superior (UX-089)"
+   },
+   {
+    "file": "src/components/layout/__tests__/header-ruido-ux089.test.tsx",
+    "name": "nao renderiza o icone decorativo ao lado do titulo"
+   },
+   {
+    "file": "src/components/layout/__tests__/header-ruido-ux089.test.tsx",
+    "name": "mantem poucos alvos de clique que nao navegam"
    },
    {
     "file": "src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts",
@@ -85170,7 +85182,7 @@
   },
   "src/components/layout/Header.tsx": {
    "path": "src/components/layout/Header.tsx",
-   "lines": 195,
+   "lines": 193,
    "exports": [
     "function Header"
    ]
@@ -85708,6 +85720,19 @@
     "registra acoes da tela e limpa ao desmontar",
     "atualiza a acao quando o handler muda, sem duplicar",
     "preserva acoes de duas telas montadas na ordem de registro"
+   ]
+  },
+  "src/components/layout/__tests__/header-ruido-ux089.test.tsx": {
+   "path": "src/components/layout/__tests__/header-ruido-ux089.test.tsx",
+   "lines": 41,
+   "is_test": true,
+   "rule_comments": [
+    "menu/tema/busca/sino/usuario tem no maximo 1 botao cada no cabecalho"
+   ],
+   "tests": [
+    "Header — ruido da faixa superior (UX-089)",
+    "nao renderiza o icone decorativo ao lado do titulo",
+    "mantem poucos alvos de clique que nao navegam"
    ]
   },
   "src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts": {
@@ -89030,7 +89055,7 @@
   },
   "src/components/ui/smart-breadcrumbs.tsx": {
    "path": "src/components/ui/smart-breadcrumbs.tsx",
-   "lines": 436,
+   "lines": 419,
    "exports": [
     "function SmartBreadcrumbs",
     "const MobileBreadcrumbs"
@@ -117914,10 +117939,21 @@
   }
  },
  "git": {
-  "sha": "0c06632606eab55637916503da04be69d08bbfcb",
+  "sha": "66167b47c8dada132cab100c2bf7ec2550039ff8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "66167b4",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(ux): reduz ruido da faixa superior e leva favorito ao menu Mais (item 639 / UX-089) (#1558)",
+    "files": [
+     "src/components/layout/Header.tsx",
+     "src/components/layout/__tests__/header-ruido-ux089.test.tsx",
+     "src/components/ui/smart-breadcrumbs.tsx"
+    ]
+   },
    {
     "sha": "0c06632",
     "date": "2026-12-18",
@@ -118328,41 +118364,32 @@
      "supabase/functions/_shared/template.ts",
      "supabase/functions/send-notification/index.ts"
     ]
-   },
-   {
-    "sha": "63f751c",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(trilha): acoes rapidas derivadas das rotas irmas (item 617) (#1528)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "src/components/ui/__tests__/smart-breadcrumbs.links.test.tsx",
-     "src/components/ui/breadcrumb-config.ts",
-     "src/components/ui/smart-breadcrumbs.tsx",
-     "src/routes/route-config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    16
+    15
    ],
    [
     "inventario/estado/rotas.json",
     6
    ],
    [
-    "docs/agentes/navegacao.md",
-    3
+    "src/components/layout/Header.tsx",
+    4
    ],
    [
-    "src/components/layout/Header.tsx",
+    "docs/agentes/navegacao.md",
     3
    ],
    [
     "src/components/layout/MobileSidebar.tsx",
     3
+   ],
+   [
+    "src/components/ui/smart-breadcrumbs.tsx",
+    2
    ],
    [
     "src/components/layout/AppLayout.tsx",
@@ -118413,15 +118440,11 @@
     2
    ],
    [
-    "src/components/ui/smart-breadcrumbs.tsx",
-    2
-   ],
-   [
     "supabase/functions/send-notification/index.ts",
     2
    ],
    [
-    "src/components/layout/HeaderActionsProvider.tsx",
+    "src/components/layout/__tests__/header-ruido-ux089.test.tsx",
     1
    ]
   ]

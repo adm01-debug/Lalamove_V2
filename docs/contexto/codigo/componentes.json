@@ -974,7 +974,7 @@
     "Header"
    ],
    "export_default": null,
-   "linhas": 195,
+   "linhas": 193,
    "dominio": "components/layout",
    "hooks_locais": [
     "useHeaderActionsLista",
@@ -3057,7 +3057,7 @@
     "SmartBreadcrumbs"
    ],
    "export_default": "SmartBreadcrumbs",
-   "linhas": 436,
+   "linhas": 419,
    "dominio": "components/ui",
    "hooks_locais": [
     "usePermissions",

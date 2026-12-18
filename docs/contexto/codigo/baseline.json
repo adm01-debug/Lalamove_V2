@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "0c06632606eab55637916503da04be69d08bbfcb",
+  "commit": "66167b47c8dada132cab100c2bf7ec2550039ff8",
   "branch": "main",
-  "data_commit": "2026-12-18T18:25:45-03:00",
+  "data_commit": "2026-12-18T18:31:50-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "66167b4",
+    "data": "2026-12-18",
+    "assunto": "feat(ux): reduz ruido da faixa superior e leva favorito ao menu Mais (item 639 / UX-089) (#1558)"
+   },
    {
     "sha": "0c06632",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "a760931",
     "data": "2026-12-18",
     "assunto": "test(ux): prova que Esc fecha o overlay e limpa o parametro da URL (item 653 / UX-150) (#1534)"
-   },
-   {
-    "sha": "d21879d",
-    "data": "2026-12-18",
-    "assunto": "docs(csv): marca item 57 (DT-45) como resolvido pelo PR #1069 (#1535)"
    }
   ],
-  "arquivos_mudados_7d": 2196,
+  "arquivos_mudados_7d": 2197,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 150
+    "mudancas": 151
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 103
+    "mudancas": 105
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -230,6 +230,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "supabase/functions/lalamove-uapi/index.ts",
     "mudancas": 10
    },
@@ -242,11 +246,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
-    "mudancas": 9
+    "arquivo": "src/App.tsx",
+    "mudancas": 8
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "src/components/layout/Header.tsx",
     "mudancas": 8
    },
    {
@@ -263,10 +267,6 @@
    },
    {
     "arquivo": "scripts/restore-drill.sh",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/layout/Header.tsx",
     "mudancas": 7
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2164,
-  "arquivos_codigo": 1518,
-  "linhas_codigo": 222395,
+  "arquivos_total": 2165,
+  "arquivos_codigo": 1519,
+  "linhas_codigo": 222417,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 600,
+  "testes": 601,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -511,8 +511,8 @@
    "linhas": 661
   },
   "src/components": {
-   "arquivos": 370,
-   "linhas": 47212
+   "arquivos": 371,
+   "linhas": 47234
   },
   "src/contracts": {
    "arquivos": 3,
