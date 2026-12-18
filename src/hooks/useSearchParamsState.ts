@@ -2,8 +2,11 @@ import { useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 /**
- * Guarda um filtro na URL (`?chave=valor`) para que o F5 e o link copiado
- * reproduzam a tela. Valor igual ao padrao nao vai para a URL, mantendo-a curta.
+ * Contrato unico de query params de tela (UX-145). Guarda um filtro na URL
+ * (`?chave=valor`) para que o F5 e o link copiado reproduzam a tela. Valor igual
+ * ao padrao nao vai para a URL, mantendo-a curta. Nomes usados hoje: `q`,
+ * `status`, `severity`, `page`, `size`, `aba` e `filtros` — ver
+ * docs/UX_QUERY_PARAMS.md.
  */
 export function useSearchParamsState<T extends string>(
   chave: string,

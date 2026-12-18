@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo, useEffect } from 'react';
+import { useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -8,7 +8,7 @@ import { PullToRefresh } from '@/components/ui/pull-to-refresh';
 import { useUndoableAction } from '@/components/ui/undo-toast';
 import { QueryState } from '@/components/ui/query-state';
 import { Bell, ChevronRight, Loader2, Sparkles } from 'lucide-react';
-import { useActiveAlerts, useAlertActions } from '@/hooks/useActiveAlerts';
+import { useActiveAlerts, useAlertActions, useAlertaPorId } from '@/hooks/useActiveAlerts';
 import { useAlertsUrlState } from '@/hooks/useAlertsUrlState';
 import { AlertsHeader } from '@/components/alerts/AlertsHeader';
 import { AlertsStatsCards } from '@/components/alerts/AlertsStatsCards';
@@ -28,6 +28,8 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import { qk } from '@/lib/queryKeys';
 import { useHighlightParam } from '@/hooks/useHighlightParam';
+import { useOverlayParam } from '@/hooks/useOverlayParam';
+import { DialogSkeleton } from '@/components/orders/DialogSkeleton';
 
 export function AlertsPage() {
   const queryClient = useQueryClient();
@@ -57,19 +59,39 @@ export function AlertsPage() {
     });
   }, [alerts, severityFilter]);
 
-  // UX-146: `?highlight=<id>` vem da busca global; abrir o detalhe do alerta
-  // encontrado (antes o link caía na lista sem destacar nada).
+  // UX-146/UX-149: `?highlight=<id>` vem da busca global. Vira `?alerta=<id>`
+  // (o detalhe aberto mora na URL) e o efeito abaixo abre o alerta — inclusive
+  // um que esteja fora dos 20 ativos, buscado pelo id.
   const { highlightId, clearHighlight } = useHighlightParam();
+  const [alertaId, abrirAlerta, fecharAlerta] = useOverlayParam('alerta');
   useEffect(() => {
-    if (!highlightId || !alerts.length) return;
-    const alvo = alerts.find((a) => a.id === highlightId);
-    if (!alvo) return;
-    // Regra desligada: o modal e estado da UI aberto em reacao a URL (?highlight=),
+    if (!highlightId) return;
+    abrirAlerta(highlightId);
+    clearHighlight();
+  }, [highlightId, abrirAlerta, clearHighlight]);
+
+  const { alerta: alertaDaUrl, buscando: buscandoAlerta, naoEncontrado: alertaNaoEncontrado } =
+    useAlertaPorId(alertaId, alerts);
+  useEffect(() => {
+    if (!alertaDaUrl) return;
+    // Regra desligada: o modal e estado da UI aberto em reacao a URL (?alerta=),
     // nao ha sistema externo para sincronizar aqui.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setDetailAlert(alvo);
-    clearHighlight();
-  }, [highlightId, alerts, clearHighlight]);
+    setDetailAlert(alertaDaUrl);
+  }, [alertaDaUrl]);
+  const alertaAvisado = useRef<string | null>(null);
+  useEffect(() => {
+    if (!alertaId || !alertaNaoEncontrado || alertaAvisado.current === alertaId) return;
+    alertaAvisado.current = alertaId;
+    toast.error('Alerta não encontrado', {
+      description: 'O link aponta para um alerta que não existe mais neste sistema.',
+    });
+    fecharAlerta();
+  }, [alertaId, alertaNaoEncontrado, fecharAlerta]);
+  const fecharDetalhe = useCallback(() => {
+    setDetailAlert(null);
+    fecharAlerta();
+  }, [fecharAlerta]);
 
   const { 
     selectedIds, 
@@ -352,10 +374,11 @@ export function AlertsPage() {
 
         <AlertsDetailDialog
           alert={detailAlert}
-          onClose={() => setDetailAlert(null)}
+          onClose={fecharDetalhe}
           onAcknowledge={handleAcknowledge}
           onDismiss={handleDismiss}
         />
+        {buscandoAlerta && <DialogSkeleton rotulo="Buscando o alerta do link" />}
       </div>
     </PullToRefresh>
   );

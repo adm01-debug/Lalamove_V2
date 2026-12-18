@@ -6,15 +6,19 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 /** Etapa 184: a tela de alertas precisa de estado de carga, erro e vazio visiveis. */
 const useActiveAlertsMock = vi.fn();
 
-vi.mock('@/hooks/useActiveAlerts', () => ({
-  useActiveAlerts: () => useActiveAlertsMock(),
-  useAlertActions: () => ({
+vi.mock('@/hooks/useActiveAlerts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/hooks/useActiveAlerts')>();
+  return {
+    ...actual,
+    useActiveAlerts: () => useActiveAlertsMock(),
+    useAlertActions: () => ({
     acknowledgeMutation: { mutate: vi.fn(), isPending: false },
     dismissMutation: { mutate: vi.fn(), isPending: false },
     markAsReadMutation: { mutate: vi.fn(), isPending: false },
     markAllAsReadMutation: { mutate: vi.fn(), isPending: false },
-  }),
-}));
+    }),
+  };
+});
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: vi.fn(), channel: vi.fn(), removeChannel: vi.fn() },

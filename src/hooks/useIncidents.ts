@@ -89,6 +89,52 @@ async function fetchIncidents(): Promise<Incident[]> {
   }
 }
 
+/** UX-149: abrir um incidente por link (`?incidente=<id>`) mesmo quando ele nao
+ *  esta na lista carregada (incidente antigo, por exemplo). */
+async function fetchIncidentById(id: string): Promise<Incident | null> {
+  const { data: inc, error } = await supabase
+    .from('driver_incidents')
+    .select(`
+      id,
+      driver_id,
+      type,
+      severity,
+      description,
+      order_id,
+      reported_by,
+      evidence_urls,
+      resolved,
+      resolved_at,
+      resolution_notes,
+      created_at,
+      drivers (name)
+    `)
+    .eq('id', id)
+    .maybeSingle();
+
+  if (error) {
+    logger.error('Error fetching incident by id:', error);
+    throw error;
+  }
+  if (!inc) return null;
+
+  return {
+    id: inc.id,
+    driverId: inc.driver_id,
+    driverName: (inc.drivers as { name: string } | null)?.name || 'Desconhecido',
+    type: inc.type,
+    severity: inc.severity,
+    description: inc.description,
+    orderId: inc.order_id,
+    reportedBy: inc.reported_by,
+    evidenceUrls: inc.evidence_urls,
+    resolved: inc.resolved ?? false,
+    resolvedAt: inc.resolved_at ? new Date(inc.resolved_at) : null,
+    resolutionNotes: inc.resolution_notes,
+    createdAt: new Date(inc.created_at),
+  };
+}
+
 export interface IncidentCounts {
   total: number;
   open: number;
@@ -281,6 +327,15 @@ export function useIncidents() {
   return useQuery({
     queryKey: qk.incidents.all(),
     queryFn: fetchIncidents,
+    staleTime: 30000,
+  });
+}
+
+export function useIncidentById(id: string | null) {
+  return useQuery({
+    queryKey: ['incidents', 'detail', id],
+    queryFn: () => fetchIncidentById(id as string),
+    enabled: Boolean(id),
     staleTime: 30000,
   });
 }
