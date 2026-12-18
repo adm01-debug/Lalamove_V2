@@ -59,7 +59,7 @@ export function BackButton({
                 size={showLabel ? 'default' : size}
                 onClick={handleBack}
                 className={cn(
-                  "group transition-all duration-300 relative overflow-hidden",
+                  "group transition-all duration-slow ease-motion relative overflow-hidden",
                   variant === 'glass' && "bg-background/20 backdrop-blur-md border-border/30 hover:bg-background/40 hover:border-primary/30",
                   !showLabel && "rounded-xl h-11 w-11 md:h-10 md:w-10",
                   className
@@ -70,10 +70,10 @@ export function BackButton({
                 aria-keyshortcuts={atalhoDeVoltar()}
               >
                 {/* Hover glow effect */}
-                <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-slow ease-motion" />
                 
                 <ArrowLeft className={cn(
-                  "w-4 h-4 relative z-10 transition-transform duration-300 group-hover:-translate-x-1",
+                  "w-4 h-4 relative z-10 transition-transform duration-slow ease-motion group-hover:-translate-x-1",
                   showLabel && "mr-2"
                 )} />
                 {showLabel && <span className="relative z-10 font-medium">{label}</span>}

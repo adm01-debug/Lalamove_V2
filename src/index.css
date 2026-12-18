@@ -116,6 +116,12 @@
 
     --radius: 0.75rem;
 
+    /* Item 625: duracao e curva unicas de animacao */
+    --motion-fast: 120ms;
+    --motion-base: 200ms;
+    --motion-slow: 320ms;
+    --motion-ease: cubic-bezier(.2, 0, 0, 1);
+
     /* Sidebar */
     --sidebar-background: 222 47% 5%;
     --sidebar-foreground: 210 40% 98%;

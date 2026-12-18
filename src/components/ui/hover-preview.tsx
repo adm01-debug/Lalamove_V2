@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
+import { MOTION_FAST } from "@/lib/motion";
 import { Card } from "./card";
 import { formatCurrency } from "@/lib/format";
 
@@ -83,7 +84,7 @@ export function HoverPreview({
             )}
             {...getAnimationProps()}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
+            transition={{ duration: MOTION_FAST }}
           >
             <Card
               className={cn(

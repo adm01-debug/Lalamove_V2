@@ -6,6 +6,7 @@ import { EXTENDED_SEARCH_HELP } from '@/hooks/useFuseSearch';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
+import { MOTION_FAST } from '@/lib/motion';
 
 interface SearchInputWithHelpProps {
   value: string;
@@ -56,7 +57,7 @@ export function SearchInputWithHelp({
             initial={{ opacity: 0, y: -10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            transition={{ duration: 0.15 }}
+            transition={{ duration: MOTION_FAST }}
             className="absolute z-50 top-full left-0 right-0 mt-2 p-4 bg-popover border border-border rounded-lg shadow-lg"
           >
             <div className="space-y-4">

@@ -5,7 +5,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold ring-offset-background transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-150 active:scale-[0.97] hover:[&_svg]:scale-110',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold ring-offset-background transition-all duration-fast ease-motion focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-fast active:scale-[0.97] hover:[&_svg]:scale-110',
   {
     variants: {
       variant: {
@@ -35,7 +35,7 @@ const buttonVariants = cva(
         // New micro-interaction variants
         bounce: 'bg-primary text-primary-foreground shadow-md hover:animate-bounce active:scale-95',
         ripple:
-          "bg-primary text-primary-foreground shadow-md relative overflow-hidden after:content-[''] after:absolute after:inset-0 after:bg-foreground/20 after:scale-0 after:rounded-full after:opacity-0 active:after:scale-150 active:after:opacity-100 after:transition-all after:duration-300",
+          "bg-primary text-primary-foreground shadow-md relative overflow-hidden after:content-[''] after:absolute after:inset-0 after:bg-foreground/20 after:scale-0 after:rounded-full after:opacity-0 active:after:scale-150 active:after:opacity-100 after:transition-all after:duration-slow",
       },
       size: {
         default: 'h-10 px-5 py-2',
