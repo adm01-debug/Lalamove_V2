@@ -2,12 +2,11 @@
 // segundo fator — uma sessao que parou no primeiro fator (so a senha) abria as
 // 31 telas que nao declaravam a flag. O default passou a exigir MFA e as telas
 // operacionais declaram `requireMFA={false}` explicitamente.
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
+import { ROTAS_INTERNAS } from '@/routes/route-config';
 
 const mfa = {
   needsMFAEnrollment: false,
@@ -44,8 +43,6 @@ const renderRotaNova = () =>
     </MemoryRouter>,
   );
 
-const app = readFileSync(resolve(__dirname, '../../App.tsx'), 'utf8');
-
 describe('etapa 038: ProtectedRoute exige MFA por padrão', () => {
   beforeEach(() => {
     mfa.needsMFAEnrollment = false;
@@ -67,18 +64,18 @@ describe('etapa 038: ProtectedRoute exige MFA por padrão', () => {
 });
 
 describe('etapa 038: App.tsx nao tem rota sem decisao explicita', () => {
-  it('toda <ProtectedRoute> declara requireMFA ou requireMFA={false}', () => {
-    const tags = app.match(/<ProtectedRoute[^>]*>/g) ?? [];
-    expect(tags.length).toBeGreaterThan(40);
-    expect(tags.filter((t) => !t.includes('requireMFA'))).toEqual([]);
+  // Item 458 (UX-002): o App.tsx monta as rotas de ROTAS_INTERNAS; cada uma
+  // precisa declarar requireMFA true/false — o default do ProtectedRoute e exigir.
+  it('toda rota interna declara requireMFA ou requireMFA={false}', () => {
+    expect(ROTAS_INTERNAS.length).toBeGreaterThan(40);
+    expect(ROTAS_INTERNAS.filter((r) => typeof r.requireMFA !== 'boolean')).toEqual([]);
   });
 
   it('as telas que concedem privilegio continuam sem a excecao', () => {
-    const rotas = app.match(/<Route path="[^"]+"[^\n]*?\/>/g) ?? [];
-    for (const rota of ['/roles', '/permissions', '/ip-whitelist', '/security', '/settings/messaging']) {
-      const tag = rotas.find((t) => t.includes(`path="${rota}"`) && t.includes('<ProtectedRoute'));
-      expect(tag, rota).toBeTruthy();
-      expect(tag!.includes('requireMFA={false}'), `${rota} perdeu o MFA`).toBe(false);
+    for (const path of ['/roles', '/permissions', '/ip-whitelist', '/security', '/settings/messaging']) {
+      const rota = ROTAS_INTERNAS.find((r) => r.path === path);
+      expect(rota, path).toBeTruthy();
+      expect(rota!.requireMFA, `${path} perdeu o MFA`).toBe(true);
     }
   });
 });
