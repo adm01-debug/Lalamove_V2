@@ -62,8 +62,10 @@ describe("lateral acende a cadeia de pais (UX-050)", () => {
         </TooltipProvider>
       </MemoryRouter>,
     );
-    // o drawer monta em portal (document.body), fora do container do render
-    expect(linkPara(document.body, "/alerts").className).toContain("bg-secondary/40");
-    expect(linkPara(document.body, "/alert-configurations").getAttribute("aria-current")).toBe("page");
+    // o drawer monta em portal (document.body), fora do container do render;
+    // o cabecalho do drawer tambem tem um Voltar para /alerts, entao olha so o menu.
+    const menu = document.body.querySelector<HTMLElement>("nav")!;
+    expect(linkPara(menu, "/alerts").className).toContain("bg-secondary/40");
+    expect(linkPara(menu, "/alert-configurations").getAttribute("aria-current")).toBe("page");
   });
 });

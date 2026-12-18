@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useTransicaoDeRota } from '@/hooks/useTransicaoDeRota';
+import { ESTADO_VOLTA } from '@/lib/voltaNavegacao';
 import { 
   LayoutDashboard, 
   Package, 
@@ -25,6 +26,7 @@ import { moreMenuItems, requiredRoleFor, type MoreMenuItem } from './more-menu-i
 import { acaoPrimariaDaRota } from '@/routes/acoes-primarias';
 import { useNavigationHistory, useOverlayRegistrado, useOverlayStack } from '@/hooks/navegacao';
 import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
+import { useVoltarBloqueado } from '@/components/layout/voltar-bloqueado-contexto';
 
 interface NavItem {
   id: string;
@@ -93,22 +95,25 @@ export function MobileBottomNav() {
   // mesmo quando a rota pertencia a outra secao).
   const isActive = (path: string) => rotaAtiva(path, location.pathname);
 
+  const { bloqueado: voltarBloqueado } = useVoltarBloqueado();
   const handleNavigation = useCallback((path: string) => {
     if (path === '#more') {
       setMoreOpen(true);
       return;
     }
     if (path === '#back') {
+      // Item 611 (UX-037): operacao em andamento trava o Voltar.
+      if (voltarBloqueado) return;
       // UX-028: o drawer "Mais" aberto e fechado antes de navegar.
       if (fecharTopo()) return;
       // UX-012/U1: pilha propria em vez de window.history.length, que conta a
       // sessao do navegador e fazia o Voltar sair do sistema em aba nova.
-      navigate(destinoDeVoltar(location.pathname, previous));
+      navigate(destinoDeVoltar(location.pathname, previous), { state: ESTADO_VOLTA });
       return;
     }
     sairPara(path);
     setMoreOpen(false);
-  }, [sairPara, location.pathname, previous, fecharTopo, navigate]);
+  }, [sairPara, location.pathname, previous, fecharTopo, navigate, voltarBloqueado]);
 
   // Group more menu items by category
   const visibleMoreMenuItems = moreMenuItems.filter((item) =>

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { PageLoader } from '@/components/ui/page-loader';
 import { destinoDeVoltar, rotaPorPath } from '@/routes/route-config';
 import { useNavigationHistory } from '@/hooks/navegacao';
+import { ESTADO_VOLTA } from '@/lib/voltaNavegacao';
 
 /** Item 483 (etapa 73): acima disso o carregamento de rota vira erro navegavel. */
 export const TIMEOUT_CARREGAMENTO_MS = 10_000;
@@ -93,7 +94,7 @@ export function RouteLoadingGuard({ children, timeoutMs = TIMEOUT_CARREGAMENTO_M
               <RefreshCw className="h-4 w-4" />
               Tentar de novo
             </Button>
-            <Button variant="outline" className="flex-1 gap-2" onClick={() => navigate(destino)}>
+            <Button variant="outline" className="flex-1 gap-2" onClick={() => navigate(destino, { state: ESTADO_VOLTA })}>
               <ArrowLeft className="h-4 w-4" />
               Voltar para {rotulo}
             </Button>
