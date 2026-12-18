@@ -28,6 +28,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { qk } from '@/lib/queryKeys';
 import { useOverlayParam } from '@/hooks/useOverlayParam';
 import { toast } from 'sonner';
+import { toneClasses } from '@/lib/toneClasses';
 
 export function IncidentsPage() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -270,20 +271,21 @@ export function IncidentsPage() {
             >
               <Card variant="glass" hover="lift" className="overflow-hidden">
                 <div
-                  className={cn('h-1 bg-gradient-to-r', `from-${stat.color} to-${stat.color}/50`)}
+                  className={cn('h-1 bg-gradient-to-r', toneClasses(stat.color).gradient)}
                 />
                 <CardContent className="p-3 md:p-4">
                   <div className="flex items-center gap-2 md:gap-3">
                     <div
                       className={cn(
                         'p-2 md:p-2.5 rounded-lg md:rounded-xl border shrink-0',
-                        `bg-${stat.color}/10 border-${stat.color}/30`,
+                        toneClasses(stat.color).bg10,
+                        toneClasses(stat.color).border30,
                       )}
                     >
-                      <stat.icon className={cn('w-4 h-4 md:w-5 md:h-5', `text-${stat.color}`)} />
+                      <stat.icon className={cn('w-4 h-4 md:w-5 md:h-5', toneClasses(stat.color).text)} />
                     </div>
                     <div className="min-w-0">
-                      <p className={cn('text-lg md:text-2xl font-bold', `text-${stat.color}`)}>
+                      <p className={cn('text-lg md:text-2xl font-bold', toneClasses(stat.color).text)}>
                         {stat.value}
                       </p>
                       <p className="text-xs md:text-xs text-muted-foreground truncate">

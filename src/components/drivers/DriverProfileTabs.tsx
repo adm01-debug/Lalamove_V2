@@ -11,6 +11,7 @@ import { useDriverIncidents } from '@/hooks/useIncidents';
 import { useLatestDriverEvaluation } from '@/hooks/useDriverEvaluations';
 import { QueryState } from '@/components/ui/query-state';
 import { severityConfig, typeIcons, typeLabels } from '@/pages/incidents/incidentLabels';
+import { toneClasses } from '@/lib/toneClasses';
 
 interface TabContentProps {
   driver: DriverWithIncidents;
@@ -107,8 +108,8 @@ export function OverviewTab({ driver, completionRate, failureRate }: TabContentP
           <motion.div key={stat.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.05 }}>
             <Card variant="glass" className="overflow-hidden">
               <CardContent className="p-4">
-                <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center mb-3", `bg-${stat.color}/10`)}>
-                  <stat.icon className={cn("w-5 h-5", `text-${stat.color}`)} />
+                <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center mb-3", toneClasses(stat.color).bg10)}>
+                  <stat.icon className={cn("w-5 h-5", toneClasses(stat.color).text)} />
                 </div>
                 <p className="text-2xl font-bold text-foreground">
                   {stat.value}{stat.suffix && <span className="text-sm text-muted-foreground">{stat.suffix}</span>}

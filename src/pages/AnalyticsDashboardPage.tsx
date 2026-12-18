@@ -45,6 +45,7 @@ import {
 import { toast } from 'sonner';
 import { useAnalyticsData } from '@/hooks/useAnalyticsData';
 import { exportToCSV, exportToJSON, exportToPDFText } from '@/lib/exportUtils';
+import { toneClasses } from '@/lib/toneClasses';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -286,9 +287,9 @@ export default function AnalyticsDashboardPage() {
                       )}
                     </div>
                     <div
-                      className={`w-12 h-12 rounded-xl bg-${stat.color}/10 flex items-center justify-center`}
+                      className={`w-12 h-12 rounded-xl flex items-center justify-center ${toneClasses(stat.color).bg10}`}
                     >
-                      <stat.icon className={`w-6 h-6 text-${stat.color}`} />
+                      <stat.icon className={`w-6 h-6 ${toneClasses(stat.color).text}`} />
                     </div>
                   </div>
                 </CardContent>

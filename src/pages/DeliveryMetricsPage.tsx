@@ -10,6 +10,7 @@ import {
   XAxis, YAxis, Tooltip, CartesianGrid, Area, AreaChart, Legend
 } from 'recharts';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { TONE_CLASSES } from '@/lib/toneClasses';
 
 const STATUS_COLORS: Record<string, string> = {
   COMPLETED: 'hsl(var(--success))', CANCELLED: 'hsl(var(--destructive))',
@@ -129,8 +130,8 @@ export function DeliveryMetricsPage() {
           { icon: XCircle, label: 'Cancelados Hoje', value: dm?.todayCancelled || 0, color: 'destructive', border: 'border-destructive/30' },
         ].map(s => (
           <Card key={s.label} className={`glass-card ${s.border}`}><CardContent className="flex items-center gap-4 p-6">
-            <div className={`p-3 rounded-xl bg-${s.color}/20`}><s.icon className={`w-8 h-8 text-${s.color}`} /></div>
-            <div><p className="text-sm text-muted-foreground">{s.label}</p><p className={`text-3xl font-bold text-${s.color}`}>{s.value}</p></div>
+            <div className={`p-3 rounded-xl ${TONE_CLASSES[s.color as keyof typeof TONE_CLASSES]?.bg20 ?? TONE_CLASSES.muted.bg20}`}><s.icon className={`w-8 h-8 ${TONE_CLASSES[s.color as keyof typeof TONE_CLASSES]?.text ?? TONE_CLASSES.muted.text}`} /></div>
+            <div><p className="text-sm text-muted-foreground">{s.label}</p><p className={`text-3xl font-bold ${TONE_CLASSES[s.color as keyof typeof TONE_CLASSES]?.text ?? TONE_CLASSES.muted.text}`}>{s.value}</p></div>
           </CardContent></Card>
         ))}
       </div>

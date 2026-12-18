@@ -27,11 +27,11 @@ interface DriverProfileModalProps {
 }
 
 const statusConfig: Record<DriverStatus, { label: string; variant: 'success' | 'warning' | 'destructive' | 'glow-success' | 'glow-destructive'; color: string }> = {
-  APPROVED: { label: 'Aprovado', variant: 'success', color: 'success' },
-  PENDING_APPROVAL: { label: 'Pendente', variant: 'warning', color: 'warning' },
-  BLOCKED: { label: 'Bloqueado', variant: 'destructive', color: 'destructive' },
-  WHITELIST: { label: 'Whitelist', variant: 'glow-success', color: 'success' },
-  BLACKLIST: { label: 'Blacklist', variant: 'glow-destructive', color: 'destructive' },
+  APPROVED: { label: 'Aprovado', variant: 'success', color: 'bg-success' },
+  PENDING_APPROVAL: { label: 'Pendente', variant: 'warning', color: 'bg-warning' },
+  BLOCKED: { label: 'Bloqueado', variant: 'destructive', color: 'bg-destructive' },
+  WHITELIST: { label: 'Whitelist', variant: 'glow-success', color: 'bg-success' },
+  BLACKLIST: { label: 'Blacklist', variant: 'glow-destructive', color: 'bg-destructive' },
 };
 
 const vehicleLabels: Record<string, string> = {
@@ -79,7 +79,7 @@ export function DriverProfileModal({ driver: driverDaLista, open, onOpenChange, 
                     {driver.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
                   </div>
                 )}
-                <div className={cn("absolute -bottom-2 -right-2 p-2 rounded-xl border-2 border-card shadow-lg", `bg-${status.color}`)}>
+                <div className={cn("absolute -bottom-2 -right-2 p-2 rounded-xl border-2 border-card shadow-lg", status.color)}>
                   {driver.status === 'APPROVED' && <CheckCircle2 className="w-4 h-4 text-white" />}
                   {driver.status === 'PENDING_APPROVAL' && <Clock className="w-4 h-4 text-white" />}
                   {driver.status === 'BLOCKED' && <Ban className="w-4 h-4 text-white" />}
