@@ -1,17 +1,12 @@
-// Etapa 029 (A-014): `DELETE /v3/orders/{id}` responde 204 (null body status).
 // Construir `new Response(corpo, {status: 204})` LANÇA, e o catch devolvia 500
 // "Internal server error" DEPOIS de o pedido já ter sido cancelado na Lalamove.
 // O front via erro e o operador cancelava de novo / abria suporte.
+//
+// J-03: antes este arquivo reimplementava a regra (`statusDaBorda` copiada) e
+// procurava a string no fonte — passava mesmo com a borda quebrada. Agora ele
+// importa a função que o `index.ts` de fato usa.
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-
-const fonte = await Deno.readTextFile(
-  new URL("./index.ts", import.meta.url),
-);
-
-/** Mesma regra da borda em index.ts: 204 nunca chega ao construtor como status. */
-function statusDaBorda(statusDoUpstream: number | undefined): number {
-  return statusDoUpstream === 204 ? 200 : (statusDoUpstream || 200);
-}
+import { statusDaBorda } from "./borda.ts";
 
 Deno.test("runtime: 204 com corpo lanca (a causa raiz continua valendo)", () => {
   let lancou = false;
@@ -43,9 +38,10 @@ Deno.test("borda: erro real (404/422/500) nao e mascarado", () => {
   assertEquals(statusDaBorda(undefined), 200);
 });
 
-Deno.test("index.ts: a normalizacao do 204 continua na borda e nao foi removida", () => {
+Deno.test("index.ts usa a borda extraida (nao voltou a copiar a regra)", async () => {
+  const fonte = await Deno.readTextFile(new URL("./index.ts", import.meta.url));
   assert(
-    fonte.includes("status: result.status === 204 ? 200 : (result.status || 200)"),
+    fonte.includes("status: statusDaBorda(result.status)"),
     "a borda voltou a propagar 204 com corpo — o cancelamento volta a responder 500 depois de cancelar",
   );
 });

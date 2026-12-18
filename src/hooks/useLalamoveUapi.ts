@@ -347,10 +347,54 @@ export function useUapiCoupons(page = 1) {
   });
 }
 
+/**
+ * B-EDGE-04: resultado imediato de uma escrita que o gateway recusa ao servidor.
+ * `queued` significa "registrado"; o coletor executa dentro da página autenticada
+ * no próximo ciclo e o desfecho aparece em `useUapiWriteQueue`.
+ */
+export interface UapiEscritaEnfileirada {
+  queued?: boolean;
+  queue_id?: number;
+  action?: string;
+  ret?: number;
+}
+
+export interface UapiWriteQueueItem {
+  id: number;
+  action: string;
+  status: 'pendente' | 'processando' | 'feito' | 'falhou';
+  error: string | null;
+  created_at: string;
+  processed_at: string | null;
+}
+
+/**
+ * Pedidos de escrita recentes, para a tela dizer em que pé está o que o
+ * operador pediu. Sem isso o botão volta a mentir — só que ao contrário.
+ */
+export function useUapiWriteQueue() {
+  return useQuery<UapiWriteQueueItem[]>({
+    queryKey: [...qk.uapi.all(), 'write-queue'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('lalamove_uapi_write_queue')
+        .select('id, action, status, error, created_at, processed_at')
+        .order('created_at', { ascending: false })
+        .limit(10);
+      if (error) throw new Error(error.message);
+      return (data ?? []) as UapiWriteQueueItem[];
+    },
+    // O coletor roda a cada 30 min: atualizar a cada minuto basta e evita
+    // rajada de consulta no painel aberto o dia inteiro.
+    refetchInterval: 60_000,
+  });
+}
+
 export function useExchangeCoupon() {
   const qc = useQueryClient();
-  return useMutation<unknown, UapiError, string>({
-    mutationFn: (code: string) => invokeUapi('exchange-coupon', { code: code.trim() }),
+  return useMutation<UapiEscritaEnfileirada, UapiError, string>({
+    mutationFn: (code: string) =>
+      invokeUapi<UapiEscritaEnfileirada>('exchange-coupon', { code: code.trim() }),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: qk.uapi.all() });
       void qc.invalidateQueries({ queryKey: qk.uapi.all() });
@@ -444,12 +488,12 @@ export interface FleetMutationInput {
 
 export function useFleetMutation() {
   const qc = useQueryClient();
-  return useMutation<unknown, UapiError, FleetMutationInput>({
+  return useMutation<UapiEscritaEnfileirada, UapiError, FleetMutationInput>({
     mutationFn: ({ driverFid, action }) =>
-      invokeUapi(action === 'add' || action === 'remove' ? 'favorite-driver' : 'block-driver', {
-        driver_fid: driverFid,
-        driver_action: action,
-      }),
+      invokeUapi<UapiEscritaEnfileirada>(
+        action === 'add' || action === 'remove' ? 'favorite-driver' : 'block-driver',
+        { driver_fid: driverFid, driver_action: action },
+      ),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: qk.uapi.all() });
     },

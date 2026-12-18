@@ -7,6 +7,10 @@ import {
   resolveContractVersion,
 } from "../_shared/contract.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { comPrazo, TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
+
+/** Leitura paginada no banco de origem com prazo por pagina. */
+const fetchComPrazo = comPrazo(fetch, TIMEOUT_MEDIO_MS);
 
 /**
  * Espelha os cadastros do Singu_V2 (empresas, contatos, transportadoras e
@@ -116,7 +120,8 @@ async function fetchAll<T>(
   const filtro = softDelete ? "&deleted_at=is.null" : "";
   const pagina = async (from: number): Promise<T[]> => {
     const query = `${url}/rest/v1/${table}?select=${select}${filtro}&order=id&limit=${PAGE}&offset=${from}`;
-    const res = await fetch(query, {
+    // Etapa 183/B-EDGE-27: uma pagina travada prendia as CONCORRENCIA do lote.
+    const res = await fetchComPrazo(query, {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
     });
     if (!res.ok) {

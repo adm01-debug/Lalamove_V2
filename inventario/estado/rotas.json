@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 17,
     "itens_de_menu": 48,
-    "hooks_distintos": 219,
+    "hooks_distintos": 220,
     "problemas": 0
   },
   "rotas": [
@@ -432,7 +432,8 @@
       "buckets": [],
       "edges": [
         "login-guard",
-        "passkey-login"
+        "passkey-login",
+        "passkey-register"
       ],
       "rpcs": [
         "check_login_lockout_v2",
@@ -440,8 +441,7 @@
         "upsert_runtime_error"
       ],
       "tabelas": [
-        "user_passkeys",
-        "webauthn_challenges"
+        "user_passkeys"
       ],
       "imports_quebrados": []
     },
@@ -1278,8 +1278,12 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 30,
       "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.tsx"
+        },
         {
           "nome": "useDownloadReceipt",
           "arquivo": "src/hooks/useLalamoveUapi.ts"
@@ -1301,6 +1305,10 @@
           "arquivo": "src/hooks/useLalamoveConfig.ts"
         },
         {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
+        },
+        {
           "nome": "useUapiCoupons",
           "arquivo": "src/hooks/useLalamoveUapi.ts"
         },
@@ -1315,6 +1323,10 @@
         {
           "nome": "useUapiWalletStatement",
           "arquivo": "src/hooks/useLalamoveUapi.ts"
+        },
+        {
+          "nome": "useUapiWriteQueue",
+          "arquivo": "src/hooks/useLalamoveUapi.ts"
         }
       ],
       "buckets": [],
@@ -1322,8 +1334,18 @@
         "check-external-api",
         "lalamove-uapi"
       ],
-      "rpcs": [],
-      "tabelas": [],
+      "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
+        "get_user_permissions",
+        "upsert_runtime_error"
+      ],
+      "tabelas": [
+        "lalamove_uapi_write_queue",
+        "permissions",
+        "role_permissions",
+        "user_roles"
+      ],
       "imports_quebrados": []
     },
     {
@@ -2417,7 +2439,8 @@
       "buckets": [],
       "edges": [
         "mfa-session-log",
-        "passkey-login"
+        "passkey-login",
+        "passkey-register"
       ],
       "rpcs": [
         "admin_assign_user_role",
@@ -2435,8 +2458,7 @@
         "rate_limit_logs",
         "role_permissions",
         "user_passkeys",
-        "user_roles",
-        "webauthn_challenges"
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -3312,6 +3334,7 @@
         "/drivers",
         "/error-monitoring",
         "/ip-whitelist",
+        "/lalamove-operacoes",
         "/mfa-enroll",
         "/mfa-verify",
         "/permissions",
@@ -4102,6 +4125,7 @@
         "/drivers",
         "/error-monitoring",
         "/ip-whitelist",
+        "/lalamove-operacoes",
         "/permissions",
         "/profile",
         "/rate-limiting",
@@ -4394,6 +4418,12 @@
       ]
     },
     "useUapiWalletStatement": {
+      "arquivo": "src/hooks/useLalamoveUapi.ts",
+      "rotas": [
+        "/lalamove-operacoes"
+      ]
+    },
+    "useUapiWriteQueue": {
       "arquivo": "src/hooks/useLalamoveUapi.ts",
       "rotas": [
         "/lalamove-operacoes"
