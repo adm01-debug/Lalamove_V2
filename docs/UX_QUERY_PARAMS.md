@@ -104,6 +104,8 @@ Cada tela valida a própria lista de abas; valor desconhecido cai na primeira:
 | `/contacts` | `tipo` | `all` ou tipo de contato |
 | `/notification-history` | `canal` | `ALL` ou canal válido |
 | `/notification-history` | `status` | `ALL` ou status de envio válido |
+| `/reports` | `periodo` | `7` (padrão), `14`, `30`, `60`, `90` |
+| `/analytics` | `periodo` | `7` (padrão), `14`, `30`, `90` |
 
 ## Testes
 
