@@ -19,8 +19,8 @@ import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/u
 import { usePrefetch } from '@/hooks/usePrefetch';
 import { usePermissions } from '@/hooks/usePermissions';
 import { getHighestRole, meetsRole, type AppRole } from '@/lib/roles';
-import { menuCategories } from './sidebar-config';
 import { destinoDeVoltar, rotaAtiva } from '@/routes/route-config';
+import { moreMenuItems, requiredRoleFor, type MoreMenuItem } from './more-menu-items';
 import { acaoPrimariaDaRota } from '@/routes/acoes-primarias';
 import { useNavigationHistory, useOverlayRegistrado, useOverlayStack } from '@/hooks/navegacao';
 import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
@@ -34,50 +34,6 @@ interface NavItem {
   critical?: boolean;
   requiredRole?: AppRole;
 }
-
-// Etapa 258 (M-134): o drawer mobile tinha a sua própria tabela de itens e
-// mostrava Aprovações, Webhooks, Regras de Risco e Configurações para todo
-// mundo. Agora `requiredRole` de cada item vem da fonte única
-// (sidebar-config), por path, e a lista só é montada depois do filtro de papel.
-const roleByPath: Record<string, AppRole | undefined> = (() => {
-  const map: Record<string, AppRole | undefined> = {};
-  for (const category of menuCategories) {
-    for (const item of category.items) {
-      const role = item.requiredRole ?? category.requiredRole;
-      if (role) map[item.path] = role;
-    }
-  }
-  return map;
-})();
-
-const requiredRoleFor = (path: string, fallback?: AppRole): AppRole | undefined =>
-  roleByPath[path] ?? fallback;
-
-interface MoreMenuItem {
-  id: string;
-  label: string;
-  requiredRole?: AppRole;
-  icon: React.ElementType;
-  path: string;
-  category: string;
-}
-
-/**
- * UX-007 (item 138): a gaveta "Mais" tinha tabela propria e escondia 12 telas do
- * menu (Operacoes Lalamove, Contatos, Mapa ao Vivo...). Agora ela e derivada da
- * fonte unica: tudo que esta no `sidebar-config` entra, com o rotulo, o icone e o
- * papel de la — nova tela no menu aparece no celular sem tocar neste arquivo.
- */
-export const moreMenuItems: MoreMenuItem[] = menuCategories.flatMap((category) =>
-  category.items.map((item) => ({
-    id: item.id,
-    label: item.label,
-    icon: item.icon,
-    path: item.path,
-    category: category.label,
-    requiredRole: requiredRoleFor(item.path, item.requiredRole ?? category.requiredRole),
-  })),
-);
 
 export function MobileBottomNav() {
   const location = useLocation();
