@@ -1,6 +1,11 @@
-import { Clock, Star, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import type React from "react";
-import { ALIASES_DE_ROTA, rotaPorPath } from "@/routes/route-config";
+import {
+  ALIASES_DE_ROTA,
+  ROTULOS_DE_ACAO_RAPIDA,
+  acoesRapidasDePath,
+  rotaPorPath,
+} from "@/routes/route-config";
 
 export interface BreadcrumbItem {
   label: string;
@@ -36,12 +41,24 @@ export const sectionConfig: Record<string, { label: string; color: string }> = {
   "Mais": { label: "Mais", color: "bg-muted text-muted-foreground" },
 };
 
-export const pageQuickActions: Record<string, Array<{ label: string; path: string; icon: React.ComponentType<{ className?: string }> }>> = {
-  "drivers": [{ label: "Aprovações Pendentes", path: "/approvals", icon: Clock }, { label: "Avaliações", path: "/evaluations", icon: Star }],
-  "orders": [{ label: "Mapa ao Vivo", path: "/map", icon: ExternalLink }, { label: "Métricas", path: "/delivery-metrics", icon: ExternalLink }],
-  "alerts": [{ label: "Configurar Alertas", path: "/alert-configurations", icon: ExternalLink }, { label: "Histórico", path: "/notification-history", icon: Clock }],
-  "approvals": [{ label: "Motoristas", path: "/drivers", icon: ExternalLink }, { label: "Regras de Risco", path: "/risk-rules", icon: ExternalLink }],
-};
+export interface PageQuickAction {
+  label: string;
+  path: string;
+  icon: React.ElementType;
+}
+
+/**
+ * Item 617: acoes rapidas da trilha derivadas do route-config (rotas irmas),
+ * em vez do record manual por segmento. `/drivers` e `/orders` declaram o
+ * parentesco de negocio em `PAIS_DOS_ATALHOS`.
+ */
+export function pageQuickActions(pathname: string): PageQuickAction[] {
+  return acoesRapidasDePath(pathname).map((rota) => ({
+    label: ROTULOS_DE_ACAO_RAPIDA[rota.path] ?? rota.label,
+    path: rota.path,
+    icon: rota.icon ?? ExternalLink,
+  }));
+}
 
 /**
  * Item 616 (UX-045): o selo da secao so entra quando a trilha ainda nao disse a

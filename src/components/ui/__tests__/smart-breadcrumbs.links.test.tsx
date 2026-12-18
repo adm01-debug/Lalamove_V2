@@ -2,30 +2,15 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { pageQuickActions } from '@/components/ui/breadcrumb-config';
 
 vi.mock('@/hooks/usePermissions', () => ({
   usePermissions: () => ({ userRoles: [{ role: 'admin', is_active: true, expires_at: null }] }),
 }));
 
 // Item 614: telas de 1o nivel nao mostram mais a trilha; os atalhos rapidos sao
-// testados em rotas com tela-pai, com a mesma config de acoes do app.
-vi.mock('@/components/ui/breadcrumb-config', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../breadcrumb-config')>();
-  return {
-    ...actual,
-    pageQuickActions: {
-      'risk-rules': [
-        { label: 'Aprovações Pendentes', path: '/approvals', icon: actual.pageQuickActions.drivers[0].icon },
-        { label: 'Avaliações', path: '/evaluations', icon: actual.pageQuickActions.drivers[1].icon },
-      ],
-      'delivery-metrics': [
-        { label: 'Mapa ao Vivo', path: '/map', icon: actual.pageQuickActions.orders[0].icon },
-        { label: 'Métricas', path: '/delivery-metrics', icon: actual.pageQuickActions.orders[1].icon },
-      ],
-    },
-  };
-});
-
+// testados em rotas com tela-pai. Item 617: as acoes agora sao derivadas das
+// rotas irmas no route-config, sem record manual por segmento.
 import SmartBreadcrumbs from '../smart-breadcrumbs';
 
 /**
@@ -45,19 +30,34 @@ function montar(rota: string) {
 describe('acoes rapidas da trilha de navegacao (UX-094)', () => {
   it('acao rapida e link com href', () => {
     montar('/risk-rules');
-    const acao = screen.getByText('Aprovações Pendentes').closest('a');
+    const acao = screen.getByText('Motoristas').closest('a');
     expect(acao, 'a trilha precisa aparecer para a acao rapida renderizar').not.toBeNull();
-    expect(acao?.getAttribute('href')).toBe('/approvals');
+    expect(acao?.getAttribute('href')).toBe('/drivers');
   });
 
-  it('toda acao rapida da rota vira link', () => {
+  it('tela de metricas tem como atalho a tela irma de mapa', () => {
     montar('/delivery-metrics');
-    for (const [rotulo, destino] of [
-      ['Mapa ao Vivo', '/map'],
-      ['Métricas', '/delivery-metrics'],
-    ]) {
-      const alvos = screen.getAllByText(rotulo).map((el) => el.closest('a')).filter(Boolean);
-      expect(alvos.some((a) => a?.getAttribute('href') === destino), rotulo).toBe(true);
-    }
+    const alvos = screen.getAllByText('Mapa ao Vivo').map((el) => el.closest('a')).filter(Boolean);
+    expect(alvos.some((a) => a?.getAttribute('href') === '/live-map')).toBe(true);
+  });
+});
+
+describe('acoes rapidas derivadas das rotas irmas (item 617)', () => {
+  it.each([
+    ['/drivers', [['Aprovações Pendentes', '/approvals'], ['Avaliações', '/evaluations']]],
+    ['/orders', [['Mapa ao Vivo', '/live-map'], ['Métricas', '/delivery-metrics']]],
+    ['/alerts', [['Configurar Alertas', '/alert-configurations'], ['Histórico', '/notification-history']]],
+    ['/approvals', [['Motoristas', '/drivers'], ['Regras de Risco', '/risk-rules']]],
+  ])('a tela %s mostra os atalhos esperados', (rota, esperado) => {
+    expect(pageQuickActions(rota).map((a) => [a.label, a.path])).toEqual(esperado);
+  });
+
+  it('tela de menu sem irma de negocio nao ganha atalho', () => {
+    expect(pageQuickActions('/incidents')).toEqual([]);
+  });
+
+  it('telas irmas de configuracao ganham atalho entre si', () => {
+    const caminhos = pageQuickActions('/settings/maps').map((a) => a.path);
+    expect(caminhos).toContain('/settings/lalamove');
   });
 });
