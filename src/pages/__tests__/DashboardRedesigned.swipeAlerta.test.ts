@@ -20,7 +20,7 @@ describe('item 730 — swipe do alerta abre o item', () => {
   });
 
   it('abre o pedido pelo deep link canonico quando o alerta tem orderId', () => {
-    expect(fonte).toContain('/orders?highlight=${alert.orderId}');
-    expect(fonte).toContain('/alerts?highlight=${alert.id}');
+    expect(fonte).toContain('linkDoPedido(alert.orderId)');
+    expect(fonte).toContain('linkDoAlerta(alert.id)');
   });
 });

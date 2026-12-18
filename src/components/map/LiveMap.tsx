@@ -1,3 +1,5 @@
+import { useEffect, type Dispatch, type SetStateAction } from 'react';
+import { useInRouterContext, useSearchParams } from 'react-router-dom';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import './liveMap.css';
 import { MapSearchPanel } from './MapSearchPanel';
@@ -35,6 +37,44 @@ interface LiveMapProps {
   statusFilter?: StatusFilter;
 }
 
+/**
+ * Item 511 (etapa 162): `/live-map?motorista=<driver_id>` abre o mapa ja com
+ * o motorista do link selecionado. O tracking chega depois do load, entao o
+ * efeito espera `trackingData`; o parametro so e consumido uma vez para o
+ * operador poder clicar outro motorista sem ser puxado de volta. Fica fora do
+ * corpo do LiveMap para o mapa continuar renderizavel sem Router (testes).
+ */
+function MotoristaDaUrl({
+  trackingData,
+  setSelectedId,
+  setIsFollowing,
+}: {
+  trackingData: ReadonlyArray<{ id: string; driver_id?: string | null }>;
+  setSelectedId: Dispatch<SetStateAction<string | null>>;
+  setIsFollowing: Dispatch<SetStateAction<boolean>>;
+}) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const motoristaDaUrl = searchParams.get('motorista');
+  useEffect(() => {
+    if (!motoristaDaUrl) return;
+    const doMotorista = trackingData.find(
+      (t) => t.driver_id === motoristaDaUrl || t.id === motoristaDaUrl,
+    );
+    if (!doMotorista) return;
+    setSelectedId(doMotorista.id);
+    setIsFollowing(true);
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete('motorista');
+        return next;
+      },
+      { replace: true },
+    );
+  }, [motoristaDaUrl, trackingData, setSelectedId, setIsFollowing, setSearchParams]);
+  return null;
+}
+
 export function LiveMap({
   className = '',
   showControls = true,
@@ -65,6 +105,10 @@ export function LiveMap({
   } = state;
 
   const view = useLiveMapView({ state, vehicleFilter, statusFilter });
+
+  // O parametro so existe dentro do Router (producao e testes com MemoryRouter).
+
+  const emRouter = useInRouterContext();
 
   useMapLayers({
     state,
@@ -106,6 +150,13 @@ export function LiveMap({
     <div
       className={`relative rounded-xl overflow-hidden border border-border/50 shadow-2xl group/map-container ${className}`}
     >
+      {emRouter && (
+        <MotoristaDaUrl
+          trackingData={view.trackingData}
+          setSelectedId={setSelectedId}
+          setIsFollowing={setIsFollowing}
+        />
+      )}
       <LiveMapMetricsHud
         trackingData={view.trackingData}
         offRouteAlerts={view.offRouteAlerts}
