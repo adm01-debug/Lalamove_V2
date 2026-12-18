@@ -13,6 +13,7 @@ import { Header } from '@/components/layout/Header';
 import { useAccessibility, SkipLink, useAnnounce } from '@/hooks/useAccessibility';
 import { useContextualHints } from '@/hooks/useContextualHints';
 import { useAcessibilidadeDeRota } from '@/hooks/useFocoDeRota';
+import { useSincroniaEntreAbas } from '@/hooks/useSincroniaEntreAbas';
 import { FloatingActionButton, FloatingActionButtonRef } from '@/components/ui/floating-action-button';
 import { KeyboardShortcutsModal } from '@/components/ui/keyboard-shortcuts-modal';
 import { useActiveAlerts, useAlertsRealtimeSubscription } from '@/hooks/useActiveAlerts';
@@ -63,6 +64,7 @@ function AppLayoutInterno() {
   // Initialize accessibility and contextual hints
   useAccessibility();
   useContextualHints();
+  useSincroniaEntreAbas();
   const { announce } = useAnnounce();
   useAcessibilidadeDeRota(
     location.pathname,

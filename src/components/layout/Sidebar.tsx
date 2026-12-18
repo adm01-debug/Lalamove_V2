@@ -44,6 +44,7 @@ import { useSidebarCountsRealtime } from '@/hooks/useRealtimeSubscriptions';
 import { BounceBadge } from '@/components/ui/micro-interactions';
 import { getDisplayName, getDisplayInitials } from '@/lib/user-display';
 import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
+import { assinarUi, publicarUi } from '@/lib/uiChannel';
 
 export function Sidebar() {
   const location = useLocation();
@@ -51,6 +52,15 @@ export function Sidebar() {
   const { theme, toggleTheme } = useTheme();
   const { getPrefetchProps } = usePrefetch();
   const [collapsed, setCollapsed] = useState(false);
+  // Item 509 (UX-157): recolher/expandir o menu em uma aba vale para as outras.
+  useEffect(() => assinarUi((evento) => {
+    if (evento.tipo === 'menu-lateral') setCollapsed(evento.collapsed);
+  }), []);
+  const alternarMenuLateral = () => {
+    const proximo = !collapsed;
+    setCollapsed(proximo);
+    publicarUi({ tipo: 'menu-lateral', collapsed: proximo });
+  };
   const [openCategories, setOpenCategories] = useState<string[]>(['main']);
   const { userRoles } = usePermissions();
   const userRole = getHighestRole(userRoles);
@@ -349,7 +359,7 @@ export function Sidebar() {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => setCollapsed(!collapsed)}
+                onClick={alternarMenuLateral}
                 aria-expanded={!collapsed}
                 aria-label={collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'}
                 className="w-full justify-center bg-secondary/30 hover:bg-secondary/50 rounded-lg"

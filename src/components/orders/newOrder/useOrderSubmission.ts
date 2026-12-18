@@ -7,6 +7,7 @@ import { parseOrderError } from '@/lib/orderErrors';
 import { mensagemDeErro, parseEdgeError } from '@/lib/edge-error';
 import { isValidPhoneKind } from '@/lib/masks';
 import { stopCoordinates } from './constantes';
+import { publicarUi } from '@/lib/uiChannel';
 import type {
   NewOrderFormState,
   PriceChange,
@@ -343,6 +344,12 @@ export function useOrderSubmission({
       setStep('done');
       setPriceChange(null);
       toast.success('Pedido criado com sucesso na Lalamove!');
+      // Item 509 (UX-157): avisa as outras abas para recarregarem a lista.
+      const pedidoCriado = (response?.data?.data ?? response?.data) as { orderId?: unknown } | undefined;
+      publicarUi({
+        tipo: 'pedido-criado',
+        lalamoveId: typeof pedidoCriado?.orderId === 'string' ? pedidoCriado.orderId : null,
+      });
 
       // Salva/atualiza contatos reutilizáveis (dedup por telefone E.164).
       const senderAceito = isValidPhoneKind(senderPhoneValidation, 'landline');
