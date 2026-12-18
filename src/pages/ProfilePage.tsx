@@ -1,5 +1,6 @@
 import { useState, useEffect, useId } from 'react';
 import { logger } from '@/utils/logger';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
 import { Badge } from '@/components/ui/badge';
@@ -134,8 +135,7 @@ function ProfilePage() {
           <User className="w-6 h-6 text-white" />
         </div>
         <div>
-          <h1 className="text-3xl font-bold">Meu Perfil</h1>
-          <p className="text-muted-foreground">Informações da sua conta e permissões</p>
+          <PageHeader titulo="Meu Perfil" descricao="Informações da sua conta e permissões" />
         </div>
       </div>
 

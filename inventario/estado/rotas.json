@@ -605,7 +605,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 13,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useContacts",
@@ -1269,7 +1269,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1358,7 +1358,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 6,
       "hooks": [
         {
           "nome": "useLalamoveQuota",
@@ -2019,7 +2019,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useAchievementsSystem",
@@ -2939,7 +2939,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 9,
       "hooks": [
         {
           "nome": "useSLOMetrics",
