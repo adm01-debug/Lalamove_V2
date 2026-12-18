@@ -81,6 +81,27 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
     sairPara(path);
   };
 
+  // UX-114: navegar a gaveta com as setas e Home/End, sem tabular item a item.
+  // O handler fica em cada link/botao (nao no <nav>) para nao sequestrar teclas
+  // de outros controles e nao violar a regra jsx-a11y de elemento interativo.
+  const aoTeclarNoMenu = (e: React.KeyboardEvent<HTMLElement>) => {
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+    const nav = e.currentTarget.closest('nav');
+    if (!nav) return;
+    const focaveis = Array.from(
+      nav.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+    );
+    if (focaveis.length === 0) return;
+    const atual = focaveis.indexOf(document.activeElement as HTMLElement);
+    let proximo: number;
+    if (e.key === 'Home') proximo = 0;
+    else if (e.key === 'End') proximo = focaveis.length - 1;
+    else if (e.key === 'ArrowDown') proximo = atual < 0 ? 0 : (atual + 1) % focaveis.length;
+    else proximo = atual < 0 ? focaveis.length - 1 : (atual - 1 + focaveis.length) % focaveis.length;
+    e.preventDefault();
+    focaveis[proximo].focus();
+  };
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="left" className="w-[85vw] max-w-[320px] p-0 bg-background/95 backdrop-blur-xl">
@@ -115,11 +136,13 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
                   open={isOpen}
                   onOpenChange={() => toggleCategory(category.id)}
                 >
-                  <CollapsibleTrigger className={cn(
-                    "w-full flex items-center gap-2 px-3 py-2.5 rounded-lg transition-all touch-manipulation",
-                    "text-muted-foreground active:bg-secondary/70",
-                    hasActiveItem && "text-foreground font-medium bg-secondary/30"
-                  )}>
+                  <CollapsibleTrigger
+                    onKeyDown={aoTeclarNoMenu}
+                    className={cn(
+                      "w-full flex items-center gap-2 px-3 py-2.5 rounded-lg transition-all touch-manipulation",
+                      "text-muted-foreground active:bg-secondary/70",
+                      hasActiveItem && "text-foreground font-medium bg-secondary/30"
+                    )}>
                     <CategoryIcon className="w-4 h-4" />
                     <span className="flex-1 text-left text-sm font-medium">{category.label}</span>
                     <ChevronDown
@@ -148,6 +171,7 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
                               evento.preventDefault();
                               handleNavigation(item.path);
                             }}
+                            onKeyDown={aoTeclarNoMenu}
                             aria-current={active ? 'page' : undefined}
                             className={cn(
                               "flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all touch-manipulation min-h-[44px] active:scale-[0.98] motion-reduce:transition-none",

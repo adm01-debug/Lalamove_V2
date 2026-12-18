@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render } from '@testing-library/react';
+import { render, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 vi.mock('@/hooks/usePermissions', () => ({
@@ -58,5 +58,25 @@ describe('ux-055 - a barra inferior declara aria-current', () => {
     const marcados = marcar(container);
     expect(marcados.length).toBe(1);
     expect(marcados[0].textContent ?? '').toContain('Pedidos');
+  });
+});
+// UX-114: os atalhos do menu "Mais" tambem sao links reais (abrem em nova aba).
+describe('ux-114 - atalhos do menu Mais sao links', () => {
+  it('o drawer expoe atalhos como <a href> e nao como botao', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <MobileBottomNav />
+      </MemoryRouter>,
+    );
+    const mais = Array.from(document.querySelectorAll('nav button')).find((b) =>
+      (b.textContent ?? '').includes('Mais'),
+    );
+    expect(mais).toBeTruthy();
+    fireEvent.click(mais as HTMLElement);
+    const drawer = document.querySelector('[role="dialog"]');
+    expect(drawer).not.toBeNull();
+    const atalhos = Array.from(drawer!.querySelectorAll('a[href^="/"]'));
+    expect(atalhos.length).toBeGreaterThan(0);
+    expect(drawer!.querySelectorAll('button[aria-current="page"]').length).toBe(0);
   });
 });

@@ -1,4 +1,4 @@
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTransicaoDeRota } from '@/hooks/useTransicaoDeRota';
 import { 
   LayoutDashboard, 
@@ -238,9 +238,14 @@ export function MobileBottomNav() {
                     const active = isActive(item.path);
                     const prefetchHandlers = getPrefetchProps(item.path);
                     return (
-                      <button
+                      <Link
                         key={item.id}
-                        onClick={() => handleNavigation(item.path)}
+                        to={item.path}
+                        onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                          e.preventDefault();
+                          handleNavigation(item.path);
+                        }}
                         aria-current={active ? 'page' : undefined}
                         {...prefetchHandlers}
                         className={cn(
@@ -255,7 +260,7 @@ export function MobileBottomNav() {
                         <span className="text-xs font-medium text-center leading-tight">
                           {item.label}
                         </span>
-                      </button>
+                      </Link>
                     );
                   })}
                 </div>
