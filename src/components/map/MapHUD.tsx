@@ -5,8 +5,11 @@ import { Wifi, Navigation, Shield, Clock, Zap, ExternalLink, Eye, MessageSquare,
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { toast } from 'sonner';
 import { openExternal } from '@/lib/html';
 import { toConversaUrl } from '@/lib/phone';
+import { supabase } from '@/integrations/supabase/client';
+import { logger } from '@/utils/logger';
 import { 
   Tooltip,
   TooltipContent,
@@ -18,6 +21,57 @@ import { formatRouteBadge } from './googleLayers';
 
 /** Acima disso o GPS para de atualizar e o operador precisa saber. */
 const PING_ALERTA_S = 120;
+
+/**
+ * Alerta crítico do HUD — item novo derivado do 734.
+ *
+ * O botão existia desde a "Stage 10" mas não tinha `onClick`: apertar não fazia
+ * nada. O caminho é o mesmo dos outros alertas do sistema — grava em `alerts`
+ * e enfileira a notificação (`send-notification` confere `alert_configurations`
+ * antes de sair), então o alerta aparece no painel e chega em quem a operação
+ * configurou. `alerts` só aceita `alert_type` existente, por isso o tipo do
+ * banco é fixo e o motivo do operador fica em `metadata`.
+ */
+export const TIPO_ALERTA_MANUAL = 'OPERATOR_ATTENTION' as const;
+
+export interface AlertaManualDoHud {
+  type: typeof TIPO_ALERTA_MANUAL;
+  severity: 'CRITICAL';
+  title: string;
+  message: string;
+  metadata: {
+    origem: 'MapHUD';
+    motivo: string | null;
+    disparado_em: string;
+    lat: number;
+    lng: number;
+  };
+}
+
+export function montarAlertaManual(
+  tracking: Pick<TrackingData, 'driver' | 'order' | 'current_latitude' | 'current_longitude'>,
+  motivo: string,
+  agora: Date = new Date(),
+): AlertaManualDoHud {
+  const motorista = tracking.driver?.name || 'Motorista';
+  const pedido = tracking.order?.internal_order_id || tracking.order?.lalamove_id || 'sem pedido';
+  const texto = motivo.trim();
+  return {
+    type: TIPO_ALERTA_MANUAL,
+    severity: 'CRITICAL',
+    title: `Alerta crítico disparado pelo operador — ${pedido}`,
+    message: texto
+      ? `${motorista} (${pedido}): ${texto}`
+      : `${motorista} (${pedido}): alerta crítico disparado manualmente pelo painel.`,
+    metadata: {
+      origem: 'MapHUD',
+      motivo: texto || null,
+      disparado_em: agora.toISOString(),
+      lat: tracking.current_latitude,
+      lng: tracking.current_longitude,
+    },
+  };
+}
 
 interface MapHUDProps {
   selectedTracking: TrackingData | null;
@@ -75,6 +129,54 @@ export function MapHUD({
     if (link) openExternal(link);
   };
 
+  const dispararAlertaCritico = async () => {
+    const motivo = window.prompt('Motivo do alerta crítico (opcional):') ?? '';
+    const rascunho = montarAlertaManual(selectedTracking, motivo);
+    const { data, error } = await supabase
+      .from('alerts')
+      .insert({
+        type: rascunho.type,
+        severity: rascunho.severity,
+        title: rascunho.title,
+        message: rascunho.message,
+        metadata: rascunho.metadata,
+        driver_id: selectedTracking.driver_id || null,
+        order_id: selectedTracking.order_id || null,
+      })
+      .select('id')
+      .single();
+
+    if (error || !data?.id) {
+      logger.error('Falha ao disparar alerta crítico:', error);
+      toast.error('Não foi possível disparar o alerta crítico.');
+      return;
+    }
+
+    // Sem o job, o alerta existe só no painel; avisa o operador em vez de mentir.
+    const { error: filaErro } = await supabase.rpc('add_job', {
+      p_type: 'notification',
+      p_payload: {
+        alert_id: data.id,
+        type: rascunho.type,
+        severity: rascunho.severity,
+        title: rascunho.title,
+        message: rascunho.message,
+        driver_id: selectedTracking.driver_id || null,
+        order_id: selectedTracking.order_id || null,
+      },
+      p_priority: 9,
+      p_max_attempts: 3,
+      p_dedup_key: `notification:${data.id}`,
+      p_metadata: { source: 'MapHUD' },
+    });
+    if (filaErro) {
+      logger.error('Alerta crítico gravado, mas não enfileirado:', filaErro);
+      toast.warning('Alerta registrado no painel, mas a notificação não saiu.');
+      return;
+    }
+    toast.success('Alerta crítico disparado e notificado.');
+  };
+
   return (
     <AnimatePresence>
       <motion.div
@@ -130,7 +232,7 @@ export function MapHUD({
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="secondary" size="icon" className="h-9 w-full bg-destructive/10 hover:bg-destructive/20 border-destructive/20" aria-label={t('map.actions.criticalAlert')}>
+                    <Button variant="secondary" size="icon" className="h-9 w-full bg-destructive/10 hover:bg-destructive/20 border-destructive/20" onClick={dispararAlertaCritico} aria-label={t('map.actions.criticalAlert')}>
                       <AlertTriangle className="w-4 h-4 text-destructive" />
                     </Button>
                   </TooltipTrigger>
