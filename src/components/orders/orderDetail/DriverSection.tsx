@@ -1,12 +1,20 @@
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Phone, User, AlertTriangle, CheckCircle, Loader2, Shield } from 'lucide-react';
+import { Phone, PhoneCall, User, AlertTriangle, CheckCircle, Loader2, Shield } from 'lucide-react';
 import { RiskScoreGauge } from '@/components/dashboard/RiskScoreGauge';
 import type { Order } from './tipos';
+import { toChamadaUrl } from '@/lib/phone';
 import { useDriverEvaluation } from './useDriverEvaluation';
 
 export function DriverSection({ order, hasDriver }: { order: Order; hasDriver: boolean }) {
   const { evaluateDriver, evaluationResult, handleEvaluateDriver } = useDriverEvaluation(order);
+  // Ligar para o motorista sai pela central do Hello (fila, gravacao, historico)
+  // em vez do celular de quem esta na tela. `null` quando o cadastro nao traz um
+  // telefone brasileiro valido — ai o botao nao aparece.
+  const urlChamada = toChamadaUrl(order.driverPhone, {
+    ref: order.internalOrderId || order.lalamoveId,
+    nome: order.driverName,
+  });
 
   return (
     <>
@@ -52,6 +60,17 @@ export function DriverSection({ order, hasDriver }: { order: Order; hasDriver: b
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Phone className="w-3 h-3" />
                   {order.driverPhone}
+                  {urlChamada && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-6 gap-1 px-2 text-xs"
+                      onClick={() => window.open(urlChamada, '_blank', 'noopener,noreferrer')}
+                    >
+                      <PhoneCall className="w-3 h-3" />
+                      Ligar
+                    </Button>
+                  )}
                 </div>
               )}
             </div>

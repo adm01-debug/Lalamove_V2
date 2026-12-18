@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Clock, Phone, Shield, Camera } from 'lucide-react';
 import { toast } from 'sonner';
-import { toConversaUrl } from '@/lib/phone';
+import { toChamadaUrl, toConversaUrl } from '@/lib/phone';
 import type { Order } from './tipos';
 
 /**
@@ -17,6 +17,21 @@ function abrirWhatsAppDoFornecedor(contato: string, pedido?: string | null): voi
   const url = toConversaUrl(contato, `Ola! Falo sobre um pedido em andamento${referencia}.`);
   if (!url) {
     toast.error('Telefone do fornecedor nao e um celular valido — nao da para abrir o WhatsApp.');
+    return;
+  }
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+/**
+ * Ligar sai pela central do Hello: fila, gravacao e historico no sistema, em vez
+ * do celular pessoal de quem atende. Aceita fixo (`toChamadaUrl`), que o
+ * WhatsApp recusa — por isso um fornecedor so com fixo ganha o botao de ligar
+ * mesmo sem o de WhatsApp.
+ */
+function abrirChamadaDoFornecedor(contato: string, pedido?: string | null): void {
+  const url = toChamadaUrl(contato, { ref: pedido ?? null });
+  if (!url) {
+    toast.error('Telefone do fornecedor nao e um numero valido — nao da para abrir a central.');
     return;
   }
   window.open(url, '_blank', 'noopener,noreferrer');
@@ -75,14 +90,24 @@ export function GuardianIntelligenceSection({ order }: { order: Order }) {
                   <Phone className="w-3 h-3 text-muted-foreground" />
                   <span className="text-xs font-medium">Fornecedor: {order.supplierContact}</span>
                 </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-6 text-xs px-2"
-                  onClick={() => abrirWhatsAppDoFornecedor(order.supplierContact!, order.internalOrderId || order.lalamoveId)}
-                >
-                  Contatar via WhatsApp
-                </Button>
+                <div className="flex items-center gap-1">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-6 text-xs px-2"
+                    onClick={() => abrirChamadaDoFornecedor(order.supplierContact!, order.internalOrderId || order.lalamoveId)}
+                  >
+                    Ligar
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-6 text-xs px-2"
+                    onClick={() => abrirWhatsAppDoFornecedor(order.supplierContact!, order.internalOrderId || order.lalamoveId)}
+                  >
+                    Contatar via WhatsApp
+                  </Button>
+                </div>
               </div>
             )}
           </div>
