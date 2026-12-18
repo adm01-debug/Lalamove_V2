@@ -11,6 +11,7 @@ import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto'
 import { MobileSidebar } from '@/components/layout/MobileSidebar';
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { Header } from '@/components/layout/Header';
+import { HeaderActionsProvider } from '@/components/layout/HeaderActionsProvider';
 import { useAccessibility, SkipLink, useAnnounce } from '@/hooks/useAccessibility';
 import { useContextualHints } from '@/hooks/useContextualHints';
 import { useAcessibilidadeDeRota } from '@/hooks/useFocoDeRota';
@@ -294,6 +295,7 @@ function AppLayoutInterno() {
   }
 
   return (
+    <HeaderActionsProvider>
     <div className="flex h-screen overflow-hidden relative">
       {/* Skip Link for keyboard navigation */}
       <SkipLink />
@@ -382,6 +384,7 @@ function AppLayoutInterno() {
       />
 
     </div>
+    </HeaderActionsProvider>
   );
 }
 

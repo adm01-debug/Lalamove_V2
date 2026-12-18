@@ -35,6 +35,8 @@ Divergiu do código → corrija este arquivo no mesmo PR.
   (chaves `lalamove:menu:recolhido` e `lalamove:menu:categorias-abertas`); recolher o menu numa
   aba reflete nas outras via evento `menu-lateral` do `uiChannel`.
 - Atalhos: `src/lib/shortcuts.ts` e `NAVEGACAO_POR_LETRA` (G + letra); `?` abre a ajuda.
+- `useHeaderActions` (`src/components/layout/header-actions-contexto.ts`) registra acoes da tela no canto
+  superior direito do `Header` (`HeaderActionsProvider` no `AppLayout`); limpa no unmount.
 
 ## Botão Voltar e histórico
 

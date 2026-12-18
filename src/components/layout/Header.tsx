@@ -15,6 +15,7 @@ import {
 import { HeaderSearch } from './HeaderSearch';
 import { HeaderNotifications } from './HeaderNotifications';
 import { HeaderUser } from './HeaderUser';
+import { useHeaderActionsLista } from './header-actions-contexto';
 
 /**
  * UX-072: indicador proprio de dados em atualizacao (buscas e gravacoes em
@@ -53,6 +54,7 @@ const themeOptions: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
 export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
   const { mode, setMode, isDark } = useTheme();
   const queryClient = useContext(QueryClientContext);
+  const acoesDaPagina = useHeaderActionsLista();
 
   return (
     <header className="relative flex flex-col border-b border-border/50 bg-background/60 backdrop-blur-xl safe-area-top sticky top-0 z-50">
@@ -148,6 +150,28 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
           {/* Right section: Actions */}
           <div className="flex items-center gap-1.5 md:gap-3 shrink-0">
             {queryClient ? <IndicadorDadosAtualizando /> : null}
+            {acoesDaPagina.length > 0 ? (
+              <div className="flex items-center gap-1.5" data-testid="header-acoes-da-pagina">
+                {acoesDaPagina.map((acao, indice) => {
+                  const Icone = acao.icon;
+                  return (
+                    <Button
+                      key={`${acao.label}-${indice}`}
+                      variant={acao.variant ?? 'default'}
+                      size="sm"
+                      className="px-2.5 sm:px-4"
+                      onClick={acao.onClick}
+                      disabled={acao.disabled}
+                      carregando={acao.carregando}
+                      aria-label={acao.ariaLabel ?? acao.label}
+                    >
+                      {Icone ? <Icone className="w-4 h-4" aria-hidden="true" /> : null}
+                      <span className="hidden sm:inline">{acao.label}</span>
+                    </Button>
+                  );
+                })}
+              </div>
+            ) : null}
             <HeaderSearch />
 
             <HeaderNotifications />
