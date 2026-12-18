@@ -15,6 +15,7 @@ import { cadeiaDeAncestrais, rotaAtiva } from '@/routes/route-config';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useSidebarCounts } from '@/hooks/useSidebarCounts';
 import { useSidebarCountsRealtime } from '@/hooks/useRealtimeSubscriptions';
+import { lerCategoriasAbertas, salvarCategoriasAbertas } from './preferencias-menu';
 
 
 interface MobileSidebarProps {
@@ -26,7 +27,7 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
   // UX-028: enquanto o drawer esta aberto, o Voltar fecha antes de navegar.
   useOverlayRegistrado(open, () => onOpenChange(false));
   const location = useLocation();
-  const [openCategories, setOpenCategories] = useState<string[]>(['main']);
+  const [openCategories, setOpenCategories] = useState<string[]>(lerCategoriasAbertas);
   const { userRoles } = usePermissions();
   const userRole = getHighestRole(userRoles);
   const { unreadAlerts, pendingApprovals, openIncidents, refetchCounts } = useSidebarCounts();
@@ -38,12 +39,15 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
   // Auto-open category when active route is inside
   useEffect(() => {
     menuCategories.forEach(cat => {
-      // eslint-disable-next-line react-hooks/immutability
-      if (cat.items.some(item => isActive(item.path))) {
+      if (cat.items.some(item => rotaAtiva(item.path, location.pathname))) {
         setOpenCategories(prev => prev.includes(cat.id) ? prev : [...prev, cat.id]);
       }
     });
   }, [location.pathname]);
+
+  useEffect(() => {
+    salvarCategoriasAbertas(openCategories);
+  }, [openCategories]);
 
   // Etapa 148 (M-066): null = contagem indisponível (consulta falhou), não zero.
   const getBadgeCount = (badgeType?: string) => {
