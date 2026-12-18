@@ -109,7 +109,7 @@ export function SwipeableApprovalCard({
               className="flex items-center gap-3 text-white"
               style={{ scale: leftScale }}
             >
-              <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-foreground/20 flex items-center justify-center">
                 <Check className="w-7 h-7" />
               </div>
               <div>
@@ -132,7 +132,7 @@ export function SwipeableApprovalCard({
                 <p className="font-bold text-lg text-right">Rejeitar</p>
                 <p className="text-sm opacity-80 text-right">Negar acesso</p>
               </div>
-              <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-foreground/20 flex items-center justify-center">
                 <X className="w-7 h-7" />
               </div>
             </motion.div>

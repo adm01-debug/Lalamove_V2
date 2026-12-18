@@ -52,7 +52,7 @@ export function MapSearchPanel({ allTrackingData, trackingCount, onFocusTracking
               variant="ghost"
               size="icon"
               aria-label={t('map.actions.clearSearch')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full hover:bg-white/10"
+              className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full hover:bg-foreground/10"
               onClick={() => { setLocalSearch(''); setShowSearchResults(false); }}
             >
               <X className="w-3.5 h-3.5" />
@@ -125,8 +125,8 @@ export function MapSearchPanel({ allTrackingData, trackingCount, onFocusTracking
             <span className="text-xs font-bold text-success/80 uppercase tracking-tighter italic">Rede Estável</span>
           </div>
         </div>
-        <div className="h-8 w-px bg-white/5 mx-1" />
-        <Button variant="ghost" size="icon" aria-label={t('map.actions.centerOnTarget')} className="w-8 h-8 rounded-full hover:bg-white/10">
+        <div className="h-8 w-px bg-foreground/5 mx-1" />
+        <Button variant="ghost" size="icon" aria-label={t('map.actions.centerOnTarget')} className="w-8 h-8 rounded-full hover:bg-foreground/10">
           <Target className="w-4 h-4 text-muted-foreground" />
         </Button>
       </motion.div>

@@ -401,7 +401,7 @@ export function MapHUD({
                 <Navigation className="w-2 h-2" />
                 {selectedTracking.current_latitude.toFixed(6)}, {selectedTracking.current_longitude.toFixed(6)}
               </div>
-              <Button variant="ghost" size="sm" className="h-6 text-xs font-bold uppercase hover:bg-white/5" onClick={() => openExternal(`https://www.google.com/maps/search/?api=1&query=${selectedTracking.current_latitude},${selectedTracking.current_longitude}`)}>
+              <Button variant="ghost" size="sm" className="h-6 text-xs font-bold uppercase hover:bg-foreground/5" onClick={() => openExternal(`https://www.google.com/maps/search/?api=1&query=${selectedTracking.current_latitude},${selectedTracking.current_longitude}`)}>
                 Maps <ExternalLink className="w-2 h-2 ml-1" />
               </Button>
             </div>

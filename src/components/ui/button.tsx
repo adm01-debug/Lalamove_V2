@@ -35,7 +35,7 @@ const buttonVariants = cva(
         // New micro-interaction variants
         bounce: 'bg-primary text-primary-foreground shadow-md hover:animate-bounce active:scale-95',
         ripple:
-          "bg-primary text-primary-foreground shadow-md relative overflow-hidden after:content-[''] after:absolute after:inset-0 after:bg-white/20 after:scale-0 after:rounded-full after:opacity-0 active:after:scale-150 active:after:opacity-100 after:transition-all after:duration-300",
+          "bg-primary text-primary-foreground shadow-md relative overflow-hidden after:content-[''] after:absolute after:inset-0 after:bg-foreground/20 after:scale-0 after:rounded-full after:opacity-0 active:after:scale-150 active:after:opacity-100 after:transition-all after:duration-300",
       },
       size: {
         default: 'h-10 px-5 py-2',

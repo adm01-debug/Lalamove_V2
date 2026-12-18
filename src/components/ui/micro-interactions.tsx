@@ -333,7 +333,7 @@ export function RippleButton({ children, onClick, className, disabled }: RippleB
       {ripples.map((ripple) => (
         <motion.span
           key={ripple.id}
-          className="absolute bg-white/30 rounded-full pointer-events-none"
+          className="absolute bg-foreground/30 rounded-full pointer-events-none"
           style={{ left: ripple.x, top: ripple.y }}
           initial={{ width: 0, height: 0, x: 0, y: 0 }}
           animate={{ width: 300, height: 300, x: -150, y: -150 }}

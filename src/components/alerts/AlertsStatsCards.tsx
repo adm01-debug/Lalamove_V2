@@ -111,7 +111,7 @@ export function AlertsStatsCards({
                 <div
                   className={cn(
                     'p-1.5 sm:p-2.5 rounded-lg border flex-shrink-0 transition-colors',
-                    severityFilter === stat.key ? 'bg-white/20 border-white/10' : cn(stat.bg, stat.border),
+                    severityFilter === stat.key ? 'bg-foreground/20 border-white/10' : cn(stat.bg, stat.border),
                   )}
                 >
                   <stat.icon

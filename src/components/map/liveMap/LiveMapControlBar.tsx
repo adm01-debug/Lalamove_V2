@@ -49,18 +49,18 @@ export function LiveMapControlBar({
         <Button
           variant="ghost"
           size="icon"
-          className={`h-10 w-10 rounded-full transition-all duration-300 ${showSettings ? 'text-primary bg-primary/10' : 'text-muted-foreground'} hover:bg-white/5`}
+          className={`h-10 w-10 rounded-full transition-all duration-300 ${showSettings ? 'text-primary bg-primary/10' : 'text-muted-foreground'} hover:bg-foreground/5`}
           onClick={onToggleSettings}
           aria-label={t('map.actions.settings')}
           aria-pressed={showSettings}
         >
           <Settings className="w-5 h-5" />
         </Button>
-        <div className="w-px h-6 bg-white/10 mx-1" />
+        <div className="w-px h-6 bg-foreground/10 mx-1" />
         <Button
           variant="ghost"
           size="icon"
-          className={`h-10 w-10 rounded-full transition-all duration-300 ${mapStyle === 'dark-v11' ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-110' : 'hover:bg-white/5'}`}
+          className={`h-10 w-10 rounded-full transition-all duration-300 ${mapStyle === 'dark-v11' ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-110' : 'hover:bg-foreground/5'}`}
           onClick={() => onChangeMapStyle('dark-v11')}
           aria-label={t('map.actions.styleDark')}
           aria-pressed={mapStyle === 'dark-v11'}
@@ -70,29 +70,29 @@ export function LiveMapControlBar({
         <Button
           variant="ghost"
           size="icon"
-          className={`h-10 w-10 rounded-full transition-all duration-300 ${mapStyle === 'satellite-streets-v12' ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-110' : 'hover:bg-white/5'}`}
+          className={`h-10 w-10 rounded-full transition-all duration-300 ${mapStyle === 'satellite-streets-v12' ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-110' : 'hover:bg-foreground/5'}`}
           onClick={() => onChangeMapStyle('satellite-streets-v12')}
           aria-label={t('map.actions.styleSatellite')}
           aria-pressed={mapStyle === 'satellite-streets-v12'}
         >
           <Layers className="w-5 h-5" />
         </Button>
-        <div className="w-px h-6 bg-white/10 mx-1" />
+        <div className="w-px h-6 bg-foreground/10 mx-1" />
         <Button
           variant="ghost"
           size="icon"
-          className={`h-10 w-10 rounded-full transition-all duration-300 ${showTraffic ? 'text-primary' : 'text-muted-foreground'} hover:bg-white/5`}
+          className={`h-10 w-10 rounded-full transition-all duration-300 ${showTraffic ? 'text-primary' : 'text-muted-foreground'} hover:bg-foreground/5`}
           onClick={onToggleTraffic}
           aria-label={t('map.actions.traffic')}
           aria-pressed={showTraffic}
         >
           <TrafficCone className="w-5 h-5" />
         </Button>
-        <div className="w-px h-6 bg-white/10 mx-1" />
+        <div className="w-px h-6 bg-foreground/10 mx-1" />
         <Button
           variant="ghost"
           size="icon"
-          className={`h-10 w-10 rounded-full transition-all duration-300 ${isFollowing ? 'text-primary' : 'text-muted-foreground'} hover:bg-white/5`}
+          className={`h-10 w-10 rounded-full transition-all duration-300 ${isFollowing ? 'text-primary' : 'text-muted-foreground'} hover:bg-foreground/5`}
           onClick={onToggleFollowing}
           disabled={!hasSelection}
           aria-label={t('map.actions.followDriver')}
@@ -103,7 +103,7 @@ export function LiveMapControlBar({
         <Button
           variant="ghost"
           size="icon"
-          className={`h-10 w-10 rounded-full transition-all duration-300 ${focusMode ? 'text-primary' : 'text-muted-foreground'} hover:bg-white/5`}
+          className={`h-10 w-10 rounded-full transition-all duration-300 ${focusMode ? 'text-primary' : 'text-muted-foreground'} hover:bg-foreground/5`}
           onClick={onToggleFocusMode}
           disabled={!hasSelection}
           aria-label={t('map.actions.focusDriver')}

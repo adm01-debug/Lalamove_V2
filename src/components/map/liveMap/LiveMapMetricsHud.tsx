@@ -58,7 +58,7 @@ export function LiveMapMetricsHud({
             })()}
           </span>
         </div>
-        <div className="w-px h-4 bg-white/10" />
+        <div className="w-px h-4 bg-foreground/10" />
         <div className="flex items-center gap-2" title="Motoristas parados no momento">
           <Compass className="w-4 h-4 text-slate-300" />
           <span className="text-xs font-black italic tracking-tighter">
