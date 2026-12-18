@@ -253,7 +253,7 @@ export function Sidebar() {
           {!collapsed && (
             <div className="animate-fade-in">
               <div className="flex items-center gap-1.5">
-                <h1 className="font-bold text-foreground text-lg">Lalamove</h1>
+                <span className="font-bold text-foreground text-lg">Lalamove</span>
                 <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
               </div>
               <p className="text-xs text-muted-foreground">Intelligence Hub</p>
