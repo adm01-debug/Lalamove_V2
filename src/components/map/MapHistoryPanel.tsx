@@ -145,7 +145,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                 </span>
               </div>
             </div>
-            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:bg-white/10" onClick={onClose} aria-label={t('map.actions.closeHistory')}>
+            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:bg-foreground/10" onClick={onClose} aria-label={t('map.actions.closeHistory')}>
               <X className="w-4 h-4" />
             </Button>
           </div>
@@ -262,7 +262,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                         <div className={`absolute left-1.5 top-1.5 w-2.5 h-2.5 rounded-full border-2 bg-background group-hover:scale-150 transition-all z-10 ${
                           (event.speed !== undefined && event.speed !== null && event.speed > 60) ? 'border-destructive' : 'border-primary'
                         }`} />
-                        <div className="bg-white/5 p-2.5 rounded-xl border border-white/5 group-hover:bg-white/10 transition-all group-hover:border-primary/20">
+                        <div className="bg-foreground/5 p-2.5 rounded-xl border border-white/5 group-hover:bg-foreground/10 transition-all group-hover:border-primary/20">
                           <div className="flex items-center justify-between mb-1.5">
                             <span className="text-xs font-black font-mono text-primary/90 flex items-center gap-1.5">
                               <Clock className="w-2.5 h-2.5" />
@@ -293,7 +293,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                 <div className="grid grid-cols-2 gap-2">
                   <Button 
                     variant="outline" 
-                    className="h-8 text-xs font-black uppercase tracking-widest bg-white/5 border-white/10 hover:bg-white/10"
+                    className="h-8 text-xs font-black uppercase tracking-widest bg-foreground/5 border-border/60 hover:bg-foreground/10"
                     onClick={exportToCSV}
                   >
                     <Download className="w-3 h-3 mr-1.5" />
@@ -301,7 +301,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                   </Button>
                   <Button 
                     variant="outline" 
-                    className="h-8 text-xs font-black uppercase tracking-widest bg-white/5 border-white/10 hover:bg-white/10"
+                    className="h-8 text-xs font-black uppercase tracking-widest bg-foreground/5 border-border/60 hover:bg-foreground/10"
                     onClick={exportToPDF}
                   >
                     <FileText className="w-3 h-3 mr-1.5" />

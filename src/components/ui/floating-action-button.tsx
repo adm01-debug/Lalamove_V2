@@ -98,7 +98,7 @@ function FABBadge({
 function RippleEffect({ isActive }: { isActive: boolean }) {
   if (!isActive) return null;
   return (
-    <div className="absolute inset-0 rounded-full bg-white/30 animate-ripple" />
+    <div className="absolute inset-0 rounded-full bg-foreground/30 animate-ripple" />
   );
 }
 
@@ -333,7 +333,7 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
                           title={action.tooltip}
                         >
                           <Icon className="w-5 h-5 relative z-10" />
-                          <div className="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-500" />
+                          <div className="absolute inset-0 bg-foreground/20 -translate-x-full group-hover:translate-x-full transition-transform duration-500" />
                         </Button>
                         {action.badge && action.badge > 0 && (
                           <FABBadge
