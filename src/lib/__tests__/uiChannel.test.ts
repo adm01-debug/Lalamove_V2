@@ -99,4 +99,25 @@ describe('uiChannel (item 509)', () => {
     const salvo = JSON.parse(window.localStorage.getItem(CHAVE_STORAGE_UI) ?? '{}');
     expect(salvo).toMatchObject({ tipo: 'menu-lateral', collapsed: true });
   });
+
+  it('entrega o evento de categorias abertas do menu (item 658)', () => {
+    const ouvinte = vi.fn();
+    const parar = assinarUi(ouvinte);
+
+    publicarUi({ tipo: 'menu-categorias', ids: ['main', 'operations'] });
+
+    expect(ouvinte).toHaveBeenCalledWith({ tipo: 'menu-categorias', ids: ['main', 'operations'] });
+    parar();
+  });
+
+  it('ignora menu-categorias com ids invalidos (item 658)', () => {
+    const ouvinte = vi.fn();
+    const parar = assinarUi(ouvinte);
+    const canal = new BroadcastChannel('lalamove-ui') as unknown as FakeBroadcastChannel;
+    canal.postMessage({ tipo: 'menu-categorias', ids: 'main' });
+    canal.postMessage({ tipo: 'menu-categorias', ids: [1, 2] });
+
+    expect(ouvinte).not.toHaveBeenCalled();
+    parar();
+  });
 });

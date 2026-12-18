@@ -16,6 +16,7 @@ import { usePermissions } from '@/hooks/usePermissions';
 import { useSidebarCounts } from '@/hooks/useSidebarCounts';
 import { useSidebarCountsRealtime } from '@/hooks/useRealtimeSubscriptions';
 import { lerCategoriasAbertas, salvarCategoriasAbertas } from './preferencias-menu';
+import { assinarUi, publicarUi } from '@/lib/uiChannel';
 
 
 interface MobileSidebarProps {
@@ -49,6 +50,11 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
     salvarCategoriasAbertas(openCategories);
   }, [openCategories]);
 
+  // Item 658: categorias abertas sincronizam entre abas (desktop e menu mobile).
+  useEffect(() => assinarUi((evento) => {
+    if (evento.tipo === 'menu-categorias') setOpenCategories(evento.ids);
+  }), []);
+
   // Etapa 148 (M-066): null = contagem indisponível (consulta falhou), não zero.
   const getBadgeCount = (badgeType?: string) => {
     const value =
@@ -66,11 +72,11 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
   const isAncestral = (path: string) => !isActive(path) && ancestraisAtivos.has(path);
 
   const toggleCategory = (categoryId: string) => {
-    setOpenCategories(prev => 
-      prev.includes(categoryId) 
-        ? prev.filter(id => id !== categoryId)
-        : [...prev, categoryId]
-    );
+    const proximo = openCategories.includes(categoryId)
+      ? openCategories.filter(id => id !== categoryId)
+      : [...openCategories, categoryId];
+    setOpenCategories(proximo);
+    publicarUi({ tipo: 'menu-categorias', ids: proximo });
   };
 
   // Item 278: menu mobile pergunta antes de descartar formulario sujo.
