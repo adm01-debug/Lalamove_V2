@@ -1,3 +1,4 @@
+import { matchPath } from 'react-router-dom';
 import { menuCategories } from '@/components/layout/sidebar-config';
 import type { AppRole } from '@/lib/roles';
 
@@ -123,6 +124,23 @@ export const routeConfig: RouteConfig[] = [
 
 export function rotaPorPath(path: string): RouteConfig | undefined {
   return routeConfig.find((rota) => rota.path === path);
+}
+
+/**
+ * Item 620: a regra de "item de menu ativo" num lugar so. Antes cada menu
+ * decidia do seu jeito — a lateral e o menu mobile usavam `matchPath`, a barra
+ * inferior usava `startsWith`, entao `/cache-status` acendia "Configuracoes" na
+ * barra e nao acendia na lateral.
+ *
+ * So a rota atual acende. Pai declarado (`/alert-configurations` -> `/alerts`)
+ * NAO acende: ele recebe o destaque de ancestral, que e outra coisa (UX-050),
+ * e por isso continua separado em `cadeiaDeAncestrais`. `end` na raiz, para
+ * `/` nao acender todas as telas.
+ */
+export function rotaAtiva(itemPath: string, pathname: string): boolean {
+  if (itemPath === '/' || itemPath === '') return pathname === '/';
+  if (itemPath.startsWith('#')) return false;
+  return pathname === itemPath || matchPath({ path: itemPath, end: false }, pathname) !== null;
 }
 
 /**
