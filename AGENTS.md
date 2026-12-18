@@ -132,6 +132,8 @@ Suplemento operacional do Hermes: `.hermes.md` (pastas de chat, cadeado do proje
   envio, inbox humano e opt-out são do Zapp; textos, roteamento, ledger e fallback SMS são daqui.
 - **Lovable AI** — `route-analyzer` consome `LOVABLE_API_KEY` com **custo por token**: nunca invoque em
   massa para "testar".
+- **Navegação (rotas, Voltar, menu, URL, abas)** — ler `docs/agentes/navegacao.md` antes de mexer em rota,
+  `route-config.ts`, breadcrumb, `BackButton`, modal/overlay ou sincronia entre abas.
 - **GitHub/CI** — ler `docs/agentes/github-ci.md` ao mexer em settings, branch protection ou workflows.
 - **Regras de domínio** — ler `docs/agentes/regras-dominio.md` ao mexer em papéis/MFA, aprovações, score de
   risco, fila de jobs, cache ou partições de `tracking_events`.
