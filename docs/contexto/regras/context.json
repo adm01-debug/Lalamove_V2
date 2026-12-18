@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "73dfa9bc405324b71124e579c95947bef54083c7",
+  "sha": "025b1b9834b31391b8291914b9b008d0308fabe2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-18 21:36 UTC",
-  "files_total": 2145,
-  "code_files": 1883,
-  "code_lines": 255337
+  "generated_at": "2026-12-18 21:37 UTC",
+  "files_total": 2146,
+  "code_files": 1884,
+  "code_lines": 255458
  },
  "version": "1.3.2",
- "facts_hash": "f198c3f862ceb601",
+ "facts_hash": "b5b40f8655d8db80",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 888,
-   ".tsx": 487,
+   ".tsx": 488,
    ".sql": 361,
    ".mjs": 140,
    ".py": 7,
@@ -22205,7 +22205,7 @@
     "file": ".github/workflows/restore-drill.yml"
    }
   ],
-  "components_count": 372,
+  "components_count": 373,
   "hooks": [
    {
     "name": "useOrders",
@@ -24063,8 +24063,8 @@
   },
   {
    "module": "src/components",
-   "files": 371,
-   "lines": 47234,
+   "files": 372,
+   "lines": 47355,
    "tables": [
     "active_tracking",
     "alerts",
@@ -47575,6 +47575,26 @@
    {
     "file": "src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts",
     "name": "o titulo da pagina usa text-foreground em vez de bg-clip-text/text-transparent"
+   },
+   {
+    "file": "src/components/layout/__tests__/navigation-a11y.test.tsx",
+    "name": "acessibilidade da navegacao (UX-115)"
+   },
+   {
+    "file": "src/components/layout/__tests__/navigation-a11y.test.tsx",
+    "name": "menu lateral: item ativo marcado com aria-current e categoria alterna aria-expanded"
+   },
+   {
+    "file": "src/components/layout/__tests__/navigation-a11y.test.tsx",
+    "name": "barra inferior: uma unica rota marcada e o botao Mais anuncia aberto/fechado"
+   },
+   {
+    "file": "src/components/layout/__tests__/navigation-a11y.test.tsx",
+    "name": "gaveta mobile: item da rota atual tem aria-current e categorias anunciam estado"
+   },
+   {
+    "file": "src/components/layout/__tests__/navigation-a11y.test.tsx",
+    "name": "troca de rota: foco no h1 e anuncio na regiao aria-live"
    },
    {
     "file": "src/components/layout/__tests__/preferencias-menu.test.ts",
@@ -85776,6 +85796,21 @@
     "o titulo da pagina usa text-foreground em vez de bg-clip-text/text-transparent"
    ]
   },
+  "src/components/layout/__tests__/navigation-a11y.test.tsx": {
+   "path": "src/components/layout/__tests__/navigation-a11y.test.tsx",
+   "lines": 121,
+   "is_test": true,
+   "navigates": [
+    "/orders"
+   ],
+   "tests": [
+    "acessibilidade da navegacao (UX-115)",
+    "menu lateral: item ativo marcado com aria-current e categoria alterna aria-expanded",
+    "barra inferior: uma unica rota marcada e o botao Mais anuncia aberto/fechado",
+    "gaveta mobile: item da rota atual tem aria-current e categorias anunciam estado",
+    "troca de rota: foco no h1 e anuncio na regiao aria-live"
+   ]
+  },
   "src/components/layout/__tests__/preferencias-menu.test.ts": {
    "path": "src/components/layout/__tests__/preferencias-menu.test.ts",
    "lines": 55,
@@ -117983,10 +118018,19 @@
   }
  },
  "git": {
-  "sha": "73dfa9bc405324b71124e579c95947bef54083c7",
+  "sha": "025b1b9834b31391b8291914b9b008d0308fabe2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "025b1b9",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "test(a11y): cobre foco, anuncio, item ativo e menus da navegacao (item 646 / UX-115) (#1566)",
+    "files": [
+     "src/components/layout/__tests__/navigation-a11y.test.tsx"
+    ]
+   },
    {
     "sha": "73dfa9b",
     "date": "2026-12-18",
@@ -118361,37 +118405,23 @@
     "files": [
      "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
     ]
-   },
-   {
-    "sha": "9414907",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(filtros): periodo de Relatorios e Analytics passa a viver na URL (item 224) (#1532)",
-    "files": [
-     "docs/UX_QUERY_PARAMS.md",
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "inventario/estado/rotas.json",
-     "src/pages/AnalyticsDashboardPage.tsx",
-     "src/pages/ReportsPage.tsx",
-     "src/pages/__tests__/abaNaUrl.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    12
+    11
    ],
    [
     "src/components/layout/Header.tsx",
     5
    ],
    [
-    "inventario/estado/rotas.json",
-    5
+    "src/components/layout/MobileSidebar.tsx",
+    4
    ],
    [
-    "src/components/layout/MobileSidebar.tsx",
+    "inventario/estado/rotas.json",
     4
    ],
    [

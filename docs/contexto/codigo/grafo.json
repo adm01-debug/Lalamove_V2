@@ -74,7 +74,7 @@
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 31
+   "importado_por": 32
   },
   {
    "arquivo": "src/hooks/usePermissions.ts",

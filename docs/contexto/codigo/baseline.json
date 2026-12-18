@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "73dfa9bc405324b71124e579c95947bef54083c7",
+  "commit": "025b1b9834b31391b8291914b9b008d0308fabe2",
   "branch": "main",
-  "data_commit": "2026-12-18T18:35:41-03:00",
+  "data_commit": "2026-12-18T18:35:47-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "025b1b9",
+    "data": "2026-12-18",
+    "assunto": "test(a11y): cobre foco, anuncio, item ativo e menus da navegacao (item 646 / UX-115) (#1566)"
+   },
    {
     "sha": "73dfa9b",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "dbb9244",
     "data": "2026-12-18",
     "assunto": "feat(webhooks): painel de configuracao do webhook Lalamove com registro e autoteste (item 697) (#1533)"
-   },
-   {
-    "sha": "8a39618",
-    "data": "2026-12-18",
-    "assunto": "feat(ui): estado carregando (aria-busy) no Button e no salvar de Permissoes (item 230 / UX-093) (#1539)"
    }
   ],
-  "arquivos_mudados_7d": 2199,
+  "arquivos_mudados_7d": 2200,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 109
+    "mudancas": 110
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2167,
-  "arquivos_codigo": 1521,
-  "linhas_codigo": 222627,
+  "arquivos_total": 2168,
+  "arquivos_codigo": 1522,
+  "linhas_codigo": 222748,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 603,
+  "testes": 604,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -515,8 +515,8 @@
    "linhas": 662
   },
   "src/components": {
-   "arquivos": 371,
-   "linhas": 47234
+   "arquivos": 372,
+   "linhas": 47355
   },
   "src/contracts": {
    "arquivos": 3,

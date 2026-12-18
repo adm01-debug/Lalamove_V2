@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `73dfa9bc40` · branch `main` · 2026-12-18 21:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `025b1b9834` · branch `main` · 2026-12-18 21:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2718,7 +2718,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (4186 testes em 515 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4191 testes em 516 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3014,6 +3014,7 @@ _nenhum item encontrado_
 | `src/components/layout/__tests__/MobileBottomNav.contraste.test.ts` | 5 | contraste AA do menu inferior mobile — tema %s (item 489) · rotulo inativo (muted-foreground sobre background) atinge 4,5:1 · rotulo ativo (primary sobre background) atinge 4,5:1 · MobileBottomNav usa os tokens comprovados (item 489) … |
 | `src/components/layout/__tests__/MobileSidebar.teclado.test.tsx` | 5 | UX-114 — teclado na gaveta mobile · seta para baixo leva do primeiro ao segundo item focável · seta para cima volta do segundo para o primeiro · End vai para o último item e Home volta para o primeiro … |
 | `src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts` | 5 | UX-087: retorno visual de clique nos itens de navegacao · %s tem active:scale no link do item e respeita motion-reduce · as migalhas tambem afundam no clique · UX-088: h1 sem gradiente e legivel em alto contraste … |
+| `src/components/layout/__tests__/navigation-a11y.test.tsx` | 5 | acessibilidade da navegacao (UX-115) · menu lateral: item ativo marcado com aria-current e categoria alterna aria-expanded · barra inferior: uma unica rota marcada e o botao Mais anuncia aberto/fechado · gaveta mobile: item da rota atual tem aria-current e categorias anunciam estado … |
 | `src/components/map/hooks/__tests__/useMapAlerts.test.ts` | 5 | useMapAlerts · detecta fora de rota via is_on_route=false · registra timestamp de parada e o preserva enquanto continua parado · calcula tendência de ETA (improving / worsening / stable) … |
 | `src/components/orders/newOrder/__tests__/recotacao.test.ts` | 5 | useOrderSubmission — cotacao recotada pela edge (item 99) · preco novo mostra o valor da edge e pede confirmacao de novo · cotacao sem data de validade nao bloqueia o envio localmente · 409 QUOTATION_PRICE_CHANGED chega a tela (o error nao pode ser lancado antes) … |
 | `src/components/orders/orderDetail/aguardandoOperador.test.ts` | 5 | aguardandoOperador (etapa 115) · sem mensagens nenhuma nao sinaliza nada · ultima palavra do motorista sinaliza aguardando operador · depois que a operacao responde o aviso sai do pedido … |
@@ -3021,8 +3022,7 @@ _nenhum item encontrado_
 | `src/components/ui/__tests__/icon-button.test.tsx` | 5 | IconButton · usa o label como nome acessivel do botao · repassa onClick ao botao · mostra o tooltip com o label ao focar, sem depender de TooltipProvider externo … |
 | `src/components/ui/__tests__/smart-breadcrumbs.nivel.test.tsx` | 5 | item 614 (UX-043): breadcrumb some em telas de 1º nível · nao mostra trilha em /orders nem na versao compacta · nao mostra trilha mobile em /orders · mostra a trilha quando a tela tem tela-pai (/alert-configurations) … |
 | `src/hooks/useCacheViews.test.ts` | 5 | toCacheViews · mantem as views com falha na lista, para o operador ver e poder atualizar · mantem a view que nunca foi atualizada · marca desatualizada quando is_stale, mesmo com status success … |
-| `src/hooks/usePermissions.gate-error.test.ts` | 5 | usePermissions — resiliencia da query que sustenta o gate de acesso · a query de papeis tenta mais de uma vez antes de desistir · o hook expoe o erro da query de papeis para o gate diferenciar de negacao · o refetch manual inclui a query de papeis … |
-| … +215 linhas — lista completa em `context.json` | | |
+| … +216 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

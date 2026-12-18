@@ -825,7 +825,7 @@
     "src/components/layout/AppLayout.tsx",
     "src/pages/DashboardRedesigned.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useAccessibilitySettings.ts",
@@ -1870,7 +1870,7 @@
    "usado_por_arquivos": [
     "src/components/layout/AppLayout.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useFocusOnMount.ts",

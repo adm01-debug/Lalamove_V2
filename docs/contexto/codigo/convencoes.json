@@ -21,7 +21,7 @@
    "src/services (7)"
   ],
   "testes": [
-   "co-localizado (__tests__) (263)",
+   "co-localizado (__tests__) (264)",
    "supabase/functions/<edge> (165)",
    "co-localizado (*.test) (73)"
   ],
@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
+   "test(a11y): cobre foco, anuncio, item ativo e menus da navegacao (item 646 / UX-115) (#1566)",
    "feat(ux): hover no menu prepara tambem os dados da rota (item 628 / UX-070) (#1560)",
    "feat(ux): centraliza medidas da navegacao em tokens CSS (item 634 / UX-083) (#1564)",
    "test(e2e): cobre voltar ao topo na troca de tela e movimento reduzido (item 631 / UX-077) (#1562)",
-   "feat(ux): reduz ruido da faixa superior e leva favorito ao menu Mais (item 639 / UX-089) (#1558)",
-   "feat(navegacao): acoes de pagina no cabecalho via contexto (item 633 / UX-081) (#1556)"
+   "feat(ux): reduz ruido da faixa superior e leva favorito ao menu Mais (item 639 / UX-089) (#1558)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
