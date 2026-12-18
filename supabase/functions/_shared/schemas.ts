@@ -749,7 +749,6 @@ const lalamoveUapiV1 = z.discriminatedUnion("action", [
     ep_role: z.coerce.number().int().optional(),
     city_id: z.coerce.number().int().optional(),
   }),
-  z.object({ action: z.literal("token-status") }),
   z.object({ action: z.literal("status") }),
   z.object({ action: z.literal("refresh-token") }),
   // ── pedidos ──
@@ -759,17 +758,6 @@ const lalamoveUapiV1 = z.discriminatedUnion("action", [
     last_id: uapiCursor,
     order_statuses: z.array(z.number()).optional(),
   }),
-  z.object({ action: z.literal("order-detail"), order_uuid: uapiId }),
-  z.object({ action: z.literal("order-status"), order_uuid: uapiId }),
-  z.object({ action: z.literal("search-orders") }).passthrough(),
-  z.object({
-    action: z.literal("cancel-order"),
-    order_uuid: uapiId,
-    reason: z.string().optional(),
-    reason_id: z.number().optional(),
-  }),
-  z.object({ action: z.literal("cancel-eligibility"), order_uuid: uapiId }),
-  z.object({ action: z.literal("last-order") }),
   // ── carteira ──
   z.object({ action: z.literal("wallet-balance") }),
   z.object({
@@ -810,10 +798,6 @@ const lalamoveUapiV1 = z.discriminatedUnion("action", [
     comment_ids: z.array(z.number()).optional(),
     custom_comment: z.string().optional(),
   }),
-  // ── conta ──
-  z.object({ action: z.literal("user-info") }),
-  z.object({ action: z.literal("corporate-info") }),
-  z.object({ action: z.literal("city-info") }),
   // ── recibos / cupons ──
   z.object({ action: z.literal("download-receipt"), order_uuid: uapiId }),
   z.object({

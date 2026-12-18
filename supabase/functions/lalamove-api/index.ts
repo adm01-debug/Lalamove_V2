@@ -540,6 +540,18 @@ async function getCities() {
   return lalamoveRequest('GET', '/cities');
 }
 
+// ========== Conta (gateway `user`/`vehicles`/`service_areas`) ==========
+// Antes essas tres rotas iam para a lalamove-uapi como `user-info`/`city-info`,
+// duas acoes removidas no #1414 (o servidor nao escreve mais pela UAPI). A v3
+// tem o mesmo dado: /v3/customers e /v3/cities/{id}/vehicles.
+async function getUserInfo() {
+  return lalamoveRequest('GET', '/customers');
+}
+
+async function getCityInfo() {
+  return lalamoveRequest('GET', `/cities/${CITY_ID}/vehicles`);
+}
+
 // ========== Quotations (Doc Section 3) ==========
 // POST /v3/quotations
 interface QuotationRequest {
@@ -1313,7 +1325,8 @@ serve(async (req) => {
       cities: ['viewer'],
       'get-order': ['viewer'],
       'fetch-order': ['viewer'],
-      'get-quotation': ['viewer'],
+      'user-info': ['viewer'],
+      'city-info': ['viewer'],
       'get-driver': ['viewer'],
       quotation: ['operator'],
       order: ['operator'],
@@ -1399,6 +1412,15 @@ serve(async (req) => {
         result = await getQuotation(qId);
         break;
       }
+
+      // --- Conta (gateway `user`/`vehicles`/`service_areas`) ---
+      case 'user-info':
+        result = await getUserInfo();
+        break;
+
+      case 'city-info':
+        result = await getCityInfo();
+        break;
 
       // --- Orders ---
       case 'order': {
@@ -2214,6 +2236,7 @@ serve(async (req) => {
             error: 'Invalid action',
             availableActions: [
               'cities',
+              'user-info', 'city-info',
               'quotation', 'get-quotation',
               'order', 'get-order', 'fetch-order', 'fetch-orders-bulk', 'edit-order', 'cancel',
               'priority-fee',
