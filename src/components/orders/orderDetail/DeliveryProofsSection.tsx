@@ -40,7 +40,12 @@ export function DeliveryProofsSection({ stopsData }: DeliveryProofsData) {
                     <Badge variant="secondary" size="sm">
                       {isPickup ? 'Coleta (POP)' : `Entrega ${stop.stop_index} (POD)`}
                     </Badge>
-                    <a href={imgUrl} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={imgUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${isPickup ? 'Coleta (POP)' : `Entrega ${stop.stop_index} (POD)`} - abre em nova aba`}
+                    >
                       <img
                         src={imgUrl}
                         alt={`Prova - Parada ${stop.stop_index}`}

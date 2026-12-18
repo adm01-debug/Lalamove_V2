@@ -44,6 +44,7 @@ export function RouteSection({
               size="sm"
               className="w-full"
               onClick={() => window.open(order.shareLink!, '_blank', 'noopener,noreferrer')}
+              aria-label="Abrir rastreio Lalamove em nova aba"
             >
               Abrir rastreio Lalamove
               <ExternalLink className="w-3.5 h-3.5 ml-2" />
