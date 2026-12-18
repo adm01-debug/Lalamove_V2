@@ -1,5 +1,6 @@
 import { test, expect, type Page, type Route } from '@playwright/test';
 import { estadoSeExistir } from './helpers/papeis';
+import { autorizarGeoLocalhost } from './helpers/geo';
 
 /**
  * Criar pedido com autocomplete → coordenadas preenchidas (etapa 84).
@@ -65,6 +66,11 @@ test.describe('Novo pedido — autocomplete preenche a coordenada da cotação',
   // que nenhum workflow define — por isso este spec era pulado sempre.
   test.use({ storageState: estadoSeExistir('admin') });
   test.skip(!estadoSeExistir('admin'), 'Sem sessão de admin (E2E_ADMIN_EMAIL/E2E_ADMIN_PASSWORD não geraram e2e/.auth/admin.json).');
+
+  // O app roda em localhost:8080, origem que a edge de produção não autoriza no CORS.
+  test.beforeEach(async ({ page }) => {
+    await autorizarGeoLocalhost(page);
+  });
 
   test('a coordenada escolhida no autocomplete chega ao corpo da cotação', async ({ page }) => {
     await page.goto('/orders');
