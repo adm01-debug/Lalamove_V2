@@ -4,7 +4,7 @@ import { useLalamoveConfigSync } from '@/hooks/useLalamoveConfig';
 // única, com `formatted`). Status e usuário seguem em `useUAPI` porque
 // `getStatus` devolve `{ ok, session }`, formato que esta tela lê.
 import { useUAPIStatus, useUAPIUser, useUpdateToken } from '@/hooks/useUAPI';
-import { useWalletBalance } from '@/hooks/useLalamove';
+import { useWallet } from '@/hooks/useLalamove';
 import { UapiTokenPairForm } from '@/components/lalamove/UapiTokenPairForm';
 import { UapiImportHistoricoCard } from '@/components/lalamove/UapiImportHistoricoCard';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
@@ -19,7 +19,7 @@ export default function UAPISettingsPage() {
   useLalamoveConfigSync();
   const { data: status, isLoading: statusLoading, isError, error, refetch } = useUAPIStatus();
   const { data: user } = useUAPIUser();
-  const { data: wallet } = useWalletBalance();
+  const { data: wallet } = useWallet();
   const updateToken = useUpdateToken();
   const [newToken, setNewToken] = useState('');
   const [newRefreshToken, setNewRefreshToken] = useState('');

@@ -16,14 +16,6 @@ export function useUAPIStatus() {
   });
 }
 
-export function useUAPITest() {
-  return useQuery({
-    queryKey: ['uapi', 'test'],
-    queryFn: () => uapi.testConnection(),
-    enabled: false,
-  });
-}
-
 export function useUAPIUser() {
   return useQuery({
     queryKey: ['uapi', 'user'],
@@ -47,13 +39,6 @@ export function useUAPIUser() {
  */
 export { useWalletBalance } from './useLalamove';
 
-export function useUAPIOrders(page = 1, size = 10, lastId = '') {
-  return useQuery({
-    queryKey: ['uapi', 'orders', page, size, lastId],
-    queryFn: () => uapi.getOrders(page, size, lastId),
-  });
-}
-
 export function useUpdateToken() {
   const qc = useQueryClient();
   return useMutation({
@@ -62,13 +47,5 @@ export function useUpdateToken() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: qk.uapi.all() });
     },
-  });
-}
-
-export function useUAPICall<T = unknown>(method: string, args?: unknown, extraParams?: Record<string, string>) {
-  return useQuery({
-    queryKey: ['uapi', 'call', method, args, extraParams],
-    queryFn: () => uapi.call<T>(method, args, extraParams),
-    enabled: !!method,
   });
 }
