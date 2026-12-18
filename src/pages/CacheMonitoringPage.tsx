@@ -5,9 +5,11 @@ import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Progress } from '@/components/ui/progress';
 import { QueryState } from '@/components/ui/query-state';
-import { useCacheStats, useCacheViews, useRefreshCache, CacheView } from '@/hooks/useCacheViews';
+import { useCacheStats, useCacheViews, useRefreshCache, useAutoRefreshCache, CacheView } from '@/hooks/useCacheViews';
 import { useCachedStats, useDashboardSummary, useTopDrivers } from '@/hooks/useCachedStats';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
 import { useState } from 'react';
 import { usePermissions } from '@/hooks/usePermissions';
 import { CacheRefreshHistoryCard } from './cacheMonitoring/CacheRefreshHistoryCard';
@@ -73,6 +75,10 @@ export function CacheMonitoringPage() {
   const { data: cachedData } = useCachedStats();
   const summary = useDashboardSummary();
   const refreshCache = useRefreshCache();
+  // Atualização automática das views velhas (ex.: dashboard deixado aberto o dia
+  // inteiro). Desligada por padrão: o admin liga aqui e o timer respeita a escolha.
+  const [autoAtualizar, setAutoAtualizar] = useState(false);
+  useAutoRefreshCache(30, autoAtualizar);
   // Ranking do card "Motoristas no Cache": a metrica e escolhida aqui e resolvida
   // no banco (`useTopDrivers`), entao trocar de metrica nao recarrega a pagina.
   const [metricaTop, setMetricaTop] = useState<MetricaTop>('total_deliveries');
@@ -116,10 +122,22 @@ export function CacheMonitoringPage() {
           <h2 className="text-3xl font-bold text-foreground mb-1">Monitoramento de Cache</h2>
           <p className="text-sm text-muted-foreground">Status em tempo real das tabelas monitoradas</p>
         </div>
-        <Button onClick={handleRefreshAll} disabled={refreshCache.isPending} className="gap-2">
-          <RefreshCw className={cn("h-4 w-4", refreshCache.isPending && "animate-spin")} />
-          Atualizar Tudo
-        </Button>
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <Switch
+              id="cache-auto-refresh"
+              checked={autoAtualizar}
+              onCheckedChange={setAutoAtualizar}
+            />
+            <Label htmlFor="cache-auto-refresh" className="text-sm text-muted-foreground cursor-pointer">
+              Atualização automática (30 min)
+            </Label>
+          </div>
+          <Button onClick={handleRefreshAll} disabled={refreshCache.isPending} className="gap-2">
+            <RefreshCw className={cn("h-4 w-4", refreshCache.isPending && "animate-spin")} />
+            Atualizar Tudo
+          </Button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
