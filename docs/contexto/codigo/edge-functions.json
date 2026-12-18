@@ -1,0 +1,1972 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 1,
+ "pasta": "supabase/functions",
+ "total": 39,
+ "verify_jwt_false": [
+  "bitrix24-oauth-callback",
+  "bitrix24-process-queue",
+  "check-driver-alerts",
+  "escalate-alerts",
+  "evaluate-driver",
+  "lalamove-webhook",
+  "llm-wh",
+  "login-guard",
+  "mcp-query",
+  "new-device-alert",
+  "password-reset-request",
+  "sms-callback",
+  "telemetry-csp-report",
+  "web-vitals",
+  "zapp-callback"
+ ],
+ "shared": [
+  "supabase/functions/_shared/alert-rule.test.ts",
+  "supabase/functions/_shared/alert-rule.ts",
+  "supabase/functions/_shared/approachRange.test.ts",
+  "supabase/functions/_shared/auth.test.ts",
+  "supabase/functions/_shared/auth.ts",
+  "supabase/functions/_shared/bitrix24-domain.test.ts",
+  "supabase/functions/_shared/bitrix24-domain.ts",
+  "supabase/functions/_shared/bitrix24-oauth-state.test.ts",
+  "supabase/functions/_shared/bitrix24-oauth-state.ts",
+  "supabase/functions/_shared/bitrix24-token.test.ts",
+  "supabase/functions/_shared/bitrix24-token.ts",
+  "supabase/functions/_shared/callerId.test.ts",
+  "supabase/functions/_shared/callerId.ts",
+  "supabase/functions/_shared/channels/sms.test.ts",
+  "supabase/functions/_shared/channels/sms.ts",
+  "supabase/functions/_shared/channels/whatsapp-test.test.ts",
+  "supabase/functions/_shared/channels/whatsapp-test.ts",
+  "supabase/functions/_shared/channels/zapp.test.ts",
+  "supabase/functions/_shared/channels/zapp.ts",
+  "supabase/functions/_shared/contract-catch-scope.test.ts",
+  "supabase/functions/_shared/contract.fixtures.ts",
+  "supabase/functions/_shared/contract.integration.test.ts",
+  "supabase/functions/_shared/contract.test.ts",
+  "supabase/functions/_shared/contract.ts",
+  "supabase/functions/_shared/cors-edges.test.ts",
+  "supabase/functions/_shared/cors.test.ts",
+  "supabase/functions/_shared/cors.ts",
+  "supabase/functions/_shared/describe.test.ts",
+  "supabase/functions/_shared/describe.ts",
+  "supabase/functions/_shared/despacho-alerta.test.ts",
+  "supabase/functions/_shared/despacho-alerta.ts",
+  "supabase/functions/_shared/dispatcher.test.ts",
+  "supabase/functions/_shared/dispatcher.ts",
+  "supabase/functions/_shared/emailSender.test.ts",
+  "supabase/functions/_shared/emailSender.ts",
+  "supabase/functions/_shared/error-boundary-lalamove.test.ts",
+  "supabase/functions/_shared/error-codes-usage.test.ts",
+  "supabase/functions/_shared/escalationDedup.test.ts",
+  "supabase/functions/_shared/escalationDedup.ts",
+  "supabase/functions/_shared/geo-precision.test.ts",
+  "supabase/functions/_shared/geo-precision.ts",
+  "supabase/functions/_shared/guardian-freshness.test.ts",
+  "supabase/functions/_shared/guardian-freshness.ts",
+  "supabase/functions/_shared/http.test.ts",
+  "supabase/functions/_shared/http.ts",
+  "supabase/functions/_shared/httpTimeout.test.ts",
+  "supabase/functions/_shared/httpTimeout.ts",
+  "supabase/functions/_shared/lalamove-rate-limits.test.ts",
+  "supabase/functions/_shared/lalamove-rate-limits.ts",
+  "supabase/functions/_shared/lalamove/signature.test.ts",
+  "supabase/functions/_shared/lalamove/signature.ts",
+  "supabase/functions/_shared/lalamove/webhook-payload.ts",
+  "supabase/functions/_shared/links-canonicos.test.ts",
+  "supabase/functions/_shared/links-canonicos.ts",
+  "supabase/functions/_shared/logger.ts",
+  "supabase/functions/_shared/messaging/__tests__/orderStatusVocabulary.test.ts",
+  "supabase/functions/_shared/messaging/__tests__/rateLimitRecipientFilter.test.ts",
+  "supabase/functions/_shared/messaging/auto-notices.test.ts",
+  "supabase/functions/_shared/messaging/auto-notices.ts",
+  "supabase/functions/_shared/messaging/bitrix-activity.test.ts",
+  "supabase/functions/_shared/messaging/bitrix-activity.ts",
+  "supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts",
+  "supabase/functions/_shared/messaging/bitrix-colaboradores.ts",
+  "supabase/functions/_shared/messaging/dispatch.test.ts",
+  "supabase/functions/_shared/messaging/dispatch.ts",
+  "supabase/functions/_shared/messaging/fallback.test.ts",
+  "supabase/functions/_shared/messaging/fallback.ts",
+  "supabase/functions/_shared/messaging/inbound-actions.test.ts",
+  "supabase/functions/_shared/messaging/inbound-actions.ts",
+  "supabase/functions/_shared/messaging/inbound-event.test.ts",
+  "supabase/functions/_shared/messaging/inbound-event.ts",
+  "supabase/functions/_shared/messaging/inbound.test.ts",
+  "supabase/functions/_shared/messaging/inbound.ts",
+  "supabase/functions/_shared/messaging/m6.test.ts",
+  "supabase/functions/_shared/messaging/manual.test.ts",
+  "supabase/functions/_shared/messaging/manual.ts",
+  "supabase/functions/_shared/messaging/notify-driver.test.ts",
+  "supabase/functions/_shared/messaging/notify-driver.ts",
+  "supabase/functions/_shared/messaging/ops-alert-channel.test.ts",
+  "supabase/functions/_shared/messaging/ops-alert-channel.ts",
+  "supabase/functions/_shared/messaging/ops-alerts.test.ts",
+  "supabase/functions/_shared/messaging/ops-alerts.ts",
+  "supabase/functions/_shared/messaging/registry.test.ts",
+  "supabase/functions/_shared/messaging/registry.ts",
+  "supabase/functions/_shared/messaging/router.test.ts",
+  "supabase/functions/_shared/messaging/router.ts",
+  "supabase/functions/_shared/networkGuard.test.ts",
+  "supabase/functions/_shared/networkGuard.ts",
+  "supabase/functions/_shared/order-status-vocabulary.ts",
+  "supabase/functions/_shared/orderStatus.test.ts",
+  "supabase/functions/_shared/orderStatus.ts",
+  "supabase/functions/_shared/phone.test.ts",
+  "supabase/functions/_shared/phone.ts",
+  "supabase/functions/_shared/prazoEmChamadasDeTerceiro.test.ts",
+  "supabase/functions/_shared/queryTelemetry.ts",
+  "supabase/functions/_shared/request-id.test.ts",
+  "supabase/functions/_shared/request-id.ts",
+  "supabase/functions/_shared/resend-key.test.ts",
+  "supabase/functions/_shared/resend-key.ts",
+  "supabase/functions/_shared/risk.test.ts",
+  "supabase/functions/_shared/risk.ts",
+  "supabase/functions/_shared/schemas.ts",
+  "supabase/functions/_shared/specialRequests.test.ts",
+  "supabase/functions/_shared/specialRequests.ts",
+  "supabase/functions/_shared/telemetry.ts",
+  "supabase/functions/_shared/template.test.ts",
+  "supabase/functions/_shared/template.ts",
+  "supabase/functions/_shared/uapiVersion.test.ts",
+  "supabase/functions/_shared/uapiVersion.ts",
+  "supabase/functions/_shared/vehicleType.test.ts",
+  "supabase/functions/_shared/vehicleType.ts"
+ ],
+ "edges": [
+  {
+   "nome": "bitrix24-oauth-callback",
+   "servico": "Bitrix24",
+   "entrada": "supabase/functions/bitrix24-oauth-callback/index.ts",
+   "arquivos": 1,
+   "linhas": 122,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "bitrix24_tokens"
+   ],
+   "rpcs": [],
+   "env": [
+    "BITRIX24_CLIENT_ID",
+    "BITRIX24_CLIENT_SECRET",
+    "BITRIX24_OAUTH_STATE_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "bitrix24-domain.ts",
+    "bitrix24-oauth-state.ts",
+    "cors.ts",
+    "httpTimeout.ts",
+    "logger.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [
+    "bitrix24-sync"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "bitrix24-process-queue",
+   "servico": "Bitrix24",
+   "entrada": "supabase/functions/bitrix24-process-queue/index.ts",
+   "arquivos": 2,
+   "linhas": 494,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "bitrix24_activities",
+    "bitrix24_stage_mappings",
+    "bitrix24_sync",
+    "bitrix24_tokens"
+   ],
+   "rpcs": [
+    "devolver_bitrix24_sync_travado"
+   ],
+   "env": [
+    "BITRIX24_CLIENT_ID",
+    "BITRIX24_CLIENT_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "bitrix24-domain.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "dispatcher.ts",
+    "httpTimeout.ts",
+    "logger.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/pages/Bitrix24Page.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "bitrix24-spa-sync",
+   "servico": "Bitrix24",
+   "entrada": "supabase/functions/bitrix24-spa-sync/index.ts",
+   "arquivos": 2,
+   "linhas": 757,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "bitrix24_activities",
+    "bitrix24_spa_sync",
+    "bitrix24_stage_mappings",
+    "bitrix24_tokens",
+    "lalamove_orders",
+    "lalamove_stops",
+    "notification_messages"
+   ],
+   "rpcs": [],
+   "env": [
+    "BITRIX24_WEBHOOK_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "bitrix-activity.ts",
+    "bitrix24-domain.ts",
+    "bitrix24-token.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "httpTimeout.ts",
+    "logger.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 1
+  },
+  {
+   "nome": "bitrix24-sync",
+   "servico": "Bitrix24",
+   "entrada": "supabase/functions/bitrix24-sync/index.ts",
+   "arquivos": 1,
+   "linhas": 539,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "bitrix24_activities",
+    "bitrix24_stage_mappings",
+    "bitrix24_sync",
+    "bitrix24_tokens",
+    "lalamove_orders"
+   ],
+   "rpcs": [],
+   "env": [
+    "BITRIX24_CLIENT_ID",
+    "BITRIX24_CLIENT_SECRET",
+    "BITRIX24_OAUTH_STATE_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "bitrix24-oauth-callback"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "bitrix24-domain.ts",
+    "bitrix24-oauth-state.ts",
+    "bitrix24-token.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "httpTimeout.ts",
+    "logger.ts",
+    "order-status-vocabulary.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useBitrix24.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "check-driver-alerts",
+   "servico": "Notificações/Alertas",
+   "entrada": "supabase/functions/check-driver-alerts/index.ts",
+   "arquivos": 1,
+   "linhas": 439,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "active_tracking",
+    "alert_configurations",
+    "alerts"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "send-notification"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "alert-rule.ts",
+    "auto-notices.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "dispatcher.ts",
+    "guardian-freshness.ts",
+    "logger.ts",
+    "notify-driver.ts",
+    "ops-alert-channel.ts",
+    "ops-alerts.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [
+    "simulate-driver-movement"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 2
+  },
+  {
+   "nome": "check-external-api",
+   "servico": null,
+   "entrada": "supabase/functions/check-external-api/index.ts",
+   "arquivos": 3,
+   "linhas": 420,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [],
+   "rpcs": [
+    "geo_usage_increment"
+   ],
+   "env": [
+    "BITRIX24_WEBHOOK_URL",
+    "EVOLUTION_API_KEY",
+    "EVOLUTION_API_URL",
+    "GOOGLE_MAPS_SERVER_KEY",
+    "MAPBOX_ACCESS_TOKEN",
+    "MAPBOX_SERVER_TOKEN",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "lalamove-api"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/healthChecks.ts",
+    "src/hooks/useGeoAdmin.ts",
+    "src/hooks/useLalamoveConfig.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 2
+  },
+  {
+   "nome": "dp-sync",
+   "servico": null,
+   "entrada": "supabase/functions/dp-sync/index.ts",
+   "arquivos": 1,
+   "linhas": 215,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "ext_cargos",
+    "ext_colaboradores",
+    "ext_departamentos"
+   ],
+   "rpcs": [],
+   "env": [
+    "DP_SUPABASE_SECRET_KEY",
+    "DP_SUPABASE_SERVICE_ROLE_KEY",
+    "DP_SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "httpTimeout.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "escalate-alerts",
+   "servico": "Notificações/Alertas",
+   "entrada": "supabase/functions/escalate-alerts/index.ts",
+   "arquivos": 2,
+   "linhas": 160,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [],
+   "rpcs": [
+    "get_pending_escalations"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "send-notification"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "dispatcher.ts",
+    "escalationDedup.ts",
+    "logger.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "evaluate-driver",
+   "servico": "Motoristas",
+   "entrada": "supabase/functions/evaluate-driver/index.ts",
+   "arquivos": 4,
+   "linhas": 1047,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "alerts",
+    "driver_approval_queue",
+    "driver_evaluations",
+    "driver_incidents",
+    "drivers",
+    "lalamove_orders",
+    "rate_limit_logs",
+    "risk_rules"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "despacho-alerta.ts",
+    "logger.ts",
+    "networkGuard.ts",
+    "risk.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useDriverEvaluations.ts",
+    "src/hooks/useEvaluateDriver.ts",
+    "src/hooks/useIncidents.ts"
+   ],
+   "chamada_por_edges": [
+    "job-worker"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 3
+  },
+  {
+   "nome": "external-companies",
+   "servico": "Dados externos",
+   "entrada": "supabase/functions/external-companies/index.ts",
+   "arquivos": 1,
+   "linhas": 342,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "vw_cadastros_externos"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useExternalData.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "external-db-bridge",
+   "servico": "Dados externos",
+   "entrada": "supabase/functions/external-db-bridge/index.ts",
+   "arquivos": 1,
+   "linhas": 350,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "query_telemetry"
+   ],
+   "rpcs": [],
+   "env": [
+    "EXTERNAL_DB_ALLOWED_RPCS",
+    "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY",
+    "EXTERNAL_SUPABASE_URL",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 1
+  },
+  {
+   "nome": "geo-admin",
+   "servico": null,
+   "entrada": "supabase/functions/geo-admin/index.ts",
+   "arquivos": 2,
+   "linhas": 366,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "audit_log",
+    "user_roles"
+   ],
+   "rpcs": [],
+   "env": [
+    "MAPBOX_SERVER_TOKEN",
+    "MAPBOX_TOKENS_API_TOKEN",
+    "MAPBOX_USERNAME",
+    "SUPABASE_PROJECT_REF",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "api.mapbox.com"
+   ],
+   "usa_shared": [
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "httpTimeout.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useGeoAdmin.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "geo-gateway",
+   "servico": null,
+   "entrada": "supabase/functions/geo-gateway/index.ts",
+   "arquivos": 10,
+   "linhas": 2187,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "alerts",
+    "geo_budget",
+    "geo_cache",
+    "geo_price_list",
+    "geo_settings",
+    "geo_usage_month",
+    "query_telemetry"
+   ],
+   "rpcs": [
+    "geo_budget_status",
+    "geo_usage_increment"
+   ],
+   "env": [
+    "GOOGLE_MAPS_SERVER_KEY",
+    "MAPBOX_ACCESS_TOKEN",
+    "MAPBOX_SERVER_TOKEN",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "api.mapbox.com",
+    "maps.googleapis.com",
+    "places.googleapis.com",
+    "routes.googleapis.com"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "geo-precision.ts",
+    "httpTimeout.ts",
+    "logger.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useGeoAdmin.ts",
+    "src/hooks/useGeoSearch.ts",
+    "src/hooks/useRegionResolver.ts",
+    "src/lib/geo-gateway.ts"
+   ],
+   "chamada_por_edges": [
+    "lalamove-api",
+    "send-notification"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 11
+  },
+  {
+   "nome": "get-mapbox-token",
+   "servico": "Mapbox",
+   "entrada": "supabase/functions/get-mapbox-token/index.ts",
+   "arquivos": 2,
+   "linhas": 109,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": false,
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "MAPBOX_ACCESS_TOKEN"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/map/hooks/useMapboxToken.ts",
+    "src/hooks/healthChecks.ts",
+    "src/hooks/useSystemHealth.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 2
+  },
+  {
+   "nome": "job-worker",
+   "servico": "Fila de jobs",
+   "entrada": "supabase/functions/job-worker/index.ts",
+   "arquivos": 2,
+   "linhas": 1754,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "active_tracking",
+    "alert_configurations",
+    "driver_locations",
+    "geo_defaults",
+    "lalamove_orders",
+    "lalamove_stops",
+    "notification_messages",
+    "tracking_events"
+   ],
+   "rpcs": [
+    "geo_emit_event",
+    "mark_job_completed",
+    "mark_job_failed",
+    "record_messaging_usage"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "evaluate-driver",
+    "send-notification"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "dispatcher.ts",
+    "fallback.ts",
+    "guardian-freshness.ts",
+    "logger.ts",
+    "notify-driver.ts",
+    "phone.ts",
+    "registry.ts",
+    "request-id.ts",
+    "router.ts",
+    "schemas.ts",
+    "sms.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 8
+  },
+  {
+   "nome": "lalamove-api",
+   "servico": "Lalamove API v3",
+   "entrada": "supabase/functions/lalamove-api/index.ts",
+   "arquivos": 11,
+   "linhas": 3030,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": true,
+   "usa_service_role": true,
+   "tabelas": [
+    "active_tracking",
+    "alerts",
+    "drivers",
+    "lalamove_orders",
+    "lalamove_priority_fee_history",
+    "lalamove_quotations",
+    "lalamove_rate_limits",
+    "lalamove_status_history",
+    "lalamove_stop_proofs",
+    "lalamove_stops",
+    "lalamove_webhook_config",
+    "rate_limit_logs"
+   ],
+   "rpcs": [
+    "claim_alert_notification"
+   ],
+   "env": [
+    "LALAMOVE_API_KEY",
+    "LALAMOVE_API_SECRET",
+    "LALAMOVE_BASE_URL",
+    "LALAMOVE_ENVIRONMENT",
+    "QUOTATION_REVALIDATE_AFTER_MS",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "geo-gateway",
+    "lalamove-webhook"
+   ],
+   "hosts_externos": [
+    "rest.lalamove.com"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "httpTimeout.ts",
+    "lalamove-rate-limits.ts",
+    "logger.ts",
+    "networkGuard.ts",
+    "notify-driver.ts",
+    "orderStatus.ts",
+    "phone.ts",
+    "queryTelemetry.ts",
+    "schemas.ts",
+    "signature.ts",
+    "specialRequests.ts",
+    "telemetry.ts",
+    "vehicleType.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/orders/FetchOrderDialog.tsx",
+    "src/components/orders/ImportCSVDialog.tsx",
+    "src/components/orders/newOrder/useOrderSubmission.ts",
+    "src/components/orders/orderDetail/useOrderActionsController.ts",
+    "src/components/webhooks/WebhookConfigPanel.tsx"
+   ],
+   "chamada_por_edges": [
+    "check-external-api"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 21
+  },
+  {
+   "nome": "lalamove-gateway",
+   "servico": "Lalamove API v3",
+   "entrada": "supabase/functions/lalamove-gateway/index.ts",
+   "arquivos": 2,
+   "linhas": 599,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "alerts",
+    "lalamove_rate_limits"
+   ],
+   "rpcs": [
+    "claim_alert_notification"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "lalamove-rate-limits.ts",
+    "queryTelemetry.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/lib/lalamove-api.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "lalamove-token-refresh",
+   "servico": "Lalamove API v3",
+   "entrada": "supabase/functions/lalamove-token-refresh/index.ts",
+   "arquivos": 5,
+   "linhas": 849,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "alerts",
+    "lalamove_uapi_sessions",
+    "lalamove_uapi_snapshot",
+    "webhook_events"
+   ],
+   "rpcs": [
+    "claim_alert_notification",
+    "resolve_alerts_por_titulo"
+   ],
+   "env": [
+    "LALAMOVE_UNIFIED_PROXY_KEY",
+    "LALAMOVE_UNIFIED_PROXY_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "br-uapi.lalamove.com",
+    "web.lalamove.com"
+   ],
+   "usa_shared": [
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "dispatcher.ts",
+    "schemas.ts",
+    "telemetry.ts",
+    "uapiVersion.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [
+    "lalamove-uapi"
+   ],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 4
+  },
+  {
+   "nome": "lalamove-uapi",
+   "servico": "Lalamove API v3",
+   "entrada": "supabase/functions/lalamove-uapi/index.ts",
+   "arquivos": 7,
+   "linhas": 1524,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "lalamove_orders",
+    "lalamove_uapi_sessions",
+    "lalamove_uapi_snapshot",
+    "lalamove_uapi_statement_item",
+    "lalamove_uapi_write_queue"
+   ],
+   "rpcs": [
+    "get_active_uapi_token"
+   ],
+   "env": [
+    "LALAMOVE_API_KEY",
+    "LALAMOVE_API_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "lalamove-token-refresh"
+   ],
+   "hosts_externos": [
+    "br-uapi.lalamove.com",
+    "web.lalamove.com"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "httpTimeout.ts",
+    "logger.ts",
+    "queryTelemetry.ts",
+    "schemas.ts",
+    "telemetry.ts",
+    "uapiVersion.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useLalamoveUapi.ts",
+    "src/hooks/useUAPIImport.ts",
+    "src/lib/lalamove-api.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 6
+  },
+  {
+   "nome": "lalamove-webhook",
+   "servico": "Lalamove API v3",
+   "entrada": "supabase/functions/lalamove-webhook/index.ts",
+   "arquivos": 11,
+   "linhas": 2168,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": true,
+   "usa_service_role": true,
+   "tabelas": [
+    "active_tracking",
+    "alerts",
+    "driver_locations",
+    "drivers",
+    "feature_flags",
+    "lalamove_order_replacements",
+    "lalamove_orders",
+    "lalamove_status_history",
+    "lalamove_stop_proofs",
+    "lalamove_stops",
+    "tracking_events",
+    "webhook_events"
+   ],
+   "rpcs": [
+    "add_job",
+    "end_order_tracking"
+   ],
+   "env": [
+    "LALAMOVE_API_SECRET",
+    "LALAMOVE_TRUSTED_IPS",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "llm-wh"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auto-notices.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "httpTimeout.ts",
+    "logger.ts",
+    "notify-driver.ts",
+    "orderStatus.ts",
+    "phone.ts",
+    "request-id.ts",
+    "schemas.ts",
+    "telemetry.ts",
+    "vehicleType.ts",
+    "webhook-payload.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/webhooks/WebhookConfigPanel.tsx",
+    "src/lib/lalamoveWebhookUrl.ts"
+   ],
+   "chamada_por_edges": [
+    "lalamove-api",
+    "llm-wh"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 18
+  },
+  {
+   "nome": "llm-wh",
+   "servico": "Dados externos",
+   "entrada": "supabase/functions/llm-wh/index.ts",
+   "arquivos": 1,
+   "linhas": 108,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "lalamove-webhook"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "httpTimeout.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [
+    "lalamove-webhook"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "login-guard",
+   "servico": null,
+   "entrada": "supabase/functions/login-guard/index.ts",
+   "arquivos": 2,
+   "linhas": 130,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [],
+   "rpcs": [
+    "check_login_lockout_v2",
+    "clear_login_attempts",
+    "record_failed_login_v2"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "schemas.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useLoginLockout.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "mcp-query",
+   "servico": null,
+   "entrada": "supabase/functions/mcp-query/index.ts",
+   "arquivos": 1,
+   "linhas": 243,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": false,
+   "tabelas": [
+    "query_telemetry"
+   ],
+   "rpcs": [
+    "can_run_db_diagnostics",
+    "mcp_introspect"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "mfa-session-log",
+   "servico": null,
+   "entrada": "supabase/functions/mfa-session-log/index.ts",
+   "arquivos": 2,
+   "linhas": 94,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "mfa_sessions"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "describe.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 1
+  },
+  {
+   "nome": "new-device-alert",
+   "servico": "Notificações/Alertas",
+   "entrada": "supabase/functions/new-device-alert/index.ts",
+   "arquivos": 3,
+   "linhas": 429,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "auth_logs",
+    "new_device_alerts",
+    "user_devices"
+   ],
+   "rpcs": [
+    "edge_secret",
+    "is_known_device"
+   ],
+   "env": [
+    "RESEND_API_KEY",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "emailSender.ts",
+    "logger.ts",
+    "resend-key.ts",
+    "schemas.ts",
+    "telemetry.ts",
+    "template.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useDeviceDetection.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 3
+  },
+  {
+   "nome": "passkey-login",
+   "servico": null,
+   "entrada": "supabase/functions/passkey-login/index.ts",
+   "arquivos": 3,
+   "linhas": 690,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": true,
+   "usa_service_role": true,
+   "tabelas": [
+    "user_passkeys",
+    "webauthn_challenges"
+   ],
+   "rpcs": [],
+   "env": [
+    "ALLOWED_ORIGINS",
+    "PASSKEY_EXPECTED_ORIGIN",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "networkGuard.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useWebAuthn.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 2
+  },
+  {
+   "nome": "passkey-register",
+   "servico": null,
+   "entrada": "supabase/functions/passkey-register/index.ts",
+   "arquivos": 2,
+   "linhas": 423,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "user_passkeys",
+    "webauthn_challenges"
+   ],
+   "rpcs": [],
+   "env": [
+    "PASSKEY_EXPECTED_ORIGIN",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "cors.ts",
+    "networkGuard.ts",
+    "schemas.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useWebAuthn.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "password-reset-request",
+   "servico": null,
+   "entrada": "supabase/functions/password-reset-request/index.ts",
+   "arquivos": 2,
+   "linhas": 184,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "password_reset_requests"
+   ],
+   "rpcs": [
+    "email_has_account"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/pages/ForgotPasswordPage.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "rotate-tokens",
+   "servico": "Segredos/token",
+   "entrada": "supabase/functions/rotate-tokens/index.ts",
+   "arquivos": 2,
+   "linhas": 262,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "alerts",
+    "bitrix24_tokens"
+   ],
+   "rpcs": [],
+   "env": [
+    "BITRIX24_CLIENT_ID",
+    "BITRIX24_CLIENT_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "httpTimeout.ts",
+    "logger.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 1
+  },
+  {
+   "nome": "route-analyzer",
+   "servico": "Lovable AI (custo por token)",
+   "entrada": "supabase/functions/route-analyzer/index.ts",
+   "arquivos": 2,
+   "linhas": 354,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "alerts",
+    "drivers",
+    "lalamove_orders",
+    "user_roles"
+   ],
+   "rpcs": [],
+   "env": [
+    "LOVABLE_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "ai.gateway.lovable.dev"
+   ],
+   "usa_shared": [
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "httpTimeout.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/dashboard/AIRouteChatbot.tsx",
+    "src/components/orders/orderDetail/OrderAiAnalysisBox.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "send-manual-message",
+   "servico": null,
+   "entrada": "supabase/functions/send-manual-message/index.ts",
+   "arquivos": 1,
+   "linhas": 101,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "lalamove_orders"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "callerId.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "manual.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useSendManualMessage.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "send-notification",
+   "servico": "Notificações/Alertas",
+   "entrada": "supabase/functions/send-notification/index.ts",
+   "arquivos": 9,
+   "linhas": 2517,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "active_tracking",
+    "alert_configurations",
+    "alerts",
+    "alerts_sent",
+    "bitrix24_tokens",
+    "drivers",
+    "geo_defaults",
+    "job_queue",
+    "lalamove_orders",
+    "order_geo_events"
+   ],
+   "rpcs": [
+    "claim_alert_notification",
+    "is_phone_opted_out",
+    "record_messaging_usage"
+   ],
+   "env": [
+    "EVOLUTION_API_KEY",
+    "EVOLUTION_API_URL",
+    "EVOLUTION_INSTANCE_NAME",
+    "RESEND_API_KEY",
+    "SLACK_WEBHOOK_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "geo-gateway"
+   ],
+   "hosts_externos": [
+    "api.resend.com"
+   ],
+   "usa_shared": [
+    "bitrix-colaboradores.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "emailSender.ts",
+    "http.ts",
+    "links-canonicos.ts",
+    "logger.ts",
+    "phone.ts",
+    "registry.ts",
+    "request-id.ts",
+    "router.ts",
+    "schemas.ts",
+    "sms.ts",
+    "telemetry.ts",
+    "template.ts",
+    "zapp.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/components/orders/OrderGeoEvents.tsx"
+   ],
+   "chamada_por_edges": [
+    "check-driver-alerts",
+    "escalate-alerts",
+    "job-worker"
+   ],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 10
+  },
+  {
+   "nome": "simulate-driver-movement",
+   "servico": "Motoristas",
+   "entrada": "supabase/functions/simulate-driver-movement/index.ts",
+   "arquivos": 2,
+   "linhas": 397,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "active_tracking",
+    "tracking_events",
+    "user_roles"
+   ],
+   "rpcs": [],
+   "env": [
+    "ENVIRONMENT",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "check-driver-alerts"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "httpTimeout.ts",
+    "schemas.ts",
+    "telemetry.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/pages/LiveMapPage.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 2
+  },
+  {
+   "nome": "singu-sync",
+   "servico": null,
+   "entrada": "supabase/functions/singu-sync/index.ts",
+   "arquivos": 1,
+   "linhas": 302,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "ext_contatos",
+    "ext_empresas",
+    "ext_fornecedores",
+    "ext_transportadoras"
+   ],
+   "rpcs": [],
+   "env": [
+    "SINGU_SUPABASE_SECRET_KEY",
+    "SINGU_SUPABASE_SERVICE_ROLE_KEY",
+    "SINGU_SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "httpTimeout.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "sms-callback",
+   "servico": null,
+   "entrada": "supabase/functions/sms-callback/index.ts",
+   "arquivos": 3,
+   "linhas": 258,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "SMS_WEBHOOK_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "cors.ts",
+    "logger.ts",
+    "registry.ts",
+    "sms.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 2
+  },
+  {
+   "nome": "telemetry-csp-report",
+   "servico": null,
+   "entrada": "supabase/functions/telemetry-csp-report/index.ts",
+   "arquivos": 2,
+   "linhas": 157,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": false,
+   "tabelas": [],
+   "rpcs": [],
+   "env": [],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "test-notification",
+   "servico": "Notificações/Alertas",
+   "entrada": "supabase/functions/test-notification/index.ts",
+   "arquivos": 3,
+   "linhas": 505,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "alert_configurations"
+   ],
+   "rpcs": [],
+   "env": [
+    "RESEND_API_KEY",
+    "SLACK_WEBHOOK_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "api.resend.com"
+   ],
+   "usa_shared": [
+    "auth.ts",
+    "contract.ts",
+    "cors.ts",
+    "describe.ts",
+    "emailSender.ts",
+    "httpTimeout.ts",
+    "schemas.ts",
+    "telemetry.ts",
+    "whatsapp-test.ts",
+    "zapp.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useMessaging.ts",
+    "src/hooks/useTestNotification.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 2
+  },
+  {
+   "nome": "web-vitals",
+   "servico": null,
+   "entrada": "supabase/functions/web-vitals/index.ts",
+   "arquivos": 2,
+   "linhas": 174,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "web_vitals"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "cors.ts",
+    "schemas.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/main.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "zapp-callback",
+   "servico": null,
+   "entrada": "supabase/functions/zapp-callback/index.ts",
+   "arquivos": 5,
+   "linhas": 1491,
+   "verify_jwt": false,
+   "metodos": [
+    "GET",
+    "OPTIONS",
+    "POST"
+   ],
+   "assina_hmac": true,
+   "usa_service_role": true,
+   "tabelas": [
+    "active_tracking",
+    "alerts",
+    "driver_incidents",
+    "drivers",
+    "lalamove_orders",
+    "lalamove_stop_proofs",
+    "lalamove_stops",
+    "notification_messages",
+    "notification_optouts",
+    "tracking_events"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "ZAPP_CALLBACK_SECRET",
+    "ZAPP_CALLBACK_SECRET_PREVIOUS"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "cors.ts",
+    "inbound-actions.ts",
+    "inbound-event.ts",
+    "inbound.ts",
+    "logger.ts",
+    "phone.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 4
+  }
+ ],
+ "chamadas_sem_pasta": []
+}

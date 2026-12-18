@@ -1,0 +1,119 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 1,
+ "onde_ficam": {
+  "telas": [
+   "src/pages (53)"
+  ],
+  "componentes": [
+   "src/components (202)",
+   "src/pages (129)",
+   "src/hooks (4)"
+  ],
+  "hooks": [
+   "src/hooks (114)",
+   "src/components (27)",
+   "src/pages (4)"
+  ],
+  "servicos_logica": [
+   "src/lib (73)",
+   "src/integrations (22)",
+   "src/services (7)"
+  ],
+  "testes": [
+   "co-localizado (__tests__) (259)",
+   "supabase/functions/<edge> (165)",
+   "co-localizado (*.test) (73)"
+  ],
+  "edge_functions": "supabase/functions",
+  "migrations": "supabase/migrations",
+  "scripts": [
+   "scripts/ci (43)",
+   "scripts/legacy (21)",
+   "scripts/db-audit (20)"
+  ],
+  "rotas": [
+   "src/App.tsx"
+  ],
+  "menu": [
+   "src/components/layout/AppLayout.tsx",
+   "src/components/layout/MobileBottomNav.tsx",
+   "src/components/layout/sidebar-config.ts",
+   "src/lib/shortcuts.ts",
+   "src/routes/route-config.ts"
+  ],
+  "docs": [
+   "docs (42)",
+   "(raiz) (5)",
+   ".github (1)"
+  ]
+ },
+ "nomenclatura": {
+  "componentes": "PascalCase (80%)",
+  "hooks": "use + PascalCase",
+  "servicos": "camelCase (78%)",
+  "edge_functions": "kebab-case (100%)",
+  "tabelas": "snake_case (95%)"
+ },
+ "barrels_index": 5,
+ "extensao_componentes": [
+  ".tsx (336)"
+ ],
+ "alias_imports": {
+  "(raiz)": {
+   "@/": "src/"
+  }
+ },
+ "commits": {
+  "convencao": "conventional commits validados por scripts/ci/commit-msg-lint.mjs (sem hook commit-msg instalado)",
+  "tipos_aceitos": [
+   "build",
+   "chore",
+   "ci",
+   "docs",
+   "feat",
+   "fix",
+   "perf",
+   "refactor",
+   "revert",
+   "security",
+   "style",
+   "test"
+  ],
+  "exemplos": [
+   "fix(seguranca): valida estritamente as mensagens do canal entre abas (item 657) (#1544)",
+   "fix(infra): garante bit executavel dos hooks de git no clone (item 76) (#1555)",
+   "fix(seguranca): limita x-request-id do gateway a UUID (item 698) (#1553)",
+   "fix(navegacao): Voltar como link real, trava durante operacao e reaproveita cache (itens 609, 611 e 612) (#1548)",
+   "chore(scripts): arquiva one-offs permissivos em scripts/legacy (item 78) (#1552)"
+  ]
+ },
+ "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
+ "codeowners": null,
+ "contributing": "docs/CONTRIBUTING.md",
+ "instrucoes_agentes": [
+  ".hermes.md",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "docs/agentes/banco.md",
+  "docs/agentes/deploy.md",
+  "docs/agentes/github-ci.md",
+  "docs/agentes/incidentes.md",
+  "docs/agentes/lalamove-api.md",
+  "docs/agentes/mapa-repo.md",
+  "docs/agentes/mensageria.md",
+  "docs/agentes/navegacao.md",
+  "docs/agentes/pendencias-dono.md",
+  "docs/agentes/regras-dominio.md"
+ ],
+ "typescript": {
+  "strict": true,
+  "noImplicitAny": true,
+  "tsconfigs": [
+   "tsconfig.app.json",
+   "tsconfig.e2e.json",
+   "tsconfig.json",
+   "tsconfig.node.json"
+  ]
+ }
+}
