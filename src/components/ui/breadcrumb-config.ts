@@ -71,7 +71,9 @@ export function saveRecentPage(path: string, label: string) {
     const existente = recent.findIndex(p => (ALIASES_DE_ROTA[p.path] ?? p.path) === canonical);
     if (existente !== -1) { recent[existente].path = canonical; recent[existente].visitedAt = new Date(); recent[existente].count++; } else { recent.unshift({ path: canonical, label, visitedAt: new Date(), count: 1 }); }
     localStorage.setItem(RECENT_PAGES_KEY, JSON.stringify(recent.slice(0, MAX_RECENT_PAGES)));
-  } catch { }
+  } catch {
+    // Item 256: localStorage bloqueado/cota cheia — recentes sao preferencia local opcional.
+  }
 }
 
 export function getFavoritePages(): FavoritePage[] {

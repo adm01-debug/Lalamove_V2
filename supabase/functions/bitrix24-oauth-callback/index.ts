@@ -36,7 +36,7 @@ function pagina(titulo: string, mensagem: string, ok: boolean): Response {
     `<!doctype html><html><head><meta charset="utf-8"><title>${titulo}</title></head><body>
 <p>${escapo}</p>
 <script>
-  try { window.opener?.postMessage(${JSON.stringify(evento)}, "*"); } catch (e) {}
+  try { window.opener?.postMessage(${JSON.stringify(evento)}, "*"); } catch (e) { /* Item 256: opener fechado ou cross-origin — o aviso e best-effort. */ }
   if (window.opener) window.close();
 </script>
 </body></html>`,

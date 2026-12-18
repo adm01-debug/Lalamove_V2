@@ -128,7 +128,9 @@ export function SmartBreadcrumbs({
     if (navigator.share) {
       try {
         await navigator.share({ title: currentPageInfo.label, url: window.location.href });
-      } catch {}
+      } catch {
+        // Item 256: usuario cancelou ou o share nativo nao esta disponivel — nada a recuperar.
+      }
     } else {
       handleCopyLink();
     }
