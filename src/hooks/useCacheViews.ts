@@ -230,12 +230,12 @@ export function useCacheNeedsRefresh() {
  * Hook para auto-refresh baseado em timer
  * Útil para dashboards que precisam de dados sempre frescos
  */
-export function useAutoRefreshCache(intervalMinutes: number = 60) {
+export function useAutoRefreshCache(intervalMinutes: number = 60, enabled: boolean = true) {
   const { mutateAsync: refresh } = useRefreshCache();
   const { needsRefresh } = useCacheNeedsRefresh();
 
   useEffect(() => {
-    if (!needsRefresh) return;
+    if (!enabled || !needsRefresh) return;
 
     const intervalMs = intervalMinutes * 60 * 1000;
     const timer = setInterval(() => {
@@ -243,7 +243,7 @@ export function useAutoRefreshCache(intervalMinutes: number = 60) {
     }, intervalMs);
 
     return () => clearInterval(timer);
-  }, [needsRefresh, intervalMinutes, refresh]);
+  }, [enabled, needsRefresh, intervalMinutes, refresh]);
 }
 
 // ============================================================================

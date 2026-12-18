@@ -1,17 +1,19 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
-import { Route, Clock, Navigation, Image, Layers, MapPin, Target } from 'lucide-react';
+import { Route, Clock, Navigation, Image, Layers, MapPin, Target, Search, Waypoints } from 'lucide-react';
 import { OptimizationTab } from './map-tools/OptimizationTab';
 import { MatrixTab } from './map-tools/MatrixTab';
 import { IsochroneTab } from './map-tools/IsochroneTab';
 import { MapMatchingTab } from './map-tools/MapMatchingTab';
 import { StaticImageTab } from './map-tools/StaticImageTab';
 import { TilequeryTab } from './map-tools/TilequeryTab';
+import { GeocodingTab } from './map-tools/GeocodingTab';
+import { RouteTab } from './map-tools/RouteTab';
 
 export default function MapToolsPage() {
   // UX-154: a aba aberta vive na URL (`?aba=`), para o F5 e o link copiado
   // reabrirem a mesma secao em vez de voltar sempre para a primeira.
-  const [aba, setAba] = useSearchParamsState<string>('aba', 'optimization', ['optimization', 'matrix', 'isochrone', 'map-matching', 'static-image', 'tilequery'] as const);
+  const [aba, setAba] = useSearchParamsState<string>('aba', 'optimization', ['optimization', 'matrix', 'route', 'geocoding', 'isochrone', 'map-matching', 'static-image', 'tilequery'] as const);
 
   return (
     <div className="p-4 md:p-6 space-y-6 max-w-5xl">
@@ -26,6 +28,8 @@ export default function MapToolsPage() {
       </div>
       <Tabs value={aba} onValueChange={setAba} className="space-y-4">
         <TabsList className="flex-wrap h-auto gap-1">
+          <TabsTrigger value="geocoding" className="gap-1.5"><Search className="w-3.5 h-3.5" /> Geocodificação</TabsTrigger>
+          <TabsTrigger value="route" className="gap-1.5"><Waypoints className="w-3.5 h-3.5" /> Rota</TabsTrigger>
           <TabsTrigger value="optimization" className="gap-1.5"><Route className="w-3.5 h-3.5" /> Otimização</TabsTrigger>
           <TabsTrigger value="matrix" className="gap-1.5"><Target className="w-3.5 h-3.5" /> Matriz</TabsTrigger>
           <TabsTrigger value="isochrone" className="gap-1.5"><Clock className="w-3.5 h-3.5" /> Isócronas</TabsTrigger>
@@ -33,6 +37,8 @@ export default function MapToolsPage() {
           <TabsTrigger value="static-image" className="gap-1.5"><Image className="w-3.5 h-3.5" /> Imagem Estática</TabsTrigger>
           <TabsTrigger value="tilequery" className="gap-1.5"><MapPin className="w-3.5 h-3.5" /> Tilequery</TabsTrigger>
         </TabsList>
+        <TabsContent value="geocoding"><GeocodingTab /></TabsContent>
+        <TabsContent value="route"><RouteTab /></TabsContent>
         <TabsContent value="optimization"><OptimizationTab /></TabsContent>
         <TabsContent value="matrix"><MatrixTab /></TabsContent>
         <TabsContent value="isochrone"><IsochroneTab /></TabsContent>

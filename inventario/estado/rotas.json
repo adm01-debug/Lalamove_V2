@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 17,
     "itens_de_menu": 46,
-    "hooks_distintos": 223,
+    "hooks_distintos": 230,
     "problemas": 0
   },
   "rotas": [
@@ -527,6 +527,10 @@
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.tsx"
+        },
+        {
+          "nome": "useAutoRefreshCache",
+          "arquivo": "src/hooks/useCacheViews.ts"
         },
         {
           "nome": "useCachedStats",
@@ -1523,8 +1527,28 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 21,
       "hooks": [
+        {
+          "nome": "useAddressSearchBox",
+          "arquivo": "src/hooks/useGeoSearch.ts"
+        },
+        {
+          "nome": "useDebouncedValue",
+          "arquivo": "src/hooks/useDebouncedValue.ts"
+        },
+        {
+          "nome": "useGeoAutocomplete",
+          "arquivo": "src/hooks/useGeo.ts"
+        },
+        {
+          "nome": "useGeocode",
+          "arquivo": "src/hooks/useGeo.ts"
+        },
+        {
+          "nome": "useGeoPlaceDetails",
+          "arquivo": "src/hooks/useGeo.ts"
+        },
         {
           "nome": "useMapboxDirections",
           "arquivo": "src/hooks/useMapbox.ts"
@@ -1554,6 +1578,14 @@
           "arquivo": "src/hooks/useMapbox.ts"
         },
         {
+          "nome": "useMatrix",
+          "arquivo": "src/hooks/useGeo.ts"
+        },
+        {
+          "nome": "useRoute",
+          "arquivo": "src/hooks/useGeo.ts"
+        },
+        {
           "nome": "useSearchParamsState",
           "arquivo": "src/hooks/useSearchParamsState.ts"
         }
@@ -1563,7 +1595,9 @@
         "geo-gateway"
       ],
       "rpcs": [],
-      "tabelas": [],
+      "tabelas": [
+        "lalamove_orders"
+      ],
       "imports_quebrados": []
     },
     {
@@ -3240,6 +3274,12 @@
         "/drivers"
       ]
     },
+    "useAddressSearchBox": {
+      "arquivo": "src/hooks/useGeoSearch.ts",
+      "rotas": [
+        "/map-tools"
+      ]
+    },
     "useAdvancedReports": {
       "arquivo": "src/hooks/useAdvancedReports.ts",
       "rotas": [
@@ -3382,6 +3422,12 @@
         "/security"
       ]
     },
+    "useAutoRefreshCache": {
+      "arquivo": "src/hooks/useCacheViews.ts",
+      "rotas": [
+        "/cache-monitoring"
+      ]
+    },
     "useBitrix24": {
       "arquivo": "src/hooks/useBitrix24.ts",
       "rotas": [
@@ -3510,7 +3556,8 @@
       "rotas": [
         "/contacts",
         "/drivers",
-        "/external-data"
+        "/external-data",
+        "/map-tools"
       ]
     },
     "useDeleteAlertConfiguration": {
@@ -3720,6 +3767,12 @@
         "/roles"
       ]
     },
+    "useGeoAutocomplete": {
+      "arquivo": "src/hooks/useGeo.ts",
+      "rotas": [
+        "/map-tools"
+      ]
+    },
     "useGeoBudgetStatus": {
       "arquivo": "src/hooks/useGeoAdmin.ts",
       "rotas": [
@@ -3744,6 +3797,12 @@
         "/settings/maps"
       ]
     },
+    "useGeoPlaceDetails": {
+      "arquivo": "src/hooks/useGeo.ts",
+      "rotas": [
+        "/map-tools"
+      ]
+    },
     "useGeoPriceList": {
       "arquivo": "src/hooks/useGeoAdmin.ts",
       "rotas": [
@@ -3766,6 +3825,12 @@
       "arquivo": "src/hooks/useGeoAdmin.ts",
       "rotas": [
         "/settings/maps"
+      ]
+    },
+    "useGeocode": {
+      "arquivo": "src/hooks/useGeo.ts",
+      "rotas": [
+        "/map-tools"
       ]
     },
     "useGuardDeSaida": {
@@ -4019,6 +4084,12 @@
       "arquivo": "src/hooks/useWebhookEvents.ts",
       "rotas": [
         "/webhooks"
+      ]
+    },
+    "useMatrix": {
+      "arquivo": "src/hooks/useGeo.ts",
+      "rotas": [
+        "/map-tools"
       ]
     },
     "useMessageTemplates": {
@@ -4328,6 +4399,12 @@
       "arquivo": "src/hooks/useGeoAdmin.ts",
       "rotas": [
         "/settings/maps"
+      ]
+    },
+    "useRoute": {
+      "arquivo": "src/hooks/useGeo.ts",
+      "rotas": [
+        "/map-tools"
       ]
     },
     "useSLAMetrics": {
