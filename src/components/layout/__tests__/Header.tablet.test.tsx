@@ -22,7 +22,9 @@ describe('Header em tablet — cabecalho sem sobreposicao (item 474)', () => {
     expect(user).not.toContain('text-right hidden md:block');
   });
 
-  it('o botao da conta tem nome acessivel mesmo com o nome oculto', () => {
-    expect(ler('src/components/layout/HeaderUser.tsx')).toContain('aria-label="Menu da conta"');
+  it('o botao da conta tem nome acessivel que inclui o texto visivel (label-content-name-mismatch)', () => {
+    const user = ler('src/components/layout/HeaderUser.tsx');
+    expect(user).toMatch(/aria-label=\{`Menu da conta de \$\{getDisplayName\(user\)/);
+    expect(user).toContain("user?.email || 'user@email.com'");
   });
 });
