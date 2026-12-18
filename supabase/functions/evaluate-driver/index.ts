@@ -14,6 +14,7 @@ import { calculateRiskAnalysis, type RiskAnalysis, type RiskFactor } from "./ris
 import { destinoDaAvaliacao, prioridadeDaFila } from "./fila.ts";
 import { evaluateCondition, type CondicaoDeRegra } from "./condicao.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { despacharAlerta } from "../_shared/despacho-alerta.ts";
 
 // ============= TYPES =============
 
@@ -360,17 +361,30 @@ serve(async (req) => {
       };
 
       // Create alert
-      const { error: blacklistAlertError } = await supabase.from('alerts').insert({
+      const msgBlacklist = `Motorista ${evaluatedDriver.name} está na blacklist e foi bloqueado automaticamente.`;
+      const { data: alertaBlacklist, error: blacklistAlertError } = await supabase.from('alerts').insert({
         type: 'DRIVER_BLOCKED',
         severity: 'CRITICAL',
         title: 'Motorista Bloqueado Detectado',
-        message: `Motorista ${evaluatedDriver.name} está na blacklist e foi bloqueado automaticamente.`,
+        message: msgBlacklist,
         driver_id: driverId,
         order_id: orderId || null,
-      });
+      }).select('id').maybeSingle();
 
       if (blacklistAlertError) {
         logger.error('[evaluate-driver] Falha ao registrar alerta de blacklist:', blacklistAlertError);
+      } else if (alertaBlacklist?.id) {
+        // Item 846: o alerta so existia no painel; com canal ativo ele tambem sai.
+        const despacho = await despacharAlerta(supabase, {
+          id: alertaBlacklist.id,
+          type: 'DRIVER_BLOCKED',
+          severity: 'CRITICAL',
+          title: 'Motorista Bloqueado Detectado',
+          message: msgBlacklist,
+          driver_id: driverId,
+          order_id: orderId || null,
+        });
+        if (!despacho.despachado) logger.log(`[evaluate-driver] blacklist: ${despacho.motivo}`);
       }
 
       // Save evaluation
@@ -540,18 +554,31 @@ serve(async (req) => {
         .update({ status: 'BLOCKED' })
         .eq('id', driverId);
 
-      const { error: blockedAlertError } = await supabase.from('alerts').insert({
+      const msgBloqueio = `Motorista ${evaluatedDriver.name} foi bloqueado devido a risco crítico (score: ${result.riskScore.toFixed(1)}).`;
+      const { data: alertaBloqueio, error: blockedAlertError } = await supabase.from('alerts').insert({
         type: 'DRIVER_BLOCKED',
         severity: 'CRITICAL',
         title: 'Motorista Bloqueado Automaticamente',
-        message: `Motorista ${evaluatedDriver.name} foi bloqueado devido a risco crítico (score: ${result.riskScore.toFixed(1)}).`,
+        message: msgBloqueio,
         driver_id: driverId,
         order_id: orderId || null,
         metadata: { riskFactors: result.riskFactors, riskReasons: result.riskReasons }
-      });
+      }).select('id').maybeSingle();
 
       if (blockedAlertError) {
         logger.error('[evaluate-driver] Falha ao registrar alerta de bloqueio:', blockedAlertError);
+      } else if (alertaBloqueio?.id) {
+        const despacho = await despacharAlerta(supabase, {
+          id: alertaBloqueio.id,
+          type: 'DRIVER_BLOCKED',
+          severity: 'CRITICAL',
+          title: 'Motorista Bloqueado Automaticamente',
+          message: msgBloqueio,
+          driver_id: driverId,
+          order_id: orderId || null,
+          metadata: { riskFactors: result.riskFactors, riskReasons: result.riskReasons },
+        });
+        if (!despacho.despachado) logger.log(`[evaluate-driver] bloqueio: ${despacho.motivo}`);
       }
     } else if (destinoDaAvaliacao(result) === "FILA_MANUAL") {
       // Item F-9: a reavaliacao disparada por incidente chega sem pedido
@@ -591,18 +618,31 @@ serve(async (req) => {
       if (!queueError && (filaCriada?.length ?? 0) === 0) {
         logger.log('[evaluate-driver] Aprovação já estava pendente para este motorista/pedido; alerta não repetido');
       } else {
-        const { error: approvalAlertError } = await supabase.from('alerts').insert({
+        const msgAprovacao = `Motorista ${evaluatedDriver.name} (Score: ${result.riskScore.toFixed(1)}) requer aprovação manual.`;
+        const { data: alertaAprovacao, error: approvalAlertError } = await supabase.from('alerts').insert({
           type: 'APPROVAL_REQUIRED',
           severity: 'WARNING',
           title: 'Aprovação Manual Necessária',
-          message: `Motorista ${evaluatedDriver.name} (Score: ${result.riskScore.toFixed(1)}) requer aprovação manual.`,
+          message: msgAprovacao,
           driver_id: driverId,
           order_id: orderId,
           metadata: { riskFactors: result.riskFactors, riskReasons: result.riskReasons }
-        });
+        }).select('id').maybeSingle();
 
         if (approvalAlertError) {
           logger.error('[evaluate-driver] Falha ao registrar alerta de aprovação:', approvalAlertError);
+        } else if (alertaAprovacao?.id) {
+          const despacho = await despacharAlerta(supabase, {
+            id: alertaAprovacao.id,
+            type: 'APPROVAL_REQUIRED',
+            severity: 'WARNING',
+            title: 'Aprovação Manual Necessária',
+            message: msgAprovacao,
+            driver_id: driverId,
+            order_id: orderId,
+            metadata: { riskFactors: result.riskFactors, riskReasons: result.riskReasons },
+          });
+          if (!despacho.despachado) logger.log(`[evaluate-driver] aprovação: ${despacho.motivo}`);
         }
       }
     }
