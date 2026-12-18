@@ -48,6 +48,8 @@ const pageConfig: Record<string, { title: string; subtitle?: string }> = {
   '/evaluations': { title: 'Avaliações', subtitle: 'Histórico de avaliações de motoristas' },
   '/alert-configurations': { title: 'Configurações de Alertas', subtitle: 'Canais e templates de notificação' },
   '/system-health': { title: 'Saúde do Sistema', subtitle: 'Monitoramento de serviços' },
+  '/system-health-expanded': { title: 'Saúde Detalhada', subtitle: 'Métricas detalhadas dos serviços' },
+  '/cache-status': { title: 'Status do Cache', subtitle: 'Origem e validade dos dados em cache' },
   '/cache-monitoring': { title: 'Monitoramento de Cache', subtitle: 'Performance e estatísticas' },
   '/job-queue': { title: 'Fila de Jobs', subtitle: 'Tarefas em processamento' },
   '/notification-history': { title: 'Histórico de Notificações', subtitle: 'Registro de alertas enviados' },
