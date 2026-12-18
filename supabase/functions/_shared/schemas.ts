@@ -493,10 +493,6 @@ const externalCompaniesV1 = z.discriminatedUnion("action", [
     search: z.string().optional().nullable(),
     limit: z.number().int().positive().max(200).default(20),
   }),
-  z.object({
-    action: z.literal("schema"),
-    table: externalCompaniesTable,
-  }),
   z.object({ action: z.literal("stats") }),
 ]);
 const externalCompaniesV2 = externalCompaniesV1;
