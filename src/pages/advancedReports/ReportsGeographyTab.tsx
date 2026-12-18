@@ -96,7 +96,7 @@ export function ReportsGeographyTab({
         <TableBody>
           {geography.map((g) => (
             <TableRow key={g.region}>
-              <TableCell className="font-medium max-w-[220px] truncate">{g.region}</TableCell>
+              <TableCell className="font-medium max-w-[220px] truncate" title={g.region}>{g.region}</TableCell>
               <TableCell className="text-right">{g.count}</TableCell>
               <TableCell className="text-right">{fmtCurrency(g.totalCost, currency)}</TableCell>
               <TableCell className="text-right">{g.avgDistanceKm} km</TableCell>

@@ -37,7 +37,7 @@ export function UAPIStatusCards() {
                 Indisponível — ver sessão
               </p>
             ) : (
-              <p className="text-lg font-bold text-foreground truncate">
+              <p className="text-lg font-bold text-foreground truncate" title={wallet?.formatted ?? undefined}>
                 {wallet?.formatted ?? '—'}
               </p>
             )}
