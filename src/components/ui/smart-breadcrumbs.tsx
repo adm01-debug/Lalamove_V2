@@ -244,23 +244,6 @@ export function SmartBreadcrumbs({
             );
           })}
         </ol>
-        {showFavorites && (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button aria-label={isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
-                variant="ghost"
-                size="icon"
-                className="h-7 w-7"
-                onClick={handleToggleFavorite}
-              >
-                <Star className={cn('w-3.5 h-3.5', isFav && 'fill-amber-400 text-amber-400')} />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom">
-              {isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
-            </TooltipContent>
-          </Tooltip>
-        )}
       </div>
       <div className="flex items-center gap-1">
         {showQuickActions && quickActions.length > 0 && (
