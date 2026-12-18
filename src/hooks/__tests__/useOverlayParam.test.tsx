@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { useOverlayParam } from '@/hooks/useOverlayParam';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 function Sonda() {
   const [valor, abrir, fechar] = useOverlayParam('motorista');
@@ -56,5 +57,38 @@ describe('useOverlayParam (UX-149)', () => {
     expect(busca).toContain('status=APPROVED');
     expect(busca).toContain('highlight=abc');
     expect(busca).not.toContain('motorista=');
+  });
+});
+
+
+function SondaOverlay() {
+  const [valor, , fechar] = useOverlayParam('pedido');
+  const { search } = useLocation();
+  return (
+    <div>
+      <span data-testid="busca-overlay">{search}</span>
+      <Dialog open={!!valor} onOpenChange={(aberto) => { if (!aberto) fechar(); }}>
+        <DialogContent>
+          <DialogTitle>Detalhe do pedido</DialogTitle>
+          <span data-testid="overlay-aberto">{valor}</span>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+describe('UX-150: Esc fecha o overlay e limpa o parametro', () => {
+  it('pressionar Esc fecha o Dialog e remove ?pedido= da URL', () => {
+    render(
+      <MemoryRouter initialEntries={['/orders?pedido=ped-7&status=ON_GOING']}>
+        <SondaOverlay />
+      </MemoryRouter>,
+    );
+    expect(screen.getByTestId('overlay-aberto').textContent).toBe('ped-7');
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape', code: 'Escape' });
+    expect(screen.queryByTestId('overlay-aberto')).toBeNull();
+    const busca = screen.getByTestId('busca-overlay').textContent ?? '';
+    expect(busca).not.toContain('pedido=');
+    expect(busca).toContain('status=ON_GOING');
   });
 });
