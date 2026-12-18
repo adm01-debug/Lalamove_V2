@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { useLocation, useNavigate, type NavigateOptions, type To } from 'react-router-dom';
 import { deveAnimarTrocaDeRota } from '@/lib/reducedMotion';
+import { useNavV2Ativa } from '@/hooks/navV2Contexto';
 
 /** Tempo maximo de espera pela pintura da rota nova antes de liberar o navegador. */
 const LIMITE_ESPERA_MS = 1000;
@@ -33,6 +34,7 @@ function podeTransicionar(): boolean {
 export function useTransicaoDeRota(): (to: To, options?: NavigateOptions) => void {
   const navigate = useNavigate();
   const location = useLocation();
+  const navV2Ativa = useNavV2Ativa();
   const pendenteRef = useRef<(() => void) | null>(null);
   const chaveRef = useRef(location.key);
 
@@ -48,17 +50,17 @@ export function useTransicaoDeRota(): (to: To, options?: NavigateOptions) => voi
   }, [location.key]);
 
   useEffect(() => {
-    if (!podeTransicionar()) return;
+    if (!navV2Ativa || !podeTransicionar()) return;
     const raiz = document.documentElement;
     raiz.dataset.rotaAnimada = 'true';
     return () => {
       delete raiz.dataset.rotaAnimada;
     };
-  }, []);
+  }, [navV2Ativa]);
 
   return useCallback(
     (to: To, options?: NavigateOptions) => {
-      if (!podeTransicionar()) {
+      if (!navV2Ativa || !podeTransicionar()) {
         void navigate(to, options);
         return;
       }
@@ -82,6 +84,6 @@ export function useTransicaoDeRota(): (to: To, options?: NavigateOptions) => voi
           }),
       );
     },
-    [navigate],
+    [navigate, navV2Ativa],
   );
 }
