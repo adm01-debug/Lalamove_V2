@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { TablesInsert } from '@/integrations/supabase/types';
 import { toast } from 'sonner';
+import { toastErroComRetry } from '@/lib/toastErroComRetry';
 import { ALERT_RULE_CHANNEL, pickAlertRuleRows } from '@/lib/alertRuleChannel';
 
 export interface AlertSettings {
@@ -157,7 +158,9 @@ export function useAlertSettings() {
       setHasChanges(false);
     } catch (error) {
       logger.error('Error saving settings:', error);
-      toast.error('Erro ao salvar configurações');
+      toastErroComRetry('Erro ao salvar configurações', undefined, () => {
+        void saveSettings();
+      });
     } finally {
       setSaving(false);
     }
