@@ -57,7 +57,7 @@ describe('MobileBottomNav — RBAC (etapa 258)', () => {
 describe('gaveta Mais derivada do sidebar-config (item 138)', () => {
   it('traz todas as telas do menu com rotulo, icone e papel da fonte unica', async () => {
     const { menuCategories } = await import('@/components/layout/sidebar-config');
-    const { moreMenuItems } = await import('@/components/layout/MobileBottomNav');
+    const { moreMenuItems } = await import('@/components/layout/more-menu-items');
     const doMenu = menuCategories.flatMap((c) => c.items.map((i) => i.path));
     expect(moreMenuItems.map((i) => i.path)).toEqual(doMenu);
 
