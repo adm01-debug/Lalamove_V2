@@ -42,6 +42,15 @@ describe('MobileBottomNav — RBAC (etapa 258)', () => {
     expect(screen.queryByText('Mapa ao Vivo')).toBeTruthy();
   });
 
+  it('viewer nao recebe Configuracoes no menu Mais (item 864)', async () => {
+    roles = ['viewer'];
+    renderNav();
+    fireEvent.click(screen.getByText('Mais'));
+    expect(await screen.findByText('Buscar em tudo')).toBeTruthy();
+    // a rota /settings exige manager; mostrar no menu levava o viewer para "nao autorizado"
+    expect(screen.queryByText('Configurações')).toBeNull();
+  });
+
   it('manager vê Aprovações e os itens de gestão', async () => {
     roles = ['manager'];
     renderNav();
@@ -52,5 +61,6 @@ describe('MobileBottomNav — RBAC (etapa 258)', () => {
     expect(await screen.findByText('Webhooks')).toBeTruthy();
     expect(screen.getByText('Regras de Risco')).toBeTruthy();
     expect(screen.getByText('Motoristas')).toBeTruthy();
+    expect(screen.getByText('Configurações')).toBeTruthy();
   });
 });
