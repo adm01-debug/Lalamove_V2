@@ -94,13 +94,26 @@ function EsqueletoMapa() {
 export function RouteSkeleton({ pathname }: { pathname: string }) {
   const tipo = tipoDeEsqueleto(pathname);
   return (
-    <div role="status" aria-live="polite" aria-busy="true" data-esqueleto={tipo} className="p-4 md:p-6">
-      <span className="sr-only">Carregando a tela...</span>
-      <div aria-hidden="true">
-        {tipo === 'lista' && <EsqueletoLista />}
-        {tipo === 'formulario' && <EsqueletoFormulario />}
-        {tipo === 'mapa' && <EsqueletoMapa />}
-        {tipo === 'painel' && <EsqueletoPainel />}
+    // Item 481 + regra axe `scrollable-region-focusable`: o esqueleto fica em um
+    // layer de posicionamento próprio (`relative` no pai, `absolute inset-0` aqui)
+    // para nunca "estourar" o `<main>` durante o carregamento — quando ele era um
+    // bloco normal, um esqueleto mais alto que o viewport tornava o `<main>`
+    // scrollável sem descendente focável e o axe reprovava a tela inteira.
+    <div className="relative min-h-full">
+      <div
+        role="status"
+        aria-live="polite"
+        aria-busy="true"
+        data-esqueleto={tipo}
+        className="absolute inset-0 overflow-hidden p-4 md:p-6"
+      >
+        <span className="sr-only">Carregando a tela...</span>
+        <div aria-hidden="true">
+          {tipo === 'lista' && <EsqueletoLista />}
+          {tipo === 'formulario' && <EsqueletoFormulario />}
+          {tipo === 'mapa' && <EsqueletoMapa />}
+          {tipo === 'painel' && <EsqueletoPainel />}
+        </div>
       </div>
     </div>
   );
