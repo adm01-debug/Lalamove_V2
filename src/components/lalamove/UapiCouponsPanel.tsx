@@ -13,6 +13,7 @@ import {
   UapiError,
   COUPONS_PAGE_SIZE,
 } from '@/hooks/useLalamoveUapi';
+import { UapiWriteQueueNotice } from './UapiWriteQueueNotice';
 import { formatFen, formatUapiTime } from '@/lib/uapiFormat';
 import { isUapiSessionMissing } from '@/lib/uapiErrors';
 import { UapiSessionRequired } from '@/components/lalamove/UapiSessionRequired';
@@ -37,8 +38,12 @@ export function UapiCouponsPanel() {
       return;
     }
     try {
-      await exchange.mutateAsync(code);
-      toast.success('Cupom resgatado com sucesso!');
+      const r = await exchange.mutateAsync(code);
+      toast.success(
+        r.queued
+          ? 'Resgate registrado — a Lalamove aplica em instantes. Acompanhe abaixo.'
+          : 'Cupom resgatado com sucesso!',
+      );
       setCode('');
     } catch (err) {
       if (err instanceof UapiError) {
@@ -134,6 +139,8 @@ export function UapiCouponsPanel() {
             </Button>
           </div>
         )}
+
+        <UapiWriteQueueNotice actions={['exchange-coupon']} />
       </CardContent>
     </Card>
   );

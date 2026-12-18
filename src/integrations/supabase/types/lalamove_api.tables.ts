@@ -97,6 +97,48 @@ export type lalamove_api_t = {
         }
         Relationships: []
   },
+  lalamove_uapi_write_queue: {
+        Row: {
+          action: string
+          attempts: number
+          created_at: string
+          error: string | null
+          id: number
+          processed_at: string | null
+          requested_by: string | null
+          result: Json | null
+          status: string
+          uapi_args: Json
+          uapi_method: string
+        }
+        Insert: {
+          action: string
+          attempts?: number
+          created_at?: string
+          error?: string | null
+          id?: number
+          processed_at?: string | null
+          requested_by?: string | null
+          result?: Json | null
+          status?: string
+          uapi_args?: Json
+          uapi_method: string
+        }
+        Update: {
+          action?: string
+          attempts?: number
+          created_at?: string
+          error?: string | null
+          id?: number
+          processed_at?: string | null
+          requested_by?: string | null
+          result?: Json | null
+          status?: string
+          uapi_args?: Json
+          uapi_method?: string
+        }
+        Relationships: []
+  },
   lalamove_webhook_config: {
         Row: {
           created_at: string

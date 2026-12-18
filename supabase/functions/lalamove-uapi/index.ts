@@ -11,6 +11,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
+import { enfileirarEscrita, resolverEscrita, vaiParaFila } from "./escritaUapi.ts";
 import { statusPodeAvancar, UAPI_STATUS_PARA_LOCAL } from "./import-status.ts";
 import {
   iniciarCiclo,
@@ -1056,25 +1057,36 @@ serve(async (req) => {
         result = await getFleet(accessToken, { fleet_type_code: 2, ...body });
         break;
 
-      case 'favorite-driver':
+      case 'favorite-driver': {
+        // B-EDGE-04: gerir a frota (favoritar e bloquear motorista) muda quem a
+        // operacao pode escalar. O `lalamove-api` ja exige manager para trocar
+        // motorista e cobrar taxa; aqui a porta estava aberta a qualquer conta
+        // logada — um viewer bloqueava o motorista de todo mundo.
+        const gateFrota = await requireRole(req, ['admin', 'manager'], corsFor(req));
+        if (gateFrota.error) return gateFrota.error;
         if (!body.driver_fid || !body.driver_action) {
           return new Response(
             JSON.stringify({ error: 'driver_fid and driver_action (add/remove) are required' }),
             { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
-        result = await manageFavoriteDriver(accessToken, body.driver_fid, body.driver_action);
+        // B-EDGE-04: a fila executa no coletor; aqui so marcamos sucesso.
+        result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
         break;
+      }
 
-      case 'block-driver':
+      case 'block-driver': {
+        const gateBloqueio = await requireRole(req, ['admin', 'manager'], corsFor(req));
+        if (gateBloqueio.error) return gateBloqueio.error;
         if (!body.driver_fid || !body.driver_action) {
           return new Response(
             JSON.stringify({ error: 'driver_fid and driver_action (block/unblock) are required' }),
             { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
-        result = await manageBlockedDriver(accessToken, body.driver_fid, body.driver_action);
+        result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
         break;
+      }
 
       // --- Driver Rating ---
       case 'rate-driver':
@@ -1084,7 +1096,7 @@ serve(async (req) => {
             { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
-        result = await rateDriver(accessToken, body);
+        result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
         break;
 
       // --- User & Account ---
@@ -1123,7 +1135,7 @@ serve(async (req) => {
             { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
           );
         }
-        result = await exchangeCoupon(accessToken, body.code);
+        result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
         break;
 
       // --- Bulk Import ---
@@ -1269,6 +1281,38 @@ serve(async (req) => {
           endOfHistory = true;
         }
       }
+    }
+
+    // B-EDGE-04: escrita da UAPI nao sai daqui — o gateway assinado recusa
+    // chamada de servidor (ret 10010). Fica na fila para o coletor executar
+    // dentro da pagina autenticada.
+    if (action && vaiParaFila(action) && result.ret === 0) {
+      const pedido = resolverEscrita(action, body);
+      if (!pedido) {
+        return new Response(
+          JSON.stringify({ error: `payload incompleto para ${action}` }),
+          { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+        );
+      }
+      const { data: naFila, error: erroFila } = await enfileirarEscrita(
+        supabase,
+        pedido,
+        String(
+          decodeJwtPayload((req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, ''))?.sub ?? '',
+        ) || null,
+      );
+      if (erroFila || !naFila) {
+        logger.error(`Fila de escrita ${action} indisponivel:`, erroFila ?? 'sem id');
+        return new Response(
+          JSON.stringify({ error: 'Nao foi possivel registrar o pedido' }),
+          { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+        );
+      }
+      result = {
+        ret: 0,
+        msg: 'Pedido registrado',
+        data: { queued: true, queue_id: naFila.id, action },
+      } as { ret: number; data?: unknown; msg?: string };
     }
 
     return new Response(
