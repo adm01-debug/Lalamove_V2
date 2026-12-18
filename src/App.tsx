@@ -1,4 +1,5 @@
 import { Suspense, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -146,6 +147,9 @@ const AppContent = () => {
   const [atalhosAbertos, setAtalhosAbertos] = useState(false);
 
   return (
+    // Item 583: `user` respeita "reduzir movimento" do sistema operacional em
+    // todo `motion.*` da árvore, sem cada componente checar a mídia.
+    <MotionConfig reducedMotion="user">
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
@@ -244,6 +248,7 @@ const AppContent = () => {
         </AuthProvider>
       </QueryClientProvider>
     </ErrorBoundary>
+    </MotionConfig>
   );
 };
 
