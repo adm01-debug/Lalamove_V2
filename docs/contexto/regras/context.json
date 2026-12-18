@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "34ae2c8ca88a066b60aa3efb2ed64f5cba049b8f",
+  "sha": "01db6c2fb234f5b6bd8ab21ae1e937bf4e769efe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-18 21:42 UTC",
-  "files_total": 2147,
-  "code_files": 1885,
-  "code_lines": 255598
+  "generated_at": "2026-12-18 21:49 UTC",
+  "files_total": 2149,
+  "code_files": 1887,
+  "code_lines": 255700
  },
  "version": "1.3.2",
- "facts_hash": "714234f93a0eee83",
+ "facts_hash": "c94590fd42df9707",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 889,
-   ".tsx": 488,
+   ".tsx": 490,
    ".sql": 361,
    ".mjs": 140,
    ".py": 7,
@@ -22205,7 +22205,7 @@
     "file": ".github/workflows/restore-drill.yml"
    }
   ],
-  "components_count": 373,
+  "components_count": 375,
   "hooks": [
    {
     "name": "useOrders",
@@ -24064,8 +24064,8 @@
   },
   {
    "module": "src/components",
-   "files": 372,
-   "lines": 47355,
+   "files": 374,
+   "lines": 47457,
    "tables": [
     "active_tracking",
     "alerts",
@@ -47580,6 +47580,22 @@
    {
     "file": "src/components/layout/__tests__/header-ruido-ux089.test.tsx",
     "name": "mantem poucos alvos de clique que nao navegam"
+   },
+   {
+    "file": "src/components/layout/__tests__/indicador-ativo-ux084.test.tsx",
+    "name": "indicador de item ativo unificado (UX-084)"
+   },
+   {
+    "file": "src/components/layout/__tests__/indicador-ativo-ux084.test.tsx",
+    "name": "menu lateral: barra lateral so no item da rota atual"
+   },
+   {
+    "file": "src/components/layout/__tests__/indicador-ativo-ux084.test.tsx",
+    "name": "barra inferior: barra no topo do item ativo e do "
+   },
+   {
+    "file": "src/components/layout/__tests__/indicador-ativo-ux084.test.tsx",
+    "name": "gaveta mobile: barra lateral alinhada ao item, nao ao painel"
    },
    {
     "file": "src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts",
@@ -85311,9 +85327,17 @@
     "function HeaderUser"
    ]
   },
+  "src/components/layout/IndicadorItemAtivo.tsx": {
+   "path": "src/components/layout/IndicadorItemAtivo.tsx",
+   "lines": 26,
+   "exports": [
+    "function IndicadorItemAtivo",
+    "const CLASSES_ITEM_ATIVO"
+   ]
+  },
   "src/components/layout/MobileBottomNav.tsx": {
    "path": "src/components/layout/MobileBottomNav.tsx",
-   "lines": 323,
+   "lines": 322,
    "exports": [
     "function MobileBottomNav"
    ],
@@ -85323,7 +85347,7 @@
   },
   "src/components/layout/MobileSidebar.tsx": {
    "path": "src/components/layout/MobileSidebar.tsx",
-   "lines": 228,
+   "lines": 225,
    "exports": [
     "function MobileSidebar"
    ],
@@ -85421,7 +85445,7 @@
   },
   "src/components/layout/Sidebar.tsx": {
    "path": "src/components/layout/Sidebar.tsx",
-   "lines": 412,
+   "lines": 409,
    "exports": [
     "function Sidebar"
    ],
@@ -85829,6 +85853,17 @@
     "Header — ruido da faixa superior (UX-089)",
     "nao renderiza o icone decorativo ao lado do titulo",
     "mantem poucos alvos de clique que nao navegam"
+   ]
+  },
+  "src/components/layout/__tests__/indicador-ativo-ux084.test.tsx": {
+   "path": "src/components/layout/__tests__/indicador-ativo-ux084.test.tsx",
+   "lines": 83,
+   "is_test": true,
+   "tests": [
+    "indicador de item ativo unificado (UX-084)",
+    "menu lateral: barra lateral so no item da rota atual",
+    "barra inferior: barra no topo do item ativo e do ",
+    "gaveta mobile: barra lateral alinhada ao item, nao ao painel"
    ]
   },
   "src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts": {
@@ -118090,10 +118125,32 @@
   }
  },
  "git": {
-  "sha": "34ae2c8ca88a066b60aa3efb2ed64f5cba049b8f",
+  "sha": "01db6c2fb234f5b6bd8ab21ae1e937bf4e769efe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "01db6c2",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(ux): unifica indicador de item ativo nas navegacoes (item 635 / UX-084) (#1565)",
+    "files": [
+     "src/components/layout/IndicadorItemAtivo.tsx",
+     "src/components/layout/MobileBottomNav.tsx",
+     "src/components/layout/MobileSidebar.tsx",
+     "src/components/layout/Sidebar.tsx",
+     "src/components/layout/__tests__/indicador-ativo-ux084.test.tsx"
+    ]
+   },
+   {
+    "sha": "78b8c23",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): marca itens 628-658 resolvidos com a PR de cada um (#1568)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
    {
     "sha": "34ae2c8",
     "date": "2026-12-18",
@@ -118453,50 +118510,19 @@
      "src/components/ui/button.tsx",
      "src/pages/PermissionsPage.tsx"
     ]
-   },
-   {
-    "sha": "fbdd182",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(a11y): teclado na gaveta mobile e atalhos do menu Mais como links (item 645 / UX-114) (#1538)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "src/components/layout/MobileBottomNav.tsx",
-     "src/components/layout/MobileSidebar.tsx",
-     "src/components/layout/__tests__/MobileBottomNav.ariaCurrent.test.tsx",
-     "src/components/layout/__tests__/MobileSidebar.teclado.test.tsx"
-    ]
-   },
-   {
-    "sha": "b09e97b",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(ux): feedback de clique na navegacao e h1 sem gradiente (itens 637 e 638) (#1536)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "src/components/layout/Header.tsx",
-     "src/components/layout/MobileSidebar.tsx",
-     "src/components/layout/Sidebar.tsx",
-     "src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts",
-     "src/components/ui/smart-breadcrumbs.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    9
-   ],
-   [
-    "src/components/layout/Header.tsx",
-    5
+    8
    ],
    [
     "src/components/layout/Sidebar.tsx",
     4
    ],
    [
-    "src/components/layout/MobileSidebar.tsx",
+    "src/components/layout/Header.tsx",
     4
    ],
    [
@@ -118504,15 +118530,19 @@
     4
    ],
    [
+    "src/components/layout/MobileBottomNav.tsx",
+    3
+   ],
+   [
+    "src/components/layout/MobileSidebar.tsx",
+    3
+   ],
+   [
     "src/lib/__tests__/uiChannel.test.ts",
     3
    ],
    [
     "src/lib/uiChannel.ts",
-    3
-   ],
-   [
-    "src/components/layout/MobileBottomNav.tsx",
     3
    ],
    [
@@ -118525,10 +118555,6 @@
    ],
    [
     "src/index.css",
-    2
-   ],
-   [
-    "src/components/ui/smart-breadcrumbs.tsx",
     2
    ],
    [
@@ -118562,6 +118588,10 @@
    [
     "src/pages/PermissionsPage.tsx",
     2
+   ],
+   [
+    "src/components/layout/IndicadorItemAtivo.tsx",
+    1
    ]
   ]
  }

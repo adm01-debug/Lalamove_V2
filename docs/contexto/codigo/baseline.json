@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "34ae2c8ca88a066b60aa3efb2ed64f5cba049b8f",
+  "commit": "01db6c2fb234f5b6bd8ab21ae1e937bf4e769efe",
   "branch": "main",
-  "data_commit": "2026-12-18T18:40:56-03:00",
+  "data_commit": "2026-12-18T18:49:18-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "01db6c2",
+    "data": "2026-12-18",
+    "assunto": "feat(ux): unifica indicador de item ativo nas navegacoes (item 635 / UX-084) (#1565)"
+   },
+   {
+    "sha": "78b8c23",
+    "data": "2026-12-18",
+    "assunto": "docs(auditoria): marca itens 628-658 resolvidos com a PR de cada um (#1568)"
+   },
    {
     "sha": "34ae2c8",
     "data": "2026-12-18",
@@ -121,19 +131,9 @@
     "sha": "3055c57",
     "data": "2026-12-18",
     "assunto": "feat(pedidos): identificador do pedido vira link real para abrir em nova aba (item 655) (#1542)"
-   },
-   {
-    "sha": "c33afcf",
-    "data": "2026-12-18",
-    "assunto": "feat(navegacao): barra de progresso so aparece apos 150ms e e anunciada a leitores de tela (item 641) (#1541)"
-   },
-   {
-    "sha": "f60a3e9",
-    "data": "2026-12-18",
-    "assunto": "feat(a11y): regra forced-colors para alto contraste do Windows (item 644 / UX-113) (#1537)"
    }
   ],
-  "arquivos_mudados_7d": 2201,
+  "arquivos_mudados_7d": 2203,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,19 +141,19 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 148
+    "mudancas": 149
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 144
+    "mudancas": 143
+   },
+   {
+    "pasta": "src/components/layout",
+    "mudancas": 116
    },
    {
     "pasta": "src/components/orders",
     "mudancas": 112
-   },
-   {
-    "pasta": "src/components/layout",
-    "mudancas": 111
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "inventario/estado/rotas.json",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 131
+    "mudancas": 132
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -218,16 +218,16 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
+    "arquivo": "src/components/layout/MobileBottomNav.tsx",
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/layout/MobileBottomNav.tsx",
-    "mudancas": 11
+    "arquivo": "src/components/layout/Sidebar.tsx",
+    "mudancas": 12
    },
    {
-    "arquivo": "src/components/layout/Sidebar.tsx",
-    "mudancas": 11
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 12
    },
    {
     "arquivo": "src/routes/route-config.ts",
@@ -238,11 +238,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
+    "arquivo": "src/components/layout/Header.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/layout/Header.tsx",
+    "arquivo": "src/components/layout/MobileSidebar.tsx",
     "mudancas": 9
    },
    {
@@ -250,11 +250,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/layout/MobileSidebar.tsx",
+    "arquivo": "src/App.tsx",
     "mudancas": 8
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2169,
-  "arquivos_codigo": 1523,
-  "linhas_codigo": 222888,
+  "arquivos_total": 2171,
+  "arquivos_codigo": 1525,
+  "linhas_codigo": 222990,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
   "itens_menu": 51,
   "modulos": 58,
-  "componentes": 337,
+  "componentes": 338,
   "hooks": 148,
   "edge_functions": 39,
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 605,
+  "testes": 606,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -519,8 +519,8 @@
    "linhas": 662
   },
   "src/components": {
-   "arquivos": 372,
-   "linhas": 47355
+   "arquivos": 374,
+   "linhas": 47457
   },
   "src/contracts": {
    "arquivos": 3,

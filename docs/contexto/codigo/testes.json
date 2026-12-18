@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 605,
+ "total": 606,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 30,
   "edge (deno)": 162,
   "guard (node --test)": 47,
-  "unit (vitest)": 348
+  "unit (vitest)": 349
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 264
+   "arquivos": 265
   },
   {
    "padrao": "supabase/functions/<edge>",
@@ -1135,6 +1135,18 @@
    "linhas": 35,
    "testa": [],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/layout/__tests__/indicador-ativo-ux084.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 83,
+   "testa": [
+    "src/components/layout/MobileBottomNav.tsx",
+    "src/components/layout/MobileSidebar.tsx",
+    "src/components/layout/Sidebar.tsx",
+    "src/components/ui/tooltip.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/layout/__tests__/MobileBottomNav.ariaCurrent.test.tsx",
@@ -5563,12 +5575,12 @@
   "src/components/layout/AppLayout.tsx": 2,
   "src/components/layout/Header.tsx": 5,
   "src/components/layout/HeaderActionsProvider.tsx": 1,
-  "src/components/layout/MobileBottomNav.tsx": 4,
-  "src/components/layout/MobileSidebar.tsx": 3,
+  "src/components/layout/MobileBottomNav.tsx": 5,
+  "src/components/layout/MobileSidebar.tsx": 4,
   "src/components/layout/PageHeader.tsx": 1,
   "src/components/layout/RouteProgressBar.tsx": 1,
   "src/components/layout/RouteSkeleton.tsx": 1,
-  "src/components/layout/Sidebar.tsx": 5,
+  "src/components/layout/Sidebar.tsx": 6,
   "src/components/layout/header-actions-contexto.ts": 1,
   "src/components/layout/header/header-utils.ts": 1,
   "src/components/layout/more-menu-items.ts": 1,
@@ -5658,7 +5670,7 @@
   "src/components/ui/sparkline.tsx": 1,
   "src/components/ui/stepper.tsx": 1,
   "src/components/ui/tabs.tsx": 1,
-  "src/components/ui/tooltip.tsx": 18,
+  "src/components/ui/tooltip.tsx": 19,
   "src/components/ui/undo-toast.tsx": 1,
   "src/components/webhooks/WebhookConfigPanel.tsx": 1,
   "src/contracts/schemas.generated.ts": 2,

@@ -6,7 +6,7 @@
    "src/pages (53)"
   ],
   "componentes": [
-   "src/components (203)",
+   "src/components (204)",
    "src/pages (129)",
    "src/hooks (4)"
   ],
@@ -21,7 +21,7 @@
    "src/services (7)"
   ],
   "testes": [
-   "co-localizado (__tests__) (264)",
+   "co-localizado (__tests__) (265)",
    "supabase/functions/<edge> (165)",
    "co-localizado (*.test) (73)"
   ],
@@ -57,7 +57,7 @@
  },
  "barrels_index": 5,
  "extensao_componentes": [
-  ".tsx (337)"
+  ".tsx (338)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
+   "feat(ux): unifica indicador de item ativo nas navegacoes (item 635 / UX-084) (#1565)",
+   "docs(auditoria): marca itens 628-658 resolvidos com a PR de cada um (#1568)",
    "feat(ux): sincroniza preferencias de acessibilidade entre abas (item 658 / UX-161) (#1567)",
    "test(e2e): confere cabecalho consistente em 12 rotas (item 640 / UX-095) (#1559)",
-   "test(a11y): cobre foco, anuncio, item ativo e menus da navegacao (item 646 / UX-115) (#1566)",
-   "feat(ux): hover no menu prepara tambem os dados da rota (item 628 / UX-070) (#1560)",
-   "feat(ux): centraliza medidas da navegacao em tokens CSS (item 634 / UX-083) (#1564)"
+   "test(a11y): cobre foco, anuncio, item ativo e menus da navegacao (item 646 / UX-115) (#1566)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

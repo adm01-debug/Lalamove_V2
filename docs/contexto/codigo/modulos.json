@@ -731,13 +731,13 @@
   },
   {
    "modulo": "components/layout",
-   "arquivos": 23,
-   "testes": 25,
-   "linhas": 2758,
+   "arquivos": 24,
+   "testes": 26,
+   "linhas": 2777,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
-   "componentes": 14,
+   "componentes": 15,
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilitySettings",

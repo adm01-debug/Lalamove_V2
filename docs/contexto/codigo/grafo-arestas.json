@@ -640,7 +640,11 @@
    "src/hooks/useAuth.tsx",
    "src/lib/user-display.ts"
   ],
+  "src/components/layout/IndicadorItemAtivo.tsx": [
+   "src/lib/utils.ts"
+  ],
   "src/components/layout/MobileBottomNav.tsx": [
+   "src/components/layout/IndicadorItemAtivo.tsx",
    "src/components/layout/more-menu-items.ts",
    "src/components/layout/saida-protegida-contexto.ts",
    "src/components/layout/voltar-bloqueado-contexto.ts",
@@ -659,6 +663,7 @@
    "src/routes/route-config.ts"
   ],
   "src/components/layout/MobileSidebar.tsx": [
+   "src/components/layout/IndicadorItemAtivo.tsx",
    "src/components/layout/preferencias-menu.ts",
    "src/components/layout/saida-protegida-contexto.ts",
    "src/components/layout/sidebar-config.ts",
@@ -689,6 +694,7 @@
    "src/components/ui/skeleton.tsx"
   ],
   "src/components/layout/Sidebar.tsx": [
+   "src/components/layout/IndicadorItemAtivo.tsx",
    "src/components/layout/preferencias-menu.ts",
    "src/components/layout/saida-protegida-contexto.ts",
    "src/components/layout/sidebar-config.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `34ae2c8ca8` · branch `main` · 2026-12-18 21:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `01db6c2fb2` · branch `main` · 2026-12-18 21:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2719,7 +2719,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (4193 testes em 516 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4197 testes em 517 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3023,7 +3023,7 @@ _nenhum item encontrado_
 | `src/components/ui/__tests__/icon-button.test.tsx` | 5 | IconButton · usa o label como nome acessivel do botao · repassa onClick ao botao · mostra o tooltip com o label ao focar, sem depender de TooltipProvider externo … |
 | `src/components/ui/__tests__/smart-breadcrumbs.nivel.test.tsx` | 5 | item 614 (UX-043): breadcrumb some em telas de 1º nível · nao mostra trilha em /orders nem na versao compacta · nao mostra trilha mobile em /orders · mostra a trilha quando a tela tem tela-pai (/alert-configurations) … |
 | `src/hooks/useCacheViews.test.ts` | 5 | toCacheViews · mantem as views com falha na lista, para o operador ver e poder atualizar · mantem a view que nunca foi atualizada · marca desatualizada quando is_stale, mesmo com status success … |
-| … +216 linhas — lista completa em `context.json` | | |
+| … +217 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
