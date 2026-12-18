@@ -32,7 +32,7 @@ do gateway (por exemplo, chamada feita fora do `geo-gateway`).
 | Routes API | rota, ETA, matrix | sim (etapa 2) |
 | Maps Static API | miniatura de rota na mensagem | sim (etapa 2) |
 | Roads API | snap-to-road | **não** — `geo_settings.snap = 'off'` (D6) |
-| Address Validation API | validação de endereço (Pro, US$ 17/1k) | **não** — D7 |
+| Address Validation API | validação de endereço (Pro, US$ 17/1k) | **não** — D7 (caminho removido do `geo-gateway` no item 755: sem chamador e mantida desligada) |
 
 Habilitar Roads ou Address Validation só junto com a mudança de `geo_settings` correspondente,
 senão o gateway passa a cobrar uma API que ninguém configurou.
