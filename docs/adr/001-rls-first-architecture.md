@@ -1,7 +1,12 @@
 # ADR 001: Arquitetura de Segurança RLS-First
 
 ## Status
-Proposto
+Aceito (em vigor).
+
+> **Correção de 2026-12-17 (item 836):** o ADR dizia "Proposto", mas a arquitetura RLS-first é a regra
+> viva do projeto desde então — toda tabela nova nasce com RLS e policy na mesma migration, e as migrations
+> de endurecimento (`20261126190000`, `20261203235000`) são a prova. "Proposto" fazia o próximo agente
+> achar que podia decidir diferente.
 
 ## Contexto
 O sistema lida com dados sensíveis de logística, incluindo PII (Personally Identifiable Information) de motoristas e clientes. A segurança deve ser garantida no nível do banco de dados para evitar vazamentos caso o cliente front-end seja comprometido.

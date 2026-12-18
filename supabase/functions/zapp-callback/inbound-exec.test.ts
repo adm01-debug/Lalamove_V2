@@ -6,7 +6,7 @@ import { classifyReply } from "../_shared/messaging/inbound-event.ts";
 
 interface Write {
   table: string;
-  op: "insert" | "update";
+  op: "insert" | "update" | "upsert";
   values: Record<string, unknown>;
 }
 
@@ -23,6 +23,10 @@ function fakeClient(options: {
       select: () => self,
       insert: (values) => {
         writes.push({ table, op: "insert", values });
+        return self;
+      },
+      upsert: (values) => {
+        writes.push({ table, op: "upsert", values });
         return self;
       },
       update: (values) => {
@@ -318,4 +322,45 @@ Deno.test("etapa 117: alerta arquivado nao impede um novo pedido de saida", asyn
   });
   await executeInboundPlan(client, planFor("DRIVER_ARRIVED_PICKUP", "sair"), ROW);
   assertEquals(writes.filter((w) => w.table === "alerts").length, 1);
+});
+
+Deno.test("item 36: foto na coleta grava POP e nao POD", async () => {
+  const { client, writes } = fakeClient({
+    selects: { lalamove_stops: { id: "stop-1", stop_index: 0 } },
+  });
+  const row: InboundRow = { ...ROW, stopId: "stop-1", mediaUrl: "https://cdn/zap/foto.jpg", text: "" };
+  const result = await executeInboundPlan(client, planFor("", "", row), row);
+
+  const proof = writes.find((w) => w.table === "lalamove_stop_proofs");
+  if (!proof) throw new Error("nao gravou comprovante");
+  if (proof.values.pop_image_url !== "https://cdn/zap/foto.jpg") throw new Error("foto nao foi para POP");
+  if (proof.values.pod_image_url !== undefined) throw new Error("foto de coleta vazou para POD");
+  if (proof.values.pop_status !== "picked_up") throw new Error("status POP errado");
+  if (!result.applied.includes("stop_proof:pop#0")) throw new Error("efeito nao registrado: " + result.applied);
+});
+
+Deno.test("item 36: foto na entrega grava POD, nao POP", async () => {
+  const { client, writes } = fakeClient({
+    selects: { lalamove_stops: { id: "stop-2", stop_index: 1 } },
+  });
+  const row: InboundRow = { ...ROW, stopId: "stop-2", mediaUrl: "https://cdn/zap/entrega.jpg", text: "" };
+  const result = await executeInboundPlan(client, planFor("", "", row), row);
+
+  const proof = writes.find((w) => w.table === "lalamove_stop_proofs");
+  if (!proof) throw new Error("nao gravou comprovante");
+  if (proof.values.pod_image_url !== "https://cdn/zap/entrega.jpg") throw new Error("foto nao foi para POD");
+  if (proof.values.pop_image_url !== undefined) throw new Error("foto de entrega vazou para POP");
+  if (proof.values.pod_status !== "delivered") throw new Error("status POD errado");
+  if (!result.applied.includes("stop_proof:pod#1")) throw new Error("efeito nao registrado: " + result.applied);
+});
+
+Deno.test("item 36: sem parada conhecida a foto nao vai para coluna errada", async () => {
+  const { client, writes } = fakeClient({ selects: { lalamove_stops: null } });
+  const row: InboundRow = { ...ROW, stopId: "stop-x", mediaUrl: "https://cdn/zap/foto.jpg", text: "" };
+  const result = await executeInboundPlan(client, planFor("", "", row), row);
+
+  if (writes.some((w) => w.table === "lalamove_stop_proofs")) throw new Error("gravou sem tipificacao");
+  if (!result.skipped.some((s) => s.reason === "comprovante_sem_tipificacao")) {
+    throw new Error("deveria pular: " + JSON.stringify(result.skipped));
+  }
 });

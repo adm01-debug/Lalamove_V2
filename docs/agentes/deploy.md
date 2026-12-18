@@ -109,10 +109,10 @@ Estado atual: **19 env vars em `production`**, 17 delas criadas pela integraçã
 2. Vars de framework errado (sobra de template Next.js): `NEXT_PUBLIC_SUPABASE_URL`,
    `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, além de `SUPABASE_URL`,
    `SUPABASE_ANON_KEY`, `SUPABASE_PUBLISHABLE_KEY`.
-3. **Build do Vercel quebrado desde `9e04fd9`** (`npm install` exit 1 em toda branch, incluindo previews
-   que nada têm a ver com dependência): sem isso resolvido, nenhum merge em `main` chega à produção. É a
-   mesma causa do `npm ci` com `ERESOLVE` que deixa o CI do GitHub vermelho desde 2026-10-03
-   (`docs/agentes/github-ci.md`).
-   Precisa do log de build (painel ou `npx vercel inspect <dpl> --logs`) para nomear o módulo que falta.
+3. ~~Build do Vercel quebrado desde `9e04fd9`~~ — **histórico, resolvido**. O build voltou a funcionar
+   (PR #496, 2026-11-29T01:00Z, Vercel verde no CI), como já diz a tabela no topo deste arquivo. O que
+   bloqueia deploy hoje é **cobrança**, não compilação: as PRs e a `main` reprovam em
+   "Deployment was blocked" no time `promo-brindes-2027`. Sem isso resolvido, nenhum merge em `main`
+   chega à produção — é ação no painel da Vercel, com o dono.
 4. Alinhar o Node do CI (22) com o do Vercel (24.x) e corrigir `docs/DEPLOYMENT.md`, que ainda aponta a
    produção para a Lovable.

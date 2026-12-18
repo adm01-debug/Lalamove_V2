@@ -37,6 +37,7 @@
 | `mfa-session-log` | `mfa_sessions` |
 | `new-device-alert` | `auth_logs`, `new_device_alerts`, `user_devices` |
 | `passkey-login` | `user_passkeys`, `webauthn_challenges` |
+| `passkey-register` | `user_passkeys`, `webauthn_challenges` |
 | `password-reset-request` | `password_reset_requests` |
 | `rotate-tokens` | `alerts`, `bitrix24_tokens` |
 | `route-analyzer` | `alerts`, `drivers`, `lalamove_orders`, `user_roles` |
@@ -48,7 +49,7 @@
 | `telemetry-csp-report` | — |
 | `test-notification` | `alert_configurations` |
 | `web-vitals` | `web_vitals` |
-| `zapp-callback` | `active_tracking`, `alerts`, `driver_incidents`, `drivers`, `lalamove_orders`, `notification_messages`, `notification_optouts`, `tracking_events` |
+| `zapp-callback` | `active_tracking`, `alerts`, `driver_incidents`, `drivers`, `lalamove_orders`, `lalamove_stop_proofs`, `lalamove_stops`, `notification_messages`, `notification_optouts`, `tracking_events` |
 
 ## Por tabela
 
@@ -91,8 +92,8 @@
 | `lalamove_quotations` | `lalamove-api` |
 | `lalamove_rate_limits` | `lalamove-api`, `lalamove-gateway` |
 | `lalamove_status_history` | `lalamove-api`, `lalamove-webhook` |
-| `lalamove_stop_proofs` | `lalamove-webhook` |
-| `lalamove_stops` | `bitrix24-spa-sync`, `job-worker`, `lalamove-api`, `lalamove-webhook` |
+| `lalamove_stop_proofs` | `lalamove-webhook`, `zapp-callback` |
+| `lalamove_stops` | `bitrix24-spa-sync`, `job-worker`, `lalamove-api`, `lalamove-webhook`, `zapp-callback` |
 | `lalamove_uapi_sessions` | `lalamove-token-refresh`, `lalamove-uapi` |
 | `lalamove_uapi_snapshot` | `lalamove-token-refresh`, `lalamove-uapi` |
 | `lalamove_uapi_statement_item` | `lalamove-uapi` |
@@ -107,9 +108,9 @@
 | `risk_rules` | `evaluate-driver` |
 | `tracking_events` | `job-worker`, `lalamove-webhook`, `simulate-driver-movement`, `zapp-callback` |
 | `user_devices` | `new-device-alert` |
-| `user_passkeys` | `passkey-login` |
+| `user_passkeys` | `passkey-login`, `passkey-register` |
 | `user_roles` | `geo-admin`, `route-analyzer`, `simulate-driver-movement` |
 | `vw_cadastros_externos` | `external-companies` |
 | `web_vitals` | `web-vitals` |
-| `webauthn_challenges` | `passkey-login` |
+| `webauthn_challenges` | `passkey-login`, `passkey-register` |
 | `webhook_events` | `lalamove-token-refresh`, `lalamove-webhook` |
