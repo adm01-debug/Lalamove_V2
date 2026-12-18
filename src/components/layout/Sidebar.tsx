@@ -146,7 +146,7 @@ export function Sidebar() {
           collapsed ? `${item.label}${badgeCount > 0 ? ` (${badgeCount})` : ''}` : undefined
         }
         className={cn(
-          'flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200 group relative active:scale-[0.98] motion-reduce:transition-none',
+          'flex items-center gap-[var(--nav-gap)] px-3 py-2 min-h-[var(--nav-item-h)] rounded-lg transition-all duration-200 group relative active:scale-[0.98] motion-reduce:transition-none',
           active
             ? 'bg-primary/15 text-primary'
             : ancestral
@@ -156,16 +156,16 @@ export function Sidebar() {
       >
         {active && (
           <div
-            className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-full bg-primary"
+            className="absolute left-0 top-1/2 -translate-y-1/2 w-[var(--nav-indicator-w)] h-[calc(var(--nav-item-h)/2)] rounded-full bg-primary"
           />
         )}
         <div
           className={cn(
-            'w-7 h-7 rounded-md flex items-center justify-center transition-all',
+            'w-[calc(var(--nav-icon)+12px)] h-[calc(var(--nav-icon)+12px)] rounded-md flex items-center justify-center transition-all',
             active ? 'bg-primary/20' : 'bg-secondary/50 group-hover:bg-secondary',
           )}
         >
-          <item.icon className="w-4 h-4" />
+          <item.icon className="w-[var(--nav-icon)] h-[var(--nav-icon)]" />
         </div>
         {!collapsed && (
           <span

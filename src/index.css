@@ -122,6 +122,13 @@
     --motion-slow: 320ms;
     --motion-ease: cubic-bezier(.2, 0, 0, 1);
 
+    /* Item 634 (UX-083): medidas unicas da navegacao */
+    --nav-item-h: 40px;
+    --nav-icon: 16px;
+    --nav-gap: 12px;
+    --nav-indicator-w: 2px;
+    --header-h: 56px;
+
     /* Sidebar */
     --sidebar-background: 222 47% 5%;
     --sidebar-foreground: 210 40% 98%;
@@ -1086,4 +1093,10 @@ html[data-focus-indicators='false'] :focus-visible {
 @keyframes highlight-pulse {
   0%, 100% { outline-color: hsl(var(--primary) / 0.35); }
   50% { outline-color: hsl(var(--primary)); }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 64px;
+  }
 }
