@@ -147,10 +147,7 @@ serve(async (req) => {
         const { table = 'companies', search, limit = 50, offset = 0 } = params;
 
         if (!ALLOWED_TABLES.includes(table as AllowedTable)) {
-          return new Response(
-            JSON.stringify({ error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
 
         const listConfig = EXTERNAL_TABLES[table];
@@ -183,17 +180,11 @@ serve(async (req) => {
         const { table = 'companies', id } = params;
 
         if (!ALLOWED_TABLES.includes(table as AllowedTable)) {
-          return new Response(
-            JSON.stringify({ error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
 
         if (!id) {
-          return new Response(
-            JSON.stringify({ error: 'Missing required parameter: id' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'Missing required parameter: id' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
 
         const getConfig = EXTERNAL_TABLES[table];
@@ -274,10 +265,7 @@ serve(async (req) => {
       }
 
       default:
-        return new Response(
-          JSON.stringify({ error: 'Invalid action', available: ['list', 'get', 'search_address', 'stats'] }),
-          { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-        );
+        return jsonResponse({ error: 'Invalid action', available: ['list', 'get', 'search_address', 'stats'] }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
   } catch (error) {
     console.error('External companies error:', error);

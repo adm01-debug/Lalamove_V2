@@ -44,7 +44,7 @@ describe('assertEvaluation (A-032)', () => {
 describe('contrato evaluate-driver (estrutura)', () => {
   it('a edge continua devolvendo o objeto plano, sem envelope', () => {
     expect(edge).toContain('interface EvaluationResult');
-    expect(edge).toContain('JSON.stringify(result)');
+    expect(edge).toContain('jsonResponse(result, 200');
   });
 
   it('o hook nao referencia mais o envelope riskAnalysis', () => {

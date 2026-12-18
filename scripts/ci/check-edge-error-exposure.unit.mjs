@@ -167,7 +167,7 @@ test("arquivo REAL limpo nao da falso positivo (lalamove-webhook/index.ts)", () 
   // A regressao usa o acesso `error.message` no proprio corpo: a guarda casa com acesso a
   // membro, nao com variavel intermediaria (ver "Limitacao conhecida" no cabecalho).
   const comRegressao = fonte.replace(
-    "JSON.stringify({ error: 'Internal server error' })",
+    "{ error: 'Internal server error' }",
     "JSON.stringify({ error: error instanceof Error ? error.message : 'Unknown error' })",
   );
   assert.notEqual(comRegressao, fonte, "o corpo generico precisa ser substituivel");

@@ -113,10 +113,7 @@ serve(async (req) => {
         );
         const authUrl = `https://${domain}/oauth/authorize/?client_id=${clientId}&response_type=code&state=${encodeURIComponent(state)}&redirect_uri=${encodeURIComponent(redirectUri)}`;
         
-        return new Response(
-          JSON.stringify({ auth_url: authUrl }),
-          { headers: { ...corsFor(req), "Content-Type": "application/json" } }
-        );
+        return jsonResponse({ auth_url: authUrl }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
       }
 
       case "oauth_callback": {
@@ -246,16 +243,10 @@ serve(async (req) => {
           tokenData as BitrixTokens & { id: string },
         );
         if (!renovacao.ok) {
-          return new Response(
-            JSON.stringify({ error: renovacao.error, detail: renovacao.detalhe }),
-            { status: renovacao.status, headers: { ...corsFor(req), "Content-Type": "application/json" } }
-          );
+          return jsonResponse({ error: renovacao.error, detail: renovacao.detalhe }, renovacao.status, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
         }
 
-        return new Response(
-          JSON.stringify({ success: true }),
-          { headers: { ...corsFor(req), "Content-Type": "application/json" } }
-        );
+        return jsonResponse({ success: true }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
       }
 
       case "sync_order": {
@@ -321,16 +312,10 @@ serve(async (req) => {
           );
           if (!renovacao.ok) {
             // Antes: seguia com o token vencido e o CRM respondia erro de autorizacao.
-            return new Response(
-              JSON.stringify({
-                error: `Falha ao renovar o token do Bitrix24: ${renovacao.error}`,
-                detail: renovacao.detalhe,
-              }),
-              {
-                status: renovacao.status >= 400 && renovacao.status < 500 ? 400 : 502,
-                headers: { ...corsFor(req), "Content-Type": "application/json" },
-              },
-            );
+            return jsonResponse({
+              error: `Falha ao renovar o token do Bitrix24: ${renovacao.error}`,
+              detail: renovacao.detalhe,
+            }, renovacao.status >= 400 && renovacao.status < 500 ? 400 : 502, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
           }
           accessTokenAtual = renovacao.accessToken;
         }
@@ -444,17 +429,14 @@ serve(async (req) => {
           });
         }
 
-        return new Response(
-          JSON.stringify({ 
-            // Etapa 244: erro de negocio do Bitrix volta em HTTP 200 com
-            // {error_description}. Expor success: true aqui escondia a recusa.
-            success: !!updateResult.result,
-            error: updateResult.error_description ?? updateResult.error ?? null,
-            deal_updated: updateResult.result,
-            activity_created: activityResult.result 
-          }),
-          { headers: { ...corsFor(req), "Content-Type": "application/json" } }
-        );
+        return jsonResponse({ 
+          // Etapa 244: erro de negocio do Bitrix volta em HTTP 200 com
+          // {error_description}. Expor success: true aqui escondia a recusa.
+          success: !!updateResult.result,
+          error: updateResult.error_description ?? updateResult.error ?? null,
+          deal_updated: updateResult.result,
+          activity_created: activityResult.result 
+        }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
       }
 
       case "get_connection_status": {
@@ -463,14 +445,11 @@ serve(async (req) => {
           .select("domain, expires_at")
           .single();
 
-        return new Response(
-          JSON.stringify({ 
-            connected: !!tokenData,
-            domain: tokenData?.domain,
-            expires_at: tokenData?.expires_at,
-          }),
-          { headers: { ...corsFor(req), "Content-Type": "application/json" } }
-        );
+        return jsonResponse({ 
+          connected: !!tokenData,
+          domain: tokenData?.domain,
+          expires_at: tokenData?.expires_at,
+        }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
       }
 
       case "get_deals": {
@@ -520,19 +499,13 @@ serve(async (req) => {
 
         const result = await response.json();
 
-        return new Response(
-          JSON.stringify({ deals: result.result || [] }),
-          { headers: { ...corsFor(req), "Content-Type": "application/json" } }
-        );
+        return jsonResponse({ deals: result.result || [] }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
       }
 
       case "disconnect": {
         await supabase.from("bitrix24_tokens").delete().neq("id", "");
         
-        return new Response(
-          JSON.stringify({ success: true }),
-          { headers: { ...corsFor(req), "Content-Type": "application/json" } }
-        );
+        return jsonResponse({ success: true }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
       }
 
       default:

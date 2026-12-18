@@ -5,7 +5,7 @@ import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { logger } from "../_shared/logger.ts";
 import { comRequestId } from '../_shared/logger.ts';
 import { requestIdFrom } from '../_shared/request-id.ts';
-import { resolveContractVersion, parseJsonBody, validateContract, errorResponse } from "../_shared/contract.ts";
+import { jsonResponse, resolveContractVersion, parseJsonBody, validateContract, errorResponse } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { validateHmacSignature, validateLalamoveV3Signature, classifySignatureFailure } from "./security.ts";
@@ -249,10 +249,7 @@ serve((req) => {
   };
   
   if (!rateLimit.allowed) {
-    return new Response(
-      JSON.stringify({ error: "Rate limit exceeded" }),
-      { status: 429, headers: { ...rateLimitHeaders, 'Content-Type': 'application/json', "Retry-After": rateLimit.resetIn.toString() } }
-    );
+    return jsonResponse({ error: "Rate limit exceeded" }, 429, { ...rateLimitHeaders, 'Content-Type': 'application/json', "Retry-After": rateLimit.resetIn.toString() }, resolveContractVersion(req));
   }
 
   try {
@@ -265,10 +262,7 @@ serve((req) => {
     // falha com ERR_INVALID_RESPONSE e nenhuma URL pode ser registrada.
     if (!rawBody.trim()) {
       logger.log(`[Webhook] Handshake/ping sem corpo — respondendo 200`);
-      return new Response(
-        JSON.stringify({ ok: true }),
-        { status: 200, headers: { ...rateLimitHeaders, 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse({ ok: true }, 200, { ...rateLimitHeaders, 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // HMAC validation.
@@ -295,10 +289,7 @@ serve((req) => {
         body: rawBody,
         signature,
       });
-      return new Response(
-        JSON.stringify({ error: "Invalid apiKey" }),
-        { status: 401, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
-      );
+      return jsonResponse({ error: "Invalid apiKey" }, 401, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
     // Etapa 048: o proxy llm-wh repassa a requisicao, mas a assinatura v3 foi calculada
     // com o caminho registrado na Lalamove (o do proxy). Ele manda esse caminho em
@@ -330,10 +321,7 @@ serve((req) => {
         body: rawBody,
         signature,
       });
-      return new Response(
-        JSON.stringify({ error: 'Invalid signature' }),
-        { status: 401, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse({ error: 'Invalid signature' }, 401, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
     
     // Normalizacao v3 -> contrato interno: a Lalamove envia eventType +
@@ -399,10 +387,7 @@ serve((req) => {
         processed: true,
         error_message: freshness.reason,
       });
-      return new Response(
-        JSON.stringify({ error: 'Stale webhook payload', reason: freshness.reason }),
-        { status: 409, headers: { ...rateLimitHeaders, 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse({ error: 'Stale webhook payload', reason: freshness.reason }, 409, { ...rateLimitHeaders, 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // Idempotency: dedup by content hash. If the same payload was already stored
@@ -439,10 +424,7 @@ serve((req) => {
         raw_payload: { event: eventType, originalWebhookId: (duplicate as WebhookRecord).id, idempotencyPrefix: idempotencyKey.substring(0, 16) },
         processed: true,
       });
-      return new Response(
-        JSON.stringify({ success: true, duplicate: true, webhookId: (duplicate as WebhookRecord).id }),
-        { status: 200, headers: { ...rateLimitHeaders, 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse({ success: true, duplicate: true, webhookId: (duplicate as WebhookRecord).id }, 200, { ...rateLimitHeaders, 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // Store webhook event
@@ -1356,18 +1338,12 @@ serve((req) => {
       .update({ processed: true, processed_at: new Date().toISOString() })
       .eq('id', webhookId);
     
-    return new Response(
-      JSON.stringify({ success: true, webhookId, eventType }),
-      { headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
+    return jsonResponse({ success: true, webhookId, eventType }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     
   } catch (error: unknown) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logger.error("[Webhook] Internal Error:", errorMessage);
-    return new Response(
-      JSON.stringify({ error: 'Internal server error' }),
-      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
+    return jsonResponse({ error: 'Internal server error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
   }
   });
 });

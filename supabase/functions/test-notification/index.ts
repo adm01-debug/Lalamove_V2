@@ -82,10 +82,7 @@ serve(async (req) => {
     // qualquer usando as credenciais da empresa.
     const destino = await resolveDestino(supabase, alertType, channel, recipients);
     if (!destino.ok) {
-      return new Response(
-        JSON.stringify({ success: false, message: destino.message }),
-        { status: 403, headers: { ...corsFor(req), "Content-Type": "application/json" } },
-      );
+      return jsonResponse({ success: false, message: destino.message }, 403, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
     }
     const destinatarios = destino.recipients;
 
@@ -115,10 +112,7 @@ serve(async (req) => {
 
     console.log(`[Test] ${channel} result:`, result);
 
-    return new Response(
-      JSON.stringify(result),
-      { headers: { ...corsFor(req), "Content-Type": "application/json" } }
-    );
+    return jsonResponse(result, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
   } catch (error: unknown) {
     console.error("[Test] Error:", error);
     // Etapa 36: o erro interno fica no console acima.

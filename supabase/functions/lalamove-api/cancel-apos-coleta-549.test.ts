@@ -23,7 +23,9 @@ Deno.test('cancel: 549 — a edge confere o status local antes de chamar a Lalam
 
 Deno.test('cancel: 549 — pedido coletado responde 409 com codigo estavel', () => {
   assertStringIncludes(blocoCancel, "code: 'ERR_CANCELLATION_FORBIDDEN'");
-  assertStringIncludes(blocoCancel, 'status: 409');
+  // item 575: a resposta passou a sair por jsonResponse(dados, 409, ...), entao o
+  // status pode estar no objeto de opcoes original ou como argumento do helper.
+  assert(/(?:status:\s*409|,\s*409\s*,)/.test(blocoCancel), 'o cancelamento pos-coleta precisa responder 409');
   assert(
     blocoCancel.includes("statusLocal === 'PICKED_UP'")
       && blocoCancel.includes("statusLocal === 'DELIVERING'")

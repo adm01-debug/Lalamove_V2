@@ -20,6 +20,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsFor } from "../_shared/cors.ts";
 import {
+  jsonResponse,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -42,11 +43,8 @@ const acceptEmail = createLimiter(MAX_EMAIL_PER_WINDOW, WINDOW_MS);
 
 // Mesma resposta em todos os caminhos que já passaram do formato: o operador
 // não descobre, por tempo nem por mensagem, se o e-mail tem cadastro.
-const accepted = (cors: Record<string, string>): Response =>
-  new Response(JSON.stringify({ accepted: true }), {
-    status: 202,
-    headers: { ...cors, "Content-Type": "application/json" },
-  });
+const accepted = (cors: Record<string, string>, version: ReturnType<typeof resolveContractVersion>): Response =>
+  jsonResponse({ accepted: true }, 202, { ...cors, "Content-Type": "application/json" }, version);
 
 Deno.serve(async (req: Request): Promise<Response> => {
   // CORS decidido por requisição (etapa 058): a constante fixa ecoava só a
@@ -78,18 +76,12 @@ Deno.serve(async (req: Request): Promise<Response> => {
   // como rede de segurança do que é gravado e contado no rate limit.
   const email = normalizeEmail((validation.data as { email: string }).email);
   if (!email) {
-    return new Response(JSON.stringify({ error: "E-mail inválido" }), {
-      status: 400,
-      headers: { ...cors, "Content-Type": "application/json" },
-    });
+    return jsonResponse({ error: "E-mail inválido" }, 400, { ...cors, "Content-Type": "application/json" }, resolveContractVersion(req));
   }
 
   if ((ip && !acceptIp(ip)) || !acceptEmail(email)) {
     // 429 só depois do formato válido, então também não revela cadastro.
-    return new Response(JSON.stringify({ error: "Muitas solicitações. Tente novamente mais tarde." }), {
-      status: 429,
-      headers: { ...cors, "Content-Type": "application/json" },
-    });
+    return jsonResponse({ error: "Muitas solicitações. Tente novamente mais tarde." }, 429, { ...cors, "Content-Type": "application/json" }, resolveContractVersion(req));
   }
 
   try {
@@ -105,9 +97,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
     });
     if (lookupError) {
       console.error("[password-reset-request] falha ao checar cadastro:", lookupError.message);
-      return accepted(cors);
+      return accepted(cors, resolveContractVersion(req));
     }
-    if (!exists) return accepted(cors);
+    if (!exists) return accepted(cors, resolveContractVersion(req));
 
     // Um pedido pendente por e-mail: abrir a tela várias vezes não enche a
     // fila do administrador com duplicatas.
@@ -121,9 +113,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
     if (pendingError) {
       console.error("[password-reset-request] falha ao consultar pendentes:", pendingError.message);
-      return accepted(cors);
+      return accepted(cors, resolveContractVersion(req));
     }
-    if (pending && pending.length > 0) return accepted(cors);
+    if (pending && pending.length > 0) return accepted(cors, resolveContractVersion(req));
 
     const { error: insertError } = await supabase.from("password_reset_requests").insert({
       user_email: email,
@@ -138,5 +130,5 @@ Deno.serve(async (req: Request): Promise<Response> => {
     console.error("[password-reset-request] erro inesperado:", err instanceof Error ? err.message : err);
   }
 
-  return accepted(cors);
+  return accepted(cors, resolveContractVersion(req));
 });

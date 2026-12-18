@@ -14,6 +14,7 @@ import {
   generateSignature,
 } from './signature.ts';
 import {
+  jsonResponse,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -1359,10 +1360,7 @@ serve(async (req) => {
   }
 
   if (!LALAMOVE_API_KEY || !LALAMOVE_API_SECRET) {
-    return new Response(
-      JSON.stringify({ error: 'Lalamove API credentials not configured' }),
-      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
+    return jsonResponse({ error: 'Lalamove API credentials not configured' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
   }
 
   const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
@@ -1449,10 +1447,7 @@ serve(async (req) => {
       });
       if (!acesso.allowed) {
         await registrarRecusaDeRede(adminDb, req.headers, acesso, action);
-        return new Response(
-          JSON.stringify({ error: 'NETWORK_ACCESS_DENIED', message: mensagemDeRecusa(acesso) }),
-          { status: 403, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
-        );
+        return jsonResponse({ error: 'NETWORK_ACCESS_DENIED', message: mensagemDeRecusa(acesso) }, 403, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
       }
     }
 
@@ -1476,10 +1471,7 @@ serve(async (req) => {
           // serviceType fora do catalogo BR e erro de entrada: 400 antes de gastar chamada.
           const pre = sanitizeSpecialRequests(String(body.serviceType ?? ''));
           if (pre.error) {
-            return new Response(
-              JSON.stringify({ error: pre.error }),
-              { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-            );
+            return jsonResponse({ error: pre.error }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
           }
         }
         result = await createQuotation(body as unknown as QuotationRequest);
@@ -1515,13 +1507,10 @@ serve(async (req) => {
           if (vencida || (idade !== null && idade > limiteDeIdadeDaCotacao())) {
             const recotacao = await requeriedQuotation(cotacaoDados);
             if (!recotacao?.quotationId) {
-              return new Response(
-                JSON.stringify({
-                  error: 'A cotacao venceu e nao foi possivel recotar automaticamente. Cote novamente para seguir.',
-                  code: 'QUOTATION_EXPIRED',
-                }),
-                { status: 409, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-              );
+              return jsonResponse({
+                error: 'A cotacao venceu e nao foi possivel recotar automaticamente. Cote novamente para seguir.',
+                code: 'QUOTATION_EXPIRED',
+              }, 409, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
             }
             const precoAntigo = (cotacaoDados.priceBreakdown as Record<string, string> | undefined)?.total ?? null;
             const precoNovo = (recotacao.priceBreakdown as Record<string, string> | undefined)?.total ?? null;
@@ -1534,19 +1523,16 @@ serve(async (req) => {
             });
             if (precoAntigo !== null && precoNovo !== null && precoAntigo !== precoNovo) {
               // Preco mudou: o operador precisa ver o novo valor antes de pagar.
-              return new Response(
-                JSON.stringify({
-                  error: 'O preco da cotacao mudou. Revise o novo valor e confirme de novo.',
-                  code: 'QUOTATION_PRICE_CHANGED',
-                  quotationId: recotacao.quotationId,
-                  stopIds: (recotacao.stops as Array<{ stopId?: string }> | undefined)?.map((s) => s.stopId) ?? [],
-                  previousTotal: precoAntigo,
-                  totalFee: precoNovo,
-                  totalFeeCurrency: (recotacao.priceBreakdown as Record<string, string> | undefined)?.currency ?? 'BRL',
-                  expiresAt: recotacao.expiresAt ?? null,
-                }),
-                { status: 409, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-              );
+              return jsonResponse({
+                error: 'O preco da cotacao mudou. Revise o novo valor e confirme de novo.',
+                code: 'QUOTATION_PRICE_CHANGED',
+                quotationId: recotacao.quotationId,
+                stopIds: (recotacao.stops as Array<{ stopId?: string }> | undefined)?.map((s) => s.stopId) ?? [],
+                previousTotal: precoAntigo,
+                totalFee: precoNovo,
+                totalFeeCurrency: (recotacao.priceBreakdown as Record<string, string> | undefined)?.currency ?? 'BRL',
+                expiresAt: recotacao.expiresAt ?? null,
+              }, 409, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
             }
             effectiveQuotationId = recotacao.quotationId as string;
             // O stopId e da cotacao: createOrder com o stopId da cotacao antiga
@@ -1675,15 +1661,12 @@ serve(async (req) => {
                 },
               });
             } catch (_) { /* o alerta e best-effort; o log acima e a garantia */ }
-            return new Response(
-              JSON.stringify({
-                error: 'O pedido foi criado na Lalamove, mas nao foi possivel grava-lo aqui. Registre o ID abaixo antes de fechar a tela.',
-                code: 'ORDER_NOT_PERSISTED',
-                orderId: orderData.orderId,
-                shareLink: orderData.shareLink ?? null,
-              }),
-              { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-            );
+            return jsonResponse({
+              error: 'O pedido foi criado na Lalamove, mas nao foi possivel grava-lo aqui. Registre o ID abaixo antes de fechar a tela.',
+              code: 'ORDER_NOT_PERSISTED',
+              orderId: orderData.orderId,
+              shareLink: orderData.shareLink ?? null,
+            }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
           }
 
           // As coordenadas reais vêm da resposta da Lalamove (a cotação geocodifica).
@@ -1860,21 +1843,15 @@ serve(async (req) => {
           .maybeSingle();
         if (erroPedido) {
           logger.error('[lalamove-api] cancel: falha ao ler o status local', erroPedido);
-          return new Response(
-            JSON.stringify({ error: 'Nao foi possivel confirmar o status do pedido', code: 'ERR_ORDER_STATUS_UNKNOWN' }),
-            { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'Nao foi possivel confirmar o status do pedido', code: 'ERR_ORDER_STATUS_UNKNOWN' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         const statusLocal = pedidoLocal?.status ?? null;
         if (statusLocal === 'PICKED_UP' || statusLocal === 'DELIVERING' || statusLocal === 'ON_GOING') {
-          return new Response(
-            JSON.stringify({
-              error: 'Cancelamento indisponivel apos a coleta. Acione o suporte Lalamove.',
-              code: 'ERR_CANCELLATION_FORBIDDEN',
-              status: statusLocal,
-            }),
-            { status: 409, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({
+            error: 'Cancelamento indisponivel apos a coleta. Acione o suporte Lalamove.',
+            code: 'ERR_CANCELLATION_FORBIDDEN',
+            status: statusLocal,
+          }, 409, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
 
         result = await cancelOrder(cancelOrderId);
@@ -2017,19 +1994,13 @@ serve(async (req) => {
         const reason = typeof body.reason === 'string' ? body.reason.slice(0, 200) : null;
 
         if (!pfOrderId || rawAmount === undefined || rawAmount === null) {
-          return new Response(
-            JSON.stringify({ error: 'orderId e amount são obrigatórios' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'orderId e amount são obrigatórios' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
 
         // Validação numérica: > 0, até 2 casas decimais, teto de segurança R$500.
         const amountNum = Number.parseFloat(String(rawAmount));
         if (!Number.isFinite(amountNum) || amountNum <= 0 || amountNum > 500) {
-          return new Response(
-            JSON.stringify({ error: 'Valor inválido (deve ser numérico, > 0 e ≤ 500)' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'Valor inválido (deve ser numérico, > 0 e ≤ 500)' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         const amountStr = amountNum.toFixed(2);
 
@@ -2042,10 +2013,7 @@ serve(async (req) => {
 
         const previous = current?.priority_fee != null ? Number(current.priority_fee) : null;
         if (previous !== null && amountNum <= previous) {
-          return new Response(
-            JSON.stringify({ error: `Novo valor deve ser maior que o atual (R$ ${previous.toFixed(2)})` }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: `Novo valor deve ser maior que o atual (R$ ${previous.toFixed(2)})` }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
 
         // Identifica o usuário para trilha de auditoria.
@@ -2106,17 +2074,11 @@ serve(async (req) => {
         const dOrderId = (body.orderId as string | undefined) ?? null;
         const dDriverId = (body.driverId as string | undefined) ?? null;
         if (!dOrderId || !dDriverId) {
-          return new Response(
-            JSON.stringify({ error: 'orderId and driverId are required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'orderId and driverId are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         // ERRATA: driverId is always string, never null. Only call when !== ""
         if (dDriverId === "") {
-          return new Response(
-            JSON.stringify({ error: 'driverId is empty — no driver assigned yet' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'driverId is empty — no driver assigned yet' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         result = await getDriver(dOrderId, dDriverId);
         break;
@@ -2129,19 +2091,13 @@ serve(async (req) => {
         const cdDriverId = body.driverId as string;
         const cdReason = (body.reason as string) || '';
         if (!cdOrderId || !cdDriverId || !cdReason) {
-          return new Response(
-            JSON.stringify({ error: 'orderId, driverId and reason are required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'orderId, driverId and reason are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         if (!CHANGE_DRIVER_REASONS.includes(cdReason as typeof CHANGE_DRIVER_REASONS[number])) {
-          return new Response(
-            JSON.stringify({
-              error: 'Invalid reason',
-              validReasons: CHANGE_DRIVER_REASONS,
-            }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({
+            error: 'Invalid reason',
+            validReasons: CHANGE_DRIVER_REASONS,
+          }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         // M-027: o UUID local e o status anterior precisam ser lidos ANTES do UPDATE abaixo,
         // que sobrescreve o status. Sem order_id o insert viola o NOT NULL e a troca de
@@ -2204,10 +2160,7 @@ serve(async (req) => {
         const SELFTEST_PREFIX = 'E2E-SELFTEST-';
         const orderId = typeof body.orderId === 'string' ? body.orderId : '';
         if (!orderId.startsWith(SELFTEST_PREFIX)) {
-          return new Response(
-            JSON.stringify({ error: `orderId deve comecar com ${SELFTEST_PREFIX}` }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: `orderId deve comecar com ${SELFTEST_PREFIX}` }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         const eventType = typeof body.eventType === 'string' ? body.eventType : 'ORDER_STATUS_CHANGED';
         const status = typeof body.status === 'string' ? body.status : 'ON_GOING';
@@ -2272,22 +2225,19 @@ serve(async (req) => {
       }
 
       default:
-        return new Response(
-          JSON.stringify({ 
-            error: 'Invalid action',
-            availableActions: [
-              'cities',
-              'user-info', 'city-info',
-              'quotation',
-              'order', 'get-order', 'fetch-order', 'fetch-orders-bulk', 'edit-order', 'cancel',
-              'priority-fee',
-              'get-driver', 'change-driver',
-              'set-webhook', 'webhook-selftest',
-              'sync',
-            ]
-          }),
-          { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-        );
+        return jsonResponse({ 
+          error: 'Invalid action',
+          availableActions: [
+            'cities',
+            'user-info', 'city-info',
+            'quotation',
+            'order', 'get-order', 'fetch-order', 'fetch-orders-bulk', 'edit-order', 'cancel',
+            'priority-fee',
+            'get-driver', 'change-driver',
+            'set-webhook', 'webhook-selftest',
+            'sync',
+          ]
+        }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // 204 e "null body status" no WHATWG: `new Response(corpo, { status: 204 })`
@@ -2295,20 +2245,11 @@ serve(async (req) => {
     // e o pedido JA foi cancelado nesse ponto - antes o erro virava 500 e o
     // front dizia que o cancelamento falhou. O corpo `{data:{success:true}}`
     // existe e o lalamove-gateway/ o front esperam JSON, entao sai como 200.
-    return new Response(
-      JSON.stringify(result),
-      { 
-        status: statusDaBorda(result.status),
-        headers: { ...corsFor(req), 'Content-Type': 'application/json' } 
-      }
-    );
+    return jsonResponse(result, statusDaBorda(result.status), { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
 
   } catch (error) {
     logger.error('Lalamove API error:', error);
-    return new Response(
-      JSON.stringify({ error: 'Internal server error' }),
-      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
+    return jsonResponse({ error: 'Internal server error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
   } finally {
     // Nao deixa a correlacao de uma requisicao vazar para a proxima (item 804).
     requestIdDaRequisicao = undefined;

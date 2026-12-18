@@ -2,7 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { logger } from "../_shared/logger.ts";
-import { resolveContractVersion, parseJsonBody, validateContract, errorResponse } from "../_shared/contract.ts";
+import { jsonResponse, resolveContractVersion, parseJsonBody, validateContract, errorResponse } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
@@ -250,10 +250,7 @@ serve(async (req) => {
           });
           if (erroLog) console.warn('[network-guard] nao registrou rate_limit_logs', erroLog.message);
         }
-        return new Response(
-          JSON.stringify({ error: 'NETWORK_ACCESS_DENIED', message: mensagemDeRecusa(acesso) }),
-          { status: 403, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
-        );
+        return jsonResponse({ error: 'NETWORK_ACCESS_DENIED', message: mensagemDeRecusa(acesso) }, 403, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
       }
     }
 
@@ -303,10 +300,7 @@ serve(async (req) => {
 
     if (driverError) {
       logger.error('[evaluate-driver] Error fetching driver:', driverError);
-      return new Response(
-        JSON.stringify({ error: 'Erro ao buscar motorista', details: driverError }),
-        { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse({ error: 'Erro ao buscar motorista', details: driverError }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // If driver doesn't exist, create a new one
@@ -333,10 +327,7 @@ serve(async (req) => {
 
       if (createError) {
         logger.error('[evaluate-driver] Error creating driver:', createError);
-        return new Response(
-          JSON.stringify({ error: 'Erro ao criar motorista', details: createError }),
-          { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-        );
+        return jsonResponse({ error: 'Erro ao criar motorista', details: createError }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
       }
       
       evaluatedDriver = newDriver as Driver;
@@ -390,10 +381,7 @@ serve(async (req) => {
       // Save evaluation
       await saveEvaluation(supabase, driverId, orderId, triggeredBy, result, { totalDeliveries: 0, completedDeliveries: 0, failedDeliveries: 0, cancelledDeliveries: 0, successRate: 0, failureRate: 0, incidentCount: 0, avgDelayMinutes: 0 }, 0);
 
-      return new Response(
-        JSON.stringify(result),
-        { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse(result, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // Check whitelist - auto approve
@@ -414,10 +402,7 @@ serve(async (req) => {
       // Save evaluation
       await saveEvaluation(supabase, driverId, orderId, triggeredBy, result, calculateStatsFromDriver(evaluatedDriver), 0);
 
-      return new Response(
-        JSON.stringify(result),
-        { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse(result, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // Fetch recent orders for this driver
@@ -649,17 +634,11 @@ serve(async (req) => {
 
     logger.log(`[evaluate-driver] Evaluation complete: approved=${result.approved}, requiresManual=${result.requiresManualApproval}, blocked=${result.autoBlocked}`);
 
-    return new Response(
-      JSON.stringify(result),
-      { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
+    return jsonResponse(result, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
 
   } catch (error: unknown) {
     logger.error('[evaluate-driver] Error:', error);
-    return new Response(
-      JSON.stringify({ error: 'Internal server error' }),
-      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
+    return jsonResponse({ error: 'Internal server error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
   }
 });
 

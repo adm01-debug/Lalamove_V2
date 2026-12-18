@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { logger } from "../_shared/logger.ts";
 import {
+  jsonResponse,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -82,10 +83,7 @@ serve(async (req) => {
 
     if (!pendingSyncs || pendingSyncs.length === 0) {
       logger.log("No pending syncs found");
-      return new Response(
-        JSON.stringify({ processed: 0, message: "No pending syncs" }),
-        { headers: { ...corsFor(req), "Content-Type": "application/json" } }
-      );
+      return jsonResponse({ processed: 0, message: "No pending syncs" }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
     }
 
     logger.log(`Found ${pendingSyncs.length} pending syncs`);
@@ -112,10 +110,7 @@ serve(async (req) => {
           .eq("sync_status", "pending");
       }
       
-      return new Response(
-        JSON.stringify({ processed: 0, error: "Bitrix24 not connected" }),
-        { headers: { ...corsFor(req), "Content-Type": "application/json" } }
-      );
+      return jsonResponse({ processed: 0, error: "Bitrix24 not connected" }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
     }
 
     // O dominio gravado pode ter sido envenenado por um callback antigo (C-007):
@@ -123,10 +118,7 @@ serve(async (req) => {
     const dominio = resolverDominioBitrix24(Deno.env, tokenData.domain);
     if (!dominio.ok) {
       logger.error(`Dominio Bitrix24 invalido: ${dominio.motivo}`);
-      return new Response(
-        JSON.stringify({ error: dominio.motivo }),
-        { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } },
-      );
+      return jsonResponse({ error: dominio.motivo }, 400, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
     }
 
     // Check if token needs refresh
@@ -138,10 +130,7 @@ serve(async (req) => {
 
       if (!clientId || !clientSecret) {
         logger.error("Missing Bitrix24 credentials");
-        return new Response(
-          JSON.stringify({ error: "Missing Bitrix24 credentials" }),
-          { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } }
-        );
+        return jsonResponse({ error: "Missing Bitrix24 credentials" }, 400, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
       }
 
       const tokenResponse = await fetch(`${urlPortalBitrix24(dominio.domain)}/oauth/token/`, {
@@ -161,10 +150,7 @@ serve(async (req) => {
       
       if (tokens.error) {
         logger.error("Token refresh failed:", tokens.error);
-        return new Response(
-          JSON.stringify({ error: "Token refresh failed" }),
-          { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } }
-        );
+        return jsonResponse({ error: "Token refresh failed" }, 400, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
       }
 
       const expiresAt = new Date(Date.now() + tokens.expires_in * 1000).toISOString();
@@ -180,10 +166,7 @@ serve(async (req) => {
 
       if (gravacao.erro) {
         logger.error("Token refresh failed:", gravacao.erro);
-        return new Response(
-          JSON.stringify({ error: "Token refresh failed" }),
-          { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } },
-        );
+        return jsonResponse({ error: "Token refresh failed" }, 400, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
       }
 
       if (!gravacao.ganhou) {
@@ -195,10 +178,7 @@ serve(async (req) => {
           .maybeSingle();
         if (releituraErro || !relido) {
           logger.error("Token refresh failed:", releituraErro);
-          return new Response(
-            JSON.stringify({ error: "Token refresh failed" }),
-            { status: 400, headers: { ...corsFor(req), "Content-Type": "application/json" } },
-          );
+          return jsonResponse({ error: "Token refresh failed" }, 400, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
         }
         tokenData.access_token = relido.access_token;
       } else {
@@ -385,16 +365,10 @@ serve(async (req) => {
 
     logger.log(`Processed ${processed} syncs, ${errors} errors`);
 
-    return new Response(
-      JSON.stringify({ processed, errors, skipped, total: pendingSyncs.length }),
-      { headers: { ...corsFor(req), "Content-Type": "application/json" } }
-    );
+    return jsonResponse({ processed, errors, skipped, total: pendingSyncs.length }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
   } catch (error) {
     logger.error("Queue processing error:", error);
     const errorMessage = error instanceof Error ? error.message : "Unknown error";
-    return new Response(
-      JSON.stringify({ error: "Internal server error" }),
-      { status: 500, headers: { ...corsFor(req), "Content-Type": "application/json" } }
-    );
+    return jsonResponse({ error: "Internal server error" }, 500, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
   }
 });

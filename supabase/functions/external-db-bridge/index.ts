@@ -275,29 +275,20 @@ Deno.serve(async (req) => {
       (Deno.env.get("EXTERNAL_DB_ALLOWED_RPCS") ?? "").split(",").filter(Boolean),
     );
     if (payload.table && !ALLOWED_TABLES.has(payload.table)) {
-      return new Response(
-        JSON.stringify({ error: `Table '${payload.table}' not allowed` }),
-        { status: 403, headers: { ...corsFor(req), "Content-Type": "application/json" } },
-      );
+      return jsonResponse({ error: `Table '${payload.table}' not allowed` }, 403, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
     }
     // Sem EXTERNAL_DB_ALLOWED_RPCS a lista é vazia e nada é liberado: antes a
     // condição `size > 0` deixava a bridge chamar QUALQUER função do banco
     // externo (inclusive as que apagam ou recalculam).
     if (payload.rpc_name && !ALLOWED_RPCS.has(payload.rpc_name)) {
-      return new Response(
-        JSON.stringify({ error: `RPC '${payload.rpc_name}' not allowed` }),
-        { status: 403, headers: { ...corsFor(req), "Content-Type": "application/json" } },
-      );
+      return jsonResponse({ error: `RPC '${payload.rpc_name}' not allowed` }, 403, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
     }
 
     // External DB client
     const externalUrl = Deno.env.get("EXTERNAL_SUPABASE_URL");
     const externalKey = Deno.env.get("EXTERNAL_SUPABASE_SERVICE_ROLE_KEY");
     if (!externalUrl || !externalKey) {
-      return new Response(
-        JSON.stringify({ error: "External database not configured" }),
-        { status: 500, headers: { ...corsFor(req), "Content-Type": "application/json" } },
-      );
+      return jsonResponse({ error: "External database not configured" }, 500, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
     }
 
     const externalClient = createClient(externalUrl, externalKey);
