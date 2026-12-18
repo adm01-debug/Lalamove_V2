@@ -543,6 +543,7 @@ serve((req) => {
             order_id ?? undefined,
             shareLink,
             smsProvider,
+            supabase,
           );
           break;
         case "zapp_grupo":
@@ -610,6 +611,7 @@ serve((req) => {
           order_id ?? undefined,
           shareLink,
           smsProvider,
+          supabase,
         );
         await recordNotificationLog(
           supabase,
@@ -1614,6 +1616,8 @@ async function sendSms(
   orderId?: string | null,
   shareLink?: string | null,
   providerOverride?: string | null,
+  // So precisa do `rpc`; o tipo cheio do `createClient` nao cabe (schema "public" em `never`).
+  supabase?: { rpc: ReturnType<typeof createClient>["rpc"] },
 ): Promise<{ success: boolean; error?: string }> {
   const channel = smsChannelFromEnv(undefined, undefined, providerOverride);
   const result = await dispatchSms({
@@ -1630,6 +1634,24 @@ async function sendSms(
         maskPhone(number) ?? "numero invalido"
       } (${result.segments ?? "?"} segmento(s))`,
     );
+    // Consumo do caminho legado: sem isto o SMS de contingencia gasta sem
+    // aparecer no painel de mensageria nem no teto mensal.
+    try {
+      // `rpc` sem tipagem de banco no arquivo: o cast fica na chamada.
+      const { error } = (await supabase?.rpc(
+        "record_messaging_usage",
+        {
+          p_channel: "sms",
+          p_provider: channel?.name ?? null,
+          p_messages: 1,
+          p_segments: result.segments ?? 1,
+          p_cost_cents: 0,
+        } as never,
+      )) ?? { error: null };
+      if (error) logger.error("[SMS] Falha ao registrar consumo:", error);
+    } catch (error) {
+      logger.error("[SMS] Falha ao registrar consumo:", error);
+    }
     return { success: true };
   }
   logger.error(
