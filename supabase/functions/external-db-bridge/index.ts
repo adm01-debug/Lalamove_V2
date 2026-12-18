@@ -242,7 +242,9 @@ Deno.serve(async (req) => {
     // nenhum admin real passava e o portão nunca era exercido. `requireRole` é
     // a fonte canônica (claim + `public.user_roles`), a mesma de
     // external-companies.
-    const authCheck = await requireRole(req, ["admin"], corsFor(req));
+    // Item 750: esta edge escreve no banco EXTERNO com a service_role de la
+    // (ignora RLS). Admin sem segundo fator nao pode disparar isso.
+    const authCheck = await requireRole(req, ["admin"], corsFor(req), { requireMfa: true });
     if (authCheck.error) return authCheck.error;
 
     const supabaseLocal = createClient(
