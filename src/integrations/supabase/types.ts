@@ -12,6 +12,7 @@ import type { bitrix24_t } from "./types/bitrix24.tables";
 import type { contrato_t } from "./types/contrato.tables";
 import type { credenciais_t } from "./types/credenciais.tables";
 import type { drivers_t } from "./types/drivers.tables";
+import type { externos_t } from "./types/externos.tables";
 import type { functions_t } from "./types/functions.tables";
 import type { geo_t } from "./types/geo.tables";
 import type { lalamove_api_t } from "./types/lalamove_api.tables";
@@ -30,7 +31,7 @@ export type Database = {
   }
   public: {
     Tables: acesso_t & alerts_t & bitrix24_t & contrato_t & credenciais_t & drivers_t &
-      geo_t & lalamove_t & lalamove_api_t & lalamove_pedido_t & mensageria_t & pedidos_t &
+      externos_t & geo_t & lalamove_t & lalamove_api_t & lalamove_pedido_t & mensageria_t & pedidos_t &
       risco_t & sistema_t & tracking_t;
     Views: views_t;
     Functions: functions_t;
