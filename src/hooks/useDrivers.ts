@@ -48,7 +48,7 @@ async function carregarPaginaDeDrivers(inicio: number) {
   return { data: data ?? [], error };
 }
 
-async function fetchDrivers(): Promise<DriverWithIncidents[]> {
+export async function fetchDrivers(): Promise<DriverWithIncidents[]> {
   // Fetch drivers
   // Item 135: a lista de motoristas vinha inteira e o PostgREST corta em 1000
   // linhas sem erro — acima disso o motorista mais antigo desaparecia da tela.

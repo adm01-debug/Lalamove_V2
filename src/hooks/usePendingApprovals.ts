@@ -111,7 +111,7 @@ function normalizarPagina(page: number): number {
 // Etapa 222: cortar em 50 sem paginar escondia as solicitações mais antigas (a
 // ordenação é decrescente) enquanto o cartão "Pend." mostrava o total real —
 // pedidos parados esperando decisão que ninguém conseguia abrir.
-async function fetchPendingApprovals(page: number): Promise<PendingApprovalsResult> {
+export async function fetchPendingApprovals(page: number): Promise<PendingApprovalsResult> {
   const safePage = normalizarPagina(page);
   const from = (safePage - 1) * PENDING_PAGE_SIZE;
 

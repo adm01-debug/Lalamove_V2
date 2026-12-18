@@ -42,7 +42,7 @@ function normalizarPagina(page: number): number {
   return Number.isFinite(page) ? Math.max(1, Math.trunc(page)) : 1;
 }
 
-async function fetchOrders(
+export async function fetchOrders(
   page: number,
   status?: OrderStatusFilter,
   query?: string,
