@@ -110,6 +110,7 @@ async function gravarAlertaComDespacho(
       message: alerta.message,
       driverId: alerta.driver_id ?? null,
       orderId: alerta.order_id ?? null,
+      requestId: requestIdDaRequisicao ?? null,
     });
     if (!fila.enfileirado) {
       logger.error(`[lalamove-api] alerta ${alerta.type} nao despachado: ${fila.motivo}`);
@@ -1923,6 +1924,7 @@ serve(async (req) => {
                   driverId: motoristaId,
                   orderId: pedidoId,
                   variables: { cancellation_reason: cancellationReason },
+                  requestId: requestIdDaRequisicao,
                 });
                 logger.log('Cancel: aviso ao motorista', {
                   orderId: cancelOrderId,

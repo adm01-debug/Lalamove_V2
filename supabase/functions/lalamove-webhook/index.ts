@@ -3,6 +3,8 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { logger } from "../_shared/logger.ts";
+import { comRequestId } from '../_shared/logger.ts';
+import { requestIdFrom } from '../_shared/request-id.ts';
 import { resolveContractVersion, parseJsonBody, validateContract, errorResponse } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
@@ -216,7 +218,9 @@ async function recordRejectedSignature(
   }
 }
 
-serve(async (req) => {
+serve((req) => {
+  const requestId = requestIdFrom(req);
+  return comRequestId(requestId, async () => {
   const contractRes = contractSchemaResponse(req, "lalamove-webhook");
   if (contractRes) return contractRes;
   if (req.method === "OPTIONS") {
@@ -1305,4 +1309,5 @@ serve(async (req) => {
       { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
     );
   }
+  });
 });

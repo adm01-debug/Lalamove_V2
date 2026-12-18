@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
-import { logger } from "../_shared/logger.ts";
+import { comRequestId, logger, requestIdAtual } from "../_shared/logger.ts";
+import { requestIdFrom } from "../_shared/request-id.ts";
 import {
   errorResponse,
   parseJsonBody,
@@ -136,7 +137,10 @@ interface NotificationRequest {
   metadata?: Record<string, unknown>;
 }
 
-serve(async (req) => {
+serve((req) => {
+  // AT-14: o request-id vem no header; sem ele, UUID novo para o log nao ficar orfao.
+  const requestId = requestIdFrom(req);
+  return comRequestId(requestId, async () => {
   const contractRes = contractSchemaResponse(req, "send-notification");
   if (contractRes) return contractRes;
   if (req.method === "OPTIONS") {
@@ -308,6 +312,8 @@ serve(async (req) => {
           metadata: {
             source: "send-notification:quiet_hours",
             deferred_from: new Date().toISOString(),
+            // AT-14: o reenvio noturno mantem o mesmo fio de rastreio do aviso original.
+            ...(requestIdAtual() ? { request_id: requestIdAtual() } : {}),
           },
         });
         // 23505 = já existe reenvio pendente para este alerta (dedup_key) — não é erro.
@@ -1321,8 +1327,16 @@ serve(async (req) => {
       },
     );
   }
+  }).then((resposta) => {
+    const headers = new Headers(resposta.headers);
+    headers.set("x-request-id", requestId);
+    return new Response(resposta.body, {
+      status: resposta.status,
+      statusText: resposta.statusText,
+      headers,
+    });
+  });
 });
-
 // Contrato com o trigger geo (`geo_emit_event`): o evento nasce com
 // `notification_status='queued'` e nada o atualizava — ficava "queued" para
 // sempre, mesmo depois de o send-notification rodar. Fechamos o ciclo aqui,
