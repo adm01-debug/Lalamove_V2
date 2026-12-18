@@ -14,6 +14,7 @@ export function RouteProgressBar() {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={valor}
+      aria-live="polite"
       className="fixed inset-x-0 top-0 z-[100] h-0.5 bg-transparent"
     >
       <div
