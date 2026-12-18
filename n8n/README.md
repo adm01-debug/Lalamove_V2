@@ -5,7 +5,8 @@ rastreamento e POD). Ficam versionados aqui porque são parte da operação e n�
 nenhum outro lugar do repositório — só na instância n8n e em branches de trabalho já encerradas.
 
 Ver `docs/integracoes/README.md` (visão geral) e
-`supabase/functions/_shared/security.ts` (assinatura HMAC usada pelo n8n).
+`supabase/functions/lalamove-webhook/security.ts` (assinatura HMAC usada pelo n8n). O caminho
+`supabase/functions/_shared/security.ts` nunca existiu — item 883 do quadro de auditoria.
 
 ## Conteúdo
 

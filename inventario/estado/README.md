@@ -9,10 +9,14 @@ mexe neles: `scripts/inventario/README.md`.
 |---|---|---|
 | `rotas.json` | `node scripts/inventario/gerar-rotas.mjs` (`--check` só confere se está em dia) | as rotas de `src/App.tsx` (caminho, componente, arquivo, layout, `requiredRole`, `requireMFA`, redirecionamento), o item do menu lateral de cada uma (`src/components/layout/sidebar-config.ts`: categoria, rótulo, badge, papel do item e da categoria) e, por rota, os hooks, tabelas, RPCs, buckets e edge functions alcançados pelos imports da página — mais a lista `problemas` |
 | `edges.json` | `node scripts/inventario/gerar-repo.mjs < /dev/null` | as 26 edge functions de `supabase/functions/`: linhas, segredos lidos (`Deno.env.get`), `verify_jwt` declarado em `supabase/config.toml` e quem invoca cada uma (src, migrations, outras edges, e2e, CI) |
-| `banco.json` | **ainda não gerado — ver "Banco: NÃO VERIFICADO"** | banco oficial, só leitura: cada tabela (RLS, policies, triggers, linhas, bytes, se é citada em função/view e quantos `.from()` tem no código), partições de `tracking_events`, cron jobs, agregados do domínio Lalamove, edges publicadas × pastas do repo e a lista `alertas` |
+| `banco.json` | `node scripts/inventario/gerar-repo.mjs` (com `SUPABASE_ACCESS_TOKEN` no ambiente) | banco oficial, só leitura: cada tabela (RLS, policies, triggers, linhas, bytes, se é citada em função/view e quantos `.from()` tem no código), partições de `tracking_events`, cron jobs, agregados do domínio Lalamove, edges publicadas × pastas do repo e a lista `alertas` |
 | `tabelas-uso.json` (não versionado) | `printf 'drivers\nlalamove_orders\n' \| node scripts/inventario/gerar-repo.mjs` | quantos `.from('tabela')` cada tabela tem em `src/` e em `supabase/functions/` — com `banco.json` isso também sai em `tabelas[].uso_no_codigo` |
 
-## Banco: NÃO VERIFICADO
+## Banco: gerado (o aviso "NÃO VERIFICADO" abaixo é história)
+
+**Correção de 2026-12-17 (item 822):** `inventario/estado/banco.json` **existe e está versionado** (~56 KB,
+gerado com PAT do projeto `iecgydonctmabiijadsf`). O parágrafo seguinte ficou como registro de por que o
+arquivo nasceu.
 
 `banco.json` **não existe ainda**: o projeto oficial é `iecgydonctmabiijadsf`
 (`supabase/config.toml:1`), e hoje não há `SUPABASE_ACCESS_TOKEN` dele no repo nem MCP Supabase

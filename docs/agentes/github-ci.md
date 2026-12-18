@@ -42,8 +42,10 @@ workflow falhar de forma estranha.
 
 Consequências práticas, não teóricas:
 
-- **Branch protection ativa na `main`**: 10 required checks (`lint-and-typecheck`, `test`, `build`, `security`,
-  `Deno Contract Tests`, `E2E (Playwright)`, `Guarda AGENTS.md / docs/agentes`) e `enforce_admins` ligado —
+- **Branch protection ativa na `main`**: 10 required checks (a lista completa esta na tabela acima:
+  `lint-and-typecheck`, `test`, `build`, `security`, `Deno Contract Tests`, `E2E (Playwright)`,
+  `Guarda AGENTS.md / docs/agentes`, `SQL Geo Trigger Tests`, `Geo geometry SQL tests`,
+  `Geo trigger SQL tests`) e `enforce_admins` ligado —
   merge com required vermelho e recusado. Auto-merge nao esta habilitado (`gh pr merge --auto` recusado).
   no commit da PR (`github_list_check_runs` / `github_get_run_failure_summary`), sem conflito, escopo comum.
   Dúvida → PR aberta e chame o dono.

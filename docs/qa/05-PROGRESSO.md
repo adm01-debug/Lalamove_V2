@@ -338,7 +338,8 @@ otify_delivery_contact = NULL (evento skipped, sem job) e a mensagem de coleta s
   > o clone), `lalamove_n8n_integration.md`, `lalamove_cron_setup.sh` (caminho `/home/claude/...`) e
   > `lalamove_token_manager.py` (sem credencial embutida, só o caminho de máquina pessoal).
   > `docs/integracoes/README.md` **novo** resume a arquitetura sem números nem nomes; `n8n/README.md` passou a apontar
-  > para `docs/integracoes/` e `_shared/security.ts` em vez dos arquivos removidos.
+  > para `docs/integracoes/` e `lalamove-webhook/security.ts` em vez dos arquivos removidos (item 883: o caminho
+> `_shared/security.ts` nunca existiu; a validação de assinatura mora dentro da própria edge).
   > Achado a mais que o plano não listou: `src/lib/lalamoveUapiPayload.test.ts` tinha **fixture com dado real**
   > (`user_fid`, `user_name` e `remark` com o nome real do titular da conta) — trocado por `fake_fid01`/`Maria Teste`;
   > **24 passed**. E `docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md:91` tinha telefone, nome e `user_fid` —
