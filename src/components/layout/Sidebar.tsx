@@ -45,13 +45,14 @@ import { BounceBadge } from '@/components/ui/micro-interactions';
 import { getDisplayName, getDisplayInitials } from '@/lib/user-display';
 import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
 import { assinarUi, publicarUi } from '@/lib/uiChannel';
+import { lerCategoriasAbertas, lerMenuRecolhido, salvarCategoriasAbertas, salvarMenuRecolhido } from './preferencias-menu';
 
 export function Sidebar() {
   const location = useLocation();
   const { user, signOut } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const { getPrefetchProps } = usePrefetch();
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState<boolean>(lerMenuRecolhido);
   // Item 509 (UX-157): recolher/expandir o menu em uma aba vale para as outras.
   useEffect(() => assinarUi((evento) => {
     if (evento.tipo === 'menu-lateral') setCollapsed(evento.collapsed);
@@ -59,9 +60,10 @@ export function Sidebar() {
   const alternarMenuLateral = () => {
     const proximo = !collapsed;
     setCollapsed(proximo);
+    salvarMenuRecolhido(proximo);
     publicarUi({ tipo: 'menu-lateral', collapsed: proximo });
   };
-  const [openCategories, setOpenCategories] = useState<string[]>(['main']);
+  const [openCategories, setOpenCategories] = useState<string[]>(lerCategoriasAbertas);
   const { userRoles } = usePermissions();
   const userRole = getHighestRole(userRoles);
 
@@ -85,6 +87,10 @@ export function Sidebar() {
         setOpenCategories((prev) => (prev.includes(cat.id) ? prev : [...prev, cat.id]));
     });
   }, [location.pathname]);
+
+  useEffect(() => {
+    salvarCategoriasAbertas(openCategories);
+  }, [openCategories]);
 
   // Mapas de configuração — evitam ternários aninhados
   // Etapa 148 (M-066): null = contagem indisponível (consulta falhou), não zero.
