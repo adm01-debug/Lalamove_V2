@@ -21,7 +21,7 @@ async function abrirRelatoriosAvancados(page: Page) {
 }
 
 async function clicarVoltarDoCabecalho(page: Page) {
-  const botao = page.getByRole('button', { name: 'Voltar para a página anterior' }).first();
+  const botao = page.getByRole('button', { name: /^Voltar para/ }).first();
   await expect(botao).toBeVisible({ timeout: 30_000 });
   await botao.click();
 }

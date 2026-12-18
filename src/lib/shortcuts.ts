@@ -64,6 +64,8 @@ export const SHORTCUTS: readonly ShortcutEntry[] = [
   { id: "escolher-acao", keys: ["1 a 5"], description: "Escolher a ação do menu aberto", category: "Ações" },
   { id: "mostrar-atalhos", keys: ["?"], description: "Abrir esta ajuda de atalhos", category: "Ações" },
   { id: "fechar", keys: ["Esc"], description: "Fechar menu ou modal", category: "Ações" },
+  // Item 607 (UX-031): tratado no `AppLayout` via `ehAtalhoDeVoltar`.
+  { id: "voltar-tela", keys: ["Alt+←", "⌘+←"], description: "Voltar para a tela anterior", category: "Navegação" },
 
   // UX-133: estes quatro estavam prometidos na ajuda e nao existiam no codigo.
   // Quem os trata e `ApprovalsPage` (`decidirAtalhoFila`), na aba de pendentes.
