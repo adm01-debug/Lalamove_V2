@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/tooltip";
 import type { TrackingData } from './hooks/useTrackingData';
 import { formatRouteBadge } from './googleLayers';
+import { montarAlertaManual } from './mapHudAlertaCritico';
 
 /** Acima disso o GPS para de atualizar e o operador precisa saber. */
 const PING_ALERTA_S = 120;
@@ -32,47 +33,6 @@ const PING_ALERTA_S = 120;
  * configurou. `alerts` só aceita `alert_type` existente, por isso o tipo do
  * banco é fixo e o motivo do operador fica em `metadata`.
  */
-export const TIPO_ALERTA_MANUAL = 'OPERATOR_ATTENTION' as const;
-
-export interface AlertaManualDoHud {
-  type: typeof TIPO_ALERTA_MANUAL;
-  severity: 'CRITICAL';
-  title: string;
-  message: string;
-  metadata: {
-    origem: 'MapHUD';
-    motivo: string | null;
-    disparado_em: string;
-    lat: number;
-    lng: number;
-  };
-}
-
-export function montarAlertaManual(
-  tracking: Pick<TrackingData, 'driver' | 'order' | 'current_latitude' | 'current_longitude'>,
-  motivo: string,
-  agora: Date = new Date(),
-): AlertaManualDoHud {
-  const motorista = tracking.driver?.name || 'Motorista';
-  const pedido = tracking.order?.internal_order_id || tracking.order?.lalamove_id || 'sem pedido';
-  const texto = motivo.trim();
-  return {
-    type: TIPO_ALERTA_MANUAL,
-    severity: 'CRITICAL',
-    title: `Alerta crítico disparado pelo operador — ${pedido}`,
-    message: texto
-      ? `${motorista} (${pedido}): ${texto}`
-      : `${motorista} (${pedido}): alerta crítico disparado manualmente pelo painel.`,
-    metadata: {
-      origem: 'MapHUD',
-      motivo: texto || null,
-      disparado_em: agora.toISOString(),
-      lat: tracking.current_latitude,
-      lng: tracking.current_longitude,
-    },
-  };
-}
-
 interface MapHUDProps {
   selectedTracking: TrackingData | null;
   offRoute?: boolean;
