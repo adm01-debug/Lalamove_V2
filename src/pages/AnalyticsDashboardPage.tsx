@@ -424,8 +424,8 @@ export default function AnalyticsDashboardPage() {
                     <p className="font-medium text-sm">{p.metric}</p>
                     <p className="text-2xl font-bold">{p.value}</p>
                   </div>
-                  <Badge variant={p.change >= 0 ? 'default' : 'destructive'} className="gap-1">
-                    {p.change >= 0 ? (
+                  <Badge variant={p.trend === 'up' ? 'default' : 'destructive'} className="gap-1">
+                    {p.trend === 'up' ? (
                       <TrendingUp className="w-3 h-3" />
                     ) : (
                       <TrendingDown className="w-3 h-3" />
