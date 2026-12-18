@@ -1445,10 +1445,12 @@
         "simulate-driver-movement"
       ],
       "rpcs": [
+        "add_job",
         "upsert_runtime_error"
       ],
       "tabelas": [
         "active_tracking",
+        "alerts",
         "feature_flags",
         "geo_settings",
         "map_settings_overrides",
