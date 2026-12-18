@@ -41,6 +41,23 @@ const pageImports: Record<string, () => Promise<unknown>> = {
 const prefetchedPages = new Set<string>();
 
 /**
+ * Item 229: respeita economia de dados (Data Saver do Chrome/Android e
+ * `prefers-reduced-data`). Baixar chunk de pagina que talvez nem seja aberta
+ * consome franquia do celular do operador sem necessidade.
+ */
+function economyMode(): boolean {
+  if (typeof navigator !== 'undefined') {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData === true) return true;
+  }
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-data: reduce)').matches
+  );
+}
+
+/**
  * Hook for intelligent page prefetching
  * Prefetches lazy-loaded pages when user hovers over navigation links
  */
@@ -52,6 +69,7 @@ export function usePrefetch() {
    * Uses a small delay to avoid prefetching on quick mouse movements
    */
   const prefetch = useCallback((path: string) => {
+    if (economyMode()) return;
     // Clear any existing timeout
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
@@ -105,6 +123,8 @@ export function usePrefetch() {
     onMouseLeave: cancelPrefetch,
     onFocus: () => prefetch(path),
     onBlur: cancelPrefetch,
+    onTouchStart: () => prefetch(path),
+    onTouchCancel: cancelPrefetch,
   }), [prefetch, cancelPrefetch]);
   
   /**
