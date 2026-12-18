@@ -96,14 +96,12 @@ test.describe('duracao da troca de tela (clique no menu -> h1 da rota)', () => {
     for (const { rota, titulo } of ROTAS_MEDIDAS) {
       await abrirParaAquecer(page, rota);
       await abrirParaAquecer(page, '/');
-      // Mede tres vezes e fica com a menor: o numero que interessa e a troca de
-      // tela, nao uma pausa do coletor de lixo ou do runner compartilhado.
-      let melhor = Number.POSITIVE_INFINITY;
-      for (let tentativa = 0; tentativa < 3; tentativa += 1) {
-        melhor = Math.min(melhor, await medirTrocaDeTela(page, rota, titulo));
-        await abrirParaAquecer(page, '/');
-      }
-      medidas.push({ rota, ms: Math.round(melhor) });
+      // Uma medicao por rota: cada `page.goto` no `npm run dev` do CI custa
+      // caro, e repetir 3x (mais o aquecimento) estourava o timeout de 120 s
+      // do teste (run 50393898409). O limite de 2500 ms ja absorve a variacao
+      // do runner, entao a medicao unica basta para pegar regressao real.
+      const ms = await medirTrocaDeTela(page, rota, titulo);
+      medidas.push({ rota, ms: Math.round(ms) });
     }
     const tabela = medidas.map((m) => `${m.rota}: ${m.ms} ms`).join(' | ');
     test.info().annotations.push({ type: 'duracao-navegacao', description: tabela });
