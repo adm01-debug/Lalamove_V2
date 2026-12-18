@@ -17,6 +17,7 @@ import { useSidebarCounts } from '@/hooks/useSidebarCounts';
 import { useSidebarCountsRealtime } from '@/hooks/useRealtimeSubscriptions';
 import { lerCategoriasAbertas, salvarCategoriasAbertas } from './preferencias-menu';
 import { assinarUi, publicarUi } from '@/lib/uiChannel';
+import { IndicadorItemAtivo } from '@/components/layout/IndicadorItemAtivo';
 
 
 interface MobileSidebarProps {
@@ -182,17 +183,13 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
                             className={cn(
                               "flex items-center gap-[var(--nav-gap)] px-3 py-2.5 rounded-lg transition-all touch-manipulation min-h-[max(44px,var(--nav-item-h))] active:scale-[0.98] motion-reduce:transition-none relative",
                               active
-                                ? "bg-primary/15 text-primary"
+                                ? "bg-primary/10 text-primary"
                                 : ancestral
                                   ? "bg-secondary/40 text-foreground"
                                   : "text-muted-foreground active:bg-secondary/70"
                             )}
                           >
-                            {active && (
-                              <div
-                                className="absolute left-0 top-1/2 -translate-y-1/2 w-[var(--nav-indicator-w)] h-[calc(var(--nav-item-h)/2)] rounded-full bg-primary"
-                              />
-                            )}
+                            {active && <IndicadorItemAtivo orientacao="lateral" />}
                             
                             <div className={cn(
                               "w-[calc(var(--nav-icon)+12px)] h-[calc(var(--nav-icon)+12px)] rounded-md flex items-center justify-center transition-all",

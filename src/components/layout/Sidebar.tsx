@@ -46,6 +46,7 @@ import { getDisplayName, getDisplayInitials } from '@/lib/user-display';
 import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
 import { assinarUi, publicarUi } from '@/lib/uiChannel';
 import { lerCategoriasAbertas, lerMenuRecolhido, salvarCategoriasAbertas, salvarMenuRecolhido } from './preferencias-menu';
+import { IndicadorItemAtivo } from '@/components/layout/IndicadorItemAtivo';
 
 export function Sidebar() {
   const location = useLocation();
@@ -148,17 +149,13 @@ export function Sidebar() {
         className={cn(
           'flex items-center gap-[var(--nav-gap)] px-3 py-2 min-h-[var(--nav-item-h)] rounded-lg transition-all duration-200 group relative active:scale-[0.98] motion-reduce:transition-none',
           active
-            ? 'bg-primary/15 text-primary'
+            ? 'bg-primary/10 text-primary'
             : ancestral
               ? 'bg-secondary/40 text-foreground'
               : 'text-muted-foreground hover:bg-secondary/50 hover:text-foreground',
         )}
       >
-        {active && (
-          <div
-            className="absolute left-0 top-1/2 -translate-y-1/2 w-[var(--nav-indicator-w)] h-[calc(var(--nav-item-h)/2)] rounded-full bg-primary"
-          />
-        )}
+        {active && <IndicadorItemAtivo orientacao="lateral" />}
         <div
           className={cn(
             'w-[calc(var(--nav-icon)+12px)] h-[calc(var(--nav-icon)+12px)] rounded-md flex items-center justify-center transition-all',

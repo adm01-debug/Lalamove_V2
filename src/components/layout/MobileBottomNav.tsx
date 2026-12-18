@@ -27,6 +27,7 @@ import { acaoPrimariaDaRota } from '@/routes/acoes-primarias';
 import { useNavigationHistory, useOverlayRegistrado, useOverlayStack } from '@/hooks/navegacao';
 import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
 import { useVoltarBloqueado } from '@/components/layout/voltar-bloqueado-contexto';
+import { IndicadorItemAtivo } from '@/components/layout/IndicadorItemAtivo';
 
 interface NavItem {
   id: string;
@@ -154,16 +155,13 @@ export function MobileBottomNav() {
             const classes = cn(
               "flex flex-col items-center justify-center flex-1 min-h-16 min-w-0 py-1.5 px-1 relative transition-all duration-200",
               "touch-manipulation active:scale-95",
-              (active || isMoreActive) ? "text-primary" : "text-muted-foreground"
+              (active || isMoreActive) ? "text-primary" : "text-muted-foreground",
+              (active || isMoreActive) && "bg-primary/10"
             );
             const conteudo = (
               <>
                 {/* Active indicator */}
-                {active && (
-                  <div
-                    className="absolute top-0 left-1/2 -translate-x-1/2 w-[calc(var(--nav-item-h)*0.8)] h-[calc(var(--nav-indicator-w)*2)] bg-primary rounded-b-full"
-                  />
-                )}
+                {(active || isMoreActive) && <IndicadorItemAtivo orientacao="topo" />}
 
                 {/* Icon with badge */}
                 <div className="relative">
@@ -254,14 +252,15 @@ export function MobileBottomNav() {
                         aria-current={active ? 'page' : undefined}
                         {...prefetchHandlers}
                         className={cn(
-                          "flex flex-col items-center justify-center p-3 rounded-xl transition-all duration-200",
+                          "relative flex flex-col items-center justify-center p-3 rounded-xl transition-all duration-200",
                           "touch-manipulation active:scale-95 touch-target",
                           active 
-                            ? "bg-primary/10 text-primary border border-primary/20" 
+                            ? "bg-primary/10 text-primary" 
                             : "bg-muted/50 hover:bg-muted text-foreground"
                         )}
                       >
                         <item.icon className="h-[var(--nav-icon)] w-[var(--nav-icon)] mb-1" />
+                        {active && <IndicadorItemAtivo orientacao="topo" />}
                         <span className="text-xs font-medium text-center leading-tight">
                           {item.label}
                         </span>
