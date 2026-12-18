@@ -10,7 +10,7 @@ import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { validateHmacSignature, validateLalamoveV3Signature, classifySignatureFailure } from "./security.ts";
 import { AGGREGATE_WINDOW_MS, buildAggregatePayload, previousWindowStart, windowStart } from "./signatureAggregate.ts";
-import { normalizeLalamoveV3Payload } from "./normalize.ts";
+import { normalizeLalamoveV3Payload } from "../_shared/lalamove/webhook-payload.ts";
 // Etapa 186: rate limit, IP confiavel e idempotencia eram privados aqui e
 // nenhum teste os alcancava. Agora vivem em replay.ts (mesmo comportamento).
 import {
@@ -101,7 +101,7 @@ export function validateTimestampFreshness(timestamp: string | null | undefined)
 
 /**
  * AI-B20: identidade do evento que a assinatura v3 cobre — `eventId` no topo do
- * payload (normalize.ts:72 preserva o campo). `null` quando a entrega nao tem
+ * payload (_shared/lalamove/webhook-payload.ts preserva o campo). `null` quando a entrega nao tem
  * `eventId`; nesse caso quem deduplica e o `idempotency_key` do corpo.
  */
 export function eventIdentity(

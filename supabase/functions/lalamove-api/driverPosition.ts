@@ -3,7 +3,7 @@
  *
  * Causa da falha: o unico gravador de posicao era o evento
  * `DRIVER_LOCATION_UPDATED` do webhook (`lalamove-webhook/index.ts`), que NAO
- * esta na lista de eventos da Lalamove v3 (`normalize.ts`) e por isso nunca
+ * esta na lista de eventos da Lalamove v3 (`_shared/lalamove/webhook-payload.ts`) e por isso nunca
  * chegou. `getDriver` — a unica chamada da API que devolve `location` do
  * motorista — descartava a coordenada. Resultado: mapa ao vivo, ETA e alertas
  * de motorista parado/desvio rodavam sobre posicao inexistente.

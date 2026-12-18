@@ -1,7 +1,7 @@
 /**
  * Item 195 - diagnostico de clock skew no HMAC v3 da Lalamove.
  *
- * A assinatura inclui o horario local em milissegundos (`signature.ts`). Se o
+ * A assinatura inclui o horario local em milissegundos (`_shared/lalamove/signature.ts`). Se o
  * relogio da edge estiver fora da janela aceita pela Lalamove, a API responde
  * 401/403 como se a chave estivesse invalida — e o operador troca a credencial
  * sem resolver nada. O header HTTP `Date` da resposta (precisao de 1 s) da a
