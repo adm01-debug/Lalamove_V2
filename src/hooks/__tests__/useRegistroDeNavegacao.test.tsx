@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { act, render } from '@testing-library/react';
-import { createElement } from 'react';
+import { createElement, useEffect } from 'react';
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom';
 
 const rpc = vi.fn();
@@ -19,7 +19,11 @@ import {
 let irPara: ((rota: string) => void) | null = null;
 
 function Atalho() {
-  irPara = useNavigate();
+  const navigate = useNavigate();
+  // Atribuicao dentro de efeito: o linter proibe side effect no corpo do render.
+  useEffect(() => {
+    irPara = navigate;
+  }, [navigate]);
   return null;
 }
 
