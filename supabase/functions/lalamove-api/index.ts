@@ -1782,6 +1782,34 @@ serve(async (req) => {
           ? body.notes.trim().slice(0, 1000)
           : null;
 
+        // Etapa 259 (item 549): a tela ja bloqueia o cancelamento depois da
+        // coleta, mas a edge nao — o mesmo pedido cancelavel pela API direta
+        // voltava so com erro generico da Lalamove. Mesma regra da fonte unica
+        // do front (`src/lib/lalamoveOrderEdit.ts`): ate a coleta.
+        const { data: pedidoLocal, error: erroPedido } = await supabase
+          .from('lalamove_orders')
+          .select('status')
+          .eq('lalamove_order_id', cancelOrderId)
+          .maybeSingle();
+        if (erroPedido) {
+          logger.error('[lalamove-api] cancel: falha ao ler o status local', erroPedido);
+          return new Response(
+            JSON.stringify({ error: 'Nao foi possivel confirmar o status do pedido', code: 'ERR_ORDER_STATUS_UNKNOWN' }),
+            { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+          );
+        }
+        const statusLocal = pedidoLocal?.status ?? null;
+        if (statusLocal === 'PICKED_UP' || statusLocal === 'DELIVERING' || statusLocal === 'ON_GOING') {
+          return new Response(
+            JSON.stringify({
+              error: 'Cancelamento indisponivel apos a coleta. Acione o suporte Lalamove.',
+              code: 'ERR_CANCELLATION_FORBIDDEN',
+              status: statusLocal,
+            }),
+            { status: 409, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+          );
+        }
+
         result = await cancelOrder(cancelOrderId);
         if (!result.error) {
           // Extract caller from JWT for audit trail (best-effort)
