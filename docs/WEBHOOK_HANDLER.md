@@ -29,6 +29,16 @@ if (signature !== headers['x-lalamove-signature']) {
 }
 ```
 
+> **Correção de 2026-12-17 (item 837):** o exemplo acima está **incompleto e engana**.
+>
+> No handler real (`supabase/functions/lalamove-webhook/index.ts:269-290`) o formato da Lalamove v3 manda a
+> assinatura **no corpo** da requisição, não só no header. A validação é feita por
+> `validateHmacSignature` e `validateLalamoveV3Signature`, ambas em
+> `supabase/functions/lalamove-webhook/security.ts` — **não** em `_shared/security.ts`, que não existe.
+> A falha é classificada por `classifySignatureFailure` (assinatura ausente, inválida, segredo estranho) e
+> auditada. Quando a assinatura falta, o evento só é aceito se o `eventId` bater com um já conhecido
+> (janela de 24 h) — nunca por header isolado. Leia esse trecho antes de portar o exemplo acima.
+
 ## Rate Limiting
 
 - **Limite:** 100 requests/min por IP

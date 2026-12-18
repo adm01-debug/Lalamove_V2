@@ -453,7 +453,11 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ### Próximas Versões
 
-#### [1.6.0] - Planejado
+#### [1.6.0] - LANÇADO em 2026-11-22 (ver seção [1.6.0] acima)
+
+> **Correção de 2026-12-17 (item 819):** este bloco aparecia como "Planejado" mesmo depois de a 1.6.0 ter
+> sido lançada. Os itens abaixo estão aqui apenas porque o bloco nunca foi removido; o que de fato entrou
+> está na seção `[1.6.0] - 2026-11-22`. Nada aqui é promessa em aberto.
 - [ ] Relatórios exportáveis (CSV/PDF)
 - [ ] Filtros avançados por período
 - [ ] Dashboard de analytics

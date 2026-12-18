@@ -550,9 +550,18 @@ if (order.driverId === null) { ... }
 
 > ❌ `GET /v3/webhook` → `405 Method Not Allowed` — não é possível consultar a URL configurada via API.
 
-### Eventos de webhook
+### Status do pedido × evento de webhook
 
-| Evento | Quando ocorre |
+> **Correção de 2026-12-17 (item 886):** a tabela abaixo estava rotulada como "Eventos de webhook", mas
+> esses são **status do pedido**. O evento que chega no webhook é outro campo: `payload.eventType`
+> (v3), que o handler normaliza em `lalamove-webhook/index.ts:314,349`. Os `eventType` que o código trata
+> hoje (conferido no código) são `ORDER_CREATED`, `ORDER_EDITED`, `ORDER_PICKED_UP`, `ORDER_REPLACED`,
+> `ORDER_STATUS_CHANGED`, `ORDER_AMOUNT_CHANGED`, `DRIVER_ASSIGNED`, `POD_STATUS_CHANGED`, `POD_FAILED`,
+> `WALLET_BALANCE_CHANGED` e `WALLET_LOW_BALANCE`.
+
+**Status do pedido:**
+
+| Status | Quando ocorre |
 |--------|--------------|
 | `ASSIGNING_DRIVER` | Pedido criado, aguardando motorista |
 | `ON_GOING` | Motorista aceitou, a caminho da coleta |

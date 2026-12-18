@@ -48,7 +48,7 @@ const json = (body: unknown, status = 200) =>
 function handlerFor(opts: {
   user: { id?: string; app_metadata?: Record<string, unknown> } | null;
   getUserStatus?: number;
-  dbRoles?: string[];
+  dbRoles?: (string | { role: string; expires_at?: string | null })[];
 }) {
   return (url: string) => {
     if (url.includes("/auth/v1/user")) {
@@ -65,7 +65,9 @@ function handlerFor(opts: {
       });
     }
     if (url.includes("/rest/v1/user_roles")) {
-      return json((opts.dbRoles ?? []).map((role) => ({ role })));
+      return json(
+        (opts.dbRoles ?? []).map((r) => (typeof r === "string" ? { role: r, expires_at: null } : r)),
+      );
     }
     return json({ message: "rota inesperada" }, 404);
   };
@@ -77,6 +79,33 @@ Deno.test("user_metadata.role nao promove ninguem (escalonamento por updateUser)
     async () => {
       const { status } = await (await auth()).fetchRoleResolution(BEARER, ROLES, URL_, ANON, SERVICE);
       assertEquals(status, 403);
+    },
+  );
+});
+
+// Item 861: `has_role()` no banco ja expira papel vencido; o gate da edge nao.
+// Um `admin` temporario com expires_at no passado continuava liberando a edge.
+Deno.test("papel com expires_at vencido nao libera a edge (item 861)", async () => {
+  await withFetch(
+    handlerFor({
+      user: { id: "u4", app_metadata: { role: "admin" } },
+      dbRoles: [{ role: "admin", expires_at: "2020-01-01T00:00:00Z" }],
+    }),
+    async () => {
+      const { status } = await (await auth()).fetchRoleResolution(BEARER, ROLES, URL_, ANON, SERVICE);
+      assertEquals(status, 403);
+    },
+  );
+});
+
+Deno.test("papel com expires_at no futuro continua liberando (item 861)", async () => {
+  const futuro = new Date(Date.now() + 86400000).toISOString();
+  await withFetch(
+    handlerFor({ user: { id: "u5" }, dbRoles: [{ role: "admin", expires_at: futuro }] }),
+    async () => {
+      const { status, userId } = await (await auth()).fetchRoleResolution(BEARER, ROLES, URL_, ANON, SERVICE);
+      assertEquals(status, 200);
+      assertEquals(userId, "u5");
     },
   );
 });

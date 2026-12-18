@@ -972,4 +972,4 @@ Os registros formais ficam em [`docs/adr/`](./adr/):
 ---
 
 **Documento mantido por:** Tech Team  
-**Próxima revisão:** Q1 2026
+**Próxima revisão:** Q1 2027 (a marcação anterior dizia Q1 2026 e venceu — item 838)
