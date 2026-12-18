@@ -11,6 +11,7 @@ import { PullToRefresh } from '@/components/ui/pull-to-refresh';
 import { DataRefreshIndicator } from '@/components/ui/data-refresh-indicator';
 import { QueryState } from '@/components/ui/query-state';
 import { ApprovalStatsPanel, IncidentSeverityPanel, IncidentTypePanel, WhitelistBlacklistSummary } from './MetricsPage.panels';
+import { toneClasses } from '@/lib/toneClasses';
 
 const RISK_COLORS = {
   low: 'hsl(var(--success))',
@@ -212,16 +213,16 @@ export function MetricsPage() {
           {kpiCards.map((kpi, index) => (
             <motion.div key={kpi.title} variants={itemVariants}>
               <Card variant="glass" hover="lift" className="overflow-hidden">
-                <div className={cn("h-1 bg-gradient-to-r", `from-${kpi.color} to-${kpi.color}/50`)} />
+                <div className={cn("h-1 bg-gradient-to-r", toneClasses(kpi.color).gradient)} />
                 <CardHeader className="flex flex-row items-center justify-between p-3 md:p-4 pb-1 md:pb-2">
                   <CardTitle title={kpi.title} className="text-xs md:text-sm font-medium text-muted-foreground truncate">{kpi.title}</CardTitle>
-                  <div className={cn("p-1.5 md:p-2 rounded-lg shrink-0", `bg-${kpi.color}/10`)}>
-                    <kpi.icon className={cn("h-3.5 w-3.5 md:h-4 md:w-4", `text-${kpi.color}`)} />
+                  <div className={cn("p-1.5 md:p-2 rounded-lg shrink-0", toneClasses(kpi.color).bg10)}>
+                    <kpi.icon className={cn("h-3.5 w-3.5 md:h-4 md:w-4", toneClasses(kpi.color).text)} />
                   </div>
                 </CardHeader>
                 <CardContent className="p-3 md:p-4 pt-0">
                   <motion.div 
-                    className={cn("text-lg md:text-2xl font-bold", `text-${kpi.color}`)}
+                    className={cn("text-lg md:text-2xl font-bold", toneClasses(kpi.color).text)}
                     initial={{ opacity: 0, scale: 0.5 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.2 + index * 0.1 }}

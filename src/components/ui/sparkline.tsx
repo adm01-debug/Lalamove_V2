@@ -226,8 +226,8 @@ export function TrendIndicator({
   const isNegative = percentChange < 0;
   
   // Invert colors for metrics where down is good (e.g., error rate)
-  const colorPositive = invertColors ? 'destructive' : 'success';
-  const colorNegative = invertColors ? 'success' : 'destructive';
+  const colorPositive = invertColors ? 'bg-destructive/15 text-destructive' : 'bg-success/15 text-success';
+  const colorNegative = invertColors ? 'bg-success/15 text-success' : 'bg-destructive/15 text-destructive';
   
   const sizeClasses = {
     xs: 'text-xs px-1 py-0.5 gap-0.5',
@@ -265,9 +265,9 @@ export function TrendIndicator({
       className={cn(
         "inline-flex items-center rounded-full font-semibold",
         sizeClasses[size],
-        isPositive && `bg-${colorPositive}/15 text-${colorPositive}`,
+        isPositive && colorPositive,
         isNeutral && "bg-muted text-muted-foreground",
-        isNegative && `bg-${colorNegative}/15 text-${colorNegative}`,
+        isNegative && colorNegative,
         className
       )}
       role="status"
