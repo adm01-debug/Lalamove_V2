@@ -138,6 +138,10 @@ export function useMapLayers({
     };
     // Etapa 227: `mapStyle` fora das deps — trocar de estilo nao recria o mapa nem
     // conta map load novo; o efeito seguinte aplica com setStyle.
+    // Item 416: `showTraffic` e `preferredProvider` tambem ficam fora — os efeitos
+    // reativos abaixo (visibilidade de `traffic-layer` e overlay raster) aplicam na
+    // instancia existente; te-los aqui recriava o mapa e cobrava map load a cada
+    // clique no trafego ou troca de provedor.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     mapboxToken,
@@ -148,8 +152,6 @@ export function useMapLayers({
     showControls,
     resetMarkers,
     isGoogleActive,
-    showTraffic,
-    preferredProvider,
   ]);
 
   // Mantem as refs usadas pelo handler 'style.load' em dia (etapa 227).
