@@ -168,7 +168,7 @@ export function MapHUD({
                 </div>
                 {offRoute && (
                   <div className="text-xs font-bold text-destructive/80 uppercase tracking-widest pl-8 relative z-10 italic">
-                    Protocolo de segurança ativado
+                    Desvio de rota em andamento
                   </div>
                 )}
               </motion.div>
@@ -210,10 +210,10 @@ export function MapHUD({
               <p className="text-xs leading-tight text-foreground/90 font-medium">
                 <span className="font-black text-primary uppercase block mb-0.5">Relatório Guardian AI:</span> 
                 {offRoute 
-                  ? "Anomalia de trajetória detectada. Alerta enviado ao centro de comando."
+                  ? `Anomalia de trajetória detectada. Desvio acima de ${offRouteThreshold} m da rota prevista.`
                   : selectedTracking.is_on_route 
                     ? "Vetor de deslocamento otimizado. Sem anomalias críticas no quadrante atual."
-                    : "Desvio de rota detectado. Protocolo de monitoramento intensivo ativado."}
+                    : "Desvio de rota detectado em relação ao trajeto previsto."}
               </p>
             </div>
 
