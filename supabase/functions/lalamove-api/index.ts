@@ -1729,13 +1729,7 @@ serve(async (req) => {
       }
 
       case 'get-order': {
-        const orderId = (body.orderId as string | undefined) ?? null;
-        if (!orderId) {
-          return new Response(
-            JSON.stringify({ error: 'orderId is required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
-        }
+        const orderId = body.orderId as string;
         result = await getOrder(orderId);
         if (result.data && !result.error) {
           await syncOrderToDatabase(supabase, result.data as Record<string, unknown>);
@@ -1746,12 +1740,6 @@ serve(async (req) => {
       // Fetch order from Lalamove by ID and UPSERT into database (for importing history)
       case 'fetch-order': {
         const fetchOrderId = body.orderId as string;
-        if (!fetchOrderId) {
-          return new Response(
-            JSON.stringify({ error: 'orderId is required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
-        }
         result = await getOrder(fetchOrderId);
         if (result.data && !result.error) {
           const saved = await upsertOrderToDatabase(supabase, result.data as Record<string, unknown>);
@@ -1763,12 +1751,6 @@ serve(async (req) => {
       // Bulk fetch multiple orders by IDs
       case 'fetch-orders-bulk': {
         const orderIds: string[] = body.orderIds || [];
-        if (!orderIds.length) {
-          return new Response(
-            JSON.stringify({ error: 'orderIds array is required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
-        }
         const results: { orderId: string; success: boolean; error?: string; skipped?: boolean }[] = [];
         const ids = orderIds.slice(0, 50); // Max 50 per call
         // 50 ids em serie ja gastam 10s so nas pausas de 200ms; sem teto
@@ -1801,13 +1783,7 @@ serve(async (req) => {
 
       case 'edit-order': {
         { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsFor(req)); if (re) return re; }
-        const editOrderId = (body.orderId as string | undefined) ?? null;
-        if (!editOrderId) {
-          return new Response(
-            JSON.stringify({ error: 'orderId is required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
-        }
+        const editOrderId = body.orderId as string;
         // `orderId` identifica o pedido na URL do PATCH e não pode viajar
         // dentro do `data` enviado à Lalamove.
         const { orderId: _editOrderIdField, ...editPatch } = body;
@@ -1818,12 +1794,6 @@ serve(async (req) => {
       case 'cancel': {
         { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsFor(req)); if (re) return re; }
         const cancelOrderId = body.orderId as string;
-        if (!cancelOrderId) {
-          return new Response(
-            JSON.stringify({ error: 'orderId is required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
-        }
 
         // Valid cancellation reasons per Lalamove v3 spec + internal audit
         const VALID_CANCEL_REASONS = [
@@ -2178,12 +2148,6 @@ serve(async (req) => {
       case 'set-webhook': {
         { const { error: re } = await requireRole(req, ['admin'], corsFor(req)); if (re) return re; }
         const webhookUrl = body.url;
-        if (!webhookUrl) {
-          return new Response(
-            JSON.stringify({ error: 'url is required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
-        }
         result = await setWebhookUrl(webhookUrl);
         break;
       }
