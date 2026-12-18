@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { statusDaBorda } from "./borda.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { logger } from "../_shared/logger.ts";
 import { persistOrderCoordinates, stopsCoords } from './coordinates.ts';
@@ -2205,7 +2206,7 @@ serve(async (req) => {
     return new Response(
       JSON.stringify(result),
       { 
-        status: result.status === 204 ? 200 : (result.status || 200), 
+        status: statusDaBorda(result.status),
         headers: { ...corsFor(req), 'Content-Type': 'application/json' } 
       }
     );
