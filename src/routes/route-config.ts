@@ -78,8 +78,8 @@ const ROTAS_FORA_DO_MENU: RouteConfig[] = [
 ];
 
 /**
- * O menu rotula `/dashboard` de "Dashboard (alias)" para nao duplicar com `/`
- * na lateral. Fora da lateral esse sufixo e ruido.
+ * `/dashboard` e alias de `/` (redireciona) e nao aparece na lateral: fora dela
+ * o rotulo nao carrega sufixo de menu.
  */
 const ROTULOS_SEM_SUFIXO_DE_MENU: Record<string, string> = {
   '/dashboard': 'Dashboard',

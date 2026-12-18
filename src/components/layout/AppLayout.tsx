@@ -64,7 +64,7 @@ const pageConfig: Record<string, { title: string; subtitle?: string }> = {
  * das 49 rotas internas caiam no literal 'Dashboard' no cabecalho. O menu lateral
  * ja tem rotulo para todas as rotas, entao ele vira o fallback; `pageConfig` vence
  * sempre que a chave existir (o menu tem rotulos de apresentacao, como
- * 'Dashboard (alias)' e 'Perfil', que nao servem de titulo de pagina).
+ * 'Perfil', que nao servem de titulo de pagina).
  */
 const menuTitleByPath: Record<string, string> = Object.fromEntries(
   menuCategories.flatMap((categoria) =>
