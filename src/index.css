@@ -903,6 +903,56 @@
   }
 }
 
+/* UX-060: quando a troca de rota usa View Transitions (useTransicaoDeRota),
+   o fade antigo sai de cena e o ::view-transition assume; sem suporte ou com
+   movimento reduzido o atributo nao existe e o fade acima continua igual. */
+html[data-rota-animada='true'] main {
+  view-transition-name: conteudo-da-rota;
+}
+
+html[data-rota-animada='true'] .rota-conteudo {
+  animation: none;
+}
+
+::view-transition-old(conteudo-da-rota) {
+  animation: vtRotaSai 0.18s ease-in both;
+}
+
+::view-transition-new(conteudo-da-rota) {
+  animation: vtRotaEntra 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes vtRotaSai {
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes vtRotaEntra {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Os pseudo-elementos da View Transition ficam fora do `*`, entao a regra de
+   movimento reduzido precisa ser repetida aqui (escolha de /preferences vence
+   o SO, igual ao bloco html[data-reduced-motion='on'] mais abaixo). */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+html[data-reduced-motion='on'] ::view-transition-old(*),
+html[data-reduced-motion='on'] ::view-transition-new(*),
+html[data-reduced-motion='on'] ::view-transition-group(*) {
+  animation-duration: 0.01ms !important;
+}
+
 /* Preferencias de acessibilidade (/preferences > Acessibilidade).
    reduced-motion 'on'/'off' sao escolha explicita do usuario e vencem o SO;
    sem o atributo vale o padrao do sistema (bloco @media acima). */

@@ -1,4 +1,5 @@
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { useTransicaoDeRota } from '@/hooks/useTransicaoDeRota';
 import { 
   LayoutDashboard, 
   Package, 
@@ -37,7 +38,8 @@ interface NavItem {
 
 export function MobileBottomNav() {
   const location = useLocation();
-  const navigate = useNavigate();
+  // UX-060: o Voltar do menu inferior tambem troca de tela com View Transition.
+  const navigate = useTransicaoDeRota();
   const [previous] = useNavigationHistory();
   const { fecharTopo } = useOverlayStack();
   // Item 278: barra inferior pergunta antes de descartar formulario sujo.
