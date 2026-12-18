@@ -21,6 +21,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { notifyDriver } from '../_shared/messaging/notify-driver.ts';
+import { normalizePhone, resolveGeoRecipient } from '../_shared/phone.ts';
 import { processMessageFallback } from './message-fallback.ts';
 import { isTrackingFresh, trackingAgeMinutes } from '../_shared/guardian-freshness.ts';
 import { contractSchemaResponse } from "../_shared/describe.ts";
@@ -887,7 +888,7 @@ export async function maybeEmitEtaDelay(
     // `lalamove_orders` (nenhuma migration as cria; so `pickup_contact_phone` e
     // `driver_phone`). Pedi-las no select fazia o PostgREST devolver 400, `order`
     // vinha `null` e este emissor retornava `false` sempre, em silencio.
-    .select('scheduled_at, lalamove_id, driver_name, driver_plate, pickup_address, delivery_address, supplier_contact, pickup_contact_name, pickup_contact_phone, share_link, status')
+    .select('scheduled_at, lalamove_id, driver_name, driver_plate, pickup_address, delivery_address, supplier_contact, auto_notify_supplier, pickup_contact_name, pickup_contact_phone, share_link, status')
     .eq('id', args.orderId)
     .maybeSingle();
   if (!order?.scheduled_at) return false;
@@ -930,6 +931,29 @@ export async function maybeEmitEtaDelay(
   const lateMs = new Date(order.scheduled_at).getTime() + thresholdMin * 60_000;
   if (!Number.isFinite(lateMs) || arrivalMs <= lateMs) return false;
 
+  // D1 (GM-059): mesma ordem do trigger `geo_evaluate_tracking` — contato da
+  // coleta -> fornecedor somente se `auto_notify_supplier` -> telefone da parada.
+  // Antes o ETA_DELAY avisava o fornecedor mesmo sem autorizacao e sem normalizar.
+  const { data: stop } = await supabase
+    .from('lalamove_stops')
+    .select('contact_phone, contact_name')
+    .eq('order_id', args.orderId)
+    .eq('stop_index', args.stopIndex)
+    .maybeSingle();
+  const destino = args.stopIndex === 0
+    ? resolveGeoRecipient({
+        pickup_contact_phone: order.pickup_contact_phone,
+        supplier_contact: order.supplier_contact,
+        auto_notify_supplier: order.auto_notify_supplier,
+        stop_contact_phone: stop?.contact_phone,
+      })
+    : null;
+  if (args.stopIndex === 0 && !destino) {
+    // Sem destinatario valido o send-notification grava `no_recipient` no evento
+    // e o alerta interno segue visivel na tela de eventos do pedido.
+    internalLogger('warn', 'ETA_DELAY sem destinatario valido', { order_id: args.orderId, stop_index: args.stopIndex });
+  }
+
   const { data: emitted, error } = await supabase.rpc('geo_emit_event', {
     p_order_id: args.orderId,
     p_driver_id: args.driverId,
@@ -956,13 +980,10 @@ export async function maybeEmitEtaDelay(
       recipients: args.stopIndex === 0
         ? [{ role: 'pickup_contact', channel: 'whatsapp',
              name: order.pickup_contact_name ?? order.supplier_contact,
-             to: order.pickup_contact_phone ?? order.supplier_contact }]
-        // GM-050: o recebedor nao tem telefone no schema (`delivery_contact_phone`
-        // nao existe). O papel continua no envelope para o contrato do alerta, mas
-        // sem destinatario real — avisar o recebedor depende de coluna nova (DDL).
+             to: destino?.phone ?? null }]
         : [{ role: 'delivery_contact', channel: 'whatsapp',
-             name: null,
-             to: null }],
+             name: stop?.contact_name ?? null,
+             to: normalizePhone(stop?.contact_phone) }],
     },
   });
 
