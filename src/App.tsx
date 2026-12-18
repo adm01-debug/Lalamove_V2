@@ -1,9 +1,9 @@
-import { Suspense, useEffect } from 'react';
+import { Suspense } from 'react';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType, useNavigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
 import { AchievementsProvider } from "@/hooks/useAchievementsSystem";
 import { AppLayout } from "@/components/layout/AppLayout";
@@ -19,6 +19,7 @@ import { OfflineIndicator, InstallPrompt } from "@/components/pwa/OfflineIndicat
 import { KeyboardShortcutsHelp } from "@/components/ui/keyboard-shortcuts-help";
 import { HintProvider } from "@/components/ui/contextual-hints";
 import { PageLoader } from "@/components/ui/page-loader";
+import { useScrollRestoration } from "@/hooks/useScrollRestoration";
 
 // Lazy loaded pages - Auth
 const AuthPage = lazyWithRetry(() => import('./pages/AuthPage').then(m => ({ default: m.AuthPage })));
@@ -136,16 +137,8 @@ function SuspenseWrapper({ children }: { children: React.ReactNode }) {
 const AppContent = () => {
   const queryClient = getQueryClient();
   const location = useLocation();
-  const navigationType = useNavigationType();
-
-  useEffect(() => {
-    // Rola o container principal (não a janela) e não restaura o topo em
-    // navegação POP (voltar/avançar) para preservar a posição de scroll.
-    if (navigationType === 'POP') return;
-    const main = document.getElementById('main-content');
-    if (main) main.scrollTo(0, 0);
-    else window.scrollTo(0, 0);
-  }, [location.pathname, navigationType]);
+  // Item 482: restaura a rolagem de cada entrada do historico pelo location.key.
+  useScrollRestoration();
 
   const isAuthPage = location.pathname.startsWith('/auth');
 
