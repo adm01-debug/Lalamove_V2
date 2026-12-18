@@ -20,6 +20,7 @@ import {
 } from './heatmap/HeatmapControls';
 import { HeatmapStatsPanel } from './heatmap/HeatmapStatsPanel';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
+import { EmptyState } from '@/components/ui/empty-state';
 
 type HeatmapType = 'pickup' | 'delivery' | 'both';
 
@@ -160,6 +161,30 @@ export function HeatmapPage() {
       setIsFullscreen(false);
     }
   };
+  // Item 747 (A-FE-24): período sem pontos não pode parecer um mapa vazio sem explicação.
+  const pontosVisiveis =
+    heatmapType === 'pickup'
+      ? (data?.pickupPoints.length ?? 0)
+      : heatmapType === 'delivery'
+        ? (data?.deliveryPoints.length ?? 0)
+        : (data?.pickupPoints.length ?? 0) + (data?.deliveryPoints.length ?? 0);
+  const semPontos = !!data && !dataError && !loading && !dataLoading && pontosVisiveis === 0;
+  const textoVazio =
+    heatmapType === 'pickup'
+      ? {
+          title: 'Nenhuma coleta no período',
+          description: `Não há coletas registradas nos últimos ${days} dias.`,
+        }
+      : heatmapType === 'delivery'
+        ? {
+            title: 'Nenhuma entrega no período',
+            description: `Não há entregas registradas nos últimos ${days} dias.`,
+          }
+        : {
+            title: 'Nenhuma entrega no período',
+            description: `Não há coletas nem entregas registradas nos últimos ${days} dias.`,
+          };
+
   const resetView = () => {
     map.current?.flyTo({
       center: [-46.6544, -23.5629],
@@ -323,6 +348,16 @@ export function HeatmapPage() {
                 Carregando mapa de calor...
               </p>
             </motion.div>
+          </div>
+        )}
+        {semPontos && (
+          <div className="absolute inset-0 z-30 flex items-center justify-center bg-background/60 backdrop-blur-sm px-4">
+            <EmptyState
+              icon={<Flame className="w-6 h-6" />}
+              title={textoVazio.title}
+              description={textoVazio.description}
+              action={{ label: 'Atualizar', onClick: () => refetch() }}
+            />
           </div>
         )}
         <div ref={mapContainer} className="absolute inset-0" style={{ borderRadius: 'inherit' }} />
