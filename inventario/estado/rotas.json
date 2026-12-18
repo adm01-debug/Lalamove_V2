@@ -184,6 +184,10 @@
           "arquivo": "src/hooks/useAlertConfigurations.ts"
         },
         {
+          "nome": "useDirtyTracker",
+          "arquivo": "src/hooks/useDirtyTracker.ts"
+        },
+        {
           "nome": "useGuardDeSaida",
           "arquivo": "src/hooks/useDirtyTracker.ts"
         },
@@ -3560,6 +3564,7 @@
     "useDirtyTracker": {
       "arquivo": "src/hooks/useDirtyTracker.ts",
       "rotas": [
+        "/alert-configurations",
         "/ip-whitelist",
         "/orders",
         "/risk-rules",
