@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 import { QueryClientContext, useIsFetching, useIsMutating } from '@tanstack/react-query';
-import { Sun, Moon, Monitor, Check, Sparkles, Menu, Loader2 } from 'lucide-react';
+import { Sun, Moon, Monitor, Check, Menu, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTheme, ThemeMode } from '@/hooks/useTheme';
 import { SmartBreadcrumbs, MobileBreadcrumbs } from '@/components/ui/smart-breadcrumbs';
@@ -82,9 +82,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
               </Button>
             )}
           <div className="flex items-center gap-2 md:gap-3 min-w-0 animate-fade-in">
-            <div className="hidden sm:flex w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 via-accent/20 to-info/20 items-center justify-center border border-primary/20 shadow-lg shadow-primary/5 shrink-0">
-              <Sparkles className="w-5 h-5 text-primary" />
-            </div>
+            {/* UX-089: sem ícone decorativo ao lado do título */}
             <div className="min-w-0">
               <h1
                 data-titulo-da-rota
