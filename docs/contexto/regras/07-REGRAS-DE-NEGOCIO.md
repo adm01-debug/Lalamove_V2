@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8e472d2b6c` · branch `main` · 2026-12-18 21:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `34ae2c8ca8` · branch `main` · 2026-12-18 21:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -897,6 +897,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `role` | `user` | compara, escreve | `src/components/dashboard/AIRouteChatbot.tsx`<br>`supabase/functions/route-analyzer/index.ts` |
 | `role` | `viewer` | compara, escreve | `src/lib/roles.ts`<br>`src/pages/RolesPage.tsx` |
 | `last_status` | `succeeded` | compara | `src/components/health/CronJobsHealthPanel.tsx` |
+| `tipo` | `acessibilidade-alterada` | compara, escreve | `src/hooks/useAccessibilitySettings.ts`<br>`src/lib/uiChannel.ts` |
 | `tipo` | `formulario` | compara | `src/components/layout/RouteSkeleton.tsx` |
 | `tipo` | `lista` | compara | `src/components/layout/RouteSkeleton.tsx` |
 | `tipo` | `mapa` | compara | `src/components/layout/RouteSkeleton.tsx` |
@@ -2718,7 +2719,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (4191 testes em 516 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4193 testes em 516 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2826,9 +2827,11 @@ _nenhum item encontrado_
 | `src/components/map/hooks/useMapMarkers.route-cleanup.test.ts` | 11 | removeRouteLayer · remove a camada ANTES da source (o Mapbox recusa a ordem inversa) · nao explode quando o estilo ja trocou e nada existe · engole o erro quando o estilo esta no meio de uma troca … |
 | `src/hooks/useSLOAvailability.test.ts` | 11 | availabilityPercent (A-044) · nunca fica negativo nem passa de 100, mesmo com mais falhas que requisicoes · calcula o percentual simples · sem requisicoes e 100 (nada falhou) … |
 | `src/hooks/__tests__/themeSettings.test.ts` | 11 | etapa 243 — migracao da chave legada · le o objeto de theme-settings (mode + schedule), nao a string · JSON corrompido na chave legada cai para a chave global · sem nada salvo comeca em auto … |
+| `src/hooks/__tests__/useAccessibilitySettings.test.tsx` | 11 | applyAccessibility na abertura do app (QA-154) · aplica o que esta salvo sem a tela de preferencias montada · sem nada salvo cai no padrao (animacao segue o sistema, sem contraste extra) · voltar para motion auto limpa o atributo que o CSS le … |
 | `src/lib/geo-gateway.test.ts` | 11 | countMapLoad · chama geo-gateway com a action count-map-load e o provider informado · nunca lança quando invoke retorna error (telemetria best-effort) · nunca lança quando invoke rejeita (ex.: rede fora) … |
 | `src/lib/orderErrors.test.ts` | 11 | parseOrderError · identifica telefone do remetente (guard server) · identifica telefone do destinatário e captura o índice · mapeia INVALID_PHONE_NUMBER da API Lalamove … |
 | `src/lib/__tests__/uapiErrors.test.ts` | 11 | uapiErrors · traduz os códigos da família de cupons (qp) · cataloga os códigos de survey (40125/40126) como informativos, sem tratar como falha · marca 10007 e 10001 como falhas críticas de autenticação … |
+| `src/lib/__tests__/uiChannel.test.ts` | 11 | uiChannel (item 509) · entrega o evento publicado a quem assina · para de entregar depois de cancelar a assinatura · ignora mensagem com formato desconhecido … |
 | `supabase/functions/bitrix24-process-queue/concurrency.test.ts` | 11 | atividade: primeira transicao cria · atividade: mesma transicao no mesmo deal NAO duplica · atividade: status diferente no mesmo deal cria · atividade: mesmo status em OUTRO deal cria (a chave e o par deal+status) … |
 | `supabase/functions/geo-admin/rotation.test.ts` | 11 | tokenKind separa segredo, publico e temporario · kindOfListedToken usa  · tokenFingerprint nao expoe o valor: prefixo, sufixo e tamanho · tokenFingerprint aguenta valor curto e vazio sem estourar … |
 | `supabase/functions/lalamove-uapi/import-history.test.ts` | 11 | [historico] ids de veiculo confirmados viram service_type · [historico] veiculo sem id confirmado nao inventa service_type · [historico] teto de paginas cobre os 7.740 pedidos do plano · [historico] cursor ausente comeca do inicio sem reimportacao … |
@@ -2839,13 +2842,11 @@ _nenhum item encontrado_
 | `src/components/layout/sidebar-config.test.ts` | 10 | buildVisibleCategories · admin enxerga todos os itens cadastrados · viewer nao recebe item nem categoria que exige admin ou manager · manager enxerga itens de manager e nao os de admin … |
 | `src/components/map/hooks/__tests__/useTrackingData.test.ts` | 10 | useTrackingData · faz o fetch inicial e popula trackingData/allTrackingData · filtra por tipo de veículo · filtra por status STOPPED … |
 | `src/components/ui/__tests__/back-button.overlay.test.tsx` | 10 | BackButton + overlay (UX-028) · com overlay aberto fecha o overlay e nao navega · sem overlay navega para o pai declarado no route-config · UX-023: tela raiz sem anterior nao mostra Voltar … |
-| `src/hooks/__tests__/useAccessibilitySettings.test.tsx` | 10 | applyAccessibility na abertura do app (QA-154) · aplica o que esta salvo sem a tela de preferencias montada · sem nada salvo cai no padrao (animacao segue o sistema, sem contraste extra) · voltar para motion auto limpa o atributo que o CSS le … |
 | `src/hooks/__tests__/useRegionResolver.test.ts` | 10 | coordKey · arredonda para 3 casas decimais (~110m) · agrupa coordenadas muito próximas na mesma chave · gera chaves distintas para pontos distantes … |
 | `src/hooks/__tests__/useSidebarCounts.test.ts` | 10 | badgeCount (M-066) · devolve a contagem real quando a consulta deu certo · zero real continua sendo zero, nao vira  · falha na consulta nao vira zero: o badge some … |
 | `src/lib/roleAssignment.test.ts` | 10 | roleAssignment · aceita UUID canonico e recusa texto livre · explica cada motivo de recusa em PT-BR · normaliza o que foi colado … |
 | `src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts` | 10 | matriz de special requests: tela x edge · cobre exatamente as serviceTypes do catálogo · é idêntica, código por código, em todos os veículos · não contém os códigos inventados da matriz antiga da edge … |
 | `src/lib/__tests__/previewHosts.test.ts` | 10 | isPreviewHost · reconhece localhost e 127.0.0.1 · reconhece host exato de preview sem distinguir maiuscula · reconhece sufixo de preview … |
-| `src/lib/__tests__/uiChannel.test.ts` | 10 | uiChannel (item 509) · entrega o evento publicado a quem assina · para de entregar depois de cancelar a assinatura · ignora mensagem com formato desconhecido … |
 | `src/pages/MessagingSettingsPage.test.tsx` | 10 | MessagingSettingsPage (etapas 141-151 do plano de mensageria) · mostra carregamento enquanto a configuracao nao chegou · erro de leitura mostra o motivo e o botao de tentar novamente · config salva lista os bloqueios que impedem o envio real … |
 | `src/pages/error-state.test.tsx` | 10 | estado de erro em paginas de dados (item 421) · SystemHealthPage: falha mostra aviso e botao de tentar novamente em vez de tela vazia · SystemHealthPage: enquanto carrega mostra o indicador de carregamento · ContactsPage: falha na listagem mostra aviso e botao de tentar novamente … |
 | `supabase/functions/_shared/guardian-freshness.test.ts` | 10 | tracking atualizado agora conta como fresco · tracking dentro da janela conta como fresco (limite inclusive) · tracking orfao de meses e recusado · um minuto alem da janela recusa … |

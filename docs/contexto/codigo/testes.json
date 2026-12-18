@@ -2131,11 +2131,12 @@
   {
    "arquivo": "src/hooks/__tests__/useAccessibilitySettings.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 97,
+   "linhas": 118,
    "testa": [
-    "src/hooks/useAccessibilitySettings.ts"
+    "src/hooks/useAccessibilitySettings.ts",
+    "src/lib/uiChannel.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/hooks/__tests__/useActiveAlerts.desfazer.test.ts",
@@ -3200,11 +3201,11 @@
   {
    "arquivo": "src/lib/__tests__/uiChannel.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 153,
+   "linhas": 171,
    "testa": [
     "src/lib/uiChannel.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/lib/__tests__/voltaNavegacao.test.tsx",
@@ -5801,7 +5802,7 @@
   "src/lib/uapiErrors.ts": 3,
   "src/lib/uapiSnapshot.ts": 1,
   "src/lib/uapiStatement.ts": 1,
-  "src/lib/uiChannel.ts": 2,
+  "src/lib/uiChannel.ts": 3,
   "src/lib/urgency.ts": 1,
   "src/lib/userPreferences.ts": 1,
   "src/lib/utils.ts": 1,

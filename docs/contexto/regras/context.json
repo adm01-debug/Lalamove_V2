@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8e472d2b6c217fc616270ee8c35697f80bad2cad",
+  "sha": "34ae2c8ca88a066b60aa3efb2ed64f5cba049b8f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-18 21:41 UTC",
+  "generated_at": "2026-12-18 21:42 UTC",
   "files_total": 2147,
   "code_files": 1885,
-  "code_lines": 255514
+  "code_lines": 255598
  },
  "version": "1.3.2",
- "facts_hash": "f00b72bca09775b3",
+ "facts_hash": "714234f93a0eee83",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -24281,7 +24281,7 @@
   {
    "module": "src/hooks",
    "files": 217,
-   "lines": 30520,
+   "lines": 30561,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -24587,7 +24587,7 @@
   {
    "module": "src/lib",
    "files": 134,
-   "lines": 10489,
+   "lines": 10532,
    "tables": [
     "active_tracking"
    ],
@@ -40434,6 +40434,18 @@
     "kind": "filtra"
    },
    {
+    "file": "src/hooks/useAccessibilitySettings.ts",
+    "field": "tipo",
+    "value": "acessibilidade-alterada",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useAccessibilitySettings.ts",
+    "field": "tipo",
+    "value": "acessibilidade-alterada",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/useAnalyticsData.ts",
     "field": "status",
     "value": "COMPLETED",
@@ -41690,6 +41702,12 @@
    {
     "file": "src/lib/uiChannel.ts",
     "field": "tipo",
+    "value": "acessibilidade-alterada",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/uiChannel.ts",
+    "field": "tipo",
     "value": "pedido-criado",
     "kind": "compara"
    },
@@ -41709,6 +41727,12 @@
     "file": "src/lib/uiChannel.ts",
     "field": "tipo",
     "value": "menu-categorias",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/uiChannel.ts",
+    "field": "tipo",
+    "value": "acessibilidade-alterada",
     "kind": "compara"
    },
    {
@@ -50782,6 +50806,10 @@
     "name": "main.tsx chama applyAccessibility antes de montar o React"
    },
    {
+    "file": "src/hooks/__tests__/useAccessibilitySettings.test.tsx",
+    "name": "item 658: preferencias de acessibilidade mudadas em outra aba valem nesta sem recarregar"
+   },
+   {
     "file": "src/hooks/__tests__/useActiveAlerts.desfazer.test.ts",
     "name": "useAlertActions - desfazer (UX-131)"
    },
@@ -55104,6 +55132,10 @@
    {
     "file": "src/lib/__tests__/uiChannel.test.ts",
     "name": "aceita payload valido do BroadcastChannel apos a validacao (item 657)"
+   },
+   {
+    "file": "src/lib/__tests__/uiChannel.test.ts",
+    "name": "entrega e valida preferencias de acessibilidade entre abas (item 658)"
    },
    {
     "file": "src/lib/__tests__/voltaNavegacao.test.tsx",
@@ -69768,6 +69800,12 @@
       "compara:src/hooks/useSincroniaEntreAbas.ts",
       "compara:src/lib/uiChannel.ts",
       "escreve:src/components/orders/newOrder/useOrderSubmission.ts",
+      "escreve:src/lib/uiChannel.ts"
+     ],
+     "acessibilidade-alterada": [
+      "compara:src/hooks/useAccessibilitySettings.ts",
+      "compara:src/lib/uiChannel.ts",
+      "escreve:src/hooks/useAccessibilitySettings.ts",
       "escreve:src/lib/uiChannel.ts"
      ],
      "tema-alterado": [
@@ -90576,7 +90614,7 @@
   },
   "src/hooks/useAccessibilitySettings.ts": {
    "path": "src/hooks/useAccessibilitySettings.ts",
-   "lines": 111,
+   "lines": 131,
    "exports": [
     "type MotionPreference",
     "type FontSizePreference",
@@ -90594,6 +90632,18 @@
     {
      "name": "FontSizePreference",
      "values": "small | medium | large"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "acessibilidade-alterada",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "acessibilidade-alterada",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
@@ -96857,7 +96907,7 @@
   },
   "src/hooks/__tests__/useAccessibilitySettings.test.tsx": {
    "path": "src/hooks/__tests__/useAccessibilitySettings.test.tsx",
-   "lines": 97,
+   "lines": 118,
    "is_test": true,
    "tests": [
     "applyAccessibility na abertura do app (QA-154)",
@@ -96869,7 +96919,8 @@
     "item 233: quem tinha o antigo Texto maior salvo continua em fonte grande",
     "item 233: valor invalido salvo cai em medio",
     "item 233: o CSS tem regra para os tres tamanhos e nao usa mais data-larger-text",
-    "main.tsx chama applyAccessibility antes de montar o React"
+    "main.tsx chama applyAccessibility antes de montar o React",
+    "item 658: preferencias de acessibilidade mudadas em outra aba valem nesta sem recarregar"
    ]
   },
   "src/hooks/__tests__/useActiveAlerts.desfazer.test.ts": {
@@ -100129,11 +100180,12 @@
   },
   "src/lib/uiChannel.ts": {
    "path": "src/lib/uiChannel.ts",
-   "lines": 115,
+   "lines": 140,
    "exports": [
     "const CANAL_UI",
     "const CHAVE_STORAGE_UI",
     "type EventoUi",
+    "interface PreferenciasAcessibilidade",
     "function ehEventoUi",
     "function publicarUi",
     "function assinarUi"
@@ -100167,6 +100219,11 @@
     },
     {
      "field": "tipo",
+     "value": "acessibilidade-alterada",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
      "value": "pedido-criado",
      "kind": "compara"
     },
@@ -100183,6 +100240,11 @@
     {
      "field": "tipo",
      "value": "menu-categorias",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "acessibilidade-alterada",
      "kind": "compara"
     }
    ],
@@ -100983,7 +101045,7 @@
   },
   "src/lib/__tests__/uiChannel.test.ts": {
    "path": "src/lib/__tests__/uiChannel.test.ts",
-   "lines": 153,
+   "lines": 171,
    "is_test": true,
    "tests": [
     "uiChannel (item 509)",
@@ -100995,7 +101057,8 @@
     "entrega o evento de categorias abertas do menu (item 658)",
     "ignora menu-categorias com ids invalidos (item 658)",
     "valida (item 657) e ignora payload malformado do BroadcastChannel (item 657)",
-    "aceita payload valido do BroadcastChannel apos a validacao (item 657)"
+    "aceita payload valido do BroadcastChannel apos a validacao (item 657)",
+    "entrega e valida preferencias de acessibilidade entre abas (item 658)"
    ]
   },
   "src/lib/__tests__/voltaNavegacao.test.tsx": {
@@ -118027,10 +118090,22 @@
   }
  },
  "git": {
-  "sha": "8e472d2b6c217fc616270ee8c35697f80bad2cad",
+  "sha": "34ae2c8ca88a066b60aa3efb2ed64f5cba049b8f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "34ae2c8",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(ux): sincroniza preferencias de acessibilidade entre abas (item 658 / UX-161) (#1567)",
+    "files": [
+     "src/hooks/__tests__/useAccessibilitySettings.test.tsx",
+     "src/hooks/useAccessibilitySettings.ts",
+     "src/lib/__tests__/uiChannel.test.ts",
+     "src/lib/uiChannel.ts"
+    ]
+   },
    {
     "sha": "8e472d2",
     "date": "2026-12-18",
@@ -118405,22 +118480,12 @@
      "src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts",
      "src/components/ui/smart-breadcrumbs.tsx"
     ]
-   },
-   {
-    "sha": "a760931",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "test(ux): prova que Esc fecha o overlay e limpa o parametro da URL (item 653 / UX-150) (#1534)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "src/hooks/__tests__/useOverlayParam.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    10
+    9
    ],
    [
     "src/components/layout/Header.tsx",
@@ -118437,6 +118502,14 @@
    [
     "inventario/estado/rotas.json",
     4
+   ],
+   [
+    "src/lib/__tests__/uiChannel.test.ts",
+    3
+   ],
+   [
+    "src/lib/uiChannel.ts",
+    3
    ],
    [
     "src/components/layout/MobileBottomNav.tsx",
@@ -118460,14 +118533,6 @@
    ],
    [
     "src/components/layout/AppLayout.tsx",
-    2
-   ],
-   [
-    "src/lib/__tests__/uiChannel.test.ts",
-    2
-   ],
-   [
-    "src/lib/uiChannel.ts",
     2
    ],
    [

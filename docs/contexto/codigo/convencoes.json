@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
+   "feat(ux): sincroniza preferencias de acessibilidade entre abas (item 658 / UX-161) (#1567)",
    "test(e2e): confere cabecalho consistente em 12 rotas (item 640 / UX-095) (#1559)",
    "test(a11y): cobre foco, anuncio, item ativo e menus da navegacao (item 646 / UX-115) (#1566)",
    "feat(ux): hover no menu prepara tambem os dados da rota (item 628 / UX-070) (#1560)",
-   "feat(ux): centraliza medidas da navegacao em tokens CSS (item 634 / UX-083) (#1564)",
-   "test(e2e): cobre voltar ao topo na troca de tela e movimento reduzido (item 631 / UX-077) (#1562)"
+   "feat(ux): centraliza medidas da navegacao em tokens CSS (item 634 / UX-083) (#1564)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

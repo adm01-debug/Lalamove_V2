@@ -2392,12 +2392,13 @@
     "CANAL_UI",
     "CHAVE_STORAGE_UI",
     "EventoUi",
+    "PreferenciasAcessibilidade",
     "assinarUi",
     "ehEventoUi",
     "publicarUi"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 140,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2406,13 +2407,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/layout",
     "components/orders",
     "hooks"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

@@ -1687,6 +1687,9 @@
   "src/hooks/useAccessibility.tsx": [
    "src/lib/reducedMotion.ts"
   ],
+  "src/hooks/useAccessibilitySettings.ts": [
+   "src/lib/uiChannel.ts"
+  ],
   "src/hooks/useAchievementsSystem.tsx": [
    "src/hooks/useAuth.tsx",
    "src/lib/reducedMotion.ts"

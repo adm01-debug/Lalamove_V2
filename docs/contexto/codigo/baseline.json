@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "8e472d2b6c217fc616270ee8c35697f80bad2cad",
+  "commit": "34ae2c8ca88a066b60aa3efb2ed64f5cba049b8f",
   "branch": "main",
-  "data_commit": "2026-12-18T18:40:52-03:00",
+  "data_commit": "2026-12-18T18:40:56-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "34ae2c8",
+    "data": "2026-12-18",
+    "assunto": "feat(ux): sincroniza preferencias de acessibilidade entre abas (item 658 / UX-161) (#1567)"
+   },
    {
     "sha": "8e472d2",
     "data": "2026-12-18",
@@ -126,11 +131,6 @@
     "sha": "f60a3e9",
     "data": "2026-12-18",
     "assunto": "feat(a11y): regra forced-colors para alto contraste do Windows (item 644 / UX-113) (#1537)"
-   },
-   {
-    "sha": "2eb3fab",
-    "data": "2026-12-18",
-    "assunto": "feat(acessibilidade): cards de papel e linhas de pedidos acessiveis por teclado (item 443) (#1540)"
    }
   ],
   "arquivos_mudados_7d": 2201,
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 84
+    "mudancas": 85
    },
    {
     "pasta": "src/components/map",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 66
+    "mudancas": 65
    },
    {
     "pasta": "inventario/estado/rotas.json",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "supabase/functions/lalamove-webhook",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2169,
   "arquivos_codigo": 1523,
-  "linhas_codigo": 222804,
+  "linhas_codigo": 222888,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -528,7 +528,7 @@
   },
   "src/hooks": {
    "arquivos": 217,
-   "linhas": 30520
+   "linhas": 30561
   },
   "src/i18n": {
    "arquivos": 2,
@@ -540,7 +540,7 @@
   },
   "src/lib": {
    "arquivos": 134,
-   "linhas": 10489
+   "linhas": 10532
   },
   "src/main.tsx": {
    "arquivos": 1,

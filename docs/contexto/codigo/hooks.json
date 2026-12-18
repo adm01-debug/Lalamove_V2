@@ -832,14 +832,15 @@
    "hooks_exportados": [
     "useAccessibilitySettings"
    ],
-   "linhas": 111,
+   "linhas": 131,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useCallback",
-    "useEffect"
+    "useEffect",
+    "useRef"
    ],
    "canais_realtime": [],
    "usado_por": 3,
