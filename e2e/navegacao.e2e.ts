@@ -80,7 +80,7 @@ for (const rota of ROTAS_PRINCIPAIS) {
       exigirAcesso(abriu);
       await expect(tituloDoCabecalho(page)).toHaveText(rota.titulo, { timeout: 30_000 });
 
-      const voltar = page.getByRole('button', { name: 'Voltar para a página anterior' }).first();
+      const voltar = page.getByRole('button', { name: /^Voltar para/ }).first();
       await expect(voltar).toBeVisible({ timeout: 30_000 });
       await voltar.click();
 
