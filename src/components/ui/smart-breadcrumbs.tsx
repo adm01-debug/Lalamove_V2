@@ -165,10 +165,11 @@ export function SmartBreadcrumbs({
             return (
               <li
                 key={item.path}
+                aria-current={isLast ? 'page' : undefined}
                 className="flex items-center animate-fade-in"
               >
                 {index > 0 && (
-                  <ChevronRight className="w-3.5 h-3.5 mx-1 text-muted-foreground/40" />
+                  <ChevronRight className="w-3.5 h-3.5 mx-1 text-muted-foreground/40" aria-hidden="true" />
                 )}
                 {isLast ? (
                   <Tooltip>
@@ -325,7 +326,7 @@ function CompactBreadcrumbs({
   const currentPage = breadcrumbs[breadcrumbs.length - 1];
   const parentPage = breadcrumbs.length > 1 ? breadcrumbs[breadcrumbs.length - 2] : null;
   return (
-    <nav className="flex items-center justify-between animate-fade-in">
+    <nav aria-label="Navegação estrutural" className="flex items-center justify-between animate-fade-in">
       <div className="flex items-center gap-2">
         {parentPage && (
           <Button
@@ -345,7 +346,7 @@ function CompactBreadcrumbs({
             {sectionInfo.label}
           </Badge>
         )}
-        <span className="font-medium">{currentPage.label}</span>
+        <span className="font-medium" aria-current="page">{currentPage.label}</span>
       </div>
       <Button
         variant="ghost"
@@ -379,7 +380,7 @@ export const MobileBreadcrumbs = forwardRef<HTMLElement, { className?: string }>
             {sectionInfo.label}
           </Badge>
         )}
-        <span title={currentPage} className="font-medium truncate">{currentPage}</span>
+        <span title={currentPage} aria-current="page" className="font-medium truncate">{currentPage}</span>
       </nav>
     );
   },
