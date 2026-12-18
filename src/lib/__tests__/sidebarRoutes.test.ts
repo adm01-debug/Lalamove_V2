@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { ROTAS_INTERNAS } from '@/routes/route-config';
 
 /**
  * Etapa 49 — menu alinhado às rotas.
@@ -9,7 +10,6 @@ import { join } from 'node:path';
  * papel maior, o operador/viewer veria um item que leva a `/unauthorized`.
  */
 
-const APP_PATH = 'src/App.tsx';
 const SIDEBAR_PATH = 'src/components/layout/sidebar-config.ts';
 
 const ROLE_LEVEL: Record<string, number> = { viewer: 1, operator: 2, manager: 3, admin: 4 };
@@ -21,8 +21,8 @@ function roleLevel(role: string | undefined | null): number {
 
 describe('menu do sidebar × rotas do App (etapa 49)', () => {
   it('todo item de menu aponta para uma rota existente no App', () => {
-    const app = readFileSync(join(process.cwd(), APP_PATH), 'utf-8');
-    const routePaths = [...app.matchAll(/path="([^"]+)"/g)].map(m => m[1]);
+    // Item 458 (UX-002): as rotas do App.tsx saem de ROTAS_INTERNAS.
+    const routePaths = ROTAS_INTERNAS.map((rota) => rota.path);
 
     const sidebar = readFileSync(join(process.cwd(), SIDEBAR_PATH), 'utf-8');
     const menuPaths = [...sidebar.matchAll(/path:\s*'([^']+)'/g)].map(m => m[1]);
@@ -37,16 +37,9 @@ describe('menu do sidebar × rotas do App (etapa 49)', () => {
   });
 
   it('itens de menu não exibem link para rota que exige papel maior (sem /unauthorized)', () => {
-    const app = readFileSync(join(process.cwd(), APP_PATH), 'utf-8');
-
-    // Extrai path -> requiredRole das rotas do App.
+    // Item 458 (UX-002): path -> papel exigido pela guarda que o App.tsx aplica.
     const routeRoles: Record<string, string> = {};
-    const routeBlock = /<Route\s+path="([^"]+)"\s+element=\{<ProtectedRoute([^>]*)>[\s\S]*?<\/ProtectedRoute>\}/g;
-    for (const m of app.matchAll(routeBlock)) {
-      const path = m[1];
-      const requiredRole = m[2].match(/requiredRole="([^"]+)"/)?.[1];
-      if (requiredRole) routeRoles[path] = requiredRole;
-    }
+    for (const rota of ROTAS_INTERNAS) routeRoles[rota.path] = rota.papel;
 
     const sidebar = readFileSync(join(process.cwd(), SIDEBAR_PATH), 'utf-8');
 
