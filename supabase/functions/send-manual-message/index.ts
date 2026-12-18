@@ -40,10 +40,7 @@ async function serviceClient(): Promise<ManualMessageClient> {
 }
 
 function body(status: number, payload: Record<string, unknown>, req: Request): Response {
-  return new Response(JSON.stringify(payload), {
-    status,
-    headers: { ...corsFor(req), "Content-Type": "application/json" },
-  });
+  return jsonResponse(payload, status, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
 }
 
 serve(async (req) => {

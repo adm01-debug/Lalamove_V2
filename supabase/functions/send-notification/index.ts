@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
 import { comRequestId, logger, requestIdAtual } from "../_shared/logger.ts";
 import { requestIdFrom } from "../_shared/request-id.ts";
 import {
+  jsonResponse,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -265,15 +266,12 @@ serve((req) => {
             `[Notification] Suppressed by dedup: ${dedupKey} (x${claim.occurrence_count})`,
           );
           await recordGeoEventStatus(supabase, metadata, "skipped");
-          return new Response(
-            JSON.stringify({
-              success: true,
-              suppressed: true,
-              dedup_key: dedupKey,
-              occurrence_count: claim.occurrence_count,
-            }),
-            { headers: { ...corsFor(req), "Content-Type": "application/json" } },
-          );
+          return jsonResponse({
+            success: true,
+            suppressed: true,
+            dedup_key: dedupKey,
+            occurrence_count: claim.occurrence_count,
+          }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
         }
       }
     }
@@ -339,14 +337,11 @@ serve((req) => {
           );
         }
         await recordGeoEventStatus(supabase, metadata, "deferred");
-        return new Response(
-          JSON.stringify({
-            success: true,
-            deferred: true,
-            run_at: runAt.toISOString(),
-          }),
-          { headers: { ...corsFor(req), "Content-Type": "application/json" } },
-        );
+        return jsonResponse({
+          success: true,
+          deferred: true,
+          run_at: runAt.toISOString(),
+        }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
       }
     }
 
@@ -652,12 +647,9 @@ serve((req) => {
       );
       // M-029: erro de banco devolvia lista vazia, indistinguivel de "nao ha configuracao".
       // O worker marcava o job COMPLETED. Devolver erro deixa o job ir para FAILED/PENDING.
-      return new Response(
-        JSON.stringify({
-          error: { code: "CONFIG_LOAD_FAILED", message: "Nao foi possivel carregar alert_configurations", fields: [] },
-        }),
-        { status: 500, headers: { ...corsFor(req), "Content-Type": "application/json" } },
-      );
+      return jsonResponse({
+        error: { code: "CONFIG_LOAD_FAILED", message: "Nao foi possivel carregar alert_configurations", fields: [] },
+      }, 500, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
     }
 
     const configRows = (allConfigsForType ?? []) as Array<
@@ -959,15 +951,12 @@ serve((req) => {
         metadata,
         geoDeliveryStatus(results),
       );
-      return new Response(
-        JSON.stringify({
-          success: true,
-          message: "No notification channels configured",
-          results,
-          summary: { sent: successCount, failed: failCount },
-        }),
-        { headers: { ...corsFor(req), "Content-Type": "application/json" } },
-      );
+      return jsonResponse({
+        success: true,
+        message: "No notification channels configured",
+        results,
+        summary: { sent: successCount, failed: failCount },
+      }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
     }
 
     /** Destinos já despachados pelas linhas de `alert_configurations`. */
@@ -1323,24 +1312,15 @@ serve((req) => {
 
     await recordGeoEventStatus(supabase, metadata, geoDeliveryStatus(results));
 
-    return new Response(
-      JSON.stringify({
-        success: true,
-        escalation: isEscalation,
-        results,
-        summary: { sent: successCount, failed: failCount },
-      }),
-      { headers: { ...corsFor(req), "Content-Type": "application/json" } },
-    );
+    return jsonResponse({
+      success: true,
+      escalation: isEscalation,
+      results,
+      summary: { sent: successCount, failed: failCount },
+    }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
   } catch (error: unknown) {
     logger.error("Notification Internal Error:", error);
-    return new Response(
-      JSON.stringify({ error: "Internal server error" }),
-      {
-        status: 500,
-        headers: { ...corsFor(req), "Content-Type": "application/json" },
-      },
-    );
+    return jsonResponse({ error: "Internal server error" }, 500, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
   }
   }).then((resposta) => {
     const headers = new Headers(resposta.headers);

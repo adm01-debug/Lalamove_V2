@@ -142,13 +142,10 @@ async function requireMfaElevation(req: Request): Promise<{ error: Response | nu
   if (!hasVerifiedFactor) return { error: null };
 
   return {
-    error: new Response(
-      JSON.stringify({
+    error: jsonResponse({
         error: 'mfa_required',
         message: 'Confirme o segundo fator (MFA) antes de trocar a sessão UAPI.',
-      }),
-      { status: 403, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    ),
+      }, 403, { ...corsFor(req), 'Content-Type': 'application/json' }),
   };
 }
 
@@ -747,24 +744,21 @@ serve(async (req) => {
       const active = !!session && health.recentlyVerified;
       const autoRenewal = health.autoRenewal;
 
-      return new Response(
-        JSON.stringify({
-          ok: active,
-          session: {
-            is_active: active,
-            token_preview: isAdmin && token ? `${token.slice(0, 6)}…${token.slice(-4)}` : null,
-            user_fid: isAdmin ? (session?.user_fid ?? null) : null,
-            city_id: isAdmin ? (session?.city_id ?? null) : null,
-            refresh_method: isAdmin ? (session?.refresh_method ?? null) : null,
-            token_obtained_at: isAdmin ? (session?.token_obtained_at ?? null) : null,
-            token_expires_at: isAdmin ? (session?.token_expires_at ?? null) : null,
-            last_refreshed_at: isAdmin ? (session?.last_refreshed_at ?? null) : null,
-            last_verified_at: isAdmin ? health.lastVerifiedAt : null,
-            auto_renewal: autoRenewal,
-          },
-        }),
-        { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
-      );
+      return jsonResponse({
+        ok: active,
+        session: {
+          is_active: active,
+          token_preview: isAdmin && token ? `${token.slice(0, 6)}…${token.slice(-4)}` : null,
+          user_fid: isAdmin ? (session?.user_fid ?? null) : null,
+          city_id: isAdmin ? (session?.city_id ?? null) : null,
+          refresh_method: isAdmin ? (session?.refresh_method ?? null) : null,
+          token_obtained_at: isAdmin ? (session?.token_obtained_at ?? null) : null,
+          token_expires_at: isAdmin ? (session?.token_expires_at ?? null) : null,
+          last_refreshed_at: isAdmin ? (session?.last_refreshed_at ?? null) : null,
+          last_verified_at: isAdmin ? health.lastVerifiedAt : null,
+          auto_renewal: autoRenewal,
+        },
+      }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // Special action: set initial token — requer role admin para evitar que
@@ -777,10 +771,7 @@ serve(async (req) => {
       if (mfaCheck.error) return mfaCheck.error;
 
       if (!body.access_token || !body.refresh_token) {
-        return new Response(
-          JSON.stringify({ error: 'access_token and refresh_token are required' }),
-          { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-        );
+        return jsonResponse({ error: 'access_token and refresh_token are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
       }
 
       // Insere a sessão nova ANTES de desativar as antigas: se o insert falhar, a
@@ -820,10 +811,7 @@ serve(async (req) => {
         .eq('is_active', true)
         .neq('id', inserted.id);
 
-      return new Response(
-        JSON.stringify({ success: true, message: 'UAPI session token saved' }),
-        { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse({ success: true, message: 'UAPI session token saved' }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // As chaves da API v3 são secrets do projeto, lidos no cold start de
@@ -833,28 +821,22 @@ serve(async (req) => {
       const adminCheck = await requireRole(req, ['admin'], corsFor(req));
       if (adminCheck.error) return adminCheck.error;
 
-      return new Response(
-        JSON.stringify({
-          configured: Boolean(LALAMOVE_V3_API_KEY && LALAMOVE_V3_API_SECRET),
-          apiKeyPreview: LALAMOVE_V3_API_KEY
-            ? `${LALAMOVE_V3_API_KEY.slice(0, 6)}…${LALAMOVE_V3_API_KEY.slice(-4)}`
-            : null,
-        }),
-        { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
-      );
+      return jsonResponse({
+        configured: Boolean(LALAMOVE_V3_API_KEY && LALAMOVE_V3_API_SECRET),
+        apiKeyPreview: LALAMOVE_V3_API_KEY
+          ? `${LALAMOVE_V3_API_KEY.slice(0, 6)}…${LALAMOVE_V3_API_KEY.slice(-4)}`
+          : null,
+      }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // All other actions need an active token
     const tokenData = await getActiveToken(supabase);
     if (!tokenData) {
-      return new Response(
-        JSON.stringify({ 
-          error: 'No active UAPI session',
-          message: 'Configure a UAPI session token first using action: set-token',
-          actions: ['set-token'],
-        }),
-        { status: 401, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse({ 
+        error: 'No active UAPI session',
+        message: 'Configure a UAPI session token first using action: set-token',
+        actions: ['set-token'],
+      }, 401, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     const { accessToken, wasRefreshed } = tokenData;
@@ -901,10 +883,7 @@ serve(async (req) => {
         const gateFrota = await requireRole(req, ['admin', 'manager'], corsFor(req));
         if (gateFrota.error) return gateFrota.error;
         if (!body.driver_fid || !body.driver_action) {
-          return new Response(
-            JSON.stringify({ error: 'driver_fid and driver_action (add/remove) are required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'driver_fid and driver_action (add/remove) are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         // B-EDGE-04: a fila executa no coletor; aqui so marcamos sucesso.
         result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
@@ -915,10 +894,7 @@ serve(async (req) => {
         const gateBloqueio = await requireRole(req, ['admin', 'manager'], corsFor(req));
         if (gateBloqueio.error) return gateBloqueio.error;
         if (!body.driver_fid || !body.driver_action) {
-          return new Response(
-            JSON.stringify({ error: 'driver_fid and driver_action (block/unblock) are required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'driver_fid and driver_action (block/unblock) are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
         break;
@@ -927,10 +903,7 @@ serve(async (req) => {
       // --- Driver Rating ---
       case 'rate-driver':
         if (!body.order_uuid || !body.driver_fid || body.rating === undefined) {
-          return new Response(
-            JSON.stringify({ error: 'order_uuid, driver_fid, and rating are required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'order_uuid, driver_fid, and rating are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
         break;
@@ -939,10 +912,7 @@ serve(async (req) => {
       // --- Receipts ---
       case 'download-receipt':
         if (!body.order_uuid) {
-          return new Response(
-            JSON.stringify({ error: 'order_uuid is required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'order_uuid is required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         result = await downloadReceipt(accessToken, body.order_uuid);
         break;
@@ -954,10 +924,7 @@ serve(async (req) => {
 
       case 'exchange-coupon':
         if (!body.code) {
-          return new Response(
-            JSON.stringify({ error: 'code is required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'code is required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
         break;
@@ -981,10 +948,7 @@ serve(async (req) => {
 
         if (erroSessao) {
           logger.error('Falha ao ler a sessão UAPI para o bulk-import:', erroSessao);
-          return new Response(
-            JSON.stringify({ error: 'Falha ao ler a sessão UAPI' }),
-            { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
-          );
+          return jsonResponse({ error: 'Falha ao ler a sessão UAPI' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
 
         const importResult = await bulkImportOrders(supabase, accessToken, {
@@ -992,10 +956,7 @@ serve(async (req) => {
           cursor: sessaoAtiva?.cursor_import ?? null,
           sessionId: sessaoAtiva?.id ?? null,
         });
-        return new Response(
-          JSON.stringify({ success: true, ...importResult, tokenRefreshed: wasRefreshed }),
-          { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-        );
+        return jsonResponse({ success: true, ...importResult, tokenRefreshed: wasRefreshed }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
       }
 
       // --- Force Token Refresh ---
@@ -1024,41 +985,32 @@ serve(async (req) => {
             signal: AbortSignal.timeout(TIMEOUT_MEDIO_MS),
           });
           const workerBody = await workerRes.json().catch(() => null);
-          return new Response(
-            JSON.stringify({
-              success: workerRes.ok && (workerBody?.refreshed === true || workerBody?.ok === true),
-              via: 'lalamove-token-refresh',
-              worker: workerBody,
-              message: workerRes.ok && workerBody?.refreshed === true
-                ? 'Token renovado'
-                : 'Renovacao nao ocorreu agora. Veja `worker.reason` — normalmente depende do coletor.',
-            }),
-            { status: workerRes.ok ? 200 : 502, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
-          );
+          return jsonResponse({
+            success: workerRes.ok && (workerBody?.refreshed === true || workerBody?.ok === true),
+            via: 'lalamove-token-refresh',
+            worker: workerBody,
+            message: workerRes.ok && workerBody?.refreshed === true
+              ? 'Token renovado'
+              : 'Renovacao nao ocorreu agora. Veja `worker.reason` — normalmente depende do coletor.',
+          }, workerRes.ok ? 200 : 502, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         } catch (err) {
           logger.error('Falha ao invocar lalamove-token-refresh:', err);
-          return new Response(
-            JSON.stringify({ success: false, error: 'Falha ao invocar o worker de renovacao' }),
-            { status: 502, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
-          );
+          return jsonResponse({ success: false, error: 'Falha ao invocar o worker de renovacao' }, 502, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
       }
 
       default:
-        return new Response(
-          JSON.stringify({
-            error: 'Invalid action',
-            availableActions: [
-              'set-token', 'refresh-token', 'v3-keys-status',
-              'list-orders', 'wallet-balance', 'wallet-transactions',
-              'fleet-favorites', 'fleet-blocked', 'favorite-driver', 'block-driver',
-              'rate-driver',
-              'download-receipt', 'coupons', 'exchange-coupon',
-              'bulk-import',
-            ],
-          }),
-          { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-        );
+        return jsonResponse({
+          error: 'Invalid action',
+          availableActions: [
+            'set-token', 'refresh-token', 'v3-keys-status',
+            'list-orders', 'wallet-balance', 'wallet-transactions',
+            'fleet-favorites', 'fleet-blocked', 'favorite-driver', 'block-driver',
+            'rate-driver',
+            'download-receipt', 'coupons', 'exchange-coupon',
+            'bulk-import',
+          ],
+        }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // Gateway assinado nao aceita chamada de servidor (ret 10010): serve o
@@ -1113,10 +1065,7 @@ serve(async (req) => {
     if (action && vaiParaFila(action)) {
       const pedido = resolverEscrita(action, body);
       if (!pedido) {
-        return new Response(
-          JSON.stringify({ error: `payload incompleto para ${action}` }),
-          { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-        );
+        return jsonResponse({ error: `payload incompleto para ${action}` }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
       }
       const { data: naFila, error: erroFila } = await enfileirarEscrita(
         supabase,
@@ -1127,10 +1076,7 @@ serve(async (req) => {
       );
       if (erroFila || !naFila) {
         logger.error(`Fila de escrita ${action} indisponivel:`, erroFila ?? 'sem id');
-        return new Response(
-          JSON.stringify({ error: 'Nao foi possivel registrar o pedido' }),
-          { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-        );
+        return jsonResponse({ error: 'Nao foi possivel registrar o pedido' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
       }
       result = {
         ret: 0,
@@ -1139,26 +1085,20 @@ serve(async (req) => {
       } as { ret: number; data?: unknown; msg?: string };
     }
 
-    return new Response(
-      JSON.stringify({
-        ...result,
-        _meta: {
-          tokenRefreshed: wasRefreshed,
-          servedFromSnapshot: snapshotCollectedAt !== null,
-          ...(snapshotCollectedAt && { snapshotCollectedAt }),
-          ...(servedFromItems && { servedFromItems: true }),
-          ...(endOfHistory && { endOfHistory: true }),
-        },
-      }),
-      { status: result.ret === 0 ? 200 : 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
+    return jsonResponse({
+      ...result,
+      _meta: {
+        tokenRefreshed: wasRefreshed,
+        servedFromSnapshot: snapshotCollectedAt !== null,
+        ...(snapshotCollectedAt && { snapshotCollectedAt }),
+        ...(servedFromItems && { servedFromItems: true }),
+        ...(endOfHistory && { endOfHistory: true }),
+      },
+    }, result.ret === 0 ? 200 : 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
 
   } catch (error) {
     // B-EDGE-24: so a mensagem — o objeto pode carregar payload e sessao.
     logger.error('UAPI Error:', error instanceof Error ? error.message : String(error));
-    return new Response(
-      JSON.stringify({ error: 'Internal server error' }),
-      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
+    return jsonResponse({ error: 'Internal server error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
   }
 });

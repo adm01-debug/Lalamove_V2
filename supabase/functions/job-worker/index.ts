@@ -13,6 +13,7 @@ import {
   requestIdFrom,
 } from '../_shared/request-id.ts';
 import {
+  jsonResponse,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -1514,34 +1515,22 @@ Deno.serve(async (req: Request) => {
     // Processar job
     const result = await comRequestId(requestId, () => processJob(jobPayload));
     
-    return new Response(
-      JSON.stringify(result),
-      {
-        status: result.success ? 200 : 500,
-        headers: {
+    return jsonResponse(result, result.success ? 200 : 500, {
           'Content-Type': 'application/json',
           'x-request-id': requestId,
           ...corsFor(req),
-        }
-      }
-    );
+        }, resolveContractVersion(req));
     
   } catch (error) {
     logger.error('Job worker error:', error);
-    return new Response(
-      JSON.stringify({
-        success: false,
-        error: 'Internal server error'
-      }),
-      {
-        status: 500,
-        headers: {
+    return jsonResponse({
+      success: false,
+      error: 'Internal server error'
+    }, 500, {
           'Content-Type': 'application/json',
           'x-request-id': requestId,
           ...corsFor(req),
-        }
-      }
-    );
+        }, resolveContractVersion(req));
   }
 });
 

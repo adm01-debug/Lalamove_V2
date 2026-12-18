@@ -4,6 +4,7 @@
 
 import { corsHeaders } from '../_shared/cors.ts';
 import {
+  jsonResponse,
   resolveContractVersion,
   parseJsonBody,
   validateContract,
@@ -127,33 +128,21 @@ Deno.serve(async (req) => {
       }
     }
 
-    return new Response(
-      JSON.stringify({
-        status,
-        message,
-        latency,
-        service,
-        ...(details ? { details } : {}),
-        timestamp: new Date().toISOString(),
-      }),
-      {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        status: 200,
-      }
-    );
+    return jsonResponse({
+      status,
+      message,
+      latency,
+      service,
+      ...(details ? { details } : {}),
+      timestamp: new Date().toISOString(),
+    }, 200, { ...corsHeaders, 'Content-Type': 'application/json' }, resolveContractVersion(req));
   } catch (error) {
     console.error('[CHECK-API] Error:', error);
-    return new Response(
-      JSON.stringify({
-        status: 'down',
-        message: 'An internal error occurred during health check',
-        service: 'unknown',
-      }),
-      {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        status: 500,
-      }
-    );
+    return jsonResponse({
+      status: 'down',
+      message: 'An internal error occurred during health check',
+      service: 'unknown',
+    }, 500, { ...corsHeaders, 'Content-Type': 'application/json' }, resolveContractVersion(req));
   }
 });
 
