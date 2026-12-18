@@ -1,6 +1,7 @@
 import { motion, AnimatePresence, HTMLMotionProps } from 'framer-motion';
 import { forwardRef, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { MOTION_BASE, MOTION_EASE, MOTION_SLOW } from '@/lib/motion';
 
 // Re-export all variants from the extracted module
 export {
@@ -98,7 +99,7 @@ export const MotionCard = forwardRef<HTMLDivElement, MotionCardProps>(
     const hoverEffects = {
       lift: { y: -4, transition: { type: 'spring' as const, stiffness: 400, damping: 17 } },
       scale: { scale: 1.02, transition: { type: 'spring' as const, stiffness: 400, damping: 17 } },
-      glow: { boxShadow: '0 0 30px rgba(var(--primary), 0.3)', transition: { duration: 0.2 } },
+      glow: { boxShadow: '0 0 30px rgba(var(--primary), 0.3)', transition: { duration: MOTION_BASE, ease: MOTION_EASE } },
       none: {}
     };
 
@@ -302,8 +303,8 @@ export const MotionBadge = forwardRef<HTMLSpanElement, MotionBadgeProps>(
       }}
       transition={pulse ? { 
         scale: { duration: 2, repeat: Infinity },
-        opacity: { duration: 0.3 }
-      } : { duration: 0.3 }}
+        opacity: { duration: MOTION_SLOW, ease: MOTION_EASE }
+      } : { duration: MOTION_SLOW, ease: MOTION_EASE }}
       {...props}
     >
       {children}
@@ -367,7 +368,7 @@ export const MotionOverlay = forwardRef<HTMLDivElement, MotionOverlayProps>(
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: MOTION_BASE, ease: MOTION_EASE }}
           {...props}
         >
           {children}

@@ -1,11 +1,12 @@
 import { Variants } from 'framer-motion';
+import { MOTION_BASE, MOTION_EASE, MOTION_SLOW } from '@/lib/motion';
 
 // ============= Animation Variants =============
 
 export const fadeVariants: Variants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.3 } },
-  exit: { opacity: 0, transition: { duration: 0.2 } }
+  visible: { opacity: 1, transition: { duration: MOTION_SLOW, ease: MOTION_EASE } },
+  exit: { opacity: 0, transition: { duration: MOTION_BASE, ease: MOTION_EASE } }
 };
 
 export const fadeUpVariants: Variants = {
@@ -15,7 +16,7 @@ export const fadeUpVariants: Variants = {
     y: 0, 
     transition: { type: 'spring' as const, stiffness: 300, damping: 24 } 
   },
-  exit: { opacity: 0, y: 20, transition: { duration: 0.2 } }
+  exit: { opacity: 0, y: 20, transition: { duration: MOTION_BASE, ease: MOTION_EASE } }
 };
 
 export const fadeDownVariants: Variants = {
@@ -25,7 +26,7 @@ export const fadeDownVariants: Variants = {
     y: 0, 
     transition: { type: 'spring' as const, stiffness: 300, damping: 24 } 
   },
-  exit: { opacity: 0, y: -20, transition: { duration: 0.2 } }
+  exit: { opacity: 0, y: -20, transition: { duration: MOTION_BASE, ease: MOTION_EASE } }
 };
 
 export const slideInLeftVariants: Variants = {
@@ -35,7 +36,7 @@ export const slideInLeftVariants: Variants = {
     x: 0, 
     transition: { type: 'spring' as const, stiffness: 300, damping: 24 } 
   },
-  exit: { opacity: 0, x: -20, transition: { duration: 0.2 } }
+  exit: { opacity: 0, x: -20, transition: { duration: MOTION_BASE, ease: MOTION_EASE } }
 };
 
 export const slideInRightVariants: Variants = {
@@ -45,7 +46,7 @@ export const slideInRightVariants: Variants = {
     x: 0, 
     transition: { type: 'spring' as const, stiffness: 300, damping: 24 } 
   },
-  exit: { opacity: 0, x: 20, transition: { duration: 0.2 } }
+  exit: { opacity: 0, x: 20, transition: { duration: MOTION_BASE, ease: MOTION_EASE } }
 };
 
 export const scaleVariants: Variants = {
@@ -55,7 +56,7 @@ export const scaleVariants: Variants = {
     scale: 1, 
     transition: { type: 'spring' as const, stiffness: 300, damping: 24 } 
   },
-  exit: { opacity: 0, scale: 0.95, transition: { duration: 0.2 } }
+  exit: { opacity: 0, scale: 0.95, transition: { duration: MOTION_BASE, ease: MOTION_EASE } }
 };
 
 export const staggerContainerVariants: Variants = {
@@ -107,7 +108,7 @@ export const cardVariants: Variants = {
   exit: {
     opacity: 0,
     scale: 0.95,
-    transition: { duration: 0.2 }
+    transition: { duration: MOTION_BASE, ease: MOTION_EASE }
   }
 };
 
@@ -121,7 +122,7 @@ export const statsVariants: Variants = {
   exit: {
     opacity: 0,
     y: 20,
-    transition: { duration: 0.2 }
+    transition: { duration: MOTION_BASE, ease: MOTION_EASE }
   }
 };
 
@@ -135,7 +136,7 @@ export const panelVariants: Variants = {
   exit: {
     opacity: 0,
     x: -20,
-    transition: { duration: 0.2 }
+    transition: { duration: MOTION_BASE, ease: MOTION_EASE }
   }
 };
 

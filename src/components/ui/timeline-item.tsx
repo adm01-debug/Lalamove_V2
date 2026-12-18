@@ -14,6 +14,7 @@ import {
   Info,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { MOTION_BASE, MOTION_EASE, MOTION_SLOW } from '@/lib/motion';
 import { formatDistanceToNow, format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
@@ -376,7 +377,7 @@ export function TimelineItem({
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
+                  transition={{ duration: MOTION_BASE }}
                   className="overflow-hidden"
                 >
                   <div className="pt-2 border-t mt-2">{event.expandedContent}</div>
@@ -394,7 +395,7 @@ export function TimelineItem({
     <motion.div
       initial={{ opacity: 0, x: -20 }}
       animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-      transition={{ duration: 0.4, delay: index * 0.05, ease: [0.25, 0.46, 0.45, 0.94] }}
+      transition={{ duration: MOTION_SLOW, delay: index * 0.05, ease: MOTION_EASE }}
     >
       {content}
     </motion.div>

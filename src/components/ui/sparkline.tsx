@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
+import { MOTION_BASE, MOTION_EASE, MOTION_SLOW } from '@/lib/motion';
 import { Minus, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 
 interface SparklineProps {
@@ -85,7 +86,7 @@ export function Sparkline({
           fill={`url(#sparkline-gradient-${color})`}
           initial={animated ? { opacity: 0 } : undefined}
           animate={animated ? { opacity: 1 } : undefined}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: MOTION_SLOW }}
         />
       )}
       
@@ -99,7 +100,7 @@ export function Sparkline({
         strokeLinejoin="round"
         initial={animated ? { pathLength: 0 } : undefined}
         animate={animated ? { pathLength: 1 } : undefined}
-        transition={{ duration: 0.8, ease: "easeOut" }}
+        transition={{ duration: MOTION_SLOW, ease: MOTION_EASE }}
       />
       
       {/* Dots */}
@@ -112,7 +113,7 @@ export function Sparkline({
           fill={color}
           initial={animated ? { scale: 0 } : undefined}
           animate={animated ? { scale: 1 } : undefined}
-          transition={{ delay: index * 0.05, duration: 0.2 }}
+          transition={{ delay: index * 0.05, duration: MOTION_BASE }}
         />
       ))}
       
