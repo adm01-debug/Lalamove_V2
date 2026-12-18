@@ -109,3 +109,32 @@ describe("useAuth — troca de usuário limpa o cache", () => {
     expect(localStorage.getItem("achievement-points:admin-1")).toBeNull();
   });
 });
+
+describe("useAuth — logout limpa preferências do usuário (QA-201)", () => {
+  it("apaga preferências locais e de sessão do usuário anterior e preserva chaves do dispositivo", async () => {
+    const qc = new QueryClient();
+    localStorage.setItem("lalamove-guardian-theme", "dark");
+    localStorage.setItem("theme-settings", '{"mode":"dark"}');
+    localStorage.setItem("sound_settings", '{"enabled":false}');
+    localStorage.setItem("commandPalette:recentSearches", '["Pedidos"]');
+    localStorage.setItem("advanced-reports-presets:v1", "[]");
+    localStorage.setItem("mapbox-region-cache:v1", '{"-23,-46":"SP"}');
+    localStorage.setItem("lalamove-ui-evento", "{}");
+    sessionStorage.setItem("lalamove:navegacao:historico", '["/pedidos"]');
+    sessionStorage.setItem("lalamove:scroll-por-rota", "{}");
+
+    montar(qc);
+    await emitir("SIGNED_IN", usuario("admin-1"));
+    await emitir("SIGNED_OUT", null);
+
+    expect(localStorage.getItem("lalamove-guardian-theme")).toBeNull();
+    expect(localStorage.getItem("theme-settings")).toBeNull();
+    expect(localStorage.getItem("sound_settings")).toBeNull();
+    expect(localStorage.getItem("commandPalette:recentSearches")).toBeNull();
+    expect(localStorage.getItem("advanced-reports-presets:v1")).toBeNull();
+    expect(localStorage.getItem("mapbox-region-cache:v1")).toBeNull();
+    expect(sessionStorage.getItem("lalamove:navegacao:historico")).toBeNull();
+    expect(sessionStorage.getItem("lalamove:scroll-por-rota")).toBeNull();
+    expect(localStorage.getItem("lalamove-ui-evento")).toBe("{}");
+  });
+});

@@ -4,6 +4,7 @@ import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { useQueryClient, QueryClient } from '@tanstack/react-query';
 import { limparRascunhosDePedido } from '@/lib/rascunhoPedido';
+import { limparPreferenciasDoUsuario } from '@/lib/limpezaDeLogout';
 
 interface AuthContextType {
   user: User | null;
@@ -28,15 +29,12 @@ function encerrarEstadoDaSessao(queryClient: QueryClient, userId: string | null)
   // UX-121: o rascunho de pedido tem nome, telefone e endereco de terceiros; nao
   // pode ficar no navegador para o proximo login.
   limparRascunhosDePedido();
-  if (!userId) return;
-  try {
-    // As conquistas são gravadas com o id no nome da chave
-    // (useAchievementsSystem), então só o id de quem saiu acerta as duas.
-    localStorage.removeItem(`achievements:${userId}`);
-    localStorage.removeItem(`achievement-points:${userId}`);
-  } catch {
-    /* localStorage pode estar indisponível */
-  }
+  // QA-201: tema, som, mapa, notificacoes, buscas, favoritos, presets e
+  // historico de navegacao tambem sao do usuario que saiu.
+  limparPreferenciasDoUsuario();
+  // `userId` fica na assinatura porque o chamador ainda passa o dono da sessao;
+  // as conquistas sao limpas por prefixo em limparPreferenciasDoUsuario.
+  void userId;
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
