@@ -120,11 +120,6 @@ export function maskPhone(raw: unknown): string | null {
  * (`<digitos>@g.us`), que nao e telefone: `normalizePhone` o reduziria a digitos
  * soltos e o provedor entregaria em numero inexistente.
  */
-/** Telefone utilizável? Atalho para os pontos que só precisam decidir. */
-export function isDeliverablePhone(raw: unknown): boolean {
-  return normalizePhone(raw) !== null;
-}
-
 /**
  * Etapa 59 (D1) — ordem de resolução do destinatário do aviso.
  *
