@@ -47,7 +47,8 @@ export function RouteSection({
               aria-label="Abrir rastreio Lalamove em nova aba"
             >
               Abrir rastreio Lalamove
-              <ExternalLink className="w-3.5 h-3.5 ml-2" />
+              <ExternalLink className="w-3.5 h-3.5 ml-2" aria-hidden="true" />
+              <span className="sr-only">(abre em nova aba)</span>
             </Button>
           </div>
         )

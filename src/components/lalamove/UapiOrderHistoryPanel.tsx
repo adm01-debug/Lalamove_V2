@@ -2,7 +2,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Download, Loader2, PackageSearch } from 'lucide-react';
+import { Download, Loader2, PackageSearch, ExternalLink } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   useUapiOrderHistory,
@@ -116,8 +116,9 @@ export function UapiOrderHistoryPanel() {
                   disabled={receipt.isPending}
                   aria-label={`Baixar comprovante do pedido ${order.order_display_id || order.order_uuid} - abre em nova aba`}
                 >
-                  <Download className="mr-1 h-3.5 w-3.5" />
+                  <Download className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
                   Comprovante
+                  <ExternalLink className="ml-1 h-3 w-3" aria-hidden="true" />
                 </Button>
               </div>
             </li>

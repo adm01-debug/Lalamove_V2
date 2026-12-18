@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Clock, Phone, Shield, Camera } from 'lucide-react';
+import { Clock, Phone, Shield, Camera, ExternalLink } from 'lucide-react';
 import { toast } from 'sonner';
 import { toChamadaUrl, toConversaUrl } from '@/lib/phone';
 import type { Order } from './tipos';
@@ -98,6 +98,8 @@ export function GuardianIntelligenceSection({ order }: { order: Order }) {
                     onClick={() => abrirChamadaDoFornecedor(order.supplierContact!, order.internalOrderId || order.lalamoveId)}
                   >
                     Ligar
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    <span className="sr-only">(abre em nova aba)</span>
                   </Button>
                   <Button
                     variant="ghost"
@@ -106,6 +108,8 @@ export function GuardianIntelligenceSection({ order }: { order: Order }) {
                     onClick={() => abrirWhatsAppDoFornecedor(order.supplierContact!, order.internalOrderId || order.lalamoveId)}
                   >
                     Contatar via WhatsApp
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    <span className="sr-only">(abre em nova aba)</span>
                   </Button>
                 </div>
               </div>
