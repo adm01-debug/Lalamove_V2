@@ -121,6 +121,143 @@ export const ALIASES_DE_ROTA: Record<string, string> = {
   '/map': '/live-map',
 };
 
+/**
+ * Item 458 (UX-002): o `App.tsx` e DERIVADO desta tabela.
+ *
+ * Antes as 57 rotas eram escritas a mao no `App.tsx` (path, componente e
+ * guarda) e so os rotulos/secoes vinham daqui: cadastrar uma tela exigia
+ * editar os dois arquivos e esquecer um deles deixava a rota sem nome ou com
+ * a guarda errada. Agora cada rota declara aqui o componente e a guarda; o
+ * `App.tsx` so percorre `ROTAS_PUBLICAS`, `ROTAS_INTERNAS` e
+ * `REDIRECIONAMENTOS` para montar os `<Route>`.
+ */
+export interface RotaPublica {
+  path: string;
+  /** Nome do componente lazy declarado no `App.tsx`. */
+  componente: string;
+}
+
+export interface RotaInterna {
+  path: string;
+  /** Nome do componente lazy declarado no `App.tsx`. */
+  componente: string;
+  /** Papel minimo exigido pelo `ProtectedRoute` do `App.tsx`. */
+  papel: AppRole;
+  /**
+   * `false` libera a rota de quem parou no primeiro fator. O padrao do
+   * `ProtectedRoute` e EXIGIR MFA, entao toda rota declara a decisao, mesmo a
+   * que libera (etapa 038).
+   */
+  requireMFA: boolean;
+}
+
+/** Rota que nao renderiza pagina: so redireciona para a canonica. */
+export interface Redirecionamento {
+  de: string;
+  para: string;
+}
+
+/** Telas de autenticacao: ficam fora do `ProtectedRoute` e do `AppLayout`. */
+export const ROTAS_PUBLICAS: RotaPublica[] = [
+  { path: '/auth', componente: 'AuthPage' },
+  { path: '/forgot-password', componente: 'ForgotPasswordPage' },
+  { path: '/reset-password', componente: 'ResetPasswordPage' },
+  { path: '/mfa-verify', componente: 'MFAVerifyPage' },
+  { path: '/mfa-enroll', componente: 'MFAEnrollPage' },
+  { path: '/unauthorized', componente: 'UnauthorizedPage' },
+];
+
+const ROTA_INICIAL: RotaInterna = {
+  path: '/',
+  componente: 'DashboardRedesigned',
+  // Item 51: papel minimo viewer.
+  papel: 'viewer',
+  requireMFA: false,
+};
+
+/** Somente admin, com o segundo fator obrigatorio (etapa 37). */
+const ROTAS_ADMIN: RotaInterna[] = [
+  { path: '/security', papel: 'admin', componente: 'SecurityDashboardPage', requireMFA: true },
+  { path: '/roles', papel: 'admin', componente: 'RolesPage', requireMFA: true },
+  { path: '/permissions', papel: 'admin', componente: 'PermissionsPage', requireMFA: true },
+  { path: '/ip-whitelist', papel: 'admin', componente: 'IPWhitelistPage', requireMFA: true },
+  { path: '/rate-limiting', papel: 'admin', componente: 'RateLimitDashboardPage', requireMFA: true },
+  { path: '/geo-blocking', papel: 'admin', componente: 'GeoBlockingPage', requireMFA: true },
+  { path: '/password-reset-approvals', papel: 'admin', componente: 'PasswordResetApprovalsPage', requireMFA: true },
+  { path: '/telemetria', papel: 'admin', componente: 'AdminTelemetriaPage', requireMFA: true },
+  { path: '/settings/messaging', papel: 'admin', componente: 'MessagingSettingsPage', requireMFA: true },
+  { path: '/lalamove-quota', papel: 'admin', componente: 'LalamoveQuotaPage', requireMFA: true },
+];
+
+/** Manager+, com o segundo fator obrigatorio (etapa 038). */
+const ROTAS_COM_MFA: RotaInterna[] = [
+  { path: '/risk-rules', papel: 'manager', componente: 'RiskRulesPage', requireMFA: true },
+  { path: '/webhooks', papel: 'manager', componente: 'WebhooksPage', requireMFA: true },
+  { path: '/bitrix24', papel: 'manager', componente: 'Bitrix24Page', requireMFA: true },
+  { path: '/settings/uapi', papel: 'manager', componente: 'UAPISettingsPage', requireMFA: true },
+  { path: '/settings/lalamove', papel: 'manager', componente: 'LalamoveSettingsPage', requireMFA: true },
+  { path: '/settings/maps', papel: 'manager', componente: 'MapsSettingsPage', requireMFA: true },
+  { path: '/external-data', papel: 'manager', componente: 'ExternalDataPage', requireMFA: true },
+];
+
+/** Telas do dia a dia: abertas tambem para quem parou no primeiro fator. */
+const ROTAS_SEM_MFA: RotaInterna[] = [
+  { path: '/orders', papel: 'operator', componente: 'OrdersPage', requireMFA: false },
+  { path: '/drivers', papel: 'operator', componente: 'DriversPage', requireMFA: false },
+  { path: '/contacts', papel: 'operator', componente: 'ContactsPage', requireMFA: false },
+  { path: '/lalamove-operacoes', papel: 'operator', componente: 'LalamoveOperationsPage', requireMFA: false },
+  { path: '/approvals', papel: 'manager', componente: 'ApprovalsPage', requireMFA: false },
+  { path: '/incidents', papel: 'operator', componente: 'IncidentsPage', requireMFA: false },
+  { path: '/evaluations', papel: 'operator', componente: 'EvaluationsPage', requireMFA: false },
+  { path: '/live-map', papel: 'viewer', componente: 'LiveMapPage', requireMFA: false },
+  { path: '/map-tools', papel: 'manager', componente: 'MapToolsPage', requireMFA: false },
+  { path: '/heatmap', papel: 'viewer', componente: 'HeatmapPage', requireMFA: false },
+  { path: '/metrics', papel: 'viewer', componente: 'MetricsPage', requireMFA: false },
+  { path: '/delivery-metrics', papel: 'viewer', componente: 'DeliveryMetricsPage', requireMFA: false },
+  { path: '/slo', papel: 'manager', componente: 'SLODashboardPage', requireMFA: false },
+  { path: '/sla', papel: 'viewer', componente: 'SLADashboardPage', requireMFA: false },
+  { path: '/performance', papel: 'manager', componente: 'PerformanceDashboardPage', requireMFA: false },
+  { path: '/error-monitoring', papel: 'manager', componente: 'ErrorMonitoringPage', requireMFA: false },
+  { path: '/alerts', papel: 'operator', componente: 'AlertsPage', requireMFA: false },
+  { path: '/alert-configurations', papel: 'manager', componente: 'AlertConfigurationsPage', requireMFA: false },
+  { path: '/notification-history', papel: 'viewer', componente: 'NotificationHistoryPage', requireMFA: false },
+  { path: '/reports', papel: 'viewer', componente: 'ReportsPage', requireMFA: false },
+  { path: '/reports/advanced', papel: 'viewer', componente: 'AdvancedReportsPage', requireMFA: false },
+  { path: '/analytics', papel: 'viewer', componente: 'AnalyticsDashboardPage', requireMFA: false },
+  { path: '/profile', papel: 'viewer', componente: 'ProfilePage', requireMFA: false },
+  { path: '/preferences', papel: 'viewer', componente: 'UserPreferencesPage', requireMFA: false },
+  { path: '/system-health', papel: 'manager', componente: 'SystemHealthPage', requireMFA: false },
+  { path: '/cache-monitoring', papel: 'manager', componente: 'CacheMonitoringPage', requireMFA: false },
+  { path: '/job-queue', papel: 'manager', componente: 'JobQueuePage', requireMFA: false },
+  { path: '/settings', papel: 'manager', componente: 'SettingsPage', requireMFA: false },
+];
+
+/**
+ * Rotas internas (dentro do `AppLayout`): o `App.tsx` gera um `<Route>` por
+ * item, sempre com `ProtectedRoute requireMFA={requireMFA} requiredRole={papel}`.
+ */
+export const ROTAS_INTERNAS: RotaInterna[] = [
+  ROTA_INICIAL,
+  ...ROTAS_ADMIN,
+  ...ROTAS_COM_MFA,
+  ...ROTAS_SEM_MFA,
+];
+
+/**
+ * Redirecionamentos (dentro do `AppLayout`, sem guarda): os apelidos legados de
+ * `ALIASES_DE_ROTA` mais as telas unificadas da etapa 171 (FE-171).
+ */
+export const REDIRECIONAMENTOS: Redirecionamento[] = [
+  ...Object.entries(ALIASES_DE_ROTA).map(([de, para]) => ({ de, para })),
+  { de: '/system-health-expanded', para: '/system-health' },
+  { de: '/cache-status', para: '/cache-monitoring' },
+];
+
+/** `true` quando a rota pode ser aberta sem o segundo fator. */
+export function liberaSemMFA(path: string): boolean {
+  return ROTAS_INTERNAS.find((rota) => rota.path === path)?.requireMFA === false;
+}
+
 /** Telas internas com rota em `App.tsx` que nao aparecem no menu lateral. */
 const ROTAS_FORA_DO_MENU: RouteConfig[] = [
   { path: '/cache-status', label: 'Cache', description: 'Status do cache', section: 'Sistema', parent: '/settings', menu: false },
@@ -199,7 +336,7 @@ const PAIS_FORA_DO_PREFIXO: Record<string, string> = {
   '/lalamove-quota': '/lalamove-operacoes',
 };
 
-export const routeConfig: RouteConfig[] = [
+const ROTAS_DO_MENU_LATERAL: RouteConfig[] = [
   ...menuCategories.flatMap((categoria) =>
     categoria.items.map((item): RouteConfig => ({
       path: item.path,
@@ -215,7 +352,37 @@ export const routeConfig: RouteConfig[] = [
       menu: true,
     })),
   ),
+];
+
+/** `requiredRole` que o `ProtectedRoute` do `App.tsx` aplica para abrir `path`. */
+export function papelRequerido(path: string): AppRole {
+  return ROTAS_INTERNAS.find((rota) => rota.path === path)?.papel ?? 'viewer';
+}
+
+/**
+ * Item 458 (UX-002): a `routeConfig` nasce do menu e das telas sem menu
+ * (`ROTAS_FORA_DO_MENU`). Rota nova em `ROTAS_INTERNAS` que nao apareca na
+ * lateral entra aqui automaticamente, para nenhuma tela do `App.tsx` ficar sem
+ * rotulo, breadcrumb ou trilha do Voltar.
+ */
+const rotaSemEntradaNaConfig = (rota: RotaInterna): RouteConfig => ({
+  path: rota.path,
+  label: rota.componente,
+  description: DESCRICOES[segmentoDePath(rota.path)] ?? '',
+  section: 'Sistema',
+  parent: paiDoPath(rota.path),
+  requiredRole: rota.papel,
+  menu: false,
+});
+
+export const routeConfig: RouteConfig[] = [
+  ...ROTAS_DO_MENU_LATERAL,
   ...ROTAS_FORA_DO_MENU,
+  ...ROTAS_INTERNAS.filter(
+    (rota) =>
+      !ROTAS_DO_MENU_LATERAL.some((doMenu) => doMenu.path === rota.path) &&
+      !ROTAS_FORA_DO_MENU.some((foraDoMenu) => foraDoMenu.path === rota.path),
+  ).map(rotaSemEntradaNaConfig),
 ].sort((a, b) => (a.path === b.path ? 0 : a.path < b.path ? -1 : 1));
 
 export function rotaPorPath(path: string): RouteConfig | undefined {

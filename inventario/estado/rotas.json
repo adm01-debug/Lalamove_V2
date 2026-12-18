@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "fonte": "scripts/inventario/gerar-rotas.mjs (le src/App.tsx, src/components/layout/sidebar-config.ts e os imports de cada pagina)",
+  "fonte": "scripts/inventario/gerar-rotas.mjs (le src/routes/route-config.ts, src/App.tsx, src/components/layout/sidebar-config.ts e os imports de cada pagina)",
   "resumo": {
     "rotas": 57,
     "rotas_protegidas": 46,
