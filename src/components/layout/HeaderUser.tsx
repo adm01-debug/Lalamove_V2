@@ -31,7 +31,11 @@ export function HeaderUser() {
         <DropdownMenuTrigger asChild>
           <Button
             variant="ghost"
-            aria-label={`Menu da conta de ${getDisplayName(user) ?? 'Usuário'} ${user?.email || 'user@email.com'}`}
+            // Item 474/a11y: o texto visivel (nome + e-mail) so aparece em `xl`, mas o
+            // axe compara o aria-label com o texto visivel mesmo assim e acusava
+            // label-content-name-mismatch (nome e e-mail sao elementos separados).
+            // "Menu da conta" e o rotulo que o menu lateral ja usa para o mesmo botao.
+            aria-label="Menu da conta"
             className="flex items-center gap-2 xl:gap-3 xl:pl-4 xl:ml-2 xl:border-l xl:border-border/30 h-10 xl:h-auto py-2 hover:bg-secondary/30 rounded-xl transition-all duration-200"
           >
             <div className="text-right hidden xl:block">

@@ -22,11 +22,12 @@ describe('Header em tablet — cabecalho sem sobreposicao (item 474)', () => {
     expect(user).not.toContain('text-right hidden md:block');
   });
 
-  it('o botao da conta tem nome acessivel que inclui o texto visivel (label-content-name-mismatch)', () => {
+  it('o botao da conta nao repete o texto visivel no aria-label (label-content-name-mismatch)', () => {
     const user = ler('src/components/layout/HeaderUser.tsx');
-    // axe (label-content-name-mismatch): o texto visivel normalizado e "nome email";
-    // um separador entre eles (ex.: parenteses) faz o nome acessivel nao conter o visivel.
-    expect(user).toContain("getDisplayName(user) ?? 'Usuário'} ${user?.email || 'user@email.com'}`}");
-    expect(user).not.toMatch(/aria-label=\{`Menu da conta de[^`]*\(\$\{user\?\.email/);
+    // axe (label-content-name-mismatch): nome e e-mail sao elementos separados, entao
+    // qualquer aria-label concatenando os dois deixa o texto visivel fora do nome
+    // acessivel. Nome e e-mail continuam visiveis e no leitor de tela (dentro do menu).
+    expect(user).toContain('aria-label="Menu da conta"');
+    expect(user).not.toMatch(/aria-label=\{`Menu da conta de/);
   });
 });
