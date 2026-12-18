@@ -1,5 +1,5 @@
 import { assertEquals, assertExists } from 'https://deno.land/std@0.224.0/assert/mod.ts';
-import { isUnsupported, routeAction, translateParams } from './route.ts';
+import { isUnsupported, localBodyFor, routeAction, translateParams } from './route.ts';
 
 // Toda ação exposta por src/lib/lalamove-api.ts tem que ter destino.
 const ACOES_DO_CLIENTE = [
@@ -156,4 +156,28 @@ Deno.test('target uapi também resolve as ações v3 (o front manda tudo como un
   const r = routeAction('uapi', 'cities');
   if (isUnsupported(r) || r === null) throw new Error('deveria rotear');
   assertEquals(r.fn, 'lalamove-api');
+});
+
+Deno.test('list-orders recebe limit e last_id no corpo, não page_no/page_size', () => {
+  assertEquals(localBodyFor('list-orders', { size: '20', last_id: 'abc-123' }), {
+    limit: 20,
+    last_id: 'abc-123',
+  });
+  assertEquals(localBodyFor('list-orders', { page: '2', size: '20', cursor: 'cur-1' }), {
+    limit: 20,
+    last_id: 'cur-1',
+  });
+  assertEquals(localBodyFor('list-orders', { size: '10' }), { limit: 10 });
+});
+
+Deno.test('list-orders sem cursor nem size não inventa corpo', () => {
+  assertEquals(localBodyFor('list-orders', { page: '2' }), undefined);
+  assertEquals(localBodyFor('list-orders', {}), undefined);
+});
+
+Deno.test('demais ações da UAPI continuam com page_no/page_size', () => {
+  assertEquals(localBodyFor('wallet-transactions', { page: '3', size: '25' }), {
+    page_no: 3,
+    page_size: 25,
+  });
 });

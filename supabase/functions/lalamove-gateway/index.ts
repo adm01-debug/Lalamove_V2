@@ -1,7 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { recordQueryTelemetry } from "../_shared/queryTelemetry.ts";
 import { corsFor } from "../_shared/cors.ts";
-import { isUnsupported, routeAction, translateParams } from './route.ts';
+import { isUnsupported, localBodyFor, routeAction, translateParams } from './route.ts';
 import {
   errorResponse,
   parseJsonBody,
@@ -264,17 +264,10 @@ Deno.serve(async (req) => {
       forwardHeaders = { Authorization: authHeader };
 
       // A edge lê `action` da query e o resto do payload do JSON. A paginação
-      // chega como `page`/`size` na query (contrato do cliente), mas a UAPI
-      // pagina por `page_no`/`page_size` no corpo — sem esta tradução a edge
-      // assume a página 1 e "Próxima" devolve a mesma lista de novo.
-      const page = Number((payload.params ?? {}).page);
-      const size = Number((payload.params ?? {}).size);
-      if (Number.isFinite(page) || Number.isFinite(size)) {
-        localBody = {
-          ...(Number.isFinite(page) && page > 0 ? { page_no: page } : {}),
-          ...(Number.isFinite(size) && size > 0 ? { page_size: size } : {}),
-        };
-      }
+      // chega na query (contrato do cliente) e é traduzida para o corpo que a
+      // edge entende: `limit`/`last_id` em `list-orders` (cursor), e
+      // `page_no`/`page_size` nas demais ações da UAPI.
+      localBody = localBodyFor(routed.action, payload.params ?? {});
     }
 
     const requestBody =
