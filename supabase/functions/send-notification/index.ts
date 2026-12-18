@@ -49,6 +49,10 @@ import {
 
 import { buildClientMessageId, buildCorrelation } from "./message-id.ts";
 import {
+  comLinkCanonico,
+  linkCanonicoDaNotificacao,
+} from "../_shared/links-canonicos.ts";
+import {
   isWhatsAppGroupJid,
   maskPhone,
   normalizeGroupJid,
@@ -497,6 +501,7 @@ serve((req) => {
             order_id ?? undefined,
             driver_id ?? undefined,
             mediaDataUrl,
+            actionLink,
             {
               clientMessageId: buildClientMessageId({
                 orderId: order_id,
@@ -523,6 +528,7 @@ serve((req) => {
             effectiveMessage,
             order_id ?? undefined,
             driver_id ?? undefined,
+            actionLink,
           );
           break;
         case "slack":
@@ -533,6 +539,7 @@ serve((req) => {
             effectiveMessage,
             order_id ?? undefined,
             driver_id ?? undefined,
+            actionLink,
           );
           break;
         case "sms":
@@ -556,6 +563,7 @@ serve((req) => {
             effectiveMessage,
             order_id ?? undefined,
             driver_id ?? undefined,
+            actionLink,
             {
               clientMessageId: buildClientMessageId({
                 orderId: order_id,
@@ -579,6 +587,7 @@ serve((req) => {
             message: effectiveMessage,
             order_id: order_id ?? undefined,
             driver_id,
+            action_url: actionLink,
             metadata,
           });
           break;
@@ -730,15 +739,28 @@ serve((req) => {
       ? templateVars.share_link.trim()
       : null;
 
+    // Item 511 (etapa 162): o aviso leva o link canonico do item (pedido,
+    // aprovacao, motorista ou alerta), para o alerta no WhatsApp/e-mail abrir
+    // a tela certa em um clique em vez de cair no painel. Vai como variavel
+    // `{{action_link}}` do template e como linha "Abrir" nos canais.
+    const actionLink = linkCanonicoDaNotificacao({
+      orderId: order_id,
+      driverId: driver_id,
+      alertId: alert_id,
+    });
+    if (actionLink) templateVars.action_link = actionLink;
+
     // Template de nivel de tipo, usado nos destinatarios ad-hoc (metadata.recipients),
     // que nao tem linha de config propria para consultar.
     const typeTemplate = configRows
       .map((c) => c.message_template)
       .find((t): t is string => typeof t === "string" && t.trim() !== "") ??
       null;
+    // Item 511: destinatario ad-hoc sem template recebe o texto do alerta mais o
+    // link canonico; com template, quem decide e `{{action_link}}`.
     const adHocMessage = typeTemplate
       ? renderTemplate(typeTemplate, templateVars)
-      : message;
+      : comLinkCanonico(message, actionLink);
 
     // Ad-hoc recipients supplied by the caller (e.g. the geo-foundation
     // trigger notifying an order's pickup/delivery contact, or
@@ -1004,6 +1026,11 @@ serve((req) => {
         cfg.message_template.trim() !== ""
       ) {
         effectiveMessage = renderTemplate(cfg.message_template, templateVars);
+        // Template que nao cita `{{action_link}}` recebe o link no fim: o aviso
+        // chega acionavel sem o operador reescrever 22 configuracoes.
+        if (!cfg.message_template.includes("action_link")) {
+          effectiveMessage = comLinkCanonico(effectiveMessage, actionLink);
+        }
         const missing = missingTemplateVars(cfg.message_template, templateVars);
         if (missing.length > 0) {
           logger.log(
@@ -1463,6 +1490,7 @@ async function sendWhatsApp(
   orderId?: string,
   driverId?: string,
   mediaDataUrl?: string | null,
+  actionLink?: string | null,
   options?: SendOptions,
   fetchImpl: typeof fetch = fetch,
 ): Promise<{ success: boolean; error?: string }> {
@@ -1480,6 +1508,7 @@ async function sendWhatsApp(
     const text = `${emoji} *${title}*\n\n${message}\n\n` +
       (orderId ? `📦 *Pedido:* ${orderId}\n` : "") +
       (driverId ? `🚗 *Motorista:* ${driverId}\n` : "") +
+      (actionLink ? `🔗 ${actionLink}\n` : "") +
       `\n⏰ ${new Date().toLocaleString("pt-BR")}`;
     // Etapa 68: com imagem do trajeto o caption leva o texto e o mapa vai anexo;
     // sem `sendMedia` no canal, cai no texto puro.
@@ -1522,6 +1551,7 @@ async function sendWhatsApp(
     const text = `${emoji} *${title}*\n\n${message}\n\n` +
       (orderId ? `📦 *Pedido:* ${orderId}\n` : "") +
       (driverId ? `🚗 *Motorista:* ${driverId}\n` : "") +
+      (actionLink ? `🔗 ${actionLink}\n` : "") +
       `\n⏰ ${new Date().toLocaleString("pt-BR")}`;
 
     // Sem prazo, uma Evolution pendurada trava o laco de destinatarios e os
@@ -1570,6 +1600,7 @@ async function sendZappGroup(
   message: string,
   orderId?: string,
   driverId?: string,
+  actionLink?: string | null,
   options?: SendOptions,
 ): Promise<{ success: boolean; error?: string }> {
   const zapp = zappChannelFromEnv();
@@ -1582,6 +1613,7 @@ async function sendZappGroup(
   const text = `${emoji} *${title}*\n\n${message}\n\n` +
     (orderId ? `📦 *Pedido:* ${orderId}\n` : "") +
     (driverId ? `🚗 *Motorista:* ${driverId}\n` : "") +
+    (actionLink ? `🔗 ${actionLink}\n` : "") +
     `\n⏰ ${new Date().toLocaleString("pt-BR")}`;
 
   // Sem `groupKey` cadastrada a porta roteia pelo JID (`group_jids`), que
@@ -1669,6 +1701,7 @@ async function sendEmail(
   message: string,
   orderId?: string,
   driverId?: string,
+  actionLink?: string | null,
   fetchImpl: typeof fetch = fetch,
 ): Promise<{ success: boolean; error?: string }> {
   const resendKey = Deno.env.get("RESEND_API_KEY");
@@ -1717,6 +1750,13 @@ async function sendEmail(
         ? `<p style="color: #6b7280; margin: 4px 0;"><strong>Motorista:</strong> ${escapeHtml(driverId)}</p>`
         : ""
     }
+          ${
+      actionLink
+        ? `<p style="margin: 16px 0 0 0;"><a href="${escapeHtml(actionLink)}" style="display: inline-block; background: ${
+          colorMap[severity] || "#3b82f6"
+        }; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 6px; font-weight: 600;">Abrir no sistema</a></p>`
+        : ""
+    }
           <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 16px 0;" />
           <p style="color: #9ca3af; font-size: 12px; margin: 0;">Enviado em: ${
       new Date().toLocaleString("pt-BR")
@@ -1758,6 +1798,7 @@ async function sendSlack(
   message: string,
   orderId?: string,
   driverId?: string,
+  actionLink?: string | null,
   fetchImpl: typeof fetch = fetch,
 ): Promise<{ success: boolean; error?: string }> {
   let url = webhookUrl;
@@ -1781,6 +1822,7 @@ async function sendSlack(
       attachments: [{
         color: colorMap[severity] || "#6b7280",
         title: `${getSeverityEmoji(severity)} ${title}`,
+        title_link: actionLink ?? undefined,
         text: message,
         fields: [
           ...(orderId

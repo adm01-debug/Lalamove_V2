@@ -1,3 +1,4 @@
+import { linkDoAlerta, linkDoPedido } from '@/lib/linksCanonicos';
 import {
   Package,
   Truck,
@@ -144,12 +145,15 @@ export function DashboardRedesigned() {
     [rejectMutation],
   );
 
-  // Item 730: o swipe "Ver" do painel de alertas no celular nao fazia nada —
-  // `AlertsPanel` so recebia `onDismiss`, entao `onView?.()` caia em undefined.
-  // Usa o deep link canonico (`?highlight=`), o mesmo que a busca global gera.
+  // Item 730/511: o swipe "Ver" do painel de alerts no celular abre o item
+  // pelo link canonico (etapa 162), o mesmo que a notificacao usa.
   const handleViewAlert = useCallback(
     (alert: Alert) => {
-      navigate(alert.orderId ? `/orders?highlight=${alert.orderId}` : `/alerts?highlight=${alert.id}`);
+      navigate(
+        alert.orderId
+          ? linkDoPedido(alert.orderId)
+          : linkDoAlerta(alert.id),
+      );
     },
     [navigate],
   );

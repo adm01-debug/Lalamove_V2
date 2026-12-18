@@ -22,6 +22,7 @@ export const TEMPLATE_VARS = [
   "pickup_address",
   "delivery_address",
   "static_map_url",
+  "action_link",
 ] as const;
 
 export type TemplateVar = (typeof TEMPLATE_VARS)[number];
