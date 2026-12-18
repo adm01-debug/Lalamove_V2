@@ -27,6 +27,7 @@ import { toast } from 'sonner';
 import {
   sectionConfig,
   pageQuickActions,
+  seloDeSecaoAgrega,
   getRecentPages,
   saveRecentPage,
   getFavoritePages,
@@ -71,7 +72,6 @@ export function SmartBreadcrumbs({
   const meta = useRouteMeta();
   const currentSegment = meta.segmento;
   const currentPageInfo = { label: meta.label, description: meta.description };
-  const sectionInfo = meta.section ? sectionConfig[meta.section] : null;
   const quickActions = pageQuickActions[currentSegment] || [];
 
   useEffect(() => {
@@ -106,6 +106,15 @@ export function SmartBreadcrumbs({
     }
     return items;
   }, [location.pathname]);
+
+  // Item 616: o selo da secao so aparece quando a trilha nao carrega a mesma informacao.
+  const sectionInfo = useMemo(() => {
+    if (!meta.section) return null;
+    const pathsDaTrilha = breadcrumbs
+      .filter((item) => !item.icon && item.path !== meta.path)
+      .map((item) => item.path);
+    return seloDeSecaoAgrega(meta.section, pathsDaTrilha) ? sectionConfig[meta.section] : null;
+  }, [meta.section, meta.path, breadcrumbs]);
 
   const handleToggleFavorite = () => {
     const added = toggleFavoritePage(location.pathname, currentPageInfo.label);
