@@ -318,6 +318,26 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
 
       {passo === 'conferir' && !result && (
         <>
+          {/* Arquivo lido: mesmo resumo da etapa anterior, agora ao lado da previa */}
+          <div className="flex items-center gap-3 p-3 rounded-lg border bg-muted/30">
+            <FileText className="w-6 h-6 text-primary shrink-0" />
+            <div className="min-w-0">
+              <p className="font-medium text-foreground truncate">{file?.name}</p>
+              <p className="text-sm text-muted-foreground">
+                {orderIds.length} IDs de corrida encontrados
+              </p>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              className="ml-auto"
+              disabled={importing}
+              onClick={() => setPasso('arquivo')}
+            >
+              Trocar arquivo
+            </Button>
+          </div>
+
           {/* Escolha da coluna quando o cabecalho nao e reconhecido */}
           {headers.length > 0 && !idColumn && (
             <div className="space-y-2 p-3 rounded-lg border border-warning/40 bg-warning/5">
