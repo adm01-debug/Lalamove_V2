@@ -170,7 +170,7 @@ ${errorInfo?.componentStack || "N/A"}
               </div>
 
               <div className="mt-3 rounded-xl border border-destructive/10 bg-destructive/5 p-3">
-                <p className="text-sm font-medium text-destructive">{error?.name || 'Error'}</p>
+                <p className="text-sm font-medium text-destructive">{error?.name || 'Erro'}</p>
                 <p className="mt-1 break-words text-sm text-muted-foreground">
                   {error?.message || 'Um erro desconhecido ocorreu'}
                 </p>
@@ -260,7 +260,7 @@ ${errorInfo?.componentStack || "N/A"}
                     <Bug className="w-5 h-5 text-destructive mt-0.5 flex-shrink-0" />
                     <div className="min-w-0">
                       <p className="font-medium text-sm text-destructive">
-                        {error?.name || "Error"}
+                        {error?.name || "Erro"}
                       </p>
                       <p className="text-sm text-muted-foreground mt-1 break-words">
                         {error?.message || "Um erro desconhecido ocorreu"}
