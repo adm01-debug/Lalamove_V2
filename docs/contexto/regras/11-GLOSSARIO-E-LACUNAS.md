@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cafbb78423` · branch `main` · 2026-12-19 10:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7e550ebed2` · branch `main` · 2026-12-19 12:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -87,7 +87,7 @@
 | `risk_rules` | Regras configuráveis para cálculo de risk score. Campos aceitos pelo avaliador  | 8 colunas | migration |
 | `role_permissions` | Associacao entre roles e permissoes (RBAC). | 4 colunas | migration |
 | `runtime_error_logs` | Logs de erros em runtime capturados pelo monitoramento. | 21 colunas | migration |
-| `saved_filters` | Armazena filtros salvos pelos usuários para diferentes entidades | 8 colunas | migration |
+| `saved_filters` | Filtros salvos por usuários para diferentes entidades | 8 colunas | migration |
 | `security_test_logs` | Registro de testes de seguranca executados. | 8 colunas | migration |
 | `system_logs` | Logs estruturados do sistema | 7 colunas | migration |
 | `tracking_events` | Eventos de tracking particionados por mes (particionamento). | 10 colunas | migration |

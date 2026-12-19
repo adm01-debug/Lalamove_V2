@@ -1,237 +1,239 @@
 # Graph Report - Lalamove_V2  (2026-12-19)
 
 ## Corpus Check
-- 2153 files · ~1,822,160 words
+- 2154 files · ~1,823,647 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 25 file(s) not represented in the graph (top: .csv 8, .toml 5, (none) 5)
 
 ## Summary
-- 14535 nodes · 33484 edges · 969 communities (615 shown, 354 thin omitted)
+- 14536 nodes · 33484 edges · 979 communities (621 shown, 358 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 2454 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `cafbb784`
+- Built from commit: `7e550ebe`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- lucide-react
 - cn
 - contract.ts
-- @tanstack/react-query
+- lucide-react
 - vitest
+- @tanstack/react-query
 - send-notification/index.ts
 - react
-- Order
 - lalamove-api/index.ts
-- ContactsPage.tsx
+- App.tsx
+- NewOrderDialog
+- Order
 - ref_node_fs
-- AppLayout
-- drivers.ts
 - ref_node_assert
+- utils.ts
+- drivers.ts
+- PasswordResetApprovalsPage.tsx
+- AppLayout.tsx
 - job-worker/index.ts
 - ref_https
-- useAuth
+- ProfilePage.tsx
 - react-router-dom
+- useRealtimeSubscriptions.ts
 - lalamove-webhook/index.ts
+- schemas.ts
 - 4. Componentes, hooks, libs e estado — **revisado**
 - notify-driver.ts
 - Sidebar.tsx
-- schemas.ts
-- lalamove-uapi/index.ts
-- planejado_nao_iniciado (378)
 - ledger.ts
-- mapbox.ts
-- button.tsx
-- bitrix24-spa-sync/index.ts
-- AlertsPage.tsx
-- MobileBottomNav.tsx
-- App.tsx
-- gerar.mjs
-- generate.py
-- useRealtimeSubscriptions.ts
-- syncOrderToDatabase
-- IncidentsPage.tsx
-- useMapMarkers.ts
-- types/index.ts
-- lalamove.ts
+- register-migration.mjs
 - useTheme.ts
-- AddressAutocomplete.tsx
-- Registro dos eventos recebidos na sessão (GitHub e checagens agendadas)
+- DriversPage.tsx
+- gerar.mjs
+- Onda 1 — Segurança e risco de perda de dado
+- test-notification/index.ts
+- lalamove.ts
+- 24. Recebido um evento do GitHub — 2026-12-14T01:33:51Z
+- useMapMarkers.ts
+- useNewOrderForm.ts
 - OrderTrackingMap.tsx
-- useActiveAlerts.ts
-- mensagemDeErro
-- LiveMap.tsx
+- useRecentOrders.ts
+- types/index.ts
+- MobileBottomNav.tsx
+- Registro dos eventos recebidos na sessão (GitHub e checagens agendadas)
+- AddressAutocomplete.tsx
+- Plano Mensageria aos Motoristas — Zapp Web V2 (WhatsApp) + SMS × Lalamove V2 — 150 etapas (22/11/2026)
+- syncOrderToDatabase
 - verify.ts
 - useGeoAdmin.ts
 - schemas.generated.ts
-- AppLayout.tsx
-- useIncidents.ts
+- bitrix24-spa-sync/index.ts
 - sms.ts
-- supabase/types.ts
-- inbound-actions.ts
-- ref_node_url
 - package.json
-- DashboardRedesigned.tsx
-- useNewOrderForm.ts
+- mapbox.ts
+- LiveMap.tsx
+- registry.ts
+- useLalamoveUapi.ts
+- supabase/types.ts
 - Plano Mapbox × Lalamove V2 — 100 etapas com checklists (21/11/2026)
 - dependencies
-- lint-ratchet.mjs
+- generate.py
+- ref_node_url
 - collect.mjs
-- register-migration.mjs
 - actions-kpi.mjs
 - activeDeliveries.ts
-- Onda 1 — Segurança e risco de perda de dado
-- useLalamoveUapi.ts
 - ops-alerts.ts
+- Bloco 6 — Fluxos complexos: wizard, rascunho e guarda de saída (117–144)
+- ImportIPsDialog.tsx
+- auto-notices.ts
+- useOfflineStorage.ts
+- useAlertConfigurations.ts
+- Header.tsx
 - Onda 3 — Integridade de dados e regras de negócio
-- router.ts
-- 🔍 Sistema de Screening - Lalamove Guardian
-- snapshot.py
-- Bloco 8 — Manutenibilidade e arquitetura (166–180)
-- MapProviderSelector.tsx
-- useOrderSubmission.ts
-- ref_node_child_process
-- useAdvancedReports.ts
-- test-notification/index.ts
-- useWebhookEvents.ts
-- ProtectedRoute
-- check-migration-drift.mjs
+- Onda 1 — Segurança e risco de perda de dado
+- AlertsPage.tsx
 - useLalamove.ts
+- 🔍 Sistema de Screening - Lalamove Guardian
+- inbound-actions.ts
+- useSLOMetrics.ts
+- web-vitals/index.ts
+- snapshot.py
+- useCachedStats.ts
+- check-migration-drift.mjs
+- useAdvancedReports.ts
 - 📘 API Reference - Lalamove Guardian
-- ProviderName
 - useMessaging.ts
 - useCommandPaletteSearch.ts
-- useRecentOrders.ts
+- ref_node_child_process
+- lalamove-token-refresh/index.ts
 - 03 — Achados
 - motion.tsx
 - test_snapshot.py
 - Promo Supply V2 = só compras · catálogo vive no Promo Gifts V4
 - 📦 Sistema de Filas Assíncronas - Job Queue
 - fluxo.ts
-- metering.ts
-- Changelog
-- Header.tsx
-- vite.config.ts
-- auto-notices.ts
-- message-fallback.ts
-- 🔄 Sistema de Filas Assíncronas
-- lalamove-gateway/index.ts
-- .metadata
-- error
-- supabase-usage-guard.mjs
-- GoogleMapsCanvas
-- 20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql
+- lint-ratchet.mjs
 - main
-- Lalamove API v3 — Documentação Técnica Completa (Brasil)
+- useActiveAlerts.ts
+- ProtectedRoute
+- vite.config.ts
+- useSearchParamsState
+- useWebhookEvents.ts
+- GeoProviderError
+- 🔄 Sistema de Filas Assíncronas
+- .metadata
+- lalamove-api.ts
+- router.ts
+- ProviderName
+- GoogleMapsCanvas.tsx
+- supabase-usage-guard.mjs
+- Changelog
+- useOrderSubmission.ts
+- error
+- NotificationHistoryPage.tsx
+- 20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql
 - visual.e2e.ts
 - devDependencies
-- useCachedStats.ts
+- passkey-register/index.ts
+- exportToCSV
 - masks.ts
 - github-settings-guard.mjs
-- NewOrderDialog
-- Auditoria de branches — nenhum trabalho de agente perdido
-- useSearchParamsState
-- Bloco 4 — Consistência: um cabeçalho, um padrão (79–96)
 - bundle-budget.unit.mjs
 - check-screen-permission-db-guards.mjs
 - contraste-auditores.unit.mjs
-- manual.ts
-- Onda 8 — Higiene: código morto, CI, observabilidade
-- AdvancedReportsPage.tsx
+- static-map.ts
+- Lalamove API v3 — Documentação Técnica Completa (Brasil)
+- useReportData.ts
+- useAnalyticsData.ts
 - useMapbox.ts
-- snapshot-watchdog.test.ts
-- useScrollRestoration
-- Revisão 2026-12-13 — "sem consumidor" não é obsolescência
+- useIncidents.ts
+- Onda 8 — Higiene: código morto, CI, observabilidade
 - 20261122130100_geo_foundation.sql
-- CacheMonitoringPage.tsx
 - geo-gateway.js
 - verify-release-targets.mjs
+- ImportContactsDialog.tsx
 - seed-database.ts
 - 20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql
+- useScrollRestoration
 - parcial (179)
 - Parâmetros
 - Onda 5 — Robustez: erros, estados, concorrência
-- networkGuard.ts
-- Bloco 6 — Fluxos complexos: wizard, rascunho e guarda de saída (117–144)
+- UapiSessionRequired.test.tsx
+- AdvancedReportsPage.tsx
 - GeoProvider
-- useReportData.ts
+- Bloco 3 — Feedback visual da transição (59–78)
+- MapProviderSelector.tsx
 - shortcuts.ts
-- useAnalyticsData.ts
 - 20260711185011_e422dc54-64d2-4379-8882-138f7bf9abb4.sql
-- ADR 006: Zapp Web V2 como gateway único do WhatsApp
+- saida-protegida.tsx
+- 🏗️ Arquitetura - Lalamove Guardian
 - Achados
 - 📄 Páginas e Módulos
 - Onda 7 — Experiência de uso e consistência
 - medir-tipografia.cjs
+- @supabase/supabase-js
 - typecheck-ratchet.mjs
 - micro-interactions.tsx
 - useGeo.ts
-- useDriverEvaluation.ts
+- useJobQueue.ts
 - LiveMap.test.tsx
 - cenarios.mjs
 - check-bundle-secrets.unit.mjs
 - gerar-banco.mjs
-- lalamove-api.ts
-- orderErrors.ts
-- exportToCSV
 - Bloco 1 — Contratos únicos para as 18 Edge Functions restantes (21–45)
-- RouteProgressBar.tsx
-- RiskRulesPage.tsx
-- MapHUD
+- useTrackingData.ts
 - 2. O que a UAPI deve garantir
-- errorMonitoring.ts
 - useGeo.contract.test.ts
-- zapp-callback/payload.ts
 - Onda 2 — Fluxos principais quebrados
-- ImportContactsDialog.tsx
 - has
 - redigir-relatorio.unit.mjs
 - gerar-rotas.mjs
 - layout-guard.mjs
-- lalamoveReasons.ts
-- MapaFalso
 - evaluate-driver/risk.ts
+- lalamove-uapi/index.ts
 - WaitingTimeCounter.tsx
+- useDriverEvaluation.ts
 - ImportCSVDialog.tsx
+- zapp-callback/payload.ts
 - Causa raiz: Documentos de instrução e backlog congelados em 8 de novembro, descrevendo um repositório que já mudou
 - ðŸ”’ Security - Lalamove Guardian
 - manifest.json
 - 20261126180000_hardening_searchpath_indices_fk.sql
 - workflow-test-support.mjs
+- parse_sql_schema
 - MapaFalso
-- 🏗️ Arquitetura - Lalamove Guardian
+- 2. Itens por documento (não cobertos / parciais)
 - G — Autorização em 3 camadas (rota/menu × front × RLS/edges) — Lalamove V2
+- Revisão 2026-12-13 — "sem consumidor" não é obsolescência
+- message
+- Plano Front-End Sênior — Lalamove V2: correções, contratos e melhorias em 190 etapas (22/11/2026)
 - useMessagingOrderVariables.ts
 - useMessagingMetrics.ts
-- Onda 4 — Funcionalidades incompletas
 - check-realtime-subscriptions.mjs
 - check-test-inventory.mjs
 - gerar-openapi.ts
-- useSLOMetrics.ts
 - compilerOptions
 - ARCHITECTURE.md
 - .build
-- Lalamove V2 — Análise Exaustiva e Plano de Integração Completo
 - Fase 1 — As 20 Dimensões
-- 2. Itens por documento (não cobertos / parciais)
 - Auditoria Lalamove V2 — 14/12/2026: o que falta no sistema, órfãos religados e bloqueios
+- Auditoria de branches — nenhum trabalho de agente perdido
 - 🚀 Deployment - Lalamove Guardian
-- MAPBOX — Inventário e Referência (21/11/2026)
 - contraste-alto.test.ts
-- Onda 6 — Performance
+- Onda 4 — Funcionalidades incompletas
 - contrato-zapp.mjs
-- useRegionResolver.ts
 - newOrderWizard.test.tsx
 - lalamoveOrderEdit.ts
+- fetchPerformance.ts
 - error-monitor.ts
+- zapp-callback/index.ts
 - 20251226020000_create_materialized_views_cache.sql
-- useJobQueue.ts
 - 📊 Logging & Health Checks
+- errorMonitoring.ts
+- MAPBOX — Inventário e Referência (21/11/2026 · atualizado em 19/12/2026)
 - webVitals.ts
 - Bloco 3 — Zapp: envio (33–50)
 - Causa raiz: A verificação automática antes de publicar é decorativa: existe no arquivo e não impede nada
+- Onda 6 — Performance
+- bump-toolchain.mjs
 - uniq
 - branch-podaveis.unit.mjs
 - Security Checklist - Lalamove Guardian
@@ -239,134 +241,134 @@
 - 20251226000003_create_job_queue.sql
 - 20251226010000_create_job_queue_system.sql
 - _superseded/20251226000004_create_cache_views.sql
-- editSummary.ts
 - Auditoria F — Fluxos de negócio ponta a ponta (Lalamove V2)
-- supabase-snapshot
 - Causa raiz: Tela de configuração que não governa nada: o valor salvo não é lido por quem decide
 - 🔬 Lalamove — Análise Mestra e Roteiro de Evolução
 - LGPD — inventário do sistema inteiro (item 101)
+- metering.ts
+- Causa raiz: Função de servidor que exige login mas nunca confere o papel
 - Causa raiz: Número do painel calculado no navegador, sobre uma fatia dos dados e com uma fórmula por tela
 - .stats
 - _superseded/20250102000002_cache_system_complete.sql
 - 20261122120200_job_queue_system.sql
 - gerar-matriz-edge-tabela.unit.mjs
-- db-audit/seguranca-processo.mjs
 - useGeo.test.ts
-- web-vitals/index.ts
+- proofsSync.ts
 - 01_functions.sql
 - compilerOptions
 - components.json
-- 13. Pilar UAPI — emulação da sessão logada do portal (`br-uapi.lalamove.com`)
 - 2. Edge Functions (Supabase Deno)
 - 📋 Levantamento Completo e Exaustivo de Funcionalidades
 - 114 — [F] Labels associados nos 72 campos
-- static-map.ts
 - useNotificationHistory.ts
 - Bloco 7 — Integração: URL como estado, modais endereçáveis e multi-aba (145–164)
-- ProviderResult
 - visual-navegacao.e2e.ts
 - scripts
 - check-tipos-vs-banco.mjs
+- alertsSections.test.tsx
 - useAchievementsSystem.tsx
-- zapp-callback/security.ts
 - 20251224181640_86877442-4075-4c58-8fcf-7a698b3af567.sql
 - BLOCO 2 — `providers/mapbox.ts` no `geo-gateway` (etapas 19–34)
-- auth
+- MapHUD
+- Achados
 - Jobs ativos (`pg_cron`)
-- RUNBOOK — Mapbox (operação)
 - Bloco 4 — Performance e bundle (86–110)
 - ErrorBoundary
 - Bloco 0 — Segurança e dado errado (1–20)
 - i18n/index.ts
 - useTestNotification.ts
 - @playwright/test
-- log
 - 🚀 Lalamove Intelligence
 - check-i18n-parity.unit.mjs
-- fetchPerformance.ts
-- useOfflineStorage.ts
+- render-workflow-docs.mjs
+- HeatmapPage.vazio.test.tsx
 - simulate-driver-movement/replay.ts
 - bitrix-activity.ts
 - compilerOptions
+- Bloco 8 — Manutenibilidade e arquitetura (166–180)
 - 🏆 Relatório de Auditoria Enterprise - Lalamove Guardian
 - onTimeRate
+- auth
 - 📋 Levantamento Completo de Funcionalidades e Ferramentas
-- P-14-analise-correcoes-planejadas.md
 - Google Maps Platform × Mapbox × Lalamove V2 — análise (21/11/2026)
 - Bloco 11 — Lalamove: telas (131–139)
 - 05 — Progresso
-- ref_jsr_std
+- LiveMapPage.tsx
 - a11y-button-name-ratchet.mjs
 - check-e2e-artifact-secrets.mjs
+- workflow-invariants.unit.mjs
 - check-migration-drift.test.mjs
 - verify-production.mjs
-- specialRequests.ts
+- useOrderMessages.ts
 - OfflineIndicator.tsx
-- gate.test.ts
+- rascunhoPedido.ts
+- route.ts
 - 20251226010001_configure_pg_cron.sql
 - C — Auditoria de banco (Postgres/Supabase) — Lalamove V2 — 2026-12-05
 - order-status-vocabulary.ts
 - Enums globais
 - Lalamove V2 — estado da sessão de 21/11/2026 (continuidade)
 - Bloco 5 — Acessibilidade (111–135)
+- editSummary.ts
 - 20261125120000_notification_ledger.sql
 - check-edge-error-exposure.mjs
 - check-pr-workflow-secrets.mjs
 - gerar-repo.mjs
+- RouteProgressBar.tsx
+- GeoHeatmap.tsx
 - WebhookConfigPanel.test.tsx
-- rascunhoPedido.ts
-- concurrency.test.ts
+- uapi-direct.ts
 - report.ts
 - 20251224181603_0ace1e1d-c3a8-4569-b3ec-02bdee6d54c9.sql
 - 00_stubs.sql
 - 📑 Contratos de API — Webhooks & Edge Functions
 - Detalhe
 - Google Maps na Lalamove V2
-- useMFA.test.ts
-- rate-limit.ts
 - BLOCO 2 — `providers/mapbox.ts` no `geo-gateway` (etapas 19–34)
 - 60 — `useMapbox.ts` → `useGeo.ts`
-- Plano Mensageria aos Motoristas — Zapp Web V2 (WhatsApp) + SMS × Lalamove V2 — 150 etapas (22/11/2026)
-- Bloco 2 — Zapp: autenticação máquina-a-máquina (21–32)
-- Bloco 4 — Zapp: status e callbacks (51–62)
 - Causa raiz: Cada tela montou seu próprio ciclo de atualização e seu próprio consumo pago, sem dono único
 - Runbook — Integração Lalamove (v3 REST + UAPI)
 - Problemas Comuns
 - 20260109204611_493af21a-d985-4611-8287-e6f6b7d27b20.sql
-- gerar.unit.mjs
 - CurrentSqlSourcesTests
+- build_function_callers
 - uapiSnapshot.ts
 - RouteSkeleton.tsx
 - useMapMarkers.test.ts
+- floating-action-button.tsx
 - useContractVersionUsage.ts
 - useMetrics.ts
 - MessagingSettingsPage.test.tsx
+- MapaFalso
 - rotation.ts
 - MapHistoryPanel
+- Bloco 1 — Contrato Lalamove ⇄ Zapp (11–20)
 - resolveRedirectFrom
+- supabase-snapshot
 - 1. O que falta no sistema (14/12)
+- toServiceTypeColumn
 - 10. Sistema de Alertas e Notificações
 - 17. UI/UX e Design System
-- useUAPI.ts
 - Bloco 6 — Lalamove: banco (73–84)
 - 01 — Inventário do sistema e registro de cobertura
+- rate-limit.ts
 - Causa raiz: RLS e permissões do banco afrouxadas para destravar tela e nunca refechadas
 - Causa raiz: A integração foi escrita contra um contrato que a Lalamove e o Bitrix24 não têm
 - Causa raiz: O valor que o sistema grava não é o que o banco aceita: nunca houve uma tradução única de status
-- Causa raiz: Texto digitado ou vindo do banco é usado cru, sem validação no servidor nem tratamento
 - 📡 Webhook Handler - Lalamove Guardian
 - autocomplete.e2e.ts
 - 🎯 Funcionalidades Principais
 - Tabelas Principais
 - ⚡ Edge Functions
 - readText
-- marcador-specs.unit.mjs
 - seed-contacts.ts
 - BatchActionsToolbar.resumo.test.tsx
-- RolesPage
+- useRegionResolver.ts
+- import-history.ts
 - 20261122120100_lalamove_integration_columns.sql
 - 20261126120000_messaging_foundation.sql
 - BLOCO 0 — Conta, tokens e segredos (etapas 1–10)
+- BLOCO 3 — Endereço no pedido com Mapbox (etapas 35–44)
 - BLOCO 4 — Rota, ETA e geofence com Mapbox (etapas 45–54)
 - BLOCO 6 — Seletor no admin: Google ↔ Mapbox (etapas 63–72)
 - BLOCO 7 — Custo e operação (etapas 73–82)
@@ -374,31 +376,28 @@
 - 🔬 Auditoria Técnica — Lalamove V2
 - Regras de negócio — preencha o que o código não diz
 - 🤝 Contributing - Lalamove Guardian
-- BLOCO 9 — Qualidade, deploy, operação (etapas 93–100)
 - BLOCO 0 — Conta Google, chaves e segredos (etapas 1–10)
 - BLOCO 1 — Banco de dados (etapas 11–20) 🔒 DDL em produção: PR fica aberta aguardando o dono
-- template.ts
-- Bloco 5 — Zapp: respostas do motorista e atendimento humano (63–72)
-- Causa raiz: Função de servidor que exige login mas nunca confere o papel
+- BLOCO 7 — Custo e operação (etapas 73–82)
 - geocode-fallback.ts
+- regras_negocio — regras de negócio para agentes de IA
 - navegacao-voltar-navegador.e2e.ts
 - livemap-route.e2e.ts
 - check-deps-sem-uso.mjs
-- check-migration-data-futura.mjs
 - check-migrations-least-privilege.mjs
 - implicit-any-ratchet.mjs
 - eta-parity.ts
 - SnapshotFunctionCallerTests
 - undo-toast.tsx
-- ExternalRecordDialog.tsx
 - links-canonicos.ts
 - public.lalamove_stop_proofs
 - geo_trigger_schema.sql
-- 12. Matriz de melhorias pré-produção por camada
-- useOfflineSettings
+- Auditoria B — Edge Functions × código (05/12/2026)
 - 🎯 Funcionalidades por Categoria
 - 14. Infraestrutura e Monitoramento
-- Bloco 0 — Pré-requisitos e decisões (1–10)
+- RUNBOOK — Mapbox (operação)
+- P-14-analise-correcoes-planejadas.md
+- BLOCO 9 — Qualidade, deploy, operação (etapas 93–100)
 - Causa raiz: O histórico de mudanças do banco não reconstrói o banco, e reescritas copiadas perderam pedaços
 - Causa raiz: Trabalho disparado às cegas: ninguém lê o resultado, nada tem prazo e nada reserva a tarefa
 - Causa raiz: Decisão sobre pedido e motorista é gravada direto, sem olhar o estado atual, sem confirmar e sem volta
@@ -408,11 +407,10 @@
 - check-workflow-pins-resolvem.mjs
 - searchbox-coverage.ts
 - rateLimitChart.ts
-- useOfflineStorage.test.ts
 - useLalamoveConfig.ts
 - send-notification/fallback.test.ts
 - 20241231000000_saved_filters.sql
-- 20250102000001_saved_filters.sql
+- _superseded/20250102000001_saved_filters.sql
 - public.driver_evaluations
 - 20260109204414_4f9e55d1-a4a0-41ad-b2c3-e7bc13f39347.sql
 - BLOCO 9 — Aceite e fechamento (etapas 93–100)
@@ -435,28 +433,26 @@
 - check-pwa-metatags.unit.mjs
 - scripts/db-audit — auditores de banco
 - mudou-conteudo.mjs
-- WebVitalsProducao.tsx
+- AddressAutocomplete.test.tsx
 - sparkline.tsx
+- escritaUapi.ts
 - auth.test.ts
-- despacho-alerta.test.ts
 - 20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql
 - 20251226000002_create_audit_log.sql
 - 20260712221144_f9eda2dc-4805-4cce-b99b-e3d2826ca6cb.sql
 - 20261122090000_cache_system_backend.sql
-- lazyWithRetry
 - Processo de incidentes e post-mortem — Lalamove V2
 - Links canônicos (deep-link de fora da app)
+- Lalamove V2 — Análise Exaustiva e Plano de Integração Completo
 - Auditoria: ledger de migrations × schema real (2026-11-22)
-- Auditoria B — Edge Functions × código (05/12/2026)
 - Auditoria de integrações externas — Lalamove V2 (05/12/2026)
 - 🎨 Sistema de Design
 - 🧩 Componentes UI (shadcn/ui + Custom)
 - 13. Segurança Avançada
 - 5. Gestão de Motoristas
+- 📝 Logger
 - P-05 — E2E autenticado (RBAC e MFA) nunca roda na CI
 - P-12-analise-funcionalidades-planejadas.md
-- PasswordStrengthIndicator.tsx
-- Bloco 1 — Contrato Lalamove ⇄ Zapp (11–20)
 - Causa raiz: O servidor acredita no que o próprio solicitante manda sobre identidade, poder e destino
 - Causa raiz: Valor de maquete deixado no código e apresentado como medição real
 - Causa raiz: As regras de envio de mensagem ficaram espalhadas por cada caminho, em vez de um único ponto de saída
@@ -465,22 +461,31 @@
 - re
 - sw.js
 - 📊 Diagramas de Fluxo
+- lint-ratchet.unit.mjs
 - publish.sh
 - `scripts/uapi-collector/` — coletor do snapshot UAPI da Lalamove
+- ObservadorFalso
 - ipValidation.ts
+- session-health.ts
+- assignedDriver.ts
 - 20261123150000_cache_refresh_log_restaurado.sql
 - 20261214090000_espelho_cadastros_singu.sql
 - compilerOptions
 - 14. Checklist de go-live
-- 8. Plano de integração completo
-- Auditoria de órfãos de `src/` — 17/12/2026
+- 2. Estado real em produção (evidência, 21/11/2026)
+- lalamoveValidation.ts
+- Auditoria de validação — 21/11/2026
 - Matriz edge function x tabela
+- Como adicionar um provedor de mapa (HERE, TomTom, …)
+- Fronteira Lalamove V2 ⇄ Zapp Web V2 na mensageria
 - 11. Métricas e Analytics
 - 4. Gestão de Pedidos
 - 6. Sistema de Screening e Risco
 - 7. Fila de Aprovações
 - 9. Rastreamento e Mapas
+- LGPD na mensageria (etapa 142)
 - Reconciliação ledger × schema × repo — 2026-11-21
+- Ordem de execução do backlog
 - P-13-comment-on-table-faltantes.md
 - Causa raiz: Botão que confirma sucesso sem executar a ação
 - Backend — edges Lalamove
@@ -490,6 +495,7 @@
 - useContractVersionUsageMonthly.ts
 - motion.ts
 - mensagem.test.ts
+- statement-items.ts
 - contract-catch-scope.test.ts
 - 20251226000001_create_system_logs.sql
 - 20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql
@@ -506,33 +512,31 @@
 - 20261217234500_agenda_limpeza_desafio_passkey.sql
 - public.process_job_queue
 - Plano Mapbox × Lalamove V2 — 100 etapas com checklists (21/11/2026)
+- code
 - ECC for Codex CLI
+- 12. Matriz de melhorias pré-produção por camada
+- 13. Pilar UAPI — emulação da sessão logada do portal (`br-uapi.lalamove.com`)
 - 4. Inventário micro do repositório (`adm01-debug/Lalamove_V2`, `main` @ `18c9d83`)
 - Auditoria das PRs fechadas sem merge — 2026-11-21 (byte a byte)
-- Fechamento 17/12/2026 — o que a sessão fechou, o que continua aberto
 - Pipeline de deploy das edge functions — 2026-11
 - 10. Roteiro de 30 etapas
 - 12. Integrações Externas
 - 8. Incidentes
 - Linha de base de regressão — Lalamove V2
 - P-04 · Roque de JWT_SECRET no painel Supabase (rotação)
+- P-05-snapshot-banco-nao-gerado.md
 - P-17 · 8 migrations das PRs #846/#847/#849/#854 — resolvido (2 colisões de versão)
 - Interface — painéis e relatórios
+- failover.test.ts
 - PULL_REQUEST_TEMPLATE.md
 - Workflows n8n — Lalamove × Bitrix24
 - overrides
 - 20260306004012_acbbc4a1-3054-4255-8915-cfee02487a00.sql
 - 20261219090000_user_preferences.sql
 - dry-run-plan.mjs
-- select-star.test.mjs
-- is_caller_source
-- aguardandoOperador.ts
 - FakeBroadcastChannel
 - GeocodingRouteTabs.test.tsx
-- prefetchCobertura.test.ts
-- reportData.test.ts
-- error-codes-usage.test.ts
-- alert-rule.ts
+- statement-history.ts
 - public.geo_blocks
 - 20260306010726_5cbbb02c-7796-45ef-8cc4-ba1187998111.sql
 - 20260315150331_b9c9e775-0e56-4fe5-a8ff-37e807a3436b.sql
@@ -551,7 +555,8 @@
 - 20261219093000_web_vitals.sql
 - public.monitor_stale_active_orders
 - 20251224183135_7bee6f7f-f6a0-4c50-8a8e-e08a57ff2b25.sql
-- 🔗 Integrações Externas
+- 5. Catálogo exaustivo de endpoints do sistema original e cobertura real
+- 7. Lado n8n + Bitrix24 (SPA 1690)
 - Integrações Lalamove × Bitrix24 × n8n
 - P-01-rls-query-telemetria-grant-only.md
 - P-02-app-mobile-motoristas.md
@@ -569,14 +574,16 @@
 - public.check_network_access
 - 20260723174146_a04919d9-4e74-4dd7-bf64-b65d78a91dea.sql
 - 20260723174310_cda85f06-6820-474f-ba32-909ff8ce703d.sql
-- UapiSessionRequired.test.tsx
 - 🧩 Componentes
 - 🔗 Integrações
 - lovable/index.ts
 - pg
+- result
 - Cenarios de carga (item 706 / AT-28)
 - scripts/qa — contraste WCAG e tipografia
 - restore-drill-stub.sql
+- builder
+- import-status.ts
 - remetente-visivel.test.ts
 - 20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql
 - 20260516112923_4931320e-6f67-4667-8eae-490bb7d9564c.sql
@@ -597,6 +604,7 @@
 - Pendências do dono — Lalamove V2
 - Regras de domínio que o código não deixa óbvio — referência para agentes
 - Migrations descartadas por PRs fechadas — triagem e aplicação (2026-12-09)
+- Metodologia aplicada (3 filtros, em ordem)
 - 🎯 Resumo de Tecnologias
 - 🛠️ Stack Tecnológico
 - 2. Autenticação e segurança
@@ -605,7 +613,6 @@
 - P-07-security-definer-search-path.md
 - P-11-mfa-webauthn.md
 - Interface — administração
-- Causa raiz: O que está desenhado no mapa e nos painéis não é reconciliado com o que mudou
 - public.prune_tracking_events_partitions
 - 20260513180724_3f8df4ed-2b79-4254-a66e-c07ac0297cfe.sql
 - public.contacts
@@ -618,6 +625,7 @@
 - scripts/legacy — scripts avulsos de sessões antigas (arquivados, não apagados)
 - scripts/lib — infraestrutura compartilhada dos scripts
 - redact
+- proximoDaFila
 - GeoGatewayError
 - RolesPage.permissions.test.tsx
 - 20260315165451_86aebbac-da62-421e-b90c-59196d72b2da.sql
@@ -653,6 +661,7 @@
 - scripts/docs — guarda da documentação e do Realtime
 - restore-drill.sh
 - uapi-collector/run.sh
+- .then
 - public.password_reset_requests
 - public.orders_operator_view
 - public.orders_operator_view
@@ -783,365 +792,365 @@
   docs/qa/04-PLANO.md → e2e/helpers/auth.ts
 - `5.1 REST API v3 (`https://rest.lalamove.com`, sandbox `https://rest.sandbox.lalamove.com`)` --references--> `item()`  [INFERRED]
   docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md → scripts/ci/check-quarantine.unit.mjs
-- `Secret necessário` --references--> `banco()`  [INFERRED]
-  docs/BACKUP_E_RESTORE.md → scripts/ci/check-tipos-vs-banco.unit.mjs
+- `Estado (2026-11-21)` --references--> `banco()`  [INFERRED]
+  docs/pendencias/P-05-snapshot-banco-nao-gerado.md → scripts/ci/check-tipos-vs-banco.unit.mjs
 
 ## Import Cycles
 - None detected.
 
-## Communities (969 total, 354 thin omitted)
+## Communities (979 total, 358 thin omitted)
 
-### Community 0 - "lucide-react"
-Cohesion: 0.04
-Nodes (141): 7. Estados de loading / erro / vazio (amostra), lucide-react, recharts, sonner, ForgotPasswordPage, ContractVersionMonthlyTrend(), formatMonth(), RANGE_OPTIONS (+133 more)
-
-### Community 1 - "cn"
+### Community 0 - "cn"
 Cohesion: 0.02
-Nodes (162): Dashboard, framer-motion, @radix-ui/react-accordion, @radix-ui/react-dialog, ApprovalsPage, HeatmapPage, PerformanceDashboardPage, CardInner() (+154 more)
+Nodes (178): 9 — [F][D] Desligar o auto-cadastro (D3), Dashboard, @radix-ui/react-accordion, @radix-ui/react-dialog, vaul, CacheMonitoringPage, DashboardRedesigned, OrdersPage (+170 more)
 
-### Community 2 - "contract.ts"
+### Community 1 - "contract.ts"
 Cohesion: 0.03
-Nodes (144): RFC-7234, RFC-8594, Componentes, 33 — [T] Invariantes do formato único e do versionamento, 44 — [E] Documentação dos contratos atualizada, 21 — Esqueleto da edge `supabase/functions/geo-gateway/index.ts`, Etapa 107 — Cada uma das cinco funcoes responde erro num formato diferente, e so um deles o front sabe ler, Etapa 206 — `geo-admin` ficou fora do registro de contratos, mas o doc afirma "26 de 26 Edge Functions com entrada validada" (+136 more)
+Nodes (141): RFC-7234, RFC-8594, Componentes, 33 — [T] Invariantes do formato único e do versionamento, 44 — [E] Documentação dos contratos atualizada, 21 — Esqueleto da edge `supabase/functions/geo-gateway/index.ts`, 38 — Address Validation (D7: desligado, pronto para ligar) ✅, Etapa 107 — Cada uma das cinco funcoes responde erro num formato diferente, e so um deles o front sabe ler (+133 more)
 
-### Community 3 - "@tanstack/react-query"
-Cohesion: 0.02
-Nodes (99): Etapa 201 — O logout promete limpar as preferências da sessão anterior mas apaga apenas 2 de ~8 chaves, @tanstack/react-query, filtro(), mockedFrom, mockedGetUser, FakeChannel, realtime, mockUseAuth (+91 more)
+### Community 2 - "lucide-react"
+Cohesion: 0.05
+Nodes (96): framer-motion, lucide-react, react-i18next, sonner, zod, BulkActionsBarProps, impactConfig, PredictiveAlertsProps (+88 more)
 
-### Community 4 - "vitest"
+### Community 3 - "vitest"
 Cohesion: 0.02
 Nodes (55): @testing-library/react, vitest, estado, mockFetch, toastMock, writeText, base, useDriverIncidents (+47 more)
 
+### Community 4 - "@tanstack/react-query"
+Cohesion: 0.03
+Nodes (81): 10. Regras de negócio — mapa de onde cada uma vive, Etapa 201 — O logout promete limpar as preferências da sessão anterior mas apaga apenas 2 de ~8 chaves, @tanstack/react-query, EMPTY_TRAILS, TrailPoint, mockRpc, mockedFrom, mockedGetUser (+73 more)
+
 ### Community 5 - "send-notification/index.ts"
 Cohesion: 0.03
-Nodes (116): 12.1 Segurança e segredos, 53 — Função `geo_evaluate_events()` (corpo do trigger da etapa 20), 54 — `DRIVER_APPROACHING_PICKUP` (D4), 55 — `DRIVER_ARRIVED_PICKUP`, 56 — Aviso também para a equipe interna, 57 — `DRIVER_APPROACHING_DELIVERY` / `DRIVER_ARRIVED_DELIVERY` (D5), 58 — Janela de horário (D3), 59 — Resolução do destinatário (D1) (+108 more)
+Nodes (109): 53 — Função `geo_evaluate_events()` (corpo do trigger da etapa 20), 54 — `DRIVER_APPROACHING_PICKUP` (D4), 55 — `DRIVER_ARRIVED_PICKUP`, 56 — Aviso também para a equipe interna, 57 — `DRIVER_APPROACHING_DELIVERY` / `DRIVER_ARRIVED_DELIVERY` (D5), 58 — Janela de horário (D3), 59 — Resolução do destinatário (D1), 60 — Opt-out e dedup (+101 more)
 
 ### Community 6 - "react"
-Cohesion: 0.03
-Nodes (95): react, react-i18next, MapToolsPage, SettingsPage, AlertsHeaderProps, PermissionGate(), PermissionGateProps, statusConfig (+87 more)
-
-### Community 7 - "Order"
-Cohesion: 0.03
-Nodes (99): 141 — [F] Formatação única de moeda e data, 167 — [F] Quebrar `OrderDetailModal` (1016 linhas) — ✅, ContractVersionUsagePanel(), AlertsDetailDialogProps, BatchActionsToolbarProps, BadgeVariant, buildOpenAlertsByOrder(), OpenAlertsByOrder (+91 more)
-
-### Community 8 - "lalamove-api/index.ts"
-Cohesion: 0.03
-Nodes (92): 2.1 docs/LALAMOVE_MASTER_ANALYSIS.md (roteiro de 30 etapas), 5. [média] 23 arquivos de teste conferem o texto do código-fonte em vez de executá-lo, B-023 — Telemetria de quota da Lalamove lê o header sem o sufixo de endpoint: `lalamove_rate_limits` sempre nulo e o alerta de quota crítica nunca dispara, Etapa 029 — `cancel` devolve HTTP 204 com corpo JSON: o pedido é cancelado na Lalamove e a tela recebe erro, Etapa 066 — Cancelamento de pedido sempre responde erro 500: a resposta e montada com HTTP 204 e corpo JSON, o que o runtime proibe, Etapa 073 — `priority-fee` grava a taxa e o histórico sem checar se a Lalamove aceitou, Etapa 116 — O health check da Lalamove chama endpoint e autenticação que não existem no contrato v3 — resultado é sempre "degraded", Etapa 205 — Telemetria de quota da Lalamove lê o header sem o sufixo de endpoint: `lalamove_rate_limits` sempre nulo e o alerta de quota crítica nunca dispara (+84 more)
-
-### Community 9 - "ContactsPage.tsx"
 Cohesion: 0.06
-Nodes (76): 118 — [F] Barra de progresso do wizard com rótulos, 134 — [F] Importação de CSV como fluxo de 4 passos, EvaluationsPage, alertIcons, severityStyles, BulkActionsProps, DriverProfileModalProps, TabContentProps (+68 more)
+Nodes (84): 118 — [F] Barra de progresso do wizard com rótulos, 134 — [F] Importação de CSV como fluxo de 4 passos, react, EvaluationsPage, alertIcons, severityStyles, BulkActionsProps, ImportWizardProps (+76 more)
 
-### Community 10 - "ref_node_fs"
-Cohesion: 0.02
-Nodes (62): ref_node_fs, ref_node_path, executar(), FERRAMENTAS, main(), maisNova(), piso(), RAIZ (+54 more)
-
-### Community 11 - "AppLayout"
-Cohesion: 0.02
-Nodes (107): 128 — [x] [F] `aria-live` para toasts e loaders, 144 — [F] Grids com breakpoints, 101 — [F] Barra de progresso com `role="progressbar"` acessível, 102 — [F] Skip links para as três regiões, 104 — [F] Landmarks corretos e únicos, 105 — [F] Ordem de foco segue a ordem visual no mobile, 106 — [F] Foco preso corretamente em gaveta e modal, 107 — [F] `aria-expanded` nas categorias colapsáveis (+99 more)
-
-### Community 12 - "drivers.ts"
-Cohesion: 0.04
-Nodes (90): 66 — [F] Aprovação de motorista atômica com feedback ✅, Etapa 189 — Blacklist e Whitelist de motorista executam no primeiro clique, sem confirmação e sem desfazer, Etapa 190 — Decisão de aprovação de motorista não checa o status atual: duas abas sobrescrevem uma à outra, Etapa 222 — Fila de aprovações é cortada em 50 itens sem paginação enquanto o contador mostra o total, CardInnerProps, SwipeableApprovalCardProps, ApprovalQueueProps, defaultFilters (+82 more)
-
-### Community 13 - "ref_node_assert"
+### Community 7 - "lalamove-api/index.ts"
 Cohesion: 0.03
-Nodes (66): ref_node_assert, ref_node_os, ref_node_readline, ref_node_test, AQUI, fixture(), preparar(), SCRIPT (+58 more)
+Nodes (97): 6. Divergências e bugs encontrados, 2.1 docs/LALAMOVE_MASTER_ANALYSIS.md (roteiro de 30 etapas), 5. [média] 23 arquivos de teste conferem o texto do código-fonte em vez de executá-lo, B-023 — Telemetria de quota da Lalamove lê o header sem o sufixo de endpoint: `lalamove_rate_limits` sempre nulo e o alerta de quota crítica nunca dispara, Etapa 029 — `cancel` devolve HTTP 204 com corpo JSON: o pedido é cancelado na Lalamove e a tela recebe erro, Etapa 066 — Cancelamento de pedido sempre responde erro 500: a resposta e montada com HTTP 204 e corpo JSON, o que o runtime proibe, Etapa 073 — `priority-fee` grava a taxa e o histórico sem checar se a Lalamove aceitou, Etapa 116 — O health check da Lalamove chama endpoint e autenticação que não existem no contrato v3 — resultado é sempre "degraded" (+89 more)
 
-### Community 14 - "job-worker/index.ts"
+### Community 8 - "App.tsx"
+Cohesion: 0.03
+Nodes (103): 7. Estados de loading / erro / vazio (amostra), AdminTelemetriaPage, AdvancedReportsPage, AlertConfigurationsPage, AnalyticsDashboardPage, ApprovalsPage, AuthPage, Bitrix24Page (+95 more)
+
+### Community 9 - "NewOrderDialog"
+Cohesion: 0.02
+Nodes (128): Adicionado, Resumo, 163 — [C] `tsconfig` estrito de verdade, 87 — [F] `framer-motion` fora do bundle inicial, 100 — [F] Anúncio da troca de rota em `aria-live`, 101 — [F] Barra de progresso com `role="progressbar"` acessível, 102 — [F] Skip links para as três regiões, 103 — [F] `SkipLink` sem `scrollIntoView` suave forçado (+120 more)
+
+### Community 10 - "Order"
+Cohesion: 0.04
+Nodes (90): 141 — [F] Formatação única de moeda e data, 167 — [F] Quebrar `OrderDetailModal` (1016 linhas) — ✅, ContractVersionUsagePanel(), BatchActionsToolbarProps, BadgeVariant, buildOpenAlertsByOrder(), OpenAlertsByOrder, OrdersTableProps (+82 more)
+
+### Community 11 - "ref_node_fs"
+Cohesion: 0.02
+Nodes (57): ref_node_fs, ref_node_path, main(), mapsPublicados(), DESTINO, FONTE, RAIZ, silencioso (+49 more)
+
+### Community 12 - "ref_node_assert"
+Cohesion: 0.03
+Nodes (75): ref_node_assert, ref_node_os, ref_node_readline, ref_node_test, fixture(), GERADOR, out, root (+67 more)
+
+### Community 13 - "utils.ts"
+Cohesion: 0.04
+Nodes (80): SettingsPage, AdvancedFiltersProps, vehicleOptions, StaticMapImage(), StaticMapImageProps, NotificationPreferences(), NotificationPreferencesProps, priorityConfig (+72 more)
+
+### Community 14 - "drivers.ts"
+Cohesion: 0.04
+Nodes (86): 152 — [F] Desfazer em ações de lote, 66 — [F] Aprovação de motorista atômica com feedback ✅, Etapa 189 — Blacklist e Whitelist de motorista executam no primeiro clique, sem confirmação e sem desfazer, Etapa 190 — Decisão de aprovação de motorista não checa o status atual: duas abas sobrescrevem uma à outra, Etapa 222 — Fila de aprovações é cortada em 50 itens sem paginação enquanto o contador mostra o total, defaultFilters, DriverFilters, useUndoableAction() (+78 more)
+
+### Community 15 - "PasswordResetApprovalsPage.tsx"
+Cohesion: 0.06
+Nodes (68): recharts, ContractVersionMonthlyTrend(), formatMonth(), RANGE_OPTIONS, PageHeaderProps, QueryState(), QueryStateProps, Skeleton (+60 more)
+
+### Community 16 - "AppLayout.tsx"
+Cohesion: 0.05
+Nodes (68): Botão Voltar e histórico, Carregamento da rota, planejado_nao_iniciado (378), Candidatos de front que só existiam nas refs (13/12), Candidatos de front que só existiam nas refs (13/12), 97 — [F] Prefetch de rotas prováveis, 12 — [F] `useNavigationHistory()` — histórico próprio da app, 167 — [F] Eventos mínimos instrumentados (+60 more)
+
+### Community 17 - "job-worker/index.ts"
 Cohesion: 0.04
 Nodes (80): 43 — Edge `geo-route-planner` (ou action interna do `job-worker`) ✅, 44 — Recalcular rota quando sai do caminho ✅, 45 — Função SQL `geo_update_route_metrics()` ✅, 46 — Avanço de parada ✅, 47 — ETA por Route Matrix ✅, 48 — Cadência de ETA controlada por custo (D9) ✅, 49 — Trânsito (Pro) só quando importa ✅, 50 — `ETA_DELAY` (+72 more)
 
-### Community 15 - "ref_https"
+### Community 18 - "ref_https"
 Cohesion: 0.03
-Nodes (45): ref_https, CACHE, comCache(), limparCache(), classifyLalamoveStatus(), checkLalamove(), AvaliacaoParaFila, destinoDaAvaliacao (+37 more)
+Nodes (46): ref_https, CACHE, comCache(), limparCache(), classifyLalamoveStatus(), checkLalamove(), AvaliacaoParaFila, destinoDaAvaliacao (+38 more)
 
-### Community 16 - "useAuth"
-Cohesion: 0.03
-Nodes (76): Decisão, Comandos, Grafo de código (graphify) — detalhes, Mapa do repositório — referência para agentes, Mapa rápido, Onde olhar primeiro, 9. [média] Hooks de autenticação e operação com 0% de cobertura, Resolvidos — PR #125 (squash `53b286b`) (+68 more)
+### Community 19 - "ProfilePage.tsx"
+Cohesion: 0.06
+Nodes (59): ADR-0006, date-fns, RiskRulesPage, formatBucketTime(), getBucketMs(), Props, TelemetryCharts(), TelemetryRow (+51 more)
 
-### Community 17 - "react-router-dom"
+### Community 20 - "react-router-dom"
 Cohesion: 0.05
-Nodes (58): 11 — [F] `useRouteMeta()` — hook único de leitura, react-router-dom, appSrc, atalhosComRotaValida(), BreadcrumbItem, FavoritePage, getFavoritePages(), getRecentPages() (+50 more)
+Nodes (54): react-router-dom, atalhosComRotaValida(), BreadcrumbItem, FavoritePage, getFavoritePages(), getRecentPages(), isFavorite(), PageQuickAction (+46 more)
 
-### Community 18 - "lalamove-webhook/index.ts"
+### Community 21 - "useRealtimeSubscriptions.ts"
 Cohesion: 0.04
-Nodes (68): implementado_errado (57), 65 — Consertar os chamadores de `send-notification`, 66 — `send-notification`: destinatários por pedido, 70 — Agendar `check-driver-alerts` e `escalate-alerts`, 71 — `alert_configurations` dos novos tipos, 72 — UI de configuração dos novos alertas, 74 — Teste ponta a ponta de notificação, BLOCO 6 — Notificações (etapas 65–74) (+60 more)
+Nodes (66): 5.3 Hooks exportados nunca chamados (38 mortos de fato + 1 transitivo), 77 — [F] `useQuery` com `isError` visível em todas as páginas, Etapa 085 — Canal realtime compartilhado por tópico: desmontar uma tela mata o tempo real de todas as outras (alerta crítico para de aparecer), QuietHoursConfig(), TypePreferencesConfig(), NOTIFICATION_TYPES, getQuietHours(), isInQuietHours() (+58 more)
 
-### Community 19 - "4. Componentes, hooks, libs e estado — **revisado**"
-Cohesion: 0.05
-Nodes (86): [0.9.0] - 2025-06-19, Adicionado, Adicionado, Adicionado, Melhorado, Rastreamento, fila de jobs e cache, 11. Achados novos (2ª rodada — front, IDs, notificações, fila, ledger), O que está bem feito e deve ser preservado (+78 more)
+### Community 22 - "lalamove-webhook/index.ts"
+Cohesion: 0.04
+Nodes (62): 4. Cancelamento pelo operador não avisa o motorista nem gera alerta (alta), 65 — Consertar os chamadores de `send-notification`, Etapa 048 — llm-wh: o proxy de webhook quebra a assinatura v3 da Lalamove — todo evento repassado por ele é recusado com 401, Etapa 186 — Webhook da Lalamove: só o HMAC é testado; mapeamento de status, replay e idempotência não têm teste e o arquivo não exporta nada, Validação HMAC, apiKeyConfere(), apiKeyEsperada(), DRIVER_AUTO_EVALUATION_FLAG (+54 more)
 
-### Community 20 - "notify-driver.ts"
-Cohesion: 0.05
-Nodes (80): 108 — [x] M8 Cancelamento, 128 — [x] Opt-out por SMS, 1. Estado real em 22/11/2026 (o ponto de partida), 88 — [x] Roteador evento → papel, 93 — [x] Horário de silêncio por papel (Z9), avisarMotorista(), SendOptions, ChannelSenders (+72 more)
-
-### Community 21 - "Sidebar.tsx"
-Cohesion: 0.05
-Nodes (63): Layout, menu e preferências, Sincronia entre abas, 126 — [F] Skip-link e landmarks, 171 — [F] Unificar funcionalidades duplicadas — ✅ (4 unificadas, 1 par não era duplicação), 87 — [F] `framer-motion` fora do bundle inicial, 97 — [F] Prefetch de rotas prováveis, 191 — [T] Testes unitários dos componentes de navegação, 52 — [F] Um único `isActive` compartilhado (+55 more)
-
-### Community 22 - "schemas.ts"
+### Community 23 - "schemas.ts"
 Cohesion: 0.03
 Nodes (75): CasoFixture, DESTINO, montarCasos(), serializar(), base, EMPTY_VALUE, FieldCase, VALID_PAYLOADS (+67 more)
 
-### Community 23 - "lalamove-uapi/index.ts"
-Cohesion: 0.05
-Nodes (62): buildUapiRefreshRequest(), parseUapiRefreshResponse(), UAPI_HEADERS, UapiRefreshRequest, UapiRefreshResult, ACOES_NA_FILA, Db, enfileirarEscrita() (+54 more)
+### Community 24 - "4. Componentes, hooks, libs e estado — **revisado**"
+Cohesion: 0.04
+Nodes (68): Decisão, 19. Lockout só no cliente (alta) — já catalogado, 20. Fila de reset sem produtor; "esqueci a senha" contorna a aprovação (media) — já catalogado, Fluxo 5 — Login → lockout → MFA → reset de senha → aprovação de reset, 9. [média] Hooks de autenticação e operação com 0% de cobertura, Resolvidos — PR #125 (squash `53b286b`), 182 — [x] [T] Testes de autenticação e RBAC, 4. Componentes, hooks, libs e estado — **revisado** (+60 more)
 
-### Community 24 - "planejado_nao_iniciado (378)"
+### Community 25 - "notify-driver.ts"
 Cohesion: 0.05
-Nodes (52): Carregamento da rota, planejado_nao_iniciado (378), Candidatos de front que só existiam nas refs (13/12), Candidatos de front que só existiam nas refs (13/12), 167 — [F] Eventos mínimos instrumentados, 63 — [F] Suspense por rota com skeleton da própria tela, SuspenseWrapper(), ContextoVoltarBloqueado (+44 more)
+Nodes (75): 103 — [x] M3 Localização e contato, 126 — [L] Edge `sms-callback`, 90 — [x] Fallback temporizado, avisarMotorista(), SendOptions, ChannelSenders, DispatchAttempt, dispatchDriverMessage() (+67 more)
 
-### Community 25 - "ledger.ts"
-Cohesion: 0.05
-Nodes (64): 12.3 Edge functions, Contratos de corpo opcional, Entrada mesclada: query + corpo (`lalamove-api`, `lalamove-uapi`), `job-worker`: contrato de envelope, regras de negócio dentro do worker, Onde o contrato roda em relação à autenticação, Status de integração, 6. Integrações planejadas pela metade, 5. Riscos e o que fazer com cada um (+56 more)
-
-### Community 26 - "mapbox.ts"
+### Community 26 - "Sidebar.tsx"
 Cohesion: 0.06
-Nodes (46): Orçamento e consumo, Call, FIXTURES, Call, RETRIEVE, SUGGEST, decodePolyline(), encodePolyline() (+38 more)
+Nodes (57): Sincronia entre abas, 126 — [F] Skip-link e landmarks, 171 — [F] Unificar funcionalidades duplicadas — ✅ (4 unificadas, 1 par não era duplicação), 196 — [F] Remover o código morto de navegação, 52 — [F] Um único `isActive` compartilhado, 55 — [F] `aria-current` só pelo React, sem varredura de DOM, 83 — [F] Tokens de navegação, 87 — [F] Micro-interação de clique com retorno imediato (+49 more)
 
-### Community 27 - "button.tsx"
-Cohesion: 0.08
-Nodes (51): ADR-0006, ProgressoLote, ResumoLote, LiveMapControlBarProps, MapSettingsPanelProps, ChangeDriverBox(), EditOrderBox(), FleetActionsBox() (+43 more)
-
-### Community 28 - "bitrix24-spa-sync/index.ts"
+### Community 27 - "ledger.ts"
 Cohesion: 0.05
-Nodes (63): 4. Falhas de segurança, 3. Decisões do dono (D1–D8), 14 — [Z][L] Códigos de erro estáveis, Onda 1 — Segurança e risco de perda de dado, RoleRow, Autorizacao, baseDoWebhook(), BitrixTokens (+55 more)
+Nodes (63): 12.3 Edge functions, Contratos de corpo opcional, Entrada mesclada: query + corpo (`lalamove-api`, `lalamove-uapi`), `job-worker`: contrato de envelope, regras de negócio dentro do worker, Onde o contrato roda em relação à autenticação, Status de integração, 5. Riscos e o que fazer com cada um, Fase 2 — Ligar a ponte (2 PRs + 1 secret, Promo Supply) (+55 more)
 
-### Community 29 - "AlertsPage.tsx"
+### Community 28 - "register-migration.mjs"
+Cohesion: 0.04
+Nodes (57): ref_node_crypto, canon(), committed, fresh, isSortedUniqueStrings(), METADADOS, valid(), commitado (+49 more)
+
+### Community 29 - "useTheme.ts"
 Cohesion: 0.05
-Nodes (57): Alertas e notificações, 169 — [F] Quebrar `MapsSettingsPage` (963), `AdvancedReportsPage` (749), `AlertsPage` (601), `useAdvancedReports` (538) — ✅, AlertsPage, AlertGroupHeader(), AlertGroupHeaderProps, AlertListItem, AlertListItemProps, AlertsToolbar() (+49 more)
+Nodes (59): 144 — [F] Grids com breakpoints, 112 — [F] Preferência de tamanho de fonte da app, 75 — [F] Preferência de usuário "reduzir animações" aplicada de verdade, A-011 — Registro de dispositivo e alerta de "novo acesso" gravam sempre IP 0.0.0.0, vindo do cliente, B-019 — O logout promete limpar as preferências da sessão anterior mas apaga apenas 2 de ~8 chaves, Hooks e estado — auth, permissão e infra, M-085 — Fila de jobs: "Deletar" e "Processar fila" não fazem nada mas confirmam sucesso, e o filtro de status ignora as avaliações, M-119 — Tema agendado só funciona enquanto a tela de preferências está aberta: dois hooks de tema disputam a mesma classe com chaves diferentes (+51 more)
 
-### Community 30 - "MobileBottomNav.tsx"
-Cohesion: 0.05
-Nodes (58): 48 — [F] Hierarquia de papéis numa única fonte ✅, A-021 — UI concede acesso por papel já expirado (front-end ignora expires_at que o banco respeita), A-022 — requireMFA cobre 7 de 49 rotas e deixa de fora exatamente as que concedem privilégio (/roles, /permissions, /ip-whitelist), B-018 — Cache de permissões e de dados administrativos sobrevive à troca de usuário quando a sessão cai sem signOut explícito, Causa raiz: Controle de acesso existe só na tela, em três listas paralelas, e decide até quando não sabe a resposta, M-084 — Falha transitória na RPC de permissões tranca o usuário em /unauthorized até recarregar a página, M-086 — Gate de MFA abre quando a consulta de nível de autenticação falha, M-100 — /reset-password aceita qualquer sessão ativa, não só o link de recuperação — troca de senha sem pedir a senha atual (+50 more)
+### Community 30 - "DriversPage.tsx"
+Cohesion: 0.04
+Nodes (62): fuse.js, DriversPage, MetricsPage, AdvancedFilters(), BulkActions(), SelectAllHeader(), DriverProfileModalProps, statusConfig (+54 more)
 
-### Community 31 - "App.tsx"
-Cohesion: 0.03
-Nodes (66): zod, AdminTelemetriaPage, AdvancedReportsPage, AlertConfigurationsPage, AnalyticsDashboardPage, AuthPage, Bitrix24Page, ContactsPage (+58 more)
-
-### Community 32 - "gerar.mjs"
+### Community 31 - "gerar.mjs"
 Cohesion: 0.03
 Nodes (64): AGG_KEYS, aliasesByBase, ALL, allDocs, ambiguos, args, banco, bancoOut (+56 more)
 
-### Community 33 - "generate.py"
-Cohesion: 0.08
-Nodes (74): collections, hashlib, analyze_code_file(), balanced(), build_access(), build_audit(), build_dataflow(), chain() (+66 more)
+### Community 32 - "Onda 1 — Segurança e risco de perda de dado"
+Cohesion: 0.04
+Nodes (56): 12.1 Segurança e segredos, 13.3 Arquitetura: UAPI Session Worker (a "API que emula o sistema logado"), 8. Plano de integração completo, Fase 0 — Conter o risco e provar o contrato (sem mexer em fluxo de negócio), Fase 2 — REST v3 correto de ponta a ponta (`lalamove-api`), Fase 3 — Webhook v3 correto (`lalamove-webhook`), Fase 4 — UAPI com um único dono de token, Fase 6 — Bitrix24 (SPA 1690) e n8n sobre o backend único (+48 more)
 
-### Community 34 - "useRealtimeSubscriptions.ts"
+### Community 33 - "test-notification/index.ts"
 Cohesion: 0.05
-Nodes (58): 5.3 Hooks exportados nunca chamados (38 mortos de fato + 1 transitivo), Etapa 085 — Canal realtime compartilhado por tópico: desmontar uma tela mata o tempo real de todas as outras (alerta crítico para de aparecer), QuietHoursConfig(), TypePreferencesConfig(), NOTIFICATION_TYPES, getQuietHours(), isInQuietHours(), QUIET_HOURS_KEY (+50 more)
+Nodes (48): 19 — [Z][L] Testes de contrato compartilhados, 86 — [L] Canal Zapp completo, EnvReader, WHATSAPP_TEST_MISSING_CONFIG, whatsAppTestSender, actionForErrorCode(), circuitoAberto(), circuitoZapp (+40 more)
 
-### Community 35 - "syncOrderToDatabase"
+### Community 34 - "lalamove.ts"
 Cohesion: 0.04
-Nodes (54): 6. Divergências e bugs encontrados, Como repetir, Conferência de pedidos novos em produção, De onde vêm os telefones, Inventário de telefones de motorista — produção 2026-12-19, Resumo, 2.2 docs/LALAMOVE_FAILURE_SIMULATION.md (31 cenários), 12. Sync/import não grava `actual_delivery` nem roda efeitos (media) (+46 more)
+Nodes (64): iconeDoVeiculo(), statusConfig, vehicleIcons, StatusTimeline(), extractCityServices(), hasAssignedDriver(), isCancellationSuccess(), isTerminalStatus() (+56 more)
 
-### Community 36 - "IncidentsPage.tsx"
-Cohesion: 0.04
-Nodes (54): 163 — [T] Testes de estado na URL, date-fns, fuse.js, IncidentsPage, MetricsPage, HistoryTab(), OverviewTab(), PerformanceTab() (+46 more)
+### Community 35 - "24. Recebido um evento do GitHub — 2026-12-14T01:33:51Z"
+Cohesion: 0.05
+Nodes (65): [0.6.0] - 2025-06-16, Adicionado, Melhorado, O que foi ligado, 24. Recebido um evento do GitHub — 2026-12-14T01:33:51Z, 8. Recebido um evento do GitHub — 2026-12-14T01:01:56Z, 3. Funcionalidades perdidas (A): o que foi religado, iniciado_abandonado (25) (+57 more)
 
-### Community 37 - "useMapMarkers.ts"
+### Community 36 - "useMapMarkers.ts"
 Cohesion: 0.07
-Nodes (45): 12 — [F] `window.open` sempre com `noopener,noreferrer`, M-070 — Traçado de rota fica no mapa para sempre depois que o pedido sai do rastreamento, Etapa 152 — Traçado de rota fica no mapa para sempre depois que o pedido sai do rastreamento, mapbox-gl, isLiveMap(), LayerRemover, removeMarker(), removePointMarkersFor() (+37 more)
+Nodes (48): Causa raiz: O que está desenhado no mapa e nos painéis não é reconciliado com o que mudou, M-069 — Abrir o painel de configurações do mapa zera os limiares de alerta que o operador acabou de ajustar, M-070 — Traçado de rota fica no mapa para sempre depois que o pedido sai do rastreamento, M-108 — useTrackingHistory sem proteção contra resposta atrasada: histórico de um motorista pode sobrescrever o de outro, M-110 — Balão de informações do motorista fecha sozinho a cada ciclo de atualização, Etapa 152 — Traçado de rota fica no mapa para sempre depois que o pedido sai do rastreamento, mapbox-gl, isLiveMap() (+40 more)
 
-### Community 38 - "types/index.ts"
-Cohesion: 0.05
-Nodes (54): 176 — [F] Tipos únicos a partir de `types.ts`, DashboardHeroSectionProps, UltimaAvaliacao(), EvaluationRow, fetchDriverEvaluations(), fetchLatestEvaluation(), mapRow(), useLatestDriverEvaluation() (+46 more)
-
-### Community 39 - "lalamove.ts"
-Cohesion: 0.04
-Nodes (61): StatusTimeline(), extractCityServices(), hasAssignedDriver(), isCancellationSuccess(), isTerminalStatus(), normalizeDriverId(), parseMoney(), shouldApplyStatusTransition() (+53 more)
-
-### Community 40 - "useTheme.ts"
+### Community 37 - "useNewOrderForm.ts"
 Cohesion: 0.07
-Nodes (46): A-011 — Registro de dispositivo e alerta de "novo acesso" gravam sempre IP 0.0.0.0, vindo do cliente, B-019 — O logout promete limpar as preferências da sessão anterior mas apaga apenas 2 de ~8 chaves, Hooks e estado — auth, permissão e infra, M-085 — Fila de jobs: "Deletar" e "Processar fila" não fazem nada mas confirmam sucesso, e o filtro de status ignora as avaliações, M-119 — Tema agendado só funciona enquanto a tela de preferências está aberta: dois hooks de tema disputam a mesma classe com chaves diferentes, Etapa 154 — Aba Acessibilidade das preferências não aplica nem salva nada, Etapa 243 — Tema agendado só funciona enquanto a tela de preferências está aberta: dois hooks de tema disputam a mesma classe com chaves diferentes, Toaster() (+38 more)
+Nodes (51): 136 — [F] `NewOrderDialog` com `react-hook-form` + zod — **Não aplicável: superada pela etapa 166**, Etapa 142 — A matriz de special requests da edge divergiu do catálogo oficial: todo extra pago escolhido na tela é descartado em silêncio antes da cotação, cityOptions, dimensoesDoVeiculo(), handlingInstructionOptions, itemCategoryOptions, metros(), toLocalInputValue() (+43 more)
 
-### Community 41 - "AddressAutocomplete.tsx"
+### Community 38 - "OrderTrackingMap.tsx"
 Cohesion: 0.05
-Nodes (51): 35 — `AddressAutocomplete` provedor-agnóstico, 36 — Teste de cobertura BR do Search Box (decide M1), 37 — Sessões corretas (custo), 38 — CEP primeiro, Mapbox depois, 39 — Gravação conforme M2, 40 — Endereços sem resultado, 41 — Lista de endereços frequentes, 42 — Importação Bitrix24/n8n com Mapbox (+43 more)
+Nodes (55): 75 — `useGoogleMapsLoader.ts` para chave própria, 76 — `GoogleMapsCanvas.tsx` com Advanced Markers, 78 — Mesmo no Mapbox, 79 — Mini-mapa no detalhe do pedido ✅, 80 — Provedor de tiles vem do servidor ✅, 81 — Autocomplete com viés de localização ✅, 84 — Testes de front ✅, BLOCO 7 — Front: mapas (etapas 75–84) (+47 more)
+
+### Community 39 - "useRecentOrders.ts"
+Cohesion: 0.06
+Nodes (53): Adicionado, 1.2. Hooks Customizados (25 hooks), 🪝 Hooks Personalizados, 150 — [F] Paginação server-side nas listas, 184 — [x] [T] Testes de páginas críticas, 85 — [T] Testes dos hooks de dados críticos, Configuração, Dados e Estado (+45 more)
+
+### Community 40 - "types/index.ts"
+Cohesion: 0.05
+Nodes (55): 176 — [F] Tipos únicos a partir de `types.ts`, CardInnerProps, SwipeableApprovalCardProps, ApprovalQueueProps, DashboardHeroSectionProps, CreateIncidentInput, UpdateIncidentInput, RISK_CRITICAL_FROM (+47 more)
+
+### Community 41 - "MobileBottomNav.tsx"
+Cohesion: 0.06
+Nodes (47): Layout, menu e preferências, 48 — [F] Hierarquia de papéis numa única fonte ✅, A-021 — UI concede acesso por papel já expirado (front-end ignora expires_at que o banco respeita), A-022 — requireMFA cobre 7 de 49 rotas e deixa de fora exatamente as que concedem privilégio (/roles, /permissions, /ip-whitelist), B-018 — Cache de permissões e de dados administrativos sobrevive à troca de usuário quando a sessão cai sem signOut explícito, Causa raiz: Controle de acesso existe só na tela, em três listas paralelas, e decide até quando não sabe a resposta, M-084 — Falha transitória na RPC de permissões tranca o usuário em /unauthorized até recarregar a página, M-086 — Gate de MFA abre quando a consulta de nível de autenticação falha (+39 more)
 
 ### Community 42 - "Registro dos eventos recebidos na sessão (GitHub e checagens agendadas)"
 Cohesion: 0.03
 Nodes (62): 10. Recebido um evento do GitHub — 2026-12-14T01:23:29Z, 11. Recebido um evento do GitHub — 2026-12-14T01:29:18Z, 12. Recebido um evento do GitHub — 2026-12-14T01:29:20Z, 13. Recebido um evento do GitHub — 2026-12-14T01:29:22Z, 14. Recebido um evento do GitHub — 2026-12-14T01:31:09Z, 15. Recebido um evento do GitHub — 2026-12-14T01:31:11Z, 16. Recebido um evento do GitHub — 2026-12-14T01:31:12Z, 17. Recebido um evento do GitHub — 2026-12-14T01:31:12Z (+54 more)
 
-### Community 43 - "OrderTrackingMap.tsx"
-Cohesion: 0.06
-Nodes (45): M-071 — Zonas de risco do mapa são polígonos fixos escritos no código, apresentados como informação operacional, Etapa 153 — Zonas de risco do mapa são polígonos fixos escritos no código, apresentados como informação operacional, Etapa 168 — Opções 'Grátis' do seletor usam tiles públicos de OSM e Esri direto do servidor de origem, Etapa 188 — Provedor de mapa decidido por duas regras diferentes: mapa ao vivo segue a preferência do usuário, mini-mapa do pedido segue só a política do admin, Etapa 227 — Cada troca de estilo ou de provedor recria o mapa Mapbox e cobra um novo map load, além de refazer as chamadas de Directions, invokeMock, getGoogleMapsMapId(), loadGoogleMaps() (+37 more)
+### Community 43 - "AddressAutocomplete.tsx"
+Cohesion: 0.07
+Nodes (50): 34 — `AddressAutocomplete.tsx` com provedor ✅, 35 — `NewOrderDialog.tsx`: coordenadas reais ✅ (com uma decisão revista), 21 — Place details = Search Box `retrieve`, 35 — `AddressAutocomplete` provedor-agnóstico, 36 — Teste de cobertura BR do Search Box (decide M1), 37 — Sessões corretas (custo), 38 — CEP primeiro, Mapbox depois, 39 — Gravação conforme M2 (+42 more)
 
-### Community 44 - "useActiveAlerts.ts"
-Cohesion: 0.06
-Nodes (48): Adicionado, Cadeia de envio (está completa), Canais de alerta: diagnóstico medido (17/12/2026), Efeito no negócio, O que foi medido, O que precisa ser decidido/feito pelo dono, Por que não virei isto em código, Causa raiz (arquivo:linha) (+40 more)
+### Community 44 - "Plano Mensageria aos Motoristas — Zapp Web V2 (WhatsApp) + SMS × Lalamove V2 — 150 etapas (22/11/2026)"
+Cohesion: 0.03
+Nodes (60): 10 — [L][Z] Mapa de responsabilidades por repositório, 145 — [L] Feature flags e modo sombra, 146 — [L][Z] E2E ponta a ponta, 147 — [L] Piloto interno, 148 — [L] Piloto real, 149 — [L] Liberação gradual, 150 — [L][Z] Revisão de 30 dias e encerramento do plano, 1. Estado real em 22/11/2026 (o ponto de partida) (+52 more)
 
-### Community 45 - "mensagemDeErro"
+### Community 45 - "syncOrderToDatabase"
 Cohesion: 0.05
-Nodes (34): 11 — [F] Validar a origem do `postMessage` do Bitrix24, @supabase/supabase-js, supabase, supabase, supabase, supabase, supabase, supabase (+26 more)
+Nodes (42): Como repetir, Conferência de pedidos novos em produção, De onde vêm os telefones, Inventário de telefones de motorista — produção 2026-12-19, Resumo, 12. Sync/import não grava `actual_delivery` nem roda efeitos (media), 13. POD/POP só pelo webhook (media) — já catalogado, 18. `lalamove_status` nunca escrito (alta) — já catalogado (+34 more)
 
-### Community 46 - "LiveMap.tsx"
-Cohesion: 0.08
-Nodes (42): 168 — [F] Quebrar `LiveMap` (674 linhas, 14 `useState`/12 `useEffect`) ✅, LiveMap, Google3DCanvas(), Google3DCanvasProps, isWebGL2Supported(), GoogleMapsCanvasProps, STATUS_COLORS, UseClusterMarkersParams (+34 more)
-
-### Community 47 - "verify.ts"
+### Community 46 - "verify.ts"
 Cohesion: 0.07
 Nodes (50): 2. Botões e ações, 3. Dados falsos / enganosos na tela, 4. TODO / FIXME / XXX / HACK / @deprecated, 5.1 Arquivos sem nenhum import (5), 5.4 Componentes/funções exportados nunca usados (fora de arquivos inteiros), 5. Órfãos e código morto, 6. Chamadas Supabase do front × banco/edges, 9. Outros (+42 more)
 
-### Community 48 - "useGeoAdmin.ts"
+### Community 47 - "useGeoAdmin.ts"
 Cohesion: 0.05
 Nodes (55): 85 — Rota `/settings/maps` (manager/admin), 86 — Seletor por função (D6), 87 — Orçamento, 88 — Uso por função/dia, 89 — Teste de chave / saúde, 90 — Parâmetros de geofence globais ✅, 91 — Auditoria, 92 — Permissões ✅ (+47 more)
 
-### Community 49 - "schemas.generated.ts"
+### Community 48 - "schemas.generated.ts"
 Cohesion: 0.03
 Nodes (59): bitrix24SpaSyncV1, bitrix24SyncV1, checkExternalApiV1, ContractName, ContractVersion, cronWorkerBody, evaluateDriverV1, evaluateDriverV2 (+51 more)
 
-### Community 50 - "AppLayout.tsx"
-Cohesion: 0.05
-Nodes (43): Saída protegida e transição, 100 — [F] Anúncio da troca de rota em `aria-live`, 103 — [F] `SkipLink` sem `scrollIntoView` suave forçado, 196 — [F] Remover o código morto de navegação, 1. Estado real em 22/11/2026 (o ponto de partida), 97 — [F][D] Remover o patch global de `aria-label` (U10), AppLayoutInterno(), CtxSaida (+35 more)
-
-### Community 51 - "useIncidents.ts"
+### Community 49 - "bitrix24-spa-sync/index.ts"
 Cohesion: 0.06
-Nodes (54): [0.8.0] - 2025-06-18, Adicionado, O que foi ligado, 10. Regras de risco sobre colunas sem produtor (media), 16. Canais de notificação sem secrets em produção (critica) — já catalogado, 17. Escalonamento com função viva desatualizada (alta) — já catalogado, 9. Incidente → reavaliação descarta "aprovação manual" (media), Fluxo 4 — Incidente → score de risco → /risk-rules → alertas → escalonamento → send-notification → histórico (+46 more)
+Nodes (46): Autorizacao, baseDoWebhook(), BitrixTokens, ChamadaBitrix, chamarMetodo(), registrarAtividadeDeMensagem(), resolverAutorizacao(), AcaoSync (+38 more)
 
-### Community 52 - "sms.ts"
+### Community 50 - "sms.ts"
 Cohesion: 0.06
-Nodes (44): Avisos que não vêm da Lalamove (cron do Guardian), Fila morta de callbacks, Mensageria — motoristas, Zapp e SMS, Número banido ou instância caída no Zapp, O caminho de uma mensagem, O que existe hoje, Provedor de SMS fora do ar, Rotação de chave (+36 more)
+Nodes (43): Avisos que não vêm da Lalamove (cron do Guardian), Fila morta de callbacks, Mensageria — motoristas, Zapp e SMS, Número banido ou instância caída no Zapp, O caminho de uma mensagem, O que existe hoje, Provedor de SMS fora do ar, Rotação de chave (+35 more)
 
-### Community 53 - "supabase/types.ts"
-Cohesion: 0.06
-Nodes (34): 169b — [F] Quebrar `src/integrations/supabase/types.ts` (5315 linhas) — ✅, base, defaultAlertSettings, normalizeStoppedPair(), acesso_t, alerts_t, bitrix24_t, CompositeTypes (+26 more)
-
-### Community 54 - "inbound-actions.ts"
-Cohesion: 0.06
-Nodes (51): Opt-out do motorista, 4. Cancelamento pelo operador não avisa o motorista nem gera alerta (alta), 100 — [L] Troca de motorista, 101 — [~] M1 Briefing de atribuição, 104 — [x] M4 Chegada na coleta, 105 — [~] M5 Pós-coleta, 109 — [x] M9 Lembrete de comprovante, 110 — [L] M10 Checagem de atraso/parada/desvio (+43 more)
-
-### Community 55 - "ref_node_url"
-Cohesion: 0.06
-Nodes (47): quarentena, PORT, ref_node_url, AQUI, CAMINHO_PADRAO, CAMPOS_OBRIGATORIOS, carregarQuarentena(), hojeISO() (+39 more)
-
-### Community 56 - "package.json"
+### Community 51 - "package.json"
 Cohesion: 0.04
 Nodes (53): engines, node, name, private, type, version, autoprefixer, clsx (+45 more)
 
-### Community 57 - "DashboardRedesigned.tsx"
-Cohesion: 0.05
-Nodes (43): DashboardRedesigned, AlertAction, AlertActionCard(), AlertActionCardProps, severityStyles, CardBoundary(), CardBoundaryProps, DashboardHeroSection() (+35 more)
+### Community 52 - "mapbox.ts"
+Cohesion: 0.07
+Nodes (38): Call, FIXTURES, Call, RETRIEVE, SUGGEST, decodePolyline(), encodePolyline(), pointSegDeg() (+30 more)
 
-### Community 58 - "useNewOrderForm.ts"
+### Community 53 - "LiveMap.tsx"
 Cohesion: 0.08
-Nodes (43): 136 — [F] `NewOrderDialog` com `react-hook-form` + zod — **Não aplicável: superada pela etapa 166**, Etapa 142 — A matriz de special requests da edge divergiu do catálogo oficial: todo extra pago escolhido na tela é descartado em silêncio antes da cotação, cityOptions, dimensoesDoVeiculo(), handlingInstructionOptions, itemCategoryOptions, metros(), toLocalInputValue() (+35 more)
+Nodes (38): 168 — [F] Quebrar `LiveMap` (674 linhas, 14 `useState`/12 `useEffect`) ✅, M-071 — Zonas de risco do mapa são polígonos fixos escritos no código, apresentados como informação operacional, Etapa 153 — Zonas de risco do mapa são polígonos fixos escritos no código, apresentados como informação operacional, LiveMap, UseClusterMarkersParams, TrackingData, DEFAULT_CENTER, LiveMap() (+30 more)
 
-### Community 59 - "Plano Mapbox × Lalamove V2 — 100 etapas com checklists (21/11/2026)"
+### Community 54 - "registry.ts"
+Cohesion: 0.06
+Nodes (44): 88 — [x] Roteador evento → papel, DELIVERED_STATUSES, FallbackClient, FallbackOptions, FallbackOutcome, FallbackPayload, ParentMessage, preview() (+36 more)
+
+### Community 55 - "useLalamoveUapi.ts"
+Cohesion: 0.06
+Nodes (48): Lacunas remanescentes (conscientes), Scorecard de Conformidade Lalamove — 22 dimensões, Roteiro de 30 etapas (MASTER_ANALYSIS) — verificação, h, FleetList(), FleetListProps, UapiOrderHistoryPanel(), ESTILO (+40 more)
+
+### Community 56 - "supabase/types.ts"
+Cohesion: 0.07
+Nodes (34): acesso_t, alerts_t, bitrix24_t, CompositeTypes, Constants, contrato_t, credenciais_t, Database (+26 more)
+
+### Community 57 - "Plano Mapbox × Lalamove V2 — 100 etapas com checklists (21/11/2026)"
 Cohesion: 0.04
 Nodes (53): 100 — Lista do que ficou `off`/para depois: tk temporário (10), `depart_at` (50), Mapbox Standard (59), 3º provedor (82), 10 — Token temporário (`tk.`) para o navegador (opcional), 1 — Inventário da conta Mapbox atual, 2 — Token público do front (`pk.`) restrito por URL, 3 — Token secreto do servidor (`sk.`), 45 — Job `route_plan` com Mapbox, 46 — Job `eta_refresh` com Matrix (M4), 48 — Recalcular rota ao sair do caminho (+45 more)
 
-### Community 60 - "dependencies"
+### Community 58 - "dependencies"
 Cohesion: 0.04
 Nodes (54): dependencies, class-variance-authority, clsx, cmdk, date-fns, @date-fns/tz, @e965/xlsx, framer-motion (+46 more)
 
-### Community 61 - "lint-ratchet.mjs"
-Cohesion: 0.09
-Nodes (43): anchoredKey(), changedLintableFiles(), changedPaths(), changedRemovedFiles(), compareBaseline(), createBaseline(), createSnapshot(), eslintCommandArguments() (+35 more)
+### Community 59 - "generate.py"
+Cohesion: 0.11
+Nodes (52): collections, hashlib, build_access(), build_audit(), build_dataflow(), chain(), collect_existing_docs(), collect_rules() (+44 more)
 
-### Community 62 - "collect.mjs"
+### Community 60 - "ref_node_url"
+Cohesion: 0.07
+Nodes (42): quarentena, PORT, ref_node_url, AQUI, auditar(), BASELINE, dataDoNome(), lerMigrations() (+34 more)
+
+### Community 61 - "collect.mjs"
 Cohesion: 0.07
 Nodes (44): ref_node_module, ref_playwright, activeSession(), buildUrl(), candidateTokens(), deepSweepDue(), drainWriteQueue(), filaArgs() (+36 more)
 
-### Community 63 - "register-migration.mjs"
-Cohesion: 0.07
-Nodes (37): ref_node_crypto, commitado, errosCommitado, errosFresco, fresco, resultado, carregarIdentidadeEsperada(), endurecerDestinoTls() (+29 more)
-
-### Community 64 - "actions-kpi.mjs"
+### Community 62 - "actions-kpi.mjs"
 Cohesion: 0.08
 Nodes (43): ADR-0001, ADR-0002, ADR-0009, agregar(), CABECALHOS(), CANCELADOS, coletarJobs(), coletarRuns() (+35 more)
 
-### Community 65 - "activeDeliveries.ts"
+### Community 63 - "activeDeliveries.ts"
 Cohesion: 0.06
 Nodes (43): 82 — [F] Realtime com debounce e um canal por recurso, 84 — [F] Mapa ao vivo: uma fonte de atualização, 33 — [F] Voltar não repete requisição, 71 — [F] Transição de saída não bloqueia a entrada, baseRow, channelMock, eqMock, onMock (+35 more)
 
-### Community 66 - "Onda 1 — Segurança e risco de perda de dado"
-Cohesion: 0.04
-Nodes (50): Etapa 001 — Rotacionar a chave e o segredo HMAC da Lalamove e atualizar os secrets das edges, Etapa 002 — Remover do repositório os 11 arquivos com credencial e travar reincidência no guard de segredos, Etapa 003 — O repositório está PÚBLICO no GitHub, com credenciais de produção no histórico, Etapa 004 — Qualquer usuário autenticado pode se promover a admin (user_roles com INSERT/UPDATE WITH CHECK/USING true), Etapa 005 — Nome, telefone e score de risco dos motoristas expostos sem login: materialized view driver_stats_cache com GRANT SELECT para anon, Etapa 007 — external-db-bridge: qualquer usuário autenticado faz CRUD e RPC arbitrários no banco externo com a service_role dele, Etapa 008 — evaluate-driver: sem nenhuma autenticação em código, e o score de risco é calculado com números enviados pelo próprio chamador — dá para bloquear qualquer motorista, Etapa 009 — lalamove-api nao tem nenhuma checagem de papel: qualquer usuario logado cria pedido pago, cancela, aumenta taxa e redireciona o webhook da conta (+42 more)
-
-### Community 67 - "useLalamoveUapi.ts"
-Cohesion: 0.06
-Nodes (44): h, FleetList(), FleetListProps, UapiOrderHistoryPanel(), ESTILO, ROTULO, UapiWriteQueueNotice(), COUPONS_PAGE_SIZE (+36 more)
-
-### Community 68 - "ops-alerts.ts"
+### Community 64 - "ops-alerts.ts"
 Cohesion: 0.07
 Nodes (37): dispatchAlertChannel(), opsAlertPriority(), OpsAlertQueueClient, draft, BUDGET_WARN_RATIO, budgetLevel, CHANNEL_NOTICE_MAX_HOURS, channelNoticeAlert() (+29 more)
 
-### Community 69 - "Onda 3 — Integridade de dados e regras de negócio"
+### Community 65 - "Bloco 6 — Fluxos complexos: wizard, rascunho e guarda de saída (117–144)"
+Cohesion: 0.05
+Nodes (45): [0.7.0] - 2025-06-17, [1.2.0] - 2025-06-22, Adicionado, Adicionado, Melhorado, Melhorado, 1. Arquitetura — **7/10**, 117 — [F] `NewOrderDialog` virar wizard declarado em 4 passos (+37 more)
+
+### Community 66 - "ImportIPsDialog.tsx"
+Cohesion: 0.07
+Nodes (36): 11 — [F] Validar a origem do `postMessage` do Bitrix24, ConnectionStatus, StageMappingRow, SyncHistoryRow, useBitrix24(), DataRefreshOptions, DataRefreshResult, useDataRefresh() (+28 more)
+
+### Community 67 - "auto-notices.ts"
+Cohesion: 0.06
+Nodes (41): 100 — [L] Troca de motorista, 101 — [~] M1 Briefing de atribuição, 102 — [x] M2 Confirmação com prazo, 104 — [x] M4 Chegada na coleta, 105 — [~] M5 Pós-coleta, 106 — [L] M6 Multi-paradas, 108 — [x] M8 Cancelamento, 109 — [x] M9 Lembrete de comprovante (+33 more)
+
+### Community 68 - "useOfflineStorage.ts"
+Cohesion: 0.06
+Nodes (37): Como cada branch/worktree foi descartada (regra "byte a byte"), Continua aberto (e por quê), Fechado nesta sessão, Fechamento 17/12/2026 — o que a sessão fechou, o que continua aberto, Não verificado, Fechamento da auditoria de órfãos — 2026-12-17, NÃO VERIFICADO, O que não foi ligado, e por quê (+29 more)
+
+### Community 69 - "useAlertConfigurations.ts"
+Cohesion: 0.06
+Nodes (34): Causa raiz (arquivo:linha), Correção (PR #119), Defeitos secundários que apareceriam no primeiro escalonamento, P-15 · Pipeline de escalonamento de alertas morto desde o início, Pendente do dono, Sintoma, Validação, Verificação em produção (2026-12-07, Management API em `iecgydonctmabiijadsf`) (+26 more)
+
+### Community 70 - "Header.tsx"
+Cohesion: 0.07
+Nodes (39): 108 — [F] Reduzir re-render do `Header`, Status, 81 — [F] `actions` do cabeçalho via contexto, 82 — [F] FAB mobile contextual (ou removido), 84 — [F] Indicador de item ativo unificado, 85 — [F] Contraste do item ativo e do inativo em WCAG AA, 86 — [F] Área de toque mínima 44×44 na navegação mobile, 88 — [F] Hierarquia visual do cabeçalho (+31 more)
+
+### Community 71 - "Onda 3 — Integridade de dados e regras de negócio"
 Cohesion: 0.04
 Nodes (48): Etapa 084 — A edge `new-device-alert` publicada responde 500 em vez de 422 — o alerta de login em dispositivo novo não é enviado, Etapa 086 — A CI da `main` está vermelha há três execuções e o AGENTS.md afirma por escrito que está verde, Etapa 087 — Avaliação de risco não é gravada para nenhum motorista com falha: CHECK de failure_rate espera fração, a edge grava percentual, Etapa 088 — Minutos de aviso e de crítico configurados em /alert-configurations não têm efeito nenhum no alerta de motorista parado, Etapa 089 — Pontualidade é calculada com três fórmulas diferentes e uma delas conta pedido sem prazo como "no prazo", Etapa 090 — Regra de risco configurada como "+N pontos" só aplica metade, Etapa 092 — Tolerância de atraso do ETA tem duas fontes diferentes; a do job-worker usa o campo de intervalo entre alertas como se fosse regra de negócio, Etapa 093 — DRIVER_ASSIGNED força status 'MATCHED' sem guarda e sem registrar nada no histórico (+40 more)
 
-### Community 70 - "router.ts"
-Cohesion: 0.08
-Nodes (43): Fallback por tempo (WhatsApp sem leitura → SMS), 4. Zapp / WhatsApp / SMS, 10. [média] Os testes de integração I/O das edges não bloqueiam merge e estão vermelhos na `main`, 11. [baixa] Etapa `[x]` cita `geo-gateway/schemas.test.ts`, que não existe, 12. [baixa] As fixtures reais do provedor citadas em `[x]` não existem, 13. [baixa] ~20 testes de edge rodam só sem type-check, em Deno 1.x, 14. [baixa] Bitrix24: testes na CI e edge sem teste (candidato a descomissionamento), 15. [média] Não há teste negativo de RLS (+35 more)
+### Community 72 - "Onda 1 — Segurança e risco de perda de dado"
+Cohesion: 0.04
+Nodes (47): Etapa 001 — Rotacionar a chave e o segredo HMAC da Lalamove e atualizar os secrets das edges, Etapa 002 — Remover do repositório os 11 arquivos com credencial e travar reincidência no guard de segredos, Etapa 003 — O repositório está PÚBLICO no GitHub, com credenciais de produção no histórico, Etapa 004 — Qualquer usuário autenticado pode se promover a admin (user_roles com INSERT/UPDATE WITH CHECK/USING true), Etapa 005 — Nome, telefone e score de risco dos motoristas expostos sem login: materialized view driver_stats_cache com GRANT SELECT para anon, Etapa 007 — external-db-bridge: qualquer usuário autenticado faz CRUD e RPC arbitrários no banco externo com a service_role dele, Etapa 008 — evaluate-driver: sem nenhuma autenticação em código, e o score de risco é calculado com números enviados pelo próprio chamador — dá para bloquear qualquer motorista, Etapa 009 — lalamove-api nao tem nenhuma checagem de papel: qualquer usuario logado cria pedido pago, cancela, aumenta taxa e redireciona o webhook da conta (+39 more)
 
-### Community 71 - "🔍 Sistema de Screening - Lalamove Guardian"
+### Community 73 - "AlertsPage.tsx"
+Cohesion: 0.09
+Nodes (36): Alertas e notificações, 169 — [F] Quebrar `MapsSettingsPage` (963), `AdvancedReportsPage` (749), `AlertsPage` (601), `useAdvancedReports` (538) — ✅, 163 — [T] Testes de estado na URL, AlertsPage, AlertGroupHeader(), AlertGroupHeaderProps, AlertListItem, AlertListItemProps (+28 more)
+
+### Community 74 - "useLalamove.ts"
+Cohesion: 0.09
+Nodes (40): 12.4 Front (React), Fase 5 — Front consistente, UAPIStatusCards(), buildLalamoveStatus(), useLalamoveActionMutation(), useLalamoveStatus(), useLalamoveUser(), useRefreshUapiToken() (+32 more)
+
+### Community 75 - "🔍 Sistema de Screening - Lalamove Guardian"
 Cohesion: 0.04
 Nodes (45): 1. Taxa de Falha (25%), 2. Incidentes (20%), 3. Atraso Médio (15%), 4. Avaliação (15%), 5. Volume (10%), 6. Recência (15%), Adicionar à Whitelist, Ajustar Pesos dos Fatores (+37 more)
 
-### Community 72 - "snapshot.py"
-Cohesion: 0.13
-Nodes (43): Connection, decimal, psycopg, psycopg_rows, diff_fingerprints(), excluded_sql(), get_columns(), get_constraints() (+35 more)
+### Community 76 - "inbound-actions.ts"
+Cohesion: 0.08
+Nodes (39): Opt-out do motorista, 110 — [L] M10 Checagem de atraso/parada/desvio, 113 — [L] Interpretador de respostas, 115 — [x] Texto livre, 116 — [L] Mídia recebida, 118 — [L] Registro no Bitrix24, Bloco 9 — Lalamove: respostas do motorista (113–118), ADDRESS_HINTS (+31 more)
 
-### Community 73 - "Bloco 8 — Manutenibilidade e arquitetura (166–180)"
-Cohesion: 0.05
-Nodes (38): 19. Lockout só no cliente (alta) — já catalogado, 20. Fila de reset sem produtor; "esqueci a senha" contorna a aprovação (media) — já catalogado, Fluxo 5 — Login → lockout → MFA → reset de senha → aprovação de reset, 147 — [F] Dark mode sem cores fixas, 172 — [F] Linhas gigantes reformatadas — ✅ (linha >400 zerada; `format:check` no CI fica para decisão), 173 — [F] Camada de serviços por domínio, 174 — [F] Chaves de query centralizadas, 177 — [F] Estrutura de pastas por domínio — **Aguarda decisão do dono (mudança de arquitetura)** (+30 more)
-
-### Community 74 - "MapProviderSelector.tsx"
+### Community 77 - "useSLOMetrics.ts"
 Cohesion: 0.07
-Nodes (35): 80 — Provedor de tiles vem do servidor ✅, 58 — Mini-mapa no detalhe do pedido, Interface — mapa e rastreamento, M-092 — Google Earth 3D falha calado: biblioteca maps3d não é carregada com a chave própria e nenhuma mensagem ou fallback aparece, M-093 — Provedor de mapa decidido por duas regras diferentes: mapa ao vivo segue a preferência do usuário, mini-mapa do pedido segue só a política do admin, Etapa 187 — Google Earth 3D falha calado: biblioteca maps3d não é carregada com a chave própria e nenhuma mensagem ou fallback aparece, loadModule(), CONNECTOR_KEY (+27 more)
+Nodes (36): Decisões desta rodada, Decisões desta rodada, Módulos órfãos que só existiam nas refs (varredura de 14/12), Módulos órfãos que só existiam nas refs (varredura de 14/12), getQueryClient(), getGuardianAlert(), useAnalyticsData(), EndpointStat (+28 more)
 
-### Community 75 - "useOrderSubmission.ts"
-Cohesion: 0.12
-Nodes (35): ContactPicker(), ContactPickerProps, CargoSectionProps, ConfirmacaoNoMapa(), ConfirmacaoNoMapaProps, GuardianSectionProps, QuotedStepProps, RecipientSectionProps (+27 more)
-
-### Community 76 - "ref_node_child_process"
-Cohesion: 0.08
-Nodes (37): ref_node_child_process, atual, base, CONJUNTO_RAIZ, missing, REQUIRED_SECTIONS, checksObrigatorios(), classificar() (+29 more)
-
-### Community 77 - "useAdvancedReports.ts"
-Cohesion: 0.13
-Nodes (36): fetchPerformance(), fetchPeriodRange(), buildComparison(), buildCostSummary(), buildDaily(), buildDailyComparison(), buildFilterOptions(), buildGeography() (+28 more)
-
-### Community 78 - "test-notification/index.ts"
-Cohesion: 0.08
-Nodes (26): EnvReader, WHATSAPP_TEST_MISSING_CONFIG, whatsAppTestSender, TextChannelResult, REMETENTE_PADRAO_ENV, REMETENTE_SEGURANCA_ENV, remetenteObrigatorio(), serviceClient() (+18 more)
-
-### Community 79 - "useWebhookEvents.ts"
+### Community 78 - "web-vitals/index.ts"
 Cohesion: 0.06
-Nodes (41): Adicionado, 120 — [F] Tamanho mínimo de fonte 12 px, 123 — [x] [F] Cabeçalhos de tabela com `scope`, 139 — [x] [F] Ações destrutivas com `AlertDialog` (sem `confirm()`), 143 — [F] Tabelas responsivas, 145 — [F] Diálogos que cabem em 360 px, 148 — [F] Textos em inglês residuais, 149 — [F] Estados vazios com ação (+33 more)
+Nodes (26): ref_jsr_std, resolveStalledThresholds(), raiz, clientIp(), clientUserAgent(), aalFromClaim(), EDGES, supabase_functions_shared_cors_semvar (+18 more)
 
-### Community 80 - "ProtectedRoute"
-Cohesion: 0.05
-Nodes (38): Fonte única do mapa de rotas, Papéis e MFA (RBAC), 1. Rotas, menu e RBAC, 113 — [x] [F] Componente `IconButton` com `label` obrigatório, 46 — [F] Parar de remontar o `AppLayout` a cada navegação, 47 — [F] Uma única busca global (Ctrl+K), 49 — [F] Menu alinhado às rotas, 50 — [F] Rotas sem entrada no menu (+30 more)
+### Community 79 - "snapshot.py"
+Cohesion: 0.13
+Nodes (42): Connection, decimal, psycopg, psycopg_rows, excluded_sql(), get_columns(), get_constraints(), get_cron() (+34 more)
+
+### Community 80 - "useCachedStats.ts"
+Cohesion: 0.07
+Nodes (34): Rastreamento, fila de jobs e cache, 📊 Benchmarks, 🎯 Quick Start, 📊 Sistema de Cache - Materialized Views, Módulos de `src/` órfãos (só nas refs), Módulos de `src/` órfãos (só nas refs), Etapa 141 — Monitoramento de Cache esconde justamente as views com falha e mostra "última verificação" da view errada, DeliveryMetricsCached (+26 more)
 
 ### Community 81 - "check-migration-drift.mjs"
 Cohesion: 0.09
 Nodes (37): canonicalSql(), canonicalStatements(), collectHashMarkers(), compare(), divergenceLine(), hasExactKeys(), hasSqlCode(), LEDGER_RETRY_DELAYS_MS (+29 more)
 
-### Community 82 - "useLalamove.ts"
-Cohesion: 0.10
-Nodes (36): UAPIStatusCards(), buildLalamoveStatus(), useLalamoveStatus(), useLalamoveUser(), useRefreshUapiToken(), useServiceAreas(), useUpdateUapiToken(), useV3KeysStatus() (+28 more)
+### Community 82 - "useAdvancedReports.ts"
+Cohesion: 0.14
+Nodes (34): fetchPeriodRange(), buildComparison(), buildCostSummary(), buildDaily(), buildDailyComparison(), buildFilterOptions(), buildGeography(), buildGeoPoints() (+26 more)
 
 ### Community 83 - "📘 API Reference - Lalamove Guardian"
 Cohesion: 0.05
 Nodes (40): 1. evaluate-driver, 2. lalamove-webhook, 3. route-analyzer, 4. send-notification, 5. lalamove-api (Proxy), 6. bitrix24-sync, 7. get-mapbox-token, 8. check-driver-alerts (+32 more)
 
-### Community 84 - "ProviderName"
-Cohesion: 0.10
-Nodes (21): 76 — Rate limit global por token, Etapa 046 — geo-gateway: todas as chamadas internas (job-worker) compartilham um único balde de 20 req/min, porque o id do usuário cai em "service_role", 5. `429` / `RESOURCE_EXHAUSTED` do Google, criarBuilder(), builder, resolverWithBlockedBudget(), google, mapbox (+13 more)
-
-### Community 85 - "useMessaging.ts"
+### Community 84 - "useMessaging.ts"
 Cohesion: 0.06
 Nodes (37): 133 — [L] Admin > Mensageria, CHANNEL_HEALTH_KEY, ChannelHealth, ChannelHealthRow, ChannelHealthStatus, ChannelsHealth, ChannelStatusRow, invalidate() (+29 more)
 
-### Community 86 - "useCommandPaletteSearch.ts"
+### Community 85 - "useCommandPaletteSearch.ts"
 Cohesion: 0.09
 Nodes (28): cmdk, CommandPaletteEnhanced, getCategoryLabel(), getResultColor(), getResultIcon(), Command, CommandDialog(), CommandDialogProps (+20 more)
 
-### Community 87 - "useRecentOrders.ts"
+### Community 86 - "ref_node_child_process"
+Cohesion: 0.09
+Nodes (34): ref_node_child_process, atual, base, CONJUNTO_RAIZ, missing, REQUIRED_SECTIONS, checksObrigatorios(), classificar() (+26 more)
+
+### Community 87 - "lalamove-token-refresh/index.ts"
 Cohesion: 0.08
-Nodes (28): pedidoDaLista, { mockCalls, mockRows }, builder, src_hooks_userecentorders_fetchallorders, PAGE_SIZE_OPTIONS, PageSize, PedidoPorIdResultado, PEDIDOS_FALLBACK_MS (+20 more)
+Nodes (27): ActiveToken, Admin, bumpOpenAlert(), checkSnapshotFreshness(), checkWalletBalance(), checkWebhookSilence(), raiseAlert(), TITULOS_QUE_A_COLETA_SAUDAVEL_RESOLVE (+19 more)
 
 ### Community 88 - "03 — Achados"
 Cohesion: 0.05
@@ -1167,405 +1176,405 @@ Nodes (38): 1. webhook, 2. notification, 3. evaluation, 4. bitrix_sync, 5. email
 Cohesion: 0.11
 Nodes (19): 134 — [T] axe no e2e, AMOSTRA, abrirEmAbaNova(), CSV, MENSAGENS, PEDIDO, PEDIDO_CANCELAVEL, abrirFluxo() (+11 more)
 
-### Community 94 - "metering.ts"
+### Community 94 - "lint-ratchet.mjs"
+Cohesion: 0.13
+Nodes (38): anchoredKey(), changedLintableFiles(), changedPaths(), changedRemovedFiles(), compareBaseline(), createBaseline(), createSnapshot(), eslintCommandArguments() (+30 more)
+
+### Community 95 - "main"
+Cohesion: 0.12
+Nodes (37): Any, Exception, api(), api_section(), approx(), banner(), callers_status_table(), diff_fingerprints() (+29 more)
+
+### Community 96 - "useActiveAlerts.ts"
+Cohesion: 0.09
+Nodes (27): Adicionado, Cadeia de envio (está completa), Canais de alerta: diagnóstico medido (17/12/2026), Efeito no negócio, O que foi medido, O que precisa ser decidido/feito pelo dono, Por que não virei isto em código, 147 — [F] Dark mode sem cores fixas (+19 more)
+
+### Community 97 - "ProtectedRoute"
 Cohesion: 0.06
-Nodes (36): 31 — Cache + medição, 38 — Address Validation (D7: desligado, pronto para ligar) ✅, 11 — `geo_settings.provider` aceita `auto` (M9), 12 — `geo_price_list` Mapbox completa, 13 — `geocode_precision` com valores Mapbox, 14 — `place_id` com prefixo de provedor (M8), 15 — Política de retenção em código, 16 — `region_cache` → Mapbox reverse só com `permanent` (+28 more)
+Nodes (33): Fonte única do mapa de rotas, Papéis e MFA (RBAC), 1. Rotas, menu e RBAC, 46 — [F] Parar de remontar o `AppLayout` a cada navegação, 47 — [F] Uma única busca global (Ctrl+K), 50 — [F] Rotas sem entrada no menu, 51 — [F] Dashboard e perfil com papel mínimo, 52 — [F] Role via `usePermissions` (cache) em vez de `.single()` nas sidebars (+25 more)
 
-### Community 95 - "Changelog"
-Cohesion: 0.05
-Nodes (38): [0.1.0] - 2025-06-11, [0.2.0] - 2025-06-12, [0.3.0] - 2025-06-13, [0.4.0] - 2025-06-14, [0.5.0] - 2025-06-15, [0.6.0] - 2025-06-16, [0.7.0] - 2025-06-17, [1.0.0] - 2025-06-20 (+30 more)
-
-### Community 96 - "Header.tsx"
-Cohesion: 0.07
-Nodes (32): Adicionado, 108 — [F] Reduzir re-render do `Header`, Status, 111 — [F] Zoom e fonte ajustável sem quebrar a navegação, 183 — [T] Suíte e2e `navegacao.e2e.ts` (desktop), 184 — [T] Suíte e2e mobile (390×844), 185 — [T] Suíte e2e tablet (820×1180), 186 — [T] E2E de RBAC × navegação por papel (+24 more)
-
-### Community 97 - "vite.config.ts"
+### Community 98 - "vite.config.ts"
 Cohesion: 0.08
 Nodes (26): 105 — [F] Service Worker com estratégia explícita, lovable-tagger, ref_node_vm, ref_path, vite, @vitejs/plugin-react-swc, closeBundle(), ValoresServiceWorker (+18 more)
 
-### Community 98 - "auto-notices.ts"
+### Community 99 - "useSearchParamsState"
 Cohesion: 0.07
-Nodes (30): 102 — [x] M2 Confirmação com prazo, 106 — [L] M6 Multi-paradas, 111 — [L] M11 Pedido agendado, efeitoPickedUp(), AssignedNoticeRow, CONFIRMATION_DUE_MIN, CONFIRMATION_LOOKBACK_HOURS, CONFIRMATION_TIMEOUT_DEFAULT_MIN (+22 more)
+Nodes (34): 139 — [x] [F] Ações destrutivas com `AlertDialog` (sem `confirm()`), 140 — [F] Toasts com causa e ação, 145 — [F] Diálogos que cabem em 360 px, 146 — [F] Alvos de toque ≥ 44 px, 148 — [F] Textos em inglês residuais, 149 — [F] Estados vazios com ação, 151 — [F] Filtros na URL, 154 — [F] Preferências por usuário no servidor (+26 more)
 
-### Community 99 - "message-fallback.ts"
+### Community 100 - "useWebhookEvents.ts"
 Cohesion: 0.08
-Nodes (29): 85 — [L] Módulo `_shared/messaging/`, 87 — [L] Secrets do Zapp 🔒, 90 — [x] Fallback temporizado, 91 — [L] Fallback imediato, 94 — [L] Deduplicação, 98 — [x] Testes de contrato do motor, Bloco 7 — Lalamove: motor de comunicação (85–98), DELIVERED_STATUSES (+21 more)
+Nodes (32): [0.4.0] - 2025-06-14, Adicionado, 120 — [F] Tamanho mínimo de fonte 12 px, 123 — [x] [F] Cabeçalhos de tabela com `scope`, 79 — [F] Tipos gerados cobrem `runtime_error_logs` e telemetria, 168 — [F] KPI 1 — uso do Voltar da app × Voltar do navegador, calcularJanela(), MS_POR_FILTRO (+24 more)
 
-### Community 100 - "🔄 Sistema de Filas Assíncronas"
+### Community 101 - "GeoProviderError"
+Cohesion: 0.13
+Nodes (15): Orçamento e consumo, FailoverDeps, FailoverOutcome, FailoverResolver, NON_FAILOVER_CODES, GoogleProvider, MapboxProvider, AutocompleteReq (+7 more)
+
+### Community 102 - "🔄 Sistema de Filas Assíncronas"
 Cohesion: 0.05
 Nodes (36): 1. Priorização, 1. webhook, 2. Idempotência, 2. notification, 3. evaluation, 3. Payloads Pequenos, 4. Monitoramento Contínuo, 4. sync_bitrix24 (+28 more)
 
-### Community 101 - "lalamove-gateway/index.ts"
-Cohesion: 0.08
-Nodes (25): ref_npm_supabase, recordEndpointTelemetry(), GatewayRequest, RateLimitSnapshot, recordGatewayTelemetry(), Target, TARGETS, CHAVES_RESERVADAS (+17 more)
-
-### Community 102 - ".metadata"
+### Community 103 - ".metadata"
 Cohesion: 0.16
 Nodes (8): function(), migration(), 24 sequências: seção × histórico/SQL disponível × repetição × recuperação., SnapshotFailureMatrixTests, SnapshotFixture, SnapshotHeartbeatTests, SnapshotSQLRecoveryTests, structural_records()
 
-### Community 103 - "error"
-Cohesion: 0.07
-Nodes (36): 61 — [F] Dashboard checa o `error` das 7 queries, 62 — [F] Métricas com filtro de período e paginação, 63 — [F] Agrupamento diário em `America/Sao_Paulo`, 64 — [F] Tempo médio de entrega só com pares completos, 65 — [F] `datetime-local` em hora local, 68 — [F] Logout limpa o cache e os canais, 69 — [F] Estado de erro no mapa ao vivo, 70 — [F] Paradas do pedido tratam erro (+28 more)
+### Community 104 - "lalamove-api.ts"
+Cohesion: 0.08
+Nodes (30): API Lalamove (v3 + UAPI) — referência para agentes, As cinco edges e o que cada uma faz, Fora do front: token manager + n8n, Regras, 137 — [F] Demais formulários em RHF + zod — **Aguarda decisão do dono (mudança de arquitetura)**, Etapa 208 — Dois `useWalletBalance` exportados com formatos de dado diferentes; a tela de UAPI usa a versão sem trava de configuração e consulta a cada 30s mesmo sem Lalamove configurado, useUAPIStatus(), useUAPIUser() (+22 more)
 
-### Community 104 - "supabase-usage-guard.mjs"
+### Community 105 - "router.ts"
+Cohesion: 0.12
+Nodes (33): Fallback por tempo (WhatsApp sem leitura → SMS), 4. Zapp / WhatsApp / SMS, 8. [média] Roteador de mensageria: "silêncio por papel" e fallback temporizado são testados mas não são usados, Etapas `[x]` cuja prova é um teste inexistente, pulado, de mock ou fora da CI, 85 — [L] Módulo `_shared/messaging/`, 87 — [L] Secrets do Zapp 🔒, 91 — [L] Fallback imediato, 93 — [x] Horário de silêncio por papel (Z9) (+25 more)
+
+### Community 106 - "ProviderName"
+Cohesion: 0.12
+Nodes (20): 30 — Resolver de provedor + orçamento, 32 — Rate limit por usuário e testes, Etapa 046 — geo-gateway: todas as chamadas internas (job-worker) compartilham um único balde de 20 req/min, porque o id do usuário cai em "service_role", 5. `429` / `RESOURCE_EXHAUSTED` do Google, resolverWithBlockedBudget(), google, mapbox, resolver (+12 more)
+
+### Community 107 - "GoogleMapsCanvas.tsx"
+Cohesion: 0.10
+Nodes (20): 77 — Polyline da rota + motorista + ETA no Google ✅, buildTrailPath(), DRIVER_ANIM_MS, formatRouteBadge(), interpolatePosition(), LatLngLiteral, toGooglePath(), TRAIL_MAX_POINTS (+12 more)
+
+### Community 108 - "supabase-usage-guard.mjs"
 Cohesion: 0.09
 Nodes (32): carregarCatalogoDeTypes(), catalogoDeTypes(), CHAVE_POR_TIPO, novosModulosSemNome(), ROTULO_POR_CHAVE, SECOES, RAIZ, TYPES_PATH_PADRAO (+24 more)
 
-### Community 105 - "GoogleMapsCanvas"
-Cohesion: 0.09
-Nodes (20): 77 — Polyline da rota + motorista + ETA no Google ✅, buildTrailPath(), DRIVER_ANIM_MS, formatRouteBadge(), interpolatePosition(), LatLngLiteral, toGooglePath(), TRAIL_MAX_POINTS (+12 more)
+### Community 109 - "Changelog"
+Cohesion: 0.06
+Nodes (35): [0.1.0] - 2025-06-11, [0.2.0] - 2025-06-12, [0.3.0] - 2025-06-13, [0.5.0] - 2025-06-15, [0.9.0] - 2025-06-19, [1.0.0] - 2025-06-20, [1.1.0] - 2025-06-21, [1.3.0] - 2025-06-23 (+27 more)
 
-### Community 106 - "20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
+### Community 110 - "useOrderSubmission.ts"
+Cohesion: 0.11
+Nodes (27): A. Autenticação e credenciais, B. Cotação, C. Pedido, Consolidação, D. Rastreio e webhooks, E. Infraestrutura e rede, Simulação exaustiva de cenários de falha — Lalamove (v3 + UAPI), 119 — [F] Validação por passo, não no fim (+19 more)
+
+### Community 111 - "error"
+Cohesion: 0.07
+Nodes (35): 61 — [F] Dashboard checa o `error` das 7 queries, 62 — [F] Métricas com filtro de período e paginação, 63 — [F] Agrupamento diário em `America/Sao_Paulo`, 64 — [F] Tempo médio de entrega só com pares completos, 65 — [F] `datetime-local` em hora local, 68 — [F] Logout limpa o cache e os canais, 69 — [F] Estado de erro no mapa ao vivo, 70 — [F] Paradas do pedido tratam erro (+27 more)
+
+### Community 112 - "NotificationHistoryPage.tsx"
+Cohesion: 0.08
+Nodes (29): HeatmapPage, NotificationHistoryPage, GeoHeatmap(), EmptyState(), EmptyStateAction, EmptyStateProps, src_components_ui_motion_animatepresence, src_components_ui_motion_motion (+21 more)
+
+### Community 113 - "20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
 Cohesion: 0.11
 Nodes (33): idx_alerts_created, idx_alerts_severity, idx_alerts_type, idx_alerts_unread, idx_approvals_driver, idx_approvals_status, idx_drivers_lalamove_id, idx_drivers_risk_score (+25 more)
 
-### Community 107 - "main"
-Cohesion: 0.14
-Nodes (32): Any, 32 — Erros e 429, 19 — [E] Corrigir bugs funcionais nas edges (A22), 22 — [E] Schemas `lalamove-uapi` (24 ações), 32 — Erros e 429, approx(), banner(), callers_status_table() (+24 more)
-
-### Community 108 - "Lalamove API v3 — Documentação Técnica Completa (Brasil)"
-Cohesion: 0.06
-Nodes (32): 10. Referência de Preços Reais (SP, ~4,5 km), 1. Autenticação HMAC SHA256, 3. Cotações (Quotations), 4. Pedidos (Orders), 5. Priority Fee, 6. Motorista (Driver), 7. Webhook, 8. Códigos de Erro (+24 more)
-
-### Community 109 - "visual.e2e.ts"
+### Community 114 - "visual.e2e.ts"
 Cohesion: 0.09
 Nodes (23): criarEstado(), globalSetup(), PORT, projectRef(), RespostaAuth, credencialDoPapel(), estadoDe(), estadoSeExistir() (+15 more)
 
-### Community 110 - "devDependencies"
+### Community 115 - "devDependencies"
 Cohesion: 0.06
 Nodes (33): devDependencies, autoprefixer, @axe-core/playwright, eslint, @eslint/js, eslint-plugin-jsx-a11y, eslint-plugin-react-hooks, eslint-plugin-react-refresh (+25 more)
 
-### Community 111 - "useCachedStats.ts"
+### Community 116 - "passkey-register/index.ts"
 Cohesion: 0.09
-Nodes (24): Etapa 141 — Monitoramento de Cache esconde justamente as views com falha e mostra "última verificação" da view errada, DeliveryMetricsCached, DriverStatsCached, HourlyMetricsCached, janelaDeDias(), TopDriver, useDashboardSummary(), useDeliveryMetricsCache() (+16 more)
+Nodes (20): JANELA_DESAFIOS_SEGUNDOS, LIMITE_DESAFIOS_POR_IP, OpcoesDesafio, pedirDesafio(), ResultadoDesafio, Chamada, TipoDesafio, Corpo (+12 more)
 
-### Community 112 - "masks.ts"
+### Community 117 - "exportToCSV"
+Cohesion: 0.11
+Nodes (28): Defeito no Filtro 1 deste documento, Defeito no Filtro 1 deste documento, Revisão 2026-12-13 (2) — `geo_trigger.test.sql`: perda por absorção parcial, Revisão 2026-12-13 (2) — `geo_trigger.test.sql`: perda por absorção parcial, Órfãos dentro da `main` (varredura de 14/12), Órfãos dentro da `main` (varredura de 14/12), 80 — [F] Migrar as páginas com cabeçalho próprio, Etapa 193 — Botao 'Exportar' da tela de pedidos nao tem handler nenhum (+20 more)
+
+### Community 118 - "masks.ts"
 Cohesion: 0.15
 Nodes (22): CepQuickFill(), CepQuickFillProps, lookupCep, viaCep, CepValidation, composeAddress(), lookupCep(), maskCep() (+14 more)
 
-### Community 113 - "github-settings-guard.mjs"
+### Community 119 - "github-settings-guard.mjs"
 Cohesion: 0.09
 Nodes (25): AGENTS.md — Lalamove V2, Banco — ler `docs/agentes/banco.md` antes de SQL, migration ou deploy, Bugs e funcionalidades, Comunicação, Fluxo Git — detalhe em `docs/agentes/github-ci.md`, Grafo de código (graphify), Onde fica o código nesta máquina (regra do dono), Postura (+17 more)
 
-### Community 114 - "NewOrderDialog"
-Cohesion: 0.07
-Nodes (31): Resumo, 156 — [F] Ícones do PWA e assets faltantes, 157 — [F] `manifest.json` completo, 158 — [F] Meta sociais e canonical corretos, 159 — [C] Headers de segurança e cache no Vercel 🔒 — ✅, 160 — [C] `.env.example` sincronizado — ✅, 161 — [C] `package.json` saneado, 162 — [C] `depcheck` sem dependências órfãs (+23 more)
-
-### Community 115 - "Auditoria de branches — nenhum trabalho de agente perdido"
-Cohesion: 0.11
-Nodes (26): Auditoria de branches — nenhum trabalho de agente perdido, Casos que exigiram leitura de código, Edge functions órfãs (só nas refs), Edge functions órfãs (só nas refs), Filtro 1 — `main` tem alguma linha que a branch não tem?, Filtro 2 — a branch é uma versão mais antiga?, Filtro 3 — para os arquivos exclusivos, foi remoção proposital?, Metodologia aplicada (3 filtros, em ordem) (+18 more)
-
-### Community 116 - "useSearchParamsState"
-Cohesion: 0.09
-Nodes (27): 140 — [F] Toasts com causa e ação, 146 — [F] Alvos de toque ≥ 44 px, 151 — [F] Filtros na URL, 90 — [F] Virtualizar listas longas, 138 — [L] Histórico de notificações no ledger, 97 — [L] Compatibilidade com `alerts_sent`, montar(), Sonda() (+19 more)
-
-### Community 117 - "Bloco 4 — Consistência: um cabeçalho, um padrão (79–96)"
-Cohesion: 0.10
-Nodes (28): 81 — [F] `actions` do cabeçalho via contexto, 82 — [F] FAB mobile contextual (ou removido), 84 — [F] Indicador de item ativo unificado, 85 — [F] Contraste do item ativo e do inativo em WCAG AA, 86 — [F] Área de toque mínima 44×44 na navegação mobile, 88 — [F] Hierarquia visual do cabeçalho, 89 — [F] Reduzir o ruído da faixa superior, 90 — [F] Um só gatilho de busca global (consome a etapa 47 do PLANO_FRONTEND_190) (+20 more)
-
-### Community 118 - "bundle-budget.unit.mjs"
+### Community 120 - "bundle-budget.unit.mjs"
 Cohesion: 0.12
 Nodes (26): ref_node_zlib, allAssetFiles(), budgetFromMeasurement(), evaluate(), extractInitialAssets(), gzipKB(), main(), measure() (+18 more)
 
-### Community 119 - "check-screen-permission-db-guards.mjs"
+### Community 121 - "check-screen-permission-db-guards.mjs"
 Cohesion: 0.07
 Nodes (21): args, arquivosDeTela, arquivosSql, exigirTrava, frontRaiz, LISTA_DE_PAPEIS, LITERAL, migrationsRaiz (+13 more)
 
-### Community 120 - "contraste-auditores.unit.mjs"
+### Community 122 - "contraste-auditores.unit.mjs"
 Cohesion: 0.13
 Nodes (25): badge, button, css, highlight, HIGHLIGHT_TSX, medir(), parseDestaque(), razaoComposta() (+17 more)
 
-### Community 121 - "manual.ts"
-Cohesion: 0.09
-Nodes (26): Base legal, Dados tratados, Exclusão a pedido do titular, LGPD na mensageria (etapa 142), Mascaramento em log, Retenção, 117 — [x] Opt-out do motorista, 92 — [x] Opt-out unificado (+18 more)
+### Community 123 - "static-map.ts"
+Cohesion: 0.11
+Nodes (24): ADR 006: Zapp Web V2 como gateway único do WhatsApp, Alternativas descartadas, Consequências, Contexto, Decisão, Referências, Status, Porta unica do ecossistema (decisao do dono, 14/12/2026) (+16 more)
 
-### Community 122 - "Onda 8 — Higiene: código morto, CI, observabilidade"
+### Community 124 - "Lalamove API v3 — Documentação Técnica Completa (Brasil)"
 Cohesion: 0.07
-Nodes (30): Etapa 270 — O guarda que vigia as configurações do GitHub dá "tudo certo" quando o token é recusado, Etapa 271 — A cadeia de migrations não roda do zero: três arquivos referenciam objetos que não existem ou que são criados depois, Etapa 272 — A linha de base anti-regressao, que as regras da pasta mandam rodar antes e depois de cada fatia, esta desatualizada e se contradiz com _ordem.md, Etapa 273 — P-15 e P-16 registram a PR #119 como aberta e a main sem o trabalho dela; migration e tela ja estao na main, Etapa 274 — Ligar na CI os guardas de segredo e de exposição (bundle, artefato de e2e, erro de edge, workflow com secret), Etapa 275 — Ligar na CI os ratchets de qualidade (lint, typecheck, implicit-any, a11y, i18n, bundle), Etapa 276 — Ligar na CI os guardas de perímetro e de workflow (pins de action, invariantes, settings do GitHub, matriz edge×tabela), Etapa 277 — O job security so quebra em vulnerabilidade critica: high passa verde (+22 more)
+Nodes (29): 10. Referência de Preços Reais (SP, ~4,5 km), 1. Autenticação HMAC SHA256, 3. Cotações (Quotations), 4. Pedidos (Orders), 5. Priority Fee, 6. Motorista (Driver), 7. Webhook, 9. Rate Limits (+21 more)
 
-### Community 123 - "AdvancedReportsPage.tsx"
-Cohesion: 0.15
-Nodes (24): ComparisonSummary, src_hooks_useadvancedreports_default_filters, CHART_COLORS, containerVariants, fmtCurrency(), itemVariants, STATUS_LABELS, VEHICLE_LABELS (+16 more)
+### Community 125 - "useReportData.ts"
+Cohesion: 0.12
+Nodes (21): 106 — [F] Evitar `select('*')` nas listas, Etapa 251 — CSV de Relatórios traz a coluna "Tempo Médio (min)" sempre zerada, averageDeliveryMinutes(), deliveryDurationMinutes(), DeliveryTimes, MAX_DELIVERY_MINUTES, base, ReportDistributionTabProps (+13 more)
 
-### Community 124 - "useMapbox.ts"
+### Community 126 - "useAnalyticsData.ts"
+Cohesion: 0.10
+Nodes (22): @date-fns/tz, analyticsChange(), AnalyticsData, calcChangePercent(), countDrivers(), countOrders(), DailyChartData, fetchAnalyticsData() (+14 more)
+
+### Community 127 - "useMapbox.ts"
 Cohesion: 0.15
 Nodes (27): ATTRIBUTION, isNotFound(), toDirectionsResult(), toFeature(), toRouteBody(), DirectionsResult, DirectionsRoute, GeoAddress (+19 more)
 
-### Community 125 - "snapshot-watchdog.test.ts"
-Cohesion: 0.09
-Nodes (22): bumpOpenAlert(), checkSnapshotFreshness(), checkWalletBalance(), checkWebhookSilence(), raiseAlert(), evaluateWalletBalance(), evaluateWebhookSilence(), SilenceReason (+14 more)
-
-### Community 126 - "useScrollRestoration"
+### Community 128 - "useIncidents.ts"
 Cohesion: 0.11
-Nodes (20): Acessibilidade da troca de rota, Botão Voltar e histórico, Estado na URL, Navegação — guia para agentes, Onde estão os testes, 67 — [F] `useDocumentTitle` em todas as rotas, 77 — [T] Teste de transição e scroll, AppContent() (+12 more)
+Nodes (26): [0.8.0] - 2025-06-18, Adicionado, 10. Regras de risco sobre colunas sem produtor (media), 16. Canais de notificação sem secrets em produção (critica) — já catalogado, 17. Escalonamento com função viva desatualizada (alta) — já catalogado, 9. Incidente → reavaliação descarta "aprovação manual" (media), Fluxo 4 — Incidente → score de risco → /risk-rules → alertas → escalonamento → send-notification → histórico, mockInsert (+18 more)
 
-### Community 127 - "Revisão 2026-12-13 — "sem consumidor" não é obsolescência"
-Cohesion: 0.09
-Nodes (26): Defeito no Filtro 1 deste documento, Defeito no Filtro 1 deste documento, Revisão 2026-12-13 (2) — `geo_trigger.test.sql`: perda por absorção parcial, Revisão 2026-12-13 (2) — `geo_trigger.test.sql`: perda por absorção parcial, Revisão 2026-12-13 — "sem consumidor" não é obsolescência, Revisão 2026-12-13 — "sem consumidor" não é obsolescência, Snapshots visuais das telas internas, Snapshots visuais das telas internas (+18 more)
+### Community 129 - "Onda 8 — Higiene: código morto, CI, observabilidade"
+Cohesion: 0.07
+Nodes (29): Etapa 270 — O guarda que vigia as configurações do GitHub dá "tudo certo" quando o token é recusado, Etapa 271 — A cadeia de migrations não roda do zero: três arquivos referenciam objetos que não existem ou que são criados depois, Etapa 272 — A linha de base anti-regressao, que as regras da pasta mandam rodar antes e depois de cada fatia, esta desatualizada e se contradiz com _ordem.md, Etapa 273 — P-15 e P-16 registram a PR #119 como aberta e a main sem o trabalho dela; migration e tela ja estao na main, Etapa 274 — Ligar na CI os guardas de segredo e de exposição (bundle, artefato de e2e, erro de edge, workflow com secret), Etapa 275 — Ligar na CI os ratchets de qualidade (lint, typecheck, implicit-any, a11y, i18n, bundle), Etapa 276 — Ligar na CI os guardas de perímetro e de workflow (pins de action, invariantes, settings do GitHub, matriz edge×tabela), Etapa 277 — O job security so quebra em vulnerabilidade critica: high passa verde (+21 more)
 
-### Community 128 - "20261122130100_geo_foundation.sql"
+### Community 130 - "20261122130100_geo_foundation.sql"
 Cohesion: 0.10
 Nodes (22): public.geo_audit_config, idx_geo_cache_expires, idx_geo_usage_month, idx_order_geo_events_order, idx_orders_delivery_place_id, idx_orders_pickup_place_id, public.geo_budget, public.geo_budget_status() (+14 more)
 
-### Community 129 - "CacheMonitoringPage.tsx"
-Cohesion: 0.09
-Nodes (23): class-variance-authority, CacheMonitoringPage, LiveMapPage, src_components_map_livemap_statusfilter, src_components_map_livemap_vehiclefilter, Alert, AlertDescription, AlertTitle (+15 more)
-
-### Community 130 - "geo-gateway.js"
+### Community 131 - "geo-gateway.js"
 Cohesion: 0.13
 Nodes (25): ref_k6, DIR, corpoGatewayLalamove(), corpoGeo(), headersPadrao(), lerAmbiente(), perfilDe(), PERFIS (+17 more)
 
-### Community 131 - "verify-release-targets.mjs"
+### Community 132 - "verify-release-targets.mjs"
 Cohesion: 0.12
 Nodes (24): ref_node_events, ref_node_http, HEADERS_OK, responder(), SCRIPT, servidorSaudavel(), SHA, ARGUMENTOS (+16 more)
 
-### Community 132 - "seed-database.ts"
+### Community 133 - "ImportContactsDialog.tsx"
+Cohesion: 0.11
+Nodes (23): papaparse, ETAPAS, ImportContactsDialog(), ImportContactsDialogProps, lerKind(), LinhaContato, LinhaRuim, ResultadoImportacao (+15 more)
+
+### Community 134 - "seed-database.ts"
 Cohesion: 0.21
 Nodes (28): ADDRESSES, ALERT_TYPES, clearTables(), DRIVER_STATUSES, FIRST_NAMES, generateLalamoveId(), generatePhone(), generatePlate() (+20 more)
 
-### Community 133 - "20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+### Community 135 - "20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
 Cohesion: 0.12
 Nodes (28): idx_auth_logs_created, idx_auth_logs_user, idx_blocked_ips_expires, idx_blocked_ips_ip, idx_mfa_sessions_user, idx_rate_limit_logs_created, idx_rate_limit_logs_ip, idx_user_roles_role (+20 more)
 
-### Community 134 - "parcial (179)"
+### Community 136 - "useScrollRestoration"
+Cohesion: 0.11
+Nodes (19): Acessibilidade da troca de rota, Estado na URL, Navegação — guia para agentes, Onde estão os testes, 67 — [F] `useDocumentTitle` em todas as rotas, 77 — [T] Teste de transição e scroll, AppContent(), Tela() (+11 more)
+
+### Community 137 - "parcial (179)"
 Cohesion: 0.20
 Nodes (24): parcial (179), Componentes Monitorados, checkBitrix24API(), checkCache(), checkDatabase(), checkEdgeFunctions(), checkEvolutionAPI(), checkExternalAPI() (+16 more)
 
-### Community 135 - "Parâmetros"
+### Community 138 - "Parâmetros"
 Cohesion: 0.08
 Nodes (27): 16 cidades cobertas (confirmado em produção), 2. Cidades e Serviços Disponíveis no Brasil, Campo `item` (deliveryItemSpecification), Estrutura real do objeto cidade, Todos os 14 serviceTypes disponíveis no Brasil, Todos os 28 specialRequests disponíveis, 14 serviceTypes, 16 cidades cobertas (+19 more)
 
-### Community 136 - "Onda 5 — Robustez: erros, estados, concorrência"
+### Community 139 - "Onda 5 — Robustez: erros, estados, concorrência"
 Cohesion: 0.07
 Nodes (28): Etapa 170 — Os quatro crons que chamam edge functions são disparo cego: nada lê a resposta HTTP e o pg_cron marca 'succeeded' mesmo com 401, Etapa 171 — Rotinas de retenção e rollup existem mas nunca foram agendadas: logs de erro e uso de contrato crescem sem corte, Etapa 172 — lalamove-api e lalamove-uapi chamam a Lalamove sem nenhum timeout, com ate 3 tentativas por chamada, Etapa 176 — Limitar e paginar incidentes, dispositivos e contatos (useIncidents, useUserDevices, useContacts), Etapa 177 — Limitar e paginar os logs de rate limit, webhook e aprovação de senha, Etapa 178 — Rastreamento ao vivo refaz a consulta inteira a cada evento de GPS, além do intervalo de 5 s, Etapa 179 — Falha transitória na RPC de permissões tranca o usuário em /unauthorized até recarregar a página, Etapa 182 — 24 referencias de GitHub Action por tag mutavel e 2 actions fora da allowlist (+20 more)
 
-### Community 137 - "networkGuard.ts"
+### Community 140 - "UapiSessionRequired.test.tsx"
 Cohesion: 0.11
-Nodes (19): JANELA_DESAFIOS_SEGUNDOS, LIMITE_DESAFIOS_POR_IP, OpcoesDesafio, pedirDesafio(), ResultadoDesafio, Chamada, TipoDesafio, checkNetworkAccess() (+11 more)
+Nodes (20): h, SESSION_ERROR, UapiStatementPanel(), pedido, UapiWalletTransaction, CANCEL_ORDER_REASONS, CancelOrderReason, cancelOrderReasonOptions (+12 more)
 
-### Community 138 - "Bloco 6 — Fluxos complexos: wizard, rascunho e guarda de saída (117–144)"
-Cohesion: 0.08
-Nodes (27): [1.2.0] - 2025-06-22, Adicionado, Melhorado, 117 — [F] `NewOrderDialog` virar wizard declarado em 4 passos, 120 — [F][D] Rascunho retomável do pedido (U4) 🔒, 121 — [F] Rascunho não guarda dado além do necessário, 122 — [F] Indicador "rascunho salvo", 123 — [F] Fechar o wizard pede confirmação quando há dado (+19 more)
+### Community 141 - "AdvancedReportsPage.tsx"
+Cohesion: 0.16
+Nodes (22): src_hooks_useadvancedreports_default_filters, CHART_COLORS, containerVariants, fmtCurrency(), itemVariants, STATUS_LABELS, VEHICLE_LABELS, ReportsComparisonCard() (+14 more)
 
-### Community 139 - "GeoProvider"
+### Community 142 - "GeoProvider"
 Cohesion: 0.08
 Nodes (16): Bloqueios de infraestrutura, Dependências do dono (sem rota MCP), Funções com `provider: 'off'`, O que ficou desligado ou para depois, Provedores, Recursos do Mapbox não usados, 22 — Contrato zod em `_shared/schemas.ts`, 23 — Interface `GeoProvider` em `geo-gateway/providers/types.ts` (+8 more)
 
-### Community 140 - "useReportData.ts"
-Cohesion: 0.14
-Nodes (20): 106 — [F] Evitar `select('*')` nas listas, Etapa 251 — CSV de Relatórios traz a coluna "Tempo Médio (min)" sempre zerada, averageDeliveryMinutes(), deliveryDurationMinutes(), DeliveryTimes, MAX_DELIVERY_MINUTES, base, ReportDistributionTabProps (+12 more)
+### Community 143 - "Bloco 3 — Feedback visual da transição (59–78)"
+Cohesion: 0.08
+Nodes (24): 113 — [x] [F] Componente `IconButton` com `label` obrigatório, 128 — [x] [F] `aria-live` para toasts e loaders, 49 — [F] Menu alinhado às rotas, 59 — [F] Transição só no `Outlet` (consome a etapa 46 do PLANO_FRONTEND_190), 60 — [F][D] Trocar a animação de rota por CSS (U9), 61 — [F] Duração e curva padronizadas em tokens, 62 — [F] Barra de progresso de navegação, 64 — [F] Esqueleto não "salta" para o conteúdo (+16 more)
 
-### Community 141 - "shortcuts.ts"
+### Community 144 - "MapProviderSelector.tsx"
+Cohesion: 0.10
+Nodes (18): 12 — [F] `window.open` sempre com `noopener,noreferrer`, USING_OWN_KEY, HistoryEvent, HistoryTarget, LiveMapOverlays(), LiveMapOverlaysProps, MapProviderSelector(), MapProviderSelectorProps (+10 more)
+
+### Community 145 - "shortcuts.ts"
 Cohesion: 0.11
 Nodes (21): 133 — [F] Atalhos de teclado documentados e sem conflito, KeyBadge(), KeyboardShortcutsModalProps, AcaoDaFila, alvoAceitaTexto(), ContextoTeclaFila, decidirAtalhoFila(), TECLAS (+13 more)
 
-### Community 142 - "useAnalyticsData.ts"
-Cohesion: 0.12
-Nodes (22): @date-fns/tz, analyticsChange(), AnalyticsData, calcChangePercent(), countDrivers(), countOrders(), DailyChartData, fetchAnalyticsData() (+14 more)
-
-### Community 143 - "20260711185011_e422dc54-64d2-4379-8882-138f7bf9abb4.sql"
+### Community 146 - "20260711185011_e422dc54-64d2-4379-8882-138f7bf9abb4.sql"
 Cohesion: 0.08
 Nodes (26): idx_active_tracking_driver_id, idx_alerts_driver_id, idx_alerts_order_id, idx_alerts_sent_alert_id, idx_bitrix24_activities_order_id, idx_driver_approval_queue_order_id, idx_driver_approval_queue_status_reviewed, idx_driver_incidents_order_id (+18 more)
 
-### Community 144 - "ADR 006: Zapp Web V2 como gateway único do WhatsApp"
-Cohesion: 0.08
-Nodes (21): ADR 006: Zapp Web V2 como gateway único do WhatsApp, Alternativas descartadas, Consequências, Contexto, Decisão, Referências, Status, 5.1 REST API v3 (`https://rest.lalamove.com`, sandbox `https://rest.sandbox.lalamove.com`) (+13 more)
+### Community 147 - "saida-protegida.tsx"
+Cohesion: 0.12
+Nodes (13): Saída protegida e transição, CtxSaida, SaidaProtegidaProvider(), Tela(), Tela(), SkipLink(), useInputMethod(), ContextoBloqueio (+5 more)
 
-### Community 145 - "Achados"
+### Community 148 - "🏗️ Arquitetura - Lalamove Guardian"
+Cohesion: 0.08
+Nodes (26): 1. Lalamove API, 2. Bitrix24 CRM, 3. Mapbox GL, 4. Lovable AI (Gemini 2.5 Flash), 🏗️ Arquitetura - Lalamove Guardian, Benchmarks Atuais, Camadas de Segurança, 🧠 Decisões de Arquitetura (+18 more)
+
+### Community 149 - "Achados"
 Cohesion: 0.08
 Nodes (25): 10. [media] `performance-budget.json` existe e nunca é aplicado — nao_implementado, 11. [media] `check-workflow-pins.mjs` reprova a main hoje — implementado_com_falha, 12. [baixa] `docs/ci/MATRIZ_EDGE_TABELA.md` desatualizada (o `--check` falha hoje) — implementado_com_falha, 13. [media] `docs/agentes/github-ci.md` descreve um CI que não existe — implementado_com_falha, 14. [baixa] Bloco `# docs:` do `ci.yml` ainda promete deploy — implementado_com_falha, 16. [baixa] `scripts/ci/README.md` contradiz a CI atual — implementado_com_falha, 17. [media] Teste de I/O das edges na main fica vermelho e não espera o deploy — implementado_com_falha, 18. [baixa] `contract-tests` roda cada teste Deno duas vezes e em Deno 1.x — implementado_com_falha (+17 more)
 
-### Community 146 - "📄 Páginas e Módulos"
+### Community 150 - "📄 Páginas e Módulos"
 Cohesion: 0.08
 Nodes (26): 10. Alertas (`/alerts`), 11. Configuração de Alertas (`/alert-configurations`), 12. Histórico de Notificações (`/notification-history`), 13. Dashboard SLA (`/sla`), 14. Regras de Risco (`/risk-rules`), 15. Avaliações (`/evaluations`), 16. Webhooks (`/webhooks`), 17. Bitrix24 (`/bitrix24`) (+18 more)
 
-### Community 147 - "Onda 7 — Experiência de uso e consistência"
+### Community 151 - "Onda 7 — Experiência de uso e consistência"
 Cohesion: 0.08
 Nodes (26): Etapa 240 — A cadeia de migrations não aplica do zero: quatro colisões abortam `supabase db reset` / recriação do banco, Etapa 241 — Trigger de geofence lê OLD em INSERT: o primeiro ponto do rastreio pode abortar o upsert e o rastreio nunca começa, Etapa 242 — Prova de entrega sem stopIndex sobrescreve TODAS as paradas do pedido com a mesma imagem e o mesmo status, Etapa 244 — Erro do Bitrix24 chega em corpo HTTP 200 e é contado como sucesso em três pontos, Etapa 245 — Botão de renomear dispositivo não pergunta o nome: grava um rótulo automático, Etapa 246 — Cartões de estatística das aprovações de senha contam apenas a lista já filtrada — 'Aprovadas' e 'Rejeitadas' ficam sempre em zero, Etapa 247 — Filtro de busca sem escape: virgula ou parentese no termo quebram a consulta da lista de pedidos, Etapa 248 — "Motoristas Ativos" conta linhas de rastreamento e de cache, não motoristas distintos (+18 more)
 
-### Community 148 - "medir-tipografia.cjs"
+### Community 152 - "medir-tipografia.cjs"
 Cohesion: 0.11
 Nodes (22): ref_fs, migrationFiles, BUDGET, CONFIG, DEFAULT_SCALE, fs, INDEX_HTML, isNamedAbove16() (+14 more)
 
-### Community 149 - "typecheck-ratchet.mjs"
+### Community 153 - "@supabase/supabase-js"
+Cohesion: 0.08
+Nodes (10): @supabase/supabase-js, supabase, supabase, supabase, supabase, supabase, supabase, supabase (+2 more)
+
+### Community 154 - "typecheck-ratchet.mjs"
 Cohesion: 0.16
 Nodes (20): assertUsableCompilerResult(), compareBaseline(), contextHashForLine(), createBaseline(), createSourceLineReader(), diffMultisets(), formatIssue(), issueKey() (+12 more)
 
-### Community 150 - "micro-interactions.tsx"
+### Community 155 - "micro-interactions.tsx"
 Cohesion: 0.08
 Nodes (22): AnimatedCounterProps, AnimatedPercentage(), AnimatedPercentageProps, BounceBadgeProps, GlowEffect(), GlowEffectProps, HoverScale(), HoverScaleProps (+14 more)
 
-### Community 151 - "useGeo.ts"
+### Community 156 - "useGeo.ts"
 Cohesion: 0.12
 Nodes (24): GEO_PRECISIONS, GeoPlaceDetailsVars, UseGeoAutocompleteOptions, UseGeoAutocompleteResult, GeoAddress, GeoAddressComponents, GeoAutocompleteRequest, GeoBias (+16 more)
 
-### Community 152 - "useDriverEvaluation.ts"
-Cohesion: 0.09
-Nodes (20): 2. Ações internas nunca chamadas e ações do front que a edge não trata, Adiados para a V3 (decisão do dono, 2026-11-21), Fila atual, Itens concluídos, Itens obsoletos (2026-11-20), Ordem de execução do backlog, Regras da Fase 2, Adiado por decisao de produto (nao wirear) (+12 more)
+### Community 157 - "useJobQueue.ts"
+Cohesion: 0.10
+Nodes (23): Comandos, Grafo de código (graphify) — detalhes, Mapa do repositório — referência para agentes, Mapa rápido, Onde olhar primeiro, 11. Achados novos (2ª rodada — front, IDs, notificações, fila, ledger), O que está bem feito e deve ser preservado, Painel `/job-queue` (+15 more)
 
-### Community 153 - "LiveMap.test.tsx"
+### Community 158 - "LiveMap.test.tsx"
 Cohesion: 0.08
 Nodes (10): 124 — [F] Popups e marcadores do mapa acessíveis por teclado, Etapa 077 — Botões 'Trajeto' e 'Google' do popup do motorista não fazem nada em produção (listener nunca é anexado), Etapa 226 — Balão de informações do motorista fecha sozinho a cada ciclo de atualização, countMapLoadMock, mocks, providerState, setPopup(), StubMap (+2 more)
 
-### Community 154 - "cenarios.mjs"
+### Community 159 - "cenarios.mjs"
 Cohesion: 0.09
 Nodes (18): base(), comp(), fails, GERADOR, JS, KEEP, PKG(), scenarios (+10 more)
 
-### Community 155 - "check-bundle-secrets.unit.mjs"
+### Community 160 - "check-bundle-secrets.unit.mjs"
 Cohesion: 0.16
 Nodes (20): avaliar(), decodificarPayload(), ehArquivoVarrido(), EXTENSOES, extrairTokens(), guarda(), listarArquivosVarridos(), main() (+12 more)
 
-### Community 156 - "gerar-banco.mjs"
+### Community 161 - "gerar-banco.mjs"
 Cohesion: 0.13
 Nodes (24): CAMPO_TODO, chamarApi(), compararEdges(), conferirOrigem(), contarStatus(), contarUsoNoCodigo(), edgesNoRepo(), extrairInventario() (+16 more)
 
-### Community 157 - "lalamove-api.ts"
-Cohesion: 0.12
-Nodes (20): API Lalamove (v3 + UAPI) — referência para agentes, As cinco edges e o que cada uma faz, Fora do front: token manager + n8n, Regras, api(), apiPost(), callLalamoveGateway(), GatewayPayload (+12 more)
-
-### Community 158 - "orderErrors.ts"
-Cohesion: 0.11
-Nodes (18): 5.2 Arquivos usados só por testes (4), A. Autenticação e credenciais, B. Cotação, C. Pedido, Consolidação, D. Rastreio e webhooks, E. Infraestrutura e rede, Simulação exaustiva de cenários de falha — Lalamove (v3 + UAPI) (+10 more)
-
-### Community 159 - "exportToCSV"
-Cohesion: 0.16
-Nodes (20): Órfãos dentro da `main` (varredura de 14/12), Órfãos dentro da `main` (varredura de 14/12), 80 — [F] Migrar as páginas com cabeçalho próprio, AchievementPoints(), downloadFile(), src_lib_exportutils_escapehtml, exportToCSV(), exportToJSON() (+12 more)
-
-### Community 160 - "Bloco 1 — Contratos únicos para as 18 Edge Functions restantes (21–45)"
+### Community 162 - "Bloco 1 — Contratos únicos para as 18 Edge Functions restantes (21–45)"
 Cohesion: 0.09
 Nodes (24): 21 — [E] Schemas `lalamove-api` (discriminador `action` de query **ou** body), 23 — [E] Schema `lalamove-gateway`, 24 — [E] Schema `job-worker` (envelope + payload por `type`), 25 — [E] Schema `bitrix24-sync`, 26 — [E] Schema `external-companies`, 28 — [E] Schema `mcp-query`, 29 — [E] Schemas das edges disparadas por cron/sem body, 30 — [E] Contrato do proxy `llm-wh` sem consumir o corpo (+16 more)
 
-### Community 161 - "RouteProgressBar.tsx"
-Cohesion: 0.14
-Nodes (20): Etapa 150 — Nao existe vercel.json nem fallback de SPA no repositorio, com 58 rotas em BrowserRouter, Arquivos, Fontes SQL, Regras humanas, regras_negocio — regras de negócio para agentes de IA, Rodar local, Secrets, Testes de regressão (+12 more)
-
-### Community 162 - "RiskRulesPage.tsx"
-Cohesion: 0.14
-Nodes (20): 1. Arquitetura — **7/10**, 125 — [F][D] Guarda de saída com `useBlocker` (U5), RiskRulesPage, BloqueioDeSaida, useBloqueioDeSaida(), useDirtyTracker(), useGuardDeSaida(), RiskRule (+12 more)
-
-### Community 163 - "MapHUD"
-Cohesion: 0.10
-Nodes (21): 8. i18n, 142 — [F] Dados simulados fora da produção, 178 — [F] Comentários "MVP"/"simulated" eliminados, 75 — `useGoogleMapsLoader.ts` para chave própria, 76 — `GoogleMapsCanvas.tsx` com Advanced Markers, 78 — Mesmo no Mapbox, 79 — Mini-mapa no detalhe do pedido ✅, 81 — Autocomplete com viés de localização ✅ (+13 more)
+### Community 163 - "useTrackingData.ts"
+Cohesion: 0.19
+Nodes (16): Google3DCanvas(), Google3DCanvasProps, isWebGL2Supported(), GoogleMapsCanvasProps, EtaIndicator, EtaTrend, useMapAlerts(), filtrar() (+8 more)
 
 ### Community 164 - "2. O que a UAPI deve garantir"
 Cohesion: 0.09
 Nodes (22): 1.1 `public.active_tracking` — uma linha por pedido, 1.2 `public.lalamove_orders` — somente leitura, 1.3 `public.lalamove_stops` — somente leitura, 1.4 `public.geo_defaults` — somente leitura, 1. O que este repo lê, 1. O que o motor lê, 2.1 UPSERT a cada ciclo de 10–15 s, 2.2 Triggers: os disparadores reais (+14 more)
 
-### Community 165 - "errorMonitoring.ts"
-Cohesion: 0.12
-Nodes (20): Erros em produção (`runtime_error_logs`), Problema: erro do navegador não aparece na tela `/error-monitoring`, Problema: erro não chega ao banco, Problema: health check reportando "down" incorretamente, 🔧 Troubleshooting, 175 — [F] `ErrorBoundary` por rota com relatório, useErrorStats(), StatsCards() (+12 more)
-
-### Community 166 - "useGeo.contract.test.ts"
+### Community 165 - "useGeo.contract.test.ts"
 Cohesion: 0.14
 Nodes (21): 33 — Hook `src/hooks/useGeo.ts` ✅, 83 — Remover `mapbox-proxy` e `get-mapbox-token` redundantes, ADDRESS, geo, Impl, invokeMock, useDebouncedValue(), isNotFound() (+13 more)
 
-### Community 167 - "zapp-callback/payload.ts"
-Cohesion: 0.15
-Nodes (21): 74 — [L] Máquina de estados, 96 — [L] Edge `zapp-callback`, actionForErrorCode(), asNumber(), asString(), CALLBACK_EVENTS, CallbackEvent, CHANNEL_STATES (+13 more)
-
-### Community 168 - "Onda 2 — Fluxos principais quebrados"
+### Community 166 - "Onda 2 — Fluxos principais quebrados"
 Cohesion: 0.09
 Nodes (22): 04 — Plano de correção em 300 etapas, Etapa 059 — Cancelamento manual grava 'CANCELED' numa coluna que só aceita 'CANCELLED' — o pedido nunca é marcado como cancelado no banco, Etapa 060 — Nenhuma guarda de transição na única função que muda status do pedido: evento desconhecido vira 'ON_GOING' e ressuscita pedido já concluído, Etapa 061 — Job travado volta para PENDING sem incrementar attempts — laço infinito de redispatch, sem limite de tentativas, Etapa 062 — banco.md ensina que "o merge e o apply" de migration e nega a existencia de workflow de migration; existe .github/workflows/apply-migrations.yml, manual, Etapa 063 — deploy.md afirma que nao existe automacao de deploy de edge function; .github/workflows/deploy-edges.yml faz exatamente isso em push para main, Etapa 064 — docs/DEPLOYMENT.md e README.md descrevem a producao na Lovable, e banco.md usa o DEPLOYMENT.md como fonte do fluxo de migration, Etapa 065 — mensageria.md manda o plantao olhar o ledger notification_messages e a edge zapp-callback; nenhum dos dois existe no repo (+14 more)
 
-### Community 169 - "ImportContactsDialog.tsx"
-Cohesion: 0.13
-Nodes (18): papaparse, ETAPAS, ImportContactsDialog(), ImportContactsDialogProps, lerKind(), LinhaContato, LinhaRuim, ResultadoImportacao (+10 more)
-
-### Community 170 - "has"
+### Community 167 - "has"
 Cohesion: 0.12
 Nodes (23): aggregate(), camadaDe(), cap(), closure(), componentes, dominioDe(), edges, enrich() (+15 more)
 
-### Community 171 - "redigir-relatorio.unit.mjs"
+### Community 168 - "redigir-relatorio.unit.mjs"
 Cohesion: 0.25
 Nodes (21): arquivosDeTexto(), arquivosZip(), BINARIOS, contarRestantes(), crc32(), escreverZip(), extensaoDe(), formasDoSegredo() (+13 more)
 
-### Community 172 - "gerar-rotas.mjs"
+### Community 169 - "gerar-rotas.mjs"
 Cohesion: 0.16
 Nodes (22): componentesDoApp(), ehTeste(), ESTRUTURA, EXTENSOES, extrairChamadas(), extrairImports(), fechoDaPagina(), gerarRotas() (+14 more)
 
-### Community 173 - "layout-guard.mjs"
+### Community 170 - "layout-guard.mjs"
 Cohesion: 0.14
 Nodes (19): ANTI_PATTERNS, APP, blocoDoAppLayout(), carregarPagina(), especificadores(), fimDaTag(), paginasDoShell(), resolverArquivo() (+11 more)
 
-### Community 174 - "lalamoveReasons.ts"
-Cohesion: 0.14
-Nodes (18): UapiStatementPanel(), pedido, UapiWalletTransaction, CANCEL_ORDER_REASONS, CancelOrderReason, cancelOrderReasonOptions, CHANGE_DRIVER_REASONS, ChangeDriverReason (+10 more)
-
-### Community 175 - "MapaFalso"
-Cohesion: 0.09
-Nodes (4): BoundsFalso, estado, MapaFalso, PopupFalso
-
-### Community 176 - "evaluate-driver/risk.ts"
+### Community 171 - "evaluate-driver/risk.ts"
 Cohesion: 0.16
 Nodes (18): calculateRiskAnalysis(), delaySubScore(), DriverStatsLike, failureSubScore(), incidentsSubScore(), ratingSubScore(), RECENCY_BAD_DAYS, RECENCY_WARN_DAYS (+10 more)
 
-### Community 177 - "WaitingTimeCounter.tsx"
+### Community 172 - "lalamove-uapi/index.ts"
+Cohesion: 0.15
+Nodes (20): buildUapiBody(), buildUapiUrl(), decodeJwtPayload(), downloadReceipt(), exchangeCoupon(), fetchComTimeout(), generateDeviceId(), generateSu() (+12 more)
+
+### Community 173 - "WaitingTimeCounter.tsx"
 Cohesion: 0.19
 Nodes (16): Fila de aprovações, Onda 7 — Experiência de uso e consistência, UrgencyConfig, UrgencyIndicator(), getUrgencyClass(), URGENCY_CLASSES, WaitingTimeCounter(), WaitingTimeCounterProps (+8 more)
 
-### Community 178 - "ImportCSVDialog.tsx"
+### Community 174 - "useDriverEvaluation.ts"
+Cohesion: 0.13
+Nodes (17): 2. Ações internas nunca chamadas e ações do front que a edge não trata, Adiado por decisao de produto (nao wirear), Descartados como cobertos por caminho alternativo, Metodo, P-16 · Hooks orfaos: o que foi wireado e o que fica adiado, Risco residual, chamadas, linhasExistentes (+9 more)
+
+### Community 175 - "ImportCSVDialog.tsx"
 Cohesion: 0.18
 Nodes (19): 153 — [F] Importação CSV com validação, ArquivoRejeitado, CSV_MAX_BYTES, CSV_MAX_ROWS, CSV_MIME_TIPOS, detectIdColumn(), ExtractedIds, extractOrderIds() (+11 more)
 
-### Community 179 - "Causa raiz: Documentos de instrução e backlog congelados em 8 de novembro, descrevendo um repositório que já mudou"
+### Community 176 - "zapp-callback/payload.ts"
+Cohesion: 0.15
+Nodes (20): 74 — [L] Máquina de estados, 96 — [L] Edge `zapp-callback`, actionForErrorCode(), asNumber(), asString(), CALLBACK_EVENTS, CallbackEvent, CHANNEL_STATES (+12 more)
+
+### Community 177 - "Causa raiz: Documentos de instrução e backlog congelados em 8 de novembro, descrevendo um repositório que já mudou"
 Cohesion: 0.09
 Nodes (22): A-006 — P-04 e P-10 afirmam que as chaves legacy foram rotacionadas e estao 401; banco.md diz o oposto e e a fonte mais recente, A-024 — banco.md ensina que "o merge e o apply" de migration e nega a existencia de workflow de migration; existe .github/workflows/apply-migrations.yml, manual, A-025 — deploy.md afirma que nao existe automacao de deploy de edge function; .github/workflows/deploy-edges.yml faz exatamente isso em push para main, A-026 — docs/DEPLOYMENT.md e README.md descrevem a producao na Lovable, e banco.md usa o DEPLOYMENT.md como fonte do fluxo de migration, B-005 — Três crons de cache documentados como ativos vêm de migration que nunca rodou, e dois apontam para materialized views que não existem em lugar nenhum, B-007 — mapa-repo.md afirma que nenhum doc e gerado por script e que vários scripts tem service_role/PAT no codigo; as duas afirmacoes sao falsas hoje, B-024 — `geo-admin` ficou fora do registro de contratos, mas o doc afirma "26 de 26 Edge Functions com entrada validada", B-039 — Dois pares de crons agendam a mesma rotina com nomes diferentes, e o documento descreve cada par como rotinas distintas (+14 more)
 
-### Community 180 - "ðŸ”’ Security - Lalamove Guardian"
+### Community 178 - "ðŸ”’ Security - Lalamove Guardian"
 Cohesion: 0.09
 Nodes (21): API:, AutenticaÃ§Ã£o, Checklist, Desenvolvimento, Funções `SECURITY DEFINER`, HMAC (Lalamove):, Materialized views, Mensageria (Zapp / SMS) (+13 more)
 
-### Community 181 - "manifest.json"
+### Community 179 - "manifest.json"
 Cohesion: 0.09
 Nodes (21): background_color, categories, description, dir, display, display_override, icons, id (+13 more)
 
-### Community 182 - "20261126180000_hardening_searchpath_indices_fk.sql"
+### Community 180 - "20261126180000_hardening_searchpath_indices_fk.sql"
 Cohesion: 0.10
 Nodes (21): public.message_templates, public.messaging_settings, public.notification_routes, public.system_logs, geo_budget_updated_by_idx, geo_defaults_updated_by_idx, geo_settings_updated_by_idx, lalamove_webhook_config_registered_by_idx (+13 more)
 
-### Community 183 - "workflow-test-support.mjs"
+### Community 181 - "workflow-test-support.mjs"
 Cohesion: 0.15
 Nodes (19): Estrutura, workflows, docs e testes (porte do Zapp Web V2 — grupo 1), Limitações conhecidas, O que NÃO foi portado do Zapp Web V2 (e por quê), Outros guardas desta pasta, Pendências de ligação, `scripts/ci/` — guardas de CI do Lalamove V2, assertBlocking(), conditionAllows() (+11 more)
 
-### Community 184 - "MapaFalso"
+### Community 182 - "parse_sql_schema"
+Cohesion: 0.15
+Nodes (22): analyze_code_file(), balanced(), extract_html_constraints(), extract_zod(), is_archived_sql(), is_test_file(), new_table(), op_from_chain() (+14 more)
+
+### Community 183 - "MapaFalso"
 Cohesion: 0.09
 Nodes (5): coletas, entregas, estado, MapaFalso, PopupFalso
 
-### Community 185 - "🏗️ Arquitetura - Lalamove Guardian"
+### Community 184 - "2. Itens por documento (não cobertos / parciais)"
 Cohesion: 0.10
-Nodes (21): 🏗️ Arquitetura - Lalamove Guardian, Benchmarks Atuais, Camadas de Segurança, 🧠 Decisões de Arquitetura, 📊 Diagrama de Arquitetura, Fluxo 1: Avaliação de Motorista, Fluxo 2: Rastreamento GPS, Fluxo 3: Aprovação Manual (+13 more)
+Nodes (20): 1. Tabela de cobertura, 2.10 docs/pendencias (P-01…P-11, _ordem, _linha-de-base, _regras-de-negocio), 2.11 docs/agentes/pendencias-dono.md, 2.12 scripts/*/README.md e .hermes.md, 2.13 claude/mapbox-x-lalamove-v2-plano-100-etapas-2026-11-21.md, 2.14 docs/qa/05-PROGRESSO.md — 6 etapas abertas que a auditoria não listou, 2.15 docs/adr/001-rls-first-architecture.md, 2.16 Docs de referência — inconsistências (+12 more)
 
-### Community 186 - "G — Autorização em 3 camadas (rota/menu × front × RLS/edges) — Lalamove V2"
+### Community 185 - "G — Autorização em 3 camadas (rota/menu × front × RLS/edges) — Lalamove V2"
 Cohesion: 0.10
 Nodes (20): 10. [MÉDIA] RLS mais aberta que a tela: viewer (ou logado sem papel) escreve via API, 11. [MÉDIA] Permissões granulares existem no banco e quase não são aplicadas, 12. [BAIXA] Menu mostra itens que a rota recusa, 13. [BAIXA] Código morto de autorização, 14. [BAIXA] Edges com gate diferente do declarado/da tela, 15. [BAIXA] `geo_blocks` sem policy de SELECT na cadeia, 16. [BAIXA] Policy órfã `TO anon USING (true)` em `alert_configurations`, 17. [BAIXA · candidato_descomissionamento] Bitrix24 sem checagem de papel nas edges (+12 more)
 
-### Community 187 - "useMessagingOrderVariables.ts"
+### Community 186 - "Revisão 2026-12-13 — "sem consumidor" não é obsolescência"
+Cohesion: 0.13
+Nodes (18): Revisão 2026-12-13 — "sem consumidor" não é obsolescência, Revisão 2026-12-13 — "sem consumidor" não é obsolescência, Snapshots visuais das telas internas, Snapshots visuais das telas internas, Testes de edge ausentes na `main` (varredura de 14/12), Testes de edge ausentes na `main` (varredura de 14/12), Testes de unidade que só existiam nas refs (varredura de 13/12), Testes de unidade que só existiam nas refs (varredura de 13/12) (+10 more)
+
+### Community 187 - "message"
+Cohesion: 0.10
+Nodes (21): 8. Códigos de Erro, Mensagens reais de `ERR_INVALID_FIELD`, Tabela de erros confirmados em produção, A-007 — route-analyzer: usuário `viewer` usa o LLM pago sem limite e recebe pedidos completos (nome do cliente) lidos com service_role, A-020 — Exportação em PDF injeta texto do banco no HTML sem escapar, em janela de mesma origem, B-045 — Alerta crítico pode ser salvo com tempo menor que o de aviso, B-048 — Parametro de pagina da URL nao e validado e vai direto para o intervalo da consulta, B-062 — Campo CIDR da whitelist aceita qualquer texto e pode quebrar a função de verificação de IP no banco (+13 more)
+
+### Community 188 - "Plano Front-End Sênior — Lalamove V2: correções, contratos e melhorias em 190 etapas (22/11/2026)"
+Cohesion: 0.10
+Nodes (20): 156 — [F] Ícones do PWA e assets faltantes, 157 — [F] `manifest.json` completo, 158 — [F] Meta sociais e canonical corretos, 159 — [C] Headers de segurança e cache no Vercel 🔒 — ✅, 160 — [C] `.env.example` sincronizado — ✅, 161 — [C] `package.json` saneado, 162 — [C] `depcheck` sem dependências órfãs, 164 — [C] ESLint sem `eslint-disable` espalhado — ✅ (parcial: 21 restantes = reescrita de hook) (+12 more)
+
+### Community 189 - "useMessagingOrderVariables.ts"
 Cohesion: 0.15
 Nodes (19): 134 — [L] Editor de templates, PEDIDO, renderPreview(), smsSegments(), useSaveTemplateVersion(), COLUNAS_PEDIDO, contato(), janelaBrt() (+11 more)
 
-### Community 188 - "useMessagingMetrics.ts"
+### Community 190 - "useMessagingMetrics.ts"
 Cohesion: 0.13
 Nodes (18): 140 — [L][Z] Métricas, 141 — [L][Z] Alertas operacionais, 142 — [x] LGPD, 143 — [L][Z] Revisão de segurança, 144 — [L][Z] Runbook, Bloco 12 — Observabilidade, custo, LGPD e segurança (140–144), entrada(), saida() (+10 more)
 
-### Community 189 - "Onda 4 — Funcionalidades incompletas"
-Cohesion: 0.10
-Nodes (21): Etapa 143 — IP Whitelist e Bloqueio Geográfico são telas de segurança que nenhum código aplica, Etapa 144 — Dashboard de Analytics mostra variação percentual inventada (+12%, +8%, -3%, -15%) como "vs período anterior", Etapa 145 — AGENTS.md indica a edge mapbox-proxy como o proxy do Mapbox; ela foi removida do repo na etapa 61, Etapa 146 — pendencias-dono.md apresenta 3 PRs como abertas aguardando decisao do dono; as 3 estao mergeadas na main, Etapa 148 — Falhas de consulta engolidas: contadores da sidebar e contagem de incidentes viram zero sem avisar, Etapa 149 — Painel de saúde do sistema mostra números inventados e mina um token Mapbox a cada 30 segundos, Etapa 151 — Abrir o painel de configurações do mapa zera os limiares de alerta que o operador acabou de ajustar, Etapa 155 — Banner 'Secrets de notificação pendentes' é fixo no código e o botão Configurar não faz nada (+13 more)
-
-### Community 190 - "check-realtime-subscriptions.mjs"
+### Community 191 - "check-realtime-subscriptions.mjs"
 Cohesion: 0.22
 Nodes (20): typescript, baselineDaPublicacao(), evaluateRealtimeSubscriptions(), extractRealtimeSubscriptions(), boundOnTarget(), collectBindings(), isKnownWrapperCallee(), isKnownWrapperIdentifier() (+12 more)
 
-### Community 191 - "check-test-inventory.mjs"
+### Community 192 - "check-test-inventory.mjs"
 Cohesion: 0.20
 Nodes (19): ALLOWLIST_NODE, casaPadrao(), gitLsFilesOuDisco(), listarArquivosNoDisco(), visitar(), orfaosDeno(), orfaosDoInventario(), orfaosNode() (+11 more)
 
-### Community 192 - "gerar-openapi.ts"
+### Community 193 - "gerar-openapi.ts"
 Cohesion: 0.16
 Nodes (20): chaveYaml(), DESCRICAO_CONTRATO, DESCRICAO_ERRO_VALIDACAO, DESTINO, ERRO_CONTRATO_DESCONHECIDO, escalar(), expoeDescoberta(), gerarDocumentoOpenApi() (+12 more)
-
-### Community 193 - "useSLOMetrics.ts"
-Cohesion: 0.13
-Nodes (19): bucketConfig(), classify(), ErrorRow, fetchSLOMetrics(), latencyBudgetConsumed(), percentile(), SLO_TARGETS, SLOIndicator (+11 more)
 
 ### Community 194 - "compilerOptions"
 Cohesion: 0.10
@@ -1579,69 +1588,69 @@ Nodes (14): ADR 001: Arquitetura de Segurança RLS-First, Consequências, Contex
 Cohesion: 0.16
 Nodes (11): Fechar PR sem merge: a prova exigida, GitHub (perímetro, CI, workflows) — referência para agentes, Guards que você pode rodar antes do PR, Perímetro do GitHub — estado canônico (lido em 2026-11-08, HEAD `924454e`), Workflows, 40. Recebido um evento do GitHub — 2026-12-14T02:19:13Z, 45. Recebido um evento do GitHub — 2026-12-14T02:19:55Z, 46. scheduled trigger (the stored prompt of a routine or task on this account) — 2026-12-14T02:26:22Z (+3 more)
 
-### Community 197 - "Lalamove V2 — Análise Exaustiva e Plano de Integração Completo"
-Cohesion: 0.10
-Nodes (19): 10. Riscos e salvaguardas, 1. Veredito executivo, 2.1 Banco de dados, 2.2 Edge functions deployadas (24) vs. repo, 2.3 Secrets em produção (só nomes), 2.4 Cron (`pg_cron`), 2.5 n8n, 2.6 Conta Lalamove (+11 more)
-
-### Community 198 - "Fase 1 — As 20 Dimensões"
+### Community 197 - "Fase 1 — As 20 Dimensões"
 Cohesion: 0.10
 Nodes (20): 10. Observabilidade — **6/10**, 11. Lógica de Negócio — **7/10**, 12. Manutenibilidade — **7/10**, 13. Operacionalidade — **6/10**, 14. Performance — **8/10**, 15. Qualidade de Código — **8/10**, 16. Segurança — **5/10** ⚠️ (dimensão crítica ×3), 17. Testes — **7/10** (+12 more)
 
-### Community 199 - "2. Itens por documento (não cobertos / parciais)"
-Cohesion: 0.10
-Nodes (19): 1. Tabela de cobertura, 2.10 docs/pendencias (P-01…P-11, _ordem, _linha-de-base, _regras-de-negocio), 2.11 docs/agentes/pendencias-dono.md, 2.12 scripts/*/README.md e .hermes.md, 2.13 claude/mapbox-x-lalamove-v2-plano-100-etapas-2026-11-21.md, 2.14 docs/qa/05-PROGRESSO.md — 6 etapas abertas que a auditoria não listou, 2.15 docs/adr/001-rls-first-architecture.md, 2.16 Docs de referência — inconsistências (+11 more)
-
-### Community 200 - "Auditoria Lalamove V2 — 14/12/2026: o que falta no sistema, órfãos religados e bloqueios"
+### Community 198 - "Auditoria Lalamove V2 — 14/12/2026: o que falta no sistema, órfãos religados e bloqueios"
 Cohesion: 0.10
 Nodes (17): Anexo — script do scan de órfãos e configuração do knip, knip.json (passado com `npx -y knip@5 -c knip.json`), Saída do re-scan na main 1cd7cbe, scan.mjs, 2.1 Como foi medido, 2.2 Números (re-scan na `main` 1cd7cbe; a 40f4d89 só acrescenta edges), 2.3 Os 11 arquivos órfãos, 2.4 Rotas sem link nem menu (+9 more)
 
-### Community 201 - "🚀 Deployment - Lalamove Guardian"
+### Community 199 - "Auditoria de branches — nenhum trabalho de agente perdido"
+Cohesion: 0.12
+Nodes (19): Arquivos recuperados ajustados para as guardas atuais da `main`, Arquivos recuperados ajustados para as guardas atuais da `main`, As 4 recuperadas (`20261229200000_recupera_migrations_orfas.sql`), As 4 recuperadas (`20261229200000_recupera_migrations_orfas.sql`), Auditoria de branches — nenhum trabalho de agente perdido, Casos que exigiram leitura de código, Cobertura da varredura: 487 arquivos só nas refs, Cobertura da varredura: 487 arquivos só nas refs (+11 more)
+
+### Community 200 - "🚀 Deployment - Lalamove Guardian"
 Cohesion: 0.10
 Nodes (19): 1. Commit e Push, 2. Verificação (o que realmente prova deploy), Ambientes, Checklist Pós-Deploy, Configurar, Criar Migration, Deploy Process — o que cada merge dispara, 🚀 Deployment - Lalamove Guardian (+11 more)
 
-### Community 202 - "MAPBOX — Inventário e Referência (21/11/2026)"
-Cohesion: 0.10
-Nodes (19): Cobertura BR do Search Box (etapa 36) — MEDIDO em 2026-11-22, Conta, Custo estimado em regime (30 pedidos/dia ≈ 900/mês), Custo real × estimativa (30 dias até 2026-11-22, `geo_usage`), Decisões de arquitetura (M1–M10), Estado do código (21/11/2026), Estado real da camada geo (medido em 2026-11-22), Estilo do mapa (etapa 59) (+11 more)
-
-### Community 203 - "contraste-alto.test.ts"
+### Community 201 - "contraste-alto.test.ts"
 Cohesion: 0.15
 Nodes (18): 135 — [x] [F] Modo alto contraste e tema respeitam o SO, bloco(), contraste(), Hsl, hslParaRgb(), luminancia(), parseTokens(), BASE_CLARO (+10 more)
 
-### Community 204 - "Onda 6 — Performance"
+### Community 202 - "Onda 4 — Funcionalidades incompletas"
 Cohesion: 0.10
-Nodes (20): Etapa 215 — Mover os totais dos painéis para contagem no banco (count exact) em vez de somar no navegador, Etapa 216 — Mover as médias e taxas para agregação no banco (RPC) em vez de média do navegador, Etapa 217 — Fazer a exportação (CSV/PDF/XLSX) buscar o conjunto completo, não a página da tela, Etapa 218 — Fila do Bitrix24: o trigger enfileira a cada mudança de status, mas nada drena — só um botão manual na tela, Etapa 219 — refresh_geo_jobs enfileira 1 a 2 jobs por rastreio ativo a cada 5 min contra um dispatcher de 10 jobs por minuto, Etapa 220 — Aviso automático ao fornecedor é reemitido a cada novo alerta de parada, sem teto por pedido, Etapa 224 — useTrackingHistory sem proteção contra resposta atrasada: histórico de um motorista pode sobrescrever o de outro, Etapa 225 — Os jobs de SQL testam a migration por faixas de linha fixas (sed -n '277,345p') (+12 more)
+Nodes (20): Etapa 143 — IP Whitelist e Bloqueio Geográfico são telas de segurança que nenhum código aplica, Etapa 144 — Dashboard de Analytics mostra variação percentual inventada (+12%, +8%, -3%, -15%) como "vs período anterior", Etapa 145 — AGENTS.md indica a edge mapbox-proxy como o proxy do Mapbox; ela foi removida do repo na etapa 61, Etapa 146 — pendencias-dono.md apresenta 3 PRs como abertas aguardando decisao do dono; as 3 estao mergeadas na main, Etapa 149 — Painel de saúde do sistema mostra números inventados e mina um token Mapbox a cada 30 segundos, Etapa 151 — Abrir o painel de configurações do mapa zera os limiares de alerta que o operador acabou de ajustar, Etapa 155 — Banner 'Secrets de notificação pendentes' é fixo no código e o botão Configurar não faz nada, Etapa 156 — Provedor reserva (fallback) do mapa é só exibido, nunca configurável (+12 more)
 
-### Community 205 - "contrato-zapp.mjs"
+### Community 203 - "contrato-zapp.mjs"
 Cohesion: 0.20
 Nodes (18): CANAIS_PATH, compararContrato(), CONTRATO_PATH, CONTRATO_SHA256, iguais(), listaDeStrings(), parseConstantesDoPayload(), parseEnumDoSchema() (+10 more)
 
-### Community 206 - "useRegionResolver.ts"
-Cohesion: 0.19
-Nodes (16): GeoHeatmapProps, VAZIO, HeatmapMetric, HeatmapSeries, METRIC_LABEL, PontoDeCalor, Coord, coordKey() (+8 more)
-
-### Community 207 - "newOrderWizard.test.tsx"
+### Community 204 - "newOrderWizard.test.tsx"
 Cohesion: 0.16
 Nodes (16): initialNewOrderForm, NewOrderFormViewProps, PassoDoPedido, PASSOS_DO_PEDIDO, TOTAL_DE_PASSOS, controller(), renderView(), cotarEPedir() (+8 more)
 
-### Community 208 - "lalamoveOrderEdit.ts"
+### Community 205 - "lalamoveOrderEdit.ts"
 Cohesion: 0.17
 Nodes (18): useOrderActionsController(), buildEditOrderStopsPatch(), CHANGE_DRIVER_MIN_WAIT_MINUTES, EditableStop, EditOrderValidation, evaluateOrderOperation(), isTerminalStatus(), MAX_PRIORITY_FEE_BRL (+10 more)
 
-### Community 209 - "error-monitor.ts"
+### Community 206 - "fetchPerformance.ts"
+Cohesion: 0.15
+Nodes (17): buscar(), delta(), fetchPerformance(), LinhaDePerformance, MetricasDoPeriodo, num(), paraComparison(), paraMetricas() (+9 more)
+
+### Community 207 - "error-monitor.ts"
 Cohesion: 0.16
 Nodes (16): alertKey(), claimAlertSlot(), Db, ERROR_ALERT_COOLDOWN_MINUTES, ERROR_RATE_MIN_SAMPLES, ERROR_RATE_THRESHOLD, ERROR_RATE_WINDOW_MINUTES, ErrorAlertDecision (+8 more)
 
-### Community 210 - "20251226020000_create_materialized_views_cache.sql"
+### Community 208 - "zapp-callback/index.ts"
+Cohesion: 0.19
+Nodes (16): json(), JSON_HEADERS, computeSignature(), matchesAnySecret(), ParsedSignature, parseSignatureHeader(), readSecrets(), REPLAY_WINDOW_SECONDS (+8 more)
+
+### Community 209 - "20251226020000_create_materialized_views_cache.sql"
 Cohesion: 0.16
 Nodes (13): delivery_hourly_stats_cache, risk_level_distribution_cache, cache_status, idx_delivery_hourly_stats_hour, idx_driver_stats_cache_active_incidents, idx_driver_stats_cache_blacklist, idx_driver_stats_cache_driver_id, idx_driver_stats_cache_failure_rate (+5 more)
 
-### Community 211 - "useJobQueue.ts"
-Cohesion: 0.13
-Nodes (16): Painel `/job-queue`, Etapa 180 — Fila de jobs: "Deletar" e "Processar fila" não fazem nada mas confirmam sucesso, e o filtro de status ignora as avaliações, mockRpc, useCronJobsHealth(), JOB_TYPES, JobPayload, JobQueueItem, JobType (+8 more)
-
-### Community 212 - "📊 Logging & Health Checks"
+### Community 210 - "📊 Logging & Health Checks"
 Cohesion: 0.11
 Nodes (18): Dashboard (`/system-health`), Health Check de APIs Externas, Health Checks, Health Checks, 🏥 Health Checks Expandidos, Logging, 📊 Logging & Health Checks, Medição (+10 more)
+
+### Community 211 - "errorMonitoring.ts"
+Cohesion: 0.15
+Nodes (16): Problema: erro do navegador não aparece na tela `/error-monitoring`, Problema: erro não chega ao banco, Problema: health check reportando "down" incorretamente, 🔧 Troubleshooting, 175 — [F] `ErrorBoundary` por rota com relatório, captureError(), ErrorPayload, generateErrorId() (+8 more)
+
+### Community 212 - "MAPBOX — Inventário e Referência (21/11/2026 · atualizado em 19/12/2026)"
+Cohesion: 0.11
+Nodes (18): Cobertura BR do Search Box (etapa 36) — MEDIDO em 2026-11-22, Conta, Custo estimado em regime (30 pedidos/dia ≈ 900/mês), Custo real × estimativa (30 dias até 2026-11-22, `geo_usage`), Decisões de arquitetura (M1–M10), Estado real da camada geo (medido em 2026-11-22; secrets e settings reconferidos em 2026-12-19), Estilo do mapa (etapa 59), Etapa 22 (fallback Geocoding v6) — DESCARTADA por medição (+10 more)
 
 ### Community 213 - "webVitals.ts"
 Cohesion: 0.15
@@ -1655,45 +1664,45 @@ Nodes (19): 33 — [Z] Edge `integration-messages`, 34 — [Z] Resolução de co
 Cohesion: 0.11
 Nodes (19): B-011 — A quarentena de E2E não exclui nada: o playwright.config.ts não tem testIgnore e o guard que cobra prazo não roda na CI, B-012 — Limite de cobertura de 70% em vitest.config.ts é decorativo: o pacote de cobertura não está instalado e nenhum workflow pede cobertura, B-020 — Nenhum job do ci.yml tem timeout nem concurrency, B-021 — Os limites de cobertura de 70% do vitest nunca sao aplicados: a CI roda vitest sem --coverage, B-022 — npm run lint nunca pode falhar: todas as regras ruidosas sao warning e o ratchet que conteria a divida esta quebrado, B-038 — O job deploy do ci.yml so imprime uma frase e aparece como deploy bem-sucedido, B-054 — .lintstagedrc configurado sem lint-staged, husky nem prettier instalados, B-055 — A PR automatica do inventario semanal nasce sem CI e, com os required checks ativos, nao tem como ser mergeada (+11 more)
 
-### Community 216 - "uniq"
+### Community 216 - "Onda 6 — Performance"
+Cohesion: 0.11
+Nodes (19): Etapa 215 — Mover os totais dos painéis para contagem no banco (count exact) em vez de somar no navegador, Etapa 216 — Mover as médias e taxas para agregação no banco (RPC) em vez de média do navegador, Etapa 217 — Fazer a exportação (CSV/PDF/XLSX) buscar o conjunto completo, não a página da tela, Etapa 218 — Fila do Bitrix24: o trigger enfileira a cada mudança de status, mas nada drena — só um botão manual na tela, Etapa 219 — refresh_geo_jobs enfileira 1 a 2 jobs por rastreio ativo a cada 5 min contra um dispatcher de 10 jobs por minuto, Etapa 220 — Aviso automático ao fornecedor é reemitido a cada novo alerta de parada, sem teto por pedido, Etapa 224 — useTrackingHistory sem proteção contra resposta atrasada: histórico de um motorista pode sobrescrever o de outro, Etapa 225 — Os jobs de SQL testam a migration por faixas de linha fixas (sed -n '277,345p') (+11 more)
+
+### Community 217 - "bump-toolchain.mjs"
+Cohesion: 0.18
+Nodes (12): executar(), FERRAMENTAS, main(), maisNova(), piso(), RAIZ, relatorio(), ultimaRelease() (+4 more)
+
+### Community 218 - "uniq"
 Cohesion: 0.14
 Nodes (19): allMatches(), baseOf(), byCount(), envNames(), flags, git(), gitInfo, gitInfoCommit() (+11 more)
 
-### Community 217 - "branch-podaveis.unit.mjs"
+### Community 219 - "branch-podaveis.unit.mjs"
 Cohesion: 0.21
 Nodes (16): argumentos(), DIAS_MINIMOS, executar(), lerEquivalentes(), lerProtegidas(), lerPrsAbertas(), main(), motivoNomeInseguro() (+8 more)
 
-### Community 218 - "Security Checklist - Lalamove Guardian"
+### Community 220 - "Security Checklist - Lalamove Guardian"
 Cohesion: 0.11
 Nodes (18): API e Integrações, Autenticação, Backups, Banco de Dados, Compliance, Código, Decisões pendentes, Dependências (+10 more)
 
-### Community 219 - "usePredictiveAnalysis.ts"
+### Community 221 - "usePredictiveAnalysis.ts"
 Cohesion: 0.20
 Nodes (14): PredictiveAlerts, capturado, tabelas, AnalysisData, fetchAnalysisData(), generatePredictions(), PredictiveAlert, usePredictiveAnalysis() (+6 more)
 
-### Community 220 - "20251226000003_create_job_queue.sql"
+### Community 222 - "20251226000003_create_job_queue.sql"
 Cohesion: 0.15
 Nodes (10): idx_job_queue_created_at, idx_job_queue_pending, idx_job_queue_retry, idx_job_queue_status, idx_job_queue_type, job_queue, job_queue_stats, mark_job_failed() (+2 more)
 
-### Community 221 - "20251226010000_create_job_queue_system.sql"
+### Community 223 - "20251226010000_create_job_queue_system.sql"
 Cohesion: 0.15
 Nodes (11): get_queue_stats(), idx_job_queue_failed, idx_job_queue_monitoring, idx_job_queue_pending, idx_job_queue_status, idx_job_queue_type, job_queue, mark_job_failed() (+3 more)
 
-### Community 222 - "_superseded/20251226000004_create_cache_views.sql"
+### Community 224 - "_superseded/20251226000004_create_cache_views.sql"
 Cohesion: 0.18
 Nodes (15): cache_status, get_driver_stats_cached(), idx_delivery_metrics_cache_date, idx_delivery_metrics_cache_failure_rate, idx_driver_stats_cache_blacklisted, idx_driver_stats_cache_driver_id, idx_driver_stats_cache_failure_rate, idx_driver_stats_cache_pending_approvals (+7 more)
 
-### Community 223 - "editSummary.ts"
-Cohesion: 0.15
-Nodes (16): Fase 1 — Dados e enums (migration única, idempotente), 181 — [C] Script `test` e cobertura reais, 107 — [x] M7 Pedido editado, 12 — [Z][L] Envelope de envio, brl(), diffOrderEdit(), horarioBrasilia(), mesmoInstante() (+8 more)
-
-### Community 224 - "Auditoria F — Fluxos de negócio ponta a ponta (Lalamove V2)"
+### Community 225 - "Auditoria F — Fluxos de negócio ponta a ponta (Lalamove V2)"
 Cohesion: 0.11
 Nodes (17): 11. `scheduled_at` não persistido (media), 14. Edição de pedido sem tela (media, iniciado_abandonado), 15. Trocar motorista/bônus para operator (baixa), 21. Pedidos criados por n8n (F02) nunca entram em `lalamove_orders`; F03/F04 órfãos (media), 22. Sincronização de status para Bitrix24 (media), 3. Decisão da fila não tem efeito no pedido nem na Lalamove (alta), 5. `ORDER_NOT_PERSISTED` nunca chega ao operador (alta), 7. Webhook lê envelope `evaluation` inexistente (media) (+9 more)
-
-### Community 225 - "supabase-snapshot"
-Cohesion: 0.12
-Nodes (16): 15. [baixa] `contexto.yml` e READMEs com premissas falsas — implementado_com_falha, Bloqueio, Estado (2026-11-21), Evidência, Impacto no negócio, Problema, banco(), Custo (+8 more)
 
 ### Community 226 - "Causa raiz: Tela de configuração que não governa nada: o valor salvo não é lido por quem decide"
 Cohesion: 0.12
@@ -1707,53 +1716,53 @@ Nodes (18): 11. Riscos conhecidos, 1. Mapa do ecossistema, 3. Errata de produç�
 Cohesion: 0.11
 Nodes (17): Base legal por finalidade, Como este inventário foi levantado, Compartilhamento com terceiros, Direitos do titular, Espelho de terceiros, Grupos de titulares, LGPD — inventário do sistema inteiro (item 101), Mensageria (+9 more)
 
-### Community 229 - "Causa raiz: Número do painel calculado no navegador, sobre uma fatia dos dados e com uma fórmula por tela"
+### Community 229 - "metering.ts"
+Cohesion: 0.17
+Nodes (15): 31 — Cache + medição, 15 — Política de retenção em código, 77 — Cache de rota compartilhado, M-009 — get-mapbox-token entrega o token Mapbox a qualquer caller, sem papel e sem medição, por fora do controle de custo do geo-gateway, Etapa 044 — check-external-api: health check sem autorização alguma que queima credenciais pagas (Mapbox/Google geocoding) por request e fora do orçamento do geo-gateway, Etapa 047 — get-mapbox-token entrega o token Mapbox a qualquer caller, sem papel e sem medição, por fora do controle de custo do geo-gateway, CACHE_TTL_S, cacheGet() (+7 more)
+
+### Community 230 - "Causa raiz: Função de servidor que exige login mas nunca confere o papel"
+Cohesion: 0.10
+Nodes (18): 11 — `geo_settings.provider` aceita `auto` (M9), 12 — `geo_price_list` Mapbox completa, 13 — `geocode_precision` com valores Mapbox, 14 — `place_id` com prefixo de provedor (M8), 16 — `region_cache` → Mapbox reverse só com `permanent`, 17 — Coordenada da cotação Lalamove como fonte (M2), 18 — `order_geo_events`/trigger: sem mudança, BLOCO 1 — Dados e conformidade (etapas 11–18) 🔒 DDL em produção (+10 more)
+
+### Community 231 - "Causa raiz: Número do painel calculado no navegador, sobre uma fatia dos dados e com uma fórmula por tela"
 Cohesion: 0.11
 Nodes (18): A-042 — "Total de motoristas" do Analytics vem de uma consulta com limit(10) e nunca passa de 10, A-052 — Score de risco do motorista: fórmula e faixas divergem do que está documentado, e mais fatores de risco podem BAIXAR o score, A-062 — Totais, médias e exportações são calculados no navegador sobre uma página truncada dos dados, B-008 — Formatadores de moeda e data reescritos à mão em 12 lugares, com a moeda fixada em BRL em uma das cópias, B-010 — Painel de quota da Lalamove subnotifica chamadas sem avisar: a janela de 24 h é cortada em 2000 linhas, B-025 — Cálculo de risco de motorista duplicado: cópia morta no front com pesos diferentes da que roda de verdade na edge evaluate-driver, B-049 — Mesma nota de motorista aparece como 5,0 em uma tela e 0,0 em outra, Causa raiz: Número do painel calculado no navegador, sobre uma fatia dos dados e com uma fórmula por tela (+10 more)
 
-### Community 230 - ".stats"
+### Community 232 - ".stats"
 Cohesion: 0.20
 Nodes (5): Etapa 091 — Score de risco do motorista: fórmula e faixas divergem do que está documentado, e mais fatores de risco podem BAIXAR o score, OfflineConnection, Catálogo e resultados sintéticos; nenhum driver, socket ou banco real., SnapshotDBStatsTests, makeDecision()
 
-### Community 231 - "_superseded/20250102000002_cache_system_complete.sql"
+### Community 233 - "_superseded/20250102000002_cache_system_complete.sql"
 Cohesion: 0.16
 Nodes (15): mv_delivery_metrics, mv_driver_stats, mv_hourly_metrics, cache_refresh_log, cache_status(), get_delivery_metrics_cached(), get_driver_stats_cached(), get_hourly_metrics_cached() (+7 more)
 
-### Community 232 - "20261122120200_job_queue_system.sql"
+### Community 234 - "20261122120200_job_queue_system.sql"
 Cohesion: 0.16
 Nodes (11): public.update_job_queue_updated_at, idx_job_queue_monitoring, idx_job_queue_pending, idx_job_queue_status, idx_job_queue_type, public.add_job(), public.job_queue, public.mark_job_failed() (+3 more)
 
-### Community 233 - "gerar-matriz-edge-tabela.unit.mjs"
+### Community 235 - "gerar-matriz-edge-tabela.unit.mjs"
 Cohesion: 0.24
 Nodes (15): extrairFromVariavel(), extrairRpcs(), extrairSqlCru(), extrairTabelas(), lista(), listarFuncoes(), listarTs(), main() (+7 more)
 
-### Community 234 - "db-audit/seguranca-processo.mjs"
-Cohesion: 0.17
-Nodes (13): canon(), committed, fresh, isSortedUniqueStrings(), METADADOS, valid(), entrar(), caminhoRealMesmoSeAusente() (+5 more)
-
-### Community 235 - "useGeo.test.ts"
+### Community 236 - "useGeo.test.ts"
 Cohesion: 0.12
 Nodes (14): toPoints(), ADDRESS, geo, Impl, src_hooks_usegeo_geocodeaddress, src_hooks_usegeo_getdirections, src_hooks_usegeo_usemapboxdirections, src_hooks_usegeo_usemapboxgeocode (+6 more)
 
-### Community 236 - "web-vitals/index.ts"
-Cohesion: 0.20
-Nodes (12): clientIp(), clientUserAgent(), aceitarEnvio, criarLimitador(), JANELA_LIMITE_MS, LIMITE_POR_IP, linhaDaMetrica(), LinhaWebVital (+4 more)
+### Community 237 - "proofsSync.ts"
+Cohesion: 0.19
+Nodes (15): ComprovantesResultado, lerStatusDe(), montarPatchProva(), normalizar(), persistStopProofs(), POD_FORTE, POD_STATUS_MAP, podStatusDoSync() (+7 more)
 
-### Community 237 - "01_functions.sql"
+### Community 238 - "01_functions.sql"
 Cohesion: 0.12
 Nodes (9): public.add_job(), public.check_login_lockout_v2(), public.mark_job_failed(), public.record_failed_login_v2(), public.retry_job(), blocked_ips, job_queue, login_attempts (+1 more)
 
-### Community 238 - "compilerOptions"
+### Community 239 - "compilerOptions"
 Cohesion: 0.11
 Nodes (17): compilerOptions, allowImportingTsExtensions, allowJs, esModuleInterop, isolatedModules, lib, module, moduleResolution (+9 more)
 
-### Community 239 - "components.json"
+### Community 240 - "components.json"
 Cohesion: 0.12
 Nodes (16): aliases, components, hooks, lib, ui, utils, rsc, $schema (+8 more)
-
-### Community 240 - "13. Pilar UAPI — emulação da sessão logada do portal (`br-uapi.lalamove.com`)"
-Cohesion: 0.13
-Nodes (13): 13.1 Por que a UAPI importa (o que a v3 não dá), 13.2 O obstáculo: WAF Argus, 13.2b Medição do Argus (PoC 21/11, pré-login, Chromium+Playwright), 13.3 Arquitetura: UAPI Session Worker (a "API que emula o sistema logado"), 13.4 Fase 4 revisada — entregas, 13.5 Riscos específicos da UAPI, 13. Pilar UAPI — emulação da sessão logada do portal (`br-uapi.lalamove.com`), Fase 4 — UAPI com um único dono de token (+5 more)
 
 ### Community 241 - "2. Edge Functions (Supabase Deno)"
 Cohesion: 0.12
@@ -1767,177 +1776,177 @@ Nodes (16): 15.1 Progressive Web App, 15.2 Offline, 15.3 Mobile, 15. PWA e Exper
 Cohesion: 0.22
 Nodes (16): 114 — [F] Labels associados nos 72 campos, 132 — [x] [F] Mensagens de erro ligadas ao campo, 166 — [F] Quebrar `NewOrderDialog` (1171 linhas) — ✅, 141 — [F] Timeout de cotação com caminho de saída, CargoSection(), GuardianSection(), NewOrderFormView(), QuotedStep() (+8 more)
 
-### Community 244 - "static-map.ts"
-Cohesion: 0.25
-Nodes (15): 68 — Imagem estática no WhatsApp ✅, buildStaticMapRequest(), buildStaticMapRequestFromRows(), extractDataUrl(), fetchStaticMap(), GeoPointLatLng, isNonRetryableGeoError(), MEDIA_ALERT_TYPES (+7 more)
-
-### Community 245 - "useNotificationHistory.ts"
+### Community 244 - "useNotificationHistory.ts"
 Cohesion: 0.18
 Nodes (15): 73 — Histórico, ACTIONABLE_GEO_STATUSES, fetchLedger(), fetchLegacy(), fetchNotificationHistory(), fetchNotificationStats(), fetchPendingGeoEvents(), GeoEventPending (+7 more)
 
-### Community 246 - "Bloco 7 — Integração: URL como estado, modais endereçáveis e multi-aba (145–164)"
+### Community 245 - "Bloco 7 — Integração: URL como estado, modais endereçáveis e multi-aba (145–164)"
 Cohesion: 0.12
 Nodes (17): 146 — [F][D] `OrderDetailModal` endereçável por URL (U3), 147 — [F] Modal por URL busca o pedido se não estiver na lista, 148 — [F] `NewOrderDialog` por URL (`?novo=1`), 149 — [F] `DriverProfileModal` e demais detalhes por URL, 150 — [F] Esc fecha o overlay e limpa o parâmetro, 151 — [F] Busca global preserva o termo na URL, 152 — [F] Paleta de comandos não quebra o Voltar, 153 — [F] Filtros com `replace`, ações com `push` (+9 more)
 
-### Community 247 - "ProviderResult"
-Cohesion: 0.21
-Nodes (12): Etapa 183 — Nenhuma chamada a terceiro tem timeout: 9 arquivos de integração usam `fetch` sem `AbortController`, callWithFailover(), FailoverDeps, FailoverOutcome, FailoverResolver, isFailoverWorthy(), NON_FAILOVER_CODES, deps() (+4 more)
-
-### Community 248 - "visual-navegacao.e2e.ts"
+### Community 246 - "visual-navegacao.e2e.ts"
 Cohesion: 0.14
 Nodes (7): aplicarTela(), TelaDeReferencia, TELAS_DE_REFERENCIA, VIEWPORT_TABLET, ROTAS, RotaTablet, TOLERANCIA
 
-### Community 249 - "scripts"
+### Community 247 - "scripts"
 Cohesion: 0.12
 Nodes (17): scripts, build, build:dev, dev, graph:setup, graph:update, lint, lint:a11y (+9 more)
 
-### Community 250 - "check-tipos-vs-banco.mjs"
+### Community 248 - "check-tipos-vs-banco.mjs"
 Cohesion: 0.21
 Nodes (11): aplicarBaseline(), BASELINE, carregarBaseline(), comparar(), DIR_TIPOS, lerBanco(), lerTipos(), main() (+3 more)
 
-### Community 251 - "useAchievementsSystem.tsx"
+### Community 249 - "alertsSections.test.tsx"
+Cohesion: 0.13
+Nodes (12): AlertsStatsCardsProps, Probe(), AGRUPAMENTOS, AlertsUrlState, GroupBy, MODOS, ORDENACOES, SEVERIDADES (+4 more)
+
+### Community 250 - "useAchievementsSystem.tsx"
 Cohesion: 0.17
 Nodes (13): Achievement, AchievementId, AchievementNotification, AchievementRarity, ACHIEVEMENTS, AchievementsContext, AchievementsContextValue, ConfettiExplosion (+5 more)
 
-### Community 252 - "zapp-callback/security.ts"
-Cohesion: 0.22
-Nodes (14): computeSignature(), matchesAnySecret(), ParsedSignature, parseSignatureHeader(), readSecrets(), REPLAY_WINDOW_SECONDS, NOW_MS, NOW_S (+6 more)
-
-### Community 253 - "20251224181640_86877442-4075-4c58-8fcf-7a698b3af567.sql"
+### Community 251 - "20251224181640_86877442-4075-4c58-8fcf-7a698b3af567.sql"
 Cohesion: 0.15
 Nodes (16): idx_approval_priority, idx_drivers_blacklisted, idx_drivers_risk_level, idx_drivers_whitelisted, idx_incidents_resolved, idx_orders_bitrix24, idx_orders_cost_center, idx_orders_urgent (+8 more)
 
-### Community 254 - "BLOCO 2 — `providers/mapbox.ts` no `geo-gateway` (etapas 19–34)"
+### Community 252 - "BLOCO 2 — `providers/mapbox.ts` no `geo-gateway` (etapas 19–34)"
 Cohesion: 0.12
 Nodes (16): 19 — Portar `mapbox-proxy` para a interface `GeoProvider`, 20 — Autocomplete = Search Box `suggest` (M1), 21 — Place details = Search Box `retrieve`, 22 — Fallback de autocomplete: Geocoding v6 `autocomplete=true`, 23 — Geocode forward (temporário e permanente), 24 — Reverse, 25 — Batch geocode (backfill), 26 — Route = Directions v5 `driving-traffic` (+8 more)
 
-### Community 255 - "auth"
-Cohesion: 0.19
-Nodes (15): paralisado_aguardando_dono (84), Backup e restore do banco, Como conferir que o backup está rodando, Limitações conhecidas, O drill mensal, O que existe agora, Restaurar de verdade (procedimento manual), Secret necessário (+7 more)
+### Community 253 - "MapHUD"
+Cohesion: 0.15
+Nodes (14): 8. i18n, 142 — [F] Dados simulados fora da produção, 178 — [F] Comentários "MVP"/"simulated" eliminados, 82 — Acessibilidade e i18n ✅, 3. Rotas e páginas (56) — **revisado**, Demais telas com `aba`, MapHUD(), AlertaManualDoHud (+6 more)
 
-### Community 256 - "Jobs ativos (`pg_cron`)"
+### Community 254 - "Achados"
+Cohesion: 0.12
+Nodes (15): 10. [média] Os testes de integração I/O das edges não bloqueiam merge e estão vermelhos na `main`, 11. [baixa] Etapa `[x]` cita `geo-gateway/schemas.test.ts`, que não existe, 12. [baixa] As fixtures reais do provedor citadas em `[x]` não existem, 13. [baixa] ~20 testes de edge rodam só sem type-check, em Deno 1.x, 14. [baixa] Bitrix24: testes na CI e edge sem teste (candidato a descomissionamento), 15. [média] Não há teste negativo de RLS, 1. [alta] O gate de cobertura mede só os arquivos que algum teste importa (o piso 51% esconde cobertura real de 27,7%), 2. [alta] O fluxo central (criar/ver pedido, mapa ao vivo, layout e rotas) não tem nenhum teste (+7 more)
+
+### Community 255 - "Jobs ativos (`pg_cron`)"
 Cohesion: 0.12
 Nodes (15): Cache / materialized views, Como agendar uma rotina diária de limpeza, Cotações persistidas, ⏱️ Cron Jobs & Rotinas de Manutenção, Detalhamento das rotinas de partição, Edge functions (via `net.http_post` / dispatcher), Geo / mapas, Jobs ativos (`pg_cron`) (+7 more)
 
-### Community 257 - "RUNBOOK — Mapbox (operação)"
-Cohesion: 0.12
-Nodes (14): Checklist de aceite de um provedor novo, Como adicionar um provedor de mapa (HERE, TomTom, …), O contrato, Passo a passo, Drill de troca Google→Mapbox (etapa 72), 1. Token vazado (`sk.` ou `pk.` commitado / exposto), 2. `429` persistente, 3. Mapbox fora do ar (5xx/timeout) (+6 more)
-
-### Community 258 - "Bloco 4 — Performance e bundle (86–110)"
+### Community 256 - "Bloco 4 — Performance e bundle (86–110)"
 Cohesion: 0.12
 Nodes (16): 101 — [C] Orçamento de bundle no CI 🔒, 102 — [F] Debounce nos filtros de tabela, 104 — [F] `OrderDetailModal` carregado sob demanda, 107 — [F] Imagens de mapa estático com cache, 109 — [F] `useEffect` com `setInterval` sempre limpos, 110 — [T] Lighthouse CI na pré-visualização 🔒, 86 — [C] `vite.config.ts` com `build` explícito, 88 — [F] `xlsx` e `jspdf` dinâmicos (+8 more)
 
-### Community 259 - "ErrorBoundary"
+### Community 257 - "ErrorBoundary"
 Cohesion: 0.14
 Nodes (5): 103 — [F] Suspense granular por painel, 73 — [F] Loading de rota com limite de tempo e erro navegável, ErrorBoundary, Props, useErrorHandler()
 
-### Community 260 - "Bloco 0 — Segurança e dado errado (1–20)"
+### Community 258 - "Bloco 0 — Segurança e dado errado (1–20)"
 Cohesion: 0.12
 Nodes (16): 10 — [F] Sanitizar a busca global contra injeção de filtro PostgREST, 13 — [F] Campos de token como `password` e sem autofill, 14 — [F] Telemetria admin sem fallback para chave pública e com confirmação, 15 — [E][D] Remover `apply-fixes` e `seed-fix-rls` (D1) 🔒, 16 — [E][D] Fechar `external-db-bridge` para admin + allowlist (D2) 🔒, 18 — [E][D] Ações destrutivas da `lalamove-api` só para manager/admin (D6), 1 — [F] Escapar HTML nos popups e marcadores do mapa ✅, 20 — [B] Crons sem `Authorization` ✅ (+8 more)
 
-### Community 261 - "i18n/index.ts"
+### Community 259 - "i18n/index.ts"
 Cohesion: 0.17
 Nodes (13): 119 — [x] [F] `<html lang>` acompanha o idioma, 96 — [F] i18n por idioma sob demanda (D8), i18next, i18next-browser-languagedetector, tracking, changeLanguage(), LazyLocaleCode, lazyLocales (+5 more)
 
-### Community 262 - "useTestNotification.ts"
+### Community 260 - "useTestNotification.ts"
 Cohesion: 0.17
 Nodes (12): 43 — [F] Formulários do front usam o **mesmo** schema das edges, 78 — [F] Mutations invalidam as queries certas, Realtime e Notificações, CasoFixture, aceita(), CONTRACT_REGISTRY, getSchema(), payloadTestWhatsApp() (+4 more)
 
-### Community 263 - "@playwright/test"
+### Community 261 - "@playwright/test"
 Cohesion: 0.26
 Nodes (8): ensureSignedOut(), expectRedirectToAuth(), getInjectedSession(), InjectedSession, restoreSession(), LockoutState, PROTECTED_ROUTES, @playwright/test
 
-### Community 264 - "log"
-Cohesion: 0.17
-Nodes (16): Exception, api(), api_section(), build_function_callers(), log(), Ignora nomes em assinaturas DDL sem apagar chamadas no corpo de CREATE FUNCTION., Lê arquivos do repo elegíveis como callers (caminho relativo, conteúdo)., Atualiza cada categoria disponível e informa a origem atual/anterior das… (+8 more)
-
-### Community 265 - "🚀 Lalamove Intelligence"
+### Community 262 - "🚀 Lalamove Intelligence"
 Cohesion: 0.12
 Nodes (16): 🏗 Arquitetura, Automáticas (Lovable Cloud), 🤝 Contribuição, 🚀 Deploy, 📁 Estrutura do Projeto, 🚀 Lalamove Intelligence, 📝 Licença, 📄 Páginas (+8 more)
 
-### Community 266 - "check-i18n-parity.unit.mjs"
+### Community 263 - "check-i18n-parity.unit.mjs"
 Cohesion: 0.22
 Nodes (14): achatar(), AQUI, carregarLocales(), comparar(), DIR_LOCALES, IDIOMA_REFERENCIA, LOCALES, main() (+6 more)
 
-### Community 267 - "fetchPerformance.ts"
-Cohesion: 0.18
-Nodes (13): buscar(), delta(), LinhaDePerformance, MetricasDoPeriodo, num(), paraComparison(), paraMetricas(), VAZIO (+5 more)
+### Community 264 - "render-workflow-docs.mjs"
+Cohesion: 0.20
+Nodes (14): AQUI, CAMPOS, DIR_WF, extrairDocs(), extrairNaoEBug(), KPI_PATH, nomeDe(), principal() (+6 more)
 
-### Community 268 - "useOfflineStorage.ts"
-Cohesion: 0.17
-Nodes (13): clearStore(), deleteItem(), getAllItems(), OfflineItem, OfflineSyncStatus, openDatabase(), PendingAction, Setting (+5 more)
+### Community 265 - "HeatmapPage.vazio.test.tsx"
+Cohesion: 0.12
+Nodes (8): Como rodar, O que NÃO foi portado do Zapp (e por quê), Regras do `layout-guard`, scripts/ui-audit — auditoria de layout, HeatmapPage(), BoundsFalso, estado, PopupFalso
 
-### Community 269 - "simulate-driver-movement/replay.ts"
+### Community 266 - "simulate-driver-movement/replay.ts"
 Cohesion: 0.18
 Nodes (13): haversineM(), Point, points, pointToPolylineM(), polyline, bearingDeg(), remainingM(), ReplayFixture (+5 more)
 
-### Community 270 - "bitrix-activity.ts"
+### Community 267 - "bitrix-activity.ts"
 Cohesion: 0.19
 Nodes (14): AtividadeDaMensagem, CANAIS, cortar(), humanizarCodigo(), LIMITE_DESCRICAO, LIMITE_PREVIA, MensagemParaAtividade, PAPEIS (+6 more)
 
-### Community 271 - "compilerOptions"
+### Community 268 - "compilerOptions"
 Cohesion: 0.12
 Nodes (15): compilerOptions, allowImportingTsExtensions, isolatedModules, lib, module, moduleDetection, moduleResolution, noEmit (+7 more)
 
-### Community 272 - "🏆 Relatório de Auditoria Enterprise - Lalamove Guardian"
+### Community 269 - "Bloco 8 — Manutenibilidade e arquitetura (166–180)"
+Cohesion: 0.14
+Nodes (15): ADR 005: Bundle fatiado e rotas sempre lazy, Consequências, Contexto, Decisão, Status, 169b — [F] Quebrar `src/integrations/supabase/types.ts` (5315 linhas) — ✅, 172 — [F] Linhas gigantes reformatadas — ✅ (linha >400 zerada; `format:check` no CI fica para decisão), 173 — [F] Camada de serviços por domínio (+7 more)
+
+### Community 270 - "🏆 Relatório de Auditoria Enterprise - Lalamove Guardian"
 Cohesion: 0.13
 Nodes (15): 1. Resumo Executivo, 2. Matriz de Riscos, 3. Inventário Detalhado de Funcionalidades, 4. Mapeamento Técnico e Evidências, 5. Checklist Auditável (Implementado vs. Pendente), 6. Checklist Operacional para Auditoria Contínua, 7. Conclusão e Próximos Passos, 🚚 Módulo 01: Inteligência e Screening de Motoristas (+7 more)
 
-### Community 273 - "onTimeRate"
+### Community 271 - "onTimeRate"
 Cohesion: 0.28
 Nodes (12): 2. Pontualidade/SLA sem prazo (alta), Fluxo 6 — Relatórios / SLA / métricas → exportação, Etapa 121 — Análise preditiva mostra percentual de SLA inventado e nunca encontra motoristas em risco, computeOnTimeRate(), entregue(), isOnTime(), isOnTimeMeasurable(), OnTimeOrder (+4 more)
 
-### Community 274 - "📋 Levantamento Completo de Funcionalidades e Ferramentas"
+### Community 272 - "auth"
+Cohesion: 0.21
+Nodes (14): paralisado_aguardando_dono (84), Backup e restore do banco, Como conferir que o backup está rodando, Limitações conhecidas, O drill mensal, O que existe agora, Restaurar de verdade (procedimento manual), Como interpretar referências a funções (+6 more)
+
+### Community 273 - "📋 Levantamento Completo de Funcionalidades e Ferramentas"
 Cohesion: 0.13
 Nodes (14): 🗄️ Banco de Dados, CI/CD, 📚 Documentação, ⚡ Edge Functions (Backend), Enums, Implementações, 🔌 Integrações Externas, Lalamove Guardian - Sistema de Gestão de Entregas (+6 more)
 
-### Community 275 - "P-14-analise-correcoes-planejadas.md"
-Cohesion: 0.13
-Nodes (13): Lacunas remanescentes (conscientes), Scorecard de Conformidade Lalamove — 22 dimensões, Backlog P-01..P-13 (situação em `_ordem.md`), Conclusão, Errata de produção (MASTER seção 3) — guardas presentes, Fontes das correções cruzadas com o real, Lacunas conscientes (SCORECARD), Pendências reais após a varredura (não-funcionais, de processo) (+5 more)
-
-### Community 276 - "Google Maps Platform × Mapbox × Lalamove V2 — análise (21/11/2026)"
+### Community 274 - "Google Maps Platform × Mapbox × Lalamove V2 — análise (21/11/2026)"
 Cohesion: 0.13
 Nodes (14): 1. O que o Google Maps Platform oferece que serve ao Lalamove V2, 2. O que a Mapbox oferece (e o que muda em relação ao Google), 3. O que a Lalamove fornece (developers.lalamove.com), 4. Estado real do Lalamove V2 na data da análise (repo @ 18c9d83, arquivo:linha), 5. Arquitetura adotada (detalhada nos planos), 6. Estado real em 22/11/2026 — fechamento (etapa 100), Configuração viva em produção (`geo_settings`), Google Maps Platform × Mapbox × Lalamove V2 — análise (21/11/2026) (+6 more)
 
-### Community 277 - "Bloco 11 — Lalamove: telas (131–139)"
+### Community 275 - "Bloco 11 — Lalamove: telas (131–139)"
 Cohesion: 0.16
 Nodes (13): 131 — [L] Aba "Comunicação" no pedido, 132 — [L] Mensagem manual ao motorista, 135 — [L] Matriz evento × papel, 136 — [L] Opt-outs, 137 — [L] Uso e custo, 139 — [L] Estados e testes das telas, Bloco 11 — Lalamove: telas (131–139), ManualMessageComposer() (+5 more)
 
-### Community 278 - "05 — Progresso"
+### Community 276 - "05 — Progresso"
 Cohesion: 0.13
 Nodes (14): 05 — Progresso, 105 – rotate-tokens: sem autorizacao e sem agendador (M-026) – `[~]`, 106 — troca de motorista nao gravava historico (M-027) — `[x]`, 107 – formatos de erro divergentes entre edges (M-028) – `[x]`, 109 – `is_escalation` aceito de qualquer autenticado (M-030) – `[x]`, 111 – migration aplicada a mao enquanto o codigo sobe sozinho (M-032) – `[x]`, 113 – suites Deno sem job que as execute (M-034) – `[x]`, Onda 2 — Fluxos principais quebrados (+6 more)
 
-### Community 279 - "ref_jsr_std"
-Cohesion: 0.13
-Nodes (9): ref_jsr_std, blocoCancel, fonte, inicioCancel, inicioPriority, raiz, EDGES, supabase_functions_shared_cors_semvar (+1 more)
+### Community 277 - "LiveMapPage.tsx"
+Cohesion: 0.19
+Nodes (12): class-variance-authority, LiveMapPage, src_components_map_livemap_statusfilter, src_components_map_livemap_vehiclefilter, ToggleGroup, ToggleGroupContext, ToggleGroupItem, Toggle (+4 more)
 
-### Community 280 - "a11y-button-name-ratchet.mjs"
+### Community 278 - "a11y-button-name-ratchet.mjs"
 Cohesion: 0.27
 Nodes (14): DEFAULT_BASELINE, DEFAULT_ROOT, detectButtonIconViolations(), detectSelectTriggerViolations(), detectTabsTriggerViolations(), __dirname, listSourceFiles(), main() (+6 more)
 
-### Community 281 - "check-e2e-artifact-secrets.mjs"
+### Community 279 - "check-e2e-artifact-secrets.mjs"
 Cohesion: 0.31
 Nodes (13): antesDe(), avaliarWorkflow(), blocoDoUpload(), CAMINHOS_SENSIVEIS, credenciaisUsadas(), guarda(), REDATOR, redigeAntesDoUpload() (+5 more)
 
-### Community 282 - "check-migration-drift.test.mjs"
+### Community 280 - "workflow-invariants.unit.mjs"
+Cohesion: 0.27
+Nodes (13): AQUI, blocosDeJob(), blocosDePasso(), CI_YML, COMANDOS_UNICOS, JOBS_DE_GATE, principal(), CI (+5 more)
+
+### Community 281 - "check-migration-drift.test.mjs"
 Cohesion: 0.30
 Nodes (12): collisionFixture(), commentOnlyEvidence(), fixtureSqlHash(), ledgerRecord(), nameOnlyEvidence(), pinnedEvidence(), pinnedMarkerEvidence(), registeredTombstoneEvidence() (+4 more)
 
-### Community 283 - "verify-production.mjs"
+### Community 282 - "verify-production.mjs"
 Cohesion: 0.32
 Nodes (14): args, aviso(), BASE_URL, buscar(), checarAsset(), checarDeepLink(), checarRaiz(), checarVersionJson() (+6 more)
 
-### Community 284 - "specialRequests.ts"
+### Community 283 - "useOrderMessages.ts"
 Cohesion: 0.20
-Nodes (10): iconeDoVeiculo(), statusConfig, vehicleIcons, SERVICE_TYPES, isKnownServiceType(), SanitizedSpecialRequests, sanitizeSpecialRequests(), SERVICE_TYPES (+2 more)
+Nodes (9): aguardandoOperador(), instante(), FakeChannel, realtime, fetchOperatorNames(), OrderMessage, RawMessage, RawOperator (+1 more)
 
-### Community 285 - "OfflineIndicator.tsx"
+### Community 284 - "OfflineIndicator.tsx"
 Cohesion: 0.22
 Nodes (12): BeforeInstallPromptEvent, ConnectionQuality(), ConnectionStatus(), InstallPrompt, OfflineIndicator, OfflineStatusBadge(), isAppServiceWorker(), ServiceWorkerState (+4 more)
 
-### Community 286 - "gate.test.ts"
-Cohesion: 0.19
-Nodes (10): AI_REQUESTS_PER_MINUTE, GateResult, getCaller(), requireManagerOrServiceRole(), resetBuckets(), SupabaseLike, NOW, Row (+2 more)
+### Community 285 - "rascunhoPedido.ts"
+Cohesion: 0.28
+Nodes (12): Args, useRascunhoPedido(), armazem(), lerRascunhoPedido(), limparRascunhoPedido(), limparRascunhosDePedido(), RascunhoPedido, salvarRascunhoPedido() (+4 more)
+
+### Community 286 - "route.ts"
+Cohesion: 0.17
+Nodes (12): CHAVES_RESERVADAS, GatewayTarget, isUnsupported(), localBodyFor(), PARAM_ALIASES, routeAction(), RoutedCall, RouteResult (+4 more)
 
 ### Community 287 - "20251226010001_configure_pg_cron.sql"
 Cohesion: 0.14
@@ -1963,65 +1972,65 @@ Nodes (13): #130 — telas de Configurações estavam mortas, #133 — pedido fa
 Cohesion: 0.14
 Nodes (14): 111 — [C] `eslint-plugin-jsx-a11y` ligado ✅, 112 — [F] Nome acessível nos 44 botões só com ícone ✅, 115 — [x] [F] Campo de formulário padrão (`FormField`), 116 — [F] Linhas e cards clicáveis acessíveis, 117 — [x] [F] `MotionConfig reducedMotion="user"`, 118 — [x] [F] IDs ARIA estáveis, 121 — [x] [F] Contraste AA, 122 — [F] FAB com semântica de menu (+6 more)
 
-### Community 293 - "20261125120000_notification_ledger.sql"
+### Community 293 - "editSummary.ts"
+Cohesion: 0.20
+Nodes (12): 107 — [x] M7 Pedido editado, brl(), diffOrderEdit(), horarioBrasilia(), mesmoInstante(), OrderEditDiff, same(), StopPatch (+4 more)
+
+### Community 294 - "20261125120000_notification_ledger.sql"
 Cohesion: 0.21
 Nodes (10): public.notification_messages_touch, notification_messages_client_message_id_key, notification_messages_driver_created_idx, notification_messages_order_created_idx, notification_messages_pending_idx, notification_messages_provider_message_id_key, notification_messages_recipient_created_idx, notification_messages_touch_trg (+2 more)
 
-### Community 294 - "check-edge-error-exposure.mjs"
+### Community 295 - "check-edge-error-exposure.mjs"
 Cohesion: 0.33
 Nodes (12): acharExposicoes(), chaveDaOcorrencia(), compararComBaseline(), criarBaseline(), exposicoesEmRespostasManuais(), fimDoBloco(), lerBaseline(), limparComentarios() (+4 more)
 
-### Community 295 - "check-pr-workflow-secrets.mjs"
+### Community 296 - "check-pr-workflow-secrets.mjs"
 Cohesion: 0.30
 Nodes (12): BRANCHES_BLOCO_CONFIAVEIS, BRANCHES_CONFIAVEIS, BRANCHES_INLINE_CONFIAVEIS, _findInheritLeaks(), findPullRequestSecretLeaks(), findPushSecretLeaks(), _findSecretRefs(), hasPullRequestTrigger() (+4 more)
 
-### Community 296 - "gerar-repo.mjs"
+### Community 297 - "gerar-repo.mjs"
 Cohesion: 0.16
 Nodes (11): CONFIG, edges, executarRg(), FDIR, inventario, jwtNaoDeclarado, OUT, rgCount() (+3 more)
 
-### Community 297 - "WebhookConfigPanel.test.tsx"
+### Community 298 - "RouteProgressBar.tsx"
+Cohesion: 0.30
+Nodes (11): assinarProgresso(), ATRASO_BARRA_MS, concluirProgresso(), estado, EstadoProgresso, iniciarProgresso(), lerProgresso(), ouvintes (+3 more)
+
+### Community 299 - "GeoHeatmap.tsx"
+Cohesion: 0.26
+Nodes (10): GeoHeatmapProps, VAZIO, HeatmapMetric, HeatmapSeries, METRIC_LABEL, PontoDeCalor, invokeMock, mensagemDeFalha() (+2 more)
+
+### Community 300 - "WebhookConfigPanel.test.tsx"
 Cohesion: 0.15
 Nodes (9): ATIVA, chain(), invokeMock, selectMock, selectResult, toastError, toastSuccess, carregando() (+1 more)
 
-### Community 298 - "rascunhoPedido.ts"
-Cohesion: 0.31
-Nodes (11): useRascunhoPedido(), armazem(), lerRascunhoPedido(), limparRascunhoPedido(), limparRascunhosDePedido(), RascunhoPedido, salvarRascunhoPedido(), seguro() (+3 more)
+### Community 301 - "uapi-direct.ts"
+Cohesion: 0.24
+Nodes (8): buildUapiRefreshRequest(), parseUapiRefreshResponse(), UAPI_HEADERS, UapiRefreshRequest, UapiRefreshResult, appRevision(), appVersion(), normalizarVersao()
 
-### Community 299 - "concurrency.test.ts"
-Cohesion: 0.19
-Nodes (10): BitrixActivityRow, ClienteDeEscrita, gravarTokenSeNinguemRenovou(), planejarAtividade(), PlanoAtividade, reservarLinhaDeSync(), subjectStatusNovo(), lido (+2 more)
-
-### Community 300 - "report.ts"
+### Community 302 - "report.ts"
 Cohesion: 0.30
 Nodes (10): acceptReports, blockedOrigin(), createRateLimiter(), CspSummary, documentPath(), MAX_BODY_BYTES, MAX_REPORTS, normalize() (+2 more)
 
-### Community 301 - "20251224181603_0ace1e1d-c3a8-4569-b3ec-02bdee6d54c9.sql"
+### Community 303 - "20251224181603_0ace1e1d-c3a8-4569-b3ec-02bdee6d54c9.sql"
 Cohesion: 0.22
 Nodes (13): idx_driver_locations_recorded, idx_driver_locations_tracking, idx_risk_rules_active, idx_webhooks_order, idx_webhooks_processed, idx_webhooks_received, idx_webhooks_type, public.driver_locations (+5 more)
 
-### Community 302 - "00_stubs.sql"
+### Community 304 - "00_stubs.sql"
 Cohesion: 0.20
 Nodes (12): public.active_tracking, public.alerts, public.blocked_ips, public.driver_approval_queue, public.geo_defaults, public.job_queue, public.lalamove_orders, public.lalamove_stops (+4 more)
 
-### Community 303 - "📑 Contratos de API — Webhooks & Edge Functions"
+### Community 305 - "📑 Contratos de API — Webhooks & Edge Functions"
 Cohesion: 0.15
 Nodes (12): 1. Contrato (em memória, sem I/O), 2. Integração I/O real (chama as Edge Functions IMPLANTADAS), Contratos cobertos, 📑 Contratos de API — Webhooks & Edge Functions, Descoberta do schema (`?contract=schema`), Estratégia de deprecação, Formato único de erro (HTTP 422), Integração numa Edge Function (+4 more)
 
-### Community 304 - "Detalhe"
+### Community 306 - "Detalhe"
 Cohesion: 0.15
 Nodes (12): Apply Migrations (manual) (`apply-migrations.yml`), Backup diario do banco (`backup-diario.yml`), CI/CD (`ci.yml`), Contexto para agentes de IA (diário) (`contexto.yml`), Deploy Edge Functions (`deploy-edges.yml`), Detalhe, E2E autenticado por papel (`e2e-autenticado.yml`), Inventário do estado real (semanal) (`inventario-estado-semanal.yml`) (+4 more)
 
-### Community 305 - "Google Maps na Lalamove V2"
+### Community 307 - "Google Maps na Lalamove V2"
 Cohesion: 0.15
 Nodes (12): 1. Projeto e billing, 2. APIs habilitadas, 3. Chaves, 4. Quotas (teto diário por API), 5. SKUs e custo, 6. Conferência mensal: gateway × fatura, 7. Rotação de chave, 8. Por que a chave própria é opcional, não obrigatória (+4 more)
-
-### Community 306 - "useMFA.test.ts"
-Cohesion: 0.15
-Nodes (11): Comportamento real, 📝 Logger, Medição de performance, challenge, enroll, flush(), getAuthenticatorAssuranceLevel, invoke (+3 more)
-
-### Community 307 - "rate-limit.ts"
-Cohesion: 0.18
-Nodes (8): 32 — Rate limit por usuário e testes, 02 — Matriz de cenários por jornada, Ambiente e ferramentas (J0), Por que tão poucos EXECUTADO, uidFromJwt(), USER_LIMITS, userAllowed(), userBuckets
 
 ### Community 308 - "BLOCO 2 — `providers/mapbox.ts` no `geo-gateway` (etapas 19–34)"
 Cohesion: 0.15
@@ -2031,141 +2040,137 @@ Nodes (13): 19 — Portar `mapbox-proxy` para a interface `GeoProvider`, 20 — 
 Cohesion: 0.22
 Nodes (11): 60 — `useMapbox.ts` → `useGeo.ts`, geoGateway(), callGeo, IMAGEM, params, useMapboxDirections(), useMapboxIsochrone(), useMapboxOptimization() (+3 more)
 
-### Community 310 - "Plano Mensageria aos Motoristas — Zapp Web V2 (WhatsApp) + SMS × Lalamove V2 — 150 etapas (22/11/2026)"
-Cohesion: 0.15
-Nodes (12): 145 — [L] Feature flags e modo sombra, 146 — [L][Z] E2E ponta a ponta, 147 — [L] Piloto interno, 148 — [L] Piloto real, 149 — [L] Liberação gradual, 150 — [L][Z] Revisão de 30 dias e encerramento do plano, 2. Arquitetura alvo, 3. Decisões do dono (Z1–Z12) (+4 more)
-
-### Community 311 - "Bloco 2 — Zapp: autenticação máquina-a-máquina (21–32)"
-Cohesion: 0.15
-Nodes (13): 21 — [Z] Tabela `integration_clients` 🔒, 22 — [Z] Geração e rotação de chave, 23 — [Z] Escopos, 24 — [Z] Restrição de conexão, 25 — [Z] Origem permitida, 26 — [Z] Rate limit por cliente, 27 — [Z] Perfil de sistema "Integração Lalamove", 28 — [Z] Auditoria (+5 more)
-
-### Community 312 - "Bloco 4 — Zapp: status e callbacks (51–62)"
-Cohesion: 0.15
-Nodes (13): 51 — [Z] Evento na outbox 🔒, 52 — [Z] Dispatcher `integration-callbacks`, 53 — [Z] Mapa de status da Evolution, 54 — [Z] Resultado ambíguo, 55 — [Z] Falha definitiva, 56 — [Z] Ordem e duplicidade, 57 — [Z] Painel de entregas por integração, 58 — [Z] Alerta de taxa de falha (+5 more)
-
-### Community 313 - "Causa raiz: Cada tela montou seu próprio ciclo de atualização e seu próprio consumo pago, sem dono único"
+### Community 310 - "Causa raiz: Cada tela montou seu próprio ciclo de atualização e seu próprio consumo pago, sem dono único"
 Cohesion: 0.15
 Nodes (13): A-033 — Painel de SLA: 5 consultas sem limite a cada 10 s, uma delas inútil, e erro de consulta vira "100% no prazo", A-046 — Canal realtime compartilhado por tópico: desmontar uma tela mata o tempo real de todas as outras (alerta crítico para de aparecer), A-061 — useSidebarCounts.refetchCounts muda de identidade a cada render e recria o canal realtime da sidebar sem parar, B-013 — Opções 'Grátis' do seletor usam tiles públicos de OSM e Esri direto do servidor de origem, Causa raiz: Cada tela montou seu próprio ciclo de atualização e seu próprio consumo pago, sem dono único, M-008 — geo-gateway: todas as chamadas internas (job-worker) compartilham um único balde de 20 req/min, porque o id do usuário cai em "service_role", M-083 — Rastreamento ao vivo refaz a consulta inteira a cada evento de GPS, além do intervalo de 5 s, M-107 — useSLAMetrics recria o canal realtime a cada render (handleUpdate depende do objeto da query) (+5 more)
 
-### Community 314 - "Runbook — Integração Lalamove (v3 REST + UAPI)"
+### Community 311 - "Runbook — Integração Lalamove (v3 REST + UAPI)"
 Cohesion: 0.15
 Nodes (11): 0. Sinais que você deve olhar primeiro, 1. Sessão UAPI expirada (`ret = 10007`), 2. Janela de refresh perdida (token > 24 h), 3. WAF Argus bloqueando o proxy, 4. Cotação expirada (`ERR_QUOTATION_EXPIRED`), 5. Webhook com assinatura inválida / replay, 6. Pico de `ERR_*` em um único endpoint, 7. Coletor parado / snapshot vencido (+3 more)
 
-### Community 315 - "Problemas Comuns"
+### Community 312 - "Problemas Comuns"
 Cohesion: 0.15
 Nodes (12): 1. Edge Function Não Responde, 2. Webhook Não Processa, 3. Realtime Não Atualiza, 4. Mapa Não Carrega, 5. Aprovação Não Processa, Alertas Não Lidos, Aprovações Pendentes, Contato Suporte (+4 more)
 
-### Community 316 - "20260109204611_493af21a-d985-4611-8287-e6f6b7d27b20.sql"
+### Community 313 - "20260109204611_493af21a-d985-4611-8287-e6f6b7d27b20.sql"
 Cohesion: 0.18
 Nodes (8): password_reset_tokens, public.invalidate_old_tokens, public.set_token_expiration, idx_password_reset_tokens_cleanup, idx_password_reset_tokens_lookup, public.is_token_valid(), trg_invalidate_old_tokens, trg_set_token_expiration
 
-### Community 317 - "gerar.unit.mjs"
-Cohesion: 0.17
-Nodes (11): fixture(), GERADOR, out, root, w(), ./pages/AuthPage, ./pages/DashboardPage, ./pages/NotFound (+3 more)
+### Community 315 - "build_function_callers"
+Cohesion: 0.15
+Nodes (13): build_function_callers(), is_caller_source(), prepare_output_directory(), Path, Histórico, testes e fixtures não demonstram uso atual pela aplicação., Ignora nomes em assinaturas DDL sem apagar chamadas no corpo de CREATE FUNCTION., Lê arquivos do repo elegíveis como callers (caminho relativo, conteúdo)., Atualiza cada categoria disponível e informa a origem atual/anterior das… (+5 more)
 
-### Community 319 - "uapiSnapshot.ts"
+### Community 316 - "uapiSnapshot.ts"
 Cohesion: 0.22
 Nodes (11): UapiSnapshotBadgeProps, describeSnapshotAge(), formatCollectedAt(), humanizeAge(), SNAPSHOT_STALE_MINUTES, SnapshotDescription, SnapshotTone, minutesAgo() (+3 more)
 
-### Community 320 - "RouteSkeleton.tsx"
+### Community 317 - "RouteSkeleton.tsx"
 Cohesion: 0.22
 Nodes (5): ROTAS_DE_FORMULARIO, ROTAS_DE_LISTA, ROTAS_DE_MAPA, tipoDeEsqueleto, RouteSkeleton()
 
-### Community 321 - "useMapMarkers.test.ts"
+### Community 318 - "useMapMarkers.test.ts"
 Cohesion: 0.18
 Nodes (8): addTo, getElement, liveMap(), makeTracking(), remove, renderMarkers(), setLngLat, setPopup
 
-### Community 322 - "useContractVersionUsage.ts"
+### Community 319 - "floating-action-button.tsx"
+Cohesion: 0.17
+Nodes (10): FABAction, FABBadge(), FloatingActionButton, FloatingActionButtonProps, FloatingActionButtonRef, GlowEffect(), positionClasses, sizeClasses (+2 more)
+
+### Community 320 - "useContractVersionUsage.ts"
 Cohesion: 0.26
 Nodes (10): buildSummary(), ContractUsageDailyPoint, ContractUsageRow, ContractUsageSummary, ContractUsageTrend, detectSustainedReversal(), detectTrend(), round1() (+2 more)
 
-### Community 323 - "useMetrics.ts"
+### Community 321 - "useMetrics.ts"
 Cohesion: 0.24
 Nodes (11): ApprovalMetrics, autoApprovalRate(), DriverMetrics, fetchApprovalMetrics(), fetchDriverMetrics(), fetchIncidentMetrics(), IncidentMetrics, useApprovalMetrics() (+3 more)
 
-### Community 324 - "MessagingSettingsPage.test.tsx"
+### Community 322 - "MessagingSettingsPage.test.tsx"
 Cohesion: 0.15
 Nodes (11): IDLE, mockLedger, mockOptouts, mockRoutes, mockSendTest, mockSettings, mockTemplates, mockUpdateRoute (+3 more)
 
-### Community 325 - "rotation.ts"
+### Community 324 - "rotation.ts"
 Cohesion: 0.29
 Nodes (11): buildCreateTokenBody(), kindOfListedToken(), MapboxToken, pickTokenToRevoke(), REVOKE_AFTER_MS, BROWSER, SERVER, TOKEN_ADMIN_SCOPES (+3 more)
 
-### Community 326 - "MapHistoryPanel"
+### Community 325 - "MapHistoryPanel"
 Cohesion: 0.18
 Nodes (12): ADR 002: Particionamento de `driver_locations` por Range Mensal, Consequências, Contexto, Decisão, Estratégia de Migração, Notas de Implementação, Observabilidade / Aceite, Rollback (+4 more)
+
+### Community 326 - "Bloco 1 — Contrato Lalamove ⇄ Zapp (11–20)"
+Cohesion: 0.17
+Nodes (12): Fase 1 — Dados e enums (migration única, idempotente), 181 — [C] Script `test` e cobertura reais, 11 — [Z] Especificação OpenAPI da API de mensageria, 12 — [Z][L] Envelope de envio, 13 — [Z] Tipos suportados, 15 — [Z] Callback de status, 16 — [Z] Callback de resposta (inbound), 17 — [Z] Idempotência (+4 more)
 
 ### Community 327 - "resolveRedirectFrom"
 Cohesion: 0.18
 Nodes (9): 0. Achado estrutural (afeta a confiança em toda a lista), 1. Verificação item a item (44 itens: 13 + 6 + 25), 2. PRs depois de 9de05fa e PRs abertas, 3. CI da main, implementado_errado — crítica/alta (13), iniciado_abandonado — alta (6), parcial — amostra de 25 (19 altas + 6 médias), Verificação independente — docs/auditorias/PENDENCIAS_DOCS_X_REALIDADE_2026-12-05.md (+1 more)
 
-### Community 328 - "1. O que falta no sistema (14/12)"
+### Community 328 - "supabase-snapshot"
+Cohesion: 0.18
+Nodes (11): 15. [baixa] `contexto.yml` e READMEs com premissas falsas — implementado_com_falha, Secret necessário, banco(), Custo, Estado neste repo — NÃO VERIFICADO, Onde está o resultado, Rodar localmente, Secret necessário (+3 more)
+
+### Community 329 - "1. O que falta no sistema (14/12)"
 Cohesion: 0.17
 Nodes (12): 1.1 Por tipo, 1.2 Por gravidade (só abertos), 1.3 Por área (só abertos), 1.4 O que mais pesa no negócio, 1.5 O que falta por área (resumo para o dono), 1.6 Reconferência dos mais graves na main 40f4d89, 1. O que falta no sistema (14/12), Documentação e regras de negócio (+4 more)
 
-### Community 329 - "10. Sistema de Alertas e Notificações"
+### Community 330 - "toServiceTypeColumn"
+Cohesion: 0.32
+Nodes (10): Módulos de edge órfãos (só nas refs), Módulos de edge órfãos (só nas refs), Testes de edge órfãos (só nas refs), Testes de edge órfãos (só nas refs), Varredura de 13/12/2026 — arquivos que existiam só em branch, saveEvaluation(), MAPA, SERVICE_TYPES_ACEITOS (+2 more)
+
+### Community 331 - "10. Sistema de Alertas e Notificações"
 Cohesion: 0.17
 Nodes (12): 10.10 Notificações de Segurança, 10.11 Preferências de Notificação, 10.1 Central de Alertas, 10.2 Tipos de Alerta, 10.3 Severidade, 10.4 Alertas Preditivos, 10.5 Configuração de Alertas, 10.6 Canais de Notificação (+4 more)
 
-### Community 330 - "17. UI/UX e Design System"
+### Community 332 - "17. UI/UX e Design System"
 Cohesion: 0.17
 Nodes (12): 17.10 Undo Global, 17.11 Prefetch, 17.12 Error Boundary, 17.1 Temas, 17.2 Design System (CSS Variables), 17.3 Animações, 17.4 Classes Utilitárias, 17.5 Componentes UI Avançados (+4 more)
 
-### Community 331 - "useUAPI.ts"
-Cohesion: 0.24
-Nodes (10): 137 — [F] Demais formulários em RHF + zod — **Aguarda decisão do dono (mudança de arquitetura)**, Etapa 208 — Dois `useWalletBalance` exportados com formatos de dado diferentes; a tela de UAPI usa a versão sem trava de configuração e consulta a cada 30s mesmo sem Lalamove configurado, useUAPIStatus(), useUAPIUser(), useUpdateToken(), uapi, UAPIResponse, UAPISessionStatus (+2 more)
-
-### Community 332 - "Bloco 6 — Lalamove: banco (73–84)"
+### Community 333 - "Bloco 6 — Lalamove: banco (73–84)"
 Cohesion: 0.17
 Nodes (12): 73 — [L] Ledger `notification_messages` 🔒, 75 — [L] `messaging_settings` (linha única) 🔒, 76 — [L] `message_templates` 🔒, 77 — [L] Seed dos templates M1–M12, 78 — [L] Rotas evento × papel 🔒, 79 — [L] Estado de canal do motorista 🔒, 80 — [L] Inbound no ledger, 81 — [L] Uso e custo 🔒 (+4 more)
 
-### Community 333 - "01 — Inventário do sistema e registro de cobertura"
+### Community 334 - "01 — Inventário do sistema e registro de cobertura"
 Cohesion: 0.17
 Nodes (11): 01 — Inventário do sistema e registro de cobertura, 11. Registro de cobertura — o que ficou de fora, 1. Suposições do dono (o campo `<contexto>` do pedido veio vazio), 2. Stack, build e ambientes — **revisado** (EXECUTADO), 5. Backend — 27 edge functions — **revisado**, 6. Banco de dados — **revisado só pelas migrations** (produção não acessível), 7. Variáveis de ambiente — **revisado**, 8. CI/CD e deploy — **revisado** (EXECUTADO via API do GitHub) (+3 more)
 
-### Community 334 - "Causa raiz: RLS e permissões do banco afrouxadas para destravar tela e nunca refechadas"
+### Community 335 - "rate-limit.ts"
+Cohesion: 0.20
+Nodes (7): 02 — Matriz de cenários por jornada, Ambiente e ferramentas (J0), Por que tão poucos EXECUTADO, uidFromJwt(), USER_LIMITS, userAllowed(), userBuckets
+
+### Community 336 - "Causa raiz: RLS e permissões do banco afrouxadas para destravar tela e nunca refechadas"
 Cohesion: 0.17
 Nodes (12): A-002 — audit_log aberto a qualquer usuário logado: política de leitura sem papel e RPC de escrita concedida a authenticated, A-004 — Tokens da Unified API da Lalamove gravados em texto puro numa tabela legível pelo navegador do administrador, A-005 — Duas migrations dão papel admin a todos os usuários existentes e uma terceira reativa papéis desativados, B-001 — Bloco DO de 20260828000003 compara variável com coluna de mesmo nome e tenta abrir FOR ALL USING(true) em 13 tabelas sensíveis, B-002 — Policy pública de leitura em alert_configurations sobreviveu ao fix de 22/11, C-001 — Nome, telefone e score de risco dos motoristas expostos sem login: materialized view driver_stats_cache com GRANT SELECT para anon, C-002 — Qualquer usuário autenticado pode se promover a admin (user_roles com INSERT/UPDATE WITH CHECK/USING true), C-013 — RLS de user_roles deixa qualquer usuario logado se promover a admin (+4 more)
 
-### Community 335 - "Causa raiz: A integração foi escrita contra um contrato que a Lalamove e o Bitrix24 não têm"
+### Community 337 - "Causa raiz: A integração foi escrita contra um contrato que a Lalamove e o Bitrix24 não têm"
 Cohesion: 0.17
 Nodes (12): A-013 — Renovação do token Bitrix24 quebrada em dois pontos: self-call sem Authorization e erro do provedor virando 500 genérico, A-014 — `cancel` devolve HTTP 204 com corpo JSON: o pedido é cancelado na Lalamove e a tela recebe erro, A-028 — Cancelamento de pedido sempre responde erro 500: a resposta e montada com HTTP 204 e corpo JSON, o que o runtime proibe, A-029 — O worker horario de renovacao do token UAPI nunca renova nada: depende de um proxy que nao existe e, no caminho de sucesso, nao grava o token novo — so zera o contador de idade, A-030 — Pedido concluido ou cancelado pela Lalamove nao fecha o ciclo: os handlers que incrementam entregas e avisam o time respondem a eventos que a v3 nao envia, A-034 — Fallback de geocodificação do pedido nunca funciona: lê `json.data[0]` mas o geo-gateway devolve array puro — e os 12 testes do módulo mockam o formato errado, A-057 — A matriz de special requests da edge divergiu do catálogo oficial: todo extra pago escolhido na tela é descartado em silêncio antes da cotação, Causa raiz: A integração foi escrita contra um contrato que a Lalamove e o Bitrix24 não têm (+4 more)
 
-### Community 336 - "Causa raiz: O valor que o sistema grava não é o que o banco aceita: nunca houve uma tradução única de status"
+### Community 338 - "Causa raiz: O valor que o sistema grava não é o que o banco aceita: nunca houve uma tradução única de status"
 Cohesion: 0.17
 Nodes (12): A-016 — A restrição de pod_status proíbe o próprio valor padrão da coluna, o que pode estar derrubando em silêncio toda a gravação de paradas do pedido, A-037 — Cinco vocabulários de status diferentes para o mesmo ciclo de vida, misturados na mesma coluna de histórico, A-048 — Avaliação de risco não é gravada para nenhum motorista com falha: CHECK de failure_rate espera fração, a edge grava percentual, A-056 — usage_ratio é gravado em duas escalas diferentes pelas edges; o painel de Quota mostra 0,9% no lugar de 90% e o alerta crítico dispara errado, B-034 — active_tracking.tracking_status sem CHECK e já gravado em caixas diferentes ('ACTIVE' e 'ended'), C-014 — Pedido criado e cobrado na Lalamove nao e gravado no banco: vehicle_type do formulario nao existe no enum do banco, C-015 — Cancelamento manual grava 'CANCELED' numa coluna que só aceita 'CANCELLED' — o pedido nunca é marcado como cancelado no banco, Causa raiz: O valor que o sistema grava não é o que o banco aceita: nunca houve uma tradução única de status (+4 more)
 
-### Community 337 - "Causa raiz: Texto digitado ou vindo do banco é usado cru, sem validação no servidor nem tratamento"
-Cohesion: 0.17
-Nodes (12): A-020 — Exportação em PDF injeta texto do banco no HTML sem escapar, em janela de mesma origem, B-045 — Alerta crítico pode ser salvo com tempo menor que o de aviso, B-048 — Parametro de pagina da URL nao e validado e vai direto para o intervalo da consulta, B-062 — Campo CIDR da whitelist aceita qualquer texto e pode quebrar a função de verificação de IP no banco, Causa raiz: Texto digitado ou vindo do banco é usado cru, sem validação no servidor nem tratamento, M-014 — E-mail montado por concatenação de HTML sem escape, com texto vindo do banco e do chamador, M-057 — Atribuir papel exige UUID digitado à mão e revogar não pede confirmação, M-058 — Validação de IP rejeita IPv6 abreviado, inclusive o exemplo do próprio formulário (+4 more)
-
-### Community 338 - "📡 Webhook Handler - Lalamove Guardian"
+### Community 339 - "📡 Webhook Handler - Lalamove Guardian"
 Cohesion: 0.17
 Nodes (11): Configuração, DRIVER_ASSIGNED, DRIVER_LOCATION_UPDATE, Eventos Registrados, Monitoramento, ORDER_STATUS_CHANGED, Processamento por Evento, Rate Limiting (+3 more)
 
-### Community 339 - "autocomplete.e2e.ts"
+### Community 340 - "autocomplete.e2e.ts"
 Cohesion: 0.24
 Nodes (9): LONG_ID_ADDRESSES, suggestFor(), Suggestion, autorizarGeoLocalhost(), CapturedQuotation, GeoPoint, resolveAddress(), /src/lib/geo-gateway.ts (+1 more)
 
-### Community 340 - "🎯 Funcionalidades Principais"
+### Community 341 - "🎯 Funcionalidades Principais"
 Cohesion: 0.17
 Nodes (12): 10. Sons de Alerta Configuráveis, 11. Push Notifications, 1. Avaliação Automática de Motoristas, 2. Fila de Aprovações, 3. Sistema de Alertas Multicanal, 4. Rastreamento em Tempo Real, 5. Análise de Rotas com IA, 6. Integração Lalamove (+4 more)
 
-### Community 341 - "Tabelas Principais"
+### Community 342 - "Tabelas Principais"
 Cohesion: 0.17
 Nodes (12): `active_tracking` - Rastreamento Ativo, `alert_configurations` - Configurações de Alerta, `alerts` - Alertas, 🗄 Banco de Dados, `driver_approval_queue` - Fila de Aprovações, `driver_evaluations` - Avaliações, `driver_incidents` - Incidentes, `drivers` - Motoristas (+4 more)
 
-### Community 342 - "⚡ Edge Functions"
+### Community 343 - "⚡ Edge Functions"
 Cohesion: 0.17
 Nodes (12): `bitrix24-process-queue`, `bitrix24-sync`, `check-driver-alerts`, ⚡ Edge Functions, `evaluate-driver`, `get-mapbox-token`, `lalamove-api`, `lalamove-webhook` (+4 more)
 
-### Community 343 - "readText"
+### Community 344 - "readText"
 Cohesion: 0.23
 Nodes (12): changelogTopo, convencoes, countLines(), dirOf(), docsRaiz, docTitle(), envExampleText, HIERARQUIA (+4 more)
-
-### Community 344 - "marcador-specs.unit.mjs"
-Cohesion: 0.38
-Nodes (10): corpoDe(), eLoginFalhou(), marcadorDe(), nomesDeTestResults(), normalizar(), PREFIXO, PREFIXO_TITULO, principal() (+2 more)
 
 ### Community 345 - "seed-contacts.ts"
 Cohesion: 0.27
@@ -2175,77 +2180,77 @@ Nodes (10): ADDRESSES, FIRST_NAMES, generatePhone(), generateUUID(), LAST_NAMES,
 Cohesion: 0.21
 Nodes (7): BatchActionsToolbar(), DestinatarioDoLote, destinatariosDoLote(), textoDaColeta(), abrirExterno, selecionados, toastMock
 
-### Community 347 - "RolesPage"
-Cohesion: 0.42
-Nodes (10): isEmail(), isValidUserId(), knownUserIds(), normalizeUserId(), revokeSummary(), shortUserId(), validateUserId(), validateUserIdentifier() (+2 more)
+### Community 347 - "useRegionResolver.ts"
+Cohesion: 0.29
+Nodes (10): coordKey(), GeoAddressLike, readBackendCache(), readCache(), RegionCache, regionFromAddress(), RegionResolution, useRegionResolution() (+2 more)
 
-### Community 348 - "20261122120100_lalamove_integration_columns.sql"
+### Community 348 - "import-history.ts"
+Cohesion: 0.33
+Nodes (10): iniciarCiclo(), lerCursor(), MAX_PAGES_MINIMO, MAX_PAGES_PADRAO, montarCursor(), ProgressoImportacao, proximoCursor(), serviceTypeDoVeiculo() (+2 more)
+
+### Community 349 - "20261122120100_lalamove_integration_columns.sql"
 Cohesion: 0.24
 Nodes (11): idx_bitrix24_spa_sync_spa, idx_lalamove_orders_source, idx_lalamove_orders_spa_id, public.bitrix24_spa_sync, public.lalamove_webhook_config, auth.users, public.lalamove_orders, public.lalamove_stops (+3 more)
 
-### Community 349 - "20261126120000_messaging_foundation.sql"
+### Community 350 - "20261126120000_messaging_foundation.sql"
 Cohesion: 0.27
 Nodes (10): message_templates_active_key_idx, message_templates_event_idx, messaging_usage_day_idx, notification_routes_event_idx, public.message_templates, public.messaging_month_cost_cents(), public.messaging_settings, public.messaging_usage (+2 more)
 
-### Community 350 - "BLOCO 0 — Conta, tokens e segredos (etapas 1–10)"
+### Community 351 - "BLOCO 0 — Conta, tokens e segredos (etapas 1–10)"
 Cohesion: 0.18
 Nodes (11): 10 — Token temporário (`tk.`) para o navegador (opcional), 1 — Inventário da conta Mapbox atual, 2 — Token público do front (`pk.`) restrito por URL, 3 — Token secreto do servidor (`sk.`), 4 — Secrets no Supabase, 5 — Alertas de faturamento, 6 — Vercel env, 7 — `config.toml`: `mapbox-proxy` e `geo-gateway` (+3 more)
 
-### Community 351 - "BLOCO 4 — Rota, ETA e geofence com Mapbox (etapas 45–54)"
+### Community 352 - "BLOCO 3 — Endereço no pedido com Mapbox (etapas 35–44)"
+Cohesion: 0.18
+Nodes (11): 35 — `AddressAutocomplete` provedor-agnóstico, 36 — Teste de cobertura BR do Search Box (decide M1), 37 — Sessões corretas (custo), 38 — CEP primeiro, Mapbox depois, 39 — Gravação conforme M2, 40 — Endereços sem resultado, 41 — Lista de endereços frequentes, 42 — Importação Bitrix24/n8n com Mapbox (+3 more)
+
+### Community 353 - "BLOCO 4 — Rota, ETA e geofence com Mapbox (etapas 45–54)"
 Cohesion: 0.18
 Nodes (11): 45 — Job `route_plan` com Mapbox, 46 — Job `eta_refresh` com Matrix (M4), 47 — Snap antes do geofence (M3), 48 — Recalcular rota ao sair do caminho, 49 — `ETA_DELAY`, 50 — Trânsito futuro (`depart_at`, BETA), 51 — Paridade de ETA Google × Mapbox, 52 — Custo por pedido (Mapbox) (+3 more)
 
-### Community 352 - "BLOCO 6 — Seletor no admin: Google ↔ Mapbox (etapas 63–72)"
+### Community 354 - "BLOCO 6 — Seletor no admin: Google ↔ Mapbox (etapas 63–72)"
 Cohesion: 0.18
 Nodes (11): 63 — Tela `/settings/maps` com os dois provedores, 64 — Modo `auto` (M9), 65 — Troca ao vivo sem deploy, 66 — Override por usuário só dentro do permitido, 67 — Teste de saúde por provedor, 68 — Painel de uso lado a lado, 69 — Orçamento por provedor, 70 — Matriz de paridade na UI (+3 more)
 
-### Community 353 - "BLOCO 7 — Custo e operação (etapas 73–82)"
+### Community 355 - "BLOCO 7 — Custo e operação (etapas 73–82)"
 Cohesion: 0.18
 Nodes (11): 73 — Limite real de orçamento Mapbox, 74 — Reconciliação com a fatura Mapbox, 75 — Alertas, 76 — Rate limit global por token, 77 — Cache de rota compartilhado, 78 — Runbook Mapbox, 79 — Dependências, 80 — Observabilidade (+3 more)
 
-### Community 354 - "BLOCO 8 — Qualidade, CI, deploy (etapas 83–92)"
+### Community 356 - "BLOCO 8 — Qualidade, CI, deploy (etapas 83–92)"
 Cohesion: 0.18
 Nodes (11): 83 — Testes Deno do provedor Mapbox na CI (`contract-tests`), 84 — vitest dos hooks/componentes com provedor Mapbox, 85 — Playwright: pedido com autocomplete Mapbox + mapa com rota, 86 — `edge-integration-tests` em prod: `provider-status` Mapbox após deploy, 87 — Deploy das edges (`deploy-edges.yml`) + Vercel READY, 88 — Verificar `allowedUrls` do pk em produção (preview + prod), 89 — Verificar scopes mínimos do sk (nenhum `*:write`), 90 — Snapshot de `geo_settings`/`geo_price_list` no inventário semanal (`inventario-estado-semanal.yml`) (+3 more)
 
-### Community 355 - "🔬 Auditoria Técnica — Lalamove V2"
+### Community 357 - "🔬 Auditoria Técnica — Lalamove V2"
 Cohesion: 0.18
 Nodes (10): 🔬 Auditoria Técnica — Lalamove V2, Fase 0 — Inventário do Sistema, Fase 2 — Scorecard, Nota final: **7,2 / 10**, Parecer de Maturidade, 🔴 Quick Wins (1–3 dias) — Impacto Alto / Esforço Baixo, Roadmap em 3 Ondas, 🟠 Sprint 1 (1–2 semanas) (+2 more)
 
-### Community 356 - "Regras de negócio — preencha o que o código não diz"
+### Community 358 - "Regras de negócio — preencha o que o código não diz"
 Cohesion: 0.18
 Nodes (10): 1. O que o sistema faz e para quem (1 parágrafo), 2. Atores / perfis e o que cada um pode fazer, 3. Entidades principais e o que significam (glossário do negócio), 4. Ciclo de vida / estados e transições permitidas, 5. Regras de cálculo (fórmulas, arredondamento, moeda, impostos, comissões, descontos máximos), 6. Prazos, limites e quotas (ex.: expira em 7 dias, máximo 3 tentativas, limite por plano), 7. Integrações: o que entra, o que sai, o que acontece se falhar, 8. Exceções comerciais e decisões já tomadas (o que NÃO mudar e por quê) (+2 more)
 
-### Community 357 - "🤝 Contributing - Lalamove Guardian"
+### Community 359 - "🤝 Contributing - Lalamove Guardian"
 Cohesion: 0.18
 Nodes (10): Code Review Checklist, Commit, 🤝 Contributing - Lalamove Guardian, Criar Branch, Estrutura de Código, Pull Request, React, Setup do Ambiente (+2 more)
 
-### Community 358 - "BLOCO 9 — Qualidade, deploy, operação (etapas 93–100)"
-Cohesion: 0.18
-Nodes (11): 100 — Fechamento, 30 — Resolver de provedor + orçamento, 93 — CI, 94 — Deploy e verificação, 95 — Verificação de cotas e custo real, 96 — Alertas operacionais, 97 — Runbook, 98 — Limpeza de legado (+3 more)
-
-### Community 359 - "BLOCO 0 — Conta Google, chaves e segredos (etapas 1–10)"
+### Community 360 - "BLOCO 0 — Conta Google, chaves e segredos (etapas 1–10)"
 Cohesion: 0.18
 Nodes (11): 10 — Retirar chave DistanceMatrix.ai hardcoded (prefixo `k2sJ`), 1 — Criar projeto Google Cloud `promo-brindes-lalamove`, 2 — Habilitar APIs, 3 — Chave de navegador (front), 4 — Chave de servidor (edges), 5 — Quota caps por API (teto diário), 6 — Map ID (estilo na nuvem), 7 — Secrets no Supabase (edges) (+3 more)
 
-### Community 360 - "BLOCO 1 — Banco de dados (etapas 11–20) 🔒 DDL em produção: PR fica aberta aguardando o dono"
+### Community 361 - "BLOCO 1 — Banco de dados (etapas 11–20) 🔒 DDL em produção: PR fica aberta aguardando o dono"
 Cohesion: 0.18
 Nodes (11): 11 — Migration `geo_settings`, 12 — Migration `geo_usage` (medição de custo), 13 — Migration colunas de endereço/contato nos pedidos, 14 — Migration `geo_cache`, 15 — Migration `geo_budget`, 16 — Migration enum `alert_type` + `alert_configurations`, 17 — Funções SQL de geometria (D8, sem PostGIS), 18 — Migration `order_geo_events` (+3 more)
 
-### Community 361 - "template.ts"
-Cohesion: 0.24
-Nodes (9): 67 — Templates por evento, Etapa 052 — E-mail montado por concatenação de HTML sem escape, com texto vindo do banco e do chamador, formatDistance(), HTML_ENTITIES, missingTemplateVars(), renderTemplate(), TEMPLATE_VARS, TemplateVar (+1 more)
-
-### Community 362 - "Bloco 5 — Zapp: respostas do motorista e atendimento humano (63–72)"
+### Community 362 - "BLOCO 7 — Custo e operação (etapas 73–82)"
 Cohesion: 0.18
-Nodes (11): 63 — [Z] Correlação do inbound, 64 — [Z] Encaminhar inbound ao Lalamove, 65 — [Z] Opt-out por palavra-chave, 66 — [Z] Fila "Logística", 67 — [Z] Contexto do pedido no inbox, 68 — [Z] Resposta humana também vai para o Lalamove, 69 — [Z] Auto-resposta fora do horário, 70 — [Z] Mídia do motorista (+3 more)
+Nodes (11): 73 — Limite real de orçamento Mapbox, 74 — Reconciliação com a fatura Mapbox, 75 — Alertas, 76 — Rate limit global por token, 78 — Runbook Mapbox, 79 — Dependências, 80 — Observabilidade, 81 — Limpeza de legado (+3 more)
 
-### Community 363 - "Causa raiz: Função de servidor que exige login mas nunca confere o papel"
-Cohesion: 0.18
-Nodes (11): A-007 — route-analyzer: usuário `viewer` usa o LLM pago sem limite e recebe pedidos completos (nome do cliente) lidos com service_role, A-009 — test-notification envia para destinatário e webhook arbitrários, sem papel e com CORS aberto, C-003 — evaluate-driver: sem nenhuma autenticação em código, e o score de risco é calculado com números enviados pelo próprio chamador — dá para bloquear qualquer motorista, C-004 — external-db-bridge: qualquer usuário autenticado faz CRUD e RPC arbitrários no banco externo com a service_role dele, C-005 — lalamove-api nao tem nenhuma checagem de papel: qualquer usuario logado cria pedido pago, cancela, aumenta taxa e redireciona o webhook da conta, C-011 — Edges sensiveis so exigem login, sem nenhuma checagem de papel: viewer cria frete pago e redireciona o webhook da Lalamove, Causa raiz: Função de servidor que exige login mas nunca confere o papel, M-006 — check-external-api: health check sem autorização alguma que queima credenciais pagas (Mapbox/Google geocoding) por request e fora do orçamento do geo-gateway (+3 more)
-
-### Community 364 - "geocode-fallback.ts"
+### Community 363 - "geocode-fallback.ts"
 Cohesion: 0.24
 Nodes (8): Etapa 072 — Fallback de geocodificação do pedido nunca funciona: lê `json.data[0]` mas o geo-gateway devolve array puro — e os 12 testes do módulo mockam o formato errado, cachePut(), geocodeAddress(), GeocodeFallbackDeps, GeocodeFallbackResult, geocodeOrderFallback(), LOW_PRECISION, hit()
+
+### Community 364 - "regras_negocio — regras de negócio para agentes de IA"
+Cohesion: 0.20
+Nodes (10): Etapa 150 — Nao existe vercel.json nem fallback de SPA no repositorio, com 58 rotas em BrowserRouter, Arquivos, Custo, Fontes SQL, Regras humanas, regras_negocio — regras de negócio para agentes de IA, Rodar local, Secrets (+2 more)
 
 ### Community 365 - "navegacao-voltar-navegador.e2e.ts"
 Cohesion: 0.27
@@ -2259,337 +2264,333 @@ Nodes (4): LivemapLayer, LivemapProbe, LivemapSource, waitForRouteLayer()
 Cohesion: 0.24
 Nodes (10): arquivosDe(), compararBaseline(), DEFAULT_BASELINE, DEFAULT_ROOT, depsSemUso(), __dirname, DIRS, FILES (+2 more)
 
-### Community 368 - "check-migration-data-futura.mjs"
-Cohesion: 0.31
-Nodes (9): AQUI, auditar(), BASELINE, dataDoNome(), lerMigrations(), limiteAceito(), main(), MIGRATIONS (+1 more)
-
-### Community 369 - "check-migrations-least-privilege.mjs"
+### Community 368 - "check-migrations-least-privilege.mjs"
 Cohesion: 0.31
 Nodes (9): AQUI, auditar(), BASELINE, funcoesSecurityDefiner(), lerMigrations(), main(), MIGRATIONS, RAIZ (+1 more)
 
-### Community 370 - "implicit-any-ratchet.mjs"
+### Community 369 - "implicit-any-ratchet.mjs"
 Cohesion: 0.29
 Nodes (10): assertUsableCompilerResult(), DEFAULT_BASELINE, DEFAULT_ROOT, __dirname, main(), normalizeEol(), normalizeWhitespace(), runRatchet() (+2 more)
 
-### Community 371 - "eta-parity.ts"
+### Community 370 - "eta-parity.ts"
 Cohesion: 0.18
 Nodes (5): comparaveis, DEFAULT_PAIRS, GOOGLE, Row, rows
 
-### Community 373 - "undo-toast.tsx"
+### Community 372 - "undo-toast.tsx"
 Cohesion: 0.25
 Nodes (9): toastMock, OptimisticState, UndoableAction, undoableToast, UndoToast(), UndoToastOptions, UndoToastProps, useOptimisticList() (+1 more)
 
-### Community 374 - "ExternalRecordDialog.tsx"
-Cohesion: 0.25
-Nodes (10): ExternalRecord, ExternalTable, TABLE_LABELS, CAMPOS_OCULTOS, ExternalRecordDialog(), nomeDoRegistro(), Props, rotulo() (+2 more)
-
-### Community 375 - "links-canonicos.ts"
+### Community 373 - "links-canonicos.ts"
 Cohesion: 0.49
 Nodes (9): APP_URL_PADRAO, baseUrlDoApp(), comLinkCanonico(), idLimpo(), linkCanonicoDaNotificacao(), linkCanonicoDoAlerta(), linkCanonicoDoItem(), linkCanonicoDoMotorista() (+1 more)
 
-### Community 376 - "public.lalamove_stop_proofs"
+### Community 374 - "public.lalamove_stop_proofs"
 Cohesion: 0.25
 Nodes (10): idx_stop_proofs_delivered_at, idx_stop_proofs_order_id, idx_stop_proofs_pod_status, idx_stop_proofs_pop_status, public.lalamove_stop_proofs, public, public.lalamove_orders, public.lalamove_stops (+2 more)
 
-### Community 377 - "geo_trigger_schema.sql"
+### Community 375 - "geo_trigger_schema.sql"
 Cohesion: 0.27
 Nodes (8): auth.users, public.active_tracking, public.alerts, public.geo_defaults, public.job_queue, public.lalamove_orders, public.lalamove_stops, public.order_geo_events
 
-### Community 378 - "12. Matriz de melhorias pré-produção por camada"
+### Community 376 - "Auditoria B — Edge Functions × código (05/12/2026)"
 Cohesion: 0.20
-Nodes (10): 12.2 Banco de dados, 12.4 Front (React), 12.5 n8n e Bitrix24, 12.6 CI/CD e ambientes, 12.7 Observabilidade e operação, 12.8 Documentação e processo, 12. Matriz de melhorias pré-produção por camada, Fase 5 — Front consistente (+2 more)
+Nodes (8): 1. Edges sem chamador e chamadas a edges inexistentes, 3. Colunas/tabelas/RPCs inexistentes (falha silenciosa), 5. TODO/FIXME/stub/mock em edges e `_shared`, 6. Integrações planejadas pela metade, Auditoria B — Edge Functions × código (05/12/2026), Contagens, Fetch sem timeout (detalhe), Matriz por edge
 
-### Community 379 - "useOfflineSettings"
-Cohesion: 0.27
-Nodes (9): Continua aberto (e por quê), Fechamento da auditoria de órfãos — 2026-12-17, NÃO VERIFICADO, O que não foi ligado, e por quê, Verificação local da combinação das 6 branches, getItem(), putItem(), safe() (+1 more)
-
-### Community 380 - "🎯 Funcionalidades por Categoria"
+### Community 377 - "🎯 Funcionalidades por Categoria"
 Cohesion: 0.20
 Nodes (10): 🔐 Autenticação e Autorização, 🎯 Funcionalidades por Categoria, 🚗 Gestão de Motoristas, 📦 Gestão de Pedidos, 🔧 Infraestrutura, 🔄 Integrações, 📊 Métricas e Analytics, 🗺️ Rastreamento e Mapas (+2 more)
 
-### Community 381 - "14. Infraestrutura e Monitoramento"
+### Community 378 - "14. Infraestrutura e Monitoramento"
 Cohesion: 0.20
 Nodes (10): 14.1 Saúde do Sistema, 14.2 Saúde Expandida, 14.3 Check de API Externa, 14.4 Cache e Views Materializadas, 14.5 Fila de Jobs, 14.6 Monitoramento de Erros, 14.7 Performance, 14.8 Cron Jobs (+2 more)
 
-### Community 382 - "Bloco 0 — Pré-requisitos e decisões (1–10)"
+### Community 379 - "RUNBOOK — Mapbox (operação)"
 Cohesion: 0.20
-Nodes (10): 10 — [L][Z] Mapa de responsabilidades por repositório, 1 — [L] Aplicar a migration de opt-out pendente 🔒, 2 — [D] Decidir Z1 (número dedicado de logística) 🔒, 3 — [Z] Conectar o número de logística no Zapp, 4 — [D] Decidir Z2/Z3 e contratar o provedor SMS 🔒, 5 — [D] Decidir Z4 (atendimento das respostas), 6 — [D] Decidir Z5 (teto mensal) e Z8 (retenção), 8 — [L] Mergear as dependências de notificação (+2 more)
+Nodes (9): Drill de troca Google→Mapbox (etapa 72), 1. Token vazado (`sk.` ou `pk.` commitado / exposto), 2. `429` persistente, 3. Mapbox fora do ar (5xx/timeout), 4. Search Box sem cobertura no Brasil, 5. Fatura inesperada, 6. `geo-gateway` responde `GEO_NOT_CONFIGURED`, RUNBOOK — Mapbox (operação) (+1 more)
 
-### Community 383 - "Causa raiz: O histórico de mudanças do banco não reconstrói o banco, e reescritas copiadas perderam pedaços"
+### Community 380 - "P-14-analise-correcoes-planejadas.md"
+Cohesion: 0.20
+Nodes (9): Backlog P-01..P-13 (situação em `_ordem.md`), Conclusão, Errata de produção (MASTER seção 3) — guardas presentes, Fontes das correções cruzadas com o real, Lacunas conscientes (SCORECARD), Pendências reais após a varredura (não-funcionais, de processo), Riscos conhecidos (MASTER seção 11), Top 10 Ações por ROI (AUDITORIA) — verificação (+1 more)
+
+### Community 381 - "BLOCO 9 — Qualidade, deploy, operação (etapas 93–100)"
+Cohesion: 0.20
+Nodes (10): 100 — Fechamento, 93 — CI, 94 — Deploy e verificação, 95 — Verificação de cotas e custo real, 96 — Alertas operacionais, 97 — Runbook, 98 — Limpeza de legado, 99 — Aceite com pedido real (+2 more)
+
+### Community 382 - "Causa raiz: O histórico de mudanças do banco não reconstrói o banco, e reescritas copiadas perderam pedaços"
 Cohesion: 0.20
 Nodes (10): A-003 — geo_evaluate_tracking perdeu as atribuições de v_notify_del e v_driver_name — notificação de entrega nunca é enfileirada e o nome do motorista some das mensagens, Causa raiz: O histórico de mudanças do banco não reconstrói o banco, e reescritas copiadas perderam pedaços, M-003 — geo_blocks: tabela usada pelo front não é criada por nenhuma migration, não tem ENABLE RLS nem policy de SELECT no repo, e quebra o banco descartável, M-017 — Auditoria de MFA nunca grava: log_mfa_session() insere na coluna aal_level, que não existe, e omite duas colunas NOT NULL, M-018 — Schema local divergente do de produção: CREATE TABLE IF NOT EXISTS antigo vence e as migrations de restauração viram no-op, M-019 — Valor de enum DRIVER_ASSIGNED pode não existir em produção, derrubando o alerta de motorista designado, M-020 — tracking_events perdeu chave primária e as duas chaves estrangeiras ao ser reparticionada, M-116 — A cadeia de migrations não aplica do zero: quatro colisões abortam `supabase db reset` / recriação do banco (+2 more)
 
-### Community 384 - "Causa raiz: Trabalho disparado às cegas: ninguém lê o resultado, nada tem prazo e nada reserva a tarefa"
+### Community 383 - "Causa raiz: Trabalho disparado às cegas: ninguém lê o resultado, nada tem prazo e nada reserva a tarefa"
 Cohesion: 0.20
 Nodes (10): A-023 — Job travado volta para PENDING sem incrementar attempts — laço infinito de redispatch, sem limite de tentativas, A-035 — `priority-fee` grava a taxa e o histórico sem checar se a Lalamove aceitou, A-060 — Os quatro crons que chamam edge functions são disparo cego: nada lê a resposta HTTP e o pg_cron marca 'succeeded' mesmo com 401, B-017 — bitrix24-process-queue processa a fila sem reservar a linha e sem serializar o refresh de token, Causa raiz: Trabalho disparado às cegas: ninguém lê o resultado, nada tem prazo e nada reserva a tarefa, M-079 — lalamove-api e lalamove-uapi chamam a Lalamove sem nenhum timeout, com ate 3 tentativas por chamada, M-080 — Canais Resend, Slack, Bitrix24, n8n e Evolution fazem fetch sem timeout, em laço sequencial, M-088 — Nenhuma chamada a terceiro tem timeout: 9 arquivos de integração usam `fetch` sem `AbortController` (+2 more)
 
-### Community 385 - "Causa raiz: Decisão sobre pedido e motorista é gravada direto, sem olhar o estado atual, sem confirmar e sem volta"
+### Community 384 - "Causa raiz: Decisão sobre pedido e motorista é gravada direto, sem olhar o estado atual, sem confirmar e sem volta"
 Cohesion: 0.20
 Nodes (10): A-054 — DRIVER_ASSIGNED força status 'MATCHED' sem guarda e sem registrar nada no histórico, A-055 — Fila de aprovação aceita decisão em cima de decisão: dois gestores simultâneos, e o desfazer devolve motorista bloqueado para 'aguardando aprovação', B-046 — 'Bloquear motorista' executa direto no primeiro clique, sem confirmacao, C-009 — Importação em massa da UAPI rebaixa o status de pedidos existentes e sobrescreve endereço e cliente com valores de espaço reservado, C-016 — Nenhuma guarda de transição na única função que muda status do pedido: evento desconhecido vira 'ON_GOING' e ressuscita pedido já concluído, Causa raiz: Decisão sobre pedido e motorista é gravada direto, sem olhar o estado atual, sem confirmar e sem volta, M-049 — Evento de POD repetido ou fora de ordem apaga a foto e a data de entrega já gravadas, M-052 — Troca de motorista duplica pedidos de aprovação: a fila não tem unicidade por pedido e a edge não checa se já existe um pendente (+2 more)
 
-### Community 386 - "Revisão de segurança da mensageria (etapa 143)"
+### Community 385 - "Revisão de segurança da mensageria (etapa 143)"
 Cohesion: 0.20
 Nodes (9): 1. HMAC na entrada (quem chama o Lalamove), 2. HMAC na saída (nós chamando a Lalamove), 3. Rotação de chave, 4. MFA nas telas, 5. Nenhum segredo em `VITE_*`, 6. Superfície de banco (conferida em Postgres real), 7. O que ainda não está provado por execução, Revisão de segurança da mensageria (etapa 143) (+1 more)
 
-### Community 387 - "RUNBOOK — Google Maps Platform (operação)"
+### Community 386 - "RUNBOOK — Google Maps Platform (operação)"
 Cohesion: 0.20
 Nodes (9): 1. Chave vazada (`GOOGLE_MAPS_SERVER_KEY` exposta), 2. Orçamento estourado (Google bloqueado por cota), 3. Google fora do ar (5xx / timeout), 3b. Mapbox fora do ar (5xx / timeout), 4. `computeRoutes` rejeitando `departureTime`, 6. `geo-gateway` responde `GEO_NOT_CONFIGURED`, 7. `geo_cache` servindo resposta antiga (campo novo ausente), 8. Fatura inesperada (+1 more)
 
-### Community 388 - "check-edge-contracts.unit.mjs"
+### Community 387 - "check-edge-contracts.unit.mjs"
 Cohesion: 0.36
 Nodes (7): acharProblemas(), edgesNoDisco(), leCorpoComoJson(), main(), nomesNoRegistro(), SEM_CONTRATO_POR_DESENHO, SCHEMAS
 
-### Community 389 - "check-workflow-pins-resolvem.mjs"
+### Community 388 - "check-workflow-pins-resolvem.mjs"
 Cohesion: 0.40
 Nodes (8): coletarPins(), commitDaTag(), lsRemoteGit(), main(), resolverExecutavel(), SHA_A, SHA_B, verificarPins()
 
-### Community 390 - "searchbox-coverage.ts"
+### Community 389 - "searchbox-coverage.ts"
 Cohesion: 0.20
 Nodes (7): GOOD, GOOGLE, out, pct, pctV6, Row, rows
 
-### Community 391 - "rateLimitChart.ts"
+### Community 390 - "rateLimitChart.ts"
 Cohesion: 0.31
 Nodes (7): bucketsPorHora(), horaLocal(), JANELA_HORAS, LinhaRateLimit, RateLimitBucket, requestsDaLinha(), agora
 
-### Community 392 - "useOfflineStorage.test.ts"
-Cohesion: 0.22
-Nodes (6): fakeDatabase, fakeIndexedDB, Request, Rows, stores, OfflineSyncManager
-
-### Community 393 - "useLalamoveConfig.ts"
+### Community 391 - "useLalamoveConfig.ts"
 Cohesion: 0.42
 Nodes (7): useLalamoveConfigSync(), applyLalamoveHealth(), isLalamoveConfigured(), listeners, resetLalamoveConfigured(), setLalamoveCredentialMissing(), subscribeLalamoveConfigured()
 
-### Community 394 - "send-notification/fallback.test.ts"
+### Community 392 - "send-notification/fallback.test.ts"
 Cohesion: 0.24
 Nodes (7): FALLBACK_CHANNELS, FallbackChannel, isFallbackChannelSuportado(), posContadores, posContingencia, posDispatch, raiz
 
-### Community 395 - "20241231000000_saved_filters.sql"
+### Community 393 - "20241231000000_saved_filters.sql"
 Cohesion: 0.31
 Nodes (8): ensure_single_default_filter(), idx_saved_filters_default, idx_saved_filters_entity_type, idx_saved_filters_user_entity, idx_saved_filters_user_id, public.saved_filters, auth.users, trigger_single_default_filter
 
-### Community 396 - "20250102000001_saved_filters.sql"
+### Community 394 - "_superseded/20250102000001_saved_filters.sql"
 Cohesion: 0.27
 Nodes (8): trigger_saved_filters_updated_at, idx_saved_filters_default, idx_saved_filters_entity, idx_saved_filters_user, saved_filters, auth.users, update_updated_at_column, update_saved_filters_updated_at
 
-### Community 397 - "public.driver_evaluations"
+### Community 395 - "public.driver_evaluations"
 Cohesion: 0.31
 Nodes (9): idx_driver_evaluations_approved, idx_driver_evaluations_driver_id, idx_driver_evaluations_evaluated_at, idx_driver_evaluations_order_id, idx_driver_evaluations_requires_manual, public.driver_evaluations, public, public.drivers (+1 more)
 
-### Community 398 - "20260109204414_4f9e55d1-a4a0-41ad-b2c3-e7bc13f39347.sql"
+### Community 396 - "20260109204414_4f9e55d1-a4a0-41ad-b2c3-e7bc13f39347.sql"
 Cohesion: 0.29
 Nodes (8): idx_blocked_ips_expires, idx_login_attempts_ip_last_attempt, idx_login_attempts_suspicious, public.check_login_lockout_v2(), public.is_ip_blocked(), public.record_failed_login_v2(), blocked_ips, login_attempts
 
-### Community 399 - "BLOCO 9 — Aceite e fechamento (etapas 93–100)"
+### Community 397 - "BLOCO 9 — Aceite e fechamento (etapas 93–100)"
 Cohesion: 0.22
 Nodes (9): 100 — Lista do que ficou `off`/para depois: tk temporário (10), `depart_at` (50), Mapbox Standard (59), 3º provedor (82), 93 — Aceite Mapbox-only, 94 — Aceite Google-only (plano Google etapa 99), 95 — Aceite `auto`, 96 — Aceite de falha: Mapbox 5xx simulado → fallback Google em < 1 ciclo, 97 — Aceite de retenção: nenhuma coordenada com `geocode_provider='mapbox'` e `permanent=false` no banco, 98 — Custo real após 30 dias (os dois provedores) vs estimativa, 99 — Atualizar docs do projeto (`claude/...`) e memória (`/projects/.../areas/lalamove-v2.md`): conta Mapbox, nomes dos secrets, provedor padrão por função, resultado do teste de cobertura (+1 more)
 
-### Community 400 - "BLOCO 1 — Dados e conformidade (etapas 11–18) 🔒 DDL em produção"
+### Community 398 - "BLOCO 1 — Dados e conformidade (etapas 11–18) 🔒 DDL em produção"
 Cohesion: 0.22
 Nodes (9): 11 — `geo_settings.provider` aceita `auto` (M9), 12 — `geo_price_list` Mapbox completa, 13 — `geocode_precision` com valores Mapbox, 14 — `place_id` com prefixo de provedor (M8), 15 — Política de retenção em código, 16 — `region_cache` → Mapbox reverse só com `permanent`, 17 — Coordenada da cotação Lalamove como fonte (M2), 18 — `order_geo_events`/trigger: sem mudança (+1 more)
 
-### Community 401 - "BLOCO 5 — Front: Mapbox GL JS (etapas 55–62)"
+### Community 399 - "BLOCO 5 — Front: Mapbox GL JS (etapas 55–62)"
 Cohesion: 0.22
 Nodes (9): 55 — Token do front, 56 — Contagem de map load, 57 — Rota e motorista no Mapbox, 58 — Mini-mapa no detalhe do pedido, 59 — Estilo, 60 — `useMapbox.ts` → `useGeo.ts`, 61 — Remover `mapbox-proxy`, 62 — Testes de front (+1 more)
 
-### Community 402 - "Banco de dados — referência para agentes"
+### Community 400 - "Banco de dados — referência para agentes"
 Cohesion: 0.22
 Nodes (8): Armadilhas já pagas, Banco de dados — referência para agentes, Banco OFICIAL, Como o DDL entra em produção, Nenhum MCP desta sessão aponta para este banco, Onde se trabalha, Schema aplicado por fora da migration (auditoria de 2026-12-17), Segredos commitados — código limpo em 2026-11-08; migrate-helper confirmado fora da produção; `service_role`/`anon` provavelmente ainda NÃO rotacionadas
 
-### Community 403 - "Deploy (Vercel + Lovable) — referência para agentes"
+### Community 401 - "Deploy (Vercel + Lovable) — referência para agentes"
 Cohesion: 0.22
 Nodes (8): Deploy (Vercel + Lovable) — referência para agentes, Dois status Vercel por commit (um deles é legado), Edge functions, Front, Lovable, Pendências de Vercel (ação no dashboard, com o dono), Regras de env var no Vercel, Rollback
 
-### Community 404 - "2. Autenticação e Segurança"
+### Community 402 - "2. Autenticação e Segurança"
 Cohesion: 0.22
 Nodes (9): 2.1 Login e Registro, 2.2 MFA (Autenticação Multi-Fator), 2.3 WebAuthn / Passkeys, 2.4 Recuperação de Senha, 2.5 Controle de Acesso (RBAC), 2.6 Detecção de Dispositivos, 2.7 Lockout de Login, 2.8 Logs de Autenticação (+1 more)
 
-### Community 405 - "3. Dashboard Principal"
+### Community 403 - "3. Dashboard Principal"
 Cohesion: 0.22
 Nodes (9): 3.1 Seção Hero, 3.2 Cards de Métricas, 3.3 Painel de Alertas, 3.4 Fila de Aprovações, 3.5 Tabela de Pedidos, 3.6 Mapa Ao Vivo (Preview), 3.7 Chatbot de Rotas IA, 3. Dashboard Principal (+1 more)
 
-### Community 406 - "Regras de negócio (resumo para executar pendências)"
+### Community 404 - "Regras de negócio (resumo para executar pendências)"
 Cohesion: 0.22
 Nodes (8): Alertas, Banco, Fila de aprovações, i18n, Papéis e MFA, Rastreamento, Regras de negócio (resumo para executar pendências), Score de risco do motorista
 
-### Community 407 - "money.ts"
+### Community 405 - "money.ts"
 Cohesion: 0.50
 Nodes (7): 138 — [F] Máscaras e validação de telefone, CEP e moeda, Etapa 124 - Dinheiro somado em ponto flutuante e medias com denominadores diferentes (M-045), cents(), dominantCurrency(), maskBRLInput(), parseBRLInput(), sumCents()
 
-### Community 408 - "main.tsx"
+### Community 406 - "main.tsx"
 Cohesion: 0.28
 Nodes (6): 7 — [C] CSP em `enforce` ✅, react-dom, src_index, ativarFontes(), cleanupErrorMonitoring, supabaseUrl
 
-### Community 409 - "00 — Resumo para o dono"
+### Community 407 - "00 — Resumo para o dono"
 Cohesion: 0.22
 Nodes (8): 00 — Resumo para o dono, As 5 primeiras coisas, em ordem, Contagem por severidade, Estado geral, sem rodeios, O plano, O que NÃO foi coberto, Os 10 maiores riscos, em linguagem de negócio, Os arquivos
 
-### Community 410 - "Infra, CI e deploy"
+### Community 408 - "Infra, CI e deploy"
 Cohesion: 0.22
 Nodes (9): A-012 — O required check E2E passa sem exercitar RBAC e MFA: os testes autenticados fazem skip porque o ci.yml nao injeta a sessao, A-047 — A CI da `main` está vermelha há três execuções e o AGENTS.md afirma por escrito que está verde, A-064 — O guarda que vigia as configurações do GitHub dá "tudo certo" quando o token é recusado, B-056 — Atualização automática de dependência vulnerável está desligada num repositório público, Infra, CI e deploy, M-032 — Migration só é aplicada à mão, com o nome do arquivo digitado, enquanto o código sobe sozinho no merge, M-036 — xlsx vem de tarball fora do registro npm: build, typecheck e teste caem juntos quando cdn.sheetjs.com nao responde, e o npm audit nao enxerga a dependencia, M-068 — Nao existe vercel.json nem fallback de SPA no repositorio, com 58 rotas em BrowserRouter (+1 more)
 
-### Community 411 - "Regras de negócio — cálculos"
+### Community 409 - "Regras de negócio — cálculos"
 Cohesion: 0.22
 Nodes (9): A-050 — Pontualidade é calculada com três fórmulas diferentes e uma delas conta pedido sem prazo como "no prazo", A-051 — Regra de risco configurada como "+N pontos" só aplica metade, A-053 — Tolerância de atraso do ETA tem duas fontes diferentes; a do job-worker usa o campo de intervalo entre alertas como se fosse regra de negócio, B-028 — Orçamento de mapas do Mapbox nasce com limite zero e parada obrigatória — bloqueia no primeiro centavo e sem aviso prévio, B-044 — Contador de espera da fila: a faixa "urgente" (15–30 min) é desenhada igual à de "atenção", e o outro componente usa cinco faixas em vez de quatro, M-043 — Aprovação de motorista não registra quem aprovou e é feita em dois updates sem transação, M-045 — Dinheiro somado em ponto flutuante, com moeda de um pedido aplicada ao total e denominadores diferentes para o mesmo "custo médio", M-046 — Tabela de pedidos e análise preditiva tratam o limiar configurado como se fosse o desvio medido (+1 more)
 
-### Community 412 - "Causa raiz: Funcionalidade construída, às vezes testada, e nunca ligada a nenhum chamador"
+### Community 410 - "Causa raiz: Funcionalidade construída, às vezes testada, e nunca ligada a nenhum chamador"
 Cohesion: 0.22
 Nodes (9): B-009 — Oito arquivos de front (~1.900 linhas) exportados e nunca importados por ninguém, incluindo um componente marcado como placeholder, B-053 — useDriver e useDriverIncidents sem nenhum consumidor (não cobertos pela triagem de órfãos), Causa raiz: Funcionalidade construída, às vezes testada, e nunca ligada a nenhum chamador, M-001 — Alertas críticos de segurança do webhook e de quota da Lalamove param na tabela `alerts`: nada enfileira notificação e o escalonamento nasce desligado, M-048 — A regra de transição existe, está testada e verde, mas nenhum código de produção a chama — e o P-09 declara o problema obsoleto por causa dela, M-065 — Fallback temporizado entre WhatsApp e SMS está escrito e testado, mas nenhum código o usa, M-078 — Rotinas de retenção e rollup existem mas nunca foram agendadas: logs de erro e uso de contrato crescem sem corte, M-102 — Fila do Bitrix24: o trigger enfileira a cada mudança de status, mas nada drena — só um botão manual na tela (+1 more)
 
-### Community 413 - "Causa raiz: Teste que passa sem exercitar o que deveria proteger"
+### Community 411 - "Causa raiz: Teste que passa sem exercitar o que deveria proteger"
 Cohesion: 0.22
 Nodes (9): B-061 — O teste que protege a coordenada do pedido se auto-pula justamente quando o geo-gateway falha, Causa raiz: Teste que passa sem exercitar o que deveria proteger, M-054 — Negação de papel do ProtectedRoute (o único portão RBAC do app) não tem teste em lugar nenhum, M-055 — Teste e2e obrigatório bate no endpoint real de recuperação de senha, sem interceptar, e só passa no caminho feliz, M-056 — src/__tests__/improvements-validation.test.tsx: 40 testes que não importam uma linha do aplicativo, M-089 — O bloqueio por tentativas de login (anti-força-bruta) não tem nenhum teste da implementação real — o e2e simula o backend inteiro, M-090 — O teste de RBAC autenticado passa tanto se o usuário for barrado quanto se ele entrar, M-091 — Webhook da Lalamove: só o HMAC é testado; mapeamento de status, replay e idempotência não têm teste e o arquivo não exporta nada (+1 more)
 
-### Community 414 - "confirmacoes-destrivas.e2e.ts"
+### Community 412 - "confirmacoes-destrivas.e2e.ts"
 Cohesion: 0.28
 Nodes (8): capturarEscritas(), conferirConfirmacao(), CONFIG_ALERTA, CONTATO, dialogosNativos(), DISPOSITIVO, Escrita, WEBHOOK
 
-### Community 415 - "20261123200000_optout_and_tracking_end.sql"
+### Community 413 - "20261123200000_optout_and_tracking_end.sql"
 Cohesion: 0.25
 Nodes (5): public.trg_close_tracking_on_order_end, public.is_phone_opted_out(), public.notification_optouts, auth.users, trg_close_tracking_on_order_end
 
-### Community 416 - "check-pwa-metatags.unit.mjs"
+### Community 414 - "check-pwa-metatags.unit.mjs"
 Cohesion: 0.50
 Nodes (7): imagemSocialRelativa(), main(), problemasDoManifest(), refsDoManifest(), refsFaltando(), refsLocaisNoHtml(), manifestoBom
 
-### Community 417 - "scripts/db-audit — auditores de banco"
+### Community 415 - "scripts/db-audit — auditores de banco"
 Cohesion: 0.22
 Nodes (8): Achados reais deste repo (registrados, não corrigidos), Catálogo dos arquivos, Como rodar, Modo degradado (sem acesso ao banco), O que NÃO foi portado do Zapp Web V2, scripts/db-audit — auditores de banco, Scripts npm sugeridos (não aplicados — `package.json` é de outro agente), Variáveis de ambiente
 
-### Community 418 - "mudou-conteudo.mjs"
+### Community 416 - "mudou-conteudo.mjs"
 Cohesion: 0.31
 Nodes (8): CARIMBOS, IGNORADOS, limparHistoricoCron(), mudou(), normalizarGrupos(), PADRAO, semCarimbos(), TELEMETRIA
 
-### Community 419 - "WebVitalsProducao.tsx"
-Cohesion: 0.36
-Nodes (8): classificar(), CorDoRating(), formatar(), JANELAS, METRICAS, TextoDoRating(), WebVitalsProducao(), useWebVitalsSummary()
+### Community 417 - "AddressAutocomplete.test.tsx"
+Cohesion: 0.22
+Nodes (4): bitrixConfig, invokeMock, noOrders(), orderQueryMock
 
-### Community 420 - "sparkline.tsx"
+### Community 418 - "sparkline.tsx"
 Cohesion: 0.31
 Nodes (7): Comparison(), ComparisonProps, MiniSparkline(), MiniSparklineProps, SparklineProps, TrendIndicator(), TrendIndicatorProps
 
-### Community 421 - "auth.test.ts"
+### Community 419 - "escritaUapi.ts"
+Cohesion: 0.28
+Nodes (7): ACOES_NA_FILA, Db, enfileirarEscrita(), EscritaEnfileiravel, PedidoDeEscrita, resolverEscrita(), vaiParaFila()
+
+### Community 420 - "auth.test.ts"
 Cohesion: 0.28
 Nodes (5): Handler, handlerComAal(), handlerFor(), json(), ROLES
 
-### Community 422 - "despacho-alerta.test.ts"
-Cohesion: 0.31
-Nodes (6): AlertaDespachavel, CAMPOS_DE_CANAL, despacharAlerta(), alerta, LinhaConfig, tipoTemCanalAtivo()
-
-### Community 423 - "20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
+### Community 421 - "20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
 Cohesion: 0.28
 Nodes (8): public.bitrix24_activities, public.bitrix24_stage_mappings, public.bitrix24_sync, public.bitrix24_tokens, public.lalamove_orders, public.update_updated_at_column, update_bitrix24_sync_updated_at, update_bitrix24_tokens_updated_at
 
-### Community 424 - "20251226000002_create_audit_log.sql"
+### Community 422 - "20251226000002_create_audit_log.sql"
 Cohesion: 0.33
 Nodes (7): audit_driver_changes(), audit_drivers_trigger, audit_log_created_at_idx, audit_log_resource_idx, audit_log_user_id_idx, public.audit_log, auth.users
 
-### Community 425 - "20260712221144_f9eda2dc-4805-4cce-b99b-e3d2826ca6cb.sql"
+### Community 423 - "20260712221144_f9eda2dc-4805-4cce-b99b-e3d2826ca6cb.sql"
 Cohesion: 0.31
 Nodes (7): idx_alert_dedup_last_notified, idx_alerts_pending_escalation, public.alert_dedup, public.claim_alert_notification(), public.get_pending_escalations(), public.alert_configurations, public.alerts
 
-### Community 426 - "20261122090000_cache_system_backend.sql"
+### Community 424 - "20261122090000_cache_system_backend.sql"
 Cohesion: 0.31
 Nodes (7): cache_status, idx_delivery_metrics_cache_date, idx_driver_stats_cache_driver_id, idx_hourly_metrics_cache_hour, delivery_metrics_cache, driver_stats_cache, hourly_metrics_cache
 
-### Community 427 - "lazyWithRetry"
-Cohesion: 0.29
-Nodes (8): ADR 005: Bundle fatiado e rotas sempre lazy, Consequências, Contexto, Decisão, Status, 180 — [F] ADR das decisões de front, 57 — [F] Retry de chunk após deploy, lazyWithRetry()
-
-### Community 428 - "Processo de incidentes e post-mortem — Lalamove V2"
+### Community 425 - "Processo de incidentes e post-mortem — Lalamove V2"
 Cohesion: 0.25
 Nodes (7): 1. O que é um incidente, 2. Severidades, 3. Quem avisar e em quanto tempo, 4. Durante o incidente, 5. Encerramento e post-mortem, 6. Referências, Processo de incidentes e post-mortem — Lalamove V2
 
-### Community 429 - "Links canônicos (deep-link de fora da app)"
+### Community 426 - "Links canônicos (deep-link de fora da app)"
 Cohesion: 0.64
 Nodes (6): Links canônicos (deep-link de fora da app), idCodificado(), linkDoAlerta(), linkDoItem(), linkDoMotorista(), linkDoPedido()
 
-### Community 430 - "Auditoria: ledger de migrations × schema real (2026-11-22)"
+### Community 427 - "Lalamove V2 — Análise Exaustiva e Plano de Integração Completo"
+Cohesion: 0.25
+Nodes (7): 10. Riscos e salvaguardas, 1. Veredito executivo, 3.1 Fluxo alvo (o que o plano entrega), 3.2 Princípios de arquitetura, 3. Visão macro: sistemas e fluxos, 9. Decisões que só o dono pode tomar, Lalamove V2 — Análise Exaustiva e Plano de Integração Completo
+
+### Community 428 - "Auditoria: ledger de migrations × schema real (2026-11-22)"
 Cohesion: 0.25
 Nodes (7): Auditoria: ledger de migrations × schema real (2026-11-22), Bugs encontrados no caminho, Entradas no ledger, sem arquivo no repo (8), Migrations no repo, ausentes do ledger (9), Resultado, Tabelas ausentes do schema real — decididas, Verificado em producao
 
-### Community 431 - "Auditoria B — Edge Functions × código (05/12/2026)"
-Cohesion: 0.25
-Nodes (7): 1. Edges sem chamador e chamadas a edges inexistentes, 3. Colunas/tabelas/RPCs inexistentes (falha silenciosa), 5. TODO/FIXME/stub/mock em edges e `_shared`, Auditoria B — Edge Functions × código (05/12/2026), Contagens, Fetch sem timeout (detalhe), Matriz por edge
-
-### Community 432 - "Auditoria de integrações externas — Lalamove V2 (05/12/2026)"
+### Community 429 - "Auditoria de integrações externas — Lalamove V2 (05/12/2026)"
 Cohesion: 0.25
 Nodes (7): 1. n8n — inventário por workflow, 2. Lalamove API v3 — previsto × implementado, 3. Mapbox / Google (geo-gateway), 5. Bitrix24 — candidato a descomissionamento, Achados (resumo), Auditoria de integrações externas — Lalamove V2 (05/12/2026), Defeitos encontrados nos fluxos
 
-### Community 433 - "🎨 Sistema de Design"
+### Community 430 - "🎨 Sistema de Design"
 Cohesion: 0.25
 Nodes (8): Animações Disponíveis, Classes Utilitárias, Cores Estendidas, Cores Semânticas (CSS Variables), Glows, Gradientes, 🎨 Sistema de Design, Sombras
 
-### Community 434 - "🧩 Componentes UI (shadcn/ui + Custom)"
+### Community 431 - "🧩 Componentes UI (shadcn/ui + Custom)"
 Cohesion: 0.25
 Nodes (8): Componentes Base (shadcn/ui), Componentes Customizados, Componentes de Aprovação, Componentes de Dashboard, Componentes de Layout, Componentes de Mapa, Componentes de Notificação, 🧩 Componentes UI (shadcn/ui + Custom)
 
-### Community 435 - "13. Segurança Avançada"
+### Community 432 - "13. Segurança Avançada"
 Cohesion: 0.25
 Nodes (8): 13.1 Dashboard de Segurança, 13.2 IP Whitelist, 13.3 Geo-Blocking, 13.4 Rate Limiting, 13.5 IPs Bloqueados, 13.6 Verificação de Email, 13.7 Row Level Security (RLS), 13. Segurança Avançada
 
-### Community 436 - "5. Gestão de Motoristas"
+### Community 433 - "5. Gestão de Motoristas"
 Cohesion: 0.25
 Nodes (8): 5.1 CRUD de Motoristas, 5.2 Status de Motoristas, 5.3 Perfil do Motorista, 5.4 Filtros Avançados, 5.5 Ações em Lote, 5.6 Métricas por Motorista, 5. Gestão de Motoristas, Página: `/drivers` → `DriversPage.tsx`
 
-### Community 437 - "P-05 — E2E autenticado (RBAC e MFA) nunca roda na CI"
+### Community 434 - "📝 Logger"
+Cohesion: 0.25
+Nodes (8): Comportamento real, Erros em produção (`runtime_error_logs`), 📝 Logger, Medição de performance, flush(), useErrorStats(), StatsCards(), initErrorMonitoring()
+
+### Community 435 - "P-05 — E2E autenticado (RBAC e MFA) nunca roda na CI"
 Cohesion: 0.25
 Nodes (7): (a) Criar os dois secrets — usuario de TESTE dedicado, nunca conta real, (b) Decidir onde o job autenticado roda, Como verificar depois de (a) e (b), O furo, O que falta (depende do dono), O que ja foi feito (seguro, sem segredo novo), P-05 — E2E autenticado (RBAC e MFA) nunca roda na CI
 
-### Community 438 - "P-12-analise-funcionalidades-planejadas.md"
+### Community 436 - "P-12-analise-funcionalidades-planejadas.md"
 Cohesion: 0.25
 Nodes (7): Checklist da auditoria (`docs/audit_report.md` seção 5), Componentes UI do doc 17.5 — todos presentes, Conclusão, Fontes do "planejado" cruzadas com o real, Lacuna não-funcional identificada (vira P-13), Quantitativo — plano vs. real, Scripts e CI (doc 21)
 
-### Community 439 - "PasswordStrengthIndicator.tsx"
-Cohesion: 0.36
-Nodes (7): 9 — [F][D] Desligar o auto-cadastro (D3), calculatePasswordStrength(), checkPasswordBreach(), getStrengthLabel(), PasswordStrengthIndicator(), PasswordStrengthIndicatorProps, requirements
-
-### Community 440 - "Bloco 1 — Contrato Lalamove ⇄ Zapp (11–20)"
-Cohesion: 0.25
-Nodes (8): 11 — [Z] Especificação OpenAPI da API de mensageria, 13 — [Z] Tipos suportados, 15 — [Z] Callback de status, 16 — [Z] Callback de resposta (inbound), 17 — [Z] Idempotência, 18 — [Z] Versionamento, 20 — [Z] Limites, Bloco 1 — Contrato Lalamove ⇄ Zapp (11–20)
-
-### Community 441 - "Causa raiz: O servidor acredita no que o próprio solicitante manda sobre identidade, poder e destino"
+### Community 437 - "Causa raiz: O servidor acredita no que o próprio solicitante manda sobre identidade, poder e destino"
 Cohesion: 0.25
 Nodes (7): A-008 — new-device-alert confia no userId e no e-mail do corpo: registra dispositivo e grava auditoria no nome de outro usuário, A-017 — SSRF em test-notification: a edge faz POST em qualquer URL enviada pelo caller, e dispara WhatsApp/e-mail para destinatario arbitrario, C-007 — bitrix24-sync entrega o BITRIX24_CLIENT_SECRET para um domínio escolhido pelo chamador, e o domínio fica salvo no banco, C-008 — `bitrix24-sync` action `oauth_callback` manda `BITRIX24_CLIENT_SECRET` para o domínio que vem na query — sem allowlist, Causa raiz: O servidor acredita no que o próprio solicitante manda sobre identidade, poder e destino, M-030 — skip_dedup e is_escalation aceitos de qualquer usuário autenticado, Etapa 006 — bitrix24-sync entrega o BITRIX24_CLIENT_SECRET para um domínio escolhido pelo chamador, e o domínio fica salvo no banco
 
-### Community 442 - "Causa raiz: Valor de maquete deixado no código e apresentado como medição real"
+### Community 438 - "Causa raiz: Valor de maquete deixado no código e apresentado como medição real"
 Cohesion: 0.25
 Nodes (8): A-043 — Página "Fila de Jobs" não lê a tabela job_queue real; "Processando" e "Tempo Médio" são constantes, A-059 — Dashboard de Analytics mostra variação percentual inventada (+12%, +8%, -3%, -15%) como "vs período anterior", Causa raiz: Valor de maquete deixado no código e apresentado como medição real, M-042 — Análise preditiva mostra percentual de SLA inventado e nunca encontra motoristas em risco, M-067 — Painel de saúde do sistema mostra números inventados e mina um token Mapbox a cada 30 segundos, M-073 — Banner 'Secrets de notificação pendentes' é fixo no código e o botão Configurar não faz nada, M-127 — CSV de Relatórios traz a coluna "Tempo Médio (min)" sempre zerada, M-147 — Aba 'Permissões' da tela de Roles mostra todas as permissões como concedidas para qualquer papel
 
-### Community 443 - "Causa raiz: As regras de envio de mensagem ficaram espalhadas por cada caminho, em vez de um único ponto de saída"
+### Community 439 - "Causa raiz: As regras de envio de mensagem ficaram espalhadas por cada caminho, em vez de um único ponto de saída"
 Cohesion: 0.25
 Nodes (8): B-015 — notification_optouts tem chave primária no telefone cru, mas a consulta compara o telefone normalizado, B-036 — Canal de contingência dispara mesmo quando a mensagem já saiu ou foi barrada por opt-out, B-037 — escalate-alerts dispara a mesma escalação uma vez por linha de configuração do tipo, e a escalação não passa por dedup, B-043 — bitrix24 aceito como fallback_channel pelo banco cai no ramo 'canal não suportado' do despacho, B-052 — Deferimento por horário de silêncio perde os destinatários do pedido, Causa raiz: As regras de envio de mensagem ficaram espalhadas por cada caminho, em vez de um único ponto de saída, M-104 — Aviso automático ao fornecedor é reemitido a cada novo alerta de parada, sem teto por pedido, M-105 — Teto de 6 mensagens/10min por motorista lê alerts_sent sem filtro por destinatário nem limite
 
-### Community 444 - "a11y.e2e.ts"
+### Community 440 - "a11y.e2e.ts"
 Cohesion: 0.25
 Nodes (6): aguardarTela(), BLOQUEANTES, OpcoesAxe, Violacao, MOTIVO_SEM_ACESSO, @axe-core/playwright
 
-### Community 445 - "02_scenarios.sql"
+### Community 441 - "02_scenarios.sql"
 Cohesion: 0.25
 Nodes (4): order_geo_events, public.geo_evaluate_tracking, public.assert_true(), trg_active_tracking_geo
 
-### Community 446 - "re"
+### Community 442 - "re"
 Cohesion: 0.36
 Nodes (6): os, re, fix_file(), main(), main(), process_file()
 
-### Community 447 - "sw.js"
+### Community 443 - "sw.js"
 Cohesion: 0.25
 Nodes (3): CACHE_STRATEGIES, MANAGED_CACHES, STATIC_ASSETS
 
-### Community 448 - "📊 Diagramas de Fluxo"
+### Community 444 - "📊 Diagramas de Fluxo"
 Cohesion: 0.25
 Nodes (8): Cálculo do Score de Risco, 📊 Diagramas de Fluxo, Fluxo da Fila de Aprovações, Fluxo de Avaliação de Motorista, Fluxo de Incidentes, Integração com Lalamove, Rastreamento em Tempo Real, Sistema de Alertas Multicanal
 
-### Community 449 - "publish.sh"
+### Community 445 - "lint-ratchet.unit.mjs"
+Cohesion: 0.32
+Nodes (3): fixture(), gitFixture(), resolverExecutavel()
+
+### Community 446 - "publish.sh"
 Cohesion: 0.46
 Nodes (7): assert_no_foreign_staged_changes(), discard_generated_output_commit(), generated_commit_is_head(), generated_output_conflict_is_recoverable(), remember_generated_head(), publish.sh script, stage()
 
-### Community 450 - "`scripts/uapi-collector/` — coletor do snapshot UAPI da Lalamove"
+### Community 447 - "`scripts/uapi-collector/` — coletor do snapshot UAPI da Lalamove"
 Cohesion: 0.25
 Nodes (7): Arquivos, Como roda em produção, Extrato em duas faixas, `scripts/uapi-collector/` — coletor do snapshot UAPI da Lalamove, Token, Variáveis de ambiente, Verificação
 
-### Community 451 - "ipValidation.ts"
+### Community 449 - "ipValidation.ts"
 Cohesion: 0.57
 Nodes (6): IpValidationResult, ipWhitelistFormSchema, isValidIpv4(), isValidIpv6(), toStoredIp(), validateIpOrCidr()
+
+### Community 450 - "session-health.ts"
+Cohesion: 0.32
+Nodes (5): evaluateSessionHealth(), SessionHealth, SessionHealthInput, NOW, VERIFICATION_WINDOW_MS
+
+### Community 451 - "assignedDriver.ts"
+Cohesion: 0.43
+Nodes (6): dadosMotoristaDoEvento, ENUM_VEICULO, PedidoParaVeiculo, textoOuNulo(), veiculoDoEvento(), VehicleTypeEnum
 
 ### Community 452 - "20261123150000_cache_refresh_log_restaurado.sql"
 Cohesion: 0.39
@@ -2607,669 +2608,701 @@ Nodes (7): compilerOptions, allowJs, paths, skipLibCheck, strict, files, referen
 Cohesion: 0.29
 Nodes (7): 14. Checklist de go-live, Notificações, Bitrix24, n8n, Operação, Segurança e base, Sources, UAPI (sessão logada), v3 (cotar → pedir → rastrear)
 
-### Community 456 - "8. Plano de integração completo"
+### Community 456 - "2. Estado real em produção (evidência, 21/11/2026)"
 Cohesion: 0.29
-Nodes (7): 8. Plano de integração completo, Fase 0 — Conter o risco e provar o contrato (sem mexer em fluxo de negócio), Fase 2 — REST v3 correto de ponta a ponta (`lalamove-api`), Fase 3 — Webhook v3 correto (`lalamove-webhook`), Fase 6 — Bitrix24 (SPA 1690) e n8n sobre o backend único, Fase 7 — Operação e observabilidade, Ordem recomendada e marcos
+Nodes (7): 2.1 Banco de dados, 2.2 Edge functions deployadas (24) vs. repo, 2.3 Secrets em produção (só nomes), 2.4 Cron (`pg_cron`), 2.5 n8n, 2.6 Conta Lalamove, 2. Estado real em produção (evidência, 21/11/2026)
 
-### Community 457 - "Auditoria de órfãos de `src/` — 17/12/2026"
+### Community 457 - "lalamoveValidation.ts"
+Cohesion: 0.38
+Nodes (5): 5.2 Arquivos usados só por testes (4), ScheduleAtValidation, SPECIAL_REQUESTS_BY_VEHICLE, SpecialRequestValidation, validateSpecialRequests()
+
+### Community 458 - "Auditoria de validação — 21/11/2026"
 Cohesion: 0.29
-Nodes (6): 1. Como foi medido, 2. Órfãos de arquivo (5), 3. Exports sem consumidor (566), 4. Itens A — feature perdida (9 levantados, 6 para ligar), 5. NÃO VERIFICADO, Auditoria de órfãos de `src/` — 17/12/2026
+Nodes (6): 1. Lógica do allowlist (`external-bridge-allowlist.ts`), 2. Execução real dos testes em CI, 3. Script da PR 4.1 (`scripts/migracao/reconcilia-produtos-pim.mjs`), 4. Checklist (`docs/pendencias/integracao-pim-promo-supply.md`), 5. CI quebrada na PR #151 deste repo, Auditoria de validação — 21/11/2026
 
-### Community 458 - "Matriz edge function x tabela"
+### Community 459 - "Matriz edge function x tabela"
 Cohesion: 0.29
 Nodes (6): From em variável (não resolvido), Matriz edge function x tabela, Por função, Por RPC, Por tabela, SQL cru
 
-### Community 459 - "11. Métricas e Analytics"
+### Community 460 - "Como adicionar um provedor de mapa (HERE, TomTom, …)"
+Cohesion: 0.29
+Nodes (6): Checklist de aceite de um provedor novo, Como adicionar um provedor de mapa (HERE, TomTom, …), O contrato, Passo a passo, Estado do código (21/11/2026), getProvider()
+
+### Community 461 - "Fronteira Lalamove V2 ⇄ Zapp Web V2 na mensageria"
+Cohesion: 0.29
+Nodes (6): Contrato (superfície que o Lalamove consome), Diagnóstico de "a mensagem não chegou", Fronteira Lalamove V2 ⇄ Zapp Web V2 na mensageria, Invariantes que os dois lados precisam respeitar, Pendente do lado Zapp (outro repositório), Quem faz o quê
+
+### Community 462 - "11. Métricas e Analytics"
 Cohesion: 0.29
 Nodes (7): 11.1 Métricas Gerais, 11.2 Métricas de Entregas, 11.3 Dashboard SLA, 11.4 Dashboard de Analytics, 11.5 Dashboard Stats (Cache), 11.6 Relatórios, 11. Métricas e Analytics
 
-### Community 460 - "4. Gestão de Pedidos"
+### Community 463 - "4. Gestão de Pedidos"
 Cohesion: 0.29
 Nodes (7): 4.1 Listagem e Filtros, 4.2 Detalhes do Pedido, 4.3 Buscar Pedido da Lalamove, 4.4 Importação CSV, 4.5 Campos Customizados, 4. Gestão de Pedidos, Página: `/orders` → `OrdersPage.tsx`
 
-### Community 461 - "6. Sistema de Screening e Risco"
+### Community 464 - "6. Sistema de Screening e Risco"
 Cohesion: 0.29
 Nodes (7): 6.1 Cálculo de Risco (6 Fatores), 6.2 Níveis de Risco, 6.3 Avaliação de Motorista, 6.4 Regras Customizadas, 6.5 Histórico de Avaliações, 6. Sistema de Screening e Risco, Documentação: `docs/SCREENING_SYSTEM.md`
 
-### Community 462 - "7. Fila de Aprovações"
+### Community 465 - "7. Fila de Aprovações"
 Cohesion: 0.29
 Nodes (7): 7.1 Fila de Aprovação, 7.2 Ações de Aprovação, 7.3 Prioridade de Aprovação, 7.4 Indicadores em Tempo Real, 7.5 Card com Swipe (Mobile), 7. Fila de Aprovações, Página: `/approvals` → `ApprovalsPage.tsx`
 
-### Community 463 - "9. Rastreamento e Mapas"
+### Community 466 - "9. Rastreamento e Mapas"
 Cohesion: 0.29
 Nodes (7): 9.1 Mapa Ao Vivo, 9.2 Mapa de Calor (Heatmap), 9.3 Tracking Ativo, 9.4 Histórico de Localizações, 9.5 Simulação de Movimento, 9.6 Análise de Rotas (IA), 9. Rastreamento e Mapas
 
-### Community 464 - "Reconciliação ledger × schema × repo — 2026-11-21"
+### Community 467 - "LGPD na mensageria (etapa 142)"
+Cohesion: 0.29
+Nodes (6): Base legal, Dados tratados, Exclusão a pedido do titular, LGPD na mensageria (etapa 142), Mascaramento em log, Retenção
+
+### Community 468 - "Reconciliação ledger × schema × repo — 2026-11-21"
 Cohesion: 0.29
 Nodes (6): 4 versões no ledger sem arquivo (entradas de reparo, `statements = NULL`), Como foi medido (reproduzível), DDL no ledger como aplicado, mas AUSENTE na produção, Decisão (fechada em 2026-11-21), Números, Reconciliação ledger × schema × repo — 2026-11-21
 
-### Community 465 - "P-13-comment-on-table-faltantes.md"
+### Community 469 - "Ordem de execução do backlog"
+Cohesion: 0.29
+Nodes (6): Adiados para a V3 (decisão do dono, 2026-11-21), Fila atual, Itens concluídos, Itens obsoletos (2026-11-20), Ordem de execução do backlog, Regras da Fase 2
+
+### Community 470 - "P-13-comment-on-table-faltantes.md"
 Cohesion: 0.29
 Nodes (6): Impacto no negócio, O que fazer, O que é, Observação de protocolo, Resultado (2026-11-21, após merge + apply), Status atual (verificado 2026-11-21)
 
-### Community 466 - "Causa raiz: Botão que confirma sucesso sem executar a ação"
+### Community 471 - "Causa raiz: Botão que confirma sucesso sem executar a ação"
 Cohesion: 0.29
 Nodes (7): A-010 — Botão "Entrar com Biometria" nunca loga ninguém: o challenge é inserido como anônimo e a RLS recusa, A-019 — Formulários de credencial da Lalamove (token UAPI e chaves V3) nunca conseguem salvar — o gateway devolve 501, A-038 — Botões 'Trajeto' e 'Google' do popup do motorista não fazem nada em produção (listener nunca é anexado), B-029 — Trocar a velocidade do replay de trajeto não tem efeito enquanto a reprodução está rodando, Causa raiz: Botão que confirma sucesso sem executar a ação, M-098 — Botao 'Exportar' da tela de pedidos nao tem handler nenhum, M-121 — Botão de renomear dispositivo não pergunta o nome: grava um rótulo automático
 
-### Community 467 - "Backend — edges Lalamove"
+### Community 472 - "Backend — edges Lalamove"
 Cohesion: 0.29
 Nodes (7): B-016 — CORS: a configuracao de origens so respeita a primeira da lista, e duas das cinco funcoes liberam qualquer origem de forma fixa, Backend — edges Lalamove, C-006 — requireAdmin da lalamove-uapi aceita papel escrito pelo proprio usuario (escalonamento) e nunca reconhece o admin de verdade, M-012 — O webhook grava no banco antes de qualquer autenticacao valida, com limite de requisicoes guardado so na memoria do processo e sem politica de retencao, M-013 — lalamove-gateway deixa o chamador sobrescrever a action roteada via params, furando a propria lista branca de acoes, M-027 — A troca de motorista tenta gravar o historico em colunas que nao existem (lalamove_id, changed_at) e sem order_id, que e NOT NULL, M-118 — Prova de entrega sem stopIndex sobrescreve TODAS as paradas do pedido com a mesma imagem e o mesmo status
 
-### Community 468 - "navegacao.e2e.ts"
+### Community 473 - "navegacao.e2e.ts"
 Cohesion: 0.43
 Nodes (6): conferirTela(), menuAtivo(), RotaPrincipal, ROTAS_PRINCIPAIS, tituloDoCabecalho(), trilha()
 
-### Community 469 - "Lalamove_V2 — Regras da Casa (Hermes) — suplemento"
+### Community 474 - "Lalamove_V2 — Regras da Casa (Hermes) — suplemento"
 Cohesion: 0.29
 Nodes (6): Barreiras (cadeado físico), Comandos usuais, Identidade, Lalamove_V2 — Regras da Casa (Hermes) — suplemento, Padrão de Chat (Hermes) — subpasta por sessão, Regra de Ouro (casa do Joaquim)
 
-### Community 470 - "scripts/vercel — automação de deploy"
+### Community 475 - "scripts/vercel — automação de deploy"
 Cohesion: 0.29
 Nodes (6): Confirmando um deploy depois do merge, Códigos de saída, Diferenças em relação ao Zapp Web V2, Ligar o `ignore-build.sh`, Proteção de acesso (importante), scripts/vercel — automação de deploy
 
-### Community 471 - "useContractVersionUsageMonthly.ts"
+### Community 476 - "useContractVersionUsageMonthly.ts"
 Cohesion: 0.43
 Nodes (4): aggregateMonthly(), MonthlyUsageRow, MonthlyVersionUsagePoint, useContractVersionUsageMonthly()
 
-### Community 472 - "motion.ts"
+### Community 477 - "motion.ts"
 Cohesion: 0.48
 Nodes (5): MOTION_BASE, MOTION_EASE, MOTION_FAST, MOTION_SLOW, css
 
-### Community 473 - "mensagem.test.ts"
+### Community 478 - "mensagem.test.ts"
 Cohesion: 0.62
 Nodes (5): AlertaPendente, corpoEscalonado(), payloadEscalonado(), PREFIXO_ESCALONADO, tituloEscalonado()
 
-### Community 474 - "contract-catch-scope.test.ts"
+### Community 479 - "statement-items.ts"
+Cohesion: 0.43
+Nodes (5): statementPageFromItems(), STATEMENT_PAGE_SIZE, buildStatementPage(), StatementItem, statementPageRange()
+
+### Community 480 - "contract-catch-scope.test.ts"
 Cohesion: 0.48
 Nodes (6): catchDoTry(), FUNCTIONS_DIR, indentOf(), tryQueEnvolve(), Violacao, violacoes()
 
-### Community 475 - "20251226000001_create_system_logs.sql"
+### Community 481 - "20251226000001_create_system_logs.sql"
 Cohesion: 0.43
 Nodes (5): public.system_logs, auth.users, system_logs_created_at_idx, system_logs_level_idx, system_logs_source_idx
 
-### Community 476 - "20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
+### Community 482 - "20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
 Cohesion: 0.52
 Nodes (6): idx_new_device_alerts_user, idx_user_devices_last_seen, idx_user_devices_user_fingerprint, public.is_known_device(), public.new_device_alerts, public.user_devices
 
-### Community 477 - "20251231124540_2e008d82-c4a5-4717-aed9-a718562523ab.sql"
+### Community 483 - "20251231124540_2e008d82-c4a5-4717-aed9-a718562523ab.sql"
 Cohesion: 0.43
 Nodes (6): idx_user_passkeys_credential_id, idx_user_passkeys_user_id, idx_webauthn_challenges_expires, public.user_passkeys, public.webauthn_challenges, auth.users
 
-### Community 478 - "20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql"
+### Community 484 - "20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql"
 Cohesion: 0.48
 Nodes (5): idx_login_attempts_email, idx_login_attempts_locked_until, public.check_login_lockout(), public.login_attempts, public.record_failed_login()
 
-### Community 479 - "20260109205309_5747a020-5d75-4401-a623-b5688143f754.sql"
+### Community 485 - "20260109205309_5747a020-5d75-4401-a623-b5688143f754.sql"
 Cohesion: 0.38
 Nodes (3): idx_cron_job_logs_created_at, idx_cron_job_logs_job_name, public.cron_job_logs
 
-### Community 480 - "20260513180030_3a03a8ee-3caf-4bb7-8b67-f570b71539b5.sql"
+### Community 486 - "20260513180030_3a03a8ee-3caf-4bb7-8b67-f570b71539b5.sql"
 Cohesion: 0.29
 Nodes (6): idx_alerts_not_dismissed, idx_lalamove_orders_driver_status_updated, idx_tracking_events_order_created, public.alerts, public.lalamove_orders, public.tracking_events
 
-### Community 481 - "20260712195355_29d8addb-637f-453a-a340-408fab3d621b.sql"
+### Community 487 - "20260712195355_29d8addb-637f-453a-a340-408fab3d621b.sql"
 Cohesion: 0.33
 Nodes (6): idx_contract_version_usage_monthly_month, public.contract_version_usage_monthly, public.rollup_contract_version_usage(), public.contract_version_usage, public.update_updated_at_column, update_contract_version_usage_monthly_updated_at
 
-### Community 482 - "20260722195904_cbd79628-458e-41b7-947d-6ee03cce1610.sql"
+### Community 488 - "20260722195904_cbd79628-458e-41b7-947d-6ee03cce1610.sql"
 Cohesion: 0.48
 Nodes (6): idx_query_telemetry_errors, idx_query_telemetry_rpc_created, idx_query_telemetry_severity_created, idx_query_telemetry_slow, idx_query_telemetry_table_created, public.query_telemetry
 
-### Community 483 - "public.contacts"
+### Community 489 - "public.contacts"
 Cohesion: 0.38
 Nodes (6): idx_contacts_owner_last_used, idx_contacts_owner_name, public.contacts, auth.users, public.update_updated_at_column, trg_contacts_updated_at
 
-### Community 484 - "20261121192500_restore_audit_log.sql"
+### Community 490 - "20261121192500_restore_audit_log.sql"
 Cohesion: 0.43
 Nodes (5): audit_log_created_at_idx, audit_log_resource_idx, audit_log_user_id_idx, public.audit_log, auth.users
 
-### Community 485 - "20261215090000_espelho_colaboradores_dp.sql"
+### Community 491 - "20261215090000_espelho_colaboradores_dp.sql"
 Cohesion: 0.43
 Nodes (6): idx_ext_colaboradores_nome, idx_ext_colaboradores_status, public.ext_cargos, public.ext_colaboradores, public.ext_departamentos, public.vw_colaboradores
 
-### Community 486 - "public.lalamove_quotations"
+### Community 492 - "public.lalamove_quotations"
 Cohesion: 0.38
 Nodes (5): idx_lalamove_quotations_expires_at, idx_lalamove_quotations_status_created, public.lalamove_quotations, auth.users, public.lalamove_orders
 
-### Community 487 - "20261217234500_agenda_limpeza_desafio_passkey.sql"
+### Community 493 - "20261217234500_agenda_limpeza_desafio_passkey.sql"
 Cohesion: 0.43
 Nodes (5): idx_webauthn_challenges_expires_at, idx_webauthn_challenges_ip_created, public.pedir_desafio_de_passkey(), public.webauthn_challenges, auth.users
 
-### Community 489 - "public.process_job_queue"
+### Community 495 - "public.process_job_queue"
 Cohesion: 0.33
 Nodes (5): active_tracking, public.process_job_queue(), public.refresh_geo_jobs(), job_queue, vault.decrypted_secrets
 
-### Community 490 - "Plano Mapbox × Lalamove V2 — 100 etapas com checklists (21/11/2026)"
+### Community 496 - "Plano Mapbox × Lalamove V2 — 100 etapas com checklists (21/11/2026)"
 Cohesion: 0.33
 Nodes (5): Decisões embutidas (M1–M10; mude pelo código), Dependências e ordem, Fatos da Mapbox que decidem o desenho (doc oficial), O que já existe no repo (Mapbox), Plano Mapbox × Lalamove V2 — 100 etapas com checklists (21/11/2026)
 
-### Community 491 - "ECC for Codex CLI"
+### Community 497 - "code"
+Cohesion: 0.33
+Nodes (6): 32 — Erros e 429, 19 — [E] Corrigir bugs funcionais nas edges (A22), 22 — [E] Schemas `lalamove-uapi` (24 ações), 32 — Erros e 429, Etapa 280 — O retorno do OAuth do Bitrix24 é impossível: a URL de redirect aponta para uma edge com `verify_jwt = true`, code()
+
+### Community 498 - "ECC for Codex CLI"
 Cohesion: 0.33
 Nodes (5): ECC for Codex CLI, MCP Baseline, Multi-Agent Support, Repo Skill, Workflow Files
 
-### Community 492 - "4. Inventário micro do repositório (`adm01-debug/Lalamove_V2`, `main` @ `18c9d83`)"
+### Community 499 - "12. Matriz de melhorias pré-produção por camada"
+Cohesion: 0.33
+Nodes (6): 12.2 Banco de dados, 12.5 n8n e Bitrix24, 12.6 CI/CD e ambientes, 12.7 Observabilidade e operação, 12.8 Documentação e processo, 12. Matriz de melhorias pré-produção por camada
+
+### Community 500 - "13. Pilar UAPI — emulação da sessão logada do portal (`br-uapi.lalamove.com`)"
+Cohesion: 0.33
+Nodes (6): 13.1 Por que a UAPI importa (o que a v3 não dá), 13.2 O obstáculo: WAF Argus, 13.2b Medição do Argus (PoC 21/11, pré-login, Chromium+Playwright), 13.4 Fase 4 revisada — entregas, 13.5 Riscos específicos da UAPI, 13. Pilar UAPI — emulação da sessão logada do portal (`br-uapi.lalamove.com`)
+
+### Community 501 - "4. Inventário micro do repositório (`adm01-debug/Lalamove_V2`, `main` @ `18c9d83`)"
 Cohesion: 0.33
 Nodes (6): 4.1 Edge functions ligadas à Lalamove, 4.2 Front (`src/`), 4.3 Tabelas (produção), 4.4 Artefatos n8n/Python na raiz (fora do build), 4.5 Docs internos relevantes, 4. Inventário micro do repositório (`adm01-debug/Lalamove_V2`, `main` @ `18c9d83`)
 
-### Community 493 - "Auditoria das PRs fechadas sem merge — 2026-11-21 (byte a byte)"
+### Community 502 - "Auditoria das PRs fechadas sem merge — 2026-11-21 (byte a byte)"
 Cohesion: 0.33
 Nodes (5): #89 — diff verbatim, Auditoria das PRs fechadas sem merge — 2026-11-21 (byte a byte), Branches, Resultado: 25/25 fechadas sem perda, Trabalho que estava pela metade e foi concluído em 21/11
 
-### Community 494 - "Fechamento 17/12/2026 — o que a sessão fechou, o que continua aberto"
-Cohesion: 0.33
-Nodes (4): Como cada branch/worktree foi descartada (regra "byte a byte"), Fechado nesta sessão, Fechamento 17/12/2026 — o que a sessão fechou, o que continua aberto, Não verificado
-
-### Community 495 - "Pipeline de deploy das edge functions — 2026-11"
+### Community 503 - "Pipeline de deploy das edge functions — 2026-11"
 Cohesion: 0.33
 Nodes (5): Como funciona, Mapa de verify_jwt (resumo), Pipeline de deploy das edge functions — 2026-11, Pré-requisito (uma vez), Segredos a rotacionar (ação do dono)
 
-### Community 496 - "10. Roteiro de 30 etapas"
+### Community 504 - "10. Roteiro de 30 etapas"
 Cohesion: 0.33
 Nodes (6): 10. Roteiro de 30 etapas, Bloco A — Fundação e conformidade, Bloco B — Cotação e pedido, Bloco C — Operação e rastreio, Bloco D — UAPI, Bloco E — Qualidade e observabilidade
 
-### Community 497 - "12. Integrações Externas"
+### Community 505 - "12. Integrações Externas"
 Cohesion: 0.33
 Nodes (6): 12.1 Lalamove API v3, 12.2 Bitrix24 CRM, 12.3 Mapbox, 12.4 Empresas Externas, 12.5 Lovable AI (LLM), 12. Integrações Externas
 
-### Community 498 - "8. Incidentes"
+### Community 506 - "8. Incidentes"
 Cohesion: 0.33
 Nodes (6): 8.1 Registro de Incidentes, 8.2 Tipos de Incidentes, 8.3 Severidade, 8.4 Resolução, 8. Incidentes, Página: `/incidents` → `IncidentsPage.tsx`
 
-### Community 499 - "Linha de base de regressão — Lalamove V2"
+### Community 507 - "Linha de base de regressão — Lalamove V2"
 Cohesion: 0.33
 Nodes (5): Comandos de validação, Documentos de auditoria (origem do backlog), Estado real do banco de produção, Linha de base de regressão — Lalamove V2, Pendências que não são desta linha de base
 
-### Community 500 - "P-04 · Roque de JWT_SECRET no painel Supabase (rotação)"
+### Community 508 - "P-04 · Roque de JWT_SECRET no painel Supabase (rotação)"
 Cohesion: 0.33
 Nodes (5): Contexto, Decisão pendente, Impacto no negócio, P-04 · Roque de JWT_SECRET no painel Supabase (rotação), Relacionado
 
-### Community 501 - "P-17 · 8 migrations das PRs #846/#847/#849/#854 — resolvido (2 colisões de versão)"
+### Community 509 - "P-05-snapshot-banco-nao-gerado.md"
+Cohesion: 0.33
+Nodes (5): Bloqueio, Estado (2026-11-21), Evidência, Impacto no negócio, Problema
+
+### Community 510 - "P-17 · 8 migrations das PRs #846/#847/#849/#854 — resolvido (2 colisões de versão)"
 Cohesion: 0.33
 Nodes (5): Como foi resolvido (2026-12-11), O que foi feito nesta branch, P-17 · 8 migrations das PRs #846/#847/#849/#854 — resolvido (2 colisões de versão), Problema medido, Recibo das 8 migrations (sha256 = o blob do head da PR, idêntico ao do disco)
 
-### Community 502 - "Interface — painéis e relatórios"
+### Community 511 - "Interface — painéis e relatórios"
 Cohesion: 0.33
 Nodes (6): A-044 — SLO: disponibilidade soma falhas que não estão no total de requisições e pode ficar negativa; o gráfico usa outra fórmula, Interface — painéis e relatórios, M-061 — Gráficos diários usam o dia em UTC enquanto o rótulo é o dia local: pedidos da noite caem no dia seguinte e a tendência exibe a data errada, M-062 — Monitoramento de Cache esconde justamente as views com falha e mostra "última verificação" da view errada, M-099 — KPI "Taxa Auto-Aprovação" compara fila por pedido com total de motoristas e trava em 0%, M-129 — SLO: o "orçamento de erro" da latência não é orçamento — indicador saudável aparece com 0% livre
 
-### Community 503 - "PULL_REQUEST_TEMPLATE.md"
+### Community 512 - "failover.test.ts"
+Cohesion: 0.47
+Nodes (5): Etapa 183 — Nenhuma chamada a terceiro tem timeout: 9 arquivos de integração usam `fetch` sem `AbortController`, callWithFailover(), isFailoverWorthy(), deps(), okResult()
+
+### Community 513 - "PULL_REQUEST_TEMPLATE.md"
 Cohesion: 0.33
 Nodes (5): Acessibilidade da navegação (WCAG 2.2), Checklist, Description, Screenshots (if applicable), Type of Change
 
-### Community 504 - "Workflows n8n — Lalamove × Bitrix24"
+### Community 514 - "Workflows n8n — Lalamove × Bitrix24"
 Cohesion: 0.33
 Nodes (5): Como importar, Conteúdo, Origem, Segredos, Workflows n8n — Lalamove × Bitrix24
 
-### Community 505 - "overrides"
+### Community 515 - "overrides"
 Cohesion: 0.33
 Nodes (6): eslint, overrides, dompurify, esbuild, eslint-plugin-jsx-a11y, postcss-selector-parser
 
-### Community 506 - "20260306004012_acbbc4a1-3054-4255-8915-cfee02487a00.sql"
+### Community 516 - "20260306004012_acbbc4a1-3054-4255-8915-cfee02487a00.sql"
 Cohesion: 0.33
 Nodes (4): public.sanitize_auth_log_metadata, public.orders_operator_view, sanitize_auth_log_metadata_trigger, public.lalamove_orders
 
-### Community 507 - "20261219090000_user_preferences.sql"
+### Community 517 - "20261219090000_user_preferences.sql"
 Cohesion: 0.33
 Nodes (4): public.touch_user_preferences_updated_at, public.user_preferences, auth.users, trg_user_preferences_updated_at
 
-### Community 508 - "dry-run-plan.mjs"
+### Community 518 - "dry-run-plan.mjs"
 Cohesion: 0.47
 Nodes (4): avaliarPlanoDoDryRun(), avaliarPlanoDoDryRunApplyAll(), CABECALHO_DRY_RUN, parseDryRunPlan()
 
-### Community 509 - "select-star.test.mjs"
-Cohesion: 0.40
-Nodes (5): ALVOS, arquivos(), EXTS, RAIZ, violacoes()
-
-### Community 510 - "is_caller_source"
-Cohesion: 0.33
-Nodes (6): is_caller_source(), prepare_output_directory(), Path, Histórico, testes e fixtures não demonstram uso atual pela aplicação., Recusa alvos amplos ou alheios antes de qualquer coleta/limpeza., valid_previous_snapshot()
-
-### Community 511 - "aguardandoOperador.ts"
-Cohesion: 0.53
-Nodes (3): aguardandoOperador(), instante(), OrderMessage
-
-### Community 513 - "GeocodingRouteTabs.test.tsx"
+### Community 520 - "GeocodingRouteTabs.test.tsx"
 Cohesion: 0.33
 Nodes (5): autocompleteState, geocodeState, matrixState, placeDetailsState, routeState
 
-### Community 514 - "prefetchCobertura.test.ts"
-Cohesion: 0.33
-Nodes (3): pageImports, APP, LAZY
+### Community 521 - "statement-history.ts"
+Cohesion: 0.60
+Nodes (4): beyondStatementEnd(), EMPTY_STATEMENT_PAGE, isBeyondHistory(), statementItems()
 
-### Community 517 - "alert-rule.ts"
-Cohesion: 0.47
-Nodes (3): ALERT_RULE_CHANNEL, AlertRowForRule, pickAlertRuleRows()
-
-### Community 518 - "public.geo_blocks"
+### Community 522 - "public.geo_blocks"
 Cohesion: 0.53
 Nodes (5): geo_blocks_country_code_key, idx_geo_blocks_blocked_by, public.geo_blocks, public.is_country_blocked(), auth.users
 
-### Community 519 - "20260306010726_5cbbb02c-7796-45ef-8cc4-ba1187998111.sql"
+### Community 523 - "20260306010726_5cbbb02c-7796-45ef-8cc4-ba1187998111.sql"
 Cohesion: 0.60
 Nodes (5): idx_runtime_error_logs_created_at, idx_runtime_error_logs_fingerprint, idx_runtime_error_logs_resolved, idx_runtime_error_logs_severity, public.runtime_error_logs
 
-### Community 520 - "20260315150331_b9c9e775-0e56-4fe5-a8ff-37e807a3436b.sql"
+### Community 524 - "20260315150331_b9c9e775-0e56-4fe5-a8ff-37e807a3436b.sql"
 Cohesion: 0.40
 Nodes (5): public.drivers_safe_view, public.orders_operator_view, public.orders_safe_view, drivers, lalamove_orders
 
-### Community 521 - "20260315204037_141bd3c8-a60f-4d99-9e9b-8dfb511cb1ac.sql"
+### Community 525 - "20260315204037_141bd3c8-a60f-4d99-9e9b-8dfb511cb1ac.sql"
 Cohesion: 0.40
 Nodes (5): public.drivers_safe_view, public.orders_operator_view, public.orders_safe_view, drivers, lalamove_orders
 
-### Community 522 - "public.tracking_events"
+### Community 526 - "public.tracking_events"
 Cohesion: 0.47
 Nodes (5): idx_tracking_events_created_at, idx_tracking_events_order_id, public.tracking_events, public.drivers, public.lalamove_orders
 
-### Community 523 - "20260520211741_b4954224-5626-4651-972f-14a0d2c8fff1.sql"
+### Community 527 - "20260520211741_b4954224-5626-4651-972f-14a0d2c8fff1.sql"
 Cohesion: 0.33
 Nodes (4): public.map_settings_overrides, auth.users, update_updated_at_column, update_map_settings_overrides_updated_at
 
-### Community 524 - "public.get_user_permissions"
+### Community 528 - "public.get_user_permissions"
 Cohesion: 0.40
 Nodes (5): public.get_user_permissions(), public.get_user_roles(), public.permissions, public.role_permissions, public.user_roles
 
-### Community 525 - "public.has_permission"
+### Community 529 - "public.has_permission"
 Cohesion: 0.40
 Nodes (5): public.has_permission(), public.has_role(), public.permissions, public.role_permissions, public.user_roles
 
-### Community 526 - "20260715180622_1da937b3-8707-4e64-8c34-e3d0f788792f.sql"
+### Community 530 - "20260715180622_1da937b3-8707-4e64-8c34-e3d0f788792f.sql"
 Cohesion: 0.53
 Nodes (5): idx_alerts_driver_active, idx_alerts_order_active, idx_alerts_pending_escalation, idx_alerts_unread, public.alerts
 
-### Community 527 - "public.lalamove_order_replacements"
+### Community 531 - "public.lalamove_order_replacements"
 Cohesion: 0.53
 Nodes (5): idx_order_replacements_new_id, idx_order_replacements_order_id, idx_order_replacements_prev_id, public.lalamove_order_replacements, public.lalamove_orders
 
-### Community 528 - "20260723131806_a3854e60-0935-4d4c-be8a-51b57157d413.sql"
+### Community 532 - "20260723131806_a3854e60-0935-4d4c-be8a-51b57157d413.sql"
 Cohesion: 0.60
 Nodes (5): idx_lalamove_rate_limits_created, idx_lalamove_rate_limits_endpoint_created, idx_lalamove_rate_limits_errors, idx_lalamove_rate_limits_low_remaining, public.lalamove_rate_limits
 
-### Community 529 - "20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+### Community 533 - "20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
 Cohesion: 0.40
 Nodes (4): public.can_run_db_diagnostics(), public.mcp_diagnostics_grants, public.update_updated_at_column, trg_mcp_diagnostics_grants_updated_at
 
-### Community 530 - "20261123160000_job_queue_processing_log.sql"
+### Community 534 - "20261123160000_job_queue_processing_log.sql"
 Cohesion: 0.40
 Nodes (4): idx_job_queue_processing_log_run_at, public.job_queue_processing_log, public.process_job_queue(), vault.decrypted_secrets
 
-### Community 531 - "public.get_cron_jobs_status"
+### Community 535 - "public.get_cron_jobs_status"
 Cohesion: 0.33
 Nodes (5): public.get_cron_jobs_status(), public.invoke_edge(), cron.job, public.user_roles, vault.decrypted_secrets
 
-### Community 532 - "auth.users"
+### Community 536 - "auth.users"
 Cohesion: 0.33
 Nodes (6): auth.users, public.geo_budget, public.geo_defaults, public.geo_settings, public.job_queue, public.lalamove_webhook_config
 
-### Community 533 - "20261219093000_web_vitals.sql"
+### Community 537 - "20261219093000_web_vitals.sql"
 Cohesion: 0.47
 Nodes (3): idx_web_vitals_created, idx_web_vitals_metric_created, public.web_vitals
 
-### Community 534 - "public.monitor_stale_active_orders"
+### Community 538 - "public.monitor_stale_active_orders"
 Cohesion: 0.33
 Nodes (4): public.monitor_stale_active_orders(), public.active_tracking, public.alerts, public.lalamove_orders
 
-### Community 535 - "20251224183135_7bee6f7f-f6a0-4c50-8a8e-e08a57ff2b25.sql"
+### Community 539 - "20251224183135_7bee6f7f-f6a0-4c50-8a8e-e08a57ff2b25.sql"
 Cohesion: 0.40
 Nodes (4): bitrix24_sync, on_order_status_change_sync_bitrix24, public.trigger_bitrix24_sync(), trigger_bitrix24_sync
 
-### Community 536 - "🔗 Integrações Externas"
+### Community 540 - "5. Catálogo exaustivo de endpoints do sistema original e cobertura real"
 Cohesion: 0.40
-Nodes (5): 1. Lalamove API, 2. Bitrix24 CRM, 3. Mapbox GL, 4. Lovable AI (Gemini 2.5 Flash), 🔗 Integrações Externas
+Nodes (5): 5.1 REST API v3 (`https://rest.lalamove.com`, sandbox `https://rest.sandbox.lalamove.com`), 5.2 Webhook v3 (Lalamove → nós), 5.3 UAPI interna (`https://br-uapi.lalamove.com/index.php?_m={m}`), 5. Catálogo exaustivo de endpoints do sistema original e cobertura real, driver()
 
-### Community 537 - "Integrações Lalamove × Bitrix24 × n8n"
+### Community 541 - "7. Lado n8n + Bitrix24 (SPA 1690)"
+Cohesion: 0.40
+Nodes (5): 7.1 O que foi documentado (bundle F00–F04, 09/03/2026), 7.2 O que roda hoje (mar/2026, fora do repo, sem acesso MCP), 7.3 Mapa de campos do SPA 1690 (confirmado pelo item #258), 7.4 Decisão de desenho para o n8n, 7. Lado n8n + Bitrix24 (SPA 1690)
+
+### Community 542 - "Integrações Lalamove × Bitrix24 × n8n"
 Cohesion: 0.40
 Nodes (4): Componentes, Integrações Lalamove × Bitrix24 × n8n, Por que esta pasta existe, Regra
 
-### Community 538 - "P-01-rls-query-telemetria-grant-only.md"
+### Community 543 - "P-01-rls-query-telemetria-grant-only.md"
 Cohesion: 0.40
 Nodes (4): Impacto no negócio, Problema, Resolução (2026-11-21), Validação
 
-### Community 539 - "P-02-app-mobile-motoristas.md"
+### Community 544 - "P-02-app-mobile-motoristas.md"
 Cohesion: 0.40
 Nodes (4): Decisão (2026-11-21, dono), Evidência do estado atual (2026-11-26), Impacto no negócio, O que a auditoria pede
 
-### Community 540 - "P-03-chat-cliente-motorista.md"
+### Community 545 - "P-03-chat-cliente-motorista.md"
 Cohesion: 0.40
 Nodes (4): Decisão (2026-11-21, dono), Evidência do estado atual (2026-11-26), Impacto no negócio, O que a auditoria pede
 
-### Community 541 - "P-06-vulns-npm-restantes.md"
+### Community 546 - "P-06-vulns-npm-restantes.md"
 Cohesion: 0.40
 Nodes (4): Evidência real, Histórico, Regra 8, Resolução (PR #99, commit f1218b2)
 
-### Community 542 - "P-08 · geo_blocks sem RLS (acesso do front)"
+### Community 547 - "P-08 · geo_blocks sem RLS (acesso do front)"
 Cohesion: 0.40
 Nodes (4): Ação, Impacto no negócio, P-08 · geo_blocks sem RLS (acesso do front), Problema
 
-### Community 543 - "P-09 · Validacao de transicoes de status ausente no schema"
+### Community 548 - "P-09 · Validacao de transicoes de status ausente no schema"
 Cohesion: 0.40
 Nodes (4): Ação, Impacto no negócio, P-09 · Validacao de transicoes de status ausente no schema, Problema
 
-### Community 544 - "P-10 · Scripts com chaves legacy hardcoded (12+ arquivos de diagnóstico)"
+### Community 549 - "P-10 · Scripts com chaves legacy hardcoded (12+ arquivos de diagnóstico)"
 Cohesion: 0.40
 Nodes (4): Contexto, Decisão (registrada), Impacto no negócio, P-10 · Scripts com chaves legacy hardcoded (12+ arquivos de diagnóstico)
 
-### Community 545 - "pendencias/README.md"
+### Community 550 - "pendencias/README.md"
 Cohesion: 0.40
 Nodes (4): Adiados para a V3 (decisão do dono, 2026-11-21), Itens, Obsoleto / descartado (com motivo), Trabalho de agentes JÁ incorporado a main (não perder, não reexecutar)
 
-### Community 546 - "Transversal — código morto e duplicação"
+### Community 551 - "Transversal — código morto e duplicação"
 Cohesion: 0.40
 Nodes (5): A-015 — Duas edge functions de DDL destrutivo (apply-fixes, seed-fix-rls) continuam no repo e no deploy automático, sem nenhum chamador e sem checagem de papel, B-026 — Dois `useWalletBalance` exportados com formatos de dado diferentes; a tela de UAPI usa a versão sem trava de configuração e consulta a cada 30s mesmo sem Lalamove configurado, B-027 — O mapa "hero" do dashboard tem altura fixa de 300px dentro de um cartão de até 600px, e a prop activeDeliveries que ele recebe nunca é usada, B-058 — Dashboard principal mostra o código em inglês do status e some com o ícone do veículo: o mapa de status/ícones do OrdersTable divergiu da cópia usada na página de Pedidos, Transversal — código morto e duplicação
 
-### Community 547 - "Documentação × código"
+### Community 552 - "Documentação × código"
 Cohesion: 0.40
 Nodes (5): A-027 — mensageria.md manda o plantao olhar o ledger notification_messages e a edge zapp-callback; nenhum dos dois existe no repo, B-006 — Artefatos gerados e commitados estão desatualizados: o inventário diz 54 rotas e 20 problemas, o real é 56 e 0, B-035 — O comentário do workflow de contexto diz "a cada 10 min"; o agendamento é horário, B-051 — `SUPABASE_ACCESS_TOKEN` existe há dois dias, mas o workflow que depende dele afirma que não está configurado, Documentação × código
 
-### Community 548 - "rbac-menu-por-papel.e2e.ts"
+### Community 553 - "rbac-menu-por-papel.e2e.ts"
 Cohesion: 0.50
 Nodes (3): PapelSintetico, CasoPapel, CASOS
 
-### Community 551 - "public.check_network_access"
+### Community 556 - "public.check_network_access"
 Cohesion: 0.40
 Nodes (3): public.blocked_ips, public.check_network_access(), public.ip_whitelist
 
-### Community 552 - "20260723174146_a04919d9-4e74-4dd7-bf64-b65d78a91dea.sql"
+### Community 557 - "20260723174146_a04919d9-4e74-4dd7-bf64-b65d78a91dea.sql"
 Cohesion: 0.40
 Nodes (4): public.lalamove_priority_fee_history, idx_lalamove_orders_cancelled_by, idx_lalamove_priority_fee_history_changed_by, public.lalamove_orders
 
-### Community 553 - "20260723174310_cda85f06-6820-474f-ba32-909ff8ce703d.sql"
+### Community 558 - "20260723174310_cda85f06-6820-474f-ba32-909ff8ce703d.sql"
 Cohesion: 0.50
 Nodes (3): public.runtime_error_logs, idx_runtime_error_logs_fingerprint_created, idx_runtime_error_logs_unresolved_recent
 
-### Community 555 - "🧩 Componentes"
+### Community 559 - "🧩 Componentes"
 Cohesion: 0.40
 Nodes (5): Approvals, 🧩 Componentes, Map, Notifications, Orders
 
-### Community 556 - "🔗 Integrações"
+### Community 560 - "🔗 Integrações"
 Cohesion: 0.40
 Nodes (5): Bitrix24 API, 🔗 Integrações, Lalamove API, Lovable AI Gateway, Mapbox GL JS
 
-### Community 557 - "lovable/index.ts"
+### Community 561 - "lovable/index.ts"
 Cohesion: 0.40
 Nodes (4): @lovable.dev/cloud-auth-js, lovable, lovableAuth, SignInOptions
 
-### Community 559 - "Cenarios de carga (item 706 / AT-28)"
+### Community 564 - "Cenarios de carga (item 706 / AT-28)"
 Cohesion: 0.40
 Nodes (4): Cenarios de carga (item 706 / AT-28), Como rodar, O que o teste unitario cobre, Regras de seguranca
 
-### Community 560 - "scripts/qa — contraste WCAG e tipografia"
+### Community 565 - "scripts/qa — contraste WCAG e tipografia"
 Cohesion: 0.40
 Nodes (4): Decisões de adaptação, Estado atual (medido, não estimado), O que NÃO foi portado do Zapp (e por quê), scripts/qa — contraste WCAG e tipografia
 
-### Community 562 - "remetente-visivel.test.ts"
+### Community 568 - "import-status.ts"
+Cohesion: 0.60
+Nodes (3): ORDEM_STATUS, statusPodeAvancar(), UAPI_STATUS_PARA_LOCAL
+
+### Community 569 - "remetente-visivel.test.ts"
 Cohesion: 0.50
 Nodes (3): indentacao(), linha(), raiz
 
-### Community 563 - "20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
+### Community 570 - "20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
 Cohesion: 0.40
 Nodes (4): public.drivers_safe_view, public.orders_safe_view, public.drivers, public.lalamove_orders
 
-### Community 565 - "20260712191718_936be1d2-95d1-4a12-95c0-77802fd64e45.sql"
+### Community 572 - "20260712191718_936be1d2-95d1-4a12-95c0-77802fd64e45.sql"
 Cohesion: 0.60
 Nodes (3): idx_contract_version_usage_deprecated, idx_contract_version_usage_version, public.contract_version_usage
 
-### Community 566 - "20260712231241_f7f824c7-4bd9-4648-812b-9aa57732088c.sql"
+### Community 573 - "20260712231241_f7f824c7-4bd9-4648-812b-9aa57732088c.sql"
 Cohesion: 0.50
 Nodes (4): idx_report_presets_user_id, public.report_presets, public.update_updated_at_column, update_report_presets_updated_at
 
-### Community 567 - "20260723113228_98f88a15-54b8-4641-92fc-ea635f5e1b37.sql"
+### Community 574 - "20260723113228_98f88a15-54b8-4641-92fc-ea635f5e1b37.sql"
 Cohesion: 0.60
 Nodes (4): idx_auth_logs_event_created, idx_auth_logs_failures, idx_auth_logs_user_created, public.auth_logs
 
-### Community 568 - "public.lalamove_priority_fee_history"
+### Community 575 - "public.lalamove_priority_fee_history"
 Cohesion: 0.50
 Nodes (4): idx_priority_fee_history_order, public.lalamove_priority_fee_history, auth.users, public.lalamove_orders
 
-### Community 569 - "20261123170000_indices_fk_faltantes.sql"
+### Community 576 - "20261123170000_indices_fk_faltantes.sql"
 Cohesion: 0.40
 Nodes (4): idx_job_queue_created_by, idx_order_geo_events_alert_id, public.job_queue, public.order_geo_events
 
-### Community 572 - "20270104000100_etapa_do_pedido_grava_prazo.sql"
+### Community 579 - "20270104000100_etapa_do_pedido_grava_prazo.sql"
 Cohesion: 0.50
 Nodes (3): public.prazo_do_pedido_antes_de_gravar, trg_prazo_do_pedido_bi, trg_prazo_do_pedido_bu
 
-### Community 573 - "20270107090000_prazo_do_pedido_reconstruido.sql"
+### Community 580 - "20270107090000_prazo_do_pedido_reconstruido.sql"
 Cohesion: 0.50
 Nodes (3): public.prazo_do_pedido_antes_de_gravar, trg_prazo_do_pedido_bi, trg_prazo_do_pedido_bu
 
-### Community 574 - "20270109110000_limite_de_desafio_de_passkey.sql"
+### Community 581 - "20270109110000_limite_de_desafio_de_passkey.sql"
 Cohesion: 0.50
 Nodes (3): idx_webauthn_challenges_por_ip, public.pedir_desafio_de_passkey(), public.webauthn_challenges
 
-### Community 575 - "_superseded/20261121201800_indices_alert_id_created_by.sql"
+### Community 582 - "_superseded/20261121201800_indices_alert_id_created_by.sql"
 Cohesion: 0.40
 Nodes (4): idx_job_queue_created_by, idx_order_geo_events_alert_id, public.job_queue, public.order_geo_events
 
-### Community 577 - "20261231150000_etapa_do_pedido_grava_prazo.sql"
+### Community 584 - "20261231150000_etapa_do_pedido_grava_prazo.sql"
 Cohesion: 0.50
 Nodes (3): public.prazo_do_pedido_antes_de_gravar, trg_prazo_do_pedido_bi, trg_prazo_do_pedido_bu
 
-### Community 578 - "Testes SQL das funções geo"
+### Community 585 - "Testes SQL das funções geo"
 Cohesion: 0.40
 Nodes (4): Cenários cobertos, Como funciona, Suíte negativa de RLS (`04_rls_negativa.sql`, AT-12), Testes SQL das funções geo
 
-### Community 579 - "Lalamove V2 — convenções"
+### Community 586 - "Lalamove V2 — convenções"
 Cohesion: 0.50
 Nodes (3): Commits, Código, Lalamove V2 — convenções
 
-### Community 581 - "Lalamove V2 — convenções"
+### Community 588 - "Lalamove V2 — convenções"
 Cohesion: 0.50
 Nodes (3): Commits, Código, Lalamove V2 — convenções
 
-### Community 582 - "Achado: o `lalamove-gateway` aponta para um proxy que não existe"
+### Community 589 - "Achado: o `lalamove-gateway` aponta para um proxy que não existe"
 Cohesion: 0.50
 Nodes (3): Achado: o `lalamove-gateway` aponta para um proxy que não existe, Decisão pendente do dono (não executado), Evidência
 
-### Community 583 - "Pendências do dono — Lalamove V2"
+### Community 590 - "Pendências do dono — Lalamove V2"
 Cohesion: 0.50
 Nodes (3): Pendências do dono — Lalamove V2, PRs abertas aguardando decisão, Tabelas de migration sem correspondência em produção
 
-### Community 584 - "Regras de domínio que o código não deixa óbvio — referência para agentes"
+### Community 591 - "Regras de domínio que o código não deixa óbvio — referência para agentes"
 Cohesion: 0.50
 Nodes (3): Regras de domínio que o código não deixa óbvio — referência para agentes, Score de risco do motorista, UI e idioma
 
-### Community 585 - "Migrations descartadas por PRs fechadas — triagem e aplicação (2026-12-09)"
+### Community 592 - "Migrations descartadas por PRs fechadas — triagem e aplicação (2026-12-09)"
 Cohesion: 0.50
 Nodes (3): Conferências feitas em produção antes de aplicar, Migrations descartadas por PRs fechadas — triagem e aplicação (2026-12-09), Verificação após aplicar
 
-### Community 586 - "🎯 Resumo de Tecnologias"
+### Community 593 - "Metodologia aplicada (3 filtros, em ordem)"
+Cohesion: 0.50
+Nodes (4): Filtro 1 — `main` tem alguma linha que a branch não tem?, Filtro 2 — a branch é uma versão mais antiga?, Filtro 3 — para os arquivos exclusivos, foi remoção proposital?, Metodologia aplicada (3 filtros, em ordem)
+
+### Community 594 - "🎯 Resumo de Tecnologias"
 Cohesion: 0.50
 Nodes (4): Backend, Frontend, Integrações, 🎯 Resumo de Tecnologias
 
-### Community 587 - "🛠️ Stack Tecnológico"
+### Community 595 - "🛠️ Stack Tecnológico"
 Cohesion: 0.50
 Nodes (4): Backend (Lovable Cloud/Supabase), Fontes, Frontend, 🛠️ Stack Tecnológico
 
-### Community 588 - "2. Autenticação e segurança"
+### Community 596 - "2. Autenticação e segurança"
 Cohesion: 0.50
 Nodes (4): 2. Autenticação e segurança, UAPI — session token, v3 — HMAC-SHA256, Webhook
 
-### Community 589 - "16. Internacionalização (i18n)"
+### Community 597 - "16. Internacionalização (i18n)"
 Cohesion: 0.50
 Nodes (4): 16.1 Idiomas Suportados, 16.2 Seletor de Idioma, 16.3 Configuração, 16. Internacionalização (i18n)
 
-### Community 590 - "19. Banco de Dados"
+### Community 598 - "19. Banco de Dados"
 Cohesion: 0.50
 Nodes (4): 19.1 Tabelas Principais, 19.2 Enums do Banco, 19.3 Views, 19. Banco de Dados
 
-### Community 591 - "P-07-security-definer-search-path.md"
+### Community 599 - "P-07-security-definer-search-path.md"
 Cohesion: 0.50
 Nodes (3): Ação sugerida (fatia de segurança), Impacto no negócio, Problema
 
-### Community 592 - "P-11-mfa-webauthn.md"
+### Community 600 - "P-11-mfa-webauthn.md"
 Cohesion: 0.50
 Nodes (3): Decisão, Evidência real no código (main, HEAD 75b7bef), O que a auditoria afirma
 
-### Community 593 - "Interface — administração"
+### Community 601 - "Interface — administração"
 Cohesion: 0.50
 Nodes (4): A-041 — Salvar permissões sempre falha: a chave do pendingChanges é quebrada por split('-') em UUID, B-014 — Classes de cor montadas em tempo de execução não existem no CSS final, Interface — administração, M-096 — Editar configuração de alerta sobrescreve o que outra aba salvou e perde a edição se o salvamento falhar
 
-### Community 594 - "Causa raiz: O que está desenhado no mapa e nos painéis não é reconciliado com o que mudou"
-Cohesion: 0.50
-Nodes (4): Causa raiz: O que está desenhado no mapa e nos painéis não é reconciliado com o que mudou, M-069 — Abrir o painel de configurações do mapa zera os limiares de alerta que o operador acabou de ajustar, M-108 — useTrackingHistory sem proteção contra resposta atrasada: histórico de um motorista pode sobrescrever o de outro, M-110 — Balão de informações do motorista fecha sozinho a cada ciclo de atualização
-
-### Community 595 - "public.prune_tracking_events_partitions"
+### Community 602 - "public.prune_tracking_events_partitions"
 Cohesion: 0.50
 Nodes (3): pg_class, pg_inherits, public.prune_tracking_events_partitions()
 
-### Community 596 - "20260513180724_3f8df4ed-2b79-4254-a66e-c07ac0297cfe.sql"
+### Community 603 - "20260513180724_3f8df4ed-2b79-4254-a66e-c07ac0297cfe.sql"
 Cohesion: 0.50
 Nodes (3): pg_tables, public.run_rls_security_audit(), public.security_test_logs
 
-### Community 597 - "public.contacts"
+### Community 604 - "public.contacts"
 Cohesion: 0.67
 Nodes (3): public.contacts, idx_contacts_name_trgm, idx_contacts_phone_trgm
 
-### Community 598 - "public.listar_operadores_mensagem"
+### Community 605 - "public.listar_operadores_mensagem"
 Cohesion: 0.50
 Nodes (3): public.ext_colaboradores, public.listar_operadores_mensagem(), auth.users
 
-### Community 599 - "🛠 Stack Tecnológico"
+### Community 606 - "🛠 Stack Tecnológico"
 Cohesion: 0.50
 Nodes (4): Backend (Supabase), Frontend, Integrações, 🛠 Stack Tecnológico
 
-### Community 600 - "⚙️ Instalação e Configuração"
+### Community 607 - "⚙️ Instalação e Configuração"
 Cohesion: 0.50
 Nodes (4): ⚙️ Instalação e Configuração, Instalação Local, Pré-requisitos, Scripts Disponíveis
 
-### Community 601 - "resolveImport"
+### Community 608 - "resolveImport"
 Cohesion: 0.50
 Nodes (4): aliasesFor(), componentFile(), isAliasSpec(), resolveImport()
 
-### Community 602 - "isSrc"
+### Community 609 - "isSrc"
 Cohesion: 0.50
 Nodes (4): appFiles, envUsadas, isSrc(), routeFiles
 
-### Community 603 - "check-e2e-credenciais.mjs"
+### Community 610 - "check-e2e-credenciais.mjs"
 Cohesion: 0.50
 Nodes (3): faltando, PAPEIS, semArgumento
 
-### Community 604 - "scripts/legacy — scripts avulsos de sessões antigas (arquivados, não apagados)"
+### Community 611 - "scripts/legacy — scripts avulsos de sessões antigas (arquivados, não apagados)"
 Cohesion: 0.50
 Nodes (3): Por que estão aqui e não na raiz, Regra, scripts/legacy — scripts avulsos de sessões antigas (arquivados, não apagados)
 
-### Community 605 - "scripts/lib — infraestrutura compartilhada dos scripts"
+### Community 612 - "scripts/lib — infraestrutura compartilhada dos scripts"
 Cohesion: 0.50
 Nodes (3): Como rodar, Por que existe, scripts/lib — infraestrutura compartilhada dos scripts
 
-### Community 606 - "redact"
+### Community 613 - "redact"
 Cohesion: 0.50
 Nodes (4): Redige segredos em texto vindo do banco (comandos de cron, corpos de função,…, redact(), scrub(), scrub_value()
 
-### Community 609 - "20260315165451_86aebbac-da62-421e-b90c-59196d72b2da.sql"
+### Community 617 - "20260315165451_86aebbac-da62-421e-b90c-59196d72b2da.sql"
 Cohesion: 0.83
 Nodes (3): idx_uapi_sessions_active, public.get_active_uapi_token(), public.lalamove_uapi_sessions
 
-### Community 610 - "20260323120518_3b6de716-fc7b-4d8d-a0e9-3503c86411ce.sql"
+### Community 618 - "20260323120518_3b6de716-fc7b-4d8d-a0e9-3503c86411ce.sql"
 Cohesion: 0.83
 Nodes (3): idx_query_telemetry_created_at, idx_query_telemetry_severity, public.query_telemetry
 
-### Community 611 - "20260513180430_c3906a74-efff-4053-8845-8bde91f86251.sql"
+### Community 619 - "20260513180430_c3906a74-efff-4053-8845-8bde91f86251.sql"
 Cohesion: 0.50
 Nodes (3): public.feature_flags, public.update_updated_at_column, update_feature_flags_updated_at
 
-### Community 612 - "public.get_cron_jobs_health"
+### Community 620 - "public.get_cron_jobs_health"
 Cohesion: 0.50
 Nodes (3): public.get_cron_jobs_health(), cron.job, cron.job_run_details
 
-### Community 613 - "20260713105232_bcde1a1f-2639-4851-a868-1c9f2fbf028f.sql"
+### Community 621 - "20260713105232_bcde1a1f-2639-4851-a868-1c9f2fbf028f.sql"
 Cohesion: 0.50
 Nodes (3): public.region_cache, public.update_updated_at_column, update_region_cache_updated_at
 
-### Community 615 - "20260715185635_81965383-5741-4723-8c89-5df9ddfa80d6.sql"
+### Community 623 - "20260715185635_81965383-5741-4723-8c89-5df9ddfa80d6.sql"
 Cohesion: 0.67
 Nodes (3): idx_driver_approval_queue_pending_priority, idx_driver_approval_queue_pending_recent, public.driver_approval_queue
 
-### Community 616 - "20260715203300_db9b1a86-3d89-46a8-b2a9-bb21e579b57e.sql"
+### Community 624 - "20260715203300_db9b1a86-3d89-46a8-b2a9-bb21e579b57e.sql"
 Cohesion: 0.67
 Nodes (3): idx_alerts_sent_channel_recent, idx_alerts_sent_failed_retry, public.alerts_sent
 
-### Community 617 - "20260716164533_f833f67c-b8bc-4ea2-8990-72065037e351.sql"
+### Community 625 - "20260716164533_f833f67c-b8bc-4ea2-8990-72065037e351.sql"
 Cohesion: 0.67
 Nodes (3): idx_alert_dedup_suppressed, idx_alert_dedup_type_notified, public.alert_dedup
 
-### Community 618 - "20260723132716_148d4e3d-b62f-45d2-b4f6-35f3ffb33cdd.sql"
+### Community 626 - "20260723132716_148d4e3d-b62f-45d2-b4f6-35f3ffb33cdd.sql"
 Cohesion: 0.67
 Nodes (3): idx_lalamove_orders_cancellation_reason, idx_lalamove_orders_cancelled_at, public.lalamove_orders
 
-### Community 619 - "20260723172904_f9756817-8a17-405c-98a6-c5f8b344caa2.sql"
+### Community 627 - "20260723172904_f9756817-8a17-405c-98a6-c5f8b344caa2.sql"
 Cohesion: 0.67
 Nodes (3): idx_webhook_events_event_type_received_at, idx_webhook_events_idempotency_key, public.webhook_events
 
-### Community 620 - "20260723173926_e865613f-5d81-4126-9bb9-a4aae51b628d.sql"
+### Community 628 - "20260723173926_e865613f-5d81-4126-9bb9-a4aae51b628d.sql"
 Cohesion: 0.67
 Nodes (3): idx_lalamove_orders_open_status, idx_lalamove_orders_status_created, public.lalamove_orders
 
-### Community 622 - "public.get_pending_escalations"
+### Community 630 - "public.get_pending_escalations"
 Cohesion: 0.50
 Nodes (3): public.get_pending_escalations(), public.alert_configurations, public.alerts
 
-### Community 627 - "20261217180000_limpeza_fila_e_device_id.sql"
+### Community 635 - "20261217180000_limpeza_fila_e_device_id.sql"
 Cohesion: 0.67
 Nodes (3): idx_uapi_sessions_device, public.get_active_uapi_token(), public.lalamove_uapi_sessions
 
-### Community 628 - "20261217235000_limpeza_da_fila_e_sessao_do_portal.sql"
+### Community 636 - "20261217235000_limpeza_da_fila_e_sessao_do_portal.sql"
 Cohesion: 0.67
 Nodes (3): idx_uapi_sessions_device, public.get_active_uapi_token(), public.lalamove_uapi_sessions
 
-### Community 629 - "public.get_pending_escalations"
+### Community 637 - "public.get_pending_escalations"
 Cohesion: 0.50
 Nodes (3): public.get_pending_escalations(), public.alert_configurations, public.alerts
 
-### Community 630 - "20261221103000_bitrix24_activities_mensageria_spa.sql"
+### Community 638 - "20261221103000_bitrix24_activities_mensageria_spa.sql"
 Cohesion: 0.67
 Nodes (3): idx_bitrix24_activities_spa, public.bitrix24_activities, uq_bitrix24_activities_notification
 
-### Community 631 - "public.get_pending_escalations"
+### Community 639 - "public.get_pending_escalations"
 Cohesion: 0.50
 Nodes (3): public.get_pending_escalations(), public.alert_configurations, public.alerts
 
-### Community 632 - "public.process_job_queue"
+### Community 640 - "public.process_job_queue"
 Cohesion: 0.50
 Nodes (3): public.process_job_queue(), job_queue, vault.decrypted_secrets
 
-### Community 633 - "20261231180000_edge_secrets_resend.sql"
+### Community 641 - "20261231180000_edge_secrets_resend.sql"
 Cohesion: 0.83
 Nodes (3): public.alertas_email_sem_chave(), public.edge_secret(), public.edge_secrets
 
-### Community 634 - "public.get_pending_escalations"
+### Community 642 - "public.get_pending_escalations"
 Cohesion: 0.50
 Nodes (3): public.get_pending_escalations(), public.alert_configurations, public.alerts
 
-### Community 635 - "public.get_pending_escalations"
+### Community 643 - "public.get_pending_escalations"
 Cohesion: 0.50
 Nodes (3): public.get_pending_escalations(), public.alert_configurations, public.alerts
 
-### Community 636 - "20270109120000_fila_de_aprovacao_por_motorista.sql"
+### Community 644 - "20270109120000_fila_de_aprovacao_por_motorista.sql"
 Cohesion: 0.67
 Nodes (3): idx_driver_approval_queue_sem_pedido, public.driver_approval_queue, uq_driver_approval_queue_pendente
 
-### Community 650 - "auth.users"
+### Community 659 - "auth.users"
 Cohesion: 0.67
 Nodes (3): auth.users, public.geo_blocks, public.password_reset_requests
 
-### Community 668 - "public.tracking_events"
+### Community 677 - "public.tracking_events"
 Cohesion: 0.67
 Nodes (3): public.drivers, public.lalamove_orders, public.tracking_events
 
 ## Knowledge Gaps
-- **4736 isolated node(s):** `session-start.sh script`, `PATH`, `$schema`, `style`, `rsc` (+4731 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6363 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **354 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **4737 isolated node(s):** `session-start.sh script`, `PATH`, `$schema`, `style`, `rsc` (+4732 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6365 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **358 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `lucide-react`, `cn`, `GeocodingRouteTabs.test.tsx`, `@tanstack/react-query`, `prefetchCobertura.test.ts`, `send-notification/index.ts`, `reportData.test.ts`, `Order`, `ContactsPage.tsx`, `ref_node_fs`, `AppLayout`, `drivers.ts`, `useAuth`, `react-router-dom`, `4. Componentes, hooks, libs e estado — **revisado**`, `Sidebar.tsx`, `planejado_nao_iniciado (378)`, `button.tsx`, `AlertsPage.tsx`, `MobileBottomNav.tsx`, `App.tsx`, `useRealtimeSubscriptions.ts`, `IncidentsPage.tsx`, `useMapMarkers.ts`, `types/index.ts`, `lalamove.ts`, `useTheme.ts`, `AddressAutocomplete.tsx`, `UapiSessionRequired.test.tsx`, `OrderTrackingMap.tsx`, `useActiveAlerts.ts`, `mensagemDeErro`, `LiveMap.tsx`, `useGeoAdmin.ts`, `AppLayout.tsx`, `useIncidents.ts`, `supabase/types.ts`, `package.json`, `DashboardRedesigned.tsx`, `useNewOrderForm.ts`, `activeDeliveries.ts`, `useLalamoveUapi.ts`, `Bloco 8 — Manutenibilidade e arquitetura (166–180)`, `MapProviderSelector.tsx`, `useOrderSubmission.ts`, `useAdvancedReports.ts`, `ProtectedRoute`, `useLalamove.ts`, `useMessaging.ts`, `useCommandPaletteSearch.ts`, `useRecentOrders.ts`, `Header.tsx`, `vite.config.ts`, `GoogleMapsCanvas`, `useCachedStats.ts`, `masks.ts`, `useSearchParamsState`, `Bloco 4 — Consistência: um cabeçalho, um padrão (79–96)`, `AdvancedReportsPage.tsx`, `useScrollRestoration`, `Revisão 2026-12-13 — "sem consumidor" não é obsolescência`, `CacheMonitoringPage.tsx`, `parcial (179)`, `useReportData.ts`, `shortcuts.ts`, `useAnalyticsData.ts`, `useDriverEvaluation.ts`, `LiveMap.test.tsx`, `orderErrors.ts`, `exportToCSV`, `RouteProgressBar.tsx`, `RiskRulesPage.tsx`, `MapHUD`, `errorMonitoring.ts`, `useGeo.contract.test.ts`, `ImportContactsDialog.tsx`, `lalamoveReasons.ts`, `MapaFalso`, `WaitingTimeCounter.tsx`, `ImportCSVDialog.tsx`, `MapaFalso`, `useMessagingOrderVariables.ts`, `useMessagingMetrics.ts`, `useSLOMetrics.ts`, `contraste-alto.test.ts`, `useRegionResolver.ts`, `newOrderWizard.test.tsx`, `lalamoveOrderEdit.ts`, `useJobQueue.ts`, `usePredictiveAnalysis.ts`, `useGeo.test.ts`, `useNotificationHistory.ts`, `useAchievementsSystem.tsx`, `ErrorBoundary`, `i18n/index.ts`, `useTestNotification.ts`, `onTimeRate`, `Bloco 11 — Lalamove: telas (131–139)`, `specialRequests.ts`, `WebhookConfigPanel.test.tsx`, `rascunhoPedido.ts`, `useMFA.test.ts`, `60 — `useMapbox.ts` → `useGeo.ts``, `uapiSnapshot.ts`, `RouteSkeleton.tsx`, `useMapMarkers.test.ts`, `useContractVersionUsage.ts`, `useMetrics.ts`, `MessagingSettingsPage.test.tsx`, `resolveRedirectFrom`, `BatchActionsToolbar.resumo.test.tsx`, `RolesPage`, `undo-toast.tsx`, `rateLimitChart.ts`, `useOfflineStorage.test.ts`, `useLalamoveConfig.ts`, `money.ts`, `main.tsx`, `sparkline.tsx`, `Links canônicos (deep-link de fora da app)`, `ipValidation.ts`, `useContractVersionUsageMonthly.ts`, `motion.ts`, `aguardandoOperador.ts`?**
+- **Why does `vitest` connect `vitest` to `cn`, `lucide-react`, `@tanstack/react-query`, `send-notification/index.ts`, `react`, `App.tsx`, `GeocodingRouteTabs.test.tsx`, `Order`, `ref_node_fs`, `drivers.ts`, `PasswordResetApprovalsPage.tsx`, `AppLayout.tsx`, `ProfilePage.tsx`, `react-router-dom`, `useRealtimeSubscriptions.ts`, `4. Componentes, hooks, libs e estado — **revisado**`, `Sidebar.tsx`, `useTheme.ts`, `DriversPage.tsx`, `lalamove.ts`, `useMapMarkers.ts`, `useNewOrderForm.ts`, `OrderTrackingMap.tsx`, `useRecentOrders.ts`, `types/index.ts`, `MobileBottomNav.tsx`, `AddressAutocomplete.tsx`, `useGeoAdmin.ts`, `package.json`, `LiveMap.tsx`, `useLalamoveUapi.ts`, `supabase/types.ts`, `activeDeliveries.ts`, `Bloco 6 — Fluxos complexos: wizard, rascunho e guarda de saída (117–144)`, `ImportIPsDialog.tsx`, `useOfflineStorage.ts`, `useAlertConfigurations.ts`, `Header.tsx`, `AlertsPage.tsx`, `useLalamove.ts`, `useSLOMetrics.ts`, `useCachedStats.ts`, `useAdvancedReports.ts`, `useMessaging.ts`, `useCommandPaletteSearch.ts`, `useActiveAlerts.ts`, `ProtectedRoute`, `vite.config.ts`, `useSearchParamsState`, `useWebhookEvents.ts`, `proximoDaFila`, `GoogleMapsCanvas.tsx`, `useOrderSubmission.ts`, `exportToCSV`, `masks.ts`, `useReportData.ts`, `useAnalyticsData.ts`, `useIncidents.ts`, `ImportContactsDialog.tsx`, `useScrollRestoration`, `parcial (179)`, `UapiSessionRequired.test.tsx`, `AdvancedReportsPage.tsx`, `Bloco 3 — Feedback visual da transição (59–78)`, `MapProviderSelector.tsx`, `shortcuts.ts`, `saida-protegida.tsx`, `LiveMap.test.tsx`, `useTrackingData.ts`, `useGeo.contract.test.ts`, `WaitingTimeCounter.tsx`, `useDriverEvaluation.ts`, `ImportCSVDialog.tsx`, `MapaFalso`, `Revisão 2026-12-13 — "sem consumidor" não é obsolescência`, `useMessagingOrderVariables.ts`, `useMessagingMetrics.ts`, `contraste-alto.test.ts`, `newOrderWizard.test.tsx`, `lalamoveOrderEdit.ts`, `errorMonitoring.ts`, `bump-toolchain.mjs`, `usePredictiveAnalysis.ts`, `useGeo.test.ts`, `useNotificationHistory.ts`, `alertsSections.test.tsx`, `useAchievementsSystem.tsx`, `MapHUD`, `ErrorBoundary`, `i18n/index.ts`, `useTestNotification.ts`, `HeatmapPage.vazio.test.tsx`, `onTimeRate`, `Bloco 11 — Lalamove: telas (131–139)`, `useOrderMessages.ts`, `rascunhoPedido.ts`, `RouteProgressBar.tsx`, `GeoHeatmap.tsx`, `WebhookConfigPanel.test.tsx`, `60 — `useMapbox.ts` → `useGeo.ts``, `uapiSnapshot.ts`, `RouteSkeleton.tsx`, `useMapMarkers.test.ts`, `floating-action-button.tsx`, `useContractVersionUsage.ts`, `useMetrics.ts`, `MessagingSettingsPage.test.tsx`, `resolveRedirectFrom`, `BatchActionsToolbar.resumo.test.tsx`, `useRegionResolver.ts`, `undo-toast.tsx`, `rateLimitChart.ts`, `useLalamoveConfig.ts`, `money.ts`, `main.tsx`, `AddressAutocomplete.test.tsx`, `sparkline.tsx`, `Links canônicos (deep-link de fora da app)`, `ObservadorFalso`, `ipValidation.ts`, `lalamoveValidation.ts`, `useContractVersionUsageMonthly.ts`, `motion.ts`?**
   _High betweenness centrality (0.101) - this node is a cross-community bridge._
-- **Why does `react` connect `react` to `lucide-react`, `cn`, `@tanstack/react-query`, `vitest`, `Order`, `ContactsPage.tsx`, `drivers.ts`, `useAuth`, `react-router-dom`, `Sidebar.tsx`, `planejado_nao_iniciado (378)`, `button.tsx`, `AlertsPage.tsx`, `MobileBottomNav.tsx`, `App.tsx`, `useRealtimeSubscriptions.ts`, `IncidentsPage.tsx`, `useMapMarkers.ts`, `types/index.ts`, `useTheme.ts`, `AddressAutocomplete.tsx`, `OrderTrackingMap.tsx`, `useActiveAlerts.ts`, `mensagemDeErro`, `LiveMap.tsx`, `useGeoAdmin.ts`, `AppLayout.tsx`, `useIncidents.ts`, `supabase/types.ts`, `package.json`, `DashboardRedesigned.tsx`, `useNewOrderForm.ts`, `useLalamoveUapi.ts`, `Bloco 8 — Manutenibilidade e arquitetura (166–180)`, `MapProviderSelector.tsx`, `useOrderSubmission.ts`, `useAdvancedReports.ts`, `useCommandPaletteSearch.ts`, `useRecentOrders.ts`, `motion.tsx`, `Header.tsx`, `useCachedStats.ts`, `masks.ts`, `useSearchParamsState`, `Bloco 4 — Consistência: um cabeçalho, um padrão (79–96)`, `AdvancedReportsPage.tsx`, `useScrollRestoration`, `CacheMonitoringPage.tsx`, `useReportData.ts`, `micro-interactions.tsx`, `useDriverEvaluation.ts`, `RouteProgressBar.tsx`, `RiskRulesPage.tsx`, `useGeo.contract.test.ts`, `ImportContactsDialog.tsx`, `WaitingTimeCounter.tsx`, `ImportCSVDialog.tsx`, `useRegionResolver.ts`, `useJobQueue.ts`, `webVitals.ts`, `usePredictiveAnalysis.ts`, `useGeo.test.ts`, `114 — [F] Labels associados nos 72 campos`, `useAchievementsSystem.tsx`, `ErrorBoundary`, `fetchPerformance.ts`, `useOfflineStorage.ts`, `OfflineIndicator.tsx`, `rascunhoPedido.ts`, `useMFA.test.ts`, `60 — `useMapbox.ts` → `useGeo.ts``, `BatchActionsToolbar.resumo.test.tsx`, `undo-toast.tsx`, `useLalamoveConfig.ts`, `main.tsx`, `WebVitalsProducao.tsx`, `PasswordStrengthIndicator.tsx`?**
+- **Why does `react` connect `react` to `cn`, `lucide-react`, `vitest`, `@tanstack/react-query`, `App.tsx`, `Order`, `utils.ts`, `drivers.ts`, `PasswordResetApprovalsPage.tsx`, `AppLayout.tsx`, `ProfilePage.tsx`, `react-router-dom`, `useRealtimeSubscriptions.ts`, `4. Componentes, hooks, libs e estado — **revisado**`, `Sidebar.tsx`, `useTheme.ts`, `DriversPage.tsx`, `useMapMarkers.ts`, `useNewOrderForm.ts`, `OrderTrackingMap.tsx`, `useRecentOrders.ts`, `types/index.ts`, `MobileBottomNav.tsx`, `AddressAutocomplete.tsx`, `useGeoAdmin.ts`, `package.json`, `LiveMap.tsx`, `useLalamoveUapi.ts`, `Bloco 6 — Fluxos complexos: wizard, rascunho e guarda de saída (117–144)`, `ImportIPsDialog.tsx`, `useOfflineStorage.ts`, `useAlertConfigurations.ts`, `Header.tsx`, `AlertsPage.tsx`, `useSLOMetrics.ts`, `useCachedStats.ts`, `useAdvancedReports.ts`, `useCommandPaletteSearch.ts`, `motion.tsx`, `useActiveAlerts.ts`, `useSearchParamsState`, `useWebhookEvents.ts`, `GoogleMapsCanvas.tsx`, `useOrderSubmission.ts`, `NotificationHistoryPage.tsx`, `masks.ts`, `useReportData.ts`, `useAnalyticsData.ts`, `useIncidents.ts`, `ImportContactsDialog.tsx`, `useScrollRestoration`, `AdvancedReportsPage.tsx`, `MapProviderSelector.tsx`, `saida-protegida.tsx`, `micro-interactions.tsx`, `useTrackingData.ts`, `useGeo.contract.test.ts`, `WaitingTimeCounter.tsx`, `useDriverEvaluation.ts`, `ImportCSVDialog.tsx`, `fetchPerformance.ts`, `webVitals.ts`, `usePredictiveAnalysis.ts`, `useGeo.test.ts`, `114 — [F] Labels associados nos 72 campos`, `useAchievementsSystem.tsx`, `ErrorBoundary`, `LiveMapPage.tsx`, `useOrderMessages.ts`, `OfflineIndicator.tsx`, `rascunhoPedido.ts`, `RouteProgressBar.tsx`, `GeoHeatmap.tsx`, `60 — `useMapbox.ts` → `useGeo.ts``, `floating-action-button.tsx`, `BatchActionsToolbar.resumo.test.tsx`, `useRegionResolver.ts`, `undo-toast.tsx`, `useLalamoveConfig.ts`, `main.tsx`, `AddressAutocomplete.test.tsx`?**
   _High betweenness centrality (0.070) - this node is a cross-community bridge._
-- **Why does `cn()` connect `cn` to `lucide-react`, `CacheMonitoringPage.tsx`, `react`, `Order`, `ContactsPage.tsx`, `AppLayout`, `shortcuts.ts`, `useAuth`, `react-router-dom`, `4. Componentes, hooks, libs e estado — **revisado**`, `Sidebar.tsx`, `micro-interactions.tsx`, `planejado_nao_iniciado (378)`, `button.tsx`, `AlertsPage.tsx`, `MobileBottomNav.tsx`, `App.tsx`, `OfflineIndicator.tsx`, `exportToCSV`, `useRealtimeSubscriptions.ts`, `WebVitalsProducao.tsx`, `IncidentsPage.tsx`, `sparkline.tsx`, `RiskRulesPage.tsx`, `lalamove.ts`, `AddressAutocomplete.tsx`, `useActiveAlerts.ts`, `layout-guard.mjs`, `WaitingTimeCounter.tsx`, `AppLayout.tsx`, `useIncidents.ts`, `PasswordStrengthIndicator.tsx`, `DashboardRedesigned.tsx`, `useMetrics.ts`, `useOrderSubmission.ts`, `useRegionResolver.ts`, `useWebhookEvents.ts`, `useCommandPaletteSearch.ts`, `motion.tsx`, `usePredictiveAnalysis.ts`, `RolesPage`, `Header.tsx`, `useCachedStats.ts`, `useAchievementsSystem.tsx`, `114 — [F] Labels associados nos 72 campos`, `undo-toast.tsx`, `AdvancedReportsPage.tsx`, `Revisão 2026-12-13 — "sem consumidor" não é obsolescência`?**
-  _High betweenness centrality (0.059) - this node is a cross-community bridge._
+- **Why does `cn()` connect `cn` to `useIncidents.ts`, `lucide-react`, `react`, `App.tsx`, `NewOrderDialog`, `Order`, `utils.ts`, `AdvancedReportsPage.tsx`, `PasswordResetApprovalsPage.tsx`, `AppLayout.tsx`, `shortcuts.ts`, `Bloco 3 — Feedback visual da transição (59–78)`, `ProfilePage.tsx`, `react-router-dom`, `useRealtimeSubscriptions.ts`, `LiveMapPage.tsx`, `4. Componentes, hooks, libs e estado — **revisado**`, `Sidebar.tsx`, `micro-interactions.tsx`, `OfflineIndicator.tsx`, `DriversPage.tsx`, `lalamove.ts`, `24. Recebido um evento do GitHub — 2026-12-14T01:33:51Z`, `sparkline.tsx`, `useRecentOrders.ts`, `MobileBottomNav.tsx`, `layout-guard.mjs`, `GeoHeatmap.tsx`, `AddressAutocomplete.tsx`, `WaitingTimeCounter.tsx`, `floating-action-button.tsx`, `useMetrics.ts`, `ImportIPsDialog.tsx`, `Bloco 6 — Fluxos complexos: wizard, rascunho e guarda de saída (117–144)`, `Auditoria de branches — nenhum trabalho de agente perdido`, `AlertsPage.tsx`, `useCachedStats.ts`, `useCommandPaletteSearch.ts`, `motion.tsx`, `usePredictiveAnalysis.ts`, `useActiveAlerts.ts`, `useWebhookEvents.ts`, `NotificationHistoryPage.tsx`, `114 — [F] Labels associados nos 72 campos`, `undo-toast.tsx`, `exportToCSV`, `useAchievementsSystem.tsx`?**
+  _High betweenness centrality (0.060) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `cn()` (e.g. with `Adicionado` and `layout-guard.mjs`) actually correct?**
   _`cn()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `session-start.sh script`, `PATH`, `$schema` to the rest of the system?**
-  _4736 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `lucide-react` be split into smaller, more focused modules?**
-  _Cohesion score 0.03976350568050081 - nodes in this community are weakly interconnected._
+  _4737 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `cn` be split into smaller, more focused modules?**
-  _Cohesion score 0.023141332351858668 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.017696989109545164 - nodes in this community are weakly interconnected._
+- **Should `contract.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.031919609871434905 - nodes in this community are weakly interconnected._

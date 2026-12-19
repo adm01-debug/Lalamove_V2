@@ -542,13 +542,6 @@
    "funcao": "ensure_single_default_filter"
   },
   {
-   "nome": "update_saved_filters_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "saved_filters",
-   "funcao": "update_updated_at_column"
-  },
-  {
    "nome": "trg_user_preferences_updated_at",
    "quando": "before",
    "evento": "update",
@@ -10942,7 +10935,7 @@
    "colunas": {
     "created_at": {
      "tipo": "timestamptz",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": "NOW()",
      "ref": null
@@ -10958,7 +10951,7 @@
      "tipo": "jsonb",
      "nn": true,
      "pk": false,
-     "default": null,
+     "default": "'{}'::jsonb",
      "ref": null
     },
     "id": {
@@ -10970,7 +10963,7 @@
     },
     "is_default": {
      "tipo": "boolean",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": "false",
      "ref": null
@@ -10984,14 +10977,14 @@
     },
     "updated_at": {
      "tipo": "timestamptz",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": "NOW()",
      "ref": null
     },
     "user_id": {
      "tipo": "uuid",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": "auth"
@@ -10999,12 +10992,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "Users can create own filters",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
     {
      "nome": "Users can delete own filters",
      "comando": "delete",
@@ -11037,18 +11024,8 @@
      "unico": false
     },
     {
-     "nome": "idx_saved_filters_entity",
-     "colunas": "entity_type",
-     "unico": false
-    },
-    {
      "nome": "idx_saved_filters_entity_type",
      "colunas": "entity_type",
-     "unico": false
-    },
-    {
-     "nome": "idx_saved_filters_user",
-     "colunas": "user_id",
      "unico": false
     },
     {
@@ -11070,8 +11047,7 @@
    "usada_em_edges": [],
    "triggers": [
     "trigger_saved_filters_updated_at",
-    "trigger_single_default_filter",
-    "update_saved_filters_updated_at"
+    "trigger_single_default_filter"
    ],
    "sem_rls": false,
    "nao_usada": true

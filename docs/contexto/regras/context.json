@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cafbb78423cc459ae2a0a0848a268a49df59fc1c",
+  "sha": "7e550ebed2622889316ee7cd9cbf113d06f64a5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 10:15 UTC",
-  "files_total": 2193,
+  "generated_at": "2026-12-19 12:18 UTC",
+  "files_total": 2194,
   "code_files": 1924,
-  "code_lines": 260768
+  "code_lines": 260713
  },
  "version": "1.3.2",
- "facts_hash": "1fc3d639fd7d09b4",
+ "facts_hash": "47e30cd519f67d8f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -212,7 +212,7 @@
   "languages": {
    ".ts": 913,
    ".tsx": 498,
-   ".sql": 361,
+   ".sql": 362,
    ".mjs": 142,
    ".js": 8,
    ".py": 7,
@@ -252,63 +252,63 @@
       "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20250102000001_saved_filters.sql"
+      "src": "supabase/migrations/20241231000000_saved_filters.sql"
      },
      {
       "name": "user_id",
-      "type": "UUID REFERENCES auth.users(id) ON DELETE CASCADE",
+      "type": "UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE",
       "fk": "users.id ON DELETE CASCADE",
       "generated": "",
-      "src": "supabase/migrations/20250102000001_saved_filters.sql"
+      "src": "supabase/migrations/20241231000000_saved_filters.sql"
      },
      {
       "name": "entity_type",
       "type": "TEXT NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20250102000001_saved_filters.sql"
+      "src": "supabase/migrations/20241231000000_saved_filters.sql"
      },
      {
       "name": "name",
       "type": "TEXT NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20250102000001_saved_filters.sql"
+      "src": "supabase/migrations/20241231000000_saved_filters.sql"
      },
      {
       "name": "filters",
-      "type": "JSONB NOT NULL",
+      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20250102000001_saved_filters.sql"
+      "src": "supabase/migrations/20241231000000_saved_filters.sql"
      },
      {
       "name": "is_default",
-      "type": "BOOLEAN DEFAULT false",
+      "type": "BOOLEAN NOT NULL DEFAULT false",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20250102000001_saved_filters.sql"
+      "src": "supabase/migrations/20241231000000_saved_filters.sql"
      },
      {
       "name": "created_at",
-      "type": "TIMESTAMPTZ DEFAULT NOW()",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT NOW()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20250102000001_saved_filters.sql"
+      "src": "supabase/migrations/20241231000000_saved_filters.sql"
      },
      {
       "name": "updated_at",
-      "type": "TIMESTAMPTZ DEFAULT NOW()",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT NOW()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20250102000001_saved_filters.sql"
+      "src": "supabase/migrations/20241231000000_saved_filters.sql"
      }
     ],
     "constraints": [
-     "CONSTRAINT unique_filter_name_per_user UNIQUE (user_id, entity_type, name)"
+     "CONSTRAINT unique_filter_name_per_user_entity UNIQUE (user_id, entity_type, name)"
     ],
-    "src": "supabase/migrations/20250102000001_saved_filters.sql",
-    "comment": "Armazena filtros salvos pelos usuários para diferentes entidades",
+    "src": "supabase/migrations/20241231000000_saved_filters.sql",
+    "comment": "Filtros salvos por usuários para diferentes entidades",
     "origin": "migration"
    },
    "drivers": {
@@ -6992,6 +6992,16 @@
   },
   "policies": [
    {
+    "name": "Users can view own filters",
+    "table": "saved_filters",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "auth.uid() = user_id",
+    "check": "",
+    "src": "supabase/migrations/20241231000000_saved_filters.sql"
+   },
+   {
     "name": "Users can insert own filters",
     "table": "saved_filters",
     "cmd": "INSERT",
@@ -7002,34 +7012,14 @@
     "src": "supabase/migrations/20241231000000_saved_filters.sql"
    },
    {
-    "name": "Users can view own filters",
-    "table": "saved_filters",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20250102000001_saved_filters.sql"
-   },
-   {
-    "name": "Users can create own filters",
-    "table": "saved_filters",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20250102000001_saved_filters.sql"
-   },
-   {
     "name": "Users can update own filters",
     "table": "saved_filters",
     "cmd": "UPDATE",
     "roles": "public",
     "mode": "permissive",
     "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20250102000001_saved_filters.sql"
+    "check": "auth.uid() = user_id",
+    "src": "supabase/migrations/20241231000000_saved_filters.sql"
    },
    {
     "name": "Users can delete own filters",
@@ -7039,7 +7029,7 @@
     "mode": "permissive",
     "using": "auth.uid() = user_id",
     "check": "",
-    "src": "supabase/migrations/20250102000001_saved_filters.sql"
+    "src": "supabase/migrations/20241231000000_saved_filters.sql"
    },
    {
     "name": "system_logs_select",
@@ -9490,15 +9480,6 @@
     "condition": "NEW.is_default = true",
     "each": "row",
     "src": "supabase/migrations/20241231000000_saved_filters.sql"
-   },
-   {
-    "name": "update_saved_filters_updated_at",
-    "when": "BEFORE UPDATE",
-    "table": "saved_filters",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20250102000001_saved_filters.sql"
    },
    {
     "name": "update_drivers_updated_at",
@@ -11994,30 +11975,6 @@
     "unique": false,
     "where": "WHERE is_default = true",
     "src": "supabase/migrations/20241231000000_saved_filters.sql"
-   },
-   {
-    "name": "idx_saved_filters_user",
-    "table": "saved_filters",
-    "columns": "user_id",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20250102000001_saved_filters.sql"
-   },
-   {
-    "name": "idx_saved_filters_entity",
-    "table": "saved_filters",
-    "columns": "entity_type",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20250102000001_saved_filters.sql"
-   },
-   {
-    "name": "idx_saved_filters_default",
-    "table": "saved_filters",
-    "columns": "user_id, entity_type, is_default",
-    "unique": false,
-    "where": "WHERE is_default = true",
-    "src": "supabase/migrations/20250102000001_saved_filters.sql"
    },
    {
     "name": "idx_orders_status",
@@ -19066,10 +19023,10 @@
   ],
   "seed": [],
   "comments": {
-   "table:saved_filters": "Armazena filtros salvos pelos usuários para diferentes entidades",
+   "table:saved_filters": "Filtros salvos por usuários para diferentes entidades",
    "column:saved_filters.entity_type": "Tipo de entidade (ex: produtos, pedidos, colaboradores)",
-   "column:saved_filters.filters": "Estrutura JSON do filtro",
-   "column:saved_filters.is_default": "Se este é o filtro padrão para o usuário nesta entidade",
+   "column:saved_filters.filters": "Configuração do filtro em JSON",
+   "column:saved_filters.is_default": "Se true, este filtro é aplicado automaticamente ao abrir a página",
    "table:webhook_events": "Log completo de todos webhooks recebidos do Lalamove.",
    "table:risk_rules": "Regras configuráveis para cálculo de risk score. Campos aceitos pelo avaliador ",
    "table:driver_locations": "Historico detalhado de posicoes GPS dos motoristas.",
@@ -25378,7 +25335,7 @@
   {
    "module": "supabase/migrations",
    "files": 340,
-   "lines": 23062,
+   "lines": 23007,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34735,7 +34692,7 @@
    {
     "table": "saved_filters",
     "column": "user_id",
-    "rule": "FK → users.id ON DELETE CASCADE"
+    "rule": "obrigatório; FK → users.id ON DELETE CASCADE"
    },
    {
     "table": "saved_filters",
@@ -34750,7 +34707,7 @@
    {
     "table": "saved_filters",
     "column": "filters",
-    "rule": "obrigatório"
+    "rule": "default '{}'::jsonb"
    },
    {
     "table": "saved_filters",
@@ -34770,7 +34727,7 @@
    {
     "table": "saved_filters",
     "column": "(tabela)",
-    "rule": "CONSTRAINT unique_filter_name_per_user UNIQUE (user_id, entity_type, name)"
+    "rule": "CONSTRAINT unique_filter_name_per_user_entity UNIQUE (user_id, entity_type, name)"
    },
    {
     "table": "drivers",
@@ -63612,6 +63569,16 @@
   ],
   "db_policies": [
    {
+    "name": "Users can view own filters",
+    "table": "saved_filters",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "auth.uid() = user_id",
+    "check": "",
+    "src": "supabase/migrations/20241231000000_saved_filters.sql"
+   },
+   {
     "name": "Users can insert own filters",
     "table": "saved_filters",
     "cmd": "INSERT",
@@ -63622,34 +63589,14 @@
     "src": "supabase/migrations/20241231000000_saved_filters.sql"
    },
    {
-    "name": "Users can view own filters",
-    "table": "saved_filters",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20250102000001_saved_filters.sql"
-   },
-   {
-    "name": "Users can create own filters",
-    "table": "saved_filters",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20250102000001_saved_filters.sql"
-   },
-   {
     "name": "Users can update own filters",
     "table": "saved_filters",
     "cmd": "UPDATE",
     "roles": "public",
     "mode": "permissive",
     "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20250102000001_saved_filters.sql"
+    "check": "auth.uid() = user_id",
+    "src": "supabase/migrations/20241231000000_saved_filters.sql"
    },
    {
     "name": "Users can delete own filters",
@@ -63659,7 +63606,7 @@
     "mode": "permissive",
     "using": "auth.uid() = user_id",
     "check": "",
-    "src": "supabase/migrations/20250102000001_saved_filters.sql"
+    "src": "supabase/migrations/20241231000000_saved_filters.sql"
    },
    {
     "name": "system_logs_select",
@@ -66110,15 +66057,6 @@
     "condition": "NEW.is_default = true",
     "each": "row",
     "src": "supabase/migrations/20241231000000_saved_filters.sql"
-   },
-   {
-    "name": "update_saved_filters_updated_at",
-    "when": "BEFORE UPDATE",
-    "table": "saved_filters",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20250102000001_saved_filters.sql"
    },
    {
     "name": "update_drivers_updated_at",
@@ -71576,7 +71514,6 @@
      "public: auth.uid() = user_id"
     ],
     "INSERT": [
-     "public: auth.uid() = user_id",
      "public: auth.uid() = user_id"
     ],
     "UPDATE": [
@@ -117352,7 +117289,7 @@
   },
   "supabase/migrations/20250102000001_saved_filters.sql": {
    "path": "supabase/migrations/20250102000001_saved_filters.sql",
-   "lines": 67
+   "lines": 12
   },
   "supabase/migrations/20250102000002_cache_system_complete.sql": {
    "path": "supabase/migrations/20250102000002_cache_system_complete.sql",
@@ -119252,10 +119189,70 @@
   }
  },
  "git": {
-  "sha": "cafbb78423cc459ae2a0a0848a268a49df59fc1c",
+  "sha": "7e550ebed2622889316ee7cd9cbf113d06f64a5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "7e550eb",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "chore(migrations): aposenta duplicata 20250102000001_saved_filters (item 703 / AT-21) (#1620)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "scripts/db-audit/migration-evidence.json",
+     "supabase/migrations/20250102000001_saved_filters.sql",
+     "supabase/migrations/_superseded/20250102000001_saved_filters.sql",
+     "supabase/migrations/_superseded/README.md"
+    ]
+   },
+   {
+    "sha": "bdce65b",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "docs(inventario): fecha itens 118 e 869 com evidencia (etapa 153 e guarda da CI) (#1643)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
+   {
+    "sha": "7607241",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "docs(planos): data status do plano frontend em 184/190 e ordena a tabela (item 75) (#1639)",
+    "files": [
+     "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+     "docs/planos/README.md"
+    ]
+   },
+   {
+    "sha": "0688359",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "chore(docs): registra preco oficial Mapbox e PR #1635 no item 50 do itens.csv (#1636)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
+   {
+    "sha": "dcbf3e6",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "chore(docs): fecha evidencia dos itens 178/249/254 e classifica 246/599 no itens.csv (#1634)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
+   {
+    "sha": "19c5b65",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "docs(mapbox): reescreve estado real, drill e paridade ETA com medicao de 19/12 (#1631)",
+    "files": [
+     "docs/MAPBOX.md",
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
    {
     "sha": "cafbb78",
     "date": "2026-12-19",
@@ -119630,96 +119627,12 @@
      "supabase/functions/lalamove-api/index.ts",
      "supabase/functions/send-notification/index.ts"
     ]
-   },
-   {
-    "sha": "0c2b266",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "test(geo): grava fixtures do Mapbox (busca, rota, matriz, mapa) e testa replay no provider (item 241) (#1603)",
-    "files": [
-     "supabase/functions/geo-gateway/mapbox.fixtures.test.ts",
-     "supabase/functions/geo-gateway/providers/__fixtures__/mapbox/directions-matrix.json",
-     "supabase/functions/geo-gateway/providers/__fixtures__/mapbox/directions-route.json",
-     "supabase/functions/geo-gateway/providers/__fixtures__/mapbox/searchbox-retrieve.json",
-     "supabase/functions/geo-gateway/providers/__fixtures__/mapbox/searchbox-suggest.json",
-     "supabase/functions/geo-gateway/providers/__fixtures__/mapbox/static-map.png"
-    ]
-   },
-   {
-    "sha": "318cef3",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "test(lalamove-api): extrai a montagem do corpo de cotacao/pedido para modulo puro e testa byte a byte (item 123) (#1602)",
-    "files": [
-     "supabase/functions/lalamove-api/corpoRequisicao.test.ts",
-     "supabase/functions/lalamove-api/corpoRequisicao.ts",
-     "supabase/functions/lalamove-api/index.ts"
-    ]
-   },
-   {
-    "sha": "7ab2707",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): fecha itens 176, 188, 194 e 196 no CSV de pendencias (#1601)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
-   },
-   {
-    "sha": "973a52e",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): fecha itens 651, 652 e 255 com evidencia dos testes E2E e do tempo real (#1599)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
-   },
-   {
-    "sha": "a87a642",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "test(e2e): cobre retomada do rascunho do novo pedido apos recarregar (item 651) (#1597)",
-    "files": [
-     "e2e/fluxo-pedidos.e2e.ts"
-    ]
-   },
-   {
-    "sha": "570b3ff",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "perf(pedidos): tempo real no lugar do polling de 30 s e fallback de 5 min (item 255) (#1593)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "performance-budget.json",
-     "src/components/layout/AppLayout.tsx",
-     "src/components/layout/__tests__/AppLayout.foco-gaveta.test.tsx",
-     "src/components/layout/__tests__/AppLayout.remontagem.test.tsx",
-     "src/components/layout/__tests__/MobileSidebar.teclado.test.tsx",
-     "src/components/layout/__tests__/Sidebar.ancestrais.test.tsx",
-     "src/components/layout/__tests__/Sidebar.categorias.test.tsx",
-     "src/components/layout/__tests__/Sidebar.navegacao.test.tsx",
-     "src/components/layout/__tests__/Sidebar.persistencia.test.tsx",
-     "src/components/layout/__tests__/indicador-ativo-ux084.test.tsx",
-     "src/components/layout/__tests__/navigation-a11y.test.tsx",
-     "src/hooks/__tests__/useOrdersRealtime.test.tsx",
-     "src/hooks/__tests__/useRecentOrders.test.ts",
-     "src/hooks/useRealtimeSubscriptions.ts",
-     "src/hooks/useRecentOrders.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    19
-   ],
-   [
-    "performance-budget.json",
-    3
-   ],
-   [
-    "supabase/functions/lalamove-api/index.ts",
-    3
+    21
    ],
    [
     "inventario/estado/rotas.json",
@@ -119730,7 +119643,11 @@
     2
    ],
    [
-    "supabase/functions/geo-gateway/mapbox.fixtures.test.ts",
+    "performance-budget.json",
+    2
+   ],
+   [
+    "supabase/functions/lalamove-api/index.ts",
     2
    ],
    [
@@ -119746,12 +119663,32 @@
     2
    ],
    [
-    "src/components/layout/AppLayout.tsx",
-    2
+    "scripts/db-audit/migration-evidence.json",
+    1
    ],
    [
-    "src/hooks/useRecentOrders.ts",
-    2
+    "supabase/migrations/20250102000001_saved_filters.sql",
+    1
+   ],
+   [
+    "supabase/migrations/_superseded/20250102000001_saved_filters.sql",
+    1
+   ],
+   [
+    "supabase/migrations/_superseded/README.md",
+    1
+   ],
+   [
+    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    1
+   ],
+   [
+    "docs/planos/README.md",
+    1
+   ],
+   [
+    "docs/MAPBOX.md",
+    1
    ],
    [
     "e2e/multiaba.e2e.ts",
@@ -119771,22 +119708,6 @@
    ],
    [
     "scripts/lib/service-worker-handlers.test.mjs",
-    1
-   ],
-   [
-    "src/pages/ApprovalsPage.tsx",
-    1
-   ],
-   [
-    "docs/API_CONTRACTS.md",
-    1
-   ],
-   [
-    "docs/integracoes/README.md",
-    1
-   ],
-   [
-    "docs/integracoes/openapi-edges.yaml",
     1
    ]
   ]

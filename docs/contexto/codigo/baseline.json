@@ -2,11 +2,41 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "cafbb78423cc459ae2a0a0848a268a49df59fc1c",
+  "commit": "7e550ebed2622889316ee7cd9cbf113d06f64a5c",
   "branch": "main",
-  "data_commit": "2026-12-19T07:14:47-03:00",
+  "data_commit": "2026-12-19T09:18:13-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "7e550eb",
+    "data": "2026-12-19",
+    "assunto": "chore(migrations): aposenta duplicata 20250102000001_saved_filters (item 703 / AT-21) (#1620)"
+   },
+   {
+    "sha": "bdce65b",
+    "data": "2026-12-19",
+    "assunto": "docs(inventario): fecha itens 118 e 869 com evidencia (etapa 153 e guarda da CI) (#1643)"
+   },
+   {
+    "sha": "7607241",
+    "data": "2026-12-19",
+    "assunto": "docs(planos): data status do plano frontend em 184/190 e ordena a tabela (item 75) (#1639)"
+   },
+   {
+    "sha": "0688359",
+    "data": "2026-12-19",
+    "assunto": "chore(docs): registra preco oficial Mapbox e PR #1635 no item 50 do itens.csv (#1636)"
+   },
+   {
+    "sha": "dcbf3e6",
+    "data": "2026-12-19",
+    "assunto": "chore(docs): fecha evidencia dos itens 178/249/254 e classifica 246/599 no itens.csv (#1634)"
+   },
+   {
+    "sha": "19c5b65",
+    "data": "2026-12-19",
+    "assunto": "docs(mapbox): reescreve estado real, drill e paridade ETA com medicao de 19/12 (#1631)"
+   },
    {
     "sha": "cafbb78",
     "data": "2026-12-19",
@@ -101,43 +131,13 @@
     "sha": "c6cbcc9",
     "data": "2026-12-19",
     "assunto": "docs(auditoria): fecha item 598 no CSV de pendencias (#1609)"
-   },
-   {
-    "sha": "ae01029",
-    "data": "2026-12-19",
-    "assunto": "docs(auditoria): fecha itens 123, 191, 228, 241 e 605 no CSV de pendencias (#1608)"
-   },
-   {
-    "sha": "23b452a",
-    "data": "2026-12-19",
-    "assunto": "feat(servicos): camada de servicos para pedidos, motoristas e alertas (item 598) (#1607)"
-   },
-   {
-    "sha": "60c3f7b",
-    "data": "2026-12-19",
-    "assunto": "refactor(prefetch): tira o mapa de imports de dentro do usePrefetch e cobre todas as rotas do App (item 605) (#1606)"
-   },
-   {
-    "sha": "4b9c7b3",
-    "data": "2026-12-19",
-    "assunto": "refactor(types): deriva Order, Driver e Alert dos tipos gerados do banco (item 228) (#1605)"
-   },
-   {
-    "sha": "996a8af",
-    "data": "2026-12-19",
-    "assunto": "feat(edge): disjuntor por integracao e kill-switch por feature flag na Lalamove e no Zapp (item 191) (#1604)"
-   },
-   {
-    "sha": "0c2b266",
-    "data": "2026-12-19",
-    "assunto": "test(geo): grava fixtures do Mapbox (busca, rota, matriz, mapa) e testa replay no provider (item 241) (#1603)"
    }
   ],
-  "arquivos_mudados_7d": 2259,
+  "arquivos_mudados_7d": 2260,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 187
+    "mudancas": 192
    },
    {
     "pasta": "src/components/ui",
@@ -199,18 +199,18 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 170
+    "mudancas": 175
    },
    {
     "arquivo": "inventario/estado/rotas.json",
     "mudancas": 43
    },
    {
-    "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 24
+    "arquivo": "supabase/functions/lalamove-api/index.ts",
+    "mudancas": 22
    },
    {
-    "arquivo": "supabase/functions/lalamove-api/index.ts",
+    "arquivo": "supabase/migrations-ledger.txt",
     "mudancas": 22
    },
    {
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2228,
+  "arquivos_total": 2229,
   "arquivos_codigo": 1562,
   "linhas_codigo": 228058,
   "rotas": 57,

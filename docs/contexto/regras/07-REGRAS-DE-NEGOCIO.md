@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cafbb78423` · branch `main` · 2026-12-19 10:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7e550ebed2` · branch `main` · 2026-12-19 12:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -11,10 +11,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 
 | Tabela | Política | Comando | Roles | Modo | USING | WITH CHECK |
 |---|---|---|---|---|---|---|
-| `saved_filters` | Users can insert own filters | INSERT | public | permissive |  | `auth.uid() = user_id` |
 | `saved_filters` | Users can view own filters | SELECT | public | permissive | `auth.uid() = user_id` |  |
-| `saved_filters` | Users can create own filters | INSERT | public | permissive |  | `auth.uid() = user_id` |
-| `saved_filters` | Users can update own filters | UPDATE | public | permissive | `auth.uid() = user_id` |  |
+| `saved_filters` | Users can insert own filters | INSERT | public | permissive |  | `auth.uid() = user_id` |
+| `saved_filters` | Users can update own filters | UPDATE | public | permissive | `auth.uid() = user_id` | `auth.uid() = user_id` |
 | `saved_filters` | Users can delete own filters | DELETE | public | permissive | `auth.uid() = user_id` |  |
 | `system_logs` | system_logs_select | SELECT | public | permissive | `auth.uid() IS NOT NULL` |  |
 | `system_logs` | system_logs_insert | INSERT | public | permissive |  | `true` |
@@ -265,14 +264,14 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | Tabela | Coluna | Regra |
 |---|---|---|
 | `saved_filters` | `id` | PK; default gen_random_uuid() |
-| `saved_filters` | `user_id` | FK → users.id ON DELETE CASCADE |
+| `saved_filters` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
 | `saved_filters` | `entity_type` | obrigatório |
 | `saved_filters` | `name` | obrigatório |
-| `saved_filters` | `filters` | obrigatório |
+| `saved_filters` | `filters` | default '{}'::jsonb |
 | `saved_filters` | `is_default` | default false |
 | `saved_filters` | `created_at` | default NOW() |
 | `saved_filters` | `updated_at` | default NOW() |
-| `saved_filters` | `(tabela)` | CONSTRAINT unique_filter_name_per_user UNIQUE (user_id, entity_type, name) |
+| `saved_filters` | `(tabela)` | CONSTRAINT unique_filter_name_per_user_entity UNIQUE (user_id, entity_type, name) |
 | `drivers` | `id` | PK; default gen_random_uuid() |
 | `drivers` | `lalamove_id` | único |
 | `drivers` | `name` | obrigatório |
@@ -572,7 +571,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 |---|---|---|---|---|
 | trigger_saved_filters_updated_at | BEFORE UPDATE | `saved_filters` | `update_saved_filters_updated_at` |  |
 | trigger_single_default_filter | BEFORE INSERT OR UPDATE OF IS_DEFAULT | `saved_filters` | `ensure_single_default_filter` | `NEW.is_default = true` |
-| update_saved_filters_updated_at | BEFORE UPDATE | `saved_filters` | `update_updated_at_column` |  |
 | update_drivers_updated_at | BEFORE UPDATE | `drivers` | `update_updated_at_column` |  |
 | update_orders_updated_at | BEFORE UPDATE | `lalamove_orders` | `update_updated_at_column` |  |
 | update_alert_config_updated_at | BEFORE UPDATE | `alert_configurations` | `update_updated_at_column` |  |

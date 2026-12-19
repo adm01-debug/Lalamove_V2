@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (1412)",
-   "SQL (361)",
+   "SQL (362)",
    "Markdown (157)",
    "JavaScript (151)",
    "JSON (54)",
@@ -629,8 +629,8 @@
   },
   {
    "arquivo": "docs/MAPBOX.md",
-   "titulo": "MAPBOX — Inventário e Referência (21/11/2026)",
-   "linhas": 245
+   "titulo": "MAPBOX — Inventário e Referência (21/11/2026 · atualizado em 19/12/2026)",
+   "linhas": 306
   },
   {
    "arquivo": "docs/MIGRATION_RECONCILIATION_2026-11.md",

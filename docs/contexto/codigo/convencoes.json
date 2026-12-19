@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
-   "test(e2e): cobre sincronia entre duas abas (item 660) (#1628)",
-   "docs(item 32): fecha tombstones de migrations com evidencia local e do ledger (#1627)",
-   "docs(cron): CRON_JOBS.md reflete os 28 jobs reais de producao (item 53) (#1626)",
-   "docs(msg): registra inventario de telefones de motorista em producao (item 516) (#1625)",
-   "fix(pwa): acorda a aba no Background Sync e remove handler push morto (item 80) (#1624)"
+   "chore(migrations): aposenta duplicata 20250102000001_saved_filters (item 703 / AT-21) (#1620)",
+   "docs(inventario): fecha itens 118 e 869 com evidencia (etapa 153 e guarda da CI) (#1643)",
+   "docs(planos): data status do plano frontend em 184/190 e ordena a tabela (item 75) (#1639)",
+   "chore(docs): registra preco oficial Mapbox e PR #1635 no item 50 do itens.csv (#1636)",
+   "chore(docs): fecha evidencia dos itens 178/249/254 e classifica 246/599 no itens.csv (#1634)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
