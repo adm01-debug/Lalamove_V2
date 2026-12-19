@@ -3,6 +3,7 @@ import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import jsxA11y from "eslint-plugin-jsx-a11y";
+import security from "eslint-plugin-security";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
@@ -18,9 +19,15 @@ export default tseslint.config(
       "react-hooks": reactHooks,
       "react-refresh": reactRefresh,
       "jsx-a11y": jsxA11y,
+      security,
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
+      // Item 707 (SC-5): padroes inseguros conhecidos (eval com expressao, regex
+      // nao literal, child_process, segredo em comparacao que vaza tempo) viram
+      // erro no lint em vez de depender de revisao manual.
+      ...security.configs.recommended.rules,
+      "security/detect-object-injection": "off",
       // Item 596: as regras do React Compiler (set-state-in-effect, purity,
       // immutability, preserve-manual-memoization) sao advisory e disparam em
       // padroes legitimos de sincronizacao (matchMedia, listeners, hidratacao
