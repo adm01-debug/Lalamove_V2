@@ -1,0 +1,371 @@
+# Views
+
+
+## public.cache_status (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.cache_refresh_log |
+| populada | n/a |
+| comentário | Status de cada materialized view de cache (stale/atualizada) |
+
+
+```sql
+SELECT v.view_name,
+        CASE
+            WHEN lr.refresh_completed_at IS NULL THEN cache_view_count(v.view_name)
+            ELSE lr.row_count
+        END AS row_count,
+    lr.refresh_completed_at AS last_refresh,
+    lr.refresh_duration_ms,
+    lr.refresh_completed_at IS NULL OR lr.refresh_completed_at < (now() - '01:00:00'::interval) AS is_stale,
+        CASE
+            WHEN lr.refresh_completed_at IS NULL THEN 'never_refreshed'::text
+            WHEN lr.refresh_completed_at < (now() - '01:00:00'::interval) THEN 'stale'::text
+            ELSE 'success'::text
+        END AS status
+   FROM ( VALUES ('driver_stats_cache'::text), ('delivery_metrics_cache'::text), ('hourly_metrics_cache'::text)) v(view_name)
+     LEFT JOIN LATERAL ( SELECT c.refresh_completed_at,
+            c.refresh_duration_ms,
+            c.row_count
+           FROM cache_refresh_log c
+          WHERE c.view_name = v.view_name AND c.status = 'success'::text
+          ORDER BY c.refresh_completed_at DESC
+         LIMIT 1) lr ON true;
+```
+
+## public.delivery_metrics_cache (materialized)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | n/a |
+| opções |  |
+| depende de | public.lalamove_orders |
+| populada | sim |
+| comentário | Cache de metricas diarias de entregas |
+
+
+```sql
+SELECT date(created_at) AS delivery_date,
+    count(*) AS total_orders,
+    count(*) FILTER (WHERE status = 'COMPLETED'::order_status) AS completed_orders,
+    count(*) FILTER (WHERE status = 'CANCELLED'::order_status) AS cancelled_orders,
+    count(*) FILTER (WHERE status = ANY (ARRAY['REJECTED'::order_status, 'EXPIRED'::order_status])) AS failed_orders,
+    count(*) FILTER (WHERE status = ANY (ARRAY['ON_GOING'::order_status, 'PICKED_UP'::order_status])) AS in_progress_orders,
+    COALESCE(avg(delay_minutes), 0::numeric) AS avg_delay_minutes,
+    COALESCE(sum(total_cost), 0::numeric) AS total_value,
+    COALESCE(avg(total_cost), 0::numeric) AS avg_value,
+    COALESCE(max(total_cost), 0::numeric) AS max_value,
+    now() AS cached_at
+   FROM lalamove_orders lo
+  GROUP BY (date(created_at));
+```
+
+## public.drivers_safe_view (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.drivers |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT id,
+    name,
+    vehicle_type,
+    status,
+    rating,
+    risk_score,
+    risk_level,
+    total_deliveries,
+    completed_deliveries,
+    failed_deliveries,
+    cancelled_deliveries,
+    success_rate,
+    failure_rate,
+    avg_delay_minutes,
+    lalamove_id,
+    vehicle_plate,
+    photo_url,
+    blacklisted,
+    blacklist_reason,
+    whitelisted,
+    notes,
+    last_active_at,
+    last_delivery_at,
+    last_evaluated_at,
+    first_seen_at,
+    external_rating,
+    external_success_rate,
+    external_total_deliveries,
+    risk_reasons,
+    created_at,
+    updated_at,
+        CASE
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN phone
+            ELSE '***RESTRITO***'::text
+        END AS phone
+   FROM drivers;
+```
+
+## public.geo_usage_month (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.geo_usage |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT provider,
+    function,
+    sku,
+    sum(count) AS count,
+    sum(est_cost_usd) AS est_cost_usd
+   FROM geo_usage
+  WHERE day >= date_trunc('month'::text, CURRENT_DATE::timestamp with time zone)::date
+  GROUP BY provider, function, sku;
+```
+
+## public.hourly_metrics_cache (materialized)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | n/a |
+| opções |  |
+| depende de | public.lalamove_orders |
+| populada | sim |
+| comentário | Cache de metricas horarias de entregas |
+
+
+```sql
+SELECT date_trunc('hour'::text, created_at) AS hour,
+    count(*) AS total_orders,
+    count(*) FILTER (WHERE status = 'COMPLETED'::order_status) AS completed_orders,
+    COALESCE(avg(total_cost), 0::numeric) AS avg_value,
+    COALESCE(sum(total_cost), 0::numeric) AS total_value,
+    now() AS cached_at
+   FROM lalamove_orders lo
+  GROUP BY (date_trunc('hour'::text, created_at));
+```
+
+## public.orders_operator_view (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.lalamove_orders |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT id,
+    lalamove_id,
+    status,
+    pickup_address,
+    delivery_address,
+        CASE
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN customer_phone
+            ELSE '***RESTRITO***'::text
+        END AS customer_phone,
+    customer_name,
+    vehicle_type,
+    total_cost,
+    currency,
+    scheduled_at,
+    estimated_delivery,
+    actual_delivery,
+    driver_id,
+    is_urgent,
+    outcome,
+    delay_minutes,
+    duration_minutes,
+    distance_meters,
+    tags,
+    department,
+    cost_center,
+    internal_status,
+    internal_order_id,
+    share_link,
+    internal_notes,
+    custom_rating,
+    quotation_id,
+    pickup_latitude,
+    pickup_longitude,
+    delivery_latitude,
+    delivery_longitude,
+    metadata,
+    bitrix24_deal_id,
+    created_at,
+    updated_at
+   FROM lalamove_orders;
+```
+
+## public.orders_safe_view (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.lalamove_orders |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT id,
+    lalamove_id,
+    status,
+    vehicle_type,
+    customer_name,
+        CASE
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN customer_phone
+            ELSE '***RESTRITO***'::text
+        END AS customer_phone,
+    pickup_address,
+    delivery_address,
+    total_cost,
+    currency,
+    scheduled_at,
+    estimated_delivery,
+    actual_delivery,
+    driver_id,
+    bitrix24_deal_id,
+    share_link,
+    tags,
+    metadata,
+    internal_notes,
+    internal_order_id,
+    internal_status,
+    department,
+    cost_center,
+    quotation_id,
+    is_urgent,
+    outcome,
+    delay_minutes,
+    custom_rating,
+    distance_meters,
+    duration_minutes,
+    pickup_latitude,
+    pickup_longitude,
+    delivery_latitude,
+    delivery_longitude,
+    created_at,
+    updated_at
+   FROM lalamove_orders;
+```
+
+## public.vw_cadastros_externos (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.ext_contatos, public.ext_empresas, public.ext_fornecedores, public.ext_transportadoras |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT e.id,
+    e.nome AS name,
+    e.nome_fantasia AS trading_name,
+    e.razao_social,
+    e.cnpj,
+    e.website,
+    e.ramo_atividade,
+    e.status,
+    array_remove(ARRAY[
+        CASE
+            WHEN e.is_customer THEN 'customer'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN e.is_supplier THEN 'supplier'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN e.is_carrier THEN 'carrier'::text
+            ELSE NULL::text
+        END], NULL::text) AS papeis,
+    c.nome AS contact_name,
+    c.email,
+    c.telefone AS phone,
+    c.whatsapp,
+    c.cargo,
+    c.departamento,
+    t.cidades_atendidas[1] AS city,
+    t.estados_atendidos,
+    t.cidades_atendidas,
+    t.tipo_transporte,
+    t.tipo_frete,
+    t.transportadora_validada,
+    f.categoria,
+    f.tipo_fornecedor,
+    f.prazo_entrega_medio,
+    f.tem_integracao,
+    e.sincronizado_em
+   FROM ext_empresas e
+     LEFT JOIN LATERAL ( SELECT x.nome,
+            x.email,
+            x.telefone,
+            x.whatsapp,
+            x.cargo,
+            x.departamento
+           FROM ext_contatos x
+          WHERE x.empresa_id = e.id
+          ORDER BY x.nome
+         LIMIT 1) c ON true
+     LEFT JOIN ext_transportadoras t ON t.empresa_id = e.id
+     LEFT JOIN ext_fornecedores f ON f.empresa_id = e.id
+  WHERE e.is_customer OR e.is_supplier OR e.is_carrier;
+```
+
+## public.vw_colaboradores (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.ext_colaboradores |
+| populada | n/a |
+| comentário | Colaboradores da Promo com cargo e departamento resolvidos. Consumo da aplicacao. |
+
+
+```sql
+SELECT id,
+    nome,
+    nome_social,
+    COALESCE(nome_social, nome) AS nome_exibicao,
+    email,
+    telefone,
+    celular,
+    cargo,
+    departamento,
+    cbo,
+    data_admissao,
+    data_demissao,
+    status,
+    foto_url,
+    sincronizado_em
+   FROM ext_colaboradores c;
+```
