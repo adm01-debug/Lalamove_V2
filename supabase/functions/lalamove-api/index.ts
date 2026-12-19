@@ -38,6 +38,7 @@ import { descreverCotacao, QUOTATION_TTL_MS } from "./cotacaoPersistida.ts";
 import { enfileirarNotificacao } from "../lalamove-webhook/notificationQueue.ts";
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { montarCorpoDeCotacao, montarCorpoDePedido } from "./corpoRequisicao.ts";
 
 // Cidade da operacao: Brasilia. Mesmo id que a sessao UAPI usa (`CITY_ID`).
 const CITY_ID = '21001';
@@ -613,17 +614,8 @@ async function createQuotation(request: QuotationRequest) {
       dropped
     );
   }
-  const body = {
-    data: {
-      serviceType: request.serviceType,
-      language: request.language || 'pt_BR',
-      stops: request.stops,
-      ...(request.scheduleAt && { scheduleAt: request.scheduleAt }),
-      ...(request.isRouteOptimized !== undefined && { isRouteOptimized: request.isRouteOptimized }),
-      ...(clean.length > 0 && { specialRequests: clean }),
-      ...(request.item && { item: request.item }),
-    }
-  };
+  // Item 123: a montagem do corpo mora em corpoRequisicao.ts (testado).
+  const body = montarCorpoDeCotacao(request, clean);
   return lalamoveRequest('POST', '/quotations', body);
 }
 
@@ -778,15 +770,8 @@ async function createOrder(request: OrderRequest) {
   assertE164(request.sender?.phone, 'sender');
   request.recipients?.forEach((r, i) => assertE164(r?.phone, `recipients[${i}]`));
 
-  const body = {
-    data: {
-      quotationId: request.quotationId,
-      sender: request.sender,
-      recipients: request.recipients,
-      ...(request.isPODEnabled !== undefined && { isPODEnabled: request.isPODEnabled }),
-      ...(request.metadata && { metadata: request.metadata }),
-    }
-  };
+  // Item 123: a montagem do corpo mora em corpoRequisicao.ts (testado).
+  const body = montarCorpoDePedido(request);
   return lalamoveRequest('POST', '/orders', body);
 }
 
