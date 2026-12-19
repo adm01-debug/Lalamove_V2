@@ -1,0 +1,67 @@
+/**
+ * Item 605 (UX-008): fonte unica do chunk de cada tela para o prefetch.
+ *
+ * Antes este mapa vivia dentro de `usePrefetch.ts` com 33 rotas: 20 telas que
+ * existem em `App.tsx` (perfil, contatos, operacoes Lalamove, configuracoes,
+ * relatorios avancados, telemetria...) nunca eram pre-carregadas, e uma tela
+ * nova so ganhava prefetch se alguem lembrasse de cadastrar nos dois lugares.
+ * Agora o mapa fica aqui, `usePrefetch` le daqui e o teste
+ * `prefetchCobertura.test.ts` compara com as rotas reais do `App.tsx`: rota nova
+ * sem entrada neste arquivo quebra o CI.
+ */
+export const pageImports: Record<string, () => Promise<unknown>> = {
+  '*': () => import('@/pages/NotFound'),
+  '/': () => import('@/pages/DashboardRedesigned'),
+  '/alert-configurations': () => import('@/pages/AlertConfigurationsPage'),
+  '/alerts': () => import('@/pages/AlertsPage'),
+  '/analytics': () => import('@/pages/AnalyticsDashboardPage'),
+  '/approvals': () => import('@/pages/ApprovalsPage'),
+  '/auth': () => import('@/pages/AuthPage'),
+  '/bitrix24': () => import('@/pages/Bitrix24Page'),
+  '/cache-monitoring': () => import('@/pages/CacheMonitoringPage'),
+  '/contacts': () => import('@/pages/ContactsPage'),
+  '/delivery-metrics': () => import('@/pages/DeliveryMetricsPage'),
+  '/drivers': () => import('@/pages/DriversPage'),
+  '/error-monitoring': () => import('@/pages/ErrorMonitoringPage'),
+  '/evaluations': () => import('@/pages/EvaluationsPage'),
+  '/external-data': () => import('@/pages/ExternalDataPage'),
+  '/forgot-password': () => import('@/pages/ForgotPasswordPage'),
+  '/geo-blocking': () => import('@/pages/GeoBlockingPage'),
+  '/heatmap': () => import('@/pages/HeatmapPage'),
+  '/incidents': () => import('@/pages/IncidentsPage'),
+  '/ip-whitelist': () => import('@/pages/IPWhitelistPage'),
+  '/job-queue': () => import('@/pages/JobQueuePage'),
+  '/lalamove-operacoes': () => import('@/pages/LalamoveOperationsPage'),
+  '/lalamove-quota': () => import('@/pages/LalamoveQuotaPage'),
+  '/live-map': () => import('@/pages/LiveMapPage'),
+  '/map': () => import('@/pages/LiveMapPage'),
+  '/map-tools': () => import('@/pages/MapToolsPage'),
+  '/metrics': () => import('@/pages/MetricsPage'),
+  '/mfa-enroll': () => import('@/pages/MFAEnrollPage'),
+  '/mfa-verify': () => import('@/pages/MFAVerifyPage'),
+  '/notification-history': () => import('@/pages/NotificationHistoryPage'),
+  '/orders': () => import('@/pages/OrdersPage'),
+  '/password-reset-approvals': () => import('@/pages/PasswordResetApprovalsPage'),
+  '/performance': () => import('@/pages/PerformanceDashboardPage'),
+  '/permissions': () => import('@/pages/PermissionsPage'),
+  '/preferences': () => import('@/pages/UserPreferencesPage'),
+  '/profile': () => import('@/pages/ProfilePage'),
+  '/rate-limiting': () => import('@/pages/RateLimitDashboardPage'),
+  '/reports': () => import('@/pages/ReportsPage'),
+  '/reports/advanced': () => import('@/pages/AdvancedReportsPage'),
+  '/reset-password': () => import('@/pages/ResetPasswordPage'),
+  '/risk-rules': () => import('@/pages/RiskRulesPage'),
+  '/roles': () => import('@/pages/RolesPage'),
+  '/security': () => import('@/pages/SecurityDashboardPage'),
+  '/settings': () => import('@/pages/SettingsPage'),
+  '/settings/lalamove': () => import('@/pages/LalamoveSettingsPage'),
+  '/settings/maps': () => import('@/pages/MapsSettingsPage'),
+  '/settings/messaging': () => import('@/pages/MessagingSettingsPage'),
+  '/settings/uapi': () => import('@/pages/UAPISettingsPage'),
+  '/sla': () => import('@/pages/SLADashboardPage'),
+  '/slo': () => import('@/pages/SLODashboardPage'),
+  '/system-health': () => import('@/pages/SystemHealthPage'),
+  '/telemetria': () => import('@/pages/AdminTelemetriaPage'),
+  '/unauthorized': () => import('@/pages/UnauthorizedPage'),
+  '/webhooks': () => import('@/pages/WebhooksPage'),
+};

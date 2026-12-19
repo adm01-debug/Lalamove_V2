@@ -5,43 +5,7 @@ import { fetchPendingApprovals } from './usePendingApprovals';
 import { fetchDrivers } from './useDrivers';
 import { fetchActiveAlerts } from './useActiveAlerts';
 import { qk } from '@/lib/queryKeys';
-
-// Map of paths to their lazy import functions
-const pageImports: Record<string, () => Promise<unknown>> = {
-  '/': () => import('@/pages/DashboardRedesigned'),
-  '/orders': () => import('@/pages/OrdersPage'),
-  '/drivers': () => import('@/pages/DriversPage'),
-  '/approvals': () => import('@/pages/ApprovalsPage'),
-  '/incidents': () => import('@/pages/IncidentsPage'),
-  '/metrics': () => import('@/pages/MetricsPage'),
-  '/delivery-metrics': () => import('@/pages/DeliveryMetricsPage'),
-  '/alerts': () => import('@/pages/AlertsPage'),
-  '/alert-configurations': () => import('@/pages/AlertConfigurationsPage'),
-  '/notification-history': () => import('@/pages/NotificationHistoryPage'),
-  '/map': () => import('@/pages/LiveMapPage'),
-  '/live-map': () => import('@/pages/LiveMapPage'),
-  '/heatmap': () => import('@/pages/HeatmapPage'),
-  '/sla': () => import('@/pages/SLADashboardPage'),
-  '/risk-rules': () => import('@/pages/RiskRulesPage'),
-  '/evaluations': () => import('@/pages/EvaluationsPage'),
-  '/webhooks': () => import('@/pages/WebhooksPage'),
-  '/bitrix24': () => import('@/pages/Bitrix24Page'),
-  '/reports': () => import('@/pages/ReportsPage'),
-  '/settings': () => import('@/pages/SettingsPage'),
-  '/security': () => import('@/pages/SecurityDashboardPage'),
-  '/roles': () => import('@/pages/RolesPage'),
-  '/permissions': () => import('@/pages/PermissionsPage'),
-  '/ip-whitelist': () => import('@/pages/IPWhitelistPage'),
-  '/rate-limiting': () => import('@/pages/RateLimitDashboardPage'),
-  '/geo-blocking': () => import('@/pages/GeoBlockingPage'),
-  '/password-reset-approvals': () => import('@/pages/PasswordResetApprovalsPage'),
-  '/system-health': () => import('@/pages/SystemHealthPage'),
-  '/cache-monitoring': () => import('@/pages/CacheMonitoringPage'),
-  '/performance': () => import('@/pages/PerformanceDashboardPage'),
-  '/job-queue': () => import('@/pages/JobQueuePage'),
-  '/preferences': () => import('@/pages/UserPreferencesPage'),
-  '/analytics': () => import('@/pages/AnalyticsDashboardPage'),
-};
+import { pageImports } from '@/routes/pageImports';
 
 // Track which pages have been prefetched
 const prefetchedPages = new Set<string>();
