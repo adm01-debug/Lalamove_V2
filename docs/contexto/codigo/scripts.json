@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 125,
+ "total": 128,
  "nota": "scripts soltos na raiz de scripts/ são legado de sessões antigas (alguns com segredo commitado) — ver AGENTS.md; automação nova vai em scripts/<nome>/ com README.",
  "scripts": [
   {
@@ -1239,7 +1239,7 @@
    "npm_scripts": [],
    "workflows": [],
    "solto_na_raiz_de_scripts": false,
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/legacy/list-tables-v2.ts",
@@ -1353,6 +1353,39 @@
    "npm_scripts": [],
    "workflows": [],
    "solto_na_raiz_de_scripts": true,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/qa/carga/comum.js",
+   "pasta": "scripts/qa/carga",
+   "descricao": "* Helpers puros dos cenarios de carga (item 706 / AT-28).",
+   "linhas": 107,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/qa/carga/geo-gateway.js",
+   "pasta": "scripts/qa/carga",
+   "descricao": "* Item 706 (AT-28): cenario de carga do geo-gateway.",
+   "linhas": 54,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/qa/carga/lalamove-gateway.js",
+   "pasta": "scripts/qa/carga",
+   "descricao": "* Item 706 (AT-28): cenario de carga do lalamove-gateway.",
+   "linhas": 54,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "solto_na_raiz_de_scripts": false,
    "orfao": false
   },
   {

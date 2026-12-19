@@ -386,7 +386,6 @@
     "useAuth",
     "useCallback",
     "useContext",
-    "useDataRefresh",
     "useEffect",
     "useHighlightParam",
     "useLiveMapRealtime",
@@ -423,7 +422,6 @@
     "useAlertsUrlState",
     "useApprovalsRealtime",
     "useAuth",
-    "useDataRefresh",
     "useHighlightParam",
     "useLiveMapRealtime",
     "useOptimisticUpdate",
@@ -450,7 +448,7 @@
     "radio",
     "status"
    ],
-   "arquivos_puxados": 90
+   "arquivos_puxados": 88
   },
   {
    "caminho": "/analytics",
@@ -525,7 +523,6 @@
     "useAuth",
     "useCallback",
     "useContext",
-    "useDataRefresh",
     "useEffect",
     "useGlobalUndo",
     "useHighlightParam",
@@ -561,7 +558,6 @@
     "useApprovalStats",
     "useApprovalsRealtime",
     "useAuth",
-    "useDataRefresh",
     "useGlobalUndo",
     "useHighlightParam",
     "useHighlightScroll",
@@ -593,7 +589,7 @@
     "heading",
     "status"
    ],
-   "arquivos_puxados": 86
+   "arquivos_puxados": 84
   },
   {
    "caminho": "/auth",
@@ -956,7 +952,6 @@
     "useContext",
     "useCreateEvaluation",
     "useCreateIncident",
-    "useDataRefresh",
     "useDebouncedValue",
     "useDeleteIncident",
     "useDriver",
@@ -1005,7 +1000,6 @@
     "useBlockDriver",
     "useCreateEvaluation",
     "useCreateIncident",
-    "useDataRefresh",
     "useDebouncedValue",
     "useDeleteIncident",
     "useDriver",
@@ -1058,7 +1052,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 100
+   "arquivos_puxados": 98
   },
   {
    "caminho": "/error-monitoring",
@@ -1380,7 +1374,6 @@
     "useBlockDriver",
     "useCallback",
     "useCreateIncident",
-    "useDataRefresh",
     "useDeleteIncident",
     "useDriver",
     "useDriverIncidents",
@@ -1416,7 +1409,6 @@
     "useApproveDriver",
     "useBlockDriver",
     "useCreateIncident",
-    "useDataRefresh",
     "useDeleteIncident",
     "useDriver",
     "useDriverIncidents",
@@ -1449,7 +1441,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 64
+   "arquivos_puxados": 62
   },
   {
    "caminho": "/ip-whitelist",
@@ -1932,7 +1924,6 @@
    "hooks": [
     "useApprovalMetrics",
     "useCallback",
-    "useDataRefresh",
     "useDriverMetrics",
     "useEffect",
     "useIncidentMetrics",
@@ -1947,7 +1938,6 @@
    ],
    "hooks_locais": [
     "useApprovalMetrics",
-    "useDataRefresh",
     "useDriverMetrics",
     "useIncidentMetrics",
     "usePullToRefresh"
@@ -1962,7 +1952,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 43
   },
   {
    "caminho": "/mfa-enroll",
@@ -2140,7 +2130,6 @@
     "useContacts",
     "useContext",
     "useCustomerSearchBias",
-    "useDataRefresh",
     "useDebouncedValue",
     "useDirtyTracker",
     "useDownloadReceipt",
@@ -2233,7 +2222,6 @@
     "useClusterMarkers",
     "useContacts",
     "useCustomerSearchBias",
-    "useDataRefresh",
     "useDebouncedValue",
     "useDirtyTracker",
     "useDownloadReceipt",
@@ -2354,7 +2342,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 196
+   "arquivos_puxados": 195
   },
   {
    "caminho": "/password-reset-approvals",
@@ -3827,7 +3815,6 @@
     "useDashboardDerived",
     "useDashboardStats",
     "useDashboardSummary",
-    "useDataRefresh",
     "useDebouncedValue",
     "useDeleteAlertConfiguration",
     "useDeleteErrorLog",
@@ -4139,7 +4126,6 @@
     "useDashboardDerived",
     "useDashboardStats",
     "useDashboardSummary",
-    "useDataRefresh",
     "useDebouncedValue",
     "useDeleteAlertConfiguration",
     "useDeleteErrorLog",
@@ -4505,7 +4491,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 629
+   "arquivos_puxados": 628
   }
  ],
  "menu": [

@@ -2,11 +2,56 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "23b452ad4d681613e3f6a55dbe867e69258540f2",
+  "commit": "61b6b5150828333a6ed1c0d3eb3e90c40b01fe3d",
   "branch": "main",
-  "data_commit": "2026-12-19T03:28:32-03:00",
+  "data_commit": "2026-12-19T04:24:59-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "61b6b51",
+    "data": "2026-12-19",
+    "assunto": "feat(lint): liga eslint-plugin-security para pegar padroes inseguros (item 707) (#1614)"
+   },
+   {
+    "sha": "7133628",
+    "data": "2026-12-19",
+    "assunto": "docs(pendencias): encerra itens 446 (FE-136) e 871 (H-CI-03) com prova (#1616)"
+   },
+   {
+    "sha": "2178df3",
+    "data": "2026-12-19",
+    "assunto": "docs(auditoria): fecha item 706 (testes de carga k6) no CSV de pendencias (#1613)"
+   },
+   {
+    "sha": "7720e68",
+    "data": "2026-12-19",
+    "assunto": "fix(lint): zera eslint-disable em src e corrige as 4 causas reais (#1610)"
+   },
+   {
+    "sha": "075b64e",
+    "data": "2026-12-19",
+    "assunto": "fix(lint): zera eslint-disable em src e corrige as 4 causas reais (#1610)"
+   },
+   {
+    "sha": "1c588c3",
+    "data": "2026-12-19",
+    "assunto": "feat(qa): adiciona cenarios de carga k6 para lalamove-gateway e geo-gateway (#1612)"
+   },
+   {
+    "sha": "1d23345",
+    "data": "2026-12-19",
+    "assunto": "docs(auditoria): fecha itens 596 (eslint-disable) e 809 (duplicata do 805) no CSV (#1611)"
+   },
+   {
+    "sha": "c6cbcc9",
+    "data": "2026-12-19",
+    "assunto": "docs(auditoria): fecha item 598 no CSV de pendencias (#1609)"
+   },
+   {
+    "sha": "ae01029",
+    "data": "2026-12-19",
+    "assunto": "docs(auditoria): fecha itens 123, 191, 228, 241 e 605 no CSV de pendencias (#1608)"
+   },
    {
     "sha": "23b452a",
     "data": "2026-12-19",
@@ -86,62 +131,17 @@
     "sha": "b00fb76",
     "data": "2026-12-19",
     "assunto": "docs(auditoria): fecha item 435, contatos e motoristas ja paginam por range (#1589)"
-   },
-   {
-    "sha": "da3bb98",
-    "data": "2026-12-19",
-    "assunto": "docs(pendencias): tira pedido de apply ja feito do P-15 e fecha o item 429 (#1587)"
-   },
-   {
-    "sha": "131335b",
-    "data": "2026-12-19",
-    "assunto": "docs(auditoria): fecha item 448 como nao aplicavel (lote nao tem acao destrutiva) (#1586)"
-   },
-   {
-    "sha": "4454f39",
-    "data": "2026-12-19",
-    "assunto": "test(estados): cobre carregando, erro e vazio no mapa ao vivo e no painel (item 454) (#1585)"
-   },
-   {
-    "sha": "6c1546d",
-    "data": "2026-12-19",
-    "assunto": "docs(auditoria): fecha item 57 ja corrigido no #1069 (#1584)"
-   },
-   {
-    "sha": "235cf6a",
-    "data": "2026-12-19",
-    "assunto": "docs(auditoria): realinha colunas dos itens 114, 231, 577 e 591 no CSV (#1583)"
-   },
-   {
-    "sha": "537f5b0",
-    "data": "2026-12-19",
-    "assunto": "docs(agentes): contagens de edges e e2e saem de comando, nao de numero fixo (item 114) (#1581)"
-   },
-   {
-    "sha": "d042f76",
-    "data": "2026-12-19",
-    "assunto": "fix(a11y): foco volta ao botao do menu ao fechar a gaveta mobile (item 231) (#1580)"
-   },
-   {
-    "sha": "999b028",
-    "data": "2026-12-19",
-    "assunto": "feat(ui): componente TruncateText com title nos textos que podem variar (item 591) (#1579)"
-   },
-   {
-    "sha": "c174c7f",
-    "data": "2026-12-19",
-    "assunto": "perf(dashboard): memoiza linha de pedido mobile e card de alerta (item 577) (#1578)"
    }
   ],
-  "arquivos_mudados_7d": 2249,
+  "arquivos_mudados_7d": 2254,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 171
+    "mudancas": 176
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 152
+    "mudancas": 154
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 130
+    "mudancas": 133
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 108
+    "mudancas": 110
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 74
+    "mudancas": 79
    },
    {
     "pasta": "supabase/functions/lalamove-api",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "inventario/estado/rotas.json",
-    "mudancas": 44
+    "mudancas": 42
    },
    {
     "pasta": "src/components/dashboard",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "pasta": "supabase/functions/geo-gateway",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 154
+    "mudancas": 159
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 44
+    "mudancas": 42
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 27
+    "mudancas": 25
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "src/components/layout/Sidebar.tsx",
@@ -226,11 +226,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/layout/Header.tsx",
-    "mudancas": 10
+    "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
+    "mudancas": 11
    },
    {
-    "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
+    "arquivo": "src/components/layout/Header.tsx",
     "mudancas": 10
    },
    {
@@ -278,7 +278,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/hooks/useCommandPaletteSearch.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/index.css",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/OrdersPage.tsx",
     "mudancas": 6
    },
    {
@@ -286,15 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": ".github/workflows/restore-drill.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "scripts/restore-drill-stub.sql",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/components/dashboard/BatchActionsToolbar.tsx",
+    "arquivo": "performance-budget.json",
     "mudancas": 5
    }
   ],
@@ -310,24 +310,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2218,
-  "arquivos_codigo": 1555,
-  "linhas_codigo": 226739,
+  "arquivos_total": 2223,
+  "arquivos_codigo": 1559,
+  "linhas_codigo": 227003,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
   "itens_menu": 51,
   "modulos": 57,
   "componentes": 339,
-  "hooks": 148,
+  "hooks": 147,
   "edge_functions": 39,
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 628,
+  "testes": 629,
   "workflows": 9,
-  "scripts": 125,
-  "docs_md": 155
+  "scripts": 128,
+  "docs_md": 156
  },
  "por_pasta": {
   "e2e/a11y.e2e.ts": {
@@ -464,7 +464,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 71
+   "linhas": 87
   },
   "playwright.config.ts": {
    "arquivos": 1,
@@ -519,8 +519,8 @@
    "linhas": 449
   },
   "scripts/qa": {
-   "arquivos": 4,
-   "linhas": 1027
+   "arquivos": 8,
+   "linhas": 1337
   },
   "scripts/seed-database.ts": {
    "arquivos": 1,
@@ -548,7 +548,7 @@
   },
   "src/components": {
    "arquivos": 381,
-   "linhas": 48453
+   "linhas": 48424
   },
   "src/contracts": {
    "arquivos": 3,
@@ -556,7 +556,7 @@
   },
   "src/hooks": {
    "arquivos": 219,
-   "linhas": 30083
+   "linhas": 30058
   },
   "src/i18n": {
    "arquivos": 2,
@@ -576,11 +576,11 @@
   },
   "src/pages": {
    "arquivos": 186,
-   "linhas": 33525
+   "linhas": 33519
   },
   "src/routes": {
    "arquivos": 8,
-   "linhas": 904
+   "linhas": 903
   },
   "src/services": {
    "arquivos": 13,
@@ -596,7 +596,7 @@
   },
   "src/utils": {
    "arquivos": 7,
-   "linhas": 817
+   "linhas": 816
   },
   "supabase/functions": {
    "arquivos": 346,
@@ -705,16 +705,16 @@
    "linhas": 512
   },
   {
-   "arquivo": "src/pages/OrdersPage.tsx",
-   "linhas": 511
-  },
-  {
    "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
    "linhas": 511
   },
   {
    "arquivo": "src/integrations/supabase/types/views.tables.ts",
    "linhas": 510
+  },
+  {
+   "arquivo": "src/hooks/useLalamoveUapi.ts",
+   "linhas": 509
   }
  ],
  "qualidade": {
@@ -746,7 +746,7 @@
   },
   {
    "arquivo": "src/pages/OrdersPage.tsx",
-   "linha": 191,
+   "linha": 189,
    "tipo": "XXX",
    "texto": "(item 572): `?page=999` levava o range para além do fim e a tela"
   },
@@ -846,7 +846,6 @@
    "scripts/legacy/ensure-admin-active.ts",
    "scripts/legacy/fix-admin-role-active.ts",
    "scripts/legacy/fix-rpc-functions.ts",
-   "scripts/legacy/generate-dashboard-sql.ts",
    "scripts/legacy/test-after-fix.ts"
   ],
   "scripts_soltos_na_raiz": [

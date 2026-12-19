@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 148,
+ "total": 147,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -79,7 +79,7 @@
     "useHeaderActions",
     "useHeaderActionsLista"
    ],
-   "linhas": 56,
+   "linhas": 55,
    "dominio": "components/layout",
    "tabelas": [],
    "rpcs": [],
@@ -200,7 +200,7 @@
    "hooks_exportados": [
     "useMapAlerts"
    ],
-   "linhas": 99,
+   "linhas": 98,
    "dominio": "components/map",
    "tabelas": [],
    "rpcs": [],
@@ -370,7 +370,7 @@
    "hooks_exportados": [
     "useLiveMapView"
    ],
-   "linhas": 117,
+   "linhas": 116,
    "dominio": "components/map",
    "tabelas": [],
    "rpcs": [],
@@ -397,7 +397,7 @@
    "hooks_exportados": [
     "useMapLayers"
    ],
-   "linhas": 201,
+   "linhas": 200,
    "dominio": "components/map",
    "tabelas": [],
    "rpcs": [],
@@ -617,32 +617,6 @@
    "coberto_por_testes": 0
   },
   {
-   "arquivo": "src/components/ui/data-refresh-indicator.tsx",
-   "hooks_exportados": [
-    "useDataRefresh"
-   ],
-   "linhas": 127,
-   "dominio": "components/ui",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useEffect",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 6,
-   "usado_por_arquivos": [
-    "src/components/alerts/AlertsHeader.tsx",
-    "src/pages/ApprovalsPage.tsx",
-    "src/pages/DriversPage.tsx",
-    "src/pages/IncidentsPage.tsx",
-    "src/pages/MetricsPage.tsx",
-    "src/pages/OrdersPage.tsx"
-   ],
-   "coberto_por_testes": 1
-  },
-  {
    "arquivo": "src/components/ui/keyboard-shortcuts-help.tsx",
    "hooks_exportados": [
     "useKeyboardShortcuts"
@@ -781,7 +755,7 @@
     "useIsMobile",
     "useIsTablet"
    ],
-   "linhas": 50,
+   "linhas": 48,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -860,7 +834,7 @@
     "useAchievementsSystem",
     "useApprovalAchievements"
    ],
-   "linhas": 426,
+   "linhas": 420,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -919,7 +893,7 @@
    "hooks_exportados": [
     "useAdvancedReports"
    ],
-   "linhas": 180,
+   "linhas": 179,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1004,7 +978,7 @@
    "hooks_exportados": [
     "useAlertSettings"
    ],
-   "linhas": 186,
+   "linhas": 185,
    "dominio": "hooks",
    "tabelas": [
     "alert_configurations"
@@ -1277,7 +1251,7 @@
    "hooks_exportados": [
     "useCommandPaletteSearch"
    ],
-   "linhas": 257,
+   "linhas": 254,
    "dominio": "hooks",
    "tabelas": [
     "alerts",
@@ -1482,7 +1456,7 @@
    "hooks_exportados": [
     "useDataRefresh"
    ],
-   "linhas": 116,
+   "linhas": 115,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1494,10 +1468,8 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/ui/data-refresh-indicator.tsx"
-   ],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   },
   {
@@ -1577,7 +1549,7 @@
    "hooks_exportados": [
     "useDeviceDetection"
    ],
-   "linhas": 115,
+   "linhas": 114,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2807,7 +2779,7 @@
    "hooks_exportados": [
     "usePredictiveAnalysis"
    ],
-   "linhas": 258,
+   "linhas": 257,
    "dominio": "hooks",
    "tabelas": [
     "alerts",
@@ -3035,7 +3007,7 @@
     "useRegionResolution",
     "useRegionResolver"
    ],
-   "linhas": 244,
+   "linhas": 243,
    "dominio": "hooks",
    "tabelas": [
     "region_cache"
@@ -3065,7 +3037,7 @@
    "hooks_exportados": [
     "useReportPresets"
    ],
-   "linhas": 185,
+   "linhas": 184,
    "dominio": "hooks",
    "tabelas": [
     "report_presets"
@@ -3246,7 +3218,7 @@
    "hooks_exportados": [
     "useSecurityPushNotifications"
    ],
-   "linhas": 218,
+   "linhas": 215,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3292,7 +3264,7 @@
    "hooks_exportados": [
     "useServiceWorker"
    ],
-   "linhas": 293,
+   "linhas": 290,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3904,7 +3876,7 @@
    "hooks_exportados": [
     "useReportData"
    ],
-   "linhas": 206,
+   "linhas": 205,
    "dominio": "pages/reports",
    "tabelas": [],
    "rpcs": [],
@@ -3930,7 +3902,7 @@
    "hooks_exportados": [
     "useWebVitals"
    ],
-   "linhas": 233,
+   "linhas": 232,
    "dominio": "utils",
    "tabelas": [],
    "rpcs": [],

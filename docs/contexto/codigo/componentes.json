@@ -336,7 +336,7 @@
     "PasswordStrengthIndicator"
    ],
    "export_default": null,
-   "linhas": 169,
+   "linhas": 168,
    "dominio": "components/auth",
    "hooks_locais": [],
    "tabelas": [],
@@ -946,7 +946,7 @@
     "AppLayout"
    ],
    "export_default": null,
-   "linhas": 407,
+   "linhas": 399,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAccessibility",
@@ -1212,7 +1212,7 @@
     "GeoHeatmapProps"
    ],
    "export_default": null,
-   "linhas": 408,
+   "linhas": 405,
    "dominio": "components/map",
    "hooks_locais": [
     "useMapboxToken"
@@ -1475,7 +1475,7 @@
     "OrderTrackingMapProps"
    ],
    "export_default": null,
-   "linhas": 310,
+   "linhas": 306,
    "dominio": "components/map",
    "hooks_locais": [
     "useEffectiveMapProvider",
@@ -1556,7 +1556,7 @@
     "AddressAutocomplete"
    ],
    "export_default": null,
-   "linhas": 460,
+   "linhas": 459,
    "dominio": "components/orders",
    "hooks_locais": [
     "useAddressSearch",
@@ -1756,7 +1756,7 @@
     "ScheduleSection"
    ],
    "export_default": null,
-   "linhas": 40,
+   "linhas": 38,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -2152,7 +2152,7 @@
     "OfflineStatusBadge"
    ],
    "export_default": null,
-   "linhas": 211,
+   "linhas": 210,
    "dominio": "components/pwa",
    "hooks_locais": [
     "useServiceWorker"
@@ -2443,7 +2443,7 @@
     "SyncStatusBadge"
    ],
    "export_default": null,
-   "linhas": 127,
+   "linhas": 123,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -3074,7 +3074,7 @@
     "SmartBreadcrumbs"
    ],
    "export_default": "SmartBreadcrumbs",
-   "linhas": 419,
+   "linhas": 418,
    "dominio": "components/ui",
    "hooks_locais": [
     "usePermissions",
@@ -3335,7 +3335,7 @@
     "OverlayStackProvider"
    ],
    "export_default": null,
-   "linhas": 99,
+   "linhas": 98,
    "dominio": "hooks",
    "hooks_locais": [],
    "tabelas": [],
@@ -3373,7 +3373,7 @@
     "RARITY_COLORS"
    ],
    "export_default": null,
-   "linhas": 426,
+   "linhas": 420,
    "dominio": "hooks",
    "hooks_locais": [
     "useAchievementsSystem",
@@ -3651,7 +3651,7 @@
     "AlertsPage"
    ],
    "export_default": null,
-   "linhas": 386,
+   "linhas": 385,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveAlerts",
@@ -3744,7 +3744,7 @@
     "AuthPage"
    ],
    "export_default": null,
-   "linhas": 320,
+   "linhas": 319,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -4220,7 +4220,7 @@
     "IncidentsPage"
    ],
    "export_default": null,
-   "linhas": 409,
+   "linhas": 408,
    "dominio": "pages",
    "hooks_locais": [
     "useCreateIncident",
@@ -4951,7 +4951,7 @@
     "OrdersPage"
    ],
    "export_default": null,
-   "linhas": 511,
+   "linhas": 507,
    "dominio": "pages",
    "hooks_locais": [
     "useHeaderActions",
@@ -4989,7 +4989,7 @@
     "PerformanceDashboardPage"
    ],
    "export_default": "PerformanceDashboardPage",
-   "linhas": 422,
+   "linhas": 421,
    "dominio": "pages",
    "hooks_locais": [
     "useWebVitals"
@@ -5005,7 +5005,7 @@
     "PermissionModuleList"
    ],
    "export_default": null,
-   "linhas": 140,
+   "linhas": 145,
    "dominio": "pages/permissions",
    "hooks_locais": [],
    "tabelas": [],
@@ -5052,7 +5052,7 @@
     "ProfilePage"
    ],
    "export_default": "ProfilePage",
-   "linhas": 506,
+   "linhas": 505,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -5086,7 +5086,7 @@
     "RateLimitDashboardPage"
    ],
    "export_default": "RateLimitDashboardPage",
-   "linhas": 490,
+   "linhas": 489,
    "dominio": "pages",
    "hooks_locais": [
     "useFuseSearchWithMatches",

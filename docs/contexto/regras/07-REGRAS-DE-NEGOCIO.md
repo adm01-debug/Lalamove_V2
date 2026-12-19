@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `23b452ad4d` · branch `main` · 2026-12-19 06:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `61b6b51508` · branch `main` · 2026-12-19 07:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2490,6 +2490,10 @@ _nenhum item encontrado_
 | bloco ${seletor} sem fechamento | `scripts/qa/contraste-tokens.mjs` |
 | bloco variant não encontrado em ${arquivo} | `scripts/qa/contraste-tokens.mjs` |
 | nenhuma variante lida em ${arquivo} | `scripts/qa/contraste-tokens.mjs` |
+| Corpo nao suportado para a acao  | `scripts/qa/carga/comum.js` |
+| Defina CONFIRMO_DESCARTIVEL=1 para confirmar que BASE_URL e um ambiente descartavel (nao producao). | `scripts/qa/carga/comum.js` |
+| PERFIL invalido:  | `scripts/qa/carga/comum.js` |
+| Variaveis obrigatorias ausentes: ${faltando.join( | `scripts/qa/carga/comum.js` |
 | O teste offline não permite consultas ao banco | `scripts/supabase_snapshot/test_snapshot.py` |
 | banco indisponível na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
 | catálogo indisponível na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
@@ -2679,11 +2683,7 @@ _nenhum item encontrado_
 | seletor  | `src/lib/wcag.ts` |
 | Erro ao gerar PDF | `src/pages/AdminTelemetriaPage.tsx` |
 | Erro ao limpar dados antigos | `src/pages/AdminTelemetriaPage.tsx` |
-| Nenhum dado para exportar | `src/pages/AdminTelemetriaPage.tsx` |
-| Grupo do Zapp inválido: ${invalidos.join( | `src/pages/AlertConfigurationsPage.tsx` |
-| Alerta não encontrado | `src/pages/AlertsPage.tsx` |
-| Conta bloqueada por ${formatRemainingTime(lockResult.remainingSeconds)} após ${lockResult.attemptCount} tentativas falhadas. | `src/pages/AuthPage.tsx` |
-| … +203 linhas — lista completa em `context.json` | |
+| … +207 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3489,6 +3489,7 @@ _nenhum item encontrado_
 | Action Required */} | `src/pages/evaluations/EvaluationDetails.tsx` |
 | cidr (opcionais). Cada linha passa pela mesma validacao do formulario manual. | `src/pages/ip-whitelist/ImportIPsDialog.tsx` |
 | * Rótulo de negócio para cada função geo (a chave é o CHECK do banco). */ | `src/pages/mapsSettings/constantes.ts` |
+| O clique no checkbox ou em "Todos" nao pode abrir/fechar o modulo. | `src/pages/permissions/PermissionModuleList.tsx` |
 | regra dos demais paineis (`deliveryDurationMinutes` descarta horario invertido e | `src/pages/reports/useReportData.ts` |
 | A-FE-20: a falha de rede/permissao ficava so no log e a tela mostrava os | `src/pages/reports/useReportData.ts` |
 | no mesmo laco, com a mesma regra (deliveryDurationMinutes descarta horario | `src/pages/reports/useReportData.ts` |
@@ -3564,5 +3565,4 @@ _nenhum item encontrado_
 | * A regra e gravar o serviceType real em `service_type` (text com CHECK dos 14 | `supabase/functions/_shared/vehicleType.ts` |
 | coleta - via Avenida" com um "A" acentuado custa 2. A regra e agressiva de | `supabase/functions/_shared/channels/sms.ts` |
 | é o mesmo do WhatsApp, então reusar a regra evita divergência entre canais. | `supabase/functions/_shared/channels/zapp.ts` |
-| Mesmo limite do contrato (`integration-messages`, GROUP_JID): id curto demais | `supabase/functions/_shared/channels/zapp.ts` |
-| … +263 linhas — lista completa em `context.json` | |
+| … +264 linhas — lista completa em `context.json` | |

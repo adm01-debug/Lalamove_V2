@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 937,
- "arestas": 3190,
+ "nos": 940,
+ "arestas": 3191,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -122,7 +122,7 @@
   },
   {
    "arquivo": "src/routes/route-config.ts",
-   "importado_por": 18
+   "importado_por": 19
   },
   {
    "arquivo": "supabase/functions/_shared/httpTimeout.ts",
@@ -204,6 +204,7 @@
  "orfaos": [
   "public/sw.js",
   "src/contracts/schemas.generated.ts",
+  "src/hooks/useDataRefresh.ts",
   "src/hooks/useSystemHealth.ts",
   "src/lib/lalamoveGuards.ts",
   "src/lib/wcag.ts",

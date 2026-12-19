@@ -14,12 +14,12 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 628,
+ "total": 629,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 39,
   "edge (deno)": 167,
-  "guard (node --test)": 47,
+  "guard (node --test)": 48,
   "unit (vitest)": 357
  },
  "onde_ficam": [
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "guards em scripts/",
-   "arquivos": 62
+   "arquivos": 63
   },
   {
    "padrao": "e2e/",
@@ -817,6 +817,15 @@
    "casos": 10
   },
   {
+   "arquivo": "scripts/qa/carga-cenarios.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 95,
+   "testa": [
+    "scripts/qa/carga/comum.js"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "scripts/qa/contraste-auditores.unit.mjs",
    "tipo": "guard (node --test)",
    "linhas": 173,
@@ -1384,7 +1393,7 @@
    "tipo": "unit (vitest)",
    "linhas": 48,
    "testa": [
-    "src/components/layout/AppLayout.tsx"
+    "src/routes/route-config.ts"
    ],
    "casos": 4
   },
@@ -4016,9 +4025,8 @@
   {
    "arquivo": "src/routes/__tests__/inventario-rotas.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 104,
+   "linhas": 103,
    "testa": [
-    "src/components/layout/AppLayout.tsx",
     "src/routes/route-config.ts"
    ],
    "casos": 6
@@ -5725,6 +5733,7 @@
   "scripts/db-audit/seguranca-processo.mjs": 1,
   "scripts/lib/build-service-worker.mjs": 1,
   "scripts/lib/seguranca-processo.mjs": 1,
+  "scripts/qa/carga/comum.js": 1,
   "scripts/qa/contraste-busca.mjs": 1,
   "scripts/qa/contraste-tokens.mjs": 1,
   "scripts/ui-audit/width-check.mjs": 1,
@@ -5755,7 +5764,7 @@
   "src/components/lalamove/UapiSessionRequired.tsx": 1,
   "src/components/lalamove/UapiStatementPanel.tsx": 1,
   "src/components/lalamove/UapiTokenPairForm.tsx": 1,
-  "src/components/layout/AppLayout.tsx": 4,
+  "src/components/layout/AppLayout.tsx": 2,
   "src/components/layout/Header.tsx": 5,
   "src/components/layout/HeaderActionsProvider.tsx": 1,
   "src/components/layout/MobileBottomNav.tsx": 5,
@@ -6061,7 +6070,7 @@
   "src/pages/profile/AchievementsGallery.tsx": 1,
   "src/pages/reports/useReportData.ts": 1,
   "src/routes/pageImports.ts": 1,
-  "src/routes/route-config.ts": 6,
+  "src/routes/route-config.ts": 7,
   "src/services/errorMonitoring.ts": 1,
   "src/services/geoBlocks.ts": 1,
   "src/services/ipWhitelist.ts": 1,

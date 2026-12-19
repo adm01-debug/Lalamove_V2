@@ -50,6 +50,12 @@
    "scripts/db-audit/catalog-from-types.mjs",
    "scripts/db-audit/sql-lexer.mjs"
   ],
+  "scripts/qa/carga/geo-gateway.js": [
+   "scripts/qa/carga/comum.js"
+  ],
+  "scripts/qa/carga/lalamove-gateway.js": [
+   "scripts/qa/carga/comum.js"
+  ],
   "scripts/qa/contraste-busca.mjs": [
    "scripts/qa/contraste-tokens.mjs"
   ],
@@ -1432,8 +1438,7 @@
    "src/components/ui/dataRefreshIndicator/LiveIndicator.tsx",
    "src/components/ui/dataRefreshIndicator/MinimalVariant.tsx",
    "src/components/ui/dataRefreshIndicator/SyncStatusBadge.tsx",
-   "src/components/ui/dataRefreshIndicator/types.ts",
-   "src/hooks/useDataRefresh.ts"
+   "src/components/ui/dataRefreshIndicator/types.ts"
   ],
   "src/components/ui/dataRefreshIndicator/CompactVariant.tsx": [
    "src/components/ui/badge.tsx",
