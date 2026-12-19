@@ -96,6 +96,13 @@ BEGIN
 END;
 $function$;
 
+-- Least privilege da funcao redefinida (mesma regra de
+-- 20261228090000_revoke_execute_funcoes_internas_redefinidas.sql): o
+-- CREATE OR REPLACE nao apaga os grants, mas o arquivo precisa declarar o
+-- revoke de PUBLIC/anon/authenticated e o grant do service_role.
+REVOKE ALL ON FUNCTION public.refresh_geo_jobs() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.refresh_geo_jobs() TO service_role;
+
 -- Cron: atualiza o agendador existente (jobid 25, jobname `geo-jobs-refresh`)
 -- em vez de criar outro. O bloco so agenda um novo se o job tiver sumido.
 DO $$
