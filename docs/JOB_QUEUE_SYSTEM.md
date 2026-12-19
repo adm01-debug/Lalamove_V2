@@ -259,11 +259,21 @@ WHERE status = 'PENDING'
 ORDER BY priority DESC, created_at ASC
 LIMIT 10;
 
--- Buscar jobs falhados
+-- Buscar jobs falhados e esgotados (DLQ)
 SELECT * FROM job_queue
 WHERE status = 'FAILED'
-ORDER BY created_at DESC;
+ORDER BY dead_lettered_at DESC NULLS LAST, created_at DESC;
 ```
+
+### Dead Letter Queue (esgotados)
+
+`mark_job_failed` incrementa `attempts` a cada falha. Enquanto `attempts < max_attempts` o job volta
+para `PENDING` com espera exponencial (`2^attempts` segundos). Ao esgotar `max_attempts` o job fica
+`FAILED` marcado com `dead_lettered_at` e `dead_letter_reason` (o último erro), sai da fila ativa e
+aparece na tela **Fila de Jobs** pelo filtro **Esgotados (DLQ)** (`status = 'FAILED'` e
+`dead_lettered_at IS NOT NULL`). O botão de reenvio chama `retry_job(p_job_id)`, que aceita `FAILED` e
+`CANCELLED` e devolve para `PENDING` com `attempts = 0`. `cleanup_old_jobs` guarda job da DLQ por no
+mínimo 180 dias (os demais finalizados saem em 30). Migration: `20261220000000_job_queue_dead_letter.sql`.
 
 ### Cancelar Job
 
@@ -449,7 +459,7 @@ WHERE status = 'PROCESSING'
 
 ### Muitos Jobs Falhando
 
-**Sintoma:** Taxa alta de jobs com status FAILED
+**Sintoma:** Taxa alta de jobs com status FAILED (inclui os esgotados da DLQ)
 
 **Diagnóstico:**
 ```sql
@@ -531,11 +541,10 @@ Em condições normais:
 
 ### Melhorias Futuras
 
-1. **Dead Letter Queue:** Jobs que falharam 3x vão para DLQ
-2. **Priority Lanes:** Filas separadas por prioridade
-3. **Scheduled Jobs:** Jobs agendados para futuro
-4. **Batch Processing:** Processar múltiplos jobs em batch
-5. **Webhooks de Status:** Notificar quando job completa
+1. **Priority Lanes:** Filas separadas por prioridade
+2. **Scheduled Jobs:** Jobs agendados para futuro
+3. **Batch Processing:** Processar múltiplos jobs em batch
+4. **Webhooks de Status:** Notificar quando job completa
 
 ---
 
