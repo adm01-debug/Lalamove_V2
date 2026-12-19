@@ -47,12 +47,21 @@ node --test scripts/ci/*.unit.mjs        # testes dos próprios guardas
 
 ### Pendências de ligação
 
-Estado real (conferido no `ci.yml` desta branch, 2026-12-18). O que **não** roda em lugar
+Estado real (conferido no `ci.yml` desta branch, 2026-12-19). O que **não** roda em lugar
 nenhum hoje:
 
 | Guarda | Por que ainda não roda | Como ligar |
 |---|---|---|
-| `render-workflow-docs.mjs --check` | O `ci.yml` já carrega o bloco `# docs:` em cada workflow, mas nenhum passo compara o render com `docs/ci/README.md`, então o bloco pode envelhecer calado. | `run: node scripts/ci/render-workflow-docs.mjs --check` no `guard-agents-md` (depois de gerar o `docs/ci/README.md` na mesma PR) |
+| `scripts/docs/verificar-docs-realtime.mjs` | Sai com 1: há `arquivo:linha` quebrado em `docs/` (item 870, 280 refs na última medição). Ligar antes de corrigir a doc deixaria a `main` vermelha. | Corrigir as referências quebradas e então rodar em `guard-agents-md`. |
+| `check-grants-fresh.mjs`, `check-manifest-fresh.mjs`, `check-remocoes-destrutivas.mjs` | Precisam de `DESTINO_URL` / snapshot fresco do banco oficial, que o CI de PR não pode receber. | Rodar no workflow agendado com o secret de banco (fora do escopo sem rede). |
+| Lista real de variáveis da Vercel (`vercel-env-baseline.mjs --stdin`) | O repositório não tem token da Vercel; só o self-test do JSON roda no `ci.yml`. | Workflow agendado com token da Vercel quando o secret existir. |
+
+O que passou a rodar no `guard-agents-md` (item 870): `render-workflow-docs.mjs --check`,
+`commit-msg-lint.mjs` no título do PR (o squash usa o título como mensagem de commit),
+`check-migration-drift.mjs` (parte offline), `check-realtime-subscriptions.mjs`,
+`supabase-usage-guard.mjs` e o self-test de `vercel-env-baseline.mjs`.
+O `actions-kpi.mjs --publicar` roda no workflow agendado `kpi-actions.yml` (precisa da API do
+GitHub, por isso não fica no `ci.yml` de PR).
 
 O que já está ligado (não "falta ligar"): `node --test scripts/ci/*.unit.mjs`,
 `check-test-inventory`, `check-quarantine`, `workflow-invariants`, `check-workflow-pins`,

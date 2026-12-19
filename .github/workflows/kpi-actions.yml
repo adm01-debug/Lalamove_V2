@@ -1,0 +1,45 @@
+# docs:
+#   gatilho: agendado (segunda 08:23 UTC) e dispatch manual
+#   prova: KPI de uso do GitHub Actions dos ultimos 7 dias (runs, cancelados, falhas, minutos e 5 jobs mais lentos) publicado no resumo e na issue rotativa [kpi-actions]
+#   falha: o job fica vermelho com o erro da API do GitHub; nenhum arquivo do repositorio e alterado
+#   avisa: o dono, pelo run vermelho e pela issue [kpi-actions] atualizada
+name: KPI do GitHub Actions (semanal)
+
+# Item 870 (H-CI-02): actions-kpi.mjs existia no disco e nenhum workflow o
+# executava. Precisa da API do GitHub (GH_TOKEN), por isso roda agendado e nao
+# no ci.yml de PR. Somente leitura no codigo; a unica escrita e a issue rotativa
+# [kpi-actions] (issue-rotativa.mjs evita acumular comentarios).
+
+on:
+  schedule:
+    - cron: '23 8 * * 1' # segunda 08:23 UTC (05:23 BRT), fora dos outros crons do repo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kpi-actions
+  cancel-in-progress: false
+
+jobs:
+  kpi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Publica o KPI dos ultimos 7 dias
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          JANELA_DIAS: '7'
+        run: node scripts/ci/actions-kpi.mjs --publicar

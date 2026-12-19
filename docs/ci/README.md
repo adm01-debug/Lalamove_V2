@@ -4,7 +4,7 @@
 > `--check` falha se este arquivo divergir do bloco `# docs:` de cada workflow.
 > Para mudar o que está aqui, mude o bloco no YAML.
 
-**9 workflows.**
+**10 workflows.**
 
 | Workflow | Arquivo | Gatilho | O que prova | Quando falha | Quem é avisado | Custo/sem (min) | Falha (7 d) |
 |---|---|---|---|---|---|---|---|
@@ -15,6 +15,7 @@
 | Deploy Edge Functions | [`deploy-edges.yml`](../../.github/workflows/deploy-edges.yml) | push em main que mexa em supabase/functions/** ou no config.toml; dispatch manual | cada edge alterada foi publicada no projeto iecgydonctmabiijadsf com o SUPABASE_ACCESS_TOKEN de secret e respondeu ao health check por OPTIONS (preflight CORS, que nao chama provedor pago nem grava nada) | a publicacao para na function que falhou e o run fica vermelho; as ja publicadas permanecem no ar | o autor do push pelo run vermelho em main — o token do Supabase nunca aparece no log | — | — |
 | E2E autenticado por papel | [`e2e-autenticado.yml`](../../.github/workflows/e2e-autenticado.yml) | push em main e dispatch manual — roda onde secret privilegiado é permitido | o RBAC autenticado funciona por papel (admin, manager, operator e viewer); sem as credenciais E2E_* o passo de conferência falha, nunca passa em falso | o run fica vermelho; verde aqui significa que a suíte autenticada rodou de fato | o autor do push em main pelo run vermelho | — | — |
 | Inventário do estado real (semanal) | [`inventario-estado-semanal.yml`](../../.github/workflows/inventario-estado-semanal.yml) | agendado (seg 09:37 UTC) e dispatch | inventario/estado (rotas, edges e, com token, banco) regerado do codigo e do banco oficial | o job fica vermelho e o inventario nao e atualizado | PR automation/inventario-estado com o inventario novo | — | — |
+| KPI do GitHub Actions (semanal) | [`kpi-actions.yml`](../../.github/workflows/kpi-actions.yml) | agendado (segunda 08:23 UTC) e dispatch manual | KPI de uso do GitHub Actions dos ultimos 7 dias (runs, cancelados, falhas, minutos e 5 jobs mais lentos) publicado no resumo e na issue rotativa [kpi-actions] | o job fica vermelho com o erro da API do GitHub; nenhum arquivo do repositorio e alterado | o dono, pelo run vermelho e pela issue [kpi-actions] atualizada | — | — |
 | Migrations pendentes (aviso no merge) | [`migrations-pendentes.yml`](../../.github/workflows/migrations-pendentes.yml) | push na main e execucao manual | compara supabase/migrations/ com o ledger de producao e lista o que nao foi aplicado | o nome da migration pendente aparece no resumo do run e no issue fixo; o job nao aplica DDL | o dono, pelo issue fixo e pela anotacao no run | — | — |
 | Restore drill mensal | [`restore-drill.yml`](../../.github/workflows/restore-drill.yml) | agendado (dia 1 de cada mes, 05:47 UTC) e dispatch | o ultimo artefato backup-banco volta: restaura num Postgres descartavel e a contagem de linhas de cada tabela bate com a que o dump declara | o job fica vermelho, nomeando a tabela cuja contagem divergiu ou o erro de restore que nao e de ambiente | o resumo do run | — | — |
 
@@ -68,6 +69,13 @@
 - **O que prova:** inventario/estado (rotas, edges e, com token, banco) regerado do codigo e do banco oficial
 - **Quando falha:** o job fica vermelho e o inventario nao e atualizado
 - **Quem é avisado:** PR automation/inventario-estado com o inventario novo
+
+### KPI do GitHub Actions (semanal) (`kpi-actions.yml`)
+
+- **Gatilho:** agendado (segunda 08:23 UTC) e dispatch manual
+- **O que prova:** KPI de uso do GitHub Actions dos ultimos 7 dias (runs, cancelados, falhas, minutos e 5 jobs mais lentos) publicado no resumo e na issue rotativa [kpi-actions]
+- **Quando falha:** o job fica vermelho com o erro da API do GitHub; nenhum arquivo do repositorio e alterado
+- **Quem é avisado:** o dono, pelo run vermelho e pela issue [kpi-actions] atualizada
 
 ### Migrations pendentes (aviso no merge) (`migrations-pendentes.yml`)
 

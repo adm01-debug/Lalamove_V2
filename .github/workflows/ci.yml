@@ -137,6 +137,22 @@ jobs:
         run: |
           git fetch origin main --quiet || true
           CLAUDE_MD_BASE=origin/main node scripts/ci/check-agents-md-integrity.mjs
+      - name: Documentacao dos workflows bate com os blocos # docs:
+        run: node scripts/ci/render-workflow-docs.mjs --check
+      - name: Titulo do PR segue o padrao de commit
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          printf '%s\n' "$PR_TITLE" > "$RUNNER_TEMP/pr-title.txt"
+          node scripts/ci/commit-msg-lint.mjs "$RUNNER_TEMP/pr-title.txt"
+      - name: Guardas offline do banco (drift, Realtime e uso do schema)
+        run: |
+          node scripts/db-audit/check-migration-drift.mjs
+          node scripts/db-audit/check-realtime-subscriptions.mjs
+          node scripts/db-audit/supabase-usage-guard.mjs
+      - name: Baseline de variaveis da Vercel integro
+        run: node scripts/ci/vercel-env-baseline.mjs --target=production
       - name: Testa o lint de mensagem de commit
         run: node --test scripts/ci/*.unit.mjs
       # Etapa 283 (M-145): 19 suites Node (`scripts/db-audit`, `scripts/lib`,
