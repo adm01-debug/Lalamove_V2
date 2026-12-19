@@ -149,8 +149,13 @@ export function projetar(arquivos, kpi = {}) {
     '| Workflow | Arquivo | Gatilho | O que prova | Quando falha | Quem é avisado | Custo/sem (min) | Falha (7 d) |',
     '|---|---|---|---|---|---|---|---|',
     ...docs.map((d) => {
-      const custo = kpi[d.arquivo]?.custo_semana_min ?? '—';
-      const falha7d = kpi[d.arquivo]?.taxa_falha_7d ?? '—';
+      const entrada = kpi[d.arquivo];
+      // Arquivo presente no kpi.json mas sem run na janela vem com 0 minutos e
+      // taxa 0 (kpiPorArquivo só emite com runs, mas o JSON pode ser editado à
+      // mão): `0` sem `runs > 0` é ausência de medição, não um workflow perfeito.
+      const medido = entrada && (entrada.runs === undefined || entrada.runs > 0);
+      const custo = (medido ? entrada.custo_semana_min : null) ?? '—';
+      const falha7d = (medido ? entrada.taxa_falha_7d : null) ?? '—';
       return `| ${d.nome} | [\`${d.arquivo}\`](../../.github/workflows/${d.arquivo}) | ${d.gatilho} | ${d.prova} | ${d.falha} | ${d.avisa} | ${custo} | ${falha7d} |`;
     }),
     '',

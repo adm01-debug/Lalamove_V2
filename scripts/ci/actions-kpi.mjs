@@ -18,12 +18,18 @@
  * O núcleo é puro de propósito: `agregar`, `maisLentos`, `paginaTemMais`, `tabela` e
  * `corpoDoKpi` não tocam rede nem disco, então a conta é testável com runs sintéticos.
  *
+ * `--kpi-json <arquivo>` (item 710) grava o custo e a taxa de falha por ARQUIVO de
+ * workflow no formato que `render-workflow-docs.mjs` projeta em docs/ci/README.md.
+ * O arquivo é escrito mesmo quando a API responde vazio, e o KPI de arquivo sem
+ * run na janela vira `—` na tabela em vez de manter numero velho.
+ *
  * Uso:
  *   node scripts/ci/actions-kpi.mjs                 # somente leitura (precisa de GH_TOKEN)
  *   node scripts/ci/actions-kpi.mjs --publicar      # também abre/atualiza a issue [kpi-actions]
+ *   node scripts/ci/actions-kpi.mjs --kpi-json docs/ci/kpi.json
  * Env: GITHUB_REPOSITORY (owner/repo), GH_TOKEN ou GITHUB_TOKEN, JANELA_DIAS (default 7).
  */
-import { appendFileSync } from 'node:fs';
+import { appendFileSync, writeFileSync } from 'node:fs';
 
 import { abrirOuRotacionar } from './issue-rotativa.mjs';
 
@@ -131,6 +137,49 @@ export function corpoDoKpi(runs, jobs, { janelaDias = 7, agora = Date.now(), tit
   ].join('\n');
 }
 
+/**
+ * KPI por ARQUIVO de workflow, no formato que `render-workflow-docs.mjs` le de
+ * `docs/ci/kpi.json`: `{ "<arquivo>.yml": { custo_semana_min, taxa_falha_7d } }`.
+ *
+ * O agrupamento e pela chave do caminho do run, e nao pelo nome, porque e o
+ * arquivo que a tabela de docs/ci/README.md nomeia. `taxa_falha_7d` vai como
+ * numero (a tabela imprime) e `custo_semana_min` arredondado em minutos.
+ * Runs sem `path` (API antiga ou execucao nao identificada) ficam de fora.
+ */
+export function kpiPorArquivo(runs, { janelaDias = 7, agora = Date.now() } = {}) {
+  const porArquivo = new Map();
+  for (const run of runsNaJanela(runs, { janelaDias, agora })) {
+    const caminho = run.path ?? '';
+    const arquivo = caminho.slice(caminho.lastIndexOf('/') + 1);
+    if (!arquivo) continue;
+    const atual = porArquivo.get(arquivo) ?? { arquivo, runs: 0, falhas: 0, minutos: 0 };
+    atual.runs += 1;
+    if (FALHAS.has(run.conclusion)) atual.falhas += 1;
+    atual.minutos += duracaoMinutos(run);
+    porArquivo.set(arquivo, atual);
+  }
+  const kpi = {};
+  for (const [arquivo, l] of [...porArquivo.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+    kpi[arquivo] = {
+      custo_semana_min: Math.round(l.minutos),
+      taxa_falha_7d: Math.round((l.falhas / l.runs) * 1000) / 1000,
+      runs: l.runs,
+      falhas: l.falhas,
+    };
+  }
+  return kpi;
+}
+
+/** Conteudo de `docs/ci/kpi.json`. Puro. */
+export function corpoDoKpiJson(runs, { janelaDias = 7, agora = Date.now() } = {}) {
+  return {
+    gerado_em: new Date(agora).toISOString().slice(0, 10),
+    janela_dias: janelaDias,
+    fonte: 'node scripts/ci/actions-kpi.mjs --kpi-json docs/ci/kpi.json',
+    workflows: kpiPorArquivo(runs, { janelaDias, agora }),
+  };
+}
+
 // ---------------------------------------------------------------- rede
 const API = process.env.GITHUB_API_URL || 'https://api.github.com';
 const CABECALHOS = (token) => ({
@@ -210,12 +259,31 @@ async function principal(argv) {
     return 2;
   }
   const janela = Number(process.env.JANELA_DIAS ?? 7);
+  const indiceKpi = argv.indexOf('--kpi-json');
+  const destinoKpi = indiceKpi >= 0 ? argv[indiceKpi + 1] : null;
   const runs = await coletarRuns({ repo, token, janelaDias: janela });
-  // Limita a 50 runs mais recentes: é 1 requisição HTTP por run.
-  const jobs = await coletarJobs(runsNaJanela(runs, { janelaDias: janela }).slice(0, 50), { repo, token });
+  let jobs = [];
+  // Os jobs só alimentam o ranking de lentos; com --kpi-json (workflow semanal)
+  // são N requisições que ninguém lê.
+  if (!destinoKpi) {
+    // Limita a 50 runs mais recentes: é 1 requisição HTTP por run.
+    jobs = await coletarJobs(runsNaJanela(runs, { janelaDias: janela }).slice(0, 50), { repo, token });
+  }
   const corpo = corpoDoKpi(runs, jobs, { janelaDias: janela });
   console.log(corpo);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${corpo}\n`);
+
+  if (indiceKpi >= 0) {
+    if (!destinoKpi) {
+      console.error('::error::--kpi-json exige o caminho do arquivo');
+      return 2;
+    }
+    const kpi = corpoDoKpiJson(runs, { janelaDias: janela });
+    writeFileSync(destinoKpi, `${JSON.stringify(kpi, null, 2)}\n`, 'utf8');
+    const quantos = Object.keys(kpi.workflows).length;
+    console.log(`\nKPI por arquivo gravado em ${destinoKpi} (${quantos} workflows com run na janela).`);
+    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `workflows=${quantos}\n`);
+  }
 
   if (!publicar) {
     console.log('\n(somente leitura: nenhuma issue tocada — use --publicar para abrir/atualizar a issue)');
