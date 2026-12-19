@@ -1,4 +1,4 @@
-import { assertEquals, assert } from "https://deno.land/std@0.168.0/testing/asserts.ts";
+import { assertEquals, assert } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import { decodePolyline, encodePolyline, simplify } from "./polyline.ts";
 
 Deno.test("polyline: exemplo oficial do Google (precisão 5)", () => {

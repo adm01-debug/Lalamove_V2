@@ -1,6 +1,6 @@
 import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { logger } from "../_shared/logger.ts";
 import { comRequestId } from '../_shared/logger.ts';
@@ -33,7 +33,7 @@ import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { shouldSendNextStop } from "../_shared/messaging/auto-notices.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
-import { driverAutoEvaluationEnabled } from "./featureFlag.ts";
+import { driverAutoEvaluationEnabled, type FeatureFlagReader } from "./featureFlag.ts";
 
 // ── Types ──
 interface WebhookRecord { id: string }
@@ -762,7 +762,7 @@ serve((req) => {
           // (mesmo default do seed da migration 20260513180430).
           // AI-B19/DT-06: a avaliacao sai pela fila, nao por fetch sincrono —
           // `evaluate-driver` lento fazia a Lalamove reenviar o evento.
-          const avaliaAutomaticamente = await driverAutoEvaluationEnabled(supabase);
+          const avaliaAutomaticamente = await driverAutoEvaluationEnabled(supabase as unknown as FeatureFlagReader);
           if (avaliaAutomaticamente) {
             const { error: evalQueueError } = await supabase.rpc('add_job', {
               p_type: 'evaluation',

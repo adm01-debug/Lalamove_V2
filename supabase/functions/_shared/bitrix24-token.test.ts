@@ -1,4 +1,4 @@
-import { assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
+import { assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import { renovarTokenBitrix24, tokenExpirado, type RefreshDeps } from "./bitrix24-token.ts";
 
 const AGORA = Date.parse("2026-11-28T12:00:00.000Z");

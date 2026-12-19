@@ -11,7 +11,7 @@
  * ledger de mensagens, entao aceitar sem segredo seria pior que ficar fora do ar.
  */
 
-import { encode } from "https://deno.land/std@0.190.0/encoding/hex.ts";
+import { encodeHex } from "https://deno.land/std@0.224.0/encoding/hex.ts";
 
 /** Janela aceita entre o t do header e o relogio do servidor (etapa 15: 5 min). */
 export const REPLAY_WINDOW_SECONDS = 5 * 60;
@@ -68,7 +68,7 @@ export async function computeSignature(
     ["sign"],
   );
   const buf = await crypto.subtle.sign("HMAC", key, encoder.encode(timestamp + "." + rawBody));
-  return new TextDecoder().decode(encode(new Uint8Array(buf))).toLowerCase();
+  return encodeHex(new Uint8Array(buf)).toLowerCase();
 }
 
 export interface VerifyOptions {

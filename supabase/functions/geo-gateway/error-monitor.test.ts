@@ -1,5 +1,5 @@
 // Etapa 96 do plano Google Maps — testes do alarme de integração.
-import { assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
+import { assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import {
   ERROR_RATE_MIN_SAMPLES,
   ERROR_RATE_THRESHOLD,

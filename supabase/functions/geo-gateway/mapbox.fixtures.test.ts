@@ -4,7 +4,7 @@
 import {
   assert,
   assertEquals,
-} from "https://deno.land/std@0.168.0/testing/asserts.ts";
+} from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import { MapboxProvider } from "./providers/mapbox.ts";
 
 const FIXTURES = new URL("./providers/__fixtures__/mapbox/", import.meta.url);
