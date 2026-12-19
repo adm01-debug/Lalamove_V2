@@ -20,7 +20,6 @@ import {
   OPTIONAL_BODY_CONTRACTS,
   type ContractName,
 } from "../../supabase/functions/_shared/schemas.ts";
-import { readFileSync } from "node:fs";
 import { describeContract } from "../../supabase/functions/_shared/describe.ts";
 import {
   DEFAULT_VERSION,
@@ -46,10 +45,12 @@ const PALAVRAS_RESERVADAS = new Set(["true", "false", "null", "yes", "no", "on",
 function precisaAspas(valor: string): boolean {
   if (valor === "" || /^\s|\s$/.test(valor)) return true;
   if (/[\n\r\t]/.test(valor)) return true;
-  if (/^[-?:,\[\]{}#&*!|>'"%@`]/.test(valor)) return true;
+  if (/^[-?:,[\]{}#&*!|>'"%@`]/.test(valor)) return true;
   if (/[:#]\s/.test(valor)) return true;
   if (PALAVRAS_RESERVADAS.has(valor.toLowerCase())) return true;
-  if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(valor)) return true;
+  if (/^[+-]?[0-9.eE+-]+$/.test(valor) && /[0-9]/.test(valor) && Number.isFinite(Number(valor))) {
+    return true;
+  }
   return false;
 }
 
@@ -346,9 +347,8 @@ function operacaoDescoberta(nome: ContractName): YamlValor {
 /** Verdadeiro quando o `index.ts` da edge chama `contractSchemaResponse`. */
 export function expoeDescoberta(nome: ContractName): boolean {
   try {
-    const fonte = readFileSync(
+    const fonte = Deno.readTextFileSync(
       new URL(`../../supabase/functions/${nome}/index.ts`, import.meta.url),
-      "utf8",
     );
     return fonte.includes("contractSchemaResponse");
   } catch {
