@@ -131,9 +131,9 @@
   {
    "arquivo": "e2e/fluxo-pedidos.e2e.ts",
    "tipo": "e2e (playwright)",
-   "linhas": 106,
+   "linhas": 165,
    "testa": [],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "e2e/fluxo-tema.e2e.ts",
