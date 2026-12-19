@@ -155,6 +155,11 @@ test("se o orcamento existir, o teto de initial-js e numerico e o gate reprova a
   assert.equal(reprovaInitialJs(teto + 0.1), true, "limite+0,1 KB gzip deveria reprovar");
 });
 
+test("resultado sem lista de chunks nao derruba a guarda com TypeError", () => {
+  const budgets = { "initial-js": { maxKB: 9999 }, "chunk:layout": { maxKB: 101.4 } };
+  assert.deepEqual(evaluate({ jsKB: 100, cssKB: 0, largestChunkKB: 0, totalAssetsKB: 0 }, budgets), []);
+});
+
 test("--update-budget grava o MEDIDO como teto (sem folga inventada)", () => {
   const medido = { jsKB: 123.45, cssKB: 10.01, largestChunkKB: 200.2, totalAssetsKB: 900.9 };
   const orcamento = budgetFromMeasurement(medido, "2026-11-08");

@@ -130,9 +130,12 @@ export function evaluate(result, budgets) {
   // nome do grupo e o teto so vale quando o chunk existe — se o chunk nomeado
   // sumir do build (grupo removido do vite.config), a guarda acusa em vez de
   // passar em falso.
+  // `result.chunks` pode faltar quando quem chama monta o resultado a mao (teste,
+  // --update-budget): sem a lista de chunks nao da para provar o teto do chunk,
+  // entao a chave nao e avaliada em vez de derrubar a guarda com TypeError.
   for (const [chave, valor] of Object.entries(budgets)) {
     const nome = chave.startsWith("chunk:") ? chave.slice("chunk:".length) : null;
-    if (!nome || typeof valor?.maxKB !== "number") continue;
+    if (!nome || typeof valor?.maxKB !== "number" || !Array.isArray(result.chunks)) continue;
     const chunk = result.chunks.find((item) => item.nome === nome);
     if (!chunk) {
       failures.push(`chunk:${nome}: chunk nao existe no build (grupo removido do vite.config.ts?)`);
