@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 63,
+      "arquivos_lidos": 67,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -229,7 +229,7 @@
         "papel_efetivo": "operator",
         "badge": "alerts"
       },
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -359,7 +359,7 @@
         "papel_efetivo": "manager",
         "badge": "approvals"
       },
-      "arquivos_lidos": 40,
+      "arquivos_lidos": 42,
       "hooks": [
         {
           "nome": "useApprovalAchievements",
@@ -418,6 +418,7 @@
       ],
       "tabelas": [
         "driver_approval_queue",
+        "driver_incidents",
         "drivers"
       ],
       "imports_quebrados": []
@@ -732,7 +733,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 42,
+      "arquivos_lidos": 43,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -824,10 +825,12 @@
         "evaluate-driver"
       ],
       "rpcs": [
+        "classificar_motorista_da_fila",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
       "tabelas": [
+        "driver_approval_queue",
         "driver_evaluations",
         "driver_incidents",
         "drivers",
@@ -1107,7 +1110,7 @@
         "papel_efetivo": "operator",
         "badge": "incidents"
       },
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useCreateIncident",
@@ -1155,9 +1158,11 @@
         "evaluate-driver"
       ],
       "rpcs": [
+        "classificar_motorista_da_fila",
         "upsert_runtime_error"
       ],
       "tabelas": [
+        "driver_approval_queue",
         "driver_incidents",
         "drivers"
       ],
@@ -1789,7 +1794,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 59,
+      "arquivos_lidos": 60,
       "hooks": [
         {
           "nome": "useAuth",

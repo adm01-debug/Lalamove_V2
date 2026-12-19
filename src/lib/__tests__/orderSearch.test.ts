@@ -75,11 +75,12 @@ describe('OrdersPage', () => {
 });
 
 describe('useRecentOrders', () => {
-  const hook = readFileSync(resolve(process.cwd(), 'src/hooks/useRecentOrders.ts'), 'utf8');
+  // Item 598: a consulta saiu do hook para o servico de pedidos; o filtro escapado mora la.
+  const service = readFileSync(resolve(process.cwd(), 'src/services/orders.ts'), 'utf8');
 
   it('usa o filtro escapado em vez de colar o termo cru', () => {
-    expect(hook).toContain('buildOrdersFilter');
-    expect(hook).toMatch(/\.or\(searchFilter\)/);
-    expect(hook).not.toContain('ilike.%${query}%');
+    expect(service).toContain('buildOrdersFilter');
+    expect(service).toMatch(/\.or\(searchFilter\)/);
+    expect(service).not.toContain('ilike.%${query}%');
   });
 });

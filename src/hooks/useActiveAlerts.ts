@@ -1,65 +1,23 @@
 import { logger } from '@/utils/logger';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import type { Alert, AlertType } from '@/types';
+import type { Alert } from '@/types';
 import { toast } from 'sonner';
 import { toastErroComRetry } from '@/lib/toastErroComRetry';
 import { useAlertsRealtime } from './useRealtimeSubscriptions';
-import type { Database } from '@/integrations/supabase/types';
 import { useAuth } from '@/hooks/useAuth';
 import { qk } from '@/lib/queryKeys';
+import {
+  acknowledgeAlert,
+  dismissAlert,
+  fetchActiveAlerts,
+  fetchAlertById,
+  markAlertAsRead,
+  markAlertAsUnread,
+  markAllAlertsAsRead,
+  restoreAlert,
+} from '@/services/alerts';
 
-type AlertRow = Database['public']['Tables']['alerts']['Row'];
-
-const ALERTS_COLUNAS = 'acknowledged_at,acknowledged_by,created_at,driver_id,escalated_at,escalation_level,id,is_dismissed,is_read,message,metadata,order_id,severity,title,type';
-
-function mapAlert(alert: AlertRow): Alert {
-  return {
-    id: alert.id,
-    type: alert.type as AlertType,
-    severity: alert.severity as Alert['severity'],
-    title: alert.title,
-    message: alert.message,
-    orderId: alert.order_id ?? undefined,
-    driverId: alert.driver_id ?? undefined,
-    isRead: alert.is_read ?? false,
-    createdAt: new Date(alert.created_at),
-    acknowledgedAt: alert.acknowledged_at ? new Date(alert.acknowledged_at) : undefined,
-  };
-}
-
-export async function fetchActiveAlerts(): Promise<Alert[]> {
-  const { data, error } = await supabase
-    .from('alerts')
-    .select(ALERTS_COLUNAS)
-    .eq('is_dismissed', false)
-    .order('created_at', { ascending: false })
-    .limit(20);
-
-  if (error) {
-    logger.error('Error fetching alerts:', error);
-    throw error;
-  }
-
-  return (data || []).map(mapAlert);
-}
-
-/** UX-147: a lista de alertas ativos para em 20. Link direto para um alerta fora
- *  dessa janela (ou ja dispensado) precisa buscá-lo pelo id para abrir. */
-export async function fetchAlertById(id: string): Promise<Alert | null> {
-  const { data, error } = await supabase
-    .from('alerts')
-    .select(ALERTS_COLUNAS)
-    .eq('id', id)
-    .maybeSingle();
-
-  if (error) {
-    logger.error('Error fetching alert by id:', error);
-    throw error;
-  }
-
-  return data ? mapAlert(data) : null;
-}
+export { fetchActiveAlerts, fetchAlertById };
 
 /**
  * Assinatura unica de alertas em tempo real. Chamada so em AppLayout (topo da
@@ -116,14 +74,7 @@ export function useAlertActions() {
   const queryClient = useQueryClient();
 
   const dismissMutation = useMutation({
-    mutationFn: async (alertId: string) => {
-      const { error } = await supabase
-        .from('alerts')
-        .update({ is_dismissed: true })
-        .eq('id', alertId);
-
-      if (error) throw error;
-    },
+    mutationFn: dismissAlert,
     onMutate: async (alertId) => {
       // Optimistic update
       await queryClient.cancelQueries({ queryKey: qk.activeAlerts.all() });
@@ -153,14 +104,7 @@ export function useAlertActions() {
   // UX-131: desfazer o "dispensar" do sino. Sem isto, um clique errado tirava o
   // alerta da operação sem volta.
   const restoreMutation = useMutation({
-    mutationFn: async (alertId: string) => {
-      const { error } = await supabase
-        .from('alerts')
-        .update({ is_dismissed: false })
-        .eq('id', alertId);
-
-      if (error) throw error;
-    },
+    mutationFn: restoreAlert,
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: qk.activeAlerts.all() });
       queryClient.invalidateQueries({ queryKey: qk.dashboardStats.all() });
@@ -172,14 +116,7 @@ export function useAlertActions() {
   });
 
   const markAsReadMutation = useMutation({
-    mutationFn: async (alertId: string) => {
-      const { error } = await supabase
-        .from('alerts')
-        .update({ is_read: true })
-        .eq('id', alertId);
-
-      if (error) throw error;
-    },
+    mutationFn: markAlertAsRead,
     onMutate: async (alertId) => {
       await queryClient.cancelQueries({ queryKey: qk.activeAlerts.all() });
       const previousAlerts = queryClient.getQueryData<Alert[]>(['active-alerts']);
@@ -204,14 +141,7 @@ export function useAlertActions() {
   });
 
   const markAsUnreadMutation = useMutation({
-    mutationFn: async (alertId: string) => {
-      const { error } = await supabase
-        .from('alerts')
-        .update({ is_read: false })
-        .eq('id', alertId);
-
-      if (error) throw error;
-    },
+    mutationFn: markAlertAsUnread,
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: qk.activeAlerts.all() });
     },
@@ -222,15 +152,7 @@ export function useAlertActions() {
   });
 
   const markAllAsReadMutation = useMutation({
-    mutationFn: async () => {
-      const { error } = await supabase
-        .from('alerts')
-        .update({ is_read: true })
-        .eq('is_dismissed', false)
-        .eq('is_read', false);
-
-      if (error) throw error;
-    },
+    mutationFn: markAllAlertsAsRead,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: qk.activeAlerts.all() });
       toast.success('Todos os alertas marcados como lidos.');
@@ -244,13 +166,7 @@ export function useAlertActions() {
   // Acknowledge an alert — stops the automatic escalation worker from
   // re-notifying and records who acknowledged it (via RPC acknowledge_alert).
   const acknowledgeMutation = useMutation({
-    mutationFn: async (alertId: string) => {
-      const { data, error } = await supabase.rpc('acknowledge_alert', {
-        p_alert_id: alertId,
-      });
-      if (error) throw error;
-      return data as boolean;
-    },
+    mutationFn: acknowledgeAlert,
     onSuccess: (alreadyAcknowledged) => {
       queryClient.invalidateQueries({ queryKey: qk.activeAlerts.all() });
       if (alreadyAcknowledged === false) {
