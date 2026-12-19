@@ -43,6 +43,8 @@ const AQUI = dirname(fileURLToPath(import.meta.url));
 const RAIZ = join(AQUI, '..', '..');
 const DIR_WF = join(RAIZ, '.github', 'workflows');
 const README = join(RAIZ, 'docs', 'ci', 'README.md');
+// Gera com: node scripts/ci/actions-kpi.mjs --kpi-json docs/ci/kpi.json
+// Sem o arquivo (ou sem `workflows`), as colunas de custo saem "—" e o --check passa.
 const KPI_PATH = join(RAIZ, 'docs', 'ci', 'kpi.json');
 
 export const CAMPOS = ['gatilho', 'prova', 'falha', 'avisa'];
@@ -149,8 +151,13 @@ export function projetar(arquivos, kpi = {}) {
     '| Workflow | Arquivo | Gatilho | O que prova | Quando falha | Quem é avisado | Custo/sem (min) | Falha (7 d) |',
     '|---|---|---|---|---|---|---|---|',
     ...docs.map((d) => {
-      const custo = kpi[d.arquivo]?.custo_semana_min ?? '—';
-      const falha7d = kpi[d.arquivo]?.taxa_falha_7d ?? '—';
+      const entrada = kpi[d.arquivo];
+      // Arquivo presente no kpi.json mas sem run na janela vem com 0 minutos e
+      // taxa 0 (kpiPorArquivo só emite com runs, mas o JSON pode ser editado à
+      // mão): `0` sem `runs > 0` é ausência de medição, não um workflow perfeito.
+      const medido = entrada && (entrada.runs === undefined || entrada.runs > 0);
+      const custo = (medido ? entrada.custo_semana_min : null) ?? '—';
+      const falha7d = (medido ? entrada.taxa_falha_7d : null) ?? '—';
       return `| ${d.nome} | [\`${d.arquivo}\`](../../.github/workflows/${d.arquivo}) | ${d.gatilho} | ${d.prova} | ${d.falha} | ${d.avisa} | ${custo} | ${falha7d} |`;
     }),
     '',
@@ -190,7 +197,8 @@ export function projetar(arquivos, kpi = {}) {
 async function principal(argv) {
   let kpi = {};
   try {
-    kpi = JSON.parse(await readFile(KPI_PATH, 'utf8'));
+    // Formato de `--kpi-json`: { workflows: { "<arquivo>.yml": {...} } }.
+    kpi = JSON.parse(await readFile(KPI_PATH, 'utf8')).workflows ?? {};
   } catch {
     // sem KPI → colunas ficam "—"
   }

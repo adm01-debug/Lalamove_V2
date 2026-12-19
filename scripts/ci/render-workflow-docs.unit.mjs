@@ -58,6 +58,14 @@ test('sem kpi.json as colunas de custo ficam em "—"', () => {
   assert.match(conteudo, /\| — \| — \|/);
 });
 
+test('KPI de arquivo sem run na janela sai "—", nunca 0 falso', () => {
+  const { conteudo } = projetar(
+    [{ arquivo: 'ci.yml', texto: COMPLETO }],
+    { 'ci.yml': { custo_semana_min: 0, taxa_falha_7d: 0, runs: 0, falhas: 0 } },
+  );
+  assert.match(conteudo, /\| — \| — \|/);
+});
+
 test('bloco # nao-e-bug: vira seção própria; sem ele a seção não aparece', () => {
   const comNaoEBug = [
     '# nao-e-bug:',
