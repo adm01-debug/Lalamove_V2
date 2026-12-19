@@ -75,8 +75,8 @@ BEGIN
     SELECT NULLIF(btrim(COALESCE(ac.n8n_webhook_url, '')), '')
       INTO v_url
       FROM public.alert_configurations ac
-     WHERE ac.alert_type = 'OPERATOR_ATTENTION'::public.alert_type
-       AND ac.channel = 'n8n'::public.notification_channel
+     WHERE ac.alert_type::text = 'OPERATOR_ATTENTION'
+       AND ac.channel::text = 'n8n'
        AND ac.is_enabled
      LIMIT 1;
     IF v_url IS NOT NULL THEN
@@ -128,6 +128,18 @@ COMMENT ON FUNCTION public.entregar_webhook_status_job() IS
 -- ----------------------------------------------------------------------------
 -- 2. Alerta interno do desfecho. Trigger function: sem superficie REST.
 -- ----------------------------------------------------------------------------
+-- O valor novo do enum tem de estar commitado antes de ser usado numa funcao
+-- que o dispara no mesmo arquivo (o harness carrega tudo num unico psql).
+-- ALTER TYPE ... ADD VALUE roda aqui porque o Postgres 12+ aceita em bloco;
+-- o CREATE OR REPLACE vem depois, no bloco seguinte.
+DO $enum$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_enum e JOIN pg_type t ON t.oid = e.enumtypid
+                  WHERE t.typname = 'alert_type' AND e.enumlabel = 'OPERATOR_ATTENTION') THEN
+    ALTER TYPE public.alert_type ADD VALUE 'OPERATOR_ATTENTION';
+  END IF;
+END $enum$;
+
 CREATE OR REPLACE FUNCTION public.registrar_alerta_status_job()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -135,7 +147,7 @@ SECURITY DEFINER
 SET search_path = 'public'
 AS $function$
 DECLARE
-  v_severidade public.alert_severity;
+  v_severidade text;
   v_contagem   integer;
 BEGIN
   IF NEW.status = 'COMPLETED' THEN
@@ -143,6 +155,9 @@ BEGIN
     RETURN NEW;
   END IF;
 
+  -- public.alerts.severity e text no banco de producao, apesar do tipo
+  -- alert_severity existir no schema: usar text evita depender do enum nas
+  -- demais bases e nao muda o valor gravado.
   IF NEW.attempts >= NEW.max_attempts THEN
     v_severidade := 'WARNING';
   ELSE

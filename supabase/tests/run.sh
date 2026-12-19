@@ -77,6 +77,8 @@ LOCKOUT = '20260109204414_4f9e55d1-a4a0-41ad-b2c3-e7bc13f39347.sql'
 # Etapa 234: versao canonica (ACTIVE/ENDED) do encerramento de tracking.
 OPTEND = '20261208140100_tracking_status_normalizacao.sql'
 CLEAR = '20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql'
+# DT-12 (item 719): entrega do webhook de status e alerta de job que falhou.
+WEBHOOKJOB = '20261219140000_webhook_status_de_job.sql'
 
 parts = ['-- GERADO por supabase/tests/run.sh — nao editar a mao.',
          '-- Funcoes reais copiadas das migrations, sem alteracao de logica.', '']
@@ -92,7 +94,9 @@ for fn, src in [('geo_haversine_m', FOUNDATION),
                 ('end_order_tracking', OPTEND),
                 ('check_login_lockout_v2', LOCKOUT),
                 ('record_failed_login_v2', LOCKOUT),
-                ('clear_login_attempts', CLEAR)]:
+                ('clear_login_attempts', CLEAR),
+                ('entregar_webhook_status_job', WEBHOOKJOB),
+                ('registrar_alerta_status_job', WEBHOOKJOB)]:
     txt = block(src, fn)
     # O harness nao cria os roles anon/authenticated (nao tem RLS): o REVOKE da
     # migration nao e logica da funcao e derrubaria o carregamento.
@@ -268,6 +272,12 @@ run_sql < "$HERE/geo_trigger_recuperado.test.sql"
 # Postgres descartavel e as tabelas de 00_stubs.sql.
 echo "--- retry_job.test.sql"
 run_sql < "$HERE/retry_job.test.sql"
+
+# DT-12 (item 719): o desfecho do job (COMPLETED/FAILED) alimenta a tela de
+# Alertas e entregou o webhook de status. net.http_post vira tabela-sombra
+# dentro do proprio teste.
+echo "--- webhook_status_job.test.sql"
+run_sql < "$HERE/webhook_status_job.test.sql"
 
 # AT-12: suite negativa de RLS. Roda por ultimo porque liga RLS nas tabelas
 # (05_policies_rls.sql), o que mudaria o resultado dos cenarios acima caso
