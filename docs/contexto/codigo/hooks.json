@@ -2848,7 +2848,7 @@
    "hooks_exportados": [
     "usePrefetch"
    ],
-   "linhas": 182,
+   "linhas": 146,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

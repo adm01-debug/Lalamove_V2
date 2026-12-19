@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `996a8af6ac` · branch `main` · 2026-12-19 06:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `60c3f7bd8b` · branch `main` · 2026-12-19 06:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2728,7 +2728,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (4266 testes em 529 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4270 testes em 530 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3032,7 +3032,7 @@ _nenhum item encontrado_
 | `src/components/layout/__tests__/navigation-a11y.test.tsx` | 5 | acessibilidade da navegacao (UX-115) · menu lateral: item ativo marcado com aria-current e categoria alterna aria-expanded · barra inferior: uma unica rota marcada e o botao Mais anuncia aberto/fechado · gaveta mobile: item da rota atual tem aria-current e categorias anunciam estado … |
 | `src/components/map/hooks/__tests__/useMapAlerts.test.ts` | 5 | useMapAlerts · detecta fora de rota via is_on_route=false · registra timestamp de parada e o preserva enquanto continua parado · calcula tendência de ETA (improving / worsening / stable) … |
 | `src/components/orders/newOrder/__tests__/recotacao.test.ts` | 5 | useOrderSubmission — cotacao recotada pela edge (item 99) · preco novo mostra o valor da edge e pede confirmacao de novo · cotacao sem data de validade nao bloqueia o envio localmente · 409 QUOTATION_PRICE_CHANGED chega a tela (o error nao pode ser lancado antes) … |
-| … +229 linhas — lista completa em `context.json` | | |
+| … +230 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

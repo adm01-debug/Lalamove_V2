@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "996a8af6ac93092f7d112145143787c1f99cc42c",
+  "sha": "60c3f7bd8badcf257a651d68f8515294d18f7b57",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 06:11 UTC",
-  "files_total": 2178,
-  "code_files": 1912,
-  "code_lines": 259217
+  "generated_at": "2026-12-19 06:12 UTC",
+  "files_total": 2180,
+  "code_files": 1914,
+  "code_lines": 259364
  },
  "version": "1.3.2",
- "facts_hash": "7efb89a50b03d18c",
+ "facts_hash": "6f4ce3c06f3a1590",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -210,7 +210,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 906,
+   ".ts": 908,
    ".tsx": 498,
    ".sql": 361,
    ".mjs": 140,
@@ -21354,6 +21354,13 @@
   ],
   "spa_routes": [
    {
+    "path": "([^",
+    "component": "",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/__tests__/prefetchCobertura.test.ts"
+   },
+   {
     "path": "*",
     "component": "NotFound",
     "guard": "",
@@ -24335,7 +24342,7 @@
   {
    "module": "src/hooks",
    "files": 219,
-   "lines": 30965,
+   "lines": 30929,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -24970,14 +24977,16 @@
   },
   {
    "module": "src/routes",
-   "files": 6,
-   "lines": 772,
+   "files": 8,
+   "lines": 904,
    "tables": [],
    "exports": [
     "acoes-primarias.ts: AcaoPrimaria, ACAO_PRIMARIA_POR_ROTA, acaoPrimariaDaRota",
+    "pageImports.ts: pageImports",
     "route-config.ts: RouteConfig, ROTULOS_DE_ACAO_RAPIDA, MAX_ACOES_RAPIDAS, acoesRapidasDePath, ALIASES_DE_ROTA, TITULOS_DE_PAGINA"
    ],
    "docs": [
+    "pageImports.ts: Item 605 (UX-008): fonte unica do chunk de cada tela para o prefetch. Antes este mapa vivia dentro de `usePrefetch.ts` com 33 rotas: 20 telas que existem em `App.tsx` (perfil, contatos, operacoes Lalamove, configuracoes, relatorios avancados, telemetria...) nunca eram pre-carregadas, e uma tela nova …",
     "inventario-rotas.test.ts: UX-020 (item 465): o inventario das rotas x consumidores era feito a mao. Cada rota interna de `App.tsx` tem que estar na config (titulo/secao), passar pelo `ProtectedRoute` (papel) e pelo `SuspenseWrapper` (loader com fallback) — este teste percorre as 57 rotas e cobra os tres por rota."
    ],
    "deps": [
@@ -24994,8 +25003,10 @@
    ],
    "file_list": [
     "src/routes/acoes-primarias.ts",
+    "src/routes/pageImports.ts",
     "src/routes/route-config.ts",
     "src/routes/__tests__/inventario-rotas.test.ts",
+    "src/routes/__tests__/prefetchCobertura.test.ts",
     "src/routes/__tests__/rotaAtiva.test.ts",
     "src/routes/__tests__/route-config.test.ts",
     "src/routes/__tests__/tituloDaPagina.test.ts"
@@ -25064,7 +25075,7 @@
   {
    "module": "src/types",
    "files": 6,
-   "lines": 1069,
+   "lines": 1120,
    "tables": [],
    "exports": [
     "driver.ts: RiskLevel, DriverStats, RiskFactor, RiskAnalysis, DriverEvaluationResult, DriverEvaluation",
@@ -56380,6 +56391,22 @@
    {
     "file": "src/routes/__tests__/inventario-rotas.test.ts",
     "name": "o papel exigido pela config bate com o do App.tsx"
+   },
+   {
+    "file": "src/routes/__tests__/prefetchCobertura.test.ts",
+    "name": "prefetch cobre todas as telas do App.tsx (item 605)"
+   },
+   {
+    "file": "src/routes/__tests__/prefetchCobertura.test.ts",
+    "name": "toda rota publica com chunk proprio tem entrada em pageImports apontando o mesmo modulo"
+   },
+   {
+    "file": "src/routes/__tests__/prefetchCobertura.test.ts",
+    "name": "o mapa nao guarda caminho que nao e rota do App.tsx"
+   },
+   {
+    "file": "src/routes/__tests__/prefetchCobertura.test.ts",
+    "name": "os dois caminhos legados continuam pre-carregando a tela canonica"
    },
    {
     "file": "src/routes/__tests__/rotaAtiva.test.ts",
@@ -95817,7 +95844,7 @@
   },
   "src/hooks/usePrefetch.ts": {
    "path": "src/hooks/usePrefetch.ts",
-   "lines": 182,
+   "lines": 146,
    "exports": [
     "function usePrefetch"
    ],
@@ -104722,6 +104749,14 @@
     "function acaoPrimariaDaRota"
    ]
   },
+  "src/routes/pageImports.ts": {
+   "path": "src/routes/pageImports.ts",
+   "lines": 68,
+   "exports": [
+    "const pageImports"
+   ],
+   "doc": "Item 605 (UX-008): fonte unica do chunk de cada tela para o prefetch. Antes este mapa vivia dentro de `usePrefetch.ts` com 33 rotas: 20 telas que existem em `App.tsx` (perfil, contatos, operacoes Lalamove, configuracoes, relatorios avancados, telemetria...) nunca eram pre-carregadas, e uma tela nova …"
+  },
   "src/routes/route-config.ts": {
    "path": "src/routes/route-config.ts",
    "lines": 421,
@@ -104777,6 +104812,25 @@
     "tem titulo de cabecalho proprio e breadcrumb que termina nela",
     "carrega pelo SuspenseWrapper (loader por rota) e por dentro da protecao de papel",
     "o papel exigido pela config bate com o do App.tsx"
+   ]
+  },
+  "src/routes/__tests__/prefetchCobertura.test.ts": {
+   "path": "src/routes/__tests__/prefetchCobertura.test.ts",
+   "lines": 64,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "([^",
+     "component": "",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "prefetch cobre todas as telas do App.tsx (item 605)",
+    "toda rota publica com chunk proprio tem entrada em pageImports apontando o mesmo modulo",
+    "o mapa nao guarda caminho que nao e rota do App.tsx",
+    "os dois caminhos legados continuam pre-carregando a tela canonica"
    ]
   },
   "src/routes/__tests__/rotaAtiva.test.ts": {
@@ -105208,12 +105262,12 @@
   },
   "src/types/index.ts": {
    "path": "src/types/index.ts",
-   "lines": 142,
+   "lines": 193,
    "exports": [
-    "interface Order",
+    "type Order",
     "type OrderStatus",
     "type VehicleType",
-    "interface Driver",
+    "type Driver",
     "type DriverStatus",
     "interface DriverIncident",
     "type IncidentType",
@@ -105222,7 +105276,7 @@
     "type DeliveryOutcome",
     "type ApprovalPriority",
     "interface DriverApproval",
-    "interface Alert",
+    "type Alert",
     "type AlertType",
     "interface TrackingPoint",
     "interface DashboardStats"
@@ -118931,10 +118985,30 @@
   }
  },
  "git": {
-  "sha": "996a8af6ac93092f7d112145143787c1f99cc42c",
+  "sha": "60c3f7bd8badcf257a651d68f8515294d18f7b57",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "60c3f7b",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "refactor(prefetch): tira o mapa de imports de dentro do usePrefetch e cobre todas as rotas do App (item 605) (#1606)",
+    "files": [
+     "src/hooks/usePrefetch.ts",
+     "src/routes/__tests__/prefetchCobertura.test.ts",
+     "src/routes/pageImports.ts"
+    ]
+   },
+   {
+    "sha": "4b9c7b3",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "refactor(types): deriva Order, Driver e Alert dos tipos gerados do banco (item 228) (#1605)",
+    "files": [
+     "src/types/index.ts"
+    ]
+   },
    {
     "sha": "996a8af",
     "date": "2026-12-19",
@@ -119304,28 +119378,6 @@
     "files": [
      "e2e/navegacao-desempenho.e2e.ts"
     ]
-   },
-   {
-    "sha": "76be082",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "test(layout): trava remontagem do menu e cabecalho na troca de rota (item 680 / UX-190) (#1569)",
-    "files": [
-     "src/components/layout/__tests__/AppLayout.remontagem.test.tsx"
-    ]
-   },
-   {
-    "sha": "01db6c2",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(ux): unifica indicador de item ativo nas navegacoes (item 635 / UX-084) (#1565)",
-    "files": [
-     "src/components/layout/IndicadorItemAtivo.tsx",
-     "src/components/layout/MobileBottomNav.tsx",
-     "src/components/layout/MobileSidebar.tsx",
-     "src/components/layout/Sidebar.tsx",
-     "src/components/layout/__tests__/indicador-ativo-ux084.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -119346,24 +119398,24 @@
     2
    ],
    [
-    "src/components/layout/__tests__/AppLayout.remontagem.test.tsx",
-    2
-   ],
-   [
     "src/components/layout/__tests__/Sidebar.persistencia.test.tsx",
     2
    ],
    [
-    "src/components/layout/__tests__/indicador-ativo-ux084.test.tsx",
-    2
+    "src/hooks/usePrefetch.ts",
+    1
    ],
    [
-    "src/components/layout/MobileSidebar.tsx",
-    2
+    "src/routes/__tests__/prefetchCobertura.test.ts",
+    1
    ],
    [
-    "src/components/layout/Sidebar.tsx",
-    2
+    "src/routes/pageImports.ts",
+    1
+   ],
+   [
+    "src/types/index.ts",
+    1
    ],
    [
     "supabase/functions/_shared/channels/zapp.circuito.test.ts",

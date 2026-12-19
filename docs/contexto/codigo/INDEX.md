@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `996a8af6ac93092f7d112145143787c1f99cc42c` (2026-12-19T03:10:46-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `60c3f7bd8badcf257a651d68f8515294d18f7b57` (2026-12-19T03:10:56-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1405), SQL (361), Markdown (155), JavaScript (146), JSON (54), YAML (13), Shell (10), Python (7)
+- linguagens: TypeScript (1407), SQL (361), Markdown (155), JavaScript (146), JSON (54), YAML (13), Shell (10), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2213 |
-| arquivos_codigo | 1550 |
-| linhas_codigo | 226507 |
+| arquivos_total | 2215 |
+| arquivos_codigo | 1552 |
+| linhas_codigo | 226654 |
 | rotas | 57 |
 | rotas_protegidas | 46 |
 | rotas_com_mfa | 17 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 101 |
 | migrations | 340 |
 | cron_jobs | 37 |
-| testes | 627 |
+| testes | 628 |
 | workflows | 9 |
 | scripts | 125 |
 | docs_md | 155 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (205), src/pages (129), src/hooks (4)
 - hooks: src/hooks (114), src/components (28), src/pages (4)
 - servicos_logica: src/lib (73), src/integrations (22), src/services (7)
-- testes: co-localizado (__tests__) (272), supabase/functions/<edge> (170), co-localizado (*.test) (73)
+- testes: co-localizado (__tests__) (273), supabase/functions/<edge> (170), co-localizado (*.test) (73)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (43), scripts/legacy (21), scripts/db-audit (20)
@@ -76,13 +76,13 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | components/auth | 0 | 0 | 9 | 5 | 3 | 4 |
 | components/dashboard | 0 | 0 | 19 | 47 | 6 | 9 |
 | components/lalamove | 0 | 0 | 9 | 15 | 2 | 5 |
-| components/layout | 0 | 0 | 24 | 238 | 18 | 43 |
+| components/layout | 0 | 0 | 24 | 287 | 21 | 58 |
 | components/map | 0 | 0 | 38 | 30 | 2 | 6 |
 | components/notifications | 0 | 0 | 6 | 4 | 0 | 0 |
 | components/orders | 0 | 0 | 52 | 66 | 10 | 15 |
 | components/ui | 0 | 0 | 72 | 19 | 0 | 4 |
 | functions | 0 | 0 | 174 | 0 | 9 | 65 |
-| hooks | 0 | 0 | 117 | 288 | 21 | 58 |
+| hooks | 0 | 0 | 117 | 290 | 22 | 58 |
 | hooks/advancedReports | 0 | 0 | 5 | 3 | 1 | 2 |
 | integrations/supabase | 0 | 0 | 21 | 0 | 0 | 0 |
 | lib | 0 | 0 | 73 | 12 | 5 | 2 |
@@ -328,13 +328,13 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14420 nós · 33196 arestas · 983 comunidades · grafo do commit `996a8af6`
-- comunidades maiores: cn (305), card.tsx (194), react (192), vitest (191), contract.ts (160), @tanstack/react-query (149), send-notification/index.ts (140), App.tsx (131), ref_node_url (129), ref_node_fs (127), AppLayout.tsx (120), useAuth (112)
+- 14431 nós · 33232 arestas · 973 comunidades · grafo do commit `60c3f7bd`
+- comunidades maiores: contract.ts (227), card.tsx (218), cn (213), @tanstack/react-query (202), vitest (198), DriverCard.tsx (138), App.tsx (136), lalamove-api/index.ts (135), react (132), ref_node_url (131), types/index.ts (122), Sidebar.tsx (122)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (154)
-- inventario/estado/rotas.json (44)
+- inventario/estado/rotas.json (43)
 - supabase/migrations-ledger.txt (27)
 - supabase/functions/lalamove-api/index.ts (21)
 - src/components/layout/AppLayout.tsx (12)
@@ -439,6 +439,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-19 `60c3f7b` refactor(prefetch): tira o mapa de imports de dentro do usePrefetch e cobre todas as rotas do App (item 605) (#1606)
+- 2026-12-19 `4b9c7b3` refactor(types): deriva Order, Driver e Alert dos tipos gerados do banco (item 228) (#1605)
 - 2026-12-19 `996a8af` feat(edge): disjuntor por integracao e kill-switch por feature flag na Lalamove e no Zapp (item 191) (#1604)
 - 2026-12-19 `0c2b266` test(geo): grava fixtures do Mapbox (busca, rota, matriz, mapa) e testa replay no provider (item 241) (#1603)
 - 2026-12-19 `318cef3` test(lalamove-api): extrai a montagem do corpo de cotacao/pedido para modulo puro e testa byte a byte (item 123) (#1602)
@@ -452,8 +454,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-19 `d38257a` docs(auditoria): fecha item 551, acoes UAPI bloqueadas pelo WAF ja removidas na #1463 (#1592)
 - 2026-12-19 `17b5a3d` feat(lote): progresso e botão Parar durante a abertura das conversas (item 503) (#1590)
 - 2026-12-19 `b00fb76` docs(auditoria): fecha item 435, contatos e motoristas ja paginam por range (#1589)
-- 2026-12-19 `da3bb98` docs(pendencias): tira pedido de apply ja feito do P-15 e fecha o item 429 (#1587)
-- 2026-12-19 `131335b` docs(auditoria): fecha item 448 como nao aplicavel (lote nao tem acao destrutiva) (#1586)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

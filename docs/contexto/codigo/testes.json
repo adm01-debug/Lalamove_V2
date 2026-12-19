@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 627,
+ "total": 628,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 39,
   "edge (deno)": 167,
   "guard (node --test)": 47,
-  "unit (vitest)": 356
+  "unit (vitest)": 357
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 272
+   "arquivos": 273
   },
   {
    "padrao": "supabase/functions/<edge>",
@@ -4024,6 +4024,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/routes/__tests__/prefetchCobertura.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 64,
+   "testa": [
+    "src/routes/pageImports.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/routes/__tests__/rotaAtiva.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 34,
@@ -6051,6 +6060,7 @@
   "src/pages/mapsSettings/constantes.ts": 1,
   "src/pages/profile/AchievementsGallery.tsx": 1,
   "src/pages/reports/useReportData.ts": 1,
+  "src/routes/pageImports.ts": 1,
   "src/routes/route-config.ts": 6,
   "src/services/errorMonitoring.ts": 1,
   "src/services/geoBlocks.ts": 1,

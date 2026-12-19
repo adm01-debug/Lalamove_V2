@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 933,
- "arestas": 3162,
+ "nos": 934,
+ "arestas": 3184,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -213,7 +213,7 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
-   "depende_de": 12,
+   "depende_de": 11,
    "importado_por": 41
   },
   {
@@ -277,6 +277,11 @@
    "importado_por": 3
   },
   {
+   "modulo": "routes",
+   "depende_de": 3,
+   "importado_por": 5
+  },
+  {
    "modulo": "services",
    "depende_de": 3,
    "importado_por": 5
@@ -305,11 +310,6 @@
    "modulo": "pages/drivers",
    "depende_de": 6,
    "importado_por": 1
-  },
-  {
-   "modulo": "routes",
-   "depende_de": 2,
-   "importado_por": 5
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"
