@@ -12,6 +12,7 @@
  */
 
 import { isWhatsAppGroupJid } from "../phone.ts";
+import { CircuitoIntegracao, statusDeQueda } from "../resilienciaIntegracao.ts";
 
 /**
  * Etapa 14: código de erro do provedor -> ação no Lalamove.
@@ -319,6 +320,28 @@ function networkFailure(error: unknown, timeoutMs: number): TextChannelResult {
   };
 }
 
+// Item 191: disjuntor do Zapp. 5 falhas seguidas de indisponibilidade (5xx,
+// 429, rede/timeout) abrem o circuito por 30s: o proximo envio nem tenta o
+// provedor caido e devolve `instance_unavailable` (acao `fallback`).
+const circuitoZapp = new CircuitoIntegracao({ nome: "zapp", limiteFalhas: 5, cooldownMs: 30_000 });
+
+/** So para testes: zera o disjuntor compartilhado entre cenarios. */
+export function resetCircuitoZappParaTestes(): void {
+  circuitoZapp.reset();
+}
+
+function circuitoAberto(): TextChannelResult | null {
+  const decisao = circuitoZapp.decisao();
+  if (decisao.permitido) return null;
+  const segundos = Math.ceil(decisao.esperaMs / 1000);
+  return {
+    success: false,
+    error: `Zapp temporariamente indisponivel (circuito aberto por ${segundos}s)`,
+    errorCode: "instance_unavailable",
+    action: "fallback",
+  };
+}
+
 export function createZappChannel(config: ZappConfig): TextChannel {
   const doFetch = config.fetchImpl ?? fetch;
   const timeoutMs = config.timeoutMs ?? DEFAULT_TIMEOUT_MS;
@@ -328,6 +351,8 @@ export function createZappChannel(config: ZappConfig): TextChannel {
     path: string,
     payload: Record<string, unknown>,
   ): Promise<TextChannelResult> {
+    const bloqueio = circuitoAberto();
+    if (bloqueio) return bloqueio;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
@@ -349,14 +374,17 @@ export function createZappChannel(config: ZappConfig): TextChannel {
       if (!response.ok) {
         // Corpo do erro ajuda o operador a distinguir sessão caída de número
         // inexistente — 401/403 = credencial, 4xx = destinatário.
+        if (statusDeQueda(response.status)) circuitoZapp.registrarFalha(response.status);
         return failureResult(response.status, response.statusText, body);
       }
+      circuitoZapp.registrarSucesso();
 
       const { messageId } = parseZappAccepted(body);
       // Forma de sucesso preservada (`{success:true}`) para não quebrar quem já
       // compara o resultado por igualdade; o id entra só quando o Zapp manda.
       return messageId ? { success: true, providerMessageId: messageId } : { success: true };
     } catch (error) {
+      circuitoZapp.registrarFalha(0);
       return networkFailure(error, timeoutMs);
     } finally {
       clearTimeout(timer);
@@ -378,6 +406,9 @@ export function createZappChannel(config: ZappConfig): TextChannel {
   ): Promise<TextChannelResult | null> {
     const port = config.externalSend;
     if (!port) return null;
+
+    const bloqueio = circuitoAberto();
+    if (bloqueio) return bloqueio;
 
     const isGroup = isWhatsAppGroupJid(formattedDestination);
     // Chave do grupo no cadastro do Zapp: o sufixo `@g.us` é do WhatsApp, não
@@ -442,6 +473,7 @@ export function createZappChannel(config: ZappConfig): TextChannel {
 
       const body = await response.text().catch(() => "");
       if (!response.ok) {
+        if (statusDeQueda(response.status)) circuitoZapp.registrarFalha(response.status);
         // Porta recusou: é veredito, não motivo para tentar outro caminho.
         // 401/403 = segredo errado (give_up + alerta); 5xx = porta fora (retry).
         return failureResult(response.status, response.statusText, body);
@@ -455,6 +487,7 @@ export function createZappChannel(config: ZappConfig): TextChannel {
         return { success: true };
       }
 
+      circuitoZapp.registrarSucesso();
       const results = Array.isArray(parsed.results) ? parsed.results as Array<Record<string, unknown>> : [];
       const sent = results.find((r) => r.status === "sent");
       const duplicate = results.find((r) => r.status === "duplicate");
@@ -472,6 +505,7 @@ export function createZappChannel(config: ZappConfig): TextChannel {
         error: `Zapp external-send-message recusou: ${errorCode}`,
       };
     } catch (error) {
+      circuitoZapp.registrarFalha(0);
       return networkFailure(error, timeoutMs);
     } finally {
       clearTimeout(timer);
