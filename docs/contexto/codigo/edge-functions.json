@@ -38,6 +38,7 @@
   "supabase/functions/_shared/channels/sms.ts",
   "supabase/functions/_shared/channels/whatsapp-test.test.ts",
   "supabase/functions/_shared/channels/whatsapp-test.ts",
+  "supabase/functions/_shared/channels/zapp.circuito.test.ts",
   "supabase/functions/_shared/channels/zapp.test.ts",
   "supabase/functions/_shared/channels/zapp.ts",
   "supabase/functions/_shared/contract-catch-scope.test.ts",
@@ -120,6 +121,9 @@
   "supabase/functions/_shared/request-id.ts",
   "supabase/functions/_shared/resend-key.test.ts",
   "supabase/functions/_shared/resend-key.ts",
+  "supabase/functions/_shared/resilienciaIntegracao.test.ts",
+  "supabase/functions/_shared/resilienciaIntegracao.ts",
+  "supabase/functions/_shared/resilienciaWiring.test.ts",
   "supabase/functions/_shared/risk.test.ts",
   "supabase/functions/_shared/risk.ts",
   "supabase/functions/_shared/schemas.ts",
@@ -857,7 +861,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
    "arquivos": 12,
-   "linhas": 3088,
+   "linhas": 3141,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -911,6 +915,7 @@
     "orderStatus.ts",
     "phone.ts",
     "queryTelemetry.ts",
+    "resilienciaIntegracao.ts",
     "schemas.ts",
     "signature.ts",
     "specialRequests.ts",
@@ -1612,7 +1617,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 9,
-   "linhas": 2517,
+   "linhas": 2546,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1664,6 +1669,7 @@
     "phone.ts",
     "registry.ts",
     "request-id.ts",
+    "resilienciaIntegracao.ts",
     "router.ts",
     "schemas.ts",
     "sms.ts",

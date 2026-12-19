@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (272)",
-   "supabase/functions/<edge> (167)",
+   "supabase/functions/<edge> (170)",
    "co-localizado (*.test) (73)"
   ],
   "edge_functions": "supabase/functions",
@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
+   "feat(edge): disjuntor por integracao e kill-switch por feature flag na Lalamove e no Zapp (item 191) (#1604)",
    "test(geo): grava fixtures do Mapbox (busca, rota, matriz, mapa) e testa replay no provider (item 241) (#1603)",
    "test(lalamove-api): extrai a montagem do corpo de cotacao/pedido para modulo puro e testa byte a byte (item 123) (#1602)",
    "docs(auditoria): fecha itens 176, 188, 194 e 196 no CSV de pendencias (#1601)",
-   "docs(auditoria): fecha itens 651, 652 e 255 com evidencia dos testes E2E e do tempo real (#1599)",
-   "test(e2e): cobre retomada do rascunho do novo pedido apos recarregar (item 651) (#1597)"
+   "docs(auditoria): fecha itens 651, 652 e 255 com evidencia dos testes E2E e do tempo real (#1599)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

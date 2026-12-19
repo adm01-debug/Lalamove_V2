@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "0c2b266eb3701904ed13b4b1c79e207b9cc358ce",
+  "commit": "996a8af6ac93092f7d112145143787c1f99cc42c",
   "branch": "main",
-  "data_commit": "2026-12-19T02:59:01-03:00",
+  "data_commit": "2026-12-19T03:10:46-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "996a8af",
+    "data": "2026-12-19",
+    "assunto": "feat(edge): disjuntor por integracao e kill-switch por feature flag na Lalamove e no Zapp (item 191) (#1604)"
+   },
    {
     "sha": "0c2b266",
     "data": "2026-12-19",
@@ -126,14 +131,9 @@
     "sha": "938eb4f",
     "data": "2026-12-18",
     "assunto": "docs(auditoria): fecha itens ja resolvidos na main e sincroniza o checklist de seguranca (#1573)"
-   },
-   {
-    "sha": "d904549",
-    "data": "2026-12-18",
-    "assunto": "feat(navegacao): suite tablet deterministica e regressao visual de cabecalho e menu (itens 676 e 679) (#1572)"
    }
   ],
-  "arquivos_mudados_7d": 2240,
+  "arquivos_mudados_7d": 2244,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 136
+    "mudancas": 141
    },
    {
     "pasta": "src/components/layout",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 64
+    "mudancas": 65
    },
    {
     "pasta": "src/lib/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "pasta": "supabase/functions/lalamove-webhook",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
@@ -274,15 +274,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 6
    },
    {
     "arquivo": "src/index.css",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 6
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 5
    },
    {
-    "arquivo": "src/components/orders/orderDetail/__tests__/orderDetailSections.test.tsx",
+    "arquivo": "src/components/dashboard/BatchActionsToolbar.tsx",
     "mudancas": 5
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2209,
-  "arquivos_codigo": 1546,
-  "linhas_codigo": 225981,
+  "arquivos_total": 2213,
+  "arquivos_codigo": 1550,
+  "linhas_codigo": 226507,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 624,
+  "testes": 627,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -548,7 +548,7 @@
   },
   "src/components": {
    "arquivos": 381,
-   "linhas": 48448
+   "linhas": 48453
   },
   "src/contracts": {
    "arquivos": 3,
@@ -599,8 +599,8 @@
    "linhas": 817
   },
   "supabase/functions": {
-   "arquivos": 342,
-   "linhas": 55155
+   "arquivos": 346,
+   "linhas": 55676
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -618,11 +618,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 2243
+   "linhas": 2296
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",
-   "linhas": 1892
+   "linhas": 1921
   },
   {
    "arquivo": "supabase/functions/job-worker/index.ts",
@@ -674,7 +674,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/channels/zapp.ts",
-   "linhas": 625
+   "linhas": 659
   },
   {
    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
@@ -758,7 +758,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/channels/zapp.ts",
-   "linha": 131,
+   "linha": 132,
    "tipo": "TODO",
    "texto": "texto sai por ela (`project`, idempotência por"
   },

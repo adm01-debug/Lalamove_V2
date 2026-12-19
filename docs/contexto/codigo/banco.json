@@ -5183,6 +5183,7 @@
    "criada_em": "20260513180430_c3906a74-efff-4053-8845-8bde91f86251.sql",
    "usada_no_front": 1,
    "usada_em_edges": [
+    "_shared",
     "lalamove-webhook"
    ],
    "triggers": [

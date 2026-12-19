@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0c2b266eb3` · branch `main` · 2026-12-19 05:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `996a8af6ac` · branch `main` · 2026-12-19 06:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -204,6 +204,7 @@
 | `STATUS_LIVE` (TS) | ...STATUS_WAITING_DRIVER, ...STATUS_GOING_TO_PICKUP, ...STATUS_PICKED_UP, |  | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | `GEO_PICKUP_STATUSES` (TS) | ...STATUS_WAITING_DRIVER, ...STATUS_GOING_TO_PICKUP |  | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | `GEO_DELIVERY_STATUSES` (TS) | ...STATUS_PICKED_UP, ...STATUS_GOING_TO_PICKUP |  | `supabase/functions/_shared/order-status-vocabulary.ts` |
+| `EstadoCircuito` (TS) | fechado \| aberto \| meia_abertura |  | `supabase/functions/_shared/resilienciaIntegracao.ts` |
 | `RiskLevel` (TS) | LOW \| MEDIUM \| HIGH \| CRITICAL |  | `supabase/functions/_shared/risk.ts` |
 | `ContractName` (TS) | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| passkey-register \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| bitrix24-process-queue \| bitrix24-sync \| bitrix24-spa-sync \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| rotate-tokens \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi \| geo-admin \| login-guard \| web-vitals \| sms-callback \| send-manual-message \| password-reset-request |  | `supabase/functions/_shared/schemas.ts` |
 | `TEMPLATE_VARS` (TS) | "pickup_contact_name", "delivery_contact_name", "driver_name", "driver_plate", "eta_min", "distance_m", "share_link", "order_ref", "pickup_address", "delivery_address", "static_map_url", "action_link", |  | `supabase/functions/_shared/template.ts` |

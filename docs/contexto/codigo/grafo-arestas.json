@@ -3841,7 +3841,8 @@
    "supabase/functions/_shared/channels/zapp.ts"
   ],
   "supabase/functions/_shared/channels/zapp.ts": [
-   "supabase/functions/_shared/phone.ts"
+   "supabase/functions/_shared/phone.ts",
+   "supabase/functions/_shared/resilienciaIntegracao.ts"
   ],
   "supabase/functions/_shared/describe.ts": [
    "supabase/functions/_shared/contract.ts",
@@ -4143,6 +4144,7 @@
    "supabase/functions/_shared/orderStatus.ts",
    "supabase/functions/_shared/phone.ts",
    "supabase/functions/_shared/queryTelemetry.ts",
+   "supabase/functions/_shared/resilienciaIntegracao.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/specialRequests.ts",
    "supabase/functions/_shared/telemetry.ts",
@@ -4368,6 +4370,7 @@
    "supabase/functions/_shared/messaging/router.ts",
    "supabase/functions/_shared/phone.ts",
    "supabase/functions/_shared/request-id.ts",
+   "supabase/functions/_shared/resilienciaIntegracao.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/_shared/template.ts",

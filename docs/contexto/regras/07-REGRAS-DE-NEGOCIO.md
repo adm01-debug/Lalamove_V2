@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0c2b266eb3` · branch `main` · 2026-12-19 05:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `996a8af6ac` · branch `main` · 2026-12-19 06:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -922,6 +922,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `state` | `joined` | compara | `src/hooks/healthChecks.ts` |
 | `state` | `object` | compara | `src/lib/voltaNavegacao.ts` |
 | `state` | `suspended` | compara | `src/utils/alertSounds.ts` |
+| `estado` | `aberto` | escreve | `supabase/functions/_shared/resilienciaIntegracao.ts` |
+| `estado` | `fechado` | escreve | `supabase/functions/_shared/resilienciaIntegracao.ts` |
+| `estado` | `meia_abertura` | escreve | `supabase/functions/_shared/resilienciaIntegracao.ts` |
 | `estado` | `pendente` | compara | `src/components/ui/stepper.tsx` |
 | `sync_status` | `error` | escreve | `supabase/functions/bitrix24-process-queue/index.ts` |
 | `sync_status` | `pending` | escreve, filtra | `src/hooks/healthChecks.ts`<br>`src/hooks/useBitrix24.ts`<br>`supabase/functions/bitrix24-process-queue/concurrency.ts`<br>`supabase/functions/bitrix24-process-queue/index.ts` |
@@ -1049,6 +1052,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | STATUS_LIVE | ...STATUS_WAITING_DRIVER, ...STATUS_GOING_TO_PICKUP, ...STATUS_PICKED_UP, | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | GEO_PICKUP_STATUSES | ...STATUS_WAITING_DRIVER, ...STATUS_GOING_TO_PICKUP | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | GEO_DELIVERY_STATUSES | ...STATUS_PICKED_UP, ...STATUS_GOING_TO_PICKUP | `supabase/functions/_shared/order-status-vocabulary.ts` |
+| EstadoCircuito | fechado \| aberto \| meia_abertura | `supabase/functions/_shared/resilienciaIntegracao.ts` |
 | RiskLevel | LOW \| MEDIUM \| HIGH \| CRITICAL | `supabase/functions/_shared/risk.ts` |
 | ContractName | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| passkey-register \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| bitrix24-process-queue \| bitrix24-sync \| bitrix24-spa-sync \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| rotate-tokens \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi \| geo-admin \| login-guard \| web-vitals \| sms-callback \| send-manual-message \| password-reset-request | `supabase/functions/_shared/schemas.ts` |
 | TEMPLATE_VARS | "pickup_contact_name", "delivery_contact_name", "driver_name", "driver_plate", "eta_min", "distance_m", "share_link", "order_ref", "pickup_address", "delivery_address", "static_map_url", "action_link", | `supabase/functions/_shared/template.ts` |
@@ -2724,7 +2728,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (4253 testes em 526 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4266 testes em 529 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2913,6 +2917,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/rascunhoPedido.test.ts` | 8 | rascunho do novo pedido · grava e devolve o mesmo formulario e as coordenadas · descarta rascunho mais velho que o TTL · descarta rascunho de versao anterior do shape … |
 | `src/pages/__tests__/OrdersPage.estados.test.tsx` | 8 | OrdersPage — estados de carga (etapa 184) · mostra o esqueleto enquanto carrega · mostra  · mostra o estado vazio quando nao ha pedido … |
 | `supabase/functions/_shared/contract.integration.test.ts` | 8 | [I/O] todo contrato do registro tem caso missing e wrongType validos · [I/O][${c.fn}] campo ausente → 422 formato único · [I/O][${c.fn}] tipo incorreto → 422 no campo ${c.wrongTypeField} · [I/O][${c.fn}] compat: v1 e v2 rejeitam o inválido identicamente … |
+| `supabase/functions/_shared/resilienciaIntegracao.test.ts` | 8 | statusDeQueda: 5xx, 429 e rede contam; 4xx de cliente nao · circuito fecha com falhas isoladas e abre apos o limite · circuito aberto bloqueia chamadas ate o cooldown · meia-abertura com sucesso fecha; com falha reabre por outro cooldown … |
 | `supabase/functions/_shared/messaging/bitrix-activity.test.ts` | 8 | evento vira texto legivel e codigo desconhecido nao quebra · mensagem enviada vira atividade de envio com destinatario e previa · mensagem recebida vira resposta recebida e nunca leva selo de falha · status sem entrega aparece no assunto com o codigo do erro … |
 | `supabase/functions/lalamove-webhook/signatureAggregate.test.ts` | 8 | windowStart alinha a janela em multiplos exatos · previousWindowStart devolve a janela anterior · primeira recusa da janela cria a linha com count 1 · recusa seguinte incrementa a contagem da MESMA linha … |
 | `supabase/functions/send-notification/quiet-hours.test.ts` | 8 | [quiet-hours] dentro da janela (10:00 UTC = 07:00 local, início inclusive) · [quiet-hours] 1 min antes do início é fora da janela · [quiet-hours] fim é exclusivo (23:00 UTC = 20:00 local) · [quiet-hours] madrugada (01:00 UTC = 22:00 local do dia anterior) é fora da janela … |
@@ -3027,8 +3032,7 @@ _nenhum item encontrado_
 | `src/components/layout/__tests__/navigation-a11y.test.tsx` | 5 | acessibilidade da navegacao (UX-115) · menu lateral: item ativo marcado com aria-current e categoria alterna aria-expanded · barra inferior: uma unica rota marcada e o botao Mais anuncia aberto/fechado · gaveta mobile: item da rota atual tem aria-current e categorias anunciam estado … |
 | `src/components/map/hooks/__tests__/useMapAlerts.test.ts` | 5 | useMapAlerts · detecta fora de rota via is_on_route=false · registra timestamp de parada e o preserva enquanto continua parado · calcula tendência de ETA (improving / worsening / stable) … |
 | `src/components/orders/newOrder/__tests__/recotacao.test.ts` | 5 | useOrderSubmission — cotacao recotada pela edge (item 99) · preco novo mostra o valor da edge e pede confirmacao de novo · cotacao sem data de validade nao bloqueia o envio localmente · 409 QUOTATION_PRICE_CHANGED chega a tela (o error nao pode ser lancado antes) … |
-| `src/components/orders/orderDetail/aguardandoOperador.test.ts` | 5 | aguardandoOperador (etapa 115) · sem mensagens nenhuma nao sinaliza nada · ultima palavra do motorista sinaliza aguardando operador · depois que a operacao responde o aviso sai do pedido … |
-| … +226 linhas — lista completa em `context.json` | | |
+| … +229 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

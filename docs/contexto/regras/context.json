@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0c2b266eb3701904ed13b4b1c79e207b9cc358ce",
+  "sha": "996a8af6ac93092f7d112145143787c1f99cc42c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 05:59 UTC",
-  "files_total": 2174,
-  "code_files": 1908,
-  "code_lines": 258691
+  "generated_at": "2026-12-19 06:11 UTC",
+  "files_total": 2178,
+  "code_files": 1912,
+  "code_lines": 259217
  },
  "version": "1.3.2",
- "facts_hash": "4819c3c2d38140f6",
+ "facts_hash": "7efb89a50b03d18c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -210,7 +210,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 902,
+   ".ts": 906,
    ".tsx": 498,
    ".sql": 361,
    ".mjs": 140,
@@ -20268,6 +20268,7 @@
      "alert_configurations",
      "alerts",
      "drivers",
+     "feature_flags",
      "job_queue",
      "lalamove_orders",
      "lalamove_stops",
@@ -20565,6 +20566,7 @@
      "alert_configurations",
      "driver_locations",
      "drivers",
+     "feature_flags",
      "geo_defaults",
      "job_queue",
      "lalamove_orders",
@@ -20618,6 +20620,7 @@
      "active_tracking",
      "alerts",
      "drivers",
+     "feature_flags",
      "job_queue",
      "lalamove_orders",
      "lalamove_priority_fee_history",
@@ -21044,6 +21047,7 @@
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
      "drivers",
+     "feature_flags",
      "lalamove_orders",
      "message_templates",
      "messaging_settings",
@@ -21078,6 +21082,7 @@
      "bitrix24_tokens",
      "drivers",
      "ext_colaboradores",
+     "feature_flags",
      "geo_defaults",
      "job_queue",
      "lalamove_orders",
@@ -21243,6 +21248,7 @@
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "alert_configurations",
+     "feature_flags",
      "user_roles"
     ],
     "env": [
@@ -24113,7 +24119,7 @@
   {
    "module": "src/components",
    "files": 381,
-   "lines": 48448,
+   "lines": 48453,
    "tables": [
     "active_tracking",
     "alerts",
@@ -25126,8 +25132,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 342,
-   "lines": 55155,
+   "files": 346,
+   "lines": 55676,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -25224,6 +25230,7 @@
     "queryTelemetry.ts: recordQueryTelemetry",
     "request-id.ts: REQUEST_ID_HEADER, acceptRequestId, requestIdFrom, requestIdDoJob, headersComRequestId",
     "resend-key.ts: resolveResendKey",
+    "resilienciaIntegracao.ts: FLAGS_INTEGRACAO, NomeIntegracao, LeitorFlag, flagPermiteIntegracao, integracaoAtiva, statusDeQueda",
     "risk.ts: RiskLevel, RISK_MEDIUM_FROM, RISK_HIGH_FROM, RISK_CRITICAL_FROM, riskLevelFromScore",
     "schemas.ts: ContractName, CONTRACT_REGISTRY, OPTIONAL_BODY_CONTRACTS, getSchema",
     "specialRequests.ts: SPECIAL_REQUESTS_BY_SERVICE, SERVICE_TYPES, isKnownServiceType, SanitizedSpecialRequests, sanitizeSpecialRequests",
@@ -25234,8 +25241,7 @@
     "sms.ts: TextChannelResult, DeliveryStatus, SmsSendResult, SmsInbound, SmsChannel, toGsm7",
     "whatsapp-test.ts: WhatsAppTestSender, EnvReader, WHATSAPP_TEST_MISSING_CONFIG, whatsAppTestSender",
     "zapp.ts: ErrorAction, ERROR_CODE_ACTIONS, actionForErrorCode, SendOptions, TextChannelResult, TextChannel",
-    "signature.ts: bodyForSignature, canonicalSignatureString, hmacSha256Hex, generateSignature, authorizationHeader",
-    "webhook-payload.ts: normalizeLalamoveV3Payload"
+    "signature.ts: bodyForSignature, canonicalSignatureString, hmacSha256Hex, generateSignature, authorizationHeader"
    ],
    "docs": [
     "alert-rule.ts: alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava.",
@@ -25316,6 +25322,9 @@
     "supabase/functions/_shared/request-id.ts",
     "supabase/functions/_shared/resend-key.test.ts",
     "supabase/functions/_shared/resend-key.ts",
+    "supabase/functions/_shared/resilienciaIntegracao.test.ts",
+    "supabase/functions/_shared/resilienciaIntegracao.ts",
+    "supabase/functions/_shared/resilienciaWiring.test.ts",
     "supabase/functions/_shared/risk.test.ts",
     "supabase/functions/_shared/risk.ts",
     "supabase/functions/_shared/schemas.ts",
@@ -25332,11 +25341,8 @@
     "supabase/functions/_shared/channels/sms.ts",
     "supabase/functions/_shared/channels/whatsapp-test.test.ts",
     "supabase/functions/_shared/channels/whatsapp-test.ts",
-    "supabase/functions/_shared/channels/zapp.test.ts",
-    "supabase/functions/_shared/channels/zapp.ts",
-    "supabase/functions/_shared/lalamove/signature.test.ts",
-    "supabase/functions/_shared/lalamove/signature.ts",
-    "supabase/functions/_shared/lalamove/webhook-payload.ts"
+    "supabase/functions/_shared/channels/zapp.circuito.test.ts",
+    "supabase/functions/_shared/channels/zapp.test.ts"
    ]
   },
   {
@@ -25864,6 +25870,7 @@
    "feature_flags": {
     "select": [
      "src/hooks/useFeatureFlags.ts",
+     "supabase/functions/_shared/resilienciaIntegracao.ts",
      "supabase/functions/lalamove-webhook/featureFlag.ts"
     ]
    },
@@ -30006,6 +30013,11 @@
     "file": "supabase/functions/_shared/order-status-vocabulary.ts",
     "name": "GEO_DELIVERY_STATUSES",
     "values": "...STATUS_PICKED_UP, ...STATUS_GOING_TO_PICKUP"
+   },
+   {
+    "file": "supabase/functions/_shared/resilienciaIntegracao.ts",
+    "name": "EstadoCircuito",
+    "values": "fechado | aberto | meia_abertura"
    },
    {
     "file": "supabase/functions/_shared/risk.ts",
@@ -42681,6 +42693,24 @@
     "file": "supabase/functions/_shared/describe.ts",
     "field": "type",
     "value": "object",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/resilienciaIntegracao.ts",
+    "field": "estado",
+    "value": "fechado",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/resilienciaIntegracao.ts",
+    "field": "estado",
+    "value": "aberto",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/resilienciaIntegracao.ts",
+    "field": "estado",
+    "value": "meia_abertura",
     "kind": "escreve"
    },
    {
@@ -57804,6 +57834,46 @@
     "name": "cofre com valor vazio devolve null"
    },
    {
+    "file": "supabase/functions/_shared/resilienciaIntegracao.test.ts",
+    "name": "statusDeQueda: 5xx, 429 e rede contam; 4xx de cliente nao"
+   },
+   {
+    "file": "supabase/functions/_shared/resilienciaIntegracao.test.ts",
+    "name": "circuito fecha com falhas isoladas e abre apos o limite"
+   },
+   {
+    "file": "supabase/functions/_shared/resilienciaIntegracao.test.ts",
+    "name": "circuito aberto bloqueia chamadas ate o cooldown"
+   },
+   {
+    "file": "supabase/functions/_shared/resilienciaIntegracao.test.ts",
+    "name": "meia-abertura com sucesso fecha; com falha reabre por outro cooldown"
+   },
+   {
+    "file": "supabase/functions/_shared/resilienciaIntegracao.test.ts",
+    "name": "erro de cliente (404/400) nao abre o circuito"
+   },
+   {
+    "file": "supabase/functions/_shared/resilienciaIntegracao.test.ts",
+    "name": "flag ausente ou erro de leitura mantem a integracao ligada"
+   },
+   {
+    "file": "supabase/functions/_shared/resilienciaIntegracao.test.ts",
+    "name": "flag desligada mata a integracao"
+   },
+   {
+    "file": "supabase/functions/_shared/resilienciaIntegracao.test.ts",
+    "name": "leitura que lanca excecao nao desliga a integracao"
+   },
+   {
+    "file": "supabase/functions/_shared/resilienciaWiring.test.ts",
+    "name": "lalamove-api: usa disjuntor e kill-switch antes de chamar o provedor"
+   },
+   {
+    "file": "supabase/functions/_shared/resilienciaWiring.test.ts",
+    "name": "send-notification: kill-switch do Zapp desliga o canal antes de montar"
+   },
+   {
     "file": "supabase/functions/_shared/risk.test.ts",
     "name": "cortes de risco batem com docs/agentes/regras-dominio.md"
    },
@@ -57974,6 +58044,18 @@
    {
     "file": "supabase/functions/_shared/channels/whatsapp-test.test.ts",
     "name": "teste whatsapp: numero vazio no Evolution nao chama a rede"
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.circuito.test.ts",
+    "name": "zapp: circuito abre apos 5 falhas seguidas e para de chamar o provedor"
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.circuito.test.ts",
+    "name": "zapp: sucesso zera as falhas e erro de cliente (404) nao abre o circuito"
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.circuito.test.ts",
+    "name": "zapp: falha de rede conta para o disjuntor"
    },
    {
     "file": "supabase/functions/_shared/channels/zapp.test.ts",
@@ -70166,6 +70248,15 @@
     "estado": {
      "pendente": [
       "compara:src/components/ui/stepper.tsx"
+     ],
+     "fechado": [
+      "escreve:supabase/functions/_shared/resilienciaIntegracao.ts"
+     ],
+     "aberto": [
+      "escreve:supabase/functions/_shared/resilienciaIntegracao.ts"
+     ],
+     "meia_abertura": [
+      "escreve:supabase/functions/_shared/resilienciaIntegracao.ts"
      ]
     },
     "sync_status": {
@@ -85069,7 +85160,7 @@
   },
   "src/components/dashboard/BatchActionsToolbar.tsx": {
    "path": "src/components/dashboard/BatchActionsToolbar.tsx",
-   "lines": 315,
+   "lines": 320,
    "exports": [
     "function BatchActionsToolbar"
    ],
@@ -106815,6 +106906,84 @@
    ],
    "doc": "Chave do Resend: secret da edge primeiro, cofre `edge_secrets` depois. O secret e o caminho normal. O cofre existe para a chave poder ser cadastrada pelo painel (a migration `20261231180000_edge_secrets_resend.sql` cria a tabela e a RPC `edge_secret`). Devolver `null` mantem a borda honesta: sem cha …"
   },
+  "supabase/functions/_shared/resilienciaIntegracao.test.ts": {
+   "path": "supabase/functions/_shared/resilienciaIntegracao.test.ts",
+   "lines": 145,
+   "is_test": true,
+   "errors": [
+    "db fora"
+   ],
+   "tests": [
+    "statusDeQueda: 5xx, 429 e rede contam; 4xx de cliente nao",
+    "circuito fecha com falhas isoladas e abre apos o limite",
+    "circuito aberto bloqueia chamadas ate o cooldown",
+    "meia-abertura com sucesso fecha; com falha reabre por outro cooldown",
+    "erro de cliente (404/400) nao abre o circuito",
+    "flag ausente ou erro de leitura mantem a integracao ligada",
+    "flag desligada mata a integracao",
+    "leitura que lanca excecao nao desliga a integracao"
+   ]
+  },
+  "supabase/functions/_shared/resilienciaIntegracao.ts": {
+   "path": "supabase/functions/_shared/resilienciaIntegracao.ts",
+   "lines": 136,
+   "exports": [
+    "const FLAGS_INTEGRACAO",
+    "type NomeIntegracao",
+    "interface LeitorFlag",
+    "function flagPermiteIntegracao",
+    "function integracaoAtiva",
+    "function statusDeQueda",
+    "type EstadoCircuito",
+    "interface DecisaoCircuito",
+    "interface OpcoesCircuito",
+    "class CircuitoIntegracao"
+   ],
+   "tables": [
+    {
+     "table": "feature_flags",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "feature_flags": [
+     "is_enabled",
+     "name"
+    ]
+   },
+   "enums": [
+    {
+     "name": "EstadoCircuito",
+     "values": "fechado | aberto | meia_abertura"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "estado",
+     "value": "fechado",
+     "kind": "escreve"
+    },
+    {
+     "field": "estado",
+     "value": "aberto",
+     "kind": "escreve"
+    },
+    {
+     "field": "estado",
+     "value": "meia_abertura",
+     "kind": "escreve"
+    }
+   ]
+  },
+  "supabase/functions/_shared/resilienciaWiring.test.ts": {
+   "path": "supabase/functions/_shared/resilienciaWiring.test.ts",
+   "lines": 29,
+   "is_test": true,
+   "tests": [
+    "lalamove-api: usa disjuntor e kill-switch antes de chamar o provedor",
+    "send-notification: kill-switch do Zapp desliga o canal antes de montar"
+   ]
+  },
   "supabase/functions/_shared/risk.test.ts": {
    "path": "supabase/functions/_shared/risk.test.ts",
    "lines": 18,
@@ -107373,6 +107542,16 @@
    ],
    "doc": "Remetente de WhatsApp do botao \"enviar teste\" do painel de mensageria. Espelha a ordem do despacho real (`send-notification`): Zapp quando `ZAPP_API_URL`/`ZAPP_API_KEY` existem, senao Evolution. Antes disso o teste falava so Evolution, entao com o motor configurado no Zapp o operador recebia \"EVOLUT …"
   },
+  "supabase/functions/_shared/channels/zapp.circuito.test.ts": {
+   "path": "supabase/functions/_shared/channels/zapp.circuito.test.ts",
+   "lines": 95,
+   "is_test": true,
+   "tests": [
+    "zapp: circuito abre apos 5 falhas seguidas e para de chamar o provedor",
+    "zapp: sucesso zera as falhas e erro de cliente (404) nao abre o circuito",
+    "zapp: falha de rede conta para o disjuntor"
+   ]
+  },
   "supabase/functions/_shared/channels/zapp.test.ts": {
    "path": "supabase/functions/_shared/channels/zapp.test.ts",
    "lines": 605,
@@ -107422,7 +107601,7 @@
   },
   "supabase/functions/_shared/channels/zapp.ts": {
    "path": "supabase/functions/_shared/channels/zapp.ts",
-   "lines": 625,
+   "lines": 659,
    "exports": [
     "type ErrorAction",
     "const ERROR_CODE_ACTIONS",
@@ -107437,6 +107616,7 @@
     "function correlationFields",
     "function parseZappAccepted",
     "function errorCodeFromResponse",
+    "function resetCircuitoZappParaTestes",
     "function createZappChannel",
     "function zappChannelFromEnv"
    ],
@@ -112244,7 +112424,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 2243,
+   "lines": 2296,
    "exports": [
     "function fetchComTimeout",
     "const CHANGE_DRIVER_REASONS"
@@ -115343,7 +115523,7 @@
   },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 1892,
+   "lines": 1921,
    "tables": [
     {
      "table": "lalamove_orders",
@@ -118751,10 +118931,26 @@
   }
  },
  "git": {
-  "sha": "0c2b266eb3701904ed13b4b1c79e207b9cc358ce",
+  "sha": "996a8af6ac93092f7d112145143787c1f99cc42c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "996a8af",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "feat(edge): disjuntor por integracao e kill-switch por feature flag na Lalamove e no Zapp (item 191) (#1604)",
+    "files": [
+     "src/components/dashboard/BatchActionsToolbar.tsx",
+     "supabase/functions/_shared/channels/zapp.circuito.test.ts",
+     "supabase/functions/_shared/channels/zapp.ts",
+     "supabase/functions/_shared/resilienciaIntegracao.test.ts",
+     "supabase/functions/_shared/resilienciaIntegracao.ts",
+     "supabase/functions/_shared/resilienciaWiring.test.ts",
+     "supabase/functions/lalamove-api/index.ts",
+     "supabase/functions/send-notification/index.ts"
+    ]
+   },
    {
     "sha": "0c2b266",
     "date": "2026-12-19",
@@ -119130,21 +119326,20 @@
      "src/components/layout/Sidebar.tsx",
      "src/components/layout/__tests__/indicador-ativo-ux084.test.tsx"
     ]
-   },
-   {
-    "sha": "78b8c23",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): marca itens 628-658 resolvidos com a PR de cada um (#1568)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    23
+    22
+   ],
+   [
+    "src/components/dashboard/BatchActionsToolbar.tsx",
+    2
+   ],
+   [
+    "supabase/functions/lalamove-api/index.ts",
+    2
    ],
    [
     "src/components/layout/__tests__/AppLayout.foco-gaveta.test.tsx",
@@ -119171,6 +119366,30 @@
     2
    ],
    [
+    "supabase/functions/_shared/channels/zapp.circuito.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/channels/zapp.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/resilienciaIntegracao.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/resilienciaIntegracao.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/resilienciaWiring.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/send-notification/index.ts",
+    1
+   ],
+   [
     "supabase/functions/geo-gateway/mapbox.fixtures.test.ts",
     1
    ],
@@ -119188,38 +119407,6 @@
    ],
    [
     "supabase/functions/geo-gateway/providers/__fixtures__/mapbox/searchbox-suggest.json",
-    1
-   ],
-   [
-    "supabase/functions/geo-gateway/providers/__fixtures__/mapbox/static-map.png",
-    1
-   ],
-   [
-    "supabase/functions/lalamove-api/corpoRequisicao.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/lalamove-api/corpoRequisicao.ts",
-    1
-   ],
-   [
-    "supabase/functions/lalamove-api/index.ts",
-    1
-   ],
-   [
-    "e2e/fluxo-pedidos.e2e.ts",
-    1
-   ],
-   [
-    "performance-budget.json",
-    1
-   ],
-   [
-    "src/components/layout/AppLayout.tsx",
-    1
-   ],
-   [
-    "src/components/layout/__tests__/MobileSidebar.teclado.test.tsx",
     1
    ]
   ]
