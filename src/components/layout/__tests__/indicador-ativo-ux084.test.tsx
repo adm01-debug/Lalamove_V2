@@ -23,7 +23,7 @@ vi.mock('@/hooks/useSidebarCounts', () => ({
     refetchCounts: vi.fn(),
   }),
 }));
-vi.mock('@/hooks/useRealtimeSubscriptions', () => ({ useSidebarCountsRealtime: () => {} }));
+vi.mock('@/hooks/useRealtimeSubscriptions', () => ({ useSidebarCountsRealtime: () => {}, useOrdersRealtime: () => {} }));
 
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Sidebar } from '@/components/layout/Sidebar';

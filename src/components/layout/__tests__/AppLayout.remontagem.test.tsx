@@ -34,6 +34,7 @@ vi.mock('@/hooks/useAuth', () => ({
 vi.mock('@/hooks/usePermissions', () => ({
   usePermissions: () => ({ userRoles: [{ role: 'admin', is_active: true }] }),
 }));
+vi.mock('@/hooks/useRealtimeSubscriptions', () => ({ useOrdersRealtime: () => {} }));
 vi.mock('@/hooks/useActiveAlerts', () => ({
   useActiveAlerts: () => ({ data: [] }),
   useAlertsRealtimeSubscription: () => {},

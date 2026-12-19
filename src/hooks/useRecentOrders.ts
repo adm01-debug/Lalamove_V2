@@ -8,6 +8,13 @@ import { buildOrdersFilter } from '@/lib/orderSearch';
 type OrderStatusFilter = OrderStatus | 'ALL';
 
 const PAGE_SIZE = 20;
+
+/**
+ * Item 255: a atualizacao imediata vem do realtime (`useOrdersRealtime`, em
+ * useRealtimeSubscriptions). Este intervalo longo e so a rede de seguranca
+ * para quando o canal estiver indisponivel.
+ */
+export const PEDIDOS_FALLBACK_MS = 5 * 60_000;
 /** Tamanhos oferecidos no seletor da lista de pedidos. */
 export const PAGE_SIZE_OPTIONS = [25, 50, 100] as const;
 export type PageSize = typeof PAGE_SIZE | (typeof PAGE_SIZE_OPTIONS)[number];
@@ -222,7 +229,7 @@ export function useOrderStats(status?: OrderStatusFilter, query?: string) {
     queryKey: ['order-stats', status, query],
     queryFn: () => fetchOrderStats(status, query),
     placeholderData: keepPreviousData,
-    refetchInterval: 30000,
+    refetchInterval: PEDIDOS_FALLBACK_MS,
     refetchIntervalInBackground: false,
     staleTime: 10000,
   });
@@ -285,7 +292,7 @@ export function useRecentOrders(
     queryKey: ['recent-orders', page, status, query, pageSize],
     queryFn: () => fetchOrders(page, status, query, pageSize),
     placeholderData: keepPreviousData,
-    refetchInterval: 30000,
+    refetchInterval: PEDIDOS_FALLBACK_MS,
     refetchIntervalInBackground: false,
     staleTime: 10000,
   });

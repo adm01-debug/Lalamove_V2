@@ -19,6 +19,7 @@ import { useSincroniaEntreAbas } from '@/hooks/useSincroniaEntreAbas';
 import { FloatingActionButton, FloatingActionButtonRef } from '@/components/ui/floating-action-button';
 import { KeyboardShortcutsModal } from '@/components/ui/keyboard-shortcuts-modal';
 import { useActiveAlerts, useAlertsRealtimeSubscription } from '@/hooks/useActiveAlerts';
+import { useOrdersRealtime } from '@/hooks/useRealtimeSubscriptions';
 import { useApprovalStats } from '@/hooks/usePendingApprovals';
 import { enableAudioOnInteraction } from '@/utils/alertSounds';
 import { toast } from 'sonner';
@@ -88,6 +89,7 @@ function AppLayoutInterno() {
   // Unico assinante de alertas em tempo real: mantem o canal mesmo quando
   // outras telas que leem alertas desmontam.
   useAlertsRealtimeSubscription(Boolean(user));
+  useOrdersRealtime(Boolean(user));
   const { data: approvalStats } = useApprovalStats();
 
   // Count critical/unread alerts
