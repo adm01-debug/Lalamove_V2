@@ -95,6 +95,9 @@ Migrations: `20261121194500_geo_jobs_scheduler.sql`, `20261122130100_geo_foundat
 | `cleanup-old-cron-logs` | `15 4 * * 0` | domingo 04:15 | `public.cleanup_old_cron_logs()` — `cron_job_logs` com mais de 30 dias (jobid 5) |
 | `notification_messages_scrub_bodies` | `25 4 * * *` | diário 04:25 | `public.notification_messages_scrub_bodies(90)` — corpo das mensagens com mais de 90 dias (jobid 30) |
 | `web-vitals-retencao` | `30 4 * * *` | diário 04:30 | `public.limpar_web_vitals_antigas()` — beacons de Web Vitals com mais de 90 dias (jobid 56) |
+| `web-vitals-retencao` | `30 4 * * *` | diário 04:30 | `public.limpar_web_vitals_antigas()` — beacons de Web Vitals com mais de 90 dias (jobid 56) |
+| `ui-navigation-retencao` | `40 4 * * *` | diário 04:40 | `public.limpar_eventos_de_navegacao_antigos()` — eventos de navegação (`ui_navigation_events`) com mais de 90 dias (item 166) |
+
 
 `cleanup-old-jobs` (`0 3 * * *`, "jobs antigos da fila") **não existe** em
 `cron.job`; a rotina real é `cleanup-old-job-queue` (`20 3 * * *`, jobid 69),
