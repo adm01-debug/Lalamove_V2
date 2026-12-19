@@ -59,7 +59,7 @@ Consequências práticas, não teóricas:
 
 ## Workflows
 
-Há **9** arquivos em `.github/workflows/` (mais os workflows dinâmicos do GitHub: Dependabot,
+Há **10** arquivos em `.github/workflows/` (mais os workflows dinâmicos do GitHub: Dependabot,
 Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 
 | Workflow | `name:` | Gatilho |
@@ -73,6 +73,7 @@ Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 | `e2e-autenticado.yml` | `E2E autenticado por papel` | `push` em `main` + `workflow_dispatch` — roda o RBAC autenticado, onde o secret `E2E_*` é permitido |
 | `backup-diario.yml` | `Backup diario do banco` | `schedule` (diário 05:17 UTC) + `workflow_dispatch` — `pg_dump` de `public` para artefato do GitHub usando `SUPABASE_DB_URL`; sem o secret sai verde com aviso |
 | `restore-drill.yml` | `Restore drill mensal` | `schedule` (dia 1, 05:47 UTC) + `workflow_dispatch` — restaura o último artefato `backup-banco` num Postgres descartável e compara contagem por tabela |
+| `kpi-actions.yml` | `KPI do GitHub Actions (semanal)` | `schedule` (segunda 08:23 UTC) + `workflow_dispatch` — publica o KPI de uso do Actions no resumo e na issue rotativa `[kpi-actions]` |
 
 | Job | `name:` | O que roda | Depende de | Required |
 |---|---|---|---|---|
@@ -80,13 +81,13 @@ Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 | `test` | (id) | `npx vitest run --reporter=verbose` | `lint-and-typecheck` | sim |
 | `e2e` | `E2E (Playwright)` | Playwright chromium com `VITE_SUPABASE_*` dos secrets; sobe artifact `playwright-report` | `lint-and-typecheck` | sim |
 | `build` | (id) | `npm run build` **uma vez por run** e publica o `dist/` no artifact `dist-build` (retenção de 1 dia), que `guards-qualidade` e `guards-seguranca` baixam | `test`, `contract-tests` | sim |
-| `guard-agents-md` | `Guarda AGENTS.md / docs/agentes` | `node scripts/ci/check-agents-md-integrity.mjs` | — | sim |
+| `guard-agents-md` | `Guarda AGENTS.md / docs/agentes` | `check-agents-md-integrity`, `render-workflow-docs --check`, `commit-msg-lint` no título do PR, guardas offline do banco (`check-migration-drift`, `check-realtime-subscriptions`, `supabase-usage-guard`), self-test do baseline Vercel, testes unitários da CI e `check-test-inventory` | — | sim |
 | `guards-seguranca` | `Guardas de seguranca (bundle, e2e, edge, workflow)` | `check-bundle-secrets`, `check-e2e-artifact-secrets`, `check-edge-error-exposure`, `check-pr-workflow-secrets` | `build` | — |
 | `guards-perimetro` | `Guardas de perimetro (pins, invariantes, matriz edge, settings)` | `check-workflow-pins(+resolvem)`, `workflow-invariants`, `gerar-matriz-edge-tabela --check`, `github-settings-guard` | — | não |
 | `guards-qualidade` | `Guardas de qualidade (lint, tipos, a11y, i18n, bundle)` | `lint-ratchet`, `typecheck-ratchet`, `implicit-any-ratchet`, `a11y-button-name-ratchet`, `check-i18n-parity`, `bundle-budget`, `check-edge-contracts`, `check-test-inventory` | `build` | — |
 | `migrations-gate` | `Migrations da PR ja estao em producao` | confere o `supabase/migrations-ledger.txt` contra os arquivos da PR | — | não |
 | `security` | (id) | `npm audit --audit-level=critical` | — | sim |
-| `contract-tests` | `Deno Contract Tests` | `deno test` em `_shared/contract.test.ts` + `lalamove-webhook/security.test.ts` | — | sim |
+| `contract-tests` | `Deno Contract Tests` | `contrato-zapp.mjs` + `deno test --allow-all --no-check` em **todos** os `supabase/functions/**/*.test.ts` (exceto os 2 de integracao, que rodam em `edge-integration-tests`); Deno `v2.x` | — | sim |
 | `sql-geo-tests` | `SQL Geo Trigger Tests` | testes SQL de trigger geo contra o banco | — | sim |
 | `geo-sql-tests` | `Geo geometry SQL tests` | testes SQL de geometria geo | `lint-and-typecheck` | sim |
 | `geo-trigger-sql-tests` | `Geo trigger SQL tests` | testes SQL de trigger geo | `lint-and-typecheck` | sim |

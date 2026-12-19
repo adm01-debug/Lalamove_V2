@@ -206,9 +206,21 @@ import {
   XCircle as XCircleReal,
   Zap as ZapReal
 } from "lucide-react/dist/esm/lucide-react.js";
-import type { LucideIcon } from "lucide-react";
-
+// Reexporta o resto do pacote (so componentes e utilitarios de icone, nao ha
+// outro tipo de export no modulo real).
+// eslint-disable-next-line react-refresh/only-export-components
 export * from "lucide-react/dist/esm/lucide-react.js";
+
+// O lucide-react 0.462 nao exporta `LucideIcon` (o `.d.ts` declara o tipo sem
+// exportar). Quem importa o tipo continua apontando para `lucide-react`, que
+// o tsconfig resolve para este modulo.
+export interface LucideProps extends Partial<React.SVGProps<SVGSVGElement>> {
+  size?: string | number;
+  absoluteStrokeWidth?: boolean;
+}
+export type LucideIcon = React.ForwardRefExoticComponent<
+  Omit<LucideProps, "ref"> & React.RefAttributes<SVGSVGElement>
+>;
 
 /** Um icone so e decorativo quando nao carrega rotulo proprio. */
 function decorar(Icone: LucideIcon): LucideIcon {

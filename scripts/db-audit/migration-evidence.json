@@ -11,6 +11,15 @@
       "justification": "Versao aplicada direto no banco, sem arquivo no repo na epoca. O ledger nao guardou statements e o objeto entity_versions nao existe em producao: o arquivo fica como stub inerte."
     },
     {
+      "version": "20250102000001",
+      "filename": "20250102000001_saved_filters.sql",
+      "ledger_name": "saved_filters",
+      "kind": "ledger-only/comment-only",
+      "file_sha256": "d829397c146b667462b04ee6d263b7ec3463bc4706f1b9e22891e4bfa08dab31",
+      "ledger_statements_sha256": "e55042bc47cfa28497cf823a8eb1fcfa9180e9cddb8f7547f5abe76a9fe32a29",
+      "justification": "Duplicata da 20241231000000_saved_filters.sql: as duas criavam a mesma tabela com DDL divergente (user_id nullable, trigger de padrao unico ausente). O SQL original ficou em _superseded/ e o arquivo ativo virou stub inerte; a tabela nao existe em producao (docs/MIGRATION_RECONCILIATION_2026-11.md)."
+    },
+    {
       "version": "20250102000002",
       "filename": "20250102000002_cache_system_complete.sql",
       "ledger_name": "cache_system_complete",

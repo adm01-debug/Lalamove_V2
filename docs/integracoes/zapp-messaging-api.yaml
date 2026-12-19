@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zapp Messaging API
-  version: 1.0.0
+  version: '1'
   license:
     name: Proprietary - uso interno Promo Brindes
     identifier: LicenseRef-Proprietary
@@ -17,6 +17,7 @@ info:
     | `supabase/functions/zapp-callback/payload.ts` | eventos de callback aceitos, status, codigos de erro e acao no Lalamove |
     | `supabase/functions/zapp-callback/security.ts` | assinatura `t=...,v1=...` com janela anti-replay de 5 min |
     | `supabase/functions/_shared/channels/zapp.ts` (`errorCodeFromResponse`) | traducao status HTTP -> codigo canonico |
+    | `supabase/functions/_shared/channels/zapp.ts` (`API_VERSION`), `zapp-callback/index.ts` | header `X-Api-Version` enviado no envio e ecoado no callback (etapa 18) |
 
     Regra do contrato: os caminhos `/messages/send-text` e `/messages/send-media`
     ja existem e nao podem mudar de forma. Endpoints novos entram ao lado deles.
@@ -42,6 +43,8 @@ paths:
     post:
       tags: [envio]
       operationId: sendText
+      parameters:
+        - $ref: '#/components/parameters/VersaoDaApi'
       summary: Envia texto
       description: |
         Chamado por `createZappChannel().sendText()` em
@@ -93,6 +96,8 @@ paths:
     post:
       tags: [envio]
       operationId: sendMedia
+      parameters:
+        - $ref: '#/components/parameters/VersaoDaApi'
       summary: Envia imagem
       description: |
         Chamado por `sendMedia()`. Hoje o Lalamove so envia **data URL de
@@ -147,6 +152,8 @@ paths:
     post:
       tags: [envio]
       operationId: sendLocation
+      parameters:
+        - $ref: '#/components/parameters/VersaoDaApi'
       summary: Envia localizacao
       description: Etapa 42. Pin abre no Maps/Waze do aparelho.
       requestBody:
@@ -183,6 +190,8 @@ paths:
     post:
       tags: [envio]
       operationId: sendContact
+      parameters:
+        - $ref: '#/components/parameters/VersaoDaApi'
       summary: Envia cartao de contato
       description: Etapa 43. Cartao do responsavel pela coleta.
       requestBody:
@@ -211,6 +220,8 @@ paths:
     post:
       tags: [envio]
       operationId: sendChoice
+      parameters:
+        - $ref: '#/components/parameters/VersaoDaApi'
       summary: Envia pergunta com opcoes
       description: |
         Etapa 44 (decisao Z7): o texto **sempre** traz "responda 1, 2 ou 3";
@@ -294,6 +305,8 @@ paths:
       operationId: health
       summary: Saude da conexao de logistica
       description: Etapa 50. Estado da conexao de logistica e fila pendente do cliente.
+      parameters:
+        - $ref: '#/components/parameters/VersaoDaApi'
       responses:
         '200':
           description: Estado
@@ -328,6 +341,7 @@ webhooks:
         `error_code` nunca carrega corpo do provedor (etapa 55).
       parameters:
         - $ref: '#/components/parameters/Assinatura'
+        - $ref: '#/components/parameters/VersaoDaApi'
       requestBody:
         required: true
         content:
@@ -379,6 +393,7 @@ webhooks:
       summary: Callback de resposta do motorista (etapas 16 e 63)
       parameters:
         - $ref: '#/components/parameters/Assinatura'
+        - $ref: '#/components/parameters/VersaoDaApi'
       requestBody:
         required: true
         content:
@@ -428,6 +443,7 @@ webhooks:
       summary: Resposta humana do operador (etapa 68)
       parameters:
         - $ref: '#/components/parameters/Assinatura'
+        - $ref: '#/components/parameters/VersaoDaApi'
       requestBody:
         required: true
         content:
@@ -464,6 +480,7 @@ webhooks:
         tem precedencia no alerta por ser a causa raiz.
       parameters:
         - $ref: '#/components/parameters/Assinatura'
+        - $ref: '#/components/parameters/VersaoDaApi'
       requestBody:
         required: true
         content:
@@ -505,6 +522,7 @@ webhooks:
         Telefone duplicado e sucesso: o estado desejado ja vale.
       parameters:
         - $ref: '#/components/parameters/Assinatura'
+        - $ref: '#/components/parameters/VersaoDaApi'
       requestBody:
         required: true
         content:
@@ -545,6 +563,19 @@ components:
         Escopos exigidos: `messages:send` nas rotas de envio, `health:read` em
         `/health`.
   parameters:
+    VersaoDaApi:
+      name: X-Api-Version
+      in: header
+      required: false
+      schema:
+        type: string
+        enum: ['1']
+        default: '1'
+      description: |
+        Versao do contrato, inteiro em texto (`1`). Opcional: ausente equivale a
+        `1`. Mudanca incompativel so entra em versao nova, nunca no mesmo numero.
+        O Lalamove manda `X-Api-Version: 1` em todo envio do canal
+        (`_shared/channels/zapp.ts`) e `zapp-callback` ecoa o mesmo numero.
     Assinatura:
       name: X-Zapp-Signature
       in: header

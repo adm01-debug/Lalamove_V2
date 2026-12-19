@@ -1,3 +1,4 @@
+import "@testing-library/jest-dom/vitest";
 import { render, screen } from "@testing-library/react";
 import { AlertTriangle, CheckCircle2, Loader2 } from "lucide-react";
 import { describe, expect, it } from "vitest";

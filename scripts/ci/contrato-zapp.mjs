@@ -14,6 +14,7 @@
  *  C5 â€” `x-http-status-map` no YAML == switch de `errorCodeFromResponse`
  *  C6 â€” todo webhook declara `required: [event, data]` (o envelope da etapa 16)
  *  C7 â€” SHA-256 do YAML bate com CONTRATO_SHA256
+ *  C8 â€” `info.version` do YAML == `X-Api-Version` do canal e do callback (etapa 18)
  *
  * C7 e o que trava a copia do outro lado: o hash publicado e o que o Zapp fixa
  * no CI dele. Mudar o contrato exige (a) bumpar o hash aqui, (b) avisar o lado
@@ -30,12 +31,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 export const CONTRATO_PATH = 'docs/integracoes/zapp-messaging-api.yaml';
 export const PAYLOAD_PATH = 'supabase/functions/zapp-callback/payload.ts';
 export const CANAIS_PATH = 'supabase/functions/_shared/channels/zapp.ts';
+export const CALLBACK_PATH = 'supabase/functions/zapp-callback/index.ts';
 
 /**
  * SHA-256 do YAML publicado. Mudou o contrato -> atualize aqui E avise o lado
  * Zapp; os dois repos fixam o mesmo numero.
  */
-export const CONTRATO_SHA256 = 'fb7250b61477ccbc1cf6843d14f143b6097fb4687083990faf027f4284391746';
+export const CONTRATO_SHA256 = '465c2adc9318046ba7faaecc6dbb56911a8890ff73384b6a4c46af67edb22d17';
 
 /** Valor usado quando o pin ainda nao existe (gera o numero) ou em teste. */
 export const SENTINELA_SEM_PIN = '__HASH__';
@@ -108,6 +110,26 @@ export function parseMapaDeStatusHttp(canais) {
   return saida;
 }
 
+/** `info.version` do YAML — o numero que o header `X-Api-Version` carrega. */
+export function parseVersaoDoYaml(texto) {
+  const info = texto.match(/^info:\n([\s\S]*?)(?=^[a-z])/mu);
+  if (!info) return '';
+  const versao = info[1].match(/^ {2}version:\s*'?"?([\w.-]+)'?"?\s*$/mu);
+  return versao ? versao[1] : '';
+}
+
+/** `export const API_VERSION = "1";` do canal (envio). */
+export function parseVersaoDoCanal(canais) {
+  const m = canais.match(/export const API_VERSION\s*=\s*["']([\w.-]+)["']/u);
+  return m ? m[1] : '';
+}
+
+/** `export const API_VERSION = 1;` do callback (recebimento). */
+export function parseVersaoDoCallback(callback) {
+  const m = callback.match(/export const API_VERSION\s*=\s*["']?([\w.-]+)["']?/u);
+  return m ? m[1] : '';
+}
+
 export function sha256(texto) {
   return createHash('sha256').update(texto, 'utf8').digest('hex');
 }
@@ -117,7 +139,7 @@ function iguais(a, b) {
 }
 
 /** Compara os dois lados e devolve os problemas encontrados. */
-export function compararContrato({ yaml, payload, canais, shaEsperado = CONTRATO_SHA256 }) {
+export function compararContrato({ yaml, payload, canais, callback = '', shaEsperado = CONTRATO_SHA256 }) {
   const problemas = [];
   const yamlEventos = parseEventosDoYaml(yaml);
   const yamlStatus = parseEnumDoSchema(yaml, 'Status');
@@ -161,6 +183,20 @@ export function compararContrato({ yaml, payload, canais, shaEsperado = CONTRATO
   if (shaEsperado !== SENTINELA_SEM_PIN && sha !== shaEsperado) {
     problemas.push(`C7 hash do contrato: YAML ${sha} != fixado ${shaEsperado} â€” bumpe CONTRATO_SHA256 e avise o lado Zapp`);
   }
+  // C8: versão do contrato. O header `X-Api-Version` que o Lalamove envia tem
+  // que ser o mesmo número publicado no YAML, e o callback ecoa o mesmo.
+  const yamlVersao = parseVersaoDoYaml(yaml);
+  const canalVersao = parseVersaoDoCanal(canais);
+  const callbackVersao = callback ? parseVersaoDoCallback(callback) : canalVersao;
+  if (!yamlVersao) {
+    problemas.push('C8 versao: YAML sem info.version');
+  }
+  if (canalVersao !== yamlVersao) {
+    problemas.push(`C8 versao: X-Api-Version do canal "${canalVersao}" != info.version "${yamlVersao}"`);
+  }
+  if (callbackVersao !== yamlVersao) {
+    problemas.push(`C8 versao: X-Api-Version do callback "${callbackVersao}" != info.version "${yamlVersao}"`);
+  }
   return problemas;
 }
 
@@ -170,6 +206,7 @@ function principal() {
     yaml: ler(CONTRATO_PATH),
     payload: ler(PAYLOAD_PATH),
     canais: ler(CANAIS_PATH),
+    callback: ler(CALLBACK_PATH),
   });
   if (process.argv.includes('--verbose')) {
     console.log(`contrato ${CONTRATO_PATH} sha256=${sha256(ler(CONTRATO_PATH))}`);
