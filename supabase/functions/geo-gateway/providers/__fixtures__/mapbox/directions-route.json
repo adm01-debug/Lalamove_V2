@@ -1,0 +1,36 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "geometry": "~dboo@~qh~|AnpI_tU~yMw~h@",
+      "distance": 4123.7,
+      "duration": 612.4,
+      "legs": [
+        {
+          "distance": 2100.2,
+          "duration": 300.6,
+          "summary": "Rua XV de Novembro"
+        },
+        {
+          "distance": 2023.5,
+          "duration": 311.8,
+          "summary": "Avenida Sete de Setembro"
+        }
+      ]
+    }
+  ],
+  "waypoints": [
+    {
+      "name": "Rua XV de Novembro",
+      "distance": 0.0
+    },
+    {
+      "name": "Avenida Sete de Setembro",
+      "distance": 0.0
+    },
+    {
+      "name": "Rua Marechal Deodoro",
+      "distance": 0.0
+    }
+  ]
+}
