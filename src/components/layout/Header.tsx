@@ -82,7 +82,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
                 className="md:hidden h-11 w-11 shrink-0"
                 aria-label="Abrir menu"
               >
-                <Menu className="w-5 h-5" />
+                <Menu aria-hidden="true" className="w-5 h-5" />
               </Button>
             )}
           <div className="flex items-center gap-2 md:gap-3 min-w-0 animate-fade-in">
@@ -113,11 +113,11 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
               >
                 <div key={mode} className="animate-scale-in">
                     {mode === 'auto' ? (
-                      <Monitor className="w-5 h-5 text-muted-foreground" />
+                      <Monitor aria-hidden="true" className="w-5 h-5 text-muted-foreground" />
                     ) : isDark ? (
-                      <Moon className="w-5 h-5 text-info" />
+                      <Moon aria-hidden="true" className="w-5 h-5 text-info" />
                     ) : (
-                      <Sun className="w-5 h-5 text-warning" />
+                      <Sun aria-hidden="true" className="w-5 h-5 text-warning" />
                     )}
                 </div>
               </Button>
@@ -134,7 +134,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
                     <span>{option.label}</span>
                   </div>
                   {mode === option.value && (
-                    <Check className="w-4 h-4 text-primary" />
+                    <Check aria-hidden="true" className="w-4 h-4 text-primary" />
                   )}
                 </DropdownMenuItem>
               ))}

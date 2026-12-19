@@ -276,9 +276,9 @@ export function TrendIndicator({
     >
       {showIcon && (
         <>
-          {isPositive && <ArrowUpRight className={iconSizes[size]} />}
-          {isNeutral && <Minus className={iconSizes[size]} />}
-          {isNegative && <ArrowDownRight className={iconSizes[size]} />}
+          {isPositive && <ArrowUpRight aria-hidden="true" className={iconSizes[size]} />}
+          {isNeutral && <Minus aria-hidden="true" className={iconSizes[size]} />}
+          {isNegative && <ArrowDownRight aria-hidden="true" className={iconSizes[size]} />}
         </>
       )}
       {showValue && (

@@ -47,7 +47,7 @@ export function ProtectedRoute({
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+          <Loader2 aria-hidden="true" className="w-8 h-8 animate-spin text-primary" />
           <p className="text-sm text-muted-foreground">Verificando autenticação...</p>
         </div>
       </div>
@@ -61,7 +61,7 @@ export function ProtectedRoute({
     return (
       <div className="min-h-screen bg-background flex items-center justify-center px-4">
         <div className="flex max-w-sm flex-col items-center gap-3 text-center" role="alert">
-          <AlertCircle className="h-8 w-8 text-destructive" />
+          <AlertCircle aria-hidden="true" className="h-8 w-8 text-destructive" />
           <p className="text-sm font-medium text-destructive">
             Não foi possível verificar suas permissões agora.
           </p>
@@ -69,7 +69,7 @@ export function ProtectedRoute({
             Isto é uma falha de leitura, não a perda do seu acesso. Tente novamente.
           </p>
           <Button variant="outline" size="sm" className="mt-1 gap-2" onClick={() => void refetchPermissions()}>
-            <RefreshCw className="h-3.5 w-3.5" />
+            <RefreshCw aria-hidden="true" className="h-3.5 w-3.5" />
             Tentar novamente
           </Button>
         </div>
@@ -120,7 +120,7 @@ export function ProtectedRoute({
     return (
       <div className="min-h-screen bg-background flex items-center justify-center px-4">
         <div className="flex max-w-sm flex-col items-center gap-3 text-center" role="alert">
-          <AlertCircle className="h-8 w-8 text-destructive" />
+          <AlertCircle aria-hidden="true" className="h-8 w-8 text-destructive" />
           <p className="text-sm font-medium text-destructive">
             Não foi possível verificar seu segundo fator de autenticação.
           </p>
@@ -128,7 +128,7 @@ export function ProtectedRoute({
             Por segurança esta tela fica bloqueada até a verificação responder.
           </p>
           <Button variant="outline" size="sm" className="mt-1 gap-2" onClick={() => void refetchMFA()}>
-            <RefreshCw className="h-3.5 w-3.5" />
+            <RefreshCw aria-hidden="true" className="h-3.5 w-3.5" />
             Tentar novamente
           </Button>
         </div>
@@ -146,7 +146,7 @@ export function ProtectedRoute({
       return (
         <div className="min-h-screen bg-background flex items-center justify-center px-4">
           <div className="flex max-w-md flex-col items-center gap-3 text-center">
-            <ShieldCheck className="h-8 w-8 text-primary" />
+            <ShieldCheck aria-hidden="true" className="h-8 w-8 text-primary" />
             <p className="text-sm font-medium">Este acesso exige a autenticação em duas etapas</p>
             <p className="text-xs text-muted-foreground">
               Telas que administram usuários, permissões, bloqueios e credenciais só abrem com o
@@ -155,7 +155,7 @@ export function ProtectedRoute({
             </p>
             <div className="mt-1 flex flex-col gap-2 sm:flex-row">
               <Button className="gap-2" onClick={() => navigate('/mfa-enroll', { state: { from: location } })}>
-                <ShieldCheck className="h-4 w-4" />
+                <ShieldCheck aria-hidden="true" className="h-4 w-4" />
                 Ativar duas etapas
               </Button>
               <Button variant="outline" onClick={() => navigate('/dashboard', { replace: true })}>

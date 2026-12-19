@@ -145,7 +145,7 @@ export function RiskRuleFormDialog({ open, onOpenChange, editingRule, formData, 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>Cancelar</Button>
           <Button onClick={onSubmit} disabled={isPending}>
-            {isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+            {isPending && <Loader2 aria-hidden="true" className="w-4 h-4 mr-2 animate-spin" />}
             {editingRule ? 'Salvar' : 'Criar'}
           </Button>
         </DialogFooter>
@@ -172,7 +172,7 @@ export function DeleteRuleConfirm({ open, onOpenChange, onConfirm, isPending }: 
         <AlertDialogFooter>
           <AlertDialogCancel>Cancelar</AlertDialogCancel>
           <AlertDialogAction onClick={onConfirm} disabled={isPending} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
-            {isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+            {isPending && <Loader2 aria-hidden="true" className="w-4 h-4 mr-2 animate-spin" />}
             Remover
           </AlertDialogAction>
         </AlertDialogFooter>

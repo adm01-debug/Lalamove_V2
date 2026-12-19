@@ -14,6 +14,8 @@ function listarTsx(dir: string): string[] {
   return readdirSync(dir).flatMap((nome) => {
     const caminho = join(dir, nome);
     if (statSync(caminho).isDirectory()) return listarTsx(caminho);
+    // O teste do proprio wrapper renderiza icones de proposito, sem marca.
+    if (caminho.endsWith("icones-lucide.test.tsx")) return [];
     return caminho.endsWith(".tsx") ? [caminho] : [];
   });
 }
@@ -49,6 +51,30 @@ describe("etapas 129/130/131 - guardas de acessibilidade estatica", () => {
         });
     });
     expect(semAlt).toEqual([]);
+  });
+
+  it("todo icone do lucide-react e decorativo explicito ou rotulado (item 218)", () => {
+    // O wrapper `src/lib/icones-lucide.tsx` ja marca o que nao tem rotulo, mas
+    // o `aria-hidden` explicito no uso e o que sobrevive se alguem importar o
+    // pacote por outro caminho. Icone sem rotulo proprio precisa declarar.
+    const semMarcacao = listarTsx(SRC).flatMap((caminho) => {
+      const conteudo = readFileSync(caminho, "utf8");
+      if (!/from "lucide-react"/.test(conteudo) && !/from 'lucide-react'/.test(conteudo)) return [];
+      const importados = new Set(
+        [...conteudo.matchAll(/import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+["']lucide-react["']/g)]
+          .flatMap((achado) => achado[1].split(","))
+          .map((nome) => nome.trim().split(/\s+as\s+/)[0])
+          .filter((nome) => nome && nome !== "LucideIcon" && !nome.startsWith("type ")),
+      );
+      const marcas = [
+        ...conteudo.matchAll(/<(?:[A-Za-z0-9_]+(?:\.|_)?)*?([A-Z][A-Za-z0-9_]*)\b((?:[^<>{}]|\{[^{}]*\})*)>/g),
+      ];
+      return marcas
+        .filter((marca) => importados.has(marca[1]))
+        .filter((marca) => !/aria-hidden|aria-label|aria-labelledby|role=|children=/.test(marca[2]))
+        .map((marca) => `${caminho.replace(SRC, "src")}:${conteudo.slice(0, marca.index).split("\n").length} <${marca[1]}>`);
+    });
+    expect(semMarcacao).toEqual([]);
   });
 
   it("nenhuma fonte abaixo de 12 px via classe Tailwind", () => {

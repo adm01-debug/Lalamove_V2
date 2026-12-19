@@ -102,7 +102,7 @@ export function GeocodingTab() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-primary" />
+            <MapPin aria-hidden="true" className="w-4 h-4 text-primary" />
             Geocodificação de Endereços
           </CardTitle>
           <CardDescription>
@@ -141,9 +141,9 @@ export function GeocodingTab() {
                 className="gap-2 shrink-0"
               >
                 {geocode.isFetching ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />
                 ) : (
-                  <Search className="w-4 h-4" />
+                  <Search aria-hidden="true" className="w-4 h-4" />
                 )}
                 Buscar coordenadas
               </Button>
@@ -231,7 +231,7 @@ export function GeocodingTab() {
               disabled={!placeId.trim() || placeDetails.isPending}
               className="gap-2 shrink-0"
             >
-              {placeDetails.isPending && <Loader2 className="w-4 h-4 animate-spin" />}
+              {placeDetails.isPending && <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />}
               Consultar
             </Button>
           </div>

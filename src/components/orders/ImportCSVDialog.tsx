@@ -226,7 +226,7 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
       onOpenChange={onOpenChange}
       titulo="Importar Histórico via CSV"
       descricao="Exporte o histórico do Partner Portal Lalamove como CSV e importe aqui."
-      icone={<Upload className="w-5 h-5 text-primary" />}
+      icone={<Upload aria-hidden="true" className="w-5 h-5 text-primary" />}
       etapas={ETAPAS}
       etapaAtual={etapaAtual}
       bloqueado={importing}
@@ -249,12 +249,12 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
             >
               {importing ? (
                 <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  <Loader2 aria-hidden="true" className="w-4 h-4 mr-2 animate-spin" />
                   Importando...
                 </>
               ) : (
                 <>
-                  <Upload className="w-4 h-4 mr-2" />
+                  <Upload aria-hidden="true" className="w-4 h-4 mr-2" />
                   Importar {orderIds.length} corrida{orderIds.length > 1 ? 's' : ''}
                 </>
               )}
@@ -290,7 +290,7 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
             />
             {file ? (
               <div className="flex items-center justify-center gap-3">
-                <FileText className="w-8 h-8 text-primary" />
+                <FileText aria-hidden="true" className="w-8 h-8 text-primary" />
                 <div className="text-left">
                   <p className="font-medium text-foreground">{file.name}</p>
                   <p className="text-sm text-muted-foreground">
@@ -298,12 +298,12 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
                   </p>
                 </div>
                 <Button aria-label="Limpar arquivo selecionado" variant="ghost" size="icon" className="ml-2" disabled={importing} onClick={(e) => { e.stopPropagation(); reset(); }}>
-                  <X className="w-4 h-4" />
+                  <X aria-hidden="true" className="w-4 h-4" />
                 </Button>
               </div>
             ) : (
               <>
-                <Upload className="w-10 h-10 text-muted-foreground mx-auto mb-2" />
+                <Upload aria-hidden="true" className="w-10 h-10 text-muted-foreground mx-auto mb-2" />
                 <p className="text-sm text-muted-foreground">
                   Clique para selecionar arquivo CSV
                 </p>
@@ -320,7 +320,7 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
         <>
           {/* Arquivo lido: mesmo resumo da etapa anterior, agora ao lado da previa */}
           <div className="flex items-center gap-3 p-3 rounded-lg border bg-muted/30">
-            <FileText className="w-6 h-6 text-primary shrink-0" />
+            <FileText aria-hidden="true" className="w-6 h-6 text-primary shrink-0" />
             <div className="min-w-0">
               <p className="font-medium text-foreground truncate">{file?.name}</p>
               <p className="text-sm text-muted-foreground">
@@ -358,7 +358,7 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
           {/* Aviso de formato: o ID costuma ser numerico e longo, mas IDs internos podem nao ser */}
           {idColumn && offFormat > 0 && (
             <div className="flex items-start gap-2 p-3 rounded-lg border border-warning/40 bg-warning/5">
-              <AlertTriangle className="w-4 h-4 text-warning mt-0.5 shrink-0" />
+              <AlertTriangle aria-hidden="true" className="w-4 h-4 text-warning mt-0.5 shrink-0" />
               <p className="text-xs text-muted-foreground">
                 {offFormat} de {rows.length} linhas da coluna <span className="font-mono">{idColumn}</span> não parecem número de corrida.
                 A importação segue mesmo assim — confira a prévia antes de confirmar.
@@ -396,7 +396,7 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
       {importing && (
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Loader2 className="w-4 h-4 animate-spin text-primary" />
+            <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin text-primary" />
             <span className="text-sm text-muted-foreground">Importando corridas...</span>
             <Button variant="outline" size="sm" className="ml-auto" onClick={handleCancel}>
               Cancelar
@@ -431,7 +431,7 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
             <div className="max-h-32 overflow-y-auto space-y-1">
               {result.errors.map((err, i) => (
                 <p key={i} className="text-xs text-destructive flex items-start gap-1">
-                  <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" />
+                  <AlertTriangle aria-hidden="true" className="w-3 h-3 mt-0.5 shrink-0" />
                   {err}
                 </p>
               ))}
@@ -450,7 +450,7 @@ function PreviewLinhasInvalidas({ rows, idColumn }: { rows: Record<string, strin
   return (
     <div className="space-y-1 p-3 rounded-lg border border-destructive/40 bg-destructive/5">
       <p className="text-xs font-medium text-foreground flex items-center gap-1.5">
-        <AlertTriangle className="w-3.5 h-3.5 text-destructive" />
+        <AlertTriangle aria-hidden="true" className="w-3.5 h-3.5 text-destructive" />
         {quantidade} linha{quantidade > 1 ? 's' : ''} com problema
       </p>
       <ul className="text-xs text-muted-foreground space-y-0.5">

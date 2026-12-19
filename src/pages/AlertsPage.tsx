@@ -194,7 +194,7 @@ export function AlertsPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-full">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <Loader2 aria-hidden="true" className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -262,7 +262,7 @@ export function AlertsPage() {
               <div className="relative flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                    <Sparkles className="w-4 h-4 text-primary" />
+                    <Sparkles aria-hidden="true" className="w-4 h-4 text-primary" />
                   </div>
                   <CardTitle className="text-lg">
                     {severityFilter === 'ALL' ? 'Todos os Alertas' : `Alertas ${severityFilter === 'CRITICAL' ? 'Críticos' : severityFilter === 'WARNING' ? 'de Aviso' : 'Informativos'}`}
@@ -282,7 +282,7 @@ export function AlertsPage() {
             <CardContent className="p-0">
               {filteredAlerts.length === 0 ? (
                 <EmptyState
-                  icon={<Bell className="w-6 h-6 text-success" />}
+                  icon={<Bell aria-hidden="true" className="w-6 h-6 text-success" />}
                   title="Tudo tranquilo"
                   description="Nenhum alerta nesta categoria"
                   action={
@@ -350,7 +350,7 @@ export function AlertsPage() {
                   className="w-full justify-between text-sm text-muted-foreground hover:text-foreground"
                 >
                   <span>Ver histórico completo de alertas</span>
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight aria-hidden="true" className="w-4 h-4" />
                 </Button>
               </div>
             )}

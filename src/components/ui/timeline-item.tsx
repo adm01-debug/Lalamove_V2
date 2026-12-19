@@ -291,16 +291,16 @@ export function TimelineItem({
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" size="icon" aria-label="Mais ações" className="h-6 w-6">
-                    <MoreHorizontal className="w-3 h-3" />
+                    <MoreHorizontal aria-hidden="true" className="w-3 h-3" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   {event.relatedId && (
                     <DropdownMenuItem onClick={handleCopyId}>
                       {copied ? (
-                        <Check className="w-3 h-3 mr-2" />
+                        <Check aria-hidden="true" className="w-3 h-3 mr-2" />
                       ) : (
-                        <Copy className="w-3 h-3 mr-2" />
+                        <Copy aria-hidden="true" className="w-3 h-3 mr-2" />
                       )}
                       {copied ? 'Copiado!' : `Copiar ID: ${event.relatedId.slice(0, 8)}...`}
                     </DropdownMenuItem>
@@ -361,12 +361,12 @@ export function TimelineItem({
             >
               {isExpanded ? (
                 <>
-                  <ChevronUp className="w-3 h-3 mr-1" />
+                  <ChevronUp aria-hidden="true" className="w-3 h-3 mr-1" />
                   Menos detalhes
                 </>
               ) : (
                 <>
-                  <ChevronDown className="w-3 h-3 mr-1" />
+                  <ChevronDown aria-hidden="true" className="w-3 h-3 mr-1" />
                   Mais detalhes
                 </>
               )}

@@ -45,7 +45,7 @@ export function CompactVariant({
       <AnimatePresence mode="wait">
         {error ? (
           <motion.div key="error" initial={{ scale: 0 }} animate={{ scale: 1 }}>
-            <AlertTriangle className="w-3.5 h-3.5 text-destructive" />
+            <AlertTriangle aria-hidden="true" className="w-3.5 h-3.5 text-destructive" />
           </motion.div>
         ) : isRefreshing ? (
           <motion.div
@@ -53,11 +53,11 @@ export function CompactVariant({
             animate={{ rotate: 360 }}
             transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
           >
-            <RefreshCw className="w-3.5 h-3.5 text-primary" />
+            <RefreshCw aria-hidden="true" className="w-3.5 h-3.5 text-primary" />
           </motion.div>
         ) : (
           <motion.div key="done" initial={{ scale: 0 }} animate={{ scale: 1 }}>
-            <Check className="w-3.5 h-3.5 text-emerald-500" />
+            <Check aria-hidden="true" className="w-3.5 h-3.5 text-emerald-500" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -80,9 +80,9 @@ export function CompactVariant({
           aria-label={paused ? 'Retomar' : 'Pausar'}
         >
           {paused ? (
-            <Play className="w-3 h-3 text-muted-foreground" />
+            <Play aria-hidden="true" className="w-3 h-3 text-muted-foreground" />
           ) : (
-            <Pause className="w-3 h-3 text-muted-foreground" />
+            <Pause aria-hidden="true" className="w-3 h-3 text-muted-foreground" />
           )}
         </button>
       )}
@@ -92,7 +92,7 @@ export function CompactVariant({
           className="p-1 -mr-1 rounded-full hover:bg-muted transition-colors"
           aria-label="Atualizar dados"
         >
-          <RefreshCw className="w-3 h-3 text-muted-foreground hover:text-foreground" />
+          <RefreshCw aria-hidden="true" className="w-3 h-3 text-muted-foreground hover:text-foreground" />
         </button>
       )}
     </motion.div>

@@ -34,7 +34,7 @@ export function SLADashboardPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-full p-6">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <Loader2 aria-hidden="true" className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -43,7 +43,7 @@ export function SLADashboardPage() {
     return (
       <div className="flex items-center justify-center h-full p-6">
         <div className="text-center">
-          <AlertCircle className="w-12 h-12 text-destructive mx-auto mb-4" />
+          <AlertCircle aria-hidden="true" className="w-12 h-12 text-destructive mx-auto mb-4" />
           <p className="text-destructive">Erro ao carregar métricas</p>
         </div>
       </div>
@@ -68,7 +68,7 @@ export function SLADashboardPage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="p-2 rounded-lg bg-primary/20">
-            <Activity className="w-5 h-5 text-primary" />
+            <Activity aria-hidden="true" className="w-5 h-5 text-primary" />
           </div>
           <div>
             <h2 className="text-2xl font-bold text-foreground">Dashboard SLA</h2>
@@ -144,7 +144,7 @@ export function SLADashboardPage() {
         <div className="lg:col-span-2 grid grid-cols-2 md:grid-cols-4 gap-4">
           <Card className="glass-card p-4">
             <div className="flex items-center gap-2 mb-2">
-              <Truck className="w-4 h-4 text-primary" />
+              <Truck aria-hidden="true" className="w-4 h-4 text-primary" />
               <span className="text-xs text-muted-foreground">Entregas Ativas</span>
             </div>
             <p className="text-3xl font-bold text-foreground">{metrics.totalActiveDeliveries}</p>
@@ -153,19 +153,19 @@ export function SLADashboardPage() {
 
           <Card className="glass-card p-4">
             <div className="flex items-center gap-2 mb-2">
-              <Timer className="w-4 h-4 text-info" />
+              <Timer aria-hidden="true" className="w-4 h-4 text-info" />
               <span className="text-xs text-muted-foreground">Tempo Médio</span>
             </div>
             <p className="text-3xl font-bold text-foreground">{metrics.avgDeliveryTime}<span className="text-lg text-muted-foreground">min</span></p>
             <div className="mt-2 flex items-center gap-1 text-xs">
               {metrics.avgDeliveryTime < 45 ? (
                 <>
-                  <TrendingDown className="w-3 h-3 text-success" />
+                  <TrendingDown aria-hidden="true" className="w-3 h-3 text-success" />
                   <span className="text-success">Dentro da meta</span>
                 </>
               ) : (
                 <>
-                  <TrendingUp className="w-3 h-3 text-warning" />
+                  <TrendingUp aria-hidden="true" className="w-3 h-3 text-warning" />
                   <span className="text-warning">Acima da meta</span>
                 </>
               )}
@@ -174,7 +174,7 @@ export function SLADashboardPage() {
 
           <Card className="glass-card p-4">
             <div className="flex items-center gap-2 mb-2">
-              <Zap className="w-4 h-4 text-success" />
+              <Zap aria-hidden="true" className="w-4 h-4 text-success" />
               <span className="text-xs text-muted-foreground">Mais Rápida</span>
             </div>
             <p className="text-3xl font-bold text-foreground">{metrics.fastestDelivery}<span className="text-lg text-muted-foreground">min</span></p>
@@ -183,7 +183,7 @@ export function SLADashboardPage() {
 
           <Card className="glass-card p-4">
             <div className="flex items-center gap-2 mb-2">
-              <Clock className="w-4 h-4 text-destructive" />
+              <Clock aria-hidden="true" className="w-4 h-4 text-destructive" />
               <span className="text-xs text-muted-foreground">Mais Lenta</span>
             </div>
             <p className="text-3xl font-bold text-foreground">{metrics.slowestDelivery}<span className="text-lg text-muted-foreground">min</span></p>
@@ -193,13 +193,13 @@ export function SLADashboardPage() {
           {/* Driver Metrics */}
           <Card className="glass-card p-4">
             <div className="flex items-center gap-2 mb-2">
-              <Users className="w-4 h-4 text-accent" />
+              <Users aria-hidden="true" className="w-4 h-4 text-accent" />
               <span className="text-xs text-muted-foreground">Motoristas Ativos</span>
             </div>
             <p className="text-3xl font-bold text-foreground">{metrics.activeDrivers}</p>
             <div className="mt-2 flex gap-2">
               <Badge variant="secondary" className="text-xs">
-                <MapPin className="w-3 h-3 mr-1" />
+                <MapPin aria-hidden="true" className="w-3 h-3 mr-1" />
                 {metrics.stoppedDrivers} parados
               </Badge>
             </div>
@@ -207,7 +207,7 @@ export function SLADashboardPage() {
 
           <Card className="glass-card p-4">
             <div className="flex items-center gap-2 mb-2">
-              <Gauge className="w-4 h-4 text-cyan-400" />
+              <Gauge aria-hidden="true" className="w-4 h-4 text-cyan-400" />
               <span className="text-xs text-muted-foreground">Velocidade Média</span>
             </div>
             <p className="text-3xl font-bold text-foreground">{metrics.avgDriverSpeed}<span className="text-lg text-muted-foreground">km/h</span></p>
@@ -216,7 +216,7 @@ export function SLADashboardPage() {
 
           <Card className="glass-card p-4 bg-destructive/10 border-destructive/30">
             <div className="flex items-center gap-2 mb-2">
-              <AlertTriangle className="w-4 h-4 text-destructive" />
+              <AlertTriangle aria-hidden="true" className="w-4 h-4 text-destructive" />
               <span className="text-xs text-destructive">Alertas Críticos</span>
             </div>
             <p className="text-3xl font-bold text-destructive">{metrics.criticalAlerts}</p>
@@ -227,7 +227,7 @@ export function SLADashboardPage() {
 
           <Card className="glass-card p-4 bg-warning/10 border-warning/30">
             <div className="flex items-center gap-2 mb-2">
-              <AlertCircle className="w-4 h-4 text-warning" />
+              <AlertCircle aria-hidden="true" className="w-4 h-4 text-warning" />
               <span className="text-xs text-warning">Aprovações Pendentes</span>
             </div>
             <p className="text-3xl font-bold text-warning">{metrics.pendingApprovals}</p>
@@ -241,7 +241,7 @@ export function SLADashboardPage() {
         {/* Hourly Performance */}
         <Card className="glass-card p-6">
           <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-primary" />
+            <TrendingUp aria-hidden="true" className="w-4 h-4 text-primary" />
             Performance por Hora (Hoje)
           </h3>
           <div className="h-[250px]">
@@ -299,7 +299,7 @@ export function SLADashboardPage() {
         {/* Status Distribution */}
         <Card className="glass-card p-6">
           <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
-            <Activity className="w-4 h-4 text-primary" />
+            <Activity aria-hidden="true" className="w-4 h-4 text-primary" />
             Distribuição por Status (Hoje)
           </h3>
           <div className="h-[250px] flex items-center">
@@ -354,13 +354,13 @@ export function SLADashboardPage() {
       {/* Live Activity Feed */}
       <Card className="glass-card p-6">
         <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
-          <Activity className="w-4 h-4 text-primary animate-pulse" />
+          <Activity aria-hidden="true" className="w-4 h-4 text-primary animate-pulse" />
           Indicadores de Atenção
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {metrics.offRouteDrivers > 0 && (
             <div className="flex items-center gap-3 p-3 rounded-lg bg-destructive/10 border border-destructive/30">
-              <AlertTriangle className="w-5 h-5 text-destructive" />
+              <AlertTriangle aria-hidden="true" className="w-5 h-5 text-destructive" />
               <div>
                 <p className="font-medium text-destructive">{metrics.offRouteDrivers} motorista(s) fora da rota</p>
                 <p className="text-xs text-muted-foreground">Requer verificação</p>
@@ -369,7 +369,7 @@ export function SLADashboardPage() {
           )}
           {metrics.stoppedDrivers > 0 && (
             <div className="flex items-center gap-3 p-3 rounded-lg bg-warning/10 border border-warning/30">
-              <MapPin className="w-5 h-5 text-warning" />
+              <MapPin aria-hidden="true" className="w-5 h-5 text-warning" />
               <div>
                 <p className="font-medium text-warning">{metrics.stoppedDrivers} motorista(s) parado(s)</p>
                 <p className="text-xs text-muted-foreground">Possível atraso</p>
@@ -378,7 +378,7 @@ export function SLADashboardPage() {
           )}
           {metrics.atRiskDeliveries > 0 && (
             <div className="flex items-center gap-3 p-3 rounded-lg bg-warning/10 border border-warning/30">
-              <Clock className="w-5 h-5 text-warning" />
+              <Clock aria-hidden="true" className="w-5 h-5 text-warning" />
               <div>
                 <p className="font-medium text-warning">{metrics.atRiskDeliveries} entrega(s) em risco</p>
                 <p className="text-xs text-muted-foreground">ETA próximo do limite</p>
@@ -387,7 +387,7 @@ export function SLADashboardPage() {
           )}
           {metrics.offRouteDrivers === 0 && metrics.stoppedDrivers === 0 && metrics.atRiskDeliveries === 0 && (
             <div className="flex items-center gap-3 p-3 rounded-lg bg-success/10 border border-success/30 col-span-full">
-              <CheckCircle2 className="w-5 h-5 text-success" />
+              <CheckCircle2 aria-hidden="true" className="w-5 h-5 text-success" />
               <div>
                 <p className="font-medium text-success">Tudo funcionando normalmente</p>
                 <p className="text-xs text-muted-foreground">Nenhum indicador de atenção no momento</p>

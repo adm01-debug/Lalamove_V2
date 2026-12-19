@@ -144,7 +144,7 @@ export function AddUserDialog({
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            <X className="mr-2 h-4 w-4" />
+            <X aria-hidden="true" className="mr-2 h-4 w-4" />
             Cancelar
           </Button>
           <Button
@@ -152,9 +152,9 @@ export function AddUserDialog({
             disabled={!newUserData.userId.trim() || Boolean(userIdError) || isUpdating}
           >
             {isUpdating ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 aria-hidden="true" className="mr-2 h-4 w-4 animate-spin" />
             ) : (
-              <Check className="mr-2 h-4 w-4" />
+              <Check aria-hidden="true" className="mr-2 h-4 w-4" />
             )}
             Atribuir
           </Button>

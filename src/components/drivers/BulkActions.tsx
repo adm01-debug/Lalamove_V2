@@ -110,7 +110,7 @@ export function BulkActions({
           <div className="flex items-center gap-2 p-2 rounded-2xl bg-card/95 backdrop-blur-xl border border-border/50 shadow-2xl shadow-black/20">
             {/* Selection Info */}
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-primary/10 border border-primary/20">
-              <Users className="w-4 h-4 text-primary" />
+              <Users aria-hidden="true" className="w-4 h-4 text-primary" />
               <Badge variant="gradient" className="font-semibold">
                 {selectedCount} selecionado{selectedCount > 1 ? 's' : ''}
               </Badge>
@@ -128,9 +128,9 @@ export function BulkActions({
                 className="gap-1.5 text-success hover:text-success hover:bg-success/10"
               >
                 {isProcessing ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />
                 ) : (
-                  <CheckCircle2 className="w-4 h-4" />
+                  <CheckCircle2 aria-hidden="true" className="w-4 h-4" />
                 )}
                 <span className="hidden sm:inline">Aprovar</span>
               </Button>
@@ -142,7 +142,7 @@ export function BulkActions({
                 disabled={isProcessing}
                 className="gap-1.5 text-success hover:text-success hover:bg-success/10"
               >
-                <Shield className="w-4 h-4" />
+                <Shield aria-hidden="true" className="w-4 h-4" />
                 <span className="hidden sm:inline">Whitelist</span>
               </Button>
 
@@ -153,7 +153,7 @@ export function BulkActions({
                 disabled={isProcessing}
                 className="gap-1.5 text-warning hover:text-warning hover:bg-warning/10"
               >
-                <Ban className="w-4 h-4" />
+                <Ban aria-hidden="true" className="w-4 h-4" />
                 <span className="hidden sm:inline">Bloquear</span>
               </Button>
 
@@ -164,7 +164,7 @@ export function BulkActions({
                 disabled={isProcessing}
                 className="gap-1.5 text-destructive hover:text-destructive hover:bg-destructive/10"
               >
-                <ShieldX className="w-4 h-4" />
+                <ShieldX aria-hidden="true" className="w-4 h-4" />
                 <span className="hidden sm:inline">Blacklist</span>
               </Button>
 
@@ -177,7 +177,7 @@ export function BulkActions({
                 disabled={isProcessing}
                 className="gap-1.5 hidden sm:flex"
               >
-                <Download className="w-4 h-4" />
+                <Download aria-hidden="true" className="w-4 h-4" />
                 Exportar
               </Button>
             </div>
@@ -191,7 +191,7 @@ export function BulkActions({
               onClick={onClearSelection}
               className="text-muted-foreground hover:text-foreground"
             >
-              <X className="w-4 h-4" />
+              <X aria-hidden="true" className="w-4 h-4" />
             </Button>
           </div>
         </motion.div>
@@ -206,7 +206,7 @@ export function BulkActions({
               {config.title}
             </DialogTitle>
             <DialogDescription className="flex items-start gap-2">
-              <AlertTriangle className="w-4 h-4 text-warning flex-shrink-0 mt-0.5" />
+              <AlertTriangle aria-hidden="true" className="w-4 h-4 text-warning flex-shrink-0 mt-0.5" />
               {config.description}
             </DialogDescription>
           </DialogHeader>
@@ -232,7 +232,7 @@ export function BulkActions({
               }
             >
               {isProcessing ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                <Loader2 aria-hidden="true" className="w-4 h-4 mr-2 animate-spin" />
               ) : (
                 <config.icon className="w-4 h-4 mr-2" />
               )}

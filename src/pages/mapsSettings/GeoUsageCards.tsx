@@ -40,7 +40,7 @@ export function GeoUsageCards({ priceList, usage, usageByFunction, exportUsageCs
             <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <DollarSign className="w-4 h-4" /> Tabela de preços e franquia gratuita
+            <DollarSign aria-hidden="true" className="w-4 h-4" /> Tabela de preços e franquia gratuita
           </CardTitle>
           <CardDescription>
             Cada linha é um item cobrado pelo provedor. A franquia é mensal e gratuita até o limite.
@@ -82,14 +82,14 @@ export function GeoUsageCards({ priceList, usage, usageByFunction, exportUsageCs
         <CardHeader className="flex flex-row items-start justify-between gap-3">
           <div>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <TrendingUp className="w-4 h-4" /> Uso lado a lado: Google × Mapbox
+              <TrendingUp aria-hidden="true" className="w-4 h-4" /> Uso lado a lado: Google × Mapbox
             </CardTitle>
             <CardDescription>
               Chamadas do mês por função, com a franquia gratuita do item e o custo estimado.
             </CardDescription>
           </div>
           <Button size="sm" variant="outline" onClick={exportUsageCsv} disabled={usageByFunction.length === 0}>
-            <Download className="w-3.5 h-3.5 mr-1" /> Exportar CSV
+            <Download aria-hidden="true" className="w-3.5 h-3.5 mr-1" /> Exportar CSV
           </Button>
         </CardHeader>
         <CardContent>
@@ -161,7 +161,7 @@ export function GeoUsageCards({ priceList, usage, usageByFunction, exportUsageCs
             <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <TrendingUp className="w-4 h-4" /> Consumo do mês corrente
+            <TrendingUp aria-hidden="true" className="w-4 h-4" /> Consumo do mês corrente
           </CardTitle>
           <CardDescription>
             Soma real de chamadas feitas pelo sistema, por provedor e por item.

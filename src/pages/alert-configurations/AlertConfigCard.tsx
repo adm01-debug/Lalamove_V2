@@ -379,7 +379,7 @@ export function AlertConfigCard({
               aria-label="Editar configuração"
               className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 group-focus-within:opacity-100 transition-opacity"
             >
-              <Edit className="w-4 h-4" />
+              <Edit aria-hidden="true" className="w-4 h-4" />
             </Button>
             <AlertDialog>
               <AlertDialogTrigger asChild>
@@ -390,7 +390,7 @@ export function AlertConfigCard({
                   title="Excluir configuração"
                   className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 group-focus-within:opacity-100 transition-opacity text-destructive hover:text-destructive"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 aria-hidden="true" className="w-4 h-4" />
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
@@ -417,12 +417,12 @@ export function AlertConfigCard({
             >
               {config.is_enabled ? (
                 <>
-                  <PowerOff className="w-3.5 h-3.5" />
+                  <PowerOff aria-hidden="true" className="w-3.5 h-3.5" />
                   Desativar
                 </>
               ) : (
                 <>
-                  <Power className="w-3.5 h-3.5" />
+                  <Power aria-hidden="true" className="w-3.5 h-3.5" />
                   Ativar
                 </>
               )}

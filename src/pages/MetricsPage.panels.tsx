@@ -43,7 +43,7 @@ export function ApprovalStatsPanel({ data }: { data: ApprovalMetricsData | undef
           <div className="absolute inset-0 bg-gradient-to-r from-success/5 to-transparent" />
           <CardTitle className="relative flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-success/20 flex items-center justify-center border border-success/30">
-              <ShieldCheck className="w-4 h-4 text-success" />
+              <ShieldCheck aria-hidden="true" className="w-4 h-4 text-success" />
             </div>
             Aprovações
           </CardTitle>
@@ -54,15 +54,15 @@ export function ApprovalStatsPanel({ data }: { data: ApprovalMetricsData | undef
             <span className="font-bold">{data?.totalApprovals || 0}</span>
           </div>
           <div className="flex items-center justify-between p-2 rounded-lg bg-success/10 border border-success/20">
-            <span className="text-sm flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-success" />Aprovados</span>
+            <span className="text-sm flex items-center gap-2"><CheckCircle2 aria-hidden="true" className="w-4 h-4 text-success" />Aprovados</span>
             <span className="font-bold text-success">{data?.approved || 0}</span>
           </div>
           <div className="flex items-center justify-between p-2 rounded-lg bg-destructive/10 border border-destructive/20">
-            <span className="text-sm flex items-center gap-2"><XCircle className="w-4 h-4 text-destructive" />Rejeitados</span>
+            <span className="text-sm flex items-center gap-2"><XCircle aria-hidden="true" className="w-4 h-4 text-destructive" />Rejeitados</span>
             <span className="font-bold text-destructive">{data?.rejected || 0}</span>
           </div>
           <div className="flex items-center justify-between p-2 rounded-lg bg-warning/10 border border-warning/20">
-            <span className="text-sm flex items-center gap-2"><Clock className="w-4 h-4 text-warning" />Pendentes</span>
+            <span className="text-sm flex items-center gap-2"><Clock aria-hidden="true" className="w-4 h-4 text-warning" />Pendentes</span>
             <span className="font-bold text-warning">{data?.pending || 0}</span>
           </div>
           <div className="border-t border-border/30 pt-4 mt-4 space-y-2">
@@ -89,7 +89,7 @@ export function IncidentSeverityPanel({ data }: { data: IncidentMetricsData | un
           <div className="absolute inset-0 bg-gradient-to-r from-destructive/5 to-transparent" />
           <CardTitle className="relative flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-destructive/20 flex items-center justify-center border border-destructive/30">
-              <AlertTriangle className="w-4 h-4 text-destructive" />
+              <AlertTriangle aria-hidden="true" className="w-4 h-4 text-destructive" />
             </div>
             Incidentes por Severidade
           </CardTitle>
@@ -114,7 +114,7 @@ export function IncidentSeverityPanel({ data }: { data: IncidentMetricsData | un
           <div className="border-t border-border/30 pt-4 mt-4">
             <div className="text-sm text-muted-foreground mb-1">Tempo médio de resolução</div>
             <div className="text-2xl font-bold text-foreground flex items-center gap-2">
-              <Clock className="w-5 h-5 text-primary" />
+              <Clock aria-hidden="true" className="w-5 h-5 text-primary" />
               {data?.avgResolutionTimeHours.toFixed(1) || 0}h
             </div>
           </div>
@@ -132,7 +132,7 @@ export function IncidentTypePanel({ data }: { data: Array<{ name: string; value:
           <div className="absolute inset-0 bg-gradient-to-r from-accent/5 to-transparent" />
           <CardTitle className="relative flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center border border-accent/30">
-              <BarChart3 className="w-4 h-4 text-accent" />
+              <BarChart3 aria-hidden="true" className="w-4 h-4 text-accent" />
             </div>
             Incidentes por Tipo
           </CardTitle>
@@ -153,7 +153,7 @@ export function IncidentTypePanel({ data }: { data: Array<{ name: string; value:
             ))
           ) : (
             <div className="text-center text-muted-foreground py-8">
-              <CheckCircle2 className="w-12 h-12 mx-auto mb-2 text-success opacity-50" />
+              <CheckCircle2 aria-hidden="true" className="w-12 h-12 mx-auto mb-2 text-success opacity-50" />
               <p>Nenhum incidente registrado</p>
             </div>
           )}
@@ -171,7 +171,7 @@ export function WhitelistBlacklistSummary({ data }: { data: DriverMetricsListDat
           <div className="h-1 bg-gradient-to-r from-primary to-primary/50" />
           <CardContent className="flex items-center gap-4 p-6">
             <motion.div className="p-4 rounded-xl bg-gradient-to-br from-primary/20 to-primary/10 border border-primary/30" whileHover={{ scale: 1.1, rotate: 5 }} transition={{ type: 'spring', stiffness: 400 }}>
-              <ShieldCheck className="w-8 h-8 text-primary" />
+              <ShieldCheck aria-hidden="true" className="w-8 h-8 text-primary" />
             </motion.div>
             <div>
               <p className="text-sm text-muted-foreground">Whitelist</p>
@@ -186,7 +186,7 @@ export function WhitelistBlacklistSummary({ data }: { data: DriverMetricsListDat
           <div className="h-1 bg-gradient-to-r from-destructive to-destructive/50" />
           <CardContent className="flex items-center gap-4 p-6">
             <motion.div className="p-4 rounded-xl bg-gradient-to-br from-destructive/20 to-destructive/10 border border-destructive/30" whileHover={{ scale: 1.1, rotate: -5 }} transition={{ type: 'spring', stiffness: 400 }}>
-              <ShieldX className="w-8 h-8 text-destructive" />
+              <ShieldX aria-hidden="true" className="w-8 h-8 text-destructive" />
             </motion.div>
             <div>
               <p className="text-sm text-muted-foreground">Blacklist</p>

@@ -23,7 +23,7 @@ export function TilequeryTab() {
   return (
     <div className="space-y-4">
       <Card>
-        <CardHeader><CardTitle className="text-base flex items-center gap-2"><MapPin className="w-4 h-4 text-primary" />Tilequery (Features próximas)</CardTitle><CardDescription>Consulta features geográficas (ruas, POIs, edifícios) próximas a um ponto.</CardDescription></CardHeader>
+        <CardHeader><CardTitle className="text-base flex items-center gap-2"><MapPin aria-hidden="true" className="w-4 h-4 text-primary" />Tilequery (Features próximas)</CardTitle><CardDescription>Consulta features geográficas (ruas, POIs, edifícios) próximas a um ponto.</CardDescription></CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div className="space-y-1"><Label className="text-xs" htmlFor="tq-latitude">Latitude</Label><Input id="tq-latitude" type="number" step="any" value={lat} onChange={(e) => setLat(parseFloat(e.target.value) || 0)} className="font-mono text-xs" /></div>
@@ -32,7 +32,7 @@ export function TilequeryTab() {
             <div className="space-y-1"><Label className="text-xs" htmlFor="tq-limite">Limite</Label><Input id="tq-limite" type="number" value={limit} onChange={(e) => setLimit(parseInt(e.target.value) || 5)} className="text-xs" /></div>
             <div className="space-y-1 col-span-2"><Label className="text-xs">Tileset</Label><Select value={tileset} onValueChange={setTileset}><SelectTrigger aria-label="Tileset"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="mapbox.mapbox-streets-v8">Streets v8</SelectItem><SelectItem value="mapbox.mapbox-terrain-v2">Terrain v2</SelectItem></SelectContent></Select></div>
           </div>
-          <Button onClick={handleRun} disabled={mutation.isPending} className="gap-2">{mutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}Consultar Features</Button>
+          <Button onClick={handleRun} disabled={mutation.isPending} className="gap-2">{mutation.isPending ? <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" /> : <Play aria-hidden="true" className="w-4 h-4" />}Consultar Features</Button>
         </CardContent>
       </Card>
       {result?.features && result.features.length > 0 && (
@@ -55,7 +55,7 @@ export function TilequeryTab() {
                 </div>
               </div>
             ))}
-            <Button variant="outline" size="sm" className="gap-1 mt-2" onClick={() => { navigator.clipboard.writeText(JSON.stringify(result, null, 2)); toast.success('GeoJSON copiado!'); }}><Copy className="w-3.5 h-3.5" /> Copiar JSON</Button>
+            <Button variant="outline" size="sm" className="gap-1 mt-2" onClick={() => { navigator.clipboard.writeText(JSON.stringify(result, null, 2)); toast.success('GeoJSON copiado!'); }}><Copy aria-hidden="true" className="w-3.5 h-3.5" /> Copiar JSON</Button>
           </CardContent>
         </Card>
       )}

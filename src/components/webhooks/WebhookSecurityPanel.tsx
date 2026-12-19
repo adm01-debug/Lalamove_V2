@@ -125,9 +125,9 @@ export function WebhookSecurityPanel() {
           aria-label="Exportar rejeições em CSV"
         >
           {exporting ? (
-            <Loader2 className="w-4 h-4 animate-spin" />
+            <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />
           ) : (
-            <Download className="w-4 h-4" />
+            <Download aria-hidden="true" className="w-4 h-4" />
           )}
           <span className="ml-1 hidden sm:inline">Exportar CSV</span>
         </Button>
@@ -142,21 +142,21 @@ export function WebhookSecurityPanel() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <MetricCard
-            icon={<ShieldAlert className="w-4 h-4 text-destructive" />}
+            icon={<ShieldAlert aria-hidden="true" className="w-4 h-4 text-destructive" />}
             label="Assinaturas inválidas"
             value={data?.signatureInvalid ?? 0}
             hint={formatRelative(data?.lastSignatureInvalidAt ?? null)}
             tone="destructive"
           />
           <MetricCard
-            icon={<Clock className="w-4 h-4 text-warning" />}
+            icon={<Clock aria-hidden="true" className="w-4 h-4 text-warning" />}
             label="Replays rejeitados"
             value={data?.replayRejected ?? 0}
             hint={formatRelative(data?.lastReplayRejectedAt ?? null)}
             tone="warning"
           />
           <MetricCard
-            icon={<Repeat className="w-4 h-4 text-primary" />}
+            icon={<Repeat aria-hidden="true" className="w-4 h-4 text-primary" />}
             label="Duplicatas ignoradas"
             value={data?.duplicateIgnored ?? 0}
             hint={formatRelative(data?.lastDuplicateAt ?? null)}

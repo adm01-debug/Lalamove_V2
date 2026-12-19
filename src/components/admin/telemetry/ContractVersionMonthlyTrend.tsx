@@ -26,7 +26,7 @@ export function ContractVersionMonthlyTrend() {
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <CalendarRange className="h-4 w-4 text-muted-foreground" />
+        <CalendarRange aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
         <p className="text-sm font-medium text-foreground">
           Tendência de longo prazo — proporção mensal de v1 (12 meses)
         </p>

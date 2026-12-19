@@ -57,7 +57,7 @@ export function FetchOrderDialog({ open, onOpenChange, onSuccess }: FetchOrderDi
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Search className="w-5 h-5 text-primary" />
+            <Search aria-hidden="true" className="w-5 h-5 text-primary" />
             Buscar Corrida por ID
           </DialogTitle>
           <DialogDescription>
@@ -76,7 +76,7 @@ export function FetchOrderDialog({ open, onOpenChange, onSuccess }: FetchOrderDi
               disabled={loading}
             />
             <Button onClick={handleFetch} disabled={loading || !orderId.trim()} variant="gradient">
-              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
+              {loading ? <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" /> : <Search aria-hidden="true" className="w-4 h-4" />}
             </Button>
           </div>
 
@@ -87,9 +87,9 @@ export function FetchOrderDialog({ open, onOpenChange, onSuccess }: FetchOrderDi
                 : 'bg-destructive/10 border-destructive/30 text-destructive'
             }`}>
               {result.success ? (
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <CheckCircle2 aria-hidden="true" className="w-4 h-4 shrink-0" />
               ) : (
-                <AlertTriangle className="w-4 h-4 shrink-0" />
+                <AlertTriangle aria-hidden="true" className="w-4 h-4 shrink-0" />
               )}
               <span className="text-sm">{result.message}</span>
             </div>

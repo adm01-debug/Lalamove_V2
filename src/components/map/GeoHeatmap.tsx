@@ -347,7 +347,7 @@ export function GeoHeatmap({
         className="flex flex-col items-center justify-center gap-2 rounded-lg border border-border bg-muted/40 text-sm text-muted-foreground"
         style={{ height }}
       >
-        <AlertTriangle className="w-5 h-5 text-warning" />
+        <AlertTriangle aria-hidden="true" className="w-5 h-5 text-warning" />
         <span>{tokenError}</span>
       </div>
     );
@@ -359,7 +359,7 @@ export function GeoHeatmap({
         className="flex flex-col items-center justify-center gap-2 rounded-lg border border-border bg-muted/40 text-sm text-muted-foreground"
         style={{ height }}
       >
-        <MapPin className="w-5 h-5" />
+        <MapPin aria-hidden="true" className="w-5 h-5" />
         <span>
           {comColetas && !comEntregas
             ? 'Sem coordenadas de coleta para exibir no mapa.'
@@ -374,7 +374,7 @@ export function GeoHeatmap({
       <div ref={containerRef} className="absolute inset-0" />
       {!ready && (
         <div className="absolute inset-0 flex items-center justify-center gap-2 bg-muted/40 text-sm text-muted-foreground">
-          <Loader2 className="w-4 h-4 animate-spin text-primary" />
+          <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin text-primary" />
           <span>Carregando mapa de calor…</span>
         </div>
       )}

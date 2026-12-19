@@ -35,12 +35,12 @@ export function ReportStatsCards({ stats }: ReportStatsCardsProps) {
                   </motion.p>
                 </div>
                 <motion.div className="p-3 rounded-xl bg-gradient-to-br from-primary/20 to-info/20" whileHover={{ rotate: 10, scale: 1.1 }}>
-                  <Package className="w-6 h-6 text-primary" />
+                  <Package aria-hidden="true" className="w-6 h-6 text-primary" />
                 </motion.div>
               </div>
               <div className="flex items-center gap-2 mt-4">
-                <Badge variant="success" className="text-xs"><CheckCircle2 className="w-3 h-3 mr-1" />{stats?.completedDeliveries || 0}</Badge>
-                <Badge variant="destructive" className="text-xs"><XCircle className="w-3 h-3 mr-1" />{stats?.cancelledDeliveries || 0}</Badge>
+                <Badge variant="success" className="text-xs"><CheckCircle2 aria-hidden="true" className="w-3 h-3 mr-1" />{stats?.completedDeliveries || 0}</Badge>
+                <Badge variant="destructive" className="text-xs"><XCircle aria-hidden="true" className="w-3 h-3 mr-1" />{stats?.cancelledDeliveries || 0}</Badge>
               </div>
             </CardContent>
           </Card>
@@ -61,11 +61,11 @@ export function ReportStatsCards({ stats }: ReportStatsCardsProps) {
                   </motion.p>
                 </div>
                 <motion.div className="p-3 rounded-xl bg-gradient-to-br from-warning/20 to-warning/10" whileHover={{ rotate: 10, scale: 1.1 }}>
-                  <Clock className="w-6 h-6 text-warning" />
+                  <Clock aria-hidden="true" className="w-6 h-6 text-warning" />
                 </motion.div>
               </div>
               <div className="flex items-center gap-2 mt-4 text-sm text-muted-foreground">
-                <TrendingDown className="w-4 h-4 text-success" />
+                <TrendingDown aria-hidden="true" className="w-4 h-4 text-success" />
                 <span>Tempo entre coleta e entrega</span>
               </div>
             </CardContent>
@@ -87,7 +87,7 @@ export function ReportStatsCards({ stats }: ReportStatsCardsProps) {
                   </motion.p>
                 </div>
                 <motion.div className="p-3 rounded-xl bg-gradient-to-br from-success/20 to-success/10" whileHover={{ rotate: 10, scale: 1.1 }}>
-                  <TrendingUp className="w-6 h-6 text-success" />
+                  <TrendingUp aria-hidden="true" className="w-6 h-6 text-success" />
                 </motion.div>
               </div>
               <div className="mt-4">
@@ -114,11 +114,11 @@ export function ReportStatsCards({ stats }: ReportStatsCardsProps) {
                   </motion.p>
                 </div>
                 <motion.div className="p-3 rounded-xl bg-gradient-to-br from-info/20 to-primary/20" whileHover={{ rotate: 10, scale: 1.1 }}>
-                  <Users className="w-6 h-6 text-info" />
+                  <Users aria-hidden="true" className="w-6 h-6 text-info" />
                 </motion.div>
               </div>
               <div className="flex items-center gap-2 mt-4 text-sm text-muted-foreground">
-                <Activity className="w-4 h-4 text-info" />
+                <Activity aria-hidden="true" className="w-4 h-4 text-info" />
                 <span>de {stats?.totalDrivers || 0} cadastrados</span>
               </div>
             </CardContent>

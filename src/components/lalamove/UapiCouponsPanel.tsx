@@ -58,7 +58,7 @@ export function UapiCouponsPanel() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Ticket className="h-4 w-4" />
+          <Ticket aria-hidden="true" className="h-4 w-4" />
           Cupons
         </CardTitle>
         <UapiSnapshotBadge info={data?.freshness} />
@@ -76,7 +76,7 @@ export function UapiCouponsPanel() {
             className="font-mono"
           />
           <Button onClick={handleExchange} disabled={exchange.isPending || !code.trim()}>
-            {exchange.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Resgatar'}
+            {exchange.isPending ? <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" /> : 'Resgatar'}
           </Button>
         </div>
 
@@ -124,7 +124,7 @@ export function UapiCouponsPanel() {
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1 || isFetching}
             >
-              <ChevronLeft className="mr-1 h-4 w-4" />
+              <ChevronLeft aria-hidden="true" className="mr-1 h-4 w-4" />
               Anterior
             </Button>
             <span className="text-xs text-muted-foreground">Página {page}</span>
@@ -135,7 +135,7 @@ export function UapiCouponsPanel() {
               disabled={!paginaCheia || isFetching}
             >
               Próxima
-              <ChevronRight className="ml-1 h-4 w-4" />
+              <ChevronRight aria-hidden="true" className="ml-1 h-4 w-4" />
             </Button>
           </div>
         )}

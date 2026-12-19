@@ -32,7 +32,7 @@ export function ChangeDriverBox({ c }: { c: OrderActionsController }) {
         className="gap-2"
         onClick={() => c.setShowChangeDriver(true)}
       >
-        <User className="w-4 h-4" />
+        <User aria-hidden="true" className="w-4 h-4" />
         Trocar Motorista
       </Button>
     );
@@ -40,7 +40,7 @@ export function ChangeDriverBox({ c }: { c: OrderActionsController }) {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <User className="w-4 h-4 text-muted-foreground shrink-0" />
+      <User aria-hidden="true" className="w-4 h-4 text-muted-foreground shrink-0" />
       <Select value={c.changeDriverReason} onValueChange={c.setChangeDriverReason}>
         <SelectTrigger aria-label="Motivo da troca de motorista" className="w-64">
           <SelectValue placeholder="Selecione o motivo" />
@@ -61,7 +61,7 @@ export function ChangeDriverBox({ c }: { c: OrderActionsController }) {
             disabled={c.changeDriverMutation.isPending || !c.changeDriverReason}
           >
             {c.changeDriverMutation.isPending ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />
             ) : (
               'Confirmar Troca'
             )}

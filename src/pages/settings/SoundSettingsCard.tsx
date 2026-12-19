@@ -49,7 +49,7 @@ export function SoundSettingsCard({
               className="w-12 h-12 rounded-xl bg-gradient-to-br from-accent/20 to-accent/5 flex items-center justify-center border border-accent/20"
               whileHover={{ scale: 1.1, rotate: 10 }}
             >
-              {soundEnabled ? <Volume2 className="w-6 h-6 text-accent-foreground" /> : <VolumeX className="w-6 h-6 text-muted-foreground" />}
+              {soundEnabled ? <Volume2 aria-hidden="true" className="w-6 h-6 text-accent-foreground" /> : <VolumeX aria-hidden="true" className="w-6 h-6 text-muted-foreground" />}
             </motion.div>
             <div>
               <CardTitle className="text-lg flex items-center gap-2">
@@ -76,7 +76,7 @@ export function SoundSettingsCard({
           <Separator className="bg-border/50" />
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <Music className="w-4 h-4 text-muted-foreground" />
+              <Music aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
               <Label className="text-sm font-medium">Sons por Prioridade</Label>
             </div>
             <p className="text-xs text-muted-foreground">Escolha um tom diferente para cada nível de prioridade de alerta</p>
@@ -100,7 +100,7 @@ export function SoundSettingsCard({
                     </SelectContent>
                   </Select>
                   <Button aria-label="Ouvir tom de alerta" variant="ghost" size="icon" onClick={() => previewTone(priorityTones[priority])} disabled={priorityTones[priority] === 'silent'} className="flex-shrink-0 hover:bg-background/50">
-                    <Play className="w-4 h-4" />
+                    <Play aria-hidden="true" className="w-4 h-4" />
                   </Button>
                 </motion.div>
               ))}
@@ -108,8 +108,8 @@ export function SoundSettingsCard({
           </div>
           <Separator className="bg-border/50" />
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={handleTestSound} className="gap-2"><Play className="w-4 h-4" />Testar som</Button>
-            <Button variant="ghost" size="sm" onClick={resetSoundDefaults} className="gap-2"><RotateCcw className="w-4 h-4" />Restaurar padrões</Button>
+            <Button variant="outline" size="sm" onClick={handleTestSound} className="gap-2"><Play aria-hidden="true" className="w-4 h-4" />Testar som</Button>
+            <Button variant="ghost" size="sm" onClick={resetSoundDefaults} className="gap-2"><RotateCcw aria-hidden="true" className="w-4 h-4" />Restaurar padrões</Button>
           </div>
         </CardContent>
       )}

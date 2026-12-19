@@ -48,7 +48,7 @@ export function OrderDetailHeader({ order }: { order: Order }) {
                 }}
                 aria-label="Copiar link de rastreio"
               >
-                <Copy className="w-3.5 h-3.5" />
+                <Copy aria-hidden="true" className="w-3.5 h-3.5" />
               </Button>
             </div>
           )}

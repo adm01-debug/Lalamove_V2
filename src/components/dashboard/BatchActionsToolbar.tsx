@@ -242,7 +242,7 @@ export function BatchActionsToolbar({ selectedOrders, onClear }: BatchActionsToo
               className="h-9 gap-2 border-primary/20 hover:bg-primary/10"
               onClick={handleWhatsAppBatch}
             >
-              <MessageSquare className="w-4 h-4 text-green-500" />
+              <MessageSquare aria-hidden="true" className="w-4 h-4 text-green-500" />
               <span className="hidden xs:inline">WhatsApp</span>
             </Button>
 
@@ -252,7 +252,7 @@ export function BatchActionsToolbar({ selectedOrders, onClear }: BatchActionsToo
               className="h-9 gap-2 border-primary/20 hover:bg-primary/10"
               onClick={handleShareTracking}
             >
-              <Share2 className="w-4 h-4 text-blue-500" />
+              <Share2 aria-hidden="true" className="w-4 h-4 text-blue-500" />
               <span className="hidden xs:inline">Links</span>
             </Button>
 
@@ -264,7 +264,7 @@ export function BatchActionsToolbar({ selectedOrders, onClear }: BatchActionsToo
               className="h-9 w-9 text-muted-foreground hover:text-foreground"
               onClick={handleClear}
             >
-              <X className="w-4 h-4" />
+              <X aria-hidden="true" className="w-4 h-4" />
             </Button>
           </div>
         </div>

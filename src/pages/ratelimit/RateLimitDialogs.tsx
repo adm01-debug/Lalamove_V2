@@ -29,7 +29,7 @@ export function BlockIPDialog({ open, onOpenChange, blockData, setBlockData, onS
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Ban className="h-5 w-5 text-destructive" />
+            <Ban aria-hidden="true" className="h-5 w-5 text-destructive" />
             Bloquear IP
           </DialogTitle>
           <DialogDescription>
@@ -121,7 +121,7 @@ export function WhitelistDialog({ open, onOpenChange, whitelistData, setWhitelis
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Shield className="h-5 w-5 text-success" />
+            <Shield aria-hidden="true" className="h-5 w-5 text-success" />
             Adicionar à Whitelist
           </DialogTitle>
           <DialogDescription>

@@ -40,7 +40,7 @@ export function OptoutsTab() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <ShieldOff className="h-5 w-5" /> Bloquear número
+            <ShieldOff aria-hidden="true" className="h-5 w-5" /> Bloquear número
           </CardTitle>
           <CardDescription>
             Números em opt-out não recebem nenhum aviso — o motor apenas registra a supressão.
@@ -66,7 +66,7 @@ export function OptoutsTab() {
             />
           </div>
           <Button onClick={submit} disabled={add.isPending || phone.trim().length === 0}>
-            <Plus className="mr-2 h-4 w-4" /> {add.isPending ? 'Salvando…' : 'Bloquear'}
+            <Plus aria-hidden="true" className="mr-2 h-4 w-4" /> {add.isPending ? 'Salvando…' : 'Bloquear'}
           </Button>
         </CardContent>
       </Card>
@@ -113,7 +113,7 @@ export function OptoutsTab() {
                           })
                         }
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 aria-hidden="true" className="h-4 w-4" />
                       </Button>
                     </TableCell>
                   </TableRow>

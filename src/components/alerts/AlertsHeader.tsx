@@ -32,7 +32,7 @@ export function AlertsHeader({
         <div className="relative">
           <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent rounded-xl blur-xl opacity-50 animate-pulse" />
           <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/25">
-            <Bell className="w-5 h-5 sm:w-6 sm:h-6 text-primary-foreground" />
+            <Bell aria-hidden="true" className="w-5 h-5 sm:w-6 sm:h-6 text-primary-foreground" />
           </div>
         </div>
         <div>
@@ -40,7 +40,7 @@ export function AlertsHeader({
             <span className="gradient-text">Central de Alertas</span>
           </h2>
           <p className="text-xs sm:text-sm text-muted-foreground hidden sm:flex items-center gap-1.5">
-            <Sparkles className="w-3 h-3 text-accent" />
+            <Sparkles aria-hidden="true" className="w-3 h-3 text-accent" />
             Monitore eventos críticos em tempo real
           </p>
         </div>
@@ -61,16 +61,16 @@ export function AlertsHeader({
           className="bg-background/50 backdrop-blur-sm"
         >
           {isMarkingAllRead ? (
-            <Loader2 className="w-4 h-4 sm:mr-2 animate-spin" />
+            <Loader2 aria-hidden="true" className="w-4 h-4 sm:mr-2 animate-spin" />
           ) : (
-            <CheckCheck className="w-4 h-4 sm:mr-2" />
+            <CheckCheck aria-hidden="true" className="w-4 h-4 sm:mr-2" />
           )}
           <span className="hidden sm:inline">Marcar todos</span>
         </Button>
         <NotificationPreferences
           trigger={
             <Button variant="outline" size="sm" className="bg-background/50 backdrop-blur-sm">
-              <Settings className="w-4 h-4 sm:mr-2" />
+              <Settings aria-hidden="true" className="w-4 h-4 sm:mr-2" />
               <span className="hidden sm:inline">Configurar</span>
             </Button>
           }

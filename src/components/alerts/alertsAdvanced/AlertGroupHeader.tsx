@@ -57,7 +57,7 @@ export function AlertGroupHeader({
             </Badge>
           )}
           <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
-            <ChevronDown className="w-4 h-4 text-muted-foreground" />
+            <ChevronDown aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
           </motion.div>
         </div>
       </motion.button>

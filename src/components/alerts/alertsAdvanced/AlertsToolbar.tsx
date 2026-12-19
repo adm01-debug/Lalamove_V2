@@ -48,9 +48,9 @@ export function AlertsToolbar({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm" className="h-8 text-xs">
-              <Layers className="w-3.5 h-3.5 mr-1.5" />
+              <Layers aria-hidden="true" className="w-3.5 h-3.5 mr-1.5" />
               Agrupar
-              <ChevronDown className="w-3 h-3 ml-1" />
+              <ChevronDown aria-hidden="true" className="w-3 h-3 ml-1" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start">
@@ -83,9 +83,9 @@ export function AlertsToolbar({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm" className="h-8 text-xs">
-              <ListFilter className="w-3.5 h-3.5 mr-1.5" />
+              <ListFilter aria-hidden="true" className="w-3.5 h-3.5 mr-1.5" />
               Ordenar
-              <ChevronDown className="w-3 h-3 ml-1" />
+              <ChevronDown aria-hidden="true" className="w-3 h-3 ml-1" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start">
@@ -119,7 +119,7 @@ export function AlertsToolbar({
             className="h-7 w-7"
             onClick={() => setViewMode('list')}
           >
-            <List className="w-3.5 h-3.5" />
+            <List aria-hidden="true" className="w-3.5 h-3.5" />
           </Button>
           <Button
             variant={viewMode === 'compact' ? 'secondary' : 'ghost'}
@@ -128,7 +128,7 @@ export function AlertsToolbar({
             className="h-7 w-7"
             onClick={() => setViewMode('compact')}
           >
-            <LayoutGrid className="w-3.5 h-3.5" />
+            <LayoutGrid aria-hidden="true" className="w-3.5 h-3.5" />
           </Button>
         </div>
         <Button
@@ -139,9 +139,9 @@ export function AlertsToolbar({
           onClick={() => setSoundEnabled(!soundEnabled)}
         >
           {soundEnabled ? (
-            <Volume2 className="w-4 h-4" />
+            <Volume2 aria-hidden="true" className="w-4 h-4" />
           ) : (
-            <VolumeX className="w-4 h-4 text-muted-foreground" />
+            <VolumeX aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
           )}
         </Button>
         <Button
@@ -152,7 +152,7 @@ export function AlertsToolbar({
           onClick={onRefresh}
           disabled={isRefreshing}
         >
-          <RefreshCw className={cn('w-4 h-4', isRefreshing && 'animate-spin')} />
+          <RefreshCw aria-hidden="true" className={cn('w-4 h-4', isRefreshing && 'animate-spin')} />
         </Button>
       </div>
     </div>

@@ -26,7 +26,7 @@ export function PermissionGate({
     if (showLocked) {
       return (
         <div className="flex items-center gap-2 p-3 rounded-lg bg-muted/50 border border-border/50">
-          <Lock className="h-4 w-4 text-muted-foreground" />
+          <Lock aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
           <span className="text-sm text-muted-foreground">
             Você não tem permissão para acessar este recurso
           </span>

@@ -20,7 +20,7 @@ export function LedgerTab() {
       <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0">
         <div>
           <CardTitle className="flex items-center gap-2">
-            <RefreshCw className="h-5 w-5" /> Últimas mensagens
+            <RefreshCw aria-hidden="true" className="h-5 w-5" /> Últimas mensagens
           </CardTitle>
           <CardDescription>Uma linha por tentativa: evento, canal, status e custo.</CardDescription>
         </div>

@@ -90,7 +90,7 @@ export function MetricsPage() {
         >
           <div className="relative inline-block">
             <div className="absolute inset-0 bg-gradient-to-br from-primary to-primary/50 rounded-full blur-xl opacity-50 animate-pulse" />
-            <Loader2 className="w-12 h-12 text-primary animate-spin relative" />
+            <Loader2 aria-hidden="true" className="w-12 h-12 text-primary animate-spin relative" />
           </div>
           <p className="text-muted-foreground mt-4">Carregando métricas...</p>
         </motion.div>
@@ -172,7 +172,7 @@ export function MetricsPage() {
             >
               <div className="absolute inset-0 bg-gradient-to-br from-primary/50 to-accent/50 rounded-xl md:rounded-2xl blur-xl opacity-50" />
               <div className="relative w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gradient-to-br from-primary/20 via-accent/20 to-info/20 flex items-center justify-center border border-primary/20 shadow-lg">
-                <BarChart3 className="w-5 h-5 md:w-6 md:h-6 text-primary" />
+                <BarChart3 aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6 text-primary" />
               </div>
             </motion.div>
             <div className="min-w-0">
@@ -248,7 +248,7 @@ export function MetricsPage() {
                 <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-accent/5 to-info/5" />
                 <CardTitle className="relative flex items-center gap-2 text-sm md:text-base">
                   <div className="w-6 h-6 md:w-8 md:h-8 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center shrink-0">
-                    <Activity className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary" />
+                    <Activity aria-hidden="true" className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary" />
                   </div>
                   <span className="truncate">Distribuição por Nível de Risco</span>
                 </CardTitle>
@@ -286,7 +286,7 @@ export function MetricsPage() {
                   ) : (
                     <div className="h-full flex items-center justify-center text-muted-foreground">
                       <div className="text-center">
-                        <Target className="w-10 h-10 md:w-12 md:h-12 mx-auto mb-2 opacity-50" />
+                        <Target aria-hidden="true" className="w-10 h-10 md:w-12 md:h-12 mx-auto mb-2 opacity-50" />
                         <p className="text-sm">Sem dados</p>
                       </div>
                     </div>
@@ -310,7 +310,7 @@ export function MetricsPage() {
                 <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-accent/5 to-info/5" />
                 <CardTitle className="relative flex items-center gap-2 text-sm md:text-base">
                   <div className="w-6 h-6 md:w-8 md:h-8 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center shrink-0">
-                    <Users className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary" />
+                    <Users aria-hidden="true" className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary" />
                   </div>
                   <span className="truncate">Motoristas por Status</span>
                 </CardTitle>
@@ -340,7 +340,7 @@ export function MetricsPage() {
                   ) : (
                     <div className="h-full flex items-center justify-center text-muted-foreground">
                       <div className="text-center">
-                        <Users className="w-10 h-10 md:w-12 md:h-12 mx-auto mb-2 opacity-50" />
+                        <Users aria-hidden="true" className="w-10 h-10 md:w-12 md:h-12 mx-auto mb-2 opacity-50" />
                         <p className="text-sm">Sem dados</p>
                       </div>
                     </div>

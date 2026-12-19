@@ -263,7 +263,7 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
         >
           {draggable && !isOpen && (
             <div className="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 hover:opacity-100">
-              <GripVertical className="w-4 h-4 text-muted-foreground" />
+              <GripVertical aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
             </div>
           )}
 
@@ -369,7 +369,7 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
               )}
             >
               <div className={cn('transition-transform duration-300', isOpen && 'rotate-45')}>
-                {isOpen ? <X className={sizes.icon} /> : <Plus className={sizes.icon} />}
+                {isOpen ? <X aria-hidden="true" className={sizes.icon} /> : <Plus aria-hidden="true" className={sizes.icon} />}
               </div>
               <RippleEffect isActive={showRipple} />
             </Button>

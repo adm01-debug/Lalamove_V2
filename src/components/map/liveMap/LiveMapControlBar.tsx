@@ -54,7 +54,7 @@ export function LiveMapControlBar({
           aria-label={t('map.actions.settings')}
           aria-pressed={showSettings}
         >
-          <Settings className="w-5 h-5" />
+          <Settings aria-hidden="true" className="w-5 h-5" />
         </Button>
         <div className="w-px h-6 bg-foreground/10 mx-1" />
         <Button
@@ -65,7 +65,7 @@ export function LiveMapControlBar({
           aria-label={t('map.actions.styleDark')}
           aria-pressed={mapStyle === 'dark-v11'}
         >
-          <MapIcon className="w-5 h-5" />
+          <MapIcon aria-hidden="true" className="w-5 h-5" />
         </Button>
         <Button
           variant="ghost"
@@ -75,7 +75,7 @@ export function LiveMapControlBar({
           aria-label={t('map.actions.styleSatellite')}
           aria-pressed={mapStyle === 'satellite-streets-v12'}
         >
-          <Layers className="w-5 h-5" />
+          <Layers aria-hidden="true" className="w-5 h-5" />
         </Button>
         <div className="w-px h-6 bg-foreground/10 mx-1" />
         <Button
@@ -86,7 +86,7 @@ export function LiveMapControlBar({
           aria-label={t('map.actions.traffic')}
           aria-pressed={showTraffic}
         >
-          <TrafficCone className="w-5 h-5" />
+          <TrafficCone aria-hidden="true" className="w-5 h-5" />
         </Button>
         <div className="w-px h-6 bg-foreground/10 mx-1" />
         <Button
@@ -98,7 +98,7 @@ export function LiveMapControlBar({
           aria-label={t('map.actions.followDriver')}
           aria-pressed={isFollowing}
         >
-          <Target className={`w-5 h-5 ${isFollowing ? 'animate-pulse' : ''}`} />
+          <Target aria-hidden="true" className={`w-5 h-5 ${isFollowing ? 'animate-pulse' : ''}`} />
         </Button>
         <Button
           variant="ghost"
@@ -109,7 +109,7 @@ export function LiveMapControlBar({
           aria-label={t('map.actions.focusDriver')}
           aria-pressed={focusMode}
         >
-          <Shield className="w-5 h-5" />
+          <Shield aria-hidden="true" className="w-5 h-5" />
         </Button>
       </div>
 
@@ -118,7 +118,7 @@ export function LiveMapControlBar({
         className="h-12 px-6 rounded-full glass-card border-white/10 font-black italic uppercase tracking-tighter text-xs shadow-2xl pointer-events-auto hover:scale-105 active:scale-95 transition-all"
         onClick={onRescanNetwork}
       >
-        <Crosshair className="w-4 h-4 mr-2 text-primary" />
+        <Crosshair aria-hidden="true" className="w-4 h-4 mr-2 text-primary" />
         Rescan Network
       </Button>
     </div>

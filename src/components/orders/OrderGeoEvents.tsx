@@ -136,7 +136,7 @@ export function OrderGeoEvents({ orderId, driverId }: OrderGeoEventsProps) {
   if (!events || events.length === 0) {
     return (
       <div className="glass-card p-6 rounded-lg text-center">
-        <Bell className="w-8 h-8 mx-auto text-muted-foreground/50 mb-2" />
+        <Bell aria-hidden="true" className="w-8 h-8 mx-auto text-muted-foreground/50 mb-2" />
         <p className="text-sm text-muted-foreground">
           Nenhum evento geográfico registrado para este pedido.
         </p>
@@ -190,11 +190,11 @@ export function OrderGeoEvents({ orderId, driverId }: OrderGeoEventsProps) {
               onClick={() => resend.mutate(event)}
             >
               {resend.isPending ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Loader2 aria-hidden="true" className="w-3.5 h-3.5 animate-spin" />
               ) : event.notification_status === 'no_recipient' ? (
-                <AlertTriangle className="w-3.5 h-3.5" />
+                <AlertTriangle aria-hidden="true" className="w-3.5 h-3.5" />
               ) : (
-                <Send className="w-3.5 h-3.5" />
+                <Send aria-hidden="true" className="w-3.5 h-3.5" />
               )}
               Reenviar
             </Button>

@@ -97,14 +97,14 @@ export default function Bitrix24Page() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Link2 className="h-5 w-5" />
+            <Link2 aria-hidden="true" className="h-5 w-5" />
             Status da Conexão
           </CardTitle>
         </CardHeader>
         <CardContent>
           {isLoadingConnection ? (
             <div className="flex items-center gap-2 text-muted-foreground">
-              <RefreshCw className="h-4 w-4 animate-spin" />
+              <RefreshCw aria-hidden="true" className="h-4 w-4 animate-spin" />
               Verificando conexão...
             </div>
           ) : connectionError ? (
@@ -117,7 +117,7 @@ export default function Bitrix24Page() {
             <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <Badge variant="default" className="bg-success text-success-foreground">
-                  <CheckCircle2 className="h-3 w-3 mr-1" />
+                  <CheckCircle2 aria-hidden="true" className="h-3 w-3 mr-1" />
                   Conectado
                 </Badge>
                 <span className="text-muted-foreground">{connection.domain}</span>
@@ -128,7 +128,7 @@ export default function Bitrix24Page() {
                 </p>
               )}
               <Button variant="destructive" size="sm" onClick={() => disconnect()}>
-                <Unlink className="h-4 w-4 mr-2" />
+                <Unlink aria-hidden="true" className="h-4 w-4 mr-2" />
                 Desconectar
               </Button>
             </div>
@@ -136,7 +136,7 @@ export default function Bitrix24Page() {
             <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <Badge variant="secondary">
-                  <XCircle className="h-3 w-3 mr-1" />
+                  <XCircle aria-hidden="true" className="h-3 w-3 mr-1" />
                   Desconectado
                 </Badge>
               </div>
@@ -155,12 +155,12 @@ export default function Bitrix24Page() {
                 <Button onClick={handleConnect} disabled={isConnecting || !domain}>
                   {isConnecting ? (
                     <>
-                      <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
+                      <RefreshCw aria-hidden="true" className="h-4 w-4 mr-2 animate-spin" />
                       Conectando...
                     </>
                   ) : (
                     <>
-                      <Link2 className="h-4 w-4 mr-2" />
+                      <Link2 aria-hidden="true" className="h-4 w-4 mr-2" />
                       Conectar
                     </>
                   )}
@@ -177,19 +177,19 @@ export default function Bitrix24Page() {
       <Tabs value={aba} onValueChange={setAba} className="space-y-4">
         <TabsList>
           <TabsTrigger value="link" className="flex items-center gap-2">
-            <Package className="h-4 w-4" />
+            <Package aria-hidden="true" className="h-4 w-4" />
             Vincular Pedidos
           </TabsTrigger>
           <TabsTrigger value="mappings" className="flex items-center gap-2">
-            <ArrowRightLeft className="h-4 w-4" />
+            <ArrowRightLeft aria-hidden="true" className="h-4 w-4" />
             Mapeamento de Estágios
           </TabsTrigger>
           <TabsTrigger value="history" className="flex items-center gap-2">
-            <History className="h-4 w-4" />
+            <History aria-hidden="true" className="h-4 w-4" />
             Histórico de Sincronização
           </TabsTrigger>
           <TabsTrigger value="settings" className="flex items-center gap-2">
-            <Settings className="h-4 w-4" />
+            <Settings aria-hidden="true" className="h-4 w-4" />
             Configurações
           </TabsTrigger>
         </TabsList>
@@ -205,7 +205,7 @@ export default function Bitrix24Page() {
             <CardContent>
               {isLoadingUnlinkedOrders ? (
                 <div className="flex items-center justify-center py-8">
-                  <RefreshCw className="h-6 w-6 animate-spin text-muted-foreground" />
+                  <RefreshCw aria-hidden="true" className="h-6 w-6 animate-spin text-muted-foreground" />
                 </div>
               ) : unlinkedOrdersError ? (
                 <DataErrorBanner
@@ -313,15 +313,15 @@ export default function Bitrix24Page() {
                       <TableCell>
                         <Badge variant={sync.sync_status === 'success' ? 'default' : 'destructive'}>
                           {sync.sync_status === 'success' ? (
-                            <CheckCircle2 className="h-3 w-3 mr-1" />
+                            <CheckCircle2 aria-hidden="true" className="h-3 w-3 mr-1" />
                           ) : (
-                            <XCircle className="h-3 w-3 mr-1" />
+                            <XCircle aria-hidden="true" className="h-3 w-3 mr-1" />
                           )}
                           {sync.sync_status}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-sm text-muted-foreground">
-                        <Clock className="h-3 w-3 inline mr-1" />
+                        <Clock aria-hidden="true" className="h-3 w-3 inline mr-1" />
                         {formatDate(sync.last_synced_at)}
                       </TableCell>
                       <TableCell className="text-sm text-destructive max-w-[200px]">
@@ -370,7 +370,7 @@ export default function Bitrix24Page() {
                 <h4 className="font-medium mb-2">Ações Automáticas</h4>
                 <ul className="text-sm text-muted-foreground space-y-1">
                   <li className="flex items-center gap-2">
-                    <Zap className="h-3 w-3 text-primary" />
+                    <Zap aria-hidden="true" className="h-3 w-3 text-primary" />
                     Sincronização automática quando status do pedido muda
                   </li>
                   <li>• Atualização do estágio do deal conforme mapeamento</li>
@@ -389,12 +389,12 @@ export default function Bitrix24Page() {
                 >
                   {isProcessing ? (
                     <>
-                      <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
+                      <RefreshCw aria-hidden="true" className="h-4 w-4 mr-2 animate-spin" />
                       Processando...
                     </>
                   ) : (
                     <>
-                      <Play className="h-4 w-4 mr-2" />
+                      <Play aria-hidden="true" className="h-4 w-4 mr-2" />
                       Processar Fila
                     </>
                   )}

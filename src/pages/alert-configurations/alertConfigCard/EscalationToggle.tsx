@@ -13,7 +13,7 @@ export function EscalationToggle({ config, disabled, onToggle }: EscalationToggl
   return (
         <div className="flex items-center justify-between gap-3 p-2.5 rounded-xl border-2 border-transparent bg-secondary/50">
           <div className="flex items-start gap-2">
-            <Zap
+            <Zap aria-hidden="true"
               className={cn(
                 'w-4 h-4 mt-0.5 shrink-0',
                 config.escalation_enabled ? 'text-warning' : 'text-muted-foreground',

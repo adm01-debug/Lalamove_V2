@@ -39,7 +39,7 @@ export function RoleHierarchyCard({
                 <p className="font-medium text-sm">{cfg.label}</p>
                 <p className="text-xs text-muted-foreground">{cfg.description}</p>
               </div>
-              {isSelected && <Check className="h-4 w-4 text-primary" />}
+              {isSelected && <Check aria-hidden="true" className="h-4 w-4 text-primary" />}
             </motion.div>
           );
         })}

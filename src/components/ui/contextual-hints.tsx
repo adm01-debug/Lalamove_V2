@@ -148,25 +148,25 @@ const HintCard = forwardRef<HTMLDivElement, { hint: Hint; onDismiss: () => void 
     info: {
       bg: 'bg-gradient-to-br from-info/10 to-info/5',
       border: 'border-info/20',
-      icon: <Info className="w-5 h-5 text-info" />,
+      icon: <Info aria-hidden="true" className="w-5 h-5 text-info" />,
       iconBg: 'bg-info/20',
     },
     tip: {
       bg: 'bg-gradient-to-br from-warning/10 to-warning/5',
       border: 'border-warning/20',
-      icon: <Lightbulb className="w-5 h-5 text-warning" />,
+      icon: <Lightbulb aria-hidden="true" className="w-5 h-5 text-warning" />,
       iconBg: 'bg-warning/20',
     },
     feature: {
       bg: 'bg-gradient-to-br from-primary/10 to-accent/5',
       border: 'border-primary/20',
-      icon: <Sparkles className="w-5 h-5 text-primary" />,
+      icon: <Sparkles aria-hidden="true" className="w-5 h-5 text-primary" />,
       iconBg: 'bg-primary/20',
     },
     warning: {
       bg: 'bg-gradient-to-br from-destructive/10 to-destructive/5',
       border: 'border-destructive/20',
-      icon: <HelpCircle className="w-5 h-5 text-destructive" />,
+      icon: <HelpCircle aria-hidden="true" className="w-5 h-5 text-destructive" />,
       iconBg: 'bg-destructive/20',
     },
   };
@@ -199,7 +199,7 @@ const HintCard = forwardRef<HTMLDivElement, { hint: Hint; onDismiss: () => void 
                 onClick={onDismiss}
                 className="flex-shrink-0 h-6 w-6 -mr-1 -mt-1"
               >
-                <X className="w-3 h-3" />
+                <X aria-hidden="true" className="w-3 h-3" />
               </Button>
             </div>
             
@@ -218,7 +218,7 @@ const HintCard = forwardRef<HTMLDivElement, { hint: Hint; onDismiss: () => void 
                 className="h-auto p-0 mt-2 text-xs"
               >
                 {hint.action.label}
-                <ChevronRight className="w-3 h-3 ml-1" />
+                <ChevronRight aria-hidden="true" className="w-3 h-3 ml-1" />
               </Button>
             )}
           </div>
@@ -307,7 +307,7 @@ export function InlineHint({
             )}
             
             <div className="flex items-start gap-2">
-              <Lightbulb className="w-4 h-4 text-warning flex-shrink-0 mt-0.5" />
+              <Lightbulb aria-hidden="true" className="w-4 h-4 text-warning flex-shrink-0 mt-0.5" />
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-medium text-foreground">{hint.title}</p>
                 <p className="text-xs text-muted-foreground mt-0.5">{hint.description}</p>
@@ -318,7 +318,7 @@ export function InlineHint({
                 onClick={handleDismiss}
                 className="flex-shrink-0 h-5 w-5"
               >
-                <X className="w-3 h-3" />
+                <X aria-hidden="true" className="w-3 h-3" />
               </Button>
             </div>
 
@@ -333,7 +333,7 @@ export function InlineHint({
                 className="h-auto p-0 mt-2 text-xs"
               >
                 {hint.action.label}
-                <ChevronRight className="w-3 h-3 ml-1" />
+                <ChevronRight aria-hidden="true" className="w-3 h-3 ml-1" />
               </Button>
             )}
           </div>
@@ -385,7 +385,7 @@ export function FeatureSpotlight({
             <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 z-50 w-64 animate-fade-up">
               <div className="p-3 rounded-lg bg-primary text-primary-foreground shadow-lg">
                 <div className="flex items-start gap-2">
-                  <Sparkles className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                  <Sparkles aria-hidden="true" className="w-4 h-4 flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="text-sm font-medium">{title}</p>
                     <p className="text-xs opacity-90 mt-0.5">{description}</p>

@@ -74,9 +74,9 @@ export function LinkOrderRow({ order, onLink, isLinking, isConnected }: {
       <TableCell>{isEditing ? <Input type="number" value={dealId} onChange={(e) => setDealId(e.target.value)} placeholder="ID do Deal" className="w-28" /> : <span className="text-muted-foreground">-</span>}</TableCell>
       <TableCell>
         {isEditing ? (
-          <div className="flex gap-1"><Button size="sm" onClick={handleLink} disabled={!dealId || isLinking}>{isLinking ? <RefreshCw className="h-3 w-3 animate-spin" /> : "Vincular"}</Button><Button size="sm" variant="ghost" onClick={() => setIsEditing(false)}>✕</Button></div>
+          <div className="flex gap-1"><Button size="sm" onClick={handleLink} disabled={!dealId || isLinking}>{isLinking ? <RefreshCw aria-hidden="true" className="h-3 w-3 animate-spin" /> : "Vincular"}</Button><Button size="sm" variant="ghost" onClick={() => setIsEditing(false)}>✕</Button></div>
         ) : (
-          <Button size="sm" variant="outline" onClick={() => setIsEditing(true)} disabled={!isConnected}><Link2 className="h-3 w-3 mr-1" />Vincular</Button>
+          <Button size="sm" variant="outline" onClick={() => setIsEditing(true)} disabled={!isConnected}><Link2 aria-hidden="true" className="h-3 w-3 mr-1" />Vincular</Button>
         )}
       </TableCell>
     </TableRow>

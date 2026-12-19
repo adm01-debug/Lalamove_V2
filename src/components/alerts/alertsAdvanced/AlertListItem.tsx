@@ -144,7 +144,7 @@ export const AlertListItem = memo(
             )}
             {alert.acknowledgedAt && (
               <Badge variant="success" className="text-xs gap-1">
-                <BadgeCheck className="w-3 h-3" />
+                <BadgeCheck aria-hidden="true" className="w-3 h-3" />
                 Reconhecido
               </Badge>
             )}
@@ -164,7 +164,7 @@ export const AlertListItem = memo(
               {alertTypeLabels[alert.type]}
             </Badge>
             <span className="text-xs text-muted-foreground flex items-center gap-1">
-              <Clock className="w-3 h-3" />
+              <Clock aria-hidden="true" className="w-3 h-3" />
               {formatTimeAgo(alert.createdAt)}
             </span>
             {alert.orderId && (
@@ -187,7 +187,7 @@ export const AlertListItem = memo(
                 onAcknowledge(alert.id);
               }}
             >
-              <BadgeCheck className="w-3.5 h-3.5" />
+              <BadgeCheck aria-hidden="true" className="w-3.5 h-3.5" />
             </Button>
           )}
           <Button
@@ -200,7 +200,7 @@ export const AlertListItem = memo(
               onViewDetails(alert);
             }}
           >
-            <Eye className="w-3.5 h-3.5" />
+            <Eye aria-hidden="true" className="w-3.5 h-3.5" />
           </Button>
           <Button
             variant="ghost"
@@ -212,7 +212,7 @@ export const AlertListItem = memo(
               onDismiss(alert.id);
             }}
           >
-            <Trash2 className="w-3.5 h-3.5" />
+            <Trash2 aria-hidden="true" className="w-3.5 h-3.5" />
           </Button>
         </div>
       </motion.div>

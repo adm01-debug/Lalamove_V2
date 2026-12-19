@@ -35,7 +35,7 @@ export function DeliveryCodesSection({
             onClick={() => void refetchStops()}
             disabled={stopsFetching}
           >
-            <RefreshCw className={stopsFetching ? 'h-3.5 w-3.5 animate-spin' : 'h-3.5 w-3.5'} />
+            <RefreshCw aria-hidden="true" className={stopsFetching ? 'h-3.5 w-3.5 animate-spin' : 'h-3.5 w-3.5'} />
             Tentar novamente
           </Button>
         </div>
@@ -62,7 +62,7 @@ export function DeliveryCodesSection({
         return (
           <div className="glass-card p-4 rounded-lg border-primary/20 bg-primary/5">
             <h3 className="text-sm font-medium text-primary mb-3 flex items-center gap-2">
-              <KeyRound className="w-4 h-4" />
+              <KeyRound aria-hidden="true" className="w-4 h-4" />
               Códigos de Entrega
             </h3>
             <div className="space-y-2">
@@ -109,7 +109,7 @@ export function DeliveryCodesSection({
                         }
                       }}
                     >
-                      <Copy className="w-4 h-4" />
+                      <Copy aria-hidden="true" className="w-4 h-4" />
                     </Button>
                   </div>
                 </div>

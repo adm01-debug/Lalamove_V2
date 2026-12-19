@@ -30,7 +30,7 @@ export function GeoFunctionMatrix({
             <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <MapPin className="w-4 h-4" /> Qual serviço atende cada função
+            <MapPin aria-hidden="true" className="w-4 h-4" /> Qual serviço atende cada função
           </CardTitle>
           <CardDescription>
             Desligar uma função faz o sistema operar sem ela, nunca quebrar. O provedor reserva só entra se o principal falhar.
