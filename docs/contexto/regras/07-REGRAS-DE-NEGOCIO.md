@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4efa9f0a7e` · branch `main` · 2026-12-19 15:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a6523e7ab5` · branch `main` · 2026-12-19 16:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1829,6 +1829,7 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.03 }}` | `src/components/dashboard/AlertsPanel.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/dashboard/ApprovalQueue.tsx` |
 | `transition={{ delay: index * 0.1 }}` | `src/components/dashboard/DashboardHeroSection.tsx` |
+| `border-radius:50%;display:flex;align-items:center;justify-content:center;` | `src/components/map/markerFactories.ts` |
 | `const arrowLength = Math.min(speed * 0.8, 60);` | `src/components/map/markerFactories.ts` |
 | `// no DOM de todo motorista mesmo sem ninguem se mover (a LERP de 5% se aproxima do alvo` | `src/components/map/hooks/useMapMarkers.ts` |
 | `// 40 % dos endereços BR medidos (etapa 36) caem em `interpolated`; sem isto o operador` | `src/components/orders/AddressAutocomplete.tsx` |

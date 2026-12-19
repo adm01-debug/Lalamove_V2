@@ -2253,7 +2253,7 @@
     "AlertDialogTrigger"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 136,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -2333,7 +2333,7 @@
     "ButtonProps"
    ],
    "export_default": null,
-   "linhas": 87,
+   "linhas": 92,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -2572,7 +2572,7 @@
     "DialogTrigger"
    ],
    "export_default": null,
-   "linhas": 108,
+   "linhas": 114,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -2623,7 +2623,7 @@
     "DropdownMenuTrigger"
    ],
    "export_default": null,
-   "linhas": 186,
+   "linhas": 196,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -2875,7 +2875,7 @@
     "PopoverTrigger"
    ],
    "export_default": null,
-   "linhas": 32,
+   "linhas": 36,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -3002,7 +3002,7 @@
     "SelectValue"
    ],
    "export_default": null,
-   "linhas": 152,
+   "linhas": 157,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -3739,7 +3739,7 @@
     "AdvancedReportsPage"
    ],
    "export_default": "AdvancedReportsPage",
-   "linhas": 312,
+   "linhas": 319,
    "dominio": "pages",
    "hooks_locais": [
     "useAdvancedReports",
@@ -4654,7 +4654,7 @@
     "IsochroneTab"
    ],
    "export_default": null,
-   "linhas": 51,
+   "linhas": 63,
    "dominio": "pages/map-tools",
    "hooks_locais": [
     "useMapboxIsochrone"
@@ -4670,7 +4670,7 @@
     "MapMatchingTab"
    ],
    "export_default": null,
-   "linhas": 51,
+   "linhas": 63,
    "dominio": "pages/map-tools",
    "hooks_locais": [
     "useMapboxMapMatching"

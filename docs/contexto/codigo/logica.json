@@ -2721,7 +2721,7 @@
     "updateDriver"
    ],
    "export_default": null,
-   "linhas": 618,
+   "linhas": 628,
    "tabelas": [
     "driver_approval_queue",
     "driver_incidents",

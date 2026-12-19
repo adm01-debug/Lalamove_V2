@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4efa9f0a7e8b4a6b38e657fb9513d6492bb2b3db",
+  "sha": "a6523e7ab5abacb28e624039a240213a3281b5a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 15:50 UTC",
+  "generated_at": "2026-12-19 16:37 UTC",
   "files_total": 2198,
   "code_files": 1927,
-  "code_lines": 261887
+  "code_lines": 262012
  },
  "version": "1.3.2",
- "facts_hash": "946f3bb996f4cdad",
+ "facts_hash": "cb27a22c38006cbb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -24104,7 +24104,7 @@
   {
    "module": "src/components",
    "files": 381,
-   "lines": 48435,
+   "lines": 48508,
    "tables": [
     "active_tracking",
     "alerts",
@@ -24320,7 +24320,7 @@
   {
    "module": "src/hooks",
    "files": 219,
-   "lines": 30070,
+   "lines": 30081,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -24793,7 +24793,7 @@
   {
    "module": "src/pages",
    "files": 186,
-   "lines": 33525,
+   "lines": 33556,
    "tables": [],
    "exports": [
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
@@ -24996,7 +24996,7 @@
   {
    "module": "src/services",
    "files": 13,
-   "lines": 1555,
+   "lines": 1565,
    "tables": [
     "alerts",
     "driver_approval_queue",
@@ -26603,34 +26603,28 @@
     "config",
     "created_at",
     "created_by",
-    "dedup_window_seconds",
     "email_addresses",
     "escalation_after_seconds",
     "escalation_email_addresses",
-    "escalation_enabled",
     "escalation_slack_channels",
     "escalation_whatsapp_numbers",
     "fallback_channel",
-    "fallback_recipients",
     "id",
     "is_enabled",
     "message_template",
     "min_interval_seconds",
     "n8n_webhook_url",
     "name",
-    "notify_bitrix24_task",
     "notify_email",
     "notify_n8n_webhook",
     "notify_slack",
     "notify_sms",
     "notify_whatsapp",
-    "notify_zapp_group",
     "recipients",
     "slack_channels",
     "sms_numbers",
     "updated_at",
-    "whatsapp_numbers",
-    "zapp_group_jids"
+    "whatsapp_numbers"
    ],
    "alerts": [
     "acknowledged_at",
@@ -26838,7 +26832,6 @@
     "last_active_at",
     "last_delivery_at",
     "last_evaluated_at",
-    "last_reply_at",
     "name",
     "notes",
     "phone",
@@ -26854,7 +26847,6 @@
     "updated_at",
     "vehicle_plate",
     "vehicle_type",
-    "whatsapp_checked_at",
     "whatsapp_status",
     "whitelisted"
    ],
@@ -28515,10 +28507,6 @@
    },
    {
     "table": "drivers",
-    "column": "last_reply_at"
-   },
-   {
-    "table": "drivers",
     "column": "notes"
    },
    {
@@ -28536,10 +28524,6 @@
    {
     "table": "drivers",
     "column": "success_rate"
-   },
-   {
-    "table": "drivers",
-    "column": "whatsapp_checked_at"
    },
    {
     "table": "drivers",
@@ -28727,10 +28711,6 @@
    },
    {
     "table": "alert_configurations",
-    "column": "escalation_enabled"
-   },
-   {
-    "table": "alert_configurations",
     "column": "escalation_slack_channels"
    },
    {
@@ -28743,10 +28723,6 @@
    },
    {
     "table": "alert_configurations",
-    "column": "fallback_recipients"
-   },
-   {
-    "table": "alert_configurations",
     "column": "message_template"
    },
    {
@@ -28756,10 +28732,6 @@
    {
     "table": "alert_configurations",
     "column": "n8n_webhook_url"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "notify_bitrix24_task"
    },
    {
     "table": "alert_configurations",
@@ -28792,10 +28764,6 @@
    {
     "table": "alert_configurations",
     "column": "whatsapp_numbers"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "zapp_group_jids"
    },
    {
     "table": "driver_approval_queue",
@@ -45419,6 +45387,10 @@
    {
     "file": "src/components/dashboard/DashboardHeroSection.tsx",
     "line": "transition={{ delay: index * 0.1 }}"
+   },
+   {
+    "file": "src/components/map/markerFactories.ts",
+    "line": "border-radius:50%;display:flex;align-items:center;justify-content:center;"
    },
    {
     "file": "src/components/map/markerFactories.ts",
@@ -78063,11 +78035,6 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `last_reply_at` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `notes` usada no código não existe no schema de `drivers`",
     "where": []
    },
@@ -78089,11 +78056,6 @@
    {
     "kind": "coluna",
     "msg": "coluna `success_rate` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `whatsapp_checked_at` usada no código não existe no schema de `drivers`",
     "where": []
    },
    {
@@ -78328,11 +78290,6 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `escalation_enabled` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `escalation_slack_channels` usada no código não existe no schema de `alert_configurations`",
     "where": []
    },
@@ -78348,11 +78305,6 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `fallback_recipients` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `message_template` usada no código não existe no schema de `alert_configurations`",
     "where": []
    },
@@ -78364,11 +78316,6 @@
    {
     "kind": "coluna",
     "msg": "coluna `n8n_webhook_url` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `notify_bitrix24_task` usada no código não existe no schema de `alert_configurations`",
     "where": []
    },
    {
@@ -78409,11 +78356,6 @@
    {
     "kind": "coluna",
     "msg": "coluna `whatsapp_numbers` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `zapp_group_jids` usada no código não existe no schema de `alert_configurations`",
     "where": []
    },
    {
@@ -87556,7 +87498,7 @@
   },
   "src/components/map/markerFactories.ts": {
    "path": "src/components/map/markerFactories.ts",
-   "lines": 444,
+   "lines": 482,
    "exports": [
     "type MarkerDensity",
     "interface ClusterInfo",
@@ -87580,6 +87522,7 @@
     "marcador se chamava apenas \"Operacional\" e não dava para saber qual entrega era."
    ],
    "percents": [
+    "border-radius:50%;display:flex;align-items:center;justify-content:center;",
     "const arrowLength = Math.min(speed * 0.8, 60);"
    ]
   },
@@ -89743,7 +89686,7 @@
   },
   "src/components/ui/alert-dialog.tsx": {
    "path": "src/components/ui/alert-dialog.tsx",
-   "lines": 131
+   "lines": 136
   },
   "src/components/ui/alert.tsx": {
    "path": "src/components/ui/alert.tsx",
@@ -89799,7 +89742,7 @@
   },
   "src/components/ui/button.tsx": {
    "path": "src/components/ui/button.tsx",
-   "lines": 87,
+   "lines": 92,
    "exports": [
     "interface ButtonProps"
    ]
@@ -89869,7 +89812,7 @@
   },
   "src/components/ui/dialog.tsx": {
    "path": "src/components/ui/dialog.tsx",
-   "lines": 108
+   "lines": 114
   },
   "src/components/ui/drawer.tsx": {
    "path": "src/components/ui/drawer.tsx",
@@ -89877,7 +89820,7 @@
   },
   "src/components/ui/dropdown-menu.tsx": {
    "path": "src/components/ui/dropdown-menu.tsx",
-   "lines": 186
+   "lines": 196
   },
   "src/components/ui/empty-state.tsx": {
    "path": "src/components/ui/empty-state.tsx",
@@ -90167,7 +90110,7 @@
   },
   "src/components/ui/popover.tsx": {
    "path": "src/components/ui/popover.tsx",
-   "lines": 32
+   "lines": 36
   },
   "src/components/ui/prediction-card.tsx": {
    "path": "src/components/ui/prediction-card.tsx",
@@ -90220,7 +90163,7 @@
   },
   "src/components/ui/select.tsx": {
    "path": "src/components/ui/select.tsx",
-   "lines": 152
+   "lines": 157
   },
   "src/components/ui/separator.tsx": {
    "path": "src/components/ui/separator.tsx",
@@ -91829,7 +91772,7 @@
   },
   "src/hooks/useAlertConfigurations.ts": {
    "path": "src/hooks/useAlertConfigurations.ts",
-   "lines": 224,
+   "lines": 230,
    "exports": [
     "class AlertConfigConflictError",
     "interface AlertConfiguration",
@@ -91865,34 +91808,28 @@
      "config",
      "created_at",
      "created_by",
-     "dedup_window_seconds",
      "email_addresses",
      "escalation_after_seconds",
      "escalation_email_addresses",
-     "escalation_enabled",
      "escalation_slack_channels",
      "escalation_whatsapp_numbers",
      "fallback_channel",
-     "fallback_recipients",
      "id",
      "is_enabled",
      "message_template",
      "min_interval_seconds",
      "n8n_webhook_url",
      "name",
-     "notify_bitrix24_task",
      "notify_email",
      "notify_n8n_webhook",
      "notify_slack",
      "notify_sms",
      "notify_whatsapp",
-     "notify_zapp_group",
      "recipients",
      "slack_channels",
      "sms_numbers",
      "updated_at",
-     "whatsapp_numbers",
-     "zapp_group_jids"
+     "whatsapp_numbers"
     ]
    },
    "errors": [
@@ -91959,7 +91896,7 @@
   },
   "src/hooks/useAlertSettings.ts": {
    "path": "src/hooks/useAlertSettings.ts",
-   "lines": 185,
+   "lines": 190,
    "exports": [
     "interface AlertSettings",
     "function normalizeStoppedPair",
@@ -91993,28 +91930,23 @@
      "config",
      "created_at",
      "created_by",
-     "dedup_window_seconds",
      "email_addresses",
      "escalation_after_seconds",
      "escalation_email_addresses",
-     "escalation_enabled",
      "escalation_slack_channels",
      "escalation_whatsapp_numbers",
      "fallback_channel",
-     "fallback_recipients",
      "id",
      "is_enabled",
      "message_template",
      "min_interval_seconds",
      "n8n_webhook_url",
      "name",
-     "notify_bitrix24_task",
      "notify_email",
      "notify_n8n_webhook",
      "notify_slack",
      "notify_sms",
      "notify_whatsapp",
-     "recipients",
      "slack_channels",
      "sms_numbers",
      "updated_at",
@@ -101886,7 +101818,7 @@
   },
   "src/pages/AdvancedReportsPage.tsx": {
    "path": "src/pages/AdvancedReportsPage.tsx",
-   "lines": 312,
+   "lines": 319,
    "exports": [
     "function AdvancedReportsPage"
    ],
@@ -104091,7 +104023,7 @@
   },
   "src/pages/map-tools/IsochroneTab.tsx": {
    "path": "src/pages/map-tools/IsochroneTab.tsx",
-   "lines": 51,
+   "lines": 63,
    "exports": [
     "function IsochroneTab"
    ],
@@ -104112,7 +104044,7 @@
   },
   "src/pages/map-tools/MapMatchingTab.tsx": {
    "path": "src/pages/map-tools/MapMatchingTab.tsx",
-   "lines": 51,
+   "lines": 63,
    "exports": [
     "function MapMatchingTab"
    ],
@@ -104965,7 +104897,7 @@
   },
   "src/services/drivers.ts": {
    "path": "src/services/drivers.ts",
-   "lines": 618,
+   "lines": 628,
    "exports": [
     "interface DriverWithIncidents",
     "function fetchDrivers",
@@ -105104,19 +105036,16 @@
      "blacklisted",
      "cancelled_deliveries",
      "completed_deliveries",
-     "created_at",
      "external_rating",
      "external_success_rate",
      "external_total_deliveries",
      "failed_deliveries",
-     "failure_rate",
      "first_seen_at",
      "id",
      "lalamove_id",
      "last_active_at",
      "last_delivery_at",
      "last_evaluated_at",
-     "last_reply_at",
      "name",
      "notes",
      "phone",
@@ -105132,7 +105061,6 @@
      "updated_at",
      "vehicle_plate",
      "vehicle_type",
-     "whatsapp_checked_at",
      "whatsapp_status",
      "whitelisted"
     ],
@@ -119500,10 +119428,32 @@
   }
  },
  "git": {
-  "sha": "4efa9f0a7e8b4a6b38e657fb9513d6492bb2b3db",
+  "sha": "a6523e7ab5abacb28e624039a240213a3281b5a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "a6523e7",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "chore(estilo): reformatar as 18 linhas com 400+ caracteres em src (item 227) (#1656)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "src/components/map/markerFactories.ts",
+     "src/components/ui/alert-dialog.tsx",
+     "src/components/ui/button.tsx",
+     "src/components/ui/dialog.tsx",
+     "src/components/ui/dropdown-menu.tsx",
+     "src/components/ui/popover.tsx",
+     "src/components/ui/select.tsx",
+     "src/hooks/useAlertConfigurations.ts",
+     "src/hooks/useAlertSettings.ts",
+     "src/pages/AdvancedReportsPage.tsx",
+     "src/pages/map-tools/IsochroneTab.tsx",
+     "src/pages/map-tools/MapMatchingTab.tsx",
+     "src/services/drivers.ts"
+    ]
+   },
    {
     "sha": "4efa9f0",
     "date": "2026-12-19",
@@ -120148,80 +120098,47 @@
     "author": "adm01-debug",
     "subject": "fix(lint): zera eslint-disable em src e corrige as 4 causas reais (#1610)",
     "files": []
-   },
-   {
-    "sha": "075b64e",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "fix(lint): zera eslint-disable em src e corrige as 4 causas reais (#1610)",
-    "files": [
-     "eslint.config.js",
-     "performance-budget.json",
-     "scripts/ci/eslint-baseline.json",
-     "src/components/auth/PasswordStrengthIndicator.tsx",
-     "src/components/layout/AppLayout.tsx",
-     "src/components/layout/__tests__/tituloDaPagina.test.ts",
-     "src/components/layout/header-actions-contexto.ts",
-     "src/components/map/GeoHeatmap.tsx",
-     "src/components/map/OrderTrackingMap.tsx",
-     "src/components/map/hooks/useMapAlerts.ts",
-     "src/components/map/liveMap/useLiveMapView.ts",
-     "src/components/map/liveMap/useMapLayers.ts",
-     "src/components/orders/AddressAutocomplete.tsx",
-     "src/components/orders/newOrder/ScheduleSection.tsx",
-     "src/components/pwa/OfflineIndicator.tsx",
-     "src/components/ui/data-refresh-indicator.tsx",
-     "src/components/ui/smart-breadcrumbs.tsx",
-     "src/hooks/navegacaoProviders.tsx",
-     "src/hooks/use-mobile.tsx",
-     "src/hooks/useAchievementsSystem.tsx",
-     "src/hooks/useAdvancedReports.ts",
-     "src/hooks/useAlertSettings.ts",
-     "src/hooks/useCommandPaletteSearch.ts",
-     "src/hooks/useDataRefresh.ts",
-     "src/hooks/useDeviceDetection.ts",
-     "src/hooks/usePredictiveAnalysis.ts",
-     "src/hooks/useRegionResolver.ts",
-     "src/hooks/useReportPresets.ts",
-     "src/hooks/useSecurityPushNotifications.ts",
-     "src/hooks/useServiceWorker.ts",
-     "src/pages/AlertsPage.tsx",
-     "src/pages/AuthPage.tsx",
-     "src/pages/IncidentsPage.tsx",
-     "src/pages/OrdersPage.tsx",
-     "src/pages/PerformanceDashboardPage.tsx",
-     "src/pages/ProfilePage.tsx",
-     "src/pages/RateLimitDashboardPage.tsx",
-     "src/pages/permissions/PermissionModuleList.tsx",
-     "src/pages/reports/useReportData.ts",
-     "src/routes/__tests__/inventario-rotas.test.ts",
-     "src/utils/webVitals.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    22
-   ],
-   [
-    "performance-budget.json",
-    3
+    23
    ],
    [
     ".github/workflows/ci.yml",
     3
    ],
    [
+    "src/components/ui/dialog.tsx",
+    2
+   ],
+   [
+    "src/components/ui/dropdown-menu.tsx",
+    2
+   ],
+   [
+    "src/components/ui/select.tsx",
+    2
+   ],
+   [
+    "src/pages/AdvancedReportsPage.tsx",
+    2
+   ],
+   [
+    "src/pages/map-tools/IsochroneTab.tsx",
+    2
+   ],
+   [
+    "src/pages/map-tools/MapMatchingTab.tsx",
+    2
+   ],
+   [
     "supabase/functions/lalamove-webhook/replay.ts",
     2
    ],
    [
-    "src/components/auth/PasswordStrengthIndicator.tsx",
-    2
-   ],
-   [
-    "src/components/layout/AppLayout.tsx",
+    "performance-budget.json",
     2
    ],
    [
@@ -120233,51 +120150,35 @@
     2
    ],
    [
-    "src/components/map/GeoHeatmap.tsx",
-    2
-   ],
-   [
-    "src/components/orders/AddressAutocomplete.tsx",
-    2
-   ],
-   [
-    "src/components/pwa/OfflineIndicator.tsx",
-    2
-   ],
-   [
-    "src/components/ui/smart-breadcrumbs.tsx",
-    2
-   ],
-   [
-    "src/hooks/useAchievementsSystem.tsx",
-    2
-   ],
-   [
-    "src/pages/AlertsPage.tsx",
-    2
-   ],
-   [
     "src/pages/ApprovalsPage.tsx",
     2
    ],
    [
-    "src/pages/AuthPage.tsx",
+    "vite.config.ts",
     2
    ],
    [
-    "src/pages/IncidentsPage.tsx",
+    "docs/integracoes/zapp-lalamove.md",
     2
    ],
    [
-    "src/pages/OrdersPage.tsx",
+    "supabase/functions/_shared/channels/zapp.test.ts",
     2
    ],
    [
-    "src/pages/PerformanceDashboardPage.tsx",
+    "supabase/functions/_shared/channels/zapp.ts",
     2
    ],
    [
-    "src/pages/ProfilePage.tsx",
+    "supabase/functions/zapp-callback/index.ts",
+    2
+   ],
+   [
+    "docs/agentes/github-ci.md",
+    2
+   ],
+   [
+    "scripts/ci/README.md",
     2
    ]
   ]

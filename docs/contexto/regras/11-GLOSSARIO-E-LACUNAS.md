@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4efa9f0a7e` · branch `main` · 2026-12-19 15:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a6523e7ab5` · branch `main` · 2026-12-19 16:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -310,13 +310,11 @@ _nenhum item encontrado_
 | coluna | coluna `first_seen_at` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `last_delivery_at` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `last_evaluated_at` usada no código não existe no schema de `drivers` |  |
-| coluna | coluna `last_reply_at` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `notes` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `preferred_channel` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `risk_level` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `risk_reasons` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `success_rate` usada no código não existe no schema de `drivers` |  |
-| coluna | coluna `whatsapp_checked_at` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `whitelisted` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `actual_delivery` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `bitrix24_deal_id` usada no código não existe no schema de `lalamove_orders` |  |
@@ -363,15 +361,12 @@ _nenhum item encontrado_
 | coluna | coluna `email_addresses` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `escalation_after_seconds` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `escalation_email_addresses` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `escalation_enabled` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `escalation_slack_channels` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `escalation_whatsapp_numbers` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `fallback_channel` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `fallback_recipients` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `message_template` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `min_interval_seconds` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `n8n_webhook_url` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `notify_bitrix24_task` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `notify_email` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `notify_n8n_webhook` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `notify_slack` usada no código não existe no schema de `alert_configurations` |  |
@@ -380,7 +375,6 @@ _nenhum item encontrado_
 | coluna | coluna `slack_channels` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `sms_numbers` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `whatsapp_numbers` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `zapp_group_jids` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `driver_name` usada no código não existe no schema de `driver_approval_queue` |  |
 | coluna | coluna `requested_at` usada no código não existe no schema de `driver_approval_queue` |  |
 | coluna | coluna `reviewed_at` usada no código não existe no schema de `driver_approval_queue` |  |

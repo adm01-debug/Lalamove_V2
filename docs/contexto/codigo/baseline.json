@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "4efa9f0a7e8b4a6b38e657fb9513d6492bb2b3db",
+  "commit": "a6523e7ab5abacb28e624039a240213a3281b5a1",
   "branch": "main",
-  "data_commit": "2026-12-19T12:50:23-03:00",
+  "data_commit": "2026-12-19T13:37:03-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "a6523e7",
+    "data": "2026-12-19",
+    "assunto": "chore(estilo): reformatar as 18 linhas com 400+ caracteres em src (item 227) (#1656)"
+   },
    {
     "sha": "4efa9f0",
     "data": "2026-12-19",
@@ -126,22 +131,17 @@
     "sha": "c919240",
     "data": "2026-12-19",
     "assunto": "feat(perf): chunk layout com teto proprio no orcamento de bundle (item 238 / UX-193) (#1618)"
-   },
-   {
-    "sha": "eaa32cc",
-    "data": "2026-12-19",
-    "assunto": "chore(edges): unifica versoes de runtime em todas as edge functions (item 699 / AI-12.3) (#1617)"
    }
   ],
   "arquivos_mudados_7d": 2264,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 196
+    "mudancas": 197
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 183
+    "mudancas": 189
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 92
+    "mudancas": 93
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 179
+    "mudancas": 180
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -250,10 +250,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
-   },
-   {
     "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
     "mudancas": 8
    },
@@ -268,6 +264,10 @@
    {
     "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 7
    },
    {
     "arquivo": "performance-budget.json",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2233,
   "arquivos_codigo": 1564,
-  "linhas_codigo": 229223,
+  "linhas_codigo": 229348,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -552,7 +552,7 @@
   },
   "src/components": {
    "arquivos": 381,
-   "linhas": 48435
+   "linhas": 48508
   },
   "src/contracts": {
    "arquivos": 3,
@@ -560,7 +560,7 @@
   },
   "src/hooks": {
    "arquivos": 219,
-   "linhas": 30070
+   "linhas": 30081
   },
   "src/i18n": {
    "arquivos": 2,
@@ -580,7 +580,7 @@
   },
   "src/pages": {
    "arquivos": 186,
-   "linhas": 33525
+   "linhas": 33556
   },
   "src/routes": {
    "arquivos": 8,
@@ -588,7 +588,7 @@
   },
   "src/services": {
    "arquivos": 13,
-   "linhas": 1555
+   "linhas": 1565
   },
   "src/test": {
    "arquivos": 1,
@@ -682,7 +682,7 @@
   },
   {
    "arquivo": "src/services/drivers.ts",
-   "linhas": 618
+   "linhas": 628
   },
   {
    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",

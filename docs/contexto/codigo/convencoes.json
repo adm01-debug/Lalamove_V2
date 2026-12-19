@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "chore(estilo): reformatar as 18 linhas com 400+ caracteres em src (item 227) (#1656)",
    "fix(e2e): novo pedido percorre os 4 passos do wizard antes de cotar (#1654)",
    "fix(edge): usa WebCrypto nativo no webhook em vez do std/crypto com wasm (#1653)",
    "fix(a11y): marca icone decorativo do lucide com aria-hidden (item 218) (#1650)",
-   "feat(zapp): envia localizacao, contato e escolha e le mensagem e saude no canal (itens 518/529/530/690/534) (#1649)",
-   "feat(zapp): header X-Api-Version enviado, aceito e travado no contrato (item 689) (#1588)"
+   "feat(zapp): envia localizacao, contato e escolha e le mensagem e saude no canal (itens 518/529/530/690/534) (#1649)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
