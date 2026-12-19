@@ -19,7 +19,7 @@
 | `check-external-api` | — |
 | `dp-sync` | `ext_cargos`, `ext_colaboradores`, `ext_departamentos` |
 | `escalate-alerts` | — |
-| `evaluate-driver` | `alerts`, `driver_approval_queue`, `driver_evaluations`, `driver_incidents`, `drivers`, `lalamove_orders`, `rate_limit_logs`, `risk_rules` |
+| `evaluate-driver` | `alerts`, `driver_approval_queue`, `driver_evaluations`, `drivers`, `lalamove_orders`, `rate_limit_logs`, `risk_rules` |
 | `external-companies` | `vw_cadastros_externos` |
 | `external-db-bridge` | `query_telemetry` |
 | `geo-admin` | `audit_log`, `user_roles` |
@@ -68,7 +68,7 @@
 | `bitrix24_tokens` | `bitrix24-oauth-callback`, `bitrix24-process-queue`, `bitrix24-spa-sync`, `bitrix24-sync`, `rotate-tokens`, `send-notification` |
 | `driver_approval_queue` | `evaluate-driver` |
 | `driver_evaluations` | `evaluate-driver` |
-| `driver_incidents` | `evaluate-driver`, `zapp-callback` |
+| `driver_incidents` | `zapp-callback` |
 | `driver_locations` | `job-worker`, `lalamove-webhook` |
 | `drivers` | `evaluate-driver`, `lalamove-api`, `lalamove-webhook`, `route-analyzer`, `send-notification`, `zapp-callback` |
 | `ext_cargos` | `dp-sync` |
