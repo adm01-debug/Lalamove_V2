@@ -81,14 +81,26 @@ test("soma gzip dos chunks iniciais e compara com o budget", () => {
 test("teto por chunk nomeado reprova acima do limite e falha se o chunk sumir", () => {
   const dir = fixture(4);
   const result = measure(dir, html);
-  // `lazy-module.js` (sem hash) vira o chunk nomeado que sobra depois do ultimo
-  // `-`: `lazy`. O hash tem o mesmo separador (ex.: `layout-BNrJCr-Q`).
-  assert.ok(result.chunks.some((item) => item.nome === "lazy"));
-  assert.deepEqual(evaluate(result, { "chunk:lazy": { maxKB: 9 } }), []);
-  const [acima] = evaluate(result, { "chunk:lazy": { maxKB: 5 } });
-  assert.match(acima, /chunk:lazy: .* KB gzip > budget 5 KB/u);
+  // `lazy-module.js` (sem hash) mantem o nome inteiro; chunk do Vite/rolldown e
+  // `[nome]-[hash8]`, e o hash pode conter `-` (ex.: `layout-BNrJCr-Q`). Sem a
+  // regra do hash o corte virava `lazy` no `-` e acusava `chunk:lazy-module`
+  // ausente num build que tinha o arquivo.
+  assert.ok(result.chunks.some((item) => item.nome === "lazy-module"));
+  assert.deepEqual(evaluate(result, { "chunk:lazy-module": { maxKB: 9 } }), []);
+  const [acima] = evaluate(result, { "chunk:lazy-module": { maxKB: 5 } });
+  assert.match(acima, /chunk:lazy-module: .* KB gzip > budget 5 KB/u);
   const [ausente] = evaluate(result, { "chunk:inexistente": { maxKB: 100 } });
   assert.match(ausente, /chunk:inexistente: chunk nao existe no build/u);
+});
+
+test("chunk com hash que contem hifen conserva o nome do grupo", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "bundle-budget-hash-"));
+  fixtureDirs.push(dir);
+  mkdirSync(path.join(dir, "assets"));
+  writeFileSync(path.join(dir, "assets", "layout-BNrJCr-Q.js"), "x");
+  writeFileSync(path.join(dir, "assets", "react-vendor-JnXXZPqy.js"), "y");
+  const nomes = measure(dir, "<html></html>").chunks.map((item) => item.nome).sort();
+  assert.deepEqual(nomes, ["layout", "react-vendor"]);
 });
 
 test("main falha com exit 1 acima do budget e 0 dentro dele", () => {
