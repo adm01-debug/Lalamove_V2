@@ -396,6 +396,7 @@ export function BounceBadge({ count, className, variant = 'default' }: BounceBad
   return (
     <span
       key={count}
+      data-badge={count}
       className={cn(
         "inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full animate-scale-in",
         variant === 'default' && "bg-primary text-primary-foreground",

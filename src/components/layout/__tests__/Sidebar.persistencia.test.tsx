@@ -20,7 +20,11 @@ vi.mock('@/hooks/useRealtimeSubscriptions', () => ({ useSidebarCountsRealtime: (
 
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Sidebar } from '@/components/layout/Sidebar';
-import { CHAVE_CATEGORIAS_ABERTAS, CHAVE_MENU_RECOLHIDO } from '@/components/layout/preferencias-menu';
+import {
+  CHAVE_CATEGORIAS_ABERTAS,
+  CHAVE_MENU_PREFERENCIA_TABLET,
+  CHAVE_MENU_RECOLHIDO,
+} from '@/components/layout/preferencias-menu';
 
 function renderSidebar() {
   return render(
@@ -46,6 +50,23 @@ describe('Sidebar — estado do menu persistido (itens 621 e 622)', () => {
     renderSidebar();
     fireEvent.click(screen.getByRole('button', { name: 'Recolher menu lateral' }));
     expect(localStorage.getItem(CHAVE_MENU_RECOLHIDO)).toBe('1');
+  });
+
+  it('no tablet (768–1023px) o menu nasce recolhido e expandir grava a escolha do tablet', () => {
+    const larguraOriginal = Object.getOwnPropertyDescriptor(window, 'innerWidth');
+    Object.defineProperty(window, 'innerWidth', { value: 820, configurable: true });
+    try {
+      const { container } = renderSidebar();
+      expect(container.querySelector('aside')?.className).toContain('w-20');
+      fireEvent.click(screen.getByRole('button', { name: 'Expandir menu lateral' }));
+      expect(container.querySelector('aside')?.className).toContain('w-64');
+      expect(localStorage.getItem(CHAVE_MENU_PREFERENCIA_TABLET)).toBe('0');
+      // A escolha do tablet nao sobrescreve a preferencia do desktop.
+      expect(localStorage.getItem(CHAVE_MENU_RECOLHIDO)).toBeNull();
+    } finally {
+      if (larguraOriginal) Object.defineProperty(window, 'innerWidth', larguraOriginal);
+      else Object.defineProperty(window, 'innerWidth', { value: 1024, configurable: true });
+    }
   });
 
   it('reabre com as categorias que estavam abertas e grava ao fechar', async () => {

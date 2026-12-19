@@ -4,8 +4,10 @@ import {
   CHAVE_MENU_RECOLHIDO,
   lerCategoriasAbertas,
   lerMenuRecolhido,
+  lerPreferenciaTablet,
   salvarCategoriasAbertas,
   salvarMenuRecolhido,
+  salvarPreferenciaTablet,
 } from '@/components/layout/preferencias-menu';
 
 describe('preferencias-menu (itens 621 e 622)', () => {
@@ -21,6 +23,15 @@ describe('preferencias-menu (itens 621 e 622)', () => {
     expect(localStorage.getItem(CHAVE_MENU_RECOLHIDO)).toBe('1');
     expect(lerMenuRecolhido()).toBe(true);
     salvarMenuRecolhido(false);
+    expect(lerMenuRecolhido()).toBe(false);
+  });
+
+  it('preferencia do tablet e tri-estado: sem escolha devolve null (padrao recolhido)', () => {
+    expect(lerPreferenciaTablet()).toBeNull();
+    salvarPreferenciaTablet(false);
+    expect(lerPreferenciaTablet()).toBe(false);
+    salvarPreferenciaTablet(true);
+    expect(lerPreferenciaTablet()).toBe(true);
     expect(lerMenuRecolhido()).toBe(false);
   });
 
