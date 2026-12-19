@@ -86,7 +86,7 @@ Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 | `guards-qualidade` | `Guardas de qualidade (lint, tipos, a11y, i18n, bundle)` | `lint-ratchet`, `typecheck-ratchet`, `implicit-any-ratchet`, `a11y-button-name-ratchet`, `check-i18n-parity`, `bundle-budget`, `check-edge-contracts`, `check-test-inventory` | `build` | — |
 | `migrations-gate` | `Migrations da PR ja estao em producao` | confere o `supabase/migrations-ledger.txt` contra os arquivos da PR | — | não |
 | `security` | (id) | `npm audit --audit-level=critical` | — | sim |
-| `contract-tests` | `Deno Contract Tests` | `deno test` em `_shared/contract.test.ts` + `lalamove-webhook/security.test.ts` | — | sim |
+| `contract-tests` | `Deno Contract Tests` | `contrato-zapp.mjs` + `deno test --allow-all --no-check` em **todos** os `supabase/functions/**/*.test.ts` (exceto os 2 de integracao, que rodam em `edge-integration-tests`); Deno `v2.x` | — | sim |
 | `sql-geo-tests` | `SQL Geo Trigger Tests` | testes SQL de trigger geo contra o banco | — | sim |
 | `geo-sql-tests` | `Geo geometry SQL tests` | testes SQL de geometria geo | `lint-and-typecheck` | sim |
 | `geo-trigger-sql-tests` | `Geo trigger SQL tests` | testes SQL de trigger geo | `lint-and-typecheck` | sim |
