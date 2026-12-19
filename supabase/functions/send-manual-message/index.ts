@@ -31,7 +31,7 @@ interface ManualBody {
 }
 
 async function serviceClient(): Promise<ManualMessageClient> {
-  const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.49.1");
+  const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.89.0");
   return createClient(
     Deno.env.get("SUPABASE_URL")!,
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,

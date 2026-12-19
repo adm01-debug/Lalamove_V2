@@ -4,7 +4,7 @@
 // Rotaciona tokens Bitrix24 que estão próximos de expirar
 // Deve ser chamada periodicamente (ex: a cada hora via cron job externo)
 
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
 import { logger } from '../_shared/logger.ts';
 import {
   jsonResponse,

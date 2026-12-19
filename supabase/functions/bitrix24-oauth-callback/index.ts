@@ -15,7 +15,7 @@
 // BITRIX24_DOMAIN); foi o vetor do C-007.
 
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { resolverDominioBitrix24, urlPortalBitrix24 } from "../_shared/bitrix24-domain.ts";
 import { verificarState } from "../_shared/bitrix24-oauth-state.ts";
 import { corsFor } from "../_shared/cors.ts";

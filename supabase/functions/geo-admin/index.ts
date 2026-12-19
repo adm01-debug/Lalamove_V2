@@ -12,7 +12,7 @@
 // em silencio deixaria o token vazado vivo. Quem chama e responsavel pelo passo 2.
 
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import {
   buildCreateTokenBody,
   pickTokenToRevoke,
