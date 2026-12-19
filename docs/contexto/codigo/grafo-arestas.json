@@ -1715,10 +1715,9 @@
   "src/hooks/useActiveAlerts.ts": [
    "src/hooks/useAuth.tsx",
    "src/hooks/useRealtimeSubscriptions.ts",
-   "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts",
    "src/lib/queryKeys.ts",
    "src/lib/toastErroComRetry.ts",
+   "src/services/alerts.ts",
    "src/types/index.ts",
    "src/utils/logger.ts"
   ],
@@ -1759,8 +1758,8 @@
   ],
   "src/hooks/useApprovalActions.ts": [
    "src/hooks/useGlobalUndo.tsx",
-   "src/integrations/supabase/client.ts",
    "src/lib/queryKeys.ts",
+   "src/services/drivers.ts",
    "src/types/index.ts",
    "src/utils/logger.ts"
   ],
@@ -1856,10 +1855,9 @@
    "src/utils/logger.ts"
   ],
   "src/hooks/useDrivers.ts": [
-   "src/integrations/supabase/client.ts",
    "src/lib/queryKeys.ts",
    "src/lib/writeGuard.ts",
-   "src/types/index.ts",
+   "src/services/drivers.ts",
    "src/utils/logger.ts"
   ],
   "src/hooks/useErrorLogs.ts": [
@@ -1990,10 +1988,8 @@
   ],
   "src/hooks/usePendingApprovals.ts": [
    "src/hooks/useApprovalActions.ts",
-   "src/integrations/supabase/client.ts",
    "src/lib/queryKeys.ts",
-   "src/types/index.ts",
-   "src/utils/logger.ts"
+   "src/services/drivers.ts"
   ],
   "src/hooks/usePermissions.ts": [
    "src/hooks/useAuth.tsx",
@@ -2044,10 +2040,8 @@
    "src/utils/logger.ts"
   ],
   "src/hooks/useRecentOrders.ts": [
-   "src/integrations/supabase/client.ts",
-   "src/lib/orderSearch.ts",
-   "src/types/index.ts",
-   "src/utils/logger.ts"
+   "src/services/orders.ts",
+   "src/types/index.ts"
   ],
   "src/hooks/useRegionResolver.ts": [
    "src/integrations/supabase/client.ts",
@@ -3813,6 +3807,18 @@
    "src/components/layout/sidebar-config.ts",
    "src/lib/roles.ts"
   ],
+  "src/services/alerts.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/types/index.ts",
+   "src/utils/logger.ts"
+  ],
+  "src/services/drivers.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/writeGuard.ts",
+   "src/types/index.ts",
+   "src/utils/logger.ts"
+  ],
   "src/services/errorMonitoring.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
@@ -3827,6 +3833,12 @@
   ],
   "src/services/ipWhitelist.ts": [
    "src/integrations/supabase/client.ts"
+  ],
+  "src/services/orders.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/orderSearch.ts",
+   "src/types/index.ts",
+   "src/utils/logger.ts"
   ],
   "src/services/passwordResetRequests.ts": [
    "src/hooks/usePasswordResetActions.ts",

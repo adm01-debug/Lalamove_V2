@@ -253,7 +253,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 165
+   "arquivos_puxados": 169
   },
   {
    "caminho": "/*",
@@ -450,7 +450,7 @@
     "radio",
     "status"
    ],
-   "arquivos_puxados": 89
+   "arquivos_puxados": 90
   },
   {
    "caminho": "/analytics",
@@ -578,6 +578,7 @@
    ],
    "tabelas": [
     "driver_approval_queue",
+    "driver_incidents",
     "drivers"
    ],
    "rpcs": [
@@ -592,7 +593,7 @@
     "heading",
     "status"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 86
   },
   {
    "caminho": "/auth",
@@ -1034,6 +1035,7 @@
     "useUpdateIncident"
    ],
    "tabelas": [
+    "driver_approval_queue",
     "driver_evaluations",
     "driver_incidents",
     "drivers",
@@ -1042,6 +1044,7 @@
     "user_roles"
    ],
    "rpcs": [
+    "classificar_motorista_da_fila",
     "get_user_permissions",
     "upsert_runtime_error"
    ],
@@ -1055,7 +1058,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 99
+   "arquivos_puxados": 100
   },
   {
    "caminho": "/error-monitoring",
@@ -1432,10 +1435,12 @@
     "useUpdateIncident"
    ],
    "tabelas": [
+    "driver_approval_queue",
     "driver_incidents",
     "drivers"
    ],
    "rpcs": [
+    "classificar_motorista_da_fila",
     "upsert_runtime_error"
    ],
    "edges": [
@@ -1444,7 +1449,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 63
+   "arquivos_puxados": 64
   },
   {
    "caminho": "/ip-whitelist",
@@ -2349,7 +2354,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 195
+   "arquivos_puxados": 196
   },
   {
    "caminho": "/password-reset-approvals",
@@ -4500,7 +4505,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 626
+   "arquivos_puxados": 629
   }
  ],
  "menu": [

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `60c3f7bd8b` · branch `main` · 2026-12-19 06:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `23b452ad4d` · branch `main` · 2026-12-19 06:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -808,11 +808,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `step` | `quoting` | compara | `src/components/orders/NewOrderDialog.tsx` |
 | `step` | `scan` | compara | `src/components/auth/MFAEnroll.tsx` |
 | `step` | `start` | compara | `src/components/auth/MFAEnroll.tsx` |
-| `status` | `ALL` | compara | `src/hooks/useNotificationHistory.ts`<br>`src/hooks/useRecentOrders.ts`<br>`src/pages/DriversPage.tsx`<br>`src/pages/IncidentsPage.tsx`<br>`src/pages/OrdersPage.tsx` |
-| `status` | `APPROVED` | compara, escreve, filtra | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useApprovalActions.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>… +5 |
+| `status` | `ALL` | compara | `src/hooks/useNotificationHistory.ts`<br>`src/pages/DriversPage.tsx`<br>`src/pages/IncidentsPage.tsx`<br>`src/pages/OrdersPage.tsx`<br>`src/services/orders.ts` |
+| `status` | `APPROVED` | compara, escreve, filtra | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useMetrics.ts`<br>`src/hooks/useRealtimeSubscriptions.ts`<br>`src/pages/approvals/ApprovalCard.tsx`<br>… +3 |
 | `status` | `ASSIGNING_DRIVER` | compara, escreve, filtra | `src/lib/lalamoveOrderEdit.ts`<br>`supabase/functions/lalamove-api/index.ts`<br>`supabase/functions/lalamove-webhook/index.ts` |
-| `status` | `BLACKLIST` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/components/drivers/DriverProfileTabs.tsx`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>`src/pages/drivers/DriverCard.tsx`<br>… +2 |
-| `status` | `BLOCKED` | compara, escreve, filtra | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useApprovalActions.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>… +3 |
+| `status` | `BLACKLIST` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/components/drivers/DriverProfileTabs.tsx`<br>`src/hooks/useMetrics.ts`<br>`src/pages/drivers/DriverCard.tsx`<br>`src/pages/drivers/useDriversPageController.tsx`<br>… +2 |
+| `status` | `BLOCKED` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useMetrics.ts`<br>`src/pages/drivers/DriverCard.tsx`<br>`src/services/drivers.ts`<br>… +2 |
 | `status` | `CANCELLED` | compara, escreve | `src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDeliveryMetrics.ts`<br>`src/pages/reports/useReportData.ts`<br>`supabase/functions/evaluate-driver/index.ts`<br>`supabase/functions/lalamove-api/index.ts` |
 | `status` | `COMPLETED` | compara, filtra | `src/components/dashboard/ordersTable/config.ts`<br>`src/hooks/useAnalyticsData.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/useDeliveryHeatmapData.ts`<br>… +6 |
 | `status` | `CONSUMED` | escreve | `supabase/functions/lalamove-api/index.ts` |
@@ -826,15 +826,15 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `ON_GOING` | compara, escreve, filtra | `src/components/dashboard/ordersTable/OrderCard.tsx`<br>`src/components/dashboard/ordersTable/OrdersTableDesktop.tsx`<br>`src/components/dashboard/ordersTable/config.ts`<br>`src/components/orders/orderDetail/GuardianIntelligenceSection.tsx`<br>`src/hooks/useDashboardStats.ts`<br>… +5 |
 | `status` | `OPEN` | compara | `src/pages/IncidentsPage.tsx` |
 | `status` | `OVER_QUERY_LIMIT` | compara | `supabase/functions/geo-gateway/providers/google.ts` |
-| `status` | `PENDING` | compara, escreve, filtra | `src/hooks/useApprovalActions.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/useJobQueue.ts`<br>`src/hooks/useMetrics.ts`<br>… +8 |
-| `status` | `PENDING_APPROVAL` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useApprovalActions.ts`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>`src/pages/drivers/DriverCard.tsx`<br>… +3 |
+| `status` | `PENDING` | compara, escreve, filtra | `src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/useJobQueue.ts`<br>`src/hooks/useMetrics.ts`<br>`src/hooks/usePredictiveAnalysis.ts`<br>… +7 |
+| `status` | `PENDING_APPROVAL` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useMetrics.ts`<br>`src/pages/drivers/DriverCard.tsx`<br>`src/pages/drivers/useDriversPageController.tsx`<br>`src/services/drivers.ts`<br>… +2 |
 | `status` | `PICKED_UP` | compara, escreve | `src/components/dashboard/ordersTable/config.ts`<br>`src/lib/lalamoveOrderEdit.ts`<br>`supabase/functions/lalamove-webhook/index.ts` |
 | `status` | `PROCESSING` | compara | `src/pages/JobQueuePage.tsx` |
-| `status` | `REJECTED` | compara, filtra | `src/hooks/useApprovalActions.ts`<br>`src/hooks/useDeliveryMetrics.ts`<br>`src/hooks/useMetrics.ts`<br>`src/hooks/usePendingApprovals.ts`<br>`src/hooks/useRealtimeSubscriptions.ts` |
+| `status` | `REJECTED` | compara, filtra | `src/hooks/useDeliveryMetrics.ts`<br>`src/hooks/useMetrics.ts`<br>`src/hooks/useRealtimeSubscriptions.ts`<br>`src/services/drivers.ts` |
 | `status` | `REQUEST_DENIED` | compara | `supabase/functions/geo-gateway/providers/google.ts` |
 | `status` | `SUBSCRIBED` | compara | `src/lib/activeDeliveries.ts` |
 | `status` | `Situação` | escreve | `src/pages/externalData/ExternalRecordDialog.tsx` |
-| `status` | `WHITELIST` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useDrivers.ts`<br>`src/hooks/useMetrics.ts`<br>`src/pages/drivers/DriverCard.tsx`<br>`src/pages/drivers/useDriversPageController.tsx`<br>… +1 |
+| `status` | `WHITELIST` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useMetrics.ts`<br>`src/pages/drivers/DriverCard.tsx`<br>`src/pages/drivers/useDriversPageController.tsx`<br>`src/services/drivers.ts`<br>… +1 |
 | `status` | `ZERO_RESULTS` | compara | `supabase/functions/geo-gateway/providers/google.ts` |
 | `status` | `all` | compara, escreve | `src/hooks/advancedReports/resumos.ts`<br>`src/hooks/advancedReports/tipos.ts`<br>`src/hooks/useMessaging.ts`<br>`src/pages/AdvancedReportsPage.tsx`<br>`src/services/passwordResetRequests.ts` |
 | `status` | `approved` | compara, escreve | `src/hooks/usePasswordResetActions.ts`<br>`src/pages/PasswordResetApprovalsPage.tsx` |
@@ -930,10 +930,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `sync_status` | `pending` | escreve, filtra | `src/hooks/healthChecks.ts`<br>`src/hooks/useBitrix24.ts`<br>`supabase/functions/bitrix24-process-queue/concurrency.ts`<br>`supabase/functions/bitrix24-process-queue/index.ts` |
 | `sync_status` | `processing` | escreve, filtra | `supabase/functions/bitrix24-process-queue/concurrency.ts`<br>`supabase/functions/bitrix24-process-queue/index.ts` |
 | `sync_status` | `success` | compara | `src/pages/Bitrix24Page.tsx`<br>`supabase/functions/bitrix24-spa-sync/mapping.ts` |
-| `p_driver_status` | `BLACKLIST` | escreve | `src/hooks/useApprovalActions.ts` |
-| `p_driver_status` | `WHITELIST` | escreve | `src/hooks/useApprovalActions.ts` |
 | `p_queue_status` | `APPROVED` | escreve | `src/hooks/useApprovalActions.ts` |
 | `p_queue_status` | `REJECTED` | escreve | `src/hooks/useApprovalActions.ts` |
+| `p_driver_status` | `BLACKLIST` | escreve | `src/hooks/useApprovalActions.ts` |
+| `p_driver_status` | `WHITELIST` | escreve | `src/hooks/useApprovalActions.ts`<br>`src/services/drivers.ts` |
 | `refresh_status` | `success` | escreve | `src/hooks/useCacheViews.ts` |
 | `approval_status` | `PENDING` | escreve | `src/integrations/supabase/types.ts` |
 | `pop_status` | `picked_up` | escreve | `supabase/functions/lalamove-webhook/index.ts`<br>`supabase/functions/zapp-callback/inbound-exec.ts` |
@@ -1027,6 +1027,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SnapshotTone | live \| fresh \| stale | `src/lib/uapiSnapshot.ts` |
 | UrgencyLevel | normal \| attention \| urgent \| critical | `src/lib/urgency.ts` |
 | IDIOMAS_SUPORTADOS | 'pt-BR', 'en', 'es' | `src/lib/userPreferences.ts` |
+| QueueDecision | APPROVED \| REJECTED | `src/services/drivers.ts` |
 | RiskLevel | LOW = 'LOW', MEDIUM = 'MEDIUM', HIGH = 'HIGH', CRITICAL = 'CRITICAL' | `src/types/driver.ts` |
 | ProviderName | google \| mapbox | `src/types/geo.ts` |
 | GeoFunction | tiles \| autocomplete \| geocode \| reverse \| route \| matrix \| static \| snap \| isochrone \| optimization \| tilequery | `src/types/geo.ts` |
@@ -1923,7 +1924,6 @@ _nenhum item encontrado_
 | `FUSO` | `'America/Sao_Paulo'` | `src/hooks/rateLimitChart.ts` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
 | `TABLET_BREAKPOINT` | `1024` | `src/hooks/use-mobile.tsx` |
-| `ALREADY_DECIDED` | `'ALREADY_DECIDED'` | `src/hooks/useApprovalActions.ts` |
 | `MAX_RECENT_SEARCHES` | `5` | `src/hooks/useCommandPaletteSearch.ts` |
 | `CONTACTS_PAGE_SIZE` | `1000` | `src/hooks/useContacts.ts` |
 | `CONTACTS_MAX_PAGES` | `50` | `src/hooks/useContacts.ts` |
@@ -1933,9 +1933,6 @@ _nenhum item encontrado_
 | `PAGE_SIZE` | `1000` | `src/hooks/useDeliveryMetrics.ts` |
 | `PAGE_SIZE` | `1000` | `src/hooks/useDeliveryMetrics.ts` |
 | `TITULO_BASE` | `'Lalamove Guardian - Monitoramento de Entregas'` | `src/hooks/useDocumentTitle.ts` |
-| `DRIVERS_PAGE_SIZE` | `1000` | `src/hooks/useDrivers.ts` |
-| `DRIVERS_MAX_PAGES` | `50` | `src/hooks/useDrivers.ts` |
-| `INCIDENT_SCAN_LIMIT` | `5000` | `src/hooks/useDrivers.ts` |
 | `PAGINA` | `1000` | `src/hooks/useErrorLogs.ts` |
 | `SESSION_TTL_MS` | `170` | `src/hooks/useGeoSearch.ts` |
 | `DEFAULT_BIAS_RADIUS_M` | `50` | `src/hooks/useGeoSearch.ts` |
@@ -1952,15 +1949,12 @@ _nenhum item encontrado_
 | `HISTORY_LIMIT` | `200` | `src/hooks/useNotificationHistory.ts` |
 | `DB_VERSION` | `1` | `src/hooks/useOfflineStorage.ts` |
 | `ORDER_MESSAGES_LIMIT` | `100` | `src/hooks/useOrderMessages.ts` |
-| `PENDING_PAGE_SIZE` | `20` | `src/hooks/usePendingApprovals.ts` |
-| `RISK_PAGE_SIZE` | `1000` | `src/hooks/usePendingApprovals.ts` |
 | `DEBOUNCE_MS` | `800` | `src/hooks/useRascunhoPedido.ts` |
 | `RATE_LIMIT_PAGE_SIZE` | `100` | `src/hooks/useRateLimiting.ts` |
 | `RATE_LIMIT_CHART_HOURS` | `24` | `src/hooks/useRateLimiting.ts` |
 | `RATE_LIMIT_CHART_MAX_ROWS` | `5000` | `src/hooks/useRateLimiting.ts` |
 | `PAGE_SIZE` | `20` | `src/hooks/useRecentOrders.ts` |
 | `PEDIDOS_FALLBACK_MS` | `5` | `src/hooks/useRecentOrders.ts` |
-| `EXPORT_PAGE_SIZE` | `1000` | `src/hooks/useRecentOrders.ts` |
 | `PRECISION` | `3` | `src/hooks/useRegionResolver.ts` |
 | `MAX_PER_RUN` | `60` | `src/hooks/useRegionResolver.ts` |
 | `CONCURRENCY` | `5` | `src/hooks/useRegionResolver.ts` |
@@ -2016,7 +2010,15 @@ _nenhum item encontrado_
 | `OPTIMIZATION_THRESHOLD_PCT` | `5` | `src/pages/map-tools/OptimizationTab.tsx` |
 | `FALLBACK_NONE` | `'none'` | `src/pages/mapsSettings/constantes.ts` |
 | `MAX_ACOES_RAPIDAS` | `2` | `src/routes/route-config.ts` |
+| `DRIVERS_PAGE_SIZE` | `1000` | `src/services/drivers.ts` |
+| `DRIVERS_MAX_PAGES` | `50` | `src/services/drivers.ts` |
+| `INCIDENT_SCAN_LIMIT` | `5000` | `src/services/drivers.ts` |
+| `PENDING_PAGE_SIZE` | `20` | `src/services/drivers.ts` |
+| `RISK_PAGE_SIZE` | `1000` | `src/services/drivers.ts` |
+| `ALREADY_DECIDED` | `'ALREADY_DECIDED'` | `src/services/drivers.ts` |
 | `DEDUP_WINDOW_MS` | `30` | `src/services/errorMonitoring.ts` |
+| `PEDIDOS_PAGE_SIZE` | `20` | `src/services/orders.ts` |
+| `EXPORT_PAGE_SIZE` | `1000` | `src/services/orders.ts` |
 | `INCIDENT_SCAN_LIMIT` | `5000` | `src/services/reportData.ts` |
 | `REPORT_PAGE_SIZE` | `1000` | `src/services/reportData.ts` |
 | `REPORT_MAX_PAGES` | `100` | `src/services/reportData.ts` |
@@ -2317,7 +2319,6 @@ _nenhum item encontrado_
 | 1 | `src/components/webhooks/WebhookConfigPanel.tsx` |
 | 5000 | `src/components/webhooks/WebhookSecurityPanel.tsx` |
 | 1 | `src/hooks/healthChecks.ts` |
-| 20 | `src/hooks/useActiveAlerts.ts` |
 | 10 | `src/hooks/useAnalyticsData.ts` |
 | 100 | `src/hooks/useBitrix24.ts` |
 | 50 | `src/hooks/useBitrix24.ts` |
@@ -2341,7 +2342,6 @@ _nenhum item encontrado_
 | 60 | `src/hooks/useMessaging.ts` |
 | 100 | `src/hooks/useNotificationHistory.ts` |
 | 5000 | `src/hooks/useNotificationHistory.ts` |
-| 50 | `src/hooks/usePendingApprovals.ts` |
 | 100 | `src/hooks/usePredictiveAnalysis.ts` |
 | 50 | `src/hooks/usePredictiveAnalysis.ts` |
 | 500 | `src/hooks/useQueryTelemetry.ts` |
@@ -2350,6 +2350,8 @@ _nenhum item encontrado_
 | 1 | `src/hooks/useUAPIImport.ts` |
 | 200 | `src/hooks/useUserDevices.ts` |
 | 5000 | `src/hooks/useWebhookSecurityMetrics.ts` |
+| 20 | `src/services/alerts.ts` |
+| 50 | `src/services/drivers.ts` |
 | 500 | `src/services/evaluations.ts` |
 | 1 | `supabase/functions/_shared/messaging/auto-notices.ts` |
 | 20 | `supabase/functions/_shared/messaging/auto-notices.ts` |
@@ -3353,7 +3355,6 @@ _nenhum item encontrado_
 | outra aba salvou primeiro e este update nao pode sobrescrever. */ | `src/hooks/useAlertConfigurations.ts` |
 | O liga/desliga e os minutos vivem na linha do canal da regra | `src/hooks/useAlertSettings.ts` |
 | Falha de leitura nao pode virar INSERT as cegas: com a chave unica | `src/hooks/useAlertSettings.ts` |
-| Falhar aqui nao pode impedir a acao em si: o desfazer degrada para devolver | `src/hooks/useApprovalActions.ts` |
 | que expira, é revogada ou é encerrada em outra aba não passa pelo botão | `src/hooks/useAuth.tsx` |
 | dispara de hora em hora com o mesmo id e não pode zerar o cache. | `src/hooks/useAuth.tsx` |
 | security_invoker + RLS admin em cache_refresh_log: sem permissão o join | `src/hooks/useCacheViews.ts` |
@@ -3370,7 +3371,6 @@ _nenhum item encontrado_
 | pedido sem prazo registrado fica fora da conta, nao vira "no prazo". | `src/hooks/useDashboardStats.ts` |
 | Mesma regra dos outros painies: src/lib/deliveryDuration.ts | `src/hooks/useDeliveryMetrics.ts` |
 | `JSON.stringify` basta porque todos os formularios guardam apenas escalares e | `src/hooks/useDirtyTracker.ts` |
-| resposta no maximo de linhas (1000) sem devolver erro. Acima disso o mapa | `src/hooks/useDrivers.ts` |
 | Etapa 250: erro de busca nao pode derrubar a tela inteira como se o | `src/hooks/useErrorLogs.ts` |
 | - =term     : Exact match (items must include "term" exactly) | `src/hooks/useFuseSearch.ts` |
 | - ^term     : Prefix match (items must start with "term") | `src/hooks/useFuseSearch.ts` |
@@ -3390,7 +3390,6 @@ _nenhum item encontrado_
 | 42501 toda vez e, se um dia a permissão voltasse, o próprio login | `src/hooks/useLoginLockout.ts` |
 | * `void` proposital: falha de auditoria não pode desfazer um MFA já aprovado. | `src/hooks/useMFA.ts` |
 | Falhar aqui nao pode abrir tela que exige segundo fator (ver ProtectedRoute) | `src/hooks/useMFA.ts` |
-| corta a resposta no maximo de linhas sem erro, entao nenhuma pagina pode ser | `src/hooks/usePendingApprovals.ts` |
 | Etapa 176: o papel tem uma unica definicao (src/lib/roles.ts); aqui apenas reexporta. | `src/hooks/usePermissions.ts` |
 | Falhar aqui derruba o acesso; uma oscilacao de rede nao pode expulsar o operador | `src/hooks/usePermissions.ts` |
 | Verificar se usuário tem uma permissão específica | `src/hooks/usePermissions.ts` |
@@ -3402,7 +3401,6 @@ _nenhum item encontrado_
 | `src/pages` nao pode chamar `supabase.from` (etapa 173). | `src/hooks/useQueryTelemetry.ts` |
 | Etapa 177: paginas explicitas. O PostgREST corta no limite do projeto sem | `src/hooks/useRateLimiting.ts` |
 | Buscar logs de rate limit | `src/hooks/useRateLimiting.ts` |
-| Pagina de 1000 em 1000 (limite padrao do PostgREST) ate o setimo lote, para | `src/hooks/useRecentOrders.ts` |
 | `permanent` (Geocoding v6) — resultado temporário não pode ser retido | `src/hooks/useRegionResolver.ts` |
 | * Máximo de coordenadas novas resolvidas por execução (proteção de custo). */ | `src/hooks/useRegionResolver.ts` |
 | * Máximo de chaves por consulta ao backend (evita URLs longas no filtro `in`). */ | `src/hooks/useRegionResolver.ts` |
@@ -3499,7 +3497,12 @@ _nenhum item encontrado_
 | mesmo pai de atalho; no maximo `MAX_ACOES_RAPIDAS`. Antes era um record | `src/routes/route-config.ts` |
 | * Item 617: irmao de negocio que mora em outra secao (`/drivers` e resolvido em | `src/routes/route-config.ts` |
 | * Item 620: a regra de "item de menu ativo" num lugar so. Antes cada menu | `src/routes/route-config.ts` |
+| resposta no maximo de linhas (1000) sem devolver erro. Acima disso o mapa | `src/services/drivers.ts` |
+| corta a resposta no maximo de linhas sem erro, entao nenhuma pagina pode ser | `src/services/drivers.ts` |
+| Falhar aqui nao pode impedir a acao em si: o desfazer degrada para devolver | `src/services/drivers.ts` |
+| * Reabre a solicitacao somente se ela ainda estiver no status que a decisao deixou. */ | `src/services/drivers.ts` |
 | regra continuava la (item 856). Com `.select()->count`, zero linha e erro. | `src/services/ipWhitelist.ts` |
+| Pagina de 1000 em 1000 (limite padrao do PostgREST) ate o setimo lote, para | `src/services/orders.ts` |
 | PostgREST devolve no maximo 1000 linhas por request. Sem paginar, o relatorio | `src/services/reportData.ts` |
 | subcontava total, concluidos, cancelados, taxa no prazo e distribuicoes. | `src/services/reportData.ts` |
 | * Precisão de geocodificação — mesmo vocabulário de negócio do edge. */ | `src/types/geo.ts` |
@@ -3562,5 +3565,4 @@ _nenhum item encontrado_
 | coleta - via Avenida" com um "A" acentuado custa 2. A regra e agressiva de | `supabase/functions/_shared/channels/sms.ts` |
 | é o mesmo do WhatsApp, então reusar a regra evita divergência entre canais. | `supabase/functions/_shared/channels/zapp.ts` |
 | Mesmo limite do contrato (`integration-messages`, GROUP_JID): id curto demais | `supabase/functions/_shared/channels/zapp.ts` |
-| * Destino aceito pelo Zapp: telefone vira dígitos (mesma regra do Evolution) e | `supabase/functions/_shared/channels/zapp.ts` |
-| … +262 linhas — lista completa em `context.json` | |
+| … +263 linhas — lista completa em `context.json` | |

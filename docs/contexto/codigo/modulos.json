@@ -536,11 +536,13 @@
     "evaluate-driver"
    ],
    "tabelas": [
+    "driver_approval_queue",
     "driver_evaluations",
     "driver_incidents",
     "drivers"
    ],
    "rpcs": [
+    "classificar_motorista_da_fila",
     "upsert_runtime_error"
    ],
    "buckets": [],
@@ -2234,7 +2236,7 @@
    "modulo": "hooks",
    "arquivos": 117,
    "testes": 14,
-   "linhas": 19752,
+   "linhas": 18906,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -3022,13 +3024,11 @@
      "webhook_events"
     ],
     "rpcs": [
-     "acknowledge_alert",
      "admin_assign_user_role",
      "admin_list_user_roles",
      "admin_revoke_user_role",
      "alertas_email_sem_chave",
      "check_login_lockout_v2",
-     "classificar_motorista_da_fila",
      "driver_stats_manager",
      "enfileirar_job",
      "geo_budget_status",
@@ -3098,6 +3098,7 @@
     "integrations/supabase",
     "lib",
     "routes",
+    "services",
     "types",
     "utils"
    ],
@@ -3437,7 +3438,8 @@
     "pages/profile",
     "pages/reports",
     "pages/roles",
-    "routes"
+    "routes",
+    "services"
    ],
    "depende_de_modulos": [
     "components/drivers",
@@ -4476,10 +4478,12 @@
    ],
    "edges": [],
    "tabelas": [
+    "driver_approval_queue",
     "driver_incidents",
     "drivers"
    ],
    "rpcs": [
+    "classificar_motorista_da_fila",
     "upsert_runtime_error"
    ],
    "buckets": [],
@@ -4663,10 +4667,12 @@
     "evaluate-driver"
    ],
    "tabelas": [
+    "driver_approval_queue",
     "driver_incidents",
     "drivers"
    ],
    "rpcs": [
+    "classificar_motorista_da_fila",
     "upsert_runtime_error"
    ],
    "buckets": [],
@@ -5871,9 +5877,9 @@
   },
   {
    "modulo": "services",
-   "arquivos": 7,
+   "arquivos": 10,
    "testes": 2,
-   "linhas": 444,
+   "linhas": 1374,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -5886,6 +5892,8 @@
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [
+    "alerts",
+    "driver_approval_queue",
     "driver_evaluations",
     "driver_incidents",
     "drivers",
@@ -5898,6 +5906,8 @@
     "user_roles"
    ],
    "rpcs": [
+    "acknowledge_alert",
+    "classificar_motorista_da_fila",
     "get_user_permissions",
     "upsert_runtime_error"
    ],
@@ -5916,6 +5926,8 @@
    "diretos": {
     "edges": [],
     "tabelas": [
+     "alerts",
+     "driver_approval_queue",
      "driver_evaluations",
      "driver_incidents",
      "drivers",
@@ -5926,11 +5938,14 @@
      "role_permissions"
     ],
     "rpcs": [
+     "acknowledge_alert",
+     "classificar_motorista_da_fila",
      "upsert_runtime_error"
     ]
    },
    "importado_por_outros_modulos": [
     "components",
+    "hooks",
     "pages",
     "pages/ip-whitelist",
     "pages/reports",
@@ -5939,6 +5954,8 @@
    "depende_de_modulos": [
     "hooks",
     "integrations/supabase",
+    "lib",
+    "types",
     "utils"
    ],
    "pacotes_externos": []
@@ -5982,7 +5999,8 @@
     "pages/drivers",
     "pages/evaluations",
     "pages/map-tools",
-    "pages/orders"
+    "pages/orders",
+    "services"
    ],
    "depende_de_modulos": [
     "integrations/supabase"

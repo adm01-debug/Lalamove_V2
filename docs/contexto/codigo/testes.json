@@ -3238,7 +3238,7 @@
   {
    "arquivo": "src/lib/__tests__/orderSearch.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 85,
+   "linhas": 86,
    "testa": [
     "src/lib/orderSearch.ts"
    ],
@@ -6300,7 +6300,10 @@
    "singu-sync"
   ],
   "servicos": [
+   "src/services/alerts.ts",
+   "src/services/drivers.ts",
    "src/services/evaluations.ts",
+   "src/services/orders.ts",
    "src/services/passwordResetRequests.ts",
    "src/services/rolePermissions.ts"
   ]

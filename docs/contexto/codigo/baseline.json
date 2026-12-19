@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "60c3f7bd8badcf257a651d68f8515294d18f7b57",
+  "commit": "23b452ad4d681613e3f6a55dbe867e69258540f2",
   "branch": "main",
-  "data_commit": "2026-12-19T03:10:56-03:00",
+  "data_commit": "2026-12-19T03:28:32-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "23b452a",
+    "data": "2026-12-19",
+    "assunto": "feat(servicos): camada de servicos para pedidos, motoristas e alertas (item 598) (#1607)"
+   },
    {
     "sha": "60c3f7b",
     "data": "2026-12-19",
@@ -126,14 +131,9 @@
     "sha": "c174c7f",
     "data": "2026-12-19",
     "assunto": "perf(dashboard): memoiza linha de pedido mobile e card de alerta (item 577) (#1578)"
-   },
-   {
-    "sha": "3793542",
-    "data": "2026-12-19",
-    "assunto": "docs(ci): corrige secrets reais e mapa de verify_jwt do deploy de edges (item 871) (#1576)"
    }
   ],
-  "arquivos_mudados_7d": 2246,
+  "arquivos_mudados_7d": 2249,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
@@ -169,11 +169,11 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "inventario/estado/rotas.json",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "src/components/dashboard",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "pasta": "src/integrations/supabase",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -266,10 +266,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/evaluate-driver/index.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/lalamove-webhook/index.ts",
     "mudancas": 7
    },
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "src/index.css",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/evaluate-driver/index.ts",
     "mudancas": 6
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2215,
-  "arquivos_codigo": 1552,
-  "linhas_codigo": 226654,
+  "arquivos_total": 2218,
+  "arquivos_codigo": 1555,
+  "linhas_codigo": 226739,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -556,7 +556,7 @@
   },
   "src/hooks": {
    "arquivos": 219,
-   "linhas": 30929
+   "linhas": 30083
   },
   "src/i18n": {
    "arquivos": 2,
@@ -568,7 +568,7 @@
   },
   "src/lib": {
    "arquivos": 134,
-   "linhas": 10532
+   "linhas": 10533
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -583,8 +583,8 @@
    "linhas": 904
   },
   "src/services": {
-   "arquivos": 10,
-   "linhas": 625
+   "arquivos": 13,
+   "linhas": 1555
   },
   "src/test": {
    "arquivos": 1,
@@ -677,6 +677,10 @@
    "linhas": 659
   },
   {
+   "arquivo": "src/services/drivers.ts",
+   "linhas": 618
+  },
+  {
    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
    "linhas": 561
   },
@@ -711,10 +715,6 @@
   {
    "arquivo": "src/integrations/supabase/types/views.tables.ts",
    "linhas": 510
-  },
-  {
-   "arquivo": "src/hooks/useLalamoveUapi.ts",
-   "linhas": 509
   }
  ],
  "qualidade": {
@@ -723,7 +723,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,
-  "arquivos_acima_500_linhas": 28
+  "arquivos_acima_500_linhas": 29
  },
  "todos": [
   {

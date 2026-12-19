@@ -18,7 +18,7 @@
   "servicos_logica": [
    "src/lib (73)",
    "src/integrations (22)",
-   "src/services (7)"
+   "src/services (10)"
   ],
   "testes": [
    "co-localizado (__tests__) (273)",
@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
+   "feat(servicos): camada de servicos para pedidos, motoristas e alertas (item 598) (#1607)",
    "refactor(prefetch): tira o mapa de imports de dentro do usePrefetch e cobre todas as rotas do App (item 605) (#1606)",
    "refactor(types): deriva Order, Driver e Alert dos tipos gerados do banco (item 228) (#1605)",
    "feat(edge): disjuntor por integracao e kill-switch por feature flag na Lalamove e no Zapp (item 191) (#1604)",
-   "test(geo): grava fixtures do Mapbox (busca, rota, matriz, mapa) e testa replay no provider (item 241) (#1603)",
-   "test(lalamove-api): extrai a montagem do corpo de cotacao/pedido para modulo puro e testa byte a byte (item 123) (#1602)"
+   "test(geo): grava fixtures do Mapbox (busca, rota, matriz, mapa) e testa replay no provider (item 241) (#1603)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -3430,7 +3430,7 @@
     "order_id->lalamove_orders"
    ],
    "criada_em": "20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
-   "usada_no_front": 9,
+   "usada_no_front": 8,
    "usada_em_edges": [
     "evaluate-driver"
    ],
@@ -4325,7 +4325,7 @@
    ],
    "fks": [],
    "criada_em": "20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
-   "usada_no_front": 12,
+   "usada_no_front": 11,
    "usada_em_edges": [
     "evaluate-driver",
     "lalamove-api",

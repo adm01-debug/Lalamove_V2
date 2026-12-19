@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 112,
+ "total": 115,
  "por_camada": {
   "i18n": 1,
   "integrations": 22,
   "lib": 73,
-  "services": 7,
+  "services": 10,
   "types": 4,
   "utils": 5
  },
@@ -89,7 +89,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 107,
+   "usado_por": 105,
    "usado_por_modulos": [
     "components/dashboard",
     "components/map",
@@ -1789,9 +1789,9 @@
    "papeis": [],
    "usado_por": 3,
    "usado_por_modulos": [
-    "hooks",
     "lib",
-    "pages"
+    "pages",
+    "services"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -2619,9 +2619,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
-    "hooks"
+    "hooks",
+    "services"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -2648,6 +2649,98 @@
     "lib"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/alerts.ts",
+   "camada": "services",
+   "exports": [
+    "acknowledgeAlert",
+    "dismissAlert",
+    "fetchActiveAlerts",
+    "fetchAlertById",
+    "markAlertAsRead",
+    "markAlertAsUnread",
+    "markAllAlertsAsRead",
+    "restoreAlert"
+   ],
+   "export_default": null,
+   "linhas": 106,
+   "tabelas": [
+    "alerts"
+   ],
+   "rpcs": [
+    "acknowledge_alert"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/drivers.ts",
+   "camada": "services",
+   "exports": [
+    "ALREADY_DECIDED",
+    "ApprovalAlreadyDecidedError",
+    "ClassificacaoParams",
+    "DriverWithIncidents",
+    "PENDING_PAGE_SIZE",
+    "PendingApprovalsResult",
+    "QueueDecision",
+    "RiskState",
+    "UpdateDriverInput",
+    "addToBlacklist",
+    "addToWhitelist",
+    "approveDriver",
+    "blockDriver",
+    "captureRiskState",
+    "classificarFila",
+    "decidirFila",
+    "desfazerDecisaoDaFila",
+    "desfazerDecisaoPermanente",
+    "fetchApprovalHistory",
+    "fetchApprovalStats",
+    "fetchDriverById",
+    "fetchDrivers",
+    "fetchPendingApprovals",
+    "mapApprovalData",
+    "normalizarPagina",
+    "reabrirSolicitacao",
+    "removeFromBlacklist",
+    "removeFromWhitelist",
+    "restaurarEstadoMotorista",
+    "updateDriver"
+   ],
+   "export_default": null,
+   "linhas": 618,
+   "tabelas": [
+    "driver_approval_queue",
+    "driver_incidents",
+    "drivers"
+   ],
+   "rpcs": [
+    "classificar_motorista_da_fila"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {
@@ -2762,6 +2855,37 @@
     "pages/ip-whitelist"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/orders.ts",
+   "camada": "services",
+   "exports": [
+    "OrderStats",
+    "OrderStatusFilter",
+    "OrdersResult",
+    "fetchAllOrders",
+    "fetchOrderById",
+    "fetchOrderStats",
+    "fetchOrders"
+   ],
+   "export_default": null,
+   "linhas": 206,
+   "tabelas": [
+    "lalamove_orders"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {
@@ -2954,7 +3078,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 48,
+   "usado_por": 49,
    "usado_por_modulos": [
     "components/alerts",
     "components/approvals",
@@ -2969,6 +3093,7 @@
     "pages/dashboard",
     "pages/drivers",
     "pages/orders",
+    "services",
     "types"
    ],
    "coberto_por_testes": 14,
@@ -3116,7 +3241,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 49,
+   "usado_por": 50,
    "usado_por_modulos": [
     "components",
     "components/map",

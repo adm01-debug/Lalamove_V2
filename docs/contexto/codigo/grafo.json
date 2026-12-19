@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 934,
- "arestas": 3184,
+ "nos": 937,
+ "arestas": 3190,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -17,16 +17,16 @@
    "importado_por": 129
   },
   {
-   "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 127
-  },
-  {
    "arquivo": "src/components/ui/card.tsx",
    "importado_por": 126
   },
   {
+   "arquivo": "src/integrations/supabase/client.ts",
+   "importado_por": 125
+  },
+  {
    "arquivo": "src/types/index.ts",
-   "importado_por": 62
+   "importado_por": 63
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -37,11 +37,11 @@
    "importado_por": 56
   },
   {
-   "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 49
+   "arquivo": "src/utils/logger.ts",
+   "importado_por": 50
   },
   {
-   "arquivo": "src/utils/logger.ts",
+   "arquivo": "src/components/ui/label.tsx",
    "importado_por": 49
   },
   {
@@ -213,7 +213,7 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
-   "depende_de": 11,
+   "depende_de": 12,
    "importado_por": 41
   },
   {
@@ -229,16 +229,16 @@
   {
    "modulo": "lib",
    "depende_de": 6,
-   "importado_por": 40
-  },
-  {
-   "modulo": "utils",
-   "depende_de": 2,
-   "importado_por": 15
+   "importado_por": 41
   },
   {
    "modulo": "types",
    "depende_de": 1,
+   "importado_por": 16
+  },
+  {
+   "modulo": "utils",
+   "depende_de": 2,
    "importado_por": 15
   },
   {
@@ -267,6 +267,11 @@
    "importado_por": 11
   },
   {
+   "modulo": "services",
+   "depende_de": 5,
+   "importado_por": 6
+  },
+  {
    "modulo": "components/approvals",
    "depende_de": 6,
    "importado_por": 3
@@ -278,11 +283,6 @@
   },
   {
    "modulo": "routes",
-   "depende_de": 3,
-   "importado_por": 5
-  },
-  {
-   "modulo": "services",
    "depende_de": 3,
    "importado_por": 5
   },

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `60c3f7bd8b` · branch `main` · 2026-12-19 06:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `23b452ad4d` · branch `main` · 2026-12-19 06:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -179,6 +179,7 @@
 | `SnapshotTone` (TS) | live \| fresh \| stale |  | `src/lib/uapiSnapshot.ts` |
 | `UrgencyLevel` (TS) | normal \| attention \| urgent \| critical |  | `src/lib/urgency.ts` |
 | `IDIOMAS_SUPORTADOS` (TS) | 'pt-BR', 'en', 'es' |  | `src/lib/userPreferences.ts` |
+| `QueueDecision` (TS) | APPROVED \| REJECTED |  | `src/services/drivers.ts` |
 | `RiskLevel` (TS) | LOW = 'LOW', MEDIUM = 'MEDIUM', HIGH = 'HIGH', CRITICAL = 'CRITICAL' |  | `src/types/driver.ts` |
 | `ProviderName` (TS) | google \| mapbox |  | `src/types/geo.ts` |
 | `GeoFunction` (TS) | tiles \| autocomplete \| geocode \| reverse \| route \| matrix \| static \| snap \| isochrone \| optimization \| tilequery |  | `src/types/geo.ts` |
@@ -384,16 +385,16 @@ _nenhum item encontrado_
 | coluna | coluna `requested_at` usada no código não existe no schema de `driver_approval_queue` |  |
 | coluna | coluna `reviewed_at` usada no código não existe no schema de `driver_approval_queue` |  |
 | coluna | coluna `risk_score` usada no código não existe no schema de `driver_approval_queue` |  |
-| coluna | coluna `reported_by` usada no código não existe no schema de `driver_incidents` |  |
-| coluna | coluna `resolution_notes` usada no código não existe no schema de `driver_incidents` |  |
-| coluna | coluna `resolved` usada no código não existe no schema de `driver_incidents` |  |
-| coluna | coluna `resolved_at` usada no código não existe no schema de `driver_incidents` |  |
 | coluna | coluna `late_tolerance_min` usada no código não existe no schema de `geo_defaults` |  |
 | coluna | coluna `quiet_hours_end` usada no código não existe no schema de `geo_defaults` |  |
 | coluna | coluna `quiet_hours_start` usada no código não existe no schema de `geo_defaults` |  |
 | coluna | coluna `quiet_hours_tz` usada no código não existe no schema de `geo_defaults` |  |
 | coluna | coluna `updated_at` usada no código não existe no schema de `geo_defaults` |  |
 | coluna | coluna `updated_by` usada no código não existe no schema de `geo_defaults` |  |
+| coluna | coluna `reported_by` usada no código não existe no schema de `driver_incidents` |  |
+| coluna | coluna `resolution_notes` usada no código não existe no schema de `driver_incidents` |  |
+| coluna | coluna `resolved` usada no código não existe no schema de `driver_incidents` |  |
+| coluna | coluna `resolved_at` usada no código não existe no schema de `driver_incidents` |  |
 | coluna | coluna `completed_at` usada no código não existe no schema de `job_queue` |  |
 | coluna | coluna `created_by` usada no código não existe no schema de `job_queue` |  |
 | coluna | coluna `dedup_key` usada no código não existe no schema de `job_queue` |  |

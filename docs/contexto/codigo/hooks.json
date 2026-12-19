@@ -890,14 +890,10 @@
     "useAlertaPorId",
     "useAlertsRealtimeSubscription"
    ],
-   "linhas": 271,
+   "linhas": 187,
    "dominio": "hooks",
-   "tabelas": [
-    "alerts"
-   ],
-   "rpcs": [
-    "acknowledge_alert"
-   ],
+   "tabelas": [],
+   "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useAlertsRealtime",
@@ -1078,15 +1074,10 @@
    "hooks_exportados": [
     "useApprovalActions"
    ],
-   "linhas": 280,
+   "linhas": 177,
    "dominio": "hooks",
-   "tabelas": [
-    "driver_approval_queue",
-    "drivers"
-   ],
-   "rpcs": [
-    "classificar_motorista_da_fila"
-   ],
+   "tabelas": [],
+   "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useMutation",
@@ -1698,12 +1689,9 @@
     "useRemoveFromWhitelist",
     "useUpdateDriver"
    ],
-   "linhas": 455,
+   "linhas": 174,
    "dominio": "hooks",
-   "tabelas": [
-    "driver_incidents",
-    "drivers"
-   ],
+   "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
@@ -2739,11 +2727,9 @@
     "useApprovalStats",
     "usePendingApprovals"
    ],
-   "linhas": 223,
+   "linhas": 35,
    "dominio": "hooks",
-   "tabelas": [
-    "driver_approval_queue"
-   ],
+   "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
@@ -3024,11 +3010,9 @@
     "usePedidoPorId",
     "useRecentOrders"
    ],
-   "linhas": 300,
+   "linhas": 110,
    "dominio": "hooks",
-   "tabelas": [
-    "lalamove_orders"
-   ],
+   "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
