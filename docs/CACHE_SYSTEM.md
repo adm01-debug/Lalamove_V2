@@ -9,24 +9,24 @@ Sistema de cache implementado com PostgreSQL Materialized Views para performance
 ## 🎯 Quick Start
 
 ```typescript
-// 1. Buscar stats de um motorista (CACHED - 3ms)
-const { data: stats } = useDriverStats(driverId);
+// Painel de cache (/cache-monitoring): frescor de cada materialized view
+const { data: cachedData } = useCachedStats();
 
-// 2. Top 10 motoristas (CACHED - 8ms)
+// Resumo do dashboard e top motoristas (consomem as views quando o filtro permite)
+const { data: resumo } = useDashboardSummary();
 const { data: top } = useTopDrivers(10, 'total_deliveries');
-
-// 3. Stats horárias (CACHED - 6ms)
-const { data: hourly } = useHourlyStats(24);
-
-// 4. Distribuição de riscos (CACHED - 2ms)
-const { data: risks } = useRiskDistribution();
 ```
 
-Todos os hooks usam **materialized views** pre-calculadas que atualizam automaticamente!
+Os hooks vivem em `src/hooks/useCachedStats.ts`. **Só o painel de cache
+(`CacheMonitoringPage.tsx:75`) consome `useCachedStats` diretamente**; o dashboard principal
+(`src/hooks/useDashboardStats.ts`) calcula em cima das tabelas. Não existem `useDriverStats`,
+`useHourlyStats` nem `useRiskDistribution`.
 
 > **Permissão:** `cache_status` roda com `security_invoker = true` (migration `20261228120000`); o histórico
 > de refresh (`cache_refresh_log`) é visível só para `admin` via RLS. Para os demais perfis os hooks recebem
 > `last_refresh = null` e tratam como **frescor desconhecido** em vez de "cache vencido".
+> As views `delivery_hourly_stats_cache` e `risk_level_distribution_cache` foram removidas na migration
+> `20261217213000`.
 
 ---
 
@@ -44,7 +44,8 @@ Todos os hooks usam **materialized views** pre-calculadas que atualizam automati
 
 ---
 
-**Documentação Completa:** Ver docs/CACHE_SYSTEM_FULL.md
+**Documentação desta pasta:** `docs/LOGGING_AND_HEALTH.md` (health checks) e
+`docs/DATA_DICTIONARY.md` (tabelas e views). Não existe `CACHE_SYSTEM_FULL.md`.
 
 **Versão:** 1.0.0  
 **Status:** ✅ IMPLEMENTADO

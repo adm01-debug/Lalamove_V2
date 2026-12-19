@@ -122,7 +122,7 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 ### 3.1 Seção Hero
 - **Componente:** `DashboardHeroSection.tsx`
 - Métricas principais em destaque
-- `HeroMetric.tsx` com animações
+- `DashboardHeroSection.tsx` (as métricas são desenhadas dentro dele; não existe `HeroMetric.tsx`)
 
 ### 3.2 Cards de Métricas
 - **Componente:** `MetricCard.tsx`
@@ -318,7 +318,8 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 - **Hook:** `useApprovalRealtime.ts` - Realtime via Supabase
 
 ### 7.5 Card com Swipe (Mobile)
-- **Componente:** `SwipeableApprovalCard.tsx`
+- **Componente:** `SwipeableApprovalCard.tsx` (existe em `src/components/approvals/`; a tela de
+  aprovações usa `ApprovalQueueList`, que aplica o swipe no mobile)
 - Swipe para aprovar/rejeitar no mobile
 
 ---
@@ -664,7 +665,6 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 - **Hook:** `use-mobile.tsx`
 - **Componente:** `MobileBottomNav.tsx` - Navegação inferior
 - **Componente:** `MobileSidebar.tsx` - Sidebar mobile
-- **Componente:** `SwipeableApprovalCard.tsx` - Swipe para ações
 - **Componente:** `pull-to-refresh.tsx` - Pull to refresh
 - **Componente:** `swipeable-list.tsx` - Lista com swipe
 - **Componente:** `floating-action-button.tsx` - FAB
@@ -722,7 +722,6 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 | Componente | Funcionalidade |
 |------------|----------------|
 | `CommandPaletteEnhanced.tsx` | Paleta de comandos (Cmd+K) |
-| `GlobalSearchAdvanced.tsx` | Busca global avançada |
 | `keyboard-shortcuts-help.tsx` | Ajuda de atalhos |
 | `keyboard-shortcuts-modal.tsx` | Modal de atalhos |
 | `contextual-hints.tsx` | Dicas contextuais |

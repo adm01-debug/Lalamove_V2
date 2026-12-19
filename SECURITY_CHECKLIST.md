@@ -19,7 +19,7 @@ hoje", não "alguém disse que fez". Item não marcado traz o que falta.
 - [x] Lockfile commitado — `package-lock.json` versionado; `check-deps-sem-uso.mjs` barra dependência de runtime sem uso (`ci.yml:312`).
 
 ### Git
-- [ ] Pre-commit hook ativo — **não existe**: sem `.husky/`, sem `.pre-commit-config.yaml`, sem `lint-staged`. A barreira real é o CI mais a proteção de `main` (abaixo).
+- [x] Pre-commit hook ativo — medido em 2026-12-19: `.githooks/` versionado (`pre-commit` roda `scripts/ci/check-repo-secrets.mjs` e `scripts/pre-commit-secrets.sh`; `commit-msg` valida a mensagem), ativado por `npm install` via `prepare` (`package.json:25` → `scripts/ci/install-git-hooks.mjs` → `core.hooksPath=.githooks`). Bit executável garantido na PR #1555.
 - [x] Branch protection em `main` — **medido pela API do GitHub em 2026-12-17**: proteção ativa com 10 checks obrigatórios (`lint-and-typecheck`, `test`, `build`, `security`, `Deno Contract Tests`, `E2E (Playwright)`, `Guarda AGENTS.md / docs/agentes` e os três de Geo/SQL), force-push bloqueado, deleção de branch bloqueada, `enforce_admins: true`. *(O cabeçalho de `scripts/ci/github-settings-guard.mjs:10` ainda diz que `main` não tem proteção — medição de 08/11; o código está errado, a proteção existe.)*
 - [x] Require PR reviews — `required_pull_request_reviews` está configurado com `required_approving_review_count: 0`. Traduzindo: PR passa pela proteção, mas **não exige aprovação humana** — combina com o modelo de trabalho deste repo (um agente por branch, gate é o CI). Ver "Decisões pendentes".
 
