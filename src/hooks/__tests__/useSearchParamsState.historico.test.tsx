@@ -53,6 +53,26 @@ describe('useSearchParamsState — Voltar do navegador (item 677)', () => {
     expect(rota.busca).toBe('');
   });
 
+  it('reabrir o mesmo valor depois do Voltar passa pela guarda de duplicidade', () => {
+    const { rota } = montar('/reports');
+    act(() => {
+      document.querySelector<HTMLButtonElement>('button:nth-of-type(1)')?.click();
+    });
+    expect(rota.busca).toBe('?aba=detalhe');
+
+    act(() => {
+      document.querySelector<HTMLButtonElement>('button:nth-of-type(3)')?.click();
+    });
+    expect(rota.busca).toBe('');
+
+    // Mesmo pedido (mesmo base e mesmo valor) depois de o Voltar desfazer o
+    // passo: e um clique novo, nao a chamada dupla do Radix.
+    act(() => {
+      document.querySelector<HTMLButtonElement>('button:nth-of-type(1)')?.click();
+    });
+    expect(rota.busca).toBe('?aba=detalhe');
+  });
+
   it('trocar de filtro nao empilha historico', () => {
     const { rota } = montar('/reports');
     act(() => {

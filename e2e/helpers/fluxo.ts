@@ -65,6 +65,9 @@ function sessaoSintetica(): { storageKey: string; sessionJson: string } {
 /** Linhas devolvidas por tabela nas fixtures. Tabela ausente continua vazia. */
 export type LinhasFixture = Record<string, unknown[]>;
 
+/** Papel concedido pela fixture de `user_roles` (etapa 186). */
+export type PapelSintetico = 'admin' | 'manager' | 'operator' | 'viewer';
+
 /** `?select=id` pede so a contagem: devolve as linhas com apenas o id. */
 function soIds(corpo: unknown[]): unknown[] {
   return corpo.map((linha) => {
@@ -73,7 +76,11 @@ function soIds(corpo: unknown[]): unknown[] {
   });
 }
 
-async function instalarFixtures(page: Page, linhas: LinhasFixture = {}): Promise<void> {
+async function instalarFixtures(
+  page: Page,
+  linhas: LinhasFixture = {},
+  papel: PapelSintetico = 'admin',
+): Promise<void> {
   // Rede de seguranca: o host do Supabase e ficticio nos specs, entao qualquer
   // leitura nao prevista nas fixtures abaixo falharia por DNS e derrubaria a
   // tela no timeout de carregamento. Registrado primeiro para que as rotas
@@ -97,7 +104,7 @@ async function instalarFixtures(page: Page, linhas: LinhasFixture = {}): Promise
       status: 200,
       contentType: 'application/json',
       body: JSON.stringify([
-        { user_id: USUARIO_FIXTURE, role: 'admin', is_active: true, expires_at: null },
+        { user_id: USUARIO_FIXTURE, role: papel, is_active: true, expires_at: null },
       ]),
     }),
   );
@@ -153,8 +160,9 @@ export async function abrirFluxo(
   page: Page,
   rota: string,
   linhas: LinhasFixture = {},
+  papel: PapelSintetico = 'admin',
 ): Promise<boolean> {
-  await instalarFixtures(page, linhas);
+  await instalarFixtures(page, linhas, papel);
   const sessao = getInjectedSession() ?? sessaoSintetica();
   await restoreSession(page, sessao);
   await page.goto(rota);

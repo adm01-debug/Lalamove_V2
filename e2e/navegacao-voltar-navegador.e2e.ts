@@ -166,6 +166,7 @@ test.describe('Voltar do navegador (etapa 187)', () => {
 
     // Fechar o wizard tambem empilha (etapa 150): o Voltar reabre o que foi fechado.
     await page.getByRole('button', { name: /Novo Pedido/i }).first().click();
+    await expect(page).toHaveURL(/novo=1/, { timeout: 15_000 });
     // O esqueleto do wizard (`DialogSkeleton`) conta como dialog e nao fecha:
     // espera o formulario real montar, senao o Close pode cair no esqueleto.
     await expect(page.locator('[role="dialog"][aria-busy="true"]')).toHaveCount(0, { timeout: 20_000 });

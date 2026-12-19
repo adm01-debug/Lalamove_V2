@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 /**
@@ -26,6 +26,28 @@ export function useSearchParamsState<T extends string>(
   const base = searchParams.toString();
   const ultimoPedido = useRef<{ base: string; valor: T } | null>(null);
 
+  // A guarda de duplicidade vale so enquanto o pedido ainda nao apareceu na URL:
+  // quando a URL ja reflete o valor pedido (inclusive depois de um render), o
+  // registro e limpo. Sem isso, fechar o wizard com o Voltar (que devolve a
+  // mesma URL base) e reabri-lo era engolido pela guarda.
+  useEffect(() => {
+    const pendente = ultimoPedido.current;
+    if (!pendente) return;
+    const alvo = pendente.valor === padrao ? null : pendente.valor;
+    if (searchParams.get(chave) === alvo) ultimoPedido.current = null;
+  }, [chave, padrao, searchParams]);
+
+  // O navegador muda a URL (Voltar/Avancar) antes de o React re-renderizar: ate
+  // o render chegar, o handler ainda e o do render antigo e enxerga a URL
+  // antiga. A marca de popstate impede que a guarda "valor ja na URL" engula o
+  // clique feito nessa janela (ex.: Voltar fecha o wizard e reabrir em seguida).
+  const voltouPeloNavegador = useRef(false);
+  useEffect(() => {
+    const aoVoltar = () => { voltouPeloNavegador.current = true; };
+    window.addEventListener('popstate', aoVoltar);
+    return () => window.removeEventListener('popstate', aoVoltar);
+  }, []);
+
   const setValor = useCallback((proximo: T) => {
     // O Radix (Tabs, Select) chama `onValueChange` duas vezes no mesmo clique
     // (mousedown e focus). Sem esta guarda a troca de aba empilha duas entradas
@@ -33,9 +55,12 @@ export function useSearchParamsState<T extends string>(
     // valor) identifica o disparo repetido sem depender de efeito: se a URL ja
     // renderizou, o valor ja esta la; se o Voltar mudou a URL, o `base` muda e
     // o proximo clique passa.
-    if (searchParams.get(chave) === (proximo === padrao ? null : proximo)) return;
-    const pendente = ultimoPedido.current;
-    if (pendente && pendente.base === base && pendente.valor === proximo) return;
+    if (!voltouPeloNavegador.current) {
+      if (searchParams.get(chave) === (proximo === padrao ? null : proximo)) return;
+      const anterior = ultimoPedido.current;
+      if (anterior && anterior.base === base && anterior.valor === proximo) return;
+    }
+    voltouPeloNavegador.current = false;
     ultimoPedido.current = { base, valor: proximo };
     setSearchParams((params) => {
       const novo = new URLSearchParams(params);
