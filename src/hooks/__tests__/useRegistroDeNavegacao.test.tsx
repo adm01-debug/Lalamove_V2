@@ -95,6 +95,77 @@ describe('useRegistroDeNavegacao (etapas 166/167)', () => {
     expect(troca?.via).toBe('browser-back');
     desinstalar();
   });
+
+  it('etapa 168: o Voltar do navegador tambem vira evento browser_back com origem e destino', () => {
+    montar('/orders');
+    const desinstalar = instalarDeteccaoDePopstate();
+    act(() => {
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    act(() => irPara?.('/drivers'));
+    const evento = eventos().find((e) => e.event === 'browser_back');
+    expect(evento).toMatchObject({ from_path: '/orders', to_path: '/drivers', via: 'browser-back' });
+    // A navegacao normal nao inventa browser_back.
+    act(() => marcarVia('menu'));
+    act(() => irPara?.('/alerts'));
+    expect(eventos().filter((e) => e.event === 'browser_back')).toHaveLength(1);
+    desinstalar();
+  });
+
+  it('etapa 169: tela parada sem clique e abandonada pelo navegador vira dead_end', () => {
+    let agora = 1_000;
+    const relogio = vi.spyOn(performance, 'now').mockImplementation(() => agora);
+    try {
+      montar('/orders');
+      agora = 5_000;
+      const desinstalar = instalarDeteccaoDePopstate();
+      act(() => {
+        window.dispatchEvent(new PopStateEvent('popstate'));
+      });
+      act(() => irPara?.('/drivers'));
+      const beco = eventos().find((e) => e.event === 'dead_end');
+      expect(beco).toMatchObject({ to_path: '/orders', from_path: '/orders' });
+      expect(beco?.duration_ms).toBeGreaterThanOrEqual(3_000);
+      desinstalar();
+    } finally {
+      relogio.mockRestore();
+    }
+  });
+
+  it('etapa 169: quem clicou na tela nao conta como beco sem saida', () => {
+    let agora = 1_000;
+    const relogio = vi.spyOn(performance, 'now').mockImplementation(() => agora);
+    try {
+      montar('/orders');
+      agora = 5_000;
+      const botao = document.createElement('button');
+      document.body.appendChild(botao);
+      act(() => botao.click());
+      const desinstalar = instalarDeteccaoDePopstate();
+      act(() => {
+        window.dispatchEvent(new PopStateEvent('popstate'));
+      });
+      act(() => irPara?.('/drivers'));
+      expect(eventos().some((e) => e.event === 'dead_end')).toBe(false);
+      botao.remove();
+      desinstalar();
+    } finally {
+      relogio.mockRestore();
+    }
+  });
+
+  it('etapa 169: saida rapida (menos de 3 s) nao e beco sem saida', () => {
+    montar('/orders');
+    const desinstalar = instalarDeteccaoDePopstate();
+    act(() => {
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    act(() => irPara?.('/drivers'));
+    // O browser_back existe; o que nao existe e o beco (saida rapida).
+    expect(eventos().some((e) => e.event === 'browser_back')).toBe(true);
+    expect(eventos().some((e) => e.event === 'dead_end')).toBe(false);
+    desinstalar();
+  });
 });
 
 describe('instalarHeatmapDeCliques (etapa 176)', () => {

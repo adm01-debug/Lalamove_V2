@@ -47,6 +47,7 @@ export const alertTypeLabels: Record<string, string> = {
   MESSAGING_CHANNEL_DOWN: 'WhatsApp ligado sem credencial',
   OPERATOR_ATTENTION: 'Mensagem do motorista aguardando operador',
   DRIVER_OPT_OUT: 'Motorista pediu para sair da mensageria',
+  NAVIGATION_REGRESSION: 'Regressão de navegação (Voltar / tela sem saída)',
 };
 export const alertTypeDescriptions: Record<string, string> = {
   DRIVER_BLOCKED: 'Notifica quando um motorista na blocklist é atribuído a um pedido',
@@ -80,6 +81,8 @@ export const alertTypeDescriptions: Record<string, string> = {
     'Avisa quando o motorista escreve algo que o piloto automático não entende e alguém precisa responder',
   DRIVER_OPT_OUT:
     'Avisa quando o motorista responde SAIR: o canal automático é cortado e só o telefone resolve',
+  NAVIGATION_REGRESSION:
+    'Avisa quando o Voltar do navegador piora mais de 20% na semana ou quando uma tela nova passa a ter beco sem saída',
 };
 export const alertTypeIcons: Record<string, typeof Bell> = {
   DRIVER_BLOCKED: Zap,
@@ -107,6 +110,7 @@ export const alertTypeIcons: Record<string, typeof Bell> = {
   MESSAGING_CHANNEL_DOWN: Webhook,
   OPERATOR_ATTENTION: MessageSquare,
   DRIVER_OPT_OUT: UserMinus,
+  NAVIGATION_REGRESSION: Navigation,
 };
 export const channelIcons = {
   whatsapp: MessageCircle,

@@ -81,6 +81,12 @@ Migrations: `20261121194500_geo_jobs_scheduler.sql`, `20261122130100_geo_foundat
 > chama `public.refresh_cache_view()` (singular) — nao existe
 > `public.refresh_cache_views()`.
 
+### Navegação (UX)
+
+| Job | Schedule | Frequência | O que faz |
+|-----|----------|------------|-----------|
+| `navegacao-alerta-regressao` | `0 11 * * 1` | segunda 11:00 UTC (08:00 de Brasília) | `public.navegacao_regressao()` — compara a janela de 7 dias com a anterior e cria alerta `NAVIGATION_REGRESSION` quando a taxa de Voltar do navegador piora mais de 20% (mínimo de 50 telas abertas em cada janela) ou quando uma rota ganha `dead_end` que não tinha; grava em `alerts` e enfileira `notification` (`20261219120010_navegacao_alerta_regressao.sql`). Canal semente em `alert_configurations` com `recipients` vazio até o dono apontar o WhatsApp em `/alert-configurations` |
+
 ### Limpeza e retenção
 
 | Job | Schedule | Frequência | O que remove |

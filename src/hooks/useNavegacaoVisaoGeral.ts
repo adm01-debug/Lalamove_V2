@@ -16,6 +16,8 @@ export interface NavegacaoVisaoGeral {
   becos_sem_saida: number;
   cliques_de_frustracao: number;
   ms_mediana_troca: number | null;
+  /** Etapa 181: a rota nunca tinha sido visitada antes da janela (beco em tela nova). */
+  rota_nova: boolean | null;
 }
 
 export function useNavegacaoVisaoGeral(horas: number) {

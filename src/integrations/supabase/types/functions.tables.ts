@@ -562,6 +562,7 @@ export type functions_t = {
           becos_sem_saida: number
           cliques_de_frustracao: number
           ms_mediana_troca: number | null
+          rota_nova: boolean | null
         }[]
       }
       limpar_eventos_de_navegacao_antigos: {

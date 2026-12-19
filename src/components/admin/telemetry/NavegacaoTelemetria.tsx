@@ -9,6 +9,7 @@ import { FunilDoWizard } from '@/components/admin/telemetry/FunilDoWizard';
 import { AlcanceDaNavegacao } from '@/components/admin/telemetry/AlcanceDaNavegacao';
 import { MapaDeCalorDosCliques } from '@/components/admin/telemetry/MapaDeCalorDosCliques';
 import { ExperimentosDeNavegacao } from '@/components/admin/telemetry/ExperimentosDeNavegacao';
+import { RegressoesDeNavegacao } from '@/components/admin/telemetry/RegressoesDeNavegacao';
 
 /**
  * Etapa 174 (UX-174): aba "Navegacao" de /telemetria.
@@ -133,7 +134,14 @@ export function NavegacaoTelemetria() {
                 <tbody>
                   {linhas.map((linha) => (
                     <tr key={linha.to_path} className="border-b border-border/40 last:border-0">
-                      <td className="py-2 pr-3 font-mono text-xs">{linha.to_path}</td>
+                      <td className="py-2 pr-3 font-mono text-xs">
+                        {linha.to_path}
+                        {linha.rota_nova ? (
+                          <span className="ml-2 rounded bg-info/10 px-1.5 py-0.5 font-sans text-[10px] font-medium text-info">
+                            nova
+                          </span>
+                        ) : null}
+                      </td>
                       <td className="py-2 px-3 text-right">{linha.visitas}</td>
                       <td className="py-2 px-3 text-right">{linha.voltar_app}</td>
                       <td className="py-2 px-3 text-right">{linha.voltar_navegador}</td>
@@ -149,6 +157,10 @@ export function NavegacaoTelemetria() {
                 </tbody>
               </table>
             </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Sem saída = ficou 3 s ou mais na tela sem clicar em nada e saiu pelo Voltar do navegador.
+              Nova = tela nunca visitada antes da janela.
+            </p>
           </CardContent>
         </Card>
       </QueryState>
@@ -160,6 +172,8 @@ export function NavegacaoTelemetria() {
       <MapaDeCalorDosCliques horas={Number(horas)} />
 
       <ExperimentosDeNavegacao horas={Number(horas)} />
+
+      <RegressoesDeNavegacao horas={Number(horas)} />
 
       <TempoPorTarefa />
 

@@ -21,7 +21,17 @@ import { resolverMarcacao } from '@/hooks/marcacaoDeExperimento';
  *
  * Roda uma vez por troca de rota (o `AppLayout` e o layout unico das telas
  * internas), entao nenhum dos dois lados precisa se cadastrar em paralelo.
+ *
+ * Etapas 168/169: o `browser_back` sai junto com a troca marcada como
+ * `browser-back` (mesma origem/destino do `route_change`), e o `dead_end` sai
+ * quando a visita anterior durou >= 3 s e terminou em POP sem nenhum clique
+ * interno: a tela ficou aberta, o operador tentou e saiu pelo navegador. O
+ * `to_path` do `dead_end` e a tela abandonada (a que e um beco), para o painel
+ * mostrar o aviso na linha dela.
  */
+
+const LIMITE_DE_BECO_MS = 3_000;
+const ALVO_INTERNO = 'button, a, input, select, textarea, [role="button"], [role="tab"], [data-track-id]';
 
 let viaDaProximaTroca: string | null = null;
 
@@ -103,6 +113,7 @@ export function instalarHeatmapDeCliques(
 export function useRegistroDeNavegacao(): void {
   const location = useLocation();
   const anteriorRef = useRef<{ path: string; desde: number } | null>(null);
+  const cliqueInternoRef = useRef(false);
   // Etapa 178: o braco do experimento da tela que esta sendo deixada viaja no
   // `via` (`menu|back-button-label=icone+texto`) e o texto legivel no `variante`.
   const { atribuicoes } = useExperimentContext();
@@ -115,24 +126,53 @@ export function useRegistroDeNavegacao(): void {
   useEffect(() => instalarDeteccaoDeRageClick(), []);
   useEffect(() => instalarHeatmapDeCliques(), []);
 
+  // Etapa 169: clique em controle de verdade dentro do app (nao o fundo da
+  // pagina nem o mapa) diz que a visita nao terminou em beco sem saida.
+  useEffect(() => {
+    const aoClicar = (evento: MouseEvent) => {
+      const alvo = evento.target as Element | null;
+      if (alvo?.closest(ALVO_INTERNO)) cliqueInternoRef.current = true;
+    };
+    document.addEventListener('click', aoClicar, true);
+    return () => document.removeEventListener('click', aoClicar, true);
+  }, []);
+
   useEffect(() => {
     const agora = performance.now();
     const anterior = anteriorRef.current;
     const primaria = location.hash === '' && anterior === null;
+    const viaCrua = primaria ? 'deep-link' : (viaDaProximaTroca ?? 'programatico');
+    const duracao = anterior ? Math.max(0, Math.round(agora - anterior.desde)) : undefined;
 
-    const marcacao = resolverMarcacao(
-      primaria ? 'deep-link' : (viaDaProximaTroca ?? 'programatico'),
-      atribuicoesRef.current,
-    );
+    const marcacao = resolverMarcacao(viaCrua, atribuicoesRef.current);
     trackNavigation({
       event: 'route_change',
       from_path: anterior?.path,
       to_path: location.pathname,
       via: marcacao.via,
       variante: marcacao.rotulo ?? undefined,
-      duration_ms: anterior ? Math.max(0, Math.round(agora - anterior.desde)) : undefined,
+      duration_ms: duracao,
     });
+    if (viaCrua === 'browser-back' && anterior) {
+      trackNavigation({
+        event: 'browser_back',
+        from_path: anterior.path,
+        to_path: location.pathname,
+        via: 'browser-back',
+      });
+      // Etapa 169: ficou >= 3 s na tela, nao clicou em nada e saiu pelo POP.
+      if ((duracao ?? 0) >= LIMITE_DE_BECO_MS && !cliqueInternoRef.current) {
+        trackNavigation({
+          event: 'dead_end',
+          from_path: anterior.path,
+          to_path: anterior.path,
+          via: 'browser-back',
+          duration_ms: duracao,
+        });
+      }
+    }
     viaDaProximaTroca = null;
+    cliqueInternoRef.current = false;
     anteriorRef.current = { path: location.pathname, desde: agora };
   }, [location.pathname, location.hash]);
 }
