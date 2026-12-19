@@ -142,10 +142,10 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
           </DropdownMenu>
 
           {/* Language Selector - compacto em tablet, completo em desktop largo */}
-          <div className="hidden md:block xl:hidden">
+          <div className="hidden md:block min-[1700px]:hidden">
             <LanguageSelector variant="compact" />
           </div>
-          <div className="hidden xl:block">
+          <div className="hidden min-[1700px]:block">
             <LanguageSelector />
           </div>
 

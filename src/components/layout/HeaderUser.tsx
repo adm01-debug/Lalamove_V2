@@ -38,7 +38,7 @@ export function HeaderUser() {
                 entao nao usamos aria-label: o rotulo vem do proprio conteudo, com um
                 sr-only para quando nome/e-mail estao ocultos. */}
             <span className="sr-only">Menu da conta</span>
-            <div className="text-right hidden xl:block">
+            <div className="text-right hidden min-[1700px]:block">
               <p className="text-sm font-medium text-foreground">
                 {getDisplayName(user) ?? 'Usuário'}
               </p>
