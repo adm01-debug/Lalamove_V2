@@ -20,16 +20,6 @@ async function esperarShellAutenticado(page: Page): Promise<void> {
   await expect(page.getByRole('button', { name: 'Alterar tema' })).toBeVisible({ timeout: 20_000 });
 }
 
-/** Diagnostico temporario: despeja rota, titulo, texto e storage da aba. */
-async function despejarEstado(page: Page, etiqueta: string): Promise<void> {
-  const info = await page.evaluate(() => ({
-    url: location.href,
-    texto: document.body.innerText.slice(0, 400),
-    chaves: Object.keys(window.localStorage),
-  }));
-  console.log(`[${etiqueta}]`, JSON.stringify(info));
-}
-
 test.describe('Duas abas — sincronia (item 660)', () => {
   test('trocar o tema numa aba troca na outra sem recarregar', async ({ page, context }) => {
     const abriu = await abrirFluxo(page, '/');
@@ -39,8 +29,6 @@ test.describe('Duas abas — sincronia (item 660)', () => {
     try {
       await abrirFluxo(outraAba, '/');
       exigirAcesso(!outraAba.url().includes('/auth'));
-      await despejarEstado(page, 'aba1');
-      await despejarEstado(outraAba, 'aba2');
       await esperarShellAutenticado(page);
       await esperarShellAutenticado(outraAba);
 

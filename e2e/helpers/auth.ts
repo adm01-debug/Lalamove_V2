@@ -52,12 +52,3 @@ export async function expectRedirectToAuth(page: Page): Promise<void> {
   await page.waitForURL(/\/auth/, { timeout: 15_000 });
   await expect(page).toHaveURL(/\/auth/);
 }
-
-/**
- * Item 660: confere se a sessão do Supabase continua no localStorage da aba.
- * Usado pelos testes com duas abas abertas, onde o logout tem de refletir na
- * outra aba sem recarregar a página.
- */
-export async function sessaoPersistida(page: Page, storageKey: string): Promise<boolean> {
-  return page.evaluate((key) => window.localStorage.getItem(key) !== null, storageKey);
-}
