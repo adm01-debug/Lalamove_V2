@@ -1,4 +1,4 @@
-import { assert, assertEquals } from "https://deno.land/std@0.190.0/testing/asserts.ts";
+import { assert, assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import { callerId } from "./callerId.ts";
 
 function req(auth?: string): Request {

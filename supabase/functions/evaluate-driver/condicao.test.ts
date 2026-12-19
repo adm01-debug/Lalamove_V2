@@ -1,4 +1,4 @@
-import { assertEquals } from "https://deno.land/std@0.190.0/testing/asserts.ts";
+import { assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import { evaluateCondition, type MotoristaDaRegra } from "./condicao.ts";
 
 const AGORA = new Date("2026-12-05T12:00:00Z").getTime();

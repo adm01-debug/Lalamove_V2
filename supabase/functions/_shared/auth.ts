@@ -3,7 +3,7 @@
 // `npm:@supabase/auth-js@2.120.1` que o bundler do CLI nao montava — o deploy
 // de TODAS as edges que importam este arquivo (14) falhava com
 // "failed to create the graph". Pin concreto e via esm.sh, igual aos irmaos.
-import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;

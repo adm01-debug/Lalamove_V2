@@ -1,8 +1,8 @@
 // Etapa 093 (A-054): a atribuicao de motorista precisa passar pelo helper de
 // status â€” com guarda de estado terminal e linha no historico â€” e nao por um
 // UPDATE cru que rebaixava pedido concluido para 'MATCHED'.
-import { assertEquals } from "https://deno.land/std@0.190.0/testing/asserts.ts";
-import { fromFileUrl } from "https://deno.land/std@0.190.0/path/mod.ts";
+import { assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
+import { fromFileUrl } from "https://deno.land/std@0.224.0/path/mod.ts";
 import { applyOrderStatusUpdate } from "./orderStatusUpdate.ts";
 
 type Registro = { tabela: string; acao: string; dados: Record<string, unknown> };

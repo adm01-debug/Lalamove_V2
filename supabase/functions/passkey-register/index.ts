@@ -9,7 +9,7 @@
  * O token do usuario e conferido aqui (nao ha RLS decidindo por nos): sem sessao
  * valida, `401`.
  */
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { corsFor } from "../_shared/cors.ts";
 import {
   jsonResponse,

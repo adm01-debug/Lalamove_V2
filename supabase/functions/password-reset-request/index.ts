@@ -17,7 +17,7 @@
 //    (usePasswordResetActions.ts:43-47).
 // ============================================================================
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { corsFor } from "../_shared/cors.ts";
 import {
   jsonResponse,

@@ -5,7 +5,7 @@
 // Data: 2025-12-26
 // ============================================================================
 
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.3';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1';
 import { logger, comRequestId, requestIdAtual } from '../_shared/logger.ts';
 import {
   headersComRequestId,

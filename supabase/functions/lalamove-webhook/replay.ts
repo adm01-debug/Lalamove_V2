@@ -5,8 +5,8 @@
  * que cairia em `ON_GOING`) e decisao do dono e fica fora deste modulo.
  */
 
-import { crypto } from "https://deno.land/std@0.190.0/crypto/mod.ts";
-import { encode } from "https://deno.land/std@0.190.0/encoding/hex.ts";
+import { crypto } from "https://deno.land/std@0.224.0/crypto/mod.ts";
+import { encodeHex } from "https://deno.land/std@0.224.0/encoding/hex.ts";
 
 // -- Rate Limiting --
 export const RATE_LIMIT_WINDOW_MS = 60000;
@@ -102,5 +102,5 @@ export function checkRateLimit(
  */
 export async function computeIdempotencyKey(body: string): Promise<string> {
   const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(body));
-  return new TextDecoder().decode(encode(new Uint8Array(hash)));
+  return encodeHex(new Uint8Array(hash));
 }

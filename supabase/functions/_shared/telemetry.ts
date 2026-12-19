@@ -13,7 +13,7 @@
 //    condicional à disponibilidade de SUPABASE_URL + SERVICE_ROLE_KEY.
 // ============================================================================
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import {
   buildContractUsageEvent,
   type ContractVersion,
