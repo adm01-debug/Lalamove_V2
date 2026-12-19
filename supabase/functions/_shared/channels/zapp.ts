@@ -147,6 +147,13 @@ export interface ZappConfig {
   };
 }
 
+/**
+ * Etapa 18: versão do contrato no header `X-Api-Version`, inteiro em texto.
+ * Ausente equivale a `1`; mudança incompatível só entra em versão nova, nunca no
+ * mesmo número (o número é o que `info.version` do YAML publica).
+ */
+export const API_VERSION = "1";
+
 const DEFAULT_TIMEOUT_MS = 15_000;
 
 /** TTL padrão de entrega: alerta de pedido não serve depois de 30 min. */
@@ -337,6 +344,8 @@ export function createZappChannel(config: ZappConfig): TextChannel {
           "Content-Type": "application/json",
           // O Zapp autentica por Bearer; o Evolution usa header `apikey`.
           Authorization: `Bearer ${config.apiKey}`,
+          // Etapa 18: versão do contrato no mesmo request da autenticação.
+          "X-Api-Version": API_VERSION,
         },
         body: JSON.stringify({
           ...payload,
@@ -412,6 +421,8 @@ export function createZappChannel(config: ZappConfig): TextChannel {
           "Content-Type": "application/json",
           // Contrato do canal: o único segredo aceito de fora do Zapp.
           "x-cron-secret": port.secret,
+          // Etapa 18: mesma versão do contrato do transporte direto.
+          "X-Api-Version": API_VERSION,
         },
         body: JSON.stringify({
           action: "send",
