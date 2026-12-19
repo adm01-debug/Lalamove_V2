@@ -587,4 +587,46 @@ export type functions_t = {
           abandonaram: number
         }[]
       }
+      navegacao_profundidade_largura: {
+        Args: { _dias?: number }
+        Returns: {
+          papel: string
+          sessoes: number
+          rotas_distintas: number
+          profundidade_media: number | null
+          profundidade_p50: number | null
+          profundidade_p90: number | null
+        }[]
+      }
+      navegacao_rotas_sem_visita: {
+        Args: { _rotas: string[]; _dias?: number }
+        Returns: {
+          rota: string
+        }[]
+      }
+      navegacao_heatmap_cliques: {
+        Args: { _dias?: number }
+        Returns: {
+          rota: string
+          viewport: string
+          celula: string
+          cliques: number
+        }[]
+      }
+      navegacao_experimentos: {
+        Args: { _dias?: number }
+        Returns: {
+          experimento: string
+          variante: string
+          usuarios: number
+          sessoes: number
+          cliques_no_voltar: number
+          cliques_no_fab: number
+          tarefas_concluidas: number
+          voltar_do_navegador: number
+          rage_clicks: number
+          cliques_canto_inferior: number
+          usuarios_com_fab: number
+        }[]
+      }
 };

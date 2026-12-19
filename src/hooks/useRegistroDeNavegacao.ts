@@ -1,10 +1,15 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
+  amostraDoHeatmap,
+  celulaDaGrade,
+  idDaSessao,
   instalarEnvioAoFechar,
   trackNavigation,
   type ViaDeNavegacao,
 } from '@/services/navigationTelemetry';
+import { useExperimentContext } from '@/hooks/experimentoContexto';
+import { resolverMarcacao } from '@/hooks/marcacaoDeExperimento';
 
 /**
  * Etapas 166/167: registra a troca de tela com a rota de origem, a de destino e
@@ -18,13 +23,13 @@ import {
  * internas), entao nenhum dos dois lados precisa se cadastrar em paralelo.
  */
 
-let viaDaProximaTroca: ViaDeNavegacao | null = null;
+let viaDaProximaTroca: string | null = null;
 
 /**
  * Avisa como a PROXIMA troca de rota vai acontecer. Quem chama e a navegacao
  * que sabe o nome dela (menu, breadcrumb, Voltar, atalho, FAB, busca).
  */
-export function marcarVia(via: ViaDeNavegacao): void {
+export function marcarVia(via: ViaDeNavegacao | string): void {
   viaDaProximaTroca = via;
 }
 
@@ -71,23 +76,60 @@ export function instalarDeteccaoDeRageClick(target: Document = document): () => 
   return () => target.removeEventListener('click', aoClicar);
 }
 
+/**
+ * Etapa 176: heatmap de cliques proprio. So as sessoes sorteadas (5%) gravam,
+ * e o dado e a celula da grade 20x20 do viewport — nunca coordenada crua,
+ * screenshot ou gravacao de sessao. Clique no mapa/canvas (`[data-tracking="off"]`)
+ * fica de fora: o pan arrastaria o heatmap para o canto.
+ */
+export function instalarHeatmapDeCliques(
+  target: Document = document,
+  decidirAmostra: () => boolean = () => amostraDoHeatmap(idDaSessao()),
+): () => void {
+  let amostrar: boolean | null = null;
+  const aoClicar = (evento: MouseEvent) => {
+    const alvo = evento.target as Element | null;
+    if (!alvo || alvo.closest('[data-tracking="off"]')) return;
+    amostrar ??= decidirAmostra();
+    if (!amostrar) return;
+    const celula = celulaDaGrade(evento.clientX, evento.clientY, window.innerWidth, window.innerHeight);
+    if (!celula) return;
+    trackNavigation({ event: 'click_grid', click_grid: celula, to_path: window.location.pathname });
+  };
+  target.addEventListener('click', aoClicar);
+  return () => target.removeEventListener('click', aoClicar);
+}
+
 export function useRegistroDeNavegacao(): void {
   const location = useLocation();
   const anteriorRef = useRef<{ path: string; desde: number } | null>(null);
+  // Etapa 178: o braco do experimento da tela que esta sendo deixada viaja no
+  // `via` (`menu|back-button-label=icone+texto`) e o texto legivel no `variante`.
+  const { atribuicoes } = useExperimentContext();
+  const atribuicoesRef = useRef(atribuicoes);
+  useEffect(() => {
+    atribuicoesRef.current = atribuicoes;
+  }, [atribuicoes]);
 
   useEffect(() => instalarEnvioAoFechar(), []);
   useEffect(() => instalarDeteccaoDeRageClick(), []);
+  useEffect(() => instalarHeatmapDeCliques(), []);
 
   useEffect(() => {
     const agora = performance.now();
     const anterior = anteriorRef.current;
     const primaria = location.hash === '' && anterior === null;
 
+    const marcacao = resolverMarcacao(
+      primaria ? 'deep-link' : (viaDaProximaTroca ?? 'programatico'),
+      atribuicoesRef.current,
+    );
     trackNavigation({
       event: 'route_change',
       from_path: anterior?.path,
       to_path: location.pathname,
-      via: primaria ? 'deep-link' : (viaDaProximaTroca ?? 'programatico'),
+      via: marcacao.via,
+      variante: marcacao.rotulo ?? undefined,
       duration_ms: anterior ? Math.max(0, Math.round(agora - anterior.desde)) : undefined,
     });
     viaDaProximaTroca = null;

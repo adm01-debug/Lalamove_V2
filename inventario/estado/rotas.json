@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 17,
     "itens_de_menu": 46,
-    "hooks_distintos": 234,
+    "hooks_distintos": 239,
     "problemas": 0
   },
   "rotas": [
@@ -3138,7 +3138,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 19,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useContractV1SunsetReadiness",
@@ -3157,12 +3157,32 @@
           "arquivo": "src/hooks/useQueryTelemetry.ts"
         },
         {
+          "nome": "useNavegacaoExperimentos",
+          "arquivo": "src/hooks/useNavegacaoExperimentos.ts"
+        },
+        {
+          "nome": "useNavegacaoHeatmapCliques",
+          "arquivo": "src/hooks/useNavegacaoHeatmapCliques.ts"
+        },
+        {
+          "nome": "useNavegacaoProfundidadeLargura",
+          "arquivo": "src/hooks/useNavegacaoProfundidadeLargura.ts"
+        },
+        {
+          "nome": "useNavegacaoRotasSemVisita",
+          "arquivo": "src/hooks/useNavegacaoRotasSemVisita.ts"
+        },
+        {
           "nome": "useNavegacaoTarefas",
           "arquivo": "src/hooks/useNavegacaoTarefas.ts"
         },
         {
           "nome": "useNavegacaoVisaoGeral",
           "arquivo": "src/hooks/useNavegacaoVisaoGeral.ts"
+        },
+        {
+          "nome": "useNavegacaoWizardFunil",
+          "arquivo": "src/hooks/useNavegacaoWizardFunil.ts"
         },
         {
           "nome": "useQueryTelemetry",
@@ -3177,8 +3197,13 @@
       "edges": [],
       "rpcs": [
         "get_contract_v1_sunset_readiness",
+        "navegacao_experimentos",
+        "navegacao_heatmap_cliques",
+        "navegacao_profundidade_largura",
+        "navegacao_rotas_sem_visita",
         "navegacao_tarefas_resumo",
         "navegacao_visao_geral",
+        "navegacao_wizard_funil",
         "upsert_runtime_error"
       ],
       "tabelas": [
@@ -4188,6 +4213,30 @@
         "/settings/messaging"
       ]
     },
+    "useNavegacaoExperimentos": {
+      "arquivo": "src/hooks/useNavegacaoExperimentos.ts",
+      "rotas": [
+        "/telemetria"
+      ]
+    },
+    "useNavegacaoHeatmapCliques": {
+      "arquivo": "src/hooks/useNavegacaoHeatmapCliques.ts",
+      "rotas": [
+        "/telemetria"
+      ]
+    },
+    "useNavegacaoProfundidadeLargura": {
+      "arquivo": "src/hooks/useNavegacaoProfundidadeLargura.ts",
+      "rotas": [
+        "/telemetria"
+      ]
+    },
+    "useNavegacaoRotasSemVisita": {
+      "arquivo": "src/hooks/useNavegacaoRotasSemVisita.ts",
+      "rotas": [
+        "/telemetria"
+      ]
+    },
     "useNavegacaoTarefas": {
       "arquivo": "src/hooks/useNavegacaoTarefas.ts",
       "rotas": [
@@ -4196,6 +4245,12 @@
     },
     "useNavegacaoVisaoGeral": {
       "arquivo": "src/hooks/useNavegacaoVisaoGeral.ts",
+      "rotas": [
+        "/telemetria"
+      ]
+    },
+    "useNavegacaoWizardFunil": {
+      "arquivo": "src/hooks/useNavegacaoWizardFunil.ts",
       "rotas": [
         "/telemetria"
       ]

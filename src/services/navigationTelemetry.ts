@@ -21,6 +21,7 @@ import { logger } from '@/utils/logger';
 export const EVENTOS_DE_NAVEGACAO = [
   'route_change',
   'back_click',
+  'fab_click',
   'browser_back',
   'overlay_open',
   'overlay_close',
@@ -31,6 +32,7 @@ export const EVENTOS_DE_NAVEGACAO = [
   'rage_click',
   'task_start',
   'task_end',
+  'click_grid',
 ] as const;
 
 export type EventoDeNavegacao = (typeof EVENTOS_DE_NAVEGACAO)[number];
@@ -68,6 +70,10 @@ export interface EventoNavegacao {
   duration_ms?: number;
   task_id?: TarefaChave;
   viewport?: string;
+  /** Etapa 176: celula da grade 20x20 (`x,y`, de 0 a 19) do clique. */
+  click_grid?: string;
+  /** Etapa 178: braco do experimento que a tela exibiu (ex.: `back-button-label: icone`). */
+  variante?: string;
 }
 
 const tarefasEmAndamento = new Map<TarefaChave, number>();
@@ -160,6 +166,33 @@ export function normalizarRota(rota: string): string {
     if (CHAVES_PRESERVADAS.has(chave)) manter.push(`${chave}=${valor.length > 30 ? ':id' : valor}`);
   }
   return manter.length > 0 ? `${caminhoLimpo}?${manter.join('&')}` : caminhoLimpo;
+}
+
+/**
+ * Etapa 176: amostragem do heatmap de cliques. 5% das sessoes (sorteio estavel
+ * pelo id da sessao) gravam a celula da grade 20x20 em que o ponteiro clicou.
+ * Amostragem por sessao, e nao por clique, para nao inflar o lote de eventos.
+ */
+export const AMOSTRA_DO_HEATMAP = 0.05;
+
+const SEMENTE_DO_LOTE = 2_654_435_761; // Knuth: espalha ids parecidos (mesma origem + contador).
+
+export function amostraDoHeatmap(sessionId: string): boolean {
+  let hash = 0;
+  for (let i = 0; i < sessionId.length; i += 1) {
+    hash = (hash * 31 + sessionId.charCodeAt(i)) >>> 0;
+  }
+  const espalhado = Math.imul(hash ^ SEMENTE_DO_LOTE, SEMENTE_DO_LOTE) >>> 0;
+  return espalhado / 4_294_967_296 < AMOSTRA_DO_HEATMAP;
+}
+
+/** Celula da grade 20x20: canto em `(x, y)`, canto oposto em `(x+1)/20`..; fora da tela vira `null`. */
+export function celulaDaGrade(x: number, y: number, largura: number, altura: number): string | null {
+  if (!Number.isFinite(x) || !Number.isFinite(y) || largura <= 0 || altura <= 0) return null;
+  if (x < 0 || y < 0 || x > largura || y > altura) return null;
+  const coluna = Math.min(19, Math.floor((x / largura) * 20));
+  const linha = Math.min(19, Math.floor((y / altura) * 20));
+  return `${coluna},${linha}`;
 }
 
 function comPadroes(evento: EventoNavegacao): EventoNavegacao {

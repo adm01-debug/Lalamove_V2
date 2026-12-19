@@ -8,6 +8,12 @@ import type { FeatureFlag } from '@/hooks/useFeatureFlags';
 export const FLAG_NAV_V2 = 'nav-v2';
 
 /**
+ * Etapa 178: kill-switch dos experimentos de navegacao (etapas 179/180).
+ * Desligada, ninguem entra em braco: todas as telas ficam no comportamento A.
+ */
+export const FLAG_NAV_AB = 'nav-ab';
+
+/**
  * Resolve uma flag pelo nome usando `padrao` quando a lista ainda nao carregou
  * ou nao tem a linha — nunca inventa um terceiro estado.
  */
