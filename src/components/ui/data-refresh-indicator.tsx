@@ -8,9 +8,6 @@ import { CompactVariant } from './dataRefreshIndicator/CompactVariant';
 import { FloatingVariant } from './dataRefreshIndicator/FloatingVariant';
 import { FullVariant } from './dataRefreshIndicator/FullVariant';
 
-// Re-export hook from dedicated file
-// eslint-disable-next-line react-refresh/only-export-components
-export { useDataRefresh } from '@/hooks/useDataRefresh';
 export { LiveIndicator } from './dataRefreshIndicator/LiveIndicator';
 export { SyncStatusBadge } from './dataRefreshIndicator/SyncStatusBadge';
 
@@ -38,7 +35,6 @@ export function DataRefreshIndicator({
 
   useEffect(() => {
     if (!showCountdown || !autoRefreshInterval || paused || isRefreshing) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCountdown(nextRefreshIn || autoRefreshInterval);
     const interval = setInterval(() => {
       setCountdown((prev) => (prev > 0 ? prev - 1 : autoRefreshInterval));

@@ -4,7 +4,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { tituloDaPagina } from '../AppLayout';
+import { tituloDaPagina } from '@/routes/route-config';
 
 const appSrc = readFileSync(resolve(__dirname, '../../../App.tsx'), 'utf8');
 

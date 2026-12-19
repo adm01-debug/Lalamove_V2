@@ -107,7 +107,6 @@ export function useServiceWorker() {
                   description: 'Clique para atualizar o aplicativo',
                   action: {
                     label: 'Atualizar',
-                    // eslint-disable-next-line react-hooks/immutability
                     onClick: () => updateServiceWorker(),
                   },
                   duration: 10000,
@@ -151,7 +150,6 @@ export function useServiceWorker() {
     // `updateServiceWorker` é estável (useCallback com [waitingWorker]) e é
     // chamado só no clique do toast: incluí-lo no array reiniciaria o registro
     // e o intervalo de 60 s a cada mudança de `waitingWorker`.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.isSupported]);
 
   // Online/offline status
@@ -181,7 +179,6 @@ export function useServiceWorker() {
   }, []);
 
   // Update service worker
-  // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const updateServiceWorker = useCallback(() => {
     if (!waitingWorker) return;
 

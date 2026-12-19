@@ -102,9 +102,7 @@ export function GeoHeatmap({
     return { type: 'FeatureCollection' as const, features };
   };
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const geojsonEntregas = useMemo(() => construirGeojson(points), [points, metric]);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const geojsonColetas = useMemo(() => construirGeojson(pickupPoints), [pickupPoints, metric]);
 
   // Inicializa o mapa uma única vez quando o token estiver disponível.
@@ -301,7 +299,6 @@ export function GeoHeatmap({
       setReady(false);
     };
     // `showClusters` e fixo por instancia: nao entra por dependencia de proposito.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mapboxToken]);
 
   // Atualiza os dados, o peso da métrica e reenquadra o mapa quando mudam.

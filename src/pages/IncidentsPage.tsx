@@ -69,7 +69,6 @@ export function IncidentsPage() {
     if (!incidenteDaUrl) return;
     // Regra desligada: o dialogo e estado da UI aberto em reacao a URL (?incidente=),
     // nao ha sistema externo para sincronizar aqui.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setEditingIncident(incidenteDaUrl);
   }, [incidenteDaUrl]);
   const incidenteNaoEncontrado =

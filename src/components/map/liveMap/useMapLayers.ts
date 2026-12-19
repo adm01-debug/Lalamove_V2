@@ -142,7 +142,6 @@ export function useMapLayers({
     // reativos abaixo (visibilidade de `traffic-layer` e overlay raster) aplicam na
     // instancia existente; te-los aqui recriava o mapa e cobrava map load a cada
     // clique no trafego ou troca de provedor.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     mapboxToken,
     tokenLoading,
