@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 940,
- "arestas": 3191,
+ "nos": 941,
+ "arestas": 3194,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -46,18 +46,18 @@
   },
   {
    "arquivo": "supabase/functions/_shared/contract.ts",
-   "importado_por": 45
+   "importado_por": 46
   },
   {
    "arquivo": "src/components/ui/select.tsx",
    "importado_por": 43
   },
   {
-   "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 40
+   "arquivo": "supabase/functions/_shared/schemas.ts",
+   "importado_por": 41
   },
   {
-   "arquivo": "supabase/functions/_shared/schemas.ts",
+   "arquivo": "supabase/functions/_shared/cors.ts",
    "importado_por": 40
   },
   {
@@ -65,11 +65,11 @@
    "importado_por": 35
   },
   {
-   "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 34
+   "arquivo": "supabase/functions/_shared/describe.ts",
+   "importado_por": 35
   },
   {
-   "arquivo": "supabase/functions/_shared/describe.ts",
+   "arquivo": "src/components/ui/dialog.tsx",
    "importado_por": 34
   },
   {

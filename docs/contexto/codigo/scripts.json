@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 128,
+ "total": 129,
  "nota": "scripts soltos na raiz de scripts/ são legado de sessões antigas (alguns com segredo commitado) — ver AGENTS.md; automação nova vai em scripts/<nome>/ com README.",
  "scripts": [
   {
@@ -639,6 +639,17 @@
    "pasta": "scripts/contratos",
    "descricao": "* Gera `src/contracts/fixtures/contratos.json` — o arquivo que o Vitest do front",
    "linhas": 83,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/contratos/gerar-openapi.ts",
+   "pasta": "scripts/contratos",
+   "descricao": "* Gera `docs/integracoes/openapi-edges.yaml` — especificacao OpenAPI 3.1 das",
+   "linhas": 477,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

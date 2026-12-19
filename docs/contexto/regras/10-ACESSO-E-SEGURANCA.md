@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1d2a7e8044` · branch `main` · 2026-12-19 09:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3b84c0810d` · branch `main` · 2026-12-19 09:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -110,7 +110,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 240 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 241 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.mjs`
@@ -121,6 +121,7 @@
 - `scripts/ci/check-pr-workflow-secrets.unit.mjs`
 - `scripts/ci/vercel-env-baseline.mjs`
 - `scripts/ci/vercel-env-baseline.unit.mjs`
+- `scripts/contratos/gerar-openapi.ts`
 - `scripts/db-audit/check-grants-fresh.mjs`
 - `scripts/db-audit/check-grants-fresh.test.mjs`
 - `scripts/db-audit/grants-baseline.sql`
@@ -261,8 +262,7 @@
 - `supabase/migrations/20260723174804_fdc57530-908c-4784-9758-01d59f616f3b.sql`
 - `supabase/migrations/20260726162225_ee473b1b-27ac-43c6-9548-ad89eede55d5.sql`
 - `supabase/migrations/20260813124905_c5b09dca-c763-4783-a303-91433b536b1c.sql`
-- `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql`
-- … +90 (lista completa em `context.json`)
+- … +91 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

@@ -18,6 +18,11 @@
    "supabase/functions/_shared/contract.fixtures.ts",
    "supabase/functions/_shared/schemas.ts"
   ],
+  "scripts/contratos/gerar-openapi.ts": [
+   "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/describe.ts",
+   "supabase/functions/_shared/schemas.ts"
+  ],
   "scripts/db-audit/check-grants-fresh.mjs": [
    "scripts/db-audit/seguranca-processo.mjs"
   ],

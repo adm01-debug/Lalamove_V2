@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1d2a7e8044e7f0bef426ccdd3f571f75467a5f7f",
+  "sha": "3b84c0810d6c92de643fb9d786cdb0fe50a51fca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 09:14 UTC",
-  "files_total": 2188,
-  "code_files": 1921,
-  "code_lines": 260046
+  "generated_at": "2026-12-19 09:30 UTC",
+  "files_total": 2190,
+  "code_files": 1922,
+  "code_lines": 260638
  },
  "version": "1.3.2",
- "facts_hash": "0996ad7ce728508d",
+ "facts_hash": "0b6a2fff03d759c9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -210,7 +210,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 911,
+   ".ts": 912,
    ".tsx": 498,
    ".sql": 361,
    ".mjs": 141,
@@ -23863,8 +23863,8 @@
   },
   {
    "module": "scripts",
-   "files": 183,
-   "lines": 37341,
+   "files": 184,
+   "lines": 37818,
    "tables": [
     "a",
     "active_tracking",
@@ -25162,7 +25162,7 @@
   {
    "module": "supabase/functions",
    "files": 346,
-   "lines": 55679,
+   "lines": 55794,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -57347,6 +57347,22 @@
    },
    {
     "file": "supabase/functions/_shared/contract.test.ts",
+    "name": "OpenAPI das edges: YAML commitado bate com o registro"
+   },
+   {
+    "file": "supabase/functions/_shared/contract.test.ts",
+    "name": "OpenAPI das edges: todo contrato tem POST v1/v2 e 422; GET so onde a edge publica"
+   },
+   {
+    "file": "supabase/functions/_shared/contract.test.ts",
+    "name": "OpenAPI das edges: GET ?contract=schema espelha o index.ts de cada edge"
+   },
+   {
+    "file": "supabase/functions/_shared/contract.test.ts",
+    "name": "OpenAPI das edges: toda referencia interna resolve"
+   },
+   {
+    "file": "supabase/functions/_shared/contract.test.ts",
     "name": "[${name}] erro sempre tem code conhecido e campos tipados"
    },
    {
@@ -71735,6 +71751,7 @@
    "scripts/ci/check-pr-workflow-secrets.unit.mjs",
    "scripts/ci/vercel-env-baseline.mjs",
    "scripts/ci/vercel-env-baseline.unit.mjs",
+   "scripts/contratos/gerar-openapi.ts",
    "scripts/db-audit/check-grants-fresh.mjs",
    "scripts/db-audit/check-grants-fresh.test.mjs",
    "scripts/db-audit/grants-baseline.sql",
@@ -81633,6 +81650,25 @@
    "rule_comments": [
     "* Campo que a validacao tem de apontar quando o caso e invalido. */"
    ]
+  },
+  "scripts/contratos/gerar-openapi.ts": {
+   "path": "scripts/contratos/gerar-openapi.ts",
+   "lines": 477,
+   "exports": [
+    "const DESTINO",
+    "function serializarOpenApi",
+    "function expoeDescoberta",
+    "function gerarDocumentoOpenApi",
+    "function serializar"
+   ],
+   "calc_fns": [
+    {
+     "name": "gerarDocumentoOpenApi",
+     "params": "",
+     "body": "[chave: string]: YamlValor"
+    }
+   ],
+   "uses_service_role": true
   },
   "scripts/db-audit/catalog-from-types.mjs": {
    "path": "scripts/db-audit/catalog-from-types.mjs",
@@ -106145,7 +106181,7 @@
   },
   "supabase/functions/_shared/contract.test.ts": {
    "path": "supabase/functions/_shared/contract.test.ts",
-   "lines": 1008,
+   "lines": 1123,
    "is_test": true,
    "errors": [
     "], userEmail: "
@@ -106218,6 +106254,10 @@
     "[external-companies] tabela fora do contrato continua 422",
     "fixtures compartilhadas: JSON commitado bate com a fonte",
     "fixtures compartilhadas: validos passam e invalidos acusam o campo",
+    "OpenAPI das edges: YAML commitado bate com o registro",
+    "OpenAPI das edges: todo contrato tem POST v1/v2 e 422; GET so onde a edge publica",
+    "OpenAPI das edges: GET ?contract=schema espelha o index.ts de cada edge",
+    "OpenAPI das edges: toda referencia interna resolve",
     "[${name}] erro sempre tem code conhecido e campos tipados",
     "[${name}] meta.deprecation só aparece em v1",
     "jsonResponse marca versão e headers de deprecação em v1",
@@ -119115,10 +119155,24 @@
   }
  },
  "git": {
-  "sha": "1d2a7e8044e7f0bef426ccdd3f571f75467a5f7f",
+  "sha": "3b84c0810d6c92de643fb9d786cdb0fe50a51fca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "3b84c08",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "feat(api): gera OpenAPI 3.1 das Edge Functions a partir do CONTRACT_REGISTRY (item 701) (#1623)",
+    "files": [
+     "docs/API_CONTRACTS.md",
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "docs/integracoes/README.md",
+     "docs/integracoes/openapi-edges.yaml",
+     "scripts/contratos/gerar-openapi.ts",
+     "supabase/functions/_shared/contract.test.ts"
+    ]
+   },
    {
     "sha": "1d2a7e8",
     "date": "2026-12-19",
@@ -119557,15 +119611,6 @@
      "src/components/dashboard/BatchActionsToolbar.tsx",
      "src/components/dashboard/__tests__/BatchActionsToolbar.resumo.test.tsx"
     ]
-   },
-   {
-    "sha": "b00fb76",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): fecha item 435, contatos e motoristas ja paginam por range (#1589)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -119618,6 +119663,26 @@
     2
    ],
    [
+    "docs/API_CONTRACTS.md",
+    1
+   ],
+   [
+    "docs/integracoes/README.md",
+    1
+   ],
+   [
+    "docs/integracoes/openapi-edges.yaml",
+    1
+   ],
+   [
+    "scripts/contratos/gerar-openapi.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/contract.test.ts",
+    1
+   ],
+   [
     "e2e/visual-navegacao.e2e.ts-snapshots/header-desktop-dark-chromium-linux.png",
     1
    ],
@@ -119627,26 +119692,6 @@
    ],
    [
     "e2e/visual-navegacao.e2e.ts-snapshots/header-tablet-dark-chromium-linux.png",
-    1
-   ],
-   [
-    "e2e/visual-navegacao.e2e.ts-snapshots/header-tablet-light-chromium-linux.png",
-    1
-   ],
-   [
-    "src/__tests__/nav-escala-zoom.test.ts",
-    1
-   ],
-   [
-    "src/components/layout/Header.tsx",
-    1
-   ],
-   [
-    "src/components/layout/HeaderUser.tsx",
-    1
-   ],
-   [
-    "src/components/layout/__tests__/Header.tablet.test.tsx",
     1
    ]
   ]

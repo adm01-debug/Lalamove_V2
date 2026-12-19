@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "1d2a7e8044e7f0bef426ccdd3f571f75467a5f7f",
+  "commit": "3b84c0810d6c92de643fb9d786cdb0fe50a51fca",
   "branch": "main",
-  "data_commit": "2026-12-19T06:13:52-03:00",
+  "data_commit": "2026-12-19T06:30:03-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "3b84c08",
+    "data": "2026-12-19",
+    "assunto": "feat(api): gera OpenAPI 3.1 das Edge Functions a partir do CONTRACT_REGISTRY (item 701) (#1623)"
+   },
    {
     "sha": "1d2a7e8",
     "data": "2026-12-19",
@@ -126,18 +131,13 @@
     "sha": "570b3ff",
     "data": "2026-12-19",
     "assunto": "perf(pedidos): tempo real no lugar do polling de 30 s e fallback de 5 min (item 255) (#1593)"
-   },
-   {
-    "sha": "da6eea1",
-    "data": "2026-12-19",
-    "assunto": "test(e2e): cobre as confirmacoes destrutivas (item 652) (#1596)"
    }
   ],
-  "arquivos_mudados_7d": 2254,
+  "arquivos_mudados_7d": 2256,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 181
+    "mudancas": 182
    },
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 148
+    "mudancas": 149
    },
    {
     "pasta": "src/components/layout",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 164
+    "mudancas": 165
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2223,
-  "arquivos_codigo": 1559,
-  "linhas_codigo": 227336,
+  "arquivos_total": 2225,
+  "arquivos_codigo": 1560,
+  "linhas_codigo": 227928,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -326,7 +326,7 @@
   "cron_jobs": 37,
   "testes": 629,
   "workflows": 9,
-  "scripts": 128,
+  "scripts": 129,
   "docs_md": 156
  },
  "por_pasta": {
@@ -487,8 +487,8 @@
    "linhas": 14213
   },
   "scripts/contratos": {
-   "arquivos": 1,
-   "linhas": 83
+   "arquivos": 2,
+   "linhas": 560
   },
   "scripts/db-audit": {
    "arquivos": 30,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 346,
-   "linhas": 55679
+   "linhas": 55794
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -718,7 +718,7 @@
   }
  ],
  "qualidade": {
-  "any": 164,
+  "any": 165,
   "console_log": 460,
   "ts_ignore": 0,
   "eslint_disable": 1,

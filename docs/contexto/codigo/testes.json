@@ -4267,13 +4267,14 @@
   {
    "arquivo": "supabase/functions/_shared/contract.test.ts",
    "tipo": "contrato (deno)",
-   "linhas": 1008,
+   "linhas": 1123,
    "testa": [
     "scripts/contratos/gerar-fixtures.ts",
+    "scripts/contratos/gerar-openapi.ts",
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/schemas.ts"
    ],
-   "casos": 68
+   "casos": 72
   },
   {
    "arquivo": "supabase/functions/_shared/cors-edges.test.ts",
@@ -5724,6 +5725,7 @@
   "scripts/ci/workflow-invariants.mjs": 1,
   "scripts/ci/workflow-test-support.mjs": 1,
   "scripts/contratos/gerar-fixtures.ts": 1,
+  "scripts/contratos/gerar-openapi.ts": 1,
   "scripts/db-audit/catalog-from-types.mjs": 1,
   "scripts/db-audit/check-realtime-subscriptions.mjs": 1,
   "scripts/db-audit/database-identity.mjs": 2,
