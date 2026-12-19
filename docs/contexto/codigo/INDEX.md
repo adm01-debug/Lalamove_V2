@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `41d65c21c9101d59777741cd6a78997fbfcdc26d` (2026-12-18T18:57:27-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `21fe3ad75e29979a6434a6c3434a34a87603c2ee` (2026-12-18T22:15:40-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1382), SQL (361), Markdown (155), JavaScript (146), JSON (50), YAML (13), Shell (10), Python (7)
+- linguagens: TypeScript (1387), SQL (361), Markdown (155), JavaScript (146), JSON (50), YAML (13), Shell (10), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2173 |
-| arquivos_codigo | 1527 |
-| linhas_codigo | 223218 |
+| arquivos_total | 2178 |
+| arquivos_codigo | 1532 |
+| linhas_codigo | 223999 |
 | rotas | 57 |
 | rotas_protegidas | 46 |
 | rotas_com_mfa | 17 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 101 |
 | migrations | 340 |
 | cron_jobs | 37 |
-| testes | 608 |
+| testes | 613 |
 | workflows | 9 |
 | scripts | 125 |
 | docs_md | 155 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (204), src/pages (129), src/hooks (4)
 - hooks: src/hooks (114), src/components (28), src/pages (4)
 - servicos_logica: src/lib (73), src/integrations (22), src/services (7)
-- testes: co-localizado (__tests__) (266), supabase/functions/<edge> (165), co-localizado (*.test) (73)
+- testes: co-localizado (__tests__) (267), supabase/functions/<edge> (165), co-localizado (*.test) (73)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (43), scripts/legacy (21), scripts/db-audit (20)
@@ -328,20 +328,20 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14282 nós · 32866 arestas · 957 comunidades · grafo do commit `41d65c21`
-- comunidades maiores: cn (259), contract.ts (215), @tanstack/react-query (189), react (185), card.tsx (181), vitest (164), send-notification/index.ts (152), App.tsx (151), 4. Componentes, hooks, libs e estado — **revisado** (136), ref_node_url (131), job-worker/index.ts (120), ref_node_fs (119)
-- símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
+- 14310 nós · 32927 arestas · 949 comunidades · grafo do commit `21fe3ad7`
+- comunidades maiores: cn (243), vitest (225), contract.ts (208), card.tsx (183), App.tsx (144), ref_node_fs (143), send-notification/index.ts (134), Sidebar.tsx (126), AppLayout.tsx (113), sonner (113), button.tsx (113), client.ts (109)
+- símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (132)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (133)
 - inventario/estado/rotas.json (46)
 - supabase/migrations-ledger.txt (29)
 - supabase/functions/lalamove-api/index.ts (21)
 - src/components/layout/AppLayout.tsx (13)
 - src/components/layout/MobileBottomNav.tsx (12)
 - src/components/layout/Sidebar.tsx (12)
-- supabase/functions/send-notification/index.ts (12)
 - src/routes/route-config.ts (11)
+- supabase/functions/send-notification/index.ts (11)
 - src/components/ui/smart-breadcrumbs.tsx (10)
 - src/components/layout/Header.tsx (9)
 - src/components/layout/MobileSidebar.tsx (9)
@@ -431,7 +431,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `docs/SCREENING_SYSTEM.md` — 🔍 Sistema de Screening - Lalamove Guardian (717 linhas)
 - `docs/SECURITY.md` — ðŸ”’ Security - Lalamove Guardian (149 linhas)
 - `docs/TROUBLESHOOTING.md` — 🔧 Troubleshooting - Lalamove Guardian (178 linhas)
-- `docs/UX_QUERY_PARAMS.md` — Contrato de query params de tela (UX-145, UX-147, UX-148, UX-149, UX-151) (116 linhas)
+- `docs/UX_QUERY_PARAMS.md` — Contrato de query params de tela (UX-145, UX-147, UX-148, UX-149, UX-151) (118 linhas)
 - `docs/WEBHOOK_HANDLER.md` — 📡 Webhook Handler - Lalamove Guardian (152 linhas)
 - `docs/audit_report.md` — 🏆 Relatório de Auditoria Enterprise - Lalamove Guardian (132 linhas)
 - `docs/revisao-seguranca-mensageria.md` — Revisão de segurança da mensageria (etapa 143) (75 linhas)
@@ -439,6 +439,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-18 `21fe3ad` feat(navegacao): contrato de URL no Voltar (overlay push, filtro replace, wizard ?novo=1) (#1571)
 - 2026-12-18 `41d65c2` test(e2e): mede a duracao da troca de tela nas 5 rotas mais usadas (item 632 / UX-078) (#1563)
 - 2026-12-18 `76be082` test(layout): trava remontagem do menu e cabecalho na troca de rota (item 680 / UX-190) (#1569)
 - 2026-12-18 `01db6c2` feat(ux): unifica indicador de item ativo nas navegacoes (item 635 / UX-084) (#1565)
@@ -453,7 +454,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-18 `0c06632` feat(navegacao): acoes de pagina no cabecalho via contexto (item 633 / UX-081) (#1556)
 - 2026-12-18 `909fda3` chore(ci): reajusta teto do bundle inicial para o medido na main + 1 KB (#1561)
 - 2026-12-18 `5d994ee` feat(navegacao): indicador de dados em segundo plano no cabecalho (UX-072) (#1554)
-- 2026-12-18 `7931000` feat(a11y): avisa abre em nova aba nos links externos do pedido (item 236 / UX-156) (#1557)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

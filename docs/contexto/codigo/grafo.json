@@ -129,6 +129,10 @@
    "importado_por": 18
   },
   {
+   "arquivo": "src/hooks/useSearchParamsState.ts",
+   "importado_por": 17
+  },
+  {
    "arquivo": "src/lib/roles.ts",
    "importado_por": 17
   },
@@ -138,10 +142,6 @@
   },
   {
    "arquivo": "src/hooks/useFuseSearch.ts",
-   "importado_por": 16
-  },
-  {
-   "arquivo": "src/hooks/useSearchParamsState.ts",
    "importado_por": 16
   },
   {

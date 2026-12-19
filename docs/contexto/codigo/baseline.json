@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "41d65c21c9101d59777741cd6a78997fbfcdc26d",
+  "commit": "21fe3ad75e29979a6434a6c3434a34a87603c2ee",
   "branch": "main",
-  "data_commit": "2026-12-18T18:57:27-03:00",
+  "data_commit": "2026-12-18T22:15:40-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "21fe3ad",
+    "data": "2026-12-18",
+    "assunto": "feat(navegacao): contrato de URL no Voltar (overlay push, filtro replace, wizard ?novo=1) (#1571)"
+   },
    {
     "sha": "41d65c2",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "4169154",
     "data": "2026-12-18",
     "assunto": "docs(csv): fecha itens 224, 261, 575, 637, 638, 645 e 653 ja mergeados na main (#1543)"
-   },
-   {
-    "sha": "b45f1ed",
-    "data": "2026-12-18",
-    "assunto": "docs(navegacao): cria docs/agentes/navegacao.md e cita no AGENTS.md (item 682) (#1546)"
    }
   ],
-  "arquivos_mudados_7d": 2205,
+  "arquivos_mudados_7d": 2210,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 149
+    "mudancas": 150
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 143
+    "mudancas": 139
    },
    {
     "pasta": "src/components/layout",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 108
+    "mudancas": 109
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 85
+    "mudancas": 87
    },
    {
     "pasta": "src/components/map",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/functions/send-notification",
-    "mudancas": 38
+    "mudancas": 35
    },
    {
     "pasta": "src/components/dashboard",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 30
+    "mudancas": 31
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 132
+    "mudancas": 133
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -226,11 +226,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 12
+    "arquivo": "src/routes/route-config.ts",
+    "mudancas": 11
    },
    {
-    "arquivo": "src/routes/route-config.ts",
+    "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 11
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2173,
-  "arquivos_codigo": 1527,
-  "linhas_codigo": 223218,
+  "arquivos_total": 2178,
+  "arquivos_codigo": 1532,
+  "linhas_codigo": 223999,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 608,
+  "testes": 613,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -345,6 +345,10 @@
   "e2e/cabecalho-consistencia.e2e.ts": {
    "arquivos": 1,
    "linhas": 56
+  },
+  "e2e/deep-link-aba-nova.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 114
   },
   "e2e/fluxo-alertas.e2e.ts": {
    "arquivos": 1,
@@ -379,8 +383,8 @@
    "linhas": 114
   },
   "e2e/helpers": {
-   "arquivos": 5,
-   "linhas": 344
+   "arquivos": 6,
+   "linhas": 422
   },
   "e2e/livemap-route.e2e.ts": {
    "arquivos": 1,
@@ -406,13 +410,17 @@
    "arquivos": 1,
    "linhas": 105
   },
+  "e2e/navegacao-voltar-navegador.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 185
+  },
   "e2e/navegacao-voltar.e2e.ts": {
    "arquivos": 1,
-   "linhas": 65
+   "linhas": 66
   },
   "e2e/navegacao.e2e.ts": {
    "arquivos": 1,
-   "linhas": 98
+   "linhas": 99
   },
   "e2e/new-order-autocomplete.e2e.ts": {
    "arquivos": 1,
@@ -429,6 +437,10 @@
   "e2e/rbac-autenticado.e2e.ts": {
    "arquivos": 1,
    "linhas": 95
+  },
+  "e2e/rbac-menu-por-papel.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 102
   },
   "e2e/rbac.e2e.ts": {
    "arquivos": 1,
@@ -524,15 +536,15 @@
   },
   "src/components": {
    "arquivos": 375,
-   "linhas": 47572
+   "linhas": 47636
   },
   "src/contracts": {
    "arquivos": 3,
    "linhas": 1392
   },
   "src/hooks": {
-   "arquivos": 217,
-   "linhas": 30561
+   "arquivos": 218,
+   "linhas": 30735
   },
   "src/i18n": {
    "arquivos": 2,
@@ -552,7 +564,7 @@
   },
   "src/pages": {
    "arquivos": 186,
-   "linhas": 33424
+   "linhas": 33486
   },
   "src/routes": {
    "arquivos": 6,
@@ -677,6 +689,10 @@
    "linhas": 512
   },
   {
+   "arquivo": "src/pages/OrdersPage.tsx",
+   "linhas": 511
+  },
+  {
    "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
    "linhas": 511
   },
@@ -687,10 +703,6 @@
   {
    "arquivo": "src/hooks/useLalamoveUapi.ts",
    "linhas": 509
-  },
-  {
-   "arquivo": "src/pages/ProfilePage.tsx",
-   "linhas": 506
   }
  ],
  "qualidade": {
@@ -699,7 +711,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,
-  "arquivos_acima_500_linhas": 26
+  "arquivos_acima_500_linhas": 27
  },
  "todos": [
   {
@@ -722,7 +734,7 @@
   },
   {
    "arquivo": "src/pages/OrdersPage.tsx",
-   "linha": 185,
+   "linha": 191,
    "tipo": "XXX",
    "texto": "(item 572): `?page=999` levava o range para além do fim e a tela"
   },

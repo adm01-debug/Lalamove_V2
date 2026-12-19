@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "41d65c21c9101d59777741cd6a78997fbfcdc26d",
+  "sha": "21fe3ad75e29979a6434a6c3434a34a87603c2ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-18 21:57 UTC",
-  "files_total": 2151,
-  "code_files": 1889,
-  "code_lines": 255928
+  "generated_at": "2026-12-19 01:16 UTC",
+  "files_total": 2156,
+  "code_files": 1894,
+  "code_lines": 256709
  },
  "version": "1.3.2",
- "facts_hash": "0fa7e60730ace751",
+ "facts_hash": "6b0cbf4a2d089c4f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -210,8 +210,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 890,
-   ".tsx": 491,
+   ".ts": 894,
+   ".tsx": 492,
    ".sql": 361,
    ".mjs": 140,
    ".py": 7,
@@ -21808,6 +21808,13 @@
    },
    {
     "path": "/orders",
+    "component": "RouteLoadingGuard",
+    "guard": "",
+    "roles": [],
+    "file": "src/components/RouteLoadingGuard.test.tsx"
+   },
+   {
+    "path": "/orders",
     "component": "Tela",
     "guard": "",
     "roles": [],
@@ -23736,14 +23743,15 @@
   },
   {
    "module": "e2e",
-   "files": 31,
-   "lines": 2734,
+   "files": 35,
+   "lines": 3215,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
     "quarantine.js: quarentena",
     "auth.ts: InjectedSession, getInjectedSession, restoreSession, ensureSignedOut, expectRedirectToAuth",
-    "fluxo.ts: LinhasFixture, abrirFluxo, MOTIVO_SEM_ACESSO, exigirAcesso",
+    "console.ts: ehRuidoDeRede, coletarErrosDeConsole, conferirSemErroDeConsole",
+    "fluxo.ts: LinhasFixture, PapelSintetico, abrirFluxo, MOTIVO_SEM_ACESSO, exigirAcesso",
     "geo.ts: autorizarGeoLocalhost",
     "papeis.ts: PapelE2E, PAPEIS_E2E, estadoDe, estadoSeExistir, credencialDoPapel",
     "rotas-inventario.ts: Papel, RotaProtegida, FORCA_DO_PAPEL, carregarRotasProtegidas, rotasAcimaDe, rotasAcessiveisPor"
@@ -23764,6 +23772,7 @@
     "e2e/autocomplete.e2e.ts",
     "e2e/breadcrumb.e2e.ts",
     "e2e/cabecalho-consistencia.e2e.ts",
+    "e2e/deep-link-aba-nova.e2e.ts",
     "e2e/fluxo-alertas.e2e.ts",
     "e2e/fluxo-aprovacoes.e2e.ts",
     "e2e/fluxo-busca-global.e2e.ts",
@@ -23778,15 +23787,18 @@
     "e2e/mobile-shell.e2e.ts",
     "e2e/navegacao-desempenho.e2e.ts",
     "e2e/navegacao-movimento.e2e.ts",
+    "e2e/navegacao-voltar-navegador.e2e.ts",
     "e2e/navegacao-voltar.e2e.ts",
     "e2e/navegacao.e2e.ts",
     "e2e/new-order-autocomplete.e2e.ts",
     "e2e/password-reset.e2e.ts",
     "e2e/quarantine.js",
     "e2e/rbac-autenticado.e2e.ts",
+    "e2e/rbac-menu-por-papel.e2e.ts",
     "e2e/rbac.e2e.ts",
     "e2e/visual.e2e.ts",
     "e2e/helpers/auth.ts",
+    "e2e/helpers/console.ts",
     "e2e/helpers/fluxo.ts",
     "e2e/helpers/geo.ts",
     "e2e/helpers/papeis.ts",
@@ -24080,7 +24092,7 @@
   {
    "module": "src/components",
    "files": 375,
-   "lines": 47572,
+   "lines": 47636,
    "tables": [
     "active_tracking",
     "alerts",
@@ -24295,8 +24307,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 217,
-   "lines": 30561,
+   "files": 218,
+   "lines": 30735,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -24766,7 +24778,7 @@
   {
    "module": "src/pages",
    "files": 186,
-   "lines": 33424,
+   "lines": 33486,
    "tables": [],
    "exports": [
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
@@ -30183,6 +30195,10 @@
   ],
   "error_messages": [
    {
+    "file": "e2e/rbac-menu-por-papel.e2e.ts",
+    "msg": "${caso.papel}: ${href} pediu "
+   },
+   {
     "file": "scripts/ai-context/cenarios.mjs",
     "msg": "${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)}"
    },
@@ -33197,6 +33213,10 @@
    {
     "file": "src/pages/MFAVerifyPage.tsx",
     "text": "Item 464: cancelar nao pode jogar quem ja esta logado de volta na"
+   },
+   {
+    "file": "src/pages/OrdersPage.tsx",
+    "text": "de correcao abaixo (item 572) nao pode reescrever a URL sem precisar."
    },
    {
     "file": "src/pages/ReportsPage.tsx",
@@ -42015,12 +42035,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/pages/OrdersPage.tsx",
-    "field": "status",
-    "value": "ALL",
-    "kind": "compara"
-   },
-   {
     "file": "src/pages/PasswordResetApprovalsPage.tsx",
     "field": "status",
     "value": "pending",
@@ -46615,6 +46629,10 @@
    {
     "file": "src/components/RouteLoadingGuard.test.tsx",
     "name": "rota que nao carrega vira cartao de erro com Voltar para o pai"
+   },
+   {
+    "file": "src/components/RouteLoadingGuard.test.tsx",
+    "name": "navegar so mudando a query nao expira o temporizador com a tela ja montada"
    },
    {
     "file": "src/components/RouteLoadingGuard.test.tsx",
@@ -52397,6 +52415,22 @@
     "name": "tela aberta por PUSH comeca no topo mesmo que ja tenha posicao guardada"
    },
    {
+    "file": "src/hooks/__tests__/useSearchParamsState.historico.test.tsx",
+    "name": "useSearchParamsState — Voltar do navegador (item 677)"
+   },
+   {
+    "file": "src/hooks/__tests__/useSearchParamsState.historico.test.tsx",
+    "name": "trocar de aba empilha historico: o Voltar desfaz a troca"
+   },
+   {
+    "file": "src/hooks/__tests__/useSearchParamsState.historico.test.tsx",
+    "name": "reabrir o mesmo valor depois do Voltar passa pela guarda de duplicidade"
+   },
+   {
+    "file": "src/hooks/__tests__/useSearchParamsState.historico.test.tsx",
+    "name": "trocar de filtro nao empilha historico"
+   },
+   {
     "file": "src/hooks/__tests__/useSearchParamsState.test.tsx",
     "name": "useSearchParamsState (item 659)"
    },
@@ -52423,6 +52457,18 @@
    {
     "file": "src/hooks/__tests__/useSearchParamsState.test.tsx",
     "name": "respeita outro filtro ja presente ao trocar o valor"
+   },
+   {
+    "file": "src/hooks/__tests__/useSearchParamsState.test.tsx",
+    "name": "useSearchParamsState — opcoes (etapa 153)"
+   },
+   {
+    "file": "src/hooks/__tests__/useSearchParamsState.test.tsx",
+    "name": "trocar o filtro zera a pagina e mantem os demais params"
+   },
+   {
+    "file": "src/hooks/__tests__/useSearchParamsState.test.tsx",
+    "name": "escolher o valor que ja esta na URL nao mexe no historico"
    },
    {
     "file": "src/hooks/__tests__/useSidebarCounts.test.ts",
@@ -55595,6 +55641,10 @@
    {
     "file": "src/pages/__tests__/OrdersPage.estados.test.tsx",
     "name": "corrige a URL para a ultima pagina quando a consulta volta vazia"
+   },
+   {
+    "file": "src/pages/__tests__/OrdersPage.estados.test.tsx",
+    "name": "lista vazia (totalPages 0) nao reescreve a URL com os filtros atuais"
    },
    {
     "file": "src/pages/__tests__/PerformanceDashboardPage.score.test.tsx",
@@ -78465,6 +78515,25 @@
     "test.describe.configure({ timeout: 60_000 });"
    ]
   },
+  "e2e/deep-link-aba-nova.e2e.ts": {
+   "path": "e2e/deep-link-aba-nova.e2e.ts",
+   "lines": 114,
+   "temporal": [
+    ").toBeVisible({ timeout: 30_000 });",
+    "await expect(page).not.toHaveURL(/pedido=/, { timeout: 15_000 });",
+    "await expect(page).toHaveURL(/pedido=LAL-DEEPLINK-0001/, { timeout: 15_000 });",
+    "await expect(page).toHaveURL(/status=DELIVERING/, { timeout: 15_000 });",
+    "await expect(page).toHaveURL(new RegExp(`${caso.pai.replace(/\\//g, '\\\\/')}$`), { timeout: 20_000 });",
+    "await expect(page).toHaveURL(new RegExp(caminho.replace(/\\//g, '\\\\/')), { timeout: 30_000 });",
+    "await expect(page.getByRole('dialog')).toBeVisible({ timeout: 30_000 });",
+    "await expect(page.getByRole('dialog')).toHaveCount(0, { timeout: 15_000 });",
+    "await expect(page.locator('[data-titulo-da-rota]')).toHaveText(caso.titulo, { timeout: 30_000 });",
+    "await expect(page.locator('[role=\"dialog\"][aria-busy=\"true\"]')).toHaveCount(0, { timeout: 30_000 });",
+    "await expect(trilha).toHaveCount(0, { timeout: 10_000 });",
+    "await expect(trilha).toHaveCount(1, { timeout: 20_000 });",
+    "await expect(voltar).toBeVisible({ timeout: 15_000 });"
+   ]
+  },
   "e2e/fluxo-alertas.e2e.ts": {
    "path": "e2e/fluxo-alertas.e2e.ts",
    "lines": 41,
@@ -78652,18 +78721,44 @@
     "test.describe.configure({ timeout: 60_000 });"
    ]
   },
+  "e2e/navegacao-voltar-navegador.e2e.ts": {
+   "path": "e2e/navegacao-voltar-navegador.e2e.ts",
+   "lines": 185,
+   "temporal": [
+    ").toBeVisible({ timeout: 20_000 });",
+    "await expect(critico).toBeVisible({ timeout: 20_000 });",
+    "await expect(dialogo).toBeVisible({ timeout: 15_000 });",
+    "await expect(dialogo).toBeVisible({ timeout: 20_000 });",
+    "await expect(dialogo).toHaveCount(0, { timeout: 15_000 });",
+    "await expect(distribuicao).toBeVisible({ timeout: 20_000 });",
+    "await expect(page).not.toHaveURL(/\\/auth/, { timeout: 15_000 });",
+    "await expect(page).not.toHaveURL(/\\/auth/, { timeout: 30_000 });",
+    "await expect(page).not.toHaveURL(/aba=distribution/, { timeout: 15_000 });",
+    "await expect(page).not.toHaveURL(/novo=1/, { timeout: 15_000 });",
+    "await expect(page).not.toHaveURL(/page=2/, { timeout: 15_000 });",
+    "await expect(page).not.toHaveURL(/pedido=/, { timeout: 15_000 });",
+    "await expect(page).toHaveURL(/\\/orders/, { timeout: 15_000 });",
+    "await expect(page).toHaveURL(/\\/reports/, { timeout: 15_000 });",
+    "await expect(page).toHaveURL(/aba=distribution/, { timeout: 15_000 });",
+    "await expect(page).toHaveURL(/novo=1/, { timeout: 15_000 });",
+    "await expect(page).toHaveURL(/page=2/, { timeout: 15_000 });",
+    "await expect(page).toHaveURL(/pedido=LAL-VOLTAR-0001/, { timeout: 15_000 });",
+    "await expect(page).toHaveURL(/severity=CRITICAL/, { timeout: 15_000 });",
+    "await expect(page.getByRole('button', { name: 'Cancelar' }).first()).toBeVisible({ timeout: 20_000 });"
+   ]
+  },
   "e2e/navegacao-voltar.e2e.ts": {
    "path": "e2e/navegacao-voltar.e2e.ts",
-   "lines": 65,
+   "lines": 66,
    "temporal": [
     "await expect(barra).toBeVisible({ timeout: 30_000 });",
-    "await expect(botao).toBeVisible({ timeout: 30_000 });",
+    "await expect(voltar).toBeVisible({ timeout: 30_000 });",
     "test.describe.configure({ timeout: 60_000 });"
    ]
   },
   "e2e/navegacao.e2e.ts": {
    "path": "e2e/navegacao.e2e.ts",
-   "lines": 98,
+   "lines": 99,
    "temporal": [
     "await expect(tituloDoCabecalho(page)).toHaveText(pai.titulo, { timeout: 30_000 });",
     "await expect(tituloDoCabecalho(page)).toHaveText(rota.titulo, { timeout: 30_000 });",
@@ -78733,6 +78828,23 @@
     "await expect(page.getByRole('link', { name: 'Dashboard' }).first()).toBeVisible({ timeout: 20_000 });"
    ]
   },
+  "e2e/rbac-menu-por-papel.e2e.ts": {
+   "path": "e2e/rbac-menu-por-papel.e2e.ts",
+   "lines": 102,
+   "errors": [
+    "${caso.papel}: ${href} pediu "
+   ],
+   "rule_comments": [
+    "* Cada papel abre o app com o menu recortado pela mesma regra do Sidebar",
+    "* Item que este papel NAO pode enxergar no menu (prova o recorte por papel). */"
+   ],
+   "temporal": [
+    ").toHaveCount(0, { timeout: 30_000 });",
+    ".waitForURL((url) => url.pathname === esperado, { timeout: 15_000 })",
+    "await expect(nav).toBeVisible({ timeout: 30_000 });",
+    "test.describe.configure({ timeout: 240_000 });"
+   ]
+  },
   "e2e/rbac.e2e.ts": {
    "path": "e2e/rbac.e2e.ts",
    "lines": 93,
@@ -78775,17 +78887,33 @@
     "await page.waitForURL(/\\/auth/, { timeout: 15_000 });"
    ]
   },
+  "e2e/helpers/console.ts": {
+   "path": "e2e/helpers/console.ts",
+   "lines": 41,
+   "exports": [
+    "function ehRuidoDeRede",
+    "function coletarErrosDeConsole",
+    "function conferirSemErroDeConsole"
+   ]
+  },
   "e2e/helpers/fluxo.ts": {
    "path": "e2e/helpers/fluxo.ts",
-   "lines": 142,
+   "lines": 179,
    "exports": [
     "type LinhasFixture",
+    "type PapelSintetico",
     "function abrirFluxo",
     "const MOTIVO_SEM_ACESSO",
     "function exigirAcesso"
    ],
    "env": [
     "VITE_SUPABASE_PROJECT_ID"
+   ],
+   "enums": [
+    {
+     "name": "PapelSintetico",
+     "values": "admin | manager | operator | viewer"
+    }
    ],
    "params": [
     {
@@ -78799,6 +78927,7 @@
    ],
    "rule_comments": [
     "* Abertura de uma rota de negócio para os specs de fluxo (etapa 186).",
+    "* `?select=id` pede so a contagem: devolve as linhas com apenas o id. */",
     "Devolve `false` só quando a autenticação não pode ser estabelecida."
    ],
    "temporal": [
@@ -84057,7 +84186,7 @@
   },
   "src/components/RouteLoadingGuard.test.tsx": {
    "path": "src/components/RouteLoadingGuard.test.tsx",
-   "lines": 102,
+   "lines": 139,
    "is_test": true,
    "routes": [
     {
@@ -84083,6 +84212,12 @@
      "component": "RouteLoadingGuard",
      "guard": "",
      "roles": []
+    },
+    {
+     "path": "/orders",
+     "component": "RouteLoadingGuard",
+     "guard": "",
+     "roles": []
     }
    ],
    "navigates": [
@@ -84092,12 +84227,13 @@
     "RouteLoadingGuard (item 483)",
     "espera 10s antes de desistir e mostra Tentar de novo e Voltar para o pai",
     "rota que nao carrega vira cartao de erro com Voltar para o pai",
+    "navegar so mudando a query nao expira o temporizador com a tela ja montada",
     "Tentar de novo reinicia o carregamento e o temporizador"
    ]
   },
   "src/components/RouteLoadingGuard.tsx": {
    "path": "src/components/RouteLoadingGuard.tsx",
-   "lines": 113,
+   "lines": 132,
    "exports": [
     "const TIMEOUT_CARREGAMENTO_MS",
     "function RouteLoadingGuard"
@@ -87563,7 +87699,7 @@
   },
   "src/components/orders/OrderDetailModal.tsx": {
    "path": "src/components/orders/OrderDetailModal.tsx",
-   "lines": 56,
+   "lines": 64,
    "exports": [
     "const OrderDetailModal"
    ]
@@ -91089,7 +91225,7 @@
   },
   "src/hooks/useAlertsUrlState.ts": {
    "path": "src/hooks/useAlertsUrlState.ts",
-   "lines": 47,
+   "lines": 49,
    "exports": [
     "type SeverityFilter",
     "type GroupBy",
@@ -94786,7 +94922,7 @@
   },
   "src/hooks/useOverlayParam.ts": {
    "path": "src/hooks/useOverlayParam.ts",
-   "lines": 46,
+   "lines": 48,
    "exports": [
     "function useOverlayParam"
    ],
@@ -96079,7 +96215,7 @@
   },
   "src/hooks/useSearchParamsState.ts": {
    "path": "src/hooks/useSearchParamsState.ts",
-   "lines": 32,
+   "lines": 77,
    "exports": [
     "function useSearchParamsState"
    ],
@@ -97881,9 +98017,20 @@
     "tela aberta por PUSH comeca no topo mesmo que ja tenha posicao guardada"
    ]
   },
+  "src/hooks/__tests__/useSearchParamsState.historico.test.tsx": {
+   "path": "src/hooks/__tests__/useSearchParamsState.historico.test.tsx",
+   "lines": 90,
+   "is_test": true,
+   "tests": [
+    "useSearchParamsState — Voltar do navegador (item 677)",
+    "trocar de aba empilha historico: o Voltar desfaz a troca",
+    "reabrir o mesmo valor depois do Voltar passa pela guarda de duplicidade",
+    "trocar de filtro nao empilha historico"
+   ]
+  },
   "src/hooks/__tests__/useSearchParamsState.test.tsx": {
    "path": "src/hooks/__tests__/useSearchParamsState.test.tsx",
-   "lines": 69,
+   "lines": 104,
    "is_test": true,
    "tests": [
     "useSearchParamsState (item 659)",
@@ -97892,7 +98039,10 @@
     "cai no padrao quando o valor da URL nao esta na lista de validos",
     "grava o valor escolhido na URL",
     "remove o parametro da URL quando volta ao padrao e preserva os demais filtros",
-    "respeita outro filtro ja presente ao trocar o valor"
+    "respeita outro filtro ja presente ao trocar o valor",
+    "useSearchParamsState — opcoes (etapa 153)",
+    "trocar o filtro zera a pagina e mantem os demais params",
+    "escolher o valor que ja esta na URL nao mexe no historico"
    ]
   },
   "src/hooks/__tests__/useSidebarCounts.test.ts": {
@@ -101267,7 +101417,7 @@
   },
   "src/pages/AnalyticsDashboardPage.tsx": {
    "path": "src/pages/AnalyticsDashboardPage.tsx",
-   "lines": 482,
+   "lines": 484,
    "exports": [
     "function AnalyticsDashboardPage"
    ]
@@ -101434,7 +101584,7 @@
   },
   "src/pages/ContactsPage.tsx": {
    "path": "src/pages/ContactsPage.tsx",
-   "lines": 340,
+   "lines": 342,
    "exports": [
     "function ContactsPage"
    ],
@@ -101812,7 +101962,7 @@
   },
   "src/pages/MapsSettingsPage.tsx": {
    "path": "src/pages/MapsSettingsPage.tsx",
-   "lines": 453,
+   "lines": 458,
    "exports": [
     "function MapsSettingsPage"
    ],
@@ -101944,14 +102094,14 @@
   },
   "src/pages/NotificationHistoryPage.tsx": {
    "path": "src/pages/NotificationHistoryPage.tsx",
-   "lines": 201,
+   "lines": 202,
    "exports": [
     "function NotificationHistoryPage"
    ]
   },
   "src/pages/OrdersPage.tsx": {
    "path": "src/pages/OrdersPage.tsx",
-   "lines": 495,
+   "lines": 511,
    "exports": [
     "function OrdersPage"
    ],
@@ -101964,12 +102114,10 @@
      "field": "status",
      "value": "ALL",
      "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "ALL",
-     "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "de correcao abaixo (item 572) nao pode reescrever a URL sem precisar."
    ]
   },
   "src/pages/PasswordResetApprovalsPage.tsx": {
@@ -102076,7 +102224,7 @@
   },
   "src/pages/ReportsPage.tsx": {
    "path": "src/pages/ReportsPage.tsx",
-   "lines": 303,
+   "lines": 304,
    "exports": [
     "function ReportsPage"
    ],
@@ -102550,7 +102698,7 @@
   },
   "src/pages/__tests__/OrdersPage.estados.test.tsx": {
    "path": "src/pages/__tests__/OrdersPage.estados.test.tsx",
-   "lines": 112,
+   "lines": 144,
    "is_test": true,
    "tests": [
     "OrdersPage — estados de carga (etapa 184)",
@@ -102559,7 +102707,8 @@
     "mostra o estado vazio quando nao ha pedido",
     "OrdersPage — pagina da URL acima do total (item 572)",
     "remove ?page da URL quando so existe uma pagina",
-    "corrige a URL para a ultima pagina quando a consulta volta vazia"
+    "corrige a URL para a ultima pagina quando a consulta volta vazia",
+    "lista vazia (totalPages 0) nao reescreve a URL com os filtros atuais"
    ]
   },
   "src/pages/__tests__/PerformanceDashboardPage.score.test.tsx": {
@@ -103169,7 +103318,7 @@
   },
   "src/pages/drivers/useDriversPageController.tsx": {
    "path": "src/pages/drivers/useDriversPageController.tsx",
-   "lines": 434,
+   "lines": 437,
    "exports": [
     "function useDriversPageController",
     "type DriversPageController"
@@ -118193,10 +118342,45 @@
   }
  },
  "git": {
-  "sha": "41d65c21c9101d59777741cd6a78997fbfcdc26d",
+  "sha": "21fe3ad75e29979a6434a6c3434a34a87603c2ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "21fe3ad",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(navegacao): contrato de URL no Voltar (overlay push, filtro replace, wizard ?novo=1) (#1571)",
+    "files": [
+     "docs/UX_QUERY_PARAMS.md",
+     "docs/agentes/navegacao.md",
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "docs/planos/PLANO_UX_NAVEGACAO_200_ETAPAS.md",
+     "e2e/deep-link-aba-nova.e2e.ts",
+     "e2e/helpers/console.ts",
+     "e2e/helpers/fluxo.ts",
+     "e2e/navegacao-voltar-navegador.e2e.ts",
+     "e2e/navegacao-voltar.e2e.ts",
+     "e2e/navegacao.e2e.ts",
+     "e2e/rbac-menu-por-papel.e2e.ts",
+     "src/components/RouteLoadingGuard.test.tsx",
+     "src/components/RouteLoadingGuard.tsx",
+     "src/components/orders/OrderDetailModal.tsx",
+     "src/hooks/__tests__/useSearchParamsState.historico.test.tsx",
+     "src/hooks/__tests__/useSearchParamsState.test.tsx",
+     "src/hooks/useAlertsUrlState.ts",
+     "src/hooks/useOverlayParam.ts",
+     "src/hooks/useSearchParamsState.ts",
+     "src/pages/AnalyticsDashboardPage.tsx",
+     "src/pages/ContactsPage.tsx",
+     "src/pages/MapsSettingsPage.tsx",
+     "src/pages/NotificationHistoryPage.tsx",
+     "src/pages/OrdersPage.tsx",
+     "src/pages/ReportsPage.tsx",
+     "src/pages/__tests__/OrdersPage.estados.test.tsx",
+     "src/pages/drivers/useDriversPageController.tsx"
+    ]
+   },
    {
     "sha": "41d65c2",
     "date": "2026-12-18",
@@ -118556,25 +118740,16 @@
      "src/__tests__/contraste-alto.test.ts",
      "src/index.css"
     ]
-   },
-   {
-    "sha": "2eb3fab",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(acessibilidade): cards de papel e linhas de pedidos acessiveis por teclado (item 443) (#1540)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "src/components/dashboard/__tests__/OrdersTable.test.tsx",
-     "src/components/dashboard/ordersTable/OrdersTableDesktop.tsx",
-     "src/pages/PermissionsPage.tsx",
-     "src/pages/__tests__/PermissionsPage.cardsTeclado.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
     6
+   ],
+   [
+    "docs/agentes/navegacao.md",
+    4
    ],
    [
     "src/components/layout/Sidebar.tsx",
@@ -118601,12 +118776,20 @@
     3
    ],
    [
-    "docs/agentes/navegacao.md",
+    "inventario/estado/rotas.json",
     3
    ],
    [
-    "inventario/estado/rotas.json",
-    3
+    "src/components/RouteLoadingGuard.tsx",
+    2
+   ],
+   [
+    "src/hooks/__tests__/useSearchParamsState.test.tsx",
+    2
+   ],
+   [
+    "src/pages/OrdersPage.tsx",
+    2
    ],
    [
     "performance-budget.json",
@@ -118637,19 +118820,7 @@
     2
    ],
    [
-    "src/components/dashboard/__tests__/OrdersTable.test.tsx",
-    2
-   ],
-   [
-    "src/components/dashboard/ordersTable/OrdersTableDesktop.tsx",
-    2
-   ],
-   [
-    "e2e/navegacao-desempenho.e2e.ts",
-    1
-   ],
-   [
-    "src/components/layout/__tests__/AppLayout.remontagem.test.tsx",
+    "docs/UX_QUERY_PARAMS.md",
     1
    ]
   ]

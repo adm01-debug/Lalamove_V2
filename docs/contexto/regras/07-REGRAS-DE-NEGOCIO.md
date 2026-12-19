@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `41d65c21c9` · branch `main` · 2026-12-18 21:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `21fe3ad75e` · branch `main` · 2026-12-19 01:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2372,6 +2372,7 @@ _nenhum item encontrado_
 
 | Mensagem | Arquivo |
 |---|---|
+| ${caso.papel}: ${href} pediu  | `e2e/rbac-menu-por-papel.e2e.ts` |
 | ${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)} | `scripts/ai-context/cenarios.mjs` |
 | Argumento desconhecido: ${arg} | `scripts/ci/a11y-button-name-ratchet.mjs` |
 | Valor ausente para ${arg}. | `scripts/ci/a11y-button-name-ratchet.mjs` |
@@ -2671,8 +2672,7 @@ _nenhum item encontrado_
 | Conta bloqueada por ${formatRemainingTime(lockResult.remainingSeconds)} após ${lockResult.attemptCount} tentativas falhadas. | `src/pages/AuthPage.tsx` |
 | Conta temporariamente bloqueada. Tente novamente em ${formatRemainingTime(status.remainingSeconds)}. | `src/pages/AuthPage.tsx` |
 | Email ou senha incorretos. | `src/pages/AuthPage.tsx` |
-| Email ou senha incorretos. ${attemptsLeft} tentativa${attemptsLeft !== 1 ?  | `src/pages/AuthPage.tsx` |
-| … +200 linhas — lista completa em `context.json` | |
+| … +201 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2719,7 +2719,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (4199 testes em 518 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4208 testes em 519 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2843,6 +2843,7 @@ _nenhum item encontrado_
 | `src/components/map/hooks/__tests__/useTrackingData.test.ts` | 10 | useTrackingData · faz o fetch inicial e popula trackingData/allTrackingData · filtra por tipo de veículo · filtra por status STOPPED … |
 | `src/components/ui/__tests__/back-button.overlay.test.tsx` | 10 | BackButton + overlay (UX-028) · com overlay aberto fecha o overlay e nao navega · sem overlay navega para o pai declarado no route-config · UX-023: tela raiz sem anterior nao mostra Voltar … |
 | `src/hooks/__tests__/useRegionResolver.test.ts` | 10 | coordKey · arredonda para 3 casas decimais (~110m) · agrupa coordenadas muito próximas na mesma chave · gera chaves distintas para pontos distantes … |
+| `src/hooks/__tests__/useSearchParamsState.test.tsx` | 10 | useSearchParamsState (item 659) · le o valor da URL quando ele e valido · cai no padrao quando a URL nao traz o parametro · cai no padrao quando o valor da URL nao esta na lista de validos … |
 | `src/hooks/__tests__/useSidebarCounts.test.ts` | 10 | badgeCount (M-066) · devolve a contagem real quando a consulta deu certo · zero real continua sendo zero, nao vira  · falha na consulta nao vira zero: o badge some … |
 | `src/lib/roleAssignment.test.ts` | 10 | roleAssignment · aceita UUID canonico e recusa texto livre · explica cada motivo de recusa em PT-BR · normaliza o que foi colado … |
 | `src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts` | 10 | matriz de special requests: tela x edge · cobre exatamente as serviceTypes do catálogo · é idêntica, código por código, em todos os veículos · não contém os códigos inventados da matriz antiga da edge … |
@@ -2903,6 +2904,7 @@ _nenhum item encontrado_
 | `src/lib/writeGuard.test.ts` | 8 | exigirLinhasGravadas · passa quando a mutacao devolveu ao menos uma linha · lanca SemPermissaoError quando a RLS negou (0 linhas) · trata data nulo como negacao, nao como sucesso … |
 | `src/lib/__tests__/authRedirect.test.ts` | 8 | authRedirect - volta para a tela pedida depois do login (etapa 286) · devolve o pathname guardado pelo AppLayout · sem estado nenhum, cai no painel · pathname vazio ou que nao comeca com barra nao vira destino … |
 | `src/lib/__tests__/rascunhoPedido.test.ts` | 8 | rascunho do novo pedido · grava e devolve o mesmo formulario e as coordenadas · descarta rascunho mais velho que o TTL · descarta rascunho de versao anterior do shape … |
+| `src/pages/__tests__/OrdersPage.estados.test.tsx` | 8 | OrdersPage — estados de carga (etapa 184) · mostra o esqueleto enquanto carrega · mostra  · mostra o estado vazio quando nao ha pedido … |
 | `supabase/functions/_shared/contract.integration.test.ts` | 8 | [I/O] todo contrato do registro tem caso missing e wrongType validos · [I/O][${c.fn}] campo ausente → 422 formato único · [I/O][${c.fn}] tipo incorreto → 422 no campo ${c.wrongTypeField} · [I/O][${c.fn}] compat: v1 e v2 rejeitam o inválido identicamente … |
 | `supabase/functions/_shared/messaging/bitrix-activity.test.ts` | 8 | evento vira texto legivel e codigo desconhecido nao quebra · mensagem enviada vira atividade de envio com destinatario e previa · mensagem recebida vira resposta recebida e nunca leva selo de falha · status sem entrega aparece no assunto com o codigo do erro … |
 | `supabase/functions/lalamove-webhook/signatureAggregate.test.ts` | 8 | windowStart alinha a janela em multiplos exatos · previousWindowStart devolve a janela anterior · primeira recusa da janela cria a linha com count 1 · recusa seguinte incrementa a contagem da MESMA linha … |
@@ -2934,14 +2936,12 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePermissions.test.ts` | 7 | usePermissions · deve carregar roles e permissões do usuário · empurra o prazo do papel temporário para a consulta, e não para o JavaScript · deve retornar false para permissões inexistentes … |
 | `src/hooks/__tests__/usePredictiveAnalysis.test.ts` | 7 | fetchAnalysisData - motorista parado e desvio (etapa 125) · tolerancia alta no pedido nao marca motorista como parado · delay alto com tolerancia folgada tambem nao marca parado · alerta DRIVER_STOPPED aberto vira motorista parado, com os minutos do alerta … |
 | `src/hooks/__tests__/useRiskRules.test.ts` | 7 | useRiskRules · deve buscar e mapear regras de risco · deve retornar lista vazia sem regras · deve propagar erro … |
-| `src/hooks/__tests__/useSearchParamsState.test.tsx` | 7 | useSearchParamsState (item 659) · le o valor da URL quando ele e valido · cai no padrao quando a URL nao traz o parametro · cai no padrao quando o valor da URL nao esta na lista de validos … |
 | `src/hooks/__tests__/useTransicaoDeRota.test.tsx` | 7 | ux-060 — View Transitions na troca de rota · sem suporte no navegador, navega direto e nao marca a rota como animada · com suporte, abre a transicao, marca o html e so libera a foto depois da rota nova pintada · com reduced-motion escolhido em /preferences, nao usa a API e navega direto … |
 | `src/lib/permissionKey.test.ts` | 7 | permissionKey / parsePermissionKey (A-041) · ida e volta preserva o UUID inteiro · UUID nao e truncado no primeiro hifen (o bug) · separa papel e permissao corretamente para todos os papeis … |
 | `src/lib/__tests__/filaAprovacoes.test.ts` | 7 | proximoDaFila (UX-132) · decidir o primeiro leva ao segundo · decidir o do meio leva ao que ocupa o lugar dele · decidir o ultimo recua para o anterior … |
 | `src/lib/__tests__/html.test.ts` | 7 | escapeHtml · escapa as 5 entidades de HTML · escapa cada símbolo individualmente · não altera strings sem caracteres especiais … |
 | `src/lib/__tests__/lalamoveConfig554.test.ts` | 7 | lalamove-config — estado vindo do servidor (item 554) · começa tentando: sem resposta do servidor não esconde telas · não usa mais o localStorage · desliga só quando o servidor diz que falta credencial … |
 | `src/lib/__tests__/postgrest.test.ts` | 7 | escapeIlike · entrega o valor entre aspas, unico jeito de a virgula sobreviver · escapa a aspa e a barra invertida, que fecham o valor · nao mutila o termo … |
-| `src/pages/__tests__/OrdersPage.estados.test.tsx` | 7 | OrdersPage — estados de carga (etapa 184) · mostra o esqueleto enquanto carrega · mostra  · mostra o estado vazio quando nao ha pedido … |
 | `src/pages/__tests__/abaNaUrl.test.ts` | 7 | aba na URL (UX-154) · %s le a aba de ?aba= · %s nao voltou a usar aba fixa · cada pagina declara os valores validos da propria aba … |
 | `src/pages/map-tools/__tests__/GeocodingRouteTabs.test.tsx` | 7 | GeocodingTab · mostra a sugestao escolhida com as coordenadas retornadas pelo provedor · lista os resultados da geocodificacao direta ao clicar em Buscar coordenadas · RouteTab … |
 | `supabase/functions/_shared/bitrix24-domain.test.ts` | 7 | normalizarHost aceita host puro e limpa esquema/caminho · normalizarHost rejeita esquema, porta, espaco interno e valores nao-string · secret vence o dominio gravado · dominio envenenado por sufixo e recusado quando o secret define o portal … |
@@ -3009,6 +3009,7 @@ _nenhum item encontrado_
 | `supabase/functions/sms-callback/convert.test.ts` | 6 | DLR entregue do Comtele vira status delivered · DLR entregue do Zenvia (codigo 400) vira status delivered · falha leva codigo de erro em vez de status vazio · status desconhecido e ignorado: webhook responde 2xx e o provedor nao reenvia … |
 | `supabase/functions/telemetry-csp-report/report.test.ts` | 6 | formato legado: extrai diretiva, host bloqueado e caminho · Reporting API: aceita lista e ignora outros tipos de relatório · payload inválido não gera violação nem exceção · documents e blocked sem host são normalizados sem vazar URL completa … |
 | `src/components/ErrorBoundary.rota.test.tsx` | 5 | Etapa 175 - ErrorBoundary por rota · mostra o cartao da rota, nao a tela cheia da app · sem scope mantem o fallback de tela cheia (boundary raiz) · a rota protegida por boundary volta a renderizar quando o erro e corrigido … |
+| `src/components/RouteLoadingGuard.test.tsx` | 5 | RouteLoadingGuard (item 483) · espera 10s antes de desistir e mostra Tentar de novo e Voltar para o pai · rota que nao carrega vira cartao de erro com Voltar para o pai · navegar so mudando a query nao expira o temporizador com a tela ja montada … |
 | `src/components/import/__tests__/csvImportUtil.test.ts` | 5 | csvImportUtil · normaliza cabecalho sem acento, minusculo e com underscore · acha a coluna pelo nome normalizado, devolvendo o cabecalho original · cai para correspondencia parcial quando nao ha nome exato … |
 | `src/components/layout/RouteProgressBar.test.tsx` | 5 | FallbackDeRota + RouteProgressBar (itens 480 e 481) · mostra o esqueleto da rota e a barra enquanto carrega, e some quando o conteudo monta · RouteProgressBar - UX-101 (atraso de 150 ms e anuncio ao leitor de tela) · nao pisca em troca rapida: some antes de 150 ms sem renderizar a barra … |
 | `src/components/layout/RouteSkeleton.test.tsx` | 5 | RouteSkeleton (item 481) · %s usa esqueleto %s · tem um unico status acessivel e o corpo do esqueleto fica escondido dos leitores de tela · nao estoura o conteudo principal enquanto carrega (axe scrollable-region-focusable) … |
@@ -3022,8 +3023,7 @@ _nenhum item encontrado_
 | `src/components/ui/__tests__/button-aschild.test.tsx` | 5 | Button asChild · mantém as classes do filho junto das do Button · executa o handler do Button e o do filho · entrega o ref no elemento renderizado, não no Slot … |
 | `src/components/ui/__tests__/icon-button.test.tsx` | 5 | IconButton · usa o label como nome acessivel do botao · repassa onClick ao botao · mostra o tooltip com o label ao focar, sem depender de TooltipProvider externo … |
 | `src/components/ui/__tests__/smart-breadcrumbs.nivel.test.tsx` | 5 | item 614 (UX-043): breadcrumb some em telas de 1º nível · nao mostra trilha em /orders nem na versao compacta · nao mostra trilha mobile em /orders · mostra a trilha quando a tela tem tela-pai (/alert-configurations) … |
-| `src/hooks/useCacheViews.test.ts` | 5 | toCacheViews · mantem as views com falha na lista, para o operador ver e poder atualizar · mantem a view que nunca foi atualizada · marca desatualizada quando is_stale, mesmo com status success … |
-| … +218 linhas — lista completa em `context.json` | | |
+| … +219 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3467,6 +3467,7 @@ _nenhum item encontrado_
 | existiam apenas no backend: histórico por cursor, extrato/comprovantes, | `src/pages/LalamoveOperationsPage.tsx` |
 | dispara WhatsApp real ao fornecedor). Em producao o botao nao deve existir. | `src/pages/LiveMapPage.tsx` |
 | Item 464: cancelar nao pode jogar quem ja esta logado de volta na | `src/pages/MFAVerifyPage.tsx` |
+| de correcao abaixo (item 572) nao pode reescrever a URL sem precisar. | `src/pages/OrdersPage.tsx` |
 | A-FE-20: falha de rede ou de permissao nao pode aparecer como "zero | `src/pages/ReportsPage.tsx` |
 | * Fonte única dos campos de regra. Cada item aqui precisa ter um `case` no | `src/pages/RiskRulesPage.dialogs.tsx` |
 | `evaluateCondition` da edge evaluate-driver — campo sem case vira regra | `src/pages/RiskRulesPage.dialogs.tsx` |
@@ -3553,5 +3554,4 @@ _nenhum item encontrado_
 | * Destino aceito pelo Zapp: telefone vira dígitos (mesma regra do Evolution) e | `supabase/functions/_shared/channels/zapp.ts` |
 | Sem prazo explícito vale o TTL padrão: alerta de pedido entregue meia | `supabase/functions/_shared/channels/zapp.ts` |
 | Nunca lança: falta de secret não pode derrubar o despacho de alerta. | `supabase/functions/_shared/channels/zapp.ts` |
-| quando o prazo de resposta vence sem nenhuma resposta. | `supabase/functions/_shared/messaging/auto-notices.ts` |
-| … +259 linhas — lista completa em `context.json` | |
+| … +260 linhas — lista completa em `context.json` | |

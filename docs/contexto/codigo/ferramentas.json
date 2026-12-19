@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1382)",
+   "TypeScript (1387)",
    "SQL (361)",
    "Markdown (155)",
    "JavaScript (146)",
@@ -680,7 +680,7 @@
   {
    "arquivo": "docs/UX_QUERY_PARAMS.md",
    "titulo": "Contrato de query params de tela (UX-145, UX-147, UX-148, UX-149, UX-151)",
-   "linhas": 116
+   "linhas": 118
   },
   {
    "arquivo": "docs/WEBHOOK_HANDLER.md",

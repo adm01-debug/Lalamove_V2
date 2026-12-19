@@ -466,7 +466,9 @@
    "hooks": [
     "useAnalyticsData",
     "useCallback",
+    "useEffect",
     "useQuery",
+    "useRef",
     "useSearchParams",
     "useTranslation"
    ],
@@ -658,9 +660,11 @@
    "hooks": [
     "useBitrix24",
     "useCallback",
+    "useEffect",
     "useMutation",
     "useQuery",
     "useQueryClient",
+    "useRef",
     "useSearchParams",
     "useState"
    ],
@@ -823,6 +827,7 @@
     "useMutation",
     "useQuery",
     "useQueryClient",
+    "useRef",
     "useSearchParams",
     "useState"
    ],
@@ -1845,6 +1850,7 @@
     "useMapboxTilequery",
     "useMatrix",
     "useQueryClient",
+    "useRef",
     "useRoute",
     "useSearchParams",
     "useState",
@@ -2053,6 +2059,7 @@
     "useNotificationStats",
     "usePendingGeoEvents",
     "useQuery",
+    "useRef",
     "useSearchParams",
     "useSearchParamsState",
     "useState"
@@ -2625,6 +2632,7 @@
     "useQuery",
     "useQueryClient",
     "useRateLimiting",
+    "useRef",
     "useSearchParams",
     "useState",
     "useTranslation"
@@ -2678,6 +2686,7 @@
    "hooks": [
     "useCallback",
     "useEffect",
+    "useRef",
     "useReportData",
     "useSearchParams",
     "useState"
@@ -2726,6 +2735,7 @@
     "useMapboxToken",
     "useMemo",
     "usePerformanceAgregada",
+    "useRef",
     "useRegionResolution",
     "useRegionResolver",
     "useReportPresets",
@@ -2883,6 +2893,7 @@
     "usePermissions",
     "useQuery",
     "useQueryClient",
+    "useRef",
     "useRole",
     "useSearchParams",
     "useState"
@@ -3228,6 +3239,7 @@
     "useAddNotificationOptout",
     "useCallback",
     "useChannelHealth",
+    "useEffect",
     "useMemo",
     "useMessageTemplates",
     "useMessagingMetrics",
@@ -3240,6 +3252,7 @@
     "usePedidosParaPrevia",
     "useQuery",
     "useQueryClient",
+    "useRef",
     "useRemoveNotificationOptout",
     "useSaveTemplateVersion",
     "useSearchParams",

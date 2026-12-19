@@ -1032,7 +1032,7 @@
    "hooks_exportados": [
     "useAlertsUrlState"
    ],
-   "linhas": 47,
+   "linhas": 49,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2686,7 +2686,7 @@
    "hooks_exportados": [
     "useOverlayParam"
    ],
-   "linhas": 46,
+   "linhas": 48,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3220,13 +3220,15 @@
    "hooks_exportados": [
     "useSearchParamsState"
    ],
-   "linhas": 32,
+   "linhas": 77,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useCallback",
+    "useEffect",
+    "useRef",
     "useSearchParams"
    ],
    "canais_realtime": [],
@@ -3248,7 +3250,7 @@
     "src/pages/UserPreferencesPage.tsx",
     "src/pages/drivers/useDriversPageController.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useSecurityPushNotifications.ts",
@@ -3847,7 +3849,7 @@
    "hooks_exportados": [
     "useDriversPageController"
    ],
-   "linhas": 434,
+   "linhas": 437,
    "dominio": "pages/drivers",
    "tabelas": [],
    "rpcs": [],
