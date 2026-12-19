@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `da6eea171b` · branch `main` · 2026-12-19 05:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `570b3ffeeb` · branch `main` · 2026-12-19 05:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1955,6 +1955,7 @@ _nenhum item encontrado_
 | `RATE_LIMIT_CHART_HOURS` | `24` | `src/hooks/useRateLimiting.ts` |
 | `RATE_LIMIT_CHART_MAX_ROWS` | `5000` | `src/hooks/useRateLimiting.ts` |
 | `PAGE_SIZE` | `20` | `src/hooks/useRecentOrders.ts` |
+| `PEDIDOS_FALLBACK_MS` | `5` | `src/hooks/useRecentOrders.ts` |
 | `EXPORT_PAGE_SIZE` | `1000` | `src/hooks/useRecentOrders.ts` |
 | `PRECISION` | `3` | `src/hooks/useRegionResolver.ts` |
 | `MAX_PER_RUN` | `60` | `src/hooks/useRegionResolver.ts` |
@@ -2723,7 +2724,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (4238 testes em 523 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4244 testes em 524 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2773,6 +2774,7 @@ _nenhum item encontrado_
 | `scripts/db-audit/register-migration.test.mjs` | 16 | splitStatements respects dollar-quoted function bodies (does not split on internal semicolons) · splitStatements strips line comments but preserves them inside dollar-quoted bodies · buildInsertSql picks a dollar-quote tag that does not collide with the statement body · parseMigrationFile rejects a filename that does not match the version_name.sql convention … |
 | `src/components/dashboard/__tests__/OrdersTable.test.tsx` | 16 | OrdersTable - rotulo de status · mostra  · mantem os rotulos que ja existiam · OrdersTable - icone do veiculo … |
 | `src/components/map/__tests__/googleLayers.test.ts` | 16 | toGooglePath (etapa 77) · converte expected_route em path do Google · devolve path vazio para rota ausente ou corrompida (nunca Polyline quebrada) · buildTrailPath (etapa 77) … |
+| `src/hooks/__tests__/useRecentOrders.test.ts` | 16 | useRecentOrders · deve buscar e mapear pedidos corretamente · deve calcular paginação corretamente · deve lidar com driver null … |
 | `src/lib/__tests__/lalamoveCatalogCities.test.ts` | 16 | matriz servico x cidade (conferida com a API real) · Curitiba oferece exatamente os 6 servicos que a API lista · Sao Paulo oferece os 14 servicos · LALAGOFOUR existe so em RIO e SAO (nao em BHZ/CWB) … |
 | `src/lib/__tests__/orderSearch.test.ts` | 16 | escapeFilterValue · entrega o termo entre aspas, unico valor para o PostgREST · escapa o que fecha a aspa ou o escape · mantem texto comum intacto … |
 | `supabase/functions/geo-gateway/resolver.test.ts` | 16 | primário configurado é escolhido; Google sem chave cai para fallback Mapbox · orçamento estourado: fallback usável assume; sem fallback → 429 · off → 503 com mensagem clara; fallback cobre função que o primário não tem · auto: escolhe quem tem cota grátis; empate → mapbox; sem cota → o primeiro usável … |
@@ -2796,7 +2798,6 @@ _nenhum item encontrado_
 | `scripts/db-audit/check-realtime-subscriptions.test.mjs` | 14 | extracts direct channel and shared-hook subscriptions from TypeScript · fails closed for dynamic schemas and object spreads · resolves const event aliases and bracket/bound on calls · resolves imported wrapper aliases and namespaces … |
 | `src/components/map/hooks/__tests__/useMapMarkers.test.ts` | 14 | useMapMarkers · cria um marker por veículo quando o mapa está vivo · não cria markers enquanto o loading do mapa é true · não toca em mapa destruído (regressão do appendChild no StrictMode) … |
 | `src/hooks/__tests__/useLoginLockout.test.ts` | 14 | useLoginLockout · deve mapear checkLockout corretamente · deve retornar fallback no erro de checkLockout · deve mapear recordFailedAttempt corretamente … |
-| `src/hooks/__tests__/useRecentOrders.test.ts` | 14 | useRecentOrders · deve buscar e mapear pedidos corretamente · deve calcular paginação corretamente · deve lidar com driver null … |
 | `src/lib/edge-error.test.ts` | 14 | parseEdgeError · lê o formato único de erro do body do FunctionsHttpError · retorna null para erro que não é FunctionsHttpError · retorna null quando o body não traz nem  … |
 | `src/lib/money.test.ts` | 14 | sumCents · soma valores sem perder centavo · acumula 1000 parcelas de 0,01 exatamente em 10,00 · ignora nulos e negativos ja tratados pelo chamador … |
 | `src/lib/__tests__/atalhosFila.test.ts` | 14 | decidirAtalhoFila (UX-133) · mapeia as quatro teclas · nao depende de caixa · ignora outra tecla … |
@@ -3027,7 +3028,7 @@ _nenhum item encontrado_
 | `src/components/map/hooks/__tests__/useMapAlerts.test.ts` | 5 | useMapAlerts · detecta fora de rota via is_on_route=false · registra timestamp de parada e o preserva enquanto continua parado · calcula tendência de ETA (improving / worsening / stable) … |
 | `src/components/orders/newOrder/__tests__/recotacao.test.ts` | 5 | useOrderSubmission — cotacao recotada pela edge (item 99) · preco novo mostra o valor da edge e pede confirmacao de novo · cotacao sem data de validade nao bloqueia o envio localmente · 409 QUOTATION_PRICE_CHANGED chega a tela (o error nao pode ser lancado antes) … |
 | `src/components/orders/orderDetail/aguardandoOperador.test.ts` | 5 | aguardandoOperador (etapa 115) · sem mensagens nenhuma nao sinaliza nada · ultima palavra do motorista sinaliza aguardando operador · depois que a operacao responde o aviso sai do pedido … |
-| … +223 linhas — lista completa em `context.json` | | |
+| … +224 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

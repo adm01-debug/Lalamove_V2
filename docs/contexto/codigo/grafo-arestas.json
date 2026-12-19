@@ -601,6 +601,7 @@
    "src/hooks/useFocoDeRota.ts",
    "src/hooks/usePendingApprovals.ts",
    "src/hooks/usePermissions.ts",
+   "src/hooks/useRealtimeSubscriptions.ts",
    "src/hooks/useSincroniaEntreAbas.ts",
    "src/hooks/useVoltarComAtalho.ts",
    "src/lib/roles.ts",

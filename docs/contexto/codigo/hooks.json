@@ -2989,11 +2989,12 @@
     "useAlertsRealtime",
     "useApprovalsRealtime",
     "useLiveMapRealtime",
+    "useOrdersRealtime",
     "useRealtimeManager",
     "useSLAMetricsRealtime",
     "useSidebarCountsRealtime"
    ],
-   "linhas": 468,
+   "linhas": 509,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3004,15 +3005,16 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
+    "src/components/layout/AppLayout.tsx",
     "src/components/layout/MobileSidebar.tsx",
     "src/components/layout/Sidebar.tsx",
     "src/hooks/useActiveAlerts.ts",
     "src/hooks/useApprovalRealtime.ts",
     "src/hooks/useSLAMetrics.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useRecentOrders.ts",
@@ -3022,7 +3024,7 @@
     "usePedidoPorId",
     "useRecentOrders"
    ],
-   "linhas": 293,
+   "linhas": 300,
    "dominio": "hooks",
    "tabelas": [
     "lalamove_orders"

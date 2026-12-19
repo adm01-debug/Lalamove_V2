@@ -21,7 +21,7 @@
    "src/services (7)"
   ],
   "testes": [
-   "co-localizado (__tests__) (271)",
+   "co-localizado (__tests__) (272)",
    "supabase/functions/<edge> (165)",
    "co-localizado (*.test) (73)"
   ],
@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
+   "perf(pedidos): tempo real no lugar do polling de 30 s e fallback de 5 min (item 255) (#1593)",
    "test(e2e): cobre as confirmacoes destrutivas (item 652) (#1596)",
    "refactor(mapa): unifica os dois mapas de calor num so componente (item 597) (#1591)",
    "docs(auditoria): fecha 37 itens revalidados como corrigidos no main (#1595)",
-   "docs(auditoria): fecha item 551, acoes UAPI bloqueadas pelo WAF ja removidas na #1463 (#1592)",
-   "feat(lote): progresso e botão Parar durante a abertura das conversas (item 503) (#1590)"
+   "docs(auditoria): fecha item 551, acoes UAPI bloqueadas pelo WAF ja removidas na #1463 (#1592)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

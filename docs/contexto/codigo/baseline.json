@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "da6eea171beceaa246c36d192bdbd89d2481eeb5",
+  "commit": "570b3ffeeb7eb4ecf65014a7131129d773e3b830",
   "branch": "main",
-  "data_commit": "2026-12-19T02:27:13-03:00",
+  "data_commit": "2026-12-19T02:31:09-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "570b3ff",
+    "data": "2026-12-19",
+    "assunto": "perf(pedidos): tempo real no lugar do polling de 30 s e fallback de 5 min (item 255) (#1593)"
+   },
    {
     "sha": "da6eea1",
     "data": "2026-12-19",
@@ -126,18 +131,13 @@
     "sha": "78b8c23",
     "data": "2026-12-18",
     "assunto": "docs(auditoria): marca itens 628-658 resolvidos com a PR de cada um (#1568)"
-   },
-   {
-    "sha": "34ae2c8",
-    "data": "2026-12-18",
-    "assunto": "feat(ux): sincroniza preferencias de acessibilidade entre abas (item 658 / UX-161) (#1567)"
    }
   ],
-  "arquivos_mudados_7d": 2231,
+  "arquivos_mudados_7d": 2232,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 168
+    "mudancas": 169
    },
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 121
+    "mudancas": 131
    },
    {
     "pasta": "src/components/orders",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 86
+    "mudancas": 87
    },
    {
     "pasta": "src/components/map",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 151
+    "mudancas": 152
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "src/components/layout/Sidebar.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2200,
-  "arquivos_codigo": 1542,
-  "linhas_codigo": 225416,
+  "arquivos_total": 2201,
+  "arquivos_codigo": 1543,
+  "linhas_codigo": 225620,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 621,
+  "testes": 622,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -548,15 +548,15 @@
   },
   "src/components": {
    "arquivos": 381,
-   "linhas": 48445
+   "linhas": 48448
   },
   "src/contracts": {
    "arquivos": 3,
    "linhas": 1392
   },
   "src/hooks": {
-   "arquivos": 218,
-   "linhas": 30764
+   "arquivos": 219,
+   "linhas": 30965
   },
   "src/i18n": {
    "arquivos": 2,
@@ -723,7 +723,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,
-  "arquivos_acima_500_linhas": 27
+  "arquivos_acima_500_linhas": 28
  },
  "todos": [
   {

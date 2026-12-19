@@ -946,7 +946,7 @@
     "AppLayout"
    ],
    "export_default": null,
-   "linhas": 405,
+   "linhas": 407,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAccessibility",
@@ -958,6 +958,7 @@
     "useAuth",
     "useContextualHints",
     "useIsMobile",
+    "useOrdersRealtime",
     "usePermissions",
     "useSaidaProtegida",
     "useSincroniaEntreAbas",
