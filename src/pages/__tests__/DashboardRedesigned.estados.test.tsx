@@ -88,4 +88,32 @@ describe('DashboardRedesigned — estados de carga (etapa 184)', () => {
     expect(banner.textContent).toMatch(/alerta/i);
     expect(banner.textContent).toMatch(/Não foi possível carregar/i);
   });
+
+  it('nao mostra esqueleto nem aviso quando todas as consultas vem vazias', () => {
+    hooks.stats.mockReturnValue(ok({ totalOrders: 0, activeDeliveries: 0, errors: [] }));
+    hooks.orders.mockReturnValue(ok({ orders: [], totalCount: 0, totalPages: 0 }));
+    hooks.approvals.mockReturnValue(ok({ approvals: [], totalCount: 0, totalPages: 0 }));
+    hooks.alerts.mockReturnValue(ok([]));
+    renderizar();
+
+    expect(screen.queryByTestId('dashboard-skeleton')).toBeNull();
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.getByRole('region', { name: 'Dashboard principal' })).toBeTruthy();
+    expect(screen.getByText('Atividade Recente')).toBeTruthy();
+  });
+
+  it('lista todas as areas afetadas quando todas as listas falham', () => {
+    const falha = () => ({ data: undefined, isLoading: false, isError: true, refetch: vi.fn() });
+    hooks.stats.mockReturnValue(ok({ totalOrders: 0, activeDeliveries: 0, errors: [] }));
+    hooks.orders.mockReturnValue(falha());
+    hooks.approvals.mockReturnValue(falha());
+    hooks.alerts.mockReturnValue(falha());
+    renderizar();
+
+    expect(screen.queryByTestId('dashboard-skeleton')).toBeNull();
+    const banner = screen.getByRole('alert');
+    expect(banner.textContent).toContain('pedidos recentes');
+    expect(banner.textContent).toContain('aprovações pendentes');
+    expect(banner.textContent).toContain('alertas ativos');
+  });
 });
