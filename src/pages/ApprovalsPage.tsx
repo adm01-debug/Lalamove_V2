@@ -46,6 +46,7 @@ import { proximoDaFila } from '@/lib/filaAprovacoes';
 import { decidirAtalhoFila, vizinhoNaFila } from '@/lib/atalhosFila';
 import { toast } from 'sonner';
 import { useOfflineStorage, OfflineSyncManager } from '@/hooks/useOfflineStorage';
+import { SYNC_PENDING_ACTIONS_EVENT } from '@/hooks/useServiceWorker';
 
 const ABA_VALIDAS = ['pending', 'history'] as const;
 
@@ -360,7 +361,12 @@ export function ApprovalsPage() {
     const drenar = () => void drenarFilaRef.current();
     drenar();
     window.addEventListener('online', drenar);
-    return () => window.removeEventListener('online', drenar);
+    // Background Sync do service worker acorda a aba por este evento (item 80).
+    window.addEventListener(SYNC_PENDING_ACTIONS_EVENT, drenar);
+    return () => {
+      window.removeEventListener('online', drenar);
+      window.removeEventListener(SYNC_PENDING_ACTIONS_EVENT, drenar);
+    };
   }, []);
 
   const statsCards = [

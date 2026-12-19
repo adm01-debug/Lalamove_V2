@@ -276,70 +276,23 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(CACHE_STRATEGIES.networkFirst(request));
 });
 
-// Background sync for offline actions
+// Background sync for offline actions (item 80)
+//
+// A fila de acoes offline vive no IndexedDB (`pendingActions`) e so o app sabe
+// drenar: cada decisao passa por mutation autenticada. O worker nao tem token e
+// nao enxerga o IndexedDB da janela, entao ele nao envia nada — ele ACORDA a aba
+// aberta com `SYNC_PENDING_ACTIONS` e e o OfflineSyncManager que drena. Sem aba
+// aberta, o evento `online` ou a abertura da pagina faz o mesmo dreno.
 self.addEventListener('sync', (event) => {
-  if (event.tag === 'sync-pending-actions') {
-    event.waitUntil(syncPendingActions());
-  }
-});
-
-// Handle pending actions when back online
-async function syncPendingActions() {
-  try {
-    const cache = await caches.open('pending-actions');
-    const requests = await cache.keys();
-    
-    for (const request of requests) {
-      try {
-        const cachedResponse = await cache.match(request);
-        if (cachedResponse) {
-          const data = await cachedResponse.json();
-          await fetch(data.url, {
-            method: data.method,
-            headers: data.headers,
-            body: data.body,
-          });
-          await cache.delete(request);
-        }
-      } catch (error) {
-        // Keep queued action for the next sync attempt.
-      }
-    }
-  } catch (error) {
-    // Background sync is best-effort; failures must not surface as console noise.
-  }
-}
-
-// Push notifications
-self.addEventListener('push', (event) => {
-  let data = { title: 'Nova Notificação', body: 'Você tem uma nova notificação' };
-  
-  if (event.data) {
-    try {
-      data = event.data.json();
-    } catch (e) {
-      data.body = event.data.text();
-    }
-  }
-
-  const options = {
-    body: data.body,
-    icon: '/favicon.ico',
-    badge: '/favicon.ico',
-    vibrate: [200, 100, 200],
-    data: data,
-    actions: [
-      { action: 'view', title: 'Ver' },
-      { action: 'dismiss', title: 'Dispensar' },
-    ],
-    // DT-28: so o que e critico fica na tela ate o usuario agir. O app manda
-    // `requireInteraction` no payload; `severity` fica como compatibilidade.
-    requireInteraction: data.requireInteraction === true || data.severity === 'CRITICAL',
-    tag: data.tag,
-  };
-
+  if (event.tag !== 'sync-pending-actions') return;
   event.waitUntil(
-    self.registration.showNotification(data.title, options)
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+      .then((clientList) => {
+        for (const client of clientList) {
+          client.postMessage({ type: 'SYNC_PENDING_ACTIONS' });
+        }
+      })
+      .catch(() => undefined)
   );
 });
 

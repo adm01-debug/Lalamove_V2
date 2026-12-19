@@ -36,6 +36,9 @@ function isAppServiceWorker(registration: ServiceWorkerRegistration): boolean {
     registration.waiting?.scriptURL.endsWith('/sw.js') === true;
 }
 
+/** Evento na janela disparado quando o Background Sync do worker acorda a aba. */
+export const SYNC_PENDING_ACTIONS_EVENT = 'lalamove:sync-pending-actions';
+
 export function useServiceWorker() {
   const [state, setState] = useState<ServiceWorkerState>({
     isSupported: 'serviceWorker' in navigator,
@@ -187,16 +190,25 @@ export function useServiceWorker() {
 
   // Reload a aplicação quando um novo service worker assumir o controle.
   // Registrado uma única vez (e limpo no unmount) para não acumular listeners.
+  // O mesmo listener repassa o aviso de Background Sync: o worker nao acessa o
+  // IndexedDB da janela, entao quem drena a fila offline e o app (item 80).
   useEffect(() => {
     if (!state.isSupported) return;
 
     const handleControllerChange = () => {
       window.location.reload();
     };
+    const handleMessage = (event: MessageEvent) => {
+      if (event.data?.type === 'SYNC_PENDING_ACTIONS') {
+        window.dispatchEvent(new CustomEvent(SYNC_PENDING_ACTIONS_EVENT));
+      }
+    };
 
     navigator.serviceWorker.addEventListener('controllerchange', handleControllerChange);
+    navigator.serviceWorker.addEventListener('message', handleMessage);
     return () => {
       navigator.serviceWorker.removeEventListener('controllerchange', handleControllerChange);
+      navigator.serviceWorker.removeEventListener('message', handleMessage);
     };
   }, [state.isSupported]);
 
