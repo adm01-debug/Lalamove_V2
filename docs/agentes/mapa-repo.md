@@ -37,10 +37,10 @@ entre doc e código: o código ganha; corrija o doc no mesmo PR.
 | `src/integrations/lovable/` | `index.ts` (auth brokerado do preview Lovable) |
 | `src/types/` | `lalamove.ts`, `driver.ts`, `index.ts` (+ `__tests__/`) |
 | `src/i18n/locales/` | `pt-BR.json`, `en.json`, `es.json` |
-| `supabase/functions/` | Edge functions + `_shared/` (`contract.ts`, `schemas.ts`, `cors.ts`, `logger.ts`, `telemetry.ts` e os dois `contract*.test.ts`). A contagem muda a cada PR: `ls -d supabase/functions/*/ | grep -v _shared | wc -l` (37 em 2026-12-14) |
+| `supabase/functions/` | Edge functions + `_shared/` (`contract.ts`, `schemas.ts`, `cors.ts`, `logger.ts`, `telemetry.ts` e os dois `contract*.test.ts`). A contagem muda a cada PR — rode `ls -d supabase/functions/*/ | grep -v _shared | wc -l` em vez de confiar em número fixo |
 | `supabase/migrations/` | Um `.sql` por mudanca de schema. A contagem muda a cada PR: `ls supabase/migrations/*.sql | wc -l` (277 em 2026-12-14, faixa `20241231000000` … `20261228130000`) |
 | `supabase/config.toml` | `project_id` + `verify_jwt` por função — leia antes de criar edge nova |
-| `e2e/` | Playwright, specs `*.e2e.ts` + `helpers/auth.ts`. Contagem: `ls e2e/*.e2e.ts | wc -l` (17 em 2026-12-14) |
+| `e2e/` | Playwright, specs `*.e2e.ts` + `helpers/auth.ts`. Contagem: rode `ls e2e/*.e2e.ts | wc -l` em vez de confiar em número fixo |
 | `scripts/` | só `seed-database.ts` fica solto na raiz (é o `npm run seed`); os 21 one-offs de sessões antigas (`apply-*`, `fix-*`, `list-tables*`, `seed-contacts`, `set-user-admin`…) foram arquivados em `scripts/legacy/` (item 78 — leia o `README.md` de lá antes de rodar qualquer um: vários reabrem RLS permissiva). As subpastas são o caminho certo: `scripts/ci/` = guards que o CI roda, `.githooks/` = hooks de git (item 76), `scripts/inventario/`, `scripts/ai-context/`, `scripts/graphify/`, `scripts/db-audit/`, `scripts/qa/`, `scripts/ui-audit/`, `scripts/vercel/` |
 | raiz | só código e config do app; entregáveis de análise e dados de negócio saíram da raiz na etapa 057 (`docs/integracoes/README.md`). Workflows do **n8n** ficam em `n8n/workflows/`, fora do build do front |
 | `Makefile` | atalhos de desenvolvimento e Supabase local (`make dev/test/typecheck/start/stop/db-reset/db-migrate/backup`; `make deploy` dispara o `deploy-edges.yml`, nunca faz push na main) |
