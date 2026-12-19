@@ -550,7 +550,7 @@
   {
    "arquivo": "scripts/ci/check-tipos-vs-banco.unit.mjs",
    "tipo": "guard (node --test)",
-   "linhas": 94,
+   "linhas": 93,
    "testa": [
     "scripts/ci/check-tipos-vs-banco.mjs"
    ],

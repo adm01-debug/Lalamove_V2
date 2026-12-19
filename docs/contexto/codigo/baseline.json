@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "a6523e7ab5abacb28e624039a240213a3281b5a1",
+  "commit": "92a853563aee681ecf57ccddef49ad00fc83f6be",
   "branch": "main",
-  "data_commit": "2026-12-19T13:37:03-03:00",
+  "data_commit": "2026-12-19T18:19:53-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "92a8535",
+    "data": "2026-12-19",
+    "assunto": "fix(ci): tira baseline obsoleta de tipos e tipo da view driver_stats_cache (item 785) (#1652)"
+   },
+   {
+    "sha": "95405ed",
+    "data": "2026-12-19",
+    "assunto": "chore(lint): trava max-len de 400 caracteres em src (item 227) (#1657)"
+   },
    {
     "sha": "a6523e7",
     "data": "2026-12-19",
@@ -121,23 +131,13 @@
     "sha": "c9a8a5c",
     "data": "2026-12-19",
     "assunto": "feat(ci): matriz edge x tabela passa a listar RPCs, from em variavel e SQL cru (item 711) (#1622)"
-   },
-   {
-    "sha": "69589dc",
-    "data": "2026-12-19",
-    "assunto": "feat(ci): gravar kpi.json por arquivo de workflow (item 710) (#1619)"
-   },
-   {
-    "sha": "c919240",
-    "data": "2026-12-19",
-    "assunto": "feat(perf): chunk layout com teto proprio no orcamento de bundle (item 238 / UX-193) (#1618)"
    }
   ],
   "arquivos_mudados_7d": 2264,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 197
+    "mudancas": 199
    },
    {
     "pasta": "src/components/ui",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 54
+    "mudancas": 53
    },
    {
     "pasta": "supabase/functions/lalamove-webhook",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "inventario/estado/rotas.json",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "pasta": "supabase/functions/geo-gateway",
@@ -193,17 +193,17 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 31
+    "mudancas": 32
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 180
+    "mudancas": 182
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/dashboard/BatchActionsToolbar.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/ui/back-button.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "src/hooks/useCommandPaletteSearch.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/index.css",
     "mudancas": 6
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2233,
   "arquivos_codigo": 1564,
-  "linhas_codigo": 229348,
+  "linhas_codigo": 229319,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -468,7 +468,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 87
+   "linhas": 96
   },
   "playwright.config.ts": {
    "arquivos": 1,
@@ -488,7 +488,7 @@
   },
   "scripts/ci": {
    "arquivos": 83,
-   "linhas": 14290
+   "linhas": 14289
   },
   "scripts/contratos": {
    "arquivos": 2,
@@ -568,7 +568,7 @@
   },
   "src/integrations": {
    "arquivos": 22,
-   "linhas": 6237
+   "linhas": 6200
   },
   "src/lib": {
    "arquivos": 136,
@@ -713,11 +713,11 @@
    "linhas": 511
   },
   {
-   "arquivo": "src/integrations/supabase/types/views.tables.ts",
-   "linhas": 510
+   "arquivo": "src/hooks/useLalamoveUapi.ts",
+   "linhas": 509
   },
   {
-   "arquivo": "src/hooks/useLalamoveUapi.ts",
+   "arquivo": "src/hooks/useRealtimeSubscriptions.ts",
    "linhas": 509
   }
  ],
@@ -727,7 +727,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,
-  "arquivos_acima_500_linhas": 29
+  "arquivos_acima_500_linhas": 28
  },
  "todos": [
   {
