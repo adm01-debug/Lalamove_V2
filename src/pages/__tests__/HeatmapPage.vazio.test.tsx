@@ -25,13 +25,43 @@ vi.mock('mapbox-gl', () => {
     }
     addSource() {}
     addLayer() {}
+    setPaintProperty() {}
+    getCanvas() {
+      return { style: { cursor: '' } };
+    }
     flyTo() {}
     fitBounds() {}
   }
+  // Item 597: as camadas e o popup nascem dentro do GeoHeatmap, nao mais na
+  // pagina; o mock precisa do Popup e do LngLatBounds para o mapa subir.
+  class PopupFalso {
+    setLngLat() {
+      return this;
+    }
+    setHTML() {
+      return this;
+    }
+    addTo() {
+      return this;
+    }
+  }
+  class BoundsFalso {
+    extend() {
+      return this;
+    }
+  }
   return {
-    default: { Map: MapaFalso, NavigationControl: class {}, accessToken: '' },
+    default: {
+      Map: MapaFalso,
+      NavigationControl: class {},
+      Popup: PopupFalso,
+      LngLatBounds: BoundsFalso,
+      accessToken: '',
+    },
     Map: MapaFalso,
     NavigationControl: class {},
+    Popup: PopupFalso,
+    LngLatBounds: BoundsFalso,
   };
 });
 

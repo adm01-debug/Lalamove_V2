@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from '@/components/ui/table';
-import { GeoHeatmap } from '@/components/reports/GeoHeatmap';
+import { GeoHeatmap } from '@/components/map/GeoHeatmap';
 import type { GeoRow, WeightedGeoPoint } from '@/hooks/useAdvancedReports';
 import type { RegionResolution } from '@/hooks/useRegionResolver';
 import { fmtCurrency } from './constantes';
