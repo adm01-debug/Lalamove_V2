@@ -457,9 +457,14 @@ jobs:
       # fonte; `deno test --allow-all --no-check` executa todos os arquivos
       # sob as mesmas condicoes. O check-test-inventory fica so no job
       # guard-agents-md (repetia aqui no fim do job).
+      # `--node-modules-dir=none`: Deno 2 resolve `npm:` no node_modules do
+      # checkout quando ele existe e, no runner limpo, falhava com
+      # "Could not find \"@supabase/supabase-js\" in a node_modules folder"
+      # em lalamove-api/fetch-timeout.test.ts. `=none` resolve do cache global
+      # nas duas situacoes.
       - name: Run edge function unit tests (glob, etapa 283)
         run: |
-          deno test --allow-all --no-check \
+          deno test --node-modules-dir=none --allow-all --no-check \
             $(git ls-files 'supabase/functions/**/*.test.ts' \
               | grep -v '^supabase/functions/_shared/contract.integration.test.ts$' \
               | grep -v '^supabase/functions/external-db-bridge/index.test.ts$')
@@ -539,7 +544,7 @@ jobs:
           echo "SUPABASE_SERVICE_ROLE_KEY=dummy-not-used-by-tests" >> .env
       - name: Run Edge Function I/O integration tests
         run: |
-          deno test --allow-net --allow-env --allow-read \
+          deno test --node-modules-dir=none --allow-net --allow-env --allow-read \
             supabase/functions/_shared/contract.integration.test.ts \
             supabase/functions/external-db-bridge/index.test.ts
 

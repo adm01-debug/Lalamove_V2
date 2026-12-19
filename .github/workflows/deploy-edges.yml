@@ -62,10 +62,14 @@ jobs:
       # com a CI ainda rodando — e o workflow_dispatch nem tinha CI para esperar.
       # Agora o mesmo conjunto roda aqui, antes do `functions deploy`: vermelho
       # aqui significa nada publicados.
+      # H-CI-07: Deno 2 resolve `npm:@supabase/supabase-js` no node_modules do
+      # checkout quando ele existe (dev) e falha em runner limpo; `=none`
+      # resolve do cache global nas duas situacoes. A lista abaixo e o mesmo
+      # conjunto que o job `contract-tests` do ci.yml roda por glob.
       - name: Contract tests antes do deploy (impede publicar edge quebrada)
         run: |
           set -euo pipefail
-          deno test --allow-net --allow-env --allow-read \
+          deno test --node-modules-dir=none --allow-net --allow-env --allow-read \
             supabase/functions/_shared/contract.test.ts \
             supabase/functions/_shared/template.test.ts \
             supabase/functions/lalamove-webhook/security.test.ts \
@@ -79,9 +83,9 @@ jobs:
             supabase/functions/_shared/lalamove-rate-limits.test.ts \
             supabase/functions/_shared/cors-edges.test.ts \
             supabase/functions/_shared/error-boundary-lalamove.test.ts
-          deno test --allow-all supabase/functions/geo-gateway/
-          deno test supabase/functions/geo-admin/
-          deno test --allow-env supabase/functions/zapp-callback/
+          deno test --node-modules-dir=none --allow-all supabase/functions/geo-gateway/
+          deno test --node-modules-dir=none supabase/functions/geo-admin/
+          deno test --node-modules-dir=none --allow-env supabase/functions/zapp-callback/
 
       - name: Deploy all functions
         # Sem nome = todas as functions de supabase/functions/.
