@@ -974,10 +974,11 @@
     "Header"
    ],
    "export_default": null,
-   "linhas": 193,
+   "linhas": 197,
    "dominio": "components/layout",
    "hooks_locais": [
     "useHeaderActionsLista",
+    "useIsTablet",
     "useTheme"
    ],
    "tabelas": [],
@@ -1172,10 +1173,11 @@
     "Sidebar"
    ],
    "export_default": null,
-   "linhas": 409,
+   "linhas": 431,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
+    "useIsTablet",
     "usePermissions",
     "usePrefetch",
     "useSaidaProtegida",
@@ -2807,7 +2809,7 @@
     "TypingText"
    ],
    "export_default": null,
-   "linhas": 470,
+   "linhas": 471,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],

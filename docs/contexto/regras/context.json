@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "21fe3ad75e29979a6434a6c3434a34a87603c2ee",
+  "sha": "d904549630d55e20d697bf6e3a2d76f71c7018ef",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 01:16 UTC",
-  "files_total": 2156,
-  "code_files": 1894,
-  "code_lines": 256709
+  "generated_at": "2026-12-19 01:56 UTC",
+  "files_total": 2159,
+  "code_files": 1897,
+  "code_lines": 257127
  },
  "version": "1.3.2",
- "facts_hash": "6b0cbf4a2d089c4f",
+ "facts_hash": "655dc7117d787b11",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -210,7 +210,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 894,
+   ".ts": 897,
    ".tsx": 492,
    ".sql": 361,
    ".mjs": 140,
@@ -22373,6 +22373,10 @@
     "file": "src/hooks/use-mobile.tsx"
    },
    {
+    "name": "useIsTablet",
+    "file": "src/hooks/use-mobile.tsx"
+   },
+   {
     "name": "useAccessibility",
     "file": "src/hooks/useAccessibility.tsx"
    },
@@ -23701,7 +23705,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 552,
+   "lines": 565,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -23743,8 +23747,8 @@
   },
   {
    "module": "e2e",
-   "files": 35,
-   "lines": 3215,
+   "files": 38,
+   "lines": 3510,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -23754,7 +23758,8 @@
     "fluxo.ts: LinhasFixture, PapelSintetico, abrirFluxo, MOTIVO_SEM_ACESSO, exigirAcesso",
     "geo.ts: autorizarGeoLocalhost",
     "papeis.ts: PapelE2E, PAPEIS_E2E, estadoDe, estadoSeExistir, credencialDoPapel",
-    "rotas-inventario.ts: Papel, RotaProtegida, FORCA_DO_PAPEL, carregarRotasProtegidas, rotasAcimaDe, rotasAcessiveisPor"
+    "rotas-inventario.ts: Papel, RotaProtegida, FORCA_DO_PAPEL, carregarRotasProtegidas, rotasAcimaDe, rotasAcessiveisPor",
+    "viewports.ts: TelaDeReferencia, VIEWPORT_TABLET, TELAS_DE_REFERENCIA, aplicarTela"
    ],
    "docs": [
     "quarantine.js: Quarentena formal da suíte E2E — lida por `scripts/ci/check-quarantine.mjs` e por `playwright.config.ts` (via `testIgnore`). Cada item precisa de: spec (`e2e/*.e2e.ts` existente), motivo, issue e prazo. Item vencido derruba o CI. NÃO use quarentena para teste que não roda por falta de credencial — p …"
@@ -23796,13 +23801,16 @@
     "e2e/rbac-autenticado.e2e.ts",
     "e2e/rbac-menu-por-papel.e2e.ts",
     "e2e/rbac.e2e.ts",
+    "e2e/tablet-shell.e2e.ts",
+    "e2e/visual-navegacao.e2e.ts",
     "e2e/visual.e2e.ts",
     "e2e/helpers/auth.ts",
     "e2e/helpers/console.ts",
     "e2e/helpers/fluxo.ts",
     "e2e/helpers/geo.ts",
     "e2e/helpers/papeis.ts",
-    "e2e/helpers/rotas-inventario.ts"
+    "e2e/helpers/rotas-inventario.ts",
+    "e2e/helpers/viewports.ts"
    ]
   },
   {
@@ -24092,7 +24100,7 @@
   {
    "module": "src/components",
    "files": 375,
-   "lines": 47636,
+   "lines": 47717,
    "tables": [
     "active_tracking",
     "alerts",
@@ -24308,7 +24316,7 @@
   {
    "module": "src/hooks",
    "files": 218,
-   "lines": 30735,
+   "lines": 30764,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -24372,7 +24380,7 @@
     "navegacaoProviders.tsx: NavigationHistoryProvider, OverlayStackProvider",
     "rateLimitChart.ts: JANELA_HORAS, RateLimitBucket, requestsDaLinha, bucketsPorHora",
     "themeSettings.ts: ThemeMode, ScheduleSettings, ThemeState, THEME_KEY, LEGACY_THEME_KEY, THEME_MODES",
-    "use-mobile.tsx: useIsMobile",
+    "use-mobile.tsx: useIsMobile, useIsTablet",
     "useAccessibility.tsx: useAccessibility, useAnnounce, SkipLink, useInputMethod",
     "useAccessibilitySettings.ts: MotionPreference, FontSizePreference, AccessibilitySettings, DEFAULT_ACCESSIBILITY_SETTINGS, getAccessibilitySettings, applyAccessibility",
     "useAchievementsSystem.tsx: AchievementId, AchievementRarity, Achievement, ACHIEVEMENTS, RARITY_COLORS, AchievementsProvider",
@@ -30199,6 +30207,10 @@
     "msg": "${caso.papel}: ${href} pediu "
    },
    {
+    "file": "e2e/visual-navegacao.e2e.ts",
+    "msg": "A barra de progresso de rota nao ficou ausente por 500 ms em 15 s."
+   },
+   {
     "file": "scripts/ai-context/cenarios.mjs",
     "msg": "${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)}"
    },
@@ -32503,6 +32515,10 @@
     "text": "Preferencia local opcional: modo privado/cota cheia nao pode quebrar o menu."
    },
    {
+    "file": "src/components/layout/preferencias-menu.ts",
+    "text": "Preferencia local opcional: modo privado/cota cheia nao pode quebrar o menu."
+   },
+   {
     "file": "src/components/layout/sidebar-config.ts",
     "text": "nivel e categoria vazia depois do filtro saem da lista. Mesma regra que o Sidebar"
    },
@@ -32693,6 +32709,10 @@
    {
     "file": "src/hooks/healthChecks.ts",
     "text": "security_invoker: sem permissão em cache_refresh_log o join vem nulo e"
+   },
+   {
+    "file": "src/hooks/use-mobile.tsx",
+    "text": "Le a largura ja na primeira renderizacao: o tablet nao pode piscar o menu"
    },
    {
     "file": "src/hooks/useAccessibilitySettings.ts",
@@ -37833,6 +37853,11 @@
    },
    {
     "file": "src/components/layout/preferencias-menu.ts",
+    "name": "CHAVE_MENU_PREFERENCIA_TABLET",
+    "value": "'lalamove:menu:preferencia-tablet'"
+   },
+   {
+    "file": "src/components/layout/preferencias-menu.ts",
     "name": "CHAVE_CATEGORIAS_ABERTAS",
     "value": "'lalamove:menu:categorias-abertas'"
    },
@@ -37990,6 +38015,11 @@
     "file": "src/hooks/use-mobile.tsx",
     "name": "MOBILE_BREAKPOINT",
     "value": "768"
+   },
+   {
+    "file": "src/hooks/use-mobile.tsx",
+    "name": "TABLET_BREAKPOINT",
+    "value": "1024"
    },
    {
     "file": "src/hooks/useApprovalActions.ts",
@@ -47576,6 +47606,10 @@
    },
    {
     "file": "src/components/layout/__tests__/Sidebar.persistencia.test.tsx",
+    "name": "no tablet (768–1023px) o menu nasce recolhido e expandir grava a escolha do tablet"
+   },
+   {
+    "file": "src/components/layout/__tests__/Sidebar.persistencia.test.tsx",
     "name": "reabre com as categorias que estavam abertas e grava ao fechar"
    },
    {
@@ -47689,6 +47723,10 @@
    {
     "file": "src/components/layout/__tests__/preferencias-menu.test.ts",
     "name": "guarda e devolve o menu recolhido"
+   },
+   {
+    "file": "src/components/layout/__tests__/preferencias-menu.test.ts",
+    "name": "preferencia do tablet e tri-estado: sem escolha devolve null (padrao recolhido)"
    },
    {
     "file": "src/components/layout/__tests__/preferencias-menu.test.ts",
@@ -78424,7 +78462,7 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 63,
+   "lines": 76,
    "exports": [
     "default defineConfig"
    ],
@@ -78856,6 +78894,36 @@
     "await expect(page.getByRole('link', { name: 'Dashboard' }).first()).toBeVisible({ timeout: 20_000 });"
    ]
   },
+  "e2e/tablet-shell.e2e.ts": {
+   "path": "e2e/tablet-shell.e2e.ts",
+   "lines": 150,
+   "temporal": [
+    "await expect(titulo).toHaveText(rota.titulo, { timeout: 30_000 });",
+    "await expect(voltar).toBeVisible({ timeout: 30_000 });",
+    "test.describe.configure({ timeout: 60_000 });",
+    "timeout: 30_000,"
+   ]
+  },
+  "e2e/visual-navegacao.e2e.ts": {
+   "path": "e2e/visual-navegacao.e2e.ts",
+   "lines": 120,
+   "errors": [
+    "A barra de progresso de rota nao ficou ausente por 500 ms em 15 s."
+   ],
+   "params": [
+    {
+     "name": "SELETOR_BARRA_DE_PROGRESSO",
+     "value": "'[role=\""
+    }
+   ],
+   "temporal": [
+    "timeout: 15_000,",
+    "timeout: 30_000,"
+   ],
+   "percents": [
+    "* Tolerancia 0.2 % do plano; animacoes desligadas e caret escondido; fontes"
+   ]
+  },
   "e2e/visual.e2e.ts": {
    "path": "e2e/visual.e2e.ts",
    "lines": 122,
@@ -78984,6 +79052,23 @@
    ],
    "rule_comments": [
     "cobrar a nova regra no proximo push — e `Guardas de perimetro` ja garante que o"
+   ]
+  },
+  "e2e/helpers/viewports.ts": {
+   "path": "e2e/helpers/viewports.ts",
+   "lines": 25,
+   "exports": [
+    "interface TelaDeReferencia",
+    "const VIEWPORT_TABLET",
+    "const TELAS_DE_REFERENCIA",
+    "function aplicarTela"
+   ],
+   "calc_fns": [
+    {
+     "name": "aplicarTela",
+     "params": "page: Page, tela: TelaDeReferencia",
+     "body": "await page.setViewportSize(tela.viewport);"
+    }
    ]
   },
   "public/sw.js": {
@@ -85472,7 +85557,7 @@
   },
   "src/components/layout/Header.tsx": {
    "path": "src/components/layout/Header.tsx",
-   "lines": 193,
+   "lines": 197,
    "exports": [
     "function Header"
    ]
@@ -85623,7 +85708,7 @@
   },
   "src/components/layout/Sidebar.tsx": {
    "path": "src/components/layout/Sidebar.tsx",
-   "lines": 409,
+   "lines": 431,
    "exports": [
     "function Sidebar"
    ],
@@ -85682,12 +85767,15 @@
   },
   "src/components/layout/preferencias-menu.ts": {
    "path": "src/components/layout/preferencias-menu.ts",
-   "lines": 55,
+   "lines": 77,
    "exports": [
     "const CHAVE_MENU_RECOLHIDO",
+    "const CHAVE_MENU_PREFERENCIA_TABLET",
     "const CHAVE_CATEGORIAS_ABERTAS",
     "function lerMenuRecolhido",
     "function salvarMenuRecolhido",
+    "function lerPreferenciaTablet",
+    "function salvarPreferenciaTablet",
     "function lerCategoriasAbertas",
     "function salvarCategoriasAbertas"
    ],
@@ -85697,12 +85785,17 @@
      "value": "'lalamove:menu:recolhido'"
     },
     {
+     "name": "CHAVE_MENU_PREFERENCIA_TABLET",
+     "value": "'lalamove:menu:preferencia-tablet'"
+    },
+    {
      "name": "CHAVE_CATEGORIAS_ABERTAS",
      "value": "'lalamove:menu:categorias-abertas'"
     }
    ],
    "rule_comments": [
     "apenas a categoria Principal expandida.",
+    "Preferencia local opcional: modo privado/cota cheia nao pode quebrar o menu.",
     "Preferencia local opcional: modo privado/cota cheia nao pode quebrar o menu.",
     "Preferencia local opcional: modo privado/cota cheia nao pode quebrar o menu."
    ]
@@ -86012,12 +86105,13 @@
   },
   "src/components/layout/__tests__/Sidebar.persistencia.test.tsx": {
    "path": "src/components/layout/__tests__/Sidebar.persistencia.test.tsx",
-   "lines": 63,
+   "lines": 84,
    "is_test": true,
    "tests": [
     "Sidebar — estado do menu persistido (itens 621 e 622)",
     "reabre com o menu recolhido quando o usuario recolheu antes de recarregar",
     "grava o recolhimento ao alternar o menu",
+    "no tablet (768–1023px) o menu nasce recolhido e expandir grava a escolha do tablet",
     "reabre com as categorias que estavam abertas e grava ao fechar"
    ]
   },
@@ -86099,7 +86193,7 @@
   },
   "src/components/layout/__tests__/preferencias-menu.test.ts": {
    "path": "src/components/layout/__tests__/preferencias-menu.test.ts",
-   "lines": 55,
+   "lines": 66,
    "is_test": true,
    "errors": [
     "bloqueado"
@@ -86108,6 +86202,7 @@
     "preferencias-menu (itens 621 e 622)",
     "sem nada gravado, usa o padrao aberto e Principal expandida",
     "guarda e devolve o menu recolhido",
+    "preferencia do tablet e tri-estado: sem escolha devolve null (padrao recolhido)",
     "guarda categorias abertas sem duplicar e descarta id desconhecido",
     "aceita lista vazia (usuario fechou todas as categorias)",
     "JSON corrompido ou localStorage indisponivel cai no padrao sem lancar"
@@ -89151,7 +89246,7 @@
   },
   "src/components/ui/micro-interactions.tsx": {
    "path": "src/components/ui/micro-interactions.tsx",
-   "lines": 470,
+   "lines": 471,
    "exports": [
     "function AnimatedCounter",
     "function AnimatedPercentage",
@@ -90815,18 +90910,27 @@
   },
   "src/hooks/use-mobile.tsx": {
    "path": "src/hooks/use-mobile.tsx",
-   "lines": 21,
+   "lines": 50,
    "exports": [
-    "function useIsMobile"
+    "function useIsMobile",
+    "function useIsTablet"
    ],
    "params": [
     {
      "name": "MOBILE_BREAKPOINT",
      "value": "768"
+    },
+    {
+     "name": "TABLET_BREAKPOINT",
+     "value": "1024"
     }
    ],
+   "rule_comments": [
+    "Le a largura ja na primeira renderizacao: o tablet nao pode piscar o menu"
+   ],
    "hooks": [
-    "useIsMobile"
+    "useIsMobile",
+    "useIsTablet"
    ]
   },
   "src/hooks/useAccessibility.tsx": {
@@ -118342,10 +118446,43 @@
   }
  },
  "git": {
-  "sha": "21fe3ad75e29979a6434a6c3434a34a87603c2ee",
+  "sha": "d904549630d55e20d697bf6e3a2d76f71c7018ef",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "d904549",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(navegacao): suite tablet deterministica e regressao visual de cabecalho e menu (itens 676 e 679) (#1572)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "e2e/helpers/viewports.ts",
+     "e2e/tablet-shell.e2e.ts",
+     "e2e/visual-navegacao.e2e.ts",
+     "e2e/visual-navegacao.e2e.ts-snapshots/header-desktop-dark-chromium-linux.png",
+     "e2e/visual-navegacao.e2e.ts-snapshots/header-desktop-light-chromium-linux.png",
+     "e2e/visual-navegacao.e2e.ts-snapshots/header-mobile-dark-chromium-linux.png",
+     "e2e/visual-navegacao.e2e.ts-snapshots/header-mobile-light-chromium-linux.png",
+     "e2e/visual-navegacao.e2e.ts-snapshots/header-tablet-dark-chromium-linux.png",
+     "e2e/visual-navegacao.e2e.ts-snapshots/header-tablet-light-chromium-linux.png",
+     "e2e/visual-navegacao.e2e.ts-snapshots/nav-desktop-dark-chromium-linux.png",
+     "e2e/visual-navegacao.e2e.ts-snapshots/nav-desktop-light-chromium-linux.png",
+     "e2e/visual-navegacao.e2e.ts-snapshots/nav-mobile-dark-chromium-linux.png",
+     "e2e/visual-navegacao.e2e.ts-snapshots/nav-mobile-light-chromium-linux.png",
+     "e2e/visual-navegacao.e2e.ts-snapshots/nav-tablet-dark-chromium-linux.png",
+     "e2e/visual-navegacao.e2e.ts-snapshots/nav-tablet-light-chromium-linux.png",
+     "playwright.config.ts",
+     "src/components/layout/Header.tsx",
+     "src/components/layout/HeaderNotifications.tsx",
+     "src/components/layout/Sidebar.tsx",
+     "src/components/layout/__tests__/Sidebar.persistencia.test.tsx",
+     "src/components/layout/__tests__/preferencias-menu.test.ts",
+     "src/components/layout/preferencias-menu.ts",
+     "src/components/ui/micro-interactions.tsx",
+     "src/hooks/use-mobile.tsx"
+    ]
+   },
    {
     "sha": "21fe3ad",
     "date": "2026-12-18",
@@ -118729,17 +118866,6 @@
      "src/components/layout/RouteProgressBar.tsx",
      "src/components/layout/route-progresso.ts"
     ]
-   },
-   {
-    "sha": "f60a3e9",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(a11y): regra forced-colors para alto contraste do Windows (item 644 / UX-113) (#1537)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "src/__tests__/contraste-alto.test.ts",
-     "src/index.css"
-    ]
    }
   ],
   "hot_files": [
@@ -118748,15 +118874,15 @@
     6
    ],
    [
-    "docs/agentes/navegacao.md",
-    4
+    "src/components/layout/Header.tsx",
+    5
    ],
    [
     "src/components/layout/Sidebar.tsx",
-    4
+    5
    ],
    [
-    "src/components/layout/Header.tsx",
+    "docs/agentes/navegacao.md",
     4
    ],
    [
@@ -118796,10 +118922,6 @@
     2
    ],
    [
-    "src/index.css",
-    2
-   ],
-   [
     "src/components/layout/AppLayout.tsx",
     2
    ],
@@ -118820,7 +118942,11 @@
     2
    ],
    [
-    "docs/UX_QUERY_PARAMS.md",
+    "e2e/helpers/viewports.ts",
+    1
+   ],
+   [
+    "e2e/tablet-shell.e2e.ts",
     1
    ]
   ]

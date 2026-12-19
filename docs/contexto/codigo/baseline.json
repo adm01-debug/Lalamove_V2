@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "21fe3ad75e29979a6434a6c3434a34a87603c2ee",
+  "commit": "d904549630d55e20d697bf6e3a2d76f71c7018ef",
   "branch": "main",
-  "data_commit": "2026-12-18T22:15:40-03:00",
+  "data_commit": "2026-12-18T22:56:23-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "d904549",
+    "data": "2026-12-18",
+    "assunto": "feat(navegacao): suite tablet deterministica e regressao visual de cabecalho e menu (itens 676 e 679) (#1572)"
+   },
    {
     "sha": "21fe3ad",
     "data": "2026-12-18",
@@ -126,22 +131,17 @@
     "sha": "2827c7a",
     "data": "2026-12-18",
     "assunto": "feat(navegacao): categorias abertas do menu sincronizam entre abas (item 658 / UX-161) (#1549)"
-   },
-   {
-    "sha": "4169154",
-    "data": "2026-12-18",
-    "assunto": "docs(csv): fecha itens 224, 261, 575, 637, 638, 645 e 653 ja mergeados na main (#1543)"
    }
   ],
-  "arquivos_mudados_7d": 2210,
+  "arquivos_mudados_7d": 2225,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 151
+    "mudancas": 152
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 150
+    "mudancas": 151
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 117
+    "mudancas": 123
    },
    {
     "pasta": "src/components/orders",
@@ -180,16 +180,16 @@
     "mudancas": 40
    },
    {
-    "pasta": "supabase/functions/send-notification",
-    "mudancas": 35
-   },
-   {
     "pasta": "src/components/dashboard",
     "mudancas": 34
    },
    {
     "pasta": "src/integrations/supabase",
     "mudancas": 34
+   },
+   {
+    "pasta": "supabase/functions/send-notification",
+    "mudancas": 32
    },
    {
     "pasta": "src/pages/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 133
+    "mudancas": 134
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -218,11 +218,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/layout/MobileBottomNav.tsx",
-    "mudancas": 12
+    "arquivo": "src/components/layout/Sidebar.tsx",
+    "mudancas": 13
    },
    {
-    "arquivo": "src/components/layout/Sidebar.tsx",
+    "arquivo": "src/components/layout/MobileBottomNav.tsx",
     "mudancas": 12
    },
    {
@@ -230,16 +230,16 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 11
+    "arquivo": "src/components/layout/Header.tsx",
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/layout/Header.tsx",
-    "mudancas": 9
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/layout/MobileSidebar.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2178,
-  "arquivos_codigo": 1532,
-  "linhas_codigo": 223999,
+  "arquivos_total": 2193,
+  "arquivos_codigo": 1535,
+  "linhas_codigo": 224417,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 613,
+  "testes": 616,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -383,8 +383,8 @@
    "linhas": 114
   },
   "e2e/helpers": {
-   "arquivos": 6,
-   "linhas": 422
+   "arquivos": 7,
+   "linhas": 447
   },
   "e2e/livemap-route.e2e.ts": {
    "arquivos": 1,
@@ -446,6 +446,14 @@
    "arquivos": 1,
    "linhas": 93
   },
+  "e2e/tablet-shell.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 150
+  },
+  "e2e/visual-navegacao.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 120
+  },
   "e2e/visual.e2e.ts": {
    "arquivos": 1,
    "linhas": 122
@@ -456,7 +464,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 63
+   "linhas": 76
   },
   "postcss.config.js": {
    "arquivos": 1,
@@ -536,7 +544,7 @@
   },
   "src/components": {
    "arquivos": 375,
-   "linhas": 47636
+   "linhas": 47717
   },
   "src/contracts": {
    "arquivos": 3,
@@ -544,7 +552,7 @@
   },
   "src/hooks": {
    "arquivos": 218,
-   "linhas": 30735
+   "linhas": 30764
   },
   "src/i18n": {
    "arquivos": 2,

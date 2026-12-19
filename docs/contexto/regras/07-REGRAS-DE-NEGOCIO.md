@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `21fe3ad75e` · branch `main` · 2026-12-19 01:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d904549630` · branch `main` · 2026-12-19 01:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1883,6 +1883,7 @@ _nenhum item encontrado_
 | `IMPORT_MAX_ROWS` | `500` | `src/components/import/csvImportUtil.ts` |
 | `IMPORT_MAX_BYTES` | `5` | `src/components/import/csvImportUtil.ts` |
 | `CHAVE_MENU_RECOLHIDO` | `'lalamove:menu:recolhido'` | `src/components/layout/preferencias-menu.ts` |
+| `CHAVE_MENU_PREFERENCIA_TABLET` | `'lalamove:menu:preferencia-tablet'` | `src/components/layout/preferencias-menu.ts` |
 | `CHAVE_CATEGORIAS_ABERTAS` | `'lalamove:menu:categorias-abertas'` | `src/components/layout/preferencias-menu.ts` |
 | `ATRASO_BARRA_MS` | `150` | `src/components/layout/route-progresso.ts` |
 | `DEFAULT_ZOOM` | `12` | `src/components/map/LiveMap.tsx` |
@@ -1915,6 +1916,7 @@ _nenhum item encontrado_
 | `JANELA_HORAS` | `24` | `src/hooks/rateLimitChart.ts` |
 | `FUSO` | `'America/Sao_Paulo'` | `src/hooks/rateLimitChart.ts` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
+| `TABLET_BREAKPOINT` | `1024` | `src/hooks/use-mobile.tsx` |
 | `ALREADY_DECIDED` | `'ALREADY_DECIDED'` | `src/hooks/useApprovalActions.ts` |
 | `MAX_RECENT_SEARCHES` | `5` | `src/hooks/useCommandPaletteSearch.ts` |
 | `CONTACTS_PAGE_SIZE` | `1000` | `src/hooks/useContacts.ts` |
@@ -2373,6 +2375,7 @@ _nenhum item encontrado_
 | Mensagem | Arquivo |
 |---|---|
 | ${caso.papel}: ${href} pediu  | `e2e/rbac-menu-por-papel.e2e.ts` |
+| A barra de progresso de rota nao ficou ausente por 500 ms em 15 s. | `e2e/visual-navegacao.e2e.ts` |
 | ${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)} | `scripts/ai-context/cenarios.mjs` |
 | Argumento desconhecido: ${arg} | `scripts/ci/a11y-button-name-ratchet.mjs` |
 | Valor ausente para ${arg}. | `scripts/ci/a11y-button-name-ratchet.mjs` |
@@ -2671,8 +2674,7 @@ _nenhum item encontrado_
 | Alerta não encontrado | `src/pages/AlertsPage.tsx` |
 | Conta bloqueada por ${formatRemainingTime(lockResult.remainingSeconds)} após ${lockResult.attemptCount} tentativas falhadas. | `src/pages/AuthPage.tsx` |
 | Conta temporariamente bloqueada. Tente novamente em ${formatRemainingTime(status.remainingSeconds)}. | `src/pages/AuthPage.tsx` |
-| Email ou senha incorretos. | `src/pages/AuthPage.tsx` |
-| … +201 linhas — lista completa em `context.json` | |
+| … +202 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2719,7 +2721,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (4208 testes em 519 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4210 testes em 519 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2919,6 +2921,7 @@ _nenhum item encontrado_
 | `src/components/dashboard/batchWhatsApp.test.ts` | 7 | A-FE-06: envio em lote do WhatsApp · nunca usa o telefone do cliente no lugar do fornecedor · manda so para quem tem contato de fornecedor · contato em branco conta como ausente … |
 | `src/components/layout/__tests__/MobileBottomNav.rbac.test.tsx` | 7 | MobileBottomNav — RBAC (etapa 258) · viewer não vê Aprovações, Pedidos nem atalhos restritos · viewer nao recebe Configuracoes no menu Mais (item 864) · manager vê Aprovações e os itens de gestão … |
 | `src/components/layout/__tests__/PageHeader.test.tsx` | 7 | PageHeader · mostra um unico h1 com o titulo e a descricao · o botao de voltar chama quem decide a saida (guarda de dado nao salvo) · sem onVoltar nao inventa botao de voltar … |
+| `src/components/layout/__tests__/preferencias-menu.test.ts` | 7 | preferencias-menu (itens 621 e 622) · sem nada gravado, usa o padrao aberto e Principal expandida · guarda e devolve o menu recolhido · preferencia do tablet e tri-estado: sem escolha devolve null (padrao recolhido) … |
 | `src/components/layout/__tests__/saida-protegida.test.tsx` | 7 | SaidaProtegidaProvider (item 278) · sem formulario sujo navega direto, sem perguntar · com formulario sujo pergunta antes de trocar de tela · continuar editando mantem o usuario na tela e preserva o dado … |
 | `src/components/orders/orderDetail/__tests__/iconesVeiculo555.test.ts` | 7 | ícones de veículo do detalhe do pedido (item 555) · cobre os 14 serviceTypes do catálogo · mantém os valores legados que o banco grava · cai no carro quando o tipo é desconhecido ou vazio … |
 | `src/components/ui/__tests__/smart-breadcrumbs.links.test.tsx` | 7 | acoes rapidas da trilha de navegacao (UX-094) · acao rapida e link com href · tela de metricas tem como atalho a tela irma de mapa · acoes rapidas derivadas das rotas irmas (item 617) … |
@@ -2964,7 +2967,6 @@ _nenhum item encontrado_
 | `src/components/lalamove/__tests__/UapiSessionRequired.test.tsx` | 6 | sessão UAPI ausente não vira erro genérico · avisa que falta configuração, com link de configuração e retry · painel do extrato mostra o caminho de configuração em vez do erro cru da edge · painel do extrato mantém o aviso de erro para falhas que não são de sessão … |
 | `src/components/lalamove/__tests__/UapiTokenPairForm.test.tsx` | 6 | UapiTokenPairForm (etapa 171) · mantem o envio bloqueado enquanto falta um dos tokens · libera o envio quando os dois tokens estao preenchidos · toggle de visibilidade mostra os dois campos … |
 | `src/components/layout/__tests__/MobileBottomNav.ariaCurrent.test.tsx` | 6 | ux-055 - a barra inferior declara aria-current · a rota atual e a unica marcada · abas de navegacao sao links e as acoes do drawer continuam botoes · em outra rota a marca acompanha … |
-| `src/components/layout/__tests__/preferencias-menu.test.ts` | 6 | preferencias-menu (itens 621 e 622) · sem nada gravado, usa o padrao aberto e Principal expandida · guarda e devolve o menu recolhido · guarda categorias abertas sem duplicar e descarta id desconhecido … |
 | `src/components/orders/OrderGeoEvents.test.tsx` | 6 | OrderGeoEvents — etapas 62/63 (painel de eventos + reenvio) · estado vazio explica o que aparece ali em vez de sumir · lista evento com rótulo em PT-BR, distância, ETA e status · status sem destinatário é sinalizado na UI (motivo do reenvio) … |
 | `src/components/performance/WebVitalsProducao.test.tsx` | 6 | WebVitalsProducao · mostra p75 e o total de amostras por metrica · classifica p75 acima do limiar bom como  · avisa quando o periodo nao tem nenhuma amostra … |
 | `src/contracts/formularios.test.ts` | 6 | payloads do formulario de notificacao (etapa 43) · teste de WhatsApp pelo painel passa no contrato · teste de WhatsApp com tipo de alerta escolhido passa no contrato · todos os canais que o hook de teste usa existem no enum do contrato … |
@@ -3015,6 +3017,7 @@ _nenhum item encontrado_
 | `src/components/layout/RouteSkeleton.test.tsx` | 5 | RouteSkeleton (item 481) · %s usa esqueleto %s · tem um unico status acessivel e o corpo do esqueleto fica escondido dos leitores de tela · nao estoura o conteudo principal enquanto carrega (axe scrollable-region-focusable) … |
 | `src/components/layout/__tests__/MobileBottomNav.contraste.test.ts` | 5 | contraste AA do menu inferior mobile — tema %s (item 489) · rotulo inativo (muted-foreground sobre background) atinge 4,5:1 · rotulo ativo (primary sobre background) atinge 4,5:1 · MobileBottomNav usa os tokens comprovados (item 489) … |
 | `src/components/layout/__tests__/MobileSidebar.teclado.test.tsx` | 5 | UX-114 — teclado na gaveta mobile · seta para baixo leva do primeiro ao segundo item focável · seta para cima volta do segundo para o primeiro · End vai para o último item e Home volta para o primeiro … |
+| `src/components/layout/__tests__/Sidebar.persistencia.test.tsx` | 5 | Sidebar — estado do menu persistido (itens 621 e 622) · reabre com o menu recolhido quando o usuario recolheu antes de recarregar · grava o recolhimento ao alternar o menu · no tablet (768–1023px) o menu nasce recolhido e expandir grava a escolha do tablet … |
 | `src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts` | 5 | UX-087: retorno visual de clique nos itens de navegacao · %s tem active:scale no link do item e respeita motion-reduce · as migalhas tambem afundam no clique · UX-088: h1 sem gradiente e legivel em alto contraste … |
 | `src/components/layout/__tests__/navigation-a11y.test.tsx` | 5 | acessibilidade da navegacao (UX-115) · menu lateral: item ativo marcado com aria-current e categoria alterna aria-expanded · barra inferior: uma unica rota marcada e o botao Mais anuncia aberto/fechado · gaveta mobile: item da rota atual tem aria-current e categorias anunciam estado … |
 | `src/components/map/hooks/__tests__/useMapAlerts.test.ts` | 5 | useMapAlerts · detecta fora de rota via is_on_route=false · registra timestamp de parada e o preserva enquanto continua parado · calcula tendência de ETA (improving / worsening / stable) … |
@@ -3022,7 +3025,6 @@ _nenhum item encontrado_
 | `src/components/orders/orderDetail/aguardandoOperador.test.ts` | 5 | aguardandoOperador (etapa 115) · sem mensagens nenhuma nao sinaliza nada · ultima palavra do motorista sinaliza aguardando operador · depois que a operacao responde o aviso sai do pedido … |
 | `src/components/ui/__tests__/button-aschild.test.tsx` | 5 | Button asChild · mantém as classes do filho junto das do Button · executa o handler do Button e o do filho · entrega o ref no elemento renderizado, não no Slot … |
 | `src/components/ui/__tests__/icon-button.test.tsx` | 5 | IconButton · usa o label como nome acessivel do botao · repassa onClick ao botao · mostra o tooltip com o label ao focar, sem depender de TooltipProvider externo … |
-| `src/components/ui/__tests__/smart-breadcrumbs.nivel.test.tsx` | 5 | item 614 (UX-043): breadcrumb some em telas de 1º nível · nao mostra trilha em /orders nem na versao compacta · nao mostra trilha mobile em /orders · mostra a trilha quando a tela tem tela-pai (/alert-configurations) … |
 | … +219 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -3289,6 +3291,7 @@ _nenhum item encontrado_
 | apenas a categoria Principal expandida. | `src/components/layout/preferencias-menu.ts` |
 | Preferencia local opcional: modo privado/cota cheia nao pode quebrar o menu. | `src/components/layout/preferencias-menu.ts` |
 | Preferencia local opcional: modo privado/cota cheia nao pode quebrar o menu. | `src/components/layout/preferencias-menu.ts` |
+| Preferencia local opcional: modo privado/cota cheia nao pode quebrar o menu. | `src/components/layout/preferencias-menu.ts` |
 | nivel e categoria vazia depois do filtro saem da lista. Mesma regra que o Sidebar | `src/components/layout/sidebar-config.ts` |
 | Estatísticas: considera apenas leituras de velocidade válidas (não-nulas), | `src/components/map/MapHistoryPanel.tsx` |
 | Etapa 188: quem decide o provedor é a mesma regra das outras telas | `src/components/map/OrderTrackingMap.tsx` |
@@ -3337,6 +3340,7 @@ _nenhum item encontrado_
 | rate limit do provedor. O painel de saude refaz a rodada a cada minuto; sem | `src/hooks/healthChecks.ts` |
 | limite de chamadas). Resultado bom vale 5 min; resultado ruim vale 1 min para | `src/hooks/healthChecks.ts` |
 | security_invoker: sem permissão em cache_refresh_log o join vem nulo e | `src/hooks/healthChecks.ts` |
+| Le a largura ja na primeira renderizacao: o tablet nao pode piscar o menu | `src/hooks/use-mobile.tsx` |
 | `fontSize` e recalculado abaixo; `largerText` e legado e nao pode sobreviver | `src/hooks/useAccessibilitySettings.ts` |
 | Falha na janela anterior nao deve quebrar o relatorio principal. | `src/hooks/useAdvancedReports.ts` |
 | outra aba salvou primeiro e este update nao pode sobrescrever. */ | `src/hooks/useAlertConfigurations.ts` |
@@ -3552,6 +3556,4 @@ _nenhum item encontrado_
 | é o mesmo do WhatsApp, então reusar a regra evita divergência entre canais. | `supabase/functions/_shared/channels/zapp.ts` |
 | Mesmo limite do contrato (`integration-messages`, GROUP_JID): id curto demais | `supabase/functions/_shared/channels/zapp.ts` |
 | * Destino aceito pelo Zapp: telefone vira dígitos (mesma regra do Evolution) e | `supabase/functions/_shared/channels/zapp.ts` |
-| Sem prazo explícito vale o TTL padrão: alerta de pedido entregue meia | `supabase/functions/_shared/channels/zapp.ts` |
-| Nunca lança: falta de secret não pode derrubar o despacho de alerta. | `supabase/functions/_shared/channels/zapp.ts` |
-| … +260 linhas — lista completa em `context.json` | |
+| … +262 linhas — lista completa em `context.json` | |

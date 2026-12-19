@@ -778,9 +778,10 @@
   {
    "arquivo": "src/hooks/use-mobile.tsx",
    "hooks_exportados": [
-    "useIsMobile"
+    "useIsMobile",
+    "useIsTablet"
    ],
-   "linhas": 21,
+   "linhas": 50,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -789,13 +790,15 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 10,
    "usado_por_arquivos": [
     "src/components/approvals/SwipeableApprovalCard.tsx",
     "src/components/dashboard/AlertsPanel.tsx",
     "src/components/dashboard/ApprovalQueue.tsx",
     "src/components/dashboard/OrdersTable.tsx",
     "src/components/layout/AppLayout.tsx",
+    "src/components/layout/Header.tsx",
+    "src/components/layout/Sidebar.tsx",
     "src/hooks/useContextualHints.ts",
     "src/pages/ApprovalsPage.tsx",
     "src/pages/DashboardRedesigned.tsx"

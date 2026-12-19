@@ -14,10 +14,10 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 613,
+ "total": 616,
  "por_tipo": {
   "contrato (deno)": 8,
-  "e2e (playwright)": 35,
+  "e2e (playwright)": 38,
   "edge (deno)": 162,
   "guard (node --test)": 47,
   "unit (vitest)": 351
@@ -41,7 +41,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 35
+   "arquivos": 38
   },
   {
    "padrao": "outro",
@@ -185,6 +185,13 @@
    "casos": 0
   },
   {
+   "arquivo": "e2e/helpers/viewports.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 25,
+   "testa": [],
+   "casos": 0
+  },
+  {
    "arquivo": "e2e/livemap-route.e2e.ts",
    "tipo": "e2e (playwright)",
    "linhas": 140,
@@ -290,6 +297,20 @@
    "linhas": 93,
    "testa": [],
    "casos": 9
+  },
+  {
+   "arquivo": "e2e/tablet-shell.e2e.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 150,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "e2e/visual-navegacao.e2e.ts",
+   "tipo": "e2e (playwright)",
+   "linhas": 120,
+   "testa": [],
+   "casos": 1
   },
   {
    "arquivo": "e2e/visual.e2e.ts",
@@ -1270,11 +1291,11 @@
   {
    "arquivo": "src/components/layout/__tests__/preferencias-menu.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 55,
+   "linhas": 66,
    "testa": [
     "src/components/layout/preferencias-menu.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/components/layout/__tests__/saida-protegida.test.tsx",
@@ -1322,13 +1343,13 @@
   {
    "arquivo": "src/components/layout/__tests__/Sidebar.persistencia.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 63,
+   "linhas": 84,
    "testa": [
     "src/components/layout/Sidebar.tsx",
     "src/components/layout/preferencias-menu.ts",
     "src/components/ui/tooltip.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/layout/__tests__/tituloDaPagina.test.ts",
