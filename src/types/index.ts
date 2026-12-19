@@ -1,41 +1,73 @@
 import type { Database } from '@/integrations/supabase/types';
 
-export interface Order {
-  id: string;
-  lalamoveId: string;
-  internalOrderId?: string;
-  status: OrderStatus;
-  pickupAddress: string;
-  deliveryAddress: string;
-  customerName: string;
-  customerPhone: string;
-  scheduledAt: Date;
-  estimatedDelivery?: Date;
-  actualDelivery?: Date;
-  driverId?: string;
-  /** `drivers.lalamove_id`: o único identificador que a Lalamove e a UAPI aceitam. */
-  driverLalamoveId?: string;
-  driverName?: string;
-  driverPhone?: string;
-  vehicleType: VehicleType;
-  totalCost: number;
-  currency: string;
-  tags: string[];
-  /** `lalamove_orders.supplier_contact`: telefone do fornecedor para aviso manual. */
-  supplierContact?: string;
-  /** `lalamove_orders.auto_notify_supplier`: aviso de parada ao fornecedor e automatico. */
-  autoNotifySupplier?: boolean;
-  /** `lalamove_orders.stalled_threshold_minutes`: limiar configurado de parada. */
-  stalledThresholdMinutes?: number;
-  route_deviation_threshold_minutes?: number;
-  /** `lalamove_orders.requires_pod`: o pedido exige comprovante fotografico de entrega. */
-  requiresPod?: boolean;
-  /** `lalamove_orders.pod_received`: o comprovante ja foi recebido. */
-  podReceived?: boolean;
-  shareLink?: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
+// Etapa 228: Order/Driver/Alert vem do schema gerado do banco, nao de interface escrita a mao.
+// Cada campo e obrigado a existir como coluna (snake_case -> camelCase) na tabela: renomear,
+// remover ou trocar o tipo de uma coluna no banco quebra `tsc` aqui, e nao em producao.
+type LinhaBanco<T extends keyof Database['public']['Tables']> =
+  Database['public']['Tables'][T]['Row'];
+
+type CamelCase<S extends string> = S extends `${infer Inicio}_${infer Resto}`
+  ? `${Inicio}${Capitalize<CamelCase<Resto>>}`
+  : S;
+
+type ColunasCamel<Row> = { [K in keyof Row as CamelCase<K & string>]: Row[K] };
+
+// Coluna anulavel no banco vira campo opcional no app (o front testa `?`/`undefined`).
+type NulosComoOpcionais<T> = {
+  [K in keyof T as null extends T[K] ? never : K]: T[K];
+} & {
+  [K in keyof T as null extends T[K] ? K : never]?: Exclude<T[K], null>;
+};
+
+type DerivarDoBanco<
+  Tabela extends keyof Database['public']['Tables'],
+  Campos extends keyof ColunasCamel<LinhaBanco<Tabela>>,
+  Sobrescritas extends Partial<Record<Campos, unknown>> = Record<never, never>,
+> = Omit<NulosComoOpcionais<Pick<ColunasCamel<LinhaBanco<Tabela>>, Campos>>, keyof Sobrescritas> &
+  Sobrescritas;
+
+export type Order = DerivarDoBanco<
+  'lalamove_orders',
+  | 'id'
+  | 'lalamoveId'
+  | 'internalOrderId'
+  | 'status'
+  | 'pickupAddress'
+  | 'deliveryAddress'
+  | 'customerName'
+  | 'customerPhone'
+  | 'scheduledAt'
+  | 'estimatedDelivery'
+  | 'actualDelivery'
+  | 'driverId'
+  | 'driverLalamoveId'
+  | 'driverName'
+  | 'driverPhone'
+  | 'vehicleType'
+  | 'totalCost'
+  | 'currency'
+  | 'tags'
+  | 'supplierContact'
+  | 'autoNotifySupplier'
+  | 'stalledThresholdMinutes'
+  | 'routeDeviationThresholdMinutes'
+  | 'requiresPod'
+  | 'podReceived'
+  | 'shareLink'
+  | 'createdAt'
+  | 'updatedAt',
+  {
+    /** `timestamptz` no banco chega como string ISO; no dominio e Date. */
+    scheduledAt: Date;
+    estimatedDelivery?: Date;
+    actualDelivery?: Date;
+    customerPhone: string;
+    /** `lalamove_orders.tags` aceita null no banco; o app sempre trata como lista. */
+    tags: string[];
+    createdAt: Date;
+    updatedAt: Date;
+  }
+>;
 
 // Etapa 176: enums da entidade vem do schema gerado (fonte unica). Antes eram uniões
 // manuais: qualquer valor novo no banco ficava de fora destes tipos sem aviso.
@@ -45,23 +77,36 @@ export type OrderStatus = Enums['order_status'];
 
 export type VehicleType = Enums['vehicle_type'];
 
-export interface Driver {
-  id: string;
-  lalamoveId: string;
-  name: string;
-  phone: string;
-  photoUrl?: string;
-  vehicleType: VehicleType;
-  vehiclePlate: string;
-  riskScore: number;
-  status: DriverStatus;
-  totalDeliveries: number;
-  completedDeliveries: number;
-  rating: number;
+export type Driver = DerivarDoBanco<
+  'drivers',
+  | 'id'
+  | 'lalamoveId'
+  | 'name'
+  | 'phone'
+  | 'photoUrl'
+  | 'vehicleType'
+  | 'vehiclePlate'
+  | 'riskScore'
+  | 'status'
+  | 'totalDeliveries'
+  | 'completedDeliveries'
+  | 'rating'
+  | 'lastActiveAt'
+  | 'createdAt',
+  {
+    lalamoveId: string;
+    phone: string;
+    vehiclePlate: string;
+    riskScore: number;
+    totalDeliveries: number;
+    completedDeliveries: number;
+    rating: number;
+    lastActiveAt: Date;
+    createdAt: Date;
+  }
+> & {
   incidents: DriverIncident[];
-  lastActiveAt: Date;
-  createdAt: Date;
-}
+};
 
 export type DriverStatus = Enums['driver_status'];
 
@@ -101,18 +146,24 @@ export interface DriverApproval {
   approvalPriority?: ApprovalPriority;
 }
 
-export interface Alert {
-  id: string;
-  type: AlertType;
-  severity: AlertSeverity;
-  title: string;
-  message: string;
-  orderId?: string;
-  driverId?: string;
-  isRead: boolean;
-  createdAt: Date;
-  acknowledgedAt?: Date;
-}
+export type Alert = DerivarDoBanco<
+  'alerts',
+  | 'id'
+  | 'type'
+  | 'severity'
+  | 'title'
+  | 'message'
+  | 'orderId'
+  | 'driverId'
+  | 'isRead'
+  | 'createdAt'
+  | 'acknowledgedAt',
+  {
+    isRead: boolean;
+    createdAt: Date;
+    acknowledgedAt?: Date;
+  }
+>;
 
 // Espelha o enum `alert_type` do banco (src/integrations/supabase/types.ts). Antes era uma
 // lista local de 7 valores e ficou defasado: alertas reais de produção (MISSING_POD,
