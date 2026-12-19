@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "chore(migrations): ledger igual a producao e arquivos com o nome do ledger (#1647)",
    "fix(ci): tira baseline obsoleta de tipos e tipo da view driver_stats_cache (item 785) (#1652)",
    "chore(lint): trava max-len de 400 caracteres em src (item 227) (#1657)",
    "chore(estilo): reformatar as 18 linhas com 400+ caracteres em src (item 227) (#1656)",
-   "fix(e2e): novo pedido percorre os 4 passos do wizard antes de cotar (#1654)",
-   "fix(edge): usa WebCrypto nativo no webhook em vez do std/crypto com wasm (#1653)"
+   "fix(e2e): novo pedido percorre os 4 passos do wizard antes de cotar (#1654)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

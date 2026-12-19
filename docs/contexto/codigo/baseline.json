@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "92a853563aee681ecf57ccddef49ad00fc83f6be",
+  "commit": "e5547f0f9b2bb89e48411d9ef216011382b80808",
   "branch": "main",
-  "data_commit": "2026-12-19T18:19:53-03:00",
+  "data_commit": "2026-12-19T18:20:09-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "e5547f0",
+    "data": "2026-12-19",
+    "assunto": "chore(migrations): ledger igual a producao e arquivos com o nome do ledger (#1647)"
+   },
    {
     "sha": "92a8535",
     "data": "2026-12-19",
@@ -126,14 +131,9 @@
     "sha": "1d2a7e8",
     "data": "2026-12-19",
     "assunto": "fix(ux): cabecalho sem colapso do titulo e idioma completo so acima de 1700px (item 494) (#1621)"
-   },
-   {
-    "sha": "c9a8a5c",
-    "data": "2026-12-19",
-    "assunto": "feat(ci): matriz edge x tabela passa a listar RPCs, from em variavel e SQL cru (item 711) (#1622)"
    }
   ],
-  "arquivos_mudados_7d": 2264,
+  "arquivos_mudados_7d": 2267,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "inventario/estado/rotas.json",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "pasta": "supabase/functions/geo-gateway",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",

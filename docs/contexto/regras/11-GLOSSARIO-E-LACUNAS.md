@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `92a853563a` · branch `main` · 2026-12-19 21:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e5547f0f9b` · branch `main` · 2026-12-19 21:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)

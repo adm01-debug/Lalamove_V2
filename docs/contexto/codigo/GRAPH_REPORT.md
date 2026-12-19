@@ -1,7 +1,7 @@
 # Graph Report - Lalamove_V2  (2026-12-19)
 
 ## Corpus Check
-- 2157 files · ~1,831,136 words
+- 2157 files · ~1,831,192 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 25 file(s) not represented in the graph (top: .csv 8, .toml 5, (none) 5)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `92a85356`
+- Built from commit: `e5547f0f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -555,7 +555,7 @@
 - 20260715180622_1da937b3-8707-4e64-8c34-e3d0f788792f.sql
 - public.lalamove_order_replacements
 - 20260723131806_a3854e60-0935-4d4c-be8a-51b57157d413.sql
-- 20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql
+- 20260813125422_795480be_mcp_helpers_2.sql
 - 20261123160000_job_queue_processing_log.sql
 - public.get_cron_jobs_status
 - auth.users
@@ -2941,7 +2941,7 @@ Nodes (5): idx_order_replacements_new_id, idx_order_replacements_order_id, idx_o
 Cohesion: 0.60
 Nodes (5): idx_lalamove_rate_limits_created, idx_lalamove_rate_limits_endpoint_created, idx_lalamove_rate_limits_errors, idx_lalamove_rate_limits_low_remaining, public.lalamove_rate_limits
 
-### Community 540 - "20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+### Community 540 - "20260813125422_795480be_mcp_helpers_2.sql"
 Cohesion: 0.40
 Nodes (4): public.can_run_db_diagnostics(), public.mcp_diagnostics_grants, public.update_updated_at_column, trg_mcp_diagnostics_grants_updated_at
 

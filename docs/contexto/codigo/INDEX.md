@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `92a853563aee681ecf57ccddef49ad00fc83f6be` (2026-12-19T18:19:53-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `e5547f0f9b2bb89e48411d9ef216011382b80808` (2026-12-19T18:20:09-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -328,15 +328,15 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14763 nós · 33736 arestas · 979 comunidades · grafo do commit `92a85356`
+- 14763 nós · 33736 arestas · 979 comunidades · grafo do commit `e5547f0f`
 - comunidades maiores: lucide-react (216), cn (206), icones-lucide.tsx (197), vitest (195), contract.ts (174), @tanstack/react-query (173), react (167), EvaluationsPage.tsx (141), App.tsx (128), ref_node_fs (126), ref_node_url (122), DashboardRedesigned.tsx (119)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (182)
-- inventario/estado/rotas.json (42)
+- inventario/estado/rotas.json (41)
 - supabase/functions/lalamove-api/index.ts (21)
-- supabase/migrations-ledger.txt (20)
+- supabase/migrations-ledger.txt (21)
 - src/components/layout/AppLayout.tsx (14)
 - src/components/layout/Sidebar.tsx (13)
 - src/components/layout/Header.tsx (12)
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-19 `e5547f0` chore(migrations): ledger igual a producao e arquivos com o nome do ledger (#1647)
 - 2026-12-19 `92a8535` fix(ci): tira baseline obsoleta de tipos e tipo da view driver_stats_cache (item 785) (#1652)
 - 2026-12-19 `95405ed` chore(lint): trava max-len de 400 caracteres em src (item 227) (#1657)
 - 2026-12-19 `a6523e7` chore(estilo): reformatar as 18 linhas com 400+ caracteres em src (item 227) (#1656)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-19 `7e550eb` chore(migrations): aposenta duplicata 20250102000001_saved_filters (item 703 / AT-21) (#1620)
 - 2026-12-19 `bdce65b` docs(inventario): fecha itens 118 e 869 com evidencia (etapa 153 e guarda da CI) (#1643)
 - 2026-12-19 `7607241` docs(planos): data status do plano frontend em 184/190 e ordena a tabela (item 75) (#1639)
-- 2026-12-19 `0688359` chore(docs): registra preco oficial Mapbox e PR #1635 no item 50 do itens.csv (#1636)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

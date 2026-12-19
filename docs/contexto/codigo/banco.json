@@ -8602,7 +8602,7 @@
    ],
    "indices": [],
    "fks": [],
-   "criada_em": "20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql",
+   "criada_em": "20260813125422_795480be_mcp_helpers_2.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [

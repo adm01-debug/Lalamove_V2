@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `92a853563a` · branch `main` · 2026-12-19 21:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e5547f0f9b` · branch `main` · 2026-12-19 21:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -618,12 +618,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_cron_jobs_health` | Acesso negado: requer papel de administrador | `supabase/migrations/20260711194632_e6def1eb-1b3c-487f-978f-b0774a8201af.sql` |
 | `get_contract_v1_sunset_readiness` | Acesso negado: requer papel de administrador | `supabase/migrations/20260712194831_1bd67c8e-482f-4a15-abfc-6f3986b33611.sql` |
 | `acknowledge_alert` | Acesso negado | `supabase/migrations/20260712221144_f9eda2dc-4805-4cce-b99b-e3d2826ca6cb.sql` |
-| `mcp_introspect` | Acesso negado: requer papel admin ou concessão de diagnóstico | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
-| `mcp_introspect` | Schema não permitido: % | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
-| `mcp_introspect` | Parâmetro "table" obrigatório | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
-| `mcp_introspect` | Parâmetro "table" obrigatório | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
-| `mcp_introspect` | Parâmetros "table" e "column" obrigatórios | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
-| `mcp_introspect` | Operação não permitida: % | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
+| `mcp_introspect` | Acesso negado: requer papel admin ou concessão de diagnóstico | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
+| `mcp_introspect` | Schema não permitido: % | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
+| `mcp_introspect` | Parâmetro "table" obrigatório | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
+| `mcp_introspect` | Parâmetro "table" obrigatório | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
+| `mcp_introspect` | Parâmetros "table" e "column" obrigatórios | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
+| `mcp_introspect` | Operação não permitida: % | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
 | `invoke_edge` | invoke_edge: nome de funcao invalido: % | `supabase/migrations/20261128150000_cron_invoke_edge_vault.sql` |
 | `get_cron_jobs_status` | get_cron_jobs_status: acesso restrito a administradores | `supabase/migrations/20261128150000_cron_invoke_edge_vault.sql` |
 | `refresh_cache_view` | Acesso negado: refresh de cache requer papel manager ou admin | `supabase/migrations/20261128210000_refresh_cache_view_guarda_papel.sql` |
@@ -2744,7 +2744,7 @@ _nenhum item encontrado_
 | `delivery_contact` | `supabase/functions/send-notification/index.ts` |
 | `string` | `supabase/functions/send-notification/recipients.ts` |
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
-| `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
+| `admin` | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
 
 ## K. Testes como especificação (4298 testes em 532 arquivos — nomes completos em `context.json`)
 

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "92a853563aee681ecf57ccddef49ad00fc83f6be",
+  "sha": "e5547f0f9b2bb89e48411d9ef216011382b80808",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 21:20 UTC",
+  "generated_at": "2026-12-19 21:21 UTC",
   "files_total": 2198,
   "code_files": 1927,
-  "code_lines": 261983
+  "code_lines": 261991
  },
  "version": "1.3.2",
- "facts_hash": "461737b86246649f",
+ "facts_hash": "c6ed0de46a965a2a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -4708,53 +4708,53 @@
       "type": "uuid NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+      "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
      },
      {
       "name": "user_id",
       "type": "uuid NOT NULL UNIQUE",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+      "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
      },
      {
       "name": "purpose",
       "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+      "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
      },
      {
       "name": "is_active",
       "type": "boolean NOT NULL DEFAULT true",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+      "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
      },
      {
       "name": "granted_by",
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+      "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
      },
      {
       "name": "created_at",
       "type": "timestamp with time zone NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+      "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
      },
      {
       "name": "updated_at",
       "type": "timestamp with time zone NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+      "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql",
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql",
     "comment": "Grants de acesso a diagnosticos via MCP (query_telemetry).",
     "origin": "migration"
    },
@@ -8457,7 +8457,7 @@
     "mode": "permissive",
     "using": "public.has_role(auth.uid(), 'admin')",
     "check": "public.has_role(auth.uid(), 'admin')",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "name": "Service role full access user_roles",
@@ -9694,7 +9694,7 @@
     "function": "update_updated_at_column",
     "condition": "",
     "each": "row",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "name": "trigger_update_job_queue_updated_at",
@@ -10706,7 +10706,7 @@
     "args": "p_operation text, p_params jsonb DEFAULT '{}'::jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql",
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_schema text := COALESCE(NULLIF(p_params->>'schema',''), 'public'); v_table text := NULLIF(p_params->>'table',''); v_column text := NULLIF(p_params->>'column',''); v_filter text := NULLIF(p_params->>'filter',''); v_limit int := LEAST(GREATEST(COALESCE((p_params->>'limit')::int, 20), 1), 200); v_result jsonb; BEGIN IF NOT public.can_run_db_diagnostics(auth.uid()) THEN RAISE EXCEPTION 'Acesso negado: requer papel admin ou concessão de diagnóstico' USING ERRCODE = '42501'; END IF; IF v_schema NOT IN ('public') THEN RAISE EXCEPTION 'Schema não permitido: %', v_schema USING ERRCODE = '42501'; END IF; IF p_operation = 'connection_info' THEN SELECT jsonb_build_object( 'database', current_d …",
@@ -10745,7 +10745,7 @@
     "args": "_user_id uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql",
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql",
     "security_definer": true,
     "search_path": true,
     "body": "SELECT _user_id IS NOT NULL AND _user_id = auth.uid() AND ( public.has_role(_user_id, 'admin') OR EXISTS ( SELECT 1 FROM public.mcp_diagnostics_grants g WHERE g.user_id = _user_id AND g.is_active = true ) );",
@@ -14345,9 +14345,9 @@
    "supabase/migrations/20260723174804_fdc57530-908c-4784-9758-01d59f616f3b.sql",
    "supabase/migrations/20260726162225_ee473b1b-27ac-43c6-9548-ad89eede55d5.sql",
    "supabase/migrations/20260726183530_dba04ac0-388f-4e70-972f-15110f056791.sql",
-   "supabase/migrations/20260813124905_c5b09dca-c763-4783-a303-91433b536b1c.sql",
-   "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql",
-   "supabase/migrations/20260813143344_cc47eddb-ab94-4fd2-88c4-c1b0c4e9c1c0.sql",
+   "supabase/migrations/20260813124905_c5b09dca_mcp_helpers_baseline.sql",
+   "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql",
+   "supabase/migrations/20260813143344_cc47eddb_mcp_helpers_3.sql",
    "supabase/migrations/20260821130000_baseline_migracao_lovable_iecgydon.sql",
    "supabase/migrations/20260828000001_seed_fix_rls.sql",
    "supabase/migrations/20260828000002_dashboard_fixes.sql",
@@ -16344,7 +16344,7 @@
     "object": "mcp_introspect",
     "objkind": "function",
     "roles": "PUBLIC",
-    "src": "supabase/migrations/20260813124905_c5b09dca-c763-4783-a303-91433b536b1c.sql"
+    "src": "supabase/migrations/20260813124905_c5b09dca_mcp_helpers_baseline.sql"
    },
    {
     "kind": "revoke",
@@ -16352,7 +16352,7 @@
     "object": "mcp_introspect",
     "objkind": "function",
     "roles": "anon",
-    "src": "supabase/migrations/20260813124905_c5b09dca-c763-4783-a303-91433b536b1c.sql"
+    "src": "supabase/migrations/20260813124905_c5b09dca_mcp_helpers_baseline.sql"
    },
    {
     "kind": "grant",
@@ -16360,7 +16360,7 @@
     "object": "mcp_introspect",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/migrations/20260813124905_c5b09dca-c763-4783-a303-91433b536b1c.sql"
+    "src": "supabase/migrations/20260813124905_c5b09dca_mcp_helpers_baseline.sql"
    },
    {
     "kind": "grant",
@@ -16368,7 +16368,7 @@
     "object": "mcp_introspect",
     "objkind": "function",
     "roles": "service_role",
-    "src": "supabase/migrations/20260813124905_c5b09dca-c763-4783-a303-91433b536b1c.sql"
+    "src": "supabase/migrations/20260813124905_c5b09dca_mcp_helpers_baseline.sql"
    },
    {
     "kind": "grant",
@@ -16376,7 +16376,7 @@
     "object": "mcp_diagnostics_grants",
     "objkind": "table",
     "roles": "authenticated",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "kind": "grant",
@@ -16384,7 +16384,7 @@
     "object": "mcp_diagnostics_grants",
     "objkind": "table",
     "roles": "service_role",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "kind": "revoke",
@@ -16392,7 +16392,7 @@
     "object": "can_run_db_diagnostics",
     "objkind": "function",
     "roles": "PUBLIC",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "kind": "revoke",
@@ -16400,7 +16400,7 @@
     "object": "can_run_db_diagnostics",
     "objkind": "function",
     "roles": "anon",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "kind": "grant",
@@ -16408,7 +16408,7 @@
     "object": "can_run_db_diagnostics",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "kind": "grant",
@@ -16416,7 +16416,23 @@
     "object": "can_run_db_diagnostics",
     "objkind": "function",
     "roles": "service_role",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mcp_introspect",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "can_run_db_diagnostics",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "kind": "grant",
@@ -18886,32 +18902,32 @@
    {
     "function": "mcp_introspect",
     "msg": "Acesso negado: requer papel admin ou concessão de diagnóstico",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "function": "mcp_introspect",
     "msg": "Schema não permitido: %",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "function": "mcp_introspect",
     "msg": "Parâmetro \"table\" obrigatório",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "function": "mcp_introspect",
     "msg": "Parâmetro \"table\" obrigatório",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "function": "mcp_introspect",
     "msg": "Parâmetros \"table\" e \"column\" obrigatórios",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "function": "mcp_introspect",
     "msg": "Operação não permitida: %",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "function": "invoke_edge",
@@ -25353,7 +25369,7 @@
   {
    "module": "supabase/migrations",
    "files": 340,
-   "lines": 23007,
+   "lines": 23015,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -32427,7 +32443,7 @@
     "value": "service_role"
    },
    {
-    "file": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql",
+    "file": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql",
     "value": "admin"
    }
   ],
@@ -34641,11 +34657,11 @@
     "text": "INTO sync_record FROM bitrix24_sync WHERE order_id = NEW.id LIMIT 1;"
    },
    {
-    "file": "supabase/migrations/20260813124905_c5b09dca-c763-4783-a303-91433b536b1c.sql",
+    "file": "supabase/migrations/20260813124905_c5b09dca_mcp_helpers_baseline.sql",
     "text": ") > 1 LIMIT 50) t;"
    },
    {
-    "file": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql",
+    "file": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql",
     "text": ") > 1 LIMIT 50) t;"
    },
    {
@@ -65138,7 +65154,7 @@
     "mode": "permissive",
     "using": "public.has_role(auth.uid(), 'admin')",
     "check": "public.has_role(auth.uid(), 'admin')",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "name": "Service role full access user_roles",
@@ -66375,7 +66391,7 @@
     "function": "update_updated_at_column",
     "condition": "",
     "each": "row",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "name": "trigger_update_job_queue_updated_at",
@@ -67387,7 +67403,7 @@
     "args": "p_operation text, p_params jsonb DEFAULT '{}'::jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql",
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_schema text := COALESCE(NULLIF(p_params->>'schema',''), 'public'); v_table text := NULLIF(p_params->>'table',''); v_column text := NULLIF(p_params->>'column',''); v_filter text := NULLIF(p_params->>'filter',''); v_limit int := LEAST(GREATEST(COALESCE((p_params->>'limit')::int, 20), 1), 200); v_result jsonb; BEGIN IF NOT public.can_run_db_diagnostics(auth.uid()) THEN RAISE EXCEPTION 'Acesso negado: requer papel admin ou concessão de diagnóstico' USING ERRCODE = '42501'; END IF; IF v_schema NOT IN ('public') THEN RAISE EXCEPTION 'Schema não permitido: %', v_schema USING ERRCODE = '42501'; END IF; IF p_operation = 'connection_info' THEN SELECT jsonb_build_object( 'database', current_d …",
@@ -67426,7 +67442,7 @@
     "args": "_user_id uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql",
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql",
     "security_definer": true,
     "search_path": true,
     "body": "SELECT _user_id IS NOT NULL AND _user_id = auth.uid() AND ( public.has_role(_user_id, 'admin') OR EXISTS ( SELECT 1 FROM public.mcp_diagnostics_grants g WHERE g.user_id = _user_id AND g.is_active = true ) );",
@@ -68651,32 +68667,32 @@
    {
     "function": "mcp_introspect",
     "msg": "Acesso negado: requer papel admin ou concessão de diagnóstico",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "function": "mcp_introspect",
     "msg": "Schema não permitido: %",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "function": "mcp_introspect",
     "msg": "Parâmetro \"table\" obrigatório",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "function": "mcp_introspect",
     "msg": "Parâmetro \"table\" obrigatório",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "function": "mcp_introspect",
     "msg": "Parâmetros \"table\" e \"column\" obrigatórios",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "function": "mcp_introspect",
     "msg": "Operação não permitida: %",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "function": "invoke_edge",
@@ -71985,8 +72001,8 @@
    "supabase/migrations/20260723174521_e57bfc01-fd6e-45e2-b2bb-a4464a64c800.sql",
    "supabase/migrations/20260723174804_fdc57530-908c-4784-9758-01d59f616f3b.sql",
    "supabase/migrations/20260726162225_ee473b1b-27ac-43c6-9548-ad89eede55d5.sql",
-   "supabase/migrations/20260813124905_c5b09dca-c763-4783-a303-91433b536b1c.sql",
-   "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql",
+   "supabase/migrations/20260813124905_c5b09dca_mcp_helpers_baseline.sql",
+   "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql",
    "supabase/migrations/20260828000001_seed_fix_rls.sql",
    "supabase/migrations/20260828000002_dashboard_fixes.sql",
    "supabase/migrations/20260828000003_comprehensive_rls_fix.sql",
@@ -73905,7 +73921,7 @@
     "object": "mcp_introspect",
     "objkind": "function",
     "roles": "PUBLIC",
-    "src": "supabase/migrations/20260813124905_c5b09dca-c763-4783-a303-91433b536b1c.sql"
+    "src": "supabase/migrations/20260813124905_c5b09dca_mcp_helpers_baseline.sql"
    },
    {
     "kind": "revoke",
@@ -73913,7 +73929,7 @@
     "object": "mcp_introspect",
     "objkind": "function",
     "roles": "anon",
-    "src": "supabase/migrations/20260813124905_c5b09dca-c763-4783-a303-91433b536b1c.sql"
+    "src": "supabase/migrations/20260813124905_c5b09dca_mcp_helpers_baseline.sql"
    },
    {
     "kind": "grant",
@@ -73921,7 +73937,7 @@
     "object": "mcp_introspect",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/migrations/20260813124905_c5b09dca-c763-4783-a303-91433b536b1c.sql"
+    "src": "supabase/migrations/20260813124905_c5b09dca_mcp_helpers_baseline.sql"
    },
    {
     "kind": "grant",
@@ -73929,7 +73945,7 @@
     "object": "mcp_introspect",
     "objkind": "function",
     "roles": "service_role",
-    "src": "supabase/migrations/20260813124905_c5b09dca-c763-4783-a303-91433b536b1c.sql"
+    "src": "supabase/migrations/20260813124905_c5b09dca_mcp_helpers_baseline.sql"
    },
    {
     "kind": "grant",
@@ -73937,7 +73953,7 @@
     "object": "mcp_diagnostics_grants",
     "objkind": "table",
     "roles": "authenticated",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "kind": "grant",
@@ -73945,7 +73961,7 @@
     "object": "mcp_diagnostics_grants",
     "objkind": "table",
     "roles": "service_role",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "kind": "revoke",
@@ -73953,7 +73969,7 @@
     "object": "can_run_db_diagnostics",
     "objkind": "function",
     "roles": "PUBLIC",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "kind": "revoke",
@@ -73961,7 +73977,7 @@
     "object": "can_run_db_diagnostics",
     "objkind": "function",
     "roles": "anon",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "kind": "grant",
@@ -73969,7 +73985,7 @@
     "object": "can_run_db_diagnostics",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "kind": "grant",
@@ -73977,7 +73993,23 @@
     "object": "can_run_db_diagnostics",
     "objkind": "function",
     "roles": "service_role",
-    "src": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql"
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mcp_introspect",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "can_run_db_diagnostics",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
    },
    {
     "kind": "grant",
@@ -118249,17 +118281,17 @@
    "path": "supabase/migrations/20260726183530_dba04ac0-388f-4e70-972f-15110f056791.sql",
    "lines": 32
   },
-  "supabase/migrations/20260813124905_c5b09dca-c763-4783-a303-91433b536b1c.sql": {
-   "path": "supabase/migrations/20260813124905_c5b09dca-c763-4783-a303-91433b536b1c.sql",
+  "supabase/migrations/20260813124905_c5b09dca_mcp_helpers_baseline.sql": {
+   "path": "supabase/migrations/20260813124905_c5b09dca_mcp_helpers_baseline.sql",
    "lines": 219,
    "rule_comments": [
     ") > 1 LIMIT 50) t;"
    ],
    "uses_service_role": true
   },
-  "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql": {
-   "path": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql",
-   "lines": 263,
+  "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql": {
+   "path": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql",
+   "lines": 271,
    "role_checks": [
     "admin"
    ],
@@ -118268,8 +118300,8 @@
    ],
    "uses_service_role": true
   },
-  "supabase/migrations/20260813143344_cc47eddb-ab94-4fd2-88c4-c1b0c4e9c1c0.sql": {
-   "path": "supabase/migrations/20260813143344_cc47eddb-ab94-4fd2-88c4-c1b0c4e9c1c0.sql",
+  "supabase/migrations/20260813143344_cc47eddb_mcp_helpers_3.sql": {
+   "path": "supabase/migrations/20260813143344_cc47eddb_mcp_helpers_3.sql",
    "lines": 22
   },
   "supabase/migrations/20260821130000_baseline_migracao_lovable_iecgydon.sql": {
@@ -119428,10 +119460,24 @@
   }
  },
  "git": {
-  "sha": "92a853563aee681ecf57ccddef49ad00fc83f6be",
+  "sha": "e5547f0f9b2bb89e48411d9ef216011382b80808",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "e5547f0",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "chore(migrations): ledger igual a producao e arquivos com o nome do ledger (#1647)",
+    "files": [
+     "scripts/ci/migration-data-futura-baseline.json",
+     "scripts/ci/migrations-least-privilege-baseline.json",
+     "supabase/migrations-ledger.txt",
+     "supabase/migrations/20260813124905_c5b09dca_mcp_helpers_baseline.sql",
+     "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql",
+     "supabase/migrations/20260813143344_cc47eddb_mcp_helpers_3.sql"
+    ]
+   },
    {
     "sha": "92a8535",
     "date": "2026-12-19",
@@ -120096,21 +120142,12 @@
      "package.json",
      "scripts/ci/eslint-baseline.json"
     ]
-   },
-   {
-    "sha": "7133628",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): encerra itens 446 (FE-136) e 871 (H-CI-03) com prova (#1616)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    24
+    23
    ],
    [
     ".github/workflows/ci.yml",
