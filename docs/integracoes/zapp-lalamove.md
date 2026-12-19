@@ -29,6 +29,15 @@ o que é do Lalamove não vira "só mais uma tela" no Zapp.
   `Authorization: Bearer zik_…` — implementado em `_shared/channels/zapp.ts` (`:289`, `:310`).
   O cliente manda `client_message_id` (UUID, obrigatório), `correlation`
   (`source`, `order_id`, `event`, `role`, `recipient_ref`) e `expires_at`.
+  (`source`, `order_id`, `event`, `role`, `recipient_ref`) e `expires_at`.
+
+  O canal `zapp.ts` tambem implementa o resto da superficie de envio do contrato no
+  transporte direto: `sendLocation` (`/messages/send-location`), `sendContact`
+  (`/messages/send-contact`), `sendChoice` (`/messages/send-choice`) e as leituras
+  `getMessage` (`GET /messages/{id}`) e `health` (`GET /health`), com validacao local
+  dos limites do YAML. Pela porta unica (`external-send-message`), que so transporta
+  texto e midia por URL, esses metodos devolvem `unsupported_by_port` — nao existe
+  caminho alternativo.
 - Resposta aceita: `202 {message_id, status:'queued'}`; erro com código estável
   (`invalid_number`, `instance_unavailable`, `rate_limited`, `recipient_blocked`,
   `receipt_unconfirmed`, `provider_rejected`, `media_invalid`) — o mapa
