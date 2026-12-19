@@ -1,7 +1,7 @@
 // Testes do gate de assinatura HMAC do webhook (fail-closed).
 // Rodam in-memory (só WebCrypto local, sem rede). Executados no job contract-tests do CI.
-import { assertEquals } from "https://deno.land/std@0.190.0/testing/asserts.ts";
-import { encode } from "https://deno.land/std@0.190.0/encoding/hex.ts";
+import { assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
+import { encodeHex } from "https://deno.land/std@0.224.0/encoding/hex.ts";
 import { timingSafeEqual, validateHmacSignature, classifySignatureFailure } from "./security.ts";
 
 const SECRET = "test-secret-abc123";
@@ -12,7 +12,7 @@ async function sign(body: string, secret: string): Promise<string> {
     "raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
   );
   const buf = await crypto.subtle.sign("HMAC", key, enc.encode(body));
-  return new TextDecoder().decode(encode(new Uint8Array(buf)));
+  return encodeHex(new Uint8Array(buf));
 }
 
 Deno.test("[HMAC] FAIL-CLOSED: secret ausente rejeita mesmo com assinatura válida presente", async () => {

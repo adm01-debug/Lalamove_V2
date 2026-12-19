@@ -1,4 +1,4 @@
-import { assertEquals } from "https://deno.land/std@0.190.0/testing/asserts.ts";
+import { assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import { RISK_CRITICAL_FROM, RISK_HIGH_FROM, RISK_MEDIUM_FROM, riskLevelFromScore } from "./risk.ts";
 
 // Trava os numeros que a UI tambem usa (src/lib/riskLevel.test.ts).

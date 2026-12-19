@@ -1,4 +1,4 @@
-import { assertEquals, assertRejects } from "https://deno.land/std@0.168.0/testing/asserts.ts";
+import { assertEquals, assertRejects } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import { callWithFailover, isFailoverWorthy } from "./failover.ts";
 import { GeoProviderError } from "./providers/types.ts";
 import type { GeoProvider, ProviderName, ProviderResult } from "./providers/types.ts";

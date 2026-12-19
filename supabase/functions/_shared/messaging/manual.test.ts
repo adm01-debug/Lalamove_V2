@@ -6,7 +6,7 @@
  * mandou. Estes testes usam o mesmo cliente fake dos testes do motor.
  */
 
-import { assertEquals } from "https://deno.land/std@0.190.0/testing/asserts.ts";
+import { assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import { sendManualDriverMessage, type ManualMessageSenders } from "./manual.ts";
 
 // deno-lint-ignore no-explicit-any

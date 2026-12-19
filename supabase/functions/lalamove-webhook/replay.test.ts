@@ -6,7 +6,7 @@
  * Nenhum caso aqui altera politica: todos fixam o comportamento que ja esta em
  * producao, para que uma edicao futura que mude o resultado apareca vermelha.
  */
-import { assertEquals, assertNotEquals } from "https://deno.land/std@0.190.0/testing/asserts.ts";
+import { assertEquals, assertNotEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import {
   RATE_LIMIT_MAX_REQUESTS,
   RATE_LIMIT_WINDOW_MS,

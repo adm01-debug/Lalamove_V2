@@ -25,8 +25,8 @@
  * O `serve()` roda no import, então a regra testável vive em `convert.ts`.
  */
 
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { logger } from "../_shared/logger.ts";
 import { DEFAULT_VERSION, jsonResponse } from "../_shared/contract.ts";
