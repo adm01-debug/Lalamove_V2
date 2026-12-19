@@ -572,16 +572,16 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "delivery_metrics_manager",
         "driver_stats_manager",
         "get_user_permissions",
+        "hourly_metrics_manager",
         "refresh_cache_view",
         "upsert_runtime_error"
       ],
       "tabelas": [
         "cache_refresh_log",
         "cache_status",
-        "delivery_metrics_cache",
-        "hourly_metrics_cache",
         "permissions",
         "role_permissions",
         "user_roles"
