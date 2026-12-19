@@ -734,8 +734,8 @@
   {
    "modulo": "components/layout",
    "arquivos": 24,
-   "testes": 27,
-   "linhas": 2825,
+   "testes": 28,
+   "linhas": 2840,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],

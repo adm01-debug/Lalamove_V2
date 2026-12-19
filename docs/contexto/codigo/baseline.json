@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "999b0284407033953119934e261ce775c2604c40",
+  "commit": "d042f76d2239ef757ea7cd18fc4ea9b86356bed7",
   "branch": "main",
-  "data_commit": "2026-12-19T00:53:11-03:00",
+  "data_commit": "2026-12-19T01:08:51-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "d042f76",
+    "data": "2026-12-19",
+    "assunto": "fix(a11y): foco volta ao botao do menu ao fechar a gaveta mobile (item 231) (#1580)"
+   },
    {
     "sha": "999b028",
     "data": "2026-12-19",
@@ -126,18 +131,13 @@
     "sha": "9f0be6a",
     "data": "2026-12-18",
     "assunto": "fix(infra): garante bit executavel dos hooks de git no clone (item 76) (#1555)"
-   },
-   {
-    "sha": "a0fbad6",
-    "data": "2026-12-18",
-    "assunto": "fix(seguranca): limita x-request-id do gateway a UUID (item 698) (#1553)"
    }
   ],
-  "arquivos_mudados_7d": 2228,
+  "arquivos_mudados_7d": 2229,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 156
+    "mudancas": 157
    },
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 123
+    "mudancas": 125
    },
    {
     "pasta": "src/components/orders",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 139
+    "mudancas": 140
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -234,12 +234,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
+    "arquivo": "src/components/layout/MobileSidebar.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/layout/MobileSidebar.tsx",
-    "mudancas": 9
+    "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/lalamove-uapi/index.ts",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2196,
-  "arquivos_codigo": 1538,
-  "linhas_codigo": 224640,
+  "arquivos_total": 2197,
+  "arquivos_codigo": 1539,
+  "linhas_codigo": 224761,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 618,
+  "testes": 619,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -543,8 +543,8 @@
    "linhas": 662
   },
   "src/components": {
-   "arquivos": 378,
-   "linhas": 47921
+   "arquivos": 379,
+   "linhas": 48042
   },
   "src/contracts": {
    "arquivos": 3,

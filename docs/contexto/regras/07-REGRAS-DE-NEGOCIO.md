@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `999b028440` · branch `main` · 2026-12-19 03:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d042f76d22` · branch `main` · 2026-12-19 04:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2721,7 +2721,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (4217 testes em 521 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4219 testes em 522 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3025,7 +3025,7 @@ _nenhum item encontrado_
 | `src/components/orders/orderDetail/aguardandoOperador.test.ts` | 5 | aguardandoOperador (etapa 115) · sem mensagens nenhuma nao sinaliza nada · ultima palavra do motorista sinaliza aguardando operador · depois que a operacao responde o aviso sai do pedido … |
 | `src/components/ui/__tests__/button-aschild.test.tsx` | 5 | Button asChild · mantém as classes do filho junto das do Button · executa o handler do Button e o do filho · entrega o ref no elemento renderizado, não no Slot … |
 | `src/components/ui/__tests__/icon-button.test.tsx` | 5 | IconButton · usa o label como nome acessivel do botao · repassa onClick ao botao · mostra o tooltip com o label ao focar, sem depender de TooltipProvider externo … |
-| … +221 linhas — lista completa em `context.json` | | |
+| … +222 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

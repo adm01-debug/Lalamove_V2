@@ -1093,7 +1093,7 @@
     "MobileSidebar"
    ],
    "export_default": null,
-   "linhas": 225,
+   "linhas": 240,
    "dominio": "components/layout",
    "hooks_locais": [
     "useOverlayRegistrado",

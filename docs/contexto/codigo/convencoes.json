@@ -21,7 +21,7 @@
    "src/services (7)"
   ],
   "testes": [
-   "co-localizado (__tests__) (269)",
+   "co-localizado (__tests__) (270)",
    "supabase/functions/<edge> (165)",
    "co-localizado (*.test) (73)"
   ],
@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(a11y): foco volta ao botao do menu ao fechar a gaveta mobile (item 231) (#1580)",
    "feat(ui): componente TruncateText com title nos textos que podem variar (item 591) (#1579)",
    "perf(dashboard): memoiza linha de pedido mobile e card de alerta (item 577) (#1578)",
    "docs(ci): corrige secrets reais e mapa de verify_jwt do deploy de edges (item 871) (#1576)",
-   "docs(auditoria): fecha itens 202, 213, 230 e 588 e redige dado real residual (#1575)",
-   "docs(auditoria): fecha itens ja resolvidos na main e sincroniza o checklist de seguranca (#1573)"
+   "docs(auditoria): fecha itens 202, 213, 230 e 588 e redige dado real residual (#1575)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
