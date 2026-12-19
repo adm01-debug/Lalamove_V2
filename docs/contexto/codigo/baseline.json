@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "d042f76d2239ef757ea7cd18fc4ea9b86356bed7",
+  "commit": "4454f396b97f4790e7cb82db4c194d4e834a939b",
   "branch": "main",
-  "data_commit": "2026-12-19T01:08:51-03:00",
+  "data_commit": "2026-12-19T01:43:30-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "4454f39",
+    "data": "2026-12-19",
+    "assunto": "test(estados): cobre carregando, erro e vazio no mapa ao vivo e no painel (item 454) (#1585)"
+   },
+   {
+    "sha": "6c1546d",
+    "data": "2026-12-19",
+    "assunto": "docs(auditoria): fecha item 57 ja corrigido no #1069 (#1584)"
+   },
+   {
+    "sha": "235cf6a",
+    "data": "2026-12-19",
+    "assunto": "docs(auditoria): realinha colunas dos itens 114, 231, 577 e 591 no CSV (#1583)"
+   },
+   {
+    "sha": "537f5b0",
+    "data": "2026-12-19",
+    "assunto": "docs(agentes): contagens de edges e e2e saem de comando, nao de numero fixo (item 114) (#1581)"
+   },
    {
     "sha": "d042f76",
     "data": "2026-12-19",
@@ -111,37 +131,17 @@
     "sha": "909fda3",
     "data": "2026-12-18",
     "assunto": "chore(ci): reajusta teto do bundle inicial para o medido na main + 1 KB (#1561)"
-   },
-   {
-    "sha": "5d994ee",
-    "data": "2026-12-18",
-    "assunto": "feat(navegacao): indicador de dados em segundo plano no cabecalho (UX-072) (#1554)"
-   },
-   {
-    "sha": "7931000",
-    "data": "2026-12-18",
-    "assunto": "feat(a11y): avisa abre em nova aba nos links externos do pedido (item 236 / UX-156) (#1557)"
-   },
-   {
-    "sha": "3c6fbb3",
-    "data": "2026-12-18",
-    "assunto": "fix(seguranca): valida estritamente as mensagens do canal entre abas (item 657) (#1544)"
-   },
-   {
-    "sha": "9f0be6a",
-    "data": "2026-12-18",
-    "assunto": "fix(infra): garante bit executavel dos hooks de git no clone (item 76) (#1555)"
    }
   ],
-  "arquivos_mudados_7d": 2229,
+  "arquivos_mudados_7d": 2227,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 157
+    "mudancas": 161
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 154
+    "mudancas": 152
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 125
+    "mudancas": 121
    },
    {
     "pasta": "src/components/orders",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 87
+    "mudancas": 86
    },
    {
     "pasta": "src/components/map",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "inventario/estado/rotas.json",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "pasta": "src/lib/__tests__",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 31
+    "mudancas": 33
    },
    {
     "pasta": "supabase/migrations-ledger.txt",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 140
+    "mudancas": 144
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -215,18 +215,14 @@
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "src/components/layout/Sidebar.tsx",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "src/components/layout/MobileBottomNav.tsx",
     "mudancas": 12
    },
    {
-    "arquivo": "src/routes/route-config.ts",
+    "arquivo": "src/components/layout/Sidebar.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/layout/MobileBottomNav.tsx",
     "mudancas": 11
    },
    {
@@ -234,12 +230,16 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/layout/MobileSidebar.tsx",
+    "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
+    "arquivo": "src/routes/route-config.ts",
     "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/layout/MobileSidebar.tsx",
+    "mudancas": 9
    },
    {
     "arquivo": "supabase/functions/lalamove-uapi/index.ts",
@@ -278,7 +278,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/ui/back-button.tsx",
+    "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 6
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/agentes/mapa-repo.md",
+    "arquivo": "scripts/restore-drill-stub.sql",
     "mudancas": 5
    },
    {
-    "arquivo": "scripts/restore-drill-stub.sql",
+    "arquivo": "src/components/orders/orderDetail/__tests__/orderDetailSections.test.tsx",
     "mudancas": 5
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2197,
   "arquivos_codigo": 1539,
-  "linhas_codigo": 224761,
+  "linhas_codigo": 224841,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -572,7 +572,7 @@
   },
   "src/pages": {
    "arquivos": 186,
-   "linhas": 33505
+   "linhas": 33585
   },
   "src/routes": {
    "arquivos": 6,

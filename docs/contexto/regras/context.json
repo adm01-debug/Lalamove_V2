@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d042f76d2239ef757ea7cd18fc4ea9b86356bed7",
+  "sha": "4454f396b97f4790e7cb82db4c194d4e834a939b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 04:09 UTC",
+  "generated_at": "2026-12-19 04:44 UTC",
   "files_total": 2163,
   "code_files": 1901,
-  "code_lines": 257471
+  "code_lines": 257551
  },
  "version": "1.3.2",
- "facts_hash": "a8860541fcdf57c1",
+ "facts_hash": "17cc9598e1330630",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -24793,7 +24793,7 @@
   {
    "module": "src/pages",
    "files": 186,
-   "lines": 33505,
+   "lines": 33585,
    "tables": [],
    "exports": [
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
@@ -55592,6 +55592,14 @@
     "name": "avisa qual area ficou sem dado quando uma consulta falha"
    },
    {
+    "file": "src/pages/__tests__/DashboardRedesigned.estados.test.tsx",
+    "name": "nao mostra esqueleto nem aviso quando todas as consultas vem vazias"
+   },
+   {
+    "file": "src/pages/__tests__/DashboardRedesigned.estados.test.tsx",
+    "name": "lista todas as areas afetadas quando todas as listas falham"
+   },
+   {
     "file": "src/pages/__tests__/DashboardRedesigned.swipeAlerta.test.ts",
     "name": "item 730 — swipe do alerta abre o item"
    },
@@ -55678,6 +55686,18 @@
    {
     "file": "src/pages/__tests__/LiveMapPage.test.tsx",
     "name": "mostra a lista vinda da fonte unica sem abrir consulta propria"
+   },
+   {
+    "file": "src/pages/__tests__/LiveMapPage.test.tsx",
+    "name": "enquanto a fonte nao responde mostra zero e o vazio, e atualiza quando chega o dado"
+   },
+   {
+    "file": "src/pages/__tests__/LiveMapPage.test.tsx",
+    "name": "mostra o vazio quando a fonte responde sem entregas ativas"
+   },
+   {
+    "file": "src/pages/__tests__/LiveMapPage.test.tsx",
+    "name": "mostra o aviso quando a atualizacao manual falha"
    },
    {
     "file": "src/pages/__tests__/NotFound.test.tsx",
@@ -102792,12 +102812,19 @@
   },
   "src/pages/__tests__/DashboardRedesigned.estados.test.tsx": {
    "path": "src/pages/__tests__/DashboardRedesigned.estados.test.tsx",
-   "lines": 92,
+   "lines": 120,
    "is_test": true,
+   "errors": [
+    ")).toBeNull();\n    expect(screen.getByRole(",
+    ");\n    expect(banner.textContent).toContain(",
+    ");\n    expect(banner.textContent).toMatch(/alerta/i);\n    expect(banner.textContent).toMatch(/Não foi possível carregar/i);\n  });\n\n  it("
+   ],
    "tests": [
     "DashboardRedesigned — estados de carga (etapa 184)",
     "mostra o esqueleto enquanto qualquer consulta carrega",
-    "avisa qual area ficou sem dado quando uma consulta falha"
+    "avisa qual area ficou sem dado quando uma consulta falha",
+    "nao mostra esqueleto nem aviso quando todas as consultas vem vazias",
+    "lista todas as areas afetadas quando todas as listas falham"
    ]
   },
   "src/pages/__tests__/DashboardRedesigned.swipeAlerta.test.ts": {
@@ -102867,14 +102894,17 @@
   },
   "src/pages/__tests__/LiveMapPage.test.tsx": {
    "path": "src/pages/__tests__/LiveMapPage.test.tsx",
-   "lines": 85,
+   "lines": 137,
    "is_test": true,
    "rule_comments": [
     "* Etapa 229: a pagina do mapa nao pode ter consulta/canal proprios de `active_tracking`. */"
    ],
    "tests": [
     "LiveMapPage (etapa 229)",
-    "mostra a lista vinda da fonte unica sem abrir consulta propria"
+    "mostra a lista vinda da fonte unica sem abrir consulta propria",
+    "enquanto a fonte nao responde mostra zero e o vazio, e atualiza quando chega o dado",
+    "mostra o vazio quando a fonte responde sem entregas ativas",
+    "mostra o aviso quando a atualizacao manual falha"
    ]
   },
   "src/pages/__tests__/NotFound.test.tsx": {
@@ -118534,10 +118564,49 @@
   }
  },
  "git": {
-  "sha": "d042f76d2239ef757ea7cd18fc4ea9b86356bed7",
+  "sha": "4454f396b97f4790e7cb82db4c194d4e834a939b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "4454f39",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "test(estados): cobre carregando, erro e vazio no mapa ao vivo e no painel (item 454) (#1585)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "src/pages/__tests__/DashboardRedesigned.estados.test.tsx",
+     "src/pages/__tests__/LiveMapPage.test.tsx"
+    ]
+   },
+   {
+    "sha": "6c1546d",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): fecha item 57 ja corrigido no #1069 (#1584)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
+   {
+    "sha": "235cf6a",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): realinha colunas dos itens 114, 231, 577 e 591 no CSV (#1583)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
+   {
+    "sha": "537f5b0",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): contagens de edges e e2e saem de comando, nao de numero fixo (item 114) (#1581)",
+    "files": [
+     "docs/agentes/mapa-repo.md",
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
    {
     "sha": "d042f76",
     "date": "2026-12-19",
@@ -118885,94 +118954,12 @@
      "supabase/functions/lalamove-gateway/index.ts",
      "supabase/functions/lalamove-gateway/route.test.ts"
     ]
-   },
-   {
-    "sha": "b1dfe6a",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(navegacao): Voltar como link real, trava durante operacao e reaproveita cache (itens 609, 611 e 612) (#1548)",
-    "files": [
-     "inventario/estado/rotas.json",
-     "src/App.tsx",
-     "src/components/RouteLoadingGuard.tsx",
-     "src/components/layout/AppLayout.tsx",
-     "src/components/layout/MobileBottomNav.tsx",
-     "src/components/layout/__tests__/Sidebar.ancestrais.test.tsx",
-     "src/components/layout/voltar-bloqueado-contexto.ts",
-     "src/components/layout/voltar-bloqueado.tsx",
-     "src/components/orders/NewOrderDialog.tsx",
-     "src/components/ui/__tests__/back-button.link-bloqueio.test.tsx",
-     "src/components/ui/__tests__/back-button.overlay.test.tsx",
-     "src/components/ui/back-button.tsx",
-     "src/hooks/useVoltarComAtalho.ts",
-     "src/lib/__tests__/voltaNavegacao.test.tsx",
-     "src/lib/voltaNavegacao.ts"
-    ]
-   },
-   {
-    "sha": "17e97b6",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "chore(scripts): arquiva one-offs permissivos em scripts/legacy (item 78) (#1552)",
-    "files": [
-     "docs/agentes/banco.md",
-     "docs/agentes/mapa-repo.md",
-     "scripts/legacy/README.md",
-     "scripts/legacy/add-security-manage.ts",
-     "scripts/legacy/apply-dashboard-fixes.ts",
-     "scripts/legacy/apply-final-sql.ts",
-     "scripts/legacy/apply-permissions-via-api.ts",
-     "scripts/legacy/apply-rls-fix.ts",
-     "scripts/legacy/apply-rls-via-pg.ts",
-     "scripts/legacy/apply-sql-via-management-api.ts",
-     "scripts/legacy/apply-via-management-api.ts",
-     "scripts/legacy/check-permissions.ts",
-     "scripts/legacy/diagnose-rpc.ts",
-     "scripts/legacy/ensure-admin-active.ts",
-     "scripts/legacy/fix-admin-role-active.ts",
-     "scripts/legacy/fix-dashboard-via-api.ts",
-     "scripts/legacy/fix-rpc-functions.ts",
-     "scripts/legacy/generate-dashboard-sql.ts",
-     "scripts/legacy/list-tables-v2.ts",
-     "scripts/legacy/list-tables.ts",
-     "scripts/legacy/seed-contacts.ts",
-     "scripts/legacy/set-user-admin.ts",
-     "scripts/legacy/test-after-fix.ts",
-     "scripts/legacy/test-user-permissions.ts"
-    ]
-   },
-   {
-    "sha": "062b84b",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(lalamove): Explorador chama acoes nomeadas reais do gateway (item 79) (#1550)",
-    "files": [
-     "inventario/estado/rotas.json",
-     "src/hooks/useLalamove.ts",
-     "src/lib/lalamove-api.ts",
-     "src/pages/lalamove/LalamoveV3Explorer.tsx",
-     "src/pages/lalamove/__tests__/LalamoveV3Explorer.test.tsx"
-    ]
-   },
-   {
-    "sha": "c3e6631",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "chore(ci): ativa hooks de git versionados (item 76) (#1551)",
-    "files": [
-     ".githooks/commit-msg",
-     ".githooks/pre-commit",
-     "docs/agentes/github-ci.md",
-     "docs/agentes/mapa-repo.md",
-     "package.json",
-     "scripts/ci/install-git-hooks.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    9
+    13
    ],
    [
     "src/components/layout/Header.tsx",
@@ -118991,23 +118978,11 @@
     3
    ],
    [
-    "src/components/layout/MobileBottomNav.tsx",
-    3
-   ],
-   [
-    "inventario/estado/rotas.json",
-    3
-   ],
-   [
-    "docs/agentes/github-ci.md",
-    2
-   ],
-   [
-    "src/components/RouteLoadingGuard.tsx",
-    2
-   ],
-   [
     "src/pages/OrdersPage.tsx",
+    2
+   ],
+   [
+    "src/components/layout/MobileBottomNav.tsx",
     2
    ],
    [
@@ -119023,24 +118998,16 @@
     2
    ],
    [
-    "src/components/layout/AppLayout.tsx",
-    2
+    "src/pages/__tests__/DashboardRedesigned.estados.test.tsx",
+    1
    ],
    [
-    ".githooks/commit-msg",
-    2
-   ],
-   [
-    ".githooks/pre-commit",
-    2
-   ],
-   [
-    "scripts/ci/install-git-hooks.mjs",
-    2
+    "src/pages/__tests__/LiveMapPage.test.tsx",
+    1
    ],
    [
     "docs/agentes/mapa-repo.md",
-    2
+    1
    ],
    [
     "src/components/layout/__tests__/AppLayout.foco-gaveta.test.tsx",
@@ -119048,6 +119015,26 @@
    ],
    [
     "src/components/alerts/alertsAdvanced/AlertListItem.tsx",
+    1
+   ],
+   [
+    "src/components/orders/AddressAutocomplete.tsx",
+    1
+   ],
+   [
+    "src/components/ui/__tests__/truncate-text.test.tsx",
+    1
+   ],
+   [
+    "src/components/ui/truncate-text.tsx",
+    1
+   ],
+   [
+    "src/pages/Bitrix24Page.tsx",
+    1
+   ],
+   [
+    "src/pages/ExternalDataPage.tsx",
     1
    ]
   ]

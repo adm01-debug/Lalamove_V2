@@ -3639,11 +3639,11 @@
   {
    "arquivo": "src/pages/__tests__/DashboardRedesigned.estados.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 92,
+   "linhas": 120,
    "testa": [
     "src/pages/DashboardRedesigned.tsx"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "src/pages/__tests__/DashboardRedesigned.swipeAlerta.test.ts",
@@ -3701,12 +3701,12 @@
   {
    "arquivo": "src/pages/__tests__/LiveMapPage.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 85,
+   "linhas": 137,
    "testa": [
     "src/lib/activeDeliveries.ts",
     "src/pages/LiveMapPage.tsx"
    ],
-   "casos": 1
+   "casos": 4
   },
   {
    "arquivo": "src/pages/__tests__/NotFound.test.tsx",

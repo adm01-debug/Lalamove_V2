@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `d042f76d2239ef757ea7cd18fc4ea9b86356bed7` (2026-12-19T01:08:51-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `4454f396b97f4790e7cb82db4c194d4e834a939b` (2026-12-19T01:43:30-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 2197 |
 | arquivos_codigo | 1539 |
-| linhas_codigo | 224761 |
+| linhas_codigo | 224841 |
 | rotas | 57 |
 | rotas_protegidas | 46 |
 | rotas_com_mfa | 17 |
@@ -328,22 +328,22 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14329 nós · 33028 arestas · 960 comunidades · grafo do commit `d042f76d`
-- comunidades maiores: cn (272), lucide-react (191), contract.ts (180), @tanstack/react-query (174), vitest (172), react (153), button.tsx (149), send-notification/index.ts (140), ref_node_fs (134), ref_node_url (130), 4. Componentes, hooks, libs e estado — **revisado** (123), lalamove-api/index.ts (120)
+- 14330 nós · 33029 arestas · 949 comunidades · grafo do commit `4454f396`
+- comunidades maiores: cn (237), vitest (205), lucide-react (202), contract.ts (199), react (184), @tanstack/react-query (168), send-notification/index.ts (146), ref_node_fs (144), lalamove-api/index.ts (121), ref_node_url (118), EvaluationsPage.tsx (117), Order (114)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (140)
-- inventario/estado/rotas.json (46)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (144)
+- inventario/estado/rotas.json (45)
 - supabase/migrations-ledger.txt (29)
 - supabase/functions/lalamove-api/index.ts (20)
-- src/components/layout/AppLayout.tsx (13)
-- src/components/layout/Sidebar.tsx (13)
-- src/components/layout/MobileBottomNav.tsx (12)
-- src/routes/route-config.ts (11)
+- src/components/layout/AppLayout.tsx (12)
+- src/components/layout/Sidebar.tsx (12)
+- src/components/layout/MobileBottomNav.tsx (11)
 - src/components/layout/Header.tsx (10)
-- src/components/layout/MobileSidebar.tsx (10)
 - src/components/ui/smart-breadcrumbs.tsx (10)
+- src/routes/route-config.ts (10)
+- src/components/layout/MobileSidebar.tsx (9)
 - supabase/functions/lalamove-uapi/index.ts (9)
 - docs/agentes/github-ci.md (8)
 - docs/ci/MATRIZ_EDGE_TABELA.md (8)
@@ -439,6 +439,10 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-19 `4454f39` test(estados): cobre carregando, erro e vazio no mapa ao vivo e no painel (item 454) (#1585)
+- 2026-12-19 `6c1546d` docs(auditoria): fecha item 57 ja corrigido no #1069 (#1584)
+- 2026-12-19 `235cf6a` docs(auditoria): realinha colunas dos itens 114, 231, 577 e 591 no CSV (#1583)
+- 2026-12-19 `537f5b0` docs(agentes): contagens de edges e e2e saem de comando, nao de numero fixo (item 114) (#1581)
 - 2026-12-19 `d042f76` fix(a11y): foco volta ao botao do menu ao fechar a gaveta mobile (item 231) (#1580)
 - 2026-12-19 `999b028` feat(ui): componente TruncateText com title nos textos que podem variar (item 591) (#1579)
 - 2026-12-19 `c174c7f` perf(dashboard): memoiza linha de pedido mobile e card de alerta (item 577) (#1578)
@@ -450,10 +454,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-18 `41d65c2` test(e2e): mede a duracao da troca de tela nas 5 rotas mais usadas (item 632 / UX-078) (#1563)
 - 2026-12-18 `76be082` test(layout): trava remontagem do menu e cabecalho na troca de rota (item 680 / UX-190) (#1569)
 - 2026-12-18 `01db6c2` feat(ux): unifica indicador de item ativo nas navegacoes (item 635 / UX-084) (#1565)
-- 2026-12-18 `78b8c23` docs(auditoria): marca itens 628-658 resolvidos com a PR de cada um (#1568)
-- 2026-12-18 `34ae2c8` feat(ux): sincroniza preferencias de acessibilidade entre abas (item 658 / UX-161) (#1567)
-- 2026-12-18 `8e472d2` test(e2e): confere cabecalho consistente em 12 rotas (item 640 / UX-095) (#1559)
-- 2026-12-18 `025b1b9` test(a11y): cobre foco, anuncio, item ativo e menus da navegacao (item 646 / UX-115) (#1566)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
