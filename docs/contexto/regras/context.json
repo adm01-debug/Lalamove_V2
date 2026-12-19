@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1109da2dd90a2aef8e5f36e7d965130b72a20d2f",
+  "sha": "da6eea171beceaa246c36d192bdbd89d2481eeb5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 05:19 UTC",
-  "files_total": 2165,
-  "code_files": 1903,
-  "code_lines": 257894
+  "generated_at": "2026-12-19 05:27 UTC",
+  "files_total": 2166,
+  "code_files": 1904,
+  "code_lines": 258126
  },
  "version": "1.3.2",
- "facts_hash": "370db1a95b1c1388",
+ "facts_hash": "ff1d5ba0b456fb24",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -210,7 +210,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 898,
+   ".ts": 899,
    ".tsx": 497,
    ".sql": 361,
    ".mjs": 140,
@@ -23755,8 +23755,8 @@
   },
   {
    "module": "e2e",
-   "files": 38,
-   "lines": 3510,
+   "files": 39,
+   "lines": 3742,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -23785,6 +23785,7 @@
     "e2e/autocomplete.e2e.ts",
     "e2e/breadcrumb.e2e.ts",
     "e2e/cabecalho-consistencia.e2e.ts",
+    "e2e/confirmacoes-destrivas.e2e.ts",
     "e2e/deep-link-aba-nova.e2e.ts",
     "e2e/fluxo-alertas.e2e.ts",
     "e2e/fluxo-aprovacoes.e2e.ts",
@@ -78645,6 +78646,25 @@
     "test.describe.configure({ timeout: 60_000 });"
    ]
   },
+  "e2e/confirmacoes-destrivas.e2e.ts": {
+   "path": "e2e/confirmacoes-destrivas.e2e.ts",
+   "lines": 232,
+   "params": [
+    {
+     "name": "DONO_FIXTURE",
+     "value": "'00000000-0000-4000-8000-000000000001'"
+    }
+   ],
+   "side_effects": [
+    "notify_bitrix24_task",
+    "notify_email",
+    "notify_n8n_webhook",
+    "notify_slack",
+    "notify_sms",
+    "notify_whatsapp",
+    "notify_zapp_group"
+   ]
+  },
   "e2e/deep-link-aba-nova.e2e.ts": {
    "path": "e2e/deep-link-aba-nova.e2e.ts",
    "lines": 114,
@@ -118603,10 +118623,19 @@
   }
  },
  "git": {
-  "sha": "1109da2dd90a2aef8e5f36e7d965130b72a20d2f",
+  "sha": "da6eea171beceaa246c36d192bdbd89d2481eeb5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "da6eea1",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "test(e2e): cobre as confirmacoes destrutivas (item 652) (#1596)",
+    "files": [
+     "e2e/confirmacoes-destrivas.e2e.ts"
+    ]
+   },
    {
     "sha": "1109da2",
     "date": "2026-12-19",
@@ -118975,17 +119004,6 @@
     "files": [
      "e2e/navegacao-movimento.e2e.ts"
     ]
-   },
-   {
-    "sha": "66167b4",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(ux): reduz ruido da faixa superior e leva favorito ao menu Mais (item 639 / UX-089) (#1558)",
-    "files": [
-     "src/components/layout/Header.tsx",
-     "src/components/layout/__tests__/header-ruido-ux089.test.tsx",
-     "src/components/ui/smart-breadcrumbs.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -119003,11 +119021,15 @@
    ],
    [
     "src/components/layout/Header.tsx",
-    3
+    2
    ],
    [
     "src/components/layout/MobileBottomNav.tsx",
     2
+   ],
+   [
+    "e2e/confirmacoes-destrivas.e2e.ts",
+    1
    ],
    [
     "inventario/estado/rotas.json",
@@ -119063,10 +119085,6 @@
    ],
    [
     "src/pages/__tests__/LiveMapPage.test.tsx",
-    1
-   ],
-   [
-    "docs/agentes/mapa-repo.md",
     1
    ]
   ]

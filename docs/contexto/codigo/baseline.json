@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "1109da2dd90a2aef8e5f36e7d965130b72a20d2f",
+  "commit": "da6eea171beceaa246c36d192bdbd89d2481eeb5",
   "branch": "main",
-  "data_commit": "2026-12-19T02:19:07-03:00",
+  "data_commit": "2026-12-19T02:27:13-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "da6eea1",
+    "data": "2026-12-19",
+    "assunto": "test(e2e): cobre as confirmacoes destrutivas (item 652) (#1596)"
+   },
    {
     "sha": "1109da2",
     "data": "2026-12-19",
@@ -126,14 +131,9 @@
     "sha": "34ae2c8",
     "data": "2026-12-18",
     "assunto": "feat(ux): sincroniza preferencias de acessibilidade entre abas (item 658 / UX-161) (#1567)"
-   },
-   {
-    "sha": "8e472d2",
-    "data": "2026-12-18",
-    "assunto": "test(e2e): confere cabecalho consistente em 12 rotas (item 640 / UX-095) (#1559)"
    }
   ],
-  "arquivos_mudados_7d": 2230,
+  "arquivos_mudados_7d": 2231,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2199,
-  "arquivos_codigo": 1541,
-  "linhas_codigo": 225184,
+  "arquivos_total": 2200,
+  "arquivos_codigo": 1542,
+  "linhas_codigo": 225416,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 620,
+  "testes": 621,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -345,6 +345,10 @@
   "e2e/cabecalho-consistencia.e2e.ts": {
    "arquivos": 1,
    "linhas": 56
+  },
+  "e2e/confirmacoes-destrivas.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 232
   },
   "e2e/deep-link-aba-nova.e2e.ts": {
    "arquivos": 1,
