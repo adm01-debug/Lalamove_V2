@@ -684,7 +684,7 @@
   - Evidência: Libs de teste já estão em devDependencies (package.json:100-127) e os scripts test/test:coverage existem; o name continua 'vite_react_shadcn_ts', version '0.0.0' e não há 'engines'
   - Falta: Nome e versão reais e engines.node >= 22
 - **[baixa] Arquivos na raiz expõem dado real de negócio e identificação da conta** — ids: QA-057
-  - Evidência: PR #588 mergeada; git ls-files | grep '^lalamove_' → vazio, e o fixture usa fake_fid01/Maria Teste. Mas o faturamento continua versionado: docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md:682 ('≈ R$ 536.358,03') e o próprio 05-PROGRESSO.md (lista o valor, 'Andressa' e 'qDdE35mo'). O repo é público (ver QA-003).
+  - Evidência: PR #588 mergeada; git ls-files | grep '^lalamove_' → vazio, e o fixture usa fake_fid01/Maria Teste. Na epoca o faturamento seguia versionado em docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md e 05-PROGRESSO.md (valor de faturamento, nome da titular e id da conta; valores redigidos daqui). Em 19/12/2026 os dois documentos ja estavam genericos (ver item 202 no itens.csv).
   - Falta: Remover o valor de faturamento do docs/ANALISE...:682 e tirar valor/nome/fid literais do 05-PROGRESSO (trocar por descrição genérica).
 - **[baixa] Opções 'Grátis' do mapa usam tiles públicos de OSM/Esri direto da origem (B-013)** — ids: QA-168
   - Evidência: Só o mínimo de curto prazo foi feito: o rótulo 'Grátis · sem garantia' (src/components/map/MapProviderSelector.tsx:29-30) e o tratamento de erro de tile (mapLayers.ts:318-323). Os tiles ainda saem direto de a/b/c.tile.openstreetmap.org e server.arcgisonline.com (mapLayers.ts:274-283), sem proxy com cache e sem fornecedor contratado, que era o caminho principal do plano.
