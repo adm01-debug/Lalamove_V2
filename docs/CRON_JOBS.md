@@ -1,12 +1,12 @@
 # ⏱️ Cron Jobs & Rotinas de Manutenção
 
 Documentação viva dos jobs `pg_cron` e das rotinas de manutenção do banco de dados.
-Fonte de verdade: `cron.job` / `cron.job_run_details`. Última auditoria: 14/12/2026
-(26 jobs ativos, lidos direto de `cron.job` em produção).
+Fonte de verdade: `cron.job` / `cron.job_run_details`. Última auditoria: 19/12/2026
+(28 jobs ativos, lidos direto de `cron.job` em produção).
 
 > Para o estado real em produção rode
 > `select jobname, schedule, active from cron.job order by jobname;`.
-> As tabelas abaixo refletem o `cron.job` real (conferido em 14/12/2026); o que
+> As tabelas abaixo refletem o `cron.job` real (conferido em 19/12/2026); o que
 > existe só em migration, sem estar agendado, aparece marcado na própria linha.
 
 ---
@@ -45,6 +45,12 @@ emite `WARNING`.
 Migration: `20261221094000_cron_sync_lalamove_reconciliacao.sql`.
 Guarda de recência de 7 dias: pedidos parados há mais tempo não geram sync nem alerta.
 
+### Cotações persistidas
+
+| Job | Schedule | Frequência | Função executada |
+|-----|----------|------------|------------------|
+| `cotacoes-vencidas` | `*/5 * * * *` | 5 min | `public.marcar_cotacoes_vencidas()` — fecha em `lalamove_quotations` a cotação cujo `expires_at` (TTL de 5 min) venceu (jobid 72, migration `20261217200100_cron_cotacoes_vencidas.sql`) |
+
 ### Geo / mapas
 
 | Job | Schedule | Frequência | Função executada |
@@ -79,20 +85,29 @@ Migrations: `20261121194500_geo_jobs_scheduler.sql`, `20261122130100_geo_foundat
 
 | Job | Schedule | Frequência | O que remove |
 |-----|----------|------------|--------------|
-| `cleanup_observability_logs_daily` | `15 3 * * *` | diário 03:15 | `public.cleanup_old_observability_logs(30, 14)` (jobid 7) |
-| `daily-cleanup-with-logging` | `45 3 * * *` | diário 03:45 | `public.run_daily_cleanup_with_logging()` — tokens de reset expirados e tentativas de login antigas, com registro em `cron_job_logs` |
-| `cleanup_audit_logs_daily` | `45 3 * * *` | diário 03:45 | `public.cleanup_old_audit_logs()` — audit logs fora da janela de retenção (jobid 8) |
-| `cleanup-old-region-cache` | `50 3 * * *` | diário 03:50 | `public.cleanup_old_region_cache(90)` — cache de região com mais de 90 dias |
+| `cleanup-old-job-queue` | `20 3 * * *` | diário 03:20 | `public.cleanup_old_jobs(30)` — `job_queue` com mais de 30 dias (jobid 69, migration `20261217180000_limpeza_fila_e_device_id.sql`) |
+| `cleanup_observability_logs_daily` | `15 3 * * *` | diário 03:15 | `public.cleanup_old_observability_logs(30, 14)` (jobid 66) |
 | `cleanup_processing_logs_daily` | `35 3 * * *` | diário 03:35 | `public.cleanup_processing_logs()` — `job_queue_processing_log` com mais de 7 dias (jobid 50) |
-| `cleanup-old-cron-logs` | `15 4 * * 0` | domingo 04:15 | `public.cleanup_old_cron_logs()` — `cron_job_logs` com mais de 30 dias |
-| `web-vitals-retencao` | `30 4 * * *` | diário 04:30 | `public.limpar_web_vitals_antigas()` — beacons de Web Vitals com mais de 90 dias |
+| `cleanup-webauthn-challenges-daily` | `40 3 * * *` | diário 03:40 | `public.limpar_desafios_de_passkey_vencidos()` — desafios de passkey vencidos há mais de 1 h (**jobid 70**) |
+| `limpar_desafios_de_passkey_vencidos` | `40 3 * * *` | diário 03:40 | **Mesma função do job acima (jobid 77): duplicata em produção.** As migrations `20261217234500` e `20261217190001` agendam a mesma rotina com dois nomes; pendente de migration que desagende um dos dois |
+| `daily-cleanup-with-logging` | `45 3 * * *` | diário 03:45 | `public.run_daily_cleanup_with_logging()` — tokens de reset expirados e tentativas de login antigas, com registro em `cron_job_logs` (jobid 4) |
+| `cleanup-old-region-cache` | `50 3 * * *` | diário 03:50 | `public.cleanup_old_region_cache(90)` — cache de região com mais de 90 dias (jobid 6) |
+| `cleanup-old-cron-logs` | `15 4 * * 0` | domingo 04:15 | `public.cleanup_old_cron_logs()` — `cron_job_logs` com mais de 30 dias (jobid 5) |
 | `notification_messages_scrub_bodies` | `25 4 * * *` | diário 04:25 | `public.notification_messages_scrub_bodies(90)` — corpo das mensagens com mais de 90 dias (jobid 30) |
-| `webhook-events-retencao` | `40 4 * * *` | diário 04:40 | `public.limpar_webhook_events_antigos()` (jobid 57) |
+| `web-vitals-retencao` | `30 4 * * *` | diário 04:30 | `public.limpar_web_vitals_antigas()` — beacons de Web Vitals com mais de 90 dias (jobid 56) |
 
 `cleanup-old-jobs` (`0 3 * * *`, "jobs antigos da fila") **não existe** em
-`cron.job` — foi substituído por `cleanup_processing_logs_daily`. O nome antigo
+`cron.job`; a rotina real é `cleanup-old-job-queue` (`20 3 * * *`, jobid 69),
+que chama `public.cleanup_old_jobs(30)`. O nome antigo
 `cleanup-processing-logs` também não existe: o real é
 `cleanup_processing_logs_daily`, com schedule `35 3 * * *` e não `0 4 * * *`.
+
+**Fora da agenda desde 05/01/2027** (`20270105092000_limpezas_automaticas_fora_da_agenda.sql`):
+`cleanup_audit_logs_daily` (`public.cleanup_old_audit_logs()`) e
+`webhook-events-retencao` (`public.limpar_webhook_events_antigos()`) foram
+desagendados por decisão de segurança; as funções continuam existindo e podem
+ser reagendadas (ver tabela de rotinas sob demanda). Nenhum dos dois aparece em
+`cron.job` em 19/12/2026.
 
 Migration de `web-vitals-retencao`: `20261219093100_cron_web_vitals_retencao.sql`.
 A função nasceu em `20261219093000_web_vitals.sql` com o comentário "(cron diario)",
@@ -102,7 +117,7 @@ mas nenhuma migration a agendava — `public.web_vitals` crescia sem limite.
 
 | Job | Schedule | Frequência | Função executada |
 |-----|----------|------------|------------------|
-| `rollup-contract-version-usage` | `30 0 3 * *` | diário 03:30 | `public.rollup_contract_version_usage(90)` — consolida o uso por versão de contrato (jobid 3) |
+| `rollup-contract-version-usage` | `30 0 3 * *` | diário 03:30 | `public.rollup_contract_version_usage(90)` — consolida o uso por versão de contrato (jobid 67; ainda sem execução registrada em `cron.job_run_details` em 19/12/2026) |
 | `provision-tracking-partitions` | `5 0 1 * *` | dia 1 de cada mês, 00:05 | `public.provision_tracking_partitions()` |
 | `prune-tracking-partitions` | `20 0 2 * *` | dia 2 de cada mês, 00:20 | `public.prune_tracking_events_partitions(6)` |
 
@@ -134,7 +149,8 @@ Estas funções existem e podem ser agendadas conforme a necessidade operacional
 | `cleanup_expired_tokens()` | Remove tokens de reset expirados/usados | Usados: 7 dias |
 | `cleanup_old_login_attempts()` | Remove tentativas de login e IPs bloqueados temporários | Tentativas: 7 dias; IPs temp: 1 dia |
 | `cleanup_old_cron_logs()` | Remove logs de cron antigos | 30 dias |
-| `limpar_webhook_events_antigos()` | Remove `webhook_events` em lotes — chamada pelo job `webhook-events-retencao` (04:40) | Recusas anônimas: 90 dias; eventos reais: 180 dias |
+| `limpar_webhook_events_antigos()` | Remove `webhook_events` em lotes — sem job ativo desde 05/01/2027 (o antigo `webhook-events-retencao` foi desagendado por `20270105092000`) | Recusas anônimas: 90 dias; eventos reais: 180 dias |
+| `cleanup_old_audit_logs()` | Remove audit logs fora da janela de retenção — sem job ativo desde 05/01/2027 (o antigo `cleanup_audit_logs_daily` foi desagendado por `20270105092000`) | Configurável |
 
 ### Como agendar uma rotina diária de limpeza
 
