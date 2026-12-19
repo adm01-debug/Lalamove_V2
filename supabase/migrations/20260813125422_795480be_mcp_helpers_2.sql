@@ -261,3 +261,10 @@ BEGIN
   RETURN COALESCE(v_result, '[]'::jsonb);
 END;
 $$;
+
+-- Item 1598/guarda de least privilege: `mcp_introspect` e SECURITY DEFINER e o
+-- default privilegios do Supabase concede EXECUTE direto a `anon`. Revogado
+-- porque o privilegio util (authenticated, so para quem passa em
+-- can_run_db_diagnostics e e admin) ja e conferido dentro da funcao.
+REVOKE ALL ON FUNCTION public.mcp_introspect(text, jsonb) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.can_run_db_diagnostics(uuid) FROM PUBLIC, anon;
