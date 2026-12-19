@@ -27,15 +27,17 @@ const linha = (over: Record<string, unknown> = {}) => ({
 });
 
 // A aba agora tambem carrega o card de tempo por tarefa (etapa 170).
+const RPC_SEM_LINHAS = new Set([
+  'navegacao_tarefas_resumo',
+  'navegacao_wizard_funil',
+  'navegacao_profundidade_largura',
+  'navegacao_rotas_sem_visita',
+]);
 const resposta = (linhas: unknown[] | null, error: unknown = null) => (nome: string) =>
   Promise.resolve(
     error
       ? { data: null, error }
-      : {
-          data:
-            nome === 'navegacao_tarefas_resumo' || nome === 'navegacao_wizard_funil' ? [] : linhas,
-          error: null,
-        },
+      : { data: RPC_SEM_LINHAS.has(nome) ? [] : linhas, error: null },
   );
 
 describe('NavegacaoTelemetria (etapa 174)', () => {

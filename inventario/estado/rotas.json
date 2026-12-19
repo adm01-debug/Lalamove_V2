@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 17,
     "itens_de_menu": 46,
-    "hooks_distintos": 235,
+    "hooks_distintos": 237,
     "problemas": 0
   },
   "rotas": [
@@ -3138,7 +3138,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useContractV1SunsetReadiness",
@@ -3155,6 +3155,14 @@
         {
           "nome": "useLimparQueryTelemetry",
           "arquivo": "src/hooks/useQueryTelemetry.ts"
+        },
+        {
+          "nome": "useNavegacaoProfundidadeLargura",
+          "arquivo": "src/hooks/useNavegacaoProfundidadeLargura.ts"
+        },
+        {
+          "nome": "useNavegacaoRotasSemVisita",
+          "arquivo": "src/hooks/useNavegacaoRotasSemVisita.ts"
         },
         {
           "nome": "useNavegacaoTarefas",
@@ -3181,6 +3189,8 @@
       "edges": [],
       "rpcs": [
         "get_contract_v1_sunset_readiness",
+        "navegacao_profundidade_largura",
+        "navegacao_rotas_sem_visita",
         "navegacao_tarefas_resumo",
         "navegacao_visao_geral",
         "navegacao_wizard_funil",
@@ -4191,6 +4201,18 @@
       "arquivo": "src/hooks/useMessaging.ts",
       "rotas": [
         "/settings/messaging"
+      ]
+    },
+    "useNavegacaoProfundidadeLargura": {
+      "arquivo": "src/hooks/useNavegacaoProfundidadeLargura.ts",
+      "rotas": [
+        "/telemetria"
+      ]
+    },
+    "useNavegacaoRotasSemVisita": {
+      "arquivo": "src/hooks/useNavegacaoRotasSemVisita.ts",
+      "rotas": [
+        "/telemetria"
       ]
     },
     "useNavegacaoTarefas": {

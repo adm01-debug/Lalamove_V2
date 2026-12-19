@@ -587,4 +587,21 @@ export type functions_t = {
           abandonaram: number
         }[]
       }
+      navegacao_profundidade_largura: {
+        Args: { _dias?: number }
+        Returns: {
+          papel: string
+          sessoes: number
+          rotas_distintas: number
+          profundidade_media: number | null
+          profundidade_p50: number | null
+          profundidade_p90: number | null
+        }[]
+      }
+      navegacao_rotas_sem_visita: {
+        Args: { _rotas: string[]; _dias?: number }
+        Returns: {
+          rota: string
+        }[]
+      }
 };
