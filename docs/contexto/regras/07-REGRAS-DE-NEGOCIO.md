@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `17b5a3d822` · branch `main` · 2026-12-19 04:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1109da2dd9` · branch `main` · 2026-12-19 05:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -702,8 +702,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `DRIVER_NO_CONFIRMATION` | escreve, filtra | `supabase/functions/_shared/messaging/auto-notices.ts`<br>`supabase/functions/zapp-callback/inbound-exec.ts` |
 | `type` | `DRIVER_OPT_OUT` | escreve, filtra | `supabase/functions/zapp-callback/inbound-exec.ts` |
 | `type` | `DRIVER_STOPPED` | compara, escreve, filtra | `src/hooks/usePredictiveAnalysis.ts`<br>`supabase/functions/check-driver-alerts/index.ts` |
-| `type` | `Feature` | escreve | `src/components/map/OrderTrackingMap.tsx`<br>`src/components/map/hooks/useMapMarkers.ts`<br>`src/components/map/liveMap/useMapSelection.ts`<br>`src/components/map/mapLayers.ts`<br>`src/components/reports/GeoHeatmap.tsx`<br>… +2 |
-| `type` | `FeatureCollection` | escreve | `src/components/map/OrderTrackingMap.tsx`<br>`src/components/map/mapLayers.ts`<br>`src/components/reports/GeoHeatmap.tsx`<br>`src/hooks/mapbox/types.ts`<br>`src/pages/HeatmapPage.tsx` |
+| `type` | `Feature` | escreve | `src/components/map/GeoHeatmap.tsx`<br>`src/components/map/OrderTrackingMap.tsx`<br>`src/components/map/hooks/useMapMarkers.ts`<br>`src/components/map/liveMap/useMapSelection.ts`<br>`src/components/map/mapLayers.ts`<br>… +1 |
+| `type` | `FeatureCollection` | escreve | `src/components/map/GeoHeatmap.tsx`<br>`src/components/map/OrderTrackingMap.tsx`<br>`src/components/map/mapLayers.ts`<br>`src/hooks/mapbox/types.ts` |
 | `type` | `GEO_BUDGET_WARNING` | escreve | `supabase/functions/geo-gateway/index.ts` |
 | `type` | `GET_VERSION` | compara, escreve | `public/sw.js`<br>`src/hooks/useServiceWorker.ts` |
 | `type` | `INTEGRATION_FAILURE` | escreve, filtra | `supabase/functions/geo-gateway/error-monitor.ts`<br>`supabase/functions/lalamove-api/index.ts`<br>`supabase/functions/lalamove-gateway/index.ts`<br>`supabase/functions/lalamove-token-refresh/index.ts`<br>`supabase/functions/rotate-tokens/index.ts` |
@@ -718,7 +718,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `Moto` | compara | `src/pages/reports/ReportDistributionTab.tsx` |
 | `type` | `OPERATOR_ATTENTION` | escreve | `supabase/functions/zapp-callback/inbound-exec.ts` |
 | `type` | `ORDER_CANCELLED` | escreve | `supabase/functions/lalamove-api/index.ts` |
-| `type` | `Point` | compara, escreve | `src/components/map/OrderTrackingMap.tsx`<br>`src/components/orders/AddressAutocomplete.tsx`<br>`src/components/reports/GeoHeatmap.tsx`<br>`src/hooks/mapbox/helpers.ts`<br>`src/pages/HeatmapPage.tsx` |
+| `type` | `Point` | compara, escreve | `src/components/map/GeoHeatmap.tsx`<br>`src/components/map/OrderTrackingMap.tsx`<br>`src/components/orders/AddressAutocomplete.tsx`<br>`src/hooks/mapbox/helpers.ts` |
 | `type` | `Polygon` | escreve | `src/components/map/liveMap/useMapSelection.ts`<br>`src/components/map/mapLayers.ts`<br>`src/hooks/mapbox/types.ts` |
 | `type` | `ROUTE_DEVIATION` | compara, escreve, filtra | `src/hooks/usePredictiveAnalysis.ts`<br>`supabase/functions/check-driver-alerts/index.ts` |
 | `type` | `SKIP_WAITING` | compara, escreve | `public/sw.js`<br>`src/hooks/useServiceWorker.ts` |
@@ -745,7 +745,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `boolean` | escreve | `supabase/functions/_shared/describe.ts` |
 | `type` | `capacity_issue` | escreve | `src/hooks/usePredictiveAnalysis.ts` |
 | `type` | `chime` | escreve | `src/hooks/useSoundSettings.ts` |
-| `type` | `circle` | escreve | `src/components/map/OrderTrackingMap.tsx`<br>`src/components/reports/GeoHeatmap.tsx` |
+| `type` | `circle` | escreve | `src/components/map/GeoHeatmap.tsx`<br>`src/components/map/OrderTrackingMap.tsx` |
 | `type` | `csp-violation` | compara | `supabase/functions/telemetry-csp-report/report.ts` |
 | `type` | `delivery` | compara, escreve | `src/components/ui/activity-timeline.tsx`<br>`src/components/ui/timeline-item.tsx`<br>`src/pages/dashboard/useDashboardDerived.ts` |
 | `type` | `delivery_delay` | escreve | `src/hooks/usePredictiveAnalysis.ts` |
@@ -758,8 +758,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `failed_login` | compara, escreve | `src/hooks/useSecurityPushNotifications.ts` |
 | `type` | `fill` | escreve | `src/components/map/mapLayers.ts` |
 | `type` | `geo_backfill` | compara | `supabase/functions/job-worker/index.ts` |
-| `type` | `geojson` | escreve | `src/components/map/OrderTrackingMap.tsx`<br>`src/components/map/hooks/useMapMarkers.ts`<br>`src/components/map/mapLayers.ts`<br>`src/components/reports/GeoHeatmap.tsx`<br>`src/pages/HeatmapPage.tsx` |
-| `type` | `heatmap` | escreve | `src/components/map/mapLayers.ts`<br>`src/components/reports/GeoHeatmap.tsx`<br>`src/pages/HeatmapPage.tsx` |
+| `type` | `geojson` | escreve | `src/components/map/GeoHeatmap.tsx`<br>`src/components/map/OrderTrackingMap.tsx`<br>`src/components/map/hooks/useMapMarkers.ts`<br>`src/components/map/mapLayers.ts` |
+| `type` | `heatmap` | escreve | `src/components/map/GeoHeatmap.tsx`<br>`src/components/map/mapLayers.ts` |
 | `type` | `incident` | compara | `src/components/ui/activity-timeline.tsx` |
 | `type` | `lalamove_sync` | compara, escreve | `supabase/functions/_shared/contract.fixtures.ts`<br>`supabase/functions/job-worker/index.ts` |
 | `type` | `line` | escreve | `src/components/map/OrderTrackingMap.tsx`<br>`src/components/map/hooks/useMapMarkers.ts`<br>`src/components/map/mapLayers.ts` |
@@ -791,7 +791,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `slack` | compara | `supabase/functions/job-worker/index.ts` |
 | `type` | `spring` | escreve | `src/components/ui/dataRefreshIndicator/FloatingVariant.tsx`<br>`src/components/ui/micro-interactions.tsx`<br>`src/components/ui/motion-variants.ts`<br>`src/components/ui/motion.tsx`<br>`src/components/ui/sparkline.tsx`<br>… +14 |
 | `type` | `string` | compara, escreve | `supabase/functions/_shared/describe.ts`<br>`supabase/functions/job-worker/index.ts` |
-| `type` | `symbol` | escreve | `src/components/reports/GeoHeatmap.tsx` |
+| `type` | `symbol` | escreve | `src/components/map/GeoHeatmap.tsx` |
 | `type` | `test` | escreve | `src/hooks/usePushNotifications.ts` |
 | `type` | `text` | escreve | `supabase/functions/_shared/channels/sms.ts` |
 | `type` | `update` | compara, escreve | `src/hooks/useServiceWorker.ts`<br>`src/pages/ApprovalsPage.tsx` |
@@ -956,6 +956,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | app_role | `admin`, `manager`, `operator`, `viewer` | banco |
 | BadgeVariant | default \| secondary \| destructive \| outline \| success \| warning \| info \| muted \| gradient \| gradient-success \| gradient-warning \| gradient-destructive \| glow \| glow-success \| glow-destructive \| live \| pending \| inactive | `src/components/dashboard/ordersTable/config.ts` |
 | TipoDeEsqueleto | painel \| lista \| formulario \| mapa | `src/components/layout/route-skeleton-tipos.ts` |
+| HeatmapMetric | volume \| cost \| delay | `src/components/map/heatmapTipos.ts` |
+| HeatmapSeries | coletas \| entregas | `src/components/map/heatmapTipos.ts` |
 | RasterProvider | osm \| esri-sat | `src/components/map/mapLayers.ts` |
 | MarkerDensity | comfortable \| compact | `src/components/map/markerFactories.ts` |
 | StatusFilter | ALL \| IN_TRANSIT \| STOPPED \| OFF_ROUTE | `src/components/map/types.ts` |
@@ -964,7 +966,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ID_COLUMNS | 'orderId', 'order_id', 'OrderID', 'ID', 'id', 'lalamove_id', 'Número do Pedido', 'Order Number', | `src/components/orders/csvImport.ts` |
 | CSV_MIME_TIPOS | 'text/csv', 'text/plain', 'application/vnd.ms-excel' | `src/components/orders/csvImport.ts` |
 | Step | form \| quoting \| quoted \| creating \| done | `src/components/orders/newOrder/tipos.ts` |
-| HeatmapMetric | volume \| cost \| delay | `src/components/reports/GeoHeatmap.tsx` |
 | ContractName | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| passkey-register \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| bitrix24-process-queue \| bitrix24-sync \| bitrix24-spa-sync \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| rotate-tokens \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi \| geo-admin \| login-guard \| web-vitals \| sms-callback \| send-manual-message \| password-reset-request | `src/contracts/schemas.generated.ts` |
 | HealthStatus | ok \| degraded \| down \| unknown | `src/hooks/healthChecks.ts` |
 | ThemeMode | light \| dark \| auto \| scheduled | `src/hooks/themeSettings.ts` |
@@ -1886,6 +1887,12 @@ _nenhum item encontrado_
 | `CHAVE_MENU_PREFERENCIA_TABLET` | `'lalamove:menu:preferencia-tablet'` | `src/components/layout/preferencias-menu.ts` |
 | `CHAVE_CATEGORIAS_ABERTAS` | `'lalamove:menu:categorias-abertas'` | `src/components/layout/preferencias-menu.ts` |
 | `ATRASO_BARRA_MS` | `150` | `src/components/layout/route-progresso.ts` |
+| `HEATMAP_LAYER` | `'deliveries-heat'` | `src/components/map/GeoHeatmap.tsx` |
+| `PICKUP_HEAT_LAYER` | `'pickups-heat'` | `src/components/map/GeoHeatmap.tsx` |
+| `CLUSTER_SOURCE` | `'deliveries-clustered'` | `src/components/map/GeoHeatmap.tsx` |
+| `CLUSTER_LAYER` | `'deliveries-clusters'` | `src/components/map/GeoHeatmap.tsx` |
+| `CLUSTER_COUNT_LAYER` | `'deliveries-cluster-count'` | `src/components/map/GeoHeatmap.tsx` |
+| `POINT_LAYER` | `'deliveries-point'` | `src/components/map/GeoHeatmap.tsx` |
 | `DEFAULT_ZOOM` | `12` | `src/components/map/LiveMap.tsx` |
 | `PING_ALERTA_S` | `120` | `src/components/map/MapHUD.tsx` |
 | `DRIVER_ANIM_MS` | `10` | `src/components/map/googleLayers.ts` |
@@ -1903,11 +1910,6 @@ _nenhum item encontrado_
 | `CSV_MAX_BYTES` | `5` | `src/components/orders/csvImport.ts` |
 | `QUOTE_SAFETY_MARGIN_MS` | `45` | `src/components/orders/newOrder/useOrderSubmission.ts` |
 | `LIMITE` | `1000` | `src/components/orders/orderDetail/ManualMessageComposer.tsx` |
-| `HEATMAP_LAYER` | `'deliveries-heat'` | `src/components/reports/GeoHeatmap.tsx` |
-| `CLUSTER_SOURCE` | `'deliveries-clustered'` | `src/components/reports/GeoHeatmap.tsx` |
-| `CLUSTER_LAYER` | `'deliveries-clusters'` | `src/components/reports/GeoHeatmap.tsx` |
-| `CLUSTER_COUNT_LAYER` | `'deliveries-cluster-count'` | `src/components/reports/GeoHeatmap.tsx` |
-| `POINT_LAYER` | `'deliveries-point'` | `src/components/reports/GeoHeatmap.tsx` |
 | `MAX_RECENT_PAGES` | `5` | `src/components/ui/breadcrumb-config.ts` |
 | `SONDA_TTL_BOM_MS` | `5` | `src/hooks/healthChecks.ts` |
 | `SONDA_TTL_RUIM_MS` | `60` | `src/hooks/healthChecks.ts` |
@@ -2721,7 +2723,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (4229 testes em 522 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4238 testes em 523 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2861,6 +2863,7 @@ _nenhum item encontrado_
 | `supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts` | 10 | etapa 093: em pedido pendente a atribuicao grava MATCHED e a linha do historico · etapa 093: troca de motorista em pedido vivo vira linha de historico, sem regredir status · etapa 093: DRIVER_ASSIGNED atrasado NAO rebaixa pedido concluido · etapa 093: pedido inexistente nao vira escrita fantasma … |
 | `scripts/db-audit/check-screen-permission-db-guards.test.mjs` | 9 | cruza permissao e papel da tela com a trava no banco e marca TRAVADA / SEM TRAVA · ignora papel ARIA, papel de mensagem e permissao que so aparece em teste da tela · declara o vocabulario de papeis lido do enum app_role · resume a contagem e lista a trava do banco que a tela ainda nao usa … |
 | `src/components/dashboard/__tests__/BatchActionsToolbar.resumo.test.tsx` | 9 | UX-139 — resumo do lote antes de abrir as conversas · mostra quantos abrem e quantos ficam sem contato, e nada abre antes de confirmar · so abre as conversas depois de confirmar · cancelar nao abre nenhuma conversa … |
+| `src/components/map/__tests__/GeoHeatmap.test.tsx` | 9 | GeoHeatmap — componente único do item 597 · desenha as camadas de calor de entregas e coletas quando as duas séries estão ligadas · liga só a camada de coletas quando a página escolhe  · mostra o estado vazio de coleta quando a série é só de coletas e não há ponto … |
 | `src/components/map/__tests__/MapSettingsPanel.test.tsx` | 9 | MapSettingsPanel Integration · renders correctly when shown · updates sliders correctly · handles save action with loading state … |
 | `src/components/map/liveMap/__tests__/liveMapPieces.test.tsx` | 9 | componentes e hooks da etapa 168 (LiveMap) · LiveMapMetricsHud mostra ativos, alertas, media e parados · LiveMapMetricsHud usa travessao quando nao ha veiculo em movimento · LiveMapControlBar dispara cada alternancia … |
 | `src/components/orders/newOrder/__tests__/ConfirmacaoNoMapa.test.tsx` | 9 | ConfirmacaoNoMapa · nao renderiza nada sem endereco resolvido · nao renderiza quando o provedor nao devolveu coordenada · pede a imagem estatica centrada no ponto, com marcador … |
@@ -3024,8 +3027,7 @@ _nenhum item encontrado_
 | `src/components/map/hooks/__tests__/useMapAlerts.test.ts` | 5 | useMapAlerts · detecta fora de rota via is_on_route=false · registra timestamp de parada e o preserva enquanto continua parado · calcula tendência de ETA (improving / worsening / stable) … |
 | `src/components/orders/newOrder/__tests__/recotacao.test.ts` | 5 | useOrderSubmission — cotacao recotada pela edge (item 99) · preco novo mostra o valor da edge e pede confirmacao de novo · cotacao sem data de validade nao bloqueia o envio localmente · 409 QUOTATION_PRICE_CHANGED chega a tela (o error nao pode ser lancado antes) … |
 | `src/components/orders/orderDetail/aguardandoOperador.test.ts` | 5 | aguardandoOperador (etapa 115) · sem mensagens nenhuma nao sinaliza nada · ultima palavra do motorista sinaliza aguardando operador · depois que a operacao responde o aviso sai do pedido … |
-| `src/components/ui/__tests__/button-aschild.test.tsx` | 5 | Button asChild · mantém as classes do filho junto das do Button · executa o handler do Button e o do filho · entrega o ref no elemento renderizado, não no Slot … |
-| … +222 linhas — lista completa em `context.json` | | |
+| … +223 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3293,6 +3295,7 @@ _nenhum item encontrado_
 | Preferencia local opcional: modo privado/cota cheia nao pode quebrar o menu. | `src/components/layout/preferencias-menu.ts` |
 | Preferencia local opcional: modo privado/cota cheia nao pode quebrar o menu. | `src/components/layout/preferencias-menu.ts` |
 | nivel e categoria vazia depois do filtro saem da lista. Mesma regra que o Sidebar | `src/components/layout/sidebar-config.ts` |
+| 22c55e">No prazo</span>'; | `src/components/map/GeoHeatmap.tsx` |
 | Estatísticas: considera apenas leituras de velocidade válidas (não-nulas), | `src/components/map/MapHistoryPanel.tsx` |
 | Etapa 188: quem decide o provedor é a mesma regra das outras telas | `src/components/map/OrderTrackingMap.tsx` |
 | * Maximo de pontos de trilha por pedido: `tracking_events` cresce sem limite. */ | `src/components/map/googleLayers.ts` |
@@ -3323,7 +3326,6 @@ _nenhum item encontrado_
 | operador NAO pode ver "sucesso" — o pedido existe, foi cobrado e nao esta | `src/components/orders/newOrder/useOrderSubmission.ts` |
 | silencioso: não deve bloquear o fluxo do pedido */}); | `src/components/orders/newOrder/useOrderSubmission.ts` |
 | * A view (`OrderActions`) so compoe; toda a regra de negocio — invalidacao das | `src/components/orders/orderDetail/useOrderActionsController.ts` |
-| 22c55e">No prazo</span>'; | `src/components/reports/GeoHeatmap.tsx` |
 | parentesco de negocio em `PAIS_DOS_ATALHOS`. | `src/components/ui/breadcrumb-config.ts` |
 | * Visible label used for aria-label and tooltip. Required for accessibility. */ | `src/components/ui/icon-button.tsx` |
 | * Accessible icon-only button with required label for aria-label and tooltip. | `src/components/ui/icon-button.tsx` |

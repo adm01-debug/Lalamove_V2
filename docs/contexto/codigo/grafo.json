@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 930,
- "arestas": 3154,
+ "nos": 931,
+ "arestas": 3157,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 142
+   "importado_por": 143
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -214,7 +214,7 @@
   {
    "modulo": "hooks",
    "depende_de": 12,
-   "importado_por": 42
+   "importado_por": 41
   },
   {
    "modulo": "pages",
@@ -229,7 +229,7 @@
   {
    "modulo": "lib",
    "depende_de": 6,
-   "importado_por": 41
+   "importado_por": 40
   },
   {
    "modulo": "utils",

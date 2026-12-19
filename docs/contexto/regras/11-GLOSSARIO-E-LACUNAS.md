@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `17b5a3d822` · branch `main` · 2026-12-19 04:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1109da2dd9` · branch `main` · 2026-12-19 05:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -111,6 +111,8 @@
 | `app_role` (enum) | admin, manager, operator, viewer |  | banco |
 | `BadgeVariant` (TS) | default \| secondary \| destructive \| outline \| success \| warning \| info \| muted \| gradient \| gradient-success \| gradient-warning \| gradient-destructive \| glow \| glow-success \| glow-destructive \| live \| pending \| inactive |  | `src/components/dashboard/ordersTable/config.ts` |
 | `TipoDeEsqueleto` (TS) | painel \| lista \| formulario \| mapa |  | `src/components/layout/route-skeleton-tipos.ts` |
+| `HeatmapMetric` (TS) | volume \| cost \| delay |  | `src/components/map/heatmapTipos.ts` |
+| `HeatmapSeries` (TS) | coletas \| entregas |  | `src/components/map/heatmapTipos.ts` |
 | `RasterProvider` (TS) | osm \| esri-sat |  | `src/components/map/mapLayers.ts` |
 | `MarkerDensity` (TS) | comfortable \| compact |  | `src/components/map/markerFactories.ts` |
 | `StatusFilter` (TS) | ALL \| IN_TRANSIT \| STOPPED \| OFF_ROUTE |  | `src/components/map/types.ts` |
@@ -119,7 +121,6 @@
 | `ID_COLUMNS` (TS) | 'orderId', 'order_id', 'OrderID', 'ID', 'id', 'lalamove_id', 'Número do Pedido', 'Order Number', |  | `src/components/orders/csvImport.ts` |
 | `CSV_MIME_TIPOS` (TS) | 'text/csv', 'text/plain', 'application/vnd.ms-excel' |  | `src/components/orders/csvImport.ts` |
 | `Step` (TS) | form \| quoting \| quoted \| creating \| done |  | `src/components/orders/newOrder/tipos.ts` |
-| `HeatmapMetric` (TS) | volume \| cost \| delay |  | `src/components/reports/GeoHeatmap.tsx` |
 | `ContractName` (TS) | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| passkey-register \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| bitrix24-process-queue \| bitrix24-sync \| bitrix24-spa-sync \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| rotate-tokens \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi \| geo-admin \| login-guard \| web-vitals \| sms-callback \| send-manual-message \| password-reset-request |  | `src/contracts/schemas.generated.ts` |
 | `HealthStatus` (TS) | ok \| degraded \| down \| unknown |  | `src/hooks/healthChecks.ts` |
 | `ThemeMode` (TS) | light \| dark \| auto \| scheduled |  | `src/hooks/themeSettings.ts` |

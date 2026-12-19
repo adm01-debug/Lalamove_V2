@@ -741,6 +741,13 @@
   "src/components/layout/voltar-bloqueado.tsx": [
    "src/components/layout/voltar-bloqueado-contexto.ts"
   ],
+  "src/components/map/GeoHeatmap.tsx": [
+   "src/components/map/heatmapTipos.ts",
+   "src/components/map/hooks/useMapboxToken.ts",
+   "src/lib/format.ts",
+   "src/lib/geo-gateway.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/map/Google3DCanvas.tsx": [
    "src/components/map/hooks/useGoogleMapsLoader.ts",
    "src/components/map/hooks/useTrackingData.ts",
@@ -837,6 +844,9 @@
   ],
   "src/components/map/googleLayers.ts": [
    "src/components/map/hooks/useMapMarkers.ts"
+  ],
+  "src/components/map/heatmapTipos.ts": [
+   "src/hooks/useRegionResolver.ts"
   ],
   "src/components/map/hooks/useClusterMarkers.ts": [
    "src/components/map/hooks/mapLayerHelpers.ts",
@@ -1349,12 +1359,6 @@
    "src/components/ui/button.tsx",
    "src/hooks/useServiceWorker.ts",
    "src/lib/utils.ts"
-  ],
-  "src/components/reports/GeoHeatmap.tsx": [
-   "src/components/map/hooks/useMapboxToken.ts",
-   "src/hooks/useAdvancedReports.ts",
-   "src/lib/format.ts",
-   "src/lib/geo-gateway.ts"
   ],
   "src/components/ui/accessible-card.tsx": [
    "src/components/ui/card.tsx",
@@ -2677,13 +2681,14 @@
    "src/services/geoBlocks.ts"
   ],
   "src/pages/HeatmapPage.tsx": [
+   "src/components/map/GeoHeatmap.tsx",
+   "src/components/map/heatmapTipos.ts",
    "src/components/map/hooks/useMapboxToken.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/data-error-banner.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/motion.tsx",
    "src/hooks/useDeliveryHeatmapData.ts",
-   "src/lib/geo-gateway.ts",
    "src/pages/heatmap/HeatmapControls.tsx",
    "src/pages/heatmap/HeatmapStatsPanel.tsx"
   ],
@@ -3158,7 +3163,7 @@
    "src/pages/advancedReports/constantes.ts"
   ],
   "src/pages/advancedReports/ReportsGeographyTab.tsx": [
-   "src/components/reports/GeoHeatmap.tsx",
+   "src/components/map/GeoHeatmap.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/table.tsx",

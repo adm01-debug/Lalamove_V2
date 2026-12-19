@@ -234,9 +234,9 @@
    "canais_realtime": [],
    "usado_por": 4,
    "usado_por_arquivos": [
+    "src/components/map/GeoHeatmap.tsx",
     "src/components/map/OrderTrackingMap.tsx",
     "src/components/map/liveMap/useLiveMapView.ts",
-    "src/components/reports/GeoHeatmap.tsx",
     "src/pages/HeatmapPage.tsx"
    ],
    "coberto_por_testes": 1
@@ -936,9 +936,8 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 7,
    "usado_por_arquivos": [
-    "src/components/reports/GeoHeatmap.tsx",
     "src/hooks/useReportPresets.ts",
     "src/pages/AdvancedReportsPage.tsx",
     "src/pages/advancedReports/ReportsComparisonCard.tsx",
@@ -3065,8 +3064,9 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
+    "src/components/map/heatmapTipos.ts",
     "src/hooks/advancedReports/resumos.ts",
     "src/hooks/advancedReports/tipos.ts",
     "src/hooks/useAdvancedReports.ts",

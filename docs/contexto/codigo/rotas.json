@@ -1315,15 +1315,21 @@
     "useDeliveryHeatmapData",
     "useEffect",
     "useMapboxToken",
+    "useMemo",
     "useQuery",
+    "useRegionResolution",
+    "useRegionResolver",
     "useState"
    ],
    "hooks_locais": [
     "useDeliveryHeatmapData",
-    "useMapboxToken"
+    "useMapboxToken",
+    "useRegionResolution",
+    "useRegionResolver"
    ],
    "tabelas": [
-    "lalamove_orders"
+    "lalamove_orders",
+    "region_cache"
    ],
    "rpcs": [
     "upsert_runtime_error"
@@ -1338,7 +1344,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 44
   },
   {
    "caminho": "/incidents",
@@ -2773,7 +2779,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 61
   },
   {
    "caminho": "/reset-password",
@@ -3943,6 +3949,8 @@
     "useRef",
     "useRefreshCache",
     "useRefreshUapiToken",
+    "useRegionResolution",
+    "useRegionResolver",
     "useRemoveFromBlacklist",
     "useRemoveFromWhitelist",
     "useReportData",
@@ -4186,6 +4194,8 @@
     "useRecentOrders",
     "useRefreshCache",
     "useRefreshUapiToken",
+    "useRegionResolution",
+    "useRegionResolver",
     "useRemoveFromBlacklist",
     "useRemoveFromWhitelist",
     "useReportData",
@@ -4278,6 +4288,7 @@
     "permissions",
     "query_telemetry",
     "rate_limit_logs",
+    "region_cache",
     "risk_rules",
     "role_permissions",
     "runtime_error_logs",
@@ -4357,7 +4368,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 522
+   "arquivos_puxados": 525
   }
  ],
  "menu": [

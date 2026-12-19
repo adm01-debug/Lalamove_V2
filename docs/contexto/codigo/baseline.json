@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "17b5a3d822074b64f1e5c2658ba1b9b3760ed0af",
+  "commit": "1109da2dd90a2aef8e5f36e7d965130b72a20d2f",
   "branch": "main",
-  "data_commit": "2026-12-19T01:59:30-03:00",
+  "data_commit": "2026-12-19T02:19:07-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "1109da2",
+    "data": "2026-12-19",
+    "assunto": "refactor(mapa): unifica os dois mapas de calor num so componente (item 597) (#1591)"
+   },
+   {
+    "sha": "90aeb01",
+    "data": "2026-12-19",
+    "assunto": "docs(auditoria): fecha 37 itens revalidados como corrigidos no main (#1595)"
+   },
+   {
+    "sha": "d38257a",
+    "data": "2026-12-19",
+    "assunto": "docs(auditoria): fecha item 551, acoes UAPI bloqueadas pelo WAF ja removidas na #1463 (#1592)"
+   },
    {
     "sha": "17b5a3d",
     "data": "2026-12-19",
@@ -116,28 +131,13 @@
     "sha": "8e472d2",
     "data": "2026-12-18",
     "assunto": "test(e2e): confere cabecalho consistente em 12 rotas (item 640 / UX-095) (#1559)"
-   },
-   {
-    "sha": "025b1b9",
-    "data": "2026-12-18",
-    "assunto": "test(a11y): cobre foco, anuncio, item ativo e menus da navegacao (item 646 / UX-115) (#1566)"
-   },
-   {
-    "sha": "73dfa9b",
-    "data": "2026-12-18",
-    "assunto": "feat(ux): hover no menu prepara tambem os dados da rota (item 628 / UX-070) (#1560)"
-   },
-   {
-    "sha": "f3fba1e",
-    "data": "2026-12-18",
-    "assunto": "feat(ux): centraliza medidas da navegacao em tokens CSS (item 634 / UX-083) (#1564)"
    }
   ],
-  "arquivos_mudados_7d": 2227,
+  "arquivos_mudados_7d": 2230,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 165
+    "mudancas": 168
    },
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 138
+    "mudancas": 136
    },
    {
     "pasta": "src/components/layout",
@@ -161,19 +161,19 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 71
+    "mudancas": 74
    },
    {
     "pasta": "supabase/functions/lalamove-api",
     "mudancas": 62
    },
    {
-    "pasta": "src/lib/__tests__",
+    "pasta": "inventario/estado/rotas.json",
     "mudancas": 45
    },
    {
-    "pasta": "inventario/estado/rotas.json",
-    "mudancas": 44
+    "pasta": "src/lib/__tests__",
+    "mudancas": 45
    },
    {
     "pasta": "src/components/dashboard",
@@ -189,25 +189,25 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
-    "pasta": "supabase/migrations-ledger.txt",
-    "mudancas": 29
+    "pasta": "supabase/functions/zapp-callback",
+    "mudancas": 28
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 148
+    "mudancas": 151
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2197,
-  "arquivos_codigo": 1539,
-  "linhas_codigo": 225004,
+  "arquivos_total": 2199,
+  "arquivos_codigo": 1541,
+  "linhas_codigo": 225184,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
   "itens_menu": 51,
-  "modulos": 58,
+  "modulos": 57,
   "componentes": 339,
   "hooks": 148,
   "edge_functions": 39,
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 619,
+  "testes": 620,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -543,8 +543,8 @@
    "linhas": 662
   },
   "src/components": {
-   "arquivos": 379,
-   "linhas": 48205
+   "arquivos": 381,
+   "linhas": 48445
   },
   "src/contracts": {
    "arquivos": 3,
@@ -572,7 +572,7 @@
   },
   "src/pages": {
    "arquivos": 186,
-   "linhas": 33585
+   "linhas": 33525
   },
   "src/routes": {
    "arquivos": 6,

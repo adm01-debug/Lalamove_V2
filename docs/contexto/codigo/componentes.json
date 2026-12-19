@@ -1205,6 +1205,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/map/GeoHeatmap.tsx",
+   "exports": [
+    "GeoHeatmap",
+    "GeoHeatmapProps"
+   ],
+   "export_default": null,
+   "linhas": 408,
+   "dominio": "components/map",
+   "hooks_locais": [
+    "useMapboxToken"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/map/Google3DCanvas.tsx",
    "exports": [
     "Google3DCanvas"
@@ -2138,24 +2155,6 @@
    "dominio": "components/pwa",
    "hooks_locais": [
     "useServiceWorker"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/reports/GeoHeatmap.tsx",
-   "exports": [
-    "GeoHeatmap",
-    "GeoHeatmapProps",
-    "HeatmapMetric"
-   ],
-   "export_default": null,
-   "linhas": 328,
-   "dominio": "components/reports",
-   "hooks_locais": [
-    "useMapboxToken"
    ],
    "tabelas": [],
    "edges": [],
@@ -4159,7 +4158,7 @@
     "HeatmapPage"
    ],
    "export_default": null,
-   "linhas": 368,
+   "linhas": 278,
    "dominio": "pages",
    "hooks_locais": [
     "useDeliveryHeatmapData",

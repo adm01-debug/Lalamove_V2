@@ -981,7 +981,6 @@
     "components/health",
     "components/map",
     "components/orders",
-    "components/reports",
     "components/ui",
     "lib",
     "pages",
@@ -1014,13 +1013,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/map",
-    "components/reports",
     "hooks",
-    "hooks/mapbox",
-    "pages"
+    "hooks/mapbox"
    ],
    "coberto_por_testes": 6,
    "orfao": false
@@ -2516,7 +2513,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 141,
+   "usado_por": 142,
    "usado_por_modulos": [
     "components",
     "components/admin",

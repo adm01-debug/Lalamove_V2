@@ -21,7 +21,7 @@
    "src/services (7)"
   ],
   "testes": [
-   "co-localizado (__tests__) (270)",
+   "co-localizado (__tests__) (271)",
    "supabase/functions/<edge> (165)",
    "co-localizado (*.test) (73)"
   ],
@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
+   "refactor(mapa): unifica os dois mapas de calor num so componente (item 597) (#1591)",
+   "docs(auditoria): fecha 37 itens revalidados como corrigidos no main (#1595)",
+   "docs(auditoria): fecha item 551, acoes UAPI bloqueadas pelo WAF ja removidas na #1463 (#1592)",
    "feat(lote): progresso e botão Parar durante a abertura das conversas (item 503) (#1590)",
-   "docs(auditoria): fecha item 435, contatos e motoristas ja paginam por range (#1589)",
-   "docs(pendencias): tira pedido de apply ja feito do P-15 e fecha o item 429 (#1587)",
-   "docs(auditoria): fecha item 448 como nao aplicavel (lote nao tem acao destrutiva) (#1586)",
-   "test(estados): cobre carregando, erro e vazio no mapa ao vivo e no painel (item 454) (#1585)"
+   "docs(auditoria): fecha item 435, contatos e motoristas ja paginam por range (#1589)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

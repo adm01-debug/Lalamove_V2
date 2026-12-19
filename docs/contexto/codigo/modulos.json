@@ -921,6 +921,8 @@
     "useRecentOrders",
     "useRefreshCache",
     "useRefreshUapiToken",
+    "useRegionResolution",
+    "useRegionResolver",
     "useRemoveFromBlacklist",
     "useRemoveFromWhitelist",
     "useReportData",
@@ -1040,6 +1042,7 @@
     "permissions",
     "query_telemetry",
     "rate_limit_logs",
+    "region_cache",
     "risk_rules",
     "role_permissions",
     "runtime_error_logs",
@@ -1138,13 +1141,13 @@
   },
   {
    "modulo": "components/map",
-   "arquivos": 36,
-   "testes": 19,
-   "linhas": 5835,
+   "arquivos": 38,
+   "testes": 20,
+   "linhas": 6270,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
-   "componentes": 18,
+   "componentes": 19,
    "hooks_locais": [
     "useAllowedMapProviders",
     "useClusterMarkers",
@@ -1170,6 +1173,8 @@
     "useMapboxStaticImage",
     "useMapboxTilequery",
     "useMapboxToken",
+    "useRegionResolution",
+    "useRegionResolver",
     "useTilesProvider",
     "useTrackingData",
     "useTrackingHistory",
@@ -1198,6 +1203,7 @@
     "alerts",
     "geo_settings",
     "map_settings_overrides",
+    "region_cache",
     "tracking_events"
    ],
    "rpcs": [
@@ -1236,9 +1242,9 @@
    "importado_por_outros_modulos": [
     "components/dashboard",
     "components/orders",
-    "components/reports",
     "hooks",
     "pages",
+    "pages/advancedReports",
     "pages/map-tools"
    ],
    "depende_de_modulos": [
@@ -1587,61 +1593,6 @@
    ],
    "pacotes_externos": [
     "lucide-react"
-   ]
-  },
-  {
-   "modulo": "components/reports",
-   "arquivos": 1,
-   "testes": 0,
-   "linhas": 328,
-   "itens_menu": [],
-   "telas": [],
-   "papeis_das_telas": [],
-   "componentes": 1,
-   "hooks_locais": [
-    "useAdvancedReports",
-    "useMapboxToken",
-    "useRegionResolution",
-    "useRegionResolver"
-   ],
-   "hooks_definidos": [],
-   "edges": [
-    "geo-gateway",
-    "get-mapbox-token"
-   ],
-   "tabelas": [
-    "lalamove_orders",
-    "region_cache"
-   ],
-   "rpcs": [
-    "get_performance_por_periodo",
-    "upsert_runtime_error"
-   ],
-   "buckets": [],
-   "canais_realtime": [],
-   "env": [
-    "DEV",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_URL"
-   ],
-   "flags": [],
-   "papeis": [],
-   "diretos": {
-    "edges": [],
-    "tabelas": [],
-    "rpcs": []
-   },
-   "importado_por_outros_modulos": [
-    "pages/advancedReports"
-   ],
-   "depende_de_modulos": [
-    "components/map",
-    "hooks",
-    "lib"
-   ],
-   "pacotes_externos": [
-    "lucide-react",
-    "mapbox-gl"
    ]
   },
   {
@@ -3032,7 +2983,6 @@
     "components/orders",
     "components/performance",
     "components/pwa",
-    "components/reports",
     "components/ui",
     "components/webhooks",
     "hooks/advancedReports",
@@ -3386,7 +3336,6 @@
     "components/orders",
     "components/performance",
     "components/pwa",
-    "components/reports",
     "components/ui",
     "components/webhooks",
     "hooks",
@@ -3435,7 +3384,7 @@
    "modulo": "pages",
    "arquivos": 55,
    "testes": 5,
-   "linhas": 18206,
+   "linhas": 18116,
    "itens_menu": [
     "Alertas",
     "Aprovações",
@@ -4039,7 +3988,6 @@
     "jspdf",
     "jspdf-autotable",
     "lucide-react",
-    "mapbox-gl",
     "react-day-picker",
     "react-i18next",
     "react-router-dom",
@@ -4098,7 +4046,7 @@
    ],
    "depende_de_modulos": [
     "components/layout",
-    "components/reports",
+    "components/map",
     "components/ui",
     "hooks",
     "lib"
