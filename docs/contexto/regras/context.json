@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d904549630d55e20d697bf6e3a2d76f71c7018ef",
+  "sha": "c174c7f3c89ac454a5cd6e0abdaf1c8a7877df44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 01:56 UTC",
-  "files_total": 2159,
-  "code_files": 1897,
-  "code_lines": 257127
+  "generated_at": "2026-12-19 03:41 UTC",
+  "files_total": 2160,
+  "code_files": 1898,
+  "code_lines": 257256
  },
  "version": "1.3.2",
- "facts_hash": "655dc7117d787b11",
+ "facts_hash": "fbfa61b0e79b6af0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 897,
-   ".tsx": 492,
+   ".tsx": 493,
    ".sql": 361,
    ".mjs": 140,
    ".py": 7,
@@ -22226,7 +22226,7 @@
     "file": ".github/workflows/restore-drill.yml"
    }
   ],
-  "components_count": 376,
+  "components_count": 377,
   "hooks": [
    {
     "name": "useOrders",
@@ -24099,8 +24099,8 @@
   },
   {
    "module": "src/components",
-   "files": 375,
-   "lines": 47717,
+   "files": 376,
+   "lines": 47846,
    "tables": [
     "active_tracking",
     "alerts",
@@ -24258,6 +24258,7 @@
     "src/components/dashboard/__tests__/CardBoundary.test.tsx",
     "src/components/dashboard/__tests__/OrdersTable.test.tsx",
     "src/components/dashboard/__tests__/guardianPodSelo.test.ts",
+    "src/components/dashboard/__tests__/memoFE091.test.tsx",
     "src/components/dashboard/ordersTable/OrderCard.tsx",
     "src/components/dashboard/ordersTable/OrderPreviewCard.tsx",
     "src/components/dashboard/ordersTable/OrdersTableDesktop.tsx",
@@ -24280,8 +24281,7 @@
     "src/components/lalamove/UapiOrderHistoryPanel.tsx",
     "src/components/lalamove/UapiSessionRequired.tsx",
     "src/components/lalamove/UapiSnapshotBadge.tsx",
-    "src/components/lalamove/UapiStatementPanel.tsx",
-    "src/components/lalamove/UapiTokenPairForm.tsx"
+    "src/components/lalamove/UapiStatementPanel.tsx"
    ]
   },
   {
@@ -47143,6 +47143,18 @@
    {
     "file": "src/components/dashboard/__tests__/guardianPodSelo.test.ts",
     "name": "pedido sem exigencia de POD nao mostra o selo"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/memoFE091.test.tsx",
+    "name": "FE-091 - memo em OrderCard e AlertCard"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/memoFE091.test.tsx",
+    "name": "OrderCard nao redesenha quando o pai recria openAlerts com o mesmo alerta do pedido"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/memoFE091.test.tsx",
+    "name": "AlertCard nao redesenha com a mesma lista e entrega o alerta clicado em onDismiss"
    },
    {
     "file": "src/components/drivers/__tests__/DriverProfileTabs.avaliacao.test.tsx",
@@ -78445,7 +78457,7 @@
   ]
  },
  "manual": [],
- "readme": "# 🚀 Lalamove Intelligence\n\n> Sistema completo de gestão e rastreamento de entregas Lalamove com screening de motoristas, alertas em tempo real e integrações.\n\n![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)\n![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)\n![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)\n![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)\n![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)\n\n---\n\n## 📋 Índice\n\n- [🏆 Relatório de Auditoria](#-relatório-de-auditoria)\n- [🎯 Visão Geral](#-visão-geral)\n- [🏗 Arquitetura](#-arquitetura)\n- [🛠 Stack Tecnológico](#-stack-tecnológico)\n- [📁 Estrutura do Projeto](#-estrutura-do-projeto)\n- [Instalação e Configuração](#-instalação-e-configuração)\n- [🗄️ Banco de Dados](#-banco-de-dados)\n- [⚡ Edge Functions](#-edge-functions)\n- [🧩 Componentes](#-componentes)\n- [🪝 Hooks Customizados](#-hooks-customizados)\n- [📡 Serviços](#-serviços)\n- [📄 Páginas](#-páginas)\n- [🚀 Funcionalidades Principais](#-funcionalidades-principais)\n- [🔗 Integrações](#-integrações)\n- [🔐 Variáveis de Ambiente](#-variáveis-de-ambiente)\n- [🚢 Deploy](#-deploy)\n\n---\n\n## 🏆 Relatório de Auditoria\n\nO sistema passa por auditorias regulares para garantir os mais altos padrões de segurança e performance.\n\n- **[Versão Markdown](docs/audit_report.md)**: Relatório técnico completo e detalhado.\n- **[Versão PDF (Geração via CI)](docs/audit_report.pdf)**: Versão formatada para exportação e apresentações executivas.\n- **[Análise Mestra Lalamove](docs/LALAMOVE_MASTER_ANALYSIS.md)**: Fonte única de verdade da integração Lalamove (v3 + UAPI), errata de produção, matriz de cobertura e roteiro de 30 etapas.\n\n> *Nota: O PDF é gerado automaticamente a partir do Markdown durante o processo de build.*\n\n---\n\n## 🎯 Visão Geral\n\nO **Lalamove Intelligence** é uma plataforma completa de gestão logística que integra com a API Lalamove para:\n\n- **Monitoramento em tempo real** de entregas com mapa interativo\n- **Avaliação automática de motoristas** com scoring de risco baseado em IA\n- **Sistema de aprovações** com fila de aprovação manual para motoristas de risco\n- **Alertas multicanal** (Push, Email, SMS, WhatsApp, Slack, Bitrix24)\n- **Rastreamento GPS** com detecção de desvio de rota e paradas prolongadas\n- **Dashboard analítico** com métricas de desempenho e SLA\n- **Integração Bitrix24** para sincronização de deals/pedidos\n\n---\n\n## 📊 Diagramas de Fluxo\n\n### Fluxo de Avaliação de Motorista\n\n```mermaid\nflowchart TD\n    A[🚚 Webhook Lalamove<br/>DRIVER_ASSIGNED] --> B{Motorista existe<br/>no sistema?}\n    \n    B -->|Não| C[Criar novo motorista<br/>status: PENDING_APPROVAL]\n    B -->|Sim| D{Verificar<br/>Whitelist/Blacklist}\n    C --> D\n    \n    D -->|Blacklist| E[❌ BLOQUEADO<br/>Rejeitar automaticamente]\n    D -->|Whitelist| F[✅ APROVADO<br/>Permitir automaticamente]\n    D -->|Nenhum| G[Buscar Histórico]\n    \n    G --> H[📊 Buscar pedidos<br/>últimos 90 dias]\n    G --> I[⚠️ Buscar incidentes<br/>não resolvidos]\n    \n    H --> J[Calcular Estatísticas]\n    I --> J\n    \n    J --> K[🧮 RiskCalculatorService]\n    \n    K --> L{Score de Risco}\n    \n    L -->|0-2.5 LOW| M[✅ Aprovar<br/>Automaticamente]\n    L -->|2.5-5.0 MEDIUM| N[⚠️ Aprovação<br/>Manual Requerida]\n    L -->|5.0-7.5 HIGH| N\n    L -->|7.5-10 CRITICAL| O[❌ Bloquear<br/>Automaticamente]\n    \n    N --> P[📋 Criar entrada na<br/>Fila de Aprovações]\n    P --> Q[🔔 Enviar Alerta<br/>APPROVAL_REQUIRED]\n    \n    M --> R[💾 Salvar Avaliação]\n    N --> R\n    O --> R\n    \n    R --> S[📈 Atualizar driver<br/>risk_score, risk_level]\n    \n    style E fill:#ff6b6b,color:#fff\n    style F fill:#51cf66,color:#fff\n    style M fill:#51cf66,color:#fff\n    style O fill:#ff6b6b,color:#fff\n    style N fill:#ffd43b,color:#000\n```\n\n### Cálcu …",
+ "readme": "# 🚀 Lalamove Intelligence\n\n> Sistema completo de gestão e rastreamento de entregas Lalamove com screening de motoristas, alertas em tempo real e integrações.\n\n![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)\n![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)\n![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)\n![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)\n![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)\n\n---\n\n## 📋 Índice\n\n- [🏆 Relatório de Auditoria](#-relatório-de-auditoria)\n- [🎯 Visão Geral](#-visão-geral)\n- [🏗 Arquitetura](#-arquitetura)\n- [🛠 Stack Tecnológico](#-stack-tecnológico)\n- [📁 Estrutura do Projeto](#-estrutura-do-projeto)\n- [Instalação e Configuração](#-instalação-e-configuração)\n- [🗄️ Banco de Dados](#-banco-de-dados)\n- [⚡ Edge Functions](#-edge-functions)\n- [🧩 Componentes](#-componentes)\n- [🪝 Hooks Customizados](#-hooks-customizados)\n- [📡 Serviços](#-serviços)\n- [📄 Páginas](#-páginas)\n- [🚀 Funcionalidades Principais](#-funcionalidades-principais)\n- [🔗 Integrações](#-integrações)\n- [🔐 Variáveis de Ambiente](#-variáveis-de-ambiente)\n- [🚢 Deploy](#-deploy)\n\n---\n\n## 🏆 Relatório de Auditoria\n\nO sistema passa por auditorias regulares para garantir os mais altos padrões de segurança e performance.\n\n- **[Versão Markdown](docs/audit_report.md)**: Relatório técnico completo e detalhado.\n- **[Versão PDF (Geração via CI)](docs/audit_report.pdf)**: Versão formatada para exportação e apresentações executivas.\n- **[Análise Mestra Lalamove](docs/LALAMOVE_MASTER_ANALYSIS.md)**: Fonte única de verdade da integração Lalamove (v3 + UAPI), errata de produção, matriz de cobertura e roteiro de 30 etapas.\n\n> *Nota: O PDF é gerado automaticamente a partir do Markdown durante o processo de build.*\n\n---\n\n## 🎯 Visão Geral\n\nO **Lalamove Intelligence** é uma plataforma completa de gestão logística que integra com a API Lalamove para:\n\n- **Monitoramento em tempo real** de entregas com mapa interativo\n- **Avaliação automática de motoristas** com scoring de risco baseado em IA\n- **Sistema de aprovações** com fila de aprovação manual para motoristas de risco\n- **Alertas multicanal** (Push, Email, SMS, WhatsApp, Slack, Bitrix24)\n- **Rastreamento GPS** com detecção de desvio de rota e paradas prolongadas\n- **Dashboard analítico** com métricas de desempenho e SLA\n- **Integração Bitrix24** para sincronização de deals/pedidos\n\n---\n\n## 📊 Diagramas de Fluxo\n\n### Fluxo de Avaliação de Motorista\n\n```mermaid\nflowchart TD\n    A[🚚 Webhook Lalamove<br/>DRIVER_ASSIGNED] --> B{Motorista existe<br/>no sistema?}\n    \n    B -->|Não| C[Criar novo motorista<br/>status: PENDING_APPROVAL]\n    B -->|Sim| D{Verificar<br/>Whitelist/Blacklist}\n    C --> D\n    \n    D -->|Blacklist| E[❌ BLOQUEADO<br/>Rejeitar automaticamente]\n    D -->|Whitelist| F[✅ APROVADO<br/>Permitir automaticamente]\n    D -->|Nenhum| G[Buscar Histórico]\n    \n    G --> H[📊 Buscar pedidos<br/>últimos 90 dias]\n    G --> I[⚠️ Buscar incidentes<br/>não resolvidos]\n    \n    H --> J[Calcular Estatísticas]\n    I --> J\n    \n    J --> K[🧮 Cálculo de risco<br/>avaliacoes.ts]\n    \n    K --> L{Score de Risco}\n    \n    L -->|0-2.5 LOW| M[✅ Aprovar<br/>Automaticamente]\n    L -->|2.5-5.0 MEDIUM| N[⚠️ Aprovação<br/>Manual Requerida]\n    L -->|5.0-7.5 HIGH| N\n    L -->|7.5-10 CRITICAL| O[❌ Bloquear<br/>Automaticamente]\n    \n    N --> P[📋 Criar entrada na<br/>Fila de Aprovações]\n    P --> Q[🔔 Enviar Alerta<br/>APPROVAL_REQUIRED]\n    \n    M --> R[💾 Salvar Avaliação]\n    N --> R\n    O --> R\n    \n    R --> S[📈 Atualizar driver<br/>risk_score, risk_level]\n    \n    style E fill:#ff6b6b,color:#fff\n    style F fill:#51cf66,color:#fff\n    style M fill:#51cf66,color:#fff\n    style O fill:#ff6b6b,color:#fff\n    style N fill:#ffd43b,color:#000\n` …",
  "code_files": {
   "eslint.config.js": {
    "path": "eslint.config.js",
@@ -84865,7 +84877,7 @@
   },
   "src/components/dashboard/AlertsPanel.tsx": {
    "path": "src/components/dashboard/AlertsPanel.tsx",
-   "lines": 209,
+   "lines": 213,
    "exports": [
     "function AlertsPanel"
    ],
@@ -84972,7 +84984,7 @@
   },
   "src/components/dashboard/OrdersTable.tsx": {
    "path": "src/components/dashboard/OrdersTable.tsx",
-   "lines": 121,
+   "lines": 122,
    "exports": [
     "const OrdersTable"
    ]
@@ -85092,11 +85104,21 @@
     "pedido sem exigencia de POD nao mostra o selo"
    ]
   },
+  "src/components/dashboard/__tests__/memoFE091.test.tsx": {
+   "path": "src/components/dashboard/__tests__/memoFE091.test.tsx",
+   "lines": 105,
+   "is_test": true,
+   "tests": [
+    "FE-091 - memo em OrderCard e AlertCard",
+    "OrderCard nao redesenha quando o pai recria openAlerts com o mesmo alerta do pedido",
+    "AlertCard nao redesenha com a mesma lista e entrega o alerta clicado em onDismiss"
+   ]
+  },
   "src/components/dashboard/ordersTable/OrderCard.tsx": {
    "path": "src/components/dashboard/ordersTable/OrderCard.tsx",
-   "lines": 134,
+   "lines": 153,
    "exports": [
-    "function OrderCard"
+    "const OrderCard"
    ],
    "status_values": [
     {
@@ -118446,10 +118468,60 @@
   }
  },
  "git": {
-  "sha": "d904549630d55e20d697bf6e3a2d76f71c7018ef",
+  "sha": "c174c7f3c89ac454a5cd6e0abdaf1c8a7877df44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "c174c7f",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "perf(dashboard): memoiza linha de pedido mobile e card de alerta (item 577) (#1578)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "src/components/dashboard/AlertsPanel.tsx",
+     "src/components/dashboard/OrdersTable.tsx",
+     "src/components/dashboard/__tests__/memoFE091.test.tsx",
+     "src/components/dashboard/ordersTable/OrderCard.tsx"
+    ]
+   },
+   {
+    "sha": "3793542",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "docs(ci): corrige secrets reais e mapa de verify_jwt do deploy de edges (item 871) (#1576)",
+    "files": [
+     "docs/EDGE_DEPLOY_PIPELINE.md",
+     "docs/agentes/github-ci.md",
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
+   {
+    "sha": "070c23f",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): fecha itens 202, 213, 230 e 588 e redige dado real residual (#1575)",
+    "files": [
+     "docs/auditorias/PENDENCIAS_DOCS_X_REALIDADE_2026-12-05.md",
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
+   {
+    "sha": "938eb4f",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): fecha itens ja resolvidos na main e sincroniza o checklist de seguranca (#1573)",
+    "files": [
+     "README.md",
+     "SECURITY_CHECKLIST.md",
+     "docs/API_REFERENCE.md",
+     "docs/CACHE_SYSTEM.md",
+     "docs/JOB_QUEUE_SYSTEM.md",
+     "docs/LEVANTAMENTO_COMPLETO_FUNCIONALIDADES.md",
+     "docs/LOGGING_AND_HEALTH.md",
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
    {
     "sha": "d904549",
     "date": "2026-12-18",
@@ -118822,56 +118894,12 @@
     "files": [
      "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
     ]
-   },
-   {
-    "sha": "b45f1ed",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "docs(navegacao): cria docs/agentes/navegacao.md e cita no AGENTS.md (item 682) (#1546)",
-    "files": [
-     "AGENTS.md",
-     "docs/agentes/navegacao.md"
-    ]
-   },
-   {
-    "sha": "393a0da",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "test(navegacao): cobre o helper de estado na URL useSearchParamsState (item 659) (#1545)",
-    "files": [
-     "src/hooks/__tests__/useSearchParamsState.test.tsx"
-    ]
-   },
-   {
-    "sha": "3055c57",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(pedidos): identificador do pedido vira link real para abrir em nova aba (item 655) (#1542)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "src/components/dashboard/__tests__/OrdersTable.test.tsx",
-     "src/components/dashboard/ordersTable/OrderCard.tsx",
-     "src/components/dashboard/ordersTable/OrdersTableDesktop.tsx",
-     "src/lib/linksPedido.ts"
-    ]
-   },
-   {
-    "sha": "c33afcf",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(navegacao): barra de progresso so aparece apos 150ms e e anunciada a leitores de tela (item 641) (#1541)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "src/components/layout/RouteProgressBar.test.tsx",
-     "src/components/layout/RouteProgressBar.tsx",
-     "src/components/layout/route-progresso.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    6
+    8
    ],
    [
     "src/components/layout/Header.tsx",
@@ -118883,7 +118911,7 @@
    ],
    [
     "docs/agentes/navegacao.md",
-    4
+    3
    ],
    [
     "src/components/layout/MobileBottomNav.tsx",
@@ -118906,11 +118934,11 @@
     3
    ],
    [
-    "src/components/RouteLoadingGuard.tsx",
+    "docs/agentes/github-ci.md",
     2
    ],
    [
-    "src/hooks/__tests__/useSearchParamsState.test.tsx",
+    "src/components/RouteLoadingGuard.tsx",
     2
    ],
    [
@@ -118942,11 +118970,11 @@
     2
    ],
    [
-    "e2e/helpers/viewports.ts",
+    "src/components/dashboard/AlertsPanel.tsx",
     1
    ],
    [
-    "e2e/tablet-shell.e2e.ts",
+    "src/components/dashboard/OrdersTable.tsx",
     1
    ]
   ]

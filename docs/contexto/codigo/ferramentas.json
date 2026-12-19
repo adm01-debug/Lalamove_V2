@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1390)",
+   "TypeScript (1391)",
    "SQL (361)",
    "Markdown (155)",
    "JavaScript (146)",
@@ -480,7 +480,7 @@
   {
    "arquivo": "README.md",
    "titulo": "🚀 Lalamove Intelligence",
-   "linhas": 1461
+   "linhas": 1407
   },
   {
    "arquivo": "SECURITY_CHECKLIST.md",
@@ -505,7 +505,7 @@
   {
    "arquivo": "docs/API_REFERENCE.md",
    "titulo": "📘 API Reference - Lalamove Guardian",
-   "linhas": 948
+   "linhas": 950
   },
   {
    "arquivo": "docs/ARCHITECTURE.md",
@@ -530,7 +530,7 @@
   {
    "arquivo": "docs/CACHE_SYSTEM.md",
    "titulo": "📊 Sistema de Cache - Materialized Views",
-   "linhas": 51
+   "linhas": 52
   },
   {
    "arquivo": "docs/CONTRIBUTING.md",
@@ -555,7 +555,7 @@
   {
    "arquivo": "docs/EDGE_DEPLOY_PIPELINE.md",
    "titulo": "Pipeline de deploy das edge functions — 2026-11",
-   "linhas": 65
+   "linhas": 75
   },
   {
    "arquivo": "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
@@ -585,7 +585,7 @@
   {
    "arquivo": "docs/JOB_QUEUE_SYSTEM.md",
    "titulo": "📦 Sistema de Filas Assíncronas - Job Queue",
-   "linhas": 578
+   "linhas": 545
   },
   {
    "arquivo": "docs/LALAMOVE_API_V3.md",
@@ -610,7 +610,7 @@
   {
    "arquivo": "docs/LEVANTAMENTO_COMPLETO_FUNCIONALIDADES.md",
    "titulo": "📋 Levantamento Completo e Exaustivo de Funcionalidades",
-   "linhas": 927
+   "linhas": 926
   },
   {
    "arquivo": "docs/LGPD_MENSAGERIA.md",
@@ -625,7 +625,7 @@
   {
    "arquivo": "docs/LOGGING_AND_HEALTH.md",
    "titulo": "📊 Logging & Health Checks",
-   "linhas": 529
+   "linhas": 342
   },
   {
    "arquivo": "docs/MAPBOX.md",

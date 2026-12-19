@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `d904549630d55e20d697bf6e3a2d76f71c7018ef` (2026-12-18T22:56:23-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `c174c7f3c89ac454a5cd6e0abdaf1c8a7877df44` (2026-12-19T00:41:08-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1390), SQL (361), Markdown (155), JavaScript (146), JSON (50), YAML (13), Shell (10), Python (7)
+- linguagens: TypeScript (1391), SQL (361), Markdown (155), JavaScript (146), JSON (50), YAML (13), Shell (10), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2193 |
-| arquivos_codigo | 1535 |
-| linhas_codigo | 224417 |
+| arquivos_total | 2194 |
+| arquivos_codigo | 1536 |
+| linhas_codigo | 224546 |
 | rotas | 57 |
 | rotas_protegidas | 46 |
 | rotas_com_mfa | 17 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 101 |
 | migrations | 340 |
 | cron_jobs | 37 |
-| testes | 616 |
+| testes | 617 |
 | workflows | 9 |
 | scripts | 125 |
 | docs_md | 155 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (204), src/pages (129), src/hooks (4)
 - hooks: src/hooks (114), src/components (28), src/pages (4)
 - servicos_logica: src/lib (73), src/integrations (22), src/services (7)
-- testes: co-localizado (__tests__) (267), supabase/functions/<edge> (165), co-localizado (*.test) (73)
+- testes: co-localizado (__tests__) (268), supabase/functions/<edge> (165), co-localizado (*.test) (73)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (43), scripts/legacy (21), scripts/db-audit (20)
@@ -328,24 +328,24 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14331 nós · 32972 arestas · 977 comunidades · grafo do commit `d9045496`
-- comunidades maiores: cn (287), contract.ts (239), lucide-react (191), send-notification/index.ts (173), vitest (165), @tanstack/react-query (164), badge.tsx (163), lalamove-api/index.ts (150), ref_node_fs (147), ref_node_url (131), input.tsx (117), types/index.ts (112)
+- 14324 nós · 33000 arestas · 968 comunidades · grafo do commit `c174c7f3`
+- comunidades maiores: cn (262), lucide-react (221), contract.ts (205), vitest (205), 4. Componentes, hooks, libs e estado — **revisado** (179), @tanstack/react-query (150), send-notification/index.ts (137), ref_node_fs (124), dialog.tsx (119), react (118), lalamove-webhook/index.ts (117), AppLayout.tsx (116)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (134)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (138)
 - inventario/estado/rotas.json (46)
 - supabase/migrations-ledger.txt (29)
-- supabase/functions/lalamove-api/index.ts (21)
+- supabase/functions/lalamove-api/index.ts (20)
 - src/components/layout/AppLayout.tsx (13)
 - src/components/layout/Sidebar.tsx (13)
 - src/components/layout/MobileBottomNav.tsx (12)
 - src/routes/route-config.ts (11)
 - src/components/layout/Header.tsx (10)
 - src/components/ui/smart-breadcrumbs.tsx (10)
-- supabase/functions/send-notification/index.ts (10)
 - src/components/layout/MobileSidebar.tsx (9)
 - supabase/functions/lalamove-uapi/index.ts (9)
+- docs/agentes/github-ci.md (8)
 - docs/ci/MATRIZ_EDGE_TABELA.md (8)
 - src/App.tsx (8)
 
@@ -391,36 +391,36 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `AGENTS.md` — AGENTS.md — Lalamove V2 (162 linhas)
 - `CHANGELOG.md` — Changelog (490 linhas)
 - `CLAUDE.md` (2 linhas)
-- `README.md` — 🚀 Lalamove Intelligence (1461 linhas)
+- `README.md` — 🚀 Lalamove Intelligence (1407 linhas)
 - `SECURITY_CHECKLIST.md` — Security Checklist - Lalamove Guardian (102 linhas)
 - `docs/ACHADO_GATEWAY_PROXY_2026-11.md` — Achado: o `lalamove-gateway` aponta para um proxy que não existe (48 linhas)
 - `docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md` — Lalamove V2 — Análise Exaustiva e Plano de Integração Completo (709 linhas)
 - `docs/API_CONTRACTS.md` — 📑 Contratos de API — Webhooks & Edge Functions (275 linhas)
-- `docs/API_REFERENCE.md` — 📘 API Reference - Lalamove Guardian (948 linhas)
+- `docs/API_REFERENCE.md` — 📘 API Reference - Lalamove Guardian (950 linhas)
 - `docs/ARCHITECTURE.md` — 🏗️ Arquitetura - Lalamove Guardian (976 linhas)
 - `docs/AUDITORIA_PRS_FECHADAS_2026-11.md` — Auditoria das PRs fechadas sem merge — 2026-11-21 (byte a byte) (67 linhas)
 - `docs/AUDITORIA_TECNICA_2026-09.md` — 🔬 Auditoria Técnica — Lalamove V2 (223 linhas)
 - `docs/BACKUP_E_RESTORE.md` — Backup e restore do banco (83 linhas)
-- `docs/CACHE_SYSTEM.md` — 📊 Sistema de Cache - Materialized Views (51 linhas)
+- `docs/CACHE_SYSTEM.md` — 📊 Sistema de Cache - Materialized Views (52 linhas)
 - `docs/CONTRIBUTING.md` — 🤝 Contributing - Lalamove Guardian (110 linhas)
 - `docs/CRON_JOBS.md` — ⏱️ Cron Jobs & Rotinas de Manutenção (165 linhas)
 - `docs/DATA_DICTIONARY.md` — 📖 Dicionário de Dados — Lalamove Intelligence (100 linhas)
 - `docs/DEPLOYMENT.md` — 🚀 Deployment - Lalamove Guardian (153 linhas)
-- `docs/EDGE_DEPLOY_PIPELINE.md` — Pipeline de deploy das edge functions — 2026-11 (65 linhas)
+- `docs/EDGE_DEPLOY_PIPELINE.md` — Pipeline de deploy das edge functions — 2026-11 (75 linhas)
 - `docs/FUNCIONALIDADES_E_FERRAMENTAS.md` — 📋 Levantamento Completo de Funcionalidades e Ferramentas (725 linhas)
 - `docs/GEO_CONTRACT.md` — Contrato de dados do motor geo (312 linhas)
 - `docs/GEO_PENDENCIAS.md` — O que ficou desligado ou para depois (47 linhas)
 - `docs/GEO_PROVIDERS.md` — Como adicionar um provedor de mapa (HERE, TomTom, …) (59 linhas)
 - `docs/GOOGLE_MAPS.md` — Google Maps na Lalamove V2 (157 linhas)
-- `docs/JOB_QUEUE_SYSTEM.md` — 📦 Sistema de Filas Assíncronas - Job Queue (578 linhas)
+- `docs/JOB_QUEUE_SYSTEM.md` — 📦 Sistema de Filas Assíncronas - Job Queue (545 linhas)
 - `docs/LALAMOVE_API_V3.md` — Lalamove API v3 — Documentação Técnica Completa (Brasil) (653 linhas)
 - `docs/LALAMOVE_FAILURE_SIMULATION.md` — Simulação exaustiva de cenários de falha — Lalamove (v3 + UAPI) (70 linhas)
 - `docs/LALAMOVE_MASTER_ANALYSIS.md` — 🔬 Lalamove — Análise Mestra e Roteiro de Evolução (482 linhas)
 - `docs/LALAMOVE_SCORECARD.md` — Scorecard de Conformidade Lalamove — 22 dimensões (45 linhas)
-- `docs/LEVANTAMENTO_COMPLETO_FUNCIONALIDADES.md` — 📋 Levantamento Completo e Exaustivo de Funcionalidades (927 linhas)
+- `docs/LEVANTAMENTO_COMPLETO_FUNCIONALIDADES.md` — 📋 Levantamento Completo e Exaustivo de Funcionalidades (926 linhas)
 - `docs/LGPD_MENSAGERIA.md` — LGPD na mensageria (etapa 142) (71 linhas)
 - `docs/LGPD_SISTEMA.md` — LGPD — inventário do sistema inteiro (item 101) (136 linhas)
-- `docs/LOGGING_AND_HEALTH.md` — 📊 Logging & Health Checks (529 linhas)
+- `docs/LOGGING_AND_HEALTH.md` — 📊 Logging & Health Checks (342 linhas)
 - `docs/MAPBOX.md` — MAPBOX — Inventário e Referência (21/11/2026) (245 linhas)
 - `docs/MIGRATION_RECONCILIATION_2026-11.md` — Reconciliação ledger × schema × repo — 2026-11-21 (70 linhas)
 - `docs/PLANO_ESTADO_LALAMOVE_V2_2026-11-21.md` — Lalamove V2 — estado da sessão de 21/11/2026 (continuidade) (197 linhas)
@@ -439,6 +439,10 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-19 `c174c7f` perf(dashboard): memoiza linha de pedido mobile e card de alerta (item 577) (#1578)
+- 2026-12-19 `3793542` docs(ci): corrige secrets reais e mapa de verify_jwt do deploy de edges (item 871) (#1576)
+- 2026-12-18 `070c23f` docs(auditoria): fecha itens 202, 213, 230 e 588 e redige dado real residual (#1575)
+- 2026-12-18 `938eb4f` docs(auditoria): fecha itens ja resolvidos na main e sincroniza o checklist de seguranca (#1573)
 - 2026-12-18 `d904549` feat(navegacao): suite tablet deterministica e regressao visual de cabecalho e menu (itens 676 e 679) (#1572)
 - 2026-12-18 `21fe3ad` feat(navegacao): contrato de URL no Voltar (overlay push, filtro replace, wizard ?novo=1) (#1571)
 - 2026-12-18 `41d65c2` test(e2e): mede a duracao da troca de tela nas 5 rotas mais usadas (item 632 / UX-078) (#1563)
@@ -450,10 +454,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-18 `025b1b9` test(a11y): cobre foco, anuncio, item ativo e menus da navegacao (item 646 / UX-115) (#1566)
 - 2026-12-18 `73dfa9b` feat(ux): hover no menu prepara tambem os dados da rota (item 628 / UX-070) (#1560)
 - 2026-12-18 `f3fba1e` feat(ux): centraliza medidas da navegacao em tokens CSS (item 634 / UX-083) (#1564)
-- 2026-12-18 `5eb3758` test(e2e): cobre voltar ao topo na troca de tela e movimento reduzido (item 631 / UX-077) (#1562)
-- 2026-12-18 `66167b4` feat(ux): reduz ruido da faixa superior e leva favorito ao menu Mais (item 639 / UX-089) (#1558)
-- 2026-12-18 `0c06632` feat(navegacao): acoes de pagina no cabecalho via contexto (item 633 / UX-081) (#1556)
-- 2026-12-18 `909fda3` chore(ci): reajusta teto do bundle inicial para o medido na main + 1 KB (#1561)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

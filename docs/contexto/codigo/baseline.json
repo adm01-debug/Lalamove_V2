@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "d904549630d55e20d697bf6e3a2d76f71c7018ef",
+  "commit": "c174c7f3c89ac454a5cd6e0abdaf1c8a7877df44",
   "branch": "main",
-  "data_commit": "2026-12-18T22:56:23-03:00",
+  "data_commit": "2026-12-19T00:41:08-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "c174c7f",
+    "data": "2026-12-19",
+    "assunto": "perf(dashboard): memoiza linha de pedido mobile e card de alerta (item 577) (#1578)"
+   },
+   {
+    "sha": "3793542",
+    "data": "2026-12-19",
+    "assunto": "docs(ci): corrige secrets reais e mapa de verify_jwt do deploy de edges (item 871) (#1576)"
+   },
+   {
+    "sha": "070c23f",
+    "data": "2026-12-18",
+    "assunto": "docs(auditoria): fecha itens 202, 213, 230 e 588 e redige dado real residual (#1575)"
+   },
+   {
+    "sha": "938eb4f",
+    "data": "2026-12-18",
+    "assunto": "docs(auditoria): fecha itens ja resolvidos na main e sincroniza o checklist de seguranca (#1573)"
+   },
    {
     "sha": "d904549",
     "data": "2026-12-18",
@@ -111,41 +131,21 @@
     "sha": "b1dfe6a",
     "data": "2026-12-18",
     "assunto": "fix(navegacao): Voltar como link real, trava durante operacao e reaproveita cache (itens 609, 611 e 612) (#1548)"
-   },
-   {
-    "sha": "17e97b6",
-    "data": "2026-12-18",
-    "assunto": "chore(scripts): arquiva one-offs permissivos em scripts/legacy (item 78) (#1552)"
-   },
-   {
-    "sha": "062b84b",
-    "data": "2026-12-18",
-    "assunto": "fix(lalamove): Explorador chama acoes nomeadas reais do gateway (item 79) (#1550)"
-   },
-   {
-    "sha": "c3e6631",
-    "data": "2026-12-18",
-    "assunto": "chore(ci): ativa hooks de git versionados (item 76) (#1551)"
-   },
-   {
-    "sha": "2827c7a",
-    "data": "2026-12-18",
-    "assunto": "feat(navegacao): categorias abertas do menu sincronizam entre abas (item 658 / UX-161) (#1549)"
    }
   ],
-  "arquivos_mudados_7d": 2225,
+  "arquivos_mudados_7d": 2226,
   "pastas_mais_mudadas_30d": [
+   {
+    "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
+    "mudancas": 155
+   },
    {
     "pasta": "src/components/ui",
     "mudancas": 152
    },
    {
-    "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 151
-   },
-   {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 139
+    "mudancas": 138
    },
    {
     "pasta": "src/components/layout",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 109
+    "mudancas": 107
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 64
+    "mudancas": 62
    },
    {
     "pasta": "inventario/estado/rotas.json",
@@ -181,25 +181,25 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 34
+    "mudancas": 38
    },
    {
     "pasta": "src/integrations/supabase",
     "mudancas": 34
    },
    {
-    "pasta": "supabase/functions/send-notification",
-    "mudancas": 32
-   },
-   {
     "pasta": "src/pages/__tests__",
     "mudancas": 31
+   },
+   {
+    "pasta": "supabase/migrations-ledger.txt",
+    "mudancas": 29
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 134
+    "mudancas": 138
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
@@ -238,16 +238,16 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/components/layout/MobileSidebar.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "supabase/functions/lalamove-uapi/index.ts",
     "mudancas": 9
+   },
+   {
+    "arquivo": "docs/agentes/github-ci.md",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
@@ -262,11 +262,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 7
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 8
    },
    {
-    "arquivo": "docs/agentes/github-ci.md",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 7
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2193,
-  "arquivos_codigo": 1535,
-  "linhas_codigo": 224417,
+  "arquivos_total": 2194,
+  "arquivos_codigo": 1536,
+  "linhas_codigo": 224546,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 616,
+  "testes": 617,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -543,8 +543,8 @@
    "linhas": 662
   },
   "src/components": {
-   "arquivos": 375,
-   "linhas": 47717
+   "arquivos": 376,
+   "linhas": 47846
   },
   "src/contracts": {
    "arquivos": 3,

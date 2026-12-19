@@ -21,7 +21,7 @@
    "src/services (7)"
   ],
   "testes": [
-   "co-localizado (__tests__) (267)",
+   "co-localizado (__tests__) (268)",
    "supabase/functions/<edge> (165)",
    "co-localizado (*.test) (73)"
   ],
@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
-   "feat(navegacao): suite tablet deterministica e regressao visual de cabecalho e menu (itens 676 e 679) (#1572)",
-   "feat(navegacao): contrato de URL no Voltar (overlay push, filtro replace, wizard ?novo=1) (#1571)",
-   "test(e2e): mede a duracao da troca de tela nas 5 rotas mais usadas (item 632 / UX-078) (#1563)",
-   "test(layout): trava remontagem do menu e cabecalho na troca de rota (item 680 / UX-190) (#1569)",
-   "feat(ux): unifica indicador de item ativo nas navegacoes (item 635 / UX-084) (#1565)"
+   "perf(dashboard): memoiza linha de pedido mobile e card de alerta (item 577) (#1578)",
+   "docs(ci): corrige secrets reais e mapa de verify_jwt do deploy de edges (item 871) (#1576)",
+   "docs(auditoria): fecha itens 202, 213, 230 e 588 e redige dado real residual (#1575)",
+   "docs(auditoria): fecha itens ja resolvidos na main e sincroniza o checklist de seguranca (#1573)",
+   "feat(navegacao): suite tablet deterministica e regressao visual de cabecalho e menu (itens 676 e 679) (#1572)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

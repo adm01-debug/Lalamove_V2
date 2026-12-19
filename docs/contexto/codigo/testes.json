@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 616,
+ "total": 617,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 38,
   "edge (deno)": 162,
   "guard (node --test)": 47,
-  "unit (vitest)": 351
+  "unit (vitest)": 352
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 267
+   "arquivos": 268
   },
   {
    "padrao": "supabase/functions/<edge>",
@@ -1030,6 +1030,18 @@
     "src/types/index.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/dashboard/__tests__/memoFE091.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 105,
+   "testa": [
+    "src/components/dashboard/AlertsPanel.tsx",
+    "src/components/dashboard/ordersTable/OrderCard.tsx",
+    "src/components/dashboard/ordersTable/config.ts",
+    "src/types/index.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/dashboard/__tests__/OrdersTable.test.tsx",
@@ -5632,13 +5644,15 @@
   "src/components/approvals/WaitingTimeCounter.tsx": 1,
   "src/components/auth/ProtectedRoute.tsx": 2,
   "src/components/contacts/ImportContactsDialog.tsx": 1,
+  "src/components/dashboard/AlertsPanel.tsx": 1,
   "src/components/dashboard/BatchActionsToolbar.tsx": 2,
   "src/components/dashboard/CardBoundary.tsx": 1,
   "src/components/dashboard/DashboardQuickActions.tsx": 1,
   "src/components/dashboard/OrdersTable.tsx": 1,
   "src/components/dashboard/UAPIStatusCards.tsx": 1,
   "src/components/dashboard/batchWhatsApp.ts": 1,
-  "src/components/dashboard/ordersTable/config.ts": 1,
+  "src/components/dashboard/ordersTable/OrderCard.tsx": 1,
+  "src/components/dashboard/ordersTable/config.ts": 2,
   "src/components/drivers/AdvancedFilters.tsx": 1,
   "src/components/drivers/DriverProfileTabs.tsx": 2,
   "src/components/import/csvImportUtil.ts": 2,
@@ -5954,7 +5968,7 @@
   "src/services/geoBlocks.ts": 1,
   "src/services/ipWhitelist.ts": 1,
   "src/services/reportData.ts": 1,
-  "src/types/index.ts": 13,
+  "src/types/index.ts": 14,
   "src/types/lalamove.ts": 6,
   "src/utils/circuitBreaker.ts": 1,
   "src/utils/timeUtils.ts": 1,

@@ -450,7 +450,7 @@
     "AlertsPanel"
    ],
    "export_default": null,
-   "linhas": 209,
+   "linhas": 213,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useIsMobile"
@@ -583,7 +583,7 @@
     "OrdersTable"
    ],
    "export_default": null,
-   "linhas": 121,
+   "linhas": 122,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useIsMobile"
@@ -599,7 +599,7 @@
     "OrderCard"
    ],
    "export_default": null,
-   "linhas": 134,
+   "linhas": 153,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
