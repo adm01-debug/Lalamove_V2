@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "61b6b5150828333a6ed1c0d3eb3e90c40b01fe3d",
+  "sha": "eaa32cc9fcc1e1e357d04e79e6990330114a26bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 07:25 UTC",
+  "generated_at": "2026-12-19 07:39 UTC",
   "files_total": 2188,
   "code_files": 1921,
-  "code_lines": 259713
+  "code_lines": 259716
  },
  "version": "1.3.2",
- "facts_hash": "2ed52db6a036a06c",
+ "facts_hash": "c2e87e8c09167a85",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -25162,7 +25162,7 @@
   {
    "module": "supabase/functions",
    "files": 346,
-   "lines": 55676,
+   "lines": 55679,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -44663,7 +44663,7 @@
     "file": "supabase/functions/lalamove-webhook/replay.ts",
     "name": "computeIdempotencyKey",
     "params": "body: string",
-    "body": "const hash = await crypto.subtle.digest(\"SHA-256\", new TextEncoder().encode(body)); return new TextDecoder().decode(encode(new Uint8Array(hash)));"
+    "body": "const hash = await crypto.subtle.digest(\"SHA-256\", new TextEncoder().encode(body)); return encodeHex(new Uint8Array(hash));"
    },
    {
     "file": "supabase/functions/lalamove-webhook/security.ts",
@@ -44723,7 +44723,7 @@
     "file": "supabase/functions/zapp-callback/security.ts",
     "name": "computeSignature",
     "params": "timestamp: number, rawBody: string, secret: string,",
-    "body": "const encoder = new TextEncoder(); const key = await crypto.subtle.importKey( \"raw\", encoder.encode(secret), { name: \"HMAC\", hash: \"SHA-256\" }, false, [\"sign\"], ); const buf = await crypto.subtle.sign(\"HMAC\", key, encoder.encode(timestamp + \".\" + rawBody)); return new TextDecoder().decode(encode(new Uint8Array(buf))).toLowerCase();"
+    "body": "const encoder = new TextEncoder(); const key = await crypto.subtle.importKey( \"raw\", encoder.encode(secret), { name: \"HMAC\", hash: \"SHA-256\" }, false, [\"sign\"], ); const buf = await crypto.subtle.sign(\"HMAC\", key, encoder.encode(timestamp + \".\" + rawBody)); return encodeHex(new Uint8Array(buf)).toLowerCase();"
    }
   ],
   "temporal": [
@@ -114472,7 +114472,7 @@
     {
      "name": "computeIdempotencyKey",
      "params": "body: string",
-     "body": "const hash = await crypto.subtle.digest(\"SHA-256\", new TextEncoder().encode(body)); return new TextDecoder().decode(encode(new Uint8Array(hash)));"
+     "body": "const hash = await crypto.subtle.digest(\"SHA-256\", new TextEncoder().encode(body)); return encodeHex(new Uint8Array(hash));"
     }
    ]
   },
@@ -115620,7 +115620,7 @@
   },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 1921,
+   "lines": 1924,
    "tables": [
     {
      "table": "lalamove_orders",
@@ -117114,7 +117114,7 @@
     {
      "name": "computeSignature",
      "params": "timestamp: number, rawBody: string, secret: string,",
-     "body": "const encoder = new TextEncoder(); const key = await crypto.subtle.importKey( \"raw\", encoder.encode(secret), { name: \"HMAC\", hash: \"SHA-256\" }, false, [\"sign\"], ); const buf = await crypto.subtle.sign(\"HMAC\", key, encoder.encode(timestamp + \".\" + rawBody)); return new TextDecoder().decode(encode(new Uint8Array(buf))).toLowerCase();"
+     "body": "const encoder = new TextEncoder(); const key = await crypto.subtle.importKey( \"raw\", encoder.encode(secret), { name: \"HMAC\", hash: \"SHA-256\" }, false, [\"sign\"], ); const buf = await crypto.subtle.sign(\"HMAC\", key, encoder.encode(timestamp + \".\" + rawBody)); return encodeHex(new Uint8Array(buf)).toLowerCase();"
     }
    ]
   },
@@ -119028,10 +119028,82 @@
   }
  },
  "git": {
-  "sha": "61b6b5150828333a6ed1c0d3eb3e90c40b01fe3d",
+  "sha": "eaa32cc9fcc1e1e357d04e79e6990330114a26bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "eaa32cc",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "chore(edges): unifica versoes de runtime em todas as edge functions (item 699 / AI-12.3) (#1617)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "supabase/functions/_shared/bitrix24-oauth-state.test.ts",
+     "supabase/functions/_shared/bitrix24-token.test.ts",
+     "supabase/functions/_shared/callerId.test.ts",
+     "supabase/functions/_shared/lalamove/signature.test.ts",
+     "supabase/functions/_shared/messaging/manual.test.ts",
+     "supabase/functions/_shared/risk.test.ts",
+     "supabase/functions/_shared/telemetry.ts",
+     "supabase/functions/bitrix24-oauth-callback/index.ts",
+     "supabase/functions/bitrix24-process-queue/index.ts",
+     "supabase/functions/bitrix24-spa-sync/index.ts",
+     "supabase/functions/bitrix24-sync/index.ts",
+     "supabase/functions/check-driver-alerts/index.ts",
+     "supabase/functions/check-external-api/index.ts",
+     "supabase/functions/dp-sync/index.ts",
+     "supabase/functions/escalate-alerts/index.ts",
+     "supabase/functions/escalate-alerts/mensagem.test.ts",
+     "supabase/functions/evaluate-driver/condicao.test.ts",
+     "supabase/functions/evaluate-driver/index.ts",
+     "supabase/functions/evaluate-driver/risk.test.ts",
+     "supabase/functions/external-companies/index.ts",
+     "supabase/functions/external-db-bridge/index.ts",
+     "supabase/functions/geo-admin/index.ts",
+     "supabase/functions/geo-gateway/error-monitor.test.ts",
+     "supabase/functions/geo-gateway/failover.test.ts",
+     "supabase/functions/geo-gateway/google.test.ts",
+     "supabase/functions/geo-gateway/index.ts",
+     "supabase/functions/geo-gateway/mapbox.fixtures.test.ts",
+     "supabase/functions/geo-gateway/mapbox.test.ts",
+     "supabase/functions/geo-gateway/polyline.test.ts",
+     "supabase/functions/geo-gateway/rate-limit.test.ts",
+     "supabase/functions/geo-gateway/resolver.test.ts",
+     "supabase/functions/get-mapbox-token/index.ts",
+     "supabase/functions/job-worker/index.ts",
+     "supabase/functions/lalamove-api/index.ts",
+     "supabase/functions/lalamove-uapi/import-history.test.ts",
+     "supabase/functions/lalamove-uapi/index.ts",
+     "supabase/functions/lalamove-webhook/index.ts",
+     "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+     "supabase/functions/lalamove-webhook/replay.test.ts",
+     "supabase/functions/lalamove-webhook/replay.ts",
+     "supabase/functions/lalamove-webhook/replayWindow.test.ts",
+     "supabase/functions/lalamove-webhook/security.test.ts",
+     "supabase/functions/lalamove-webhook/security.ts",
+     "supabase/functions/lalamove-webhook/signatureAggregate.test.ts",
+     "supabase/functions/llm-wh/index.ts",
+     "supabase/functions/mcp-query/index.ts",
+     "supabase/functions/new-device-alert/index.ts",
+     "supabase/functions/passkey-login/index.ts",
+     "supabase/functions/passkey-register/index.ts",
+     "supabase/functions/password-reset-request/index.ts",
+     "supabase/functions/rotate-tokens/expiracao.test.ts",
+     "supabase/functions/rotate-tokens/index.ts",
+     "supabase/functions/route-analyzer/index.ts",
+     "supabase/functions/send-manual-message/index.ts",
+     "supabase/functions/send-notification/escalation.test.ts",
+     "supabase/functions/send-notification/index.ts",
+     "supabase/functions/send-notification/quiet-hours.test.ts",
+     "supabase/functions/simulate-driver-movement/index.ts",
+     "supabase/functions/singu-sync/index.ts",
+     "supabase/functions/sms-callback/index.ts",
+     "supabase/functions/test-notification/index.ts",
+     "supabase/functions/zapp-callback/index.ts",
+     "supabase/functions/zapp-callback/security.ts"
+    ]
+   },
    {
     "sha": "61b6b51",
     "date": "2026-12-19",
@@ -119391,21 +119463,24 @@
     "files": [
      "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
     ]
-   },
-   {
-    "sha": "235cf6a",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): realinha colunas dos itens 114, 231, 577 e 591 no CSV (#1583)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
     18
+   ],
+   [
+    "supabase/functions/lalamove-api/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/geo-gateway/mapbox.fixtures.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/send-notification/index.ts",
+    2
    ],
    [
     "eslint.config.js",
@@ -119440,47 +119515,35 @@
     2
    ],
    [
-    "supabase/functions/lalamove-api/index.ts",
-    2
-   ],
-   [
-    "package-lock.json",
+    "supabase/functions/_shared/bitrix24-oauth-state.test.ts",
     1
    ],
    [
-    "package.json",
+    "supabase/functions/_shared/bitrix24-token.test.ts",
     1
    ],
    [
-    "src/components/auth/PasswordStrengthIndicator.tsx",
+    "supabase/functions/_shared/callerId.test.ts",
     1
    ],
    [
-    "src/components/layout/__tests__/tituloDaPagina.test.ts",
+    "supabase/functions/_shared/lalamove/signature.test.ts",
     1
    ],
    [
-    "src/components/layout/header-actions-contexto.ts",
+    "supabase/functions/_shared/messaging/manual.test.ts",
     1
    ],
    [
-    "src/components/map/OrderTrackingMap.tsx",
+    "supabase/functions/_shared/risk.test.ts",
     1
    ],
    [
-    "src/components/map/hooks/useMapAlerts.ts",
+    "supabase/functions/_shared/telemetry.ts",
     1
    ],
    [
-    "src/components/map/liveMap/useLiveMapView.ts",
-    1
-   ],
-   [
-    "src/components/map/liveMap/useMapLayers.ts",
-    1
-   ],
-   [
-    "src/components/orders/AddressAutocomplete.tsx",
+    "supabase/functions/bitrix24-oauth-callback/index.ts",
     1
    ]
   ]

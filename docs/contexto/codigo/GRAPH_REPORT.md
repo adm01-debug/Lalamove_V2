@@ -1,17 +1,17 @@
 # Graph Report - Lalamove_V2  (2026-12-19)
 
 ## Corpus Check
-- 2149 files · ~1,801,249 words
+- 2149 files · ~1,801,280 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 25 file(s) not represented in the graph (top: .csv 8, .toml 5, (none) 5)
 
 ## Summary
-- 14486 nodes · 33370 edges · 962 communities (604 shown, 358 thin omitted)
+- 14486 nodes · 33372 edges · 962 communities (604 shown, 358 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 2450 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `61b6b515`
+- Built from commit: `eaa32cc9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -3202,8 +3202,8 @@ Cohesion: 0.67
 Nodes (3): public.drivers, public.lalamove_orders, public.tracking_events
 
 ## Knowledge Gaps
-- **4721 isolated node(s):** `session-start.sh script`, `PATH`, `$schema`, `style`, `rsc` (+4716 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6346 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **4720 isolated node(s):** `session-start.sh script`, `PATH`, `$schema`, `style`, `rsc` (+4715 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6345 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **358 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
@@ -3218,7 +3218,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Are the 2 inferred relationships involving `cn()` (e.g. with `Adicionado` and `layout-guard.mjs`) actually correct?**
   _`cn()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `session-start.sh script`, `PATH`, `$schema` to the rest of the system?**
-  _4721 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _4720 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `card.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.03627832935360898 - nodes in this community are weakly interconnected._
 - **Should `cn` be split into smaller, more focused modules?**

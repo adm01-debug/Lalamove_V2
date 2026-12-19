@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `61b6b5150828333a6ed1c0d3eb3e90c40b01fe3d` (2026-12-19T04:24:59-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `eaa32cc9fcc1e1e357d04e79e6990330114a26bf` (2026-12-19T04:38:53-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 2223 |
 | arquivos_codigo | 1559 |
-| linhas_codigo | 227003 |
+| linhas_codigo | 227006 |
 | rotas | 57 |
 | rotas_protegidas | 46 |
 | rotas_com_mfa | 17 |
@@ -328,26 +328,26 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14486 nós · 33370 arestas · 962 comunidades · grafo do commit `61b6b515`
+- 14486 nós · 33372 arestas · 962 comunidades · grafo do commit `eaa32cc9`
 - comunidades maiores: card.tsx (219), cn (208), vitest (194), @tanstack/react-query (178), contract.ts (174), lucide-react (150), button.tsx (132), drivers.ts (131), ref_node_fs (128), ref_node_url (126), ApprovalsPage.tsx (113), send-notification/index.ts (111)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (159)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (160)
 - inventario/estado/rotas.json (42)
 - supabase/migrations-ledger.txt (25)
-- supabase/functions/lalamove-api/index.ts (21)
+- supabase/functions/lalamove-api/index.ts (22)
 - src/components/layout/AppLayout.tsx (13)
 - src/components/layout/Sidebar.tsx (12)
 - src/components/layout/MobileBottomNav.tsx (11)
 - src/components/ui/smart-breadcrumbs.tsx (11)
 - src/components/layout/Header.tsx (10)
 - src/routes/route-config.ts (10)
+- supabase/functions/lalamove-uapi/index.ts (10)
 - src/components/layout/MobileSidebar.tsx (9)
-- supabase/functions/lalamove-uapi/index.ts (9)
 - docs/agentes/github-ci.md (8)
 - src/App.tsx (8)
-- .github/workflows/ci.yml (7)
+- supabase/functions/lalamove-webhook/index.ts (8)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -439,6 +439,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-19 `eaa32cc` chore(edges): unifica versoes de runtime em todas as edge functions (item 699 / AI-12.3) (#1617)
 - 2026-12-19 `61b6b51` feat(lint): liga eslint-plugin-security para pegar padroes inseguros (item 707) (#1614)
 - 2026-12-19 `7133628` docs(pendencias): encerra itens 446 (FE-136) e 871 (H-CI-03) com prova (#1616)
 - 2026-12-19 `2178df3` docs(auditoria): fecha item 706 (testes de carga k6) no CSV de pendencias (#1613)
@@ -453,7 +454,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-19 `4b9c7b3` refactor(types): deriva Order, Driver e Alert dos tipos gerados do banco (item 228) (#1605)
 - 2026-12-19 `996a8af` feat(edge): disjuntor por integracao e kill-switch por feature flag na Lalamove e no Zapp (item 191) (#1604)
 - 2026-12-19 `0c2b266` test(geo): grava fixtures do Mapbox (busca, rota, matriz, mapa) e testa replay no provider (item 241) (#1603)
-- 2026-12-19 `318cef3` test(lalamove-api): extrai a montagem do corpo de cotacao/pedido para modulo puro e testa byte a byte (item 123) (#1602)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `61b6b51508` · branch `main` · 2026-12-19 07:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eaa32cc9fc` · branch `main` · 2026-12-19 07:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1766,7 +1766,7 @@ _nenhum item encontrado_
   ```
 - **computeIdempotencyKey(body: string)** — `supabase/functions/lalamove-webhook/replay.ts`
   ```
-  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(body)); return new TextDecoder().decode(encode(new Uint8Array(hash)));
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(body)); return encodeHex(new Uint8Array(hash));
   ```
 - **validateHmacSignature(body: string, signature: string | null, secret: string)** — `supabase/functions/lalamove-webhook/security.ts`
   ```
@@ -1806,7 +1806,7 @@ _nenhum item encontrado_
   ```
 - **computeSignature(timestamp: number, rawBody: string, secret: string,)** — `supabase/functions/zapp-callback/security.ts`
   ```
-  const encoder = new TextEncoder(); const key = await crypto.subtle.importKey( "raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"], ); const buf = await crypto.subtle.sign("HMAC", key, encoder.encode(timestamp + "." + rawBody)); return new TextDecoder().decode(encode(new Uint8Array(buf))).toLowerCase();
+  const encoder = new TextEncoder(); const key = await crypto.subtle.importKey( "raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"], ); const buf = await crypto.subtle.sign("HMAC", key, encoder.encode(timestamp + "." + rawBody)); return encodeHex(new Uint8Array(buf)).toLowerCase();
   ```
 
 ### G.4 Percentuais e multiplicadores no código

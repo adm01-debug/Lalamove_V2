@@ -4,10 +4,10 @@
  "presente": true,
  "como_gerar": "npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.",
  "relatorio": null,
- "commit_do_grafo": "61b6b5150828333a6ed1c0d3eb3e90c40b01fe3d",
+ "commit_do_grafo": "eaa32cc9fcc1e1e357d04e79e6990330114a26bf",
  "grafo_atual": true,
  "nos": 14486,
- "arestas": 33370,
+ "arestas": 33372,
  "comunidades_total": 962,
  "relacoes": {
   "calls": 4007,
@@ -17,7 +17,7 @@
   "defines": 11,
   "dynamic_import": 173,
   "implements": 2,
-  "imports": 7244,
+  "imports": 7246,
   "imports_from": 6577,
   "indexes": 280,
   "indirect_call": 204,
@@ -30,7 +30,7 @@
   "triggers": 42
  },
  "origem": {
-  "EXTRACTED": 30920,
+  "EXTRACTED": 30922,
   "INFERRED": 2450
  },
  "comunidades": [
@@ -1460,7 +1460,7 @@
    "id": "supabase_functions_send_notification_index",
    "rotulo": "send-notification/index.ts",
    "arquivo": "supabase/functions/send-notification/index.ts",
-   "grau": 108,
+   "grau": 109,
    "comunidade": "send-notification/index.ts"
   },
   {
@@ -1481,7 +1481,7 @@
    "id": "supabase_functions_lalamove_webhook_index",
    "rotulo": "lalamove-webhook/index.ts",
    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-   "grau": 97,
+   "grau": 98,
    "comunidade": "lalamove-webhook/index.ts"
   },
   {
@@ -2302,7 +2302,7 @@
   "e2e/visual.e2e.ts": "visual.e2e.ts",
   "eslint.config.js": "package.json",
   "geo-gateway.ts": "papeis.ts",
-  "https://esm.sh/@supabase/supabase-js@2.39.3": "test-notification/index.ts",
+  "https://esm.sh/@supabase/supabase-js@2.89.0": "test-notification/index.ts",
   "inventario/estado/README.md": "useScrollRestoration",
   "jspdf": "lucide-react",
   "jspdf-autotable": "lucide-react",

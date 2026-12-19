@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "61b6b5150828333a6ed1c0d3eb3e90c40b01fe3d",
+  "commit": "eaa32cc9fcc1e1e357d04e79e6990330114a26bf",
   "branch": "main",
-  "data_commit": "2026-12-19T04:24:59-03:00",
+  "data_commit": "2026-12-19T04:38:53-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "eaa32cc",
+    "data": "2026-12-19",
+    "assunto": "chore(edges): unifica versoes de runtime em todas as edge functions (item 699 / AI-12.3) (#1617)"
+   },
    {
     "sha": "61b6b51",
     "data": "2026-12-19",
@@ -126,18 +131,13 @@
     "sha": "17b5a3d",
     "data": "2026-12-19",
     "assunto": "feat(lote): progresso e botão Parar durante a abertura das conversas (item 503) (#1590)"
-   },
-   {
-    "sha": "b00fb76",
-    "data": "2026-12-19",
-    "assunto": "docs(auditoria): fecha item 435, contatos e motoristas ja paginam por range (#1589)"
    }
   ],
   "arquivos_mudados_7d": 2254,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 176
+    "mudancas": 177
    },
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 141
+    "mudancas": 148
    },
    {
     "pasta": "src/components/layout",
@@ -165,7 +165,11 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 65
+    "mudancas": 66
+   },
+   {
+    "pasta": "supabase/functions/lalamove-webhook",
+    "mudancas": 47
    },
    {
     "pasta": "src/lib/__tests__",
@@ -180,8 +184,8 @@
     "mudancas": 41
    },
    {
-    "pasta": "supabase/functions/lalamove-webhook",
-    "mudancas": 39
+    "pasta": "supabase/functions/geo-gateway",
+    "mudancas": 40
    },
    {
     "pasta": "src/pages/__tests__",
@@ -190,16 +194,12 @@
    {
     "pasta": "src/integrations/supabase",
     "mudancas": 31
-   },
-   {
-    "pasta": "supabase/functions/geo-gateway",
-    "mudancas": 31
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 159
+    "mudancas": 160
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
@@ -238,11 +238,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/layout/MobileSidebar.tsx",
-    "mudancas": 9
+    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+    "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+    "arquivo": "src/components/layout/MobileSidebar.tsx",
     "mudancas": 9
    },
    {
@@ -251,6 +251,14 @@
    },
    {
     "arquivo": "src/App.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 8
    },
    {
@@ -266,11 +274,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/send-notification/index.ts",
+    "arquivo": "supabase/functions/evaluate-driver/index.ts",
     "mudancas": 7
    },
    {
@@ -287,10 +291,6 @@
    },
    {
     "arquivo": "src/pages/OrdersPage.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/evaluate-driver/index.ts",
     "mudancas": 6
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2223,
   "arquivos_codigo": 1559,
-  "linhas_codigo": 227003,
+  "linhas_codigo": 227006,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -600,7 +600,7 @@
   },
   "supabase/functions": {
    "arquivos": 346,
-   "linhas": 55676
+   "linhas": 55679
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -622,7 +622,7 @@
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",
-   "linhas": 1921
+   "linhas": 1924
   },
   {
    "arquivo": "supabase/functions/job-worker/index.ts",
