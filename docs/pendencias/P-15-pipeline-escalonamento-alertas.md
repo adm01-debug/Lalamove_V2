@@ -89,9 +89,7 @@ destinatário e ligou o switch, que é decisão de negócio.
 
 ## Pendente do dono
 
-1. Autorizar o apply (regra 8 — DDL em produção) e registrar `20261121193000` no ledger
-   (`supabase_migrations.schema_migrations`, hoje com 168 entradas).
-2. **Nenhum secret de canal existe em produção** (só `SUPABASE_*`, `MAPBOX_ACCESS_TOKEN`, `LALAMOVE_*`).
+1. **Nenhum secret de canal existe em produção** (só `SUPABASE_*`, `MAPBOX_ACCESS_TOKEN`, `LALAMOVE_*`).
    Faltam `EVOLUTION_API_KEY`, `RESEND_API_KEY`, `SLACK_WEBHOOK_URL`. Sem eles, mesmo com as configurações
    criadas e o escalonamento ligado, `send-notification` não entrega — foi por isso que o seed nasce com
    `escalation_enabled = false`.
