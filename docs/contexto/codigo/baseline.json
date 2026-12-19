@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "3b84c0810d6c92de643fb9d786cdb0fe50a51fca",
+  "commit": "57f3b0f8c52ad3813b57eaa96d9eb14cf79bb81f",
   "branch": "main",
-  "data_commit": "2026-12-19T06:30:03-03:00",
+  "data_commit": "2026-12-19T06:30:07-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "57f3b0f",
+    "data": "2026-12-19",
+    "assunto": "fix(pwa): acorda a aba no Background Sync e remove handler push morto (item 80) (#1624)"
+   },
    {
     "sha": "3b84c08",
     "data": "2026-12-19",
@@ -126,18 +131,13 @@
     "sha": "a87a642",
     "data": "2026-12-19",
     "assunto": "test(e2e): cobre retomada do rascunho do novo pedido apos recarregar (item 651) (#1597)"
-   },
-   {
-    "sha": "570b3ff",
-    "data": "2026-12-19",
-    "assunto": "perf(pedidos): tempo real no lugar do polling de 30 s e fallback de 5 min (item 255) (#1593)"
    }
   ],
-  "arquivos_mudados_7d": 2256,
+  "arquivos_mudados_7d": 2257,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 182
+    "mudancas": 183
    },
    {
     "pasta": "src/components/ui",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "inventario/estado/rotas.json",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 165
+    "mudancas": 166
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -270,10 +270,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/restore-drill.sh",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/evaluate-driver/index.ts",
     "mudancas": 7
    },
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "performance-budget.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/restore-drill.sh",
     "mudancas": 6
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2225,
-  "arquivos_codigo": 1560,
-  "linhas_codigo": 227928,
+  "arquivos_total": 2226,
+  "arquivos_codigo": 1561,
+  "linhas_codigo": 227978,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 629,
+  "testes": 630,
   "workflows": 9,
   "scripts": 129,
   "docs_md": 156
@@ -476,7 +476,7 @@
   },
   "public/sw.js": {
    "arquivos": 1,
-   "linhas": 395
+   "linhas": 348
   },
   "scripts/ai-context": {
    "arquivos": 3,
@@ -515,8 +515,8 @@
    "linhas": 1551
   },
   "scripts/lib": {
-   "arquivos": 5,
-   "linhas": 449
+   "arquivos": 6,
+   "linhas": 528
   },
   "scripts/qa": {
    "arquivos": 8,
@@ -556,7 +556,7 @@
   },
   "src/hooks": {
    "arquivos": 219,
-   "linhas": 30058
+   "linhas": 30070
   },
   "src/i18n": {
    "arquivos": 2,
@@ -576,7 +576,7 @@
   },
   "src/pages": {
    "arquivos": 186,
-   "linhas": 33519
+   "linhas": 33525
   },
   "src/routes": {
    "arquivos": 8,
@@ -658,7 +658,7 @@
   },
   {
    "arquivo": "src/pages/ApprovalsPage.tsx",
-   "linhas": 731
+   "linhas": 737
   },
   {
    "arquivo": "supabase/functions/evaluate-driver/index.ts",

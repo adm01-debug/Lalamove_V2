@@ -6,7 +6,7 @@
    "TypeScript (1411)",
    "SQL (361)",
    "Markdown (156)",
-   "JavaScript (150)",
+   "JavaScript (151)",
    "JSON (54)",
    "YAML (14)",
    "Shell (10)",
@@ -1124,6 +1124,10 @@
    },
    {
     "host": "app-preview.vercel.app",
+    "arquivos": 1
+   },
+   {
+    "host": "app.exemplo",
     "arquivos": 1
    },
    {

@@ -3264,7 +3264,7 @@
    "hooks_exportados": [
     "useServiceWorker"
    ],
-   "linhas": 290,
+   "linhas": 302,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3274,9 +3274,10 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/pwa/OfflineIndicator.tsx"
+    "src/components/pwa/OfflineIndicator.tsx",
+    "src/pages/ApprovalsPage.tsx"
    ],
    "coberto_por_testes": 0
   },

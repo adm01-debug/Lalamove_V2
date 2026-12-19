@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3b84c0810d` · branch `main` · 2026-12-19 09:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `57f3b0f8c5` · branch `main` · 2026-12-19 09:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -724,6 +724,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `SKIP_WAITING` | compara, escreve | `public/sw.js`<br>`src/hooks/useServiceWorker.ts` |
 | `type` | `STOP` | escreve | `supabase/functions/_shared/contract.fixtures.ts` |
 | `type` | `SUPPLIER_DELAY_NOTICE` | escreve | `supabase/functions/check-driver-alerts/index.ts` |
+| `type` | `SYNC_PENDING_ACTIONS` | compara, escreve | `public/sw.js`<br>`src/hooks/useServiceWorker.ts` |
 | `type` | `TEST` | escreve | `supabase/functions/test-notification/index.ts` |
 | `type` | `TRUCK` | compara | `src/components/map/MapLegend.tsx` |
 | `type` | `Tipo` | escreve | `src/pages/externalData/ExternalRecordDialog.tsx` |
@@ -1960,6 +1961,7 @@ _nenhum item encontrado_
 | `CONCURRENCY` | `5` | `src/hooks/useRegionResolver.ts` |
 | `BACKEND_CHUNK` | `100` | `src/hooks/useRegionResolver.ts` |
 | `CHAVE_MAPA` | `'lalamove:scroll-por-rota'` | `src/hooks/useScrollRestoration.ts` |
+| `SYNC_PENDING_ACTIONS_EVENT` | `'lalamove:sync-pending-actions'` | `src/hooks/useServiceWorker.ts` |
 | `STALE_TIME_MS` | `30` | `src/hooks/useSidebarCounts.ts` |
 | `LIMITE_ESPERA_MS` | `1000` | `src/hooks/useTransicaoDeRota.ts` |
 | `WEBHOOK_PAGE_SIZE` | `50` | `src/hooks/useWebhookEvents.ts` |
@@ -2730,7 +2732,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (4276 testes em 530 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4281 testes em 531 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3023,6 +3025,7 @@ _nenhum item encontrado_
 | `supabase/functions/send-notification/sms-dispatch.test.ts` | 6 | buildSmsBody junta titulo, mensagem e pedido sem partes vazias · sem provedor configurado devolve erro explicito e nao envia · dispatchSms repassa o texto montado e a referencia do pedido · dispatchSms propaga a falha do provedor com o texto que tentou … |
 | `supabase/functions/sms-callback/convert.test.ts` | 6 | DLR entregue do Comtele vira status delivered · DLR entregue do Zenvia (codigo 400) vira status delivered · falha leva codigo de erro em vez de status vazio · status desconhecido e ignorado: webhook responde 2xx e o provedor nao reenvia … |
 | `supabase/functions/telemetry-csp-report/report.test.ts` | 6 | formato legado: extrai diretiva, host bloqueado e caminho · Reporting API: aceita lista e ignora outros tipos de relatório · payload inválido não gera violação nem exceção · documents e blocked sem host são normalizados sem vazar URL completa … |
+| `scripts/lib/service-worker-handlers.test.mjs` | 5 | item 80: SW nao mantem mais handler push nem a fila morta em Cache Storage · item 80: Background Sync acorda as abas abertas para o app drenar o IndexedDB · item 80: sync de outro tag nao acorda a aba · item 80: clique em notificacao local continua funcionando … |
 | `src/components/ErrorBoundary.rota.test.tsx` | 5 | Etapa 175 - ErrorBoundary por rota · mostra o cartao da rota, nao a tela cheia da app · sem scope mantem o fallback de tela cheia (boundary raiz) · a rota protegida por boundary volta a renderizar quando o erro e corrigido … |
 | `src/components/RouteLoadingGuard.test.tsx` | 5 | RouteLoadingGuard (item 483) · espera 10s antes de desistir e mostra Tentar de novo e Voltar para o pai · rota que nao carrega vira cartao de erro com Voltar para o pai · navegar so mudando a query nao expira o temporizador com a tela ja montada … |
 | `src/components/import/__tests__/csvImportUtil.test.ts` | 5 | csvImportUtil · normaliza cabecalho sem acento, minusculo e com underscore · acha a coluna pelo nome normalizado, devolvendo o cabecalho original · cai para correspondencia parcial quando nao ha nome exato … |
@@ -3033,8 +3036,7 @@ _nenhum item encontrado_
 | `src/components/layout/__tests__/Sidebar.persistencia.test.tsx` | 5 | Sidebar — estado do menu persistido (itens 621 e 622) · reabre com o menu recolhido quando o usuario recolheu antes de recarregar · grava o recolhimento ao alternar o menu · no tablet (768–1023px) o menu nasce recolhido e expandir grava a escolha do tablet … |
 | `src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts` | 5 | UX-087: retorno visual de clique nos itens de navegacao · %s tem active:scale no link do item e respeita motion-reduce · as migalhas tambem afundam no clique · UX-088: h1 sem gradiente e legivel em alto contraste … |
 | `src/components/layout/__tests__/navigation-a11y.test.tsx` | 5 | acessibilidade da navegacao (UX-115) · menu lateral: item ativo marcado com aria-current e categoria alterna aria-expanded · barra inferior: uma unica rota marcada e o botao Mais anuncia aberto/fechado · gaveta mobile: item da rota atual tem aria-current e categorias anunciam estado … |
-| `src/components/map/hooks/__tests__/useMapAlerts.test.ts` | 5 | useMapAlerts · detecta fora de rota via is_on_route=false · registra timestamp de parada e o preserva enquanto continua parado · calcula tendência de ETA (improving / worsening / stable) … |
-| … +230 linhas — lista completa em `context.json` | | |
+| … +231 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3272,7 +3274,6 @@ _nenhum item encontrado_
 | Specs em quarentena (com prazo e issue) não rodam; ver e2e/quarantine.js. | `playwright.config.ts` |
 | quebra com "supabaseUrl is required" e o teste acusa falha falsa. O CI | `playwright.config.ts` |
 | sobe. Os valores antigos (51 / 40 / 43 / 49) foram medidos apenas sobre | `vitest.config.ts` |
-| Background sync is best-effort; failures must not surface as console noise. | `public/sw.js` |
 | Item 483: o carregamento tem limite de 10 s e oferece Tentar de novo/Voltar. | `src/App.tsx` |
 | Dashboard (item 51 — papel mínimo viewer) */} | `src/App.tsx` |
 | validação vira uma violação de CSP. `jitless` desliga o gerador de código e | `src/main.tsx` |
@@ -3565,4 +3566,5 @@ _nenhum item encontrado_
 | * A regra e gravar o serviceType real em `service_type` (text com CHECK dos 14 | `supabase/functions/_shared/vehicleType.ts` |
 | coleta - via Avenida" com um "A" acentuado custa 2. A regra e agressiva de | `supabase/functions/_shared/channels/sms.ts` |
 | é o mesmo do WhatsApp, então reusar a regra evita divergência entre canais. | `supabase/functions/_shared/channels/zapp.ts` |
-| … +264 linhas — lista completa em `context.json` | |
+| Mesmo limite do contrato (`integration-messages`, GROUP_JID): id curto demais | `supabase/functions/_shared/channels/zapp.ts` |
+| … +263 linhas — lista completa em `context.json` | |

@@ -2462,6 +2462,7 @@
    "src/hooks/useOfflineStorage.ts",
    "src/hooks/usePendingApprovals.ts",
    "src/hooks/useSearchParamsState.ts",
+   "src/hooks/useServiceWorker.ts",
    "src/lib/atalhosFila.ts",
    "src/lib/filaAprovacoes.ts",
    "src/lib/queryKeys.ts",

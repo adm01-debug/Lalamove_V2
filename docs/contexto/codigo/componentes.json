@@ -3720,7 +3720,7 @@
     "ApprovalsPage"
    ],
    "export_default": null,
-   "linhas": 731,
+   "linhas": 737,
    "dominio": "pages",
    "hooks_locais": [
     "useApprovalAchievements",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3b84c0810d6c92de643fb9d786cdb0fe50a51fca",
+  "sha": "57f3b0f8c52ad3813b57eaa96d9eb14cf79bb81f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 09:30 UTC",
-  "files_total": 2190,
-  "code_files": 1922,
-  "code_lines": 260638
+  "generated_at": "2026-12-19 09:32 UTC",
+  "files_total": 2191,
+  "code_files": 1923,
+  "code_lines": 260688
  },
  "version": "1.3.2",
- "facts_hash": "0b6a2fff03d759c9",
+ "facts_hash": "4e5cf35ae0ae5ab1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -213,7 +213,7 @@
    ".ts": 912,
    ".tsx": 498,
    ".sql": 361,
-   ".mjs": 141,
+   ".mjs": 142,
    ".js": 8,
    ".py": 7,
    ".cjs": 1
@@ -19311,7 +19311,7 @@
      "classificar_motorista_da_fila",
      "upsert_runtime_error"
     ],
-    "deps_count": 84
+    "deps_count": 86
    },
    {
     "path": "",
@@ -23849,7 +23849,7 @@
   {
    "module": "public",
    "files": 1,
-   "lines": 395,
+   "lines": 348,
    "tables": [],
    "exports": [],
    "docs": [
@@ -23863,8 +23863,8 @@
   },
   {
    "module": "scripts",
-   "files": 184,
-   "lines": 37818,
+   "files": 185,
+   "lines": 37897,
    "tables": [
     "a",
     "active_tracking",
@@ -24349,7 +24349,7 @@
   {
    "module": "src/hooks",
    "files": 219,
-   "lines": 30058,
+   "lines": 30070,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -24820,7 +24820,7 @@
   {
    "module": "src/pages",
    "files": 186,
-   "lines": 33519,
+   "lines": 33525,
    "tables": [],
    "exports": [
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
@@ -32501,10 +32501,6 @@
     "text": "sobe. Os valores antigos (51 / 40 / 43 / 49) foram medidos apenas sobre"
    },
    {
-    "file": "public/sw.js",
-    "text": "Background sync is best-effort; failures must not surface as console noise."
-   },
-   {
     "file": "src/App.tsx",
     "text": "Item 483: o carregamento tem limite de 10 s e oferece Tentar de novo/Voltar."
    },
@@ -38313,6 +38309,11 @@
     "value": "'lalamove:scroll-por-rota'"
    },
    {
+    "file": "src/hooks/useServiceWorker.ts",
+    "name": "SYNC_PENDING_ACTIONS_EVENT",
+    "value": "'lalamove:sync-pending-actions'"
+   },
+   {
     "file": "src/hooks/useSidebarCounts.ts",
     "name": "STALE_TIME_MS",
     "value": "30"
@@ -39279,6 +39280,18 @@
     "file": "public/sw.js",
     "field": "type",
     "value": "window",
+    "kind": "escreve"
+   },
+   {
+    "file": "public/sw.js",
+    "field": "type",
+    "value": "window",
+    "kind": "escreve"
+   },
+   {
+    "file": "public/sw.js",
+    "field": "type",
+    "value": "SYNC_PENDING_ACTIONS",
     "kind": "escreve"
    },
    {
@@ -41427,6 +41440,12 @@
     "file": "src/hooks/useServiceWorker.ts",
     "field": "state",
     "value": "installed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useServiceWorker.ts",
+    "field": "type",
+    "value": "SYNC_PENDING_ACTIONS",
     "kind": "compara"
    },
    {
@@ -46456,6 +46475,26 @@
    {
     "file": "scripts/lib/seguranca-processo.test.mjs",
     "name": "RAIZ_REPO aponta para a raiz deste repositorio e esta entre as raizes permitidas"
+   },
+   {
+    "file": "scripts/lib/service-worker-handlers.test.mjs",
+    "name": "item 80: SW nao mantem mais handler push nem a fila morta em Cache Storage"
+   },
+   {
+    "file": "scripts/lib/service-worker-handlers.test.mjs",
+    "name": "item 80: Background Sync acorda as abas abertas para o app drenar o IndexedDB"
+   },
+   {
+    "file": "scripts/lib/service-worker-handlers.test.mjs",
+    "name": "item 80: sync de outro tag nao acorda a aba"
+   },
+   {
+    "file": "scripts/lib/service-worker-handlers.test.mjs",
+    "name": "item 80: clique em notificacao local continua funcionando"
+   },
+   {
+    "file": "scripts/lib/service-worker-handlers.test.mjs",
+    "name": "item 80: janela repassa SYNC_PENDING_ACTIONS e ApprovalsPage drena a fila"
    },
    {
     "file": "src/__tests__/App.motionConfig.test.tsx",
@@ -69313,6 +69352,10 @@
      "window": [
       "escreve:public/sw.js"
      ],
+     "SYNC_PENDING_ACTIONS": [
+      "compara:src/hooks/useServiceWorker.ts",
+      "escreve:public/sw.js"
+     ],
      "SKIP_WAITING": [
       "compara:public/sw.js",
       "escreve:src/hooks/useServiceWorker.ts"
@@ -79443,11 +79486,21 @@
   },
   "public/sw.js": {
    "path": "public/sw.js",
-   "lines": 395,
+   "lines": 348,
    "status_values": [
     {
      "field": "type",
      "value": "window",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "window",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "SYNC_PENDING_ACTIONS",
      "kind": "escreve"
     },
     {
@@ -79470,9 +79523,6 @@
      "value": "CLEAR_CACHE",
      "kind": "compara"
     }
-   ],
-   "rule_comments": [
-    "Background sync is best-effort; failures must not surface as console noise."
    ],
    "doc": "Lalamove Guardian Service Worker Etapa 105: a versão do worker é a build, injetada por `scripts/lib/build-service-worker.mjs` no build (`__BUILD_ID__`) — antes era `-v3` fixo e, como o `sw.js` publicado saía idêntico byte a byte, o navegador nunca detectava deploy novo e o prompt \"atualizar\" não apa …",
    "calc_fns": [
@@ -83256,6 +83306,18 @@
     "resolverCaminhoPermitido recusa arquivo existente acessado por symlink que escapa da raiz",
     "resolverCaminhoPermitido recusa alvo inexistente sob diretorio symlink que escapa da raiz",
     "RAIZ_REPO aponta para a raiz deste repositorio e esta entre as raizes permitidas"
+   ]
+  },
+  "scripts/lib/service-worker-handlers.test.mjs": {
+   "path": "scripts/lib/service-worker-handlers.test.mjs",
+   "lines": 79,
+   "is_test": true,
+   "tests": [
+    "item 80: SW nao mantem mais handler push nem a fila morta em Cache Storage",
+    "item 80: Background Sync acorda as abas abertas para o app drenar o IndexedDB",
+    "item 80: sync de outro tag nao acorda a aba",
+    "item 80: clique em notificacao local continua funcionando",
+    "item 80: janela repassa SYNC_PENDING_ACTIONS e ApprovalsPage drena a fila"
    ]
   },
   "scripts/qa/carga-cenarios.unit.mjs": {
@@ -96540,8 +96602,9 @@
   },
   "src/hooks/useServiceWorker.ts": {
    "path": "src/hooks/useServiceWorker.ts",
-   "lines": 290,
+   "lines": 302,
    "exports": [
+    "const SYNC_PENDING_ACTIONS_EVENT",
     "function useServiceWorker"
    ],
    "env": [
@@ -96551,6 +96614,12 @@
    "errors": [
     ";\n      const gravada = await OfflineSyncManager.getInstance().enqueue({\n        type: ",
     "Sem conexão"
+   ],
+   "params": [
+    {
+     "name": "SYNC_PENDING_ACTIONS_EVENT",
+     "value": "'lalamove:sync-pending-actions'"
+    }
    ],
    "status_values": [
     {
@@ -96576,6 +96645,11 @@
     {
      "field": "state",
      "value": "installed",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "SYNC_PENDING_ACTIONS",
      "kind": "compara"
     }
    ],
@@ -101663,7 +101737,7 @@
   },
   "src/pages/ApprovalsPage.tsx": {
    "path": "src/pages/ApprovalsPage.tsx",
-   "lines": 731,
+   "lines": 737,
    "exports": [
     "function ApprovalsPage"
    ],
@@ -119155,10 +119229,24 @@
   }
  },
  "git": {
-  "sha": "3b84c0810d6c92de643fb9d786cdb0fe50a51fca",
+  "sha": "57f3b0f8c52ad3813b57eaa96d9eb14cf79bb81f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "57f3b0f",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "fix(pwa): acorda a aba no Background Sync e remove handler push morto (item 80) (#1624)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "inventario/estado/rotas.json",
+     "public/sw.js",
+     "scripts/lib/service-worker-handlers.test.mjs",
+     "src/hooks/useServiceWorker.ts",
+     "src/pages/ApprovalsPage.tsx"
+    ]
+   },
    {
     "sha": "3b84c08",
     "date": "2026-12-19",
@@ -119600,17 +119688,6 @@
     "files": [
      "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
     ]
-   },
-   {
-    "sha": "17b5a3d",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "feat(lote): progresso e botão Parar durante a abertura das conversas (item 503) (#1590)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "src/components/dashboard/BatchActionsToolbar.tsx",
-     "src/components/dashboard/__tests__/BatchActionsToolbar.resumo.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -119619,12 +119696,20 @@
     18
    ],
    [
+    "inventario/estado/rotas.json",
+    3
+   ],
+   [
     "performance-budget.json",
     3
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
     3
+   ],
+   [
+    "src/hooks/useServiceWorker.ts",
+    2
    ],
    [
     "supabase/functions/geo-gateway/mapbox.fixtures.test.ts",
@@ -119651,16 +119736,20 @@
     2
    ],
    [
-    "inventario/estado/rotas.json",
-    2
-   ],
-   [
     "src/hooks/useRecentOrders.ts",
     2
    ],
    [
-    "src/components/dashboard/BatchActionsToolbar.tsx",
-    2
+    "public/sw.js",
+    1
+   ],
+   [
+    "scripts/lib/service-worker-handlers.test.mjs",
+    1
+   ],
+   [
+    "src/pages/ApprovalsPage.tsx",
+    1
    ],
    [
     "docs/API_CONTRACTS.md",
@@ -119680,18 +119769,6 @@
    ],
    [
     "supabase/functions/_shared/contract.test.ts",
-    1
-   ],
-   [
-    "e2e/visual-navegacao.e2e.ts-snapshots/header-desktop-dark-chromium-linux.png",
-    1
-   ],
-   [
-    "e2e/visual-navegacao.e2e.ts-snapshots/header-desktop-light-chromium-linux.png",
-    1
-   ],
-   [
-    "e2e/visual-navegacao.e2e.ts-snapshots/header-tablet-dark-chromium-linux.png",
     1
    ]
   ]

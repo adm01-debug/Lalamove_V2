@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(pwa): acorda a aba no Background Sync e remove handler push morto (item 80) (#1624)",
    "feat(api): gera OpenAPI 3.1 das Edge Functions a partir do CONTRACT_REGISTRY (item 701) (#1623)",
    "fix(ux): cabecalho sem colapso do titulo e idioma completo so acima de 1700px (item 494) (#1621)",
    "feat(ci): matriz edge x tabela passa a listar RPCs, from em variavel e SQL cru (item 711) (#1622)",
-   "feat(ci): gravar kpi.json por arquivo de workflow (item 710) (#1619)",
-   "feat(perf): chunk layout com teto proprio no orcamento de bundle (item 238 / UX-193) (#1618)"
+   "feat(ci): gravar kpi.json por arquivo de workflow (item 710) (#1619)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

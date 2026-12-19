@@ -544,6 +544,7 @@
     "useRef",
     "useSLAMetricsRealtime",
     "useSearchParams",
+    "useServiceWorker",
     "useSidebarCountsRealtime",
     "useState",
     "useTransform"
@@ -570,6 +571,7 @@
     "usePullToRefresh",
     "useRealtimeManager",
     "useSLAMetricsRealtime",
+    "useServiceWorker",
     "useSidebarCountsRealtime"
    ],
    "tabelas": [
@@ -589,7 +591,7 @@
     "heading",
     "status"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 86
   },
   {
    "caminho": "/auth",
@@ -4010,6 +4012,7 @@
     "useSendManualMessage",
     "useSendTestWhatsApp",
     "useServiceAreas",
+    "useServiceWorker",
     "useSidebarCounts",
     "useSidebarCountsRealtime",
     "useSincroniaEntreAbas",
@@ -4303,6 +4306,7 @@
     "useSendManualMessage",
     "useSendTestWhatsApp",
     "useServiceAreas",
+    "useServiceWorker",
     "useSidebarCounts",
     "useSidebarCountsRealtime",
     "useSincroniaEntreAbas",
@@ -4491,7 +4495,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 628
+   "arquivos_puxados": 630
   }
  ],
  "menu": [

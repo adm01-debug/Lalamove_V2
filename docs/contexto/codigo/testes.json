@@ -14,13 +14,13 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 629,
+ "total": 630,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 39,
   "edge (deno)": 167,
   "guard (node --test)": 48,
-  "unit (vitest)": 357
+  "unit (vitest)": 358
  },
  "onde_ficam": [
   {
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "guards em scripts/",
-   "arquivos": 63
+   "arquivos": 64
   },
   {
    "padrao": "e2e/",
@@ -815,6 +815,15 @@
     "scripts/lib/seguranca-processo.mjs"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "scripts/lib/service-worker-handlers.test.mjs",
+   "tipo": "unit (vitest)",
+   "linhas": 79,
+   "testa": [
+    "scripts/lib/build-service-worker.mjs"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "scripts/qa/carga-cenarios.unit.mjs",
@@ -5733,7 +5742,7 @@
   "scripts/db-audit/psql-environment.mjs": 1,
   "scripts/db-audit/register-migration.mjs": 1,
   "scripts/db-audit/seguranca-processo.mjs": 1,
-  "scripts/lib/build-service-worker.mjs": 1,
+  "scripts/lib/build-service-worker.mjs": 2,
   "scripts/lib/seguranca-processo.mjs": 1,
   "scripts/qa/carga/comum.js": 1,
   "scripts/qa/contraste-busca.mjs": 1,
