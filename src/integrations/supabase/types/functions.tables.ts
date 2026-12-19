@@ -604,4 +604,13 @@ export type functions_t = {
           rota: string
         }[]
       }
+      navegacao_heatmap_cliques: {
+        Args: { _dias?: number }
+        Returns: {
+          rota: string
+          viewport: string
+          celula: string
+          cliques: number
+        }[]
+      }
 };

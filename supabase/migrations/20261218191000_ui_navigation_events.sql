@@ -22,6 +22,7 @@
 -- `ui-navigation-retencao` as 04:40 (04:30 ja e das Web Vitals).
 --
 -- Reversao: SELECT cron.unschedule('ui-navigation-retencao');
+--           DROP FUNCTION public.navegacao_heatmap_cliques(integer);
 --           DROP FUNCTION public.navegacao_rotas_sem_visita(text[], integer);
 --           DROP FUNCTION public.navegacao_profundidade_largura(integer);
 --           DROP FUNCTION public.navegacao_tarefas_resumo(integer);
@@ -38,13 +39,15 @@ CREATE TABLE IF NOT EXISTS public.ui_navigation_events (
                 'route_change', 'back_click', 'browser_back', 'overlay_open',
                 'overlay_close', 'wizard_step', 'wizard_abandon',
                 'guard_blocked', 'dead_end', 'rage_click',
-                'task_start', 'task_end')),
+                'task_start', 'task_end', 'click_grid')),
   from_path   text,
   to_path     text,
   via         text,
   task_id     text,
   duration_ms integer CHECK (duration_ms IS NULL OR duration_ms >= 0),
   viewport    text,
+  -- Etapa 176: celula da grade 20x20 (`x,y`, de 0 a 19) do clique amostrado.
+  click_grid  text CHECK (click_grid IS NULL OR click_grid ~ '^([0-9]|1[0-9]),([0-9]|1[0-9])$'),
   created_at  timestamptz NOT NULL DEFAULT now()
 );
 
@@ -105,17 +108,20 @@ BEGIN
            CASE
              WHEN (e->>'duration_ms') ~ '^[0-9]{1,7}$' THEN (e->>'duration_ms')::integer
            END AS duration_ms,
-           left(e->>'viewport', 40) AS viewport
+           left(e->>'viewport', 40) AS viewport,
+           CASE
+             WHEN e->>'click_grid' ~ '^([0-9]|1[0-9]),([0-9]|1[0-9])$' THEN e->>'click_grid'
+           END AS click_grid
       FROM jsonb_array_elements(_eventos) AS e
      WHERE e->>'event' IN (
              'route_change', 'back_click', 'browser_back', 'overlay_open',
              'overlay_close', 'wizard_step', 'wizard_abandon',
              'guard_blocked', 'dead_end', 'rage_click',
-             'task_start', 'task_end')
+             'task_start', 'task_end', 'click_grid')
   )
   INSERT INTO public.ui_navigation_events
-    (user_id, session_id, event, from_path, to_path, via, task_id, duration_ms, viewport)
-  SELECT user_id, session_id, event, from_path, to_path, via, task_id, duration_ms, viewport
+    (user_id, session_id, event, from_path, to_path, via, task_id, duration_ms, viewport, click_grid)
+  SELECT user_id, session_id, event, from_path, to_path, via, task_id, duration_ms, viewport, click_grid
     FROM validos;
 
   GET DIAGNOSTICS inseridos = ROW_COUNT;
@@ -239,6 +245,52 @@ GRANT EXECUTE ON FUNCTION public.navegacao_wizard_funil(integer) TO service_role
 
 COMMENT ON FUNCTION public.navegacao_wizard_funil(integer) IS
   'Funil do wizard de novo pedido por passo (wizard_step/wizard_abandon x task_end criar_pedido). Exige papel admin.';
+
+-- ---------------------------------------------------------------------------
+-- Etapa 176: heatmap de cliques proprio. Agrega a amostra (5% das sessoes)
+-- por rota, bucket de viewport e celula da grade 20x20. Sem screenshot, sem
+-- coordenada crua: a celula e o maximo que o banco recebe.
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.navegacao_heatmap_cliques(_dias integer DEFAULT 30)
+RETURNS TABLE (
+  rota         text,
+  viewport     text,
+  celula       text,
+  cliques      bigint
+)
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  janela integer := greatest(1, least(coalesce(_dias, 30), 90));
+BEGIN
+  IF NOT public.has_role(auth.uid(), 'admin') THEN
+    RAISE EXCEPTION 'sem permissao para ler o heatmap de cliques' USING ERRCODE = '42501';
+  END IF;
+
+  RETURN QUERY
+    SELECT n.to_path AS rota,
+           left(coalesce(n.viewport, 'desconhecido'), 20) AS viewport,
+           n.click_grid AS celula,
+           count(*)::bigint AS cliques
+      FROM public.ui_navigation_events n
+     WHERE n.event = 'click_grid'
+       AND n.to_path IS NOT NULL
+       AND n.click_grid IS NOT NULL
+       AND n.created_at >= now() - make_interval(days => janela)
+     GROUP BY n.to_path, left(coalesce(n.viewport, 'desconhecido'), 20), n.click_grid
+     ORDER BY cliques DESC
+     LIMIT 5000;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.navegacao_heatmap_cliques(integer) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.navegacao_heatmap_cliques(integer) TO authenticated, service_role;
+
+COMMENT ON FUNCTION public.navegacao_heatmap_cliques(integer) IS
+  'Etapa 176: cliques amostrados (5%) por rota, bucket de viewport e celula da grade 20x20 na janela de dias (1..90). Exige papel admin.';
 
 -- ---------------------------------------------------------------------------
 -- Etapa 173 (KPI 6): profundidade (telas por sessao) e largura (rotas

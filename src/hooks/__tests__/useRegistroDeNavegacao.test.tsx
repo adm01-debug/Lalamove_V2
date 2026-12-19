@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, render } from '@testing-library/react';
 import { createElement, useEffect } from 'react';
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom';
@@ -12,6 +12,7 @@ import { telemetriaDeNavegacaoParaTeste } from '@/services/navigationTelemetry';
 import {
   esquecerVia,
   instalarDeteccaoDePopstate,
+  instalarHeatmapDeCliques,
   marcarVia,
   useRegistroDeNavegacao,
 } from '@/hooks/useRegistroDeNavegacao';
@@ -93,5 +94,52 @@ describe('useRegistroDeNavegacao (etapas 166/167)', () => {
     const troca = eventos().filter((e) => e.event === 'route_change').at(-1);
     expect(troca?.via).toBe('browser-back');
     desinstalar();
+  });
+});
+
+describe('instalarHeatmapDeCliques (etapa 176)', () => {
+  afterEach(() => {
+    telemetriaDeNavegacaoParaTeste.limpar();
+    vi.restoreAllMocks();
+    sessionStorage.clear();
+  });
+
+  beforeEach(() => {
+    telemetriaDeNavegacaoParaTeste.limpar();
+    rpc.mockReset().mockResolvedValue({ data: 1, error: null });
+    sessionStorage.clear();
+  });
+
+  function clicar(x: number, y: number, alvo?: Element) {
+    const evento = new MouseEvent('click', { bubbles: true, clientX: x, clientY: y });
+    (alvo ?? document.body).dispatchEvent(evento);
+  }
+
+  it('grava a celula da grade nas sessoes sorteadas para a amostra', () => {
+    const desinstalar = instalarHeatmapDeCliques(document, () => true);
+    clicar(380, 380);
+    desinstalar();
+    const clique = eventos().find((e) => e.event === 'click_grid');
+    expect(clique?.click_grid).toBe('7,9');
+  });
+
+  it('nao grava nada nas sessoes fora da amostra', () => {
+    const desinstalar = instalarHeatmapDeCliques(document, () => false);
+    clicar(10, 10);
+    desinstalar();
+    expect(eventos().some((e) => e.event === 'click_grid')).toBe(false);
+  });
+
+  it('ignora clique em area que pede para nao ser rastreada', () => {
+    const area = document.createElement('div');
+    area.setAttribute('data-tracking', 'off');
+    const dentro = document.createElement('span');
+    area.appendChild(dentro);
+    document.body.appendChild(area);
+    const desinstalar = instalarHeatmapDeCliques(document, () => true);
+    clicar(100, 100, dentro);
+    desinstalar();
+    area.remove();
+    expect(eventos().some((e) => e.event === 'click_grid')).toBe(false);
   });
 });

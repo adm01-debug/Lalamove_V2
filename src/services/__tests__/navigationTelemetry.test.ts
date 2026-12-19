@@ -7,7 +7,9 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 import {
   EVENTOS_DE_NAVEGACAO,
+  amostraDoHeatmap,
   cancelarTarefa,
+  celulaDaGrade,
   concluirTarefa,
   descarregar,
   idDaSessao,
@@ -87,11 +89,12 @@ describe('navigationTelemetry (etapas 166/167)', () => {
   });
 
   it('preserva a lista completa de eventos da etapa 167', () => {
-    expect(EVENTOS_DE_NAVEGACAO).toHaveLength(12);
+    expect(EVENTOS_DE_NAVEGACAO).toHaveLength(13);
     expect(EVENTOS_DE_NAVEGACAO).toContain('task_start');
     expect(EVENTOS_DE_NAVEGACAO).toContain('task_end');
     expect(EVENTOS_DE_NAVEGACAO).toContain('wizard_abandon');
     expect(EVENTOS_DE_NAVEGACAO).toContain('dead_end');
+    expect(EVENTOS_DE_NAVEGACAO).toContain('click_grid');
   });
 });
 
@@ -157,5 +160,26 @@ describe('tempo de tarefa (etapa 170)', () => {
     cancelarTarefa('responder_alerta');
     expect(concluirTarefa('responder_alerta')).toBeNull();
     expect(telemetriaDeNavegacaoParaTeste.buffer().some((e) => e.event === 'task_end')).toBe(false);
+  });
+});
+
+describe('heatmap de cliques (etapa 176)', () => {
+  it('sorteia cerca de 5% das sessoes para a amostra, de forma estavel', () => {
+    let dentro = 0;
+    for (let i = 0; i < 10_000; i += 1) {
+      if (amostraDoHeatmap(`sessao-${i}`)) dentro += 1;
+    }
+    expect(dentro).toBeGreaterThan(300);
+    expect(dentro).toBeLessThan(700);
+    expect(amostraDoHeatmap('sessao-fixa')).toBe(amostraDoHeatmap('sessao-fixa'));
+  });
+
+  it('converte a coordenada do clique na celula da grade 20x20', () => {
+    expect(celulaDaGrade(0, 0, 1000, 800)).toBe('0,0');
+    expect(celulaDaGrade(999, 799, 1000, 800)).toBe('19,19');
+    expect(celulaDaGrade(380, 380, 1024, 768)).toBe('7,9');
+    expect(celulaDaGrade(1001, 10, 1000, 800)).toBeNull();
+    expect(celulaDaGrade(10, -1, 1000, 800)).toBeNull();
+    expect(celulaDaGrade(10, 10, 0, 800)).toBeNull();
   });
 });

@@ -7,6 +7,7 @@ import { Compass, Route } from 'lucide-react';
 import { TempoPorTarefa } from '@/components/admin/telemetry/TempoPorTarefa';
 import { FunilDoWizard } from '@/components/admin/telemetry/FunilDoWizard';
 import { AlcanceDaNavegacao } from '@/components/admin/telemetry/AlcanceDaNavegacao';
+import { MapaDeCalorDosCliques } from '@/components/admin/telemetry/MapaDeCalorDosCliques';
 
 /**
  * Etapa 174 (UX-174): aba "Navegacao" de /telemetria.
@@ -154,6 +155,8 @@ export function NavegacaoTelemetria() {
       <FunilDoWizard horas={Number(horas)} />
 
       <AlcanceDaNavegacao horas={Number(horas)} />
+
+      <MapaDeCalorDosCliques horas={Number(horas)} />
 
       <TempoPorTarefa />
 

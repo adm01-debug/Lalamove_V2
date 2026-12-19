@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
+  amostraDoHeatmap,
+  celulaDaGrade,
+  idDaSessao,
   instalarEnvioAoFechar,
   trackNavigation,
   type ViaDeNavegacao,
@@ -71,12 +74,37 @@ export function instalarDeteccaoDeRageClick(target: Document = document): () => 
   return () => target.removeEventListener('click', aoClicar);
 }
 
+/**
+ * Etapa 176: heatmap de cliques proprio. So as sessoes sorteadas (5%) gravam,
+ * e o dado e a celula da grade 20x20 do viewport — nunca coordenada crua,
+ * screenshot ou gravacao de sessao. Clique no mapa/canvas (`[data-tracking="off"]`)
+ * fica de fora: o pan arrastaria o heatmap para o canto.
+ */
+export function instalarHeatmapDeCliques(
+  target: Document = document,
+  decidirAmostra: () => boolean = () => amostraDoHeatmap(idDaSessao()),
+): () => void {
+  let amostrar: boolean | null = null;
+  const aoClicar = (evento: MouseEvent) => {
+    const alvo = evento.target as Element | null;
+    if (!alvo || alvo.closest('[data-tracking="off"]')) return;
+    amostrar ??= decidirAmostra();
+    if (!amostrar) return;
+    const celula = celulaDaGrade(evento.clientX, evento.clientY, window.innerWidth, window.innerHeight);
+    if (!celula) return;
+    trackNavigation({ event: 'click_grid', click_grid: celula, to_path: window.location.pathname });
+  };
+  target.addEventListener('click', aoClicar);
+  return () => target.removeEventListener('click', aoClicar);
+}
+
 export function useRegistroDeNavegacao(): void {
   const location = useLocation();
   const anteriorRef = useRef<{ path: string; desde: number } | null>(null);
 
   useEffect(() => instalarEnvioAoFechar(), []);
   useEffect(() => instalarDeteccaoDeRageClick(), []);
+  useEffect(() => instalarHeatmapDeCliques(), []);
 
   useEffect(() => {
     const agora = performance.now();
