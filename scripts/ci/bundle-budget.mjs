@@ -88,13 +88,16 @@ export function measure(distDir, html) {
     .filter(({ href }) => href.endsWith(".js"))
     .reduce((largest, item) => Math.max(largest, item.gzipKB), 0);
   const totalAssetsKB = allAssets.reduce((total, item) => total + item.gzipKB, 0);
-  // `[nome]-[hash].js` do rolldown/vite: o nome do grupo do codeSplitting fica
-  // antes do ultimo `-`.
+  // `[nome]-[hash].js` do rolldown/vite: o hash e base64url de 8 chars e pode
+  // conter `-` (ex.: `layout-CNgcM-Y9.js`). Cortar no ultimo `-` lia
+  // `layout-CNgcM` e a guarda `chunk:layout` acusava chunk ausente.
   const chunks = allAssets
     .filter(({ href }) => href.endsWith(".js"))
     .map((item) => {
       const base = item.href.slice(item.href.lastIndexOf("/") + 1, -".js".length);
-      return { nome: base.slice(0, base.lastIndexOf("-")) || base, gzipKB: item.gzipKB };
+      const hifen = base.lastIndexOf("-");
+      const semHash = /^(.*)-[A-Za-z0-9_-]{8}$/u.exec(base)?.[1];
+      return { nome: semHash ?? (hifen > 0 ? base.slice(0, hifen) : base), gzipKB: item.gzipKB };
     });
   return {
     js,

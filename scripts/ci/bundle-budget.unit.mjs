@@ -45,6 +45,9 @@ function fixture(sizeKB) {
   writeFileSync(path.join(dir, "assets", "vendor-core-abc.js"), noise);
   writeFileSync(path.join(dir, "assets", "index-abc.css"), "body{margin:0}");
   writeFileSync(path.join(dir, "assets", "lazy-module.js"), Buffer.concat([noise, secondNoise]));
+  // Hash base64url do rolldown pode conter `-` (build real: layout-CNgcM-Y9.js).
+  // Arquivo minusculo: entra na lista de chunks sem mexer nas somas de KB.
+  writeFileSync(path.join(dir, "assets", "layout-CNgcM-Y9.js"), Buffer.alloc(16, 1));
   writeFileSync(path.join(dir, "assets", "lazy-image.png"), noise);
   writeFileSync(path.join(dir, "assets", "ignored.js.map"), noise);
   writeFileSync(path.join(dir, "index.html"), html);
@@ -84,7 +87,9 @@ test("teto por chunk nomeado reprova acima do limite e falha se o chunk sumir", 
   // `lazy-module.js` (sem hash) vira o chunk nomeado que sobra depois do ultimo
   // `-`: `lazy`. O hash tem o mesmo separador (ex.: `layout-BNrJCr-Q`).
   assert.ok(result.chunks.some((item) => item.nome === "lazy"));
-  assert.deepEqual(evaluate(result, { "chunk:lazy": { maxKB: 9 } }), []);
+  // Hash com `-` no meio (base64url) nao pode virar `layout-CNgcM`.
+  assert.ok(result.chunks.some((item) => item.nome === "layout"));
+  assert.deepEqual(evaluate(result, { "chunk:lazy": { maxKB: 9 }, "chunk:layout": { maxKB: 9 } }), []);
   const [acima] = evaluate(result, { "chunk:lazy": { maxKB: 5 } });
   assert.match(acima, /chunk:lazy: .* KB gzip > budget 5 KB/u);
   const [ausente] = evaluate(result, { "chunk:inexistente": { maxKB: 100 } });
