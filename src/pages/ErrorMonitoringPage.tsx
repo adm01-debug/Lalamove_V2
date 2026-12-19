@@ -73,7 +73,7 @@ function StatsCards() {
     <div className="space-y-3">
       {statsError && (
         <div className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">
-          <AlertTriangle className="h-4 w-4 shrink-0" />
+          <AlertTriangle aria-hidden="true" className="h-4 w-4 shrink-0" />
           <span>Não foi possível carregar os números do topo, os valores abaixo podem estar zerados. {statsError.message}</span>
         </div>
       )}
@@ -136,7 +136,7 @@ function ErrorRow({
             )}
             {error.resolved && (
               <Badge className="bg-accent/50 text-accent-foreground border-accent/30 text-xs">
-                <CheckCircle2 className="h-3 w-3 mr-1" />
+                <CheckCircle2 aria-hidden="true" className="h-3 w-3 mr-1" />
                 Resolvido
               </Badge>
             )}
@@ -162,7 +162,7 @@ function ErrorRow({
             className="h-7 w-7 p-0"
             onClick={() => setExpanded(!expanded)}
           >
-            {expanded ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+            {expanded ? <EyeOff aria-hidden="true" className="h-3.5 w-3.5" /> : <Eye aria-hidden="true" className="h-3.5 w-3.5" />}
           </Button>
           <Button
             size="sm"
@@ -170,7 +170,7 @@ function ErrorRow({
             className="h-7 w-7 p-0"
             onClick={() => onResolve(error.id, !error.resolved)}
           >
-            {error.resolved ? <XCircle className="h-3.5 w-3.5" /> : <CheckCircle2 className="h-3.5 w-3.5 text-primary" />}
+            {error.resolved ? <XCircle aria-hidden="true" className="h-3.5 w-3.5" /> : <CheckCircle2 aria-hidden="true" className="h-3.5 w-3.5 text-primary" />}
           </Button>
           {onDelete && (
             <Button
@@ -181,7 +181,7 @@ function ErrorRow({
               aria-label={`Excluir ${error.error_name}`}
               title="Excluir registro"
             >
-              <Trash2 className="h-3.5 w-3.5" />
+              <Trash2 aria-hidden="true" className="h-3.5 w-3.5" />
             </Button>
           )}
         </div>
@@ -275,7 +275,7 @@ export default function ErrorMonitoringPage() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
-            <Bug className="h-6 w-6 text-destructive" />
+            <Bug aria-hidden="true" className="h-6 w-6 text-destructive" />
             Monitoramento de Erros
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
@@ -283,7 +283,7 @@ export default function ErrorMonitoringPage() {
           </p>
         </div>
         <Button variant="outline" size="sm" onClick={() => refetch()} className="gap-2">
-          <RefreshCw className="h-3.5 w-3.5" />
+          <RefreshCw aria-hidden="true" className="h-3.5 w-3.5" />
           Atualizar
         </Button>
       </div>
@@ -294,12 +294,12 @@ export default function ErrorMonitoringPage() {
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between flex-wrap gap-3">
             <CardTitle className="text-base flex items-center gap-2">
-              <BarChart3 className="h-4 w-4" />
+              <BarChart3 aria-hidden="true" className="h-4 w-4" />
               Erros ({errors?.length ?? 0})
             </CardTitle>
             <div className="flex items-center gap-2 flex-wrap">
               <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
+                <Search aria-hidden="true" className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
                 <Input
                   placeholder="Buscar erro..."
                   value={search}
@@ -337,7 +337,7 @@ export default function ErrorMonitoringPage() {
                 className="h-9 gap-1.5"
                 onClick={() => setShowResolved(!showResolved)}
               >
-                {showResolved ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+                {showResolved ? <Eye aria-hidden="true" className="h-3.5 w-3.5" /> : <EyeOff aria-hidden="true" className="h-3.5 w-3.5" />}
                 Resolvidos
               </Button>
             </div>
@@ -355,7 +355,7 @@ export default function ErrorMonitoringPage() {
             />
           ) : errors?.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-muted-foreground">
-              <CheckCircle2 className="h-12 w-12 mb-3 text-primary" />
+              <CheckCircle2 aria-hidden="true" className="h-12 w-12 mb-3 text-primary" />
               <p className="text-lg font-medium">Nenhum erro encontrado</p>
               <p className="text-sm">O sistema está funcionando sem erros detectados</p>
             </div>
@@ -403,7 +403,7 @@ export default function ErrorMonitoringPage() {
               disabled={deleteError.isPending}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {deleteError.isPending && <RefreshCw className="w-4 h-4 mr-2 animate-spin" />}
+              {deleteError.isPending && <RefreshCw aria-hidden="true" className="w-4 h-4 mr-2 animate-spin" />}
               Excluir
             </AlertDialogAction>
           </AlertDialogFooter>

@@ -276,7 +276,7 @@ function AppLayoutInterno() {
         <div className="absolute inset-0 noise" />
         <div className="relative flex flex-col items-center gap-4">
           <div className="p-4 rounded-2xl bg-primary/10 animate-pulse">
-            <Loader2 className="w-8 h-8 animate-spin text-primary" />
+            <Loader2 aria-hidden="true" className="w-8 h-8 animate-spin text-primary" />
           </div>
           <p className="text-sm text-muted-foreground animate-pulse">Carregando...</p>
         </div>

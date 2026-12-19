@@ -23,12 +23,12 @@ export function DataErrorBanner({
   return (
     <Card variant="glass" className="border-destructive/40" role="alert">
       <CardContent className="flex flex-col items-center gap-2 py-6 text-center">
-        <AlertCircle className="h-6 w-6 text-destructive" />
+        <AlertCircle aria-hidden="true" className="h-6 w-6 text-destructive" />
         <p className="text-sm font-medium text-destructive">{message}</p>
         {details && <p className="max-w-sm text-xs text-muted-foreground">{details}</p>}
         {onRetry && (
           <Button variant="outline" size="sm" onClick={onRetry} disabled={retrying} className="mt-1 gap-2">
-            <RefreshCw className={retrying ? 'h-3.5 w-3.5 animate-spin' : 'h-3.5 w-3.5'} />
+            <RefreshCw aria-hidden="true" className={retrying ? 'h-3.5 w-3.5 animate-spin' : 'h-3.5 w-3.5'} />
             Tentar novamente
           </Button>
         )}

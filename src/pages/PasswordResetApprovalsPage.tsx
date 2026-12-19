@@ -104,10 +104,10 @@ export function PasswordResetApprovalsPage() {
     <div className="container mx-auto p-6 space-y-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h2 className="text-3xl font-bold flex items-center gap-2"><KeyRound className="h-8 w-8 text-primary" />Aprovações de Reset de Senha</h2>
+          <h2 className="text-3xl font-bold flex items-center gap-2"><KeyRound aria-hidden="true" className="h-8 w-8 text-primary" />Aprovações de Reset de Senha</h2>
           <p className="text-muted-foreground mt-1">Gerencie solicitações de redefinição de senha</p>
         </div>
-        <Button variant="outline" onClick={() => refetch()}><RefreshCw className="h-4 w-4 mr-2" />Atualizar</Button>
+        <Button variant="outline" onClick={() => refetch()}><RefreshCw aria-hidden="true" className="h-4 w-4 mr-2" />Atualizar</Button>
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
@@ -131,7 +131,7 @@ export function PasswordResetApprovalsPage() {
 
       <Card className="border-primary/20 bg-primary/5">
         <CardContent className="flex items-start gap-4 pt-6">
-          <div className="rounded-full bg-primary/10 p-3"><Shield className="h-6 w-6 text-primary" /></div>
+          <div className="rounded-full bg-primary/10 p-3"><Shield aria-hidden="true" className="h-6 w-6 text-primary" /></div>
           <div>
             <h3 className="font-semibold">Fluxo de Aprovação Ativo</h3>
             <p className="text-sm text-muted-foreground mt-1">Todas as solicitações de reset de senha precisam ser aprovadas por um administrador antes do email ser enviado.</p>
@@ -171,21 +171,21 @@ export function PasswordResetApprovalsPage() {
                 <TableBody>
                   {filteredRequests.map((request) => (
                     <TableRow key={request.id}>
-                      <TableCell><div className="flex items-center gap-2"><Mail className="h-4 w-4 text-muted-foreground" /><span className="font-medium">{request.user_email}</span></div></TableCell>
+                      <TableCell><div className="flex items-center gap-2"><Mail aria-hidden="true" className="h-4 w-4 text-muted-foreground" /><span className="font-medium">{request.user_email}</span></div></TableCell>
                       <TableCell>
                         <div className="text-sm">{format(new Date(request.requested_at), "dd/MM/yyyy HH:mm", { locale: ptBR })}</div>
                         <div className="text-xs text-muted-foreground">{formatDistanceToNow(new Date(request.requested_at), { addSuffix: true, locale: ptBR })}</div>
                       </TableCell>
                       <TableCell>
                         <div className="flex flex-col gap-1">
-                          {request.ip_address && <div className="flex items-center gap-1 text-xs text-muted-foreground"><Globe className="h-3 w-3" />{request.ip_address}</div>}
-                          {request.user_agent && <div className="flex items-center gap-1 text-xs text-muted-foreground truncate max-w-[200px]"><Monitor className="h-3 w-3" />{request.user_agent.substring(0, 40)}...</div>}
+                          {request.ip_address && <div className="flex items-center gap-1 text-xs text-muted-foreground"><Globe aria-hidden="true" className="h-3 w-3" />{request.ip_address}</div>}
+                          {request.user_agent && <div className="flex items-center gap-1 text-xs text-muted-foreground truncate max-w-[200px]"><Monitor aria-hidden="true" className="h-3 w-3" />{request.user_agent.substring(0, 40)}...</div>}
                         </div>
                       </TableCell>
                       <TableCell><div className="flex flex-col gap-1">{getStatusBadge(request.status)}{request.rejection_reason && <span className="text-xs text-destructive">{request.rejection_reason}</span>}</div></TableCell>
                       <TableCell>
                         {isExpired(request.expires_at) ? (
-                          <Badge variant="outline" className="text-destructive border-destructive"><AlertTriangle className="h-3 w-3 mr-1" />Expirado</Badge>
+                          <Badge variant="outline" className="text-destructive border-destructive"><AlertTriangle aria-hidden="true" className="h-3 w-3 mr-1" />Expirado</Badge>
                         ) : (
                           <span className="text-sm text-muted-foreground">{formatDistanceToNow(new Date(request.expires_at), { addSuffix: true, locale: ptBR })}</span>
                         )}
@@ -193,8 +193,8 @@ export function PasswordResetApprovalsPage() {
                       <TableCell className="text-right">
                         {request.status === "pending" && !isExpired(request.expires_at) && (
                           <div className="flex justify-end gap-2">
-                            <Button size="sm" variant="outline" className="text-success hover:text-success" onClick={() => approveMutation.mutate(request)} disabled={approveMutation.isPending}><Check className="h-4 w-4 mr-1" />Aprovar</Button>
-                            <Button size="sm" variant="outline" className="text-destructive hover:text-destructive" onClick={() => { setSelectedRequest(request); setIsRejectDialogOpen(true); }}><X className="h-4 w-4 mr-1" />Rejeitar</Button>
+                            <Button size="sm" variant="outline" className="text-success hover:text-success" onClick={() => approveMutation.mutate(request)} disabled={approveMutation.isPending}><Check aria-hidden="true" className="h-4 w-4 mr-1" />Aprovar</Button>
+                            <Button size="sm" variant="outline" className="text-destructive hover:text-destructive" onClick={() => { setSelectedRequest(request); setIsRejectDialogOpen(true); }}><X aria-hidden="true" className="h-4 w-4 mr-1" />Rejeitar</Button>
                           </div>
                         )}
                       </TableCell>

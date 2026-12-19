@@ -578,4 +578,13 @@ export type functions_t = {
           p90: number
         }[]
       }
+      navegacao_wizard_funil: {
+        Args: { _horas?: number }
+        Returns: {
+          passo: string
+          iniciaram: number
+          concluiram: number
+          abandonaram: number
+        }[]
+      }
 };

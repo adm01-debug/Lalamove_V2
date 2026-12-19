@@ -128,12 +128,12 @@ export default function ContactsPage() {
               <QueryState isError error={error} onRetry={refetch} />
             ) : isLoading ? (
               <div className="flex items-center justify-center py-16 text-muted-foreground">
-                <Loader2 className="h-5 w-5 animate-spin mr-2" />
+                <Loader2 aria-hidden="true" className="h-5 w-5 animate-spin mr-2" />
                 Carregando contatos…
               </div>
             ) : list.length === 0 ? (
               <div className="py-16 text-center text-muted-foreground">
-                <Users className="h-8 w-8 mx-auto mb-2 opacity-40" />
+                <Users aria-hidden="true" className="h-8 w-8 mx-auto mb-2 opacity-40" />
                 <p>Nenhum contato encontrado.</p>
                 <p className="text-xs mt-1">Contatos são salvos automaticamente ao criar pedidos.</p>
               </div>
@@ -163,7 +163,7 @@ export default function ContactsPage() {
                         onClick={() => setEditing(c)}
                         aria-label={`Editar ${c.name}`}
                       >
-                        <Pencil className="h-4 w-4" />
+                        <Pencil aria-hidden="true" className="h-4 w-4" />
                       </Button>
                       <Button
                         variant="ghost"
@@ -172,7 +172,7 @@ export default function ContactsPage() {
                         aria-label={`Excluir ${c.name}`}
                         className="text-destructive hover:text-destructive"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 aria-hidden="true" className="h-4 w-4" />
                       </Button>
                     </div>
                   </li>
@@ -331,7 +331,7 @@ function EditContactDialog({ contact, onClose, onSave, busy }: EditContactDialog
             }
             disabled={!canSave}
           >
-            {busy ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+            {busy ? <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin mr-2" /> : null}
             Salvar
           </Button>
         </DialogFooter>

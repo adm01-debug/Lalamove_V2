@@ -26,7 +26,7 @@ export function GuardianSection({
   return (
     <div className="p-4 rounded-xl border border-primary/20 bg-primary/5 space-y-4 animate-fade-up">
       <div className="flex items-center gap-2 text-sm font-bold text-primary">
-        <Zap className="w-4 h-4" />
+        <Zap aria-hidden="true" className="w-4 h-4" />
         LALAMOVE GUARDIAN
       </div>
 

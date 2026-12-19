@@ -38,7 +38,7 @@ export function RecipientSection({
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm font-semibold text-foreground flex items-center gap-1.5">
-          <User className="w-3.5 h-3.5 text-success" />
+          <User aria-hidden="true" className="w-3.5 h-3.5 text-success" />
           Destinatário (Entrega)
         </p>
         <ContactPicker
@@ -58,7 +58,7 @@ export function RecipientSection({
           />
         </div>
         <div className="space-y-1">
-          <Label htmlFor={`${uid}-phone`} className="text-xs flex items-center gap-1"><Phone className="w-3 h-3" /> Telefone *</Label>
+          <Label htmlFor={`${uid}-phone`} className="text-xs flex items-center gap-1"><Phone aria-hidden="true" className="w-3 h-3" /> Telefone *</Label>
           <Input
             id={`${uid}-phone`}
             placeholder="(11) 99999-9999"
@@ -82,7 +82,7 @@ export function RecipientSection({
         </div>
       </div>
       <div className="space-y-1" role="group" aria-labelledby={`${uid}-address`}>
-        <Label id={`${uid}-address`} className="text-xs flex items-center gap-1"><MapPin className="w-3 h-3 text-success" /> Endereço de Entrega *</Label>
+        <Label id={`${uid}-address`} className="text-xs flex items-center gap-1"><MapPin aria-hidden="true" className="w-3 h-3 text-success" /> Endereço de Entrega *</Label>
         <CepQuickFill
           accent="success"
           label="CEP da entrega"

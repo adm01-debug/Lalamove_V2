@@ -138,7 +138,7 @@ ${errorInfo?.componentStack || "N/A"}
             <div className="w-full max-w-lg rounded-2xl border border-border/50 bg-card/95 p-6 shadow-lg">
               <div className="flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-destructive/20 bg-destructive/10">
-                  <AlertTriangle className="h-6 w-6 text-destructive" />
+                  <AlertTriangle aria-hidden="true" className="h-6 w-6 text-destructive" />
                 </div>
                 <div>
                   <h2 className="text-lg font-semibold text-foreground">
@@ -157,12 +157,12 @@ ${errorInfo?.componentStack || "N/A"}
                 <Button variant="ghost" size="sm" className="h-7 gap-1 px-2" onClick={this.handleCopyError}>
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-green-500" />
+                      <Check aria-hidden="true" className="h-3.5 w-3.5 text-green-500" />
                       <span className="text-xs">Copiado!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5" />
+                      <Copy aria-hidden="true" className="h-3.5 w-3.5" />
                       <span className="text-xs">Copiar erro</span>
                     </>
                   )}
@@ -178,7 +178,7 @@ ${errorInfo?.componentStack || "N/A"}
 
               <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                 <Button onClick={this.handleReload} className="flex-1 gap-2">
-                  <RefreshCw className="h-4 w-4" />
+                  <RefreshCw aria-hidden="true" className="h-4 w-4" />
                   Tentar de novo
                 </Button>
                 <Button
@@ -186,7 +186,7 @@ ${errorInfo?.componentStack || "N/A"}
                   onClick={this.props.aoVoltar ?? this.handleGoHome}
                   className="flex-1 gap-2"
                 >
-                  {this.props.aoVoltar ? <ArrowLeft className="h-4 w-4" /> : <Home className="h-4 w-4" />}
+                  {this.props.aoVoltar ? <ArrowLeft aria-hidden="true" className="h-4 w-4" /> : <Home aria-hidden="true" className="h-4 w-4" />}
                   {this.props.rotuloVoltar ?? 'Ir para início'}
                 </Button>
               </div>
@@ -214,7 +214,7 @@ ${errorInfo?.componentStack || "N/A"}
                   <div 
                     className="w-16 h-16 rounded-2xl bg-destructive/10 border border-destructive/20 flex items-center justify-center animate-in zoom-in duration-300"
                   >
-                    <AlertTriangle className="w-8 h-8 text-destructive" />
+                    <AlertTriangle aria-hidden="true" className="w-8 h-8 text-destructive" />
                   </div>
                   <div>
                     <h1 className="text-xl font-bold text-foreground">
@@ -242,12 +242,12 @@ ${errorInfo?.componentStack || "N/A"}
                   >
                     {copied ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-green-500" />
+                        <Check aria-hidden="true" className="w-3.5 h-3.5 text-green-500" />
                         <span className="text-xs">Copiado!</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5" />
+                        <Copy aria-hidden="true" className="w-3.5 h-3.5" />
                         <span className="text-xs">Copiar erro</span>
                       </>
                     )}
@@ -257,7 +257,7 @@ ${errorInfo?.componentStack || "N/A"}
                 {/* Error message */}
                 <div className="p-4 bg-destructive/5 border border-destructive/10 rounded-xl">
                   <div className="flex items-start gap-3">
-                    <Bug className="w-5 h-5 text-destructive mt-0.5 flex-shrink-0" />
+                    <Bug aria-hidden="true" className="w-5 h-5 text-destructive mt-0.5 flex-shrink-0" />
                     <div className="min-w-0">
                       <p className="font-medium text-sm text-destructive">
                         {error?.name || "Erro"}
@@ -279,9 +279,9 @@ ${errorInfo?.componentStack || "N/A"}
                       Detalhes técnicos
                     </span>
                     {showDetails ? (
-                      <ChevronUp className="w-4 h-4 text-muted-foreground" />
+                      <ChevronUp aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
                     ) : (
-                      <ChevronDown className="w-4 h-4 text-muted-foreground" />
+                      <ChevronDown aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
                     )}
                   </button>
                   
@@ -320,7 +320,7 @@ ${errorInfo?.componentStack || "N/A"}
                     onClick={this.handleReload}
                     className="flex-1 gap-2"
                   >
-                    <RefreshCw className="w-4 h-4" />
+                    <RefreshCw aria-hidden="true" className="w-4 h-4" />
                     Recarregar página
                   </Button>
                   <Button
@@ -328,14 +328,14 @@ ${errorInfo?.componentStack || "N/A"}
                     onClick={this.handleGoHome}
                     className="flex-1 gap-2"
                   >
-                    <Home className="w-4 h-4" />
+                    <Home aria-hidden="true" className="w-4 h-4" />
                     Ir para início
                   </Button>
                 </div>
 
                 {/* Help text */}
                 <div className="flex items-start gap-2 p-3 bg-muted/30 rounded-xl">
-                  <MessageSquare className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
+                  <MessageSquare aria-hidden="true" className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
                   <p className="text-xs text-muted-foreground">
                     Se o problema persistir, copie o erro acima e entre em contato 
                     com o suporte técnico incluindo o código <strong>{errorId}</strong>.

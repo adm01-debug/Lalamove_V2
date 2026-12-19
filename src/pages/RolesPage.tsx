@@ -166,7 +166,7 @@ export default function RolesPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-[50vh]">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 aria-hidden="true" className="h-8 w-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -183,7 +183,7 @@ export default function RolesPage() {
             </p>
           </div>
           <Button onClick={() => setShowAddUserDialog(true)}>
-            <Plus className="mr-2 h-4 w-4" />
+            <Plus aria-hidden="true" className="mr-2 h-4 w-4" />
             Atribuir Role
           </Button>
         </div>
@@ -221,7 +221,7 @@ export default function RolesPage() {
 
                 <TabsContent value="users" className="space-y-4 mt-4">
                   <div className="relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       placeholder="Buscar usuário..."
                       value={searchTerm}
@@ -234,7 +234,7 @@ export default function RolesPage() {
                     <AnimatePresence>
                       {displayedUsers.length === 0 ? (
                         <div className="text-center py-8 text-muted-foreground">
-                          <Users className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                          <Users aria-hidden="true" className="h-12 w-12 mx-auto mb-4 opacity-50" />
                           <p>
                             {searchTerm.trim()
                               ? 'Nenhum usuário encontrado'
@@ -252,14 +252,14 @@ export default function RolesPage() {
                           >
                             <div className="flex items-center gap-3">
                               <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                                <Users className="h-5 w-5 text-primary" />
+                                <Users aria-hidden="true" className="h-5 w-5 text-primary" />
                               </div>
                               <div>
                                 <p className="font-medium text-sm" title={userRole.user_id}>
                                   {shortUserId(userRole.user_id)}
                                 </p>
                                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                                  <Clock className="h-3 w-3" />
+                                  <Clock aria-hidden="true" className="h-3 w-3" />
                                   {formatDistanceToNow(new Date(userRole.assigned_at), {
                                     addSuffix: true,
                                     locale: ptBR,
@@ -278,7 +278,7 @@ export default function RolesPage() {
                                     variant="ghost"
                                     size="icon"
                                   >
-                                    <MoreVertical className="h-4 w-4" />
+                                    <MoreVertical aria-hidden="true" className="h-4 w-4" />
                                   </Button>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end">
@@ -292,7 +292,7 @@ export default function RolesPage() {
                                       )
                                     }
                                   >
-                                    <Trash2 className="mr-2 h-4 w-4" />
+                                    <Trash2 aria-hidden="true" className="mr-2 h-4 w-4" />
                                     Revogar Role
                                   </DropdownMenuItem>
                                 </DropdownMenuContent>
@@ -319,7 +319,7 @@ export default function RolesPage() {
                       Object.entries(permissionsByModule).map(([module, perms]) => (
                         <div key={module} className="space-y-2">
                           <h4 className="text-sm font-medium capitalize flex items-center gap-2">
-                            <Shield className="h-4 w-4 text-primary" />
+                            <Shield aria-hidden="true" className="h-4 w-4 text-primary" />
                             {module}
                           </h4>
                           <div className="grid grid-cols-2 gap-2 pl-6">

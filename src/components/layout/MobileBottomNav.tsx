@@ -222,7 +222,7 @@ export function MobileBottomNav() {
                 aria-label="Fechar menu"
                 onClick={() => setMoreOpen(false)}
               >
-                <X className="h-[var(--nav-icon)] w-[var(--nav-icon)]" />
+                <X aria-hidden="true" className="h-[var(--nav-icon)] w-[var(--nav-icon)]" />
               </Button>
             </div>
           </DrawerHeader>
@@ -286,7 +286,7 @@ export function MobileBottomNav() {
                 document.dispatchEvent(event);
               }}
             >
-              <Search className="h-4 w-4 mr-2" />
+              <Search aria-hidden="true" className="h-4 w-4 mr-2" />
               Buscar em tudo
             </Button>
           </div>

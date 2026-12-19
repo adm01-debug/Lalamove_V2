@@ -39,7 +39,7 @@ export function CacheRefreshHistoryCard() {
     <Card>
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
-          <History className="h-4 w-4" />
+          <History aria-hidden="true" className="h-4 w-4" />
           Histórico de atualizações
         </CardTitle>
         <CardDescription>

@@ -59,7 +59,7 @@ export function KeyboardShortcutsHelp({ open, onOpenChange }: KeyboardShortcutsH
         )}
         title="Atalhos de teclado (?)"
       >
-        <Keyboard className="h-5 w-5 text-muted-foreground" />
+        <Keyboard aria-hidden="true" className="h-5 w-5 text-muted-foreground" />
       </button>
 
       <Dialog
@@ -72,7 +72,7 @@ export function KeyboardShortcutsHelp({ open, onOpenChange }: KeyboardShortcutsH
         <DialogContent className="max-w-2xl max-h-[80vh] p-0 overflow-hidden">
           <DialogHeader className="p-6 pb-4 border-b">
             <DialogTitle className="flex items-center gap-2">
-              <Keyboard className="h-5 w-5 text-primary" />
+              <Keyboard aria-hidden="true" className="h-5 w-5 text-primary" />
               Atalhos de Teclado
             </DialogTitle>
           </DialogHeader>
@@ -80,7 +80,7 @@ export function KeyboardShortcutsHelp({ open, onOpenChange }: KeyboardShortcutsH
           {/* Search */}
           <div className="px-6 py-3 border-b bg-muted/30">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Buscar atalhos..."
                 value={search}
@@ -94,7 +94,7 @@ export function KeyboardShortcutsHelp({ open, onOpenChange }: KeyboardShortcutsH
                   className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7"
                   onClick={() => setSearch('')}
                 >
-                  <X className="h-3 w-3" />
+                  <X aria-hidden="true" className="h-3 w-3" />
                 </Button>
               )}
             </div>
@@ -138,7 +138,7 @@ export function KeyboardShortcutsHelp({ open, onOpenChange }: KeyboardShortcutsH
 
               {filteredShortcuts.length === 0 && (
                 <div className="text-center py-8 text-muted-foreground">
-                  <Keyboard className="h-8 w-8 mx-auto mb-2 opacity-50" />
+                  <Keyboard aria-hidden="true" className="h-8 w-8 mx-auto mb-2 opacity-50" />
                   <p>Nenhum atalho encontrado</p>
                 </div>
               )}

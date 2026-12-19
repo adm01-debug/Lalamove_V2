@@ -102,12 +102,12 @@ export function HeatmapPage() {
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center p-8 rounded-2xl bg-gradient-to-br from-destructive/10 to-destructive/5 border border-destructive/20">
             <div className="w-16 h-16 rounded-full bg-destructive/20 flex items-center justify-center mx-auto mb-4">
-              <Flame className="w-8 h-8 text-destructive" />
+              <Flame aria-hidden="true" className="w-8 h-8 text-destructive" />
             </div>
             <h3 className="text-lg font-semibold text-foreground mb-2">Erro ao Carregar Mapa</h3>
             <p className="text-muted-foreground mb-4">{error}</p>
             <Button variant="outline" onClick={() => window.location.reload()}>
-              <RefreshCw className="w-4 h-4 mr-2" />
+              <RefreshCw aria-hidden="true" className="w-4 h-4 mr-2" />
               Tentar Novamente
             </Button>
           </div>
@@ -136,7 +136,7 @@ export function HeatmapPage() {
           >
             <div className="absolute inset-0 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl blur-lg opacity-50 animate-pulse" />
             <div className="relative p-3 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 shadow-lg">
-              <Flame className="w-6 h-6 text-white" />
+              <Flame aria-hidden="true" className="w-6 h-6 text-white" />
             </div>
           </motion.div>
           <div>
@@ -144,7 +144,7 @@ export function HeatmapPage() {
               Mapa de Calor
             </h2>
             <p className="text-sm text-muted-foreground flex items-center gap-2">
-              <Zap className="w-3 h-3 text-primary" />
+              <Zap aria-hidden="true" className="w-3 h-3 text-primary" />
               Visualização em tempo real das zonas de maior atividade
             </p>
           </div>
@@ -243,7 +243,7 @@ export function HeatmapPage() {
             >
               <div className="relative">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent rounded-full blur-xl opacity-50 animate-pulse" />
-                <Loader2 className="w-10 h-10 text-primary animate-spin relative" />
+                <Loader2 aria-hidden="true" className="w-10 h-10 text-primary animate-spin relative" />
               </div>
               <p className="text-sm text-muted-foreground font-medium">
                 Carregando mapa de calor...
@@ -254,7 +254,7 @@ export function HeatmapPage() {
         {semPontos && (
           <div className="absolute inset-0 z-30 flex items-center justify-center bg-background/60 backdrop-blur-sm px-4">
             <EmptyState
-              icon={<Flame className="w-6 h-6" />}
+              icon={<Flame aria-hidden="true" className="w-6 h-6" />}
               title={textoVazio.title}
               description={textoVazio.description}
               action={{ label: 'Atualizar', onClick: () => refetch() }}

@@ -22,7 +22,7 @@ export function RouteDeviationCard({ settings, onUpdate }: RouteDeviationCardPro
               className="w-12 h-12 rounded-xl bg-gradient-to-br from-destructive/20 to-destructive/5 flex items-center justify-center border border-destructive/20"
               whileHover={{ scale: 1.1, rotate: 10 }}
             >
-              <MapPin className="w-6 h-6 text-destructive" />
+              <MapPin aria-hidden="true" className="w-6 h-6 text-destructive" />
             </motion.div>
             <div>
               <CardTitle className="text-lg flex items-center gap-2">
@@ -43,7 +43,7 @@ export function RouteDeviationCard({ settings, onUpdate }: RouteDeviationCardPro
         <CardContent>
           <Separator className="mb-4 bg-border/50" />
           <div className="flex items-center gap-2 p-4 rounded-xl bg-muted/30 border border-border/50">
-            <AlertTriangle className="w-5 h-5 text-muted-foreground flex-shrink-0" />
+            <AlertTriangle aria-hidden="true" className="w-5 h-5 text-muted-foreground flex-shrink-0" />
             <p className="text-sm text-muted-foreground">
               Este alerta é disparado instantaneamente quando o sistema detecta que o motorista
               está fora da rota esperada. O alerta é automaticamente dispensado quando o motorista

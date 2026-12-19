@@ -43,18 +43,18 @@ export function ReportsFilters({
 <Card variant="glass">
   <CardHeader className="pb-3">
     <CardTitle className="text-base flex items-center gap-2">
-      <Filter className="w-4 h-4 text-primary" /> Filtros avançados
+      <Filter aria-hidden="true" className="w-4 h-4 text-primary" /> Filtros avançados
       {activeFilterCount > 0 && <Badge variant="secondary">{activeFilterCount}</Badge>}
       {activeFilterCount > 0 && (
         <Button variant="ghost" size="sm" onClick={resetFilters} className="ml-auto gap-1 text-muted-foreground">
-          <X className="w-3 h-3" /> Limpar
+          <X aria-hidden="true" className="w-3 h-3" /> Limpar
         </Button>
       )}
     </CardTitle>
   </CardHeader>
   <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
     <Select value={filters.period} onValueChange={(v) => setFilter('period', v)}>
-      <SelectTrigger aria-label="Período"><Calendar className="w-4 h-4 mr-2 text-primary" /><SelectValue /></SelectTrigger>
+      <SelectTrigger aria-label="Período"><Calendar aria-hidden="true" className="w-4 h-4 mr-2 text-primary" /><SelectValue /></SelectTrigger>
       <SelectContent>
         <SelectItem value="7">Últimos 7 dias</SelectItem>
         <SelectItem value="14">Últimos 14 dias</SelectItem>
@@ -114,7 +114,7 @@ export function ReportsFilters({
     </Select>
 
     <Select value={filters.driver} onValueChange={(v) => setFilter('driver', v)}>
-      <SelectTrigger aria-label="Motorista"><User className="w-4 h-4 mr-2 text-primary" /><SelectValue placeholder="Motorista" /></SelectTrigger>
+      <SelectTrigger aria-label="Motorista"><User aria-hidden="true" className="w-4 h-4 mr-2 text-primary" /><SelectValue placeholder="Motorista" /></SelectTrigger>
       <SelectContent>
         <SelectItem value="all">Todos os motoristas</SelectItem>
         {filterOptions.drivers.map((d) => (
@@ -154,7 +154,7 @@ export function ReportsFilters({
 
     {/* Presets de filtros persistidos */}
     <div className="col-span-full flex flex-wrap items-center gap-2 pt-2 border-t border-border/50 mt-1">
-      <Bookmark className="w-4 h-4 text-primary shrink-0" />
+      <Bookmark aria-hidden="true" className="w-4 h-4 text-primary shrink-0" />
       <span className="text-sm text-muted-foreground">Presets:</span>
       {presets.length === 0 && (
         <span className="text-xs text-muted-foreground italic">Nenhum preset salvo</span>
@@ -174,7 +174,7 @@ export function ReportsFilters({
             aria-label={`Excluir preset ${p.name}`}
             className="rounded-full p-0.5 max-sm:min-h-11 max-sm:min-w-11 max-sm:flex max-sm:items-center max-sm:justify-center hover:bg-destructive/20 hover:text-destructive transition-colors"
           >
-            <Trash2 className="w-3 h-3" />
+            <Trash2 aria-hidden="true" className="w-3 h-3" />
           </button>
         </Badge>
       ))}
@@ -187,7 +187,7 @@ export function ReportsFilters({
           className="h-8 w-40"
         />
         <Button variant="outline" size="sm" onClick={onSavePreset} disabled={!presetName.trim()} className="gap-1">
-          <Save className="w-3.5 h-3.5" /> Salvar
+          <Save aria-hidden="true" className="w-3.5 h-3.5" /> Salvar
         </Button>
       </div>
     </div>

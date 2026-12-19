@@ -44,14 +44,14 @@ export function GuardianIntelligenceSection({ order }: { order: Order }) {
       {(order.status === 'ON_GOING' || (order.requiresPod && !order.podReceived)) && (
         <div className="glass-card p-4 rounded-lg border-primary/20 bg-primary/5 animate-in zoom-in-95 duration-300">
           <h3 className="text-sm font-semibold text-primary mb-3 flex items-center gap-2">
-            <Shield className="w-4 h-4" />
+            <Shield aria-hidden="true" className="w-4 h-4" />
             Guardian Intelligence
           </h3>
           <div className="space-y-3">
             {order.status === 'ON_GOING' && (
               <div className="flex items-start gap-3 p-2 rounded bg-background/50 border border-border/50">
                 <div className="p-2 rounded-full bg-warning/20">
-                  <Clock className="w-4 h-4 text-warning" />
+                  <Clock aria-hidden="true" className="w-4 h-4 text-warning" />
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-medium">Monitoramento de Parada</p>
@@ -70,7 +70,7 @@ export function GuardianIntelligenceSection({ order }: { order: Order }) {
             {order.requiresPod && !order.podReceived && (
               <div className="flex items-start gap-3 p-2 rounded bg-background/50 border border-border/50">
                 <div className="p-2 rounded-full bg-destructive/20">
-                  <Camera className="w-4 h-4 text-destructive" />
+                  <Camera aria-hidden="true" className="w-4 h-4 text-destructive" />
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-medium">Falta Prova de Entrega (POD)</p>
@@ -87,7 +87,7 @@ export function GuardianIntelligenceSection({ order }: { order: Order }) {
             {order.supplierContact && (
               <div className="flex items-center justify-between p-2 rounded bg-secondary/20">
                 <div className="flex items-center gap-2">
-                  <Phone className="w-3 h-3 text-muted-foreground" />
+                  <Phone aria-hidden="true" className="w-3 h-3 text-muted-foreground" />
                   <span className="text-xs font-medium">Fornecedor: {order.supplierContact}</span>
                 </div>
                 <div className="flex items-center gap-1">

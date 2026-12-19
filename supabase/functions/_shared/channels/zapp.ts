@@ -79,6 +79,52 @@ export interface SendOptions {
   collaboratorPhone?: string;
 }
 
+/**
+ * Etapa 42: ponto no mapa (coleta/entrega) enviado como localização. `lat` e
+ * `lng` sao obrigatorios e o YAML limita lat a -90..90 e lng a -180..180.
+ */
+export interface ZappLocation {
+  lat: number;
+  lng: number;
+  name?: string;
+  address?: string;
+}
+
+/** Etapa 43: cartao de contato do responsavel pela coleta. */
+export interface ZappContact {
+  name: string;
+  phone: string;
+  company?: string;
+}
+
+/** Etapa 44: opcao numerada do `send-choice`; o `id` e a chave do mapa opcao->id. */
+export interface ZappChoice {
+  id: string;
+  digit: string;
+  label: string;
+}
+
+/** Etapa 50: estado atual de uma mensagem no Zapp (reconciliacao de callback). */
+export interface ZappMessageState {
+  messageId: string;
+  status: string;
+  code?: string;
+  occurredAt?: string;
+  sequence?: number;
+}
+
+/** Etapa 50: saude da conexao de logistica no Zapp. */
+export interface ZappHealth {
+  connection: "connected" | "connecting" | "disconnected" | "paused";
+  pending: number;
+  provider?: string;
+}
+
+/** Resultado de leitura (`getMessage`/`health`): o erro usa o mesmo contrato de envio. */
+export interface ZappReadResult<T> extends TextChannelResult {
+  data?: T;
+}
+
 export interface TextChannelResult {
   success: boolean;
   error?: string;
@@ -117,6 +163,36 @@ export interface TextChannel {
     text: string,
     options?: SendOptions,
   ): Promise<TextChannelResult>;
+  /**
+   * Etapa 42: ponto no mapa (coleta/entrega). A localizacao abre no Maps/Waze
+   * do aparelho, entao ela nao vira texto com coordenadas.
+   */
+  sendLocation?(
+    number: string,
+    location: ZappLocation,
+    options?: SendOptions,
+  ): Promise<TextChannelResult>;
+  /** Etapa 43: cartao de contato do responsavel pela coleta. */
+  sendContact?(
+    number: string,
+    contact: ZappContact,
+    options?: SendOptions,
+  ): Promise<TextChannelResult>;
+  /**
+   * Etapa 44: pergunta com opcoes numeradas (e botoes quando a conexao suporta).
+   * `choices` e o mapa opcao -> id/digito que o chamador guarda no metadata da
+   * mensagem para interpretar a resposta (etapa 63).
+   */
+  sendChoice?(
+    number: string,
+    text: string,
+    choices: ZappChoice[],
+    options?: SendOptions,
+  ): Promise<TextChannelResult>;
+  /** Etapa 50: estado atual de uma mensagem (reconciliacao quando o callback se perde). */
+  getMessage?(messageId: string): Promise<ZappReadResult<ZappMessageState>>;
+  /** Etapa 50: saude da conexao de logistica e fila pendente do cliente. */
+  health?(): Promise<ZappReadResult<ZappHealth>>;
 }
 
 export interface ZappConfig {
@@ -349,6 +425,57 @@ function circuitoAberto(): TextChannelResult | null {
   };
 }
 
+function coordenadasValidas(location: ZappLocation): boolean {
+  const { lat, lng } = location;
+  return typeof lat === "number" && Number.isFinite(lat) && lat >= -90 && lat <= 90 &&
+    typeof lng === "number" && Number.isFinite(lng) && lng >= -180 && lng <= 180;
+}
+
+function contatoValido(contact: ZappContact): boolean {
+  return typeof contact.name === "string" && contact.name.trim().length > 0 &&
+    typeof contact.phone === "string" && contact.phone.trim().length > 0;
+}
+
+/**
+ * Etapa 44: o YAML exige 2..10 opcoes, `digit` de 1-2 algarismos e `id`/`label`
+ * preenchidos. Digito ou id repetido quebraria o mapa opcao->id (o primeiro
+ * casaria por engano), entao e recusado aqui antes de virar mensagem.
+ */
+function escolhasValidas(choices: ZappChoice[]): boolean {
+  if (!Array.isArray(choices) || choices.length < 2 || choices.length > 10) return false;
+  const digitos = new Set<string>();
+  const ids = new Set<string>();
+  for (const choice of choices) {
+    if (!choice || typeof choice !== "object") return false;
+    if (typeof choice.id !== "string" || !choice.id.trim()) return false;
+    if (typeof choice.label !== "string" || !choice.label.trim()) return false;
+    if (typeof choice.digit !== "string" || !/^[0-9]{1,2}$/u.test(choice.digit)) return false;
+    if (digitos.has(choice.digit) || ids.has(choice.id.trim())) return false;
+    digitos.add(choice.digit);
+    ids.add(choice.id.trim());
+  }
+  return true;
+}
+
+function payloadInvalido(error: string): TextChannelResult {
+  return { success: false, error, errorCode: "invalid_payload", action: "give_up" };
+}
+
+/**
+ * A porta unica (`external-send-message`) transporta texto e midia por URL;
+ * localizacao, contato, escolha e leitura nao fazem parte dela. Com a porta
+ * configurada nao existe caminho direto (mesma regra do `sendMedia`), entao a
+ * recusa e explicita para o chamador cair no texto numerado.
+ */
+function portaSemTipo(tipo: string): TextChannelResult {
+  return {
+    success: false,
+    error: `Porta unica do Zapp nao transporta ${tipo}: use o transporte direto`,
+    errorCode: "unsupported_by_port",
+    action: "alert",
+  };
+}
+
 export function createZappChannel(config: ZappConfig): TextChannel {
   const doFetch = config.fetchImpl ?? fetch;
   const timeoutMs = config.timeoutMs ?? DEFAULT_TIMEOUT_MS;
@@ -395,6 +522,39 @@ export function createZappChannel(config: ZappConfig): TextChannel {
     } catch (error) {
       circuitoZapp.registrarFalha(0);
       return networkFailure(error, timeoutMs);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  /**
+   * Etapa 50: leitura (GET) com a mesma autenticacao, versao e disjuntor do
+   * envio. Devolve o corpo cru quando 2xx para cada leitor validar o schema.
+   */
+  async function get(path: string): Promise<{ result: TextChannelResult; body?: string }> {
+    const bloqueio = circuitoAberto();
+    if (bloqueio) return { result: bloqueio };
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await doFetch(`${base}${path}`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${config.apiKey}`,
+          "X-Api-Version": API_VERSION,
+        },
+        signal: controller.signal,
+      });
+      const body = await response.text().catch(() => "");
+      if (!response.ok) {
+        if (statusDeQueda(response.status)) circuitoZapp.registrarFalha(response.status);
+        return { result: failureResult(response.status, response.statusText, body) };
+      }
+      circuitoZapp.registrarSucesso();
+      return { result: { success: true }, body };
+    } catch (error) {
+      circuitoZapp.registrarFalha(0);
+      return { result: networkFailure(error, timeoutMs) };
     } finally {
       clearTimeout(timer);
     }
@@ -635,6 +795,160 @@ export function createZappChannel(config: ZappConfig): TextChannel {
         text,
         ...correlationFields(options),
       });
+    },
+
+    async sendLocation(
+      number: string,
+      location: ZappLocation,
+      options?: SendOptions,
+    ): Promise<TextChannelResult> {
+      const formattedNumber = normalizeZappDestination(number);
+      if (!formattedNumber) {
+        return { success: false, error: "Destinatário vazio ou inválido", errorCode: "invalid_number", action: "fallback" };
+      }
+      if (!location || !coordenadasValidas(location)) {
+        return payloadInvalido("Coordenadas inválidas (lat -90..90, lng -180..180)");
+      }
+      if (config.externalSend) return portaSemTipo("localização");
+
+      return await post("/messages/send-location", {
+        number: formattedNumber,
+        lat: location.lat,
+        lng: location.lng,
+        ...(location.name ? { name: location.name } : {}),
+        ...(location.address ? { address: location.address } : {}),
+        ...correlationFields(options),
+      });
+    },
+
+    async sendContact(
+      number: string,
+      contact: ZappContact,
+      options?: SendOptions,
+    ): Promise<TextChannelResult> {
+      const formattedNumber = normalizeZappDestination(number);
+      if (!formattedNumber) {
+        return { success: false, error: "Destinatário vazio ou inválido", errorCode: "invalid_number", action: "fallback" };
+      }
+      if (!contact || !contatoValido(contact)) {
+        return payloadInvalido("Contato exige nome e telefone preenchidos");
+      }
+      if (config.externalSend) return portaSemTipo("contato");
+
+      return await post("/messages/send-contact", {
+        number: formattedNumber,
+        name: contact.name,
+        phone: contact.phone,
+        ...(contact.company ? { company: contact.company } : {}),
+        ...correlationFields(options),
+      });
+    },
+
+    async sendChoice(
+      number: string,
+      text: string,
+      choices: ZappChoice[],
+      options?: SendOptions,
+    ): Promise<TextChannelResult> {
+      const formattedNumber = normalizeZappDestination(number);
+      if (!formattedNumber) {
+        return { success: false, error: "Destinatário vazio ou inválido", errorCode: "invalid_number", action: "fallback" };
+      }
+      if (typeof text !== "string" || !text.trim()) {
+        return payloadInvalido("Escolha exige texto da pergunta");
+      }
+      if (!escolhasValidas(choices)) {
+        return payloadInvalido(
+          "Escolha exige 2 a 10 opcoes com id, rotulo e digito unico de 1-2 algarismos",
+        );
+      }
+      if (config.externalSend) return portaSemTipo("escolha");
+
+      return await post("/messages/send-choice", {
+        number: formattedNumber,
+        text,
+        choices: choices.map((c) => ({ id: c.id, digit: c.digit, label: c.label })),
+        ...correlationFields(options),
+      });
+    },
+
+    async getMessage(messageId: string): Promise<ZappReadResult<ZappMessageState>> {
+      const id = (messageId ?? "").trim();
+      if (!id) return payloadInvalido("messageId vazio");
+      if (config.externalSend) return portaSemTipo("consulta de mensagem");
+
+      const { result, body } = await get(`/messages/${encodeURIComponent(id)}`);
+      if (!result.success || !body) return result;
+
+      let parsed: Record<string, unknown>;
+      try {
+        parsed = JSON.parse(body) as Record<string, unknown>;
+      } catch {
+        return {
+          success: false,
+          error: "Zapp /messages/{id} devolveu corpo nao-JSON",
+          errorCode: "provider_rejected",
+          action: "alert",
+        };
+      }
+      const status = typeof parsed.status === "string" ? parsed.status.trim() : "";
+      const idValue = typeof parsed.message_id === "string" ? parsed.message_id.trim() : "";
+      if (!idValue || !status) {
+        return {
+          success: false,
+          error: "Resposta sem message_id/status",
+          errorCode: "provider_rejected",
+          action: "alert",
+        };
+      }
+      return {
+        success: true,
+        data: {
+          messageId: idValue,
+          status,
+          ...(typeof parsed.code === "string" ? { code: parsed.code } : {}),
+          ...(typeof parsed.occurred_at === "string" ? { occurredAt: parsed.occurred_at } : {}),
+          ...(typeof parsed.sequence === "number" ? { sequence: parsed.sequence } : {}),
+        },
+      };
+    },
+
+    async health(): Promise<ZappReadResult<ZappHealth>> {
+      if (config.externalSend) return portaSemTipo("consulta de saude");
+
+      const { result, body } = await get("/health");
+      if (!result.success || !body) return result;
+
+      let parsed: Record<string, unknown>;
+      try {
+        parsed = JSON.parse(body) as Record<string, unknown>;
+      } catch {
+        return {
+          success: false,
+          error: "Zapp /health devolveu corpo nao-JSON",
+          errorCode: "provider_rejected",
+          action: "alert",
+        };
+      }
+      const connection = typeof parsed.connection === "string" ? parsed.connection : "";
+      const estados: ZappHealth["connection"][] = ["connected", "connecting", "disconnected", "paused"];
+      if (!(estados as string[]).includes(connection)) {
+        return {
+          success: false,
+          error: "Resposta de saude sem connection valida",
+          errorCode: "provider_rejected",
+          action: "alert",
+        };
+      }
+      const pending = typeof parsed.pending === "number" && parsed.pending >= 0 ? parsed.pending : 0;
+      return {
+        success: true,
+        data: {
+          connection: connection as ZappHealth["connection"],
+          pending,
+          ...(typeof parsed.provider === "string" ? { provider: parsed.provider } : {}),
+        },
+      };
     },
   };
 }

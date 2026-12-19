@@ -23,7 +23,7 @@ export function UAPIStatusCards() {
       >
         <CardContent className="p-4 flex items-center gap-3">
           <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-            <Wallet className="h-5 w-5 text-primary" />
+            <Wallet aria-hidden="true" className="h-5 w-5 text-primary" />
           </div>
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground">Saldo Lalamove</p>
@@ -55,8 +55,8 @@ export function UAPIStatusCards() {
             bothOk ? 'bg-primary/10' : 'bg-destructive/10'
           }`}>
             {bothOk
-              ? <Wifi className="h-5 w-5 text-primary" />
-              : <WifiOff className="h-5 w-5 text-destructive" />}
+              ? <Wifi aria-hidden="true" className="h-5 w-5 text-primary" />
+              : <WifiOff aria-hidden="true" className="h-5 w-5 text-destructive" />}
           </div>
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground">APIs Lalamove</p>
@@ -65,7 +65,7 @@ export function UAPIStatusCards() {
             ) : (
               <div className="flex items-center gap-1.5 mt-0.5">
                 <Badge variant={v3Ok ? 'default' : 'destructive'} className="text-xs px-1.5 py-0">
-                  <Zap className="w-3 h-3 mr-0.5" />V3
+                  <Zap aria-hidden="true" className="w-3 h-3 mr-0.5" />V3
                 </Badge>
                 <Badge variant={uapiOk ? 'default' : 'destructive'} className="text-xs px-1.5 py-0">
                   UAPI

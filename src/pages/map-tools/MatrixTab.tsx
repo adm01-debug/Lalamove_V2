@@ -44,7 +44,7 @@ export function MatrixTab() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <Target className="w-4 h-4 text-primary" />
+            <Target aria-hidden="true" className="w-4 h-4 text-primary" />
             Matriz de Distância / Duração
           </CardTitle>
           <CardDescription>
@@ -75,9 +75,9 @@ export function MatrixTab() {
             </div>
             <Button onClick={handleRun} disabled={mutation.isPending} className="gap-2">
               {mutation.isPending ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />
               ) : (
-                <Play className="w-4 h-4" />
+                <Play aria-hidden="true" className="w-4 h-4" />
               )}
               Calcular Matriz
             </Button>

@@ -47,7 +47,7 @@ export function HeaderUser() {
               </p>
             </div>
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/30 via-accent/30 to-info/30 flex items-center justify-center border border-primary/20 shadow-lg shadow-primary/10">
-              <User className="w-5 h-5 text-primary" />
+              <User aria-hidden="true" className="w-5 h-5 text-primary" />
             </div>
           </Button>
         </DropdownMenuTrigger>
@@ -64,7 +64,7 @@ export function HeaderUser() {
             onClick={handleSignOut} 
             className="text-destructive focus:text-destructive focus:bg-destructive/10 cursor-pointer"
           >
-            <LogOut className="w-4 h-4 mr-2" />
+            <LogOut aria-hidden="true" className="w-4 h-4 mr-2" />
             Sair
           </DropdownMenuItem>
         </DropdownMenuContent>

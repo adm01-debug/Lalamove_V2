@@ -329,7 +329,7 @@ export function GoogleMapsCanvas({
   if (!configured) {
     return (
       <div className={`relative w-full h-full flex flex-col items-center justify-center bg-muted/20 gap-2 p-6 text-center ${className}`}>
-        <AlertTriangle className="w-8 h-8 text-amber-500" />
+        <AlertTriangle aria-hidden="true" className="w-8 h-8 text-amber-500" />
         <p className="text-sm font-semibold">Google Maps não configurado</p>
         <p className="text-xs text-muted-foreground max-w-md">
           Conecte o Google Maps Platform em Integrações para habilitar este provider.
@@ -341,7 +341,7 @@ export function GoogleMapsCanvas({
   if (error) {
     return (
       <div className={`relative w-full h-full flex flex-col items-center justify-center bg-muted/20 gap-2 p-6 text-center ${className}`}>
-        <AlertTriangle className="w-8 h-8 text-destructive" />
+        <AlertTriangle aria-hidden="true" className="w-8 h-8 text-destructive" />
         <p className="text-sm font-semibold">Falha ao carregar Google Maps</p>
         <p className="text-xs text-muted-foreground">{error.message}</p>
       </div>

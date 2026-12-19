@@ -20,7 +20,7 @@ export function DeliveryProofsSection({ stopsData }: DeliveryProofsData) {
         ) && (
           <div className="glass-card p-4 rounded-lg">
             <h3 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
-              <Camera className="w-4 h-4" />
+              <Camera aria-hidden="true" className="w-4 h-4" />
               Provas de Entrega
             </h3>
             <div className="grid grid-cols-2 gap-3">

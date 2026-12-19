@@ -85,7 +85,7 @@ export function ManualMessageComposer({
             disabled={!podeEnviar}
             onClick={() => setConfirmando(true)}
           >
-            <Send className="w-3.5 h-3.5 mr-1.5" />
+            <Send aria-hidden="true" className="w-3.5 h-3.5 mr-1.5" />
             Enviar mensagem
           </Button>
         )}
@@ -100,9 +100,9 @@ export function ManualMessageComposer({
           <div className="flex items-center gap-2">
             <Button type="button" size="sm" disabled={envio.isPending} onClick={enviar}>
               {envio.isPending ? (
-                <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                <Loader2 aria-hidden="true" className="w-3.5 h-3.5 mr-1.5 animate-spin" />
               ) : (
-                <Send className="w-3.5 h-3.5 mr-1.5" />
+                <Send aria-hidden="true" className="w-3.5 h-3.5 mr-1.5" />
               )}
               Confirmar envio
             </Button>

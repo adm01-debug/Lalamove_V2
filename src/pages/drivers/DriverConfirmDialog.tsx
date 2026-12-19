@@ -24,9 +24,9 @@ export function DriverConfirmDialog({
       <DialogContent className="bg-card/95 backdrop-blur-xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            {dialogType === 'whitelist' && <ShieldCheck className="w-5 h-5 text-success" />}
-            {dialogType === 'blacklist' && <ShieldX className="w-5 h-5 text-destructive" />}
-            {dialogType === 'block' && <Ban className="w-5 h-5 text-warning" />}
+            {dialogType === 'whitelist' && <ShieldCheck aria-hidden="true" className="w-5 h-5 text-success" />}
+            {dialogType === 'blacklist' && <ShieldX aria-hidden="true" className="w-5 h-5 text-destructive" />}
+            {dialogType === 'block' && <Ban aria-hidden="true" className="w-5 h-5 text-warning" />}
             {dialogType === 'whitelist' && 'Adicionar à Whitelist'}
             {dialogType === 'blacklist' && 'Adicionar à Blacklist'}
             {dialogType === 'block' && 'Bloquear Motorista'}

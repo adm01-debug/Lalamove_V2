@@ -37,13 +37,13 @@ export function SystemHealthPage() {
   const getStatusIcon = (status: HealthStatus) => {
     switch (status) {
       case 'ok':
-        return <CheckCircle2 className="w-5 h-5 text-success" />;
+        return <CheckCircle2 aria-hidden="true" className="w-5 h-5 text-success" />;
       case 'degraded':
-        return <AlertCircle className="w-5 h-5 text-warning" />;
+        return <AlertCircle aria-hidden="true" className="w-5 h-5 text-warning" />;
       case 'down':
-        return <XCircle className="w-5 h-5 text-destructive" />;
+        return <XCircle aria-hidden="true" className="w-5 h-5 text-destructive" />;
       default:
-        return <HelpCircle className="w-5 h-5 text-muted-foreground" />;
+        return <HelpCircle aria-hidden="true" className="w-5 h-5 text-muted-foreground" />;
     }
   };
 
@@ -114,7 +114,7 @@ export function SystemHealthPage() {
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center h-96 gap-3">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <Loader2 aria-hidden="true" className="w-8 h-8 animate-spin text-primary" />
         <span className="text-muted-foreground">Carregando...</span>
       </div>
     );
@@ -124,7 +124,7 @@ export function SystemHealthPage() {
     return (
       <div className="flex items-center justify-center h-96">
         <div className="text-center space-y-4">
-          <XCircle className="w-16 h-16 mx-auto text-destructive" />
+          <XCircle aria-hidden="true" className="w-16 h-16 mx-auto text-destructive" />
           <h2 className="text-xl font-semibold">Failed to load system health</h2>
           <Button onClick={() => refetch()}>Try Again</Button>
         </div>
@@ -154,9 +154,9 @@ export function SystemHealthPage() {
         </div>
         <Button onClick={() => refetch()} disabled={isFetching}>
           {isFetching ? (
-            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+            <Loader2 aria-hidden="true" className="w-4 h-4 mr-2 animate-spin" />
           ) : (
-            <RefreshCw className="w-4 h-4 mr-2" />
+            <RefreshCw aria-hidden="true" className="w-4 h-4 mr-2" />
           )}
           Refresh
         </Button>
@@ -196,7 +196,7 @@ export function SystemHealthPage() {
           {renderComponentCard(
             'Frontend',
             health.frontend,
-            <Globe className="w-5 h-5 text-primary" />,
+            <Globe aria-hidden="true" className="w-5 h-5 text-primary" />,
             'React application',
             slo?.availability && (
               <p className="text-sm text-muted-foreground">
@@ -208,21 +208,21 @@ export function SystemHealthPage() {
           {renderComponentCard(
             'Database',
             health.database,
-            <Database className="w-5 h-5 text-primary" />,
+            <Database aria-hidden="true" className="w-5 h-5 text-primary" />,
             'PostgreSQL (Supabase)'
           )}
 
           {renderComponentCard(
             'Edge Functions',
             health.edgeFunctions,
-            <Server className="w-5 h-5 text-primary" />,
+            <Server aria-hidden="true" className="w-5 h-5 text-primary" />,
             'Serverless functions'
           )}
 
           {renderComponentCard(
             'Realtime',
             health.realtime,
-            <Wifi className="w-5 h-5 text-primary" />,
+            <Wifi aria-hidden="true" className="w-5 h-5 text-primary" />,
             'WebSocket connections'
           )}
         </div>
@@ -235,14 +235,14 @@ export function SystemHealthPage() {
           {renderComponentCard(
             'Cache System',
             health.cache,
-            <Package className="w-5 h-5 text-primary" />,
+            <Package aria-hidden="true" className="w-5 h-5 text-primary" />,
             'Materialized Views'
           )}
 
           {renderComponentCard(
             'Job Queue',
             health.queue,
-            <List className="w-5 h-5 text-primary" />,
+            <List aria-hidden="true" className="w-5 h-5 text-primary" />,
             'Async job processing'
           )}
         </div>
@@ -276,7 +276,7 @@ export function SystemHealthPage() {
           {renderComponentCard(
             'Mapbox',
             health.externalAPIs.mapbox,
-            <Globe className="w-5 h-5 text-primary" />,
+            <Globe aria-hidden="true" className="w-5 h-5 text-primary" />,
             'Maps & Geocoding'
           )}
         </div>
@@ -299,7 +299,7 @@ export function SystemHealthPage() {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-success" />
+              <CheckCircle2 aria-hidden="true" className="w-5 h-5 text-success" />
               <div>
                 <div className="font-medium">OK</div>
                 <div className="text-xs text-muted-foreground">Fully operational</div>
@@ -307,7 +307,7 @@ export function SystemHealthPage() {
             </div>
 
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 text-warning" />
+              <AlertCircle aria-hidden="true" className="w-5 h-5 text-warning" />
               <div>
                 <div className="font-medium">Degraded</div>
                 <div className="text-xs text-muted-foreground">Reduced performance</div>
@@ -315,7 +315,7 @@ export function SystemHealthPage() {
             </div>
 
             <div className="flex items-center gap-2">
-              <XCircle className="w-5 h-5 text-destructive" />
+              <XCircle aria-hidden="true" className="w-5 h-5 text-destructive" />
               <div>
                 <div className="font-medium">Down</div>
                 <div className="text-xs text-muted-foreground">Not responding</div>
@@ -323,7 +323,7 @@ export function SystemHealthPage() {
             </div>
 
             <div className="flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-muted-foreground" />
+              <HelpCircle aria-hidden="true" className="w-5 h-5 text-muted-foreground" />
               <div>
                 <div className="font-medium">Unknown</div>
                 <div className="text-xs text-muted-foreground">Unable to check</div>

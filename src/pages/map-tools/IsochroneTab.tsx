@@ -20,7 +20,7 @@ export function IsochroneTab() {
   return (
     <div className="space-y-4">
       <Card>
-        <CardHeader><CardTitle className="text-base flex items-center gap-2"><Clock className="w-4 h-4 text-primary" />Isócronas (Zonas de Alcance)</CardTitle><CardDescription>Gera polígonos que representam áreas alcançáveis em X minutos a partir de um ponto.</CardDescription></CardHeader>
+        <CardHeader><CardTitle className="text-base flex items-center gap-2"><Clock aria-hidden="true" className="w-4 h-4 text-primary" />Isócronas (Zonas de Alcance)</CardTitle><CardDescription>Gera polígonos que representam áreas alcançáveis em X minutos a partir de um ponto.</CardDescription></CardHeader>
         <CardContent className="space-y-4">
           <div className="flex gap-3">
             <div className="space-y-1"><Label className="text-xs" htmlFor="iso-latitude">Latitude</Label><Input id="iso-latitude" type="number" step="any" value={lat} onChange={(e) => setLat(parseFloat(e.target.value) || 0)} className="w-32 font-mono text-xs" /></div>
@@ -28,7 +28,7 @@ export function IsochroneTab() {
             <div className="space-y-1"><Label className="text-xs" htmlFor="iso-minutos-virgula">Minutos (vírgula)</Label><Input id="iso-minutos-virgula" value={minutes} onChange={(e) => setMinutes(e.target.value)} className="w-28 text-xs" placeholder="10,20,30" /></div>
             <div className="space-y-1"><Label className="text-xs">Perfil</Label><Select value={profile} onValueChange={setProfile}><SelectTrigger aria-label="Perfil" className="w-36"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="driving">Dirigindo</SelectItem><SelectItem value="walking">A pé</SelectItem><SelectItem value="cycling">Bicicleta</SelectItem></SelectContent></Select></div>
           </div>
-          <Button onClick={handleRun} disabled={mutation.isPending} className="gap-2">{mutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}Gerar Isócronas</Button>
+          <Button onClick={handleRun} disabled={mutation.isPending} className="gap-2">{mutation.isPending ? <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" /> : <Play aria-hidden="true" className="w-4 h-4" />}Gerar Isócronas</Button>
         </CardContent>
       </Card>
       {result?.features && (
@@ -39,7 +39,7 @@ export function IsochroneTab() {
               <div key={i} className="flex items-center gap-3 p-3 rounded-lg bg-muted/30 border border-border/30">
                 <div className="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center text-xs font-bold text-primary">{f.properties?.contour}′</div>
                 <div className="text-sm"><p className="font-medium text-foreground">Zona de {f.properties?.contour} minutos</p><p className="text-xs text-muted-foreground">{f.geometry?.coordinates?.[0]?.length || 0} pontos no polígono</p></div>
-                <Button variant="ghost" size="sm" className="ml-auto" onClick={() => { navigator.clipboard.writeText(JSON.stringify(f.geometry)); toast.success('GeoJSON copiado!'); }}><Copy className="w-3.5 h-3.5" /></Button>
+                <Button variant="ghost" size="sm" className="ml-auto" onClick={() => { navigator.clipboard.writeText(JSON.stringify(f.geometry)); toast.success('GeoJSON copiado!'); }}><Copy aria-hidden="true" className="w-3.5 h-3.5" /></Button>
               </div>
             ))}
           </CardContent>

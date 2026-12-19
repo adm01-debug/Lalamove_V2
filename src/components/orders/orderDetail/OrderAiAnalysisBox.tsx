@@ -60,7 +60,7 @@ export function OrderAiAnalysisBox({ order }: { order: Order }) {
       <div className="flex items-center justify-between gap-2">
         <div>
           <p className="text-sm font-medium text-foreground flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-primary" /> Analise de IA
+            <Sparkles aria-hidden="true" className="w-4 h-4 text-primary" /> Analise de IA
           </p>
           <p className="text-xs text-muted-foreground">
             Le status, motorista, rastreamento, paradas e historico deste pedido e sugere acoes.
@@ -75,12 +75,12 @@ export function OrderAiAnalysisBox({ order }: { order: Order }) {
         >
           {isLoading ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />
               Analisando...
             </>
           ) : (
             <>
-              <Bot className="w-4 h-4" />
+              <Bot aria-hidden="true" className="w-4 h-4" />
               Analisar com IA
             </>
           )}

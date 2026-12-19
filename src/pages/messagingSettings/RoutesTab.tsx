@@ -20,7 +20,7 @@ export function RoutesTab() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <RouteIcon className="h-5 w-5" /> Rotas por evento
+          <RouteIcon aria-hidden="true" className="h-5 w-5" /> Rotas por evento
         </CardTitle>
         <CardDescription>
           Ordem dos canais, prazo de fallback e exigência de resposta. Desligar a rota silencia o

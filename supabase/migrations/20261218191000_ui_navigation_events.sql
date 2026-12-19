@@ -180,6 +180,65 @@ COMMENT ON FUNCTION public.navegacao_visao_geral(integer) IS
   'Numeros da navegacao por rota na janela (1..2160 h). Exige papel admin.';
 
 -- ---------------------------------------------------------------------------
+-- Etapa 171 (KPI 4): funil do wizard de novo pedido por passo.
+-- `wizard_step` marca cada passo aberto (via = passo) e `wizard_abandon` marca
+-- onde o operador fechou sem concluir. "Concluiu" = a sessao que passou pelo
+-- passo gerou `task_end` de `criar_pedido` (NewOrderDialog: `done`).
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.navegacao_wizard_funil(_horas integer DEFAULT 168)
+RETURNS TABLE (
+  passo      text,
+  iniciaram  bigint,
+  concluiram bigint,
+  abandonaram bigint
+)
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  janela integer := greatest(1, least(coalesce(_horas, 168), 2160));
+BEGIN
+  IF NOT public.has_role(auth.uid(), 'admin') THEN
+    RAISE EXCEPTION 'sem permissao para ler o funil do wizard' USING ERRCODE = '42501';
+  END IF;
+
+  RETURN QUERY
+    WITH recorte AS (
+      SELECT n.session_id, n.event, n.via, n.task_id
+        FROM public.ui_navigation_events n
+       WHERE n.created_at >= now() - make_interval(hours => janela)
+         AND (n.event IN ('wizard_step', 'wizard_abandon') OR
+              (n.event = 'task_end' AND n.task_id = 'criar_pedido'))
+    ),
+    concluidas AS (
+      SELECT DISTINCT r.session_id
+        FROM recorte r
+       WHERE r.event = 'task_end'
+    )
+    SELECT r.via,
+           count(DISTINCT r.session_id) FILTER (WHERE r.event = 'wizard_step')::bigint,
+           count(DISTINCT r.session_id) FILTER (WHERE r.event = 'wizard_step'
+                                                  AND c.session_id IS NOT NULL)::bigint,
+           count(DISTINCT r.session_id) FILTER (WHERE r.event = 'wizard_abandon')::bigint
+      FROM recorte r
+      LEFT JOIN concluidas c ON c.session_id = r.session_id
+     WHERE r.event IN ('wizard_step', 'wizard_abandon')
+       AND r.via IS NOT NULL
+     GROUP BY r.via
+     ORDER BY 2 DESC, r.via;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.navegacao_wizard_funil(integer) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.navegacao_wizard_funil(integer) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.navegacao_wizard_funil(integer) TO service_role;
+
+COMMENT ON FUNCTION public.navegacao_wizard_funil(integer) IS
+  'Funil do wizard de novo pedido por passo (wizard_step/wizard_abandon x task_end criar_pedido). Exige papel admin.';
+
+-- ---------------------------------------------------------------------------
 -- Etapa 170 (KPI 3): tempo das 4 tarefas-chave (criar pedido, aprovar
 -- motorista, achar pedido por codigo, responder alerta critico), p50 e p90 por
 -- semana. So `task_end` entra na conta: ele carrega o `duration_ms` medido do

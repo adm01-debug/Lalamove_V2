@@ -31,7 +31,11 @@ const resposta = (linhas: unknown[] | null, error: unknown = null) => (nome: str
   Promise.resolve(
     error
       ? { data: null, error }
-      : { data: nome === 'navegacao_tarefas_resumo' ? [] : linhas, error: null },
+      : {
+          data:
+            nome === 'navegacao_tarefas_resumo' || nome === 'navegacao_wizard_funil' ? [] : linhas,
+          error: null,
+        },
   );
 
 describe('NavegacaoTelemetria (etapa 174)', () => {

@@ -51,8 +51,8 @@ export function PushNotificationsCard({
               whileHover={{ scale: 1.1, rotate: 10 }}
             >
               {pushPermission === 'granted' && pushSettings.enabled
-                ? <BellRing className="w-6 h-6 text-primary" />
-                : <BellOff className="w-6 h-6 text-muted-foreground" />}
+                ? <BellRing aria-hidden="true" className="w-6 h-6 text-primary" />
+                : <BellOff aria-hidden="true" className="w-6 h-6 text-muted-foreground" />}
             </motion.div>
             <div>
               <CardTitle className="text-lg flex items-center gap-2">
@@ -71,19 +71,19 @@ export function PushNotificationsCard({
         <Separator className="bg-border/50" />
         {!pushSupported ? (
           <div className="flex items-center gap-3 p-4 rounded-xl bg-destructive/10 border border-destructive/20">
-            <AlertTriangle className="w-5 h-5 text-destructive flex-shrink-0" />
+            <AlertTriangle aria-hidden="true" className="w-5 h-5 text-destructive flex-shrink-0" />
             <p className="text-sm text-destructive">Seu navegador não suporta notificações push.</p>
           </div>
         ) : pushPermission === 'default' ? (
           <div className="space-y-4">
             <p className="text-sm text-muted-foreground">Ative as notificações push para receber alertas críticos mesmo quando a aba do navegador não estiver ativa.</p>
             <Button onClick={handleRequestPermission} className="gap-2 bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90">
-              <BellRing className="w-4 h-4" />Ativar notificações
+              <BellRing aria-hidden="true" className="w-4 h-4" />Ativar notificações
             </Button>
           </div>
         ) : pushPermission === 'denied' ? (
           <div className="flex items-center gap-3 p-4 rounded-xl bg-warning/10 border border-warning/20">
-            <AlertTriangle className="w-5 h-5 text-warning flex-shrink-0" />
+            <AlertTriangle aria-hidden="true" className="w-5 h-5 text-warning flex-shrink-0" />
             <p className="text-sm text-warning">Permissão negada. Para ativar, acesse as configurações do navegador.</p>
           </div>
         ) : (
@@ -97,7 +97,7 @@ export function PushNotificationsCard({
             </div>
             <div className="flex items-center gap-3">
               <Button variant="outline" size="sm" onClick={handleTestNotification} className="gap-2" disabled={!pushSettings.enabled}>
-                <Bell className="w-4 h-4" />Testar notificação
+                <Bell aria-hidden="true" className="w-4 h-4" />Testar notificação
               </Button>
               <span className="text-xs text-muted-foreground">Envia uma notificação de teste</span>
             </div>

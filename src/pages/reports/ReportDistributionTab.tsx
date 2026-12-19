@@ -28,7 +28,7 @@ export function ReportDistributionTab({ dailyStats, vehicleDistribution }: Repor
       <Card variant="glass" hover="border" className="overflow-hidden">
         <CardHeader className="pb-2">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-lg bg-warning/10"><Truck className="w-4 h-4 text-warning" /></div>
+            <div className="p-2 rounded-lg bg-warning/10"><Truck aria-hidden="true" className="w-4 h-4 text-warning" /></div>
             <div><CardTitle className="text-lg">Distribuição por Veículo</CardTitle><CardDescription>Tipos de veículos utilizados</CardDescription></div>
           </div>
         </CardHeader>
@@ -66,7 +66,7 @@ export function ReportDistributionTab({ dailyStats, vehicleDistribution }: Repor
       <Card variant="glass" hover="border" className="overflow-hidden">
         <CardHeader className="pb-2">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-lg bg-success/10"><CheckCircle2 className="w-4 h-4 text-success" /></div>
+            <div className="p-2 rounded-lg bg-success/10"><CheckCircle2 aria-hidden="true" className="w-4 h-4 text-success" /></div>
             <div><CardTitle className="text-lg">Taxa de Conclusão</CardTitle><CardDescription>Concluídas vs Canceladas por dia</CardDescription></div>
           </div>
         </CardHeader>

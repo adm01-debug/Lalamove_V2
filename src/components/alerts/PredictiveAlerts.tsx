@@ -64,10 +64,10 @@ export const PredictiveAlerts = forwardRef<HTMLDivElement, PredictiveAlertsProps
     return (
       <Card className={cn("overflow-hidden", className)}>
         <CardContent className="p-6 text-center">
-          <AlertTriangle className="w-10 h-10 mx-auto mb-3 text-warning" />
+          <AlertTriangle aria-hidden="true" className="w-10 h-10 mx-auto mb-3 text-warning" />
           <p className="text-sm font-medium">{error}</p>
           <Button variant="outline" size="sm" className="mt-3" onClick={refresh}>
-            <RefreshCw className="w-4 h-4 mr-2" />Tentar novamente
+            <RefreshCw aria-hidden="true" className="w-4 h-4 mr-2" />Tentar novamente
           </Button>
         </CardContent>
       </Card>
@@ -83,14 +83,14 @@ export const PredictiveAlerts = forwardRef<HTMLDivElement, PredictiveAlertsProps
           <div className="flex items-center gap-3">
             <div className="relative">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-accent/20 to-info/20 flex items-center justify-center border border-accent/20">
-                <Brain className="w-5 h-5 text-accent" />
+                <Brain aria-hidden="true" className="w-5 h-5 text-accent" />
               </div>
               <motion.div className="absolute -top-1 -right-1 w-3 h-3 bg-accent rounded-full" animate={{ scale: [1, 1.2, 1] }} transition={{ repeat: Infinity, duration: 2 }} />
             </div>
             <div>
               <CardTitle className="text-lg flex items-center gap-2">
                 Alertas Preditivos
-                <Badge variant="secondary" className="text-xs font-normal"><Sparkles className="w-3 h-3 mr-1" />AI</Badge>
+                <Badge variant="secondary" className="text-xs font-normal"><Sparkles aria-hidden="true" className="w-3 h-3 mr-1" />AI</Badge>
               </CardTitle>
               <CardDescription className="text-xs">Análise preditiva baseada em padrões</CardDescription>
             </div>
@@ -104,7 +104,7 @@ export const PredictiveAlerts = forwardRef<HTMLDivElement, PredictiveAlertsProps
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button variant="ghost" size="icon" aria-label="Atualizar previsões" className="h-8 w-8" onClick={refresh} disabled={isRefreshing}>
-                  <RefreshCw className={cn("w-4 h-4", isRefreshing && "animate-spin")} />
+                  <RefreshCw aria-hidden="true" className={cn("w-4 h-4", isRefreshing && "animate-spin")} />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>Atualizar análise</TooltipContent>
@@ -151,7 +151,7 @@ export const PredictiveAlerts = forwardRef<HTMLDivElement, PredictiveAlertsProps
                         <Progress value={pesoDoNivel(prediction.nivel) * 25} className="h-1.5" />
                       </div>
                       <div className="flex items-center gap-1 text-xs text-muted-foreground shrink-0">
-                        <Clock className="w-3 h-3" />{prediction.timeframe}
+                        <Clock aria-hidden="true" className="w-3 h-3" />{prediction.timeframe}
                       </div>
                     </div>
                     <AnimatePresence>
@@ -159,7 +159,7 @@ export const PredictiveAlerts = forwardRef<HTMLDivElement, PredictiveAlertsProps
                         <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2 }} className="overflow-hidden">
                           <div className="pt-4 mt-3 border-t border-border/50">
                             <div className="flex items-start gap-2 mb-3">
-                              <Zap className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                              <Zap aria-hidden="true" className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                               <div>
                                 <p className="text-xs font-medium text-foreground mb-0.5">Recomendação</p>
                                 <p className="text-xs text-muted-foreground">{prediction.recommendation}</p>
@@ -185,7 +185,7 @@ export const PredictiveAlerts = forwardRef<HTMLDivElement, PredictiveAlertsProps
                                   window.location.href = `/orders?search=${prediction.lalamoveOrderId}`;
                                 }}
                               >
-                                <Eye className="w-4 h-4" />
+                                <Eye aria-hidden="true" className="w-4 h-4" />
                                 Ver Detalhes do Pedido
                               </Button>
                             )}
@@ -194,14 +194,14 @@ export const PredictiveAlerts = forwardRef<HTMLDivElement, PredictiveAlertsProps
                       )}
                     </AnimatePresence>
                   </div>
-                  <ChevronRight className={cn("w-4 h-4 text-muted-foreground transition-transform shrink-0", isExpanded && "rotate-90")} />
+                  <ChevronRight aria-hidden="true" className={cn("w-4 h-4 text-muted-foreground transition-transform shrink-0", isExpanded && "rotate-90")} />
                 </div>
               </motion.div>
             );
           })}
         </AnimatePresence>
         <div className="flex items-center justify-center gap-2 pt-2 text-xs text-muted-foreground">
-          <Info className="w-3 h-3" /><span>Baseado em análise de dados dos últimos 7 dias</span>
+          <Info aria-hidden="true" className="w-3 h-3" /><span>Baseado em análise de dados dos últimos 7 dias</span>
         </div>
       </CardContent>
     </Card>

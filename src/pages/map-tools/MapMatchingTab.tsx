@@ -22,12 +22,12 @@ export function MapMatchingTab() {
   return (
     <div className="space-y-4">
       <Card>
-        <CardHeader><CardTitle className="text-base flex items-center gap-2"><Navigation className="w-4 h-4 text-primary" />Map Matching (Correção GPS)</CardTitle><CardDescription>Corrige coordenadas GPS brutas encaixando-as nas vias reais mais próximas.</CardDescription></CardHeader>
+        <CardHeader><CardTitle className="text-base flex items-center gap-2"><Navigation aria-hidden="true" className="w-4 h-4 text-primary" />Map Matching (Correção GPS)</CardTitle><CardDescription>Corrige coordenadas GPS brutas encaixando-as nas vias reais mais próximas.</CardDescription></CardHeader>
         <CardContent className="space-y-4">
           <CoordinateInput coords={coords} onChange={updateCoord} onAdd={() => setCoords([...coords, [-46.65, -23.56]])} onRemove={(i) => setCoords(coords.filter((_, j) => j !== i))} max={100} labels={coords.map((_, i) => String(i + 1))} />
           <div className="flex gap-3 items-end">
             <div className="space-y-1"><Label className="text-xs">Perfil</Label><Select value={profile} onValueChange={setProfile}><SelectTrigger aria-label="Perfil" className="w-40"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="driving">Dirigindo</SelectItem><SelectItem value="walking">A pé</SelectItem><SelectItem value="cycling">Bicicleta</SelectItem></SelectContent></Select></div>
-            <Button onClick={handleRun} disabled={mutation.isPending} className="gap-2">{mutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}Corrigir Traces</Button>
+            <Button onClick={handleRun} disabled={mutation.isPending} className="gap-2">{mutation.isPending ? <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" /> : <Play aria-hidden="true" className="w-4 h-4" />}Corrigir Traces</Button>
           </div>
         </CardContent>
       </Card>
@@ -41,7 +41,7 @@ export function MapMatchingTab() {
               <div className="p-3 rounded-lg bg-primary/10 text-center"><p className="text-xl font-bold text-foreground">{Math.round(result.matchings[0].duration / 60)} min</p><p className="text-xs text-muted-foreground">Duração</p></div>
             </div>
             <div className="text-xs text-muted-foreground">{result.matchings[0].geometry?.coordinates?.length || 0} pontos corrigidos na geometria</div>
-            <Button variant="outline" size="sm" className="gap-1" onClick={() => { navigator.clipboard.writeText(JSON.stringify(result.matchings[0].geometry)); toast.success('GeoJSON copiado!'); }}><Copy className="w-3.5 h-3.5" /> Copiar GeoJSON</Button>
+            <Button variant="outline" size="sm" className="gap-1" onClick={() => { navigator.clipboard.writeText(JSON.stringify(result.matchings[0].geometry)); toast.success('GeoJSON copiado!'); }}><Copy aria-hidden="true" className="w-3.5 h-3.5" /> Copiar GeoJSON</Button>
           </CardContent>
         </Card>
       )}

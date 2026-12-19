@@ -35,7 +35,7 @@ export function UapiSessionRequired({ onRetry, retrying }: UapiSessionRequiredPr
               disabled={retrying}
               className="gap-2"
             >
-              <RefreshCw className={retrying ? 'h-3.5 w-3.5 animate-spin' : 'h-3.5 w-3.5'} />
+              <RefreshCw aria-hidden="true" className={retrying ? 'h-3.5 w-3.5 animate-spin' : 'h-3.5 w-3.5'} />
               Tentar novamente
             </Button>
           )}

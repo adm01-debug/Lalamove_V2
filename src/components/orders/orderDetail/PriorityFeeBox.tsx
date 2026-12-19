@@ -15,7 +15,7 @@ export function PriorityFeeBox({ c }: { c: OrderActionsController }) {
         className="gap-2"
         onClick={() => c.setShowPriorityInput(true)}
       >
-        <Zap className="w-4 h-4" />
+        <Zap aria-hidden="true" className="w-4 h-4" />
         Adicionar bônus de prioridade
       </Button>
     );
@@ -24,14 +24,14 @@ export function PriorityFeeBox({ c }: { c: OrderActionsController }) {
   return (
     <div className="space-y-2 rounded-md border border-warning/40 bg-warning/5 p-3">
       <p className="text-sm font-medium text-foreground flex items-center gap-1.5">
-        <Zap className="w-4 h-4 text-warning" /> Bônus de prioridade (Lalamove v3)
+        <Zap aria-hidden="true" className="w-4 h-4 text-warning" /> Bônus de prioridade (Lalamove v3)
       </p>
       <p className="text-xs text-muted-foreground">
         O valor deve ser <strong>maior</strong> que o atual — a Lalamove não permite reduções. Teto
         de segurança: R$ 500,00.
       </p>
       <div className="flex items-center gap-2">
-        <DollarSign className="w-4 h-4 text-muted-foreground shrink-0" />
+        <DollarSign aria-hidden="true" className="w-4 h-4 text-muted-foreground shrink-0" />
         <Input
           placeholder="Valor (ex: 5,00)"
           value={c.priorityFee}
@@ -77,7 +77,7 @@ export function PriorityFeeBox({ c }: { c: OrderActionsController }) {
           }
           disabled={c.priorityMutation.isPending || !c.priorityCheck.valid}
         >
-          {c.priorityMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Confirmar bônus'}
+          {c.priorityMutation.isPending ? <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" /> : 'Confirmar bônus'}
         </Button>
       </div>
     </div>

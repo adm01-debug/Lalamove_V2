@@ -103,7 +103,7 @@ export function UapiTokenPairForm({
     <Button onClick={onSubmit} disabled={disabled}>
       {isPending ? (
         <>
-          <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
+          <RefreshCw aria-hidden="true" className="h-4 w-4 mr-2 animate-spin" />
           {pendingLabel}
         </>
       ) : (

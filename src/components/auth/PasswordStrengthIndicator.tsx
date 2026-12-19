@@ -120,21 +120,21 @@ export function PasswordStrengthIndicator({
       {/* Breach warning */}
       {isCheckingBreach && (
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Loader2 className="h-3 w-3 animate-spin" />
+          <Loader2 aria-hidden="true" className="h-3 w-3 animate-spin" />
           <span>Verificando segurança...</span>
         </div>
       )}
       
       {isBreached === true && (
         <div className="flex items-center gap-2 p-2 rounded-md bg-destructive/10 border border-destructive/20 text-destructive text-xs">
-          <AlertTriangle className="h-4 w-4 flex-shrink-0" />
+          <AlertTriangle aria-hidden="true" className="h-4 w-4 flex-shrink-0" />
           <span>Esta senha foi exposta em vazamentos de dados. Escolha outra senha.</span>
         </div>
       )}
       
       {isBreached === false && password.length >= 8 && !isCheckingBreach && (
         <div className="flex items-center gap-2 text-xs text-success">
-          <Check className="h-3 w-3" />
+          <Check aria-hidden="true" className="h-3 w-3" />
           <span>Senha não encontrada em vazamentos</span>
         </div>
       )}
@@ -152,9 +152,9 @@ export function PasswordStrengthIndicator({
                 )}
               >
                 {passed ? (
-                  <Check className="h-3 w-3" />
+                  <Check aria-hidden="true" className="h-3 w-3" />
                 ) : (
-                  <X className="h-3 w-3" />
+                  <X aria-hidden="true" className="h-3 w-3" />
                 )}
                 <span>{req.label}</span>
               </div>

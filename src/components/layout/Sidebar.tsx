@@ -230,20 +230,20 @@ export function Sidebar() {
       </DropdownMenuLabel>
       <DropdownMenuSeparator />
       <DropdownMenuItem onClick={() => sairPara('/profile')}>
-        <User className="mr-2 h-4 w-4" />
+        <User aria-hidden="true" className="mr-2 h-4 w-4" />
         Meu Perfil
       </DropdownMenuItem>
       <DropdownMenuItem onClick={() => sairPara('/settings')}>
-        <Settings className="mr-2 h-4 w-4" />
+        <Settings aria-hidden="true" className="mr-2 h-4 w-4" />
         Configurações
       </DropdownMenuItem>
       <DropdownMenuItem onClick={toggleTheme}>
-        {theme === 'dark' ? <Sun className="mr-2 h-4 w-4" /> : <Moon className="mr-2 h-4 w-4" />}
+        {theme === 'dark' ? <Sun aria-hidden="true" className="mr-2 h-4 w-4" /> : <Moon aria-hidden="true" className="mr-2 h-4 w-4" />}
         {theme === 'dark' ? 'Modo Claro' : 'Modo Escuro'}
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem onClick={signOut} className="text-destructive focus:text-destructive">
-        <LogOut className="mr-2 h-4 w-4" />
+        <LogOut aria-hidden="true" className="mr-2 h-4 w-4" />
         Sair da Conta
       </DropdownMenuItem>
     </>
@@ -267,13 +267,13 @@ export function Sidebar() {
           <div
             className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-primary/30 to-accent/20 border border-primary/20 transition-transform duration-200 hover:scale-105"
           >
-            <Truck className="w-5 h-5 text-primary" />
+            <Truck aria-hidden="true" className="w-5 h-5 text-primary" />
           </div>
           {!collapsed && (
             <div className="animate-fade-in">
               <div className="flex items-center gap-1.5">
                 <span className="font-bold text-foreground text-lg">Lalamove</span>
-                <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
+                <Sparkles aria-hidden="true" className="w-3.5 h-3.5 text-primary animate-pulse" />
               </div>
               <p className="text-xs text-muted-foreground">Intelligence Hub</p>
             </div>
@@ -372,7 +372,7 @@ export function Sidebar() {
                         {getDisplayName(user) ?? user?.email ?? 'Usuário'}
                       </p>
                       <div className="flex items-center gap-1.5">
-                        <Circle className={cn('h-2 w-2 fill-current', getRoleColor(userRole))} />
+                        <Circle aria-hidden="true" className={cn('h-2 w-2 fill-current', getRoleColor(userRole))} />
                         <p
                           className={cn('text-xs truncate', getRoleColor(userRole))}
                           title={getRoleDisplayName(userRole)}
@@ -381,7 +381,7 @@ export function Sidebar() {
                         </p>
                       </div>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity" />
+                    <ChevronRight aria-hidden="true" className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity" />
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" side="right" className="w-56">
@@ -404,7 +404,7 @@ export function Sidebar() {
                 aria-label={collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'}
                 className="w-full justify-center bg-secondary/30 hover:bg-secondary/50 rounded-lg"
               >
-                <ChevronLeft
+                <ChevronLeft aria-hidden="true"
                   className={cn(
                     'w-4 h-4 transition-transform duration-300',
                     collapsed && 'rotate-180',

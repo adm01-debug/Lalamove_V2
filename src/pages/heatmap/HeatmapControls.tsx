@@ -17,14 +17,14 @@ export function HeatmapFiltersPanel({ days, setDays, heatmapType, setHeatmapType
   return (
     <motion.div className="p-4 rounded-xl bg-background/80 backdrop-blur-xl border border-border/50 shadow-xl" whileHover={{ scale: 1.02 }} transition={{ type: 'spring', stiffness: 400, damping: 25 }}>
       <div className="flex items-center gap-2 mb-3">
-        <motion.div animate={{ rotate: [0, 360] }} transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}><Layers className="w-4 h-4 text-primary" /></motion.div>
+        <motion.div animate={{ rotate: [0, 360] }} transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}><Layers aria-hidden="true" className="w-4 h-4 text-primary" /></motion.div>
         <span className="text-sm font-semibold">Filtros</span>
       </div>
       <div className="space-y-3">
         <div>
           <span className="text-xs text-muted-foreground mb-1.5 block">Período</span>
           <Select value={days.toString()} onValueChange={(v) => setDays(Number(v))}>
-            <SelectTrigger aria-label="Período" className="w-full h-9 bg-muted/50 border-border/50 hover:bg-muted transition-colors"><Calendar className="w-3.5 h-3.5 mr-2 text-muted-foreground" /><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="Período" className="w-full h-9 bg-muted/50 border-border/50 hover:bg-muted transition-colors"><Calendar aria-hidden="true" className="w-3.5 h-3.5 mr-2 text-muted-foreground" /><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="7">Últimos 7 dias</SelectItem>
               <SelectItem value="14">Últimos 14 dias</SelectItem>
@@ -37,7 +37,7 @@ export function HeatmapFiltersPanel({ days, setDays, heatmapType, setHeatmapType
         <div>
           <span className="text-xs text-muted-foreground mb-1.5 block">Visualização</span>
           <Select value={heatmapType} onValueChange={(v) => setHeatmapType(v as HeatmapType)}>
-            <SelectTrigger aria-label="Visualização" className="w-full h-9 bg-muted/50 border-border/50 hover:bg-muted transition-colors"><Flame className="w-3.5 h-3.5 mr-2 text-muted-foreground" /><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="Visualização" className="w-full h-9 bg-muted/50 border-border/50 hover:bg-muted transition-colors"><Flame aria-hidden="true" className="w-3.5 h-3.5 mr-2 text-muted-foreground" /><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="both">Coletas + Entregas</SelectItem>
               <SelectItem value="pickup">Apenas Coletas</SelectItem>
@@ -53,7 +53,7 @@ export function HeatmapFiltersPanel({ days, setDays, heatmapType, setHeatmapType
 export function HeatmapLegendPanel({ heatmapType }: { heatmapType: HeatmapType }) {
   return (
     <motion.div className="p-4 rounded-xl bg-background/80 backdrop-blur-xl border border-border/50 shadow-xl" whileHover={{ scale: 1.02 }} transition={{ type: 'spring', stiffness: 400, damping: 25 }}>
-      <div className="flex items-center gap-2 mb-3"><MapPin className="w-4 h-4 text-primary" /><span className="text-sm font-semibold">Legenda</span></div>
+      <div className="flex items-center gap-2 mb-3"><MapPin aria-hidden="true" className="w-4 h-4 text-primary" /><span className="text-sm font-semibold">Legenda</span></div>
       <div className="space-y-2">
         <AnimatePresence mode="popLayout">
           {(heatmapType === 'pickup' || heatmapType === 'both') && (
@@ -97,13 +97,13 @@ export function HeatmapActionButtons({ onRefresh, onResetView, onToggleFullscree
   return (
     <motion.div className="absolute top-4 right-16 z-20 flex gap-2" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, type: 'spring' }}>
       <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-        <IconButton variant="outline" onClick={onRefresh} disabled={isRefreshing} label="Atualizar dados" className="bg-background/80 backdrop-blur-xl border-border/50 hover:bg-muted" icon={<RefreshCw className={cn("w-4 h-4", isRefreshing && "animate-spin")} />} />
+        <IconButton variant="outline" onClick={onRefresh} disabled={isRefreshing} label="Atualizar dados" className="bg-background/80 backdrop-blur-xl border-border/50 hover:bg-muted" icon={<RefreshCw aria-hidden="true" className={cn("w-4 h-4", isRefreshing && "animate-spin")} />} />
       </motion.div>
       <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-        <IconButton variant="outline" onClick={onResetView} label="Recentralizar mapa" className="bg-background/80 backdrop-blur-xl border-border/50 hover:bg-muted" icon={<Navigation className="w-4 h-4" />} />
+        <IconButton variant="outline" onClick={onResetView} label="Recentralizar mapa" className="bg-background/80 backdrop-blur-xl border-border/50 hover:bg-muted" icon={<Navigation aria-hidden="true" className="w-4 h-4" />} />
       </motion.div>
       <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-        <IconButton variant="outline" onClick={onToggleFullscreen} label={isFullscreen ? 'Sair da tela cheia' : 'Tela cheia'} aria-pressed={isFullscreen} className="bg-background/80 backdrop-blur-xl border-border/50 hover:bg-muted" icon={isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />} />
+        <IconButton variant="outline" onClick={onToggleFullscreen} label={isFullscreen ? 'Sair da tela cheia' : 'Tela cheia'} aria-pressed={isFullscreen} className="bg-background/80 backdrop-blur-xl border-border/50 hover:bg-muted" icon={isFullscreen ? <Minimize2 aria-hidden="true" className="w-4 h-4" /> : <Maximize2 aria-hidden="true" className="w-4 h-4" />} />
       </motion.div>
     </motion.div>
   );

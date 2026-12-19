@@ -35,7 +35,7 @@ export function OrderPreviewCard({
       <div className="space-y-2 p-3 rounded-lg bg-secondary/30">
         <div className="flex items-start gap-2">
           <div className="w-5 h-5 rounded-full bg-success/20 flex items-center justify-center mt-0.5">
-            <Navigation className="w-3 h-3 text-success" />
+            <Navigation aria-hidden="true" className="w-3 h-3 text-success" />
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs text-muted-foreground">Origem</p>
@@ -46,7 +46,7 @@ export function OrderPreviewCard({
         </div>
         <div className="flex items-start gap-2">
           <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center mt-0.5">
-            <MapPin className="w-3 h-3 text-primary" />
+            <MapPin aria-hidden="true" className="w-3 h-3 text-primary" />
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs text-muted-foreground">Destino</p>
@@ -60,7 +60,7 @@ export function OrderPreviewCard({
       {/* Details grid */}
       <div className="grid grid-cols-2 gap-3">
         <div className="flex items-center gap-2 p-2 rounded-lg bg-secondary/20">
-          <User className="w-4 h-4 text-muted-foreground" />
+          <User aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground">Motorista</p>
             <p className="text-sm font-medium text-foreground truncate">
@@ -69,7 +69,7 @@ export function OrderPreviewCard({
           </div>
         </div>
         <div className="flex items-center gap-2 p-2 rounded-lg bg-secondary/20">
-          <Clock className="w-4 h-4 text-muted-foreground" />
+          <Clock aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground">Previsão</p>
             <p className="text-sm font-medium text-foreground">
@@ -78,7 +78,7 @@ export function OrderPreviewCard({
           </div>
         </div>
         <div className="flex items-center gap-2 p-2 rounded-lg bg-secondary/20">
-          <Truck className="w-4 h-4 text-muted-foreground" />
+          <Truck aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground">Veículo</p>
             <p className="text-sm font-medium text-foreground capitalize">
@@ -87,7 +87,7 @@ export function OrderPreviewCard({
           </div>
         </div>
         <div className="flex items-center gap-2 p-2 rounded-lg bg-success/10">
-          <DollarSign className="w-4 h-4 text-success" />
+          <DollarSign aria-hidden="true" className="w-4 h-4 text-success" />
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground">Valor</p>
             <p className="text-sm font-bold text-success">
@@ -99,7 +99,7 @@ export function OrderPreviewCard({
 
       {/* Footer hint */}
       <div className="flex items-center justify-center gap-1 text-xs text-muted-foreground pt-2 border-t border-border/50">
-        <Eye className="w-3 h-3" />
+        <Eye aria-hidden="true" className="w-3 h-3" />
         <span>Clique para ver detalhes completos</span>
       </div>
     </div>

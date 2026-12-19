@@ -27,7 +27,7 @@ export function MinimalVariant({
       <AnimatePresence mode="wait">
         {error ? (
           <motion.div key="error" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}>
-            <AlertTriangle className="w-3 h-3 text-destructive" />
+            <AlertTriangle aria-hidden="true" className="w-3 h-3 text-destructive" />
           </motion.div>
         ) : isRefreshing ? (
           <motion.div
@@ -35,7 +35,7 @@ export function MinimalVariant({
             animate={{ rotate: 360 }}
             transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
           >
-            <RefreshCw className="w-3 h-3 text-primary" />
+            <RefreshCw aria-hidden="true" className="w-3 h-3 text-primary" />
           </motion.div>
         ) : (
           <motion.div

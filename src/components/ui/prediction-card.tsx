@@ -52,7 +52,7 @@ export function PredictionCard({
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-2">
           <div className="p-2 rounded-lg bg-gradient-to-br from-purple-500/20 to-pink-500/20">
-            <Sparkles className="w-5 h-5 text-purple-500" />
+            <Sparkles aria-hidden="true" className="w-5 h-5 text-purple-500" />
           </div>
           <div>
             <h3 className="text-sm font-medium text-foreground">Previsão IA</h3>
@@ -67,8 +67,8 @@ export function PredictionCard({
             "flex items-center gap-1 text-xs font-medium",
             trend === 'up' ? "text-success" : trend === 'down' ? "text-destructive" : "text-muted-foreground"
           )}>
-            {trend === 'up' && <TrendingUp className="w-4 h-4" />}
-            {trend === 'down' && <TrendingDown className="w-4 h-4" />}
+            {trend === 'up' && <TrendingUp aria-hidden="true" className="w-4 h-4" />}
+            {trend === 'down' && <TrendingDown aria-hidden="true" className="w-4 h-4" />}
             {trend === 'stable' && <span>→</span>}
           </div>
         )}
@@ -103,7 +103,7 @@ export function PredictionCard({
           style.bg,
           style.border
         )}>
-          <AlertCircle className={cn("w-4 h-4 mt-0.5 flex-shrink-0", style.text)} />
+          <AlertCircle aria-hidden="true" className={cn("w-4 h-4 mt-0.5 flex-shrink-0", style.text)} />
           <p className="text-xs text-foreground">
             <span className="font-medium">Recomendação: </span>
             {recommendation}

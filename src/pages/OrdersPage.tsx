@@ -324,10 +324,10 @@ export function OrdersPage() {
         <div className="flex-1 flex items-center justify-center">
           <Card variant="glass" className="border-destructive/30 max-w-md">
             <CardContent className="p-8 text-center">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-destructive/20 to-rose/20 flex items-center justify-center mx-auto mb-4"><AlertTriangle className="w-8 h-8 text-destructive" /></div>
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-destructive/20 to-rose/20 flex items-center justify-center mx-auto mb-4"><AlertTriangle aria-hidden="true" className="w-8 h-8 text-destructive" /></div>
               <h3 className="text-lg font-semibold text-foreground mb-2">Erro ao Carregar</h3>
               <p className="text-muted-foreground">Não foi possível carregar os pedidos</p>
-              <Button onClick={handleRefresh} variant="outline" className="mt-4"><RefreshCw className="w-4 h-4 mr-2" />Tentar Novamente</Button>
+              <Button onClick={handleRefresh} variant="outline" className="mt-4"><RefreshCw aria-hidden="true" className="w-4 h-4 mr-2" />Tentar Novamente</Button>
             </CardContent>
           </Card>
         </div>
@@ -344,23 +344,23 @@ export function OrdersPage() {
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-br from-success to-emerald rounded-xl sm:rounded-2xl blur-xl opacity-50 animate-pulse" />
               <div className="relative p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-gradient-to-br from-success to-emerald shadow-lg shadow-success/25">
-                <Package className="w-5 h-5 sm:w-6 sm:h-6 text-success-foreground" />
+                <Package aria-hidden="true" className="w-5 h-5 sm:w-6 sm:h-6 text-success-foreground" />
               </div>
             </div>
             <div className="min-w-0">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight"><span className="gradient-text">Pedidos</span></h2>
-              <p className="text-xs sm:text-sm text-muted-foreground flex items-center gap-1.5 sm:gap-2"><Sparkles className="w-3 h-3 text-accent" /><span className="truncate">Gerencie entregas Lalamove</span></p>
+              <p className="text-xs sm:text-sm text-muted-foreground flex items-center gap-1.5 sm:gap-2"><Sparkles aria-hidden="true" className="w-3 h-3 text-accent" /><span className="truncate">Gerencie entregas Lalamove</span></p>
             </div>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="sm:hidden"><DataRefreshIndicator lastUpdated={lastUpdated} isRefreshing={isFetching} onRefresh={handleRefresh} variant="minimal" /></div>
-            <IconButton variant="outline" label="Atualizar pedidos" className="bg-secondary/50 hidden sm:flex h-9 w-9 sm:h-10 sm:w-10" onClick={handleRefresh} disabled={isFetching} icon={<RefreshCw className={cn("w-4 h-4", isFetching && "animate-spin")} />} />
-            <Button variant="outline" size="sm" className="bg-secondary/50 h-9 sm:h-10 px-2.5 sm:px-4" onClick={() => setFetchDialogOpen(true)}><Search className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Buscar por ID</span></Button>
-            <Button variant="outline" size="sm" className="bg-secondary/50 h-9 sm:h-10 px-2.5 sm:px-4" onClick={() => setImportDialogOpen(true)}><Upload className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Importar CSV</span></Button>
+            <IconButton variant="outline" label="Atualizar pedidos" className="bg-secondary/50 hidden sm:flex h-9 w-9 sm:h-10 sm:w-10" onClick={handleRefresh} disabled={isFetching} icon={<RefreshCw aria-hidden="true" className={cn("w-4 h-4", isFetching && "animate-spin")} />} />
+            <Button variant="outline" size="sm" className="bg-secondary/50 h-9 sm:h-10 px-2.5 sm:px-4" onClick={() => setFetchDialogOpen(true)}><Search aria-hidden="true" className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Buscar por ID</span></Button>
+            <Button variant="outline" size="sm" className="bg-secondary/50 h-9 sm:h-10 px-2.5 sm:px-4" onClick={() => setImportDialogOpen(true)}><Upload aria-hidden="true" className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Importar CSV</span></Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm" disabled={exporting} className="bg-secondary/50 h-9 sm:h-10 px-2.5 sm:px-4" title="Exporta todos os pedidos dos filtros atuais, não só os desta página">
-                  {exporting ? <Loader2 className="w-4 h-4 sm:mr-2 animate-spin" /> : <Download className="w-4 h-4 sm:mr-2" />}
+                  {exporting ? <Loader2 aria-hidden="true" className="w-4 h-4 sm:mr-2 animate-spin" /> : <Download aria-hidden="true" className="w-4 h-4 sm:mr-2" />}
                   <span className="hidden sm:inline">{exporting ? 'Exportando...' : 'Exportar'}</span>
                 </Button>
               </DropdownMenuTrigger>
@@ -426,7 +426,7 @@ export function OrdersPage() {
             <div className="flex flex-col gap-3 sm:gap-4">
               <div className="flex-1">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -467,7 +467,7 @@ export function OrdersPage() {
 
         {filteredOrders.length === 0 && !isLoading && (
           <EmptyState
-            icon={<Package className="w-6 h-6" />}
+            icon={<Package aria-hidden="true" className="w-6 h-6" />}
             title="Nenhum pedido encontrado"
             description="Tente ajustar os filtros de busca"
             action={{ label: 'Novo pedido', onClick: abrirNovoPedido }}
@@ -490,8 +490,8 @@ export function OrdersPage() {
                   ))}
                 </SelectContent>
               </Select>
-              <Button variant="outline" size="sm" disabled={currentPage <= 1 || isFetching} onClick={() => setCurrentPage(p => p - 1)} className="h-9"><ChevronLeft className="w-4 h-4 mr-1" />Anterior</Button>
-              <Button variant="outline" size="sm" disabled={currentPage >= totalPages || isFetching} onClick={() => setCurrentPage(p => p + 1)} className="h-9">Próxima<ChevronRight className="w-4 h-4 ml-1" /></Button>
+              <Button variant="outline" size="sm" disabled={currentPage <= 1 || isFetching} onClick={() => setCurrentPage(p => p - 1)} className="h-9"><ChevronLeft aria-hidden="true" className="w-4 h-4 mr-1" />Anterior</Button>
+              <Button variant="outline" size="sm" disabled={currentPage >= totalPages || isFetching} onClick={() => setCurrentPage(p => p + 1)} className="h-9">Próxima<ChevronRight aria-hidden="true" className="w-4 h-4 ml-1" /></Button>
             </div>
           </div>
         )}

@@ -92,7 +92,7 @@ export function RouteLoadingGuard({ children, timeoutMs = TIMEOUT_CARREGAMENTO_M
         <div role="alert" className="w-full max-w-lg rounded-2xl border border-border/50 bg-card/95 p-6 shadow-lg">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-destructive/20 bg-destructive/10">
-              <AlertTriangle className="h-6 w-6 text-destructive" />
+              <AlertTriangle aria-hidden="true" className="h-6 w-6 text-destructive" />
             </div>
             <div>
               <h2 className="text-lg font-semibold text-foreground">A tela demorou para carregar</h2>
@@ -110,11 +110,11 @@ export function RouteLoadingGuard({ children, timeoutMs = TIMEOUT_CARREGAMENTO_M
                 setTentativa((t) => t + 1);
               }}
             >
-              <RefreshCw className="h-4 w-4" />
+              <RefreshCw aria-hidden="true" className="h-4 w-4" />
               Tentar de novo
             </Button>
             <Button variant="outline" className="flex-1 gap-2" onClick={() => navigate(destino, { state: ESTADO_VOLTA })}>
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft aria-hidden="true" className="h-4 w-4" />
               Voltar para {rotulo}
             </Button>
           </div>

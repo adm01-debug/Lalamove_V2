@@ -21,7 +21,7 @@ export function CancelOrderBox({ c }: { c: OrderActionsController }) {
         onClick={() => c.setShowCancel(true)}
         disabled={c.cancelMutation.isPending}
       >
-        <XCircle className="w-4 h-4" />
+        <XCircle aria-hidden="true" className="w-4 h-4" />
         Cancelar Pedido
       </Button>
     );
@@ -74,9 +74,9 @@ export function CancelOrderBox({ c }: { c: OrderActionsController }) {
           }
         >
           {c.cancelMutation.isPending ? (
-            <Loader2 className="w-4 h-4 animate-spin" />
+            <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />
           ) : (
-            <XCircle className="w-4 h-4" />
+            <XCircle aria-hidden="true" className="w-4 h-4" />
           )}
           Confirmar Cancelamento
         </Button>

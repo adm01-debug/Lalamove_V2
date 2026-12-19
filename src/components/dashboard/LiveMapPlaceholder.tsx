@@ -30,7 +30,7 @@ export function LiveMapPlaceholder({ className }: LiveMapPlaceholderProps) {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 pointer-events-auto">
             <div className="p-2 rounded-lg bg-primary/20 glow-primary">
-              <Map className="w-4 h-4 text-primary" />
+              <Map aria-hidden="true" className="w-4 h-4 text-primary" />
             </div>
             <h3 className="font-semibold text-foreground">Mapa ao Vivo</h3>
           </div>

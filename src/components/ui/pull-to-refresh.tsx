@@ -127,10 +127,10 @@ export function PullToRefresh({
               style={{ scale: indicatorScale }}
             >
               {isRefreshing ? (
-                <RefreshCw className="w-5 h-5 text-primary animate-spin" />
+                <RefreshCw aria-hidden="true" className="w-5 h-5 text-primary animate-spin" />
               ) : (
                 <motion.div style={{ rotate: indicatorRotate }}>
-                  <ArrowDown className="w-5 h-5 text-primary" />
+                  <ArrowDown aria-hidden="true" className="w-5 h-5 text-primary" />
                 </motion.div>
               )}
             </motion.div>

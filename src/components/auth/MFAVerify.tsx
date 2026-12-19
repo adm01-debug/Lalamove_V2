@@ -50,7 +50,7 @@ export function MFAVerify({ onSuccess, onCancel }: MFAVerifyProps) {
     return (
       <Card className="glass-card">
         <CardContent className="flex items-center justify-center py-12">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          <Loader2 aria-hidden="true" className="h-8 w-8 animate-spin text-primary" />
         </CardContent>
       </Card>
     );
@@ -64,7 +64,7 @@ export function MFAVerify({ onSuccess, onCancel }: MFAVerifyProps) {
           animate={{ scale: 1 }}
           className="mx-auto p-3 rounded-full bg-primary/10 w-fit mb-4"
         >
-          <Shield className="h-8 w-8 text-primary" />
+          <Shield aria-hidden="true" className="h-8 w-8 text-primary" />
         </motion.div>
         <CardTitle>Verificação MFA</CardTitle>
         <CardDescription>
@@ -108,7 +108,7 @@ export function MFAVerify({ onSuccess, onCancel }: MFAVerifyProps) {
           >
             {isVerifyingChallenge ? (
               <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 aria-hidden="true" className="mr-2 h-4 w-4 animate-spin" />
                 Verificando...
               </>
             ) : (

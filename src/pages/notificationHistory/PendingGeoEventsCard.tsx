@@ -67,7 +67,7 @@ export function PendingGeoEventsCard({ orderId }: { orderId?: string }) {
     <Card className="border-warning/40">
       <CardHeader className="pb-3">
         <div className="flex items-center gap-2">
-          <MapPinOff className="w-4 h-4 text-warning" />
+          <MapPinOff aria-hidden="true" className="w-4 h-4 text-warning" />
           <CardTitle className="text-base">Avisos geo que não chegaram ao destinatário</CardTitle>
         </div>
         <CardDescription>
@@ -84,7 +84,7 @@ export function PendingGeoEventsCard({ orderId }: { orderId?: string }) {
               key={event.id}
               className="flex flex-wrap items-center gap-3 rounded-xl border border-border/60 bg-secondary/30 p-3 text-sm"
             >
-              <MapPin className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+              <MapPin aria-hidden="true" className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
               <span className="font-medium">
                 {geoEventLabels[event.event_type] ?? event.event_type}
               </span>

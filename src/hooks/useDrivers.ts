@@ -2,7 +2,21 @@ import { logger } from '@/utils/logger';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { qk } from '@/lib/queryKeys';
-import { exigirLinhasGravadas, mensagemDeErroGravacao } from '@/lib/writeGuard';
+import { mensagemDeErroGravacao } from '@/lib/writeGuard';
+import {
+  fetchDrivers,
+  fetchDriverById,
+  restaurarEstadoMotorista,
+  updateDriver,
+  addToWhitelist,
+  removeFromWhitelist,
+  addToBlacklist,
+  removeFromBlacklist,
+  approveDriver,
+  blockDriver,
+  type DriverWithIncidents,
+  type UpdateDriverInput,
+} from '@/services/drivers';
 import { cancelarTarefa, concluirTarefa, iniciarTarefa } from '@/services/navigationTelemetry';
 
 export {

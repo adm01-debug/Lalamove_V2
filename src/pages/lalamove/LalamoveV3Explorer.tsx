@@ -144,7 +144,7 @@ export function LalamoveV3Explorer() {
     <Card>
       <CardHeader>
         <CardTitle className="text-base flex items-center gap-2">
-          <Terminal className="h-4 w-4" />
+          <Terminal aria-hidden="true" className="h-4 w-4" />
           Explorador da API Lalamove
           {chaves.data ? (
             <Badge variant={chaves.data.configured ? 'secondary' : 'destructive'}>
@@ -199,9 +199,9 @@ export function LalamoveV3Explorer() {
 
         <Button onClick={executar} disabled={acaoMutation.isPending || faltando.length > 0} className="w-full sm:w-auto">
           {acaoMutation.isPending ? (
-            <RefreshCw className="h-4 w-4 animate-spin" />
+            <RefreshCw aria-hidden="true" className="h-4 w-4 animate-spin" />
           ) : (
-            <Play className="h-4 w-4" />
+            <Play aria-hidden="true" className="h-4 w-4" />
           )}
           Executar {acao.id}
         </Button>
@@ -218,7 +218,7 @@ export function LalamoveV3Explorer() {
                 toast.success('Copiado!');
               }}
             >
-              <Copy className="h-3.5 w-3.5" />
+              <Copy aria-hidden="true" className="h-3.5 w-3.5" />
             </Button>
             <pre className="bg-muted/50 rounded-lg p-4 text-xs overflow-x-auto max-h-96 font-mono">
               {JSON.stringify(resultado, null, 2)}

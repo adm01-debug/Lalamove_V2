@@ -49,12 +49,12 @@ export const OrdersTable = forwardRef<HTMLDivElement, OrdersTableProps>(function
       <div className="glass-card rounded-xl overflow-hidden" ref={ref}>
         <div className="p-3 sm:p-4 border-b border-border">
           <h3 className="font-semibold text-foreground flex items-center gap-2 text-sm sm:text-base">
-            <Package className="w-4 h-4" />
+            <Package aria-hidden="true" className="w-4 h-4" />
             Pedidos Recentes
           </h3>
         </div>
         <div className="p-6 sm:p-8 text-center">
-          <Package className="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-3 text-muted-foreground/50" />
+          <Package aria-hidden="true" className="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-3 text-muted-foreground/50" />
           <p className="text-sm text-muted-foreground">Nenhum pedido recente</p>
         </div>
       </div>
@@ -65,7 +65,7 @@ export const OrdersTable = forwardRef<HTMLDivElement, OrdersTableProps>(function
     <div className="glass-card rounded-xl overflow-hidden relative" ref={ref}>
       <div className="p-3 sm:p-4 border-b border-border flex items-center justify-between">
         <h3 className="font-semibold text-foreground flex items-center gap-2 text-sm sm:text-base">
-          <Package className="w-4 h-4" />
+          <Package aria-hidden="true" className="w-4 h-4" />
           <span className="hidden xs:inline">Pedidos Recentes</span>
           <span className="xs:hidden">Pedidos</span>
         </h3>
@@ -96,7 +96,7 @@ export const OrdersTable = forwardRef<HTMLDivElement, OrdersTableProps>(function
           {orders.length > 5 && (
             <Button variant="ghost" className="w-full text-muted-foreground text-sm h-10">
               Ver mais {orders.length - 5} pedidos
-              <ChevronRight className="w-4 h-4 ml-1" />
+              <ChevronRight aria-hidden="true" className="w-4 h-4 ml-1" />
             </Button>
           )}
         </div>

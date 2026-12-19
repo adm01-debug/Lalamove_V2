@@ -5,6 +5,7 @@ import { QueryState } from '@/components/ui/query-state';
 import { useNavegacaoVisaoGeral, type NavegacaoVisaoGeral } from '@/hooks/useNavegacaoVisaoGeral';
 import { Compass, Route } from 'lucide-react';
 import { TempoPorTarefa } from '@/components/admin/telemetry/TempoPorTarefa';
+import { FunilDoWizard } from '@/components/admin/telemetry/FunilDoWizard';
 
 /**
  * Etapa 174 (UX-174): aba "Navegacao" de /telemetria.
@@ -148,6 +149,8 @@ export function NavegacaoTelemetria() {
           </CardContent>
         </Card>
       </QueryState>
+
+      <FunilDoWizard horas={Number(horas)} />
 
       <TempoPorTarefa />
 

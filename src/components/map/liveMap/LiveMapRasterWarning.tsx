@@ -13,7 +13,7 @@ export function LiveMapRasterWarning({ show, onDismiss }: LiveMapRasterWarningPr
     <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-md rounded-lg glass-card border border-warning/40 px-4 py-3 text-xs">
       {/* Provedor raster gratuito recusou os tiles: o basemap Mapbox já cobre a tela. */}
       <div className="flex items-start gap-2">
-        <Shield className="w-4 h-4 mt-0.5 shrink-0 text-warning" />
+        <Shield aria-hidden="true" className="w-4 h-4 mt-0.5 shrink-0 text-warning" />
         <div className="flex-1">
           <p className="font-semibold">Provedor de mapa indisponível</p>
           <p className="text-muted-foreground mt-0.5">

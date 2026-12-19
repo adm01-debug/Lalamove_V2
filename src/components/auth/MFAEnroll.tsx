@@ -66,7 +66,7 @@ export function MFAEnroll({ onSuccess, onCancel }: MFAEnrollProps) {
       <Card className="glass-card">
         <CardHeader className="text-center">
           <div className="mx-auto p-3 rounded-full bg-primary/10 w-fit mb-4">
-            <Shield className="h-8 w-8 text-primary" />
+            <Shield aria-hidden="true" className="h-8 w-8 text-primary" />
           </div>
           <CardTitle>Autenticação de Dois Fatores</CardTitle>
           <CardDescription>
@@ -75,7 +75,7 @@ export function MFAEnroll({ onSuccess, onCancel }: MFAEnrollProps) {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/50">
-            <Smartphone className="h-5 w-5 text-primary mt-0.5" />
+            <Smartphone aria-hidden="true" className="h-5 w-5 text-primary mt-0.5" />
             <div className="text-sm">
               <p className="font-medium">Você precisará de um app autenticador</p>
               <p className="text-muted-foreground">
@@ -91,12 +91,12 @@ export function MFAEnroll({ onSuccess, onCancel }: MFAEnrollProps) {
           >
             {isEnrolling ? (
               <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 aria-hidden="true" className="mr-2 h-4 w-4 animate-spin" />
                 Configurando...
               </>
             ) : (
               <>
-                <Key className="mr-2 h-4 w-4" />
+                <Key aria-hidden="true" className="mr-2 h-4 w-4" />
                 Configurar MFA
               </>
             )}
@@ -142,9 +142,9 @@ export function MFAEnroll({ onSuccess, onCancel }: MFAEnrollProps) {
                 onClick={handleCopySecret}
               >
                 {copied ? (
-                  <CheckCircle2 className="h-4 w-4 text-success" />
+                  <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-success" />
                 ) : (
-                  <Copy className="h-4 w-4" />
+                  <Copy aria-hidden="true" className="h-4 w-4" />
                 )}
               </Button>
             </div>
@@ -201,7 +201,7 @@ export function MFAEnroll({ onSuccess, onCancel }: MFAEnrollProps) {
           >
             {isVerifyingEnrollment ? (
               <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 aria-hidden="true" className="mr-2 h-4 w-4 animate-spin" />
                 Verificando...
               </>
             ) : (

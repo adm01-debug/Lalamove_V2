@@ -89,17 +89,17 @@ export function IncidentMobileList({
                   <div className="flex items-center justify-between pt-1">
                     <div className="flex items-center gap-2">
                       <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                        <Clock className="w-3 h-3" />
+                        <Clock aria-hidden="true" className="w-3 h-3" />
                         {format(incident.createdAt, 'dd/MM HH:mm', { locale: ptBR })}
                       </div>
                       {incident.resolved ? (
                         <Badge variant="success" className="shadow-sm text-xs px-1.5">
-                          <CheckCircle2 className="w-3 h-3 mr-0.5" />
+                          <CheckCircle2 aria-hidden="true" className="w-3 h-3 mr-0.5" />
                           Resolvido
                         </Badge>
                       ) : (
                         <Badge variant="warning" className="shadow-sm text-xs px-1.5 animate-pulse">
-                          <Clock className="w-3 h-3 mr-0.5" />
+                          <Clock aria-hidden="true" className="w-3 h-3 mr-0.5" />
                           Aberto
                         </Badge>
                       )}
@@ -112,7 +112,7 @@ export function IncidentMobileList({
                           className="bg-success/10 border-success/30 text-success hover:bg-success hover:text-success-foreground h-7 w-7 p-0"
                           onClick={() => onResolve(incident)}
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <CheckCircle2 aria-hidden="true" className="w-3.5 h-3.5" />
                         </Button>
                       )}
                       <Button
@@ -122,7 +122,7 @@ export function IncidentMobileList({
                         className="text-muted-foreground hover:text-foreground hover:bg-primary/10 h-7 w-7 p-0"
                         onClick={() => onEdit(incident)}
                       >
-                        <Pencil className="w-3.5 h-3.5" />
+                        <Pencil aria-hidden="true" className="w-3.5 h-3.5" />
                       </Button>
                       <Button
                         size="sm"
@@ -130,7 +130,7 @@ export function IncidentMobileList({
                         className="text-muted-foreground hover:text-destructive hover:bg-destructive/10 h-7 w-7 p-0"
                         onClick={() => onDelete(incident.id)}
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 aria-hidden="true" className="w-3.5 h-3.5" />
                       </Button>
                     </div>
                   </div>
@@ -143,7 +143,7 @@ export function IncidentMobileList({
       {incidents.length === 0 && (
         <div className="p-8 text-center">
           <div className="w-12 h-12 rounded-xl bg-success/10 flex items-center justify-center mx-auto mb-3 border border-success/20">
-            <CheckCircle2 className="w-6 h-6 text-success" />
+            <CheckCircle2 aria-hidden="true" className="w-6 h-6 text-success" />
           </div>
           <h4 className="font-medium text-sm text-foreground mb-1">Nenhum incidente encontrado</h4>
           <p className="text-xs text-muted-foreground">Tente ajustar os filtros</p>

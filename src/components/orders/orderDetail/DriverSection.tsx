@@ -23,7 +23,7 @@ export function DriverSection({ order, hasDriver }: { order: Order; hasDriver: b
         <div className="glass-card p-4 rounded-lg">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-              <User className="w-4 h-4" />
+              <User aria-hidden="true" className="w-4 h-4" />
               Motorista
             </h3>
             <Button
@@ -35,12 +35,12 @@ export function DriverSection({ order, hasDriver }: { order: Order; hasDriver: b
             >
               {evaluateDriver.isPending ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />
                   Avaliando...
                 </>
               ) : (
                 <>
-                  <Shield className="w-4 h-4" />
+                  <Shield aria-hidden="true" className="w-4 h-4" />
                   Avaliar Motorista
                 </>
               )}
@@ -58,7 +58,7 @@ export function DriverSection({ order, hasDriver }: { order: Order; hasDriver: b
               <p className="font-medium text-foreground">{order.driverName}</p>
               {order.driverPhone && (
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Phone className="w-3 h-3" />
+                  <Phone aria-hidden="true" className="w-3 h-3" />
                   {order.driverPhone}
                   {urlChamada && (
                     <Button
@@ -88,12 +88,12 @@ export function DriverSection({ order, hasDriver }: { order: Order; hasDriver: b
                   <div className="flex items-center gap-2 mb-2">
                     {evaluationResult.approved ? (
                       <Badge variant="success" className="gap-1">
-                        <CheckCircle className="w-3 h-3" />
+                        <CheckCircle aria-hidden="true" className="w-3 h-3" />
                         Aprovado
                       </Badge>
                     ) : (
                       <Badge variant="destructive" className="gap-1">
-                        <AlertTriangle className="w-3 h-3" />
+                        <AlertTriangle aria-hidden="true" className="w-3 h-3" />
                         Requer Atenção
                       </Badge>
                     )}

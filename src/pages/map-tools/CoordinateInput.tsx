@@ -25,14 +25,14 @@ export function CoordinateInput({
           <Input placeholder="Longitude" type="number" step="any" value={c[0] || ''} onChange={(e) => onChange(i, [parseFloat(e.target.value) || 0, c[1]])} className="w-28 font-mono text-xs" />
           {coords.length > min && (
             <Button aria-label="Remover coordenada" variant="ghost" size="icon" className="h-8 w-8 shrink-0" onClick={() => onRemove(i)}>
-              <Trash2 className="w-3.5 h-3.5 text-destructive" />
+              <Trash2 aria-hidden="true" className="w-3.5 h-3.5 text-destructive" />
             </Button>
           )}
         </div>
       ))}
       {coords.length < max && (
         <Button variant="outline" size="sm" className="gap-1" onClick={onAdd}>
-          <Plus className="w-3.5 h-3.5" /> Adicionar ponto
+          <Plus aria-hidden="true" className="w-3.5 h-3.5" /> Adicionar ponto
         </Button>
       )}
     </div>

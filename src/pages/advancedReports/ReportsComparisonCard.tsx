@@ -17,7 +17,7 @@ export function ReportsComparisonCard({ comparison, currency, period }: ReportsC
 <Card variant="glass">
   <CardHeader className="pb-3">
     <CardTitle className="text-base flex items-center gap-2">
-      <TrendingUp className="w-4 h-4 text-primary" />
+      <TrendingUp aria-hidden="true" className="w-4 h-4 text-primary" />
       Comparação vs. período anterior
       <span className="text-xs font-normal text-muted-foreground">
         (últimos {period} dias vs. {period} dias anteriores)

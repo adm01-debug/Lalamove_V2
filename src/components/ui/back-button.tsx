@@ -81,7 +81,7 @@ export function BackButton({
       {/* Hover glow effect */}
       <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-slow ease-motion" />
 
-      <ArrowLeft className={cn(
+      <ArrowLeft aria-hidden="true" className={cn(
         "w-4 h-4 relative z-10 transition-transform duration-slow ease-motion group-hover:-translate-x-1",
         showLabel && "mr-2"
       )} />

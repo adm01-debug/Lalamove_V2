@@ -37,7 +37,7 @@ export function AddEditIPDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Shield className="h-5 w-5 text-success" />
+            <Shield aria-hidden="true" className="h-5 w-5 text-success" />
             {isEditing ? 'Editar IP' : 'Adicionar IP à Whitelist'}
           </DialogTitle>
           <DialogDescription>
@@ -112,7 +112,7 @@ export function DeleteIPDialog({ open, onOpenChange, ipAddress, isPending, onCon
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="flex items-center gap-2">
-            <AlertTriangle className="h-5 w-5 text-destructive" />
+            <AlertTriangle aria-hidden="true" className="h-5 w-5 text-destructive" />
             Confirmar Remoção
           </AlertDialogTitle>
           <AlertDialogDescription>

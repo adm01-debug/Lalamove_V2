@@ -79,14 +79,14 @@ export function AdvancedFilters({
             size="sm"
             className="gap-2"
           >
-            <Filter className="w-4 h-4" />
+            <Filter aria-hidden="true" className="w-4 h-4" />
             Filtros Avançados
             {activeFilterCount > 0 && (
               <Badge variant="secondary" size="sm" className="ml-1 bg-background/20">
                 {activeFilterCount}
               </Badge>
             )}
-            <ChevronDown className={cn(
+            <ChevronDown aria-hidden="true" className={cn(
               "w-4 h-4 transition-transform",
               isOpen && "rotate-180"
             )} />
@@ -100,7 +100,7 @@ export function AdvancedFilters({
             onClick={onReset}
             className="gap-1.5 text-muted-foreground hover:text-foreground"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw aria-hidden="true" className="w-3.5 h-3.5" />
             Limpar
           </Button>
         )}
@@ -121,7 +121,7 @@ export function AdvancedFilters({
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <Label className="text-sm font-medium flex items-center gap-2">
-                        <AlertTriangle className="w-4 h-4 text-warning" />
+                        <AlertTriangle aria-hidden="true" className="w-4 h-4 text-warning" />
                         Score de Risco
                       </Label>
                       <span className="text-sm text-muted-foreground">
@@ -147,7 +147,7 @@ export function AdvancedFilters({
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <Label className="text-sm font-medium flex items-center gap-2">
-                        <Star className="w-4 h-4 text-warning fill-warning" />
+                        <Star aria-hidden="true" className="w-4 h-4 text-warning fill-warning" />
                         Avaliação
                       </Label>
                       <span className="text-sm text-muted-foreground">
@@ -167,7 +167,7 @@ export function AdvancedFilters({
                   {/* Delivery Count */}
                   <div className="space-y-3">
                     <Label className="text-sm font-medium flex items-center gap-2">
-                      <Package className="w-4 h-4 text-primary" />
+                      <Package aria-hidden="true" className="w-4 h-4 text-primary" />
                       Número de Entregas
                     </Label>
                     <div className="flex items-center gap-3">
@@ -218,7 +218,7 @@ export function AdvancedFilters({
                           >
                             <Icon className="w-4 h-4" />
                             {vehicle.label}
-                            {isSelected && <Check className="w-3 h-3" />}
+                            {isSelected && <Check aria-hidden="true" className="w-3 h-3" />}
                           </Button>
                         );
                       })}

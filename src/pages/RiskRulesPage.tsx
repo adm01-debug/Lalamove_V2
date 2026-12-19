@@ -168,7 +168,7 @@ export function RiskRulesPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-full p-6">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <Loader2 aria-hidden="true" className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -177,7 +177,7 @@ export function RiskRulesPage() {
     return (
       <div className="flex items-center justify-center h-full p-6">
         <div className="text-center">
-          <AlertCircle className="w-12 h-12 text-destructive mx-auto mb-4" />
+          <AlertCircle aria-hidden="true" className="w-12 h-12 text-destructive mx-auto mb-4" />
           <p className="text-destructive">Erro ao carregar regras</p>
           <Button variant="outline" className="mt-4" onClick={() => void refetch()}>Tentar novamente</Button>
         </div>
@@ -194,7 +194,7 @@ export function RiskRulesPage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="p-2 rounded-lg bg-primary/20">
-            <Scale className="w-5 h-5 text-primary" />
+            <Scale aria-hidden="true" className="w-5 h-5 text-primary" />
           </div>
           <div>
             <h2 className="text-2xl font-bold text-foreground">Regras de Risco</h2>
@@ -204,7 +204,7 @@ export function RiskRulesPage() {
           </div>
         </div>
         <Button onClick={handleOpenCreate} className="gap-2">
-          <Plus className="w-4 h-4" />
+          <Plus aria-hidden="true" className="w-4 h-4" />
           Nova Regra
         </Button>
       </div>
@@ -214,7 +214,7 @@ export function RiskRulesPage() {
         <Card className="glass-card p-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-primary/20">
-              <Scale className="w-4 h-4 text-primary" />
+              <Scale aria-hidden="true" className="w-4 h-4 text-primary" />
             </div>
             <div>
               <p className="text-2xl font-bold text-foreground">{rules?.length || 0}</p>
@@ -225,7 +225,7 @@ export function RiskRulesPage() {
         <Card className="glass-card p-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-success/20">
-              <CheckCircle2 className="w-4 h-4 text-success" />
+              <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-success" />
             </div>
             <div>
               <p className="text-2xl font-bold text-foreground">{activeRules.length}</p>
@@ -236,7 +236,7 @@ export function RiskRulesPage() {
         <Card className="glass-card p-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-muted/50">
-              <XCircle className="w-4 h-4 text-muted-foreground" />
+              <XCircle aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
             </div>
             <div>
               <p className="text-2xl font-bold text-foreground">{inactiveRules.length}</p>
@@ -250,13 +250,13 @@ export function RiskRulesPage() {
       <div className="space-y-4">
         {rules?.length === 0 ? (
           <Card className="glass-card p-12 text-center">
-            <Scale className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+            <Scale aria-hidden="true" className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-medium text-foreground mb-2">Nenhuma regra configurada</h3>
             <p className="text-sm text-muted-foreground mb-4">
               Crie regras para calcular automaticamente o score de risco dos motoristas
             </p>
             <Button onClick={handleOpenCreate} className="gap-2">
-              <Plus className="w-4 h-4" />
+              <Plus aria-hidden="true" className="w-4 h-4" />
               Criar Primeira Regra
             </Button>
           </Card>
@@ -326,7 +326,7 @@ export function RiskRulesPage() {
                       size="icon"
                       onClick={() => handleOpenEdit(rule)}
                     >
-                      <Pencil className="w-4 h-4" />
+                      <Pencil aria-hidden="true" className="w-4 h-4" />
                     </Button>
                     <Button aria-label="Excluir regra"
                       variant="ghost"
@@ -334,7 +334,7 @@ export function RiskRulesPage() {
                       onClick={() => handleOpenDelete(rule.id)}
                       className="text-destructive hover:text-destructive"
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <Trash2 aria-hidden="true" className="w-4 h-4" />
                     </Button>
                   </div>
                 </div>

@@ -40,7 +40,7 @@ export function CreateIncidentDialog({
       <DialogContent className="bg-background/95 backdrop-blur-xl border-border/50">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center"><Plus className="w-4 h-4 text-primary" /></div>
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center"><Plus aria-hidden="true" className="w-4 h-4 text-primary" /></div>
             Novo Incidente
           </DialogTitle>
           <DialogDescription>Registre um novo incidente de motorista</DialogDescription>
@@ -69,7 +69,7 @@ export function CreateIncidentDialog({
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)} className="bg-background/50 border-border/50">Cancelar</Button>
           <Button onClick={onCreate} disabled={isPending} className="bg-gradient-to-r from-primary to-primary/80 shadow-lg shadow-primary/20">
-            {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Registrar'}
+            {isPending ? <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" /> : 'Registrar'}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -92,7 +92,7 @@ export function ResolveIncidentDialog({ open, onOpenChange, resolutionNotes, onN
       <DialogContent className="bg-background/95 backdrop-blur-xl border-border/50">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-success/20 flex items-center justify-center border border-success/30"><CheckCircle2 className="w-4 h-4 text-success" /></div>
+            <div className="w-8 h-8 rounded-lg bg-success/20 flex items-center justify-center border border-success/30"><CheckCircle2 aria-hidden="true" className="w-4 h-4 text-success" /></div>
             Resolver Incidente
           </DialogTitle>
           <DialogDescription>Adicione notas sobre a resolução</DialogDescription>
@@ -103,7 +103,7 @@ export function ResolveIncidentDialog({ open, onOpenChange, resolutionNotes, onN
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)} className="bg-background/50 border-border/50">Cancelar</Button>
           <Button onClick={onResolve} disabled={isPending} className="bg-gradient-to-r from-success to-success/80 text-success-foreground shadow-lg shadow-success/20">
-            {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Resolver'}
+            {isPending ? <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" /> : 'Resolver'}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -140,7 +140,7 @@ function EditIncidentForm({ incident, onOpenChange, onSave, isPending }: EditInc
       <DialogContent className="bg-background/95 backdrop-blur-xl border-border/50">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center"><Pencil className="w-4 h-4 text-primary" /></div>
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center"><Pencil aria-hidden="true" className="w-4 h-4 text-primary" /></div>
             Editar Incidente
           </DialogTitle>
           <DialogDescription>Corrija o tipo, a severidade ou a descrição</DialogDescription>
@@ -167,7 +167,7 @@ function EditIncidentForm({ incident, onOpenChange, onSave, isPending }: EditInc
             disabled={isPending || !canSave}
             className="bg-gradient-to-r from-primary to-primary/80 shadow-lg shadow-primary/20"
           >
-            {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Salvar'}
+            {isPending ? <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" /> : 'Salvar'}
           </Button>
         </DialogFooter>
       </DialogContent>

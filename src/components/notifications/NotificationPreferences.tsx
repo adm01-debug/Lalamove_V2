@@ -63,7 +63,7 @@ const QuietHoursConfig = () => {
             "p-2 rounded-lg",
             hours.enabled ? "bg-primary/10" : "bg-muted"
           )}>
-            <Moon className={cn(
+            <Moon aria-hidden="true" className={cn(
               "h-5 w-5",
               hours.enabled ? "text-primary" : "text-muted-foreground"
             )} />
@@ -86,7 +86,7 @@ const QuietHoursConfig = () => {
             <div className="p-4 rounded-lg bg-muted/50 space-y-4">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
-                  <Sun className="h-4 w-4 text-warning" />
+                  <Sun aria-hidden="true" className="h-4 w-4 text-warning" />
                   <span className="text-sm">Início</span>
                 </div>
                 <select
@@ -103,7 +103,7 @@ const QuietHoursConfig = () => {
               </div>
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
-                  <Moon className="h-4 w-4 text-info" />
+                  <Moon aria-hidden="true" className="h-4 w-4 text-info" />
                   <span className="text-sm">Fim</span>
                 </div>
                 <select
@@ -196,7 +196,7 @@ export const NotificationPreferences = ({ trigger }: NotificationPreferencesProp
       <SheetTrigger asChild>
         {trigger || (
           <Button variant="outline" size="sm" className="gap-2">
-            <Settings className="h-4 w-4" />
+            <Settings aria-hidden="true" className="h-4 w-4" />
             Preferências
           </Button>
         )}
@@ -204,7 +204,7 @@ export const NotificationPreferences = ({ trigger }: NotificationPreferencesProp
       <SheetContent className="w-full sm:max-w-lg">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
-            <Bell className="h-5 w-5" />
+            <Bell aria-hidden="true" className="h-5 w-5" />
             Preferências de Notificação
           </SheetTitle>
           <SheetDescription>
@@ -216,9 +216,9 @@ export const NotificationPreferences = ({ trigger }: NotificationPreferencesProp
         <div className="flex items-center gap-3 mt-4 p-3 rounded-lg bg-muted/50">
           <div className="flex items-center gap-2">
             {soundEnabled ? (
-              <Volume2 className="h-4 w-4 text-success" />
+              <Volume2 aria-hidden="true" className="h-4 w-4 text-success" />
             ) : (
-              <VolumeX className="h-4 w-4 text-muted-foreground" />
+              <VolumeX aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
             )}
             <span className="text-xs">
               Som {soundEnabled ? 'ligado' : 'mudo'}
@@ -227,9 +227,9 @@ export const NotificationPreferences = ({ trigger }: NotificationPreferencesProp
           <Separator orientation="vertical" className="h-4" />
           <div className="flex items-center gap-2">
             {isPushActive ? (
-              <BellRing className="h-4 w-4 text-success" />
+              <BellRing aria-hidden="true" className="h-4 w-4 text-success" />
             ) : (
-              <BellOff className="h-4 w-4 text-muted-foreground" />
+              <BellOff aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
             )}
             <span className="text-xs">
               Push {isPushActive ? 'ativo' : 'inativo'}
@@ -239,7 +239,7 @@ export const NotificationPreferences = ({ trigger }: NotificationPreferencesProp
             <>
               <Separator orientation="vertical" className="h-4" />
               <div className="flex items-center gap-2">
-                <Moon className="h-4 w-4 text-info" />
+                <Moon aria-hidden="true" className="h-4 w-4 text-info" />
                 <span className="text-xs text-info">Modo silêncio</span>
               </div>
             </>
@@ -249,15 +249,15 @@ export const NotificationPreferences = ({ trigger }: NotificationPreferencesProp
         <Tabs defaultValue="sounds" className="mt-6">
           <TabsList className="grid w-full grid-cols-1 sm:grid-cols-3 h-auto gap-1">
             <TabsTrigger value="sounds" className="gap-1.5">
-              <Volume2 className="h-3.5 w-3.5" />
+              <Volume2 aria-hidden="true" className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Sons</span>
             </TabsTrigger>
             <TabsTrigger value="types" className="gap-1.5">
-              <Bell className="h-3.5 w-3.5" />
+              <Bell aria-hidden="true" className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Tipos</span>
             </TabsTrigger>
             <TabsTrigger value="schedule" className="gap-1.5">
-              <Clock className="h-3.5 w-3.5" />
+              <Clock aria-hidden="true" className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Horário</span>
             </TabsTrigger>
           </TabsList>
