@@ -7,7 +7,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sh
 import { useOverlayRegistrado } from '@/hooks/navegacao';
 import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { BackButton } from '@/components/ui/back-button';
 import { getHighestRole } from '@/lib/roles';
 import { buildVisibleCategories, menuCategories } from '@/components/layout/sidebar-config';
@@ -30,6 +30,8 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
   useOverlayRegistrado(open, () => onOpenChange(false));
   const location = useLocation();
   const [openCategories, setOpenCategories] = useState<string[]>(lerCategoriasAbertas);
+  // UX-106: guarda quem abriu a gaveta (botao do menu) e devolve o foco ao fechar.
+  const gatilhoRef = useRef<HTMLElement | null>(null);
   const { userRoles } = usePermissions();
   const userRole = getHighestRole(userRoles);
   const { unreadAlerts, pendingApprovals, openIncidents, refetchCounts } = useSidebarCounts();
@@ -111,7 +113,20 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="left" className="w-[85vw] max-w-[320px] p-0 bg-background/95 backdrop-blur-xl">
+      <SheetContent
+        side="left"
+        className="w-[85vw] max-w-[320px] p-0 bg-background/95 backdrop-blur-xl"
+        onOpenAutoFocus={() => {
+          gatilhoRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        }}
+        onCloseAutoFocus={(evento) => {
+          const gatilho = gatilhoRef.current;
+          if (gatilho?.isConnected) {
+            evento.preventDefault();
+            gatilho.focus();
+          }
+        }}
+      >
         {/* Header */}
         <SheetHeader className="p-4 border-b border-border/30 relative">
           <div className="flex items-center gap-3">
