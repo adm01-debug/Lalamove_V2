@@ -94,7 +94,15 @@ export function measure(distDir, html) {
     .filter(({ href }) => href.endsWith(".js"))
     .map((item) => {
       const base = item.href.slice(item.href.lastIndexOf("/") + 1, -".js".length);
-      return { nome: base.slice(0, base.lastIndexOf("-")) || base, gzipKB: item.gzipKB };
+      // O hash do rolldown tem 8 caracteres e pode conter `-` (ex.:
+      // `layout-BNrJCr-Q.js`): cortar no ultimo `-` devolvia `layout-BNrJCr` e a
+      // chave `chunk:layout` acusava chunk ausente num build que tinha o chunk.
+      // Sem hash reconhecivel (ex.: `lazy-module.js`) o nome fica inteiro: so tirar
+      // um sufixo de 9 caracteres a esmo renomeava o arquivo e acusava `chunk:lazy`
+      // ausente do mesmo jeito.
+      const hash = /^-[A-Za-z0-9_-]{8}$/u.exec(base.slice(-9));
+      const nome = hash ? base.slice(0, -9) : base;
+      return { nome, gzipKB: item.gzipKB };
     });
   return {
     js,
