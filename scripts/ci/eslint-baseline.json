@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "command": "eslint . --format json",
   "eslintVersion": "10.17.0",
-  "eslintConfigSha256": "445be6380d8087bb9fb39920f816331dea9a96fc2503d5c2f4af9139d0d91e0a",
+  "eslintConfigSha256": "e1b246f0626d8c5a615c534868153be60d952e9b2cb1137fa082511477ac80cf",
   "files": [
     {
       "path": "e2e/deep-link-aba-nova.e2e.ts",
@@ -54,7 +54,7 @@
     },
     {
       "path": "src/__tests__/a11y-estatica.test.ts",
-      "sha256": "1f4d135012128b7e42cce892d963034f4d7e5541528a1781f2d03ad68cc6c93a"
+      "sha256": "deaec9cd4192e7afe352758da72a14592de0f4ccd164637419b91f8a3f13bd83"
     },
     {
       "path": "src/__tests__/a11y-landmarks.test.ts",
@@ -86,7 +86,7 @@
     },
     {
       "path": "src/__tests__/nav-escala-zoom.test.ts",
-      "sha256": "1422dd1b3d5f429e4cddb6f5d00946a3feec16909738e2fe822259cbef4272b4"
+      "sha256": "db9c915274521bbf8def63837e39bb4658a70f6e2acec50c56ef419ad8d718fb"
     },
     {
       "path": "src/__tests__/perf-img-lazy.test.ts",
@@ -106,15 +106,15 @@
     },
     {
       "path": "src/components/auth/MFAVerify.tsx",
-      "sha256": "a294d3ba005f1905c893a3006dc7058220a1a36559b5aaad2d8a08933024b972"
+      "sha256": "c617424679fd3c82a7f15ab236761e0bc4f4efc231058437561b92bd74cd0eed"
     },
     {
       "path": "src/components/auth/PasskeySettings.tsx",
-      "sha256": "4ea3caa24e21acdc42223393e685b2a7a3b9f3ceb2c70979c5101871c50a6565"
+      "sha256": "800e02f8949aabfb1dffd3e1b4c76d41e554be81d7275eb79f305c82c18498d1"
     },
     {
       "path": "src/components/auth/PasswordStrengthIndicator.tsx",
-      "sha256": "8045dc682b655abf6aac61e83c1e51e43cc2c0c51c151be6e2fa3cd81c261675"
+      "sha256": "7ffb5de9df730bf0715ce534541aa6110a4d8435930224f4b285a14f3e106ebf"
     },
     {
       "path": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
@@ -122,19 +122,19 @@
     },
     {
       "path": "src/components/CommandPaletteEnhanced.tsx",
-      "sha256": "3c73be83e6c7a9f77fcfc5134a932ce10a81ec08e19540cbf05a54fb1988dc8e"
+      "sha256": "b95c2bf33c6f6de1a3e920c87398a7bf30fc0f838cf49259d46800ca8ddc9b36"
     },
     {
       "path": "src/components/drivers/AdvancedFilters.tsx",
-      "sha256": "3fa54dd708c6f5fde0115e8a393517c6f8fbb5f788774a129514120a9c1395bd"
+      "sha256": "31b83631168664b056d56c5104acef7a487b2ed3578a0c64b89cbf8a25e15b7f"
     },
     {
       "path": "src/components/ErrorBoundary.tsx",
-      "sha256": "49ea7c7d48e0eefd2e39433ca964adffcc47bfd7ec96314b37e5a3472fd0e73f"
+      "sha256": "0bd6440c07af27c73a289aa46fa1bdf69022056e4820d25e6db97591eb4e0680"
     },
     {
       "path": "src/components/lalamove/UapiStatementPanel.tsx",
-      "sha256": "7ce4e0602f7a8441491f5cd733122a2f5859caef05a7e90120120875c3409fa9"
+      "sha256": "f3bb54127380df65acabf0cfe959b4ac2e0b5f22e1b6a88e38e53e653a903750"
     },
     {
       "path": "src/components/layout/__tests__/etapa-108-header-dividido.test.tsx",
@@ -142,7 +142,7 @@
     },
     {
       "path": "src/components/layout/__tests__/Header.tablet.test.tsx",
-      "sha256": "0a84d98a398fb527fef8ae1b8ff4921c4a96e8455aed0e4849885c140799e736"
+      "sha256": "3ed72322646621338d653a4406c63f9ea95a47abb7d1d564e917f21b6b40eb40"
     },
     {
       "path": "src/components/layout/__tests__/MobileBottomNav.contraste.test.ts",
@@ -170,15 +170,15 @@
     },
     {
       "path": "src/components/map/GeoHeatmap.tsx",
-      "sha256": "7f0d765f6a5bda86f174223e077580b0925a3c58316c210809214c59ccebd289"
+      "sha256": "2a797d3fb159840fd3f594d501f3e702efc8955198500996f10e8ebe05afd623"
     },
     {
       "path": "src/components/map/Google3DCanvas.tsx",
-      "sha256": "f6f7e195260c0624d0236214151775fbfd08e1ef005aac8d313873bd95859d6e"
+      "sha256": "423f5af3893588d19da72954d0c41add5757400a8c5373641118c4853a0ab8b0"
     },
     {
       "path": "src/components/map/GoogleMapsCanvas.tsx",
-      "sha256": "125cd117b1f3a054be1da25a7be11f20c3c05ffae963ff6e203e6876c4694339"
+      "sha256": "f706758843d9e234eb17306c9e164309c5b742faf6ec46514ce932f41ee6cb07"
     },
     {
       "path": "src/components/map/hooks/useMapAlerts.ts",
@@ -202,7 +202,7 @@
     },
     {
       "path": "src/components/map/MapSettingsPanel.tsx",
-      "sha256": "07073749dbcef27cb9f7bd30831ccaf7bcf3738b60e30eefc13bed7474e60b9a"
+      "sha256": "4c841d9be128de5dca95ebede96dc502e03aa91812ac230cc106804c448230a4"
     },
     {
       "path": "src/components/map/OrderTrackingMap.tsx",
@@ -210,7 +210,7 @@
     },
     {
       "path": "src/components/orders/AddressAutocomplete.tsx",
-      "sha256": "1c3914be57f1f008d779c890a51df990e078036900a1874536f8fa340b638ba0"
+      "sha256": "0f14e376ef64e11543a0a427f415cb85bb9cfe5259a771255de14a11a8f63a69"
     },
     {
       "path": "src/components/orders/csvImport.test.ts",
@@ -234,11 +234,11 @@
     },
     {
       "path": "src/components/pwa/OfflineIndicator.tsx",
-      "sha256": "d0bd86fd2e05e796a3416a943801f713626d40acb745004bedc12b35cd4e679f"
+      "sha256": "bcc66e420061a20e41ffa65403ea8e4ca9340f94d64bd8b1047a302279ff66b5"
     },
     {
       "path": "src/components/ui/activity-timeline.tsx",
-      "sha256": "792bad01f9b55652723b35e8a0fa24da702512a6095049a14337544541cad9cd"
+      "sha256": "9eb22d4a8172699216e88f6586d24a7bb44de0bce0a1257f63c0ff134e652e40"
     },
     {
       "path": "src/components/ui/badge.tsx",
@@ -246,7 +246,7 @@
     },
     {
       "path": "src/components/ui/button.tsx",
-      "sha256": "d0154971fb9f9db5031df52faa2f1688f37b99e80c0c07c586299b481df6eb4f"
+      "sha256": "d0cb0eb77330d61305b9930d66be7b976b6b8c8d190d4616883265b0b0bc7678"
     },
     {
       "path": "src/components/ui/card.tsx",
@@ -254,7 +254,7 @@
     },
     {
       "path": "src/components/ui/contextual-hints.tsx",
-      "sha256": "a35593a3c582bdd7219a70a6bc216aa0b13b85514df7e61d8d3b0ba6c27714cc"
+      "sha256": "e1d97666364c84aec745176e5e935069124d471d67f59f0785037a4f7dd82d36"
     },
     {
       "path": "src/components/ui/data-refresh-indicator.tsx",
@@ -266,7 +266,7 @@
     },
     {
       "path": "src/components/ui/keyboard-shortcuts-help.tsx",
-      "sha256": "1e4482b5286d54d8b2b5ba06a3991f7ce1bee17c0bd9650d535e054da8e6a2e5"
+      "sha256": "a867e788bebc8b1b40e213d33239bc8bf6d8ddd07d5c67da50b11afc2a400127"
     },
     {
       "path": "src/components/ui/motion.tsx",
@@ -274,11 +274,11 @@
     },
     {
       "path": "src/components/ui/pull-to-refresh.tsx",
-      "sha256": "5f067ce33ab0758dee46cf79469e9b6e7d726dcc6cf74b7ba883bae9feab08c5"
+      "sha256": "3bfb61b30b0d7f65c34c09676bbf6df501e24745434eeb64b15b4fa7dcd81282"
     },
     {
       "path": "src/components/ui/smart-breadcrumbs.tsx",
-      "sha256": "2fd558db4533e522dd62c0cef943a5ac56562c91d8538f01ac3032a9482be656"
+      "sha256": "f6d995f0944993dabf92fa2fc18b963f1c57b4d45f88f3b62f835f8758812ca4"
     },
     {
       "path": "src/components/ui/sonner.tsx",
@@ -290,7 +290,7 @@
     },
     {
       "path": "src/components/ui/timeline-item.tsx",
-      "sha256": "c5c44f317ba471f0b7a37f0761c148f4aaf6481b199ed0c8b8dc4ff869887355"
+      "sha256": "18c41c2ae9eb04a0e4fbf7f6f9e897370e309eeaf5e42b191dfff6c7acef8541"
     },
     {
       "path": "src/components/ui/toggle.tsx",
@@ -298,7 +298,7 @@
     },
     {
       "path": "src/components/ui/undo-toast.tsx",
-      "sha256": "f23a8e73488323d09295eacecda76d3c73f1ced37624e1febd0d544154977da2"
+      "sha256": "6dca6dc922bafbcbc7a96d48c9a3272dbd31173817ec387e0ab373732f38e677"
     },
     {
       "path": "src/contracts/fixtures.test.ts",
@@ -346,7 +346,7 @@
     },
     {
       "path": "src/hooks/useAchievementsSystem.tsx",
-      "sha256": "30fadc8657a9814b9fe8bf8e95b410936773b9d76811cdd9b5bbc2990a031e1b"
+      "sha256": "0bd1094dd01c48f6ec7b8bebf2c1f9cc1585a59fc26e53666b56c7061646df14"
     },
     {
       "path": "src/hooks/useAdvancedReports.ts",
@@ -354,7 +354,7 @@
     },
     {
       "path": "src/hooks/useAlertSettings.ts",
-      "sha256": "0278a09b7b40ef430d52e1cbbdbd49331a2c705fdf8a58dd2d3e8efa24fa5c31"
+      "sha256": "197941e0fb6113dfbdf589d55490a5e3db72b394f25974295631584845198aa2"
     },
     {
       "path": "src/hooks/useAuth.tsx",
@@ -398,7 +398,7 @@
     },
     {
       "path": "src/hooks/useServiceWorker.ts",
-      "sha256": "de3f27d2c0cbd14ef93be55c1b51fbb87d617f0a8d6b71dc269f2f58094bde06"
+      "sha256": "07c5995fdcbb548197858c8a3ad1cf6aefa5e4cc95a5cbf5d99253b2e5aaaecb"
     },
     {
       "path": "src/hooks/useSLOAvailability.test.ts",
@@ -470,11 +470,11 @@
     },
     {
       "path": "src/pages/AlertsPage.tsx",
-      "sha256": "8f7e6b2f99cf772757c37e248e76619ffc132525bdb5e92449cdc9a860d9f0d9"
+      "sha256": "ae237310cbb5ff55d6efe0d8401c28c0b5e0da6f9c4156539cb48cdac6c45bad"
     },
     {
       "path": "src/pages/AuthPage.tsx",
-      "sha256": "14c1e788306c4a60dff0f7d05a2c2f2f41d2184eea66a4a4eb342df06af2be37"
+      "sha256": "c5022fdbfe289c40e90eb651c5a386ef877c802f2c19af801e06f50c8f6c6a28"
     },
     {
       "path": "src/pages/camada-servicos.test.ts",
@@ -490,7 +490,7 @@
     },
     {
       "path": "src/pages/IncidentsPage.tsx",
-      "sha256": "1bc189ba18461204483c50ae42dd77a7d25746b15657043b1f101ab468a5c6a6"
+      "sha256": "f7e8bf5ec89b2b098d2a1ace6d7dcc188a8a22f85ad8b6af9977422aeb69b597"
     },
     {
       "path": "src/pages/mapsSettings/__tests__/constantes.test.ts",
@@ -498,23 +498,23 @@
     },
     {
       "path": "src/pages/orders/OrderCard.tsx",
-      "sha256": "2520c523a48057b5874b6e144b6c92bd332c7287bca5e859fa4e45b13a47bb38"
+      "sha256": "1813c00672272236cabdb6da4b401976b04f1e405aae139d2b8ebb31ee0b7b69"
     },
     {
       "path": "src/pages/OrdersPage.tsx",
-      "sha256": "ed1c332fbd0ebafe09b5d3ea4979af27a49aa72eabf7b86467b233ad97206484"
+      "sha256": "729477ed2f6e3f194356f0d4a580ad2cec522033d45419f460a2fc7ecd129e47"
     },
     {
       "path": "src/pages/PerformanceDashboardPage.tsx",
-      "sha256": "849f2592723c8ae405849eb6b6d7e06934418240f4d71cb9223b06de964cf568"
+      "sha256": "e4e024db79d687806061fe3ec28c96b3bd107cb649800ed20b24fac1d18f8d9e"
     },
     {
       "path": "src/pages/ProfilePage.tsx",
-      "sha256": "31c59430b3f5bd4b062487a8dc782df6f87bf5e224f00f80574305324f95d12c"
+      "sha256": "87fc6832263b0a52f589bada6577e98bb179c3ea036f3905833049eeb6b402dc"
     },
     {
       "path": "src/pages/RateLimitDashboardPage.tsx",
-      "sha256": "da375c9355d84fcf9df783bd6a49de3a9f80072ced8ad816421b4ab89c7fe741"
+      "sha256": "c291a692c5108bee59d8cbfae1bedcdc057eec5400db56a420143f3b92dadc96"
     },
     {
       "path": "src/pages/reports/useReportData.ts",
@@ -522,15 +522,15 @@
     },
     {
       "path": "src/pages/ResetPasswordPage.tsx",
-      "sha256": "dddb523857a0638205f777a2d03dccf520352e79e18a2d481e12dd596dda1802"
+      "sha256": "46d75662076b3fd2ce482bc1d09338f84d2a6fdd04572ef51eb42ba8eeeaae5f"
     },
     {
       "path": "src/pages/RiskRulesPage.dialogs.tsx",
-      "sha256": "76229341bc58a6d9e294283ef66f60269235131f4a0b7cfce83ad567236404cd"
+      "sha256": "a309931e2878f7ff052cda62ab4f7b7dec47c1cf065ca500bb5b4e67871a8b01"
     },
     {
       "path": "src/pages/WebhooksPage.tsx",
-      "sha256": "47db117d49767101647895a4ac06cdef809e6fecd81b6e567dc93b044d1485d5"
+      "sha256": "7bf88f830ca8214b70eee21af7fe066f7dfc08c29e6023c4356d3e6e8db436ac"
     },
     {
       "path": "src/routes/__tests__/inventario-rotas.test.ts",
@@ -550,11 +550,11 @@
     },
     {
       "path": "vite.config.ts",
-      "sha256": "82f859d453cc6ae6715b54b8150e8f0c367319530884d15bd6567df4ef85c6c9"
+      "sha256": "36b8ed79e73d854dfb1ad6aecb8dd8ee03b3140ecbaaf18738278871cf25fe85"
     },
     {
       "path": "vitest.config.ts",
-      "sha256": "cde856a50b72555eaa2c1fc18d1789da28ea4c06cdb087fb4d1e158fee247bf3"
+      "sha256": "b0693e9a94756aa92dfb42667bb35bbf8dd3e813e7e74eee6448440bd86a073c"
     }
   ],
   "issues": [
@@ -784,6 +784,20 @@
     },
     {
       "file": "src/__tests__/a11y-estatica.test.ts",
+      "line": 109,
+      "column": 18,
+      "endLine": 109,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "9d93bc868154690e27ee320f99d6ebc3c6e781ac5460b61dd6ace80a8ba7a51c",
+      "lineHash": "a454eb59e902fb5fe44d034d92a099432064f69d8758fa0d9f81a7226462aaeb",
+      "contextHash": "d38d3d569228b7cc218edcf838cb050c83219971dc5eda9d2480a6e26ce53937"
+    },
+    {
+      "file": "src/__tests__/a11y-estatica.test.ts",
       "line": 14,
       "column": 10,
       "endLine": 14,
@@ -808,13 +822,13 @@
       "message": "Found statSync from package \"node:fs\" with non literal argument at index 0",
       "spanHash": "25b5c899725f1c1f6bbdea2ce15aca65eb5b3e231ca33d7122d241760e903727",
       "lineHash": "b6c1e912abee55b2f4f7964e6297540656169aa61890ce45b76d98361ebb566c",
-      "contextHash": "087a6acd3da71da2d77bdc8af48e83bb8160389c521f329f84cb95b98db81a3a"
+      "contextHash": "c0501a0e0b0b33c50ea7cdbe1503f0d1cb846281e9c2935693696684ec772420"
     },
     {
       "file": "src/__tests__/a11y-estatica.test.ts",
-      "line": 23,
+      "line": 25,
       "column": 22,
-      "endLine": 23,
+      "endLine": 25,
       "endColumn": 51,
       "severity": 1,
       "ruleId": "security/detect-non-literal-fs-filename",
@@ -826,9 +840,9 @@
     },
     {
       "file": "src/__tests__/a11y-estatica.test.ts",
-      "line": 43,
+      "line": 45,
       "column": 24,
-      "endLine": 43,
+      "endLine": 45,
       "endColumn": 53,
       "severity": 1,
       "ruleId": "security/detect-non-literal-fs-filename",
@@ -840,9 +854,9 @@
     },
     {
       "file": "src/__tests__/a11y-estatica.test.ts",
-      "line": 44,
+      "line": 46,
       "column": 36,
-      "endLine": 44,
+      "endLine": 46,
       "endColumn": 71,
       "severity": 1,
       "ruleId": "security/detect-unsafe-regex",
@@ -854,9 +868,9 @@
     },
     {
       "file": "src/__tests__/a11y-estatica.test.ts",
-      "line": 65,
+      "line": 97,
       "column": 24,
-      "endLine": 65,
+      "endLine": 97,
       "endColumn": 53,
       "severity": 1,
       "ruleId": "security/detect-non-literal-fs-filename",
@@ -865,20 +879,6 @@
       "spanHash": "0ec5d4ed58c660c4f264ed73ee9b7502d82bcc5e099be474c8cad68cca6404bf",
       "lineHash": "722d5ccd432b37697237305453ce494315e226385756bac66e9103624a78ae4c",
       "contextHash": "41bb6fd26c4ed428f35140a1eb134edf2d9781770973a9bbcbb0b7c7c13f5210"
-    },
-    {
-      "file": "src/__tests__/a11y-estatica.test.ts",
-      "line": 77,
-      "column": 18,
-      "endLine": 77,
-      "endColumn": 73,
-      "severity": 1,
-      "ruleId": "security/detect-non-literal-fs-filename",
-      "messageId": null,
-      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
-      "spanHash": "9d93bc868154690e27ee320f99d6ebc3c6e781ac5460b61dd6ace80a8ba7a51c",
-      "lineHash": "a454eb59e902fb5fe44d034d92a099432064f69d8758fa0d9f81a7226462aaeb",
-      "contextHash": "d38d3d569228b7cc218edcf838cb050c83219971dc5eda9d2480a6e26ce53937"
     },
     {
       "file": "src/__tests__/a11y-landmarks.test.ts",
@@ -2002,9 +2002,9 @@
     },
     {
       "file": "src/components/ui/button.tsx",
-      "line": 86,
+      "line": 91,
       "column": 18,
-      "endLine": 86,
+      "endLine": 91,
       "endColumn": 32,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -2898,14 +2898,14 @@
     },
     {
       "file": "src/hooks/useAlertSettings.ts",
-      "line": 180,
+      "line": 185,
       "column": 5,
-      "endLine": 180,
+      "endLine": 185,
       "endColumn": 18,
       "severity": 1,
       "ruleId": "react-hooks/set-state-in-effect",
       "messageId": null,
-      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useAlertSettings.ts:180:5 178 | 179 | useEffect(() => { > 180 | fetchSettings(); | ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 181 | }, []); 182 | 183 | return { settings, loading, saving, hasChanges, saveSettings, updateSetting, resetToDefaults };",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useAlertSettings.ts:185:5 183 | 184 | useEffect(() => { > 185 | fetchSettings(); | ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 186 | }, []); 187 | 188 | return { settings, loading, saving, hasChanges, saveSettings, updateSetting, resetToDefaults };",
       "spanHash": "09042d9420c1a71122601e4eeb0e2420f379d8c7d7b4a314742488bd6705647d",
       "lineHash": "c555ea21ba76e5abaa0c04b01aa9048001b3274bf2813d626f90a2d5ddd75307",
       "contextHash": "f3911745fb209e696aebf4174aadd7bd79347e0065924a1bfb09863abd2f081e"
@@ -3164,23 +3164,23 @@
     },
     {
       "file": "src/hooks/useServiceWorker.ts",
-      "line": 110,
+      "line": 113,
       "column": 36,
-      "endLine": 110,
+      "endLine": 113,
       "endColumn": 55,
       "severity": 1,
       "ruleId": "react-hooks/immutability",
       "messageId": null,
-      "message": "Error: Cannot access variable before it is declared `updateServiceWorker` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/hooks/useServiceWorker.ts:110:36 108 | action: { 109 | label: 'Atualizar', > 110 | onClick: () => updateServiceWorker(), | ^^^^^^^^^^^^^^^^^^^ `updateServiceWorker` accessed before it is declared 111 | }, 112 | duration: 10000, 113 | }); <ROOT>/src/hooks/useServiceWorker.ts:182:3 180 | 181 | // Update service worker > 182 | const updateServiceWorker = useCallback(() => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 183 | if (!waitingWorker) return; | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 184 | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 185 | waitingWorker.postMessage({ type: 'SKIP_WAITING' }); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 186 | }, [waitingWorker]); | ^^^^^^^^^^^^^^^^^^^^^^^ `updateServiceWorker` is declared here 187 | 188 | // Reload a aplicação quando um novo service worker assumir o controle. 189 | // Registrado uma única vez (e limpo no unmount) para não acumular listeners.",
+      "message": "Error: Cannot access variable before it is declared `updateServiceWorker` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/hooks/useServiceWorker.ts:113:36 111 | action: { 112 | label: 'Atualizar', > 113 | onClick: () => updateServiceWorker(), | ^^^^^^^^^^^^^^^^^^^ `updateServiceWorker` accessed before it is declared 114 | }, 115 | duration: 10000, 116 | }); <ROOT>/src/hooks/useServiceWorker.ts:185:3 183 | 184 | // Update service worker > 185 | const updateServiceWorker = useCallback(() => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 186 | if (!waitingWorker) return; | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 187 | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 188 | waitingWorker.postMessage({ type: 'SKIP_WAITING' }); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 189 | }, [waitingWorker]); | ^^^^^^^^^^^^^^^^^^^^^^^ `updateServiceWorker` is declared here 190 | 191 | // Reload a aplicação quando um novo service worker assumir o controle. 192 | // Registrado uma única vez (e limpo no unmount) para não acumular listeners.",
       "spanHash": "51a13894a9c21b651f5adbcf20b6550a0a07a247971cc7d4ee2a2c692902e626",
       "lineHash": "3f24d8b9120d308c4740812f719aeaee928e6216b90b6836b22f78c21de5ee71",
       "contextHash": "2e61bcf59cdb62ddbaadd6a7e4c1a50316e84f2143a7b4f105b665d8ed4e7d1a"
     },
     {
       "file": "src/hooks/useServiceWorker.ts",
-      "line": 153,
+      "line": 156,
       "column": 6,
-      "endLine": 153,
+      "endLine": 156,
       "endColumn": 25,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -3192,14 +3192,14 @@
     },
     {
       "file": "src/hooks/useServiceWorker.ts",
-      "line": 182,
+      "line": 185,
       "column": 43,
-      "endLine": 186,
+      "endLine": 189,
       "endColumn": 4,
       "severity": 1,
       "ruleId": "react-hooks/preserve-manual-memoization",
       "messageId": null,
-      "message": "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This value was memoized in source but not in compilation output. <ROOT>/src/hooks/useServiceWorker.ts:182:43 180 | 181 | // Update service worker > 182 | const updateServiceWorker = useCallback(() => { | ^^^^^^^ > 183 | if (!waitingWorker) return; | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 184 | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 185 | waitingWorker.postMessage({ type: 'SKIP_WAITING' }); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 186 | }, [waitingWorker]); | ^^^^ Could not preserve existing memoization 187 | 188 | // Reload a aplicação quando um novo service worker assumir o controle. 189 | // Registrado uma única vez (e limpo no unmount) para não acumular listeners.",
+      "message": "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This value was memoized in source but not in compilation output. <ROOT>/src/hooks/useServiceWorker.ts:185:43 183 | 184 | // Update service worker > 185 | const updateServiceWorker = useCallback(() => { | ^^^^^^^ > 186 | if (!waitingWorker) return; | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 187 | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 188 | waitingWorker.postMessage({ type: 'SKIP_WAITING' }); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 189 | }, [waitingWorker]); | ^^^^ Could not preserve existing memoization 190 | 191 | // Reload a aplicação quando um novo service worker assumir o controle. 192 | // Registrado uma única vez (e limpo no unmount) para não acumular listeners.",
       "spanHash": "ee23cee0f61ee1697f13539614f8ed1e969d2fb456debf54929d10d9e68751e3",
       "lineHash": "141ca94067ce6c09bd9a09942f32cb4833b54289a0141c9438980bd9de175675",
       "contextHash": "565f2cd12f4a9dc54177ab09d81390f5e2d0f0ba1803547fee51766f29848a9a"
