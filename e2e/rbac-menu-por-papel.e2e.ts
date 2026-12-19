@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { abrirFluxo, exigirAcesso, type PapelSintetico } from './helpers/fluxo';
 
 /**
- * Item 678 (UX-186, etapa 186): RBAC x navegacao por papel.
+ * Etapa 186 do plano de navegacao (UX-186): RBAC x navegacao por papel.
  *
  * Cada papel abre o app com o menu recortado pela mesma regra do Sidebar
  * (`buildVisibleCategories` sobre `user_roles`) e percorre todos os links que
@@ -90,7 +90,8 @@ test.describe('RBAC x navegacao por papel (etapa 186)', () => {
           `rota ${href} nao terminou de montar para ${caso.papel}`,
         ).toHaveCount(0, { timeout: 30_000 });
         await expect(page).not.toHaveURL(/\/unauthorized/);
-        expect(new URL(page.url()).pathname, `${caso.papel} -> ${href}`).toBe(esperado);        await expect(
+        expect(new URL(page.url()).pathname, `${caso.papel} -> ${href}`).toBe(esperado);
+        await expect(
           page.locator('h1[data-titulo-da-rota]'),
           `cabecalho da rota ${href} ausente para ${caso.papel}`,
         ).toBeVisible();
