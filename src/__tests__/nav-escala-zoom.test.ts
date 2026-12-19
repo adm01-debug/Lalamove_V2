@@ -36,4 +36,15 @@ describe('navegacao escala com fonte ampliada (UX-111)', () => {
     expect(fonte).toContain('leading-tight');
     expect(fonte).not.toMatch(/text-xs mt-0\.5 font-medium truncate/);
   });
+
+  // Item 494: `break-words` sozinho num bloco que pode encolher ate 0px quebra
+  // letra a letra (cabecalho de 717px no desktop). O bloco do titulo precisa de
+  // largura minima, senao a coluna volta a sumir.
+  it('o bloco do titulo tem largura minima para nao colapsar', () => {
+    const fonte = ler('components/layout/Header.tsx');
+    const bloco = fonte.match(/<div className="(min-w-\[[^\]]+\][^"]*)">\s*\n\s*<h1/);
+    expect(bloco).not.toBeNull();
+    expect(bloco![1]).toMatch(/min-w-\[\d+rem\]/);
+    expect(bloco![1]).toMatch(/max-w-/);
+  });
 });

@@ -87,7 +87,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
             )}
           <div className="flex items-center gap-2 md:gap-3 min-w-0 animate-fade-in">
             {/* UX-089: sem ícone decorativo ao lado do título */}
-            <div className="min-w-0">
+            <div className="min-w-[12rem] max-w-[45%] md:max-w-[40%] 2xl:max-w-[35%]">
               <h1
                 data-titulo-da-rota
                 tabIndex={-1}
@@ -142,10 +142,10 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
           </DropdownMenu>
 
           {/* Language Selector - compacto em tablet, completo em desktop largo */}
-          <div className="hidden md:block xl:hidden">
+          <div className="hidden md:block min-[1700px]:hidden">
             <LanguageSelector variant="compact" />
           </div>
-          <div className="hidden xl:block">
+          <div className="hidden min-[1700px]:block">
             <LanguageSelector />
           </div>
 
