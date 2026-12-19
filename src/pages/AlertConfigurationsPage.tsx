@@ -56,6 +56,10 @@ const ALL_ALERT_TYPES: { value: string; label: string }[] = [
   { value: 'SUPPLIER_DELAY_NOTICE', label: 'Aviso de atraso ao fornecedor' },
   { value: 'MISSING_POD', label: 'POD não anexado' },
   { value: 'GEO_BUDGET_WARNING', label: 'Orçamento geo próximo do limite' },
+  // Etapa 181: alerta semanal de regressao de navegacao (cron
+  // navegacao-alerta-regressao). Sem esta linha o dono nao consegue apontar o
+  // WhatsApp que recebe o aviso.
+  { value: 'NAVIGATION_REGRESSION', label: 'Regressão de navegação (Voltar / tela sem saída)' },
 ];
 
 function LoadingSkeleton() {

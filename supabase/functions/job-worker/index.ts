@@ -267,6 +267,8 @@ export const ALERT_TYPES: ReadonlySet<string> = new Set([
   // job de canal termina em `payload.type ausente ou invalido` e o aviso nunca sai —
   // a tela liga o canal em `alert_configurations` e a entrega falha em silencio.
   'OPERATOR_ATTENTION', 'DRIVER_OPT_OUT',
+  // Etapa 181 (UX-181, migration 20261219120010): alerta semanal de regressão de navegação.
+  'NAVIGATION_REGRESSION',
   'MESSAGING_BUDGET_WARNING', 'MESSAGING_BUDGET_EXCEEDED', 'MESSAGING_FAILURE_RATE',
   'MESSAGING_CALLBACK_STUCK', 'MESSAGING_CHANNEL_DOWN',
 ]);
