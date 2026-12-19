@@ -78,6 +78,19 @@ test("soma gzip dos chunks iniciais e compara com o budget", () => {
   assert.match(failures[2], /total-assets: .* > budget 20 KB/u);
 });
 
+test("teto por chunk nomeado reprova acima do limite e falha se o chunk sumir", () => {
+  const dir = fixture(4);
+  const result = measure(dir, html);
+  // `lazy-module.js` (sem hash) vira o chunk nomeado que sobra depois do ultimo
+  // `-`: `lazy`. O hash tem o mesmo separador (ex.: `layout-BNrJCr-Q`).
+  assert.ok(result.chunks.some((item) => item.nome === "lazy"));
+  assert.deepEqual(evaluate(result, { "chunk:lazy": { maxKB: 9 } }), []);
+  const [acima] = evaluate(result, { "chunk:lazy": { maxKB: 5 } });
+  assert.match(acima, /chunk:lazy: .* KB gzip > budget 5 KB/u);
+  const [ausente] = evaluate(result, { "chunk:inexistente": { maxKB: 100 } });
+  assert.match(ausente, /chunk:inexistente: chunk nao existe no build/u);
+});
+
 test("main falha com exit 1 acima do budget e 0 dentro dele", () => {
   const dir = fixture(4);
   writeFileSync(path.join(dir, "budget-ok.json"), JSON.stringify({ budgets: { "initial-js": { maxKB: 50 } } }));
@@ -140,6 +153,11 @@ test("se o orcamento existir, o teto de initial-js e numerico e o gate reprova a
       .some((falha) => falha.startsWith("initial-js:"));
   assert.equal(reprovaInitialJs(teto), false, "limite exato deveria passar");
   assert.equal(reprovaInitialJs(teto + 0.1), true, "limite+0,1 KB gzip deveria reprovar");
+});
+
+test("resultado sem lista de chunks nao derruba a guarda com TypeError", () => {
+  const budgets = { "initial-js": { maxKB: 9999 }, "chunk:layout": { maxKB: 101.4 } };
+  assert.deepEqual(evaluate({ jsKB: 100, cssKB: 0, largestChunkKB: 0, totalAssetsKB: 0 }, budgets), []);
 });
 
 test("--update-budget grava o MEDIDO como teto (sem folga inventada)", () => {

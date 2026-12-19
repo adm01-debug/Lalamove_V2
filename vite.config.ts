@@ -72,6 +72,15 @@ export default defineConfig(({ mode }) => ({
             { name: 'charts', test: /[\\/]node_modules[\\/](recharts|d3-[a-z]+|victory-vendor)[\\/]/ },
             { name: 'motion', test: /[\\/]node_modules[\\/]framer-motion[\\/]/ },
             { name: 'supabase', test: /[\\/]node_modules[\\/]@supabase[\\/]/ },
+            // Item 238 (UX-193): menu, cabecalho e barra inferior num pedaco proprio
+            // para a navegacao ter teto de tamanho (chave `layout` do
+            // performance-budget.json). Medido na #1618: 346,7 KB / 103,6 KB gzip.
+            // So `src/components/layout` entra: o AppLayout importa quase todo o app,
+            // entao o pedaco e o grafo do AppLayout, nao um subconjunto de telas.
+            // `src/routes.ts` fica de fora de proposito: o App.tsx importa a mesma
+            // lista, e duas entradas num grupo `test`-based duplicam o modulo em vez
+            // de compartilhar.
+            { name: 'layout', test: /[\\/]src[\\/]components[\\/]layout[\\/]/ },
             // `xlsx`/`jspdf` NAO tem grupo proprio de proposito: um grupo nomeado
             // que carrega `__vite__mapDeps` (todo chunk que faz import() interno,
             // como o xlsx com html2canvas) fazia o rolldown jogar o
