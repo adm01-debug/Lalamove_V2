@@ -1,0 +1,6469 @@
+openapi: 3.1.0
+info:
+  title: Lalamove Guardian — API das Edge Functions
+  version: 1.0.0
+  description: |-
+    Contrato de payload das Edge Functions do Lalamove V2, gerado automaticamente a partir de `supabase/functions/_shared/schemas.ts` (`CONTRACT_REGISTRY`) e `_shared/describe.ts` (`zodToJsonSchema`). Nao edite a mao: altere os esquemas Zod e rode `deno run --allow-read --allow-env --allow-write scripts/contratos/gerar-openapi.ts`.
+    
+    Cada Edge Function e chamada em `POST /functions/v1/<nome>` com JSON. Versoes suportadas: v1, v2; padrao `v1`, recomendada `v2`. A versao vem do header `x-contract-version` ou das queries `v`/`version`.
+    
+    Erro de validacao responde 422 no formato unico (`ContractValidationError`). Edges com corpo opcional aceitam `{}`.
+    
+    `GET /functions/v1/<nome>?contract=schema` esta documentado nas edges cujo `index.ts` chama `contractSchemaResponse` (30 de 33); ainda sem a rota: passkey-register, sms-callback, web-vitals.
+    
+    Autenticacao varia por Edge Function (JWT de usuario, `service_role`, assinatura HMAC de webhook ou rota publica de descoberta); ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`.
+    
+    Edges fora do `CONTRACT_REGISTRY` nao aceitam payload de negocio (webhooks de corpo livre, cron sem corpo, retorno OAuth) e ficam fora desta especificacao.
+servers:
+  - url: https://{projectRef}.supabase.co
+    description: Projeto Supabase do Lalamove V2
+    variables:
+      projectRef:
+        default: project-ref
+        description: ref do projeto Supabase (SUPABASE_URL)
+tags:
+  - name: edge-functions
+    description: Chamada das Edge Functions com contrato de payload
+  - name: descoberta
+    description: Rota publica GET ?contract=schema
+paths:
+  /functions/v1/bitrix24-process-queue:
+    get:
+      operationId: bitrix24-process-queue__schema
+      summary: Descobre o contrato de bitrix24-process-queue (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: bitrix24-process-queue__post
+      summary: Envia payload para a Edge Function bitrix24-process-queue
+      description: "Recebe o payload da Edge Function `bitrix24-process-queue` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo opcional: `{}` e valido. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/bitrix24-process-queue_v1"
+                - $ref: "#/components/schemas/bitrix24-process-queue_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/bitrix24-spa-sync:
+    get:
+      operationId: bitrix24-spa-sync__schema
+      summary: Descobre o contrato de bitrix24-spa-sync (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: bitrix24-spa-sync__post
+      summary: Envia payload para a Edge Function bitrix24-spa-sync
+      description: "Recebe o payload da Edge Function `bitrix24-spa-sync` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/bitrix24-spa-sync_v1"
+                - $ref: "#/components/schemas/bitrix24-spa-sync_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/bitrix24-sync:
+    get:
+      operationId: bitrix24-sync__schema
+      summary: Descobre o contrato de bitrix24-sync (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: bitrix24-sync__post
+      summary: Envia payload para a Edge Function bitrix24-sync
+      description: "Recebe o payload da Edge Function `bitrix24-sync` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/bitrix24-sync_v1"
+                - $ref: "#/components/schemas/bitrix24-sync_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/check-driver-alerts:
+    get:
+      operationId: check-driver-alerts__schema
+      summary: Descobre o contrato de check-driver-alerts (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: check-driver-alerts__post
+      summary: Envia payload para a Edge Function check-driver-alerts
+      description: "Recebe o payload da Edge Function `check-driver-alerts` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo opcional: `{}` e valido. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/check-driver-alerts_v1"
+                - $ref: "#/components/schemas/check-driver-alerts_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/check-external-api:
+    get:
+      operationId: check-external-api__schema
+      summary: Descobre o contrato de check-external-api (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: check-external-api__post
+      summary: Envia payload para a Edge Function check-external-api
+      description: "Recebe o payload da Edge Function `check-external-api` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/check-external-api_v1"
+                - $ref: "#/components/schemas/check-external-api_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/escalate-alerts:
+    get:
+      operationId: escalate-alerts__schema
+      summary: Descobre o contrato de escalate-alerts (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: escalate-alerts__post
+      summary: Envia payload para a Edge Function escalate-alerts
+      description: "Recebe o payload da Edge Function `escalate-alerts` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo opcional: `{}` e valido. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/escalate-alerts_v1"
+                - $ref: "#/components/schemas/escalate-alerts_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/evaluate-driver:
+    get:
+      operationId: evaluate-driver__schema
+      summary: Descobre o contrato de evaluate-driver (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: evaluate-driver__post
+      summary: Envia payload para a Edge Function evaluate-driver
+      description: "Recebe o payload da Edge Function `evaluate-driver` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/evaluate-driver_v1"
+                - $ref: "#/components/schemas/evaluate-driver_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/external-companies:
+    get:
+      operationId: external-companies__schema
+      summary: Descobre o contrato de external-companies (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: external-companies__post
+      summary: Envia payload para a Edge Function external-companies
+      description: "Recebe o payload da Edge Function `external-companies` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/external-companies_v1"
+                - $ref: "#/components/schemas/external-companies_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/external-db-bridge:
+    get:
+      operationId: external-db-bridge__schema
+      summary: Descobre o contrato de external-db-bridge (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: external-db-bridge__post
+      summary: Envia payload para a Edge Function external-db-bridge
+      description: "Recebe o payload da Edge Function `external-db-bridge` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/external-db-bridge_v1"
+                - $ref: "#/components/schemas/external-db-bridge_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/geo-admin:
+    get:
+      operationId: geo-admin__schema
+      summary: Descobre o contrato de geo-admin (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: geo-admin__post
+      summary: Envia payload para a Edge Function geo-admin
+      description: "Recebe o payload da Edge Function `geo-admin` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/geo-admin_v1"
+                - $ref: "#/components/schemas/geo-admin_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/geo-gateway:
+    get:
+      operationId: geo-gateway__schema
+      summary: Descobre o contrato de geo-gateway (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: geo-gateway__post
+      summary: Envia payload para a Edge Function geo-gateway
+      description: "Recebe o payload da Edge Function `geo-gateway` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/geo-gateway_v1"
+                - $ref: "#/components/schemas/geo-gateway_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/get-mapbox-token:
+    get:
+      operationId: get-mapbox-token__schema
+      summary: Descobre o contrato de get-mapbox-token (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: get-mapbox-token__post
+      summary: Envia payload para a Edge Function get-mapbox-token
+      description: "Recebe o payload da Edge Function `get-mapbox-token` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo opcional: `{}` e valido. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/get-mapbox-token_v1"
+                - $ref: "#/components/schemas/get-mapbox-token_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/job-worker:
+    get:
+      operationId: job-worker__schema
+      summary: Descobre o contrato de job-worker (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: job-worker__post
+      summary: Envia payload para a Edge Function job-worker
+      description: "Recebe o payload da Edge Function `job-worker` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/job-worker_v1"
+                - $ref: "#/components/schemas/job-worker_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/lalamove-api:
+    get:
+      operationId: lalamove-api__schema
+      summary: Descobre o contrato de lalamove-api (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: lalamove-api__post
+      summary: Envia payload para a Edge Function lalamove-api
+      description: "Recebe o payload da Edge Function `lalamove-api` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/lalamove-api_v1"
+                - $ref: "#/components/schemas/lalamove-api_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/lalamove-gateway:
+    get:
+      operationId: lalamove-gateway__schema
+      summary: Descobre o contrato de lalamove-gateway (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: lalamove-gateway__post
+      summary: Envia payload para a Edge Function lalamove-gateway
+      description: "Recebe o payload da Edge Function `lalamove-gateway` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/lalamove-gateway_v1"
+                - $ref: "#/components/schemas/lalamove-gateway_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/lalamove-token-refresh:
+    get:
+      operationId: lalamove-token-refresh__schema
+      summary: Descobre o contrato de lalamove-token-refresh (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: lalamove-token-refresh__post
+      summary: Envia payload para a Edge Function lalamove-token-refresh
+      description: "Recebe o payload da Edge Function `lalamove-token-refresh` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo opcional: `{}` e valido. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/lalamove-token-refresh_v1"
+                - $ref: "#/components/schemas/lalamove-token-refresh_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/lalamove-uapi:
+    get:
+      operationId: lalamove-uapi__schema
+      summary: Descobre o contrato de lalamove-uapi (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: lalamove-uapi__post
+      summary: Envia payload para a Edge Function lalamove-uapi
+      description: "Recebe o payload da Edge Function `lalamove-uapi` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/lalamove-uapi_v1"
+                - $ref: "#/components/schemas/lalamove-uapi_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/lalamove-webhook:
+    get:
+      operationId: lalamove-webhook__schema
+      summary: Descobre o contrato de lalamove-webhook (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: lalamove-webhook__post
+      summary: Envia payload para a Edge Function lalamove-webhook
+      description: "Recebe o payload da Edge Function `lalamove-webhook` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/lalamove-webhook_v1"
+                - $ref: "#/components/schemas/lalamove-webhook_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/llm-wh:
+    get:
+      operationId: llm-wh__schema
+      summary: Descobre o contrato de llm-wh (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: llm-wh__post
+      summary: Envia payload para a Edge Function llm-wh
+      description: "Recebe o payload da Edge Function `llm-wh` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo opcional: `{}` e valido. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/llm-wh_v1"
+                - $ref: "#/components/schemas/llm-wh_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/login-guard:
+    get:
+      operationId: login-guard__schema
+      summary: Descobre o contrato de login-guard (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: login-guard__post
+      summary: Envia payload para a Edge Function login-guard
+      description: "Recebe o payload da Edge Function `login-guard` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/login-guard_v1"
+                - $ref: "#/components/schemas/login-guard_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/mcp-query:
+    get:
+      operationId: mcp-query__schema
+      summary: Descobre o contrato de mcp-query (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: mcp-query__post
+      summary: Envia payload para a Edge Function mcp-query
+      description: "Recebe o payload da Edge Function `mcp-query` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/mcp-query_v1"
+                - $ref: "#/components/schemas/mcp-query_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/new-device-alert:
+    get:
+      operationId: new-device-alert__schema
+      summary: Descobre o contrato de new-device-alert (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: new-device-alert__post
+      summary: Envia payload para a Edge Function new-device-alert
+      description: "Recebe o payload da Edge Function `new-device-alert` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/new-device-alert_v1"
+                - $ref: "#/components/schemas/new-device-alert_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/passkey-login:
+    get:
+      operationId: passkey-login__schema
+      summary: Descobre o contrato de passkey-login (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: passkey-login__post
+      summary: Envia payload para a Edge Function passkey-login
+      description: "Recebe o payload da Edge Function `passkey-login` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/passkey-login_v1"
+                - $ref: "#/components/schemas/passkey-login_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/passkey-register:
+    post:
+      operationId: passkey-register__post
+      summary: Envia payload para a Edge Function passkey-register
+      description: "Recebe o payload da Edge Function `passkey-register` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/passkey-register_v1"
+                - $ref: "#/components/schemas/passkey-register_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/password-reset-request:
+    get:
+      operationId: password-reset-request__schema
+      summary: Descobre o contrato de password-reset-request (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: password-reset-request__post
+      summary: Envia payload para a Edge Function password-reset-request
+      description: "Recebe o payload da Edge Function `password-reset-request` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/password-reset-request_v1"
+                - $ref: "#/components/schemas/password-reset-request_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/rotate-tokens:
+    get:
+      operationId: rotate-tokens__schema
+      summary: Descobre o contrato de rotate-tokens (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: rotate-tokens__post
+      summary: Envia payload para a Edge Function rotate-tokens
+      description: "Recebe o payload da Edge Function `rotate-tokens` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo opcional: `{}` e valido. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/rotate-tokens_v1"
+                - $ref: "#/components/schemas/rotate-tokens_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/route-analyzer:
+    get:
+      operationId: route-analyzer__schema
+      summary: Descobre o contrato de route-analyzer (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: route-analyzer__post
+      summary: Envia payload para a Edge Function route-analyzer
+      description: "Recebe o payload da Edge Function `route-analyzer` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/route-analyzer_v1"
+                - $ref: "#/components/schemas/route-analyzer_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/send-manual-message:
+    get:
+      operationId: send-manual-message__schema
+      summary: Descobre o contrato de send-manual-message (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: send-manual-message__post
+      summary: Envia payload para a Edge Function send-manual-message
+      description: "Recebe o payload da Edge Function `send-manual-message` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/send-manual-message_v1"
+                - $ref: "#/components/schemas/send-manual-message_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/send-notification:
+    get:
+      operationId: send-notification__schema
+      summary: Descobre o contrato de send-notification (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: send-notification__post
+      summary: Envia payload para a Edge Function send-notification
+      description: "Recebe o payload da Edge Function `send-notification` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/send-notification_v1"
+                - $ref: "#/components/schemas/send-notification_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/simulate-driver-movement:
+    get:
+      operationId: simulate-driver-movement__schema
+      summary: Descobre o contrato de simulate-driver-movement (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: simulate-driver-movement__post
+      summary: Envia payload para a Edge Function simulate-driver-movement
+      description: "Recebe o payload da Edge Function `simulate-driver-movement` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo opcional: `{}` e valido. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/simulate-driver-movement_v1"
+                - $ref: "#/components/schemas/simulate-driver-movement_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/sms-callback:
+    post:
+      operationId: sms-callback__post
+      summary: Envia payload para a Edge Function sms-callback
+      description: "Recebe o payload da Edge Function `sms-callback` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo opcional: `{}` e valido. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/sms-callback_v1"
+                - $ref: "#/components/schemas/sms-callback_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/test-notification:
+    get:
+      operationId: test-notification__schema
+      summary: Descobre o contrato de test-notification (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: test-notification__post
+      summary: Envia payload para a Edge Function test-notification
+      description: "Recebe o payload da Edge Function `test-notification` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/test-notification_v1"
+                - $ref: "#/components/schemas/test-notification_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/web-vitals:
+    post:
+      operationId: web-vitals__post
+      summary: Envia payload para a Edge Function web-vitals
+      description: "Recebe o payload da Edge Function `web-vitals` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/web-vitals_v1"
+                - $ref: "#/components/schemas/web-vitals_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+components:
+  parameters:
+    ContractVersionHeader:
+      name: x-contract-version
+      in: header
+      required: false
+      description: Versao do contrato (`v1` ou `v2`; aceita `1`, `V2` etc. de forma tolerante). Tem precedencia sobre a query.
+      schema:
+        type: string
+        enum:
+          - v1
+          - v2
+        default: v1
+    ContractVersionQueryV:
+      name: v
+      in: query
+      required: false
+      description: Alias de `x-contract-version` na query string.
+      schema:
+        type: string
+        enum:
+          - v1
+          - v2
+        default: v1
+    ContractVersionQueryVersion:
+      name: version
+      in: query
+      required: false
+      description: Alias de `x-contract-version` na query string (equivalente a `v`).
+      schema:
+        type: string
+        enum:
+          - v1
+          - v2
+        default: v1
+  schemas:
+    ContractValidationError:
+      type: object
+      description: Formato unico de erro da camada de contrato (HTTP 422).
+      required:
+        - error
+        - meta
+      properties:
+        error:
+          type: object
+          required:
+            - code
+            - message
+            - fields
+          properties:
+            code:
+              type: string
+              description: VALIDATION_FAILED, INVALID_JSON, UNSUPPORTED_VERSION, UNAUTHORIZED, RATE_LIMITED, GEO_BUDGET_EXCEEDED, FORBIDDEN, INVALID_REQUEST ou INTERNAL_ERROR.
+            message:
+              type: string
+            fields:
+              type: array
+              items:
+                type: object
+                required:
+                  - field
+                  - message
+                  - code
+                properties:
+                  field:
+                    type: string
+                  message:
+                    type: string
+                  code:
+                    type: string
+        meta:
+          type: object
+          required:
+            - contractVersion
+            - timestamp
+          properties:
+            contractVersion:
+              type: string
+              enum:
+                - v1
+                - v2
+            timestamp:
+              type: string
+              format: date-time
+            deprecation:
+              type: object
+              description: Presente somente quando a versao usada esta descontinuada.
+              properties:
+                version:
+                  type: string
+                  enum:
+                    - v1
+                    - v2
+                deprecated:
+                  type: boolean
+                message:
+                  type: string
+                sunsetDate:
+                  type: string
+                recommendedVersion:
+                  type: string
+                  enum:
+                    - v1
+                    - v2
+                migrationGuide:
+                  type: string
+    ContractDescription:
+      type: object
+      description: Resposta de GET /functions/v1/<edge>?contract=schema.
+      required:
+        - contract
+        - default
+        - recommended
+        - supported
+        - deprecated
+        - versions
+        - migrationGuide
+      properties:
+        contract:
+          type: string
+        default:
+          type: string
+          enum:
+            - v1
+            - v2
+        recommended:
+          type: string
+          enum:
+            - v1
+            - v2
+        supported:
+          type: array
+          items:
+            type: string
+            enum:
+              - v1
+              - v2
+        deprecated:
+          type: array
+          items:
+            type: string
+            enum:
+              - v1
+              - v2
+        versions:
+          type: object
+          additionalProperties:
+            type: object
+            required:
+              - deprecated
+              - sunsetDate
+              - jsonSchema
+            properties:
+              deprecated:
+                type: boolean
+              sunsetDate:
+                type:
+                  - string
+                  - "null"
+              jsonSchema:
+                type: object
+                additionalProperties: true
+        migrationGuide:
+          type: string
+    UnknownContractError:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - code
+            - message
+            - fields
+          properties:
+            code:
+              type: string
+              const: UNKNOWN_CONTRACT
+            message:
+              type: string
+            fields:
+              type: array
+              items:
+                type: string
+    bitrix24-process-queue_v1:
+      type: object
+      properties:
+        time:
+          type: string
+      required:
+        - time
+    bitrix24-process-queue_v2:
+      type: object
+      properties:
+        time:
+          type: string
+      required:
+        - time
+    bitrix24-spa-sync_v1:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: sync_order
+            orderId:
+              type: string
+              rules:
+                - uuid
+            status:
+              type: string
+              rules:
+                - min 1
+                - max 40
+          required:
+            - action
+            - orderId
+        - type: object
+          properties:
+            action:
+              const: preview_order
+            orderId:
+              type: string
+              rules:
+                - uuid
+            status:
+              type: string
+              rules:
+                - min 1
+                - max 40
+          required:
+            - action
+            - orderId
+        - type: object
+          properties:
+            action:
+              const: activity
+            orderId:
+              type: string
+              rules:
+                - uuid
+            messageId:
+              type: string
+              rules:
+                - uuid
+          required:
+            - action
+            - orderId
+            - messageId
+    bitrix24-spa-sync_v2:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: sync_order
+            orderId:
+              type: string
+              rules:
+                - uuid
+            status:
+              type: string
+              rules:
+                - min 1
+                - max 40
+          required:
+            - action
+            - orderId
+        - type: object
+          properties:
+            action:
+              const: preview_order
+            orderId:
+              type: string
+              rules:
+                - uuid
+            status:
+              type: string
+              rules:
+                - min 1
+                - max 40
+          required:
+            - action
+            - orderId
+        - type: object
+          properties:
+            action:
+              const: activity
+            orderId:
+              type: string
+              rules:
+                - uuid
+            messageId:
+              type: string
+              rules:
+                - uuid
+          required:
+            - action
+            - orderId
+            - messageId
+    bitrix24-sync_v1:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: get_auth_url
+            domain:
+              type: string
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: oauth_callback
+            code:
+              type: string
+              rules:
+                - min 1
+            domain:
+              type: string
+          required:
+            - action
+            - code
+        - type: object
+          properties:
+            action:
+              const: refresh_token
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: sync_order
+            orderId:
+              type: string
+              rules:
+                - uuid
+            dealId:
+              anyOf:
+                - type: string
+                - type: number
+          required:
+            - action
+            - orderId
+            - dealId
+        - type: object
+          properties:
+            action:
+              const: get_connection_status
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: get_deals
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: disconnect
+          required:
+            - action
+    bitrix24-sync_v2:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: get_auth_url
+            domain:
+              type: string
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: oauth_callback
+            code:
+              type: string
+              rules:
+                - min 1
+            domain:
+              type: string
+          required:
+            - action
+            - code
+        - type: object
+          properties:
+            action:
+              const: refresh_token
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: sync_order
+            orderId:
+              type: string
+              rules:
+                - uuid
+            dealId:
+              anyOf:
+                - type: string
+                - type: number
+          required:
+            - action
+            - orderId
+            - dealId
+        - type: object
+          properties:
+            action:
+              const: get_connection_status
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: get_deals
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: disconnect
+          required:
+            - action
+    check-driver-alerts_v1:
+      type: object
+      properties:
+        time:
+          type: string
+      required:
+        - time
+    check-driver-alerts_v2:
+      type: object
+      properties:
+        time:
+          type: string
+      required:
+        - time
+    check-external-api_v1:
+      type: object
+      properties:
+        service:
+          type: string
+          rules:
+            - min 1
+      required:
+        - service
+    check-external-api_v2:
+      type: object
+      properties:
+        service:
+          type: string
+          rules:
+            - min 1
+      required:
+        - service
+    escalate-alerts_v1:
+      type: object
+      properties:
+        time:
+          type: string
+      required:
+        - time
+    escalate-alerts_v2:
+      type: object
+      properties:
+        time:
+          type: string
+      required:
+        - time
+    evaluate-driver_v1:
+      type: object
+      properties:
+        driverId:
+          type: string
+          rules:
+            - min 1
+        orderId:
+          type: string
+          rules:
+            - uuid
+        triggeredBy:
+          type: string
+          enum:
+            - WEBHOOK
+            - MANUAL
+            - SYSTEM
+        driverName:
+          type: string
+        totalDeliveries:
+          type: number
+          rules:
+            - min 0
+        completedDeliveries:
+          type: number
+          rules:
+            - min 0
+        failedDeliveries:
+          type: number
+          rules:
+            - min 0
+        cancelledDeliveries:
+          type: number
+          rules:
+            - min 0
+        avgDelayMinutes:
+          type: number
+        rating:
+          type: number
+          rules:
+            - min 0
+            - max 5
+      required:
+        - driverId
+        - orderId
+        - driverName
+        - totalDeliveries
+        - completedDeliveries
+        - failedDeliveries
+        - cancelledDeliveries
+        - avgDelayMinutes
+        - rating
+    evaluate-driver_v2:
+      type: object
+      properties:
+        driverId:
+          type: string
+          rules:
+            - min 1
+        orderId:
+          type: string
+          rules:
+            - uuid
+        triggeredBy:
+          type: string
+          enum:
+            - WEBHOOK
+            - MANUAL
+            - SYSTEM
+        driverName:
+          type: string
+        totalDeliveries:
+          type: number
+          rules:
+            - min 0
+        completedDeliveries:
+          type: number
+          rules:
+            - min 0
+        failedDeliveries:
+          type: number
+          rules:
+            - min 0
+        cancelledDeliveries:
+          type: number
+          rules:
+            - min 0
+        avgDelayMinutes:
+          type: number
+        rating:
+          type: number
+          rules:
+            - min 0
+            - max 5
+        windowDays:
+          type: number
+          rules:
+            - min 0
+            - max 365
+            - inteiro
+      required:
+        - driverId
+        - orderId
+        - driverName
+        - totalDeliveries
+        - completedDeliveries
+        - failedDeliveries
+        - cancelledDeliveries
+        - avgDelayMinutes
+        - rating
+    external-companies_v1:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: list
+            table:
+              type: string
+              enum:
+                - companies
+                - customers
+                - suppliers
+                - carriers
+                - contacts
+                - supplier_branches
+                - employees
+            search:
+              type: string
+            limit:
+              type: number
+              rules:
+                - min 0
+                - max 200
+                - inteiro
+            offset:
+              type: number
+              rules:
+                - min 0
+                - inteiro
+          required:
+            - action
+            - search
+        - type: object
+          properties:
+            action:
+              const: get
+            table:
+              type: string
+              enum:
+                - companies
+                - customers
+                - suppliers
+                - carriers
+                - contacts
+                - supplier_branches
+                - employees
+            id:
+              anyOf:
+                - type: string
+                - type: number
+          required:
+            - action
+            - id
+        - type: object
+          properties:
+            action:
+              const: search_address
+            search:
+              type: string
+            limit:
+              type: number
+              rules:
+                - min 0
+                - max 200
+                - inteiro
+          required:
+            - action
+            - search
+        - type: object
+          properties:
+            action:
+              const: stats
+          required:
+            - action
+    external-companies_v2:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: list
+            table:
+              type: string
+              enum:
+                - companies
+                - customers
+                - suppliers
+                - carriers
+                - contacts
+                - supplier_branches
+                - employees
+            search:
+              type: string
+            limit:
+              type: number
+              rules:
+                - min 0
+                - max 200
+                - inteiro
+            offset:
+              type: number
+              rules:
+                - min 0
+                - inteiro
+          required:
+            - action
+            - search
+        - type: object
+          properties:
+            action:
+              const: get
+            table:
+              type: string
+              enum:
+                - companies
+                - customers
+                - suppliers
+                - carriers
+                - contacts
+                - supplier_branches
+                - employees
+            id:
+              anyOf:
+                - type: string
+                - type: number
+          required:
+            - action
+            - id
+        - type: object
+          properties:
+            action:
+              const: search_address
+            search:
+              type: string
+            limit:
+              type: number
+              rules:
+                - min 0
+                - max 200
+                - inteiro
+          required:
+            - action
+            - search
+        - type: object
+          properties:
+            action:
+              const: stats
+          required:
+            - action
+    external-db-bridge_v1:
+      discriminator:
+        propertyName: operation
+      oneOf:
+        - type: object
+          properties:
+            operation:
+              const: select
+            table:
+              type: string
+              rules:
+                - min 1
+            select:
+              type: string
+            filters:
+              type: object
+              additionalProperties: {}
+            order:
+              type: object
+              properties:
+                column:
+                  type: string
+                  rules:
+                    - min 1
+                ascending:
+                  type: boolean
+              required:
+                - column
+            limit:
+              type: number
+              rules:
+                - min 0
+                - inteiro
+            offset:
+              type: number
+              rules:
+                - min 0
+                - inteiro
+            count_mode:
+              type: string
+              enum:
+                - exact
+                - planned
+                - estimated
+          required:
+            - operation
+            - table
+        - type: object
+          properties:
+            operation:
+              const: insert
+            table:
+              type: string
+              rules:
+                - min 1
+            body:
+              anyOf:
+                - type: object
+                  additionalProperties: {}
+                - type: array
+                  items:
+                    type: object
+                    additionalProperties: {}
+          required:
+            - operation
+            - table
+        - type: object
+          properties:
+            operation:
+              const: update
+            table:
+              type: string
+              rules:
+                - min 1
+            filters:
+              type: object
+              additionalProperties: {}
+            body:
+              type: object
+              additionalProperties: {}
+          required:
+            - operation
+            - table
+            - filters
+        - type: object
+          properties:
+            operation:
+              const: delete
+            table:
+              type: string
+              rules:
+                - min 1
+            filters:
+              type: object
+              additionalProperties: {}
+          required:
+            - operation
+            - table
+            - filters
+        - type: object
+          properties:
+            operation:
+              const: rpc
+            rpc_name:
+              type: string
+              rules:
+                - min 1
+            body:
+              type: object
+              additionalProperties: {}
+            table:
+              type: string
+          required:
+            - operation
+            - rpc_name
+    external-db-bridge_v2:
+      discriminator:
+        propertyName: operation
+      oneOf:
+        - type: object
+          properties:
+            operation:
+              const: select
+            table:
+              type: string
+              rules:
+                - min 1
+            select:
+              type: string
+            filters:
+              type: object
+              additionalProperties: {}
+            order:
+              type: object
+              properties:
+                column:
+                  type: string
+                  rules:
+                    - min 1
+                ascending:
+                  type: boolean
+              required:
+                - column
+            limit:
+              type: number
+              rules:
+                - min 0
+                - inteiro
+            offset:
+              type: number
+              rules:
+                - min 0
+                - inteiro
+            count_mode:
+              type: string
+              enum:
+                - exact
+                - planned
+                - estimated
+          required:
+            - operation
+            - table
+        - type: object
+          properties:
+            operation:
+              const: insert
+            table:
+              type: string
+              rules:
+                - min 1
+            body:
+              anyOf:
+                - type: object
+                  additionalProperties: {}
+                - type: array
+                  items:
+                    type: object
+                    additionalProperties: {}
+          required:
+            - operation
+            - table
+        - type: object
+          properties:
+            operation:
+              const: update
+            table:
+              type: string
+              rules:
+                - min 1
+            filters:
+              type: object
+              additionalProperties: {}
+            body:
+              type: object
+              additionalProperties: {}
+          required:
+            - operation
+            - table
+            - filters
+        - type: object
+          properties:
+            operation:
+              const: delete
+            table:
+              type: string
+              rules:
+                - min 1
+            filters:
+              type: object
+              additionalProperties: {}
+          required:
+            - operation
+            - table
+            - filters
+        - type: object
+          properties:
+            operation:
+              const: rpc
+            rpc_name:
+              type: string
+              rules:
+                - min 1
+            body:
+              type: object
+              additionalProperties: {}
+            table:
+              type: string
+          required:
+            - operation
+            - rpc_name
+    geo-admin_v1:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: rotate-mapbox-token
+            note:
+              type: string
+              rules:
+                - min 1
+                - max 200
+            dry_run:
+              type: boolean
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: revoke-mapbox-token
+            token_id:
+              type: string
+          required:
+            - action
+            - token_id
+    geo-admin_v2:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: rotate-mapbox-token
+            note:
+              type: string
+              rules:
+                - min 1
+                - max 200
+            dry_run:
+              type: boolean
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: revoke-mapbox-token
+            token_id:
+              type: string
+          required:
+            - action
+            - token_id
+    geo-gateway_v1:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: provider-status
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: count-map-load
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+            - provider
+        - type: object
+          properties:
+            action:
+              const: autocomplete
+            input:
+              type: string
+              rules:
+                - min 1
+                - max 256
+            session_token:
+              type: string
+              rules:
+                - min 8
+                - max 64
+            bias:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  rules:
+                    - min -90
+                    - max 90
+                lng:
+                  type: number
+                  rules:
+                    - min -180
+                    - max 180
+                radius_m:
+                  type: number
+                  rules:
+                    - min 0
+                    - max 200000
+                    - inteiro
+              required:
+                - lat
+                - lng
+            country:
+              type: string
+            language:
+              type: string
+              rules:
+                - min 2
+                - max 5
+            limit:
+              type: number
+              rules:
+                - min 1
+                - max 10
+                - inteiro
+            mode:
+              type: string
+              enum:
+                - searchbox
+                - geocoding
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+            - input
+        - type: object
+          properties:
+            action:
+              const: place-details
+            place_id:
+              type: string
+              rules:
+                - min 3
+                - max 1024
+            session_token:
+              type: string
+              rules:
+                - min 8
+                - max 64
+            mode:
+              type: string
+              enum:
+                - searchbox
+                - geocoding
+            address:
+              type: string
+              rules:
+                - min 3
+                - max 300
+            country:
+              type: string
+            language:
+              type: string
+              rules:
+                - min 2
+                - max 5
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+            - place_id
+        - type: object
+          properties:
+            action:
+              const: geocode
+            address:
+              type: string
+              rules:
+                - min 3
+                - max 300
+            structured:
+              type: object
+              properties:
+                address_line1:
+                  type: string
+                  rules:
+                    - max 200
+                postal_code:
+                  type: string
+                  rules:
+                    - max 20
+                city:
+                  type: string
+                  rules:
+                    - max 100
+                state:
+                  type: string
+                  rules:
+                    - max 100
+                country:
+                  type: string
+            bias:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  rules:
+                    - min -90
+                    - max 90
+                lng:
+                  type: number
+                  rules:
+                    - min -180
+                    - max 180
+                radius_m:
+                  type: number
+                  rules:
+                    - min 0
+                    - max 200000
+                    - inteiro
+              required:
+                - lat
+                - lng
+            country:
+              type: string
+            language:
+              type: string
+              rules:
+                - min 2
+                - max 5
+            limit:
+              type: number
+              rules:
+                - min 1
+                - max 10
+                - inteiro
+            persist:
+              type: boolean
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: geocode-batch
+            queries:
+              type: array
+              items:
+                type: object
+                properties:
+                  address:
+                    type: string
+                    rules:
+                      - min 3
+                      - max 300
+                  structured:
+                    type: object
+                    properties:
+                      address_line1:
+                        type: string
+                        rules:
+                          - max 200
+                      postal_code:
+                        type: string
+                        rules:
+                          - max 20
+                      city:
+                        type: string
+                        rules:
+                          - max 100
+                      state:
+                        type: string
+                        rules:
+                          - max 100
+                      country:
+                        type: string
+                  bias:
+                    type: object
+                    properties:
+                      lat:
+                        type: number
+                        rules:
+                          - min -90
+                          - max 90
+                      lng:
+                        type: number
+                        rules:
+                          - min -180
+                          - max 180
+                      radius_m:
+                        type: number
+                        rules:
+                          - min 0
+                          - max 200000
+                          - inteiro
+                    required:
+                      - lat
+                      - lng
+                  country:
+                    type: string
+                  language:
+                    type: string
+                    rules:
+                      - min 2
+                      - max 5
+                  limit:
+                    type: number
+                    rules:
+                      - min 1
+                      - max 10
+                      - inteiro
+            persist:
+              type: boolean
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+            - queries
+        - type: object
+          properties:
+            action:
+              const: reverse
+            lat:
+              type: number
+              rules:
+                - min -90
+                - max 90
+            lng:
+              type: number
+              rules:
+                - min -180
+                - max 180
+            language:
+              type: string
+              rules:
+                - min 2
+                - max 5
+            persist:
+              type: boolean
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+            - lat
+            - lng
+        - type: object
+          properties:
+            action:
+              const: route
+            origin:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  rules:
+                    - min -90
+                    - max 90
+                lng:
+                  type: number
+                  rules:
+                    - min -180
+                    - max 180
+              required:
+                - lat
+                - lng
+            destination:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  rules:
+                    - min -90
+                    - max 90
+                lng:
+                  type: number
+                  rules:
+                    - min -180
+                    - max 180
+              required:
+                - lat
+                - lng
+            waypoints:
+              type: array
+              items:
+                type: object
+                properties:
+                  lat:
+                    type: number
+                    rules:
+                      - min -90
+                      - max 90
+                  lng:
+                    type: number
+                    rules:
+                      - min -180
+                      - max 180
+                required:
+                  - lat
+                  - lng
+            profile:
+              type: string
+              enum:
+                - driving-traffic
+                - driving
+                - walking
+                - cycling
+            traffic:
+              type: boolean
+            alternatives:
+              type: boolean
+            language:
+              type: string
+              rules:
+                - min 2
+                - max 5
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+            - origin
+            - destination
+        - type: object
+          properties:
+            action:
+              const: matrix
+            origins:
+              type: array
+              items:
+                type: object
+                properties:
+                  lat:
+                    type: number
+                    rules:
+                      - min -90
+                      - max 90
+                  lng:
+                    type: number
+                    rules:
+                      - min -180
+                      - max 180
+                required:
+                  - lat
+                  - lng
+            destinations:
+              type: array
+              items:
+                type: object
+                properties:
+                  lat:
+                    type: number
+                    rules:
+                      - min -90
+                      - max 90
+                  lng:
+                    type: number
+                    rules:
+                      - min -180
+                      - max 180
+                required:
+                  - lat
+                  - lng
+            profile:
+              type: string
+              enum:
+                - driving-traffic
+                - driving
+                - walking
+                - cycling
+            traffic:
+              type: boolean
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+            - origins
+            - destinations
+        - type: object
+          properties:
+            action:
+              const: static
+            width:
+              type: number
+              rules:
+                - min 100
+                - max 1280
+                - inteiro
+            height:
+              type: number
+              rules:
+                - min 100
+                - max 1280
+                - inteiro
+            markers:
+              type: array
+              items:
+                type: object
+                properties:
+                  lat:
+                    type: number
+                    rules:
+                      - min -90
+                      - max 90
+                  lng:
+                    type: number
+                    rules:
+                      - min -180
+                      - max 180
+                  color:
+                    type: string
+                    rules:
+                      - max 7
+                  label:
+                    type: string
+                    rules:
+                      - max 10
+                required:
+                  - lat
+                  - lng
+            path:
+              type: array
+              items:
+                type: object
+                properties:
+                  lat:
+                    type: number
+                    rules:
+                      - min -90
+                      - max 90
+                  lng:
+                    type: number
+                    rules:
+                      - min -180
+                      - max 180
+                required:
+                  - lat
+                  - lng
+            center:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  rules:
+                    - min -90
+                    - max 90
+                lng:
+                  type: number
+                  rules:
+                    - min -180
+                    - max 180
+              required:
+                - lat
+                - lng
+            zoom:
+              type: number
+              rules:
+                - min 1
+                - max 20
+            style:
+              type: string
+              rules:
+                - max 60
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: snap
+            points:
+              type: array
+              items:
+                type: object
+                properties:
+                  lat:
+                    type: number
+                    rules:
+                      - min -90
+                      - max 90
+                  lng:
+                    type: number
+                    rules:
+                      - min -180
+                      - max 180
+                required:
+                  - lat
+                  - lng
+            timestamps:
+              type: array
+              items:
+                type: number
+            radius_m:
+              type: number
+              rules:
+                - min 1
+                - max 50
+                - inteiro
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+            - points
+        - type: object
+          properties:
+            action:
+              const: isochrone
+            lat:
+              type: number
+            lng:
+              type: number
+          required:
+            - action
+            - lat
+            - lng
+        - type: object
+          properties:
+            action:
+              const: optimization
+            coordinates:
+              type: array
+              items:
+                type: array
+                items:
+                  type: number
+          required:
+            - action
+            - coordinates
+        - type: object
+          properties:
+            action:
+              const: tilequery
+            lat:
+              type: number
+            lng:
+              type: number
+          required:
+            - action
+            - lat
+            - lng
+    geo-gateway_v2:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: provider-status
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: count-map-load
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+            - provider
+        - type: object
+          properties:
+            action:
+              const: autocomplete
+            input:
+              type: string
+              rules:
+                - min 1
+                - max 256
+            session_token:
+              type: string
+              rules:
+                - min 8
+                - max 64
+            bias:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  rules:
+                    - min -90
+                    - max 90
+                lng:
+                  type: number
+                  rules:
+                    - min -180
+                    - max 180
+                radius_m:
+                  type: number
+                  rules:
+                    - min 0
+                    - max 200000
+                    - inteiro
+              required:
+                - lat
+                - lng
+            country:
+              type: string
+            language:
+              type: string
+              rules:
+                - min 2
+                - max 5
+            limit:
+              type: number
+              rules:
+                - min 1
+                - max 10
+                - inteiro
+            mode:
+              type: string
+              enum:
+                - searchbox
+                - geocoding
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+            - input
+        - type: object
+          properties:
+            action:
+              const: place-details
+            place_id:
+              type: string
+              rules:
+                - min 3
+                - max 1024
+            session_token:
+              type: string
+              rules:
+                - min 8
+                - max 64
+            mode:
+              type: string
+              enum:
+                - searchbox
+                - geocoding
+            address:
+              type: string
+              rules:
+                - min 3
+                - max 300
+            country:
+              type: string
+            language:
+              type: string
+              rules:
+                - min 2
+                - max 5
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+            - place_id
+        - type: object
+          properties:
+            action:
+              const: geocode
+            address:
+              type: string
+              rules:
+                - min 3
+                - max 300
+            structured:
+              type: object
+              properties:
+                address_line1:
+                  type: string
+                  rules:
+                    - max 200
+                postal_code:
+                  type: string
+                  rules:
+                    - max 20
+                city:
+                  type: string
+                  rules:
+                    - max 100
+                state:
+                  type: string
+                  rules:
+                    - max 100
+                country:
+                  type: string
+            bias:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  rules:
+                    - min -90
+                    - max 90
+                lng:
+                  type: number
+                  rules:
+                    - min -180
+                    - max 180
+                radius_m:
+                  type: number
+                  rules:
+                    - min 0
+                    - max 200000
+                    - inteiro
+              required:
+                - lat
+                - lng
+            country:
+              type: string
+            language:
+              type: string
+              rules:
+                - min 2
+                - max 5
+            limit:
+              type: number
+              rules:
+                - min 1
+                - max 10
+                - inteiro
+            persist:
+              type: boolean
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: geocode-batch
+            queries:
+              type: array
+              items:
+                type: object
+                properties:
+                  address:
+                    type: string
+                    rules:
+                      - min 3
+                      - max 300
+                  structured:
+                    type: object
+                    properties:
+                      address_line1:
+                        type: string
+                        rules:
+                          - max 200
+                      postal_code:
+                        type: string
+                        rules:
+                          - max 20
+                      city:
+                        type: string
+                        rules:
+                          - max 100
+                      state:
+                        type: string
+                        rules:
+                          - max 100
+                      country:
+                        type: string
+                  bias:
+                    type: object
+                    properties:
+                      lat:
+                        type: number
+                        rules:
+                          - min -90
+                          - max 90
+                      lng:
+                        type: number
+                        rules:
+                          - min -180
+                          - max 180
+                      radius_m:
+                        type: number
+                        rules:
+                          - min 0
+                          - max 200000
+                          - inteiro
+                    required:
+                      - lat
+                      - lng
+                  country:
+                    type: string
+                  language:
+                    type: string
+                    rules:
+                      - min 2
+                      - max 5
+                  limit:
+                    type: number
+                    rules:
+                      - min 1
+                      - max 10
+                      - inteiro
+            persist:
+              type: boolean
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+            - queries
+        - type: object
+          properties:
+            action:
+              const: reverse
+            lat:
+              type: number
+              rules:
+                - min -90
+                - max 90
+            lng:
+              type: number
+              rules:
+                - min -180
+                - max 180
+            language:
+              type: string
+              rules:
+                - min 2
+                - max 5
+            persist:
+              type: boolean
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+            - lat
+            - lng
+        - type: object
+          properties:
+            action:
+              const: route
+            origin:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  rules:
+                    - min -90
+                    - max 90
+                lng:
+                  type: number
+                  rules:
+                    - min -180
+                    - max 180
+              required:
+                - lat
+                - lng
+            destination:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  rules:
+                    - min -90
+                    - max 90
+                lng:
+                  type: number
+                  rules:
+                    - min -180
+                    - max 180
+              required:
+                - lat
+                - lng
+            waypoints:
+              type: array
+              items:
+                type: object
+                properties:
+                  lat:
+                    type: number
+                    rules:
+                      - min -90
+                      - max 90
+                  lng:
+                    type: number
+                    rules:
+                      - min -180
+                      - max 180
+                required:
+                  - lat
+                  - lng
+            profile:
+              type: string
+              enum:
+                - driving-traffic
+                - driving
+                - walking
+                - cycling
+            traffic:
+              type: boolean
+            alternatives:
+              type: boolean
+            language:
+              type: string
+              rules:
+                - min 2
+                - max 5
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+            - origin
+            - destination
+        - type: object
+          properties:
+            action:
+              const: matrix
+            origins:
+              type: array
+              items:
+                type: object
+                properties:
+                  lat:
+                    type: number
+                    rules:
+                      - min -90
+                      - max 90
+                  lng:
+                    type: number
+                    rules:
+                      - min -180
+                      - max 180
+                required:
+                  - lat
+                  - lng
+            destinations:
+              type: array
+              items:
+                type: object
+                properties:
+                  lat:
+                    type: number
+                    rules:
+                      - min -90
+                      - max 90
+                  lng:
+                    type: number
+                    rules:
+                      - min -180
+                      - max 180
+                required:
+                  - lat
+                  - lng
+            profile:
+              type: string
+              enum:
+                - driving-traffic
+                - driving
+                - walking
+                - cycling
+            traffic:
+              type: boolean
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+            - origins
+            - destinations
+        - type: object
+          properties:
+            action:
+              const: static
+            width:
+              type: number
+              rules:
+                - min 100
+                - max 1280
+                - inteiro
+            height:
+              type: number
+              rules:
+                - min 100
+                - max 1280
+                - inteiro
+            markers:
+              type: array
+              items:
+                type: object
+                properties:
+                  lat:
+                    type: number
+                    rules:
+                      - min -90
+                      - max 90
+                  lng:
+                    type: number
+                    rules:
+                      - min -180
+                      - max 180
+                  color:
+                    type: string
+                    rules:
+                      - max 7
+                  label:
+                    type: string
+                    rules:
+                      - max 10
+                required:
+                  - lat
+                  - lng
+            path:
+              type: array
+              items:
+                type: object
+                properties:
+                  lat:
+                    type: number
+                    rules:
+                      - min -90
+                      - max 90
+                  lng:
+                    type: number
+                    rules:
+                      - min -180
+                      - max 180
+                required:
+                  - lat
+                  - lng
+            center:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  rules:
+                    - min -90
+                    - max 90
+                lng:
+                  type: number
+                  rules:
+                    - min -180
+                    - max 180
+              required:
+                - lat
+                - lng
+            zoom:
+              type: number
+              rules:
+                - min 1
+                - max 20
+            style:
+              type: string
+              rules:
+                - max 60
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: snap
+            points:
+              type: array
+              items:
+                type: object
+                properties:
+                  lat:
+                    type: number
+                    rules:
+                      - min -90
+                      - max 90
+                  lng:
+                    type: number
+                    rules:
+                      - min -180
+                      - max 180
+                required:
+                  - lat
+                  - lng
+            timestamps:
+              type: array
+              items:
+                type: number
+            radius_m:
+              type: number
+              rules:
+                - min 1
+                - max 50
+                - inteiro
+            provider:
+              type: string
+              enum:
+                - google
+                - mapbox
+          required:
+            - action
+            - points
+        - type: object
+          properties:
+            action:
+              const: isochrone
+            lat:
+              type: number
+            lng:
+              type: number
+          required:
+            - action
+            - lat
+            - lng
+        - type: object
+          properties:
+            action:
+              const: optimization
+            coordinates:
+              type: array
+              items:
+                type: array
+                items:
+                  type: number
+          required:
+            - action
+            - coordinates
+        - type: object
+          properties:
+            action:
+              const: tilequery
+            lat:
+              type: number
+            lng:
+              type: number
+          required:
+            - action
+            - lat
+            - lng
+    get-mapbox-token_v1:
+      type: object
+      properties:
+        time:
+          type: string
+        healthCheck:
+          type: boolean
+      required:
+        - time
+    get-mapbox-token_v2:
+      type: object
+      properties:
+        time:
+          type: string
+        healthCheck:
+          type: boolean
+      required:
+        - time
+    job-worker_v1:
+      type: object
+      properties:
+        jobId:
+          type: string
+          rules:
+            - min 1
+        type:
+          type: string
+          rules:
+            - min 1
+        payload:
+          anyOf:
+            - type: object
+              properties: {}
+            - type: array
+              items: {}
+            - type: string
+            - type: number
+            - type: boolean
+            - type: "null"
+        metadata: {}
+      required:
+        - jobId
+        - type
+        - payload
+    job-worker_v2:
+      type: object
+      properties:
+        jobId:
+          type: string
+          rules:
+            - min 1
+        type:
+          type: string
+          rules:
+            - min 1
+        payload:
+          anyOf:
+            - type: object
+              properties: {}
+            - type: array
+              items: {}
+            - type: string
+            - type: number
+            - type: boolean
+            - type: "null"
+        metadata: {}
+      required:
+        - jobId
+        - type
+        - payload
+    lalamove-api_v1:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: cities
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: sync
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: quotation
+            serviceType:
+              type: string
+              rules:
+                - min 1
+            language:
+              type: string
+            scheduleAt:
+              type: string
+            isRouteOptimized:
+              type: boolean
+            specialRequests:
+              type: array
+              items:
+                type: string
+            stops:
+              type: array
+              items:
+                type: object
+                properties:
+                  address:
+                    type: string
+                  coordinates:
+                    type: object
+                    properties:
+                      lat:
+                        anyOf:
+                          - type: string
+                          - type: number
+                      lng:
+                        anyOf:
+                          - type: string
+                          - type: number
+                    required:
+                      - lat
+                      - lng
+            item:
+              type: object
+              properties:
+                quantity:
+                  type: string
+                weight:
+                  type: string
+                categories:
+                  type: array
+                  items:
+                    type: string
+                handlingInstructions:
+                  type: array
+                  items:
+                    type: string
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: user-info
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: city-info
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: order
+            quotationId:
+              type: string
+              rules:
+                - min 1
+            isPODEnabled:
+              type: boolean
+            serviceType:
+              type: string
+            scheduleAt:
+              type: string
+            sender:
+              type: object
+              properties:
+                stopId:
+                  type: string
+                name:
+                  type: string
+                phone:
+                  type: string
+              required:
+                - phone
+            recipients:
+              type: array
+              items:
+                type: object
+                properties:
+                  stopId:
+                    type: string
+                  name:
+                    type: string
+                  phone:
+                    type: string
+                  remarks:
+                    type: string
+                required:
+                  - phone
+            metadata:
+              type: object
+              properties:
+                internalOrderId:
+                  type: string
+                autoNotifySupplier:
+                  type: boolean
+                supplierContact:
+                  type: string
+                stalledThresholdMinutes:
+                  type: number
+                requiresPod:
+                  type: boolean
+                pickupPlaceId:
+                  type: string
+                deliveryPlaceId:
+                  type: string
+                pickupAddressComponents:
+                  type: object
+                  additionalProperties: {}
+                deliveryAddressComponents:
+                  type: object
+                  additionalProperties: {}
+                pickupGeocodePrecision:
+                  type: string
+                deliveryGeocodePrecision:
+                  type: string
+                geocodeProvider:
+                  type: string
+                pickupContactName:
+                  type: string
+                  rules:
+                    - max 120
+                pickupContactPhone:
+                  anyOf:
+                    - const: ""
+                    - type: string
+                approachRadiusM:
+                  type: number
+                  rules:
+                    - min 50
+                    - max 5000
+                    - inteiro
+                approachEtaMin:
+                  type: number
+                  rules:
+                    - min 1
+                    - max 60
+                    - inteiro
+                notifyDeliveryContact:
+                  type: boolean
+          required:
+            - action
+            - quotationId
+            - sender
+        - type: object
+          properties:
+            action:
+              const: get-order
+            orderId:
+              type: string
+              rules:
+                - min 1
+          required:
+            - action
+            - orderId
+        - type: object
+          properties:
+            action:
+              const: fetch-order
+            orderId:
+              type: string
+              rules:
+                - min 1
+          required:
+            - action
+            - orderId
+        - type: object
+          properties:
+            action:
+              const: fetch-orders-bulk
+            orderIds:
+              type: array
+              items:
+                type: string
+          required:
+            - action
+            - orderIds
+        - type: object
+          properties:
+            action:
+              const: edit-order
+            orderId:
+              type: string
+              rules:
+                - min 1
+          required:
+            - action
+            - orderId
+        - type: object
+          properties:
+            action:
+              const: cancel
+            orderId:
+              type: string
+              rules:
+                - min 1
+            reason:
+              type: string
+            notes:
+              type: string
+          required:
+            - action
+            - orderId
+        - type: object
+          properties:
+            action:
+              const: priority-fee
+            orderId:
+              type: string
+              rules:
+                - min 1
+            amount:
+              anyOf:
+                - type: string
+                - type: number
+            priorityFee:
+              anyOf:
+                - type: string
+                - type: number
+            fee:
+              anyOf:
+                - type: string
+                - type: number
+            reason:
+              type: string
+          required:
+            - action
+            - orderId
+        - type: object
+          properties:
+            action:
+              const: get-driver
+            orderId:
+              type: string
+              rules:
+                - min 1
+            driverId:
+              type: string
+              rules:
+                - min 1
+          required:
+            - action
+            - orderId
+            - driverId
+        - type: object
+          properties:
+            action:
+              const: change-driver
+            orderId:
+              type: string
+              rules:
+                - min 1
+            driverId:
+              type: string
+              rules:
+                - min 1
+            reason:
+              type: string
+              enum:
+                - DRIVER_UNRESPONSIVE
+                - DRIVER_LATE
+                - DRIVER_ASKED_CHANGE
+                - DRIVER_RUDE
+                - DRIVER_ASKED_FOR_MORE_MONEY
+          required:
+            - action
+            - orderId
+            - driverId
+            - reason
+        - type: object
+          properties:
+            action:
+              const: set-webhook
+            url:
+              type: string
+              rules:
+                - min 1
+                - url
+          required:
+            - action
+            - url
+        - type: object
+          properties:
+            action:
+              const: webhook-selftest
+            orderId:
+              type: string
+            eventType:
+              type: string
+            status:
+              type: string
+          required:
+            - action
+            - orderId
+    lalamove-api_v2:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: cities
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: sync
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: quotation
+            serviceType:
+              type: string
+              rules:
+                - min 1
+            language:
+              type: string
+            scheduleAt:
+              type: string
+            isRouteOptimized:
+              type: boolean
+            specialRequests:
+              type: array
+              items:
+                type: string
+            stops:
+              type: array
+              items:
+                type: object
+                properties:
+                  address:
+                    type: string
+                  coordinates:
+                    type: object
+                    properties:
+                      lat:
+                        anyOf:
+                          - type: string
+                          - type: number
+                      lng:
+                        anyOf:
+                          - type: string
+                          - type: number
+                    required:
+                      - lat
+                      - lng
+            item:
+              type: object
+              properties:
+                quantity:
+                  type: string
+                weight:
+                  type: string
+                categories:
+                  type: array
+                  items:
+                    type: string
+                handlingInstructions:
+                  type: array
+                  items:
+                    type: string
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: user-info
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: city-info
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: order
+            quotationId:
+              type: string
+              rules:
+                - min 1
+            isPODEnabled:
+              type: boolean
+            serviceType:
+              type: string
+            scheduleAt:
+              type: string
+            sender:
+              type: object
+              properties:
+                stopId:
+                  type: string
+                name:
+                  type: string
+                phone:
+                  type: string
+              required:
+                - phone
+            recipients:
+              type: array
+              items:
+                type: object
+                properties:
+                  stopId:
+                    type: string
+                  name:
+                    type: string
+                  phone:
+                    type: string
+                  remarks:
+                    type: string
+                required:
+                  - phone
+            metadata:
+              type: object
+              properties:
+                internalOrderId:
+                  type: string
+                autoNotifySupplier:
+                  type: boolean
+                supplierContact:
+                  type: string
+                stalledThresholdMinutes:
+                  type: number
+                requiresPod:
+                  type: boolean
+                pickupPlaceId:
+                  type: string
+                deliveryPlaceId:
+                  type: string
+                pickupAddressComponents:
+                  type: object
+                  additionalProperties: {}
+                deliveryAddressComponents:
+                  type: object
+                  additionalProperties: {}
+                pickupGeocodePrecision:
+                  type: string
+                deliveryGeocodePrecision:
+                  type: string
+                geocodeProvider:
+                  type: string
+                pickupContactName:
+                  type: string
+                  rules:
+                    - max 120
+                pickupContactPhone:
+                  anyOf:
+                    - const: ""
+                    - type: string
+                approachRadiusM:
+                  type: number
+                  rules:
+                    - min 50
+                    - max 5000
+                    - inteiro
+                approachEtaMin:
+                  type: number
+                  rules:
+                    - min 1
+                    - max 60
+                    - inteiro
+                notifyDeliveryContact:
+                  type: boolean
+          required:
+            - action
+            - quotationId
+            - sender
+        - type: object
+          properties:
+            action:
+              const: get-order
+            orderId:
+              type: string
+              rules:
+                - min 1
+          required:
+            - action
+            - orderId
+        - type: object
+          properties:
+            action:
+              const: fetch-order
+            orderId:
+              type: string
+              rules:
+                - min 1
+          required:
+            - action
+            - orderId
+        - type: object
+          properties:
+            action:
+              const: fetch-orders-bulk
+            orderIds:
+              type: array
+              items:
+                type: string
+          required:
+            - action
+            - orderIds
+        - type: object
+          properties:
+            action:
+              const: edit-order
+            orderId:
+              type: string
+              rules:
+                - min 1
+          required:
+            - action
+            - orderId
+        - type: object
+          properties:
+            action:
+              const: cancel
+            orderId:
+              type: string
+              rules:
+                - min 1
+            reason:
+              type: string
+            notes:
+              type: string
+          required:
+            - action
+            - orderId
+        - type: object
+          properties:
+            action:
+              const: priority-fee
+            orderId:
+              type: string
+              rules:
+                - min 1
+            amount:
+              anyOf:
+                - type: string
+                - type: number
+            priorityFee:
+              anyOf:
+                - type: string
+                - type: number
+            fee:
+              anyOf:
+                - type: string
+                - type: number
+            reason:
+              type: string
+          required:
+            - action
+            - orderId
+        - type: object
+          properties:
+            action:
+              const: get-driver
+            orderId:
+              type: string
+              rules:
+                - min 1
+            driverId:
+              type: string
+              rules:
+                - min 1
+          required:
+            - action
+            - orderId
+            - driverId
+        - type: object
+          properties:
+            action:
+              const: change-driver
+            orderId:
+              type: string
+              rules:
+                - min 1
+            driverId:
+              type: string
+              rules:
+                - min 1
+            reason:
+              type: string
+              enum:
+                - DRIVER_UNRESPONSIVE
+                - DRIVER_LATE
+                - DRIVER_ASKED_CHANGE
+                - DRIVER_RUDE
+                - DRIVER_ASKED_FOR_MORE_MONEY
+          required:
+            - action
+            - orderId
+            - driverId
+            - reason
+        - type: object
+          properties:
+            action:
+              const: set-webhook
+            url:
+              type: string
+              rules:
+                - min 1
+                - url
+          required:
+            - action
+            - url
+        - type: object
+          properties:
+            action:
+              const: webhook-selftest
+            orderId:
+              type: string
+            eventType:
+              type: string
+            status:
+              type: string
+          required:
+            - action
+            - orderId
+    lalamove-gateway_v1:
+      type: object
+      properties:
+        action:
+          type: string
+          rules:
+            - min 1
+            - max 64
+        target:
+          type: string
+          enum:
+            - unified
+            - uapi
+        params:
+          type: object
+          additionalProperties:
+            type: string
+        body: {}
+        method:
+          type: string
+          enum:
+            - GET
+            - POST
+      required:
+        - action
+    lalamove-gateway_v2:
+      type: object
+      properties:
+        action:
+          type: string
+          rules:
+            - min 1
+            - max 64
+        target:
+          type: string
+          enum:
+            - unified
+            - uapi
+        params:
+          type: object
+          additionalProperties:
+            type: string
+        body: {}
+        method:
+          type: string
+          enum:
+            - GET
+            - POST
+      required:
+        - action
+    lalamove-token-refresh_v1:
+      type: object
+      properties:
+        time:
+          type: string
+      required:
+        - time
+    lalamove-token-refresh_v2:
+      type: object
+      properties:
+        time:
+          type: string
+      required:
+        - time
+    lalamove-uapi_v1:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: set-token
+            access_token:
+              type: string
+              rules:
+                - min 1
+            refresh_token:
+              type: string
+              rules:
+                - min 1
+            user_fid:
+              anyOf:
+                - type: string
+                - type: number
+            ep_role:
+              type: number
+              rules:
+                - inteiro
+            city_id:
+              type: number
+              rules:
+                - inteiro
+          required:
+            - action
+            - access_token
+            - refresh_token
+            - user_fid
+        - type: object
+          properties:
+            action:
+              const: status
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: refresh-token
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: list-orders
+            limit:
+              type: number
+            last_id:
+              anyOf:
+                - type: string
+                - type: number
+            order_statuses:
+              type: array
+              items:
+                type: number
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: wallet-balance
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: wallet-transactions
+            start_time:
+              type: string
+            end_time:
+              type: string
+            page_no:
+              type: number
+            page_size:
+              type: number
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: fleet-favorites
+            search:
+              type: string
+            fleet_type_code:
+              type: number
+            page_no:
+              type: number
+            page_size:
+              type: number
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: fleet-blocked
+            search:
+              type: string
+            fleet_type_code:
+              type: number
+            page_no:
+              type: number
+            page_size:
+              type: number
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: favorite-driver
+            driver_fid:
+              type: string
+              rules:
+                - min 1
+            driver_action:
+              type: string
+              rules:
+                - min 1
+          required:
+            - action
+            - driver_fid
+            - driver_action
+        - type: object
+          properties:
+            action:
+              const: block-driver
+            driver_fid:
+              type: string
+              rules:
+                - min 1
+            driver_action:
+              type: string
+              rules:
+                - min 1
+          required:
+            - action
+            - driver_fid
+            - driver_action
+        - type: object
+          properties:
+            action:
+              const: rate-driver
+            order_uuid:
+              anyOf:
+                - type: string
+                - type: number
+            driver_fid:
+              type: string
+              rules:
+                - min 1
+            rating:
+              anyOf:
+                - type: number
+                - type: string
+                - type: "null"
+            comment_ids:
+              type: array
+              items:
+                type: number
+            custom_comment:
+              type: string
+          required:
+            - action
+            - order_uuid
+            - driver_fid
+            - rating
+        - type: object
+          properties:
+            action:
+              const: download-receipt
+            order_uuid:
+              anyOf:
+                - type: string
+                - type: number
+          required:
+            - action
+            - order_uuid
+        - type: object
+          properties:
+            action:
+              const: coupons
+            search:
+              type: array
+              items:
+                type: string
+            page_no:
+              type: number
+            page_size:
+              type: number
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: exchange-coupon
+            code:
+              type: string
+              rules:
+                - min 1
+          required:
+            - action
+            - code
+        - type: object
+          properties:
+            action:
+              const: bulk-import
+            maxPages:
+              type: number
+            pageSize:
+              type: number
+          required:
+            - action
+    lalamove-uapi_v2:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: set-token
+            access_token:
+              type: string
+              rules:
+                - min 1
+            refresh_token:
+              type: string
+              rules:
+                - min 1
+            user_fid:
+              anyOf:
+                - type: string
+                - type: number
+            ep_role:
+              type: number
+              rules:
+                - inteiro
+            city_id:
+              type: number
+              rules:
+                - inteiro
+          required:
+            - action
+            - access_token
+            - refresh_token
+            - user_fid
+        - type: object
+          properties:
+            action:
+              const: status
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: refresh-token
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: list-orders
+            limit:
+              type: number
+            last_id:
+              anyOf:
+                - type: string
+                - type: number
+            order_statuses:
+              type: array
+              items:
+                type: number
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: wallet-balance
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: wallet-transactions
+            start_time:
+              type: string
+            end_time:
+              type: string
+            page_no:
+              type: number
+            page_size:
+              type: number
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: fleet-favorites
+            search:
+              type: string
+            fleet_type_code:
+              type: number
+            page_no:
+              type: number
+            page_size:
+              type: number
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: fleet-blocked
+            search:
+              type: string
+            fleet_type_code:
+              type: number
+            page_no:
+              type: number
+            page_size:
+              type: number
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: favorite-driver
+            driver_fid:
+              type: string
+              rules:
+                - min 1
+            driver_action:
+              type: string
+              rules:
+                - min 1
+          required:
+            - action
+            - driver_fid
+            - driver_action
+        - type: object
+          properties:
+            action:
+              const: block-driver
+            driver_fid:
+              type: string
+              rules:
+                - min 1
+            driver_action:
+              type: string
+              rules:
+                - min 1
+          required:
+            - action
+            - driver_fid
+            - driver_action
+        - type: object
+          properties:
+            action:
+              const: rate-driver
+            order_uuid:
+              anyOf:
+                - type: string
+                - type: number
+            driver_fid:
+              type: string
+              rules:
+                - min 1
+            rating:
+              anyOf:
+                - type: number
+                - type: string
+                - type: "null"
+            comment_ids:
+              type: array
+              items:
+                type: number
+            custom_comment:
+              type: string
+          required:
+            - action
+            - order_uuid
+            - driver_fid
+            - rating
+        - type: object
+          properties:
+            action:
+              const: download-receipt
+            order_uuid:
+              anyOf:
+                - type: string
+                - type: number
+          required:
+            - action
+            - order_uuid
+        - type: object
+          properties:
+            action:
+              const: coupons
+            search:
+              type: array
+              items:
+                type: string
+            page_no:
+              type: number
+            page_size:
+              type: number
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: exchange-coupon
+            code:
+              type: string
+              rules:
+                - min 1
+          required:
+            - action
+            - code
+        - type: object
+          properties:
+            action:
+              const: bulk-import
+            maxPages:
+              type: number
+            pageSize:
+              type: number
+          required:
+            - action
+    lalamove-webhook_v1:
+      type: object
+      properties:
+        event:
+          type: string
+          rules:
+            - min 1
+        orderId:
+          type: string
+        timestamp:
+          type: string
+        data: {}
+      required:
+        - event
+        - orderId
+        - timestamp
+    lalamove-webhook_v2:
+      type: object
+      properties:
+        event:
+          type: string
+          rules:
+            - min 1
+        orderId:
+          type: string
+        timestamp:
+          type: string
+        data: {}
+        apiVersion:
+          type: string
+        eventId:
+          type: string
+      required:
+        - event
+        - orderId
+        - timestamp
+    llm-wh_v1:
+      type: object
+      properties:
+        apiKey:
+          type: string
+        timestamp:
+          anyOf:
+            - type: number
+            - type: string
+        signature:
+          type: string
+        eventId:
+          type: string
+        eventType:
+          type: string
+        eventVersion:
+          type: string
+        event:
+          type: string
+          rules:
+            - min 1
+        orderId:
+          type: string
+        data: {}
+      required:
+        - timestamp
+        - orderId
+    llm-wh_v2:
+      type: object
+      properties:
+        apiKey:
+          type: string
+        timestamp:
+          anyOf:
+            - type: number
+            - type: string
+        signature:
+          type: string
+        eventId:
+          type: string
+        eventType:
+          type: string
+        eventVersion:
+          type: string
+        event:
+          type: string
+          rules:
+            - min 1
+        orderId:
+          type: string
+        data: {}
+      required:
+        - timestamp
+        - orderId
+    login-guard_v1:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: check
+            email:
+              type: string
+              rules:
+                - email
+                - max 320
+          required:
+            - action
+            - email
+        - type: object
+          properties:
+            action:
+              const: record
+            email:
+              type: string
+              rules:
+                - email
+                - max 320
+          required:
+            - action
+            - email
+        - type: object
+          properties:
+            action:
+              const: clear
+            email:
+              type: string
+              rules:
+                - email
+                - max 320
+          required:
+            - action
+            - email
+    login-guard_v2:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: check
+            email:
+              type: string
+              rules:
+                - email
+                - max 320
+          required:
+            - action
+            - email
+        - type: object
+          properties:
+            action:
+              const: record
+            email:
+              type: string
+              rules:
+                - email
+                - max 320
+          required:
+            - action
+            - email
+        - type: object
+          properties:
+            action:
+              const: clear
+            email:
+              type: string
+              rules:
+                - email
+                - max 320
+          required:
+            - action
+            - email
+    mcp-query_v1:
+      type: object
+      properties:
+        operation:
+          type: string
+          enum:
+            - connection_info
+            - list_tables
+            - list_columns
+            - list_views
+            - list_enums
+            - list_extensions
+            - list_indexes
+            - list_functions
+            - list_triggers
+            - list_policies
+            - constraints
+            - relationships
+            - sequences
+            - migrations
+            - db_stats
+            - active_queries
+            - slow_queries
+            - locks
+            - disk_usage
+            - table_bloat
+            - index_usage
+            - seq_scans
+            - duplicate_indexes
+            - column_stats
+            - pg_settings
+        params:
+          type: object
+          properties:
+            schema:
+              type: string
+              rules:
+                - max 128
+            table:
+              type: string
+              rules:
+                - max 128
+            column:
+              type: string
+              rules:
+                - max 128
+            filter:
+              type: string
+              rules:
+                - max 128
+            limit:
+              anyOf:
+                - type: number
+                - type: string
+      required:
+        - operation
+        - params
+    mcp-query_v2:
+      type: object
+      properties:
+        operation:
+          type: string
+          enum:
+            - connection_info
+            - list_tables
+            - list_columns
+            - list_views
+            - list_enums
+            - list_extensions
+            - list_indexes
+            - list_functions
+            - list_triggers
+            - list_policies
+            - constraints
+            - relationships
+            - sequences
+            - migrations
+            - db_stats
+            - active_queries
+            - slow_queries
+            - locks
+            - disk_usage
+            - table_bloat
+            - index_usage
+            - seq_scans
+            - duplicate_indexes
+            - column_stats
+            - pg_settings
+        params:
+          type: object
+          properties:
+            schema:
+              type: string
+              rules:
+                - max 128
+            table:
+              type: string
+              rules:
+                - max 128
+            column:
+              type: string
+              rules:
+                - max 128
+            filter:
+              type: string
+              rules:
+                - max 128
+            limit:
+              anyOf:
+                - type: number
+                - type: string
+      required:
+        - operation
+        - params
+    new-device-alert_v1:
+      type: object
+      properties:
+        userId:
+          type: string
+          rules:
+            - min 1
+        userEmail:
+          type: string
+          rules:
+            - email
+        deviceFingerprint:
+          type: string
+          rules:
+            - min 1
+        ipAddress:
+          type: string
+        userAgent:
+          type: string
+          rules:
+            - min 1
+        browser:
+          type: string
+        os:
+          type: string
+        locationCity:
+          type: string
+        locationCountry:
+          type: string
+      required:
+        - userId
+        - userEmail
+        - deviceFingerprint
+        - userAgent
+        - browser
+        - os
+        - locationCity
+        - locationCountry
+    new-device-alert_v2:
+      type: object
+      properties:
+        userId:
+          type: string
+          rules:
+            - min 1
+        userEmail:
+          type: string
+          rules:
+            - email
+        deviceFingerprint:
+          type: string
+          rules:
+            - min 1
+        ipAddress:
+          type: string
+        userAgent:
+          type: string
+          rules:
+            - min 1
+        browser:
+          type: string
+        os:
+          type: string
+        locationCity:
+          type: string
+        locationCountry:
+          type: string
+      required:
+        - userId
+        - userEmail
+        - deviceFingerprint
+        - userAgent
+        - browser
+        - os
+        - locationCity
+        - locationCountry
+    passkey-login_v1:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: challenge
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: login
+            credentialId:
+              type: string
+              rules:
+                - min 1
+                - max 1024
+            clientDataJSON:
+              type: string
+              rules:
+                - min 1
+                - max 8192
+            authenticatorData:
+              type: string
+              rules:
+                - min 1
+                - max 2048
+            signature:
+              type: string
+              rules:
+                - min 1
+                - max 2048
+          required:
+            - action
+            - credentialId
+            - clientDataJSON
+            - authenticatorData
+            - signature
+    passkey-login_v2:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: challenge
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: login
+            credentialId:
+              type: string
+              rules:
+                - min 1
+                - max 1024
+            clientDataJSON:
+              type: string
+              rules:
+                - min 1
+                - max 8192
+            authenticatorData:
+              type: string
+              rules:
+                - min 1
+                - max 2048
+            signature:
+              type: string
+              rules:
+                - min 1
+                - max 2048
+          required:
+            - action
+            - credentialId
+            - clientDataJSON
+            - authenticatorData
+            - signature
+    passkey-register_v1:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: challenge
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: register
+            credentialId:
+              type: string
+              rules:
+                - min 1
+                - max 1024
+            clientDataJSON:
+              type: string
+              rules:
+                - min 1
+                - max 8192
+            attestationObject:
+              type: string
+              rules:
+                - min 1
+                - max 16384
+            deviceType:
+              type: string
+              rules:
+                - max 64
+            friendlyName:
+              type: string
+              rules:
+                - max 200
+            transports:
+              type: array
+              items:
+                type: string
+          required:
+            - action
+            - credentialId
+            - clientDataJSON
+            - attestationObject
+    passkey-register_v2:
+      discriminator:
+        propertyName: action
+      oneOf:
+        - type: object
+          properties:
+            action:
+              const: challenge
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: register
+            credentialId:
+              type: string
+              rules:
+                - min 1
+                - max 1024
+            clientDataJSON:
+              type: string
+              rules:
+                - min 1
+                - max 8192
+            attestationObject:
+              type: string
+              rules:
+                - min 1
+                - max 16384
+            deviceType:
+              type: string
+              rules:
+                - max 64
+            friendlyName:
+              type: string
+              rules:
+                - max 200
+            transports:
+              type: array
+              items:
+                type: string
+          required:
+            - action
+            - credentialId
+            - clientDataJSON
+            - attestationObject
+    password-reset-request_v1:
+      type: object
+      properties:
+        email:
+          type: string
+          rules:
+            - email
+            - max 254
+      required:
+        - email
+    password-reset-request_v2:
+      type: object
+      properties:
+        email:
+          type: string
+          rules:
+            - email
+            - max 254
+      required:
+        - email
+    rotate-tokens_v1:
+      type: object
+      properties:
+        time:
+          type: string
+        source:
+          type: string
+      required:
+        - time
+    rotate-tokens_v2:
+      type: object
+      properties:
+        time:
+          type: string
+        source:
+          type: string
+      required:
+        - time
+    route-analyzer_v1:
+      type: object
+      properties:
+        action:
+          type: string
+          enum:
+            - analyze-routes
+            - analyze-order
+            - analyze-drivers
+            - analyze-alerts
+        message:
+          type: string
+          rules:
+            - max 1000
+        orderId:
+          type: string
+          rules:
+            - uuid
+      required:
+        - action
+    route-analyzer_v2:
+      type: object
+      properties:
+        action:
+          type: string
+          enum:
+            - analyze-routes
+            - analyze-order
+            - analyze-drivers
+            - analyze-alerts
+        message:
+          type: string
+          rules:
+            - max 1000
+        orderId:
+          type: string
+          rules:
+            - uuid
+      required:
+        - action
+    send-manual-message_v1:
+      type: object
+      properties:
+        order_id:
+          type: string
+          rules:
+            - uuid
+        text:
+          type: string
+          rules:
+            - min 1
+            - max 1000
+      required:
+        - order_id
+        - text
+    send-manual-message_v2:
+      type: object
+      properties:
+        order_id:
+          type: string
+          rules:
+            - uuid
+        text:
+          type: string
+          rules:
+            - min 1
+            - max 1000
+      required:
+        - order_id
+        - text
+    send-notification_v1:
+      type: object
+      properties:
+        alert_id:
+          type: string
+          rules:
+            - min 1
+        type:
+          type: string
+          rules:
+            - min 1
+        severity:
+          type: string
+          enum:
+            - INFO
+            - WARNING
+            - CRITICAL
+        title:
+          type: string
+          rules:
+            - min 1
+        message:
+          type: string
+          rules:
+            - min 1
+        order_id:
+          type: string
+        driver_id:
+          type: string
+        metadata:
+          type: object
+          additionalProperties: {}
+        dedup_key:
+          type: string
+        skip_dedup:
+          type: boolean
+        is_escalation:
+          type: boolean
+      required:
+        - alert_id
+        - type
+        - severity
+        - title
+        - message
+        - order_id
+        - driver_id
+        - metadata
+        - dedup_key
+        - skip_dedup
+        - is_escalation
+    send-notification_v2:
+      type: object
+      properties:
+        alert_id:
+          type: string
+          rules:
+            - min 1
+        type:
+          type: string
+          rules:
+            - min 1
+        severity:
+          type: string
+          enum:
+            - INFO
+            - WARNING
+            - CRITICAL
+        title:
+          type: string
+          rules:
+            - min 1
+        message:
+          type: string
+          rules:
+            - min 1
+        order_id:
+          type: string
+        driver_id:
+          type: string
+        metadata:
+          type: object
+          additionalProperties: {}
+        dedup_key:
+          type: string
+        skip_dedup:
+          type: boolean
+        is_escalation:
+          type: boolean
+        channels:
+          type: array
+          items:
+            type: string
+            enum:
+              - whatsapp
+              - email
+              - slack
+              - n8n
+              - zapp_grupo
+        recipients:
+          type: array
+          items:
+            type: object
+            properties:
+              channel:
+                type: string
+                enum:
+                  - whatsapp
+                  - email
+                  - sms
+                  - slack
+                  - n8n
+              to:
+                type: string
+                rules:
+                  - min 1
+              role:
+                type: string
+                enum:
+                  - pickup_contact
+                  - delivery_contact
+                  - internal
+              name:
+                type: string
+            required:
+              - channel
+              - to
+      required:
+        - alert_id
+        - type
+        - severity
+        - title
+        - message
+        - order_id
+        - driver_id
+        - metadata
+        - dedup_key
+        - skip_dedup
+        - is_escalation
+    simulate-driver-movement_v1:
+      type: object
+      properties:
+        time:
+          type: string
+        replay:
+          type: boolean
+        fixture:
+          type: object
+          properties:
+            name:
+              type: string
+              rules:
+                - min 1
+            vehicle_type:
+              type: string
+            total_distance_m:
+              type: number
+            points:
+              type: array
+              items:
+                type: object
+                properties:
+                  seq:
+                    type: number
+                  lat:
+                    type: number
+                  lng:
+                    type: number
+                  speed_kmh:
+                    type: number
+                  heading:
+                    type: number
+                  elapsed_s:
+                    type: number
+                required:
+                  - seq
+                  - lat
+                  - lng
+          required:
+            - name
+            - points
+        cursor:
+          type: number
+          rules:
+            - min 0
+            - inteiro
+        steps:
+          type: number
+          rules:
+            - min 0
+            - inteiro
+      required:
+        - time
+        - fixture
+    simulate-driver-movement_v2:
+      type: object
+      properties:
+        time:
+          type: string
+        replay:
+          type: boolean
+        fixture:
+          type: object
+          properties:
+            name:
+              type: string
+              rules:
+                - min 1
+            vehicle_type:
+              type: string
+            total_distance_m:
+              type: number
+            points:
+              type: array
+              items:
+                type: object
+                properties:
+                  seq:
+                    type: number
+                  lat:
+                    type: number
+                  lng:
+                    type: number
+                  speed_kmh:
+                    type: number
+                  heading:
+                    type: number
+                  elapsed_s:
+                    type: number
+                required:
+                  - seq
+                  - lat
+                  - lng
+          required:
+            - name
+            - points
+        cursor:
+          type: number
+          rules:
+            - min 0
+            - inteiro
+        steps:
+          type: number
+          rules:
+            - min 0
+            - inteiro
+      required:
+        - time
+        - fixture
+    sms-callback_v1:
+      type: object
+      properties:
+        type:
+          type: string
+          rules:
+            - min 1
+            - max 64
+        id:
+          type: string
+        data: {}
+    sms-callback_v2:
+      type: object
+      properties:
+        type:
+          type: string
+          rules:
+            - min 1
+            - max 64
+        id:
+          type: string
+        data: {}
+    test-notification_v1:
+      type: object
+      properties:
+        channel:
+          type: string
+          enum:
+            - whatsapp
+            - email
+            - slack
+            - n8n
+            - zapp_grupo
+        alertType:
+          type: string
+          rules:
+            - min 1
+        recipients:
+          type: array
+          items:
+            type: string
+        webhookUrl:
+          type: string
+          rules:
+            - url
+      required:
+        - channel
+        - alertType
+    test-notification_v2:
+      type: object
+      properties:
+        channel:
+          type: string
+          enum:
+            - whatsapp
+            - email
+            - slack
+            - n8n
+            - zapp_grupo
+        alertType:
+          type: string
+          rules:
+            - min 1
+        recipients:
+          type: array
+          items:
+            type: string
+        webhookUrl:
+          type: string
+          rules:
+            - url
+      required:
+        - channel
+        - alertType
+    web-vitals_v1:
+      type: object
+      properties:
+        name:
+          type: string
+          enum:
+            - LCP
+            - INP
+            - CLS
+            - FCP
+            - TTFB
+        value:
+          type: number
+          rules:
+            - min 0
+        rating:
+          type: string
+          enum:
+            - good
+            - needs-improvement
+            - poor
+        id:
+          type: string
+          rules:
+            - min 1
+            - max 64
+        delta:
+          type: number
+        navigationType:
+          type: string
+          rules:
+            - max 32
+        page:
+          type: string
+          rules:
+            - min 1
+            - max 200
+        connection:
+          type: string
+          rules:
+            - max 40
+      required:
+        - name
+        - value
+        - rating
+        - id
+        - page
+    web-vitals_v2:
+      type: object
+      properties:
+        name:
+          type: string
+          enum:
+            - LCP
+            - INP
+            - CLS
+            - FCP
+            - TTFB
+        value:
+          type: number
+          rules:
+            - min 0
+        rating:
+          type: string
+          enum:
+            - good
+            - needs-improvement
+            - poor
+        id:
+          type: string
+          rules:
+            - min 1
+            - max 64
+        delta:
+          type: number
+        navigationType:
+          type: string
+          rules:
+            - max 32
+        page:
+          type: string
+          rules:
+            - min 1
+            - max 200
+        connection:
+          type: string
+          rules:
+            - max 40
+        buildId:
+          type: string
+          rules:
+            - max 64
+      required:
+        - name
+        - value
+        - rating
+        - id
+        - page

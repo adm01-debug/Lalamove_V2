@@ -871,6 +871,121 @@ Deno.test("fixtures compartilhadas: validos passam e invalidos acusam o campo", 
   }
 });
 
+// ── OpenAPI das edges (item 701 / AT-17) ────────────────────────────────────
+//
+// `docs/integracoes/openapi-edges.yaml` e gerado do CONTRACT_REGISTRY por
+// `scripts/contratos/gerar-openapi.ts`. Os testes garantem que o YAML commitado
+// bate com o registro, que cada contrato tem POST v1/v2 com o 422 padrao e
+// que a rota de descoberta documentada existe no index.ts da edge.
+
+import {
+  DESTINO as CAMINHO_OPENAPI,
+  expoeDescoberta,
+  gerarDocumentoOpenApi,
+  serializarOpenApi,
+} from "../../../scripts/contratos/gerar-openapi.ts";
+
+interface DocumentoOpenApi {
+  openapi: string;
+  paths: Record<string, Record<string, any>>;
+  components: {
+    schemas: Record<string, any>;
+    parameters: Record<string, any>;
+  };
+}
+
+Deno.test("OpenAPI das edges: YAML commitado bate com o registro", async () => {
+  const bruto = await Deno.readTextFile(CAMINHO_OPENAPI);
+  assertEquals(
+    bruto,
+    serializarOpenApi(gerarDocumentoOpenApi()),
+    "rode `deno run --allow-read --allow-env --allow-write scripts/contratos/gerar-openapi.ts`",
+  );
+});
+
+Deno.test("OpenAPI das edges: todo contrato tem POST v1/v2 e 422; GET so onde a edge publica", () => {
+  const doc = gerarDocumentoOpenApi() as unknown as DocumentoOpenApi;
+  assertEquals(doc.openapi, "3.1.0");
+  const nomes = Object.keys(CONTRACT_REGISTRY) as ContractName[];
+  for (const nome of nomes) {
+    const caminho = doc.paths[`/functions/v1/${nome}`];
+    assert(caminho, `${nome}: path ausente no OpenAPI`);
+    const post = caminho.post;
+    assert(post, `${nome}: operacao POST ausente`);
+    for (const versao of SUPPORTED_VERSIONS) {
+      assert(
+        doc.components.schemas[`${nome}_${versao}`],
+        `${nome}: schema ${versao} ausente em components.schemas`,
+      );
+    }
+    const anyOf = post.requestBody.content["application/json"].schema.anyOf as { $ref: string }[];
+    assertEquals(
+      anyOf.map((opcao) => opcao.$ref),
+      SUPPORTED_VERSIONS.map((versao) => `#/components/schemas/${nome}_${versao}`),
+      `${nome}: requestBody deve aceitar todas as versoes suportadas`,
+    );
+    assertEquals(
+      post.requestBody.required,
+      !OPTIONAL_BODY_CONTRACTS.includes(nome),
+      `${nome}: requestBody.required divergente de OPTIONAL_BODY_CONTRACTS`,
+    );
+    assertEquals(
+      post.responses["422"].content["application/json"].schema.$ref,
+      "#/components/schemas/ContractValidationError",
+      `${nome}: resposta 422 deve apontar para o formato unico de erro`,
+    );
+    assertEquals(post.parameters.length, 3, `${nome}: esperava header + query v/version`);
+    const get = caminho.get;
+    if (expoeDescoberta(nome)) {
+      assert(get, `${nome}: edge publica ?contract=schema mas GET ausente no OpenAPI`);
+      assertEquals(get.parameters[0].name, "contract");
+      assertEquals(get.parameters[0].schema.const, "schema");
+    } else {
+      assertEquals(get, undefined, `${nome}: GET documentado mas edge nao chama contractSchemaResponse`);
+    }
+  }
+});
+
+Deno.test("OpenAPI das edges: GET ?contract=schema espelha o index.ts de cada edge", async () => {
+  const doc = gerarDocumentoOpenApi() as unknown as DocumentoOpenApi;
+  const divergentes: string[] = [];
+  for (const nome of Object.keys(CONTRACT_REGISTRY) as ContractName[]) {
+    const fonte = await Deno.readTextFile(
+      new URL(`../${nome}/index.ts`, import.meta.url),
+    );
+    const documentaGet = Boolean(doc.paths[`/functions/v1/${nome}`]?.get);
+    const publicaRota = fonte.includes("contractSchemaResponse");
+    if (documentaGet !== publicaRota) {
+      divergentes.push(`${nome} (OpenAPI=${documentaGet}, index.ts=${publicaRota})`);
+    }
+  }
+  assertEquals(divergentes, [], "OpenAPI e rota real de descoberta divergem");
+});
+
+Deno.test("OpenAPI das edges: toda referencia interna resolve", () => {
+  const doc = gerarDocumentoOpenApi() as Record<string, unknown>;
+  const refs = new Set<string>();
+  const visitar = (valor: unknown): void => {
+    if (Array.isArray(valor)) {
+      for (const item of valor) visitar(item);
+    } else if (valor && typeof valor === "object") {
+      for (const [chave, filho] of Object.entries(valor as Record<string, unknown>)) {
+        if (chave === "$ref" && typeof filho === "string") refs.add(filho);
+        else visitar(filho);
+      }
+    }
+  };
+  visitar(doc);
+  assert(refs.size > 0, "nenhuma referencia interna encontrada");
+  for (const ref of refs) {
+    assert(ref.startsWith("#/"), `referencia externa inesperada: ${ref}`);
+    let no: any = doc;
+    for (const parte of ref.slice(2).split("/")) {
+      no = no?.[parte];
+      assert(no, `referencia quebrada: ${ref}`);
+    }
+  }
+});
 // ── Etapa 33: invariantes do formato único e do versionamento ───────────────
 
 const ERROR_CODE_VALUES = new Set<string>(Object.values(ERROR_CODES));
