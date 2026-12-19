@@ -7,6 +7,9 @@ import { menuCategories } from './sidebar-config';
  * apenas a categoria Principal expandida.
  */
 export const CHAVE_MENU_RECOLHIDO = 'lalamove:menu:recolhido';
+// Etapa 185 (item 676): preferencia explicita do usuario na faixa tablet. Sem
+// ela, o tablet abre com o menu recolhido (decisao 2.4 do plano de navegacao).
+export const CHAVE_MENU_PREFERENCIA_TABLET = 'lalamove:menu:preferencia-tablet';
 export const CHAVE_CATEGORIAS_ABERTAS = 'lalamove:menu:categorias-abertas';
 
 const CATEGORIAS_VALIDAS = new Set(menuCategories.map((categoria) => categoria.id));
@@ -22,6 +25,25 @@ export function lerMenuRecolhido(): boolean {
 export function salvarMenuRecolhido(collapsed: boolean): void {
   try {
     window.localStorage.setItem(CHAVE_MENU_RECOLHIDO, collapsed ? '1' : '0');
+  } catch {
+    // Preferencia local opcional: modo privado/cota cheia nao pode quebrar o menu.
+  }
+}
+
+export function lerPreferenciaTablet(): boolean | null {
+  try {
+    const bruto = window.localStorage.getItem(CHAVE_MENU_PREFERENCIA_TABLET);
+    if (bruto === '1') return true;
+    if (bruto === '0') return false;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function salvarPreferenciaTablet(collapsed: boolean): void {
+  try {
+    window.localStorage.setItem(CHAVE_MENU_PREFERENCIA_TABLET, collapsed ? '1' : '0');
   } catch {
     // Preferencia local opcional: modo privado/cota cheia nao pode quebrar o menu.
   }

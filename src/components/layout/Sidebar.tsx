@@ -45,28 +45,50 @@ import { BounceBadge } from '@/components/ui/micro-interactions';
 import { getDisplayName, getDisplayInitials } from '@/lib/user-display';
 import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
 import { assinarUi, publicarUi } from '@/lib/uiChannel';
-import { lerCategoriasAbertas, lerMenuRecolhido, salvarCategoriasAbertas, salvarMenuRecolhido } from './preferencias-menu';
+import {
+  lerCategoriasAbertas,
+  lerMenuRecolhido,
+  lerPreferenciaTablet,
+  salvarCategoriasAbertas,
+  salvarMenuRecolhido,
+  salvarPreferenciaTablet,
+} from './preferencias-menu';
 import { IndicadorItemAtivo } from '@/components/layout/IndicadorItemAtivo';
+import { useIsTablet } from '@/hooks/use-mobile';
 
 export function Sidebar() {
   const location = useLocation();
   const { user, signOut } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const { getPrefetchProps } = usePrefetch();
-  const [collapsed, setCollapsed] = useState<boolean>(lerMenuRecolhido);
+  const isTablet = useIsTablet();
+  const [preferenciaRecolhida, setPreferenciaRecolhida] = useState<boolean>(lerMenuRecolhido);
+  const [preferenciaTablet, setPreferenciaTablet] = useState<boolean | null>(lerPreferenciaTablet);
+  // Decisao 2.4 do plano de navegacao (etapa 185): no tablet (768–1023px) o
+  // menu nasce recolhido, salvo escolha explicita feita nessa faixa. No
+  // desktop vale a preferencia persistida de sempre (etapa 54).
+  const collapsed = isTablet ? (preferenciaTablet ?? true) : preferenciaRecolhida;
   const alternarMenuLateral = () => {
     const proximo = !collapsed;
-    setCollapsed(proximo);
-    salvarMenuRecolhido(proximo);
+    if (isTablet) {
+      setPreferenciaTablet(proximo);
+      salvarPreferenciaTablet(proximo);
+    } else {
+      setPreferenciaRecolhida(proximo);
+      salvarMenuRecolhido(proximo);
+    }
     publicarUi({ tipo: 'menu-lateral', collapsed: proximo });
   };
   const [openCategories, setOpenCategories] = useState<string[]>(lerCategoriasAbertas);
   // Item 509 (UX-157): recolher/expandir o menu em uma aba vale para as outras.
   useEffect(() => assinarUi((evento) => {
-    if (evento.tipo === 'menu-lateral') setCollapsed(evento.collapsed);
+    if (evento.tipo === 'menu-lateral') {
+      setPreferenciaRecolhida(evento.collapsed);
+      if (isTablet) setPreferenciaTablet(evento.collapsed);
+    }
     // Item 658: categorias abertas/fechadas tambem acompanham nas outras abas.
     if (evento.tipo === 'menu-categorias') setOpenCategories(evento.ids);
-  }), []);
+  }), [isTablet]);
   const { userRoles } = usePermissions();
   const userRole = getHighestRole(userRoles);
 
@@ -175,7 +197,7 @@ export function Sidebar() {
           <BounceBadge count={badgeCount} variant={getBadgeVariant(item.badgeType)} />
         )}
         {collapsed && badgeCount > 0 && (
-          <span aria-hidden className="absolute -top-1 -right-1 w-4 h-4 flex items-center justify-center text-xs font-bold rounded-full bg-destructive text-destructive-foreground">
+          <span aria-hidden data-badge={badgeCount} className="absolute -top-1 -right-1 w-4 h-4 flex items-center justify-center text-xs font-bold rounded-full bg-destructive text-destructive-foreground">
             {badgeCount > 9 ? '9+' : badgeCount}
           </span>
         )}

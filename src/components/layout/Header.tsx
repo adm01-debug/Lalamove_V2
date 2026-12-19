@@ -16,6 +16,7 @@ import { HeaderSearch } from './HeaderSearch';
 import { HeaderNotifications } from './HeaderNotifications';
 import { HeaderUser } from './HeaderUser';
 import { useHeaderActionsLista } from './header-actions-contexto';
+import { useIsTablet } from '@/hooks/use-mobile';
 
 /**
  * UX-072: indicador proprio de dados em atualizacao (buscas e gravacoes em
@@ -55,6 +56,9 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
   const { mode, setMode, isDark } = useTheme();
   const queryClient = useContext(QueryClientContext);
   const acoesDaPagina = useHeaderActionsLista();
+  // Decisao 2.4 do plano de navegacao (etapa 185): no tablet (768–1023px) a
+  // trilha e a compacta (pai + atual), sem Home nem atalhos.
+  const isTablet = useIsTablet();
 
   return (
     <header className="relative flex flex-col border-b border-border/50 bg-background/60 backdrop-blur-xl safe-area-top sticky top-0 z-50">
@@ -180,7 +184,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
 
       {/* Smart Breadcrumbs - Desktop: item 627 reserva a altura mesmo sem trilha para o conteudo nao pular */}
       <div className="px-3 md:px-6 pb-2 hidden md:block min-h-[32px]">
-        <SmartBreadcrumbs showQuickActions showFavorites showRecent />
+        <SmartBreadcrumbs compact={isTablet} showQuickActions showFavorites showRecent />
       </div>
 
       {/* Mobile Breadcrumbs: sempre montado e com altura reservada (item 627) */}
