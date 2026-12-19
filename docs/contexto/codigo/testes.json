@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 617,
+ "total": 618,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 38,
   "edge (deno)": 162,
   "guard (node --test)": 47,
-  "unit (vitest)": 352
+  "unit (vitest)": 353
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 268
+   "arquivos": 269
   },
   {
    "padrao": "supabase/functions/<edge>",
@@ -2085,6 +2085,15 @@
    "linhas": 36,
    "testa": [
     "src/components/ui/stepper.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/truncate-text.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 34,
+   "testa": [
+    "src/components/ui/truncate-text.tsx"
    ],
    "casos": 3
   },
@@ -5759,6 +5768,7 @@
   "src/components/ui/stepper.tsx": 1,
   "src/components/ui/tabs.tsx": 1,
   "src/components/ui/tooltip.tsx": 19,
+  "src/components/ui/truncate-text.tsx": 1,
   "src/components/ui/undo-toast.tsx": 1,
   "src/components/webhooks/WebhookConfigPanel.tsx": 1,
   "src/contracts/schemas.generated.ts": 2,

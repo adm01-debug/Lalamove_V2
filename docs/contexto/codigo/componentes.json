@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 338,
+ "total": 339,
  "orfaos": 0,
  "nomes_duplicados": {
   "LiveIndicator": [
@@ -110,7 +110,7 @@
     "AlertListItem"
    ],
    "export_default": null,
-   "linhas": 217,
+   "linhas": 222,
    "dominio": "components/alerts",
    "hooks_locais": [],
    "tabelas": [],
@@ -1538,7 +1538,7 @@
     "AddressAutocomplete"
    ],
    "export_default": null,
-   "linhas": 450,
+   "linhas": 460,
    "dominio": "components/orders",
    "hooks_locais": [
     "useAddressSearch",
@@ -3276,6 +3276,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/ui/truncate-text.tsx",
+   "exports": [
+    "TruncateText"
+   ],
+   "export_default": null,
+   "linhas": 26,
+   "dominio": "components/ui",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 6,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/webhooks/WebhookConfigPanel.tsx",
    "exports": [
     "WebhookConfigPanel"
@@ -3762,7 +3776,7 @@
     "Bitrix24Page"
    ],
    "export_default": "Bitrix24Page",
-   "linhas": 407,
+   "linhas": 410,
    "dominio": "pages",
    "hooks_locais": [
     "useBitrix24"
@@ -4065,7 +4079,7 @@
     "ExternalDataPage"
    ],
    "export_default": "ExternalDataPage",
-   "linhas": 296,
+   "linhas": 306,
    "dominio": "pages",
    "hooks_locais": [
     "useDebouncedValue",
@@ -4282,7 +4296,7 @@
     "JobQueuePage"
    ],
    "export_default": "JobQueuePage",
-   "linhas": 465,
+   "linhas": 468,
    "dominio": "pages",
    "hooks_locais": [
     "useAddJob",
@@ -4733,7 +4747,7 @@
     "TemplatesTab"
    ],
    "export_default": null,
-   "linhas": 80,
+   "linhas": 83,
    "dominio": "pages/messagingSettings",
    "hooks_locais": [
     "useMessageTemplates"

@@ -445,7 +445,7 @@
     "radio",
     "status"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 89
   },
   {
    "caminho": "/analytics",
@@ -690,7 +690,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 37
   },
   {
    "caminho": "/cache-monitoring",
@@ -1213,7 +1213,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 37
   },
   {
    "caminho": "/forgot-password",
@@ -1548,7 +1548,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 35
   },
   {
    "caminho": "/lalamove-operacoes",
@@ -2336,7 +2336,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 194
+   "arquivos_puxados": 195
   },
   {
    "caminho": "/password-reset-approvals",
@@ -3307,7 +3307,7 @@
     "alert",
     "group"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 52
   },
   {
    "caminho": "/settings/uapi",
@@ -4355,7 +4355,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 521
+   "arquivos_puxados": 522
   }
  ],
  "menu": [

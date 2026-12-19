@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "c174c7f3c89ac454a5cd6e0abdaf1c8a7877df44",
+  "commit": "999b0284407033953119934e261ce775c2604c40",
   "branch": "main",
-  "data_commit": "2026-12-19T00:41:08-03:00",
+  "data_commit": "2026-12-19T00:53:11-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "999b028",
+    "data": "2026-12-19",
+    "assunto": "feat(ui): componente TruncateText com title nos textos que podem variar (item 591) (#1579)"
+   },
    {
     "sha": "c174c7f",
     "data": "2026-12-19",
@@ -126,22 +131,17 @@
     "sha": "a0fbad6",
     "data": "2026-12-18",
     "assunto": "fix(seguranca): limita x-request-id do gateway a UUID (item 698) (#1553)"
-   },
-   {
-    "sha": "b1dfe6a",
-    "data": "2026-12-18",
-    "assunto": "fix(navegacao): Voltar como link real, trava durante operacao e reaproveita cache (itens 609, 611 e 612) (#1548)"
    }
   ],
-  "arquivos_mudados_7d": 2226,
+  "arquivos_mudados_7d": 2228,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 155
+    "mudancas": 156
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 152
+    "mudancas": 154
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 107
+    "mudancas": 108
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 138
+    "mudancas": 139
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2194,
-  "arquivos_codigo": 1536,
-  "linhas_codigo": 224546,
+  "arquivos_total": 2196,
+  "arquivos_codigo": 1538,
+  "linhas_codigo": 224640,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
   "itens_menu": 51,
   "modulos": 58,
-  "componentes": 338,
+  "componentes": 339,
   "hooks": 148,
   "edge_functions": 39,
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 617,
+  "testes": 618,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -543,8 +543,8 @@
    "linhas": 662
   },
   "src/components": {
-   "arquivos": 376,
-   "linhas": 47846
+   "arquivos": 378,
+   "linhas": 47921
   },
   "src/contracts": {
    "arquivos": 3,
@@ -572,7 +572,7 @@
   },
   "src/pages": {
    "arquivos": 186,
-   "linhas": 33486
+   "linhas": 33505
   },
   "src/routes": {
    "arquivos": 6,

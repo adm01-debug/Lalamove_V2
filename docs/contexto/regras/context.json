@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c174c7f3c89ac454a5cd6e0abdaf1c8a7877df44",
+  "sha": "999b0284407033953119934e261ce775c2604c40",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 03:41 UTC",
-  "files_total": 2160,
-  "code_files": 1898,
-  "code_lines": 257256
+  "generated_at": "2026-12-19 03:53 UTC",
+  "files_total": 2162,
+  "code_files": 1900,
+  "code_lines": 257350
  },
  "version": "1.3.2",
- "facts_hash": "fbfa61b0e79b6af0",
+ "facts_hash": "d4da6f54f25624e7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 897,
-   ".tsx": 493,
+   ".tsx": 495,
    ".sql": 361,
    ".mjs": 140,
    ".py": 7,
@@ -19281,7 +19281,7 @@
      "acknowledge_alert",
      "upsert_runtime_error"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -19344,7 +19344,7 @@
      "bitrix24-sync"
     ],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "",
@@ -19476,7 +19476,7 @@
      "external-companies"
     ],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "",
@@ -19559,7 +19559,7 @@
      "enfileirar_job",
      "retry_job"
     ],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "",
@@ -19710,7 +19710,7 @@
     "rpc_transitive": [
      "messaging_month_cost_cents"
     ],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "",
@@ -19733,7 +19733,7 @@
     "rpc_transitive": [
      "messaging_month_cost_cents"
     ],
-    "deps_count": 51
+    "deps_count": 52
    },
    {
     "path": "",
@@ -20124,7 +20124,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "*",
@@ -22226,7 +22226,7 @@
     "file": ".github/workflows/restore-drill.yml"
    }
   ],
-  "components_count": 377,
+  "components_count": 379,
   "hooks": [
    {
     "name": "useOrders",
@@ -24099,8 +24099,8 @@
   },
   {
    "module": "src/components",
-   "files": 376,
-   "lines": 47846,
+   "files": 378,
+   "lines": 47921,
    "tables": [
     "active_tracking",
     "alerts",
@@ -24786,7 +24786,7 @@
   {
    "module": "src/pages",
    "files": 186,
-   "lines": 33486,
+   "lines": 33505,
    "tables": [],
    "exports": [
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
@@ -49971,6 +49971,22 @@
    {
     "file": "src/components/ui/__tests__/stepper.test.tsx",
     "name": "tem nome acessivel proprio por padrao"
+   },
+   {
+    "file": "src/components/ui/__tests__/truncate-text.test.tsx",
+    "name": "TruncateText (FE-155)"
+   },
+   {
+    "file": "src/components/ui/__tests__/truncate-text.test.tsx",
+    "name": "usa o proprio texto como title quando o texto e dinamico"
+   },
+   {
+    "file": "src/components/ui/__tests__/truncate-text.test.tsx",
+    "name": "permite title explicito e elemento diferente de span"
+   },
+   {
+    "file": "src/components/ui/__tests__/truncate-text.test.tsx",
+    "name": "nao inventa title quando o conteudo e um elemento"
    },
    {
     "file": "src/components/ui/__tests__/undo-toast.test.tsx",
@@ -84504,7 +84520,7 @@
   },
   "src/components/alerts/alertsAdvanced/AlertListItem.tsx": {
    "path": "src/components/alerts/alertsAdvanced/AlertListItem.tsx",
-   "lines": 217,
+   "lines": 222,
    "exports": [
     "const AlertListItem"
    ]
@@ -87594,7 +87610,7 @@
   },
   "src/components/orders/AddressAutocomplete.tsx": {
    "path": "src/components/orders/AddressAutocomplete.tsx",
-   "lines": 450,
+   "lines": 460,
    "exports": [
     "function AddressAutocomplete"
    ],
@@ -89691,6 +89707,13 @@
    "path": "src/components/ui/tooltip.tsx",
    "lines": 29
   },
+  "src/components/ui/truncate-text.tsx": {
+   "path": "src/components/ui/truncate-text.tsx",
+   "lines": 26,
+   "exports": [
+    "function TruncateText"
+   ]
+  },
   "src/components/ui/undo-toast.tsx": {
    "path": "src/components/ui/undo-toast.tsx",
    "lines": 364,
@@ -90122,6 +90145,17 @@
     "marca a etapa atual com aria-current=step",
     "marca as etapas anteriores como concluidas e as seguintes como pendentes",
     "tem nome acessivel proprio por padrao"
+   ]
+  },
+  "src/components/ui/__tests__/truncate-text.test.tsx": {
+   "path": "src/components/ui/__tests__/truncate-text.test.tsx",
+   "lines": 34,
+   "is_test": true,
+   "tests": [
+    "TruncateText (FE-155)",
+    "usa o proprio texto como title quando o texto e dinamico",
+    "permite title explicito e elemento diferente de span",
+    "nao inventa title quando o conteudo e um elemento"
    ]
   },
   "src/components/ui/__tests__/undo-toast.test.tsx": {
@@ -101623,7 +101657,7 @@
   },
   "src/pages/Bitrix24Page.tsx": {
    "path": "src/pages/Bitrix24Page.tsx",
-   "lines": 407,
+   "lines": 410,
    "exports": [
     "function Bitrix24Page"
    ],
@@ -101791,7 +101825,7 @@
   },
   "src/pages/ExternalDataPage.tsx": {
    "path": "src/pages/ExternalDataPage.tsx",
-   "lines": 296,
+   "lines": 306,
    "exports": [
     "function ExternalDataPage"
    ],
@@ -101956,7 +101990,7 @@
   },
   "src/pages/JobQueuePage.tsx": {
    "path": "src/pages/JobQueuePage.tsx",
-   "lines": 465,
+   "lines": 468,
    "exports": [
     "function JobQueuePage"
    ],
@@ -104048,7 +104082,7 @@
   },
   "src/pages/messagingSettings/TemplatesTab.tsx": {
    "path": "src/pages/messagingSettings/TemplatesTab.tsx",
-   "lines": 80,
+   "lines": 83,
    "exports": [
     "function TemplatesTab"
    ]
@@ -118468,10 +118502,27 @@
   }
  },
  "git": {
-  "sha": "c174c7f3c89ac454a5cd6e0abdaf1c8a7877df44",
+  "sha": "999b0284407033953119934e261ce775c2604c40",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "999b028",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "feat(ui): componente TruncateText com title nos textos que podem variar (item 591) (#1579)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "src/components/alerts/alertsAdvanced/AlertListItem.tsx",
+     "src/components/orders/AddressAutocomplete.tsx",
+     "src/components/ui/__tests__/truncate-text.test.tsx",
+     "src/components/ui/truncate-text.tsx",
+     "src/pages/Bitrix24Page.tsx",
+     "src/pages/ExternalDataPage.tsx",
+     "src/pages/JobQueuePage.tsx",
+     "src/pages/messagingSettings/TemplatesTab.tsx"
+    ]
+   },
    {
     "sha": "c174c7f",
     "date": "2026-12-19",
@@ -118885,15 +118936,6 @@
      "src/lib/__tests__/uiChannel.test.ts",
      "src/lib/uiChannel.ts"
     ]
-   },
-   {
-    "sha": "4169154",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "docs(csv): fecha itens 224, 261, 575, 637, 638, 645 e 653 ja mergeados na main (#1543)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -118970,11 +119012,11 @@
     2
    ],
    [
-    "src/components/dashboard/AlertsPanel.tsx",
+    "src/components/alerts/alertsAdvanced/AlertListItem.tsx",
     1
    ],
    [
-    "src/components/dashboard/OrdersTable.tsx",
+    "src/components/orders/AddressAutocomplete.tsx",
     1
    ]
   ]

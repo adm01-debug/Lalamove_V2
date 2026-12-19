@@ -216,6 +216,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",
+   "src/components/ui/truncate-text.tsx",
    "src/hooks/useAlertGrouping.ts",
    "src/lib/utils.ts",
    "src/types/index.ts"
@@ -973,6 +974,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
+   "src/components/ui/truncate-text.tsx",
    "src/hooks/useDebouncedValue.ts",
    "src/hooks/useExternalData.ts",
    "src/hooks/useGeoSearch.ts",
@@ -1631,6 +1633,9 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/tooltip.tsx": [
+   "src/lib/utils.ts"
+  ],
+  "src/components/ui/truncate-text.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/ui/undo-toast.tsx": [
@@ -2508,6 +2513,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
+   "src/components/ui/truncate-text.tsx",
    "src/hooks/useBitrix24.ts",
    "src/hooks/useSearchParamsState.ts",
    "src/integrations/supabase/client.ts",
@@ -2644,6 +2650,7 @@
    "src/components/ui/query-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
+   "src/components/ui/truncate-text.tsx",
    "src/hooks/useDebouncedValue.ts",
    "src/hooks/useExternalData.ts",
    "src/pages/externalData/ExternalRecordDialog.tsx"
@@ -2729,6 +2736,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
+   "src/components/ui/truncate-text.tsx",
    "src/hooks/useJobQueue.ts"
   ],
   "src/pages/LalamoveOperationsPage.tsx": [
@@ -3595,6 +3603,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/query-state.tsx",
    "src/components/ui/table.tsx",
+   "src/components/ui/truncate-text.tsx",
    "src/hooks/useMessaging.ts",
    "src/pages/messagingSettings/TemplateDialog.tsx"
   ],
