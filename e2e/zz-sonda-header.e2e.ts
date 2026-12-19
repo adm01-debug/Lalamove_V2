@@ -1,42 +1,51 @@
-import { test } from '@playwright/test';
+import { test, type Page } from '@playwright/test';
+import { writeFileSync } from 'node:fs';
 import { abrirFluxo, exigirAcesso } from './helpers/fluxo';
 import { aplicarTela, TELAS_DE_REFERENCIA } from './helpers/viewports';
 
-const FIX = {
-  h1: 'outline-none text-base md:text-xl font-bold text-foreground break-words leading-tight',
-  p: 'text-xs md:text-sm text-muted-foreground break-words leading-tight hidden sm:block',
-};
+const SELETOR_BARRA = '[role="progressbar"][aria-label="Carregando a tela"]';
+async function estavel(page: Page) {
+  const barra = page.locator(SELETOR_BARRA);
+  const limite = Date.now() + 15000;
+  let ausenteDesde = Date.now();
+  while (Date.now() < limite) {
+    if ((await barra.count()) > 0) ausenteDesde = Date.now();
+    else if (Date.now() - ausenteDesde >= 500) return;
+    await page.waitForTimeout(50);
+  }
+}
 
 test(`sonda desktop`, async ({ page }) => {
   await aplicarTela(page, TELAS_DE_REFERENCIA[0]);
   await page.addInitScript(() => window.localStorage.setItem('lalamove-guardian-theme', 'light'));
   const abriu = await abrirFluxo(page, '/orders');
   exigirAcesso(abriu);
-  await page.waitForTimeout(1500);
-  await page.evaluate((f) => {
-    const header = document.querySelector('header') as HTMLElement;
-    const h1 = header.querySelector('h1') as HTMLElement;
-    const p = header.querySelector('p') as HTMLElement;
-    h1.className = f.h1; p.className = f.p;
-  }, FIX);
-  const medir = async (rotulo: string) => {
+  await page.locator('header [data-titulo-da-rota]').waitFor();
+  await estavel(page);
+  const med = async (rot: string) => {
     const r = await page.evaluate(() => {
-      const header = document.querySelector('header') as HTMLElement;
-      const h1 = header.querySelector('h1') as HTMLElement;
-      const b = h1.getBoundingClientRect();
-      return { headerH: Math.round(header.getBoundingClientRect().height), h1: `${Math.round(b.width)}x${Math.round(b.height)}` };
+      const h = document.querySelector('header') as HTMLElement;
+      return `header=${Math.round(h.getBoundingClientRect().height)} bodyW=${document.body.getBoundingClientRect().width} innerW=${window.innerWidth}`;
     });
-    console.log('PROBE ' + rotulo + ' ' + JSON.stringify(r));
+    console.log(`PROBE ${rot} ${r}`);
   };
-  await medir('normal');
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.evaluate(() => { document.documentElement.style.zoom = '0.5'; });
-  await page.waitForTimeout(600);
-  await medir('zoom50');
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.waitForTimeout(400);
-  await medir('reducedMotion');
-  await page.evaluate(() => { document.documentElement.style.fontSize = '32px'; const s = document.createElement('style'); s.textContent = 'html{font-size:32px!important}'; document.head.appendChild(s); });
-  await page.waitForTimeout(600);
-  await medir('fonte32');
+  await med('antes');
+  // salva o HTML completo da pagina para servir estaticamente
+  const html = await page.evaluate(() => document.documentElement.outerHTML.replace(/<script[\s\S]*?<\/script>/g, ''));
+  writeFileSync('/tmp/pagina-real.html', html);
+  // 1. remove todas as classes de animacao
+  await page.evaluate(() => {
+    document.querySelectorAll('[class*="animate-"]').forEach((el) => { el.className = el.className.replace(/\banimate-[\w-]+/g, ''); });
+  });
+  await page.waitForTimeout(300);
+  await med('sem-animacoes');
+  // 2. forcar reflow: width
+  await page.evaluate(() => { document.body.style.width = (document.body.clientWidth - 1) + 'px'; });
+  await page.waitForTimeout(300);
+  await med('reflow');
+  // 3. zoom in e out (como o usuario faz)
+  await page.evaluate(() => { (document.documentElement.style as any).zoom = '0.5'; });
+  await page.waitForTimeout(300); await med('zoom50');
+  await page.evaluate(() => { (document.documentElement.style as any).zoom = '1'; });
+  await page.waitForTimeout(300); await med('zoom100');
 });

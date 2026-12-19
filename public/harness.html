@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="/idx.css">
+<style>html,body{margin:0} main{height:2000px}</style></head><body>
+<header id="hdr" class="relative flex flex-col border-b border-border/50 bg-background/60 backdrop-blur-xl safe-area-top sticky top-0 z-50">
+ <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+ <div id="row" class="flex items-center justify-between min-h-[var(--header-h)] py-1 px-3 md:px-6 gap-2">
+  <div id="esq" class="flex items-center gap-2 md:gap-3 min-w-0 flex-1">
+   <div class="flex items-center gap-2 md:gap-4 min-w-0">
+    <button class="inline-flex items-center justify-center rounded-xl text-sm font-semibold h-11 w-11 shrink-0" aria-label="voltar">V</button>
+    <button class="md:hidden h-11 w-11 shrink-0" aria-label="menu">M</button>
+    <div class="flex items-center gap-2 md:gap-3 min-w-0 animate-fade-in">
+     <div id="bloco" class="min-w-0">
+      <h1 id="titulo" data-titulo-da-rota class="outline-none text-base md:text-xl font-bold text-foreground break-words leading-tight">Pedidos</h1>
+      <p id="sub" class="text-xs md:text-sm text-muted-foreground break-words leading-tight hidden sm:block">Gerencie entregas Lalamove</p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <button class="h-10 w-10 shrink-0" aria-label="tema">T</button>
+  <div class="hidden md:block xl:hidden"><button class="h-10 px-2">PT-BR</button></div>
+  <div class="hidden xl:block"><button class="h-10 px-4">Portugues do Brasil</button></div>
+  <div id="acoes" class="flex items-center gap-1.5 md:gap-3 shrink-0">
+   <button class="h-10 px-4">Exportar relatorio completo de entregas</button>
+  </div>
+ </div>
+</header>
+<main></main>
+</body></html>
