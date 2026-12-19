@@ -8,7 +8,7 @@ vi.mock('@/hooks/usePermissions', () => ({
 vi.mock('@/hooks/useSidebarCounts', () => ({
   useSidebarCounts: () => ({ unreadAlerts: 0, pendingApprovals: 0, openIncidents: 0, refetchCounts: vi.fn() }),
 }));
-vi.mock('@/hooks/useRealtimeSubscriptions', () => ({ useSidebarCountsRealtime: () => {} }));
+vi.mock('@/hooks/useRealtimeSubscriptions', () => ({ useSidebarCountsRealtime: () => {}, useOrdersRealtime: () => {} }));
 
 import { MobileSidebar } from '@/components/layout/MobileSidebar';
 
