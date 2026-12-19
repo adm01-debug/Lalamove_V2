@@ -61,7 +61,7 @@ export function AlcanceDaNavegacao({ horas }: { horas: number }) {
     <Card data-testid="alcance-da-navegacao">
       <CardHeader className="pb-3">
         <CardTitle className="text-base flex items-center gap-2">
-          <Layers className="h-4 w-4" />
+          <Layers aria-hidden="true" className="h-4 w-4" />
           Alcance da navegação (por papel)
         </CardTitle>
       </CardHeader>

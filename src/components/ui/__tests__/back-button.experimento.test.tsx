@@ -65,7 +65,7 @@ describe('BackButton — experimento do rotulo (etapa 179 / UX-179)', () => {
 
   it('braco A (icone) mantem so a seta e marca o via com o braco', () => {
     montar(usuarioComBraco(0));
-    const link = screen.getByRole('link', { name: new RegExp(`voltar para ${destinoLabel}`, 'i') });
+    const link = screen.getByRole('link', { name: `Voltar para ${destinoLabel}` });
     expect(link.textContent).not.toContain('Voltar para');
     act(() => link.click());
     expect(marcarVia).toHaveBeenCalledWith('back-button|back-button-label=icone');

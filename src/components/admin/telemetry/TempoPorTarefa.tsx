@@ -46,7 +46,7 @@ export function TempoPorTarefa() {
     <Card data-testid="tempo-por-tarefa">
       <CardHeader className="pb-3">
         <CardTitle className="text-base flex items-center gap-2">
-          <Timer className="h-4 w-4" />
+          <Timer aria-hidden="true" className="h-4 w-4" />
           Tempo por tarefa (p50 / p90)
         </CardTitle>
       </CardHeader>
