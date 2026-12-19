@@ -87,7 +87,7 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
             )}
           <div className="flex items-center gap-2 md:gap-3 min-w-0 animate-fade-in">
             {/* UX-089: sem ícone decorativo ao lado do título */}
-            <div className="min-w-0">
+            <div className="min-w-[12rem] max-w-[45%] md:max-w-[40%] 2xl:max-w-[35%]">
               <h1
                 data-titulo-da-rota
                 tabIndex={-1}
