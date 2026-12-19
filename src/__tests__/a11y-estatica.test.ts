@@ -58,15 +58,21 @@ describe("etapas 129/130/131 - guardas de acessibilidade estatica", () => {
     // o `aria-hidden` explicito no uso e o que sobrevive se alguem importar o
     // pacote por outro caminho. Icone sem rotulo proprio precisa declarar.
     const semMarcacao = listarTsx(SRC).flatMap((caminho) => {
+      // O caminho vem de listarTsx (varredura interna de src/), nunca de input externo.
+      // eslint-disable-next-line security/detect-non-literal-fs-filename
       const conteudo = readFileSync(caminho, "utf8");
       if (!/from "lucide-react"/.test(conteudo) && !/from 'lucide-react'/.test(conteudo)) return [];
       const importados = new Set(
+        // Padrao fixo sobre fonte do proprio repo; sem entrada externa que cause backtracking.
+        // eslint-disable-next-line security/detect-unsafe-regex
         [...conteudo.matchAll(/import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+["']lucide-react["']/g)]
           .flatMap((achado) => achado[1].split(","))
           .map((nome) => nome.trim().split(/\s+as\s+/)[0])
           .filter((nome) => nome && nome !== "LucideIcon" && !nome.startsWith("type ")),
       );
       const marcas = [
+        // Padrao fixo sobre fonte do proprio repo para achar a tag de abertura do icone.
+        // eslint-disable-next-line security/detect-unsafe-regex
         ...conteudo.matchAll(/<(?:[A-Za-z0-9_]+(?:\.|_)?)*?([A-Z][A-Za-z0-9_]*)\b((?:[^<>{}]|\{[^{}]*\})*)>/g),
       ];
       return marcas
