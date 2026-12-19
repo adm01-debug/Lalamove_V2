@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "37608f55f0d5c43bd64e9cc94ade1ec8756ac27a",
+  "sha": "c1f6fe912ab07c78ec325dd2ef23abfe5062ca54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 12:19 UTC",
+  "generated_at": "2026-12-19 13:24 UTC",
   "files_total": 2195,
   "code_files": 1924,
-  "code_lines": 260816
+  "code_lines": 261338
  },
  "version": "1.3.2",
- "facts_hash": "38c66c5b0300ec2d",
+ "facts_hash": "db0a4f0f5f1e3393",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -25133,7 +25133,7 @@
   {
    "module": "supabase/functions",
    "files": 346,
-   "lines": 55820,
+   "lines": 56342,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -25240,7 +25240,7 @@
     "vehicleType.ts: VehicleTypeEnum, SERVICE_TYPES_ACEITOS, toServiceTypeColumn, toVehicleTypeEnum",
     "sms.ts: TextChannelResult, DeliveryStatus, SmsSendResult, SmsInbound, SmsChannel, toGsm7",
     "whatsapp-test.ts: WhatsAppTestSender, EnvReader, WHATSAPP_TEST_MISSING_CONFIG, whatsAppTestSender",
-    "zapp.ts: ErrorAction, ERROR_CODE_ACTIONS, actionForErrorCode, SendOptions, TextChannelResult, TextChannel",
+    "zapp.ts: ErrorAction, ERROR_CODE_ACTIONS, actionForErrorCode, SendOptions, ZappLocation, ZappContact",
     "signature.ts: bodyForSignature, canonicalSignatureString, hmacSha256Hex, generateSignature, authorizationHeader"
    ],
    "docs": [
@@ -31829,7 +31829,19 @@
    },
    {
     "file": "supabase/functions/_shared/channels/zapp.ts",
+    "msg": ",\n        };\n      }\n      const connection = typeof parsed.connection === "
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.ts",
+    "msg": ",\n        };\n      }\n      const pending = typeof parsed.pending === "
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.ts",
     "msg": ",\n        };\n      }\n      const response = await doFetch(port.url, {\n        method: "
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.ts",
+    "msg": ",\n        };\n      }\n      const status = typeof parsed.status === "
    },
    {
     "file": "supabase/functions/_shared/channels/zapp.ts",
@@ -33650,6 +33662,10 @@
    {
     "file": "supabase/functions/_shared/channels/zapp.ts",
     "text": "Sem prazo explícito vale o TTL padrão: alerta de pedido entregue meia"
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.ts",
+    "text": "configurada nao existe caminho direto (mesma regra do `sendMedia`), entao a"
    },
    {
     "file": "supabase/functions/_shared/channels/zapp.ts",
@@ -42816,6 +42832,12 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/_shared/channels/zapp.ts",
+    "field": "status",
+    "value": "string",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/_shared/messaging/auto-notices.ts",
     "field": "type",
     "value": "DRIVER_NO_CONFIRMATION",
@@ -44580,6 +44602,24 @@
     "name": "iguaisSeguro",
     "params": "a: string, b: string",
     "body": "const ba = new TextEncoder().encode(a); const bb = new TextEncoder().encode(b); if (ba.length !== bb.length) return false; let diff = 0; for (let i = 0; i < ba.length; i++) diff |= ba[i] ^ bb[i]; return diff === 0;"
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.ts",
+    "name": "coordenadasValidas",
+    "params": "location: ZappLocation",
+    "body": "const { lat, lng } = location; return typeof lat === \"number\" && Number.isFinite(lat) && lat >= -90 && lat <= 90 && typeof lng === \"number\" && Number.isFinite(lng) && lng >= -180 && lng <= 180;"
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.ts",
+    "name": "contatoValido",
+    "params": "contact: ZappContact",
+    "body": "return typeof contact.name === \"string\" && contact.name.trim().length > 0 && typeof contact.phone === \"string\" && contact.phone.trim().length > 0;"
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.ts",
+    "name": "escolhasValidas",
+    "params": "choices: ZappChoice[]",
+    "body": "if (!Array.isArray(choices) || choices.length < 2 || choices.length > 10) return false; const digitos = new Set<string>(); const ids = new Set<string>(); for (const choice of choices) { if (!choice || typeof choice !== \"object\") return false; if (typeof choice.id !== \"string\" || !choice.id.trim()) return false; if (typeof choice.label !== \"string\" || !choice.label.trim()) return false; if (typeof choice.digit !== \"string\" || !/^[0-9]{1,2}$/u.test(choice.digit)) return false; if (digitos.has(choi …"
    },
    {
     "file": "supabase/functions/_shared/lalamove/signature.ts",
@@ -58302,6 +58342,46 @@
     "name": "porta unica: sem ZAPP_EXTERNAL_SEND_URL/SECRET o canal segue no transporte direto"
    },
    {
+    "file": "supabase/functions/_shared/channels/zapp.test.ts",
+    "name": "etapa 42: sendLocation envia lat/lng, nome, endereco e correlacao"
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.test.ts",
+    "name": "etapa 42: sendLocation recusa coordenadas fora do limite sem chamar o Zapp"
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.test.ts",
+    "name": "etapa 43: sendContact envia nome, telefone e empresa"
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.test.ts",
+    "name": "etapa 43: sendContact recusa contato sem nome ou telefone"
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.test.ts",
+    "name": "etapa 44: sendChoice envia pergunta e mapa digitado"
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.test.ts",
+    "name": "etapa 44: sendChoice recusa menos de 2 opcoes e digito repetido"
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.test.ts",
+    "name": "etapa 50: getMessage le o estado da mensagem com Bearer e versao"
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.test.ts",
+    "name": "etapa 50: getMessage recusa resposta sem status"
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.test.ts",
+    "name": "etapa 50: health devolve conexao e fila pendente"
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.test.ts",
+    "name": "porta unica: localizacao, contato, escolha e leitura nao caem no transporte direto"
+   },
+   {
     "file": "supabase/functions/_shared/lalamove/signature.test.ts",
     "name": "[HMAC API] string canônica tem os 4 campos e o \\\\r\\\\n\\\\r\\\\n literal"
    },
@@ -70083,6 +70163,12 @@
      "duplicate": [
       "compara:supabase/functions/_shared/channels/zapp.ts"
      ],
+     "string": [
+      "compara:supabase/functions/_shared/channels/zapp.ts",
+      "compara:supabase/functions/lalamove-api/index.ts",
+      "compara:supabase/functions/lalamove-api/proofsSync.ts",
+      "compara:supabase/functions/zapp-callback/ledger.ts"
+     ],
      "valid": [
       "compara:supabase/functions/_shared/messaging/notify-driver.ts"
      ],
@@ -70132,11 +70218,6 @@
      ],
      "DRIVER_CHANGED": [
       "escreve:supabase/functions/lalamove-api/index.ts"
-     ],
-     "string": [
-      "compara:supabase/functions/lalamove-api/index.ts",
-      "compara:supabase/functions/lalamove-api/proofsSync.ts",
-      "compara:supabase/functions/zapp-callback/ledger.ts"
      ]
     },
     "role": {
@@ -77714,6 +77795,16 @@
    },
    {
     "kind": "status",
+    "msg": "valor `string` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/_shared/channels/zapp.ts",
+     "compara:supabase/functions/lalamove-api/index.ts",
+     "compara:supabase/functions/lalamove-api/proofsSync.ts",
+     "compara:supabase/functions/zapp-callback/ledger.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `valid` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:supabase/functions/_shared/messaging/notify-driver.ts"
@@ -77795,15 +77886,6 @@
     "msg": "valor `DRIVER_CHANGED` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/lalamove-api/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `string` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/lalamove-api/index.ts",
-     "compara:supabase/functions/lalamove-api/proofsSync.ts",
-     "compara:supabase/functions/zapp-callback/ledger.ts"
     ]
    },
    {
@@ -107859,7 +107941,7 @@
   },
   "supabase/functions/_shared/channels/zapp.test.ts": {
    "path": "supabase/functions/_shared/channels/zapp.test.ts",
-   "lines": 611,
+   "lines": 819,
    "is_test": true,
    "errors": [
     ");\n});\n\nDeno.test("
@@ -107901,17 +107983,33 @@
     "porta unica: mídia acima do limite do contrato e recusada, sem caminho direto",
     "porta unica: porta fora do ar NAO cai no transporte direto",
     "porta unica: recusa do provedor nao reenvia pelo transporte direto",
-    "porta unica: sem ZAPP_EXTERNAL_SEND_URL/SECRET o canal segue no transporte direto"
+    "porta unica: sem ZAPP_EXTERNAL_SEND_URL/SECRET o canal segue no transporte direto",
+    "etapa 42: sendLocation envia lat/lng, nome, endereco e correlacao",
+    "etapa 42: sendLocation recusa coordenadas fora do limite sem chamar o Zapp",
+    "etapa 43: sendContact envia nome, telefone e empresa",
+    "etapa 43: sendContact recusa contato sem nome ou telefone",
+    "etapa 44: sendChoice envia pergunta e mapa digitado",
+    "etapa 44: sendChoice recusa menos de 2 opcoes e digito repetido",
+    "etapa 50: getMessage le o estado da mensagem com Bearer e versao",
+    "etapa 50: getMessage recusa resposta sem status",
+    "etapa 50: health devolve conexao e fila pendente",
+    "porta unica: localizacao, contato, escolha e leitura nao caem no transporte direto"
    ]
   },
   "supabase/functions/_shared/channels/zapp.ts": {
    "path": "supabase/functions/_shared/channels/zapp.ts",
-   "lines": 670,
+   "lines": 984,
    "exports": [
     "type ErrorAction",
     "const ERROR_CODE_ACTIONS",
     "function actionForErrorCode",
     "interface SendOptions",
+    "interface ZappLocation",
+    "interface ZappContact",
+    "interface ZappChoice",
+    "interface ZappMessageState",
+    "interface ZappHealth",
+    "interface ZappReadResult",
     "interface TextChannelResult",
     "interface TextChannel",
     "interface ZappConfig",
@@ -107930,7 +108028,10 @@
     " = avisar a operação (o destinatário precisa de\n * outro meio).\n */\nexport type ErrorAction = ",
     ",\n        error: ",
     ",\n        };\n      }\n\n      return await post(",
+    ",\n        };\n      }\n      const connection = typeof parsed.connection === ",
+    ",\n        };\n      }\n      const pending = typeof parsed.pending === ",
     ",\n        };\n      }\n      const response = await doFetch(port.url, {\n        method: ",
+    ",\n        };\n      }\n      const status = typeof parsed.status === ",
     ",\n  expired: ",
     ",\n  provider_rejected: ",
     ";\n\nexport const ERROR_CODE_ACTIONS: Record<string, ErrorAction> = {\n  invalid_number: ",
@@ -107971,6 +108072,11 @@
      "field": "status",
      "value": "failed",
      "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "string",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
@@ -107978,9 +108084,27 @@
     "Mesmo limite do contrato (`integration-messages`, GROUP_JID): id curto demais",
     "* Destino aceito pelo Zapp: telefone vira dígitos (mesma regra do Evolution) e",
     "Sem prazo explícito vale o TTL padrão: alerta de pedido entregue meia",
+    "configurada nao existe caminho direto (mesma regra do `sendMedia`), entao a",
     "Nunca lança: falta de secret não pode derrubar o despacho de alerta."
    ],
-   "doc": "Etapa 69 do plano Google Maps (decisão D2): canal Zapp Web. O Zapp é o provedor de WhatsApp Web da Promo Brindes. A interface é deliberadamente igual à do Evolution em `send-notification` — mesma assinatura `sendText(number, text)` devolvendo `{success, error?}` — para que o despacho troque de canal …"
+   "doc": "Etapa 69 do plano Google Maps (decisão D2): canal Zapp Web. O Zapp é o provedor de WhatsApp Web da Promo Brindes. A interface é deliberadamente igual à do Evolution em `send-notification` — mesma assinatura `sendText(number, text)` devolvendo `{success, error?}` — para que o despacho troque de canal …",
+   "calc_fns": [
+    {
+     "name": "coordenadasValidas",
+     "params": "location: ZappLocation",
+     "body": "const { lat, lng } = location; return typeof lat === \"number\" && Number.isFinite(lat) && lat >= -90 && lat <= 90 && typeof lng === \"number\" && Number.isFinite(lng) && lng >= -180 && lng <= 180;"
+    },
+    {
+     "name": "contatoValido",
+     "params": "contact: ZappContact",
+     "body": "return typeof contact.name === \"string\" && contact.name.trim().length > 0 && typeof contact.phone === \"string\" && contact.phone.trim().length > 0;"
+    },
+    {
+     "name": "escolhasValidas",
+     "params": "choices: ZappChoice[]",
+     "body": "if (!Array.isArray(choices) || choices.length < 2 || choices.length > 10) return false; const digitos = new Set<string>(); const ids = new Set<string>(); for (const choice of choices) { if (!choice || typeof choice !== \"object\") return false; if (typeof choice.id !== \"string\" || !choice.id.trim()) return false; if (typeof choice.label !== \"string\" || !choice.label.trim()) return false; if (typeof choice.digit !== \"string\" || !/^[0-9]{1,2}$/u.test(choice.digit)) return false; if (digitos.has(choi …"
+    }
+   ]
   },
   "supabase/functions/_shared/lalamove/signature.test.ts": {
    "path": "supabase/functions/_shared/lalamove/signature.test.ts",
@@ -119250,10 +119374,22 @@
   }
  },
  "git": {
-  "sha": "37608f55f0d5c43bd64e9cc94ade1ec8756ac27a",
+  "sha": "c1f6fe912ab07c78ec325dd2ef23abfe5062ca54",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "c1f6fe9",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "feat(zapp): envia localizacao, contato e escolha e le mensagem e saude no canal (itens 518/529/530/690/534) (#1649)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "docs/integracoes/zapp-lalamove.md",
+     "supabase/functions/_shared/channels/zapp.test.ts",
+     "supabase/functions/_shared/channels/zapp.ts"
+    ]
+   },
    {
     "sha": "37608f5",
     "date": "2026-12-19",
@@ -119678,15 +119814,6 @@
     "files": [
      "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
     ]
-   },
-   {
-    "sha": "ae01029",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): fecha itens 123, 191, 228, 241 e 605 no CSV de pendencias (#1608)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -119697,6 +119824,18 @@
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "docs/integracoes/zapp-lalamove.md",
+    2
+   ],
+   [
+    "supabase/functions/_shared/channels/zapp.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/channels/zapp.ts",
+    2
    ],
    [
     "supabase/functions/zapp-callback/index.ts",
@@ -119727,10 +119866,6 @@
     2
    ],
    [
-    "docs/integracoes/zapp-lalamove.md",
-    1
-   ],
-   [
     "docs/integracoes/zapp-messaging-api.yaml",
     1
    ],
@@ -119744,14 +119879,6 @@
    ],
    [
     "scripts/ci/contrato-zapp.unit.mjs",
-    1
-   ],
-   [
-    "supabase/functions/_shared/channels/zapp.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/channels/zapp.ts",
     1
    ],
    [

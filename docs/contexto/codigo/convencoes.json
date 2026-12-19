@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
+   "feat(zapp): envia localizacao, contato e escolha e le mensagem e saude no canal (itens 518/529/530/690/534) (#1649)",
    "feat(zapp): header X-Api-Version enviado, aceito e travado no contrato (item 689) (#1588)",
    "ci(workflows): liga os guardas offline e o KPI semanal do Actions (item 870) (#1582)",
    "ci(deno): contract-tests roda cada teste uma vez e no Deno 2 (item 875) (#1577)",
-   "chore(ci): o check tipos x banco passa a rodar no workflow de contexto (item 785) (#1408)",
-   "chore(migrations): aposenta duplicata 20250102000001_saved_filters (item 703 / AT-21) (#1620)"
+   "chore(ci): o check tipos x banco passa a rodar no workflow de contexto (item 785) (#1408)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

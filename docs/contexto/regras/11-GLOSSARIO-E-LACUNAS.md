@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `37608f55f0` · branch `main` · 2026-12-19 12:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c1f6fe912a` · branch `main` · 2026-12-19 13:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -275,6 +275,7 @@ _nenhum item encontrado_
 | status | valor `entregue` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/channels/sms.ts`<br>`escreve:supabase/functions/_shared/contract.fixtures.ts` |
 | status | valor `falha` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/channels/sms.ts` |
 | status | valor `enviado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/channels/sms.ts` |
+| status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/channels/zapp.ts`<br>`compara:supabase/functions/lalamove-api/index.ts`<br>`compara:supabase/functions/lalamove-api/proofsSync.ts`<br>`compara:supabase/functions/zapp-callback/ledger.ts` |
 | status | valor `valid` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/messaging/notify-driver.ts` |
 | status | valor `invalid` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/messaging/notify-driver.ts`<br>`escreve:supabase/functions/job-worker/index.ts` |
 | status | valor `ZERO_RESULTS` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/geo-gateway/providers/google.ts` |
@@ -287,7 +288,6 @@ _nenhum item encontrado_
 | status | valor `geocoded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/job-worker/index.ts` |
 | status | valor `not_found` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/job-worker/index.ts` |
 | status | valor `DRIVER_CHANGED` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/lalamove-api/index.ts` |
-| status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/lalamove-api/index.ts`<br>`compara:supabase/functions/lalamove-api/proofsSync.ts`<br>`compara:supabase/functions/zapp-callback/ledger.ts` |
 | status | valor `succeeded` para `last_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/health/CronJobsHealthPanel.tsx` |
 | status | valor `INACTIVE` para `tracking_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/map/hooks/useTrackingData.ts` |
 | status | valor `ACTIVE` para `tracking_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/orders/orderDetail/useOrderDetailData.ts`<br>`escreve:supabase/functions/lalamove-api/driverPosition.ts`<br>`filtra:src/hooks/useSLAMetrics.ts`<br>`filtra:src/lib/activeDeliveries.ts` |

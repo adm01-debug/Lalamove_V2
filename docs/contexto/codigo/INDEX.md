@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `37608f55f0d5c43bd64e9cc94ade1ec8756ac27a` (2026-12-19T09:18:52-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `c1f6fe912ab07c78ec325dd2ef23abfe5062ca54` (2026-12-19T10:23:44-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 2230 |
 | arquivos_codigo | 1562 |
-| linhas_codigo | 228161 |
+| linhas_codigo | 228683 |
 | rotas | 57 |
 | rotas_protegidas | 46 |
 | rotas_com_mfa | 17 |
@@ -328,15 +328,15 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14543 nós · 33498 arestas · 971 comunidades · grafo do commit `37608f55`
-- comunidades maiores: cn (224), vitest (214), lucide-react (204), geo-gateway/index.ts (175), types/index.ts (161), send-notification/index.ts (144), Sidebar.tsx (134), sonner (131), lalamove-api/index.ts (131), client.ts (125), ref_node_url (123), ref_node_fs (123)
+- 14560 nós · 33529 arestas · 1005 comunidades · grafo do commit `c1f6fe91`
+- comunidades maiores: cn (293), react (228), lucide-react (201), card.tsx (200), vitest (173), App.tsx (161), jsonResponse (142), ref_node_fs (122), NewOrderDialog (118), Sidebar.tsx (113), contract.ts (106), job-worker/index.ts (103)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (177)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (178)
 - inventario/estado/rotas.json (43)
-- supabase/functions/lalamove-api/index.ts (22)
-- supabase/migrations-ledger.txt (22)
+- supabase/functions/lalamove-api/index.ts (21)
+- supabase/migrations-ledger.txt (21)
 - src/components/layout/AppLayout.tsx (13)
 - src/components/layout/Sidebar.tsx (12)
 - src/components/layout/Header.tsx (11)
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-19 `c1f6fe9` feat(zapp): envia localizacao, contato e escolha e le mensagem e saude no canal (itens 518/529/530/690/534) (#1649)
 - 2026-12-19 `37608f5` feat(zapp): header X-Api-Version enviado, aceito e travado no contrato (item 689) (#1588)
 - 2026-12-19 `d8276c0` ci(workflows): liga os guardas offline e o KPI semanal do Actions (item 870) (#1582)
 - 2026-12-19 `0e3a8be` ci(deno): contract-tests roda cada teste uma vez e no Deno 2 (item 875) (#1577)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-19 `6a495cf` docs(item 32): fecha tombstones de migrations com evidencia local e do ledger (#1627)
 - 2026-12-19 `c8bd428` docs(cron): CRON_JOBS.md reflete os 28 jobs reais de producao (item 53) (#1626)
 - 2026-12-19 `1a7bb5e` docs(msg): registra inventario de telefones de motorista em producao (item 516) (#1625)
-- 2026-12-19 `57f3b0f` fix(pwa): acorda a aba no Background Sync e remove handler push morto (item 80) (#1624)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

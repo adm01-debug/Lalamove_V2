@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `37608f55f0` · branch `main` · 2026-12-19 12:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c1f6fe912a` · branch `main` · 2026-12-19 13:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -868,7 +868,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `sent` | compara, escreve | `src/hooks/useMessaging.ts`<br>`src/hooks/useNotificationHistory.ts`<br>`supabase/functions/_shared/channels/sms.ts`<br>`supabase/functions/_shared/channels/zapp.ts`<br>`supabase/functions/_shared/messaging/manual.ts`<br>… +3 |
 | `status` | `skipped` | escreve | `supabase/functions/job-worker/index.ts`<br>`supabase/functions/job-worker/message-fallback.ts` |
 | `status` | `stale` | compara | `src/pages/CacheMonitoringPage.tsx` |
-| `status` | `string` | compara | `supabase/functions/lalamove-api/index.ts`<br>`supabase/functions/lalamove-api/proofsSync.ts`<br>`supabase/functions/zapp-callback/ledger.ts` |
+| `status` | `string` | compara | `supabase/functions/_shared/channels/zapp.ts`<br>`supabase/functions/lalamove-api/index.ts`<br>`supabase/functions/lalamove-api/proofsSync.ts`<br>`supabase/functions/zapp-callback/ledger.ts` |
 | `status` | `success` | compara, escreve | `src/hooks/useCacheViews.ts`<br>`src/pages/CacheMonitoringPage.tsx` |
 | `status` | `suppressed` | compara, escreve | `src/hooks/useMessaging.ts`<br>`src/hooks/useNotificationHistory.ts`<br>`supabase/functions/_shared/messaging/manual.ts`<br>`supabase/functions/_shared/messaging/notify-driver.ts` |
 | `status` | `synced` | escreve | `src/components/ui/dataRefreshIndicator/SyncStatusBadge.tsx` |
@@ -1698,6 +1698,18 @@ _nenhum item encontrado_
 - **iguaisSeguro(a: string, b: string)** — `supabase/functions/_shared/bitrix24-oauth-state.ts`
   ```
   const ba = new TextEncoder().encode(a); const bb = new TextEncoder().encode(b); if (ba.length !== bb.length) return false; let diff = 0; for (let i = 0; i < ba.length; i++) diff |= ba[i] ^ bb[i]; return diff === 0;
+  ```
+- **coordenadasValidas(location: ZappLocation)** — `supabase/functions/_shared/channels/zapp.ts`
+  ```
+  const { lat, lng } = location; return typeof lat === "number" && Number.isFinite(lat) && lat >= -90 && lat <= 90 && typeof lng === "number" && Number.isFinite(lng) && lng >= -180 && lng <= 180;
+  ```
+- **contatoValido(contact: ZappContact)** — `supabase/functions/_shared/channels/zapp.ts`
+  ```
+  return typeof contact.name === "string" && contact.name.trim().length > 0 && typeof contact.phone === "string" && contact.phone.trim().length > 0;
+  ```
+- **escolhasValidas(choices: ZappChoice[])** — `supabase/functions/_shared/channels/zapp.ts`
+  ```
+  if (!Array.isArray(choices) || choices.length < 2 || choices.length > 10) return false; const digitos = new Set<string>(); const ids = new Set<string>(); for (const choice of choices) { if (!choice || typeof choice !== "object") return false; if (typeof choice.id !== "string" || !choice.id.trim()) return false; if (typeof choice.label !== "string" || !choice.label.trim()) return false; if (typeof choice.digit !== "string" || !/^[0-9]{1,2}$/u.test(choice.digit)) return false; if (digitos.has(choi …
   ```
 - **generateSignature(secret: string, method: string, path: string, timestamp: string | number, body: string,)** — `supabase/functions/_shared/lalamove/signature.ts`
   ```
@@ -2685,7 +2697,7 @@ _nenhum item encontrado_
 | seletor  | `src/lib/wcag.ts` |
 | Erro ao gerar PDF | `src/pages/AdminTelemetriaPage.tsx` |
 | Erro ao limpar dados antigos | `src/pages/AdminTelemetriaPage.tsx` |
-| … +207 linhas — lista completa em `context.json` | |
+| … +210 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2732,13 +2744,13 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (4281 testes em 531 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4291 testes em 531 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `scripts/db-audit/check-migration-drift.test.mjs` | 76 | aceita migration com nome e SQL equivalentes no ledger · aceita registro legado sem name/statements, sem inventar evidencia · fixa arquivo legado por hash sem chamar seus bytes de conteudo historico · name-and-file-pinned falha para arquivo/nome alterado ou SQL recuperado no ledger … |
 | `supabase/functions/_shared/contract.test.ts` | 71 | formato único de erro: estrutura consistente · [${name}] payload válido é aceito (v1) · [${name}] corpo vazio é aceito (contrato de corpo opcional) · [${name}] corpo que não é objeto retorna 422 no formato único … |
-| `supabase/functions/_shared/channels/zapp.test.ts` | 37 | zapp: envia POST com Bearer, número só com dígitos e corpo JSON · zapp: omite instance quando ausente · zapp: destinatário vazio não chama a API · zapp: erro HTTP devolve status e trecho do corpo … |
+| `supabase/functions/_shared/channels/zapp.test.ts` | 47 | zapp: envia POST com Bearer, número só com dígitos e corpo JSON · zapp: omite instance quando ausente · zapp: destinatário vazio não chama a API · zapp: erro HTTP devolve status e trecho do corpo … |
 | `src/components/ui/__tests__/data-refresh-indicator.test.tsx` | 34 | DataRefreshIndicator · minimal: mostra tempo relativo quando nao ha erro nem refresh · minimal: mostra Erro quando error e informado · minimal: mostra Atualizando... durante refresh … |
 | `src/lib/lalamoveUapiPayload.test.ts` | 34 | uapiData · desembrulha o payload cru da UAPI · continua aceitando o envelope do proxy externo legado · devolve undefined quando a UAPI recusa a chamada … |
 | `src/lib/__tests__/lalamoveOrderEdit.test.ts` | 33 | normalizeOrderStatus · mapeia aliases legados para o enum canônico · devolve null para valores desconhecidos · isTerminalStatus … |
@@ -3567,4 +3579,4 @@ _nenhum item encontrado_
 | coleta - via Avenida" com um "A" acentuado custa 2. A regra e agressiva de | `supabase/functions/_shared/channels/sms.ts` |
 | é o mesmo do WhatsApp, então reusar a regra evita divergência entre canais. | `supabase/functions/_shared/channels/zapp.ts` |
 | Mesmo limite do contrato (`integration-messages`, GROUP_JID): id curto demais | `supabase/functions/_shared/channels/zapp.ts` |
-| … +263 linhas — lista completa em `context.json` | |
+| … +264 linhas — lista completa em `context.json` | |
