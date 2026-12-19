@@ -58,6 +58,15 @@ export default tseslint.config(
     },
   },
   {
+    // Item 227 (FE-172): nenhuma linha de `src` passa de 400 caracteres. As
+    // linhas gigantes foram reformatadas em 19/12/2026 e o teto vira erro no
+    // `npm run lint` (que a CI roda em `lint-and-typecheck`) para nao voltarem.
+    files: ["src/**/*.{ts,tsx}"],
+    rules: {
+      "max-len": ["error", { code: 400, ignoreComments: true, ignoreUrls: true, ignoreRegExpLiterals: true }],
+    },
+  },
+  {
     // Etapa 81: quem pode falar no console e o proprio logger, os testes e as
     // ferramentas de linha de comando (`scripts`, `e2e`) -- essas rodam no terminal,
     // nunca no navegador do usuario.
