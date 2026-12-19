@@ -24,17 +24,18 @@ conta como no ar; 404 ou timeout derruba o run).
 
 ## Pré-requisito (uma vez)
 
-Secrets de Actions no repo usados pelo workflow — **todos os quatro** precisam
+Secrets de Actions no repo usados pelo workflow — **todos os três** precisam
 existir; faltando qualquer um, o passo correspondente falha:
 
 | Secret | Para quê |
 |---|---|
-| `SUPABASE_ACCESS_TOKEN` | Personal Access Token do Supabase; autentica `supabase functions deploy` |
-| `SUPABASE_URL` | base dos health checks (`$SUPABASE_URL/functions/v1/<edge>`) |
-| `SUPABASE_SECRET_KEY` | chave enviada nos health checks (edge com `verify_jwt` barra sem ela) |
-| `GATEWAY_KEY` | chave usada no smoke test `provider-status` do `geo-gateway` |
+| `SUPABASE_ACCESS_TOKEN` | Personal Access Token do Supabase; autentica `supabase functions deploy` e `functions list` |
+| `VITE_SUPABASE_URL` | base dos health checks e do smoke test (`$SUPABASE_URL/functions/v1/<edge>`) |
+| `SUPABASE_SECRET_KEY` | chave enviada no health check das edges alteradas e no `provider-status` do `geo-gateway` |
 
-O token nunca entra em código ou log.
+O token nunca entra em código ou log. No workflow, `VITE_SUPABASE_URL` é
+exposto como `SUPABASE_URL` e `SUPABASE_SECRET_KEY` como `GATEWAY_KEY` — são
+nomes internos do job, não secrets separados.
 
 ## Mapa de verify_jwt (resumo)
 
@@ -42,7 +43,16 @@ O token nunca entra em código ou log.
 |---|---|---|
 | lalamove-webhook, llm-wh | **false** | Lalamove não envia JWT; assinatura HMAC validada em código |
 | mcp-query | **false** | valida JWT em código + RPC de autorização |
-| todas as demais | true | callers são frontend autenticado ou Bearer service_role |
+| bitrix24-oauth-callback, login-guard, password-reset-request | **false** | chamados antes de existir sessão (callback OAuth, login, pedido de redefinição) |
+| telemetry-csp-report, web-vitals | **false** | o navegador não envia JWT em `report-uri`/beacon |
+| sms-callback, zapp-callback, bitrix24-process-queue, new-device-alert | **false** | webhooks de terceiros; autenticados por assinatura/segredo próprio em código |
+| check-driver-alerts, escalate-alerts, evaluate-driver | **false** | chamadas de servidor para servidor (simulate-driver-movement, job-worker, cron e webhook) com Bearer interno, sem sessão de usuário |
+| todas as demais (24) | true | callers são frontend autenticado ou Bearer service_role |
+
+São **39** functions em `supabase/functions/` (fora `_shared`): 15 com
+`verify_jwt = false` e 24 com `verify_jwt = true`. Fonte da verdade é o
+`supabase/config.toml`; a tabela completa, gerada do arquivo, fica em
+`docs/ci/MATRIZ_EDGE_TABELA.md`.
 
 ⚠️ Jobs de `pg_cron` que invocam functions com `verify_jwt = true` precisam
 enviar `Authorization: Bearer <service_role>` — com anon key o cron recebe 401.

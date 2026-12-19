@@ -37,7 +37,7 @@ workflow falhar de forma estranha.
 | Squash | `squash_merge_commit_title=COMMIT_OR_PR_TITLE` · `squash_merge_commit_message=COMMIT_MESSAGES` | `github_get_repo` |
 | Environments | **3**: `copilot` · `Preview` · `Production` — todos sem protection rule e sem política de branch | `github_list_environments` |
 | Actions | `enabled=true` · `allowed_actions=**all**` · `sha_pinning_required=**false**` | `github_get_actions_permissions` |
-| Secrets de Actions | **7** no total: front (3) e deploy de edges (4). Front: `VITE_SUPABASE_URL` · `VITE_SUPABASE_PUBLISHABLE_KEY` · `VITE_SUPABASE_PROJECT_ID`. Deploy (`deploy-edges.yml`): `SUPABASE_ACCESS_TOKEN` · `SUPABASE_URL` · `SUPABASE_SECRET_KEY` · `GATEWAY_KEY`. CI: `SUPABASE_DB_URL`. Fora o `GITHUB_TOKEN` automático. | `github_list_actions_secrets` (nomes) |
+| Secrets de Actions | **14** nomes referenciados pelos workflows (medido em 2026-12-19 com `grep -rhoE 'secrets\.[A-Z0-9_]+' .github/workflows/`): front (3) `VITE_SUPABASE_URL` · `VITE_SUPABASE_PUBLISHABLE_KEY` · `VITE_SUPABASE_PROJECT_ID`; banco (1) `SUPABASE_DB_URL` (backup diário, contexto); edges (2) `SUPABASE_ACCESS_TOKEN` (deploy, migrations, inventário, pendentes) · `SUPABASE_SECRET_KEY` (deploy); E2E autenticado por papel (8) `E2E_{ADMIN,MANAGER,OPERATOR,VIEWER}_{EMAIL,PASSWORD}`. Fora o `GITHUB_TOKEN` automático. `SUPABASE_URL` e `GATEWAY_KEY` **não** são secrets: no `deploy-edges.yml` são o nome interno do job para `VITE_SUPABASE_URL` e `SUPABASE_SECRET_KEY`. | `gh api repos/:owner/:repo/actions/secrets` (nomes) + `grep` nos workflows |
 | PRs abertas | **10**, todas do Dependabot (#68–#77), só `package.json` + `package-lock.json` | `github_graphql` |
 | `homepage` do repo | `https://lalamove-v2.vercel.app` → **responde `200` em 13/12/2026** e é alias do deploy de produção; a nota anterior ("provavelmente obsoleto") estava errada, ver `docs/agentes/deploy.md` | `github_get_repo` + `curl -I` |
 
@@ -59,7 +59,7 @@ Consequências práticas, não teóricas:
 
 ## Workflows
 
-Há **7** arquivos em `.github/workflows/` (mais os workflows dinâmicos do GitHub: Dependabot,
+Há **9** arquivos em `.github/workflows/` (mais os workflows dinâmicos do GitHub: Dependabot,
 Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 
 | Workflow | `name:` | Gatilho |
@@ -71,6 +71,8 @@ Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 | `apply-migrations.yml` | `Apply Migrations (manual)` | só `workflow_dispatch` (inputs: `files`) |
 | `migrations-pendentes.yml` | `Migrations pendentes (aviso no merge)` | `push` em `main` + `workflow_dispatch` — compara `supabase/migrations/` com o ledger de produção e abre PR com o `migrations-ledger.txt`; **não aplica DDL** |
 | `e2e-autenticado.yml` | `E2E autenticado por papel` | `push` em `main` + `workflow_dispatch` — roda o RBAC autenticado, onde o secret `E2E_*` é permitido |
+| `backup-diario.yml` | `Backup diario do banco` | `schedule` (diário 05:17 UTC) + `workflow_dispatch` — `pg_dump` de `public` para artefato do GitHub usando `SUPABASE_DB_URL`; sem o secret sai verde com aviso |
+| `restore-drill.yml` | `Restore drill mensal` | `schedule` (dia 1, 05:47 UTC) + `workflow_dispatch` — restaura o último artefato `backup-banco` num Postgres descartável e compara contagem por tabela |
 
 | Job | `name:` | O que roda | Depende de | Required |
 |---|---|---|---|---|
