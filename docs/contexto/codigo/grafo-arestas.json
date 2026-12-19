@@ -4151,6 +4151,7 @@
    "supabase/functions/lalamove-api/borda.ts",
    "supabase/functions/lalamove-api/clockSkew.ts",
    "supabase/functions/lalamove-api/coordinates.ts",
+   "supabase/functions/lalamove-api/corpoRequisicao.ts",
    "supabase/functions/lalamove-api/cotaPreventiva.ts",
    "supabase/functions/lalamove-api/cotacaoPersistida.ts",
    "supabase/functions/lalamove-api/driverPosition.ts",

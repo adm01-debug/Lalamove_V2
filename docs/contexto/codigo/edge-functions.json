@@ -856,8 +856,8 @@
    "nome": "lalamove-api",
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
-   "arquivos": 11,
-   "linhas": 3030,
+   "arquivos": 12,
+   "linhas": 3088,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -929,7 +929,7 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 21
+   "testes": 22
   },
   {
    "nome": "lalamove-gateway",

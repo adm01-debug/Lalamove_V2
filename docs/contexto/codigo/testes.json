@@ -14,11 +14,11 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 622,
+ "total": 623,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 39,
-  "edge (deno)": 162,
+  "edge (deno)": 163,
   "guard (node --test)": 47,
   "unit (vitest)": 356
  },
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 165
+   "arquivos": 166
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -5000,6 +5000,15 @@
    "casos": 17
   },
   {
+   "arquivo": "supabase/functions/lalamove-api/corpoRequisicao.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 109,
+   "testa": [
+    "supabase/functions/lalamove-api/corpoRequisicao.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/lalamove-api/cota-preventiva-805.test.ts",
    "tipo": "edge (deno)",
    "linhas": 55,
@@ -6093,6 +6102,7 @@
   "supabase/functions/lalamove-api/borda.ts": 1,
   "supabase/functions/lalamove-api/clockSkew.ts": 1,
   "supabase/functions/lalamove-api/coordinates.ts": 1,
+  "supabase/functions/lalamove-api/corpoRequisicao.ts": 1,
   "supabase/functions/lalamove-api/cotaPreventiva.ts": 1,
   "supabase/functions/lalamove-api/cotacaoPersistida.ts": 1,
   "supabase/functions/lalamove-api/driverPosition.ts": 1,

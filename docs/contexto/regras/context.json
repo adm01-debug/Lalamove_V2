@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a87a642e872a8acc6c4d579aba59cabb9211b70f",
+  "sha": "318cef3d093e2b4c1f6149f5e95fac1a23db206c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 05:37 UTC",
-  "files_total": 2167,
-  "code_files": 1905,
-  "code_lines": 258389
+  "generated_at": "2026-12-19 05:49 UTC",
+  "files_total": 2169,
+  "code_files": 1907,
+  "code_lines": 258556
  },
  "version": "1.3.2",
- "facts_hash": "eaf2b48f4f000e0f",
+ "facts_hash": "d6a27b1288884b85",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -210,7 +210,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 899,
+   ".ts": 901,
    ".tsx": 498,
    ".sql": 361,
    ".mjs": 140,
@@ -25126,8 +25126,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 339,
-   "lines": 54853,
+   "files": 341,
+   "lines": 55020,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -60218,6 +60218,26 @@
    {
     "file": "supabase/functions/lalamove-api/coordinates.test.ts",
     "name": "falha do upsert de paradas NAO se perde: volta em ok:false com a causa"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/corpoRequisicao.test.ts",
+    "name": "123: cotacao minima leva serviceType, idioma padrao e stops"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/corpoRequisicao.test.ts",
+    "name": "123: cotacao com agendamento, rota otimizada, extras e item"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/corpoRequisicao.test.ts",
+    "name": "123: sem extra limpo, specialRequests nao vai no corpo (nem como lista vazia)"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/corpoRequisicao.test.ts",
+    "name": "123: pedido minimo manda so quotationId, sender e recipients"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/corpoRequisicao.test.ts",
+    "name": "123: pedido com POD e metadata carrega os dois, e isPODEnabled=false tambem vai"
    },
    {
     "file": "supabase/functions/lalamove-api/cota-preventiva-805.test.ts",
@@ -111983,6 +112003,30 @@
     "// nunca eram escritos (100% NULL em produção) — ficavam como coluna morta e o ponto"
    ]
   },
+  "supabase/functions/lalamove-api/corpoRequisicao.test.ts": {
+   "path": "supabase/functions/lalamove-api/corpoRequisicao.test.ts",
+   "lines": 109,
+   "is_test": true,
+   "doc": "Item 123 (AT-05): o corpo enviado a Lalamove passa a ter teste proprio. Antes a montagem morava dentro do `index.ts` e um campo errado so aparecia em producao. Asserts byte a byte contra a forma que a API v3 documenta.",
+   "tests": [
+    "123: cotacao minima leva serviceType, idioma padrao e stops",
+    "123: cotacao com agendamento, rota otimizada, extras e item",
+    "123: sem extra limpo, specialRequests nao vai no corpo (nem como lista vazia)",
+    "123: pedido minimo manda so quotationId, sender e recipients",
+    "123: pedido com POD e metadata carrega os dois, e isPODEnabled=false tambem vai"
+   ]
+  },
+  "supabase/functions/lalamove-api/corpoRequisicao.ts": {
+   "path": "supabase/functions/lalamove-api/corpoRequisicao.ts",
+   "lines": 73,
+   "exports": [
+    "interface CorpoQuotacao",
+    "function montarCorpoDeCotacao",
+    "interface CorpoPedido",
+    "function montarCorpoDePedido"
+   ],
+   "doc": "Item 123 (AT-05): a montagem do corpo mandado para a Lalamove ficava dentro do `index.ts` (case a case), entao um campo errado no POST de cotacao/pedido so aparecia em producao. Aqui a montagem e pura e testavel; `index.ts` so chama."
+  },
   "supabase/functions/lalamove-api/cota-preventiva-805.test.ts": {
    "path": "supabase/functions/lalamove-api/cota-preventiva-805.test.ts",
    "lines": 55,
@@ -112172,7 +112216,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 2258,
+   "lines": 2243,
    "exports": [
     "function fetchComTimeout",
     "const CHANGE_DRIVER_REASONS"
@@ -118679,10 +118723,39 @@
   }
  },
  "git": {
-  "sha": "a87a642e872a8acc6c4d579aba59cabb9211b70f",
+  "sha": "318cef3d093e2b4c1f6149f5e95fac1a23db206c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "318cef3",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "test(lalamove-api): extrai a montagem do corpo de cotacao/pedido para modulo puro e testa byte a byte (item 123) (#1602)",
+    "files": [
+     "supabase/functions/lalamove-api/corpoRequisicao.test.ts",
+     "supabase/functions/lalamove-api/corpoRequisicao.ts",
+     "supabase/functions/lalamove-api/index.ts"
+    ]
+   },
+   {
+    "sha": "7ab2707",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): fecha itens 176, 188, 194 e 196 no CSV de pendencias (#1601)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
+   {
+    "sha": "973a52e",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): fecha itens 651, 652 e 255 com evidencia dos testes E2E e do tempo real (#1599)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
    {
     "sha": "a87a642",
     "date": "2026-12-19",
@@ -119036,54 +119109,12 @@
      "src/lib/__tests__/uiChannel.test.ts",
      "src/lib/uiChannel.ts"
     ]
-   },
-   {
-    "sha": "8e472d2",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "test(e2e): confere cabecalho consistente em 12 rotas (item 640 / UX-095) (#1559)",
-    "files": [
-     "e2e/cabecalho-consistencia.e2e.ts",
-     "src/components/layout/Sidebar.tsx"
-    ]
-   },
-   {
-    "sha": "025b1b9",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "test(a11y): cobre foco, anuncio, item ativo e menus da navegacao (item 646 / UX-115) (#1566)",
-    "files": [
-     "src/components/layout/__tests__/navigation-a11y.test.tsx"
-    ]
-   },
-   {
-    "sha": "73dfa9b",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(ux): hover no menu prepara tambem os dados da rota (item 628 / UX-070) (#1560)",
-    "files": [
-     "performance-budget.json",
-     "src/hooks/__tests__/usePrefetch.dados.test.tsx",
-     "src/hooks/useActiveAlerts.ts",
-     "src/hooks/useDrivers.ts",
-     "src/hooks/usePendingApprovals.ts",
-     "src/hooks/usePrefetch.ts",
-     "src/hooks/useRecentOrders.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    21
-   ],
-   [
-    "src/components/layout/Sidebar.tsx",
-    3
-   ],
-   [
-    "performance-budget.json",
-    2
+    23
    ],
    [
     "src/components/layout/__tests__/AppLayout.foco-gaveta.test.tsx",
@@ -119102,19 +119133,31 @@
     2
    ],
    [
-    "src/components/layout/__tests__/navigation-a11y.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/useRecentOrders.ts",
-    2
-   ],
-   [
     "src/components/layout/MobileSidebar.tsx",
     2
    ],
    [
+    "src/components/layout/Sidebar.tsx",
+    2
+   ],
+   [
+    "supabase/functions/lalamove-api/corpoRequisicao.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/lalamove-api/corpoRequisicao.ts",
+    1
+   ],
+   [
+    "supabase/functions/lalamove-api/index.ts",
+    1
+   ],
+   [
     "e2e/fluxo-pedidos.e2e.ts",
+    1
+   ],
+   [
+    "performance-budget.json",
     1
    ],
    [
@@ -119138,19 +119181,15 @@
     1
    ],
    [
+    "src/components/layout/__tests__/navigation-a11y.test.tsx",
+    1
+   ],
+   [
     "src/hooks/__tests__/useOrdersRealtime.test.tsx",
     1
    ],
    [
     "src/hooks/__tests__/useRecentOrders.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useRealtimeSubscriptions.ts",
-    1
-   ],
-   [
-    "e2e/confirmacoes-destrivas.e2e.ts",
     1
    ]
   ]
