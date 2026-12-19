@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `4454f396b97f4790e7cb82db4c194d4e834a939b` (2026-12-19T01:43:30-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `17b5a3d822074b64f1e5c2658ba1b9b3760ed0af` (2026-12-19T01:59:30-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 2197 |
 | arquivos_codigo | 1539 |
-| linhas_codigo | 224841 |
+| linhas_codigo | 225004 |
 | rotas | 57 |
 | rotas_protegidas | 46 |
 | rotas_com_mfa | 17 |
@@ -328,13 +328,13 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14330 nós · 33029 arestas · 949 comunidades · grafo do commit `4454f396`
-- comunidades maiores: cn (237), vitest (205), lucide-react (202), contract.ts (199), react (184), @tanstack/react-query (168), send-notification/index.ts (146), ref_node_fs (144), lalamove-api/index.ts (121), ref_node_url (118), EvaluationsPage.tsx (117), Order (114)
+- 14331 nós · 33030 arestas · 968 comunidades · grafo do commit `17b5a3d8`
+- comunidades maiores: cn (287), @tanstack/react-query (251), vitest (247), contract.ts (205), react (198), card.tsx (189), send-notification/index.ts (175), Sidebar.tsx (162), 4. Componentes, hooks, libs e estado — **revisado** (155), ref_node_url (139), App.tsx (139), lucide-react (133)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (144)
-- inventario/estado/rotas.json (45)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (148)
+- inventario/estado/rotas.json (44)
 - supabase/migrations-ledger.txt (29)
 - supabase/functions/lalamove-api/index.ts (20)
 - src/components/layout/AppLayout.tsx (12)
@@ -439,6 +439,10 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-19 `17b5a3d` feat(lote): progresso e botão Parar durante a abertura das conversas (item 503) (#1590)
+- 2026-12-19 `b00fb76` docs(auditoria): fecha item 435, contatos e motoristas ja paginam por range (#1589)
+- 2026-12-19 `da3bb98` docs(pendencias): tira pedido de apply ja feito do P-15 e fecha o item 429 (#1587)
+- 2026-12-19 `131335b` docs(auditoria): fecha item 448 como nao aplicavel (lote nao tem acao destrutiva) (#1586)
 - 2026-12-19 `4454f39` test(estados): cobre carregando, erro e vazio no mapa ao vivo e no painel (item 454) (#1585)
 - 2026-12-19 `6c1546d` docs(auditoria): fecha item 57 ja corrigido no #1069 (#1584)
 - 2026-12-19 `235cf6a` docs(auditoria): realinha colunas dos itens 114, 231, 577 e 591 no CSV (#1583)
@@ -450,10 +454,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-18 `070c23f` docs(auditoria): fecha itens 202, 213, 230 e 588 e redige dado real residual (#1575)
 - 2026-12-18 `938eb4f` docs(auditoria): fecha itens ja resolvidos na main e sincroniza o checklist de seguranca (#1573)
 - 2026-12-18 `d904549` feat(navegacao): suite tablet deterministica e regressao visual de cabecalho e menu (itens 676 e 679) (#1572)
-- 2026-12-18 `21fe3ad` feat(navegacao): contrato de URL no Voltar (overlay push, filtro replace, wizard ?novo=1) (#1571)
-- 2026-12-18 `41d65c2` test(e2e): mede a duracao da troca de tela nas 5 rotas mais usadas (item 632 / UX-078) (#1563)
-- 2026-12-18 `76be082` test(layout): trava remontagem do menu e cabecalho na troca de rota (item 680 / UX-190) (#1569)
-- 2026-12-18 `01db6c2` feat(ux): unifica indicador de item ativo nas navegacoes (item 635 / UX-084) (#1565)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

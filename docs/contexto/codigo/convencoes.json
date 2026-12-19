@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
-   "test(estados): cobre carregando, erro e vazio no mapa ao vivo e no painel (item 454) (#1585)",
-   "docs(auditoria): fecha item 57 ja corrigido no #1069 (#1584)",
-   "docs(auditoria): realinha colunas dos itens 114, 231, 577 e 591 no CSV (#1583)",
-   "docs(agentes): contagens de edges e e2e saem de comando, nao de numero fixo (item 114) (#1581)",
-   "fix(a11y): foco volta ao botao do menu ao fechar a gaveta mobile (item 231) (#1580)"
+   "feat(lote): progresso e botão Parar durante a abertura das conversas (item 503) (#1590)",
+   "docs(auditoria): fecha item 435, contatos e motoristas ja paginam por range (#1589)",
+   "docs(pendencias): tira pedido de apply ja feito do P-15 e fecha o item 429 (#1587)",
+   "docs(auditoria): fecha item 448 como nao aplicavel (lote nao tem acao destrutiva) (#1586)",
+   "test(estados): cobre carregando, erro e vazio no mapa ao vivo e no painel (item 454) (#1585)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

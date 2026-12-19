@@ -995,12 +995,12 @@
   {
    "arquivo": "src/components/dashboard/__tests__/BatchActionsToolbar.resumo.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 86,
+   "linhas": 163,
    "testa": [
     "src/components/dashboard/BatchActionsToolbar.tsx",
     "src/types/index.ts"
    ],
-   "casos": 3
+   "casos": 7
   },
   {
    "arquivo": "src/components/dashboard/__tests__/BatchActionsToolbar.tracking.test.tsx",

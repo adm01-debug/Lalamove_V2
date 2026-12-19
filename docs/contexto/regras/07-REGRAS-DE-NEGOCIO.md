@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4454f396b9` · branch `main` · 2026-12-19 04:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `17b5a3d822` · branch `main` · 2026-12-19 04:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2518,6 +2518,7 @@ _nenhum item encontrado_
 | Nao foi possivel ler o CSV | `src/components/contacts/ImportContactsDialog.tsx` |
 | Nenhum pedido selecionado possui contato de fornecedor. | `src/components/dashboard/BatchActionsToolbar.tsx` |
 | Nenhum pedido selecionado tem link de rastreamento oficial. | `src/components/dashboard/BatchActionsToolbar.tsx` |
+| Nenhum telefone válido no lote. Pedidos sem telefone: ${semTelefone}. | `src/components/dashboard/BatchActionsToolbar.tsx` |
 | Não foi possível copiar: permissão de clipboard negada. | `src/components/dashboard/BatchActionsToolbar.tsx` |
 | Telefone inválido para o pedido ${rotulo}. | `src/components/dashboard/BatchActionsToolbar.tsx` |
 | >       <div className= | `src/components/dashboard/CardBoundary.tsx` |
@@ -2673,8 +2674,7 @@ _nenhum item encontrado_
 | Grupo do Zapp inválido: ${invalidos.join( | `src/pages/AlertConfigurationsPage.tsx` |
 | Alerta não encontrado | `src/pages/AlertsPage.tsx` |
 | Conta bloqueada por ${formatRemainingTime(lockResult.remainingSeconds)} após ${lockResult.attemptCount} tentativas falhadas. | `src/pages/AuthPage.tsx` |
-| Conta temporariamente bloqueada. Tente novamente em ${formatRemainingTime(status.remainingSeconds)}. | `src/pages/AuthPage.tsx` |
-| … +202 linhas — lista completa em `context.json` | |
+| … +203 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2721,7 +2721,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (4224 testes em 522 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4229 testes em 522 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2860,6 +2860,7 @@ _nenhum item encontrado_
 | `supabase/functions/lalamove-webhook/editSummary.test.ts` | 10 | etapa 107: endereco alterado aparece no resumo e vira patch · etapa 107: contato alterado (nome e telefone) vira um item so · etapa 107: sem mudanca real nao gera resumo nem patch · etapa 107: parada nova e parada removida aparecem no resumo … |
 | `supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts` | 10 | etapa 093: em pedido pendente a atribuicao grava MATCHED e a linha do historico · etapa 093: troca de motorista em pedido vivo vira linha de historico, sem regredir status · etapa 093: DRIVER_ASSIGNED atrasado NAO rebaixa pedido concluido · etapa 093: pedido inexistente nao vira escrita fantasma … |
 | `scripts/db-audit/check-screen-permission-db-guards.test.mjs` | 9 | cruza permissao e papel da tela com a trava no banco e marca TRAVADA / SEM TRAVA · ignora papel ARIA, papel de mensagem e permissao que so aparece em teste da tela · declara o vocabulario de papeis lido do enum app_role · resume a contagem e lista a trava do banco que a tela ainda nao usa … |
+| `src/components/dashboard/__tests__/BatchActionsToolbar.resumo.test.tsx` | 9 | UX-139 — resumo do lote antes de abrir as conversas · mostra quantos abrem e quantos ficam sem contato, e nada abre antes de confirmar · so abre as conversas depois de confirmar · cancelar nao abre nenhuma conversa … |
 | `src/components/map/__tests__/MapSettingsPanel.test.tsx` | 9 | MapSettingsPanel Integration · renders correctly when shown · updates sliders correctly · handles save action with loading state … |
 | `src/components/map/liveMap/__tests__/liveMapPieces.test.tsx` | 9 | componentes e hooks da etapa 168 (LiveMap) · LiveMapMetricsHud mostra ativos, alertas, media e parados · LiveMapMetricsHud usa travessao quando nao ha veiculo em movimento · LiveMapControlBar dispara cada alternancia … |
 | `src/components/orders/newOrder/__tests__/ConfirmacaoNoMapa.test.tsx` | 9 | ConfirmacaoNoMapa · nao renderiza nada sem endereco resolvido · nao renderiza quando o provedor nao devolveu coordenada · pede a imagem estatica centrada no ponto, com marcador … |
@@ -3024,7 +3025,6 @@ _nenhum item encontrado_
 | `src/components/orders/newOrder/__tests__/recotacao.test.ts` | 5 | useOrderSubmission — cotacao recotada pela edge (item 99) · preco novo mostra o valor da edge e pede confirmacao de novo · cotacao sem data de validade nao bloqueia o envio localmente · 409 QUOTATION_PRICE_CHANGED chega a tela (o error nao pode ser lancado antes) … |
 | `src/components/orders/orderDetail/aguardandoOperador.test.ts` | 5 | aguardandoOperador (etapa 115) · sem mensagens nenhuma nao sinaliza nada · ultima palavra do motorista sinaliza aguardando operador · depois que a operacao responde o aviso sai do pedido … |
 | `src/components/ui/__tests__/button-aschild.test.tsx` | 5 | Button asChild · mantém as classes do filho junto das do Button · executa o handler do Button e o do filho · entrega o ref no elemento renderizado, não no Slot … |
-| `src/components/ui/__tests__/icon-button.test.tsx` | 5 | IconButton · usa o label como nome acessivel do botao · repassa onClick ao botao · mostra o tooltip com o label ao focar, sem depender de TooltipProvider externo … |
 | … +222 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

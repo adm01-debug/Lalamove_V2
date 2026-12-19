@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "4454f396b97f4790e7cb82db4c194d4e834a939b",
+  "commit": "17b5a3d822074b64f1e5c2658ba1b9b3760ed0af",
   "branch": "main",
-  "data_commit": "2026-12-19T01:43:30-03:00",
+  "data_commit": "2026-12-19T01:59:30-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "17b5a3d",
+    "data": "2026-12-19",
+    "assunto": "feat(lote): progresso e botão Parar durante a abertura das conversas (item 503) (#1590)"
+   },
+   {
+    "sha": "b00fb76",
+    "data": "2026-12-19",
+    "assunto": "docs(auditoria): fecha item 435, contatos e motoristas ja paginam por range (#1589)"
+   },
+   {
+    "sha": "da3bb98",
+    "data": "2026-12-19",
+    "assunto": "docs(pendencias): tira pedido de apply ja feito do P-15 e fecha o item 429 (#1587)"
+   },
+   {
+    "sha": "131335b",
+    "data": "2026-12-19",
+    "assunto": "docs(auditoria): fecha item 448 como nao aplicavel (lote nao tem acao destrutiva) (#1586)"
+   },
    {
     "sha": "4454f39",
     "data": "2026-12-19",
@@ -111,33 +131,13 @@
     "sha": "f3fba1e",
     "data": "2026-12-18",
     "assunto": "feat(ux): centraliza medidas da navegacao em tokens CSS (item 634 / UX-083) (#1564)"
-   },
-   {
-    "sha": "5eb3758",
-    "data": "2026-12-18",
-    "assunto": "test(e2e): cobre voltar ao topo na troca de tela e movimento reduzido (item 631 / UX-077) (#1562)"
-   },
-   {
-    "sha": "66167b4",
-    "data": "2026-12-18",
-    "assunto": "feat(ux): reduz ruido da faixa superior e leva favorito ao menu Mais (item 639 / UX-089) (#1558)"
-   },
-   {
-    "sha": "0c06632",
-    "data": "2026-12-18",
-    "assunto": "feat(navegacao): acoes de pagina no cabecalho via contexto (item 633 / UX-081) (#1556)"
-   },
-   {
-    "sha": "909fda3",
-    "data": "2026-12-18",
-    "assunto": "chore(ci): reajusta teto do bundle inicial para o medido na main + 1 KB (#1561)"
    }
   ],
   "arquivos_mudados_7d": 2227,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 161
+    "mudancas": 165
    },
    {
     "pasta": "src/components/ui",
@@ -168,20 +168,20 @@
     "mudancas": 62
    },
    {
-    "pasta": "inventario/estado/rotas.json",
-    "mudancas": 45
-   },
-   {
     "pasta": "src/lib/__tests__",
     "mudancas": 45
    },
    {
-    "pasta": "supabase/functions/lalamove-webhook",
-    "mudancas": 40
+    "pasta": "inventario/estado/rotas.json",
+    "mudancas": 44
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 38
+    "mudancas": 40
+   },
+   {
+    "pasta": "supabase/functions/lalamove-webhook",
+    "mudancas": 40
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 144
+    "mudancas": 148
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 45
+    "mudancas": 44
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -262,10 +262,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 7
    },
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "supabase/functions/evaluate-driver/index.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 7
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2197,
   "arquivos_codigo": 1539,
-  "linhas_codigo": 224841,
+  "linhas_codigo": 225004,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -544,7 +544,7 @@
   },
   "src/components": {
    "arquivos": 379,
-   "linhas": 48042
+   "linhas": 48205
   },
   "src/contracts": {
    "arquivos": 3,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4454f396b97f4790e7cb82db4c194d4e834a939b",
+  "sha": "17b5a3d822074b64f1e5c2658ba1b9b3760ed0af",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 04:44 UTC",
+  "generated_at": "2026-12-19 04:59 UTC",
   "files_total": 2163,
   "code_files": 1901,
-  "code_lines": 257551
+  "code_lines": 257714
  },
  "version": "1.3.2",
- "facts_hash": "17cc9598e1330630",
+ "facts_hash": "93b4b1b15332e1f7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -24107,7 +24107,7 @@
   {
    "module": "src/components",
    "files": 379,
-   "lines": 48042,
+   "lines": 48205,
    "tables": [
     "active_tracking",
     "alerts",
@@ -30784,6 +30784,10 @@
    {
     "file": "src/components/dashboard/BatchActionsToolbar.tsx",
     "msg": "Nenhum pedido selecionado tem link de rastreamento oficial."
+   },
+   {
+    "file": "src/components/dashboard/BatchActionsToolbar.tsx",
+    "msg": "Nenhum telefone válido no lote. Pedidos sem telefone: ${semTelefone}."
    },
    {
     "file": "src/components/dashboard/BatchActionsToolbar.tsx",
@@ -47042,6 +47046,26 @@
    {
     "file": "src/components/dashboard/__tests__/BatchActionsToolbar.resumo.test.tsx",
     "name": "cancelar nao abre nenhuma conversa"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/BatchActionsToolbar.resumo.test.tsx",
+    "name": "UX-139 — progresso e parada durante a serie de janelas"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/BatchActionsToolbar.resumo.test.tsx",
+    "name": "mostra o andamento e abre uma conversa a cada 500 ms"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/BatchActionsToolbar.resumo.test.tsx",
+    "name": "parar interrompe a serie, cancela os timers e informa quantas ficaram"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/BatchActionsToolbar.resumo.test.tsx",
+    "name": "parar depois de abertas todas as conversas nao cancela nada a mais"
+   },
+   {
+    "file": "src/components/dashboard/__tests__/BatchActionsToolbar.resumo.test.tsx",
+    "name": "limpar a selecao durante a serie tambem cancela os timers pendentes"
    },
    {
     "file": "src/components/dashboard/__tests__/BatchActionsToolbar.tracking.test.tsx",
@@ -84948,13 +84972,14 @@
   },
   "src/components/dashboard/BatchActionsToolbar.tsx": {
    "path": "src/components/dashboard/BatchActionsToolbar.tsx",
-   "lines": 229,
+   "lines": 315,
    "exports": [
     "function BatchActionsToolbar"
    ],
    "errors": [
     "Nenhum pedido selecionado possui contato de fornecedor.",
     "Nenhum pedido selecionado tem link de rastreamento oficial.",
+    "Nenhum telefone válido no lote. Pedidos sem telefone: ${semTelefone}.",
     "Não foi possível copiar: permissão de clipboard negada.",
     "Telefone inválido para o pedido ${rotulo}."
    ],
@@ -85082,13 +85107,18 @@
   },
   "src/components/dashboard/__tests__/BatchActionsToolbar.resumo.test.tsx": {
    "path": "src/components/dashboard/__tests__/BatchActionsToolbar.resumo.test.tsx",
-   "lines": 86,
+   "lines": 163,
    "is_test": true,
    "tests": [
     "UX-139 — resumo do lote antes de abrir as conversas",
     "mostra quantos abrem e quantos ficam sem contato, e nada abre antes de confirmar",
     "so abre as conversas depois de confirmar",
-    "cancelar nao abre nenhuma conversa"
+    "cancelar nao abre nenhuma conversa",
+    "UX-139 — progresso e parada durante a serie de janelas",
+    "mostra o andamento e abre uma conversa a cada 500 ms",
+    "parar interrompe a serie, cancela os timers e informa quantas ficaram",
+    "parar depois de abertas todas as conversas nao cancela nada a mais",
+    "limpar a selecao durante a serie tambem cancela os timers pendentes"
    ]
   },
   "src/components/dashboard/__tests__/BatchActionsToolbar.tracking.test.tsx": {
@@ -118564,10 +118594,50 @@
   }
  },
  "git": {
-  "sha": "4454f396b97f4790e7cb82db4c194d4e834a939b",
+  "sha": "17b5a3d822074b64f1e5c2658ba1b9b3760ed0af",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "17b5a3d",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "feat(lote): progresso e botão Parar durante a abertura das conversas (item 503) (#1590)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "src/components/dashboard/BatchActionsToolbar.tsx",
+     "src/components/dashboard/__tests__/BatchActionsToolbar.resumo.test.tsx"
+    ]
+   },
+   {
+    "sha": "b00fb76",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): fecha item 435, contatos e motoristas ja paginam por range (#1589)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
+   {
+    "sha": "da3bb98",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): tira pedido de apply ja feito do P-15 e fecha o item 429 (#1587)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "docs/pendencias/P-15-pipeline-escalonamento-alertas.md",
+     "docs/pendencias/P-16-hooks-orfaos-triagem.md"
+    ]
+   },
+   {
+    "sha": "131335b",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): fecha item 448 como nao aplicavel (lote nao tem acao destrutiva) (#1586)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
    {
     "sha": "4454f39",
     "date": "2026-12-19",
@@ -118907,59 +118977,12 @@
      "src/components/layout/Header.tsx",
      "src/components/layout/__tests__/Header.indicador-dados.test.tsx"
     ]
-   },
-   {
-    "sha": "7931000",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(a11y): avisa abre em nova aba nos links externos do pedido (item 236 / UX-156) (#1557)",
-    "files": [
-     "src/components/lalamove/UapiOrderHistoryPanel.tsx",
-     "src/components/orders/orderDetail/DeliveryProofsSection.tsx",
-     "src/components/orders/orderDetail/DriverSection.tsx",
-     "src/components/orders/orderDetail/GuardianIntelligenceSection.tsx",
-     "src/components/orders/orderDetail/OrderDetailHeader.tsx",
-     "src/components/orders/orderDetail/RouteSection.tsx",
-     "src/components/orders/orderDetail/__tests__/orderDetailSections.test.tsx"
-    ]
-   },
-   {
-    "sha": "3c6fbb3",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): valida estritamente as mensagens do canal entre abas (item 657) (#1544)",
-    "files": [
-     "docs/agentes/navegacao.md",
-     "src/lib/__tests__/uiChannel.test.ts",
-     "src/lib/uiChannel.ts"
-    ]
-   },
-   {
-    "sha": "9f0be6a",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(infra): garante bit executavel dos hooks de git no clone (item 76) (#1555)",
-    "files": [
-     ".githooks/commit-msg",
-     ".githooks/pre-commit",
-     "scripts/ci/install-git-hooks.mjs"
-    ]
-   },
-   {
-    "sha": "a0fbad6",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): limita x-request-id do gateway a UUID (item 698) (#1553)",
-    "files": [
-     "supabase/functions/lalamove-gateway/index.ts",
-     "supabase/functions/lalamove-gateway/route.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    13
+    17
    ],
    [
     "src/components/layout/Header.tsx",
@@ -118975,7 +118998,7 @@
    ],
    [
     "docs/agentes/navegacao.md",
-    3
+    2
    ],
    [
     "src/pages/OrdersPage.tsx",
@@ -118986,16 +119009,24 @@
     2
    ],
    [
-    "src/lib/__tests__/uiChannel.test.ts",
-    2
-   ],
-   [
-    "src/lib/uiChannel.ts",
-    2
-   ],
-   [
     "performance-budget.json",
     2
+   ],
+   [
+    "src/components/dashboard/BatchActionsToolbar.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/__tests__/BatchActionsToolbar.resumo.test.tsx",
+    1
+   ],
+   [
+    "docs/pendencias/P-15-pipeline-escalonamento-alertas.md",
+    1
+   ],
+   [
+    "docs/pendencias/P-16-hooks-orfaos-triagem.md",
+    1
    ],
    [
     "src/pages/__tests__/DashboardRedesigned.estados.test.tsx",
@@ -119027,14 +119058,6 @@
    ],
    [
     "src/components/ui/truncate-text.tsx",
-    1
-   ],
-   [
-    "src/pages/Bitrix24Page.tsx",
-    1
-   ],
-   [
-    "src/pages/ExternalDataPage.tsx",
     1
    ]
   ]
