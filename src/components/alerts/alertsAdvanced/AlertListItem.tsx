@@ -1,4 +1,5 @@
 import { forwardRef, memo } from 'react';
+import { TruncateText } from '@/components/ui/truncate-text';
 import { motion } from 'framer-motion';
 import { BadgeCheck, Eye, Trash2, AlertCircle, Clock } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -70,14 +71,16 @@ export const AlertListItem = memo(
             <Icon className={cn('w-3 h-3', severity.color)} />
           </div>
           <div className="flex-1 min-w-0">
-            <p
+            <TruncateText
+              as="p"
+              title={alert.title}
               className={cn(
-                'text-xs font-medium truncate',
+                'text-xs font-medium',
                 !alert.isRead ? 'text-foreground' : 'text-muted-foreground',
               )}
             >
               {alert.title}
-            </p>
+            </TruncateText>
           </div>
           <span className="text-xs text-muted-foreground shrink-0">
             {formatTimeAgo(alert.createdAt)}
@@ -126,14 +129,16 @@ export const AlertListItem = memo(
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1">
-            <h4
+            <TruncateText
+              as="h4"
+              title={alert.title}
               className={cn(
-                'font-semibold text-sm truncate',
+                'font-semibold text-sm',
                 !alert.isRead ? 'text-foreground' : 'text-muted-foreground',
               )}
             >
               {alert.title}
-            </h4>
+            </TruncateText>
             {!alert.isRead && (
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse shrink-0" />
             )}

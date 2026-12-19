@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { TruncateText } from '@/components/ui/truncate-text';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -193,7 +194,7 @@ export default function ExternalDataPage() {
                       <TableRow key={record.id}>
                         <TableCell className="font-medium max-w-[200px]">
                           <span className="flex items-center gap-2">
-                            <span title={record.name || '—'} className="truncate">{record.name || '—'}</span>
+                            <TruncateText title={record.name || '—'}>{record.name || '—'}</TruncateText>
                             {record.is_active === false && (
                               <Badge variant="secondary" className="shrink-0">
                                 Inativa
@@ -202,19 +203,28 @@ export default function ExternalDataPage() {
                           </span>
                         </TableCell>
                         {activeTable === 'supplier_branches' && (
-                          <TableCell className="max-w-[180px] truncate text-muted-foreground">
-                            {record.supplier_name || '—'}
+                          <TableCell className="max-w-[180px] text-muted-foreground">
+                            <TruncateText title={record.supplier_name || '—'} className="block">
+                              {record.supplier_name || '—'}
+                            </TruncateText>
                           </TableCell>
                         )}
                         {activeTable === 'employees' && (
-                          <TableCell className="max-w-[200px] truncate text-muted-foreground">
-                            {[record.cargo, record.departamento].filter(Boolean).join(' · ') || '—'}
+                          <TableCell className="max-w-[200px] text-muted-foreground">
+                            <TruncateText
+                              title={[record.cargo, record.departamento].filter(Boolean).join(' · ') || '—'}
+                              className="block"
+                            >
+                              {[record.cargo, record.departamento].filter(Boolean).join(' · ') || '—'}
+                            </TruncateText>
                           </TableCell>
                         )}
-                        <TableCell className="max-w-[250px] truncate text-muted-foreground">
+                        <TableCell className="max-w-[250px] text-muted-foreground">
                           <span className="flex items-center gap-1">
                             <MapPin className="w-3 h-3 flex-shrink-0" />
-                            {record.address || '—'}
+                            <TruncateText title={record.address || '—'}>
+                              {record.address || '—'}
+                            </TruncateText>
                           </span>
                         </TableCell>
                         <TableCell className="text-muted-foreground whitespace-nowrap">
@@ -228,11 +238,11 @@ export default function ExternalDataPage() {
                             </span>
                           ) : '—'}
                         </TableCell>
-                        <TableCell className="text-muted-foreground max-w-[180px] truncate">
+                        <TableCell className="text-muted-foreground max-w-[180px]">
                           {record.email ? (
                             <span className="flex items-center gap-1">
                               <Mail className="w-3 h-3 flex-shrink-0" />
-                              {record.email}
+                              <TruncateText title={record.email}>{record.email}</TruncateText>
                             </span>
                           ) : '—'}
                         </TableCell>
