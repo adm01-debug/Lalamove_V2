@@ -1,6 +1,7 @@
 import { assertEquals, assert } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { isWhatsAppGroupJid } from "../phone.ts";
 import {
+  API_VERSION,
   createZappChannel,
   normalizeZappDestination,
   normalizeZappNumber,
@@ -31,6 +32,9 @@ Deno.test("zapp: envia POST com Bearer, número só com dígitos e corpo JSON", 
   const headers = captured.init!.headers as Record<string, string>;
   assertEquals(headers.Authorization, "Bearer key-123");
   assertEquals(headers["Content-Type"], "application/json");
+  // Etapa 18: a versão do contrato vai no mesmo request da autenticação.
+  assertEquals(headers["X-Api-Version"], API_VERSION);
+  assertEquals(API_VERSION, "1");
   assertEquals(JSON.parse(String(captured.init!.body)), {
     number: "5541999998888",
     text: "Olá",
@@ -420,6 +424,8 @@ Deno.test("porta unica: colaborador sai por e-mail com audience collaborator", a
   assertEquals(captured.url, "https://zapp.supabase.co/functions/v1/external-send-message");
   const headers = captured.init!.headers as Record<string, string>;
   assertEquals(headers["x-cron-secret"], "s".repeat(16));
+  // Etapa 18: a porta única carrega a mesma versão do contrato.
+  assertEquals(headers["X-Api-Version"], API_VERSION);
   assertEquals(JSON.parse(String(captured.init!.body)), {
     action: "send",
     project: "lalamove",

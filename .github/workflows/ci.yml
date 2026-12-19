@@ -458,7 +458,7 @@ jobs:
       # V2. Sem esta checagem, campo renomeado de um lado (ou codigo de erro novo)
       # passa calado e a divergencia aparece com motorista na rua. O SHA-256
       # fixado no script e o mesmo numero que o lado Zapp usa para travar a copia.
-      - name: Contrato Zapp <-> Lalamove (eventos, status, codigos, hash)
+      - name: Contrato Zapp <-> Lalamove (eventos, status, codigos, versao, hash)
         run: node scripts/ci/contrato-zapp.mjs
       # Etapa 283 (M-145): o inventario acusava 48 `.test.ts` de edge function
       # no disco que nenhum workflow executava - "CI verde" dava a impressao de
