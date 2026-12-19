@@ -1,4 +1,4 @@
-import { forwardRef, useState, useMemo } from 'react';
+import { forwardRef, useState, useMemo, useCallback } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ChevronRight, Package } from 'lucide-react';
@@ -18,23 +18,24 @@ export const OrdersTable = forwardRef<HTMLDivElement, OrdersTableProps>(function
   const openAlerts = useMemo(() => buildOpenAlertsByOrder(alerts ?? []), [alerts]);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
-  const handleToggleSelect = (id: string, checked: boolean) => {
-    const newSelected = new Set(selectedIds);
-    if (checked) {
-      newSelected.add(id);
-    } else {
-      newSelected.delete(id);
-    }
-    setSelectedIds(newSelected);
-  };
+  const handleToggleSelect = useCallback((id: string, checked: boolean) => {
+    setSelectedIds((prev) => {
+      const newSelected = new Set(prev);
+      if (checked) {
+        newSelected.add(id);
+      } else {
+        newSelected.delete(id);
+      }
+      return newSelected;
+    });
+  }, []);
 
-  const handleToggleAll = (checked: boolean) => {
-    if (checked) {
-      setSelectedIds(new Set(orders.map((o) => o.id)));
-    } else {
-      setSelectedIds(new Set());
-    }
-  };
+  const handleToggleAll = useCallback(
+    (checked: boolean) => {
+      setSelectedIds(checked ? new Set(orders.map((o) => o.id)) : new Set());
+    },
+    [orders],
+  );
 
   const selectedOrders = useMemo(
     () => orders.filter((o) => selectedIds.has(o.id)),
@@ -88,7 +89,7 @@ export const OrdersTable = forwardRef<HTMLDivElement, OrdersTableProps>(function
               order={order}
               onViewDetails={onViewDetails}
               isSelected={selectedIds.has(order.id)}
-              onSelect={(checked) => handleToggleSelect(order.id, checked)}
+              onSelect={handleToggleSelect}
               openAlerts={openAlerts}
             />
           ))}
