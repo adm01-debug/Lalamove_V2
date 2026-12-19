@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "57f3b0f8c52ad3813b57eaa96d9eb14cf79bb81f",
+  "commit": "cafbb78423cc459ae2a0a0848a268a49df59fc1c",
   "branch": "main",
-  "data_commit": "2026-12-19T06:30:07-03:00",
+  "data_commit": "2026-12-19T07:14:47-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "cafbb78",
+    "data": "2026-12-19",
+    "assunto": "test(e2e): cobre sincronia entre duas abas (item 660) (#1628)"
+   },
+   {
+    "sha": "6a495cf",
+    "data": "2026-12-19",
+    "assunto": "docs(item 32): fecha tombstones de migrations com evidencia local e do ledger (#1627)"
+   },
+   {
+    "sha": "c8bd428",
+    "data": "2026-12-19",
+    "assunto": "docs(cron): CRON_JOBS.md reflete os 28 jobs reais de producao (item 53) (#1626)"
+   },
+   {
+    "sha": "1a7bb5e",
+    "data": "2026-12-19",
+    "assunto": "docs(msg): registra inventario de telefones de motorista em producao (item 516) (#1625)"
+   },
    {
     "sha": "57f3b0f",
     "data": "2026-12-19",
@@ -111,33 +131,13 @@
     "sha": "0c2b266",
     "data": "2026-12-19",
     "assunto": "test(geo): grava fixtures do Mapbox (busca, rota, matriz, mapa) e testa replay no provider (item 241) (#1603)"
-   },
-   {
-    "sha": "318cef3",
-    "data": "2026-12-19",
-    "assunto": "test(lalamove-api): extrai a montagem do corpo de cotacao/pedido para modulo puro e testa byte a byte (item 123) (#1602)"
-   },
-   {
-    "sha": "7ab2707",
-    "data": "2026-12-19",
-    "assunto": "docs(auditoria): fecha itens 176, 188, 194 e 196 no CSV de pendencias (#1601)"
-   },
-   {
-    "sha": "973a52e",
-    "data": "2026-12-19",
-    "assunto": "docs(auditoria): fecha itens 651, 652 e 255 com evidencia dos testes E2E e do tempo real (#1599)"
-   },
-   {
-    "sha": "a87a642",
-    "data": "2026-12-19",
-    "assunto": "test(e2e): cobre retomada do rascunho do novo pedido apos recarregar (item 651) (#1597)"
    }
   ],
-  "arquivos_mudados_7d": 2257,
+  "arquivos_mudados_7d": 2259,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 183
+    "mudancas": 187
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 166
+    "mudancas": 170
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -282,10 +282,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/restore-drill.sh",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/hooks/useCommandPaletteSearch.ts",
     "mudancas": 6
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/OrdersPage.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/dashboard/BatchActionsToolbar.tsx",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2226,
-  "arquivos_codigo": 1561,
-  "linhas_codigo": 227978,
+  "arquivos_total": 2228,
+  "arquivos_codigo": 1562,
+  "linhas_codigo": 228058,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,10 +324,10 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 630,
+  "testes": 631,
   "workflows": 9,
   "scripts": 129,
-  "docs_md": 156
+  "docs_md": 157
  },
  "por_pasta": {
   "e2e/a11y.e2e.ts": {
@@ -405,6 +405,10 @@
   "e2e/mobile-shell.e2e.ts": {
    "arquivos": 1,
    "linhas": 139
+  },
+  "e2e/multiaba.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 80
   },
   "e2e/navegacao-desempenho.e2e.ts": {
    "arquivos": 1,

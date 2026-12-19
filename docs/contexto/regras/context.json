@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "57f3b0f8c52ad3813b57eaa96d9eb14cf79bb81f",
+  "sha": "cafbb78423cc459ae2a0a0848a268a49df59fc1c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 09:32 UTC",
-  "files_total": 2191,
-  "code_files": 1923,
-  "code_lines": 260688
+  "generated_at": "2026-12-19 10:15 UTC",
+  "files_total": 2193,
+  "code_files": 1924,
+  "code_lines": 260768
  },
  "version": "1.3.2",
- "facts_hash": "4e5cf35ae0ae5ab1",
+ "facts_hash": "1fc3d639fd7d09b4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -210,7 +210,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 912,
+   ".ts": 913,
    ".tsx": 498,
    ".sql": 361,
    ".mjs": 142,
@@ -23779,8 +23779,8 @@
   },
   {
    "module": "e2e",
-   "files": 39,
-   "lines": 3801,
+   "files": 40,
+   "lines": 3881,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -23823,6 +23823,7 @@
     "e2e/login-lockout.e2e.ts",
     "e2e/mfa.e2e.ts",
     "e2e/mobile-shell.e2e.ts",
+    "e2e/multiaba.e2e.ts",
     "e2e/navegacao-desempenho.e2e.ts",
     "e2e/navegacao-movimento.e2e.ts",
     "e2e/navegacao-voltar-navegador.e2e.ts",
@@ -79141,6 +79142,28 @@
     "timeout: 30_000,"
    ]
   },
+  "e2e/multiaba.e2e.ts": {
+   "path": "e2e/multiaba.e2e.ts",
+   "lines": 80,
+   "params": [
+    {
+     "name": "CHAVE_TEMA",
+     "value": "'lalamove-guardian-theme'"
+    },
+    {
+     "name": "MENU_DA_CONTA",
+     "value": "'Menu da conta'"
+    }
+   ],
+   "temporal": [
+    "await expect(outraAba).toHaveURL(/\\/auth/, { timeout: 20_000 });",
+    "await expect(outraAba.locator('html')).not.toHaveClass(/dark/, { timeout: 10_000 });",
+    "await expect(outraAba.locator('html')).toHaveClass(/dark/, { timeout: 10_000 });",
+    "await expect(page.getByRole('button', { name: 'Alterar tema' })).toBeVisible({ timeout: 20_000 });",
+    "await expect(page.locator('html')).not.toHaveClass(/dark/, { timeout: 10_000 });",
+    "await expect(page.locator('html')).toHaveClass(/dark/, { timeout: 10_000 });"
+   ]
+  },
   "e2e/navegacao-desempenho.e2e.ts": {
    "path": "e2e/navegacao-desempenho.e2e.ts",
    "lines": 113,
@@ -119229,10 +119252,49 @@
   }
  },
  "git": {
-  "sha": "57f3b0f8c52ad3813b57eaa96d9eb14cf79bb81f",
+  "sha": "cafbb78423cc459ae2a0a0848a268a49df59fc1c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "cafbb78",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "test(e2e): cobre sincronia entre duas abas (item 660) (#1628)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "e2e/multiaba.e2e.ts"
+    ]
+   },
+   {
+    "sha": "6a495cf",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "docs(item 32): fecha tombstones de migrations com evidencia local e do ledger (#1627)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
+   {
+    "sha": "c8bd428",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "docs(cron): CRON_JOBS.md reflete os 28 jobs reais de producao (item 53) (#1626)",
+    "files": [
+     "docs/CRON_JOBS.md",
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
+   {
+    "sha": "1a7bb5e",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "docs(msg): registra inventario de telefones de motorista em producao (item 516) (#1625)",
+    "files": [
+     "docs/auditorias/INVENTARIO_TELEFONES_MOTORISTA_2026-12-19.md",
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
    {
     "sha": "57f3b0f",
     "date": "2026-12-19",
@@ -119644,60 +119706,12 @@
      "src/hooks/useRealtimeSubscriptions.ts",
      "src/hooks/useRecentOrders.ts"
     ]
-   },
-   {
-    "sha": "da6eea1",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "test(e2e): cobre as confirmacoes destrutivas (item 652) (#1596)",
-    "files": [
-     "e2e/confirmacoes-destrivas.e2e.ts"
-    ]
-   },
-   {
-    "sha": "1109da2",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "refactor(mapa): unifica os dois mapas de calor num so componente (item 597) (#1591)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "inventario/estado/rotas.json",
-     "src/components/map/GeoHeatmap.tsx",
-     "src/components/map/__tests__/GeoHeatmap.test.tsx",
-     "src/components/map/heatmapTipos.ts",
-     "src/components/reports/GeoHeatmap.tsx",
-     "src/pages/HeatmapPage.tsx",
-     "src/pages/__tests__/HeatmapPage.vazio.test.tsx",
-     "src/pages/advancedReports/ReportsGeographyTab.tsx"
-    ]
-   },
-   {
-    "sha": "90aeb01",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): fecha 37 itens revalidados como corrigidos no main (#1595)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
-   },
-   {
-    "sha": "d38257a",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): fecha item 551, acoes UAPI bloqueadas pelo WAF ja removidas na #1463 (#1592)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    18
-   ],
-   [
-    "inventario/estado/rotas.json",
-    3
+    19
    ],
    [
     "performance-budget.json",
@@ -119706,6 +119720,10 @@
    [
     "supabase/functions/lalamove-api/index.ts",
     3
+   ],
+   [
+    "inventario/estado/rotas.json",
+    2
    ],
    [
     "src/hooks/useServiceWorker.ts",
@@ -119732,12 +119750,20 @@
     2
    ],
    [
-    "src/components/map/GeoHeatmap.tsx",
+    "src/hooks/useRecentOrders.ts",
     2
    ],
    [
-    "src/hooks/useRecentOrders.ts",
-    2
+    "e2e/multiaba.e2e.ts",
+    1
+   ],
+   [
+    "docs/CRON_JOBS.md",
+    1
+   ],
+   [
+    "docs/auditorias/INVENTARIO_TELEFONES_MOTORISTA_2026-12-19.md",
+    1
    ],
    [
     "public/sw.js",
@@ -119761,14 +119787,6 @@
    ],
    [
     "docs/integracoes/openapi-edges.yaml",
-    1
-   ],
-   [
-    "scripts/contratos/gerar-openapi.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/contract.test.ts",
     1
    ]
   ]

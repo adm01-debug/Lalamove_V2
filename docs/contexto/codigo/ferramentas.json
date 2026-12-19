@@ -3,9 +3,9 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1411)",
+   "TypeScript (1412)",
    "SQL (361)",
-   "Markdown (156)",
+   "Markdown (157)",
    "JavaScript (151)",
    "JSON (54)",
    "YAML (14)",
@@ -540,7 +540,7 @@
   {
    "arquivo": "docs/CRON_JOBS.md",
    "titulo": "⏱️ Cron Jobs & Rotinas de Manutenção",
-   "linhas": 165
+   "linhas": 181
   },
   {
    "arquivo": "docs/DATA_DICTIONARY.md",
@@ -700,12 +700,12 @@
  ],
  "docs_em_subpastas": [
   {
-   "pasta": "docs/pendencias",
+   "pasta": "docs/auditorias",
    "arquivos_md": 22
   },
   {
-   "pasta": "docs/auditorias",
-   "arquivos_md": 21
+   "pasta": "docs/pendencias",
+   "arquivos_md": 22
   },
   {
    "pasta": "docs/agentes",
