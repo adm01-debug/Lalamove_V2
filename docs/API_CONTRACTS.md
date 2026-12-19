@@ -10,6 +10,8 @@
 | `supabase/functions/_shared/schemas.ts` | Registro central de schemas Zod versionados (`CONTRACT_REGISTRY`, `getSchema`). |
 | `supabase/functions/_shared/contract.test.ts` | Testes de contrato (184 casos, gerados por contrato a partir das fixtures `VALID_PAYLOADS`, `WRONG_TYPE` e `EMPTY_VALUE`). |
 | `supabase/functions/_shared/describe.ts` | Rota de descoberta: `GET <edge>?contract=schema` devolve o JSON Schema de cada versão (ver abaixo). |
+| `scripts/contratos/gerar-openapi.ts` | Gera `docs/integracoes/openapi-edges.yaml` a partir do `CONTRACT_REGISTRY`; `--check` é rodado no CI pelo `contract.test.ts`. |
+| `docs/integracoes/openapi-edges.yaml` | OpenAPI 3.1 das Edge Functions com contrato (gerado — não edite à mão). |
 
 ## Descoberta do schema (`?contract=schema`)
 
@@ -38,6 +40,25 @@ curl "https://<projeto>.supabase.co/functions/v1/send-notification?contract=sche
 - Edge sem contrato registrado responde **404** `{ "error": { "code": "UNKNOWN_CONTRACT" } }` — é o caso de `dp-sync`, `mfa-session-log` e `singu-sync`, que sincronizam internamente e não têm payload de cliente.
 - Sem JWT de propósito: a resposta é só o schema (nenhum dado), o mesmo conteúdo desta página, e serve justamente para descobrir o contrato antes de ter credencial.
 - O JSON Schema é gerado pelo conversor próprio em `_shared/describe.ts` (cobre os tipos Zod usados no registro), sem `zod-to-json-schema` — evita uma dependência nova dentro da edge.
+
+
+## OpenAPI das Edge Functions (`docs/integracoes/openapi-edges.yaml`)
+
+O contrato de todas as 33 Edge Functions do `CONTRACT_REGISTRY` está publicado em
+`docs/integracoes/openapi-edges.yaml` (OpenAPI 3.1.0), com `POST /functions/v1/<edge>`
+(documentando v1 descontinuada, v2 recomendada, corpo obrigatório/opcional conforme
+`OPTIONAL_BODY_CONTRACTS` e o erro 422 `ContractValidationError`) e a rota pública
+`GET /functions/v1/<edge>?contract=schema` nas 30 edges cujo `index.ts` chama
+`contractSchemaResponse` (`passkey-register`, `sms-callback` e `web-vitals` ainda
+não publicam a rota de descoberta).
+
+```bash
+# regerar depois de mudar _shared/schemas.ts
+deno run --allow-read --allow-env --allow-write scripts/contratos/gerar-openapi.ts
+
+# conferir se o YAML commitado está em dia (também roda no Deno Contract Tests)
+deno run --allow-read --allow-env scripts/contratos/gerar-openapi.ts --check
+```
 
 
 ## Formato único de erro (HTTP 422)
