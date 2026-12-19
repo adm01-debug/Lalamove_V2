@@ -39,6 +39,13 @@ import { enfileirarNotificacao } from "../lalamove-webhook/notificationQueue.ts"
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 import { montarCorpoDeCotacao, montarCorpoDePedido } from "./corpoRequisicao.ts";
+import {
+  CircuitoIntegracao,
+  FLAGS_INTEGRACAO,
+  integracaoAtiva,
+  statusDeQueda,
+  type LeitorFlag,
+} from "../_shared/resilienciaIntegracao.ts";
 
 // Cidade da operacao: Brasilia. Mesmo id que a sessao UAPI usa (`CITY_ID`).
 const CITY_ID = '21001';
@@ -238,6 +245,10 @@ interface ApiResult {
   db_sync?: boolean;
   /** O provedor respondeu 404: o pedido nao existe mais na conta Lalamove. */
   not_found?: boolean;
+  /** Item 191: circuito aberto apos falhas seguidas — chamada nem saiu. */
+  circuito_aberto?: boolean;
+  /** Item 191: integracao desligada por feature flag — chamada nem saiu. */
+  integracao_desativada?: boolean;
 }
 
 interface RequestOptions {
@@ -360,6 +371,20 @@ async function raiseAuthFailureAlert(context: {
  */
 let requestIdDaRequisicao: string | undefined;
 
+// Item 191: disjuntor e kill-switch da integracao Lalamove. 5 falhas seguidas
+// de indisponibilidade abrem o circuito por 30s; a flag `integracao_lalamove_ativa`
+// (feature_flags) desliga antes mesmo de tentar. Leitura da flag em cache de 30s.
+const circuitoLalamove = new CircuitoIntegracao({ nome: "lalamove", limiteFalhas: 5, cooldownMs: 30_000 });
+let cacheFlagLalamove: { valor: boolean; expiraEm: number } | null = null;
+
+async function lalamoveAtiva(): Promise<boolean> {
+  const agora = Date.now();
+  if (cacheFlagLalamove && agora < cacheFlagLalamove.expiraEm) return cacheFlagLalamove.valor;
+  const valor = await integracaoAtiva(adminDb as unknown as LeitorFlag, FLAGS_INTEGRACAO.lalamove);
+  cacheFlagLalamove = { valor, expiraEm: agora + 30_000 };
+  return valor;
+}
+
 async function lalamoveRequest(
   method: string,
   endpoint: string,
@@ -370,6 +395,28 @@ async function lalamoveRequest(
   // Strip /v3 from base URL if present to avoid duplication
   const baseUrl = LALAMOVE_BASE_URL.replace(/\/v3\/?$/, '');
   const url = `${baseUrl}${path}`;
+
+  if (!(await lalamoveAtiva())) {
+    logger.error(`[lalamove-api] integracao desligada pela feature flag ${FLAGS_INTEGRACAO.lalamove}: ${method} ${endpoint} bloqueada`);
+    return {
+      error: 'Lalamove desativada temporariamente pela operacao, tente novamente mais tarde',
+      status: 503,
+      attempts: 0,
+      integracao_desativada: true,
+    };
+  }
+
+  const decisaoCircuito = circuitoLalamove.decisao();
+  if (!decisaoCircuito.permitido) {
+    const esperaSegundos = Math.ceil(decisaoCircuito.esperaMs / 1000);
+    logger.error(`[lalamove-api] circuito aberto para ${method} ${endpoint}: reabre em ${esperaSegundos}s`);
+    return {
+      error: `Lalamove temporariamente indisponivel (circuito aberto), tente em ${esperaSegundos}s`,
+      status: 503,
+      attempts: 0,
+      circuito_aberto: true,
+    };
+  }
 
   const startedAt = Date.now();
   const maxAttempts = options.noRetry ? 1 : Math.max(1, options.maxAttempts ?? 3);
@@ -424,6 +471,7 @@ let lastError = '';
 
       // DELETE returns 204 No Content with empty body
       if (response.status === 204) {
+        circuitoLalamove.registrarSucesso();
         persistRateLimit({ method, endpoint, status: 204, attempts: attempt, requestId, headers: rateLimits });
         recordEndpointTelemetry(endpoint, startedAt, 204);
         return { data: { success: true }, status: 204, rateLimits, attempts: attempt };
@@ -458,6 +506,7 @@ let lastError = '';
         // precisam distinguir isso de queda de rede ou limite de uso, senao um
         // pedido que sumiu do outro lado fica "ativo" aqui para sempre.
         if (response.status === 404) {
+          circuitoLalamove.registrarSucesso();
           persistRateLimit({ method, endpoint, status: 404, attempts: attempt, requestId, headers: rateLimits });
           recordEndpointTelemetry(endpoint, startedAt, 404, errorDetail);
           return { error: errorDetail, status: 404, rateLimits, attempts: attempt, not_found: true };
@@ -509,6 +558,7 @@ let lastError = '';
           // Espera maior que o prazo restante nao tem como caber: devolve o erro.
           if (Date.now() + backoff >= deadlineAt) {
             logger.error(`Desistindo apos ${backoff}ms de espera: deadline de ${DEADLINE_MS}ms nao cabe`);
+            circuitoLalamove.registrarFalha(response.status);
             persistRateLimit({ method, endpoint, status: response.status, attempts: attempt, requestId, headers: rateLimits });
             recordEndpointTelemetry(endpoint, startedAt, response.status, errorDetail);
             return { error: errorDetail, status: response.status, rateLimits, attempts: attempt };
@@ -518,12 +568,14 @@ let lastError = '';
           continue;
         }
 
+        if (statusDeQueda(response.status)) circuitoLalamove.registrarFalha(response.status);
         persistRateLimit({ method, endpoint, status: response.status, attempts: attempt, requestId, headers: rateLimits });
         recordEndpointTelemetry(endpoint, startedAt, response.status, errorDetail);
         return { error: errorDetail, status: response.status, rateLimits, attempts: attempt };
       }
 
       const data = responseText ? JSON.parse(responseText) : {};
+      circuitoLalamove.registrarSucesso();
       persistRateLimit({ method, endpoint, status: response.status, attempts: attempt, requestId, headers: rateLimits });
       recordEndpointTelemetry(endpoint, startedAt, response.status);
       return { data, status: response.status, rateLimits, attempts: attempt };
@@ -543,6 +595,7 @@ let lastError = '';
         await sleep(backoff);
         continue;
       }
+      circuitoLalamove.registrarFalha(0);
     }
   }
 
