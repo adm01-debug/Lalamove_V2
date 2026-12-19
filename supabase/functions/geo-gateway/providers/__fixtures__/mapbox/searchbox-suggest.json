@@ -1,0 +1,18 @@
+{
+  "suggestions": [
+    {
+      "name": "Rua XV de Novembro",
+      "mapbox_id": "dXJuOm1ieGFkcjoxMjM",
+      "feature_type": "street",
+      "full_address": "Rua XV de Novembro, Centro, Curitiba, Paraná, Brasil",
+      "place_formatted": "Curitiba, Paraná, Brasil"
+    },
+    {
+      "name": "Rua XV de Novembro, 100",
+      "mapbox_id": "dXJuOm1ieGFkcjoxMjQ",
+      "feature_type": "address",
+      "full_address": "Rua XV de Novembro 100, Centro, Curitiba, Paraná, Brasil",
+      "place_formatted": "Curitiba, Paraná, Brasil"
+    }
+  ]
+}
