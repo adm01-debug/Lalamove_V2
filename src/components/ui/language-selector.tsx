@@ -36,7 +36,7 @@ export function LanguageSelector({ variant = 'default', className }: LanguageSel
             className={cn("h-9 w-9", className)}
             aria-label="Select language"
           >
-            <Globe className="h-4 w-4" />
+            <Globe aria-hidden="true" className="h-4 w-4" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="min-w-[160px]">
@@ -51,7 +51,7 @@ export function LanguageSelector({ variant = 'default', className }: LanguageSel
                 <span>{lang.name}</span>
               </span>
               {currentLanguage.code === lang.code && (
-                <Check className="h-4 w-4 text-primary" />
+                <Check aria-hidden="true" className="h-4 w-4 text-primary" />
               )}
             </DropdownMenuItem>
           ))}
@@ -67,10 +67,10 @@ export function LanguageSelector({ variant = 'default', className }: LanguageSel
           variant="outline"
           className={cn("flex items-center gap-2", className)}
         >
-          <Globe className="h-4 w-4" />
+          <Globe aria-hidden="true" className="h-4 w-4" />
           <span className="text-base">{currentLanguage.flag}</span>
           <span className="hidden sm:inline">{currentLanguage.name}</span>
-          <ChevronDown className="h-4 w-4 opacity-50" />
+          <ChevronDown aria-hidden="true" className="h-4 w-4 opacity-50" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-[180px]">
@@ -85,7 +85,7 @@ export function LanguageSelector({ variant = 'default', className }: LanguageSel
               <span>{lang.name}</span>
             </span>
             {currentLanguage.code === lang.code && (
-              <Check className="h-4 w-4 text-primary" />
+              <Check aria-hidden="true" className="h-4 w-4 text-primary" />
             )}
           </DropdownMenuItem>
         ))}

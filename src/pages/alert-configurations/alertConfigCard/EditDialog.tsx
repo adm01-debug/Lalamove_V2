@@ -118,7 +118,7 @@ export function EditDialog({
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor={`${uid}-whatsapp`} className="flex items-center gap-2">
-                  <MessageCircle className="w-4 h-4 text-success" />
+                  <MessageCircle aria-hidden="true" className="w-4 h-4 text-success" />
                   WhatsApp (números ou grupo)
                 </Label>
                 <Input
@@ -130,7 +130,7 @@ export function EditDialog({
               </div>
               <div className="space-y-2">
                 <Label htmlFor={`${uid}-sms`} className="flex items-center gap-2">
-                  <MessageSquare className="w-4 h-4 text-warning" />
+                  <MessageSquare aria-hidden="true" className="w-4 h-4 text-warning" />
                   SMS (números)
                 </Label>
                 <Input
@@ -144,7 +144,7 @@ export function EditDialog({
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor={`${uid}-emails`} className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-info" />
+                  <Mail aria-hidden="true" className="w-4 h-4 text-info" />
                   Email (endereços)
                 </Label>
                 <Input
@@ -158,7 +158,7 @@ export function EditDialog({
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor={`${uid}-slack`} className="flex items-center gap-2">
-                  <Hash className="w-4 h-4 text-accent" />
+                  <Hash aria-hidden="true" className="w-4 h-4 text-accent" />
                   Slack (canais)
                 </Label>
                 <Input
@@ -170,7 +170,7 @@ export function EditDialog({
               </div>
               <div className="space-y-2">
                 <Label htmlFor={`${uid}-n8n`} className="flex items-center gap-2">
-                  <Webhook className="w-4 h-4 text-warning" />
+                  <Webhook aria-hidden="true" className="w-4 h-4 text-warning" />
                   N8N Webhook URL
                 </Label>
                 <Input
@@ -183,7 +183,7 @@ export function EditDialog({
             </div>
             <div className="space-y-2">
               <Label htmlFor={`${uid}-zapp-grupos`} className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-success" />
+                <Users aria-hidden="true" className="w-4 h-4 text-success" />
                 Zapp — grupos de trabalho (JIDs)
               </Label>
               <Input
@@ -200,11 +200,11 @@ export function EditDialog({
           </div>
           <div className="flex justify-end gap-2">
             <Button variant="outline" onClick={() => onOpenChange(false)}>
-              <X className="w-4 h-4 mr-1" />
+              <X aria-hidden="true" className="w-4 h-4 mr-1" />
               Cancelar
             </Button>
             <Button variant="gradient" onClick={onSave} disabled={saving}>
-              <Save className="w-4 h-4 mr-1" />
+              <Save aria-hidden="true" className="w-4 h-4 mr-1" />
               Salvar
             </Button>
           </div>

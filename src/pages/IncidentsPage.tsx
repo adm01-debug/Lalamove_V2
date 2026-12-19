@@ -182,7 +182,7 @@ export function IncidentsPage() {
         >
           <div className="relative inline-block">
             <div className="absolute inset-0 bg-gradient-to-br from-primary to-primary/50 rounded-full blur-xl opacity-50 animate-pulse" />
-            <Loader2 className="w-12 h-12 text-primary animate-spin relative" />
+            <Loader2 aria-hidden="true" className="w-12 h-12 text-primary animate-spin relative" />
           </div>
           <p className="text-muted-foreground mt-4">Carregando incidentes...</p>
         </motion.div>
@@ -218,7 +218,7 @@ export function IncidentsPage() {
             >
               <div className="absolute inset-0 bg-gradient-to-br from-destructive/50 to-warning/50 rounded-xl md:rounded-2xl blur-xl opacity-50" />
               <div className="relative w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gradient-to-br from-destructive/20 via-warning/20 to-primary/20 flex items-center justify-center border border-destructive/20 shadow-lg">
-                <AlertTriangle className="w-5 h-5 md:w-6 md:h-6 text-destructive" />
+                <AlertTriangle aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6 text-destructive" />
               </div>
             </motion.div>
             <div className="flex-1 min-w-0">
@@ -252,7 +252,7 @@ export function IncidentsPage() {
                 size="sm"
                 className="bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 shadow-lg shadow-primary/20 h-9 md:h-10 text-xs md:text-sm"
               >
-                <Plus className="w-4 h-4 mr-1 md:mr-2" />
+                <Plus aria-hidden="true" className="w-4 h-4 mr-1 md:mr-2" />
                 <span className="hidden xs:inline">Novo</span> Incidente
               </Button>
             </motion.div>
@@ -325,17 +325,17 @@ export function IncidentsPage() {
                 >
                   {status === 'ALL' ? (
                     <>
-                      <Filter className="w-3 h-3 mr-1" />
+                      <Filter aria-hidden="true" className="w-3 h-3 mr-1" />
                       Todos
                     </>
                   ) : status === 'OPEN' ? (
                     <>
-                      <Clock className="w-3 h-3 mr-1" />
+                      <Clock aria-hidden="true" className="w-3 h-3 mr-1" />
                       Em Aberto
                     </>
                   ) : (
                     <>
-                      <CheckCircle2 className="w-3 h-3 mr-1" />
+                      <CheckCircle2 aria-hidden="true" className="w-3 h-3 mr-1" />
                       Resolvidos
                     </>
                   )}

@@ -152,9 +152,9 @@ export function MetricCard({
                 : "bg-destructive/15 text-destructive"
             )}>
               {trend >= 0 ? (
-                <TrendingUp className="w-3 h-3" />
+                <TrendingUp aria-hidden="true" className="w-3 h-3" />
               ) : (
-                <TrendingDown className="w-3 h-3" />
+                <TrendingDown aria-hidden="true" className="w-3 h-3" />
               )}
               {Math.abs(trend)}%
             </div>

@@ -59,7 +59,7 @@ export function QuickActionsPanel({ pendingApprovals, activeAlerts, className }:
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="text-base flex items-center gap-2">
-            <Zap className="h-4 w-4 text-primary" />
+            <Zap aria-hidden="true" className="h-4 w-4 text-primary" />
             Ações Rápidas
           </CardTitle>
         </div>
@@ -143,7 +143,7 @@ export function WelcomeBanner({ userName, className }: WelcomeBannerProps) {
             transition={{ delay: 0.2 }}
             className="flex items-center gap-2 mb-1"
           >
-            <Sparkles className="h-4 w-4 text-primary" />
+            <Sparkles aria-hidden="true" className="h-4 w-4 text-primary" />
             <span className="text-sm text-muted-foreground">{getGreeting()}</span>
           </motion.div>
           

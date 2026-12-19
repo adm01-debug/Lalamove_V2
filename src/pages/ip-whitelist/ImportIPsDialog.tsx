@@ -171,7 +171,7 @@ export function ImportIPsDialog({ open, onOpenChange }: ImportIPsDialogProps) {
       onOpenChange={onOpenChange}
       titulo="Importar IPs via CSV"
       descricao="Envie um CSV com a coluna de IP para adicionar várias entradas à whitelist de uma vez."
-      icone={<Upload className="w-5 h-5 text-primary" />}
+      icone={<Upload aria-hidden="true" className="w-5 h-5 text-primary" />}
       etapas={ETAPAS}
       etapaAtual={etapaAtual}
       bloqueado={importing}
@@ -204,7 +204,7 @@ export function ImportIPsDialog({ open, onOpenChange }: ImportIPsDialogProps) {
             >
               {importing ? (
                 <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  <Loader2 aria-hidden="true" className="w-4 h-4 mr-2 animate-spin" />
                   Importando...
                 </>
               ) : (
@@ -240,7 +240,7 @@ export function ImportIPsDialog({ open, onOpenChange }: ImportIPsDialogProps) {
             />
             {arquivo ? (
               <div className="flex items-center justify-center gap-3">
-                <FileText className="w-8 h-8 text-primary" />
+                <FileText aria-hidden="true" className="w-8 h-8 text-primary" />
                 <div className="text-left">
                   <p className="font-medium text-foreground">{arquivo.name}</p>
                   <p className="text-sm text-muted-foreground">
@@ -257,12 +257,12 @@ export function ImportIPsDialog({ open, onOpenChange }: ImportIPsDialogProps) {
                     reset();
                   }}
                 >
-                  <X className="w-4 h-4" />
+                  <X aria-hidden="true" className="w-4 h-4" />
                 </Button>
               </div>
             ) : (
               <>
-                <Upload className="w-10 h-10 text-muted-foreground mx-auto mb-2" />
+                <Upload aria-hidden="true" className="w-10 h-10 text-muted-foreground mx-auto mb-2" />
                 <p className="text-sm text-muted-foreground">
                   Clique para selecionar o arquivo CSV
                 </p>
@@ -307,7 +307,7 @@ export function ImportIPsDialog({ open, onOpenChange }: ImportIPsDialogProps) {
 
           {!colIp && (
             <div className="flex items-start gap-2 p-3 rounded-lg border border-warning/40 bg-warning/5">
-              <AlertTriangle className="w-4 h-4 text-warning mt-0.5 shrink-0" />
+              <AlertTriangle aria-hidden="true" className="w-4 h-4 text-warning mt-0.5 shrink-0" />
               <p className="text-xs text-muted-foreground">
                 Escolha a coluna de IP para liberar a importação.
               </p>
@@ -349,7 +349,7 @@ export function ImportIPsDialog({ open, onOpenChange }: ImportIPsDialogProps) {
           {classificadas.ruins.length > 0 && (
             <div className="space-y-1 p-3 rounded-lg border border-destructive/40 bg-destructive/5">
               <p className="text-xs font-medium text-foreground flex items-center gap-1.5">
-                <AlertTriangle className="w-3.5 h-3.5 text-destructive" />
+                <AlertTriangle aria-hidden="true" className="w-3.5 h-3.5 text-destructive" />
                 {classificadas.ruins.length} linha{classificadas.ruins.length > 1 ? 's' : ''} com
                 problema (não será importada)
               </p>
@@ -371,7 +371,7 @@ export function ImportIPsDialog({ open, onOpenChange }: ImportIPsDialogProps) {
       {importing && (
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Loader2 className="w-4 h-4 animate-spin text-primary" />
+            <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin text-primary" />
             <span className="text-sm text-muted-foreground">Importando IPs...</span>
           </div>
           <Progress value={progress} className="h-2" />
@@ -400,7 +400,7 @@ export function ImportIPsDialog({ open, onOpenChange }: ImportIPsDialogProps) {
             <div className="max-h-32 overflow-y-auto space-y-1">
               {result.errors.map((erro, i) => (
                 <p key={i} className="text-xs text-destructive flex items-start gap-1">
-                  <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" />
+                  <AlertTriangle aria-hidden="true" className="w-3 h-3 mt-0.5 shrink-0" />
                   {erro}
                 </p>
               ))}

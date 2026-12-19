@@ -79,7 +79,7 @@ export default function SecurityDashboardPage() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-bold flex items-center gap-2">
-            <Shield className="h-7 w-7 text-primary" />
+            <Shield aria-hidden="true" className="h-7 w-7 text-primary" />
             Central de Segurança
           </h2>
           <p className="text-muted-foreground">Monitore e gerencie a segurança do sistema</p>
@@ -190,7 +190,7 @@ export default function SecurityDashboardPage() {
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-primary/10">
-                  <Users className="h-5 w-5 text-primary" />
+                  <Users aria-hidden="true" className="h-5 w-5 text-primary" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{roleStats?.total || 0}</p>
@@ -210,7 +210,7 @@ export default function SecurityDashboardPage() {
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-destructive/10">
-                  <AlertTriangle className="h-5 w-5 text-destructive" />
+                  <AlertTriangle aria-hidden="true" className="h-5 w-5 text-destructive" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{rateLimitStats.activeBlockedIPs}</p>
@@ -230,7 +230,7 @@ export default function SecurityDashboardPage() {
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-success/10">
-                  <ShieldCheck className="h-5 w-5 text-success" />
+                  <ShieldCheck aria-hidden="true" className="h-5 w-5 text-success" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{authStats.successful}</p>
@@ -250,7 +250,7 @@ export default function SecurityDashboardPage() {
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-warning/10">
-                  <ShieldAlert className="h-5 w-5 text-warning" />
+                  <ShieldAlert aria-hidden="true" className="h-5 w-5 text-warning" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{authStats.failed}</p>
@@ -289,7 +289,7 @@ export default function SecurityDashboardPage() {
                         <p className="text-sm text-muted-foreground">{link.description}</p>
                       </div>
                     </div>
-                    <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    <ExternalLink aria-hidden="true" className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
                   </div>
                 </Link>
               </motion.div>
@@ -307,7 +307,7 @@ export default function SecurityDashboardPage() {
             <div className="space-y-3">
               {recentActivity.length === 0 ? (
                 <div className="text-center py-8 text-muted-foreground">
-                  <Clock className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                  <Clock aria-hidden="true" className="h-12 w-12 mx-auto mb-4 opacity-50" />
                   <p>Nenhuma atividade recente</p>
                 </div>
               ) : (
@@ -324,9 +324,9 @@ export default function SecurityDashboardPage() {
                     }`}
                   >
                     {log.success ? (
-                      <ShieldCheck className="h-4 w-4 text-success" />
+                      <ShieldCheck aria-hidden="true" className="h-4 w-4 text-success" />
                     ) : (
-                      <ShieldAlert className="h-4 w-4 text-destructive" />
+                      <ShieldAlert aria-hidden="true" className="h-4 w-4 text-destructive" />
                     )}
                     <div className="flex-1 min-w-0">
                       <p title={log.event_type} className="text-sm font-medium truncate">{log.event_type}</p>
@@ -350,7 +350,7 @@ export default function SecurityDashboardPage() {
         <Card className="glass-card border-destructive/20 bg-destructive/5">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-destructive" />
+              <AlertTriangle aria-hidden="true" className="h-5 w-5 text-destructive" />
               Alerta de novo dispositivo não está sendo enviado
             </CardTitle>
             <CardDescription>
@@ -372,7 +372,7 @@ export default function SecurityDashboardPage() {
       {scoreIndisponivel && (
         <Card className="glass-card border-warning/20 bg-warning/5">
           <CardContent className="flex items-center gap-2 pt-6 text-sm text-muted-foreground">
-            <AlertTriangle className="h-4 w-4 text-warning" />
+            <AlertTriangle aria-hidden="true" className="h-4 w-4 text-warning" />
             <span>
               Não foi possível lê as proteções da conta agora, então o score fica em branco em vez
               de aparecer baixo por engano. Recarregue a página para tentar de novo.
@@ -386,7 +386,7 @@ export default function SecurityDashboardPage() {
         <Card className="glass-card border-warning/20 bg-warning/5">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-warning" />
+              <AlertTriangle aria-hidden="true" className="h-5 w-5 text-warning" />
               Recomendações de Segurança
             </CardTitle>
           </CardHeader>
@@ -394,19 +394,19 @@ export default function SecurityDashboardPage() {
             <ul className="space-y-2 text-sm">
               {!isMFAEnabled && (
                 <li className="flex items-center gap-2">
-                  <Key className="h-4 w-4 text-warning" />
+                  <Key aria-hidden="true" className="h-4 w-4 text-warning" />
                   <span>Ative a autenticação de dois fatores (MFA) para maior segurança</span>
                 </li>
               )}
               {authStats.failed > authStats.successful && (
                 <li className="flex items-center gap-2">
-                  <AlertTriangle className="h-4 w-4 text-warning" />
+                  <AlertTriangle aria-hidden="true" className="h-4 w-4 text-warning" />
                   <span>Muitas tentativas de login falhadas detectadas</span>
                 </li>
               )}
               {rateLimitStats.blockedRequests > 0 && (
                 <li className="flex items-center gap-2">
-                  <Activity className="h-4 w-4 text-warning" />
+                  <Activity aria-hidden="true" className="h-4 w-4 text-warning" />
                   <span>Revise os IPs bloqueados por rate limiting</span>
                 </li>
               )}

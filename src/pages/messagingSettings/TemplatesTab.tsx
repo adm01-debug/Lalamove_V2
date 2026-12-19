@@ -30,7 +30,7 @@ export function TemplatesTab() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <BellRing className="h-5 w-5" /> Templates ativos
+          <BellRing aria-hidden="true" className="h-5 w-5" /> Templates ativos
         </CardTitle>
         <CardDescription>
           Salvar cria uma nova versão e desativa a anterior — o histórico nunca é sobrescrito.

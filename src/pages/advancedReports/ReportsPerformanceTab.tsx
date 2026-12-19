@@ -89,7 +89,7 @@ export function ReportsPerformanceTab({
                   : 'text-muted-foreground',
             )}
           >
-            {compareDelta > 0 ? <TrendingUp className="w-3 h-3" /> : compareDelta < 0 ? <TrendingDown className="w-3 h-3" /> : <Minus className="w-3 h-3" />}
+            {compareDelta > 0 ? <TrendingUp aria-hidden="true" className="w-3 h-3" /> : compareDelta < 0 ? <TrendingDown aria-hidden="true" className="w-3 h-3" /> : <Minus aria-hidden="true" className="w-3 h-3" />}
             {compareDelta > 0 ? '+' : ''}{compareDelta}%
           </Badge>
         )}

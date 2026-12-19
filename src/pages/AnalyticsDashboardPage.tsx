@@ -172,7 +172,7 @@ export default function AnalyticsDashboardPage() {
             className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary via-accent to-primary/50 flex items-center justify-center shadow-lg"
             whileHover={{ scale: 1.05, rotate: 5 }}
           >
-            <BarChart3 className="w-7 h-7 text-white" />
+            <BarChart3 aria-hidden="true" className="w-7 h-7 text-white" />
           </motion.div>
           <div>
             <h2 className="text-2xl font-bold">{t('analytics.title', 'Dashboard de Analytics')}</h2>
@@ -184,7 +184,7 @@ export default function AnalyticsDashboardPage() {
         <div className="flex flex-wrap items-center gap-3">
           <Select value={period} onValueChange={setPeriod}>
             <SelectTrigger aria-label="Período" className="w-[140px]">
-              <Calendar className="w-4 h-4 mr-2" />
+              <Calendar aria-hidden="true" className="w-4 h-4 mr-2" />
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -200,7 +200,7 @@ export default function AnalyticsDashboardPage() {
             disabled={isRefetching}
             className="gap-2"
           >
-            <RefreshCw className={`w-4 h-4 ${isRefetching ? 'animate-spin' : ''}`} />
+            <RefreshCw aria-hidden="true" className={`w-4 h-4 ${isRefetching ? 'animate-spin' : ''}`} />
             {t('common.refresh', 'Atualizar')}
           </Button>
           <div className="flex gap-2">
@@ -214,13 +214,13 @@ export default function AnalyticsDashboardPage() {
                 disabled={!data}
               >
                 {f === 'csv' ? (
-                  <FileSpreadsheet className="w-4 h-4" />
+                  <FileSpreadsheet aria-hidden="true" className="w-4 h-4" />
                 ) : f === 'excel' ? (
-                  <SheetIcon className="w-4 h-4" />
+                  <SheetIcon aria-hidden="true" className="w-4 h-4" />
                 ) : f === 'json' ? (
-                  <FileJson className="w-4 h-4" />
+                  <FileJson aria-hidden="true" className="w-4 h-4" />
                 ) : (
-                  <Printer className="w-4 h-4" />
+                  <Printer aria-hidden="true" className="w-4 h-4" />
                 )}
               </Button>
             ))}
@@ -283,9 +283,9 @@ export default function AnalyticsDashboardPage() {
                           className={`flex items-center gap-1 text-sm ${stat.change >= 0 ? 'text-success' : 'text-destructive'}`}
                         >
                           {stat.change >= 0 ? (
-                            <TrendingUp className="w-4 h-4" />
+                            <TrendingUp aria-hidden="true" className="w-4 h-4" />
                           ) : (
-                            <TrendingDown className="w-4 h-4" />
+                            <TrendingDown aria-hidden="true" className="w-4 h-4" />
                           )}
                           <span>{Math.abs(stat.change)}% vs período anterior</span>
                         </div>
@@ -308,7 +308,7 @@ export default function AnalyticsDashboardPage() {
           <Card variant="glass" hover="lift">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-primary" />
+                <TrendingUp aria-hidden="true" className="w-5 h-5 text-primary" />
                 Tendência
               </CardTitle>
               <CardDescription>Evolução de pedidos e entregas</CardDescription>
@@ -317,7 +317,7 @@ export default function AnalyticsDashboardPage() {
               <div className="h-[300px]">
                 {isLoading ? (
                   <div className="flex items-center justify-center h-full">
-                    <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
+                    <Loader2 aria-hidden="true" className="w-8 h-8 animate-spin text-muted-foreground" />
                   </div>
                 ) : (
                   <ResponsiveContainer width="100%" height="100%">
@@ -371,7 +371,7 @@ export default function AnalyticsDashboardPage() {
           <Card variant="glass" hover="lift">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <BarChart3 className="w-5 h-5 text-primary" />
+                <BarChart3 aria-hidden="true" className="w-5 h-5 text-primary" />
                 Distribuição
               </CardTitle>
               <CardDescription>Status das entregas</CardDescription>
@@ -380,7 +380,7 @@ export default function AnalyticsDashboardPage() {
               <div className="h-[300px]">
                 {isLoading ? (
                   <div className="flex items-center justify-center h-full">
-                    <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
+                    <Loader2 aria-hidden="true" className="w-8 h-8 animate-spin text-muted-foreground" />
                   </div>
                 ) : pieData.length === 0 ? (
                   <div className="flex items-center justify-center h-full text-muted-foreground">
@@ -432,9 +432,9 @@ export default function AnalyticsDashboardPage() {
                   </div>
                   <Badge variant={p.trend === 'up' ? 'default' : 'destructive'} className="gap-1">
                     {p.trend === 'up' ? (
-                      <TrendingUp className="w-3 h-3" />
+                      <TrendingUp aria-hidden="true" className="w-3 h-3" />
                     ) : (
-                      <TrendingDown className="w-3 h-3" />
+                      <TrendingDown aria-hidden="true" className="w-3 h-3" />
                     )}
                     {Math.abs(p.change)}%
                   </Badge>

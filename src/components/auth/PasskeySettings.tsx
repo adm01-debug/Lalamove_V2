@@ -59,12 +59,12 @@ export function PasskeySettings() {
   }, [checkPlatformAuthenticator]);
 
   const getDeviceIcon = (deviceType: string | null) => {
-    if (!deviceType) return <Fingerprint className="h-5 w-5" />;
+    if (!deviceType) return <Fingerprint aria-hidden="true" className="h-5 w-5" />;
     const type = deviceType.toLowerCase();
     if (type.includes('iphone') || type.includes('android') || type.includes('mobile')) {
-      return <Smartphone className="h-5 w-5" />;
+      return <Smartphone aria-hidden="true" className="h-5 w-5" />;
     }
-    return <Laptop className="h-5 w-5" />;
+    return <Laptop aria-hidden="true" className="h-5 w-5" />;
   };
 
   const handleRegister = async () => {
@@ -95,7 +95,7 @@ export function PasskeySettings() {
       <Card className="border-warning/20 bg-warning/5">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-warning">
-            <AlertCircle className="h-5 w-5" />
+            <AlertCircle aria-hidden="true" className="h-5 w-5" />
             Passkeys não suportadas
           </CardTitle>
           <CardDescription>
@@ -112,7 +112,7 @@ export function PasskeySettings() {
       <Card className="border-warning/20 bg-warning/5">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-warning">
-            <AlertCircle className="h-5 w-5" />
+            <AlertCircle aria-hidden="true" className="h-5 w-5" />
             Autenticador biométrico não disponível
           </CardTitle>
           <CardDescription>
@@ -130,7 +130,7 @@ export function PasskeySettings() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="p-2 rounded-lg bg-primary/10">
-              <Fingerprint className="h-5 w-5 text-primary" />
+              <Fingerprint aria-hidden="true" className="h-5 w-5 text-primary" />
             </div>
             <div>
               <CardTitle className="text-lg">Passkeys / Login Biométrico</CardTitle>
@@ -148,7 +148,7 @@ export function PasskeySettings() {
         {/* Info box */}
         <div className="p-4 rounded-lg bg-muted/50 border border-border/50">
           <div className="flex items-start gap-3">
-            <Shield className="h-5 w-5 text-primary mt-0.5" />
+            <Shield aria-hidden="true" className="h-5 w-5 text-primary mt-0.5" />
             <div className="text-sm">
               <p className="font-medium mb-1">Segurança aprimorada com Passkeys</p>
               <p className="text-muted-foreground">
@@ -200,7 +200,7 @@ export function PasskeySettings() {
                             onClick={() => handleRename(passkey.id)}
                             disabled={isRenaming}
                           >
-                            <Check className="h-4 w-4" />
+                            <Check aria-hidden="true" className="h-4 w-4" />
                           </Button>
                           <Button aria-label="Cancelar renomeação"
                             size="icon"
@@ -208,7 +208,7 @@ export function PasskeySettings() {
                             className="h-8 w-8"
                             onClick={() => setEditingId(null)}
                           >
-                            <X className="h-4 w-4" />
+                            <X aria-hidden="true" className="h-4 w-4" />
                           </Button>
                         </div>
                       ) : (
@@ -246,7 +246,7 @@ export function PasskeySettings() {
                         className="h-8 w-8"
                         onClick={() => startEditing(passkey)}
                       >
-                        <Edit2 className="h-4 w-4" />
+                        <Edit2 aria-hidden="true" className="h-4 w-4" />
                       </Button>
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
@@ -255,7 +255,7 @@ export function PasskeySettings() {
                             variant="ghost"
                             className="h-8 w-8 text-destructive hover:text-destructive"
                           >
-                            <Trash2 className="h-4 w-4" />
+                            <Trash2 aria-hidden="true" className="h-4 w-4" />
                           </Button>
                         </AlertDialogTrigger>
                         <AlertDialogContent>
@@ -285,7 +285,7 @@ export function PasskeySettings() {
           </div>
         ) : (
           <div className="text-center py-8">
-            <Fingerprint className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+            <Fingerprint aria-hidden="true" className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
             <h3 className="font-medium mb-2">Nenhuma passkey registrada</h3>
             <p className="text-sm text-muted-foreground max-w-md mx-auto mb-4">
               Adicione uma passkey para fazer login de forma rápida e segura usando 
@@ -298,14 +298,14 @@ export function PasskeySettings() {
         <AlertDialog open={showAddDialog} onOpenChange={setShowAddDialog}>
           <AlertDialogTrigger asChild>
             <Button className="w-full">
-              <Plus className="h-4 w-4 mr-2" />
+              <Plus aria-hidden="true" className="h-4 w-4 mr-2" />
               Adicionar Passkey
             </Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle className="flex items-center gap-2">
-                <Fingerprint className="h-5 w-5" />
+                <Fingerprint aria-hidden="true" className="h-5 w-5" />
                 Registrar Nova Passkey
               </AlertDialogTitle>
               <AlertDialogDescription>
@@ -332,7 +332,7 @@ export function PasskeySettings() {
                   <>Aguardando biometria...</>
                 ) : (
                   <>
-                    <Fingerprint className="h-4 w-4 mr-2" />
+                    <Fingerprint aria-hidden="true" className="h-4 w-4 mr-2" />
                     Registrar
                   </>
                 )}

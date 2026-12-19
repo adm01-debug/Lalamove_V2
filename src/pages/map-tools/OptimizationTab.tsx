@@ -82,7 +82,7 @@ export function OptimizationTab() {
     <div className="space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle className="text-base flex items-center gap-2"><Route className="w-4 h-4 text-primary" />Otimização de Rota Multi-Parada</CardTitle>
+          <CardTitle className="text-base flex items-center gap-2"><Route aria-hidden="true" className="w-4 h-4 text-primary" />Otimização de Rota Multi-Parada</CardTitle>
           <CardDescription>Calcula a melhor sequência (TSP) e compara com a ordem original para medir economia real. Suporta 2-12 waypoints.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -108,7 +108,7 @@ export function OptimizationTab() {
               </Select>
             </div>
           </div>
-          <Button onClick={handleRun} disabled={isPending} className="gap-2">{isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}Otimizar Rota</Button>
+          <Button onClick={handleRun} disabled={isPending} className="gap-2">{isPending ? <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" /> : <Play aria-hidden="true" className="w-4 h-4" />}Otimizar Rota</Button>
         </CardContent>
       </Card>
 
@@ -117,8 +117,8 @@ export function OptimizationTab() {
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
               {savings.isRouteOptimized
-                ? <TrendingDown className="w-4 h-4 text-emerald-500" />
-                : <TrendingUp className="w-4 h-4 text-muted-foreground" />}
+                ? <TrendingDown aria-hidden="true" className="w-4 h-4 text-emerald-500" />
+                : <TrendingUp aria-hidden="true" className="w-4 h-4 text-muted-foreground" />}
               Economia da Otimização
               <Badge variant={savings.isRouteOptimized ? 'default' : 'secondary'} className="ml-2">
                 {savings.isRouteOptimized ? `isRouteOptimized: true` : 'isRouteOptimized: false'}
@@ -154,7 +154,7 @@ export function OptimizationTab() {
 
       {result && result.trips?.[0] && (
         <Card className="border-primary/30">
-          <CardHeader><CardTitle className="text-base flex items-center gap-2"><Zap className="w-4 h-4 text-primary" />Sequência Otimizada</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-base flex items-center gap-2"><Zap aria-hidden="true" className="w-4 h-4 text-primary" />Sequência Otimizada</CardTitle></CardHeader>
           <CardContent className="space-y-3">
             <div className="grid grid-cols-2 gap-4">
               <div className="p-3 rounded-lg bg-primary/10 text-center"><p className="text-2xl font-bold text-foreground">{(result.trips[0].distance / 1000).toFixed(1)} km</p><p className="text-xs text-muted-foreground">Distância Total</p></div>
@@ -168,7 +168,7 @@ export function OptimizationTab() {
                     <div key={`${wp.waypoint_index}-${i}`} className="flex items-center gap-1">
                       <Badge variant="default" className="text-xs">{String.fromCharCode(65 + wp.waypoint_index)}</Badge>
                       <span className="text-xs text-muted-foreground">{wp.name || `(${wp.location[1].toFixed(4)}, ${wp.location[0].toFixed(4)})`}</span>
-                      {i < arr.length - 1 && <ArrowRight className="w-3 h-3 text-muted-foreground" />}
+                      {i < arr.length - 1 && <ArrowRight aria-hidden="true" className="w-3 h-3 text-muted-foreground" />}
                     </div>
                   ))}
                 </div>

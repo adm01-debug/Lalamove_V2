@@ -19,6 +19,9 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "lucide-react": [
+        "./src/lib/icones-lucide.tsx"
       ]
     },
     "skipLibCheck": true,

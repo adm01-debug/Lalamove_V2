@@ -107,12 +107,20 @@ export default defineConfig(({ mode }) => ({
     serviceWorkerBuildPlugin(HOSTS_PREVIEW),
   ].filter(Boolean),
   resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-      react: path.resolve(__dirname, "./node_modules/react"),
-      "react-dom": path.resolve(__dirname, "./node_modules/react-dom"),
-      "react/jsx-runtime": path.resolve(__dirname, "./node_modules/react/jsx-runtime.js"),
-    },
+    alias: [
+      // Item 218 (etapa 129): todo icone do lucide-react passa pelo wrapper, que
+      // marca como decorativo (aria-hidden) quem nao tem rotulo proprio. Sem o
+      // redirecionamento, o padrao so valeria para quem trocasse o import.
+      // So o specifier exato: um alias de string seria substring e pegaria
+      // tambem `lucide-react/dist/esm/lucide-react.js`, que o wrapper importa.
+      { find: /^lucide-react$/, replacement: path.resolve(__dirname, "./src/lib/icones-lucide.tsx") },
+      // Os demais viram regex tambem: o Vite compara o inicio da string, e um
+      // `react` literal apanhava `react-hook-form` e `react/jsx-runtime`.
+      { find: /^@\//, replacement: path.resolve(__dirname, "./src") + "/" },
+      { find: /^react$/, replacement: path.resolve(__dirname, "./node_modules/react") },
+      { find: /^react-dom$/, replacement: path.resolve(__dirname, "./node_modules/react-dom") },
+      { find: /^react\/jsx-runtime$/, replacement: path.resolve(__dirname, "./node_modules/react/jsx-runtime.js") },
+    ],
     dedupe: ["react", "react-dom", "react/jsx-runtime"],
   },
   optimizeDeps: {

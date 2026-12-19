@@ -132,12 +132,12 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
           <div className="flex items-center gap-3">
             <BackButton variant="ghost" size="icon" className="md:hidden" />
             <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-primary/30 to-accent/20 border border-primary/20">
-              <Truck className="w-5 h-5 text-primary" />
+              <Truck aria-hidden="true" className="w-5 h-5 text-primary" />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
                 <SheetTitle className="font-bold text-foreground text-lg">Lalamove</SheetTitle>
-                <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
+                <Sparkles aria-hidden="true" className="w-3.5 h-3.5 text-primary animate-pulse" />
               </div>
               <p className="text-xs text-muted-foreground">Intelligence Hub</p>
             </div>
@@ -167,7 +167,7 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
                     )}>
                     <CategoryIcon className="w-4 h-4" />
                     <span className="flex-1 text-left text-sm font-medium">{category.label}</span>
-                    <ChevronDown
+                    <ChevronDown aria-hidden="true"
                       className={cn(
                         'w-4 h-4 transition-transform duration-200',
                         isOpen && 'rotate-180',

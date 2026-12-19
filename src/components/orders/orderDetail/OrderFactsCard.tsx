@@ -9,14 +9,14 @@ export function OrderFactsCard({ order }: { order: Order }) {
       {/* Order Details */}
       <div className="glass-card p-4 rounded-lg">
         <h3 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
-          <Package className="w-4 h-4" />
+          <Package aria-hidden="true" className="w-4 h-4" />
           Detalhes do Pedido
         </h3>
         <div className="grid grid-cols-2 gap-4">
           <div>
             <p className="text-xs text-muted-foreground uppercase tracking-wide">Agendado para</p>
             <p className="text-sm text-foreground flex items-center gap-1 mt-1">
-              <Clock className="w-4 h-4 text-muted-foreground" />
+              <Clock aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
               {formatDateTime(order.scheduledAt)}
             </p>
           </div>

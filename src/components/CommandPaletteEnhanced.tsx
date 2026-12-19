@@ -76,7 +76,7 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
       <div className="flex items-center border-b px-3 py-2 bg-muted/30">
-        <Command className="h-4 w-4 mr-2 text-muted-foreground" />
+        <Command aria-hidden="true" className="h-4 w-4 mr-2 text-muted-foreground" />
         <span className="text-xs text-muted-foreground">Command Palette</span>
         <div className="ml-auto flex items-center gap-1">
           <kbd className="px-1.5 py-0.5 text-xs font-medium bg-muted rounded">⌘</kbd>
@@ -89,14 +89,14 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
       <CommandList className="max-h-[400px]">
         {isSearching && (
           <div className="flex items-center justify-center py-6">
-            <Loader2 className="h-5 w-5 animate-spin text-primary" /><span className="ml-2 text-sm text-muted-foreground">Buscando...</span>
+            <Loader2 aria-hidden="true" className="h-5 w-5 animate-spin text-primary" /><span className="ml-2 text-sm text-muted-foreground">Buscando...</span>
           </div>
         )}
 
         {showNoResults && (
           <CommandEmpty className="py-6">
             <div className="flex flex-col items-center gap-2">
-              <Search className="h-10 w-10 text-muted-foreground/50" />
+              <Search aria-hidden="true" className="h-10 w-10 text-muted-foreground/50" />
               <p className="text-sm text-muted-foreground">Nenhum resultado para "{query}"</p>
               <p className="text-xs text-muted-foreground/70">Tente buscar por outro termo</p>
             </div>
@@ -105,7 +105,7 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
 
         {showFavorites && (
           <>
-            <CommandGroup heading={<span className="flex items-center gap-2"><Star className="h-3 w-3 text-warning" />Favoritos</span>}>
+            <CommandGroup heading={<span className="flex items-center gap-2"><Star aria-hidden="true" className="h-3 w-3 text-warning" />Favoritos</span>}>
               {favoriteItems.map(item => (
                 <CommandItem key={`fav-${item.id}`} value={`fav-${item.id}-${item.label}`} onSelect={() => navigateTo(item.path)} className="cursor-pointer group">
                   <item.icon className="mr-2 h-4 w-4 text-amber-500" /><span className="flex-1">{item.label}</span>
@@ -119,11 +119,11 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
 
         {showRecentSearches && (
           <>
-            <CommandGroup heading={<span className="flex items-center gap-2"><Clock className="h-3 w-3" />Buscas Recentes</span>}>
+            <CommandGroup heading={<span className="flex items-center gap-2"><Clock aria-hidden="true" className="h-3 w-3" />Buscas Recentes</span>}>
               {recentSearches.map(recent => (
                 <CommandItem key={recent.timestamp} value={`recent-${recent.query}`} onSelect={() => handleRecentSearchClick(recent.query)} className="cursor-pointer group">
-                  <Search className="mr-2 h-4 w-4 text-muted-foreground" /><span className="flex-1">{recent.query}</span>
-                  <Button variant="ghost" size="icon" aria-label="Remover busca recente" className="h-5 w-5 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity" onClick={(e) => handleRemoveRecentSearch(e, recent.query)}><X className="h-3 w-3" /></Button>
+                  <Search aria-hidden="true" className="mr-2 h-4 w-4 text-muted-foreground" /><span className="flex-1">{recent.query}</span>
+                  <Button variant="ghost" size="icon" aria-label="Remover busca recente" className="h-5 w-5 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity" onClick={(e) => handleRemoveRecentSearch(e, recent.query)}><X aria-hidden="true" className="h-3 w-3" /></Button>
                 </CommandItem>
               ))}
             </CommandGroup>
@@ -149,7 +149,7 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
                           {result.subtitle && <span title={result.subtitle} className="text-xs text-muted-foreground truncate">{result.subtitle}</span>}
                         </div>
                         {result.badge && <Badge variant={result.badge.variant} className="ml-2 text-xs">{result.badge.label}</Badge>}
-                        <ArrowRight className="ml-2 h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100" />
+                        <ArrowRight aria-hidden="true" className="ml-2 h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100" />
                       </CommandItem>
                     );
                   })}
@@ -162,7 +162,7 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
 
         {!hasSearchQuery && (
           <>
-            <CommandGroup heading={<span className="flex items-center gap-2"><Zap className="h-3 w-3 text-primary" />Ações Rápidas</span>}>
+            <CommandGroup heading={<span className="flex items-center gap-2"><Zap aria-hidden="true" className="h-3 w-3 text-primary" />Ações Rápidas</span>}>
               {quickActions.map(action => (
                 <CommandItem key={action.id} value={`action-${action.id}-${action.label}`} onSelect={action.action} className="cursor-pointer">
                   <action.icon className="mr-2 h-4 w-4" />
@@ -187,7 +187,7 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
                     <item.icon className={cn("mr-2 h-4 w-4", isCurrentPage && "text-primary")} />
                     <span className="flex-1">{item.label}</span>
                     <Button variant="ghost" size="icon" aria-label={isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"} className={cn("h-5 w-5 transition-opacity", isFavorite ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100")} onClick={(e) => handleToggleFavorite(e, item.path)}>
-                      <Star className={cn("h-3 w-3", isFavorite ? "fill-amber-500 text-amber-500" : "text-muted-foreground")} />
+                      <Star aria-hidden="true" className={cn("h-3 w-3", isFavorite ? "fill-amber-500 text-amber-500" : "text-muted-foreground")} />
                     </Button>
                     {item.shortcut && <kbd className="ml-1 text-xs text-muted-foreground bg-muted px-1.5 py-0.5 rounded">{item.shortcut}</kbd>}
                     {isCurrentPage && <Badge variant="outline" className="ml-1 text-xs">atual</Badge>}

@@ -64,12 +64,12 @@ const NotFound = () => {
       <div className="flex items-center justify-center gap-3">
         <Link to="/">
           <Button variant="outline">
-            <Home className="mr-2 h-4 w-4" />
+            <Home aria-hidden="true" className="mr-2 h-4 w-4" />
             Ir para o Dashboard
           </Button>
         </Link>
         <Button variant="ghost" onClick={() => navigate(-1)}>
-          <ArrowLeft className="mr-2 h-4 w-4" />
+          <ArrowLeft aria-hidden="true" className="mr-2 h-4 w-4" />
           Voltar
         </Button>
       </div>

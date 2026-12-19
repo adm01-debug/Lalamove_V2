@@ -82,7 +82,7 @@ export default function ForgotPasswordPage() {
                 transition={{ delay: 0.2, type: 'spring' }}
                 className="mx-auto p-4 rounded-full bg-success/10 w-fit mb-4"
               >
-                <CheckCircle2 className="h-10 w-10 text-success" />
+                <CheckCircle2 aria-hidden="true" className="h-10 w-10 text-success" />
               </motion.div>
               <CardTitle>Solicitação registrada</CardTitle>
               <CardDescription>
@@ -92,7 +92,7 @@ export default function ForgotPasswordPage() {
             <CardContent className="space-y-4">
               <div className="p-4 rounded-lg bg-muted/50 text-sm text-muted-foreground space-y-2">
                 <p className="flex items-center gap-2">
-                  <Shield className="h-4 w-4 text-primary" />
+                  <Shield aria-hidden="true" className="h-4 w-4 text-primary" />
                   <strong>Próximo passo</strong>
                 </p>
                 <p>
@@ -116,7 +116,7 @@ export default function ForgotPasswordPage() {
                 </Button>
                 <Link to="/auth">
                   <Button variant="ghost" className="w-full">
-                    <ArrowLeft className="mr-2 h-4 w-4" />
+                    <ArrowLeft aria-hidden="true" className="mr-2 h-4 w-4" />
                     Voltar ao login
                   </Button>
                 </Link>
@@ -142,7 +142,7 @@ export default function ForgotPasswordPage() {
         <Card className="glass-card">
           <CardHeader className="text-center">
             <div className="mx-auto p-3 rounded-full bg-primary/10 w-fit mb-4">
-              <Shield className="h-8 w-8 text-primary" />
+              <Shield aria-hidden="true" className="h-8 w-8 text-primary" />
             </div>
             <CardTitle>Esqueceu sua senha?</CardTitle>
             <CardDescription>
@@ -154,7 +154,7 @@ export default function ForgotPasswordPage() {
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Mail aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="email"
                     type="email"
@@ -176,7 +176,7 @@ export default function ForgotPasswordPage() {
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <Loader2 aria-hidden="true" className="mr-2 h-4 w-4 animate-spin" />
                     Enviando...
                   </>
                 ) : (
@@ -186,7 +186,7 @@ export default function ForgotPasswordPage() {
 
               <Link to="/auth">
                 <Button variant="ghost" className="w-full">
-                  <ArrowLeft className="mr-2 h-4 w-4" />
+                  <ArrowLeft aria-hidden="true" className="mr-2 h-4 w-4" />
                   Voltar ao login
                 </Button>
               </Link>

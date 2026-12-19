@@ -60,7 +60,7 @@ export function HeaderNotifications() {
             className="relative rounded-xl bg-secondary/30 border border-border/30 hover:bg-secondary/50 hover:border-primary/30 transition-all duration-200 h-10 w-10"
             aria-label={unreadCount > 0 ? `Notificações (${unreadCount} não lidas)` : 'Notificações'}
           >
-            <Bell className="w-5 h-5 text-muted-foreground" />
+            <Bell aria-hidden="true" className="w-5 h-5 text-muted-foreground" />
             {unreadCount > 0 && (
               <span data-badge={unreadCount} className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-destructive to-destructive/80 text-destructive-foreground text-xs font-bold rounded-full flex items-center justify-center shadow-lg shadow-destructive/30 animate-pulse"
               >
@@ -80,7 +80,7 @@ export function HeaderNotifications() {
             <div className="relative flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                  <Bell className="w-4 h-4 text-primary" />
+                  <Bell aria-hidden="true" className="w-4 h-4 text-primary" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-foreground">Notificações</h3>
@@ -106,7 +106,7 @@ export function HeaderNotifications() {
             ) : alerts.length === 0 ? (
               <div className="p-8 text-center">
                 <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-success/10 to-success/5 flex items-center justify-center">
-                  <CheckCircle className="w-6 h-6 text-success" />
+                  <CheckCircle aria-hidden="true" className="w-6 h-6 text-success" />
                 </div>
                 <p className="text-sm font-medium text-foreground">Nenhum alerta ativo</p>
                 <p className="text-xs text-muted-foreground mt-1">Você está em dia!</p>
@@ -158,7 +158,7 @@ export function HeaderNotifications() {
                             </p>
                             <div className="flex items-center justify-between mt-2">
                               <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                                <Clock className="w-3 h-3" />
+                                <Clock aria-hidden="true" className="w-3 h-3" />
                                 {formatDistanceToNow(alert.createdAt, { addSuffix: true, locale: ptBR })}
                               </div>
                               <Button
@@ -171,7 +171,7 @@ export function HeaderNotifications() {
                                   handleDismissAlert(alert.id);
                                 }}
                               >
-                                <Trash2 className="w-3 h-3 text-muted-foreground hover:text-destructive" />
+                                <Trash2 aria-hidden="true" className="w-3 h-3 text-muted-foreground hover:text-destructive" />
                               </Button>
                             </div>
                           </div>
@@ -193,7 +193,7 @@ export function HeaderNotifications() {
               >
                 <Link to="/alerts">
                   Ver todos os alertas
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight aria-hidden="true" className="w-4 h-4" />
                 </Link>
               </Button>
             </div>

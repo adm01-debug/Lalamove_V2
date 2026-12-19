@@ -85,7 +85,7 @@ export function CepQuickFill({ accent = 'info', label = 'CEP', onResolved }: Cep
           disabled={!validation.valid || loading}
           aria-label="Buscar endereço por CEP"
         >
-          {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
+          {loading ? <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" /> : <Search aria-hidden="true" className="w-4 h-4" />}
         </Button>
       </div>
       {error && <p className="text-xs text-destructive">{error}</p>}

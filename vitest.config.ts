@@ -54,6 +54,11 @@ export default defineConfig({
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
   },
   resolve: {
-    alias: { "@": path.resolve(__dirname, "./src") },
+    alias: [
+      // O mesmo redirecionamento do build: o teste precisa ver o icone como o
+      // app ve (aria-hidden aplicado pelo wrapper, item 218).
+      { find: /^lucide-react$/, replacement: path.resolve(__dirname, "./src/lib/icones-lucide.tsx") },
+      { find: /^@\//, replacement: path.resolve(__dirname, "./src") + "/" },
+    ],
   },
 });

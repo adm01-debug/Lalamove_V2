@@ -59,7 +59,7 @@ function PermanentDecisionForm({ decision, isProcessing, onConfirm }: Omit<Props
     <>
         <AlertDialogHeader>
           <AlertDialogTitle className="flex items-center gap-2">
-            <AlertTriangle className={isBlacklist ? 'h-5 w-5 text-destructive' : 'h-5 w-5 text-warning'} />
+            <AlertTriangle aria-hidden="true" className={isBlacklist ? 'h-5 w-5 text-destructive' : 'h-5 w-5 text-warning'} />
             {isBlacklist ? 'Bloquear motorista permanentemente?' : 'Confiar neste motorista permanentemente?'}
           </AlertDialogTitle>
           <AlertDialogDescription>
@@ -108,7 +108,7 @@ function PermanentDecisionForm({ decision, isProcessing, onConfirm }: Omit<Props
               onClick={(e) => { e.preventDefault(); if (!motivoVazio) onConfirm(reason.trim()); }}
               className="bg-destructive hover:bg-destructive/90"
             >
-              <ShieldX className="mr-2 h-4 w-4" />
+              <ShieldX aria-hidden="true" className="mr-2 h-4 w-4" />
               {isProcessing ? 'Bloqueando...' : 'Bloquear'}
             </AlertDialogAction>
           ) : (
@@ -117,7 +117,7 @@ function PermanentDecisionForm({ decision, isProcessing, onConfirm }: Omit<Props
               onClick={() => onConfirm('')}
               className="bg-success text-success-foreground hover:bg-success/90"
             >
-              <ShieldCheck className="mr-2 h-4 w-4" />
+              <ShieldCheck aria-hidden="true" className="mr-2 h-4 w-4" />
               {isProcessing ? 'Confian...' : 'Confiar'}
             </Button>
           )}

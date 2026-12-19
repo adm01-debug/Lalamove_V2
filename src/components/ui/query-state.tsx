@@ -27,7 +27,7 @@ export function QueryState({
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center py-12 gap-3 text-muted-foreground">
-        <Loader2 className="h-8 w-8 animate-spin" />
+        <Loader2 aria-hidden="true" className="h-8 w-8 animate-spin" />
         <p className="text-sm">{loadingText}</p>
       </div>
     );
@@ -36,7 +36,7 @@ export function QueryState({
   if (isError) {
     return (
       <div className="flex flex-col items-center justify-center py-12 gap-3 text-destructive">
-        <AlertCircle className="h-8 w-8" />
+        <AlertCircle aria-hidden="true" className="h-8 w-8" />
         <p className="text-sm font-medium">{errorText}</p>
         {error?.message && (
           <p className="text-xs text-muted-foreground max-w-sm text-center">{error.message}</p>
@@ -53,7 +53,7 @@ export function QueryState({
   if (isEmpty) {
     return (
       <div className="flex flex-col items-center justify-center py-12 gap-3 text-muted-foreground">
-        <Database className="h-8 w-8 opacity-40" />
+        <Database aria-hidden="true" className="h-8 w-8 opacity-40" />
         <p className="text-sm">{emptyText}</p>
       </div>
     );

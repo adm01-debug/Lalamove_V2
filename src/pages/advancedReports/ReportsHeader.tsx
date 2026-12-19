@@ -27,7 +27,7 @@ export function ReportsHeader({
   <div className="relative shrink-0">
     <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-info/30 blur-xl rounded-2xl" />
     <div className="relative p-3 rounded-2xl bg-gradient-to-br from-primary to-info shadow-lg">
-      <FileBarChart className="w-7 h-7 text-primary-foreground" />
+      <FileBarChart aria-hidden="true" className="w-7 h-7 text-primary-foreground" />
     </div>
   </div>
   <PageHeader
@@ -38,19 +38,19 @@ export function ReportsHeader({
 </div>
 <div className="flex items-center gap-2 flex-wrap">
   <Button variant="outline" size="icon" onClick={onRefresh} disabled={refreshing} aria-label="Atualizar">
-    <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
+    <RefreshCw aria-hidden="true" className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
   </Button>
   <Button variant="outline" size="sm" onClick={onExportCSV} className="gap-2">
-    <Download className="w-4 h-4" /> CSV
+    <Download aria-hidden="true" className="w-4 h-4" /> CSV
   </Button>
   <Button variant="outline" size="sm" onClick={onExportExcel} className="gap-2">
-    <FileSpreadsheet className="w-4 h-4" /> Excel
+    <FileSpreadsheet aria-hidden="true" className="w-4 h-4" /> Excel
   </Button>
   <Button variant="outline" size="sm" onClick={onExportJSON} className="gap-2">
-    <Download className="w-4 h-4" /> JSON
+    <Download aria-hidden="true" className="w-4 h-4" /> JSON
   </Button>
   <Button variant="outline" size="sm" onClick={onExportPDF} className="gap-2">
-    <Download className="w-4 h-4" /> PDF
+    <Download aria-hidden="true" className="w-4 h-4" /> PDF
   </Button>
 </div>
     </motion.div>

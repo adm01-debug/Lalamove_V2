@@ -91,14 +91,14 @@ function OrderCardBase({ order, onViewDetails, isSelected, onSelect, openAlerts 
               </p>
             </div>
           </div>
-          <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground flex-shrink-0" />
+          <ChevronRight aria-hidden="true" className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground flex-shrink-0" />
         </div>
 
         <div className="mt-2.5 sm:mt-3 pt-2.5 sm:pt-3 border-t border-border/30 flex items-center justify-between text-xs sm:text-xs text-muted-foreground gap-2">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
             {order.estimatedDelivery && (
               <div className="flex items-center gap-1 shrink-0">
-                <Clock className="w-3 h-3" />
+                <Clock aria-hidden="true" className="w-3 h-3" />
                 <span>{formatTime(order.estimatedDelivery)}</span>
               </div>
             )}

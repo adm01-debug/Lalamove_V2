@@ -42,7 +42,7 @@ export function HeatmapStatsPanel({
                     animate={{ rotate: [0, 5, -5, 0] }}
                     transition={{ duration: 3, repeat: Infinity }}
                   >
-                    <TrendingUp className="w-4 h-4 text-primary" />
+                    <TrendingUp aria-hidden="true" className="w-4 h-4 text-primary" />
                   </motion.div>
                   <span className="text-sm font-semibold">Estatísticas</span>
                 </div>
@@ -53,7 +53,7 @@ export function HeatmapStatsPanel({
                     className="h-6 w-6"
                     onClick={() => setShowStats(false)}
                   >
-                    <ChevronDown className="w-4 h-4" />
+                    <ChevronDown aria-hidden="true" className="w-4 h-4" />
                   </Button>
                 </motion.div>
               </div>
@@ -63,7 +63,7 @@ export function HeatmapStatsPanel({
                   whileHover={{ scale: 1.03 }}
                 >
                   <div className="flex items-center gap-2 mb-1">
-                    <Package className="w-3.5 h-3.5 text-cyan-500" />
+                    <Package aria-hidden="true" className="w-3.5 h-3.5 text-cyan-500" />
                     <span className="text-xs text-muted-foreground">Total Entregas</span>
                   </div>
                   <motion.p
@@ -80,7 +80,7 @@ export function HeatmapStatsPanel({
                   whileHover={{ scale: 1.03 }}
                 >
                   <div className="flex items-center gap-2 mb-1">
-                    <TrendingUp className="w-3.5 h-3.5 text-success" />
+                    <TrendingUp aria-hidden="true" className="w-3.5 h-3.5 text-success" />
                     <span className="text-xs text-muted-foreground">Concluídas</span>
                   </div>
                   <motion.p
@@ -96,7 +96,7 @@ export function HeatmapStatsPanel({
               {stats.topRegions.length > 0 && (
                 <div>
                   <p className="text-xs font-medium text-muted-foreground mb-2 flex items-center gap-2">
-                    <MapPin className="w-3 h-3" />
+                    <MapPin aria-hidden="true" className="w-3 h-3" />
                     Top Regiões
                   </p>
                   <div className="space-y-2 max-h-32 overflow-y-auto pr-1 custom-scrollbar">
@@ -156,7 +156,7 @@ export function HeatmapStatsPanel({
               onClick={() => setShowStats(true)}
               className="absolute bottom-4 left-4 z-20 bg-background/80 backdrop-blur-xl border-border/50"
             >
-              <TrendingUp className="w-4 h-4 mr-2" />
+              <TrendingUp aria-hidden="true" className="w-4 h-4 mr-2" />
               Ver Estatísticas
             </Button>
           </motion.div>

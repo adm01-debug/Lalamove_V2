@@ -43,12 +43,12 @@ interface AddressAutocompleteProps {
 type AddressSourceTable = Exclude<ExternalTable, 'employees'>;
 
 const SOURCE_ICONS: Record<AddressSourceTable, React.ReactNode> = {
-  companies: <Building2 className="w-3 h-3" />,
-  customers: <Users className="w-3 h-3" />,
-  suppliers: <ShoppingBag className="w-3 h-3" />,
-  carriers: <Truck className="w-3 h-3" />,
-  contacts: <Contact className="w-3 h-3" />,
-  supplier_branches: <Warehouse className="w-3 h-3" />,
+  companies: <Building2 aria-hidden="true" className="w-3 h-3" />,
+  customers: <Users aria-hidden="true" className="w-3 h-3" />,
+  suppliers: <ShoppingBag aria-hidden="true" className="w-3 h-3" />,
+  carriers: <Truck aria-hidden="true" className="w-3 h-3" />,
+  contacts: <Contact aria-hidden="true" className="w-3 h-3" />,
+  supplier_branches: <Warehouse aria-hidden="true" className="w-3 h-3" />,
 };
 
 const SOURCE_LABELS: Record<AddressSourceTable, string> = {
@@ -242,7 +242,7 @@ export function AddressAutocomplete({
   return (
     <div ref={containerRef} className={cn('relative', className)}>
       <div className="relative">
-        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+        <MapPin aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
         <Input
           value={inputValue}
           onChange={(e) => {
@@ -260,7 +260,7 @@ export function AddressAutocomplete({
           aria-label={placeholder}
         />
         {isLoading && (
-          <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 animate-spin text-muted-foreground" />
+          <Loader2 aria-hidden="true" className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 animate-spin text-muted-foreground" />
         )}
       </div>
 
@@ -292,7 +292,7 @@ export function AddressAutocomplete({
                       {item.address}
                     </TruncateText>
                     <Badge variant="outline" className="text-xs px-1.5 py-0 gap-1 flex-shrink-0">
-                      <MapPin className="w-3 h-3" />
+                      <MapPin aria-hidden="true" className="w-3 h-3" />
                       {item.hits}x
                     </Badge>
                   </div>
@@ -327,7 +327,7 @@ export function AddressAutocomplete({
                   </div>
                   {result.full_address && (
                     <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1">
-                      <MapPin className="w-3 h-3 flex-shrink-0" />
+                      <MapPin aria-hidden="true" className="w-3 h-3 flex-shrink-0" />
                       <TruncateText title={result.full_address}>{result.full_address}</TruncateText>
                     </p>
                   )}
@@ -352,7 +352,7 @@ export function AddressAutocomplete({
                   onClick={() => handleSelectMapbox(suggestion)}
                 >
                   <div className="flex items-center gap-2">
-                    <Navigation className="w-3.5 h-3.5 text-primary flex-shrink-0" />
+                    <Navigation aria-hidden="true" className="w-3.5 h-3.5 text-primary flex-shrink-0" />
                     <div className="min-w-0">
                       <TruncateText
                         title={suggestion.main_text}
@@ -400,7 +400,7 @@ export function AddressAutocomplete({
         <div className="absolute z-50 w-full mt-1 bg-popover border border-border rounded-lg shadow-lg p-4">
           {searchFailure ? (
             <div className="flex items-start gap-2 text-left">
-              <AlertTriangle
+              <AlertTriangle aria-hidden="true"
                 className={cn(
                   'w-4 h-4 mt-0.5 flex-shrink-0',
                   searchFailure.type === 'quota' ? 'text-destructive' : 'text-amber-500',
@@ -422,7 +422,7 @@ export function AddressAutocomplete({
                       setOpen(false);
                     }}
                   >
-                    <PencilLine className="w-3.5 h-3.5" /> Usar o endereço como digitado
+                    <PencilLine aria-hidden="true" className="w-3.5 h-3.5" /> Usar o endereço como digitado
                   </Button>
                 )}
               </div>
@@ -446,7 +446,7 @@ export function AddressAutocomplete({
                     setOpen(false);
                   }}
                 >
-                  <PencilLine className="w-3.5 h-3.5" /> Usar o endereço como digitado
+                  <PencilLine aria-hidden="true" className="w-3.5 h-3.5" /> Usar o endereço como digitado
                 </Button>
               )}
             </div>

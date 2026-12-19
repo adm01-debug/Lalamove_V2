@@ -82,7 +82,7 @@ export default function LalamoveQuotaPage() {
       {error && (
         <Card className="border-destructive">
           <CardContent className="pt-6 flex items-center gap-2 text-destructive">
-            <AlertTriangle className="h-4 w-4" />
+            <AlertTriangle aria-hidden="true" className="h-4 w-4" />
             Erro ao carregar dados: {error.message}
           </CardContent>
         </Card>

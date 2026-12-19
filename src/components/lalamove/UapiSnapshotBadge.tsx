@@ -37,7 +37,7 @@ export function UapiSnapshotBadge({ info, className }: UapiSnapshotBadgeProps) {
         className,
       )}
     >
-      {stale ? <AlertTriangle className="h-3 w-3" /> : <RefreshCw className="h-3 w-3" />}
+      {stale ? <AlertTriangle aria-hidden="true" className="h-3 w-3" /> : <RefreshCw aria-hidden="true" className="h-3 w-3" />}
       {label}
     </span>
   );

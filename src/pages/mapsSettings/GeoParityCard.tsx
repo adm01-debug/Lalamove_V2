@@ -20,7 +20,7 @@ export function GeoParityCard({ status, latency, latencyRows }: GeoParityCardPro
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <ShieldAlert className="w-4 h-4" /> O que muda ao trocar de provedor
+            <ShieldAlert aria-hidden="true" className="w-4 h-4" /> O que muda ao trocar de provedor
           </CardTitle>
           <CardDescription>
             Impacto real de negócio em cada função. Fonte: <code>docs/MAPBOX.md</code>.
@@ -61,7 +61,7 @@ export function GeoParityCard({ status, latency, latencyRows }: GeoParityCardPro
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
-            <Timer className="w-4 h-4" /> Latência por provedor e função (24 h)
+            <Timer aria-hidden="true" className="w-4 h-4" /> Latência por provedor e função (24 h)
           </CardTitle>
           <CardDescription>
             p50 e p95 reais de cada chamada que sai do gateway, por provedor e por função. Amostra mínima de 1 chamada.
@@ -109,14 +109,14 @@ export function GeoParityCard({ status, latency, latencyRows }: GeoParityCardPro
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
-            <ShieldAlert className="w-4 h-4" /> Auditoria e permissão
+            <ShieldAlert aria-hidden="true" className="w-4 h-4" /> Auditoria e permissão
           </CardTitle>
         </CardHeader>
         <CardContent className="text-sm text-muted-foreground space-y-1">
           <p>Somente perfis administrador alteram provedor e teto. Toda alteração fica registrada em <code>audit_log</code> com o valor anterior e o novo.</p>
           <p>Gerentes e administradores veem o consumo; demais perfis não acessam esta tela.</p>
           <p className="flex items-center gap-1 pt-2">
-            <Activity className="w-3.5 h-3.5" />
+            <Activity aria-hidden="true" className="w-3.5 h-3.5" />
             Última leitura de saúde: {status.dataUpdatedAt ? new Date(status.dataUpdatedAt).toLocaleString('pt-BR') : '—'}
           </p>
         </CardContent>

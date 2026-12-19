@@ -19,7 +19,7 @@ export function CargoSection({ form, setField, weightOptions }: CargoSectionProp
   return (
     <div className="space-y-3 p-3 rounded-xl border border-border/50 bg-background/50">
       <p className="text-sm font-semibold text-foreground flex items-center gap-1.5">
-        <Package className="w-3.5 h-3.5 text-muted-foreground" />
+        <Package aria-hidden="true" className="w-3.5 h-3.5 text-muted-foreground" />
         Informações da Carga
       </p>
       <div className="grid grid-cols-2 gap-2">
@@ -34,7 +34,7 @@ export function CargoSection({ form, setField, weightOptions }: CargoSectionProp
           />
         </div>
         <div className="space-y-1">
-          <Label id={`${uid}-weight`} className="text-xs flex items-center gap-1"><Weight className="w-3 h-3" /> Peso</Label>
+          <Label id={`${uid}-weight`} className="text-xs flex items-center gap-1"><Weight aria-hidden="true" className="w-3 h-3" /> Peso</Label>
           <Select value={form.itemWeight} onValueChange={v => setField('itemWeight', v)}>
             <SelectTrigger aria-labelledby={`${uid}-weight`}><SelectValue placeholder="Selecione a faixa" /></SelectTrigger>
             <SelectContent>

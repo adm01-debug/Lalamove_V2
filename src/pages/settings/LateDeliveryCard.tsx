@@ -24,7 +24,7 @@ export function LateDeliveryCard({ settings, onUpdate }: LateDeliveryCardProps) 
               className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center border border-primary/20"
               whileHover={{ scale: 1.1, rotate: 10 }}
             >
-              <Bell className="w-6 h-6 text-primary" />
+              <Bell aria-hidden="true" className="w-6 h-6 text-primary" />
             </motion.div>
             <div>
               <CardTitle className="text-lg flex items-center gap-2">

@@ -80,23 +80,23 @@ export function DriverProfileModal({ driver: driverDaLista, open, onOpenChange, 
                   </div>
                 )}
                 <div className={cn("absolute -bottom-2 -right-2 p-2 rounded-xl border-2 border-card shadow-lg", status.color)}>
-                  {driver.status === 'APPROVED' && <CheckCircle2 className="w-4 h-4 text-white" />}
-                  {driver.status === 'PENDING_APPROVAL' && <Clock className="w-4 h-4 text-white" />}
-                  {driver.status === 'BLOCKED' && <Ban className="w-4 h-4 text-white" />}
-                  {driver.status === 'WHITELIST' && <Shield className="w-4 h-4 text-white" />}
-                  {driver.status === 'BLACKLIST' && <Ban className="w-4 h-4 text-white" />}
+                  {driver.status === 'APPROVED' && <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-white" />}
+                  {driver.status === 'PENDING_APPROVAL' && <Clock aria-hidden="true" className="w-4 h-4 text-white" />}
+                  {driver.status === 'BLOCKED' && <Ban aria-hidden="true" className="w-4 h-4 text-white" />}
+                  {driver.status === 'WHITELIST' && <Shield aria-hidden="true" className="w-4 h-4 text-white" />}
+                  {driver.status === 'BLACKLIST' && <Ban aria-hidden="true" className="w-4 h-4 text-white" />}
                 </div>
               </motion.div>
               <div className="flex-1 min-w-0">
                 <DialogTitle className="text-2xl font-bold text-foreground mb-2">{driver.name}</DialogTitle>
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   <Badge variant={status.variant} size="lg">{status.label}</Badge>
-                  <Badge variant="muted" size="sm" className="gap-1"><Car className="w-3 h-3" />{vehicleLabels[driver.vehicleType] || driver.vehicleType}</Badge>
+                  <Badge variant="muted" size="sm" className="gap-1"><Car aria-hidden="true" className="w-3 h-3" />{vehicleLabels[driver.vehicleType] || driver.vehicleType}</Badge>
                   {driver.vehiclePlate && <Badge variant="secondary" size="sm" className="font-mono">{driver.vehiclePlate}</Badge>}
                 </div>
                 <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                  {driver.phone && <span className="flex items-center gap-1.5"><Phone className="w-4 h-4" />{driver.phone}</span>}
-                  {driver.createdAt && <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4" />Desde {format(new Date(driver.createdAt), 'MMM yyyy', { locale: ptBR })}</span>}
+                  {driver.phone && <span className="flex items-center gap-1.5"><Phone aria-hidden="true" className="w-4 h-4" />{driver.phone}</span>}
+                  {driver.createdAt && <span className="flex items-center gap-1.5"><Calendar aria-hidden="true" className="w-4 h-4" />Desde {format(new Date(driver.createdAt), 'MMM yyyy', { locale: ptBR })}</span>}
                 </div>
               </div>
               <motion.div className="flex-shrink-0" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.2 }}>
@@ -142,16 +142,16 @@ export function DriverProfileModal({ driver: driverDaLista, open, onOpenChange, 
         <div className="p-4 border-t border-border/50 bg-secondary/30">
           <div className="flex flex-wrap gap-2 justify-end">
             {driver.status === 'PENDING_APPROVAL' && onApprove && (
-              <Button variant="gradient-success" size="sm" onClick={() => onApprove(driver.id)}><CheckCircle2 className="w-4 h-4 mr-2" />Aprovar</Button>
+              <Button variant="gradient-success" size="sm" onClick={() => onApprove(driver.id)}><CheckCircle2 aria-hidden="true" className="w-4 h-4 mr-2" />Aprovar</Button>
             )}
             {driver.status !== 'WHITELIST' && driver.status !== 'BLACKLIST' && onWhitelist && (
-              <Button variant="outline" size="sm" className="text-success border-success/30 hover:bg-success/10" onClick={() => onWhitelist(driver.id)}><Shield className="w-4 h-4 mr-2" />Whitelist</Button>
+              <Button variant="outline" size="sm" className="text-success border-success/30 hover:bg-success/10" onClick={() => onWhitelist(driver.id)}><Shield aria-hidden="true" className="w-4 h-4 mr-2" />Whitelist</Button>
             )}
             {driver.status !== 'BLOCKED' && driver.status !== 'BLACKLIST' && onBlock && (
-              <Button variant="outline" size="sm" className="text-warning border-warning/30 hover:bg-warning/10" onClick={() => onBlock(driver.id)}><Ban className="w-4 h-4 mr-2" />Bloquear</Button>
+              <Button variant="outline" size="sm" className="text-warning border-warning/30 hover:bg-warning/10" onClick={() => onBlock(driver.id)}><Ban aria-hidden="true" className="w-4 h-4 mr-2" />Bloquear</Button>
             )}
             {driver.status !== 'BLACKLIST' && onBlacklist && (
-              <Button variant="destructive" size="sm" onClick={() => onBlacklist(driver.id)}><Ban className="w-4 h-4 mr-2" />Blacklist</Button>
+              <Button variant="destructive" size="sm" onClick={() => onBlacklist(driver.id)}><Ban aria-hidden="true" className="w-4 h-4 mr-2" />Blacklist</Button>
             )}
           </div>
         </div>

@@ -20,7 +20,7 @@ export function RouteVehicleSection({ form, setField, availableVehicleTypes }: R
       {/* Praça da coleta — define os veículos disponíveis */}
       <div className="space-y-2">
         <Label id={`${uid}-city`} className="flex items-center gap-1.5 text-xs font-semibold">
-          <MapPin className="w-3.5 h-3.5 text-muted-foreground" />
+          <MapPin aria-hidden="true" className="w-3.5 h-3.5 text-muted-foreground" />
           Cidade da coleta
         </Label>
         <Select value={form.city} onValueChange={v => setField('city', v)}>
@@ -42,7 +42,7 @@ export function RouteVehicleSection({ form, setField, availableVehicleTypes }: R
       {/* Veículo */}
       <div className="space-y-2">
         <Label id={`${uid}-vehicle`} className="flex items-center gap-1.5 text-xs font-semibold">
-          <Truck className="w-3.5 h-3.5 text-muted-foreground" />
+          <Truck aria-hidden="true" className="w-3.5 h-3.5 text-muted-foreground" />
           Tipo de Veículo
         </Label>
         <Select value={form.vehicleType} onValueChange={v => setField('vehicleType', v)}>
