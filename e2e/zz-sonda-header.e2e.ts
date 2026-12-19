@@ -1,51 +1,27 @@
-import { test, type Page } from '@playwright/test';
-import { writeFileSync } from 'node:fs';
+import { test } from '@playwright/test';
 import { abrirFluxo, exigirAcesso } from './helpers/fluxo';
 import { aplicarTela, TELAS_DE_REFERENCIA } from './helpers/viewports';
 
-const SELETOR_BARRA = '[role="progressbar"][aria-label="Carregando a tela"]';
-async function estavel(page: Page) {
-  const barra = page.locator(SELETOR_BARRA);
-  const limite = Date.now() + 15000;
-  let ausenteDesde = Date.now();
-  while (Date.now() < limite) {
-    if ((await barra.count()) > 0) ausenteDesde = Date.now();
-    else if (Date.now() - ausenteDesde >= 500) return;
-    await page.waitForTimeout(50);
-  }
-}
-
 test(`sonda desktop`, async ({ page }) => {
   await aplicarTela(page, TELAS_DE_REFERENCIA[0]);
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
   await page.addInitScript(() => window.localStorage.setItem('lalamove-guardian-theme', 'light'));
   const abriu = await abrirFluxo(page, '/orders');
   exigirAcesso(abriu);
   await page.locator('header [data-titulo-da-rota]').waitFor();
-  await estavel(page);
-  const med = async (rot: string) => {
-    const r = await page.evaluate(() => {
-      const h = document.querySelector('header') as HTMLElement;
-      return `header=${Math.round(h.getBoundingClientRect().height)} bodyW=${document.body.getBoundingClientRect().width} innerW=${window.innerWidth}`;
-    });
-    console.log(`PROBE ${rot} ${r}`);
-  };
-  await med('antes');
-  // salva o HTML completo da pagina para servir estaticamente
-  const html = await page.evaluate(() => document.documentElement.outerHTML.replace(/<script[\s\S]*?<\/script>/g, ''));
-  writeFileSync('/tmp/pagina-real.html', html);
-  // 1. remove todas as classes de animacao
-  await page.evaluate(() => {
-    document.querySelectorAll('[class*="animate-"]').forEach((el) => { el.className = el.className.replace(/\banimate-[\w-]+/g, ''); });
+  await page.waitForTimeout(1500);
+  const r = await page.evaluate(() => {
+    const hdr = document.querySelector('header') as HTMLElement;
+    const row = hdr.children[1] as HTMLElement;
+    const h1 = hdr.querySelector('h1') as HTMLElement;
+    const p = hdr.querySelector('p') as HTMLElement;
+    const box = (e: Element) => { const b = e.getBoundingClientRect(); return `${Math.round(b.x)}+${Math.round(b.width)}x${Math.round(b.height)}`; };
+    return [
+      `header=${box(hdr)}`,
+      ...Array.from(row.children).map((c, i) => `#${i} ${c.tagName}.${c.className.slice(0, 40)}=${box(c)}`),
+      `h1=${box(h1)} p=${box(p)} bloco=${box(h1.parentElement!)} caixa=${box(h1.parentElement!.parentElement!)}`,
+      'INNER#4: ' + Array.from(row.children[4].children).map((c, i) => `#${i}:${c.tagName}.${(c.className||'').toString().slice(0,30)}:${box(c)}:${(c.textContent||'').replace(/\s+/g,' ').slice(0,50)}`).join(' | '),
+    ].join('\n');
   });
-  await page.waitForTimeout(300);
-  await med('sem-animacoes');
-  // 2. forcar reflow: width
-  await page.evaluate(() => { document.body.style.width = (document.body.clientWidth - 1) + 'px'; });
-  await page.waitForTimeout(300);
-  await med('reflow');
-  // 3. zoom in e out (como o usuario faz)
-  await page.evaluate(() => { (document.documentElement.style as any).zoom = '0.5'; });
-  await page.waitForTimeout(300); await med('zoom50');
-  await page.evaluate(() => { (document.documentElement.style as any).zoom = '1'; });
-  await page.waitForTimeout(300); await med('zoom100');
+  console.log('PROBE\n' + r);
 });
