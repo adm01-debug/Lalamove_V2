@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 /** Etapa 229: a pagina do mapa nao pode ter consulta/canal proprios de `active_tracking`. */
 const fromMock = vi.fn();
@@ -80,5 +80,57 @@ describe('LiveMapPage (etapa 229)', () => {
     // este numero sobe para 2+ (um request por cada origem de dados).
     expect(fromMock.mock.calls.length).toBe(1);
     expect(fromMock).toHaveBeenCalledWith('active_tracking');
+  });
+
+  function cadeiaCom(promise: Promise<unknown>) {
+    const chain: Record<string, unknown> = {
+      select: () => chain,
+      eq: () => chain,
+      order: () => promise,
+      then: promise.then.bind(promise),
+      catch: promise.catch.bind(promise),
+      finally: promise.finally.bind(promise),
+    };
+    return chain;
+  }
+
+  it('enquanto a fonte nao responde mostra zero e o vazio, e atualiza quando chega o dado', async () => {
+    let resolver!: (valor: unknown) => void;
+    const pendente = new Promise((resolve) => { resolver = resolve; });
+    fromMock.mockImplementation(() => cadeiaCom(pendente));
+
+    render(<LiveMapPage />);
+
+    expect(screen.getByText('0 ativas')).toBeTruthy();
+    expect(screen.getByText('Nenhuma entrega ativa no momento')).toBeTruthy();
+
+    resolver({ data: [linha], error: null });
+
+    await waitFor(() => expect(screen.getByText('Cliente Teste')).toBeTruthy());
+    expect(screen.getByText('1 ativas')).toBeTruthy();
+    expect(screen.queryByText('Nenhuma entrega ativa no momento')).toBeNull();
+  });
+
+  it('mostra o vazio quando a fonte responde sem entregas ativas', async () => {
+    fromMock.mockImplementation(() => cadeiaCom(Promise.resolve({ data: [], error: null })));
+
+    render(<LiveMapPage />);
+
+    await waitFor(() => expect(fromMock).toHaveBeenCalledTimes(1));
+    expect(await screen.findByText('Nenhuma entrega ativa no momento')).toBeTruthy();
+    expect(screen.getByText('0 ativas')).toBeTruthy();
+    expect(screen.getByTestId('live-map')).toBeTruthy();
+  });
+
+  it('mostra o aviso quando a atualizacao manual falha', async () => {
+    fromMock.mockImplementation(() => cadeiaCom(Promise.resolve({ data: null, error: { message: 'boom' } })));
+
+    render(<LiveMapPage />);
+
+    fireEvent.click(screen.getByLabelText('Atualizar entregas'));
+
+    const avisos = await screen.findAllByText('Falha ao atualizar dados. Tentando de novo em 10 s.');
+    expect(avisos.length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Tentar agora').length).toBeGreaterThan(0);
   });
 });
