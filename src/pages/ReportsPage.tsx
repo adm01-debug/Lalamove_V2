@@ -40,7 +40,8 @@ export function ReportsPage() {
 
   // UX-151 (item 224): o periodo vive na URL (`?periodo=`), para o link copiado
   // abrir no mesmo periodo em vez de voltar sempre para 7 dias.
-  const [period, setPeriod] = useSearchParamsState<string>('periodo', '7', PERIODOS);
+  // Etapa 153: periodo e filtro (replace); a aba continua empilhando.
+  const [period, setPeriod] = useSearchParamsState<string>('periodo', '7', PERIODOS, { replace: true });
   const {
     loading,
     refreshing,

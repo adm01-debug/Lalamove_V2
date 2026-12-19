@@ -55,7 +55,9 @@ export default function ContactsPage() {
   const [term, setTerm] = useState('');
   // Etapa 534: o filtro roda 300 ms depois da ultima tecla; o input segue instantaneo.
   const debouncedTerm = useDebouncedValue(term, 300);
-  const [kindFilter, setKindFilter] = useSearchParamsState<'all' | ContactKind>('tipo', 'all');
+  const [kindFilter, setKindFilter] = useSearchParamsState<'all' | ContactKind>('tipo', 'all', undefined, {
+    replace: true,
+  });
   const [editing, setEditing] = useState<Contact | null>(null);
   const [deleting, setDeleting] = useState<Contact | null>(null);
   const [importOpen, setImportOpen] = useState(false);

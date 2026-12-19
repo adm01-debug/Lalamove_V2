@@ -65,7 +65,28 @@ function sessaoSintetica(): { storageKey: string; sessionJson: string } {
 /** Linhas devolvidas por tabela nas fixtures. Tabela ausente continua vazia. */
 export type LinhasFixture = Record<string, unknown[]>;
 
+/** `?select=id` pede so a contagem: devolve as linhas com apenas o id. */
+function soIds(corpo: unknown[]): unknown[] {
+  return corpo.map((linha) => {
+    const id = (linha as { id?: unknown }).id;
+    return id === undefined ? {} : { id };
+  });
+}
+
 async function instalarFixtures(page: Page, linhas: LinhasFixture = {}): Promise<void> {
+  // Rede de seguranca: o host do Supabase e ficticio nos specs, entao qualquer
+  // leitura nao prevista nas fixtures abaixo falharia por DNS e derrubaria a
+  // tela no timeout de carregamento. Registrado primeiro para que as rotas
+  // especificas (registradas depois) tenham prioridade.
+  await page.route(/\/rest\/v1\//, (rota) => {
+    if (rota.request().method() !== 'GET' && rota.request().method() !== 'HEAD') return rota.continue();
+    return rota.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      headers: { 'content-range': '0-0/0', 'access-control-expose-headers': 'content-range' },
+      body: '[]',
+    });
+  });
   await page.route(/\/rest\/v1\/rpc\/get_user_permissions/, (rota) =>
     rota.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
@@ -90,21 +111,29 @@ async function instalarFixtures(page: Page, linhas: LinhasFixture = {}): Promise
     // `.maybeSingle()` pede o objeto unico no cabecalho Accept: o PostgREST real
     // responde 406 quando chega uma lista nesse caso.
     const objetoUnico = (rota.request().headers()['accept'] ?? '').includes('vnd.pgrst.object');
+    const select = new URL(rota.request().url()).searchParams.get('select');
+    const corpoResposta = select === 'id' ? soIds(corpo) : corpo;
     if (objetoUnico && corpo.length === 0) {
       return rota.fulfill({
         status: 406,
         contentType: 'application/json',
-        headers: { 'content-range': '*/0' },
+        headers: { 'content-range': '*/0', 'content-profile': 'public' },
         body: JSON.stringify({ code: 'PGRST116', message: 'Nenhuma linha encontrada' }),
       });
     }
-    // `count: 'exact'` (head:true) le o total do Content-Range, nao do corpo.
+    // `count: 'exact'` (head:true) le o total do Content-Range, nao do corpo —
+    // e o postgrest-js so usa o valor quando o Content-Range chega exposto ao
+    // fetch (senao o navegador esconde o cabecalho por CORS e `count` fica nulo).
     const faixa = corpo.length === 0 ? '0-0/0' : `0-${corpo.length - 1}/${corpo.length}`;
     return rota.fulfill({
       status: 200,
       contentType: 'application/json',
-      headers: { 'content-range': faixa },
-      body: JSON.stringify(objetoUnico ? corpo[0] : corpo),
+      headers: {
+        'content-range': faixa,
+        'content-profile': 'public',
+        'access-control-expose-headers': 'content-range, content-profile',
+      },
+      body: JSON.stringify(objetoUnico ? corpoResposta[0] : corpoResposta),
     });
   });
   await page.route(/\/auth\/v1\/user(\?|$)/, (rota) =>

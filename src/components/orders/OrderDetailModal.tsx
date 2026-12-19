@@ -21,33 +21,41 @@ export const OrderDetailModal = forwardRef<HTMLDivElement, OrderDetailModalProps
     const { stopsData, stopsError, refetchStops, stopsFetching, trackingMapData } =
       useOrderDetailData(order, open);
 
-    if (!order) return null;
+    // Etapa 187: saiu o `if (!order) return null`. Ao voltar do navegador o id sai
+    // da URL e a pagina solta o pedido; desmontar aqui cortava a animacao de saida
+    // e o overlay ficava preso na tela. O Radix mantem o conteudo montado enquanto
+    // `open` e `false` anima e some sozinho — nao precisa do pedido preenchido.
+    if (!order && !open) return null;
 
-    const hasDriver = Boolean(order.driverId && order.driverName);
+    const hasDriver = Boolean(order?.driverId && order?.driverName);
 
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent ref={ref} className="max-w-2xl max-h-[90vh] overflow-y-auto">
-          <OrderDetailHeader order={order} />
+          {order && (
+            <>
+              <OrderDetailHeader order={order} />
 
-          <div className="space-y-6 mt-4">
-            <OrderSummarySection order={order} />
-            <RouteSection order={order} trackingMapData={trackingMapData} />
-            {hasDriver && <DriverSection order={order} hasDriver={hasDriver} />}
-            <GuardianIntelligenceSection order={order} />
-            <OrderAiAnalysisBox order={order} />
-            <OrderFactsCard order={order} />
-            <DeliveryCodesSection
-              stopsData={stopsData}
-              stopsError={stopsError}
-              stopsFetching={stopsFetching}
-              refetchStops={refetchStops}
-            />
-            <DeliveryProofsSection stopsData={stopsData} />
-            <TrackingSection order={order} />
-            <CommunicationSection order={order} />
-            <OrderActions order={order} onOpenChange={onOpenChange} />
-          </div>
+              <div className="space-y-6 mt-4">
+                <OrderSummarySection order={order} />
+                <RouteSection order={order} trackingMapData={trackingMapData} />
+                {hasDriver && <DriverSection order={order} hasDriver={hasDriver} />}
+                <GuardianIntelligenceSection order={order} />
+                <OrderAiAnalysisBox order={order} />
+                <OrderFactsCard order={order} />
+                <DeliveryCodesSection
+                  stopsData={stopsData}
+                  stopsError={stopsError}
+                  stopsFetching={stopsFetching}
+                  refetchStops={refetchStops}
+                />
+                <DeliveryProofsSection stopsData={stopsData} />
+                <TrackingSection order={order} />
+                <CommunicationSection order={order} />
+                <OrderActions order={order} onOpenChange={onOpenChange} />
+              </div>
+            </>
+          )}
         </DialogContent>
       </Dialog>
     );

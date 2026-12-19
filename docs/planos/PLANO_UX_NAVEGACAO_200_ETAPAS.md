@@ -1366,8 +1366,8 @@ enquanto houver seis fontes de verdade (N11), qualquer correção de breadcrumb 
 ### 153 — [F] Filtros com `replace`, ações com `push`
 - Descrição: aplicar a regra do helper (etapa 145): digitação e troca de filtro usam `replace`; paginação,
   abertura de overlay e mudança de aba usam `push`.
-- Exemplo prático: `OrdersPage.tsx:52` (debounce da busca) passa a `setSearchParams(p, { replace: true })`;
-  `:68` (página) mantém push.
+- Exemplo prático: a busca de `OrdersPage.tsx` (debounce) grava com `{ replace: true }`;
+  a paginação mantém push.
 - Benefícios: o histórico passa a representar passos do usuário, não teclas digitadas.
 - Evidência: digitar 5 letras + trocar de página = 2 entradas de histórico (teste com `page.goBack()` duas vezes).
 

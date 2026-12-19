@@ -9,7 +9,9 @@ a página (F5) ou compartilhar o link reproduz a mesma tela.
 - Valor inválido é ignorado e cai no padrão (nunca quebra a tela).
 - Alterar um parâmetro preserva os demais.
 - Fechar modal/detalhe remove **só** o parâmetro dele (não mexe em filtros).
-- Abrir/fechar overlay usa `replace`: o botão Voltar não reabre o que foi fechado.
+- Abrir e fechar overlay usa `push` (etapas 146 e 150): o Voltar fecha o modal aberto e,
+  com o modal já fechado, sai da tela. Filtro, busca, aba e paginação usam `replace`
+  (etapa 153): trocar filtro não enche o histórico de teclas digitadas.
 - A busca global anexa `?q=<termo>` ao destino; se o destino já tem `highlight`,
   os dois convivem (o `q` filtra a lista, o `highlight` abre o item).
 - Todo parâmetro de tela passa por `useSearchParamsState` (valor simples) ou
@@ -20,8 +22,8 @@ a página (F5) ou compartilhar o link reproduz a mesma tela.
 
 | Helper | Uso | Retorno |
 |---|---|---|
-| `useSearchParamsState(chave, padrao, valoresValidos?)` | filtro/aba/paginação | `[valor, setValor]` |
-| `useOverlayParam(chave)` | id de modal/detalhe | `[id, abrir, fechar]` |
+| `useSearchParamsState(chave, padrao, valoresValidos?, opcoes?)` | filtro/aba/paginação (`opcoes.replace`, padrão `false`; `opcoes.resetar` lista chaves apagadas ao trocar o valor, ex.: `['page']`) | `[valor, setValor]` |
+| `useOverlayParam(chave)` | id de modal/detalhe (abre/fecha com `push`) | `[id, abrir, fechar]` |
 | `useHighlightParam()` | `?highlight=<id>` vindo da busca global | `{ highlightId, clearHighlight }` |
 
 ## Parâmetros
@@ -43,7 +45,7 @@ a página (F5) ou compartilhar o link reproduz a mesma tela.
 | `page` | inteiro ≥ 2 | `1` | página 1 é omitida |
 | `size` | tamanho válido de `PAGE_SIZE_OPTIONS` | `20` | trocar o tamanho volta para a página 1 |
 | `pedido` | id do pedido | ausente | abre `OrderDetailModal`; busca no banco se o pedido não está na página; id inexistente mostra erro e limpa o param |
-| `novo` | `1` | ausente | abre `NewOrderDialog`; o param é limpo ao abrir para F5 não reabrir sozinho |
+| `novo` | `1` | ausente | abre `NewOrderDialog` dirigido pela URL; fechar o wizard remove o param (etapa 148) |
 | `highlight` | id do pedido | ausente | vira `pedido=<id>` |
 
 Link de exemplo: `/orders?status=DELIVERING&pedido=abc-123`

@@ -66,3 +66,38 @@ describe('useSearchParamsState (item 659)', () => {
     expect(buscaAtual()).toContain('status=entregue');
   });
 });
+
+describe('useSearchParamsState — opcoes (etapa 153)', () => {
+  const OPCOES = { replace: true, resetar: ['page'] } as const;
+
+  function renderComOpcoes(url: string) {
+    let localizacao = '';
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <MemoryRouter initialEntries={[url]}>
+        {children}
+        <EspiaoDeRota onMudar={(busca) => { localizacao = busca; }} />
+      </MemoryRouter>
+    );
+    const { result } = renderHook(
+      () => useSearchParamsState<Status>('status', 'pendente', STATUS, OPCOES),
+      { wrapper },
+    );
+    return { result, buscaAtual: () => localizacao };
+  }
+
+  it('trocar o filtro zera a pagina e mantem os demais params', () => {
+    const { result, buscaAtual } = renderComOpcoes('/orders?status=entregue&page=4&q=abc');
+    act(() => result.current[1]('cancelado'));
+
+    expect(buscaAtual()).toContain('status=cancelado');
+    expect(buscaAtual()).toContain('q=abc');
+    expect(buscaAtual()).not.toContain('page=');
+  });
+
+  it('escolher o valor que ja esta na URL nao mexe no historico', () => {
+    const { result, buscaAtual } = renderComOpcoes('/orders?status=entregue&page=4');
+    act(() => result.current[1]('entregue'));
+
+    expect(buscaAtual()).toContain('page=4');
+  });
+});

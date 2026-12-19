@@ -33,8 +33,9 @@ const STATUS_ENVIO = [
 ] as const;
 
 export function NotificationHistoryPage() {
-  const [channelFilter, setChannelFilter] = useSearchParamsState('canal', 'ALL', CANAIS);
-  const [statusFilter, setStatusFilter] = useSearchParamsState('status', 'ALL', STATUS_ENVIO);
+  // Etapa 153: filtro usa replace; so a troca de aba empilha historico.
+  const [channelFilter, setChannelFilter] = useSearchParamsState('canal', 'ALL', CANAIS, { replace: true });
+  const [statusFilter, setStatusFilter] = useSearchParamsState('status', 'ALL', STATUS_ENVIO, { replace: true });
 
   const {
     data: notifications,

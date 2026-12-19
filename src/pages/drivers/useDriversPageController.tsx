@@ -31,7 +31,10 @@ export function useDriversPageController() {
   const [searchQuery, setSearchQuery] = useState('');
   // Etapa 534: a busca fuzzy roda 300 ms depois da ultima tecla.
   const debouncedSearchQuery = useDebouncedValue(searchQuery, 300);
-  const [statusFilter, setStatusFilter] = useSearchParamsState<DriverStatus | 'ALL'>('status', 'ALL');
+  // Etapa 153: filtros usam replace, para o Voltar nao gastar um clique por filtro.
+  const [statusFilter, setStatusFilter] = useSearchParamsState<DriverStatus | 'ALL'>('status', 'ALL', undefined, {
+    replace: true,
+  });
   const [dialogOpen, setDialogOpen] = useState(false);
   const [profileDriver, setProfileDriver] = useState<DriverWithIncidents | null>(null);
   const [dialogType, setDialogType] = useState<'whitelist' | 'blacklist' | 'block'>('whitelist');
@@ -39,7 +42,7 @@ export function useDriversPageController() {
   const [reasonText, setReasonText] = useState('');
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   // Os filtros avancados tambem vao para a URL: link copiado abre a mesma visao.
-  const [filtrosUrl, setFiltrosUrl] = useSearchParamsState<string>('filtros', '');
+  const [filtrosUrl, setFiltrosUrl] = useSearchParamsState<string>('filtros', '', undefined, { replace: true });
   const advancedFilters = useMemo(() => filtrosDaUrl(filtrosUrl), [filtrosUrl]);
   const setAdvancedFilters = useCallback(
     (proximo: DriverFilters) => setFiltrosUrl(filtrosParaUrl(proximo)),
