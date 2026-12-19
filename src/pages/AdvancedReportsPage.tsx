@@ -182,7 +182,14 @@ export default function AdvancedReportsPage() {
           },
           {
             title: 'Performance',
-            content: `Total: ${performance.total} | Concluídas: ${performance.completed} | Canceladas: ${performance.cancelled}\nTaxa de conclusão: ${performance.completionRate}%\nTaxa de cancelamento: ${performance.cancellationRate}%\nDuração média: ${performance.avgDuration} min\nAtraso médio: ${performance.avgDelay} min\nPontualidade: ${performance.onTimeRate}%\nConformidade POD: ${performance.podComplianceRate}%`,
+            content:
+              `Total: ${performance.total} | Concluídas: ${performance.completed} | Canceladas: ${performance.cancelled}\n` +
+              `Taxa de conclusão: ${performance.completionRate}%\n` +
+              `Taxa de cancelamento: ${performance.cancellationRate}%\n` +
+              `Duração média: ${performance.avgDuration} min\n` +
+              `Atraso médio: ${performance.avgDelay} min\n` +
+              `Pontualidade: ${performance.onTimeRate}%\n` +
+              `Conformidade POD: ${performance.podComplianceRate}%`,
           },
           {
             title: 'Geografia (Top regiões)',
