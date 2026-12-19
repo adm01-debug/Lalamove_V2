@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "ff322b512318433d062f1199284b355b5ddedbaf",
+  "commit": "4efa9f0a7e8b4a6b38e657fb9513d6492bb2b3db",
   "branch": "main",
-  "data_commit": "2026-12-19T12:33:31-03:00",
+  "data_commit": "2026-12-19T12:50:23-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "4efa9f0",
+    "data": "2026-12-19",
+    "assunto": "fix(e2e): novo pedido percorre os 4 passos do wizard antes de cotar (#1654)"
+   },
    {
     "sha": "ff322b5",
     "data": "2026-12-19",
@@ -126,11 +131,6 @@
     "sha": "eaa32cc",
     "data": "2026-12-19",
     "assunto": "chore(edges): unifica versoes de runtime em todas as edge functions (item 699 / AI-12.3) (#1617)"
-   },
-   {
-    "sha": "61b6b51",
-    "data": "2026-12-19",
-    "assunto": "feat(lint): liga eslint-plugin-security para pegar padroes inseguros (item 707) (#1614)"
    }
   ],
   "arquivos_mudados_7d": 2264,
@@ -234,10 +234,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/agentes/github-ci.md",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/components/layout/MobileSidebar.tsx",
     "mudancas": 10
    },
@@ -250,8 +246,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 9
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2233,
   "arquivos_codigo": 1564,
-  "linhas_codigo": 229206,
+  "linhas_codigo": 229223,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -432,7 +432,7 @@
   },
   "e2e/new-order-autocomplete.e2e.ts": {
    "arquivos": 1,
-   "linhas": 159
+   "linhas": 176
   },
   "e2e/password-reset.e2e.ts": {
    "arquivos": 1,

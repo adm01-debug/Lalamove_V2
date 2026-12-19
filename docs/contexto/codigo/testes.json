@@ -271,7 +271,7 @@
   {
    "arquivo": "e2e/new-order-autocomplete.e2e.ts",
    "tipo": "e2e (playwright)",
-   "linhas": 159,
+   "linhas": 176,
    "testa": [
     "src/lib/geo-gateway.ts"
    ],

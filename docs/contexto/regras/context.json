@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ff322b512318433d062f1199284b355b5ddedbaf",
+  "sha": "4efa9f0a7e8b4a6b38e657fb9513d6492bb2b3db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 15:34 UTC",
+  "generated_at": "2026-12-19 15:50 UTC",
   "files_total": 2198,
   "code_files": 1927,
-  "code_lines": 261870
+  "code_lines": 261887
  },
  "version": "1.3.2",
- "facts_hash": "4f92f44e5b97795e",
+ "facts_hash": "946f3bb996f4cdad",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -23750,7 +23750,7 @@
   {
    "module": "e2e",
    "files": 40,
-   "lines": 3881,
+   "lines": 3898,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -79321,7 +79321,7 @@
   },
   "e2e/new-order-autocomplete.e2e.ts": {
    "path": "e2e/new-order-autocomplete.e2e.ts",
-   "lines": 159,
+   "lines": 176,
    "params": [
     {
      "name": "PICKUP_ADDRESS",
@@ -119500,10 +119500,19 @@
   }
  },
  "git": {
-  "sha": "ff322b512318433d062f1199284b355b5ddedbaf",
+  "sha": "4efa9f0a7e8b4a6b38e657fb9513d6492bb2b3db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "4efa9f0",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): novo pedido percorre os 4 passos do wizard antes de cotar (#1654)",
+    "files": [
+     "e2e/new-order-autocomplete.e2e.ts"
+    ]
+   },
    {
     "sha": "ff322b5",
     "date": "2026-12-19",
@@ -120187,19 +120196,6 @@
      "src/pages/reports/useReportData.ts",
      "src/routes/__tests__/inventario-rotas.test.ts",
      "src/utils/webVitals.ts"
-    ]
-   },
-   {
-    "sha": "1c588c3",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "feat(qa): adiciona cenarios de carga k6 para lalamove-gateway e geo-gateway (#1612)",
-    "files": [
-     "scripts/qa/carga-cenarios.unit.mjs",
-     "scripts/qa/carga/README.md",
-     "scripts/qa/carga/comum.js",
-     "scripts/qa/carga/geo-gateway.js",
-     "scripts/qa/carga/lalamove-gateway.js"
     ]
    }
   ],
