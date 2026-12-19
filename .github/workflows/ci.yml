@@ -213,7 +213,7 @@ jobs:
       - name: Setup Deno
         uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
-          deno-version: v1.x
+          deno-version: v2.x
       # Etapa 119 (M-040): os jobs de teste so exercitam as edges que tem teste, e um
       # erro de tipo numa delas significa pedido nao criado ou rastreamento parado.
       # `nodeModulesDir: true` porque `esm.sh/@supabase/supabase-js` resolve
@@ -429,7 +429,7 @@ jobs:
         run: node --test scripts/ci/check-migration-data-futura.unit.mjs
 
   contract-tests:
-    timeout-minutes: 30
+    timeout-minutes: 15
     name: Deno Contract Tests
     runs-on: ubuntu-24.04
     steps:
@@ -437,116 +437,32 @@ jobs:
       - name: Setup Deno
         uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
-          deno-version: v1.x
+          deno-version: v2.x
       # Etapa 19: `docs/integracoes/zapp-messaging-api.yaml` e copiado no Zapp Web
       # V2. Sem esta checagem, campo renomeado de um lado (ou codigo de erro novo)
       # passa calado e a divergencia aparece com motorista na rua. O SHA-256
       # fixado no script e o mesmo numero que o lado Zapp usa para travar a copia.
       - name: Contrato Zapp <-> Lalamove (eventos, status, codigos, hash)
         run: node scripts/ci/contrato-zapp.mjs
-      # Login por biometria: verifica assinatura ECDSA real, origin, rpId,
-      # expiracao e replay do contador. Se quebrar, o painel
-      # volta a aceitar entrada sem conferir a assinatura do passkey.
-      # cors.test.ts e cors-edges.test.ts: o segundo le o fonte das edges para
-      # garantir que lalamove-webhook, llm-wh e job-worker usam corsFor(req) em
-      # vez de origem fixa ou curinga (etapa 198). Ficou fora do CI ate agora.
-      - name: Run Edge Function contract tests (in-memory)
-        run: |
-          deno test --allow-net --allow-env --allow-read \
-            supabase/functions/_shared/contract.test.ts \
-            supabase/functions/_shared/template.test.ts \
-            supabase/functions/lalamove-webhook/security.test.ts \
-            supabase/functions/lalamove-gateway/route.test.ts \
-            supabase/functions/_shared/bitrix24-token.test.ts \
-            supabase/functions/new-device-alert/client-ip.test.ts \
-            supabase/functions/passkey-login/verify.test.ts \
-            supabase/functions/_shared/approachRange.test.ts \
-            supabase/functions/bitrix24-process-queue/concurrency.test.ts \
-            supabase/functions/_shared/cors.test.ts \
-            supabase/functions/_shared/lalamove-rate-limits.test.ts \
-            supabase/functions/_shared/cors-edges.test.ts \
-            supabase/functions/_shared/error-boundary-lalamove.test.ts \
-            supabase/functions/_shared/describe.test.ts
-      # Etapa 100: o beacon de Web Vitals alimenta o painel /performance. A
-      # normalizacao de `page` e o limitador por IP nao podem regredir: pagina com
-      # query string no painel expoe filtro de operacao e, sem limite, um visitante
-      # enche a tabela.
-      - name: Run web-vitals tests
-        run: deno test supabase/functions/web-vitals/
-      # Coletor de CSP: parser, sanitizacao e rate limit sem rede. Se quebrar, o
-      # report-uri do vercel.json aponta para uma funcao que nao responde.
-      - name: Run CSP report collector tests
-        run: deno test supabase/functions/telemetry-csp-report/
-      # geo-gateway concentra cache, orcamento e rate guard: sem estes testes no CI
-      # uma regressao de custo so aparece na fatura do Mapbox.
-      - name: Run geo-gateway tests (resolver, metering, polyline, provider)
-        run: deno test --allow-all supabase/functions/geo-gateway/
-      # Motor de comunicacao (etapas 88-95 do plano de mensageria): idempotencia,
-      # fallback temporizado e imediato, silencio noturno por papel e limite por
-      # motorista. Regressao aqui manda 20 SMS em rajada ou cala o motorista as 3h.
-      - name: Run messaging router tests
-        run: deno test supabase/functions/_shared/messaging/
-      # Canais de entrega (Zapp e SMS): `zapp.test.ts` existia e nenhum workflow
-      # executava â€” uma regressao de formato de payload so apareceria com o
-      # motorista esperando a mensagem.
-      - name: Run messaging channel tests (zapp, sms)
-        run: deno test supabase/functions/_shared/channels/
-
-      # Etapa 126: recibo de entrega do SMS. Converte o DLR de Comtele e Zenvia
-      # na escrita do ledger e prova que status desconhecido nao vira linha.
-      - name: Run sms-callback tests (DLR -> ledger)
-        run: deno test supabase/functions/sms-callback/
-
-      # Etapa 96: assinatura HMAC do callback do Zapp, janela anti-replay, maquina
-      # de estados do ledger e escrita de inbound. Tudo com fetch/cliente fake.
-      - name: Run zapp-callback tests
-        run: deno test --allow-env supabase/functions/zapp-callback/
-      # job-worker, send-notification e lalamove-api tinham testes no repo que
-      # nenhum workflow executava: ETA, cadencia, replay de trajeto, opt-out e
-      # fallback de geocode podiam quebrar sem o CI ficar vermelho.
-      # lalamove-token-refresh entrou na lista: a regra que decide se carteira/
-      # extrato/cupons/frota continuam servidos (watchdog do snapshot) e o
-      # formato do refresh direto da UAPI tinham testes que nenhum workflow
-      # executava â€” regressao aqui congela o painel sem ninguem ser avisado.
-      - name: Run job-worker, send-notification and lalamove-api tests
-        run: |
-          deno test --allow-net --allow-env --allow-read \
-            supabase/functions/job-worker/ \
-            supabase/functions/send-notification/ \
-            supabase/functions/lalamove-api/ \
-            supabase/functions/lalamove-token-refresh/
-      # Produtor da fila de reset de senha (QA-040): normalizacao do e-mail e o
-      # limitador por IP/e-mail sao o que impede a edge publica de virar
-      # enumeracao de usuarios ou rajada de pedidos para o administrador.
-      - name: Run password-reset-request tests
-        run: deno test supabase/functions/password-reset-request/
-      # Etapa 53 do plano Mapbox: replay deterministico do trajeto.
-      - name: Run driver movement replay tests
-        run: deno test --allow-net --allow-env --allow-read supabase/functions/simulate-driver-movement/
-      # Etapa 9 do plano Mapbox: a rotacao de token e codigo puro que decide qual
-      # credencial morre. Sem teste, um bug aqui revoga o token errado em producao.
-      - name: Run geo-admin token rotation tests
-        run: deno test supabase/functions/geo-admin/
-      # Extrato: fim do historico e pagina montada por identidade do lancamento.
-      # Regressao aqui faz o painel mostrar erro do gateway no fim do historico ou
-      # repetir/pular lancamento na fronteira entre janela recente e historico
-      # congelado. Nenhum destes arquivos era executado por workflow nenhum.
-      - name: Run lalamove-uapi tests (extrato, saude da sessao)
-        run: deno test --allow-net --allow-env supabase/functions/lalamove-uapi/
       # Etapa 283 (M-145): o inventario acusava 48 `.test.ts` de edge function
       # no disco que nenhum workflow executava - "CI verde" dava a impressao de
-      # que eles passavam. O glob cobre os que rodam sem ambiente externo; os
-      # dois de integracao ficam de fora aqui e sao citados onde ja rodam:
-      # contract.integration e external-db-bridge no job edge-integration-tests
-      # (so na main, porque montam o .env com os secrets do ambiente).
+      # que eles passavam. O glob cobre TODOS os testes de edge que rodam sem
+      # ambiente externo; os dois de integracao ficam de fora aqui e sao citados
+      # onde ja rodam: contract.integration e external-db-bridge no job
+      # edge-integration-tests (so na main, porque montam o .env com os secrets
+      # do ambiente).
+      # H-CI-07: antes deste bloco havia dois passos com a lista explicita dos
+      # mesmos arquivos e o glob abaixo rodava tudo de novo — cada teste rodava
+      # duas vezes no mesmo job. A lista some e o glob passa a ser a unica
+      # fonte; `deno test --allow-all --no-check` executa todos os arquivos
+      # sob as mesmas condicoes. O check-test-inventory fica so no job
+      # guard-agents-md (repetia aqui no fim do job).
       - name: Run edge function unit tests (glob, etapa 283)
         run: |
           deno test --allow-all --no-check \
             $(git ls-files 'supabase/functions/**/*.test.ts' \
               | grep -v '^supabase/functions/_shared/contract.integration.test.ts$' \
               | grep -v '^supabase/functions/external-db-bridge/index.test.ts$')
-      - name: Check test inventory (nenhum teste orfao, etapa 283)
-        run: node scripts/ci/check-test-inventory.mjs
 
   registry-aquecer:
     timeout-minutes: 10
@@ -613,7 +529,7 @@ jobs:
       - name: Setup Deno
         uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
-          deno-version: v1.x
+          deno-version: v2.x
       - name: Write .env for integration tests
         run: |
           echo "VITE_SUPABASE_URL=${{ secrets.VITE_SUPABASE_URL }}" >> .env
