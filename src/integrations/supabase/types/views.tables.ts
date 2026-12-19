@@ -28,29 +28,6 @@ export type views_t = {
         }
         Relationships: []
   },
-  driver_stats_cache: {
-        Row: {
-          avg_rating: number | null
-          cached_at: string | null
-          cancelled_deliveries: number | null
-          completed_deliveries: number | null
-          driver_created_at: string | null
-          driver_id: string | null
-          driver_name: string | null
-          driver_status: Database["public"]["Enums"]["driver_status"] | null
-          failed_deliveries: number | null
-          lalamove_driver_id: string | null
-          last_active_at: string | null
-          last_delivery_at: string | null
-          phone: string | null
-          risk_level: string | null
-          risk_score: number | null
-          total_deliveries: number | null
-          vehicle_plate: string | null
-          vehicle_type: Database["public"]["Enums"]["vehicle_type"] | null
-        }
-        Relationships: []
-  },
   drivers_safe_view: {
         Row: {
           avg_delay_minutes: number | null
@@ -297,13 +274,6 @@ export type views_t = {
             foreignKeyName: "lalamove_orders_driver_id_fkey"
             columns: ["driver_id"]
             isOneToOne: false
-            referencedRelation: "driver_stats_cache"
-            referencedColumns: ["driver_id"]
-          },
-          {
-            foreignKeyName: "lalamove_orders_driver_id_fkey"
-            columns: ["driver_id"]
-            isOneToOne: false
             referencedRelation: "drivers"
             referencedColumns: ["id"]
           },
@@ -432,13 +402,6 @@ export type views_t = {
           vehicle_type?: Database["public"]["Enums"]["vehicle_type"] | null
         }
         Relationships: [
-          {
-            foreignKeyName: "lalamove_orders_driver_id_fkey"
-            columns: ["driver_id"]
-            isOneToOne: false
-            referencedRelation: "driver_stats_cache"
-            referencedColumns: ["driver_id"]
-          },
           {
             foreignKeyName: "lalamove_orders_driver_id_fkey"
             columns: ["driver_id"]
