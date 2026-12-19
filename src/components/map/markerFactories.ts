@@ -106,7 +106,16 @@ export function createClusterMarkerElement(info: ClusterInfo): HTMLDivElement {
     .join('');
 
   const tooltipHtml = `
-    <div class="live-map-cluster-tooltip" aria-hidden="true" style="position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(4px);min-width:150px;max-width:220px;background:rgba(15,23,42,0.97);color:#fff;border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:10px 12px;font-family:system-ui;font-size:11px;line-height:1.5;box-shadow:0 12px 32px rgba(0,0,0,0.45);opacity:0;visibility:hidden;pointer-events:none;transition:opacity 0.16s ease,transform 0.16s ease,visibility 0.16s;z-index:200;">
+    <div
+      class="live-map-cluster-tooltip"
+      aria-hidden="true"
+      style="position:absolute;bottom:calc(100% + 10px);left:50%;
+        transform:translateX(-50%) translateY(4px);min-width:150px;max-width:220px;
+        background:rgba(15,23,42,0.97);color:#fff;border:1px solid rgba(255,255,255,0.14);
+        border-radius:12px;padding:10px 12px;font-family:system-ui;font-size:11px;line-height:1.5;
+        box-shadow:0 12px 32px rgba(0,0,0,0.45);opacity:0;visibility:hidden;pointer-events:none;
+        transition:opacity 0.16s ease,transform 0.16s ease,visibility 0.16s;z-index:200;"
+    >
       <div style="font-weight:900;font-size:12px;margin-bottom:6px;">${count} entregas agrupadas</div>
       ${statusRows ? `<div style="display:flex;flex-direction:column;gap:3px;">${statusRows}</div>` : ''}
       ${vehicleRows ? `<div style="height:1px;background:rgba(255,255,255,0.12);margin:8px 0;"></div><div style="display:flex;flex-direction:column;gap:3px;">${vehicleRows}</div>` : ''}
@@ -223,7 +232,15 @@ export function createDriverMarkerElement(
       
       <!-- Main Marker Stage 7: Backdrop filter and dynamic shadows -->
       <button type="button" class="marker-core-wrapper" style="position:relative;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;" aria-label="${escapeHtml(a11yMarcador)}" title="${escapeHtml(a11yMarcador)}">
-        <div class="marker-core" style="width:${coreSize}px;height:${coreSize}px;background:linear-gradient(135deg,${statusColor},${fade(statusColor, 0.87)});border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px ${fade(statusColor, 0.5)}, 0 0 0 ${isSelected ? '6px' : '3px'} rgba(255,255,255,0.95);border:2.5px solid white;font-size:${iconFont}px;transform:${isSelected ? 'scale(1.2)' : 'scale(1)'};transition:all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);overflow:hidden;backdrop-filter:blur(4px);">
+        <div
+          class="marker-core"
+          style="width:${coreSize}px;height:${coreSize}px;
+            background:linear-gradient(135deg,${statusColor},${fade(statusColor, 0.87)});
+            border-radius:50%;display:flex;align-items:center;justify-content:center;
+            box-shadow:0 8px 32px ${fade(statusColor, 0.5)}, 0 0 0 ${isSelected ? '6px' : '3px'} rgba(255,255,255,0.95);
+            border:2.5px solid white;font-size:${iconFont}px;transform:${isSelected ? 'scale(1.2)' : 'scale(1)'};
+            transition:all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);overflow:hidden;backdrop-filter:blur(4px);"
+        >
           <div style="transform: rotate(${heading}deg); transition: transform 0.4s ease;">${icon}</div>
           ${
             statusLevel !== 'operational'
@@ -403,8 +420,29 @@ export function createDriverPopupHTML(tracking: TrackingData): string {
         <div><div style="font-size:10px;color:#888;">ETA</div><div style="font-size:14px;font-weight:700;color:${statusHsl('info')};">${eta}</div></div>
       </div>
       <div style="display:flex;gap:8px;margin-top:12px;">
-        <button type="button" data-action="show-driver-history" data-driver-id="${escapeHtml(String(tracking.driver_id))}" data-order-id="${escapeHtml(String(tracking.order_id))}" data-driver-name="${escapeHtml(driverName)}" style="flex:1;padding:8px 12px;background:linear-gradient(135deg,#8b5cf6,#7c3aed);border:none;border-radius:8px;color:white;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">📍 Trajeto</button>
-        <button type="button" data-action="open-google-maps" data-lat="${tracking.current_latitude}" data-lng="${tracking.current_longitude}" style="flex:1;padding:8px 12px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:white;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">🌐 Google</button>
+        <button
+          type="button"
+          data-action="show-driver-history"
+          data-driver-id="${escapeHtml(String(tracking.driver_id))}"
+          data-order-id="${escapeHtml(String(tracking.order_id))}"
+          data-driver-name="${escapeHtml(driverName)}"
+          style="flex:1;padding:8px 12px;background:linear-gradient(135deg,#8b5cf6,#7c3aed);
+            border:none;border-radius:8px;color:white;font-size:12px;font-weight:600;cursor:pointer;
+            display:flex;align-items:center;justify-content:center;gap:6px;"
+          onmouseover="this.style.opacity='0.9'"
+          onmouseout="this.style.opacity='1'"
+        >📍 Trajeto</button>
+        <button
+          type="button"
+          data-action="open-google-maps"
+          data-lat="${tracking.current_latitude}"
+          data-lng="${tracking.current_longitude}"
+          style="flex:1;padding:8px 12px;background:rgba(255,255,255,0.1);
+            border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:white;font-size:12px;
+            font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;"
+          onmouseover="this.style.background='rgba(255,255,255,0.2)'"
+          onmouseout="this.style.background='rgba(255,255,255,0.1)'"
+        >🌐 Google</button>
       </div>
 
     </div>
