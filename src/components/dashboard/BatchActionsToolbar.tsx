@@ -1,5 +1,5 @@
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import {
@@ -51,6 +51,11 @@ export function BatchActionsToolbar({ selectedOrders, onClear }: BatchActionsToo
     pendentesRef.current.forEach((id) => window.clearTimeout(id));
     pendentesRef.current = [];
   };
+
+  // UX-139: os `setTimeout` da serie morriam durante o teste, entre a serie
+  // terminar e o desmonte, e chamavam `openExternal`/`setState`. Cancelar no
+  // desmonte evita o React de outro arquivo de teste mexer no timer.
+  useEffect(() => cancelarPendentes, []);
 
   const count = selectedOrders.length;
   if (count === 0) return null;
