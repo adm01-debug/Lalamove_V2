@@ -6,7 +6,7 @@
     "rotas_protegidas": 46,
     "rotas_com_mfa": 17,
     "itens_de_menu": 46,
-    "hooks_distintos": 239,
+    "hooks_distintos": 240,
     "problemas": 0
   },
   "rotas": [
@@ -3138,7 +3138,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useContractV1SunsetReadiness",
@@ -3167,6 +3167,10 @@
         {
           "nome": "useNavegacaoProfundidadeLargura",
           "arquivo": "src/hooks/useNavegacaoProfundidadeLargura.ts"
+        },
+        {
+          "nome": "useNavegacaoRegressoes",
+          "arquivo": "src/hooks/useNavegacaoRegressoes.ts"
         },
         {
           "nome": "useNavegacaoRotasSemVisita",
@@ -3207,6 +3211,7 @@
         "upsert_runtime_error"
       ],
       "tabelas": [
+        "alerts",
         "contract_version_usage",
         "contract_version_usage_monthly",
         "query_telemetry"
@@ -4227,6 +4232,12 @@
     },
     "useNavegacaoProfundidadeLargura": {
       "arquivo": "src/hooks/useNavegacaoProfundidadeLargura.ts",
+      "rotas": [
+        "/telemetria"
+      ]
+    },
+    "useNavegacaoRegressoes": {
+      "arquivo": "src/hooks/useNavegacaoRegressoes.ts",
       "rotas": [
         "/telemetria"
       ]
