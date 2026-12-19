@@ -2,22 +2,22 @@
   "schemaVersion": 1,
   "command": "eslint . --format json",
   "eslintVersion": "10.17.0",
-  "eslintConfigSha256": "18361ed96a5aaa8977519646615cd433cf6272983a928440eb0f5322dece410c",
+  "eslintConfigSha256": "35606d983aaacb4714b061d906f031dd5f1d1972bd8af3c105c7f4e6028c27ba",
   "files": [
     {
-      "path": "scripts/apply-rls-fix.ts",
+      "path": "scripts/legacy/apply-rls-fix.ts",
       "sha256": "6f87fb79d70ee9c8330df47825cbfd4e24aeecc3baa20c2a6f944ec540a534bc"
     },
     {
-      "path": "scripts/fix-dashboard-via-api.ts",
+      "path": "scripts/legacy/fix-dashboard-via-api.ts",
       "sha256": "8504d1a9d70d216a0cc9849e39adf14e99950430c5cd5e2c9dd664d82f1f253e"
     },
     {
-      "path": "scripts/list-tables-v2.ts",
+      "path": "scripts/legacy/list-tables-v2.ts",
       "sha256": "0f72c89169897f9944c9a1d7dfac953c0986f654f37a5ff85891a7668757b1f0"
     },
     {
-      "path": "scripts/seed-contacts.ts",
+      "path": "scripts/legacy/seed-contacts.ts",
       "sha256": "58a849c38ad465126b30432c5852d5d215d0ce80bfe5038928c2123d6e866b0a"
     },
     {
@@ -42,7 +42,7 @@
     },
     {
       "path": "src/components/auth/PasswordStrengthIndicator.tsx",
-      "sha256": "6df1481af77fc75195d4950f55a3995f04f1a35ea236618277d82c293f9dec47"
+      "sha256": "8045dc682b655abf6aac61e83c1e51e43cc2c0c51c151be6e2fa3cd81c261675"
     },
     {
       "path": "src/components/CommandPaletteEnhanced.tsx",
@@ -54,23 +54,19 @@
     },
     {
       "path": "src/components/ErrorBoundary.tsx",
-      "sha256": "698b076168b30da8ab64d08d1764fc9de971187f7f26fd8835e058c9aa9d9415"
+      "sha256": "49ea7c7d48e0eefd2e39433ca964adffcc47bfd7ec96314b37e5a3472fd0e73f"
     },
     {
       "path": "src/components/lalamove/UapiStatementPanel.tsx",
       "sha256": "7ce4e0602f7a8441491f5cd733122a2f5859caef05a7e90120120875c3409fa9"
     },
     {
-      "path": "src/components/layout/AppLayout.tsx",
-      "sha256": "a50e2a856a7d8bdfff476154cad45e4d48a3af6a810922c2c0a7296a9f264e7a"
+      "path": "src/components/layout/header-actions-contexto.ts",
+      "sha256": "c051e9859017104253e643fefb59c69433da47b3755a6ab1bb539bcb34fcc904"
     },
     {
-      "path": "src/components/layout/MobileSidebar.tsx",
-      "sha256": "20f72fe7b5e379bf45c30c2605c42c53cce1d84376392554f3158e13c866f63e"
-    },
-    {
-      "path": "src/components/layout/Sidebar.tsx",
-      "sha256": "29ef67856a2d698ab9d31fcc5851da81bd559f3dc1d6020fc31d92b791e1468c"
+      "path": "src/components/map/GeoHeatmap.tsx",
+      "sha256": "7f0d765f6a5bda86f174223e077580b0925a3c58316c210809214c59ccebd289"
     },
     {
       "path": "src/components/map/Google3DCanvas.tsx",
@@ -81,24 +77,40 @@
       "sha256": "125cd117b1f3a054be1da25a7be11f20c3c05ffae963ff6e203e6876c4694339"
     },
     {
+      "path": "src/components/map/hooks/useMapAlerts.ts",
+      "sha256": "d5edf8fb461716b6a5bb73ca889092ee9a9fb78f25781c83f4487c51d6cf1a4e"
+    },
+    {
       "path": "src/components/map/hooks/useMapboxToken.ts",
       "sha256": "ef651eb521a9980fbc97307e23b67de3f2627e292e23d2d337221357a0c1aead"
     },
     {
-      "path": "src/components/map/MapSettingsPanel.tsx",
-      "sha256": "881176146b16edb50430d849f12b2682c2c2072cd1ee225ab69851534d540cfa"
+      "path": "src/components/map/liveMap/useLiveMapView.ts",
+      "sha256": "7b92d4db880a0e18251cfb823ac220758af8f032458ffaae888cfa78f8881023"
     },
     {
-      "path": "src/components/notifications/NotificationPreferences.tsx",
-      "sha256": "716bc1002bddfb632f662c2e49e6f1c0e453e31e86a61404a0c0e015c8f049fe"
+      "path": "src/components/map/liveMap/useMapLayers.ts",
+      "sha256": "fabbc2b2dcc0453acc6a838b1c23db62888f40505b6ba03457ae5dad32e0cc68"
+    },
+    {
+      "path": "src/components/map/MapSettingsPanel.tsx",
+      "sha256": "07073749dbcef27cb9f7bd30831ccaf7bcf3738b60e30eefc13bed7474e60b9a"
+    },
+    {
+      "path": "src/components/map/OrderTrackingMap.tsx",
+      "sha256": "77cf7b5457636c96d77202d9d05d6d89ad43998abdfe3aa626120c9785c9daa3"
+    },
+    {
+      "path": "src/components/orders/AddressAutocomplete.tsx",
+      "sha256": "1c3914be57f1f008d779c890a51df990e078036900a1874536f8fa340b638ba0"
+    },
+    {
+      "path": "src/components/orders/newOrder/ScheduleSection.tsx",
+      "sha256": "b67de0fc8d845e7484b1b648864d56b64d66f28bc1ab04b23490737fbd133d34"
     },
     {
       "path": "src/components/pwa/OfflineIndicator.tsx",
-      "sha256": "99e471a464e055a58f07e14299942a31f1f36f08082ca7946e97ff3173664af2"
-    },
-    {
-      "path": "src/components/reports/GeoHeatmap.tsx",
-      "sha256": "43438ee0f7090cee642fe782673bf954d0c6fec5c4a0fd3e7f4d3e37714f4fc1"
+      "sha256": "d0bd86fd2e05e796a3416a943801f713626d40acb745004bedc12b35cd4e679f"
     },
     {
       "path": "src/components/ui/activity-timeline.tsx",
@@ -110,19 +122,19 @@
     },
     {
       "path": "src/components/ui/button.tsx",
-      "sha256": "00a5c043a6592edc4a673c76779d3e2906a48bf4703178012421914e6fc62cd8"
+      "sha256": "d0154971fb9f9db5031df52faa2f1688f37b99e80c0c07c586299b481df6eb4f"
     },
     {
       "path": "src/components/ui/card.tsx",
       "sha256": "07a32877ccdeae15257ff277023d1d159b6348c17539b1c5466ec77ed3a4170d"
     },
     {
-      "path": "src/components/ui/chart.tsx",
-      "sha256": "e71ecb5e1d0848597a55760eee3adadf5c1b863a6e6ddeac4255cca88311fad4"
-    },
-    {
       "path": "src/components/ui/contextual-hints.tsx",
       "sha256": "a35593a3c582bdd7219a70a6bc216aa0b13b85514df7e61d8d3b0ba6c27714cc"
+    },
+    {
+      "path": "src/components/ui/data-refresh-indicator.tsx",
+      "sha256": "07f3f95406d56ecf02e552f69e6894c46282cccb0eda83ee9bef0cc61fd8ce7c"
     },
     {
       "path": "src/components/ui/highlight-match.tsx",
@@ -130,19 +142,19 @@
     },
     {
       "path": "src/components/ui/keyboard-shortcuts-help.tsx",
-      "sha256": "6d0ab528bb3c7be5207f84539a8bc2a1a5341c030039b60d434f1c8dea96234e"
+      "sha256": "1e4482b5286d54d8b2b5ba06a3991f7ce1bee17c0bd9650d535e054da8e6a2e5"
     },
     {
       "path": "src/components/ui/motion.tsx",
-      "sha256": "ce72317ec54ba037bfe856366ecca695ce2e3393494caf9d4be6dacca3ba657e"
+      "sha256": "a52f480ab607e7666bdadbf79b2554c01c290b8f74ffe4672921359382e077e8"
     },
     {
       "path": "src/components/ui/pull-to-refresh.tsx",
-      "sha256": "5e740a6fefc1bdd2e33ead987e59673cdf4e146942138aa3536af6bb077c6473"
+      "sha256": "5f067ce33ab0758dee46cf79469e9b6e7d726dcc6cf74b7ba883bae9feab08c5"
     },
     {
       "path": "src/components/ui/smart-breadcrumbs.tsx",
-      "sha256": "54aa1573ce3e866c5d0f65b65e2c9a01366e05e8ed9af6157c3c700ef72d65a2"
+      "sha256": "2fd558db4533e522dd62c0cef943a5ac56562c91d8538f01ac3032a9482be656"
     },
     {
       "path": "src/components/ui/sonner.tsx",
@@ -150,11 +162,11 @@
     },
     {
       "path": "src/components/ui/swipeable-list.tsx",
-      "sha256": "aa879fdcffd5354fde410a81e717c55f064100ddc18a57f878683b44ec60e8da"
+      "sha256": "70c6fc85e3cc6cbf1ad758529ac27b6e365449136c36ee056a03b467685eefe2"
     },
     {
       "path": "src/components/ui/timeline-item.tsx",
-      "sha256": "f2f9d7547f84173a803c7f4bff3052cb6af84959dfb1ef306a93e2f54f81d1d0"
+      "sha256": "c5c44f317ba471f0b7a37f0761c148f4aaf6481b199ed0c8b8dc4ff869887355"
     },
     {
       "path": "src/components/ui/toggle.tsx",
@@ -169,61 +181,121 @@
       "sha256": "54fdfa7d70ca3e41ec04b3d4ef2251b0f97e537080eda4e1db8867455ee06f7b"
     },
     {
+      "path": "src/hooks/navegacaoProviders.tsx",
+      "sha256": "fcb8b6b946aca3e8d8411fd84b09bd77683ee558a3ed6137f3e674c382f066e8"
+    },
+    {
+      "path": "src/hooks/use-mobile.tsx",
+      "sha256": "c17d21b163839a569eedfdab20258b5bee9328bc6e29b14fdfcdebe2bcf24c52"
+    },
+    {
       "path": "src/hooks/useAccessibility.tsx",
-      "sha256": "8f47e091d3de0e2a2a52ef1551e82b42ade5a347ffc2382699b21b18126b7c45"
+      "sha256": "4e5ce5f2546088d70c00904d0780174fc7c85cdb38e1b0340046cff84c78e59f"
     },
     {
       "path": "src/hooks/useAchievementsSystem.tsx",
-      "sha256": "514bce7fe9e66be6d33b20e5ef61f9e2edbdf330587d0916773f151a4fa6347d"
+      "sha256": "30fadc8657a9814b9fe8bf8e95b410936773b9d76811cdd9b5bbc2990a031e1b"
+    },
+    {
+      "path": "src/hooks/useAdvancedReports.ts",
+      "sha256": "8a2738c54da7dc62168a04bbc1279a2155d78e7734754eba87ee52c3a13fd44f"
+    },
+    {
+      "path": "src/hooks/useAlertSettings.ts",
+      "sha256": "0278a09b7b40ef430d52e1cbbdbd49331a2c705fdf8a58dd2d3e8efa24fa5c31"
     },
     {
       "path": "src/hooks/useAuth.tsx",
-      "sha256": "6d3bdfc245a3ea2edbd5fb58be4605796b643366f966678751300994186dcc71"
+      "sha256": "53e608cf0a720bea7455d7d39daaa3a8cd74188ca1f50027d1f84c222dbb6bb0"
+    },
+    {
+      "path": "src/hooks/useCommandPaletteSearch.ts",
+      "sha256": "48dcce8f08f96bd0109f27d55079936ae6e7de4a20c06d21a22db441d2683e12"
     },
     {
       "path": "src/hooks/useDataRefresh.ts",
-      "sha256": "041c0f008efdf3efbe70d07884a583270ad130093e90a52022f1f4eed5cb4876"
+      "sha256": "8450eacf7283e61808a0f2f9d2a0eb456090077071f817e4454c4855f3602ea3"
+    },
+    {
+      "path": "src/hooks/useDeviceDetection.ts",
+      "sha256": "d905b1c2cabd6a99c5f62f6fa0671db1d8945fd7e431bc7766374090f043fd83"
+    },
+    {
+      "path": "src/hooks/usePredictiveAnalysis.ts",
+      "sha256": "0a975c0767866cf8f8165d2aba63c3cb7c330aadc2b7cf43de9641ea1e4efcd4"
+    },
+    {
+      "path": "src/hooks/useRegionResolver.ts",
+      "sha256": "29b856bf7708650cb7ff105efad7bde702e55ed391a077d175ab28fb48315d18"
+    },
+    {
+      "path": "src/hooks/useReportPresets.ts",
+      "sha256": "63ac2b3dd5a30770ab9d26a7f09857fdf6e8a8e29cba69d2f9b2f301f9715a15"
     },
     {
       "path": "src/hooks/useSecurityPushNotifications.ts",
-      "sha256": "63c44d5bab1794fa16d605453cd78ae832d4a950e6b5c77e8c09917b5700c6ec"
+      "sha256": "68bb63262f3f271377dfbd7a503fa430722da3549e9f0e2f9439bb2810060d99"
+    },
+    {
+      "path": "src/hooks/useServiceWorker.ts",
+      "sha256": "de3f27d2c0cbd14ef93be55c1b51fbb87d617f0a8d6b71dc269f2f58094bde06"
     },
     {
       "path": "src/hooks/useWebAuthn.ts",
-      "sha256": "75f7850c011b08023a6ba162acd83d9f4388390da71721dcb4963a35bc1b0c1e"
+      "sha256": "f9e787783c5880b37ed2f9e52a58d9be3587d5073cbd729d3db551512843ecc8"
+    },
+    {
+      "path": "src/pages/AlertsPage.tsx",
+      "sha256": "8f7e6b2f99cf772757c37e248e76619ffc132525bdb5e92449cdc9a860d9f0d9"
     },
     {
       "path": "src/pages/AuthPage.tsx",
-      "sha256": "4a691ff64dbadc215cda4ff6334ea712ad197481f59f59c35a6cdf72b63e8c23"
+      "sha256": "14c1e788306c4a60dff0f7d05a2c2f2f41d2184eea66a4a4eb342df06af2be37"
     },
     {
-      "path": "src/pages/JobQueuePage.tsx",
-      "sha256": "7e07e77ef4d9995a881479f149d85d42cf6c33db6ff415dc54632a9a185db966"
+      "path": "src/pages/IncidentsPage.tsx",
+      "sha256": "1bc189ba18461204483c50ae42dd77a7d25746b15657043b1f101ab468a5c6a6"
     },
     {
       "path": "src/pages/orders/OrderCard.tsx",
       "sha256": "2520c523a48057b5874b6e144b6c92bd332c7287bca5e859fa4e45b13a47bb38"
     },
     {
+      "path": "src/pages/OrdersPage.tsx",
+      "sha256": "ed1c332fbd0ebafe09b5d3ea4979af27a49aa72eabf7b86467b233ad97206484"
+    },
+    {
+      "path": "src/pages/PerformanceDashboardPage.tsx",
+      "sha256": "849f2592723c8ae405849eb6b6d7e06934418240f4d71cb9223b06de964cf568"
+    },
+    {
       "path": "src/pages/ProfilePage.tsx",
-      "sha256": "deca9fd9a43ec509c079509093d5ecbf272be406fe1a1f746cc49b4e9811f833"
+      "sha256": "31c59430b3f5bd4b062487a8dc782df6f87bf5e224f00f80574305324f95d12c"
+    },
+    {
+      "path": "src/pages/RateLimitDashboardPage.tsx",
+      "sha256": "da375c9355d84fcf9df783bd6a49de3a9f80072ced8ad816421b4ab89c7fe741"
     },
     {
       "path": "src/pages/reports/useReportData.ts",
-      "sha256": "0ee6c23f92028a37620602f44511454ebf1f593daa8b265bc0484c0c34e35c79"
+      "sha256": "1b271106785dd95e19f64cd3be1afababe23bf4a99a6290323a49c18cc07310a"
     },
     {
       "path": "src/pages/RiskRulesPage.dialogs.tsx",
-      "sha256": "d5035098341544a90742d3d1169f37d172f022a3ea374487b5f804c90f36ceb4"
+      "sha256": "76229341bc58a6d9e294283ef66f60269235131f4a0b7cfce83ad567236404cd"
     },
     {
       "path": "src/pages/WebhooksPage.tsx",
-      "sha256": "00af40bdc725a5e2f18d8dcb11e5f8b01fdaf0a0c74fbcfbeab633cc2e3ce63c"
+      "sha256": "47db117d49767101647895a4ac06cdef809e6fecd81b6e567dc93b044d1485d5"
+    },
+    {
+      "path": "src/utils/webVitals.ts",
+      "sha256": "371639a19dc0b15fd1b2a15a15eb87eb060ebef4a6da1de3e5b6ec8d0c434751"
     }
   ],
   "issues": [
     {
-      "file": "scripts/apply-rls-fix.ts",
+      "file": "scripts/legacy/apply-rls-fix.ts",
       "line": 6,
       "column": 7,
       "endLine": 6,
@@ -237,7 +309,7 @@
       "contextHash": "575a6aaba4f335f1ebf00cb2e4b2b7d163138daf9e83efef57cafe37487c6a49"
     },
     {
-      "file": "scripts/fix-dashboard-via-api.ts",
+      "file": "scripts/legacy/fix-dashboard-via-api.ts",
       "line": 44,
       "column": 15,
       "endLine": 44,
@@ -251,7 +323,7 @@
       "contextHash": "6fca78863b8056afcd81a0e5bf575f7d31afb377dc3e2bcdd76ec65239168607"
     },
     {
-      "file": "scripts/list-tables-v2.ts",
+      "file": "scripts/legacy/list-tables-v2.ts",
       "line": 15,
       "column": 9,
       "endLine": 15,
@@ -265,7 +337,7 @@
       "contextHash": "a7acdfb9b87d113c007b764829addbe1761583aba408ca621f7069f7ff29ab4f"
     },
     {
-      "file": "scripts/list-tables-v2.ts",
+      "file": "scripts/legacy/list-tables-v2.ts",
       "line": 48,
       "column": 14,
       "endLine": 48,
@@ -279,7 +351,7 @@
       "contextHash": "ef785cc30e1e24804e4e3948199d05668bec47d0da40b9ae1cf4c7b7da12f146"
     },
     {
-      "file": "scripts/seed-contacts.ts",
+      "file": "scripts/legacy/seed-contacts.ts",
       "line": 69,
       "column": 16,
       "endLine": 69,
@@ -419,6 +491,20 @@
       "contextHash": "328a81da7e494dd79add079d81d2879aaf63ba84b40d4f25a1cad8245e17d882"
     },
     {
+      "file": "src/components/auth/PasswordStrengthIndicator.tsx",
+      "line": 88,
+      "column": 7,
+      "endLine": 88,
+      "endColumn": 20,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/auth/PasswordStrengthIndicator.tsx:88:7 86 | useEffect(() => { 87 | if (!password || password.length < 8) { > 88 | setIsBreached(null); | ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 89 | onBreachCheck?.(false); 90 | return; 91 | }",
+      "spanHash": "cf5f3e53280d137ccea22e8b6b42d3d4631a5c5779dbac1f2ab169c1ef8fca1f",
+      "lineHash": "f3860dbe0e4433aaec969ea2482ca7cd16517c8c6392a21fb766a364ca159f31",
+      "contextHash": "fd60506f327afa0b3e30d40b20fc6765574e64a7843cadeddc77b9de1fff7068"
+    },
+    {
       "file": "src/components/CommandPaletteEnhanced.tsx",
       "line": 44,
       "column": 106,
@@ -476,9 +562,9 @@
     },
     {
       "file": "src/components/ErrorBoundary.tsx",
-      "line": 348,
+      "line": 356,
       "column": 17,
-      "endLine": 348,
+      "endLine": 356,
       "endColumn": 32,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -490,9 +576,9 @@
     },
     {
       "file": "src/components/ErrorBoundary.tsx",
-      "line": 369,
+      "line": 377,
       "column": 17,
-      "endLine": 369,
+      "endLine": 377,
       "endColumn": 34,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -517,74 +603,60 @@
       "contextHash": "12756fdeb8f83fbde69858a0b0c6be3b9deab034189262b23bfd298f31f9d92e"
     },
     {
-      "file": "src/components/layout/AppLayout.tsx",
-      "line": 191,
-      "column": 6,
-      "endLine": 191,
-      "endColumn": 48,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useCallback has a missing dependency: 'allActions'. Either include it or remove the dependency array.",
-      "spanHash": "bd7a181e8160eac829ced42226fc9d7781fa2eafe28f8a4c890031b767e1f70f",
-      "lineHash": "10c18098a98ffdfc7f5a39c9823ada1b2def8e49bab50a5d67d496071d9171f4",
-      "contextHash": "0e9afc20316423f47c405867f3e54c9b765d8063fde99cd8f18e196398e6bd25"
-    },
-    {
-      "file": "src/components/layout/AppLayout.tsx",
-      "line": 263,
-      "column": 6,
-      "endLine": 263,
-      "endColumn": 71,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useCallback has a missing dependency: 'announce'. Either include it or remove the dependency array.",
-      "spanHash": "8f8c71c97d4af57648f53df31072c5cb08b6e8f160cee96b15ac46cf8d2fd667",
-      "lineHash": "010f7fc9e746c95aba953dce942416cd338cfe2863a9dcd9819f779091ff37bc",
-      "contextHash": "3e861c72abd4c739a2c06b1ccd149a6c173c51958afedad8f695f7657e03017a"
-    },
-    {
-      "file": "src/components/layout/MobileSidebar.tsx",
+      "file": "src/components/layout/header-actions-contexto.ts",
       "line": 45,
       "column": 6,
       "endLine": 45,
-      "endColumn": 25,
+      "endColumn": 15,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'isActive'. Either include it or remove the dependency array.",
-      "spanHash": "16547bd13ee7908f4c726e73e74768cc70d850aef8face4f14df8c31c5ece0ba",
-      "lineHash": "63237110682891fae3ec8e8085adec3121db3e5306b520a09bdf4274ecd0aa75",
-      "contextHash": "8c45ee193a646e248166f78b6890d613fc1f45d1a076a5c52195e1ed7a85771d"
+      "message": "React Hook useEffect has a missing dependency: 'acoes'. Either include it or remove the dependency array.",
+      "spanHash": "18ec341692a3ea2d6ce827ad55655b9b42635b9635a224a501248713749a116d",
+      "lineHash": "98a2f275015a141bcf5f9a6750b5cbad9ccc3640c6d40fd44043175d3cb11e6b",
+      "contextHash": "69b364661d87a0a0f8ed6d28482a1aa065ec12e80f86fbb605af205fa3e71b4f"
     },
     {
-      "file": "src/components/layout/MobileSidebar.tsx",
-      "line": 73,
-      "column": 29,
-      "endLine": 73,
-      "endColumn": 30,
+      "file": "src/components/map/GeoHeatmap.tsx",
+      "line": 105,
+      "column": 67,
+      "endLine": 105,
+      "endColumn": 83,
       "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'_' is defined but never used.",
-      "spanHash": "d2e2adf7177b7a8afddbc12d1634cf23ea1a71020f6a1308070a16400fb68fde",
-      "lineHash": "481f4fb4b63d9672d89f9f5988ada77167831c5e2b6a0e4895efc4b67a6a0b69",
-      "contextHash": "3f01b1e5bc148c1d83b133107f74405f678e5ec6f9cddda2c466bf43af3985d9"
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useMemo has a missing dependency: 'construirGeojson'. Either include it or remove the dependency array.",
+      "spanHash": "7587d0266e6c20ce62d84b884ed3e38d46674c72e6513eae11af6f200e419560",
+      "lineHash": "5ecab08822c53681b9d2dd9762a606708ff96f616ee986666ac9fc2097de9040",
+      "contextHash": "a860e250a05dead8ea70257886d27489292b1605caecfd7177db49c3bbb84070"
     },
     {
-      "file": "src/components/layout/Sidebar.tsx",
-      "line": 73,
+      "file": "src/components/map/GeoHeatmap.tsx",
+      "line": 106,
+      "column": 72,
+      "endLine": 106,
+      "endColumn": 94,
+      "severity": 1,
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useMemo has a missing dependency: 'construirGeojson'. Either include it or remove the dependency array.",
+      "spanHash": "0f14cdbc3dbdfac4d17d05b677564de81de765de7e69093e23b309e894ca1b3b",
+      "lineHash": "3dc91bf9850fbe4ab0f4ede06adab3bab68aac6ec2601b8a2ceb2a8e00f6daf7",
+      "contextHash": "e362a0028f0c93a34bbf65b0ad75d3724498e16cf754e28a817e4e31e98ec050"
+    },
+    {
+      "file": "src/components/map/GeoHeatmap.tsx",
+      "line": 302,
       "column": 6,
-      "endLine": 73,
-      "endColumn": 25,
+      "endLine": 302,
+      "endColumn": 19,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'isActive'. Either include it or remove the dependency array.",
-      "spanHash": "16547bd13ee7908f4c726e73e74768cc70d850aef8face4f14df8c31c5ece0ba",
-      "lineHash": "63237110682891fae3ec8e8085adec3121db3e5306b520a09bdf4274ecd0aa75",
-      "contextHash": "7c8130f1aa690040dd1e012d351d2c0214eafff980c16e538defd078d4291010"
+      "message": "React Hook useEffect has missing dependencies: 'metric' and 'showClusters'. Either include them or remove the dependency array.",
+      "spanHash": "f3115a8f89c0c3ba8ed016ab764450a5b74a9cf8e56c2c2550b28999a62986b1",
+      "lineHash": "af467997f7ba8fbbe9fc8fdd84c81bf0d8b2457300346b188fe09a8f525adcb2",
+      "contextHash": "7b2659b2fbbedac27efe48490dbf1cca4f7361b49d1e7ce2c6a24c3f90805965"
     },
     {
       "file": "src/components/map/Google3DCanvas.tsx",
@@ -671,6 +743,20 @@
       "contextHash": "2f54c384287da1a257fdb30d0509810cbca4dd90913df3985efae59b1f868308"
     },
     {
+      "file": "src/components/map/hooks/useMapAlerts.ts",
+      "line": 26,
+      "column": 5,
+      "endLine": 26,
+      "endColumn": 22,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/map/hooks/useMapAlerts.ts:26:5 24 | 25 | // Off-route: derivação direta de is_on_route. > 26 | setOffRouteAlerts(prev => { | ^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 27 | const next = new Set<string>(); 28 | trackingData.forEach(t => { 29 | if (t.is_on_route === false) next.add(t.id);",
+      "spanHash": "e2a6ab6cded1e36c5c9d7d20f22447c10df113cefa00897477f7dab7ab973a0b",
+      "lineHash": "978fe0c35f47feea11c2803992b8079b31146aefc41a87a469383a0860438f1d",
+      "contextHash": "2a58482aeac6d7378d2a2e06e2656b4ed93cac4b5b480152b6b940994c692add"
+    },
+    {
       "file": "src/components/map/hooks/useMapboxToken.ts",
       "line": 47,
       "column": 16,
@@ -683,6 +769,34 @@
       "spanHash": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f",
       "lineHash": "e1be4fdef0777b6419a857a596ee0e6d60ee93858aea1ea66fe44ad2252f708e",
       "contextHash": "e7d1f9ee1bcd64e4f8f97aa7a5e117655941ba4412b79f6d976c03cbd06eb493"
+    },
+    {
+      "file": "src/components/map/liveMap/useLiveMapView.ts",
+      "line": 72,
+      "column": 53,
+      "endLine": 72,
+      "endColumn": 63,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/components/map/liveMap/useLiveMapView.ts:72:53 70 | 71 | const stoppedSince = selectedId ? stoppedAlerts.get(selectedId) : undefined; > 72 | const stoppedSeconds = stoppedSince ? Math.floor((Date.now() - stoppedSince) / 1000) : 0; | ^^^^^^^^^^ Cannot call impure function 73 | 74 | const vehicleCounts = useMemo( 75 | () =>",
+      "spanHash": "d8171d118e19556010680eb7b3001365c6aed91869027eb5edd26dca0c6c2609",
+      "lineHash": "54391baa99fef0b1e18bbcaebbf89be0a81929d197fc8ea0fcd748b70392c23a",
+      "contextHash": "f243a59e5abab2c7078877e26cc613fa646f89f44ad66bdf8586531376b87308"
+    },
+    {
+      "file": "src/components/map/liveMap/useMapLayers.ts",
+      "line": 145,
+      "column": 6,
+      "endLine": 154,
+      "endColumn": 4,
+      "severity": 1,
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useEffect has missing dependencies: 'FAR_ZOOM_THRESHOLD', 'VERY_FAR_ZOOM_THRESHOLD', 'mapContainerRef', 'mapRef', 'mapStyle', 'preferredProviderRef', 'setIsFarZoom', 'setIsVeryFarZoom', 'setLoading', 'setRasterTileFailed', and 'showTrafficRef'. Either include them or remove the dependency array.",
+      "spanHash": "0c531d9ae61775368cf94e91b1397232c42d36f67861466f8688bd2e1ff980bb",
+      "lineHash": "5af9a6419d927d6274a4150d9c0f167a9addc9eb6b28a0f7382528227c7df710",
+      "contextHash": "6853fc3a9917b4e2d4266b659dcd699e0f8097733f4e2f995933752f2f200878"
     },
     {
       "file": "src/components/map/MapSettingsPanel.tsx",
@@ -727,32 +841,116 @@
       "contextHash": "cb51bd9054fc829cfa040446b9a291434342eef51604aac8b22e0ea7393e0d8c"
     },
     {
-      "file": "src/components/notifications/NotificationPreferences.tsx",
-      "line": 122,
-      "column": 14,
-      "endLine": 122,
-      "endColumn": 28,
+      "file": "src/components/map/OrderTrackingMap.tsx",
+      "line": 210,
+      "column": 6,
+      "endLine": 210,
+      "endColumn": 49,
       "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "1beb8757cfe7ef0c88fea17c12f5153813f5c089addca0228d59fa8342431f1b",
-      "lineHash": "60f35a5c2b6b5cb927b52e72247809469605a2bb0a8f0abf0885793733073530",
-      "contextHash": "29e127264c6b9633e1c3e1f30dc8dafb1dbf92cdf0c7a211d617b8b889254d95"
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useEffect has missing dependencies: 'apply', 'center', 'points.length', and 'rasterProvider'. Either include them or remove the dependency array.",
+      "spanHash": "a337b75ce60c52f24fb04e09ae788e34543dc5979880ac7f7912d180fe5af2bc",
+      "lineHash": "503ad2fa73deb7e866160b787c4141573fd9a507197a2bf860c62c0a01453ad1",
+      "contextHash": "93a0e6d2519faccdbc9d83183f3ddd68089375343da225b890905b2e2078c7c6"
     },
     {
-      "file": "src/components/notifications/NotificationPreferences.tsx",
-      "line": 135,
-      "column": 14,
-      "endLine": 135,
-      "endColumn": 27,
+      "file": "src/components/map/OrderTrackingMap.tsx",
+      "line": 226,
+      "column": 6,
+      "endLine": 226,
+      "endColumn": 103,
       "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "97d3274f9e2a8c2e33d83988d30e261e4ba255362f10b1eafa1595683e76b02c",
-      "lineHash": "2d318df2de866418de1e41c99fee2b6f0d3fcfcec424ece944c4dd2f0490c3e7",
-      "contextHash": "5e7e6b2998ccc05d92310f6fb1eade72f44573083c8dcb983d54f7b365af17b3"
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useEffect has a missing dependency: 'apply'. Either include it or remove the dependency array.",
+      "spanHash": "653b13714c32f817468d2caeecdc47ea1fc3126a3d3bf31fbaa55e1afce08e4c",
+      "lineHash": "4f7ffa10c74d61c68f393f5fe14bf09cbcaba289df6820797dd3145cb88140ae",
+      "contextHash": "665db30776aa1b695ee129d2daa50c935b1f95e294b95e81bd740cb2e9196eb9"
+    },
+    {
+      "file": "src/components/map/OrderTrackingMap.tsx",
+      "line": 269,
+      "column": 6,
+      "endLine": 269,
+      "endColumn": 36,
+      "severity": 1,
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useEffect has missing dependencies: 'center' and 'points.length'. Either include them or remove the dependency array.",
+      "spanHash": "552fac9accf909b819d4ef360ae0a6c1a3f4c6f54531fe15a2d3f4a9b775eae9",
+      "lineHash": "d2b6fefe53c11b8bda9042107986a718d2a939b0481dc247145fc3e076210823",
+      "contextHash": "2c8c42ec3b61aa9e7f2827865e879fd9c35cc75fcf2ad41d82d00d2997287d98"
+    },
+    {
+      "file": "src/components/map/OrderTrackingMap.tsx",
+      "line": 274,
+      "column": 6,
+      "endLine": 274,
+      "endColumn": 116,
+      "severity": 1,
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useEffect has a missing dependency: 'applyGoogle'. Either include it or remove the dependency array.",
+      "spanHash": "7c34817be06ba3817deb8ebc9c551285ea70629b9282136a70201f53a06e63d0",
+      "lineHash": "45e53bc99c9a6eca80f6c19968489ee2c9c5b96bf2ea6405aca6941c5373f02a",
+      "contextHash": "997537713ac6df2a6ab1d005d07c957ba0c9b7e3f9eafa1723c34ee9f6403ec1"
+    },
+    {
+      "file": "src/components/orders/AddressAutocomplete.tsx",
+      "line": 119,
+      "column": 5,
+      "endLine": 119,
+      "endColumn": 18,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/orders/AddressAutocomplete.tsx:119:5 117 | 118 | useEffect(() => { > 119 | setInputValue(value); | ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 120 | }, [value]); 121 | 122 | useEffect(() => {",
+      "spanHash": "e6d259c972f1229fe7ee1a184efd1bdb41510304b67346c50e6a9b72c61b9ea2",
+      "lineHash": "62c369319cbb0f4fbaabc857fef0e57674a3c3a3b36d074104ab76949de5f2a9",
+      "contextHash": "fd60935b08e3ca2caf58d26f817ec4cc9cacc33fb1bbf4ba3cc2ae22d948eb2d"
+    },
+    {
+      "file": "src/components/orders/newOrder/ScheduleSection.tsx",
+      "line": 24,
+      "column": 41,
+      "endLine": 24,
+      "endColumn": 51,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/components/orders/newOrder/ScheduleSection.tsx:24:41 22 | value={form.scheduleAt} 23 | onChange={e => setField('scheduleAt', e.target.value)} > 24 | min={toLocalInputValue(new Date(Date.now() + 31 * 60_000))} | ^^^^^^^^^^ Cannot call impure function 25 | max={toLocalInputValue(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000))} 26 | /> 27 | {form.scheduleAt && !scheduleValidation.valid && (",
+      "spanHash": "d8171d118e19556010680eb7b3001365c6aed91869027eb5edd26dca0c6c2609",
+      "lineHash": "af0761cb75536f577478693991730e562e29fe073f532f9cc5d97275f0424901",
+      "contextHash": "ce35b7d1c3a5f82011d05e4ff5698af25bb1ebf4a31c38fe2c7f14d41f0e53b5"
+    },
+    {
+      "file": "src/components/orders/newOrder/ScheduleSection.tsx",
+      "line": 25,
+      "column": 41,
+      "endLine": 25,
+      "endColumn": 51,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/components/orders/newOrder/ScheduleSection.tsx:25:41 23 | onChange={e => setField('scheduleAt', e.target.value)} 24 | min={toLocalInputValue(new Date(Date.now() + 31 * 60_000))} > 25 | max={toLocalInputValue(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000))} | ^^^^^^^^^^ Cannot call impure function 26 | /> 27 | {form.scheduleAt && !scheduleValidation.valid && ( 28 | <p className=\"text-xs text-destructive\">{scheduleValidation.error}</p>",
+      "spanHash": "d8171d118e19556010680eb7b3001365c6aed91869027eb5edd26dca0c6c2609",
+      "lineHash": "455c7a7ce7da031c1d945b586f7fe2855465823185b5f74f7f9e2f693ffb4de1",
+      "contextHash": "0c62232843c025600d550c3f1d7b8dca7b34dfc4486e669edd7304528e7e5788"
+    },
+    {
+      "file": "src/components/pwa/OfflineIndicator.tsx",
+      "line": 106,
+      "column": 7,
+      "endLine": 106,
+      "endColumn": 17,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/pwa/OfflineIndicator.tsx:106:7 104 | useEffect(() => { 105 | if (!isOnline) { > 106 | setQuality('poor'); | ^^^^^^^^^^ Avoid calling setState() directly within an effect 107 | return; 108 | } 109 |",
+      "spanHash": "a91ebbbff3bf8726206224415c8ee9c041beac62ba5535fe20f9edb2e5793945",
+      "lineHash": "e063e75eb8a7701f6f3c2d01a2ac2edf02d1416971eda261727d310a8c30529c",
+      "contextHash": "e5c3814b97427da0be2ec23ef11c1c4f7a41f927b93229e4dee3b231a77cdbd2"
     },
     {
       "file": "src/components/pwa/OfflineIndicator.tsx",
@@ -781,20 +979,6 @@
       "spanHash": "4c44317af9f035a18fa11a27cbb4c2e47e901b11af39828b15f1d92d2bb9b1a0",
       "lineHash": "f01710a37587ef89532afe081362de76a95a695e22b17d1558ab777c60326017",
       "contextHash": "fea96333519569dd1a3de895961cc3b2a030b38002dc5bb68983bd9d7cd22b59"
-    },
-    {
-      "file": "src/components/reports/GeoHeatmap.tsx",
-      "line": 246,
-      "column": 6,
-      "endLine": 246,
-      "endColumn": 19,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'metric'. Either include it or remove the dependency array.",
-      "spanHash": "f3115a8f89c0c3ba8ed016ab764450a5b74a9cf8e56c2c2550b28999a62986b1",
-      "lineHash": "af467997f7ba8fbbe9fc8fdd84c81bf0d8b2457300346b188fe09a8f525adcb2",
-      "contextHash": "5efd131eac166232a1cf7d0ca2bea758177b6b222a3f0bcaaea1ad868f3d7b30"
     },
     {
       "file": "src/components/ui/activity-timeline.tsx",
@@ -840,9 +1024,9 @@
     },
     {
       "file": "src/components/ui/button.tsx",
-      "line": 72,
+      "line": 86,
       "column": 18,
-      "endLine": 72,
+      "endLine": 86,
       "endColumn": 32,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -865,20 +1049,6 @@
       "spanHash": "ee7557d7148496864e95c8674397ce51c065da90173c471b0df1c015941427e2",
       "lineHash": "da7cd7dc3ad00eec62884ef00d0ab1649261c203f931419713352854237daa3c",
       "contextHash": "34df37aea265ef37470635e792957d16892f107d7ce2297496e9cdfbd58545aa"
-    },
-    {
-      "file": "src/components/ui/chart.tsx",
-      "line": 65,
-      "column": 55,
-      "endLine": 65,
-      "endColumn": 56,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'_' is defined but never used.",
-      "spanHash": "d2e2adf7177b7a8afddbc12d1634cf23ea1a71020f6a1308070a16400fb68fde",
-      "lineHash": "e834184a5309491eeb1ea04f392e56bf9c88e9e97f8fcda2dc0e1ba84e4d31f7",
-      "contextHash": "bca3f75a366d203e247832bdf1c3e49efd9522d18106cd8d993a0c9b4a624875"
     },
     {
       "file": "src/components/ui/contextual-hints.tsx",
@@ -909,6 +1079,20 @@
       "contextHash": "6158a46b47106532cb87fdc50823b4aa202cc0e32f64edbfdae56702e7f506d2"
     },
     {
+      "file": "src/components/ui/data-refresh-indicator.tsx",
+      "line": 38,
+      "column": 5,
+      "endLine": 38,
+      "endColumn": 17,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/ui/data-refresh-indicator.tsx:38:5 36 | useEffect(() => { 37 | if (!showCountdown || !autoRefreshInterval || paused || isRefreshing) return; > 38 | setCountdown(nextRefreshIn || autoRefreshInterval); | ^^^^^^^^^^^^ Avoid calling setState() directly within an effect 39 | const interval = setInterval(() => { 40 | setCountdown((prev) => (prev > 0 ? prev - 1 : autoRefreshInterval)); 41 | }, 1000);",
+      "spanHash": "87788d843f46a987e5e65cad111381b15a849f3261d26b4d673fa274a8fd0a81",
+      "lineHash": "ebeecc784b4577d7ac3ea9c8b9fc663934466f369ba03afeb279419090cf69ff",
+      "contextHash": "e75a567e731375fa14d47911ea9afc560925722fa574b1aa8a4efd2c4025b788"
+    },
+    {
       "file": "src/components/ui/highlight-match.tsx",
       "line": 91,
       "column": 17,
@@ -924,9 +1108,9 @@
     },
     {
       "file": "src/components/ui/keyboard-shortcuts-help.tsx",
-      "line": 200,
+      "line": 211,
       "column": 17,
-      "endLine": 200,
+      "endLine": 211,
       "endColumn": 37,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -941,6 +1125,20 @@
       "line": 10,
       "column": 3,
       "endLine": 10,
+      "endColumn": 19,
+      "severity": 1,
+      "ruleId": "react-refresh/only-export-components",
+      "messageId": "namedExport",
+      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+      "spanHash": "cf08c09fe65d966033846d5b83344ff965afa3a5b75ef7cbe404788e6f9f9269",
+      "lineHash": "6236cdeab60f0de4ffbd147cdcdb31d718242cc847a7a484e382ceeb278ea42d",
+      "contextHash": "6348aaac2baa37c20ecf872bc419ee63a587e6d348f7d7a5d283477b87ad2bdd"
+    },
+    {
+      "file": "src/components/ui/motion.tsx",
+      "line": 11,
+      "column": 3,
+      "endLine": 11,
       "endColumn": 22,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -952,9 +1150,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 11,
+      "line": 12,
       "column": 3,
-      "endLine": 11,
+      "endLine": 12,
       "endColumn": 23,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -966,9 +1164,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 12,
+      "line": 13,
       "column": 3,
-      "endLine": 12,
+      "endLine": 13,
       "endColumn": 16,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -980,9 +1178,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 13,
+      "line": 14,
       "column": 3,
-      "endLine": 13,
+      "endLine": 14,
       "endColumn": 27,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -994,9 +1192,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 14,
+      "line": 15,
       "column": 3,
-      "endLine": 14,
+      "endLine": 15,
       "endColumn": 22,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1008,9 +1206,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 15,
+      "line": 16,
       "column": 3,
-      "endLine": 15,
+      "endLine": 16,
       "endColumn": 20,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1022,9 +1220,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 16,
+      "line": 17,
       "column": 3,
-      "endLine": 16,
+      "endLine": 17,
       "endColumn": 15,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1036,9 +1234,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 17,
+      "line": 18,
       "column": 3,
-      "endLine": 17,
+      "endLine": 18,
       "endColumn": 17,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1050,9 +1248,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 18,
+      "line": 19,
       "column": 3,
-      "endLine": 18,
+      "endLine": 19,
       "endColumn": 20,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1064,9 +1262,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 19,
+      "line": 20,
       "column": 3,
-      "endLine": 19,
+      "endLine": 20,
       "endColumn": 15,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1078,9 +1276,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 20,
+      "line": 21,
       "column": 3,
-      "endLine": 20,
+      "endLine": 21,
       "endColumn": 16,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1092,9 +1290,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 21,
+      "line": 22,
       "column": 3,
-      "endLine": 21,
+      "endLine": 22,
       "endColumn": 16,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1106,9 +1304,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 22,
+      "line": 23,
       "column": 3,
-      "endLine": 22,
+      "endLine": 23,
       "endColumn": 13,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1120,9 +1318,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 382,
+      "line": 383,
       "column": 27,
-      "endLine": 382,
+      "endLine": 383,
       "endColumn": 33,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1134,9 +1332,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 7,
+      "line": 8,
       "column": 3,
-      "endLine": 7,
+      "endLine": 8,
       "endColumn": 15,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1148,9 +1346,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 8,
+      "line": 9,
       "column": 3,
-      "endLine": 8,
+      "endLine": 9,
       "endColumn": 17,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1161,24 +1359,10 @@
       "contextHash": "423e8101fa8a3b35bc90b60270dc73f5fc5e01da0f3c6b23d163f0e7144d9fd5"
     },
     {
-      "file": "src/components/ui/motion.tsx",
-      "line": 9,
-      "column": 3,
-      "endLine": 9,
-      "endColumn": 19,
-      "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "cf08c09fe65d966033846d5b83344ff965afa3a5b75ef7cbe404788e6f9f9269",
-      "lineHash": "6236cdeab60f0de4ffbd147cdcdb31d718242cc847a7a484e382ceeb278ea42d",
-      "contextHash": "6348aaac2baa37c20ecf872bc419ee63a587e6d348f7d7a5d283477b87ad2bdd"
-    },
-    {
       "file": "src/components/ui/pull-to-refresh.tsx",
-      "line": 160,
+      "line": 161,
       "column": 17,
-      "endLine": 160,
+      "endLine": 161,
       "endColumn": 33,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1190,17 +1374,17 @@
     },
     {
       "file": "src/components/ui/smart-breadcrumbs.tsx",
-      "line": 357,
-      "column": 45,
-      "endLine": 357,
-      "endColumn": 49,
+      "line": 77,
+      "column": 5,
+      "endLine": 77,
+      "endColumn": 19,
       "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'_ref' is defined but never used.",
-      "spanHash": "4c44317af9f035a18fa11a27cbb4c2e47e901b11af39828b15f1d92d2bb9b1a0",
-      "lineHash": "f59adb339b28a43bf6c988b9af8a992beea4c67080dc4e868a45567e4ce28a5b",
-      "contextHash": "430709e3cb7dc40366ef9cbbe54536a486536ecc0cd2080bbe4b55bb44e259e2"
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/ui/smart-breadcrumbs.tsx:77:5 75 | 76 | useEffect(() => { > 77 | setRecentPages(getRecentPages()); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 78 | setFavoritePages(getFavoritePages()); 79 | setIsFav(checkIsFavorite(location.pathname)); 80 | const timer = setTimeout(() => {",
+      "spanHash": "e9ad5e7e5f230ea896778fd5f28c9d5aa6731424c9f2daafc66dd6f0671689d8",
+      "lineHash": "617d524bc435b26c5baad00471d474658fdeb2e7ad9ea8d43e746e1942d0f863",
+      "contextHash": "d94034dd5c271ac26f921ba443d1427af58041a6790521baf12d00fb9fd95ade"
     },
     {
       "file": "src/components/ui/sonner.tsx",
@@ -1218,51 +1402,9 @@
     },
     {
       "file": "src/components/ui/swipeable-list.tsx",
-      "line": 153,
-      "column": 14,
-      "endLine": 153,
-      "endColumn": 34,
-      "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "8320df348f2bb2c254d13af1fbb40162ce7a106e19ac430091945cef1e7e8977",
-      "lineHash": "c2060b719374085a36b44b949844e70f6811ee9cf3f96eacf8a266c3be6173a2",
-      "contextHash": "ae45f88fd2995bb8d3fb3086e04221dfd230b4775aed2984b7de78a44551f8fb"
-    },
-    {
-      "file": "src/components/ui/swipeable-list.tsx",
-      "line": 176,
-      "column": 14,
-      "endLine": 176,
-      "endColumn": 34,
-      "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "a5b2e017cbf14d829234c538dadccf561556b09568b076b9f670205daa19f99a",
-      "lineHash": "49b6a1716e131e47080bab5b15774c1ef6f69ea0efce41a9cc1d74c3548cbcc4",
-      "contextHash": "72ce5969b97cb0364138dc4061c499359ae7e489da53ed0dcdba264e0d4b0913"
-    },
-    {
-      "file": "src/components/ui/swipeable-list.tsx",
-      "line": 199,
-      "column": 14,
-      "endLine": 199,
-      "endColumn": 29,
-      "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "cefc4535801d1d1b0fcb89f3acbe879983aa070d44b1b0e68a458ca195591b90",
-      "lineHash": "e6b85e1776f7573317b1b9def7c38f0acfa667b5f9cf20d6428517aad710ad71",
-      "contextHash": "c970bf7ae4125586ada094bf0fa2168ac87b9d579e8a2bb4d58060f7f3d8966c"
-    },
-    {
-      "file": "src/components/ui/swipeable-list.tsx",
-      "line": 223,
+      "line": 152,
       "column": 17,
-      "endLine": 223,
+      "endLine": 152,
       "endColumn": 34,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1274,9 +1416,9 @@
     },
     {
       "file": "src/components/ui/timeline-item.tsx",
-      "line": 120,
+      "line": 121,
       "column": 14,
-      "endLine": 120,
+      "endLine": 121,
       "endColumn": 28,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1288,9 +1430,9 @@
     },
     {
       "file": "src/components/ui/timeline-item.tsx",
-      "line": 127,
+      "line": 128,
       "column": 17,
-      "endLine": 127,
+      "endLine": 128,
       "endColumn": 32,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1302,9 +1444,9 @@
     },
     {
       "file": "src/components/ui/timeline-item.tsx",
-      "line": 53,
+      "line": 54,
       "column": 14,
-      "endLine": 53,
+      "endLine": 54,
       "endColumn": 25,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1385,10 +1527,52 @@
       "contextHash": "7a2b9dbf8ed6843b5c0a1e2822371273e885b22a47609e615a157226ccb1310e"
     },
     {
+      "file": "src/hooks/navegacaoProviders.tsx",
+      "line": 44,
+      "column": 5,
+      "endLine": 44,
+      "endColumn": 17,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/navegacaoProviders.tsx:44:5 42 | 43 | useEffect(() => { > 44 | setHistorico((atual) => { | ^^^^^^^^^^^^ Avoid calling setState() directly within an effect 45 | let base = atual; 46 | // POP = botao Voltar/Avancar do navegador: desfaz a ultima entrada antes de 47 | // empilhar o destino, senao a pilha cresceria andando para tras.",
+      "spanHash": "96fcd3d68e97b0fcc109ca56547a566ef3be12b8936df8f0f7a8633cfb49c099",
+      "lineHash": "45fedc344acaf7871c93528449f99c46878ae7f9cd5f8ef30950a9aece5906ad",
+      "contextHash": "2c00fe12c9156e37435e61aeb0cfc009d258acfd35b4f7439d3bd762dcd1655a"
+    },
+    {
+      "file": "src/hooks/use-mobile.tsx",
+      "line": 16,
+      "column": 5,
+      "endLine": 16,
+      "endColumn": 16,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/use-mobile.tsx:16:5 14 | }; 15 | mql.addEventListener(\"change\", onChange); > 16 | setIsMobile(window.innerWidth < MOBILE_BREAKPOINT); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 17 | return () => mql.removeEventListener(\"change\", onChange); 18 | }, []); 19 |",
+      "spanHash": "d553751b7382079cfa6663c34cacbbf7aef9ed16fb9d58d8be31c23da6a0f27c",
+      "lineHash": "d8bb55786408d9ce58454900702892dd87cfe8de6605b26a1619fe216d3acf04",
+      "contextHash": "b17cc1b7127f7fc8f0478047e019d11a4190e909d97366b4767be84f5fcc5c04"
+    },
+    {
+      "file": "src/hooks/use-mobile.tsx",
+      "line": 42,
+      "column": 5,
+      "endLine": 42,
+      "endColumn": 16,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/use-mobile.tsx:42:5 40 | const onChange = () => setIsTablet(naFaixaTablet()); 41 | mql.addEventListener(\"change\", onChange); > 42 | setIsTablet(naFaixaTablet()); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 43 | return () => mql.removeEventListener(\"change\", onChange); 44 | }, []); 45 |",
+      "spanHash": "37f951f3a715a10317760799ea1aacb312e9fdc24f6993ac7c5d4d2069eb79ff",
+      "lineHash": "c90e82f538f06bd3b7b6891c953ae498ec3345aba266c341deac445fe3fc38dd",
+      "contextHash": "1d8f55574dbfd0b8b1513502bfe9c08c5aecf4018a6e15e0cb7ae668dbc4e98d"
+    },
+    {
       "file": "src/hooks/useAccessibility.tsx",
-      "line": 101,
+      "line": 117,
       "column": 17,
-      "endLine": 101,
+      "endLine": 117,
       "endColumn": 31,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1400,9 +1584,9 @@
     },
     {
       "file": "src/hooks/useAccessibility.tsx",
-      "line": 39,
+      "line": 40,
       "column": 17,
-      "endLine": 39,
+      "endLine": 40,
       "endColumn": 28,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1414,9 +1598,9 @@
     },
     {
       "file": "src/hooks/useAccessibility.tsx",
-      "line": 8,
+      "line": 9,
       "column": 17,
-      "endLine": 8,
+      "endLine": 9,
       "endColumn": 33,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1442,6 +1626,90 @@
     },
     {
       "file": "src/hooks/useAchievementsSystem.tsx",
+      "line": 143,
+      "column": 19,
+      "endLine": 143,
+      "endColumn": 32,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useAchievementsSystem.tsx:143:19 141 | const colors = ['hsl(var(--primary))', 'hsl(var(--accent))', 'hsl(var(--success))', 'hsl(var(--warning))', 'hsl(var(--info))']; 142 | const color = colors[index % colors.length]; > 143 | const randomX = Math.random() * 100; | ^^^^^^^^^^^^^ Cannot call impure function 144 | const randomDelay = Math.random() * 0.3; 145 | const size = 6 + Math.random() * 8; 146 | const rotation = Math.random() * 360;",
+      "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
+      "lineHash": "75bcae3fffc09c675fb99db27895e0e7a1b9621c0a46c6ba1e15b788c6d62143",
+      "contextHash": "653ac694619d74bf5a8fc486770dfb54ad41d7d3bff5bb1468c4616046d5967a"
+    },
+    {
+      "file": "src/hooks/useAchievementsSystem.tsx",
+      "line": 144,
+      "column": 23,
+      "endLine": 144,
+      "endColumn": 36,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useAchievementsSystem.tsx:144:23 142 | const color = colors[index % colors.length]; 143 | const randomX = Math.random() * 100; > 144 | const randomDelay = Math.random() * 0.3; | ^^^^^^^^^^^^^ Cannot call impure function 145 | const size = 6 + Math.random() * 8; 146 | const rotation = Math.random() * 360; 147 |",
+      "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
+      "lineHash": "9eaf116975fdd8663f2b65157d44b0f50cd6177f3bb053617a6dd040cbb99b89",
+      "contextHash": "01666177625bd2acf7c83653c04a4a07af9227a64712d9be4c1930561326506c"
+    },
+    {
+      "file": "src/hooks/useAchievementsSystem.tsx",
+      "line": 145,
+      "column": 20,
+      "endLine": 145,
+      "endColumn": 33,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useAchievementsSystem.tsx:145:20 143 | const randomX = Math.random() * 100; 144 | const randomDelay = Math.random() * 0.3; > 145 | const size = 6 + Math.random() * 8; | ^^^^^^^^^^^^^ Cannot call impure function 146 | const rotation = Math.random() * 360; 147 | 148 | return (",
+      "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
+      "lineHash": "50d225b2336d813814b658ebcd7328b62e63a1e613eb2925b6186be49fb74276",
+      "contextHash": "277c519e5b69c7431b96c733177cedb0a3ee278cdb8c27f3789ef0a856a38d5c"
+    },
+    {
+      "file": "src/hooks/useAchievementsSystem.tsx",
+      "line": 146,
+      "column": 20,
+      "endLine": 146,
+      "endColumn": 33,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useAchievementsSystem.tsx:146:20 144 | const randomDelay = Math.random() * 0.3; 145 | const size = 6 + Math.random() * 8; > 146 | const rotation = Math.random() * 360; | ^^^^^^^^^^^^^ Cannot call impure function 147 | 148 | return ( 149 | <div",
+      "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
+      "lineHash": "707a3785f0379e71229bef8bf3aa5edcf36084d7b1852942afbbff5412ca1667",
+      "contextHash": "f8c1980b38962246b3245afef4e5be9abc5629fd01ccd13435f7c9707f05df7a"
+    },
+    {
+      "file": "src/hooks/useAchievementsSystem.tsx",
+      "line": 157,
+      "column": 23,
+      "endLine": 157,
+      "endColumn": 36,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useAchievementsSystem.tsx:157:23 155 | height: size, 156 | backgroundColor: color, > 157 | borderRadius: Math.random() > 0.5 ? '50%' : '2px', | ^^^^^^^^^^^^^ Cannot call impure function 158 | '--confetti-rotate': `${rotation + 720}deg`, 159 | animationDuration: `${2 + Math.random()}s`, 160 | animationDelay: `${randomDelay}s`,",
+      "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
+      "lineHash": "b911e154ada1a980ea8d50801254fab9757ced3b6ccf8f44463cbad70aaf65b2",
+      "contextHash": "b0176b951bed41fcd80b1e45d07ca0ffa25ad7da0d67b9f1c655e17ff478e088"
+    },
+    {
+      "file": "src/hooks/useAchievementsSystem.tsx",
+      "line": 159,
+      "column": 35,
+      "endLine": 159,
+      "endColumn": 48,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useAchievementsSystem.tsx:159:35 157 | borderRadius: Math.random() > 0.5 ? '50%' : '2px', 158 | '--confetti-rotate': `${rotation + 720}deg`, > 159 | animationDuration: `${2 + Math.random()}s`, | ^^^^^^^^^^^^^ Cannot call impure function 160 | animationDelay: `${randomDelay}s`, 161 | } as CSSProperties} 162 | />",
+      "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
+      "lineHash": "d463b717e0a71bbac17e8413c5d0b8f6593f880c1e8a521ffddd0d4c0bee7757",
+      "contextHash": "44463a16f73fe4fea7f1d8d24c307aae5c93ccb64ad5ef7ad959b32692f99e5f"
+    },
+    {
+      "file": "src/hooks/useAchievementsSystem.tsx",
       "line": 31,
       "column": 14,
       "endLine": 31,
@@ -1456,9 +1724,9 @@
     },
     {
       "file": "src/hooks/useAchievementsSystem.tsx",
-      "line": 348,
+      "line": 342,
       "column": 17,
-      "endLine": 348,
+      "endLine": 342,
       "endColumn": 38,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1470,9 +1738,9 @@
     },
     {
       "file": "src/hooks/useAchievementsSystem.tsx",
-      "line": 357,
+      "line": 351,
       "column": 17,
-      "endLine": 357,
+      "endLine": 351,
       "endColumn": 40,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1483,10 +1751,38 @@
       "contextHash": "62840cd70b057d8c4ddb40860f333749a47c3121dec0515a99f8e9a0823aa7b3"
     },
     {
+      "file": "src/hooks/useAdvancedReports.ts",
+      "line": 104,
+      "column": 5,
+      "endLine": 104,
+      "endColumn": 14,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useAdvancedReports.ts:104:5 102 | 103 | useEffect(() => { > 104 | fetchData(); | ^^^^^^^^^ Avoid calling setState() directly within an effect 105 | }, [fetchData]); 106 | 107 | const filterOptions = useMemo(() => buildFilterOptions(rows), [rows]);",
+      "spanHash": "9f1d76c025605bd3eae6e38282899b99ba7785a23050d8b5f9c02906e10b92d6",
+      "lineHash": "7978dd47b71847f4677826ba6758beb8d8499455c6d93a04362171ee6901329e",
+      "contextHash": "8aaba8ce2470dc5c155c0cd964eab13fa6e61650d48259b871503595a6b29173"
+    },
+    {
+      "file": "src/hooks/useAlertSettings.ts",
+      "line": 180,
+      "column": 5,
+      "endLine": 180,
+      "endColumn": 18,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useAlertSettings.ts:180:5 178 | 179 | useEffect(() => { > 180 | fetchSettings(); | ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 181 | }, []); 182 | 183 | return { settings, loading, saving, hasChanges, saveSettings, updateSetting, resetToDefaults };",
+      "spanHash": "09042d9420c1a71122601e4eeb0e2420f379d8c7d7b4a314742488bd6705647d",
+      "lineHash": "c555ea21ba76e5abaa0c04b01aa9048001b3274bf2813d626f90a2d5ddd75307",
+      "contextHash": "f3911745fb209e696aebf4174aadd7bd79347e0065924a1bfb09863abd2f081e"
+    },
+    {
       "file": "src/hooks/useAuth.tsx",
-      "line": 126,
+      "line": 124,
       "column": 17,
-      "endLine": 126,
+      "endLine": 124,
       "endColumn": 24,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1497,10 +1793,52 @@
       "contextHash": "0b1a6885e909c5687edf9c41bb4afcfd5fe5ef54bcd3fed85f17e3d4deb6b077"
     },
     {
+      "file": "src/hooks/useCommandPaletteSearch.ts",
+      "line": 132,
+      "column": 7,
+      "endLine": 132,
+      "endColumn": 24,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useCommandPaletteSearch.ts:132:7 130 | useEffect(() => { 131 | if (open) { > 132 | setRecentSearches(getRecentSearches()); | ^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 133 | setFavorites(getFavorites()); 134 | } 135 | }, [open]);",
+      "spanHash": "1b6378821b7e0195e7c2c3ec296c25bf6595e72eb120c2539edd8182df6852db",
+      "lineHash": "cf83b9f3fe39b82dba766cad89f315faceadc6ea6f59df3a798743ce7f793992",
+      "contextHash": "4520d641a601c5ea7d4cc29d84dbf64d439ba2fd21c7dad729609618b1ba3619"
+    },
+    {
+      "file": "src/hooks/useCommandPaletteSearch.ts",
+      "line": 202,
+      "column": 57,
+      "endLine": 202,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useCommandPaletteSearch.ts:202:57 200 | // Search database — paralelo com AbortController para cancelar buscas anteriores 201 | useEffect(() => { > 202 | if (!debouncedQuery || debouncedQuery.length < 2) { setSearchResults([]); return; } | ^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 203 | const controller = new AbortController(); 204 | const searchDatabase = async () => { 205 | setIsSearching(true);",
+      "spanHash": "5d7fca10d5e2cca7c8b3bb9a41d0bc48d74debd250c5819819fdf2aa8789f22c",
+      "lineHash": "a781d81db293df77de333e167a5a2fff09e9e15f9decc103e95eee1952337a69",
+      "contextHash": "a06bcb8881aea2791ede4c323de5d728c351ce16e45cf4af688e854adcb6389a"
+    },
+    {
+      "file": "src/hooks/useCommandPaletteSearch.ts",
+      "line": 234,
+      "column": 34,
+      "endLine": 234,
+      "endColumn": 42,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useCommandPaletteSearch.ts:234:34 232 | }, [debouncedQuery]); 233 | > 234 | useEffect(() => { if (!open) { setQuery(''); setSearchResults([]); } }, [open]); | ^^^^^^^^ Avoid calling setState() directly within an effect 235 | 236 | const navSearchKeys = useMemo(() => ['label', 'keywords'], []); 237 | const navSearchResults = useFuseSearchWithMatches(navigationItems, navSearchKeys, query);",
+      "spanHash": "dbd4b3f8e5d36ed48e6a8d700c9250e4ba7d0305f10ad1e44820266b0c12dc92",
+      "lineHash": "3a0c49896e8c1ad78e0268a8a861a325248e796822c40c3e2a94e157ba717c74",
+      "contextHash": "86f5df5ed42c636d712e8e6771761c4f2eea04fc159ed964d2dbb82a76c89ee7"
+    },
+    {
       "file": "src/hooks/useDataRefresh.ts",
-      "line": 103,
+      "line": 102,
       "column": 6,
-      "endLine": 103,
+      "endLine": 102,
       "endColumn": 8,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -1511,10 +1849,108 @@
       "contextHash": "b078927a098dffb0772b47621bcb8b7220290229123cfbab142bd430e8021fba"
     },
     {
-      "file": "src/hooks/useSecurityPushNotifications.ts",
+      "file": "src/hooks/useDataRefresh.ts",
+      "line": 73,
+      "column": 20,
+      "endLine": 73,
+      "endColumn": 27,
+      "severity": 1,
+      "ruleId": "react-hooks/immutability",
+      "messageId": null,
+      "message": "Error: Cannot access variable before it is declared `refresh` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/hooks/useDataRefresh.ts:73:20 71 | if (retryOnError && retryCountRef.current < maxRetries) { 72 | retryCountRef.current++; > 73 | setTimeout(refresh, Math.pow(2, retryCountRef.current) * 1000); | ^^^^^^^ `refresh` accessed before it is declared 74 | } 75 | } finally { 76 | setIsRefreshing(false); <ROOT>/src/hooks/useDataRefresh.ts:44:3 42 | const refreshTimesRef = useRef<number[]>([]); 43 | > 44 | const refresh = useCallback(async () => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 45 | if (isRefreshing) return; | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 46 | … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 77 | } | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 78 | }, [refreshFn, isRefreshing, onError, retryOnError, maxRetries]); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `refresh` is declared here 79 | 80 | useEffect(() => { 81 | if (!pauseWhenHidden) return;",
+      "spanHash": "d6cc0a088c07683c65cd266860cab8d94b3a1937b17420d9da30ca299c09fb77",
+      "lineHash": "5fd94c64bfa45f194929abbf3c456b299f054e0d6b4fd38ea257d8920cdc06d1",
+      "contextHash": "372d7a8f53dcdd2a645cb777b5ddc797ef8434cc1b0101cb30c5256c1683ad51"
+    },
+    {
+      "file": "src/hooks/useDeviceDetection.ts",
       "line": 63,
+      "column": 35,
+      "endLine": 101,
+      "endColumn": 4,
+      "severity": 1,
+      "ruleId": "react-hooks/preserve-manual-memoization",
+      "messageId": null,
+      "message": "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. The inferred dependencies did not match the manually specified dependencies, which could cause the value to change more or less frequently than expected. The inferred dependency was `user`, but the source dependencies were [user?.id, user?.email]. Inferred less specific property than source. <ROOT>/src/hooks/useDeviceDetection.ts:63:35 61 | const { user } = useAuth(); 62 | > 63 | const checkDevice = useCallback(async () => { | ^^^^^^^^^^^^^ > 64 | if (!user?.id || !user?.email) return; | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 65 | … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 100 | } | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 101 | }, [user?.id, user?.email]); | ^^^^ Could not preserve existing manual memoization 102 | 103 | useEffect(() => { 104 | // Check device on mount (after login)",
+      "spanHash": "3dc5819ccee14caa8572ef5ded729521bab0cc2dd41119b1aecf36c4287781e3",
+      "lineHash": "ddeecee630ed4db69b53a812475fba5554d90a3f46d9b1360251abd2840d4482",
+      "contextHash": "b66e0147128769e600493cfb4fa555584b80c4d4febcea4310c3eac033279d14"
+    },
+    {
+      "file": "src/hooks/usePredictiveAnalysis.ts",
+      "line": 250,
+      "column": 5,
+      "endLine": 250,
+      "endColumn": 16,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/usePredictiveAnalysis.ts:250:5 248 | 249 | useEffect(() => { > 250 | runAnalysis(); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 251 | const interval = setInterval(() => runAnalysis(true), 5 * 60 * 1000); 252 | return () => clearInterval(interval); 253 | }, []);",
+      "spanHash": "c629fb846ba9ba661ede83290fafb9a6e584700bf6d39b6d866cdfabbb7b9af7",
+      "lineHash": "fccc35a461bb94e5c988f4994291e9cf17b710ef30aafc21b0b802583eb88dcf",
+      "contextHash": "cf8194d76d1957097377144ef34d39a8b345de46b0cf775e661ae172e399bc13"
+    },
+    {
+      "file": "src/hooks/useRegionResolver.ts",
+      "line": 168,
+      "column": 5,
+      "endLine": 168,
+      "endColumn": 19,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useRegionResolver.ts:168:5 166 | let cancelled = false; 167 | pending.forEach(([key]) => inFlightSet.add(key)); > 168 | setActiveCount((n) => n + pending.length); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 169 | 170 | (async () => { 171 | const resolved: RegionCache = {};",
+      "spanHash": "e47c3d2a3331275a0e8002e462dd054ebf03230481cf7caf3619aa1a5a975e10",
+      "lineHash": "85abc6c7f355d06d8f6aa279370175ea1dcaba86897e22c1d495abb8e9d3ee92",
+      "contextHash": "6fa470beca831d158c48a7eedead351551b189fc60d312888114e2f48271ee82"
+    },
+    {
+      "file": "src/hooks/useReportPresets.ts",
+      "line": 86,
+      "column": 5,
+      "endLine": 86,
+      "endColumn": 9,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useReportPresets.ts:86:5 84 | 85 | useEffect(() => { > 86 | load(); | ^^^^ Avoid calling setState() directly within an effect 87 | }, [load]); 88 | 89 | // Sincronização em tempo real: reflete criações/edições/exclusões feitas",
+      "spanHash": "0cf67fc72b3c86c7a454f6d86b43ed245a8e491d0e5288d4da8c7ff43a7bcdb0",
+      "lineHash": "62cb395ddccd5dc01af9262d5402e77200ba2b905b9e36ca525b3fb3fbecdc3d",
+      "contextHash": "4eb09ff41a0a9cde995fb333ff928a85781413eb10055c53b0f9f64e03d9cb71"
+    },
+    {
+      "file": "src/hooks/useSecurityPushNotifications.ts",
+      "line": 25,
+      "column": 7,
+      "endLine": 25,
+      "endColumn": 21,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useSecurityPushNotifications.ts:25:7 23 | useEffect(() => { 24 | if ('Notification' in window) { > 25 | setIsSupported(true); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 26 | setPermission(Notification.permission); 27 | } 28 | }, []);",
+      "spanHash": "3b722e24a3670db75c1ea6cd7411ec2a1267922b7f6e96de494442e54df3f52f",
+      "lineHash": "093f00f09e540beeeb839b8432f25ea17a0b48ab950586220acefd0a33064b09",
+      "contextHash": "694dba0d4ab0e647eac2000a5a07431c2a5e3a58f1e675588025496e0da4af2e"
+    },
+    {
+      "file": "src/hooks/useSecurityPushNotifications.ts",
+      "line": 44,
+      "column": 14,
+      "endLine": 44,
+      "endColumn": 30,
+      "severity": 1,
+      "ruleId": "react-hooks/immutability",
+      "messageId": null,
+      "message": "Error: Cannot access variable before it is declared `showNotification` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/hooks/useSecurityPushNotifications.ts:44:14 42 | toast.success('Notificações push ativadas!'); 43 | // Send a test notification > 44 | void showNotification({ | ^^^^^^^^^^^^^^^^ `showNotification` accessed before it is declared 45 | title: '🔔 Notificações Ativadas', 46 | body: 'Você receberá alertas de segurança em tempo real.', 47 | tag: 'test-notification', <ROOT>/src/hooks/useSecurityPushNotifications.ts:64:3 62 | 63 | // Show a notification > 64 | const showNotification = useCallback((notification: SecurityNotification) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 65 | if (!isSupported || permission !== 'granted') { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 66 | if (import.meta.env.DEV) logger.log('Notifications not available or not permitted'); … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 98 | } | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 99 | }, [isSupported, permission]); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `showNotification` is declared here 100 | 101 | // Subscribe to realtime security events 102 | useEffect(() => {",
+      "spanHash": "e665a1c5e6875ca5421b3d887814e2ae184901e9c75dd4995ebdf07ef7f44682",
+      "lineHash": "f79aaa14974679d86370a380c043ed0e8ae303df405f606e479c56600941e5dc",
+      "contextHash": "43d3041d274514f5ed4e41eca7b9351dfcc84af2fd03c09715e0da5d7f25e464"
+    },
+    {
+      "file": "src/hooks/useSecurityPushNotifications.ts",
+      "line": 61,
       "column": 6,
-      "endLine": 63,
+      "endLine": 61,
       "endColumn": 19,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -1525,10 +1961,66 @@
       "contextHash": "b12bb8ee4d5583874c09e6f86f7d52c37395ca96123b3c094475b922139e8d8b"
     },
     {
+      "file": "src/hooks/useSecurityPushNotifications.ts",
+      "line": 64,
+      "column": 40,
+      "endLine": 99,
+      "endColumn": 4,
+      "severity": 1,
+      "ruleId": "react-hooks/preserve-manual-memoization",
+      "messageId": null,
+      "message": "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This value was memoized in source but not in compilation output. <ROOT>/src/hooks/useSecurityPushNotifications.ts:64:40 62 | 63 | // Show a notification > 64 | const showNotification = useCallback((notification: SecurityNotification) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 65 | if (!isSupported || permission !== 'granted') { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 66 | if (import.meta.env.DEV) logger.log('Notifications not available or not permitted'); … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 98 | } | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 99 | }, [isSupported, permission]); | ^^^^ Could not preserve existing memoization 100 | 101 | // Subscribe to realtime security events 102 | useEffect(() => {",
+      "spanHash": "5a8da4885c2a7df69bf5f34ad64546f3ebab5ef4e29ca5c9697ee1197d8a32f2",
+      "lineHash": "dc332303e13f501cf641feba04b3d223ee5fd80094572bbd773e1d7a92e498df",
+      "contextHash": "4841bc20e306d27eaa61072c7c14f14f2c2eff446947cd232d9ca17f7a586cd6"
+    },
+    {
+      "file": "src/hooks/useServiceWorker.ts",
+      "line": 110,
+      "column": 36,
+      "endLine": 110,
+      "endColumn": 55,
+      "severity": 1,
+      "ruleId": "react-hooks/immutability",
+      "messageId": null,
+      "message": "Error: Cannot access variable before it is declared `updateServiceWorker` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/hooks/useServiceWorker.ts:110:36 108 | action: { 109 | label: 'Atualizar', > 110 | onClick: () => updateServiceWorker(), | ^^^^^^^^^^^^^^^^^^^ `updateServiceWorker` accessed before it is declared 111 | }, 112 | duration: 10000, 113 | }); <ROOT>/src/hooks/useServiceWorker.ts:182:3 180 | 181 | // Update service worker > 182 | const updateServiceWorker = useCallback(() => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 183 | if (!waitingWorker) return; | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 184 | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 185 | waitingWorker.postMessage({ type: 'SKIP_WAITING' }); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 186 | }, [waitingWorker]); | ^^^^^^^^^^^^^^^^^^^^^^^ `updateServiceWorker` is declared here 187 | 188 | // Reload a aplicação quando um novo service worker assumir o controle. 189 | // Registrado uma única vez (e limpo no unmount) para não acumular listeners.",
+      "spanHash": "51a13894a9c21b651f5adbcf20b6550a0a07a247971cc7d4ee2a2c692902e626",
+      "lineHash": "3f24d8b9120d308c4740812f719aeaee928e6216b90b6836b22f78c21de5ee71",
+      "contextHash": "2e61bcf59cdb62ddbaadd6a7e4c1a50316e84f2143a7b4f105b665d8ed4e7d1a"
+    },
+    {
+      "file": "src/hooks/useServiceWorker.ts",
+      "line": 153,
+      "column": 6,
+      "endLine": 153,
+      "endColumn": 25,
+      "severity": 1,
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useEffect has a missing dependency: 'updateServiceWorker'. Either include it or remove the dependency array.",
+      "spanHash": "1689e3eec056ce80be8a693151adb7a704f35e8d51684af07f695bd946f8c30d",
+      "lineHash": "50e64374712ebb1b03c68b7d9d4afaf4b74741afe6ac345567845c7c67d82247",
+      "contextHash": "8f64be5b6b6994babad9350bd6dfba2c46e73dd49eabc7873436500dae439670"
+    },
+    {
+      "file": "src/hooks/useServiceWorker.ts",
+      "line": 182,
+      "column": 43,
+      "endLine": 186,
+      "endColumn": 4,
+      "severity": 1,
+      "ruleId": "react-hooks/preserve-manual-memoization",
+      "messageId": null,
+      "message": "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This value was memoized in source but not in compilation output. <ROOT>/src/hooks/useServiceWorker.ts:182:43 180 | 181 | // Update service worker > 182 | const updateServiceWorker = useCallback(() => { | ^^^^^^^ > 183 | if (!waitingWorker) return; | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 184 | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 185 | waitingWorker.postMessage({ type: 'SKIP_WAITING' }); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 186 | }, [waitingWorker]); | ^^^^ Could not preserve existing memoization 187 | 188 | // Reload a aplicação quando um novo service worker assumir o controle. 189 | // Registrado uma única vez (e limpo no unmount) para não acumular listeners.",
+      "spanHash": "ee23cee0f61ee1697f13539614f8ed1e969d2fb456debf54929d10d9e68751e3",
+      "lineHash": "141ca94067ce6c09bd9a09942f32cb4833b54289a0141c9438980bd9de175675",
+      "contextHash": "565f2cd12f4a9dc54177ab09d81390f5e2d0f0ba1803547fee51766f29848a9a"
+    },
+    {
       "file": "src/hooks/useWebAuthn.ts",
-      "line": 221,
+      "line": 199,
       "column": 24,
-      "endLine": 221,
+      "endLine": 199,
       "endColumn": 30,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -1539,10 +2031,38 @@
       "contextHash": "b47901263c94813ec3a94a8144bf5251a15f2f84bef12ce50edf2605dccdf662"
     },
     {
+      "file": "src/pages/AlertsPage.tsx",
+      "line": 79,
+      "column": 5,
+      "endLine": 79,
+      "endColumn": 19,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/AlertsPage.tsx:79:5 77 | // Regra desligada: o modal e estado da UI aberto em reacao a URL (?alerta=), 78 | // nao ha sistema externo para sincronizar aqui. > 79 | setDetailAlert(alertaDaUrl); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 80 | }, [alertaDaUrl]); 81 | const alertaAvisado = useRef<string | null>(null); 82 | useEffect(() => {",
+      "spanHash": "cd8fd65042f70c54f2e617fa9f2dd3df9495d589a7b44446db97cbcff2c3e1df",
+      "lineHash": "c120a143975f92f0cfdc832961837f59b3089a35fa4e41a86b6a9be697c362a4",
+      "contextHash": "bcf25bb01acd1e542823ad16de378154a3cedf124f14e386d310efeb05fa2f22"
+    },
+    {
       "file": "src/pages/AuthPage.tsx",
-      "line": 51,
+      "line": 39,
+      "column": 5,
+      "endLine": 39,
+      "endColumn": 17,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/AuthPage.tsx:39:5 37 | useEffect(() => { 38 | if (!lockoutStatus.isLocked || lockoutStatus.remainingSeconds <= 0) return; > 39 | setCountdown(lockoutStatus.remainingSeconds); | ^^^^^^^^^^^^ Avoid calling setState() directly within an effect 40 | const interval = setInterval(() => { 41 | setCountdown(prev => Math.max(prev - 1, 0)); 42 | }, 1000);",
+      "spanHash": "87788d843f46a987e5e65cad111381b15a849f3261d26b4d673fa274a8fd0a81",
+      "lineHash": "72f4d8426d6281bbf9647d8c263090a2af808501f8230b18db3e9cfeaa99cdc2",
+      "contextHash": "b688a1d1b1c48f23f9bb1fca275057dd37d8297a2aacde704a9d9b246c514182"
+    },
+    {
+      "file": "src/pages/AuthPage.tsx",
+      "line": 50,
       "column": 6,
-      "endLine": 51,
+      "endLine": 50,
       "endColumn": 55,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -1553,32 +2073,18 @@
       "contextHash": "515a665dcc019bccfe3c3c9cf23c2d7c97e5bab78a00985345c49c52fd687f88"
     },
     {
-      "file": "src/pages/JobQueuePage.tsx",
-      "line": 31,
-      "column": 14,
-      "endLine": 31,
-      "endColumn": 19,
+      "file": "src/pages/IncidentsPage.tsx",
+      "line": 72,
+      "column": 5,
+      "endLine": 72,
+      "endColumn": 23,
       "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'error' is defined but never used.",
-      "spanHash": "ca00fccfb408989eddc401062c4d1219a6aceb6b9b55412357f1790862e8f178",
-      "lineHash": "7a9b78c9d21162522e694917a89f05d73292fb75bff89f0cb933a7f3e63a983a",
-      "contextHash": "4ca55a3503ba050fcd4f490509cfa43331b84ed12ccc125e440d12e827104306"
-    },
-    {
-      "file": "src/pages/JobQueuePage.tsx",
-      "line": 43,
-      "column": 14,
-      "endLine": 43,
-      "endColumn": 19,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'error' is defined but never used.",
-      "spanHash": "ca00fccfb408989eddc401062c4d1219a6aceb6b9b55412357f1790862e8f178",
-      "lineHash": "7a9b78c9d21162522e694917a89f05d73292fb75bff89f0cb933a7f3e63a983a",
-      "contextHash": "8283c827f24829bf02dc819cb1b7550d67bd4b9e5f5b54d62b165403c320a128"
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/IncidentsPage.tsx:72:5 70 | // Regra desligada: o dialogo e estado da UI aberto em reacao a URL (?incidente=), 71 | // nao ha sistema externo para sincronizar aqui. > 72 | setEditingIncident(incidenteDaUrl); | ^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 73 | }, [incidenteDaUrl]); 74 | const incidenteNaoEncontrado = 75 | Boolean(incidenteId) && !incidenteNaLista && incidenteDoBanco === null;",
+      "spanHash": "48539d2067cadbd9e3e40b29dbd7f16753f50a9082b37acb5f6542ae3efb9668",
+      "lineHash": "6307a9372480a39608953fbf57e9d18e69e81ce2e7cd041fda0eaac0b0bf12c5",
+      "contextHash": "d3b051e2c80d61a5a104643ec08c7511daaf121626cf830e62fc90689a489891"
     },
     {
       "file": "src/pages/orders/OrderCard.tsx",
@@ -1595,10 +2101,94 @@
       "contextHash": "61e1e1ce97f4ba2c1a9f1cca49400ae9014833387041ff2c01681bf835f3bf9e"
     },
     {
+      "file": "src/pages/OrdersPage.tsx",
+      "line": 176,
+      "column": 5,
+      "endLine": 176,
+      "endColumn": 20,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/OrdersPage.tsx:176:5 174 | useEffect(() => { 175 | if (!novoAberto) return; > 176 | setNovoJaAberto(true); | ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 177 | }, [novoAberto]); 178 | const [lastUpdated, setLastUpdated] = useState<Date | null>(null); 179 |",
+      "spanHash": "43368875ed9a17bd91754ce518b0c931c93075e27de28c9df72afbbd2b22b7cb",
+      "lineHash": "922d7fa5d43a09ce8bd8bb6cbd788c1603754ad7648ad9b5bb8978625a9e8c26",
+      "contextHash": "e6513fda0a0e2282b7ad048c52f9bfaa54e825285169fc35bfb8f0ffdba91c02"
+    },
+    {
+      "file": "src/pages/OrdersPage.tsx",
+      "line": 223,
+      "column": 5,
+      "endLine": 223,
+      "endColumn": 21,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/OrdersPage.tsx:223:5 221 | useEffect(() => { 222 | if (!pedidoDaUrl) return; > 223 | setSelectedOrder(pedidoDaUrl); | ^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 224 | setDetailJaAberto(true); 225 | setDetailModalOpen(true); 226 | }, [pedidoDaUrl]);",
+      "spanHash": "86fc130cb20c4b1b8dcc4c31aa420c50d798d71da30ee6025100d84c7cb6471b",
+      "lineHash": "19925a725cd1d2578dcf08dcd404edf8963dd0de4687da669e23fe8435d1878e",
+      "contextHash": "696e302ef9fe4d63d186a89a77de43c8a197c3d8f9d4bca6262c125882713bbd"
+    },
+    {
+      "file": "src/pages/OrdersPage.tsx",
+      "line": 233,
+      "column": 5,
+      "endLine": 233,
+      "endColumn": 23,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/OrdersPage.tsx:233:5 231 | useEffect(() => { 232 | if (pedidoId) return; > 233 | setDetailModalOpen(false); | ^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 234 | setSelectedOrder(null); 235 | }, [pedidoId]); 236 |",
+      "spanHash": "f550d375558c2e5c839e8aa104db6afbdca284d445f9805e28d99e0d1047296f",
+      "lineHash": "33ecec8372f3fb3ba5e7f516332448d35830366a4f3be15850d874fb351d224a",
+      "contextHash": "385b727691013e96f83376aeee0920ad34223caaee3788758eff60d82e09cb87"
+    },
+    {
+      "file": "src/pages/OrdersPage.tsx",
+      "line": 82,
+      "column": 5,
+      "endLine": 82,
+      "endColumn": 19,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/OrdersPage.tsx:82:5 80 | // montada (estavamos em Pedidos), o campo precisa receber o termo da URL. 81 | useEffect(() => { > 82 | setSearchQuery((atual) => (atual === q ? atual : q)); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 83 | }, [q]); 84 | 85 | // Sync local search to URL with debounce",
+      "spanHash": "d3ed51444fa8aae1fabba4902ee1ff2a02f4be2b205d81a020489825299e8651",
+      "lineHash": "d36d92fb1317c8837e3c20f998c9f99f22aa16a01ca8b353a560bd4f1ee92b2b",
+      "contextHash": "6e3c30bc2b938de571e2e88eed4a3bdd30201e94aa9541f01d89b9f0f3bc815b"
+    },
+    {
+      "file": "src/pages/PerformanceDashboardPage.tsx",
+      "line": 269,
+      "column": 7,
+      "endLine": 269,
+      "endColumn": 20,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/PerformanceDashboardPage.tsx:269:7 267 | useEffect(() => { 268 | if (Object.keys(metrics).length > 0) { > 269 | setLastUpdate(new Date()); | ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 270 | } 271 | }, [metrics]); 272 |",
+      "spanHash": "24eb7c4c3e98f50bee64e32aec00aa610a64708c4dc7476e841cf78b3aecc8a4",
+      "lineHash": "ec2b00bf453fe99788b008f09ff7841babcc1f2dab849d8d7aea94295f40c1f1",
+      "contextHash": "7b035cd5ad6605507154c5cae7eee29b73e1808640abf072eb4ab970343e6102"
+    },
+    {
       "file": "src/pages/ProfilePage.tsx",
-      "line": 79,
+      "line": 78,
+      "column": 5,
+      "endLine": 78,
+      "endColumn": 19,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/ProfilePage.tsx:78:5 76 | useEffect(() => { 77 | const current = getDisplayName(user) ?? userEmail.split('@')[0]; > 78 | setDisplayName(current); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 79 | setEditName(current); 80 | }, [user?.user_metadata?.full_name, user?.user_metadata?.name, userEmail]); 81 |",
+      "spanHash": "bfbd3ffafe2e5d71c7249c4868162f212a22626b369efdc009b0b2a903fe5e06",
+      "lineHash": "d1f413903a8c8d159591fd9717856bf00397f3d1b10e96ae5b2ccf143ac5ff6f",
+      "contextHash": "281855cbadba3b28121cbe9a19a2fe3efe88bea7afef9ab9e98c6d00bd26830a"
+    },
+    {
+      "file": "src/pages/ProfilePage.tsx",
+      "line": 80,
       "column": 6,
-      "endLine": 79,
+      "endLine": 80,
       "endColumn": 76,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -1609,18 +2199,32 @@
       "contextHash": "9a2e185bc300793ded22b91348343c94af3ac436f2006d9e7040ca1ca2dd86aa"
     },
     {
-      "file": "src/pages/reports/useReportData.ts",
-      "line": 191,
-      "column": 43,
-      "endLine": 191,
-      "endColumn": 51,
+      "file": "src/pages/RateLimitDashboardPage.tsx",
+      "line": 77,
+      "column": 18,
+      "endLine": 77,
+      "endColumn": 28,
       "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
+      "ruleId": "react-hooks/purity",
       "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'fetchReportData'. Either include it or remove the dependency array.",
-      "spanHash": "e07ca3ea5b47c7ce6c7783bc15e1ff06828c011d289149e25bfddf16ad879430",
-      "lineHash": "696c5c82095d7dfb2404936b1d381a95d3b8c464caec336d7901aa7393af5147",
-      "contextHash": "fb6dcf99a86a93fbf4cb903d95204ff9712a8d022634a3223505495efc6bb135"
+      "message": "Error: Cannot call impure function during render `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/pages/RateLimitDashboardPage.tsx:77:18 75 | const expiresAt = blockData.isPermanent 76 | ? undefined > 77 | : new Date(Date.now() + parseDuration(blockData.duration)).toISOString(); | ^^^^^^^^^^ Cannot call impure function 78 | 79 | blockIP({ 80 | ipAddress: blockData.ip,",
+      "spanHash": "d8171d118e19556010680eb7b3001365c6aed91869027eb5edd26dca0c6c2609",
+      "lineHash": "7352a1f1e4d23daf3c84fcd3ff9490e9393b975de09c84e7772910e5495555fe",
+      "contextHash": "f2383a67cc4b75ee411e4104ade0fe313cc7b1d6ed0bfe7c63708aba04a3d491"
+    },
+    {
+      "file": "src/pages/reports/useReportData.ts",
+      "line": 201,
+      "column": 21,
+      "endLine": 201,
+      "endColumn": 36,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/reports/useReportData.ts:201:21 199 | }, [period]); 200 | > 201 | useEffect(() => { fetchReportData(); }, [fetchReportData]); | ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 202 | 203 | return { loading, refreshing, erro, stats, dailyStats, driverPerformance, vehicleDistribution, statusDistribution, fetchReportData }; 204 | }",
+      "spanHash": "bc7c10a44314d5f70cc541bc577eab9553039cde1c31a3337774c9be30ff49d0",
+      "lineHash": "bcd8fc2883b36e1f12b1c129ca2c0ecafc603add1dd44678d0438b4d30865237",
+      "contextHash": "b63357999bc8e099287e8512caa8516b6e6074732382d09fa58fabf5fb9095fd"
     },
     {
       "file": "src/pages/RiskRulesPage.dialogs.tsx",
@@ -1638,9 +2242,9 @@
     },
     {
       "file": "src/pages/RiskRulesPage.dialogs.tsx",
-      "line": 39,
+      "line": 49,
       "column": 14,
-      "endLine": 39,
+      "endLine": 49,
       "endColumn": 30,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1652,9 +2256,9 @@
     },
     {
       "file": "src/pages/RiskRulesPage.dialogs.tsx",
-      "line": 41,
+      "line": 51,
       "column": 14,
-      "endLine": 41,
+      "endLine": 51,
       "endColumn": 30,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1666,9 +2270,9 @@
     },
     {
       "file": "src/pages/RiskRulesPage.dialogs.tsx",
-      "line": 49,
+      "line": 59,
       "column": 14,
-      "endLine": 49,
+      "endLine": 59,
       "endColumn": 27,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1680,9 +2284,9 @@
     },
     {
       "file": "src/pages/RiskRulesPage.dialogs.tsx",
-      "line": 52,
+      "line": 62,
       "column": 14,
-      "endLine": 52,
+      "endLine": 62,
       "endColumn": 30,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1694,9 +2298,9 @@
     },
     {
       "file": "src/pages/WebhooksPage.tsx",
-      "line": 76,
+      "line": 77,
       "column": 14,
-      "endLine": 76,
+      "endLine": 77,
       "endColumn": 17,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -1708,9 +2312,9 @@
     },
     {
       "file": "src/pages/WebhooksPage.tsx",
-      "line": 85,
+      "line": 86,
       "column": 14,
-      "endLine": 85,
+      "endLine": 86,
       "endColumn": 17,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -1722,9 +2326,9 @@
     },
     {
       "file": "src/pages/WebhooksPage.tsx",
-      "line": 96,
+      "line": 97,
       "column": 14,
-      "endLine": 96,
+      "endLine": 97,
       "endColumn": 17,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -1733,6 +2337,20 @@
       "spanHash": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f",
       "lineHash": "e1be4fdef0777b6419a857a596ee0e6d60ee93858aea1ea66fe44ad2252f708e",
       "contextHash": "c1d6a0d0f62f3c9c5bf2f9907a1fdcc8c5f62c0f6e2baa5fcb32e28da9997d44"
+    },
+    {
+      "file": "src/utils/webVitals.ts",
+      "line": 197,
+      "column": 5,
+      "endLine": 197,
+      "endColumn": 15,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/utils/webVitals.ts:197:5 195 | 196 | // Get any metrics that were already collected > 197 | setMetrics(getStoredMetrics()); | ^^^^^^^^^^ Avoid calling setState() directly within an effect 198 | 199 | return () => { 200 | window.removeEventListener('web-vitals', handleVitals as EventListener);",
+      "spanHash": "80202e8ed099a68443cb8824db77d89daa72d2c88efed084cc38205e33f3325a",
+      "lineHash": "25d959f87c04d85748765510e4d5d4195e0a2024c859ce1fc586c604c14e039c",
+      "contextHash": "52ff968539fd7c19e3e4755fa0b890f24f4dc36b1c0ee6787c8abe5b8d5e2527"
     }
   ]
 }
