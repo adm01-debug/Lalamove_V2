@@ -18,6 +18,12 @@ describe('navegacao escala com fonte ampliada (UX-111)', () => {
     expect(fonte).not.toMatch(/justify-between h-14 md:h-16/);
   });
 
+  it('o titulo do cabecalho quebra linha em vez de truncar', () => {
+    const fonte = ler('components/layout/Header.tsx');
+    expect(fonte).toContain('break-words leading-tight');
+    expect(fonte).not.toMatch(/font-bold text-foreground truncate/);
+  });
+
   it('a barra inferior usa min-h em vez de altura fixa', () => {
     const fonte = ler('components/layout/MobileBottomNav.tsx');
     expect(fonte).toContain('min-h-16');
