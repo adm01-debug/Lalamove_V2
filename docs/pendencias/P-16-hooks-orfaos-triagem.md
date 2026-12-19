@@ -1,6 +1,6 @@
 # P-16 · Hooks orfaos: o que foi wireado e o que fica adiado
 
-**Status:** PARCIAL (2026-11-21) — 3 de 51 hooks orfaos resolvidos (PR #125); 1 adiado por decisao de produto; 1 coberto pela PR #119; 46 declarados como descartados/adiados com motivo.
+**Status:** PARCIAL (2026-11-21) — 3 de 51 hooks orfaos resolvidos (PR #125); 1 adiado por decisao de produto; 1 coberto pela PR #119 (já na main); 46 declarados como descartados/adiados com motivo.
 **Origem:** varredura de codigo morto pedida pelo dono ("recuperar todo trabalho de agentes de IA, nunca perder trabalho parcial").
 
 ## Metodo
@@ -15,7 +15,7 @@ Script PowerShell extraiu todos os `export function use*` de `src/hooks/*` e tes
 | `useAuthLogs` | `ProfilePage.tsx` (Total de Logins, falhas) | Substitui os numeros hardcoded `142` e o status fixo `Ativo`. |
 | `useUserDevices` | `ProfilePage.tsx`, nova secao Dispositivos | Fecha a feature pela metade: `user_devices` ja tinha dados e detector de dispositivo novo ativo, mas nenhuma tela de gestao. |
 
-## Coberto por outra PR aberta (nao tocar)
+## Coberto pela PR #119 (já na main)
 
 - `useCreateAlertConfiguration` / `useDeleteAlertConfiguration` / `useUpdateAlertConfiguration` — **já wireados na `main`** em `src/pages/AlertConfigurationsPage.tsx:3` (import) e `:56` (uso), recuperados pela PR #256 (`1e2d9ce`); o card da tela é `src/pages/alert-configurations/AlertConfigCard.tsx:96-97`.
 
