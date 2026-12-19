@@ -751,7 +751,7 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 11
+   "testes": 17
   },
   {
    "nome": "get-mapbox-token",

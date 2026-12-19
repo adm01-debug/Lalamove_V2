@@ -14,11 +14,11 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 623,
+ "total": 624,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 39,
-  "edge (deno)": 163,
+  "edge (deno)": 164,
   "guard (node --test)": 47,
   "unit (vitest)": 356
  },
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 166
+   "arquivos": 167
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4801,6 +4801,15 @@
    "casos": 15
   },
   {
+   "arquivo": "supabase/functions/geo-gateway/mapbox.fixtures.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 135,
+   "testa": [
+    "supabase/functions/geo-gateway/providers/mapbox.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/geo-gateway/mapbox.test.ts",
    "tipo": "edge (deno)",
    "linhas": 358,
@@ -6091,7 +6100,7 @@
   "supabase/functions/geo-gateway/metering.ts": 2,
   "supabase/functions/geo-gateway/polyline.ts": 3,
   "supabase/functions/geo-gateway/providers/google.ts": 1,
-  "supabase/functions/geo-gateway/providers/mapbox.ts": 1,
+  "supabase/functions/geo-gateway/providers/mapbox.ts": 2,
   "supabase/functions/geo-gateway/providers/types.ts": 3,
   "supabase/functions/geo-gateway/rate-limit.ts": 1,
   "supabase/functions/geo-gateway/resolver.ts": 2,

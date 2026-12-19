@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (272)",
-   "supabase/functions/<edge> (166)",
+   "supabase/functions/<edge> (167)",
    "co-localizado (*.test) (73)"
   ],
   "edge_functions": "supabase/functions",
@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
+   "test(geo): grava fixtures do Mapbox (busca, rota, matriz, mapa) e testa replay no provider (item 241) (#1603)",
    "test(lalamove-api): extrai a montagem do corpo de cotacao/pedido para modulo puro e testa byte a byte (item 123) (#1602)",
    "docs(auditoria): fecha itens 176, 188, 194 e 196 no CSV de pendencias (#1601)",
    "docs(auditoria): fecha itens 651, 652 e 255 com evidencia dos testes E2E e do tempo real (#1599)",
-   "test(e2e): cobre retomada do rascunho do novo pedido apos recarregar (item 651) (#1597)",
-   "perf(pedidos): tempo real no lugar do polling de 30 s e fallback de 5 min (item 255) (#1593)"
+   "test(e2e): cobre retomada do rascunho do novo pedido apos recarregar (item 651) (#1597)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

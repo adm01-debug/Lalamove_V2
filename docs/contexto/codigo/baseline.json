@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "318cef3d093e2b4c1f6149f5e95fac1a23db206c",
+  "commit": "0c2b266eb3701904ed13b4b1c79e207b9cc358ce",
   "branch": "main",
-  "data_commit": "2026-12-19T02:48:55-03:00",
+  "data_commit": "2026-12-19T02:59:01-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "0c2b266",
+    "data": "2026-12-19",
+    "assunto": "test(geo): grava fixtures do Mapbox (busca, rota, matriz, mapa) e testa replay no provider (item 241) (#1603)"
+   },
    {
     "sha": "318cef3",
     "data": "2026-12-19",
@@ -126,14 +131,9 @@
     "sha": "d904549",
     "data": "2026-12-18",
     "assunto": "feat(navegacao): suite tablet deterministica e regressao visual de cabecalho e menu (itens 676 e 679) (#1572)"
-   },
-   {
-    "sha": "21fe3ad",
-    "data": "2026-12-18",
-    "assunto": "feat(navegacao): contrato de URL no Voltar (overlay push, filtro replace, wizard ?novo=1) (#1571)"
    }
   ],
-  "arquivos_mudados_7d": 2234,
+  "arquivos_mudados_7d": 2240,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 131
+    "mudancas": 130
    },
    {
     "pasta": "src/components/orders",
@@ -192,8 +192,8 @@
     "mudancas": 34
    },
    {
-    "pasta": "supabase/functions/zapp-callback",
-    "mudancas": 28
+    "pasta": "supabase/functions/geo-gateway",
+    "mudancas": 31
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "src/components/layout/Sidebar.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2203,
-  "arquivos_codigo": 1545,
-  "linhas_codigo": 225846,
+  "arquivos_total": 2209,
+  "arquivos_codigo": 1546,
+  "linhas_codigo": 225981,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 623,
+  "testes": 624,
   "workflows": 9,
   "scripts": 125,
   "docs_md": 155
@@ -599,8 +599,8 @@
    "linhas": 817
   },
   "supabase/functions": {
-   "arquivos": 341,
-   "linhas": 55020
+   "arquivos": 342,
+   "linhas": 55155
   },
   "tailwind.config.ts": {
    "arquivos": 1,
