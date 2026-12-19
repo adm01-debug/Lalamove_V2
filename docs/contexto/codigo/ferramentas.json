@@ -8,7 +8,7 @@
    "Markdown (157)",
    "JavaScript (151)",
    "JSON (54)",
-   "YAML (14)",
+   "YAML (15)",
    "Shell (10)",
    "Python (7)"
   ],
@@ -221,14 +221,20 @@
     "scripts/ci/check-test-inventory.mjs",
     "scripts/ci/check-workflow-pins-resolvem.mjs",
     "scripts/ci/check-workflow-pins.mjs",
+    "scripts/ci/commit-msg-lint.mjs",
     "scripts/ci/contrato-zapp.mjs",
     "scripts/ci/gerar-matriz-edge-tabela.mjs",
     "scripts/ci/github-settings-guard.mjs",
     "scripts/ci/implicit-any-ratchet.mjs",
     "scripts/ci/lint-ratchet.mjs",
     "scripts/ci/redigir-relatorio.mjs",
+    "scripts/ci/render-workflow-docs.mjs",
     "scripts/ci/typecheck-ratchet.mjs",
+    "scripts/ci/vercel-env-baseline.mjs",
     "scripts/ci/workflow-invariants.mjs",
+    "scripts/db-audit/check-migration-drift.mjs",
+    "scripts/db-audit/check-realtime-subscriptions.mjs",
+    "scripts/db-audit/supabase-usage-guard.mjs",
     "scripts/inventario/gerar-rotas.mjs"
    ],
    "npm_scripts": [
@@ -268,6 +274,7 @@
     "codigo",
     "banco",
     "regras",
+    "tipos",
     "publicar"
    ],
    "permissoes": [
@@ -275,6 +282,7 @@
    ],
    "scripts_usados": [
     "scripts/ai-context/gerar.mjs",
+    "scripts/ci/check-tipos-vs-banco.mjs",
     "scripts/regras_negocio/generate.py",
     "scripts/regras_negocio/indice.py",
     "scripts/regras_negocio/test_generate.py",
@@ -394,6 +402,33 @@
     "actions/setup-node",
     "actions/upload-artifact",
     "peter-evans/create-pull-request"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/kpi-actions.yml",
+   "nome": "KPI do GitHub Actions (semanal)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "23 8 * * 1"
+   ],
+   "branches": [],
+   "jobs": [
+    "kpi"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/actions-kpi.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
    ]
   },
   {

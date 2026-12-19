@@ -584,11 +584,11 @@
   {
    "arquivo": "scripts/ci/contrato-zapp.unit.mjs",
    "tipo": "guard (node --test)",
-   "linhas": 192,
+   "linhas": 232,
    "testa": [
     "scripts/ci/contrato-zapp.mjs"
    ],
-   "casos": 10
+   "casos": 14
   },
   {
    "arquivo": "scripts/ci/fila-merge.unit.mjs",
@@ -4247,7 +4247,7 @@
   {
    "arquivo": "supabase/functions/_shared/channels/zapp.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 605,
+   "linhas": 611,
    "testa": [
     "supabase/functions/_shared/channels/zapp.ts",
     "supabase/functions/_shared/phone.ts"

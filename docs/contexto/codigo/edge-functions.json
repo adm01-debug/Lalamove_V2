@@ -1927,7 +1927,7 @@
    "servico": null,
    "entrada": "supabase/functions/zapp-callback/index.ts",
    "arquivos": 5,
-   "linhas": 1491,
+   "linhas": 1500,
    "verify_jwt": false,
    "metodos": [
     "GET",

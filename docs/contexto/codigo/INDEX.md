@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `7e550ebed2622889316ee7cd9cbf113d06f64a5c` (2026-12-19T09:18:13-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `37608f55f0d5c43bd64e9cc94ade1ec8756ac27a` (2026-12-19T09:18:52-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1412), SQL (362), Markdown (157), JavaScript (151), JSON (54), YAML (14), Shell (10), Python (7)
+- linguagens: TypeScript (1412), SQL (362), Markdown (157), JavaScript (151), JSON (54), YAML (15), Shell (10), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2229 |
+| arquivos_total | 2230 |
 | arquivos_codigo | 1562 |
-| linhas_codigo | 228058 |
+| linhas_codigo | 228161 |
 | rotas | 57 |
 | rotas_protegidas | 46 |
 | rotas_com_mfa | 17 |
@@ -50,7 +50,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | migrations | 340 |
 | cron_jobs | 37 |
 | testes | 631 |
-| workflows | 9 |
+| workflows | 10 |
 | scripts | 129 |
 | docs_md | 157 |
 
@@ -328,12 +328,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14536 nós · 33484 arestas · 979 comunidades · grafo do commit `7e550ebe`
-- comunidades maiores: cn (224), contract.ts (202), lucide-react (159), vitest (154), @tanstack/react-query (147), send-notification/index.ts (139), react (137), lalamove-api/index.ts (135), App.tsx (130), NewOrderDialog (129), Order (129), ref_node_fs (114)
+- 14543 nós · 33498 arestas · 971 comunidades · grafo do commit `37608f55`
+- comunidades maiores: cn (224), vitest (214), lucide-react (204), geo-gateway/index.ts (175), types/index.ts (161), send-notification/index.ts (144), Sidebar.tsx (134), sonner (131), lalamove-api/index.ts (131), client.ts (125), ref_node_url (123), ref_node_fs (123)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (175)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (177)
 - inventario/estado/rotas.json (43)
 - supabase/functions/lalamove-api/index.ts (22)
 - supabase/migrations-ledger.txt (22)
@@ -342,12 +342,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - src/components/layout/Header.tsx (11)
 - src/components/layout/MobileBottomNav.tsx (11)
 - src/components/ui/smart-breadcrumbs.tsx (11)
+- docs/agentes/github-ci.md (10)
 - src/routes/route-config.ts (10)
 - supabase/functions/lalamove-uapi/index.ts (10)
+- .github/workflows/ci.yml (9)
 - src/components/layout/MobileSidebar.tsx (9)
-- docs/agentes/github-ci.md (8)
 - docs/ci/MATRIZ_EDGE_TABELA.md (8)
-- src/App.tsx (8)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -357,6 +357,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `deploy-edges.yml` — Deploy Edge Functions (push, workflow_dispatch)
 - `e2e-autenticado.yml` — E2E autenticado por papel (push, workflow_dispatch)
 - `inventario-estado-semanal.yml` — Inventário do estado real (semanal) (schedule, workflow_dispatch; cron 37 9 * * 1)
+- `kpi-actions.yml` — KPI do GitHub Actions (semanal) (schedule, workflow_dispatch; cron 23 8 * * 1)
 - `migrations-pendentes.yml` — Migrations pendentes (aviso no merge) (push, workflow_dispatch)
 - `restore-drill.yml` — Restore drill mensal (schedule, workflow_dispatch; cron 47 5 1 * *)
 
@@ -439,6 +440,10 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-19 `37608f5` feat(zapp): header X-Api-Version enviado, aceito e travado no contrato (item 689) (#1588)
+- 2026-12-19 `d8276c0` ci(workflows): liga os guardas offline e o KPI semanal do Actions (item 870) (#1582)
+- 2026-12-19 `0e3a8be` ci(deno): contract-tests roda cada teste uma vez e no Deno 2 (item 875) (#1577)
+- 2026-12-19 `bd6e439` chore(ci): o check tipos x banco passa a rodar no workflow de contexto (item 785) (#1408)
 - 2026-12-19 `7e550eb` chore(migrations): aposenta duplicata 20250102000001_saved_filters (item 703 / AT-21) (#1620)
 - 2026-12-19 `bdce65b` docs(inventario): fecha itens 118 e 869 com evidencia (etapa 153 e guarda da CI) (#1643)
 - 2026-12-19 `7607241` docs(planos): data status do plano frontend em 184/190 e ordena a tabela (item 75) (#1639)
@@ -450,10 +455,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-19 `c8bd428` docs(cron): CRON_JOBS.md reflete os 28 jobs reais de producao (item 53) (#1626)
 - 2026-12-19 `1a7bb5e` docs(msg): registra inventario de telefones de motorista em producao (item 516) (#1625)
 - 2026-12-19 `57f3b0f` fix(pwa): acorda a aba no Background Sync e remove handler push morto (item 80) (#1624)
-- 2026-12-19 `3b84c08` feat(api): gera OpenAPI 3.1 das Edge Functions a partir do CONTRACT_REGISTRY (item 701) (#1623)
-- 2026-12-19 `1d2a7e8` fix(ux): cabecalho sem colapso do titulo e idioma completo so acima de 1700px (item 494) (#1621)
-- 2026-12-19 `c9a8a5c` feat(ci): matriz edge x tabela passa a listar RPCs, from em variavel e SQL cru (item 711) (#1622)
-- 2026-12-19 `69589dc` feat(ci): gravar kpi.json por arquivo de workflow (item 710) (#1619)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

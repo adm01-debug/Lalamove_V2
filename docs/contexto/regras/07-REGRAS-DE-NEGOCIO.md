@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7e550ebed2` · branch `main` · 2026-12-19 12:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `37608f55f0` · branch `main` · 2026-12-19 12:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2041,6 +2041,7 @@ _nenhum item encontrado_
 | `RISK_CRITICAL_FROM` | `7.5` | `supabase/functions/_shared/risk.ts` |
 | `VERSAO_PADRAO` | `'5.79.1'` | `supabase/functions/_shared/uapiVersion.ts` |
 | `DEFAULT_TIMEOUT_MS` | `10` | `supabase/functions/_shared/channels/sms.ts` |
+| `API_VERSION` | `"1"` | `supabase/functions/_shared/channels/zapp.ts` |
 | `DEFAULT_TIMEOUT_MS` | `15` | `supabase/functions/_shared/channels/zapp.ts` |
 | `DEFAULT_TTL_MINUTES` | `30` | `supabase/functions/_shared/channels/zapp.ts` |
 | `MULTI_STOP_MIN` | `3` | `supabase/functions/_shared/messaging/auto-notices.ts` |
@@ -2149,6 +2150,7 @@ _nenhum item encontrado_
 | `MAX_BODY_BYTES` | `4096` | `supabase/functions/web-vitals/payload.ts` |
 | `LIMITE_POR_IP` | `60` | `supabase/functions/web-vitals/payload.ts` |
 | `JANELA_LIMITE_MS` | `60` | `supabase/functions/web-vitals/payload.ts` |
+| `API_VERSION` | `1` | `supabase/functions/zapp-callback/index.ts` |
 | `REPLY_COLUMNS` | `"id,status,order_id,driver_id,stop_id,event,metadata"` | `supabase/functions/zapp-callback/ledger.ts` |
 | `PREVIEW_MAX` | `280` | `supabase/functions/zapp-callback/payload.ts` |
 | `REPLAY_WINDOW_SECONDS` | `5` | `supabase/functions/zapp-callback/security.ts` |

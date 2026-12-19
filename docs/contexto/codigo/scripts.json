@@ -87,7 +87,9 @@
     "JANELA_DIAS"
    ],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "kpi-actions.yml"
+   ],
    "solto_na_raiz_de_scripts": false,
    "orfao": false
   },
@@ -383,7 +385,9 @@
     "SUPABASE_DB_URL"
    ],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "contexto.yml"
+   ],
    "solto_na_raiz_de_scripts": false,
    "orfao": false
   },
@@ -422,7 +426,9 @@
    "linhas": 109,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "solto_na_raiz_de_scripts": false,
    "orfao": false
   },
@@ -430,7 +436,7 @@
    "arquivo": "scripts/ci/contrato-zapp.mjs",
    "pasta": "scripts/ci",
    "descricao": "* Etapa 19 do plano de mensageria: o contrato Zapp <-> Lalamove e UM documento",
-   "linhas": 186,
+   "linhas": 223,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -582,7 +588,9 @@
    "linhas": 253,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "solto_na_raiz_de_scripts": false,
    "orfao": false
   },
@@ -606,7 +614,9 @@
    "linhas": 89,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "solto_na_raiz_de_scripts": false,
    "orfao": false
   },
@@ -719,7 +729,9 @@
     "PSQL_BIN"
    ],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "solto_na_raiz_de_scripts": false,
    "orfao": false
   },
@@ -730,7 +742,9 @@
    "linhas": 338,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "solto_na_raiz_de_scripts": false,
    "orfao": false
   },
@@ -893,7 +907,9 @@
    "linhas": 421,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "solto_na_raiz_de_scripts": false,
    "orfao": false
   },

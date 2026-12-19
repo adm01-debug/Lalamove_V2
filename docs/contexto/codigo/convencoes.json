@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
-   "chore(migrations): aposenta duplicata 20250102000001_saved_filters (item 703 / AT-21) (#1620)",
-   "docs(inventario): fecha itens 118 e 869 com evidencia (etapa 153 e guarda da CI) (#1643)",
-   "docs(planos): data status do plano frontend em 184/190 e ordena a tabela (item 75) (#1639)",
-   "chore(docs): registra preco oficial Mapbox e PR #1635 no item 50 do itens.csv (#1636)",
-   "chore(docs): fecha evidencia dos itens 178/249/254 e classifica 246/599 no itens.csv (#1634)"
+   "feat(zapp): header X-Api-Version enviado, aceito e travado no contrato (item 689) (#1588)",
+   "ci(workflows): liga os guardas offline e o KPI semanal do Actions (item 870) (#1582)",
+   "ci(deno): contract-tests roda cada teste uma vez e no Deno 2 (item 875) (#1577)",
+   "chore(ci): o check tipos x banco passa a rodar no workflow de contexto (item 785) (#1408)",
+   "chore(migrations): aposenta duplicata 20250102000001_saved_filters (item 703 / AT-21) (#1620)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

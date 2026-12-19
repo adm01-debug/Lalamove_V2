@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "7e550ebed2622889316ee7cd9cbf113d06f64a5c",
+  "commit": "37608f55f0d5c43bd64e9cc94ade1ec8756ac27a",
   "branch": "main",
-  "data_commit": "2026-12-19T09:18:13-03:00",
+  "data_commit": "2026-12-19T09:18:52-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "37608f5",
+    "data": "2026-12-19",
+    "assunto": "feat(zapp): header X-Api-Version enviado, aceito e travado no contrato (item 689) (#1588)"
+   },
+   {
+    "sha": "d8276c0",
+    "data": "2026-12-19",
+    "assunto": "ci(workflows): liga os guardas offline e o KPI semanal do Actions (item 870) (#1582)"
+   },
+   {
+    "sha": "0e3a8be",
+    "data": "2026-12-19",
+    "assunto": "ci(deno): contract-tests roda cada teste uma vez e no Deno 2 (item 875) (#1577)"
+   },
+   {
+    "sha": "bd6e439",
+    "data": "2026-12-19",
+    "assunto": "chore(ci): o check tipos x banco passa a rodar no workflow de contexto (item 785) (#1408)"
+   },
    {
     "sha": "7e550eb",
     "data": "2026-12-19",
@@ -111,33 +131,13 @@
     "sha": "7720e68",
     "data": "2026-12-19",
     "assunto": "fix(lint): zera eslint-disable em src e corrige as 4 causas reais (#1610)"
-   },
-   {
-    "sha": "075b64e",
-    "data": "2026-12-19",
-    "assunto": "fix(lint): zera eslint-disable em src e corrige as 4 causas reais (#1610)"
-   },
-   {
-    "sha": "1c588c3",
-    "data": "2026-12-19",
-    "assunto": "feat(qa): adiciona cenarios de carga k6 para lalamove-gateway e geo-gateway (#1612)"
-   },
-   {
-    "sha": "1d23345",
-    "data": "2026-12-19",
-    "assunto": "docs(auditoria): fecha itens 596 (eslint-disable) e 809 (duplicata do 805) no CSV (#1611)"
-   },
-   {
-    "sha": "c6cbcc9",
-    "data": "2026-12-19",
-    "assunto": "docs(auditoria): fecha item 598 no CSV de pendencias (#1609)"
    }
   ],
-  "arquivos_mudados_7d": 2260,
+  "arquivos_mudados_7d": 2261,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 192
+    "mudancas": 194
    },
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 149
+    "mudancas": 151
    },
    {
     "pasta": "src/components/layout",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 175
+    "mudancas": 177
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -234,6 +234,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "docs/agentes/github-ci.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/routes/route-config.ts",
     "mudancas": 10
    },
@@ -242,12 +246,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/layout/MobileSidebar.tsx",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 9
    },
    {
-    "arquivo": "docs/agentes/github-ci.md",
-    "mudancas": 8
+    "arquivo": "src/components/layout/MobileSidebar.tsx",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
@@ -264,10 +268,6 @@
    {
     "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/evaluate-driver/index.ts",
@@ -294,8 +294,8 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/dashboard/BatchActionsToolbar.tsx",
-    "mudancas": 5
+    "arquivo": "supabase/functions/zapp-callback/index.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2229,
+  "arquivos_total": 2230,
   "arquivos_codigo": 1562,
-  "linhas_codigo": 228058,
+  "linhas_codigo": 228161,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -325,7 +325,7 @@
   "migrations": 340,
   "cron_jobs": 37,
   "testes": 631,
-  "workflows": 9,
+  "workflows": 10,
   "scripts": 129,
   "docs_md": 157
  },
@@ -488,7 +488,7 @@
   },
   "scripts/ci": {
    "arquivos": 83,
-   "linhas": 14213
+   "linhas": 14290
   },
   "scripts/contratos": {
    "arquivos": 2,
@@ -604,7 +604,7 @@
   },
   "supabase/functions": {
    "arquivos": 346,
-   "linhas": 55794
+   "linhas": 55820
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -678,7 +678,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/channels/zapp.ts",
-   "linhas": 659
+   "linhas": 670
   },
   {
    "arquivo": "src/services/drivers.ts",

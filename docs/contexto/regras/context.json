@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7e550ebed2622889316ee7cd9cbf113d06f64a5c",
+  "sha": "37608f55f0d5c43bd64e9cc94ade1ec8756ac27a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 12:18 UTC",
-  "files_total": 2194,
+  "generated_at": "2026-12-19 12:19 UTC",
+  "files_total": 2195,
   "code_files": 1924,
-  "code_lines": 260713
+  "code_lines": 260816
  },
  "version": "1.3.2",
- "facts_hash": "47e30cd519f67d8f",
+ "facts_hash": "38c66c5b0300ec2d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -186,6 +186,14 @@
    {
     "file": ".github/workflows/inventario-estado-semanal.yml",
     "name": "Inventário do estado real (semanal)",
+    "triggers": [
+     "schedule",
+     "workflow_dispatch"
+    ]
+   },
+   {
+    "file": ".github/workflows/kpi-actions.yml",
+    "name": "KPI do GitHub Actions (semanal)",
     "triggers": [
      "schedule",
      "workflow_dispatch"
@@ -22206,6 +22214,11 @@
    },
    {
     "kind": "GitHub Actions cron",
+    "detail": "23 8 * * 1",
+    "file": ".github/workflows/kpi-actions.yml"
+   },
+   {
+    "kind": "GitHub Actions cron",
     "detail": "47 5 1 * *",
     "file": ".github/workflows/restore-drill.yml"
    }
@@ -23822,7 +23835,7 @@
   {
    "module": "scripts",
    "files": 185,
-   "lines": 37897,
+   "lines": 37974,
    "tables": [
     "a",
     "active_tracking",
@@ -23883,7 +23896,7 @@
     "check-workflow-pins-resolvem.mjs: resolverExecutavel, coletarPins, commitDaTag, verificarPins",
     "check-workflow-pins.mjs: TOOLCHAIN_PATH, TOOLCHAIN_KEYS, findMutableActionRefs, findUnauthorizedActionOwners, findUnpinnedImages, loadToolchain",
     "commit-msg-lint.mjs: TIPOS, SUBJECT_MIN_LENGTH, cabecalhoDaMensagem, validarMensagem, main",
-    "contrato-zapp.mjs: CONTRATO_PATH, PAYLOAD_PATH, CANAIS_PATH, CONTRATO_SHA256, SENTINELA_SEM_PIN, parseEventosDoYaml",
+    "contrato-zapp.mjs: CONTRATO_PATH, PAYLOAD_PATH, CANAIS_PATH, CALLBACK_PATH, CONTRATO_SHA256, SENTINELA_SEM_PIN",
     "contrato-zapp.unit.mjs: PROVIDER_STATUSES, ERROR_CODE_ACTIONS",
     "fila-merge.mjs: resolverExecutavel, checksObrigatorios, estadoDoCheck, nomesParaConferir, classificar, decidir",
     "gerar-esquemas-contrato.mjs: gerar",
@@ -25120,7 +25133,7 @@
   {
    "module": "supabase/functions",
    "files": 346,
-   "lines": 55794,
+   "lines": 55820,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -38678,6 +38691,11 @@
    },
    {
     "file": "supabase/functions/_shared/channels/zapp.ts",
+    "name": "API_VERSION",
+    "value": "\"1\""
+   },
+   {
+    "file": "supabase/functions/_shared/channels/zapp.ts",
     "name": "DEFAULT_TIMEOUT_MS",
     "value": "15"
    },
@@ -39215,6 +39233,11 @@
     "file": "supabase/functions/web-vitals/payload.ts",
     "name": "JANELA_LIMITE_MS",
     "value": "60"
+   },
+   {
+    "file": "supabase/functions/zapp-callback/index.ts",
+    "name": "API_VERSION",
+    "value": "1"
    },
    {
     "file": "supabase/functions/zapp-callback/ledger.ts",
@@ -80975,11 +80998,12 @@
   },
   "scripts/ci/contrato-zapp.mjs": {
    "path": "scripts/ci/contrato-zapp.mjs",
-   "lines": 186,
+   "lines": 223,
    "exports": [
     "const CONTRATO_PATH",
     "const PAYLOAD_PATH",
     "const CANAIS_PATH",
+    "const CALLBACK_PATH",
     "const CONTRATO_SHA256",
     "const SENTINELA_SEM_PIN",
     "function parseEventosDoYaml",
@@ -80987,6 +81011,9 @@
     "function parseMapaDoYaml",
     "function parseConstantesDoPayload",
     "function parseMapaDeStatusHttp",
+    "function parseVersaoDoYaml",
+    "function parseVersaoDoCanal",
+    "function parseVersaoDoCallback",
     "function sha256",
     "function compararContrato"
    ],
@@ -80994,6 +81021,14 @@
     {
      "name": "SENTINELA_SEM_PIN",
      "value": "'__HASH__'"
+    },
+    {
+     "name": "API_VERSION",
+     "value": "\"1\""
+    },
+    {
+     "name": "API_VERSION",
+     "value": "1"
     }
    ],
    "rule_comments": [
@@ -81003,7 +81038,7 @@
   },
   "scripts/ci/contrato-zapp.unit.mjs": {
    "path": "scripts/ci/contrato-zapp.unit.mjs",
-   "lines": 192,
+   "lines": 232,
    "exports": [
     "const PROVIDER_STATUSES",
     "const ERROR_CODE_ACTIONS"
@@ -81023,8 +81058,20 @@
    ],
    "params": [
     {
+     "name": "API_VERSION",
+     "value": "\"1\""
+    },
+    {
      "name": "ENVELOPE",
      "value": "'              required: [event, data]\\n'"
+    },
+    {
+     "name": "API_VERSION",
+     "value": "2"
+    },
+    {
+     "name": "API_VERSION",
+     "value": "1"
     }
    ]
   },
@@ -107812,7 +107859,7 @@
   },
   "supabase/functions/_shared/channels/zapp.test.ts": {
    "path": "supabase/functions/_shared/channels/zapp.test.ts",
-   "lines": 605,
+   "lines": 611,
    "is_test": true,
    "errors": [
     ");\n});\n\nDeno.test("
@@ -107859,7 +107906,7 @@
   },
   "supabase/functions/_shared/channels/zapp.ts": {
    "path": "supabase/functions/_shared/channels/zapp.ts",
-   "lines": 659,
+   "lines": 670,
    "exports": [
     "type ErrorAction",
     "const ERROR_CODE_ACTIONS",
@@ -107868,6 +107915,7 @@
     "interface TextChannelResult",
     "interface TextChannel",
     "interface ZappConfig",
+    "const API_VERSION",
     "function normalizeZappNumber",
     "function normalizeZappGroupId",
     "function normalizeZappDestination",
@@ -107895,6 +107943,10 @@
     }
    ],
    "params": [
+    {
+     "name": "API_VERSION",
+     "value": "\"1\""
+    },
     {
      "name": "DEFAULT_TIMEOUT_MS",
      "value": "15"
@@ -116891,7 +116943,10 @@
   },
   "supabase/functions/zapp-callback/index.ts": {
    "path": "supabase/functions/zapp-callback/index.ts",
-   "lines": 177,
+   "lines": 186,
+   "exports": [
+    "const API_VERSION"
+   ],
    "tables": [
     {
      "table": "notification_messages",
@@ -116925,6 +116980,12 @@
     "SUPABASE_URL",
     "ZAPP_CALLBACK_SECRET",
     "ZAPP_CALLBACK_SECRET_PREVIOUS"
+   ],
+   "params": [
+    {
+     "name": "API_VERSION",
+     "value": "1"
+    }
    ],
    "status_values": [
     {
@@ -119189,10 +119250,63 @@
   }
  },
  "git": {
-  "sha": "7e550ebed2622889316ee7cd9cbf113d06f64a5c",
+  "sha": "37608f55f0d5c43bd64e9cc94ade1ec8756ac27a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "37608f5",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "feat(zapp): header X-Api-Version enviado, aceito e travado no contrato (item 689) (#1588)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "docs/integracoes/zapp-lalamove.md",
+     "docs/integracoes/zapp-messaging-api.yaml",
+     "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
+     "scripts/ci/contrato-zapp.mjs",
+     "scripts/ci/contrato-zapp.unit.mjs",
+     "supabase/functions/_shared/channels/zapp.test.ts",
+     "supabase/functions/_shared/channels/zapp.ts",
+     "supabase/functions/zapp-callback/index.ts"
+    ]
+   },
+   {
+    "sha": "d8276c0",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "ci(workflows): liga os guardas offline e o KPI semanal do Actions (item 870) (#1582)",
+    "files": [
+     ".github/workflows/ci.yml",
+     ".github/workflows/kpi-actions.yml",
+     "docs/agentes/github-ci.md",
+     "docs/ci/README.md",
+     "scripts/ci/README.md"
+    ]
+   },
+   {
+    "sha": "0e3a8be",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "ci(deno): contract-tests roda cada teste uma vez e no Deno 2 (item 875) (#1577)",
+    "files": [
+     ".github/toolchain.json",
+     ".github/workflows/ci.yml",
+     ".github/workflows/deploy-edges.yml",
+     "docs/agentes/github-ci.md",
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
+   {
+    "sha": "bd6e439",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "chore(ci): o check tipos x banco passa a rodar no workflow de contexto (item 785) (#1408)",
+    "files": [
+     ".github/workflows/contexto.yml"
+    ]
+   },
    {
     "sha": "7e550eb",
     "date": "2026-12-19",
@@ -119573,69 +119687,27 @@
     "files": [
      "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
     ]
-   },
-   {
-    "sha": "23b452a",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "feat(servicos): camada de servicos para pedidos, motoristas e alertas (item 598) (#1607)",
-    "files": [
-     "inventario/estado/rotas.json",
-     "src/hooks/useActiveAlerts.ts",
-     "src/hooks/useApprovalActions.ts",
-     "src/hooks/useDrivers.ts",
-     "src/hooks/usePendingApprovals.ts",
-     "src/hooks/useRecentOrders.ts",
-     "src/lib/__tests__/orderSearch.test.ts",
-     "src/services/alerts.ts",
-     "src/services/drivers.ts",
-     "src/services/orders.ts"
-    ]
-   },
-   {
-    "sha": "60c3f7b",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "refactor(prefetch): tira o mapa de imports de dentro do usePrefetch e cobre todas as rotas do App (item 605) (#1606)",
-    "files": [
-     "src/hooks/usePrefetch.ts",
-     "src/routes/__tests__/prefetchCobertura.test.ts",
-     "src/routes/pageImports.ts"
-    ]
-   },
-   {
-    "sha": "4b9c7b3",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "refactor(types): deriva Order, Driver e Alert dos tipos gerados do banco (item 228) (#1605)",
-    "files": [
-     "src/types/index.ts"
-    ]
-   },
-   {
-    "sha": "996a8af",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "feat(edge): disjuntor por integracao e kill-switch por feature flag na Lalamove e no Zapp (item 191) (#1604)",
-    "files": [
-     "src/components/dashboard/BatchActionsToolbar.tsx",
-     "supabase/functions/_shared/channels/zapp.circuito.test.ts",
-     "supabase/functions/_shared/channels/zapp.ts",
-     "supabase/functions/_shared/resilienciaIntegracao.test.ts",
-     "supabase/functions/_shared/resilienciaIntegracao.ts",
-     "supabase/functions/_shared/resilienciaWiring.test.ts",
-     "supabase/functions/lalamove-api/index.ts",
-     "supabase/functions/send-notification/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    21
+    23
    ],
    [
-    "inventario/estado/rotas.json",
+    ".github/workflows/ci.yml",
+    3
+   ],
+   [
+    "supabase/functions/zapp-callback/index.ts",
+    2
+   ],
+   [
+    "docs/agentes/github-ci.md",
+    2
+   ],
+   [
+    "scripts/ci/README.md",
     2
    ],
    [
@@ -119647,14 +119719,6 @@
     2
    ],
    [
-    "supabase/functions/lalamove-api/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/send-notification/index.ts",
-    2
-   ],
-   [
     "eslint.config.js",
     2
    ],
@@ -119663,51 +119727,47 @@
     2
    ],
    [
-    "scripts/db-audit/migration-evidence.json",
+    "docs/integracoes/zapp-lalamove.md",
     1
    ],
    [
-    "supabase/migrations/20250102000001_saved_filters.sql",
+    "docs/integracoes/zapp-messaging-api.yaml",
     1
    ],
    [
-    "supabase/migrations/_superseded/20250102000001_saved_filters.sql",
+    "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
     1
    ],
    [
-    "supabase/migrations/_superseded/README.md",
+    "scripts/ci/contrato-zapp.mjs",
     1
    ],
    [
-    "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
+    "scripts/ci/contrato-zapp.unit.mjs",
     1
    ],
    [
-    "docs/planos/README.md",
+    "supabase/functions/_shared/channels/zapp.test.ts",
     1
    ],
    [
-    "docs/MAPBOX.md",
+    "supabase/functions/_shared/channels/zapp.ts",
     1
    ],
    [
-    "e2e/multiaba.e2e.ts",
+    ".github/workflows/kpi-actions.yml",
     1
    ],
    [
-    "docs/CRON_JOBS.md",
+    "docs/ci/README.md",
     1
    ],
    [
-    "docs/auditorias/INVENTARIO_TELEFONES_MOTORISTA_2026-12-19.md",
+    ".github/toolchain.json",
     1
    ],
    [
-    "public/sw.js",
-    1
-   ],
-   [
-    "scripts/lib/service-worker-handlers.test.mjs",
+    ".github/workflows/deploy-edges.yml",
     1
    ]
   ]
