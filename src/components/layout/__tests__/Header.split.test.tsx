@@ -124,4 +124,18 @@ describe('Header — etapa 108 (quebra em HeaderSearch / HeaderNotifications / H
     expect(getSeverityConfig('WARNING').color).toBe('text-warning');
     expect(getSeverityConfig('INFO').color).toBe('text-info');
   });
+
+  // Item 494: `truncate` no titulo (e no subtitulo) deixava a linha do bloco
+  // com largura minima automatica; na linha do cabecalho, a esquerda crescia
+  // ate encostar nas acoes e o titulo colapsava para 0 px de largura (quebra
+  // palavra a palavra, 717 px de altura no desktop a 1280 px). O bloco
+  // precisa de `min-w-0` explicito para encolher e quebrar linha com largura
+  // util, como ja acontecia no tablet e no celular.
+  it('bloco do titulo encolhe (min-w-0) e nunca colapsa para largura zero', () => {
+    renderHeader();
+    const titulo = screen.getByRole('heading', { level: 1, name: 'Dashboard' });
+    const bloco = titulo.parentElement as HTMLElement;
+    expect(bloco.className).toContain('min-w-0');
+    expect(titulo.className).toContain('break-words');
+  });
 });
