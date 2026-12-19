@@ -78,6 +78,19 @@ test("soma gzip dos chunks iniciais e compara com o budget", () => {
   assert.match(failures[2], /total-assets: .* > budget 20 KB/u);
 });
 
+test("teto por chunk nomeado reprova acima do limite e falha se o chunk sumir", () => {
+  const dir = fixture(4);
+  const result = measure(dir, html);
+  // `lazy-module.js` (sem hash) vira o chunk nomeado que sobra depois do ultimo
+  // `-`: `lazy`. O hash tem o mesmo separador (ex.: `layout-BNrJCr-Q`).
+  assert.ok(result.chunks.some((item) => item.nome === "lazy"));
+  assert.deepEqual(evaluate(result, { "chunk:lazy": { maxKB: 9 } }), []);
+  const [acima] = evaluate(result, { "chunk:lazy": { maxKB: 5 } });
+  assert.match(acima, /chunk:lazy: .* KB gzip > budget 5 KB/u);
+  const [ausente] = evaluate(result, { "chunk:inexistente": { maxKB: 100 } });
+  assert.match(ausente, /chunk:inexistente: chunk nao existe no build/u);
+});
+
 test("main falha com exit 1 acima do budget e 0 dentro dele", () => {
   const dir = fixture(4);
   writeFileSync(path.join(dir, "budget-ok.json"), JSON.stringify({ budgets: { "initial-js": { maxKB: 50 } } }));

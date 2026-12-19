@@ -23,7 +23,7 @@
 //      node scripts/ci/bundle-budget.mjs --update-budget   (grava o medido como teto)
 
 import { gzipSync } from "node:zlib";
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -88,6 +88,14 @@ export function measure(distDir, html) {
     .filter(({ href }) => href.endsWith(".js"))
     .reduce((largest, item) => Math.max(largest, item.gzipKB), 0);
   const totalAssetsKB = allAssets.reduce((total, item) => total + item.gzipKB, 0);
+  // `[nome]-[hash].js` do rolldown/vite: o nome do grupo do codeSplitting fica
+  // antes do ultimo `-`.
+  const chunks = allAssets
+    .filter(({ href }) => href.endsWith(".js"))
+    .map((item) => {
+      const base = item.href.slice(item.href.lastIndexOf("/") + 1, -".js".length);
+      return { nome: base.slice(0, base.lastIndexOf("-")) || base, gzipKB: item.gzipKB };
+    });
   return {
     js,
     css,
@@ -95,6 +103,7 @@ export function measure(distDir, html) {
     cssKB: sum(css),
     largestChunkKB,
     totalAssetsKB,
+    chunks,
   };
 }
 
@@ -115,6 +124,23 @@ export function evaluate(result, budgets) {
   const totalAssetsMax = budgets["total-assets"]?.maxKB;
   if (typeof totalAssetsMax === "number" && result.totalAssetsKB > totalAssetsMax) {
     failures.push(`total-assets: ${result.totalAssetsKB.toFixed(1)} KB gzip > budget ${totalAssetsMax} KB`);
+  }
+  // Item 238 (UX-193): teto por chunk nomeado (ex.: `layout`), para um recurso
+  // especifico nao crescer em silencio dentro do total-assets. A chave carrega o
+  // nome do grupo e o teto so vale quando o chunk existe — se o chunk nomeado
+  // sumir do build (grupo removido do vite.config), a guarda acusa em vez de
+  // passar em falso.
+  for (const [chave, valor] of Object.entries(budgets)) {
+    const nome = chave.startsWith("chunk:") ? chave.slice("chunk:".length) : null;
+    if (!nome || typeof valor?.maxKB !== "number") continue;
+    const chunk = result.chunks.find((item) => item.nome === nome);
+    if (!chunk) {
+      failures.push(`chunk:${nome}: chunk nao existe no build (grupo removido do vite.config.ts?)`);
+      continue;
+    }
+    if (chunk.gzipKB > valor.maxKB) {
+      failures.push(`chunk:${nome}: ${chunk.gzipKB.toFixed(1)} KB gzip > budget ${valor.maxKB} KB`);
+    }
   }
   return failures;
 }
@@ -185,13 +211,15 @@ export function main(argv = process.argv.slice(2), root = process.cwd()) {
   console.log(`  CSS inicial: ${result.cssKB.toFixed(1)} KB (budget ${budgets["initial-css"]?.maxKB ?? "-"} KB)`);
   console.log(`  Maior chunk JS (inclui lazy): ${result.largestChunkKB.toFixed(1)} KB gzip (budget ${budgets["largest-chunk"]?.maxKB ?? "-"} KB)`);
   console.log(`  Assets totais: ${result.totalAssetsKB.toFixed(1)} KB gzip, sem maps (budget ${budgets["total-assets"]?.maxKB ?? "-"} KB)`);
+  for (const [chave, valor] of Object.entries(budgets)) {
+    if (!chave.startsWith("chunk:")) continue;
+    const chunk = result.chunks.find((item) => item.nome === chave.slice("chunk:".length));
+    console.log(`  Chunk ${chave.slice("chunk:".length)}: ${chunk ? `${chunk.gzipKB.toFixed(1)} KB gzip` : "ausente"} (budget ${valor?.maxKB ?? "-"} KB)`);
+  }
 
   const failures = evaluate(result, budgets);
   if (failures.length) {
-    console.log('DIAG-CACHE');
-  try{for(const f of readdirSync('dist/assets')){if(!f.endsWith('.js'))continue;
-  console.log('DIAG',f,Math.round(statSync(path.join('dist/assets',f)).size/1024));}}catch(e){console.log('DIAG err',e.message)}
-  console.error("\nFALHA: budget de bundle estourado:");
+    console.error("\nFALHA: budget de bundle estourado:");
     for (const failure of failures) console.error(`  ${failure}`);
     console.error("Verifique imports estaticos de libs pesadas no grafo do entry (vite.config.ts codeSplitting).");
     return 1;
