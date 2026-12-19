@@ -2,8 +2,32 @@
   "schemaVersion": 1,
   "command": "eslint . --format json",
   "eslintVersion": "10.17.0",
-  "eslintConfigSha256": "35606d983aaacb4714b061d906f031dd5f1d1972bd8af3c105c7f4e6028c27ba",
+  "eslintConfigSha256": "445be6380d8087bb9fb39920f816331dea9a96fc2503d5c2f4af9139d0d91e0a",
   "files": [
+    {
+      "path": "e2e/deep-link-aba-nova.e2e.ts",
+      "sha256": "1a851f5f424ebf386cecc78c3469db635437466ce81e0aa664b49696fc00559d"
+    },
+    {
+      "path": "e2e/global-setup.ts",
+      "sha256": "4d7326961c4ca70a5533a1cf9826d0c8c7e7fdc8334af97df866ae3d8e02ce64"
+    },
+    {
+      "path": "e2e/helpers/fluxo.ts",
+      "sha256": "3e8d38f79edddfa9c60c302ce31f019edc0a50969f3f3a017f49d13c07d787e1"
+    },
+    {
+      "path": "e2e/helpers/papeis.ts",
+      "sha256": "05c536316f4ed27a24bcd712bef83fbd3c13cc607952bd4f95540ea62f34ceb6"
+    },
+    {
+      "path": "e2e/navegacao-movimento.e2e.ts",
+      "sha256": "9e5fc5b315fe217bc8e9564083f0828b2ff44ccf44132a1c368ff95203b2ae78"
+    },
+    {
+      "path": "e2e/navegacao.e2e.ts",
+      "sha256": "b83499c95e66259724335296766dd4a30a6abd73804ee61b260697af8014d10f"
+    },
     {
       "path": "scripts/legacy/apply-rls-fix.ts",
       "sha256": "6f87fb79d70ee9c8330df47825cbfd4e24aeecc3baa20c2a6f944ec540a534bc"
@@ -11,6 +35,10 @@
     {
       "path": "scripts/legacy/fix-dashboard-via-api.ts",
       "sha256": "8504d1a9d70d216a0cc9849e39adf14e99950430c5cd5e2c9dd664d82f1f253e"
+    },
+    {
+      "path": "scripts/legacy/generate-dashboard-sql.ts",
+      "sha256": "a1611b0dfa2d6ea413ff7a867d81f73552de5f16e7e4ae4bffab3ba740aa4033"
     },
     {
       "path": "scripts/legacy/list-tables-v2.ts",
@@ -23,6 +51,50 @@
     {
       "path": "scripts/seed-database.ts",
       "sha256": "709ce60caa45c3772e2295d7690580476cd0554006400006b418bdf0c51c4107"
+    },
+    {
+      "path": "src/__tests__/a11y-estatica.test.ts",
+      "sha256": "1f4d135012128b7e42cce892d963034f4d7e5541528a1781f2d03ad68cc6c93a"
+    },
+    {
+      "path": "src/__tests__/a11y-landmarks.test.ts",
+      "sha256": "84235c52a3d2abf765626a68637fa3d1a06d6a48fd444fb560156177efea0c8a"
+    },
+    {
+      "path": "src/__tests__/App.motionConfig.test.tsx",
+      "sha256": "7111d77b4a6b29e984b62a5ffd075728e88fc9d3bd99ed558f8bc216b3cf12d2"
+    },
+    {
+      "path": "src/__tests__/appRoutesSuspense.test.ts",
+      "sha256": "d52c38a347fff6dffda19110e588308313b8e5f63605a7eb941d8d2f825016aa"
+    },
+    {
+      "path": "src/__tests__/contraste-alto.test.ts",
+      "sha256": "edec740c1902f2e485ca0b8b6d4f92455f8d60087f19110fc711a8692e819cf3"
+    },
+    {
+      "path": "src/__tests__/contraste-tokens.test.ts",
+      "sha256": "fab5e09d908251e4887495fd51d695989fb6d68cc57208ca8f44f03a91165bbb"
+    },
+    {
+      "path": "src/__tests__/csp-bloqueio.test.ts",
+      "sha256": "37fa1ac28c2fdb4faa902a73895bdf77bff4a6e9a1da64bd4c64bafb88ac476b"
+    },
+    {
+      "path": "src/__tests__/etapa-104-dialogs-sob-demanda.test.ts",
+      "sha256": "7b0cda0c55bd05a198fcbb50d45ace3326fbc392aac40b2c192f80ea53629860"
+    },
+    {
+      "path": "src/__tests__/nav-escala-zoom.test.ts",
+      "sha256": "1422dd1b3d5f429e4cddb6f5d00946a3feec16909738e2fe822259cbef4272b4"
+    },
+    {
+      "path": "src/__tests__/perf-img-lazy.test.ts",
+      "sha256": "7e3450164e05b8796da72fade0ded294d922054787091c34923672fccb05d169"
+    },
+    {
+      "path": "src/__tests__/queryKeysCentralizadas.test.ts",
+      "sha256": "9e582f06eb7d2303f75f043c6ba5165e0926dc3759ff0f9bbb077ff7fe7fffe0"
     },
     {
       "path": "src/components/alerts/AlertsAdvanced.tsx",
@@ -45,6 +117,10 @@
       "sha256": "8045dc682b655abf6aac61e83c1e51e43cc2c0c51c151be6e2fa3cd81c261675"
     },
     {
+      "path": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
+      "sha256": "0eaa1baa3971fecfc7cdd39eb917923e4ba481ad2713e9b5969f9100675131aa"
+    },
+    {
       "path": "src/components/CommandPaletteEnhanced.tsx",
       "sha256": "3c73be83e6c7a9f77fcfc5134a932ce10a81ec08e19540cbf05a54fb1988dc8e"
     },
@@ -59,6 +135,34 @@
     {
       "path": "src/components/lalamove/UapiStatementPanel.tsx",
       "sha256": "7ce4e0602f7a8441491f5cd733122a2f5859caef05a7e90120120875c3409fa9"
+    },
+    {
+      "path": "src/components/layout/__tests__/etapa-108-header-dividido.test.tsx",
+      "sha256": "cba10e2adc1432ecbc4c881ada8cf44d4f0a5661d3ccbc6f3520bce9f1a13590"
+    },
+    {
+      "path": "src/components/layout/__tests__/Header.tablet.test.tsx",
+      "sha256": "0a84d98a398fb527fef8ae1b8ff4921c4a96e8455aed0e4849885c140799e736"
+    },
+    {
+      "path": "src/components/layout/__tests__/MobileBottomNav.contraste.test.ts",
+      "sha256": "a6ee0b61283be2cd75bba68e7ad65a765bcedd70139d02f78b67740aa960f05a"
+    },
+    {
+      "path": "src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts",
+      "sha256": "743dfd6b17316ad329b61393813d6443703b057ed07eaea69c4e1f73cb9a430a"
+    },
+    {
+      "path": "src/components/layout/__tests__/PageHeader.test.tsx",
+      "sha256": "1350cf98d1cc6097db88247f00a0ca5b0b35bd8b097881be92ec93827d6a0403"
+    },
+    {
+      "path": "src/components/layout/__tests__/Sidebar.navegacao.test.tsx",
+      "sha256": "11d29a22aa0b4f62cc52ac36d9c375df5518962802e4cc66ca22e24223715a28"
+    },
+    {
+      "path": "src/components/layout/__tests__/tituloDaPagina.test.ts",
+      "sha256": "c3b67e27e5c717f1ddb7e7f81ede9b2f7a6b818454ec986b6dd3c831df7cb6f0"
     },
     {
       "path": "src/components/layout/header-actions-contexto.ts",
@@ -85,6 +189,10 @@
       "sha256": "ef651eb521a9980fbc97307e23b67de3f2627e292e23d2d337221357a0c1aead"
     },
     {
+      "path": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+      "sha256": "ccd5f09c485760af14fc4bab216ab589a30fbac6a2ae02251e985a50a7838cb3"
+    },
+    {
       "path": "src/components/map/liveMap/useLiveMapView.ts",
       "sha256": "7b92d4db880a0e18251cfb823ac220758af8f032458ffaae888cfa78f8881023"
     },
@@ -105,8 +213,24 @@
       "sha256": "1c3914be57f1f008d779c890a51df990e078036900a1874536f8fa340b638ba0"
     },
     {
+      "path": "src/components/orders/csvImport.test.ts",
+      "sha256": "8d8da9e991c97afac848a5c4ba6eb3a7e5136c5b6aa71232881f600a1b94642d"
+    },
+    {
       "path": "src/components/orders/newOrder/ScheduleSection.tsx",
       "sha256": "b67de0fc8d845e7484b1b648864d56b64d66f28bc1ab04b23490737fbd133d34"
+    },
+    {
+      "path": "src/components/orders/orderDetail/__tests__/iconesVeiculo555.test.ts",
+      "sha256": "9d962445582e3fd6564a583fc26717feb3a53d120ee976d5ba9008af6978f989"
+    },
+    {
+      "path": "src/components/orders/orderDetail/__tests__/OrderActions.invalidacao.test.ts",
+      "sha256": "2c30a7180f7e034649214d08e9d57f9432f0cda4be62c48a06d9512b5561b047"
+    },
+    {
+      "path": "src/components/orders/OrderDetailModal.stops-error.test.ts",
+      "sha256": "a91b5a1b76254979e81ca22b2a791c4639ff0563bfc3c7d4b9d11cf4ba6c8b1a"
     },
     {
       "path": "src/components/pwa/OfflineIndicator.tsx",
@@ -177,12 +301,40 @@
       "sha256": "f23a8e73488323d09295eacecda76d3c73f1ced37624e1febd0d544154977da2"
     },
     {
+      "path": "src/contracts/fixtures.test.ts",
+      "sha256": "a1c838ac7a0d14752e3aa9d46cf2e7984aec03d263d470cc82a2bf388e731680"
+    },
+    {
+      "path": "src/hooks/__tests__/ratingAusente.test.ts",
+      "sha256": "8a1289fe8e81cff4c671688f40d18099b99163de3b573e91bcfbafdfb10297be"
+    },
+    {
+      "path": "src/hooks/__tests__/useAccessibilitySettings.test.tsx",
+      "sha256": "980b862cc94fbe0f637281c9d699a5cdd32cde6025d2561dd5cbe58c973015d0"
+    },
+    {
+      "path": "src/hooks/__tests__/useSidebarCounts.test.ts",
+      "sha256": "7890b0d35575cf1af59df61bc10fdb9d19bdb8207f78c9c4f9d4a6de611a4a0f"
+    },
+    {
+      "path": "src/hooks/__tests__/useUAPI.wallet.test.ts",
+      "sha256": "e3f812abd92334e26f39d63e1649adad86f3b39b23b8def345a7bbb4dd2555d9"
+    },
+    {
       "path": "src/hooks/healthChecks.ts",
       "sha256": "54fdfa7d70ca3e41ec04b3d4ef2251b0f97e537080eda4e1db8867455ee06f7b"
     },
     {
+      "path": "src/hooks/jobQueueButtons.test.ts",
+      "sha256": "95d562168f0cbaaa5a78ded15a7015cddc076e02a9409775c131cc7ffc2d74c0"
+    },
+    {
       "path": "src/hooks/navegacaoProviders.tsx",
       "sha256": "fcb8b6b946aca3e8d8411fd84b09bd77683ee558a3ed6137f3e674c382f066e8"
+    },
+    {
+      "path": "src/hooks/systemHealth.test.ts",
+      "sha256": "df5ce14ea1e4cb6b4c3c3df7535aab287e4600646982a8ec883a4f8b6dc0102e"
     },
     {
       "path": "src/hooks/use-mobile.tsx",
@@ -221,6 +373,14 @@
       "sha256": "d905b1c2cabd6a99c5f62f6fa0671db1d8945fd7e431bc7766374090f043fd83"
     },
     {
+      "path": "src/hooks/useEvaluateDriver.test.ts",
+      "sha256": "6f80c790ac41884d0b90b262a8cf2ee0e7c65e7c877e8bbe0c0cb308aa19da22"
+    },
+    {
+      "path": "src/hooks/usePermissions.gate-error.test.ts",
+      "sha256": "768a73991a358be9071c30271bac0224ba19199062ee74139d42d7f24b7b25d4"
+    },
+    {
       "path": "src/hooks/usePredictiveAnalysis.ts",
       "sha256": "0a975c0767866cf8f8165d2aba63c3cb7c330aadc2b7cf43de9641ea1e4efcd4"
     },
@@ -241,8 +401,72 @@
       "sha256": "de3f27d2c0cbd14ef93be55c1b51fbb87d617f0a8d6b71dc269f2f58094bde06"
     },
     {
+      "path": "src/hooks/useSLOAvailability.test.ts",
+      "sha256": "a1cc7fb9e241cb8387eb533f85b80a799de36f0e0b8388e2c760b51f3f277ca1"
+    },
+    {
       "path": "src/hooks/useWebAuthn.ts",
       "sha256": "f9e787783c5880b37ed2f9e52a58d9be3587d5073cbd729d3db551512843ecc8"
+    },
+    {
+      "path": "src/integrations/supabase/previewAuthStorage.ts",
+      "sha256": "364a380f7ee1fb15b16b6181e2b89c40ca39853416bee2253a27740d64ea5403"
+    },
+    {
+      "path": "src/lib/__tests__/lalamoveContract.test.ts",
+      "sha256": "c8235de66776bd86542991aa6191fc0f53bafa217377f04e45a0dbeb9763eb20"
+    },
+    {
+      "path": "src/lib/__tests__/motionTokens.test.ts",
+      "sha256": "c6ec63a718f578714e9daeeca76c67b9fc74fe58e303ec8a9a081d0434fd3e78"
+    },
+    {
+      "path": "src/lib/__tests__/orderSearch.test.ts",
+      "sha256": "81139a8d59e029cb79aa58feb586146868ebd8b835a4496b94f5cbc8f6c921ab"
+    },
+    {
+      "path": "src/lib/__tests__/previewHosts.test.ts",
+      "sha256": "1ecb201dd74dfd404e7d64fbe34065e13a4031178b9cba075c928c2940b0bc22"
+    },
+    {
+      "path": "src/lib/__tests__/privilegedRoutesMfa.test.ts",
+      "sha256": "4128225edbedfadab5553e55a3d061db3616cade06c608f8bf390e1e7c3ef595"
+    },
+    {
+      "path": "src/lib/__tests__/sidebarRoutes.test.ts",
+      "sha256": "5d814a1b0ccde270ed41a938d073cfae73b184e0fcd88e4f4ac2710dccc33412"
+    },
+    {
+      "path": "src/lib/__tests__/statusPalette.test.ts",
+      "sha256": "99e51e230910a3e16cd63567c8c2ded621ea72b7660f52a008e783732eef69a2"
+    },
+    {
+      "path": "src/lib/lalamoveUapiPayload.ts",
+      "sha256": "eade201c638e4fa30c3aea125e87bd44b99a4fbacc7e31f6e79d065122313043"
+    },
+    {
+      "path": "src/lib/money.ts",
+      "sha256": "d9ed874518b9c53e362c8e13c387307658835d0163b2a8b391fb8b07437a065b"
+    },
+    {
+      "path": "src/lib/wcag.ts",
+      "sha256": "b41a8c8a2a556d5d3fd291ac91981203b8521c557ddb4d3065913817a698eeca"
+    },
+    {
+      "path": "src/pages/__tests__/abaNaUrl.test.ts",
+      "sha256": "cc1cac3eee534e1382608a9180c1c260f4dd6808a9b799e7291a76852a17a525"
+    },
+    {
+      "path": "src/pages/__tests__/DashboardRedesigned.swipeAlerta.test.ts",
+      "sha256": "847f1e2161868200a7e4f5c5fe70808b601fc8d9a461ba0ce3882f5f0b9eb0e2"
+    },
+    {
+      "path": "src/pages/__tests__/riskRuleFields.test.ts",
+      "sha256": "bbd2dd4a58a40b2fa58383659d577504fe962d876bb7c38e9ee96d06affbc3b5"
+    },
+    {
+      "path": "src/pages/advancedReports/__tests__/reportsSections.test.tsx",
+      "sha256": "22aa41030c1e2fa1442675ec71ae0acda81caee9c7bbfbded72c426571f3cb19"
     },
     {
       "path": "src/pages/AlertsPage.tsx",
@@ -253,8 +477,24 @@
       "sha256": "14c1e788306c4a60dff0f7d05a2c2f2f41d2184eea66a4a4eb342df06af2be37"
     },
     {
+      "path": "src/pages/camada-servicos.test.ts",
+      "sha256": "a80e9e358e7c14ac591b2f9cf7ceffd3a96d9c94b9a6376ec750803b8635f996"
+    },
+    {
+      "path": "src/pages/dashboard/__tests__/quickActionsPanel.instalado.test.ts",
+      "sha256": "6b7bbfb06097f9f4d63d81c42388e75ed8f71e6eb3ada8bcfe6a6817700212a8"
+    },
+    {
+      "path": "src/pages/geo-ip-aviso.test.ts",
+      "sha256": "99491bc96a938a6439a042822bb5344d36615af5caa2061aba1f853860d97db0"
+    },
+    {
       "path": "src/pages/IncidentsPage.tsx",
       "sha256": "1bc189ba18461204483c50ae42dd77a7d25746b15657043b1f101ab468a5c6a6"
+    },
+    {
+      "path": "src/pages/mapsSettings/__tests__/constantes.test.ts",
+      "sha256": "fe591846a6ff9a4b5fd68aeb2246fcd63af949dbe48d9dfb778217e5a98fc141"
     },
     {
       "path": "src/pages/orders/OrderCard.tsx",
@@ -281,6 +521,10 @@
       "sha256": "1b271106785dd95e19f64cd3be1afababe23bf4a99a6290323a49c18cc07310a"
     },
     {
+      "path": "src/pages/ResetPasswordPage.tsx",
+      "sha256": "dddb523857a0638205f777a2d03dccf520352e79e18a2d481e12dd596dda1802"
+    },
+    {
       "path": "src/pages/RiskRulesPage.dialogs.tsx",
       "sha256": "76229341bc58a6d9e294283ef66f60269235131f4a0b7cfce83ad567236404cd"
     },
@@ -289,11 +533,157 @@
       "sha256": "47db117d49767101647895a4ac06cdef809e6fecd81b6e567dc93b044d1485d5"
     },
     {
+      "path": "src/routes/__tests__/inventario-rotas.test.ts",
+      "sha256": "b02158e97bef9847047d880101aeb69a804827efe0e03142cff37ce660cb23cf"
+    },
+    {
+      "path": "src/routes/__tests__/route-config.test.ts",
+      "sha256": "02448094a5e692be6d85b70ee139d0b7c86386b2fe541d89c10b04e91f59f867"
+    },
+    {
+      "path": "src/types/__tests__/tiposUnicos.test.ts",
+      "sha256": "0664160dc25f5f9d1a2c2e2836274102f34135bbdb15657c8f0e04a21fed33ab"
+    },
+    {
       "path": "src/utils/webVitals.ts",
       "sha256": "371639a19dc0b15fd1b2a15a15eb87eb060ebef4a6da1de3e5b6ec8d0c434751"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "82f859d453cc6ae6715b54b8150e8f0c367319530884d15bd6567df4ef85c6c9"
+    },
+    {
+      "path": "vitest.config.ts",
+      "sha256": "cde856a50b72555eaa2c1fc18d1789da28ea4c06cdb087fb4d1e158fee247bf3"
     }
   ],
   "issues": [
+    {
+      "file": "e2e/deep-link-aba-nova.e2e.ts",
+      "line": 52,
+      "column": 36,
+      "endLine": 52,
+      "endColumn": 77,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "3f42f81c6b9123a57165ede4145cbc726adba900484af691eb8708ab7c51e6f4",
+      "lineHash": "810c3437821e45c64d2411f3ecc697cf37a7fc2b81e79b932475c4558e9c5260",
+      "contextHash": "f1ca423082a81605c6f649d36be56461907a3b1c4702bbb96215fdcf3c67324e"
+    },
+    {
+      "file": "e2e/deep-link-aba-nova.e2e.ts",
+      "line": 70,
+      "column": 38,
+      "endLine": 70,
+      "endColumn": 86,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "61753e9fcf51427fadc918b1b9561d8510eba3ebaeaa7bcb5ecfbe2394b3dcf1",
+      "lineHash": "533cda6adb99b5e3d0a484dd645b7032c9e526d987ea43c0d38086a8ab826e8e",
+      "contextHash": "cded44dc8925191ea3621d838f9c50b082121e7a0d2da6b66095cce1ac4308ac"
+    },
+    {
+      "file": "e2e/global-setup.ts",
+      "line": 83,
+      "column": 3,
+      "endLine": 83,
+      "endColumn": 51,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found mkdirSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "cec76be0862c88df460bec82b4725c7a6696c7b90ed7990852ac43d5a7ecb406",
+      "lineHash": "14212a4bd4813cd305ad8b5f150b5d30429f6c48310bf73463ade6ea7523e1fa",
+      "contextHash": "2e28fbdb9d9539a3d2ca1fc03abfe54917b1d81ef32f3497942ae29c286f1de5"
+    },
+    {
+      "file": "e2e/global-setup.ts",
+      "line": 84,
+      "column": 3,
+      "endLine": 100,
+      "endColumn": 4,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found writeFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "91f79bf386c7c2c37d8a6f932f1c7d9308d3d1a1a24231f00933b6c977fc27a6",
+      "lineHash": "69b5ecf7b2611430762e30bb6e6091e5b1d92d3476734a7f7184648930aef93a",
+      "contextHash": "7803d568dd4ffea669b663f428a8f1f375b80f366443fdbc2d7de0c7a7743906"
+    },
+    {
+      "file": "e2e/helpers/fluxo.ts",
+      "line": 114,
+      "column": 24,
+      "endLine": 114,
+      "endColumn": 76,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "6d26be236b6246706a82413af44c4111336adc2c81f77e8773586e5fdddf0384",
+      "lineHash": "fa319261a525d7df4947f347a652717b7a45dd53b5553c2cfe1e5183af441651",
+      "contextHash": "597e2f9e3d08288c71eddd9e687c4dd5723ccf150fd42537901ee31dc97b3142"
+    },
+    {
+      "file": "e2e/helpers/papeis.ts",
+      "line": 29,
+      "column": 10,
+      "endLine": 29,
+      "endColumn": 29,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found existsSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "32a1843a04e86f90540f75d9a79483e7fbfba0a44783c7b9311e2eaa3fb07eb5",
+      "lineHash": "312409b880721545a0c186c9fb90644bff674fc9ae01c4f278b6396c4b0fc24e",
+      "contextHash": "a4d66c33df1c776bc306cf1ba51939a2cc848fa1c28c0348bd83d20a7fd3cb4c"
+    },
+    {
+      "file": "e2e/navegacao-movimento.e2e.ts",
+      "line": 19,
+      "column": 32,
+      "endLine": 19,
+      "endColumn": 76,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "c97b72e9f7f0cae4eee4d3e5144622d3e4da37f62ef14129ff838c2ec48ee83d",
+      "lineHash": "5463ddb0f72575a0783b0ba340456da51625c2c5708a75e6f7ca5b8a3026bf5f",
+      "contextHash": "8a2461fbaee71b58e88406499ea8ddfa95c3a9ef36f7c6f3834ea97d9e00d600"
+    },
+    {
+      "file": "e2e/navegacao.e2e.ts",
+      "line": 57,
+      "column": 32,
+      "endLine": 57,
+      "endColumn": 81,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "4bb92b9ce099f879d2d9129bb543cd3d43312726e23f328e01bd87fe7b5ba5cd",
+      "lineHash": "b433213f8d120d1c27aa0f26ac6befb989d3fbc38553b76f68425905fcd88414",
+      "contextHash": "1c9b9a7139f53e11731d6f4a958c1e542cf3dd30734c2b306d788ab7e0db35d9"
+    },
+    {
+      "file": "e2e/navegacao.e2e.ts",
+      "line": 93,
+      "column": 36,
+      "endLine": 93,
+      "endColumn": 84,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "0d5d113b5f405337601d509fb5d2e98ced04888160ffd1bcf7d4787fefefe270",
+      "lineHash": "dd3bd5e9864b236c961c34d7133cb091694d5634f24f11072a5d22fb45ee1980",
+      "contextHash": "04b013eb0760c67959fb48986ff9374da5fa87cc167925d23610a738289d8ff6"
+    },
     {
       "file": "scripts/legacy/apply-rls-fix.ts",
       "line": 6,
@@ -321,6 +711,20 @@
       "spanHash": "ca00fccfb408989eddc401062c4d1219a6aceb6b9b55412357f1790862e8f178",
       "lineHash": "a5a52b51dbd599f16bb2191465e60583aced90e851a18a62d4235e778c2025c0",
       "contextHash": "6fca78863b8056afcd81a0e5bf575f7d31afb377dc3e2bcdd76ec65239168607"
+    },
+    {
+      "file": "scripts/legacy/generate-dashboard-sql.ts",
+      "line": 14,
+      "column": 14,
+      "endLine": 14,
+      "endColumn": 44,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"fs\" with non literal argument at index 0",
+      "spanHash": "617bafca918abbeef592ad323d31ebae88e3c3bcb3ab4f9b05948faa62edbb52",
+      "lineHash": "7578b8ee72db5ba319f93e44251b8de3a53e2d7e13bcc8ea4759fa77559aab68",
+      "contextHash": "33bd226fd5824126c483e30e03bd50107cad4c31e28ca154cf6fc52fa6feed82"
     },
     {
       "file": "scripts/legacy/list-tables-v2.ts",
@@ -377,6 +781,342 @@
       "spanHash": "ba477a0ac57e10dd90bb5bf0289c5990fe839c619b26fde7c2aac62f526d4113",
       "lineHash": "5a9732e58b2bddb6885f3462df661adbb2a9d3d29fa191343d403e15823ecdfa",
       "contextHash": "e378e1eb6c5c511d66f8a36fbccdd31f52819145998dc0907096c158d2dc2321"
+    },
+    {
+      "file": "src/__tests__/a11y-estatica.test.ts",
+      "line": 14,
+      "column": 10,
+      "endLine": 14,
+      "endColumn": 26,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readdirSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "a3b335769bdf5af3b02ca0db26a427c83de99c6933ae6dabb8acc19fc3983ef8",
+      "lineHash": "6b1304ba87bd6c8b0eea8b7941d9a312f391d4e532e7d7fd0c032f8ecb463a96",
+      "contextHash": "9bbdb08eecddc7d6a34ec4960059602775216dd56cfcbcff656f7b90c3353fa4"
+    },
+    {
+      "file": "src/__tests__/a11y-estatica.test.ts",
+      "line": 16,
+      "column": 9,
+      "endLine": 16,
+      "endColumn": 26,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found statSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "25b5c899725f1c1f6bbdea2ce15aca65eb5b3e231ca33d7122d241760e903727",
+      "lineHash": "b6c1e912abee55b2f4f7964e6297540656169aa61890ce45b76d98361ebb566c",
+      "contextHash": "087a6acd3da71da2d77bdc8af48e83bb8160389c521f329f84cb95b98db81a3a"
+    },
+    {
+      "file": "src/__tests__/a11y-estatica.test.ts",
+      "line": 23,
+      "column": 22,
+      "endLine": 23,
+      "endColumn": 51,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "0ec5d4ed58c660c4f264ed73ee9b7502d82bcc5e099be474c8cad68cca6404bf",
+      "lineHash": "722d5ccd432b37697237305453ce494315e226385756bac66e9103624a78ae4c",
+      "contextHash": "88af7a9bb96941ee786bec50e92d36e9ab66beb5257797749af19a99bd7aa2ef"
+    },
+    {
+      "file": "src/__tests__/a11y-estatica.test.ts",
+      "line": 43,
+      "column": 24,
+      "endLine": 43,
+      "endColumn": 53,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "0ec5d4ed58c660c4f264ed73ee9b7502d82bcc5e099be474c8cad68cca6404bf",
+      "lineHash": "722d5ccd432b37697237305453ce494315e226385756bac66e9103624a78ae4c",
+      "contextHash": "95bf7a3d5d5acefcb9f8e205a225d09cf4b977eb957f0579e0a4c8451d3c680f"
+    },
+    {
+      "file": "src/__tests__/a11y-estatica.test.ts",
+      "line": 44,
+      "column": 36,
+      "endLine": 44,
+      "endColumn": 71,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "581609e0192aca07c8faa7337c0c8c58bcb3d70dfa229f333f212f166553dfce",
+      "lineHash": "e97f82132fa36fead48e89588dae75e4c8299c786d49a87925c61fb0b3e35179",
+      "contextHash": "5a6d8a0ae78f10522014ed9fbd2c3a35e5ff8728596cff977170e8da92751df0"
+    },
+    {
+      "file": "src/__tests__/a11y-estatica.test.ts",
+      "line": 65,
+      "column": 24,
+      "endLine": 65,
+      "endColumn": 53,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "0ec5d4ed58c660c4f264ed73ee9b7502d82bcc5e099be474c8cad68cca6404bf",
+      "lineHash": "722d5ccd432b37697237305453ce494315e226385756bac66e9103624a78ae4c",
+      "contextHash": "41bb6fd26c4ed428f35140a1eb134edf2d9781770973a9bbcbb0b7c7c13f5210"
+    },
+    {
+      "file": "src/__tests__/a11y-estatica.test.ts",
+      "line": 77,
+      "column": 18,
+      "endLine": 77,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "9d93bc868154690e27ee320f99d6ebc3c6e781ac5460b61dd6ace80a8ba7a51c",
+      "lineHash": "a454eb59e902fb5fe44d034d92a099432064f69d8758fa0d9f81a7226462aaeb",
+      "contextHash": "d38d3d569228b7cc218edcf838cb050c83219971dc5eda9d2480a6e26ce53937"
+    },
+    {
+      "file": "src/__tests__/a11y-landmarks.test.ts",
+      "line": 11,
+      "column": 34,
+      "endLine": 11,
+      "endColumn": 75,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "dab656d0675eb7da7c798373f32ebbe89dc63bad9ca7d61d710cf0e8579e378b",
+      "lineHash": "aa07906e383d1f3eccf8f35b8ba9b8f0239ee40b4b113db04fa61563383dde11",
+      "contextHash": "2e2a61bc1b53c35d7bacd69a0635e056da9bddf55ada800e1e46f4dcad042c09"
+    },
+    {
+      "file": "src/__tests__/App.motionConfig.test.tsx",
+      "line": 12,
+      "column": 17,
+      "endLine": 12,
+      "endColumn": 71,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "af3604a0b7adffaede2da5a4b2d89606a5020a206d0dde6fba4432aa9c1509d5",
+      "lineHash": "c8846da80e96d60f74c73b3e7e18f62adb1a15a7012931ad2138501d29dc9092",
+      "contextHash": "f25b23a5d163e4f88d964b5b61938b0075fcd4ef33835d5eaf63e278b5ec4042"
+    },
+    {
+      "file": "src/__tests__/appRoutesSuspense.test.ts",
+      "line": 10,
+      "column": 19,
+      "endLine": 10,
+      "endColumn": 78,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "030094cc306ade68173e112864b71fd0ae789339558c0c8ad426c752f570f886",
+      "lineHash": "badb6bd4e01df7adf7041e664bc09656ec6f729cf330dac4a94de90c053b178a",
+      "contextHash": "9d51336499fd7843d91e629d705c2ea9d95a5ce71dd3ea3992384472fc51e1b6"
+    },
+    {
+      "file": "src/__tests__/appRoutesSuspense.test.ts",
+      "line": 26,
+      "column": 76,
+      "endLine": 26,
+      "endColumn": 101,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "cf25ef0b335cf99d4d853b810b84dc640f0998093431a381df351ce073f3d428",
+      "lineHash": "6b36212c20bab24098f8ba5c67499e72054744cd5d7177befce9b83f726e03b2",
+      "contextHash": "17a243fb81d86c8e88a0e9e0147c7927e8e330e46932909a22c8b22756ad4879"
+    },
+    {
+      "file": "src/__tests__/contraste-alto.test.ts",
+      "line": 14,
+      "column": 13,
+      "endLine": 14,
+      "endColumn": 74,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "21ee75a985a3764b8d45a5a1c026abbe944a5149b331c4a6c7b49f4154dc0a8d",
+      "lineHash": "be042dfd3b6346ebd981fb100696f79b8c6bc5ba45853f38fec2ecf96ff033ec",
+      "contextHash": "1537eaf17a04954e21833b8e852763ecf52761780a6b769a13ca183e0fba2e11"
+    },
+    {
+      "file": "src/__tests__/contraste-tokens.test.ts",
+      "line": 10,
+      "column": 13,
+      "endLine": 10,
+      "endColumn": 74,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "21ee75a985a3764b8d45a5a1c026abbe944a5149b331c4a6c7b49f4154dc0a8d",
+      "lineHash": "be042dfd3b6346ebd981fb100696f79b8c6bc5ba45853f38fec2ecf96ff033ec",
+      "contextHash": "71fb33de6d8cc84c27d2e06780820d860bcc41c8a2d803e85aae415c532b0d3f"
+    },
+    {
+      "file": "src/__tests__/contraste-tokens.test.ts",
+      "line": 21,
+      "column": 34,
+      "endLine": 21,
+      "endColumn": 104,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "b1a080469803ce98643f11e498b892a82855404e86c27273132f25c17f48e9db",
+      "lineHash": "641060626c0b2cbc1efc2be762f50b61a1b7728bff700414957865bb3683afb7",
+      "contextHash": "4b2f6e99b9897dd0edbb646cf1421f40de733e51d1dea32a40aaf2ac5751fd53"
+    },
+    {
+      "file": "src/__tests__/csp-bloqueio.test.ts",
+      "line": 13,
+      "column": 3,
+      "endLine": 13,
+      "endColumn": 59,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "7699fdae6ad8fc68b3ed644309910c1a25173bee7fb3940404779eafbd30793b",
+      "lineHash": "cc1b59952016ddfcb9f2fcf70d414ec5343c85f8cdf7de8a4b28afd2b3b49230",
+      "contextHash": "6c6fb1a34bfcd93de3bd1c999157bf3c03cdbe388a7179b17a2d7924f990323a"
+    },
+    {
+      "file": "src/__tests__/etapa-104-dialogs-sob-demanda.test.ts",
+      "line": 9,
+      "column": 22,
+      "endLine": 9,
+      "endColumn": 96,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "d4b602bfc9618cf2367990258d923dc8b02dc1d438d97cc2dd1cef617d5f0e8c",
+      "lineHash": "8213046c51f456f6704fd4769fce0a2cca6fcc4f488a8893ef8de19610f144b7",
+      "contextHash": "32ed875d2718b07c6d24f986abc72e72abb0e1e7d91f3ef7d6a04589f3a5e2ed"
+    },
+    {
+      "file": "src/__tests__/nav-escala-zoom.test.ts",
+      "line": 11,
+      "column": 34,
+      "endLine": 11,
+      "endColumn": 75,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "48c7e78c2f6b48927d0888de1cac0919c80bff8032fd89c5dbc6266c892acd91",
+      "lineHash": "f701732ea8ab98aeeffd8eef3c1776db9f42e12eb7643a20f14e0469e86afa86",
+      "contextHash": "fcbcf09f840689741c692471a656fee1f18a44325389a714512a9fdf225b123d"
+    },
+    {
+      "file": "src/__tests__/perf-img-lazy.test.ts",
+      "line": 12,
+      "column": 10,
+      "endLine": 12,
+      "endColumn": 26,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readdirSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "a3b335769bdf5af3b02ca0db26a427c83de99c6933ae6dabb8acc19fc3983ef8",
+      "lineHash": "6b1304ba87bd6c8b0eea8b7941d9a312f391d4e532e7d7fd0c032f8ecb463a96",
+      "contextHash": "ff7949319e471ac9cf72374cc3c506ab53a57b614189e4460c8114046331d0bb"
+    },
+    {
+      "file": "src/__tests__/perf-img-lazy.test.ts",
+      "line": 14,
+      "column": 9,
+      "endLine": 14,
+      "endColumn": 26,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found statSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "25b5c899725f1c1f6bbdea2ce15aca65eb5b3e231ca33d7122d241760e903727",
+      "lineHash": "6f28d7bcad37d4558e575daa5f0d95f03013383be618485c05900d0afb6b46a0",
+      "contextHash": "79207f472c3e49527913756f43451ed67135c95fe9ace2352d05d74f3ab4c84c"
+    },
+    {
+      "file": "src/__tests__/perf-img-lazy.test.ts",
+      "line": 19,
+      "column": 13,
+      "endLine": 19,
+      "endColumn": 48,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "581609e0192aca07c8faa7337c0c8c58bcb3d70dfa229f333f212f166553dfce",
+      "lineHash": "5711f62a4653b921d2248783d5781fbf2b5137ce8a644a545bb7de8a6d350bbc",
+      "contextHash": "b94b02453395d021a9b0ba76e53cdce77338ecc4812a86a7da2668c22020e95c"
+    },
+    {
+      "file": "src/__tests__/perf-img-lazy.test.ts",
+      "line": 26,
+      "column": 24,
+      "endLine": 26,
+      "endColumn": 53,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "88905a269526a463cd484012c8b9ebcbaa1b9f0b6dd4ce81469aae51d9e9ff2d",
+      "lineHash": "f23c7c98ae98cdc3ced2975e8bef36d96c56da4b844ad7055e3f2f0f609d343a",
+      "contextHash": "0148002e31dd96bc94b12fe98f6fbf46d964229ef579f6c5ef4dff47b81fce03"
+    },
+    {
+      "file": "src/__tests__/queryKeysCentralizadas.test.ts",
+      "line": 18,
+      "column": 57,
+      "endLine": 18,
+      "endColumn": 86,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "5f12eea979d23e641e3a564cc97dc9dbc21cd6a0c073244dd8fed428ae1f5f03",
+      "lineHash": "7828a05c675aa0d557caa64a7f4d38503c5e85d28d0f0a2fcbca223d7663beb9",
+      "contextHash": "d9a9e12e7953e38ee7cdd5584e0c3aa2c8c44433d8090ec150710e25f182bf0f"
+    },
+    {
+      "file": "src/__tests__/queryKeysCentralizadas.test.ts",
+      "line": 7,
+      "column": 10,
+      "endLine": 7,
+      "endColumn": 26,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readdirSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "a3b335769bdf5af3b02ca0db26a427c83de99c6933ae6dabb8acc19fc3983ef8",
+      "lineHash": "6b1304ba87bd6c8b0eea8b7941d9a312f391d4e532e7d7fd0c032f8ecb463a96",
+      "contextHash": "c8a9c46ed4e7af241889dc8fbb54d88af2a40bbfa9a1ff753b303acbc722858a"
+    },
+    {
+      "file": "src/__tests__/queryKeysCentralizadas.test.ts",
+      "line": 9,
+      "column": 9,
+      "endLine": 9,
+      "endColumn": 26,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found statSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "25b5c899725f1c1f6bbdea2ce15aca65eb5b3e231ca33d7122d241760e903727",
+      "lineHash": "2717737a2e8e965fe28d044f5b32c46f2ac47986903867d6856d998dc1563066",
+      "contextHash": "4dabf363eb124e582e3884f2052a92fd0aa71bcfa35380c99e33200c27ac80a0"
     },
     {
       "file": "src/components/alerts/AlertsAdvanced.tsx",
@@ -505,6 +1245,20 @@
       "contextHash": "fd60506f327afa0b3e30d40b20fc6765574e64a7843cadeddc77b9de1fff7068"
     },
     {
+      "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
+      "line": 47,
+      "column": 13,
+      "endLine": 47,
+      "endColumn": 70,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "98d30ae5d30d39bd8208063c20cec5c848719ab5309e9239f201ec612c00277a",
+      "lineHash": "1692a4e2a7839f3f2e7ebbb325d49f1d1c4d66e77597c88de0260fa4f179f2c4",
+      "contextHash": "45a0e51ec40731610e310035920080622bf550911239e70488f97b3ba620d9fe"
+    },
+    {
       "file": "src/components/CommandPaletteEnhanced.tsx",
       "line": 44,
       "column": 106,
@@ -601,6 +1355,146 @@
       "spanHash": "ef4993ee7144505e3a111f13226c7ef8d533ed4166d32572a4b5620cdf69409c",
       "lineHash": "364da196c2d231779a34c2dd06fe4b51854be2a974b4898a34695664baebc429",
       "contextHash": "12756fdeb8f83fbde69858a0b0c6be3b9deab034189262b23bfd298f31f9d92e"
+    },
+    {
+      "file": "src/components/layout/__tests__/etapa-108-header-dividido.test.tsx",
+      "line": 8,
+      "column": 30,
+      "endLine": 8,
+      "endColumn": 79,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "8aa47d18bf51f8a2189278043629d64d88c4e300838681576d0c2ac0d6cf81d4",
+      "lineHash": "0fd2f27a478608f4f253933eafe1cb44222d74439444a2181800359aa1c768da",
+      "contextHash": "06789d376b2a7d8efeabd90818df6d7c236559b17f7519d4aa73050104240c5d"
+    },
+    {
+      "file": "src/components/layout/__tests__/Header.tablet.test.tsx",
+      "line": 5,
+      "column": 30,
+      "endLine": 5,
+      "endColumn": 79,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "8aa47d18bf51f8a2189278043629d64d88c4e300838681576d0c2ac0d6cf81d4",
+      "lineHash": "0fd2f27a478608f4f253933eafe1cb44222d74439444a2181800359aa1c768da",
+      "contextHash": "421de8f432e1d0febcb2cdae30114279dae7bca6890bc8914b03a0205a667c77"
+    },
+    {
+      "file": "src/components/layout/__tests__/MobileBottomNav.contraste.test.ts",
+      "line": 11,
+      "column": 13,
+      "endLine": 11,
+      "endColumn": 74,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "19ce4104a6d70ae6b5f94cc9adee71398426db4ea6beaefb146b0ecb821ce64c",
+      "lineHash": "6b9b48a4f8b3de7c8d307c583f5b1355d9788e1850102c7ff6c9044b84890d11",
+      "contextHash": "ba6ca50a429e8a1372d101d0ef673a651ebd97caa530639c0bcd5674b8fc5acd"
+    },
+    {
+      "file": "src/components/layout/__tests__/MobileBottomNav.contraste.test.ts",
+      "line": 12,
+      "column": 13,
+      "endLine": 12,
+      "endColumn": 102,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "fae9c2cb99b9b7628b575d6e55a2f1f21f5f6600378aa108a343edf30b4ddea4",
+      "lineHash": "aee458abce6acd36647869d0377c9b9ebf55424c718898afe5612013c26d4c47",
+      "contextHash": "486d0cff111b5077d1f26ba674b395cd08d51dc318249ada6834f17e90e2e5d7"
+    },
+    {
+      "file": "src/components/layout/__tests__/MobileBottomNav.contraste.test.ts",
+      "line": 19,
+      "column": 36,
+      "endLine": 19,
+      "endColumn": 106,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "17832d657b9b6c47e6579ff58e605f0eabe6682ba8ddc8173218d2c47ca4f616",
+      "lineHash": "6259c5aa4c478f15c222221ccd61b813928c03c4ef2b0cf19eb1c8b8cf70a45a",
+      "contextHash": "d9929bc0a7aece2652a1f2c4b37aa19b95183d2fbbec75915aa43c10e99dbde4"
+    },
+    {
+      "file": "src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts",
+      "line": 5,
+      "column": 30,
+      "endLine": 5,
+      "endColumn": 79,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "8aa47d18bf51f8a2189278043629d64d88c4e300838681576d0c2ac0d6cf81d4",
+      "lineHash": "0fd2f27a478608f4f253933eafe1cb44222d74439444a2181800359aa1c768da",
+      "contextHash": "092a6cac269922985b103c579b2dccbdc51823b3950674d0e7fb22670122df84"
+    },
+    {
+      "file": "src/components/layout/__tests__/PageHeader.test.tsx",
+      "line": 51,
+      "column": 19,
+      "endLine": 51,
+      "endColumn": 35,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readdirSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "a3b335769bdf5af3b02ca0db26a427c83de99c6933ae6dabb8acc19fc3983ef8",
+      "lineHash": "df3aaaba1bb77a6518c38fc951846afd844e07e43cea498a12be30f78588192b",
+      "contextHash": "2cc724aa0760c707de761ae7e6f637c5a0ff1d30bcf0e75d911f00227a998868"
+    },
+    {
+      "file": "src/components/layout/__tests__/PageHeader.test.tsx",
+      "line": 53,
+      "column": 41,
+      "endLine": 53,
+      "endColumn": 78,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "0a8b8c665ba2e09846df07bed21b4542010b150bbea56845fcf4553e3f568682",
+      "lineHash": "cc9018d1067147533262490ac847cf3ca9fb8a355544d2c24deb60f4c05ec2a4",
+      "contextHash": "24b7e4ba36e3ab9b8882247c4f6565daa695b729aaed89a59b8a3166d094976d"
+    },
+    {
+      "file": "src/components/layout/__tests__/Sidebar.navegacao.test.tsx",
+      "line": 53,
+      "column": 58,
+      "endLine": 53,
+      "endColumn": 85,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "4391ef6c4dabe18c1ddc730a0bee6d2dd97650c79a77404c48b31b8a4d3b2b4a",
+      "lineHash": "51f3dea8fb9e591919ddb0369aaa3bd9b566d1dd92f8e3f33c75696e3ce8833e",
+      "contextHash": "d4d66550590c84daf712e154f2448aa792341ef1d42130ed36cccd44d53afce4"
+    },
+    {
+      "file": "src/components/layout/__tests__/tituloDaPagina.test.ts",
+      "line": 9,
+      "column": 16,
+      "endLine": 9,
+      "endColumn": 76,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "20dbb1cb05e2ac62d09ccc0b7e0635e31bec785aadd42edfb9ae813b75654a62",
+      "lineHash": "b159fd068af87471b9ef7986e38123fe02ee866e4562ceef3d032e1027c0c344",
+      "contextHash": "2d04fa3166f751ed8f1a87c65fe4ab0b16300bfb8b2dae3a200c32bba0c26b35"
     },
     {
       "file": "src/components/layout/header-actions-contexto.ts",
@@ -771,6 +1665,20 @@
       "contextHash": "e7d1f9ee1bcd64e4f8f97aa7a5e117655941ba4412b79f6d976c03cbd06eb493"
     },
     {
+      "file": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+      "line": 74,
+      "column": 15,
+      "endLine": 74,
+      "endColumn": 104,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "9e91ec98fa091ab486b1b3c0097d664b966c84ede4e8d19663f48d27c96ee4f3",
+      "lineHash": "b39de8b9646cdcf0a97ede61b4644427d5afdb0fb10d059d6df262f053297958",
+      "contextHash": "dd34f9092bb6e2351164ea4d1758915b7832f9396953d575aabf096570056917"
+    },
+    {
       "file": "src/components/map/liveMap/useLiveMapView.ts",
       "line": 72,
       "column": 53,
@@ -911,6 +1819,20 @@
       "contextHash": "fd60935b08e3ca2caf58d26f817ec4cc9cacc33fb1bbf4ba3cc2ae22d948eb2d"
     },
     {
+      "file": "src/components/orders/csvImport.test.ts",
+      "line": 62,
+      "column": 15,
+      "endLine": 62,
+      "endColumn": 104,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "e6705c1ffcbae9b58f0a012e7227bd990829ea5a2c088556e75d76d09757eb34",
+      "lineHash": "c470a62d6887fb3f5dbfb8b33cd22363066bf8a961bb03bd2613ec70829212fe",
+      "contextHash": "d030d86482689323c809f5975775a7db19d2abd1c618076b3578e478dd5a337d"
+    },
+    {
       "file": "src/components/orders/newOrder/ScheduleSection.tsx",
       "line": 24,
       "column": 41,
@@ -937,6 +1859,62 @@
       "spanHash": "d8171d118e19556010680eb7b3001365c6aed91869027eb5edd26dca0c6c2609",
       "lineHash": "455c7a7ce7da031c1d945b586f7fe2855465823185b5f74f7f9e2f693ffb4de1",
       "contextHash": "0c62232843c025600d550c3f1d7b8dca7b34dfc4486e669edd7304528e7e5788"
+    },
+    {
+      "file": "src/components/orders/orderDetail/__tests__/iconesVeiculo555.test.ts",
+      "line": 34,
+      "column": 17,
+      "endLine": 37,
+      "endColumn": 4,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "88c4c59123de9fa41352e88c1eb8f385a57dd874350b38efe9b68236f974655f",
+      "lineHash": "60089e7937b7ea0c7d90cb9fe04026f718707e1a12c41cc444a4c8fded878d5f",
+      "contextHash": "44723b1e2b8f64886e8cd3522f61218c4cb7aa0e56863454d723a1b9553ba6e4"
+    },
+    {
+      "file": "src/components/orders/orderDetail/__tests__/OrderActions.invalidacao.test.ts",
+      "line": 5,
+      "column": 15,
+      "endLine": 8,
+      "endColumn": 2,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "d5ef0d8a7d75a43e5f0222661d92cf17c03bbe9d2679d626ebd5688094130945",
+      "lineHash": "60089e7937b7ea0c7d90cb9fe04026f718707e1a12c41cc444a4c8fded878d5f",
+      "contextHash": "54ae55b61ad70ccdac845d35eab92fff9361334e0b3b68a28a033034c7c153f1"
+    },
+    {
+      "file": "src/components/orders/OrderDetailModal.stops-error.test.ts",
+      "line": 11,
+      "column": 12,
+      "endLine": 14,
+      "endColumn": 2,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "8b8bd886b04d3ca236810fae975c34e043cc092e3b0223e31c17c9ee80f38ef3",
+      "lineHash": "e8bf3096f664b8e3322c11ed7042ac1229600ce75477144cfc877763bb1b0301",
+      "contextHash": "e0a73d6bacf1e4c07c13249683a33528d8bf2c42aabb4b77a4f8e858cf74ae9a"
+    },
+    {
+      "file": "src/components/orders/OrderDetailModal.stops-error.test.ts",
+      "line": 7,
+      "column": 13,
+      "endLine": 10,
+      "endColumn": 2,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "4db866e287b85542bd78838ccd9c99a9dd7b4a8294f20123f0393d7c1dab4f23",
+      "lineHash": "cc486c138b0b925cdb3eb72c982b73c29f636fd25580765e15afb9db5ea5e26d",
+      "contextHash": "8326699f7b95e955dc1313951d6d7167686ce24ce104fe9d7cbaa7c0ab646ca2"
     },
     {
       "file": "src/components/pwa/OfflineIndicator.tsx",
@@ -1513,6 +2491,90 @@
       "contextHash": "4669022ace9ff722458cda74ab9f3726ca907f20efdd0b9e34908eaf37d6d78c"
     },
     {
+      "file": "src/contracts/fixtures.test.ts",
+      "line": 26,
+      "column": 34,
+      "endLine": 26,
+      "endColumn": 87,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "6ea892ef41a14ddbb1f29ec787181248248cfc6572067992ec61152426526555",
+      "lineHash": "96c3ba5c6c11b2b8891c369ee2634c5edfd3abc12f1042edf485c0a33c80b8c3",
+      "contextHash": "8bf635ff293fe9bd83a26d10e1241cd36dc14c8ca655d580a3ac04d65d7be0c6"
+    },
+    {
+      "file": "src/hooks/__tests__/ratingAusente.test.ts",
+      "line": 5,
+      "column": 29,
+      "endLine": 5,
+      "endColumn": 76,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "e47b262df778619734e059595458399bf89d454a48e069fb94e9bea04deae13f",
+      "lineHash": "be6a8cbb9d80fd19428acffdf7c401b7ce28bca1c4e48a602e045e98bfa1027e",
+      "contextHash": "5522cae421b0895a4fc741c0391c83a3f030553f4f13ee92203abd6fd2f4219c"
+    },
+    {
+      "file": "src/hooks/__tests__/useAccessibilitySettings.test.tsx",
+      "line": 82,
+      "column": 17,
+      "endLine": 82,
+      "endColumn": 75,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "60a444a7f349b5f490b87e604c74095ed01180c93255341c0c576e0ff19c6d41",
+      "lineHash": "9ea036e8a01a5f9af6e442de4dff43afd5296ba325d959671afbd25229b421ef",
+      "contextHash": "9a980df7d2479d81feb08fd1d781a97f122b93af5821ec54ecbf6825bfd47e2d"
+    },
+    {
+      "file": "src/hooks/__tests__/useAccessibilitySettings.test.tsx",
+      "line": 90,
+      "column": 18,
+      "endLine": 90,
+      "endColumn": 75,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "fb224cf4f6580e212d4de8a401b8d6a4a31f12c235dc8deb790e91a07c7213de",
+      "lineHash": "1e48896e85982793d8eb743b002324cdb610020c05de27a7f468719ea54ea64f",
+      "contextHash": "d4c67b97b49c397431b385972af31fc6c970170ef263d19caf0529066413b667"
+    },
+    {
+      "file": "src/hooks/__tests__/useSidebarCounts.test.ts",
+      "line": 35,
+      "column": 17,
+      "endLine": 35,
+      "endColumn": 83,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "599a09e93b8094969c81342488cb5e25dbed34d7c4d57cf3a0ead7347546cf05",
+      "lineHash": "bd51a56e383f3b87a52479737fe335b4a64319be2a417ce82e056ff3995a0940",
+      "contextHash": "61adfc10a90515581bdcd04da93c773fb482af05d6e694f8f96d50123afb10c5"
+    },
+    {
+      "file": "src/hooks/__tests__/useUAPI.wallet.test.ts",
+      "line": 5,
+      "column": 28,
+      "endLine": 5,
+      "endColumn": 75,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "e47b262df778619734e059595458399bf89d454a48e069fb94e9bea04deae13f",
+      "lineHash": "c4651315abc1c57a3b2cd7ed76740eb0bcd57debf70c6a948ebda167c644578f",
+      "contextHash": "33732a33354b03c853e6bf7ea0b3bb6dbbb3747fd3ad1ef02e753e68e611022f"
+    },
+    {
       "file": "src/hooks/healthChecks.ts",
       "line": 190,
       "column": 12,
@@ -1527,6 +2589,34 @@
       "contextHash": "7a2b9dbf8ed6843b5c0a1e2822371273e885b22a47609e615a157226ccb1310e"
     },
     {
+      "file": "src/hooks/jobQueueButtons.test.ts",
+      "line": 5,
+      "column": 14,
+      "endLine": 5,
+      "endColumn": 84,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "fdba8541a7eeada1f7425cfa6b4feb37fd094eaf056c80045f937cba0b5cf22c",
+      "lineHash": "ea4c8da6d968ed73a1e2a6b6dd581bcf3b643ef312aac3c8e5359dae0c7d00dd",
+      "contextHash": "3cbbc22316c5caa191937a2d45af8d3567a0a86fcdefb0da485f27d76be137a8"
+    },
+    {
+      "file": "src/hooks/jobQueueButtons.test.ts",
+      "line": 6,
+      "column": 14,
+      "endLine": 6,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "0ab876b2b522e6a82aca7af52d310acdc62c560820f3e32dde13d86710f7a8c4",
+      "lineHash": "7a15f46542d35b83ff42d8bed17b801eee1dd0479cbfb82c83cbcd679cbfde40",
+      "contextHash": "0af3cb2889da9717c00f379dcc87e9c8e88124b859714b5797b34f2e12373029"
+    },
+    {
       "file": "src/hooks/navegacaoProviders.tsx",
       "line": 44,
       "column": 5,
@@ -1539,6 +2629,48 @@
       "spanHash": "96fcd3d68e97b0fcc109ca56547a566ef3be12b8936df8f0f7a8633cfb49c099",
       "lineHash": "45fedc344acaf7871c93528449f99c46878ae7f9cd5f8ef30950a9aece5906ad",
       "contextHash": "2c00fe12c9156e37435e61aeb0cfc009d258acfd35b4f7439d3bd762dcd1655a"
+    },
+    {
+      "file": "src/hooks/systemHealth.test.ts",
+      "line": 5,
+      "column": 14,
+      "endLine": 5,
+      "endColumn": 77,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "4d65eef2e5c7cd14ac650c4098c5a57c0822fdbdedb8d504ed766156090165a8",
+      "lineHash": "1fc19bce6201e092e8dc6c82c22b05d5f0471f7819e12b9b66bc01ec4b09860d",
+      "contextHash": "67a4e881695bf47ca3600ae2276c895650cd82b3145b63e780e97b42fc517759"
+    },
+    {
+      "file": "src/hooks/systemHealth.test.ts",
+      "line": 6,
+      "column": 14,
+      "endLine": 6,
+      "endColumn": 88,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "ed6c97573aa94a033ff26e107aec4b4d6e522ec131e38994cd6a50e145f5f2a0",
+      "lineHash": "4acfab0e3843bc5b6644ab6b7c726662c6f346a7b6ad1cae1aca704d15ccd493",
+      "contextHash": "8654eb80da630d1e0c5fbc49a847ef31c5359aa49e0062d5c9d83787faf13e05"
+    },
+    {
+      "file": "src/hooks/systemHealth.test.ts",
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 109,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "1e7464afb5c58818019b2ce550a67f6073d6cd32daeca74a4e8bcc1727c564e7",
+      "lineHash": "9236a28ddc4c661e6e358dc349cd18f91be93b1ada0b64795a6b19451cb1df83",
+      "contextHash": "9639918ff9e5abdcf301a1611b7a13bb3a7ae322560e9c678240bd94c66b6327"
     },
     {
       "file": "src/hooks/use-mobile.tsx",
@@ -1877,6 +3009,62 @@
       "contextHash": "b66e0147128769e600493cfb4fa555584b80c4d4febcea4310c3eac033279d14"
     },
     {
+      "file": "src/hooks/useEvaluateDriver.test.ts",
+      "line": 6,
+      "column": 14,
+      "endLine": 6,
+      "endColumn": 108,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "9d36e3e8f7cc8c11186f7d749e697446fe1eb7a32037b6c3d21ab7bb2c378b6d",
+      "lineHash": "8626a784708334eda9989857dea27050e26c028c58f11db2a5928bcc1a91c18a",
+      "contextHash": "a84291a4b91cc578ba5f814cddda444669b20f4c79c9cb10fd1db2e052903087"
+    },
+    {
+      "file": "src/hooks/useEvaluateDriver.test.ts",
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 81,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "c2f06b1ccb2d00bc02bc776c5820e73c4d33770bed95a8a6c7624531ac15cbaf",
+      "lineHash": "df5833aed5f94608bce0415142523b445d4a826f9224a157e0a7fe6fb010b5f6",
+      "contextHash": "89eea567e9f1dd6adaad3dbc098896f2fb553c066e91a8cdc2feac87263e3012"
+    },
+    {
+      "file": "src/hooks/usePermissions.gate-error.test.ts",
+      "line": 36,
+      "column": 17,
+      "endLine": 36,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "603ac91ddf03ac598235cf0e26c29dcf4268aabe78da2de129885228aafc552c",
+      "lineHash": "1c5b10d8ee4dae2e0fe6c60c84a4bb640ab06dd766ff52d594bf5743d3b46349",
+      "contextHash": "e3e06ceb0df6d061b7af58079974dfca2781e5f97f2d7ff61d3cff1a5b5763ad"
+    },
+    {
+      "file": "src/hooks/usePermissions.gate-error.test.ts",
+      "line": 5,
+      "column": 13,
+      "endLine": 5,
+      "endColumn": 85,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "596e875aea80f88f882647b2aa029283c9f7114f42ad9f7e4b5bb539d30fa06d",
+      "lineHash": "67aefb70a76d4ec091ec52f3e54be0aec95881329fe822cae02c0d11c906502e",
+      "contextHash": "533ffce0c93ee27fdebcf529fc4d2753bc6ef0f90a233a3133a03b699c6bf290"
+    },
+    {
       "file": "src/hooks/usePredictiveAnalysis.ts",
       "line": 250,
       "column": 5,
@@ -2017,6 +3205,20 @@
       "contextHash": "565f2cd12f4a9dc54177ab09d81390f5e2d0f0ba1803547fee51766f29848a9a"
     },
     {
+      "file": "src/hooks/useSLOAvailability.test.ts",
+      "line": 42,
+      "column": 15,
+      "endLine": 42,
+      "endColumn": 76,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "959d455f8faac4884fbcf760b4d4655ec038f55a396a145ba3f9d74add688531",
+      "lineHash": "af9c52cbb8099df9729ccada3f7867dccb99595b5f74f2dedbd61c64fb94a983",
+      "contextHash": "23270274e8e6d016328666d74473ad89c9f033a024c44d829fa21d46c489678b"
+    },
+    {
       "file": "src/hooks/useWebAuthn.ts",
       "line": 199,
       "column": 24,
@@ -2029,6 +3231,300 @@
       "spanHash": "fe7ced69c1b3ca3eee6ea0a1f254040c0c4c947fb8de09b4da49e2e1571e410f",
       "lineHash": "29c6647ef318f1a33f69e0c58bac215d885e3d943c68bde738418b4320495258",
       "contextHash": "b47901263c94813ec3a94a8144bf5251a15f2f84bef12ce50edf2605dccdf662"
+    },
+    {
+      "file": "src/integrations/supabase/previewAuthStorage.ts",
+      "line": 24,
+      "column": 7,
+      "endLine": 24,
+      "endColumn": 93,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "8f8b104410b5490dd76146386366d186028fd72790a7615888d1efaf3dd0d25d",
+      "lineHash": "a0a63be31fb3153f4469dd03b3118272df59c3696719fd5ed7bf0ac40adaf6f8",
+      "contextHash": "e7040040f9e77e160624011d6a98439aaca7a03bba5e6a9167437e2aadeeae50"
+    },
+    {
+      "file": "src/integrations/supabase/previewAuthStorage.ts",
+      "line": 25,
+      "column": 7,
+      "endLine": 25,
+      "endColumn": 67,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "e5e9ace846689cdfd359e3c6d18ba594200f6de82152f89a39c7faf78c29b0b4",
+      "lineHash": "e9601ff57c910cdd68c9ae53badd4590e41e6e20f94802614de3f4d1d8d272d1",
+      "contextHash": "4be76ddeb9b05cb6c8e90e87447751213b73a63a90080cc3ecf2a4294ca06688"
+    },
+    {
+      "file": "src/lib/__tests__/lalamoveContract.test.ts",
+      "line": 104,
+      "column": 14,
+      "endLine": 104,
+      "endColumn": 52,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "c77849bcf9d94db320062b88382e169d15aa732fcd37559271096d9aeb0d4e52",
+      "lineHash": "15ff20ce9e2cfc5d84746361478cab8ab4cbf1d03013230975293b7c44351932",
+      "contextHash": "f9973d542737563b8a4782af2142b78ba87609d279692355bfa7ab43e7cd3266"
+    },
+    {
+      "file": "src/lib/__tests__/lalamoveContract.test.ts",
+      "line": 97,
+      "column": 20,
+      "endLine": 97,
+      "endColumn": 76,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "2496b375a26cefd7656055df54e624c192b6a2fae608e32e65e71fc95ab269c6",
+      "lineHash": "cc5de8bf71d74ff8853b9c68dacd838ace16c32a8f8d0fa72a8c905be9fa17ad",
+      "contextHash": "267567999c4523495419efb5aa32a63d9a61f0c3fa6cf36a87880bab1b5dd21e"
+    },
+    {
+      "file": "src/lib/__tests__/motionTokens.test.ts",
+      "line": 6,
+      "column": 13,
+      "endLine": 6,
+      "endColumn": 72,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "7e19b80fc0e9a0f9d08e805eaa9645c02dd2899a7c258f5ba2188213e37f85a5",
+      "lineHash": "9a1dd35dc1d6a79ada055dcab929dc97d5cb9d21947945be9243cb64259d6ba2",
+      "contextHash": "fd7dcc9bc5b40c4a16ab9ee4315e0e8d8ec8bf69c7a023bc7472765e91e4d6b3"
+    },
+    {
+      "file": "src/lib/__tests__/orderSearch.test.ts",
+      "line": 63,
+      "column": 16,
+      "endLine": 63,
+      "endColumn": 88,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "a4eb2b9f31640e4de55dfe302167dd3498fc870ef2d03eaa990b769b06e8c9b5",
+      "lineHash": "e0a11f1d68889709b4b92237db13491ebe38417cae91eff729ed9c1a9798d898",
+      "contextHash": "b8ca62b814dea0270b4fbf29dbdb2d3f4f6c6e29639879a9b8f06fa81bd3c8ec"
+    },
+    {
+      "file": "src/lib/__tests__/orderSearch.test.ts",
+      "line": 79,
+      "column": 19,
+      "endLine": 79,
+      "endColumn": 89,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "b5aaf3c34d71b2b4a2158587a34eed7a4b7d96f386ece931f5c8aad8c3d8af20",
+      "lineHash": "3882d10aec0d128d38240bfd94715398ee9f72bfcf72a3736c6cfb628ed39228",
+      "contextHash": "9222a74d096b9e719b6ea46c61827c6751e2fb95088b15b107c9ed80a8487a08"
+    },
+    {
+      "file": "src/lib/__tests__/previewHosts.test.ts",
+      "line": 13,
+      "column": 35,
+      "endLine": 13,
+      "endColumn": 82,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "1fb87c513d052268dbf45afc735f9b4b1cc7cf9e179d87088dfc69dc3cebc350",
+      "lineHash": "d51e995e7c438f40a744a2679119ffa6c2b6bde3151efed1a838bafbf432ca3f",
+      "contextHash": "84880a338fd1c1720c694b8f08b25daec0671e7f0e064925649cecc83fcbb028"
+    },
+    {
+      "file": "src/lib/__tests__/privilegedRoutesMfa.test.ts",
+      "line": 39,
+      "column": 15,
+      "endLine": 39,
+      "endColumn": 72,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "0cfde3d521cf064f36793af4b91d572824cd82caee48e99d42acb4881b5d4649",
+      "lineHash": "d3fc0dc3b7b9f548bc3d2dab8150f1f58929115db73a26b6a6deab57092516bc",
+      "contextHash": "98b4e74d4e09d6697a9c6950f1867147972c816ca8c57d3c06e1be1511910a5a"
+    },
+    {
+      "file": "src/lib/__tests__/sidebarRoutes.test.ts",
+      "line": 24,
+      "column": 17,
+      "endLine": 24,
+      "endColumn": 69,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "eac49f8375ce1b6ae85d73b7621e2ebfad0c9af3c717085ae4154613c5337312",
+      "lineHash": "d3353e519ed8aa921f38a27382d77382cea8b406e3868d2071e2061a13faee24",
+      "contextHash": "14f86d6669e0bce0e893dd4daa1ed95f7c3b9e00c8289122f3c682cd0dfda64f"
+    },
+    {
+      "file": "src/lib/__tests__/sidebarRoutes.test.ts",
+      "line": 27,
+      "column": 21,
+      "endLine": 27,
+      "endColumn": 77,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "e89bf1b3ef79eb79c59d33b802416fa571ea2d7a393f92c68a8dee944aaf9bce",
+      "lineHash": "3919d4f38e233df3a4bcdbe1f95adff8af478f7da8a7898539339969641ea0ff",
+      "contextHash": "b34731b279bde4f90bf1d0a7fc5a8cb131ed8aab7902f842ebdab66a3a69f790"
+    },
+    {
+      "file": "src/lib/__tests__/sidebarRoutes.test.ts",
+      "line": 40,
+      "column": 17,
+      "endLine": 40,
+      "endColumn": 69,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "eac49f8375ce1b6ae85d73b7621e2ebfad0c9af3c717085ae4154613c5337312",
+      "lineHash": "d3353e519ed8aa921f38a27382d77382cea8b406e3868d2071e2061a13faee24",
+      "contextHash": "b8db6a623e29e1d6a0ce52f217efc33024a4c0176fd31bf6069f3e25dbce680a"
+    },
+    {
+      "file": "src/lib/__tests__/sidebarRoutes.test.ts",
+      "line": 51,
+      "column": 21,
+      "endLine": 51,
+      "endColumn": 77,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "e89bf1b3ef79eb79c59d33b802416fa571ea2d7a393f92c68a8dee944aaf9bce",
+      "lineHash": "3919d4f38e233df3a4bcdbe1f95adff8af478f7da8a7898539339969641ea0ff",
+      "contextHash": "41c7ce06ab67634859dd7b51da532b2c87f37cb48cd4f3116afa80677824ceda"
+    },
+    {
+      "file": "src/lib/__tests__/statusPalette.test.ts",
+      "line": 10,
+      "column": 29,
+      "endLine": 10,
+      "endColumn": 115,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "5c157cd7804110e608d1a6a98757056ca9f3d301ecbe892b15f4a079859e66e5",
+      "lineHash": "d3735b5c042e1811c387a3ae345db3da60cae5500a538cd390bab7a4aecf5341",
+      "contextHash": "4a8b5d5beb7a636d121f0d90af2d92b2f187d37d5b6d11bba0891bfe293c6443"
+    },
+    {
+      "file": "src/lib/lalamoveUapiPayload.ts",
+      "line": 131,
+      "column": 17,
+      "endLine": 131,
+      "endColumn": 78,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "c0963693a5aecca884d9c3680f4fb2c716a5dbe8fd219c485119f0a17b177f92",
+      "lineHash": "5b08e9218b36344941e0c71ae636e3e7dff79ba79c427bbdfc5e6246b0280c78",
+      "contextHash": "dd660c8a9c6a4da7cb4b62aa807f448d01dc26468a3589f9db5d6693ba6b5549"
+    },
+    {
+      "file": "src/lib/money.ts",
+      "line": 56,
+      "column": 50,
+      "endLine": 56,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "0ad2987e692df086d6efebb7a308662c75df3e6a4ff02773ba8afaa830c9aa1c",
+      "lineHash": "4a48ea43d51c833f24b6de72aae7fb42912d2ea21adce582ee461f2b9ab64bcb",
+      "contextHash": "70306c8245265a8fc8eb931d25bc0f0dc11e827b420cfd3ad03a95e2ffdb3e71"
+    },
+    {
+      "file": "src/lib/wcag.ts",
+      "line": 39,
+      "column": 15,
+      "endLine": 39,
+      "endColumn": 85,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "b1a080469803ce98643f11e498b892a82855404e86c27273132f25c17f48e9db",
+      "lineHash": "838affc0cf4ef6ea2cf37d87c419ac80ae1d4879adac2af5322fe93ca453fc7a",
+      "contextHash": "790168eed415b87f94a84f2aa24413d1d73e6ba2474f0ccba7d6f300c7a13d33"
+    },
+    {
+      "file": "src/pages/__tests__/abaNaUrl.test.ts",
+      "line": 22,
+      "column": 10,
+      "endLine": 22,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "78200ba87a7e562cf59feca235ea788ad00a816f169ed6406547980e9dd04aec",
+      "lineHash": "ddabeb18a9242e385f129372f844824ac329533bee00c6a4a89f099460b96d8e",
+      "contextHash": "fd37c72370c8b1517681d75601525ec22d77121366c3f53612fc6c09631a3314"
+    },
+    {
+      "file": "src/pages/__tests__/DashboardRedesigned.swipeAlerta.test.ts",
+      "line": 11,
+      "column": 15,
+      "endLine": 14,
+      "endColumn": 2,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "c4455d12d061721d2965b80874285398fd9af55f7c2d990852f4a3dc31cc9b1d",
+      "lineHash": "60089e7937b7ea0c7d90cb9fe04026f718707e1a12c41cc444a4c8fded878d5f",
+      "contextHash": "9d7145a4f580a73ee1801035c6469659f1beb15205d10a49d031e971cf0917da"
+    },
+    {
+      "file": "src/pages/__tests__/riskRuleFields.test.ts",
+      "line": 14,
+      "column": 17,
+      "endLine": 17,
+      "endColumn": 4,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "091557d0e33eaa97751caa13d35b65b16be230c3697a6804d8bfee2084dece13",
+      "lineHash": "60089e7937b7ea0c7d90cb9fe04026f718707e1a12c41cc444a4c8fded878d5f",
+      "contextHash": "bf36c4d9548e5a43d5dc4a64901b0b6c8df9b31399468948e6a3cea34a1556f0"
+    },
+    {
+      "file": "src/pages/advancedReports/__tests__/reportsSections.test.tsx",
+      "line": 99,
+      "column": 58,
+      "endLine": 99,
+      "endColumn": 80,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "d0da3a33183078b043be27003bd3ca83b2338cbc0168ad4db50efd2ac5226857",
+      "lineHash": "8d58995d0c1a926fb40afca8411e4ac0c9b021e700e026ae5d0d0ebc87019cf8",
+      "contextHash": "732e59da6cf69f9517a478efc96a5eb6d3d6f0c39822cd695e62da69155b3a68"
     },
     {
       "file": "src/pages/AlertsPage.tsx",
@@ -2073,6 +3569,90 @@
       "contextHash": "515a665dcc019bccfe3c3c9cf23c2d7c97e5bab78a00985345c49c52fd687f88"
     },
     {
+      "file": "src/pages/camada-servicos.test.ts",
+      "line": 16,
+      "column": 19,
+      "endLine": 16,
+      "endColumn": 48,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "5f12eea979d23e641e3a564cc97dc9dbc21cd6a0c073244dd8fed428ae1f5f03",
+      "lineHash": "d8fb7bad030511a02ba43ed2dc7081c367655a84deefe242e0a1a39ebc17e0d1",
+      "contextHash": "a743824cbf6ed495e875740835ebf80202b7d181ceace83a003ff3d628efb2cb"
+    },
+    {
+      "file": "src/pages/camada-servicos.test.ts",
+      "line": 6,
+      "column": 10,
+      "endLine": 6,
+      "endColumn": 26,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readdirSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "a3b335769bdf5af3b02ca0db26a427c83de99c6933ae6dabb8acc19fc3983ef8",
+      "lineHash": "6b1304ba87bd6c8b0eea8b7941d9a312f391d4e532e7d7fd0c032f8ecb463a96",
+      "contextHash": "c8a9c46ed4e7af241889dc8fbb54d88af2a40bbfa9a1ff753b303acbc722858a"
+    },
+    {
+      "file": "src/pages/camada-servicos.test.ts",
+      "line": 8,
+      "column": 9,
+      "endLine": 8,
+      "endColumn": 26,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found statSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "25b5c899725f1c1f6bbdea2ce15aca65eb5b3e231ca33d7122d241760e903727",
+      "lineHash": "2717737a2e8e965fe28d044f5b32c46f2ac47986903867d6856d998dc1563066",
+      "contextHash": "4dabf363eb124e582e3884f2052a92fd0aa71bcfa35380c99e33200c27ac80a0"
+    },
+    {
+      "file": "src/pages/dashboard/__tests__/quickActionsPanel.instalado.test.ts",
+      "line": 11,
+      "column": 19,
+      "endLine": 14,
+      "endColumn": 2,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "c4455d12d061721d2965b80874285398fd9af55f7c2d990852f4a3dc31cc9b1d",
+      "lineHash": "4c78a053a5acc0e23093f63aa99adfdf9e4d99ba1c81e3608c90705c975f6d9d",
+      "contextHash": "e76a9a7c163bf2738ed0a9f049f9fb93b4fed637ac32f57a6323c314e4bd2cda"
+    },
+    {
+      "file": "src/pages/dashboard/__tests__/quickActionsPanel.instalado.test.ts",
+      "line": 15,
+      "column": 14,
+      "endLine": 15,
+      "endColumn": 99,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "1f012d717b3a2c8df1aeb477e514b284f321f879c0dc03cad24379a175fa0458",
+      "lineHash": "b516eb87fc4dd15a3d929ba9f6d2bdcffb120e754ee7e048d5846651a57c8c4c",
+      "contextHash": "0e000e2b9bd34d50947e71326dab50a6324ae0b686182235e21f317aeb01e589"
+    },
+    {
+      "file": "src/pages/geo-ip-aviso.test.ts",
+      "line": 10,
+      "column": 31,
+      "endLine": 10,
+      "endColumn": 80,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "8aa47d18bf51f8a2189278043629d64d88c4e300838681576d0c2ac0d6cf81d4",
+      "lineHash": "c01149024605b3636e366f237b3221d4dcfc0f4429a9898aa0c6dd2785b4a0b3",
+      "contextHash": "8419ed0f4ac016578a62cfd17506e4992a7960f0085b6781521144f3587537c1"
+    },
+    {
       "file": "src/pages/IncidentsPage.tsx",
       "line": 72,
       "column": 5,
@@ -2085,6 +3665,20 @@
       "spanHash": "48539d2067cadbd9e3e40b29dbd7f16753f50a9082b37acb5f6542ae3efb9668",
       "lineHash": "6307a9372480a39608953fbf57e9d18e69e81ce2e7cd041fda0eaac0b0bf12c5",
       "contextHash": "d3b051e2c80d61a5a104643ec08c7511daaf121626cf830e62fc90689a489891"
+    },
+    {
+      "file": "src/pages/mapsSettings/__tests__/constantes.test.ts",
+      "line": 16,
+      "column": 17,
+      "endLine": 16,
+      "endColumn": 46,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "9a6698544c19009aa6eac75abef8dca076ea4418f51c590e20e685009b5b9f77",
+      "lineHash": "ce662fac547c5d2cd88802ecb31dfeb7d60c9c0f161c91046025a73d5f02e8e7",
+      "contextHash": "68899cb4cf3bdf52dea2b1556b6f38035cce5350a7147fef51cf8d00dff1044f"
     },
     {
       "file": "src/pages/orders/OrderCard.tsx",
@@ -2227,6 +3821,20 @@
       "contextHash": "b63357999bc8e099287e8512caa8516b6e6074732382d09fa58fabf5fb9095fd"
     },
     {
+      "file": "src/pages/ResetPasswordPage.tsx",
+      "line": 63,
+      "column": 5,
+      "endLine": 66,
+      "endColumn": 6,
+      "severity": 1,
+      "ruleId": "security/detect-possible-timing-attacks",
+      "messageId": null,
+      "message": "Potential timing attack, left side: true",
+      "spanHash": "6b8858072b8269b63a9ca4b2b59a033e597d570588e9c651070c528b9b7551da",
+      "lineHash": "cf35b734e3269d29f7cab310918f874f065bb30ac2f84d15218613dcd1be9e19",
+      "contextHash": "9e755963b2b767359a3218041101fe09619f4def3fbdc757d8b3cf6a3efd1717"
+    },
+    {
       "file": "src/pages/RiskRulesPage.dialogs.tsx",
       "line": 17,
       "column": 14,
@@ -2339,6 +3947,90 @@
       "contextHash": "c1d6a0d0f62f3c9c5bf2f9907a1fdcc8c5f62c0f6e2baa5fcb32e28da9997d44"
     },
     {
+      "file": "src/routes/__tests__/inventario-rotas.test.ts",
+      "line": 10,
+      "column": 16,
+      "endLine": 10,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "98d30ae5d30d39bd8208063c20cec5c848719ab5309e9239f201ec612c00277a",
+      "lineHash": "b65e954092fe6af1fefdc2118929f00d076001f6f5ab8fa4e256a3e51dbae8b0",
+      "contextHash": "dd35c8f3ad51f1397c320d4167fecd1da232173634163b31fcc049c2d10fe6e8"
+    },
+    {
+      "file": "src/routes/__tests__/route-config.test.ts",
+      "line": 28,
+      "column": 17,
+      "endLine": 28,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "603ac91ddf03ac598235cf0e26c29dcf4268aabe78da2de129885228aafc552c",
+      "lineHash": "aa7ca9dfc2bfcf98efcf2a3caa299d8418ec6cba3bf4ad9d178604d9ea4f6ed5",
+      "contextHash": "354a1b94a18f8c30f2e4f45d59e8821c85fcd92ad23ab5cbe34d1e4441de0a4f"
+    },
+    {
+      "file": "src/types/__tests__/tiposUnicos.test.ts",
+      "line": 18,
+      "column": 25,
+      "endLine": 18,
+      "endColumn": 41,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readdirSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "a3b335769bdf5af3b02ca0db26a427c83de99c6933ae6dabb8acc19fc3983ef8",
+      "lineHash": "95cf4fb7ec04a5367ad1fa62773ce2355cdd24d27a733f87060820c48af11191",
+      "contextHash": "b7d55754ed451c1b07361fc24e53169b7f37bac75a14bdd4740519e33cccbc3c"
+    },
+    {
+      "file": "src/types/__tests__/tiposUnicos.test.ts",
+      "line": 20,
+      "column": 9,
+      "endLine": 20,
+      "endColumn": 26,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found statSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "25b5c899725f1c1f6bbdea2ce15aca65eb5b3e231ca33d7122d241760e903727",
+      "lineHash": "120123e64d5888aa3181aa9a9029f2624ba0d932b4bdab1215a5a588fd196da2",
+      "contextHash": "f574fe088ff6b2573aaafa66f1148e95a4ad3653efebd08e1eaab8a374fabdd6"
+    },
+    {
+      "file": "src/types/__tests__/tiposUnicos.test.ts",
+      "line": 32,
+      "column": 17,
+      "endLine": 32,
+      "endColumn": 83,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "7908fbe3a1ad13f9d8d6bb4eb8b91f361050efe1bdb56195643e022029dee98d",
+      "lineHash": "5ee1fff6cc475afe77aa3e2e57831d02e7db1d9945ebab2cadeb3bce930b2376",
+      "contextHash": "152df83b080d5db58683aab57222235d5173765d1e3a2a2097a09fb4092c5bab"
+    },
+    {
+      "file": "src/types/__tests__/tiposUnicos.test.ts",
+      "line": 33,
+      "column": 50,
+      "endLine": 33,
+      "endColumn": 80,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "23753190e2cb8005888e541532d22d2d1573635e0aa98ab3fd9534ac728dd8ae",
+      "lineHash": "1b758d2f1646fd81c62fa0f732523bf61bb40763f58cdef16116ae99939d3df4",
+      "contextHash": "9d0a378b9942692176c2747b1d36971bb3ea35a3dc8ccebea97aebc4db9c9240"
+    },
+    {
       "file": "src/utils/webVitals.ts",
       "line": 197,
       "column": 5,
@@ -2351,6 +4043,34 @@
       "spanHash": "80202e8ed099a68443cb8824db77d89daa72d2c88efed084cc38205e33f3325a",
       "lineHash": "25d959f87c04d85748765510e4d5d4195e0a2024c859ce1fc586c604c14e039c",
       "contextHash": "52ff968539fd7c19e3e4755fa0b890f24f4dc36b1c0ee6787c8abe5b8d5e2527"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 21,
+      "column": 24,
+      "endLine": 21,
+      "endColumn": 89,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "7f62400af4c21b44af5ba06064ceaa0db3aa16514d5c5377c84f716c5a9f5cb5",
+      "lineHash": "23b5956a83a82fd26c24099a6cd27c67356443c359328f5794bc5e0735c061f1",
+      "contextHash": "d3671939d748e71799fa48d415b218fba1792909bce4717db8389cd70aefcabc"
+    },
+    {
+      "file": "vitest.config.ts",
+      "line": 6,
+      "column": 24,
+      "endLine": 6,
+      "endColumn": 89,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "7f62400af4c21b44af5ba06064ceaa0db3aa16514d5c5377c84f716c5a9f5cb5",
+      "lineHash": "23b5956a83a82fd26c24099a6cd27c67356443c359328f5794bc5e0735c061f1",
+      "contextHash": "55e43ae40d13afbab5b6d67582ee44c8642c5b7f62f5053eaa7f22dbe6a2b4ec"
     }
   ]
 }
