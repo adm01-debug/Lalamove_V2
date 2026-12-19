@@ -53,6 +53,24 @@ describe('Fila de Jobs nao confirma acao que nao aconteceu (M-085)', () => {
     expect(bloco).not.toContain("'cleanup'");
   });
 
+  it('job esgotado entra na DLQ com motivo e aparece no filtro proprio da tela', () => {
+    // Item 716: esgotar max_attempts marca dead_lettered_at/reason em FAILED,
+    // a tela ganha filtro "Esgotados (DLQ)" e a limpeza guarda o job por 180 dias.
+    const migracao = readFileSync(
+      resolve(__dirname, '../../supabase/migrations/20261220000000_job_queue_dead_letter.sql'),
+      'utf-8'
+    );
+    expect(migracao).toContain('dead_lettered_at=now()');
+    expect(migracao).toContain('dead_letter_reason=p_error_message');
+    expect(migracao).toContain('GREATEST(p_days_old, 180)');
+    expect(page).toContain("setSelectedStatus('DLQ')");
+    expect(page).toContain('Esgotados (DLQ)');
+    expect(page).toContain('job.deadLetteredAt');
+    expect(hook).toContain("status === 'DLQ'");
+    expect(hook).toContain(".not('dead_lettered_at', 'is', null)");
+    expect(hook).toContain('deadLetteredAt: job.dead_lettered_at');
+  });
+
   it('todo motivo devolvido pela RPC tem mensagem propria, sem cair no generico', () => {
     // 20270105091000 devolve tipo_requer_admin para gerente nos tipos que
     // disparam envio externo (email/whatsapp/slack/webhook/notification).
