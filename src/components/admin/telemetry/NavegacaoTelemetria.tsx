@@ -137,7 +137,7 @@ export function NavegacaoTelemetria() {
                       <td className="py-2 pr-3 font-mono text-xs">
                         {linha.to_path}
                         {linha.rota_nova ? (
-                          <span className="ml-2 rounded bg-info/10 px-1.5 py-0.5 font-sans text-[10px] font-medium text-info">
+                          <span className="ml-2 rounded bg-info/10 px-1.5 py-0.5 text-xs font-medium text-info">
                             nova
                           </span>
                         ) : null}
