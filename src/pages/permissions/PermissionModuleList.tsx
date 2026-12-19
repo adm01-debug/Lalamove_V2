@@ -77,16 +77,21 @@ export function PermissionModuleList({
                     </h4>
                   </div>
                   {selectedRole !== 'admin' && (
-                    // Wrapper sem acao propria: so impede que o clique no checkbox
-                    // ou em "Todos" abra/feche o modulo.
-                    // eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events
-                    <div className="flex items-center gap-2" onClick={e => e.stopPropagation()}>
+                    // O clique no checkbox ou em "Todos" nao pode abrir/fechar o modulo.
+                    <div className="flex items-center gap-2">
                       <Checkbox
                         checked={allEnabled}
                         onCheckedChange={(checked) => handleToggleModuleAll(module, !!checked)}
+                        onClick={(e) => e.stopPropagation()}
                         className={cn(someEnabled && "data-[state=checked]:bg-primary/50")}
                       />
-                      <span className="text-xs text-muted-foreground">Todos</span>
+                      <button
+                        type="button"
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-xs text-muted-foreground"
+                      >
+                        Todos
+                      </button>
                     </div>
                   )}
                   {isExpanded ? <ChevronDown className="h-4 w-4 text-muted-foreground" /> : <ChevronRight className="h-4 w-4 text-muted-foreground" />}

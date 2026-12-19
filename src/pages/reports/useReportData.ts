@@ -198,7 +198,6 @@ export function useReportData(period: string) {
     }
   }, [period]);
 
-  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { fetchReportData(); }, [fetchReportData]);
 
   return { loading, refreshing, erro, stats, dailyStats, driverPerformance, vehicleDistribution, statusDistribution, fetchReportData };

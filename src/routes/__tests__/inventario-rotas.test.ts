@@ -5,8 +5,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { rotaPorPath, ALIASES_DE_ROTA, breadcrumbDoPath } from '../route-config';
-import { tituloDaPagina } from '@/components/layout/AppLayout';
+import { rotaPorPath, ALIASES_DE_ROTA, breadcrumbDoPath, tituloDaPagina } from '../route-config';
 
 const appSrc = readFileSync(resolve(__dirname, '../../App.tsx'), 'utf8');
 

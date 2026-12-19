@@ -42,7 +42,6 @@ export function useHeaderActions(acoes: HeaderAction[]): void {
     return () => api.remover(id);
     // `acoes` nao entra: refazer o registro mudaria a ordem das telas; a
     // atualizacao do conteudo fica no efeito abaixo.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [api, id]);
 
   useEffect(() => {

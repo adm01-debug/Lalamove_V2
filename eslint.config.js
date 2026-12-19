@@ -21,6 +21,15 @@ export default tseslint.config(
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
+      // Item 596: as regras do React Compiler (set-state-in-effect, purity,
+      // immutability, preserve-manual-memoization) sao advisory e disparam em
+      // padroes legitimos de sincronizacao (matchMedia, listeners, hidratacao
+      // de estado). Ficam como aviso visivel no lint, nunca suprimidas linha a
+      // linha com eslint-disable; exhaustive-deps e react-refresh ja sao warn.
+      "react-hooks/set-state-in-effect": "warn",
+      "react-hooks/purity": "warn",
+      "react-hooks/immutability": "warn",
+      "react-hooks/preserve-manual-memoization": "warn",
       // Etapa 111: acessibilidade verificada no lint, nao so em revisao manual.
       ...jsxA11y.flatConfigs.recommended.rules,
       // Etapa 116: o foco inicial dos dialogos de 2FA e do nome no perfil e

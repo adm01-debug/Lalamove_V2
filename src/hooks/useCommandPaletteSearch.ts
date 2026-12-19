@@ -129,7 +129,6 @@ export function useCommandPaletteSearch() {
 
   useEffect(() => {
     if (open) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setRecentSearches(getRecentSearches());
       setFavorites(getFavorites());
     }
@@ -200,7 +199,6 @@ export function useCommandPaletteSearch() {
 
   // Search database — paralelo com AbortController para cancelar buscas anteriores
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (!debouncedQuery || debouncedQuery.length < 2) { setSearchResults([]); return; }
     const controller = new AbortController();
     const searchDatabase = async () => {
@@ -233,7 +231,6 @@ export function useCommandPaletteSearch() {
     return () => controller.abort();
   }, [debouncedQuery]);
 
-  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { if (!open) { setQuery(''); setSearchResults([]); } }, [open]);
 
   const navSearchKeys = useMemo(() => ['label', 'keywords'], []);
