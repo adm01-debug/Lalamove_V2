@@ -8,7 +8,9 @@ import {
   coletarJobs,
   coletarRuns,
   corpoDoKpi,
+  corpoDoKpiJson,
   duracaoMinutos,
+  kpiPorArquivo,
   maisLentos,
   paginaTemMais,
   runsNaJanela,
@@ -106,6 +108,30 @@ test('corpo do KPI junta tabela por workflow e ranking de jobs', () => {
 
 test('tabela com agregado vazio ainda traz cabeçalho e total zero', () => {
   assert.match(tabela([]), /Total: \*\*0\*\* runs, \*\*0\*\* minutos\./);
+});
+
+test('KPI por arquivo usa o nome do YAML do run e arredonda custo e taxa', () => {
+  const runs = [
+    run({ path: '.github/workflows/ci.yml' }),
+    run({ path: '.github/workflows/ci.yml', conclusion: 'failure' }),
+    run({ path: '.github/workflows/ci.yml', conclusion: 'cancelled' }),
+    run({ path: '.github/workflows/deploy.yml', conclusion: 'timed_out' }),
+    run({ path: '.github/workflows/fora.yml', run_started_at: new Date(AGORA - 9 * 86400_000).toISOString() }),
+    run({ path: undefined }),
+  ];
+  const kpi = kpiPorArquivo(runs, { janelaDias: 7, agora: AGORA });
+  assert.deepEqual(Object.keys(kpi), ['ci.yml', 'deploy.yml']);
+  assert.deepEqual(kpi['ci.yml'], { custo_semana_min: 90, taxa_falha_7d: 0.333, runs: 3, falhas: 1 });
+  assert.deepEqual(kpi['deploy.yml'], { custo_semana_min: 30, taxa_falha_7d: 1, runs: 1, falhas: 1 });
+});
+
+test('corpo do kpi.json carrega a fonte e o comando que o regenera', () => {
+  const corpo = corpoDoKpiJson([run({ path: '.github/workflows/ci.yml' })], { agora: AGORA });
+  assert.equal(corpo.gerado_em, '2026-11-08');
+  assert.equal(corpo.janela_dias, 7);
+  assert.match(corpo.fonte, /--kpi-json docs\/ci\/kpi\.json/);
+  assert.deepEqual(corpo.workflows['ci.yml'], { custo_semana_min: 30, taxa_falha_7d: 0, runs: 1, falhas: 0 });
+  assert.deepEqual(corpoDoKpiJson([], { agora: AGORA }).workflows, {});
 });
 
 test('sem GITHUB_REPOSITORY/GH_TOKEN o CLI sai 2 sem tocar a rede', () => {
