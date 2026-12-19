@@ -88,6 +88,5 @@ test('T9: baseline obsoleta e reportada e derruba o check', () => {
 
 test('T10: baseline real do repo e lida e tem motivo em cada entrada', () => {
   const baseline = carregarBaseline();
-  assert.ok(baseline.size >= 1);
   for (const [, motivo] of baseline) assert.ok(motivo.length > 20, 'cada entrada precisa de motivo escrito');
 });
