@@ -28,6 +28,11 @@ import {
   zappChannelFromEnv,
 } from "../_shared/channels/zapp.ts";
 import {
+  FLAGS_INTEGRACAO,
+  integracaoAtiva,
+  type LeitorFlag,
+} from "../_shared/resilienciaIntegracao.ts";
+import {
   resolverColaboradoresParaZapp,
   type TokenBitrix,
 } from "../_shared/messaging/bitrix-colaboradores.ts";
@@ -1462,6 +1467,30 @@ function maskDestino(raw: string): string {
   return maskPhone(raw) ?? (isWhatsAppGroupJid(raw) ? "grupo" : "numero invalido");
 }
 
+// Item 191: kill-switch do Zapp por feature flag (`integracao_zapp_ativa`).
+// Desligada, o canal Zapp nao e montado e o despacho segue para o Evolution.
+// Leitura em cache de 30s; sem credencial de service role a flag nao e lida
+// e o canal segue ligado (fail-open da parada de emergencia).
+let cacheFlagZapp: { valor: boolean; expiraEm: number } | null = null;
+
+async function zappIntegracaoAtiva(): Promise<boolean> {
+  const agora = Date.now();
+  if (cacheFlagZapp && agora < cacheFlagZapp.expiraEm) return cacheFlagZapp.valor;
+  let valor = true;
+  const url = Deno.env.get("SUPABASE_URL");
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (url && key) {
+    try {
+      const leitor = createClient(url, key) as unknown as LeitorFlag;
+      valor = await integracaoAtiva(leitor, FLAGS_INTEGRACAO.zapp);
+    } catch {
+      valor = true;
+    }
+  }
+  cacheFlagZapp = { valor, expiraEm: agora + 30_000 };
+  return valor;
+}
+
 async function sendWhatsApp(
   number: string,
   severity: string,
@@ -1482,7 +1511,7 @@ async function sendWhatsApp(
   // como canal preferencial quando `ZAPP_API_URL`/`ZAPP_API_KEY` existem. Sem os
   // secrets o factory devolve null e o Evolution continua sendo o caminho —
   // nenhum dos dois configurado é o único caso de falha.
-  const zapp = zappChannelFromEnv();
+  const zapp = (await zappIntegracaoAtiva()) ? zappChannelFromEnv() : null;
   if (zapp) {
     const emoji = getSeverityEmoji(severity);
     const text = `${emoji} *${title}*\n\n${message}\n\n` +
@@ -1583,7 +1612,7 @@ async function sendZappGroup(
   actionLink?: string | null,
   options?: SendOptions,
 ): Promise<{ success: boolean; error?: string }> {
-  const zapp = zappChannelFromEnv();
+  const zapp = (await zappIntegracaoAtiva()) ? zappChannelFromEnv() : null;
   if (!zapp || !zapp.sendGroup) {
     logger.log("[ZappGrupo] Zapp API not configured");
     return { success: false, error: "Zapp API not configured" };
