@@ -22,6 +22,8 @@
 -- `ui-navigation-retencao` as 04:40 (04:30 ja e das Web Vitals).
 --
 -- Reversao: SELECT cron.unschedule('ui-navigation-retencao');
+--           DROP FUNCTION public.navegacao_experimentos(integer);
+--           DROP FUNCTION public.navegacao_indice_experimento(uuid, text);
 --           DROP FUNCTION public.navegacao_heatmap_cliques(integer);
 --           DROP FUNCTION public.navegacao_rotas_sem_visita(text[], integer);
 --           DROP FUNCTION public.navegacao_profundidade_largura(integer);
@@ -39,10 +41,12 @@ CREATE TABLE IF NOT EXISTS public.ui_navigation_events (
                 'route_change', 'back_click', 'browser_back', 'overlay_open',
                 'overlay_close', 'wizard_step', 'wizard_abandon',
                 'guard_blocked', 'dead_end', 'rage_click',
-                'task_start', 'task_end', 'click_grid')),
+                'task_start', 'task_end', 'click_grid', 'fab_click')),
   from_path   text,
   to_path     text,
   via         text,
+  -- Etapa 178: braco do experimento que a tela exibia (ex.: `back-button-label: icone + texto`).
+  variante    text CHECK (variante IS NULL OR char_length(variante) <= 80),
   task_id     text,
   duration_ms integer CHECK (duration_ms IS NULL OR duration_ms >= 0),
   viewport    text,
@@ -103,7 +107,8 @@ BEGIN
            e->>'event' AS event,
            left(e->>'from_path', 300) AS from_path,
            left(e->>'to_path', 300) AS to_path,
-           left(e->>'via', 40) AS via,
+           left(e->>'via', 80) AS via,
+           left(e->>'variante', 80) AS variante,
            left(e->>'task_id', 40) AS task_id,
            CASE
              WHEN (e->>'duration_ms') ~ '^[0-9]{1,7}$' THEN (e->>'duration_ms')::integer
@@ -117,11 +122,11 @@ BEGIN
              'route_change', 'back_click', 'browser_back', 'overlay_open',
              'overlay_close', 'wizard_step', 'wizard_abandon',
              'guard_blocked', 'dead_end', 'rage_click',
-             'task_start', 'task_end', 'click_grid')
+             'task_start', 'task_end', 'click_grid', 'fab_click')
   )
   INSERT INTO public.ui_navigation_events
-    (user_id, session_id, event, from_path, to_path, via, task_id, duration_ms, viewport, click_grid)
-  SELECT user_id, session_id, event, from_path, to_path, via, task_id, duration_ms, viewport, click_grid
+    (user_id, session_id, event, from_path, to_path, via, variante, task_id, duration_ms, viewport, click_grid)
+  SELECT user_id, session_id, event, from_path, to_path, via, variante, task_id, duration_ms, viewport, click_grid
     FROM validos;
 
   GET DIAGNOSTICS inseridos = ROW_COUNT;
@@ -291,6 +296,116 @@ GRANT EXECUTE ON FUNCTION public.navegacao_heatmap_cliques(integer) TO authentic
 
 COMMENT ON FUNCTION public.navegacao_heatmap_cliques(integer) IS
   'Etapa 176: cliques amostrados (5%) por rota, bucket de viewport e celula da grade 20x20 na janela de dias (1..90). Exige papel admin.';
+
+-- ---------------------------------------------------------------------------
+-- Etapa 178 (UX-178): infraestrutura minima de A/B.
+-- `navegacao_indice_experimento` e o espelho SQL de `hashDaAtribuicao` em
+-- `src/lib/experiment.ts` (FNV-1a de 32 bits sobre `userId:chave`). O painel
+-- calcula o braco de TODOS os eventos do usuario — inclusive os do grupo
+-- controle, que nao mudam a tela e por isso nao carregam marca no evento.
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.navegacao_indice_experimento(_user_id uuid, _chave text)
+RETURNS integer
+LANGUAGE plpgsql
+IMMUTABLE
+SET search_path = public
+AS $$
+DECLARE
+  entrada text := coalesce(_chave, '') || ':' || coalesce(_user_id::text, '');
+  hash bigint := 2166136261;
+  i integer;
+BEGIN
+  FOR i IN 1..char_length(entrada) LOOP
+    hash := (hash # ascii(substr(entrada, i, 1))) & 4294967295;
+    hash := (hash * 16777619) & 4294967295;
+  END LOOP;
+  RETURN (hash % 2)::integer;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.navegacao_indice_experimento(uuid, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.navegacao_indice_experimento(uuid, text) TO authenticated, service_role;
+
+COMMENT ON FUNCTION public.navegacao_indice_experimento(uuid, text) IS
+  'Etapa 178: braco (0 ou 1) do usuario no experimento de chave informada. Espelho SQL de src/lib/experiment.ts.';
+
+-- ---------------------------------------------------------------------------
+-- Etapa 178/179/180: comparacao dos bracos dos experimentos de navegacao.
+--   back-button-label: 0 = 'icone' (controle), 1 = 'icone+texto'
+--   fab-mobile:       0 = 'com' (FAB),        1 = 'sem'
+-- As chaves e a ordem das variantes sao as mesmas de src/lib/experiment.ts.
+-- `cliques_canto_inferior` usa a amostra de 5% (click_grid): coluna >= 16 e
+-- linha >= 16 da grade 20x20 — onde o FAB fica no mobile.
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.navegacao_experimentos(_dias integer DEFAULT 30)
+RETURNS TABLE (
+  experimento            text,
+  variante               text,
+  usuarios               bigint,
+  sessoes                bigint,
+  cliques_no_voltar      bigint,
+  cliques_no_fab         bigint,
+  tarefas_concluidas     bigint,
+  voltar_do_navegador    bigint,
+  rage_clicks            bigint,
+  cliques_canto_inferior bigint,
+  usuarios_com_fab       bigint
+)
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  janela integer := greatest(1, least(coalesce(_dias, 30), 90));
+BEGIN
+  IF NOT public.has_role(auth.uid(), 'admin') THEN
+    RAISE EXCEPTION 'sem permissao para ler os experimentos de navegacao' USING ERRCODE = '42501';
+  END IF;
+
+  RETURN QUERY
+    WITH base AS (
+      SELECT e.user_id, e.session_id, e.event, e.click_grid,
+             CASE public.navegacao_indice_experimento(e.user_id, 'back-button-label')
+               WHEN 0 THEN 'icone' ELSE 'icone+texto' END AS braco_voltar,
+             CASE public.navegacao_indice_experimento(e.user_id, 'fab-mobile')
+               WHEN 0 THEN 'com' ELSE 'sem' END AS braco_fab
+        FROM public.ui_navigation_events e
+       WHERE e.created_at >= now() - make_interval(days => janela)
+         AND e.user_id IS NOT NULL
+    ),
+    por_experimento AS (
+      SELECT 'back-button-label'::text AS experimento, braco_voltar AS variante,
+             user_id, session_id, event, click_grid
+        FROM base
+      UNION ALL
+      SELECT 'fab-mobile'::text, braco_fab, user_id, session_id, event, click_grid
+        FROM base
+    )
+    SELECT p.experimento,
+           p.variante,
+           count(DISTINCT p.user_id)::bigint,
+           count(DISTINCT (p.user_id, p.session_id))::bigint,
+           count(*) FILTER (WHERE p.event = 'back_click')::bigint,
+           count(*) FILTER (WHERE p.event = 'fab_click')::bigint,
+           count(*) FILTER (WHERE p.event = 'task_end')::bigint,
+           count(*) FILTER (WHERE p.event = 'browser_back')::bigint,
+           count(*) FILTER (WHERE p.event = 'rage_click')::bigint,
+           count(*) FILTER (WHERE p.event = 'click_grid' AND p.click_grid IS NOT NULL
+                              AND split_part(p.click_grid, ',', 1)::int >= 16
+                              AND split_part(p.click_grid, ',', 2)::int >= 16)::bigint,
+           count(DISTINCT p.user_id) FILTER (WHERE p.event = 'fab_click')::bigint
+      FROM por_experimento p
+     GROUP BY p.experimento, p.variante
+     ORDER BY p.experimento, p.variante;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.navegacao_experimentos(integer) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.navegacao_experimentos(integer) TO authenticated, service_role;
+
+COMMENT ON FUNCTION public.navegacao_experimentos(integer) IS
+  'Etapas 178/179/180: numeros por braco dos experimentos de navegacao na janela de dias (1..90). Exige papel admin.';
 
 -- ---------------------------------------------------------------------------
 -- Etapa 173 (KPI 6): profundidade (telas por sessao) e largura (rotas

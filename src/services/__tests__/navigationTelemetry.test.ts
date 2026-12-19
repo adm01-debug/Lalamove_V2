@@ -89,7 +89,8 @@ describe('navigationTelemetry (etapas 166/167)', () => {
   });
 
   it('preserva a lista completa de eventos da etapa 167', () => {
-    expect(EVENTOS_DE_NAVEGACAO).toHaveLength(13);
+    expect(EVENTOS_DE_NAVEGACAO).toHaveLength(14);
+    expect(EVENTOS_DE_NAVEGACAO).toContain('fab_click');
     expect(EVENTOS_DE_NAVEGACAO).toContain('task_start');
     expect(EVENTOS_DE_NAVEGACAO).toContain('task_end');
     expect(EVENTOS_DE_NAVEGACAO).toContain('wizard_abandon');

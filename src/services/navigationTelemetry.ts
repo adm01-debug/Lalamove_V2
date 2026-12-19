@@ -21,6 +21,7 @@ import { logger } from '@/utils/logger';
 export const EVENTOS_DE_NAVEGACAO = [
   'route_change',
   'back_click',
+  'fab_click',
   'browser_back',
   'overlay_open',
   'overlay_close',
@@ -71,6 +72,8 @@ export interface EventoNavegacao {
   viewport?: string;
   /** Etapa 176: celula da grade 20x20 (`x,y`, de 0 a 19) do clique. */
   click_grid?: string;
+  /** Etapa 178: braco do experimento que a tela exibiu (ex.: `back-button-label: icone`). */
+  variante?: string;
 }
 
 const tarefasEmAndamento = new Map<TarefaChave, number>();

@@ -33,6 +33,7 @@ const RPC_SEM_LINHAS = new Set([
   'navegacao_profundidade_largura',
   'navegacao_rotas_sem_visita',
   'navegacao_heatmap_cliques',
+  'navegacao_experimentos',
 ]);
 const resposta = (linhas: unknown[] | null, error: unknown = null) => (nome: string) =>
   Promise.resolve(

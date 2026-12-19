@@ -8,6 +8,7 @@ import { TempoPorTarefa } from '@/components/admin/telemetry/TempoPorTarefa';
 import { FunilDoWizard } from '@/components/admin/telemetry/FunilDoWizard';
 import { AlcanceDaNavegacao } from '@/components/admin/telemetry/AlcanceDaNavegacao';
 import { MapaDeCalorDosCliques } from '@/components/admin/telemetry/MapaDeCalorDosCliques';
+import { ExperimentosDeNavegacao } from '@/components/admin/telemetry/ExperimentosDeNavegacao';
 
 /**
  * Etapa 174 (UX-174): aba "Navegacao" de /telemetria.
@@ -110,7 +111,7 @@ export function NavegacaoTelemetria() {
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center gap-2">
-              <Route className="h-4 w-4" />
+              <Route aria-hidden="true" className="h-4 w-4" />
               Por tela de destino
             </CardTitle>
           </CardHeader>
@@ -158,10 +159,12 @@ export function NavegacaoTelemetria() {
 
       <MapaDeCalorDosCliques horas={Number(horas)} />
 
+      <ExperimentosDeNavegacao horas={Number(horas)} />
+
       <TempoPorTarefa />
 
       <p className="text-xs text-muted-foreground flex items-center gap-1.5">
-        <Compass className="h-3.5 w-3.5" />
+        <Compass aria-hidden="true" className="h-3.5 w-3.5" />
         Tempo de troca mede o intervalo entre abrir uma tela e abrir a próxima.
       </p>
     </div>

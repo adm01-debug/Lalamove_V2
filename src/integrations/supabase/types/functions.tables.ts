@@ -613,4 +613,20 @@ export type functions_t = {
           cliques: number
         }[]
       }
+      navegacao_experimentos: {
+        Args: { _dias?: number }
+        Returns: {
+          experimento: string
+          variante: string
+          usuarios: number
+          sessoes: number
+          cliques_no_voltar: number
+          cliques_no_fab: number
+          tarefas_concluidas: number
+          voltar_do_navegador: number
+          rage_clicks: number
+          cliques_canto_inferior: number
+          usuarios_com_fab: number
+        }[]
+      }
 };

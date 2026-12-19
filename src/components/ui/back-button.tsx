@@ -10,6 +10,13 @@ import { ESTADO_VOLTA } from '@/lib/voltaNavegacao';
 import { useVoltarBloqueado } from '@/components/layout/voltar-bloqueado-contexto';
 import { marcarVia } from '@/hooks/useRegistroDeNavegacao';
 import { trackNavigation } from '@/services/navigationTelemetry';
+import { useExperiment } from '@/hooks/useExperiment';
+import {
+  EXPERIMENTO_ROTULO_VOLTAR,
+  VARIANTES_ROTULO_VOLTAR,
+  rotuloDoBraco,
+  viaComAtribuicao,
+} from '@/lib/experiment';
 
 interface BackButtonProps {
   className?: string;
@@ -50,6 +57,14 @@ export function BackButton({
   // mesma acao (o handler mora no AppLayout).
   const destinoLabel = tituloDaRota(destino).title;
   const textoDoVoltar = `Voltar para ${destinoLabel}`;
+  // Etapa 179 (UX-179): A = seta sozinha; B = seta + "Voltar para <destino>".
+  const { atribuicao: atribuicaoDoRotulo } = useExperiment(
+    EXPERIMENTO_ROTULO_VOLTAR,
+    VARIANTES_ROTULO_VOLTAR,
+  );
+  const textoNoBotao = showLabel ? label : atribuicaoDoRotulo?.indice === 1 ? textoDoVoltar : null;
+  const viaDoVoltar = viaComAtribuicao('back-button', atribuicaoDoRotulo);
+  const rotuloDoBracoDoSorteio = atribuicaoDoRotulo ? rotuloDoBraco(atribuicaoDoRotulo) : undefined;
   const motivoTravado = motivoBloqueio ?? bloqueioGlobal.motivo;
   const travado = disabled || bloqueado || bloqueioGlobal.bloqueado;
 
@@ -68,12 +83,24 @@ export function BackButton({
     if (fecharTopo()) {
       evento.preventDefault();
       // Etapa 166: o Voltar fechou um overlay em vez de trocar de tela.
-      trackNavigation({ event: 'back_click', from_path: location.pathname, via: 'back-button' });
+      trackNavigation({
+        event: 'back_click',
+        from_path: location.pathname,
+        via: viaDoVoltar,
+        variante: rotuloDoBracoDoSorteio,
+      });
       return;
     }
     // Etapa 167: a proxima troca de rota veio do Voltar do cabecalho.
-    marcarVia('back-button');
-    trackNavigation({ event: 'back_click', from_path: location.pathname, to_path: destino, via: 'back-button' });
+    // Etapa 178: o braco do experimento viaja no proprio `via`.
+    marcarVia(viaDoVoltar);
+    trackNavigation({
+      event: 'back_click',
+      from_path: location.pathname,
+      to_path: destino,
+      via: viaDoVoltar,
+      variante: rotuloDoBracoDoSorteio,
+    });
   };
 
   const conteudo = (
@@ -83,16 +110,16 @@ export function BackButton({
 
       <ArrowLeft aria-hidden="true" className={cn(
         "w-4 h-4 relative z-10 transition-transform duration-slow ease-motion group-hover:-translate-x-1",
-        showLabel && "mr-2"
+        textoNoBotao && "mr-2"
       )} />
-      {showLabel && <span className="relative z-10 font-medium">{label}</span>}
+      {textoNoBotao && <span className="relative z-10 font-medium">{textoNoBotao}</span>}
     </>
   );
 
   const classes = cn(
     "group transition-all duration-slow ease-motion relative overflow-hidden",
     variant === 'glass' && "bg-background/20 backdrop-blur-md border-border/30 hover:bg-background/40 hover:border-primary/30",
-    !showLabel && "rounded-xl h-11 w-11 md:h-10 md:w-10",
+    !textoNoBotao && "rounded-xl h-11 w-11 md:h-10 md:w-10",
     className
   );
 
@@ -104,11 +131,11 @@ export function BackButton({
               {travado ? (
                 <Button
                   variant={variant}
-                  size={showLabel ? 'default' : size}
+                  size={textoNoBotao ? 'default' : size}
                   disabled
                   className={classes}
                   /* UX-030: o leitor de tela precisa ouvir o destino, nao so "voltar" */
-                  aria-label={showLabel ? label : textoDoVoltar}
+                  aria-label={textoNoBotao ?? textoDoVoltar}
                   /* Item 610: anuncia o atalho; item 606: botao com aria-keyshortcuts. */
                   aria-keyshortcuts={atalhoDeVoltar()}
                   title={motivoTravado ?? undefined}
@@ -116,12 +143,12 @@ export function BackButton({
                   {conteudo}
                 </Button>
               ) : (
-                <Button asChild variant={variant} size={showLabel ? 'default' : size} className={classes}>
+                <Button asChild variant={variant} size={textoNoBotao ? 'default' : size} className={classes}>
                   <Link
                     to={destino}
                     state={ESTADO_VOLTA}
                     onClick={aoClicar}
-                    aria-label={showLabel ? label : textoDoVoltar}
+                    aria-label={textoNoBotao ?? textoDoVoltar}
                     aria-keyshortcuts={atalhoDeVoltar()}
                   >
                     {conteudo}

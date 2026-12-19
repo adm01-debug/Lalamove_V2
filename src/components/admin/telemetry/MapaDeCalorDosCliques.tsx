@@ -95,7 +95,7 @@ export function MapaDeCalorDosCliques({ horas }: { horas: number }) {
     <Card data-testid="mapa-de-calor">
       <CardHeader className="pb-3">
         <CardTitle className="text-base flex items-center gap-2">
-          <MousePointerClick className="h-4 w-4" />
+          <MousePointerClick aria-hidden="true" className="h-4 w-4" />
           Mapa de calor dos cliques (amostra de 5%)
         </CardTitle>
       </CardHeader>
