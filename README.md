@@ -79,7 +79,7 @@ flowchart TD
     H --> J[Calcular Estatísticas]
     I --> J
     
-    J --> K[🧮 RiskCalculatorService]
+    J --> K[🧮 Cálculo de risco<br/>avaliacoes.ts]
     
     K --> L{Score de Risco}
     
@@ -579,12 +579,14 @@ lalamove-intelligence/
 │   │   ├── SettingsPage.tsx              # Configurações
 │   │   ├── SLADashboardPage.tsx          # Dashboard SLA
 │   │   └── WebhooksPage.tsx              # Eventos webhook
-│   ├── services/
-│   │   ├── ApprovalService.ts            # Serviço aprovações
-│   │   ├── DriverEvaluatorService.ts     # Avaliador motoristas
-│   │   ├── IncidentService.ts            # Serviço incidentes
-│   │   ├── RiskCalculatorService.ts      # Calculadora risco
-│   │   └── index.ts                      # Barrel exports
+│   ├── services/                         # chamadas de dominio (supabase + regras)
+│   │   ├── errorMonitoring.ts            # Captura de erro do navegador
+│   │   ├── evaluations.ts                # Avaliação de motorista
+│   │   ├── geoBlocks.ts                  # Bloqueio geográfico
+│   │   ├── ipWhitelist.ts                # Lista de IPs
+│   │   ├── passwordResetRequests.ts      # Pedidos de reset de senha
+│   │   ├── reportData.ts                 # Dados dos relatórios
+│   │   └── rolePermissions.ts            # Papéis e permissões
 │   ├── types/
 │   │   ├── driver.ts                     # Tipos motorista
 │   │   └── index.ts                      # Tipos globais
@@ -1096,7 +1098,7 @@ Endpoint para teste de notificações push.
 | `useActiveAlerts` | Alertas ativos | `alerts`, `isLoading`, `dismiss` |
 | `useDrivers` | CRUD motoristas | `drivers`, `create`, `update`, `delete` |
 | `useDriverEvaluations` | Avaliações | `evaluations`, `isLoading` |
-| `useIncidents` | Incidentes | `incidents`, `create`, `resolve` |
+| `useIncidents` | Incidentes | `driver_incidents`, `create`, `resolve` |
 | `useEvaluateDriver` | Avaliar motorista | `evaluate`, `isEvaluating`, `result` |
 
 ### Configuração
@@ -1144,76 +1146,20 @@ Endpoint para teste de notificações push.
 
 ## 🔧 Serviços
 
-### RiskCalculatorService
-Calcula score de risco baseado em múltiplos fatores.
+O cálculo de risco, a decisão automática e a fila de aprovação rodam no **banco e nas edge
+functions**, não em classes do front. As classes `RiskCalculatorService`, `DriverEvaluatorService`,
+`ApprovalService` e `IncidentService` **não existem** em `src/services` (a versão anterior deste
+README as listava).
 
-```typescript
-class RiskCalculatorService {
-  // Pesos dos fatores
-  static WEIGHTS = {
-    failureRate: 0.25,      // 25%
-    incidentCount: 0.20,    // 20%
-    avgDelay: 0.15,         // 15%
-    rating: 0.15,           // 15%
-    deliveryVolume: 0.10,   // 10%
-    recency: 0.15           // 15%
-  };
+| Etapa | Onde vive hoje |
+|-------|----------------|
+| Cálculo do score de risco | `evaluate-driver` (edge function), fórmula em `supabase/functions/evaluate-driver/risk.ts` |
+| Decisão automática (aprovar / manual / bloquear) | `evaluate-driver`, gravando em `driver_evaluations` |
+| Fila de aprovação | `driver_approval_queue`, lida por `src/hooks/usePendingApprovals.ts` e decidida em `src/services/evaluations.ts` |
+| Incidentes | tela `IncidentsPage` + tabela `driver_incidents` |
 
-  calculate(stats: DriverStats, incidentCount: number, hasCritical: boolean): RiskAnalysis;
-  
-  // Níveis de risco
-  // 0.0 - 2.5: LOW
-  // 2.5 - 5.0: MEDIUM
-  // 5.0 - 7.5: HIGH
-  // 7.5 - 10.0: CRITICAL
-}
-```
-
-### DriverEvaluatorService
-Orquestra a avaliação completa de motoristas.
-
-```typescript
-class DriverEvaluatorService {
-  evaluateDriver(driverId: string, orderId: string): Promise<EvaluationResult>;
-  
-  // Fluxo:
-  // 1. Buscar dados do motorista
-  // 2. Verificar whitelist/blacklist
-  // 3. Buscar histórico de pedidos
-  // 4. Buscar incidentes
-  // 5. Calcular estatísticas
-  // 6. Calcular risco (RiskCalculatorService)
-  // 7. Tomar decisão automática
-  // 8. Salvar avaliação
-  // 9. Criar aprovação se necessário
-}
-```
-
-### ApprovalService
-Gerencia fila de aprovações.
-
-```typescript
-class ApprovalService {
-  createApprovalRequest(request: ApprovalRequest): Promise<string>;
-  getPendingApprovals(limit?: number): Promise<ApprovalQueue[]>;
-  approveDriver(id: string, approvedBy: string, notes: string): Promise<void>;
-  rejectDriver(id: string, rejectedBy: string, reason: string): Promise<void>;
-  addToWhitelist(driverId: string, reason: string): Promise<void>;
-  addToBlacklist(driverId: string, reason: string): Promise<void>;
-}
-```
-
-### IncidentService
-Gerencia incidentes de motoristas.
-
-```typescript
-class IncidentService {
-  createIncident(input: CreateIncidentInput): Promise<Incident>;
-  resolveIncident(input: ResolveIncidentInput): Promise<Incident>;
-  getDriverIncidents(driverId: string, unresolvedOnly?: boolean): Promise<Incident[]>;
-  getIncidentStats(driverId: string): Promise<IncidentStats>;
-}
-```
+No front, `src/services/` guarda só chamadas de domínio: `errorMonitoring.ts`, `evaluations.ts`,
+`geoBlocks.ts`, `ipWhitelist.ts`, `passwordResetRequests.ts`, `reportData.ts`, `rolePermissions.ts`.
 
 ---
 
@@ -1235,10 +1181,10 @@ class IncidentService {
 | `/risk-rules` | RiskRulesPage | Regras customizadas de risco |
 | `/metrics` | MetricsPage | Métricas gerais |
 | `/delivery-metrics` | DeliveryMetricsPage | Métricas de entrega |
-| `/sla-dashboard` | SLADashboardPage | Dashboard SLA |
+| `/sla` | SLADashboardPage | Dashboard SLA |
 | `/reports` | ReportsPage | Relatórios |
 | `/webhooks` | WebhooksPage | Eventos webhook |
-| `/notifications` | NotificationHistoryPage | Histórico notificações |
+| `/notification-history` | NotificationHistoryPage | Histórico notificações |
 | `/bitrix24` | Bitrix24Page | Integração Bitrix24 |
 | `/settings` | SettingsPage | Configurações (sons, push, etc.) |
 

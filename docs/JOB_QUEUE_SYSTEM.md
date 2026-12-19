@@ -275,56 +275,40 @@ SELECT cancel_job('uuid-do-job');
 
 ## 📊 Monitoramento
 
-### Estatísticas da Fila
+### Painel `/job-queue`
+
+A tela (`src/pages/JobQueuePage.tsx`) lê `useQueueStatistics()` (`src/hooks/useJobQueue.ts:48`), que
+conta a tabela `job_queue` direto pelo client — não existe RPC de estatística. Saúde dos crons vem de
+`useCronJobsHealth()` (`get_cron_jobs_health`, `src/hooks/useCronJobsHealth.ts:21`) e
+`useHttpCronHealth()` (`get_http_cron_health`, `:57`).
+
+### SQL de apoio
 
 ```sql
--- Ver estatísticas gerais
-SELECT * FROM get_queue_stats();
-```
+-- Visão agregada da fila (VIEW, não função)
+SELECT * FROM job_queue_stats;
 
-**Retorna:**
-```
-total_jobs       | 1523
-pending_jobs     | 12
-processing_jobs  | 3
-completed_jobs   | 1480
-failed_jobs      | 28
-cancelled_jobs   | 0
-avg_attempts     | 1.15
-oldest_pending   | 2025-12-26 10:05:23
-jobs_by_type     | {"webhook": {...}, "notification": {...}}
-```
-
-### Saúde da Fila
-
-```sql
--- Verificar saúde
-SELECT * FROM monitor_queue_health();
-```
-
-**Retorna:**
-```
-metric                  | value | threshold | status   | message
-------------------------|-------|-----------|----------|----------------------------
-pending_jobs            | 12    | 100       | OK       | Total de jobs aguardando
-processing_jobs         | 3     | 20        | OK       | Jobs sendo processados
-failed_jobs_1h          | 2     | 10        | OK       | Jobs falhados na última hora
-oldest_pending_age_min  | 5     | 30        | OK       | Idade do job mais antigo
-```
-
-### Histórico de Execuções do Cron
-
-```sql
--- Ver últimas execuções
+-- Últimas execuções do worker disparado por cron
 SELECT * FROM cron_job_run_history
+ORDER BY start_time DESC
 LIMIT 20;
+
+-- Saúde dos cron jobs com validador de papel (RPC)
+SELECT * FROM get_cron_jobs_health(20);
+
+-- Saúde dos disparos HTTP (RPC)
+SELECT * FROM get_http_cron_health('6 hours');
 ```
+
+> **Não existem** `get_queue_stats` nem `monitor_queue_health` — a versão anterior deste documento
+> mandava rodá-las e o comando falhava. `job_queue_stats` e `cron_job_run_history` são **views**
+> (`20251226000003_create_job_queue.sql:364` e `20251226010001_configure_pg_cron.sql:188`).
 
 ### Status dos Cron Jobs
 
 ```sql
--- Ver status de todos os cron jobs
-SELECT * FROM get_cron_jobs_status();
+-- Ver status de todos os cron jobs (pg_cron)
+SELECT * FROM cron.job;
 ```
 
 ---
@@ -334,33 +318,16 @@ SELECT * FROM get_cron_jobs_status();
 ### Hook useJobQueueStats
 
 ```typescript
-// src/hooks/useJobQueueStats.ts
-import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-
-export interface QueueStats {
-  total_jobs: number;
-  pending_jobs: number;
-  processing_jobs: number;
-  completed_jobs: number;
-  failed_jobs: number;
-  cancelled_jobs: number;
-  avg_attempts: number;
-  oldest_pending: string | null;
-  jobs_by_type: Record<string, any>;
-}
-
-export const useJobQueueStats = () => {
+// src/hooks/useJobQueue.ts:48 — a contagem vai direto na tabela
+export const useQueueStatistics = () => {
   return useQuery({
-    queryKey: ['job-queue-stats'],
-    queryFn: async (): Promise<QueueStats> => {
-      const { data, error } = await supabase.rpc('get_queue_stats');
-      
-      if (error) throw error;
-      
-      return data[0];
+    queryKey: qk.queueStatistics.all(),
+    queryFn: async (): Promise<QueueStatistics> => {
+      // COUNT em job_queue por status (PENDING, PROCESSING, COMPLETED 1h, FAILED 1h)
+      // + o job pendente mais antigo, para a idade da fila
+      ...
     },
-    refetchInterval: 10000 // Atualizar a cada 10s
+    refetchInterval: 10000,
   });
 };
 ```

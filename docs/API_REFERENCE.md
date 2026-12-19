@@ -921,7 +921,9 @@ supabase
 
 ### Postman Collection
 
-Disponível em: `/docs/postman-collection.json`
+Não há coleção Postman versionada neste repositório (não existe `docs/postman-collection.json`). O
+contrato das edge functions está em `docs/agentes/lalamove-api.md` (payload, headers e erros) e nos
+schemas reais em `supabase/functions/_shared/schemas.ts`.
 
 ### cURL Examples
 
