@@ -1,5 +1,6 @@
 # Plano Front-End Sênior — Lalamove V2: correções, contratos e melhorias em 190 etapas (22/11/2026)
 
+**Status em 19/12/2026: 184/190 etapas concluídas** (contagem feita por bloco `### N` que contém `- [x]`; 7 etapas sem marcação: 40, 110, 136, 137, 177, 189 e 190).
 Base verificada: repo `adm01-debug/Lalamove_V2` @ `95b66ec` (`main`, 22/11/2026). Leitura de `src/` (79.439 linhas em
 71 páginas, 138 componentes, 88 hooks, 62 arquivos de teste, 7 specs e2e), `index.html`, `vite.config.ts`,
 `tailwind.config.ts`, `eslint.config.js`, `tsconfig*.json`, `public/`, `e2e/` e das 26 Edge Functions em
@@ -1087,6 +1088,22 @@ O `Header` não importa mais `useAuth`, `useActiveAlerts` nem `useAlertActions`;
 
 ## Status
 
+Contagem única por data: a **maior** registrada naquele dia (22/11 a 10/12 foram medições feitas durante os
+lançamentos, e algumas contavam PRs ainda abertas). A medição de 19/12/2026 foi refeita do zero pelo critério do
+cabeçalho — bloco `### N` (1–190) que contém `- [x]`. O histórico bruto, sem edição, está no fim da seção.
+
+| Data | Concluídas | Etapas entregues / observação |
+|---|---|---|
+| 22/11/2026 | 12/190 | Plano criado (0/190). Bloco 1 em andamento: 23, 25–31 e 37 entregues com 422 único e versão v1/v2 (184 testes de contrato verdes); com as 26 edges com entrada validando payload (21–31 e 37) a contagem vai a 12/190, faltando 32–36 e 38–45. |
+| 07/12/2026 | 105/190 | 117 (reduced motion) e 139 (zero `confirm()`/`alert()`) entregues; 168, 185, 186 e 187 estavam em PR aberta. Auditoria de performance/a11y em andamento: 111, 112–116, 120, 121, 128 e 132 ainda sem evidência naquele dia. |
+| 08/12/2026 | 107/190 | 113, 121 e 135 mergeadas na `main`; 106, 107, 114, 116, 124, 127, 132, 133, 134 e 138 em PR aberta naquele dia (por isso a contagem de 08/12 não é igual à de 09/12). |
+| 09/12/2026 | 116/190 | 41, 43, 60, 78, 79, 82, 87, 104, 105, 107, 108 e 134 (axe no e2e audita 6 rotas) entregues; 188 (`e2e/visual.e2e.ts` compara `/auth`) também. |
+| 10/12/2026 | 114/190 | 90 (listas por levas), 114 (`<Label>` ligado ao controle) e 60 (matriz de RBAC 12/12 no Playwright). As linhas de 09 e 10/12 são de PRs abertas e por isso não são monotônicas. |
+| 19/12/2026 | 184/190 | Recontagem pelo critério do cabeçalho. Abertas: 40 (v2 padrão/sunset, 🔒), 110 (Lighthouse CI, 🔒), 136 (superada pela 166), 137 (RHF+zod, aguarda decisão do dono), 177 (pastas por domínio, aguarda decisão do dono), 189 (checklist automático de preview, 🔒) e 190 (esta revisão). O cabeçalho datado passou a ser atualizado na mesma PR de cada etapa, como pede `docs/planos/README.md`. |
+
+<details>
+<summary>Histórico bruto das medições de 22/11 a 10/12 (linhas originais, sem edição)</summary>
+
 | Data | Concluídas | Observações |
 |---|---|---|
 | 22/11/2026 | 0/190 | Plano criado. |
@@ -1111,3 +1128,5 @@ O `Header` não importa mais `useAuth`, `useActiveAlerts` nem `useAlertActions`;
 | 09/12/2026 | 114/190 | Etapas 104 (dialogs de pedido carregados sob demanda), 108 (Header dividido em busca/notificacoes/usuario) e 41 (rota de descoberta `?contract=schema` nas 30 edges com contrato) entregues em PR. Etapa 41 responde o JSON Schema de v1/v2, versao default e deprecacao, com 404 `UNKNOWN_CONTRACT` nas 3 edges de sincronizacao interna; conversor proprio no lugar de `zod-to-json-schema`. |
 | 10/12/2026 | 114/190 | Etapa 114 entregue: todo `<Label>` do sistema está ligado ao seu controle — `htmlFor`/`id` nos campos de texto, `aria-labelledby` nos `Select`/`Switch`/`Slider` (que não são `labelable`) e `role="group"` + `aria-labelledby` nos grupos de checkbox. Clicar no rótulo agora foca/marca o campo, e o leitor de tela anuncia o nome de cada controle. |
 | 09/12/2026 | 116/190 | Etapa 60 entregue: matriz de RBAC derivada de `inventario/estado/rotas.json` e cobrindo os 4 papeis (12/12 no Playwright), com dois bugs encontrados por ela e corrigidos — o guard checava MFA antes de papel (10 rotas admin abriam para manager/operator/viewer) e o `storageState` usava origem ficticia, o que rodava a suite autenticada deslogada. Etapa 188 entregue: `e2e/visual.e2e.ts` compara `/auth` (desktop e celular, claro e escuro) com referencias versionadas e tolerancia 0.2 %; `/dashboard` e `/orders` tem quadro proprio que roda quando houver sessao `admin`. |
+
+</details>
