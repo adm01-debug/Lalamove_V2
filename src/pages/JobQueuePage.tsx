@@ -379,6 +379,13 @@ export default function JobQueuePage() {
             >
               Falhados
             </Button>
+            <Button
+              variant={selectedStatus === 'DLQ' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setSelectedStatus('DLQ')}
+            >
+              Esgotados (DLQ)
+            </Button>
           </div>
         </CardContent>
       </Card>
@@ -388,7 +395,7 @@ export default function JobQueuePage() {
         <CardHeader>
           <CardTitle>Jobs ({jobs?.length || 0})</CardTitle>
           <CardDescription>
-            Últimos {jobs?.length || 0} jobs {selectedStatus ? `com status ${selectedStatus}` : ''}
+            Últimos {jobs?.length || 0} jobs {selectedStatus === 'DLQ' ? 'esgotados (DLQ)' : selectedStatus ? `com status ${selectedStatus}` : ''}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -415,7 +422,12 @@ export default function JobQueuePage() {
                   jobs.map((job) => (
                     <TableRow key={job.id}>
                       <TableCell>{getTypeBadge(job.type)}</TableCell>
-                      <TableCell>{getStatusBadge(job.status)}</TableCell>
+                      <TableCell>
+                        {getStatusBadge(job.status)}
+                        {job.deadLetteredAt && (
+                          <Badge variant="outline" className="ml-1 bg-destructive/10 text-destructive border-destructive">Esgotado</Badge>
+                        )}
+                      </TableCell>
                       <TableCell>
                         {job.attempts}/{job.maxAttempts}
                       </TableCell>
@@ -429,7 +441,7 @@ export default function JobQueuePage() {
                         {job.nextRetryAt ? formatDate(job.nextRetryAt) : '-'}
                       </TableCell>
                       <TableCell className="max-w-xs truncate text-xs text-destructive">
-                        {job.errorMessage || '-'}
+                        {job.errorMessage || job.deadLetterReason || '-'}
                       </TableCell>
                       <TableCell>
                         <div className="flex gap-1">
