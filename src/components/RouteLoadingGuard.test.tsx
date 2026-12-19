@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { lazy } from 'react';
-import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { NavigationHistoryProvider } from '@/hooks/navegacaoProviders';
 import { RouteLoadingGuard, TIMEOUT_CARREGAMENTO_MS } from './RouteLoadingGuard';
 
@@ -26,6 +26,17 @@ function montar(rotaInicial = '/reports/advanced') {
         <Route path="/reports/advanced" element={<Destino />} />
       </Routes>
     </MemoryRouter>,
+  );
+}
+
+function Filtro() {
+  const { search } = useLocation();
+  const [, setParams] = useSearchParams();
+  return (
+    <>
+      <p>filtro: {search}</p>
+      <button onClick={() => setParams({ status: 'APPROVED' })}>filtrar</button>
+    </>
   );
 }
 
@@ -83,6 +94,32 @@ describe('RouteLoadingGuard (item 483)', () => {
     // /travada nao tem pai; o anterior visto pela guarda foi /reports.
     expect(screen.getByText('destino: /reports')).toBeTruthy();
     expect(screen.queryByText('A tela demorou para carregar')).toBeNull();
+  });
+
+  it('navegar so mudando a query nao expira o temporizador com a tela ja montada', () => {
+    render(
+      <MemoryRouter initialEntries={['/orders']}>
+        <NavigationHistoryProvider>
+          <Routes>
+            <Route
+              path="/orders"
+              element={
+                <RouteLoadingGuard>
+                  <Filtro />
+                </RouteLoadingGuard>
+              }
+            />
+          </Routes>
+        </NavigationHistoryProvider>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByText('filtrar'));
+    expect(screen.getByText('filtro: ?status=APPROVED')).toBeTruthy();
+    act(() => {
+      vi.advanceTimersByTime(TIMEOUT_CARREGAMENTO_MS + 100);
+    });
+    expect(screen.queryByText('A tela demorou para carregar')).toBeNull();
+    expect(screen.getByText('filtro: ?status=APPROVED')).toBeTruthy();
   });
 
   it('Tentar de novo reinicia o carregamento e o temporizador', () => {

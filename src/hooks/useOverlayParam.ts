@@ -7,8 +7,10 @@ import { useSearchParams } from 'react-router-dom';
  * O modal deixa de ser estado solto da tela: F5 e link compartilhado reabrem
  * o mesmo item, e fechar o modal limpa so esse parametro, preservando filtros.
  *
- * `abrir` usa replace para nao empilhar uma entrada de historico por modal;
- * `fechar` tambem usa replace para o botao Voltar nao reabrir o que foi fechado.
+ * Etapas 146/150: `abrir` empilha (push) e `fechar` empilha (push) — o Voltar
+ * do navegador desfaz exatamente um passo: depois de abrir, fecha; depois de
+ * fechar (Esc, X, backdrop), reabre. `replace` fazia o Voltar sair da tela com
+ * o modal aberto e nunca desfazer um Esc.
  */
 export function useOverlayParam(
   chave: string,
@@ -25,7 +27,7 @@ export function useOverlayParam(
         next.set(chave, id);
         return next;
       },
-      { replace: true },
+      { replace: false },
     );
   }, [chave, setSearchParams]);
 
@@ -37,7 +39,7 @@ export function useOverlayParam(
         next.delete(chave);
         return next;
       },
-      { replace: true },
+      { replace: false },
     );
   }, [chave, setSearchParams]);
 

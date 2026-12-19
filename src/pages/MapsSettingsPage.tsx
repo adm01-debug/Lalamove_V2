@@ -63,7 +63,12 @@ export default function MapsSettingsPage() {
   } = useMapsSettingsController();
 
   // UX-127: sair da tela com teto/padrao editado e nao salvo pede confirmacao.
-  const sujo = useDirtyTracker(defaultsEdits, defaults);
+  // Compara o formulario efetivo (linha salva + edicoes) com a linha salva:
+  // `defaults` e o resultado da query (com isLoading/error), entao compara-lo
+  // direto com `{}` acusava alteracao pendente em toda visita a tela.
+  const defaultsSalvos = defaults.data ?? null;
+  const defaultsEfetivos = defaultsSalvos ? { ...defaultsSalvos, ...defaultsEdits } : defaultsEdits;
+  const sujo = useDirtyTracker(defaultsEfetivos, defaultsSalvos ?? {});
   useGuardDeSaida(sujo);
   // Item 278: trocar de tela pelo menu tambem pergunta antes de perder os tetos.
   useBloqueioDeSaida(sujo, () => {

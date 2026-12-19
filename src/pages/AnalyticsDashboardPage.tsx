@@ -58,7 +58,9 @@ const itemVariants = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 
 export default function AnalyticsDashboardPage() {
   const { t } = useTranslation();
   // UX-151 (item 224): o periodo vive na URL (`?periodo=`), igual a /reports.
-  const [period, setPeriod] = useSearchParamsState<string>('periodo', '7', PERIODOS);
+  const [period, setPeriod] = useSearchParamsState<string>('periodo', '7', PERIODOS, {
+    replace: true,
+  });
   const { data, isLoading, isError, error, refetch, isRefetching } = useAnalyticsData(
     parseInt(period),
   );

@@ -85,7 +85,8 @@ for (const rota of ROTAS_PRINCIPAIS) {
       exigirAcesso(abriu);
       await expect(tituloDoCabecalho(page)).toHaveText(rota.titulo, { timeout: 30_000 });
 
-      const voltar = page.getByRole('button', { name: /^Voltar para/ }).first();
+      // Item 609: o BackButton do cabecalho e um link real; o papel acessivel e `link`.
+      const voltar = page.getByRole('link', { name: /^Voltar para/ }).first();
       await expect(voltar).toBeVisible({ timeout: 30_000 });
       await voltar.click();
 

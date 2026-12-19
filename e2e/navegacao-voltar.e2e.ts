@@ -21,9 +21,10 @@ async function abrirRelatoriosAvancados(page: Page) {
 }
 
 async function clicarVoltarDoCabecalho(page: Page) {
-  const botao = page.getByRole('button', { name: /^Voltar para/ }).first();
-  await expect(botao).toBeVisible({ timeout: 30_000 });
-  await botao.click();
+  // Item 609: o BackButton do cabecalho virou link real; o papel acessivel e `link`.
+  const voltar = page.getByRole('link', { name: /^Voltar para/ }).first();
+  await expect(voltar).toBeVisible({ timeout: 30_000 });
+  await voltar.click();
 }
 
 test.describe('Voltar em /reports/advanced — desktop', () => {

@@ -28,10 +28,12 @@ const MODOS: readonly ViewMode[] = ['list', 'compact'];
  * Passa pelo helper único `useSearchParamsState` (UX-145).
  */
 export function useAlertsUrlState(): AlertsUrlState {
-  const [severityFilter, setSeverity] = useSearchParamsState<SeverityFilter>('severity', 'ALL', SEVERIDADES);
-  const [groupBy, setGroupBy] = useSearchParamsState<GroupBy>('groupBy', 'severity', AGRUPAMENTOS);
-  const [sortBy, setSortBy] = useSearchParamsState<SortBy>('sortBy', 'newest', ORDENACOES);
-  const [viewMode, setViewMode] = useSearchParamsState<ViewMode>('viewMode', 'list', MODOS);
+  // Etapa 153: filtro troca o conteudo da mesma tela — replace, para o Voltar
+  // nao precisar de um clique por filtro aplicado.
+  const [severityFilter, setSeverity] = useSearchParamsState<SeverityFilter>('severity', 'ALL', SEVERIDADES, { replace: true });
+  const [groupBy, setGroupBy] = useSearchParamsState<GroupBy>('groupBy', 'severity', AGRUPAMENTOS, { replace: true });
+  const [sortBy, setSortBy] = useSearchParamsState<SortBy>('sortBy', 'newest', ORDENACOES, { replace: true });
+  const [viewMode, setViewMode] = useSearchParamsState<ViewMode>('viewMode', 'list', MODOS, { replace: true });
 
   return {
     severityFilter,

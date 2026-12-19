@@ -58,7 +58,8 @@ Divergiu do código → corrija este arquivo no mesmo PR.
   `src/hooks/useSearchParamsState.ts` (valor igual ao padrão não vai para a URL; valor inválido cai
   no padrão). Contrato em `docs/UX_QUERY_PARAMS.md`.
 - Modal/detalhe aberto: `useOverlayParam(chave)` em `src/hooks/useOverlayParam.ts` — abre e fecha
-  com `replace` para não empilhar histórico, e fechar remove só o próprio parâmetro.
+  com `push` (etapas 146/150: o Voltar fecha o modal), e fechar remove só o próprio parâmetro.
+- Filtro, busca, aba e paginação passam `{ replace: true }` ao `useSearchParamsState` (etapa 153).
 - `useScrollRestoration` restaura a rolagem de cada entrada do histórico pelo `location.key`.
 
 ## Saída protegida e transição

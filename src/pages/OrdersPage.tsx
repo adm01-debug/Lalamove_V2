@@ -44,6 +44,8 @@ import { useOverlayParam } from '@/hooks/useOverlayParam';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 
 /** `?status=` fora da lista cai em ALL; `normalizarTamanho` ja cobre `size`. */
+const OPCOES_STATUS = { replace: true, resetar: ['page'] } as const;
+
 const STATUS_VALIDOS = [
   'PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED',
   'CANCELLED', 'REJECTED', 'EXPIRED', 'QUOTED', 'ASSIGNING_DRIVER', 'DELIVERING',
@@ -55,12 +57,18 @@ export function OrdersPage() {
   // UX-149: o detalhe aberto mora na URL (`?pedido=<id>`), entao F5 e link
   // compartilhado reabrem o mesmo pedido — inclusive um que nao esta na pagina.
   const [pedidoId, abrirPedido, fecharPedido] = useOverlayParam('pedido');
-  // UX-148: `?novo=1` abre o dialog de novo pedido (atalho, botao e link).
+  // UX-148 / etapa 148: `?novo=1` e a fonte da verdade do wizard — atalho, botao,
+  // FAB e link externo passam por `abrirNovoPedido` e so ele empilha historico.
   const [novoParam, setNovoParam] = useSearchParamsState<string>('novo', '');
 
   // UX-145: q/status/page/size passam pelo mesmo helper das outras telas.
   const q = searchParams.get('q') || '';
-  const [statusFilter] = useSearchParamsState<OrderStatus | 'ALL'>('status', 'ALL', STATUS_VALIDOS);
+  const [statusFilter, setStatusFilterUrl] = useSearchParamsState<OrderStatus | 'ALL'>(
+    'status',
+    'ALL',
+    STATUS_VALIDOS,
+    OPCOES_STATUS,
+  );
   // ?page=abc/0/-3 virava NaN/-20 no .range() e derrubava a tela inteira em "Erro ao Carregar".
   const parsedPage = Number.parseInt(searchParams.get('page') ?? '1', 10);
   const currentPage = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
@@ -95,16 +103,9 @@ export function OrdersPage() {
   }, [searchQuery, setSearchParams, searchParams]);
 
   const trocarStatus = useCallback((status: OrderStatus | 'ALL') => {
-    // Atualizacao atomica: setar o status e zerar a pagina no mesmo updater
-    // (dois setSearchParams seguidos no mesmo evento partem do mesmo valor).
-    setSearchParams((prev) => {
-      const next = new URLSearchParams(prev);
-      if (status === 'ALL') next.delete('status');
-      else next.set('status', status);
-      next.delete('page');
-      return next;
-    }, { replace: true });
-  }, [setSearchParams]);
+    // Etapa 153: filtro usa o helper unico (replace) para nao empilhar historico.
+    setStatusFilterUrl(status);
+  }, [setStatusFilterUrl]);
 
   const setCurrentPage = useCallback((updater: number | ((prev: number) => number)) => {
     const nextItem = typeof updater === 'function' ? updater(currentPage) : updater;
@@ -127,7 +128,6 @@ export function OrdersPage() {
   const [detailModalOpen, setDetailModalOpen] = useState(false);
   const [fetchDialogOpen, setFetchDialogOpen] = useState(false);
   const [importDialogOpen, setImportDialogOpen] = useState(false);
-  const [newOrderDialogOpen, setNewOrderDialogOpen] = useState(false);
   // Os dois dialogs sao `lazy()`: montar so na primeira abertura evita baixar o
   // chunk de quem so olhou a lista. Depois de aberto uma vez, o componente segue
   // montado (so o Dialog fica fechado) para a animacao de saida nao ser cortada.
@@ -148,10 +148,15 @@ export function OrdersPage() {
       fecharPedido();
     }
   }, [fecharPedido]);
+  // Etapa 148: abrir empilha (`?novo=1`) para o Voltar do navegador fechar o
+  // wizard — o mesmo Voltar que fecha o detalhe (`?pedido=`).
   const abrirNovoPedido = useCallback(() => {
     setNovoJaAberto(true);
-    setNewOrderDialogOpen(true);
-  }, []);
+    setNovoParam('1');
+  }, [setNovoParam]);
+  const fecharNovoPedido = useCallback((aberto: boolean) => {
+    if (!aberto) setNovoParam('');
+  }, [setNovoParam]);
   // Item 633 (UX-081): acao primaria no canto superior direito do cabecalho.
   const acoesDoCabecalho = useMemo<HeaderAction[]>(
     () => [{ label: 'Novo Pedido', icon: Plus, onClick: abrirNovoPedido, variant: 'gradient' }],
@@ -164,22 +169,23 @@ export function OrdersPage() {
     document.addEventListener('lalamove:novo-pedido', abrirNovoPedido);
     return () => document.removeEventListener('lalamove:novo-pedido', abrirNovoPedido);
   }, [abrirNovoPedido]);
-  // UX-148: `?novo=1` abre o dialog. Fechar limpa o parametro para que um F5
-  // (ou Voltar) nao reabra a tela de criacao sozinho.
+  // O wizard e dirigido pela URL: `?novo=1` aberto, sem ele fechado. Fechar
+  // (X, Esc, Cancelar) limpa o parametro; o Voltar desfaz so essa abertura.
+  const novoAberto = novoParam === '1';
   useEffect(() => {
-    if (novoParam !== '1') return;
+    if (!novoAberto) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setNovoJaAberto(true);
-    setNewOrderDialogOpen(true);
-    setNovoParam('');
-  }, [novoParam, setNovoParam]);
+  }, [novoAberto]);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
   const queryClient = useQueryClient();
   const { data: ordersData, isLoading, error, isFetching } = useRecentOrders(currentPage, statusFilter, q, pageSize);
   const { data: orderStats } = useOrderStats(statusFilter, q);
   const orders = useMemo(() => ordersData?.orders || [], [ordersData]);
-  const totalPages = ordersData?.totalPages ?? 1;
+  // Lista vazia devolve `totalPages: 0`; pagina 1 continua valida e o efeito
+  // de correcao abaixo (item 572) nao pode reescrever a URL sem precisar.
+  const totalPages = Math.max(1, ordersData?.totalPages ?? 1);
   const totalCount = ordersData?.totalCount ?? 0;
 
   // B-XXX (item 572): `?page=999` levava o range para além do fim e a tela
@@ -221,6 +227,16 @@ export function OrdersPage() {
     setDetailJaAberto(true);
     setDetailModalOpen(true);
   }, [pedidoDaUrl]);
+
+  // O detalhe e dirigido pela URL tambem para FECHAR: o Voltar do navegador (e o
+  // do cabecalho, que usa `navigate(-1)`) tira o `?pedido=` do endereco, entao o
+  // modal precisa acompanhar — antes ficava aberto sobre a lista (etapa 187).
+  useEffect(() => {
+    if (pedidoId) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setDetailModalOpen(false);
+    setSelectedOrder(null);
+  }, [pedidoId]);
 
   useEffect(() => {
     if (!pedidoId || !pedidoNaoEncontrado || pedidoAvisado.current === pedidoId) return;
@@ -485,7 +501,7 @@ export function OrdersPage() {
         <ImportCSVDialog open={importDialogOpen} onOpenChange={setImportDialogOpen} onSuccess={handleRefresh} />
         {novoJaAberto && (
           <Suspense fallback={<DialogSkeleton rotulo="Carregando novo pedido" />}>
-            <NewOrderDialog open={newOrderDialogOpen} onOpenChange={setNewOrderDialogOpen} onSuccess={handleRefresh} />
+            <NewOrderDialog open={novoAberto} onOpenChange={fecharNovoPedido} onSuccess={handleRefresh} />
           </Suspense>
         )}
       </div>

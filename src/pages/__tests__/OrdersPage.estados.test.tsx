@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 /**
@@ -107,5 +107,37 @@ describe('OrdersPage — pagina da URL acima do total (item 572)', () => {
     // O efeito reescreve `page=3` na URL; a nova renderizacao consulta a pagina 3.
     await screen.findByText(/Nenhum pedido encontrado/);
     expect(useRecentOrdersMock.mock.calls.at(-1)?.[0]).toBe(3);
+  });
+
+  it('lista vazia (totalPages 0) nao reescreve a URL com os filtros atuais', async () => {
+    // Com `totalPages: 0` a pagina 1 parecia "acima do total" e o efeito fazia
+    // um replace com os params capturados na renderizacao; depois de um Voltar
+    // do navegador isso restaurava o parametro que tinha acabado de sair
+    // (ex.: `?novo=1` reabria o wizard).
+    useRecentOrdersMock.mockReturnValue({
+      data: { orders: [], totalCount: 0, page: 1, pageSize: 20, totalPages: 0 },
+      isLoading: false,
+      error: null,
+      isFetching: false,
+    });
+    const chaves: string[] = [];
+    function SondaLocalizacao() {
+      const loc = useLocation();
+      chaves.push(`${loc.key}:${loc.search}`);
+      return null;
+    }
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={client}>
+        <MemoryRouter initialEntries={['/orders?status=ON_GOING']}>
+          <OrdersPage />
+          <SondaLocalizacao />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+    await screen.findByText(/Nenhum pedido encontrado/);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(new Set(chaves.map((c) => c.split(':')[0])).size).toBe(1);
+    expect(chaves.at(-1)).toMatch(/:.*status=ON_GOING/);
   });
 });

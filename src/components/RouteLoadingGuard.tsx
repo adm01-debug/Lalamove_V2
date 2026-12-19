@@ -11,10 +11,21 @@ import { ESTADO_VOLTA } from '@/lib/voltaNavegacao';
 /** Item 483 (etapa 73): acima disso o carregamento de rota vira erro navegavel. */
 export const TIMEOUT_CARREGAMENTO_MS = 10_000;
 
-function Carregado({ aoCarregar, children }: { aoCarregar: () => void; children: ReactNode }) {
+function Carregado({
+  aoCarregar,
+  gatilho,
+  children,
+}: {
+  aoCarregar: (chave: string) => void;
+  gatilho: string;
+  children: ReactNode;
+}) {
+  // Navegar so mudando a query (filtro, aba, paginacao, overlay) troca
+  // `location.key` sem remontar o conteudo: sem este gatilho o temporizador
+  // re-armado expirava com a tela ja carregada e derrubava a pagina.
   useEffect(() => {
-    aoCarregar();
-  }, [aoCarregar]);
+    aoCarregar(gatilho);
+  }, [aoCarregar, gatilho]);
   return <>{children}</>;
 }
 
@@ -34,6 +45,12 @@ export function RouteLoadingGuard({ children, timeoutMs = TIMEOUT_CARREGAMENTO_M
   const [expirou, setExpirou] = useState(false);
   const [tentativa, setTentativa] = useState(0);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Ultima chave para a qual o conteudo ja montou: efeito de filho roda antes
+  // do efeito do pai, entao quando o temporizador e re-armado aqui o ref ja
+  // diz se ha chunk pendente. Sem isso, uma navegacao que so troca a query
+  // re-armava o temporizador para sempre — a tela em cache nunca remonta o
+  // `Carregado` e o aviso derrubava a pagina depois de 10 s.
+  const carregadoPara = useRef<string | null>(null);
   const [anterior] = useNavigationHistory();
   const chave = `${location.key}:${tentativa}`;
   const [chaveAtual, setChaveAtual] = useState(chave);
@@ -49,11 +66,13 @@ export function RouteLoadingGuard({ children, timeoutMs = TIMEOUT_CARREGAMENTO_M
     }
   }, []);
 
-  const aoCarregar = useCallback(() => {
+  const aoCarregar = useCallback((chaveCarregada: string) => {
+    carregadoPara.current = chaveCarregada;
     cancelarTimer();
   }, [cancelarTimer]);
 
   useEffect(() => {
+    if (carregadoPara.current === chaveAtual) return;
     const id = setTimeout(() => {
       timerRef.current = null;
       setExpirou(true);
@@ -106,7 +125,7 @@ export function RouteLoadingGuard({ children, timeoutMs = TIMEOUT_CARREGAMENTO_M
 
   return (
     <Suspense key={tentativa} fallback={<PageLoader />}>
-      <Carregado aoCarregar={aoCarregar}>{children}</Carregado>
+      <Carregado aoCarregar={aoCarregar} gatilho={chaveAtual}>{children}</Carregado>
     </Suspense>
   );
 }
