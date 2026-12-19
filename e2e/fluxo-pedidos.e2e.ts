@@ -103,3 +103,61 @@ test.describe('Fluxo de negócio — pedidos', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 });
+
+test.describe('Rascunho do novo pedido (item 651 / UX-120 a UX-122)', () => {
+  test('recarregar a pagina no meio do pedido e reabrir retoma os dados e deixa continuar', async ({ page }) => {
+    const abriu = await abrirFluxo(page, '/orders');
+    exigirAcesso(abriu);
+
+    await page.getByRole('button', { name: /Novo Pedido/i }).first().click();
+    let dialogo = page.getByRole('dialog');
+    await expect(dialogo.getByText('Passo 1 de 4')).toBeVisible();
+
+    await dialogo.getByPlaceholder('Nome do remetente').fill('Centro de Distribuição Promo');
+    await dialogo.getByPlaceholder('(11) 99999-9999').first().fill('(11) 98765-4321');
+    await dialogo.getByPlaceholder('Endereço de coleta').fill('Av. Paulista, 1000, São Paulo');
+
+    // UX-122: o rodape avisa que o rascunho foi gravado (debounce de 800 ms).
+    await expect(dialogo.getByText(/Rascunho salvo às/)).toBeVisible({ timeout: 10_000 });
+
+    // UX-126: o navegador avisa antes de sair; confirmar o aviso e o F5 que
+    // nao pode apagar o pedido — o rascunho vive no sessionStorage.
+    let avisosDeSaida = 0;
+    page.on('dialog', (d) => {
+      if (d.type() === 'beforeunload') avisosDeSaida += 1;
+      void d.accept();
+    });
+    await page.reload();
+    await expect.poll(() => avisosDeSaida).toBeGreaterThanOrEqual(1);
+    await expect(page.getByText('Verificando autenticação...')).toHaveCount(0, { timeout: 30_000 });
+
+    await page.getByRole('button', { name: /Novo Pedido/i }).first().click();
+    dialogo = page.getByRole('dialog');
+    await expect(dialogo.getByText('Passo 1 de 4')).toBeVisible();
+    await expect(dialogo.getByPlaceholder('Nome do remetente')).toHaveValue('Centro de Distribuição Promo');
+    await expect(dialogo.getByPlaceholder('(11) 99999-9999').first()).toHaveValue('(11) 98765-4321');
+    await expect(dialogo.getByPlaceholder('Endereço de coleta')).toHaveValue('Av. Paulista, 1000, São Paulo');
+
+    // Retoma de onde parou: o passo 1 ja esta valido e libera o passo 2.
+    const continuar = () => dialogo.getByRole('button', { name: /Continuar/i });
+    await expect(continuar()).toBeEnabled({ timeout: 10_000 });
+    await continuar().click();
+    await expect(dialogo.getByText('Passo 2 de 4')).toBeVisible();
+    await dialogo.getByPlaceholder('Nome do destinatário').fill('Cliente Final');
+    await dialogo.getByPlaceholder('(11) 99999-9999').first().fill('(11) 91234-5678');
+    await dialogo.getByPlaceholder('Endereço de entrega').fill('Rua Augusta, 500, São Paulo');
+
+    // Recarregar de novo preserva tambem os dados do passo 2.
+    await page.reload();
+    await expect(page.getByText('Verificando autenticação...')).toHaveCount(0, { timeout: 30_000 });
+    await page.getByRole('button', { name: /Novo Pedido/i }).first().click();
+    dialogo = page.getByRole('dialog');
+    await expect(dialogo.getByText('Passo 1 de 4')).toBeVisible();
+    await expect(dialogo.getByPlaceholder('Nome do remetente')).toHaveValue('Centro de Distribuição Promo');
+    await expect(continuar()).toBeEnabled({ timeout: 10_000 });
+    await continuar().click();
+    await expect(dialogo.getByText('Passo 2 de 4')).toBeVisible();
+    await expect(dialogo.getByPlaceholder('Nome do destinatário')).toHaveValue('Cliente Final');
+    await expect(dialogo.getByPlaceholder('Endereço de entrega')).toHaveValue('Rua Augusta, 500, São Paulo');
+  });
+});
