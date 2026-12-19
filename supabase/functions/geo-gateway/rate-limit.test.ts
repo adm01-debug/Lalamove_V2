@@ -1,4 +1,4 @@
-import { assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
+import { assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import { uidFromJwt, userAllowed } from "./rate-limit.ts";
 
 /** Gera um Bearer só com payload decodificável — verify_jwt já validou a assinatura antes. */

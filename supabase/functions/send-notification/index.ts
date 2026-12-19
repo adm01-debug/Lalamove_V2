@@ -1,5 +1,5 @@
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { comRequestId, logger, requestIdAtual } from "../_shared/logger.ts";
 import { requestIdFrom } from "../_shared/request-id.ts";
 import {
@@ -34,6 +34,7 @@ import {
 } from "../_shared/resilienciaIntegracao.ts";
 import {
   resolverColaboradoresParaZapp,
+  type OpcoesResolucao,
   type TokenBitrix,
 } from "../_shared/messaging/bitrix-colaboradores.ts";
 import { smsChannelFromEnv } from "../_shared/channels/sms.ts";
@@ -1196,8 +1197,10 @@ serve((req) => {
       if (cfg.notify_bitrix24_task && bitrixUserIds.length > 0) {
         anyAttempted = true;
 
+        // Cast explícito: comparar o SupabaseClient completo com a porta mínima
+        // `SupabaseLike` estoura a profundidade de tipos no Deno 1.46 do CI (TS2589).
         const resolucao = await resolverColaboradoresParaZapp({
-          supabase,
+          supabase: supabase as unknown as OpcoesResolucao["supabase"],
           ids: bitrixUserIds,
           token: await carregarTokenBitrix(supabase),
         });

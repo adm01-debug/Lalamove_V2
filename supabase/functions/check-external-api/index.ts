@@ -18,7 +18,7 @@ import { requireRole } from '../_shared/auth.ts';
 import { MapboxProvider } from '../geo-gateway/providers/mapbox.ts';
 import { GoogleProvider } from '../geo-gateway/providers/google.ts';
 import { GeoProviderError } from '../geo-gateway/providers/types.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
 Deno.serve(async (req) => {

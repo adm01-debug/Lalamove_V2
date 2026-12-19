@@ -1,6 +1,6 @@
 // HMAC signature verification for the Lalamove webhook.
 // Extracted from index.ts so the security-critical logic is unit-testable.
-import { encode } from "https://deno.land/std@0.190.0/encoding/hex.ts";
+import { encodeHex } from "https://deno.land/std@0.224.0/encoding/hex.ts";
 import { logger } from "../_shared/logger.ts";
 
 // ── Timing-Safe Comparison ──
@@ -33,7 +33,7 @@ export async function validateHmacSignature(
       "raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
     );
     const signatureBuffer = await crypto.subtle.sign("HMAC", cryptoKey, encoder.encode(body));
-    const computedSignature = new TextDecoder().decode(encode(new Uint8Array(signatureBuffer))).toLowerCase();
+    const computedSignature = encodeHex(new Uint8Array(signatureBuffer)).toLowerCase();
     const signatureToCompare = signature.toLowerCase().replace(/^sha256=/, '').trim();
     const isValid = timingSafeEqual(computedSignature, signatureToCompare);
 
@@ -93,7 +93,7 @@ export async function validateLalamoveV3Signature(
     for (const path of [...new Set(paths)]) {
       const raw = `${timestamp}\r\nPOST\r\n${path}\r\n\r\n${body}`;
       const sigBuf = await crypto.subtle.sign("HMAC", cryptoKey, encoder.encode(raw));
-      const computed = new TextDecoder().decode(encode(new Uint8Array(sigBuf))).toLowerCase();
+      const computed = encodeHex(new Uint8Array(sigBuf)).toLowerCase();
       if (timingSafeEqual(computed, expected)) {
         return { valid: true, reason: 'Signature valid (v3 body)' };
       }

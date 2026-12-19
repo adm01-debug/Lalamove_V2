@@ -4,7 +4,7 @@
 // aplica rate guard local. O front e as outras edges chamam só esta função — nunca o provedor direto.
 // Plano: claude/mapbox-x-lalamove-v2-plano-100-etapas-2026-11-21.md (Bloco 2) · verify_jwt=true (config.toml)
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { corsFor } from "../_shared/cors.ts";
 import { logger } from "../_shared/logger.ts";
 import {
