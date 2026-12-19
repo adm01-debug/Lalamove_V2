@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { TruncateText } from '@/components/ui/truncate-text';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
@@ -323,8 +324,10 @@ export default function Bitrix24Page() {
                         <Clock className="h-3 w-3 inline mr-1" />
                         {formatDate(sync.last_synced_at)}
                       </TableCell>
-                      <TableCell className="text-sm text-destructive max-w-[200px] truncate">
-                        {sync.last_error || '-'}
+                      <TableCell className="text-sm text-destructive max-w-[200px]">
+                        <TruncateText title={sync.last_error || '-'} className="block">
+                          {sync.last_error || '-'}
+                        </TruncateText>
                       </TableCell>
                     </TableRow>
                   ))}

@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useMemo, useId } from 'react';
+import { TruncateText } from '@/components/ui/truncate-text';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -288,7 +289,9 @@ export function AddressAutocomplete({
                   onClick={() => handleSelectFrequent(item)}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span title={item.address} className="font-medium text-sm text-foreground truncate">{item.address}</span>
+                    <TruncateText title={item.address} className="font-medium text-sm text-foreground">
+                      {item.address}
+                    </TruncateText>
                     <Badge variant="outline" className="text-xs px-1.5 py-0 gap-1 flex-shrink-0">
                       <MapPin className="w-3 h-3" />
                       {item.hits}x
@@ -315,18 +318,18 @@ export function AddressAutocomplete({
                   onClick={() => handleSelectCRM(result)}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-medium text-sm text-foreground truncate">
+                    <TruncateText title={result.display_name} className="font-medium text-sm text-foreground">
                       {result.display_name}
-                    </span>
+                    </TruncateText>
                     <Badge variant="outline" className="text-xs px-1.5 py-0 gap-1 flex-shrink-0">
                       {SOURCE_ICONS[result.source_table as AddressSourceTable]}
                       {SOURCE_LABELS[result.source_table as AddressSourceTable]}
                     </Badge>
                   </div>
                   {result.full_address && (
-                    <p className="text-xs text-muted-foreground mt-0.5 truncate flex items-center gap-1">
+                    <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1">
                       <MapPin className="w-3 h-3 flex-shrink-0" />
-                      {result.full_address}
+                      <TruncateText title={result.full_address}>{result.full_address}</TruncateText>
                     </p>
                   )}
                 </button>
@@ -352,12 +355,19 @@ export function AddressAutocomplete({
                   <div className="flex items-center gap-2">
                     <Navigation className="w-3.5 h-3.5 text-primary flex-shrink-0" />
                     <div className="min-w-0">
-                      <span className="font-medium text-sm text-foreground truncate block">
+                      <TruncateText
+                        title={suggestion.main_text}
+                        className="font-medium text-sm text-foreground block"
+                      >
                         {suggestion.main_text}
-                      </span>
-                      <p className="text-xs text-muted-foreground truncate">
+                      </TruncateText>
+                      <TruncateText
+                        as="p"
+                        title={suggestion.secondary_text}
+                        className="text-xs text-muted-foreground"
+                      >
                         {suggestion.secondary_text}
-                      </p>
+                      </TruncateText>
                     </div>
                     <Badge variant="outline" className="text-xs px-1.5 py-0 flex-shrink-0">
                       {suggestion.type || 'local'}

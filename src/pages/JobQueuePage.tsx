@@ -1,4 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { TruncateText } from '@/components/ui/truncate-text';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { QueryState } from '@/components/ui/query-state';
@@ -428,8 +429,10 @@ export default function JobQueuePage() {
                       <TableCell className="text-xs text-muted-foreground">
                         {job.nextRetryAt ? formatDate(job.nextRetryAt) : '-'}
                       </TableCell>
-                      <TableCell className="max-w-xs truncate text-xs text-destructive">
-                        {job.errorMessage || '-'}
+                      <TableCell className="max-w-xs text-xs text-destructive">
+                        <TruncateText title={job.errorMessage || '-'} className="block">
+                          {job.errorMessage || '-'}
+                        </TruncateText>
                       </TableCell>
                       <TableCell>
                         <div className="flex gap-1">
