@@ -229,7 +229,7 @@
         "papel_efetivo": "operator",
         "badge": "alerts"
       },
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -734,7 +734,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 43,
+      "arquivos_lidos": 44,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -1112,7 +1112,7 @@
         "papel_efetivo": "operator",
         "badge": "incidents"
       },
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useCreateIncident",
@@ -1797,7 +1797,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 60,
+      "arquivos_lidos": 61,
       "hooks": [
         {
           "nome": "useAuth",
