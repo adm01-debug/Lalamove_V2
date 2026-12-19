@@ -332,7 +332,7 @@ export function useDriversPageController() {
           createSwipeAction(
             'approve',
             'Aprovar',
-            <ApproveIcon className="w-5 h-5" />,
+            <ApproveIcon aria-hidden="true" className="w-5 h-5" />,
             'success',
             () => handleSwipeApprove(driver.id),
           ),
@@ -341,7 +341,7 @@ export function useDriversPageController() {
           createSwipeAction(
             'block',
             'Bloquear',
-            <BlockIcon className="w-5 h-5" />,
+            <BlockIcon aria-hidden="true" className="w-5 h-5" />,
             'destructive',
             () => handleSwipeBlock(driver.id),
           ),
@@ -351,7 +351,7 @@ export function useDriversPageController() {
           createSwipeAction(
             'whitelist',
             'Whitelist',
-            <ShieldIcon className="w-5 h-5" />,
+            <ShieldIcon aria-hidden="true" className="w-5 h-5" />,
             'success',
             () => handleSwipeWhitelist(driver.id),
           ),
@@ -360,14 +360,14 @@ export function useDriversPageController() {
           createSwipeAction(
             'blacklist',
             'Blacklist',
-            <BlockIcon className="w-5 h-5" />,
+            <BlockIcon aria-hidden="true" className="w-5 h-5" />,
             'destructive',
             () => handleSwipeBlacklist(driver.id),
           ),
         );
       } else if (driver.status === 'WHITELIST') {
         rightActions.push(
-          createSwipeAction('remove', 'Remover', <TrashIcon className="w-5 h-5" />, 'warning', () =>
+          createSwipeAction('remove', 'Remover', <TrashIcon aria-hidden="true" className="w-5 h-5" />, 'warning', () =>
             removeWhitelistMutation.mutate(driver.id),
           ),
         );
@@ -376,7 +376,7 @@ export function useDriversPageController() {
           createSwipeAction(
             'remove',
             'Remover',
-            <ShieldIcon className="w-5 h-5" />,
+            <ShieldIcon aria-hidden="true" className="w-5 h-5" />,
             'success',
             () => removeBlacklistMutation.mutate(driver.id),
           ),

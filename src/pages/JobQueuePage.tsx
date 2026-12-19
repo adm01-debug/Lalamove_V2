@@ -113,13 +113,13 @@ export default function JobQueuePage() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'PENDING':
-        return <Badge variant="outline" className="bg-warning/10 text-warning border-warning"><Clock className="w-3 h-3 mr-1" />Pendente</Badge>;
+        return <Badge variant="outline" className="bg-warning/10 text-warning border-warning"><Clock aria-hidden="true" className="w-3 h-3 mr-1" />Pendente</Badge>;
       case 'PROCESSING':
-        return <Badge variant="outline" className="bg-info/10 text-info border-info"><Loader2 className="w-3 h-3 mr-1 animate-spin" />Processando</Badge>;
+        return <Badge variant="outline" className="bg-info/10 text-info border-info"><Loader2 aria-hidden="true" className="w-3 h-3 mr-1 animate-spin" />Processando</Badge>;
       case 'COMPLETED':
-        return <Badge variant="outline" className="bg-success/10 text-success border-success"><CheckCircle2 className="w-3 h-3 mr-1" />Completo</Badge>;
+        return <Badge variant="outline" className="bg-success/10 text-success border-success"><CheckCircle2 aria-hidden="true" className="w-3 h-3 mr-1" />Completo</Badge>;
       case 'FAILED':
-        return <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive"><AlertCircle className="w-3 h-3 mr-1" />Falhou</Badge>;
+        return <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive"><AlertCircle aria-hidden="true" className="w-3 h-3 mr-1" />Falhou</Badge>;
       default:
         return <Badge variant="outline">{status}</Badge>;
     }
@@ -162,7 +162,7 @@ export default function JobQueuePage() {
   if (statsLoading) {
     return (
       <div className="flex items-center justify-center h-96">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <Loader2 aria-hidden="true" className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -187,14 +187,14 @@ export default function JobQueuePage() {
         </div>
         <div className="flex items-center gap-2">
           <Button onClick={() => setEnfileirarAberto(true)} title="Cria um job manual na fila (admin ou gerente)">
-            <Plus className="w-4 h-4 mr-2" />
+            <Plus aria-hidden="true" className="w-4 h-4 mr-2" />
             Enfileirar job
           </Button>
           <Button onClick={handleRefresh} disabled={refreshing} variant="outline" title="Recarrega as estatisticas e a lista do banco">
             {refreshing ? (
-              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+              <Loader2 aria-hidden="true" className="w-4 h-4 mr-2 animate-spin" />
             ) : (
-              <RefreshCw className="w-4 h-4 mr-2" />
+              <RefreshCw aria-hidden="true" className="w-4 h-4 mr-2" />
             )}
             Atualizar
           </Button>
@@ -252,7 +252,7 @@ export default function JobQueuePage() {
               Cancelar
             </Button>
             <Button onClick={handleEnfileirar} disabled={enfileirando}>
-              {enfileirando ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
+              {enfileirando ? <Loader2 aria-hidden="true" className="w-4 h-4 mr-2 animate-spin" /> : null}
               Enfileirar
             </Button>
           </DialogFooter>
@@ -395,7 +395,7 @@ export default function JobQueuePage() {
         <CardContent>
           {jobsLoading ? (
             <div className="flex items-center justify-center h-64">
-              <Loader2 className="w-8 h-8 animate-spin text-primary" />
+              <Loader2 aria-hidden="true" className="w-8 h-8 animate-spin text-primary" />
             </div>
           ) : (
             <Table>
@@ -443,7 +443,7 @@ export default function JobQueuePage() {
                               onClick={() => handleRetryJob(job.id)}
                               title="Retry"
                             >
-                              <RefreshCw className="w-4 h-4" />
+                              <RefreshCw aria-hidden="true" className="w-4 h-4" />
                             </Button>
                           )}
                         </div>

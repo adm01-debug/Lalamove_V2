@@ -94,7 +94,7 @@ export default function LalamoveSettingsPage() {
     <div className="p-4 md:p-6 space-y-6 max-w-4xl">
       <div>
         <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
-          <Zap className="w-6 h-6 text-primary" />
+          <Zap aria-hidden="true" className="w-6 h-6 text-primary" />
           Lalamove — Configurações
         </h2>
         <p className="text-muted-foreground">Gerenciamento das conexões com as APIs da Lalamove</p>
@@ -107,7 +107,7 @@ export default function LalamoveSettingsPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardDescription className="flex items-center gap-2">
-              {v3Ok ? <CheckCircle2 className="h-4 w-4 text-primary" /> : <XCircle className="h-4 w-4 text-destructive" />}
+              {v3Ok ? <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-primary" /> : <XCircle aria-hidden="true" className="h-4 w-4 text-destructive" />}
               API v3 (Oficial)
             </CardDescription>
           </CardHeader>
@@ -127,7 +127,7 @@ export default function LalamoveSettingsPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardDescription className="flex items-center gap-2">
-              {uapiOk ? <Wifi className="h-4 w-4 text-primary" /> : <WifiOff className="h-4 w-4 text-destructive" />}
+              {uapiOk ? <Wifi aria-hidden="true" className="h-4 w-4 text-primary" /> : <WifiOff aria-hidden="true" className="h-4 w-4 text-destructive" />}
               UAPI (Web Session)
             </CardDescription>
           </CardHeader>
@@ -149,7 +149,7 @@ export default function LalamoveSettingsPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardDescription className="flex items-center gap-2">
-              <Wallet className="h-4 w-4" />
+              <Wallet aria-hidden="true" className="h-4 w-4" />
               Saldo Carteira
             </CardDescription>
           </CardHeader>
@@ -167,7 +167,7 @@ export default function LalamoveSettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
-              <User className="h-4 w-4" />
+              <User aria-hidden="true" className="h-4 w-4" />
               Perfil UAPI
             </CardTitle>
           </CardHeader>
@@ -183,7 +183,7 @@ export default function LalamoveSettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
-              <Shield className="h-4 w-4" />
+              <Shield aria-hidden="true" className="h-4 w-4" />
               Sessão UAPI
             </CardTitle>
           </CardHeader>
@@ -194,7 +194,7 @@ export default function LalamoveSettingsPage() {
                 <code className="text-xs bg-muted px-1.5 py-0.5 rounded">{status.uapi.session.device_id}</code>
               </div>
               <div className="flex items-center gap-1">
-                <Clock className="h-3 w-3 text-muted-foreground" />
+                <Clock aria-hidden="true" className="h-3 w-3 text-muted-foreground" />
                 <span className="text-muted-foreground">Último uso:</span>{' '}
                 {formatDateTime(status.uapi.session.last_used_at)}
               </div>
@@ -207,7 +207,7 @@ export default function LalamoveSettingsPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <RefreshCw className="h-4 w-4" />
+            <RefreshCw aria-hidden="true" className="h-4 w-4" />
             Renovar Token UAPI
           </CardTitle>
           <CardDescription>
@@ -218,12 +218,12 @@ export default function LalamoveSettingsPage() {
           <Button onClick={handleRefreshToken} disabled={refreshToken.isPending} variant="outline" className="w-full sm:w-auto">
             {refreshToken.isPending ? (
               <>
-                <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
+                <RefreshCw aria-hidden="true" className="h-4 w-4 mr-2 animate-spin" />
                 Renovando...
               </>
             ) : (
               <>
-                <RefreshCw className="h-4 w-4 mr-2" />
+                <RefreshCw aria-hidden="true" className="h-4 w-4 mr-2" />
                 Renovar Automaticamente
               </>
             )}
@@ -255,7 +255,7 @@ export default function LalamoveSettingsPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <Key className="h-4 w-4" />
+            <Key aria-hidden="true" className="h-4 w-4" />
             Credenciais API V3
           </CardTitle>
           <CardDescription>
@@ -269,7 +269,7 @@ export default function LalamoveSettingsPage() {
               <span className="text-muted-foreground">Verificando...</span>
             ) : v3Keys.data?.configured ? (
               <>
-                <CheckCircle2 className="h-4 w-4 text-primary" />
+                <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-primary" />
                 <span className="text-foreground">Configuradas</span>
                 {v3Keys.data.apiKeyPreview && (
                   <code className="text-xs bg-muted px-1.5 py-0.5 rounded">
@@ -279,7 +279,7 @@ export default function LalamoveSettingsPage() {
               </>
             ) : (
               <>
-                <XCircle className="h-4 w-4 text-destructive" />
+                <XCircle aria-hidden="true" className="h-4 w-4 text-destructive" />
                 <span className="text-destructive">
                   Não configuradas — cotação e pedido v3 não funcionam
                 </span>
@@ -298,7 +298,7 @@ export default function LalamoveSettingsPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <History className="h-4 w-4" />
+            <History aria-hidden="true" className="h-4 w-4" />
             Histórico de Transações
           </CardTitle>
           <CardDescription>Extrato da carteira Lalamove (UAPI)</CardDescription>
@@ -360,7 +360,7 @@ export default function LalamoveSettingsPage() {
                 onClick={() => setWalletPage(p => Math.max(1, p - 1))}
                 disabled={walletPage <= 1}
               >
-                <ChevronLeft className="h-4 w-4 mr-1" />
+                <ChevronLeft aria-hidden="true" className="h-4 w-4 mr-1" />
                 Anterior
               </Button>
               <span className="text-sm text-muted-foreground">Página {walletPage}</span>
@@ -371,7 +371,7 @@ export default function LalamoveSettingsPage() {
                 disabled={transactions.length < 20}
               >
                 Próxima
-                <ChevronRight className="h-4 w-4 ml-1" />
+                <ChevronRight aria-hidden="true" className="h-4 w-4 ml-1" />
               </Button>
             </div>
           )}
@@ -382,7 +382,7 @@ export default function LalamoveSettingsPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <Truck className="h-4 w-4" />
+            <Truck aria-hidden="true" className="h-4 w-4" />
             Veículos Disponíveis (UAPI)
           </CardTitle>
           <CardDescription>Tipos de veículos disponíveis na plataforma Lalamove</CardDescription>
@@ -418,7 +418,7 @@ export default function LalamoveSettingsPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <MapPin className="h-4 w-4" />
+            <MapPin aria-hidden="true" className="h-4 w-4" />
             Áreas de Serviço (UAPI)
           </CardTitle>
           <CardDescription>Regiões atendidas pela Lalamove</CardDescription>
@@ -434,7 +434,7 @@ export default function LalamoveSettingsPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
               {serviceAreasData.map((area) => (
                 <div key={area.id} className="flex items-center gap-2 p-2 rounded-lg border border-border/50">
-                  <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
+                  <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-primary shrink-0" />
                   <div className="min-w-0">
                     <p title={area.name} className="text-sm font-medium text-foreground truncate">{area.name}</p>
                     <p className="text-xs text-muted-foreground">ID: {area.id}</p>

@@ -140,7 +140,7 @@ export function GeoBlockingPage() {
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <h2 className="text-3xl font-bold flex items-center gap-2">
-            <Globe className="h-8 w-8 text-primary" />
+            <Globe aria-hidden="true" className="h-8 w-8 text-primary" />
             Bloqueio Geográfico
           </h2>
           <p className="text-muted-foreground mt-1">
@@ -151,7 +151,7 @@ export function GeoBlockingPage() {
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
           <DialogTrigger asChild>
             <Button>
-              <Plus className="h-4 w-4 mr-2" />
+              <Plus aria-hidden="true" className="h-4 w-4 mr-2" />
               Adicionar País
             </Button>
           </DialogTrigger>
@@ -201,7 +201,7 @@ export function GeoBlockingPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Países Permitidos</CardTitle>
-            <ShieldCheck className="h-4 w-4 text-success" />
+            <ShieldCheck aria-hidden="true" className="h-4 w-4 text-success" />
           </CardHeader>
           <CardContent>
             <div className={`text-2xl font-bold ${error ? 'text-muted-foreground' : 'text-success'}`}>{error ? '—' : stats.allowed}</div>
@@ -214,7 +214,7 @@ export function GeoBlockingPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Países Bloqueados</CardTitle>
-            <ShieldX className="h-4 w-4 text-destructive" />
+            <ShieldX aria-hidden="true" className="h-4 w-4 text-destructive" />
           </CardHeader>
           <CardContent>
             <div className={`text-2xl font-bold ${error ? 'text-muted-foreground' : 'text-destructive'}`}>{error ? '—' : stats.blocked}</div>
@@ -227,7 +227,7 @@ export function GeoBlockingPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Modo de Proteção</CardTitle>
-            <Shield className="h-4 w-4 text-primary" />
+            <Shield aria-hidden="true" className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">Whitelist</div>
@@ -242,7 +242,7 @@ export function GeoBlockingPage() {
       <Card className="border-warning/30 bg-warning/5">
         <CardContent className="flex items-start gap-4 pt-6">
           <div className="rounded-full bg-warning/10 p-3">
-            <AlertTriangle className="h-6 w-6 text-warning" />
+            <AlertTriangle aria-hidden="true" className="h-6 w-6 text-warning" />
           </div>
           <div>
             <h3 className="font-semibold">Lista ainda não é aplicada no acesso</h3>
@@ -282,14 +282,14 @@ export function GeoBlockingPage() {
             </div>
           ) : error ? (
             <div className="text-center py-12">
-              <AlertTriangle className="h-12 w-12 text-destructive mx-auto mb-4" />
+              <AlertTriangle aria-hidden="true" className="h-12 w-12 text-destructive mx-auto mb-4" />
               <h3 className="font-semibold text-lg">Não foi possível carregar a whitelist de países</h3>
               <p className="text-sm text-muted-foreground mt-1">{error.message}</p>
-              <Button variant="outline" size="sm" className="mt-4" onClick={() => refetch()}><RefreshCw className="h-4 w-4 mr-2" />Tentar novamente</Button>
+              <Button variant="outline" size="sm" className="mt-4" onClick={() => refetch()}><RefreshCw aria-hidden="true" className="h-4 w-4 mr-2" />Tentar novamente</Button>
             </div>
           ) : filteredCountries.length === 0 ? (
             <div className="text-center py-12">
-              <Globe className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+              <Globe aria-hidden="true" className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
               <h3 className="font-semibold text-lg">Nenhum país na whitelist</h3>
               <p className="text-muted-foreground mt-1">
                 {searchTerm
@@ -317,13 +317,13 @@ export function GeoBlockingPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       <Badge variant="outline" className="text-success border-success">
-                        <CheckCircle2 className="h-3 w-3 mr-1" />
+                        <CheckCircle2 aria-hidden="true" className="h-3 w-3 mr-1" />
                         Permitido
                       </Badge>
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
                           <Button aria-label="Remover país da whitelist" variant="ghost" size="icon" className="text-destructive hover:text-destructive">
-                            <Trash2 className="h-4 w-4" />
+                            <Trash2 aria-hidden="true" className="h-4 w-4" />
                           </Button>
                         </AlertDialogTrigger>
                         <AlertDialogContent>

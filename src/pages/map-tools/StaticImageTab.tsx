@@ -49,7 +49,7 @@ export function StaticImageTab() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <Image className="w-4 h-4 text-primary" />
+            <Image aria-hidden="true" className="w-4 h-4 text-primary" />
             Imagem Estática do Mapa
           </CardTitle>
           <CardDescription>
@@ -123,9 +123,9 @@ export function StaticImageTab() {
           </div>
           <Button onClick={handleGenerate} disabled={mutation.isPending} className="gap-2">
             {mutation.isPending ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />
             ) : (
-              <Image className="w-4 h-4" />
+              <Image aria-hidden="true" className="w-4 h-4" />
             )}
             Gerar Imagem
           </Button>
@@ -153,7 +153,7 @@ export function StaticImageTab() {
               <div className="flex gap-2">
                 <Button variant="outline" size="sm" className="gap-1" asChild>
                   <a href={result.image} download="map-image.png">
-                    <Download className="w-3.5 h-3.5" /> Download PNG
+                    <Download aria-hidden="true" className="w-3.5 h-3.5" /> Download PNG
                   </a>
                 </Button>
                 <Button
@@ -165,7 +165,7 @@ export function StaticImageTab() {
                     toast.success('Base64 copiado!');
                   }}
                 >
-                  <Copy className="w-3.5 h-3.5" /> Copiar Base64
+                  <Copy aria-hidden="true" className="w-3.5 h-3.5" /> Copiar Base64
                 </Button>
               </div>
             )}

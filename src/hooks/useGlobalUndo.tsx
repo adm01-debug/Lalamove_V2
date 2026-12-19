@@ -28,7 +28,7 @@ export function showUndoToast(
 
   const toastId = toast(
     <div className="flex items-center gap-3 w-full">
-      <CheckCircle2 className="w-5 h-5 text-success flex-shrink-0" />
+      <CheckCircle2 aria-hidden="true" className="w-5 h-5 text-success flex-shrink-0" />
       <div className="flex-1 min-w-0">
         <p className="font-medium text-sm">{description}</p>
         <p className="text-xs text-muted-foreground">Clique em Desfazer para reverter</p>
@@ -44,7 +44,7 @@ export function showUndoToast(
             try {
               await undoFn();
               toast.success('Ação desfeita com sucesso!', {
-                icon: <Undo2 className="w-4 h-4" />,
+                icon: <Undo2 aria-hidden="true" className="w-4 h-4" />,
                 duration: 2000,
               });
             } catch {
@@ -54,7 +54,7 @@ export function showUndoToast(
         }}
         className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
       >
-        <Undo2 className="w-4 h-4" />
+        <Undo2 aria-hidden="true" className="w-4 h-4" />
         Desfazer
       </button>
     </div>,

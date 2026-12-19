@@ -158,7 +158,7 @@ function FormularioDeEdicao({
             Cancelar
           </Button>
           <Button onClick={salvar} disabled={!podeSalvar}>
-            {atualizar.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+            {atualizar.isPending && <Loader2 aria-hidden="true" className="w-4 h-4 mr-2 animate-spin" />}
             Salvar
           </Button>
       </DialogFooter>

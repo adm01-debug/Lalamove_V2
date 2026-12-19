@@ -83,7 +83,7 @@ export function RouteTab() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <Route className="w-4 h-4 text-primary" />
+            <Route aria-hidden="true" className="w-4 h-4 text-primary" />
             Rota entre Pontos
           </CardTitle>
           <CardDescription>
@@ -132,9 +132,9 @@ export function RouteTab() {
             </div>
             <Button onClick={calcularRota} disabled={rota.isPending} className="gap-2">
               {rota.isPending ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />
               ) : (
-                <Play className="w-4 h-4" />
+                <Play aria-hidden="true" className="w-4 h-4" />
               )}
               Calcular rota
             </Button>
@@ -145,9 +145,9 @@ export function RouteTab() {
               className="gap-2"
             >
               {matriz.isPending ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />
               ) : (
-                <Play className="w-4 h-4" />
+                <Play aria-hidden="true" className="w-4 h-4" />
               )}
               Matriz entre os pontos
             </Button>

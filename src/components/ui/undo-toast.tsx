@@ -148,7 +148,7 @@ function UndoToast({ title, description, undoLabel = "Desfazer", onUndo, duratio
     <div className="flex flex-col gap-2 w-full">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-2">
-          <CheckCircle2 className="w-4 h-4 text-success mt-0.5 shrink-0" />
+          <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-success mt-0.5 shrink-0" />
           <div>
             <p className="font-medium text-sm">{title}</p>
             {description && (
@@ -165,7 +165,7 @@ function UndoToast({ title, description, undoLabel = "Desfazer", onUndo, duratio
             "transition-colors shrink-0"
           )}
         >
-          <Undo2 className="w-3 h-3" />
+          <Undo2 aria-hidden="true" className="w-3 h-3" />
           {undoLabel}
         </button>
       </div>

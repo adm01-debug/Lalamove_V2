@@ -37,7 +37,7 @@ export default function UnauthorizedPage() {
               transition={{ delay: 0.2, type: 'spring' }}
               className="mx-auto p-4 rounded-full bg-destructive/10 w-fit mb-4"
             >
-              <ShieldX className="h-12 w-12 text-destructive" />
+              <ShieldX aria-hidden="true" className="h-12 w-12 text-destructive" />
             </motion.div>
             <CardTitle className="text-2xl">Acesso Negado</CardTitle>
             <CardDescription>
@@ -67,7 +67,7 @@ export default function UnauthorizedPage() {
             <div className="flex flex-col gap-2">
               <Link to="/">
                 <Button className="w-full">
-                  <Home className="mr-2 h-4 w-4" />
+                  <Home aria-hidden="true" className="mr-2 h-4 w-4" />
                   Ir para Dashboard
                 </Button>
               </Link>
@@ -75,12 +75,12 @@ export default function UnauthorizedPage() {
                   acabou de recusar o acesso, criando o loop N5. Sair do bloqueio e
                   ir ao inicio sem deixar /unauthorized no historico. */}
               <Button variant="outline" onClick={() => navigate('/', { replace: true })}>
-                <ArrowLeft className="mr-2 h-4 w-4" />
+                <ArrowLeft aria-hidden="true" className="mr-2 h-4 w-4" />
                 Voltar
               </Button>
               <a href={`mailto:admin@lalamove.local?subject=Solicitação de acesso&body=Preciso de acesso à rota ${state.attemptedPath ?? '(não informada)'}${roleName ? ` (papel: ${roleName})` : ''}`}>
                 <Button variant="ghost" className="w-full">
-                  <Mail className="mr-2 h-4 w-4" />
+                  <Mail aria-hidden="true" className="mr-2 h-4 w-4" />
                   Solicitar acesso
                 </Button>
               </a>

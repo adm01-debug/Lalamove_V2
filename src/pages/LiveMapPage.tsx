@@ -35,10 +35,10 @@ const readErrorBody = async (
 
 
 const vehicleIcons: Record<string, React.ReactNode> = {
-  MOTORCYCLE: <Bike className="w-4 h-4" />,
-  CAR: <Car className="w-4 h-4" />,
-  VAN: <TruckIcon className="w-4 h-4" />,
-  TRUCK: <TruckIcon className="w-4 h-4" />,
+  MOTORCYCLE: <Bike aria-hidden="true" className="w-4 h-4" />,
+  CAR: <Car aria-hidden="true" className="w-4 h-4" />,
+  VAN: <TruckIcon aria-hidden="true" className="w-4 h-4" />,
+  TRUCK: <TruckIcon aria-hidden="true" className="w-4 h-4" />,
 };
 
 const vehicleLabels: Record<string, string> = {
@@ -209,7 +209,7 @@ export function LiveMapPage() {
             size="sm"
             onClick={() => setShowFilters(!showFilters)}
           >
-            <Filter className="w-4 h-4 mr-2" />
+            <Filter aria-hidden="true" className="w-4 h-4 mr-2" />
             Filtros
             {(vehicleFilter !== 'ALL' || statusFilter !== 'ALL') && (
               <Badge variant="secondary" className="ml-2 h-5 px-1.5">
@@ -226,12 +226,12 @@ export function LiveMapPage() {
             >
               {isSimulating ? (
                 <>
-                  <Pause className="w-4 h-4 mr-2" />
+                  <Pause aria-hidden="true" className="w-4 h-4 mr-2" />
                   Pausar Simulação
                 </>
               ) : (
                 <>
-                  <Play className="w-4 h-4 mr-2" />
+                  <Play aria-hidden="true" className="w-4 h-4 mr-2" />
                   Simular Movimento
                 </>
               )}
@@ -242,7 +242,7 @@ export function LiveMapPage() {
             size="sm"
             onClick={() => setShowList(!showList)}
           >
-            <List className="w-4 h-4 mr-2" />
+            <List aria-hidden="true" className="w-4 h-4 mr-2" />
             {showList ? 'Ocultar lista' : 'Mostrar lista'}
           </Button>
           <Button aria-label="Atualizar entregas" 
@@ -251,7 +251,7 @@ export function LiveMapPage() {
             onClick={fetchDeliveries}
             disabled={isRefreshing}
           >
-            <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw aria-hidden="true" className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
           </Button>
         </div>
       </div>
@@ -261,7 +261,7 @@ export function LiveMapPage() {
         <div className="flex items-center justify-between gap-3 mb-3 px-4 py-2 rounded-lg bg-destructive/10 border border-destructive/30 text-destructive text-sm">
           <span>{fetchError}</span>
           <Button size="sm" variant="ghost" className="h-7 text-destructive hover:text-destructive" onClick={fetchDeliveries} disabled={isRefreshing}>
-            <RefreshCw className={`w-3.5 h-3.5 mr-1 ${isRefreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw aria-hidden="true" className={`w-3.5 h-3.5 mr-1 ${isRefreshing ? 'animate-spin' : ''}`} />
             Tentar agora
           </Button>
         </div>
@@ -282,16 +282,16 @@ export function LiveMapPage() {
                 Todos
               </ToggleGroupItem>
               <ToggleGroupItem value="MOTORCYCLE" size="sm" className="text-xs">
-                <Bike className="w-3 h-3 mr-1" /> Moto
+                <Bike aria-hidden="true" className="w-3 h-3 mr-1" /> Moto
               </ToggleGroupItem>
               <ToggleGroupItem value="CAR" size="sm" className="text-xs">
-                <Car className="w-3 h-3 mr-1" /> Carro
+                <Car aria-hidden="true" className="w-3 h-3 mr-1" /> Carro
               </ToggleGroupItem>
               <ToggleGroupItem value="VAN" size="sm" className="text-xs">
-                <TruckIcon className="w-3 h-3 mr-1" /> Van
+                <TruckIcon aria-hidden="true" className="w-3 h-3 mr-1" /> Van
               </ToggleGroupItem>
               <ToggleGroupItem value="TRUCK" size="sm" className="text-xs">
-                <TruckIcon className="w-3 h-3 mr-1" /> Caminhão
+                <TruckIcon aria-hidden="true" className="w-3 h-3 mr-1" /> Caminhão
               </ToggleGroupItem>
             </ToggleGroup>
           </div>
@@ -378,7 +378,7 @@ export function LiveMapPage() {
                               {delivery.driver?.phone && (
                                 <>
                                   <span>•</span>
-                                  <Phone className="w-3 h-3" />
+                                  <Phone aria-hidden="true" className="w-3 h-3" />
                                   <span>{delivery.driver.phone}</span>
                                 </>
                               )}
@@ -410,7 +410,7 @@ export function LiveMapPage() {
                         {/* Pickup address */}
                         <div className="flex items-start gap-2 text-xs">
                           <div className="flex items-center gap-1 flex-shrink-0 text-emerald-500">
-                            <Package className="w-3 h-3" />
+                            <Package aria-hidden="true" className="w-3 h-3" />
                             <span className="font-medium">Coleta:</span>
                           </div>
                           <span className="text-muted-foreground line-clamp-2">
@@ -421,7 +421,7 @@ export function LiveMapPage() {
                         {/* Delivery address */}
                         <div className="flex items-start gap-2 text-xs">
                           <div className="flex items-center gap-1 flex-shrink-0 text-rose-500">
-                            <MapPin className="w-3 h-3" />
+                            <MapPin aria-hidden="true" className="w-3 h-3" />
                             <span className="font-medium">Entrega:</span>
                           </div>
                           <span className="text-muted-foreground line-clamp-2">
@@ -438,7 +438,7 @@ export function LiveMapPage() {
                             </span>
                           </div>
                           <div className="flex items-center gap-1 text-xs">
-                            <Clock className="w-3 h-3 text-primary" />
+                            <Clock aria-hidden="true" className="w-3 h-3 text-primary" />
                             <span className="text-muted-foreground">ETA:</span>
                             <span className="font-medium text-primary">
                               {delivery.eta_minutes ? `${delivery.eta_minutes} min` : '-'}

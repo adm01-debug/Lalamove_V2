@@ -238,7 +238,7 @@ export function AlertConfigurationsPage() {
         </div>
         <div className="flex items-center gap-3">
           <Badge variant="gradient" size="lg" className="gap-1.5">
-            <Bell className="w-4 h-4" />
+            <Bell aria-hidden="true" className="w-4 h-4" />
             {configs?.filter((c) => c.is_enabled).length || 0} ativos
           </Badge>
           <Button
@@ -248,7 +248,7 @@ export function AlertConfigurationsPage() {
             onClick={() => setIsCreating(true)}
             disabled={availableTypes.length === 0}
           >
-            <Plus className="w-4 h-4" />
+            <Plus aria-hidden="true" className="w-4 h-4" />
             Nova config.
           </Button>
         </div>
@@ -260,7 +260,7 @@ export function AlertConfigurationsPage() {
           <div className="absolute inset-0 bg-gradient-to-r from-warning/5 to-amber/5" />
           <CardContent className="flex items-center gap-4 py-5 relative">
             <div className="p-3 rounded-xl bg-gradient-to-br from-warning/20 to-amber/20 shadow-lg shadow-warning/10">
-              <Webhook className="w-6 h-6 text-warning" />
+              <Webhook aria-hidden="true" className="w-6 h-6 text-warning" />
             </div>
             <div className="flex-1">
               <p className="text-sm font-semibold text-foreground">Canais ligados sem destino</p>
@@ -290,7 +290,7 @@ export function AlertConfigurationsPage() {
         <Card variant="glass" className="border-destructive/40">
           <CardContent className="py-8 text-center">
             <div className="p-4 rounded-full bg-destructive/10 w-fit mx-auto mb-4">
-              <X className="w-8 h-8 text-destructive" />
+              <X aria-hidden="true" className="w-8 h-8 text-destructive" />
             </div>
             <p className="text-destructive font-medium">Erro ao carregar configurações</p>
             <p className="text-sm text-muted-foreground mt-1">{error.message}</p>
@@ -303,7 +303,7 @@ export function AlertConfigurationsPage() {
         <Card variant="gradient" className="border-dashed">
           <CardContent className="py-16 text-center">
             <div className="p-4 rounded-2xl bg-primary/10 w-fit mx-auto mb-4">
-              <Bell className="w-12 h-12 text-primary" />
+              <Bell aria-hidden="true" className="w-12 h-12 text-primary" />
             </div>
             <p className="text-lg font-medium text-foreground">Nenhuma configuração encontrada</p>
             <p className="text-muted-foreground mt-1">As configurações de alerta aparecerão aqui</p>
@@ -313,7 +313,7 @@ export function AlertConfigurationsPage() {
               onClick={() => setIsCreating(true)}
               disabled={availableTypes.length === 0}
             >
-              <Plus className="w-4 h-4" />
+              <Plus aria-hidden="true" className="w-4 h-4" />
               Criar primeira config.
             </Button>
           </CardContent>
@@ -342,7 +342,7 @@ export function AlertConfigurationsPage() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <div className="p-2 rounded-lg bg-primary/10">
-                <Bell className="w-5 h-5 text-primary" />
+                <Bell aria-hidden="true" className="w-5 h-5 text-primary" />
               </div>
               Nova configuração de alerta
             </DialogTitle>
@@ -400,7 +400,7 @@ export function AlertConfigurationsPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={pedirFechamento}>
-              <X className="w-4 h-4 mr-1" />
+              <X aria-hidden="true" className="w-4 h-4 mr-1" />
               Cancelar
             </Button>
             <Button
@@ -409,9 +409,9 @@ export function AlertConfigurationsPage() {
               disabled={!newType || createMutation.isPending}
             >
               {createMutation.isPending ? (
-                <Loader2 className="w-4 h-4 mr-1 animate-spin" />
+                <Loader2 aria-hidden="true" className="w-4 h-4 mr-1 animate-spin" />
               ) : (
-                <Plus className="w-4 h-4 mr-1" />
+                <Plus aria-hidden="true" className="w-4 h-4 mr-1" />
               )}
               Criar
             </Button>

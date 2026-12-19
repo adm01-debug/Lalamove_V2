@@ -41,7 +41,7 @@ export function InlineVariant({
                 animate={{ rotate: 360 }}
                 transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
               >
-                <RefreshCw className="w-3 h-3" />
+                <RefreshCw aria-hidden="true" className="w-3 h-3" />
               </motion.div>
             ) : (
               <motion.div
@@ -49,7 +49,7 @@ export function InlineVariant({
                 initial={{ rotate: -180, opacity: 0 }}
                 animate={{ rotate: 0, opacity: 1 }}
               >
-                {error ? <AlertTriangle className="w-3 h-3" /> : <RefreshCw className="w-3 h-3" />}
+                {error ? <AlertTriangle aria-hidden="true" className="w-3 h-3" /> : <RefreshCw aria-hidden="true" className="w-3 h-3" />}
               </motion.div>
             )}
           </AnimatePresence>

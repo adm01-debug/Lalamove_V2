@@ -70,7 +70,7 @@ export function WebVitalsProducao() {
       <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <CardTitle className="text-lg flex items-center gap-2">
-            <Activity className="h-5 w-5 text-primary" />
+            <Activity aria-hidden="true" className="h-5 w-5 text-primary" />
             Produção (todos os usuários)
           </CardTitle>
           <CardDescription>
@@ -92,7 +92,7 @@ export function WebVitalsProducao() {
             </SelectContent>
           </Select>
           <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
-            <RefreshCw className={cn('h-4 w-4 mr-2', isFetching && 'animate-spin')} />
+            <RefreshCw aria-hidden="true" className={cn('h-4 w-4 mr-2', isFetching && 'animate-spin')} />
             Atualizar
           </Button>
         </div>
@@ -108,7 +108,7 @@ export function WebVitalsProducao() {
 
         {isError && (
           <div className="flex items-start gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-4">
-            <AlertTriangle className="h-5 w-5 text-destructive mt-0.5" />
+            <AlertTriangle aria-hidden="true" className="h-5 w-5 text-destructive mt-0.5" />
             <div className="space-y-1">
               <p className="text-sm font-medium">Não foi possível carregar o histórico de produção</p>
               <p className="text-sm text-muted-foreground">
@@ -120,7 +120,7 @@ export function WebVitalsProducao() {
 
         {!isLoading && !isError && totalAmostras === 0 && (
           <div className="flex items-start gap-3 rounded-lg border bg-muted/30 p-4">
-            <Users className="h-5 w-5 text-muted-foreground mt-0.5" />
+            <Users aria-hidden="true" className="h-5 w-5 text-muted-foreground mt-0.5" />
             <div className="space-y-1">
               <p className="text-sm font-medium">Nenhuma métrica reportada neste período</p>
               <p className="text-sm text-muted-foreground">

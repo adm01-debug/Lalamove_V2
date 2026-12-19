@@ -26,7 +26,7 @@ export function UapiStatementPanel() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Receipt className="h-4 w-4" />
+          <Receipt aria-hidden="true" className="h-4 w-4" />
           Extrato da carteira
         </CardTitle>
         <UapiSnapshotBadge info={data?.freshness} />
@@ -102,7 +102,7 @@ export function UapiStatementPanel() {
                 size="sm"
                 onClick={() => exportToCSV(accountingRows, fileBase)}
               >
-                <FileDown className="mr-1 h-4 w-4" />
+                <FileDown aria-hidden="true" className="mr-1 h-4 w-4" />
                 CSV contábil
               </Button>
               <Button
@@ -120,7 +120,7 @@ export function UapiStatementPanel() {
                   )
                 }
               >
-                <FileSpreadsheet className="mr-1 h-4 w-4" />
+                <FileSpreadsheet aria-hidden="true" className="mr-1 h-4 w-4" />
                 Excel
               </Button>
             </div>
@@ -136,7 +136,7 @@ export function UapiStatementPanel() {
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={page === 1 || isFetching}
           >
-            <ChevronLeft className="mr-1 h-4 w-4" />
+            <ChevronLeft aria-hidden="true" className="mr-1 h-4 w-4" />
             Anterior
           </Button>
           <span className="text-xs text-muted-foreground">Página {page}</span>
@@ -147,7 +147,7 @@ export function UapiStatementPanel() {
             disabled={rows.length === 0 || isFetching}
           >
             Próxima
-            <ChevronRight className="ml-1 h-4 w-4" />
+            <ChevronRight aria-hidden="true" className="ml-1 h-4 w-4" />
           </Button>
         </div>
       </CardContent>

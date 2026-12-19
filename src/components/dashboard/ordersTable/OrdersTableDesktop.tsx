@@ -114,7 +114,7 @@ const OrderRow = memo(function OrderRow({
                     size="sm"
                     className="px-1 border-primary/20 text-primary"
                   >
-                    <MessageSquare className="w-3 h-3" />
+                    <MessageSquare aria-hidden="true" className="w-3 h-3" />
                   </Badge>
                 </TooltipTrigger>
                 <TooltipContent>Notificação Automática Ativa</TooltipContent>
@@ -151,7 +151,7 @@ const OrderRow = memo(function OrderRow({
       </td>
       <td className="p-4 hidden xl:table-cell">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <MapPin className="w-4 h-4 flex-shrink-0" />
+          <MapPin aria-hidden="true" className="w-4 h-4 flex-shrink-0" />
           <span title={order.deliveryAddress} className="truncate max-w-[200px]">
             {order.deliveryAddress}
           </span>
@@ -160,7 +160,7 @@ const OrderRow = memo(function OrderRow({
       <td className="p-4">
         {order.estimatedDelivery ? (
           <div className="flex items-center gap-1.5 text-sm">
-            <Clock className="w-4 h-4 text-muted-foreground" />
+            <Clock aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
             <span className="text-foreground font-medium">
               {formatTime(order.estimatedDelivery)}
             </span>
@@ -185,7 +185,7 @@ const OrderRow = memo(function OrderRow({
             onViewDetails?.(order);
           }}
         >
-          <Eye className="w-4 h-4" />
+          <Eye aria-hidden="true" className="w-4 h-4" />
         </Button>
       </td>
     </tr>

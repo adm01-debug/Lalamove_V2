@@ -18,7 +18,7 @@ export function RouteSection({
       {trackingMapData?.isTrackingActive ? (
         <div className="glass-card p-4 rounded-lg">
           <h3 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
-            <MapPin className="w-4 h-4" />
+            <MapPin aria-hidden="true" className="w-4 h-4" />
             Trajeto
           </h3>
           <OrderTrackingMap
@@ -33,7 +33,7 @@ export function RouteSection({
         order.shareLink && (
           <div className="glass-card p-4 rounded-lg">
             <h3 className="text-sm font-medium text-muted-foreground mb-2 flex items-center gap-2">
-              <MapPin className="w-4 h-4" />
+              <MapPin aria-hidden="true" className="w-4 h-4" />
               Trajeto
             </h3>
             <p className="text-xs text-muted-foreground mb-3">

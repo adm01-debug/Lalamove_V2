@@ -19,7 +19,7 @@ export default function MapToolsPage() {
     <div className="p-4 md:p-6 space-y-6 max-w-5xl">
       <div>
         <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
-          <Layers className="w-6 h-6 text-primary" />
+          <Layers aria-hidden="true" className="w-6 h-6 text-primary" />
           Ferramentas de Mapa
         </h2>
         <p className="text-muted-foreground">
@@ -28,14 +28,14 @@ export default function MapToolsPage() {
       </div>
       <Tabs value={aba} onValueChange={setAba} className="space-y-4">
         <TabsList className="flex-wrap h-auto gap-1">
-          <TabsTrigger value="geocoding" className="gap-1.5"><Search className="w-3.5 h-3.5" /> Geocodificação</TabsTrigger>
-          <TabsTrigger value="route" className="gap-1.5"><Waypoints className="w-3.5 h-3.5" /> Rota</TabsTrigger>
-          <TabsTrigger value="optimization" className="gap-1.5"><Route className="w-3.5 h-3.5" /> Otimização</TabsTrigger>
-          <TabsTrigger value="matrix" className="gap-1.5"><Target className="w-3.5 h-3.5" /> Matriz</TabsTrigger>
-          <TabsTrigger value="isochrone" className="gap-1.5"><Clock className="w-3.5 h-3.5" /> Isócronas</TabsTrigger>
-          <TabsTrigger value="map-matching" className="gap-1.5"><Navigation className="w-3.5 h-3.5" /> Map Matching</TabsTrigger>
-          <TabsTrigger value="static-image" className="gap-1.5"><Image className="w-3.5 h-3.5" /> Imagem Estática</TabsTrigger>
-          <TabsTrigger value="tilequery" className="gap-1.5"><MapPin className="w-3.5 h-3.5" /> Tilequery</TabsTrigger>
+          <TabsTrigger value="geocoding" className="gap-1.5"><Search aria-hidden="true" className="w-3.5 h-3.5" /> Geocodificação</TabsTrigger>
+          <TabsTrigger value="route" className="gap-1.5"><Waypoints aria-hidden="true" className="w-3.5 h-3.5" /> Rota</TabsTrigger>
+          <TabsTrigger value="optimization" className="gap-1.5"><Route aria-hidden="true" className="w-3.5 h-3.5" /> Otimização</TabsTrigger>
+          <TabsTrigger value="matrix" className="gap-1.5"><Target aria-hidden="true" className="w-3.5 h-3.5" /> Matriz</TabsTrigger>
+          <TabsTrigger value="isochrone" className="gap-1.5"><Clock aria-hidden="true" className="w-3.5 h-3.5" /> Isócronas</TabsTrigger>
+          <TabsTrigger value="map-matching" className="gap-1.5"><Navigation aria-hidden="true" className="w-3.5 h-3.5" /> Map Matching</TabsTrigger>
+          <TabsTrigger value="static-image" className="gap-1.5"><Image aria-hidden="true" className="w-3.5 h-3.5" /> Imagem Estática</TabsTrigger>
+          <TabsTrigger value="tilequery" className="gap-1.5"><MapPin aria-hidden="true" className="w-3.5 h-3.5" /> Tilequery</TabsTrigger>
         </TabsList>
         <TabsContent value="geocoding"><GeocodingTab /></TabsContent>
         <TabsContent value="route"><RouteTab /></TabsContent>

@@ -33,7 +33,7 @@ export function ReportsGeographyTab({
     <div className="space-y-6">
   {geoResolution.isResolving && (
     <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/40 px-4 py-2 text-sm text-muted-foreground">
-      <Loader2 className="w-4 h-4 animate-spin text-primary" />
+      <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin text-primary" />
       <span>
         Resolvendo regiões precisas via geolocalização… {geoResolution.total - geoResolution.pending}/{geoResolution.total}
       </span>
@@ -41,7 +41,7 @@ export function ReportsGeographyTab({
   )}
   <Card variant="glass">
     <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0">
-      <CardTitle className="text-base flex items-center gap-2"><MapPin className="w-4 h-4 text-primary" /> Mapa de calor das entregas</CardTitle>
+      <CardTitle className="text-base flex items-center gap-2"><MapPin aria-hidden="true" className="w-4 h-4 text-primary" /> Mapa de calor das entregas</CardTitle>
       <div className="flex gap-1 rounded-lg bg-muted/50 p-1">
         {([
           { key: 'volume', label: 'Volume' },
@@ -65,7 +65,7 @@ export function ReportsGeographyTab({
     </CardContent>
   </Card>
   <Card variant="glass">
-    <CardHeader><CardTitle className="text-base flex items-center gap-2"><MapPin className="w-4 h-4 text-primary" /> Entregas por região</CardTitle></CardHeader>
+    <CardHeader><CardTitle className="text-base flex items-center gap-2"><MapPin aria-hidden="true" className="w-4 h-4 text-primary" /> Entregas por região</CardTitle></CardHeader>
 
     <CardContent>
       <ResponsiveContainer width="100%" height={320}>

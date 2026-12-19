@@ -97,7 +97,7 @@ export default function ResetPasswordPage() {
   if (isValidSession === null) {
     return (
       <div className="min-h-dvh bg-background flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 aria-hidden="true" className="h-8 w-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -111,7 +111,7 @@ export default function ResetPasswordPage() {
         <Card className="glass-card w-full max-w-md relative z-10">
           <CardHeader className="text-center">
             <div className="mx-auto p-3 rounded-full bg-warning/10 w-fit mb-4">
-              <AlertTriangle className="h-8 w-8 text-warning" />
+              <AlertTriangle aria-hidden="true" className="h-8 w-8 text-warning" />
             </div>
             <CardTitle>Link Inválido ou Expirado</CardTitle>
             <CardDescription>
@@ -147,7 +147,7 @@ export default function ResetPasswordPage() {
                 transition={{ delay: 0.2, type: 'spring' }}
                 className="mx-auto p-4 rounded-full bg-success/10 w-fit mb-4"
               >
-                <CheckCircle2 className="h-10 w-10 text-success" />
+                <CheckCircle2 aria-hidden="true" className="h-10 w-10 text-success" />
               </motion.div>
               <CardTitle>Senha Alterada!</CardTitle>
               <CardDescription>
@@ -174,7 +174,7 @@ export default function ResetPasswordPage() {
         <Card className="glass-card">
           <CardHeader className="text-center">
             <div className="mx-auto p-3 rounded-full bg-primary/10 w-fit mb-4">
-              <Shield className="h-8 w-8 text-primary" />
+              <Shield aria-hidden="true" className="h-8 w-8 text-primary" />
             </div>
             <CardTitle>Criar Nova Senha</CardTitle>
             <CardDescription>
@@ -186,7 +186,7 @@ export default function ResetPasswordPage() {
               <div className="space-y-2">
                 <Label htmlFor="password">Nova Senha</Label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Lock aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="password"
                     type={showPassword ? 'text' : 'password'}
@@ -204,7 +204,7 @@ export default function ResetPasswordPage() {
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-1 top-1/2 -translate-y-1/2 flex items-center justify-center min-h-11 min-w-11 rounded-md text-muted-foreground hover:text-foreground"
                   >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    {showPassword ? <EyeOff aria-hidden="true" className="h-4 w-4" /> : <Eye aria-hidden="true" className="h-4 w-4" />}
                   </button>
                   </div>
                   
@@ -214,7 +214,7 @@ export default function ResetPasswordPage() {
               <div className="space-y-2">
                 <Label htmlFor="confirmPassword">Confirmar Senha</Label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Lock aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="confirmPassword"
                     type={showConfirmPassword ? 'text' : 'password'}
@@ -231,7 +231,7 @@ export default function ResetPasswordPage() {
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     className="absolute right-1 top-1/2 -translate-y-1/2 flex items-center justify-center min-h-11 min-w-11 rounded-md text-muted-foreground hover:text-foreground"
                   >
-                    {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    {showConfirmPassword ? <EyeOff aria-hidden="true" className="h-4 w-4" /> : <Eye aria-hidden="true" className="h-4 w-4" />}
                   </button>
                 </div>
               </div>
@@ -253,7 +253,7 @@ export default function ResetPasswordPage() {
               >
                 {isLoading ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <Loader2 aria-hidden="true" className="mr-2 h-4 w-4 animate-spin" />
                     Alterando...
                   </>
                 ) : (

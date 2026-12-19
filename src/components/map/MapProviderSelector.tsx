@@ -65,7 +65,7 @@ export function MapProviderSelector({ externalCoords, className = '' }: MapProvi
           >
             <CurrentIcon className="w-4 h-4 mr-2" />
             {current.label}
-            <Layers className="w-3 h-3 ml-2 opacity-60" />
+            <Layers aria-hidden="true" className="w-3 h-3 ml-2 opacity-60" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-64">
@@ -103,7 +103,7 @@ export function MapProviderSelector({ externalCoords, className = '' }: MapProvi
               className="h-9 px-3 rounded-full glass-card border-white/10 font-semibold text-xs shadow-xl pointer-events-auto"
               title="Abrir em serviços externos"
             >
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink aria-hidden="true" className="w-4 h-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
@@ -114,7 +114,7 @@ export function MapProviderSelector({ externalCoords, className = '' }: MapProvi
                 openExternal(`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`)
               }
             >
-              <MapIcon className="w-4 h-4 mr-2" />
+              <MapIcon aria-hidden="true" className="w-4 h-4 mr-2" />
               Google Maps
             </DropdownMenuItem>
             <DropdownMenuItem
@@ -122,7 +122,7 @@ export function MapProviderSelector({ externalCoords, className = '' }: MapProvi
                 openExternal(`https://earth.google.com/web/@${lat},${lng},1000a,1500d,35y,0h,60t,0r`)
               }
             >
-              <Globe className="w-4 h-4 mr-2" />
+              <Globe aria-hidden="true" className="w-4 h-4 mr-2" />
               Google Earth Web
             </DropdownMenuItem>
             <DropdownMenuItem
@@ -130,7 +130,7 @@ export function MapProviderSelector({ externalCoords, className = '' }: MapProvi
                 openExternal(`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}`)
               }
             >
-              <ExternalLink className="w-4 h-4 mr-2" />
+              <ExternalLink aria-hidden="true" className="w-4 h-4 mr-2" />
               Street View
             </DropdownMenuItem>
             <DropdownMenuItem
@@ -138,7 +138,7 @@ export function MapProviderSelector({ externalCoords, className = '' }: MapProvi
                 openExternal(`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=17/${lat}/${lng}`)
               }
             >
-              <MapIcon className="w-4 h-4 mr-2" />
+              <MapIcon aria-hidden="true" className="w-4 h-4 mr-2" />
               OpenStreetMap
             </DropdownMenuItem>
           </DropdownMenuContent>

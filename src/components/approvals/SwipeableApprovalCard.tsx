@@ -110,7 +110,7 @@ export function SwipeableApprovalCard({
               style={{ scale: leftScale }}
             >
               <div className="w-12 h-12 rounded-xl bg-foreground/20 flex items-center justify-center">
-                <Check className="w-7 h-7" />
+                <Check aria-hidden="true" className="w-7 h-7" />
               </div>
               <div>
                 <p className="font-bold text-lg">Aprovar</p>
@@ -133,7 +133,7 @@ export function SwipeableApprovalCard({
                 <p className="text-sm opacity-80 text-right">Negar acesso</p>
               </div>
               <div className="w-12 h-12 rounded-xl bg-foreground/20 flex items-center justify-center">
-                <X className="w-7 h-7" />
+                <X aria-hidden="true" className="w-7 h-7" />
               </div>
             </motion.div>
           </motion.div>
@@ -260,7 +260,7 @@ function CardInner({
                 />
               ) : (
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/20 via-accent/20 to-info/20 flex items-center justify-center border border-primary/20">
-                  <User className="w-6 h-6 text-primary" />
+                  <User aria-hidden="true" className="w-6 h-6 text-primary" />
                 </div>
               )}
               <div className={cn(
@@ -273,7 +273,7 @@ function CardInner({
             <div className="min-w-0 flex-1">
               <h3 className="font-semibold text-foreground truncate" title={approval.driver?.name ?? undefined}>{approval.driver?.name}</h3>
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Truck className="w-3.5 h-3.5 flex-shrink-0" />
+                <Truck aria-hidden="true" className="w-3.5 h-3.5 flex-shrink-0" />
                 <span>{approval.driver?.vehicleType}</span>
                 {approval.driver?.vehiclePlate && (
                   <span className="font-mono bg-secondary/50 px-1.5 py-0.5 rounded">
@@ -317,7 +317,7 @@ function CardInner({
         {/* Risk Factors */}
         {approval.riskFactors.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
-            <AlertTriangle className="w-3.5 h-3.5 text-destructive" />
+            <AlertTriangle aria-hidden="true" className="w-3.5 h-3.5 text-destructive" />
             {approval.riskFactors.slice(0, 3).map((factor) => (
               <Badge key={factor} variant="destructive" className="text-xs px-1.5 py-0">
                 {factor}
@@ -338,13 +338,13 @@ function CardInner({
         {isMobile && (
           <div className="flex items-center justify-center gap-4 py-2 text-xs text-muted-foreground">
             <span className="flex items-center gap-1">
-              <X className="w-3 h-3 text-destructive" />
+              <X aria-hidden="true" className="w-3 h-3 text-destructive" />
               ← Rejeitar
             </span>
             <span className="text-border">|</span>
             <span className="flex items-center gap-1">
               Aprovar →
-              <Check className="w-3 h-3 text-success" />
+              <Check aria-hidden="true" className="w-3 h-3 text-success" />
             </span>
           </div>
         )}
@@ -359,7 +359,7 @@ function CardInner({
               onClick={() => onReject(approval)}
               disabled={isProcessing}
             >
-              <X className="w-4 h-4 mr-1.5" />
+              <X aria-hidden="true" className="w-4 h-4 mr-1.5" />
               Rejeitar
             </Button>
             <Button 
@@ -368,7 +368,7 @@ function CardInner({
               onClick={() => onApprove(approval)}
               disabled={isProcessing}
             >
-              <Check className="w-4 h-4 mr-1.5" />
+              <Check aria-hidden="true" className="w-4 h-4 mr-1.5" />
               Aprovar
             </Button>
           </div>
@@ -391,7 +391,7 @@ function CardInner({
                   onClick={() => onWhitelist(approval)}
                   disabled={isProcessing}
                 >
-                  <UserPlus className="w-3.5 h-3.5 mr-1" />
+                  <UserPlus aria-hidden="true" className="w-3.5 h-3.5 mr-1" />
                   Whitelist
                 </Button>
                 <Button 
@@ -401,7 +401,7 @@ function CardInner({
                   onClick={() => onBlacklist(approval)}
                   disabled={isProcessing}
                 >
-                  <UserMinus className="w-3.5 h-3.5 mr-1" />
+                  <UserMinus aria-hidden="true" className="w-3.5 h-3.5 mr-1" />
                   Blacklist
                 </Button>
               </div>
@@ -417,7 +417,7 @@ function CardInner({
           onClick={() => setIsExpanded(!isExpanded)}
         >
           {isExpanded ? 'Menos opções' : 'Mais opções'}
-          <ChevronRight className={cn("w-3.5 h-3.5 ml-1 transition-transform", isExpanded && "rotate-90")} />
+          <ChevronRight aria-hidden="true" className={cn("w-3.5 h-3.5 ml-1 transition-transform", isExpanded && "rotate-90")} />
         </Button>
       </CardContent>
     </Card>

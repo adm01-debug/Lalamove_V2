@@ -421,7 +421,7 @@ export function ApprovalsPage() {
             >
               <div className="absolute inset-0 bg-gradient-to-br from-warning to-warning/50 rounded-xl sm:rounded-2xl blur-xl opacity-50" />
               <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-warning/20 via-accent/20 to-info/20 flex items-center justify-center border border-warning/20 shadow-lg shadow-warning/10">
-                <Shield className="w-5 h-5 sm:w-6 sm:h-6 text-warning" />
+                <Shield aria-hidden="true" className="w-5 h-5 sm:w-6 sm:h-6 text-warning" />
               </div>
             </motion.div>
             <div className="min-w-0">
@@ -429,7 +429,7 @@ export function ApprovalsPage() {
                 Fila de Aprovação
               </h2>
               <p className="text-xs sm:text-sm text-muted-foreground flex items-center gap-1.5 sm:gap-2">
-                <Zap className="w-3 h-3 text-warning flex-shrink-0" />
+                <Zap aria-hidden="true" className="w-3 h-3 text-warning flex-shrink-0" />
                 <span className="truncate">Motoristas aguardando aprovação</span>
               </p>
             </div>
@@ -440,7 +440,7 @@ export function ApprovalsPage() {
           <AchievementPoints className="text-xs sm:text-sm whitespace-nowrap" />
           {(!isOnlineNow || pendingSyncCount > 0) && (
             <Badge variant="outline" className="gap-1 text-xs whitespace-nowrap">
-              <WifiOff className="w-3 h-3" />
+              <WifiOff aria-hidden="true" className="w-3 h-3" />
               {!isOnlineNow
                 ? pendingSyncCount > 0
                   ? `${pendingSyncCount} guardada(s) - sem conexao`
@@ -467,7 +467,7 @@ export function ApprovalsPage() {
               disabled={isFetching}
               className="bg-background/50 backdrop-blur-sm border-border/50 hover:bg-secondary/50 hover:border-primary/30"
             >
-              <RefreshCw className={cn('w-4 h-4 mr-2', isFetching && 'animate-spin')} />
+              <RefreshCw aria-hidden="true" className={cn('w-4 h-4 mr-2', isFetching && 'animate-spin')} />
               Atualizar
             </Button>
           </motion.div>
@@ -527,7 +527,7 @@ export function ApprovalsPage() {
                 value="pending"
                 className="gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-primary/80 data-[state=active]:text-primary-foreground"
               >
-                <Clock className="w-4 h-4" />
+                <Clock aria-hidden="true" className="w-4 h-4" />
                 Pendentes
                 {totalPending > 0 && (
                   <Badge variant="secondary" className="ml-1 text-xs px-1.5">
@@ -539,7 +539,7 @@ export function ApprovalsPage() {
                 value="history"
                 className="gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-primary/80 data-[state=active]:text-primary-foreground"
               >
-                <History className="w-4 h-4" />
+                <History aria-hidden="true" className="w-4 h-4" />
                 Histórico
               </TabsTrigger>
             </TabsList>
@@ -550,7 +550,7 @@ export function ApprovalsPage() {
                 <CardContent className="p-4">
                   <div className="flex items-start gap-3">
                     <div className="p-2 rounded-lg bg-warning/20 border border-warning/30">
-                      <AlertTriangle className="w-4 h-4 text-warning" />
+                      <AlertTriangle aria-hidden="true" className="w-4 h-4 text-warning" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-1">Sobre o Score de Risco</h3>
@@ -575,7 +575,7 @@ export function ApprovalsPage() {
                   >
                     <div className="relative inline-block">
                       <div className="absolute inset-0 bg-gradient-to-br from-primary to-primary/50 rounded-full blur-xl opacity-50 animate-pulse" />
-                      <Loader2 className="w-12 h-12 text-primary animate-spin relative" />
+                      <Loader2 aria-hidden="true" className="w-12 h-12 text-primary animate-spin relative" />
                     </div>
                     <p className="text-muted-foreground mt-4">Carregando aprovações...</p>
                   </motion.div>
@@ -588,14 +588,14 @@ export function ApprovalsPage() {
                 >
                   <Card variant="glass" className="p-8 text-center border-destructive/30">
                     <div className="w-16 h-16 rounded-2xl bg-destructive/10 flex items-center justify-center mx-auto mb-4 border border-destructive/20">
-                      <XCircle className="w-8 h-8 text-destructive" />
+                      <XCircle aria-hidden="true" className="w-8 h-8 text-destructive" />
                     </div>
                     <p className="text-muted-foreground">Erro ao carregar aprovações pendentes</p>
                   </Card>
                 </motion.div>
               ) : pendingApprovals.length === 0 ? (
                 <EmptyState
-                  icon={<CheckCircle2 className="w-6 h-6 text-success" />}
+                  icon={<CheckCircle2 aria-hidden="true" className="w-6 h-6 text-success" />}
                   title="Nenhuma aprovação pendente"
                   description="Todas as aprovações foram processadas!"
                   className="flex-1"
@@ -650,7 +650,7 @@ export function ApprovalsPage() {
                         onClick={() => setPage((p) => Math.max(1, p - 1))}
                         disabled={paginaExibida <= 1 || isFetching}
                       >
-                        <ChevronLeft className="w-4 h-4 mr-1" />
+                        <ChevronLeft aria-hidden="true" className="w-4 h-4 mr-1" />
                         Anterior
                       </Button>
                       <span className="text-xs text-muted-foreground">
@@ -664,7 +664,7 @@ export function ApprovalsPage() {
                         disabled={paginaExibida >= totalPages || isFetching}
                       >
                         Próxima
-                        <ChevronRight className="w-4 h-4 ml-1" />
+                        <ChevronRight aria-hidden="true" className="w-4 h-4 ml-1" />
                       </Button>
                     </div>
                   )}
@@ -680,7 +680,7 @@ export function ApprovalsPage() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                   >
-                    <Loader2 className="w-12 h-12 text-primary animate-spin mx-auto" />
+                    <Loader2 aria-hidden="true" className="w-12 h-12 text-primary animate-spin mx-auto" />
                     <p className="text-muted-foreground mt-4">Carregando histórico...</p>
                   </motion.div>
                 </div>
@@ -691,7 +691,7 @@ export function ApprovalsPage() {
                 />
               ) : historyApprovals.length === 0 ? (
                 <EmptyState
-                  icon={<History className="w-6 h-6" />}
+                  icon={<History aria-hidden="true" className="w-6 h-6" />}
                   title="Nenhum histórico"
                   description="As aprovações processadas aparecerão aqui."
                   className="flex-1"

@@ -198,7 +198,7 @@ export default function AdvancedReportsPage() {
     return (
       <div className="flex items-center justify-center h-[calc(100vh-4rem)]">
         <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center gap-4">
-          <Loader2 className="w-12 h-12 animate-spin text-primary" />
+          <Loader2 aria-hidden="true" className="w-12 h-12 animate-spin text-primary" />
           <p className="text-muted-foreground animate-pulse">Carregando relatórios avançados...</p>
         </motion.div>
       </div>
@@ -272,9 +272,9 @@ export default function AdvancedReportsPage() {
       <motion.div variants={itemVariants}>
         <Tabs value={aba} onValueChange={setAba} className="space-y-6">
           <TabsList className="backdrop-blur-xl bg-card/50 border border-border/50 p-1">
-            <TabsTrigger value="cost" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"><DollarSign className="w-4 h-4" /> Custo</TabsTrigger>
-            <TabsTrigger value="performance" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"><Gauge className="w-4 h-4" /> Performance</TabsTrigger>
-            <TabsTrigger value="geography" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"><MapPin className="w-4 h-4" /> Geografia</TabsTrigger>
+            <TabsTrigger value="cost" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"><DollarSign aria-hidden="true" className="w-4 h-4" /> Custo</TabsTrigger>
+            <TabsTrigger value="performance" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"><Gauge aria-hidden="true" className="w-4 h-4" /> Performance</TabsTrigger>
+            <TabsTrigger value="geography" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"><MapPin aria-hidden="true" className="w-4 h-4" /> Geografia</TabsTrigger>
           </TabsList>
 
           <TabsContent value="cost" className="space-y-6">

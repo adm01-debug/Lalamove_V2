@@ -61,9 +61,9 @@ export function FloatingVariant({
           )}
         >
           {isOnline ? (
-            <Wifi className={cn('w-5 h-5', qualityConfig.color)} />
+            <Wifi aria-hidden="true" className={cn('w-5 h-5', qualityConfig.color)} />
           ) : (
-            <WifiOff className="w-5 h-5 text-destructive" />
+            <WifiOff aria-hidden="true" className="w-5 h-5 text-destructive" />
           )}
         </div>
         <div className="flex gap-0.5">
@@ -98,12 +98,12 @@ export function FloatingVariant({
               animate={{ rotate: 360 }}
               transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
             >
-              <RefreshCw className="w-3 h-3 text-primary" />
+              <RefreshCw aria-hidden="true" className="w-3 h-3 text-primary" />
             </motion.div>
           )}
         </div>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Clock className="w-3 h-3" />
+          <Clock aria-hidden="true" className="w-3 h-3" />
           <span>{timeAgo}</span>
           {refreshCount > 0 && (
             <>
@@ -130,7 +130,7 @@ export function FloatingVariant({
             onClick={onPauseToggle}
             className="h-8 w-8"
           >
-            {paused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+            {paused ? <Play aria-hidden="true" className="w-4 h-4" /> : <Pause aria-hidden="true" className="w-4 h-4" />}
           </Button>
         )}
         {onRefresh && (
@@ -142,7 +142,7 @@ export function FloatingVariant({
             disabled={isRefreshing}
             className="h-8 w-8"
           >
-            <RefreshCw className={cn('w-4 h-4', isRefreshing && 'animate-spin')} />
+            <RefreshCw aria-hidden="true" className={cn('w-4 h-4', isRefreshing && 'animate-spin')} />
           </Button>
         )}
       </div>

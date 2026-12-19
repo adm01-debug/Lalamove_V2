@@ -126,7 +126,7 @@ export function AIRouteChatbot() {
         className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg bg-primary hover:bg-primary/90 z-50"
         size="icon"
       >
-        <MessageCircle className="h-6 w-6" />
+        <MessageCircle aria-hidden="true" className="h-6 w-6" />
       </Button>
     );
   }
@@ -137,7 +137,7 @@ export function AIRouteChatbot() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center">
-              <Sparkles className="h-4 w-4 text-primary" />
+              <Sparkles aria-hidden="true" className="h-4 w-4 text-primary" />
             </div>
             <div>
               <CardTitle className="text-base">Assistente de Rotas</CardTitle>
@@ -150,7 +150,7 @@ export function AIRouteChatbot() {
             className="h-8 w-8"
             onClick={() => setIsOpen(false)}
           >
-            <X className="h-4 w-4" />
+            <X aria-hidden="true" className="h-4 w-4" />
           </Button>
         </div>
       </CardHeader>
@@ -160,7 +160,7 @@ export function AIRouteChatbot() {
           {messages.length === 0 ? (
             <div className="space-y-4">
               <div className="text-center text-muted-foreground text-sm py-4">
-                <Bot className="h-8 w-8 mx-auto mb-2 text-primary/50" />
+                <Bot aria-hidden="true" className="h-8 w-8 mx-auto mb-2 text-primary/50" />
                 <p>Olá! Sou seu assistente de otimização de rotas.</p>
                 <p className="text-xs mt-1">Pergunte sobre entregas, motoristas ou alertas.</p>
               </div>
@@ -176,7 +176,7 @@ export function AIRouteChatbot() {
                     onClick={() => handleQuickAction(action)}
                     disabled={isLoading}
                   >
-                    <Sparkles className="h-3 w-3 mr-2 text-primary" />
+                    <Sparkles aria-hidden="true" className="h-3 w-3 mr-2 text-primary" />
                     <span className="text-xs">{action.label}</span>
                   </Button>
                 ))}
@@ -194,7 +194,7 @@ export function AIRouteChatbot() {
                 >
                   {message.role === 'assistant' && (
                     <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1">
-                      <Bot className="h-3 w-3 text-primary" />
+                      <Bot aria-hidden="true" className="h-3 w-3 text-primary" />
                     </div>
                   )}
                   <div
@@ -215,7 +215,7 @@ export function AIRouteChatbot() {
                   </div>
                   {message.role === 'user' && (
                     <div className="h-6 w-6 rounded-full bg-primary flex items-center justify-center flex-shrink-0 mt-1">
-                      <User className="h-3 w-3 text-primary-foreground" />
+                      <User aria-hidden="true" className="h-3 w-3 text-primary-foreground" />
                     </div>
                   )}
                 </div>
@@ -223,10 +223,10 @@ export function AIRouteChatbot() {
               {isLoading && (
                 <div className="flex gap-2 justify-start">
                   <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <Bot className="h-3 w-3 text-primary" />
+                    <Bot aria-hidden="true" className="h-3 w-3 text-primary" />
                   </div>
                   <div className="bg-muted rounded-lg px-3 py-2">
-                    <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+                    <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin text-muted-foreground" />
                   </div>
                 </div>
               )}
@@ -251,9 +251,9 @@ export function AIRouteChatbot() {
               className="flex-shrink-0"
             >
               {isLoading ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
               ) : (
-                <Send className="h-4 w-4" />
+                <Send aria-hidden="true" className="h-4 w-4" />
               )}
             </Button>
           </div>

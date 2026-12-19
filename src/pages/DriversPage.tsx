@@ -99,7 +99,7 @@ export function DriversPage() {
           <Card variant="glass" className="border-destructive/30 max-w-md">
             <CardContent className="p-8 text-center">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-destructive/20 to-rose/20 flex items-center justify-center mx-auto mb-4">
-                <AlertTriangle className="w-8 h-8 text-destructive" />
+                <AlertTriangle aria-hidden="true" className="w-8 h-8 text-destructive" />
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-2">Erro ao Carregar</h3>
               <p className="text-muted-foreground">Não foi possível carregar os motoristas</p>
@@ -126,7 +126,7 @@ export function DriversPage() {
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent rounded-xl sm:rounded-2xl blur-xl opacity-50 animate-pulse" />
               <div className="relative p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-gradient-to-br from-primary to-accent shadow-lg shadow-primary/25">
-                <Users className="w-5 h-5 sm:w-6 sm:h-6 text-primary-foreground" />
+                <Users aria-hidden="true" className="w-5 h-5 sm:w-6 sm:h-6 text-primary-foreground" />
               </div>
             </div>
             <div className="min-w-0">
@@ -134,7 +134,7 @@ export function DriversPage() {
                 <span className="gradient-text">Motoristas</span>
               </h2>
               <p className="text-xs sm:text-sm text-muted-foreground flex items-center gap-1.5 sm:gap-2">
-                <Sparkles className="w-3 h-3 text-accent" />
+                <Sparkles aria-hidden="true" className="w-3 h-3 text-accent" />
                 <span className="truncate">Gerenciamento e avaliação</span>
               </p>
             </div>
@@ -157,7 +157,7 @@ export function DriversPage() {
                 disabled={isFetching}
                 className="h-8 w-8"
               >
-                <RefreshCw className={cn('w-4 h-4', isFetching && 'animate-spin')} />
+                <RefreshCw aria-hidden="true" className={cn('w-4 h-4', isFetching && 'animate-spin')} />
               </Button>
               <div className="w-px h-5 bg-border" />
               <div className="flex items-center gap-1.5 sm:gap-2">
@@ -307,7 +307,7 @@ export function DriversPage() {
 
         {filteredDrivers.length === 0 && (
           <EmptyState
-            icon={<Users className="w-6 h-6" />}
+            icon={<Users aria-hidden="true" className="w-6 h-6" />}
             title="Nenhum motorista encontrado"
             description="Tente ajustar os filtros de busca"
             className="flex-1 animate-fade-in"

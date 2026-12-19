@@ -113,7 +113,7 @@ export default function MapsSettingsPage() {
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
                   <CardTitle className="flex items-center gap-2 text-lg">
-                    <Layers className="w-4 h-4" />
+                    <Layers aria-hidden="true" className="w-4 h-4" />
                     {providerLabel(p.provider)}
                   </CardTitle>
                   <Badge variant={p.configured && p.implemented ? 'default' : 'destructive'}>
@@ -164,9 +164,9 @@ export default function MapsSettingsPage() {
                       disabled={health.isPending && health.variables === p.provider}
                     >
                       {health.isPending && health.variables === p.provider ? (
-                        <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" />
+                        <Loader2 aria-hidden="true" className="w-3.5 h-3.5 mr-1 animate-spin" />
                       ) : (
-                        <Zap className="w-3.5 h-3.5 mr-1" />
+                        <Zap aria-hidden="true" className="w-3.5 h-3.5 mr-1" />
                       )}
                       Testar {providerLabel(p.provider)}
                     </Button>
@@ -241,7 +241,7 @@ export default function MapsSettingsPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <ShieldAlert className="w-4 h-4" /> Padrões de aviso do rastreio
+            <ShieldAlert aria-hidden="true" className="w-4 h-4" /> Padrões de aviso do rastreio
           </CardTitle>
           <CardDescription>
             Valem para todo pedido novo. O pedido pode definir um valor próprio no campo avançado; quando não define, é este que o
@@ -362,7 +362,7 @@ export default function MapsSettingsPage() {
                     : 'Ainda não foi alterado desde a instalação.'}
                 </p>
                 <Button size="sm" onClick={handleSaveDefaults} disabled={updateDefaults.isPending || !canWrite}>
-                  {updateDefaults.isPending ? <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" /> : null}
+                  {updateDefaults.isPending ? <Loader2 aria-hidden="true" className="w-3.5 h-3.5 mr-1 animate-spin" /> : null}
                   Salvar padrões
                 </Button>
               </div>
@@ -390,7 +390,7 @@ export default function MapsSettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <ShieldAlert className="w-4 h-4" /> Credencial da Mapbox
+              <ShieldAlert aria-hidden="true" className="w-4 h-4" /> Credencial da Mapbox
             </CardTitle>
             <CardDescription>
               O token de servidor que desenha o mapa e calcula rota tem validade. Cunhar um novo
@@ -422,7 +422,7 @@ export default function MapsSettingsPage() {
                   )
                 }
               >
-                {rotateToken.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                {rotateToken.isPending && <Loader2 aria-hidden="true" className="w-4 h-4 mr-2 animate-spin" />}
                 Simular rotação
               </Button>
               <Button

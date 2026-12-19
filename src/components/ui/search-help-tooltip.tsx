@@ -30,7 +30,7 @@ export function SearchInputWithHelp({
   return (
     <div className={cn('relative', className)}>
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
           placeholder={placeholder}
           value={value}
@@ -47,7 +47,7 @@ export function SearchInputWithHelp({
             showHelp && 'text-primary'
           )}
         >
-          {showHelp ? <X className="h-4 w-4" /> : <HelpCircle className="h-4 w-4" />}
+          {showHelp ? <X aria-hidden="true" className="h-4 w-4" /> : <HelpCircle aria-hidden="true" className="h-4 w-4" />}
         </button>
       </div>
 
@@ -63,7 +63,7 @@ export function SearchInputWithHelp({
             <div className="space-y-4">
               <div>
                 <h4 className="text-sm font-semibold text-foreground mb-2 flex items-center gap-2">
-                  <Search className="h-4 w-4" />
+                  <Search aria-hidden="true" className="h-4 w-4" />
                   {t('search.advancedOperators', 'Operadores de Busca Avançada')}
                 </h4>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">

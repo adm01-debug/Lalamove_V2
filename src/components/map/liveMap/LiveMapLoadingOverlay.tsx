@@ -10,7 +10,7 @@ export function LiveMapLoadingOverlay({ show }: { show: boolean }) {
       <div className="relative">
         <div className="w-16 h-16 border-4 border-primary/20 rounded-full animate-ping" />
         <div className="absolute inset-0 flex items-center justify-center">
-          <Loader2 className="w-8 h-8 text-primary animate-spin" />
+          <Loader2 aria-hidden="true" className="w-8 h-8 text-primary animate-spin" />
         </div>
       </div>
       <p className="mt-4 text-xs font-black uppercase tracking-[0.3em] text-primary/60 animate-pulse">

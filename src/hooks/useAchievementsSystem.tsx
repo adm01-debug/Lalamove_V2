@@ -200,7 +200,7 @@ const AchievementNotification = forwardRef<
         <div className="flex-1">
           <div className="animate-fade-up">
             <div className="flex items-center gap-2 mb-1">
-              <Trophy className="w-4 h-4 text-warning" />
+              <Trophy aria-hidden="true" className="w-4 h-4 text-warning" />
               <span className="text-xs font-medium uppercase tracking-wider text-warning">
                 Conquista Desbloqueada!
               </span>
@@ -409,7 +409,7 @@ export function AchievementPoints({ className }: { className?: string }) {
     <div
       className={`flex items-center gap-2 px-3 py-1.5 rounded-full bg-warning/10 border border-warning/30 animate-scale-in ${className}`}
     >
-      <Trophy className="w-4 h-4 text-warning" />
+      <Trophy aria-hidden="true" className="w-4 h-4 text-warning" />
       <span className="text-sm font-bold text-warning">{totalPoints} pts</span>
       <span className="text-xs text-muted-foreground">
         ({unlockedAchievements.size}/{Object.keys(ACHIEVEMENTS).length})

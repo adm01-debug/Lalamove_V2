@@ -187,7 +187,7 @@ export default function AdminTelemetriaPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
-          <Activity className="h-7 w-7 text-primary" />
+          <Activity aria-hidden="true" className="h-7 w-7 text-primary" />
           <div>
             <h2 className="text-2xl font-bold">Telemetria de Queries</h2>
             <p className="text-sm text-muted-foreground">Monitoramento de performance do banco externo</p>
@@ -195,19 +195,19 @@ export default function AdminTelemetriaPage() {
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <Button variant="outline" size="sm" onClick={handleExportCSV} disabled={rows.length === 0}>
-            <Download className="h-3.5 w-3.5 mr-1.5" />
+            <Download aria-hidden="true" className="h-3.5 w-3.5 mr-1.5" />
             CSV
           </Button>
           <Button variant="outline" size="sm" onClick={handleExportPDF} disabled={rows.length === 0}>
-            <FileText className="h-3.5 w-3.5 mr-1.5" />
+            <FileText aria-hidden="true" className="h-3.5 w-3.5 mr-1.5" />
             PDF
           </Button>
           <Button variant="outline" size="sm" onClick={() => setCleanupOpen(true)} disabled={isCleaning}>
-            <Trash2 className="h-3.5 w-3.5 mr-1.5" />
+            <Trash2 aria-hidden="true" className="h-3.5 w-3.5 mr-1.5" />
             Limpar +7d
           </Button>
           <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isRefetching}>
-            <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isRefetching ? "animate-spin" : ""}`} />
+            <RefreshCw aria-hidden="true" className={`h-3.5 w-3.5 mr-1.5 ${isRefetching ? "animate-spin" : ""}`} />
             Atualizar
           </Button>
         </div>
@@ -218,7 +218,7 @@ export default function AdminTelemetriaPage() {
         <Card>
           <CardContent className="p-4 flex items-center gap-3">
             <div className="p-2 rounded-lg bg-destructive/10">
-              <AlertTriangle className="h-5 w-5 text-destructive" />
+              <AlertTriangle aria-hidden="true" className="h-5 w-5 text-destructive" />
             </div>
             <div>
               <p className="text-2xl font-bold">{verySlow}</p>
@@ -229,7 +229,7 @@ export default function AdminTelemetriaPage() {
         <Card>
           <CardContent className="p-4 flex items-center gap-3">
             <div className="p-2 rounded-lg bg-yellow-500/10">
-              <Clock className="h-5 w-5 text-yellow-600" />
+              <Clock aria-hidden="true" className="h-5 w-5 text-yellow-600" />
             </div>
             <div>
               <p className="text-2xl font-bold">{slow}</p>
@@ -240,7 +240,7 @@ export default function AdminTelemetriaPage() {
         <Card>
           <CardContent className="p-4 flex items-center gap-3">
             <div className="p-2 rounded-lg bg-destructive/10">
-              <Zap className="h-5 w-5 text-destructive" />
+              <Zap aria-hidden="true" className="h-5 w-5 text-destructive" />
             </div>
             <div>
               <p className="text-2xl font-bold">{errors}</p>
@@ -251,7 +251,7 @@ export default function AdminTelemetriaPage() {
         <Card>
           <CardContent className="p-4 flex items-center gap-3">
             <div className="p-2 rounded-lg bg-primary/10">
-              <Database className="h-5 w-5 text-primary" />
+              <Database aria-hidden="true" className="h-5 w-5 text-primary" />
             </div>
             <div>
               <p className="text-2xl font-bold">{formatDuration(avgDuration)}</p>
@@ -266,7 +266,7 @@ export default function AdminTelemetriaPage() {
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center gap-2">
-              <Database className="h-4 w-4" />
+              <Database aria-hidden="true" className="h-4 w-4" />
               Tabelas Mais Problemáticas
             </CardTitle>
           </CardHeader>
@@ -328,7 +328,7 @@ export default function AdminTelemetriaPage() {
             <Popover>
               <PopoverTrigger asChild>
                 <Button variant="outline" size="sm" className={cn("w-36 justify-start text-left font-normal", !customDateFrom && "text-muted-foreground")}>
-                  <CalendarIcon className="h-3.5 w-3.5 mr-1.5" />
+                  <CalendarIcon aria-hidden="true" className="h-3.5 w-3.5 mr-1.5" />
                   {customDateFrom ? format(customDateFrom, "dd/MM/yyyy") : "De"}
                 </Button>
               </PopoverTrigger>
@@ -345,7 +345,7 @@ export default function AdminTelemetriaPage() {
             <Popover>
               <PopoverTrigger asChild>
                 <Button variant="outline" size="sm" className={cn("w-36 justify-start text-left font-normal", !customDateTo && "text-muted-foreground")}>
-                  <CalendarIcon className="h-3.5 w-3.5 mr-1.5" />
+                  <CalendarIcon aria-hidden="true" className="h-3.5 w-3.5 mr-1.5" />
                   {customDateTo ? format(customDateTo, "dd/MM/yyyy") : "Até"}
                 </Button>
               </PopoverTrigger>
@@ -455,7 +455,7 @@ export default function AdminTelemetriaPage() {
               disabled={isCleaning}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {isCleaning && <RefreshCw className="w-4 h-4 mr-2 animate-spin" />}
+              {isCleaning && <RefreshCw aria-hidden="true" className="w-4 h-4 mr-2 animate-spin" />}
               Apagar +7d
             </AlertDialogAction>
           </AlertDialogFooter>

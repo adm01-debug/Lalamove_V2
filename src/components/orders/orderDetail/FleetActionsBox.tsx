@@ -29,7 +29,7 @@ export function FleetActionsBox({ c }: { c: OrderActionsController }) {
         disabled={c.fleetMutation.isPending}
         onClick={() => void c.handleFleetAction('add')}
       >
-        <Star className="w-4 h-4" />
+        <Star aria-hidden="true" className="w-4 h-4" />
         Favoritar motorista
       </Button>
       <Button
@@ -39,7 +39,7 @@ export function FleetActionsBox({ c }: { c: OrderActionsController }) {
         disabled={c.fleetMutation.isPending}
         onClick={() => c.setBlockConfirmOpen(true)}
       >
-        <Ban className="w-4 h-4" />
+        <Ban aria-hidden="true" className="w-4 h-4" />
         Bloquear motorista
       </Button>
 

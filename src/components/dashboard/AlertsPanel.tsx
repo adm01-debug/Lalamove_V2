@@ -116,7 +116,7 @@ const AlertCard = memo(
             className="flex-shrink-0 h-8 w-8 text-muted-foreground hover:text-foreground"
             onClick={() => onDismiss?.(alert)}
           >
-            <X className="w-4 h-4" />
+            <X aria-hidden="true" className="w-4 h-4" />
           </Button>
         )}
       </div>
@@ -133,13 +133,13 @@ export function AlertsPanel({ alerts, onDismiss, onView }: AlertsPanelProps) {
     <div className="glass-card rounded-xl overflow-hidden">
       <div className="p-4 border-b border-border flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Bell className="w-5 h-5 text-foreground" />
+          <Bell aria-hidden="true" className="w-5 h-5 text-foreground" />
           <h3 className="font-semibold text-foreground">Alertas</h3>
         </div>
         <div className="flex items-center gap-2">
           {isMobile && alerts.length > 0 && (
             <Badge variant="outline" className="text-xs gap-1">
-              <Hand className="w-3 h-3" />
+              <Hand aria-hidden="true" className="w-3 h-3" />
               Deslize
             </Badge>
           )}
@@ -152,7 +152,7 @@ export function AlertsPanel({ alerts, onDismiss, onView }: AlertsPanelProps) {
       {alerts.length === 0 ? (
         <div className="p-8 text-center">
           <div className="w-12 h-12 rounded-full bg-success/20 mx-auto mb-4 flex items-center justify-center">
-            <Bell className="w-6 h-6 text-success" />
+            <Bell aria-hidden="true" className="w-6 h-6 text-success" />
           </div>
           <h4 className="font-medium text-foreground mb-1">Tudo tranquilo</h4>
           <p className="text-sm text-muted-foreground">Nenhum alerta no momento</p>
@@ -170,7 +170,7 @@ export function AlertsPanel({ alerts, onDismiss, onView }: AlertsPanelProps) {
                       createSwipeAction(
                         'view',
                         'Ver',
-                        <Eye className="w-5 h-5" />,
+                        <Eye aria-hidden="true" className="w-5 h-5" />,
                         'primary',
                         () => onView?.(alert)
                       ),
@@ -179,7 +179,7 @@ export function AlertsPanel({ alerts, onDismiss, onView }: AlertsPanelProps) {
                       createSwipeAction(
                         'dismiss',
                         'Dispensar',
-                        <Archive className="w-5 h-5" />,
+                        <Archive aria-hidden="true" className="w-5 h-5" />,
                         'info',
                         () => onDismiss?.(alert)
                       ),

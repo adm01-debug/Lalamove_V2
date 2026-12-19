@@ -14,7 +14,7 @@ export function ReportDriversTab({ driverPerformance }: ReportDriversTabProps) {
       <Card variant="glass" className="overflow-hidden">
         <CardHeader>
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-lg bg-primary/10"><Users className="w-4 h-4 text-primary" /></div>
+            <div className="p-2 rounded-lg bg-primary/10"><Users aria-hidden="true" className="w-4 h-4 text-primary" /></div>
             <div><CardTitle className="text-lg">Top 10 Motoristas</CardTitle><CardDescription>Ranking por número de entregas concluídas</CardDescription></div>
           </div>
         </CardHeader>
@@ -33,18 +33,18 @@ export function ReportDriversTab({ driverPerformance }: ReportDriversTabProps) {
                     <div className="flex items-center gap-2">
                       <span title={driver.name} className="font-semibold text-foreground truncate">{driver.name}</span>
                       <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning/10">
-                        <Star className="w-3 h-3 fill-warning text-warning" />
+                        <Star aria-hidden="true" className="w-3 h-3 fill-warning text-warning" />
                         <span className="text-xs font-medium text-warning">{driver.rating === null ? '—' : driver.rating.toFixed(1)}</span>
                       </div>
                     </div>
                     <div className="flex items-center gap-4 mt-1 text-xs text-muted-foreground">
-                      <span className="flex items-center gap-1"><Package className="w-3 h-3" />{driver.completedDeliveries} entregas</span>
-                      <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{driver.avgTime > 0 ? `${driver.avgTime} min` : '-'}</span>
-                      <span className="flex items-center gap-1"><TrendingUp className="w-3 h-3" />{driver.onTimeRate}% pontual</span>
+                      <span className="flex items-center gap-1"><Package aria-hidden="true" className="w-3 h-3" />{driver.completedDeliveries} entregas</span>
+                      <span className="flex items-center gap-1"><Clock aria-hidden="true" className="w-3 h-3" />{driver.avgTime > 0 ? `${driver.avgTime} min` : '-'}</span>
+                      <span className="flex items-center gap-1"><TrendingUp aria-hidden="true" className="w-3 h-3" />{driver.onTimeRate}% pontual</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    {driver.incidents > 0 && <Badge variant="warning" className="text-xs"><AlertTriangle className="w-3 h-3 mr-1" />{driver.incidents}</Badge>}
+                    {driver.incidents > 0 && <Badge variant="warning" className="text-xs"><AlertTriangle aria-hidden="true" className="w-3 h-3 mr-1" />{driver.incidents}</Badge>}
                     <Badge variant="success" className="text-xs font-semibold">{driver.onTimeRate}%</Badge>
                   </div>
                 </motion.div>
@@ -52,7 +52,7 @@ export function ReportDriversTab({ driverPerformance }: ReportDriversTabProps) {
             </div>
           ) : (
             <div className="text-center py-12">
-              <Users className="w-12 h-12 text-muted-foreground/50 mx-auto mb-4" />
+              <Users aria-hidden="true" className="w-12 h-12 text-muted-foreground/50 mx-auto mb-4" />
               <p className="text-muted-foreground">Nenhum dado de motorista disponível para o período</p>
             </div>
           )}

@@ -21,7 +21,7 @@ export function PushNotificationSettings() {
       <Card className="border-warning/20 bg-warning/5">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-warning">
-            <BellOff className="h-5 w-5" />
+            <BellOff aria-hidden="true" className="h-5 w-5" />
             Notificações não suportadas
           </CardTitle>
           <CardDescription>
@@ -39,9 +39,9 @@ export function PushNotificationSettings() {
           <div className="flex items-center gap-2">
             <div className={`p-2 rounded-lg ${isEnabled ? 'bg-success/10' : 'bg-muted'}`}>
               {isEnabled ? (
-                <BellRing className="h-5 w-5 text-success" />
+                <BellRing aria-hidden="true" className="h-5 w-5 text-success" />
               ) : (
-                <Bell className="h-5 w-5 text-muted-foreground" />
+                <Bell aria-hidden="true" className="h-5 w-5 text-muted-foreground" />
               )}
             </div>
             <div>
@@ -71,7 +71,7 @@ export function PushNotificationSettings() {
             className="space-y-4"
           >
             <div className="flex items-center gap-2 p-3 rounded-lg bg-success/10 border border-success/20">
-              <CheckCircle2 className="h-5 w-5 text-success" />
+              <CheckCircle2 aria-hidden="true" className="h-5 w-5 text-success" />
               <p className="text-sm text-success">
                 Você receberá notificações sobre:
               </p>
@@ -95,7 +95,7 @@ export function PushNotificationSettings() {
               </li>
             </ul>
             <Button variant="outline" size="sm" onClick={handleTestNotification}>
-              <Bell className="h-4 w-4 mr-2" />
+              <Bell aria-hidden="true" className="h-4 w-4 mr-2" />
               Enviar Notificação de Teste
             </Button>
           </motion.div>
@@ -106,7 +106,7 @@ export function PushNotificationSettings() {
               diretamente no navegador, mesmo quando não estiver usando o app.
             </p>
             <Button onClick={requestPermission}>
-              <Bell className="h-4 w-4 mr-2" />
+              <Bell aria-hidden="true" className="h-4 w-4 mr-2" />
               Ativar Notificações
             </Button>
           </div>

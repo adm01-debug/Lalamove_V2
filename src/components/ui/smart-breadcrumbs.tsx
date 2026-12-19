@@ -193,7 +193,7 @@ export function SmartBreadcrumbs({
                         className="h-7 w-7"
                         aria-label={`Mostrar ${ocultos.length} itens ocultos da trilha`}
                       >
-                        <MoreHorizontal className="w-3.5 h-3.5" />
+                        <MoreHorizontal aria-hidden="true" className="w-3.5 h-3.5" />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start">
@@ -266,7 +266,7 @@ export function SmartBreadcrumbs({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" aria-label="Mais navegação" className="h-7 w-7">
-              <MoreHorizontal className="w-4 h-4" />
+              <MoreHorizontal aria-hidden="true" className="w-4 h-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
@@ -274,22 +274,22 @@ export function SmartBreadcrumbs({
               Ações da Página
             </DropdownMenuLabel>
             <DropdownMenuItem onClick={handleCopyLink}>
-              <Copy className="w-4 h-4 mr-2" />
+              <Copy aria-hidden="true" className="w-4 h-4 mr-2" />
               Copiar Link
             </DropdownMenuItem>
             <DropdownMenuItem onClick={handleShare}>
-              <Share2 className="w-4 h-4 mr-2" />
+              <Share2 aria-hidden="true" className="w-4 h-4 mr-2" />
               Compartilhar
             </DropdownMenuItem>
             <DropdownMenuItem onClick={handleToggleFavorite}>
-              <Bookmark className={cn('w-4 h-4 mr-2', isFav && 'fill-current')} />
+              <Bookmark aria-hidden="true" className={cn('w-4 h-4 mr-2', isFav && 'fill-current')} />
               {isFav ? 'Remover Favorito' : 'Adicionar Favorito'}
             </DropdownMenuItem>
             {showRecent && recentPages.some((p) => p.path !== location.pathname && podeAbrir(p.path)) && (
               <>
                 <DropdownMenuSeparator />
                 <DropdownMenuLabel className="text-xs text-muted-foreground flex items-center gap-1.5">
-                  <Clock className="w-3 h-3" />
+                  <Clock aria-hidden="true" className="w-3 h-3" />
                   Páginas Recentes
                 </DropdownMenuLabel>
                 {recentPages
@@ -306,7 +306,7 @@ export function SmartBreadcrumbs({
               <>
                 <DropdownMenuSeparator />
                 <DropdownMenuLabel className="text-xs text-muted-foreground flex items-center gap-1.5">
-                  <Star className="w-3 h-3" />
+                  <Star aria-hidden="true" className="w-3 h-3" />
                   Favoritos
                 </DropdownMenuLabel>
                 {favoritePages
@@ -364,7 +364,7 @@ function CompactBreadcrumbs({
             className="h-8 gap-1.5 text-muted-foreground"
           >
             <Link to={parentPage.path}>
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft aria-hidden="true" className="w-4 h-4" />
               <span className="hidden sm:inline">{parentPage.label}</span>
             </Link>
           </Button>
@@ -383,7 +383,7 @@ function CompactBreadcrumbs({
         className="h-8 w-8"
         onClick={onToggleFavorite}
       >
-        <Star className={cn('w-4 h-4', isFav && 'fill-amber-400 text-amber-400')} />
+        <Star aria-hidden="true" className={cn('w-4 h-4', isFav && 'fill-amber-400 text-amber-400')} />
       </Button>
     </nav>
   );

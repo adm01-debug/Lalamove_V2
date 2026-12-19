@@ -37,35 +37,35 @@ const priorityConfig: Record<AlertPriority, {
   CRITICAL: {
     label: 'Crítico',
     description: 'Alertas que requerem ação imediata',
-    icon: <AlertTriangle className="h-4 w-4" />,
+    icon: <AlertTriangle aria-hidden="true" className="h-4 w-4" />,
     color: 'text-destructive',
     bgColor: 'bg-destructive/10',
   },
   URGENT: {
     label: 'Urgente',
     description: 'Alertas de alta prioridade',
-    icon: <AlertCircle className="h-4 w-4" />,
+    icon: <AlertCircle aria-hidden="true" className="h-4 w-4" />,
     color: 'text-accent',
     bgColor: 'bg-accent/10',
   },
   HIGH: {
     label: 'Alto',
     description: 'Alertas importantes',
-    icon: <BellRing className="h-4 w-4" />,
+    icon: <BellRing aria-hidden="true" className="h-4 w-4" />,
     color: 'text-warning',
     bgColor: 'bg-warning/10',
   },
   MEDIUM: {
     label: 'Médio',
     description: 'Alertas de rotina',
-    icon: <Bell className="h-4 w-4" />,
+    icon: <Bell aria-hidden="true" className="h-4 w-4" />,
     color: 'text-info',
     bgColor: 'bg-info/10',
   },
   LOW: {
     label: 'Baixo',
     description: 'Informações e atualizações',
-    icon: <Info className="h-4 w-4" />,
+    icon: <Info aria-hidden="true" className="h-4 w-4" />,
     color: 'text-muted-foreground',
     bgColor: 'bg-muted',
   },
@@ -104,7 +104,7 @@ const TonePreview = ({
       <div className="flex items-center gap-3">
         {isSelected && (
           <div className="h-5 w-5 rounded-full bg-primary flex items-center justify-center">
-            <Check className="h-3 w-3 text-primary-foreground" />
+            <Check aria-hidden="true" className="h-3 w-3 text-primary-foreground" />
           </div>
         )}
         <div>
@@ -121,7 +121,7 @@ const TonePreview = ({
           onPreview();
         }}
       >
-        <Play className="h-4 w-4" />
+        <Play aria-hidden="true" className="h-4 w-4" />
       </Button>
     </div>
   );
@@ -159,7 +159,7 @@ const PriorityToneSelector = ({
             <Badge variant="outline" className="capitalize">
               {AVAILABLE_TONES.find(t => t.type === currentTone)?.label || currentTone}
             </Badge>
-            <ChevronDown className={cn(
+            <ChevronDown aria-hidden="true" className={cn(
               "h-4 w-4 transition-transform",
               isOpen && "rotate-180"
             )} />
@@ -231,11 +231,11 @@ export const SoundSettingsPanel = () => {
             <div className="flex items-center gap-3">
               {isEnabled ? (
                 <div className="p-2 rounded-lg bg-primary/10">
-                  <Volume2 className="h-5 w-5 text-primary" />
+                  <Volume2 aria-hidden="true" className="h-5 w-5 text-primary" />
                 </div>
               ) : (
                 <div className="p-2 rounded-lg bg-muted">
-                  <VolumeX className="h-5 w-5 text-muted-foreground" />
+                  <VolumeX aria-hidden="true" className="h-5 w-5 text-muted-foreground" />
                 </div>
               )}
               <div>
@@ -259,7 +259,7 @@ export const SoundSettingsPanel = () => {
               <span className="text-sm text-muted-foreground">{volume}%</span>
             </div>
             <div className="flex items-center gap-4">
-              <VolumeX className="h-4 w-4 text-muted-foreground" />
+              <VolumeX aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
               <Slider aria-labelledby="snd-volume"
                 value={[volume]}
                 onValueChange={([v]) => setVolume(v)}
@@ -268,7 +268,7 @@ export const SoundSettingsPanel = () => {
                 disabled={!isEnabled}
                 className="flex-1"
               />
-              <Volume2 className="h-4 w-4 text-muted-foreground" />
+              <Volume2 aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
             </div>
           </div>
 
@@ -283,11 +283,11 @@ export const SoundSettingsPanel = () => {
             >
                 {isTestingSound ? (
                   <div key="playing" className="animate-scale-in">
-                    <Zap className="h-4 w-4 text-primary animate-pulse" />
+                    <Zap aria-hidden="true" className="h-4 w-4 text-primary animate-pulse" />
                   </div>
                 ) : (
                   <div key="play" className="animate-scale-in">
-                    <Play className="h-4 w-4" />
+                    <Play aria-hidden="true" className="h-4 w-4" />
                   </div>
                 )}
               Testar Som
@@ -298,7 +298,7 @@ export const SoundSettingsPanel = () => {
               onClick={resetToDefaults}
               className="gap-2 text-muted-foreground"
             >
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Restaurar Padrão
             </Button>
           </div>
@@ -309,7 +309,7 @@ export const SoundSettingsPanel = () => {
       <Card>
         <CardHeader>
           <CardTitle className="text-lg flex items-center gap-2">
-            <BellRing className="h-5 w-5" />
+            <BellRing aria-hidden="true" className="h-5 w-5" />
             Sons por Prioridade
           </CardTitle>
           <CardDescription>
@@ -334,7 +334,7 @@ export const SoundSettingsPanel = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-primary/10">
-                <Smartphone className="h-5 w-5 text-primary" />
+                <Smartphone aria-hidden="true" className="h-5 w-5 text-primary" />
               </div>
               <div>
                 <CardTitle className="text-lg">Notificações Push</CardTitle>
@@ -354,14 +354,14 @@ export const SoundSettingsPanel = () => {
         <CardContent className="space-y-4">
           {!isPushSupported ? (
             <div className="flex items-center gap-3 p-4 rounded-lg bg-warning/10 border border-warning/20">
-              <AlertTriangle className="h-5 w-5 text-warning" />
+              <AlertTriangle aria-hidden="true" className="h-5 w-5 text-warning" />
               <p className="text-sm">
                 Seu navegador não suporta notificações push.
               </p>
             </div>
           ) : pushPermission === 'denied' ? (
             <div className="flex items-center gap-3 p-4 rounded-lg bg-destructive/10 border border-destructive/20">
-              <Shield className="h-5 w-5 text-destructive" />
+              <Shield aria-hidden="true" className="h-5 w-5 text-destructive" />
               <div className="flex-1">
                 <p className="text-sm font-medium">Notificações bloqueadas</p>
                 <p className="text-xs text-muted-foreground">
@@ -375,7 +375,7 @@ export const SoundSettingsPanel = () => {
                 Clique no botão abaixo para habilitar notificações push.
               </p>
               <Button onClick={requestPermission} className="gap-2">
-                <Bell className="h-4 w-4" />
+                <Bell aria-hidden="true" className="h-4 w-4" />
                 Habilitar Notificações
               </Button>
             </div>
@@ -404,7 +404,7 @@ export const SoundSettingsPanel = () => {
                 disabled={!pushSettings.enabled}
                 className="gap-2"
               >
-                <Bell className="h-4 w-4" />
+                <Bell aria-hidden="true" className="h-4 w-4" />
                 Enviar Notificação de Teste
               </Button>
 

@@ -115,38 +115,38 @@ export const DriverCard = memo(forwardRef<HTMLDivElement, DriverCardProps>(funct
                 <RiskScoreGauge score={driver.riskScore} size="sm" showLabel={false} />
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon-sm" aria-label="Mais opções" className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100 sm:group-focus-within:opacity-100 transition-opacity"><MoreVertical className="h-4 w-4" /></Button>
+                    <Button variant="ghost" size="icon-sm" aria-label="Mais opções" className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100 sm:group-focus-within:opacity-100 transition-opacity"><MoreVertical aria-hidden="true" className="h-4 w-4" /></Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="bg-popover/95 backdrop-blur-xl">
-                    <DropdownMenuItem onClick={() => onViewProfile(driver)}><Activity className="w-4 h-4 mr-2" />Ver perfil</DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => onViewProfile(driver)}><Activity aria-hidden="true" className="w-4 h-4 mr-2" />Ver perfil</DropdownMenuItem>
                     {onEdit && (
-                      <DropdownMenuItem onClick={() => onEdit(driver)}><Pencil className="w-4 h-4 mr-2" />Editar dados</DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => onEdit(driver)}><Pencil aria-hidden="true" className="w-4 h-4 mr-2" />Editar dados</DropdownMenuItem>
                     )}
                     <DropdownMenuSeparator />
-                    {driver.status === 'PENDING_APPROVAL' && <DropdownMenuItem onClick={() => onApprove(driver.id)}><CheckCircle2 className="w-4 h-4 mr-2" />Aprovar</DropdownMenuItem>}
-                    {driver.status !== 'WHITELIST' && driver.status !== 'BLACKLIST' && <DropdownMenuItem onClick={() => onOpenDialog('whitelist', driver)}><ShieldCheck className="w-4 h-4 mr-2" />Adicionar à Whitelist</DropdownMenuItem>}
-                    {driver.status === 'WHITELIST' && <DropdownMenuItem onClick={() => onRemoveWhitelist(driver.id)}><Shield className="w-4 h-4 mr-2" />Remover da Whitelist</DropdownMenuItem>}
+                    {driver.status === 'PENDING_APPROVAL' && <DropdownMenuItem onClick={() => onApprove(driver.id)}><CheckCircle2 aria-hidden="true" className="w-4 h-4 mr-2" />Aprovar</DropdownMenuItem>}
+                    {driver.status !== 'WHITELIST' && driver.status !== 'BLACKLIST' && <DropdownMenuItem onClick={() => onOpenDialog('whitelist', driver)}><ShieldCheck aria-hidden="true" className="w-4 h-4 mr-2" />Adicionar à Whitelist</DropdownMenuItem>}
+                    {driver.status === 'WHITELIST' && <DropdownMenuItem onClick={() => onRemoveWhitelist(driver.id)}><Shield aria-hidden="true" className="w-4 h-4 mr-2" />Remover da Whitelist</DropdownMenuItem>}
                     <DropdownMenuSeparator />
-                    {driver.status !== 'BLACKLIST' && driver.status !== 'BLOCKED' && <DropdownMenuItem onClick={() => onOpenDialog('block', driver)} className="text-warning"><Ban className="w-4 h-4 mr-2" />Bloquear</DropdownMenuItem>}
-                    {driver.status !== 'BLACKLIST' && <DropdownMenuItem onClick={() => onOpenDialog('blacklist', driver)} className="text-destructive"><ShieldX className="w-4 h-4 mr-2" />Adicionar à Blacklist</DropdownMenuItem>}
-                    {driver.status === 'BLACKLIST' && <DropdownMenuItem onClick={() => onRemoveBlacklist(driver.id)}><ShieldX className="w-4 h-4 mr-2" />Remover da Blacklist</DropdownMenuItem>}
+                    {driver.status !== 'BLACKLIST' && driver.status !== 'BLOCKED' && <DropdownMenuItem onClick={() => onOpenDialog('block', driver)} className="text-warning"><Ban aria-hidden="true" className="w-4 h-4 mr-2" />Bloquear</DropdownMenuItem>}
+                    {driver.status !== 'BLACKLIST' && <DropdownMenuItem onClick={() => onOpenDialog('blacklist', driver)} className="text-destructive"><ShieldX aria-hidden="true" className="w-4 h-4 mr-2" />Adicionar à Blacklist</DropdownMenuItem>}
+                    {driver.status === 'BLACKLIST' && <DropdownMenuItem onClick={() => onRemoveBlacklist(driver.id)}><ShieldX aria-hidden="true" className="w-4 h-4 mr-2" />Remover da Blacklist</DropdownMenuItem>}
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
             </div>
             <div className="grid grid-cols-3 gap-2 sm:gap-3 p-2 sm:p-3 rounded-lg sm:rounded-xl bg-secondary/50 border border-border/30">
               <div className="text-center">
-                <div className="flex items-center justify-center gap-1 mb-0.5 sm:mb-1"><Package className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary" /></div>
+                <div className="flex items-center justify-center gap-1 mb-0.5 sm:mb-1"><Package aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary" /></div>
                 <p className="text-base sm:text-lg font-bold text-foreground">{driver.totalDeliveries}</p>
                 <p className="text-xs sm:text-xs text-muted-foreground">Entregas</p>
               </div>
               <div className="text-center border-x border-border/50">
-                <div className="flex items-center justify-center gap-1 mb-0.5 sm:mb-1"><Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-warning fill-warning" /></div>
+                <div className="flex items-center justify-center gap-1 mb-0.5 sm:mb-1"><Star aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-warning fill-warning" /></div>
                 <p className="text-base sm:text-lg font-bold text-foreground">{driver.rating.toFixed(1)}</p>
                 <p className="text-xs sm:text-xs text-muted-foreground">Nota</p>
               </div>
               <div className="text-center">
-                <div className="flex items-center justify-center gap-1 mb-0.5 sm:mb-1"><TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-success" /></div>
+                <div className="flex items-center justify-center gap-1 mb-0.5 sm:mb-1"><TrendingUp aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-success" /></div>
                 <p className="text-base sm:text-lg font-bold text-success">{completionRate}%</p>
                 <p className="text-xs sm:text-xs text-muted-foreground">Taxa</p>
               </div>
@@ -155,7 +155,7 @@ export const DriverCard = memo(forwardRef<HTMLDivElement, DriverCardProps>(funct
               {driver.incidentCount > 0 && (
                 <motion.div className="mt-3 p-3 rounded-xl bg-destructive/10 border border-destructive/20" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
                   <div className="flex items-center gap-2">
-                    <AlertTriangle className="w-4 h-4 text-destructive" />
+                    <AlertTriangle aria-hidden="true" className="w-4 h-4 text-destructive" />
                     <span className="text-sm font-medium text-destructive">{driver.incidentCount} incidente{driver.incidentCount > 1 ? 's' : ''} não resolvido{driver.incidentCount > 1 ? 's' : ''}</span>
                   </div>
                 </motion.div>
@@ -173,14 +173,14 @@ export const DriverCard = memo(forwardRef<HTMLDivElement, DriverCardProps>(funct
               {driver.status === 'PENDING_APPROVAL' && (
                 <>
                   <Button size="sm" variant="gradient-success" className="flex-1 h-9 sm:h-10 text-xs sm:text-sm" onClick={() => onApprove(driver.id)} disabled={isApproving}>
-                    {isApproving ? <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin" /> : <><CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" />Aprovar</>}
+                    {isApproving ? <Loader2 aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin" /> : <><CheckCircle2 aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" />Aprovar</>}
                   </Button>
-                  <Button variant="destructive" size="sm" aria-label="Bloquear motorista" className="h-9 sm:h-10 w-9 sm:w-10" onClick={() => onOpenDialog('block', driver)}><Ban className="w-3.5 h-3.5 sm:w-4 sm:h-4" /></Button>
+                  <Button variant="destructive" size="sm" aria-label="Bloquear motorista" className="h-9 sm:h-10 w-9 sm:w-10" onClick={() => onOpenDialog('block', driver)}><Ban aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4" /></Button>
                 </>
               )}
               {driver.status === 'APPROVED' && (
                 <Button variant="outline" size="sm" className="flex-1 bg-secondary/50 h-9 sm:h-10 text-xs sm:text-sm" onClick={() => onOpenDialog('whitelist', driver)}>
-                  <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" />
+                  <ShieldCheck aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" />
                   <span className="hidden sm:inline">Adicionar à Whitelist</span>
                   <span className="sm:hidden">Whitelist</span>
                 </Button>

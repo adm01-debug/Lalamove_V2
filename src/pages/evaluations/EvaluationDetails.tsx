@@ -106,7 +106,7 @@ export function EvaluationDetailsPanel({ evaluation }: { evaluation: DriverEvalu
         {evaluation.risk_factors.length > 0 && (
           <div>
             <h4 className="text-sm font-semibold mb-3 flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4" />
+              <AlertTriangle aria-hidden="true" className="w-4 h-4" />
               Fatores de Risco
             </h4>
             <div className="space-y-2">
