@@ -74,7 +74,6 @@ export function SmartBreadcrumbs({
   const quickActions = useMemo(() => pageQuickActions(meta.path), [meta.path]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setRecentPages(getRecentPages());
     setFavoritePages(getFavoritePages());
     setIsFav(checkIsFavorite(location.pathname));

@@ -76,7 +76,6 @@ export function AlertsPage() {
     if (!alertaDaUrl) return;
     // Regra desligada: o modal e estado da UI aberto em reacao a URL (?alerta=),
     // nao ha sistema externo para sincronizar aqui.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDetailAlert(alertaDaUrl);
   }, [alertaDaUrl]);
   const alertaAvisado = useRef<string | null>(null);

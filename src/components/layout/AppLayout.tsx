@@ -26,17 +26,9 @@ import { toast } from 'sonner';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-import { rotaPorPath, tituloDaRota } from '@/routes/route-config';
+import { rotaPorPath, tituloDaPagina } from '@/routes/route-config';
 import { NAVEGACAO_POR_LETRA, destinoDoAtalho } from '@/lib/shortcuts';
 import { ehAtalhoDeVoltar, temVoltar, useVoltarComAtalho } from '@/hooks/useVoltarComAtalho';
-
-// Item 239: o titulo/subtitulo de cada tela mora em `routes/route-config.ts`
-// (`TITULOS_DE_PAGINA`) junto com o restante do mapa de rotas; nao ha mais
-// tabela manual aqui.
-// eslint-disable-next-line react-refresh/only-export-components -- exportado para o teste que percorre as rotas (UX-003)
-export function tituloDaPagina(pathname: string): { title: string; subtitle?: string } {
-  return tituloDaRota(pathname);
-}
 
 function AppLayoutInterno() {
   const { user, loading } = useAuth();

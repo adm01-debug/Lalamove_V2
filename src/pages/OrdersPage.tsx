@@ -79,7 +79,6 @@ export function OrdersPage() {
   // UX-151: a busca global navega para `/orders?q=<termo>`; se a tela ja estava
   // montada (estavamos em Pedidos), o campo precisa receber o termo da URL.
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSearchQuery((atual) => (atual === q ? atual : q));
   }, [q]);
   
@@ -174,7 +173,6 @@ export function OrdersPage() {
   const novoAberto = novoParam === '1';
   useEffect(() => {
     if (!novoAberto) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setNovoJaAberto(true);
   }, [novoAberto]);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
@@ -222,7 +220,6 @@ export function OrdersPage() {
 
   useEffect(() => {
     if (!pedidoDaUrl) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSelectedOrder(pedidoDaUrl);
     setDetailJaAberto(true);
     setDetailModalOpen(true);
@@ -233,7 +230,6 @@ export function OrdersPage() {
   // modal precisa acompanhar — antes ficava aberto sobre a lista (etapa 187).
   useEffect(() => {
     if (pedidoId) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDetailModalOpen(false);
     setSelectedOrder(null);
   }, [pedidoId]);

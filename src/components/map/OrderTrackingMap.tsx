@@ -207,7 +207,6 @@ export function OrderTrackingMap({ pickup, delivery, driver, expectedRoute, clas
       map.current?.remove();
       map.current = null;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mapboxToken, useGoogle, effectiveProvider]);
 
 
@@ -224,7 +223,6 @@ export function OrderTrackingMap({ pickup, delivery, driver, expectedRoute, clas
 
   useEffect(() => {
     apply();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pickup?.lat, pickup?.lng, delivery?.lat, delivery?.lng, driver?.lat, driver?.lng, expectedRoute]);
 
   // Etapa 58: montagem do canvas Google. Só roda quando `geo_settings.tiles = google`,
@@ -268,13 +266,11 @@ export function OrderTrackingMap({ pickup, delivery, driver, expectedRoute, clas
       googleMap.current = null;
       setGoogleReady(false);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [useGoogle, effectiveProvider]);
 
   useEffect(() => {
     if (!googleReady) return;
     applyGoogle();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [googleReady, pickup?.lat, pickup?.lng, delivery?.lat, delivery?.lng, driver?.lat, driver?.lng, expectedRoute]);
 
   const mapError = useGoogle ? googleError : Boolean(error);

@@ -36,7 +36,6 @@ export function AuthPage() {
   // Countdown timer for lockout
   useEffect(() => {
     if (!lockoutStatus.isLocked || lockoutStatus.remainingSeconds <= 0) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCountdown(lockoutStatus.remainingSeconds);
     const interval = setInterval(() => {
       setCountdown(prev => Math.max(prev - 1, 0));
