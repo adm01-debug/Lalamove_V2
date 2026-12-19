@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Badge } from '@/components/ui/badge';
@@ -9,20 +10,16 @@ import { formatCurrency, formatTime } from '@/lib/format';
 import type { Order } from '@/types';
 import { getGuardianAlert, statusConfig, vehicleIcons, type OpenAlertsByOrder } from './config';
 
-// Mobile card view for orders
-export function OrderCard({
-  order,
-  onViewDetails,
-  isSelected,
-  onSelect,
-  openAlerts,
-}: {
+interface OrderCardProps {
   order: Order;
   onViewDetails?: (order: Order) => void;
   isSelected: boolean;
-  onSelect: (checked: boolean) => void;
+  onSelect: (id: string, checked: boolean) => void;
   openAlerts?: OpenAlertsByOrder;
-}) {
+}
+
+// Mobile card view for orders
+function OrderCardBase({ order, onViewDetails, isSelected, onSelect, openAlerts }: OrderCardProps) {
   const status = statusConfig[order.status] || { label: order.status, variant: 'muted' as const };
 
   return (
@@ -47,7 +44,7 @@ export function OrderCard({
         <Checkbox
           checked={isSelected}
           onClick={(e) => e.stopPropagation()}
-          onCheckedChange={(checked) => onSelect(checked as boolean)}
+          onCheckedChange={(checked) => onSelect(order.id, checked as boolean)}
           className="rounded-md border-primary/20 data-[state=checked]:bg-primary"
         />
       </div>
@@ -131,3 +128,25 @@ export function OrderCard({
     </Card>
   );
 }
+
+function guardianAlertKey(openAlerts: OpenAlertsByOrder | undefined, orderId: string): string {
+  return [...(openAlerts?.get(orderId) ?? [])].sort().join('|');
+}
+
+/**
+ * FE-091: `openAlerts` e recriado a cada render do pai (useMemo sobre o array
+ * de alertas), entao comparar por referencia anularia o memo. A comparacao
+ * pelos tipos de alerta daquele pedido mantem o cartao intacto enquanto o
+ * pedido nao ganhar alerta novo. `onSelect` e estavel no OrdersTable (setState
+ * funcional dentro de useCallback).
+ */
+export const OrderCard = memo(OrderCardBase, (prev, next) => {
+  if (prev.isSelected !== next.isSelected) return false;
+  if (prev.order !== next.order) return false;
+  if (prev.onViewDetails !== next.onViewDetails) return false;
+  if (prev.onSelect !== next.onSelect) return false;
+  return (
+    guardianAlertKey(prev.openAlerts, prev.order.id) ===
+    guardianAlertKey(next.openAlerts, next.order.id)
+  );
+});

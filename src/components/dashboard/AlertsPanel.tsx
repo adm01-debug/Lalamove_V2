@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import { SwipeableListItem, createSwipeAction } from '@/components/ui/swipeable-list';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { motion, AnimatePresence } from 'framer-motion';
-import { forwardRef } from 'react';
+import { forwardRef, memo } from 'react';
 
 interface AlertsPanelProps {
   alerts: Alert[];
@@ -50,17 +50,20 @@ function formatTimeAgoValue(date: Date): string {
 }
 
 // Alert Card Component
-const AlertCard = forwardRef<HTMLDivElement, {
-  alert: Alert;
-  onDismiss?: () => void;
-  showDismiss?: boolean;
-  index?: number;
-}>(function AlertCard({
-  alert,
-  onDismiss,
-  showDismiss = true,
-  index = 0
-}, ref) {
+// FE-091: memoizado. So o cartao cujo alerta mudou de objeto (ou de indice)
+// redesenha quando a lista recebe atualizacao em tempo real.
+const AlertCard = memo(
+  forwardRef<HTMLDivElement, {
+    alert: Alert;
+    onDismiss?: (alert: Alert) => void;
+    showDismiss?: boolean;
+    index?: number;
+  }>(function AlertCard({
+    alert,
+    onDismiss,
+    showDismiss = true,
+    index = 0
+  }, ref) {
   const Icon = alertIcons[alert.type] || AlertCircle;
   const styles = severityStyles[alert.severity];
 
@@ -111,7 +114,7 @@ const AlertCard = forwardRef<HTMLDivElement, {
             variant="ghost" 
             size="icon" 
             className="flex-shrink-0 h-8 w-8 text-muted-foreground hover:text-foreground"
-            onClick={onDismiss}
+            onClick={() => onDismiss?.(alert)}
           >
             <X className="w-4 h-4" />
           </Button>
@@ -119,7 +122,8 @@ const AlertCard = forwardRef<HTMLDivElement, {
       </div>
     </motion.div>
   );
-});
+  }),
+);
 
 export function AlertsPanel({ alerts, onDismiss, onView }: AlertsPanelProps) {
   const unreadAlerts = alerts.filter(a => !a.isRead);
@@ -195,7 +199,7 @@ export function AlertsPanel({ alerts, onDismiss, onView }: AlertsPanelProps) {
                 <AlertCard
                   key={alert.id}
                   alert={alert}
-                  onDismiss={() => onDismiss?.(alert)}
+                  onDismiss={onDismiss}
                   index={index}
                 />
               );
