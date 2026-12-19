@@ -135,18 +135,10 @@ export function useDeliveryMetricsCache(daysBack: number = 30) {
   return useQuery({
     queryKey: ['delivery-metrics-cache', daysBack],
     queryFn: async (): Promise<DeliveryMetricsCached[]> => {
-      // Materialized view `delivery_metrics_cache` (migration 20261122090000).
-      // Filtra os últimos `daysBack` dias por delivery_date.
-      const startDate = new Date();
-      startDate.setDate(startDate.getDate() - daysBack);
-      // Agrupa/limita por dia no fuso de São Paulo (America/Sao_Paulo).
-      const startDateISO = format(new TZDate(startDate, 'America/Sao_Paulo'), 'yyyy-MM-dd');
-
+      // Item 176: a MV `delivery_metrics_cache` ficou fechada para `authenticated`
+      // (materialized view nao aceita RLS); o painel le pela RPC com checagem de papel.
       const { data, error } = await supabase
-        .from('delivery_metrics_cache')
-        .select('delivery_date, total_orders, completed_orders, cancelled_orders, in_progress_orders, total_value, avg_value, cached_at')
-        .gte('delivery_date', startDateISO)
-        .order('delivery_date', { ascending: false });
+        .rpc('delivery_metrics_manager', { p_days: daysBack });
 
       if (error) {
         logger.error('Error fetching delivery metrics:', error);
@@ -181,18 +173,9 @@ export function useHourlyMetricsCache(hoursBack: number = 24) {
   return useQuery({
     queryKey: ['hourly-metrics-cache', hoursBack],
     queryFn: async (): Promise<HourlyMetricsCached[]> => {
-      // Materialized view `hourly_metrics_cache` (migration 20261122090000).
-      // `hour` vem como DATE_TRUNC('hour', ...) - o PostgREST expõe timestamp;
-      // filtramos as últimas `hoursBack` horas.
-      const startDate = new Date();
-      startDate.setHours(startDate.getHours() - hoursBack);
-      const startISO = startDate.toISOString();
-
+      // Item 176: mesma troca da MV por RPC com papel (manager/admin).
       const { data, error } = await supabase
-        .from('hourly_metrics_cache')
-        .select('hour, total_orders, completed_orders, avg_value, total_value, cached_at')
-        .gte('hour', startISO)
-        .order('hour', { ascending: false });
+        .rpc('hourly_metrics_manager', { p_hours: hoursBack });
 
       if (error) {
         logger.error('Error fetching hourly metrics:', error);
