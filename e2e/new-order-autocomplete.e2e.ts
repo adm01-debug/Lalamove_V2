@@ -49,9 +49,16 @@ async function resolveAddress(page: Page, input: string): Promise<GeoPoint | nul
       action: 'place-details',
       place_id: suggestions[0].id,
       session_token: crypto.randomUUID(),
-    })) as { formatted?: string; location?: { lat: number; lng: number } | null };
-    if (!details?.location) return null;
-    return { formatted: details.formatted ?? text, lat: details.location.lat, lng: details.location.lng };
+    })) as {
+      formatted?: string;
+      location?: { lat: number; lng: number } | null;
+      routable_point?: { lat: number; lng: number } | null;
+    };
+    // A UI envia `resolveDeliveryPoint(address)`: o ponto roteavel do veiculo
+    // (Mapbox `routable_points[0]`) vem antes do centroide do numero.
+    const point = details?.routable_point ?? details?.location;
+    if (!point) return null;
+    return { formatted: details.formatted ?? text, lat: point.lat, lng: point.lng };
   }, input);
 }
 
@@ -118,9 +125,12 @@ test.describe('Novo pedido — autocomplete preenche a coordenada da cotação',
     // Passo 1 — Remetente + coleta: digita e escolhe a sugestão real (é ela que carrega a coordenada).
     await page.getByPlaceholder('Nome do remetente').fill('Remetente E2E');
     await page.getByPlaceholder('(11) 99999-9999').first().fill('11999999999');
+    // A lista traz antes "Ja usados" e "CRM / Cadastro"; a coordenada do
+    // provedor vem do bloco "Mapbox Search Box", o caminho que este teste cobre.
+    const providerOptions = page.locator('div > div:text-is("Mapbox Search Box") ~ button[role="option"]');
     const pickupField = page.getByPlaceholder('Endereço de coleta');
     await pickupField.fill(PICKUP_ADDRESS);
-    const pickupOption = page.getByRole('option').first();
+    const pickupOption = providerOptions.first();
     await expect(pickupOption).toBeVisible({ timeout: 20_000 });
     await pickupOption.click();
     await expect(pickupField).not.toHaveValue(PICKUP_ADDRESS);
@@ -131,7 +141,7 @@ test.describe('Novo pedido — autocomplete preenche a coordenada da cotação',
     await page.getByPlaceholder('(11) 99999-9999').last().fill('11988888888');
     const deliveryField = page.getByPlaceholder('Endereço de entrega');
     await deliveryField.fill(DELIVERY_ADDRESS);
-    const deliveryOption = page.getByRole('option').first();
+    const deliveryOption = providerOptions.first();
     await expect(deliveryOption).toBeVisible({ timeout: 20_000 });
     await deliveryOption.click();
     await page.getByRole('button', { name: 'Continuar', exact: true }).click();
