@@ -1094,7 +1094,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-webhook/index.ts",
    "arquivos": 11,
-   "linhas": 2168,
+   "linhas": 2171,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "00f620819065e54d1871c135e1639bc159ab27f7",
+  "sha": "ff322b512318433d062f1199284b355b5ddedbaf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 13:48 UTC",
+  "generated_at": "2026-12-19 15:34 UTC",
   "files_total": 2198,
   "code_files": 1927,
-  "code_lines": 261867
+  "code_lines": 261870
  },
  "version": "1.3.2",
- "facts_hash": "cd3dca2996c2862f",
+ "facts_hash": "4f92f44e5b97795e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -25138,7 +25138,7 @@
   {
    "module": "supabase/functions",
    "files": 346,
-   "lines": 56342,
+   "lines": 56345,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -114900,7 +114900,7 @@
   },
   "supabase/functions/lalamove-webhook/replay.ts": {
    "path": "supabase/functions/lalamove-webhook/replay.ts",
-   "lines": 106,
+   "lines": 109,
    "exports": [
     "const RATE_LIMIT_WINDOW_MS",
     "const RATE_LIMIT_MAX_REQUESTS",
@@ -119500,10 +119500,19 @@
   }
  },
  "git": {
-  "sha": "00f620819065e54d1871c135e1639bc159ab27f7",
+  "sha": "ff322b512318433d062f1199284b355b5ddedbaf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "ff322b5",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "fix(edge): usa WebCrypto nativo no webhook em vez do std/crypto com wasm (#1653)",
+    "files": [
+     "supabase/functions/lalamove-webhook/replay.ts"
+    ]
+   },
    {
     "sha": "00f6208",
     "date": "2026-12-19",
@@ -120192,21 +120201,12 @@
      "scripts/qa/carga/geo-gateway.js",
      "scripts/qa/carga/lalamove-gateway.js"
     ]
-   },
-   {
-    "sha": "1d23345",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): fecha itens 596 (eslint-disable) e 809 (duplicata do 805) no CSV (#1611)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    23
+    22
    ],
    [
     "performance-budget.json",
@@ -120215,6 +120215,10 @@
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "supabase/functions/lalamove-webhook/replay.ts",
+    2
    ],
    [
     "src/components/auth/PasswordStrengthIndicator.tsx",
@@ -120278,10 +120282,6 @@
    ],
    [
     "src/pages/ProfilePage.tsx",
-    2
-   ],
-   [
-    "src/pages/RateLimitDashboardPage.tsx",
     2
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `00f620819065e54d1871c135e1639bc159ab27f7` (2026-12-19T10:48:08-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `ff322b512318433d062f1199284b355b5ddedbaf` (2026-12-19T12:33:31-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 2233 |
 | arquivos_codigo | 1564 |
-| linhas_codigo | 229203 |
+| linhas_codigo | 229206 |
 | rotas | 57 |
 | rotas_protegidas | 46 |
 | rotas_com_mfa | 17 |
@@ -328,7 +328,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14763 nós · 33736 arestas · 979 comunidades · grafo do commit `00f62081`
+- 14763 nós · 33736 arestas · 979 comunidades · grafo do commit `ff322b51`
 - comunidades maiores: lucide-react (216), cn (206), icones-lucide.tsx (197), vitest (195), contract.ts (174), @tanstack/react-query (173), react (167), EvaluationsPage.tsx (141), App.tsx (128), ref_node_fs (126), ref_node_url (122), DashboardRedesigned.tsx (119)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
@@ -336,7 +336,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (179)
 - inventario/estado/rotas.json (43)
 - supabase/functions/lalamove-api/index.ts (21)
-- supabase/migrations-ledger.txt (21)
+- supabase/migrations-ledger.txt (20)
 - src/components/layout/AppLayout.tsx (14)
 - src/components/layout/Sidebar.tsx (13)
 - src/components/layout/Header.tsx (12)
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-19 `ff322b5` fix(edge): usa WebCrypto nativo no webhook em vez do std/crypto com wasm (#1653)
 - 2026-12-19 `00f6208` fix(a11y): marca icone decorativo do lucide com aria-hidden (item 218) (#1650)
 - 2026-12-19 `c1f6fe9` feat(zapp): envia localizacao, contato e escolha e le mensagem e saude no canal (itens 518/529/530/690/534) (#1649)
 - 2026-12-19 `37608f5` feat(zapp): header X-Api-Version enviado, aceito e travado no contrato (item 689) (#1588)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-19 `19c5b65` docs(mapbox): reescreve estado real, drill e paridade ETA com medicao de 19/12 (#1631)
 - 2026-12-19 `cafbb78` test(e2e): cobre sincronia entre duas abas (item 660) (#1628)
 - 2026-12-19 `6a495cf` docs(item 32): fecha tombstones de migrations com evidencia local e do ledger (#1627)
-- 2026-12-19 `c8bd428` docs(cron): CRON_JOBS.md reflete os 28 jobs reais de producao (item 53) (#1626)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

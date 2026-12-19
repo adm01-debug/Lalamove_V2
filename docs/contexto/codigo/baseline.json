@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "00f620819065e54d1871c135e1639bc159ab27f7",
+  "commit": "ff322b512318433d062f1199284b355b5ddedbaf",
   "branch": "main",
-  "data_commit": "2026-12-19T10:48:08-03:00",
+  "data_commit": "2026-12-19T12:33:31-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "ff322b5",
+    "data": "2026-12-19",
+    "assunto": "fix(edge): usa WebCrypto nativo no webhook em vez do std/crypto com wasm (#1653)"
+   },
    {
     "sha": "00f6208",
     "data": "2026-12-19",
@@ -126,11 +131,6 @@
     "sha": "61b6b51",
     "data": "2026-12-19",
     "assunto": "feat(lint): liga eslint-plugin-security para pegar padroes inseguros (item 707) (#1614)"
-   },
-   {
-    "sha": "7133628",
-    "data": "2026-12-19",
-    "assunto": "docs(pendencias): encerra itens 446 (FE-136) e 871 (H-CI-03) com prova (#1616)"
    }
   ],
   "arquivos_mudados_7d": 2264,
@@ -172,11 +172,11 @@
     "mudancas": 54
    },
    {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 47
+    "pasta": "supabase/functions/lalamove-webhook",
+    "mudancas": 48
    },
    {
-    "pasta": "supabase/functions/lalamove-webhook",
+    "pasta": "src/lib/__tests__",
     "mudancas": 47
    },
    {
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2233,
   "arquivos_codigo": 1564,
-  "linhas_codigo": 229203,
+  "linhas_codigo": 229206,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -604,7 +604,7 @@
   },
   "supabase/functions": {
    "arquivos": 346,
-   "linhas": 56342
+   "linhas": 56345
   },
   "tailwind.config.ts": {
    "arquivos": 1,
