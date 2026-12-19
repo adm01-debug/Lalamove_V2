@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "eaa32cc9fcc1e1e357d04e79e6990330114a26bf",
+  "sha": "1d2a7e8044e7f0bef426ccdd3f571f75467a5f7f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 07:39 UTC",
+  "generated_at": "2026-12-19 09:14 UTC",
   "files_total": 2188,
   "code_files": 1921,
-  "code_lines": 259716
+  "code_lines": 260046
  },
  "version": "1.3.2",
- "facts_hash": "c2e87e8c09167a85",
+ "facts_hash": "0996ad7ce728508d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -23736,7 +23736,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 581,
+   "lines": 590,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -23864,7 +23864,7 @@
   {
    "module": "scripts",
    "files": 183,
-   "lines": 37048,
+   "lines": 37341,
    "tables": [
     "a",
     "active_tracking",
@@ -23929,7 +23929,7 @@
     "contrato-zapp.unit.mjs: PROVIDER_STATUSES, ERROR_CODE_ACTIONS",
     "fila-merge.mjs: resolverExecutavel, checksObrigatorios, estadoDoCheck, nomesParaConferir, classificar, decidir",
     "gerar-esquemas-contrato.mjs: gerar",
-    "gerar-matriz-edge-tabela.mjs: SAIDA, extrairTabelas, montarMatriz, renderizar, main",
+    "gerar-matriz-edge-tabela.mjs: SAIDA, extrairTabelas, extrairRpcs, extrairFromVariavel, extrairSqlCru, montarMatriz",
     "github-settings-guard.mjs: semQuebra, NaoVerificavel, TokenRecusado, gh, lerPerimetro, comparar",
     "implicit-any-ratchet.mjs: assertUsableCompilerResult, runTsc, runRatchet, main",
     "issue-rotativa.mjs: LIMITE_COMENTARIOS, contarComentarios, encontrarIssue, abrirOuRotacionar, fecharSeAberta",
@@ -24104,7 +24104,7 @@
   {
    "module": "src/__tests__",
    "files": 11,
-   "lines": 662,
+   "lines": 679,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -24133,7 +24133,7 @@
   {
    "module": "src/components",
    "files": 381,
-   "lines": 48424,
+   "lines": 48435,
    "tables": [
     "active_tracking",
     "alerts",
@@ -27235,6 +27235,9 @@
     "stop_index",
     "triggered_at"
    ],
+   "orders": [
+    "id"
+   ],
    "password_reset_requests": [
     "expires_at",
     "id",
@@ -27568,6 +27571,7 @@
     "scripts/ci/actions-kpi.mjs"
    ],
    "GITHUB_OUTPUT": [
+    "scripts/ci/actions-kpi.mjs",
     "scripts/ci/fila-merge.mjs"
    ],
    "GITHUB_REPOSITORY": [
@@ -28020,6 +28024,7 @@
     "src/services/alerts.ts"
    ],
    "add_job": [
+    "scripts/ci/gerar-matriz-edge-tabela.unit.mjs",
     "src/components/map/MapHUD.tsx",
     "supabase/functions/_shared/messaging/ops-alert-channel.ts",
     "supabase/functions/lalamove-webhook/index.ts",
@@ -28087,6 +28092,9 @@
    ],
    "fn": [
     "scripts/supabase_snapshot/snapshot.py"
+   ],
+   "funcao": [
+    "scripts/ci/gerar-matriz-edge-tabela.mjs"
    ],
    "geo_budget_status": [
     "src/hooks/useGeoAdmin.ts",
@@ -28162,6 +28170,7 @@
     "supabase/functions/_shared/messaging/notify-driver.ts"
    ],
    "nome": [
+    "scripts/ci/gerar-matriz-edge-tabela.mjs",
     "scripts/supabase_snapshot/snapshot.py"
    ],
    "r1": [
@@ -28310,7 +28319,8 @@
     "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
    ],
    "bucket": [
-    "scripts/ci/gerar-matriz-edge-tabela.mjs"
+    "scripts/ci/gerar-matriz-edge-tabela.mjs",
+    "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
    ],
    "pod_bucket": [
     "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
@@ -28369,6 +28379,14 @@
    {
     "file": "scripts/seed-database.ts",
     "count": 1
+   },
+   {
+    "file": "scripts/ci/gerar-matriz-edge-tabela.mjs",
+    "count": 6
+   },
+   {
+    "file": "scripts/ci/gerar-matriz-edge-tabela.unit.mjs",
+    "count": 2
    },
    {
     "file": "scripts/inventario/gerar-banco.mjs",
@@ -46641,11 +46659,19 @@
    },
    {
     "file": "src/__tests__/nav-escala-zoom.test.ts",
+    "name": "o titulo do cabecalho quebra linha em vez de truncar"
+   },
+   {
+    "file": "src/__tests__/nav-escala-zoom.test.ts",
     "name": "a barra inferior usa min-h em vez de altura fixa"
    },
    {
     "file": "src/__tests__/nav-escala-zoom.test.ts",
     "name": "o rotulo da barra inferior quebra em vez de truncar"
+   },
+   {
+    "file": "src/__tests__/nav-escala-zoom.test.ts",
+    "name": "o bloco do titulo tem largura minima para nao colapsar"
    },
    {
     "file": "src/__tests__/perf-img-lazy.test.ts",
@@ -47489,7 +47515,7 @@
    },
    {
     "file": "src/components/layout/__tests__/Header.tablet.test.tsx",
-    "name": "idioma completo e nome do usuario so aparecem a partir de xl (1280)"
+    "name": "idioma completo e nome do usuario so aparecem quando ha largura para as acoes (~1700px)"
    },
    {
     "file": "src/components/layout/__tests__/Header.tablet.test.tsx",
@@ -78569,6 +78595,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `funcao` chamada mas não definida nas migrations/types",
+    "where": [
+     "scripts/ci/gerar-matriz-edge-tabela.mjs"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `get_order_stats` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/ai-context/gerar.unit.mjs"
@@ -78578,6 +78611,7 @@
     "kind": "rpc",
     "msg": "RPC `nome` chamada mas não definida nas migrations/types",
     "where": [
+     "scripts/ci/gerar-matriz-edge-tabela.mjs",
      "scripts/supabase_snapshot/snapshot.py"
     ]
    },
@@ -78607,6 +78641,20 @@
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "scripts/seed-database.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "6 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "scripts/ci/gerar-matriz-edge-tabela.mjs"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
     ]
    },
    {
@@ -78776,7 +78824,7 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 113,
+   "lines": 122,
    "exports": [
     "default defineConfig"
    ],
@@ -80023,7 +80071,7 @@
   },
   "scripts/ci/actions-kpi.mjs": {
    "path": "scripts/ci/actions-kpi.mjs",
-   "lines": 246,
+   "lines": 314,
    "exports": [
     "const LABEL",
     "function duracaoMinutos",
@@ -80034,12 +80082,15 @@
     "function tabela",
     "function tabelaLentos",
     "function corpoDoKpi",
+    "function kpiPorArquivo",
+    "function corpoDoKpiJson",
     "function coletarRuns",
     "function coletarJobs"
    ],
    "env": [
     "GH_TOKEN",
     "GITHUB_API_URL",
+    "GITHUB_OUTPUT",
     "GITHUB_REPOSITORY",
     "GITHUB_STEP_SUMMARY",
     "GITHUB_TOKEN",
@@ -80080,7 +80131,7 @@
   },
   "scripts/ci/actions-kpi.unit.mjs": {
    "path": "scripts/ci/actions-kpi.unit.mjs",
-   "lines": 119,
+   "lines": 145,
    "env": [
     "PATH"
    ]
@@ -80173,7 +80224,7 @@
   },
   "scripts/ci/bundle-budget.mjs": {
    "path": "scripts/ci/bundle-budget.mjs",
-   "lines": 206,
+   "lines": 237,
    "exports": [
     "function extractInitialAssets",
     "function gzipKB",
@@ -80200,7 +80251,7 @@
   },
   "scripts/ci/bundle-budget.unit.mjs": {
    "path": "scripts/ci/bundle-budget.unit.mjs",
-   "lines": 157,
+   "lines": 175,
    "navigates": [
     "/assets/index-abc.css",
     "/assets/vendor-core-abc.js",
@@ -81023,11 +81074,15 @@
   },
   "scripts/ci/gerar-matriz-edge-tabela.mjs": {
    "path": "scripts/ci/gerar-matriz-edge-tabela.mjs",
-   "lines": 103,
+   "lines": 186,
    "exports": [
     "const SAIDA",
     "function extrairTabelas",
+    "function extrairRpcs",
+    "function extrairFromVariavel",
+    "function extrairSqlCru",
     "function montarMatriz",
+    "function montarExtras",
     "function renderizar",
     "function main"
    ],
@@ -81040,6 +81095,11 @@
      "table": "tabela",
      "op": "ref"
     }
+   ],
+   "dyn_from": 6,
+   "rpc": [
+    "funcao",
+    "nome"
    ],
    "storage": [
     "bucket"
@@ -81054,7 +81114,7 @@
   },
   "scripts/ci/gerar-matriz-edge-tabela.unit.mjs": {
    "path": "scripts/ci/gerar-matriz-edge-tabela.unit.mjs",
-   "lines": 66,
+   "lines": 117,
    "tables": [
     {
      "table": "orders",
@@ -81079,10 +81139,32 @@
     {
      "table": "a",
      "op": "ref"
+    },
+    {
+     "table": "orders",
+     "op": "ref"
+    },
+    {
+     "table": "orders",
+     "op": "select"
+    },
+    {
+     "table": "orders",
+     "op": "ref"
     }
+   ],
+   "table_cols": {
+    "orders": [
+     "id"
+    ]
+   },
+   "dyn_from": 2,
+   "rpc": [
+    "add_job"
    ],
    "storage": [
     "b",
+    "bucket",
     "pod_bucket"
    ]
   },
@@ -81380,7 +81462,7 @@
   },
   "scripts/ci/render-workflow-docs.mjs": {
    "path": "scripts/ci/render-workflow-docs.mjs",
-   "lines": 245,
+   "lines": 253,
    "exports": [
     "const CAMPOS",
     "function extrairDocs",
@@ -81392,7 +81474,7 @@
   },
   "scripts/ci/render-workflow-docs.unit.mjs": {
    "path": "scripts/ci/render-workflow-docs.unit.mjs",
-   "lines": 83,
+   "lines": 91,
    "percents": [
     "assert.match(conteudo, /\\| 42 \\| 12% \\|/);"
    ]
@@ -84511,7 +84593,7 @@
   },
   "src/__tests__/nav-escala-zoom.test.ts": {
    "path": "src/__tests__/nav-escala-zoom.test.ts",
-   "lines": 34,
+   "lines": 51,
    "is_test": true,
    "rule_comments": [
     "* UX-111: com zoom 200% e fonte ampliada a navegacao nao pode cortar. Altura fixa"
@@ -84519,8 +84601,10 @@
    "tests": [
     "navegacao escala com fonte ampliada (UX-111)",
     "o cabecalho usa min-h em vez de altura fixa",
+    "o titulo do cabecalho quebra linha em vez de truncar",
     "a barra inferior usa min-h em vez de altura fixa",
-    "o rotulo da barra inferior quebra em vez de truncar"
+    "o rotulo da barra inferior quebra em vez de truncar",
+    "o bloco do titulo tem largura minima para nao colapsar"
    ]
   },
   "src/__tests__/perf-img-lazy.test.ts": {
@@ -86356,11 +86440,14 @@
   },
   "src/components/layout/__tests__/Header.tablet.test.tsx": {
    "path": "src/components/layout/__tests__/Header.tablet.test.tsx",
-   "lines": 35,
+   "lines": 46,
    "is_test": true,
+   "rule_comments": [
+    "O corte em xl comprime o cabecalho (item 494): nao pode voltar."
+   ],
    "tests": [
     "Header em tablet — cabecalho sem sobreposicao (item 474)",
-    "idioma completo e nome do usuario so aparecem a partir de xl (1280)",
+    "idioma completo e nome do usuario so aparecem quando ha largura para as acoes (~1700px)",
     "o botao da conta nao repete o texto visivel no aria-label (label-content-name-mismatch)"
    ]
   },
@@ -119028,10 +119115,66 @@
   }
  },
  "git": {
-  "sha": "eaa32cc9fcc1e1e357d04e79e6990330114a26bf",
+  "sha": "1d2a7e8044e7f0bef426ccdd3f571f75467a5f7f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "1d2a7e8",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "fix(ux): cabecalho sem colapso do titulo e idioma completo so acima de 1700px (item 494) (#1621)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "e2e/visual-navegacao.e2e.ts-snapshots/header-desktop-dark-chromium-linux.png",
+     "e2e/visual-navegacao.e2e.ts-snapshots/header-desktop-light-chromium-linux.png",
+     "e2e/visual-navegacao.e2e.ts-snapshots/header-tablet-dark-chromium-linux.png",
+     "e2e/visual-navegacao.e2e.ts-snapshots/header-tablet-light-chromium-linux.png",
+     "src/__tests__/nav-escala-zoom.test.ts",
+     "src/components/layout/Header.tsx",
+     "src/components/layout/HeaderUser.tsx",
+     "src/components/layout/__tests__/Header.tablet.test.tsx"
+    ]
+   },
+   {
+    "sha": "c9a8a5c",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "feat(ci): matriz edge x tabela passa a listar RPCs, from em variavel e SQL cru (item 711) (#1622)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "docs/ci/MATRIZ_EDGE_TABELA.md",
+     "scripts/ci/gerar-matriz-edge-tabela.mjs",
+     "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
+    ]
+   },
+   {
+    "sha": "69589dc",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "feat(ci): gravar kpi.json por arquivo de workflow (item 710) (#1619)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "scripts/ci/README.md",
+     "scripts/ci/actions-kpi.mjs",
+     "scripts/ci/actions-kpi.unit.mjs",
+     "scripts/ci/render-workflow-docs.mjs",
+     "scripts/ci/render-workflow-docs.unit.mjs"
+    ]
+   },
+   {
+    "sha": "c919240",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "feat(perf): chunk layout com teto proprio no orcamento de bundle (item 238 / UX-193) (#1618)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "performance-budget.json",
+     "scripts/ci/bundle-budget.mjs",
+     "scripts/ci/bundle-budget.unit.mjs",
+     "vite.config.ts"
+    ]
+   },
    {
     "sha": "eaa32cc",
     "date": "2026-12-19",
@@ -119423,52 +119566,16 @@
     "files": [
      "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
     ]
-   },
-   {
-    "sha": "da3bb98",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): tira pedido de apply ja feito do P-15 e fecha o item 429 (#1587)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "docs/pendencias/P-15-pipeline-escalonamento-alertas.md",
-     "docs/pendencias/P-16-hooks-orfaos-triagem.md"
-    ]
-   },
-   {
-    "sha": "131335b",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): fecha item 448 como nao aplicavel (lote nao tem acao destrutiva) (#1586)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
-   },
-   {
-    "sha": "4454f39",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "test(estados): cobre carregando, erro e vazio no mapa ao vivo e no painel (item 454) (#1585)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "src/pages/__tests__/DashboardRedesigned.estados.test.tsx",
-     "src/pages/__tests__/LiveMapPage.test.tsx"
-    ]
-   },
-   {
-    "sha": "6c1546d",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): fecha item 57 ja corrigido no #1069 (#1584)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
     18
+   ],
+   [
+    "performance-budget.json",
+    3
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
@@ -119488,10 +119595,6 @@
    ],
    [
     "scripts/ci/eslint-baseline.json",
-    2
-   ],
-   [
-    "performance-budget.json",
     2
    ],
    [
@@ -119515,35 +119618,35 @@
     2
    ],
    [
-    "supabase/functions/_shared/bitrix24-oauth-state.test.ts",
+    "e2e/visual-navegacao.e2e.ts-snapshots/header-desktop-dark-chromium-linux.png",
     1
    ],
    [
-    "supabase/functions/_shared/bitrix24-token.test.ts",
+    "e2e/visual-navegacao.e2e.ts-snapshots/header-desktop-light-chromium-linux.png",
     1
    ],
    [
-    "supabase/functions/_shared/callerId.test.ts",
+    "e2e/visual-navegacao.e2e.ts-snapshots/header-tablet-dark-chromium-linux.png",
     1
    ],
    [
-    "supabase/functions/_shared/lalamove/signature.test.ts",
+    "e2e/visual-navegacao.e2e.ts-snapshots/header-tablet-light-chromium-linux.png",
     1
    ],
    [
-    "supabase/functions/_shared/messaging/manual.test.ts",
+    "src/__tests__/nav-escala-zoom.test.ts",
     1
    ],
    [
-    "supabase/functions/_shared/risk.test.ts",
+    "src/components/layout/Header.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/telemetry.ts",
+    "src/components/layout/HeaderUser.tsx",
     1
    ],
    [
-    "supabase/functions/bitrix24-oauth-callback/index.ts",
+    "src/components/layout/__tests__/Header.tablet.test.tsx",
     1
    ]
   ]

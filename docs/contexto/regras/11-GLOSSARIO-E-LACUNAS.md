@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eaa32cc9fc` · branch `main` · 2026-12-19 07:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1d2a7e8044` · branch `main` · 2026-12-19 09:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -433,12 +433,15 @@ _nenhum item encontrado_
 | rpc | RPC `demo` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/test_snapshot.py` |
 | rpc | RPC `exec_sql` chamada mas não definida nas migrations/types | `scripts/legacy/fix-dashboard-via-api.ts`<br>`scripts/legacy/list-tables.ts` |
 | rpc | RPC `fn` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
+| rpc | RPC `funcao` chamada mas não definida nas migrations/types | `scripts/ci/gerar-matriz-edge-tabela.mjs` |
 | rpc | RPC `get_order_stats` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
-| rpc | RPC `nome` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
+| rpc | RPC `nome` chamada mas não definida nas migrations/types | `scripts/ci/gerar-matriz-edge-tabela.mjs`<br>`scripts/supabase_snapshot/snapshot.py` |
 | rpc | RPC `r1` chamada mas não definida nas migrations/types | `scripts/ai-context/cenarios.mjs` |
 | rpc | RPC `rpc_inexistente` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `y` chamada mas não definida nas migrations/types | `scripts/db-audit/supabase-usage-guard.mjs` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/seed-database.ts` |
+| dinâmico | 6 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/ci/gerar-matriz-edge-tabela.mjs` |
+| dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/inventario/gerar-banco.mjs` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/inventario/gerar-rotas.mjs` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/regras_negocio/generate.py` |

@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "eaa32cc9fcc1e1e357d04e79e6990330114a26bf",
+  "commit": "1d2a7e8044e7f0bef426ccdd3f571f75467a5f7f",
   "branch": "main",
-  "data_commit": "2026-12-19T04:38:53-03:00",
+  "data_commit": "2026-12-19T06:13:52-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "1d2a7e8",
+    "data": "2026-12-19",
+    "assunto": "fix(ux): cabecalho sem colapso do titulo e idioma completo so acima de 1700px (item 494) (#1621)"
+   },
+   {
+    "sha": "c9a8a5c",
+    "data": "2026-12-19",
+    "assunto": "feat(ci): matriz edge x tabela passa a listar RPCs, from em variavel e SQL cru (item 711) (#1622)"
+   },
+   {
+    "sha": "69589dc",
+    "data": "2026-12-19",
+    "assunto": "feat(ci): gravar kpi.json por arquivo de workflow (item 710) (#1619)"
+   },
+   {
+    "sha": "c919240",
+    "data": "2026-12-19",
+    "assunto": "feat(perf): chunk layout com teto proprio no orcamento de bundle (item 238 / UX-193) (#1618)"
+   },
    {
     "sha": "eaa32cc",
     "data": "2026-12-19",
@@ -111,33 +131,13 @@
     "sha": "da6eea1",
     "data": "2026-12-19",
     "assunto": "test(e2e): cobre as confirmacoes destrutivas (item 652) (#1596)"
-   },
-   {
-    "sha": "1109da2",
-    "data": "2026-12-19",
-    "assunto": "refactor(mapa): unifica os dois mapas de calor num so componente (item 597) (#1591)"
-   },
-   {
-    "sha": "90aeb01",
-    "data": "2026-12-19",
-    "assunto": "docs(auditoria): fecha 37 itens revalidados como corrigidos no main (#1595)"
-   },
-   {
-    "sha": "d38257a",
-    "data": "2026-12-19",
-    "assunto": "docs(auditoria): fecha item 551, acoes UAPI bloqueadas pelo WAF ja removidas na #1463 (#1592)"
-   },
-   {
-    "sha": "17b5a3d",
-    "data": "2026-12-19",
-    "assunto": "feat(lote): progresso e botão Parar durante a abertura das conversas (item 503) (#1590)"
    }
   ],
   "arquivos_mudados_7d": 2254,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 177
+    "mudancas": 181
    },
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 133
+    "mudancas": 136
    },
    {
     "pasta": "src/components/orders",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 160
+    "mudancas": 164
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -222,16 +222,16 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/components/layout/Header.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/components/layout/MobileBottomNav.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
     "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/layout/Header.tsx",
-    "mudancas": 10
    },
    {
     "arquivo": "src/routes/route-config.ts",
@@ -247,6 +247,10 @@
    },
    {
     "arquivo": "docs/agentes/github-ci.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
     "mudancas": 8
    },
    {
@@ -266,10 +270,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "scripts/restore-drill.sh",
     "mudancas": 7
    },
@@ -279,6 +279,10 @@
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "performance-budget.json",
     "mudancas": 6
    },
    {
@@ -292,27 +296,23 @@
    {
     "arquivo": "src/pages/OrdersPage.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "performance-budget.json",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 298
+    "commits": 299
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 2
+    "commits": 1
    }
   ]
  },
  "contagens": {
   "arquivos_total": 2223,
   "arquivos_codigo": 1559,
-  "linhas_codigo": 227006,
+  "linhas_codigo": 227336,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -484,7 +484,7 @@
   },
   "scripts/ci": {
    "arquivos": 83,
-   "linhas": 13920
+   "linhas": 14213
   },
   "scripts/contratos": {
    "arquivos": 1,
@@ -544,11 +544,11 @@
   },
   "src/__tests__": {
    "arquivos": 11,
-   "linhas": 662
+   "linhas": 679
   },
   "src/components": {
    "arquivos": 381,
-   "linhas": 48424
+   "linhas": 48435
   },
   "src/contracts": {
    "arquivos": 3,
@@ -608,7 +608,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 113
+   "linhas": 122
   },
   "vitest.config.ts": {
    "arquivos": 1,
@@ -719,7 +719,7 @@
  ],
  "qualidade": {
   "any": 164,
-  "console_log": 461,
+  "console_log": 460,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,

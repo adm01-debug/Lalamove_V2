@@ -347,11 +347,11 @@
   {
    "arquivo": "scripts/ci/actions-kpi.unit.mjs",
    "tipo": "guard (node --test)",
-   "linhas": 119,
+   "linhas": 145,
    "testa": [
     "scripts/ci/actions-kpi.mjs"
    ],
-   "casos": 10
+   "casos": 12
   },
   {
    "arquivo": "scripts/ci/branch-podaveis.unit.mjs",
@@ -374,11 +374,11 @@
   {
    "arquivo": "scripts/ci/bundle-budget.unit.mjs",
    "tipo": "guard (node --test)",
-   "linhas": 157,
+   "linhas": 175,
    "testa": [
     "scripts/ci/bundle-budget.mjs"
    ],
-   "casos": 7
+   "casos": 9
   },
   {
    "arquivo": "scripts/ci/check-bundle-secrets.unit.mjs",
@@ -595,11 +595,11 @@
   {
    "arquivo": "scripts/ci/gerar-matriz-edge-tabela.unit.mjs",
    "tipo": "guard (node --test)",
-   "linhas": 66,
+   "linhas": 117,
    "testa": [
     "scripts/ci/gerar-matriz-edge-tabela.mjs"
    ],
-   "casos": 6
+   "casos": 11
   },
   {
    "arquivo": "scripts/ci/github-settings-guard.unit.mjs",
@@ -656,11 +656,11 @@
   {
    "arquivo": "scripts/ci/render-workflow-docs.unit.mjs",
    "tipo": "guard (node --test)",
-   "linhas": 83,
+   "linhas": 91,
    "testa": [
     "scripts/ci/render-workflow-docs.mjs"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "scripts/ci/typecheck-ratchet.unit.mjs",
@@ -938,9 +938,9 @@
   {
    "arquivo": "src/__tests__/nav-escala-zoom.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 34,
+   "linhas": 51,
    "testa": [],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "src/__tests__/perf-img-lazy.test.ts",
@@ -1234,7 +1234,7 @@
   {
    "arquivo": "src/components/layout/__tests__/Header.tablet.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 35,
+   "linhas": 46,
    "testa": [],
    "casos": 2
   },

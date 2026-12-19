@@ -81,11 +81,11 @@
    "test"
   ],
   "exemplos": [
-   "chore(edges): unifica versoes de runtime em todas as edge functions (item 699 / AI-12.3) (#1617)",
-   "feat(lint): liga eslint-plugin-security para pegar padroes inseguros (item 707) (#1614)",
-   "docs(pendencias): encerra itens 446 (FE-136) e 871 (H-CI-03) com prova (#1616)",
-   "docs(auditoria): fecha item 706 (testes de carga k6) no CSV de pendencias (#1613)",
-   "fix(lint): zera eslint-disable em src e corrige as 4 causas reais (#1610)"
+   "fix(ux): cabecalho sem colapso do titulo e idioma completo so acima de 1700px (item 494) (#1621)",
+   "feat(ci): matriz edge x tabela passa a listar RPCs, from em variavel e SQL cru (item 711) (#1622)",
+   "feat(ci): gravar kpi.json por arquivo de workflow (item 710) (#1619)",
+   "feat(perf): chunk layout com teto proprio no orcamento de bundle (item 238 / UX-193) (#1618)",
+   "chore(edges): unifica versoes de runtime em todas as edge functions (item 699 / AI-12.3) (#1617)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

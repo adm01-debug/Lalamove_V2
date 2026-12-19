@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eaa32cc9fc` · branch `main` · 2026-12-19 07:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1d2a7e8044` · branch `main` · 2026-12-19 09:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2730,7 +2730,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (4270 testes em 530 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4272 testes em 530 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2975,6 +2975,7 @@ _nenhum item encontrado_
 | `supabase/functions/sms-callback/inbound.test.ts` | 7 | resposta de SMS vira inbound com canal sms e provedor do canal · inbound com acento mantem o texto cru: quem normaliza e classifyInbound · opt-out por SMS (SAIR) passa adiante como texto: o efeito e da etapa 114 · payload que nao e resposta e ignorado … |
 | `scripts/lib/build-service-worker.test.mjs` | 6 | troca o build id e as listas de hosts · builds diferentes geram sw.js diferentes, senao o navegador nunca atualiza · build id com dois pontos nao quebra o cache name · falha se o sw.js perdeu um placeholder … |
 | `src/__tests__/csp-bloqueio.test.ts` | 6 | CSP de bloqueio (etapa 133) · usa o cabecalho de bloqueio, nao o de observacao · mantem o report-uri para acompanhar violacao · trava o que nao tem excecao legitima … |
+| `src/__tests__/nav-escala-zoom.test.ts` | 6 | navegacao escala com fonte ampliada (UX-111) · o cabecalho usa min-h em vez de altura fixa · o titulo do cabecalho quebra linha em vez de truncar · a barra inferior usa min-h em vez de altura fixa … |
 | `src/components/auth/ProtectedRoute.mfaDefault.test.tsx` | 6 | etapa 038: ProtectedRoute exige MFA por padrão · rota que nao declara a flag nao abre para quem parou no primeiro fator · quem ainda nao tem fator cai no cadastro, nao na verificacao · etapa 038: App.tsx nao tem rota sem decisao explicita … |
 | `src/components/lalamove/__tests__/UapiSessionRequired.test.tsx` | 6 | sessão UAPI ausente não vira erro genérico · avisa que falta configuração, com link de configuração e retry · painel do extrato mostra o caminho de configuração em vez do erro cru da edge · painel do extrato mantém o aviso de erro para falhas que não são de sessão … |
 | `src/components/lalamove/__tests__/UapiTokenPairForm.test.tsx` | 6 | UapiTokenPairForm (etapa 171) · mantem o envio bloqueado enquanto falta um dos tokens · libera o envio quando os dois tokens estao preenchidos · toggle de visibilidade mostra os dois campos … |
@@ -3033,7 +3034,6 @@ _nenhum item encontrado_
 | `src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts` | 5 | UX-087: retorno visual de clique nos itens de navegacao · %s tem active:scale no link do item e respeita motion-reduce · as migalhas tambem afundam no clique · UX-088: h1 sem gradiente e legivel em alto contraste … |
 | `src/components/layout/__tests__/navigation-a11y.test.tsx` | 5 | acessibilidade da navegacao (UX-115) · menu lateral: item ativo marcado com aria-current e categoria alterna aria-expanded · barra inferior: uma unica rota marcada e o botao Mais anuncia aberto/fechado · gaveta mobile: item da rota atual tem aria-current e categorias anunciam estado … |
 | `src/components/map/hooks/__tests__/useMapAlerts.test.ts` | 5 | useMapAlerts · detecta fora de rota via is_on_route=false · registra timestamp de parada e o preserva enquanto continua parado · calcula tendência de ETA (improving / worsening / stable) … |
-| `src/components/orders/newOrder/__tests__/recotacao.test.ts` | 5 | useOrderSubmission — cotacao recotada pela edge (item 99) · preco novo mostra o valor da edge e pede confirmacao de novo · cotacao sem data de validade nao bloqueia o envio localmente · 409 QUOTATION_PRICE_CHANGED chega a tela (o error nao pode ser lancado antes) … |
 | … +230 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

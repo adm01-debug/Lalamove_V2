@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `eaa32cc9fcc1e1e357d04e79e6990330114a26bf` (2026-12-19T04:38:53-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `1d2a7e8044e7f0bef426ccdd3f571f75467a5f7f` (2026-12-19T06:13:52-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 2223 |
 | arquivos_codigo | 1559 |
-| linhas_codigo | 227006 |
+| linhas_codigo | 227336 |
 | rotas | 57 |
 | rotas_protegidas | 46 |
 | rotas_com_mfa | 17 |
@@ -328,26 +328,26 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14486 nós · 33372 arestas · 962 comunidades · grafo do commit `eaa32cc9`
-- comunidades maiores: card.tsx (219), cn (208), vitest (194), @tanstack/react-query (178), contract.ts (174), lucide-react (150), button.tsx (132), drivers.ts (131), ref_node_fs (128), ref_node_url (126), ApprovalsPage.tsx (113), send-notification/index.ts (111)
+- 14497 nós · 33401 arestas · 973 comunidades · grafo do commit `1d2a7e80`
+- comunidades maiores: cn (216), lucide-react (200), contract.ts (189), send-notification/index.ts (183), @tanstack/react-query (180), vitest (158), button.tsx (155), ref_node_url (135), App.tsx (131), ref_node_fs (121), drivers.ts (119), EvaluationsPage.tsx (108)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (160)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (164)
 - inventario/estado/rotas.json (42)
 - supabase/migrations-ledger.txt (25)
 - supabase/functions/lalamove-api/index.ts (22)
 - src/components/layout/AppLayout.tsx (13)
 - src/components/layout/Sidebar.tsx (12)
+- src/components/layout/Header.tsx (11)
 - src/components/layout/MobileBottomNav.tsx (11)
 - src/components/ui/smart-breadcrumbs.tsx (11)
-- src/components/layout/Header.tsx (10)
 - src/routes/route-config.ts (10)
 - supabase/functions/lalamove-uapi/index.ts (10)
 - src/components/layout/MobileSidebar.tsx (9)
 - docs/agentes/github-ci.md (8)
+- docs/ci/MATRIZ_EDGE_TABELA.md (8)
 - src/App.tsx (8)
-- supabase/functions/lalamove-webhook/index.ts (8)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -439,6 +439,10 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-19 `1d2a7e8` fix(ux): cabecalho sem colapso do titulo e idioma completo so acima de 1700px (item 494) (#1621)
+- 2026-12-19 `c9a8a5c` feat(ci): matriz edge x tabela passa a listar RPCs, from em variavel e SQL cru (item 711) (#1622)
+- 2026-12-19 `69589dc` feat(ci): gravar kpi.json por arquivo de workflow (item 710) (#1619)
+- 2026-12-19 `c919240` feat(perf): chunk layout com teto proprio no orcamento de bundle (item 238 / UX-193) (#1618)
 - 2026-12-19 `eaa32cc` chore(edges): unifica versoes de runtime em todas as edge functions (item 699 / AI-12.3) (#1617)
 - 2026-12-19 `61b6b51` feat(lint): liga eslint-plugin-security para pegar padroes inseguros (item 707) (#1614)
 - 2026-12-19 `7133628` docs(pendencias): encerra itens 446 (FE-136) e 871 (H-CI-03) com prova (#1616)
@@ -450,10 +454,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-19 `c6cbcc9` docs(auditoria): fecha item 598 no CSV de pendencias (#1609)
 - 2026-12-19 `ae01029` docs(auditoria): fecha itens 123, 191, 228, 241 e 605 no CSV de pendencias (#1608)
 - 2026-12-19 `23b452a` feat(servicos): camada de servicos para pedidos, motoristas e alertas (item 598) (#1607)
-- 2026-12-19 `60c3f7b` refactor(prefetch): tira o mapa de imports de dentro do usePrefetch e cobre todas as rotas do App (item 605) (#1606)
-- 2026-12-19 `4b9c7b3` refactor(types): deriva Order, Driver e Alert dos tipos gerados do banco (item 228) (#1605)
-- 2026-12-19 `996a8af` feat(edge): disjuntor por integracao e kill-switch por feature flag na Lalamove e no Zapp (item 191) (#1604)
-- 2026-12-19 `0c2b266` test(geo): grava fixtures do Mapbox (busca, rota, matriz, mapa) e testa replay no provider (item 241) (#1603)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
