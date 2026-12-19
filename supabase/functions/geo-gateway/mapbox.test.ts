@@ -1,5 +1,5 @@
 // deno test --allow-net --allow-env supabase/functions/geo-gateway/mapbox.test.ts
-import { assertEquals, assertRejects, assert } from "https://deno.land/std@0.168.0/testing/asserts.ts";
+import { assertEquals, assertRejects, assert } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import { MapboxProvider } from "./providers/mapbox.ts";
 import { GeoProviderError } from "./providers/types.ts";
 import { encodePolyline } from "./polyline.ts";

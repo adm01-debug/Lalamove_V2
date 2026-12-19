@@ -1,8 +1,8 @@
 // Fórmula da assinatura HMAC da API da Lalamove (Doc Section 1).
 // Rodam in-memory (só WebCrypto local, sem rede). Executados no job
 // contract-tests do CI (etapa 282).
-import { assertEquals, assertNotEquals } from "https://deno.land/std@0.190.0/testing/asserts.ts";
-import { encode } from "https://deno.land/std@0.190.0/encoding/hex.ts";
+import { assertEquals, assertNotEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
+import { encodeHex } from "https://deno.land/std@0.224.0/encoding/hex.ts";
 import {
   authorizationHeader,
   bodyForSignature,
@@ -22,7 +22,7 @@ async function referencia(method: string, path: string, ts: string, body: string
     "raw", enc.encode(SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
   );
   const buf = await crypto.subtle.sign("HMAC", key, enc.encode(raw));
-  return new TextDecoder().decode(encode(new Uint8Array(buf)));
+  return encodeHex(new Uint8Array(buf));
 }
 
 Deno.test("[HMAC API] string canônica tem os 4 campos e o \\r\\n\\r\\n literal", () => {
