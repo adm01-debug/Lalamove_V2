@@ -1,9 +1,13 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 941,
- "arestas": 3195,
+ "nos": 942,
+ "arestas": 3478,
  "hubs": [
+  {
+   "arquivo": "src/lib/icones-lucide.tsx",
+   "importado_por": 288
+  },
   {
    "arquivo": "src/components/ui/button.tsx",
    "importado_por": 182
@@ -159,10 +163,6 @@
   {
    "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 15
-  },
-  {
-   "arquivo": "supabase/functions/_shared/phone.ts",
-   "importado_por": 15
   }
  ],
  "ciclos": {
@@ -218,6 +218,11 @@
    "importado_por": 41
   },
   {
+   "modulo": "lib",
+   "depende_de": 6,
+   "importado_por": 47
+  },
+  {
    "modulo": "pages",
    "depende_de": 50,
    "importado_por": 1
@@ -226,11 +231,6 @@
    "modulo": "components/ui",
    "depende_de": 5,
    "importado_por": 44
-  },
-  {
-   "modulo": "lib",
-   "depende_de": 6,
-   "importado_por": 41
   },
   {
    "modulo": "types",

@@ -21,7 +21,7 @@
    "src/services (10)"
   ],
   "testes": [
-   "co-localizado (__tests__) (273)",
+   "co-localizado (__tests__) (274)",
    "supabase/functions/<edge> (170)",
    "co-localizado (*.test) (73)"
   ],
@@ -49,7 +49,7 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (80%)",
+  "componentes": "PascalCase (79%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (78%)",
   "edge_functions": "kebab-case (100%)",
@@ -57,11 +57,12 @@
  },
  "barrels_index": 5,
  "extensao_componentes": [
-  ".tsx (339)"
+  ".tsx (340)"
  ],
  "alias_imports": {
   "(raiz)": {
-   "@/": "src/"
+   "@/": "src/",
+   "lucide-react": "src/lib/icones-lucide.tsx"
   }
  },
  "commits": {
@@ -81,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(a11y): marca icone decorativo do lucide com aria-hidden (item 218) (#1650)",
    "feat(zapp): envia localizacao, contato e escolha e le mensagem e saude no canal (itens 518/529/530/690/534) (#1649)",
    "feat(zapp): header X-Api-Version enviado, aceito e travado no contrato (item 689) (#1588)",
    "ci(workflows): liga os guardas offline e o KPI semanal do Actions (item 870) (#1582)",
-   "ci(deno): contract-tests roda cada teste uma vez e no Deno 2 (item 875) (#1577)",
-   "chore(ci): o check tipos x banco passa a rodar no workflow de contexto (item 785) (#1408)"
+   "ci(deno): contract-tests roda cada teste uma vez e no Deno 2 (item 875) (#1577)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

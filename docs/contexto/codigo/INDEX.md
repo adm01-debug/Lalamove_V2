@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `c1f6fe912ab07c78ec325dd2ef23abfe5062ca54` (2026-12-19T10:23:44-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `00f620819065e54d1871c135e1639bc159ab27f7` (2026-12-19T10:48:08-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1412), SQL (362), Markdown (157), JavaScript (151), JSON (54), YAML (15), Shell (10), Python (7)
+- linguagens: TypeScript (1415), SQL (362), Markdown (157), JavaScript (151), JSON (54), YAML (15), Shell (10), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,21 +35,21 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2230 |
-| arquivos_codigo | 1562 |
-| linhas_codigo | 228683 |
+| arquivos_total | 2233 |
+| arquivos_codigo | 1564 |
+| linhas_codigo | 229203 |
 | rotas | 57 |
 | rotas_protegidas | 46 |
 | rotas_com_mfa | 17 |
 | itens_menu | 51 |
 | modulos | 57 |
-| componentes | 339 |
+| componentes | 340 |
 | hooks | 147 |
 | edge_functions | 39 |
 | tabelas | 101 |
 | migrations | 340 |
 | cron_jobs | 37 |
-| testes | 631 |
+| testes | 632 |
 | workflows | 10 |
 | scripts | 129 |
 | docs_md | 157 |
@@ -59,14 +59,14 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (205), src/pages (129), src/hooks (4)
 - hooks: src/hooks (114), src/components (27), src/pages (4)
 - servicos_logica: src/lib (73), src/integrations (22), src/services (10)
-- testes: co-localizado (__tests__) (273), supabase/functions/<edge> (170), co-localizado (*.test) (73)
+- testes: co-localizado (__tests__) (274), supabase/functions/<edge> (170), co-localizado (*.test) (73)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (43), scripts/legacy (21), scripts/db-audit (20)
 - rotas: src/App.tsx
 - menu: src/components/layout/AppLayout.tsx, src/components/layout/MobileBottomNav.tsx, src/components/layout/sidebar-config.ts, src/lib/shortcuts.ts, src/routes/route-config.ts
 - docs: docs (42), (raiz) (5), .github (1)
-- nomenclatura: {"componentes":"PascalCase (80%)","hooks":"use + PascalCase","servicos":"camelCase (78%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (95%)"}
+- nomenclatura: {"componentes":"PascalCase (79%)","hooks":"use + PascalCase","servicos":"camelCase (78%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (95%)"}
 - instruções para agentes no repo: .hermes.md, AGENTS.md, CLAUDE.md, docs/agentes/banco.md, docs/agentes/deploy.md, docs/agentes/github-ci.md, docs/agentes/incidentes.md, docs/agentes/lalamove-api.md, docs/agentes/mapa-repo.md, docs/agentes/mensageria.md, docs/agentes/navegacao.md, docs/agentes/pendencias-dono.md
 
 ## Módulos (menu → domínio)
@@ -85,7 +85,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | hooks | 0 | 0 | 117 | 290 | 22 | 58 |
 | hooks/advancedReports | 0 | 0 | 5 | 3 | 1 | 2 |
 | integrations/supabase | 0 | 0 | 21 | 0 | 0 | 0 |
-| lib | 0 | 0 | 73 | 12 | 5 | 2 |
+| lib | 0 | 0 | 74 | 12 | 5 | 2 |
 | pages | 46 | 53 | 55 | 273 | 21 | 58 |
 | pages/advancedReports | 0 | 0 | 8 | 5 | 2 | 3 |
 | pages/alert-configurations | 0 | 0 | 8 | 8 | 1 | 1 |
@@ -320,7 +320,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - tabelas_com_drift_migration_vs_types: 0
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 0
-- componentes_com_nome_duplicado: 5 — ex.: LiveIndicator, OrderCard, QuickActionsPanel
+- componentes_com_nome_duplicado: 7 — ex.: Command, LiveIndicator, OrderCard
 - scripts_orfaos: 13 — ex.: scripts/fix_corrupted_imports.py, scripts/fix_logs.py, scripts/legacy/add-security-manage.ts
 - scripts_soltos_na_raiz: 8 — ex.: scripts/backup.sh, scripts/fix_corrupted_imports.py, scripts/fix_logs.py
 - env_usadas_nao_declaradas: 4 — ex.: DEV, PROD, VITE_GOOGLE_MAPS_BROWSER_KEY
@@ -328,25 +328,25 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14560 nós · 33529 arestas · 1005 comunidades · grafo do commit `c1f6fe91`
-- comunidades maiores: cn (293), react (228), lucide-react (201), card.tsx (200), vitest (173), App.tsx (161), jsonResponse (142), ref_node_fs (122), NewOrderDialog (118), Sidebar.tsx (113), contract.ts (106), job-worker/index.ts (103)
+- 14763 nós · 33736 arestas · 979 comunidades · grafo do commit `00f62081`
+- comunidades maiores: lucide-react (216), cn (206), icones-lucide.tsx (197), vitest (195), contract.ts (174), @tanstack/react-query (173), react (167), EvaluationsPage.tsx (141), App.tsx (128), ref_node_fs (126), ref_node_url (122), DashboardRedesigned.tsx (119)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (178)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (179)
 - inventario/estado/rotas.json (43)
 - supabase/functions/lalamove-api/index.ts (21)
 - supabase/migrations-ledger.txt (21)
-- src/components/layout/AppLayout.tsx (13)
-- src/components/layout/Sidebar.tsx (12)
-- src/components/layout/Header.tsx (11)
-- src/components/layout/MobileBottomNav.tsx (11)
-- src/components/ui/smart-breadcrumbs.tsx (11)
+- src/components/layout/AppLayout.tsx (14)
+- src/components/layout/Sidebar.tsx (13)
+- src/components/layout/Header.tsx (12)
+- src/components/layout/MobileBottomNav.tsx (12)
+- src/components/ui/smart-breadcrumbs.tsx (12)
 - docs/agentes/github-ci.md (10)
+- src/components/layout/MobileSidebar.tsx (10)
 - src/routes/route-config.ts (10)
 - supabase/functions/lalamove-uapi/index.ts (10)
 - .github/workflows/ci.yml (9)
-- src/components/layout/MobileSidebar.tsx (9)
 - docs/ci/MATRIZ_EDGE_TABELA.md (8)
 
 ## Workflows
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-19 `00f6208` fix(a11y): marca icone decorativo do lucide com aria-hidden (item 218) (#1650)
 - 2026-12-19 `c1f6fe9` feat(zapp): envia localizacao, contato e escolha e le mensagem e saude no canal (itens 518/529/530/690/534) (#1649)
 - 2026-12-19 `37608f5` feat(zapp): header X-Api-Version enviado, aceito e travado no contrato (item 689) (#1588)
 - 2026-12-19 `d8276c0` ci(workflows): liga os guardas offline e o KPI semanal do Actions (item 870) (#1582)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-19 `cafbb78` test(e2e): cobre sincronia entre duas abas (item 660) (#1628)
 - 2026-12-19 `6a495cf` docs(item 32): fecha tombstones de migrations com evidencia local e do ledger (#1627)
 - 2026-12-19 `c8bd428` docs(cron): CRON_JOBS.md reflete os 28 jobs reais de producao (item 53) (#1626)
-- 2026-12-19 `1a7bb5e` docs(msg): registra inventario de telefones de motorista em producao (item 516) (#1625)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

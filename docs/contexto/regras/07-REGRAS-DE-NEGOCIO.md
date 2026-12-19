@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c1f6fe912a` · branch `main` · 2026-12-19 13:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `00f6208190` · branch `main` · 2026-12-19 13:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2541,7 +2541,7 @@ _nenhum item encontrado_
 | : return Bell;     case  | `src/components/CommandPaletteEnhanced.tsx` |
 |  className= | `src/components/RouteLoadingGuard.tsx` |
 |                  className= | `src/components/admin/telemetry/ContractVersionUsagePanel.tsx` |
-| >           <AlertCircle className= | `src/components/auth/ProtectedRoute.tsx` |
+| >           <AlertCircle aria-hidden= | `src/components/auth/ProtectedRoute.tsx` |
 | Nao foi possivel ler o CSV | `src/components/contacts/ImportContactsDialog.tsx` |
 | Nenhum pedido selecionado possui contato de fornecedor. | `src/components/dashboard/BatchActionsToolbar.tsx` |
 | Nenhum pedido selecionado tem link de rastreamento oficial. | `src/components/dashboard/BatchActionsToolbar.tsx` |
@@ -2716,6 +2716,7 @@ _nenhum item encontrado_
 | `granted` | `src/hooks/usePushNotifications.ts` |
 | `role` | `src/hooks/useRole.ts` |
 | `granted` | `src/hooks/useSecurityPushNotifications.ts` |
+| `null` | `src/lib/icones-lucide.tsx` |
 | `admin` | `src/lib/roles.ts` |
 | `role` | `src/lib/roles.ts` |
 | `admin` | `src/pages/DriversPage.tsx` |
@@ -2744,7 +2745,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql` |
 
-## K. Testes como especificação (4291 testes em 531 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4298 testes em 532 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2913,6 +2914,7 @@ _nenhum item encontrado_
 | `supabase/functions/send-notification/escalation.test.ts` | 9 | isServiceRoleCaller: token de service_role entra · isServiceRoleCaller: usuario comum autenticado nao entra · isServiceRoleCaller: token ilegivel e header ausente devolvem false · escalacaoAutorizada: service_role pedindo escalacao passa … |
 | `supabase/functions/send-notification/fallback.test.ts` | 9 | bitrix24 nao e aceito como canal de fallback · canais que o dispatch conhece continuam aceitos · a lista cobre exatamente os cases do switch de dispatch · o laco de fallback recusa antes de chamar dispatch e registra o motivo … |
 | `supabase/functions/send-notification/quiet-hours-payload.test.ts` | 9 | chamador comum perde recipients do corpo e do metadata · service_role mantem os destinatarios ad-hoc · nao muta os objetos de entrada · metadata ausente nao explode … |
+| `src/__tests__/a11y-estatica.test.ts` | 8 | etapas 129/130/131 - guardas de acessibilidade estatica · nenhum tabIndex positivo em src · nenhum autoFocus em src (etapa 116: foco programatico via useFocusOnMount) · toda <img> tem alt, inclusive multilinha … |
 | `src/components/map/__tests__/OrderTrackingMap.test.tsx` | 8 | OrderTrackingMap (etapa 58) · mostra aviso quando o token do Mapbox não está disponível · expõe a região com rótulo acessível quando há token · não quebra sem coordenadas nem rota … |
 | `src/components/map/__tests__/mapA11yNames.test.tsx` | 8 | etapa 82 — aria-label dos controles de mapa vem do i18n · MapHistoryPanel: botão fechar usa map.actions.closeHistory · MapHistoryPanel: em inglês o aria-label muda de idioma · MapHUD: as três ações expõem nome acessível traduzido … |
 | `src/components/map/hooks/__tests__/useGoogleMapsLoader.test.ts` | 8 | useGoogleMapsLoader · reporta não configurado quando falta a chave do conector · respeita a chave injetada via env do conector · resolve imediatamente quando window.google já existe … |
@@ -2941,7 +2943,6 @@ _nenhum item encontrado_
 | `supabase/functions/web-vitals/payload.test.ts` | 8 | normalizarPagina remove query string e fragmento · normalizarPagina prefixa barra e trata vazio · normalizarPagina limita o tamanho · linhaDaMetrica mapeia campo a campo … |
 | `scripts/db-audit/catalog-from-types.test.mjs` | 7 | catalogoDeTypes le tabelas, views, funcoes e enums do schema public · catalogoDeTypes para no export const Constants (nao reabre Enums) · catalogoDeTypes ignora campos internos (Row/Args/Returns) como objetos · catalogoDeTypes devolve a forma esperada pelo supabase-usage-guard … |
 | `scripts/db-audit/psql-safe.test.mjs` | 7 | forwards flags/args to psql without the connection string in argv · propagates psql stdin (heredoc), stdout and stderr, and its exit code · propagates a non-zero psql exit code unchanged · derives PGHOST/PGPORT/PGUSER/PGDATABASE/PGPASSFILE from DESTINO_URL and never leaks DESTINO_URL to the child … |
-| `src/__tests__/a11y-estatica.test.ts` | 7 | etapas 129/130/131 - guardas de acessibilidade estatica · nenhum tabIndex positivo em src · nenhum autoFocus em src (etapa 116: foco programatico via useFocusOnMount) · toda <img> tem alt, inclusive multilinha … |
 | `src/__tests__/a11y-landmarks.test.ts` | 7 | skip-link e landmarks (etapa 126) · existe skip-link apontando para o conteudo principal · o conteudo principal tem landmark com id alvo do skip-link · UX-102: o teclado tambem pula direto para o menu e para a busca … |
 | `src/__tests__/appRoutesSuspense.test.ts` | 7 | App.tsx — toda rota lazy tem Suspense (M-101) · a rota catch-all envolve NotFound no SuspenseWrapper · nenhuma rota do arquivo monta um componente lazy sem SuspenseWrapper · App.tsx — boundary por rota dentro do SuspenseWrapper (etapa 175) … |
 | `src/components/dashboard/batchWhatsApp.test.ts` | 7 | A-FE-06: envio em lote do WhatsApp · nunca usa o telefone do cliente no lugar do fornecedor · manda so para quem tem contato de fornecedor · contato em branco conta como ausente … |
@@ -3010,6 +3011,7 @@ _nenhum item encontrado_
 | `src/lib/urgency.test.tsx` | 6 | fila de aprovações — escala de urgência única · $minutos min → nível $nivel · limiares são exatamente 5, 15 e 30 minutos · $minutos min: contador e indicador concordam … |
 | `src/lib/userPreferences.test.ts` | 6 | preferencias do usuario no servidor (etapa 154) · descarta modo de tema invalido vindo do banco · mantem idioma suportado e ignora idioma desconhecido · preserva chave desconhecida, para outra tela nao perder o ajuste … |
 | `src/lib/__tests__/filterValidSpecialRequests.test.ts` | 6 | filterValidSpecialRequests · remove special request restrito a outra cidade quando o serviço continua válido na nova praça · mantém o special request quando a cidade nova ainda está na lista de restrição · mantém special requests sem restrição de cidade … |
+| `src/lib/__tests__/icones-lucide.test.tsx` | 6 | icones do lucide-react - decorativos por padrao (item 218) · icone sem rotulo sai como aria-hidden · icone com aria-label continua exposto ao leitor de tela · icone com role proprio nao e escondido … |
 | `src/lib/__tests__/postMessage.test.ts` | 6 | isTrustedBitrix24Origin · aceita a origem da própria página · aceita a origem do Supabase (callback da edge function) · rejeita origem desconhecida (XSS por postMessage) … |
 | `src/pages/__tests__/DriversPage.bulk.test.tsx` | 6 | DriversPage — acao em massa · marcar todos seleciona os dois e mostra a barra de acoes · aprovar em massa chama a mutation uma vez por motorista · desfazer devolve cada motorista ao estado anterior (etapa 152) … |
 | `src/pages/drivers/__tests__/driverStats.test.ts` | 6 | buildDriverStats (item 732) · conta cada status sem somar BLACKLIST em aprovados · conta como recente apenas quem foi cadastrado nos ultimos 30 dias · nao inventa recente quando a data e invalida e lida com lista vazia … |
@@ -3047,8 +3049,7 @@ _nenhum item encontrado_
 | `src/components/layout/__tests__/MobileSidebar.teclado.test.tsx` | 5 | UX-114 — teclado na gaveta mobile · seta para baixo leva do primeiro ao segundo item focável · seta para cima volta do segundo para o primeiro · End vai para o último item e Home volta para o primeiro … |
 | `src/components/layout/__tests__/Sidebar.persistencia.test.tsx` | 5 | Sidebar — estado do menu persistido (itens 621 e 622) · reabre com o menu recolhido quando o usuario recolheu antes de recarregar · grava o recolhimento ao alternar o menu · no tablet (768–1023px) o menu nasce recolhido e expandir grava a escolha do tablet … |
 | `src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts` | 5 | UX-087: retorno visual de clique nos itens de navegacao · %s tem active:scale no link do item e respeita motion-reduce · as migalhas tambem afundam no clique · UX-088: h1 sem gradiente e legivel em alto contraste … |
-| `src/components/layout/__tests__/navigation-a11y.test.tsx` | 5 | acessibilidade da navegacao (UX-115) · menu lateral: item ativo marcado com aria-current e categoria alterna aria-expanded · barra inferior: uma unica rota marcada e o botao Mais anuncia aberto/fechado · gaveta mobile: item da rota atual tem aria-current e categorias anunciam estado … |
-| … +231 linhas — lista completa em `context.json` | | |
+| … +232 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -9,6 +9,7 @@
   "scripts/ai-context/cenarios.mjs": [
    "src/components/auth/ProtectedRoute.tsx",
    "src/components/layout/AppLayout.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/types/index.ts"
   ],
   "scripts/ci/actions-kpi.mjs": [
@@ -151,10 +152,12 @@
    "src/components/ui/command.tsx",
    "src/hooks/navegacao.ts",
    "src/hooks/useCommandPaletteSearch.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ErrorBoundary.tsx": [
    "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/services/errorMonitoring.ts",
    "src/utils/logger.ts"
   ],
@@ -162,12 +165,14 @@
    "src/components/ui/button.tsx",
    "src/components/ui/page-loader.tsx",
    "src/hooks/navegacao.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/voltaNavegacao.ts",
    "src/routes/route-config.ts"
   ],
   "src/components/admin/telemetry/ContractVersionMonthlyTrend.tsx": [
    "src/components/ui/skeleton.tsx",
-   "src/hooks/useContractVersionUsageMonthly.ts"
+   "src/hooks/useContractVersionUsageMonthly.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/admin/telemetry/ContractVersionUsagePanel.tsx": [
    "src/components/admin/telemetry/ContractVersionMonthlyTrend.tsx",
@@ -178,6 +183,7 @@
    "src/hooks/useContractV1SunsetReadiness.ts",
    "src/hooks/useContractVersionUsage.ts",
    "src/lib/format.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/admin/telemetry/TelemetryCharts.tsx": [
@@ -194,16 +200,19 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/types/index.ts"
   ],
   "src/components/alerts/AlertsHeader.tsx": [
    "src/components/notifications/NotificationPreferences.tsx",
    "src/components/ui/button.tsx",
-   "src/components/ui/data-refresh-indicator.tsx"
+   "src/components/ui/data-refresh-indicator.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/alerts/AlertsStatsCards.tsx": [
    "src/components/ui/card.tsx",
    "src/hooks/useAlertsUrlState.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/alerts/PredictiveAlerts.tsx": [
@@ -214,6 +223,7 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/usePredictiveAnalysis.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/indicadorDeRisco.ts",
    "src/lib/utils.ts"
   ],
@@ -221,6 +231,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/collapsible.tsx",
    "src/hooks/useAlertGrouping.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/alerts/alertsAdvanced/AlertListItem.tsx": [
@@ -229,6 +240,7 @@
    "src/components/ui/checkbox.tsx",
    "src/components/ui/truncate-text.tsx",
    "src/hooks/useAlertGrouping.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/types/index.ts"
   ],
@@ -236,12 +248,14 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/hooks/useAlertGrouping.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/alerts/alertsAdvanced/BulkActionsBar.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/checkbox.tsx"
+   "src/components/ui/checkbox.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/approvals/SwipeableApprovalCard.tsx": [
    "src/components/approvals/UrgencyIndicator.tsx",
@@ -250,6 +264,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/use-mobile.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/riskLevel.ts",
    "src/lib/utils.ts",
    "src/types/index.ts"
@@ -257,11 +272,13 @@
   "src/components/approvals/UrgencyIndicator.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/urgency.ts",
    "src/lib/utils.ts",
    "src/utils/timeUtils.ts"
   ],
   "src/components/approvals/WaitingTimeCounter.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/urgency.ts",
    "src/lib/utils.ts",
    "src/utils/timeUtils.ts"
@@ -274,7 +291,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/hooks/useFocusOnMount.ts",
-   "src/hooks/useMFA.ts"
+   "src/hooks/useMFA.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/auth/MFASettings.tsx": [
    "src/components/auth/MFAEnroll.tsx",
@@ -282,18 +300,21 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/hooks/useMFA.ts"
+   "src/hooks/useMFA.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/auth/MFAVerify.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/hooks/useFocusOnMount.ts",
-   "src/hooks/useMFA.ts"
+   "src/hooks/useMFA.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/auth/PasskeyLoginButton.tsx": [
    "src/components/ui/button.tsx",
-   "src/hooks/useWebAuthn.ts"
+   "src/hooks/useWebAuthn.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/auth/PasskeySettings.tsx": [
    "src/components/ui/alert-dialog.tsx",
@@ -302,19 +323,23 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/hooks/useFocusOnMount.ts",
-   "src/hooks/useWebAuthn.ts"
+   "src/hooks/useWebAuthn.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/auth/PasswordStrengthIndicator.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/auth/PermissionGate.tsx": [
-   "src/hooks/usePermissions.ts"
+   "src/hooks/usePermissions.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/auth/ProtectedRoute.tsx": [
    "src/components/ui/button.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useMFA.ts",
    "src/hooks/usePermissions.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/roles.ts"
   ],
   "src/components/contacts/ImportContactsDialog.tsx": [
@@ -325,6 +350,7 @@
    "src/components/ui/progress.tsx",
    "src/hooks/useContacts.ts",
    "src/lib/edge-error.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/phone.ts"
   ],
   "src/components/dashboard/AIRouteChatbot.tsx": [
@@ -335,10 +361,12 @@
    "src/hooks/useFeatureFlags.ts",
    "src/hooks/usePermissions.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/AlertActionCard.tsx": [
    "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/AlertsPanel.tsx": [
@@ -346,6 +374,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/swipeable-list.tsx",
    "src/hooks/use-mobile.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/types/index.ts"
   ],
@@ -355,6 +384,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/swipeable-list.tsx",
    "src/hooks/use-mobile.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/riskLevel.ts",
    "src/lib/utils.ts",
    "src/types/index.ts"
@@ -364,18 +394,21 @@
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
    "src/lib/html.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/phone.ts",
    "src/types/index.ts"
   ],
   "src/components/dashboard/CardBoundary.tsx": [
    "src/components/ErrorBoundary.tsx",
    "src/components/ui/button.tsx",
-   "src/components/ui/skeleton.tsx"
+   "src/components/ui/skeleton.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/dashboard/DashboardHeroSection.tsx": [
    "src/components/dashboard/DashboardQuickActions.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/sparkline.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/types/index.ts"
   ],
@@ -383,6 +416,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/micro-interactions.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/DashboardSkeleton.tsx": [
@@ -392,12 +426,14 @@
    "src/components/map/LiveMap.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/MetricCard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/sparkline.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/OrdersTable.tsx": [
@@ -407,7 +443,8 @@
    "src/components/dashboard/ordersTable/config.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
-   "src/hooks/use-mobile.tsx"
+   "src/hooks/use-mobile.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/dashboard/RiskScoreGauge.tsx": [
    "src/lib/riskLevel.ts",
@@ -417,7 +454,8 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/hooks/useLalamove.ts"
+   "src/hooks/useLalamove.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/dashboard/batchWhatsApp.ts": [
    "src/types/index.ts"
@@ -428,6 +466,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/checkbox.tsx",
    "src/lib/format.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/linksPedido.ts",
    "src/lib/utils.ts",
    "src/types/index.ts"
@@ -436,6 +475,7 @@
    "src/components/dashboard/ordersTable/config.ts",
    "src/components/ui/badge.tsx",
    "src/lib/format.ts",
+   "src/lib/icones-lucide.tsx",
    "src/types/index.ts"
   ],
   "src/components/dashboard/ordersTable/OrdersTableDesktop.tsx": [
@@ -447,6 +487,7 @@
    "src/components/ui/hover-preview.tsx",
    "src/components/ui/tooltip.tsx",
    "src/lib/format.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/linksPedido.ts",
    "src/lib/utils.ts",
    "src/types/index.ts"
@@ -463,6 +504,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/slider.tsx",
    "src/components/ui/switch.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/drivers/BulkActions.tsx": [
@@ -471,6 +513,7 @@
    "src/components/ui/checkbox.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/textarea.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/drivers/DriverProfileModal.tsx": [
@@ -481,6 +524,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useDrivers.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/types/index.ts"
   ],
@@ -492,6 +536,7 @@
    "src/hooks/useDriverEvaluations.ts",
    "src/hooks/useDrivers.ts",
    "src/hooks/useIncidents.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/toneClasses.ts",
    "src/lib/utils.ts",
    "src/pages/incidents/incidentLabels.ts"
@@ -502,6 +547,7 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useCronJobsHealth.ts",
    "src/lib/format.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/import/ImportWizard.tsx": [
@@ -523,6 +569,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useLalamoveUapi.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/uapiErrors.ts",
    "src/lib/uapiFormat.ts"
   ],
@@ -538,6 +585,7 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/useLalamoveUapi.ts",
    "src/hooks/usePermissions.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/uapiErrors.ts"
   ],
   "src/components/lalamove/UapiImportHistoricoCard.tsx": [
@@ -546,7 +594,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
-   "src/hooks/useUAPIImport.ts"
+   "src/hooks/useUAPIImport.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/lalamove/UapiOrderHistoryPanel.tsx": [
    "src/components/lalamove/UapiSessionRequired.tsx",
@@ -557,15 +606,18 @@
    "src/components/ui/data-error-banner.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useLalamoveUapi.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/uapiErrors.ts",
    "src/lib/uapiFormat.ts"
   ],
   "src/components/lalamove/UapiSessionRequired.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/uapiErrors.ts"
   ],
   "src/components/lalamove/UapiSnapshotBadge.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/uapiSnapshot.ts",
    "src/lib/utils.ts"
   ],
@@ -579,6 +631,7 @@
    "src/hooks/useLalamoveUapi.ts",
    "src/lib/exportExcel.ts",
    "src/lib/exportUtils.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/uapiErrors.ts",
    "src/lib/uapiFormat.ts",
    "src/lib/uapiStatement.ts"
@@ -587,10 +640,12 @@
    "src/components/ui/button.tsx",
    "src/components/ui/form-field.tsx",
    "src/components/ui/input.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/lalamove/UapiWriteQueueNotice.tsx": [
-   "src/hooks/useLalamoveUapi.ts"
+   "src/hooks/useLalamoveUapi.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/layout/AppLayout.tsx": [
    "src/components/layout/Header.tsx",
@@ -615,6 +670,7 @@
    "src/hooks/useRealtimeSubscriptions.ts",
    "src/hooks/useSincroniaEntreAbas.ts",
    "src/hooks/useVoltarComAtalho.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/roles.ts",
    "src/lib/shortcuts.ts",
    "src/lib/utils.ts",
@@ -632,7 +688,8 @@
    "src/components/ui/language-selector.tsx",
    "src/components/ui/smart-breadcrumbs.tsx",
    "src/hooks/use-mobile.tsx",
-   "src/hooks/useTheme.ts"
+   "src/hooks/useTheme.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/layout/HeaderActionsProvider.tsx": [
    "src/components/layout/header-actions-contexto.ts"
@@ -643,15 +700,18 @@
    "src/components/ui/button.tsx",
    "src/components/ui/popover.tsx",
    "src/components/ui/scroll-area.tsx",
-   "src/hooks/useActiveAlerts.ts"
+   "src/hooks/useActiveAlerts.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/layout/HeaderSearch.tsx": [
-   "src/components/layout/header/header-utils.ts"
+   "src/components/layout/header/header-utils.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/layout/HeaderUser.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/hooks/useAuth.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/user-display.ts"
   ],
   "src/components/layout/IndicadorItemAtivo.tsx": [
@@ -670,6 +730,7 @@
    "src/hooks/usePermissions.ts",
    "src/hooks/usePrefetch.ts",
    "src/hooks/useTransicaoDeRota.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/roles.ts",
    "src/lib/utils.ts",
    "src/lib/voltaNavegacao.ts",
@@ -690,6 +751,7 @@
    "src/hooks/usePermissions.ts",
    "src/hooks/useRealtimeSubscriptions.ts",
    "src/hooks/useSidebarCounts.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/roles.ts",
    "src/lib/uiChannel.ts",
    "src/lib/utils.ts",
@@ -697,6 +759,7 @@
   ],
   "src/components/layout/PageHeader.tsx": [
    "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/layout/RouteProgressBar.tsx": [
@@ -725,6 +788,7 @@
    "src/hooks/useRealtimeSubscriptions.ts",
    "src/hooks/useSidebarCounts.ts",
    "src/hooks/useTheme.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/roles.ts",
    "src/lib/uiChannel.ts",
    "src/lib/user-display.ts",
@@ -732,7 +796,11 @@
    "src/routes/route-config.ts"
   ],
   "src/components/layout/header-actions-contexto.ts": [
-   "src/components/ui/button.tsx"
+   "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx"
+  ],
+  "src/components/layout/header/header-utils.ts": [
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/layout/more-menu-items.ts": [
    "src/components/layout/sidebar-config.ts",
@@ -748,6 +816,7 @@
    "src/hooks/useTransicaoDeRota.ts"
   ],
   "src/components/layout/sidebar-config.ts": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/roles.ts"
   ],
   "src/components/layout/voltar-bloqueado.tsx": [
@@ -758,6 +827,7 @@
    "src/components/map/hooks/useMapboxToken.ts",
    "src/lib/format.ts",
    "src/lib/geo-gateway.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/map/Google3DCanvas.tsx": [
@@ -765,7 +835,8 @@
    "src/components/map/hooks/useTrackingData.ts",
    "src/components/map/types.ts",
    "src/components/ui/button.tsx",
-   "src/lib/geo-gateway.ts"
+   "src/lib/geo-gateway.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/map/GoogleMapsCanvas.tsx": [
    "src/components/map/googleLayers.ts",
@@ -775,7 +846,8 @@
    "src/components/map/markerFactories.ts",
    "src/components/map/types.ts",
    "src/lib/geo-gateway.ts",
-   "src/lib/html.ts"
+   "src/lib/html.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/map/LiveMap.tsx": [
    "src/components/map/MapHUD.tsx",
@@ -807,6 +879,7 @@
    "src/components/ui/tooltip.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/html.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/phone.ts",
    "src/utils/logger.ts"
   ],
@@ -814,7 +887,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/hooks/useTrackingHistory.ts",
-   "src/lib/format.ts"
+   "src/lib/format.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/map/MapLegend.tsx": [
    "src/components/map/types.ts",
@@ -826,20 +900,23 @@
    "src/components/ui/dropdown-menu.tsx",
    "src/hooks/useMapProviderPolicy.ts",
    "src/hooks/useMapSettings.ts",
-   "src/lib/html.ts"
+   "src/lib/html.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/map/MapSearchPanel.tsx": [
    "src/components/map/hooks/useTrackingData.ts",
    "src/components/map/types.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
-   "src/hooks/useFuseSearch.ts"
+   "src/hooks/useFuseSearch.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/map/MapSettingsPanel.tsx": [
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/slider.tsx",
-   "src/hooks/useMapSettings.ts"
+   "src/hooks/useMapSettings.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/map/OrderTrackingMap.tsx": [
    "src/components/map/googleLayers.ts",
@@ -889,7 +966,8 @@
    "src/utils/logger.ts"
   ],
   "src/components/map/liveMap/LiveMapControlBar.tsx": [
-   "src/components/ui/button.tsx"
+   "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/map/liveMap/LiveMapGoogleLayer.tsx": [
    "src/components/map/Google3DCanvas.tsx",
@@ -897,13 +975,21 @@
    "src/components/map/types.ts",
    "src/hooks/useMapSettings.ts"
   ],
+  "src/components/map/liveMap/LiveMapLoadingOverlay.tsx": [
+   "src/lib/icones-lucide.tsx"
+  ],
   "src/components/map/liveMap/LiveMapMetricsHud.tsx": [
-   "src/components/map/hooks/useTrackingData.ts"
+   "src/components/map/hooks/useTrackingData.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/map/liveMap/LiveMapOverlays.tsx": [
    "src/components/map/MapHistoryPanel.tsx",
    "src/components/map/MapProviderSelector.tsx",
-   "src/components/ui/button.tsx"
+   "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx"
+  ],
+  "src/components/map/liveMap/LiveMapRasterWarning.tsx": [
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/map/liveMap/useLiveMapHandlers.ts": [
    "src/components/map/hooks/useTrackingData.ts",
@@ -964,13 +1050,15 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/usePushNotifications.ts",
    "src/hooks/useSoundSettings.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/notifications/PushNotificationSettings.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/hooks/useSecurityPushNotifications.ts"
+   "src/hooks/useSecurityPushNotifications.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/notifications/SoundSettingsPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -982,8 +1070,12 @@
    "src/components/ui/switch.tsx",
    "src/hooks/usePushNotifications.ts",
    "src/hooks/useSoundSettings.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/utils/alertSounds.ts"
+  ],
+  "src/components/notifications/notificationTypes.ts": [
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/notifications/quietHours.ts": [
    "src/utils/logger.ts"
@@ -1001,6 +1093,7 @@
    "src/hooks/useExternalData.ts",
    "src/hooks/useGeoSearch.ts",
    "src/hooks/useMapbox.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/orders/CepQuickFill.tsx": [
@@ -1008,6 +1101,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/lib/cep.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/masks.ts"
   ],
   "src/components/orders/ContactPicker.tsx": [
@@ -1016,6 +1110,7 @@
    "src/components/ui/popover.tsx",
    "src/hooks/useContacts.ts",
    "src/hooks/useListaProgressiva.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/masks.ts"
   ],
   "src/components/orders/DialogSkeleton.tsx": [
@@ -1027,7 +1122,8 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/edge-error.ts"
+   "src/lib/edge-error.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/ImportCSVDialog.tsx": [
    "src/components/import/ImportWizard.tsx",
@@ -1035,7 +1131,8 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/progress.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/NewOrderDialog.tsx": [
    "src/components/layout/voltar-bloqueado-contexto.ts",
@@ -1046,7 +1143,8 @@
    "src/components/ui/confirmar-descarte.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/stepper.tsx",
-   "src/hooks/useDirtyTracker.ts"
+   "src/hooks/useDirtyTracker.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/OrderDetailModal.tsx": [
    "src/components/orders/orderDetail/CommunicationSection.tsx",
@@ -1071,12 +1169,14 @@
    "src/components/ui/data-error-banner.tsx",
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/orders/StatusTimeline.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/data-error-banner.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/lalamoveTimeline.ts",
    "src/lib/utils.ts",
    "src/types/lalamove.ts"
@@ -1087,13 +1187,15 @@
    "src/components/ui/checkbox.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
-   "src/components/ui/select.tsx"
+   "src/components/ui/select.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/newOrder/ConfirmacaoNoMapa.tsx": [
    "src/components/map/StaticMapImage.tsx",
    "src/components/ui/badge.tsx",
    "src/hooks/useGeo.ts",
    "src/hooks/useGeoSearch.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/orders/newOrder/GuardianSection.tsx": [
@@ -1103,6 +1205,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/orders/newOrder/NewOrderFormView.tsx": [
@@ -1118,14 +1221,16 @@
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
-   "src/components/ui/progress.tsx"
+   "src/components/ui/progress.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/newOrder/QuotedStep.tsx": [
    "src/components/orders/newOrder/tipos.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/hooks/useQuotationExpiry.ts",
-   "src/lib/format.ts"
+   "src/lib/format.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/newOrder/RecipientSection.tsx": [
    "src/components/orders/AddressAutocomplete.tsx",
@@ -1138,6 +1243,7 @@
    "src/components/ui/label.tsx",
    "src/hooks/useContacts.ts",
    "src/hooks/useGeoSearch.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/masks.ts"
   ],
   "src/components/orders/newOrder/RouteVehicleSection.tsx": [
@@ -1145,6 +1251,7 @@
    "src/components/orders/newOrder/tipos.ts",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/lalamoveCatalog.ts",
    "src/types/lalamove.ts"
   ],
@@ -1165,6 +1272,7 @@
    "src/components/ui/label.tsx",
    "src/hooks/useContacts.ts",
    "src/hooks/useGeoSearch.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/masks.ts"
   ],
   "src/components/orders/newOrder/SpecialRequestsSection.tsx": [
@@ -1223,13 +1331,15 @@
   "src/components/orders/orderDetail/CancelOrderBox.tsx": [
    "src/components/orders/orderDetail/useOrderActionsController.ts",
    "src/components/ui/button.tsx",
-   "src/components/ui/select.tsx"
+   "src/components/ui/select.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/orderDetail/ChangeDriverBox.tsx": [
    "src/components/orders/orderDetail/useOrderActionsController.ts",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/select.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/lalamoveReasons.ts"
   ],
   "src/components/orders/orderDetail/CommunicationSection.tsx": [
@@ -1239,16 +1349,19 @@
    "src/components/orders/orderDetail/tipos.ts",
    "src/components/ui/badge.tsx",
    "src/hooks/useOrderMessages.ts",
-   "src/lib/format.ts"
+   "src/lib/format.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/orderDetail/DeliveryCodesSection.tsx": [
    "src/components/orders/orderDetail/tipos.ts",
    "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx"
+   "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/orderDetail/DeliveryProofsSection.tsx": [
    "src/components/orders/orderDetail/tipos.ts",
-   "src/components/ui/badge.tsx"
+   "src/components/ui/badge.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/orderDetail/DriverSection.tsx": [
    "src/components/dashboard/RiskScoreGauge.tsx",
@@ -1256,28 +1369,33 @@
    "src/components/orders/orderDetail/useDriverEvaluation.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/phone.ts"
   ],
   "src/components/orders/orderDetail/EditOrderBox.tsx": [
    "src/components/orders/orderDetail/useOrderActionsController.ts",
    "src/components/ui/button.tsx",
-   "src/components/ui/input.tsx"
+   "src/components/ui/input.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/orderDetail/FleetActionsBox.tsx": [
    "src/components/orders/orderDetail/useOrderActionsController.ts",
    "src/components/ui/alert-dialog.tsx",
-   "src/components/ui/button.tsx"
+   "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/orderDetail/GuardianIntelligenceSection.tsx": [
    "src/components/orders/orderDetail/tipos.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/phone.ts"
   ],
   "src/components/orders/orderDetail/ManualMessageComposer.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/textarea.tsx",
-   "src/hooks/useSendManualMessage.ts"
+   "src/hooks/useSendManualMessage.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/orderDetail/OrderActions.tsx": [
    "src/components/orders/orderDetail/CancelOrderBox.tsx",
@@ -1287,6 +1405,7 @@
    "src/components/orders/orderDetail/PriorityFeeBox.tsx",
    "src/components/orders/orderDetail/useOrderActionsController.ts",
    "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/types/index.ts"
   ],
   "src/components/orders/orderDetail/OrderAiAnalysisBox.tsx": [
@@ -1294,38 +1413,45 @@
    "src/components/ui/button.tsx",
    "src/hooks/useFeatureFlags.ts",
    "src/hooks/usePermissions.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/orderDetail/OrderDetailHeader.tsx": [
    "src/components/orders/orderDetail/constantes.ts",
    "src/components/orders/orderDetail/tipos.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
-   "src/components/ui/dialog.tsx"
+   "src/components/ui/dialog.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/orderDetail/OrderFactsCard.tsx": [
    "src/components/orders/orderDetail/tipos.ts",
    "src/components/ui/badge.tsx",
-   "src/lib/format.ts"
+   "src/lib/format.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/orderDetail/OrderSummarySection.tsx": [
-   "src/components/orders/orderDetail/tipos.ts"
+   "src/components/orders/orderDetail/tipos.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/orderDetail/PriorityFeeBox.tsx": [
    "src/components/orders/orderDetail/useOrderActionsController.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/money.ts"
   ],
   "src/components/orders/orderDetail/RouteSection.tsx": [
    "src/components/map/OrderTrackingMap.tsx",
    "src/components/orders/orderDetail/tipos.ts",
-   "src/components/ui/button.tsx"
+   "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/orderDetail/TrackingSection.tsx": [
    "src/components/orders/OrderGeoEvents.tsx",
    "src/components/orders/StatusTimeline.tsx",
-   "src/components/orders/orderDetail/tipos.ts"
+   "src/components/orders/orderDetail/tipos.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/orderDetail/aguardandoOperador.ts": [
    "src/hooks/useOrderMessages.ts"
@@ -1364,12 +1490,14 @@
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useWebVitalsSummary.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/utils/webVitals.ts"
   ],
   "src/components/pwa/OfflineIndicator.tsx": [
    "src/components/ui/button.tsx",
    "src/hooks/useServiceWorker.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/accessible-card.tsx": [
@@ -1377,12 +1505,14 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/accordion.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/activity-timeline.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/timeline-item.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/alert-dialog.tsx": [
@@ -1401,6 +1531,7 @@
    "src/components/ui/tooltip.tsx",
    "src/hooks/navegacao.ts",
    "src/hooks/useVoltarComAtalho.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/lib/voltaNavegacao.ts",
    "src/routes/route-config.ts"
@@ -1409,19 +1540,23 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/breadcrumb-config.ts": [
+   "src/lib/icones-lucide.tsx",
    "src/routes/route-config.ts"
   ],
   "src/components/ui/button.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/card.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/ui/checkbox.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/command.tsx": [
    "src/components/ui/dialog.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/confirmar-descarte.tsx": [
@@ -1429,11 +1564,13 @@
   ],
   "src/components/ui/contextual-hints.tsx": [
    "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/data-error-banner.tsx": [
    "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx"
+   "src/components/ui/card.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/ui/data-refresh-indicator.tsx": [
    "src/components/ui/dataRefreshIndicator/CompactVariant.tsx",
@@ -1447,11 +1584,13 @@
   ],
   "src/components/ui/dataRefreshIndicator/CompactVariant.tsx": [
    "src/components/ui/badge.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/dataRefreshIndicator/FloatingVariant.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/progress.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/dataRefreshIndicator/FullVariant.tsx": [
@@ -1459,28 +1598,34 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/progress.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/dataRefreshIndicator/InlineVariant.tsx": [
    "src/components/ui/tooltip.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/dataRefreshIndicator/LiveIndicator.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/ui/dataRefreshIndicator/MinimalVariant.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/dataRefreshIndicator/SyncStatusBadge.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/dialog.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/drawer.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/ui/dropdown-menu.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/empty-state.tsx": [
@@ -1489,6 +1634,7 @@
   ],
   "src/components/ui/floating-action-button.tsx": [
    "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/form-field.tsx": [
@@ -1518,6 +1664,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/hooks/useFuseSearch.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/shortcuts.ts",
    "src/lib/utils.ts"
   ],
@@ -1533,6 +1680,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/i18n/index.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/micro-interactions.tsx": [
@@ -1548,6 +1696,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/page-loader.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/popover.tsx": [
@@ -1555,19 +1704,23 @@
   ],
   "src/components/ui/prediction-card.tsx": [
    "src/components/ui/badge.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/progress.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/ui/pull-to-refresh.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/motion.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/query-state.tsx": [
-   "src/components/ui/button.tsx"
+   "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/ui/radio-group.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/scroll-area.tsx": [
@@ -1577,16 +1730,19 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/input.tsx",
    "src/hooks/useFuseSearch.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/motion.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/select.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/separator.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/ui/sheet.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/skeleton.tsx": [
@@ -1603,6 +1759,7 @@
    "src/components/ui/tooltip.tsx",
    "src/hooks/usePermissions.ts",
    "src/hooks/useRouteMeta.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/roles.ts",
    "src/lib/utils.ts",
    "src/routes/route-config.ts"
@@ -1611,10 +1768,12 @@
    "src/hooks/useTheme.ts"
   ],
   "src/components/ui/sparkline.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/motion.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/stepper.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/swipeable-list.tsx": [
@@ -1637,6 +1796,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/motion.ts",
    "src/lib/utils.ts"
   ],
@@ -1654,6 +1814,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/undo-toast.tsx": [
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/webhooks/WebhookConfigPanel.tsx": [
@@ -1665,6 +1826,7 @@
    "src/hooks/usePermissions.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/edge-error.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/lalamoveWebhookUrl.ts",
    "src/lib/queryKeys.ts"
   ],
@@ -1677,6 +1839,7 @@
    "src/integrations/supabase/client.ts",
    "src/lib/edge-error.ts",
    "src/lib/exportUtils.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/hooks/advancedReports/fetchPerformance.ts": [
@@ -1720,6 +1883,7 @@
   ],
   "src/hooks/useAchievementsSystem.tsx": [
    "src/hooks/useAuth.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/reducedMotion.ts"
   ],
   "src/hooks/useActiveAlerts.ts": [
@@ -1748,6 +1912,7 @@
    "src/types/index.ts"
   ],
   "src/hooks/useAlertGrouping.ts": [
+   "src/lib/icones-lucide.tsx",
    "src/types/index.ts"
   ],
   "src/hooks/useAlertSettings.ts": [
@@ -1809,6 +1974,7 @@
    "src/hooks/usePermissions.ts",
    "src/hooks/useTheme.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/postgrest.ts",
    "src/lib/roles.ts",
    "src/utils/logger.ts"
@@ -1909,6 +2075,9 @@
   ],
   "src/hooks/useGeoSearch.ts": [
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useGlobalUndo.tsx": [
+   "src/lib/icones-lucide.tsx"
   ],
   "src/hooks/useIncidents.ts": [
    "src/integrations/supabase/client.ts",
@@ -2371,6 +2540,7 @@
    "src/components/ui/query-state.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useQueryTelemetry.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/utils/logger.ts"
   ],
@@ -2385,6 +2555,7 @@
    "src/lib/exportExcel.ts",
    "src/lib/exportUtils.ts",
    "src/lib/format.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/advancedReports/ReportsComparisonCard.tsx",
    "src/pages/advancedReports/ReportsCostTab.tsx",
    "src/pages/advancedReports/ReportsFilters.tsx",
@@ -2407,6 +2578,7 @@
    "src/hooks/useAlertConfigurations.ts",
    "src/hooks/useDirtyTracker.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/alert-configurations/AlertConfigCard.tsx",
    "src/pages/alert-configurations/separarDestinos.ts"
   ],
@@ -2428,6 +2600,7 @@
    "src/hooks/useAlertsUrlState.ts",
    "src/hooks/useHighlightParam.ts",
    "src/hooks/useOverlayParam.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/queryKeys.ts",
    "src/types/index.ts"
   ],
@@ -2442,6 +2615,7 @@
    "src/hooks/useSearchParamsState.ts",
    "src/lib/exportExcel.ts",
    "src/lib/exportUtils.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/toneClasses.ts"
   ],
   "src/pages/ApprovalsPage.tsx": [
@@ -2465,6 +2639,7 @@
    "src/hooks/useServiceWorker.ts",
    "src/lib/atalhosFila.ts",
    "src/lib/filaAprovacoes.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/queryKeys.ts",
    "src/lib/utils.ts",
    "src/pages/approvals/ApprovalCard.tsx",
@@ -2481,7 +2656,8 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useLoginLockout.ts",
    "src/integrations/lovable/index.ts",
-   "src/lib/authRedirect.ts"
+   "src/lib/authRedirect.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/Bitrix24Page.tsx": [
    "src/components/ui/badge.tsx",
@@ -2497,6 +2673,7 @@
    "src/hooks/useSearchParamsState.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/edge-error.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/bitrix24/Bitrix24SubComponents.tsx"
   ],
   "src/pages/CacheMonitoringPage.tsx": [
@@ -2512,6 +2689,7 @@
    "src/hooks/useCacheViews.ts",
    "src/hooks/useCachedStats.ts",
    "src/hooks/usePermissions.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/pages/cacheMonitoring/CacheRefreshHistoryCard.tsx"
   ],
@@ -2532,6 +2710,7 @@
    "src/hooks/useListaProgressiva.ts",
    "src/hooks/useSearchParamsState.ts",
    "src/lib/edge-error.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/masks.ts"
   ],
   "src/pages/DashboardRedesigned.tsx": [
@@ -2548,6 +2727,7 @@
    "src/hooks/useDashboardStats.ts",
    "src/hooks/usePendingApprovals.ts",
    "src/hooks/useRecentOrders.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/linksCanonicos.ts",
    "src/pages/dashboard/constants.ts",
    "src/pages/dashboard/lazyComponents.ts",
@@ -2561,6 +2741,7 @@
    "src/components/ui/query-state.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useDeliveryMetrics.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/localDay.ts",
    "src/lib/toneClasses.ts"
   ],
@@ -2579,6 +2760,7 @@
    "src/hooks/useHighlightParam.ts",
    "src/hooks/useOverlayParam.ts",
    "src/hooks/usePermissions.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/pages/drivers/DriverCard.tsx",
    "src/pages/drivers/DriverConfirmDialog.tsx",
@@ -2600,7 +2782,8 @@
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useErrorLogs.ts",
-   "src/hooks/usePermissions.ts"
+   "src/hooks/usePermissions.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/EvaluationsPage.tsx": [
    "src/components/ui/badge.tsx",
@@ -2615,6 +2798,7 @@
    "src/components/ui/table.tsx",
    "src/hooks/useDriverEvaluations.ts",
    "src/hooks/useFuseSearch.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/queryKeys.ts",
    "src/pages/evaluations/EvaluationDetails.tsx",
    "src/services/evaluations.ts",
@@ -2632,6 +2816,7 @@
    "src/components/ui/truncate-text.tsx",
    "src/hooks/useDebouncedValue.ts",
    "src/hooks/useExternalData.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/externalData/ExternalRecordDialog.tsx"
   ],
   "src/pages/ForgotPasswordPage.tsx": [
@@ -2640,7 +2825,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/hooks/useFocusOnMount.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/GeoBlockingPage.tsx": [
    "src/components/ui/alert-dialog.tsx",
@@ -2652,6 +2838,7 @@
    "src/components/ui/search-help-tooltip.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useFuseSearch.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/queryKeys.ts",
    "src/services/geoBlocks.ts"
   ],
@@ -2664,6 +2851,7 @@
    "src/components/ui/empty-state.tsx",
    "src/components/ui/motion.tsx",
    "src/hooks/useDeliveryHeatmapData.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/heatmap/HeatmapControls.tsx",
    "src/pages/heatmap/HeatmapStatsPanel.tsx"
   ],
@@ -2680,6 +2868,7 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useDirtyTracker.ts",
    "src/hooks/useFuseSearch.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/ipValidation.ts",
    "src/lib/queryKeys.ts",
    "src/lib/utils.ts",
@@ -2698,6 +2887,7 @@
    "src/hooks/useFuseSearch.ts",
    "src/hooks/useIncidents.ts",
    "src/hooks/useOverlayParam.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/queryKeys.ts",
    "src/lib/toneClasses.ts",
    "src/lib/utils.ts",
@@ -2717,14 +2907,16 @@
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
    "src/components/ui/truncate-text.tsx",
-   "src/hooks/useJobQueue.ts"
+   "src/hooks/useJobQueue.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/LalamoveOperationsPage.tsx": [
    "src/components/lalamove/UapiCouponsPanel.tsx",
    "src/components/lalamove/UapiFleetPanel.tsx",
    "src/components/lalamove/UapiOrderHistoryPanel.tsx",
    "src/components/lalamove/UapiStatementPanel.tsx",
-   "src/components/layout/PageHeader.tsx"
+   "src/components/layout/PageHeader.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/LalamoveQuotaPage.tsx": [
    "src/components/layout/PageHeader.tsx",
@@ -2732,7 +2924,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
-   "src/hooks/useLalamoveQuota.ts"
+   "src/hooks/useLalamoveQuota.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/LalamoveSettingsPage.tsx": [
    "src/components/lalamove/UapiSnapshotBadge.tsx",
@@ -2745,6 +2938,7 @@
    "src/hooks/useLalamove.ts",
    "src/hooks/useLalamoveConfig.ts",
    "src/lib/format.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/lalamove/LalamoveV3Explorer.tsx"
   ],
   "src/pages/LiveMapPage.tsx": [
@@ -2755,7 +2949,8 @@
    "src/components/ui/toggle-group.tsx",
    "src/hooks/useFeatureFlags.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/activeDeliveries.ts"
+   "src/lib/activeDeliveries.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/MFAEnrollPage.tsx": [
    "src/components/auth/MFAEnroll.tsx",
@@ -2767,6 +2962,7 @@
   "src/pages/MapToolsPage.tsx": [
    "src/components/ui/tabs.tsx",
    "src/hooks/useSearchParamsState.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/map-tools/GeocodingTab.tsx",
    "src/pages/map-tools/IsochroneTab.tsx",
    "src/pages/map-tools/MapMatchingTab.tsx",
@@ -2789,6 +2985,7 @@
    "src/components/ui/switch.tsx",
    "src/hooks/useDirtyTracker.ts",
    "src/lib/format.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/mapsSettings/GeoFunctionMatrix.tsx",
    "src/pages/mapsSettings/GeoParityCard.tsx",
    "src/pages/mapsSettings/GeoUsageCards.tsx",
@@ -2808,7 +3005,8 @@
   ],
   "src/pages/MetricsPage.panels.tsx": [
    "src/components/ui/badge.tsx",
-   "src/components/ui/card.tsx"
+   "src/components/ui/card.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/MetricsPage.tsx": [
    "src/components/ui/badge.tsx",
@@ -2817,12 +3015,14 @@
    "src/components/ui/pull-to-refresh.tsx",
    "src/components/ui/query-state.tsx",
    "src/hooks/useMetrics.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/toneClasses.ts",
    "src/lib/utils.ts",
    "src/pages/MetricsPage.panels.tsx"
   ],
   "src/pages/NotFound.tsx": [
    "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/routes/route-config.ts",
    "src/utils/logger.ts"
   ],
@@ -2836,6 +3036,7 @@
    "src/hooks/useListaProgressiva.ts",
    "src/hooks/useNotificationHistory.ts",
    "src/hooks/useSearchParamsState.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/notificationHistory/NotificationRow.tsx",
    "src/pages/notificationHistory/PendingGeoEventsCard.tsx",
    "src/pages/notificationHistory/StatsCards.tsx"
@@ -2863,6 +3064,7 @@
    "src/hooks/useSearchParamsState.ts",
    "src/lib/exportExcel.ts",
    "src/lib/exportUtils.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/orderSearch.ts",
    "src/lib/queryKeys.ts",
    "src/lib/utils.ts",
@@ -2881,6 +3083,7 @@
    "src/hooks/useFuseSearch.ts",
    "src/hooks/usePasswordResetActions.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/queryKeys.ts",
    "src/lib/realtimeTopic.ts",
    "src/services/passwordResetRequests.ts"
@@ -2891,6 +3094,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/utils/webVitals.ts"
   ],
@@ -2906,6 +3110,7 @@
    "src/hooks/useFuseSearch.ts",
    "src/hooks/usePermissions.ts",
    "src/lib/edge-error.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/permissionKey.ts",
    "src/lib/queryKeys.ts",
    "src/lib/utils.ts",
@@ -2927,6 +3132,7 @@
    "src/hooks/usePermissions.ts",
    "src/hooks/useUserDevices.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/user-display.ts",
    "src/pages/profile/AchievementsGallery.tsx",
    "src/utils/logger.ts"
@@ -2944,6 +3150,7 @@
    "src/hooks/useFuseSearch.ts",
    "src/hooks/useRateLimiting.ts",
    "src/hooks/useSearchParamsState.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/ratelimit/RateLimitDialogs.tsx"
   ],
   "src/pages/ReportsPage.tsx": [
@@ -2952,6 +3159,7 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/useSearchParamsState.ts",
    "src/lib/exportUtils.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/reports/ReportDistributionTab.tsx",
    "src/pages/reports/ReportDriversTab.tsx",
    "src/pages/reports/ReportOverviewTab.tsx",
@@ -2965,7 +3173,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/hooks/useFocusOnMount.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/RiskRulesPage.dialogs.tsx": [
    "src/components/ui/alert-dialog.tsx",
@@ -2976,7 +3185,8 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
-   "src/hooks/useRiskRules.ts"
+   "src/hooks/useRiskRules.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/RiskRulesPage.tsx": [
    "src/components/ui/badge.tsx",
@@ -2986,6 +3196,7 @@
    "src/components/ui/switch.tsx",
    "src/hooks/useDirtyTracker.ts",
    "src/hooks/useRiskRules.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/pages/RiskRulesPage.dialogs.tsx"
   ],
@@ -3002,6 +3213,7 @@
    "src/hooks/usePermissions.ts",
    "src/hooks/useRole.ts",
    "src/hooks/useSearchParamsState.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/roleAssignment.ts",
    "src/lib/utils.ts",
    "src/pages/roles/AddUserDialog.tsx",
@@ -3015,6 +3227,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/hooks/useSLAMetrics.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/pages/SLODashboardPage.tsx": [
@@ -3029,6 +3242,7 @@
    "src/hooks/useSLOMetrics.ts",
    "src/lib/exportExcel.ts",
    "src/lib/exportUtils.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/pages/SecurityDashboardPage.tsx": [
@@ -3043,7 +3257,8 @@
    "src/hooks/usePermissions.ts",
    "src/hooks/useRateLimiting.ts",
    "src/hooks/useRole.ts",
-   "src/hooks/useWebAuthn.ts"
+   "src/hooks/useWebAuthn.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/SettingsPage.tsx": [
    "src/components/ui/button.tsx",
@@ -3051,6 +3266,7 @@
    "src/hooks/useAlertSettings.ts",
    "src/hooks/usePushNotifications.ts",
    "src/hooks/useSoundSettings.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/settings/LateDeliveryCard.tsx",
    "src/pages/settings/PushNotificationsCard.tsx",
    "src/pages/settings/RouteDeviationCard.tsx",
@@ -3064,7 +3280,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/query-state.tsx",
    "src/hooks/useSLOMetrics.ts",
-   "src/hooks/useSystemHealthExpanded.ts"
+   "src/hooks/useSystemHealthExpanded.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/UAPISettingsPage.tsx": [
    "src/components/lalamove/UapiImportHistoricoCard.tsx",
@@ -3075,11 +3292,13 @@
    "src/components/ui/query-state.tsx",
    "src/hooks/useLalamove.ts",
    "src/hooks/useLalamoveConfig.ts",
-   "src/hooks/useUAPI.ts"
+   "src/hooks/useUAPI.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/UnauthorizedPage.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/roles.ts"
   ],
   "src/pages/UserPreferencesPage.tsx": [
@@ -3099,7 +3318,8 @@
    "src/hooks/useScheduledTheme.ts",
    "src/hooks/useSearchParamsState.ts",
    "src/hooks/useSoundSettings.ts",
-   "src/i18n/index.ts"
+   "src/i18n/index.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/WebhooksPage.tsx": [
    "src/components/ui/alert-dialog.tsx",
@@ -3113,11 +3333,13 @@
    "src/components/webhooks/WebhookConfigPanel.tsx",
    "src/components/webhooks/WebhookSecurityPanel.tsx",
    "src/hooks/useWebhookEvents.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/pages/advancedReports/ReportsComparisonCard.tsx": [
    "src/components/ui/card.tsx",
    "src/hooks/useAdvancedReports.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/advancedReports/StatsCards.tsx",
    "src/pages/advancedReports/constantes.ts"
   ],
@@ -3125,6 +3347,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useAdvancedReports.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/advancedReports/constantes.ts"
   ],
   "src/pages/advancedReports/ReportsFilters.tsx": [
@@ -3135,6 +3358,7 @@
    "src/components/ui/select.tsx",
    "src/hooks/useAdvancedReports.ts",
    "src/hooks/useReportPresets.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/advancedReports/constantes.ts"
   ],
   "src/pages/advancedReports/ReportsGeographyTab.tsx": [
@@ -3144,11 +3368,13 @@
    "src/components/ui/table.tsx",
    "src/hooks/useAdvancedReports.ts",
    "src/hooks/useRegionResolver.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/advancedReports/constantes.ts"
   ],
   "src/pages/advancedReports/ReportsHeader.tsx": [
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/pages/advancedReports/constantes.ts"
   ],
   "src/pages/advancedReports/ReportsPerformanceTab.tsx": [
@@ -3156,12 +3382,14 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/useAdvancedReports.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/pages/advancedReports/StatsCards.tsx",
    "src/pages/advancedReports/constantes.ts"
   ],
   "src/pages/advancedReports/StatsCards.tsx": [
    "src/components/ui/card.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/pages/advancedReports/constantes.ts"
   ],
   "src/pages/advancedReports/constantes.ts": [
@@ -3176,6 +3404,7 @@
    "src/hooks/useAlertConfigurations.ts",
    "src/hooks/useDirtyTracker.ts",
    "src/hooks/useTestNotification.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/pages/alert-configurations/alertConfigCard/ChannelGrid.tsx",
    "src/pages/alert-configurations/alertConfigCard/EditDialog.tsx",
@@ -3191,6 +3420,7 @@
    "src/components/ui/switch.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/useTestNotification.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/pages/alert-configurations/alertConfigCard/constantes.ts"
   ],
@@ -3200,11 +3430,13 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/textarea.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/pages/alert-configurations/alertConfigCard/constantes.ts"
   ],
   "src/pages/alert-configurations/alertConfigCard/EscalationToggle.tsx": [
    "src/components/ui/switch.tsx",
    "src/hooks/useAlertConfigurations.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/pages/alert-configurations/alertConfigCard/RecipientsAccordion.tsx": [
@@ -3214,6 +3446,9 @@
   ],
   "src/pages/alert-configurations/alertConfigCard/TemplatePreview.tsx": [
    "src/components/ui/label.tsx"
+  ],
+  "src/pages/alert-configurations/alertConfigCard/constantes.ts": [
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/alert-configurations/separarDestinos.ts": [
    "supabase/functions/_shared/phone.ts"
@@ -3225,6 +3460,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/textarea.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/riskLevel.ts",
    "src/lib/utils.ts",
    "src/types/index.ts"
@@ -3233,19 +3469,22 @@
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/label.tsx",
-   "src/components/ui/textarea.tsx"
+   "src/components/ui/textarea.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/bitrix24/Bitrix24SubComponents.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
-   "src/components/ui/table.tsx"
+   "src/components/ui/table.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/cacheMonitoring/CacheRefreshHistoryCard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/query-state.tsx",
-   "src/hooks/useCacheViews.ts"
+   "src/hooks/useCacheViews.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/dashboard/lazyComponents.ts": [
    "src/components/alerts/PredictiveAlerts.tsx",
@@ -3277,6 +3516,7 @@
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/swipeable-list.tsx",
    "src/hooks/useDrivers.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/types/index.ts"
   ],
@@ -3284,7 +3524,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/textarea.tsx",
-   "src/hooks/useDrivers.ts"
+   "src/hooks/useDrivers.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/drivers/DriverEditDialog.tsx": [
    "src/components/ui/button.tsx",
@@ -3294,10 +3535,12 @@
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useDrivers.ts",
+   "src/lib/icones-lucide.tsx",
    "src/types/index.ts"
   ],
   "src/pages/drivers/DriverStatsCards.tsx": [
    "src/components/ui/card.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/pages/drivers/driverStats.ts"
   ],
@@ -3320,6 +3563,7 @@
    "src/hooks/useSearchParamsState.ts",
    "src/lib/driverFiltersUrl.ts",
    "src/lib/exportUtils.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/queryKeys.ts",
    "src/pages/drivers/driverStats.ts",
    "src/types/index.ts"
@@ -3328,6 +3572,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/types/driver.ts"
   ],
   "src/pages/externalData/ExternalRecordDialog.tsx": [
@@ -3339,12 +3584,14 @@
   "src/pages/heatmap/HeatmapControls.tsx": [
    "src/components/ui/icon-button.tsx",
    "src/components/ui/select.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/pages/heatmap/HeatmapStatsPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/motion.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/pages/incidents/IncidentDesktopTable.tsx": [
@@ -3354,6 +3601,7 @@
    "src/components/ui/table.tsx",
    "src/hooks/useFuseSearch.ts",
    "src/hooks/useIncidents.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/pages/incidents/incidentLabels.ts"
   ],
@@ -3363,7 +3611,8 @@
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useDrivers.ts",
-   "src/hooks/useIncidents.ts"
+   "src/hooks/useIncidents.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/incidents/IncidentMobileList.tsx": [
    "src/components/ui/badge.tsx",
@@ -3372,8 +3621,12 @@
    "src/components/ui/highlight-match.tsx",
    "src/hooks/useFuseSearch.ts",
    "src/hooks/useIncidents.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/pages/incidents/incidentLabels.ts"
+  ],
+  "src/pages/incidents/incidentLabels.ts": [
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/ip-whitelist/IPWhitelistDialogs.tsx": [
    "src/components/ui/alert-dialog.tsx",
@@ -3381,7 +3634,8 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/form-field.tsx",
    "src/components/ui/input.tsx",
-   "src/components/ui/textarea.tsx"
+   "src/components/ui/textarea.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/ip-whitelist/ImportIPsDialog.tsx": [
    "src/components/import/ImportWizard.tsx",
@@ -3391,6 +3645,7 @@
    "src/components/ui/progress.tsx",
    "src/hooks/useAuth.tsx",
    "src/lib/edge-error.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/ipValidation.ts",
    "src/lib/queryKeys.ts",
    "src/services/ipWhitelist.ts"
@@ -3401,12 +3656,14 @@
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useLalamove.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/lalamove-api.ts"
   ],
   "src/pages/map-tools/CoordinateInput.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
-   "src/components/ui/input.tsx"
+   "src/components/ui/input.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/map-tools/GeocodingTab.tsx": [
    "src/components/ui/badge.tsx",
@@ -3415,6 +3672,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/hooks/useGeo.ts",
+   "src/lib/icones-lucide.tsx",
    "src/types/geo.ts"
   ],
   "src/pages/map-tools/IsochroneTab.tsx": [
@@ -3423,7 +3681,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
-   "src/hooks/useMapbox.ts"
+   "src/hooks/useMapbox.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/map-tools/MapMatchingTab.tsx": [
    "src/components/ui/button.tsx",
@@ -3431,6 +3690,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useMapbox.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/map-tools/CoordinateInput.tsx"
   ],
   "src/pages/map-tools/MatrixTab.tsx": [
@@ -3440,6 +3700,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useMapbox.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/map-tools/CoordinateInput.tsx"
   ],
   "src/pages/map-tools/OptimizationTab.tsx": [
@@ -3449,6 +3710,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useMapbox.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/map-tools/CoordinateInput.tsx"
   ],
   "src/pages/map-tools/RouteTab.tsx": [
@@ -3458,6 +3720,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useGeo.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/map-tools/CoordinateInput.tsx",
    "src/types/geo.ts"
   ],
@@ -3468,7 +3731,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
-   "src/hooks/useMapbox.ts"
+   "src/hooks/useMapbox.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/map-tools/TilequeryTab.tsx": [
    "src/components/ui/badge.tsx",
@@ -3477,7 +3741,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
-   "src/hooks/useMapbox.ts"
+   "src/hooks/useMapbox.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/mapsSettings/GeoFunctionMatrix.tsx": [
    "src/components/ui/card.tsx",
@@ -3485,6 +3750,7 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useGeoAdmin.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/mapsSettings/constantes.ts"
   ],
   "src/pages/mapsSettings/GeoParityCard.tsx": [
@@ -3493,6 +3759,7 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useGeoAdmin.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/mapsSettings/constantes.ts"
   ],
   "src/pages/mapsSettings/GeoUsageCards.tsx": [
@@ -3501,6 +3768,7 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useGeoAdmin.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/mapsSettings/constantes.ts"
   ],
   "src/pages/mapsSettings/constantes.ts": [
@@ -3520,6 +3788,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useMessaging.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/messagingSettings/formatadores.ts"
   ],
   "src/pages/messagingSettings/MetricasTab.tsx": [
@@ -3527,7 +3796,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/query-state.tsx",
-   "src/hooks/useMessagingMetrics.ts"
+   "src/hooks/useMessagingMetrics.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/messagingSettings/OptoutsTab.tsx": [
    "src/components/ui/button.tsx",
@@ -3537,6 +3807,7 @@
    "src/components/ui/query-state.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useMessaging.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/messagingSettings/formatadores.ts"
   ],
   "src/pages/messagingSettings/ProvidersTab.tsx": [
@@ -3549,6 +3820,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/useMessaging.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/pages/messagingSettings/formatadores.ts",
    "src/pages/messagingSettings/providersForm.ts"
@@ -3560,12 +3832,14 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
-   "src/hooks/useMessaging.ts"
+   "src/hooks/useMessaging.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/messagingSettings/RoutesTab.tsx": [
    "src/components/ui/card.tsx",
    "src/components/ui/query-state.tsx",
    "src/hooks/useMessaging.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/messagingSettings/RouteRow.tsx"
   ],
   "src/pages/messagingSettings/TemplateDialog.tsx": [
@@ -3585,6 +3859,7 @@
    "src/components/ui/table.tsx",
    "src/components/ui/truncate-text.tsx",
    "src/hooks/useMessaging.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/messagingSettings/TemplateDialog.tsx"
   ],
   "src/pages/messagingSettings/UsageTab.tsx": [
@@ -3594,6 +3869,7 @@
    "src/components/ui/query-state.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useMessaging.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/messagingSettings/formatadores.ts"
   ],
   "src/pages/messagingSettings/formatadores.ts": [
@@ -3608,6 +3884,7 @@
    "src/components/ui/table.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/useNotificationHistory.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/pages/notificationHistory/labels.ts"
   ],
@@ -3617,6 +3894,7 @@
    "src/components/ui/data-error-banner.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useNotificationHistory.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/pages/notificationHistory/StatsCards.tsx": [
@@ -3624,10 +3902,12 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useNotificationHistory.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/pages/notificationHistory/labels.ts": [
-   "src/hooks/useAlertGrouping.ts"
+   "src/hooks/useAlertGrouping.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/orders/OrderCard.tsx": [
    "src/components/ui/badge.tsx",
@@ -3636,6 +3916,7 @@
    "src/components/ui/highlight-match.tsx",
    "src/hooks/useFuseSearch.ts",
    "src/lib/format.ts",
+   "src/lib/icones-lucide.tsx",
    "src/types/index.ts"
   ],
   "src/pages/permissions/PermissionModuleList.tsx": [
@@ -3644,12 +3925,14 @@
    "src/components/ui/collapsible.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/usePermissions.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/pages/profile/AchievementsGallery.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/useAchievementsSystem.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
   "src/pages/ratelimit/RateLimitDialogs.tsx": [
@@ -3659,24 +3942,29 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
-   "src/components/ui/textarea.tsx"
+   "src/components/ui/textarea.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/reports/ReportDistributionTab.tsx": [
    "src/components/ui/card.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/pages/reports/useReportData.ts"
   ],
   "src/pages/reports/ReportDriversTab.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/pages/reports/useReportData.ts"
   ],
   "src/pages/reports/ReportOverviewTab.tsx": [
    "src/components/ui/card.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/pages/reports/useReportData.ts"
   ],
   "src/pages/reports/ReportStatsCards.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/lib/icones-lucide.tsx",
    "src/pages/reports/useReportData.ts"
   ],
   "src/pages/reports/useReportData.ts": [
@@ -3693,6 +3981,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/usePermissions.ts",
+   "src/lib/icones-lucide.tsx",
    "src/lib/roleAssignment.ts",
    "src/pages/roles/roleConfig.ts"
   ],
@@ -3704,6 +3993,7 @@
   "src/pages/roles/RoleHierarchyCard.tsx": [
    "src/components/ui/card.tsx",
    "src/hooks/usePermissions.ts",
+   "src/lib/icones-lucide.tsx",
    "src/pages/roles/roleConfig.ts"
   ],
   "src/pages/roles/RoleStatsCards.tsx": [
@@ -3712,7 +4002,8 @@
    "src/pages/roles/roleConfig.ts"
   ],
   "src/pages/roles/roleConfig.ts": [
-   "src/hooks/usePermissions.ts"
+   "src/hooks/usePermissions.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/settings/LateDeliveryCard.tsx": [
    "src/components/ui/badge.tsx",
@@ -3721,7 +4012,8 @@
    "src/components/ui/separator.tsx",
    "src/components/ui/slider.tsx",
    "src/components/ui/switch.tsx",
-   "src/hooks/useAlertSettings.ts"
+   "src/hooks/useAlertSettings.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/settings/PushNotificationsCard.tsx": [
    "src/components/ui/badge.tsx",
@@ -3729,14 +4021,16 @@
    "src/components/ui/card.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/separator.tsx",
-   "src/components/ui/switch.tsx"
+   "src/components/ui/switch.tsx",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/settings/RouteDeviationCard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/separator.tsx",
    "src/components/ui/switch.tsx",
-   "src/hooks/useAlertSettings.ts"
+   "src/hooks/useAlertSettings.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/pages/settings/SoundSettingsCard.tsx": [
    "src/components/ui/badge.tsx",
@@ -3748,6 +4042,7 @@
    "src/components/ui/slider.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/useSoundSettings.ts",
+   "src/lib/icones-lucide.tsx",
    "src/utils/alertSounds.ts"
   ],
   "src/pages/settings/StoppedDriverCard.tsx": [
@@ -3757,7 +4052,11 @@
    "src/components/ui/separator.tsx",
    "src/components/ui/slider.tsx",
    "src/components/ui/switch.tsx",
-   "src/hooks/useAlertSettings.ts"
+   "src/hooks/useAlertSettings.ts",
+   "src/lib/icones-lucide.tsx"
+  ],
+  "src/routes/acoes-primarias.ts": [
+   "src/lib/icones-lucide.tsx"
   ],
   "src/routes/pageImports.ts": [
    "src/pages/AdminTelemetriaPage.tsx",

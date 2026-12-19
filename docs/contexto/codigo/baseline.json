@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "c1f6fe912ab07c78ec325dd2ef23abfe5062ca54",
+  "commit": "00f620819065e54d1871c135e1639bc159ab27f7",
   "branch": "main",
-  "data_commit": "2026-12-19T10:23:44-03:00",
+  "data_commit": "2026-12-19T10:48:08-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "00f6208",
+    "data": "2026-12-19",
+    "assunto": "fix(a11y): marca icone decorativo do lucide com aria-hidden (item 218) (#1650)"
+   },
    {
     "sha": "c1f6fe9",
     "data": "2026-12-19",
@@ -126,22 +131,17 @@
     "sha": "7133628",
     "data": "2026-12-19",
     "assunto": "docs(pendencias): encerra itens 446 (FE-136) e 871 (H-CI-03) com prova (#1616)"
-   },
-   {
-    "sha": "2178df3",
-    "data": "2026-12-19",
-    "assunto": "docs(auditoria): fecha item 706 (testes de carga k6) no CSV de pendencias (#1613)"
    }
   ],
-  "arquivos_mudados_7d": 2261,
+  "arquivos_mudados_7d": 2264,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 195
+    "mudancas": 196
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 154
+    "mudancas": 183
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,39 +149,39 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 136
+    "mudancas": 144
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 110
+    "mudancas": 142
+   },
+   {
+    "pasta": "src/components/map",
+    "mudancas": 92
    },
    {
     "pasta": "src/hooks/__tests__",
     "mudancas": 87
    },
    {
-    "pasta": "src/components/map",
-    "mudancas": 79
-   },
-   {
     "pasta": "supabase/functions/lalamove-api",
     "mudancas": 65
+   },
+   {
+    "pasta": "src/components/dashboard",
+    "mudancas": 54
+   },
+   {
+    "pasta": "src/lib/__tests__",
+    "mudancas": 47
    },
    {
     "pasta": "supabase/functions/lalamove-webhook",
     "mudancas": 47
    },
    {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 46
-   },
-   {
     "pasta": "inventario/estado/rotas.json",
     "mudancas": 43
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 41
    },
    {
     "pasta": "supabase/functions/geo-gateway",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 178
+    "mudancas": 179
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -215,26 +215,30 @@
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "src/components/layout/Sidebar.tsx",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "src/components/layout/Header.tsx",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/components/layout/MobileBottomNav.tsx",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "docs/agentes/github-ci.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/layout/MobileSidebar.tsx",
     "mudancas": 10
    },
    {
@@ -247,10 +251,6 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/layout/MobileSidebar.tsx",
     "mudancas": 9
    },
    {
@@ -270,6 +270,14 @@
     "mudancas": 8
    },
    {
+    "arquivo": "performance-budget.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/OrdersPage.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/evaluate-driver/index.ts",
     "mudancas": 7
    },
@@ -278,23 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "performance-budget.json",
+    "arquivo": "src/components/dashboard/BatchActionsToolbar.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/ui/back-button.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "src/hooks/useCommandPaletteSearch.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/index.css",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/OrdersPage.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/zapp-callback/index.ts",
     "mudancas": 6
    }
   ],
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2230,
-  "arquivos_codigo": 1562,
-  "linhas_codigo": 228683,
+  "arquivos_total": 2233,
+  "arquivos_codigo": 1564,
+  "linhas_codigo": 229203,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
   "itens_menu": 51,
   "modulos": 57,
-  "componentes": 339,
+  "componentes": 340,
   "hooks": 147,
   "edge_functions": 39,
   "tabelas": 101,
   "migrations": 340,
   "cron_jobs": 37,
-  "testes": 631,
+  "testes": 632,
   "workflows": 10,
   "scripts": 129,
   "docs_md": 157
@@ -548,7 +548,7 @@
   },
   "src/__tests__": {
    "arquivos": 11,
-   "linhas": 679
+   "linhas": 711
   },
   "src/components": {
    "arquivos": 381,
@@ -571,8 +571,8 @@
    "linhas": 6237
   },
   "src/lib": {
-   "arquivos": 134,
-   "linhas": 10533
+   "arquivos": 136,
+   "linhas": 11008
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -612,11 +612,11 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 122
+   "linhas": 130
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 60
+   "linhas": 65
   }
  },
  "maiores_arquivos": [
@@ -831,9 +831,11 @@
   "rpcs_sem_definicao": [],
   "componentes_orfaos": [],
   "componentes_com_nome_duplicado": [
+   "Command",
    "LiveIndicator",
    "OrderCard",
    "QuickActionsPanel",
+   "Sheet",
    "SyncStatusBadge",
    "WelcomeBanner"
   ],

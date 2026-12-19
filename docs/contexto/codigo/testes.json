@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 631,
+ "total": 632,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
   "edge (deno)": 167,
   "guard (node --test)": 48,
-  "unit (vitest)": 358
+  "unit (vitest)": 359
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 273
+   "arquivos": 274
   },
   {
    "padrao": "supabase/functions/<edge>",
@@ -337,7 +337,9 @@
    "arquivo": "scripts/ai-context/gerar.unit.mjs",
    "tipo": "guard (node --test)",
    "linhas": 458,
-   "testa": [],
+   "testa": [
+    "src/lib/icones-lucide.tsx"
+   ],
    "casos": 14
   },
   {
@@ -893,9 +895,9 @@
   {
    "arquivo": "src/__tests__/a11y-estatica.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 82,
+   "linhas": 114,
    "testa": [],
-   "casos": 12
+   "casos": 16
   },
   {
    "arquivo": "src/__tests__/a11y-landmarks.test.ts",
@@ -1206,7 +1208,8 @@
    "linhas": 81,
    "testa": [
     "src/components/layout/HeaderActionsProvider.tsx",
-    "src/components/layout/header-actions-contexto.ts"
+    "src/components/layout/header-actions-contexto.ts",
+    "src/lib/icones-lucide.tsx"
    ],
    "casos": 3
   },
@@ -1996,7 +1999,8 @@
    "tipo": "unit (vitest)",
    "linhas": 44,
    "testa": [
-    "src/components/ui/floating-action-button.tsx"
+    "src/components/ui/floating-action-button.tsx",
+    "src/lib/icones-lucide.tsx"
    ],
    "casos": 3
   },
@@ -3162,6 +3166,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/lib/__tests__/icones-lucide.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 39,
+   "testa": [
+    "src/lib/icones-lucide.tsx"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/__tests__/lalamoveCanonical.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 90,
@@ -3840,6 +3853,7 @@
    "testa": [
     "src/hooks/useAdvancedReports.ts",
     "src/hooks/useReportPresets.ts",
+    "src/lib/icones-lucide.tsx",
     "src/pages/advancedReports/ReportsComparisonCard.tsx",
     "src/pages/advancedReports/ReportsCostTab.tsx",
     "src/pages/advancedReports/ReportsFilters.tsx",
@@ -5989,6 +6003,7 @@
   "src/lib/geo-gateway.ts": 6,
   "src/lib/helloWeb.ts": 1,
   "src/lib/html.ts": 2,
+  "src/lib/icones-lucide.tsx": 5,
   "src/lib/indicadorDeRisco.ts": 1,
   "src/lib/ipValidation.ts": 1,
   "src/lib/lalamove-config.ts": 1,

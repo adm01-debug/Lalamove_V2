@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c1f6fe912ab07c78ec325dd2ef23abfe5062ca54",
+  "sha": "00f620819065e54d1871c135e1639bc159ab27f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 13:24 UTC",
-  "files_total": 2195,
-  "code_files": 1924,
-  "code_lines": 261338
+  "generated_at": "2026-12-19 13:48 UTC",
+  "files_total": 2198,
+  "code_files": 1927,
+  "code_lines": 261867
  },
  "version": "1.3.2",
- "facts_hash": "db0a4f0f5f1e3393",
+ "facts_hash": "cd3dca2996c2862f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -218,8 +218,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 913,
-   ".tsx": 498,
+   ".ts": 914,
+   ".tsx": 500,
    ".sql": 362,
    ".mjs": 142,
    ".js": 8,
@@ -23706,7 +23706,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 590,
+   "lines": 603,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -24075,7 +24075,7 @@
   {
    "module": "src/__tests__",
    "files": 11,
-   "lines": 679,
+   "lines": 711,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -24626,8 +24626,8 @@
   },
   {
    "module": "src/lib",
-   "files": 134,
-   "lines": 10533,
+   "files": 136,
+   "lines": 11008,
    "tables": [
     "active_tracking"
    ],
@@ -24650,6 +24650,7 @@
     "geo-gateway.ts: GeoFieldError, GeoGatewayError, callGeo, countMapLoad",
     "helloWeb.ts: helloBaseUrl, toHelloChamadaUrl",
     "html.ts: escapeHtml, openExternal",
+    "icones-lucide.tsx: LucideProps, LucideIcon, Accessibility, Activity, AlertCircle, AlertOctagon",
     "indicadorDeRisco.ts: NivelDeRisco, ROTULO_DO_NIVEL, pesoDoNivel, nivelPorContagem, nivelPorImpacto",
     "ipValidation.ts: isValidIpv6, IpValidationResult, validateIpOrCidr, ipWhitelistFormSchema, toStoredIp",
     "lalamove-api.ts: LalamoveApiResponse, LalamoveStatusResponse, LalamoveWalletHistoryResponse, LalamoveGatewayError, callLalamoveGateway, setUapiSessionToken",
@@ -24670,8 +24671,7 @@
     "linksPedido.ts: hrefDoPedido",
     "localDay.ts: OPERATION_TIME_ZONE, localDayKey, localDayLabel",
     "money.ts: cents, sumCents, dominantCurrency, maskBRLInput, parseBRLInput",
-    "motion.ts: MOTION_FAST, MOTION_BASE, MOTION_SLOW, MOTION_EASE",
-    "onTimeRate.ts: OnTimeOrder, isOnTimeMeasurable, isOnTime, OnTimeResult, onTimeRate, computeOnTimeRate"
+    "motion.ts: MOTION_FAST, MOTION_BASE, MOTION_SLOW, MOTION_EASE"
    ],
    "docs": [
     "alertRuleChannel.ts: alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava.",
@@ -24685,9 +24685,11 @@
     "@date-fns/tz",
     "@supabase/supabase-js",
     "@tanstack/react-query",
+    "@testing-library/jest-dom",
     "@testing-library/react",
     "clsx",
     "date-fns",
+    "lucide-react",
     "node:fs",
     "node:path",
     "react",
@@ -24732,6 +24734,7 @@
     "src/lib/helloWeb.ts",
     "src/lib/html.test.ts",
     "src/lib/html.ts",
+    "src/lib/icones-lucide.tsx",
     "src/lib/indicadorDeRisco.test.ts",
     "src/lib/indicadorDeRisco.ts",
     "src/lib/ipValidation.test.ts",
@@ -24784,8 +24787,7 @@
     "src/lib/roles.ts",
     "src/lib/shortcuts.ts",
     "src/lib/statusPalette.ts",
-    "src/lib/toastErroComRetry.test.ts",
-    "src/lib/toastErroComRetry.ts"
+    "src/lib/toastErroComRetry.test.ts"
    ]
   },
   {
@@ -25063,8 +25065,8 @@
   },
   {
    "module": "src/types",
-   "files": 6,
-   "lines": 1120,
+   "files": 7,
+   "lines": 1129,
    "tables": [],
    "exports": [
     "driver.ts: RiskLevel, DriverStats, RiskFactor, RiskAnalysis, DriverEvaluationResult, DriverEvaluation",
@@ -25075,9 +25077,11 @@
    "docs": [
     "driver.ts: ============================================= DRIVER TYPES - Baseado no projeto Claude =============================================",
     "geo.ts: Tipos do contrato do `geo-gateway` no front. Espelha `supabase/functions/_shared/schemas.ts` (bloco \"geo-gateway\") e os payloads de resposta de `supabase/functions/geo-gateway/providers/types.ts`. Quando o contrato do edge mudar, este arquivo muda junto — os hooks de `src/hooks/useGeo.ts` são tipado …",
-    "lalamove.ts: Tipos canônicos e enums da integração Lalamove (REST v3 + UAPI). Etapa 2 (tipos canônicos) + Etapa 6 (enums centralizados) do roteiro `docs/LALAMOVE_MASTER_ANALYSIS.md`. Este é o **único** módulo autorizado a declarar a forma dos payloads Lalamove — qualquer outro arquivo importa daqui. ERRATA DE PR …"
+    "lalamove.ts: Tipos canônicos e enums da integração Lalamove (REST v3 + UAPI). Etapa 2 (tipos canônicos) + Etapa 6 (enums centralizados) do roteiro `docs/LALAMOVE_MASTER_ANALYSIS.md`. Este é o **único** módulo autorizado a declarar a forma dos payloads Lalamove — qualquer outro arquivo importa daqui. ERRATA DE PR …",
+    "lucide-react-real.d.ts: O wrapper `src/lib/icones-lucide.tsx` importa o pacote real por este subcaminho (o specifier `lucide-react` e redirecionado para o wrapper). O lucide-react 0.462 nao exporta `LucideIcon`/`LucideProps` no `.d.ts`; os tipos vem do wrapper, que e a unica porta de entrada do specifier."
    ],
    "deps": [
+    "lucide-react",
     "node:fs",
     "node:path",
     "vitest"
@@ -25090,6 +25094,7 @@
     "src/types/geo.ts",
     "src/types/index.ts",
     "src/types/lalamove.ts",
+    "src/types/lucide-react-real.d.ts",
     "src/types/__tests__/tiposUnicos.test.ts",
     "src/types/__tests__/types.test.ts"
    ]
@@ -30829,7 +30834,7 @@
    },
    {
     "file": "src/components/auth/ProtectedRoute.tsx",
-    "msg": ">\n          <AlertCircle className="
+    "msg": ">\n          <AlertCircle aria-hidden="
    },
    {
     "file": "src/components/contacts/ImportContactsDialog.tsx",
@@ -32344,6 +32349,10 @@
    {
     "file": "src/hooks/useSecurityPushNotifications.ts",
     "value": "granted"
+   },
+   {
+    "file": "src/lib/icones-lucide.tsx",
+    "value": "null"
    },
    {
     "file": "src/lib/roles.ts",
@@ -46547,6 +46556,10 @@
    },
    {
     "file": "src/__tests__/a11y-estatica.test.ts",
+    "name": "todo icone do lucide-react e decorativo explicito ou rotulado (item 218)"
+   },
+   {
+    "file": "src/__tests__/a11y-estatica.test.ts",
     "name": "nenhuma fonte abaixo de 12 px via classe Tailwind"
    },
    {
@@ -54548,6 +54561,30 @@
    {
     "file": "src/lib/__tests__/html.test.ts",
     "name": "abre a URL em nova aba com noopener,noreferrer"
+   },
+   {
+    "file": "src/lib/__tests__/icones-lucide.test.tsx",
+    "name": "icones do lucide-react - decorativos por padrao (item 218)"
+   },
+   {
+    "file": "src/lib/__tests__/icones-lucide.test.tsx",
+    "name": "icone sem rotulo sai como aria-hidden"
+   },
+   {
+    "file": "src/lib/__tests__/icones-lucide.test.tsx",
+    "name": "icone com aria-label continua exposto ao leitor de tela"
+   },
+   {
+    "file": "src/lib/__tests__/icones-lucide.test.tsx",
+    "name": "icone com role proprio nao e escondido"
+   },
+   {
+    "file": "src/lib/__tests__/icones-lucide.test.tsx",
+    "name": "aria-hidden explicito do chamador vence"
+   },
+   {
+    "file": "src/lib/__tests__/icones-lucide.test.tsx",
+    "name": "mantem as props visuais do lucide (classe, tamanho, cor)"
    },
    {
     "file": "src/lib/__tests__/lalamoveCanonical.test.ts",
@@ -78927,7 +78964,7 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 122,
+   "lines": 130,
    "exports": [
     "default defineConfig"
    ],
@@ -78937,7 +78974,7 @@
   },
   "vitest.config.ts": {
    "path": "vitest.config.ts",
-   "lines": 60,
+   "lines": 65,
    "exports": [
     "default defineConfig"
    ],
@@ -84645,7 +84682,7 @@
   },
   "src/__tests__/a11y-estatica.test.ts": {
    "path": "src/__tests__/a11y-estatica.test.ts",
-   "lines": 82,
+   "lines": 114,
    "is_test": true,
    "rule_comments": [
     "Etapas 129, 130 e 131: guardas para o que nao pode voltar."
@@ -84655,6 +84692,7 @@
     "nenhum tabIndex positivo em src",
     "nenhum autoFocus em src (etapa 116: foco programatico via useFocusOnMount)",
     "toda <img> tem alt, inclusive multilinha",
+    "todo icone do lucide-react e decorativo explicito ou rotulado (item 218)",
     "nenhuma fonte abaixo de 12 px via classe Tailwind",
     "nenhuma fonte abaixo de 12 px via fontSize de grafico",
     "index.html permite zoom no celular"
@@ -85401,7 +85439,7 @@
     "/mfa-enroll"
    ],
    "errors": [
-    ">\n          <AlertCircle className="
+    ">\n          <AlertCircle aria-hidden="
    ],
    "rule_comments": [
     "normalmente; so 18 das 49 rotas tinham a flag. Quem deve ficar sem declara",
@@ -99534,6 +99572,76 @@
    ],
    "doc": "Escapa texto para interpolação segura em HTML (defesa contra dados imprevistos). Fonte de verdade única para o escape de valores de usuário (nomes, endereços, IDs) antes de interpolação em `innerHTML`/`setHTML`. Cobre as 5 entidades essenciais de HTML."
   },
+  "src/lib/icones-lucide.tsx": {
+   "path": "src/lib/icones-lucide.tsx",
+   "lines": 436,
+   "exports": [
+    "interface LucideProps",
+    "type LucideIcon",
+    "const Accessibility",
+    "const Activity",
+    "const AlertCircle",
+    "const AlertOctagon",
+    "const AlertTriangle",
+    "const Archive",
+    "const ArrowDown",
+    "const ArrowDownLeft",
+    "const ArrowDownRight",
+    "const ArrowLeft",
+    "const ArrowRight",
+    "const ArrowRightLeft",
+    "const ArrowUp",
+    "const ArrowUpRight",
+    "const Award",
+    "const BadgeCheck",
+    "const Ban",
+    "const BarChart3",
+    "const Bell",
+    "const BellOff",
+    "const BellRing",
+    "const Bike",
+    "const Bookmark",
+    "const Bot",
+    "const Brain",
+    "const Briefcase",
+    "const Bug",
+    "const Building2",
+    "const Calendar",
+    "const CalendarIcon",
+    "const CalendarRange",
+    "const Camera",
+    "const Car",
+    "const Check",
+    "const CheckCheck",
+    "const CheckCircle",
+    "const CheckCircle2",
+    "const ChevronDown",
+    "const ChevronLeft",
+    "const ChevronRight",
+    "const ChevronUp",
+    "const Circle",
+    "const ClipboardCheck",
+    "const Clock",
+    "const Coins",
+    "const Command",
+    "const Compass",
+    "const Contact",
+    "const Copy",
+    "const Crosshair",
+    "const Crown",
+    "const Database",
+    "const DollarSign",
+    "const Download",
+    "const Edit",
+    "const Edit2",
+    "const ExternalLink",
+    "const Eye"
+   ],
+   "role_checks": [
+    "null"
+   ],
+   "doc": "Icones do lucide-react decorados para leitor de tela (item 218 / etapa 129). O lucide-react 0.462 nao marca o <svg> como decorativo; quem nao passa `aria-label`, `aria-labelledby`, `role` nem filhos acabava anunciado como \"grafico\" generico em cada botao e item de menu. Em vez de marcar 1.500 usos e …"
+  },
   "src/lib/indicadorDeRisco.test.ts": {
    "path": "src/lib/indicadorDeRisco.test.ts",
    "lines": 45,
@@ -101273,6 +101381,19 @@
     "impede criação de elemento a partir de payload XSS",
     "openExternal",
     "abre a URL em nova aba com noopener,noreferrer"
+   ]
+  },
+  "src/lib/__tests__/icones-lucide.test.tsx": {
+   "path": "src/lib/__tests__/icones-lucide.test.tsx",
+   "lines": 39,
+   "is_test": true,
+   "tests": [
+    "icones do lucide-react - decorativos por padrao (item 218)",
+    "icone sem rotulo sai como aria-hidden",
+    "icone com aria-label continua exposto ao leitor de tela",
+    "icone com role proprio nao e escondido",
+    "aria-hidden explicito do chamador vence",
+    "mantem as props visuais do lucide (classe, tamanho, cor)"
    ]
   },
   "src/lib/__tests__/lalamoveCanonical.test.ts": {
@@ -105707,6 +105828,11 @@
    "temporal": [
     "ORDER_TIMEOUT: 5,"
    ]
+  },
+  "src/types/lucide-react-real.d.ts": {
+   "path": "src/types/lucide-react-real.d.ts",
+   "lines": 9,
+   "doc": "O wrapper `src/lib/icones-lucide.tsx` importa o pacote real por este subcaminho (o specifier `lucide-react` e redirecionado para o wrapper). O lucide-react 0.462 nao exporta `LucideIcon`/`LucideProps` no `.d.ts`; os tipos vem do wrapper, que e a unica porta de entrada do specifier."
   },
   "src/types/__tests__/tiposUnicos.test.ts": {
    "path": "src/types/__tests__/tiposUnicos.test.ts",
@@ -119374,10 +119500,280 @@
   }
  },
  "git": {
-  "sha": "c1f6fe912ab07c78ec325dd2ef23abfe5062ca54",
+  "sha": "00f620819065e54d1871c135e1639bc159ab27f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "00f6208",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): marca icone decorativo do lucide com aria-hidden (item 218) (#1650)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "performance-budget.json",
+     "src/__tests__/a11y-estatica.test.ts",
+     "src/components/CommandPaletteEnhanced.tsx",
+     "src/components/ErrorBoundary.tsx",
+     "src/components/RouteLoadingGuard.tsx",
+     "src/components/admin/telemetry/ContractVersionMonthlyTrend.tsx",
+     "src/components/admin/telemetry/ContractVersionUsagePanel.tsx",
+     "src/components/alerts/AlertsDetailDialog.tsx",
+     "src/components/alerts/AlertsHeader.tsx",
+     "src/components/alerts/PredictiveAlerts.tsx",
+     "src/components/alerts/alertsAdvanced/AlertGroupHeader.tsx",
+     "src/components/alerts/alertsAdvanced/AlertListItem.tsx",
+     "src/components/alerts/alertsAdvanced/AlertsToolbar.tsx",
+     "src/components/alerts/alertsAdvanced/BulkActionsBar.tsx",
+     "src/components/approvals/SwipeableApprovalCard.tsx",
+     "src/components/approvals/UrgencyIndicator.tsx",
+     "src/components/approvals/WaitingTimeCounter.tsx",
+     "src/components/auth/MFAEnroll.tsx",
+     "src/components/auth/MFASettings.tsx",
+     "src/components/auth/MFAVerify.tsx",
+     "src/components/auth/PasskeyLoginButton.tsx",
+     "src/components/auth/PasskeySettings.tsx",
+     "src/components/auth/PasswordStrengthIndicator.tsx",
+     "src/components/auth/PermissionGate.tsx",
+     "src/components/auth/ProtectedRoute.tsx",
+     "src/components/contacts/ImportContactsDialog.tsx",
+     "src/components/dashboard/AIRouteChatbot.tsx",
+     "src/components/dashboard/AlertsPanel.tsx",
+     "src/components/dashboard/ApprovalQueue.tsx",
+     "src/components/dashboard/BatchActionsToolbar.tsx",
+     "src/components/dashboard/DashboardHeroSection.tsx",
+     "src/components/dashboard/DashboardQuickActions.tsx",
+     "src/components/dashboard/LiveMapPlaceholder.tsx",
+     "src/components/dashboard/MetricCard.tsx",
+     "src/components/dashboard/OrdersTable.tsx",
+     "src/components/dashboard/UAPIStatusCards.tsx",
+     "src/components/dashboard/ordersTable/OrderCard.tsx",
+     "src/components/dashboard/ordersTable/OrderPreviewCard.tsx",
+     "src/components/dashboard/ordersTable/OrdersTableDesktop.tsx",
+     "src/components/drivers/AdvancedFilters.tsx",
+     "src/components/drivers/BulkActions.tsx",
+     "src/components/drivers/DriverProfileModal.tsx",
+     "src/components/drivers/DriverProfileTabs.tsx",
+     "src/components/lalamove/UapiCouponsPanel.tsx",
+     "src/components/lalamove/UapiFleetPanel.tsx",
+     "src/components/lalamove/UapiImportHistoricoCard.tsx",
+     "src/components/lalamove/UapiOrderHistoryPanel.tsx",
+     "src/components/lalamove/UapiSessionRequired.tsx",
+     "src/components/lalamove/UapiSnapshotBadge.tsx",
+     "src/components/lalamove/UapiStatementPanel.tsx",
+     "src/components/lalamove/UapiTokenPairForm.tsx",
+     "src/components/layout/AppLayout.tsx",
+     "src/components/layout/Header.tsx",
+     "src/components/layout/HeaderNotifications.tsx",
+     "src/components/layout/HeaderSearch.tsx",
+     "src/components/layout/HeaderUser.tsx",
+     "src/components/layout/MobileBottomNav.tsx",
+     "src/components/layout/MobileSidebar.tsx",
+     "src/components/layout/Sidebar.tsx",
+     "src/components/map/GeoHeatmap.tsx",
+     "src/components/map/Google3DCanvas.tsx",
+     "src/components/map/GoogleMapsCanvas.tsx",
+     "src/components/map/MapHUD.tsx",
+     "src/components/map/MapHistoryPanel.tsx",
+     "src/components/map/MapProviderSelector.tsx",
+     "src/components/map/MapSearchPanel.tsx",
+     "src/components/map/MapSettingsPanel.tsx",
+     "src/components/map/liveMap/LiveMapControlBar.tsx",
+     "src/components/map/liveMap/LiveMapLoadingOverlay.tsx",
+     "src/components/map/liveMap/LiveMapMetricsHud.tsx",
+     "src/components/map/liveMap/LiveMapOverlays.tsx",
+     "src/components/map/liveMap/LiveMapRasterWarning.tsx",
+     "src/components/notifications/NotificationPreferences.tsx",
+     "src/components/notifications/PushNotificationSettings.tsx",
+     "src/components/notifications/SoundSettingsPanel.tsx",
+     "src/components/orders/AddressAutocomplete.tsx",
+     "src/components/orders/CepQuickFill.tsx",
+     "src/components/orders/FetchOrderDialog.tsx",
+     "src/components/orders/ImportCSVDialog.tsx",
+     "src/components/orders/NewOrderDialog.tsx",
+     "src/components/orders/OrderGeoEvents.tsx",
+     "src/components/orders/StatusTimeline.tsx",
+     "src/components/orders/newOrder/CargoSection.tsx",
+     "src/components/orders/newOrder/GuardianSection.tsx",
+     "src/components/orders/newOrder/NewOrderFormView.tsx",
+     "src/components/orders/newOrder/QuotedStep.tsx",
+     "src/components/orders/newOrder/RecipientSection.tsx",
+     "src/components/orders/newOrder/RouteVehicleSection.tsx",
+     "src/components/orders/newOrder/SenderSection.tsx",
+     "src/components/orders/orderDetail/CancelOrderBox.tsx",
+     "src/components/orders/orderDetail/ChangeDriverBox.tsx",
+     "src/components/orders/orderDetail/CommunicationSection.tsx",
+     "src/components/orders/orderDetail/DeliveryCodesSection.tsx",
+     "src/components/orders/orderDetail/DeliveryProofsSection.tsx",
+     "src/components/orders/orderDetail/DriverSection.tsx",
+     "src/components/orders/orderDetail/EditOrderBox.tsx",
+     "src/components/orders/orderDetail/FleetActionsBox.tsx",
+     "src/components/orders/orderDetail/GuardianIntelligenceSection.tsx",
+     "src/components/orders/orderDetail/ManualMessageComposer.tsx",
+     "src/components/orders/orderDetail/OrderActions.tsx",
+     "src/components/orders/orderDetail/OrderAiAnalysisBox.tsx",
+     "src/components/orders/orderDetail/OrderDetailHeader.tsx",
+     "src/components/orders/orderDetail/OrderFactsCard.tsx",
+     "src/components/orders/orderDetail/OrderSummarySection.tsx",
+     "src/components/orders/orderDetail/PriorityFeeBox.tsx",
+     "src/components/orders/orderDetail/RouteSection.tsx",
+     "src/components/orders/orderDetail/TrackingSection.tsx",
+     "src/components/performance/WebVitalsProducao.tsx",
+     "src/components/pwa/OfflineIndicator.tsx",
+     "src/components/ui/accordion.tsx",
+     "src/components/ui/activity-timeline.tsx",
+     "src/components/ui/back-button.tsx",
+     "src/components/ui/checkbox.tsx",
+     "src/components/ui/command.tsx",
+     "src/components/ui/contextual-hints.tsx",
+     "src/components/ui/data-error-banner.tsx",
+     "src/components/ui/dataRefreshIndicator/CompactVariant.tsx",
+     "src/components/ui/dataRefreshIndicator/FloatingVariant.tsx",
+     "src/components/ui/dataRefreshIndicator/FullVariant.tsx",
+     "src/components/ui/dataRefreshIndicator/InlineVariant.tsx",
+     "src/components/ui/dataRefreshIndicator/MinimalVariant.tsx",
+     "src/components/ui/dialog.tsx",
+     "src/components/ui/dropdown-menu.tsx",
+     "src/components/ui/floating-action-button.tsx",
+     "src/components/ui/keyboard-shortcuts-help.tsx",
+     "src/components/ui/language-selector.tsx",
+     "src/components/ui/prediction-card.tsx",
+     "src/components/ui/pull-to-refresh.tsx",
+     "src/components/ui/query-state.tsx",
+     "src/components/ui/radio-group.tsx",
+     "src/components/ui/search-help-tooltip.tsx",
+     "src/components/ui/select.tsx",
+     "src/components/ui/sheet.tsx",
+     "src/components/ui/smart-breadcrumbs.tsx",
+     "src/components/ui/sparkline.tsx",
+     "src/components/ui/stepper.tsx",
+     "src/components/ui/timeline-item.tsx",
+     "src/components/ui/undo-toast.tsx",
+     "src/components/webhooks/WebhookSecurityPanel.tsx",
+     "src/hooks/useAchievementsSystem.tsx",
+     "src/hooks/useGlobalUndo.tsx",
+     "src/lib/__tests__/icones-lucide.test.tsx",
+     "src/lib/icones-lucide.tsx",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/AdvancedReportsPage.tsx",
+     "src/pages/AlertConfigurationsPage.tsx",
+     "src/pages/AlertsPage.tsx",
+     "src/pages/AnalyticsDashboardPage.tsx",
+     "src/pages/ApprovalsPage.tsx",
+     "src/pages/AuthPage.tsx",
+     "src/pages/Bitrix24Page.tsx",
+     "src/pages/CacheMonitoringPage.tsx",
+     "src/pages/ContactsPage.tsx",
+     "src/pages/DeliveryMetricsPage.tsx",
+     "src/pages/DriversPage.tsx",
+     "src/pages/ErrorMonitoringPage.tsx",
+     "src/pages/EvaluationsPage.tsx",
+     "src/pages/ExternalDataPage.tsx",
+     "src/pages/ForgotPasswordPage.tsx",
+     "src/pages/GeoBlockingPage.tsx",
+     "src/pages/HeatmapPage.tsx",
+     "src/pages/IPWhitelistPage.tsx",
+     "src/pages/IncidentsPage.tsx",
+     "src/pages/JobQueuePage.tsx",
+     "src/pages/LalamoveQuotaPage.tsx",
+     "src/pages/LalamoveSettingsPage.tsx",
+     "src/pages/LiveMapPage.tsx",
+     "src/pages/MapToolsPage.tsx",
+     "src/pages/MapsSettingsPage.tsx",
+     "src/pages/MetricsPage.panels.tsx",
+     "src/pages/MetricsPage.tsx",
+     "src/pages/NotFound.tsx",
+     "src/pages/NotificationHistoryPage.tsx",
+     "src/pages/OrdersPage.tsx",
+     "src/pages/PasswordResetApprovalsPage.tsx",
+     "src/pages/PerformanceDashboardPage.tsx",
+     "src/pages/PermissionsPage.tsx",
+     "src/pages/ProfilePage.tsx",
+     "src/pages/RateLimitDashboardPage.tsx",
+     "src/pages/ReportsPage.tsx",
+     "src/pages/ResetPasswordPage.tsx",
+     "src/pages/RiskRulesPage.dialogs.tsx",
+     "src/pages/RiskRulesPage.tsx",
+     "src/pages/RolesPage.tsx",
+     "src/pages/SLADashboardPage.tsx",
+     "src/pages/SLODashboardPage.tsx",
+     "src/pages/SecurityDashboardPage.tsx",
+     "src/pages/SettingsPage.tsx",
+     "src/pages/SystemHealthPage.tsx",
+     "src/pages/UAPISettingsPage.tsx",
+     "src/pages/UnauthorizedPage.tsx",
+     "src/pages/UserPreferencesPage.tsx",
+     "src/pages/WebhooksPage.tsx",
+     "src/pages/advancedReports/ReportsComparisonCard.tsx",
+     "src/pages/advancedReports/ReportsCostTab.tsx",
+     "src/pages/advancedReports/ReportsFilters.tsx",
+     "src/pages/advancedReports/ReportsGeographyTab.tsx",
+     "src/pages/advancedReports/ReportsHeader.tsx",
+     "src/pages/advancedReports/ReportsPerformanceTab.tsx",
+     "src/pages/alert-configurations/AlertConfigCard.tsx",
+     "src/pages/alert-configurations/alertConfigCard/ChannelGrid.tsx",
+     "src/pages/alert-configurations/alertConfigCard/EditDialog.tsx",
+     "src/pages/alert-configurations/alertConfigCard/EscalationToggle.tsx",
+     "src/pages/approvals/ApprovalCard.tsx",
+     "src/pages/approvals/PermanentDecisionDialog.tsx",
+     "src/pages/bitrix24/Bitrix24SubComponents.tsx",
+     "src/pages/cacheMonitoring/CacheRefreshHistoryCard.tsx",
+     "src/pages/drivers/DriverCard.tsx",
+     "src/pages/drivers/DriverConfirmDialog.tsx",
+     "src/pages/drivers/DriverEditDialog.tsx",
+     "src/pages/drivers/useDriversPageController.tsx",
+     "src/pages/evaluations/EvaluationDetails.tsx",
+     "src/pages/heatmap/HeatmapControls.tsx",
+     "src/pages/heatmap/HeatmapStatsPanel.tsx",
+     "src/pages/incidents/IncidentDesktopTable.tsx",
+     "src/pages/incidents/IncidentDialogs.tsx",
+     "src/pages/incidents/IncidentMobileList.tsx",
+     "src/pages/ip-whitelist/IPWhitelistDialogs.tsx",
+     "src/pages/ip-whitelist/ImportIPsDialog.tsx",
+     "src/pages/lalamove/LalamoveV3Explorer.tsx",
+     "src/pages/map-tools/CoordinateInput.tsx",
+     "src/pages/map-tools/GeocodingTab.tsx",
+     "src/pages/map-tools/IsochroneTab.tsx",
+     "src/pages/map-tools/MapMatchingTab.tsx",
+     "src/pages/map-tools/MatrixTab.tsx",
+     "src/pages/map-tools/OptimizationTab.tsx",
+     "src/pages/map-tools/RouteTab.tsx",
+     "src/pages/map-tools/StaticImageTab.tsx",
+     "src/pages/map-tools/TilequeryTab.tsx",
+     "src/pages/mapsSettings/GeoFunctionMatrix.tsx",
+     "src/pages/mapsSettings/GeoParityCard.tsx",
+     "src/pages/mapsSettings/GeoUsageCards.tsx",
+     "src/pages/messagingSettings/LedgerTab.tsx",
+     "src/pages/messagingSettings/OptoutsTab.tsx",
+     "src/pages/messagingSettings/ProvidersTab.tsx",
+     "src/pages/messagingSettings/RouteRow.tsx",
+     "src/pages/messagingSettings/RoutesTab.tsx",
+     "src/pages/messagingSettings/TemplatesTab.tsx",
+     "src/pages/messagingSettings/UsageTab.tsx",
+     "src/pages/notificationHistory/NotificationRow.tsx",
+     "src/pages/notificationHistory/PendingGeoEventsCard.tsx",
+     "src/pages/notificationHistory/StatsCards.tsx",
+     "src/pages/orders/OrderCard.tsx",
+     "src/pages/permissions/PermissionModuleList.tsx",
+     "src/pages/profile/AchievementsGallery.tsx",
+     "src/pages/ratelimit/RateLimitDialogs.tsx",
+     "src/pages/reports/ReportDistributionTab.tsx",
+     "src/pages/reports/ReportDriversTab.tsx",
+     "src/pages/reports/ReportOverviewTab.tsx",
+     "src/pages/reports/ReportStatsCards.tsx",
+     "src/pages/roles/AddUserDialog.tsx",
+     "src/pages/roles/RoleHierarchyCard.tsx",
+     "src/pages/settings/LateDeliveryCard.tsx",
+     "src/pages/settings/PushNotificationsCard.tsx",
+     "src/pages/settings/RouteDeviationCard.tsx",
+     "src/pages/settings/SoundSettingsCard.tsx",
+     "src/pages/settings/StoppedDriverCard.tsx",
+     "src/types/lucide-react-real.d.ts",
+     "tsconfig.app.json",
+     "vite.config.ts",
+     "vitest.config.ts"
+    ]
+   },
    {
     "sha": "c1f6fe9",
     "date": "2026-12-19",
@@ -119805,15 +120201,6 @@
     "files": [
      "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
     ]
-   },
-   {
-    "sha": "c6cbcc9",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): fecha item 598 no CSV de pendencias (#1609)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -119822,80 +120209,80 @@
     23
    ],
    [
+    "performance-budget.json",
+    3
+   ],
+   [
     ".github/workflows/ci.yml",
     3
    ],
    [
-    "docs/integracoes/zapp-lalamove.md",
+    "src/components/auth/PasswordStrengthIndicator.tsx",
     2
    ],
    [
-    "supabase/functions/_shared/channels/zapp.test.ts",
+    "src/components/layout/AppLayout.tsx",
     2
    ],
    [
-    "supabase/functions/_shared/channels/zapp.ts",
+    "src/components/layout/Header.tsx",
     2
    ],
    [
-    "supabase/functions/zapp-callback/index.ts",
+    "src/components/layout/HeaderUser.tsx",
     2
    ],
    [
-    "docs/agentes/github-ci.md",
+    "src/components/map/GeoHeatmap.tsx",
     2
    ],
    [
-    "scripts/ci/README.md",
+    "src/components/orders/AddressAutocomplete.tsx",
     2
    ],
    [
-    "src/hooks/useServiceWorker.ts",
+    "src/components/pwa/OfflineIndicator.tsx",
     2
    ],
    [
-    "performance-budget.json",
+    "src/components/ui/smart-breadcrumbs.tsx",
     2
    ],
    [
-    "eslint.config.js",
+    "src/hooks/useAchievementsSystem.tsx",
     2
    ],
    [
-    "scripts/ci/eslint-baseline.json",
+    "src/pages/AlertsPage.tsx",
     2
    ],
    [
-    "docs/integracoes/zapp-messaging-api.yaml",
-    1
+    "src/pages/ApprovalsPage.tsx",
+    2
    ],
    [
-    "docs/planos/PLANO_MENSAGERIA_MOTORISTAS_ZAPP_SMS_150_ETAPAS.md",
-    1
+    "src/pages/AuthPage.tsx",
+    2
    ],
    [
-    "scripts/ci/contrato-zapp.mjs",
-    1
+    "src/pages/IncidentsPage.tsx",
+    2
    ],
    [
-    "scripts/ci/contrato-zapp.unit.mjs",
-    1
+    "src/pages/OrdersPage.tsx",
+    2
    ],
    [
-    ".github/workflows/kpi-actions.yml",
-    1
+    "src/pages/PerformanceDashboardPage.tsx",
+    2
    ],
    [
-    "docs/ci/README.md",
-    1
+    "src/pages/ProfilePage.tsx",
+    2
    ],
    [
-    ".github/toolchain.json",
-    1
-   ],
-   [
-    ".github/workflows/deploy-edges.yml",
-    1
+    "src/pages/RateLimitDashboardPage.tsx",
+    2
    ]
   ]
  }
