@@ -21,6 +21,7 @@
 | `dp-sync` | `ext_cargos`, `ext_colaboradores`, `ext_departamentos` | — | — | — |
 | `escalate-alerts` | — | `get_pending_escalations` | — | — |
 | `evaluate-driver` | `alerts`, `driver_approval_queue`, `driver_evaluations`, `driver_incidents`, `drivers`, `lalamove_orders`, `rate_limit_logs`, `risk_rules` | — | — | — |
+| `eventos-inbox` | — | — | — | — |
 | `external-companies` | `vw_cadastros_externos` | — | `config.table`, `getConfig.table`, `listConfig.table` | — |
 | `external-db-bridge` | `query_telemetry` | — | `payload.table` | — |
 | `geo-admin` | `audit_log`, `user_roles` | — | — | — |
