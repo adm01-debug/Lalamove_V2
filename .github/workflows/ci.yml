@@ -151,6 +151,12 @@ jobs:
           node scripts/db-audit/check-migration-drift.mjs
           node scripts/db-audit/check-realtime-subscriptions.mjs
           node scripts/db-audit/supabase-usage-guard.mjs
+      # A pasta supabase/functions/_shared/promo-tarefas e COPIA do kit
+      # (adm01-debug/Promo_Tarefas_Integra-o_Sistemas), nao codigo deste repo. Sem
+      # este passo, uma edicao local na copia passa despercebida e o proximo
+      # vendor-sync a apaga em silencio, levando junto a correcao de quem editou.
+      - name: Copia vendorizada do promo-tarefas intacta
+        run: node scripts/check-promo-tarefas.mjs
       - name: Baseline de variaveis da Vercel integro
         run: node scripts/ci/vercel-env-baseline.mjs --target=production
       - name: Testa o lint de mensagem de commit
@@ -239,6 +245,12 @@ jobs:
           printf '{ "nodeModulesDir": true }' > "$RUNNER_TEMP/deno.json"
           find supabase/functions -name index.ts | sort > "$RUNNER_TEMP/edges.txt"
           xargs deno check --config "$RUNNER_TEMP/deno.json" < "$RUNNER_TEMP/edges.txt"
+      # As 180 provas do kit (envelope, assinatura HMAC, chave de negocio,
+      # contrato e idempotencia do recebedor) sao Deno e ficam fora do vitest
+      # deste repo, que so inclui src/**. Sem este passo, `eventos-inbox` entra
+      # em producao com o typecheck como unica prova.
+      - name: Testes do kit promo-tarefas (Deno, sem banco)
+        run: deno test --node-modules-dir=none supabase/functions/_shared/promo-tarefas/
 
   guards-perimetro:
     timeout-minutes: 15
