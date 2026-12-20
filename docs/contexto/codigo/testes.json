@@ -383,11 +383,11 @@
   {
    "arquivo": "scripts/ci/bundle-budget.unit.mjs",
    "tipo": "guard (node --test)",
-   "linhas": 175,
+   "linhas": 187,
    "testa": [
     "scripts/ci/bundle-budget.mjs"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "scripts/ci/check-bundle-secrets.unit.mjs",

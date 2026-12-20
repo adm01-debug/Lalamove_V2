@@ -123,7 +123,7 @@
    "arquivo": "scripts/ci/bundle-budget.mjs",
    "pasta": "scripts/ci",
    "descricao": "Guard do budget de bundle inicial. Le dist/index.html, soma o gzip de todo JS carregado no first paint (script[type=module] + link[rel=modulepreload]) e do",
-   "linhas": 237,
+   "linhas": 245,
    "env": [],
    "npm_scripts": [],
    "workflows": [

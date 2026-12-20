@@ -22909,7 +22909,7 @@
         "callers": {
           "code": [
             {
-              "file": "src/hooks/useActiveAlerts.ts",
+              "file": "src/services/alerts.ts",
               "hits": 1
             }
           ],
@@ -23326,7 +23326,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql",
+              "file": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql",
               "hits": 1
             },
             {
@@ -23626,7 +23626,7 @@
         "callers": {
           "code": [
             {
-              "file": "src/hooks/useApprovalActions.ts",
+              "file": "src/services/drivers.ts",
               "hits": 1
             }
           ],
@@ -28172,7 +28172,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20260813125422_795480be-987b-45ae-8e7f-e81ab020ce23.sql",
+              "file": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql",
               "hits": 1
             },
             {
@@ -36865,7 +36865,7 @@
         "version": "20270108090000"
       },
       {
-        "name": "backfill_delay_minutes",
+        "name": "mfa_exigido_nas_tabelas_de_seguranca",
         "statements": null,
         "version": "20270109090000"
       },

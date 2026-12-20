@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e5547f0f9b2bb89e48411d9ef216011382b80808",
+  "sha": "abf16145800c3e5c26d2cf3e2f5a49bb25cf06e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-19 21:21 UTC",
+  "generated_at": "2026-12-20 06:17 UTC",
   "files_total": 2198,
   "code_files": 1927,
-  "code_lines": 261991
+  "code_lines": 262011
  },
  "version": "1.3.2",
- "facts_hash": "c6ed0de46a965a2a",
+ "facts_hash": "420233a77344a828",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -23851,7 +23851,7 @@
   {
    "module": "scripts",
    "files": 185,
-   "lines": 37973,
+   "lines": 37993,
    "tables": [
     "a",
     "active_tracking",
@@ -80367,7 +80367,7 @@
   },
   "scripts/ci/bundle-budget.mjs": {
    "path": "scripts/ci/bundle-budget.mjs",
-   "lines": 237,
+   "lines": 245,
    "exports": [
     "function extractInitialAssets",
     "function gzipKB",
@@ -80394,13 +80394,14 @@
   },
   "scripts/ci/bundle-budget.unit.mjs": {
    "path": "scripts/ci/bundle-budget.unit.mjs",
-   "lines": 175,
+   "lines": 187,
    "navigates": [
     "/assets/index-abc.css",
     "/assets/vendor-core-abc.js",
     "/fonts/x.woff2"
    ],
    "rule_comments": [
+    "regra do hash o corte virava `lazy` no `-` e acusava `chunk:lazy-module`",
     "── Regra de chunking: NAO portada ───────────────────────────────────────────",
     "2026-11-08) NAO define manualChunks nem codeSplitting: nao ha regra para vigiar,"
    ]
@@ -119460,10 +119461,20 @@
   }
  },
  "git": {
-  "sha": "e5547f0f9b2bb89e48411d9ef216011382b80808",
+  "sha": "abf16145800c3e5c26d2cf3e2f5a49bb25cf06e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "abf1614",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "fix(ci): bundle-budget reconhece chunk cujo hash contem hifen (#1640)",
+    "files": [
+     "scripts/ci/bundle-budget.mjs",
+     "scripts/ci/bundle-budget.unit.mjs"
+    ]
+   },
    {
     "sha": "e5547f0",
     "date": "2026-12-19",
@@ -120130,18 +120141,6 @@
      "supabase/functions/zapp-callback/index.ts",
      "supabase/functions/zapp-callback/security.ts"
     ]
-   },
-   {
-    "sha": "61b6b51",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "feat(lint): liga eslint-plugin-security para pegar padroes inseguros (item 707) (#1614)",
-    "files": [
-     "eslint.config.js",
-     "package-lock.json",
-     "package.json",
-     "scripts/ci/eslint-baseline.json"
-    ]
    }
   ],
   "hot_files": [
@@ -120154,11 +120153,11 @@
     3
    ],
    [
-    "eslint.config.js",
+    "scripts/ci/bundle-budget.mjs",
     2
    ],
    [
-    "scripts/ci/eslint-baseline.json",
+    "scripts/ci/bundle-budget.unit.mjs",
     2
    ],
    [

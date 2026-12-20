@@ -331,7 +331,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20270106100000 | [auto_resolucao_de_alertas_uapi](migrations/20270106100000_auto_resolucao_de_alertas_uapi.sql) | 6 |
 | 20270107090000 | [prazo_do_pedido_reconstruido](migrations/20270107090000_prazo_do_pedido_reconstruido.sql) | 0 |
 | 20270108090000 | [sync_404_encerra_pedido_ausente](migrations/20270108090000_sync_404_encerra_pedido_ausente.sql) | 6 |
-| 20270109090000 | [backfill_delay_minutes](migrations/20270109090000_backfill_delay_minutes.sql) | 0 |
+| 20270109090000 | [mfa_exigido_nas_tabelas_de_seguranca](migrations/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql) | 0 |
 | 20270109100000 | [fecha_policies_abertas_da_reconstrucao](migrations/20270109100000_fecha_policies_abertas_da_reconstrucao.sql) | 0 |
 | 20270109110000 | [limite_de_desafio_de_passkey](migrations/20270109110000_limite_de_desafio_de_passkey.sql) | 0 |
 | 20270109120000 | [fila_de_aprovacao_por_motorista](migrations/20270109120000_fila_de_aprovacao_por_motorista.sql) | 0 |
