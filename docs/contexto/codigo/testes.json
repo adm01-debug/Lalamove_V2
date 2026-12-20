@@ -14,11 +14,11 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 632,
+ "total": 640,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
-  "edge (deno)": 167,
+  "edge (deno)": 175,
   "guard (node --test)": 48,
   "unit (vitest)": 359
  },
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 170
+   "arquivos": 178
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4642,6 +4642,88 @@
    "casos": 1
   },
   {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 233,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 146,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
+   ],
+   "casos": 20
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 118,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 1189,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/contrato.ts"
+   ],
+   "casos": 75
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 368,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/envelope.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 25
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 173,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/horasUteis.ts"
+   ],
+   "casos": 30
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 81,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 200,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/api.ts",
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/banco.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "supabase/functions/_shared/promo-tarefas/http.ts",
+    "supabase/functions/_shared/promo-tarefas/inbox.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/_shared/request-id.test.ts",
    "tipo": "edge (deno)",
    "linhas": 43,
@@ -6154,6 +6236,17 @@
   "supabase/functions/_shared/order-status-vocabulary.ts": 1,
   "supabase/functions/_shared/orderStatus.ts": 3,
   "supabase/functions/_shared/phone.ts": 3,
+  "supabase/functions/_shared/promo-tarefas/api.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 5,
+  "supabase/functions/_shared/promo-tarefas/banco.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/contrato.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/envelope.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": 4,
+  "supabase/functions/_shared/promo-tarefas/horasUteis.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/http.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/inbox.ts": 1,
   "supabase/functions/_shared/request-id.ts": 1,
   "supabase/functions/_shared/resend-key.ts": 1,
   "supabase/functions/_shared/resilienciaIntegracao.ts": 1,
@@ -6335,6 +6428,7 @@
    "bitrix24-oauth-callback",
    "bitrix24-sync",
    "dp-sync",
+   "eventos-inbox",
    "external-companies",
    "llm-wh",
    "mcp-query",

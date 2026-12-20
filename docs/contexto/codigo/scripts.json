@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 129,
+ "total": 131,
  "nota": "scripts soltos na raiz de scripts/ são legado de sessões antigas (alguns com segredo commitado) — ver AGENTS.md; automação nova vai em scripts/<nome>/ com README.",
  "scripts": [
   {
@@ -53,6 +53,30 @@
    "npm_scripts": [],
    "workflows": [
     "backup-diario.yml"
+   ],
+   "solto_na_raiz_de_scripts": true,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-migrations.mjs",
+   "pasta": "scripts",
+   "descricao": "* check-migrations — o repositorio continua sendo a verdade do banco.",
+   "linhas": 193,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "solto_na_raiz_de_scripts": true,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/check-promo-tarefas.mjs",
+   "pasta": "scripts",
+   "descricao": "* check-promo-tarefas — reprova edição local da cópia vendor do promo-tarefas.",
+   "linhas": 177,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
    ],
    "solto_na_raiz_de_scripts": true,
    "orfao": false
@@ -207,7 +231,7 @@
    "arquivo": "scripts/ci/check-edge-contracts.mjs",
    "pasta": "scripts/ci",
    "descricao": "Guarda (etapa 45): nenhuma Edge Function nova fica sem contrato. Regua: toda `supabase/functions/<nome>/index.ts` precisa",
-   "linhas": 163,
+   "linhas": 173,
    "env": [],
    "npm_scripts": [],
    "workflows": [

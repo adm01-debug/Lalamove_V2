@@ -1,12 +1,14 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `abf1614580` · branch `main` · 2026-12-20 06:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `840caf913e` · branch `main` · 2026-12-20 12:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
 
 | Termo | Significado / valores | Tamanho | Origem |
 |---|---|---|---|
+| `acesso_papeis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `active_tracking` | Tracking em tempo real dos motoristas: velocidade, heading, ETA, deteccao de parada e desvio de rota. | 15 colunas | migration |
 | `alert_configurations` | Configuracoes de alertas por tipo/canal: templates, intervalo minimo, condicoes personalizadas. | 12 colunas | migration |
 | `alert_dedup` | Controle de deduplicacao de alertas para evitar envio duplicado no mesmo intervalo. | 6 colunas | migration |
@@ -22,6 +24,8 @@
 | `bitrix24_tokens` | Tokens OAuth2 do Bitrix24 com refresh. | 7 colunas | migration |
 | `blocked_ips` | IPs bloqueados por rate limit/seguranca com motivo e expiracao. | 11 colunas | migration |
 | `cache_refresh_log` | Historico de refresh das materialized views de cache (inicio, fim, duracao, erro). | 9 colunas | migration |
+| `chave_mestra_alvo` | Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo. | 3 colunas | migration |
+| `chave_mestra_registro` | Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono. | 6 colunas | migration |
 | `contacts` | Contatos cadastrados (empresas/parceiros) para integracao externa. | 10 colunas | migration |
 | `contract_version_usage` | Uso de versoes de contrato por periodo. | 8 colunas | migration |
 | `contract_version_usage_monthly` | Agregado mensal de uso de versoes de contrato. | 9 colunas | migration |
@@ -33,6 +37,9 @@
 | `drivers` | Cadastro de motoristas com metricas de performance e score de risco. | 18 colunas | migration |
 | `edge_secrets` | Cofre de chaves de servico lido por edges e por RPC SECURITY DEFINER. Sem policy de SELECT: o valor nunca vai ao navegador. | 4 colunas | migration |
 | `email_verifications` | Tokens de verificacao de email com expiracao. | 7 colunas | migration |
+| `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `ext_cargos` | Espelho de Departamento_Pessoal_V3.cargos. Fonte unica: DP. | 6 colunas | migration |
 | `ext_colaboradores` | Espelho de Departamento_Pessoal_V3.colaboradores. Fonte unica: DP. Sem cpf, salario ou dados bancarios (LGPD). | 15 colunas | migration |
 | `ext_contatos` | Espelho de Singu_V2.contacts. Fonte unica: Singu. | 10 colunas | migration |
@@ -77,12 +84,15 @@
 | `notification_optouts` | Telefones que pediram para nao receber avisos geo (etapa 60). send-notification consulta antes de enviar. | 4 colunas | migration |
 | `notification_routes` | Rota evento x papel (etapa 78): canais em ordem, espera antes do fallback e se exige resposta. | 9 colunas | migration |
 | `order_geo_events` | Eventos geograficos por pedido (aproximando/chegou coleta e entrega, atraso) — 1 por (pedido, evento, parada). | 14 colunas | migration |
+| `outbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `outbox_entregas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `password_reset_requests` | Requisicoes de reset de senha com aprovacao de admin. | 11 colunas | migration |
 | `password_reset_tokens` | Tokens de reset de senha com expiracao. | 7 colunas | migration |
 | `permissions` | Permissoes granulares do sistema por modulo e acao. | 6 colunas | migration |
 | `query_telemetry` | Telemetria de consultas (logica/duracao/erro) para auditoria. | 13 colunas | migration |
 | `rate_limit_logs` | Log de requisicoes por endpoint para monitoramento de rate limiting. | 11 colunas | migration |
 | `region_cache` | Cache por regiao para performance de consultas. | 4 colunas | migration |
+| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
 | `report_presets` | Presets de relatorios salvos pelos usuarios. | 6 colunas | migration |
 | `risk_rules` | Regras configuráveis para cálculo de risk score. Campos aceitos pelo avaliador  | 8 colunas | migration |
 | `role_permissions` | Associacao entre roles e permissoes (RBAC). | 4 colunas | migration |
@@ -90,6 +100,26 @@
 | `saved_filters` | Filtros salvos por usuários para diferentes entidades | 8 colunas | migration |
 | `security_test_logs` | Registro de testes de seguranca executados. | 8 colunas | migration |
 | `system_logs` | Logs estruturados do sistema | 7 colunas | migration |
+| `tarefa_anexos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `tarefa_carteira` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `tarefa_checklist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `tarefa_colunas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `tarefa_comentarios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `tarefa_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
+| `tarefa_eventos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `tarefa_feriados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `tarefa_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `tarefa_modelos_aviso` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `tarefa_motivos_cancelamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `tarefa_papeis_vagos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `tarefa_quadros` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
+| `tarefa_robo_execucoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `tarefa_robo_passos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `tarefa_robo_versoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
+| `tarefa_robos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
+| `tarefa_rodizio_posicao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
+| `tarefa_times_dp` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
+| `tarefas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 50 colunas | migration |
 | `tracking_events` | Eventos de tracking particionados por mes (particionamento). | 10 colunas | migration |
 | `user_devices` | Dispositivos registrados dos usuarios para deteccao de novo login. | 14 colunas | migration |
 | `user_passkeys` | Chaves WebAuthn/passkeys registradas por usuario. | 11 colunas | migration |
@@ -225,6 +255,14 @@
 | `RATE_LIMIT_EXEMPT_EVENTS` (TS) | "DRIVER_ARRIVED_PICKUP", "DRIVER_ARRIVED_DELIVERY", |  | `supabase/functions/_shared/messaging/router.ts` |
 | `MULTI_CHANNEL_EVENTS` (TS) | "ORDER_CANCELLED" |  | `supabase/functions/_shared/messaging/router.ts` |
 | `BUDGET_EXEMPT_EVENTS` (TS) | "ORDER_CANCELLED" |  | `supabase/functions/_shared/messaging/router.ts` |
+| `MotivoAssinatura` (TS) | sem_segredo \| sem_assinatura \| carimbo_invalido \| fora_da_janela \| assinatura_invalida |  | `supabase/functions/_shared/promo-tarefas/assinatura.ts` |
+| `Dialeto` (TS) | kit \| corpo |  | `supabase/functions/_shared/promo-tarefas/assinatura.ts` |
+| `ModoAssinatura` (TS) | estrito \| transicao |  | `supabase/functions/_shared/promo-tarefas/assinatura.ts` |
+| `TIPOS_COM_CICLO` (TS) | 'os.fechada', 'triagem.ok', 'gravacao.concluida' |  | `supabase/functions/_shared/promo-tarefas/chaveNegocio.ts` |
+| `KEYWORDS_SUPORTADAS` (TS) | '$schema', '$id', 'title', 'description', 'type', 'required', 'properties', 'additionalProperties', 'items', 'minItems', 'enum', 'minLength', 'minimum', 'format', |  | `supabase/functions/_shared/promo-tarefas/contrato.ts` |
+| `FORMATOS_SUPORTADOS` (TS) | 'uuid', 'date-time', 'date' |  | `supabase/functions/_shared/promo-tarefas/contrato.ts` |
+| `ModoEnvelope` (TS) | v1 \| v2 |  | `supabase/functions/_shared/promo-tarefas/envelope.ts` |
+| `ModoContrato` (TS) | off \| avisar \| exigir |  | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | `ChaveStage` (TS) | NEW \| PREPARATION \| APPROVAL \| IN_PROCESS \| WON \| LOSE |  | `supabase/functions/bitrix24-spa-sync/mapping.ts` |
 | `AcaoSync` (TS) | criar \| atualizar \| pular |  | `supabase/functions/bitrix24-spa-sync/mapping.ts` |
 | `DestinoDaAvaliacao` (TS) | BLOQUEIO \| FILA_MANUAL \| NADA |  | `supabase/functions/evaluate-driver/fila.ts` |
@@ -272,7 +310,6 @@ _nenhum item encontrado_
 | status | valor `number` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/geo-gateway.ts` |
 | status | valor `PROCESSING` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/JobQueuePage.tsx` |
 | status | valor `Situação` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/externalData/ExternalRecordDialog.tsx` |
-| status | valor `entregue` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/channels/sms.ts`<br>`escreve:supabase/functions/_shared/contract.fixtures.ts` |
 | status | valor `falha` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/channels/sms.ts` |
 | status | valor `enviado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/channels/sms.ts` |
 | status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/channels/zapp.ts`<br>`compara:supabase/functions/lalamove-api/index.ts`<br>`compara:supabase/functions/lalamove-api/proofsSync.ts`<br>`compara:supabase/functions/zapp-callback/ledger.ts` |
@@ -479,7 +516,14 @@ _nenhum item encontrado_
 - `ext_colaboradores.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `lalamove_quotations.status` tem valores ['CONSUMED', 'EXPIRED', 'QUOTED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `lalamove_uapi_write_queue.status` tem valores ['falhou', 'feito', 'pendente', 'processando'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 2/91 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `fixture_route_curitiba`, `auth.users`
+- `outbox_entregas.status` tem valores ['entregue', 'enviando', 'erro', 'morto', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `tarefa_colunas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- 30/121 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `acesso_usuario`, `tarefa_feriados`, `tarefa_quadros`, `tarefa_colunas`, `tarefa_motivos_cancelamento`, `regras_tarefa`, `tarefas` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

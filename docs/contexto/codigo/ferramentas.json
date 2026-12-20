@@ -3,10 +3,10 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1415)",
-   "SQL (362)",
+   "TypeScript (1436)",
+   "SQL (366)",
    "Markdown (157)",
-   "JavaScript (151)",
+   "JavaScript (153)",
    "JSON (54)",
    "YAML (15)",
    "Shell (10)",
@@ -200,6 +200,7 @@
    ],
    "permissoes": [],
    "scripts_usados": [
+    "scripts/check-promo-tarefas.mjs",
     "scripts/ci/a11y-button-name-ratchet.mjs",
     "scripts/ci/bundle-budget.mjs",
     "scripts/ci/check-agents-md-integrity.mjs",
@@ -839,6 +840,10 @@
    "MAPBOX_TOKENS_API_TOKEN",
    "MAPBOX_USERNAME",
    "PASSKEY_EXPECTED_ORIGIN",
+   "PROMO_EVENTOS_ASSINATURA",
+   "PROMO_EVENTOS_CONTRATO",
+   "PROMO_EVENTOS_ENVELOPE",
+   "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "QUOTATION_REVALIDATE_AFTER_MS",
    "RESEND_API_KEY",
    "SINGU_SUPABASE_SECRET_KEY",
@@ -1118,6 +1123,10 @@
     "arquivos": 2
    },
    {
+    "host": "exemplo.invalid",
+    "arquivos": 2
+   },
+   {
     "host": "lalamo.ve",
     "arquivos": 2
    },
@@ -1227,10 +1236,6 @@
    },
    {
     "host": "example.test",
-    "arquivos": 1
-   },
-   {
-    "host": "exemplo.invalid",
     "arquivos": 1
    },
    {
@@ -1383,6 +1388,7 @@
    "MAPBOX_SERVER_TOKEN",
    "MAPBOX_TOKENS_API_TOKEN",
    "MAPBOX_USERNAME",
+   "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "RESEND_API_KEY",
    "SINGU_SUPABASE_SECRET_KEY",
    "SINGU_SUPABASE_SERVICE_ROLE_KEY",
@@ -1404,6 +1410,7 @@
    "check-driver-alerts",
    "escalate-alerts",
    "evaluate-driver",
+   "eventos-inbox",
    "lalamove-webhook",
    "llm-wh",
    "login-guard",

@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (274)",
-   "supabase/functions/<edge> (170)",
+   "supabase/functions/<edge> (178)",
    "co-localizado (*.test) (73)"
   ],
   "edge_functions": "supabase/functions",
@@ -53,7 +53,7 @@
   "hooks": "use + PascalCase",
   "servicos": "camelCase (78%)",
   "edge_functions": "kebab-case (100%)",
-  "tabelas": "snake_case (95%)"
+  "tabelas": "snake_case (94%)"
  },
  "barrels_index": 5,
  "extensao_componentes": [
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "feat(eventos): Lalamove recebe eventos da malha do ecossistema (#1658)",
    "fix(ci): bundle-budget reconhece chunk cujo hash contem hifen (#1640)",
    "chore(migrations): ledger igual a producao e arquivos com o nome do ledger (#1647)",
    "fix(ci): tira baseline obsoleta de tipos e tipo da view driver_stats_cache (item 785) (#1652)",
-   "chore(lint): trava max-len de 400 caracteres em src (item 227) (#1657)",
-   "chore(estilo): reformatar as 18 linhas com 400+ caracteres em src (item 227) (#1656)"
+   "chore(lint): trava max-len de 400 caracteres em src (item 227) (#1657)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

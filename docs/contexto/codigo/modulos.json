@@ -1914,9 +1914,9 @@
   },
   {
    "modulo": "functions",
-   "arquivos": 174,
-   "testes": 172,
-   "linhas": 36028,
+   "arquivos": 187,
+   "testes": 180,
+   "linhas": 38461,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2012,6 +2012,9 @@
     "edge_secret",
     "email_has_account",
     "end_order_tracking",
+    "eventos_finalizar",
+    "eventos_receber",
+    "eventos_reservar_lote",
     "geo_budget_status",
     "geo_emit_event",
     "geo_usage_increment",
@@ -2027,7 +2030,10 @@
     "record_blocked_attempt",
     "record_failed_login_v2",
     "record_messaging_usage",
-    "resolve_alerts_por_titulo"
+    "resolve_alerts_por_titulo",
+    "tarefas_api_atualizar",
+    "tarefas_api_listar",
+    "tarefas_processar_evento"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -2063,6 +2069,10 @@
     "MAPBOX_TOKENS_API_TOKEN",
     "MAPBOX_USERNAME",
     "PASSKEY_EXPECTED_ORIGIN",
+    "PROMO_EVENTOS_ASSINATURA",
+    "PROMO_EVENTOS_CONTRATO",
+    "PROMO_EVENTOS_ENVELOPE",
+    "PROMO_EVENTOS_WEBHOOK_SECRETS",
     "QUOTATION_REVALIDATE_AFTER_MS",
     "RESEND_API_KEY",
     "SINGU_SUPABASE_SECRET_KEY",
@@ -2179,6 +2189,9 @@
      "edge_secret",
      "email_has_account",
      "end_order_tracking",
+     "eventos_finalizar",
+     "eventos_receber",
+     "eventos_reservar_lote",
      "geo_budget_status",
      "geo_emit_event",
      "geo_usage_increment",
@@ -2194,7 +2207,10 @@
      "record_blocked_attempt",
      "record_failed_login_v2",
      "record_messaging_usage",
-     "resolve_alerts_por_titulo"
+     "resolve_alerts_por_titulo",
+     "tarefas_api_atualizar",
+     "tarefas_api_listar",
+     "tarefas_processar_evento"
     ]
    },
    "importado_por_outros_modulos": [
