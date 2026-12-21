@@ -3655,7 +3655,7 @@
   {
    "arquivo": "src/pages/__tests__/AlertConfigurationsPage.banner.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 156,
+   "linhas": 155,
    "testa": [
     "src/pages/AlertConfigurationsPage.tsx",
     "src/pages/alert-configurations/separarDestinos.ts"
@@ -3859,7 +3859,7 @@
   {
    "arquivo": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 341,
+   "linhas": 339,
    "testa": [
     "src/hooks/useAlertConfigurations.ts",
     "src/pages/alert-configurations/AlertConfigCard.tsx"

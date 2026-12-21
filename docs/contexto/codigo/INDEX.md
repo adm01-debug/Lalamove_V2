@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `d7c0eef5a3970ec498b0b857a28a3d602e953290` (2026-12-21T12:07:23-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `e94772658aea252626371245b338102bf2c98928` (2026-12-21T13:17:52-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 2261 |
 | arquivos_codigo | 1589 |
-| linhas_codigo | 234737 |
+| linhas_codigo | 234732 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -327,7 +327,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15188 nós · 34532 arestas · 1013 comunidades · grafo do commit `d7c0eef5`
+- 15188 nós · 34532 arestas · 1013 comunidades · grafo do commit `e9477265`
 - comunidades maiores: contract.ts (214), icones-lucide.tsx (197), utils.ts (174), cn (161), vitest (152), send-notification/index.ts (150), App.tsx (139), Sidebar.tsx (136), react (127), EvaluationsPage.tsx (127), ref_node_fs (123), ref_node_url (121)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
@@ -439,6 +439,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-21 `e947726` chore(alertas): remove campos mortos do Bitrix24 dos hooks de alerta (#1666)
 - 2026-12-21 `d7c0eef` feat(bitrix): retira a tela legada do Bitrix24 do front (#1664)
 - 2026-12-21 `b245460` feat(saude): cadastros externos (Singu) substituem Bitrix24 no painel e no gate (#1663)
 - 2026-12-21 `30bf12a` feat(alertas): canal Zapp colaborador (DP) substitui tarefa Bitrix24 no despacho (#1662)
@@ -453,7 +454,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-19 `ff322b5` fix(edge): usa WebCrypto nativo no webhook em vez do std/crypto com wasm (#1653)
 - 2026-12-19 `00f6208` fix(a11y): marca icone decorativo do lucide com aria-hidden (item 218) (#1650)
 - 2026-12-19 `c1f6fe9` feat(zapp): envia localizacao, contato e escolha e le mensagem e saude no canal (itens 518/529/530/690/534) (#1649)
-- 2026-12-19 `37608f5` feat(zapp): header X-Api-Version enviado, aceito e travado no contrato (item 689) (#1588)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

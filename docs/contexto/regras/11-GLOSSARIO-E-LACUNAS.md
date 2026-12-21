@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d7c0eef5a3` · branch `main` · 2026-12-21 15:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e94772658a` · branch `main` · 2026-12-21 16:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -392,7 +392,6 @@ _nenhum item encontrado_
 | coluna | coluna `route_provider` usada no código não existe no schema de `active_tracking` |  |
 | coluna | coluna `speed` usada no código não existe no schema de `active_tracking` |  |
 | coluna | coluna `tracking_ended_at` usada no código não existe no schema de `active_tracking` |  |
-| coluna | coluna `bitrix24_user_ids` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `conditions` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `created_by` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `email_addresses` usada no código não existe no schema de `alert_configurations` |  |
@@ -404,7 +403,6 @@ _nenhum item encontrado_
 | coluna | coluna `message_template` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `min_interval_seconds` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `n8n_webhook_url` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `notify_email` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `notify_n8n_webhook` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `notify_slack` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `notify_sms` usada no código não existe no schema de `alert_configurations` |  |

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d7c0eef5a3` · branch `main` · 2026-12-21 15:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e94772658a` · branch `main` · 2026-12-21 16:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3225,7 +3225,6 @@ _nenhum item encontrado_
 | `notify_whatsapp` | `src/hooks/useAlertConfigurations.ts` |
 | `notify_zapp_group` | `src/hooks/useAlertConfigurations.ts` |
 | `notify_zapp_message` | `src/hooks/useAlertConfigurations.ts` |
-| `notify_bitrix24_task` | `src/hooks/useAlertSettings.ts` |
 | `notify_email` | `src/hooks/useAlertSettings.ts` |
 | `notify_n8n_webhook` | `src/hooks/useAlertSettings.ts` |
 | `notify_slack` | `src/hooks/useAlertSettings.ts` |
