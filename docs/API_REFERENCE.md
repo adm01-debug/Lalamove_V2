@@ -405,33 +405,7 @@ const signature = crypto
 
 ---
 
-### 6. bitrix24-sync
-
-**Endpoint:** `POST /functions/v1/bitrix24-sync`
-
-**Descrição:** Sincroniza pedidos com Bitrix24 CRM
-
-**Request Body:**
-```json
-{
-  "orderId": "550e8400-e29b-41d4-a716-446655440000",
-  "action": "sync"
-}
-```
-
-**Response 200:**
-```json
-{
-  "success": true,
-  "dealId": "12345",
-  "stageId": "C1:NEW",
-  "syncedAt": "2025-12-25T10:30:00Z"
-}
-```
-
----
-
-### 7. get-mapbox-token
+### 6. get-mapbox-token
 
 **Endpoint:** `GET /functions/v1/get-mapbox-token`
 
@@ -447,7 +421,7 @@ const signature = crypto
 
 ---
 
-### 8. check-driver-alerts
+### 7. check-driver-alerts
 
 **Endpoint:** `POST /functions/v1/check-driver-alerts`
 
@@ -483,7 +457,7 @@ const signature = crypto
 
 ---
 
-### 9. simulate-driver-movement
+### 8. simulate-driver-movement
 
 **Endpoint:** `POST /functions/v1/simulate-driver-movement`
 

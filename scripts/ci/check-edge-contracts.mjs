@@ -46,8 +46,6 @@ export const SEM_CONTRATO_POR_DESENHO = new Map([
   // evento da malha nasceria marcado como obsoleto; e o index.ts e copia literal
   // do kit, conferida por scripts/check-promo-tarefas.mjs, que reprova se editado.
   ["eventos-inbox", "recebedor da malha: contrato e do ecossistema (contratos/eventos/*), assinatura HMAC sobre bytes crus"],
-  // Retorno de OAuth: o portal manda `code`/`state`/`error` na QUERY, nunca corpo.
-  ["bitrix24-oauth-callback", "retorno de OAuth do Bitrix, parametros so na query"],
   // Cron/acao autenticada por JWT: nenhuma le `req.json`/`req.text`.
   ["dp-sync", "sincronizacao por cron sem corpo; papel vem do JWT"],
   ["singu-sync", "sincronizacao por cron sem corpo; papel vem do JWT"],

@@ -12,10 +12,6 @@
 
 | Função | Tabelas | RPCs | From em variável | SQL cru |
 |---|---|---|---|---|
-| `bitrix24-oauth-callback` | `bitrix24_tokens` | — | — | — |
-| `bitrix24-process-queue` | `bitrix24_activities`, `bitrix24_stage_mappings`, `bitrix24_sync`, `bitrix24_tokens` | `devolver_bitrix24_sync_travado` | — | — |
-| `bitrix24-spa-sync` | `bitrix24_activities`, `bitrix24_spa_sync`, `bitrix24_stage_mappings`, `bitrix24_tokens`, `lalamove_orders`, `lalamove_stops`, `notification_messages` | — | — | — |
-| `bitrix24-sync` | `bitrix24_activities`, `bitrix24_stage_mappings`, `bitrix24_sync`, `bitrix24_tokens`, `lalamove_orders` | — | — | — |
 | `check-driver-alerts` | `active_tracking`, `alert_configurations`, `alerts` | — | — | — |
 | `check-external-api` | `ext_contatos`, `ext_empresas`, `vw_colaboradores` | `geo_usage_increment` | — | — |
 | `dp-sync` | `ext_cargos`, `ext_colaboradores`, `ext_departamentos` | — | — | — |
@@ -41,7 +37,6 @@
 | `passkey-login` | `user_passkeys`, `webauthn_challenges` | — | — | — |
 | `passkey-register` | `user_passkeys`, `webauthn_challenges` | — | — | — |
 | `password-reset-request` | `password_reset_requests` | `email_has_account` | — | — |
-| `rotate-tokens` | `alerts`, `bitrix24_tokens` | — | — | — |
 | `route-analyzer` | `alerts`, `drivers`, `lalamove_orders`, `user_roles` | — | — | — |
 | `send-manual-message` | `lalamove_orders` | — | — | — |
 | `send-notification` | `active_tracking`, `alert_configurations`, `alerts`, `alerts_sent`, `drivers`, `geo_defaults`, `job_queue`, `lalamove_orders`, `order_geo_events` | `claim_alert_notification`, `is_phone_opted_out`, `record_messaging_usage` | — | — |
@@ -59,15 +54,10 @@
 |---|---|
 | `active_tracking` | `check-driver-alerts`, `job-worker`, `lalamove-api`, `lalamove-webhook`, `send-notification`, `simulate-driver-movement`, `zapp-callback` |
 | `alert_configurations` | `check-driver-alerts`, `job-worker`, `send-notification`, `test-notification` |
-| `alerts` | `check-driver-alerts`, `evaluate-driver`, `geo-gateway`, `lalamove-api`, `lalamove-gateway`, `lalamove-token-refresh`, `lalamove-webhook`, `rotate-tokens`, `route-analyzer`, `send-notification`, `zapp-callback` |
+| `alerts` | `check-driver-alerts`, `evaluate-driver`, `geo-gateway`, `lalamove-api`, `lalamove-gateway`, `lalamove-token-refresh`, `lalamove-webhook`, `route-analyzer`, `send-notification`, `zapp-callback` |
 | `alerts_sent` | `send-notification` |
 | `audit_log` | `geo-admin` |
 | `auth_logs` | `new-device-alert` |
-| `bitrix24_activities` | `bitrix24-process-queue`, `bitrix24-spa-sync`, `bitrix24-sync` |
-| `bitrix24_spa_sync` | `bitrix24-spa-sync` |
-| `bitrix24_stage_mappings` | `bitrix24-process-queue`, `bitrix24-spa-sync`, `bitrix24-sync` |
-| `bitrix24_sync` | `bitrix24-process-queue`, `bitrix24-sync` |
-| `bitrix24_tokens` | `bitrix24-oauth-callback`, `bitrix24-process-queue`, `bitrix24-spa-sync`, `bitrix24-sync`, `rotate-tokens` |
 | `driver_approval_queue` | `evaluate-driver` |
 | `driver_evaluations` | `evaluate-driver` |
 | `driver_incidents` | `evaluate-driver`, `zapp-callback` |
@@ -89,13 +79,13 @@
 | `geo_usage_month` | `geo-gateway` |
 | `job_queue` | `send-notification` |
 | `lalamove_order_replacements` | `lalamove-webhook` |
-| `lalamove_orders` | `bitrix24-spa-sync`, `bitrix24-sync`, `evaluate-driver`, `job-worker`, `lalamove-api`, `lalamove-uapi`, `lalamove-webhook`, `route-analyzer`, `send-manual-message`, `send-notification`, `zapp-callback` |
+| `lalamove_orders` | `evaluate-driver`, `job-worker`, `lalamove-api`, `lalamove-uapi`, `lalamove-webhook`, `route-analyzer`, `send-manual-message`, `send-notification`, `zapp-callback` |
 | `lalamove_priority_fee_history` | `lalamove-api` |
 | `lalamove_quotations` | `lalamove-api` |
 | `lalamove_rate_limits` | `lalamove-api`, `lalamove-gateway` |
 | `lalamove_status_history` | `lalamove-api`, `lalamove-webhook` |
 | `lalamove_stop_proofs` | `lalamove-api`, `lalamove-webhook`, `zapp-callback` |
-| `lalamove_stops` | `bitrix24-spa-sync`, `job-worker`, `lalamove-api`, `lalamove-webhook`, `zapp-callback` |
+| `lalamove_stops` | `job-worker`, `lalamove-api`, `lalamove-webhook`, `zapp-callback` |
 | `lalamove_uapi_sessions` | `lalamove-token-refresh`, `lalamove-uapi` |
 | `lalamove_uapi_snapshot` | `lalamove-token-refresh`, `lalamove-uapi` |
 | `lalamove_uapi_statement_item` | `lalamove-uapi` |
@@ -103,7 +93,7 @@
 | `lalamove_webhook_config` | `lalamove-api` |
 | `mfa_sessions` | `mfa-session-log` |
 | `new_device_alerts` | `new-device-alert` |
-| `notification_messages` | `bitrix24-spa-sync`, `job-worker`, `zapp-callback` |
+| `notification_messages` | `job-worker`, `zapp-callback` |
 | `notification_optouts` | `zapp-callback` |
 | `order_geo_events` | `send-notification` |
 | `password_reset_requests` | `password-reset-request` |
@@ -129,7 +119,6 @@
 | `check_login_lockout_v2` | `login-guard` |
 | `claim_alert_notification` | `lalamove-api`, `lalamove-gateway`, `lalamove-token-refresh`, `send-notification` |
 | `clear_login_attempts` | `login-guard` |
-| `devolver_bitrix24_sync_travado` | `bitrix24-process-queue` |
 | `edge_secret` | `new-device-alert` |
 | `email_has_account` | `password-reset-request` |
 | `end_order_tracking` | `lalamove-webhook` |

@@ -254,8 +254,8 @@ await retryJob('job-uuid-aqui');
 
 ---
 
-### 4. sync_bitrix24
-**Objetivo:** Sincronizar dados com Bitrix24  
+### 4. sync_bitrix24 (desligado)
+**Objetivo:** tipo legado — integração Bitrix24 desligada (edges removidas).  
 **Payload:**
 ```json
 {
