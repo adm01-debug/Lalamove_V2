@@ -1,6 +1,61 @@
 import type { Json } from "../types";
 
 export type sistema_t = {
+  // O esquema do Bitrix24 foi descomissionado em producao pela migration
+  // `20261221150000_descomissiona_bitrix24`. Sobraram duas tabelas de arquivo,
+  // que existem so para auditoria e nao tem consumidor no front -- ficam tipadas
+  // aqui para o tipo refletir o banco real (check-tipos-vs-banco, item 785).
+  bitrix24_legado_arquivado: {
+        Row: {
+          arquivado_em: string
+          dados: Json
+          id: number
+          tabela: string
+        }
+        Insert: {
+          arquivado_em?: string
+          dados: Json
+          id?: number
+          tabela: string
+        }
+        Update: {
+          arquivado_em?: string
+          dados?: Json
+          id?: number
+          tabela?: string
+        }
+        Relationships: []
+  },
+  bitrix24_legado_tokens: {
+        Row: {
+          access_token: string
+          created_at: string
+          domain: string
+          expires_at: string
+          id: string
+          refresh_token: string
+          updated_at: string
+        }
+        Insert: {
+          access_token: string
+          created_at?: string
+          domain: string
+          expires_at: string
+          id?: string
+          refresh_token: string
+          updated_at?: string
+        }
+        Update: {
+          access_token?: string
+          created_at?: string
+          domain?: string
+          expires_at?: string
+          id?: string
+          refresh_token?: string
+          updated_at?: string
+        }
+        Relationships: []
+  },
   cache_refresh_log: {
         Row: {
           error_message: string | null

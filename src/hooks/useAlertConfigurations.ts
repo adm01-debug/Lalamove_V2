@@ -27,7 +27,6 @@ export interface AlertConfiguration {
   message_template: string | null;
   notify_whatsapp: boolean | null;
   notify_email: boolean | null;
-  notify_bitrix24_task?: boolean | null;
   notify_slack: boolean | null;
   notify_n8n_webhook: boolean | null;
   notify_sms: boolean | null;
@@ -39,7 +38,6 @@ export interface AlertConfiguration {
   slack_channels: string[] | null;
   sms_numbers: string[] | null;
   zapp_group_jids: string[];
-  bitrix24_user_ids?: number[] | null;
   // Colaborador (DP): contato individual no WhatsApp do Zapp Web V2 — telefone
   // com DDI, e-mail do colaborador (telefone sai do espelho do DP) ou JID de grupo.
   notify_zapp_message: boolean;
