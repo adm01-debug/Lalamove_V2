@@ -18,6 +18,13 @@
 --      coluna que ela seleciona);
 --   5. dropar colunas e tabelas;
 --   6. fechar os CHECKs que aceitavam valores mortos.
+--
+-- Convivencia com `20261221153101_desliga_bitrix24.sql` (#1665): aquela roda
+-- primeiro e so desliga (triggers, funcoes, crons, whitelist de
+-- `enfileirar_job`, REVOKE em `bitrix24_tokens`), sem DROP. Esta completa e e
+-- idempotente: todo DROP usa IF EXISTS, os arquivos passam por to_regclass e o
+-- `enfileirar_job` recriado e identico ao da 153101 (mesma assinatura, mesma
+-- whitelist de 12 tipos, mesmas guardas de papel).
 
 -- 1. Arquivo do legado ---------------------------------------------------------
 CREATE TABLE IF NOT EXISTS public.bitrix24_legado_arquivado (
@@ -62,7 +69,19 @@ BEGIN
 END;
 $$;
 
--- bitrix24_tokens fica de fora do arquivo de proposito: guarda segredo.
+-- bitrix24_tokens guarda segredo: em vez de copiar os valores para o arquivo,
+-- a propria tabela passa a ser o arquivo (renomeada, fechada para a API). Se a
+-- 20261221153101 rodar antes, ela sozinha ja fez o REVOKE; aqui fecha de novo.
+DO $$
+BEGIN
+  IF to_regclass('public.bitrix24_tokens') IS NOT NULL
+     AND to_regclass('public.bitrix24_legado_tokens') IS NULL THEN
+    EXECUTE 'ALTER TABLE public.bitrix24_tokens RENAME TO bitrix24_legado_tokens';
+  END IF;
+  IF to_regclass('public.bitrix24_legado_tokens') IS NOT NULL THEN
+    EXECUTE 'REVOKE ALL ON TABLE public.bitrix24_legado_tokens FROM PUBLIC, anon, authenticated';
+  END IF;
+END $$;
 
 -- 2. Cron ----------------------------------------------------------------------
 -- `bitrix24-process-queue-drain` consulta `bitrix24_sync` no proprio WHERE; sem
@@ -193,6 +212,7 @@ DROP TABLE IF EXISTS public.bitrix24_activities CASCADE;
 DROP TABLE IF EXISTS public.bitrix24_spa_sync CASCADE;
 DROP TABLE IF EXISTS public.bitrix24_stage_mappings CASCADE;
 DROP TABLE IF EXISTS public.bitrix24_sync CASCADE;
+-- bitrix24_tokens nao e dropada: virou public.bitrix24_legado_tokens (passo 1).
 DROP TABLE IF EXISTS public.bitrix24_tokens CASCADE;
 
 -- 6. CHECKs --------------------------------------------------------------------
