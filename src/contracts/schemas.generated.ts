@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 993d1e6ee7481a59f8e9a943d5c8e29366caab32d7fcfbcac83f38b8463c6678)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 a5c822924d99997cfeaf8791e0cbffdd8661b593902c3c9ece6535c0c2a78ef4)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -337,10 +337,6 @@ const cronWorkerBody = z
   })
   .passthrough();
 
-// bitrix24-process-queue — processa a fila; o corpo é ignorado (index.ts:17-29).
-const bitrix24ProcessQueueV1 = cronWorkerBody;
-const bitrix24ProcessQueueV2 = bitrix24ProcessQueueV1;
-
 // check-driver-alerts — cron a cada 2 min; o corpo é ignorado.
 const checkDriverAlertsV1 = cronWorkerBody;
 const checkDriverAlertsV2 = checkDriverAlertsV1;
@@ -352,12 +348,6 @@ const escalateAlertsV2 = escalateAlertsV1;
 // lalamove-token-refresh — cron horário; o corpo é ignorado.
 const lalamoveTokenRefreshV1 = cronWorkerBody;
 const lalamoveTokenRefreshV2 = lalamoveTokenRefreshV1;
-
-// rotate-tokens — rotação agendada; o corpo é ignorado.
-const rotateTokensV1 = cronWorkerBody.extend({
-  source: z.string().optional(),
-});
-const rotateTokensV2 = rotateTokensV1;
 
 // get-mapbox-token — devolve o token; `healthCheck` é o único campo que algum
 // chamador envia hoje (src/hooks/healthChecks.ts:49) e a edge não o lê.
@@ -405,62 +395,6 @@ const simulateDriverMovementV1 = cronWorkerBody
   });
 const simulateDriverMovementV2 = simulateDriverMovementV1;
 
-// ── bitrix24-sync ────────────────────────────────────────────────────────────
-//
-// `action` é o discriminador (index.ts:44). `oauth_callback` recebe `code` pela
-// QUERY (index.ts:53), por isso a edge mescla o parâmetro no input antes de
-// validar. `domain` NÃO faz parte do contrato: o portal é fixado pelo secret
-// BITRIX24_DOMAIN (_shared/bitrix24-domain.ts, achado C-007). O campo continua
-// aceito e ignorado para não quebrar chamador antigo.
-const bitrix24SyncV1 = z.discriminatedUnion("action", [
-  z.object({
-    action: z.literal("get_auth_url"),
-    domain: z.string().optional(),
-  }),
-  z.object({
-    action: z.literal("oauth_callback"),
-    code: z.string().min(1, "code é obrigatório"),
-    domain: z.string().optional(),
-  }),
-  z.object({ action: z.literal("refresh_token") }),
-  // Espelha o z.object inline que já existia em index.ts:159-162.
-  z.object({
-    action: z.literal("sync_order"),
-    orderId: z.string().uuid("orderId deve ser um UUID"),
-    dealId: z.union([z.string().min(1, "dealId é obrigatório"), z.number()]),
-  }),
-  z.object({ action: z.literal("get_connection_status") }),
-  z.object({ action: z.literal("get_deals") }),
-  z.object({ action: z.literal("disconnect") }),
-]);
-const bitrix24SyncV2 = bitrix24SyncV1;
-
-// ── bitrix24-spa-sync ────────────────────────────────────────────────────────
-//
-// Sincronizacao do pedido com o SPA 1690 (`bitrix24-spa-sync/index.ts`). O
-// discriminador e `action`; `status` e opcional e serve para antecipar o stage
-// (o pedido ainda nao mudou no banco, mas o evento da Lalamove ja chegou).
-const bitrix24SpaSyncV1 = z.discriminatedUnion("action", [
-  z.object({
-    action: z.literal("sync_order"),
-    orderId: z.string().uuid("orderId deve ser um UUID"),
-    status: z.string().min(1).max(40).optional(),
-  }),
-  z.object({
-    action: z.literal("preview_order"),
-    orderId: z.string().uuid("orderId deve ser um UUID"),
-    status: z.string().min(1).max(40).optional(),
-  }),
-  // Etapa 118: mensagem do ledger -> atividade na timeline do card do SPA. O
-  // `messageId` e `notification_messages.id`; o handler resolve pedido/card e
-  // nao muda stage, por isso nao aceita `status`.
-  z.object({
-    action: z.literal("activity"),
-    orderId: z.string().uuid("orderId deve ser um UUID"),
-    messageId: z.string().uuid("messageId deve ser um UUID"),
-  }),
-]);
-const bitrix24SpaSyncV2 = bitrix24SpaSyncV1;
 // ── external-companies ───────────────────────────────────────────────────────
 //
 // `table` tem allowlist no próprio handler (index.ts:29) e `get` exige `id`
@@ -1153,9 +1087,6 @@ export type ContractName =
   | "check-external-api"
   | "test-notification"
   | "geo-gateway"
-  | "bitrix24-process-queue"
-  | "bitrix24-sync"
-  | "bitrix24-spa-sync"
   | "check-driver-alerts"
   | "escalate-alerts"
   | "external-companies"
@@ -1165,7 +1096,6 @@ export type ContractName =
   | "lalamove-token-refresh"
   | "llm-wh"
   | "mcp-query"
-  | "rotate-tokens"
   | "simulate-driver-movement"
   | "job-worker"
   | "lalamove-api"
@@ -1190,12 +1120,6 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
   "check-external-api": { v1: checkExternalApiV1, v2: checkExternalApiV2 },
   "test-notification": { v1: testNotificationV1, v2: testNotificationV2 },
   "geo-gateway": { v1: geoGatewayV1, v2: geoGatewayV2 },
-  "bitrix24-process-queue": {
-    v1: bitrix24ProcessQueueV1,
-    v2: bitrix24ProcessQueueV2,
-  },
-  "bitrix24-sync": { v1: bitrix24SyncV1, v2: bitrix24SyncV2 },
-  "bitrix24-spa-sync": { v1: bitrix24SpaSyncV1, v2: bitrix24SpaSyncV2 },
   "check-driver-alerts": { v1: checkDriverAlertsV1, v2: checkDriverAlertsV2 },
   "escalate-alerts": { v1: escalateAlertsV1, v2: escalateAlertsV2 },
   "external-companies": { v1: externalCompaniesV1, v2: externalCompaniesV2 },
@@ -1208,7 +1132,6 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
   },
   "llm-wh": { v1: llmWhV1, v2: llmWhV2 },
   "mcp-query": { v1: mcpQueryV1, v2: mcpQueryV2 },
-  "rotate-tokens": { v1: rotateTokensV1, v2: rotateTokensV2 },
   "simulate-driver-movement": {
     v1: simulateDriverMovementV1,
     v2: simulateDriverMovementV2,
@@ -1235,13 +1158,11 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
  * Usado pelos testes de contrato para escolher o caso correto por contrato.
  */
 export const OPTIONAL_BODY_CONTRACTS: readonly ContractName[] = [
-  "bitrix24-process-queue",
   "check-driver-alerts",
   "escalate-alerts",
   "get-mapbox-token",
   "lalamove-token-refresh",
   "llm-wh",
-  "rotate-tokens",
   "simulate-driver-movement",
   // Webhook do provedor de SMS: o corpo é do provedor e varia por fornecedor.
   // Corpo que não reconhecemos responde 2xx sem gravar (ver sms-callback/index.ts).
