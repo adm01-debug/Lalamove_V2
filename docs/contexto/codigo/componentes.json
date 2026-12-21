@@ -3757,7 +3757,7 @@
     "AlertConfigCard"
    ],
    "export_default": null,
-   "linhas": 481,
+   "linhas": 534,
    "dominio": "pages/alert-configurations",
    "hooks_locais": [
     "useDeleteAlertConfiguration",
@@ -3792,7 +3792,7 @@
     "EditDialog"
    ],
    "export_default": null,
-   "linhas": 215,
+   "linhas": 237,
    "dominio": "pages/alert-configurations",
    "hooks_locais": [],
    "tabelas": [],
@@ -3848,7 +3848,7 @@
     "AlertConfigurationsPage"
    ],
    "export_default": null,
-   "linhas": 430,
+   "linhas": 440,
    "dominio": "pages",
    "hooks_locais": [
     "useAlertConfigurations",

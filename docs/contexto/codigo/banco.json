@@ -2587,8 +2587,7 @@
     "bitrix24-process-queue",
     "bitrix24-spa-sync",
     "bitrix24-sync",
-    "rotate-tokens",
-    "send-notification"
+    "rotate-tokens"
    ],
    "triggers": [
     "update_bitrix24_tokens_updated_at"

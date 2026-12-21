@@ -4204,6 +4204,9 @@
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/phone.ts"
   ],
+  "supabase/functions/_shared/messaging/colaboradores-dp.ts": [
+   "supabase/functions/_shared/phone.ts"
+  ],
   "supabase/functions/_shared/messaging/dispatch.ts": [
    "supabase/functions/_shared/channels/sms.ts",
    "supabase/functions/_shared/channels/zapp.ts",
@@ -4750,7 +4753,7 @@
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/links-canonicos.ts",
    "supabase/functions/_shared/logger.ts",
-   "supabase/functions/_shared/messaging/bitrix-colaboradores.ts",
+   "supabase/functions/_shared/messaging/colaboradores-dp.ts",
    "supabase/functions/_shared/messaging/registry.ts",
    "supabase/functions/_shared/messaging/router.ts",
    "supabase/functions/_shared/phone.ts",
@@ -4824,6 +4827,7 @@
    "supabase/functions/_shared/describe.ts",
    "supabase/functions/_shared/emailSender.ts",
    "supabase/functions/_shared/httpTimeout.ts",
+   "supabase/functions/_shared/messaging/colaboradores-dp.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/test-notification/resolveDestino.ts",

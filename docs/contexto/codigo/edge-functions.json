@@ -88,6 +88,8 @@
   "supabase/functions/_shared/messaging/bitrix-activity.ts",
   "supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts",
   "supabase/functions/_shared/messaging/bitrix-colaboradores.ts",
+  "supabase/functions/_shared/messaging/colaboradores-dp.test.ts",
+  "supabase/functions/_shared/messaging/colaboradores-dp.ts",
   "supabase/functions/_shared/messaging/dispatch.test.ts",
   "supabase/functions/_shared/messaging/dispatch.ts",
   "supabase/functions/_shared/messaging/fallback.test.ts",
@@ -1678,7 +1680,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 9,
-   "linhas": 2549,
+   "linhas": 2512,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1690,7 +1692,6 @@
     "alert_configurations",
     "alerts",
     "alerts_sent",
-    "bitrix24_tokens",
     "drivers",
     "geo_defaults",
     "job_queue",
@@ -1719,7 +1720,7 @@
     "api.resend.com"
    ],
    "usa_shared": [
-    "bitrix-colaboradores.ts",
+    "colaboradores-dp.ts",
     "contract.ts",
     "cors.ts",
     "describe.ts",
@@ -1903,7 +1904,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/test-notification/index.ts",
    "arquivos": 3,
-   "linhas": 505,
+   "linhas": 537,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1927,6 +1928,7 @@
    ],
    "usa_shared": [
     "auth.ts",
+    "colaboradores-dp.ts",
     "contract.ts",
     "cors.ts",
     "describe.ts",

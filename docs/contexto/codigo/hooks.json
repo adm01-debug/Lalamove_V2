@@ -926,7 +926,7 @@
     "useDeleteAlertConfiguration",
     "useUpdateAlertConfiguration"
    ],
-   "linhas": 230,
+   "linhas": 236,
    "dominio": "hooks",
    "tabelas": [
     "alert_configurations"

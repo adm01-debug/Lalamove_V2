@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (274)",
-   "supabase/functions/<edge> (179)",
+   "supabase/functions/<edge> (180)",
    "co-localizado (*.test) (73)"
   ],
   "edge_functions": "supabase/functions",
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "feat(alertas): canal Zapp colaborador (DP) substitui tarefa Bitrix24 no despacho (#1662)",
    "feat(eventos): Lalamove publica corrida.status na malha ao mudar de estado (#1661)",
    "feat(eventos): Lalamove recebe eventos da malha do ecossistema (#1658)",
    "fix(ci): bundle-budget reconhece chunk cujo hash contem hifen (#1640)",
-   "chore(migrations): ledger igual a producao e arquivos com o nome do ledger (#1647)",
-   "fix(ci): tira baseline obsoleta de tipos e tipo da view driver_stats_cache (item 785) (#1652)"
+   "chore(migrations): ledger igual a producao e arquivos com o nome do ledger (#1647)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

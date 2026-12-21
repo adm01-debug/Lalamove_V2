@@ -14,11 +14,11 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 641,
+ "total": 642,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
-  "edge (deno)": 176,
+  "edge (deno)": 177,
   "guard (node --test)": 48,
   "unit (vitest)": 359
  },
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 179
+   "arquivos": 180
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3868,12 +3868,12 @@
   {
    "arquivo": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 268,
+   "linhas": 341,
    "testa": [
     "src/hooks/useAlertConfigurations.ts",
     "src/pages/alert-configurations/AlertConfigCard.tsx"
    ],
-   "casos": 15
+   "casos": 19
   },
   {
    "arquivo": "src/pages/cacheMonitoring/__tests__/CacheRefreshHistoryCard.test.tsx",
@@ -4501,6 +4501,15 @@
     "supabase/functions/_shared/messaging/bitrix-colaboradores.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "supabase/functions/_shared/messaging/colaboradores-dp.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 122,
+   "testa": [
+    "supabase/functions/_shared/messaging/colaboradores-dp.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/_shared/messaging/dispatch.test.ts",
@@ -5729,12 +5738,12 @@
   {
    "arquivo": "supabase/functions/test-notification/resolveDestino.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 112,
+   "linhas": 125,
    "testa": [
     "supabase/functions/test-notification/resolveDestino.ts",
     "supabase/functions/test-notification/webhook.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "supabase/functions/test-notification/webhook.test.ts",
@@ -6231,6 +6240,7 @@
   "supabase/functions/_shared/messaging/auto-notices.ts": 2,
   "supabase/functions/_shared/messaging/bitrix-activity.ts": 1,
   "supabase/functions/_shared/messaging/bitrix-colaboradores.ts": 1,
+  "supabase/functions/_shared/messaging/colaboradores-dp.ts": 1,
   "supabase/functions/_shared/messaging/dispatch.ts": 2,
   "supabase/functions/_shared/messaging/fallback.ts": 1,
   "supabase/functions/_shared/messaging/inbound-actions.ts": 2,

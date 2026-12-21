@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "05a55d848b7a7079cdf4654baee26693323aa1c3",
+  "sha": "30bf12a4a41f8347cd89392889fb8e5127d2c10f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-21 11:29 UTC",
-  "files_total": 2228,
-  "code_files": 1957,
-  "code_lines": 272661
+  "generated_at": "2026-12-21 13:42 UTC",
+  "files_total": 2230,
+  "code_files": 1959,
+  "code_lines": 273097
  },
  "version": "1.3.2",
- "facts_hash": "92787faa47d998a6",
+ "facts_hash": "496ba0dd948ef7a2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -218,7 +218,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 938,
+   ".ts": 940,
    ".tsx": 500,
    ".sql": 366,
    ".mjs": 144,
@@ -26587,7 +26587,6 @@
      "alert_configurations",
      "alerts",
      "alerts_sent",
-     "bitrix24_tokens",
      "drivers",
      "ext_colaboradores",
      "feature_flags",
@@ -26630,6 +26629,7 @@
      "notify_sms",
      "notify_whatsapp",
      "notify_zapp_group",
+     "notify_zapp_message",
      "notifying",
      "sendEmail",
      "sendSms",
@@ -26756,6 +26756,7 @@
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "alert_configurations",
+     "ext_colaboradores",
      "feature_flags",
      "user_roles"
     ],
@@ -26771,7 +26772,9 @@
     "invokes": [],
     "doc": "",
     "errors": [],
-    "side_effects": [],
+    "side_effects": [
+     "notify_zapp_message"
+    ],
     "webhook_events": [],
     "idempotency": false
    },
@@ -29836,7 +29839,7 @@
    "docs": [
     "fixtures.test.ts: Etapa 187 — contract test consumer-driven entre o front e as Edge Functions. `fixtures/contratos.json` tem, para cada contrato do registro, um payload valido e um invalido (tipo errado / valor vazio) no formato que a Edge Function recebe. Os testes Deno (`supabase/functions/_shared/contract.test.ts` …",
     "formularios.test.ts: Etapa 43 — os payloads que o front monta passam no schema da propria edge. Nada aqui roda em producao: `schemas.generated.ts` e o registro inteiro (~16 KB gzip) e por isso NAO entra no bundle do app — este teste e o unico consumidor, junto de `fixtures.test.ts`. O ganho e o mesmo de validar em runti …",
-    "schemas.generated.ts: ARQUIVO GERADO — nao edite a mao. Fonte: supabase/functions/_shared/schemas.ts (sha256 fd88b9d3881211822762b222abed825f9925ecf98752082b2c9d06e5931e5fac) Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as mesmas 81 f …"
+    "schemas.generated.ts: ARQUIVO GERADO — nao edite a mao. Fonte: supabase/functions/_shared/schemas.ts (sha256 993d1e6ee7481a59f8e9a943d5c8e29366caab32d7fcfbcac83f38b8463c6678) Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as mesmas 81 f …"
    ],
    "deps": [
     "node:crypto",
@@ -29857,7 +29860,7 @@
   {
    "module": "src/hooks",
    "files": 219,
-   "lines": 30081,
+   "lines": 30087,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -30330,7 +30333,7 @@
   {
    "module": "src/pages",
    "files": 186,
-   "lines": 33556,
+   "lines": 33717,
    "tables": [],
    "exports": [
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
@@ -30674,8 +30677,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 370,
-   "lines": 61701,
+   "files": 372,
+   "lines": 61970,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -31203,8 +31206,7 @@
      "supabase/functions/bitrix24-process-queue/index.ts",
      "supabase/functions/bitrix24-spa-sync/index.ts",
      "supabase/functions/bitrix24-sync/index.ts",
-     "supabase/functions/rotate-tokens/index.ts",
-     "supabase/functions/send-notification/index.ts"
+     "supabase/functions/rotate-tokens/index.ts"
     ],
     "update": [
      "supabase/functions/bitrix24-process-queue/concurrency.ts",
@@ -31391,7 +31393,8 @@
    },
    "ext_colaboradores": {
     "select": [
-     "supabase/functions/_shared/messaging/bitrix-colaboradores.ts"
+     "supabase/functions/_shared/messaging/bitrix-colaboradores.ts",
+     "supabase/functions/_shared/messaging/colaboradores-dp.ts"
     ],
     "ref": [
      "supabase/functions/dp-sync/index.ts"
@@ -32179,11 +32182,14 @@
     "notify_slack",
     "notify_sms",
     "notify_whatsapp",
+    "notify_zapp_message",
     "recipients",
     "slack_channels",
     "sms_numbers",
     "updated_at",
-    "whatsapp_numbers"
+    "whatsapp_numbers",
+    "zapp_group_jids",
+    "zapp_recipients"
    ],
    "alerts": [
     "acknowledged_at",
@@ -32248,7 +32254,6 @@
     "updated_at"
    ],
    "bitrix24_tokens": [
-    "access_token",
     "domain",
     "expires_at",
     "id",
@@ -34393,6 +34398,14 @@
     "column": "whatsapp_numbers"
    },
    {
+    "table": "alert_configurations",
+    "column": "zapp_group_jids"
+   },
+   {
+    "table": "alert_configurations",
+    "column": "zapp_recipients"
+   },
+   {
     "table": "driver_approval_queue",
     "column": "driver_name"
    },
@@ -34560,7 +34573,7 @@
     "file": "src/contracts/schemas.generated.ts",
     "name": "testNotificationV1",
     "kind": "object",
-    "body": "{ channel: z.enum([\"whatsapp\", \"email\", \"slack\", \"n8n\", \"zapp_grupo\"]), alertType: z.string().min(1, \"alertType é obrigatório\"), recipients: z.array(z.string()).optional(), webhookUrl: z.string().url().optional(), }",
+    "body": "{ channel: z.enum([\"whatsapp\", \"email\", \"slack\", \"n8n\", \"zapp_grupo\", \"zapp\"]), alertType: z.string().min(1, \"alertType é obrigatório\"), recipients: z.array(z.string()).optional(), webhookUrl: z.string().url().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -34844,7 +34857,7 @@
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "testNotificationV1",
     "kind": "object",
-    "body": "{ channel: z.enum([\"whatsapp\", \"email\", \"slack\", \"n8n\", \"zapp_grupo\"]), alertType: z.string().min(1, \"alertType é obrigatório\"), recipients: z.array(z.string()).optional(), webhookUrl: z.string().url().optional(), }",
+    "body": "{ channel: z.enum([\"whatsapp\", \"email\", \"slack\", \"n8n\", \"zapp_grupo\", \"zapp\"]), alertType: z.string().min(1, \"alertType é obrigatório\"), recipients: z.array(z.string()).optional(), webhookUrl: z.string().url().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -35410,7 +35423,7 @@
    {
     "file": "src/hooks/useTestNotification.ts",
     "name": "TestNotificationChannel",
-    "values": "whatsapp | email | slack | n8n | zapp_grupo"
+    "values": "whatsapp | email | slack | n8n | zapp_grupo | zapp"
    },
    {
     "file": "src/hooks/useVoltarComAtalho.ts",
@@ -35880,7 +35893,7 @@
    {
     "file": "supabase/functions/test-notification/resolveDestino.ts",
     "name": "Canal",
-    "values": "whatsapp | email | slack | n8n | zapp_grupo"
+    "values": "whatsapp | email | slack | n8n | zapp_grupo | zapp"
    },
    {
     "file": "supabase/functions/zapp-callback/payload.ts",
@@ -39441,6 +39454,10 @@
     "text": "* Cliente Supabase mínimo — só o que este módulo usa. */"
    },
    {
+    "file": "supabase/functions/_shared/messaging/colaboradores-dp.ts",
+    "text": "* Regra do dono (14/12/2026): aviso a colaborador da Promo Brindes sai no"
+   },
+   {
     "file": "supabase/functions/_shared/messaging/dispatch.ts",
     "text": "Etapa 129: cancelamento (M8) e evento de seguranca — o motorista nao pode"
    },
@@ -40274,19 +40291,11 @@
    },
    {
     "file": "supabase/functions/send-notification/index.ts",
-    "text": "Bitrix24 também não é canal de mensagem (regra do dono, 14/12/2026 —"
-   },
-   {
-    "file": "supabase/functions/send-notification/index.ts",
     "text": "Sem prazo, uma Evolution pendurada trava o laco de destinatarios e os"
    },
    {
     "file": "supabase/functions/send-notification/index.ts",
     "text": "Mensagem em grupo de trabalho (regra do dono, 14/12/2026: aviso a equipe sai"
-   },
-   {
-    "file": "supabase/functions/send-notification/index.ts",
-    "text": "conectado: o aviso a colaborador não pode depender disso (o espelho do DP"
    },
    {
     "file": "supabase/functions/send-notification/index.ts",
@@ -49745,6 +49754,36 @@
     "kind": "filtra"
    },
    {
+    "file": "supabase/functions/_shared/messaging/colaboradores-dp.ts",
+    "field": "tipo",
+    "value": "grupo",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/messaging/colaboradores-dp.ts",
+    "field": "tipo",
+    "value": "telefone",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/messaging/colaboradores-dp.ts",
+    "field": "tipo",
+    "value": "grupo",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/messaging/colaboradores-dp.ts",
+    "field": "tipo",
+    "value": "telefone",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/messaging/colaboradores-dp.ts",
+    "field": "tipo",
+    "value": "telefone",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/_shared/messaging/dispatch.ts",
     "field": "role",
     "value": "driver",
@@ -50934,6 +50973,12 @@
    },
    {
     "file": "supabase/functions/send-notification/index.ts",
+    "field": "tipo",
+    "value": "grupo",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/send-notification/index.ts",
     "field": "notification_status",
     "value": "queued",
     "kind": "filtra"
@@ -50973,6 +51018,12 @@
     "field": "type",
     "value": "TEST",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/test-notification/index.ts",
+    "field": "tipo",
+    "value": "grupo",
+    "kind": "compara"
    },
    {
     "file": "supabase/functions/zapp-callback/inbound-exec.ts",
@@ -63233,6 +63284,26 @@
     "name": "mostra os números de SMS configurados na lista de destinatários (etapa 78)"
    },
    {
+    "file": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
+    "name": "AlertConfigCard — canal Zapp colaborador (DP)"
+   },
+   {
+    "file": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
+    "name": "liga o canal Zapp (colaborador), que existia no banco sem entrada na tela"
+   },
+   {
+    "file": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
+    "name": "salva telefone normalizado, e-mail em minúsculas e grupo, e ignora inválido"
+   },
+   {
+    "file": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
+    "name": "reabre o formulário com os destinatários já configurados do canal"
+   },
+   {
+    "file": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
+    "name": "mostra os destinatários do canal na lista de destinatários configurados"
+   },
+   {
     "file": "src/pages/cacheMonitoring/__tests__/CacheRefreshHistoryCard.test.tsx",
     "name": "CacheRefreshHistoryCard"
    },
@@ -65579,6 +65650,34 @@
    {
     "file": "supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts",
     "name": "buscarEspelhoColaboradores: dedup e-mail e tolera erro do banco"
+   },
+   {
+    "file": "supabase/functions/_shared/messaging/colaboradores-dp.test.ts",
+    "name": "chaveEmail nao confunde grupo @g.us com e-mail"
+   },
+   {
+    "file": "supabase/functions/_shared/messaging/colaboradores-dp.test.ts",
+    "name": "e-mail do colaborador vira telefone do espelho do DP (celular antes do fixo)"
+   },
+   {
+    "file": "supabase/functions/_shared/messaging/colaboradores-dp.test.ts",
+    "name": "e-mail fora do espelho ou sem telefone vira semDestino"
+   },
+   {
+    "file": "supabase/functions/_shared/messaging/colaboradores-dp.test.ts",
+    "name": "telefone direto e grupo @g.us sao aceitos; repetido e invalido sao tratados"
+   },
+   {
+    "file": "supabase/functions/_shared/messaging/colaboradores-dp.test.ts",
+    "name": "e-mail e telefone da mesma pessoa nao geram dois envios"
+   },
+   {
+    "file": "supabase/functions/_shared/messaging/colaboradores-dp.test.ts",
+    "name": "buscarColaboradoresDp consulta ext_colaboradores so com os e-mails validos"
+   },
+   {
+    "file": "supabase/functions/_shared/messaging/colaboradores-dp.test.ts",
+    "name": "erro do espelho nao estoura o despacho: vira semDestino"
    },
    {
     "file": "supabase/functions/_shared/messaging/dispatch.test.ts",
@@ -70117,6 +70216,10 @@
     "name": "alerta com mais de uma linha por canal: uniao das linhas e aceita"
    },
    {
+    "file": "supabase/functions/test-notification/resolveDestino.test.ts",
+    "name": "canal zapp de colaborador le zapp_recipients e recusa destinatario fora"
+   },
+   {
     "file": "supabase/functions/test-notification/webhook.test.ts",
     "name": "URL sai de alert_configurations pelo alertType, nao do corpo"
    },
@@ -70689,6 +70792,10 @@
     "call": "notify_zapp_group"
    },
    {
+    "file": "src/hooks/useAlertConfigurations.ts",
+    "call": "notify_zapp_message"
+   },
+   {
     "file": "src/hooks/useAlertSettings.ts",
     "call": "notify_bitrix24_task"
    },
@@ -70901,6 +71008,10 @@
     "call": "notify_zapp_group"
    },
    {
+    "file": "src/pages/AlertConfigurationsPage.tsx",
+    "call": "notify_zapp_message"
+   },
+   {
     "file": "src/pages/Bitrix24Page.tsx",
     "call": "invoke("
    },
@@ -70945,6 +71056,10 @@
     "call": "notify_zapp_group"
    },
    {
+    "file": "src/pages/alert-configurations/AlertConfigCard.tsx",
+    "call": "notify_zapp_message"
+   },
+   {
     "file": "src/pages/mapsSettings/useMapsSettingsController.ts",
     "call": "notify_delivery_contact"
    },
@@ -70977,12 +71092,20 @@
     "call": "notify_zapp_group"
    },
    {
+    "file": "supabase/functions/_shared/despacho-alerta.ts",
+    "call": "notify_zapp_message"
+   },
+   {
     "file": "supabase/functions/_shared/schemas.ts",
     "call": "notifyDeliveryContact"
    },
    {
     "file": "supabase/functions/_shared/schemas.ts",
     "call": "sendNotification"
+   },
+   {
+    "file": "supabase/functions/_shared/messaging/colaboradores-dp.ts",
+    "call": "notify_zapp_message"
    },
    {
     "file": "supabase/functions/_shared/messaging/dispatch.ts",
@@ -71134,6 +71257,10 @@
    },
    {
     "file": "supabase/functions/send-notification/index.ts",
+    "call": "notify_zapp_message"
+   },
+   {
+    "file": "supabase/functions/send-notification/index.ts",
     "call": "notifying"
    },
    {
@@ -71151,6 +71278,10 @@
    {
     "file": "supabase/functions/send-notification/static-map.ts",
     "call": "invoke("
+   },
+   {
+    "file": "supabase/functions/test-notification/index.ts",
+    "call": "notify_zapp_message"
    },
    {
     "file": "supabase/functions/zapp-callback/ledger.ts",
@@ -78409,10 +78540,6 @@
     "limit": "20"
    },
    {
-    "file": "supabase/functions/send-notification/index.ts",
-    "limit": "1"
-   },
-   {
     "file": "supabase/functions/test-notification/resolveDestino.ts",
     "limit": "50"
    },
@@ -79771,6 +79898,14 @@
       "compara:src/lib/uiChannel.ts",
       "escreve:src/hooks/useTheme.ts",
       "escreve:src/lib/uiChannel.ts"
+     ],
+     "grupo": [
+      "compara:supabase/functions/send-notification/index.ts",
+      "compara:supabase/functions/test-notification/index.ts",
+      "escreve:supabase/functions/_shared/messaging/colaboradores-dp.ts"
+     ],
+     "telefone": [
+      "escreve:supabase/functions/_shared/messaging/colaboradores-dp.ts"
      ],
      "tipo_invalido": [
       "escreve:supabase/functions/_shared/promo-tarefas/eventos.ts"
@@ -89395,6 +89530,16 @@
    {
     "kind": "coluna",
     "msg": "coluna `whatsapp_numbers` usada no código não existe no schema de `alert_configurations`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `zapp_group_jids` usada no código não existe no schema de `alert_configurations`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `zapp_recipients` usada no código não existe no schema de `alert_configurations`",
     "where": []
    },
    {
@@ -102175,7 +102320,7 @@
     {
      "name": "testNotificationV1",
      "kind": "object",
-     "body": "{ channel: z.enum([\"whatsapp\", \"email\", \"slack\", \"n8n\", \"zapp_grupo\"]), alertType: z.string().min(1, \"alertType é obrigatório\"), recipients: z.array(z.string()).optional(), webhookUrl: z.string().url().optional(), }",
+     "body": "{ channel: z.enum([\"whatsapp\", \"email\", \"slack\", \"n8n\", \"zapp_grupo\", \"zapp\"]), alertType: z.string().min(1, \"alertType é obrigatório\"), recipients: z.array(z.string()).optional(), webhookUrl: z.string().url().optional(), }",
      "refines": [],
      "chain": []
     },
@@ -102351,7 +102496,7 @@
     "O handler DEVE remover `action`/`orderId` antes de repassar (passo 5 das notas).",
     "mensagem a um numero avulso. Limite de 1000 caracteres porque acima disso a"
    ],
-   "doc": "ARQUIVO GERADO — nao edite a mao. Fonte: supabase/functions/_shared/schemas.ts (sha256 fd88b9d3881211822762b222abed825f9925ecf98752082b2c9d06e5931e5fac) Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as mesmas 81 f …",
+   "doc": "ARQUIVO GERADO — nao edite a mao. Fonte: supabase/functions/_shared/schemas.ts (sha256 993d1e6ee7481a59f8e9a943d5c8e29366caab32d7fcfbcac83f38b8463c6678) Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as mesmas 81 f …",
    "percents": [
     "// merge do passo 4 das notas de integração, 100% desse tráfego vira 422."
    ],
@@ -102851,7 +102996,7 @@
   },
   "src/hooks/useAlertConfigurations.ts": {
    "path": "src/hooks/useAlertConfigurations.ts",
-   "lines": 230,
+   "lines": 236,
    "exports": [
     "class AlertConfigConflictError",
     "interface AlertConfiguration",
@@ -102904,11 +103049,13 @@
      "notify_slack",
      "notify_sms",
      "notify_whatsapp",
+     "notify_zapp_message",
      "recipients",
      "slack_channels",
      "sms_numbers",
      "updated_at",
-     "whatsapp_numbers"
+     "zapp_group_jids",
+     "zapp_recipients"
     ]
    },
    "errors": [
@@ -102933,7 +103080,8 @@
     "notify_slack",
     "notify_sms",
     "notify_whatsapp",
-    "notify_zapp_group"
+    "notify_zapp_group",
+    "notify_zapp_message"
    ]
   },
   "src/hooks/useAlertGrouping.ts": {
@@ -108009,7 +108157,7 @@
    "enums": [
     {
      "name": "TestNotificationChannel",
-     "values": "whatsapp | email | slack | n8n | zapp_grupo"
+     "values": "whatsapp | email | slack | n8n | zapp_grupo | zapp"
     }
    ],
    "hooks": [
@@ -112916,7 +113064,7 @@
   },
   "src/pages/AlertConfigurationsPage.tsx": {
    "path": "src/pages/AlertConfigurationsPage.tsx",
-   "lines": 430,
+   "lines": 440,
    "exports": [
     "function AlertConfigurationsPage"
    ],
@@ -112930,7 +113078,8 @@
     "notify_slack",
     "notify_sms",
     "notify_whatsapp",
-    "notify_zapp_group"
+    "notify_zapp_group",
+    "notify_zapp_message"
    ]
   },
   "src/pages/AlertsPage.tsx": {
@@ -114403,7 +114552,7 @@
   },
   "src/pages/alert-configurations/AlertConfigCard.test.tsx": {
    "path": "src/pages/alert-configurations/AlertConfigCard.test.tsx",
-   "lines": 268,
+   "lines": 341,
    "is_test": true,
    "tests": [
     "AlertConfigCard — eventos geo (etapa 72)",
@@ -114423,7 +114572,12 @@
     "desliga o escalonamento já ligado",
     "mostra o prazo em minutos vindo de escalation_after_seconds",
     "liga o canal SMS, que existia no banco sem nenhuma entrada na tela (etapa 78)",
-    "mostra os números de SMS configurados na lista de destinatários (etapa 78)"
+    "mostra os números de SMS configurados na lista de destinatários (etapa 78)",
+    "AlertConfigCard — canal Zapp colaborador (DP)",
+    "liga o canal Zapp (colaborador), que existia no banco sem entrada na tela",
+    "salva telefone normalizado, e-mail em minúsculas e grupo, e ignora inválido",
+    "reabre o formulário com os destinatários já configurados do canal",
+    "mostra os destinatários do canal na lista de destinatários configurados"
    ],
    "side_effects": [
     "notify_bitrix24_task",
@@ -114432,12 +114586,13 @@
     "notify_slack",
     "notify_sms",
     "notify_whatsapp",
-    "notify_zapp_group"
+    "notify_zapp_group",
+    "notify_zapp_message"
    ]
   },
   "src/pages/alert-configurations/AlertConfigCard.tsx": {
    "path": "src/pages/alert-configurations/AlertConfigCard.tsx",
-   "lines": 481,
+   "lines": 534,
    "exports": [
     "function AlertConfigCard"
    ],
@@ -114450,7 +114605,8 @@
     "notify_slack",
     "notify_sms",
     "notify_whatsapp",
-    "notify_zapp_group"
+    "notify_zapp_group",
+    "notify_zapp_message"
    ]
   },
   "src/pages/alert-configurations/separarDestinos.ts": {
@@ -114470,7 +114626,7 @@
   },
   "src/pages/alert-configurations/alertConfigCard/EditDialog.tsx": {
    "path": "src/pages/alert-configurations/alertConfigCard/EditDialog.tsx",
-   "lines": 215,
+   "lines": 237,
    "exports": [
     "function EditDialog"
    ]
@@ -114498,7 +114654,7 @@
   },
   "src/pages/alert-configurations/alertConfigCard/constantes.ts": {
    "path": "src/pages/alert-configurations/alertConfigCard/constantes.ts",
-   "lines": 161,
+   "lines": 164,
    "exports": [
     "const alertTypeLabels",
     "const alertTypeDescriptions",
@@ -117826,7 +117982,7 @@
   },
   "supabase/functions/_shared/despacho-alerta.ts": {
    "path": "supabase/functions/_shared/despacho-alerta.ts",
-   "lines": 97,
+   "lines": 98,
    "exports": [
     "interface AlertaDespachavel",
     "function tipoTemCanalAtivo",
@@ -117855,7 +118011,8 @@
     "notify_slack",
     "notify_sms",
     "notify_whatsapp",
-    "notify_zapp_group"
+    "notify_zapp_group",
+    "notify_zapp_message"
    ]
   },
   "supabase/functions/_shared/dispatcher.test.ts": {
@@ -118699,7 +118856,7 @@
     {
      "name": "testNotificationV1",
      "kind": "object",
-     "body": "{ channel: z.enum([\"whatsapp\", \"email\", \"slack\", \"n8n\", \"zapp_grupo\"]), alertType: z.string().min(1, \"alertType é obrigatório\"), recipients: z.array(z.string()).optional(), webhookUrl: z.string().url().optional(), }",
+     "body": "{ channel: z.enum([\"whatsapp\", \"email\", \"slack\", \"n8n\", \"zapp_grupo\", \"zapp\"]), alertType: z.string().min(1, \"alertType é obrigatório\"), recipients: z.array(z.string()).optional(), webhookUrl: z.string().url().optional(), }",
      "refines": [],
      "chain": []
     },
@@ -119660,6 +119817,80 @@
     "não o ID, então repetido não pode virar mensagem repetida.",
     "negócio (token vencido, escopo faltando).",
     "* Cliente Supabase mínimo — só o que este módulo usa. */"
+   ]
+  },
+  "supabase/functions/_shared/messaging/colaboradores-dp.test.ts": {
+   "path": "supabase/functions/_shared/messaging/colaboradores-dp.test.ts",
+   "lines": 122,
+   "is_test": true,
+   "tests": [
+    "chaveEmail nao confunde grupo @g.us com e-mail",
+    "e-mail do colaborador vira telefone do espelho do DP (celular antes do fixo)",
+    "e-mail fora do espelho ou sem telefone vira semDestino",
+    "telefone direto e grupo @g.us sao aceitos; repetido e invalido sao tratados",
+    "e-mail e telefone da mesma pessoa nao geram dois envios",
+    "buscarColaboradoresDp consulta ext_colaboradores so com os e-mails validos",
+    "erro do espelho nao estoura o despacho: vira semDestino"
+   ]
+  },
+  "supabase/functions/_shared/messaging/colaboradores-dp.ts": {
+   "path": "supabase/functions/_shared/messaging/colaboradores-dp.ts",
+   "lines": 138,
+   "exports": [
+    "interface ColaboradorDp",
+    "type DestinoColaboradorDp",
+    "interface PlanoColaboradoresDp",
+    "function chaveEmail",
+    "function buscarColaboradoresDp",
+    "function planejarDestinosColaborador",
+    "function resolverDestinosColaborador"
+   ],
+   "tables": [
+    {
+     "table": "ext_colaboradores",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "ext_colaboradores": [
+     "celular",
+     "email",
+     "nome",
+     "telefone"
+    ]
+   },
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "grupo",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "telefone",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "grupo",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "telefone",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "telefone",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "* Regra do dono (14/12/2026): aviso a colaborador da Promo Brindes sai no"
+   ],
+   "side_effects": [
+    "notify_zapp_message"
    ]
   },
   "supabase/functions/_shared/messaging/dispatch.test.ts": {
@@ -127899,7 +128130,7 @@
   },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 1924,
+   "lines": 1887,
    "tables": [
     {
      "table": "lalamove_orders",
@@ -127944,10 +128175,6 @@
     {
      "table": "alerts_sent",
      "op": "insert"
-    },
-    {
-     "table": "bitrix24_tokens",
-     "op": "select"
     }
    ],
    "table_cols": {
@@ -127990,10 +128217,6 @@
     "order_geo_events": [
      "id",
      "notification_status"
-    ],
-    "bitrix24_tokens": [
-     "access_token",
-     "domain"
     ]
    },
    "rpc": [
@@ -128032,6 +128255,11 @@
      "kind": "compara"
     },
     {
+     "field": "tipo",
+     "value": "grupo",
+     "kind": "compara"
+    },
+    {
      "field": "notification_status",
      "value": "queued",
      "kind": "filtra"
@@ -128046,10 +128274,8 @@
     "Etapa 174: SMS desligado pelo operador nao pode ser cobrado por aqui.",
     "O limite e por PESSOA, nao por pedido: um motorista com 20 entregas no",
     "Grupos de trabalho do WhatsApp (regra do dono, 14/12/2026: aviso a",
-    "Bitrix24 também não é canal de mensagem (regra do dono, 14/12/2026 —",
     "Sem prazo, uma Evolution pendurada trava o laco de destinatarios e os",
     "Mensagem em grupo de trabalho (regra do dono, 14/12/2026: aviso a equipe sai",
-    "conectado: o aviso a colaborador não pode depender disso (o espelho do DP",
     "Etapa 183: o prazo vem do `timeoutMs` do postRaw (DEFAULT_TIMEOUT_MS)."
    ],
    "side_effects": [
@@ -128062,13 +128288,11 @@
     "notify_sms",
     "notify_whatsapp",
     "notify_zapp_group",
+    "notify_zapp_message",
     "notifying",
     "sendEmail",
     "sendSms",
     "sendWhatsApp"
-   ],
-   "pagination": [
-    "1"
    ],
    "uses_service_role": true
   },
@@ -128629,7 +128853,7 @@
   },
   "supabase/functions/test-notification/index.ts": {
    "path": "supabase/functions/test-notification/index.ts",
-   "lines": 319,
+   "lines": 348,
    "external_urls": [
     "https://api.resend.com/emails"
    ],
@@ -128644,6 +128868,11 @@
      "field": "type",
      "value": "TEST",
      "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "grupo",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
@@ -128651,11 +128880,14 @@
     "Item 776: prazo. Provedor que aceita a conexao e nao responde prendia a",
     "tela de teste ate o limite da plataforma."
    ],
+   "side_effects": [
+    "notify_zapp_message"
+   ],
    "uses_service_role": true
   },
   "supabase/functions/test-notification/resolveDestino.test.ts": {
    "path": "supabase/functions/test-notification/resolveDestino.test.ts",
-   "lines": 112,
+   "lines": 125,
    "is_test": true,
    "tests": [
     "whatsapp dentro da configuracao e aceito",
@@ -128665,12 +128897,13 @@
     "sem recipients herda os da configuracao (nada e bloqueado)",
     "alerta sem destinatario configurado recusa envio ad-hoc",
     "canal n8n nao passa pela checagem de destinatario",
-    "alerta com mais de uma linha por canal: uniao das linhas e aceita"
+    "alerta com mais de uma linha por canal: uniao das linhas e aceita",
+    "canal zapp de colaborador le zapp_recipients e recusa destinatario fora"
    ]
   },
   "supabase/functions/test-notification/resolveDestino.ts": {
    "path": "supabase/functions/test-notification/resolveDestino.ts",
-   "lines": 94,
+   "lines": 97,
    "exports": [
     "type Canal",
     "function resolveDestino"
@@ -128689,7 +128922,7 @@
    "enums": [
     {
      "name": "Canal",
-     "values": "whatsapp | email | slack | n8n | zapp_grupo"
+     "values": "whatsapp | email | slack | n8n | zapp_grupo | zapp"
     }
    ],
    "pagination": [
@@ -131355,10 +131588,37 @@
   }
  },
  "git": {
-  "sha": "05a55d848b7a7079cdf4654baee26693323aa1c3",
+  "sha": "30bf12a4a41f8347cd89392889fb8e5127d2c10f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "30bf12a",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "feat(alertas): canal Zapp colaborador (DP) substitui tarefa Bitrix24 no despacho (#1662)",
+    "files": [
+     "docs/ci/MATRIZ_EDGE_TABELA.md",
+     "docs/integracoes/openapi-edges.yaml",
+     "src/contracts/formularios.test.ts",
+     "src/contracts/schemas.generated.ts",
+     "src/hooks/useAlertConfigurations.ts",
+     "src/hooks/useTestNotification.ts",
+     "src/pages/AlertConfigurationsPage.tsx",
+     "src/pages/alert-configurations/AlertConfigCard.test.tsx",
+     "src/pages/alert-configurations/AlertConfigCard.tsx",
+     "src/pages/alert-configurations/alertConfigCard/EditDialog.tsx",
+     "src/pages/alert-configurations/alertConfigCard/constantes.ts",
+     "supabase/functions/_shared/despacho-alerta.ts",
+     "supabase/functions/_shared/messaging/colaboradores-dp.test.ts",
+     "supabase/functions/_shared/messaging/colaboradores-dp.ts",
+     "supabase/functions/_shared/schemas.ts",
+     "supabase/functions/send-notification/index.ts",
+     "supabase/functions/test-notification/index.ts",
+     "supabase/functions/test-notification/resolveDestino.test.ts",
+     "supabase/functions/test-notification/resolveDestino.ts"
+    ]
+   },
    {
     "sha": "05a55d8",
     "date": "2026-12-21",
@@ -131992,26 +132252,12 @@
      "scripts/ci/gerar-matriz-edge-tabela.mjs",
      "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
     ]
-   },
-   {
-    "sha": "69589dc",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "feat(ci): gravar kpi.json por arquivo de workflow (item 710) (#1619)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "scripts/ci/README.md",
-     "scripts/ci/actions-kpi.mjs",
-     "scripts/ci/actions-kpi.unit.mjs",
-     "scripts/ci/render-workflow-docs.mjs",
-     "scripts/ci/render-workflow-docs.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    21
+    20
    ],
    [
     ".github/workflows/ci.yml",
@@ -132019,6 +132265,26 @@
    ],
    [
     "docs/ci/MATRIZ_EDGE_TABELA.md",
+    3
+   ],
+   [
+    "docs/integracoes/openapi-edges.yaml",
+    2
+   ],
+   [
+    "src/hooks/useAlertConfigurations.ts",
+    2
+   ],
+   [
+    "src/pages/AlertConfigurationsPage.tsx",
+    2
+   ],
+   [
+    "src/pages/alert-configurations/AlertConfigCard.tsx",
+    2
+   ],
+   [
+    "src/pages/alert-configurations/alertConfigCard/EditDialog.tsx",
     2
    ],
    [
@@ -132068,26 +132334,6 @@
    [
     "supabase/functions/_shared/channels/zapp.test.ts",
     2
-   ],
-   [
-    "supabase/functions/_shared/channels/zapp.ts",
-    2
-   ],
-   [
-    "docs/agentes/github-ci.md",
-    2
-   ],
-   [
-    "scripts/ci/README.md",
-    2
-   ],
-   [
-    "supabase/functions/_shared/corridaEventos.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/corridaEventos.ts",
-    1
    ]
   ]
  }

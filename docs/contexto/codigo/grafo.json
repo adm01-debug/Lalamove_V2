@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 959,
- "arestas": 3499,
+ "nos": 960,
+ "arestas": 3501,
  "hubs": [
   {
    "arquivo": "src/lib/icones-lucide.tsx",
@@ -157,11 +157,11 @@
    "importado_por": 16
   },
   {
-   "arquivo": "src/components/ui/data-error-banner.tsx",
-   "importado_por": 15
+   "arquivo": "supabase/functions/_shared/phone.ts",
+   "importado_por": 16
   },
   {
-   "arquivo": "src/components/ui/textarea.tsx",
+   "arquivo": "src/components/ui/data-error-banner.tsx",
    "importado_por": 15
   }
  ],

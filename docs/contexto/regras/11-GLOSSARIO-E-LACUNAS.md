@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05a55d848b` · branch `main` · 2026-12-21 11:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `30bf12a4a4` · branch `main` · 2026-12-21 13:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -188,7 +188,7 @@
 | `SLOStatus` (TS) | healthy \| at_risk \| breached |  | `src/hooks/useSLOMetrics.ts` |
 | `AlertPriority` (TS) | CRITICAL \| URGENT \| HIGH \| MEDIUM \| LOW |  | `src/hooks/useSoundSettings.ts` |
 | `ToneType` (TS) | beep \| chime \| alert \| notification \| ping \| silent |  | `src/hooks/useSoundSettings.ts` |
-| `TestNotificationChannel` (TS) | whatsapp \| email \| slack \| n8n \| zapp_grupo |  | `src/hooks/useTestNotification.ts` |
+| `TestNotificationChannel` (TS) | whatsapp \| email \| slack \| n8n \| zapp_grupo \| zapp |  | `src/hooks/useTestNotification.ts` |
 | `PlataformaDeAtalho` (TS) | mac \| outros |  | `src/hooks/useVoltarComAtalho.ts` |
 | `AcaoDaFila` (TS) | aprovar \| rejeitar \| proximo \| anterior |  | `src/lib/atalhosFila.ts` |
 | `NivelDeRisco` (TS) | BAIXO \| MEDIO \| ALTO \| CRITICO |  | `src/lib/indicadorDeRisco.ts` |
@@ -282,7 +282,7 @@
 | `TipoDesafio` (TS) | login \| registration |  | `supabase/functions/passkey-login/limite.ts` |
 | `FALLBACK_CHANNELS` (TS) | "whatsapp", "email", "slack", "sms", "n8n" |  | `supabase/functions/send-notification/fallback-channels.ts` |
 | `RecipientRole` (TS) | pickup_contact \| delivery_contact \| internal |  | `supabase/functions/send-notification/recipients.ts` |
-| `Canal` (TS) | whatsapp \| email \| slack \| n8n \| zapp_grupo |  | `supabase/functions/test-notification/resolveDestino.ts` |
+| `Canal` (TS) | whatsapp \| email \| slack \| n8n \| zapp_grupo \| zapp |  | `supabase/functions/test-notification/resolveDestino.ts` |
 | `ErrorAction` (TS) | fallback \| retry \| give_up \| alert |  | `supabase/functions/zapp-callback/payload.ts` |
 | `CALLBACK_EVENTS` (TS) | "message.status", "message.inbound", "message.outbound_manual", "channel.status", "contact.optout", |  | `supabase/functions/zapp-callback/payload.ts` |
 | `CHANNEL_STATES` (TS) | "connected", "connecting", "down" |  | `supabase/functions/zapp-callback/payload.ts` |
@@ -413,6 +413,8 @@ _nenhum item encontrado_
 | coluna | coluna `slack_channels` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `sms_numbers` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `whatsapp_numbers` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `zapp_group_jids` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `zapp_recipients` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `driver_name` usada no código não existe no schema de `driver_approval_queue` |  |
 | coluna | coluna `requested_at` usada no código não existe no schema de `driver_approval_queue` |  |
 | coluna | coluna `reviewed_at` usada no código não existe no schema de `driver_approval_queue` |  |

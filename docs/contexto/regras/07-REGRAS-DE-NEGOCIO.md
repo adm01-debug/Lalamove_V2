@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05a55d848b` · branch `main` · 2026-12-21 11:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `30bf12a4a4` · branch `main` · 2026-12-21 13:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -983,6 +983,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `last_status` | `succeeded` | compara | `src/components/health/CronJobsHealthPanel.tsx` |
 | `tipo` | `acessibilidade-alterada` | compara, escreve | `src/hooks/useAccessibilitySettings.ts`<br>`src/lib/uiChannel.ts` |
 | `tipo` | `formulario` | compara | `src/components/layout/RouteSkeleton.tsx` |
+| `tipo` | `grupo` | compara, escreve | `supabase/functions/_shared/messaging/colaboradores-dp.ts`<br>`supabase/functions/send-notification/index.ts`<br>`supabase/functions/test-notification/index.ts` |
 | `tipo` | `lista` | compara | `src/components/layout/RouteSkeleton.tsx` |
 | `tipo` | `mapa` | compara | `src/components/layout/RouteSkeleton.tsx` |
 | `tipo` | `menu-categorias` | compara, escreve | `src/components/layout/MobileSidebar.tsx`<br>`src/components/layout/Sidebar.tsx`<br>`src/lib/uiChannel.ts` |
@@ -990,6 +991,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `painel` | compara | `src/components/layout/RouteSkeleton.tsx` |
 | `tipo` | `pedido-criado` | compara, escreve | `src/components/orders/newOrder/useOrderSubmission.ts`<br>`src/hooks/useSincroniaEntreAbas.ts`<br>`src/lib/uiChannel.ts` |
 | `tipo` | `registration` | escreve | `supabase/functions/passkey-register/index.ts` |
+| `tipo` | `telefone` | escreve | `supabase/functions/_shared/messaging/colaboradores-dp.ts` |
 | `tipo` | `tema-alterado` | compara, escreve | `src/hooks/useTheme.ts`<br>`src/lib/uiChannel.ts` |
 | `tipo` | `tipo_invalido` | escreve | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | `tracking_status` | `ACTIVE` | compara, escreve, filtra | `src/components/orders/orderDetail/useOrderDetailData.ts`<br>`src/hooks/useSLAMetrics.ts`<br>`src/lib/activeDeliveries.ts`<br>`supabase/functions/check-driver-alerts/index.ts`<br>`supabase/functions/job-worker/index.ts`<br>… +1 |
@@ -1091,7 +1093,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SLOStatus | healthy \| at_risk \| breached | `src/hooks/useSLOMetrics.ts` |
 | AlertPriority | CRITICAL \| URGENT \| HIGH \| MEDIUM \| LOW | `src/hooks/useSoundSettings.ts` |
 | ToneType | beep \| chime \| alert \| notification \| ping \| silent | `src/hooks/useSoundSettings.ts` |
-| TestNotificationChannel | whatsapp \| email \| slack \| n8n \| zapp_grupo | `src/hooks/useTestNotification.ts` |
+| TestNotificationChannel | whatsapp \| email \| slack \| n8n \| zapp_grupo \| zapp | `src/hooks/useTestNotification.ts` |
 | PlataformaDeAtalho | mac \| outros | `src/hooks/useVoltarComAtalho.ts` |
 | AcaoDaFila | aprovar \| rejeitar \| proximo \| anterior | `src/lib/atalhosFila.ts` |
 | NivelDeRisco | BAIXO \| MEDIO \| ALTO \| CRITICO | `src/lib/indicadorDeRisco.ts` |
@@ -1185,7 +1187,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | TipoDesafio | login \| registration | `supabase/functions/passkey-login/limite.ts` |
 | FALLBACK_CHANNELS | "whatsapp", "email", "slack", "sms", "n8n" | `supabase/functions/send-notification/fallback-channels.ts` |
 | RecipientRole | pickup_contact \| delivery_contact \| internal | `supabase/functions/send-notification/recipients.ts` |
-| Canal | whatsapp \| email \| slack \| n8n \| zapp_grupo | `supabase/functions/test-notification/resolveDestino.ts` |
+| Canal | whatsapp \| email \| slack \| n8n \| zapp_grupo \| zapp | `supabase/functions/test-notification/resolveDestino.ts` |
 | ErrorAction | fallback \| retry \| give_up \| alert | `supabase/functions/zapp-callback/payload.ts` |
 | CALLBACK_EVENTS | "message.status", "message.inbound", "message.outbound_manual", "channel.status", "contact.optout", | `supabase/functions/zapp-callback/payload.ts` |
 | CHANNEL_STATES | "connected", "connecting", "down" | `supabase/functions/zapp-callback/payload.ts` |
@@ -1229,7 +1231,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **testNotificationV1** (`src/contracts/schemas.generated.ts`, z.object):
   ```ts
-  { channel: z.enum(["whatsapp", "email", "slack", "n8n", "zapp_grupo"]), alertType: z.string().min(1, "alertType é obrigatório"), recipients: z.array(z.string()).optional(), webhookUrl: z.string().url().optional(), }
+  { channel: z.enum(["whatsapp", "email", "slack", "n8n", "zapp_grupo", "zapp"]), alertType: z.string().min(1, "alertType é obrigatório"), recipients: z.array(z.string()).optional(), webhookUrl: z.string().url().optional(), }
   ```
 - **geoPoint** (`src/contracts/schemas.generated.ts`, z.object):
   ```ts
@@ -1367,7 +1369,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **testNotificationV1** (`supabase/functions/_shared/schemas.ts`, z.object):
   ```ts
-  { channel: z.enum(["whatsapp", "email", "slack", "n8n", "zapp_grupo"]), alertType: z.string().min(1, "alertType é obrigatório"), recipients: z.array(z.string()).optional(), webhookUrl: z.string().url().optional(), }
+  { channel: z.enum(["whatsapp", "email", "slack", "n8n", "zapp_grupo", "zapp"]), alertType: z.string().min(1, "alertType é obrigatório"), recipients: z.array(z.string()).optional(), webhookUrl: z.string().url().optional(), }
   ```
 - **geoPoint** (`supabase/functions/_shared/schemas.ts`, z.object):
   ```ts
@@ -2519,7 +2521,6 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/lalamove-webhook/index.ts` |
 | 1 | `supabase/functions/password-reset-request/index.ts` |
 | 20 | `supabase/functions/route-analyzer/index.ts` |
-| 1 | `supabase/functions/send-notification/index.ts` |
 | 50 | `supabase/functions/test-notification/resolveDestino.ts` |
 | 1 | `supabase/functions/test-notification/webhook.ts` |
 | 200 | `supabase/functions/test-notification/webhook.ts` |
@@ -2879,7 +2880,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
 
-## K. Testes como especificação (4484 testes em 541 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4497 testes em 542 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2904,6 +2905,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/exportUtils.test.ts` | 25 | exportToCSV · não deve fazer nada com array vazio · deve gerar CSV com headers corretos · deve escapar valores com vírgula … |
 | `src/pages/advancedReports/__tests__/reportsSections.test.tsx` | 25 | fmtCurrency · formata em reais e trata valor zero · StatsCards · KpiCard mostra rótulo, valor e dica … |
 | `supabase/functions/_shared/promo-tarefas/envelope.test.ts` | 25 | lerChaves: vazio nao devolve chave nenhuma (fail-closed) · lerChaves: formato v1 (texto e virgula) continua valendo · lerChaves: JSON com nomes · lerChaves: JSON por sistema vira sistema.nome … |
+| `src/pages/alert-configurations/AlertConfigCard.test.tsx` | 23 | AlertConfigCard — eventos geo (etapa 72) · mostra rótulo em PT-BR para os 8 tipos geo, não o alert_type cru · renderiza o preview com os valores de exemplo, sem deixar {{ }} no texto · preserva variável desconhecida no preview em vez de apagar … |
 | `supabase/functions/lalamove-gateway/route.test.ts` | 23 | nenhuma ação do cliente cai em 400 por ser desconhecida · uapi.getStatus ( · testConnection ( · uapi.getOrders ( … |
 | `supabase/functions/zapp-callback/inbound-exec.test.ts` | 23 | etapa 114: coleta carimba o pedido e grava evento de rastreio · etapa 114: carimbo nao sobrescreve o que ja aconteceu · etapa 114: problema vira incidente do motorista · etapa 110: resposta do M10 grava o motivo no pedido … |
 | `src/components/admin/telemetry/__tests__/AdminTelemetriaPage.test.tsx` | 22 | AdminTelemetriaPage · renders page header · renders stat cards · renders filter controls … |
@@ -2925,7 +2927,6 @@ _nenhum item encontrado_
 | `src/components/admin/telemetry/__tests__/TelemetryCharts.test.tsx` | 18 | TelemetryCharts · renders nothing when rows are empty · renders charts when rows have data · groups by table correctly … |
 | `src/components/map/__tests__/mapLayers.test.ts` | 18 | setupMapLayers · adiciona sources e layers de zonas de risco, heatmap e geofence · adiciona a camada de tráfego somente quando showTraffic=true · é idempotente: não recria sources já existentes … |
 | `src/lib/lalamoveValidation.test.ts` | 18 | validateScheduleAt · aceita string vazia como imediato · rejeita data inválida · rejeita %s minutos à frente (< 30) … |
-| `src/pages/alert-configurations/AlertConfigCard.test.tsx` | 18 | AlertConfigCard — eventos geo (etapa 72) · mostra rótulo em PT-BR para os 8 tipos geo, não o alert_type cru · renderiza o preview com os valores de exemplo, sem deixar {{ }} no texto · preserva variável desconhecida no preview em vez de apagar … |
 | `supabase/functions/_shared/phone.test.ts` | 18 | normaliza celular com máscara · normaliza celular já com DDI · normaliza celular cru e remove zero de discagem · normaliza telefone fixo de 10 dígitos … |
 | `supabase/functions/zapp-callback/ledger.test.ts` | 18 | status delivered atualiza a linha e grava delivered_at · status atrasado nao regride o ledger · status de mensagem desconhecida nao inventa linha · status failed grava failed_at e o codigo do erro … |
 | `supabase/functions/bitrix24-spa-sync/mapping.test.ts` | 17 | montarStageId usa o formato DT<entityType>_<category>:<CHAVE> · resolverStage traduz status terminal para WON/LOSE · resolverStage mantem o pedido em IN_PROCESS enquanto esta na rua · resolverStage cai em IN_PROCESS para status desconhecido … |
@@ -3053,6 +3054,7 @@ _nenhum item encontrado_
 | `supabase/functions/send-notification/escalation.test.ts` | 9 | isServiceRoleCaller: token de service_role entra · isServiceRoleCaller: usuario comum autenticado nao entra · isServiceRoleCaller: token ilegivel e header ausente devolvem false · escalacaoAutorizada: service_role pedindo escalacao passa … |
 | `supabase/functions/send-notification/fallback.test.ts` | 9 | bitrix24 nao e aceito como canal de fallback · canais que o dispatch conhece continuam aceitos · a lista cobre exatamente os cases do switch de dispatch · o laco de fallback recusa antes de chamar dispatch e registra o motivo … |
 | `supabase/functions/send-notification/quiet-hours-payload.test.ts` | 9 | chamador comum perde recipients do corpo e do metadata · service_role mantem os destinatarios ad-hoc · nao muta os objetos de entrada · metadata ausente nao explode … |
+| `supabase/functions/test-notification/resolveDestino.test.ts` | 9 | whatsapp dentro da configuracao e aceito · whatsapp fora da configuracao e recusado · um destinatario fora ja recusa o lote inteiro · e-mail compara sem diferenciar maiusculas … |
 | `src/__tests__/a11y-estatica.test.ts` | 8 | etapas 129/130/131 - guardas de acessibilidade estatica · nenhum tabIndex positivo em src · nenhum autoFocus em src (etapa 116: foco programatico via useFocusOnMount) · toda <img> tem alt, inclusive multilinha … |
 | `src/components/map/__tests__/OrderTrackingMap.test.tsx` | 8 | OrderTrackingMap (etapa 58) · mostra aviso quando o token do Mapbox não está disponível · expõe a região com rótulo acessível quando há token · não quebra sem coordenadas nem rota … |
 | `src/components/map/__tests__/mapA11yNames.test.tsx` | 8 | etapa 82 — aria-label dos controles de mapa vem do i18n · MapHistoryPanel: botão fechar usa map.actions.closeHistory · MapHistoryPanel: em inglês o aria-label muda de idioma · MapHUD: as três ações expõem nome acessível traduzido … |
@@ -3079,7 +3081,6 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts` | 8 | lerModoContrato: so aceita avisar e exigir; qualquer outra coisa e off · off: nada muda — corpo fora do contrato ainda entra (como antes da etapa) · avisar: entra, mas o defeito fica no log em vez de sumir · exigir: 422 com o motivo, e a caixa de entrada nao e tocada … |
 | `supabase/functions/lalamove-webhook/signatureAggregate.test.ts` | 8 | windowStart alinha a janela em multiplos exatos · previousWindowStart devolve a janela anterior · primeira recusa da janela cria a linha com count 1 · recusa seguinte incrementa a contagem da MESMA linha … |
 | `supabase/functions/send-notification/quiet-hours.test.ts` | 8 | [quiet-hours] dentro da janela (10:00 UTC = 07:00 local, início inclusive) · [quiet-hours] 1 min antes do início é fora da janela · [quiet-hours] fim é exclusivo (23:00 UTC = 20:00 local) · [quiet-hours] madrugada (01:00 UTC = 22:00 local do dia anterior) é fora da janela … |
-| `supabase/functions/test-notification/resolveDestino.test.ts` | 8 | whatsapp dentro da configuracao e aceito · whatsapp fora da configuracao e recusado · um destinatario fora ja recusa o lote inteiro · e-mail compara sem diferenciar maiusculas … |
 | `supabase/functions/web-vitals/payload.test.ts` | 8 | normalizarPagina remove query string e fragmento · normalizarPagina prefixa barra e trata vazio · normalizarPagina limita o tamanho · linhaDaMetrica mapeia campo a campo … |
 | `scripts/db-audit/catalog-from-types.test.mjs` | 7 | catalogoDeTypes le tabelas, views, funcoes e enums do schema public · catalogoDeTypes para no export const Constants (nao reabre Enums) · catalogoDeTypes ignora campos internos (Row/Args/Returns) como objetos · catalogoDeTypes devolve a forma esperada pelo supabase-usage-guard … |
 | `scripts/db-audit/psql-safe.test.mjs` | 7 | forwards flags/args to psql without the connection string in argv · propagates psql stdin (heredoc), stdout and stderr, and its exit code · propagates a non-zero psql exit code unchanged · derives PGHOST/PGPORT/PGUSER/PGDATABASE/PGPASSFILE from DESTINO_URL and never leaks DESTINO_URL to the child … |
@@ -3118,6 +3119,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/corridaEventos.test.ts` | 7 | sem destino ativo nao chama eventos_publicar (nao polui a fila de falha) · com destino, publica corrida.status@1 com ids e chave de negocio por estado · chave muda por estado e e estavel para o mesmo estado · COMPLETED publica tambem PICKED_UP (o Loggi nao recebe o evento do meio) … |
 | `supabase/functions/_shared/dispatcher.test.ts` | 7 | bearerToken: extrai o token e recusa header sem Bearer · isCronCaller: chave do vault entra sem consultar a Auth API · isCronCaller: apikey sozinho nao autoriza (o cron manda os dois) · isCronCaller: token de anon nega … |
 | `supabase/functions/_shared/lalamove-rate-limits.test.ts` | 7 | etapa 205: le o header com sufixo de endpoint (formato real da Lalamove) · etapa 205: uso de 20 de 100 vira 0.94 em fracao (escala do trigger) · etapa 205: reset em milissegundos e aceito · etapa 205: header sem sufixo continua como fallback … |
+| `supabase/functions/_shared/messaging/colaboradores-dp.test.ts` | 7 | chaveEmail nao confunde grupo @g.us com e-mail · e-mail do colaborador vira telefone do espelho do DP (celular antes do fixo) · e-mail fora do espelho ou sem telefone vira semDestino · telefone direto e grupo @g.us sao aceitos; repetido e invalido sao tratados … |
 | `supabase/functions/evaluate-driver/condicao.test.ts` | 7 | [888] operadores simbolicos e por extenso dao o mesmo veredito · [888] campo ou operador desconhecido nao casa (regra muda nao pune) · [888] campo ausente usa o padrao neutro e nao explodes em motorista novo · [888] incident_count vem do parametro, nao do motorista … |
 | `supabase/functions/job-worker/message-fallback.test.ts` | 7 | etapa 90: WhatsApp sem entrega depois do prazo vira SMS e grava a linha filha · etapa 90: se o WhatsApp foi entregue, nao gasta SMS · etapa 90: fallback ja enviado nao repete · etapa 90: antes do prazo configurado nao envia … |
 | `supabase/functions/job-worker/route-fixture-replay.test.ts` | 7 | fixture: 40 pontos com sequencia e tempo crescentes · fixture: distancia total declarada bate com a soma dos segmentos · replay: todo ponto do trajeto esta sobre a propria rota (is_on_route=true) · replay: posicao a 600 m do trajeto conta como fora da rota … |
@@ -3182,8 +3184,7 @@ _nenhum item encontrado_
 | `supabase/functions/telemetry-csp-report/report.test.ts` | 6 | formato legado: extrai diretiva, host bloqueado e caminho · Reporting API: aceita lista e ignora outros tipos de relatório · payload inválido não gera violação nem exceção · documents e blocked sem host são normalizados sem vazar URL completa … |
 | `scripts/lib/service-worker-handlers.test.mjs` | 5 | item 80: SW nao mantem mais handler push nem a fila morta em Cache Storage · item 80: Background Sync acorda as abas abertas para o app drenar o IndexedDB · item 80: sync de outro tag nao acorda a aba · item 80: clique em notificacao local continua funcionando … |
 | `src/components/ErrorBoundary.rota.test.tsx` | 5 | Etapa 175 - ErrorBoundary por rota · mostra o cartao da rota, nao a tela cheia da app · sem scope mantem o fallback de tela cheia (boundary raiz) · a rota protegida por boundary volta a renderizar quando o erro e corrigido … |
-| `src/components/RouteLoadingGuard.test.tsx` | 5 | RouteLoadingGuard (item 483) · espera 10s antes de desistir e mostra Tentar de novo e Voltar para o pai · rota que nao carrega vira cartao de erro com Voltar para o pai · navegar so mudando a query nao expira o temporizador com a tela ja montada … |
-| … +241 linhas — lista completa em `context.json` | | |
+| … +242 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3227,6 +3228,7 @@ _nenhum item encontrado_
 | `notify_sms` | `src/hooks/useAlertConfigurations.ts` |
 | `notify_whatsapp` | `src/hooks/useAlertConfigurations.ts` |
 | `notify_zapp_group` | `src/hooks/useAlertConfigurations.ts` |
+| `notify_zapp_message` | `src/hooks/useAlertConfigurations.ts` |
 | `notify_bitrix24_task` | `src/hooks/useAlertSettings.ts` |
 | `notify_email` | `src/hooks/useAlertSettings.ts` |
 | `notify_n8n_webhook` | `src/hooks/useAlertSettings.ts` |
@@ -3280,6 +3282,7 @@ _nenhum item encontrado_
 | `notify_sms` | `src/pages/AlertConfigurationsPage.tsx` |
 | `notify_whatsapp` | `src/pages/AlertConfigurationsPage.tsx` |
 | `notify_zapp_group` | `src/pages/AlertConfigurationsPage.tsx` |
+| `notify_zapp_message` | `src/pages/AlertConfigurationsPage.tsx` |
 | `invoke(` | `src/pages/Bitrix24Page.tsx` |
 | `invoke(` | `src/pages/ForgotPasswordPage.tsx` |
 | `invoke(` | `src/pages/LiveMapPage.tsx` |
@@ -3291,6 +3294,7 @@ _nenhum item encontrado_
 | `notify_sms` | `src/pages/alert-configurations/AlertConfigCard.tsx` |
 | `notify_whatsapp` | `src/pages/alert-configurations/AlertConfigCard.tsx` |
 | `notify_zapp_group` | `src/pages/alert-configurations/AlertConfigCard.tsx` |
+| `notify_zapp_message` | `src/pages/alert-configurations/AlertConfigCard.tsx` |
 | `notify_delivery_contact` | `src/pages/mapsSettings/useMapsSettingsController.ts` |
 | `invoke(` | `supabase/functions/_shared/despacho-alerta.ts` |
 | `notify_email` | `supabase/functions/_shared/despacho-alerta.ts` |
@@ -3299,8 +3303,10 @@ _nenhum item encontrado_
 | `notify_sms` | `supabase/functions/_shared/despacho-alerta.ts` |
 | `notify_whatsapp` | `supabase/functions/_shared/despacho-alerta.ts` |
 | `notify_zapp_group` | `supabase/functions/_shared/despacho-alerta.ts` |
+| `notify_zapp_message` | `supabase/functions/_shared/despacho-alerta.ts` |
 | `notifyDeliveryContact` | `supabase/functions/_shared/schemas.ts` |
 | `sendNotification` | `supabase/functions/_shared/schemas.ts` |
+| `notify_zapp_message` | `supabase/functions/_shared/messaging/colaboradores-dp.ts` |
 | `notify` | `supabase/functions/_shared/messaging/dispatch.ts` |
 | `notify` | `supabase/functions/_shared/messaging/fallback.ts` |
 | `notify` | `supabase/functions/_shared/messaging/manual.ts` |
@@ -3338,11 +3344,13 @@ _nenhum item encontrado_
 | `notify_sms` | `supabase/functions/send-notification/index.ts` |
 | `notify_whatsapp` | `supabase/functions/send-notification/index.ts` |
 | `notify_zapp_group` | `supabase/functions/send-notification/index.ts` |
+| `notify_zapp_message` | `supabase/functions/send-notification/index.ts` |
 | `notifying` | `supabase/functions/send-notification/index.ts` |
 | `sendEmail` | `supabase/functions/send-notification/index.ts` |
 | `sendSms` | `supabase/functions/send-notification/index.ts` |
 | `sendWhatsApp` | `supabase/functions/send-notification/index.ts` |
 | `invoke(` | `supabase/functions/send-notification/static-map.ts` |
+| `notify_zapp_message` | `supabase/functions/test-notification/index.ts` |
 | `notify` | `supabase/functions/zapp-callback/ledger.ts` |
 | `notify_bitrix24_task` | `supabase/migrations/20251224181640_86877442-4075-4c58-8fcf-7a698b3af567.sql` |
 | `notify_email` | `supabase/migrations/20251224181640_86877442-4075-4c58-8fcf-7a698b3af567.sql` |
@@ -3714,4 +3722,4 @@ _nenhum item encontrado_
 | - Fire-and-forget: NUNCA deve quebrar ou atrasar o fluxo principal. | `supabase/functions/_shared/telemetry.ts` |
 | Ambiente sem credenciais (ex.: testes): apenas log. | `supabase/functions/_shared/telemetry.ts` |
 | * A regra e gravar o serviceType real em `service_type` (text com CHECK dos 14 | `supabase/functions/_shared/vehicleType.ts` |
-| … +280 linhas — lista completa em `context.json` | |
+| … +279 linhas — lista completa em `context.json` | |
