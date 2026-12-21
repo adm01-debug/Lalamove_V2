@@ -90,6 +90,68 @@ Deno.test("etapa 093: o caso DRIVER_ASSIGNED nao escreve status por fora do help
 });
 // Etapa 068: o despacho dos efeitos colaterais (contar entrega, avisar) depende de
 // saber se a transicao realmente aplicou e qual era o status anterior.
+// LA-06 / RB-090: a transicao REAL alimenta o barramento (`corrida.status`);
+// o pedido intocado (transicao ignorada) nao publica nada.
+function fakeSupabaseComMalha(atual: string | null, temDestino: boolean) {
+  const rpcs: { nome: string; args: Record<string, unknown> }[] = [];
+  const client = {
+    from(tabela: string) {
+      const q = {
+        select: () => q,
+        eq: () => q,
+        or: () => q,
+        in: () => q,
+        limit: () =>
+          Promise.resolve({ data: temDestino ? [{ nome: "loggi.eventos" }] : [], error: null }),
+        maybeSingle: () =>
+          Promise.resolve(
+            atual === null
+              ? { data: null, error: null }
+              : tabela === "lalamove_orders"
+                ? { data: { status: atual, id: "o1", lalamove_id: "L-1", driver_id: "d1" }, error: null }
+                : { data: null, error: null },
+          ),
+        insert: () => Promise.resolve({ error: null }),
+        update: () => {
+          const u = { eq: () => u, select: () => Promise.resolve({ data: [{ id: "o1" }], error: null }) };
+          return u;
+        },
+      };
+      return q;
+    },
+    rpc: (nome: string, args: Record<string, unknown>) => {
+      if (nome === "eventos_publicar") rpcs.push({ nome, args });
+      return Promise.resolve({ data: "e1", error: null });
+    },
+  };
+  return { client: client as never, rpcs };
+}
+
+Deno.test("LA-06: pedido concluido publica corrida.status COMPLETED na malha", async () => {
+  const { client, rpcs } = fakeSupabaseComMalha("PICKED_UP", true);
+  const r = await applyOrderStatusUpdate(
+    { supabase: client, logger, eventType: "ORDER_COMPLETED" },
+    "o1",
+    "COMPLETED",
+  );
+  assertEquals(r.applied, true);
+  assertEquals(rpcs.length, 1);
+  assertEquals(rpcs[0].args.p_tipo, "corrida.status");
+  assertEquals(rpcs[0].args.p_chave_unica, "lalamove:corrida:o1:COMPLETED");
+  assertEquals((rpcs[0].args.p_dados as Record<string, unknown>).status_anterior, "PICKED_UP");
+});
+
+Deno.test("LA-06: transicao ignorada (pedido ja terminal) nao publica evento", async () => {
+  const { client, rpcs } = fakeSupabaseComMalha("COMPLETED", true);
+  const r = await applyOrderStatusUpdate(
+    { supabase: client, logger, eventType: "ORDER_STATUS_CHANGED" },
+    "o1",
+    "ON_GOING",
+  );
+  assertEquals(r.applied, false);
+  assertEquals(rpcs.length, 0);
+});
+
 Deno.test("etapa 068: transicao aplicada devolve o status anterior", async () => {
   const { client } = fakeSupabase("ON_GOING");
   const r = await applyOrderStatusUpdate({ supabase: client, logger, eventType: "ORDER_STATUS_CHANGED" }, "o1", "COMPLETED");
