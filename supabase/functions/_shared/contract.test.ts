@@ -524,30 +524,6 @@ Deno.test("[lalamove-gateway] action acima de 64 caracteres retorna 422", () => 
   }
 });
 
-Deno.test("[bitrix24-sync] oauth_callback sem code retorna 422", () => {
-  const result = validateContract(
-    getSchema("bitrix24-sync", "v1"),
-    { action: "oauth_callback" },
-    "v1",
-  );
-  assert(!result.ok);
-  if (!result.ok) {
-    assert(result.body.error.fields.some((f) => f.field === "code"));
-  }
-});
-
-Deno.test("[bitrix24-sync] ação desconhecida retorna 422 nomeando action", () => {
-  const result = validateContract(
-    getSchema("bitrix24-sync", "v1"),
-    { action: "drop_everything" },
-    "v1",
-  );
-  assert(!result.ok);
-  if (!result.ok) {
-    assert(result.body.error.fields.some((f) => f.field === "action"));
-  }
-});
-
 Deno.test("[external-companies] tabela fora da allowlist retorna 422", () => {
   const result = validateContract(
     getSchema("external-companies", "v1"),

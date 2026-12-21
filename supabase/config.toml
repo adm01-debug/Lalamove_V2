@@ -73,26 +73,6 @@ verify_jwt = true
 [functions.lalamove-token-refresh]
 verify_jwt = true
 
-# bitrix24-sync: sincroniza pedidos com o Bitrix24. Chamado por functions
-# internas/n8n com Bearer service_role.
-[functions.bitrix24-sync]
-verify_jwt = true
-
-# bitrix24-spa-sync: SPA 1690 (crm.item.*), o processo real da operacao. Chamada
-# pelo job-worker (Bearer de service_role) a cada mudanca de status; humano so
-# com admin/manager. verify_jwt = true mantem o gateway exigindo JWT.
-[functions.bitrix24-spa-sync]
-verify_jwt = true
-
-# bitrix24-oauth-callback: retorno do OAuth do Bitrix24 (etapa 280, M-142). O
-# Bitrix24 devolve o navegador com GET e sem header Authorization — com
-# verify_jwt = true o gateway respondia 401 e a integracao nunca conectava.
-# Publica por natureza; a autorizacao e o `state` HMAC emitido por get_auth_url
-# (que continua atras do verify_jwt de bitrix24-sync) e o dominio vem so do
-# secret BITRIX24_DOMAIN, nunca da requisicao.
-[functions.bitrix24-oauth-callback]
-verify_jwt = false
-
 # geo-gateway: camada única de acesso a provedores de mapa (Mapbox/Google) — lê geo_settings, mede
 # custo em geo_usage e usa o token Mapbox de servidor. Sem auth qualquer caller gastaria a cota paga.
 # O front chama via supabase.functions.invoke() (JWT da sessão); edges internas usam service_role.
@@ -157,11 +137,6 @@ verify_jwt = false
 # declarar aqui nao muda o que esta no ar, so impede que o proximo deploy mude.
 # ---------------------------------------------------------------------------
 
-# Front chama via supabase.functions.invoke() (JWT da sessao); internos usam
-# service_role. Em producao esta como publica no gateway.
-[functions.bitrix24-process-queue]
-verify_jwt = false
-
 # Chamada por simulate-driver-movement e pelo fluxo de avaliacao — Bearer interno.
 [functions.check-driver-alerts]
 verify_jwt = false
@@ -204,10 +179,6 @@ verify_jwt = true
 # A-FE-26: cadastro de passkey. Exige sessao (o desafio e amarrado ao usuario),
 # entao o JWT e obrigatorio — diferente do login.
 [functions.passkey-register]
-verify_jwt = true
-
-# Rotacao de tokens, operacao administrativa (admin/manager no codigo).
-[functions.rotate-tokens]
 verify_jwt = true
 
 # Mensagem manual pelo painel de mensageria (JWT da sessao).
