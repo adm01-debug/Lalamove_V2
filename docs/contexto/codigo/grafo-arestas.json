@@ -4516,6 +4516,7 @@
   "supabase/functions/lalamove-api/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/corridaEventos.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/describe.ts",
    "supabase/functions/_shared/httpTimeout.ts",
@@ -4630,7 +4631,9 @@
    "supabase/functions/_shared/request-id.ts"
   ],
   "supabase/functions/lalamove-webhook/orderStatusUpdate.ts": [
-   "supabase/functions/_shared/orderStatus.ts"
+   "supabase/functions/_shared/corridaEventos.ts",
+   "supabase/functions/_shared/orderStatus.ts",
+   "supabase/functions/_shared/pedidoCorrida.ts"
   ],
   "supabase/functions/lalamove-webhook/security.ts": [
    "supabase/functions/_shared/logger.ts"

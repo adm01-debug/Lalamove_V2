@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "840caf913ea17958f23827afd668202cf0cf9496",
+  "commit": "05a55d848b7a7079cdf4654baee26693323aa1c3",
   "branch": "main",
-  "data_commit": "2026-12-20T09:25:10-03:00",
+  "data_commit": "2026-12-21T08:27:48-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "05a55d8",
+    "data": "2026-12-21",
+    "assunto": "feat(eventos): Lalamove publica corrida.status na malha ao mudar de estado (#1661)"
+   },
    {
     "sha": "840caf9",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "1a7bb5e",
     "data": "2026-12-19",
     "assunto": "docs(msg): registra inventario de telefones de motorista em producao (item 516) (#1625)"
-   },
-   {
-    "sha": "57f3b0f",
-    "data": "2026-12-19",
-    "assunto": "fix(pwa): acorda a aba no Background Sync e remove handler push morto (item 80) (#1624)"
    }
   ],
-  "arquivos_mudados_7d": 2295,
+  "arquivos_mudados_7d": 2298,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 173
+    "mudancas": 176
    },
    {
     "pasta": "src/components/layout",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 65
+    "mudancas": 66
    },
    {
     "pasta": "src/components/dashboard",
@@ -173,19 +173,19 @@
    },
    {
     "pasta": "supabase/functions/lalamove-webhook",
-    "mudancas": 48
+    "mudancas": 50
    },
    {
     "pasta": "src/lib/__tests__",
     "mudancas": 47
    },
    {
-    "pasta": "inventario/estado/rotas.json",
+    "pasta": "supabase/functions/geo-gateway",
     "mudancas": 40
    },
    {
-    "pasta": "supabase/functions/geo-gateway",
-    "mudancas": 40
+    "pasta": "inventario/estado/rotas.json",
+    "mudancas": 39
    },
    {
     "pasta": "src/integrations/supabase",
@@ -203,15 +203,15 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 40
+    "mudancas": 39
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-api/index.ts",
+    "mudancas": 22
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
     "mudancas": 22
-   },
-   {
-    "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 21
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2260,
-  "arquivos_codigo": 1587,
-  "linhas_codigo": 234660,
+  "arquivos_total": 2263,
+  "arquivos_codigo": 1590,
+  "linhas_codigo": 235075,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 106,
   "migrations": 341,
   "cron_jobs": 37,
-  "testes": 640,
+  "testes": 641,
   "workflows": 10,
   "scripts": 131,
   "docs_md": 157
@@ -611,8 +611,8 @@
    "linhas": 816
   },
   "supabase/functions": {
-   "arquivos": 367,
-   "linhas": 61286
+   "arquivos": 370,
+   "linhas": 61701
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -630,7 +630,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 2296
+   "linhas": 2324
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",
@@ -730,7 +730,7 @@
   }
  ],
  "qualidade": {
-  "any": 169,
+  "any": 170,
   "console_log": 463,
   "ts_ignore": 0,
   "eslint_disable": 1,

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `840caf913e` · branch `main` · 2026-12-20 12:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05a55d848b` · branch `main` · 2026-12-21 11:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -224,6 +224,7 @@
 | `UAPI_POD_STATUS` (TS) | 'PENDING', 'SIGNED', 'DELIVERED', 'FAILED', 'NOT_APPLICABLE' |  | `src/types/lalamove.ts` |
 | `CircuitState` (TS) | CLOSED \| OPEN \| HALF-OPEN |  | `src/utils/circuitBreaker.ts` |
 | `ContractVersion` (TS) | v1 \| v2 |  | `supabase/functions/_shared/contract.ts` |
+| `TIPOS_PUBLICADOS` (TS) | 'corrida.status' |  | `supabase/functions/_shared/corridaEventos.ts` |
 | `GeoPrecision` (TS) | exact \| high \| medium \| low \| unknown |  | `supabase/functions/_shared/geo-precision.ts` |
 | `NetworkGuardReason` (TS) | OK \| COUNTRY_BLOCKED \| IP_NOT_WHITELISTED \| IP_BLOCKED \| WHITELIST_DISABLED |  | `supabase/functions/_shared/networkGuard.ts` |
 | `IP_HEADERS` (TS) | 'cf-connecting-ip', 'x-vercel-forwarded-for', 'x-real-ip', 'x-forwarded-for', |  | `supabase/functions/_shared/networkGuard.ts` |
@@ -451,6 +452,7 @@ _nenhum item encontrado_
 | tabela | tabela `tabela` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.mjs`<br>`scripts/inventario/gerar-banco.mjs`<br>`scripts/inventario/gerar-repo.mjs` |
 | tabela | tabela `tx` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `x` usada no código não existe nas migrations/types do repo | `scripts/db-audit/supabase-usage-guard.mjs`<br>`scripts/inventario/gerar-rotas.mjs` |
+| rls | `evento_destinos`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `geo_budget`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useGeoAdmin.ts` |
 | rls | `geo_cache`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `geo_defaults`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useGeoAdmin.ts` |

@@ -47,6 +47,8 @@
   "supabase/functions/_shared/contract.integration.test.ts",
   "supabase/functions/_shared/contract.test.ts",
   "supabase/functions/_shared/contract.ts",
+  "supabase/functions/_shared/corridaEventos.test.ts",
+  "supabase/functions/_shared/corridaEventos.ts",
   "supabase/functions/_shared/cors-edges.test.ts",
   "supabase/functions/_shared/cors.test.ts",
   "supabase/functions/_shared/cors.ts",
@@ -114,6 +116,7 @@
   "supabase/functions/_shared/order-status-vocabulary.ts",
   "supabase/functions/_shared/orderStatus.test.ts",
   "supabase/functions/_shared/orderStatus.ts",
+  "supabase/functions/_shared/pedidoCorrida.ts",
   "supabase/functions/_shared/phone.test.ts",
   "supabase/functions/_shared/phone.ts",
   "supabase/functions/_shared/prazoEmChamadasDeTerceiro.test.ts",
@@ -916,7 +919,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
    "arquivos": 12,
-   "linhas": 3141,
+   "linhas": 3169,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -960,6 +963,7 @@
    "usa_shared": [
     "auth.ts",
     "contract.ts",
+    "corridaEventos.ts",
     "cors.ts",
     "describe.ts",
     "httpTimeout.ts",
@@ -1149,7 +1153,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-webhook/index.ts",
    "arquivos": 11,
-   "linhas": 2171,
+   "linhas": 2204,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1188,12 +1192,14 @@
    "usa_shared": [
     "auto-notices.ts",
     "contract.ts",
+    "corridaEventos.ts",
     "cors.ts",
     "describe.ts",
     "httpTimeout.ts",
     "logger.ts",
     "notify-driver.ts",
     "orderStatus.ts",
+    "pedidoCorrida.ts",
     "phone.ts",
     "request-id.ts",
     "schemas.ts",

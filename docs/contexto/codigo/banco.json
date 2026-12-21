@@ -4539,10 +4539,12 @@
    "fks": [],
    "criada_em": "20261220013000_barramento_kit_eventos.sql",
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "_shared"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "evento_inbox": {
    "colunas": {
@@ -7156,6 +7158,7 @@
    "criada_em": "20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
    "usada_no_front": 14,
    "usada_em_edges": [
+    "_shared",
     "bitrix24-spa-sync",
     "bitrix24-sync",
     "evaluate-driver",
@@ -12806,6 +12809,11 @@
   },
   {
    "nome": "eventos_finalizar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_publicar",
    "definida": true,
    "usada_em": 1
   },

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "840caf913ea17958f23827afd668202cf0cf9496",
+  "sha": "05a55d848b7a7079cdf4654baee26693323aa1c3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-20 12:25 UTC",
-  "files_total": 2225,
-  "code_files": 1954,
-  "code_lines": 272246
+  "generated_at": "2026-12-21 11:29 UTC",
+  "files_total": 2228,
+  "code_files": 1957,
+  "code_lines": 272661
  },
  "version": "1.3.2",
- "facts_hash": "834a1d92822960d0",
+ "facts_hash": "92787faa47d998a6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -218,7 +218,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 935,
+   ".ts": 938,
    ".tsx": 500,
    ".sql": 366,
    ".mjs": 144,
@@ -26126,6 +26126,7 @@
      "active_tracking",
      "alerts",
      "drivers",
+     "evento_destinos",
      "feature_flags",
      "job_queue",
      "lalamove_orders",
@@ -26263,6 +26264,7 @@
      "alerts",
      "driver_locations",
      "drivers",
+     "evento_destinos",
      "feature_flags",
      "job_queue",
      "lalamove_order_replacements",
@@ -30672,8 +30674,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 367,
-   "lines": 61286,
+   "files": 370,
+   "lines": 61701,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -30691,6 +30693,7 @@
     "driver_incidents",
     "driver_locations",
     "drivers",
+    "evento_destinos",
     "ext_cargos",
     "ext_colaboradores",
     "ext_contatos",
@@ -30750,6 +30753,7 @@
     "callerId.ts: callerId",
     "contract.fixtures.ts: VALID_PAYLOADS, FieldCase, WRONG_TYPE, EMPTY_VALUE",
     "contract.ts: ContractVersion, SUPPORTED_VERSIONS, DEFAULT_VERSION, RECOMMENDED_VERSION, DEPRECATED_VERSIONS, DEPRECATION_SCHEDULE",
+    "corridaEventos.ts: TIPOS_PUBLICADOS, CorridaStatusEnvelope, ResultadoPublicacao, chaveCorridaStatus, publicarCorridaStatus, publicarTransicao",
     "cors.ts: corsOrigin, corsFor, corsHeaders",
     "describe.ts: JsonSchema, zodToJsonSchema, ContractSchemaVersion, ContractDescription, isKnownContract, describeContract",
     "despacho-alerta.ts: AlertaDespachavel, tipoTemCanalAtivo, despacharAlerta",
@@ -30766,6 +30770,7 @@
     "networkGuard.ts: NetworkGuardReason, NetworkAccess, NetworkGuardClient, IP_HEADERS, COUNTRY_HEADERS, clientIp",
     "order-status-vocabulary.ts: STATUS_WAITING_DRIVER, STATUS_GOING_TO_PICKUP, STATUS_PICKED_UP, STATUS_FINISHED, STATUS_LIVE, GEO_PICKUP_STATUSES",
     "orderStatus.ts: RANK, TERMINAL, LALAMOVE_TO_INTERNAL, mapLalamoveStatus, TransitionDecision, decideTransition",
+    "pedidoCorrida.ts: PedidoCorrida, lerPedidoCorrida",
     "phone.ts: isWhatsAppGroupJid, normalizeGroupJid, normalizePhone, maskPhone, resolveGeoRecipient",
     "queryTelemetry.ts: recordQueryTelemetry",
     "request-id.ts: REQUEST_ID_HEADER, acceptRequestId, requestIdFrom, requestIdDoJob, headersComRequestId",
@@ -30779,9 +30784,7 @@
     "uapiVersion.ts: appVersion, appRevision",
     "vehicleType.ts: VehicleTypeEnum, SERVICE_TYPES_ACEITOS, toServiceTypeColumn, toVehicleTypeEnum",
     "sms.ts: TextChannelResult, DeliveryStatus, SmsSendResult, SmsInbound, SmsChannel, toGsm7",
-    "whatsapp-test.ts: WhatsAppTestSender, EnvReader, WHATSAPP_TEST_MISSING_CONFIG, whatsAppTestSender",
-    "zapp.ts: ErrorAction, ERROR_CODE_ACTIONS, actionForErrorCode, SendOptions, ZappLocation, ZappContact",
-    "signature.ts: bodyForSignature, canonicalSignatureString, hmacSha256Hex, generateSignature, authorizationHeader"
+    "whatsapp-test.ts: WhatsAppTestSender, EnvReader, WHATSAPP_TEST_MISSING_CONFIG, whatsAppTestSender"
    ],
    "docs": [
     "alert-rule.ts: alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava.",
@@ -30821,6 +30824,8 @@
     "supabase/functions/_shared/contract.integration.test.ts",
     "supabase/functions/_shared/contract.test.ts",
     "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/corridaEventos.test.ts",
+    "supabase/functions/_shared/corridaEventos.ts",
     "supabase/functions/_shared/cors-edges.test.ts",
     "supabase/functions/_shared/cors.test.ts",
     "supabase/functions/_shared/cors.ts",
@@ -30854,6 +30859,7 @@
     "supabase/functions/_shared/order-status-vocabulary.ts",
     "supabase/functions/_shared/orderStatus.test.ts",
     "supabase/functions/_shared/orderStatus.ts",
+    "supabase/functions/_shared/pedidoCorrida.ts",
     "supabase/functions/_shared/phone.test.ts",
     "supabase/functions/_shared/phone.ts",
     "supabase/functions/_shared/prazoEmChamadasDeTerceiro.test.ts",
@@ -30879,10 +30885,7 @@
     "supabase/functions/_shared/vehicleType.ts",
     "supabase/functions/_shared/channels/sms.test.ts",
     "supabase/functions/_shared/channels/sms.ts",
-    "supabase/functions/_shared/channels/whatsapp-test.test.ts",
-    "supabase/functions/_shared/channels/whatsapp-test.ts",
-    "supabase/functions/_shared/channels/zapp.circuito.test.ts",
-    "supabase/functions/_shared/channels/zapp.test.ts"
+    "supabase/functions/_shared/channels/whatsapp-test.test.ts"
    ]
   },
   {
@@ -31376,6 +31379,11 @@
      "supabase/functions/lalamove-api/index.ts"
     ]
    },
+   "evento_destinos": {
+    "select": [
+     "supabase/functions/_shared/corridaEventos.ts"
+    ]
+   },
    "ext_cargos": {
     "ref": [
      "supabase/functions/dp-sync/index.ts"
@@ -31577,6 +31585,7 @@
      "src/services/reportData.ts",
      "supabase/functions/_shared/messaging/auto-notices.ts",
      "supabase/functions/_shared/messaging/notify-driver.ts",
+     "supabase/functions/_shared/pedidoCorrida.ts",
      "supabase/functions/bitrix24-spa-sync/index.ts",
      "supabase/functions/bitrix24-sync/index.ts",
      "supabase/functions/evaluate-driver/index.ts",
@@ -32399,6 +32408,10 @@
     "vehicle_type",
     "whatsapp_status",
     "whitelisted"
+   ],
+   "evento_destinos": [
+    "ativo",
+    "nome"
    ],
    "ext_colaboradores": [
     "celular",
@@ -33621,6 +33634,9 @@
    "eventos_finalizar": [
     "supabase/functions/_shared/promo-tarefas/eventos.ts"
    ],
+   "eventos_publicar": [
+    "supabase/functions/_shared/corridaEventos.ts"
+   ],
    "eventos_receber": [
     "supabase/functions/_shared/promo-tarefas/eventos.ts"
    ],
@@ -34035,7 +34051,6 @@
    "cron_job_logs",
    "edge_secrets",
    "email_verifications",
-   "evento_destinos",
    "evento_inbox",
    "evento_publicacao_falha",
    "fixture_route_curitiba",
@@ -35571,6 +35586,11 @@
     "file": "supabase/functions/_shared/contract.ts",
     "name": "ContractVersion",
     "values": "v1 | v2"
+   },
+   {
+    "file": "supabase/functions/_shared/corridaEventos.ts",
+    "name": "TIPOS_PUBLICADOS",
+    "values": "'corrida.status'"
    },
    {
     "file": "supabase/functions/_shared/geo-precision.ts",
@@ -37429,6 +37449,14 @@
     "msg": " e nao existiam aqui: o corpo de erro\n  // saia com "
    },
    {
+    "file": "supabase/functions/_shared/corridaEventos.ts",
+    "msg": "destino: ${erroDestino.message}"
+   },
+   {
+    "file": "supabase/functions/_shared/corridaEventos.ts",
+    "msg": "eventos_publicar: ${error.message}"
+   },
+   {
     "file": "supabase/functions/_shared/emailSender.ts",
     "msg": ")\n */\nexport const REMETENTE_PADRAO_ENV = "
    },
@@ -39211,6 +39239,18 @@
    {
     "file": "supabase/functions/_shared/contract.ts",
     "text": "* Mesma validação de `parseJsonBody`, mas sobre um corpo JÁ LIDO. Usada pelos"
+   },
+   {
+    "file": "supabase/functions/_shared/corridaEventos.ts",
+    "text": "2. UMA VEZ POR ESTADO. A chave de negocio e `lalamove:corrida:<id>:<status>`;"
+   },
+   {
+    "file": "supabase/functions/_shared/corridaEventos.ts",
+    "text": "* Chave de negocio do evento (formato livre por tipo; ver `chaveNegocio.ts` do kit). */"
+   },
+   {
+    "file": "supabase/functions/_shared/corridaEventos.ts",
+    "text": "enquanto nenhum sistema assina `corrida.status`, e o chamador nao deve"
    },
    {
     "file": "supabase/functions/_shared/describe.ts",
@@ -64409,6 +64449,34 @@
     "name": "toda edge que importa contractSchemaResponse expoe a rota de descoberta"
    },
    {
+    "file": "supabase/functions/_shared/corridaEventos.test.ts",
+    "name": "sem destino ativo nao chama eventos_publicar (nao polui a fila de falha)"
+   },
+   {
+    "file": "supabase/functions/_shared/corridaEventos.test.ts",
+    "name": "com destino, publica corrida.status@1 com ids e chave de negocio por estado"
+   },
+   {
+    "file": "supabase/functions/_shared/corridaEventos.test.ts",
+    "name": "chave muda por estado e e estavel para o mesmo estado"
+   },
+   {
+    "file": "supabase/functions/_shared/corridaEventos.test.ts",
+    "name": "COMPLETED publica tambem PICKED_UP (o Loggi nao recebe o evento do meio)"
+   },
+   {
+    "file": "supabase/functions/_shared/corridaEventos.test.ts",
+    "name": "transicao para CANCELLED publica um evento so"
+   },
+   {
+    "file": "supabase/functions/_shared/corridaEventos.test.ts",
+    "name": "falha da RPC vira contagem de falha com o motivo, sem lancar"
+   },
+   {
+    "file": "supabase/functions/_shared/corridaEventos.test.ts",
+    "name": "erro ao ler destinos tambem vira falha contada"
+   },
+   {
     "file": "supabase/functions/_shared/cors-edges.test.ts",
     "name": "cors "
    },
@@ -68967,6 +69035,14 @@
    {
     "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
     "name": "etapa 093: o caso DRIVER_ASSIGNED nao escreve status por fora do helper"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+    "name": "LA-06: pedido concluido publica corrida.status COMPLETED na malha"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+    "name": "LA-06: transicao ignorada (pedido ja terminal) nao publica evento"
    },
    {
     "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
@@ -78257,6 +78333,10 @@
     "limit": "500"
    },
    {
+    "file": "supabase/functions/_shared/corridaEventos.ts",
+    "limit": "1"
+   },
+   {
     "file": "supabase/functions/_shared/messaging/auto-notices.ts",
     "limit": "1"
    },
@@ -81406,6 +81486,11 @@
    }
   },
   "risky": [
+   {
+    "table": "evento_destinos",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": []
+   },
    {
     "table": "geo_budget",
     "issue": "RLS ligado sem nenhuma política → só service_role acessa",
@@ -89539,6 +89624,11 @@
      "scripts/db-audit/supabase-usage-guard.mjs",
      "scripts/inventario/gerar-rotas.mjs"
     ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`evento_destinos`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": []
    },
    {
     "kind": "rls",
@@ -117534,6 +117624,66 @@
    ],
    "doc": "============================================================================ Contract Layer — Validação de schema + formato único de erro para todas as Edge Functions e webhooks. Objetivos (Front-End/Back-End Sênior): - Formato de erro 422 CONSISTENTE em TODOS os endpoints: { error: { code, message, …"
   },
+  "supabase/functions/_shared/corridaEventos.test.ts": {
+   "path": "supabase/functions/_shared/corridaEventos.test.ts",
+   "lines": 112,
+   "is_test": true,
+   "doc": "LA-06 / RB-090: a transicao de status da corrida vira evento na malha, sem duplicar estado e sem poluir `evento_publicacao_falha` quando ninguem assina.",
+   "tests": [
+    "sem destino ativo nao chama eventos_publicar (nao polui a fila de falha)",
+    "com destino, publica corrida.status@1 com ids e chave de negocio por estado",
+    "chave muda por estado e e estavel para o mesmo estado",
+    "COMPLETED publica tambem PICKED_UP (o Loggi nao recebe o evento do meio)",
+    "transicao para CANCELLED publica um evento so",
+    "falha da RPC vira contagem de falha com o motivo, sem lancar",
+    "erro ao ler destinos tambem vira falha contada"
+   ]
+  },
+  "supabase/functions/_shared/corridaEventos.ts": {
+   "path": "supabase/functions/_shared/corridaEventos.ts",
+   "lines": 137,
+   "exports": [
+    "const TIPOS_PUBLICADOS",
+    "interface CorridaStatusEnvelope",
+    "interface ResultadoPublicacao",
+    "function chaveCorridaStatus",
+    "function publicarCorridaStatus",
+    "function publicarTransicao"
+   ],
+   "tables": [
+    {
+     "table": "evento_destinos",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "evento_destinos": [
+     "ativo",
+     "nome"
+    ]
+   },
+   "rpc": [
+    "eventos_publicar"
+   ],
+   "errors": [
+    "destino: ${erroDestino.message}",
+    "eventos_publicar: ${error.message}"
+   ],
+   "enums": [
+    {
+     "name": "TIPOS_PUBLICADOS",
+     "values": "'corrida.status'"
+    }
+   ],
+   "rule_comments": [
+    "2. UMA VEZ POR ESTADO. A chave de negocio e `lalamove:corrida:<id>:<status>`;",
+    "* Chave de negocio do evento (formato livre por tipo; ver `chaveNegocio.ts` do kit). */",
+    "enquanto nenhum sistema assina `corrida.status`, e o chamador nao deve"
+   ],
+   "pagination": [
+    "1"
+   ]
+  },
   "supabase/functions/_shared/cors-edges.test.ts": {
    "path": "supabase/functions/_shared/cors-edges.test.ts",
    "lines": 61,
@@ -118214,6 +118364,28 @@
     "o chamador deve ignorar o evento em vez de assumir um estado (o antigo"
    ],
    "doc": "Guarda de transicao de status de pedido (etapa 060 / C-016). `lalamove_orders.status` e o enum `order_status` (vocabulario interno); a Lalamove fala a variante dela (`ASSIGNING_DRIVER`, `CANCELED`, ...). Este modulo traduz as duas coisas e decide se um evento pode mudar o pedido. Espelha `ORDER_STAT …"
+  },
+  "supabase/functions/_shared/pedidoCorrida.ts": {
+   "path": "supabase/functions/_shared/pedidoCorrida.ts",
+   "lines": 39,
+   "exports": [
+    "interface PedidoCorrida",
+    "function lerPedidoCorrida"
+   ],
+   "tables": [
+    {
+     "table": "lalamove_orders",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "lalamove_orders": [
+     "driver_id",
+     "id",
+     "lalamove_id"
+    ]
+   },
+   "doc": "Leitura do pedido na forma que o barramento precisa (LA-06). `applyOrderStatusUpdate` so carrega `status` do pedido; publicar `corrida.status` exige tambem `lalamove_id` (o id que o Loggi conhece) e o motorista. Este modulo faz a leitura e devolve null quando o pedido sumiu — o mesmo caso que ja faz …"
   },
   "supabase/functions/_shared/phone.test.ts": {
    "path": "supabase/functions/_shared/phone.test.ts",
@@ -124626,7 +124798,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 2296,
+   "lines": 2324,
    "exports": [
     "function fetchComTimeout",
     "const CHANGE_DRIVER_REASONS"
@@ -126420,7 +126592,7 @@
   },
   "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts": {
    "path": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
-   "lines": 130,
+   "lines": 196,
    "is_test": true,
    "doc": "Etapa 093 (A-054): a atribuicao de motorista precisa passar pelo helper de status â€” com guarda de estado terminal e linha no historico â€” e nao por um UPDATE cru que rebaixava pedido concluido para 'MATCHED'.",
    "tests": [
@@ -126429,6 +126601,8 @@
     "etapa 093: DRIVER_ASSIGNED atrasado NAO rebaixa pedido concluido",
     "etapa 093: pedido inexistente nao vira escrita fantasma",
     "etapa 093: o caso DRIVER_ASSIGNED nao escreve status por fora do helper",
+    "LA-06: pedido concluido publica corrida.status COMPLETED na malha",
+    "LA-06: transicao ignorada (pedido ja terminal) nao publica evento",
     "etapa 068: transicao aplicada devolve o status anterior",
     "etapa 068: pedido ja COMPLETED devolve oldStatus COMPLETED para nao contar a entrega duas vezes",
     "etapa 068: transicao ignorada devolve applied=false e nao dispara efeito",
@@ -126438,7 +126612,7 @@
   },
   "supabase/functions/lalamove-webhook/orderStatusUpdate.ts": {
    "path": "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
-   "lines": 135,
+   "lines": 168,
    "exports": [
     "type OrderStatusUpdaterDeps",
     "function applyOrderStatusUpdate"
@@ -131181,10 +131355,24 @@
   }
  },
  "git": {
-  "sha": "840caf913ea17958f23827afd668202cf0cf9496",
+  "sha": "05a55d848b7a7079cdf4654baee26693323aa1c3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "05a55d8",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "feat(eventos): Lalamove publica corrida.status na malha ao mudar de estado (#1661)",
+    "files": [
+     "supabase/functions/_shared/corridaEventos.test.ts",
+     "supabase/functions/_shared/corridaEventos.ts",
+     "supabase/functions/_shared/pedidoCorrida.ts",
+     "supabase/functions/lalamove-api/index.ts",
+     "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+     "supabase/functions/lalamove-webhook/orderStatusUpdate.ts"
+    ]
+   },
    {
     "sha": "840caf9",
     "date": "2026-12-20",
@@ -131818,25 +132006,12 @@
      "scripts/ci/render-workflow-docs.mjs",
      "scripts/ci/render-workflow-docs.unit.mjs"
     ]
-   },
-   {
-    "sha": "c919240",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "feat(perf): chunk layout com teto proprio no orcamento de bundle (item 238 / UX-193) (#1618)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "performance-budget.json",
-     "scripts/ci/bundle-budget.mjs",
-     "scripts/ci/bundle-budget.unit.mjs",
-     "vite.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    22
+    21
    ],
    [
     ".github/workflows/ci.yml",
@@ -131848,14 +132023,6 @@
    ],
    [
     "supabase/migrations-ledger.txt",
-    2
-   ],
-   [
-    "scripts/ci/bundle-budget.mjs",
-    2
-   ],
-   [
-    "scripts/ci/bundle-budget.unit.mjs",
     2
    ],
    [
@@ -131883,10 +132050,6 @@
     2
    ],
    [
-    "performance-budget.json",
-    2
-   ],
-   [
     "src/components/layout/Header.tsx",
     2
    ],
@@ -131896,10 +132059,6 @@
    ],
    [
     "src/pages/ApprovalsPage.tsx",
-    2
-   ],
-   [
-    "vite.config.ts",
     2
    ],
    [
@@ -131913,6 +132072,22 @@
    [
     "supabase/functions/_shared/channels/zapp.ts",
     2
+   ],
+   [
+    "docs/agentes/github-ci.md",
+    2
+   ],
+   [
+    "scripts/ci/README.md",
+    2
+   ],
+   [
+    "supabase/functions/_shared/corridaEventos.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/corridaEventos.ts",
+    1
    ]
   ]
  }

@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `840caf913ea17958f23827afd668202cf0cf9496` (2026-12-20T09:25:10-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `05a55d848b7a7079cdf4654baee26693323aa1c3` (2026-12-21T08:27:48-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1436), SQL (366), Markdown (157), JavaScript (153), JSON (54), YAML (15), Shell (10), Python (7)
+- linguagens: TypeScript (1439), SQL (366), Markdown (157), JavaScript (153), JSON (54), YAML (15), Shell (10), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2260 |
-| arquivos_codigo | 1587 |
-| linhas_codigo | 234660 |
+| arquivos_total | 2263 |
+| arquivos_codigo | 1590 |
+| linhas_codigo | 235075 |
 | rotas | 57 |
 | rotas_protegidas | 46 |
 | rotas_com_mfa | 17 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 106 |
 | migrations | 341 |
 | cron_jobs | 37 |
-| testes | 640 |
+| testes | 641 |
 | workflows | 10 |
 | scripts | 131 |
 | docs_md | 157 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (205), src/pages (129), src/hooks (4)
 - hooks: src/hooks (114), src/components (27), src/pages (4)
 - servicos_logica: src/lib (73), src/integrations (22), src/services (10)
-- testes: co-localizado (__tests__) (274), supabase/functions/<edge> (178), co-localizado (*.test) (73)
+- testes: co-localizado (__tests__) (274), supabase/functions/<edge> (179), co-localizado (*.test) (73)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (43), scripts/legacy (21), scripts/db-audit (20)
@@ -81,7 +81,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | components/notifications | 0 | 0 | 6 | 4 | 0 | 0 |
 | components/orders | 0 | 0 | 52 | 66 | 10 | 15 |
 | components/ui | 0 | 0 | 72 | 18 | 0 | 4 |
-| functions | 0 | 0 | 187 | 0 | 9 | 65 |
+| functions | 0 | 0 | 189 | 0 | 9 | 66 |
 | hooks | 0 | 0 | 117 | 290 | 22 | 58 |
 | hooks/advancedReports | 0 | 0 | 5 | 3 | 1 | 2 |
 | integrations/supabase | 0 | 0 | 21 | 0 | 0 | 0 |
@@ -329,15 +329,15 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15169 nós · 34568 arestas · 980 comunidades · grafo do commit `840caf91`
-- comunidades maiores: cn (246), contract.ts (212), card.tsx (199), icones-lucide.tsx (197), vitest (155), useLalamoveUapi.ts (147), useAuth (146), ref_node_fs (125), EvaluationsPage.tsx (124), lalamove-api/index.ts (118), IncidentsPage.tsx (118), schemas.ts (117)
+- 15189 nós · 34602 arestas · 1004 comunidades · grafo do commit `05a55d84`
+- comunidades maiores: cn (249), lucide-react (216), icones-lucide.tsx (197), contract.ts (189), @tanstack/react-query (186), vitest (171), button.tsx (155), types/index.ts (139), App.tsx (134), job-worker/index.ts (119), ref_node_fs (119), schemas.ts (116)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (182)
-- inventario/estado/rotas.json (40)
+- inventario/estado/rotas.json (39)
+- supabase/functions/lalamove-api/index.ts (22)
 - supabase/migrations-ledger.txt (22)
-- supabase/functions/lalamove-api/index.ts (21)
 - src/components/layout/AppLayout.tsx (14)
 - src/components/layout/Sidebar.tsx (13)
 - src/components/layout/Header.tsx (12)
@@ -441,6 +441,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-21 `05a55d8` feat(eventos): Lalamove publica corrida.status na malha ao mudar de estado (#1661)
 - 2026-12-20 `840caf9` feat(eventos): Lalamove recebe eventos da malha do ecossistema (#1658)
 - 2026-12-19 `abf1614` fix(ci): bundle-budget reconhece chunk cujo hash contem hifen (#1640)
 - 2026-12-19 `e5547f0` chore(migrations): ledger igual a producao e arquivos com o nome do ledger (#1647)
@@ -455,7 +456,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-19 `d8276c0` ci(workflows): liga os guardas offline e o KPI semanal do Actions (item 870) (#1582)
 - 2026-12-19 `0e3a8be` ci(deno): contract-tests roda cada teste uma vez e no Deno 2 (item 875) (#1577)
 - 2026-12-19 `bd6e439` chore(ci): o check tipos x banco passa a rodar no workflow de contexto (item 785) (#1408)
-- 2026-12-19 `7e550eb` chore(migrations): aposenta duplicata 20250102000001_saved_filters (item 703 / AT-21) (#1620)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

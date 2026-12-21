@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `840caf913e` · branch `main` · 2026-12-20 12:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05a55d848b` · branch `main` · 2026-12-21 11:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1127,6 +1127,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | UAPI_POD_STATUS | 'PENDING', 'SIGNED', 'DELIVERED', 'FAILED', 'NOT_APPLICABLE' | `src/types/lalamove.ts` |
 | CircuitState | CLOSED \| OPEN \| HALF-OPEN | `src/utils/circuitBreaker.ts` |
 | ContractVersion | v1 \| v2 | `supabase/functions/_shared/contract.ts` |
+| TIPOS_PUBLICADOS | 'corrida.status' | `supabase/functions/_shared/corridaEventos.ts` |
 | GeoPrecision | exact \| high \| medium \| low \| unknown | `supabase/functions/_shared/geo-precision.ts` |
 | NetworkGuardReason | OK \| COUNTRY_BLOCKED \| IP_NOT_WHITELISTED \| IP_BLOCKED \| WHITELIST_DISABLED | `supabase/functions/_shared/networkGuard.ts` |
 | IP_HEADERS | 'cf-connecting-ip', 'x-vercel-forwarded-for', 'x-real-ip', 'x-forwarded-for', | `supabase/functions/_shared/networkGuard.ts` |
@@ -2499,6 +2500,7 @@ _nenhum item encontrado_
 | 20 | `src/services/alerts.ts` |
 | 50 | `src/services/drivers.ts` |
 | 500 | `src/services/evaluations.ts` |
+| 1 | `supabase/functions/_shared/corridaEventos.ts` |
 | 1 | `supabase/functions/_shared/messaging/auto-notices.ts` |
 | 20 | `supabase/functions/_shared/messaging/auto-notices.ts` |
 | 50 | `supabase/functions/_shared/messaging/auto-notices.ts` |
@@ -2829,7 +2831,7 @@ _nenhum item encontrado_
 | seletor  | `src/lib/wcag.ts` |
 | Erro ao gerar PDF | `src/pages/AdminTelemetriaPage.tsx` |
 | Erro ao limpar dados antigos | `src/pages/AdminTelemetriaPage.tsx` |
-| … +224 linhas — lista completa em `context.json` | |
+| … +226 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2877,7 +2879,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
 
-## K. Testes como especificação (4475 testes em 540 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4484 testes em 541 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2982,6 +2984,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/channels/sms.test.ts` | 12 | toGsm7 remove acento para nao pagar 2 segmentos · smsSegments conta 160 no primeiro e 153 nos seguintes · composeSmsText corta no espaco e sinaliza truncamento · composeSmsText nao trunca mensagem curta … |
 | `supabase/functions/job-worker/eta-cadence.test.ts` | 12 | nunca medido: nao pula (primeira medicao sempre acontece) · ETA na janela de aproximacao sempre mede, mesmo recem-medido e parado · ETA 15 (fronteira) ainda mede; 16 ja entra na regra de custo · motorista andou mais de 300 m: mede mesmo com ETA alto … |
 | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.test.ts` | 12 | [watchdog] coleta recente mantém o painel servido e sem alerta · [watchdog] fronteira de 120 min ainda é considerada saudável · [watchdog] 121 min já alerta: é o que evita carteira congelada em silêncio · [watchdog] snapshot vazio alerta mesmo sem data … |
+| `supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts` | 12 | etapa 093: em pedido pendente a atribuicao grava MATCHED e a linha do historico · etapa 093: troca de motorista em pedido vivo vira linha de historico, sem regredir status · etapa 093: DRIVER_ASSIGNED atrasado NAO rebaixa pedido concluido · etapa 093: pedido inexistente nao vira escrita fantasma … |
 | `supabase/functions/passkey-login/verify.test.ts` | 12 | assercao valida autentica o dono da credencial e consome o challenge · assinatura adulterada e 401 e nada e consumido · credencial de outra chave nao autentica (assinatura de terceiro) · origin diferente e 401 (cerimonia de outro site) … |
 | `supabase/functions/send-notification/static-map.test.ts` | 12 | só as aproximações levam imagem · markers na ordem coleta → entrega → motorista, com rota quando há 2+ pontos · rota de um ponto só não vira path (path exige 2) · sem nenhum ponto não gera request (Google exige center/markers/path) … |
 | `scripts/db-audit/psql-environment.test.mjs` | 11 | separates URI parameters, preserves TLS and hides credentials in private temporary passfile · cleans the exact temporary password file on child failure · IPv6, escaped usernames/databases and empty password preserve libpq semantics · rejects URI overrides/ambiguous options: ${query.split( … |
@@ -3019,7 +3022,6 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/messaging/registry.test.ts` | 10 | etapa 88: tabela ausente devolve o catalogo do codigo · etapa 88: tabela vazia tambem cai no catalogo do codigo · etapa 88: rota do banco e lida e canal desconhecido e descartado · etapa 145: rota desligada continua vindo do banco com is_enabled falso … |
 | `supabase/functions/lalamove-token-refresh/integration-watchdog.test.ts` | 10 | webhook silencioso ha mais de 6 h · webhook recente nao alarma · nunca recebeu webhook conta como silencioso · data invalida nao vira silencio falso-negativo … |
 | `supabase/functions/lalamove-webhook/editSummary.test.ts` | 10 | etapa 107: endereco alterado aparece no resumo e vira patch · etapa 107: contato alterado (nome e telefone) vira um item so · etapa 107: sem mudanca real nao gera resumo nem patch · etapa 107: parada nova e parada removida aparecem no resumo … |
-| `supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts` | 10 | etapa 093: em pedido pendente a atribuicao grava MATCHED e a linha do historico · etapa 093: troca de motorista em pedido vivo vira linha de historico, sem regredir status · etapa 093: DRIVER_ASSIGNED atrasado NAO rebaixa pedido concluido · etapa 093: pedido inexistente nao vira escrita fantasma … |
 | `scripts/db-audit/check-screen-permission-db-guards.test.mjs` | 9 | cruza permissao e papel da tela com a trava no banco e marca TRAVADA / SEM TRAVA · ignora papel ARIA, papel de mensagem e permissao que so aparece em teste da tela · declara o vocabulario de papeis lido do enum app_role · resume a contagem e lista a trava do banco que a tela ainda nao usa … |
 | `src/components/dashboard/__tests__/BatchActionsToolbar.resumo.test.tsx` | 9 | UX-139 — resumo do lote antes de abrir as conversas · mostra quantos abrem e quantos ficam sem contato, e nada abre antes de confirmar · so abre as conversas depois de confirmar · cancelar nao abre nenhuma conversa … |
 | `src/components/map/__tests__/GeoHeatmap.test.tsx` | 9 | GeoHeatmap — componente único do item 597 · desenha as camadas de calor de entregas e coletas quando as duas séries estão ligadas · liga só a camada de coletas quando a página escolhe  · mostra o estado vazio de coleta quando a série é só de coletas e não há ponto … |
@@ -3113,6 +3115,7 @@ _nenhum item encontrado_
 | `src/pages/__tests__/abaNaUrl.test.ts` | 7 | aba na URL (UX-154) · %s le a aba de ?aba= · %s nao voltou a usar aba fixa · cada pagina declara os valores validos da propria aba … |
 | `src/pages/map-tools/__tests__/GeocodingRouteTabs.test.tsx` | 7 | GeocodingTab · mostra a sugestao escolhida com as coordenadas retornadas pelo provedor · lista os resultados da geocodificacao direta ao clicar em Buscar coordenadas · RouteTab … |
 | `supabase/functions/_shared/bitrix24-domain.test.ts` | 7 | normalizarHost aceita host puro e limpa esquema/caminho · normalizarHost rejeita esquema, porta, espaco interno e valores nao-string · secret vence o dominio gravado · dominio envenenado por sufixo e recusado quando o secret define o portal … |
+| `supabase/functions/_shared/corridaEventos.test.ts` | 7 | sem destino ativo nao chama eventos_publicar (nao polui a fila de falha) · com destino, publica corrida.status@1 com ids e chave de negocio por estado · chave muda por estado e e estavel para o mesmo estado · COMPLETED publica tambem PICKED_UP (o Loggi nao recebe o evento do meio) … |
 | `supabase/functions/_shared/dispatcher.test.ts` | 7 | bearerToken: extrai o token e recusa header sem Bearer · isCronCaller: chave do vault entra sem consultar a Auth API · isCronCaller: apikey sozinho nao autoriza (o cron manda os dois) · isCronCaller: token de anon nega … |
 | `supabase/functions/_shared/lalamove-rate-limits.test.ts` | 7 | etapa 205: le o header com sufixo de endpoint (formato real da Lalamove) · etapa 205: uso de 20 de 100 vira 0.94 em fracao (escala do trigger) · etapa 205: reset em milissegundos e aceito · etapa 205: header sem sufixo continua como fallback … |
 | `supabase/functions/evaluate-driver/condicao.test.ts` | 7 | [888] operadores simbolicos e por extenso dao o mesmo veredito · [888] campo ou operador desconhecido nao casa (regra muda nao pune) · [888] campo ausente usa o padrao neutro e nao explodes em motorista novo · [888] incident_count vem do parametro, nao do motorista … |
@@ -3180,8 +3183,7 @@ _nenhum item encontrado_
 | `scripts/lib/service-worker-handlers.test.mjs` | 5 | item 80: SW nao mantem mais handler push nem a fila morta em Cache Storage · item 80: Background Sync acorda as abas abertas para o app drenar o IndexedDB · item 80: sync de outro tag nao acorda a aba · item 80: clique em notificacao local continua funcionando … |
 | `src/components/ErrorBoundary.rota.test.tsx` | 5 | Etapa 175 - ErrorBoundary por rota · mostra o cartao da rota, nao a tela cheia da app · sem scope mantem o fallback de tela cheia (boundary raiz) · a rota protegida por boundary volta a renderizar quando o erro e corrigido … |
 | `src/components/RouteLoadingGuard.test.tsx` | 5 | RouteLoadingGuard (item 483) · espera 10s antes de desistir e mostra Tentar de novo e Voltar para o pai · rota que nao carrega vira cartao de erro com Voltar para o pai · navegar so mudando a query nao expira o temporizador com a tela ja montada … |
-| `src/components/import/__tests__/csvImportUtil.test.ts` | 5 | csvImportUtil · normaliza cabecalho sem acento, minusculo e com underscore · acha a coluna pelo nome normalizado, devolvendo o cabecalho original · cai para correspondencia parcial quando nao ha nome exato … |
-| … +240 linhas — lista completa em `context.json` | | |
+| … +241 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3678,6 +3680,9 @@ _nenhum item encontrado_
 | ── Resultado de validação (puro, testável) ────────────────────────────────── | `supabase/functions/_shared/contract.ts` |
 | Falhas de validação usam SEMPRE status 422 e o formato único de erro. | `supabase/functions/_shared/contract.ts` |
 | * Mesma validação de `parseJsonBody`, mas sobre um corpo JÁ LIDO. Usada pelos | `supabase/functions/_shared/contract.ts` |
+| 2. UMA VEZ POR ESTADO. A chave de negocio e `lalamove:corrida:<id>:<status>`; | `supabase/functions/_shared/corridaEventos.ts` |
+| * Chave de negocio do evento (formato livre por tipo; ver `chaveNegocio.ts` do kit). */ | `supabase/functions/_shared/corridaEventos.ts` |
+| enquanto nenhum sistema assina `corrida.status`, e o chamador nao deve | `supabase/functions/_shared/corridaEventos.ts` |
 | ficam em `rules`, para o schema nao virar uma copia da validacao. | `supabase/functions/_shared/describe.ts` |
 | * Publica de proposito: o corpo sao os schemas do payload, sem dado de negocio, | `supabase/functions/_shared/describe.ts` |
 | O chamador deve tratar como falha do envio (devolver `success: false` ou | `supabase/functions/_shared/emailSender.ts` |
@@ -3709,7 +3714,4 @@ _nenhum item encontrado_
 | - Fire-and-forget: NUNCA deve quebrar ou atrasar o fluxo principal. | `supabase/functions/_shared/telemetry.ts` |
 | Ambiente sem credenciais (ex.: testes): apenas log. | `supabase/functions/_shared/telemetry.ts` |
 | * A regra e gravar o serviceType real em `service_type` (text com CHECK dos 14 | `supabase/functions/_shared/vehicleType.ts` |
-| coleta - via Avenida" com um "A" acentuado custa 2. A regra e agressiva de | `supabase/functions/_shared/channels/sms.ts` |
-| é o mesmo do WhatsApp, então reusar a regra evita divergência entre canais. | `supabase/functions/_shared/channels/zapp.ts` |
-| Mesmo limite do contrato (`integration-messages`, GROUP_JID): id curto demais | `supabase/functions/_shared/channels/zapp.ts` |
-| … +277 linhas — lista completa em `context.json` | |
+| … +280 linhas — lista completa em `context.json` | |

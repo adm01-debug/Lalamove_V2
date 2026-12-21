@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `840caf913e` · branch `main` · 2026-12-20 12:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05a55d848b` · branch `main` · 2026-12-21 11:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -589,6 +589,7 @@ Middleware matcher (Next.js): nenhum
 
 | Tabela | Problema | Arquivos |
 |---|---|---|
+| `evento_destinos` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `geo_budget` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useGeoAdmin.ts` |
 | `geo_cache` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `geo_defaults` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useGeoAdmin.ts` |
