@@ -132,7 +132,6 @@ export default function JobQueuePage() {
       evaluation: 'bg-warning/10 text-warning border-warning',
       bitrix_sync: 'bg-primary/10 text-primary border-primary',
       bitrix_activity: 'bg-primary/10 text-primary border-primary',
-      sync_bitrix24: 'bg-primary/10 text-primary border-primary',
       cleanup: 'bg-muted text-muted-foreground border-border',
     };
 

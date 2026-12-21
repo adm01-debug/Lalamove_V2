@@ -12,7 +12,7 @@ import { usePermissions } from '@/hooks/usePermissions';
 import {
   LayoutDashboard, Package, Users, Map, Bell, Settings,
   Shield, BarChart3, Truck, Flame, Activity, Scale,
-  Webhook, Briefcase, AlertTriangle, History, ClipboardCheck,
+  Webhook, AlertTriangle, History, ClipboardCheck,
   HardDrive, Globe, KeyRound, Moon, Sun, LogOut,
   RefreshCw, FileText, Keyboard,
 } from 'lucide-react';
@@ -178,7 +178,6 @@ export function useCommandPaletteSearch() {
     { id: 'alert-config', label: 'Config. Alertas', icon: Bell, path: '/alert-configurations', keywords: ['configuracao', 'regras'], category: 'operations', requiredRole: 'manager' },
     { id: 'notification-history', label: 'Histórico Notificações', icon: History, path: '/notification-history', keywords: ['log', 'historico'], category: 'operations' },
     { id: 'webhooks', label: 'Webhooks', icon: Webhook, path: '/webhooks', keywords: ['api', 'eventos', 'integracao'], category: 'settings', requiredRole: 'manager' },
-    { id: 'bitrix24', label: 'Bitrix24', icon: Briefcase, path: '/bitrix24', keywords: ['crm', 'integracao'], category: 'settings', requiredRole: 'manager' },
     { id: 'security', label: 'Central Segurança', icon: Shield, path: '/security', keywords: ['protecao', 'auditoria'], shortcut: 'G S', category: 'security', requiredRole: 'admin' },
     { id: 'roles', label: 'Roles', icon: Users, path: '/roles', keywords: ['permissoes', 'usuarios', 'cargos'], category: 'security', requiredRole: 'admin' },
     { id: 'permissions', label: 'Permissões', icon: Shield, path: '/permissions', keywords: ['acesso', 'controle'], category: 'security', requiredRole: 'admin' },

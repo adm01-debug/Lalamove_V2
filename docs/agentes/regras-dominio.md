@@ -12,9 +12,9 @@ Ler quando mexer em papéis/MFA, aprovações, score de risco, alertas, fila de 
   `requiredRole` explícito — sem isso a tela fica aberta para qualquer sessão autenticada — e no menu
   (`src/components/layout/sidebar-config.ts`, lido por `Sidebar.tsx` e `MobileSidebar.tsx`), senão a tela
   existe e ninguém chega nela.
-- `requireMFA` (fator obrigatorio) hoje esta em **17** rotas — `/security`, `/roles`, `/permissions`,
+- `requireMFA` (fator obrigatorio) hoje esta em **16** rotas — `/security`, `/roles`, `/permissions`,
   `/ip-whitelist`, `/rate-limiting`, `/geo-blocking`, `/password-reset-approvals`, `/telemetria`,
-  `/risk-rules`, `/webhooks`, `/bitrix24`, `/settings/uapi`, `/settings/lalamove`, `/settings/maps`,
+  `/risk-rules`, `/webhooks`, `/settings/uapi`, `/settings/lalamove`, `/settings/maps`,
   `/settings/messaging`, `/external-data` e `/lalamove-quota`. A lista viva sai de contar as ocorrencias
   da forma curta (`requireMFA` ou `requireMFA>`) e descontar as 29 com `requireMFA={false}` —
   `grep -c "requireMFA" src/App.tsx` conta as duas formas e engana. Nao crave numero sem conferir.

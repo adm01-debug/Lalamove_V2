@@ -34,7 +34,7 @@ export function GuardianSection({
         <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-background/50 border border-border/50">
           <div className="space-y-0.5">
             <Label htmlFor={`${uid}-notify-supplier`} className="text-sm font-medium">Notificar Fornecedor</Label>
-            <p className="text-xs text-muted-foreground">Aviso automático via WhatsApp/Bitrix</p>
+            <p className="text-xs text-muted-foreground">Aviso automático via WhatsApp (Zapp)</p>
           </div>
           <Checkbox
             id={`${uid}-notify-supplier`}

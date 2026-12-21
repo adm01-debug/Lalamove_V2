@@ -26,7 +26,7 @@ const ROTAS: RotaProfunda[] = [
   { rota: '/alert-configurations', titulo: 'Configurações de Alertas', trilha: 'Alertas', pai: '/alerts' },
   { rota: '/notification-history?status=ALL', titulo: 'Histórico de Notificações', trilha: 'Alertas', pai: '/alerts' },
   { rota: '/delivery-metrics', titulo: 'Métricas de Entrega', trilha: 'Métricas', pai: '/metrics' },
-  // As configuracoes de integracao (`/settings/*`, `/bitrix24`) exigem segundo
+  // As configuracoes de integracao (`/settings/*`) exigem segundo
   // fator: sem MFA a guarda manda para a verificacao, entao o deep-link testado
   // aqui e o de lista/filtro e o de aba, que nao tem sobreposicao de prefixo.
   // Item 614: `/drivers` e `/incidents` sao a primeira tela da propria secao, em

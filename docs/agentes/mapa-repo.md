@@ -27,7 +27,7 @@ entre doc e código: o código ganha; corrija o doc no mesmo PR.
 | Onde | O que tem |
 |---|---|
 | `src/App.tsx` | **todas** as rotas (`<Route>`), cada uma com `ProtectedRoute requiredRole` / `requireMFA` — é o índice real das telas |
-| `src/pages/` | 54 páginas `*Page.tsx` + subpastas por domínio (`orders/`, `drivers/`, `reports/`, `approvals/`, `lalamove/`, `settings/`, `permissions/`, `heatmap/`, `incidents/`, `evaluations/`, `ip-whitelist/`, `ratelimit/`, `map-tools/`, `bitrix24/`, `alert-configurations/`) |
+| `src/pages/` | 54 páginas `*Page.tsx` + subpastas por domínio (`orders/`, `drivers/`, `reports/`, `approvals/`, `lalamove/`, `settings/`, `permissions/`, `heatmap/`, `incidents/`, `evaluations/`, `ip-whitelist/`, `ratelimit/`, `map-tools/`, `alert-configurations/`) |
 | `src/components/` | 131 componentes em `ui/` (shadcn) + por domínio: `dashboard/`, `orders/`, `drivers/`, `map/`, `alerts/`, `approvals/`, `notifications/`, `reports/`, `webhooks/`, `health/`, `admin/`, `auth/`, `layout/`, `pwa/`, `debug/`, `lalamove/` |
 | `src/hooks/` | 82 hooks (`useLalamove`, `useLalamoveUapi`, `useJobQueue`, `usePermissions`, `useMFA`, `useDrivers`, `useApproval*`, `useCache*`, `useMetrics`…) + `__tests__/` |
 | `src/lib/` | regra de negócio do Lalamove fora do React: `lalamove-api.ts`, `lalamoveValidation.ts`, `lalamoveGuards.ts`, `lalamoveTimeline.ts`, `lalamoveErrors.ts`, `lalamoveOrderEdit.ts`, `uapi-proxy.ts`, `cep.ts`, `phone.ts`, `external-data-config.ts` |
