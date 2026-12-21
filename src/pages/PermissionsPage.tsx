@@ -28,7 +28,7 @@ const moduleIcons: Record<string, React.ElementType> = {
   reports: BarChart3, settings: Settings, security: Shield, users: Users,
   integrations: Database, tracking: Map, incidents: AlertTriangle,
   evaluations: Eye, risk: Shield, webhooks: Webhook, system: Database,
-  bitrix24: Database, approvals: Check, analytics: BarChart3,
+  approvals: Check, analytics: BarChart3,
 };
 
 const roleConfig: Record<AppRole, { icon: React.ElementType; color: string; label: string; description: string }> = {

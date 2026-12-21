@@ -42,7 +42,7 @@ const INTERNAS = ROTAS.filter((r) => r.protegida);
 describe('ux-020 — inventario de rotas x consumidores', () => {
   it('o parser encontra as rotas reais (nao pode passar em vazio)', () => {
     expect(ROTAS.length).toBeGreaterThanOrEqual(55);
-    expect(INTERNAS.length).toBeGreaterThan(45);
+    expect(INTERNAS.length).toBeGreaterThanOrEqual(45); // 46 antes de retirar /bitrix24
     expect(ROTAS.filter((r) => ROTAS_PUBLICAS.has(r.path))).toHaveLength(6);
   });
 

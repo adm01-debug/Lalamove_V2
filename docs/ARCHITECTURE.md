@@ -137,7 +137,6 @@ src/components/
 | `useApprovalRealtime` | WebSocket aprovações | `useApprovalRealtime.ts` |
 | `useDriverEvaluations` | Histórico avaliações | `useDriverEvaluations.ts` |
 | `useEvaluateDriver` | Trigger avaliação | `useEvaluateDriver.ts` |
-| `useBitrix24` | Integração CRM | `useBitrix24.ts` |
 | `useDeliveryMetrics` | Métricas entregas | `useDeliveryMetrics.ts` |
 | `usePushNotifications` | Push nativas | `usePushNotifications.ts` |
 | `useSoundSettings` | Sons de alerta | `useSoundSettings.ts` |

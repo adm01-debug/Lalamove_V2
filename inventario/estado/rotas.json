@@ -2,11 +2,11 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/App.tsx, src/components/layout/sidebar-config.ts e os imports de cada pagina)",
   "resumo": {
-    "rotas": 57,
-    "rotas_protegidas": 46,
-    "rotas_com_mfa": 17,
-    "itens_de_menu": 46,
-    "hooks_distintos": 232,
+    "rotas": 56,
+    "rotas_protegidas": 45,
+    "rotas_com_mfa": 16,
+    "itens_de_menu": 45,
+    "hooks_distintos": 231,
     "problemas": 0
   },
   "rotas": [
@@ -461,50 +461,6 @@
       ],
       "tabelas": [
         "user_passkeys"
-      ],
-      "imports_quebrados": []
-    },
-    {
-      "caminho": "/bitrix24",
-      "componente": "Bitrix24Page",
-      "arquivo": "src/pages/Bitrix24Page.tsx",
-      "layout": "AppLayout",
-      "protegida": true,
-      "papel": "manager",
-      "requer_mfa": true,
-      "redireciona": null,
-      "menu": {
-        "id": "bitrix24",
-        "rotulo": "Bitrix24",
-        "categoria": "integrations",
-        "categoria_rotulo": "Integrações",
-        "papel": "manager",
-        "papel_categoria": null,
-        "papel_efetivo": "manager",
-        "badge": null
-      },
-      "arquivos_lidos": 9,
-      "hooks": [
-        {
-          "nome": "useBitrix24",
-          "arquivo": "src/hooks/useBitrix24.ts"
-        },
-        {
-          "nome": "useSearchParamsState",
-          "arquivo": "src/hooks/useSearchParamsState.ts"
-        }
-      ],
-      "buckets": [],
-      "edges": [
-        "bitrix24-oauth-callback",
-        "bitrix24-process-queue",
-        "bitrix24-sync"
-      ],
-      "rpcs": [],
-      "tabelas": [
-        "bitrix24_stage_mappings",
-        "bitrix24_sync",
-        "lalamove_orders"
       ],
       "imports_quebrados": []
     },
@@ -3087,7 +3043,6 @@
         "upsert_runtime_error"
       ],
       "tabelas": [
-        "bitrix24_sync",
         "cache_status",
         "drivers",
         "lalamove_orders",
@@ -3462,12 +3417,6 @@
       "arquivo": "src/hooks/useCacheViews.ts",
       "rotas": [
         "/cache-monitoring"
-      ]
-    },
-    "useBitrix24": {
-      "arquivo": "src/hooks/useBitrix24.ts",
-      "rotas": [
-        "/bitrix24"
       ]
     },
     "useBlockDriver": {
@@ -4499,7 +4448,6 @@
         "/alerts",
         "/analytics",
         "/approvals",
-        "/bitrix24",
         "/contacts",
         "/drivers",
         "/map-tools",
