@@ -49,7 +49,6 @@ const HeatmapPage = lazyWithRetry(() => import('./pages/HeatmapPage').then(m => 
 const SLADashboardPage = lazyWithRetry(() => import('./pages/SLADashboardPage').then(m => ({ default: m.SLADashboardPage })));
 const RiskRulesPage = lazyWithRetry(() => import('./pages/RiskRulesPage').then(m => ({ default: m.RiskRulesPage })));
 const WebhooksPage = lazyWithRetry(() => import('./pages/WebhooksPage').then(m => ({ default: m.WebhooksPage })));
-const Bitrix24Page = lazyWithRetry(() => import('./pages/Bitrix24Page'));
 const UAPISettingsPage = lazyWithRetry(() => import('./pages/UAPISettingsPage'));
 const LalamoveSettingsPage = lazyWithRetry(() => import('./pages/LalamoveSettingsPage'));
 const MapsSettingsPage = lazyWithRetry(() => import('./pages/MapsSettingsPage'));
@@ -224,7 +223,6 @@ const AppContent = () => {
                       <Route path="/risk-rules" element={<ProtectedRoute requiredRole="manager" requireMFA><SuspenseWrapper><RiskRulesPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/evaluations" element={<ProtectedRoute requireMFA={false} requiredRole="operator"><SuspenseWrapper><EvaluationsPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/webhooks" element={<ProtectedRoute requiredRole="manager" requireMFA><SuspenseWrapper><WebhooksPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/bitrix24" element={<ProtectedRoute requiredRole="manager" requireMFA><SuspenseWrapper><Bitrix24Page /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/settings/uapi" element={<ProtectedRoute requiredRole="manager" requireMFA><SuspenseWrapper><UAPISettingsPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/settings/lalamove" element={<ProtectedRoute requiredRole="manager" requireMFA><SuspenseWrapper><LalamoveSettingsPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/settings/maps" element={<ProtectedRoute requiredRole="manager" requireMFA><SuspenseWrapper><MapsSettingsPage /></SuspenseWrapper></ProtectedRoute>} />

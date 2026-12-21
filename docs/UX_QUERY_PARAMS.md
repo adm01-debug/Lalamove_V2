@@ -97,7 +97,6 @@ Cada tela valida a própria lista de abas; valor desconhecido cai na primeira:
 - `/reports` — `overview`, `drivers`, `distribution`
 - `/messaging-settings` — `provedores`, `custo`, `metricas`, `rotas`, `templates`, `optouts`, `ledger`
 - `/user-preferences` — `appearance`, `language`, `notifications`, `accessibility`
-- `/bitrix24` — `link`, `mappings`, `history`, `settings`
 
 ### Outros filtros por URL
 
