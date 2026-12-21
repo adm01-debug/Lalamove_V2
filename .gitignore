@@ -34,8 +34,11 @@ dist-ssr
 /blob-report/
 /playwright/.cache/
 
-# Grafo de código (graphify): ~dezenas de MB, cada clone gera o seu
-graphify-out/
+# Graphify: só o relatório legível e o manifest vão para o Git (padrão do ecossistema).
+# graph.json/graph.html são regeneráveis: graphify update .
+graphify-out/*
+!graphify-out/GRAPH_REPORT.md
+!graphify-out/manifest.json
 
 # gerado pelo contexto.yml na branch contexto (nunca em main); manual/ é texto humano e fica em main
 docs/contexto/*

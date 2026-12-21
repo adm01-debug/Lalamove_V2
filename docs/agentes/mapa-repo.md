@@ -71,8 +71,8 @@ num clone sem `npm install`, ative com `node scripts/ci/install-git-hooks.mjs`.
 
 ## Grafo de código (graphify) — detalhes
 
-`npm run graph:setup` → `scripts/graphify/setup.sh`; precisa de `uv` ou `pipx`. `graphify-out/` fica no
-`.gitignore`: cada clone gera o seu. Frescura: compare `git rev-parse --short HEAD` com a linha
+`npm run graph:setup` → `scripts/graphify/setup.sh`; precisa de `uv` ou `pipx`. Só `GRAPH_REPORT.md` e
+`manifest.json` de `graphify-out/` vão para o Git; `graph.json`/`graph.html` cada clone gera o seu. Frescura: compare `git rev-parse --short HEAD` com a linha
 "Built from commit" de `graphify-out/GRAPH_REPORT.md`; se divergir, `graphify update .` (só AST, sem custo
 de API). Os hooks `PreToolUse` em `.claude/settings.json` chamam `graphify hook-guard` e não fazem nada
 onde o graphify não estiver instalado. Em sessão de nuvem, `.claude/hooks/session-start.sh` instala o
