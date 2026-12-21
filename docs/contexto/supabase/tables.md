@@ -29,6 +29,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.drivers](tables/public/drivers.md) | table | sim | 6 | 36 | não | Cadastro de motoristas com metricas de performance e score de risco. |
 | [public.edge_secrets](tables/public/edge_secrets.md) | table | sim | 0 | 4 | não | Cofre de chaves de servico lido por edges e por RPC SECURITY DEFINER. Sem policy de SELECT: o valor nunca vai ao navegador. |
 | [public.email_verifications](tables/public/email_verifications.md) | table | sim | 4 | 7 | não | Tokens de verificacao de email com expiracao. |
+| [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 0 | 8 | não |  |
+| [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 0 | 8 | não |  |
+| [public.evento_publicacao_falha](tables/public/evento_publicacao_falha.md) | table | sim | 0 | 11 | não |  |
 | [public.ext_cargos](tables/public/ext_cargos.md) | table | sim | 1 | 6 | não | Espelho de Departamento_Pessoal_V3.cargos. Fonte unica: DP. |
 | [public.ext_colaboradores](tables/public/ext_colaboradores.md) | table | sim | 1 | 15 | não | Espelho de Departamento_Pessoal_V3.colaboradores. Fonte unica: DP. Sem cpf, salario ou dados bancarios (LGPD). |
 | [public.ext_contatos](tables/public/ext_contatos.md) | table | sim | 1 | 10 | não | Espelho de Singu_V2.contacts. Fonte unica: Singu. |
@@ -72,6 +75,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.notification_optouts](tables/public/notification_optouts.md) | table | sim | 2 | 4 | não | Telefones que pediram para nao receber avisos geo (etapa 60). send-notification consulta antes de enviar. |
 | [public.notification_routes](tables/public/notification_routes.md) | table | sim | 3 | 9 | não | Rota evento x papel (etapa 78): canais em ordem, espera antes do fallback e se exige resposta. |
 | [public.order_geo_events](tables/public/order_geo_events.md) | table | sim | 1 | 14 | não | Eventos geograficos por pedido (aproximando/chegou coleta e entrega, atraso) - 1 por (pedido, evento, parada). |
+| [public.outbox](tables/public/outbox.md) | table | sim | 0 | 8 | não |  |
+| [public.outbox_entregas](tables/public/outbox_entregas.md) | table | sim | 0 | 8 | não |  |
 | [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 3 | 11 | não | Requisicoes de reset de senha com aprovacao de admin. |
 | [public.password_reset_tokens](tables/public/password_reset_tokens.md) | table | sim | 4 | 7 | não | Tokens de reset de senha com expiracao. |
 | [public.permissions](tables/public/permissions.md) | table | sim | 4 | 6 | não | Permissoes granulares do sistema por modulo e acao. |

@@ -112,6 +112,12 @@ Uso e tamanho em `stats.md`.
 | public.edge_secrets | edge_secrets_pkey | btree | name | sim | sim |  |
 | public.email_verifications | email_verifications_pkey | btree | id | sim | sim |  |
 | public.email_verifications | email_verifications_token_hash_key | btree | token_hash | sim | sim |  |
+| public.evento_destinos | evento_destinos_pkey | btree | nome | sim | sim |  |
+| public.evento_inbox | evento_inbox_pkey | btree | evento_id | sim | sim |  |
+| public.evento_inbox | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  |
+| public.evento_publicacao_falha | evento_publicacao_falha_aberta_idx | btree | tipo, id | não | sim | `(republicado_em IS NULL)` |
+| public.evento_publicacao_falha | evento_publicacao_falha_pkey | btree | id | sim | sim |  |
+| public.evento_publicacao_falha | evento_publicacao_falha_vez_idx | btree | criado_em | não | sim |  |
 | public.ext_cargos | ext_cargos_pkey | btree | id | sim | sim |  |
 | public.ext_colaboradores | ext_colaboradores_pkey | btree | id | sim | sim |  |
 | public.ext_colaboradores | idx_ext_colaboradores_nome | btree |  | não | sim |  |
@@ -252,6 +258,12 @@ Uso e tamanho em `stats.md`.
 | public.order_geo_events | idx_order_geo_events_order | btree | order_id, triggered_at | não | sim |  |
 | public.order_geo_events | order_geo_events_order_id_event_type_stop_index_key | btree | order_id, event_type, stop_index | sim | sim |  |
 | public.order_geo_events | order_geo_events_pkey | btree | id | sim | sim |  |
+| public.outbox | outbox_pkey | btree | evento_id | sim | sim |  |
+| public.outbox | outbox_tipo_chave_idx | btree | tipo, chave_unica | sim | sim | `(chave_unica IS NOT NULL)` |
+| public.outbox | outbox_tipo_idx | btree | tipo, ocorrido_em | não | sim |  |
+| public.outbox_entregas | outbox_entregas_destino_idx | btree | destino | não | sim |  |
+| public.outbox_entregas | outbox_entregas_pkey | btree | evento_id, destino | sim | sim |  |
+| public.outbox_entregas | outbox_entregas_vez_idx | btree | proxima_tentativa_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))` |
 | public.password_reset_requests | idx_password_reset_requests_reviewed_by | btree | reviewed_by | não | sim |  |
 | public.password_reset_requests | password_reset_requests_pkey | btree | id | sim | sim |  |
 | public.password_reset_tokens | idx_password_reset_tokens_cleanup | btree | expires_at | não | sim | `(used_at IS NULL)` |

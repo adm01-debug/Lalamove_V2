@@ -277,6 +277,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261219092000 | [login_lockout_sem_sessao](migrations/20261219092000_login_lockout_sem_sessao.sql) | 0 |
 | 20261219093000 | [web_vitals](migrations/20261219093000_web_vitals.sql) | 0 |
 | 20261219093100 | [cron_web_vitals_retencao](migrations/20261219093100_cron_web_vitals_retencao.sql) | 0 |
+| 20261220013000 | [barramento_kit_eventos](migrations/20261220013000_barramento_kit_eventos.sql) | 0 |
 | 20261220090000 | [webhook_events_retencao](migrations/20261220090000_webhook_events_retencao.sql) | 0 |
 | 20261221090000 | [escalonamento_janela_24h](migrations/20261221090000_escalonamento_janela_24h.sql) | 0 |
 | 20261221093000 | [cron_bitrix24_drain](migrations/20261221093000_cron_bitrix24_drain.sql) | 0 |

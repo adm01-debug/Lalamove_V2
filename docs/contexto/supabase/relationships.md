@@ -51,6 +51,8 @@
 | public.notification_routes | updated_by | auth.users | id | SET NULL | NO ACTION |
 | public.order_geo_events | alert_id | public.alerts | id | SET NULL | NO ACTION |
 | public.order_geo_events | order_id | public.lalamove_orders | id | CASCADE | NO ACTION |
+| public.outbox_entregas | destino | public.evento_destinos | nome | NO ACTION | NO ACTION |
+| public.outbox_entregas | evento_id | public.outbox | evento_id | NO ACTION | NO ACTION |
 | public.password_reset_requests | reviewed_by | auth.users | id | SET NULL | NO ACTION |
 | public.report_presets | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.role_permissions | permission_id | public.permissions | id | CASCADE | NO ACTION |
@@ -424,6 +426,39 @@ erDiagram
         timestamp_with_time_zone verified_at
         timestamp_with_time_zone expires_at
         timestamp_with_time_zone created_at
+    }
+    public_evento_destinos {
+        text nome PK
+        text url
+        text__ tipos
+        text segredo_env
+        text nome_chave
+        boolean ativo
+        integer max_tentativas
+        timestamp_with_time_zone criado_em
+    }
+    public_evento_inbox {
+        uuid evento_id PK
+        text tipo
+        text origem
+        timestamp_with_time_zone ocorrido_em
+        jsonb ids
+        jsonb dados
+        timestamp_with_time_zone recebido_em
+        timestamp_with_time_zone processado_em
+    }
+    public_evento_publicacao_falha {
+        bigint id PK
+        uuid evento_id
+        text tipo
+        text chave_negocio
+        text origem
+        text motivo
+        timestamp_with_time_zone criado_em
+        integer versao
+        jsonb dados
+        jsonb ids
+        timestamp_with_time_zone republicado_em
     }
     public_ext_cargos {
         uuid id PK
@@ -958,6 +993,26 @@ erDiagram
         text notification_status
         jsonb payload
     }
+    public_outbox {
+        uuid evento_id PK
+        text tipo
+        integer versao
+        text origem
+        timestamp_with_time_zone ocorrido_em
+        jsonb ids
+        jsonb dados
+        text chave_unica
+    }
+    public_outbox_entregas {
+        uuid evento_id PK
+        text destino PK
+        text status
+        integer tentativas
+        timestamp_with_time_zone proxima_tentativa_em
+        timestamp_with_time_zone reservado_em
+        text ultimo_erro
+        timestamp_with_time_zone entregue_em
+    }
     public_password_reset_requests {
         uuid id PK
         text user_email
@@ -1218,6 +1273,8 @@ erDiagram
     auth_users ||--o{ public_notification_routes : "notification_routes_updated_by_fkey"
     public_alerts ||--o{ public_order_geo_events : "order_geo_events_alert_id_fkey"
     public_lalamove_orders ||--o{ public_order_geo_events : "order_geo_events_order_id_fkey"
+    public_evento_destinos ||--o{ public_outbox_entregas : "outbox_entregas_destino_fkey"
+    public_outbox ||--o{ public_outbox_entregas : "outbox_entregas_evento_id_fkey"
     auth_users ||--o{ public_password_reset_requests : "password_reset_requests_reviewed_by_fkey"
     auth_users ||--o{ public_report_presets : "report_presets_user_id_fkey"
     public_permissions ||--o{ public_role_permissions : "role_permissions_permission_id_fkey"
