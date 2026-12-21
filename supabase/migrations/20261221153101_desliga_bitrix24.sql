@@ -16,7 +16,9 @@
 -- uma migration propria, depois de conferir em producao que nao ha linha
 -- pendente.
 --
--- Idempotente (IF EXISTS / CREATE OR REPLACE).
+-- Idempotente (IF EXISTS / CREATE OR REPLACE) e compativel com
+-- 20261221150000_descomissiona_bitrix24.sql (que remove fisicamente tabelas e
+-- colunas): se aquela rodar antes, esta nao falha em objeto ja removido.
 -- ============================================================================
 
 -- 1. Triggers que ainda chamavam o Bitrix24
@@ -41,7 +43,13 @@ END $$;
 
 -- 4. Tokens OAuth do Bitrix24 nao podem mais ser lidos pela API (a tabela fica
 --    preservada apenas para auditoria do dono; service_role mantem acesso).
-REVOKE ALL ON TABLE public.bitrix24_tokens FROM PUBLIC, anon, authenticated;
+--    Se 20261221150000 ja tiver removido a tabela, pula sem erro.
+DO $$
+BEGIN
+  IF to_regclass('public.bitrix24_tokens') IS NOT NULL THEN
+    EXECUTE 'REVOKE ALL ON TABLE public.bitrix24_tokens FROM PUBLIC, anon, authenticated';
+  END IF;
+END $$;
 
 -- 5. enfileirar_job deixa de aceitar os tipos do Bitrix24
 CREATE OR REPLACE FUNCTION public.enfileirar_job(
