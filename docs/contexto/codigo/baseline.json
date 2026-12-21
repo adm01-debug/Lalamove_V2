@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "f176f862ef7018b3592dc05940e38cfe787ae18f",
+  "commit": "c8eb46a5ad75ceb0b137b618b10edad44e9b43f3",
   "branch": "main",
-  "data_commit": "2026-12-21T15:35:29-03:00",
+  "data_commit": "2026-12-21T20:34:21Z",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "c8eb46a",
+    "data": "2026-12-21",
+    "assunto": "fix(tipos): restaura tipos das tabelas de arquivo do Bitrix e limpa hook de alertas (#1669)"
+   },
    {
     "sha": "f176f86",
     "data": "2026-12-21",
@@ -126,11 +131,6 @@
     "sha": "7607241",
     "data": "2026-12-19",
     "assunto": "docs(planos): data status do plano frontend em 184/190 e ordena a tabela (item 75) (#1639)"
-   },
-   {
-    "sha": "0688359",
-    "data": "2026-12-19",
-    "assunto": "chore(docs): registra preco oficial Mapbox e PR #1635 no item 50 do itens.csv (#1636)"
    }
   ],
   "arquivos_mudados_7d": 2307,
@@ -180,15 +180,15 @@
     "mudancas": 48
    },
    {
+    "pasta": "src/integrations/supabase",
+    "mudancas": 40
+   },
+   {
     "pasta": "supabase/functions/geo-gateway",
     "mudancas": 40
    },
    {
     "pasta": "inventario/estado/rotas.json",
-    "mudancas": 39
-   },
-   {
-    "pasta": "src/integrations/supabase",
     "mudancas": 39
    },
    {
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
@@ -282,6 +282,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/hooks/useAlertConfigurations.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/hooks/useCommandPaletteSearch.ts",
     "mudancas": 7
    },
@@ -292,27 +296,19 @@
    {
     "arquivo": "supabase/functions/_shared/schemas.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/evaluate-driver/index.ts",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 299
-   },
-   {
-    "autor": "github-actions[bot]",
-    "commits": 1
+    "commits": 300
    }
   ]
  },
  "contagens": {
   "arquivos_total": 2242,
   "arquivos_codigo": 1569,
-  "linhas_codigo": 230516,
+  "linhas_codigo": 230569,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -568,7 +564,7 @@
   },
   "src/hooks": {
    "arquivos": 218,
-   "linhas": 29820
+   "linhas": 29818
   },
   "src/i18n": {
    "arquivos": 2,
@@ -576,7 +572,7 @@
   },
   "src/integrations": {
    "arquivos": 23,
-   "linhas": 6142
+   "linhas": 6197
   },
   "src/lib": {
    "arquivos": 134,
@@ -697,6 +693,10 @@
    "linhas": 628
   },
   {
+   "arquivo": "src/integrations/supabase/types/sistema.tables.ts",
+   "linhas": 567
+  },
+  {
    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
    "linhas": 561
   },
@@ -711,10 +711,6 @@
   {
    "arquivo": "src/pages/alert-configurations/AlertConfigCard.tsx",
    "linhas": 534
-  },
-  {
-   "arquivo": "src/integrations/supabase/types/sistema.tables.ts",
-   "linhas": 512
   },
   {
    "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",

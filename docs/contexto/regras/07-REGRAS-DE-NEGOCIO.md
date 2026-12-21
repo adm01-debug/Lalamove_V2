@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f176f862ef` · branch `main` · 2026-12-21 19:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c8eb46a5ad` · branch `main` · 2026-12-21 21:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3190,7 +3190,6 @@ _nenhum item encontrado_
 | `.add('keyboard-user'` | `src/hooks/useAccessibility.tsx` |
 | `.add('mouse-user'` | `src/hooks/useAccessibility.tsx` |
 | `notifying` | `src/hooks/useActiveAlerts.ts` |
-| `notify_bitrix24_task` | `src/hooks/useAlertConfigurations.ts` |
 | `notify_email` | `src/hooks/useAlertConfigurations.ts` |
 | `notify_n8n_webhook` | `src/hooks/useAlertConfigurations.ts` |
 | `notify_slack` | `src/hooks/useAlertConfigurations.ts` |
