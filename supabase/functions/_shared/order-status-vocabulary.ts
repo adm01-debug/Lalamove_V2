@@ -35,23 +35,3 @@ export const GEO_PICKUP_STATUSES = [...STATUS_WAITING_DRIVER, ...STATUS_GOING_TO
 
 /** Entrega em andamento (aproximacao e chegada no destino). */
 export const GEO_DELIVERY_STATUSES = [...STATUS_PICKED_UP, ...STATUS_GOING_TO_PICKUP] as const;
-
-/** Etapa do CRM para status sem linha em `bitrix24_stage_mappings`. */
-export const BITRIX_FALLBACK_BY_STATUS: Readonly<Record<string, string>> = {
-  QUOTED: 'NEW',
-  ASSIGNING_DRIVER: 'PREPARATION',
-  DELIVERING: 'EXECUTING',
-};
-
-/**
- * Etapa do CRM de um pedido. Sem mapeamento cadastrado e sem padrao conhecido,
- * devolve `null` para o chamador NAO mexer na etapa atual - antes devolvia
- * "NEW" e jogava o negocio de volta para a primeira coluna.
- */
-export function bitrixStageFor(
-  status: string | null | undefined,
-  stageMap: Map<string, string>,
-): string | null {
-  if (!status) return null;
-  return stageMap.get(status) ?? BITRIX_FALLBACK_BY_STATUS[status] ?? null;
-}

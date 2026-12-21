@@ -56,12 +56,10 @@ export const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
   "geo-gateway": { action: "provider-status" },
   // Contratos de corpo opcional: a Edge Function não lê a entrada, então `{}`
   // é o payload mínimo válido (ver OPTIONAL_BODY_CONTRACTS em schemas.ts).
-  "bitrix24-process-queue": {},
   "check-driver-alerts": {},
   "escalate-alerts": {},
   "get-mapbox-token": {},
   "lalamove-token-refresh": {},
-  "rotate-tokens": {},
   "simulate-driver-movement": {},
   "llm-wh": {
     eventType: "ORDER_STATUS_CHANGED",
@@ -72,8 +70,6 @@ export const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
     type: "sms.status",
     data: { id: "dlr-1", status: "entregue", receiver: "5511999999999" },
   },
-  "bitrix24-sync": { action: "get_connection_status" },
-  "bitrix24-spa-sync": { action: "preview_order", orderId: "3f2b6d1e-0c4a-4d7a-9a1e-2b7c5d8e9f10" },
   "external-companies": { action: "stats" },
   "external-db-bridge": { operation: "select", table: "drivers" },
   "lalamove-gateway": { action: "cities" },
@@ -134,7 +130,6 @@ export const WRONG_TYPE: Record<ContractName, FieldCase> = {
     payload: { action: "place-details", place_id: 123 },
     field: "place_id",
   },
-  "bitrix24-process-queue": { payload: { time: 123 }, field: "time" },
   "check-driver-alerts": { payload: { time: 123 }, field: "time" },
   "escalate-alerts": { payload: { time: 123 }, field: "time" },
   "get-mapbox-token": {
@@ -142,18 +137,9 @@ export const WRONG_TYPE: Record<ContractName, FieldCase> = {
     field: "healthCheck",
   },
   "lalamove-token-refresh": { payload: { time: 123 }, field: "time" },
-  "rotate-tokens": { payload: { source: 123 }, field: "source" },
   "simulate-driver-movement": { payload: { cursor: "1" }, field: "cursor" },
   "llm-wh": { payload: { event: 123 }, field: "event" },
   "sms-callback": { payload: { type: 123 }, field: "type" },
-  "bitrix24-sync": {
-    payload: { action: "sync_order", orderId: 123, dealId: 42 },
-    field: "orderId",
-  },
-  "bitrix24-spa-sync": {
-    payload: { action: "sync_order", orderId: 123 },
-    field: "orderId",
-  },
   "external-companies": {
     payload: { action: "list", table: "companies", limit: "cinquenta" },
     field: "limit",
@@ -221,23 +207,13 @@ export const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
   },
   // Contratos de corpo opcional não leem campo nenhum: `null` em campo tipado
   // é o único "vazio" que o contrato rejeita.
-  "bitrix24-process-queue": { payload: { time: 123 }, field: "time" },
   "check-driver-alerts": { payload: { time: 123 }, field: "time" },
   "escalate-alerts": { payload: { time: 123 }, field: "time" },
   "get-mapbox-token": { payload: { healthCheck: null }, field: "healthCheck" },
   "lalamove-token-refresh": { payload: { time: 123 }, field: "time" },
-  "rotate-tokens": { payload: { source: 123 }, field: "source" },
   "simulate-driver-movement": { payload: { steps: 0 }, field: "steps" },
   "llm-wh": { payload: { event: "" }, field: "event" },
   "sms-callback": { payload: { type: "" }, field: "type" },
-  "bitrix24-sync": {
-    payload: { action: "sync_order", orderId: "", dealId: 42 },
-    field: "orderId",
-  },
-  "bitrix24-spa-sync": {
-    payload: { action: "sync_order", orderId: "" },
-    field: "orderId",
-  },
   "external-companies": {
     payload: { action: "get", table: "companies", id: "" },
     field: "id",

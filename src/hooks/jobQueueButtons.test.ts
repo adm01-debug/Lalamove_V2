@@ -48,7 +48,8 @@ describe('Fila de Jobs nao confirma acao que nao aconteceu (M-085)', () => {
   it('os tipos de job oferecidos sao os aceitos pelo CHECK da tabela', () => {
     const lista = hook.slice(hook.indexOf('export const JOB_TYPES'));
     const bloco = lista.slice(0, lista.indexOf('];'));
-    expect(bloco).toContain("'bitrix_activity'");
+    expect(bloco).not.toContain("'bitrix_activity'");
+    expect(bloco).not.toContain("'bitrix_sync'");
     expect(bloco).not.toContain("'sync_bitrix24'");
     expect(bloco).not.toContain("'cleanup'");
   });

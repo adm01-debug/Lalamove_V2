@@ -124,7 +124,9 @@ Suplemento operacional do Hermes: `.hermes.md` (pastas de chat, cadeado do proje
   descrevem o deploy antigo pela Lovable. Nunca segredo de servidor no Vercel; `VITE_*` é público.
 - **Mapbox** — token servido pela edge `get-mapbox-token` (JWT obrigatório) e chamadas de mapa pelo
   `geo-gateway` (camada única de provedor); `MAPBOX_ACCESS_TOKEN` nunca no front.
-- **Bitrix24** — edges `bitrix24-sync` e `bitrix24-process-queue` (fila + OAuth2); segredos nas edges.
+- **Bitrix24** — integração **desligada** no código: edges `bitrix24-*` e `rotate-tokens` removidas, `job-worker`
+  encerra `bitrix_sync`/`bitrix_activity` sem chamar edge. Tabelas, triggers, crons e colunas legadas são
+  removidos na migration de desligamento (regra 8). Nenhuma funcionalidade nova depende do Bitrix24.
 - **Notificações** — edge `send-notification` (WhatsApp/e-mail/Slack/Bitrix24/n8n) e `escalate-alerts`;
   chamadas internas usam `service_role`. Mensageria com motorista (Zapp/WhatsApp + SMS de
   contingência, respostas, opt-out, ledger): ler `docs/agentes/mensageria.md` antes de mexer. Quem é dono

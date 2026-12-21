@@ -173,87 +173,22 @@ async function processEvaluation(supabase: any, payload: any): Promise<any> {
 }
 
 /**
- * `bitrix_sync` — leva o pedido para o Bitrix24.
- *
- * Dois canais, nesta ordem:
- *  1. SPA 1690 (`bitrix24-spa-sync`) — o processo que a operacao realmente usa.
- *     Se a edge devolve `skipped` (integracao ainda sem webhook/OAuth), cai no
- *     canal 2 sem tratar como falha.
- *  2. Deals (`bitrix24-sync`) — instalacao antiga, mantida para nao regredir.
- *
- * Defeito corrigido aqui: o trigger da etapa 218 enfileira
- * `{order_id, deal_id, status}`, mas `bitrix24-sync` exige
- * `{action:'sync_order', orderId, dealId}`. Mandar o payload cru dava 422 em
- * TODA mudanca de status — o job era retentado 3x e o CRM nunca era atualizado.
+ * `bitrix_sync` — integracao com o Bitrix24 desligada. O tipo permanece no
+ * CHECK de `job_queue` ate a migration de remocao; jobs antigos sao encerrados
+ * sem erro para nao retentar contra edges que nao existem mais.
  */
-async function processBitrixSync(supabase: any, payload: any): Promise<any> {
-  internalLogger('info', 'Processing Bitrix24 sync job', { payload });
-
-  const orderId = payload?.order_id ?? payload?.orderId ?? null;
-  const dealId = payload?.deal_id ?? payload?.dealId ?? null;
-  if (!orderId) throw new Error('payload sem order_id; nada a sincronizar no Bitrix24');
-
-  let spaResposta: any = null;
-  let spaFalha: string | null = null;
-  try {
-    spaResposta = await invokeEdge(supabase, 'bitrix24-spa-sync', {
-      action: 'sync_order',
-      orderId: String(orderId),
-      ...(payload?.status ? { status: String(payload.status) } : {}),
-    });
-  } catch (erro) {
-    spaFalha = erro instanceof Error ? erro.message : String(erro);
-  }
-
-  if (spaResposta && spaResposta.skipped !== true && spaResposta.success === true) {
-    return { canal: 'spa', ...spaResposta };
-  }
-
-  if (spaFalha) {
-    internalLogger('warn', 'SPA 1690 falhou; seguindo no fluxo de deals', { orderId, erro: spaFalha });
-  }
-
-  if (!dealId) {
-    // Sem `deal_id` nao ha deal para atualizar: devolver sucesso esconderia o
-    // pedido sem CRM. Erro faz o dispatcher retentar com backoff e alertar.
-    throw new Error(
-      `Bitrix24 nao sincronizou o pedido ${orderId}: ${spaFalha ?? spaResposta?.error ?? 'SPA sem spa_id e pedido sem deal_id'}`,
-    );
-  }
-
-  const deals = await invokeEdge(supabase, 'bitrix24-sync', {
-    action: 'sync_order',
-    orderId: String(orderId),
-    dealId,
-  });
-  return { canal: 'deals', ...(deals ?? {}) };
+async function processBitrixSync(_supabase: any, payload: any): Promise<any> {
+  internalLogger('info', 'bitrix_sync ignorado: integracao Bitrix24 desligada', { payload });
+  return { skipped: true, motivo: 'bitrix24_desligado' };
 }
 
 /**
- * `bitrix_activity` — etapa 118: mensagem do ledger para a timeline do card.
- *
- * O trigger de `notification_messages` enfileira com `{orderId, messageId}`. A
- * edge `bitrix24-spa-sync` (action `activity`) resolve o card, deduplica por
- * `bitrix24_activities.notification_message_id` e escreve o comentario.
- *
- * Devolver `skipped` como sucesso, e nao erro, e deliberado: pedido ainda sem
- * `spa_id` nao tem card e vai ganhar um no proximo `sync_order` — retentar aqui
- * nao cria card nenhum, so enche a fila.
+ * `bitrix_activity` — idem: a timeline do pedido vive em
+ * `lalamove_status_history` (StatusTimeline), nao em card do Bitrix24.
  */
-async function processBitrixActivity(supabase: any, payload: any): Promise<any> {
-  internalLogger('info', 'Processing bitrix_activity job', { payload });
-
-  const orderId = payload?.orderId ?? payload?.order_id ?? null;
-  const messageId = payload?.messageId ?? payload?.message_id ?? null;
-  if (!orderId || !messageId) {
-    throw new Error('payload sem orderId/messageId; nada a registrar no Bitrix24');
-  }
-
-  return await invokeEdge(supabase, 'bitrix24-spa-sync', {
-    action: 'activity',
-    orderId: String(orderId),
-    messageId: String(messageId),
-  });
+async function processBitrixActivity(_supabase: any, payload: any): Promise<any> {
+  internalLogger('info', 'bitrix_activity ignorado: integracao Bitrix24 desligada', { payload });
+  return { skipped: true, motivo: 'bitrix24_desligado' };
 }
 
 

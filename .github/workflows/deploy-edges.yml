@@ -74,11 +74,9 @@ jobs:
             supabase/functions/_shared/template.test.ts \
             supabase/functions/lalamove-webhook/security.test.ts \
             supabase/functions/lalamove-gateway/route.test.ts \
-            supabase/functions/_shared/bitrix24-token.test.ts \
             supabase/functions/new-device-alert/client-ip.test.ts \
             supabase/functions/passkey-login/verify.test.ts \
             supabase/functions/_shared/approachRange.test.ts \
-            supabase/functions/bitrix24-process-queue/concurrency.test.ts \
             supabase/functions/_shared/cors.test.ts \
             supabase/functions/_shared/lalamove-rate-limits.test.ts \
             supabase/functions/_shared/cors-edges.test.ts \

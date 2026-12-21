@@ -79,7 +79,7 @@ Para medir um trecho pontual, use `performance.now()` em volta da operação e r
 | Edge Functions | `checkEdgeFunctions` | `invoke('get-mapbox-token', { healthCheck: true })` |
 | Realtime | `checkRealtime` | canais do Supabase com estado `joined` |
 | Cache | `checkCache` | tabelas + `cache_status` (views vencidas) |
-| Queue | `checkQueue` | `webhook_events` não processados e `bitrix24_sync` pendentes |
+| Queue | `checkQueue` | `webhook_events` não processados |
 | Lalamove / Bitrix24 / Evolution / Mapbox | `checkExternalAPI` | edge `check-external-api` (secret fica no servidor) |
 
 Sondas que gastam requisito de terceiro passam por `comCacheDeSonda` (FE-093); banco e realtime rodam
