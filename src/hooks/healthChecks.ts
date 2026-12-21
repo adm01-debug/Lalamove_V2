@@ -157,12 +157,11 @@ export async function checkQueue(): Promise<ComponentHealth> {
   const startTime = performance.now();
   try {
     const { count: pendingWebhooks, error: webhooksError } = await supabase.from('webhook_events').select('*', { count: 'exact', head: true }).eq('processed', false);
-    const { count: pendingSyncs, error: syncsError } = await supabase.from('bitrix24_sync').select('*', { count: 'exact', head: true }).eq('sync_status', 'pending');
     const latency = performance.now() - startTime;
-    if (webhooksError || syncsError) {
+    if (webhooksError) {
       return { status: 'degraded', latency, message: 'Unable to check queue status', lastChecked: new Date().toISOString() };
     }
-    const totalPending = (pendingWebhooks || 0) + (pendingSyncs || 0);
+    const totalPending = pendingWebhooks || 0;
     let status: HealthStatus = 'ok';
     let message = `${totalPending} jobs pendentes`;
     if (totalPending > 100) {

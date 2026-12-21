@@ -1,7 +1,6 @@
-// B-043 / etapa 263: o CHECK de fallback_channel aceita 'bitrix24', mas o canal
-// Bitrix24 saiu do despacho (aviso interno agora e WhatsApp pelo Zapp Web V2).
-// Antes, o alerta caia no default com "Unsupported channel: bitrix24" e nao saia
-// nada.
+// B-043 / etapa 263: o canal Bitrix24 saiu do despacho (aviso interno agora e
+// WhatsApp pelo Zapp Web V2). O valor tambem saiu do CHECK em 20261221150000;
+// a recusa no codigo fica como segunda barreira para configuracao antiga.
 import { assertEquals, assert } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { FALLBACK_CHANNELS, isFallbackChannelSuportado } from "./fallback-channels.ts";
 
@@ -44,8 +43,15 @@ Deno.test("o laco de fallback recusa antes de chamar dispatch e registra o motiv
   assert(posCheca < posDispatch, "o dispatch roda antes da checagem");
 });
 
-Deno.test("o CHECK do banco ainda aceita bitrix24 (por isso a recusa vive no codigo)", () => {
-  assert(/fallback_channel[^;]*bitrix24/i.test(migration), "a migration mudou — revisar esta guarda");
+Deno.test("o CHECK do banco recusa bitrix24 (20261221150000 tirou o canal da lista)", () => {
+  const descomissionamento = Deno.readTextFileSync(
+    new URL("supabase/migrations/20261221150000_descomissiona_bitrix24.sql", raiz),
+  );
+  assert(
+    /fallback_channel\s+IN\s*\('whatsapp','email','slack','sms','n8n'\)/i.test(descomissionamento),
+    "o CHECK de fallback_channel nao bate com a lista do codigo",
+  );
+  assert(/fallback_channel[^;]*bitrix24/i.test(migration), "a migration antiga mudou — revisar esta guarda");
 });
 
 // ── Etapa 236: contingencia nao dispara por supressao ────────────────────────

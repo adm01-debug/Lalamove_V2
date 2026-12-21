@@ -32,7 +32,7 @@ export interface AlertConfiguration {
   notify_n8n_webhook: boolean | null;
   notify_sms: boolean | null;
   // Canal Zapp (grupos de trabalho da Promo): o aviso a colaborador sai pelo
-  // Zapp Web V2, nunca mais pelo Bitrix24.
+  // Zapp Web V2.
   notify_zapp_group: boolean;
   whatsapp_numbers: string[] | null;
   email_addresses: string[] | null;

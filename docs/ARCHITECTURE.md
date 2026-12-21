@@ -358,8 +358,6 @@ async function sendNotification(alertType, severity, recipients) {
 |--------|------------------|
 | `lalamove-api` | Proxy autenticado (HMAC) |
 | `check-driver-alerts` | Verificação de alertas |
-| `bitrix24-sync` | Sincronização CRM |
-| `bitrix24-process-queue` | Processamento de fila |
 | `simulate-driver-movement` | Simulador GPS |
 | `get-mapbox-token` | Token seguro Mapbox |
 | `test-notification` | Teste de push |

@@ -43,7 +43,7 @@ type JobPayload = {
 
 /**
  * Hook para monitorar estatísticas da fila de jobs
- * Usa dados reais de webhook_events, driver_evaluations e bitrix24_sync
+ * Usa dados reais de webhook_events, driver_evaluations e job_queue
  */
 export const useQueueStatistics = () => {
   return useQuery({
@@ -124,7 +124,7 @@ export const useQueueStatistics = () => {
 
 /**
  * Hook para listar jobs da fila
- * Combina dados de webhook_events, driver_evaluations e bitrix24_sync
+ * Combina dados de webhook_events, driver_evaluations e job_queue
  */
 export const useJobQueue = (status?: string, limit = 50) => {
   return useQuery({
@@ -162,14 +162,12 @@ export const useJobQueue = (status?: string, limit = 50) => {
   });
 };
 
-/** Tipos aceitos por `job_queue.type` — espelha o CHECK (20261221103500). */
+/** Tipos aceitos por `job_queue.type` — espelha o CHECK (20261221150000). */
 export const JOB_TYPES = [
   'notification',
   'email',
   'whatsapp',
   'slack',
-  'bitrix_sync',
-  'bitrix_activity',
   'lalamove_sync',
   'pod_fetch',
   'evaluation',

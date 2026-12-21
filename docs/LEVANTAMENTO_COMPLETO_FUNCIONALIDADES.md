@@ -520,16 +520,6 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 - Endpoints: cotação, criação de pedido, status, cancelamento
 - Webhook para atualizações de status
 
-### 12.2 Bitrix24 CRM
-- **Página:** `/bitrix24` → `Bitrix24Page.tsx`
-- **Hook:** `useBitrix24.ts`
-- **Edge Functions:** `bitrix24-sync`, `bitrix24-process-queue`
-- OAuth2 com refresh token (`bitrix24_tokens`)
-- Sincronização de deals
-- Mapeamento de estágios (`bitrix24_stage_mappings`)
-- Atividades/timeline (`bitrix24_activities`)
-- Fila de processamento
-
 ### 12.3 Mapbox
 - **Edge Function:** `get-mapbox-token`
 - Mapas interativos (LiveMap, Heatmap)
@@ -637,7 +627,6 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 ### 14.8 Cron Jobs
 - Tabela `cron_job_logs`
 - Registro de execuções com duração e resultado
-- **Edge Function:** `rotate-tokens` - Rotação de tokens OAuth
 
 ### 14.9 Webhooks
 - **Página:** `/webhooks` → `WebhooksPage.tsx`
@@ -777,8 +766,6 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 
 | Função | Descrição | JWT |
 |--------|-----------|-----|
-| `bitrix24-process-queue` | Processa fila de sync Bitrix24 | ❌ |
-| `bitrix24-sync` | Sincroniza com Bitrix24 | ❌ |
 | `check-driver-alerts` | Verifica alertas de motoristas | ❌ |
 | `check-external-api` | Verifica APIs externas | ❌ |
 | `evaluate-driver` | Avalia risco do motorista | ❌ |
@@ -789,7 +776,6 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 | `lalamove-webhook` | Processa webhooks Lalamove | ❌ |
 | `llm-wh` | Webhook LLM / IA | - |
 | `new-device-alert` | Alerta de novo dispositivo | ❌ |
-| `rotate-tokens` | Rotaciona tokens OAuth | - |
 | `route-analyzer` | Analisa rotas com IA | ❌ |
 | `send-notification` | Envia notificações multicanal | ❌ |
 | `simulate-driver-movement` | Simula movimento de motorista | ❌ |

@@ -599,8 +599,6 @@ lalamove-intelligence/
 │   └── vite-env.d.ts
 ├── supabase/
 │   ├── functions/
-│   │   ├── bitrix24-process-queue/       # Processa fila Bitrix
-│   │   ├── bitrix24-sync/                # Sync Bitrix24
 │   │   ├── check-driver-alerts/          # Verifica alertas
 │   │   ├── evaluate-driver/              # Avalia motorista
 │   │   ├── get-mapbox-token/             # Token Mapbox
@@ -1027,12 +1025,6 @@ Verifica condições para disparo de alertas automáticos.
 
 ### `simulate-driver-movement`
 Simula movimento GPS de motoristas para testes.
-
-### `bitrix24-sync`
-Sincroniza pedidos com deals do Bitrix24.
-
-### `bitrix24-process-queue`
-Processa fila de sincronização Bitrix24.
 
 ### `get-mapbox-token`
 Retorna token Mapbox de forma segura.

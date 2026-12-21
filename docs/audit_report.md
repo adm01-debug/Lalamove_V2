@@ -85,7 +85,6 @@ O sistema **Lalamove Guardian** apresenta uma maturidade técnica elevada, com a
 | **Cálculo de Risco** | `supabase/functions/evaluate-driver/index.ts` | Orquestração do Risk Engine |
 | **Mapa Realtime** | `src/components/map/LiveMap.tsx` | Assinatura de canais via `supabase.channel` |
 | **Fila de Aprovação** | `src/pages/ApprovalsPage.tsx` | Hook `usePendingApprovals` + Realtime |
-| **Integração CRM** | `supabase/functions/bitrix24-sync/index.ts` | Sincronização de Deals via Cron |
 | **Cache de Dados** | `supabase/migrations/*cache_system*` | Materialized Views e Triggers de Refresh |
 | **Notificações** | `supabase/functions/send-notification/index.ts` | Dispatcher Multi-canal (Resend, Slack, Push) |
 

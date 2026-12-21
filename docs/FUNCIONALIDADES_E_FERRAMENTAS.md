@@ -292,9 +292,6 @@ para os envios antigos.
 |----------------|----------------------|---------|
 | Lalamove API | Edge Function Proxy | `lalamove-api/index.ts` |
 | Lalamove Webhook | Edge Function | `lalamove-webhook/index.ts` |
-| Bitrix24 Sync | Edge Function | `bitrix24-sync/index.ts` |
-| Bitrix24 Queue | Edge Function | `bitrix24-process-queue/index.ts` |
-| Token Rotation | Edge Function | `rotate-tokens/index.ts` |
 
 ### 🔧 Infraestrutura
 | Funcionalidade | Ferramenta/Tecnologia | Arquivo |
@@ -463,8 +460,6 @@ para os envios antigos.
 
 | Função | Diretório | Funcionalidade |
 |--------|-----------|----------------|
-| `bitrix24-process-queue` | `supabase/functions/` | Processa fila de sync Bitrix24 |
-| `bitrix24-sync` | `supabase/functions/` | Sincroniza com Bitrix24 |
 | `check-driver-alerts` | `supabase/functions/` | Verifica alertas de motoristas |
 | `check-external-api` | `supabase/functions/` | Verifica APIs externas |
 | `evaluate-driver` | `supabase/functions/` | Avalia risco do motorista |
@@ -472,7 +467,6 @@ para os envios antigos.
 | `job-worker` | `supabase/functions/` | Worker de jobs assíncronos |
 | `lalamove-api` | `supabase/functions/` | Proxy para API Lalamove |
 | `lalamove-webhook` | `supabase/functions/` | Processa webhooks Lalamove |
-| `rotate-tokens` | `supabase/functions/` | Rotaciona tokens OAuth |
 | `route-analyzer` | `supabase/functions/` | Analisa rotas |
 | `send-notification` | `supabase/functions/` | Envia notificações multicanal |
 | `simulate-driver-movement` | `supabase/functions/` | Simula movimento de motorista |
