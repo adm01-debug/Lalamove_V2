@@ -27,8 +27,8 @@ export interface AlertConfiguration {
   message_template: string | null;
   notify_whatsapp: boolean | null;
   notify_email: boolean | null;
+  notify_bitrix24_task?: boolean | null;
   notify_slack: boolean | null;
-  notify_bitrix24_task: boolean | null;
   notify_n8n_webhook: boolean | null;
   notify_sms: boolean | null;
   // Canal Zapp (grupos de trabalho da Promo): o aviso a colaborador sai pelo
@@ -38,8 +38,8 @@ export interface AlertConfiguration {
   email_addresses: string[] | null;
   slack_channels: string[] | null;
   sms_numbers: string[] | null;
-  bitrix24_user_ids: number[] | null;
   zapp_group_jids: string[];
+  bitrix24_user_ids?: number[] | null;
   // Colaborador (DP): contato individual no WhatsApp do Zapp Web V2 — telefone
   // com DDI, e-mail do colaborador (telefone sai do espelho do DP) ou JID de grupo.
   notify_zapp_message: boolean;
@@ -62,11 +62,11 @@ export interface AlertConfiguration {
 async function fetchAlertConfigurations(): Promise<AlertConfiguration[]> {
   const { data, error } = await supabase
     .from('alert_configurations')
-    .select(`alert_type,bitrix24_user_ids,channel,conditions,config,created_at,created_by,\
+    .select(`alert_type,channel,conditions,config,created_at,created_by,\
 dedup_window_seconds,email_addresses,escalation_after_seconds,escalation_email_addresses,\
 escalation_enabled,escalation_slack_channels,escalation_whatsapp_numbers,fallback_channel,\
 fallback_recipients,id,is_enabled,message_template,min_interval_seconds,n8n_webhook_url,name,\
-notify_bitrix24_task,notify_email,notify_n8n_webhook,notify_slack,notify_sms,notify_whatsapp,\
+notify_email,notify_n8n_webhook,notify_slack,notify_sms,notify_whatsapp,\
 notify_zapp_group,notify_zapp_message,recipients,slack_channels,sms_numbers,updated_at,\
 whatsapp_numbers,zapp_group_jids,zapp_recipients`)
     .order('alert_type');
@@ -113,7 +113,6 @@ async function createAlertConfiguration(
     notify_whatsapp: config.notify_whatsapp,
     notify_email: config.notify_email,
     notify_slack: config.notify_slack,
-    notify_bitrix24_task: config.notify_bitrix24_task,
     notify_n8n_webhook: config.notify_n8n_webhook,
     notify_zapp_group: config.notify_zapp_group,
     zapp_group_jids: config.zapp_group_jids,
@@ -122,7 +121,6 @@ async function createAlertConfiguration(
     whatsapp_numbers: config.whatsapp_numbers,
     email_addresses: config.email_addresses,
     slack_channels: config.slack_channels,
-    bitrix24_user_ids: config.bitrix24_user_ids,
     n8n_webhook_url: config.n8n_webhook_url,
     min_interval_seconds: config.min_interval_seconds,
     dedup_window_seconds: config.dedup_window_seconds,

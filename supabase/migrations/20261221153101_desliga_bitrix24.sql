@@ -16,7 +16,9 @@
 -- uma migration propria, depois de conferir em producao que nao ha linha
 -- pendente.
 --
--- Idempotente (IF EXISTS / CREATE OR REPLACE).
+-- Idempotente (IF EXISTS / CREATE OR REPLACE) e compativel com
+-- 20261221150000_descomissiona_bitrix24.sql (que remove fisicamente tabelas e
+-- colunas): se aquela rodar antes, esta nao falha em objeto ja removido.
 -- ============================================================================
 
 -- 1. Triggers que ainda chamavam o Bitrix24
@@ -41,7 +43,13 @@ END $$;
 
 -- 4. Tokens OAuth do Bitrix24 nao podem mais ser lidos pela API (a tabela fica
 --    preservada apenas para auditoria do dono; service_role mantem acesso).
-REVOKE ALL ON TABLE public.bitrix24_tokens FROM PUBLIC, anon, authenticated;
+--    Se 20261221150000 ja tiver removido a tabela, pula sem erro.
+DO $$
+BEGIN
+  IF to_regclass('public.bitrix24_tokens') IS NOT NULL THEN
+    EXECUTE 'REVOKE ALL ON TABLE public.bitrix24_tokens FROM PUBLIC, anon, authenticated';
+  END IF;
+END $$;
 
 -- 5. enfileirar_job deixa de aceitar os tipos do Bitrix24
 CREATE OR REPLACE FUNCTION public.enfileirar_job(
@@ -71,7 +79,7 @@ BEGIN
     RETURN jsonb_build_object('created', false, 'reason', 'sem_permissao');
   END IF;
 
-  -- 20270110007000: bitrix_sync e bitrix_activity sairam do whitelist junto
+  -- 20261221153101: bitrix_sync e bitrix_activity sairam do whitelist junto
   -- com o desligamento do Bitrix24.
   IF NOT (p_type = ANY (v_tipos)) THEN
     RETURN jsonb_build_object('created', false, 'reason', 'tipo_invalido', 'type', p_type);
@@ -106,7 +114,7 @@ END;
 $function$;
 
 COMMENT ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer) IS
-  'Enfileira job em job_queue. 20270110007000: Bitrix24 desligado (tipos bitrix_sync/bitrix_activity recusados); tipos de envio externo exigem admin; priority e max_attempts limitados a 1..10.';
+  'Enfileira job em job_queue. 20261221153101: Bitrix24 desligado (tipos bitrix_sync/bitrix_activity recusados); tipos de envio externo exigem admin; priority e max_attempts limitados a 1..10.';
 
 REVOKE ALL ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer) TO authenticated;
