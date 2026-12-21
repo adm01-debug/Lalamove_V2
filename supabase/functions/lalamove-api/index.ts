@@ -32,6 +32,7 @@ import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 import { normalizePhone } from "../_shared/phone.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
+import { publicarTransicao } from "../_shared/corridaEventos.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
 import { calcularEsperaDeCota, type CotaRegistrada } from "./cotaPreventiva.ts";
 import { descreverCotacao, QUOTATION_TTL_MS } from "./cotacaoPersistida.ts";
@@ -2016,6 +2017,33 @@ serve(async (req) => {
               logger.error('Cancel: alerta da equipe falhou', {
                 orderId: cancelOrderId,
                 erro: String(alertaErro),
+              });
+            }
+
+            // LA-06: o cancelamento pelo painel acontece em transacao propria e
+            // nao passa pelo webhook; sem isto o Loggi que pediu a corrida nunca
+            // saberia que ela nao vai sair.
+            try {
+              const malha = await publicarTransicao(supabase, {
+                corrida_id: pedidoId ?? cancelOrderId,
+                lalamove_id: cancelOrderId,
+                motorista_id: motoristaId ?? null,
+                pedido_origem_id: null,
+                motivo,
+                atualizado_em: new Date().toISOString(),
+                de: null,
+                para: 'CANCELLED',
+              });
+              if (malha.falhas > 0) {
+                logger.error('Cancel: corrida.status nao publicado', {
+                  orderId: cancelOrderId,
+                  erro: malha.erro,
+                });
+              }
+            } catch (malhaErro) {
+              logger.error('Cancel: falha ao avisar a malha', {
+                orderId: cancelOrderId,
+                erro: String(malhaErro),
               });
             }
           }

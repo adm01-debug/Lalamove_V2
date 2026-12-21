@@ -135,10 +135,14 @@ Deno.test("LA-06: pedido concluido publica corrida.status COMPLETED na malha", a
     "COMPLETED",
   );
   assertEquals(r.applied, true);
-  assertEquals(rpcs.length, 1);
+  // PICKED_UP entrou junto do COMPLETED: o Loggi nao recebe o evento do meio.
+  assertEquals(rpcs.length, 2);
+  assertEquals(rpcs.map((c) => c.args.p_chave_unica), [
+    "lalamove:corrida:o1:PICKED_UP",
+    "lalamove:corrida:o1:COMPLETED",
+  ]);
   assertEquals(rpcs[0].args.p_tipo, "corrida.status");
-  assertEquals(rpcs[0].args.p_chave_unica, "lalamove:corrida:o1:COMPLETED");
-  assertEquals((rpcs[0].args.p_dados as Record<string, unknown>).status_anterior, "PICKED_UP");
+  assertEquals((rpcs[1].args.p_dados as Record<string, unknown>).status_anterior, "PICKED_UP");
 });
 
 Deno.test("LA-06: transicao ignorada (pedido ja terminal) nao publica evento", async () => {

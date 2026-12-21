@@ -22,7 +22,6 @@
  * Falha daqui nunca derruba o webhook: quem chama trata `erro` e segue, porque
  * perder a entrega e pior que perder um aviso de status.
  */
-import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
 
 /** Tipos que este sistema publica hoje. `evento_destinos.tipos` decide quem os recebe. */
 export const TIPOS_PUBLICADOS = ['corrida.status'] as const;
@@ -54,7 +53,10 @@ export interface ResultadoPublicacao {
 
 const vazio = (): ResultadoPublicacao => ({ publicados: 0, falhas: 0, sem_destino: 0 });
 
-type Cliente = Pick<SupabaseClient, 'from' | 'rpc'>;
+// Tipado pelo formato, nao pela classe: o webhook e a api carregam versoes
+// diferentes de @supabase/supabase-js (esm.sh x npm) e o generico nao casa.
+type Chamador = (nome: string, args: Record<string, unknown>) => PromiseLike<{ error: { message: string } | null }>;
+type Cliente = { from: (tabela: string) => any; rpc: Chamador };
 
 /** Chave de negocio do evento (formato livre por tipo; ver `chaveNegocio.ts` do kit). */
 export function chaveCorridaStatus(corridaId: string, status: string): string {

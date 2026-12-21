@@ -6,7 +6,6 @@
  * motorista. Este modulo faz a leitura e devolve null quando o pedido sumiu —
  * o mesmo caso que ja faz o updater ignorar a transicao.
  */
-import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
 
 export interface PedidoCorrida {
   corrida_id: string;
@@ -14,7 +13,8 @@ export interface PedidoCorrida {
   driver_id: string | null;
 }
 
-type Cliente = Pick<SupabaseClient, 'from'>;
+// Formato, nao classe: as duas edges carregam versoes diferentes do client.
+type Cliente = { from: (tabela: string) => any };
 
 /**
  * Devolve `corrida_id` mesmo quando a leitura falha (o chamador ja tem o id):
