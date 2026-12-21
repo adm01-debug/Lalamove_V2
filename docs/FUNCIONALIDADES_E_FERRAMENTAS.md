@@ -176,12 +176,13 @@
 - Status de processamento
 - Erros
 
-### 17. Bitrix24 (`/bitrix24`)
-**Arquivo:** `src/pages/Bitrix24Page.tsx`
-- Integração com CRM Bitrix24
-- Sincronização de deals
-- Mapeamento de estágios
-- Tokens OAuth2
+### 17. Bitrix24 (retirado do front)
+A tela `/bitrix24` foi removida junto com `useBitrix24` e o `postMessage` do OAuth.
+O substituto do card do pedido é a timeline interna (`StatusTimeline` sobre
+`lalamove_status_history`, exibida no detalhe do pedido) e os eventos publicados
+na malha (`corrida.status`) para o Promo Champions; alertas e avisos saem pelo
+Zapp Web. O histórico de notificações mantém o rótulo "Bitrix24 (desativado)"
+para os envios antigos.
 
 ### 18. Cache Monitor (`/cache-monitoring`)
 **Arquivo:** `src/pages/CacheMonitoringPage.tsx`
@@ -432,7 +433,6 @@
 | `useActiveAlerts` | `useActiveAlerts.ts` | Alertas ativos |
 | `useAlertConfigurations` | `useAlertConfigurations.ts` | Configurações de alerta |
 | `useApprovalRealtime` | `useApprovalRealtime.ts` | Aprovações em tempo real |
-| `useBitrix24` | `useBitrix24.ts` | Integração Bitrix24 |
 | `useCacheViews` | `useCacheViews.ts` | Views de cache |
 | `useCachedStats` | `useCachedStats.ts` | Estatísticas em cache |
 | `useDashboardStats` | `useDashboardStats.ts` | Stats do dashboard |
