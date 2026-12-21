@@ -1,7 +1,7 @@
 // Testes das funções puras do horário de silêncio (D3). Rodam in-memory (sem rede,
 // sem Supabase) — mesmo padrão de lalamove-webhook/security.test.ts. Executados no
 // job contract-tests do CI.
-import { assertEquals } from "https://deno.land/std@0.190.0/testing/asserts.ts";
+import { assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import { isWithinQuietHours, nextAllowedTime, type QuietHours } from "./quiet-hours.ts";
 
 // America/Sao_Paulo é UTC-3 fixo (Brasil aboliu o horário de verão em 2019) — facilita

@@ -117,7 +117,7 @@ export const OrderCard = forwardRef<HTMLDivElement, OrderCardProps>(function Ord
 
           <div className="flex items-center justify-between pt-2 border-t border-border/30">
             <div className="flex items-center gap-1.5 text-sm">
-              <Clock className="w-4 h-4 text-muted-foreground" />
+              <Clock aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
               <span className="text-muted-foreground">{formatDateTime(order.scheduledAt)}</span>
             </div>
             <span className="font-bold text-foreground bg-gradient-to-r from-success/15 to-emerald/10 px-2.5 py-1 rounded-lg border border-success/20">
@@ -140,7 +140,7 @@ export const OrderCard = forwardRef<HTMLDivElement, OrderCardProps>(function Ord
             className="w-full bg-secondary/50 group-hover:bg-secondary group-hover:border-primary/30"
             onClick={() => onViewDetails(order)}
           >
-            <Eye className="w-4 h-4 mr-2" />
+            <Eye aria-hidden="true" className="w-4 h-4 mr-2" />
             Ver Detalhes
           </Button>
         </div>

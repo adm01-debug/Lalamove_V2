@@ -1,5 +1,6 @@
 import { test, expect, type Page, type Route } from '@playwright/test';
-import { getInjectedSession, restoreSession } from './helpers/auth';
+import { estadoSeExistir } from './helpers/papeis';
+import { autorizarGeoLocalhost } from './helpers/geo';
 
 /**
  * Criar pedido com autocomplete → coordenadas preenchidas (etapa 84).
@@ -48,9 +49,16 @@ async function resolveAddress(page: Page, input: string): Promise<GeoPoint | nul
       action: 'place-details',
       place_id: suggestions[0].id,
       session_token: crypto.randomUUID(),
-    })) as { formatted?: string; location?: { lat: number; lng: number } | null };
-    if (!details?.location) return null;
-    return { formatted: details.formatted ?? text, lat: details.location.lat, lng: details.location.lng };
+    })) as {
+      formatted?: string;
+      location?: { lat: number; lng: number } | null;
+      routable_point?: { lat: number; lng: number } | null;
+    };
+    // A UI envia `resolveDeliveryPoint(address)`: o ponto roteavel do veiculo
+    // (Mapbox `routable_points[0]`) vem antes do centroide do numero.
+    const point = details?.routable_point ?? details?.location;
+    if (!point) return null;
+    return { formatted: details.formatted ?? text, lat: point.lat, lng: point.lng };
   }, input);
 }
 
@@ -60,11 +68,18 @@ interface CapturedQuotation {
 }
 
 test.describe('Novo pedido — autocomplete preenche a coordenada da cotação', () => {
-  const session = getInjectedSession();
-  test.skip(!session, 'Sem sessão autenticada (LOVABLE_BROWSER_SUPABASE_SESSION_JSON ou e2e/.auth/).');
+  // Item 22: a sessão vem do `global-setup` (login por papel com
+  // `E2E_ADMIN_EMAIL`/`E2E_ADMIN_PASSWORD`), não de `LOVABLE_BROWSER_SUPABASE_*`,
+  // que nenhum workflow define — por isso este spec era pulado sempre.
+  test.use({ storageState: estadoSeExistir('admin') });
+  test.skip(!estadoSeExistir('admin'), 'Sem sessão de admin (E2E_ADMIN_EMAIL/E2E_ADMIN_PASSWORD não geraram e2e/.auth/admin.json).');
+
+  // O app roda em localhost:8080, origem que a edge de produção não autoriza no CORS.
+  test.beforeEach(async ({ page }) => {
+    await autorizarGeoLocalhost(page);
+  });
 
   test('a coordenada escolhida no autocomplete chega ao corpo da cotação', async ({ page }) => {
-    await restoreSession(page, session!);
     await page.goto('/orders');
 
     const pickup = await resolveAddress(page, PICKUP_ADDRESS);
@@ -105,27 +120,37 @@ test.describe('Novo pedido — autocomplete preenche a coordenada da cotação',
 
     await page.getByRole('button', { name: /Novo Pedido/u }).click();
 
+    // UX-117: o formulario virou 4 passos (Remetente, Destinatario, Rota e
+    // veiculo, Extras) e cada "Continuar" so habilita com o passo atual valido.
+    // Passo 1 — Remetente + coleta: digita e escolhe a sugestão real (é ela que carrega a coordenada).
     await page.getByPlaceholder('Nome do remetente').fill('Remetente E2E');
     await page.getByPlaceholder('(11) 99999-9999').first().fill('11999999999');
-    await page.getByPlaceholder('Nome do destinatário').fill('Destinatário E2E');
-    await page.getByPlaceholder('(11) 99999-9999').last().fill('11988888888');
-
-    // Coleta: digita e escolhe a sugestão real (é ela que carrega a coordenada).
+    // A lista traz antes "Ja usados" e "CRM / Cadastro"; a coordenada do
+    // provedor vem do bloco "Mapbox Search Box", o caminho que este teste cobre.
+    const providerOptions = page.locator('div > div:text-is("Mapbox Search Box") ~ button[role="option"]');
     const pickupField = page.getByPlaceholder('Endereço de coleta');
     await pickupField.fill(PICKUP_ADDRESS);
-    const pickupOption = page.getByRole('option').first();
+    const pickupOption = providerOptions.first();
     await expect(pickupOption).toBeVisible({ timeout: 20_000 });
     await pickupOption.click();
     await expect(pickupField).not.toHaveValue(PICKUP_ADDRESS);
+    await page.getByRole('button', { name: 'Continuar', exact: true }).click();
 
-    // Entrega: a coordenada vem do mesmo caminho.
+    // Passo 2 — Destinatário + entrega: a coordenada vem do mesmo caminho.
+    await page.getByPlaceholder('Nome do destinatário').fill('Destinatário E2E');
+    await page.getByPlaceholder('(11) 99999-9999').last().fill('11988888888');
     const deliveryField = page.getByPlaceholder('Endereço de entrega');
     await deliveryField.fill(DELIVERY_ADDRESS);
-    const deliveryOption = page.getByRole('option').first();
+    const deliveryOption = providerOptions.first();
     await expect(deliveryOption).toBeVisible({ timeout: 20_000 });
     await deliveryOption.click();
+    await page.getByRole('button', { name: 'Continuar', exact: true }).click();
 
-    await page.getByRole('button', { name: /Obter Cotação/u }).click();
+    // Passo 3 — Rota e veiculo: Curitiba (BR CWB) + LALAGO ja sao os padroes validos.
+    await page.getByRole('button', { name: 'Continuar', exact: true }).click();
+
+    // Passo 4 — Extras: o botao final cota (texto real "Obter Cotacao", sem acento).
+    await page.getByRole('button', { name: /Obter Cota[cç][aã]o/u }).click();
     await expect.poll(() => captured.length, { timeout: 20_000 }).toBeGreaterThan(0);
 
     const stops = captured.at(-1)?.stops ?? [];

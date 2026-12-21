@@ -4,9 +4,6 @@ import { Plus, X, GripVertical } from 'lucide-react';
 import { Button } from './button';
 import type { LucideIcon } from 'lucide-react';
 
-// Re-export variant FABs from dedicated file
-export { ExtendedFAB, MiniFAB, SpeedDialFAB } from './fab-variants';
-
 interface FABAction {
   icon: LucideIcon;
   label: string;
@@ -101,7 +98,7 @@ function FABBadge({
 function RippleEffect({ isActive }: { isActive: boolean }) {
   if (!isActive) return null;
   return (
-    <div className="absolute inset-0 rounded-full bg-white/30 animate-ripple" />
+    <div className="absolute inset-0 rounded-full bg-foreground/30 animate-ripple" />
   );
 }
 
@@ -266,7 +263,7 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
         >
           {draggable && !isOpen && (
             <div className="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 hover:opacity-100">
-              <GripVertical className="w-4 h-4 text-muted-foreground" />
+              <GripVertical aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
             </div>
           )}
 
@@ -336,7 +333,7 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
                           title={action.tooltip}
                         >
                           <Icon className="w-5 h-5 relative z-10" />
-                          <div className="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-500" />
+                          <div className="absolute inset-0 bg-foreground/20 -translate-x-full group-hover:translate-x-full transition-transform duration-500" />
                         </Button>
                         {action.badge && action.badge > 0 && (
                           <FABBadge
@@ -372,7 +369,7 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
               )}
             >
               <div className={cn('transition-transform duration-300', isOpen && 'rotate-45')}>
-                {isOpen ? <X className={sizes.icon} /> : <Plus className={sizes.icon} />}
+                {isOpen ? <X aria-hidden="true" className={sizes.icon} /> : <Plus aria-hidden="true" className={sizes.icon} />}
               </div>
               <RippleEffect isActive={showRipple} />
             </Button>

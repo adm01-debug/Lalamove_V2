@@ -1,6 +1,7 @@
 import { assertEquals, assert } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { isWhatsAppGroupJid } from "../phone.ts";
 import {
+  API_VERSION,
   createZappChannel,
   normalizeZappDestination,
   normalizeZappNumber,
@@ -31,6 +32,9 @@ Deno.test("zapp: envia POST com Bearer, número só com dígitos e corpo JSON", 
   const headers = captured.init!.headers as Record<string, string>;
   assertEquals(headers.Authorization, "Bearer key-123");
   assertEquals(headers["Content-Type"], "application/json");
+  // Etapa 18: a versão do contrato vai no mesmo request da autenticação.
+  assertEquals(headers["X-Api-Version"], API_VERSION);
+  assertEquals(API_VERSION, "1");
   assertEquals(JSON.parse(String(captured.init!.body)), {
     number: "5541999998888",
     text: "Olá",
@@ -420,6 +424,8 @@ Deno.test("porta unica: colaborador sai por e-mail com audience collaborator", a
   assertEquals(captured.url, "https://zapp.supabase.co/functions/v1/external-send-message");
   const headers = captured.init!.headers as Record<string, string>;
   assertEquals(headers["x-cron-secret"], "s".repeat(16));
+  // Etapa 18: a porta única carrega a mesma versão do contrato.
+  assertEquals(headers["X-Api-Version"], API_VERSION);
   assertEquals(JSON.parse(String(captured.init!.body)), {
     action: "send",
     project: "lalamove",
@@ -601,4 +607,212 @@ Deno.test("porta unica: sem ZAPP_EXTERNAL_SEND_URL/SECRET o canal segue no trans
   await channel!.sendText("5541999998888", "x");
 
   assertEquals(captured.url, "https://zapp.example.com/messages/send-text");
+});
+
+Deno.test("etapa 42: sendLocation envia lat/lng, nome, endereco e correlacao", async () => {
+  const captured: { url?: string; init?: RequestInit } = {};
+  const channel = createZappChannel({
+    apiUrl: "https://zapp.example.com",
+    apiKey: "k",
+    fetchImpl: fakeFetch(202, '{"message_id":"m-1"}', captured),
+  });
+
+  const result = await channel.sendLocation!("5541999998888", {
+    lat: -25.4284,
+    lng: -49.2733,
+    name: "Estoque Promo",
+    address: "Rua X, 100",
+  }, { clientMessageId: "cm-1" });
+
+  assertEquals(result.success, true);
+  assertEquals(result.providerMessageId, "m-1");
+  assertEquals(captured.url, "https://zapp.example.com/messages/send-location");
+  const body = JSON.parse(String(captured.init!.body));
+  assertEquals(body.number, "5541999998888");
+  assertEquals(body.lat, -25.4284);
+  assertEquals(body.lng, -49.2733);
+  assertEquals(body.name, "Estoque Promo");
+  assertEquals(body.address, "Rua X, 100");
+  assertEquals(body.client_message_id, "cm-1");
+});
+
+Deno.test("etapa 42: sendLocation recusa coordenadas fora do limite sem chamar o Zapp", async () => {
+  let chamou = false;
+  const channel = createZappChannel({
+    apiUrl: "https://zapp.example.com",
+    apiKey: "k",
+    fetchImpl: (() => { chamou = true; return Promise.resolve(new Response("{}", { status: 202 })); }) as typeof fetch,
+  });
+
+  const fora = await channel.sendLocation!("5541999998888", { lat: 91, lng: 0 });
+  const nan = await channel.sendLocation!("5541999998888", { lat: Number.NaN, lng: 0 });
+
+  assertEquals(fora.success, false);
+  assertEquals(fora.errorCode, "invalid_payload");
+  assertEquals(fora.action, "give_up");
+  assertEquals(nan.success, false);
+  assertEquals(chamou, false);
+});
+
+Deno.test("etapa 43: sendContact envia nome, telefone e empresa", async () => {
+  const captured: { url?: string; init?: RequestInit } = {};
+  const channel = createZappChannel({
+    apiUrl: "https://zapp.example.com",
+    apiKey: "k",
+    fetchImpl: fakeFetch(202, "{}", captured),
+  });
+
+  const result = await channel.sendContact!("5541999998888", {
+    name: "Maria",
+    phone: "+5541988887777",
+    company: "Promo",
+  });
+
+  assertEquals(result.success, true);
+  assertEquals(captured.url, "https://zapp.example.com/messages/send-contact");
+  assertEquals(JSON.parse(String(captured.init!.body)), {
+    number: "5541999998888",
+    name: "Maria",
+    phone: "+5541988887777",
+    company: "Promo",
+  });
+});
+
+Deno.test("etapa 43: sendContact recusa contato sem nome ou telefone", async () => {
+  const channel = createZappChannel({
+    apiUrl: "https://zapp.example.com",
+    apiKey: "k",
+    fetchImpl: fakeFetch(202, "{}"),
+  });
+
+  const semNome = await channel.sendContact!("5541999998888", { name: "  ", phone: "5541988887777" });
+  const semTelefone = await channel.sendContact!("5541999998888", { name: "Maria", phone: "" });
+
+  assertEquals(semNome.errorCode, "invalid_payload");
+  assertEquals(semTelefone.errorCode, "invalid_payload");
+});
+
+Deno.test("etapa 44: sendChoice envia pergunta e mapa digitado", async () => {
+  const captured: { url?: string; init?: RequestInit } = {};
+  const channel = createZappChannel({
+    apiUrl: "https://zapp.example.com",
+    apiKey: "k",
+    fetchImpl: fakeFetch(202, "{}", captured),
+  });
+
+  const result = await channel.sendChoice!("5541999998888", "Ja coletou? Responda 1 ou 2.", [
+    { id: "coletado", digit: "1", label: "Sim, coletei" },
+    { id: "problema", digit: "2", label: "Tive um problema" },
+  ]);
+
+  assertEquals(result.success, true);
+  assertEquals(captured.url, "https://zapp.example.com/messages/send-choice");
+  const body = JSON.parse(String(captured.init!.body));
+  assertEquals(body.text, "Ja coletou? Responda 1 ou 2.");
+  assertEquals(body.choices, [
+    { id: "coletado", digit: "1", label: "Sim, coletei" },
+    { id: "problema", digit: "2", label: "Tive um problema" },
+  ]);
+});
+
+Deno.test("etapa 44: sendChoice recusa menos de 2 opcoes e digito repetido", async () => {
+  let chamou = false;
+  const channel = createZappChannel({
+    apiUrl: "https://zapp.example.com",
+    apiKey: "k",
+    fetchImpl: (() => { chamou = true; return Promise.resolve(new Response("{}", { status: 202 })); }) as typeof fetch,
+  });
+
+  const uma = await channel.sendChoice!("5541999998888", "?", [{ id: "a", digit: "1", label: "A" }]);
+  const repetido = await channel.sendChoice!("5541999998888", "?", [
+    { id: "a", digit: "1", label: "A" },
+    { id: "b", digit: "1", label: "B" },
+  ]);
+  const digitoInvalido = await channel.sendChoice!("5541999998888", "?", [
+    { id: "a", digit: "1", label: "A" },
+    { id: "b", digit: "123", label: "B" },
+  ]);
+
+  assertEquals(uma.errorCode, "invalid_payload");
+  assertEquals(repetido.errorCode, "invalid_payload");
+  assertEquals(digitoInvalido.errorCode, "invalid_payload");
+  assertEquals(chamou, false);
+});
+
+Deno.test("etapa 50: getMessage le o estado da mensagem com Bearer e versao", async () => {
+  const captured: { url?: string; init?: RequestInit } = {};
+  const channel = createZappChannel({
+    apiUrl: "https://zapp.example.com",
+    apiKey: "k",
+    fetchImpl: fakeFetch(200, '{"message_id":"m-9","status":"delivered","sequence":3,"occurred_at":"2026-12-19T12:00:00Z"}', captured),
+  });
+
+  const result = await channel.getMessage!("m/9");
+
+  assertEquals(result.success, true);
+  assertEquals(captured.url, "https://zapp.example.com/messages/m%2F9");
+  const headers = captured.init!.headers as Record<string, string>;
+  assertEquals(captured.init!.method, "GET");
+  assertEquals(headers.Authorization, "Bearer k");
+  assertEquals(headers["X-Api-Version"], API_VERSION);
+  assertEquals(result.data, {
+    messageId: "m-9",
+    status: "delivered",
+    sequence: 3,
+    occurredAt: "2026-12-19T12:00:00Z",
+  });
+});
+
+Deno.test("etapa 50: getMessage recusa resposta sem status", async () => {
+  const channel = createZappChannel({
+    apiUrl: "https://zapp.example.com",
+    apiKey: "k",
+    fetchImpl: fakeFetch(200, '{"message_id":"m-9"}'),
+  });
+
+  const result = await channel.getMessage!("m-9");
+
+  assertEquals(result.success, false);
+  assertEquals(result.errorCode, "provider_rejected");
+});
+
+Deno.test("etapa 50: health devolve conexao e fila pendente", async () => {
+  const captured: { url?: string; init?: RequestInit } = {};
+  const channel = createZappChannel({
+    apiUrl: "https://zapp.example.com",
+    apiKey: "k",
+    fetchImpl: fakeFetch(200, '{"connection":"connected","pending":4,"provider":"evolution"}', captured),
+  });
+
+  const result = await channel.health!();
+
+  assertEquals(result.success, true);
+  assertEquals(captured.url, "https://zapp.example.com/health");
+  assertEquals(result.data, { connection: "connected", pending: 4, provider: "evolution" });
+});
+
+Deno.test("porta unica: localizacao, contato, escolha e leitura nao caem no transporte direto", async () => {
+  let chamou = false;
+  const channel = createZappChannel({
+    apiUrl: "https://zapp.example.com",
+    apiKey: "k",
+    externalSend: { url: "https://zapp.example.com/functions/v1/external-send-message", secret: "s" },
+    fetchImpl: (() => { chamou = true; return Promise.resolve(new Response("{}", { status: 200 })); }) as typeof fetch,
+  });
+
+  const local = await channel.sendLocation!("5541999998888", { lat: -25.4, lng: -49.2 });
+  const contato = await channel.sendContact!("5541999998888", { name: "Maria", phone: "5541988887777" });
+  const escolha = await channel.sendChoice!("5541999998888", "?", [
+    { id: "a", digit: "1", label: "A" },
+    { id: "b", digit: "2", label: "B" },
+  ]);
+  const leitura = await channel.getMessage!("m-1");
+  const saude = await channel.health!();
+
+  for (const r of [local, contato, escolha, leitura, saude]) {
+    assertEquals(r.success, false);
+    assertEquals(r.errorCode, "unsupported_by_port");
+    assertEquals(r.action, "alert");
+  }
+  assertEquals(chamou, false);
 });

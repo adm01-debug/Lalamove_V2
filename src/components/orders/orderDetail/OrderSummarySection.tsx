@@ -7,13 +7,13 @@ export function OrderSummarySection({ order }: { order: Order }) {
       {/* Customer Info */}
       <div className="glass-card p-4 rounded-lg">
         <h3 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
-          <User className="w-4 h-4" />
+          <User aria-hidden="true" className="w-4 h-4" />
           Cliente
         </h3>
         <p className="font-medium text-foreground">{order.customerName}</p>
         {order.customerPhone && (
           <div className="flex items-center gap-2 mt-2 text-sm text-muted-foreground">
-            <Phone className="w-4 h-4" />
+            <Phone aria-hidden="true" className="w-4 h-4" />
             {order.customerPhone}
           </div>
         )}
@@ -22,7 +22,7 @@ export function OrderSummarySection({ order }: { order: Order }) {
       {/* Addresses */}
       <div className="glass-card p-4 rounded-lg">
         <h3 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
-          <MapPin className="w-4 h-4" />
+          <MapPin aria-hidden="true" className="w-4 h-4" />
           Endereços
         </h3>
         <div className="space-y-4">

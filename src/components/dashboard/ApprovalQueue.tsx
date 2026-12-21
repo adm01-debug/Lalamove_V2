@@ -70,7 +70,7 @@ function ApprovalCard({
             />
           ) : (
             <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center">
-              <User className="w-6 h-6 text-muted-foreground" />
+              <User aria-hidden="true" className="w-6 h-6 text-muted-foreground" />
             </div>
           )}
           {/* Risk Score Badge */}
@@ -99,7 +99,7 @@ function ApprovalCard({
           <div className="space-y-1">
             {approval.riskFactors.slice(0, 2).map((factor) => (
               <div key={factor} className="flex items-center gap-2 text-xs text-muted-foreground">
-                <AlertTriangle className="w-3 h-3 text-warning" />
+                <AlertTriangle aria-hidden="true" className="w-3 h-3 text-warning" />
                 <span>{factor}</span>
               </div>
             ))}
@@ -133,7 +133,7 @@ function ApprovalCard({
                 className="text-destructive hover:text-destructive hover:bg-destructive/10"
                 onClick={onReject}
               >
-                <X className="w-4 h-4 mr-1" />
+                <X aria-hidden="true" className="w-4 h-4 mr-1" />
                 Rejeitar
               </Button>
               <Button 
@@ -141,7 +141,7 @@ function ApprovalCard({
                 size="sm"
                 onClick={onApprove}
               >
-                <Check className="w-4 h-4 mr-1" />
+                <Check aria-hidden="true" className="w-4 h-4 mr-1" />
                 Aprovar
               </Button>
             </div>
@@ -159,7 +159,7 @@ export function ApprovalQueue({ approvals, onApprove, onReject }: ApprovalQueueP
     return (
       <div className="glass-card rounded-xl p-8 text-center">
         <div className="w-12 h-12 rounded-full bg-success/20 mx-auto mb-4 flex items-center justify-center">
-          <Check className="w-6 h-6 text-success" />
+          <Check aria-hidden="true" className="w-6 h-6 text-success" />
         </div>
         <h3 className="font-semibold text-foreground mb-2">Nenhuma aprovação pendente</h3>
         <p className="text-sm text-muted-foreground">Todas as solicitações foram processadas</p>
@@ -171,13 +171,13 @@ export function ApprovalQueue({ approvals, onApprove, onReject }: ApprovalQueueP
     <div className="glass-card rounded-xl overflow-hidden">
       <div className="p-4 border-b border-border flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <AlertTriangle className="w-5 h-5 text-warning" />
+          <AlertTriangle aria-hidden="true" className="w-5 h-5 text-warning" />
           <h3 className="font-semibold text-foreground">Fila de Aprovação</h3>
         </div>
         <div className="flex items-center gap-2">
           {isMobile && (
             <Badge variant="outline" className="text-xs gap-1">
-              <Hand className="w-3 h-3" />
+              <Hand aria-hidden="true" className="w-3 h-3" />
               Deslize
             </Badge>
           )}
@@ -196,7 +196,7 @@ export function ApprovalQueue({ approvals, onApprove, onReject }: ApprovalQueueP
                     createSwipeAction(
                       'approve',
                       'Aprovar',
-                      <Check className="w-5 h-5" />,
+                      <Check aria-hidden="true" className="w-5 h-5" />,
                       'success',
                       () => onApprove?.(approval)
                     ),
@@ -205,7 +205,7 @@ export function ApprovalQueue({ approvals, onApprove, onReject }: ApprovalQueueP
                     createSwipeAction(
                       'reject',
                       'Rejeitar',
-                      <X className="w-5 h-5" />,
+                      <X aria-hidden="true" className="w-5 h-5" />,
                       'destructive',
                       () => onReject?.(approval)
                     ),

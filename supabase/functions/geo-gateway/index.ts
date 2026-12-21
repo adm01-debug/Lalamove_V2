@@ -4,7 +4,7 @@
 // aplica rate guard local. O front e as outras edges chamam só esta função — nunca o provedor direto.
 // Plano: claude/mapbox-x-lalamove-v2-plano-100-etapas-2026-11-21.md (Bloco 2) · verify_jwt=true (config.toml)
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { corsFor } from "../_shared/cors.ts";
 import { logger } from "../_shared/logger.ts";
 import {
@@ -34,7 +34,7 @@ const db = createClient(SUPABASE_URL, SERVICE_ROLE, { auth: { persistSession: fa
 
 const ACTION_FUNCTION: Record<string, GeoFunction> = {
   "autocomplete": "autocomplete", "place-details": "autocomplete", "geocode": "geocode", "geocode-batch": "geocode", "reverse": "reverse",
-  "route": "route", "matrix": "matrix", "static": "static", "snap": "snap", "validate": "validate",
+  "route": "route", "matrix": "matrix", "static": "static", "snap": "snap",
   "isochrone": "isochrone", "optimization": "optimization", "tilequery": "tilequery", "count-map-load": "tiles",
 };
 
@@ -56,14 +56,12 @@ const GOOGLE_RATE_LIMITS: Record<string, number> = {
   "routes_compute_routes": 300,
   "routes_matrix": 60,
   "static_maps": 600,
-  "address_validation": 300,
 };
 
 /** Função geo → chave de rate limit do Google (`GOOGLE_RATE_LIMITS`). */
 const GOOGLE_RATE_API: Partial<Record<GeoFunction, string>> = {
   autocomplete: "places_autocomplete", geocode: "geocoding", reverse: "geocoding",
   route: "routes_compute_routes", matrix: "routes_matrix", static: "static_maps",
-  validate: "address_validation",
 };
 
 // Defaults da decisão D6 — usados só se geo_settings ainda não existir (migration #118 não aplicada).
@@ -149,9 +147,6 @@ async function runProvider(
     case "snap":
       if (!provider.snap) throw new GeoProviderError("GEO_NOT_SUPPORTED", `snap não disponível em ${name}`, 501);
       return await provider.snap(body);
-    case "validate":
-      if (!provider.validate) throw new GeoProviderError("GEO_NOT_SUPPORTED", `validate não disponível em ${name}`, 501);
-      return await provider.validate(body);
     case "isochrone": case "optimization": case "tilequery":
       if (!provider.raw) throw new GeoProviderError("GEO_NOT_SUPPORTED", `${action} não disponível em ${name}`, 501);
       return await provider.raw(action, body);
@@ -246,7 +241,7 @@ Deno.serve(async (req) => {
         implemented: true,
         budget: resolver.budgetOf(p) ?? null,
       }));
-      const settings = (["tiles", "autocomplete", "geocode", "reverse", "route", "matrix", "static", "snap", "validate", "isochrone", "optimization", "tilequery"] as GeoFunction[])
+      const settings = (["tiles", "autocomplete", "geocode", "reverse", "route", "matrix", "static", "snap", "isochrone", "optimization", "tilequery"] as GeoFunction[])
         // `function` vem depois do spread: a linha do registry pode trazer a propria
         // chave e sobrescreveria o nome da funcao sendo listada.
         .map((fn) => ({ ...(resolver.setting(fn) ?? { provider: "off", fallback_provider: null, config: {} }), function: fn }));

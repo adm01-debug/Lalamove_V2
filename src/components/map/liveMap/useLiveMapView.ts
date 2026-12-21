@@ -69,7 +69,6 @@ export function useLiveMapView({ state, vehicleFilter, statusFilter }: UseLiveMa
   );
 
   const stoppedSince = selectedId ? stoppedAlerts.get(selectedId) : undefined;
-  // eslint-disable-next-line react-hooks/purity
   const stoppedSeconds = stoppedSince ? Math.floor((Date.now() - stoppedSince) / 1000) : 0;
 
   const vehicleCounts = useMemo(

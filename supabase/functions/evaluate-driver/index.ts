@@ -1,8 +1,8 @@
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { logger } from "../_shared/logger.ts";
-import { resolveContractVersion, parseJsonBody, validateContract, errorResponse } from "../_shared/contract.ts";
+import { jsonResponse, resolveContractVersion, parseJsonBody, validateContract, errorResponse } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
@@ -14,6 +14,7 @@ import { calculateRiskAnalysis, type RiskAnalysis, type RiskFactor } from "./ris
 import { destinoDaAvaliacao, prioridadeDaFila } from "./fila.ts";
 import { evaluateCondition, type CondicaoDeRegra } from "./condicao.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { despacharAlerta } from "../_shared/despacho-alerta.ts";
 
 // ============= TYPES =============
 
@@ -249,10 +250,7 @@ serve(async (req) => {
           });
           if (erroLog) console.warn('[network-guard] nao registrou rate_limit_logs', erroLog.message);
         }
-        return new Response(
-          JSON.stringify({ error: 'NETWORK_ACCESS_DENIED', message: mensagemDeRecusa(acesso) }),
-          { status: 403, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
-        );
+        return jsonResponse({ error: 'NETWORK_ACCESS_DENIED', message: mensagemDeRecusa(acesso) }, 403, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
       }
     }
 
@@ -302,10 +300,7 @@ serve(async (req) => {
 
     if (driverError) {
       logger.error('[evaluate-driver] Error fetching driver:', driverError);
-      return new Response(
-        JSON.stringify({ error: 'Erro ao buscar motorista', details: driverError }),
-        { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse({ error: 'Erro ao buscar motorista', details: driverError }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // If driver doesn't exist, create a new one
@@ -332,10 +327,7 @@ serve(async (req) => {
 
       if (createError) {
         logger.error('[evaluate-driver] Error creating driver:', createError);
-        return new Response(
-          JSON.stringify({ error: 'Erro ao criar motorista', details: createError }),
-          { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-        );
+        return jsonResponse({ error: 'Erro ao criar motorista', details: createError }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
       }
       
       evaluatedDriver = newDriver as Driver;
@@ -360,26 +352,36 @@ serve(async (req) => {
       };
 
       // Create alert
-      const { error: blacklistAlertError } = await supabase.from('alerts').insert({
+      const msgBlacklist = `Motorista ${evaluatedDriver.name} está na blacklist e foi bloqueado automaticamente.`;
+      const { data: alertaBlacklist, error: blacklistAlertError } = await supabase.from('alerts').insert({
         type: 'DRIVER_BLOCKED',
         severity: 'CRITICAL',
         title: 'Motorista Bloqueado Detectado',
-        message: `Motorista ${evaluatedDriver.name} está na blacklist e foi bloqueado automaticamente.`,
+        message: msgBlacklist,
         driver_id: driverId,
         order_id: orderId || null,
-      });
+      }).select('id').maybeSingle();
 
       if (blacklistAlertError) {
         logger.error('[evaluate-driver] Falha ao registrar alerta de blacklist:', blacklistAlertError);
+      } else if (alertaBlacklist?.id) {
+        // Item 846: o alerta so existia no painel; com canal ativo ele tambem sai.
+        const despacho = await despacharAlerta(supabase, {
+          id: alertaBlacklist.id,
+          type: 'DRIVER_BLOCKED',
+          severity: 'CRITICAL',
+          title: 'Motorista Bloqueado Detectado',
+          message: msgBlacklist,
+          driver_id: driverId,
+          order_id: orderId || null,
+        });
+        if (!despacho.despachado) logger.log(`[evaluate-driver] blacklist: ${despacho.motivo}`);
       }
 
       // Save evaluation
       await saveEvaluation(supabase, driverId, orderId, triggeredBy, result, { totalDeliveries: 0, completedDeliveries: 0, failedDeliveries: 0, cancelledDeliveries: 0, successRate: 0, failureRate: 0, incidentCount: 0, avgDelayMinutes: 0 }, 0);
 
-      return new Response(
-        JSON.stringify(result),
-        { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse(result, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // Check whitelist - auto approve
@@ -400,10 +402,7 @@ serve(async (req) => {
       // Save evaluation
       await saveEvaluation(supabase, driverId, orderId, triggeredBy, result, calculateStatsFromDriver(evaluatedDriver), 0);
 
-      return new Response(
-        JSON.stringify(result),
-        { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse(result, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // Fetch recent orders for this driver
@@ -540,18 +539,31 @@ serve(async (req) => {
         .update({ status: 'BLOCKED' })
         .eq('id', driverId);
 
-      const { error: blockedAlertError } = await supabase.from('alerts').insert({
+      const msgBloqueio = `Motorista ${evaluatedDriver.name} foi bloqueado devido a risco crítico (score: ${result.riskScore.toFixed(1)}).`;
+      const { data: alertaBloqueio, error: blockedAlertError } = await supabase.from('alerts').insert({
         type: 'DRIVER_BLOCKED',
         severity: 'CRITICAL',
         title: 'Motorista Bloqueado Automaticamente',
-        message: `Motorista ${evaluatedDriver.name} foi bloqueado devido a risco crítico (score: ${result.riskScore.toFixed(1)}).`,
+        message: msgBloqueio,
         driver_id: driverId,
         order_id: orderId || null,
         metadata: { riskFactors: result.riskFactors, riskReasons: result.riskReasons }
-      });
+      }).select('id').maybeSingle();
 
       if (blockedAlertError) {
         logger.error('[evaluate-driver] Falha ao registrar alerta de bloqueio:', blockedAlertError);
+      } else if (alertaBloqueio?.id) {
+        const despacho = await despacharAlerta(supabase, {
+          id: alertaBloqueio.id,
+          type: 'DRIVER_BLOCKED',
+          severity: 'CRITICAL',
+          title: 'Motorista Bloqueado Automaticamente',
+          message: msgBloqueio,
+          driver_id: driverId,
+          order_id: orderId || null,
+          metadata: { riskFactors: result.riskFactors, riskReasons: result.riskReasons },
+        });
+        if (!despacho.despachado) logger.log(`[evaluate-driver] bloqueio: ${despacho.motivo}`);
       }
     } else if (destinoDaAvaliacao(result) === "FILA_MANUAL") {
       // Item F-9: a reavaliacao disparada por incidente chega sem pedido
@@ -591,35 +603,42 @@ serve(async (req) => {
       if (!queueError && (filaCriada?.length ?? 0) === 0) {
         logger.log('[evaluate-driver] Aprovação já estava pendente para este motorista/pedido; alerta não repetido');
       } else {
-        const { error: approvalAlertError } = await supabase.from('alerts').insert({
+        const msgAprovacao = `Motorista ${evaluatedDriver.name} (Score: ${result.riskScore.toFixed(1)}) requer aprovação manual.`;
+        const { data: alertaAprovacao, error: approvalAlertError } = await supabase.from('alerts').insert({
           type: 'APPROVAL_REQUIRED',
           severity: 'WARNING',
           title: 'Aprovação Manual Necessária',
-          message: `Motorista ${evaluatedDriver.name} (Score: ${result.riskScore.toFixed(1)}) requer aprovação manual.`,
+          message: msgAprovacao,
           driver_id: driverId,
           order_id: orderId,
           metadata: { riskFactors: result.riskFactors, riskReasons: result.riskReasons }
-        });
+        }).select('id').maybeSingle();
 
         if (approvalAlertError) {
           logger.error('[evaluate-driver] Falha ao registrar alerta de aprovação:', approvalAlertError);
+        } else if (alertaAprovacao?.id) {
+          const despacho = await despacharAlerta(supabase, {
+            id: alertaAprovacao.id,
+            type: 'APPROVAL_REQUIRED',
+            severity: 'WARNING',
+            title: 'Aprovação Manual Necessária',
+            message: msgAprovacao,
+            driver_id: driverId,
+            order_id: orderId,
+            metadata: { riskFactors: result.riskFactors, riskReasons: result.riskReasons },
+          });
+          if (!despacho.despachado) logger.log(`[evaluate-driver] aprovação: ${despacho.motivo}`);
         }
       }
     }
 
     logger.log(`[evaluate-driver] Evaluation complete: approved=${result.approved}, requiresManual=${result.requiresManualApproval}, blocked=${result.autoBlocked}`);
 
-    return new Response(
-      JSON.stringify(result),
-      { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
+    return jsonResponse(result, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
 
   } catch (error: unknown) {
     logger.error('[evaluate-driver] Error:', error);
-    return new Response(
-      JSON.stringify({ error: 'Internal server error' }),
-      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
+    return jsonResponse({ error: 'Internal server error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
   }
 });
 

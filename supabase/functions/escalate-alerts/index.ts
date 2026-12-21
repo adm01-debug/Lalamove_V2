@@ -1,7 +1,8 @@
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { logger } from "../_shared/logger.ts";
 import {
+  jsonResponse,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -69,10 +70,7 @@ serve(async (req) => {
     const { data, error } = await supabase.rpc("get_pending_escalations");
     if (error) {
       logger.error("[Escalate] Failed to load pending escalations:", error);
-      return new Response(
-        JSON.stringify({ error: "Failed to load pending escalations" }),
-        { status: 500, headers: { ...corsFor(req), "Content-Type": "application/json" } },
-      );
+      return jsonResponse({ error: "Failed to load pending escalations" }, 500, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
     }
 
     // Etapa 237: uma linha por alerta, nao uma por configuracao do tipo.
@@ -103,15 +101,9 @@ serve(async (req) => {
     const escalated = results.filter((r) => r.escalated).length;
     logger.log(`[Escalate] Done: ${escalated}/${pending.length} escalated`);
 
-    return new Response(
-      JSON.stringify({ success: true, pending: pending.length, escalated, results }),
-      { headers: { ...corsFor(req), "Content-Type": "application/json" } },
-    );
+    return jsonResponse({ success: true, pending: pending.length, escalated, results }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
   } catch (error: unknown) {
     logger.error("[Escalate] Internal error:", error);
-    return new Response(
-      JSON.stringify({ error: "Internal server error" }),
-      { status: 500, headers: { ...corsFor(req), "Content-Type": "application/json" } },
-    );
+    return jsonResponse({ error: "Internal server error" }, 500, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
   }
 });

@@ -1,5 +1,6 @@
-import { Sun, Moon, Monitor, Check, Sparkles, Menu } from 'lucide-react';
-import { useLocation } from 'react-router-dom';
+import { useContext } from 'react';
+import { QueryClientContext, useIsFetching, useIsMutating } from '@tanstack/react-query';
+import { Sun, Moon, Monitor, Check, Menu, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTheme, ThemeMode } from '@/hooks/useTheme';
 import { SmartBreadcrumbs, MobileBreadcrumbs } from '@/components/ui/smart-breadcrumbs';
@@ -14,6 +15,30 @@ import {
 import { HeaderSearch } from './HeaderSearch';
 import { HeaderNotifications } from './HeaderNotifications';
 import { HeaderUser } from './HeaderUser';
+import { useHeaderActionsLista } from './header-actions-contexto';
+import { useIsTablet } from '@/hooks/use-mobile';
+
+/**
+ * UX-072: indicador proprio de dados em atualizacao (buscas e gravacoes em
+ * segundo plano), separado do indicador de navegacao entre telas.
+ */
+function IndicadorDadosAtualizando() {
+  const buscando = useIsFetching();
+  const gravando = useIsMutating();
+  if (buscando + gravando === 0) return null;
+  return (
+    <span
+      role="status"
+      aria-live="polite"
+      data-testid="indicador-dados-atualizando"
+      title="Atualizando dados em segundo plano"
+      className="inline-flex items-center gap-1.5 rounded-lg border border-border/40 bg-secondary/40 px-2 py-1 text-xs font-medium text-muted-foreground shrink-0"
+    >
+      <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+      <span className="hidden sm:inline">Atualizando…</span>
+    </span>
+  );
+}
 
 interface HeaderProps {
   title: string;
@@ -28,8 +53,12 @@ const themeOptions: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
 ];
 
 export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
-  const location = useLocation();
   const { mode, setMode, isDark } = useTheme();
+  const queryClient = useContext(QueryClientContext);
+  const acoesDaPagina = useHeaderActionsLista();
+  // Decisao 2.4 do plano de navegacao (etapa 185): no tablet (768–1023px) a
+  // trilha e a compacta (pai + atual), sem Home nem atalhos.
+  const isTablet = useIsTablet();
 
   return (
     <header className="relative flex flex-col border-b border-border/50 bg-background/60 backdrop-blur-xl safe-area-top sticky top-0 z-50">
@@ -37,38 +66,36 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
       
       {/* Main header content */}
-      <div className="flex items-center justify-between min-h-14 md:min-h-16 py-1 px-3 md:px-6 gap-2">
+      <div className="flex items-center justify-between min-h-[var(--header-h)] py-1 px-3 md:px-6 gap-2">
         {/* Left section: Menu + Title */}
         <div className="flex items-center gap-2 md:gap-3 min-w-0 flex-1">
-          {/* Mobile menu button */}
-          {onMenuClick && (
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={onMenuClick}
-              className="md:hidden h-10 w-10 shrink-0"
-              aria-label="Abrir menu"
-            >
-              <Menu className="w-5 h-5" />
-            </Button>
-          )}
-
           {/* Back Button & Title Section */}
           <div className="flex items-center gap-2 md:gap-4 min-w-0">
-            <BackButton variant="ghost" size="icon" className="h-10 w-10" />
+            <BackButton variant="ghost" size="icon" className="h-11 w-11 md:h-10 md:w-10" />
+
+            {/* Mobile menu button */}
+            {onMenuClick && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={onMenuClick}
+                className="md:hidden h-11 w-11 shrink-0"
+                aria-label="Abrir menu"
+              >
+                <Menu aria-hidden="true" className="w-5 h-5" />
+              </Button>
+            )}
           <div className="flex items-center gap-2 md:gap-3 min-w-0 animate-fade-in">
-            <div className="hidden sm:flex w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 via-accent/20 to-info/20 items-center justify-center border border-primary/20 shadow-lg shadow-primary/5 shrink-0">
-              <Sparkles className="w-5 h-5 text-primary" />
-            </div>
-            <div className="min-w-0">
+            {/* UX-089: sem ícone decorativo ao lado do título */}
+            <div className="min-w-[12rem] max-w-[45%] md:max-w-[40%] 2xl:max-w-[35%]">
               <h1
                 data-titulo-da-rota
                 tabIndex={-1}
-                className="outline-none text-base md:text-xl font-bold bg-gradient-to-r from-foreground via-foreground to-muted-foreground bg-clip-text text-transparent truncate">
+                className="outline-none text-base md:text-xl font-bold text-foreground break-words leading-tight">
                 {title}
               </h1>
               {subtitle && (
-                <p title={subtitle} className="text-xs md:text-sm text-muted-foreground truncate hidden sm:block">{subtitle}</p>
+                <p title={subtitle} className="text-xs md:text-sm text-muted-foreground break-words leading-tight hidden sm:block">{subtitle}</p>
               )}
             </div>
             </div>
@@ -86,11 +113,11 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
               >
                 <div key={mode} className="animate-scale-in">
                     {mode === 'auto' ? (
-                      <Monitor className="w-5 h-5 text-muted-foreground" />
+                      <Monitor aria-hidden="true" className="w-5 h-5 text-muted-foreground" />
                     ) : isDark ? (
-                      <Moon className="w-5 h-5 text-info" />
+                      <Moon aria-hidden="true" className="w-5 h-5 text-info" />
                     ) : (
-                      <Sun className="w-5 h-5 text-warning" />
+                      <Sun aria-hidden="true" className="w-5 h-5 text-warning" />
                     )}
                 </div>
               </Button>
@@ -107,20 +134,46 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
                     <span>{option.label}</span>
                   </div>
                   {mode === option.value && (
-                    <Check className="w-4 h-4 text-primary" />
+                    <Check aria-hidden="true" className="w-4 h-4 text-primary" />
                   )}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
 
-          {/* Language Selector - Desktop only */}
-          <div className="hidden md:block">
+          {/* Language Selector - compacto em tablet, completo em desktop largo */}
+          <div className="hidden md:block min-[1700px]:hidden">
+            <LanguageSelector variant="compact" />
+          </div>
+          <div className="hidden min-[1700px]:block">
             <LanguageSelector />
           </div>
 
           {/* Right section: Actions */}
           <div className="flex items-center gap-1.5 md:gap-3 shrink-0">
+            {queryClient ? <IndicadorDadosAtualizando /> : null}
+            {acoesDaPagina.length > 0 ? (
+              <div className="flex items-center gap-1.5" data-testid="header-acoes-da-pagina">
+                {acoesDaPagina.map((acao, indice) => {
+                  const Icone = acao.icon;
+                  return (
+                    <Button
+                      key={`${acao.label}-${indice}`}
+                      variant={acao.variant ?? 'default'}
+                      size="sm"
+                      className="px-2.5 sm:px-4"
+                      onClick={acao.onClick}
+                      disabled={acao.disabled}
+                      carregando={acao.carregando}
+                      aria-label={acao.ariaLabel ?? acao.label}
+                    >
+                      {Icone ? <Icone className="w-4 h-4" aria-hidden="true" /> : null}
+                      <span className="hidden sm:inline">{acao.label}</span>
+                    </Button>
+                  );
+                })}
+              </div>
+            ) : null}
             <HeaderSearch />
 
             <HeaderNotifications />
@@ -129,17 +182,15 @@ export function Header({ title, subtitle, onMenuClick }: HeaderProps) {
           </div>
         </div>
 
-      {/* Smart Breadcrumbs - Desktop */}
-      <div className="px-3 md:px-6 pb-2 hidden md:block">
-        <SmartBreadcrumbs showQuickActions showFavorites showRecent />
+      {/* Smart Breadcrumbs - Desktop: item 627 reserva a altura mesmo sem trilha para o conteudo nao pular */}
+      <div className="px-3 md:px-6 pb-2 hidden md:block min-h-[32px]">
+        <SmartBreadcrumbs compact={isTablet} showQuickActions showFavorites showRecent />
       </div>
-      
-      {/* Mobile Breadcrumbs - only on deep pages */}
-      {location.pathname !== '/' && location.pathname !== '/dashboard' && (
-        <div className="px-3 pb-2 md:hidden">
-          <MobileBreadcrumbs />
-        </div>
-      )}
+
+      {/* Mobile Breadcrumbs: sempre montado e com altura reservada (item 627) */}
+      <div className="px-3 pb-2 md:hidden min-h-[32px]">
+        <MobileBreadcrumbs />
+      </div>
     </header>
   );
 }

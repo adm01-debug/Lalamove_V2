@@ -28,7 +28,7 @@ export function WaitingTimeCounter({ requestedAt, className }: WaitingTimeCounte
       urgencyClass,
       className
     )}>
-      <Clock className="w-4 h-4" />
+      <Clock aria-hidden="true" className="w-4 h-4" />
       <span>Aguardando há {formatElapsedTimeDetailed(elapsed)}</span>
     </div>
   );

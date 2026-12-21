@@ -36,7 +36,6 @@ export function AuthPage() {
   // Countdown timer for lockout
   useEffect(() => {
     if (!lockoutStatus.isLocked || lockoutStatus.remainingSeconds <= 0) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCountdown(lockoutStatus.remainingSeconds);
     const interval = setInterval(() => {
       setCountdown(prev => Math.max(prev - 1, 0));
@@ -111,7 +110,7 @@ export function AuthPage() {
   if (loading) {
     return (
       <div className="min-h-dvh bg-background flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <Loader2 aria-hidden="true" className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -139,7 +138,7 @@ export function AuthPage() {
 
         <div className="relative z-10 flex items-center gap-3">
           <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ background: 'hsl(199 89% 48% / 0.15)', border: '1px solid hsl(199 89% 48% / 0.3)' }}>
-            <Radar className="w-6 h-6" style={{ color: 'hsl(199 89% 48%)' }} />
+            <Radar aria-hidden="true" className="w-6 h-6" style={{ color: 'hsl(199 89% 48%)' }} />
           </div>
           <div>
             <p className="font-bold text-lg leading-tight">Lalamove Intelligence Hub</p>
@@ -178,7 +177,7 @@ export function AuthPage() {
         {/* Logo */}
         <div className="flex flex-col items-center mb-8">
           <div className="w-16 h-16 rounded-xl bg-primary/20 flex items-center justify-center mb-4">
-            <Truck className="w-8 h-8 text-primary" />
+            <Truck aria-hidden="true" className="w-8 h-8 text-primary" />
           </div>
           <h1 className="text-2xl font-bold text-foreground">Lalamove Intelligence</h1>
           <p className="text-muted-foreground text-sm mt-1">Sistema de gestão de entregas</p>
@@ -194,7 +193,7 @@ export function AuthPage() {
                   {/* Lockout warning */}
                   {lockoutStatus.isLocked && countdown > 0 && (
                     <div className="flex items-center gap-3 p-3 rounded-lg bg-destructive/10 border border-destructive/20 text-destructive">
-                      <ShieldAlert className="h-5 w-5 flex-shrink-0" />
+                      <ShieldAlert aria-hidden="true" className="h-5 w-5 flex-shrink-0" />
                       <div className="text-sm">
                         <p className="font-medium">Conta temporariamente bloqueada</p>
                         <p className="text-xs opacity-80">
@@ -263,7 +262,7 @@ export function AuthPage() {
                   >
                     {isSubmitting ? (
                       <>
-                        <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                        <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin mr-2" />
                         Entrando...
                       </>
                     ) : (

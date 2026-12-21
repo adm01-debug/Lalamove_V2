@@ -1,0 +1,4 @@
+#!/bin/sh
+# Item 76 (SC-9): confere o padrao do assunto do commit (tipo(escopo): assunto).
+RAIZ="$(git rev-parse --show-toplevel)"
+exec node "$RAIZ/scripts/ci/commit-msg-lint.mjs" "$1"

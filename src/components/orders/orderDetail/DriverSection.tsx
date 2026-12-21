@@ -1,12 +1,20 @@
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Phone, User, AlertTriangle, CheckCircle, Loader2, Shield } from 'lucide-react';
+import { Phone, PhoneCall, User, AlertTriangle, CheckCircle, Loader2, Shield, ExternalLink } from 'lucide-react';
 import { RiskScoreGauge } from '@/components/dashboard/RiskScoreGauge';
 import type { Order } from './tipos';
+import { toChamadaUrl } from '@/lib/phone';
 import { useDriverEvaluation } from './useDriverEvaluation';
 
 export function DriverSection({ order, hasDriver }: { order: Order; hasDriver: boolean }) {
   const { evaluateDriver, evaluationResult, handleEvaluateDriver } = useDriverEvaluation(order);
+  // Ligar para o motorista sai pela central do Hello (fila, gravacao, historico)
+  // em vez do celular de quem esta na tela. `null` quando o cadastro nao traz um
+  // telefone brasileiro valido — ai o botao nao aparece.
+  const urlChamada = toChamadaUrl(order.driverPhone, {
+    ref: order.internalOrderId || order.lalamoveId,
+    nome: order.driverName,
+  });
 
   return (
     <>
@@ -15,7 +23,7 @@ export function DriverSection({ order, hasDriver }: { order: Order; hasDriver: b
         <div className="glass-card p-4 rounded-lg">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-              <User className="w-4 h-4" />
+              <User aria-hidden="true" className="w-4 h-4" />
               Motorista
             </h3>
             <Button
@@ -27,12 +35,12 @@ export function DriverSection({ order, hasDriver }: { order: Order; hasDriver: b
             >
               {evaluateDriver.isPending ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />
                   Avaliando...
                 </>
               ) : (
                 <>
-                  <Shield className="w-4 h-4" />
+                  <Shield aria-hidden="true" className="w-4 h-4" />
                   Avaliar Motorista
                 </>
               )}
@@ -50,8 +58,22 @@ export function DriverSection({ order, hasDriver }: { order: Order; hasDriver: b
               <p className="font-medium text-foreground">{order.driverName}</p>
               {order.driverPhone && (
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Phone className="w-3 h-3" />
+                  <Phone aria-hidden="true" className="w-3 h-3" />
                   {order.driverPhone}
+                  {urlChamada && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-6 gap-1 px-2 text-xs"
+                      onClick={() => window.open(urlChamada, '_blank', 'noopener,noreferrer')}
+                      aria-label="Ligar para o motorista pela central - abre em nova aba"
+                    >
+                      <PhoneCall className="w-3 h-3" aria-hidden="true" />
+                      Ligar
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      <span className="sr-only">(abre em nova aba)</span>
+                    </Button>
+                  )}
                 </div>
               )}
             </div>
@@ -66,12 +88,12 @@ export function DriverSection({ order, hasDriver }: { order: Order; hasDriver: b
                   <div className="flex items-center gap-2 mb-2">
                     {evaluationResult.approved ? (
                       <Badge variant="success" className="gap-1">
-                        <CheckCircle className="w-3 h-3" />
+                        <CheckCircle aria-hidden="true" className="w-3 h-3" />
                         Aprovado
                       </Badge>
                     ) : (
                       <Badge variant="destructive" className="gap-1">
-                        <AlertTriangle className="w-3 h-3" />
+                        <AlertTriangle aria-hidden="true" className="w-3 h-3" />
                         Requer Atenção
                       </Badge>
                     )}

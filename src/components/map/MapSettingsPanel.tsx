@@ -102,7 +102,10 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
   const handleReset = () => {
     setConfirmacao({
       titulo: "Resetar configuracoes",
-      descricao: "Deseja resetar para os valores padrao do Guardian?",
+      // UX-130: a consequencia e escrita — quais limites voltam e que o valor
+      // atual e descartado.
+      descricao:
+        "Os três limites deste contexto voltam ao padrão de fábrica: desvio de rota 500 m, parada 15 min e cerca virtual 300 m. O que está definido hoje é descartado.",
       acao: () => {
         resetToDefaults();
         toast.success("Valores Restaurados", {
@@ -115,7 +118,12 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
   const handleResetItem = (item: 'threshold' | 'stop' | 'geofence') => {
     setConfirmacao({
       titulo: "Resetar limite",
-      descricao: "Deseja resetar este item para o padrao?",
+      descricao:
+        item === 'threshold'
+          ? "O limite de desvio de rota volta ao padrão de 500 m. O valor definido hoje é descartado."
+          : item === 'stop'
+            ? "O limite de parada não planejada volta ao padrão de 15 min. O valor definido hoje é descartado."
+            : "O raio da cerca virtual volta ao padrão de 300 m. O valor definido hoje é descartado.",
       acao: () => {
         if (item === 'threshold') setOffRouteThreshold(500);
         if (item === 'stop') setStoppedThreshold(15);
@@ -141,11 +149,11 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
         <div className="p-4 space-y-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Settings className="w-4 h-4 text-primary" />
+              <Settings aria-hidden="true" className="w-4 h-4 text-primary" />
               <span className="text-xs font-black uppercase tracking-widest">Ajustes de Precisão</span>
             </div>
             <Button variant="ghost" size="icon" aria-label="Fechar ajustes" className="h-6 w-6" onClick={onClose}>
-              <X className="w-4 h-4" />
+              <X aria-hidden="true" className="w-4 h-4" />
             </Button>
           </div>
 
@@ -154,14 +162,14 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
               <div className="text-xs font-black uppercase text-primary/60 tracking-tighter">Contexto Ativo</div>
               <div title={activeContext} className="text-xs font-bold truncate uppercase max-w-[150px]">{activeContext}</div>
             </div>
-            {loading && <RefreshCw className="w-3 h-3 animate-spin text-primary" />}
+            {loading && <RefreshCw aria-hidden="true" className="w-3 h-3 animate-spin text-primary" />}
           </div>
 
           <div className="space-y-4">
             <div className="space-y-3">
               <div className="flex justify-between items-center">
                 <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase">
-                  <Ruler className="w-3 h-3" />
+                  <Ruler aria-hidden="true" className="w-3 h-3" />
                   Desvio de Rota (m)
                 </div>
                 <div className="flex items-center gap-2">
@@ -174,7 +182,7 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
                     title="Resetar Desvio"
                     aria-label="Resetar Desvio"
                   >
-                    <RotateCcw className="w-2.5 h-2.5" />
+                    <RotateCcw aria-hidden="true" className="w-2.5 h-2.5" />
                   </Button>
                 </div>
               </div>
@@ -194,7 +202,7 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
             <div className="space-y-3">
               <div className="flex justify-between items-center">
                 <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase">
-                  <Clock className="w-3 h-3" />
+                  <Clock aria-hidden="true" className="w-3 h-3" />
                   Tempo de Parada (min)
                 </div>
                 <div className="flex items-center gap-2">
@@ -207,7 +215,7 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
                     title="Resetar Parada"
                     aria-label="Resetar Parada"
                   >
-                    <RotateCcw className="w-2.5 h-2.5" />
+                    <RotateCcw aria-hidden="true" className="w-2.5 h-2.5" />
                   </Button>
                 </div>
               </div>
@@ -227,7 +235,7 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
             <div className="space-y-3">
               <div className="flex justify-between items-center">
                 <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase">
-                  <ShieldCheck className="w-3 h-3" />
+                  <ShieldCheck aria-hidden="true" className="w-3 h-3" />
                   Raio Geofence Entrega (m)
                 </div>
                 <div className="flex items-center gap-2">
@@ -240,7 +248,7 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
                     title="Resetar Geofence"
                     aria-label="Resetar Geofence"
                   >
-                    <RotateCcw className="w-2.5 h-2.5" />
+                    <RotateCcw aria-hidden="true" className="w-2.5 h-2.5" />
                   </Button>
                 </div>
               </div>
@@ -259,7 +267,7 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
 
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground uppercase">
-                <Settings className="w-3 h-3" />
+                <Settings aria-hidden="true" className="w-3 h-3" />
                 Densidade dos Marcadores
               </div>
               <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Densidade dos marcadores">
@@ -293,7 +301,7 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
               onClick={handleSave}
               disabled={saving || loading}
             >
-              <Save className="w-3 h-3" />
+              <Save aria-hidden="true" className="w-3 h-3" />
               {saving ? 'Salvando...' : 'Salvar no Perfil'}
             </Button>
             <Button 
@@ -303,7 +311,7 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
               disabled={loading}
               title="Recarregar do Servidor"
             >
-              <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} />
+              <RefreshCw aria-hidden="true" className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} />
             </Button>
             <Button 
               variant="outline"
@@ -311,7 +319,7 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
               onClick={handleReset}
               title="Resetar Tudo"
             >
-              <RotateCcw className="w-3 h-3" />
+              <RotateCcw aria-hidden="true" className="w-3 h-3" />
             </Button>
           </div>
 

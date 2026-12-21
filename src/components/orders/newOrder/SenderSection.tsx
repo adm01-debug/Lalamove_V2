@@ -39,7 +39,7 @@ export function SenderSection({
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm font-semibold text-foreground flex items-center gap-1.5">
-          <User className="w-3.5 h-3.5 text-info" />
+          <User aria-hidden="true" className="w-3.5 h-3.5 text-info" />
           Remetente (Coleta)
         </p>
         <ContactPicker
@@ -59,7 +59,7 @@ export function SenderSection({
           />
         </div>
         <div className="space-y-1">
-          <Label htmlFor={`${uid}-phone`} className="text-xs flex items-center gap-1"><Phone className="w-3 h-3" /> Telefone *</Label>
+          <Label htmlFor={`${uid}-phone`} className="text-xs flex items-center gap-1"><Phone aria-hidden="true" className="w-3 h-3" /> Telefone *</Label>
           <Input
             id={`${uid}-phone`}
             placeholder="(11) 99999-9999"
@@ -93,7 +93,7 @@ export function SenderSection({
           />
         </div>
         <div className="space-y-1">
-          <Label htmlFor={`${uid}-contact-phone`} className="text-xs flex items-center gap-1"><Phone className="w-3 h-3" /> Whats dele</Label>
+          <Label htmlFor={`${uid}-contact-phone`} className="text-xs flex items-center gap-1"><Phone aria-hidden="true" className="w-3 h-3" /> Whats dele</Label>
           <Input
             id={`${uid}-contact-phone`}
             placeholder="(11) 99999-9999"
@@ -112,7 +112,7 @@ export function SenderSection({
         </div>
       </div>
       <div className="space-y-1" role="group" aria-labelledby={`${uid}-address`}>
-        <Label id={`${uid}-address`} className="text-xs flex items-center gap-1"><MapPin className="w-3 h-3 text-info" /> Endereço de Coleta *</Label>
+        <Label id={`${uid}-address`} className="text-xs flex items-center gap-1"><MapPin aria-hidden="true" className="w-3 h-3 text-info" /> Endereço de Coleta *</Label>
         <CepQuickFill
           accent="info"
           label="CEP da coleta"

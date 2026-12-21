@@ -1,11 +1,11 @@
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { useTransicaoDeRota } from '@/hooks/useTransicaoDeRota';
+import { ESTADO_VOLTA } from '@/lib/voltaNavegacao';
 import { 
   LayoutDashboard, 
   Package, 
-  Users, 
   Shield, 
   Bell, 
-  Map,
   MoreHorizontal,
   Search,
   X,
@@ -21,11 +21,13 @@ import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/u
 import { usePrefetch } from '@/hooks/usePrefetch';
 import { usePermissions } from '@/hooks/usePermissions';
 import { getHighestRole, meetsRole, type AppRole } from '@/lib/roles';
-import { menuCategories } from './sidebar-config';
-import { destinoDeVoltar } from '@/routes/route-config';
+import { destinoDeVoltar, rotaAtiva } from '@/routes/route-config';
+import { moreMenuItems, requiredRoleFor, type MoreMenuItem } from './more-menu-items';
 import { acaoPrimariaDaRota } from '@/routes/acoes-primarias';
 import { useNavigationHistory, useOverlayRegistrado, useOverlayStack } from '@/hooks/navegacao';
 import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
+import { useVoltarBloqueado } from '@/components/layout/voltar-bloqueado-contexto';
+import { IndicadorItemAtivo } from '@/components/layout/IndicadorItemAtivo';
 
 interface NavItem {
   id: string;
@@ -37,54 +39,10 @@ interface NavItem {
   requiredRole?: AppRole;
 }
 
-// Etapa 258 (M-134): o drawer mobile tinha a sua própria tabela de itens e
-// mostrava Aprovações, Webhooks, Regras de Risco e Configurações para todo
-// mundo. Agora `requiredRole` de cada item vem da fonte única
-// (sidebar-config), por path, e a lista só é montada depois do filtro de papel.
-const roleByPath: Record<string, AppRole | undefined> = (() => {
-  const map: Record<string, AppRole | undefined> = {};
-  for (const category of menuCategories) {
-    for (const item of category.items) {
-      if (item.requiredRole) map[item.path] = item.requiredRole;
-    }
-  }
-  return map;
-})();
-
-const requiredRoleFor = (path: string, fallback?: AppRole): AppRole | undefined =>
-  roleByPath[path] ?? fallback;
-
-interface MoreMenuItem {
-  id: string;
-  label: string;
-  requiredRole?: AppRole;
-  icon: React.ElementType;
-  path: string;
-  category: string;
-}
-
-const moreMenuItems: MoreMenuItem[] = [
-  // Operações
-  { id: 'incidents', label: 'Incidentes', icon: Shield, path: '/incidents', category: 'Operações', requiredRole: 'operator' },
-  { id: 'evaluations', label: 'Avaliações', icon: Users, path: '/evaluations', category: 'Operações', requiredRole: 'operator' },
-  { id: 'risk-rules', label: 'Regras de Risco', icon: Shield, path: '/risk-rules', category: 'Operações', requiredRole: 'manager' },
-  
-  // Analytics
-  { id: 'metrics', label: 'Métricas', icon: LayoutDashboard, path: '/metrics', category: 'Analytics' },
-  { id: 'delivery-metrics', label: 'Métricas Entregas', icon: Package, path: '/delivery-metrics', category: 'Analytics' },
-  { id: 'sla', label: 'Dashboard SLA', icon: LayoutDashboard, path: '/sla', category: 'Analytics' },
-  { id: 'heatmap', label: 'Mapa de Calor', icon: Map, path: '/heatmap', category: 'Analytics' },
-  { id: 'reports', label: 'Relatórios', icon: Package, path: '/reports', category: 'Analytics' },
-  
-  // Configurações
-  { id: 'alert-config', label: 'Config. Alertas', icon: Bell, path: '/alert-configurations', category: 'Sistema', requiredRole: 'manager' },
-  { id: 'webhooks', label: 'Webhooks', icon: Package, path: '/webhooks', category: 'Sistema', requiredRole: 'manager' },
-  { id: 'settings', label: 'Configurações', icon: LayoutDashboard, path: '/settings', category: 'Sistema' },
-];
-
 export function MobileBottomNav() {
   const location = useLocation();
-  const navigate = useNavigate();
+  // UX-060: o Voltar do menu inferior tambem troca de tela com View Transition.
+  const navigate = useTransicaoDeRota();
   const [previous] = useNavigationHistory();
   const { fecharTopo } = useOverlayStack();
   // Item 278: barra inferior pergunta antes de descartar formulario sujo.
@@ -133,27 +91,30 @@ export function MobileBottomNav() {
     // Sem "Aprovações" no meio, os botões ficam melhor distribuídos.
     .map((item) => ({ ...item, requiredRole: item.requiredRole }));
   
-  const isActive = (path: string) => {
-    if (path === '/') return location.pathname === '/';
-    return location.pathname.startsWith(path);
-  };
+  // Item 619/620: mesma regra dos menus laterais. `startsWith` acendia a aba
+  // errada (/cache-status acendia Configuracoes, /orders/fila acendia Pedidos
+  // mesmo quando a rota pertencia a outra secao).
+  const isActive = (path: string) => rotaAtiva(path, location.pathname);
 
+  const { bloqueado: voltarBloqueado } = useVoltarBloqueado();
   const handleNavigation = useCallback((path: string) => {
     if (path === '#more') {
       setMoreOpen(true);
       return;
     }
     if (path === '#back') {
+      // Item 611 (UX-037): operacao em andamento trava o Voltar.
+      if (voltarBloqueado) return;
       // UX-028: o drawer "Mais" aberto e fechado antes de navegar.
       if (fecharTopo()) return;
       // UX-012/U1: pilha propria em vez de window.history.length, que conta a
       // sessao do navegador e fazia o Voltar sair do sistema em aba nova.
-      navigate(destinoDeVoltar(location.pathname, previous));
+      navigate(destinoDeVoltar(location.pathname, previous), { state: ESTADO_VOLTA });
       return;
     }
     sairPara(path);
     setMoreOpen(false);
-  }, [sairPara, location.pathname, previous, fecharTopo, navigate]);
+  }, [sairPara, location.pathname, previous, fecharTopo, navigate, voltarBloqueado]);
 
   // Group more menu items by category
   const visibleMoreMenuItems = moreMenuItems.filter((item) =>
@@ -177,40 +138,46 @@ export function MobileBottomNav() {
             const active = item.path !== '#more' && isActive(item.path);
             const isMoreActive = item.path === '#more' && moreOpen;
             
-            return (
-              <button
-                key={item.id}
-                onClick={() => handleNavigation(item.path)}
-                aria-current={active ? 'page' : undefined}
-                aria-label={item.badge && item.badge > 0 ? `${item.label}, ${item.badge} pendências` : undefined}
-                className={cn(
-                  "flex flex-col items-center justify-center flex-1 min-h-16 min-w-0 py-1.5 px-1 relative transition-all duration-200",
-                  "touch-manipulation active:scale-95",
-                  (active || isMoreActive) ? "text-primary" : "text-muted-foreground"
-                )}
-              >
+            // Item 492: cada aba e um `<a href>` — Ctrl/clique abre em outra aba e o
+            // leitor anuncia "link". "#more" e "#back" continuam botoes porque nao
+            // navegam (abrem o drawer / voltam no historico).
+            const abrir = (e: React.MouseEvent<HTMLElement>) => {
+              e.preventDefault();
+              handleNavigation(item.path);
+            };
+            const comuns = {
+              onClick: abrir,
+              'aria-current': active ? ('page' as const) : undefined,
+              'aria-label': item.badge && item.badge > 0 ? `${item.label}, ${item.badge} pendências` : undefined,
+              'aria-haspopup': item.path === '#more' ? ('dialog' as const) : undefined,
+              'aria-expanded': item.path === '#more' ? moreOpen : undefined,
+            };
+            const classes = cn(
+              "flex flex-col items-center justify-center flex-1 min-h-16 min-w-0 py-1.5 px-1 relative transition-all duration-200",
+              "touch-manipulation active:scale-95",
+              (active || isMoreActive) ? "text-primary" : "text-muted-foreground",
+              (active || isMoreActive) && "bg-primary/10"
+            );
+            const conteudo = (
+              <>
                 {/* Active indicator */}
-                {active && (
-                  <div
-                    className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-1 bg-primary rounded-b-full"
-                  />
-                )}
-                
+                {(active || isMoreActive) && <IndicadorItemAtivo orientacao="topo" />}
+
                 {/* Icon with badge */}
                 <div className="relative">
                   <item.icon className={cn(
-                    "h-5 w-5 transition-transform duration-200",
+                    "h-[var(--nav-icon)] w-[var(--nav-icon)] transition-transform duration-200",
                     (active || isMoreActive) && "scale-110"
                   )} />
-                  
+
                   {/* Badge */}
                   {item.badge !== undefined && item.badge > 0 && (
                     <div
                       aria-hidden
                       className={cn(
                         "absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] flex items-center justify-center rounded-full text-xs font-bold animate-scale-in",
-                        item.critical 
-                          ? "bg-destructive text-destructive-foreground animate-pulse" 
+                        item.critical
+                          ? "bg-destructive text-destructive-foreground animate-pulse"
                           : "bg-primary text-primary-foreground"
                       )}
                     >
@@ -218,7 +185,7 @@ export function MobileBottomNav() {
                     </div>
                   )}
                 </div>
-                
+
                 {/* Label */}
                 <span className={cn(
                   "text-xs mt-0.5 font-medium w-full text-center leading-tight break-words",
@@ -226,7 +193,17 @@ export function MobileBottomNav() {
                 )}>
                   {item.label}
                 </span>
+              </>
+            );
+
+            return item.path.startsWith('#') ? (
+              <button key={item.id} type="button" {...comuns} className={classes}>
+                {conteudo}
               </button>
+            ) : (
+              <a key={item.id} href={item.path} {...comuns} className={classes}>
+                {conteudo}
+              </a>
             );
           })}
         </div>
@@ -241,43 +218,18 @@ export function MobileBottomNav() {
               <Button
                 variant="ghost"
                 size="icon"
+                className="touch-target"
                 aria-label="Fechar menu"
                 onClick={() => setMoreOpen(false)}
               >
-                <X className="h-5 w-5" />
+                <X aria-hidden="true" className="h-[var(--nav-icon)] w-[var(--nav-icon)]" />
               </Button>
             </div>
           </DrawerHeader>
           
           <div className="overflow-y-auto px-4 py-4 space-y-6">
-            {/* Quick actions */}
-            <div className="flex gap-2">
-              {can('operator') && (
-                <Button
-                  variant="outline"
-                  className="flex-1 h-12"
-                  onClick={() => {
-                    setMoreOpen(false);
-                    navigate('/drivers');
-                  }}
-                >
-                  <Users className="h-4 w-4 mr-2" />
-                  Motoristas
-                </Button>
-              )}
-              <Button
-                variant="outline"
-                className="flex-1 h-12"
-                onClick={() => {
-                  setMoreOpen(false);
-                  navigate('/map');
-                }}
-              >
-                <Map className="h-4 w-4 mr-2" />
-                Mapa ao Vivo
-              </Button>
-            </div>
-            
+            {/* Item 138: os atalhos fixos de Motoristas/Mapa sairam — agora o
+                menu derivado ja traz as duas telas (com papel e icone da fonte). */}
             {/* Grouped menu items */}
             {Object.entries(groupedMenuItems).map(([category, items]) => (
               <div key={category}>
@@ -289,24 +241,30 @@ export function MobileBottomNav() {
                     const active = isActive(item.path);
                     const prefetchHandlers = getPrefetchProps(item.path);
                     return (
-                      <button
+                      <Link
                         key={item.id}
-                        onClick={() => handleNavigation(item.path)}
+                        to={item.path}
+                        onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                          e.preventDefault();
+                          handleNavigation(item.path);
+                        }}
                         aria-current={active ? 'page' : undefined}
                         {...prefetchHandlers}
                         className={cn(
-                          "flex flex-col items-center justify-center p-3 rounded-xl transition-all duration-200",
-                          "touch-manipulation active:scale-95",
+                          "relative flex flex-col items-center justify-center p-3 rounded-xl transition-all duration-200",
+                          "touch-manipulation active:scale-95 touch-target",
                           active 
-                            ? "bg-primary/10 text-primary border border-primary/20" 
+                            ? "bg-primary/10 text-primary" 
                             : "bg-muted/50 hover:bg-muted text-foreground"
                         )}
                       >
-                        <item.icon className="h-5 w-5 mb-1" />
+                        <item.icon className="h-[var(--nav-icon)] w-[var(--nav-icon)] mb-1" />
+                        {active && <IndicadorItemAtivo orientacao="topo" />}
                         <span className="text-xs font-medium text-center leading-tight">
                           {item.label}
                         </span>
-                      </button>
+                      </Link>
                     );
                   })}
                 </div>
@@ -316,7 +274,7 @@ export function MobileBottomNav() {
             {/* Search button */}
             <Button
               variant="secondary"
-              className="w-full h-12 mt-4"
+              className="w-full h-12 mt-4 touch-target"
               onClick={() => {
                 setMoreOpen(false);
                 // Trigger command palette
@@ -328,7 +286,7 @@ export function MobileBottomNav() {
                 document.dispatchEvent(event);
               }}
             >
-              <Search className="h-4 w-4 mr-2" />
+              <Search aria-hidden="true" className="h-4 w-4 mr-2" />
               Buscar em tudo
             </Button>
           </div>

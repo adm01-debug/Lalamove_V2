@@ -39,7 +39,7 @@ export function MapSearchPanel({ allTrackingData, trackingCount, onFocusTracking
       {/* Search Bar */}
       <div className="glass-card rounded-xl overflow-hidden border-primary/20 bg-background/40 backdrop-blur-xl shadow-2xl w-72">
         <div className="relative group">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+          <Search aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
           <Input
             type="text"
             placeholder="Buscar ID ou Motorista..."
@@ -52,10 +52,10 @@ export function MapSearchPanel({ allTrackingData, trackingCount, onFocusTracking
               variant="ghost"
               size="icon"
               aria-label={t('map.actions.clearSearch')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full hover:bg-white/10"
+              className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full hover:bg-foreground/10"
               onClick={() => { setLocalSearch(''); setShowSearchResults(false); }}
             >
-              <X className="w-3.5 h-3.5" />
+              <X aria-hidden="true" className="w-3.5 h-3.5" />
             </Button>
           )}
         </div>
@@ -113,7 +113,7 @@ export function MapSearchPanel({ allTrackingData, trackingCount, onFocusTracking
       >
         <div className="relative">
           <div className="absolute inset-0 bg-primary/20 blur-lg rounded-full animate-pulse" />
-          <Radio className="w-5 h-5 text-primary relative z-10" />
+          <Radio aria-hidden="true" className="w-5 h-5 text-primary relative z-10" />
         </div>
         <div className="flex flex-col">
           <div className="flex items-baseline gap-1.5">
@@ -125,9 +125,9 @@ export function MapSearchPanel({ allTrackingData, trackingCount, onFocusTracking
             <span className="text-xs font-bold text-success/80 uppercase tracking-tighter italic">Rede Estável</span>
           </div>
         </div>
-        <div className="h-8 w-px bg-white/5 mx-1" />
-        <Button variant="ghost" size="icon" aria-label={t('map.actions.centerOnTarget')} className="w-8 h-8 rounded-full hover:bg-white/10">
-          <Target className="w-4 h-4 text-muted-foreground" />
+        <div className="h-8 w-px bg-foreground/5 mx-1" />
+        <Button variant="ghost" size="icon" aria-label={t('map.actions.centerOnTarget')} className="w-8 h-8 rounded-full hover:bg-foreground/10">
+          <Target aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
         </Button>
       </motion.div>
     </div>

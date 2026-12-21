@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
 import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
@@ -6,6 +6,7 @@ import { AlertTriangle, CheckCircle2, Clock, Filter, Loader2, Plus, XCircle } fr
 import {
   useIncidents,
   useIncidentCounts,
+  useIncidentById,
   useCreateIncident,
   useResolveIncident,
   useDeleteIncident,
@@ -25,6 +26,9 @@ import { IncidentMobileList } from './incidents/IncidentMobileList';
 import { IncidentDesktopTable } from './incidents/IncidentDesktopTable';
 import { Card, CardContent } from '@/components/ui/card';
 import { qk } from '@/lib/queryKeys';
+import { useOverlayParam } from '@/hooks/useOverlayParam';
+import { toast } from 'sonner';
+import { toneClasses } from '@/lib/toneClasses';
 
 export function IncidentsPage() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -49,6 +53,44 @@ export function IncidentsPage() {
   const deleteMutation = useDeleteIncident();
   const updateMutation = useUpdateIncident();
   const queryClient = useQueryClient();
+
+  // UX-149: `?incidente=<id>` abre o incidente (formulario de detalhe/edicao)
+  // direto pelo link. Se o id nao estiver na lista carregada, busca no banco.
+  const [incidenteId, abrirIncidente, fecharIncidente] = useOverlayParam('incidente');
+  const incidenteNaLista = useMemo(
+    () => (incidenteId ? (incidents || []).find((i) => i.id === incidenteId) ?? null : null),
+    [incidenteId, incidents],
+  );
+  const { data: incidenteDoBanco } = useIncidentById(
+    incidenteId && !incidenteNaLista ? incidenteId : null,
+  );
+  const incidenteDaUrl = incidenteNaLista ?? incidenteDoBanco ?? null;
+  useEffect(() => {
+    if (!incidenteDaUrl) return;
+    // Regra desligada: o dialogo e estado da UI aberto em reacao a URL (?incidente=),
+    // nao ha sistema externo para sincronizar aqui.
+    setEditingIncident(incidenteDaUrl);
+  }, [incidenteDaUrl]);
+  const incidenteNaoEncontrado =
+    Boolean(incidenteId) && !incidenteNaLista && incidenteDoBanco === null;
+  const incidenteAvisado = useRef<string | null>(null);
+  useEffect(() => {
+    if (!incidenteNaoEncontrado || incidenteAvisado.current === incidenteId) return;
+    incidenteAvisado.current = incidenteId;
+    toast.error('Incidente não encontrado', {
+      description: 'O link aponta para um incidente que não existe mais neste sistema.',
+    });
+    fecharIncidente();
+  }, [incidenteId, incidenteNaoEncontrado, fecharIncidente]);
+
+  const abrirDetalheIncidente = useCallback((incident: Incident) => {
+    setEditingIncident(incident);
+    abrirIncidente(incident.id);
+  }, [abrirIncidente]);
+  const fecharDetalheIncidente = useCallback(() => {
+    setEditingIncident(null);
+    fecharIncidente();
+  }, [fecharIncidente]);
 
   const handleRefresh = useCallback(async () => {
     setIsRefreshing(true);
@@ -140,7 +182,7 @@ export function IncidentsPage() {
         >
           <div className="relative inline-block">
             <div className="absolute inset-0 bg-gradient-to-br from-primary to-primary/50 rounded-full blur-xl opacity-50 animate-pulse" />
-            <Loader2 className="w-12 h-12 text-primary animate-spin relative" />
+            <Loader2 aria-hidden="true" className="w-12 h-12 text-primary animate-spin relative" />
           </div>
           <p className="text-muted-foreground mt-4">Carregando incidentes...</p>
         </motion.div>
@@ -176,7 +218,7 @@ export function IncidentsPage() {
             >
               <div className="absolute inset-0 bg-gradient-to-br from-destructive/50 to-warning/50 rounded-xl md:rounded-2xl blur-xl opacity-50" />
               <div className="relative w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gradient-to-br from-destructive/20 via-warning/20 to-primary/20 flex items-center justify-center border border-destructive/20 shadow-lg">
-                <AlertTriangle className="w-5 h-5 md:w-6 md:h-6 text-destructive" />
+                <AlertTriangle aria-hidden="true" className="w-5 h-5 md:w-6 md:h-6 text-destructive" />
               </div>
             </motion.div>
             <div className="flex-1 min-w-0">
@@ -210,7 +252,7 @@ export function IncidentsPage() {
                 size="sm"
                 className="bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 shadow-lg shadow-primary/20 h-9 md:h-10 text-xs md:text-sm"
               >
-                <Plus className="w-4 h-4 mr-1 md:mr-2" />
+                <Plus aria-hidden="true" className="w-4 h-4 mr-1 md:mr-2" />
                 <span className="hidden xs:inline">Novo</span> Incidente
               </Button>
             </motion.div>
@@ -228,20 +270,21 @@ export function IncidentsPage() {
             >
               <Card variant="glass" hover="lift" className="overflow-hidden">
                 <div
-                  className={cn('h-1 bg-gradient-to-r', `from-${stat.color} to-${stat.color}/50`)}
+                  className={cn('h-1 bg-gradient-to-r', toneClasses(stat.color).gradient)}
                 />
                 <CardContent className="p-3 md:p-4">
                   <div className="flex items-center gap-2 md:gap-3">
                     <div
                       className={cn(
                         'p-2 md:p-2.5 rounded-lg md:rounded-xl border shrink-0',
-                        `bg-${stat.color}/10 border-${stat.color}/30`,
+                        toneClasses(stat.color).bg10,
+                        toneClasses(stat.color).border30,
                       )}
                     >
-                      <stat.icon className={cn('w-4 h-4 md:w-5 md:h-5', `text-${stat.color}`)} />
+                      <stat.icon className={cn('w-4 h-4 md:w-5 md:h-5', toneClasses(stat.color).text)} />
                     </div>
                     <div className="min-w-0">
-                      <p className={cn('text-lg md:text-2xl font-bold', `text-${stat.color}`)}>
+                      <p className={cn('text-lg md:text-2xl font-bold', toneClasses(stat.color).text)}>
                         {stat.value}
                       </p>
                       <p className="text-xs md:text-xs text-muted-foreground truncate">
@@ -282,17 +325,17 @@ export function IncidentsPage() {
                 >
                   {status === 'ALL' ? (
                     <>
-                      <Filter className="w-3 h-3 mr-1" />
+                      <Filter aria-hidden="true" className="w-3 h-3 mr-1" />
                       Todos
                     </>
                   ) : status === 'OPEN' ? (
                     <>
-                      <Clock className="w-3 h-3 mr-1" />
+                      <Clock aria-hidden="true" className="w-3 h-3 mr-1" />
                       Em Aberto
                     </>
                   ) : (
                     <>
-                      <CheckCircle2 className="w-3 h-3 mr-1" />
+                      <CheckCircle2 aria-hidden="true" className="w-3 h-3 mr-1" />
                       Resolvidos
                     </>
                   )}
@@ -308,7 +351,7 @@ export function IncidentsPage() {
             incidents={filteredIncidents}
             searchQuery={searchQuery}
             onResolve={openResolveDialog}
-            onEdit={setEditingIncident}
+            onEdit={abrirDetalheIncidente}
             onDelete={(id) => deleteMutation.mutate(id)}
           />
         </div>
@@ -318,7 +361,7 @@ export function IncidentsPage() {
           <IncidentDesktopTable
             incidents={filteredIncidents}
             onResolve={openResolveDialog}
-            onEdit={setEditingIncident}
+            onEdit={abrirDetalheIncidente}
             onDelete={(id) => deleteMutation.mutate(id)}
           />
         </div>
@@ -340,12 +383,12 @@ export function IncidentsPage() {
         />
         <EditIncidentDialog
           incident={editingIncident}
-          onOpenChange={(open) => { if (!open) setEditingIncident(null); }}
+          onOpenChange={(open) => { if (!open) fecharDetalheIncidente(); }}
           onSave={(data) => {
             if (!editingIncident) return;
             updateMutation.mutate(
               { id: editingIncident.id, data },
-              { onSuccess: () => setEditingIncident(null) },
+              { onSuccess: () => fecharDetalheIncidente() },
             );
           }}
           isPending={updateMutation.isPending}

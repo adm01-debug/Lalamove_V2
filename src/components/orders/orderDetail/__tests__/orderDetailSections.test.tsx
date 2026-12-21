@@ -61,7 +61,10 @@ describe('OrderDetailHeader', () => {
 
   it('com link de rastreio aparece o botao Rastrear', () => {
     render(withDialog(<OrderDetailHeader order={makeOrder({ shareLink: 'https://x/abc' })} />));
-    expect(screen.getByRole('button', { name: 'Abrir link de rastreio Lalamove' })).toBeTruthy();
+    // item 236: o nome acessivel avisa que abre em nova aba
+    expect(
+      screen.getByRole('button', { name: /Abrir link de rastreio Lalamove em nova aba/ }),
+    ).toBeTruthy();
   });
 });
 
@@ -108,9 +111,30 @@ describe('GuardianIntelligenceSection', () => {
   it('fornecedor com celular abre a conversa no WhatsApp/Zapp', () => {
     const abrir = vi.spyOn(window, 'open').mockReturnValue(null);
     render(<GuardianIntelligenceSection order={makeOrder({ supplierContact: '11987654321' })} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Contatar via WhatsApp' }));
+    fireEvent.click(screen.getByRole('button', { name: /Contatar via WhatsApp/ }));
     expect(abrir).toHaveBeenCalledTimes(1);
     expect(String(abrir.mock.calls[0][0])).toContain('5511987654321');
+    abrir.mockRestore();
+  });
+
+  // Telefone tambem liga: a chamada sai pela central do Hello, com gravacao e
+  // historico, em vez do celular de quem atende.
+  it('fornecedor com celular tambem abre a central do Hello pelo botao Ligar', () => {
+    const abrir = vi.spyOn(window, 'open').mockReturnValue(null);
+    render(<GuardianIntelligenceSection order={makeOrder({ supplierContact: '11987654321' })} />);
+    fireEvent.click(screen.getByRole('button', { name: /Ligar/ }));
+    expect(abrir).toHaveBeenCalledTimes(1);
+    expect(String(abrir.mock.calls[0][0])).toBe(
+      'https://hello-v3.vercel.app/calls?tel=5511987654321&origem=lalamove&ref=PV-900',
+    );
+    abrir.mockRestore();
+  });
+
+  it('fornecedor so com fixo nao tem WhatsApp, mas tem Ligar', () => {
+    const abrir = vi.spyOn(window, 'open').mockReturnValue(null);
+    render(<GuardianIntelligenceSection order={makeOrder({ supplierContact: '1132234567' })} />);
+    fireEvent.click(screen.getByRole('button', { name: /Ligar/ }));
+    expect(String(abrir.mock.calls[0][0])).toContain('tel=551132234567');
     abrir.mockRestore();
   });
 
@@ -118,7 +142,7 @@ describe('GuardianIntelligenceSection', () => {
     const abrir = vi.spyOn(window, 'open').mockReturnValue(null);
     toastError.mockReset();
     render(<GuardianIntelligenceSection order={makeOrder({ supplierContact: '1132234567' })} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Contatar via WhatsApp' }));
+    fireEvent.click(screen.getByRole('button', { name: /Contatar via WhatsApp/ }));
     expect(abrir).not.toHaveBeenCalled();
     expect(toastError).toHaveBeenCalled();
     abrir.mockRestore();

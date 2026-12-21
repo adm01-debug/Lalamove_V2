@@ -43,7 +43,7 @@ export function ContractVersionUsagePanel() {
       <CardHeader className="flex flex-row items-center justify-between gap-4 space-y-0">
         <div className="space-y-1">
           <CardTitle className="flex items-center gap-2 text-base">
-            <TrendingDown className="h-4 w-4 text-muted-foreground" />
+            <TrendingDown aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
             Deprecação de Contratos — Proporção de chamadas em v1
           </CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -89,9 +89,9 @@ export function ContractVersionUsagePanel() {
                 )}
               >
                 {readiness.safeToRemove ? (
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
+                  <CheckCircle2 aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
                 ) : (
-                  <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
+                  <AlertTriangle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
                 )}
                 <div className="space-y-1">
                   <p className="text-sm font-semibold">
@@ -124,7 +124,7 @@ export function ContractVersionUsagePanel() {
                 role="alert"
                 className="flex items-start gap-3 rounded-lg border border-destructive/40 bg-destructive/10 p-4"
               >
-                <TrendingUp className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
+                <TrendingUp aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
                 <div className="space-y-1">
                   <p className="text-sm font-semibold text-destructive">
                     Reversão de tendência detectada — v1 voltando a subir
@@ -187,12 +187,12 @@ export function ContractVersionUsagePanel() {
                 <p className="text-xs text-muted-foreground">Status do sunset</p>
                 {data.overallV1Ratio <= SAFE_REMOVAL_THRESHOLD ? (
                   <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-emerald-500">
-                    <CheckCircle2 className="h-4 w-4" />
+                    <CheckCircle2 aria-hidden="true" className="h-4 w-4" />
                     Seguro remover v1
                   </p>
                 ) : (
                   <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-amber-500">
-                    <AlertTriangle className="h-4 w-4" />
+                    <AlertTriangle aria-hidden="true" className="h-4 w-4" />
                     Migração em andamento
                   </p>
                 )}

@@ -78,6 +78,31 @@ test("soma gzip dos chunks iniciais e compara com o budget", () => {
   assert.match(failures[2], /total-assets: .* > budget 20 KB/u);
 });
 
+test("teto por chunk nomeado reprova acima do limite e falha se o chunk sumir", () => {
+  const dir = fixture(4);
+  const result = measure(dir, html);
+  // `lazy-module.js` (sem hash) mantem o nome inteiro; chunk do Vite/rolldown e
+  // `[nome]-[hash8]`, e o hash pode conter `-` (ex.: `layout-BNrJCr-Q`). Sem a
+  // regra do hash o corte virava `lazy` no `-` e acusava `chunk:lazy-module`
+  // ausente num build que tinha o arquivo.
+  assert.ok(result.chunks.some((item) => item.nome === "lazy-module"));
+  assert.deepEqual(evaluate(result, { "chunk:lazy-module": { maxKB: 9 } }), []);
+  const [acima] = evaluate(result, { "chunk:lazy-module": { maxKB: 5 } });
+  assert.match(acima, /chunk:lazy-module: .* KB gzip > budget 5 KB/u);
+  const [ausente] = evaluate(result, { "chunk:inexistente": { maxKB: 100 } });
+  assert.match(ausente, /chunk:inexistente: chunk nao existe no build/u);
+});
+
+test("chunk com hash que contem hifen conserva o nome do grupo", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "bundle-budget-hash-"));
+  fixtureDirs.push(dir);
+  mkdirSync(path.join(dir, "assets"));
+  writeFileSync(path.join(dir, "assets", "layout-BNrJCr-Q.js"), "x");
+  writeFileSync(path.join(dir, "assets", "react-vendor-JnXXZPqy.js"), "y");
+  const nomes = measure(dir, "<html></html>").chunks.map((item) => item.nome).sort();
+  assert.deepEqual(nomes, ["layout", "react-vendor"]);
+});
+
 test("main falha com exit 1 acima do budget e 0 dentro dele", () => {
   const dir = fixture(4);
   writeFileSync(path.join(dir, "budget-ok.json"), JSON.stringify({ budgets: { "initial-js": { maxKB: 50 } } }));
@@ -140,6 +165,11 @@ test("se o orcamento existir, o teto de initial-js e numerico e o gate reprova a
       .some((falha) => falha.startsWith("initial-js:"));
   assert.equal(reprovaInitialJs(teto), false, "limite exato deveria passar");
   assert.equal(reprovaInitialJs(teto + 0.1), true, "limite+0,1 KB gzip deveria reprovar");
+});
+
+test("resultado sem lista de chunks nao derruba a guarda com TypeError", () => {
+  const budgets = { "initial-js": { maxKB: 9999 }, "chunk:layout": { maxKB: 101.4 } };
+  assert.deepEqual(evaluate({ jsKB: 100, cssKB: 0, largestChunkKB: 0, totalAssetsKB: 0 }, budgets), []);
 });
 
 test("--update-budget grava o MEDIDO como teto (sem folga inventada)", () => {

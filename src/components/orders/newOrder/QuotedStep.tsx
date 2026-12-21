@@ -2,6 +2,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { AlertTriangle, Clock, DollarSign, MapPin, RefreshCw, Zap } from 'lucide-react';
 import { useQuotationExpiry } from '@/hooks/useQuotationExpiry';
+import { formatCurrency } from '@/lib/format';
 import type { NewOrderFormState, PriceChange, QuotationResult } from './tipos';
 
 interface QuotedStepProps {
@@ -55,7 +56,7 @@ export function QuotedStep({
               aria-live="polite"
               aria-label={expiry.isExpired ? 'Cotação expirada' : `Expira em ${expiry.formatted}`}
             >
-              <Clock className="w-3 h-3" />
+              <Clock aria-hidden="true" className="w-3 h-3" />
               {expiry.isExpired ? 'Expirada' : `Expira em ${expiry.formatted}`}
             </span>
           ) : (
@@ -63,9 +64,9 @@ export function QuotedStep({
           )}
         </div>
         <div className="flex items-center gap-2">
-          <DollarSign className="w-5 h-5 text-success" />
+          <DollarSign aria-hidden="true" className="w-5 h-5 text-success" />
           <span className="text-2xl font-bold text-foreground">
-            {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: quotation.totalFeeCurrency }).format(parseFloat(quotation.totalFee))}
+            {formatCurrency(parseFloat(quotation.totalFee), quotation.totalFeeCurrency)}
           </span>
         </div>
         <div className="text-xs text-muted-foreground space-y-1">
@@ -78,7 +79,7 @@ export function QuotedStep({
 
       <div className="space-y-2 text-sm">
         <div className="flex items-start gap-2">
-          <MapPin className="w-4 h-4 text-info mt-0.5" />
+          <MapPin aria-hidden="true" className="w-4 h-4 text-info mt-0.5" />
           <div>
             <p className="text-xs text-muted-foreground">Coleta</p>
             <p className="text-foreground">{form.pickupAddress}</p>
@@ -86,7 +87,7 @@ export function QuotedStep({
           </div>
         </div>
         <div className="flex items-start gap-2">
-          <MapPin className="w-4 h-4 text-success mt-0.5" />
+          <MapPin aria-hidden="true" className="w-4 h-4 text-success mt-0.5" />
           <div>
             <p className="text-xs text-muted-foreground">Entrega</p>
             <p className="text-foreground">{form.deliveryAddress}</p>
@@ -97,21 +98,21 @@ export function QuotedStep({
 
       {expiry.isExpired && (
         <div className="flex items-center gap-2 p-3 rounded-lg bg-warning/10 border border-warning/30 text-warning text-sm">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
+          <AlertTriangle aria-hidden="true" className="w-4 h-4 shrink-0" />
           Esta cotação expirou. Ao confirmar, uma nova cotação será solicitada automaticamente.
         </div>
       )}
 
       {priceChange && (
         <div className="flex items-center gap-2 p-3 rounded-lg bg-warning/10 border border-warning/30 text-warning text-sm">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
+          <AlertTriangle aria-hidden="true" className="w-4 h-4 shrink-0" />
           O preço mudou na revalidação: de {priceChange.from} para {priceChange.to}. Confirme novamente para prosseguir com o novo valor.
         </div>
       )}
 
       {error && (
         <div className="flex items-center gap-2 p-3 rounded-lg bg-destructive/10 border border-destructive/30 text-destructive text-sm">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
+          <AlertTriangle aria-hidden="true" className="w-4 h-4 shrink-0" />
           {error}
         </div>
       )}
@@ -119,11 +120,11 @@ export function QuotedStep({
       <div className="flex justify-end gap-2 pt-2">
         <Button variant="outline" onClick={onBack}>Voltar</Button>
         <Button variant="outline" onClick={onRequote}>
-          <RefreshCw className="w-4 h-4 mr-2" />
+          <RefreshCw aria-hidden="true" className="w-4 h-4 mr-2" />
           Recotar
         </Button>
         <Button variant="gradient" onClick={onConfirm}>
-          <Zap className="w-4 h-4 mr-2" />
+          <Zap aria-hidden="true" className="w-4 h-4 mr-2" />
           {expiry.isExpired ? 'Revalidar e confirmar' : 'Confirmar Pedido'}
         </Button>
       </div>

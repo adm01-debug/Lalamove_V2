@@ -20,8 +20,11 @@ import { useDriversPageController } from './drivers/useDriversPageController';
 import type { DriverStatus } from '@/types';
 import { useEffect, useState } from 'react';
 import { usePermissions } from '@/hooks/usePermissions';
-import type { DriverWithIncidents } from '@/hooks/useDrivers';
+import { useDriver, type DriverWithIncidents } from '@/hooks/useDrivers';
 import { useHighlightParam } from '@/hooks/useHighlightParam';
+import { useOverlayParam } from '@/hooks/useOverlayParam';
+import { DialogSkeleton } from '@/components/orders/DialogSkeleton';
+import { toast } from 'sonner';
 
 export function DriversPage() {
   // A policy "Managers can update drivers" (migration 20260108144121, FOR UPDATE
@@ -46,16 +49,47 @@ export function DriversPage() {
     getSwipeActions, openDialog, handleDialogConfirm,
   } = useDriversPageController();
 
-  // UX-146: `?highlight=<id>` vem da busca global. Antes o link caía na lista sem
-  // abrir nada; agora abre o perfil do motorista assim que ele chega do servidor.
+  // UX-146/UX-149: o perfil aberto mora na URL (`?motorista=<id>`), entao F5 e
+  // link compartilhado reabrem o mesmo perfil. `?highlight=<id>` (busca global)
+  // vira `?motorista=<id>` e passa pelo mesmo caminho.
   const { highlightId, clearHighlight } = useHighlightParam();
+  const [motoristaId, abrirMotorista, fecharMotorista] = useOverlayParam('motorista');
   useEffect(() => {
-    if (!highlightId || !filteredDrivers.length) return;
-    const alvo = filteredDrivers.find((d) => d.id === highlightId);
-    if (!alvo) return;
-    setProfileDriver(alvo);
+    if (!highlightId) return;
+    abrirMotorista(highlightId);
     clearHighlight();
-  }, [highlightId, filteredDrivers, setProfileDriver, clearHighlight]);
+  }, [highlightId, abrirMotorista, clearHighlight]);
+
+  // UX-147: o motorista do link pode nao estar na lista carregada/filtrada;
+  // busca pelo id para abrir o perfil mesmo assim.
+  const { data: motoristaDoLink, isError: erroMotoristaLink } = useDriver(motoristaId ?? '');
+  useEffect(() => {
+    if (!motoristaId || !motoristaDoLink) return;
+    // Regra desligada: o modal e estado da UI aberto em reacao a URL (?motorista=),
+    // nao ha sistema externo para sincronizar aqui.
+      setProfileDriver(motoristaDoLink);
+  }, [motoristaId, motoristaDoLink, setProfileDriver]);
+  const motoristaNaoEncontrado = Boolean(motoristaId) && motoristaDoLink === null;
+  useEffect(() => {
+    if (!motoristaNaoEncontrado && !(motoristaId && erroMotoristaLink)) return;
+    toast.error(
+      motoristaNaoEncontrado ? 'Motorista não encontrado' : 'Não foi possível carregar o motorista do link',
+      motoristaNaoEncontrado
+        ? { description: 'O link aponta para um motorista que não existe mais neste sistema.' }
+        : undefined,
+    );
+    fecharMotorista();
+  }, [motoristaId, motoristaNaoEncontrado, erroMotoristaLink, fecharMotorista]);
+
+  const abrirPerfil = (driver: DriverWithIncidents) => {
+    setProfileDriver(driver);
+    abrirMotorista(driver.id);
+  };
+  const fecharPerfil = (open: boolean) => {
+    if (open) return;
+    setProfileDriver(null);
+    fecharMotorista();
+  };
 
   if (isLoading) return <LoadingSkeleton />;
   if (error)
@@ -65,7 +99,7 @@ export function DriversPage() {
           <Card variant="glass" className="border-destructive/30 max-w-md">
             <CardContent className="p-8 text-center">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-destructive/20 to-rose/20 flex items-center justify-center mx-auto mb-4">
-                <AlertTriangle className="w-8 h-8 text-destructive" />
+                <AlertTriangle aria-hidden="true" className="w-8 h-8 text-destructive" />
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-2">Erro ao Carregar</h3>
               <p className="text-muted-foreground">Não foi possível carregar os motoristas</p>
@@ -92,7 +126,7 @@ export function DriversPage() {
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent rounded-xl sm:rounded-2xl blur-xl opacity-50 animate-pulse" />
               <div className="relative p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-gradient-to-br from-primary to-accent shadow-lg shadow-primary/25">
-                <Users className="w-5 h-5 sm:w-6 sm:h-6 text-primary-foreground" />
+                <Users aria-hidden="true" className="w-5 h-5 sm:w-6 sm:h-6 text-primary-foreground" />
               </div>
             </div>
             <div className="min-w-0">
@@ -100,7 +134,7 @@ export function DriversPage() {
                 <span className="gradient-text">Motoristas</span>
               </h2>
               <p className="text-xs sm:text-sm text-muted-foreground flex items-center gap-1.5 sm:gap-2">
-                <Sparkles className="w-3 h-3 text-accent" />
+                <Sparkles aria-hidden="true" className="w-3 h-3 text-accent" />
                 <span className="truncate">Gerenciamento e avaliação</span>
               </p>
             </div>
@@ -123,7 +157,7 @@ export function DriversPage() {
                 disabled={isFetching}
                 className="h-8 w-8"
               >
-                <RefreshCw className={cn('w-4 h-4', isFetching && 'animate-spin')} />
+                <RefreshCw aria-hidden="true" className={cn('w-4 h-4', isFetching && 'animate-spin')} />
               </Button>
               <div className="w-px h-5 bg-border" />
               <div className="flex items-center gap-1.5 sm:gap-2">
@@ -250,7 +284,7 @@ export function DriversPage() {
                   onEdit={podeEditar ? setMotoristaEmEdicao : undefined}
                   onRemoveWhitelist={(id) => removeWhitelistMutation.mutate(id)}
                   onRemoveBlacklist={(id) => removeBlacklistMutation.mutate(id)}
-                  onViewProfile={setProfileDriver}
+                  onViewProfile={abrirPerfil}
                   isApproving={approveMutation.isPending}
                   selected={selectedIds.has(driver.id)}
                   onSelectedChange={(checked) => toggleSelected(driver.id, checked)}
@@ -273,7 +307,7 @@ export function DriversPage() {
 
         {filteredDrivers.length === 0 && (
           <EmptyState
-            icon={<Users className="w-6 h-6" />}
+            icon={<Users aria-hidden="true" className="w-6 h-6" />}
             title="Nenhum motorista encontrado"
             description="Tente ajustar os filtros de busca"
             className="flex-1 animate-fade-in"
@@ -283,26 +317,31 @@ export function DriversPage() {
         <DriverProfileModal
           driver={profileDriver}
           open={profileDriver !== null}
-          onOpenChange={(open) => {
-            if (!open) setProfileDriver(null);
-          }}
+          onOpenChange={fecharPerfil}
           onApprove={(id) => {
             approveMutation.mutate(id);
             setProfileDriver(null);
+            fecharMotorista();
           }}
           onBlock={(id) => {
             blockMutation.mutate({ id, reason: 'Bloqueio pelo perfil do motorista' });
             setProfileDriver(null);
+            fecharMotorista();
           }}
           onWhitelist={(id) => {
             addWhitelistMutation.mutate({ id, reason: 'Whitelist pelo perfil do motorista' });
             setProfileDriver(null);
+            fecharMotorista();
           }}
           onBlacklist={(id) => {
             addBlacklistMutation.mutate({ id, reason: 'Blacklist pelo perfil do motorista' });
             setProfileDriver(null);
+            fecharMotorista();
           }}
         />
+        {motoristaId && motoristaDoLink === undefined && !erroMotoristaLink && (
+          <DialogSkeleton rotulo="Abrindo o perfil do motorista" />
+        )}
 
         <DriverEditDialog
           driver={motoristaEmEdicao}

@@ -12,6 +12,7 @@ import { specsEmQuarentena } from './scripts/ci/check-quarantine.mjs';
 const PORT = Number(process.env.E2E_PORT ?? 8080);
 const BASE_URL = process.env.E2E_BASE_URL ?? `http://localhost:${PORT}`;
 const MOBILE_SPEC = /mobile-shell\.e2e\.ts/;
+const TABLET_SPEC = /tablet-shell\.e2e\.ts/;
 
 export default defineConfig({
   testDir: './e2e',
@@ -38,7 +39,19 @@ export default defineConfig({
   projects: [
     // Desktop: nenhuma sessão por padrão — quem precisa de um papel aplica
     // `test.use({ storageState: estadoSeExistir(papel) })` no próprio spec.
-    { name: 'chromium', testIgnore: MOBILE_SPEC, use: { ...devices['Desktop Chrome'] } },
+    { name: 'chromium', testIgnore: [MOBILE_SPEC, TABLET_SPEC], use: { ...devices['Desktop Chrome'] } },
+    // Etapa 185: o tablet (820x1180) e a faixa onde o layout troca do mobile
+    // para o desktop. Viewport proprio no CI, como os projetos mobile abaixo.
+    {
+      name: 'Tablet',
+      testMatch: TABLET_SPEC,
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 820, height: 1180 },
+        hasTouch: true,
+        browserName: 'chromium',
+      },
+    },
     // Etapa 185: o shell público precisa ser usável nos dois aparelhos de
     // referência. Os projetos mobile rodam só o spec de shell mobile.
     // Mesmo motor do chromium (emulando cada aparelho): o CI instala só o

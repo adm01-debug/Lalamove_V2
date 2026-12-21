@@ -123,7 +123,7 @@ export function UapiFleetPanel() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Users className="h-4 w-4" />
+          <Users aria-hidden="true" className="h-4 w-4" />
           Frota Lalamove
         </CardTitle>
         <CardDescription>Motoristas favoritos e bloqueados da conta corporativa.</CardDescription>
@@ -138,11 +138,11 @@ export function UapiFleetPanel() {
         <Tabs defaultValue="favorites">
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="favorites">
-              <Star className="mr-1 h-3.5 w-3.5" />
+              <Star aria-hidden="true" className="mr-1 h-3.5 w-3.5" />
               Favoritos
             </TabsTrigger>
             <TabsTrigger value="blocked">
-              <Ban className="mr-1 h-3.5 w-3.5" />
+              <Ban aria-hidden="true" className="mr-1 h-3.5 w-3.5" />
               Bloqueados
             </TabsTrigger>
           </TabsList>

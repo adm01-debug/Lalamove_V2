@@ -227,3 +227,9 @@ verify_jwt = true
 # para nao revelar se o cadastro existe.
 [functions.password-reset-request]
 verify_jwt = false
+
+# Recebedor da malha de eventos (kit promo-tarefas). A autenticacao e a
+# assinatura HMAC do envelope, conferida dentro da funcao: por isso verify_jwt
+# fica false — quem chama e outro sistema, nao um usuario logado.
+[functions.eventos-inbox]
+verify_jwt = false

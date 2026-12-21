@@ -364,3 +364,39 @@ Deno.test("etapa 115: texto livre abre alerta de operador, nunca incidente", asy
   const incident = calls.find((c) => c.table === "driver_incidents");
   assertEquals(incident, undefined);
 });
+
+Deno.test("item 161: invalid_number marca o WhatsApp do motorista como invalido", async () => {
+  const calls: Call[] = [];
+  const client = fakeClient({
+    selectResult: { id: "msg-161", status: "sent", driver_id: "drv-161" },
+    calls,
+  });
+  const write = parseCallback({
+    event: "message.status",
+    message_id: "pm-161",
+    status: "failed",
+    code: "invalid_number",
+  });
+  assertEquals((await applyCallback({ client, write })).outcome, "updated");
+  const stamp = calls.find((c) => c.op === "update" && c.table === "drivers");
+  assertEquals(stamp?.filters.id, "drv-161");
+  assertEquals(stamp?.values?.whatsapp_status, "invalid");
+  assertEquals(typeof stamp?.values?.whatsapp_checked_at, "string");
+  // A resposta "valida" do motorista continua vencendo quando ele responde.
+});
+
+Deno.test("item 161: falha que nao prova numero ruim nao mexe no canal do motorista", async () => {
+  const calls: Call[] = [];
+  const client = fakeClient({
+    selectResult: { id: "msg-162", status: "sent", driver_id: "drv-162" },
+    calls,
+  });
+  const write = parseCallback({
+    event: "message.status",
+    message_id: "pm-162",
+    status: "failed",
+    code: "rate_limited",
+  });
+  await applyCallback({ client, write });
+  assertEquals(calls.some((c) => c.table === "drivers"), false);
+});

@@ -287,12 +287,12 @@ export function useOrderActionsController(order: Order, onOpenChange: (open: boo
   const editVerdict = evaluateOrderOperation('edit', editContext);
 
   const canCancel = cancelVerdict.allowed;
-  const canAddPriority = priorityVerdict.allowed;
-  // F-15: trocar motorista, bonus e favoritar/bloquear exigem `manager` no
-  // servidor (PAPEIS_POR_ACAO do lalamove-api; lalamove-uapi so barra o que e
-  // admin). A tela mostrava os botoes para `operator` e o clique morria em 403.
+  // F-15: trocar motorista e bonus exigem `manager` no servidor
+  // (PAPEIS_POR_ACAO do lalamove-api; lalamove-uapi so barra o que e admin).
+  // A tela mostrava os botoes para `operator` e o clique morria em 403.
   const { isManagerOrAbove } = usePermissions();
   const podeGerirFrota = isManagerOrAbove();
+  const canAddPriority = priorityVerdict.allowed && podeGerirFrota;
   const canChangeDriver = changeDriverVerdict.allowed && podeGerirFrota;
   const isTerminal = ['COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'].includes(order.status);
 

@@ -28,4 +28,18 @@ describe('authRedirect - volta para a tela pedida depois do login (etapa 286)', 
     expect(resolveRedirectFrom({ from: { pathname: '/alerts?severity=CRITICAL' } }))
       .toBe('/alerts?severity=CRITICAL');
   });
+
+  it('preserva search e hash do location do react-router (deep-link canonico)', () => {
+    expect(resolveRedirectFrom({ from: { pathname: '/orders', search: '?pedido=o-1' } }))
+      .toBe('/orders?pedido=o-1');
+    expect(resolveRedirectFrom({ from: { pathname: '/live-map', search: '?motorista=d-1', hash: '#foco' } }))
+      .toBe('/live-map?motorista=d-1#foco');
+    expect(resolveRedirectFrom({ from: { pathname: '/approvals', search: '?item=a-1' } }))
+      .toBe('/approvals?item=a-1');
+  });
+
+  it('search/hash que nao comecam com ?/# sao ignorados', () => {
+    expect(resolveRedirectFrom({ from: { pathname: '/orders', search: 'pedido=1', hash: 'x' } }))
+      .toBe('/orders');
+  });
 });

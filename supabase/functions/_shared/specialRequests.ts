@@ -55,8 +55,17 @@ export const SPECIAL_REQUESTS_BY_SERVICE: Readonly<Record<string, readonly strin
   ],
 };
 
-/** Todas as serviceTypes do catálogo BR. */
+/**
+ * Chaves da matriz, na ordem do objeto. A tela e a edge precisam concordar:
+ * o teste de paridade (`lalamoveSpecialRequests.parity.test.ts`) compara esta
+ * lista com a do catalogo e reprova quando alguem mexe so de um lado.
+ */
 export const SERVICE_TYPES: readonly string[] = Object.keys(SPECIAL_REQUESTS_BY_SERVICE);
+
+/** Todos os códigos que existem em pelo menos um serviceType do catálogo BR. */
+const TODOS_OS_CODIGOS: ReadonlySet<string> = new Set(
+  Object.values(SPECIAL_REQUESTS_BY_SERVICE).flat(),
+);
 
 export function isKnownServiceType(serviceType: string): boolean {
   return serviceType in SPECIAL_REQUESTS_BY_SERVICE;
@@ -64,7 +73,14 @@ export function isKnownServiceType(serviceType: string): boolean {
 
 export interface SanitizedSpecialRequests {
   clean: string[];
+  /** Tudo o que saiu: desconhecidos e incompatíveis. */
   dropped: string[];
+  /**
+   * Item 252: códigos que existem no catálogo BR mas não valem para este
+   * serviceType. Diferente de `dropped`, aqui a cotação é RECUSADA com 400 -
+   * o operador escolheu um extra que não vai junto (ex.: ajudante em CAR).
+   */
+  incompatible: string[];
   /** Motivo legível quando a entrada é recusada por inteiro. */
   error?: string;
 }
@@ -87,15 +103,22 @@ export function sanitizeSpecialRequests(
     return {
       clean: [],
       dropped: [],
+      incompatible: [],
       error: `serviceType "${serviceType}" não existe no catálogo Lalamove BR.`,
     };
   }
-  if (!requested?.length) return { clean: [], dropped: [] };
+  if (!requested?.length) return { clean: [], dropped: [], incompatible: [] };
   const allowed = SPECIAL_REQUESTS_BY_SERVICE[serviceType];
   const clean: string[] = [];
   const dropped: string[] = [];
+  const incompatible: string[] = [];
   for (const sr of requested) {
-    (allowed.includes(sr) ? clean : dropped).push(sr);
+    if (allowed.includes(sr)) {
+      clean.push(sr);
+    } else {
+      dropped.push(sr);
+      if (TODOS_OS_CODIGOS.has(sr)) incompatible.push(sr);
+    }
   }
-  return { clean, dropped };
+  return { clean, dropped, incompatible };
 }

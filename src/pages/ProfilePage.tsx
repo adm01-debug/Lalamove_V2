@@ -1,5 +1,6 @@
 import { useState, useEffect, useId } from 'react';
 import { logger } from '@/utils/logger';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
 import { Badge } from '@/components/ui/badge';
@@ -74,7 +75,6 @@ function ProfilePage() {
   // Reage a mudanças no user (ex: após salvar)
   useEffect(() => {
     const current = getDisplayName(user) ?? userEmail.split('@')[0];
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDisplayName(current);
     setEditName(current);
   }, [user?.user_metadata?.full_name, user?.user_metadata?.name, userEmail]);
@@ -131,11 +131,10 @@ function ProfilePage() {
     <div className="container mx-auto p-6 space-y-6">
       <div className="flex items-center gap-4">
         <div className="p-3 rounded-xl bg-gradient-to-br from-primary to-accent">
-          <User className="w-6 h-6 text-white" />
+          <User aria-hidden="true" className="w-6 h-6 text-white" />
         </div>
         <div>
-          <h1 className="text-3xl font-bold">Meu Perfil</h1>
-          <p className="text-muted-foreground">Informações da sua conta e permissões</p>
+          <PageHeader titulo="Meu Perfil" descricao="Informações da sua conta e permissões" />
         </div>
       </div>
 
@@ -143,7 +142,7 @@ function ProfilePage() {
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <User className="w-5 h-5" />
+              <User aria-hidden="true" className="w-5 h-5" />
               Informações da Conta
             </CardTitle>
             <CardDescription>Seus dados de identificação no sistema</CardDescription>
@@ -152,7 +151,7 @@ function ProfilePage() {
             {/* Campo Nome - editável */}
             <div className="p-3 rounded-lg bg-secondary/30">
               <div className="flex items-start gap-3">
-                <User className="w-4 h-4 mt-2 text-muted-foreground shrink-0" />
+                <User aria-hidden="true" className="w-4 h-4 mt-2 text-muted-foreground shrink-0" />
                 <div className="flex-1 min-w-0">
                   <label htmlFor={nameInputId} className="text-xs text-muted-foreground">Nome de exibição</label>
                   {isEditing ? (
@@ -184,9 +183,9 @@ function ProfilePage() {
                         aria-label="Salvar nome"
                       >
                         {isSaving ? (
-                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />
                         ) : (
-                          <Save className="w-4 h-4" />
+                          <Save aria-hidden="true" className="w-4 h-4" />
                         )}
                       </Button>
                       <Button
@@ -197,7 +196,7 @@ function ProfilePage() {
                         className="h-9 px-3"
                         aria-label="Cancelar edição"
                       >
-                        <X className="w-4 h-4" />
+                        <X aria-hidden="true" className="w-4 h-4" />
                       </Button>
                     </div>
                   ) : (
@@ -210,7 +209,7 @@ function ProfilePage() {
                         className="h-7 px-2"
                         aria-label="Editar nome"
                       >
-                        <Edit2 className="w-3.5 h-3.5" />
+                        <Edit2 aria-hidden="true" className="w-3.5 h-3.5" />
                       </Button>
                     </div>
                   )}
@@ -224,7 +223,7 @@ function ProfilePage() {
             </div>
 
             <div className="flex items-start gap-3 p-3 rounded-lg bg-secondary/30">
-              <Mail className="w-4 h-4 mt-0.5 text-muted-foreground" />
+              <Mail aria-hidden="true" className="w-4 h-4 mt-0.5 text-muted-foreground" />
               <div className="flex-1">
                 <p className="text-xs text-muted-foreground">Email</p>
                 <p className="font-mono text-sm">{userEmail}</p>
@@ -232,7 +231,7 @@ function ProfilePage() {
             </div>
 
             <div className="flex items-start gap-3 p-3 rounded-lg bg-secondary/30">
-              <Shield className="w-4 h-4 mt-0.5 text-muted-foreground" />
+              <Shield aria-hidden="true" className="w-4 h-4 mt-0.5 text-muted-foreground" />
               <div className="flex-1">
                 <p className="text-xs text-muted-foreground">ID do Usuário</p>
                 <p className="font-mono text-xs text-muted-foreground break-all">{userId}</p>
@@ -240,7 +239,7 @@ function ProfilePage() {
             </div>
 
             <div className="flex items-start gap-3 p-3 rounded-lg bg-secondary/30">
-              <Calendar className="w-4 h-4 mt-0.5 text-muted-foreground" />
+              <Calendar aria-hidden="true" className="w-4 h-4 mt-0.5 text-muted-foreground" />
               <div className="flex-1">
                 <p className="text-xs text-muted-foreground">Conta criada em</p>
                 <p className="text-sm">{formatDateTime(user?.created_at)}</p>
@@ -248,7 +247,7 @@ function ProfilePage() {
             </div>
 
             <div className="flex items-start gap-3 p-3 rounded-lg bg-secondary/30">
-              <Clock className="w-4 h-4 mt-0.5 text-muted-foreground" />
+              <Clock aria-hidden="true" className="w-4 h-4 mt-0.5 text-muted-foreground" />
               <div className="flex-1">
                 <p className="text-xs text-muted-foreground">Último acesso</p>
                 <p className="text-sm">{formatDateTime(user?.last_sign_in_at)}</p>
@@ -260,7 +259,7 @@ function ProfilePage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Crown className="w-5 h-5 text-warning" />
+              <Crown aria-hidden="true" className="w-5 h-5 text-warning" />
               Suas Roles
             </CardTitle>
             <CardDescription>Permissões atribuídas</CardDescription>
@@ -269,13 +268,13 @@ function ProfilePage() {
             <div className="space-y-2">
               {permissionsLoading ? (
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />
                   Carregando permissões...
                 </div>
               ) : userRoles && userRoles.length > 0 ? (
                 userRoles.map((role) => (
                   <Badge key={role.id} variant="default" className="w-full justify-center py-2">
-                    <Crown className="w-3 h-3 mr-1" />
+                    <Crown aria-hidden="true" className="w-3 h-3 mr-1" />
                     {ROLE_LABELS[role.role] ?? role.role}
                   </Badge>
                 ))
@@ -288,7 +287,7 @@ function ProfilePage() {
 
             <div className="pt-4 border-t border-border/50">
               <div className="flex items-center gap-2 text-sm">
-                <Activity className="w-4 h-4 text-primary" />
+                <Activity aria-hidden="true" className="w-4 h-4 text-primary" />
                 <span className="text-muted-foreground">Permissões ativas:</span>
                 <span className="font-bold text-primary">
                   {permissionsLoading ? '…' : (userPermissions?.length ?? 0)}
@@ -299,7 +298,7 @@ function ProfilePage() {
             {!permissionsLoading && userRoles?.some((r) => r.role === 'admin') && (
               <div className="p-3 rounded-lg bg-warning/10 border border-warning/20">
                 <div className="flex items-center gap-2">
-                  <Crown className="w-4 h-4 text-warning" />
+                  <Crown aria-hidden="true" className="w-4 h-4 text-warning" />
                   <p className="text-xs font-medium text-warning">Acesso Total</p>
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">
@@ -314,7 +313,7 @@ function ProfilePage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Activity className="w-5 h-5" />
+            <Activity aria-hidden="true" className="w-5 h-5" />
             Atividade da Conta
           </CardTitle>
           <CardDescription>Estatísticas de uso e engajamento</CardDescription>
@@ -323,7 +322,7 @@ function ProfilePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-lg bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20">
               <div className="flex items-center gap-2 mb-2">
-                <Activity className="w-4 h-4 text-primary" />
+                <Activity aria-hidden="true" className="w-4 h-4 text-primary" />
                 <p className="text-xs text-muted-foreground">Total de Logins</p>
               </div>
               <p className="text-2xl font-bold text-primary">{authStats.total}</p>
@@ -331,7 +330,7 @@ function ProfilePage() {
 
             <div className="p-4 rounded-lg bg-gradient-to-br from-success/10 to-success/5 border border-success/20">
               <div className="flex items-center gap-2 mb-2">
-                <CheckCircle2 className="w-4 h-4 text-success" />
+                <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-success" />
                 <p className="text-xs text-muted-foreground">Status</p>
               </div>
               <p className="text-2xl font-bold text-success">
@@ -341,7 +340,7 @@ function ProfilePage() {
 
             <div className="p-4 rounded-lg bg-gradient-to-br from-warning/10 to-warning/5 border border-warning/20">
               <div className="flex items-center gap-2 mb-2">
-                <Shield className="w-4 h-4 text-warning" />
+                <Shield aria-hidden="true" className="w-4 h-4 text-warning" />
                 <p className="text-xs text-muted-foreground">Permissões</p>
               </div>
               <p className="text-2xl font-bold text-warning">
@@ -357,7 +356,7 @@ function ProfilePage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Monitor className="w-5 h-5" />
+            <Monitor aria-hidden="true" className="w-5 h-5" />
             Dispositivos
           </CardTitle>
           <CardDescription>
@@ -367,7 +366,7 @@ function ProfilePage() {
         <CardContent>
           {devicesLoading ? (
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />
               Carregando dispositivos...
             </div>
           ) : devicesError ? (
@@ -388,9 +387,9 @@ function ProfilePage() {
                 >
                   <div className="p-2 rounded-lg bg-background/60">
                     {device.os === 'Windows' || device.os === 'Linux' || device.os === 'macOS' ? (
-                      <Monitor className="w-4 h-4 text-muted-foreground" />
+                      <Monitor aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
                     ) : (
-                      <Smartphone className="w-4 h-4 text-muted-foreground" />
+                      <Smartphone aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
                     )}
                   </div>
                   <div className="flex-1 min-w-[12rem]">
@@ -406,7 +405,7 @@ function ProfilePage() {
                   </div>
                   {device.is_trusted ? (
                     <Badge variant="success" className="gap-1">
-                      <CheckCircle2 className="w-3 h-3" />
+                      <CheckCircle2 aria-hidden="true" className="w-3 h-3" />
                       Confiável
                     </Badge>
                   ) : (
@@ -415,7 +414,7 @@ function ProfilePage() {
                       variant="outline"
                       onClick={() => trustDevice(device.id)}
                     >
-                      <Shield className="w-3.5 h-3.5 mr-1" />
+                      <Shield aria-hidden="true" className="w-3.5 h-3.5 mr-1" />
                       Confiar
                     </Button>
                   )}
@@ -426,7 +425,7 @@ function ProfilePage() {
                     onClick={() => setRenaming({ id: device.id, name: device.device_name ?? '' })}
                     aria-label={`Renomear dispositivo ${device.device_name || device.browser || ''}`.trim()}
                   >
-                    <Edit2 className="w-3.5 h-3.5" />
+                    <Edit2 aria-hidden="true" className="w-3.5 h-3.5" />
                   </Button>
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
@@ -437,7 +436,7 @@ function ProfilePage() {
                         disabled={isRemoving}
                         aria-label={`Remover dispositivo ${device.device_name || device.browser || ''}`.trim()}
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 aria-hidden="true" className="w-3.5 h-3.5" />
                       </Button>
                     </AlertDialogTrigger>
                     <AlertDialogContent>
@@ -493,7 +492,7 @@ function ProfilePage() {
               Cancelar
             </Button>
             <Button onClick={confirmRename} disabled={isRenaming || !renaming?.name.trim()}>
-              {isRenaming ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Salvar'}
+              {isRenaming ? <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" /> : 'Salvar'}
             </Button>
           </DialogFooter>
         </DialogContent>

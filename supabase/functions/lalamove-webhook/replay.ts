@@ -5,8 +5,11 @@
  * que cairia em `ON_GOING`) e decisao do dono e fica fora deste modulo.
  */
 
-import { crypto } from "https://deno.land/std@0.190.0/crypto/mod.ts";
-import { encode } from "https://deno.land/std@0.190.0/encoding/hex.ts";
+import { encodeHex } from "https://deno.land/std@0.224.0/encoding/hex.ts";
+
+// WebCrypto nativo (globalThis.crypto): o std@0.224.0/crypto/mod.ts carrega o
+// modulo wasm deno_std_wasm_crypto, que o bundler do Supabase CLI nao empacota
+// ("Unknown module") e derruba o deploy das edge functions.
 
 // -- Rate Limiting --
 export const RATE_LIMIT_WINDOW_MS = 60000;
@@ -102,5 +105,5 @@ export function checkRateLimit(
  */
 export async function computeIdempotencyKey(body: string): Promise<string> {
   const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(body));
-  return new TextDecoder().decode(encode(new Uint8Array(hash)));
+  return encodeHex(new Uint8Array(hash));
 }

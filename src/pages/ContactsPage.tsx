@@ -3,8 +3,9 @@
  * Lista, busca, edita (nome/endereço/tipo) e exclui contatos salvos.
  */
 import { useMemo, useState } from 'react';
-import { Pencil, Trash2, Users, Search, Loader2 } from 'lucide-react';
+import { Pencil, Trash2, Users, Search, Loader2, Upload } from 'lucide-react';
 import { useContacts, type Contact, type ContactKind } from '@/hooks/useContacts';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -36,6 +37,7 @@ import { mensagemDeErro } from '@/lib/edge-error';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useListaProgressiva } from '@/hooks/useListaProgressiva';
+import { ImportContactsDialog } from '@/components/contacts/ImportContactsDialog';
 
 const KIND_LABEL: Record<ContactKind, string> = {
   sender: 'Remetente',
@@ -53,9 +55,12 @@ export default function ContactsPage() {
   const [term, setTerm] = useState('');
   // Etapa 534: o filtro roda 300 ms depois da ultima tecla; o input segue instantaneo.
   const debouncedTerm = useDebouncedValue(term, 300);
-  const [kindFilter, setKindFilter] = useSearchParamsState<'all' | ContactKind>('tipo', 'all');
+  const [kindFilter, setKindFilter] = useSearchParamsState<'all' | ContactKind>('tipo', 'all', undefined, {
+    replace: true,
+  });
   const [editing, setEditing] = useState<Contact | null>(null);
   const [deleting, setDeleting] = useState<Contact | null>(null);
+  const [importOpen, setImportOpen] = useState(false);
 
   const list = useMemo(() => {
     const base = debouncedTerm.trim() || kindFilter !== 'all'
@@ -72,16 +77,20 @@ export default function ContactsPage() {
 
 
       <div className="container mx-auto px-4 py-6 space-y-4">
-        <header className="flex items-center gap-3">
+        <header className="flex flex-wrap items-center gap-3">
           <div className="rounded-lg bg-primary/10 p-2">
             <Users className="h-5 w-5 text-primary" aria-hidden="true" />
           </div>
-          <div>
-            <h1 className="text-2xl font-semibold text-foreground">Contatos salvos</h1>
-            <p className="text-sm text-muted-foreground">
-              {contacts.length} contato{contacts.length === 1 ? '' : 's'} · reutilizados automaticamente em novos pedidos
-            </p>
+          <div className="min-w-0">
+            <PageHeader
+              titulo="Contatos salvos"
+              descricao={`${contacts.length} contato${contacts.length === 1 ? '' : 's'} · reutilizados automaticamente em novos pedidos`}
+            />
           </div>
+          <Button variant="outline" className="ml-auto" onClick={() => setImportOpen(true)}>
+            <Upload className="h-4 w-4 mr-2" aria-hidden="true" />
+            Importar CSV
+          </Button>
         </header>
 
         <Card>
@@ -119,12 +128,12 @@ export default function ContactsPage() {
               <QueryState isError error={error} onRetry={refetch} />
             ) : isLoading ? (
               <div className="flex items-center justify-center py-16 text-muted-foreground">
-                <Loader2 className="h-5 w-5 animate-spin mr-2" />
+                <Loader2 aria-hidden="true" className="h-5 w-5 animate-spin mr-2" />
                 Carregando contatos…
               </div>
             ) : list.length === 0 ? (
               <div className="py-16 text-center text-muted-foreground">
-                <Users className="h-8 w-8 mx-auto mb-2 opacity-40" />
+                <Users aria-hidden="true" className="h-8 w-8 mx-auto mb-2 opacity-40" />
                 <p>Nenhum contato encontrado.</p>
                 <p className="text-xs mt-1">Contatos são salvos automaticamente ao criar pedidos.</p>
               </div>
@@ -154,7 +163,7 @@ export default function ContactsPage() {
                         onClick={() => setEditing(c)}
                         aria-label={`Editar ${c.name}`}
                       >
-                        <Pencil className="h-4 w-4" />
+                        <Pencil aria-hidden="true" className="h-4 w-4" />
                       </Button>
                       <Button
                         variant="ghost"
@@ -163,7 +172,7 @@ export default function ContactsPage() {
                         aria-label={`Excluir ${c.name}`}
                         className="text-destructive hover:text-destructive"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 aria-hidden="true" className="h-4 w-4" />
                       </Button>
                     </div>
                   </li>
@@ -183,6 +192,8 @@ export default function ContactsPage() {
           </CardContent>
         </Card>
       </div>
+
+      <ImportContactsDialog open={importOpen} onOpenChange={setImportOpen} />
 
       <EditContactDialog
         key={editing?.id ?? 'closed'}
@@ -320,7 +331,7 @@ function EditContactDialog({ contact, onClose, onSave, busy }: EditContactDialog
             }
             disabled={!canSave}
           >
-            {busy ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+            {busy ? <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin mr-2" /> : null}
             Salvar
           </Button>
         </DialogFooter>

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { ErrorBoundary } from './ErrorBoundary';
 
 vi.mock('@/utils/logger', () => ({
@@ -64,5 +64,17 @@ describe('Etapa 175 - ErrorBoundary por rota', () => {
       </ErrorBoundary>,
     );
     expect(screen.getByText('conteudo da rota')).toBeTruthy();
+  });
+
+  it('item 483: cartao de rota oferece Tentar de novo e Voltar para o destino', () => {
+    const aoVoltar = vi.fn();
+    render(
+      <ErrorBoundary scope="/reports/advanced" rotuloVoltar="Voltar para Relatórios" aoVoltar={aoVoltar}>
+        <PaginaQuebrada />
+      </ErrorBoundary>,
+    );
+    expect(screen.getByRole('button', { name: /Tentar de novo/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Voltar para Relatórios' }));
+    expect(aoVoltar).toHaveBeenCalledTimes(1);
   });
 });

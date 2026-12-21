@@ -72,6 +72,15 @@ export default defineConfig(({ mode }) => ({
             { name: 'charts', test: /[\\/]node_modules[\\/](recharts|d3-[a-z]+|victory-vendor)[\\/]/ },
             { name: 'motion', test: /[\\/]node_modules[\\/]framer-motion[\\/]/ },
             { name: 'supabase', test: /[\\/]node_modules[\\/]@supabase[\\/]/ },
+            // Item 238 (UX-193): menu, cabecalho e barra inferior num pedaco proprio
+            // para a navegacao ter teto de tamanho (chave `layout` do
+            // performance-budget.json). Medido na #1618: 346,7 KB / 103,6 KB gzip.
+            // So `src/components/layout` entra: o AppLayout importa quase todo o app,
+            // entao o pedaco e o grafo do AppLayout, nao um subconjunto de telas.
+            // `src/routes.ts` fica de fora de proposito: o App.tsx importa a mesma
+            // lista, e duas entradas num grupo `test`-based duplicam o modulo em vez
+            // de compartilhar.
+            { name: 'layout', test: /[\\/]src[\\/]components[\\/]layout[\\/]/ },
             // `xlsx`/`jspdf` NAO tem grupo proprio de proposito: um grupo nomeado
             // que carrega `__vite__mapDeps` (todo chunk que faz import() interno,
             // como o xlsx com html2canvas) fazia o rolldown jogar o
@@ -98,12 +107,20 @@ export default defineConfig(({ mode }) => ({
     serviceWorkerBuildPlugin(HOSTS_PREVIEW),
   ].filter(Boolean),
   resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-      react: path.resolve(__dirname, "./node_modules/react"),
-      "react-dom": path.resolve(__dirname, "./node_modules/react-dom"),
-      "react/jsx-runtime": path.resolve(__dirname, "./node_modules/react/jsx-runtime.js"),
-    },
+    alias: [
+      // Item 218 (etapa 129): todo icone do lucide-react passa pelo wrapper, que
+      // marca como decorativo (aria-hidden) quem nao tem rotulo proprio. Sem o
+      // redirecionamento, o padrao so valeria para quem trocasse o import.
+      // So o specifier exato: um alias de string seria substring e pegaria
+      // tambem `lucide-react/dist/esm/lucide-react.js`, que o wrapper importa.
+      { find: /^lucide-react$/, replacement: path.resolve(__dirname, "./src/lib/icones-lucide.tsx") },
+      // Os demais viram regex tambem: o Vite compara o inicio da string, e um
+      // `react` literal apanhava `react-hook-form` e `react/jsx-runtime`.
+      { find: /^@\//, replacement: path.resolve(__dirname, "./src") + "/" },
+      { find: /^react$/, replacement: path.resolve(__dirname, "./node_modules/react") },
+      { find: /^react-dom$/, replacement: path.resolve(__dirname, "./node_modules/react-dom") },
+      { find: /^react\/jsx-runtime$/, replacement: path.resolve(__dirname, "./node_modules/react/jsx-runtime.js") },
+    ],
     dedupe: ["react", "react-dom", "react/jsx-runtime"],
   },
   optimizeDeps: {

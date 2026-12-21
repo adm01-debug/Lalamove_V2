@@ -19,7 +19,7 @@ export function ReportsCostTab({ cost, daily }: ReportsCostTabProps) {
     <div className="space-y-6">
   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
     <Card variant="glass">
-      <CardHeader><CardTitle className="text-base flex items-center gap-2"><TrendingUp className="w-4 h-4 text-primary" /> Custo diário</CardTitle></CardHeader>
+      <CardHeader><CardTitle className="text-base flex items-center gap-2"><TrendingUp aria-hidden="true" className="w-4 h-4 text-primary" /> Custo diário</CardTitle></CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={280}>
           <AreaChart data={daily}>

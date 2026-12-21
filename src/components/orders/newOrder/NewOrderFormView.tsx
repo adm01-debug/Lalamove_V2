@@ -122,7 +122,7 @@ export function NewOrderFormView({ controller: c, onCancel }: NewOrderFormViewPr
 
       {c.error && (
         <div className="flex items-center gap-2 p-3 rounded-lg bg-destructive/10 border border-destructive/30 text-destructive text-sm">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
+          <AlertTriangle aria-hidden="true" className="w-4 h-4 shrink-0" />
           {c.error}
         </div>
       )}
@@ -138,7 +138,7 @@ export function NewOrderFormView({ controller: c, onCancel }: NewOrderFormViewPr
           variant="ghost"
           onClick={() => (indice === 0 ? onCancel() : setIndice(i => Math.max(0, i - 1)))}
         >
-          {indice === 0 ? 'Cancelar' : (<><ArrowLeft className="w-4 h-4 mr-2" />Voltar</>)}
+          {indice === 0 ? 'Cancelar' : (<><ArrowLeft aria-hidden="true" className="w-4 h-4 mr-2" />Voltar</>)}
         </Button>
 
         {ultimo ? (
@@ -148,7 +148,7 @@ export function NewOrderFormView({ controller: c, onCancel }: NewOrderFormViewPr
             disabled={!c.isValid}
             title={motivo ?? undefined}
           >
-            <DollarSign className="w-4 h-4 mr-2" />
+            <DollarSign aria-hidden="true" className="w-4 h-4 mr-2" />
             Obter Cotacao
           </Button>
         ) : (
@@ -159,7 +159,7 @@ export function NewOrderFormView({ controller: c, onCancel }: NewOrderFormViewPr
             title={motivo ?? undefined}
           >
             Continuar
-            <ArrowRight className="w-4 h-4 ml-2" />
+            <ArrowRight aria-hidden="true" className="w-4 h-4 ml-2" />
           </Button>
         )}
       </div>

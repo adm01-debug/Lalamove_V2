@@ -11,6 +11,7 @@ import { useDriverIncidents } from '@/hooks/useIncidents';
 import { useLatestDriverEvaluation } from '@/hooks/useDriverEvaluations';
 import { QueryState } from '@/components/ui/query-state';
 import { severityConfig, typeIcons, typeLabels } from '@/pages/incidents/incidentLabels';
+import { toneClasses } from '@/lib/toneClasses';
 
 interface TabContentProps {
   driver: DriverWithIncidents;
@@ -39,7 +40,7 @@ function UltimaAvaliacao({ driverId }: { driverId: string }) {
     <Card variant="glass">
       <CardContent className="p-4 space-y-3">
         <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
-          <ShieldAlert className="w-4 h-4 text-primary" />Última avaliação de risco
+          <ShieldAlert aria-hidden="true" className="w-4 h-4 text-primary" />Última avaliação de risco
         </h4>
 
         {isLoading ? (
@@ -107,8 +108,8 @@ export function OverviewTab({ driver, completionRate, failureRate }: TabContentP
           <motion.div key={stat.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.05 }}>
             <Card variant="glass" className="overflow-hidden">
               <CardContent className="p-4">
-                <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center mb-3", `bg-${stat.color}/10`)}>
-                  <stat.icon className={cn("w-5 h-5", `text-${stat.color}`)} />
+                <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center mb-3", toneClasses(stat.color).bg10)}>
+                  <stat.icon className={cn("w-5 h-5", toneClasses(stat.color).text)} />
                 </div>
                 <p className="text-2xl font-bold text-foreground">
                   {stat.value}{stat.suffix && <span className="text-sm text-muted-foreground">{stat.suffix}</span>}
@@ -123,7 +124,7 @@ export function OverviewTab({ driver, completionRate, failureRate }: TabContentP
       <Card variant="glass">
         <CardContent className="p-4 space-y-4">
           <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
-            <Zap className="w-4 h-4 text-primary" />Desempenho Acumulado
+            <Zap aria-hidden="true" className="w-4 h-4 text-primary" />Desempenho Acumulado
           </h4>
           {/* Etapa 142: aqui havia um sparkline de 12 pontos gerado por Math.random().
               Nao existe serie historica de performance por motorista no banco, entao o
@@ -156,7 +157,7 @@ export function OverviewTab({ driver, completionRate, failureRate }: TabContentP
               <CardContent className="p-4">
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center flex-shrink-0">
-                    <AlertTriangle className="w-6 h-6 text-destructive" />
+                    <AlertTriangle aria-hidden="true" className="w-6 h-6 text-destructive" />
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-destructive mb-1">
@@ -177,7 +178,7 @@ export function OverviewTab({ driver, completionRate, failureRate }: TabContentP
             <Card variant="glass" className="border-destructive/30 bg-destructive/5">
               <CardContent className="p-4">
                 <h4 className="text-sm font-semibold text-destructive mb-2 flex items-center gap-2">
-                  <Ban className="w-4 h-4" />Motivo da Blacklist
+                  <Ban aria-hidden="true" className="w-4 h-4" />Motivo da Blacklist
                 </h4>
                 <p className="text-sm text-muted-foreground">{driver.blacklistReason}</p>
               </CardContent>
@@ -216,7 +217,7 @@ export function PerformanceTab({ driver, completionRate, failedDeliveries }: Tab
       <Card variant="glass">
         <CardContent className="p-4 space-y-4">
           <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
-            <Award className="w-4 h-4 text-warning" />Indicadores de Desempenho
+            <Award aria-hidden="true" className="w-4 h-4 text-warning" />Indicadores de Desempenho
           </h4>
           <div className="space-y-3">
             {[
@@ -229,7 +230,7 @@ export function PerformanceTab({ driver, completionRate, failedDeliveries }: Tab
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-sm text-muted-foreground">{metric.label}</span>
                     <div className="flex items-center gap-1">
-                      {metric.trend === 'up' ? <TrendingUp className="w-3 h-3 text-success" /> : <TrendingDown className="w-3 h-3 text-destructive" />}
+                      {metric.trend === 'up' ? <TrendingUp aria-hidden="true" className="w-3 h-3 text-success" /> : <TrendingDown aria-hidden="true" className="w-3 h-3 text-destructive" />}
                       <span className="text-sm font-semibold">{metric.value.toFixed(0)}%</span>
                     </div>
                   </div>
@@ -253,13 +254,13 @@ export function HistoryTab({ driver }: Pick<TabContentProps, 'driver'>) {
       <Card variant="glass">
         <CardContent className="p-4">
           <h4 className="text-sm font-semibold text-foreground mb-4 flex items-center gap-2">
-            <History className="w-4 h-4 text-primary" />Atividade Recente
+            <History aria-hidden="true" className="w-4 h-4 text-primary" />Atividade Recente
           </h4>
           <div className="space-y-4">
             {driver.lastActiveAt && (
               <div className="flex items-start gap-3">
                 <div className="w-8 h-8 rounded-lg bg-info/10 flex items-center justify-center flex-shrink-0">
-                  <Activity className="w-4 h-4 text-info" />
+                  <Activity aria-hidden="true" className="w-4 h-4 text-info" />
                 </div>
                 <div>
                   <p className="text-sm font-medium text-foreground">Última Atividade</p>
@@ -270,7 +271,7 @@ export function HistoryTab({ driver }: Pick<TabContentProps, 'driver'>) {
             {driver.updatedAt && (
               <div className="flex items-start gap-3">
                 <div className="w-8 h-8 rounded-lg bg-warning/10 flex items-center justify-center flex-shrink-0">
-                  <Target className="w-4 h-4 text-warning" />
+                  <Target aria-hidden="true" className="w-4 h-4 text-warning" />
                 </div>
                 <div>
                   <p className="text-sm font-medium text-foreground">Última Atualização</p>
@@ -281,7 +282,7 @@ export function HistoryTab({ driver }: Pick<TabContentProps, 'driver'>) {
             {driver.createdAt && (
               <div className="flex items-start gap-3">
                 <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <User className="w-4 h-4 text-primary" />
+                  <User aria-hidden="true" className="w-4 h-4 text-primary" />
                 </div>
                 <div>
                   <p className="text-sm font-medium text-foreground">Cadastrado</p>

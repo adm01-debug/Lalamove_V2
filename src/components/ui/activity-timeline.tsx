@@ -45,7 +45,7 @@ export function ActivityTimeline({ events, maxItems = 10, className, onLoadMore,
   if (events.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-center">
-        <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mb-3"><Clock className="w-6 h-6 text-muted-foreground" /></div>
+        <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mb-3"><Clock aria-hidden="true" className="w-6 h-6 text-muted-foreground" /></div>
         <p className="text-sm font-medium text-muted-foreground">Nenhuma atividade recente</p>
         <p className="text-xs text-muted-foreground/70 mt-1">Novas atividades aparecerão aqui</p>
       </div>
@@ -56,7 +56,7 @@ export function ActivityTimeline({ events, maxItems = 10, className, onLoadMore,
     <div className={cn("space-y-4", className)}>
       {showFilters && onFilterChange && (
         <div className="flex items-center gap-2 pb-3 border-b overflow-x-auto">
-          <Filter className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+          <Filter aria-hidden="true" className="w-4 h-4 text-muted-foreground flex-shrink-0" />
           {(['all', 'delivery', 'alert', 'approval', 'incident', 'info'] as const).map((type) => (
             <Button key={type} variant={filter === type ? "secondary" : "ghost"} size="sm" className="h-7 text-xs whitespace-nowrap" onClick={() => onFilterChange(type)}>
               {type === 'all' ? 'Todos' : type === 'delivery' ? '🚚 Entregas' : type === 'alert' ? '🔔 Alertas' : type === 'approval' ? '✋ Aprovações' : type === 'incident' ? '⚠️ Incidentes' : 'ℹ️ Info'}
@@ -80,7 +80,7 @@ export function ActivityTimeline({ events, maxItems = 10, className, onLoadMore,
       {(hasMore || filteredEvents.length > maxItems) && (
         <div className="text-center pt-4 border-t">
           <Button variant="ghost" size="sm" className="text-xs" onClick={onLoadMore} disabled={loading}>
-            {loading ? <motion.div className="w-4 h-4 border-2 border-muted-foreground border-t-transparent rounded-full mr-2" animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }} /> : <ChevronDown className="w-4 h-4 mr-1" />}
+            {loading ? <motion.div className="w-4 h-4 border-2 border-muted-foreground border-t-transparent rounded-full mr-2" animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }} /> : <ChevronDown aria-hidden="true" className="w-4 h-4 mr-1" />}
             {loading ? 'Carregando...' : `Ver mais ${filteredEvents.length - maxItems} eventos`}
           </Button>
         </div>

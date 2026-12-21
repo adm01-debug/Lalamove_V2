@@ -6,6 +6,7 @@ import { EXTENDED_SEARCH_HELP } from '@/hooks/useFuseSearch';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
+import { MOTION_FAST } from '@/lib/motion';
 
 interface SearchInputWithHelpProps {
   value: string;
@@ -29,7 +30,7 @@ export function SearchInputWithHelp({
   return (
     <div className={cn('relative', className)}>
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
           placeholder={placeholder}
           value={value}
@@ -46,7 +47,7 @@ export function SearchInputWithHelp({
             showHelp && 'text-primary'
           )}
         >
-          {showHelp ? <X className="h-4 w-4" /> : <HelpCircle className="h-4 w-4" />}
+          {showHelp ? <X aria-hidden="true" className="h-4 w-4" /> : <HelpCircle aria-hidden="true" className="h-4 w-4" />}
         </button>
       </div>
 
@@ -56,13 +57,13 @@ export function SearchInputWithHelp({
             initial={{ opacity: 0, y: -10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            transition={{ duration: 0.15 }}
+            transition={{ duration: MOTION_FAST }}
             className="absolute z-50 top-full left-0 right-0 mt-2 p-4 bg-popover border border-border rounded-lg shadow-lg"
           >
             <div className="space-y-4">
               <div>
                 <h4 className="text-sm font-semibold text-foreground mb-2 flex items-center gap-2">
-                  <Search className="h-4 w-4" />
+                  <Search aria-hidden="true" className="h-4 w-4" />
                   {t('search.advancedOperators', 'Operadores de Busca Avançada')}
                 </h4>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">

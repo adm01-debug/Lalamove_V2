@@ -2,6 +2,7 @@ import { useState, useRef, useCallback, ReactNode } from 'react';
 import { motion, useMotionValue, useTransform, AnimatePresence, useMotionValueEvent } from 'framer-motion';
 import { RefreshCw, ArrowDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { MOTION_BASE } from '@/lib/motion';
 
 interface PullToRefreshProps {
   onRefresh: () => Promise<void>;
@@ -115,7 +116,7 @@ export function PullToRefresh({
             initial={{ height: 0 }}
             animate={{ height: isRefreshing ? 60 : pullValue }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: MOTION_BASE }}
           >
             <motion.div
               className={cn(
@@ -126,10 +127,10 @@ export function PullToRefresh({
               style={{ scale: indicatorScale }}
             >
               {isRefreshing ? (
-                <RefreshCw className="w-5 h-5 text-primary animate-spin" />
+                <RefreshCw aria-hidden="true" className="w-5 h-5 text-primary animate-spin" />
               ) : (
                 <motion.div style={{ rotate: indicatorRotate }}>
-                  <ArrowDown className="w-5 h-5 text-primary" />
+                  <ArrowDown aria-hidden="true" className="w-5 h-5 text-primary" />
                 </motion.div>
               )}
             </motion.div>

@@ -28,6 +28,8 @@ export interface OrderEditDiff {
   summary: string | null;
   /** Campos que o payload atualizou, para o "antes" nao ficar velho. */
   patches: StopPatch[];
+  /** Novo `scheduleAt` valido, quando o horario agendado mudou (ISO). */
+  scheduledAt?: string;
 }
 
 interface StopPayload {
@@ -52,6 +54,26 @@ function brl(value: number): string {
   return `R$ ${value.toFixed(2).replace(".", ",")}`;
 }
 
+function horarioBrasilia(iso: string): string | null {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  const fmt = new Intl.DateTimeFormat("pt-BR", {
+    timeZone: "America/Sao_Paulo",
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  return fmt.format(d).replace(",", "");
+}
+
+function mesmoInstante(a: string, b: string): boolean {
+  const ta = new Date(a).getTime();
+  const tb = new Date(b).getTime();
+  if (Number.isNaN(ta) || Number.isNaN(tb)) return a === b;
+  return ta === tb;
+}
+
 /**
  * Compara o payload com o que esta gravado e devolve resumo + patches.
  * `previousTotal` e o `total_cost` anterior, quando conhecido.
@@ -60,6 +82,7 @@ export function diffOrderEdit(
   data: Record<string, unknown>,
   previous: StoredStop[] = [],
   previousTotal?: number | null,
+  previousScheduledAt?: string | null,
 ): OrderEditDiff {
   const parts: string[] = [];
   const patches: StopPatch[] = [];
@@ -110,6 +133,23 @@ export function diffOrderEdit(
     }
   }
 
+  // M7 (etapa 107): mudanca de horario agendado tambem e aviso ao motorista.
+  const scheduleRaw = data.scheduleAt ?? data.scheduled_at;
+  let scheduledAt: string | undefined;
+  if (typeof scheduleRaw === "string" && scheduleRaw.trim()) {
+    const novo = scheduleRaw.trim();
+    const antes = typeof previousScheduledAt === "string" && previousScheduledAt.trim()
+      ? previousScheduledAt.trim()
+      : null;
+    if (!antes || !mesmoInstante(novo, antes)) {
+      const legivel = horarioBrasilia(novo);
+      if (legivel) {
+        parts.push(`horario agora ${legivel}`);
+        scheduledAt = novo;
+      }
+    }
+  }
+
   const breakdown = data.priceBreakdown as Record<string, unknown> | undefined;
   const totalRaw = breakdown?.total;
   if (totalRaw !== undefined && totalRaw !== null && !Number.isNaN(Number(totalRaw))) {
@@ -126,5 +166,9 @@ export function diffOrderEdit(
   const tail = rest > 0 ? ` e mais ${rest}` : "";
   const summary = `${shown.join(", ")}${tail}.`;
   // Capitaliza a primeira letra: o resumo entra no meio de uma frase do template.
-  return { summary: summary.charAt(0).toUpperCase() + summary.slice(1), patches };
+  return {
+    summary: summary.charAt(0).toUpperCase() + summary.slice(1),
+    patches,
+    ...(scheduledAt ? { scheduledAt } : {}),
+  };
 }

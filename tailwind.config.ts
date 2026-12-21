@@ -14,6 +14,14 @@ export default {
       }
     },
     extend: {
+      transitionDuration: {
+        fast: 'var(--motion-fast)',
+        base: 'var(--motion-base)',
+        slow: 'var(--motion-slow)',
+      },
+      transitionTimingFunction: {
+        motion: 'var(--motion-ease)',
+      },
       fontFamily: {
         sans: [
           'Plus Jakarta Sans',

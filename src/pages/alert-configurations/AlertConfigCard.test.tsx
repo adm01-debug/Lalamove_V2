@@ -20,7 +20,8 @@ function makeConfig(over: Partial<AlertConfiguration> = {}): AlertConfiguration 
     name: null,
     channel: 'whatsapp',
     is_enabled: true,
-    message_template: 'Olá {{pickup_contact_name}}, o motorista {{driver_name}} ({{driver_plate}}) chega em ~{{eta_min}} min.',
+    message_template:
+      'Olá {{pickup_contact_name}}, o motorista {{driver_name}} ({{driver_plate}}) chega em ~{{eta_min}} min.',
     notify_whatsapp: true,
     notify_email: false,
     notify_sms: false,
@@ -65,7 +66,10 @@ describe('AlertConfigCard — eventos geo (etapa 72)', () => {
     ];
     for (const [type, label] of cases) {
       const { unmount } = render(
-        <AlertConfigCard config={makeConfig({ alert_type: type as AlertConfiguration['alert_type'] })} index={0} />,
+        <AlertConfigCard
+          config={makeConfig({ alert_type: type as AlertConfiguration['alert_type'] })}
+          index={0}
+        />,
       );
       expect(screen.getByText(label)).toBeTruthy();
       unmount();
@@ -83,7 +87,12 @@ describe('AlertConfigCard — eventos geo (etapa 72)', () => {
   });
 
   it('preserva variável desconhecida no preview em vez de apagar', () => {
-    render(<AlertConfigCard config={makeConfig({ message_template: 'Oi {{variavel_inexistente}}' })} index={0} />);
+    render(
+      <AlertConfigCard
+        config={makeConfig({ message_template: 'Oi {{variavel_inexistente}}' })}
+        index={0}
+      />,
+    );
     fireEvent.click(screen.getByLabelText('Editar configuração'));
     const preview = document.querySelector('.whitespace-pre-wrap');
     expect(preview!.textContent).toContain('{{variavel_inexistente}}');
@@ -106,16 +115,52 @@ describe('AlertConfigCard — configuração de alerta (etapa 191)', () => {
   }
 
   it('reabre o formulário com os valores atuais, descartando o que foi digitado e não salvo', () => {
-    const config = makeConfig({ whatsapp_numbers: ['5511999999999'], email_addresses: ['a@b.com'] });
+    const config = makeConfig({
+      whatsapp_numbers: ['5511999999999'],
+      email_addresses: ['a@b.com'],
+    });
     render(<AlertConfigCard config={config} index={0} />);
 
     abrirEdicao();
     fireEvent.change(campo(/^5511/), { target: { value: '5511888888888' } });
     fireEvent.click(screen.getByText('Cancelar'));
 
+    // Item 235: fechar com alteracao nao salva pergunta antes de descartar.
+    fireEvent.click(screen.getByText('Descartar'));
+
     abrirEdicao();
     expect(campo(/^5511/).value).toBe('5511999999999');
     expect(campo(/@empresa/).value).toBe('a@b.com');
+  });
+
+  it('pede confirmacao antes de descartar edicao nao salva (item 235)', () => {
+    render(
+      <AlertConfigCard config={makeConfig({ whatsapp_numbers: ['5511999999999'] })} index={0} />,
+    );
+    abrirEdicao();
+    fireEvent.change(campo(/^5511/), { target: { value: '5511888888888' } });
+    fireEvent.click(screen.getByText('Cancelar'));
+
+    // O dialogo de edicao continua aberto e o aviso pede confirmacao.
+    expect(screen.getByText('Descartar as alteracoes?')).toBeTruthy();
+    expect(campo(/^5511/).value).toBe('5511888888888');
+    expect(mockMutate).not.toHaveBeenCalled();
+
+    // "Continuar editando" volta ao formulario com o que foi digitado.
+    fireEvent.click(screen.getByText('Continuar editando'));
+    expect(screen.queryByText('Descartar as alteracoes?')).toBeNull();
+    expect(campo(/^5511/).value).toBe('5511888888888');
+  });
+
+  it('fecha direto quando o formulario nao foi alterado (item 235)', () => {
+    render(
+      <AlertConfigCard config={makeConfig({ whatsapp_numbers: ['5511999999999'] })} index={0} />,
+    );
+    abrirEdicao();
+    fireEvent.click(screen.getByText('Cancelar'));
+
+    expect(screen.queryByText('Descartar as alteracoes?')).toBeNull();
+    expect(screen.queryByPlaceholderText(/^5511/)).toBeNull();
   });
 
   it('mantém o diálogo aberto enquanto salva e só fecha no sucesso', () => {
@@ -169,10 +214,7 @@ describe('AlertConfigCard — configuração de alerta (etapa 191)', () => {
     fireEvent.click(screen.getByText('Salvar'));
 
     const [payload] = mockMutate.mock.calls[0];
-    expect(payload.updates.whatsapp_numbers).toEqual([
-      '+5541999998888',
-      '120363000000000000@g.us',
-    ]);
+    expect(payload.updates.whatsapp_numbers).toEqual(['+5541999998888', '120363000000000000@g.us']);
   });
 });
 
@@ -192,7 +234,10 @@ describe('AlertConfigCard — escalonamento (etapa 237)', () => {
 
     fireEvent.click(screen.getByRole('switch', { name: /Escalonar se ninguém reconhecer/i }));
 
-    expect(mockMutate).toHaveBeenCalledWith({ id: 'cfg-1', updates: { escalation_enabled: false } });
+    expect(mockMutate).toHaveBeenCalledWith({
+      id: 'cfg-1',
+      updates: { escalation_enabled: false },
+    });
   });
 
   it('mostra o prazo em minutos vindo de escalation_after_seconds', () => {

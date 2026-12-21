@@ -15,7 +15,7 @@ export const OfflineIndicator = forwardRef<HTMLDivElement>(function OfflineIndic
         className="fixed top-0 left-0 right-0 z-[100] bg-amber-500 text-amber-950 animate-slide-down"
       >
         <div className="container mx-auto px-4 py-2 flex items-center justify-center gap-2">
-          <WifiOff className="h-4 w-4" />
+          <WifiOff aria-hidden="true" className="h-4 w-4" />
           <span className="text-sm font-medium">
             Você está offline. Algumas funcionalidades podem estar limitadas.
           </span>
@@ -32,7 +32,7 @@ export const OfflineIndicator = forwardRef<HTMLDivElement>(function OfflineIndic
       >
         <div className="container mx-auto px-4 py-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Download className="h-4 w-4" />
+            <Download aria-hidden="true" className="h-4 w-4" />
             <span className="text-sm font-medium">Nova versão disponível!</span>
           </div>
           <div className="flex items-center gap-2">
@@ -42,7 +42,7 @@ export const OfflineIndicator = forwardRef<HTMLDivElement>(function OfflineIndic
               onClick={updateServiceWorker}
               className="h-7 text-xs gap-1"
             >
-              <RefreshCw className="h-3 w-3" />
+              <RefreshCw aria-hidden="true" className="h-3 w-3" />
               Atualizar
             </Button>
             <Button
@@ -51,7 +51,7 @@ export const OfflineIndicator = forwardRef<HTMLDivElement>(function OfflineIndic
               onClick={() => setDismissed(true)}
               className="h-7 w-7 p-0"
             >
-              <X className="h-3 w-3" />
+              <X aria-hidden="true" className="h-3 w-3" />
             </Button>
           </div>
         </div>
@@ -77,7 +77,7 @@ export function ConnectionStatus() {
         )}
         title={isOnline ? 'Online' : 'Offline'}
       >
-        {isOnline ? <Wifi className="h-4 w-4" /> : <WifiOff className="h-4 w-4" />}
+        {isOnline ? <Wifi aria-hidden="true" className="h-4 w-4" /> : <WifiOff aria-hidden="true" className="h-4 w-4" />}
     </div>
   );
 }
@@ -90,7 +90,7 @@ export function OfflineStatusBadge() {
   
   return (
     <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-full bg-warning/10 text-warning border border-warning/30">
-      <WifiOff className="h-3 w-3" />
+      <WifiOff aria-hidden="true" className="h-3 w-3" />
       Offline
     </span>
   );
@@ -103,7 +103,6 @@ export function ConnectionQuality() {
   
   useEffect(() => {
     if (!isOnline) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setQuality('poor');
       return;
     }
@@ -182,7 +181,7 @@ export const InstallPrompt = forwardRef<HTMLDivElement>(function InstallPrompt(_
       <div className="bg-card border border-border rounded-xl shadow-2xl p-4">
         <div className="flex items-start gap-3">
           <div className="p-2 rounded-lg bg-primary/10">
-            <Download className="h-5 w-5 text-primary" />
+            <Download aria-hidden="true" className="h-5 w-5 text-primary" />
           </div>
           <div className="flex-1">
             <h3 className="font-semibold text-sm">Instalar App</h3>

@@ -41,7 +41,6 @@ export function NavigationHistoryProvider({ children }: { children: ReactNode })
   }, [historico]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setHistorico((atual) => {
       let base = atual;
       // POP = botao Voltar/Avancar do navegador: desfaz a ultima entrada antes de

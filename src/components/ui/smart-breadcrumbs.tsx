@@ -25,10 +25,9 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import {
-  routeLabels,
   sectionConfig,
-  routeToSection,
   pageQuickActions,
+  seloDeSecaoAgrega,
   getRecentPages,
   saveRecentPage,
   getFavoritePages,
@@ -38,7 +37,10 @@ import {
   type RecentPage,
   type FavoritePage,
 } from './breadcrumb-config';
-import { breadcrumbDoPath } from '@/routes/route-config';
+import { getHighestRole, meetsRole } from '@/lib/roles';
+import { usePermissions } from '@/hooks/usePermissions';
+import { ALIASES_DE_ROTA, breadcrumbDoPath, rotaPorPath } from '@/routes/route-config';
+import { trilhaDoPath, useRouteMeta } from '@/hooks/useRouteMeta';
 
 interface SmartBreadcrumbsProps {
   className?: string;
@@ -57,19 +59,21 @@ export function SmartBreadcrumbs({
 }: SmartBreadcrumbsProps) {
   const location = useLocation();
   const navigate = useNavigate();
+  const { userRoles } = usePermissions();
+  const papelDoUsuario = getHighestRole(userRoles);
+  // Item 475: atalho de recente/favorito não pode levar a rota que o papel não abre.
+  const podeAbrir = (path: string) =>
+    meetsRole(papelDoUsuario, rotaPorPath(path)?.requiredRole);
   const [recentPages, setRecentPages] = useState<RecentPage[]>([]);
   const [favoritePages, setFavoritePages] = useState<FavoritePage[]>([]);
   const [isFav, setIsFav] = useState(false);
 
-  const pathSegments = location.pathname.split('/').filter(Boolean);
-  const currentSegment = pathSegments[pathSegments.length - 1] || 'dashboard';
-  const currentPageInfo = routeLabels[currentSegment] || { label: currentSegment, description: '' };
-  const currentSection = routeToSection[currentSegment];
-  const sectionInfo = currentSection ? sectionConfig[currentSection] : null;
-  const quickActions = pageQuickActions[currentSegment] || [];
+  // Item 462: um so lugar resolve "onde estou" (alias, rotulo, secao, segmento).
+  const meta = useRouteMeta();
+  const currentPageInfo = { label: meta.label, description: meta.description };
+  const quickActions = useMemo(() => pageQuickActions(meta.path), [meta.path]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setRecentPages(getRecentPages());
     setFavoritePages(getFavoritePages());
     setIsFav(checkIsFavorite(location.pathname));
@@ -79,11 +83,18 @@ export function SmartBreadcrumbs({
     return () => clearTimeout(timer);
   }, [location.pathname, currentPageInfo.label]);
 
+  // Item 614 (UX-043): tela sem tela-pai nao ganha trilha — "Inicio > Pedidos"
+  // some, porque o Dashboard ja esta no menu e no proprio Voltar.
+  const temTelaPai = useMemo(() => {
+    const canonico = ALIASES_DE_ROTA[location.pathname] ?? location.pathname;
+    return Boolean(rotaPorPath(canonico)?.parent);
+  }, [location.pathname]);
+
   const breadcrumbs = useMemo<BreadcrumbItem[]>(() => {
     const items: BreadcrumbItem[] = [{ label: 'Home', path: '/', icon: Home }];
     // UX-041: a trilha vem da cadeia de `parent` do route-config, não do split da
     // URL — `/cache-status` aparece sob Configurações mesmo sem morar em /settings.
-    for (const rota of breadcrumbDoPath(location.pathname)) {
+    for (const rota of trilhaDoPath(location.pathname)) {
       items.push({
         label: rota.label,
         path: rota.path,
@@ -93,6 +104,15 @@ export function SmartBreadcrumbs({
     }
     return items;
   }, [location.pathname]);
+
+  // Item 616: o selo da secao so aparece quando a trilha nao carrega a mesma informacao.
+  const sectionInfo = useMemo(() => {
+    if (!meta.section) return null;
+    const pathsDaTrilha = breadcrumbs
+      .filter((item) => !item.icon && item.path !== meta.path)
+      .map((item) => item.path);
+    return seloDeSecaoAgrega(meta.section, pathsDaTrilha) ? sectionConfig[meta.section] : null;
+  }, [meta.section, meta.path, breadcrumbs]);
 
   const handleToggleFavorite = () => {
     const added = toggleFavoritePage(location.pathname, currentPageInfo.label);
@@ -122,13 +142,15 @@ export function SmartBreadcrumbs({
     if (navigator.share) {
       try {
         await navigator.share({ title: currentPageInfo.label, url: window.location.href });
-      } catch {}
+      } catch {
+        // Item 256: usuario cancelou ou o share nativo nao esta disponivel — nada a recuperar.
+      }
     } else {
       handleCopyLink();
     }
   };
 
-  if (breadcrumbs.length <= 1) return null;
+  if (!temTelaPai || breadcrumbs.length <= 1) return null;
 
   if (compact)
     return (
@@ -155,13 +177,44 @@ export function SmartBreadcrumbs({
           {breadcrumbs.map((item, index) => {
             const isLast = index === breadcrumbs.length - 1;
             const Icon = item.icon;
+            // Item 615 (UX-044): trilha longa colapsa os intermediarios num menu "...",
+            // mantendo sempre Home (primeiro) e a tela atual (ultimo) visiveis.
+            if (breadcrumbs.length > 3 && index >= 1 && index < breadcrumbs.length - 1) {
+              if (index > 1) return null;
+              const ocultos = breadcrumbs.slice(1, -1);
+              return (
+                <li key="trilha-colapsada" className="flex items-center animate-fade-in">
+                  <ChevronRight className="w-3.5 h-3.5 mx-1 text-muted-foreground/40" aria-hidden="true" />
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7"
+                        aria-label={`Mostrar ${ocultos.length} itens ocultos da trilha`}
+                      >
+                        <MoreHorizontal aria-hidden="true" className="w-3.5 h-3.5" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="start">
+                      {ocultos.map((oculto) => (
+                        <DropdownMenuItem key={oculto.path} asChild>
+                          <Link to={oculto.path}>{oculto.label}</Link>
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </li>
+              );
+            }
             return (
               <li
                 key={item.path}
+                aria-current={isLast ? 'page' : undefined}
                 className="flex items-center animate-fade-in"
               >
                 {index > 0 && (
-                  <ChevronRight className="w-3.5 h-3.5 mx-1 text-muted-foreground/40" />
+                  <ChevronRight className="w-3.5 h-3.5 mx-1 text-muted-foreground/40" aria-hidden="true" />
                 )}
                 {isLast ? (
                   <Tooltip>
@@ -180,7 +233,7 @@ export function SmartBreadcrumbs({
                 ) : (
                   <Link
                     to={item.path}
-                    className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground px-1.5 py-1 rounded-md transition-all duration-200 hover:bg-muted/50"
+                    className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground px-1.5 py-1 rounded-md transition-all duration-200 hover:bg-muted/50 active:scale-[0.98] motion-reduce:transition-none"
                   >
                     {Icon && <Icon className="w-3.5 h-3.5" />}
                     {item.label}
@@ -190,23 +243,6 @@ export function SmartBreadcrumbs({
             );
           })}
         </ol>
-        {showFavorites && (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button aria-label={isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
-                variant="ghost"
-                size="icon"
-                className="h-7 w-7"
-                onClick={handleToggleFavorite}
-              >
-                <Star className={cn('w-3.5 h-3.5', isFav && 'fill-amber-400 text-amber-400')} />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom">
-              {isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
-            </TooltipContent>
-          </Tooltip>
-        )}
       </div>
       <div className="flex items-center gap-1">
         {showQuickActions && quickActions.length > 0 && (
@@ -230,7 +266,7 @@ export function SmartBreadcrumbs({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" aria-label="Mais navegação" className="h-7 w-7">
-              <MoreHorizontal className="w-4 h-4" />
+              <MoreHorizontal aria-hidden="true" className="w-4 h-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
@@ -238,26 +274,26 @@ export function SmartBreadcrumbs({
               Ações da Página
             </DropdownMenuLabel>
             <DropdownMenuItem onClick={handleCopyLink}>
-              <Copy className="w-4 h-4 mr-2" />
+              <Copy aria-hidden="true" className="w-4 h-4 mr-2" />
               Copiar Link
             </DropdownMenuItem>
             <DropdownMenuItem onClick={handleShare}>
-              <Share2 className="w-4 h-4 mr-2" />
+              <Share2 aria-hidden="true" className="w-4 h-4 mr-2" />
               Compartilhar
             </DropdownMenuItem>
             <DropdownMenuItem onClick={handleToggleFavorite}>
-              <Bookmark className={cn('w-4 h-4 mr-2', isFav && 'fill-current')} />
+              <Bookmark aria-hidden="true" className={cn('w-4 h-4 mr-2', isFav && 'fill-current')} />
               {isFav ? 'Remover Favorito' : 'Adicionar Favorito'}
             </DropdownMenuItem>
-            {showRecent && recentPages.length > 0 && (
+            {showRecent && recentPages.some((p) => p.path !== location.pathname && podeAbrir(p.path)) && (
               <>
                 <DropdownMenuSeparator />
                 <DropdownMenuLabel className="text-xs text-muted-foreground flex items-center gap-1.5">
-                  <Clock className="w-3 h-3" />
+                  <Clock aria-hidden="true" className="w-3 h-3" />
                   Páginas Recentes
                 </DropdownMenuLabel>
                 {recentPages
-                  .filter((p) => p.path !== location.pathname)
+                  .filter((p) => p.path !== location.pathname && podeAbrir(p.path))
                   .slice(0, 3)
                   .map((page) => (
                     <DropdownMenuItem key={page.path} onClick={() => navigate(page.path)}>
@@ -266,15 +302,15 @@ export function SmartBreadcrumbs({
                   ))}
               </>
             )}
-            {showFavorites && favoritePages.length > 0 && (
+            {showFavorites && favoritePages.some((p) => p.path !== location.pathname && podeAbrir(p.path)) && (
               <>
                 <DropdownMenuSeparator />
                 <DropdownMenuLabel className="text-xs text-muted-foreground flex items-center gap-1.5">
-                  <Star className="w-3 h-3" />
+                  <Star aria-hidden="true" className="w-3 h-3" />
                   Favoritos
                 </DropdownMenuLabel>
                 {favoritePages
-                  .filter((p) => p.path !== location.pathname)
+                  .filter((p) => p.path !== location.pathname && podeAbrir(p.path))
                   .slice(0, 3)
                   .map((page) => (
                     <DropdownMenuItem key={page.path} onClick={() => navigate(page.path)}>
@@ -318,7 +354,7 @@ function CompactBreadcrumbs({
   const currentPage = breadcrumbs[breadcrumbs.length - 1];
   const parentPage = breadcrumbs.length > 1 ? breadcrumbs[breadcrumbs.length - 2] : null;
   return (
-    <nav className="flex items-center justify-between animate-fade-in">
+    <nav aria-label="Navegação estrutural" className="flex items-center justify-between animate-fade-in">
       <div className="flex items-center gap-2">
         {parentPage && (
           <Button
@@ -328,7 +364,7 @@ function CompactBreadcrumbs({
             className="h-8 gap-1.5 text-muted-foreground"
           >
             <Link to={parentPage.path}>
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft aria-hidden="true" className="w-4 h-4" />
               <span className="hidden sm:inline">{parentPage.label}</span>
             </Link>
           </Button>
@@ -338,7 +374,7 @@ function CompactBreadcrumbs({
             {sectionInfo.label}
           </Badge>
         )}
-        <span className="font-medium">{currentPage.label}</span>
+        <span className="font-medium" aria-current="page">{currentPage.label}</span>
       </div>
       <Button
         variant="ghost"
@@ -347,23 +383,23 @@ function CompactBreadcrumbs({
         className="h-8 w-8"
         onClick={onToggleFavorite}
       >
-        <Star className={cn('w-4 h-4', isFav && 'fill-amber-400 text-amber-400')} />
+        <Star aria-hidden="true" className={cn('w-4 h-4', isFav && 'fill-amber-400 text-amber-400')} />
       </Button>
     </nav>
   );
 }
 
 export const MobileBreadcrumbs = forwardRef<HTMLElement, { className?: string }>(
-  function MobileBreadcrumbs({ className }, _ref) {
-    const location = useLocation();
-    const pathSegments = location.pathname.split('/').filter(Boolean);
-    if (pathSegments.length === 0) return null;
-    const currentSegment = pathSegments[pathSegments.length - 1];
-    const currentPage = routeLabels[currentSegment]?.label || currentSegment;
-    const currentSection = routeToSection[currentSegment];
-    const sectionInfo = currentSection ? sectionConfig[currentSection] : null;
+  function MobileBreadcrumbs({ className }, ref) {
+    // Item 462: titulo pelo route-config (nao pelo pedaco cru da URL).
+    const meta = useRouteMeta();
+    // Item 614: a trilha mobile repete a regra do desktop (sem tela-pai, sem trilha).
+    if (!breadcrumbDoPath(meta.path).at(-1)?.parent) return null;
+    const currentPage = meta.label;
+    const sectionInfo = meta.section ? sectionConfig[meta.section] : null;
     return (
       <nav
+        ref={ref}
         aria-label="Navegação"
         className={cn('flex items-center gap-2', className)}
       >
@@ -372,7 +408,7 @@ export const MobileBreadcrumbs = forwardRef<HTMLElement, { className?: string }>
             {sectionInfo.label}
           </Badge>
         )}
-        <span title={currentPage} className="font-medium truncate">{currentPage}</span>
+        <span title={currentPage} aria-current="page" className="font-medium truncate">{currentPage}</span>
       </nav>
     );
   },

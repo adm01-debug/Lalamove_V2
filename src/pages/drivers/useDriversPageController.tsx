@@ -31,7 +31,10 @@ export function useDriversPageController() {
   const [searchQuery, setSearchQuery] = useState('');
   // Etapa 534: a busca fuzzy roda 300 ms depois da ultima tecla.
   const debouncedSearchQuery = useDebouncedValue(searchQuery, 300);
-  const [statusFilter, setStatusFilter] = useSearchParamsState<DriverStatus | 'ALL'>('status', 'ALL');
+  // Etapa 153: filtros usam replace, para o Voltar nao gastar um clique por filtro.
+  const [statusFilter, setStatusFilter] = useSearchParamsState<DriverStatus | 'ALL'>('status', 'ALL', undefined, {
+    replace: true,
+  });
   const [dialogOpen, setDialogOpen] = useState(false);
   const [profileDriver, setProfileDriver] = useState<DriverWithIncidents | null>(null);
   const [dialogType, setDialogType] = useState<'whitelist' | 'blacklist' | 'block'>('whitelist');
@@ -39,7 +42,7 @@ export function useDriversPageController() {
   const [reasonText, setReasonText] = useState('');
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   // Os filtros avancados tambem vao para a URL: link copiado abre a mesma visao.
-  const [filtrosUrl, setFiltrosUrl] = useSearchParamsState<string>('filtros', '');
+  const [filtrosUrl, setFiltrosUrl] = useSearchParamsState<string>('filtros', '', undefined, { replace: true });
   const advancedFilters = useMemo(() => filtrosDaUrl(filtrosUrl), [filtrosUrl]);
   const setAdvancedFilters = useCallback(
     (proximo: DriverFilters) => setFiltrosUrl(filtrosParaUrl(proximo)),
@@ -329,7 +332,7 @@ export function useDriversPageController() {
           createSwipeAction(
             'approve',
             'Aprovar',
-            <ApproveIcon className="w-5 h-5" />,
+            <ApproveIcon aria-hidden="true" className="w-5 h-5" />,
             'success',
             () => handleSwipeApprove(driver.id),
           ),
@@ -338,7 +341,7 @@ export function useDriversPageController() {
           createSwipeAction(
             'block',
             'Bloquear',
-            <BlockIcon className="w-5 h-5" />,
+            <BlockIcon aria-hidden="true" className="w-5 h-5" />,
             'destructive',
             () => handleSwipeBlock(driver.id),
           ),
@@ -348,7 +351,7 @@ export function useDriversPageController() {
           createSwipeAction(
             'whitelist',
             'Whitelist',
-            <ShieldIcon className="w-5 h-5" />,
+            <ShieldIcon aria-hidden="true" className="w-5 h-5" />,
             'success',
             () => handleSwipeWhitelist(driver.id),
           ),
@@ -357,14 +360,14 @@ export function useDriversPageController() {
           createSwipeAction(
             'blacklist',
             'Blacklist',
-            <BlockIcon className="w-5 h-5" />,
+            <BlockIcon aria-hidden="true" className="w-5 h-5" />,
             'destructive',
             () => handleSwipeBlacklist(driver.id),
           ),
         );
       } else if (driver.status === 'WHITELIST') {
         rightActions.push(
-          createSwipeAction('remove', 'Remover', <TrashIcon className="w-5 h-5" />, 'warning', () =>
+          createSwipeAction('remove', 'Remover', <TrashIcon aria-hidden="true" className="w-5 h-5" />, 'warning', () =>
             removeWhitelistMutation.mutate(driver.id),
           ),
         );
@@ -373,7 +376,7 @@ export function useDriversPageController() {
           createSwipeAction(
             'remove',
             'Remover',
-            <ShieldIcon className="w-5 h-5" />,
+            <ShieldIcon aria-hidden="true" className="w-5 h-5" />,
             'success',
             () => removeBlacklistMutation.mutate(driver.id),
           ),

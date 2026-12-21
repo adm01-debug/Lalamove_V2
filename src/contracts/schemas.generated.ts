@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 6d478dbcfcf18211fe3f317e849db3729a9f955c70b8a5ee232b1214b9fed4b3)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 fd88b9d3881211822762b222abed825f9925ecf98752082b2c9d06e5931e5fac)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -310,15 +310,6 @@ const geoGatewayV1 = z.discriminatedUnion("action", [
     radius_m: z.number().int().min(1).max(50).optional(),
     provider: geoProvider,
   }),
-  // Etapa 38: Address Validation. Google-only (o Mapbox não tem equivalente; o gateway
-  // devolve 501 quando o provedor ativo é o Mapbox).
-  z.object({
-    action: z.literal("validate"),
-    address: z.string().min(3).max(300),
-    region: z.string().length(2).optional(),
-    language: z.string().min(2).max(5).optional(),
-    provider: geoProvider,
-  }),
   // Mapbox-only: pass-through validado só no essencial (a tela /map-tools já monta o body)
   z.object({ action: z.literal("isochrone"), lat: z.number(), lng: z.number() })
     .passthrough(),
@@ -506,10 +497,6 @@ const externalCompaniesV1 = z.discriminatedUnion("action", [
     action: z.literal("search_address"),
     search: z.string().optional().nullable(),
     limit: z.number().int().positive().max(200).default(20),
-  }),
-  z.object({
-    action: z.literal("schema"),
-    table: externalCompaniesTable,
   }),
   z.object({ action: z.literal("stats") }),
 ]);
@@ -752,7 +739,6 @@ const lalamoveUapiV1 = z.discriminatedUnion("action", [
     ep_role: z.coerce.number().int().optional(),
     city_id: z.coerce.number().int().optional(),
   }),
-  z.object({ action: z.literal("token-status") }),
   z.object({ action: z.literal("status") }),
   z.object({ action: z.literal("refresh-token") }),
   // ── pedidos ──
@@ -762,17 +748,6 @@ const lalamoveUapiV1 = z.discriminatedUnion("action", [
     last_id: uapiCursor,
     order_statuses: z.array(z.number()).optional(),
   }),
-  z.object({ action: z.literal("order-detail"), order_uuid: uapiId }),
-  z.object({ action: z.literal("order-status"), order_uuid: uapiId }),
-  z.object({ action: z.literal("search-orders") }).passthrough(),
-  z.object({
-    action: z.literal("cancel-order"),
-    order_uuid: uapiId,
-    reason: z.string().optional(),
-    reason_id: z.number().optional(),
-  }),
-  z.object({ action: z.literal("cancel-eligibility"), order_uuid: uapiId }),
-  z.object({ action: z.literal("last-order") }),
   // ── carteira ──
   z.object({ action: z.literal("wallet-balance") }),
   z.object({
@@ -813,10 +788,6 @@ const lalamoveUapiV1 = z.discriminatedUnion("action", [
     comment_ids: z.array(z.number()).optional(),
     custom_comment: z.string().optional(),
   }),
-  // ── conta ──
-  z.object({ action: z.literal("user-info") }),
-  z.object({ action: z.literal("corporate-info") }),
-  z.object({ action: z.literal("city-info") }),
   // ── recibos / cupons ──
   z.object({ action: z.literal("download-receipt"), order_uuid: uapiId }),
   z.object({
@@ -890,10 +861,9 @@ const lalamoveApiV1 = z
         .optional(),
     }),
 
-    z.object({
-      action: z.literal("get-quotation"),
-      quotationId: z.string().min(1, "quotationId é obrigatório"),
-    }),
+    // Conta — o gateway roteia `user`/`vehicles`/`service_areas` para cá.
+    z.object({ action: z.literal("user-info") }),
+    z.object({ action: z.literal("city-info") }),
 
     // POST /v3/orders — createOrder (index.ts:377-391). O único check runtime é
     // assertE164 no telefone; name/stopId/recipients NÃO são exigidos pelo

@@ -214,18 +214,21 @@ fallback para SMS automático, nunca silêncio; (6) motorista com pedido ativo *
 
 ### 18 — [Z] Versionamento
 - [x] Header `X-Api-Version: 1` (ausente = 1); mudança incompatível só em versão nova
-- **Evidência:** header `X-Api-Version` documentado no YAML; redocly valida
+- **Evidência:** `info.version: 1` e o scheme `ApiVersion` no YAML (todas as operações e os 5
+  callbacks); `API_VERSION = "1"` enviado em `_shared/channels/zapp.ts` (direto e porta única) e
+  ecoado por `zapp-callback/index.ts`; checagem C8 em `scripts/ci/contrato-zapp.mjs`
 
 ### 19 — [Z][L] Testes de contrato compartilhados
 - [~] JSON Schema do envelope copiado nos dois repos com hash conferido no CI (Lalamove: job `Deno Contract Tests`)
 - **Evidência:** teste falha se o schema divergir
   **Estado real (27/12/2026):** metade Lalamove fechada. `scripts/ci/contrato-zapp.mjs`
-  (dependência zero, 10 testes em `contrato-zapp.unit.mjs`) confere em todo push, no job
+  (dependência zero, 14 testes em `contrato-zapp.unit.mjs`) confere em todo push, no job
   `Deno Contract Tests`: C1 eventos do YAML == `CALLBACK_EVENTS`; C2 enum de status ==
   `PROVIDER_STATUSES`; C3 enum de `ErrorCode` == chaves de `ERROR_CODE_ACTIONS`; C4
   `x-error-actions` == ações do código; C5 `x-http-status-map` == switch de
   `errorCodeFromResponse`; C6 todo webhook declara `required: [event, data]`; C7 SHA-256 de
-  `docs/integracoes/zapp-messaging-api.yaml` == `CONTRATO_SHA256` (`78b68c1d…b2d1`). O número
+  `docs/integracoes/zapp-messaging-api.yaml` == `CONTRATO_SHA256` (`465c2adc…2d17`); C8 `info.version`
+  do YAML == `API_VERSION` do canal e do callback (etapa 18). O número
   em C7 é o que o lado Zapp fixa na cópia dele — mudar o contrato exige bump do pin + aviso no
   mesmo PR. **Falta:** o mesmo pin no CI do Zapp Web V2 (outro repositório).
 

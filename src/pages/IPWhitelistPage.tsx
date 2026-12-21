@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { IconButton } from '@/components/ui/icon-button';
 import { Switch } from '@/components/ui/switch';
 import { SearchInputWithHelp } from '@/components/ui/search-help-tooltip';
-import { Shield, Plus, Trash2, Globe, Check, X, Network, RefreshCw, Edit2 } from 'lucide-react';
+import { Shield, Plus, Trash2, Globe, Check, X, Network, RefreshCw, Edit2, Upload } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PermissionGate } from '@/components/auth/PermissionGate';
 import { cn } from '@/lib/utils';
@@ -17,6 +17,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { z } from 'zod';
 import { ipWhitelistFormSchema, toStoredIp } from '@/lib/ipValidation';
 import { AddEditIPDialog, DeleteIPDialog } from './ip-whitelist/IPWhitelistDialogs';
+import { ImportIPsDialog } from './ip-whitelist/ImportIPsDialog';
 import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
 import { useBloqueioDeSaida, useDirtyTracker, useGuardDeSaida } from '@/hooks/useDirtyTracker';
 import { qk } from '@/lib/queryKeys';
@@ -36,6 +37,7 @@ export default function IPWhitelistPage() {
   const queryClient = useQueryClient();
   const [searchTerm, setSearchTerm] = useState('');
   const [showAddDialog, setShowAddDialog] = useState(false);
+  const [showImportDialog, setShowImportDialog] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [selectedEntry, setSelectedEntry] = useState<IPWhitelistEntry | null>(null);
   const [formData, setFormData] = useState({ ip_address: '', description: '', cidr_range: '' });
@@ -170,14 +172,15 @@ export default function IPWhitelistPage() {
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-3xl font-bold flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-success/10 border border-success/20"><Shield className="h-6 w-6 text-success" /></div>
+              <div className="p-2 rounded-xl bg-success/10 border border-success/20"><Shield aria-hidden="true" className="h-6 w-6 text-success" /></div>
               IP Whitelist
             </h2>
             <p className="text-muted-foreground mt-1">Gerencie a lista de IPs de operação (ainda não aplicada no acesso)</p>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" onClick={() => refetch()}><RefreshCw className="h-4 w-4 mr-2" />Atualizar</Button>
-            <Button onClick={() => { resetForm(); setShowAddDialog(true); }}><Plus className="h-4 w-4 mr-2" />Adicionar IP</Button>
+            <Button variant="outline" onClick={() => refetch()}><RefreshCw aria-hidden="true" className="h-4 w-4 mr-2" />Atualizar</Button>
+            <Button variant="outline" onClick={() => setShowImportDialog(true)}><Upload aria-hidden="true" className="h-4 w-4 mr-2" />Importar CSV</Button>
+            <Button onClick={() => { resetForm(); setShowAddDialog(true); }}><Plus aria-hidden="true" className="h-4 w-4 mr-2" />Adicionar IP</Button>
           </div>
         </div>
 
@@ -213,14 +216,14 @@ export default function IPWhitelistPage() {
             <div className="space-y-3">
               <AnimatePresence mode="popLayout">
                 {filteredEntries.length === 0 ? (
-                  <div className="text-center py-12"><Globe className="h-12 w-12 text-muted-foreground/30 mx-auto mb-3" /><p className="text-muted-foreground">{searchTerm ? 'Nenhum IP encontrado' : 'Nenhum IP na whitelist'}</p></div>
+                  <div className="text-center py-12"><Globe aria-hidden="true" className="h-12 w-12 text-muted-foreground/30 mx-auto mb-3" /><p className="text-muted-foreground">{searchTerm ? 'Nenhum IP encontrado' : 'Nenhum IP na whitelist'}</p></div>
                 ) : filteredEntries.map((entry, index) => (
                   <motion.div key={entry.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ delay: index * 0.05 }}
                     className={cn("flex items-center justify-between p-4 rounded-lg border transition-colors", entry.is_active ? "bg-success/5 border-success/20" : "bg-muted/30 border-border")}
                   >
                     <div className="flex items-center gap-4">
                       <div className={cn("p-2 rounded-lg", entry.is_active ? "bg-success/10" : "bg-muted")}>
-                        <Globe className={cn("h-5 w-5", entry.is_active ? "text-success" : "text-muted-foreground")} />
+                        <Globe aria-hidden="true" className={cn("h-5 w-5", entry.is_active ? "text-success" : "text-muted-foreground")} />
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
@@ -234,8 +237,8 @@ export default function IPWhitelistPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       <Switch checked={entry.is_active} onCheckedChange={() => handleToggleActive(entry)} />
-                      <IconButton variant="ghost" label="Editar entrada" className="min-h-11 min-w-11 md:h-10 md:w-10" onClick={() => handleEdit(entry)} icon={<Edit2 className="h-4 w-4" />} />
-                      <IconButton variant="ghost" label="Excluir entrada" className="text-destructive hover:text-destructive min-h-11 min-w-11 md:h-10 md:w-10" onClick={() => { setSelectedEntry(entry); setShowDeleteDialog(true); }} icon={<Trash2 className="h-4 w-4" />} />
+                      <IconButton variant="ghost" label="Editar entrada" className="min-h-11 min-w-11 md:h-10 md:w-10" onClick={() => handleEdit(entry)} icon={<Edit2 aria-hidden="true" className="h-4 w-4" />} />
+                      <IconButton variant="ghost" label="Excluir entrada" className="text-destructive hover:text-destructive min-h-11 min-w-11 md:h-10 md:w-10" onClick={() => { setSelectedEntry(entry); setShowDeleteDialog(true); }} icon={<Trash2 aria-hidden="true" className="h-4 w-4" />} />
                     </div>
                   </motion.div>
                 ))}
@@ -250,6 +253,7 @@ export default function IPWhitelistPage() {
           onOpenChange={setConfirmarDescarte}
           onDescartar={descartar}
         />
+        <ImportIPsDialog open={showImportDialog} onOpenChange={setShowImportDialog} />
         <DeleteIPDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog} ipAddress={selectedEntry?.ip_address} isPending={deleteMutation.isPending} onConfirm={() => selectedEntry && deleteMutation.mutate(selectedEntry.id)} />
       </div>
     </PermissionGate>

@@ -45,11 +45,11 @@ export function BulkActionsBar({
           </div>
           <div className="flex items-center gap-1">
             <Button variant="ghost" size="sm" onClick={onMarkAsRead} className="h-8 px-3 text-xs">
-              <CheckCheck className="w-3.5 h-3.5 mr-1.5" />
+              <CheckCheck aria-hidden="true" className="w-3.5 h-3.5 mr-1.5" />
               Marcar lido
             </Button>
             <Button variant="ghost" size="sm" onClick={onArchive} className="h-8 px-3 text-xs">
-              <Archive className="w-3.5 h-3.5 mr-1.5" />
+              <Archive aria-hidden="true" className="w-3.5 h-3.5 mr-1.5" />
               Arquivar
             </Button>
             <Button
@@ -58,7 +58,7 @@ export function BulkActionsBar({
               onClick={onDismiss}
               className="h-8 px-3 text-xs text-destructive hover:text-destructive hover:bg-destructive/10"
             >
-              <Trash2 className="w-3.5 h-3.5 mr-1.5" />
+              <Trash2 aria-hidden="true" className="w-3.5 h-3.5 mr-1.5" />
               Dispensar
             </Button>
           </div>
@@ -69,7 +69,7 @@ export function BulkActionsBar({
             onClick={onDeselectAll}
             className="h-8 w-8 ml-2"
           >
-            <X className="w-4 h-4" />
+            <X aria-hidden="true" className="w-4 h-4" />
           </Button>
         </CardContent>
       </Card>

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 
 vi.mock('../hooks/useMapboxToken', () => ({
   useMapboxToken: () => ({ mapboxToken: 'pk.test', error: null }),
@@ -16,8 +16,9 @@ vi.mock('../mapLayers', () => ({
 const countMapLoadMock = vi.fn();
 vi.mock('@/lib/geo-gateway', () => ({ countMapLoad: (...a: unknown[]) => countMapLoadMock(...a) }));
 
+const providerState = vi.hoisted(() => ({ current: 'mapbox-dark' }));
 vi.mock('@/hooks/useMapProviderPolicy', () => ({
-  useEffectiveMapProvider: () => ({ provider: 'mapbox-dark', allowed: [] }),
+  useEffectiveMapProvider: () => ({ provider: providerState.current, allowed: [] }),
   PROVIDER_FAMILY: { 'mapbox-dark': 'mapbox', 'mapbox-sat': 'mapbox' },
   google3dAvailable: () => false,
 }));
@@ -85,6 +86,7 @@ describe('LiveMap ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â troca de estilo sem rec
     MapMock.mockClear();
     setStyle.mockClear();
     countMapLoadMock.mockClear();
+    providerState.current = 'mapbox-dark';
   });
 
   it('aplica setStyle na mesma instancia e nao conta um map load novo', () => {
@@ -99,5 +101,33 @@ describe('LiveMap ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â troca de estilo sem rec
     expect(MapMock).toHaveBeenCalledTimes(1);
     expect(countMapLoadMock).toHaveBeenCalledTimes(1);
     expect(setStyle).toHaveBeenCalledWith('mapbox://styles/mapbox/satellite-streets-v12');
+  });
+
+  it('ligar/desligar o trafego nao recria o mapa nem conta map load novo (item 416)', () => {
+    render(<LiveMap />);
+    expect(MapMock).toHaveBeenCalledTimes(1);
+    expect(countMapLoadMock).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByLabelText('map.actions.traffic'));
+
+    expect(MapMock).toHaveBeenCalledTimes(1);
+    expect(countMapLoadMock).toHaveBeenCalledTimes(1);
+    expect(countMapLoadMock).toHaveBeenCalledWith('mapbox');
+  });
+
+  it('trocar o provedor nao recria o mapa nem cobra map load novo (item 416)', () => {
+    const { rerender } = render(<LiveMap />);
+    expect(MapMock).toHaveBeenCalledTimes(1);
+    expect(countMapLoadMock).toHaveBeenCalledTimes(1);
+
+    // Ex.: provedor efetivo mudou de mapbox-dark para esri-sat (overlay raster).
+    act(() => {
+      providerState.current = 'esri-sat';
+    });
+    rerender(<LiveMap />);
+
+    expect(MapMock).toHaveBeenCalledTimes(1);
+    expect(countMapLoadMock).toHaveBeenCalledTimes(1);
+    expect(countMapLoadMock).toHaveBeenCalledWith('mapbox');
   });
 });

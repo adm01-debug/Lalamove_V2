@@ -1,9 +1,15 @@
-﻿# P-09 · Validação de transições de status ausente no schema
+# P-09 · Validacao de transicoes de status ausente no schema
 
-**Status:** PARCIAL → OBSOLETO — verificado no banco real (2026-11-20, via PAT/PostgREST)
-**Origem:** docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md (seção lacunas)
+**Status:** RESOLVIDO — enum completo e guarda de transicao existem no repo (conferido em 2026-12-19, item 824)
+**Origem:** docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md (secao lacunas)
 
-> **Verificação real:** `lalamove_orders.status` é um **enum `order_status`** com 8 valores (PENDING, MATCHED, ON_GOING, PICKED_UP, COMPLETED, CANCELLED, REJECTED, EXPIRED) — o Postgres já rejeita valores inválidos, não é coluna text. O mesmo para `drivers.status` (`driver_status`: APPROVED/BLOCKED/PENDING_APPROVAL) e `driver_approval_queue.status` (`approval_status`). Colunas text sem CHECK restantes (`internal_status`, `alerts_sent`, bitrix24) estão **100% não-usadas** (todos os valores NULL/vazios nas ~50 ordens de produção) — sem dado inválido possível hoje. Nada a corrigir; transições são regra de aplicação (código), não de schema.
+> **Conferido no repo (2026-12-19, item 824):**
+>
+> - **Enum `order_status` tem 11 valores, nao 8.** Nasceu com 8 (`20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql:6-15`: PENDING, MATCHED, ON_GOING, PICKED_UP, COMPLETED, CANCELLED, REJECTED, EXPIRED) e `20261122120000_baseline_order_status_values.sql:16-18` adicionou `QUOTED`, `ASSIGNING_DRIVER` e `DELIVERING` — os mesmos 11 que o front declara em `src/types/lalamove.ts:45`.
+> - **A guarda de transicao existe no banco.** `20261231190000_recupera_migrations_orfas.sql:72-124` cria a funcao `guard_lalamove_order_status_transition()` e o trigger `trg_guard_order_status_transition` (`BEFORE UPDATE OF status ON public.lalamove_orders`): bloqueia sobrescrita de estado final (COMPLETED/CANCELLED/REJECTED/EXPIRED) e regressao (ex.: PICKED_UP -> ON_GOING, COMPLETED -> PENDING) com `check_violation`. Cancelamento a partir de estado vivo continua permitido de proposito.
+> - `drivers.status` (`driver_status`) e `driver_approval_queue.status` (`approval_status`) sao enums; colunas text sem CHECK restantes estao sem uso.
+>
+> Nada pendente nesta frente.
 
 ## Problema
 Vários status têm valores conhecidos mas NENHUM mapa de transições (CHECK/enum) no banco. Exemplos:

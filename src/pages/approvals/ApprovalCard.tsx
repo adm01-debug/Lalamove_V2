@@ -133,7 +133,7 @@ export const ApprovalCard = memo(function ApprovalCard({
                 />
               ) : (
                 <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br from-primary/20 via-accent/20 to-info/20 flex items-center justify-center border border-primary/20">
-                  <User className="w-6 h-6 sm:w-7 sm:h-7 text-primary" />
+                  <User aria-hidden="true" className="w-6 h-6 sm:w-7 sm:h-7 text-primary" />
                 </div>
               )}
               <motion.div
@@ -141,7 +141,7 @@ export const ApprovalCard = memo(function ApprovalCard({
                 animate={{ scale: [1, 1.1, 1] }}
                 transition={{ repeat: Infinity, duration: 2 }}
               >
-                <Clock className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-warning-foreground" />
+                <Clock aria-hidden="true" className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-warning-foreground" />
               </motion.div>
             </motion.div>
             <div className="min-w-0 flex-1">
@@ -149,7 +149,7 @@ export const ApprovalCard = memo(function ApprovalCard({
                 {approval.driver?.name}
               </h3>
               <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-muted-foreground flex-wrap">
-                <Truck className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
+                <Truck aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
                 <span title={approval.driver?.vehicleType} className="truncate">{approval.driver?.vehicleType}</span>
                 {approval.driver?.vehiclePlate && (
                   <>
@@ -170,7 +170,7 @@ export const ApprovalCard = memo(function ApprovalCard({
       </div>
 
       <CardContent className="p-3 sm:p-4 space-y-3 sm:space-y-4">
-        <div className="grid grid-cols-4 gap-2 sm:gap-3">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
           {[
             {
               value: approval.driver?.totalDeliveries,
@@ -233,7 +233,7 @@ export const ApprovalCard = memo(function ApprovalCard({
             className="p-3 rounded-xl bg-destructive/5 border border-destructive/20"
           >
             <p className="text-sm font-medium text-foreground flex items-center gap-2 mb-2">
-              <AlertTriangle className="w-4 h-4 text-destructive" />
+              <AlertTriangle aria-hidden="true" className="w-4 h-4 text-destructive" />
               Fatores de Risco
             </p>
             <div className="flex flex-wrap gap-2">
@@ -259,7 +259,7 @@ export const ApprovalCard = memo(function ApprovalCard({
         {approval.order && (
           <Card variant="glass" className="p-3 space-y-2">
             <p className="text-sm font-medium text-foreground flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-primary" />
+              <MapPin aria-hidden="true" className="w-4 h-4 text-primary" />
               Pedido: <span className="font-mono text-primary">{approval.order.lalamoveId}</span>
             </p>
             <div className="space-y-1 text-sm text-muted-foreground pl-6">
@@ -299,9 +299,9 @@ export const ApprovalCard = memo(function ApprovalCard({
               disabled={isProcessing}
             >
               {isProcessing ? (
-                <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 animate-spin" />
+                <Loader2 aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 animate-spin" />
               ) : (
-                <XCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" />
+                <XCircle aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" />
               )}
               Rejeitar
             </Button>
@@ -312,9 +312,9 @@ export const ApprovalCard = memo(function ApprovalCard({
               disabled={isProcessing}
             >
               {isProcessing ? (
-                <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 animate-spin" />
+                <Loader2 aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 animate-spin" />
               ) : (
-                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" />
+                <CheckCircle2 aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" />
               )}
               Aprovar
             </Button>
@@ -327,7 +327,7 @@ export const ApprovalCard = memo(function ApprovalCard({
               onClick={() => onWhitelist(approval)}
               disabled={isProcessing}
             >
-              <UserPlus className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" />
+              <UserPlus aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" />
               <span className="hidden xs:inline">Whitelist</span>
               <span className="xs:hidden">WL</span>
             </Button>
@@ -341,7 +341,7 @@ export const ApprovalCard = memo(function ApprovalCard({
               onClick={() => onBlacklist(approval)}
               disabled={isProcessing}
             >
-              <UserMinus className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" />
+              <UserMinus aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" />
               <span className="hidden xs:inline">Blacklist</span>
               <span className="xs:hidden">BL</span>
             </Button>
@@ -375,9 +375,9 @@ export function HistoryCard({ approval }: { approval: DriverApproval }) {
               )}
             >
               {isApproved ? (
-                <CheckCircle2 className="w-5 h-5 text-success" />
+                <CheckCircle2 aria-hidden="true" className="w-5 h-5 text-success" />
               ) : (
-                <XCircle className="w-5 h-5 text-destructive" />
+                <XCircle aria-hidden="true" className="w-5 h-5 text-destructive" />
               )}
             </div>
             <div>

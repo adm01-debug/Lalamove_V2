@@ -45,7 +45,7 @@ export function Stepper({ etapas, atual, rotuloAcessivel = 'Etapas', className }
                 estado === 'pendente' && 'border-border text-muted-foreground',
               )}
             >
-              {concluida ? <Check className="h-3 w-3" /> : i + 1}
+              {concluida ? <Check aria-hidden="true" className="h-3 w-3" /> : i + 1}
             </span>
             <span className={corrente ? 'font-semibold text-foreground' : 'text-muted-foreground'}>
               {etapa.rotulo}

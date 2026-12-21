@@ -66,12 +66,12 @@ export const PasskeyLoginButton = forwardRef<HTMLDivElement, PasskeyLoginButtonP
       >
         {isAuthenticating ? (
           <>
-            <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+            <Loader2 aria-hidden="true" className="h-4 w-4 mr-2 animate-spin" />
             Verificando...
           </>
         ) : (
           <>
-            <Fingerprint className="h-4 w-4 mr-2" />
+            <Fingerprint aria-hidden="true" className="h-4 w-4 mr-2" />
             Entrar com Biometria
           </>
         )}

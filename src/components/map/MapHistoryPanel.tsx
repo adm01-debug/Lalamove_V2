@@ -136,7 +136,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <div className="p-1.5 bg-primary/10 rounded-lg">
-                <History className="w-4 h-4 text-primary" />
+                <History aria-hidden="true" className="w-4 h-4 text-primary" />
               </div>
               <div className="flex flex-col">
                 <span className="text-xs font-black uppercase tracking-widest text-muted-foreground leading-none mb-1">Time Travel</span>
@@ -145,8 +145,8 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                 </span>
               </div>
             </div>
-            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:bg-white/10" onClick={onClose} aria-label={t('map.actions.closeHistory')}>
-              <X className="w-4 h-4" />
+            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:bg-foreground/10" onClick={onClose} aria-label={t('map.actions.closeHistory')}>
+              <X aria-hidden="true" className="w-4 h-4" />
             </Button>
           </div>
 
@@ -168,7 +168,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                         if (event && onPlaybackUpdate) onPlaybackUpdate(event.latitude, event.longitude, event.heading || 0);
                       }}
                     >
-                      <ChevronLeft className="w-4 h-4" />
+                      <ChevronLeft aria-hidden="true" className="w-4 h-4" />
                     </Button>
                     <Button 
                       size="sm" 
@@ -176,7 +176,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                       className="h-7 px-3 text-xs font-black uppercase bg-primary/20 hover:bg-primary/30"
                       onClick={() => setPlaybackActive(!playbackActive)}
                     >
-                      {playbackActive ? <Pause className="w-3 h-3 mr-1" /> : <Play className="w-3 h-3 mr-1" />}
+                      {playbackActive ? <Pause aria-hidden="true" className="w-3 h-3 mr-1" /> : <Play aria-hidden="true" className="w-3 h-3 mr-1" />}
                       {playbackActive ? 'Pausar' : 'Play'}
                     </Button>
                     <Button 
@@ -190,7 +190,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                         if (event && onPlaybackUpdate) onPlaybackUpdate(event.latitude, event.longitude, event.heading || 0);
                       }}
                     >
-                      <ChevronRight className="w-4 h-4" />
+                      <ChevronRight aria-hidden="true" className="w-4 h-4" />
                     </Button>
                   </div>
                 </div>
@@ -237,7 +237,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
 
             {loading ? (
               <div className="flex flex-col items-center justify-center py-10 gap-3">
-                <Loader2 className="w-6 h-6 animate-spin text-primary" />
+                <Loader2 aria-hidden="true" className="w-6 h-6 animate-spin text-primary" />
                 <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground animate-pulse">Recuperando Histórico</span>
               </div>
             ) : history.length > 0 ? (
@@ -262,10 +262,10 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                         <div className={`absolute left-1.5 top-1.5 w-2.5 h-2.5 rounded-full border-2 bg-background group-hover:scale-150 transition-all z-10 ${
                           (event.speed !== undefined && event.speed !== null && event.speed > 60) ? 'border-destructive' : 'border-primary'
                         }`} />
-                        <div className="bg-white/5 p-2.5 rounded-xl border border-white/5 group-hover:bg-white/10 transition-all group-hover:border-primary/20">
+                        <div className="bg-foreground/5 p-2.5 rounded-xl border border-white/5 group-hover:bg-foreground/10 transition-all group-hover:border-primary/20">
                           <div className="flex items-center justify-between mb-1.5">
                             <span className="text-xs font-black font-mono text-primary/90 flex items-center gap-1.5">
-                              <Clock className="w-2.5 h-2.5" />
+                              <Clock aria-hidden="true" className="w-2.5 h-2.5" />
                                {event.created_at ? new Date(event.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : 'N/A'}
                             </span>
                             {(event.speed !== undefined && event.speed !== null) && (
@@ -275,7 +275,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                             )}
                           </div>
                           <div className="flex items-center gap-2 text-xs text-muted-foreground font-mono bg-black/20 p-1 rounded">
-                            <MapPin className="w-2.5 h-2.5 text-primary/60" />
+                            <MapPin aria-hidden="true" className="w-2.5 h-2.5 text-primary/60" />
                             <span className="truncate">{typeof event.latitude === 'number' ? event.latitude.toFixed(6) : '0.000000'}, {typeof event.longitude === 'number' ? event.longitude.toFixed(6) : '0.000000'}</span>
                           </div>
                         </div>
@@ -293,25 +293,25 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                 <div className="grid grid-cols-2 gap-2">
                   <Button 
                     variant="outline" 
-                    className="h-8 text-xs font-black uppercase tracking-widest bg-white/5 border-white/10 hover:bg-white/10"
+                    className="h-8 text-xs font-black uppercase tracking-widest bg-foreground/5 border-border/60 hover:bg-foreground/10"
                     onClick={exportToCSV}
                   >
-                    <Download className="w-3 h-3 mr-1.5" />
+                    <Download aria-hidden="true" className="w-3 h-3 mr-1.5" />
                     CSV
                   </Button>
                   <Button 
                     variant="outline" 
-                    className="h-8 text-xs font-black uppercase tracking-widest bg-white/5 border-white/10 hover:bg-white/10"
+                    className="h-8 text-xs font-black uppercase tracking-widest bg-foreground/5 border-border/60 hover:bg-foreground/10"
                     onClick={exportToPDF}
                   >
-                    <FileText className="w-3 h-3 mr-1.5" />
+                    <FileText aria-hidden="true" className="w-3 h-3 mr-1.5" />
                     PDF
                   </Button>
                 </div>
               </>
             ) : (
               <div className="flex flex-col items-center justify-center py-10 gap-2 opacity-50">
-                <History className="w-8 h-8 text-muted-foreground" />
+                <History aria-hidden="true" className="w-8 h-8 text-muted-foreground" />
                 <span className="text-xs font-black uppercase tracking-widest text-muted-foreground text-center">Nenhum histórico encontrado para este período</span>
               </div>
             )}

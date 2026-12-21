@@ -12,6 +12,18 @@ interface OrderRow {
   scheduled_at: string | null;
   status?: string;
   lalamove_id?: string;
+  pickup_contact_phone?: string | null;
+  supplier_contact?: string | null;
+  auto_notify_supplier?: boolean | null;
+  pickup_contact_name?: string | null;
+}
+interface StopRow {
+  contact_phone?: string | null;
+  contact_name?: string | null;
+}
+interface SupabaseFake {
+  from: (table: string) => unknown;
+  rpc: (name: string, params: Record<string, unknown>) => Promise<unknown>;
 }
 interface CfgRow {
   is_enabled: boolean;
@@ -24,6 +36,7 @@ function fakeSupabase(opts: {
   rpcReturns?: unknown;
   rpcReturnsSet?: boolean;
   rpcError?: { message: string } | null;
+  stop?: StopRow | null;
 }) {
   const rpcCalls: Array<Record<string, unknown>> = [];
   const selects: string[] = [];
@@ -43,6 +56,15 @@ function fakeSupabase(opts: {
       if (table === "geo_defaults") {
         const linha = opts.defaults === undefined ? { late_tolerance_min: 15 } : opts.defaults;
         return { select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: linha, error: null }) }) }) };
+      }
+      if (table === "lalamove_stops") {
+        return {
+          select: () => ({
+            eq: () => ({
+              eq: () => ({ maybeSingle: () => Promise.resolve({ data: opts.stop ?? null, error: null }) }),
+            }),
+          }),
+        };
       }
       throw new Error(`tabela inesperada: ${table}`);
     },
@@ -73,7 +95,7 @@ Deno.test("ETA_DELAY: agendado no passado e ETA de 45 min emite o alerta", async
   const { client, rpcCalls } = fakeSupabase({
     order: { scheduled_at: isoIn(-120), lalamove_id: "LALA-9", status: "ON_GOING" },
   });
-  const emitted = await maybeEmitEtaDelay(client, baseArgs);
+  const emitted = await maybeEmitEtaDelay(client as unknown as SupabaseFake, baseArgs);
   assertEquals(emitted, true);
   assertEquals(rpcCalls.length, 1);
   assertEquals(rpcCalls[0].p_event_type, "ETA_DELAY");
@@ -371,4 +393,54 @@ Deno.test("GM-050: o select so pede colunas que existem em lalamove_orders", asy
     assertEquals(colunas.includes(inexistente), false, `select pediu ${inexistente}`);
   }
   assertEquals(colunas.includes("pickup_contact_phone"), true);
+});
+
+Deno.test("D1 (GM-059): ETA_DELAY nao avisa o fornecedor sem auto_notify_supplier", async () => {
+  const { client, rpcCalls } = fakeSupabase({
+    order: {
+      scheduled_at: isoIn(-120), status: "ON_GOING",
+      pickup_contact_phone: null, supplier_contact: "5541999998888", auto_notify_supplier: false,
+    },
+    stop: null,
+  });
+  await maybeEmitEtaDelay(client as unknown as SupabaseFake, baseArgs);
+  const meta = rpcCalls[0].p_metadata as { recipients: Array<{ to: string | null }> };
+  assertEquals(meta.recipients[0].to, null);
+});
+
+Deno.test("D1 (GM-059): ETA_DELAY avisa o fornecedor autorizado em E.164", async () => {
+  const { client, rpcCalls } = fakeSupabase({
+    order: {
+      scheduled_at: isoIn(-120), status: "ON_GOING",
+      pickup_contact_phone: null, supplier_contact: "(41) 99999-8888", auto_notify_supplier: true,
+    },
+    stop: null,
+  });
+  await maybeEmitEtaDelay(client as unknown as SupabaseFake, baseArgs);
+  const meta = rpcCalls[0].p_metadata as { recipients: Array<{ to: string | null }> };
+  assertEquals(meta.recipients[0].to, "+5541999998888");
+});
+
+Deno.test("D1 (GM-059): ETA_DELAY cai para o telefone da parada 0 quando nao ha contato", async () => {
+  const { client, rpcCalls } = fakeSupabase({
+    order: {
+      scheduled_at: isoIn(-120), status: "ON_GOING",
+      pickup_contact_phone: null, supplier_contact: null, auto_notify_supplier: true,
+    },
+    stop: { contact_phone: "4133334444", contact_name: "Parada zero" },
+  });
+  await maybeEmitEtaDelay(client as unknown as SupabaseFake, baseArgs);
+  const meta = rpcCalls[0].p_metadata as { recipients: Array<{ to: string | null }> };
+  assertEquals(meta.recipients[0].to, "+554133334444");
+});
+
+Deno.test("D1 (GM-059): ETA_DELAY na entrega usa o telefone da parada normalizado", async () => {
+  const { client, rpcCalls } = fakeSupabase({
+    order: { scheduled_at: isoIn(-120), status: "PICKED_UP" },
+    stop: { contact_phone: "+55 41 98888-7777", contact_name: "Recebedor" },
+  });
+  await maybeEmitEtaDelay(client as unknown as SupabaseFake, { ...baseArgs, stopIndex: 2, etaMinutes: 90 });
+  const meta = rpcCalls[0].p_metadata as { recipients: Array<{ to: string | null; name: string | null }> };
+  assertEquals(meta.recipients[0].to, "+5541988887777");
+  assertEquals(meta.recipients[0].name, "Recebedor");
 });

@@ -53,7 +53,7 @@ export function SettingsPage() {
         >
           <div className="relative">
             <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-              <Loader2 className="w-8 h-8 animate-spin text-primary" />
+              <Loader2 aria-hidden="true" className="w-8 h-8 animate-spin text-primary" />
             </div>
             <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/10 to-accent/10 animate-ping" />
           </div>
@@ -80,7 +80,7 @@ export function SettingsPage() {
             whileHover={{ scale: 1.05, rotate: 5 }}
             transition={{ type: 'spring', stiffness: 400, damping: 10 }}
           >
-            <Settings className="w-7 h-7 text-white" />
+            <Settings aria-hidden="true" className="w-7 h-7 text-white" />
           </motion.div>
           <div>
             <h2 className="text-2xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
@@ -93,7 +93,7 @@ export function SettingsPage() {
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" onClick={resetToDefaults} disabled={saving} className="gap-2">
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw aria-hidden="true" className="w-4 h-4" />
             Restaurar
           </Button>
           <Button
@@ -101,7 +101,7 @@ export function SettingsPage() {
             disabled={!hasChanges || saving}
             className="gap-2 bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90"
           >
-            {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+            {saving ? <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" /> : <Save aria-hidden="true" className="w-4 h-4" />}
             Salvar
           </Button>
         </div>
@@ -144,7 +144,7 @@ export function SettingsPage() {
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center flex-shrink-0">
-                <Sparkles className="w-5 h-5 text-primary" />
+                <Sparkles aria-hidden="true" className="w-5 h-5 text-primary" />
               </div>
               <div className="space-y-2">
                 <p className="text-sm font-semibold text-foreground">

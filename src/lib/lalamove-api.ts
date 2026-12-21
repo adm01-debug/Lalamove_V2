@@ -122,17 +122,6 @@ async function apiPost<T = LalamoveApiResponse>(
   return callLalamoveGateway<T>({ target: 'unified', action, params, body, method: 'POST' });
 }
 
-export interface QuoteParams {
-  service?: string;
-  from_lat: string;
-  from_lng: string;
-  from_addr?: string;
-  to_lat: string;
-  to_lng: string;
-  to_addr?: string;
-  special?: string;
-}
-
 /**
  * Grava a sessão UAPI pela via sancionada: a edge `lalamove-uapi` (ação
  * `set-token`, restrita a admin), que insere uma linha nova em
@@ -203,23 +192,19 @@ export async function fetchV3KeysStatus(): Promise<{
 export const lalamove = {
   // Status & Test
   status: () => api('status'),
-  test: () => api('test'),
 
   // V3 Official
   cities: () => api('cities'),
-  quote: (params: QuoteParams) =>
-    api('quote', { service: params.service || 'CAR', ...params } as Record<string, string>),
-  quotePost: (body: unknown) => apiPost('quote', body),
-  orderCreate: (body: unknown) => apiPost('order_create', body),
-  orderGet: (orderId: string) => api('order_get', { order_id: orderId }),
-  orderCancel: (orderId: string) => api('order_cancel', { order_id: orderId }),
-  orderPriority: (orderId: string, fee = '5') => api('order_priority', { order_id: orderId, fee }),
-  driverLocation: (orderId: string, driverId: string) =>
-    api('driver_location', { order_id: orderId, driver_id: driverId }),
-  v3Call: (path: string, method = 'GET', body?: unknown) =>
-    method === 'GET'
-      ? api('v3', { path, http_method: method })
-      : apiPost('v3', body, { path, http_method: method }),
+  /**
+   * Item 79: executa uma ação nomeada do gateway (`cities`, `quote`,
+   * `order_create`, `order_get`, `order_cancel`, `order_priority`,
+   * `driver_location`). A passagem genérica `v3` não existe sem o proxy
+   * externo — era ela que deixava o Explorer em 501.
+   */
+  executarAcao: (acao: string, params: Record<string, string> = {}, body?: unknown) =>
+    body === undefined
+      ? api(acao, params)
+      : apiPost(acao, body, params),
 
   // UAPI
   user: () => api('user'),
@@ -227,8 +212,6 @@ export const lalamove = {
   walletHistory: (page = '1', size = '20') => api('wallet_flow_list', { page, size }),
   vehicles: () => api('vehicles'),
   serviceAreas: () => api('service_areas'),
-  uapiCall: (method: string, args?: unknown, extraParams?: Record<string, string>) =>
-    apiPost('uapi', { args, extra_params: extraParams }, { method }),
 
   // Token Refresh
   refreshToken: () => api('refresh_token'),

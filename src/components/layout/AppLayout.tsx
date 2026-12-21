@@ -6,78 +6,29 @@ import { usePermissions } from '@/hooks/usePermissions';
 import { getHighestRole } from '@/lib/roles';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { SaidaProtegidaProvider } from '@/components/layout/saida-protegida';
+import { VoltarBloqueadoProvider } from '@/components/layout/voltar-bloqueado';
 import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
 import { MobileSidebar } from '@/components/layout/MobileSidebar';
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { Header } from '@/components/layout/Header';
+import { HeaderActionsProvider } from '@/components/layout/HeaderActionsProvider';
 import { useAccessibility, SkipLink, useAnnounce } from '@/hooks/useAccessibility';
 import { useContextualHints } from '@/hooks/useContextualHints';
 import { useAcessibilidadeDeRota } from '@/hooks/useFocoDeRota';
+import { useSincroniaEntreAbas } from '@/hooks/useSincroniaEntreAbas';
 import { FloatingActionButton, FloatingActionButtonRef } from '@/components/ui/floating-action-button';
 import { KeyboardShortcutsModal } from '@/components/ui/keyboard-shortcuts-modal';
 import { useActiveAlerts, useAlertsRealtimeSubscription } from '@/hooks/useActiveAlerts';
+import { useOrdersRealtime } from '@/hooks/useRealtimeSubscriptions';
 import { useApprovalStats } from '@/hooks/usePendingApprovals';
 import { enableAudioOnInteraction } from '@/utils/alertSounds';
 import { toast } from 'sonner';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Badge } from '@/components/ui/badge';
-import { menuCategories } from '@/components/layout/sidebar-config';
 import { cn } from '@/lib/utils';
-import { rotaPorPath } from '@/routes/route-config';
+import { rotaPorPath, tituloDaPagina } from '@/routes/route-config';
 import { NAVEGACAO_POR_LETRA, destinoDoAtalho } from '@/lib/shortcuts';
-
-const pageConfig: Record<string, { title: string; subtitle?: string }> = {
-  '/': { title: 'Dashboard', subtitle: 'Visão geral do sistema' },
-  '/dashboard': { title: 'Dashboard', subtitle: 'Visão geral do sistema' },
-  '/orders': { title: 'Pedidos', subtitle: 'Gerencie entregas Lalamove' },
-  '/drivers': { title: 'Motoristas', subtitle: 'Avaliação e screening' },
-  '/approvals': { title: 'Aprovações', subtitle: 'Fila de aprovação manual' },
-  '/incidents': { title: 'Incidentes', subtitle: 'Gestão de ocorrências' },
-  '/metrics': { title: 'Métricas', subtitle: 'Dashboard de performance' },
-  '/live-map': { title: 'Mapa ao Vivo', subtitle: 'Rastreamento em tempo real' },
-  '/alerts': { title: 'Alertas', subtitle: 'Central de notificações' },
-  '/reports': { title: 'Relatórios', subtitle: 'Análises e métricas' },
-  '/heatmap': { title: 'Mapa de Calor', subtitle: 'Regiões com maior volume' },
-  '/sla': { title: 'Dashboard SLA', subtitle: 'Métricas de performance em tempo real' },
-  '/risk-rules': { title: 'Regras de Risco', subtitle: 'Configure o cálculo de score' },
-  '/webhooks': { title: 'Webhooks', subtitle: 'Eventos recebidos do Lalamove' },
-  '/bitrix24': { title: 'Bitrix24', subtitle: 'Integração com CRM' },
-  '/settings': { title: 'Configurações', subtitle: 'Preferências do sistema' },
-  '/profile': { title: 'Meu Perfil', subtitle: 'Informações da sua conta' },
-  '/delivery-metrics': { title: 'Métricas de Entrega', subtitle: 'Análise detalhada de performance' },
-  '/evaluations': { title: 'Avaliações', subtitle: 'Histórico de avaliações de motoristas' },
-  '/alert-configurations': { title: 'Configurações de Alertas', subtitle: 'Canais e templates de notificação' },
-  '/system-health': { title: 'Saúde do Sistema', subtitle: 'Monitoramento de serviços' },
-  '/cache-monitoring': { title: 'Monitoramento de Cache', subtitle: 'Performance e estatísticas' },
-  '/job-queue': { title: 'Fila de Jobs', subtitle: 'Tarefas em processamento' },
-  '/notification-history': { title: 'Histórico de Notificações', subtitle: 'Registro de alertas enviados' },
-  // UX-067: os títulos abaixo já existiam em `document.title` dentro das próprias
-  // páginas; ficam aqui para o cabeçalho e a aba dizerem a mesma coisa depois da
-  // centralização em `useDocumentTitle`.
-  '/contacts': { title: 'Contatos salvos', subtitle: 'Busca, edição e exclusão de contatos' },
-  '/lalamove-quota': { title: 'Quota Lalamove', subtitle: 'Painel de rate limit' },
-  '/lalamove-operacoes': { title: 'Operações Lalamove', subtitle: 'Histórico, extratos, cupons e frota' },
-};
-
-/**
- * Etapa 213: o `pageConfig` acima e uma tabela manual que ficou para tras — 25
- * das 49 rotas internas caiam no literal 'Dashboard' no cabecalho. O menu lateral
- * ja tem rotulo para todas as rotas, entao ele vira o fallback; `pageConfig` vence
- * sempre que a chave existir (o menu tem rotulos de apresentacao, como
- * 'Dashboard (alias)' e 'Perfil', que nao servem de titulo de pagina).
- */
-const menuTitleByPath: Record<string, string> = Object.fromEntries(
-  menuCategories.flatMap((categoria) =>
-    categoria.items
-      .filter((item) => item.path && !(item.path in pageConfig))
-      .map((item) => [item.path, item.label] as const),
-  ),
-);
-
-// eslint-disable-next-line react-refresh/only-export-components -- exportado para o teste que percorre as rotas (UX-003)
-export function tituloDaPagina(pathname: string): { title: string; subtitle?: string } {
-  return pageConfig[pathname] ?? { title: menuTitleByPath[pathname] ?? 'Dashboard' };
-}
+import { ehAtalhoDeVoltar, temVoltar, useVoltarComAtalho } from '@/hooks/useVoltarComAtalho';
 
 function AppLayoutInterno() {
   const { user, loading } = useAuth();
@@ -87,6 +38,8 @@ function AppLayoutInterno() {
   // Item 278: troca de tela passa pelo provider, que pergunta antes de
   // descartar formulario nao salvo.
   const { sairPara } = useSaidaProtegida();
+  // Item 607 (UX-031): Alt+← (Cmd+← no macOS) faz o mesmo que o botao Voltar.
+  const voltarComAtalho = useVoltarComAtalho();
   const isMobile = useIsMobile();
   const config = tituloDaPagina(location.pathname);
   const fabRef = useRef<FloatingActionButtonRef>(null);
@@ -109,6 +62,7 @@ function AppLayoutInterno() {
   // Initialize accessibility and contextual hints
   useAccessibility();
   useContextualHints();
+  useSincroniaEntreAbas();
   const { announce } = useAnnounce();
   useAcessibilidadeDeRota(
     location.pathname,
@@ -127,6 +81,7 @@ function AppLayoutInterno() {
   // Unico assinante de alertas em tempo real: mantem o canal mesmo quando
   // outras telas que leem alertas desmontam.
   useAlertsRealtimeSubscription(Boolean(user));
+  useOrdersRealtime(Boolean(user));
   const { data: approvalStats } = useApprovalStats();
 
   // Count critical/unread alerts
@@ -209,6 +164,14 @@ function AppLayoutInterno() {
       return;
     }
     
+    // Item 607: Voltar por teclado; tela raiz nao tem Voltar (UX-023).
+    if (ehAtalhoDeVoltar(e)) {
+      if (!temVoltar(location.pathname)) return;
+      e.preventDefault();
+      voltarComAtalho();
+      return;
+    }
+
     // Handle G + letter navigation
     if (gKeyPressed) {
       const key = e.key.toLowerCase();
@@ -218,7 +181,7 @@ function AppLayoutInterno() {
       if (destino) {
         e.preventDefault();
         sairPara(destino);
-        announce(`Navegando para ${pageConfig[destino]?.title || destino}`);
+        announce(`Navegando para ${tituloDaPagina(destino).title}`);
         setGKeyPressed(false);
         if (gKeyTimeoutRef.current) {
           clearTimeout(gKeyTimeoutRef.current);
@@ -272,7 +235,7 @@ function AppLayoutInterno() {
         fabRef.current?.close();
       }
     }
-  }, [fabOpen, fabActions, gKeyPressed, announce, sairPara, papelDoUsuario]);
+  }, [fabOpen, fabActions, gKeyPressed, announce, sairPara, papelDoUsuario, location.pathname, voltarComAtalho]);
 
   useEffect(() => {
     window.addEventListener('keydown', handleKeyDown);
@@ -310,7 +273,7 @@ function AppLayoutInterno() {
         <div className="absolute inset-0 noise" />
         <div className="relative flex flex-col items-center gap-4">
           <div className="p-4 rounded-2xl bg-primary/10 animate-pulse">
-            <Loader2 className="w-8 h-8 animate-spin text-primary" />
+            <Loader2 aria-hidden="true" className="w-8 h-8 animate-spin text-primary" />
           </div>
           <p className="text-sm text-muted-foreground animate-pulse">Carregando...</p>
         </div>
@@ -326,6 +289,7 @@ function AppLayoutInterno() {
   }
 
   return (
+    <HeaderActionsProvider>
     <div className="flex h-screen overflow-hidden relative">
       {/* Skip Link for keyboard navigation */}
       <SkipLink />
@@ -366,7 +330,7 @@ function AppLayoutInterno() {
         >
           <div
             key={location.pathname}
-            className="min-h-full animate-fade-in"
+            className="min-h-full animate-fade-in rota-conteudo"
           >
             <Outlet />
           </div>
@@ -414,6 +378,7 @@ function AppLayoutInterno() {
       />
 
     </div>
+    </HeaderActionsProvider>
   );
 }
 
@@ -425,7 +390,9 @@ function AppLayoutInterno() {
 export function AppLayout() {
   return (
     <SaidaProtegidaProvider>
+      <VoltarBloqueadoProvider>
       <AppLayoutInterno />
+      </VoltarBloqueadoProvider>
     </SaidaProtegidaProvider>
   );
 }

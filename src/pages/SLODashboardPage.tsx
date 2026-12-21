@@ -9,6 +9,7 @@ import {
   AreaChart, Area, LineChart, Line, XAxis, YAxis, Tooltip as RTooltip,
   ResponsiveContainer, CartesianGrid,
 } from 'recharts';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
@@ -141,13 +142,10 @@ export default function SLODashboardPage() {
       {/* Header */}
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-            <Gauge className="w-6 h-6 text-primary" />
-            Dashboard de SLO
-          </h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Objetivos de nível de serviço — disponibilidade, latência e taxa de falhas do sistema de entregas.
-          </p>
+          <PageHeader
+            titulo="Dashboard de SLO"
+            descricao="Objetivos de nível de serviço — disponibilidade, latência e taxa de falhas do sistema de entregas."
+          />
         </div>
         <div className="flex items-center gap-2">
           <Select value={window} onValueChange={(v) => setWindow(v as SLOWindow)}>
@@ -160,17 +158,17 @@ export default function SLODashboardPage() {
               ))}
             </SelectContent>
           </Select>
-          <IconButton variant="outline" label="Exportar como CSV" onClick={() => handleExport('csv')} disabled={!data} icon={<FileSpreadsheet className="w-4 h-4" />} />
-          <IconButton variant="outline" label="Exportar como Excel" onClick={() => handleExport('excel')} disabled={!data} icon={<SheetIcon className="w-4 h-4" />} />
-          <IconButton variant="outline" label="Exportar como JSON" onClick={() => handleExport('json')} disabled={!data} icon={<FileJson className="w-4 h-4" />} />
-          <IconButton variant="outline" label="Atualizar métricas" onClick={() => refetch()} icon={<RefreshCw className={cn('w-4 h-4', isFetching && 'animate-spin')} />} />
+          <IconButton variant="outline" label="Exportar como CSV" onClick={() => handleExport('csv')} disabled={!data} icon={<FileSpreadsheet aria-hidden="true" className="w-4 h-4" />} />
+          <IconButton variant="outline" label="Exportar como Excel" onClick={() => handleExport('excel')} disabled={!data} icon={<SheetIcon aria-hidden="true" className="w-4 h-4" />} />
+          <IconButton variant="outline" label="Exportar como JSON" onClick={() => handleExport('json')} disabled={!data} icon={<FileJson aria-hidden="true" className="w-4 h-4" />} />
+          <IconButton variant="outline" label="Atualizar métricas" onClick={() => refetch()} icon={<RefreshCw aria-hidden="true" className={cn('w-4 h-4', isFetching && 'animate-spin')} />} />
         </div>
       </header>
 
       {error && (
         <Card className="border-destructive/30">
           <CardContent className="flex items-center gap-3 py-4 text-destructive">
-            <AlertTriangle className="w-5 h-5" />
+            <AlertTriangle aria-hidden="true" className="w-5 h-5" />
             <span className="text-sm">Não foi possível carregar as métricas de SLO. Tente atualizar.</span>
             <Button size="sm" variant="outline" className="ml-auto" onClick={() => void refetch()} disabled={isFetching}>
               Tentar novamente
@@ -190,7 +188,7 @@ export default function SLODashboardPage() {
             <SLOCard
               title="Disponibilidade"
               description="Requisições bem-sucedidas"
-              icon={<ShieldCheck className="w-5 h-5" />}
+              icon={<ShieldCheck aria-hidden="true" className="w-5 h-5" />}
               indicator={data.availability}
               format={(v) => `${v.toFixed(3)}%`}
               targetFormat={(v) => `${v}%`}
@@ -198,7 +196,7 @@ export default function SLODashboardPage() {
             <SLOCard
               title="Latência (p95)"
               description="95% das operações abaixo de"
-              icon={<Timer className="w-5 h-5" />}
+              icon={<Timer aria-hidden="true" className="w-5 h-5" />}
               indicator={data.latencyP95}
               format={(v) => `${v}ms`}
               targetFormat={(v) => `${v}ms`}
@@ -206,7 +204,7 @@ export default function SLODashboardPage() {
             <SLOCard
               title="Taxa de falhas"
               description="Proporção de erros"
-              icon={<AlertTriangle className="w-5 h-5" />}
+              icon={<AlertTriangle aria-hidden="true" className="w-5 h-5" />}
               indicator={data.failureRate}
               format={(v) => `${v.toFixed(3)}%`}
               targetFormat={(v) => `${v}%`}
@@ -218,15 +216,15 @@ export default function SLODashboardPage() {
       {/* Resumo de volume */}
       {data && !isLoading && (
         <section className="grid grid-cols-2 md:grid-cols-4 gap-3" aria-label="Resumo de volume">
-          <StatTile label="Requisições monitoradas" value={data.totalRequests.toLocaleString('pt-BR')} icon={<Activity className="w-5 h-5" />} />
+          <StatTile label="Requisições monitoradas" value={data.totalRequests.toLocaleString('pt-BR')} icon={<Activity aria-hidden="true" className="w-5 h-5" />} />
           <StatTile
             label="Total de falhas"
             value={data.totalFailures.toLocaleString('pt-BR')}
-            icon={data.totalFailures > 0 ? <XCircle className="w-5 h-5" /> : <CheckCircle2 className="w-5 h-5" />}
+            icon={data.totalFailures > 0 ? <XCircle aria-hidden="true" className="w-5 h-5" /> : <CheckCircle2 aria-hidden="true" className="w-5 h-5" />}
             tone={data.totalFailures > 0 ? 'destructive' : 'success'}
           />
-          <StatTile label="Latência média" value={`${data.latency.avg}ms`} icon={<Clock className="w-5 h-5" />} />
-          <StatTile label="Latência máxima" value={`${data.latency.max}ms`} icon={<TrendingUp className="w-5 h-5" />} tone="warning" />
+          <StatTile label="Latência média" value={`${data.latency.avg}ms`} icon={<Clock aria-hidden="true" className="w-5 h-5" />} />
+          <StatTile label="Latência máxima" value={`${data.latency.max}ms`} icon={<TrendingUp aria-hidden="true" className="w-5 h-5" />} tone="warning" />
         </section>
       )}
 
@@ -236,7 +234,7 @@ export default function SLODashboardPage() {
           <Card>
             <CardHeader>
               <CardTitle className="text-base flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-success" /> Disponibilidade ao longo do tempo
+                <ShieldCheck aria-hidden="true" className="w-4 h-4 text-success" /> Disponibilidade ao longo do tempo
               </CardTitle>
               <CardDescription>Percentual de requisições bem-sucedidas por período</CardDescription>
             </CardHeader>
@@ -265,7 +263,7 @@ export default function SLODashboardPage() {
           <Card>
             <CardHeader>
               <CardTitle className="text-base flex items-center gap-2">
-                <Timer className="w-4 h-4 text-primary" /> Latência média ao longo do tempo
+                <Timer aria-hidden="true" className="w-4 h-4 text-primary" /> Latência média ao longo do tempo
               </CardTitle>
               <CardDescription>Tempo médio de resposta das operações (ms)</CardDescription>
             </CardHeader>
@@ -293,7 +291,7 @@ export default function SLODashboardPage() {
           <Card>
             <CardHeader>
               <CardTitle className="text-base flex items-center gap-2">
-                <Gauge className="w-4 h-4 text-primary" /> Distribuição de latência
+                <Gauge aria-hidden="true" className="w-4 h-4 text-primary" /> Distribuição de latência
               </CardTitle>
               <CardDescription>Percentis das operações no período</CardDescription>
             </CardHeader>
@@ -317,21 +315,21 @@ export default function SLODashboardPage() {
           <Card>
             <CardHeader>
               <CardTitle className="text-base flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-destructive" /> Fontes de falha
+                <AlertTriangle aria-hidden="true" className="w-4 h-4 text-destructive" /> Fontes de falha
               </CardTitle>
               <CardDescription>Origem das falhas contabilizadas no SLO</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex items-center justify-between rounded-lg border border-border/50 bg-card/50 p-3">
-                <span className="flex items-center gap-2 text-sm"><Database className="w-4 h-4 text-info" /> Erros de banco/telemetria</span>
+                <span className="flex items-center gap-2 text-sm"><Database aria-hidden="true" className="w-4 h-4 text-info" /> Erros de banco/telemetria</span>
                 <span className="font-bold">{data.failureSources.databaseErrors.toLocaleString('pt-BR')}</span>
               </div>
               <div className="flex items-center justify-between rounded-lg border border-border/50 bg-card/50 p-3">
-                <span className="flex items-center gap-2 text-sm"><Bug className="w-4 h-4 text-warning" /> Erros de frontend (runtime)</span>
+                <span className="flex items-center gap-2 text-sm"><Bug aria-hidden="true" className="w-4 h-4 text-warning" /> Erros de frontend (runtime)</span>
                 <span className="font-bold">{data.failureSources.frontendErrors.toLocaleString('pt-BR')}</span>
               </div>
               <div className="flex items-center justify-between rounded-lg border border-border/50 bg-card/50 p-3">
-                <span className="flex items-center gap-2 text-sm"><Webhook className="w-4 h-4 text-primary" /> Webhooks com falha</span>
+                <span className="flex items-center gap-2 text-sm"><Webhook aria-hidden="true" className="w-4 h-4 text-primary" /> Webhooks com falha</span>
                 <span className="font-bold">{data.failureSources.webhookErrors.toLocaleString('pt-BR')}</span>
               </div>
             </CardContent>

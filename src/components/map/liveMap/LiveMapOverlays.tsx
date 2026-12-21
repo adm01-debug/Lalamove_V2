@@ -58,7 +58,7 @@ export function LiveMapOverlays({
             className="shadow-xl glass-card animate-in slide-in-from-right-5"
             onClick={onClearSelection}
           >
-            <EyeOff className="w-4 h-4 mr-2" />
+            <EyeOff aria-hidden="true" className="w-4 h-4 mr-2" />
             Limpar Seleção
           </Button>
         </div>

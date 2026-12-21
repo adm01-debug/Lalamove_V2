@@ -105,7 +105,7 @@ export function Google3DCanvas({
   if (!configured) {
     return (
       <div className={`w-full h-full flex flex-col items-center justify-center bg-muted/20 gap-2 p-6 text-center ${className}`}>
-        <AlertTriangle className="w-8 h-8 text-amber-500" />
+        <AlertTriangle aria-hidden="true" className="w-8 h-8 text-amber-500" />
         <p className="text-sm font-semibold">Google Earth 3D não configurado</p>
         <p className="text-xs text-muted-foreground max-w-md">
           Conecte o Google Maps Platform em Integrações para habilitar este provider.
@@ -117,7 +117,7 @@ export function Google3DCanvas({
   if (!webglOk) {
     return (
       <div className={`w-full h-full flex flex-col items-center justify-center bg-muted/20 gap-2 p-6 text-center ${className}`}>
-        <AlertTriangle className="w-8 h-8 text-amber-500" />
+        <AlertTriangle aria-hidden="true" className="w-8 h-8 text-amber-500" />
         <p className="text-sm font-semibold">Seu navegador não suporta WebGL2</p>
         <p className="text-xs text-muted-foreground">O modo 3D fotorrealístico requer WebGL2.</p>
         {onFallback && (
@@ -132,7 +132,7 @@ export function Google3DCanvas({
   if (error || loadError) {
     return (
       <div className={`w-full h-full flex flex-col items-center justify-center bg-muted/20 gap-2 p-6 text-center ${className}`}>
-        <AlertTriangle className="w-8 h-8 text-destructive" />
+        <AlertTriangle aria-hidden="true" className="w-8 h-8 text-destructive" />
         <p className="text-sm font-semibold">Falha ao carregar Google Earth 3D</p>
         <p className="text-xs text-muted-foreground">
           {(error || loadError)?.message}. Use "Voltar ao mapa 2D" para continuar acompanhando as entregas.

@@ -105,7 +105,7 @@ function EnhancedMetricCard({
                 trend.direction === 'up' ? "bg-success/15 text-success" : "bg-destructive/15 text-destructive"
               )}
             >
-              {trend.direction === 'up' ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
+              {trend.direction === 'up' ? <ArrowUpRight aria-hidden="true" className="w-3 h-3" /> : <ArrowDownRight aria-hidden="true" className="w-3 h-3" />}
               {trend.percentage}%
             </motion.div>
           )}
@@ -154,7 +154,7 @@ export function DashboardHeroSection({ stats, isLoading, ordersByDay }: Dashboar
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4 }} className="flex items-center gap-3 p-3 rounded-xl bg-card border border-border/50">
-          <div className="p-2 rounded-lg bg-success/10"><CheckCircle className="w-4 h-4 text-success" /></div>
+          <div className="p-2 rounded-lg bg-success/10"><CheckCircle aria-hidden="true" className="w-4 h-4 text-success" /></div>
           <div className="flex-1 min-w-0">
             <p className="text-xs text-muted-foreground truncate">Completadas</p>
             <div className="flex items-center gap-2">
@@ -166,7 +166,7 @@ export function DashboardHeroSection({ stats, isLoading, ordersByDay }: Dashboar
         
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.5 }} className="flex items-center gap-3 p-3 rounded-xl bg-card border border-border/50">
           <div className={cn("p-2 rounded-lg", stats.pendingApprovals > 5 ? "bg-warning/10" : "bg-primary/10")}>
-            <Users className={cn("w-4 h-4", stats.pendingApprovals > 5 ? "text-warning" : "text-primary")} />
+            <Users aria-hidden="true" className={cn("w-4 h-4", stats.pendingApprovals > 5 ? "text-warning" : "text-primary")} />
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs text-muted-foreground truncate">Aprovações</p>
@@ -179,7 +179,7 @@ export function DashboardHeroSection({ stats, isLoading, ordersByDay }: Dashboar
         
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.6 }} className="flex items-center gap-3 p-3 rounded-xl bg-card border border-border/50">
           <div className={cn("p-2 rounded-lg", stats.alertsCount > 0 ? "bg-destructive/10" : "bg-success/10")}>
-            <AlertTriangle className={cn("w-4 h-4", stats.alertsCount > 0 ? "text-destructive" : "text-success")} />
+            <AlertTriangle aria-hidden="true" className={cn("w-4 h-4", stats.alertsCount > 0 ? "text-destructive" : "text-success")} />
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs text-muted-foreground truncate">Alertas</p>
@@ -191,7 +191,7 @@ export function DashboardHeroSection({ stats, isLoading, ordersByDay }: Dashboar
         </motion.div>
         
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.7 }} className="flex items-center gap-3 p-3 rounded-xl bg-card border border-border/50">
-          <div className="p-2 rounded-lg bg-info/10"><Activity className="w-4 h-4 text-info" /></div>
+          <div className="p-2 rounded-lg bg-info/10"><Activity aria-hidden="true" className="w-4 h-4 text-info" /></div>
           <div className="flex-1 min-w-0">
             <p className="text-xs text-muted-foreground truncate">Motoristas</p>
             <div className="flex items-center gap-2">

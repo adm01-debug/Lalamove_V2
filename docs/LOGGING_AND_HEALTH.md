@@ -14,182 +14,55 @@ Documentação completa do sistema de logging estruturado e monitoramento de sa�
 
 ---
 
-## 📝 Logger Aprimorado
+## 📝 Logger
 
-### Características
+O logger do front é `src/utils/logger.ts` — **34 linhas, sem dependências**. Não existe
+`@/utils/logger-enhanced`, `PerformanceLogger`, `measurePerformance`, `LogMethod`, `withContext`,
+`setLevel` nem `flush`: a versão anterior deste documento ensinava a importar todos eles.
 
-✅ **Níveis configuráveis** (debug, info, warn, error, critical)  
-✅ **Contexto rico** (userId, requestId, source, metadata)  
-✅ **Batch processing** (agrupa logs antes de enviar ao banco)  
-✅ **Performance tracking** (mede duração de operações)  
-✅ **Alertas críticos** (notifica equipe via Slack/Email)  
-✅ **Console formatado** (cores e emojis para facilitar debug)
+### Comportamento real
 
----
-
-### Uso Básico
+| Ambiente | `log` / `info` / `debug` / `warn` | `error` |
+|----------|-----------------------------------|---------|
+| DEV | `console.*` | `console.error` |
+| PROD | silencioso | **não imprime nada** e chama `captureError` (payload pode ter dado sensível) |
 
 ```typescript
-import { logger } from '@/utils/logger-enhanced';
+import { logger } from '@/utils/logger';
 
-// Diferentes níveis
-logger.debug('Debug info', { metadata: { key: 'value' } });
-logger.info('Process started');
-logger.warn('High memory usage', { metadata: { usage: '85%' } });
-logger.error('Failed to save', { metadata: { error: err.message } });
-logger.critical('System down!');  // ⚠️ Envia alerta para equipe
+logger.debug('Running system health check');           // só DEV
+logger.warn('[ErrorMonitoring] falhou:', err);          // só DEV
+logger.error('Falha ao salvar pedido', err, { orderId }); // DEV: console · PROD: monitoramento de erros
 ```
 
----
+`logger.error(mensagem, erroOuContexto?, contexto?)`: em produção o erro vai para
+`src/services/errorMonitoring.ts` → RPC `upsert_runtime_error` (tabela `runtime_error_logs`).
 
-### Contexto e Metadata
+### Erros em produção (`runtime_error_logs`)
 
-```typescript
-logger.info('User logged in', {
-  source: 'auth-service',
-  userId: 'user-123',
-  requestId: 'req-abc',
-  metadata: {
-    ip: '192.168.1.1',
-    browser: 'Chrome',
-    loginMethod: 'google'
-  }
-});
+O monitoramento de erro do navegador é ligado em `src/main.tsx:38` (`initErrorMonitoring()`) e captura
+`react-boundary`, `unhandled-error`, `unhandled-rejection`, `network`, `chunk-load` e chamadas manuais.
 
-// Log resultante no banco:
-// {
-//   level: 'info',
-//   message: 'User logged in',
-//   source: 'auth-service',
-//   user_id: 'user-123',
-//   metadata: {
-//     ip: '192.168.1.1',
-//     browser: 'Chrome',
-//     loginMethod: 'google',
-//     timestamp: '2025-12-26T15:00:00Z',
-//     env: 'production'
-//   }
-// }
-```
+- Deduplicação por fingerprint com janela de 30 s (`errorMonitoring.ts`).
+- O upsert é server-side (`upsert_runtime_error`): o contador `occurrence_count` sobe de forma atômica
+  e o autor é sempre `auth.uid()`.
+- Sem sessão autenticada o erro **não é enviado** (nada de gravar anônimo).
+- A tela é `/error-monitoring` (`ErrorMonitoringPage.tsx`, `useErrorLogs` / `useErrorStats`,
+  papel `manager`).
 
----
+> `system_logs` existe no banco mas **não recebe escrita do navegador** desde a migration
+> `20270109130000` (a policy de INSERT foi fechada e nenhuma edge function escreve nela). Não use a
+> tabela para acompanhar erro de front — use `runtime_error_logs` e a tela acima.
 
-### Logger com Contexto Pré-definido
+### Medição de performance
 
-```typescript
-// Criar logger específico para um módulo
-const driverLogger = logger.withContext({
-  source: 'driver-service',
-  metadata: { module: 'evaluation' }
-});
+Não há helper de duração. O que existe de medição real:
 
-// Todos os logs já terão esse contexto
-driverLogger.info('Evaluating driver');  // source = 'driver-service'
-driverLogger.error('Evaluation failed'); // source = 'driver-service'
-```
+- **Web Vitals** em produção: `src/components/performance/WebVitalsProducao.tsx` (painel `/performance`).
+- **Telemetria de query**: `src/hooks/useQueryTelemetry.ts` -> `useQueryTelemetry({ severidade, janela })`, usada pela tela `/telemetria` (`admin`).
+- **SLA**: `/slo` (`useSLOMetrics`).
 
----
-
-### Medição de Performance
-
-**Método 1 - PerformanceLogger:**
-```typescript
-import { PerformanceLogger } from '@/utils/logger-enhanced';
-
-async function complexOperation() {
-  const perf = new PerformanceLogger(logger, 'complexOperation');
-  
-  // Executar operação...
-  await processData();
-  
-  perf.end();  // Loga duração automaticamente
-}
-
-// Log: "complexOperation completed" (duration: 1234ms)
-```
-
-**Método 2 - measurePerformance helper:**
-```typescript
-import { measurePerformance } from '@/utils/logger-enhanced';
-
-const result = await measurePerformance(
-  'Database query',
-  async () => {
-    return await supabase.from('drivers').select('*');
-  },
-  { source: 'database' }
-);
-
-// Loga automaticamente com duração
-```
-
-**Método 3 - Decorator (classes):**
-```typescript
-import { LogMethod } from '@/utils/logger-enhanced';
-
-class DriverService {
-  @LogMethod('DriverService.evaluate')
-  async evaluate(driverId: string) {
-    // Método automaticamente logado com duração
-    const result = await calculateRisk(driverId);
-    return result;
-  }
-}
-```
-
----
-
-### Batch Processing
-
-O logger agrupa logs antes de enviar ao banco para otimizar performance:
-
-```typescript
-// Configuração (já definida):
-BATCH_SIZE = 10      // Enviar quando atingir 10 logs
-BATCH_DELAY = 5000   // Ou após 5 segundos
-
-// Logs são agrupados automaticamente
-logger.info('Log 1');
-logger.info('Log 2');
-logger.info('Log 3');
-// ... após 10 logs ou 5s, todos são enviados de uma vez
-
-// Forçar envio imediato (se necessário):
-await logger.flush();
-```
-
----
-
-### Níveis de Log
-
-| Nível | Quando Usar | Console | Banco | Alerta |
-|-------|-------------|---------|-------|---------|
-| **debug** | Desenvolvimento, detalhes técnicos | ✅ | ❌ | ❌ |
-| **info** | Eventos normais, fluxo do sistema | ✅ | ✅ | ❌ |
-| **warn** | Situações anormais mas não críticas | ✅ | ✅ | ❌ |
-| **error** | Erros que precisam atenção | ✅ | ✅ | ❌ |
-| **critical** | Sistema em risco, ação urgente | ✅ | ✅ | ✅ |
-
----
-
-### Configurar Nível Mínimo
-
-```typescript
-import { logger } from '@/utils/logger-enhanced';
-
-// Desenvolvimento: mostrar tudo
-logger.setLevel('debug');
-
-// Produção: apenas info e acima
-logger.setLevel('info');
-
-// Debug específico: apenas erros
-logger.setLevel('error');
-```
-
-Configuração automática por ambiente:
-- **DEV:** `debug` (mostra tudo)
-- **PROD:** `info` (omite debug)
+Para medir um trecho pontual, use `performance.now()` em volta da operação e registre com `logger.debug`.
 
 ---
 
@@ -197,23 +70,20 @@ Configuração automática por ambiente:
 
 ### Componentes Monitorados
 
-#### Core Components
-1. **Frontend** - React app responsiveness
-2. **Database** - PostgreSQL latency e conectividade
-3. **Edge Functions** - Serverless functions health
-4. **Realtime** - WebSocket connections
+`src/hooks/healthChecks.ts` sonda 10 componentes em paralelo (`useSystemHealthExpanded`):
 
-#### Backend Systems
-5. **Cache** - Materialized Views freshness
-6. **Queue** - Job queue backlog e failures
+| Componente | Sonda | Como mede |
+|------------|-------|-----------|
+| Frontend | local | sempre `ok` (se a tela renderizou, o front está vivo) |
+| Database | `checkDatabase` | `select id from drivers limit 1` |
+| Edge Functions | `checkEdgeFunctions` | `invoke('get-mapbox-token', { healthCheck: true })` |
+| Realtime | `checkRealtime` | canais do Supabase com estado `joined` |
+| Cache | `checkCache` | tabelas + `cache_status` (views vencidas) |
+| Queue | `checkQueue` | `webhook_events` não processados e `bitrix24_sync` pendentes |
+| Lalamove / Bitrix24 / Evolution / Mapbox | `checkExternalAPI` | edge `check-external-api` (secret fica no servidor) |
 
-#### External APIs
-7. **Lalamove** - Delivery API
-8. **Bitrix24** - CRM webhook
-9. **Evolution API** - WhatsApp gateway
-10. **Mapbox** - Maps & geocoding
-
----
+Sondas que gastam requisito de terceiro passam por `comCacheDeSonda` (FE-093); banco e realtime rodam
+em todo ciclo.
 
 ### Uso
 
@@ -221,25 +91,22 @@ Configuração automática por ambiente:
 import { useSystemHealthExpanded } from '@/hooks/useSystemHealthExpanded';
 
 function HealthDashboard() {
-  const { data: health, isLoading } = useSystemHealthExpanded();
-  
+  const { data: health, isLoading, isFetching, refetch } = useSystemHealthExpanded();
+
   if (isLoading) return <Loader />;
-  
+
   return (
     <div>
       <h1>Overall Status: {health.overall}</h1>
-      
-      <h2>Database</h2>
-      <p>Status: {health.database.status}</p>
-      <p>Latency: {health.database.latency}ms</p>
-      
-      <h2>External APIs</h2>
+      <p>Database: {health.database.status} · {health.database.latency}ms</p>
       <p>Lalamove: {health.externalAPIs.lalamove.status}</p>
-      <p>Bitrix24: {health.externalAPIs.bitrix24.status}</p>
     </div>
   );
 }
 ```
+
+O argumento é o **intervalo de atualização em ms** (padrão `60000`). A tela `/system-health`
+(`SystemHealthPage.tsx`) usa esse hook e o `useSLOMetrics('24h')`.
 
 ---
 
@@ -260,9 +127,12 @@ type HealthStatus = 'ok' | 'degraded' | 'down' | 'unknown';
 
 | Componente | OK | Degraded | Down |
 |------------|------|----------|------|
-| **Database** | <1000ms | 1000-2000ms | >2000ms ou erro |
-| **Edge Functions** | <2000ms | 2000-5000ms | >5000ms ou erro |
-| **External APIs** | <5000ms | 5000-10000ms | >10000ms ou erro |
+| **Database** | latência ≤ 1000ms | > 1000ms | erro na consulta |
+| **Edge Functions** | latência ≤ 2000ms | > 2000ms | erro na invocação |
+| **Realtime** | ≥ 1 canal `joined` | nenhum canal conectado | exceção |
+| **Cache** | views frescas | tabelas inacessíveis ou view vencida | exceção |
+| **Queue** | sem acúmulo | acúmulo acima do limite | exceção |
+| **External APIs** | `ok` devolvido pela edge | `degraded` | `down`/erro (timeout fica no lado da edge) |
 
 ---
 
@@ -292,32 +162,23 @@ else {
 Para proteger API keys, os checks de APIs externas são feitos via Edge Function:
 
 ```typescript
-// Frontend (seguro)
-const lalamove = await checkLalamoveAPI();
+// Frontend (seguro): nenhuma secret sai do servidor
+const lalamove = await checkLalamoveAPI();   // healthChecks.ts:195
 
-// Internamente chama:
+// Por dentro (healthChecks.ts:184):
 const { data } = await supabase.functions.invoke('check-external-api', {
-  body: { service: 'lalamove' }
+  body: { service: 'lalamove' },             // 'lalamove' | 'bitrix24' | 'evolution' | 'mapbox'
 });
 
-// Edge Function (com acesso às secrets)
-async function checkLalamove() {
-  const response = await fetch('https://rest.lalamove.com/v3/ping', {
-    headers: { Authorization: `Bearer ${LALAMOVE_TOKEN}` }
-  });
-  
-  return {
-    status: response.ok ? 'ok' : 'down',
-    message: response.statusText
-  };
-}
+// A edge check-external-api faz a chamada com as secrets do projeto
+// e devolve { status: 'ok' | 'degraded' | 'down' | 'unknown', message, latency }.
 ```
 
 ---
 
 ## 📊 Monitoramento
 
-### Dashboard (/system-health-expanded)
+### Dashboard (`/system-health`)
 
 **Visualização:**
 - 🟢 Overall system status (ok/degraded/down)
@@ -327,122 +188,84 @@ async function checkLalamove() {
 - 📈 Latency de cada componente
 - 🕐 Timestamp do último check
 
-**Auto-refresh:** A cada 30 segundos
+**Auto-refresh:** a cada 60 segundos (padrão do `useSystemHealthExpanded`); `/system-health-expanded`
+redireciona para `/system-health` (`App.tsx:199`).
 
 ---
 
 ### Queries SQL Úteis
 
-**Logs recentes por nível:**
+**Erros por origem e severidade (últimas 24h):**
 ```sql
-SELECT 
-  level,
-  COUNT(*) as count,
-  MAX(created_at) as last_occurrence
-FROM system_logs
-WHERE created_at > NOW() - INTERVAL '1 hour'
-GROUP BY level
-ORDER BY count DESC;
+SELECT source, severity,
+       COUNT(*) AS tipos,
+       SUM(occurrence_count) AS ocorrencias,
+       MAX(last_seen_at) AS ultima_vez
+FROM runtime_error_logs
+WHERE last_seen_at > NOW() - INTERVAL '24 hours'
+GROUP BY source, severity
+ORDER BY ocorrencias DESC;
 ```
 
-**Logs de erros:**
+**Erros não resolvidos mais frequentes:**
 ```sql
-SELECT *
-FROM system_logs
-WHERE level IN ('error', 'critical')
-ORDER BY created_at DESC
-LIMIT 50;
+SELECT error_name, error_message, occurrence_count, last_seen_at
+FROM runtime_error_logs
+WHERE resolved = false
+ORDER BY occurrence_count DESC
+LIMIT 20;
 ```
 
-**Logs por source:**
+**Churn da fila (últimos 7 dias):**
 ```sql
-SELECT 
-  source,
-  COUNT(*) as total,
-  COUNT(*) FILTER (WHERE level = 'error') as errors
-FROM system_logs
-WHERE created_at > NOW() - INTERVAL '24 hours'
-GROUP BY source
-ORDER BY total DESC;
-```
-
-**Duração média de operações:**
-```sql
-SELECT 
-  metadata->>'operation' as operation,
-  AVG((metadata->>'duration')::NUMERIC) as avg_duration_ms,
-  COUNT(*) as count
-FROM system_logs
-WHERE metadata->>'duration' IS NOT NULL
-  AND created_at > NOW() - INTERVAL '1 hour'
-GROUP BY metadata->>'operation'
-ORDER BY avg_duration_ms DESC;
+SELECT status, COUNT(*)
+FROM job_queue
+WHERE created_at > NOW() - INTERVAL '7 days'
+GROUP BY status;
 ```
 
 ---
 
 ## 🔧 Troubleshooting
 
-### Problema: Logs não aparecem no banco
+### Problema: erro do navegador não aparece na tela `/error-monitoring`
 
 **Verificar:**
-1. Ambiente está em PROD?
-   ```typescript
-   console.log(import.meta.env.PROD);  // Deve ser true
-   ```
-
-2. Batch está sendo enviado?
-   ```typescript
-   await logger.flush();  // Forçar envio
-   ```
-
-3. Tabela system_logs existe?
-   ```sql
-   SELECT * FROM system_logs LIMIT 1;
-   ```
+1. O usuário está **autenticado**? Sem sessão o erro é descartado de propósito (`sendError`).
+2. É a mesma falha repetida em menos de 30 s? O fingerprint deduplica.
+3. A RPC respondeu? `SELECT * FROM upsert_runtime_error(...)` só é chamada com sessão; falha vira
+   `logger.warn('[ErrorMonitoring] upsert_runtime_error falhou: ...')` no console do DEV.
+4. Seu papel é `manager` ou `admin`? A policy de SELECT de `runtime_error_logs` só libera os dois.
 
 ---
 
-### Problema: Health check reportando "down" incorretamente
+### Problema: health check reportando "down" incorretamente
 
 **Database:**
 ```sql
--- Testar query
 SELECT id FROM drivers LIMIT 1;
-
--- Verificar latência
 EXPLAIN ANALYZE SELECT id FROM drivers LIMIT 1;
 ```
 
 **Edge Functions:**
 ```bash
-# Testar diretamente
 curl -X POST https://xxx.supabase.co/functions/v1/get-mapbox-token \
-  -H "Authorization: Bearer xxx" \
-  -d '{"healthCheck": true}'
+  -H "Authorization: Bearer xxx" -d '{"healthCheck": true}'
 ```
 
-**External APIs:**
-```bash
-# Verificar secrets
-echo $LALAMOVE_API_KEY
-echo $BITRIX24_WEBHOOK_URL
-```
+**External APIs:** o detalhe vem da edge `check-external-api` (logs da função no painel do Supabase).
+Não há secret no navegador para conferir.
 
 ---
 
-### Problema: Alertas críticos não estão sendo enviados
+### Problema: erro não chega ao banco
 
-**Verificar:**
-1. Edge Function send-notification existe?
-2. Slack webhook configurado?
-3. Logs estão sendo marcados como critical?
+`logger.error` em produção chama `captureError`; em DEV ele só escreve no console. Para testar a
+gravação, force pelo monitoramento, com sessão ativa:
 
 ```typescript
-// Testar
-logger.critical('Test alert', {
-  metadata: { test: true }
-});
+import { captureError } from '@/services/errorMonitoring';
+captureError(new Error('Teste manual'), { source: 'manual', severity: 'critical' });
 ```
 
 ---
@@ -453,37 +276,31 @@ logger.critical('Test alert', {
 
 **✅ BOM:**
 ```typescript
-logger.info('Driver evaluated', {
-  source: 'driver-evaluator',
-  metadata: {
-    driverId: '123',
-    riskScore: 4.5,
-    decision: 'APPROVED'
-  }
-});
+logger.error('Driver evaluation failed', err, { driverId: '123' });
 ```
 
-**❌ RUIM:**
+**❌ RUIM (vai para o console em produção e vaza dado):**
 ```typescript
-console.log('Driver 123 evaluated with score 4.5 and approved');
+console.error('Driver 123 evaluated with score 4.5', err);
+```
+
+**❌ RUIM (não existe):**
+```typescript
+import { logger } from '@/utils/logger-enhanced'; // módulo inexistente
 ```
 
 ---
 
-### Performance Tracking
+### Medição
 
-**✅ BOM:**
+**✅ BOM (o que já existe):**
 ```typescript
-await measurePerformance('calculateRisk', async () => {
-  return await calculateRisk(driverId);
-});
+const { data } = useQueryTelemetry({ severidade: 'slow' });
 ```
 
-**❌ RUIM:**
+**❌ RUIM (helper inexistente):**
 ```typescript
-const start = Date.now();
-const result = await calculateRisk(driverId);
-console.log('Duration:', Date.now() - start);
+await measurePerformance('calculateRisk', async () => calculateRisk(driverId));
 ```
 
 ---
@@ -492,37 +309,33 @@ console.log('Duration:', Date.now() - start);
 
 **✅ BOM:**
 ```typescript
-// Auto-refresh a cada 30s
-const { data } = useSystemHealthExpanded(30000);
+const { data } = useSystemHealthExpanded(60000);   // intervalo em ms
 ```
 
 **❌ RUIM:**
 ```typescript
-// Refresh manual sempre
-useEffect(() => {
-  checkHealth();
-}, []);
+// sonda de terceiro em loop sem cache (gasta requisito da API)
 ```
 
 ---
 
 ## 📈 Métricas
 
-### Logger Performance
+### Monitoramento de erros
 
-- **Batch size:** 10 logs
-- **Batch delay:** 5 segundos
-- **Overhead:** <1ms por log (console)
-- **Throughput:** ~2000 logs/minuto
+- **Deduplicação:** fingerprint (nome + mensagem + 3 primeiras linhas da pilha), janela de 30 s
+- **Contador:** `occurrence_count` incrementado pela RPC, não pelo cliente
+- **Truncamento:** pilha e component stack em 4000 caracteres
+- **Versão do app:** vem de `__APP_VERSION__` (define do Vite em `package.json`)
 
 ### Health Checks
 
-- **Interval:** 30 segundos
-- **Duration:** ~2-5 segundos (total)
-- **Parallel checks:** 9 componentes simultaneamente
-- **Timeout:** 5 segundos por API externa
+- **Intervalo padrão:** 60 segundos
+- **Componentes:** 10 (4 core, 2 de backend, 4 APIs externas)
+- **Cache de sonda:** as de terceiro passam por `comCacheDeSonda` (FE-093)
+- **Timeout de API externa:** definido na edge `check-external-api`
 
 ---
 
-**Versão:** 1.0.0  
-**Última atualização:** 26 de dezembro de 2025
+**Versão:** 2.0.0  
+**Última atualização:** 19 de dezembro de 2026

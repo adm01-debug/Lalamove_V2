@@ -25,6 +25,7 @@ O conteúdo útil foi resumido aqui, sem os números e sem os nomes.
 | Coletor da UAPI (carteira, extrato, cupons, frota) | `scripts/uapi-collector/` | roda por tarefa agendada |
 | Assinatura HMAC do webhook usada pelo n8n | `supabase/functions/lalamove-webhook/security.ts` | o script Python antigo foi removido; a referência viva é a edge (`_shared/security.ts` não existe — item 883) |
 | Mensageria ao motorista (Zapp Web V2 + SMS) | `supabase/functions/_shared/messaging/`, `zapp-callback`, `sms-callback` | fronteira dos dois repositórios em `docs/integracoes/zapp-lalamove.md` |
+| OpenAPI das Edge Functions | `docs/integracoes/openapi-edges.yaml` | gerado do `CONTRACT_REGISTRY` por `scripts/contratos/gerar-openapi.ts`; ver `docs/API_CONTRACTS.md` |
 
 ## Regra
 

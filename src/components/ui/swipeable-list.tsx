@@ -1,7 +1,6 @@
 import { useState, useRef, ReactNode, useCallback } from 'react';
 import { motion, useMotionValue, useTransform, PanInfo } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { Check, X, Trash2, Eye, Edit, Archive } from 'lucide-react';
 
 interface SwipeAction {
   id: string;
@@ -149,76 +148,6 @@ export function SwipeableListItem({
   );
 }
 
-// Pre-configured swipe actions for common use cases
-export const approveRejectActions = {
-  left: [
-    {
-      id: 'approve',
-      icon: <Check className="w-5 h-5 text-white" />,
-      label: 'Aprovar',
-      color: 'text-white',
-      bgColor: 'bg-success',
-      onAction: () => {},
-    },
-  ],
-  right: [
-    {
-      id: 'reject',
-      icon: <X className="w-5 h-5 text-white" />,
-      label: 'Rejeitar',
-      color: 'text-white',
-      bgColor: 'bg-destructive',
-      onAction: () => {},
-    },
-  ],
-};
-
-export const deleteArchiveActions = {
-  left: [
-    {
-      id: 'archive',
-      icon: <Archive className="w-5 h-5 text-white" />,
-      label: 'Arquivar',
-      color: 'text-white',
-      bgColor: 'bg-info',
-      onAction: () => {},
-    },
-  ],
-  right: [
-    {
-      id: 'delete',
-      icon: <Trash2 className="w-5 h-5 text-white" />,
-      label: 'Excluir',
-      color: 'text-white',
-      bgColor: 'bg-destructive',
-      onAction: () => {},
-    },
-  ],
-};
-
-export const viewEditActions = {
-  left: [
-    {
-      id: 'view',
-      icon: <Eye className="w-5 h-5 text-white" />,
-      label: 'Ver',
-      color: 'text-white',
-      bgColor: 'bg-primary',
-      onAction: () => {},
-    },
-  ],
-  right: [
-    {
-      id: 'edit',
-      icon: <Edit className="w-5 h-5 text-white" />,
-      label: 'Editar',
-      color: 'text-white',
-      bgColor: 'bg-warning',
-      onAction: () => {},
-    },
-  ],
-};
-
 // Create custom actions helper
 export function createSwipeAction(
   id: string,
@@ -242,52 +171,4 @@ export function createSwipeAction(
     ...variants[variant],
     onAction,
   };
-}
-
-// Swipeable list container
-interface SwipeableListProps {
-  children: ReactNode;
-  className?: string;
-}
-
-export function SwipeableList({ children, className }: SwipeableListProps) {
-  return (
-    <div className={cn("divide-y divide-border", className)}>
-      {children}
-    </div>
-  );
-}
-
-// Demo component showing usage
-export function SwipeableListDemo() {
-  const items = [
-    { id: 1, title: 'João Silva', subtitle: 'Aguardando aprovação' },
-    { id: 2, title: 'Maria Santos', subtitle: 'Documentação pendente' },
-    { id: 3, title: 'Pedro Oliveira', subtitle: 'Análise de risco' },
-  ];
-
-  return (
-    <SwipeableList className="rounded-xl border overflow-hidden">
-      {items.map((item) => (
-        <SwipeableListItem
-          key={item.id}
-          leftActions={[
-            createSwipeAction('approve', 'Aprovar', <Check className="w-5 h-5" />, 'success', () => {
-              // Action handler for approve
-            }),
-          ]}
-          rightActions={[
-            createSwipeAction('reject', 'Rejeitar', <X className="w-5 h-5" />, 'destructive', () => {
-              // Action handler for reject
-            }),
-          ]}
-        >
-          <div className="p-4">
-            <p className="font-semibold">{item.title}</p>
-            <p className="text-sm text-muted-foreground">{item.subtitle}</p>
-          </div>
-        </SwipeableListItem>
-      ))}
-    </SwipeableList>
-  );
 }

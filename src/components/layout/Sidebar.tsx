@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation, matchPath } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import {
   ChevronLeft,
@@ -37,21 +37,58 @@ import {
   type MenuItem,
 } from './sidebar-config';
 import { getHighestRole } from '@/lib/roles';
-import { cadeiaDeAncestrais } from '@/routes/route-config';
+import { cadeiaDeAncestrais, rotaAtiva } from '@/routes/route-config';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useSidebarCounts } from '@/hooks/useSidebarCounts';
 import { useSidebarCountsRealtime } from '@/hooks/useRealtimeSubscriptions';
 import { BounceBadge } from '@/components/ui/micro-interactions';
 import { getDisplayName, getDisplayInitials } from '@/lib/user-display';
 import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
+import { assinarUi, publicarUi } from '@/lib/uiChannel';
+import {
+  lerCategoriasAbertas,
+  lerMenuRecolhido,
+  lerPreferenciaTablet,
+  salvarCategoriasAbertas,
+  salvarMenuRecolhido,
+  salvarPreferenciaTablet,
+} from './preferencias-menu';
+import { IndicadorItemAtivo } from '@/components/layout/IndicadorItemAtivo';
+import { useIsTablet } from '@/hooks/use-mobile';
 
 export function Sidebar() {
   const location = useLocation();
   const { user, signOut } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const { getPrefetchProps } = usePrefetch();
-  const [collapsed, setCollapsed] = useState(false);
-  const [openCategories, setOpenCategories] = useState<string[]>(['main']);
+  const isTablet = useIsTablet();
+  const [preferenciaRecolhida, setPreferenciaRecolhida] = useState<boolean>(lerMenuRecolhido);
+  const [preferenciaTablet, setPreferenciaTablet] = useState<boolean | null>(lerPreferenciaTablet);
+  // Decisao 2.4 do plano de navegacao (etapa 185): no tablet (768–1023px) o
+  // menu nasce recolhido, salvo escolha explicita feita nessa faixa. No
+  // desktop vale a preferencia persistida de sempre (etapa 54).
+  const collapsed = isTablet ? (preferenciaTablet ?? true) : preferenciaRecolhida;
+  const alternarMenuLateral = () => {
+    const proximo = !collapsed;
+    if (isTablet) {
+      setPreferenciaTablet(proximo);
+      salvarPreferenciaTablet(proximo);
+    } else {
+      setPreferenciaRecolhida(proximo);
+      salvarMenuRecolhido(proximo);
+    }
+    publicarUi({ tipo: 'menu-lateral', collapsed: proximo });
+  };
+  const [openCategories, setOpenCategories] = useState<string[]>(lerCategoriasAbertas);
+  // Item 509 (UX-157): recolher/expandir o menu em uma aba vale para as outras.
+  useEffect(() => assinarUi((evento) => {
+    if (evento.tipo === 'menu-lateral') {
+      setPreferenciaRecolhida(evento.collapsed);
+      if (isTablet) setPreferenciaTablet(evento.collapsed);
+    }
+    // Item 658: categorias abertas/fechadas tambem acompanham nas outras abas.
+    if (evento.tipo === 'menu-categorias') setOpenCategories(evento.ids);
+  }), [isTablet]);
   const { userRoles } = usePermissions();
   const userRole = getHighestRole(userRoles);
 
@@ -63,18 +100,22 @@ export function Sidebar() {
   // provider do layout; aqui so passamos a navegacao por ele.
   const { sairPara } = useSaidaProtegida();
   useSidebarCountsRealtime(refetchCounts);
-  const isActive = (path: string) =>
-    path === '/' ? location.pathname === '/' : !!matchPath({ path, end: false }, location.pathname);
   // UX-050: pais declarados (ex.: /alerts quando se esta em /alert-configurations).
   const ancestraisAtivos = new Set(cadeiaDeAncestrais(location.pathname));
+  // Item 620: a mesma regra do menu mobile e da barra inferior.
+  const isActive = (path: string) => rotaAtiva(path, location.pathname);
   const isAncestral = (path: string) => !isActive(path) && ancestraisAtivos.has(path);
 
   useEffect(() => {
     menuCategories.forEach((cat) => {
-      if (cat.items.some((item) => isActive(item.path)))
+      if (cat.items.some((item) => rotaAtiva(item.path, location.pathname)))
         setOpenCategories((prev) => (prev.includes(cat.id) ? prev : [...prev, cat.id]));
     });
   }, [location.pathname]);
+
+  useEffect(() => {
+    salvarCategoriasAbertas(openCategories);
+  }, [openCategories]);
 
   // Mapas de configuração — evitam ternários aninhados
   // Etapa 148 (M-066): null = contagem indisponível (consulta falhou), não zero.
@@ -96,8 +137,13 @@ export function Sidebar() {
   const getBadgeVariant = (badgeType?: string) =>
     badgeType ? (badgeVariants[badgeType] ?? 'default') : 'default';
 
-  const toggleCategory = (id: string) =>
-    setOpenCategories((prev) => (prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]));
+  const toggleCategory = (id: string) => {
+    const proximo = openCategories.includes(id)
+      ? openCategories.filter((i) => i !== id)
+      : [...openCategories, id];
+    setOpenCategories(proximo);
+    publicarUi({ tipo: 'menu-categorias', ids: proximo });
+  };
   // Etapa 135 (M-056): o recorte de menu por papel virou funcao pura para poder ser
   // testada importando o app. Antes so um teste que copiava a regra para dentro
   // dele (src/__tests__/improvements-validation.test.tsx) dizia cobrir isso.
@@ -123,26 +169,22 @@ export function Sidebar() {
           collapsed ? `${item.label}${badgeCount > 0 ? ` (${badgeCount})` : ''}` : undefined
         }
         className={cn(
-          'flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200 group relative',
+          'flex items-center gap-[var(--nav-gap)] px-3 py-2 min-h-[var(--nav-item-h)] rounded-lg transition-all duration-200 group relative active:scale-[0.98] motion-reduce:transition-none',
           active
-            ? 'bg-primary/15 text-primary'
+            ? 'bg-primary/10 text-primary'
             : ancestral
               ? 'bg-secondary/40 text-foreground'
               : 'text-muted-foreground hover:bg-secondary/50 hover:text-foreground',
         )}
       >
-        {active && (
-          <div
-            className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-full bg-primary"
-          />
-        )}
+        {active && <IndicadorItemAtivo orientacao="lateral" />}
         <div
           className={cn(
-            'w-7 h-7 rounded-md flex items-center justify-center transition-all',
+            'w-[calc(var(--nav-icon)+12px)] h-[calc(var(--nav-icon)+12px)] rounded-md flex items-center justify-center transition-all',
             active ? 'bg-primary/20' : 'bg-secondary/50 group-hover:bg-secondary',
           )}
         >
-          <item.icon className="w-4 h-4" />
+          <item.icon className="w-[var(--nav-icon)] h-[var(--nav-icon)]" />
         </div>
         {!collapsed && (
           <span
@@ -155,7 +197,7 @@ export function Sidebar() {
           <BounceBadge count={badgeCount} variant={getBadgeVariant(item.badgeType)} />
         )}
         {collapsed && badgeCount > 0 && (
-          <span aria-hidden className="absolute -top-1 -right-1 w-4 h-4 flex items-center justify-center text-xs font-bold rounded-full bg-destructive text-destructive-foreground">
+          <span aria-hidden data-badge={badgeCount} className="absolute -top-1 -right-1 w-4 h-4 flex items-center justify-center text-xs font-bold rounded-full bg-destructive text-destructive-foreground">
             {badgeCount > 9 ? '9+' : badgeCount}
           </span>
         )}
@@ -188,20 +230,20 @@ export function Sidebar() {
       </DropdownMenuLabel>
       <DropdownMenuSeparator />
       <DropdownMenuItem onClick={() => sairPara('/profile')}>
-        <User className="mr-2 h-4 w-4" />
+        <User aria-hidden="true" className="mr-2 h-4 w-4" />
         Meu Perfil
       </DropdownMenuItem>
       <DropdownMenuItem onClick={() => sairPara('/settings')}>
-        <Settings className="mr-2 h-4 w-4" />
+        <Settings aria-hidden="true" className="mr-2 h-4 w-4" />
         Configurações
       </DropdownMenuItem>
       <DropdownMenuItem onClick={toggleTheme}>
-        {theme === 'dark' ? <Sun className="mr-2 h-4 w-4" /> : <Moon className="mr-2 h-4 w-4" />}
+        {theme === 'dark' ? <Sun aria-hidden="true" className="mr-2 h-4 w-4" /> : <Moon aria-hidden="true" className="mr-2 h-4 w-4" />}
         {theme === 'dark' ? 'Modo Claro' : 'Modo Escuro'}
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem onClick={signOut} className="text-destructive focus:text-destructive">
-        <LogOut className="mr-2 h-4 w-4" />
+        <LogOut aria-hidden="true" className="mr-2 h-4 w-4" />
         Sair da Conta
       </DropdownMenuItem>
     </>
@@ -225,13 +267,13 @@ export function Sidebar() {
           <div
             className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-primary/30 to-accent/20 border border-primary/20 transition-transform duration-200 hover:scale-105"
           >
-            <Truck className="w-5 h-5 text-primary" />
+            <Truck aria-hidden="true" className="w-5 h-5 text-primary" />
           </div>
           {!collapsed && (
             <div className="animate-fade-in">
               <div className="flex items-center gap-1.5">
-                <h1 className="font-bold text-foreground text-lg">Lalamove</h1>
-                <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
+                <span className="font-bold text-foreground text-lg">Lalamove</span>
+                <Sparkles aria-hidden="true" className="w-3.5 h-3.5 text-primary animate-pulse" />
               </div>
               <p className="text-xs text-muted-foreground">Intelligence Hub</p>
             </div>
@@ -262,9 +304,11 @@ export function Sidebar() {
                     hasActiveItem && 'text-foreground font-medium',
                   )}
                 >
-                  <CategoryIcon className="w-4 h-4" />
+                  <CategoryIcon className="w-4 h-4" aria-hidden="true" />
                   <span className="flex-1 text-left text-sm font-medium">{category.label}</span>
+                  {/* Item 232: seta decorativa — quem anuncia aberto/fechado e o aria-expanded do trigger. */}
                   <ChevronDown
+                    aria-hidden="true"
                     className={cn(
                       'w-4 h-4 transition-transform duration-200',
                       isOpen && 'rotate-180',
@@ -321,17 +365,23 @@ export function Sidebar() {
                       />
                     </div>
                     <div className="flex-1 text-left min-w-0">
-                      <p className="text-sm font-medium truncate text-foreground">
+                      <p
+                        className="text-sm font-medium truncate text-foreground"
+                        title={getDisplayName(user) ?? user?.email ?? 'Usuário'}
+                      >
                         {getDisplayName(user) ?? user?.email ?? 'Usuário'}
                       </p>
                       <div className="flex items-center gap-1.5">
-                        <Circle className={cn('h-2 w-2 fill-current', getRoleColor(userRole))} />
-                        <p className={cn('text-xs truncate', getRoleColor(userRole))}>
+                        <Circle aria-hidden="true" className={cn('h-2 w-2 fill-current', getRoleColor(userRole))} />
+                        <p
+                          className={cn('text-xs truncate', getRoleColor(userRole))}
+                          title={getRoleDisplayName(userRole)}
+                        >
                           {getRoleDisplayName(userRole)}
                         </p>
                       </div>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity" />
+                    <ChevronRight aria-hidden="true" className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity" />
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" side="right" className="w-56">
@@ -349,12 +399,12 @@ export function Sidebar() {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => setCollapsed(!collapsed)}
+                onClick={alternarMenuLateral}
                 aria-expanded={!collapsed}
                 aria-label={collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'}
                 className="w-full justify-center bg-secondary/30 hover:bg-secondary/50 rounded-lg"
               >
-                <ChevronLeft
+                <ChevronLeft aria-hidden="true"
                   className={cn(
                     'w-4 h-4 transition-transform duration-300',
                     collapsed && 'rotate-180',

@@ -6,7 +6,7 @@
  * idade sozinha nao decide: ate 24 h a identidade do evento (`eventId`, coberto
  * pela assinatura v3) e quem manda; acima disso, 409.
  */
-import { assertEquals } from "https://deno.land/std@0.190.0/testing/asserts.ts";
+import { assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import {
   WEBHOOK_MAX_AGE_MS,
   WEBHOOK_FUTURE_TOLERANCE_MS,

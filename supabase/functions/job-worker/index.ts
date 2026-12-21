@@ -5,9 +5,15 @@
 // Data: 2025-12-26
 // ============================================================================
 
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.3';
-import { logger } from '../_shared/logger.ts';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
+import { logger, comRequestId, requestIdAtual } from '../_shared/logger.ts';
 import {
+  headersComRequestId,
+  requestIdDoJob,
+  requestIdFrom,
+} from '../_shared/request-id.ts';
+import {
+  jsonResponse,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -16,6 +22,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { notifyDriver } from '../_shared/messaging/notify-driver.ts';
+import { normalizePhone, resolveGeoRecipient } from '../_shared/phone.ts';
 import { processMessageFallback } from './message-fallback.ts';
 import { isTrackingFresh, trackingAgeMinutes } from '../_shared/guardian-freshness.ts';
 import { contractSchemaResponse } from "../_shared/describe.ts";
@@ -73,6 +80,7 @@ function internalLogger(level: 'info' | 'warn' | 'error', message: string, metad
     timestamp,
     level,
     message,
+    ...(requestIdAtual() ? { request_id: requestIdAtual() } : {}),
     ...metadata
   };
   
@@ -94,7 +102,8 @@ async function processWebhook(supabase: any, payload: any): Promise<any> {
   
   // Chamar Edge Function evaluate-driver
   const { data, error } = await supabase.functions.invoke('evaluate-driver', {
-    body: payload
+    body: payload,
+    headers: headersComRequestId(requestIdAtual()),
   });
   
   if (error) throw error;
@@ -136,7 +145,8 @@ async function processNotification(supabase: any, payload: any): Promise<any> {
 
   // Chamar Edge Function send-notification
   const { data, error } = await supabase.functions.invoke('send-notification', {
-    body: payload
+    body: payload,
+    headers: headersComRequestId(requestIdAtual()),
   });
   
   if (error) throw error;
@@ -153,7 +163,8 @@ async function processEvaluation(supabase: any, payload: any): Promise<any> {
       driverId: payload.driverId,
       orderId: payload.orderId,
       ...payload
-    }
+    },
+    headers: headersComRequestId(requestIdAtual()),
   });
   
   if (error) throw error;
@@ -295,6 +306,7 @@ async function processChannelNotification(
 
   const { data, error } = await supabase.functions.invoke('send-notification', {
     body: notificationBody,
+    headers: headersComRequestId(requestIdAtual()),
   });
 
   if (error) throw error;
@@ -308,7 +320,10 @@ async function processChannelNotification(
 
 /** Resposta JSON de uma edge function invocada por dentro do worker. */
 async function invokeEdge(supabase: any, fn: string, body: Record<string, unknown>): Promise<any> {
-  const { data, error } = await supabase.functions.invoke(fn, { body });
+  const { data, error } = await supabase.functions.invoke(fn, {
+    body,
+    headers: headersComRequestId(requestIdAtual()),
+  });
   if (error) {
     // FunctionsHttpError guarda o corpo do erro em context — sem isso o log fica "non-2xx".
     let detail = error.message ?? String(error);
@@ -874,7 +889,7 @@ export async function maybeEmitEtaDelay(
     // `lalamove_orders` (nenhuma migration as cria; so `pickup_contact_phone` e
     // `driver_phone`). Pedi-las no select fazia o PostgREST devolver 400, `order`
     // vinha `null` e este emissor retornava `false` sempre, em silencio.
-    .select('scheduled_at, lalamove_id, driver_name, driver_plate, pickup_address, delivery_address, supplier_contact, pickup_contact_name, pickup_contact_phone, share_link, status')
+    .select('scheduled_at, lalamove_id, driver_name, driver_plate, pickup_address, delivery_address, supplier_contact, auto_notify_supplier, pickup_contact_name, pickup_contact_phone, share_link, status')
     .eq('id', args.orderId)
     .maybeSingle();
   if (!order?.scheduled_at) return false;
@@ -917,6 +932,29 @@ export async function maybeEmitEtaDelay(
   const lateMs = new Date(order.scheduled_at).getTime() + thresholdMin * 60_000;
   if (!Number.isFinite(lateMs) || arrivalMs <= lateMs) return false;
 
+  // D1 (GM-059): mesma ordem do trigger `geo_evaluate_tracking` — contato da
+  // coleta -> fornecedor somente se `auto_notify_supplier` -> telefone da parada.
+  // Antes o ETA_DELAY avisava o fornecedor mesmo sem autorizacao e sem normalizar.
+  const { data: stop } = await supabase
+    .from('lalamove_stops')
+    .select('contact_phone, contact_name')
+    .eq('order_id', args.orderId)
+    .eq('stop_index', args.stopIndex)
+    .maybeSingle();
+  const destino = args.stopIndex === 0
+    ? resolveGeoRecipient({
+        pickup_contact_phone: order.pickup_contact_phone,
+        supplier_contact: order.supplier_contact,
+        auto_notify_supplier: order.auto_notify_supplier,
+        stop_contact_phone: stop?.contact_phone,
+      })
+    : null;
+  if (args.stopIndex === 0 && !destino) {
+    // Sem destinatario valido o send-notification grava `no_recipient` no evento
+    // e o alerta interno segue visivel na tela de eventos do pedido.
+    internalLogger('warn', 'ETA_DELAY sem destinatario valido', { order_id: args.orderId, stop_index: args.stopIndex });
+  }
+
   const { data: emitted, error } = await supabase.rpc('geo_emit_event', {
     p_order_id: args.orderId,
     p_driver_id: args.driverId,
@@ -943,13 +981,10 @@ export async function maybeEmitEtaDelay(
       recipients: args.stopIndex === 0
         ? [{ role: 'pickup_contact', channel: 'whatsapp',
              name: order.pickup_contact_name ?? order.supplier_contact,
-             to: order.pickup_contact_phone ?? order.supplier_contact }]
-        // GM-050: o recebedor nao tem telefone no schema (`delivery_contact_phone`
-        // nao existe). O papel continua no envelope para o contrato do alerta, mas
-        // sem destinatario real — avisar o recebedor depende de coluna nova (DDL).
+             to: destino?.phone ?? null }]
         : [{ role: 'delivery_contact', channel: 'whatsapp',
-             name: null,
-             to: null }],
+             name: stop?.contact_name ?? null,
+             to: normalizePhone(stop?.contact_phone) }],
     },
   });
 
@@ -1427,6 +1462,10 @@ Deno.serve(async (req: Request) => {
   const semPermissao = await requireCronCaller(req);
   if (semPermissao) return semPermissao;
 
+  // AT-14: id do job (metadata.request_id ou o proprio uuid da linha) vira o
+  // request-id das edges invocadas por ele — o log do envio volta ate o clique.
+  let requestId = requestIdFrom(req);
+
   try {
     
     // Contrato de entrada (422 no formato único + versão v1/v2). O contrato
@@ -1466,6 +1505,7 @@ Deno.serve(async (req: Request) => {
     }
 
     const jobPayload = contract.data as JobPayload;
+    requestId = requestIdDoJob(jobPayload.metadata, jobPayload.jobId);
     
     internalLogger('info', 'Job worker invoked', {
       jobId: jobPayload.jobId,
@@ -1473,34 +1513,24 @@ Deno.serve(async (req: Request) => {
     });
     
     // Processar job
-    const result = await processJob(jobPayload);
+    const result = await comRequestId(requestId, () => processJob(jobPayload));
     
-    return new Response(
-      JSON.stringify(result),
-      {
-        status: result.success ? 200 : 500,
-        headers: {
+    return jsonResponse(result, result.success ? 200 : 500, {
           'Content-Type': 'application/json',
+          'x-request-id': requestId,
           ...corsFor(req),
-        }
-      }
-    );
+        }, resolveContractVersion(req));
     
   } catch (error) {
     logger.error('Job worker error:', error);
-    return new Response(
-      JSON.stringify({
-        success: false,
-        error: 'Internal server error'
-      }),
-      {
-        status: 500,
-        headers: {
+    return jsonResponse({
+      success: false,
+      error: 'Internal server error'
+    }, 500, {
           'Content-Type': 'application/json',
+          'x-request-id': requestId,
           ...corsFor(req),
-        }
-      }
-    );
+        }, resolveContractVersion(req));
   }
 });
 

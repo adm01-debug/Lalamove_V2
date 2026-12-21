@@ -72,7 +72,7 @@ export default function UserPreferencesPage() {
             className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary via-accent to-primary/50 flex items-center justify-center shadow-lg"
             whileHover={{ scale: 1.05, rotate: 5 }}
           >
-            <Settings className="w-7 h-7 text-white" />
+            <Settings aria-hidden="true" className="w-7 h-7 text-white" />
           </motion.div>
           <div>
             <h2 className="text-2xl font-bold">{t('settings.preferences', 'Preferências do Usuário')}</h2>
@@ -80,7 +80,7 @@ export default function UserPreferencesPage() {
           </div>
         </div>
         <Button variant="outline" onClick={handleResetAll} className="gap-2">
-          <RotateCcw className="w-4 h-4" />
+          <RotateCcw aria-hidden="true" className="w-4 h-4" />
           {t('common.reset', 'Restaurar')}
         </Button>
       </motion.div>
@@ -88,19 +88,19 @@ export default function UserPreferencesPage() {
       <Tabs value={aba} onValueChange={setAba} className="space-y-6">
         <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 h-auto gap-1">
           <TabsTrigger value="appearance" className="gap-2">
-            <Palette className="w-4 h-4" />
+            <Palette aria-hidden="true" className="w-4 h-4" />
             <span className="hidden sm:inline">{t('settings.appearance', 'Aparência')}</span>
           </TabsTrigger>
           <TabsTrigger value="notifications" className="gap-2">
-            <Bell className="w-4 h-4" />
+            <Bell aria-hidden="true" className="w-4 h-4" />
             <span className="hidden sm:inline">{t('settings.notifications', 'Notificações')}</span>
           </TabsTrigger>
           <TabsTrigger value="language" className="gap-2">
-            <Globe className="w-4 h-4" />
+            <Globe aria-hidden="true" className="w-4 h-4" />
             <span className="hidden sm:inline">{t('settings.language', 'Idioma')}</span>
           </TabsTrigger>
           <TabsTrigger value="accessibility" className="gap-2">
-            <Accessibility className="w-4 h-4" />
+            <Accessibility aria-hidden="true" className="w-4 h-4" />
             <span className="hidden sm:inline">{t('settings.accessibility', 'Acessibilidade')}</span>
           </TabsTrigger>
         </TabsList>
@@ -111,7 +111,7 @@ export default function UserPreferencesPage() {
             <Card variant="glass" hover="lift">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Palette className="w-5 h-5 text-primary" />
+                  <Palette aria-hidden="true" className="w-5 h-5 text-primary" />
                   {t('settings.themeMode', 'Modo do Tema')}
                 </CardTitle>
                 <CardDescription>{t('settings.themeModeDesc', 'Escolha como o tema é aplicado')}</CardDescription>
@@ -139,7 +139,7 @@ export default function UserPreferencesPage() {
                       <RadioGroupItem value={value} className="sr-only" />
                       <Icon className={`w-5 h-5 ${theme.mode === value ? 'text-primary' : 'text-muted-foreground'}`} />
                       <span className="font-medium">{label}</span>
-                      {theme.mode === value && <Check className="w-4 h-4 text-primary ml-auto" />}
+                      {theme.mode === value && <Check aria-hidden="true" className="w-4 h-4 text-primary ml-auto" />}
                     </Label>
                   ))}
                 </RadioGroup>
@@ -152,7 +152,7 @@ export default function UserPreferencesPage() {
                     className="space-y-4 pt-4 border-t"
                   >
                     <Label className="text-sm font-medium flex items-center gap-2">
-                      <Clock className="w-4 h-4" />
+                      <Clock aria-hidden="true" className="w-4 h-4" />
                       {t('settings.scheduleSettings', 'Configurações de Agendamento')}
                     </Label>
                     <div className="grid grid-cols-2 gap-4">
@@ -182,7 +182,7 @@ export default function UserPreferencesPage() {
                 )}
 
                 <div className="flex items-center gap-2 p-3 rounded-lg bg-muted/50">
-                  <Sparkles className="w-4 h-4 text-primary" />
+                  <Sparkles aria-hidden="true" className="w-4 h-4 text-primary" />
                   <span className="text-sm">
                     {t('settings.currentTheme', 'Tema atual')}: <Badge variant="secondary">{theme.resolvedTheme === 'dark' ? 'Escuro' : 'Claro'}</Badge>
                   </span>
@@ -198,7 +198,7 @@ export default function UserPreferencesPage() {
             <Card variant="glass" hover="lift">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  {sound.isEnabled ? <Volume2 className="w-5 h-5 text-primary" /> : <VolumeX className="w-5 h-5 text-muted-foreground" />}
+                  {sound.isEnabled ? <Volume2 aria-hidden="true" className="w-5 h-5 text-primary" /> : <VolumeX aria-hidden="true" className="w-5 h-5 text-muted-foreground" />}
                   {t('settings.soundNotifications', 'Sons de Notificação')}
                 </CardTitle>
                 <CardDescription>{t('settings.soundNotificationsDesc', 'Configure alertas sonoros')}</CardDescription>
@@ -235,7 +235,7 @@ export default function UserPreferencesPage() {
             <Card variant="glass" hover="lift">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Bell className="w-5 h-5 text-primary" />
+                  <Bell aria-hidden="true" className="w-5 h-5 text-primary" />
                   {t('settings.pushNotifications', 'Notificações Push')}
                 </CardTitle>
                 <CardDescription>{t('settings.pushNotificationsDesc', 'Receba alertas mesmo quando não estiver na página')}</CardDescription>
@@ -254,7 +254,7 @@ export default function UserPreferencesPage() {
                   </>
                 ) : (
                   <Button onClick={push.requestPermission} className="gap-2">
-                    <Bell className="w-4 h-4" />
+                    <Bell aria-hidden="true" className="w-4 h-4" />
                     {t('settings.enablePushButton', 'Ativar notificações')}
                   </Button>
                 )}
@@ -265,7 +265,7 @@ export default function UserPreferencesPage() {
             <Card variant="glass" hover="lift">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Clock className="w-5 h-5 text-primary" />
+                  <Clock aria-hidden="true" className="w-5 h-5 text-primary" />
                   {t('settings.quietHoursTitle', 'Horário de Silêncio e Tipos')}
                 </CardTitle>
                 <CardDescription>
@@ -282,7 +282,7 @@ export default function UserPreferencesPage() {
                 <NotificationPreferences
                   trigger={
                     <Button variant="outline" className="gap-2">
-                      <Bell className="w-4 h-4" />
+                      <Bell aria-hidden="true" className="w-4 h-4" />
                       {t('settings.configureNotifications', 'Configurar horário e tipos')}
                     </Button>
                   }
@@ -298,7 +298,7 @@ export default function UserPreferencesPage() {
             <Card variant="glass" hover="lift">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Languages className="w-5 h-5 text-primary" />
+                  <Languages aria-hidden="true" className="w-5 h-5 text-primary" />
                   {t('settings.selectLanguage', 'Selecionar Idioma')}
                 </CardTitle>
                 <CardDescription>{t('settings.selectLanguageDesc', 'Escolha o idioma da interface')}</CardDescription>
@@ -321,7 +321,7 @@ export default function UserPreferencesPage() {
                       <RadioGroupItem value={lang.code} className="sr-only" />
                       <span className="text-2xl">{lang.flag}</span>
                       <span className="font-medium flex-1">{lang.name}</span>
-                      {i18n.language === lang.code && <Check className="w-5 h-5 text-primary" />}
+                      {i18n.language === lang.code && <Check aria-hidden="true" className="w-5 h-5 text-primary" />}
                     </Label>
                   ))}
                 </RadioGroup>
@@ -336,7 +336,7 @@ export default function UserPreferencesPage() {
             <Card variant="glass" hover="lift">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Eye className="w-5 h-5 text-primary" />
+                  <Eye aria-hidden="true" className="w-5 h-5 text-primary" />
                   {t('settings.visualSettings', 'Configurações Visuais')}
                 </CardTitle>
               </CardHeader>
@@ -363,15 +363,36 @@ export default function UserPreferencesPage() {
                   />
                 </div>
                 <Separator />
-                <div className="flex items-center justify-between">
+                <div className="space-y-2">
                   <div className="space-y-0.5">
-                    <Label id="pref-settings-largertext">{t('settings.largerText', 'Texto maior')}</Label>
-                    <p className="text-xs text-muted-foreground">{t('settings.largerTextDesc', 'Aumenta o tamanho da fonte')}</p>
+                    <Label id="pref-settings-fontsize">{t('settings.fontSize', 'Tamanho do texto')}</Label>
+                    <p className="text-xs text-muted-foreground">{t('settings.fontSizeDesc', 'Ajusta o tamanho da fonte em todo o app')}</p>
                   </div>
-                  <Switch aria-labelledby="pref-settings-largertext"
-                    checked={accessibility.settings.largerText}
-                    onCheckedChange={(checked) => accessibility.update('largerText', checked)}
-                  />
+                  <RadioGroup
+                    aria-labelledby="pref-settings-fontsize"
+                    value={accessibility.settings.fontSize}
+                    onValueChange={(value) => accessibility.update('fontSize', value as 'small' | 'medium' | 'large')}
+                    className="grid grid-cols-3 gap-2"
+                  >
+                    {[
+                      { value: 'small', label: t('settings.fontSizeSmall', 'Pequeno') },
+                      { value: 'medium', label: t('settings.fontSizeMedium', 'Médio') },
+                      { value: 'large', label: t('settings.fontSizeLarge', 'Grande') },
+                    ].map(({ value, label }) => (
+                      <Label
+                        key={value}
+                        className={`flex items-center justify-center gap-2 p-3 rounded-xl border cursor-pointer transition-all ${
+                          accessibility.settings.fontSize === value
+                            ? 'border-primary bg-primary/10 text-primary'
+                            : 'border-border hover:border-primary/50 hover:bg-muted/50'
+                        }`}
+                      >
+                        <RadioGroupItem value={value} className="sr-only" />
+                        <span className="font-medium">{label}</span>
+                        {accessibility.settings.fontSize === value && <Check aria-hidden="true" className="w-4 h-4" />}
+                      </Label>
+                    ))}
+                  </RadioGroup>
                 </div>
               </CardContent>
             </Card>
@@ -381,7 +402,7 @@ export default function UserPreferencesPage() {
             <Card variant="glass" hover="lift">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Keyboard className="w-5 h-5 text-primary" />
+                  <Keyboard aria-hidden="true" className="w-5 h-5 text-primary" />
                   {t('settings.keyboardNavigation', 'Navegação por Teclado')}
                 </CardTitle>
               </CardHeader>

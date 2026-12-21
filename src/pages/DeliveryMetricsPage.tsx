@@ -10,6 +10,7 @@ import {
   XAxis, YAxis, Tooltip, CartesianGrid, Area, AreaChart, Legend
 } from 'recharts';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { TONE_CLASSES } from '@/lib/toneClasses';
 
 const STATUS_COLORS: Record<string, string> = {
   COMPLETED: 'hsl(var(--success))', CANCELLED: 'hsl(var(--destructive))',
@@ -75,7 +76,7 @@ export function DeliveryMetricsPage() {
       </div>
 
       {/* Trend Chart */}
-      <Card className="glass-card"><CardHeader><CardTitle className="flex items-center gap-2"><Activity className="w-5 h-5" />Tendência (7 dias)</CardTitle></CardHeader>
+      <Card className="glass-card"><CardHeader><CardTitle className="flex items-center gap-2"><Activity aria-hidden="true" className="w-5 h-5" />Tendência (7 dias)</CardTitle></CardHeader>
         <CardContent><div className="h-[300px]">{trendData.length > 0 ? (
           <ResponsiveContainer width="100%" height="100%"><AreaChart data={trendData}><CartesianGrid strokeDasharray="3 3" className="stroke-muted" /><XAxis dataKey="dateLabel" className="text-xs" /><YAxis className="text-xs" /><Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '8px' }} /><Legend />
             <Area type="monotone" dataKey="total" name="Total" stroke="hsl(var(--primary))" fill="hsl(var(--primary) / 0.2)" strokeWidth={2} />
@@ -87,26 +88,26 @@ export function DeliveryMetricsPage() {
 
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="glass-card"><CardHeader><CardTitle className="flex items-center gap-2"><BarChart3 className="w-5 h-5" />Por Status</CardTitle></CardHeader>
+        <Card className="glass-card"><CardHeader><CardTitle className="flex items-center gap-2"><BarChart3 aria-hidden="true" className="w-5 h-5" />Por Status</CardTitle></CardHeader>
           <CardContent><div className="h-[250px]">{statusData.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={statusData} cx="50%" cy="50%" innerRadius={50} outerRadius={90} paddingAngle={3} dataKey="value" label={({ name, value }) => `${name}: ${value}`}>{statusData.map((e, i) => <Cell key={i} fill={e.color} />)}</Pie><Tooltip /></PieChart></ResponsiveContainer>
           ) : <div className="h-full flex items-center justify-center text-muted-foreground">Sem dados</div>}</div>
             <div className="flex flex-wrap gap-2 mt-4 justify-center">{statusData.slice(0, 4).map(i => <Badge key={i.name} style={{ backgroundColor: i.color }} className="text-white">{i.name}: {i.value}</Badge>)}</div>
           </CardContent></Card>
-        <Card className="glass-card"><CardHeader><CardTitle className="flex items-center gap-2"><Truck className="w-5 h-5" />Por Veículo</CardTitle></CardHeader>
+        <Card className="glass-card"><CardHeader><CardTitle className="flex items-center gap-2"><Truck aria-hidden="true" className="w-5 h-5" />Por Veículo</CardTitle></CardHeader>
           <CardContent><div className="h-[250px]">{vehicleData.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%"><BarChart data={vehicleData}><CartesianGrid strokeDasharray="3 3" className="stroke-muted" /><XAxis dataKey="name" /><YAxis /><Tooltip /><Bar dataKey="value" name="Pedidos" radius={[4, 4, 0, 0]}>{vehicleData.map((e, i) => <Cell key={i} fill={e.color} />)}</Bar></BarChart></ResponsiveContainer>
           ) : <div className="h-full flex items-center justify-center text-muted-foreground">Sem dados</div>}</div></CardContent></Card>
       </div>
 
       {/* Driver Stats */}
-      <Card className="glass-card"><CardHeader><CardTitle className="flex items-center gap-2"><User className="w-5 h-5" />Performance por Motorista</CardTitle></CardHeader>
+      <Card className="glass-card"><CardHeader><CardTitle className="flex items-center gap-2"><User aria-hidden="true" className="w-5 h-5" />Performance por Motorista</CardTitle></CardHeader>
         <CardContent>{ds && ds.length > 0 ? (
           <Table><TableHeader><TableRow>
             <TableHead>Motorista</TableHead><TableHead className="text-center">Total</TableHead>
-            <TableHead className="text-center"><div className="flex items-center justify-center gap-1"><CheckCircle2 className="w-4 h-4 text-success" />OK</div></TableHead>
-            <TableHead className="text-center"><div className="flex items-center justify-center gap-1"><XCircle className="w-4 h-4 text-destructive" />Cancel</div></TableHead>
-            <TableHead className="text-center">Taxa</TableHead><TableHead className="text-center"><div className="flex items-center justify-center gap-1"><Clock className="w-4 h-4" />Tempo</div></TableHead>
+            <TableHead className="text-center"><div className="flex items-center justify-center gap-1"><CheckCircle2 aria-hidden="true" className="w-4 h-4 text-success" />OK</div></TableHead>
+            <TableHead className="text-center"><div className="flex items-center justify-center gap-1"><XCircle aria-hidden="true" className="w-4 h-4 text-destructive" />Cancel.</div></TableHead>
+            <TableHead className="text-center">Taxa</TableHead><TableHead className="text-center"><div className="flex items-center justify-center gap-1"><Clock aria-hidden="true" className="w-4 h-4" />Tempo</div></TableHead>
             <TableHead className="text-center">Rating</TableHead><TableHead className="text-center">Risco</TableHead>
           </TableRow></TableHeader>
           <TableBody>{ds.slice(0, 10).map(d => (
@@ -129,8 +130,8 @@ export function DeliveryMetricsPage() {
           { icon: XCircle, label: 'Cancelados Hoje', value: dm?.todayCancelled || 0, color: 'destructive', border: 'border-destructive/30' },
         ].map(s => (
           <Card key={s.label} className={`glass-card ${s.border}`}><CardContent className="flex items-center gap-4 p-6">
-            <div className={`p-3 rounded-xl bg-${s.color}/20`}><s.icon className={`w-8 h-8 text-${s.color}`} /></div>
-            <div><p className="text-sm text-muted-foreground">{s.label}</p><p className={`text-3xl font-bold text-${s.color}`}>{s.value}</p></div>
+            <div className={`p-3 rounded-xl ${TONE_CLASSES[s.color as keyof typeof TONE_CLASSES]?.bg20 ?? TONE_CLASSES.muted.bg20}`}><s.icon className={`w-8 h-8 ${TONE_CLASSES[s.color as keyof typeof TONE_CLASSES]?.text ?? TONE_CLASSES.muted.text}`} /></div>
+            <div><p className="text-sm text-muted-foreground">{s.label}</p><p className={`text-3xl font-bold ${TONE_CLASSES[s.color as keyof typeof TONE_CLASSES]?.text ?? TONE_CLASSES.muted.text}`}>{s.value}</p></div>
           </CardContent></Card>
         ))}
       </div>

@@ -1,5 +1,6 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import {
+  jsonResponse,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -55,10 +56,7 @@ serve(async (req) => {
     }
 
     if (healthCheck) {
-      return new Response(
-        JSON.stringify({ ok: true }),
-        { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse({ ok: true }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // MB-002/MB-088: o secret tem de ser o token publicavel (`pk.`). Se alguem
@@ -71,36 +69,18 @@ serve(async (req) => {
           ? 'MAPBOX_ACCESS_TOKEN not configured'
           : 'MAPBOX_ACCESS_TOKEN is not a public (pk.) token — refusing to expose it',
       );
-      return new Response(
-        JSON.stringify({
-          error: tokenCheck.reason === 'missing'
-            ? 'Mapbox token not configured'
-            : 'Mapbox token is not public',
-        }),
-        {
-          status: 500,
-          headers: { ...corsFor(req), 'Content-Type': 'application/json' }
-        }
-      );
+      return jsonResponse({
+        error: tokenCheck.reason === 'missing'
+          ? 'Mapbox token not configured'
+          : 'Mapbox token is not public',
+      }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     console.log('Mapbox token retrieved successfully');
 
-    return new Response(
-      JSON.stringify({ token: mapboxToken }),
-      {
-        status: 200,
-        headers: { ...corsFor(req), 'Content-Type': 'application/json' }
-      }
-    );
+    return jsonResponse({ token: mapboxToken }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
   } catch (error) {
     console.error('Error fetching Mapbox token:', error);
-    return new Response(
-      JSON.stringify({ error: 'Internal server error occurred' }),
-      {
-        status: 500,
-        headers: { ...corsFor(req), 'Content-Type': 'application/json' }
-      }
-    );
+    return jsonResponse({ error: 'Internal server error occurred' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
   }
 });

@@ -36,6 +36,7 @@ import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { WebhookSecurityPanel } from '@/components/webhooks/WebhookSecurityPanel';
+import { WebhookConfigPanel } from '@/components/webhooks/WebhookConfigPanel';
 
 export function WebhooksPage() {
   const [filters, setFilters] = useState({
@@ -102,7 +103,7 @@ export function WebhooksPage() {
     if (webhook.error_message) {
       return (
         <Badge className="bg-destructive/20 text-destructive gap-1">
-          <XCircle className="w-3 h-3" />
+          <XCircle aria-hidden="true" className="w-3 h-3" />
           Erro
         </Badge>
       );
@@ -110,14 +111,14 @@ export function WebhooksPage() {
     if (webhook.processed) {
       return (
         <Badge className="bg-success/20 text-success gap-1">
-          <CheckCircle2 className="w-3 h-3" />
+          <CheckCircle2 aria-hidden="true" className="w-3 h-3" />
           Processado
         </Badge>
       );
     }
     return (
       <Badge className="bg-warning/20 text-warning gap-1">
-        <Clock className="w-3 h-3" />
+        <Clock aria-hidden="true" className="w-3 h-3" />
         Pendente
       </Badge>
     );
@@ -133,7 +134,7 @@ export function WebhooksPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-full p-6">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <Loader2 aria-hidden="true" className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -142,7 +143,7 @@ export function WebhooksPage() {
     return (
       <div className="flex items-center justify-center h-full p-6">
         <div className="text-center">
-          <AlertCircle className="w-12 h-12 text-destructive mx-auto mb-4" />
+          <AlertCircle aria-hidden="true" className="w-12 h-12 text-destructive mx-auto mb-4" />
           <p className="text-destructive">Erro ao carregar webhooks</p>
         </div>
       </div>
@@ -155,7 +156,7 @@ export function WebhooksPage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="p-2 rounded-lg bg-primary/20">
-            <Webhook className="w-5 h-5 text-primary" />
+            <Webhook aria-hidden="true" className="w-5 h-5 text-primary" />
           </div>
           <div>
             <h2 className="text-2xl font-bold text-foreground">Webhooks Lalamove</h2>
@@ -165,7 +166,7 @@ export function WebhooksPage() {
           </div>
         </div>
         <Button variant="outline" onClick={() => refetch()} className="gap-2">
-          <RefreshCw className="w-4 h-4" />
+          <RefreshCw aria-hidden="true" className="w-4 h-4" />
           Atualizar
         </Button>
       </div>
@@ -173,12 +174,15 @@ export function WebhooksPage() {
       {/* Segurança de webhooks (Etapa 20) */}
       <WebhookSecurityPanel />
 
+      {/* Configuracao do webhook (item 697 / AI-5.4) */}
+      <WebhookConfigPanel />
+
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Card className="glass-card p-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-primary/20">
-              <Webhook className="w-4 h-4 text-primary" />
+              <Webhook aria-hidden="true" className="w-4 h-4 text-primary" />
             </div>
             <div>
               <p className="text-2xl font-bold text-foreground">{stats.total}</p>
@@ -189,7 +193,7 @@ export function WebhooksPage() {
         <Card className="glass-card p-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-success/20">
-              <CheckCircle2 className="w-4 h-4 text-success" />
+              <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-success" />
             </div>
             <div>
               <p className="text-2xl font-bold text-foreground">{stats.processed}</p>
@@ -200,7 +204,7 @@ export function WebhooksPage() {
         <Card className="glass-card p-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-warning/20">
-              <Clock className="w-4 h-4 text-warning" />
+              <Clock aria-hidden="true" className="w-4 h-4 text-warning" />
             </div>
             <div>
               <p className="text-2xl font-bold text-foreground">{stats.pending}</p>
@@ -211,7 +215,7 @@ export function WebhooksPage() {
         <Card className="glass-card p-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-destructive/20">
-              <XCircle className="w-4 h-4 text-destructive" />
+              <XCircle aria-hidden="true" className="w-4 h-4 text-destructive" />
             </div>
             <div>
               <p className="text-2xl font-bold text-foreground">{stats.errors}</p>
@@ -224,7 +228,7 @@ export function WebhooksPage() {
       {/* Filters */}
       <Card className="glass-card p-4">
         <div className="flex items-center gap-2 mb-3">
-          <Filter className="w-4 h-4 text-muted-foreground" />
+          <Filter aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
           <span className="text-sm font-medium text-foreground">Filtros</span>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -266,7 +270,7 @@ export function WebhooksPage() {
 
           <div className="flex-1 min-w-[200px]">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
                 value={filters.orderId}
                 onChange={(e) => setFilters({ ...filters, orderId: e.target.value })}
@@ -304,7 +308,7 @@ export function WebhooksPage() {
               {webhooks?.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="p-12 text-center">
-                    <Webhook className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+                    <Webhook aria-hidden="true" className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
                     <p className="text-muted-foreground">Nenhum webhook encontrado</p>
                   </td>
                 </tr>
@@ -319,7 +323,7 @@ export function WebhooksPage() {
                   >
                     <td data-label="Recebido" className="p-4">
                       <div className="flex items-center gap-2">
-                        <Calendar className="w-4 h-4 text-muted-foreground" />
+                        <Calendar aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
                         <div>
                           <p className="text-sm text-foreground">
                             {format(new Date(webhook.received_at), 'dd/MM/yyyy', { locale: ptBR })}
@@ -360,7 +364,7 @@ export function WebhooksPage() {
                           onClick={() => setSelectedWebhook(webhook)}
                           title="Ver payload"
                         >
-                          <Eye className="w-4 h-4" />
+                          <Eye aria-hidden="true" className="w-4 h-4" />
                         </Button>
                         {!webhook.processed && (
                           <Button
@@ -370,7 +374,7 @@ export function WebhooksPage() {
                             disabled={markProcessedMutation.isPending}
                             title="Marcar como processado"
                           >
-                            <CheckCircle2 className="w-4 h-4 text-success" />
+                            <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-success" />
                           </Button>
                         )}
                         {(webhook.processed || webhook.error_message) && (
@@ -381,7 +385,7 @@ export function WebhooksPage() {
                             disabled={reprocessMutation.isPending}
                             title="Reprocessar"
                           >
-                            <RefreshCw className="w-4 h-4 text-info" />
+                            <RefreshCw aria-hidden="true" className="w-4 h-4 text-info" />
                           </Button>
                         )}
                         <Button
@@ -391,7 +395,7 @@ export function WebhooksPage() {
                           className="text-destructive hover:text-destructive"
                           title="Remover"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <Trash2 aria-hidden="true" className="w-4 h-4" />
                         </Button>
                       </div>
                     </td>
@@ -417,7 +421,7 @@ export function WebhooksPage() {
         <DialogContent className="sm:max-w-[700px] max-h-[80vh]">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Webhook className="w-5 h-5" />
+              <Webhook aria-hidden="true" className="w-5 h-5" />
               Payload do Webhook
             </DialogTitle>
             <DialogDescription>
@@ -476,7 +480,7 @@ export function WebhooksPage() {
               onClick={handleDelete}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {deleteMutation.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+              {deleteMutation.isPending && <Loader2 aria-hidden="true" className="w-4 h-4 mr-2 animate-spin" />}
               Remover
             </AlertDialogAction>
           </AlertDialogFooter>

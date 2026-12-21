@@ -100,6 +100,12 @@ describe('destinoDeVoltar (U1)', () => {
     expect(destinoDeVoltar('/orders', '/orders')).toBe('/');
   });
 
+  it('item 470: tela sem pai aberta por link direto volta para a primeira tela da secao', () => {
+    expect(destinoDeVoltar('/incidents', null)).toBe('/approvals');
+    expect(destinoDeVoltar('/incidents', '/incidents')).toBe('/approvals');
+    expect(destinoDeVoltar('/webhooks', '/webhooks')).toBe('/');
+  });
+
   it('nao devolve caminho inexistente para rota publica', () => {
     expect(destinoDeVoltar('/login', null)).toBe('/');
   });

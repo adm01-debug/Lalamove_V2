@@ -17,9 +17,10 @@ node --test scripts/ci/*.unit.mjs        # testes dos próprios guardas
 > `lint-ratchet`, `typecheck-ratchet`, `implicit-any-ratchet`, `a11y-button-name-ratchet`,
 > `check-i18n-parity` e `bundle-budget` no job `guards-qualidade`; `workflow-invariants`,
 > `check-workflow-pins`, `check-workflow-pins-resolvem`, `gerar-matriz-edge-tabela --check`
-> e `github-settings-guard` (com `GITHUB_TOKEN`) no job `guards-perimetro`. Os demais continuam
-> só em teste unitário — os comandos para ligar cada um estão na coluna "como rodar" e o passo
-> que falta está em [Pendências de ligação](#pendências-de-ligação).
+> e `github-settings-guard` (com `GITHUB_TOKEN`) no job `guards-perimetro`; `node --test
+> scripts/ci/*.unit.mjs` (os testes destes guardas) e `check-test-inventory` no job
+> `guard-agents-md`. O que ainda **não** roda em workflow nenhum está em
+> [Pendências de ligação](#pendências-de-ligação).
 
 ---
 
@@ -37,7 +38,7 @@ node --test scripts/ci/*.unit.mjs        # testes dos próprios guardas
 | `redigir-relatorio.mjs` | Redige segredos do `playwright-report/` **antes** do upload — inclusive dentro dos ZIP de trace e do ZIP base64 embutido no `index.html` — e falha se sobrar uma ocorrência. | `node scripts/ci/redigir-relatorio.mjs playwright-report --segredo-env=NOME [--segredo-env=OUTRO]` | lê o **valor** pelo nome da env (nunca por argv): `LOVABLE_BROWSER_SUPABASE_SESSION_JSON`, `VITE_SUPABASE_PUBLISHABLE_KEY` |
 | `marcador-specs.mjs` | Biblioteca + CLI do marcador de causa do alerta de E2E: `sha256` dos diretórios de `test-results/` para o alerta só repetir quando a causa muda; detecta "falhou o login" vs "spec quebrado". | `node scripts/ci/marcador-specs.mjs [dir=test-results]` | nenhum |
 | `issue-rotativa.mjs` | Biblioteca: abre/atualiza/**rotaciona** a issue de alerta (fecha com resumo e reabre ao passar de 20 comentários). Recebe `gh(method, path, body)` injetado — não fala com a rede por conta própria. | importado por `actions-kpi.mjs --publicar` | o `gh` injetado precisa de token |
-| `actions-kpi.mjs` | KPI de uso do Actions numa janela de dias: runs, cancelados, falhas, minutos por workflow + 5 jobs mais lentos. **Somente leitura por padrão.** | `node scripts/ci/actions-kpi.mjs` · `--publicar` abre/atualiza a issue `[kpi-actions]` | `GITHUB_REPOSITORY` + `GH_TOKEN`/`GITHUB_TOKEN`; `JANELA_DIAS` (default 7) |
+| `actions-kpi.mjs` | KPI de uso do Actions numa janela de dias: runs, cancelados, falhas, minutos por workflow + 5 jobs mais lentos. **Somente leitura por padrão.** Com `--kpi-json <arquivo>` grava `{ workflows: { "<arquivo>.yml": { custo_semana_min, taxa_falha_7d } } }` — é o formato que `render-workflow-docs.mjs` projeta nas colunas "Custo/sem" e "Falha (7 d)" de `docs/ci/README.md`; nesse modo não coleta jobs (1 requisição por run a menos). | `node scripts/ci/actions-kpi.mjs` · `--publicar` abre/atualiza a issue `[kpi-actions]` · `--kpi-json docs/ci/kpi.json` | `GITHUB_REPOSITORY` + `GH_TOKEN`/`GITHUB_TOKEN`; `JANELA_DIAS` (default 7) |
 | `branch-podaveis.mjs` | Monta o bloco `git push origin --delete` das branches patch-equivalentes à `main`, com commit há mais de 7 dias, sem PR aberta, fora de `main`/`develop`/protegidas e com nome seguro para shell. **Nunca apaga nada.** | `node scripts/ci/branch-podaveis.mjs --equivalentes <tsv> --prs <json> --protegidas <txt> [--limite-prs N]` | nenhum (os arquivos vêm de passos `git`/`gh` anteriores) |
 | `fila-merge.mjs` | Fila de merge serial, **somente leitura**: uma PR em voo por vez; indica a próxima atrasada com auto-merge (FIFO por `enabledAt`); PR com check vermelho fica fora. Não atualiza, não aprova, não mergeia. | `node scripts/ci/fila-merge.mjs` · `--confirmar <n> [--recusadas "A B"]` | `GITHUB_REPOSITORY` + `gh` autenticado (só leitura) |
 | `workflow-test-support.mjs` | Infraestrutura dos testes dos guardas: leitores de job/step/valor de YAML em blocos (`jobsOf`, `jobOf`, `stepsOf`, `valueOf`, `conditionAllows`…). Não é parser YAML geral. | importado pelos `*.unit.mjs` | — |
@@ -46,31 +47,31 @@ node --test scripts/ci/*.unit.mjs        # testes dos próprios guardas
 
 ### Pendências de ligação
 
-Nenhum passo foi acrescentado ao `ci.yml` (PR #81 aberta no arquivo). Para ligar o grupo 1
-num workflow, estes são os comandos:
+Estado real (conferido no `ci.yml` desta branch, 2026-12-19). O que **não** roda em lugar
+nenhum hoje:
 
-```yaml
-- run: node --test scripts/ci/*.unit.mjs
-- run: node scripts/ci/workflow-invariants.mjs
-- run: node scripts/ci/check-workflow-pins.mjs
-- run: node scripts/ci/check-workflow-pins-resolvem.mjs
-- run: node scripts/ci/check-test-inventory.mjs
-- run: node scripts/ci/check-quarantine.mjs
-- run: node scripts/ci/render-workflow-docs.mjs --check
-- run: node scripts/ci/gerar-matriz-edge-tabela.mjs --check
-```
+| Guarda | Por que ainda não roda | Como ligar |
+|---|---|---|
+| `scripts/docs/verificar-docs-realtime.mjs` | Sai com 1: há `arquivo:linha` quebrado em `docs/` (item 870, 280 refs na última medição). Ligar antes de corrigir a doc deixaria a `main` vermelha. | Corrigir as referências quebradas e então rodar em `guard-agents-md`. |
+| `check-grants-fresh.mjs`, `check-manifest-fresh.mjs`, `check-remocoes-destrutivas.mjs` | Precisam de `DESTINO_URL` / snapshot fresco do banco oficial, que o CI de PR não pode receber. | Rodar no workflow agendado com o secret de banco (fora do escopo sem rede). |
+| Lista real de variáveis da Vercel (`vercel-env-baseline.mjs --stdin`) | O repositório não tem token da Vercel; só o self-test do JSON roda no `ci.yml`. | Workflow agendado com token da Vercel quando o secret existir. |
 
-E, no job `e2e`, antes do `upload-artifact`:
+O que passou a rodar no `guard-agents-md` (item 870): `render-workflow-docs.mjs --check`,
+`commit-msg-lint.mjs` no título do PR (o squash usa o título como mensagem de commit),
+`check-migration-drift.mjs` (parte offline), `check-realtime-subscriptions.mjs`,
+`supabase-usage-guard.mjs` e o self-test de `vercel-env-baseline.mjs`.
+O `actions-kpi.mjs --publicar` roda no workflow agendado `kpi-actions.yml` (precisa da API do
+GitHub, por isso não fica no `ci.yml` de PR).
 
-```yaml
-- name: Redigir segredos do relatório
-  if: ${{ !cancelled() }}
-  run: node scripts/ci/redigir-relatorio.mjs playwright-report --segredo-env=VITE_SUPABASE_PUBLISHABLE_KEY
-```
+O que já está ligado (não "falta ligar"): `node --test scripts/ci/*.unit.mjs`,
+`check-test-inventory`, `check-quarantine`, `workflow-invariants`, `check-workflow-pins`,
+`check-workflow-pins-resolvem`, `gerar-matriz-edge-tabela --check` e
+`redigir-relatorio` (passo "Redigir segredos do relatorio do Playwright", antes do
+`upload-artifact`, em `ci.yml` e em `e2e-autenticado.yml`).
 
-Para a quarentena ter efeito de verdade, o `playwright.config.ts` precisa ignorar os specs
-declarados (`testIgnore: specsEmQuarentena(quarentena)` — ver `check-quarantine.mjs`). Hoje
-não ignora: o guarda valida a lista, mas o Playwright ainda roda os specs.
+A quarentena tem efeito de verdade: `playwright.config.ts:20` usa
+`testIgnore: specsEmQuarentena(quarentena)`, então o spec em quarentena não roda e
+`check-quarantine.mjs` derruba o CI quando o prazo vence.
 
 ### Limitações conhecidas
 
@@ -91,8 +92,8 @@ não ignora: o guarda valida a lista, mas o Playwright ainda roda os specs.
 
 | Script do Zapp | Motivo |
 |---|---|
-| `reuso-arvore.mjs` | Dispensa a CI do push quando a árvore já foi aprovada na PR. Só funciona com branch protection `strict=true` + squash — **premissa vencida (item 829, 2026-12-17):** a `main` deste repo hoje tem branch protection com 10 required checks (ver `docs/agentes/github-ci.md`), então a árvore pode coincidir de fato. O script continua fora da CI por outro motivo: ele precisa de um job dentro do `ci.yml`. Além disso precisaria de um job dentro do `ci.yml`, que está bloqueado. Zero benefício hoje. |
-| `fila-merge` com `github-settings-baseline.json` | Portado, mas **sem** o baseline: não existe `required_status_checks` aqui. A regra "check vermelho segura a PR" passou a valer para todos os checks do rollup (fail-closed). |
+| `reuso-arvore.mjs` | Dispensa a CI do push quando a árvore já foi aprovada na PR. Só funciona com branch protection `strict=true` + squash — **premissa vencida (item 829, 2026-12-17):** a `main` deste repo hoje tem branch protection com 10 required checks (ver `docs/agentes/github-ci.md`), então a árvore pode coincidir de fato. O script continua fora da CI porque precisa de um job próprio dentro do `ci.yml`; sem `strict=true` na branch protection o ganho é zero. |
+| `fila-merge` com `github-settings-baseline.json` | Portado, mas **sem** o baseline: a `main` tem branch protection com 10 required checks (medido pela API em 2026-12-18), mas o baseline do Zapp não tem equivalente aqui. A regra "check vermelho segura a PR" passou a valer para todos os checks do rollup (fail-closed). |
 | `check-audit-pdf-determinism.mjs` | Verifica que `generate_audit_pdf.ts` gera PDF byte-idêntico em 3 fusos. Este repo não tem gerador de PDF — `docs/audit_report.pdf` é arquivo estático commitado. Sem o gerador, o guarda não tem o que rodar. |
 | `check-claude-md-integrity.mjs` | Já existe equivalente: `scripts/ci/check-agents-md-integrity.mjs`. |
 | `commit-msg-lint.mjs` | Já existe neste repo. |

@@ -39,7 +39,7 @@ export function UsageTab() {
           <CardHeader className="pb-2">
             <CardDescription>Gasto no mês</CardDescription>
             <CardTitle className="flex items-center gap-2 text-2xl">
-              <Coins className="h-5 w-5" /> {formatCents(spent)}
+              <Coins aria-hidden="true" className="h-5 w-5" /> {formatCents(spent)}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">

@@ -19,7 +19,7 @@ export function ReportOverviewTab({ dailyStats, statusDistribution, stats, compl
         <Card variant="glass" hover="border" className="overflow-hidden">
           <CardHeader className="pb-2">
             <div className="flex items-center gap-2">
-              <div className="p-2 rounded-lg bg-primary/10"><Activity className="w-4 h-4 text-primary" /></div>
+              <div className="p-2 rounded-lg bg-primary/10"><Activity aria-hidden="true" className="w-4 h-4 text-primary" /></div>
               <div><CardTitle className="text-lg">Entregas por Dia</CardTitle><CardDescription>Evolução das entregas no período</CardDescription></div>
             </div>
           </CardHeader>
@@ -52,7 +52,7 @@ export function ReportOverviewTab({ dailyStats, statusDistribution, stats, compl
         <Card variant="glass" hover="border" className="overflow-hidden">
           <CardHeader className="pb-2">
             <div className="flex items-center gap-2">
-              <div className="p-2 rounded-lg bg-info/10"><Package className="w-4 h-4 text-info" /></div>
+              <div className="p-2 rounded-lg bg-info/10"><Package aria-hidden="true" className="w-4 h-4 text-info" /></div>
               <div><CardTitle className="text-lg">Status das Entregas</CardTitle><CardDescription>Distribuição por status</CardDescription></div>
             </div>
           </CardHeader>
@@ -94,12 +94,12 @@ export function ReportOverviewTab({ dailyStats, statusDistribution, stats, compl
               </div>
               <div className="flex gap-6">
                 <div className="text-center p-4 rounded-xl bg-success/10">
-                  <CheckCircle2 className="w-8 h-8 text-success mx-auto mb-2" />
+                  <CheckCircle2 aria-hidden="true" className="w-8 h-8 text-success mx-auto mb-2" />
                   <p className="text-2xl font-bold text-success">{stats?.completedDeliveries || 0}</p>
                   <p className="text-xs text-muted-foreground">Concluídas</p>
                 </div>
                 <div className="text-center p-4 rounded-xl bg-destructive/10">
-                  <XCircle className="w-8 h-8 text-destructive mx-auto mb-2" />
+                  <XCircle aria-hidden="true" className="w-8 h-8 text-destructive mx-auto mb-2" />
                   <p className="text-2xl font-bold text-destructive">{stats?.cancelledDeliveries || 0}</p>
                   <p className="text-xs text-muted-foreground">Canceladas</p>
                 </div>

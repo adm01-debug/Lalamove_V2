@@ -3,6 +3,7 @@ import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import jsxA11y from "eslint-plugin-jsx-a11y";
+import security from "eslint-plugin-security";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
@@ -18,9 +19,24 @@ export default tseslint.config(
       "react-hooks": reactHooks,
       "react-refresh": reactRefresh,
       "jsx-a11y": jsxA11y,
+      security,
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
+      // Item 707 (SC-5): padroes inseguros conhecidos (eval com expressao, regex
+      // nao literal, child_process, segredo em comparacao que vaza tempo) viram
+      // erro no lint em vez de depender de revisao manual.
+      ...security.configs.recommended.rules,
+      "security/detect-object-injection": "off",
+      // Item 596: as regras do React Compiler (set-state-in-effect, purity,
+      // immutability, preserve-manual-memoization) sao advisory e disparam em
+      // padroes legitimos de sincronizacao (matchMedia, listeners, hidratacao
+      // de estado). Ficam como aviso visivel no lint, nunca suprimidas linha a
+      // linha com eslint-disable; exhaustive-deps e react-refresh ja sao warn.
+      "react-hooks/set-state-in-effect": "warn",
+      "react-hooks/purity": "warn",
+      "react-hooks/immutability": "warn",
+      "react-hooks/preserve-manual-memoization": "warn",
       // Etapa 111: acessibilidade verificada no lint, nao so em revisao manual.
       ...jsxA11y.flatConfigs.recommended.rules,
       // Etapa 116: o foco inicial dos dialogos de 2FA e do nome no perfil e
@@ -39,6 +55,15 @@ export default tseslint.config(
       // silencia em producao e manda o erro para `errorMonitoring`. Em `warn` a regra
       // deixava passar `console.warn`/`console.error` com payload pessoal.
       "no-console": "error"
+    },
+  },
+  {
+    // Item 227 (FE-172): nenhuma linha de `src` passa de 400 caracteres. As
+    // linhas gigantes foram reformatadas em 19/12/2026 e o teto vira erro no
+    // `npm run lint` (que a CI roda em `lint-and-typecheck`) para nao voltarem.
+    files: ["src/**/*.{ts,tsx}"],
+    rules: {
+      "max-len": ["error", { code: 400, ignoreComments: true, ignoreUrls: true, ignoreRegExpLiterals: true }],
     },
   },
   {

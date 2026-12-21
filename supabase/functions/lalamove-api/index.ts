@@ -1,17 +1,20 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { statusDaBorda } from "./borda.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { logger } from "../_shared/logger.ts";
 import { persistOrderCoordinates, stopsCoords } from './coordinates.ts';
+import { persistStopProofs } from './proofsSync.ts';
 import { upsertDriverPosition } from './driverPosition.ts';
 import { geocodeOrderFallback } from './geocode-fallback.ts';
 import { AUTH_FAILURE_LABEL, isAuthFailureStatus } from './authFailure.ts';
+import { descreverClockSkew, medirClockSkew, type ClockSkew } from './clockSkew.ts';
 import {
   authorizationHeader,
   bodyForSignature,
   generateSignature,
 } from './signature.ts';
 import {
+  jsonResponse,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -35,7 +38,17 @@ import { descreverCotacao, QUOTATION_TTL_MS } from "./cotacaoPersistida.ts";
 import { enfileirarNotificacao } from "../lalamove-webhook/notificationQueue.ts";
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { montarCorpoDeCotacao, montarCorpoDePedido } from "./corpoRequisicao.ts";
+import {
+  CircuitoIntegracao,
+  FLAGS_INTEGRACAO,
+  integracaoAtiva,
+  statusDeQueda,
+  type LeitorFlag,
+} from "../_shared/resilienciaIntegracao.ts";
 
+// Cidade da operacao: Brasilia. Mesmo id que a sessao UAPI usa (`CITY_ID`).
+const CITY_ID = '21001';
 const LALAMOVE_API_KEY = Deno.env.get('LALAMOVE_API_KEY');
 const LALAMOVE_API_SECRET = Deno.env.get('LALAMOVE_API_SECRET');
 const LALAMOVE_BASE_URL = (Deno.env.get('LALAMOVE_BASE_URL') || 'https://rest.lalamove.com').replace(/\/+$/, '');
@@ -107,6 +120,7 @@ async function gravarAlertaComDespacho(
       message: alerta.message,
       driverId: alerta.driver_id ?? null,
       orderId: alerta.order_id ?? null,
+      requestId: requestIdDaRequisicao ?? null,
     });
     if (!fila.enfileirado) {
       logger.error(`[lalamove-api] alerta ${alerta.type} nao despachado: ${fila.motivo}`);
@@ -231,6 +245,10 @@ interface ApiResult {
   db_sync?: boolean;
   /** O provedor respondeu 404: o pedido nao existe mais na conta Lalamove. */
   not_found?: boolean;
+  /** Item 191: circuito aberto apos falhas seguidas — chamada nem saiu. */
+  circuito_aberto?: boolean;
+  /** Item 191: integracao desligada por feature flag — chamada nem saiu. */
+  integracao_desativada?: boolean;
 }
 
 interface RequestOptions {
@@ -305,10 +323,13 @@ async function raiseAuthFailureAlert(context: {
   endpoint: string;
   detail: string;
   requestId: string;
+  /** Item 195: diferenca de relogio medida no `Date` da resposta recusada. */
+  clockSkew?: ClockSkew | null;
 }): Promise<void> {
+  const skew = context.clockSkew && context.clockSkew.acimaDoLimite ? context.clockSkew : null;
   try {
     const { data, error } = await adminDb.rpc('claim_alert_notification', {
-      p_dedup_key: 'lalamove_auth_failure:lalamove-api',
+      p_dedup_key: skew ? 'lalamove_clock_skew:lalamove-api' : 'lalamove_auth_failure:lalamove-api',
       p_alert_type: 'INTEGRATION_FAILURE',
       p_window_seconds: 900,
     });
@@ -322,13 +343,18 @@ async function raiseAuthFailureAlert(context: {
     await gravarAlertaComDespacho(adminDb, {
       type: 'INTEGRATION_FAILURE',
       severity: 'CRITICAL',
-      title: 'Falha de autenticação Lalamove (lalamove-api)',
-      message: `A ação "${context.method} ${context.endpoint}" falhou por autenticação: ${context.detail}. Renove LALAMOVE_API_KEY e LALAMOVE_API_SECRET.`,
+      title: skew
+        ? 'Relógio fora de sincronia impede a autenticação Lalamove'
+        : 'Falha de autenticação Lalamove (lalamove-api)',
+      message: skew
+        ? `A ação "${context.method} ${context.endpoint}" foi recusada (${context.detail}) e o diagnóstico aponta relógio errado. ${descreverClockSkew(skew)}`
+        : `A ação "${context.method} ${context.endpoint}" falhou por autenticação: ${context.detail}. Renove LALAMOVE_API_KEY e LALAMOVE_API_SECRET.`,
       metadata: {
-        subtype: 'LALAMOVE_AUTH_FAILURE',
+        subtype: skew ? 'LALAMOVE_CLOCK_SKEW' : 'LALAMOVE_AUTH_FAILURE',
         target: 'lalamove-api',
         action: `${context.method} ${context.endpoint}`,
         request_id: context.requestId,
+        ...(skew ? { clock_skew_ms: skew.skewMs, clock_direction: skew.direcao } : {}),
       },
     });
   } catch (err) {
@@ -345,6 +371,20 @@ async function raiseAuthFailureAlert(context: {
  */
 let requestIdDaRequisicao: string | undefined;
 
+// Item 191: disjuntor e kill-switch da integracao Lalamove. 5 falhas seguidas
+// de indisponibilidade abrem o circuito por 30s; a flag `integracao_lalamove_ativa`
+// (feature_flags) desliga antes mesmo de tentar. Leitura da flag em cache de 30s.
+const circuitoLalamove = new CircuitoIntegracao({ nome: "lalamove", limiteFalhas: 5, cooldownMs: 30_000 });
+let cacheFlagLalamove: { valor: boolean; expiraEm: number } | null = null;
+
+async function lalamoveAtiva(): Promise<boolean> {
+  const agora = Date.now();
+  if (cacheFlagLalamove && agora < cacheFlagLalamove.expiraEm) return cacheFlagLalamove.valor;
+  const valor = await integracaoAtiva(adminDb as unknown as LeitorFlag, FLAGS_INTEGRACAO.lalamove);
+  cacheFlagLalamove = { valor, expiraEm: agora + 30_000 };
+  return valor;
+}
+
 async function lalamoveRequest(
   method: string,
   endpoint: string,
@@ -355,6 +395,28 @@ async function lalamoveRequest(
   // Strip /v3 from base URL if present to avoid duplication
   const baseUrl = LALAMOVE_BASE_URL.replace(/\/v3\/?$/, '');
   const url = `${baseUrl}${path}`;
+
+  if (!(await lalamoveAtiva())) {
+    logger.error(`[lalamove-api] integracao desligada pela feature flag ${FLAGS_INTEGRACAO.lalamove}: ${method} ${endpoint} bloqueada`);
+    return {
+      error: 'Lalamove desativada temporariamente pela operacao, tente novamente mais tarde',
+      status: 503,
+      attempts: 0,
+      integracao_desativada: true,
+    };
+  }
+
+  const decisaoCircuito = circuitoLalamove.decisao();
+  if (!decisaoCircuito.permitido) {
+    const esperaSegundos = Math.ceil(decisaoCircuito.esperaMs / 1000);
+    logger.error(`[lalamove-api] circuito aberto para ${method} ${endpoint}: reabre em ${esperaSegundos}s`);
+    return {
+      error: `Lalamove temporariamente indisponivel (circuito aberto), tente em ${esperaSegundos}s`,
+      status: 503,
+      attempts: 0,
+      circuito_aberto: true,
+    };
+  }
 
   const startedAt = Date.now();
   const maxAttempts = options.noRetry ? 1 : Math.max(1, options.maxAttempts ?? 3);
@@ -409,6 +471,7 @@ let lastError = '';
 
       // DELETE returns 204 No Content with empty body
       if (response.status === 204) {
+        circuitoLalamove.registrarSucesso();
         persistRateLimit({ method, endpoint, status: 204, attempts: attempt, requestId, headers: rateLimits });
         recordEndpointTelemetry(endpoint, startedAt, 204);
         return { data: { success: true }, status: 204, rateLimits, attempts: attempt };
@@ -443,6 +506,7 @@ let lastError = '';
         // precisam distinguir isso de queda de rede ou limite de uso, senao um
         // pedido que sumiu do outro lado fica "ativo" aqui para sempre.
         if (response.status === 404) {
+          circuitoLalamove.registrarSucesso();
           persistRateLimit({ method, endpoint, status: 404, attempts: attempt, requestId, headers: rateLimits });
           recordEndpointTelemetry(endpoint, startedAt, 404, errorDetail);
           return { error: errorDetail, status: 404, rateLimits, attempts: attempt, not_found: true };
@@ -454,11 +518,18 @@ let lastError = '';
         if (isAuthFailureStatus(response.status, responseText)) {
           const detalhe = `HTTP ${response.status}: ${errorDetail}`.slice(0, 500);
           logger.error(`[lalamove-api] credencial recusada em ${method} ${endpoint}: ${detalhe}`);
+          // Item 195: relogio errado tambem recusa o HMAC. Medir antes de alertar
+          // evita mandar trocar a chave quando a causa e sincronismo.
+          const clockSkew = medirClockSkew(response.headers.get('date'), Date.now());
+          if (clockSkew?.acimaDoLimite) {
+            logger.error(`[lalamove-api] clock skew de ${clockSkew.skewMs}ms (${clockSkew.direcao}) em ${method} ${endpoint}`);
+          }
           await raiseAuthFailureAlert({
             method,
             endpoint,
             detail: detalhe,
             requestId,
+            clockSkew,
           });
           persistRateLimit({
             method,
@@ -487,6 +558,7 @@ let lastError = '';
           // Espera maior que o prazo restante nao tem como caber: devolve o erro.
           if (Date.now() + backoff >= deadlineAt) {
             logger.error(`Desistindo apos ${backoff}ms de espera: deadline de ${DEADLINE_MS}ms nao cabe`);
+            circuitoLalamove.registrarFalha(response.status);
             persistRateLimit({ method, endpoint, status: response.status, attempts: attempt, requestId, headers: rateLimits });
             recordEndpointTelemetry(endpoint, startedAt, response.status, errorDetail);
             return { error: errorDetail, status: response.status, rateLimits, attempts: attempt };
@@ -496,12 +568,14 @@ let lastError = '';
           continue;
         }
 
+        if (statusDeQueda(response.status)) circuitoLalamove.registrarFalha(response.status);
         persistRateLimit({ method, endpoint, status: response.status, attempts: attempt, requestId, headers: rateLimits });
         recordEndpointTelemetry(endpoint, startedAt, response.status, errorDetail);
         return { error: errorDetail, status: response.status, rateLimits, attempts: attempt };
       }
 
       const data = responseText ? JSON.parse(responseText) : {};
+      circuitoLalamove.registrarSucesso();
       persistRateLimit({ method, endpoint, status: response.status, attempts: attempt, requestId, headers: rateLimits });
       recordEndpointTelemetry(endpoint, startedAt, response.status);
       return { data, status: response.status, rateLimits, attempts: attempt };
@@ -521,6 +595,7 @@ let lastError = '';
         await sleep(backoff);
         continue;
       }
+      circuitoLalamove.registrarFalha(0);
     }
   }
 
@@ -538,6 +613,18 @@ let lastError = '';
 // GET /v3/cities — field is "services" NOT "serviceTypes"
 async function getCities() {
   return lalamoveRequest('GET', '/cities');
+}
+
+// ========== Conta (gateway `user`/`vehicles`/`service_areas`) ==========
+// Antes essas tres rotas iam para a lalamove-uapi como `user-info`/`city-info`,
+// duas acoes removidas no #1414 (o servidor nao escreve mais pela UAPI). A v3
+// tem o mesmo dado: /v3/customers e /v3/cities/{id}/vehicles.
+async function getUserInfo() {
+  return lalamoveRequest('GET', '/customers');
+}
+
+async function getCityInfo() {
+  return lalamoveRequest('GET', `/cities/${CITY_ID}/vehicles`);
 }
 
 // ========== Quotations (Doc Section 3) ==========
@@ -561,24 +648,27 @@ interface QuotationRequest {
 }
 
 async function createQuotation(request: QuotationRequest) {
-  const { clean, dropped } = sanitizeSpecialRequests(request.serviceType, request.specialRequests);
+  const { clean, dropped, incompatible } = sanitizeSpecialRequests(
+    request.serviceType,
+    request.specialRequests,
+  );
+  // Item 252: extra que existe no catalogo mas nao vale para este veiculo e
+  // recusado com 400. Antes era descartado em silencio e a cotacao saia sem o
+  // extra (o operador pedia ajudante e o preco vinha sem ajudante).
+  if (incompatible.length > 0) {
+    return {
+      status: 400,
+      error: `Pedido especial não disponível para o veículo ${request.serviceType}: ${incompatible.join(', ')}. Remova o extra ou escolha um veículo compatível.`,
+    };
+  }
   if (dropped.length > 0) {
     console.warn(
-      `[lalamove-api] Dropping incompatible specialRequests for ${request.serviceType}:`,
+      `[lalamove-api] Dropping unknown specialRequests for ${request.serviceType}:`,
       dropped
     );
   }
-  const body = {
-    data: {
-      serviceType: request.serviceType,
-      language: request.language || 'pt_BR',
-      stops: request.stops,
-      ...(request.scheduleAt && { scheduleAt: request.scheduleAt }),
-      ...(request.isRouteOptimized !== undefined && { isRouteOptimized: request.isRouteOptimized }),
-      ...(clean.length > 0 && { specialRequests: clean }),
-      ...(request.item && { item: request.item }),
-    }
-  };
+  // Item 123: a montagem do corpo mora em corpoRequisicao.ts (testado).
+  const body = montarCorpoDeCotacao(request, clean);
   return lalamoveRequest('POST', '/quotations', body);
 }
 
@@ -733,15 +823,8 @@ async function createOrder(request: OrderRequest) {
   assertE164(request.sender?.phone, 'sender');
   request.recipients?.forEach((r, i) => assertE164(r?.phone, `recipients[${i}]`));
 
-  const body = {
-    data: {
-      quotationId: request.quotationId,
-      sender: request.sender,
-      recipients: request.recipients,
-      ...(request.isPODEnabled !== undefined && { isPODEnabled: request.isPODEnabled }),
-      ...(request.metadata && { metadata: request.metadata }),
-    }
-  };
+  // Item 123: a montagem do corpo mora em corpoRequisicao.ts (testado).
+  const body = montarCorpoDePedido(request);
   return lalamoveRequest('POST', '/orders', body);
 }
 
@@ -796,6 +879,44 @@ async function changeDriver(orderId: string, driverId: string, reason: ChangeDri
 // PATCH /v3/webhook — set webhook URL
 async function setWebhookUrl(url: string) {
   return lalamoveRequest('PATCH', '/webhook', { data: { url } });
+}
+
+/**
+ * Item 253: a Lalamove nao tem GET /webhook (405). Sem gravar aqui, o painel
+ * mostrava um registro feito a mao e nunca a URL que esta edge acabou de
+ * registrar. Best-effort: falha ao gravar nao muda o sucesso do PATCH.
+ */
+async function registrarWebhookConfig(
+  req: Request,
+  url: string,
+  result: { data?: unknown; error?: unknown },
+): Promise<void> {
+  if (result.error) return;
+  try {
+    let registeredBy: string | null = null;
+    const authHeader = req.headers.get('Authorization') || '';
+    const token = authHeader.replace(/^Bearer\s+/i, '');
+    if (token) {
+      const { data: userData } = await adminDb.auth.getUser(token);
+      registeredBy = userData.user?.id ?? null;
+    }
+    const environment = Deno.env.get('LALAMOVE_ENVIRONMENT') === 'sandbox' ? 'sandbox' : 'production';
+    await adminDb
+      .from('lalamove_webhook_config')
+      .update({ is_active: false, updated_at: new Date().toISOString() })
+      .eq('environment', environment)
+      .eq('is_active', true);
+    const { error } = await adminDb.from('lalamove_webhook_config').insert({
+      environment,
+      url,
+      is_active: true,
+      registered_at: new Date().toISOString(),
+      registered_by: registeredBy,
+    });
+    if (error) console.warn('[lalamove-api] Falha ao registrar webhook config (item 253):', error);
+  } catch (error) {
+    console.warn('[lalamove-api] Falha ao registrar webhook config (item 253):', error);
+  }
 }
 
 // ========== Database Sync ==========
@@ -946,6 +1067,17 @@ async function syncOrderToDatabase(
     orderData.stops as Array<Record<string, unknown>> | undefined,
   );
 
+  // Item 179: o comprovante tambem vem no GET do pedido (stops[].POD.status e
+  // delivery_code); gravar aqui cobre o caso em que o webhook POD se perdeu.
+  const comprovantes = await persistStopProofs(
+    supabase,
+    updatedOrder.id as string,
+    orderData.stops as Array<Record<string, unknown>> | undefined,
+  );
+  if (!comprovantes.ok) {
+    logger.error(`[Sync] Comprovantes nao gravados: ${comprovantes.erro}: ${comprovantes.mensagem}`);
+  }
+
   // A posicao so pode ser gravada depois que o pedido existe: active_tracking
   // precisa do order_id em UUID.
   if (posicao && updatedOrder?.id) {
@@ -1080,6 +1212,12 @@ async function upsertOrderToDatabase(
   if (!upsertedOrder?.id) return null;
 
   const paradas = await persistOrderCoordinates(supabase, upsertedOrder.id as string, stops);
+
+  // Item 179: pedido importado (fetch-order/bulk) tambem traz POD e delivery_code.
+  const comprovantes = await persistStopProofs(supabase, upsertedOrder.id as string, stops);
+  if (!comprovantes.ok) {
+    logger.error(`[Sync] Comprovantes nao gravados: ${comprovantes.erro}: ${comprovantes.mensagem}`);
+  }
 
   return { order: upsertedOrder, paradas };
 }
@@ -1260,10 +1398,7 @@ serve(async (req) => {
   }
 
   if (!LALAMOVE_API_KEY || !LALAMOVE_API_SECRET) {
-    return new Response(
-      JSON.stringify({ error: 'Lalamove API credentials not configured' }),
-      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
+    return jsonResponse({ error: 'Lalamove API credentials not configured' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
   }
 
   const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
@@ -1313,7 +1448,8 @@ serve(async (req) => {
       cities: ['viewer'],
       'get-order': ['viewer'],
       'fetch-order': ['viewer'],
-      'get-quotation': ['viewer'],
+      'user-info': ['viewer'],
+      'city-info': ['viewer'],
       'get-driver': ['viewer'],
       quotation: ['operator'],
       order: ['operator'],
@@ -1349,10 +1485,7 @@ serve(async (req) => {
       });
       if (!acesso.allowed) {
         await registrarRecusaDeRede(adminDb, req.headers, acesso, action);
-        return new Response(
-          JSON.stringify({ error: 'NETWORK_ACCESS_DENIED', message: mensagemDeRecusa(acesso) }),
-          { status: 403, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
-        );
+        return jsonResponse({ error: 'NETWORK_ACCESS_DENIED', message: mensagemDeRecusa(acesso) }, 403, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
       }
     }
 
@@ -1376,10 +1509,7 @@ serve(async (req) => {
           // serviceType fora do catalogo BR e erro de entrada: 400 antes de gastar chamada.
           const pre = sanitizeSpecialRequests(String(body.serviceType ?? ''));
           if (pre.error) {
-            return new Response(
-              JSON.stringify({ error: pre.error }),
-              { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-            );
+            return jsonResponse({ error: pre.error }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
           }
         }
         result = await createQuotation(body as unknown as QuotationRequest);
@@ -1388,17 +1518,14 @@ serve(async (req) => {
         await persistirCotacao(req, body as unknown as QuotationRequest, result);
         break;
 
-      case 'get-quotation': {
-        const qId = (body.quotationId as string | undefined) ?? null;
-        if (!qId) {
-          return new Response(
-            JSON.stringify({ error: 'quotationId is required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
-        }
-        result = await getQuotation(qId);
+      // --- Conta (gateway `user`/`vehicles`/`service_areas`) ---
+      case 'user-info':
+        result = await getUserInfo();
         break;
-      }
+
+      case 'city-info':
+        result = await getCityInfo();
+        break;
 
       // --- Orders ---
       case 'order': {
@@ -1418,13 +1545,10 @@ serve(async (req) => {
           if (vencida || (idade !== null && idade > limiteDeIdadeDaCotacao())) {
             const recotacao = await requeriedQuotation(cotacaoDados);
             if (!recotacao?.quotationId) {
-              return new Response(
-                JSON.stringify({
-                  error: 'A cotacao venceu e nao foi possivel recotar automaticamente. Cote novamente para seguir.',
-                  code: 'QUOTATION_EXPIRED',
-                }),
-                { status: 409, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-              );
+              return jsonResponse({
+                error: 'A cotacao venceu e nao foi possivel recotar automaticamente. Cote novamente para seguir.',
+                code: 'QUOTATION_EXPIRED',
+              }, 409, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
             }
             const precoAntigo = (cotacaoDados.priceBreakdown as Record<string, string> | undefined)?.total ?? null;
             const precoNovo = (recotacao.priceBreakdown as Record<string, string> | undefined)?.total ?? null;
@@ -1437,19 +1561,16 @@ serve(async (req) => {
             });
             if (precoAntigo !== null && precoNovo !== null && precoAntigo !== precoNovo) {
               // Preco mudou: o operador precisa ver o novo valor antes de pagar.
-              return new Response(
-                JSON.stringify({
-                  error: 'O preco da cotacao mudou. Revise o novo valor e confirme de novo.',
-                  code: 'QUOTATION_PRICE_CHANGED',
-                  quotationId: recotacao.quotationId,
-                  stopIds: (recotacao.stops as Array<{ stopId?: string }> | undefined)?.map((s) => s.stopId) ?? [],
-                  previousTotal: precoAntigo,
-                  totalFee: precoNovo,
-                  totalFeeCurrency: (recotacao.priceBreakdown as Record<string, string> | undefined)?.currency ?? 'BRL',
-                  expiresAt: recotacao.expiresAt ?? null,
-                }),
-                { status: 409, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-              );
+              return jsonResponse({
+                error: 'O preco da cotacao mudou. Revise o novo valor e confirme de novo.',
+                code: 'QUOTATION_PRICE_CHANGED',
+                quotationId: recotacao.quotationId,
+                stopIds: (recotacao.stops as Array<{ stopId?: string }> | undefined)?.map((s) => s.stopId) ?? [],
+                previousTotal: precoAntigo,
+                totalFee: precoNovo,
+                totalFeeCurrency: (recotacao.priceBreakdown as Record<string, string> | undefined)?.currency ?? 'BRL',
+                expiresAt: recotacao.expiresAt ?? null,
+              }, 409, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
             }
             effectiveQuotationId = recotacao.quotationId as string;
             // O stopId e da cotacao: createOrder com o stopId da cotacao antiga
@@ -1578,15 +1699,12 @@ serve(async (req) => {
                 },
               });
             } catch (_) { /* o alerta e best-effort; o log acima e a garantia */ }
-            return new Response(
-              JSON.stringify({
-                error: 'O pedido foi criado na Lalamove, mas nao foi possivel grava-lo aqui. Registre o ID abaixo antes de fechar a tela.',
-                code: 'ORDER_NOT_PERSISTED',
-                orderId: orderData.orderId,
-                shareLink: orderData.shareLink ?? null,
-              }),
-              { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-            );
+            return jsonResponse({
+              error: 'O pedido foi criado na Lalamove, mas nao foi possivel grava-lo aqui. Registre o ID abaixo antes de fechar a tela.',
+              code: 'ORDER_NOT_PERSISTED',
+              orderId: orderData.orderId,
+              shareLink: orderData.shareLink ?? null,
+            }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
           }
 
           // As coordenadas reais vêm da resposta da Lalamove (a cotação geocodifica).
@@ -1670,13 +1788,7 @@ serve(async (req) => {
       }
 
       case 'get-order': {
-        const orderId = (body.orderId as string | undefined) ?? null;
-        if (!orderId) {
-          return new Response(
-            JSON.stringify({ error: 'orderId is required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
-        }
+        const orderId = body.orderId as string;
         result = await getOrder(orderId);
         if (result.data && !result.error) {
           await syncOrderToDatabase(supabase, result.data as Record<string, unknown>);
@@ -1687,12 +1799,6 @@ serve(async (req) => {
       // Fetch order from Lalamove by ID and UPSERT into database (for importing history)
       case 'fetch-order': {
         const fetchOrderId = body.orderId as string;
-        if (!fetchOrderId) {
-          return new Response(
-            JSON.stringify({ error: 'orderId is required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
-        }
         result = await getOrder(fetchOrderId);
         if (result.data && !result.error) {
           const saved = await upsertOrderToDatabase(supabase, result.data as Record<string, unknown>);
@@ -1704,12 +1810,6 @@ serve(async (req) => {
       // Bulk fetch multiple orders by IDs
       case 'fetch-orders-bulk': {
         const orderIds: string[] = body.orderIds || [];
-        if (!orderIds.length) {
-          return new Response(
-            JSON.stringify({ error: 'orderIds array is required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
-        }
         const results: { orderId: string; success: boolean; error?: string; skipped?: boolean }[] = [];
         const ids = orderIds.slice(0, 50); // Max 50 per call
         // 50 ids em serie ja gastam 10s so nas pausas de 200ms; sem teto
@@ -1742,13 +1842,7 @@ serve(async (req) => {
 
       case 'edit-order': {
         { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsFor(req)); if (re) return re; }
-        const editOrderId = (body.orderId as string | undefined) ?? null;
-        if (!editOrderId) {
-          return new Response(
-            JSON.stringify({ error: 'orderId is required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
-        }
+        const editOrderId = body.orderId as string;
         // `orderId` identifica o pedido na URL do PATCH e não pode viajar
         // dentro do `data` enviado à Lalamove.
         const { orderId: _editOrderIdField, ...editPatch } = body;
@@ -1759,12 +1853,6 @@ serve(async (req) => {
       case 'cancel': {
         { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsFor(req)); if (re) return re; }
         const cancelOrderId = body.orderId as string;
-        if (!cancelOrderId) {
-          return new Response(
-            JSON.stringify({ error: 'orderId is required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
-        }
 
         // Valid cancellation reasons per Lalamove v3 spec + internal audit
         const VALID_CANCEL_REASONS = [
@@ -1781,6 +1869,28 @@ serve(async (req) => {
         const cancellationNotes = typeof body.notes === 'string' && body.notes.trim().length > 0
           ? body.notes.trim().slice(0, 1000)
           : null;
+
+        // Etapa 259 (item 549): a tela ja bloqueia o cancelamento depois da
+        // coleta, mas a edge nao — o mesmo pedido cancelavel pela API direta
+        // voltava so com erro generico da Lalamove. Mesma regra da fonte unica
+        // do front (`src/lib/lalamoveOrderEdit.ts`): ate a coleta.
+        const { data: pedidoLocal, error: erroPedido } = await supabase
+          .from('lalamove_orders')
+          .select('status')
+          .eq('lalamove_order_id', cancelOrderId)
+          .maybeSingle();
+        if (erroPedido) {
+          logger.error('[lalamove-api] cancel: falha ao ler o status local', erroPedido);
+          return jsonResponse({ error: 'Nao foi possivel confirmar o status do pedido', code: 'ERR_ORDER_STATUS_UNKNOWN' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        }
+        const statusLocal = pedidoLocal?.status ?? null;
+        if (statusLocal === 'PICKED_UP' || statusLocal === 'DELIVERING' || statusLocal === 'ON_GOING') {
+          return jsonResponse({
+            error: 'Cancelamento indisponivel apos a coleta. Acione o suporte Lalamove.',
+            code: 'ERR_CANCELLATION_FORBIDDEN',
+            status: statusLocal,
+          }, 409, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        }
 
         result = await cancelOrder(cancelOrderId);
         if (!result.error) {
@@ -1867,6 +1977,7 @@ serve(async (req) => {
                   driverId: motoristaId,
                   orderId: pedidoId,
                   variables: { cancellation_reason: cancellationReason },
+                  requestId: requestIdDaRequisicao,
                 });
                 logger.log('Cancel: aviso ao motorista', {
                   orderId: cancelOrderId,
@@ -1921,19 +2032,13 @@ serve(async (req) => {
         const reason = typeof body.reason === 'string' ? body.reason.slice(0, 200) : null;
 
         if (!pfOrderId || rawAmount === undefined || rawAmount === null) {
-          return new Response(
-            JSON.stringify({ error: 'orderId e amount são obrigatórios' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'orderId e amount são obrigatórios' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
 
         // Validação numérica: > 0, até 2 casas decimais, teto de segurança R$500.
         const amountNum = Number.parseFloat(String(rawAmount));
         if (!Number.isFinite(amountNum) || amountNum <= 0 || amountNum > 500) {
-          return new Response(
-            JSON.stringify({ error: 'Valor inválido (deve ser numérico, > 0 e ≤ 500)' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'Valor inválido (deve ser numérico, > 0 e ≤ 500)' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         const amountStr = amountNum.toFixed(2);
 
@@ -1946,10 +2051,7 @@ serve(async (req) => {
 
         const previous = current?.priority_fee != null ? Number(current.priority_fee) : null;
         if (previous !== null && amountNum <= previous) {
-          return new Response(
-            JSON.stringify({ error: `Novo valor deve ser maior que o atual (R$ ${previous.toFixed(2)})` }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: `Novo valor deve ser maior que o atual (R$ ${previous.toFixed(2)})` }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
 
         // Identifica o usuário para trilha de auditoria.
@@ -2010,17 +2112,11 @@ serve(async (req) => {
         const dOrderId = (body.orderId as string | undefined) ?? null;
         const dDriverId = (body.driverId as string | undefined) ?? null;
         if (!dOrderId || !dDriverId) {
-          return new Response(
-            JSON.stringify({ error: 'orderId and driverId are required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'orderId and driverId are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         // ERRATA: driverId is always string, never null. Only call when !== ""
         if (dDriverId === "") {
-          return new Response(
-            JSON.stringify({ error: 'driverId is empty — no driver assigned yet' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'driverId is empty — no driver assigned yet' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         result = await getDriver(dOrderId, dDriverId);
         break;
@@ -2033,19 +2129,13 @@ serve(async (req) => {
         const cdDriverId = body.driverId as string;
         const cdReason = (body.reason as string) || '';
         if (!cdOrderId || !cdDriverId || !cdReason) {
-          return new Response(
-            JSON.stringify({ error: 'orderId, driverId and reason are required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'orderId, driverId and reason are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         if (!CHANGE_DRIVER_REASONS.includes(cdReason as typeof CHANGE_DRIVER_REASONS[number])) {
-          return new Response(
-            JSON.stringify({
-              error: 'Invalid reason',
-              validReasons: CHANGE_DRIVER_REASONS,
-            }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({
+            error: 'Invalid reason',
+            validReasons: CHANGE_DRIVER_REASONS,
+          }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         // M-027: o UUID local e o status anterior precisam ser lidos ANTES do UPDATE abaixo,
         // que sobrescreve o status. Sem order_id o insert viola o NOT NULL e a troca de
@@ -2090,13 +2180,8 @@ serve(async (req) => {
       case 'set-webhook': {
         { const { error: re } = await requireRole(req, ['admin'], corsFor(req)); if (re) return re; }
         const webhookUrl = body.url;
-        if (!webhookUrl) {
-          return new Response(
-            JSON.stringify({ error: 'url is required' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
-        }
         result = await setWebhookUrl(webhookUrl);
+        await registrarWebhookConfig(req, webhookUrl, result);
         break;
       }
 
@@ -2113,10 +2198,7 @@ serve(async (req) => {
         const SELFTEST_PREFIX = 'E2E-SELFTEST-';
         const orderId = typeof body.orderId === 'string' ? body.orderId : '';
         if (!orderId.startsWith(SELFTEST_PREFIX)) {
-          return new Response(
-            JSON.stringify({ error: `orderId deve comecar com ${SELFTEST_PREFIX}` }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: `orderId deve comecar com ${SELFTEST_PREFIX}` }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         const eventType = typeof body.eventType === 'string' ? body.eventType : 'ORDER_STATUS_CHANGED';
         const status = typeof body.status === 'string' ? body.status : 'ON_GOING';
@@ -2181,21 +2263,19 @@ serve(async (req) => {
       }
 
       default:
-        return new Response(
-          JSON.stringify({ 
-            error: 'Invalid action',
-            availableActions: [
-              'cities',
-              'quotation', 'get-quotation',
-              'order', 'get-order', 'fetch-order', 'fetch-orders-bulk', 'edit-order', 'cancel',
-              'priority-fee',
-              'get-driver', 'change-driver',
-              'set-webhook', 'webhook-selftest',
-              'sync',
-            ]
-          }),
-          { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-        );
+        return jsonResponse({ 
+          error: 'Invalid action',
+          availableActions: [
+            'cities',
+            'user-info', 'city-info',
+            'quotation',
+            'order', 'get-order', 'fetch-order', 'fetch-orders-bulk', 'edit-order', 'cancel',
+            'priority-fee',
+            'get-driver', 'change-driver',
+            'set-webhook', 'webhook-selftest',
+            'sync',
+          ]
+        }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // 204 e "null body status" no WHATWG: `new Response(corpo, { status: 204 })`
@@ -2203,20 +2283,11 @@ serve(async (req) => {
     // e o pedido JA foi cancelado nesse ponto - antes o erro virava 500 e o
     // front dizia que o cancelamento falhou. O corpo `{data:{success:true}}`
     // existe e o lalamove-gateway/ o front esperam JSON, entao sai como 200.
-    return new Response(
-      JSON.stringify(result),
-      { 
-        status: statusDaBorda(result.status),
-        headers: { ...corsFor(req), 'Content-Type': 'application/json' } 
-      }
-    );
+    return jsonResponse(result, statusDaBorda(result.status), { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
 
   } catch (error) {
     logger.error('Lalamove API error:', error);
-    return new Response(
-      JSON.stringify({ error: 'Internal server error' }),
-      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
+    return jsonResponse({ error: 'Internal server error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
   } finally {
     // Nao deixa a correlacao de uma requisicao vazar para a proxima (item 804).
     requestIdDaRequisicao = undefined;

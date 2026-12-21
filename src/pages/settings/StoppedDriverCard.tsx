@@ -24,7 +24,7 @@ export function StoppedDriverCard({ settings, onUpdate }: StoppedDriverCardProps
               className="w-12 h-12 rounded-xl bg-gradient-to-br from-warning/20 to-warning/5 flex items-center justify-center border border-warning/20"
               whileHover={{ scale: 1.1, rotate: 10 }}
             >
-              <Clock className="w-6 h-6 text-warning" />
+              <Clock aria-hidden="true" className="w-6 h-6 text-warning" />
             </motion.div>
             <div>
               <CardTitle className="text-lg flex items-center gap-2">

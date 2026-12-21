@@ -6,7 +6,15 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { extrairTabelas, montarMatriz, renderizar } from './gerar-matriz-edge-tabela.mjs';
+import {
+  extrairFromVariavel,
+  extrairRpcs,
+  extrairSqlCru,
+  extrairTabelas,
+  montarExtras,
+  montarMatriz,
+  renderizar,
+} from './gerar-matriz-edge-tabela.mjs';
 
 const SCRIPT = fileURLToPath(new URL('./gerar-matriz-edge-tabela.mjs', import.meta.url));
 const RAIZ = fileURLToPath(new URL('../..', import.meta.url));
@@ -28,6 +36,38 @@ function criarFuncoesFalsas() {
 
 test('extrai tabela de .from() e ignora storage.from()', () => {
   assert.deepEqual([...extrairTabelas("sb.from('a'); sb.storage.from('b');")], ['a']);
+});
+
+test('extrai rpc() literal e ignora rpc() com nome em variável', () => {
+  const fonte =
+    "await sb.rpc('add_job', { p_type: 'x' }); await sb.rpc(\"claim_alert_notification\"); await sb.rpc(fn, args);";
+  assert.deepEqual([...extrairRpcs(fonte)], ['add_job', 'claim_alert_notification']);
+});
+
+test('from(expressao) sem literal é anotado à parte e não vira tabela', () => {
+  const fonte = "sb.from(payload.table).select(); sb.from('orders'); sb.storage.from('bucket');";
+  assert.deepEqual([...extrairFromVariavel(fonte)], ['payload.table']);
+  assert.deepEqual([...extrairTabelas(fonte)], ['orders']);
+});
+
+test('SQL cru em template ou .sql() é acusado', () => {
+  assert.equal(extrairSqlCru('await db.sql`SELECT * FROM orders WHERE id = ${id}`').length, 1);
+  assert.equal(extrairSqlCru('await db.sql("UPDATE orders SET status = $1")').length, 1);
+  assert.equal(extrairSqlCru("sb.from('orders').select('id')").length, 0);
+});
+
+test('matriz com extras: colunas novas e seção Por RPC', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'edge-matriz-'));
+  mkdirSync(path.join(dir, 'fn-x'));
+  writeFileSync(
+    path.join(dir, 'fn-x', 'index.ts'),
+    "await sb.from('orders'); await sb.rpc('add_job', {}); await sb.from(payload.table);",
+  );
+  const md = renderizar(montarMatriz(dir), montarExtras(dir));
+  assert.match(md, /\| `fn-x` \| `orders` \| `add_job` \| `payload\.table` \| — \|/);
+  assert.match(md, /\| `add_job` \| `fn-x` \|/);
+  assert.match(md, /\| `fn-x` \| `payload\.table` \|/);
+  assert.match(md, /Nenhuma edge usa SQL cru\./);
 });
 
 test('matriz de 2 funções falsas lista as tabelas certas (teste e _shared fora)', () => {
@@ -62,4 +102,15 @@ test('as 27 funções reais do repo entram na matriz', () => {
   assert.ok(matriz.has('lalamove-webhook'));
   assert.ok(matriz.has('job-worker'));
   assert.ok(!matriz.has('_shared'));
+});
+
+test('RPCs reais aparecem: escalate-alerts e check-external-api deixam de ficar sem dependência', () => {
+  const dir = path.join(RAIZ, 'supabase/functions');
+  const extras = montarExtras(dir);
+  assert.ok(extras.get('escalate-alerts').rpcs.includes('get_pending_escalations'));
+  assert.ok(extras.get('check-external-api').rpcs.includes('geo_usage_increment'));
+  assert.ok(extras.get('external-companies').fromVariavel.includes('config.table'));
+  const md = renderizar(montarMatriz(dir), extras);
+  assert.match(md, /\| `get_pending_escalations` \| `escalate-alerts` \|/);
+  assert.match(md, /\| `geo_usage_increment` \| `check-external-api`, `geo-gateway` \|/);
 });

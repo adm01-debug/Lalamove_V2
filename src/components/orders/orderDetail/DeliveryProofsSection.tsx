@@ -1,5 +1,5 @@
 import { Badge } from '@/components/ui/badge';
-import { Camera } from 'lucide-react';
+import { Camera, ExternalLink } from 'lucide-react';
 import type { Stop } from './tipos';
 
 interface DeliveryProofsData {
@@ -20,7 +20,7 @@ export function DeliveryProofsSection({ stopsData }: DeliveryProofsData) {
         ) && (
           <div className="glass-card p-4 rounded-lg">
             <h3 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
-              <Camera className="w-4 h-4" />
+              <Camera aria-hidden="true" className="w-4 h-4" />
               Provas de Entrega
             </h3>
             <div className="grid grid-cols-2 gap-3">
@@ -40,7 +40,12 @@ export function DeliveryProofsSection({ stopsData }: DeliveryProofsData) {
                     <Badge variant="secondary" size="sm">
                       {isPickup ? 'Coleta (POP)' : `Entrega ${stop.stop_index} (POD)`}
                     </Badge>
-                    <a href={imgUrl} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={imgUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${isPickup ? 'Coleta (POP)' : `Entrega ${stop.stop_index} (POD)`} - abre em nova aba`}
+                    >
                       <img
                         src={imgUrl}
                         alt={`Prova - Parada ${stop.stop_index}`}
@@ -50,6 +55,10 @@ export function DeliveryProofsSection({ stopsData }: DeliveryProofsData) {
                         width={320}
                         height={128}
                       />
+                      {/* UX-156: avisa que a foto abre fora da tela */}
+                      <span className="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground">
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" /> Abre em nova aba
+                      </span>
                     </a>
                     {timestamp && (
                       <p className="text-xs text-muted-foreground">

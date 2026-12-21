@@ -78,9 +78,9 @@ export function ChannelGrid({
                             disabled={testMutation.isPending}
                           >
                             {isTestingThis ? (
-                              <Loader2 className="w-3 h-3 animate-spin" />
+                              <Loader2 aria-hidden="true" className="w-3 h-3 animate-spin" />
                             ) : (
-                              <Send className="w-3 h-3" />
+                              <Send aria-hidden="true" className="w-3 h-3" />
                             )}
                           </Button>
                         </TooltipTrigger>

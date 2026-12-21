@@ -112,18 +112,30 @@ const signature = crypto
 
 ## Checklist
 
-### Desenvolvimento
-- [ ] `.env` no `.gitignore`
-- [ ] Secrets no Supabase
-- [ ] RLS habilitado
-- [ ] Sem senhas hardcoded
+Este checklist é o **único** do repositório (não existe `SECURITY_CHECKLIST.md`). `[x]` só com a prova
+listada — ao mexer, mantenha a prova junto do item; `[ ]` é dívida aberta.
 
-### ProduÃ§Ã£o
-- [ ] HTTPS ativo
-- [ ] Rate limiting configurado
-- [ ] Logs sem dados sensÃ­veis
-- [ ] Backups automÃ¡ticos
-- [ ] 2FA habilitado
+### Desenvolvimento
+- [x] `.env` no `.gitignore` — `.gitignore:15-18` bloqueia `.env` e `.env.*`, libera `.env.example`; nenhum `.env` versionado.
+- [ ] Secrets no Supabase — só o próprio painel prova o conjunto atual (fora do alcance do repo).
+- [x] RLS habilitado — migrations + guardas `scripts/ci/check-migrations-least-privilege.mjs` e testes SQL de RLS.
+- [x] Sem senhas hardcoded — `scripts/ci/check-repo-secrets.mjs` (`ci.yml:414`) e `check-bundle-secrets.mjs` (`:199`) reprovam chave no repo e no bundle.
+
+### Produção
+- [x] HTTPS ativo — `vercel.json:19` manda `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`.
+- [ ] Rate limiting configurado — `lalamove_rate_limits` cobre a **cota da API Lalamove**; o webhook não tem
+      contador de requisições por IP (a aba Rate Limiting do painel não registra chamada de edge).
+- [x] Logs sem dados sensíveis — `telemetry-csp-report` + mascaramento por view (`orders_safe_view`, `drivers_safe_view`).
+- [x] Backups automáticos — `backup-diario.yml` (diário, 05:17 UTC) e `restore-drill.yml` (mensal) provam dump e volta.
+- [x] 2FA habilitado — `useMFA` + `ProtectedRoute` exigem `aal2` (17 no inventário de rotas); teste `src/components/auth/ProtectedRoute.mfaDefault.test.tsx`.
+
+### Mensageria (Zapp / SMS)
+- [x] Callback Zapp autenticado por HMAC — `supabase/config.toml:146-147` (`verify_jwt=false` em `zapp-callback`) e `zapp-callback/security.ts` (assinatura `t=,v1=`, janela anti-replay `REPLAY_WINDOW_SECONDS`, segredo de leitura separado do de escrita); coberto por `zapp-callback/security.test.ts`.
+- [x] Envio Lalamove -> Zapp autenticado — `_shared/channels/zapp.ts:612-626` usa a porta `external-send-message` com `x-cron-secret` (`ZAPP_EXTERNAL_SEND_SECRET`) quando configurada, ou `ZAPP_API_KEY` no canal direto; teste `_shared/channels/zapp.test.ts:411-551`.
+- [x] Rotacao de segredo sem queda — `ZAPP_CALLBACK_SECRET_PREVIOUS` aceita o segredo anterior durante a troca (`zapp-callback/security.test.ts:140-221`, seis testes); procedimento em `docs/agentes/mensageria.md` secao "Rotação de chave".
+- [x] MFA na configuracao de mensageria — rota `/settings/messaging` exige `requiredRole="admin"` + `requireMFA` (`src/App.tsx:223`).
+- [x] Nenhuma chave de mensageria no bundle — `ZAPP_API_KEY`, `ZAPP_CALLBACK_SECRET`, `ZAPP_EXTERNAL_SEND_SECRET` e `SMS_PROVIDER_API_KEY` sao lidos so em edge functions (`Deno.env`); `scripts/ci/check-bundle-secrets.mjs` reprova segredo no bundle (`ci.yml:199`).
+- [ ] Troca de segredo em producao — so o painel de secrets prova a troca real (fora do alcance do repo).
 
 ## Vulnerabilidades
 

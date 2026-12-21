@@ -8,10 +8,16 @@ import {
   parseEventosDoYaml,
   parseMapaDoYaml,
   parseMapaDeStatusHttp,
+  parseVersaoDoCallback,
+  parseVersaoDoCanal,
+  parseVersaoDoYaml,
   sha256,
 } from './contrato-zapp.mjs';
 
-const YAML_OK = `webhooks:
+const YAML_OK = `info:
+  title: Zapp Messaging API
+  version: '1'
+webhooks:
   message.status:
           schema:
             properties:
@@ -75,7 +81,9 @@ export const ERROR_CODE_ACTIONS: Record<string, ErrorAction> = {
 };
 `;
 
-const CANAIS_OK = `switch (status) {
+const CANAIS_OK = `export const API_VERSION = "1";
+
+switch (status) {
     case 401:
       return "unauthorized";
     case 410:
@@ -163,6 +171,38 @@ test('C7: hash sentinela e aceito (permite gerar o pin)', () => {
     compararContrato(entrada).filter((p) => p.startsWith('C7')),
     [],
   );
+});
+
+test('C8: X-Api-Version do canal divergente do info.version reprova', () => {
+  const entrada = base();
+  entrada.shaEsperado = sha256(entrada.yaml);
+  entrada.canais = CANAIS_OK.replace('API_VERSION = "1"', 'API_VERSION = "2"');
+  entrada.callback = CANAIS_OK.replace('API_VERSION = "1"', 'API_VERSION = "2"');
+  const problemas = compararContrato(entrada);
+  assert.ok(problemas.some((p) => p.startsWith('C8')), problemas.join('\n'));
+});
+
+test('C8: callback sem o header reprova mesmo com o canal correto', () => {
+  const entrada = base();
+  entrada.shaEsperado = sha256(entrada.yaml);
+  entrada.callback = 'export const API_VERSION = 2;\n';
+  const problemas = compararContrato(entrada);
+  assert.ok(problemas.some((p) => p.startsWith('C8')), problemas.join('\n'));
+});
+
+test('C8: YAML sem info.version reprova', () => {
+  const entrada = base();
+  entrada.yaml = entrada.yaml.replace("  version: '1'\n", '');
+  entrada.shaEsperado = sha256(entrada.yaml);
+  const problemas = compararContrato(entrada);
+  assert.ok(problemas.some((p) => p.startsWith('C8')), problemas.join('\n'));
+});
+
+test('parsers: versao do YAML, do canal e do callback', () => {
+  assert.equal(parseVersaoDoYaml(YAML_OK), '1');
+  assert.equal(parseVersaoDoCanal(CANAIS_OK), '1');
+  assert.equal(parseVersaoDoCallback('export const API_VERSION = 1;\n'), '1');
+  assert.equal(parseVersaoDoYaml('info:\n  title: x\n'), '');
 });
 
 test('parsers: enum inline e em bloco', () => {

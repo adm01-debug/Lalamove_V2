@@ -43,3 +43,23 @@ describe('aba na URL (UX-154)', () => {
     }
   });
 });
+
+/**
+ * UX-151 (item 224): o filtro de periodo de Relatorios e Analytics vive na URL
+ * (`?periodo=`). Antes ficava em useState: o link compartilhado abria em 7 dias.
+ */
+describe('periodo na URL (item 224)', () => {
+  const TELAS = ['ReportsPage.tsx', 'AnalyticsDashboardPage.tsx'];
+
+  it.each(TELAS)('%s le o periodo de ?periodo= com a lista da tela', (pagina) => {
+    const s = fonte(pagina);
+    expect(s).toContain("useSearchParamsState<string>('periodo'");
+    expect(s).not.toMatch(/const \[period, setPeriod\] = useState/);
+  });
+
+  it.each(TELAS)('%s envia o periodo para o Select', (pagina) => {
+    const s = fonte(pagina);
+    expect(s).toContain('value={period}');
+    expect(s).toContain('onValueChange={setPeriod}');
+  });
+});

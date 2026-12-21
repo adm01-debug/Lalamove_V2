@@ -18,7 +18,7 @@ export function RouteSection({
       {trackingMapData?.isTrackingActive ? (
         <div className="glass-card p-4 rounded-lg">
           <h3 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
-            <MapPin className="w-4 h-4" />
+            <MapPin aria-hidden="true" className="w-4 h-4" />
             Trajeto
           </h3>
           <OrderTrackingMap
@@ -33,7 +33,7 @@ export function RouteSection({
         order.shareLink && (
           <div className="glass-card p-4 rounded-lg">
             <h3 className="text-sm font-medium text-muted-foreground mb-2 flex items-center gap-2">
-              <MapPin className="w-4 h-4" />
+              <MapPin aria-hidden="true" className="w-4 h-4" />
               Trajeto
             </h3>
             <p className="text-xs text-muted-foreground mb-3">
@@ -44,9 +44,11 @@ export function RouteSection({
               size="sm"
               className="w-full"
               onClick={() => window.open(order.shareLink!, '_blank', 'noopener,noreferrer')}
+              aria-label="Abrir rastreio Lalamove em nova aba"
             >
               Abrir rastreio Lalamove
-              <ExternalLink className="w-3.5 h-3.5 ml-2" />
+              <ExternalLink className="w-3.5 h-3.5 ml-2" aria-hidden="true" />
+              <span className="sr-only">(abre em nova aba)</span>
             </Button>
           </div>
         )

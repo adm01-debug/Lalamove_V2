@@ -1,5 +1,4 @@
-import { useCallback } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParamsState } from './useSearchParamsState';
 
 export type SeverityFilter = 'ALL' | 'CRITICAL' | 'WARNING' | 'INFO';
 export type GroupBy = 'none' | 'severity' | 'type' | 'time';
@@ -17,53 +16,31 @@ export interface AlertsUrlState {
   setViewMode: (val: ViewMode) => void;
 }
 
+const SEVERIDADES: readonly SeverityFilter[] = ['ALL', 'CRITICAL', 'WARNING', 'INFO'];
+const AGRUPAMENTOS: readonly GroupBy[] = ['none', 'severity', 'type', 'time'];
+const ORDENACOES: readonly SortBy[] = ['newest', 'oldest', 'severity'];
+const MODOS: readonly ViewMode[] = ['list', 'compact'];
+
 /**
  * Mantém filtros e preferências de visualização dos alertas na URL,
  * preservando estado ao recarregar ou compartilhar o link.
- * Valores default são omitidos da query string.
+ * Valores default (e valores inválidos) são omitidos da query string.
+ * Passa pelo helper único `useSearchParamsState` (UX-145).
  */
 export function useAlertsUrlState(): AlertsUrlState {
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const severityFilter = (searchParams.get('severity') as SeverityFilter) || 'ALL';
-  const groupBy = (searchParams.get('groupBy') as GroupBy) || 'severity';
-  const sortBy = (searchParams.get('sortBy') as SortBy) || 'newest';
-  const viewMode = (searchParams.get('viewMode') as ViewMode) || 'list';
-
-  const setSeverityFilter = useCallback((severity: string) => {
-    const newParams = new URLSearchParams(searchParams);
-    if (severity !== 'ALL') newParams.set('severity', severity);
-    else newParams.delete('severity');
-    setSearchParams(newParams);
-  }, [searchParams, setSearchParams]);
-
-  const setGroupBy = useCallback((val: GroupBy) => {
-    const newParams = new URLSearchParams(searchParams);
-    if (val !== 'severity') newParams.set('groupBy', val);
-    else newParams.delete('groupBy');
-    setSearchParams(newParams);
-  }, [searchParams, setSearchParams]);
-
-  const setSortBy = useCallback((val: SortBy) => {
-    const newParams = new URLSearchParams(searchParams);
-    if (val !== 'newest') newParams.set('sortBy', val);
-    else newParams.delete('sortBy');
-    setSearchParams(newParams);
-  }, [searchParams, setSearchParams]);
-
-  const setViewMode = useCallback((val: ViewMode) => {
-    const newParams = new URLSearchParams(searchParams);
-    if (val !== 'list') newParams.set('viewMode', val);
-    else newParams.delete('viewMode');
-    setSearchParams(newParams);
-  }, [searchParams, setSearchParams]);
+  // Etapa 153: filtro troca o conteudo da mesma tela — replace, para o Voltar
+  // nao precisar de um clique por filtro aplicado.
+  const [severityFilter, setSeverity] = useSearchParamsState<SeverityFilter>('severity', 'ALL', SEVERIDADES, { replace: true });
+  const [groupBy, setGroupBy] = useSearchParamsState<GroupBy>('groupBy', 'severity', AGRUPAMENTOS, { replace: true });
+  const [sortBy, setSortBy] = useSearchParamsState<SortBy>('sortBy', 'newest', ORDENACOES, { replace: true });
+  const [viewMode, setViewMode] = useSearchParamsState<ViewMode>('viewMode', 'list', MODOS, { replace: true });
 
   return {
     severityFilter,
     groupBy,
     sortBy,
     viewMode,
-    setSeverityFilter,
+    setSeverityFilter: (severity: string) => setSeverity(severity as SeverityFilter),
     setGroupBy,
     setSortBy,
     setViewMode,

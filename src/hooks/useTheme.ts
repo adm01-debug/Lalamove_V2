@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { toast } from 'sonner';
 import { useAuth } from '@/hooks/useAuth';
 import { useUserPreferences } from '@/hooks/useUserPreferences';
@@ -12,6 +12,7 @@ import {
   resolverTema,
   salvarThemeState,
 } from './themeSettings';
+import { assinarUi, publicarUi } from '@/lib/uiChannel';
 
 export type { ThemeMode, ScheduleSettings, ThemeState } from './themeSettings';
 export { isInDarkModeSchedule } from './themeSettings';
@@ -115,6 +116,33 @@ export function useTheme() {
   useEffect(() => {
     salvarThemeState(themeState);
   }, [themeState]);
+
+  // Item 509 (UX-157): trocar o tema numa aba troca nas outras.
+  const temaAtualRef = useRef<ThemeState>(themeState);
+  useEffect(() => {
+    temaAtualRef.current = themeState;
+  }, [themeState]);
+  const primeiraRenderizacaoRef = useRef(true);
+  const origemRemotaRef = useRef(false);
+
+  useEffect(() => {
+    if (primeiraRenderizacaoRef.current) {
+      primeiraRenderizacaoRef.current = false;
+      return;
+    }
+    if (origemRemotaRef.current) {
+      origemRemotaRef.current = false;
+      return;
+    }
+    publicarUi({ tipo: 'tema-alterado', state: themeState });
+  }, [themeState]);
+
+  useEffect(() => assinarUi((evento) => {
+    if (evento.tipo !== 'tema-alterado') return;
+    if (mesmoTema(temaAtualRef.current, evento.state)) return;
+    origemRemotaRef.current = true;
+    aplicarMudanca(() => evento.state);
+  }), [aplicarMudanca]);
 
   const hidratado = Boolean(user?.id) && !preferenciasCarregando;
 

@@ -281,3 +281,42 @@ describe('useRecentOrders — página inválida na URL (etapa 268)', () => {
     }
   );
 });
+
+
+describe('polling de pedidos virou fallback (item 255)', () => {
+  it('useRecentOrders e useOrderStats consultam a cada 5 min, nao a cada 30 s', async () => {
+    const qc = new QueryClient({
+      defaultOptions: { queries: { retry: false, gcTime: 0 } },
+    });
+    const wrapper = ({ children }: { children: React.ReactNode }) =>
+      createElement(QueryClientProvider, { client: qc }, children);
+
+    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() =>
+      chainable({ data: [], count: 0, error: null })
+    );
+
+    const { useRecentOrders, useOrderStats, PEDIDOS_FALLBACK_MS } = await import('../useRecentOrders');
+    expect(PEDIDOS_FALLBACK_MS).toBe(5 * 60_000);
+
+    renderHook(
+      () => {
+        useRecentOrders(1);
+        useOrderStats('ALL');
+      },
+      { wrapper },
+    );
+
+    await vi.waitFor(() => {
+      const temLista = qc.getQueryCache().findAll({ queryKey: ['recent-orders'] }).length > 0;
+      const temStats = qc.getQueryCache().findAll({ queryKey: ['order-stats'] }).length > 0;
+      expect(temLista && temStats).toBe(true);
+    });
+
+    const intervalos = qc
+      .getQueryCache()
+      .getAll()
+      .map((q) => (q.options as { refetchInterval?: number | false }).refetchInterval);
+    expect(intervalos).toContain(PEDIDOS_FALLBACK_MS);
+    expect(intervalos).not.toContain(30_000);
+  });
+});

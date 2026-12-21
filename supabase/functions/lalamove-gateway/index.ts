@@ -1,7 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { recordQueryTelemetry } from "../_shared/queryTelemetry.ts";
 import { corsFor } from "../_shared/cors.ts";
-import { isUnsupported, routeAction, translateParams } from './route.ts';
+import { isUnsupported, localBodyFor, routeAction, translateParams } from './route.ts';
 import {
   errorResponse,
   parseJsonBody,
@@ -24,6 +24,17 @@ import { contractSchemaResponse } from "../_shared/describe.ts";
  *  - injeta as chaves a partir de secrets do backend;
  *  - propaga um `x-request-id` para correlação ponta a ponta.
  */
+
+/**
+ * Item 698 (AI-12.1-reqid): UUID de correlacao aceito do front. Qualquer coisa
+ * fora do formato UUID e descartada para nao injetar texto livre nos logs nem
+ * no header devolvido ao cliente.
+ */
+function acceptRequestId(raw: string | null | undefined): string | undefined {
+  if (!raw) return undefined;
+  const v = raw.trim();
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v) ? v : undefined;
+}
 
 type Target = 'unified' | 'uapi';
 
@@ -180,7 +191,8 @@ Deno.serve(async (req) => {
     return new Response('ok', { headers: corsFor(req) });
   }
 
-  const requestId = req.headers.get('x-request-id') ?? crypto.randomUUID();
+  // Item 698 (AI-12.1-reqid): so aceita UUID do cliente; texto livre vira UUID novo.
+  const requestId = acceptRequestId(req.headers.get('x-request-id')) ?? crypto.randomUUID();
 
   try {
     // ── 1. Autenticação obrigatória ────────────────────────────────────────
@@ -264,17 +276,10 @@ Deno.serve(async (req) => {
       forwardHeaders = { Authorization: authHeader };
 
       // A edge lê `action` da query e o resto do payload do JSON. A paginação
-      // chega como `page`/`size` na query (contrato do cliente), mas a UAPI
-      // pagina por `page_no`/`page_size` no corpo — sem esta tradução a edge
-      // assume a página 1 e "Próxima" devolve a mesma lista de novo.
-      const page = Number((payload.params ?? {}).page);
-      const size = Number((payload.params ?? {}).size);
-      if (Number.isFinite(page) || Number.isFinite(size)) {
-        localBody = {
-          ...(Number.isFinite(page) && page > 0 ? { page_no: page } : {}),
-          ...(Number.isFinite(size) && size > 0 ? { page_size: size } : {}),
-        };
-      }
+      // chega na query (contrato do cliente) e é traduzida para o corpo que a
+      // edge entende: `limit`/`last_id` em `list-orders` (cursor), e
+      // `page_no`/`page_size` nas demais ações da UAPI.
+      localBody = localBodyFor(routed.action, payload.params ?? {});
     }
 
     const requestBody =

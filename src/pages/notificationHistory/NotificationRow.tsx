@@ -35,7 +35,7 @@ export function NotificationRow({ notification }: { notification: NotificationSe
           </div>
         </TableCell>
         <TableCell>
-          <div className="max-w-[200px] truncate text-sm">{notification.recipient}</div>
+          <div className="max-w-[200px] truncate text-sm" title={notification.recipient}>{notification.recipient}</div>
         </TableCell>
         <TableCell>
           <TooltipProvider>
@@ -74,7 +74,7 @@ export function NotificationRow({ notification }: { notification: NotificationSe
         <TableCell>
           {notification.retry_count && notification.retry_count > 0 ? (
             <Badge variant="outline" className="gap-1 text-xs">
-              <RefreshCw className="w-3 h-3" />
+              <RefreshCw aria-hidden="true" className="w-3 h-3" />
               {notification.retry_count}
             </Badge>
           ) : null}
@@ -143,7 +143,7 @@ export function NotificationRow({ notification }: { notification: NotificationSe
             {notification.error_message && (
               <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/30">
                 <p className="text-sm font-medium text-destructive flex items-center gap-1.5">
-                  <AlertTriangle className="w-4 h-4" />
+                  <AlertTriangle aria-hidden="true" className="w-4 h-4" />
                   Erro
                 </p>
                 <p className="mt-1 text-sm text-destructive/80">{notification.error_message}</p>

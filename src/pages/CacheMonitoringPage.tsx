@@ -5,9 +5,11 @@ import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Progress } from '@/components/ui/progress';
 import { QueryState } from '@/components/ui/query-state';
-import { useCacheStats, useCacheViews, useRefreshCache, CacheView } from '@/hooks/useCacheViews';
+import { useCacheStats, useCacheViews, useRefreshCache, useAutoRefreshCache, CacheView } from '@/hooks/useCacheViews';
 import { useCachedStats, useDashboardSummary, useTopDrivers } from '@/hooks/useCachedStats';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
 import { useState } from 'react';
 import { usePermissions } from '@/hooks/usePermissions';
 import { CacheRefreshHistoryCard } from './cacheMonitoring/CacheRefreshHistoryCard';
@@ -73,6 +75,10 @@ export function CacheMonitoringPage() {
   const { data: cachedData } = useCachedStats();
   const summary = useDashboardSummary();
   const refreshCache = useRefreshCache();
+  // Atualização automática das views velhas (ex.: dashboard deixado aberto o dia
+  // inteiro). Desligada por padrão: o admin liga aqui e o timer respeita a escolha.
+  const [autoAtualizar, setAutoAtualizar] = useState(false);
+  useAutoRefreshCache(30, autoAtualizar);
   // Ranking do card "Motoristas no Cache": a metrica e escolhida aqui e resolvida
   // no banco (`useTopDrivers`), entao trocar de metrica nao recarrega a pagina.
   const [metricaTop, setMetricaTop] = useState<MetricaTop>('total_deliveries');
@@ -116,10 +122,22 @@ export function CacheMonitoringPage() {
           <h2 className="text-3xl font-bold text-foreground mb-1">Monitoramento de Cache</h2>
           <p className="text-sm text-muted-foreground">Status em tempo real das tabelas monitoradas</p>
         </div>
-        <Button onClick={handleRefreshAll} disabled={refreshCache.isPending} className="gap-2">
-          <RefreshCw className={cn("h-4 w-4", refreshCache.isPending && "animate-spin")} />
-          Atualizar Tudo
-        </Button>
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <Switch
+              id="cache-auto-refresh"
+              checked={autoAtualizar}
+              onCheckedChange={setAutoAtualizar}
+            />
+            <Label htmlFor="cache-auto-refresh" className="text-sm text-muted-foreground cursor-pointer">
+              Atualização automática (30 min)
+            </Label>
+          </div>
+          <Button onClick={handleRefreshAll} disabled={refreshCache.isPending} className="gap-2">
+            <RefreshCw aria-hidden="true" className={cn("h-4 w-4", refreshCache.isPending && "animate-spin")} />
+            Atualizar Tudo
+          </Button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -131,7 +149,7 @@ export function CacheMonitoringPage() {
                 <p className="text-3xl font-bold text-foreground">{totalViews}</p>
               </div>
               <div className="h-12 w-12 rounded-full bg-primary/20 flex items-center justify-center">
-                <Database className="h-6 w-6 text-primary" />
+                <Database aria-hidden="true" className="h-6 w-6 text-primary" />
               </div>
             </div>
           </CardContent>
@@ -145,7 +163,7 @@ export function CacheMonitoringPage() {
                 <p className="text-3xl font-bold text-success">{healthyViews}</p>
               </div>
               <div className="h-12 w-12 rounded-full bg-success/20 flex items-center justify-center">
-                <CheckCircle2 className="h-6 w-6 text-success" />
+                <CheckCircle2 aria-hidden="true" className="h-6 w-6 text-success" />
               </div>
             </div>
           </CardContent>
@@ -159,7 +177,7 @@ export function CacheMonitoringPage() {
                 <p className="text-3xl font-bold text-warning">{staleViews}</p>
               </div>
               <div className="h-12 w-12 rounded-full bg-warning/20 flex items-center justify-center">
-                <Clock className="h-6 w-6 text-warning" />
+                <Clock aria-hidden="true" className="h-6 w-6 text-warning" />
               </div>
             </div>
           </CardContent>
@@ -173,7 +191,7 @@ export function CacheMonitoringPage() {
                 <p className="text-3xl font-bold text-destructive">{failedViews}</p>
               </div>
               <div className="h-12 w-12 rounded-full bg-destructive/20 flex items-center justify-center">
-                <AlertTriangle className="h-6 w-6 text-destructive" />
+                <AlertTriangle aria-hidden="true" className="h-6 w-6 text-destructive" />
               </div>
             </div>
           </CardContent>
@@ -182,7 +200,7 @@ export function CacheMonitoringPage() {
 
       {(staleViews > 0 || failedViews > 0) && (
         <Alert variant={failedViews > 0 ? 'destructive' : 'default'}>
-          <AlertCircle className="h-4 w-4" />
+          <AlertCircle aria-hidden="true" className="h-4 w-4" />
           <AlertTitle>
             {failedViews > 0
               ? `${failedViews} tabela(s) com falha na última atualização`
@@ -266,7 +284,7 @@ export function CacheMonitoringPage() {
                       </span>
                     </div>
                     <Button variant="outline" size="sm" className="w-full mt-2" onClick={() => handleRefreshTable(view.view_name)} disabled={refreshCache.isPending}>
-                      {refreshCache.isPending ? <Loader2 className="h-3 w-3 mr-2 animate-spin" /> : <RefreshCw className="h-3 w-3 mr-2" />}
+                      {refreshCache.isPending ? <Loader2 aria-hidden="true" className="h-3 w-3 mr-2 animate-spin" /> : <RefreshCw aria-hidden="true" className="h-3 w-3 mr-2" />}
                       Atualizar
                     </Button>
                   </div>
@@ -351,21 +369,21 @@ export function CacheMonitoringPage() {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Activity className="h-4 w-4 text-muted-foreground" />
+                  <Activity aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
                   <span className="text-sm">Motoristas com entregas no cache</span>
                 </div>
                 <span className="text-sm font-medium">{summary.activeDrivers}</span>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <TrendingUp className="h-4 w-4 text-muted-foreground" />
+                  <TrendingUp aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
                   <span className="text-sm">Pedidos (7d)</span>
                 </div>
                 <span className="text-sm font-medium">{summary.totalOrders}</span>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
+                  <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
                   <span className="text-sm">Taxa de Conclusão</span>
                 </div>
                 <span className="text-sm font-medium">

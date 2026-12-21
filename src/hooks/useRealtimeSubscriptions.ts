@@ -437,6 +437,47 @@ export function useSLAMetricsRealtime(onUpdate: () => void) {
 /**
  * Hook for Live Map tracking updates
  */
+/**
+ * Item 255: pedidos e contagens da tela de pedidos atualizam em tempo real
+ * pela tabela `lalamove_orders` (esta na publication `supabase_realtime`).
+ * As consultas `['orders']`, `['recent-orders']` e `['order-stats']` sao
+ * invalidadas a cada INSERT/UPDATE/DELETE — o polling de 30 s virou rede de
+ * seguranca de 5 min (`PEDIDOS_FALLBACK_MS` em useRecentOrders).
+ */
+export function useOrdersRealtime(enabled = true) {
+  const queryClient = useQueryClient();
+
+  useEffect(() => {
+    if (!enabled) return;
+
+    const channel = supabase
+      .channel(uniqueTopic('orders-recentes'))
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'lalamove_orders' },
+        () => {
+          void queryClient.invalidateQueries({ queryKey: qk.orders.all() });
+          void queryClient.invalidateQueries({ queryKey: qk.recentOrders.all() });
+          void queryClient.invalidateQueries({ queryKey: qk.orderStats.all() });
+        }
+      );
+
+    let disposed = false;
+    const subscriptionTimer = window.setTimeout(() => {
+      if (disposed) return;
+      channel.subscribe((status) => {
+        if (import.meta.env.DEV) logger.log('[OrdersRealtime] Subscription status:', status);
+      });
+    }, REALTIME_SUBSCRIBE_DELAY_MS);
+
+    return () => {
+      disposed = true;
+      window.clearTimeout(subscriptionTimer);
+      supabase.removeChannel(channel);
+    };
+  }, [enabled, queryClient]);
+}
+
 export function useLiveMapRealtime(onUpdate: (payload: RealtimePostgresChangesPayload<Record<string, unknown>>) => void) {
   useEffect(() => {
     if (import.meta.env.DEV) logger.log('[LiveMapRealtime] Setting up tracking subscription...');

@@ -13,8 +13,8 @@
  * `security.ts`, `payload.ts` e `ledger.ts`; aqui fica so o cabeamento HTTP.
  */
 
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { logger } from "../_shared/logger.ts";
 import { DEFAULT_VERSION, jsonResponse } from "../_shared/contract.ts";
@@ -24,10 +24,19 @@ import { applyCallback, type LedgerClient } from "./ledger.ts";
 
 const JSON_HEADERS = { ...corsHeaders, "Content-Type": "application/json" };
 
+/**
+ * Etapa 18: versão do contrato do callback no header `X-Api-Version`.
+ * Callback de terceiro pode omitir o header — ausente equivale a esta versão,
+ * que é a mesma declarada em `info.version` de `docs/integracoes/zapp-messaging-api.yaml`.
+ */
+export const API_VERSION = 1;
+
 function json(body: unknown, status = 200): Response {
   // Etapa 35: o 200 também leva `x-contract-version`. Callback de terceiro não
   // manda header de versão, então sai a default (v1).
-  return jsonResponse(body, status, JSON_HEADERS, DEFAULT_VERSION);
+  const response = jsonResponse(body, status, JSON_HEADERS, DEFAULT_VERSION);
+  response.headers.set("X-Api-Version", String(API_VERSION));
+  return response;
 }
 
 serve(async (req: Request): Promise<Response> => {

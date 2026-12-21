@@ -36,6 +36,16 @@ export const SEM_CONTRATO_POR_DESENHO = new Map([
   ["telemetry-csp-report", "recebe apenas relatorio CSP do navegador"],
   // Webhook de terceiro com corpo livre; autentica por assinatura.
   ["zapp-callback", "webhook de terceiro, corpo opaco validado por assinatura"],
+  // Recebedor da malha de eventos (kit promo-tarefas vendorizado). O corpo JA tem
+  // contrato, so nao e o desta casa: o envelope e conferido pelo kit contra os
+  // contratos publicados do ecossistema (contratos/eventos/<tipo>/v1.json, modo
+  // PROMO_EVENTOS_CONTRATO=exigir) e a autenticacao e HMAC sobre os BYTES CRUS.
+  // A camada _shared/contract.ts nao cabe aqui por tres razoes: ela resolve a
+  // versao em `x-contract-version`, que o despachante dos outros sistemas nunca
+  // manda; o default dela e `v1`, que esta em DEPRECATED_VERSIONS, entao todo
+  // evento da malha nasceria marcado como obsoleto; e o index.ts e copia literal
+  // do kit, conferida por scripts/check-promo-tarefas.mjs, que reprova se editado.
+  ["eventos-inbox", "recebedor da malha: contrato e do ecossistema (contratos/eventos/*), assinatura HMAC sobre bytes crus"],
   // Retorno de OAuth: o portal manda `code`/`state`/`error` na QUERY, nunca corpo.
   ["bitrix24-oauth-callback", "retorno de OAuth do Bitrix, parametros so na query"],
   // Cron/acao autenticada por JWT: nenhuma le `req.json`/`req.text`.

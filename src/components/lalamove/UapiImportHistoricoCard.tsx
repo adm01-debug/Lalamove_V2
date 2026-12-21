@@ -57,7 +57,7 @@ export function UapiImportHistoricoCard() {
     <Card>
       <CardHeader>
         <CardTitle className="text-base flex items-center gap-2">
-          <History className="h-4 w-4" />
+          <History aria-hidden="true" className="h-4 w-4" />
           Importar histórico de pedidos
         </CardTitle>
         <CardDescription>
@@ -71,11 +71,11 @@ export function UapiImportHistoricoCard() {
             <span className="text-muted-foreground">Lendo progresso…</span>
           ) : cursor?.concluido ? (
             <Badge variant="secondary" className="gap-1">
-              <CheckCircle2 className="h-3 w-3" /> Histórico completo
+              <CheckCircle2 aria-hidden="true" className="h-3 w-3" /> Histórico completo
             </Badge>
           ) : cursor?.last_id ? (
             <Badge variant="outline" className="gap-1">
-              <AlertTriangle className="h-3 w-3" /> Em andamento
+              <AlertTriangle aria-hidden="true" className="h-3 w-3" /> Em andamento
             </Badge>
           ) : (
             <Badge variant="outline">Nunca importado</Badge>
@@ -110,7 +110,7 @@ export function UapiImportHistoricoCard() {
             />
           </div>
           <Button onClick={handleImportar} disabled={importar.isPending || !paginasValidas}>
-            <Download className="mr-2 h-4 w-4" />
+            <Download aria-hidden="true" className="mr-2 h-4 w-4" />
             {importar.isPending ? 'Importando…' : 'Importar agora'}
           </Button>
         </div>
@@ -123,11 +123,11 @@ export function UapiImportHistoricoCard() {
             <div className="flex items-center gap-2 font-medium">
               {resultado.concluido ? (
                 <>
-                  <CheckCircle2 className="h-4 w-4 text-green-600" /> Histórico completo
+                  <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-green-600" /> Histórico completo
                 </>
               ) : (
                 <>
-                  <History className="h-4 w-4" /> Rodada parcial — rode novamente para continuar
+                  <History aria-hidden="true" className="h-4 w-4" /> Rodada parcial — rode novamente para continuar
                 </>
               )}
             </div>

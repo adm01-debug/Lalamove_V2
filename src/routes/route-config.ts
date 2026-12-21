@@ -1,3 +1,5 @@
+import type React from 'react';
+import { matchPath } from 'react-router-dom';
 import { menuCategories } from '@/components/layout/sidebar-config';
 import type { AppRole } from '@/lib/roles';
 
@@ -19,11 +21,20 @@ export interface RouteConfig {
   path: string;
   label: string;
   description: string;
+  /** Texto de apoio do cabecalho da tela (PageHeader). */
+  subtitle?: string;
   section: string;
   /** Rota acima na hierarquia; alimenta o breadcrumb (UX-041). */
   parent?: string;
   requiredRole?: AppRole;
   menu: boolean;
+  /** Icone do item de menu; usado tambem no atalho rapido derivado (item 617). */
+  icon?: React.ElementType;
+  /**
+   * Item 617: pai apenas para o atalho rapido do breadcrumb (irma de negocio em
+   * outra secao). Nao mexe na trilha nem no Voltar.
+   */
+  acoesDePai?: string;
 }
 
 const DESCRICOES: Record<string, string> = {
@@ -63,12 +74,106 @@ const DESCRICOES: Record<string, string> = {
 };
 
 /**
+ * Item 604: titulo e subtitulo exibidos no cabecalho da pagina. Eram uma tabela
+ * paralela (`pageConfig`) dentro do AppLayout, que divergia do rotulo do menu ao
+ * renomear uma tela. Agora vivem aqui, no mesmo registro que alimenta menu,
+ * breadcrumb e busca: onde nao ha entrada propria, o titulo e o `label`.
+ */
+const TITULOS_DA_PAGINA: Record<string, string> = {
+  '/alert-configurations': 'Configurações de Alertas',
+  '/cache-monitoring': 'Monitoramento de Cache',
+  '/contacts': 'Contatos salvos',
+  '/delivery-metrics': 'Métricas de Entrega',
+  '/lalamove-quota': 'Quota Lalamove',
+  '/notification-history': 'Histórico de Notificações',
+  '/profile': 'Meu Perfil',
+};
+
+/** Item 617: texto de cada atalho rapido (o `label` da rota e curto demais). */
+export const ROTULOS_DE_ACAO_RAPIDA: Record<string, string> = {
+  '/approvals': 'Aprovações Pendentes',
+  '/evaluations': 'Avaliações',
+  '/live-map': 'Mapa ao Vivo',
+  '/delivery-metrics': 'Métricas',
+  '/alert-configurations': 'Configurar Alertas',
+  '/notification-history': 'Histórico',
+  '/drivers': 'Motoristas',
+  '/risk-rules': 'Regras de Risco',
+  '/incidents': 'Incidentes',
+};
+
+/** Item 617: quantos atalhos a trilha mostra no maximo. */
+export const MAX_ACOES_RAPIDAS = 2;
+
+/**
+ * Item 617: atalhos rapidos derivados das rotas irmas no route-config. Sao as
+ * telas cujo pai (de trilha ou de atalho) e a tela atual, mais as que dividem o
+ * mesmo pai de atalho; no maximo `MAX_ACOES_RAPIDAS`. Antes era um record
+ * escrito a mao que ficava desatualizado quando uma tela saia do menu.
+ */
+export function acoesRapidasDePath(pathname: string): RouteConfig[] {
+  const path = ALIASES_DE_ROTA[pathname] ?? pathname;
+  const rota = rotaPorPath(path);
+  if (!rota) return [];
+  const paiDoAtalho = (r: RouteConfig) => r.acoesDePai ?? r.parent;
+  const grupo = paiDoAtalho(rota);
+  const ordenar = (lista: RouteConfig[]) =>
+    [...lista].sort((a, b) => {
+      const ia = Object.keys(ROTULOS_DE_ACAO_RAPIDA).indexOf(a.path);
+      const ib = Object.keys(ROTULOS_DE_ACAO_RAPIDA).indexOf(b.path);
+      const oa = ia === -1 ? Number.MAX_SAFE_INTEGER : ia;
+      const ob = ib === -1 ? Number.MAX_SAFE_INTEGER : ib;
+      return oa - ob || a.path.localeCompare(b.path);
+    });
+  const filhas = ordenar(routeConfig.filter((outra) => outra.path !== path && paiDoAtalho(outra) === path));
+  const irmas = ordenar(
+    routeConfig.filter((outra) => {
+      if (outra.path === path) return false;
+      const pai = paiDoAtalho(outra);
+      return grupo !== undefined && pai === grupo && pai !== path;
+    }),
+  );
+  return [...filhas, ...irmas].slice(0, MAX_ACOES_RAPIDAS);
+}
+
+const SUBTITULOS_DA_PAGINA: Record<string, string> = {
+  '/': 'Visão geral do sistema',
+  '/orders': 'Gerencie entregas Lalamove',
+  '/drivers': 'Avaliação e screening',
+  '/approvals': 'Fila de aprovação manual',
+  '/incidents': 'Gestão de ocorrências',
+  '/metrics': 'Dashboard de performance',
+  '/live-map': 'Rastreamento em tempo real',
+  '/alerts': 'Central de notificações',
+  '/reports': 'Análises e métricas',
+  '/heatmap': 'Regiões com maior volume',
+  '/sla': 'Métricas de performance em tempo real',
+  '/risk-rules': 'Configure o cálculo de score',
+  '/webhooks': 'Eventos recebidos do Lalamove',
+  '/bitrix24': 'Integração com CRM',
+  '/settings': 'Preferências do sistema',
+  '/profile': 'Informações da sua conta',
+  '/delivery-metrics': 'Análise detalhada de performance',
+  '/evaluations': 'Histórico de avaliações de motoristas',
+  '/alert-configurations': 'Canais e templates de notificação',
+  '/system-health': 'Monitoramento de serviços',
+  '/cache-monitoring': 'Performance e estatísticas',
+  '/job-queue': 'Tarefas em processamento',
+  '/notification-history': 'Registro de alertas enviados',
+  '/contacts': 'Busca, edição e exclusão de contatos',
+  '/lalamove-quota': 'Painel de rate limit',
+  '/lalamove-operacoes': 'Histórico, extratos, cupons e frota',
+};
+
+/**
  * UX-019: rotas que só existem por compatibilidade e redirecionam para a
  * canônica (`App.tsx` usa `<Navigate replace>`). Recentes, favoritos e
  * prefetch gravam a canônica, para o menu não ter a mesma tela duas vezes.
  */
 export const ALIASES_DE_ROTA: Record<string, string> = {
   '/dashboard': '/',
+  // item 50: `/map` e o link legado do mapa; a tela mora em `/live-map`.
+  '/map': '/live-map',
 };
 
 /** Telas internas com rota em `App.tsx` que nao aparecem no menu lateral. */
@@ -78,11 +183,50 @@ const ROTAS_FORA_DO_MENU: RouteConfig[] = [
 ];
 
 /**
- * O menu rotula `/dashboard` de "Dashboard (alias)" para nao duplicar com `/`
- * na lateral. Fora da lateral esse sufixo e ruido.
+ * `/dashboard` e alias de `/` (redireciona) e nao aparece na lateral: fora dela
+ * o rotulo nao carrega sufixo de menu.
  */
 const ROTULOS_SEM_SUFIXO_DE_MENU: Record<string, string> = {
   '/dashboard': 'Dashboard',
+};
+
+/**
+ * Item 239: a tabela manual de titulos que vivia no AppLayout (`pageConfig`)
+ * veio para ca, para o nome de cada tela ficar no mesmo arquivo do mapa de
+ * rotas. `title` vence o rotulo do menu (o menu usa rotulos de apresentacao,
+ * como `Perfil`, que nao servem de titulo de pagina) e `subtitle` alimenta o
+ * PageHeader; os dois tambem servem de padrao para as rotas sem entrada aqui.
+ */
+export const TITULOS_DE_PAGINA: Record<string, { title: string; subtitle: string }> = {
+  '/': { title: 'Dashboard', subtitle: 'Visão geral do sistema' },
+  '/dashboard': { title: 'Dashboard', subtitle: 'Visão geral do sistema' },
+  '/orders': { title: 'Pedidos', subtitle: 'Gerencie entregas Lalamove' },
+  '/drivers': { title: 'Motoristas', subtitle: 'Avaliação e screening' },
+  '/approvals': { title: 'Aprovações', subtitle: 'Fila de aprovação manual' },
+  '/incidents': { title: 'Incidentes', subtitle: 'Gestão de ocorrências' },
+  '/metrics': { title: 'Métricas', subtitle: 'Dashboard de performance' },
+  '/live-map': { title: 'Mapa ao Vivo', subtitle: 'Rastreamento em tempo real' },
+  '/alerts': { title: 'Alertas', subtitle: 'Central de notificações' },
+  '/reports': { title: 'Relatórios', subtitle: 'Análises e métricas' },
+  '/heatmap': { title: 'Mapa de Calor', subtitle: 'Regiões com maior volume' },
+  '/sla': { title: 'Dashboard SLA', subtitle: 'Métricas de performance em tempo real' },
+  '/risk-rules': { title: 'Regras de Risco', subtitle: 'Configure o cálculo de score' },
+  '/webhooks': { title: 'Webhooks', subtitle: 'Eventos recebidos do Lalamove' },
+  '/bitrix24': { title: 'Bitrix24', subtitle: 'Integração com CRM' },
+  '/settings': { title: 'Configurações', subtitle: 'Preferências do sistema' },
+  '/profile': { title: 'Meu Perfil', subtitle: 'Informações da sua conta' },
+  '/delivery-metrics': { title: 'Métricas de Entrega', subtitle: 'Análise detalhada de performance' },
+  '/evaluations': { title: 'Avaliações', subtitle: 'Histórico de avaliações de motoristas' },
+  '/alert-configurations': { title: 'Configurações de Alertas', subtitle: 'Canais e templates de notificação' },
+  '/system-health': { title: 'Saúde do Sistema', subtitle: 'Monitoramento de serviços' },
+  '/system-health-expanded': { title: 'Saúde Detalhada', subtitle: 'Métricas detalhadas dos serviços' },
+  '/cache-status': { title: 'Status do Cache', subtitle: 'Origem e validade dos dados em cache' },
+  '/cache-monitoring': { title: 'Monitoramento de Cache', subtitle: 'Performance e estatísticas' },
+  '/job-queue': { title: 'Fila de Jobs', subtitle: 'Tarefas em processamento' },
+  '/notification-history': { title: 'Histórico de Notificações', subtitle: 'Registro de alertas enviados' },
+  '/contacts': { title: 'Contatos salvos', subtitle: 'Busca, edição e exclusão de contatos' },
+  '/lalamove-quota': { title: 'Quota Lalamove', subtitle: 'Painel de rate limit' },
+  '/lalamove-operacoes': { title: 'Operações Lalamove', subtitle: 'Histórico, extratos, cupons e frota' },
 };
 
 export function segmentoDePath(path: string): string {
@@ -101,18 +245,44 @@ function paiDoPath(path: string): string | undefined {
  */
 const PAIS_FORA_DO_PREFIXO: Record<string, string> = {
   '/alert-configurations': '/alerts',
+  // UX-016 (item 460): telas de URL plana que pertencem a uma tela-mae. Sem o
+  // pai declarado o Voltar e a trilha caem na rota anterior em vez de subir.
+  '/notification-history': '/alerts',
+  '/delivery-metrics': '/metrics',
+  '/risk-rules': '/approvals',
+  '/password-reset-approvals': '/profile',
+  '/lalamove-quota': '/lalamove-operacoes',
+};
+
+/**
+ * Item 617: irmao de negocio que mora em outra secao (`/drivers` e resolvido em
+ * Operacoes). So o atalho rapido le este mapa; a trilha de `/drivers` e
+ * `/orders` continua parando na raiz da secao.
+ */
+const PAIS_DOS_ATALHOS: Record<string, string> = {
+  '/approvals': '/drivers',
+  '/evaluations': '/drivers',
+  '/drivers': '/approvals',
+  '/live-map': '/orders',
+  '/delivery-metrics': '/orders',
 };
 
 export const routeConfig: RouteConfig[] = [
   ...menuCategories.flatMap((categoria) =>
     categoria.items.map((item): RouteConfig => ({
       path: item.path,
-      label: ROTULOS_SEM_SUFIXO_DE_MENU[item.path] ?? item.label,
+      label: TITULOS_DE_PAGINA[item.path]?.title ?? ROTULOS_SEM_SUFIXO_DE_MENU[item.path] ?? item.label,
       description: DESCRICOES[segmentoDePath(item.path)] ?? '',
+      subtitle: TITULOS_DE_PAGINA[item.path]?.subtitle,
       section: categoria.label,
       parent: PAIS_FORA_DO_PREFIXO[item.path] ?? paiDoPath(item.path),
-      requiredRole: item.requiredRole,
+      acoesDePai: PAIS_DOS_ATALHOS[item.path],
+      // Item 465: item sem papel explicito herda o papel da categoria (e o que a
+      // lateral ja aplica). Sem herdar, `/settings` e `/risk-rules` entravam na
+      // config como viewer enquanto o App.tsx exige manager.
+      requiredRole: item.requiredRole ?? categoria.requiredRole,
       menu: true,
+      icon: item.icon,
     })),
   ),
   ...ROTAS_FORA_DO_MENU,
@@ -120,6 +290,46 @@ export const routeConfig: RouteConfig[] = [
 
 export function rotaPorPath(path: string): RouteConfig | undefined {
   return routeConfig.find((rota) => rota.path === path);
+}
+
+export function tituloDaPagina(pathname: string): { title: string; subtitle?: string } {
+  const canonico = ALIASES_DE_ROTA[pathname] ?? pathname;
+  const rota = rotaPorPath(canonico);
+  const title = TITULOS_DA_PAGINA[canonico] ?? rota?.label ?? 'Dashboard';
+  const subtitle = SUBTITULOS_DA_PAGINA[canonico];
+  return subtitle ? { title, subtitle } : { title };
+}
+
+/**
+ * Item 620: a regra de "item de menu ativo" num lugar so. Antes cada menu
+ * decidia do seu jeito — a lateral e o menu mobile usavam `matchPath`, a barra
+ * inferior usava `startsWith`, entao `/cache-status` acendia "Configuracoes" na
+ * barra e nao acendia na lateral.
+ *
+ * So a rota atual acende. Pai declarado (`/alert-configurations` -> `/alerts`)
+ * NAO acende: ele recebe o destaque de ancestral, que e outra coisa (UX-050),
+ * e por isso continua separado em `cadeiaDeAncestrais`. `end` na raiz, para
+ * `/` nao acender todas as telas.
+ */
+export function rotaAtiva(itemPath: string, pathname: string): boolean {
+  if (itemPath === '/' || itemPath === '') return pathname === '/';
+  if (itemPath.startsWith('#')) return false;
+  return pathname === itemPath || matchPath({ path: itemPath, end: false }, pathname) !== null;
+}
+
+/**
+ * Titulo e subtitulo do cabecalho de uma tela: a tabela manual vence, depois o
+ * rotulo da rota no menu e, por fim, o rotulo do menu lateral inteiro (cobre
+ * rota que ainda nao entrou no `routeConfig`).
+ */
+export function tituloDaRota(pathname: string): { title: string; subtitle?: string } {
+  const daTabela = TITULOS_DE_PAGINA[pathname];
+  if (daTabela) return daTabela;
+  const rota = rotaPorPath(pathname);
+  if (rota) return { title: rota.label, subtitle: rota.subtitle || rota.description || undefined };
+  const doMenu = menuCategories.flatMap((c) => c.items).find((item) => item.path === pathname);
+  if (doMenu) return { title: doMenu.label };
+  return { title: 'Dashboard' };
 }
 
 /**
@@ -143,13 +353,29 @@ export function cadeiaDeAncestrais(path: string): string[] {
  * anterior, vai para o inicio. Nunca `navigate(-1)` cego.
  */
 export function destinoDeVoltar(pathname: string, previous: string | null): string {
-  const pai = rotaPorPath(pathname)?.parent;
-  if (pai) return pai;
+  const rota = rotaPorPath(pathname);
+  const pai = rota?.parent;
+  if (pai && pai !== pathname) return pai;
   // UX-034: `previous` guarda a URL inteira para o Voltar devolver os filtros
   // aplicados; a comparacao de "mesma tela" usa so o caminho.
   const caminhoAnterior = previous?.split('?')[0];
   if (previous && caminhoAnterior !== pathname) return previous;
+  // Item 470: tela sem pai, aberta por link direto, volta para a primeira tela
+  // da sua secao no menu (ex.: /incidents -> /approvals) em vez do inicio.
+  const secao = rota?.section ? rotaDaSecao(rota.section) : undefined;
+  if (secao && secao !== pathname) return secao;
   return '/';
+}
+
+/** Primeira tela do menu de cada secao — o "inicio" daquela secao. */
+const ROTA_DA_SECAO: Record<string, string> = Object.fromEntries(
+  menuCategories
+    .filter((categoria) => categoria.items.length > 0)
+    .map((categoria) => [categoria.label, categoria.items[0].path]),
+);
+
+export function rotaDaSecao(section: string): string | undefined {
+  return ROTA_DA_SECAO[section];
 }
 
 /**

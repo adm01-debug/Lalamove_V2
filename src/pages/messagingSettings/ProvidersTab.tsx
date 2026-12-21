@@ -125,7 +125,7 @@ export function ProvidersTab() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <MessageSquare className="h-5 w-5" /> Canal e limites
+            <MessageSquare aria-hidden="true" className="h-5 w-5" /> Canal e limites
           </CardTitle>
           <CardDescription>
             Última alteração: {formatDateTime(row.updated_at)}
@@ -234,7 +234,7 @@ export function ProvidersTab() {
 
           <div className="md:col-span-2 flex flex-wrap items-center gap-3">
             <Button onClick={save} disabled={!dirty || update.isPending}>
-              <Save className="mr-2 h-4 w-4" />
+              <Save aria-hidden="true" className="mr-2 h-4 w-4" />
               {update.isPending ? 'Salvando…' : 'Salvar'}
             </Button>
             <Button variant="outline" onClick={() => setDraft(null)} disabled={!dirty}>
@@ -247,7 +247,7 @@ export function ProvidersTab() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Activity className="h-5 w-5" /> Estado dos canais (24h)
+            <Activity aria-hidden="true" className="h-5 w-5" /> Estado dos canais (24h)
           </CardTitle>
           <CardDescription>
             Sinal real: entregas e falhas registradas no ledger. Sem sonda externa no Zapp.
@@ -290,9 +290,9 @@ export function ProvidersTab() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             {sendBlockers.length === 0 ? (
-              <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+              <CheckCircle2 aria-hidden="true" className="h-5 w-5 text-emerald-600" />
             ) : (
-              <AlertTriangle className="h-5 w-5 text-amber-600" />
+              <AlertTriangle aria-hidden="true" className="h-5 w-5 text-amber-600" />
             )}
             Pré-requisitos para o envio real
           </CardTitle>
@@ -309,7 +309,7 @@ export function ProvidersTab() {
             ) : (
               sendBlockers.map((blocker) => (
                 <li key={blocker} className="flex items-center gap-2 text-amber-700">
-                  <AlertTriangle className="h-4 w-4" /> {blocker}
+                  <AlertTriangle aria-hidden="true" className="h-4 w-4" /> {blocker}
                 </li>
               ))
             )}
@@ -323,7 +323,7 @@ export function ProvidersTab() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <SendHorizonal className="h-5 w-5" /> Teste de envio
+            <SendHorizonal aria-hidden="true" className="h-5 w-5" /> Teste de envio
           </CardTitle>
           <CardDescription>
             Manda uma mensagem real pelo mesmo canal que o motor usa (Zapp quando configurado,
@@ -344,7 +344,7 @@ export function ProvidersTab() {
             onClick={sendTest}
             disabled={send.isPending || testPhone.replace(/\D/g, '').length < 10}
           >
-            <SendHorizonal className="mr-2 h-4 w-4" />
+            <SendHorizonal aria-hidden="true" className="mr-2 h-4 w-4" />
             {send.isPending ? 'Enviando...' : 'Enviar teste'}
           </Button>
         </CardContent>
@@ -357,9 +357,9 @@ export function ProvidersTab() {
               )}
             >
               {send.data.success ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
               ) : (
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
               )}
               <span>{send.data.message}</span>
             </p>

@@ -13,7 +13,7 @@
 //     administrador — trilha de auditoria de quem consultou o quê.
 // ============================================================================
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import {
   errorResponse,

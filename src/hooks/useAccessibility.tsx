@@ -1,5 +1,6 @@
 import { useEffect, useCallback, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { deveAnimarTrocaDeRota } from '@/lib/reducedMotion';
 
 /**
  * Hook para melhorar acessibilidade global da aplicação.
@@ -75,9 +76,14 @@ export function SkipLink() {
     e.preventDefault();
     const alvo = document.getElementById(id);
     if (!alvo) return;
-    alvo.setAttribute('tabindex', '-1');
-    alvo.focus();
-    alvo.scrollIntoView({ behavior: 'smooth' });
+    // Item 493: o alvo da busca e um wrapper; quem recebe foco precisa ser o
+    // botao que abre a busca, senao o teclado cai num container invisivel.
+    const foco =
+      alvo.querySelector<HTMLElement>('button, a, input, [tabindex]:not([tabindex="-1"])') ?? alvo;
+    if (foco === alvo) alvo.setAttribute('tabindex', '-1');
+    foco.focus();
+    // Item 642: rolagem suave so quando o usuario (ou o sistema) nao pediu menos movimento.
+    alvo.scrollIntoView({ behavior: deveAnimarTrocaDeRota() ? 'smooth' : 'auto' });
   };
 
   return (
@@ -85,10 +91,20 @@ export function SkipLink() {
       <a href="#main-content" className="skip-link" onClick={pularPara('main-content')}>
         Pular para o conteúdo principal
       </a>
-      <a href="#primary-nav" className="skip-link" onClick={pularPara('primary-nav')}>
+      {/* Item 493: no mobile a sidebar (md+) e a busca (lg+) nao existem; o link
+          ficaria sem alvo, por isso ele so aparece onde o alvo esta renderizado. */}
+      <a
+        href="#primary-nav"
+        className="skip-link hidden md:inline-flex"
+        onClick={pularPara('primary-nav')}
+      >
         Pular para a navegação
       </a>
-      <a href="#global-search" className="skip-link" onClick={pularPara('global-search')}>
+      <a
+        href="#global-search"
+        className="skip-link hidden lg:inline-flex"
+        onClick={pularPara('global-search')}
+      >
         Pular para a busca
       </a>
     </div>

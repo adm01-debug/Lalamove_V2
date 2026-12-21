@@ -77,11 +77,11 @@ export function FullVariant({
             )}
           >
             {error ? (
-              <AlertTriangle className="w-6 h-6 text-destructive" />
+              <AlertTriangle aria-hidden="true" className="w-6 h-6 text-destructive" />
             ) : isOnline ? (
-              <Wifi className={cn('w-6 h-6', qualityConfig.color)} />
+              <Wifi aria-hidden="true" className={cn('w-6 h-6', qualityConfig.color)} />
             ) : (
-              <WifiOff className="w-6 h-6 text-destructive" />
+              <WifiOff aria-hidden="true" className="w-6 h-6 text-destructive" />
             )}
           </div>
           <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 flex gap-0.5">
@@ -106,7 +106,7 @@ export function FullVariant({
             </span>
             {paused && (
               <Badge variant="secondary" className="text-xs">
-                <Pause className="w-2.5 h-2.5 mr-1" />
+                <Pause aria-hidden="true" className="w-2.5 h-2.5 mr-1" />
                 Pausado
               </Badge>
             )}
@@ -120,7 +120,7 @@ export function FullVariant({
                   animate={{ rotate: 360 }}
                   transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
                 >
-                  <RefreshCw className="w-3 h-3" />
+                  <RefreshCw aria-hidden="true" className="w-3 h-3" />
                 </motion.div>
                 Sincronizando...
               </motion.div>
@@ -128,24 +128,24 @@ export function FullVariant({
           </div>
           <div className="flex items-center gap-3 text-xs text-muted-foreground">
             <div className="flex items-center gap-1">
-              <Clock className="w-3 h-3" />
+              <Clock aria-hidden="true" className="w-3 h-3" />
               <span>Atualizado {timeAgo}</span>
             </div>
             {autoRefreshInterval && (
               <div className="flex items-center gap-1">
-                <Timer className="w-3 h-3" />
+                <Timer aria-hidden="true" className="w-3 h-3" />
                 <span>A cada {autoRefreshInterval}s</span>
               </div>
             )}
             {averageRefreshTime && (
               <div className="flex items-center gap-1">
-                <Zap className="w-3 h-3" />
+                <Zap aria-hidden="true" className="w-3 h-3" />
                 <span>~{averageRefreshTime}ms</span>
               </div>
             )}
             {refreshCount > 0 && (
               <div className="flex items-center gap-1">
-                <TrendingUp className="w-3 h-3" />
+                <TrendingUp aria-hidden="true" className="w-3 h-3" />
                 <span>{refreshCount} syncs</span>
               </div>
             )}
@@ -165,7 +165,7 @@ export function FullVariant({
       <div className="flex items-center gap-2">
         {onPauseToggle && (
           <Button variant="ghost" size="sm" onClick={onPauseToggle} className="gap-1.5">
-            {paused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+            {paused ? <Play aria-hidden="true" className="w-4 h-4" /> : <Pause aria-hidden="true" className="w-4 h-4" />}
             {paused ? 'Retomar' : 'Pausar'}
           </Button>
         )}
@@ -177,7 +177,7 @@ export function FullVariant({
             disabled={isRefreshing}
             className="gap-2"
           >
-            <RefreshCw className={cn('w-4 h-4', isRefreshing && 'animate-spin')} />
+            <RefreshCw aria-hidden="true" className={cn('w-4 h-4', isRefreshing && 'animate-spin')} />
             {isRefreshing ? 'Atualizando...' : error ? 'Tentar novamente' : 'Atualizar'}
           </Button>
         )}
@@ -189,18 +189,18 @@ export function FullVariant({
               aria-label="Configurações de atualização"
               className="h-8 w-8"
             >
-              <Settings className="w-4 h-4" />
+              <Settings aria-hidden="true" className="w-4 h-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>Configurações de sync</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
-              <Timer className="w-4 h-4 mr-2" />
+              <Timer aria-hidden="true" className="w-4 h-4 mr-2" />
               Intervalo: {autoRefreshInterval || 30}s
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Wifi className="w-4 h-4 mr-2" />
+              <Wifi aria-hidden="true" className="w-4 h-4 mr-2" />
               Qualidade: {qualityConfig.label}
             </DropdownMenuItem>
           </DropdownMenuContent>

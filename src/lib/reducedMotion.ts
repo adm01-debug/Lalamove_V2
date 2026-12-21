@@ -11,3 +11,14 @@ export function prefereMenosMovimento(): boolean {
   }
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
+/**
+ * UX-060: `reduced-motion 'on'` em /preferences vence o SO (ver index.css);
+ * a View Transitions so roda quando nem o usuario nem o sistema pediram para
+ * reduzir o movimento.
+ */
+export function deveAnimarTrocaDeRota(): boolean {
+  if (typeof document !== 'undefined' && document.documentElement.dataset.reducedMotion === 'on') {
+    return false;
+  }
+  return !prefereMenosMovimento();
+}

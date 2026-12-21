@@ -4,9 +4,10 @@
 // Rotaciona tokens Bitrix24 que estão próximos de expirar
 // Deve ser chamada periodicamente (ex: a cada hora via cron job externo)
 
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
 import { logger } from '../_shared/logger.ts';
 import {
+  jsonResponse,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -125,14 +126,11 @@ Deno.serve(async (req) => {
 
     if (!tokens || tokens.length === 0) {
       logger.log('[rotate-tokens] No tokens need rotation');
-      return new Response(
-        JSON.stringify({ 
-          success: true, 
-          message: 'No tokens need rotation',
-          rotated: 0 
-        }),
-        { headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse({ 
+        success: true, 
+        message: 'No tokens need rotation',
+        rotated: 0 
+      }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     logger.log(`[rotate-tokens] Found ${tokens.length} tokens to rotate`);
@@ -218,29 +216,20 @@ Deno.serve(async (req) => {
 
     logger.log(`[rotate-tokens] Rotation complete. Success: ${successCount}, Failed: ${failureCount}`);
 
-    return new Response(
-      JSON.stringify({
-        success: failureCount === 0,
-        message: `Rotated ${successCount} tokens, ${failureCount} failed`,
-        rotated: successCount,
-        failed: failureCount,
-        results,
-      }),
-      { headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
+    return jsonResponse({
+      success: failureCount === 0,
+      message: `Rotated ${successCount} tokens, ${failureCount} failed`,
+      rotated: successCount,
+      failed: failureCount,
+      results,
+    }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
 
   } catch (error) {
     logger.error('[rotate-tokens] Fatal error:', error);
     
-    return new Response(
-      JSON.stringify({
-        success: false,
-        error: 'Internal server error',
-      }),
-      { 
-        status: 500,
-        headers: { ...corsFor(req), 'Content-Type': 'application/json' } 
-      }
-    );
+    return jsonResponse({
+      success: false,
+      error: 'Internal server error',
+    }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
   }
 });

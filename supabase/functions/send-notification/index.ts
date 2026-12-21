@@ -1,7 +1,9 @@
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
-import { logger } from "../_shared/logger.ts";
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
+import { comRequestId, logger, requestIdAtual } from "../_shared/logger.ts";
+import { requestIdFrom } from "../_shared/request-id.ts";
 import {
+  jsonResponse,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -26,10 +28,15 @@ import {
   zappChannelFromEnv,
 } from "../_shared/channels/zapp.ts";
 import {
-  resolverColaboradoresParaZapp,
-  type TokenBitrix,
-} from "../_shared/messaging/bitrix-colaboradores.ts";
+  FLAGS_INTEGRACAO,
+  integracaoAtiva,
+  type LeitorFlag,
+} from "../_shared/resilienciaIntegracao.ts";
 import { smsChannelFromEnv } from "../_shared/channels/sms.ts";
+import {
+  loadMessagingSettings,
+  type ReadClient,
+} from "../_shared/messaging/registry.ts";
 import { DEFAULT_TIMEOUT_MS, postRaw } from "../_shared/http.ts";
 import { dispatchSms } from "./sms-dispatch.ts";
 import {
@@ -43,6 +50,10 @@ import {
 } from "../_shared/messaging/router.ts";
 
 import { buildClientMessageId, buildCorrelation } from "./message-id.ts";
+import {
+  comLinkCanonico,
+  linkCanonicoDaNotificacao,
+} from "../_shared/links-canonicos.ts";
 import {
   isWhatsAppGroupJid,
   maskPhone,
@@ -136,7 +147,10 @@ interface NotificationRequest {
   metadata?: Record<string, unknown>;
 }
 
-serve(async (req) => {
+serve((req) => {
+  // AT-14: o request-id vem no header; sem ele, UUID novo para o log nao ficar orfao.
+  const requestId = requestIdFrom(req);
+  return comRequestId(requestId, async () => {
   const contractRes = contractSchemaResponse(req, "send-notification");
   if (contractRes) return contractRes;
   if (req.method === "OPTIONS") {
@@ -148,6 +162,13 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
+    // Etapa 121: o seletor de provedor em `messaging_settings` vale tambem
+    // para o envio direto e para a contingencia imediata, nao so no fallback
+    // do job-worker.
+    const messagingSettings = await loadMessagingSettings(
+      supabase as unknown as ReadClient,
+    );
+    const smsProvider = messagingSettings.smsProvider;
 
     const version = resolveContractVersion(req);
     trackContractUsage("send-notification", version);
@@ -250,15 +271,12 @@ serve(async (req) => {
             `[Notification] Suppressed by dedup: ${dedupKey} (x${claim.occurrence_count})`,
           );
           await recordGeoEventStatus(supabase, metadata, "skipped");
-          return new Response(
-            JSON.stringify({
-              success: true,
-              suppressed: true,
-              dedup_key: dedupKey,
-              occurrence_count: claim.occurrence_count,
-            }),
-            { headers: { ...corsFor(req), "Content-Type": "application/json" } },
-          );
+          return jsonResponse({
+            success: true,
+            suppressed: true,
+            dedup_key: dedupKey,
+            occurrence_count: claim.occurrence_count,
+          }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
         }
       }
     }
@@ -308,6 +326,8 @@ serve(async (req) => {
           metadata: {
             source: "send-notification:quiet_hours",
             deferred_from: new Date().toISOString(),
+            // AT-14: o reenvio noturno mantem o mesmo fio de rastreio do aviso original.
+            ...(requestIdAtual() ? { request_id: requestIdAtual() } : {}),
           },
         });
         // 23505 = já existe reenvio pendente para este alerta (dedup_key) — não é erro.
@@ -322,14 +342,11 @@ serve(async (req) => {
           );
         }
         await recordGeoEventStatus(supabase, metadata, "deferred");
-        return new Response(
-          JSON.stringify({
-            success: true,
-            deferred: true,
-            run_at: runAt.toISOString(),
-          }),
-          { headers: { ...corsFor(req), "Content-Type": "application/json" } },
-        );
+        return jsonResponse({
+          success: true,
+          deferred: true,
+          run_at: runAt.toISOString(),
+        }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
       }
     }
 
@@ -480,6 +497,7 @@ serve(async (req) => {
             order_id ?? undefined,
             driver_id ?? undefined,
             mediaDataUrl,
+            actionLink,
             {
               clientMessageId: buildClientMessageId({
                 orderId: order_id,
@@ -506,6 +524,7 @@ serve(async (req) => {
             effectiveMessage,
             order_id ?? undefined,
             driver_id ?? undefined,
+            actionLink,
           );
           break;
         case "slack":
@@ -516,6 +535,7 @@ serve(async (req) => {
             effectiveMessage,
             order_id ?? undefined,
             driver_id ?? undefined,
+            actionLink,
           );
           break;
         case "sms":
@@ -525,6 +545,8 @@ serve(async (req) => {
             effectiveMessage,
             order_id ?? undefined,
             shareLink,
+            smsProvider,
+            supabase,
           );
           break;
         case "zapp_grupo":
@@ -537,6 +559,7 @@ serve(async (req) => {
             effectiveMessage,
             order_id ?? undefined,
             driver_id ?? undefined,
+            actionLink,
             {
               clientMessageId: buildClientMessageId({
                 orderId: order_id,
@@ -560,6 +583,7 @@ serve(async (req) => {
             message: effectiveMessage,
             order_id: order_id ?? undefined,
             driver_id,
+            action_url: actionLink,
             metadata,
           });
           break;
@@ -578,7 +602,7 @@ serve(async (req) => {
         // Etapa 174: SMS desligado pelo operador nao pode ser cobrado por aqui.
         deveFallbackImediatoSms({
           waErrorCode,
-          smsConfigurado: !!smsChannelFromEnv(),
+          smsConfigurado: !!smsChannelFromEnv(undefined, undefined, smsProvider),
           smsDesligado: isChannelDisabled("sms"),
         })
       ) {
@@ -591,6 +615,8 @@ serve(async (req) => {
           effectiveMessage,
           order_id ?? undefined,
           shareLink,
+          smsProvider,
+          supabase,
         );
         await recordNotificationLog(
           supabase,
@@ -631,12 +657,9 @@ serve(async (req) => {
       );
       // M-029: erro de banco devolvia lista vazia, indistinguivel de "nao ha configuracao".
       // O worker marcava o job COMPLETED. Devolver erro deixa o job ir para FAILED/PENDING.
-      return new Response(
-        JSON.stringify({
-          error: { code: "CONFIG_LOAD_FAILED", message: "Nao foi possivel carregar alert_configurations", fields: [] },
-        }),
-        { status: 500, headers: { ...corsFor(req), "Content-Type": "application/json" } },
-      );
+      return jsonResponse({
+        error: { code: "CONFIG_LOAD_FAILED", message: "Nao foi possivel carregar alert_configurations", fields: [] },
+      }, 500, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
     }
 
     const configRows = (allConfigsForType ?? []) as Array<
@@ -648,6 +671,7 @@ serve(async (req) => {
       email: "notify_email",
       slack: "notify_slack",
       zapp_grupo: "notify_zapp_group",
+      zapp: "notify_zapp_message",
       n8n: "notify_n8n_webhook",
     };
     // A channel is "explicitly disabled" when configs exist for this alert type
@@ -709,15 +733,28 @@ serve(async (req) => {
       ? templateVars.share_link.trim()
       : null;
 
+    // Item 511 (etapa 162): o aviso leva o link canonico do item (pedido,
+    // aprovacao, motorista ou alerta), para o alerta no WhatsApp/e-mail abrir
+    // a tela certa em um clique em vez de cair no painel. Vai como variavel
+    // `{{action_link}}` do template e como linha "Abrir" nos canais.
+    const actionLink = linkCanonicoDaNotificacao({
+      orderId: order_id,
+      driverId: driver_id,
+      alertId: alert_id,
+    });
+    if (actionLink) templateVars.action_link = actionLink;
+
     // Template de nivel de tipo, usado nos destinatarios ad-hoc (metadata.recipients),
     // que nao tem linha de config propria para consultar.
     const typeTemplate = configRows
       .map((c) => c.message_template)
       .find((t): t is string => typeof t === "string" && t.trim() !== "") ??
       null;
+    // Item 511: destinatario ad-hoc sem template recebe o texto do alerta mais o
+    // link canonico; com template, quem decide e `{{action_link}}`.
     const adHocMessage = typeTemplate
       ? renderTemplate(typeTemplate, templateVars)
-      : message;
+      : comLinkCanonico(message, actionLink);
 
     // Ad-hoc recipients supplied by the caller (e.g. the geo-foundation
     // trigger notifying an order's pickup/delivery contact, or
@@ -938,15 +975,12 @@ serve(async (req) => {
         metadata,
         geoDeliveryStatus(results),
       );
-      return new Response(
-        JSON.stringify({
-          success: true,
-          message: "No notification channels configured",
-          results,
-          summary: { sent: successCount, failed: failCount },
-        }),
-        { headers: { ...corsFor(req), "Content-Type": "application/json" } },
-      );
+      return jsonResponse({
+        success: true,
+        message: "No notification channels configured",
+        results,
+        summary: { sent: successCount, failed: failCount },
+      }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
     }
 
     /** Destinos já despachados pelas linhas de `alert_configurations`. */
@@ -962,8 +996,8 @@ serve(async (req) => {
         slack_channels?: string[];
         notify_zapp_group?: boolean;
         zapp_group_jids?: string[];
-        notify_bitrix24_task?: boolean;
-        bitrix24_user_ids?: number[];
+        notify_zapp_message?: boolean;
+        zapp_recipients?: string[];
         notify_n8n_webhook?: boolean;
         n8n_webhook_url?: string;
         escalation_email_addresses?: string[];
@@ -983,6 +1017,11 @@ serve(async (req) => {
         cfg.message_template.trim() !== ""
       ) {
         effectiveMessage = renderTemplate(cfg.message_template, templateVars);
+        // Template que nao cita `{{action_link}}` recebe o link no fim: o aviso
+        // chega acionavel sem o operador reescrever 22 configuracoes.
+        if (!cfg.message_template.includes("action_link")) {
+          effectiveMessage = comLinkCanonico(effectiveMessage, actionLink);
+        }
         const missing = missingTemplateVars(cfg.message_template, templateVars);
         if (missing.length > 0) {
           logger.log(
@@ -1145,56 +1184,17 @@ serve(async (req) => {
         }
       }
 
-      // Bitrix24: colaboradores responsáveis — decisão do dono (14/12/2026): mensagem a
-      // colaborador da Promo Brindes sai pelo WhatsApp do Zapp Web V2, não por
-      // tarefa no Bitrix24. Os IDs de `bitrix24_user_ids` são resolvidos para
-      // telefone (portal + espelho do DP) e o aviso vai pelo canal `whatsapp`,
-      // que já prefere o Zapp (e mantém opt-out, teto de motorista e ledger).
-      const bitrixUserIds = cfg.bitrix24_user_ids ?? [];
-      if (cfg.notify_bitrix24_task && bitrixUserIds.length > 0) {
-        anyAttempted = true;
-
-        const resolucao = await resolverColaboradoresParaZapp({
-          supabase,
-          ids: bitrixUserIds,
-          token: await carregarTokenBitrix(supabase),
-        });
-        if (resolucao.erro) {
-          logger.log(
-            `[Notification] Colaborador sem resolucao no Bitrix (${resolucao.erro}); segue o espelho do DP`,
-          );
-        }
-
-        for (const destino of resolucao.destinos) {
-          await dispatchIfNew("whatsapp", destino.phone, {
-            collaboratorEmail: destino.email,
-          });
-        }
-
-        // `recipient_unmapped`: sem telefone em nenhuma fonte, o motivo fica
-        // explícito no ledger do alerta em vez de silêncio.
-        const semDestino = [
-          ...resolucao.semTelefone.map((c) => c.bitrixUserId),
-          ...resolucao.faltando,
-        ].filter((id, i, lista) => lista.indexOf(id) === i);
-
-        if (semDestino.length > 0) {
-          // Sem telefone em nenhuma fonte o responsável não recebe: a tarefa no
-          // Bitrix24 também não é canal de mensagem (regra do dono, 14/12/2026 —
-          // aviso a colaborador sai pelo WhatsApp do Zapp). A falha fica
-          // registrada no ledger do alerta em vez de silêncio.
-          results.push({ channel: "bitrix24", success: false, error: "recipient_unmapped" });
-          acct(false, "recipient_unmapped");
-          await recordNotificationLog(
-            supabase,
-            alert_id,
-            "bitrix24",
-            semDestino.join(","),
-            false,
-            `recipient_unmapped: ${semDestino.join(",")}`,
-          );
+      // Zapp — contatos diretos (substituto da tarefa do Bitrix24, migration
+      // 20261229000000). O telefone vai pelo mesmo `whatsapp` do despacho, que
+      // prefere o Zapp e mantém opt-out e ledger; o JID `@g.us` vira grupo.
+      const zappRecipients = cfg.zapp_recipients ?? [];
+      if (cfg.notify_zapp_message && zappRecipients.length > 0) {
+        for (const destino of zappRecipients) {
+          const canalDaDirecao = isWhatsAppGroupJid(destino) ? "zapp_grupo" : "whatsapp";
+          await dispatchIfNew(canalDaDirecao, destino);
         }
       }
+
 
       // N8N Webhook
       if (cfg.notify_n8n_webhook && cfg.n8n_webhook_url) {
@@ -1302,27 +1302,26 @@ serve(async (req) => {
 
     await recordGeoEventStatus(supabase, metadata, geoDeliveryStatus(results));
 
-    return new Response(
-      JSON.stringify({
-        success: true,
-        escalation: isEscalation,
-        results,
-        summary: { sent: successCount, failed: failCount },
-      }),
-      { headers: { ...corsFor(req), "Content-Type": "application/json" } },
-    );
+    return jsonResponse({
+      success: true,
+      escalation: isEscalation,
+      results,
+      summary: { sent: successCount, failed: failCount },
+    }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
   } catch (error: unknown) {
     logger.error("Notification Internal Error:", error);
-    return new Response(
-      JSON.stringify({ error: "Internal server error" }),
-      {
-        status: 500,
-        headers: { ...corsFor(req), "Content-Type": "application/json" },
-      },
-    );
+    return jsonResponse({ error: "Internal server error" }, 500, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
   }
+  }).then((resposta) => {
+    const headers = new Headers(resposta.headers);
+    headers.set("x-request-id", requestId);
+    return new Response(resposta.body, {
+      status: resposta.status,
+      statusText: resposta.statusText,
+      headers,
+    });
+  });
 });
-
 // Contrato com o trigger geo (`geo_emit_event`): o evento nasce com
 // `notification_status='queued'` e nada o atualizava — ficava "queued" para
 // sempre, mesmo depois de o send-notification rodar. Fechamos o ciclo aqui,
@@ -1426,6 +1425,30 @@ function maskDestino(raw: string): string {
   return maskPhone(raw) ?? (isWhatsAppGroupJid(raw) ? "grupo" : "numero invalido");
 }
 
+// Item 191: kill-switch do Zapp por feature flag (`integracao_zapp_ativa`).
+// Desligada, o canal Zapp nao e montado e o despacho segue para o Evolution.
+// Leitura em cache de 30s; sem credencial de service role a flag nao e lida
+// e o canal segue ligado (fail-open da parada de emergencia).
+let cacheFlagZapp: { valor: boolean; expiraEm: number } | null = null;
+
+async function zappIntegracaoAtiva(): Promise<boolean> {
+  const agora = Date.now();
+  if (cacheFlagZapp && agora < cacheFlagZapp.expiraEm) return cacheFlagZapp.valor;
+  let valor = true;
+  const url = Deno.env.get("SUPABASE_URL");
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (url && key) {
+    try {
+      const leitor = createClient(url, key) as unknown as LeitorFlag;
+      valor = await integracaoAtiva(leitor, FLAGS_INTEGRACAO.zapp);
+    } catch {
+      valor = true;
+    }
+  }
+  cacheFlagZapp = { valor, expiraEm: agora + 30_000 };
+  return valor;
+}
+
 async function sendWhatsApp(
   number: string,
   severity: string,
@@ -1434,6 +1457,7 @@ async function sendWhatsApp(
   orderId?: string,
   driverId?: string,
   mediaDataUrl?: string | null,
+  actionLink?: string | null,
   options?: SendOptions,
   fetchImpl: typeof fetch = fetch,
 ): Promise<{ success: boolean; error?: string }> {
@@ -1445,12 +1469,13 @@ async function sendWhatsApp(
   // como canal preferencial quando `ZAPP_API_URL`/`ZAPP_API_KEY` existem. Sem os
   // secrets o factory devolve null e o Evolution continua sendo o caminho —
   // nenhum dos dois configurado é o único caso de falha.
-  const zapp = zappChannelFromEnv();
+  const zapp = (await zappIntegracaoAtiva()) ? zappChannelFromEnv() : null;
   if (zapp) {
     const emoji = getSeverityEmoji(severity);
     const text = `${emoji} *${title}*\n\n${message}\n\n` +
       (orderId ? `📦 *Pedido:* ${orderId}\n` : "") +
       (driverId ? `🚗 *Motorista:* ${driverId}\n` : "") +
+      (actionLink ? `🔗 ${actionLink}\n` : "") +
       `\n⏰ ${new Date().toLocaleString("pt-BR")}`;
     // Etapa 68: com imagem do trajeto o caption leva o texto e o mapa vai anexo;
     // sem `sendMedia` no canal, cai no texto puro.
@@ -1493,6 +1518,7 @@ async function sendWhatsApp(
     const text = `${emoji} *${title}*\n\n${message}\n\n` +
       (orderId ? `📦 *Pedido:* ${orderId}\n` : "") +
       (driverId ? `🚗 *Motorista:* ${driverId}\n` : "") +
+      (actionLink ? `🔗 ${actionLink}\n` : "") +
       `\n⏰ ${new Date().toLocaleString("pt-BR")}`;
 
     // Sem prazo, uma Evolution pendurada trava o laco de destinatarios e os
@@ -1541,9 +1567,10 @@ async function sendZappGroup(
   message: string,
   orderId?: string,
   driverId?: string,
+  actionLink?: string | null,
   options?: SendOptions,
 ): Promise<{ success: boolean; error?: string }> {
-  const zapp = zappChannelFromEnv();
+  const zapp = (await zappIntegracaoAtiva()) ? zappChannelFromEnv() : null;
   if (!zapp || !zapp.sendGroup) {
     logger.log("[ZappGrupo] Zapp API not configured");
     return { success: false, error: "Zapp API not configured" };
@@ -1553,6 +1580,7 @@ async function sendZappGroup(
   const text = `${emoji} *${title}*\n\n${message}\n\n` +
     (orderId ? `📦 *Pedido:* ${orderId}\n` : "") +
     (driverId ? `🚗 *Motorista:* ${driverId}\n` : "") +
+    (actionLink ? `🔗 ${actionLink}\n` : "") +
     `\n⏰ ${new Date().toLocaleString("pt-BR")}`;
 
   // Sem `groupKey` cadastrada a porta roteia pelo JID (`group_jids`), que
@@ -1586,8 +1614,11 @@ async function sendSms(
   message: string,
   orderId?: string | null,
   shareLink?: string | null,
+  providerOverride?: string | null,
+  // So precisa do `rpc`; o tipo cheio do `createClient` nao cabe (schema "public" em `never`).
+  supabase?: { rpc: ReturnType<typeof createClient>["rpc"] },
 ): Promise<{ success: boolean; error?: string }> {
-  const channel = smsChannelFromEnv();
+  const channel = smsChannelFromEnv(undefined, undefined, providerOverride);
   const result = await dispatchSms({
     channel,
     number,
@@ -1602,6 +1633,24 @@ async function sendSms(
         maskPhone(number) ?? "numero invalido"
       } (${result.segments ?? "?"} segmento(s))`,
     );
+    // Consumo do caminho legado: sem isto o SMS de contingencia gasta sem
+    // aparecer no painel de mensageria nem no teto mensal.
+    try {
+      // `rpc` sem tipagem de banco no arquivo: o cast fica na chamada.
+      const { error } = (await supabase?.rpc(
+        "record_messaging_usage",
+        {
+          p_channel: "sms",
+          p_provider: channel?.name ?? null,
+          p_messages: 1,
+          p_segments: result.segments ?? 1,
+          p_cost_cents: 0,
+        } as never,
+      )) ?? { error: null };
+      if (error) logger.error("[SMS] Falha ao registrar consumo:", error);
+    } catch (error) {
+      logger.error("[SMS] Falha ao registrar consumo:", error);
+    }
     return { success: true };
   }
   logger.error(
@@ -1619,6 +1668,7 @@ async function sendEmail(
   message: string,
   orderId?: string,
   driverId?: string,
+  actionLink?: string | null,
   fetchImpl: typeof fetch = fetch,
 ): Promise<{ success: boolean; error?: string }> {
   const resendKey = Deno.env.get("RESEND_API_KEY");
@@ -1667,6 +1717,13 @@ async function sendEmail(
         ? `<p style="color: #6b7280; margin: 4px 0;"><strong>Motorista:</strong> ${escapeHtml(driverId)}</p>`
         : ""
     }
+          ${
+      actionLink
+        ? `<p style="margin: 16px 0 0 0;"><a href="${escapeHtml(actionLink)}" style="display: inline-block; background: ${
+          colorMap[severity] || "#3b82f6"
+        }; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 6px; font-weight: 600;">Abrir no sistema</a></p>`
+        : ""
+    }
           <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 16px 0;" />
           <p style="color: #9ca3af; font-size: 12px; margin: 0;">Enviado em: ${
       new Date().toLocaleString("pt-BR")
@@ -1708,6 +1765,7 @@ async function sendSlack(
   message: string,
   orderId?: string,
   driverId?: string,
+  actionLink?: string | null,
   fetchImpl: typeof fetch = fetch,
 ): Promise<{ success: boolean; error?: string }> {
   let url = webhookUrl;
@@ -1731,6 +1789,7 @@ async function sendSlack(
       attachments: [{
         color: colorMap[severity] || "#6b7280",
         title: `${getSeverityEmoji(severity)} ${title}`,
+        title_link: actionLink ?? undefined,
         text: message,
         fields: [
           ...(orderId
@@ -1761,28 +1820,6 @@ async function sendSlack(
     logger.error("[Slack] Error:", error);
     return { success: false, error: error?.message || "Unknown error" };
   }
-}
-
-// Bitrix24 — credencial do portal
-/**
- * Token mais recente do portal. Devolve `null` quando o Bitrix não está
- * conectado: o aviso a colaborador não pode depender disso (o espelho do DP
- * resolve o telefone sem portal).
- */
-async function carregarTokenBitrix(
-  supabase: any,
-): Promise<TokenBitrix | null> {
-  const { data } = await supabase
-    .from("bitrix24_tokens")
-    .select("access_token,domain")
-    .order("updated_at", { ascending: false })
-    .limit(1)
-    .single();
-  if (!data?.access_token) return null;
-  return {
-    access_token: String(data.access_token),
-    domain: String(data.domain ?? ""),
-  };
 }
 
 // N8N Webhook

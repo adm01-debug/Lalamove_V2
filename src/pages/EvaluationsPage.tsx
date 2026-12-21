@@ -129,15 +129,15 @@ export function EvaluationsPage() {
 
   const getResultIcon = (evaluation: DriverEvaluation) => {
     if (evaluation.auto_blocked) {
-      return <ShieldX className="w-5 h-5 text-destructive" />;
+      return <ShieldX aria-hidden="true" className="w-5 h-5 text-destructive" />;
     }
     if (evaluation.requires_manual) {
-      return <ShieldAlert className="w-5 h-5 text-warning" />;
+      return <ShieldAlert aria-hidden="true" className="w-5 h-5 text-warning" />;
     }
     if (evaluation.approved) {
-      return <ShieldCheck className="w-5 h-5 text-success" />;
+      return <ShieldCheck aria-hidden="true" className="w-5 h-5 text-success" />;
     }
-    return <Clock className="w-5 h-5 text-muted-foreground" />;
+    return <Clock aria-hidden="true" className="w-5 h-5 text-muted-foreground" />;
   };
 
   const getResultLabel = (evaluation: DriverEvaluation) => {
@@ -175,13 +175,13 @@ export function EvaluationsPage() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
         <Button onClick={() => refetch()} variant="outline" size="sm">
-          <RefreshCw className="w-4 h-4 mr-2" />
+          <RefreshCw aria-hidden="true" className="w-4 h-4 mr-2" />
           Atualizar
         </Button>
         <Dialog open={novaAvaliacaoAberta} onOpenChange={setNovaAvaliacaoAberta}>
           <DialogTrigger asChild>
             <Button size="sm">
-              <ShieldQuestion className="w-4 h-4 mr-2" />
+              <ShieldQuestion aria-hidden="true" className="w-4 h-4 mr-2" />
               Avaliar motorista
             </Button>
           </DialogTrigger>
@@ -218,7 +218,7 @@ export function EvaluationsPage() {
                 onClick={handleAvaliar}
                 disabled={!avaliarDriverId || criarAvaliacao.isPending}
               >
-                {criarAvaliacao.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                {criarAvaliacao.isPending && <Loader2 aria-hidden="true" className="w-4 h-4 mr-2 animate-spin" />}
                 Avaliar agora
               </Button>
             </DialogFooter>
@@ -277,7 +277,7 @@ export function EvaluationsPage() {
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="text-lg flex items-center gap-2">
-            <Filter className="w-5 h-5" />
+            <Filter aria-hidden="true" className="w-5 h-5" />
             Filtros
           </CardTitle>
         </CardHeader>
@@ -418,7 +418,7 @@ export function EvaluationsPage() {
                               size="sm"
                               onClick={() => setSelectedEvaluation(evaluation)}
                             >
-                              <Eye className="w-4 h-4" />
+                              <Eye aria-hidden="true" className="w-4 h-4" />
                             </Button>
                           </DialogTrigger>
                           <DialogContent className="max-w-2xl">

@@ -37,6 +37,19 @@ describe("skip-link e landmarks (etapa 126)", () => {
     expect(ler("components/layout/HeaderSearch.tsx")).toContain('id="global-search"');
   });
 
+  it("item 493: no mobile os skip-links do menu e da busca nao sao oferecidos", () => {
+    const fonte = ler("hooks/useAccessibility.tsx");
+    // Sidebar (md+) e HeaderSearch (lg+) so renderizam com a mesma largura; abaixo
+    // disso o link nao tem alvo e o foco fica preso no que estava antes.
+    expect(fonte).toMatch(/href="#primary-nav"[^>]*hidden md:inline-flex/);
+    expect(fonte).toMatch(/href="#global-search"[^>]*hidden lg:inline-flex/);
+  });
+
+  it("item 493: pular para a busca leva o foco ao botao que abre a busca", () => {
+    const fonte = ler("hooks/useAccessibility.tsx");
+    expect(fonte).toContain('alvo.querySelector<HTMLElement>');
+  });
+
   it("toda navegacao tem nome acessivel distinto", () => {
     expect(ler("components/layout/Sidebar.tsx")).toContain('aria-label="Navegação principal"');
     expect(ler("components/layout/MobileSidebar.tsx")).toContain('aria-label="Navegação principal (mobile)"');

@@ -74,7 +74,6 @@ export default function RateLimitDashboardPage() {
     
     const expiresAt = blockData.isPermanent 
       ? undefined 
-      // eslint-disable-next-line react-hooks/purity
       : new Date(Date.now() + parseDuration(blockData.duration)).toISOString();
 
     blockIP({
@@ -119,7 +118,7 @@ export default function RateLimitDashboardPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-[50vh]">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 aria-hidden="true" className="h-8 w-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -135,11 +134,11 @@ export default function RateLimitDashboardPage() {
           </div>
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => setShowWhitelistDialog(true)}>
-              <Check className="mr-2 h-4 w-4" />
+              <Check aria-hidden="true" className="mr-2 h-4 w-4" />
               Whitelist
             </Button>
             <Button variant="destructive" onClick={() => setShowBlockDialog(true)}>
-              <Ban className="mr-2 h-4 w-4" />
+              <Ban aria-hidden="true" className="mr-2 h-4 w-4" />
               Bloquear IP
             </Button>
           </div>
@@ -151,7 +150,7 @@ export default function RateLimitDashboardPage() {
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-primary/10">
-                  <Activity className="h-5 w-5 text-primary" />
+                  <Activity aria-hidden="true" className="h-5 w-5 text-primary" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{stats.totalRequests}</p>
@@ -165,7 +164,7 @@ export default function RateLimitDashboardPage() {
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-destructive/10">
-                  <Ban className="h-5 w-5 text-destructive" />
+                  <Ban aria-hidden="true" className="h-5 w-5 text-destructive" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{recusas24h}</p>
@@ -179,7 +178,7 @@ export default function RateLimitDashboardPage() {
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-warning/10">
-                  <Globe className="h-5 w-5 text-warning" />
+                  <Globe aria-hidden="true" className="h-5 w-5 text-warning" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{stats.uniqueIPs}</p>
@@ -193,7 +192,7 @@ export default function RateLimitDashboardPage() {
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-destructive/10">
-                  <AlertTriangle className="h-5 w-5 text-destructive" />
+                  <AlertTriangle aria-hidden="true" className="h-5 w-5 text-destructive" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{stats.activeBlockedIPs}</p>
@@ -207,7 +206,7 @@ export default function RateLimitDashboardPage() {
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-success/10">
-                  <Shield className="h-5 w-5 text-success" />
+                  <Shield aria-hidden="true" className="h-5 w-5 text-success" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{stats.whitelistedIPs}</p>
@@ -255,15 +254,15 @@ export default function RateLimitDashboardPage() {
         <Tabs value={aba} onValueChange={setAba} className="space-y-4">
           <TabsList>
             <TabsTrigger value="blocked">
-              <Ban className="mr-2 h-4 w-4" />
+              <Ban aria-hidden="true" className="mr-2 h-4 w-4" />
               IPs Bloqueados ({blockedIPs?.length || 0})
             </TabsTrigger>
             <TabsTrigger value="whitelist">
-              <Check className="mr-2 h-4 w-4" />
+              <Check aria-hidden="true" className="mr-2 h-4 w-4" />
               Whitelist ({ipWhitelist?.length || 0})
             </TabsTrigger>
             <TabsTrigger value="logs">
-              <Clock className="mr-2 h-4 w-4" />
+              <Clock aria-hidden="true" className="mr-2 h-4 w-4" />
               Logs Recentes
             </TabsTrigger>
           </TabsList>
@@ -298,13 +297,13 @@ export default function RateLimitDashboardPage() {
                       >
                         <div className="flex items-center gap-4">
                           <div className="p-2 rounded-lg bg-destructive/10">
-                            <Ban className="h-5 w-5 text-destructive" />
+                            <Ban aria-hidden="true" className="h-5 w-5 text-destructive" />
                           </div>
                           <div>
                             <p className="font-mono font-medium">{ip.ip_address}</p>
                             <p className="text-sm text-muted-foreground">{ip.reason}</p>
                             <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
-                              <Clock className="h-3 w-3" />
+                              <Clock aria-hidden="true" className="h-3 w-3" />
                               Bloqueado {formatDistanceToNow(new Date(ip.blocked_at), { addSuffix: true, locale: ptBR })}
                             </div>
                           </div>
@@ -318,7 +317,7 @@ export default function RateLimitDashboardPage() {
                             size="icon"
                             onClick={() => unblockIP(ip.id)}
                           >
-                            <Trash2 className="h-4 w-4 text-muted-foreground hover:text-destructive" />
+                            <Trash2 aria-hidden="true" className="h-4 w-4 text-muted-foreground hover:text-destructive" />
                           </Button>
                         </div>
                       </motion.div>
@@ -327,7 +326,7 @@ export default function RateLimitDashboardPage() {
 
                   {blockedIPs?.length === 0 && (
                     <div className="text-center py-12 text-muted-foreground">
-                      <Shield className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                      <Shield aria-hidden="true" className="h-12 w-12 mx-auto mb-4 opacity-50" />
                       <p>Nenhum IP bloqueado</p>
                     </div>
                   )}
@@ -345,7 +344,7 @@ export default function RateLimitDashboardPage() {
                     <CardDescription>IPs que ignoram rate limiting</CardDescription>
                   </div>
                   <Button onClick={() => setShowWhitelistDialog(true)}>
-                    <Plus className="mr-2 h-4 w-4" />
+                    <Plus aria-hidden="true" className="mr-2 h-4 w-4" />
                     Adicionar
                   </Button>
                 </div>
@@ -363,7 +362,7 @@ export default function RateLimitDashboardPage() {
                       >
                         <div className="flex items-center gap-4">
                           <div className="p-2 rounded-lg bg-success/10">
-                            <Check className="h-5 w-5 text-success" />
+                            <Check aria-hidden="true" className="h-5 w-5 text-success" />
                           </div>
                           <div>
                             <p className="font-mono font-medium">{ip.ip_address}</p>
@@ -383,7 +382,7 @@ export default function RateLimitDashboardPage() {
                             size="icon"
                             onClick={() => removeFromWhitelist(ip.id)}
                           >
-                            <Trash2 className="h-4 w-4 text-muted-foreground hover:text-destructive" />
+                            <Trash2 aria-hidden="true" className="h-4 w-4 text-muted-foreground hover:text-destructive" />
                           </Button>
                         </div>
                       </motion.div>
@@ -392,7 +391,7 @@ export default function RateLimitDashboardPage() {
 
                   {ipWhitelist?.length === 0 && (
                     <div className="text-center py-12 text-muted-foreground">
-                      <Shield className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                      <Shield aria-hidden="true" className="h-12 w-12 mx-auto mb-4 opacity-50" />
                       <p>Nenhum IP na whitelist</p>
                     </div>
                   )}
@@ -421,9 +420,9 @@ export default function RateLimitDashboardPage() {
                       <div className="flex items-center gap-3">
                         <div className={`p-1.5 rounded ${log.blocked ? 'bg-destructive/10' : 'bg-muted'}`}>
                           {log.blocked ? (
-                            <Ban className="h-4 w-4 text-destructive" />
+                            <Ban aria-hidden="true" className="h-4 w-4 text-destructive" />
                           ) : (
-                            <Activity className="h-4 w-4 text-muted-foreground" />
+                            <Activity aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
                           )}
                         </div>
                         <div>
@@ -443,7 +442,7 @@ export default function RateLimitDashboardPage() {
                   ))}
                   {!isLoading && (rateLimitLogs?.length ?? 0) === 0 && (
                     <div className="flex flex-col items-center justify-center py-10 text-center">
-                      <Shield className="h-8 w-8 text-muted-foreground/50 mb-3" />
+                      <Shield aria-hidden="true" className="h-8 w-8 text-muted-foreground/50 mb-3" />
                       <p className="text-sm font-medium">Nenhuma recusa registrada</p>
                       <p className="text-xs text-muted-foreground mt-1 max-w-sm">
                         Esta tabela só recebe linha quando a proteção de rede recusa uma requisição —

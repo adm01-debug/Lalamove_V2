@@ -28,7 +28,7 @@ export function MFASettings() {
     return (
       <Card className="glass-card">
         <CardContent className="flex items-center justify-center py-12">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          <Loader2 aria-hidden="true" className="h-8 w-8 animate-spin text-primary" />
         </CardContent>
       </Card>
     );
@@ -51,11 +51,11 @@ export function MFASettings() {
             <div className="flex items-center gap-3">
               {isMFAEnabled ? (
                 <div className="p-2 rounded-lg bg-success/10">
-                  <ShieldCheck className="h-5 w-5 text-success" />
+                  <ShieldCheck aria-hidden="true" className="h-5 w-5 text-success" />
                 </div>
               ) : (
                 <div className="p-2 rounded-lg bg-warning/10">
-                  <ShieldOff className="h-5 w-5 text-warning" />
+                  <ShieldOff aria-hidden="true" className="h-5 w-5 text-warning" />
                 </div>
               )}
               <div>
@@ -91,7 +91,7 @@ export function MFASettings() {
                     className="flex items-center justify-between p-4 rounded-lg bg-muted/50 border border-border/50"
                   >
                     <div className="flex items-center gap-3">
-                      <Shield className="h-5 w-5 text-primary" />
+                      <Shield aria-hidden="true" className="h-5 w-5 text-primary" />
                       <div>
                         <p className="font-medium">{factor.friendly_name || 'Authenticator'}</p>
                         <p className="text-sm text-muted-foreground">
@@ -115,7 +115,7 @@ export function MFASettings() {
                         className="text-destructive hover:text-destructive"
                         onClick={() => setFactorToRemove(factor.id)}
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 aria-hidden="true" className="h-4 w-4" />
                       </Button>
                     </div>
                   </motion.div>
@@ -128,12 +128,12 @@ export function MFASettings() {
                 exit={{ opacity: 0 }}
                 className="text-center py-8"
               >
-                <Shield className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                <Shield aria-hidden="true" className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
                 <p className="text-muted-foreground mb-4">
                   Nenhum método de autenticação configurado
                 </p>
                 <Button onClick={() => setShowEnroll(true)}>
-                  <Plus className="mr-2 h-4 w-4" />
+                  <Plus aria-hidden="true" className="mr-2 h-4 w-4" />
                   Configurar MFA
                 </Button>
               </motion.div>
@@ -146,7 +146,7 @@ export function MFASettings() {
               onClick={() => setShowEnroll(true)}
               className="w-full"
             >
-              <Plus className="mr-2 h-4 w-4" />
+              <Plus aria-hidden="true" className="mr-2 h-4 w-4" />
               Adicionar outro método
             </Button>
           )}
@@ -176,7 +176,7 @@ export function MFASettings() {
             >
               {isDisabling ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 aria-hidden="true" className="mr-2 h-4 w-4 animate-spin" />
                   Removendo...
                 </>
               ) : (

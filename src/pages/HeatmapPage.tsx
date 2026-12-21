@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useRef, useState, useCallback } from 'react';
 import {
   motion,
   AnimatePresence,
@@ -6,13 +6,12 @@ import {
   itemVariants,
   panelVariants,
 } from '@/components/ui/motion';
-import mapboxgl from 'mapbox-gl';
-import 'mapbox-gl/dist/mapbox-gl.css';
-import { Loader2, Flame, Zap, RefreshCw } from 'lucide-react';
+import { Flame, Zap, RefreshCw, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useMapboxToken } from '@/components/map/hooks/useMapboxToken';
-import { countMapLoad } from '@/lib/geo-gateway';
-import { useDeliveryHeatmapData, HeatmapPoint } from '@/hooks/useDeliveryHeatmapData';
+import { GeoHeatmap } from '@/components/map/GeoHeatmap';
+import type { HeatmapSeries } from '@/components/map/heatmapTipos';
+import { useDeliveryHeatmapData, type HeatmapPoint } from '@/hooks/useDeliveryHeatmapData';
 import {
   HeatmapFiltersPanel,
   HeatmapLegendPanel,
@@ -20,18 +19,24 @@ import {
 } from './heatmap/HeatmapControls';
 import { HeatmapStatsPanel } from './heatmap/HeatmapStatsPanel';
 import { DataErrorBanner } from '@/components/ui/data-error-banner';
+import { EmptyState } from '@/components/ui/empty-state';
 
 type HeatmapType = 'pickup' | 'delivery' | 'both';
 
+/**
+ * Item 597: esta tela deixou de ter o proprio motor de mapa. O heatmap vem de
+ * `GeoHeatmap` (components/map), o mesmo componente do relatório geográfico —
+ * antes eram dois Mapbox com paletas e regras de peso diferentes.
+ */
 export function HeatmapPage() {
-  const mapContainer = useRef<HTMLDivElement>(null);
-  const map = useRef<mapboxgl.Map | null>(null);
-  const [loading, setLoading] = useState(true);
-  const { mapboxToken, error } = useMapboxToken();
+  const mapWrapper = useRef<HTMLDivElement>(null);
+  const { error } = useMapboxToken();
   const [days, setDays] = useState(30);
   const [heatmapType, setHeatmapType] = useState<HeatmapType>('both');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showStats, setShowStats] = useState(true);
+  // A tela nao controla um `mapboxgl.Map` proprio, mas o ciclo de vida do mapa
+  // vive no GeoHeatmap; aqui so guardamos a referencia para o container.
   const {
     data,
     isLoading: dataLoading,
@@ -39,136 +44,57 @@ export function HeatmapPage() {
     refetch,
   } = useDeliveryHeatmapData(days);
 
-  useEffect(() => {
-    if (!mapContainer.current || !mapboxToken) return;
-    mapboxgl.accessToken = mapboxToken;
-    map.current = new mapboxgl.Map({
-      container: mapContainer.current,
-      style: 'mapbox://styles/mapbox/dark-v11',
-      center: [-46.6544, -23.5629],
-      zoom: 11,
-      pitch: 45,
-      bearing: -17.6,
-    });
-    countMapLoad('mapbox');
-    map.current.addControl(new mapboxgl.NavigationControl({ visualizePitch: true }), 'top-right');
-    map.current.on('load', () => setLoading(false));
-    return () => {
-      map.current?.remove();
-    };
-  }, [mapboxToken]);
-
-  const updateHeatmapLayers = useCallback(() => {
-    if (!map.current || !data) return;
-    ['pickup-heat', 'delivery-heat'].forEach((id) => {
-      if (map.current?.getLayer(id)) map.current.removeLayer(id);
-    });
-    ['pickup-points', 'delivery-points'].forEach((id) => {
-      if (map.current?.getSource(id)) map.current.removeSource(id);
-    });
-    const createGeoJSON = (points: HeatmapPoint[]) => ({
-      type: 'FeatureCollection' as const,
-      features: points.map((p) => ({
-        type: 'Feature' as const,
-        properties: { weight: p.weight },
-        geometry: { type: 'Point' as const, coordinates: [p.longitude, p.latitude] },
+  const series: HeatmapSeries[] =
+    heatmapType === 'pickup' ? ['coletas'] : heatmapType === 'delivery' ? ['entregas'] : ['coletas', 'entregas'];
+  const comoPontoDeCalor = useCallback(
+    (pontos: HeatmapPoint[] | undefined) =>
+      (pontos ?? []).map((p) => ({
+        lat: p.latitude,
+        lng: p.longitude,
+        cost: p.weight,
+        delay: 0,
       })),
-    });
-    if ((heatmapType === 'pickup' || heatmapType === 'both') && data.pickupPoints.length > 0) {
-      map.current.addSource('pickup-points', {
-        type: 'geojson',
-        data: createGeoJSON(data.pickupPoints),
-      });
-      map.current.addLayer({
-        id: 'pickup-heat',
-        type: 'heatmap',
-        source: 'pickup-points',
-        paint: {
-          'heatmap-weight': ['interpolate', ['linear'], ['get', 'weight'], 0, 0, 10, 1],
-          'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 0, 1, 15, 3],
-          'heatmap-color': [
-            'interpolate',
-            ['linear'],
-            ['heatmap-density'],
-            0,
-            'rgba(6,182,212,0)',
-            0.1,
-            'rgba(6,182,212,0.2)',
-            0.3,
-            'rgba(20,184,166,0.4)',
-            0.5,
-            'rgba(16,185,129,0.6)',
-            0.7,
-            'rgba(5,150,105,0.8)',
-            1,
-            'rgba(4,120,87,1)',
-          ],
-          'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 0, 4, 15, 40],
-          'heatmap-opacity': 0.85,
-        },
-      });
-    }
-    if ((heatmapType === 'delivery' || heatmapType === 'both') && data.deliveryPoints.length > 0) {
-      map.current.addSource('delivery-points', {
-        type: 'geojson',
-        data: createGeoJSON(data.deliveryPoints),
-      });
-      map.current.addLayer({
-        id: 'delivery-heat',
-        type: 'heatmap',
-        source: 'delivery-points',
-        paint: {
-          'heatmap-weight': ['interpolate', ['linear'], ['get', 'weight'], 0, 0, 10, 1],
-          'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 0, 1, 15, 3],
-          'heatmap-color': [
-            'interpolate',
-            ['linear'],
-            ['heatmap-density'],
-            0,
-            'rgba(236,72,153,0)',
-            0.1,
-            'rgba(236,72,153,0.2)',
-            0.3,
-            'rgba(217,70,239,0.4)',
-            0.5,
-            'rgba(168,85,247,0.6)',
-            0.7,
-            'rgba(139,92,246,0.8)',
-            1,
-            'rgba(109,40,217,1)',
-          ],
-          'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 0, 4, 15, 40],
-          'heatmap-opacity': 0.85,
-        },
-      });
-    }
-  }, [data, heatmapType]);
-
-  useEffect(() => {
-    if (!loading && map.current) {
-      if (map.current.isStyleLoaded()) updateHeatmapLayers();
-      else map.current.on('load', updateHeatmapLayers);
-    }
-  }, [loading, updateHeatmapLayers]);
+    [],
+  );
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
-      mapContainer.current?.parentElement?.requestFullscreen();
+      mapWrapper.current?.requestFullscreen();
       setIsFullscreen(true);
     } else {
       document.exitFullscreen();
       setIsFullscreen(false);
     }
   };
-  const resetView = () => {
-    map.current?.flyTo({
-      center: [-46.6544, -23.5629],
-      zoom: 11,
-      pitch: 45,
-      bearing: -17.6,
-      duration: 1500,
-    });
-  };
+  // Item 747 (A-FE-24): período sem pontos não pode parecer um mapa vazio sem explicação.
+  const pontosVisiveis =
+    heatmapType === 'pickup'
+      ? (data?.pickupPoints.length ?? 0)
+      : heatmapType === 'delivery'
+        ? (data?.deliveryPoints.length ?? 0)
+        : (data?.pickupPoints.length ?? 0) + (data?.deliveryPoints.length ?? 0);
+  const semPontos = !!data && !dataError && !dataLoading && pontosVisiveis === 0;
+  const textoVazio =
+    heatmapType === 'pickup'
+      ? {
+          title: 'Nenhuma coleta no período',
+          description: `Não há coletas registradas nos últimos ${days} dias.`,
+        }
+      : heatmapType === 'delivery'
+        ? {
+            title: 'Nenhuma entrega no período',
+            description: `Não há entregas registradas nos últimos ${days} dias.`,
+          }
+        : {
+            title: 'Nenhuma entrega no período',
+            description: `Não há coletas nem entregas registradas nos últimos ${days} dias.`,
+          };
+
+  // Item 597: o mapa passou a viver no GeoHeatmap, que reenquadra sozinho nos
+  // pontos carregados. "Recentralizar" remonta o componente para voltar ao
+  // enquadramento inicial sem precisar de um `mapboxgl.Map` aqui na pagina.
+  const [chaveMapa, setChaveMapa] = useState(0);
+  const resetView = () => setChaveMapa((k) => k + 1);
 
   if (error) {
     return (
@@ -176,12 +102,12 @@ export function HeatmapPage() {
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center p-8 rounded-2xl bg-gradient-to-br from-destructive/10 to-destructive/5 border border-destructive/20">
             <div className="w-16 h-16 rounded-full bg-destructive/20 flex items-center justify-center mx-auto mb-4">
-              <Flame className="w-8 h-8 text-destructive" />
+              <Flame aria-hidden="true" className="w-8 h-8 text-destructive" />
             </div>
             <h3 className="text-lg font-semibold text-foreground mb-2">Erro ao Carregar Mapa</h3>
             <p className="text-muted-foreground mb-4">{error}</p>
             <Button variant="outline" onClick={() => window.location.reload()}>
-              <RefreshCw className="w-4 h-4 mr-2" />
+              <RefreshCw aria-hidden="true" className="w-4 h-4 mr-2" />
               Tentar Novamente
             </Button>
           </div>
@@ -210,7 +136,7 @@ export function HeatmapPage() {
           >
             <div className="absolute inset-0 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl blur-lg opacity-50 animate-pulse" />
             <div className="relative p-3 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 shadow-lg">
-              <Flame className="w-6 h-6 text-white" />
+              <Flame aria-hidden="true" className="w-6 h-6 text-white" />
             </div>
           </motion.div>
           <div>
@@ -218,7 +144,7 @@ export function HeatmapPage() {
               Mapa de Calor
             </h2>
             <p className="text-sm text-muted-foreground flex items-center gap-2">
-              <Zap className="w-3 h-3 text-primary" />
+              <Zap aria-hidden="true" className="w-3 h-3 text-primary" />
               Visualização em tempo real das zonas de maior atividade
             </p>
           </div>
@@ -308,7 +234,7 @@ export function HeatmapPage() {
             </div>
           </div>
         )}
-        {(loading || dataLoading) && (
+        {dataLoading && (
           <div className="absolute inset-0 z-30 flex items-center justify-center bg-background/60 backdrop-blur-sm">
             <motion.div
               className="flex flex-col items-center gap-3"
@@ -317,7 +243,7 @@ export function HeatmapPage() {
             >
               <div className="relative">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent rounded-full blur-xl opacity-50 animate-pulse" />
-                <Loader2 className="w-10 h-10 text-primary animate-spin relative" />
+                <Loader2 aria-hidden="true" className="w-10 h-10 text-primary animate-spin relative" />
               </div>
               <p className="text-sm text-muted-foreground font-medium">
                 Carregando mapa de calor...
@@ -325,7 +251,26 @@ export function HeatmapPage() {
             </motion.div>
           </div>
         )}
-        <div ref={mapContainer} className="absolute inset-0" style={{ borderRadius: 'inherit' }} />
+        {semPontos && (
+          <div className="absolute inset-0 z-30 flex items-center justify-center bg-background/60 backdrop-blur-sm px-4">
+            <EmptyState
+              icon={<Flame aria-hidden="true" className="w-6 h-6" />}
+              title={textoVazio.title}
+              description={textoVazio.description}
+              action={{ label: 'Atualizar', onClick: () => refetch() }}
+            />
+          </div>
+        )}
+        <div ref={mapWrapper} className="absolute inset-0">
+          <GeoHeatmap
+            key={chaveMapa}
+            points={comoPontoDeCalor(data?.deliveryPoints)}
+            pickupPoints={comoPontoDeCalor(data?.pickupPoints)}
+            series={series}
+            showLegend={false}
+            className="h-full rounded-2xl"
+          />
+        </div>
       </motion.div>
     </motion.div>
   );

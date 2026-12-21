@@ -13,10 +13,12 @@
  */
 
 /**
- * Endereço do Zapp em produção, conferido respondendo 200 com
- * `<title>ZAPP WEB</title>`. `VITE_ZAPP_URL` sobrepõe.
+ * Endereço do Zapp em produção. `zapp-web-v2.vercel.app` responde 503
+ * `DEPLOYMENT_PAUSED`: o domínio vivo é `app.zappweb.app.br`, que serve o
+ * receptor do deep link (`assets/Index-*.js`, com `get('telefone')`).
+ * `VITE_ZAPP_URL` sobrepõe.
  */
-const ZAPP_URL_PADRAO = 'https://zapp-web-v2.vercel.app';
+const ZAPP_URL_PADRAO = 'https://app.zappweb.app.br';
 
 /** Teto do texto na URL; o Zapp também corta em 2000. */
 const TEXTO_MAX = 2000;

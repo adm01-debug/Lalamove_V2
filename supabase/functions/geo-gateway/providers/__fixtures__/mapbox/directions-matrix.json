@@ -1,0 +1,55 @@
+{
+  "code": "Ok",
+  "durations": [
+    [
+      612.4,
+      845.2
+    ],
+    [
+      null,
+      540.8
+    ]
+  ],
+  "distances": [
+    [
+      4123.7,
+      6100.1
+    ],
+    [
+      null,
+      3625.2
+    ]
+  ],
+  "sources": [
+    {
+      "name": "Rua XV de Novembro",
+      "location": [
+        -49.2716,
+        -25.4296
+      ]
+    },
+    {
+      "name": "Rua Marechal Deodoro",
+      "location": [
+        -49.2385,
+        -25.4426
+      ]
+    }
+  ],
+  "destinations": [
+    {
+      "name": "Rua XV de Novembro",
+      "location": [
+        -49.2716,
+        -25.4296
+      ]
+    },
+    {
+      "name": "Avenida Sete de Setembro",
+      "location": [
+        -49.26,
+        -25.435
+      ]
+    }
+  ]
+}

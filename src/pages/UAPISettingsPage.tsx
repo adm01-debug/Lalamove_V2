@@ -4,7 +4,7 @@ import { useLalamoveConfigSync } from '@/hooks/useLalamoveConfig';
 // única, com `formatted`). Status e usuário seguem em `useUAPI` porque
 // `getStatus` devolve `{ ok, session }`, formato que esta tela lê.
 import { useUAPIStatus, useUAPIUser, useUpdateToken } from '@/hooks/useUAPI';
-import { useWalletBalance } from '@/hooks/useLalamove';
+import { useWallet } from '@/hooks/useLalamove';
 import { UapiTokenPairForm } from '@/components/lalamove/UapiTokenPairForm';
 import { UapiImportHistoricoCard } from '@/components/lalamove/UapiImportHistoricoCard';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
@@ -19,7 +19,7 @@ export default function UAPISettingsPage() {
   useLalamoveConfigSync();
   const { data: status, isLoading: statusLoading, isError, error, refetch } = useUAPIStatus();
   const { data: user } = useUAPIUser();
-  const { data: wallet } = useWalletBalance();
+  const { data: wallet } = useWallet();
   const updateToken = useUpdateToken();
   const [newToken, setNewToken] = useState('');
   const [newRefreshToken, setNewRefreshToken] = useState('');
@@ -70,7 +70,7 @@ export default function UAPISettingsPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardDescription className="flex items-center gap-2">
-              {isConnected ? <Wifi className="h-4 w-4 text-emerald-500" /> : <WifiOff className="h-4 w-4 text-destructive" />}
+              {isConnected ? <Wifi aria-hidden="true" className="h-4 w-4 text-emerald-500" /> : <WifiOff aria-hidden="true" className="h-4 w-4 text-destructive" />}
               Status Conexão
             </CardDescription>
           </CardHeader>
@@ -85,7 +85,7 @@ export default function UAPISettingsPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardDescription className="flex items-center gap-2">
-              <Wallet className="h-4 w-4" />
+              <Wallet aria-hidden="true" className="h-4 w-4" />
               Saldo Carteira
             </CardDescription>
           </CardHeader>
@@ -101,7 +101,7 @@ export default function UAPISettingsPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardDescription className="flex items-center gap-2">
-              <User className="h-4 w-4" />
+              <User aria-hidden="true" className="h-4 w-4" />
               Usuário UAPI
             </CardDescription>
           </CardHeader>
@@ -121,7 +121,7 @@ export default function UAPISettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
-              <Shield className="h-4 w-4" />
+              <Shield aria-hidden="true" className="h-4 w-4" />
               Sessão Ativa
             </CardTitle>
           </CardHeader>
@@ -140,7 +140,7 @@ export default function UAPISettingsPage() {
                 </code>
               </div>
               <div className="flex items-center gap-1">
-                <Clock className="h-3 w-3 text-muted-foreground" />
+                <Clock aria-hidden="true" className="h-3 w-3 text-muted-foreground" />
                 <span className="text-muted-foreground">Verificado em:</span>{' '}
                 {status.session.is_active
                   ? <Badge variant="secondary">Ativo</Badge>
@@ -152,14 +152,14 @@ export default function UAPISettingsPage() {
                 </span>
               </div>
               <div className="flex items-center gap-1">
-                <RefreshCw className="h-3 w-3 text-muted-foreground" />
+                <RefreshCw aria-hidden="true" className="h-3 w-3 text-muted-foreground" />
                 <span className="text-muted-foreground">Renovação automática:</span>{' '}
                 {status.session.auto_renewal
                   ? <Badge variant="secondary">Habilitada</Badge>
                   : <Badge variant="outline">Sem refresh token</Badge>}
               </div>
               <div className="flex items-center gap-1">
-                <Clock className="h-3 w-3 text-muted-foreground" />
+                <Clock aria-hidden="true" className="h-3 w-3 text-muted-foreground" />
                 <span className="text-muted-foreground">Renovação prevista:</span>{' '}
                 <span className="text-xs text-muted-foreground">
                   {status.session.token_expires_at
@@ -168,7 +168,7 @@ export default function UAPISettingsPage() {
                 </span>
               </div>
               <div className="flex items-center gap-1">
-                <RefreshCw className="h-3 w-3 text-muted-foreground" />
+                <RefreshCw aria-hidden="true" className="h-3 w-3 text-muted-foreground" />
                 <span className="text-muted-foreground">Último refresh:</span>{' '}
                 {status.session.last_refreshed_at
                   ? new Date(status.session.last_refreshed_at).toLocaleString('pt-BR')
@@ -183,7 +183,7 @@ export default function UAPISettingsPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <Key className="h-4 w-4" />
+            <Key aria-hidden="true" className="h-4 w-4" />
             Atualizar Token
           </CardTitle>
           <CardDescription>

@@ -253,7 +253,7 @@ export function PriorityBadge({ priority, className, size = 'md' }: PriorityBadg
       animate={isCritical ? { scale: [1, 1.05, 1] } : {}}
       transition={{ repeat: Infinity, duration: 1.5 }}
     >
-      {isCritical && <Zap className="w-3 h-3" />}
+      {isCritical && <Zap aria-hidden="true" className="w-3 h-3" />}
       {config.label}
     </motion.span>
   );

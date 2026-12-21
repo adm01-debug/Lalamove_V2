@@ -178,7 +178,7 @@ export default function PermissionsPage() {
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-3xl font-bold flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-primary/10 border border-primary/20"><Key className="h-6 w-6 text-primary" /></div>
+              <div className="p-2 rounded-xl bg-primary/10 border border-primary/20"><Key aria-hidden="true" className="h-6 w-6 text-primary" /></div>
               Gerenciar Permissões
             </h2>
             <p className="text-muted-foreground mt-1">Configure permissões granulares para cada função</p>
@@ -186,8 +186,8 @@ export default function PermissionsPage() {
           <AnimatePresence>
             {hasPendingChanges && (
               <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className="flex gap-2">
-                <Button variant="outline" onClick={discardChanges} disabled={saving}><RotateCcw className="h-4 w-4 mr-2" />Descartar</Button>
-                <Button onClick={saveChanges} disabled={saving} className="bg-success hover:bg-success/90"><Save className="h-4 w-4 mr-2" />{saving ? 'Salvando...' : 'Salvar Alterações'}</Button>
+                <Button variant="outline" onClick={discardChanges} disabled={saving}><RotateCcw aria-hidden="true" className="h-4 w-4 mr-2" />Descartar</Button>
+                <Button onClick={saveChanges} carregando={saving} className="bg-success hover:bg-success/90"><Save aria-hidden="true" className="h-4 w-4 mr-2" />{saving ? 'Salvando...' : 'Salvar Alterações'}</Button>
               </motion.div>
             )}
           </AnimatePresence>
@@ -203,11 +203,25 @@ export default function PermissionsPage() {
             const enabled = allPermissions?.filter(p => permissionMatrix[role]?.[p.id]).length || 0;
             return (
               <motion.div key={role} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                <Card className={cn("cursor-pointer transition-all border-2", isSelected ? `bg-gradient-to-br ${cfg.color}` : "hover:border-primary/30")} onClick={() => setSelectedRole(role)}>
+                <Card
+                  className={cn("cursor-pointer transition-all border-2", isSelected ? `bg-gradient-to-br ${cfg.color}` : "hover:border-primary/30")}
+                  onClick={() => setSelectedRole(role)}
+                  /* FE-116: quem usa so teclado precisa focar e escolher o papel. */
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isSelected}
+                  aria-label={`Selecionar papel ${cfg.label}`}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedRole(role);
+                    }
+                  }}
+                >
                   <CardContent className="pt-4">
                     <div className="flex items-start justify-between">
                       <div className={cn("p-2 rounded-lg", isSelected ? "bg-background/50" : "bg-secondary")}><Icon className={cn("h-5 w-5", isSelected && cfg.color.split(' ').pop())} /></div>
-                      {isSelected && <Badge variant="secondary" className="bg-background/50"><Check className="h-3 w-3 mr-1" />Selecionado</Badge>}
+                      {isSelected && <Badge variant="secondary" className="bg-background/50"><Check aria-hidden="true" className="h-3 w-3 mr-1" />Selecionado</Badge>}
                     </div>
                     <div className="mt-3"><h3 className="font-semibold">{cfg.label}</h3><p className="text-xs text-muted-foreground mt-0.5">{cfg.description}</p></div>
                     <div className="mt-3 flex items-center gap-2">

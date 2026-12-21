@@ -2,27 +2,99 @@
   "schemaVersion": 1,
   "command": "eslint . --format json",
   "eslintVersion": "10.17.0",
-  "eslintConfigSha256": "18361ed96a5aaa8977519646615cd433cf6272983a928440eb0f5322dece410c",
+  "eslintConfigSha256": "e1b246f0626d8c5a615c534868153be60d952e9b2cb1137fa082511477ac80cf",
   "files": [
     {
-      "path": "scripts/apply-rls-fix.ts",
+      "path": "e2e/deep-link-aba-nova.e2e.ts",
+      "sha256": "1a851f5f424ebf386cecc78c3469db635437466ce81e0aa664b49696fc00559d"
+    },
+    {
+      "path": "e2e/global-setup.ts",
+      "sha256": "4d7326961c4ca70a5533a1cf9826d0c8c7e7fdc8334af97df866ae3d8e02ce64"
+    },
+    {
+      "path": "e2e/helpers/fluxo.ts",
+      "sha256": "3e8d38f79edddfa9c60c302ce31f019edc0a50969f3f3a017f49d13c07d787e1"
+    },
+    {
+      "path": "e2e/helpers/papeis.ts",
+      "sha256": "05c536316f4ed27a24bcd712bef83fbd3c13cc607952bd4f95540ea62f34ceb6"
+    },
+    {
+      "path": "e2e/navegacao-movimento.e2e.ts",
+      "sha256": "9e5fc5b315fe217bc8e9564083f0828b2ff44ccf44132a1c368ff95203b2ae78"
+    },
+    {
+      "path": "e2e/navegacao.e2e.ts",
+      "sha256": "b83499c95e66259724335296766dd4a30a6abd73804ee61b260697af8014d10f"
+    },
+    {
+      "path": "scripts/legacy/apply-rls-fix.ts",
       "sha256": "6f87fb79d70ee9c8330df47825cbfd4e24aeecc3baa20c2a6f944ec540a534bc"
     },
     {
-      "path": "scripts/fix-dashboard-via-api.ts",
+      "path": "scripts/legacy/fix-dashboard-via-api.ts",
       "sha256": "8504d1a9d70d216a0cc9849e39adf14e99950430c5cd5e2c9dd664d82f1f253e"
     },
     {
-      "path": "scripts/list-tables-v2.ts",
+      "path": "scripts/legacy/generate-dashboard-sql.ts",
+      "sha256": "a1611b0dfa2d6ea413ff7a867d81f73552de5f16e7e4ae4bffab3ba740aa4033"
+    },
+    {
+      "path": "scripts/legacy/list-tables-v2.ts",
       "sha256": "0f72c89169897f9944c9a1d7dfac953c0986f654f37a5ff85891a7668757b1f0"
     },
     {
-      "path": "scripts/seed-contacts.ts",
+      "path": "scripts/legacy/seed-contacts.ts",
       "sha256": "58a849c38ad465126b30432c5852d5d215d0ce80bfe5038928c2123d6e866b0a"
     },
     {
       "path": "scripts/seed-database.ts",
       "sha256": "709ce60caa45c3772e2295d7690580476cd0554006400006b418bdf0c51c4107"
+    },
+    {
+      "path": "src/__tests__/a11y-estatica.test.ts",
+      "sha256": "deaec9cd4192e7afe352758da72a14592de0f4ccd164637419b91f8a3f13bd83"
+    },
+    {
+      "path": "src/__tests__/a11y-landmarks.test.ts",
+      "sha256": "84235c52a3d2abf765626a68637fa3d1a06d6a48fd444fb560156177efea0c8a"
+    },
+    {
+      "path": "src/__tests__/App.motionConfig.test.tsx",
+      "sha256": "7111d77b4a6b29e984b62a5ffd075728e88fc9d3bd99ed558f8bc216b3cf12d2"
+    },
+    {
+      "path": "src/__tests__/appRoutesSuspense.test.ts",
+      "sha256": "d52c38a347fff6dffda19110e588308313b8e5f63605a7eb941d8d2f825016aa"
+    },
+    {
+      "path": "src/__tests__/contraste-alto.test.ts",
+      "sha256": "edec740c1902f2e485ca0b8b6d4f92455f8d60087f19110fc711a8692e819cf3"
+    },
+    {
+      "path": "src/__tests__/contraste-tokens.test.ts",
+      "sha256": "fab5e09d908251e4887495fd51d695989fb6d68cc57208ca8f44f03a91165bbb"
+    },
+    {
+      "path": "src/__tests__/csp-bloqueio.test.ts",
+      "sha256": "37fa1ac28c2fdb4faa902a73895bdf77bff4a6e9a1da64bd4c64bafb88ac476b"
+    },
+    {
+      "path": "src/__tests__/etapa-104-dialogs-sob-demanda.test.ts",
+      "sha256": "7b0cda0c55bd05a198fcbb50d45ace3326fbc392aac40b2c192f80ea53629860"
+    },
+    {
+      "path": "src/__tests__/nav-escala-zoom.test.ts",
+      "sha256": "db9c915274521bbf8def63837e39bb4658a70f6e2acec50c56ef419ad8d718fb"
+    },
+    {
+      "path": "src/__tests__/perf-img-lazy.test.ts",
+      "sha256": "7e3450164e05b8796da72fade0ded294d922054787091c34923672fccb05d169"
+    },
+    {
+      "path": "src/__tests__/queryKeysCentralizadas.test.ts",
+      "sha256": "9e582f06eb7d2303f75f043c6ba5165e0926dc3759ff0f9bbb077ff7fe7fffe0"
     },
     {
       "path": "src/components/alerts/AlertsAdvanced.tsx",
@@ -34,75 +106,139 @@
     },
     {
       "path": "src/components/auth/MFAVerify.tsx",
-      "sha256": "a294d3ba005f1905c893a3006dc7058220a1a36559b5aaad2d8a08933024b972"
+      "sha256": "c617424679fd3c82a7f15ab236761e0bc4f4efc231058437561b92bd74cd0eed"
     },
     {
       "path": "src/components/auth/PasskeySettings.tsx",
-      "sha256": "4ea3caa24e21acdc42223393e685b2a7a3b9f3ceb2c70979c5101871c50a6565"
+      "sha256": "800e02f8949aabfb1dffd3e1b4c76d41e554be81d7275eb79f305c82c18498d1"
     },
     {
       "path": "src/components/auth/PasswordStrengthIndicator.tsx",
-      "sha256": "6df1481af77fc75195d4950f55a3995f04f1a35ea236618277d82c293f9dec47"
+      "sha256": "7ffb5de9df730bf0715ce534541aa6110a4d8435930224f4b285a14f3e106ebf"
+    },
+    {
+      "path": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
+      "sha256": "0eaa1baa3971fecfc7cdd39eb917923e4ba481ad2713e9b5969f9100675131aa"
     },
     {
       "path": "src/components/CommandPaletteEnhanced.tsx",
-      "sha256": "3c73be83e6c7a9f77fcfc5134a932ce10a81ec08e19540cbf05a54fb1988dc8e"
+      "sha256": "b95c2bf33c6f6de1a3e920c87398a7bf30fc0f838cf49259d46800ca8ddc9b36"
     },
     {
       "path": "src/components/drivers/AdvancedFilters.tsx",
-      "sha256": "3fa54dd708c6f5fde0115e8a393517c6f8fbb5f788774a129514120a9c1395bd"
+      "sha256": "31b83631168664b056d56c5104acef7a487b2ed3578a0c64b89cbf8a25e15b7f"
     },
     {
       "path": "src/components/ErrorBoundary.tsx",
-      "sha256": "698b076168b30da8ab64d08d1764fc9de971187f7f26fd8835e058c9aa9d9415"
+      "sha256": "0bd6440c07af27c73a289aa46fa1bdf69022056e4820d25e6db97591eb4e0680"
     },
     {
       "path": "src/components/lalamove/UapiStatementPanel.tsx",
-      "sha256": "7ce4e0602f7a8441491f5cd733122a2f5859caef05a7e90120120875c3409fa9"
+      "sha256": "f3bb54127380df65acabf0cfe959b4ac2e0b5f22e1b6a88e38e53e653a903750"
     },
     {
-      "path": "src/components/layout/AppLayout.tsx",
-      "sha256": "a50e2a856a7d8bdfff476154cad45e4d48a3af6a810922c2c0a7296a9f264e7a"
+      "path": "src/components/layout/__tests__/etapa-108-header-dividido.test.tsx",
+      "sha256": "cba10e2adc1432ecbc4c881ada8cf44d4f0a5661d3ccbc6f3520bce9f1a13590"
     },
     {
-      "path": "src/components/layout/MobileSidebar.tsx",
-      "sha256": "20f72fe7b5e379bf45c30c2605c42c53cce1d84376392554f3158e13c866f63e"
+      "path": "src/components/layout/__tests__/Header.tablet.test.tsx",
+      "sha256": "3ed72322646621338d653a4406c63f9ea95a47abb7d1d564e917f21b6b40eb40"
     },
     {
-      "path": "src/components/layout/Sidebar.tsx",
-      "sha256": "29ef67856a2d698ab9d31fcc5851da81bd559f3dc1d6020fc31d92b791e1468c"
+      "path": "src/components/layout/__tests__/MobileBottomNav.contraste.test.ts",
+      "sha256": "a6ee0b61283be2cd75bba68e7ad65a765bcedd70139d02f78b67740aa960f05a"
+    },
+    {
+      "path": "src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts",
+      "sha256": "743dfd6b17316ad329b61393813d6443703b057ed07eaea69c4e1f73cb9a430a"
+    },
+    {
+      "path": "src/components/layout/__tests__/PageHeader.test.tsx",
+      "sha256": "1350cf98d1cc6097db88247f00a0ca5b0b35bd8b097881be92ec93827d6a0403"
+    },
+    {
+      "path": "src/components/layout/__tests__/Sidebar.navegacao.test.tsx",
+      "sha256": "11d29a22aa0b4f62cc52ac36d9c375df5518962802e4cc66ca22e24223715a28"
+    },
+    {
+      "path": "src/components/layout/__tests__/tituloDaPagina.test.ts",
+      "sha256": "c3b67e27e5c717f1ddb7e7f81ede9b2f7a6b818454ec986b6dd3c831df7cb6f0"
+    },
+    {
+      "path": "src/components/layout/header-actions-contexto.ts",
+      "sha256": "c051e9859017104253e643fefb59c69433da47b3755a6ab1bb539bcb34fcc904"
+    },
+    {
+      "path": "src/components/map/GeoHeatmap.tsx",
+      "sha256": "2a797d3fb159840fd3f594d501f3e702efc8955198500996f10e8ebe05afd623"
     },
     {
       "path": "src/components/map/Google3DCanvas.tsx",
-      "sha256": "f6f7e195260c0624d0236214151775fbfd08e1ef005aac8d313873bd95859d6e"
+      "sha256": "423f5af3893588d19da72954d0c41add5757400a8c5373641118c4853a0ab8b0"
     },
     {
       "path": "src/components/map/GoogleMapsCanvas.tsx",
-      "sha256": "125cd117b1f3a054be1da25a7be11f20c3c05ffae963ff6e203e6876c4694339"
+      "sha256": "f706758843d9e234eb17306c9e164309c5b742faf6ec46514ce932f41ee6cb07"
+    },
+    {
+      "path": "src/components/map/hooks/useMapAlerts.ts",
+      "sha256": "d5edf8fb461716b6a5bb73ca889092ee9a9fb78f25781c83f4487c51d6cf1a4e"
     },
     {
       "path": "src/components/map/hooks/useMapboxToken.ts",
       "sha256": "ef651eb521a9980fbc97307e23b67de3f2627e292e23d2d337221357a0c1aead"
     },
     {
-      "path": "src/components/map/MapSettingsPanel.tsx",
-      "sha256": "881176146b16edb50430d849f12b2682c2c2072cd1ee225ab69851534d540cfa"
+      "path": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+      "sha256": "ccd5f09c485760af14fc4bab216ab589a30fbac6a2ae02251e985a50a7838cb3"
     },
     {
-      "path": "src/components/notifications/NotificationPreferences.tsx",
-      "sha256": "716bc1002bddfb632f662c2e49e6f1c0e453e31e86a61404a0c0e015c8f049fe"
+      "path": "src/components/map/liveMap/useLiveMapView.ts",
+      "sha256": "7b92d4db880a0e18251cfb823ac220758af8f032458ffaae888cfa78f8881023"
+    },
+    {
+      "path": "src/components/map/liveMap/useMapLayers.ts",
+      "sha256": "fabbc2b2dcc0453acc6a838b1c23db62888f40505b6ba03457ae5dad32e0cc68"
+    },
+    {
+      "path": "src/components/map/MapSettingsPanel.tsx",
+      "sha256": "4c841d9be128de5dca95ebede96dc502e03aa91812ac230cc106804c448230a4"
+    },
+    {
+      "path": "src/components/map/OrderTrackingMap.tsx",
+      "sha256": "77cf7b5457636c96d77202d9d05d6d89ad43998abdfe3aa626120c9785c9daa3"
+    },
+    {
+      "path": "src/components/orders/AddressAutocomplete.tsx",
+      "sha256": "0f14e376ef64e11543a0a427f415cb85bb9cfe5259a771255de14a11a8f63a69"
+    },
+    {
+      "path": "src/components/orders/csvImport.test.ts",
+      "sha256": "8d8da9e991c97afac848a5c4ba6eb3a7e5136c5b6aa71232881f600a1b94642d"
+    },
+    {
+      "path": "src/components/orders/newOrder/ScheduleSection.tsx",
+      "sha256": "b67de0fc8d845e7484b1b648864d56b64d66f28bc1ab04b23490737fbd133d34"
+    },
+    {
+      "path": "src/components/orders/orderDetail/__tests__/iconesVeiculo555.test.ts",
+      "sha256": "9d962445582e3fd6564a583fc26717feb3a53d120ee976d5ba9008af6978f989"
+    },
+    {
+      "path": "src/components/orders/orderDetail/__tests__/OrderActions.invalidacao.test.ts",
+      "sha256": "2c30a7180f7e034649214d08e9d57f9432f0cda4be62c48a06d9512b5561b047"
+    },
+    {
+      "path": "src/components/orders/OrderDetailModal.stops-error.test.ts",
+      "sha256": "a91b5a1b76254979e81ca22b2a791c4639ff0563bfc3c7d4b9d11cf4ba6c8b1a"
     },
     {
       "path": "src/components/pwa/OfflineIndicator.tsx",
-      "sha256": "99e471a464e055a58f07e14299942a31f1f36f08082ca7946e97ff3173664af2"
-    },
-    {
-      "path": "src/components/reports/GeoHeatmap.tsx",
-      "sha256": "43438ee0f7090cee642fe782673bf954d0c6fec5c4a0fd3e7f4d3e37714f4fc1"
+      "sha256": "bcc66e420061a20e41ffa65403ea8e4ca9340f94d64bd8b1047a302279ff66b5"
     },
     {
       "path": "src/components/ui/activity-timeline.tsx",
-      "sha256": "792bad01f9b55652723b35e8a0fa24da702512a6095049a14337544541cad9cd"
+      "sha256": "9eb22d4a8172699216e88f6586d24a7bb44de0bce0a1257f63c0ff134e652e40"
     },
     {
       "path": "src/components/ui/badge.tsx",
@@ -110,19 +246,19 @@
     },
     {
       "path": "src/components/ui/button.tsx",
-      "sha256": "00a5c043a6592edc4a673c76779d3e2906a48bf4703178012421914e6fc62cd8"
+      "sha256": "d0cb0eb77330d61305b9930d66be7b976b6b8c8d190d4616883265b0b0bc7678"
     },
     {
       "path": "src/components/ui/card.tsx",
       "sha256": "07a32877ccdeae15257ff277023d1d159b6348c17539b1c5466ec77ed3a4170d"
     },
     {
-      "path": "src/components/ui/chart.tsx",
-      "sha256": "e71ecb5e1d0848597a55760eee3adadf5c1b863a6e6ddeac4255cca88311fad4"
+      "path": "src/components/ui/contextual-hints.tsx",
+      "sha256": "e1d97666364c84aec745176e5e935069124d471d67f59f0785037a4f7dd82d36"
     },
     {
-      "path": "src/components/ui/contextual-hints.tsx",
-      "sha256": "a35593a3c582bdd7219a70a6bc216aa0b13b85514df7e61d8d3b0ba6c27714cc"
+      "path": "src/components/ui/data-refresh-indicator.tsx",
+      "sha256": "07f3f95406d56ecf02e552f69e6894c46282cccb0eda83ee9bef0cc61fd8ce7c"
     },
     {
       "path": "src/components/ui/highlight-match.tsx",
@@ -130,19 +266,19 @@
     },
     {
       "path": "src/components/ui/keyboard-shortcuts-help.tsx",
-      "sha256": "6d0ab528bb3c7be5207f84539a8bc2a1a5341c030039b60d434f1c8dea96234e"
+      "sha256": "a867e788bebc8b1b40e213d33239bc8bf6d8ddd07d5c67da50b11afc2a400127"
     },
     {
       "path": "src/components/ui/motion.tsx",
-      "sha256": "ce72317ec54ba037bfe856366ecca695ce2e3393494caf9d4be6dacca3ba657e"
+      "sha256": "a52f480ab607e7666bdadbf79b2554c01c290b8f74ffe4672921359382e077e8"
     },
     {
       "path": "src/components/ui/pull-to-refresh.tsx",
-      "sha256": "5e740a6fefc1bdd2e33ead987e59673cdf4e146942138aa3536af6bb077c6473"
+      "sha256": "3bfb61b30b0d7f65c34c09676bbf6df501e24745434eeb64b15b4fa7dcd81282"
     },
     {
       "path": "src/components/ui/smart-breadcrumbs.tsx",
-      "sha256": "54aa1573ce3e866c5d0f65b65e2c9a01366e05e8ed9af6157c3c700ef72d65a2"
+      "sha256": "f6d995f0944993dabf92fa2fc18b963f1c57b4d45f88f3b62f835f8758812ca4"
     },
     {
       "path": "src/components/ui/sonner.tsx",
@@ -150,11 +286,11 @@
     },
     {
       "path": "src/components/ui/swipeable-list.tsx",
-      "sha256": "aa879fdcffd5354fde410a81e717c55f064100ddc18a57f878683b44ec60e8da"
+      "sha256": "70c6fc85e3cc6cbf1ad758529ac27b6e365449136c36ee056a03b467685eefe2"
     },
     {
       "path": "src/components/ui/timeline-item.tsx",
-      "sha256": "f2f9d7547f84173a803c7f4bff3052cb6af84959dfb1ef306a93e2f54f81d1d0"
+      "sha256": "18c41c2ae9eb04a0e4fbf7f6f9e897370e309eeaf5e42b191dfff6c7acef8541"
     },
     {
       "path": "src/components/ui/toggle.tsx",
@@ -162,68 +298,394 @@
     },
     {
       "path": "src/components/ui/undo-toast.tsx",
-      "sha256": "f23a8e73488323d09295eacecda76d3c73f1ced37624e1febd0d544154977da2"
+      "sha256": "6dca6dc922bafbcbc7a96d48c9a3272dbd31173817ec387e0ab373732f38e677"
+    },
+    {
+      "path": "src/contracts/fixtures.test.ts",
+      "sha256": "a1c838ac7a0d14752e3aa9d46cf2e7984aec03d263d470cc82a2bf388e731680"
+    },
+    {
+      "path": "src/hooks/__tests__/ratingAusente.test.ts",
+      "sha256": "8a1289fe8e81cff4c671688f40d18099b99163de3b573e91bcfbafdfb10297be"
+    },
+    {
+      "path": "src/hooks/__tests__/useAccessibilitySettings.test.tsx",
+      "sha256": "980b862cc94fbe0f637281c9d699a5cdd32cde6025d2561dd5cbe58c973015d0"
+    },
+    {
+      "path": "src/hooks/__tests__/useSidebarCounts.test.ts",
+      "sha256": "7890b0d35575cf1af59df61bc10fdb9d19bdb8207f78c9c4f9d4a6de611a4a0f"
+    },
+    {
+      "path": "src/hooks/__tests__/useUAPI.wallet.test.ts",
+      "sha256": "e3f812abd92334e26f39d63e1649adad86f3b39b23b8def345a7bbb4dd2555d9"
     },
     {
       "path": "src/hooks/healthChecks.ts",
       "sha256": "54fdfa7d70ca3e41ec04b3d4ef2251b0f97e537080eda4e1db8867455ee06f7b"
     },
     {
+      "path": "src/hooks/jobQueueButtons.test.ts",
+      "sha256": "95d562168f0cbaaa5a78ded15a7015cddc076e02a9409775c131cc7ffc2d74c0"
+    },
+    {
+      "path": "src/hooks/navegacaoProviders.tsx",
+      "sha256": "fcb8b6b946aca3e8d8411fd84b09bd77683ee558a3ed6137f3e674c382f066e8"
+    },
+    {
+      "path": "src/hooks/systemHealth.test.ts",
+      "sha256": "df5ce14ea1e4cb6b4c3c3df7535aab287e4600646982a8ec883a4f8b6dc0102e"
+    },
+    {
+      "path": "src/hooks/use-mobile.tsx",
+      "sha256": "c17d21b163839a569eedfdab20258b5bee9328bc6e29b14fdfcdebe2bcf24c52"
+    },
+    {
       "path": "src/hooks/useAccessibility.tsx",
-      "sha256": "8f47e091d3de0e2a2a52ef1551e82b42ade5a347ffc2382699b21b18126b7c45"
+      "sha256": "4e5ce5f2546088d70c00904d0780174fc7c85cdb38e1b0340046cff84c78e59f"
     },
     {
       "path": "src/hooks/useAchievementsSystem.tsx",
-      "sha256": "514bce7fe9e66be6d33b20e5ef61f9e2edbdf330587d0916773f151a4fa6347d"
+      "sha256": "0bd1094dd01c48f6ec7b8bebf2c1f9cc1585a59fc26e53666b56c7061646df14"
+    },
+    {
+      "path": "src/hooks/useAdvancedReports.ts",
+      "sha256": "8a2738c54da7dc62168a04bbc1279a2155d78e7734754eba87ee52c3a13fd44f"
+    },
+    {
+      "path": "src/hooks/useAlertSettings.ts",
+      "sha256": "197941e0fb6113dfbdf589d55490a5e3db72b394f25974295631584845198aa2"
     },
     {
       "path": "src/hooks/useAuth.tsx",
-      "sha256": "6d3bdfc245a3ea2edbd5fb58be4605796b643366f966678751300994186dcc71"
+      "sha256": "53e608cf0a720bea7455d7d39daaa3a8cd74188ca1f50027d1f84c222dbb6bb0"
+    },
+    {
+      "path": "src/hooks/useCommandPaletteSearch.ts",
+      "sha256": "48dcce8f08f96bd0109f27d55079936ae6e7de4a20c06d21a22db441d2683e12"
     },
     {
       "path": "src/hooks/useDataRefresh.ts",
-      "sha256": "041c0f008efdf3efbe70d07884a583270ad130093e90a52022f1f4eed5cb4876"
+      "sha256": "8450eacf7283e61808a0f2f9d2a0eb456090077071f817e4454c4855f3602ea3"
+    },
+    {
+      "path": "src/hooks/useDeviceDetection.ts",
+      "sha256": "d905b1c2cabd6a99c5f62f6fa0671db1d8945fd7e431bc7766374090f043fd83"
+    },
+    {
+      "path": "src/hooks/useEvaluateDriver.test.ts",
+      "sha256": "6f80c790ac41884d0b90b262a8cf2ee0e7c65e7c877e8bbe0c0cb308aa19da22"
+    },
+    {
+      "path": "src/hooks/usePermissions.gate-error.test.ts",
+      "sha256": "768a73991a358be9071c30271bac0224ba19199062ee74139d42d7f24b7b25d4"
+    },
+    {
+      "path": "src/hooks/usePredictiveAnalysis.ts",
+      "sha256": "0a975c0767866cf8f8165d2aba63c3cb7c330aadc2b7cf43de9641ea1e4efcd4"
+    },
+    {
+      "path": "src/hooks/useRegionResolver.ts",
+      "sha256": "29b856bf7708650cb7ff105efad7bde702e55ed391a077d175ab28fb48315d18"
+    },
+    {
+      "path": "src/hooks/useReportPresets.ts",
+      "sha256": "63ac2b3dd5a30770ab9d26a7f09857fdf6e8a8e29cba69d2f9b2f301f9715a15"
     },
     {
       "path": "src/hooks/useSecurityPushNotifications.ts",
-      "sha256": "63c44d5bab1794fa16d605453cd78ae832d4a950e6b5c77e8c09917b5700c6ec"
+      "sha256": "68bb63262f3f271377dfbd7a503fa430722da3549e9f0e2f9439bb2810060d99"
+    },
+    {
+      "path": "src/hooks/useServiceWorker.ts",
+      "sha256": "07c5995fdcbb548197858c8a3ad1cf6aefa5e4cc95a5cbf5d99253b2e5aaaecb"
+    },
+    {
+      "path": "src/hooks/useSLOAvailability.test.ts",
+      "sha256": "a1cc7fb9e241cb8387eb533f85b80a799de36f0e0b8388e2c760b51f3f277ca1"
     },
     {
       "path": "src/hooks/useWebAuthn.ts",
-      "sha256": "75f7850c011b08023a6ba162acd83d9f4388390da71721dcb4963a35bc1b0c1e"
+      "sha256": "f9e787783c5880b37ed2f9e52a58d9be3587d5073cbd729d3db551512843ecc8"
+    },
+    {
+      "path": "src/integrations/supabase/previewAuthStorage.ts",
+      "sha256": "364a380f7ee1fb15b16b6181e2b89c40ca39853416bee2253a27740d64ea5403"
+    },
+    {
+      "path": "src/lib/__tests__/lalamoveContract.test.ts",
+      "sha256": "c8235de66776bd86542991aa6191fc0f53bafa217377f04e45a0dbeb9763eb20"
+    },
+    {
+      "path": "src/lib/__tests__/motionTokens.test.ts",
+      "sha256": "c6ec63a718f578714e9daeeca76c67b9fc74fe58e303ec8a9a081d0434fd3e78"
+    },
+    {
+      "path": "src/lib/__tests__/orderSearch.test.ts",
+      "sha256": "81139a8d59e029cb79aa58feb586146868ebd8b835a4496b94f5cbc8f6c921ab"
+    },
+    {
+      "path": "src/lib/__tests__/previewHosts.test.ts",
+      "sha256": "1ecb201dd74dfd404e7d64fbe34065e13a4031178b9cba075c928c2940b0bc22"
+    },
+    {
+      "path": "src/lib/__tests__/privilegedRoutesMfa.test.ts",
+      "sha256": "4128225edbedfadab5553e55a3d061db3616cade06c608f8bf390e1e7c3ef595"
+    },
+    {
+      "path": "src/lib/__tests__/sidebarRoutes.test.ts",
+      "sha256": "5d814a1b0ccde270ed41a938d073cfae73b184e0fcd88e4f4ac2710dccc33412"
+    },
+    {
+      "path": "src/lib/__tests__/statusPalette.test.ts",
+      "sha256": "99e51e230910a3e16cd63567c8c2ded621ea72b7660f52a008e783732eef69a2"
+    },
+    {
+      "path": "src/lib/lalamoveUapiPayload.ts",
+      "sha256": "eade201c638e4fa30c3aea125e87bd44b99a4fbacc7e31f6e79d065122313043"
+    },
+    {
+      "path": "src/lib/money.ts",
+      "sha256": "d9ed874518b9c53e362c8e13c387307658835d0163b2a8b391fb8b07437a065b"
+    },
+    {
+      "path": "src/lib/wcag.ts",
+      "sha256": "b41a8c8a2a556d5d3fd291ac91981203b8521c557ddb4d3065913817a698eeca"
+    },
+    {
+      "path": "src/pages/__tests__/abaNaUrl.test.ts",
+      "sha256": "cc1cac3eee534e1382608a9180c1c260f4dd6808a9b799e7291a76852a17a525"
+    },
+    {
+      "path": "src/pages/__tests__/DashboardRedesigned.swipeAlerta.test.ts",
+      "sha256": "847f1e2161868200a7e4f5c5fe70808b601fc8d9a461ba0ce3882f5f0b9eb0e2"
+    },
+    {
+      "path": "src/pages/__tests__/riskRuleFields.test.ts",
+      "sha256": "bbd2dd4a58a40b2fa58383659d577504fe962d876bb7c38e9ee96d06affbc3b5"
+    },
+    {
+      "path": "src/pages/advancedReports/__tests__/reportsSections.test.tsx",
+      "sha256": "22aa41030c1e2fa1442675ec71ae0acda81caee9c7bbfbded72c426571f3cb19"
+    },
+    {
+      "path": "src/pages/AlertsPage.tsx",
+      "sha256": "ae237310cbb5ff55d6efe0d8401c28c0b5e0da6f9c4156539cb48cdac6c45bad"
     },
     {
       "path": "src/pages/AuthPage.tsx",
-      "sha256": "4a691ff64dbadc215cda4ff6334ea712ad197481f59f59c35a6cdf72b63e8c23"
+      "sha256": "c5022fdbfe289c40e90eb651c5a386ef877c802f2c19af801e06f50c8f6c6a28"
     },
     {
-      "path": "src/pages/JobQueuePage.tsx",
-      "sha256": "7e07e77ef4d9995a881479f149d85d42cf6c33db6ff415dc54632a9a185db966"
+      "path": "src/pages/camada-servicos.test.ts",
+      "sha256": "a80e9e358e7c14ac591b2f9cf7ceffd3a96d9c94b9a6376ec750803b8635f996"
+    },
+    {
+      "path": "src/pages/dashboard/__tests__/quickActionsPanel.instalado.test.ts",
+      "sha256": "6b7bbfb06097f9f4d63d81c42388e75ed8f71e6eb3ada8bcfe6a6817700212a8"
+    },
+    {
+      "path": "src/pages/geo-ip-aviso.test.ts",
+      "sha256": "99491bc96a938a6439a042822bb5344d36615af5caa2061aba1f853860d97db0"
+    },
+    {
+      "path": "src/pages/IncidentsPage.tsx",
+      "sha256": "f7e8bf5ec89b2b098d2a1ace6d7dcc188a8a22f85ad8b6af9977422aeb69b597"
+    },
+    {
+      "path": "src/pages/mapsSettings/__tests__/constantes.test.ts",
+      "sha256": "fe591846a6ff9a4b5fd68aeb2246fcd63af949dbe48d9dfb778217e5a98fc141"
     },
     {
       "path": "src/pages/orders/OrderCard.tsx",
-      "sha256": "2520c523a48057b5874b6e144b6c92bd332c7287bca5e859fa4e45b13a47bb38"
+      "sha256": "1813c00672272236cabdb6da4b401976b04f1e405aae139d2b8ebb31ee0b7b69"
+    },
+    {
+      "path": "src/pages/OrdersPage.tsx",
+      "sha256": "729477ed2f6e3f194356f0d4a580ad2cec522033d45419f460a2fc7ecd129e47"
+    },
+    {
+      "path": "src/pages/PerformanceDashboardPage.tsx",
+      "sha256": "e4e024db79d687806061fe3ec28c96b3bd107cb649800ed20b24fac1d18f8d9e"
     },
     {
       "path": "src/pages/ProfilePage.tsx",
-      "sha256": "deca9fd9a43ec509c079509093d5ecbf272be406fe1a1f746cc49b4e9811f833"
+      "sha256": "87fc6832263b0a52f589bada6577e98bb179c3ea036f3905833049eeb6b402dc"
+    },
+    {
+      "path": "src/pages/RateLimitDashboardPage.tsx",
+      "sha256": "c291a692c5108bee59d8cbfae1bedcdc057eec5400db56a420143f3b92dadc96"
     },
     {
       "path": "src/pages/reports/useReportData.ts",
-      "sha256": "0ee6c23f92028a37620602f44511454ebf1f593daa8b265bc0484c0c34e35c79"
+      "sha256": "1b271106785dd95e19f64cd3be1afababe23bf4a99a6290323a49c18cc07310a"
+    },
+    {
+      "path": "src/pages/ResetPasswordPage.tsx",
+      "sha256": "46d75662076b3fd2ce482bc1d09338f84d2a6fdd04572ef51eb42ba8eeeaae5f"
     },
     {
       "path": "src/pages/RiskRulesPage.dialogs.tsx",
-      "sha256": "d5035098341544a90742d3d1169f37d172f022a3ea374487b5f804c90f36ceb4"
+      "sha256": "a309931e2878f7ff052cda62ab4f7b7dec47c1cf065ca500bb5b4e67871a8b01"
     },
     {
       "path": "src/pages/WebhooksPage.tsx",
-      "sha256": "00af40bdc725a5e2f18d8dcb11e5f8b01fdaf0a0c74fbcfbeab633cc2e3ce63c"
+      "sha256": "7bf88f830ca8214b70eee21af7fe066f7dfc08c29e6023c4356d3e6e8db436ac"
+    },
+    {
+      "path": "src/routes/__tests__/inventario-rotas.test.ts",
+      "sha256": "b02158e97bef9847047d880101aeb69a804827efe0e03142cff37ce660cb23cf"
+    },
+    {
+      "path": "src/routes/__tests__/route-config.test.ts",
+      "sha256": "02448094a5e692be6d85b70ee139d0b7c86386b2fe541d89c10b04e91f59f867"
+    },
+    {
+      "path": "src/types/__tests__/tiposUnicos.test.ts",
+      "sha256": "0664160dc25f5f9d1a2c2e2836274102f34135bbdb15657c8f0e04a21fed33ab"
+    },
+    {
+      "path": "src/utils/webVitals.ts",
+      "sha256": "371639a19dc0b15fd1b2a15a15eb87eb060ebef4a6da1de3e5b6ec8d0c434751"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "36b8ed79e73d854dfb1ad6aecb8dd8ee03b3140ecbaaf18738278871cf25fe85"
+    },
+    {
+      "path": "vitest.config.ts",
+      "sha256": "b0693e9a94756aa92dfb42667bb35bbf8dd3e813e7e74eee6448440bd86a073c"
     }
   ],
   "issues": [
     {
-      "file": "scripts/apply-rls-fix.ts",
+      "file": "e2e/deep-link-aba-nova.e2e.ts",
+      "line": 52,
+      "column": 36,
+      "endLine": 52,
+      "endColumn": 77,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "3f42f81c6b9123a57165ede4145cbc726adba900484af691eb8708ab7c51e6f4",
+      "lineHash": "810c3437821e45c64d2411f3ecc697cf37a7fc2b81e79b932475c4558e9c5260",
+      "contextHash": "f1ca423082a81605c6f649d36be56461907a3b1c4702bbb96215fdcf3c67324e"
+    },
+    {
+      "file": "e2e/deep-link-aba-nova.e2e.ts",
+      "line": 70,
+      "column": 38,
+      "endLine": 70,
+      "endColumn": 86,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "61753e9fcf51427fadc918b1b9561d8510eba3ebaeaa7bcb5ecfbe2394b3dcf1",
+      "lineHash": "533cda6adb99b5e3d0a484dd645b7032c9e526d987ea43c0d38086a8ab826e8e",
+      "contextHash": "cded44dc8925191ea3621d838f9c50b082121e7a0d2da6b66095cce1ac4308ac"
+    },
+    {
+      "file": "e2e/global-setup.ts",
+      "line": 83,
+      "column": 3,
+      "endLine": 83,
+      "endColumn": 51,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found mkdirSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "cec76be0862c88df460bec82b4725c7a6696c7b90ed7990852ac43d5a7ecb406",
+      "lineHash": "14212a4bd4813cd305ad8b5f150b5d30429f6c48310bf73463ade6ea7523e1fa",
+      "contextHash": "2e28fbdb9d9539a3d2ca1fc03abfe54917b1d81ef32f3497942ae29c286f1de5"
+    },
+    {
+      "file": "e2e/global-setup.ts",
+      "line": 84,
+      "column": 3,
+      "endLine": 100,
+      "endColumn": 4,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found writeFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "91f79bf386c7c2c37d8a6f932f1c7d9308d3d1a1a24231f00933b6c977fc27a6",
+      "lineHash": "69b5ecf7b2611430762e30bb6e6091e5b1d92d3476734a7f7184648930aef93a",
+      "contextHash": "7803d568dd4ffea669b663f428a8f1f375b80f366443fdbc2d7de0c7a7743906"
+    },
+    {
+      "file": "e2e/helpers/fluxo.ts",
+      "line": 114,
+      "column": 24,
+      "endLine": 114,
+      "endColumn": 76,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "6d26be236b6246706a82413af44c4111336adc2c81f77e8773586e5fdddf0384",
+      "lineHash": "fa319261a525d7df4947f347a652717b7a45dd53b5553c2cfe1e5183af441651",
+      "contextHash": "597e2f9e3d08288c71eddd9e687c4dd5723ccf150fd42537901ee31dc97b3142"
+    },
+    {
+      "file": "e2e/helpers/papeis.ts",
+      "line": 29,
+      "column": 10,
+      "endLine": 29,
+      "endColumn": 29,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found existsSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "32a1843a04e86f90540f75d9a79483e7fbfba0a44783c7b9311e2eaa3fb07eb5",
+      "lineHash": "312409b880721545a0c186c9fb90644bff674fc9ae01c4f278b6396c4b0fc24e",
+      "contextHash": "a4d66c33df1c776bc306cf1ba51939a2cc848fa1c28c0348bd83d20a7fd3cb4c"
+    },
+    {
+      "file": "e2e/navegacao-movimento.e2e.ts",
+      "line": 19,
+      "column": 32,
+      "endLine": 19,
+      "endColumn": 76,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "c97b72e9f7f0cae4eee4d3e5144622d3e4da37f62ef14129ff838c2ec48ee83d",
+      "lineHash": "5463ddb0f72575a0783b0ba340456da51625c2c5708a75e6f7ca5b8a3026bf5f",
+      "contextHash": "8a2461fbaee71b58e88406499ea8ddfa95c3a9ef36f7c6f3834ea97d9e00d600"
+    },
+    {
+      "file": "e2e/navegacao.e2e.ts",
+      "line": 57,
+      "column": 32,
+      "endLine": 57,
+      "endColumn": 81,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "4bb92b9ce099f879d2d9129bb543cd3d43312726e23f328e01bd87fe7b5ba5cd",
+      "lineHash": "b433213f8d120d1c27aa0f26ac6befb989d3fbc38553b76f68425905fcd88414",
+      "contextHash": "1c9b9a7139f53e11731d6f4a958c1e542cf3dd30734c2b306d788ab7e0db35d9"
+    },
+    {
+      "file": "e2e/navegacao.e2e.ts",
+      "line": 93,
+      "column": 36,
+      "endLine": 93,
+      "endColumn": 84,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "0d5d113b5f405337601d509fb5d2e98ced04888160ffd1bcf7d4787fefefe270",
+      "lineHash": "dd3bd5e9864b236c961c34d7133cb091694d5634f24f11072a5d22fb45ee1980",
+      "contextHash": "04b013eb0760c67959fb48986ff9374da5fa87cc167925d23610a738289d8ff6"
+    },
+    {
+      "file": "scripts/legacy/apply-rls-fix.ts",
       "line": 6,
       "column": 7,
       "endLine": 6,
@@ -237,7 +699,7 @@
       "contextHash": "575a6aaba4f335f1ebf00cb2e4b2b7d163138daf9e83efef57cafe37487c6a49"
     },
     {
-      "file": "scripts/fix-dashboard-via-api.ts",
+      "file": "scripts/legacy/fix-dashboard-via-api.ts",
       "line": 44,
       "column": 15,
       "endLine": 44,
@@ -251,7 +713,21 @@
       "contextHash": "6fca78863b8056afcd81a0e5bf575f7d31afb377dc3e2bcdd76ec65239168607"
     },
     {
-      "file": "scripts/list-tables-v2.ts",
+      "file": "scripts/legacy/generate-dashboard-sql.ts",
+      "line": 14,
+      "column": 14,
+      "endLine": 14,
+      "endColumn": 44,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"fs\" with non literal argument at index 0",
+      "spanHash": "617bafca918abbeef592ad323d31ebae88e3c3bcb3ab4f9b05948faa62edbb52",
+      "lineHash": "7578b8ee72db5ba319f93e44251b8de3a53e2d7e13bcc8ea4759fa77559aab68",
+      "contextHash": "33bd226fd5824126c483e30e03bd50107cad4c31e28ca154cf6fc52fa6feed82"
+    },
+    {
+      "file": "scripts/legacy/list-tables-v2.ts",
       "line": 15,
       "column": 9,
       "endLine": 15,
@@ -265,7 +741,7 @@
       "contextHash": "a7acdfb9b87d113c007b764829addbe1761583aba408ca621f7069f7ff29ab4f"
     },
     {
-      "file": "scripts/list-tables-v2.ts",
+      "file": "scripts/legacy/list-tables-v2.ts",
       "line": 48,
       "column": 14,
       "endLine": 48,
@@ -279,7 +755,7 @@
       "contextHash": "ef785cc30e1e24804e4e3948199d05668bec47d0da40b9ae1cf4c7b7da12f146"
     },
     {
-      "file": "scripts/seed-contacts.ts",
+      "file": "scripts/legacy/seed-contacts.ts",
       "line": 69,
       "column": 16,
       "endLine": 69,
@@ -305,6 +781,342 @@
       "spanHash": "ba477a0ac57e10dd90bb5bf0289c5990fe839c619b26fde7c2aac62f526d4113",
       "lineHash": "5a9732e58b2bddb6885f3462df661adbb2a9d3d29fa191343d403e15823ecdfa",
       "contextHash": "e378e1eb6c5c511d66f8a36fbccdd31f52819145998dc0907096c158d2dc2321"
+    },
+    {
+      "file": "src/__tests__/a11y-estatica.test.ts",
+      "line": 109,
+      "column": 18,
+      "endLine": 109,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "9d93bc868154690e27ee320f99d6ebc3c6e781ac5460b61dd6ace80a8ba7a51c",
+      "lineHash": "a454eb59e902fb5fe44d034d92a099432064f69d8758fa0d9f81a7226462aaeb",
+      "contextHash": "d38d3d569228b7cc218edcf838cb050c83219971dc5eda9d2480a6e26ce53937"
+    },
+    {
+      "file": "src/__tests__/a11y-estatica.test.ts",
+      "line": 14,
+      "column": 10,
+      "endLine": 14,
+      "endColumn": 26,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readdirSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "a3b335769bdf5af3b02ca0db26a427c83de99c6933ae6dabb8acc19fc3983ef8",
+      "lineHash": "6b1304ba87bd6c8b0eea8b7941d9a312f391d4e532e7d7fd0c032f8ecb463a96",
+      "contextHash": "9bbdb08eecddc7d6a34ec4960059602775216dd56cfcbcff656f7b90c3353fa4"
+    },
+    {
+      "file": "src/__tests__/a11y-estatica.test.ts",
+      "line": 16,
+      "column": 9,
+      "endLine": 16,
+      "endColumn": 26,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found statSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "25b5c899725f1c1f6bbdea2ce15aca65eb5b3e231ca33d7122d241760e903727",
+      "lineHash": "b6c1e912abee55b2f4f7964e6297540656169aa61890ce45b76d98361ebb566c",
+      "contextHash": "c0501a0e0b0b33c50ea7cdbe1503f0d1cb846281e9c2935693696684ec772420"
+    },
+    {
+      "file": "src/__tests__/a11y-estatica.test.ts",
+      "line": 25,
+      "column": 22,
+      "endLine": 25,
+      "endColumn": 51,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "0ec5d4ed58c660c4f264ed73ee9b7502d82bcc5e099be474c8cad68cca6404bf",
+      "lineHash": "722d5ccd432b37697237305453ce494315e226385756bac66e9103624a78ae4c",
+      "contextHash": "88af7a9bb96941ee786bec50e92d36e9ab66beb5257797749af19a99bd7aa2ef"
+    },
+    {
+      "file": "src/__tests__/a11y-estatica.test.ts",
+      "line": 45,
+      "column": 24,
+      "endLine": 45,
+      "endColumn": 53,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "0ec5d4ed58c660c4f264ed73ee9b7502d82bcc5e099be474c8cad68cca6404bf",
+      "lineHash": "722d5ccd432b37697237305453ce494315e226385756bac66e9103624a78ae4c",
+      "contextHash": "95bf7a3d5d5acefcb9f8e205a225d09cf4b977eb957f0579e0a4c8451d3c680f"
+    },
+    {
+      "file": "src/__tests__/a11y-estatica.test.ts",
+      "line": 46,
+      "column": 36,
+      "endLine": 46,
+      "endColumn": 71,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "581609e0192aca07c8faa7337c0c8c58bcb3d70dfa229f333f212f166553dfce",
+      "lineHash": "e97f82132fa36fead48e89588dae75e4c8299c786d49a87925c61fb0b3e35179",
+      "contextHash": "5a6d8a0ae78f10522014ed9fbd2c3a35e5ff8728596cff977170e8da92751df0"
+    },
+    {
+      "file": "src/__tests__/a11y-estatica.test.ts",
+      "line": 97,
+      "column": 24,
+      "endLine": 97,
+      "endColumn": 53,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "0ec5d4ed58c660c4f264ed73ee9b7502d82bcc5e099be474c8cad68cca6404bf",
+      "lineHash": "722d5ccd432b37697237305453ce494315e226385756bac66e9103624a78ae4c",
+      "contextHash": "41bb6fd26c4ed428f35140a1eb134edf2d9781770973a9bbcbb0b7c7c13f5210"
+    },
+    {
+      "file": "src/__tests__/a11y-landmarks.test.ts",
+      "line": 11,
+      "column": 34,
+      "endLine": 11,
+      "endColumn": 75,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "dab656d0675eb7da7c798373f32ebbe89dc63bad9ca7d61d710cf0e8579e378b",
+      "lineHash": "aa07906e383d1f3eccf8f35b8ba9b8f0239ee40b4b113db04fa61563383dde11",
+      "contextHash": "2e2a61bc1b53c35d7bacd69a0635e056da9bddf55ada800e1e46f4dcad042c09"
+    },
+    {
+      "file": "src/__tests__/App.motionConfig.test.tsx",
+      "line": 12,
+      "column": 17,
+      "endLine": 12,
+      "endColumn": 71,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "af3604a0b7adffaede2da5a4b2d89606a5020a206d0dde6fba4432aa9c1509d5",
+      "lineHash": "c8846da80e96d60f74c73b3e7e18f62adb1a15a7012931ad2138501d29dc9092",
+      "contextHash": "f25b23a5d163e4f88d964b5b61938b0075fcd4ef33835d5eaf63e278b5ec4042"
+    },
+    {
+      "file": "src/__tests__/appRoutesSuspense.test.ts",
+      "line": 10,
+      "column": 19,
+      "endLine": 10,
+      "endColumn": 78,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "030094cc306ade68173e112864b71fd0ae789339558c0c8ad426c752f570f886",
+      "lineHash": "badb6bd4e01df7adf7041e664bc09656ec6f729cf330dac4a94de90c053b178a",
+      "contextHash": "9d51336499fd7843d91e629d705c2ea9d95a5ce71dd3ea3992384472fc51e1b6"
+    },
+    {
+      "file": "src/__tests__/appRoutesSuspense.test.ts",
+      "line": 26,
+      "column": 76,
+      "endLine": 26,
+      "endColumn": 101,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "cf25ef0b335cf99d4d853b810b84dc640f0998093431a381df351ce073f3d428",
+      "lineHash": "6b36212c20bab24098f8ba5c67499e72054744cd5d7177befce9b83f726e03b2",
+      "contextHash": "17a243fb81d86c8e88a0e9e0147c7927e8e330e46932909a22c8b22756ad4879"
+    },
+    {
+      "file": "src/__tests__/contraste-alto.test.ts",
+      "line": 14,
+      "column": 13,
+      "endLine": 14,
+      "endColumn": 74,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "21ee75a985a3764b8d45a5a1c026abbe944a5149b331c4a6c7b49f4154dc0a8d",
+      "lineHash": "be042dfd3b6346ebd981fb100696f79b8c6bc5ba45853f38fec2ecf96ff033ec",
+      "contextHash": "1537eaf17a04954e21833b8e852763ecf52761780a6b769a13ca183e0fba2e11"
+    },
+    {
+      "file": "src/__tests__/contraste-tokens.test.ts",
+      "line": 10,
+      "column": 13,
+      "endLine": 10,
+      "endColumn": 74,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "21ee75a985a3764b8d45a5a1c026abbe944a5149b331c4a6c7b49f4154dc0a8d",
+      "lineHash": "be042dfd3b6346ebd981fb100696f79b8c6bc5ba45853f38fec2ecf96ff033ec",
+      "contextHash": "71fb33de6d8cc84c27d2e06780820d860bcc41c8a2d803e85aae415c532b0d3f"
+    },
+    {
+      "file": "src/__tests__/contraste-tokens.test.ts",
+      "line": 21,
+      "column": 34,
+      "endLine": 21,
+      "endColumn": 104,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "b1a080469803ce98643f11e498b892a82855404e86c27273132f25c17f48e9db",
+      "lineHash": "641060626c0b2cbc1efc2be762f50b61a1b7728bff700414957865bb3683afb7",
+      "contextHash": "4b2f6e99b9897dd0edbb646cf1421f40de733e51d1dea32a40aaf2ac5751fd53"
+    },
+    {
+      "file": "src/__tests__/csp-bloqueio.test.ts",
+      "line": 13,
+      "column": 3,
+      "endLine": 13,
+      "endColumn": 59,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "7699fdae6ad8fc68b3ed644309910c1a25173bee7fb3940404779eafbd30793b",
+      "lineHash": "cc1b59952016ddfcb9f2fcf70d414ec5343c85f8cdf7de8a4b28afd2b3b49230",
+      "contextHash": "6c6fb1a34bfcd93de3bd1c999157bf3c03cdbe388a7179b17a2d7924f990323a"
+    },
+    {
+      "file": "src/__tests__/etapa-104-dialogs-sob-demanda.test.ts",
+      "line": 9,
+      "column": 22,
+      "endLine": 9,
+      "endColumn": 96,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "d4b602bfc9618cf2367990258d923dc8b02dc1d438d97cc2dd1cef617d5f0e8c",
+      "lineHash": "8213046c51f456f6704fd4769fce0a2cca6fcc4f488a8893ef8de19610f144b7",
+      "contextHash": "32ed875d2718b07c6d24f986abc72e72abb0e1e7d91f3ef7d6a04589f3a5e2ed"
+    },
+    {
+      "file": "src/__tests__/nav-escala-zoom.test.ts",
+      "line": 11,
+      "column": 34,
+      "endLine": 11,
+      "endColumn": 75,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "48c7e78c2f6b48927d0888de1cac0919c80bff8032fd89c5dbc6266c892acd91",
+      "lineHash": "f701732ea8ab98aeeffd8eef3c1776db9f42e12eb7643a20f14e0469e86afa86",
+      "contextHash": "fcbcf09f840689741c692471a656fee1f18a44325389a714512a9fdf225b123d"
+    },
+    {
+      "file": "src/__tests__/perf-img-lazy.test.ts",
+      "line": 12,
+      "column": 10,
+      "endLine": 12,
+      "endColumn": 26,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readdirSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "a3b335769bdf5af3b02ca0db26a427c83de99c6933ae6dabb8acc19fc3983ef8",
+      "lineHash": "6b1304ba87bd6c8b0eea8b7941d9a312f391d4e532e7d7fd0c032f8ecb463a96",
+      "contextHash": "ff7949319e471ac9cf72374cc3c506ab53a57b614189e4460c8114046331d0bb"
+    },
+    {
+      "file": "src/__tests__/perf-img-lazy.test.ts",
+      "line": 14,
+      "column": 9,
+      "endLine": 14,
+      "endColumn": 26,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found statSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "25b5c899725f1c1f6bbdea2ce15aca65eb5b3e231ca33d7122d241760e903727",
+      "lineHash": "6f28d7bcad37d4558e575daa5f0d95f03013383be618485c05900d0afb6b46a0",
+      "contextHash": "79207f472c3e49527913756f43451ed67135c95fe9ace2352d05d74f3ab4c84c"
+    },
+    {
+      "file": "src/__tests__/perf-img-lazy.test.ts",
+      "line": 19,
+      "column": 13,
+      "endLine": 19,
+      "endColumn": 48,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "581609e0192aca07c8faa7337c0c8c58bcb3d70dfa229f333f212f166553dfce",
+      "lineHash": "5711f62a4653b921d2248783d5781fbf2b5137ce8a644a545bb7de8a6d350bbc",
+      "contextHash": "b94b02453395d021a9b0ba76e53cdce77338ecc4812a86a7da2668c22020e95c"
+    },
+    {
+      "file": "src/__tests__/perf-img-lazy.test.ts",
+      "line": 26,
+      "column": 24,
+      "endLine": 26,
+      "endColumn": 53,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "88905a269526a463cd484012c8b9ebcbaa1b9f0b6dd4ce81469aae51d9e9ff2d",
+      "lineHash": "f23c7c98ae98cdc3ced2975e8bef36d96c56da4b844ad7055e3f2f0f609d343a",
+      "contextHash": "0148002e31dd96bc94b12fe98f6fbf46d964229ef579f6c5ef4dff47b81fce03"
+    },
+    {
+      "file": "src/__tests__/queryKeysCentralizadas.test.ts",
+      "line": 18,
+      "column": 57,
+      "endLine": 18,
+      "endColumn": 86,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "5f12eea979d23e641e3a564cc97dc9dbc21cd6a0c073244dd8fed428ae1f5f03",
+      "lineHash": "7828a05c675aa0d557caa64a7f4d38503c5e85d28d0f0a2fcbca223d7663beb9",
+      "contextHash": "d9a9e12e7953e38ee7cdd5584e0c3aa2c8c44433d8090ec150710e25f182bf0f"
+    },
+    {
+      "file": "src/__tests__/queryKeysCentralizadas.test.ts",
+      "line": 7,
+      "column": 10,
+      "endLine": 7,
+      "endColumn": 26,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readdirSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "a3b335769bdf5af3b02ca0db26a427c83de99c6933ae6dabb8acc19fc3983ef8",
+      "lineHash": "6b1304ba87bd6c8b0eea8b7941d9a312f391d4e532e7d7fd0c032f8ecb463a96",
+      "contextHash": "c8a9c46ed4e7af241889dc8fbb54d88af2a40bbfa9a1ff753b303acbc722858a"
+    },
+    {
+      "file": "src/__tests__/queryKeysCentralizadas.test.ts",
+      "line": 9,
+      "column": 9,
+      "endLine": 9,
+      "endColumn": 26,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found statSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "25b5c899725f1c1f6bbdea2ce15aca65eb5b3e231ca33d7122d241760e903727",
+      "lineHash": "2717737a2e8e965fe28d044f5b32c46f2ac47986903867d6856d998dc1563066",
+      "contextHash": "4dabf363eb124e582e3884f2052a92fd0aa71bcfa35380c99e33200c27ac80a0"
     },
     {
       "file": "src/components/alerts/AlertsAdvanced.tsx",
@@ -419,6 +1231,34 @@
       "contextHash": "328a81da7e494dd79add079d81d2879aaf63ba84b40d4f25a1cad8245e17d882"
     },
     {
+      "file": "src/components/auth/PasswordStrengthIndicator.tsx",
+      "line": 88,
+      "column": 7,
+      "endLine": 88,
+      "endColumn": 20,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/auth/PasswordStrengthIndicator.tsx:88:7 86 | useEffect(() => { 87 | if (!password || password.length < 8) { > 88 | setIsBreached(null); | ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 89 | onBreachCheck?.(false); 90 | return; 91 | }",
+      "spanHash": "cf5f3e53280d137ccea22e8b6b42d3d4631a5c5779dbac1f2ab169c1ef8fca1f",
+      "lineHash": "f3860dbe0e4433aaec969ea2482ca7cd16517c8c6392a21fb766a364ca159f31",
+      "contextHash": "fd60506f327afa0b3e30d40b20fc6765574e64a7843cadeddc77b9de1fff7068"
+    },
+    {
+      "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
+      "line": 47,
+      "column": 13,
+      "endLine": 47,
+      "endColumn": 70,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "98d30ae5d30d39bd8208063c20cec5c848719ab5309e9239f201ec612c00277a",
+      "lineHash": "1692a4e2a7839f3f2e7ebbb325d49f1d1c4d66e77597c88de0260fa4f179f2c4",
+      "contextHash": "45a0e51ec40731610e310035920080622bf550911239e70488f97b3ba620d9fe"
+    },
+    {
       "file": "src/components/CommandPaletteEnhanced.tsx",
       "line": 44,
       "column": 106,
@@ -476,9 +1316,9 @@
     },
     {
       "file": "src/components/ErrorBoundary.tsx",
-      "line": 348,
+      "line": 356,
       "column": 17,
-      "endLine": 348,
+      "endLine": 356,
       "endColumn": 32,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -490,9 +1330,9 @@
     },
     {
       "file": "src/components/ErrorBoundary.tsx",
-      "line": 369,
+      "line": 377,
       "column": 17,
-      "endLine": 369,
+      "endLine": 377,
       "endColumn": 34,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -517,74 +1357,200 @@
       "contextHash": "12756fdeb8f83fbde69858a0b0c6be3b9deab034189262b23bfd298f31f9d92e"
     },
     {
-      "file": "src/components/layout/AppLayout.tsx",
-      "line": 191,
-      "column": 6,
-      "endLine": 191,
-      "endColumn": 48,
+      "file": "src/components/layout/__tests__/etapa-108-header-dividido.test.tsx",
+      "line": 8,
+      "column": 30,
+      "endLine": 8,
+      "endColumn": 79,
       "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
+      "ruleId": "security/detect-non-literal-fs-filename",
       "messageId": null,
-      "message": "React Hook useCallback has a missing dependency: 'allActions'. Either include it or remove the dependency array.",
-      "spanHash": "bd7a181e8160eac829ced42226fc9d7781fa2eafe28f8a4c890031b767e1f70f",
-      "lineHash": "10c18098a98ffdfc7f5a39c9823ada1b2def8e49bab50a5d67d496071d9171f4",
-      "contextHash": "0e9afc20316423f47c405867f3e54c9b765d8063fde99cd8f18e196398e6bd25"
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "8aa47d18bf51f8a2189278043629d64d88c4e300838681576d0c2ac0d6cf81d4",
+      "lineHash": "0fd2f27a478608f4f253933eafe1cb44222d74439444a2181800359aa1c768da",
+      "contextHash": "06789d376b2a7d8efeabd90818df6d7c236559b17f7519d4aa73050104240c5d"
     },
     {
-      "file": "src/components/layout/AppLayout.tsx",
-      "line": 263,
-      "column": 6,
-      "endLine": 263,
-      "endColumn": 71,
+      "file": "src/components/layout/__tests__/Header.tablet.test.tsx",
+      "line": 5,
+      "column": 30,
+      "endLine": 5,
+      "endColumn": 79,
       "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
+      "ruleId": "security/detect-non-literal-fs-filename",
       "messageId": null,
-      "message": "React Hook useCallback has a missing dependency: 'announce'. Either include it or remove the dependency array.",
-      "spanHash": "8f8c71c97d4af57648f53df31072c5cb08b6e8f160cee96b15ac46cf8d2fd667",
-      "lineHash": "010f7fc9e746c95aba953dce942416cd338cfe2863a9dcd9819f779091ff37bc",
-      "contextHash": "3e861c72abd4c739a2c06b1ccd149a6c173c51958afedad8f695f7657e03017a"
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "8aa47d18bf51f8a2189278043629d64d88c4e300838681576d0c2ac0d6cf81d4",
+      "lineHash": "0fd2f27a478608f4f253933eafe1cb44222d74439444a2181800359aa1c768da",
+      "contextHash": "421de8f432e1d0febcb2cdae30114279dae7bca6890bc8914b03a0205a667c77"
     },
     {
-      "file": "src/components/layout/MobileSidebar.tsx",
+      "file": "src/components/layout/__tests__/MobileBottomNav.contraste.test.ts",
+      "line": 11,
+      "column": 13,
+      "endLine": 11,
+      "endColumn": 74,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "19ce4104a6d70ae6b5f94cc9adee71398426db4ea6beaefb146b0ecb821ce64c",
+      "lineHash": "6b9b48a4f8b3de7c8d307c583f5b1355d9788e1850102c7ff6c9044b84890d11",
+      "contextHash": "ba6ca50a429e8a1372d101d0ef673a651ebd97caa530639c0bcd5674b8fc5acd"
+    },
+    {
+      "file": "src/components/layout/__tests__/MobileBottomNav.contraste.test.ts",
+      "line": 12,
+      "column": 13,
+      "endLine": 12,
+      "endColumn": 102,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "fae9c2cb99b9b7628b575d6e55a2f1f21f5f6600378aa108a343edf30b4ddea4",
+      "lineHash": "aee458abce6acd36647869d0377c9b9ebf55424c718898afe5612013c26d4c47",
+      "contextHash": "486d0cff111b5077d1f26ba674b395cd08d51dc318249ada6834f17e90e2e5d7"
+    },
+    {
+      "file": "src/components/layout/__tests__/MobileBottomNav.contraste.test.ts",
+      "line": 19,
+      "column": 36,
+      "endLine": 19,
+      "endColumn": 106,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "17832d657b9b6c47e6579ff58e605f0eabe6682ba8ddc8173218d2c47ca4f616",
+      "lineHash": "6259c5aa4c478f15c222221ccd61b813928c03c4ef2b0cf19eb1c8b8cf70a45a",
+      "contextHash": "d9929bc0a7aece2652a1f2c4b37aa19b95183d2fbbec75915aa43c10e99dbde4"
+    },
+    {
+      "file": "src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts",
+      "line": 5,
+      "column": 30,
+      "endLine": 5,
+      "endColumn": 79,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "8aa47d18bf51f8a2189278043629d64d88c4e300838681576d0c2ac0d6cf81d4",
+      "lineHash": "0fd2f27a478608f4f253933eafe1cb44222d74439444a2181800359aa1c768da",
+      "contextHash": "092a6cac269922985b103c579b2dccbdc51823b3950674d0e7fb22670122df84"
+    },
+    {
+      "file": "src/components/layout/__tests__/PageHeader.test.tsx",
+      "line": 51,
+      "column": 19,
+      "endLine": 51,
+      "endColumn": 35,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readdirSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "a3b335769bdf5af3b02ca0db26a427c83de99c6933ae6dabb8acc19fc3983ef8",
+      "lineHash": "df3aaaba1bb77a6518c38fc951846afd844e07e43cea498a12be30f78588192b",
+      "contextHash": "2cc724aa0760c707de761ae7e6f637c5a0ff1d30bcf0e75d911f00227a998868"
+    },
+    {
+      "file": "src/components/layout/__tests__/PageHeader.test.tsx",
+      "line": 53,
+      "column": 41,
+      "endLine": 53,
+      "endColumn": 78,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "0a8b8c665ba2e09846df07bed21b4542010b150bbea56845fcf4553e3f568682",
+      "lineHash": "cc9018d1067147533262490ac847cf3ca9fb8a355544d2c24deb60f4c05ec2a4",
+      "contextHash": "24b7e4ba36e3ab9b8882247c4f6565daa695b729aaed89a59b8a3166d094976d"
+    },
+    {
+      "file": "src/components/layout/__tests__/Sidebar.navegacao.test.tsx",
+      "line": 53,
+      "column": 58,
+      "endLine": 53,
+      "endColumn": 85,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "4391ef6c4dabe18c1ddc730a0bee6d2dd97650c79a77404c48b31b8a4d3b2b4a",
+      "lineHash": "51f3dea8fb9e591919ddb0369aaa3bd9b566d1dd92f8e3f33c75696e3ce8833e",
+      "contextHash": "d4d66550590c84daf712e154f2448aa792341ef1d42130ed36cccd44d53afce4"
+    },
+    {
+      "file": "src/components/layout/__tests__/tituloDaPagina.test.ts",
+      "line": 9,
+      "column": 16,
+      "endLine": 9,
+      "endColumn": 76,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "20dbb1cb05e2ac62d09ccc0b7e0635e31bec785aadd42edfb9ae813b75654a62",
+      "lineHash": "b159fd068af87471b9ef7986e38123fe02ee866e4562ceef3d032e1027c0c344",
+      "contextHash": "2d04fa3166f751ed8f1a87c65fe4ab0b16300bfb8b2dae3a200c32bba0c26b35"
+    },
+    {
+      "file": "src/components/layout/header-actions-contexto.ts",
       "line": 45,
       "column": 6,
       "endLine": 45,
-      "endColumn": 25,
+      "endColumn": 15,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'isActive'. Either include it or remove the dependency array.",
-      "spanHash": "16547bd13ee7908f4c726e73e74768cc70d850aef8face4f14df8c31c5ece0ba",
-      "lineHash": "63237110682891fae3ec8e8085adec3121db3e5306b520a09bdf4274ecd0aa75",
-      "contextHash": "8c45ee193a646e248166f78b6890d613fc1f45d1a076a5c52195e1ed7a85771d"
+      "message": "React Hook useEffect has a missing dependency: 'acoes'. Either include it or remove the dependency array.",
+      "spanHash": "18ec341692a3ea2d6ce827ad55655b9b42635b9635a224a501248713749a116d",
+      "lineHash": "98a2f275015a141bcf5f9a6750b5cbad9ccc3640c6d40fd44043175d3cb11e6b",
+      "contextHash": "69b364661d87a0a0f8ed6d28482a1aa065ec12e80f86fbb605af205fa3e71b4f"
     },
     {
-      "file": "src/components/layout/MobileSidebar.tsx",
-      "line": 73,
-      "column": 29,
-      "endLine": 73,
-      "endColumn": 30,
+      "file": "src/components/map/GeoHeatmap.tsx",
+      "line": 105,
+      "column": 67,
+      "endLine": 105,
+      "endColumn": 83,
       "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'_' is defined but never used.",
-      "spanHash": "d2e2adf7177b7a8afddbc12d1634cf23ea1a71020f6a1308070a16400fb68fde",
-      "lineHash": "481f4fb4b63d9672d89f9f5988ada77167831c5e2b6a0e4895efc4b67a6a0b69",
-      "contextHash": "3f01b1e5bc148c1d83b133107f74405f678e5ec6f9cddda2c466bf43af3985d9"
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useMemo has a missing dependency: 'construirGeojson'. Either include it or remove the dependency array.",
+      "spanHash": "7587d0266e6c20ce62d84b884ed3e38d46674c72e6513eae11af6f200e419560",
+      "lineHash": "5ecab08822c53681b9d2dd9762a606708ff96f616ee986666ac9fc2097de9040",
+      "contextHash": "a860e250a05dead8ea70257886d27489292b1605caecfd7177db49c3bbb84070"
     },
     {
-      "file": "src/components/layout/Sidebar.tsx",
-      "line": 73,
+      "file": "src/components/map/GeoHeatmap.tsx",
+      "line": 106,
+      "column": 72,
+      "endLine": 106,
+      "endColumn": 94,
+      "severity": 1,
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useMemo has a missing dependency: 'construirGeojson'. Either include it or remove the dependency array.",
+      "spanHash": "0f14cdbc3dbdfac4d17d05b677564de81de765de7e69093e23b309e894ca1b3b",
+      "lineHash": "3dc91bf9850fbe4ab0f4ede06adab3bab68aac6ec2601b8a2ceb2a8e00f6daf7",
+      "contextHash": "e362a0028f0c93a34bbf65b0ad75d3724498e16cf754e28a817e4e31e98ec050"
+    },
+    {
+      "file": "src/components/map/GeoHeatmap.tsx",
+      "line": 302,
       "column": 6,
-      "endLine": 73,
-      "endColumn": 25,
+      "endLine": 302,
+      "endColumn": 19,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
       "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'isActive'. Either include it or remove the dependency array.",
-      "spanHash": "16547bd13ee7908f4c726e73e74768cc70d850aef8face4f14df8c31c5ece0ba",
-      "lineHash": "63237110682891fae3ec8e8085adec3121db3e5306b520a09bdf4274ecd0aa75",
-      "contextHash": "7c8130f1aa690040dd1e012d351d2c0214eafff980c16e538defd078d4291010"
+      "message": "React Hook useEffect has missing dependencies: 'metric' and 'showClusters'. Either include them or remove the dependency array.",
+      "spanHash": "f3115a8f89c0c3ba8ed016ab764450a5b74a9cf8e56c2c2550b28999a62986b1",
+      "lineHash": "af467997f7ba8fbbe9fc8fdd84c81bf0d8b2457300346b188fe09a8f525adcb2",
+      "contextHash": "7b2659b2fbbedac27efe48490dbf1cca4f7361b49d1e7ce2c6a24c3f90805965"
     },
     {
       "file": "src/components/map/Google3DCanvas.tsx",
@@ -671,6 +1637,20 @@
       "contextHash": "2f54c384287da1a257fdb30d0509810cbca4dd90913df3985efae59b1f868308"
     },
     {
+      "file": "src/components/map/hooks/useMapAlerts.ts",
+      "line": 26,
+      "column": 5,
+      "endLine": 26,
+      "endColumn": 22,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/map/hooks/useMapAlerts.ts:26:5 24 | 25 | // Off-route: derivação direta de is_on_route. > 26 | setOffRouteAlerts(prev => { | ^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 27 | const next = new Set<string>(); 28 | trackingData.forEach(t => { 29 | if (t.is_on_route === false) next.add(t.id);",
+      "spanHash": "e2a6ab6cded1e36c5c9d7d20f22447c10df113cefa00897477f7dab7ab973a0b",
+      "lineHash": "978fe0c35f47feea11c2803992b8079b31146aefc41a87a469383a0860438f1d",
+      "contextHash": "2a58482aeac6d7378d2a2e06e2656b4ed93cac4b5b480152b6b940994c692add"
+    },
+    {
       "file": "src/components/map/hooks/useMapboxToken.ts",
       "line": 47,
       "column": 16,
@@ -683,6 +1663,48 @@
       "spanHash": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f",
       "lineHash": "e1be4fdef0777b6419a857a596ee0e6d60ee93858aea1ea66fe44ad2252f708e",
       "contextHash": "e7d1f9ee1bcd64e4f8f97aa7a5e117655941ba4412b79f6d976c03cbd06eb493"
+    },
+    {
+      "file": "src/components/map/hooks/useMapMarkers.route-cleanup.test.ts",
+      "line": 74,
+      "column": 15,
+      "endLine": 74,
+      "endColumn": 104,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "9e91ec98fa091ab486b1b3c0097d664b966c84ede4e8d19663f48d27c96ee4f3",
+      "lineHash": "b39de8b9646cdcf0a97ede61b4644427d5afdb0fb10d059d6df262f053297958",
+      "contextHash": "dd34f9092bb6e2351164ea4d1758915b7832f9396953d575aabf096570056917"
+    },
+    {
+      "file": "src/components/map/liveMap/useLiveMapView.ts",
+      "line": 72,
+      "column": 53,
+      "endLine": 72,
+      "endColumn": 63,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/components/map/liveMap/useLiveMapView.ts:72:53 70 | 71 | const stoppedSince = selectedId ? stoppedAlerts.get(selectedId) : undefined; > 72 | const stoppedSeconds = stoppedSince ? Math.floor((Date.now() - stoppedSince) / 1000) : 0; | ^^^^^^^^^^ Cannot call impure function 73 | 74 | const vehicleCounts = useMemo( 75 | () =>",
+      "spanHash": "d8171d118e19556010680eb7b3001365c6aed91869027eb5edd26dca0c6c2609",
+      "lineHash": "54391baa99fef0b1e18bbcaebbf89be0a81929d197fc8ea0fcd748b70392c23a",
+      "contextHash": "f243a59e5abab2c7078877e26cc613fa646f89f44ad66bdf8586531376b87308"
+    },
+    {
+      "file": "src/components/map/liveMap/useMapLayers.ts",
+      "line": 145,
+      "column": 6,
+      "endLine": 154,
+      "endColumn": 4,
+      "severity": 1,
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useEffect has missing dependencies: 'FAR_ZOOM_THRESHOLD', 'VERY_FAR_ZOOM_THRESHOLD', 'mapContainerRef', 'mapRef', 'mapStyle', 'preferredProviderRef', 'setIsFarZoom', 'setIsVeryFarZoom', 'setLoading', 'setRasterTileFailed', and 'showTrafficRef'. Either include them or remove the dependency array.",
+      "spanHash": "0c531d9ae61775368cf94e91b1397232c42d36f67861466f8688bd2e1ff980bb",
+      "lineHash": "5af9a6419d927d6274a4150d9c0f167a9addc9eb6b28a0f7382528227c7df710",
+      "contextHash": "6853fc3a9917b4e2d4266b659dcd699e0f8097733f4e2f995933752f2f200878"
     },
     {
       "file": "src/components/map/MapSettingsPanel.tsx",
@@ -727,32 +1749,186 @@
       "contextHash": "cb51bd9054fc829cfa040446b9a291434342eef51604aac8b22e0ea7393e0d8c"
     },
     {
-      "file": "src/components/notifications/NotificationPreferences.tsx",
-      "line": 122,
-      "column": 14,
-      "endLine": 122,
-      "endColumn": 28,
+      "file": "src/components/map/OrderTrackingMap.tsx",
+      "line": 210,
+      "column": 6,
+      "endLine": 210,
+      "endColumn": 49,
       "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "1beb8757cfe7ef0c88fea17c12f5153813f5c089addca0228d59fa8342431f1b",
-      "lineHash": "60f35a5c2b6b5cb927b52e72247809469605a2bb0a8f0abf0885793733073530",
-      "contextHash": "29e127264c6b9633e1c3e1f30dc8dafb1dbf92cdf0c7a211d617b8b889254d95"
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useEffect has missing dependencies: 'apply', 'center', 'points.length', and 'rasterProvider'. Either include them or remove the dependency array.",
+      "spanHash": "a337b75ce60c52f24fb04e09ae788e34543dc5979880ac7f7912d180fe5af2bc",
+      "lineHash": "503ad2fa73deb7e866160b787c4141573fd9a507197a2bf860c62c0a01453ad1",
+      "contextHash": "93a0e6d2519faccdbc9d83183f3ddd68089375343da225b890905b2e2078c7c6"
     },
     {
-      "file": "src/components/notifications/NotificationPreferences.tsx",
-      "line": 135,
-      "column": 14,
-      "endLine": 135,
-      "endColumn": 27,
+      "file": "src/components/map/OrderTrackingMap.tsx",
+      "line": 226,
+      "column": 6,
+      "endLine": 226,
+      "endColumn": 103,
       "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "97d3274f9e2a8c2e33d83988d30e261e4ba255362f10b1eafa1595683e76b02c",
-      "lineHash": "2d318df2de866418de1e41c99fee2b6f0d3fcfcec424ece944c4dd2f0490c3e7",
-      "contextHash": "5e7e6b2998ccc05d92310f6fb1eade72f44573083c8dcb983d54f7b365af17b3"
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useEffect has a missing dependency: 'apply'. Either include it or remove the dependency array.",
+      "spanHash": "653b13714c32f817468d2caeecdc47ea1fc3126a3d3bf31fbaa55e1afce08e4c",
+      "lineHash": "4f7ffa10c74d61c68f393f5fe14bf09cbcaba289df6820797dd3145cb88140ae",
+      "contextHash": "665db30776aa1b695ee129d2daa50c935b1f95e294b95e81bd740cb2e9196eb9"
+    },
+    {
+      "file": "src/components/map/OrderTrackingMap.tsx",
+      "line": 269,
+      "column": 6,
+      "endLine": 269,
+      "endColumn": 36,
+      "severity": 1,
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useEffect has missing dependencies: 'center' and 'points.length'. Either include them or remove the dependency array.",
+      "spanHash": "552fac9accf909b819d4ef360ae0a6c1a3f4c6f54531fe15a2d3f4a9b775eae9",
+      "lineHash": "d2b6fefe53c11b8bda9042107986a718d2a939b0481dc247145fc3e076210823",
+      "contextHash": "2c8c42ec3b61aa9e7f2827865e879fd9c35cc75fcf2ad41d82d00d2997287d98"
+    },
+    {
+      "file": "src/components/map/OrderTrackingMap.tsx",
+      "line": 274,
+      "column": 6,
+      "endLine": 274,
+      "endColumn": 116,
+      "severity": 1,
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useEffect has a missing dependency: 'applyGoogle'. Either include it or remove the dependency array.",
+      "spanHash": "7c34817be06ba3817deb8ebc9c551285ea70629b9282136a70201f53a06e63d0",
+      "lineHash": "45e53bc99c9a6eca80f6c19968489ee2c9c5b96bf2ea6405aca6941c5373f02a",
+      "contextHash": "997537713ac6df2a6ab1d005d07c957ba0c9b7e3f9eafa1723c34ee9f6403ec1"
+    },
+    {
+      "file": "src/components/orders/AddressAutocomplete.tsx",
+      "line": 119,
+      "column": 5,
+      "endLine": 119,
+      "endColumn": 18,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/orders/AddressAutocomplete.tsx:119:5 117 | 118 | useEffect(() => { > 119 | setInputValue(value); | ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 120 | }, [value]); 121 | 122 | useEffect(() => {",
+      "spanHash": "e6d259c972f1229fe7ee1a184efd1bdb41510304b67346c50e6a9b72c61b9ea2",
+      "lineHash": "62c369319cbb0f4fbaabc857fef0e57674a3c3a3b36d074104ab76949de5f2a9",
+      "contextHash": "fd60935b08e3ca2caf58d26f817ec4cc9cacc33fb1bbf4ba3cc2ae22d948eb2d"
+    },
+    {
+      "file": "src/components/orders/csvImport.test.ts",
+      "line": 62,
+      "column": 15,
+      "endLine": 62,
+      "endColumn": 104,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "e6705c1ffcbae9b58f0a012e7227bd990829ea5a2c088556e75d76d09757eb34",
+      "lineHash": "c470a62d6887fb3f5dbfb8b33cd22363066bf8a961bb03bd2613ec70829212fe",
+      "contextHash": "d030d86482689323c809f5975775a7db19d2abd1c618076b3578e478dd5a337d"
+    },
+    {
+      "file": "src/components/orders/newOrder/ScheduleSection.tsx",
+      "line": 24,
+      "column": 41,
+      "endLine": 24,
+      "endColumn": 51,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/components/orders/newOrder/ScheduleSection.tsx:24:41 22 | value={form.scheduleAt} 23 | onChange={e => setField('scheduleAt', e.target.value)} > 24 | min={toLocalInputValue(new Date(Date.now() + 31 * 60_000))} | ^^^^^^^^^^ Cannot call impure function 25 | max={toLocalInputValue(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000))} 26 | /> 27 | {form.scheduleAt && !scheduleValidation.valid && (",
+      "spanHash": "d8171d118e19556010680eb7b3001365c6aed91869027eb5edd26dca0c6c2609",
+      "lineHash": "af0761cb75536f577478693991730e562e29fe073f532f9cc5d97275f0424901",
+      "contextHash": "ce35b7d1c3a5f82011d05e4ff5698af25bb1ebf4a31c38fe2c7f14d41f0e53b5"
+    },
+    {
+      "file": "src/components/orders/newOrder/ScheduleSection.tsx",
+      "line": 25,
+      "column": 41,
+      "endLine": 25,
+      "endColumn": 51,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/components/orders/newOrder/ScheduleSection.tsx:25:41 23 | onChange={e => setField('scheduleAt', e.target.value)} 24 | min={toLocalInputValue(new Date(Date.now() + 31 * 60_000))} > 25 | max={toLocalInputValue(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000))} | ^^^^^^^^^^ Cannot call impure function 26 | /> 27 | {form.scheduleAt && !scheduleValidation.valid && ( 28 | <p className=\"text-xs text-destructive\">{scheduleValidation.error}</p>",
+      "spanHash": "d8171d118e19556010680eb7b3001365c6aed91869027eb5edd26dca0c6c2609",
+      "lineHash": "455c7a7ce7da031c1d945b586f7fe2855465823185b5f74f7f9e2f693ffb4de1",
+      "contextHash": "0c62232843c025600d550c3f1d7b8dca7b34dfc4486e669edd7304528e7e5788"
+    },
+    {
+      "file": "src/components/orders/orderDetail/__tests__/iconesVeiculo555.test.ts",
+      "line": 34,
+      "column": 17,
+      "endLine": 37,
+      "endColumn": 4,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "88c4c59123de9fa41352e88c1eb8f385a57dd874350b38efe9b68236f974655f",
+      "lineHash": "60089e7937b7ea0c7d90cb9fe04026f718707e1a12c41cc444a4c8fded878d5f",
+      "contextHash": "44723b1e2b8f64886e8cd3522f61218c4cb7aa0e56863454d723a1b9553ba6e4"
+    },
+    {
+      "file": "src/components/orders/orderDetail/__tests__/OrderActions.invalidacao.test.ts",
+      "line": 5,
+      "column": 15,
+      "endLine": 8,
+      "endColumn": 2,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "d5ef0d8a7d75a43e5f0222661d92cf17c03bbe9d2679d626ebd5688094130945",
+      "lineHash": "60089e7937b7ea0c7d90cb9fe04026f718707e1a12c41cc444a4c8fded878d5f",
+      "contextHash": "54ae55b61ad70ccdac845d35eab92fff9361334e0b3b68a28a033034c7c153f1"
+    },
+    {
+      "file": "src/components/orders/OrderDetailModal.stops-error.test.ts",
+      "line": 11,
+      "column": 12,
+      "endLine": 14,
+      "endColumn": 2,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "8b8bd886b04d3ca236810fae975c34e043cc092e3b0223e31c17c9ee80f38ef3",
+      "lineHash": "e8bf3096f664b8e3322c11ed7042ac1229600ce75477144cfc877763bb1b0301",
+      "contextHash": "e0a73d6bacf1e4c07c13249683a33528d8bf2c42aabb4b77a4f8e858cf74ae9a"
+    },
+    {
+      "file": "src/components/orders/OrderDetailModal.stops-error.test.ts",
+      "line": 7,
+      "column": 13,
+      "endLine": 10,
+      "endColumn": 2,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "4db866e287b85542bd78838ccd9c99a9dd7b4a8294f20123f0393d7c1dab4f23",
+      "lineHash": "cc486c138b0b925cdb3eb72c982b73c29f636fd25580765e15afb9db5ea5e26d",
+      "contextHash": "8326699f7b95e955dc1313951d6d7167686ce24ce104fe9d7cbaa7c0ab646ca2"
+    },
+    {
+      "file": "src/components/pwa/OfflineIndicator.tsx",
+      "line": 106,
+      "column": 7,
+      "endLine": 106,
+      "endColumn": 17,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/pwa/OfflineIndicator.tsx:106:7 104 | useEffect(() => { 105 | if (!isOnline) { > 106 | setQuality('poor'); | ^^^^^^^^^^ Avoid calling setState() directly within an effect 107 | return; 108 | } 109 |",
+      "spanHash": "a91ebbbff3bf8726206224415c8ee9c041beac62ba5535fe20f9edb2e5793945",
+      "lineHash": "e063e75eb8a7701f6f3c2d01a2ac2edf02d1416971eda261727d310a8c30529c",
+      "contextHash": "e5c3814b97427da0be2ec23ef11c1c4f7a41f927b93229e4dee3b231a77cdbd2"
     },
     {
       "file": "src/components/pwa/OfflineIndicator.tsx",
@@ -781,20 +1957,6 @@
       "spanHash": "4c44317af9f035a18fa11a27cbb4c2e47e901b11af39828b15f1d92d2bb9b1a0",
       "lineHash": "f01710a37587ef89532afe081362de76a95a695e22b17d1558ab777c60326017",
       "contextHash": "fea96333519569dd1a3de895961cc3b2a030b38002dc5bb68983bd9d7cd22b59"
-    },
-    {
-      "file": "src/components/reports/GeoHeatmap.tsx",
-      "line": 246,
-      "column": 6,
-      "endLine": 246,
-      "endColumn": 19,
-      "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
-      "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'metric'. Either include it or remove the dependency array.",
-      "spanHash": "f3115a8f89c0c3ba8ed016ab764450a5b74a9cf8e56c2c2550b28999a62986b1",
-      "lineHash": "af467997f7ba8fbbe9fc8fdd84c81bf0d8b2457300346b188fe09a8f525adcb2",
-      "contextHash": "5efd131eac166232a1cf7d0ca2bea758177b6b222a3f0bcaaea1ad868f3d7b30"
     },
     {
       "file": "src/components/ui/activity-timeline.tsx",
@@ -840,9 +2002,9 @@
     },
     {
       "file": "src/components/ui/button.tsx",
-      "line": 72,
+      "line": 91,
       "column": 18,
-      "endLine": 72,
+      "endLine": 91,
       "endColumn": 32,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -865,20 +2027,6 @@
       "spanHash": "ee7557d7148496864e95c8674397ce51c065da90173c471b0df1c015941427e2",
       "lineHash": "da7cd7dc3ad00eec62884ef00d0ab1649261c203f931419713352854237daa3c",
       "contextHash": "34df37aea265ef37470635e792957d16892f107d7ce2297496e9cdfbd58545aa"
-    },
-    {
-      "file": "src/components/ui/chart.tsx",
-      "line": 65,
-      "column": 55,
-      "endLine": 65,
-      "endColumn": 56,
-      "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'_' is defined but never used.",
-      "spanHash": "d2e2adf7177b7a8afddbc12d1634cf23ea1a71020f6a1308070a16400fb68fde",
-      "lineHash": "e834184a5309491eeb1ea04f392e56bf9c88e9e97f8fcda2dc0e1ba84e4d31f7",
-      "contextHash": "bca3f75a366d203e247832bdf1c3e49efd9522d18106cd8d993a0c9b4a624875"
     },
     {
       "file": "src/components/ui/contextual-hints.tsx",
@@ -909,6 +2057,20 @@
       "contextHash": "6158a46b47106532cb87fdc50823b4aa202cc0e32f64edbfdae56702e7f506d2"
     },
     {
+      "file": "src/components/ui/data-refresh-indicator.tsx",
+      "line": 38,
+      "column": 5,
+      "endLine": 38,
+      "endColumn": 17,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/ui/data-refresh-indicator.tsx:38:5 36 | useEffect(() => { 37 | if (!showCountdown || !autoRefreshInterval || paused || isRefreshing) return; > 38 | setCountdown(nextRefreshIn || autoRefreshInterval); | ^^^^^^^^^^^^ Avoid calling setState() directly within an effect 39 | const interval = setInterval(() => { 40 | setCountdown((prev) => (prev > 0 ? prev - 1 : autoRefreshInterval)); 41 | }, 1000);",
+      "spanHash": "87788d843f46a987e5e65cad111381b15a849f3261d26b4d673fa274a8fd0a81",
+      "lineHash": "ebeecc784b4577d7ac3ea9c8b9fc663934466f369ba03afeb279419090cf69ff",
+      "contextHash": "e75a567e731375fa14d47911ea9afc560925722fa574b1aa8a4efd2c4025b788"
+    },
+    {
       "file": "src/components/ui/highlight-match.tsx",
       "line": 91,
       "column": 17,
@@ -924,9 +2086,9 @@
     },
     {
       "file": "src/components/ui/keyboard-shortcuts-help.tsx",
-      "line": 200,
+      "line": 211,
       "column": 17,
-      "endLine": 200,
+      "endLine": 211,
       "endColumn": 37,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -941,6 +2103,20 @@
       "line": 10,
       "column": 3,
       "endLine": 10,
+      "endColumn": 19,
+      "severity": 1,
+      "ruleId": "react-refresh/only-export-components",
+      "messageId": "namedExport",
+      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+      "spanHash": "cf08c09fe65d966033846d5b83344ff965afa3a5b75ef7cbe404788e6f9f9269",
+      "lineHash": "6236cdeab60f0de4ffbd147cdcdb31d718242cc847a7a484e382ceeb278ea42d",
+      "contextHash": "6348aaac2baa37c20ecf872bc419ee63a587e6d348f7d7a5d283477b87ad2bdd"
+    },
+    {
+      "file": "src/components/ui/motion.tsx",
+      "line": 11,
+      "column": 3,
+      "endLine": 11,
       "endColumn": 22,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -952,9 +2128,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 11,
+      "line": 12,
       "column": 3,
-      "endLine": 11,
+      "endLine": 12,
       "endColumn": 23,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -966,9 +2142,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 12,
+      "line": 13,
       "column": 3,
-      "endLine": 12,
+      "endLine": 13,
       "endColumn": 16,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -980,9 +2156,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 13,
+      "line": 14,
       "column": 3,
-      "endLine": 13,
+      "endLine": 14,
       "endColumn": 27,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -994,9 +2170,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 14,
+      "line": 15,
       "column": 3,
-      "endLine": 14,
+      "endLine": 15,
       "endColumn": 22,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1008,9 +2184,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 15,
+      "line": 16,
       "column": 3,
-      "endLine": 15,
+      "endLine": 16,
       "endColumn": 20,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1022,9 +2198,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 16,
+      "line": 17,
       "column": 3,
-      "endLine": 16,
+      "endLine": 17,
       "endColumn": 15,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1036,9 +2212,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 17,
+      "line": 18,
       "column": 3,
-      "endLine": 17,
+      "endLine": 18,
       "endColumn": 17,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1050,9 +2226,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 18,
+      "line": 19,
       "column": 3,
-      "endLine": 18,
+      "endLine": 19,
       "endColumn": 20,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1064,9 +2240,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 19,
+      "line": 20,
       "column": 3,
-      "endLine": 19,
+      "endLine": 20,
       "endColumn": 15,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1078,9 +2254,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 20,
+      "line": 21,
       "column": 3,
-      "endLine": 20,
+      "endLine": 21,
       "endColumn": 16,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1092,9 +2268,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 21,
+      "line": 22,
       "column": 3,
-      "endLine": 21,
+      "endLine": 22,
       "endColumn": 16,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1106,9 +2282,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 22,
+      "line": 23,
       "column": 3,
-      "endLine": 22,
+      "endLine": 23,
       "endColumn": 13,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1120,9 +2296,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 382,
+      "line": 383,
       "column": 27,
-      "endLine": 382,
+      "endLine": 383,
       "endColumn": 33,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1134,9 +2310,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 7,
+      "line": 8,
       "column": 3,
-      "endLine": 7,
+      "endLine": 8,
       "endColumn": 15,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1148,9 +2324,9 @@
     },
     {
       "file": "src/components/ui/motion.tsx",
-      "line": 8,
+      "line": 9,
       "column": 3,
-      "endLine": 8,
+      "endLine": 9,
       "endColumn": 17,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1161,24 +2337,10 @@
       "contextHash": "423e8101fa8a3b35bc90b60270dc73f5fc5e01da0f3c6b23d163f0e7144d9fd5"
     },
     {
-      "file": "src/components/ui/motion.tsx",
-      "line": 9,
-      "column": 3,
-      "endLine": 9,
-      "endColumn": 19,
-      "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "cf08c09fe65d966033846d5b83344ff965afa3a5b75ef7cbe404788e6f9f9269",
-      "lineHash": "6236cdeab60f0de4ffbd147cdcdb31d718242cc847a7a484e382ceeb278ea42d",
-      "contextHash": "6348aaac2baa37c20ecf872bc419ee63a587e6d348f7d7a5d283477b87ad2bdd"
-    },
-    {
       "file": "src/components/ui/pull-to-refresh.tsx",
-      "line": 160,
+      "line": 161,
       "column": 17,
-      "endLine": 160,
+      "endLine": 161,
       "endColumn": 33,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1190,17 +2352,17 @@
     },
     {
       "file": "src/components/ui/smart-breadcrumbs.tsx",
-      "line": 357,
-      "column": 45,
-      "endLine": 357,
-      "endColumn": 49,
+      "line": 77,
+      "column": 5,
+      "endLine": 77,
+      "endColumn": 19,
       "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'_ref' is defined but never used.",
-      "spanHash": "4c44317af9f035a18fa11a27cbb4c2e47e901b11af39828b15f1d92d2bb9b1a0",
-      "lineHash": "f59adb339b28a43bf6c988b9af8a992beea4c67080dc4e868a45567e4ce28a5b",
-      "contextHash": "430709e3cb7dc40366ef9cbbe54536a486536ecc0cd2080bbe4b55bb44e259e2"
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/components/ui/smart-breadcrumbs.tsx:77:5 75 | 76 | useEffect(() => { > 77 | setRecentPages(getRecentPages()); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 78 | setFavoritePages(getFavoritePages()); 79 | setIsFav(checkIsFavorite(location.pathname)); 80 | const timer = setTimeout(() => {",
+      "spanHash": "e9ad5e7e5f230ea896778fd5f28c9d5aa6731424c9f2daafc66dd6f0671689d8",
+      "lineHash": "617d524bc435b26c5baad00471d474658fdeb2e7ad9ea8d43e746e1942d0f863",
+      "contextHash": "d94034dd5c271ac26f921ba443d1427af58041a6790521baf12d00fb9fd95ade"
     },
     {
       "file": "src/components/ui/sonner.tsx",
@@ -1218,51 +2380,9 @@
     },
     {
       "file": "src/components/ui/swipeable-list.tsx",
-      "line": 153,
-      "column": 14,
-      "endLine": 153,
-      "endColumn": 34,
-      "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "8320df348f2bb2c254d13af1fbb40162ce7a106e19ac430091945cef1e7e8977",
-      "lineHash": "c2060b719374085a36b44b949844e70f6811ee9cf3f96eacf8a266c3be6173a2",
-      "contextHash": "ae45f88fd2995bb8d3fb3086e04221dfd230b4775aed2984b7de78a44551f8fb"
-    },
-    {
-      "file": "src/components/ui/swipeable-list.tsx",
-      "line": 176,
-      "column": 14,
-      "endLine": 176,
-      "endColumn": 34,
-      "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "a5b2e017cbf14d829234c538dadccf561556b09568b076b9f670205daa19f99a",
-      "lineHash": "49b6a1716e131e47080bab5b15774c1ef6f69ea0efce41a9cc1d74c3548cbcc4",
-      "contextHash": "72ce5969b97cb0364138dc4061c499359ae7e489da53ed0dcdba264e0d4b0913"
-    },
-    {
-      "file": "src/components/ui/swipeable-list.tsx",
-      "line": 199,
-      "column": 14,
-      "endLine": 199,
-      "endColumn": 29,
-      "severity": 1,
-      "ruleId": "react-refresh/only-export-components",
-      "messageId": "namedExport",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "spanHash": "cefc4535801d1d1b0fcb89f3acbe879983aa070d44b1b0e68a458ca195591b90",
-      "lineHash": "e6b85e1776f7573317b1b9def7c38f0acfa667b5f9cf20d6428517aad710ad71",
-      "contextHash": "c970bf7ae4125586ada094bf0fa2168ac87b9d579e8a2bb4d58060f7f3d8966c"
-    },
-    {
-      "file": "src/components/ui/swipeable-list.tsx",
-      "line": 223,
+      "line": 152,
       "column": 17,
-      "endLine": 223,
+      "endLine": 152,
       "endColumn": 34,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1274,9 +2394,9 @@
     },
     {
       "file": "src/components/ui/timeline-item.tsx",
-      "line": 120,
+      "line": 121,
       "column": 14,
-      "endLine": 120,
+      "endLine": 121,
       "endColumn": 28,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1288,9 +2408,9 @@
     },
     {
       "file": "src/components/ui/timeline-item.tsx",
-      "line": 127,
+      "line": 128,
       "column": 17,
-      "endLine": 127,
+      "endLine": 128,
       "endColumn": 32,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1302,9 +2422,9 @@
     },
     {
       "file": "src/components/ui/timeline-item.tsx",
-      "line": 53,
+      "line": 54,
       "column": 14,
-      "endLine": 53,
+      "endLine": 54,
       "endColumn": 25,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1371,6 +2491,90 @@
       "contextHash": "4669022ace9ff722458cda74ab9f3726ca907f20efdd0b9e34908eaf37d6d78c"
     },
     {
+      "file": "src/contracts/fixtures.test.ts",
+      "line": 26,
+      "column": 34,
+      "endLine": 26,
+      "endColumn": 87,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "6ea892ef41a14ddbb1f29ec787181248248cfc6572067992ec61152426526555",
+      "lineHash": "96c3ba5c6c11b2b8891c369ee2634c5edfd3abc12f1042edf485c0a33c80b8c3",
+      "contextHash": "8bf635ff293fe9bd83a26d10e1241cd36dc14c8ca655d580a3ac04d65d7be0c6"
+    },
+    {
+      "file": "src/hooks/__tests__/ratingAusente.test.ts",
+      "line": 5,
+      "column": 29,
+      "endLine": 5,
+      "endColumn": 76,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "e47b262df778619734e059595458399bf89d454a48e069fb94e9bea04deae13f",
+      "lineHash": "be6a8cbb9d80fd19428acffdf7c401b7ce28bca1c4e48a602e045e98bfa1027e",
+      "contextHash": "5522cae421b0895a4fc741c0391c83a3f030553f4f13ee92203abd6fd2f4219c"
+    },
+    {
+      "file": "src/hooks/__tests__/useAccessibilitySettings.test.tsx",
+      "line": 82,
+      "column": 17,
+      "endLine": 82,
+      "endColumn": 75,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "60a444a7f349b5f490b87e604c74095ed01180c93255341c0c576e0ff19c6d41",
+      "lineHash": "9ea036e8a01a5f9af6e442de4dff43afd5296ba325d959671afbd25229b421ef",
+      "contextHash": "9a980df7d2479d81feb08fd1d781a97f122b93af5821ec54ecbf6825bfd47e2d"
+    },
+    {
+      "file": "src/hooks/__tests__/useAccessibilitySettings.test.tsx",
+      "line": 90,
+      "column": 18,
+      "endLine": 90,
+      "endColumn": 75,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "fb224cf4f6580e212d4de8a401b8d6a4a31f12c235dc8deb790e91a07c7213de",
+      "lineHash": "1e48896e85982793d8eb743b002324cdb610020c05de27a7f468719ea54ea64f",
+      "contextHash": "d4c67b97b49c397431b385972af31fc6c970170ef263d19caf0529066413b667"
+    },
+    {
+      "file": "src/hooks/__tests__/useSidebarCounts.test.ts",
+      "line": 35,
+      "column": 17,
+      "endLine": 35,
+      "endColumn": 83,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "599a09e93b8094969c81342488cb5e25dbed34d7c4d57cf3a0ead7347546cf05",
+      "lineHash": "bd51a56e383f3b87a52479737fe335b4a64319be2a417ce82e056ff3995a0940",
+      "contextHash": "61adfc10a90515581bdcd04da93c773fb482af05d6e694f8f96d50123afb10c5"
+    },
+    {
+      "file": "src/hooks/__tests__/useUAPI.wallet.test.ts",
+      "line": 5,
+      "column": 28,
+      "endLine": 5,
+      "endColumn": 75,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "e47b262df778619734e059595458399bf89d454a48e069fb94e9bea04deae13f",
+      "lineHash": "c4651315abc1c57a3b2cd7ed76740eb0bcd57debf70c6a948ebda167c644578f",
+      "contextHash": "33732a33354b03c853e6bf7ea0b3bb6dbbb3747fd3ad1ef02e753e68e611022f"
+    },
+    {
       "file": "src/hooks/healthChecks.ts",
       "line": 190,
       "column": 12,
@@ -1385,10 +2589,122 @@
       "contextHash": "7a2b9dbf8ed6843b5c0a1e2822371273e885b22a47609e615a157226ccb1310e"
     },
     {
+      "file": "src/hooks/jobQueueButtons.test.ts",
+      "line": 5,
+      "column": 14,
+      "endLine": 5,
+      "endColumn": 84,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "fdba8541a7eeada1f7425cfa6b4feb37fd094eaf056c80045f937cba0b5cf22c",
+      "lineHash": "ea4c8da6d968ed73a1e2a6b6dd581bcf3b643ef312aac3c8e5359dae0c7d00dd",
+      "contextHash": "3cbbc22316c5caa191937a2d45af8d3567a0a86fcdefb0da485f27d76be137a8"
+    },
+    {
+      "file": "src/hooks/jobQueueButtons.test.ts",
+      "line": 6,
+      "column": 14,
+      "endLine": 6,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "0ab876b2b522e6a82aca7af52d310acdc62c560820f3e32dde13d86710f7a8c4",
+      "lineHash": "7a15f46542d35b83ff42d8bed17b801eee1dd0479cbfb82c83cbcd679cbfde40",
+      "contextHash": "0af3cb2889da9717c00f379dcc87e9c8e88124b859714b5797b34f2e12373029"
+    },
+    {
+      "file": "src/hooks/navegacaoProviders.tsx",
+      "line": 44,
+      "column": 5,
+      "endLine": 44,
+      "endColumn": 17,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/navegacaoProviders.tsx:44:5 42 | 43 | useEffect(() => { > 44 | setHistorico((atual) => { | ^^^^^^^^^^^^ Avoid calling setState() directly within an effect 45 | let base = atual; 46 | // POP = botao Voltar/Avancar do navegador: desfaz a ultima entrada antes de 47 | // empilhar o destino, senao a pilha cresceria andando para tras.",
+      "spanHash": "96fcd3d68e97b0fcc109ca56547a566ef3be12b8936df8f0f7a8633cfb49c099",
+      "lineHash": "45fedc344acaf7871c93528449f99c46878ae7f9cd5f8ef30950a9aece5906ad",
+      "contextHash": "2c00fe12c9156e37435e61aeb0cfc009d258acfd35b4f7439d3bd762dcd1655a"
+    },
+    {
+      "file": "src/hooks/systemHealth.test.ts",
+      "line": 5,
+      "column": 14,
+      "endLine": 5,
+      "endColumn": 77,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "4d65eef2e5c7cd14ac650c4098c5a57c0822fdbdedb8d504ed766156090165a8",
+      "lineHash": "1fc19bce6201e092e8dc6c82c22b05d5f0471f7819e12b9b66bc01ec4b09860d",
+      "contextHash": "67a4e881695bf47ca3600ae2276c895650cd82b3145b63e780e97b42fc517759"
+    },
+    {
+      "file": "src/hooks/systemHealth.test.ts",
+      "line": 6,
+      "column": 14,
+      "endLine": 6,
+      "endColumn": 88,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "ed6c97573aa94a033ff26e107aec4b4d6e522ec131e38994cd6a50e145f5f2a0",
+      "lineHash": "4acfab0e3843bc5b6644ab6b7c726662c6f346a7b6ad1cae1aca704d15ccd493",
+      "contextHash": "8654eb80da630d1e0c5fbc49a847ef31c5359aa49e0062d5c9d83787faf13e05"
+    },
+    {
+      "file": "src/hooks/systemHealth.test.ts",
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 109,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "1e7464afb5c58818019b2ce550a67f6073d6cd32daeca74a4e8bcc1727c564e7",
+      "lineHash": "9236a28ddc4c661e6e358dc349cd18f91be93b1ada0b64795a6b19451cb1df83",
+      "contextHash": "9639918ff9e5abdcf301a1611b7a13bb3a7ae322560e9c678240bd94c66b6327"
+    },
+    {
+      "file": "src/hooks/use-mobile.tsx",
+      "line": 16,
+      "column": 5,
+      "endLine": 16,
+      "endColumn": 16,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/use-mobile.tsx:16:5 14 | }; 15 | mql.addEventListener(\"change\", onChange); > 16 | setIsMobile(window.innerWidth < MOBILE_BREAKPOINT); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 17 | return () => mql.removeEventListener(\"change\", onChange); 18 | }, []); 19 |",
+      "spanHash": "d553751b7382079cfa6663c34cacbbf7aef9ed16fb9d58d8be31c23da6a0f27c",
+      "lineHash": "d8bb55786408d9ce58454900702892dd87cfe8de6605b26a1619fe216d3acf04",
+      "contextHash": "b17cc1b7127f7fc8f0478047e019d11a4190e909d97366b4767be84f5fcc5c04"
+    },
+    {
+      "file": "src/hooks/use-mobile.tsx",
+      "line": 42,
+      "column": 5,
+      "endLine": 42,
+      "endColumn": 16,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/use-mobile.tsx:42:5 40 | const onChange = () => setIsTablet(naFaixaTablet()); 41 | mql.addEventListener(\"change\", onChange); > 42 | setIsTablet(naFaixaTablet()); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 43 | return () => mql.removeEventListener(\"change\", onChange); 44 | }, []); 45 |",
+      "spanHash": "37f951f3a715a10317760799ea1aacb312e9fdc24f6993ac7c5d4d2069eb79ff",
+      "lineHash": "c90e82f538f06bd3b7b6891c953ae498ec3345aba266c341deac445fe3fc38dd",
+      "contextHash": "1d8f55574dbfd0b8b1513502bfe9c08c5aecf4018a6e15e0cb7ae668dbc4e98d"
+    },
+    {
       "file": "src/hooks/useAccessibility.tsx",
-      "line": 101,
+      "line": 117,
       "column": 17,
-      "endLine": 101,
+      "endLine": 117,
       "endColumn": 31,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1400,9 +2716,9 @@
     },
     {
       "file": "src/hooks/useAccessibility.tsx",
-      "line": 39,
+      "line": 40,
       "column": 17,
-      "endLine": 39,
+      "endLine": 40,
       "endColumn": 28,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1414,9 +2730,9 @@
     },
     {
       "file": "src/hooks/useAccessibility.tsx",
-      "line": 8,
+      "line": 9,
       "column": 17,
-      "endLine": 8,
+      "endLine": 9,
       "endColumn": 33,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1442,6 +2758,90 @@
     },
     {
       "file": "src/hooks/useAchievementsSystem.tsx",
+      "line": 143,
+      "column": 19,
+      "endLine": 143,
+      "endColumn": 32,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useAchievementsSystem.tsx:143:19 141 | const colors = ['hsl(var(--primary))', 'hsl(var(--accent))', 'hsl(var(--success))', 'hsl(var(--warning))', 'hsl(var(--info))']; 142 | const color = colors[index % colors.length]; > 143 | const randomX = Math.random() * 100; | ^^^^^^^^^^^^^ Cannot call impure function 144 | const randomDelay = Math.random() * 0.3; 145 | const size = 6 + Math.random() * 8; 146 | const rotation = Math.random() * 360;",
+      "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
+      "lineHash": "75bcae3fffc09c675fb99db27895e0e7a1b9621c0a46c6ba1e15b788c6d62143",
+      "contextHash": "653ac694619d74bf5a8fc486770dfb54ad41d7d3bff5bb1468c4616046d5967a"
+    },
+    {
+      "file": "src/hooks/useAchievementsSystem.tsx",
+      "line": 144,
+      "column": 23,
+      "endLine": 144,
+      "endColumn": 36,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useAchievementsSystem.tsx:144:23 142 | const color = colors[index % colors.length]; 143 | const randomX = Math.random() * 100; > 144 | const randomDelay = Math.random() * 0.3; | ^^^^^^^^^^^^^ Cannot call impure function 145 | const size = 6 + Math.random() * 8; 146 | const rotation = Math.random() * 360; 147 |",
+      "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
+      "lineHash": "9eaf116975fdd8663f2b65157d44b0f50cd6177f3bb053617a6dd040cbb99b89",
+      "contextHash": "01666177625bd2acf7c83653c04a4a07af9227a64712d9be4c1930561326506c"
+    },
+    {
+      "file": "src/hooks/useAchievementsSystem.tsx",
+      "line": 145,
+      "column": 20,
+      "endLine": 145,
+      "endColumn": 33,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useAchievementsSystem.tsx:145:20 143 | const randomX = Math.random() * 100; 144 | const randomDelay = Math.random() * 0.3; > 145 | const size = 6 + Math.random() * 8; | ^^^^^^^^^^^^^ Cannot call impure function 146 | const rotation = Math.random() * 360; 147 | 148 | return (",
+      "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
+      "lineHash": "50d225b2336d813814b658ebcd7328b62e63a1e613eb2925b6186be49fb74276",
+      "contextHash": "277c519e5b69c7431b96c733177cedb0a3ee278cdb8c27f3789ef0a856a38d5c"
+    },
+    {
+      "file": "src/hooks/useAchievementsSystem.tsx",
+      "line": 146,
+      "column": 20,
+      "endLine": 146,
+      "endColumn": 33,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useAchievementsSystem.tsx:146:20 144 | const randomDelay = Math.random() * 0.3; 145 | const size = 6 + Math.random() * 8; > 146 | const rotation = Math.random() * 360; | ^^^^^^^^^^^^^ Cannot call impure function 147 | 148 | return ( 149 | <div",
+      "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
+      "lineHash": "707a3785f0379e71229bef8bf3aa5edcf36084d7b1852942afbbff5412ca1667",
+      "contextHash": "f8c1980b38962246b3245afef4e5be9abc5629fd01ccd13435f7c9707f05df7a"
+    },
+    {
+      "file": "src/hooks/useAchievementsSystem.tsx",
+      "line": 157,
+      "column": 23,
+      "endLine": 157,
+      "endColumn": 36,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useAchievementsSystem.tsx:157:23 155 | height: size, 156 | backgroundColor: color, > 157 | borderRadius: Math.random() > 0.5 ? '50%' : '2px', | ^^^^^^^^^^^^^ Cannot call impure function 158 | '--confetti-rotate': `${rotation + 720}deg`, 159 | animationDuration: `${2 + Math.random()}s`, 160 | animationDelay: `${randomDelay}s`,",
+      "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
+      "lineHash": "b911e154ada1a980ea8d50801254fab9757ced3b6ccf8f44463cbad70aaf65b2",
+      "contextHash": "b0176b951bed41fcd80b1e45d07ca0ffa25ad7da0d67b9f1c655e17ff478e088"
+    },
+    {
+      "file": "src/hooks/useAchievementsSystem.tsx",
+      "line": 159,
+      "column": 35,
+      "endLine": 159,
+      "endColumn": 48,
+      "severity": 1,
+      "ruleId": "react-hooks/purity",
+      "messageId": null,
+      "message": "Error: Cannot call impure function during render `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/hooks/useAchievementsSystem.tsx:159:35 157 | borderRadius: Math.random() > 0.5 ? '50%' : '2px', 158 | '--confetti-rotate': `${rotation + 720}deg`, > 159 | animationDuration: `${2 + Math.random()}s`, | ^^^^^^^^^^^^^ Cannot call impure function 160 | animationDelay: `${randomDelay}s`, 161 | } as CSSProperties} 162 | />",
+      "spanHash": "70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
+      "lineHash": "d463b717e0a71bbac17e8413c5d0b8f6593f880c1e8a521ffddd0d4c0bee7757",
+      "contextHash": "44463a16f73fe4fea7f1d8d24c307aae5c93ccb64ad5ef7ad959b32692f99e5f"
+    },
+    {
+      "file": "src/hooks/useAchievementsSystem.tsx",
       "line": 31,
       "column": 14,
       "endLine": 31,
@@ -1456,9 +2856,9 @@
     },
     {
       "file": "src/hooks/useAchievementsSystem.tsx",
-      "line": 348,
+      "line": 342,
       "column": 17,
-      "endLine": 348,
+      "endLine": 342,
       "endColumn": 38,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1470,9 +2870,9 @@
     },
     {
       "file": "src/hooks/useAchievementsSystem.tsx",
-      "line": 357,
+      "line": 351,
       "column": 17,
-      "endLine": 357,
+      "endLine": 351,
       "endColumn": 40,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1483,10 +2883,38 @@
       "contextHash": "62840cd70b057d8c4ddb40860f333749a47c3121dec0515a99f8e9a0823aa7b3"
     },
     {
+      "file": "src/hooks/useAdvancedReports.ts",
+      "line": 104,
+      "column": 5,
+      "endLine": 104,
+      "endColumn": 14,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useAdvancedReports.ts:104:5 102 | 103 | useEffect(() => { > 104 | fetchData(); | ^^^^^^^^^ Avoid calling setState() directly within an effect 105 | }, [fetchData]); 106 | 107 | const filterOptions = useMemo(() => buildFilterOptions(rows), [rows]);",
+      "spanHash": "9f1d76c025605bd3eae6e38282899b99ba7785a23050d8b5f9c02906e10b92d6",
+      "lineHash": "7978dd47b71847f4677826ba6758beb8d8499455c6d93a04362171ee6901329e",
+      "contextHash": "8aaba8ce2470dc5c155c0cd964eab13fa6e61650d48259b871503595a6b29173"
+    },
+    {
+      "file": "src/hooks/useAlertSettings.ts",
+      "line": 185,
+      "column": 5,
+      "endLine": 185,
+      "endColumn": 18,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useAlertSettings.ts:185:5 183 | 184 | useEffect(() => { > 185 | fetchSettings(); | ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 186 | }, []); 187 | 188 | return { settings, loading, saving, hasChanges, saveSettings, updateSetting, resetToDefaults };",
+      "spanHash": "09042d9420c1a71122601e4eeb0e2420f379d8c7d7b4a314742488bd6705647d",
+      "lineHash": "c555ea21ba76e5abaa0c04b01aa9048001b3274bf2813d626f90a2d5ddd75307",
+      "contextHash": "f3911745fb209e696aebf4174aadd7bd79347e0065924a1bfb09863abd2f081e"
+    },
+    {
       "file": "src/hooks/useAuth.tsx",
-      "line": 126,
+      "line": 124,
       "column": 17,
-      "endLine": 126,
+      "endLine": 124,
       "endColumn": 24,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1497,10 +2925,52 @@
       "contextHash": "0b1a6885e909c5687edf9c41bb4afcfd5fe5ef54bcd3fed85f17e3d4deb6b077"
     },
     {
+      "file": "src/hooks/useCommandPaletteSearch.ts",
+      "line": 132,
+      "column": 7,
+      "endLine": 132,
+      "endColumn": 24,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useCommandPaletteSearch.ts:132:7 130 | useEffect(() => { 131 | if (open) { > 132 | setRecentSearches(getRecentSearches()); | ^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 133 | setFavorites(getFavorites()); 134 | } 135 | }, [open]);",
+      "spanHash": "1b6378821b7e0195e7c2c3ec296c25bf6595e72eb120c2539edd8182df6852db",
+      "lineHash": "cf83b9f3fe39b82dba766cad89f315faceadc6ea6f59df3a798743ce7f793992",
+      "contextHash": "4520d641a601c5ea7d4cc29d84dbf64d439ba2fd21c7dad729609618b1ba3619"
+    },
+    {
+      "file": "src/hooks/useCommandPaletteSearch.ts",
+      "line": 202,
+      "column": 57,
+      "endLine": 202,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useCommandPaletteSearch.ts:202:57 200 | // Search database — paralelo com AbortController para cancelar buscas anteriores 201 | useEffect(() => { > 202 | if (!debouncedQuery || debouncedQuery.length < 2) { setSearchResults([]); return; } | ^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 203 | const controller = new AbortController(); 204 | const searchDatabase = async () => { 205 | setIsSearching(true);",
+      "spanHash": "5d7fca10d5e2cca7c8b3bb9a41d0bc48d74debd250c5819819fdf2aa8789f22c",
+      "lineHash": "a781d81db293df77de333e167a5a2fff09e9e15f9decc103e95eee1952337a69",
+      "contextHash": "a06bcb8881aea2791ede4c323de5d728c351ce16e45cf4af688e854adcb6389a"
+    },
+    {
+      "file": "src/hooks/useCommandPaletteSearch.ts",
+      "line": 234,
+      "column": 34,
+      "endLine": 234,
+      "endColumn": 42,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useCommandPaletteSearch.ts:234:34 232 | }, [debouncedQuery]); 233 | > 234 | useEffect(() => { if (!open) { setQuery(''); setSearchResults([]); } }, [open]); | ^^^^^^^^ Avoid calling setState() directly within an effect 235 | 236 | const navSearchKeys = useMemo(() => ['label', 'keywords'], []); 237 | const navSearchResults = useFuseSearchWithMatches(navigationItems, navSearchKeys, query);",
+      "spanHash": "dbd4b3f8e5d36ed48e6a8d700c9250e4ba7d0305f10ad1e44820266b0c12dc92",
+      "lineHash": "3a0c49896e8c1ad78e0268a8a861a325248e796822c40c3e2a94e157ba717c74",
+      "contextHash": "86f5df5ed42c636d712e8e6771761c4f2eea04fc159ed964d2dbb82a76c89ee7"
+    },
+    {
       "file": "src/hooks/useDataRefresh.ts",
-      "line": 103,
+      "line": 102,
       "column": 6,
-      "endLine": 103,
+      "endLine": 102,
       "endColumn": 8,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -1511,10 +2981,164 @@
       "contextHash": "b078927a098dffb0772b47621bcb8b7220290229123cfbab142bd430e8021fba"
     },
     {
-      "file": "src/hooks/useSecurityPushNotifications.ts",
+      "file": "src/hooks/useDataRefresh.ts",
+      "line": 73,
+      "column": 20,
+      "endLine": 73,
+      "endColumn": 27,
+      "severity": 1,
+      "ruleId": "react-hooks/immutability",
+      "messageId": null,
+      "message": "Error: Cannot access variable before it is declared `refresh` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/hooks/useDataRefresh.ts:73:20 71 | if (retryOnError && retryCountRef.current < maxRetries) { 72 | retryCountRef.current++; > 73 | setTimeout(refresh, Math.pow(2, retryCountRef.current) * 1000); | ^^^^^^^ `refresh` accessed before it is declared 74 | } 75 | } finally { 76 | setIsRefreshing(false); <ROOT>/src/hooks/useDataRefresh.ts:44:3 42 | const refreshTimesRef = useRef<number[]>([]); 43 | > 44 | const refresh = useCallback(async () => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 45 | if (isRefreshing) return; | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 46 | … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 77 | } | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 78 | }, [refreshFn, isRefreshing, onError, retryOnError, maxRetries]); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `refresh` is declared here 79 | 80 | useEffect(() => { 81 | if (!pauseWhenHidden) return;",
+      "spanHash": "d6cc0a088c07683c65cd266860cab8d94b3a1937b17420d9da30ca299c09fb77",
+      "lineHash": "5fd94c64bfa45f194929abbf3c456b299f054e0d6b4fd38ea257d8920cdc06d1",
+      "contextHash": "372d7a8f53dcdd2a645cb777b5ddc797ef8434cc1b0101cb30c5256c1683ad51"
+    },
+    {
+      "file": "src/hooks/useDeviceDetection.ts",
       "line": 63,
+      "column": 35,
+      "endLine": 101,
+      "endColumn": 4,
+      "severity": 1,
+      "ruleId": "react-hooks/preserve-manual-memoization",
+      "messageId": null,
+      "message": "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. The inferred dependencies did not match the manually specified dependencies, which could cause the value to change more or less frequently than expected. The inferred dependency was `user`, but the source dependencies were [user?.id, user?.email]. Inferred less specific property than source. <ROOT>/src/hooks/useDeviceDetection.ts:63:35 61 | const { user } = useAuth(); 62 | > 63 | const checkDevice = useCallback(async () => { | ^^^^^^^^^^^^^ > 64 | if (!user?.id || !user?.email) return; | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 65 | … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 100 | } | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 101 | }, [user?.id, user?.email]); | ^^^^ Could not preserve existing manual memoization 102 | 103 | useEffect(() => { 104 | // Check device on mount (after login)",
+      "spanHash": "3dc5819ccee14caa8572ef5ded729521bab0cc2dd41119b1aecf36c4287781e3",
+      "lineHash": "ddeecee630ed4db69b53a812475fba5554d90a3f46d9b1360251abd2840d4482",
+      "contextHash": "b66e0147128769e600493cfb4fa555584b80c4d4febcea4310c3eac033279d14"
+    },
+    {
+      "file": "src/hooks/useEvaluateDriver.test.ts",
+      "line": 6,
+      "column": 14,
+      "endLine": 6,
+      "endColumn": 108,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "9d36e3e8f7cc8c11186f7d749e697446fe1eb7a32037b6c3d21ab7bb2c378b6d",
+      "lineHash": "8626a784708334eda9989857dea27050e26c028c58f11db2a5928bcc1a91c18a",
+      "contextHash": "a84291a4b91cc578ba5f814cddda444669b20f4c79c9cb10fd1db2e052903087"
+    },
+    {
+      "file": "src/hooks/useEvaluateDriver.test.ts",
+      "line": 7,
+      "column": 14,
+      "endLine": 7,
+      "endColumn": 81,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "c2f06b1ccb2d00bc02bc776c5820e73c4d33770bed95a8a6c7624531ac15cbaf",
+      "lineHash": "df5833aed5f94608bce0415142523b445d4a826f9224a157e0a7fe6fb010b5f6",
+      "contextHash": "89eea567e9f1dd6adaad3dbc098896f2fb553c066e91a8cdc2feac87263e3012"
+    },
+    {
+      "file": "src/hooks/usePermissions.gate-error.test.ts",
+      "line": 36,
+      "column": 17,
+      "endLine": 36,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "603ac91ddf03ac598235cf0e26c29dcf4268aabe78da2de129885228aafc552c",
+      "lineHash": "1c5b10d8ee4dae2e0fe6c60c84a4bb640ab06dd766ff52d594bf5743d3b46349",
+      "contextHash": "e3e06ceb0df6d061b7af58079974dfca2781e5f97f2d7ff61d3cff1a5b5763ad"
+    },
+    {
+      "file": "src/hooks/usePermissions.gate-error.test.ts",
+      "line": 5,
+      "column": 13,
+      "endLine": 5,
+      "endColumn": 85,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "596e875aea80f88f882647b2aa029283c9f7114f42ad9f7e4b5bb539d30fa06d",
+      "lineHash": "67aefb70a76d4ec091ec52f3e54be0aec95881329fe822cae02c0d11c906502e",
+      "contextHash": "533ffce0c93ee27fdebcf529fc4d2753bc6ef0f90a233a3133a03b699c6bf290"
+    },
+    {
+      "file": "src/hooks/usePredictiveAnalysis.ts",
+      "line": 250,
+      "column": 5,
+      "endLine": 250,
+      "endColumn": 16,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/usePredictiveAnalysis.ts:250:5 248 | 249 | useEffect(() => { > 250 | runAnalysis(); | ^^^^^^^^^^^ Avoid calling setState() directly within an effect 251 | const interval = setInterval(() => runAnalysis(true), 5 * 60 * 1000); 252 | return () => clearInterval(interval); 253 | }, []);",
+      "spanHash": "c629fb846ba9ba661ede83290fafb9a6e584700bf6d39b6d866cdfabbb7b9af7",
+      "lineHash": "fccc35a461bb94e5c988f4994291e9cf17b710ef30aafc21b0b802583eb88dcf",
+      "contextHash": "cf8194d76d1957097377144ef34d39a8b345de46b0cf775e661ae172e399bc13"
+    },
+    {
+      "file": "src/hooks/useRegionResolver.ts",
+      "line": 168,
+      "column": 5,
+      "endLine": 168,
+      "endColumn": 19,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useRegionResolver.ts:168:5 166 | let cancelled = false; 167 | pending.forEach(([key]) => inFlightSet.add(key)); > 168 | setActiveCount((n) => n + pending.length); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 169 | 170 | (async () => { 171 | const resolved: RegionCache = {};",
+      "spanHash": "e47c3d2a3331275a0e8002e462dd054ebf03230481cf7caf3619aa1a5a975e10",
+      "lineHash": "85abc6c7f355d06d8f6aa279370175ea1dcaba86897e22c1d495abb8e9d3ee92",
+      "contextHash": "6fa470beca831d158c48a7eedead351551b189fc60d312888114e2f48271ee82"
+    },
+    {
+      "file": "src/hooks/useReportPresets.ts",
+      "line": 86,
+      "column": 5,
+      "endLine": 86,
+      "endColumn": 9,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useReportPresets.ts:86:5 84 | 85 | useEffect(() => { > 86 | load(); | ^^^^ Avoid calling setState() directly within an effect 87 | }, [load]); 88 | 89 | // Sincronização em tempo real: reflete criações/edições/exclusões feitas",
+      "spanHash": "0cf67fc72b3c86c7a454f6d86b43ed245a8e491d0e5288d4da8c7ff43a7bcdb0",
+      "lineHash": "62cb395ddccd5dc01af9262d5402e77200ba2b905b9e36ca525b3fb3fbecdc3d",
+      "contextHash": "4eb09ff41a0a9cde995fb333ff928a85781413eb10055c53b0f9f64e03d9cb71"
+    },
+    {
+      "file": "src/hooks/useSecurityPushNotifications.ts",
+      "line": 25,
+      "column": 7,
+      "endLine": 25,
+      "endColumn": 21,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/hooks/useSecurityPushNotifications.ts:25:7 23 | useEffect(() => { 24 | if ('Notification' in window) { > 25 | setIsSupported(true); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 26 | setPermission(Notification.permission); 27 | } 28 | }, []);",
+      "spanHash": "3b722e24a3670db75c1ea6cd7411ec2a1267922b7f6e96de494442e54df3f52f",
+      "lineHash": "093f00f09e540beeeb839b8432f25ea17a0b48ab950586220acefd0a33064b09",
+      "contextHash": "694dba0d4ab0e647eac2000a5a07431c2a5e3a58f1e675588025496e0da4af2e"
+    },
+    {
+      "file": "src/hooks/useSecurityPushNotifications.ts",
+      "line": 44,
+      "column": 14,
+      "endLine": 44,
+      "endColumn": 30,
+      "severity": 1,
+      "ruleId": "react-hooks/immutability",
+      "messageId": null,
+      "message": "Error: Cannot access variable before it is declared `showNotification` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/hooks/useSecurityPushNotifications.ts:44:14 42 | toast.success('Notificações push ativadas!'); 43 | // Send a test notification > 44 | void showNotification({ | ^^^^^^^^^^^^^^^^ `showNotification` accessed before it is declared 45 | title: '🔔 Notificações Ativadas', 46 | body: 'Você receberá alertas de segurança em tempo real.', 47 | tag: 'test-notification', <ROOT>/src/hooks/useSecurityPushNotifications.ts:64:3 62 | 63 | // Show a notification > 64 | const showNotification = useCallback((notification: SecurityNotification) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 65 | if (!isSupported || permission !== 'granted') { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 66 | if (import.meta.env.DEV) logger.log('Notifications not available or not permitted'); … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 98 | } | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 99 | }, [isSupported, permission]); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `showNotification` is declared here 100 | 101 | // Subscribe to realtime security events 102 | useEffect(() => {",
+      "spanHash": "e665a1c5e6875ca5421b3d887814e2ae184901e9c75dd4995ebdf07ef7f44682",
+      "lineHash": "f79aaa14974679d86370a380c043ed0e8ae303df405f606e479c56600941e5dc",
+      "contextHash": "43d3041d274514f5ed4e41eca7b9351dfcc84af2fd03c09715e0da5d7f25e464"
+    },
+    {
+      "file": "src/hooks/useSecurityPushNotifications.ts",
+      "line": 61,
       "column": 6,
-      "endLine": 63,
+      "endLine": 61,
       "endColumn": 19,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -1525,10 +3149,80 @@
       "contextHash": "b12bb8ee4d5583874c09e6f86f7d52c37395ca96123b3c094475b922139e8d8b"
     },
     {
+      "file": "src/hooks/useSecurityPushNotifications.ts",
+      "line": 64,
+      "column": 40,
+      "endLine": 99,
+      "endColumn": 4,
+      "severity": 1,
+      "ruleId": "react-hooks/preserve-manual-memoization",
+      "messageId": null,
+      "message": "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This value was memoized in source but not in compilation output. <ROOT>/src/hooks/useSecurityPushNotifications.ts:64:40 62 | 63 | // Show a notification > 64 | const showNotification = useCallback((notification: SecurityNotification) => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 65 | if (!isSupported || permission !== 'granted') { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 66 | if (import.meta.env.DEV) logger.log('Notifications not available or not permitted'); … | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 98 | } | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 99 | }, [isSupported, permission]); | ^^^^ Could not preserve existing memoization 100 | 101 | // Subscribe to realtime security events 102 | useEffect(() => {",
+      "spanHash": "5a8da4885c2a7df69bf5f34ad64546f3ebab5ef4e29ca5c9697ee1197d8a32f2",
+      "lineHash": "dc332303e13f501cf641feba04b3d223ee5fd80094572bbd773e1d7a92e498df",
+      "contextHash": "4841bc20e306d27eaa61072c7c14f14f2c2eff446947cd232d9ca17f7a586cd6"
+    },
+    {
+      "file": "src/hooks/useServiceWorker.ts",
+      "line": 113,
+      "column": 36,
+      "endLine": 113,
+      "endColumn": 55,
+      "severity": 1,
+      "ruleId": "react-hooks/immutability",
+      "messageId": null,
+      "message": "Error: Cannot access variable before it is declared `updateServiceWorker` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time. <ROOT>/src/hooks/useServiceWorker.ts:113:36 111 | action: { 112 | label: 'Atualizar', > 113 | onClick: () => updateServiceWorker(), | ^^^^^^^^^^^^^^^^^^^ `updateServiceWorker` accessed before it is declared 114 | }, 115 | duration: 10000, 116 | }); <ROOT>/src/hooks/useServiceWorker.ts:185:3 183 | 184 | // Update service worker > 185 | const updateServiceWorker = useCallback(() => { | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 186 | if (!waitingWorker) return; | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 187 | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 188 | waitingWorker.postMessage({ type: 'SKIP_WAITING' }); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 189 | }, [waitingWorker]); | ^^^^^^^^^^^^^^^^^^^^^^^ `updateServiceWorker` is declared here 190 | 191 | // Reload a aplicação quando um novo service worker assumir o controle. 192 | // Registrado uma única vez (e limpo no unmount) para não acumular listeners.",
+      "spanHash": "51a13894a9c21b651f5adbcf20b6550a0a07a247971cc7d4ee2a2c692902e626",
+      "lineHash": "3f24d8b9120d308c4740812f719aeaee928e6216b90b6836b22f78c21de5ee71",
+      "contextHash": "2e61bcf59cdb62ddbaadd6a7e4c1a50316e84f2143a7b4f105b665d8ed4e7d1a"
+    },
+    {
+      "file": "src/hooks/useServiceWorker.ts",
+      "line": 156,
+      "column": 6,
+      "endLine": 156,
+      "endColumn": 25,
+      "severity": 1,
+      "ruleId": "react-hooks/exhaustive-deps",
+      "messageId": null,
+      "message": "React Hook useEffect has a missing dependency: 'updateServiceWorker'. Either include it or remove the dependency array.",
+      "spanHash": "1689e3eec056ce80be8a693151adb7a704f35e8d51684af07f695bd946f8c30d",
+      "lineHash": "50e64374712ebb1b03c68b7d9d4afaf4b74741afe6ac345567845c7c67d82247",
+      "contextHash": "8f64be5b6b6994babad9350bd6dfba2c46e73dd49eabc7873436500dae439670"
+    },
+    {
+      "file": "src/hooks/useServiceWorker.ts",
+      "line": 185,
+      "column": 43,
+      "endLine": 189,
+      "endColumn": 4,
+      "severity": 1,
+      "ruleId": "react-hooks/preserve-manual-memoization",
+      "messageId": null,
+      "message": "Compilation Skipped: Existing memoization could not be preserved React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This value was memoized in source but not in compilation output. <ROOT>/src/hooks/useServiceWorker.ts:185:43 183 | 184 | // Update service worker > 185 | const updateServiceWorker = useCallback(() => { | ^^^^^^^ > 186 | if (!waitingWorker) return; | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 187 | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 188 | waitingWorker.postMessage({ type: 'SKIP_WAITING' }); | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ > 189 | }, [waitingWorker]); | ^^^^ Could not preserve existing memoization 190 | 191 | // Reload a aplicação quando um novo service worker assumir o controle. 192 | // Registrado uma única vez (e limpo no unmount) para não acumular listeners.",
+      "spanHash": "ee23cee0f61ee1697f13539614f8ed1e969d2fb456debf54929d10d9e68751e3",
+      "lineHash": "141ca94067ce6c09bd9a09942f32cb4833b54289a0141c9438980bd9de175675",
+      "contextHash": "565f2cd12f4a9dc54177ab09d81390f5e2d0f0ba1803547fee51766f29848a9a"
+    },
+    {
+      "file": "src/hooks/useSLOAvailability.test.ts",
+      "line": 42,
+      "column": 15,
+      "endLine": 42,
+      "endColumn": 76,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "959d455f8faac4884fbcf760b4d4655ec038f55a396a145ba3f9d74add688531",
+      "lineHash": "af9c52cbb8099df9729ccada3f7867dccb99595b5f74f2dedbd61c64fb94a983",
+      "contextHash": "23270274e8e6d016328666d74473ad89c9f033a024c44d829fa21d46c489678b"
+    },
+    {
       "file": "src/hooks/useWebAuthn.ts",
-      "line": 221,
+      "line": 199,
       "column": 24,
-      "endLine": 221,
+      "endLine": 199,
       "endColumn": 30,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -1539,10 +3233,332 @@
       "contextHash": "b47901263c94813ec3a94a8144bf5251a15f2f84bef12ce50edf2605dccdf662"
     },
     {
-      "file": "src/pages/AuthPage.tsx",
+      "file": "src/integrations/supabase/previewAuthStorage.ts",
+      "line": 24,
+      "column": 7,
+      "endLine": 24,
+      "endColumn": 93,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "8f8b104410b5490dd76146386366d186028fd72790a7615888d1efaf3dd0d25d",
+      "lineHash": "a0a63be31fb3153f4469dd03b3118272df59c3696719fd5ed7bf0ac40adaf6f8",
+      "contextHash": "e7040040f9e77e160624011d6a98439aaca7a03bba5e6a9167437e2aadeeae50"
+    },
+    {
+      "file": "src/integrations/supabase/previewAuthStorage.ts",
+      "line": 25,
+      "column": 7,
+      "endLine": 25,
+      "endColumn": 67,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "e5e9ace846689cdfd359e3c6d18ba594200f6de82152f89a39c7faf78c29b0b4",
+      "lineHash": "e9601ff57c910cdd68c9ae53badd4590e41e6e20f94802614de3f4d1d8d272d1",
+      "contextHash": "4be76ddeb9b05cb6c8e90e87447751213b73a63a90080cc3ecf2a4294ca06688"
+    },
+    {
+      "file": "src/lib/__tests__/lalamoveContract.test.ts",
+      "line": 104,
+      "column": 14,
+      "endLine": 104,
+      "endColumn": 52,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "c77849bcf9d94db320062b88382e169d15aa732fcd37559271096d9aeb0d4e52",
+      "lineHash": "15ff20ce9e2cfc5d84746361478cab8ab4cbf1d03013230975293b7c44351932",
+      "contextHash": "f9973d542737563b8a4782af2142b78ba87609d279692355bfa7ab43e7cd3266"
+    },
+    {
+      "file": "src/lib/__tests__/lalamoveContract.test.ts",
+      "line": 97,
+      "column": 20,
+      "endLine": 97,
+      "endColumn": 76,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "2496b375a26cefd7656055df54e624c192b6a2fae608e32e65e71fc95ab269c6",
+      "lineHash": "cc5de8bf71d74ff8853b9c68dacd838ace16c32a8f8d0fa72a8c905be9fa17ad",
+      "contextHash": "267567999c4523495419efb5aa32a63d9a61f0c3fa6cf36a87880bab1b5dd21e"
+    },
+    {
+      "file": "src/lib/__tests__/motionTokens.test.ts",
+      "line": 6,
+      "column": 13,
+      "endLine": 6,
+      "endColumn": 72,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "7e19b80fc0e9a0f9d08e805eaa9645c02dd2899a7c258f5ba2188213e37f85a5",
+      "lineHash": "9a1dd35dc1d6a79ada055dcab929dc97d5cb9d21947945be9243cb64259d6ba2",
+      "contextHash": "fd7dcc9bc5b40c4a16ab9ee4315e0e8d8ec8bf69c7a023bc7472765e91e4d6b3"
+    },
+    {
+      "file": "src/lib/__tests__/orderSearch.test.ts",
+      "line": 63,
+      "column": 16,
+      "endLine": 63,
+      "endColumn": 88,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "a4eb2b9f31640e4de55dfe302167dd3498fc870ef2d03eaa990b769b06e8c9b5",
+      "lineHash": "e0a11f1d68889709b4b92237db13491ebe38417cae91eff729ed9c1a9798d898",
+      "contextHash": "b8ca62b814dea0270b4fbf29dbdb2d3f4f6c6e29639879a9b8f06fa81bd3c8ec"
+    },
+    {
+      "file": "src/lib/__tests__/orderSearch.test.ts",
+      "line": 79,
+      "column": 19,
+      "endLine": 79,
+      "endColumn": 89,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "b5aaf3c34d71b2b4a2158587a34eed7a4b7d96f386ece931f5c8aad8c3d8af20",
+      "lineHash": "3882d10aec0d128d38240bfd94715398ee9f72bfcf72a3736c6cfb628ed39228",
+      "contextHash": "9222a74d096b9e719b6ea46c61827c6751e2fb95088b15b107c9ed80a8487a08"
+    },
+    {
+      "file": "src/lib/__tests__/previewHosts.test.ts",
+      "line": 13,
+      "column": 35,
+      "endLine": 13,
+      "endColumn": 82,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "1fb87c513d052268dbf45afc735f9b4b1cc7cf9e179d87088dfc69dc3cebc350",
+      "lineHash": "d51e995e7c438f40a744a2679119ffa6c2b6bde3151efed1a838bafbf432ca3f",
+      "contextHash": "84880a338fd1c1720c694b8f08b25daec0671e7f0e064925649cecc83fcbb028"
+    },
+    {
+      "file": "src/lib/__tests__/privilegedRoutesMfa.test.ts",
+      "line": 39,
+      "column": 15,
+      "endLine": 39,
+      "endColumn": 72,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "0cfde3d521cf064f36793af4b91d572824cd82caee48e99d42acb4881b5d4649",
+      "lineHash": "d3fc0dc3b7b9f548bc3d2dab8150f1f58929115db73a26b6a6deab57092516bc",
+      "contextHash": "98b4e74d4e09d6697a9c6950f1867147972c816ca8c57d3c06e1be1511910a5a"
+    },
+    {
+      "file": "src/lib/__tests__/sidebarRoutes.test.ts",
+      "line": 24,
+      "column": 17,
+      "endLine": 24,
+      "endColumn": 69,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "eac49f8375ce1b6ae85d73b7621e2ebfad0c9af3c717085ae4154613c5337312",
+      "lineHash": "d3353e519ed8aa921f38a27382d77382cea8b406e3868d2071e2061a13faee24",
+      "contextHash": "14f86d6669e0bce0e893dd4daa1ed95f7c3b9e00c8289122f3c682cd0dfda64f"
+    },
+    {
+      "file": "src/lib/__tests__/sidebarRoutes.test.ts",
+      "line": 27,
+      "column": 21,
+      "endLine": 27,
+      "endColumn": 77,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "e89bf1b3ef79eb79c59d33b802416fa571ea2d7a393f92c68a8dee944aaf9bce",
+      "lineHash": "3919d4f38e233df3a4bcdbe1f95adff8af478f7da8a7898539339969641ea0ff",
+      "contextHash": "b34731b279bde4f90bf1d0a7fc5a8cb131ed8aab7902f842ebdab66a3a69f790"
+    },
+    {
+      "file": "src/lib/__tests__/sidebarRoutes.test.ts",
+      "line": 40,
+      "column": 17,
+      "endLine": 40,
+      "endColumn": 69,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "eac49f8375ce1b6ae85d73b7621e2ebfad0c9af3c717085ae4154613c5337312",
+      "lineHash": "d3353e519ed8aa921f38a27382d77382cea8b406e3868d2071e2061a13faee24",
+      "contextHash": "b8db6a623e29e1d6a0ce52f217efc33024a4c0176fd31bf6069f3e25dbce680a"
+    },
+    {
+      "file": "src/lib/__tests__/sidebarRoutes.test.ts",
       "line": 51,
-      "column": 6,
+      "column": 21,
       "endLine": 51,
+      "endColumn": 77,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "e89bf1b3ef79eb79c59d33b802416fa571ea2d7a393f92c68a8dee944aaf9bce",
+      "lineHash": "3919d4f38e233df3a4bcdbe1f95adff8af478f7da8a7898539339969641ea0ff",
+      "contextHash": "41c7ce06ab67634859dd7b51da532b2c87f37cb48cd4f3116afa80677824ceda"
+    },
+    {
+      "file": "src/lib/__tests__/statusPalette.test.ts",
+      "line": 10,
+      "column": 29,
+      "endLine": 10,
+      "endColumn": 115,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "5c157cd7804110e608d1a6a98757056ca9f3d301ecbe892b15f4a079859e66e5",
+      "lineHash": "d3735b5c042e1811c387a3ae345db3da60cae5500a538cd390bab7a4aecf5341",
+      "contextHash": "4a8b5d5beb7a636d121f0d90af2d92b2f187d37d5b6d11bba0891bfe293c6443"
+    },
+    {
+      "file": "src/lib/lalamoveUapiPayload.ts",
+      "line": 131,
+      "column": 17,
+      "endLine": 131,
+      "endColumn": 78,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "c0963693a5aecca884d9c3680f4fb2c716a5dbe8fd219c485119f0a17b177f92",
+      "lineHash": "5b08e9218b36344941e0c71ae636e3e7dff79ba79c427bbdfc5e6246b0280c78",
+      "contextHash": "dd660c8a9c6a4da7cb4b62aa807f448d01dc26468a3589f9db5d6693ba6b5549"
+    },
+    {
+      "file": "src/lib/money.ts",
+      "line": 56,
+      "column": 50,
+      "endLine": 56,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "0ad2987e692df086d6efebb7a308662c75df3e6a4ff02773ba8afaa830c9aa1c",
+      "lineHash": "4a48ea43d51c833f24b6de72aae7fb42912d2ea21adce582ee461f2b9ab64bcb",
+      "contextHash": "70306c8245265a8fc8eb931d25bc0f0dc11e827b420cfd3ad03a95e2ffdb3e71"
+    },
+    {
+      "file": "src/lib/wcag.ts",
+      "line": 39,
+      "column": 15,
+      "endLine": 39,
+      "endColumn": 85,
+      "severity": 1,
+      "ruleId": "security/detect-unsafe-regex",
+      "messageId": null,
+      "message": "Unsafe Regular Expression",
+      "spanHash": "b1a080469803ce98643f11e498b892a82855404e86c27273132f25c17f48e9db",
+      "lineHash": "838affc0cf4ef6ea2cf37d87c419ac80ae1d4879adac2af5322fe93ca453fc7a",
+      "contextHash": "790168eed415b87f94a84f2aa24413d1d73e6ba2474f0ccba7d6f300c7a13d33"
+    },
+    {
+      "file": "src/pages/__tests__/abaNaUrl.test.ts",
+      "line": 22,
+      "column": 10,
+      "endLine": 22,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "78200ba87a7e562cf59feca235ea788ad00a816f169ed6406547980e9dd04aec",
+      "lineHash": "ddabeb18a9242e385f129372f844824ac329533bee00c6a4a89f099460b96d8e",
+      "contextHash": "fd37c72370c8b1517681d75601525ec22d77121366c3f53612fc6c09631a3314"
+    },
+    {
+      "file": "src/pages/__tests__/DashboardRedesigned.swipeAlerta.test.ts",
+      "line": 11,
+      "column": 15,
+      "endLine": 14,
+      "endColumn": 2,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "c4455d12d061721d2965b80874285398fd9af55f7c2d990852f4a3dc31cc9b1d",
+      "lineHash": "60089e7937b7ea0c7d90cb9fe04026f718707e1a12c41cc444a4c8fded878d5f",
+      "contextHash": "9d7145a4f580a73ee1801035c6469659f1beb15205d10a49d031e971cf0917da"
+    },
+    {
+      "file": "src/pages/__tests__/riskRuleFields.test.ts",
+      "line": 14,
+      "column": 17,
+      "endLine": 17,
+      "endColumn": 4,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "091557d0e33eaa97751caa13d35b65b16be230c3697a6804d8bfee2084dece13",
+      "lineHash": "60089e7937b7ea0c7d90cb9fe04026f718707e1a12c41cc444a4c8fded878d5f",
+      "contextHash": "bf36c4d9548e5a43d5dc4a64901b0b6c8df9b31399468948e6a3cea34a1556f0"
+    },
+    {
+      "file": "src/pages/advancedReports/__tests__/reportsSections.test.tsx",
+      "line": 99,
+      "column": 58,
+      "endLine": 99,
+      "endColumn": 80,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "d0da3a33183078b043be27003bd3ca83b2338cbc0168ad4db50efd2ac5226857",
+      "lineHash": "8d58995d0c1a926fb40afca8411e4ac0c9b021e700e026ae5d0d0ebc87019cf8",
+      "contextHash": "732e59da6cf69f9517a478efc96a5eb6d3d6f0c39822cd695e62da69155b3a68"
+    },
+    {
+      "file": "src/pages/AlertsPage.tsx",
+      "line": 79,
+      "column": 5,
+      "endLine": 79,
+      "endColumn": 19,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/AlertsPage.tsx:79:5 77 | // Regra desligada: o modal e estado da UI aberto em reacao a URL (?alerta=), 78 | // nao ha sistema externo para sincronizar aqui. > 79 | setDetailAlert(alertaDaUrl); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 80 | }, [alertaDaUrl]); 81 | const alertaAvisado = useRef<string | null>(null); 82 | useEffect(() => {",
+      "spanHash": "cd8fd65042f70c54f2e617fa9f2dd3df9495d589a7b44446db97cbcff2c3e1df",
+      "lineHash": "c120a143975f92f0cfdc832961837f59b3089a35fa4e41a86b6a9be697c362a4",
+      "contextHash": "bcf25bb01acd1e542823ad16de378154a3cedf124f14e386d310efeb05fa2f22"
+    },
+    {
+      "file": "src/pages/AuthPage.tsx",
+      "line": 39,
+      "column": 5,
+      "endLine": 39,
+      "endColumn": 17,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/AuthPage.tsx:39:5 37 | useEffect(() => { 38 | if (!lockoutStatus.isLocked || lockoutStatus.remainingSeconds <= 0) return; > 39 | setCountdown(lockoutStatus.remainingSeconds); | ^^^^^^^^^^^^ Avoid calling setState() directly within an effect 40 | const interval = setInterval(() => { 41 | setCountdown(prev => Math.max(prev - 1, 0)); 42 | }, 1000);",
+      "spanHash": "87788d843f46a987e5e65cad111381b15a849f3261d26b4d673fa274a8fd0a81",
+      "lineHash": "72f4d8426d6281bbf9647d8c263090a2af808501f8230b18db3e9cfeaa99cdc2",
+      "contextHash": "b688a1d1b1c48f23f9bb1fca275057dd37d8297a2aacde704a9d9b246c514182"
+    },
+    {
+      "file": "src/pages/AuthPage.tsx",
+      "line": 50,
+      "column": 6,
+      "endLine": 50,
       "endColumn": 55,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -1553,32 +3569,116 @@
       "contextHash": "515a665dcc019bccfe3c3c9cf23c2d7c97e5bab78a00985345c49c52fd687f88"
     },
     {
-      "file": "src/pages/JobQueuePage.tsx",
-      "line": 31,
-      "column": 14,
-      "endLine": 31,
-      "endColumn": 19,
+      "file": "src/pages/camada-servicos.test.ts",
+      "line": 16,
+      "column": 19,
+      "endLine": 16,
+      "endColumn": 48,
       "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'error' is defined but never used.",
-      "spanHash": "ca00fccfb408989eddc401062c4d1219a6aceb6b9b55412357f1790862e8f178",
-      "lineHash": "7a9b78c9d21162522e694917a89f05d73292fb75bff89f0cb933a7f3e63a983a",
-      "contextHash": "4ca55a3503ba050fcd4f490509cfa43331b84ed12ccc125e440d12e827104306"
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "5f12eea979d23e641e3a564cc97dc9dbc21cd6a0c073244dd8fed428ae1f5f03",
+      "lineHash": "d8fb7bad030511a02ba43ed2dc7081c367655a84deefe242e0a1a39ebc17e0d1",
+      "contextHash": "a743824cbf6ed495e875740835ebf80202b7d181ceace83a003ff3d628efb2cb"
     },
     {
-      "file": "src/pages/JobQueuePage.tsx",
-      "line": 43,
-      "column": 14,
-      "endLine": 43,
-      "endColumn": 19,
+      "file": "src/pages/camada-servicos.test.ts",
+      "line": 6,
+      "column": 10,
+      "endLine": 6,
+      "endColumn": 26,
       "severity": 1,
-      "ruleId": "@typescript-eslint/no-unused-vars",
-      "messageId": "unusedVar",
-      "message": "'error' is defined but never used.",
-      "spanHash": "ca00fccfb408989eddc401062c4d1219a6aceb6b9b55412357f1790862e8f178",
-      "lineHash": "7a9b78c9d21162522e694917a89f05d73292fb75bff89f0cb933a7f3e63a983a",
-      "contextHash": "8283c827f24829bf02dc819cb1b7550d67bd4b9e5f5b54d62b165403c320a128"
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readdirSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "a3b335769bdf5af3b02ca0db26a427c83de99c6933ae6dabb8acc19fc3983ef8",
+      "lineHash": "6b1304ba87bd6c8b0eea8b7941d9a312f391d4e532e7d7fd0c032f8ecb463a96",
+      "contextHash": "c8a9c46ed4e7af241889dc8fbb54d88af2a40bbfa9a1ff753b303acbc722858a"
+    },
+    {
+      "file": "src/pages/camada-servicos.test.ts",
+      "line": 8,
+      "column": 9,
+      "endLine": 8,
+      "endColumn": 26,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found statSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "25b5c899725f1c1f6bbdea2ce15aca65eb5b3e231ca33d7122d241760e903727",
+      "lineHash": "2717737a2e8e965fe28d044f5b32c46f2ac47986903867d6856d998dc1563066",
+      "contextHash": "4dabf363eb124e582e3884f2052a92fd0aa71bcfa35380c99e33200c27ac80a0"
+    },
+    {
+      "file": "src/pages/dashboard/__tests__/quickActionsPanel.instalado.test.ts",
+      "line": 11,
+      "column": 19,
+      "endLine": 14,
+      "endColumn": 2,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "c4455d12d061721d2965b80874285398fd9af55f7c2d990852f4a3dc31cc9b1d",
+      "lineHash": "4c78a053a5acc0e23093f63aa99adfdf9e4d99ba1c81e3608c90705c975f6d9d",
+      "contextHash": "e76a9a7c163bf2738ed0a9f049f9fb93b4fed637ac32f57a6323c314e4bd2cda"
+    },
+    {
+      "file": "src/pages/dashboard/__tests__/quickActionsPanel.instalado.test.ts",
+      "line": 15,
+      "column": 14,
+      "endLine": 15,
+      "endColumn": 99,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "1f012d717b3a2c8df1aeb477e514b284f321f879c0dc03cad24379a175fa0458",
+      "lineHash": "b516eb87fc4dd15a3d929ba9f6d2bdcffb120e754ee7e048d5846651a57c8c4c",
+      "contextHash": "0e000e2b9bd34d50947e71326dab50a6324ae0b686182235e21f317aeb01e589"
+    },
+    {
+      "file": "src/pages/geo-ip-aviso.test.ts",
+      "line": 10,
+      "column": 31,
+      "endLine": 10,
+      "endColumn": 80,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "8aa47d18bf51f8a2189278043629d64d88c4e300838681576d0c2ac0d6cf81d4",
+      "lineHash": "c01149024605b3636e366f237b3221d4dcfc0f4429a9898aa0c6dd2785b4a0b3",
+      "contextHash": "8419ed0f4ac016578a62cfd17506e4992a7960f0085b6781521144f3587537c1"
+    },
+    {
+      "file": "src/pages/IncidentsPage.tsx",
+      "line": 72,
+      "column": 5,
+      "endLine": 72,
+      "endColumn": 23,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/IncidentsPage.tsx:72:5 70 | // Regra desligada: o dialogo e estado da UI aberto em reacao a URL (?incidente=), 71 | // nao ha sistema externo para sincronizar aqui. > 72 | setEditingIncident(incidenteDaUrl); | ^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 73 | }, [incidenteDaUrl]); 74 | const incidenteNaoEncontrado = 75 | Boolean(incidenteId) && !incidenteNaLista && incidenteDoBanco === null;",
+      "spanHash": "48539d2067cadbd9e3e40b29dbd7f16753f50a9082b37acb5f6542ae3efb9668",
+      "lineHash": "6307a9372480a39608953fbf57e9d18e69e81ce2e7cd041fda0eaac0b0bf12c5",
+      "contextHash": "d3b051e2c80d61a5a104643ec08c7511daaf121626cf830e62fc90689a489891"
+    },
+    {
+      "file": "src/pages/mapsSettings/__tests__/constantes.test.ts",
+      "line": 16,
+      "column": 17,
+      "endLine": 16,
+      "endColumn": 46,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "9a6698544c19009aa6eac75abef8dca076ea4418f51c590e20e685009b5b9f77",
+      "lineHash": "ce662fac547c5d2cd88802ecb31dfeb7d60c9c0f161c91046025a73d5f02e8e7",
+      "contextHash": "68899cb4cf3bdf52dea2b1556b6f38035cce5350a7147fef51cf8d00dff1044f"
     },
     {
       "file": "src/pages/orders/OrderCard.tsx",
@@ -1595,10 +3695,94 @@
       "contextHash": "61e1e1ce97f4ba2c1a9f1cca49400ae9014833387041ff2c01681bf835f3bf9e"
     },
     {
+      "file": "src/pages/OrdersPage.tsx",
+      "line": 176,
+      "column": 5,
+      "endLine": 176,
+      "endColumn": 20,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/OrdersPage.tsx:176:5 174 | useEffect(() => { 175 | if (!novoAberto) return; > 176 | setNovoJaAberto(true); | ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 177 | }, [novoAberto]); 178 | const [lastUpdated, setLastUpdated] = useState<Date | null>(null); 179 |",
+      "spanHash": "43368875ed9a17bd91754ce518b0c931c93075e27de28c9df72afbbd2b22b7cb",
+      "lineHash": "922d7fa5d43a09ce8bd8bb6cbd788c1603754ad7648ad9b5bb8978625a9e8c26",
+      "contextHash": "e6513fda0a0e2282b7ad048c52f9bfaa54e825285169fc35bfb8f0ffdba91c02"
+    },
+    {
+      "file": "src/pages/OrdersPage.tsx",
+      "line": 223,
+      "column": 5,
+      "endLine": 223,
+      "endColumn": 21,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/OrdersPage.tsx:223:5 221 | useEffect(() => { 222 | if (!pedidoDaUrl) return; > 223 | setSelectedOrder(pedidoDaUrl); | ^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 224 | setDetailJaAberto(true); 225 | setDetailModalOpen(true); 226 | }, [pedidoDaUrl]);",
+      "spanHash": "86fc130cb20c4b1b8dcc4c31aa420c50d798d71da30ee6025100d84c7cb6471b",
+      "lineHash": "19925a725cd1d2578dcf08dcd404edf8963dd0de4687da669e23fe8435d1878e",
+      "contextHash": "696e302ef9fe4d63d186a89a77de43c8a197c3d8f9d4bca6262c125882713bbd"
+    },
+    {
+      "file": "src/pages/OrdersPage.tsx",
+      "line": 233,
+      "column": 5,
+      "endLine": 233,
+      "endColumn": 23,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/OrdersPage.tsx:233:5 231 | useEffect(() => { 232 | if (pedidoId) return; > 233 | setDetailModalOpen(false); | ^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 234 | setSelectedOrder(null); 235 | }, [pedidoId]); 236 |",
+      "spanHash": "f550d375558c2e5c839e8aa104db6afbdca284d445f9805e28d99e0d1047296f",
+      "lineHash": "33ecec8372f3fb3ba5e7f516332448d35830366a4f3be15850d874fb351d224a",
+      "contextHash": "385b727691013e96f83376aeee0920ad34223caaee3788758eff60d82e09cb87"
+    },
+    {
+      "file": "src/pages/OrdersPage.tsx",
+      "line": 82,
+      "column": 5,
+      "endLine": 82,
+      "endColumn": 19,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/OrdersPage.tsx:82:5 80 | // montada (estavamos em Pedidos), o campo precisa receber o termo da URL. 81 | useEffect(() => { > 82 | setSearchQuery((atual) => (atual === q ? atual : q)); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 83 | }, [q]); 84 | 85 | // Sync local search to URL with debounce",
+      "spanHash": "d3ed51444fa8aae1fabba4902ee1ff2a02f4be2b205d81a020489825299e8651",
+      "lineHash": "d36d92fb1317c8837e3c20f998c9f99f22aa16a01ca8b353a560bd4f1ee92b2b",
+      "contextHash": "6e3c30bc2b938de571e2e88eed4a3bdd30201e94aa9541f01d89b9f0f3bc815b"
+    },
+    {
+      "file": "src/pages/PerformanceDashboardPage.tsx",
+      "line": 269,
+      "column": 7,
+      "endLine": 269,
+      "endColumn": 20,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/PerformanceDashboardPage.tsx:269:7 267 | useEffect(() => { 268 | if (Object.keys(metrics).length > 0) { > 269 | setLastUpdate(new Date()); | ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 270 | } 271 | }, [metrics]); 272 |",
+      "spanHash": "24eb7c4c3e98f50bee64e32aec00aa610a64708c4dc7476e841cf78b3aecc8a4",
+      "lineHash": "ec2b00bf453fe99788b008f09ff7841babcc1f2dab849d8d7aea94295f40c1f1",
+      "contextHash": "7b035cd5ad6605507154c5cae7eee29b73e1808640abf072eb4ab970343e6102"
+    },
+    {
       "file": "src/pages/ProfilePage.tsx",
-      "line": 79,
+      "line": 78,
+      "column": 5,
+      "endLine": 78,
+      "endColumn": 19,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/ProfilePage.tsx:78:5 76 | useEffect(() => { 77 | const current = getDisplayName(user) ?? userEmail.split('@')[0]; > 78 | setDisplayName(current); | ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 79 | setEditName(current); 80 | }, [user?.user_metadata?.full_name, user?.user_metadata?.name, userEmail]); 81 |",
+      "spanHash": "bfbd3ffafe2e5d71c7249c4868162f212a22626b369efdc009b0b2a903fe5e06",
+      "lineHash": "d1f413903a8c8d159591fd9717856bf00397f3d1b10e96ae5b2ccf143ac5ff6f",
+      "contextHash": "281855cbadba3b28121cbe9a19a2fe3efe88bea7afef9ab9e98c6d00bd26830a"
+    },
+    {
+      "file": "src/pages/ProfilePage.tsx",
+      "line": 80,
       "column": 6,
-      "endLine": 79,
+      "endLine": 80,
       "endColumn": 76,
       "severity": 1,
       "ruleId": "react-hooks/exhaustive-deps",
@@ -1609,18 +3793,46 @@
       "contextHash": "9a2e185bc300793ded22b91348343c94af3ac436f2006d9e7040ca1ca2dd86aa"
     },
     {
-      "file": "src/pages/reports/useReportData.ts",
-      "line": 191,
-      "column": 43,
-      "endLine": 191,
-      "endColumn": 51,
+      "file": "src/pages/RateLimitDashboardPage.tsx",
+      "line": 77,
+      "column": 18,
+      "endLine": 77,
+      "endColumn": 28,
       "severity": 1,
-      "ruleId": "react-hooks/exhaustive-deps",
+      "ruleId": "react-hooks/purity",
       "messageId": null,
-      "message": "React Hook useEffect has a missing dependency: 'fetchReportData'. Either include it or remove the dependency array.",
-      "spanHash": "e07ca3ea5b47c7ce6c7783bc15e1ff06828c011d289149e25bfddf16ad879430",
-      "lineHash": "696c5c82095d7dfb2404936b1d381a95d3b8c464caec336d7901aa7393af5147",
-      "contextHash": "fb6dcf99a86a93fbf4cb903d95204ff9712a8d022634a3223505495efc6bb135"
+      "message": "Error: Cannot call impure function during render `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent). <ROOT>/src/pages/RateLimitDashboardPage.tsx:77:18 75 | const expiresAt = blockData.isPermanent 76 | ? undefined > 77 | : new Date(Date.now() + parseDuration(blockData.duration)).toISOString(); | ^^^^^^^^^^ Cannot call impure function 78 | 79 | blockIP({ 80 | ipAddress: blockData.ip,",
+      "spanHash": "d8171d118e19556010680eb7b3001365c6aed91869027eb5edd26dca0c6c2609",
+      "lineHash": "7352a1f1e4d23daf3c84fcd3ff9490e9393b975de09c84e7772910e5495555fe",
+      "contextHash": "f2383a67cc4b75ee411e4104ade0fe313cc7b1d6ed0bfe7c63708aba04a3d491"
+    },
+    {
+      "file": "src/pages/reports/useReportData.ts",
+      "line": 201,
+      "column": 21,
+      "endLine": 201,
+      "endColumn": 36,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/pages/reports/useReportData.ts:201:21 199 | }, [period]); 200 | > 201 | useEffect(() => { fetchReportData(); }, [fetchReportData]); | ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect 202 | 203 | return { loading, refreshing, erro, stats, dailyStats, driverPerformance, vehicleDistribution, statusDistribution, fetchReportData }; 204 | }",
+      "spanHash": "bc7c10a44314d5f70cc541bc577eab9553039cde1c31a3337774c9be30ff49d0",
+      "lineHash": "bcd8fc2883b36e1f12b1c129ca2c0ecafc603add1dd44678d0438b4d30865237",
+      "contextHash": "b63357999bc8e099287e8512caa8516b6e6074732382d09fa58fabf5fb9095fd"
+    },
+    {
+      "file": "src/pages/ResetPasswordPage.tsx",
+      "line": 63,
+      "column": 5,
+      "endLine": 66,
+      "endColumn": 6,
+      "severity": 1,
+      "ruleId": "security/detect-possible-timing-attacks",
+      "messageId": null,
+      "message": "Potential timing attack, left side: true",
+      "spanHash": "6b8858072b8269b63a9ca4b2b59a033e597d570588e9c651070c528b9b7551da",
+      "lineHash": "cf35b734e3269d29f7cab310918f874f065bb30ac2f84d15218613dcd1be9e19",
+      "contextHash": "9e755963b2b767359a3218041101fe09619f4def3fbdc757d8b3cf6a3efd1717"
     },
     {
       "file": "src/pages/RiskRulesPage.dialogs.tsx",
@@ -1638,9 +3850,9 @@
     },
     {
       "file": "src/pages/RiskRulesPage.dialogs.tsx",
-      "line": 39,
+      "line": 49,
       "column": 14,
-      "endLine": 39,
+      "endLine": 49,
       "endColumn": 30,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1652,9 +3864,9 @@
     },
     {
       "file": "src/pages/RiskRulesPage.dialogs.tsx",
-      "line": 41,
+      "line": 51,
       "column": 14,
-      "endLine": 41,
+      "endLine": 51,
       "endColumn": 30,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1666,9 +3878,9 @@
     },
     {
       "file": "src/pages/RiskRulesPage.dialogs.tsx",
-      "line": 49,
+      "line": 59,
       "column": 14,
-      "endLine": 49,
+      "endLine": 59,
       "endColumn": 27,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1680,9 +3892,9 @@
     },
     {
       "file": "src/pages/RiskRulesPage.dialogs.tsx",
-      "line": 52,
+      "line": 62,
       "column": 14,
-      "endLine": 52,
+      "endLine": 62,
       "endColumn": 30,
       "severity": 1,
       "ruleId": "react-refresh/only-export-components",
@@ -1694,9 +3906,9 @@
     },
     {
       "file": "src/pages/WebhooksPage.tsx",
-      "line": 76,
+      "line": 77,
       "column": 14,
-      "endLine": 76,
+      "endLine": 77,
       "endColumn": 17,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -1708,9 +3920,9 @@
     },
     {
       "file": "src/pages/WebhooksPage.tsx",
-      "line": 85,
+      "line": 86,
       "column": 14,
-      "endLine": 85,
+      "endLine": 86,
       "endColumn": 17,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -1722,9 +3934,9 @@
     },
     {
       "file": "src/pages/WebhooksPage.tsx",
-      "line": 96,
+      "line": 97,
       "column": 14,
-      "endLine": 96,
+      "endLine": 97,
       "endColumn": 17,
       "severity": 1,
       "ruleId": "@typescript-eslint/no-unused-vars",
@@ -1733,6 +3945,132 @@
       "spanHash": "d9eb253e06987fa74a5d3189f73d9f7a8104cca786fafbb52bc9555972f5477f",
       "lineHash": "e1be4fdef0777b6419a857a596ee0e6d60ee93858aea1ea66fe44ad2252f708e",
       "contextHash": "c1d6a0d0f62f3c9c5bf2f9907a1fdcc8c5f62c0f6e2baa5fcb32e28da9997d44"
+    },
+    {
+      "file": "src/routes/__tests__/inventario-rotas.test.ts",
+      "line": 10,
+      "column": 16,
+      "endLine": 10,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "98d30ae5d30d39bd8208063c20cec5c848719ab5309e9239f201ec612c00277a",
+      "lineHash": "b65e954092fe6af1fefdc2118929f00d076001f6f5ab8fa4e256a3e51dbae8b0",
+      "contextHash": "dd35c8f3ad51f1397c320d4167fecd1da232173634163b31fcc049c2d10fe6e8"
+    },
+    {
+      "file": "src/routes/__tests__/route-config.test.ts",
+      "line": 28,
+      "column": 17,
+      "endLine": 28,
+      "endColumn": 73,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "603ac91ddf03ac598235cf0e26c29dcf4268aabe78da2de129885228aafc552c",
+      "lineHash": "aa7ca9dfc2bfcf98efcf2a3caa299d8418ec6cba3bf4ad9d178604d9ea4f6ed5",
+      "contextHash": "354a1b94a18f8c30f2e4f45d59e8821c85fcd92ad23ab5cbe34d1e4441de0a4f"
+    },
+    {
+      "file": "src/types/__tests__/tiposUnicos.test.ts",
+      "line": 18,
+      "column": 25,
+      "endLine": 18,
+      "endColumn": 41,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readdirSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "a3b335769bdf5af3b02ca0db26a427c83de99c6933ae6dabb8acc19fc3983ef8",
+      "lineHash": "95cf4fb7ec04a5367ad1fa62773ce2355cdd24d27a733f87060820c48af11191",
+      "contextHash": "b7d55754ed451c1b07361fc24e53169b7f37bac75a14bdd4740519e33cccbc3c"
+    },
+    {
+      "file": "src/types/__tests__/tiposUnicos.test.ts",
+      "line": 20,
+      "column": 9,
+      "endLine": 20,
+      "endColumn": 26,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found statSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "25b5c899725f1c1f6bbdea2ce15aca65eb5b3e231ca33d7122d241760e903727",
+      "lineHash": "120123e64d5888aa3181aa9a9029f2624ba0d932b4bdab1215a5a588fd196da2",
+      "contextHash": "f574fe088ff6b2573aaafa66f1148e95a4ad3653efebd08e1eaab8a374fabdd6"
+    },
+    {
+      "file": "src/types/__tests__/tiposUnicos.test.ts",
+      "line": 32,
+      "column": 17,
+      "endLine": 32,
+      "endColumn": 83,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-regexp",
+      "messageId": null,
+      "message": "Found non-literal argument to RegExp Constructor",
+      "spanHash": "7908fbe3a1ad13f9d8d6bb4eb8b91f361050efe1bdb56195643e022029dee98d",
+      "lineHash": "5ee1fff6cc475afe77aa3e2e57831d02e7db1d9945ebab2cadeb3bce930b2376",
+      "contextHash": "152df83b080d5db58683aab57222235d5173765d1e3a2a2097a09fb4092c5bab"
+    },
+    {
+      "file": "src/types/__tests__/tiposUnicos.test.ts",
+      "line": 33,
+      "column": 50,
+      "endLine": 33,
+      "endColumn": 80,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "23753190e2cb8005888e541532d22d2d1573635e0aa98ab3fd9534ac728dd8ae",
+      "lineHash": "1b758d2f1646fd81c62fa0f732523bf61bb40763f58cdef16116ae99939d3df4",
+      "contextHash": "9d0a378b9942692176c2747b1d36971bb3ea35a3dc8ccebea97aebc4db9c9240"
+    },
+    {
+      "file": "src/utils/webVitals.ts",
+      "line": 197,
+      "column": 5,
+      "endLine": 197,
+      "endColumn": 15,
+      "severity": 1,
+      "ruleId": "react-hooks/set-state-in-effect",
+      "messageId": null,
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following: * Update external systems with the latest state from React. * Subscribe for updates from some external system, calling setState in a callback function when external state changes. Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect). <ROOT>/src/utils/webVitals.ts:197:5 195 | 196 | // Get any metrics that were already collected > 197 | setMetrics(getStoredMetrics()); | ^^^^^^^^^^ Avoid calling setState() directly within an effect 198 | 199 | return () => { 200 | window.removeEventListener('web-vitals', handleVitals as EventListener);",
+      "spanHash": "80202e8ed099a68443cb8824db77d89daa72d2c88efed084cc38205e33f3325a",
+      "lineHash": "25d959f87c04d85748765510e4d5d4195e0a2024c859ce1fc586c604c14e039c",
+      "contextHash": "52ff968539fd7c19e3e4755fa0b890f24f4dc36b1c0ee6787c8abe5b8d5e2527"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 21,
+      "column": 24,
+      "endLine": 21,
+      "endColumn": 89,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "7f62400af4c21b44af5ba06064ceaa0db3aa16514d5c5377c84f716c5a9f5cb5",
+      "lineHash": "23b5956a83a82fd26c24099a6cd27c67356443c359328f5794bc5e0735c061f1",
+      "contextHash": "d3671939d748e71799fa48d415b218fba1792909bce4717db8389cd70aefcabc"
+    },
+    {
+      "file": "vitest.config.ts",
+      "line": 6,
+      "column": 24,
+      "endLine": 6,
+      "endColumn": 89,
+      "severity": 1,
+      "ruleId": "security/detect-non-literal-fs-filename",
+      "messageId": null,
+      "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0",
+      "spanHash": "7f62400af4c21b44af5ba06064ceaa0db3aa16514d5c5377c84f716c5a9f5cb5",
+      "lineHash": "23b5956a83a82fd26c24099a6cd27c67356443c359328f5794bc5e0735c061f1",
+      "contextHash": "55e43ae40d13afbab5b6d67582ee44c8642c5b7f62f5053eaa7f22dbe6a2b4ec"
     }
   ]
 }

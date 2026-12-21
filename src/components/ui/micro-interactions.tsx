@@ -1,6 +1,7 @@
 import { motion, useSpring, useTransform } from 'framer-motion';
 import { useEffect, useState, useCallback } from 'react';
 import { cn } from '@/lib/utils';
+import { MOTION_BASE, MOTION_EASE, MOTION_SLOW } from '@/lib/motion';
 
 // Animated counter that smoothly transitions between numbers
 interface AnimatedCounterProps {
@@ -189,8 +190,8 @@ export function StaggeredList({ children, staggerDelay = 0.05, className }: Stag
           animate={{ opacity: 1, y: 0 }}
           transition={{
             delay: index * staggerDelay,
-            duration: 0.3,
-            ease: "easeOut",
+            duration: MOTION_SLOW,
+            ease: MOTION_EASE,
           }}
         >
           {child}
@@ -251,7 +252,7 @@ export function SuccessCheck({ show, size = 24, className }: SuccessCheckProps) 
           fill="none"
           initial={{ pathLength: 0 }}
           animate={{ pathLength: show ? 1 : 0 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
+          transition={{ duration: MOTION_SLOW, ease: MOTION_EASE }}
         />
         <motion.path
           d="M8 12l3 3 5-6"
@@ -262,7 +263,7 @@ export function SuccessCheck({ show, size = 24, className }: SuccessCheckProps) 
           fill="none"
           initial={{ pathLength: 0 }}
           animate={{ pathLength: show ? 1 : 0 }}
-          transition={{ duration: 0.3, delay: 0.2, ease: "easeOut" }}
+          transition={{ duration: MOTION_SLOW, delay: MOTION_BASE, ease: MOTION_EASE }}
         />
       </svg>
     </motion.div>
@@ -333,11 +334,11 @@ export function RippleButton({ children, onClick, className, disabled }: RippleB
       {ripples.map((ripple) => (
         <motion.span
           key={ripple.id}
-          className="absolute bg-white/30 rounded-full pointer-events-none"
+          className="absolute bg-foreground/30 rounded-full pointer-events-none"
           style={{ left: ripple.x, top: ripple.y }}
           initial={{ width: 0, height: 0, x: 0, y: 0 }}
           animate={{ width: 300, height: 300, x: -150, y: -150 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
+          transition={{ duration: MOTION_SLOW, ease: MOTION_EASE }}
         />
       ))}
       {children}
@@ -375,7 +376,7 @@ export function TypingText({ text, speed = 50, className, onComplete }: TypingTe
       {displayText}
       <motion.span
         animate={{ opacity: [1, 0] }}
-        transition={{ duration: 0.5, repeat: Infinity }}
+        transition={{ duration: MOTION_SLOW, repeat: Infinity }}
         className="inline-block w-0.5 h-[1.1em] bg-current ml-0.5 align-text-bottom"
       />
     </span>
@@ -395,6 +396,7 @@ export function BounceBadge({ count, className, variant = 'default' }: BounceBad
   return (
     <span
       key={count}
+      data-badge={count}
       className={cn(
         "inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full animate-scale-in",
         variant === 'default' && "bg-primary text-primary-foreground",

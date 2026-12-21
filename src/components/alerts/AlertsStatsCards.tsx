@@ -83,7 +83,7 @@ export function AlertsStatsCards({
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="grid grid-cols-4 gap-2 sm:gap-4"
+      className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-4"
     >
       {statsCards.map((stat) => (
         <motion.div key={stat.key} variants={itemVariants}>
@@ -111,7 +111,7 @@ export function AlertsStatsCards({
                 <div
                   className={cn(
                     'p-1.5 sm:p-2.5 rounded-lg border flex-shrink-0 transition-colors',
-                    severityFilter === stat.key ? 'bg-white/20 border-white/10' : cn(stat.bg, stat.border),
+                    severityFilter === stat.key ? 'bg-foreground/20 border-white/10' : cn(stat.bg, stat.border),
                   )}
                 >
                   <stat.icon

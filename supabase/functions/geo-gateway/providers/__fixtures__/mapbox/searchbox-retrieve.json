@@ -1,0 +1,53 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -49.2716,
+          -25.4296
+        ]
+      },
+      "properties": {
+        "mapbox_id": "dXJuOm1ieGFkcjoxMjM",
+        "full_address": "Rua XV de Novembro 100, Centro, Curitiba, Paraná, Brasil",
+        "feature_type": "address",
+        "coordinates": {
+          "latitude": -25.4296,
+          "longitude": -49.2716,
+          "accuracy": "rooftop",
+          "routable_points": [
+            {
+              "name": "default",
+              "latitude": -25.4297,
+              "longitude": -49.2717
+            }
+          ]
+        },
+        "context": {
+          "address": {
+            "address_number": "100",
+            "street_name": "Rua XV de Novembro"
+          },
+          "street": {
+            "name": "Rua XV de Novembro"
+          },
+          "place": {
+            "name": "Curitiba"
+          },
+          "region": {
+            "name": "Paraná"
+          },
+          "postcode": {
+            "name": "80020-310"
+          },
+          "country": {
+            "name": "Brasil"
+          }
+        }
+      }
+    }
+  ]
+}

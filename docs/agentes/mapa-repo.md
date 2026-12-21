@@ -37,13 +37,13 @@ entre doc e código: o código ganha; corrija o doc no mesmo PR.
 | `src/integrations/lovable/` | `index.ts` (auth brokerado do preview Lovable) |
 | `src/types/` | `lalamove.ts`, `driver.ts`, `index.ts` (+ `__tests__/`) |
 | `src/i18n/locales/` | `pt-BR.json`, `en.json`, `es.json` |
-| `supabase/functions/` | Edge functions + `_shared/` (`contract.ts`, `schemas.ts`, `cors.ts`, `logger.ts`, `telemetry.ts` e os dois `contract*.test.ts`). A contagem muda a cada PR: `ls -d supabase/functions/*/ | grep -v _shared | wc -l` (37 em 2026-12-14) |
+| `supabase/functions/` | Edge functions + `_shared/` (`contract.ts`, `schemas.ts`, `cors.ts`, `logger.ts`, `telemetry.ts` e os dois `contract*.test.ts`). A contagem muda a cada PR — rode `ls -d supabase/functions/*/ | grep -v _shared | wc -l` em vez de confiar em número fixo |
 | `supabase/migrations/` | Um `.sql` por mudanca de schema. A contagem muda a cada PR: `ls supabase/migrations/*.sql | wc -l` (277 em 2026-12-14, faixa `20241231000000` … `20261228130000`) |
 | `supabase/config.toml` | `project_id` + `verify_jwt` por função — leia antes de criar edge nova |
-| `e2e/` | Playwright, specs `*.e2e.ts` + `helpers/auth.ts`. Contagem: `ls e2e/*.e2e.ts | wc -l` (17 em 2026-12-14) |
-| `scripts/` | 30 scripts soltos de sessões antigas (`apply-*`, `fix-*`, `list-tables*`, `seed-*`, `test-*`, `backup.sh`, `deploy.sh`, `health-check.sh`, `pre-commit-secrets.sh`). Os segredos hardcoded foram removidos (PR #80 — `docs/agentes/banco.md` > Segredos commitados) e **alguns ainda reabrem RLS permissiva** (`apply-sql-via-management-api.ts` e irmãos) — não rode por impulso e não crie novos aqui. As subpastas (`scripts/ci/` = guards que o CI roda, `scripts/inventario/`, `scripts/ai-context/`, `scripts/graphify/`) são o caminho certo |
+| `e2e/` | Playwright, specs `*.e2e.ts` + `helpers/auth.ts`. Contagem: rode `ls e2e/*.e2e.ts | wc -l` em vez de confiar em número fixo |
+| `scripts/` | só `seed-database.ts` fica solto na raiz (é o `npm run seed`); os 21 one-offs de sessões antigas (`apply-*`, `fix-*`, `list-tables*`, `seed-contacts`, `set-user-admin`…) foram arquivados em `scripts/legacy/` (item 78 — leia o `README.md` de lá antes de rodar qualquer um: vários reabrem RLS permissiva). As subpastas são o caminho certo: `scripts/ci/` = guards que o CI roda, `.githooks/` = hooks de git (item 76), `scripts/inventario/`, `scripts/ai-context/`, `scripts/graphify/`, `scripts/db-audit/`, `scripts/qa/`, `scripts/ui-audit/`, `scripts/vercel/` |
 | raiz | só código e config do app; entregáveis de análise e dados de negócio saíram da raiz na etapa 057 (`docs/integracoes/README.md`). Workflows do **n8n** ficam em `n8n/workflows/`, fora do build do front |
-| `Makefile` | atalhos de Supabase local (`make start/stop/db-reset/db-migrate/backup/deploy`) |
+| `Makefile` | atalhos de desenvolvimento e Supabase local (`make dev/test/typecheck/start/stop/db-reset/db-migrate/backup`; `make deploy` dispara o `deploy-edges.yml`, nunca faz push na main) |
 
 ## Comandos
 
@@ -64,8 +64,10 @@ O repo usa **npm**: há `package-lock.json` e **não** há `bun.lock` — `npm c
   ordem de nome de arquivo — a contagem sai de `ls supabase/migrations/*.sql | wc -l`, nao de um numero
   fixo neste doc).
 
-**Não há hook de git instalado** (sem husky no `package.json`, `.git/hooks` só com `*.sample`): o
-`.lintstagedrc` e o `scripts/pre-commit-secrets.sh` não rodam sozinhos.
+**Hooks de git versionados em `.githooks/`** (`pre-commit` roda `scripts/ci/check-repo-secrets.mjs` e
+`scripts/pre-commit-secrets.sh`; `commit-msg` roda `scripts/ci/commit-msg-lint.mjs`). São ligados por
+`npm install` (`prepare` → `scripts/ci/install-git-hooks.mjs`, que grava `core.hooksPath=.githooks`);
+num clone sem `npm install`, ative com `node scripts/ci/install-git-hooks.mjs`.
 
 ## Grafo de código (graphify) — detalhes
 

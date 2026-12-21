@@ -73,13 +73,13 @@ export function saveRecentSearch(query: string): void {
   const recent = getRecentSearches();
   const filtered = recent.filter(s => s.query.toLowerCase() !== query.toLowerCase());
   const updated = [{ query, timestamp: Date.now() }, ...filtered].slice(0, MAX_RECENT_SEARCHES);
-  try { localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(updated)); } catch {}
+  try { localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(updated)); } catch { /* Item 256: historico local opcional (modo privado/cota). */ }
 }
 
 export function removeRecentSearch(query: string): RecentSearch[] {
   const recent = getRecentSearches();
   const updated = recent.filter(s => s.query !== query);
-  try { localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(updated)); } catch {}
+  try { localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(updated)); } catch { /* Item 256: historico local opcional (modo privado/cota). */ }
   return updated;
 }
 
@@ -94,7 +94,7 @@ export function getFavorites(): string[] {
 export function toggleFavorite(path: string): string[] {
   const favorites = getFavorites();
   const updated = favorites.includes(path) ? favorites.filter(f => f !== path) : [...favorites, path];
-  try { localStorage.setItem(FAVORITES_KEY, JSON.stringify(updated)); } catch {}
+  try { localStorage.setItem(FAVORITES_KEY, JSON.stringify(updated)); } catch { /* Item 256: favoritos locais opcionais (modo privado/cota). */ }
   return updated;
 }
 
@@ -129,7 +129,6 @@ export function useCommandPaletteSearch() {
 
   useEffect(() => {
     if (open) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setRecentSearches(getRecentSearches());
       setFavorites(getFavorites());
     }
@@ -143,7 +142,18 @@ export function useCommandPaletteSearch() {
 
   const handleSelectResult = useCallback((path: string, searchQuery?: string) => {
     if (searchQuery) saveRecentSearch(searchQuery);
-    navigateTo(path);
+    // UX-151: o termo digitado vai junto (`?q=`) para a tela de destino filtrar
+    // a lista e o link continuar reproduzindo a busca. Os links canônicos (item 511)
+    // carregam o id no parâmetro do próprio item; `?highlight=` segue aceito por compatibilidade.
+    const termo = searchQuery?.trim();
+    let destino = path;
+    if (termo) {
+      const [caminho, queryString = ''] = path.split('?');
+      const params = new URLSearchParams(queryString);
+      if (!params.has('q')) params.set('q', termo);
+      destino = `${caminho}?${params.toString()}`;
+    }
+    navigateTo(destino);
   }, [navigateTo]);
 
   const handleToggleTheme = useCallback(() => { themeToggle(); setOpen(false); }, [themeToggle]);
@@ -177,7 +187,7 @@ export function useCommandPaletteSearch() {
     { id: 'password-reset', label: 'Reset de Senha', icon: KeyRound, path: '/password-reset-approvals', keywords: ['usuarios', 'senha'], category: 'security', requiredRole: 'admin' },
     { id: 'cache-monitoring', label: 'Cache Monitor', icon: HardDrive, path: '/cache-monitoring', keywords: ['performance', 'sistema', 'memoria'], category: 'settings', requiredRole: 'manager' },
     { id: 'system-health', label: 'Saúde do Sistema', icon: Activity, path: '/system-health', keywords: ['status', 'monitoramento'], category: 'settings', requiredRole: 'manager' },
-    { id: 'settings', label: 'Configurações', icon: Settings, path: '/settings', keywords: ['preferencias', 'conta'], shortcut: 'G ,', category: 'settings' },
+    { id: 'settings', label: 'Configurações', icon: Settings, path: '/settings', keywords: ['preferencias', 'conta'], shortcut: 'G ,', category: 'settings', requiredRole: 'manager' },
   ] as NavigationItem[]).filter((item) => meetsRole(userRole, item.requiredRole)), [userRole]);
 
   const quickActions: QuickAction[] = useMemo(() => ([
@@ -189,7 +199,6 @@ export function useCommandPaletteSearch() {
 
   // Search database — paralelo com AbortController para cancelar buscas anteriores
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (!debouncedQuery || debouncedQuery.length < 2) { setSearchResults([]); return; }
     const controller = new AbortController();
     const searchDatabase = async () => {
@@ -204,13 +213,13 @@ export function useCommandPaletteSearch() {
         if (controller.signal.aborted) return;
         const results: SearchResult[] = [];
         if (ordersRes.error) logger.error('Busca de pedidos falhou:', ordersRes.error);
-        ordersRes.data?.forEach(order => results.push({ id: order.id, type: 'order', title: order.customer_name, subtitle: order.lalamove_id, badge: { label: order.status, variant: order.status === 'COMPLETED' ? 'default' : order.status === 'CANCELLED' ? 'destructive' : 'secondary' }, path: `/orders?highlight=${order.id}`, timestamp: order.created_at }));
+        ordersRes.data?.forEach(order => results.push({ id: order.id, type: 'order', title: order.customer_name, subtitle: order.lalamove_id, badge: { label: order.status, variant: order.status === 'COMPLETED' ? 'default' : order.status === 'CANCELLED' ? 'destructive' : 'secondary' }, path: `/orders?pedido=${order.id}`, timestamp: order.created_at }));
         if (driversRes.error) logger.error('Busca de motoristas falhou:', driversRes.error);
-        driversRes.data?.forEach(driver => results.push({ id: driver.id, type: 'driver', title: driver.name, subtitle: driver.phone || driver.vehicle_type, badge: { label: driver.risk_level || driver.status, variant: driver.status === 'BLOCKED' || driver.risk_level === 'HIGH' ? 'destructive' : driver.status === 'APPROVED' ? 'default' : 'secondary' }, path: `/drivers?highlight=${driver.id}` }));
+        driversRes.data?.forEach(driver => results.push({ id: driver.id, type: 'driver', title: driver.name, subtitle: driver.phone || driver.vehicle_type, badge: { label: driver.risk_level || driver.status, variant: driver.status === 'BLOCKED' || driver.risk_level === 'HIGH' ? 'destructive' : driver.status === 'APPROVED' ? 'default' : 'secondary' }, path: `/live-map?motorista=${driver.id}` }));
         if (alertsRes.error) logger.error('Busca de alertas falhou:', alertsRes.error);
-        alertsRes.data?.forEach(alert => results.push({ id: alert.id, type: 'alert', title: alert.title, subtitle: alert.message?.substring(0, 50), badge: { label: alert.severity, variant: alert.severity === 'CRITICAL' ? 'destructive' : alert.severity === 'WARNING' ? 'secondary' : 'outline' }, path: `/alerts?highlight=${alert.id}`, timestamp: alert.created_at }));
+        alertsRes.data?.forEach(alert => results.push({ id: alert.id, type: 'alert', title: alert.title, subtitle: alert.message?.substring(0, 50), badge: { label: alert.severity, variant: alert.severity === 'CRITICAL' ? 'destructive' : alert.severity === 'WARNING' ? 'secondary' : 'outline' }, path: `/alerts?alerta=${alert.id}`, timestamp: alert.created_at }));
         if (approvalsRes.error) logger.error('Busca de aprovações falhou:', approvalsRes.error);
-        approvalsRes.data?.forEach(approval => results.push({ id: approval.id, type: 'approval', title: approval.driver_name || 'Motorista', subtitle: `Risco: ${approval.risk_score}`, badge: { label: 'PENDENTE', variant: 'secondary' }, path: `/approvals?highlight=${approval.id}`, timestamp: approval.requested_at }));
+        approvalsRes.data?.forEach(approval => results.push({ id: approval.id, type: 'approval', title: approval.driver_name || 'Motorista', subtitle: `Risco: ${approval.risk_score}`, badge: { label: 'PENDENTE', variant: 'secondary' }, path: `/approvals?item=${approval.id}`, timestamp: approval.requested_at }));
         setSearchResults(results);
       } catch (error) {
         if (!controller.signal.aborted) logger.error('Search error:', error);
@@ -222,7 +231,6 @@ export function useCommandPaletteSearch() {
     return () => controller.abort();
   }, [debouncedQuery]);
 
-  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { if (!open) { setQuery(''); setSearchResults([]); } }, [open]);
 
   const navSearchKeys = useMemo(() => ['label', 'keywords'], []);

@@ -88,15 +88,15 @@ const MetricCard = ({
     if (!metric?.delta) return null;
     if (metric.delta > 0) {
       return isLowerBetter ? 
-        <TrendingUp className="h-3 w-3 text-destructive" /> : 
-        <TrendingUp className="h-3 w-3 text-success" />;
+        <TrendingUp aria-hidden="true" className="h-3 w-3 text-destructive" /> : 
+        <TrendingUp aria-hidden="true" className="h-3 w-3 text-success" />;
     }
     if (metric.delta < 0) {
       return isLowerBetter ? 
-        <TrendingDown className="h-3 w-3 text-success" /> : 
-        <TrendingDown className="h-3 w-3 text-destructive" />;
+        <TrendingDown aria-hidden="true" className="h-3 w-3 text-success" /> : 
+        <TrendingDown aria-hidden="true" className="h-3 w-3 text-destructive" />;
     }
-    return <Minus className="h-3 w-3 text-muted-foreground" />;
+    return <Minus aria-hidden="true" className="h-3 w-3 text-muted-foreground" />;
   };
 
   return (
@@ -115,7 +115,7 @@ const MetricCard = ({
           <Tooltip>
             <TooltipTrigger asChild>
               <Button aria-label="Sobre esta métrica" variant="ghost" size="icon" className="h-6 w-6">
-                <Info className="h-3 w-3" />
+                <Info aria-hidden="true" className="h-3 w-3" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="left" className="max-w-xs">
@@ -209,7 +209,7 @@ const OverallScoreCard = ({ score, collected }: { score: number; collected: numb
     <Card className={cn("bg-gradient-to-br border-2", getScoreBg())}>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Gauge className="h-5 w-5" />
+          <Gauge aria-hidden="true" className="h-5 w-5" />
           Score de Performance
         </CardTitle>
         <CardDescription>
@@ -266,7 +266,6 @@ export const PerformanceDashboardPage = () => {
   
   useEffect(() => {
     if (Object.keys(metrics).length > 0) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLastUpdate(new Date());
     }
   }, [metrics]);
@@ -280,7 +279,7 @@ export const PerformanceDashboardPage = () => {
       name: 'LCP',
       label: 'Largest Contentful Paint',
       description: 'Mede o tempo de carregamento do maior elemento visível na viewport. Indica quando o conteúdo principal foi renderizado.',
-      icon: <LayoutDashboard className="h-4 w-4" />,
+      icon: <LayoutDashboard aria-hidden="true" className="h-4 w-4" />,
       unit: 'ms',
       thresholds: { good: 2500, needsImprovement: 4000 },
     },
@@ -288,7 +287,7 @@ export const PerformanceDashboardPage = () => {
       name: 'INP',
       label: 'Interaction to Next Paint',
       description: 'Mede a responsividade geral às interações do usuário durante toda a visita à página. Substituiu FID como Core Web Vital.',
-      icon: <MousePointerClick className="h-4 w-4" />,
+      icon: <MousePointerClick aria-hidden="true" className="h-4 w-4" />,
       unit: 'ms',
       thresholds: { good: 200, needsImprovement: 500 },
     },
@@ -296,7 +295,7 @@ export const PerformanceDashboardPage = () => {
       name: 'CLS',
       label: 'Cumulative Layout Shift',
       description: 'Mede a estabilidade visual da página. Valores baixos indicam que os elementos não se movem inesperadamente.',
-      icon: <Activity className="h-4 w-4" />,
+      icon: <Activity aria-hidden="true" className="h-4 w-4" />,
       unit: '',
       thresholds: { good: 0.1, needsImprovement: 0.25 },
     },
@@ -304,7 +303,7 @@ export const PerformanceDashboardPage = () => {
       name: 'FCP',
       label: 'First Contentful Paint',
       description: 'Mede o tempo até o primeiro conteúdo ser renderizado na tela. Indica a velocidade de resposta inicial.',
-      icon: <Zap className="h-4 w-4" />,
+      icon: <Zap aria-hidden="true" className="h-4 w-4" />,
       unit: 'ms',
       thresholds: { good: 1800, needsImprovement: 3000 },
     },
@@ -312,7 +311,7 @@ export const PerformanceDashboardPage = () => {
       name: 'TTFB',
       label: 'Time to First Byte',
       description: 'Mede o tempo até o primeiro byte da resposta do servidor. Indica a velocidade do servidor e da rede.',
-      icon: <Timer className="h-4 w-4" />,
+      icon: <Timer aria-hidden="true" className="h-4 w-4" />,
       unit: 'ms',
       thresholds: { good: 800, needsImprovement: 1800 },
     },
@@ -323,7 +322,7 @@ export const PerformanceDashboardPage = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold flex items-center gap-2">
-            <Activity className="h-6 w-6 text-primary" />
+            <Activity aria-hidden="true" className="h-6 w-6 text-primary" />
             Dashboard de Performance
           </h2>
           <p className="text-muted-foreground">
@@ -335,7 +334,7 @@ export const PerformanceDashboardPage = () => {
             Última atualização: {lastUpdate.toLocaleTimeString('pt-BR')}
           </span>
           <Button variant="outline" size="sm" onClick={handleRefresh}>
-            <RefreshCw className="h-4 w-4 mr-2" />
+            <RefreshCw aria-hidden="true" className="h-4 w-4 mr-2" />
             Atualizar
           </Button>
         </div>
@@ -345,7 +344,7 @@ export const PerformanceDashboardPage = () => {
       <Card className="bg-primary/5 border-primary/20">
         <CardContent className="py-4">
           <div className="flex items-start gap-3">
-            <Info className="h-5 w-5 text-primary mt-0.5" />
+            <Info aria-hidden="true" className="h-5 w-5 text-primary mt-0.5" />
             <div className="space-y-1">
               <p className="text-sm font-medium">Como funciona o monitoramento</p>
               <p className="text-sm text-muted-foreground">

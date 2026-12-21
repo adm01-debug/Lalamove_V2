@@ -37,7 +37,7 @@ export function IncidentDesktopTable({
         <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-accent/5 to-info/5" />
         <div className="relative flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-            <Sparkles className="w-4 h-4 text-primary" />
+            <Sparkles aria-hidden="true" className="w-4 h-4 text-primary" />
           </div>
           <CardTitle className="text-lg">Lista de Incidentes</CardTitle>
           <Badge variant="secondary" className="ml-auto">
@@ -96,19 +96,19 @@ export function IncidentDesktopTable({
                     </TableCell>
                     <TableCell className="text-muted-foreground">
                       <div className="flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
+                        <Clock aria-hidden="true" className="w-3 h-3" />
                         {format(incident.createdAt, 'dd/MM/yyyy HH:mm', { locale: ptBR })}
                       </div>
                     </TableCell>
                     <TableCell>
                       {incident.resolved ? (
                         <Badge variant="success" className="shadow-sm">
-                          <CheckCircle2 className="w-3 h-3 mr-1" />
+                          <CheckCircle2 aria-hidden="true" className="w-3 h-3 mr-1" />
                           Resolvido
                         </Badge>
                       ) : (
                         <Badge variant="warning" className="shadow-sm animate-pulse">
-                          <Clock className="w-3 h-3 mr-1" />
+                          <Clock aria-hidden="true" className="w-3 h-3 mr-1" />
                           Em Aberto
                         </Badge>
                       )}
@@ -122,7 +122,7 @@ export function IncidentDesktopTable({
                             className="bg-success/10 border-success/30 text-success hover:bg-success hover:text-success-foreground"
                             onClick={() => onResolve(incident)}
                           >
-                            <CheckCircle2 className="w-4 h-4" />
+                            <CheckCircle2 aria-hidden="true" className="w-4 h-4" />
                           </Button>
                         )}
                         <Button
@@ -132,7 +132,7 @@ export function IncidentDesktopTable({
                           className="text-muted-foreground hover:text-foreground hover:bg-primary/10"
                           onClick={() => onEdit(incident)}
                         >
-                          <Pencil className="w-4 h-4" />
+                          <Pencil aria-hidden="true" className="w-4 h-4" />
                         </Button>
                         <Button
                           size="sm"
@@ -140,7 +140,7 @@ export function IncidentDesktopTable({
                           className="text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                           onClick={() => onDelete(incident.id)}
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <Trash2 aria-hidden="true" className="w-4 h-4" />
                         </Button>
                       </div>
                     </TableCell>
@@ -153,7 +153,7 @@ export function IncidentDesktopTable({
         {incidents.length === 0 && (
           <div className="p-12 text-center">
             <div className="w-16 h-16 rounded-2xl bg-success/10 flex items-center justify-center mx-auto mb-4 border border-success/20">
-              <CheckCircle2 className="w-8 h-8 text-success" />
+              <CheckCircle2 aria-hidden="true" className="w-8 h-8 text-success" />
             </div>
             <h4 className="font-medium text-foreground mb-1">Nenhum incidente encontrado</h4>
             <p className="text-sm text-muted-foreground">Tente ajustar os filtros de busca</p>

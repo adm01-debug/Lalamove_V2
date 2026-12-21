@@ -1,4 +1,4 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { requireRole } from "../_shared/auth.ts";
 import {
@@ -147,10 +147,7 @@ serve(async (req) => {
         const { table = 'companies', search, limit = 50, offset = 0 } = params;
 
         if (!ALLOWED_TABLES.includes(table as AllowedTable)) {
-          return new Response(
-            JSON.stringify({ error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
 
         const listConfig = EXTERNAL_TABLES[table];
@@ -183,17 +180,11 @@ serve(async (req) => {
         const { table = 'companies', id } = params;
 
         if (!ALLOWED_TABLES.includes(table as AllowedTable)) {
-          return new Response(
-            JSON.stringify({ error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
 
         if (!id) {
-          return new Response(
-            JSON.stringify({ error: 'Missing required parameter: id' }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
+          return jsonResponse({ error: 'Missing required parameter: id' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
 
         const getConfig = EXTERNAL_TABLES[table];
@@ -248,27 +239,6 @@ serve(async (req) => {
         return jsonResponse({ results }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, contractVersion);
       }
 
-      case 'schema': {
-        const { table = 'companies' } = params;
-
-        if (!ALLOWED_TABLES.includes(table as AllowedTable)) {
-          return new Response(
-            JSON.stringify({ error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` }),
-            { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-          );
-        }
-
-        const { data, error } = await supabase
-          .from(EXTERNAL_TABLES[table]?.table ?? 'ext_empresas')
-          .select('*')
-          .limit(3);
-
-        if (error) throw error;
-
-        const columns = data && data.length > 0 ? Object.keys(data[0]) : [];
-        return jsonResponse({ columns, sample: data, table }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, contractVersion);
-      }
-
       case 'stats': {
         const counts: Record<string, number> = {};
         const unavailable: string[] = [];
@@ -295,10 +265,7 @@ serve(async (req) => {
       }
 
       default:
-        return new Response(
-          JSON.stringify({ error: 'Invalid action', available: ['list', 'get', 'search_address', 'schema', 'stats'] }),
-          { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-        );
+        return jsonResponse({ error: 'Invalid action', available: ['list', 'get', 'search_address', 'stats'] }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
   } catch (error) {
     console.error('External companies error:', error);

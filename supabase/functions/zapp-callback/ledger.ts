@@ -179,6 +179,32 @@ async function stampDriverReply(
   }
 }
 
+/**
+ * Item 161 (MSG-079): `invalid_number` e `recipient_blocked` provam que o
+ * WhatsApp daquele numero nao serve. `notify-driver` le `whatsapp_status` para
+ * escolher o canal, mas nada gravava `invalid` — o sistema insistia no WhatsApp
+ * para numero inexistente em vez de cair direto no SMS. Best-effort: a falha
+ * do status nao pode derrubar o callback do ledger.
+ */
+const WHATSAPP_INVALID_CODES = new Set(["invalid_number", "recipient_blocked"]);
+
+async function stampDriverWhatsappInvalid(
+  client: LedgerClient,
+  row: Record<string, unknown>,
+  at: string,
+): Promise<void> {
+  const driverId = asId(row.driver_id);
+  if (!driverId) return;
+  try {
+    await client
+      .from("drivers")
+      .update({ whatsapp_status: "invalid", whatsapp_checked_at: at })
+      .eq("id", driverId);
+  } catch {
+    // Estado de canal e conveniencia: o status da mensagem ja foi gravado.
+  }
+}
+
 async function insertInbound(
   client: LedgerClient,
   write: LedgerWrite,
@@ -350,6 +376,13 @@ export async function applyCallback(options: ApplyOptions): Promise<ApplyResult>
       .update(patch)
       .eq("id", existing.id);
     if (error) return { outcome: "ignored", reason: "update_falhou: " + error.message };
+    if (write.errorCode && WHATSAPP_INVALID_CODES.has(write.errorCode.toLowerCase())) {
+      await stampDriverWhatsappInvalid(
+        client,
+        existing,
+        write.occurredAt ?? new Date().toISOString(),
+      );
+    }
     return { outcome: "updated", messageId: String(existing.id) };
   }
 

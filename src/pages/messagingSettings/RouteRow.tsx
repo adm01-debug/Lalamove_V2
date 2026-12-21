@@ -99,7 +99,7 @@ export function RouteRow({ route }: { route: NotificationRouteRow }) {
                 onClick={() => move(index, -1)}
                 className="text-muted-foreground disabled:opacity-30"
               >
-                <ArrowUp className="h-3 w-3" />
+                <ArrowUp aria-hidden="true" className="h-3 w-3" />
               </button>
               <button
                 type="button"
@@ -108,7 +108,7 @@ export function RouteRow({ route }: { route: NotificationRouteRow }) {
                 onClick={() => move(index, 1)}
                 className="text-muted-foreground disabled:opacity-30"
               >
-                <ArrowDown className="h-3 w-3" />
+                <ArrowDown aria-hidden="true" className="h-3 w-3" />
               </button>
               <button
                 type="button"
@@ -116,7 +116,7 @@ export function RouteRow({ route }: { route: NotificationRouteRow }) {
                 onClick={() => edit({ channels: channels.filter((item) => item !== channel) })}
                 className="text-destructive max-sm:min-h-11 max-sm:min-w-11 max-sm:flex max-sm:items-center max-sm:justify-center"
               >
-                <X className="h-3 w-3" />
+                <X aria-hidden="true" className="h-3 w-3" />
               </button>
             </span>
           ))}
@@ -207,7 +207,7 @@ export function RouteRow({ route }: { route: NotificationRouteRow }) {
         disabled={!dirty || update.isPending}
         onClick={save}
       >
-        <Save className="mr-2 h-4 w-4" /> Salvar
+        <Save aria-hidden="true" className="mr-2 h-4 w-4" /> Salvar
       </Button>
     </div>
   );

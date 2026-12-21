@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo, useEffect, lazy, Suspense } from 'react';
+import { useState, useCallback, useMemo, useEffect, useRef, lazy, Suspense } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -16,7 +16,10 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
-import { useRecentOrders, useOrderStats, PAGE_SIZE_OPTIONS, normalizarTamanho, type PageSize } from '@/hooks/useRecentOrders';
+import {
+  useRecentOrders, useOrderStats, usePedidoPorId, PAGE_SIZE_OPTIONS, normalizarTamanho,
+  type PageSize,
+} from '@/hooks/useRecentOrders';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Order, OrderStatus } from '@/types';
 import { cn } from '@/lib/utils';
@@ -35,20 +38,49 @@ import { Input } from '@/components/ui/input';
 import { usesUnsupportedOperator } from '@/lib/orderSearch';
 import { OrderCard, statusConfig } from './orders/OrderCard';
 import { qk } from '@/lib/queryKeys';
+import { useHeaderActions, type HeaderAction } from '@/components/layout/header-actions-contexto';
 import { useHighlightParam } from '@/hooks/useHighlightParam';
+import { useOverlayParam } from '@/hooks/useOverlayParam';
+import { useSearchParamsState } from '@/hooks/useSearchParamsState';
+
+/** `?status=` fora da lista cai em ALL; `normalizarTamanho` ja cobre `size`. */
+const OPCOES_STATUS = { replace: true, resetar: ['page'] } as const;
+
+const STATUS_VALIDOS = [
+  'PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED',
+  'CANCELLED', 'REJECTED', 'EXPIRED', 'QUOTED', 'ASSIGNING_DRIVER', 'DELIVERING',
+] as const;
 
 export function OrdersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { highlightId, clearHighlight } = useHighlightParam();
-  
+  // UX-149: o detalhe aberto mora na URL (`?pedido=<id>`), entao F5 e link
+  // compartilhado reabrem o mesmo pedido — inclusive um que nao esta na pagina.
+  const [pedidoId, abrirPedido, fecharPedido] = useOverlayParam('pedido');
+  // UX-148 / etapa 148: `?novo=1` e a fonte da verdade do wizard — atalho, botao,
+  // FAB e link externo passam por `abrirNovoPedido` e so ele empilha historico.
+  const [novoParam, setNovoParam] = useSearchParamsState<string>('novo', '');
+
+  // UX-145: q/status/page/size passam pelo mesmo helper das outras telas.
   const q = searchParams.get('q') || '';
-  const statusFilter = (searchParams.get('status') as OrderStatus | 'ALL') || 'ALL';
+  const [statusFilter, setStatusFilterUrl] = useSearchParamsState<OrderStatus | 'ALL'>(
+    'status',
+    'ALL',
+    STATUS_VALIDOS,
+    OPCOES_STATUS,
+  );
   // ?page=abc/0/-3 virava NaN/-20 no .range() e derrubava a tela inteira em "Erro ao Carregar".
   const parsedPage = Number.parseInt(searchParams.get('page') ?? '1', 10);
   const currentPage = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
   const pageSize = normalizarTamanho(searchParams.get('size'));
 
   const [searchQuery, setSearchQuery] = useState(q);
+
+  // UX-151: a busca global navega para `/orders?q=<termo>`; se a tela ja estava
+  // montada (estavamos em Pedidos), o campo precisa receber o termo da URL.
+  useEffect(() => {
+    setSearchQuery((atual) => (atual === q ? atual : q));
+  }, [q]);
   
   // Sync local search to URL with debounce
   useEffect(() => {
@@ -69,13 +101,10 @@ export function OrdersPage() {
     return () => clearTimeout(timer);
   }, [searchQuery, setSearchParams, searchParams]);
 
-  const setStatusFilter = useCallback((status: OrderStatus | 'ALL') => {
-    const newParams = new URLSearchParams(searchParams);
-    if (status !== 'ALL') newParams.set('status', status);
-    else newParams.delete('status');
-    newParams.set('page', '1');
-    setSearchParams(newParams, { replace: true });
-  }, [searchParams, setSearchParams]);
+  const trocarStatus = useCallback((status: OrderStatus | 'ALL') => {
+    // Etapa 153: filtro usa o helper unico (replace) para nao empilhar historico.
+    setStatusFilterUrl(status);
+  }, [setStatusFilterUrl]);
 
   const setCurrentPage = useCallback((updater: number | ((prev: number) => number)) => {
     const nextItem = typeof updater === 'function' ? updater(currentPage) : updater;
@@ -98,55 +127,121 @@ export function OrdersPage() {
   const [detailModalOpen, setDetailModalOpen] = useState(false);
   const [fetchDialogOpen, setFetchDialogOpen] = useState(false);
   const [importDialogOpen, setImportDialogOpen] = useState(false);
-  const [newOrderDialogOpen, setNewOrderDialogOpen] = useState(false);
   // Os dois dialogs sao `lazy()`: montar so na primeira abertura evita baixar o
   // chunk de quem so olhou a lista. Depois de aberto uma vez, o componente segue
   // montado (so o Dialog fica fechado) para a animacao de saida nao ser cortada.
   const [detailJaAberto, setDetailJaAberto] = useState(false);
   const [novoJaAberto, setNovoJaAberto] = useState(false);
+  const pedidoAvisado = useRef<string | null>(null);
   const abrirDetalhe = useCallback((o: Order) => {
     setSelectedOrder(o);
     setDetailJaAberto(true);
     setDetailModalOpen(true);
-  }, []);
+    // Grava o id na URL para F5 e link compartilhado reabrirem o mesmo pedido.
+    abrirPedido(o.id);
+  }, [abrirPedido]);
+  const fecharDetalhe = useCallback((aberto: boolean) => {
+    setDetailModalOpen(aberto);
+    if (!aberto) {
+      setSelectedOrder(null);
+      fecharPedido();
+    }
+  }, [fecharPedido]);
+  // Etapa 148: abrir empilha (`?novo=1`) para o Voltar do navegador fechar o
+  // wizard — o mesmo Voltar que fecha o detalhe (`?pedido=`).
   const abrirNovoPedido = useCallback(() => {
     setNovoJaAberto(true);
-    setNewOrderDialogOpen(true);
-  }, []);
+    setNovoParam('1');
+  }, [setNovoParam]);
+  const fecharNovoPedido = useCallback((aberto: boolean) => {
+    if (!aberto) setNovoParam('');
+  }, [setNovoParam]);
+  // Item 633 (UX-081): acao primaria no canto superior direito do cabecalho.
+  const acoesDoCabecalho = useMemo<HeaderAction[]>(
+    () => [{ label: 'Novo Pedido', icon: Plus, onClick: abrirNovoPedido, variant: 'gradient' }],
+    [abrirNovoPedido],
+  );
+  useHeaderActions(acoesDoCabecalho);
   // UX-105: o FAB do mobile dispara a acao primaria da rota como evento, para
   // nao acoplar o layout ao dialog desta pagina.
   useEffect(() => {
     document.addEventListener('lalamove:novo-pedido', abrirNovoPedido);
     return () => document.removeEventListener('lalamove:novo-pedido', abrirNovoPedido);
   }, [abrirNovoPedido]);
+  // O wizard e dirigido pela URL: `?novo=1` aberto, sem ele fechado. Fechar
+  // (X, Esc, Cancelar) limpa o parametro; o Voltar desfaz so essa abertura.
+  const novoAberto = novoParam === '1';
+  useEffect(() => {
+    if (!novoAberto) return;
+    setNovoJaAberto(true);
+  }, [novoAberto]);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
   const queryClient = useQueryClient();
   const { data: ordersData, isLoading, error, isFetching } = useRecentOrders(currentPage, statusFilter, q, pageSize);
   const { data: orderStats } = useOrderStats(statusFilter, q);
   const orders = useMemo(() => ordersData?.orders || [], [ordersData]);
-  const totalPages = ordersData?.totalPages ?? 1;
+  // Lista vazia devolve `totalPages: 0`; pagina 1 continua valida e o efeito
+  // de correcao abaixo (item 572) nao pode reescrever a URL sem precisar.
+  const totalPages = Math.max(1, ordersData?.totalPages ?? 1);
   const totalCount = ordersData?.totalCount ?? 0;
+
+  // B-XXX (item 572): `?page=999` levava o range para além do fim e a tela
+  // mostrava "nenhum pedido" em vez da última página. Corrige a página na URL
+  // (replace, sem criar histórico) quando a resposta já chegou.
+  useEffect(() => {
+    if (!ordersData || currentPage <= totalPages) return;
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (totalPages > 1) next.set('page', String(totalPages));
+      else next.delete('page');
+      return next;
+    }, { replace: true });
+  }, [ordersData, currentPage, totalPages, setSearchParams]);
 
   const handleRefresh = useCallback(async () => {
     await queryClient.invalidateQueries({ queryKey: qk.recentOrders.all() });
     setLastUpdated(new Date());
   }, [queryClient]);
 
-  // UX-146: a busca global manda `?highlight=<id>` para cá. Sem isto o resultado
-  // caía na lista sem abrir nada. Abre o detalhe assim que o pedido aparece na
-  // página carregada e limpa o parâmetro para não reabrir a cada render.
+  // UX-146/UX-147: a busca global manda `?highlight=<id>` para cá. Vira
+  // `?pedido=<id>` (id em estado, não objeto parcial) e o `usePedidoPorId`
+  // abaixo busca o registro completo — na página carregada ou fora dela.
   useEffect(() => {
-    if (!highlightId || !ordersData) return;
-    const alvo = ordersData.orders?.find((o) => o.id === highlightId);
-    if (!alvo) return;
-    // Regra desligada: o modal e estado da UI aberto em reacao a URL (?highlight=),
-    // nao ha sistema externo para sincronizar aqui.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    abrirDetalhe(alvo);
+    if (!highlightId) return;
+    abrirPedido(highlightId);
     clearHighlight();
-  }, [highlightId, ordersData, abrirDetalhe, clearHighlight]);
+  }, [highlightId, abrirPedido, clearHighlight]);
 
+  // O detalhe é dirigido pela URL: enquanto `?pedido=` existir, o modal mostra
+  // o registro completo (da página carregada ou buscado no banco).
+  const { pedido: pedidoDaUrl, buscando: buscandoPedido, naoEncontrado: pedidoNaoEncontrado } =
+    usePedidoPorId(pedidoId, ordersData?.orders);
+
+  useEffect(() => {
+    if (!pedidoDaUrl) return;
+    setSelectedOrder(pedidoDaUrl);
+    setDetailJaAberto(true);
+    setDetailModalOpen(true);
+  }, [pedidoDaUrl]);
+
+  // O detalhe e dirigido pela URL tambem para FECHAR: o Voltar do navegador (e o
+  // do cabecalho, que usa `navigate(-1)`) tira o `?pedido=` do endereco, entao o
+  // modal precisa acompanhar — antes ficava aberto sobre a lista (etapa 187).
+  useEffect(() => {
+    if (pedidoId) return;
+    setDetailModalOpen(false);
+    setSelectedOrder(null);
+  }, [pedidoId]);
+
+  useEffect(() => {
+    if (!pedidoId || !pedidoNaoEncontrado || pedidoAvisado.current === pedidoId) return;
+    pedidoAvisado.current = pedidoId;
+    toast.error('Pedido não encontrado', {
+      description: 'O link aponta para um pedido que não existe mais neste sistema.',
+    });
+    fecharPedido();
+  }, [pedidoId, pedidoNaoEncontrado, fecharPedido]);
   // A busca é feita no banco (useRecentOrders), que pagina de 20 em 20: filtrar
   // de novo aqui esconderia pedidos de outras páginas.
   const filteredOrders = orders;
@@ -220,10 +315,10 @@ export function OrdersPage() {
         <div className="flex-1 flex items-center justify-center">
           <Card variant="glass" className="border-destructive/30 max-w-md">
             <CardContent className="p-8 text-center">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-destructive/20 to-rose/20 flex items-center justify-center mx-auto mb-4"><AlertTriangle className="w-8 h-8 text-destructive" /></div>
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-destructive/20 to-rose/20 flex items-center justify-center mx-auto mb-4"><AlertTriangle aria-hidden="true" className="w-8 h-8 text-destructive" /></div>
               <h3 className="text-lg font-semibold text-foreground mb-2">Erro ao Carregar</h3>
               <p className="text-muted-foreground">Não foi possível carregar os pedidos</p>
-              <Button onClick={handleRefresh} variant="outline" className="mt-4"><RefreshCw className="w-4 h-4 mr-2" />Tentar Novamente</Button>
+              <Button onClick={handleRefresh} variant="outline" className="mt-4"><RefreshCw aria-hidden="true" className="w-4 h-4 mr-2" />Tentar Novamente</Button>
             </CardContent>
           </Card>
         </div>
@@ -240,23 +335,23 @@ export function OrdersPage() {
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-br from-success to-emerald rounded-xl sm:rounded-2xl blur-xl opacity-50 animate-pulse" />
               <div className="relative p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-gradient-to-br from-success to-emerald shadow-lg shadow-success/25">
-                <Package className="w-5 h-5 sm:w-6 sm:h-6 text-success-foreground" />
+                <Package aria-hidden="true" className="w-5 h-5 sm:w-6 sm:h-6 text-success-foreground" />
               </div>
             </div>
             <div className="min-w-0">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight"><span className="gradient-text">Pedidos</span></h2>
-              <p className="text-xs sm:text-sm text-muted-foreground flex items-center gap-1.5 sm:gap-2"><Sparkles className="w-3 h-3 text-accent" /><span className="truncate">Gerencie entregas Lalamove</span></p>
+              <p className="text-xs sm:text-sm text-muted-foreground flex items-center gap-1.5 sm:gap-2"><Sparkles aria-hidden="true" className="w-3 h-3 text-accent" /><span className="truncate">Gerencie entregas Lalamove</span></p>
             </div>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="sm:hidden"><DataRefreshIndicator lastUpdated={lastUpdated} isRefreshing={isFetching} onRefresh={handleRefresh} variant="minimal" /></div>
-            <IconButton variant="outline" label="Atualizar pedidos" className="bg-secondary/50 hidden sm:flex h-9 w-9 sm:h-10 sm:w-10" onClick={handleRefresh} disabled={isFetching} icon={<RefreshCw className={cn("w-4 h-4", isFetching && "animate-spin")} />} />
-            <Button variant="outline" size="sm" className="bg-secondary/50 h-9 sm:h-10 px-2.5 sm:px-4" onClick={() => setFetchDialogOpen(true)}><Search className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Buscar por ID</span></Button>
-            <Button variant="outline" size="sm" className="bg-secondary/50 h-9 sm:h-10 px-2.5 sm:px-4" onClick={() => setImportDialogOpen(true)}><Upload className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Importar CSV</span></Button>
+            <IconButton variant="outline" label="Atualizar pedidos" className="bg-secondary/50 hidden sm:flex h-9 w-9 sm:h-10 sm:w-10" onClick={handleRefresh} disabled={isFetching} icon={<RefreshCw aria-hidden="true" className={cn("w-4 h-4", isFetching && "animate-spin")} />} />
+            <Button variant="outline" size="sm" className="bg-secondary/50 h-9 sm:h-10 px-2.5 sm:px-4" onClick={() => setFetchDialogOpen(true)}><Search aria-hidden="true" className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Buscar por ID</span></Button>
+            <Button variant="outline" size="sm" className="bg-secondary/50 h-9 sm:h-10 px-2.5 sm:px-4" onClick={() => setImportDialogOpen(true)}><Upload aria-hidden="true" className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Importar CSV</span></Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm" disabled={exporting} className="bg-secondary/50 h-9 sm:h-10 px-2.5 sm:px-4" title="Exporta todos os pedidos dos filtros atuais, não só os desta página">
-                  {exporting ? <Loader2 className="w-4 h-4 sm:mr-2 animate-spin" /> : <Download className="w-4 h-4 sm:mr-2" />}
+                  {exporting ? <Loader2 aria-hidden="true" className="w-4 h-4 sm:mr-2 animate-spin" /> : <Download aria-hidden="true" className="w-4 h-4 sm:mr-2" />}
                   <span className="hidden sm:inline">{exporting ? 'Exportando...' : 'Exportar'}</span>
                 </Button>
               </DropdownMenuTrigger>
@@ -268,7 +363,6 @@ export function OrdersPage() {
                 <DropdownMenuItem onClick={() => void handleExport('xlsx')}>Excel (.xlsx)</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button variant="gradient" size="sm" className="h-9 sm:h-10 px-2.5 sm:px-4" onClick={abrirNovoPedido}><Plus className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Novo Pedido</span></Button>
           </div>
         </div>
 
@@ -323,7 +417,7 @@ export function OrdersPage() {
             <div className="flex flex-col gap-3 sm:gap-4">
               <div className="flex-1">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -340,7 +434,7 @@ export function OrdersPage() {
               <div className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-none">
                 {['ALL', 'PENDING', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED'].map((status) => (
                   <Button key={status} variant={statusFilter === status ? 'gradient' : 'outline'} size="sm"
-                    onClick={() => setStatusFilter(status as OrderStatus | 'ALL')}
+                    onClick={() => trocarStatus(status as OrderStatus | 'ALL')}
                     className={cn("shrink-0 h-8 px-2.5 sm:px-3 text-xs sm:text-sm", statusFilter !== status ? 'bg-secondary/50' : '')}
                   >
                     {status === 'ALL' ? 'Todos' : statusConfig[status as OrderStatus].label}
@@ -364,7 +458,7 @@ export function OrdersPage() {
 
         {filteredOrders.length === 0 && !isLoading && (
           <EmptyState
-            icon={<Package className="w-6 h-6" />}
+            icon={<Package aria-hidden="true" className="w-6 h-6" />}
             title="Nenhum pedido encontrado"
             description="Tente ajustar os filtros de busca"
             action={{ label: 'Novo pedido', onClick: abrirNovoPedido }}
@@ -387,22 +481,23 @@ export function OrdersPage() {
                   ))}
                 </SelectContent>
               </Select>
-              <Button variant="outline" size="sm" disabled={currentPage <= 1 || isFetching} onClick={() => setCurrentPage(p => p - 1)} className="h-9"><ChevronLeft className="w-4 h-4 mr-1" />Anterior</Button>
-              <Button variant="outline" size="sm" disabled={currentPage >= totalPages || isFetching} onClick={() => setCurrentPage(p => p + 1)} className="h-9">Próxima<ChevronRight className="w-4 h-4 ml-1" /></Button>
+              <Button variant="outline" size="sm" disabled={currentPage <= 1 || isFetching} onClick={() => setCurrentPage(p => p - 1)} className="h-9"><ChevronLeft aria-hidden="true" className="w-4 h-4 mr-1" />Anterior</Button>
+              <Button variant="outline" size="sm" disabled={currentPage >= totalPages || isFetching} onClick={() => setCurrentPage(p => p + 1)} className="h-9">Próxima<ChevronRight aria-hidden="true" className="w-4 h-4 ml-1" /></Button>
             </div>
           </div>
         )}
 
         {detailJaAberto && (
           <Suspense fallback={<DialogSkeleton rotulo="Carregando detalhes do pedido" />}>
-            <OrderDetailModal order={selectedOrder} open={detailModalOpen} onOpenChange={setDetailModalOpen} />
+            <OrderDetailModal order={selectedOrder} open={detailModalOpen} onOpenChange={fecharDetalhe} />
           </Suspense>
         )}
+        {buscandoPedido && <DialogSkeleton rotulo="Buscando o pedido do link" />}
         <FetchOrderDialog open={fetchDialogOpen} onOpenChange={setFetchDialogOpen} onSuccess={handleRefresh} />
         <ImportCSVDialog open={importDialogOpen} onOpenChange={setImportDialogOpen} onSuccess={handleRefresh} />
         {novoJaAberto && (
           <Suspense fallback={<DialogSkeleton rotulo="Carregando novo pedido" />}>
-            <NewOrderDialog open={newOrderDialogOpen} onOpenChange={setNewOrderDialogOpen} onSuccess={handleRefresh} />
+            <NewOrderDialog open={novoAberto} onOpenChange={fecharNovoPedido} onSuccess={handleRefresh} />
           </Suspense>
         )}
       </div>

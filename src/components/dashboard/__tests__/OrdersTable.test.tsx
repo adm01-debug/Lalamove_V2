@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { OrdersTable } from '../OrdersTable';
 import type { Alert, Order, OrderStatus, VehicleType } from '@/types';
 
@@ -43,13 +44,13 @@ describe('OrdersTable - rotulo de status', () => {
     ['ASSIGNING_DRIVER', 'Atribuindo Motorista'],
     ['DELIVERING', 'Entregando'],
   ] as [OrderStatus, string][])('mostra "%s" em portugues (%s)', (status, rotulo) => {
-    render(<OrdersTable orders={[pedido({ status, vehicleType: 'CAR' })]} />);
+    render(<MemoryRouter><OrdersTable orders={[pedido({ status, vehicleType: 'CAR' })]} /></MemoryRouter>);
     expect(screen.getAllByText(rotulo).length).toBeGreaterThan(0);
     expect(screen.queryByText(status)).toBeNull();
   });
 
   it('mantem os rotulos que ja existiam', () => {
-    render(<OrdersTable orders={[pedido({ status: 'MATCHED', vehicleType: 'CAR' })]} />);
+    render(<MemoryRouter><OrdersTable orders={[pedido({ status: 'MATCHED', vehicleType: 'CAR' })]} /></MemoryRouter>);
     expect(screen.getAllByText('Atribuído').length).toBeGreaterThan(0);
   });
 });
@@ -61,7 +62,9 @@ describe('OrdersTable - icone do veiculo', () => {
     ['TRUCK330', '🚛'],
   ] as [string, string][])('mostra o icone de %s', (vehicleType: string, icone: string) => {
     const { container } = render(
-      <OrdersTable orders={[pedido({ status: 'ON_GOING', vehicleType: vehicleType as VehicleType })]} />,
+      <MemoryRouter>
+        <OrdersTable orders={[pedido({ status: 'ON_GOING', vehicleType: vehicleType as VehicleType })]} />
+      </MemoryRouter>,
     );
     expect(container.textContent).toContain(icone);
   });
@@ -69,7 +72,7 @@ describe('OrdersTable - icone do veiculo', () => {
   it('nao deixa a celula do veiculo vazia para um tipo desconhecido', () => {
     const o = pedido({ status: 'ON_GOING', vehicleType: 'CAR' });
     o.vehicleType = 'DRONE' as VehicleType;
-    const { container } = render(<OrdersTable orders={[o]} />);
+    const { container } = render(<MemoryRouter><OrdersTable orders={[o]} /></MemoryRouter>);
     expect(container.textContent).toContain('📦');
   });
 });
@@ -91,33 +94,73 @@ describe('OrdersTable - selo de Guardian', () => {
   // QA-125: o limiar configurado era lido como desvio medido.
   it('nao marca Motorista Parado so porque o limiar configurado passa de 15 min', () => {
     const o = pedido({ status: 'ON_GOING', vehicleType: 'CAR', stalledThresholdMinutes: 30 });
-    render(<OrdersTable orders={[o]} alerts={[]} />);
+    render(<MemoryRouter><OrdersTable orders={[o]} alerts={[]} /></MemoryRouter>);
     expect(screen.queryByText('Motorista Parado')).toBeNull();
   });
 
   it('marca Motorista Parado quando existe alerta aberto do pedido', () => {
     const o = pedido({ status: 'ON_GOING', vehicleType: 'CAR' });
-    render(<OrdersTable orders={[o]} alerts={[alerta({})]} />);
+    render(<MemoryRouter><OrdersTable orders={[o]} alerts={[alerta({})]} /></MemoryRouter>);
     expect(screen.getAllByText('Motorista Parado').length).toBeGreaterThan(0);
   });
 
   it('marca Desvio de Rota quando existe alerta aberto do pedido', () => {
     const o = pedido({ status: 'ON_GOING', vehicleType: 'CAR' });
-    render(<OrdersTable orders={[o]} alerts={[alerta({ type: 'ROUTE_DEVIATION', title: 'Desvio' })]} />);
+    render(<MemoryRouter><OrdersTable orders={[o]} alerts={[alerta({ type: 'ROUTE_DEVIATION', title: 'Desvio' })]} /></MemoryRouter>);
     expect(screen.getAllByText('Desvio de Rota').length).toBeGreaterThan(0);
   });
 
   it('ignora alerta reconhecido e alerta de outro pedido', () => {
     const o = pedido({ status: 'ON_GOING', vehicleType: 'CAR' });
     render(
-      <OrdersTable
-        orders={[o]}
-        alerts={[
-          alerta({ acknowledgedAt: new Date('2026-01-01T10:30:00Z') }),
-          alerta({ id: 'a2', orderId: 'outro' }),
-        ]}
-      />,
+      <MemoryRouter>
+        <OrdersTable
+          orders={[o]}
+          alerts={[
+            alerta({ acknowledgedAt: new Date('2026-01-01T10:30:00Z') }),
+            alerta({ id: 'a2', orderId: 'outro' }),
+          ]}
+        />
+      </MemoryRouter>,
     );
     expect(screen.queryByText('Motorista Parado')).toBeNull();
+  });
+});
+
+describe('OrdersTable - acessibilidade da linha (FE-116)', () => {
+  it('a linha da tabela recebe foco e alterna a selecao com Enter/Espaco', () => {
+    render(
+      <MemoryRouter>
+        <OrdersTable orders={[pedido({ status: 'MATCHED', vehicleType: 'CAR' })]} />
+      </MemoryRouter>,
+    );
+    const linha = screen.getByText('LM-1').closest('tr');
+    expect(linha).not.toBeNull();
+    expect(linha?.tabIndex).toBe(0);
+    fireEvent.keyDown(linha!, { key: 'Enter' });
+    expect(linha?.getAttribute('aria-selected')).toBe('true');
+    fireEvent.keyDown(linha!, { key: ' ' });
+    expect(linha?.getAttribute('aria-selected')).toBe('false');
+  });
+
+  it('Enter no link do pedido nao dispara a selecao da linha', () => {
+    render(
+      <MemoryRouter>
+        <OrdersTable orders={[pedido({ status: 'MATCHED', vehicleType: 'CAR' })]} />
+      </MemoryRouter>,
+    );
+    const linha = screen.getByText('LM-1').closest('tr')!;
+    const link = screen.getByRole('link', { name: 'LM-1' });
+    fireEvent.keyDown(link, { key: 'Enter' });
+    expect(linha.getAttribute('aria-selected')).toBe('false');
+  });
+});
+
+describe('OrdersTable - link real do pedido (UX-155)', () => {
+  it('o identificador do pedido e um link para /orders?pedido=<id>', () => {
+    const o = pedido({ status: 'MATCHED', vehicleType: 'CAR' });
+    render(<MemoryRouter><OrdersTable orders={[o]} alerts={[]} /></MemoryRouter>);
+    const link = screen.getByRole('link', { name: 'LM-1' });
+    expect(link.getAttribute('href')).toBe('/orders?pedido=o1');
   });
 });

@@ -1,21 +1,27 @@
-import { Suspense, useEffect } from 'react';
+import { Suspense, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
 import { AchievementsProvider } from "@/hooks/useAchievementsSystem";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { NavigationHistoryProvider, OverlayStackProvider } from "@/hooks/navegacaoProviders";
+import { estaVoltandoNoNavegador } from "@/lib/voltaNavegacao";
+import { useNavigationHistory } from "@/hooks/navegacao";
 import { DeviceDetector } from "@/components/auth/DeviceDetector";
 import { CommandPaletteEnhanced } from "@/components/CommandPaletteEnhanced";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { RouteLoadingGuard } from "@/components/RouteLoadingGuard";
+import { destinoDeVoltar, rotaPorPath } from "@/routes/route-config";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { OfflineIndicator, InstallPrompt } from "@/components/pwa/OfflineIndicator";
 import { KeyboardShortcutsHelp } from "@/components/ui/keyboard-shortcuts-help";
 import { HintProvider } from "@/components/ui/contextual-hints";
-import { PageLoader } from "@/components/ui/page-loader";
+import { FallbackDeRota, RouteProgressBar } from "@/components/layout/RouteProgressBar";
+import { useScrollRestoration } from "@/hooks/useScrollRestoration";
 
 // Lazy loaded pages - Auth
 const AuthPage = lazyWithRetry(() => import('./pages/AuthPage').then(m => ({ default: m.AuthPage })));
@@ -91,6 +97,9 @@ const makeQueryClient = () =>
         staleTime: 30_000,
         gcTime: 5 * 60 * 1000,
         refetchOnWindowFocus: true,
+        // Item 609 (UX-033): ao voltar, reaproveita o cache em vez de repetir a busca.
+        // Query invalidada (ex.: pedido criado) continua atualizando.
+        refetchOnMount: (query) => !estaVoltandoNoNavegador() || query.state.isInvalidated,
         retry: 1,
       },
     },
@@ -106,14 +115,26 @@ function getQueryClient() {
 // Suspense wrapper component
 function SuspenseWrapper({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const [anterior] = useNavigationHistory();
+  const destino = destinoDeVoltar(pathname, anterior);
+  const rotulo = rotaPorPath(destino)?.label ?? (destino === '/' ? 'Início' : destino);
   return (
     // Etapa 175: boundary por rota — um erro numa pagina vira um cartao no
     // lugar do conteudo e o layout (sidebar, menu) continua utilizavel.
     // A `key` remonta o boundary ao navegar, senao o erro gruda na proxima tela.
-    <ErrorBoundary key={pathname} scope={pathname}>
-      <Suspense fallback={<PageLoader />}>
-        {children}
-      </Suspense>
+    // Item 483: o carregamento tem limite de 10 s e oferece Tentar de novo/Voltar.
+    <ErrorBoundary
+      key={pathname}
+      scope={pathname}
+      rotuloVoltar={`Voltar para ${rotulo}`}
+      aoVoltar={() => navigate(destino)}
+    >
+      <RouteLoadingGuard>
+        <Suspense fallback={<FallbackDeRota pathname={pathname} />}>
+          {children}
+        </Suspense>
+      </RouteLoadingGuard>
     </ErrorBoundary>
   );
 }
@@ -121,20 +142,18 @@ function SuspenseWrapper({ children }: { children: React.ReactNode }) {
 const AppContent = () => {
   const queryClient = getQueryClient();
   const location = useLocation();
-  const navigationType = useNavigationType();
-
-  useEffect(() => {
-    // Rola o container principal (não a janela) e não restaura o topo em
-    // navegação POP (voltar/avançar) para preservar a posição de scroll.
-    if (navigationType === 'POP') return;
-    const main = document.getElementById('main-content');
-    if (main) main.scrollTo(0, 0);
-    else window.scrollTo(0, 0);
-  }, [location.pathname, navigationType]);
+  // Item 482: restaura a rolagem de cada entrada do historico pelo location.key.
+  useScrollRestoration();
 
   const isAuthPage = location.pathname.startsWith('/auth');
+  // Item 491: havia duas telas de atalhos (esta e o KeyboardShortcutsModal do
+  // AppLayout). O `?` abre o modal, entao o botao flutuante daqui tambem abre ele.
+  const [atalhosAbertos, setAtalhosAbertos] = useState(false);
 
   return (
+    // Item 583: `user` respeita "reduzir movimento" do sistema operacional em
+    // todo `motion.*` da árvore, sem cada componente checar a mídia.
+    <MotionConfig reducedMotion="user">
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
@@ -147,7 +166,10 @@ const AppContent = () => {
                 <CommandPaletteEnhanced />
                 <OfflineIndicator />
                 <InstallPrompt />
-                {!isAuthPage && <KeyboardShortcutsHelp />}
+                {!isAuthPage && (
+                  <KeyboardShortcutsHelp open={atalhosAbertos} onOpenChange={setAtalhosAbertos} />
+                )}
+                  <RouteProgressBar />
                   <Routes location={location}>
                     {/* Public auth routes */}
                     <Route path="/auth" element={<SuspenseWrapper><AuthPage /></SuspenseWrapper>} />
@@ -230,6 +252,7 @@ const AppContent = () => {
         </AuthProvider>
       </QueryClientProvider>
     </ErrorBoundary>
+    </MotionConfig>
   );
 };
 

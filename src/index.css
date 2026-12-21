@@ -116,6 +116,19 @@
 
     --radius: 0.75rem;
 
+    /* Item 625: duracao e curva unicas de animacao */
+    --motion-fast: 120ms;
+    --motion-base: 200ms;
+    --motion-slow: 320ms;
+    --motion-ease: cubic-bezier(.2, 0, 0, 1);
+
+    /* Item 634 (UX-083): medidas unicas da navegacao */
+    --nav-item-h: 40px;
+    --nav-icon: 16px;
+    --nav-gap: 12px;
+    --nav-indicator-w: 2px;
+    --header-h: 56px;
+
     /* Sidebar */
     --sidebar-background: 222 47% 5%;
     --sidebar-foreground: 210 40% 98%;
@@ -903,6 +916,56 @@
   }
 }
 
+/* UX-060: quando a troca de rota usa View Transitions (useTransicaoDeRota),
+   o fade antigo sai de cena e o ::view-transition assume; sem suporte ou com
+   movimento reduzido o atributo nao existe e o fade acima continua igual. */
+html[data-rota-animada='true'] main {
+  view-transition-name: conteudo-da-rota;
+}
+
+html[data-rota-animada='true'] .rota-conteudo {
+  animation: none;
+}
+
+::view-transition-old(conteudo-da-rota) {
+  animation: vtRotaSai 0.18s ease-in both;
+}
+
+::view-transition-new(conteudo-da-rota) {
+  animation: vtRotaEntra 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes vtRotaSai {
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes vtRotaEntra {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Os pseudo-elementos da View Transition ficam fora do `*`, entao a regra de
+   movimento reduzido precisa ser repetida aqui (escolha de /preferences vence
+   o SO, igual ao bloco html[data-reduced-motion='on'] mais abaixo). */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+html[data-reduced-motion='on'] ::view-transition-old(*),
+html[data-reduced-motion='on'] ::view-transition-new(*),
+html[data-reduced-motion='on'] ::view-transition-group(*) {
+  animation-duration: 0.01ms !important;
+}
+
 /* Preferencias de acessibilidade (/preferences > Acessibilidade).
    reduced-motion 'on'/'off' sao escolha explicita do usuario e vencem o SO;
    sem o atributo vale o padrao do sistema (bloco @media acima). */
@@ -926,7 +989,18 @@ html[data-reduced-motion='off'] *::after {
   scroll-behavior: revert !important;
 }
 
-html[data-larger-text='true'] {
+/* Item 233: tres tamanhos de fonte (pequeno/medio/grande). O percentual
+   muda o rem base, entao todo texto do Tailwind (text-sm, text-base...) e a
+   navegacao acompanham sem regra por componente. */
+html[data-font-size='small'] {
+  font-size: 87.5%;
+}
+
+html[data-font-size='medium'] {
+  font-size: 100%;
+}
+
+html[data-font-size='large'] {
   font-size: 112.5%;
 }
 
@@ -966,6 +1040,37 @@ html[data-high-contrast='true'] *::after {
   border-color: hsl(var(--border));
 }
 
+/* UX-113 (item 644): alto contraste forcado do Windows (forced-colors).
+   O sistema troca as cores por cores do usuario; gradientes, sombras e
+   desfoque somem ou viram manchas. Aqui o item ativo do menu ganha contorno
+   visivel e os efeitos decorativos de blur/sombra sao desligados. */
+@media (forced-colors: active) {
+  [aria-current='page'] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    forced-color-adjust: auto;
+  }
+
+  .glass-card,
+  .glass,
+  .backdrop-blur,
+  .backdrop-blur-sm,
+  .backdrop-blur-md,
+  .backdrop-blur-lg,
+  .backdrop-blur-xl {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+}
+
 html[data-focus-indicators='false'] :focus-visible {
   outline: none !important;
   box-shadow: none !important;
@@ -988,4 +1093,10 @@ html[data-focus-indicators='false'] :focus-visible {
 @keyframes highlight-pulse {
   0%, 100% { outline-color: hsl(var(--primary) / 0.35); }
   50% { outline-color: hsl(var(--primary)); }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 64px;
+  }
 }

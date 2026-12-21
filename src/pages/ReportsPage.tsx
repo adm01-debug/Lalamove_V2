@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { exportToCSV, exportToJSON, exportToPDFText } from '@/lib/exportUtils';
 import { Button } from '@/components/ui/button';
@@ -17,6 +16,8 @@ import { ReportStatsCards } from './reports/ReportStatsCards';
 import { ReportOverviewTab } from './reports/ReportOverviewTab';
 import { ReportDriversTab } from './reports/ReportDriversTab';
 import { ReportDistributionTab } from './reports/ReportDistributionTab';
+
+const PERIODOS = ['7', '14', '30', '60', '90'] as const;
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -37,7 +38,10 @@ export function ReportsPage() {
   // reabrirem a mesma secao em vez de voltar sempre para a primeira.
   const [aba, setAba] = useSearchParamsState<string>('aba', 'overview', ['overview', 'drivers', 'distribution'] as const);
 
-  const [period, setPeriod] = useState('7');
+  // UX-151 (item 224): o periodo vive na URL (`?periodo=`), para o link copiado
+  // abrir no mesmo periodo em vez de voltar sempre para 7 dias.
+  // Etapa 153: periodo e filtro (replace); a aba continua empilhando.
+  const [period, setPeriod] = useSearchParamsState<string>('periodo', '7', PERIODOS, { replace: true });
   const {
     loading,
     refreshing,
@@ -60,7 +64,7 @@ export function ReportsPage() {
         >
           <div className="relative">
             <div className="absolute inset-0 bg-primary/20 blur-xl rounded-full" />
-            <Loader2 className="w-12 h-12 animate-spin text-primary relative z-10" />
+            <Loader2 aria-hidden="true" className="w-12 h-12 animate-spin text-primary relative z-10" />
           </div>
           <p className="text-muted-foreground animate-pulse">Carregando relatórios...</p>
         </motion.div>
@@ -83,9 +87,9 @@ export function ReportsPage() {
           <div className="flex items-center justify-center gap-2">
             <Button onClick={() => void fetchReportData()} disabled={refreshing}>
               {refreshing ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                <Loader2 aria-hidden="true" className="w-4 h-4 mr-2 animate-spin" />
               ) : (
-                <RefreshCw className="w-4 h-4 mr-2" />
+                <RefreshCw aria-hidden="true" className="w-4 h-4 mr-2" />
               )}
               Tentar novamente
             </Button>
@@ -119,7 +123,7 @@ export function ReportsPage() {
           >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-info/30 blur-xl rounded-2xl" />
             <div className="relative p-3 rounded-2xl bg-gradient-to-br from-primary to-info shadow-lg">
-              <FileBarChart className="w-7 h-7 text-primary-foreground" />
+              <FileBarChart aria-hidden="true" className="w-7 h-7 text-primary-foreground" />
             </div>
           </motion.div>
           <div>
@@ -130,7 +134,7 @@ export function ReportsPage() {
         <div className="flex items-center gap-3">
           <Select value={period} onValueChange={setPeriod}>
             <SelectTrigger aria-label="Período" className="w-[180px] backdrop-blur-xl bg-card/50 border-border/50">
-              <Calendar className="w-4 h-4 mr-2 text-primary" />
+              <Calendar aria-hidden="true" className="w-4 h-4 mr-2 text-primary" />
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -149,7 +153,7 @@ export function ReportsPage() {
               disabled={refreshing}
               className="backdrop-blur-xl bg-card/50 border-border/50 hover:bg-primary/10"
             >
-              <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
+              <RefreshCw aria-hidden="true" className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
             </Button>
           </motion.div>
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -172,7 +176,7 @@ export function ReportsPage() {
               disabled={!stats}
               className="backdrop-blur-xl bg-card/50 border-border/50 hover:bg-primary/10 gap-2"
             >
-              <Download className="w-4 h-4" /> CSV
+              <Download aria-hidden="true" className="w-4 h-4" /> CSV
             </Button>
           </motion.div>
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -196,7 +200,7 @@ export function ReportsPage() {
               disabled={!stats}
               className="backdrop-blur-xl bg-card/50 border-border/50 hover:bg-primary/10 gap-2"
             >
-              <Download className="w-4 h-4" /> JSON
+              <Download aria-hidden="true" className="w-4 h-4" /> JSON
             </Button>
           </motion.div>
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -236,7 +240,7 @@ export function ReportsPage() {
               disabled={!stats}
               className="backdrop-blur-xl bg-card/50 border-border/50 hover:bg-primary/10 gap-2"
             >
-              <Download className="w-4 h-4" /> PDF
+              <Download aria-hidden="true" className="w-4 h-4" /> PDF
             </Button>
           </motion.div>
         </div>

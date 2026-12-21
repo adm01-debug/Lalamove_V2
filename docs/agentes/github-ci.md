@@ -18,9 +18,10 @@ workflow falhar de forma estranha.
 - Commits: `<tipo>(<escopo>): <assunto>` com assunto ≥ 10 caracteres e sem ponto final; tipos aceitos por
   `scripts/ci/commit-msg-lint.mjs`: `feat fix docs style refactor perf test build ci chore security
   revert`. `infra` existe só como tipo de **branch** (`claude/infra-...`); no commit use `ci:` ou `chore:`.
-  **Não há hook `commit-msg` instalado** (`package.json` não tem husky nem `prepare`, e `.git/hooks` só
-  tem os `*.sample`) — o `.lintstagedrc` da raiz também é inerte. Rode o lint à mão quando quiser a
-  conferência: `node scripts/ci/commit-msg-lint.mjs .git/COMMIT_EDITMSG`.
+  Os hooks versionados em `.githooks/` (`pre-commit` com `check-repo-secrets.mjs` +
+  `scripts/pre-commit-secrets.sh`; `commit-msg` com `commit-msg-lint.mjs`) são ligados pelo `prepare`
+  do `npm install` (`scripts/ci/install-git-hooks.mjs` grava `core.hooksPath=.githooks`). Sem instalar
+  as dependências, rode à mão: `node scripts/ci/commit-msg-lint.mjs .git/COMMIT_EDITMSG`.
 
 ## Perímetro do GitHub — estado canônico (lido em 2026-11-08, HEAD `924454e`)
 
@@ -36,7 +37,7 @@ workflow falhar de forma estranha.
 | Squash | `squash_merge_commit_title=COMMIT_OR_PR_TITLE` · `squash_merge_commit_message=COMMIT_MESSAGES` | `github_get_repo` |
 | Environments | **3**: `copilot` · `Preview` · `Production` — todos sem protection rule e sem política de branch | `github_list_environments` |
 | Actions | `enabled=true` · `allowed_actions=**all**` · `sha_pinning_required=**false**` | `github_get_actions_permissions` |
-| Secrets de Actions | **7** no total: front (3) e deploy de edges (4). Front: `VITE_SUPABASE_URL` · `VITE_SUPABASE_PUBLISHABLE_KEY` · `VITE_SUPABASE_PROJECT_ID`. Deploy (`deploy-edges.yml`): `SUPABASE_ACCESS_TOKEN` · `SUPABASE_URL` · `SUPABASE_SECRET_KEY` · `GATEWAY_KEY`. CI: `SUPABASE_DB_URL`. Fora o `GITHUB_TOKEN` automático. | `github_list_actions_secrets` (nomes) |
+| Secrets de Actions | **14** nomes referenciados pelos workflows (medido em 2026-12-19 com `grep -rhoE 'secrets\.[A-Z0-9_]+' .github/workflows/`): front (3) `VITE_SUPABASE_URL` · `VITE_SUPABASE_PUBLISHABLE_KEY` · `VITE_SUPABASE_PROJECT_ID`; banco (1) `SUPABASE_DB_URL` (backup diário, contexto); edges (2) `SUPABASE_ACCESS_TOKEN` (deploy, migrations, inventário, pendentes) · `SUPABASE_SECRET_KEY` (deploy); E2E autenticado por papel (8) `E2E_{ADMIN,MANAGER,OPERATOR,VIEWER}_{EMAIL,PASSWORD}`. Fora o `GITHUB_TOKEN` automático. `SUPABASE_URL` e `GATEWAY_KEY` **não** são secrets: no `deploy-edges.yml` são o nome interno do job para `VITE_SUPABASE_URL` e `SUPABASE_SECRET_KEY`. | `gh api repos/:owner/:repo/actions/secrets` (nomes) + `grep` nos workflows |
 | PRs abertas | **10**, todas do Dependabot (#68–#77), só `package.json` + `package-lock.json` | `github_graphql` |
 | `homepage` do repo | `https://lalamove-v2.vercel.app` → **responde `200` em 13/12/2026** e é alias do deploy de produção; a nota anterior ("provavelmente obsoleto") estava errada, ver `docs/agentes/deploy.md` | `github_get_repo` + `curl -I` |
 
@@ -58,18 +59,21 @@ Consequências práticas, não teóricas:
 
 ## Workflows
 
-Há **7** arquivos em `.github/workflows/` (mais os workflows dinâmicos do GitHub: Dependabot,
+Há **10** arquivos em `.github/workflows/` (mais os workflows dinâmicos do GitHub: Dependabot,
 Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 
 | Workflow | `name:` | Gatilho |
 |---|---|---|
 | `ci.yml` | `CI/CD` | `push` em `main`/`develop`, `pull_request` para `main` |
 | `deploy-edges.yml` | `Deploy Edge Functions` | `push` em `main` quando muda `supabase/functions/**` + `workflow_dispatch` |
-| `contexto.yml` | `Contexto para agentes de IA (10 min)` | `push` em `main` (paths de contexto), `schedule` e `workflow_dispatch` |
+| `contexto.yml` | `Contexto para agentes de IA (diário)` | `push` em `main` (paths de contexto), `schedule` e `workflow_dispatch` |
 | `inventario-estado-semanal.yml` | `Inventário do estado real (semanal)` | `schedule` + `workflow_dispatch` (abre PR com `inventario/estado/*.json`) |
 | `apply-migrations.yml` | `Apply Migrations (manual)` | só `workflow_dispatch` (inputs: `files`) |
 | `migrations-pendentes.yml` | `Migrations pendentes (aviso no merge)` | `push` em `main` + `workflow_dispatch` — compara `supabase/migrations/` com o ledger de produção e abre PR com o `migrations-ledger.txt`; **não aplica DDL** |
 | `e2e-autenticado.yml` | `E2E autenticado por papel` | `push` em `main` + `workflow_dispatch` — roda o RBAC autenticado, onde o secret `E2E_*` é permitido |
+| `backup-diario.yml` | `Backup diario do banco` | `schedule` (diário 05:17 UTC) + `workflow_dispatch` — `pg_dump` de `public` para artefato do GitHub usando `SUPABASE_DB_URL`; sem o secret sai verde com aviso |
+| `restore-drill.yml` | `Restore drill mensal` | `schedule` (dia 1, 05:47 UTC) + `workflow_dispatch` — restaura o último artefato `backup-banco` num Postgres descartável e compara contagem por tabela |
+| `kpi-actions.yml` | `KPI do GitHub Actions (semanal)` | `schedule` (segunda 08:23 UTC) + `workflow_dispatch` — publica o KPI de uso do Actions no resumo e na issue rotativa `[kpi-actions]` |
 
 | Job | `name:` | O que roda | Depende de | Required |
 |---|---|---|---|---|
@@ -77,13 +81,13 @@ Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 | `test` | (id) | `npx vitest run --reporter=verbose` | `lint-and-typecheck` | sim |
 | `e2e` | `E2E (Playwright)` | Playwright chromium com `VITE_SUPABASE_*` dos secrets; sobe artifact `playwright-report` | `lint-and-typecheck` | sim |
 | `build` | (id) | `npm run build` **uma vez por run** e publica o `dist/` no artifact `dist-build` (retenção de 1 dia), que `guards-qualidade` e `guards-seguranca` baixam | `test`, `contract-tests` | sim |
-| `guard-agents-md` | `Guarda AGENTS.md / docs/agentes` | `node scripts/ci/check-agents-md-integrity.mjs` | — | sim |
+| `guard-agents-md` | `Guarda AGENTS.md / docs/agentes` | `check-agents-md-integrity`, `render-workflow-docs --check`, `commit-msg-lint` no título do PR, guardas offline do banco (`check-migration-drift`, `check-realtime-subscriptions`, `supabase-usage-guard`), self-test do baseline Vercel, testes unitários da CI e `check-test-inventory` | — | sim |
 | `guards-seguranca` | `Guardas de seguranca (bundle, e2e, edge, workflow)` | `check-bundle-secrets`, `check-e2e-artifact-secrets`, `check-edge-error-exposure`, `check-pr-workflow-secrets` | `build` | — |
 | `guards-perimetro` | `Guardas de perimetro (pins, invariantes, matriz edge, settings)` | `check-workflow-pins(+resolvem)`, `workflow-invariants`, `gerar-matriz-edge-tabela --check`, `github-settings-guard` | — | não |
 | `guards-qualidade` | `Guardas de qualidade (lint, tipos, a11y, i18n, bundle)` | `lint-ratchet`, `typecheck-ratchet`, `implicit-any-ratchet`, `a11y-button-name-ratchet`, `check-i18n-parity`, `bundle-budget`, `check-edge-contracts`, `check-test-inventory` | `build` | — |
 | `migrations-gate` | `Migrations da PR ja estao em producao` | confere o `supabase/migrations-ledger.txt` contra os arquivos da PR | — | não |
 | `security` | (id) | `npm audit --audit-level=critical` | — | sim |
-| `contract-tests` | `Deno Contract Tests` | `deno test` em `_shared/contract.test.ts` + `lalamove-webhook/security.test.ts` | — | sim |
+| `contract-tests` | `Deno Contract Tests` | `contrato-zapp.mjs` + `deno test --allow-all --no-check` em **todos** os `supabase/functions/**/*.test.ts` (exceto os 2 de integracao, que rodam em `edge-integration-tests`); Deno `v2.x` | — | sim |
 | `sql-geo-tests` | `SQL Geo Trigger Tests` | testes SQL de trigger geo contra o banco | — | sim |
 | `geo-sql-tests` | `Geo geometry SQL tests` | testes SQL de geometria geo | `lint-and-typecheck` | sim |
 | `geo-trigger-sql-tests` | `Geo trigger SQL tests` | testes SQL de trigger geo | `lint-and-typecheck` | sim |

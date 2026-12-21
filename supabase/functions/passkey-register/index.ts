@@ -9,9 +9,10 @@
  * O token do usuario e conferido aqui (nao ha RLS decidindo por nos): sem sessao
  * valida, `401`.
  */
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { corsFor } from "../_shared/cors.ts";
 import {
+  jsonResponse,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -27,10 +28,7 @@ import {
 import { verifyRegistration } from "./verifyRegistration.ts";
 
 function json(req: Request, body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...corsFor(req), "Content-Type": "application/json" },
-  });
+  return jsonResponse(body, status, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
 }
 
 function randomChallenge(): string {

@@ -21,9 +21,7 @@ export function ScheduleSection({ form, setField, scheduleValidation }: Schedule
         type="datetime-local"
         value={form.scheduleAt}
         onChange={e => setField('scheduleAt', e.target.value)}
-        // eslint-disable-next-line react-hooks/purity
         min={toLocalInputValue(new Date(Date.now() + 31 * 60_000))}
-        // eslint-disable-next-line react-hooks/purity
         max={toLocalInputValue(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000))}
       />
       {form.scheduleAt && !scheduleValidation.valid && (

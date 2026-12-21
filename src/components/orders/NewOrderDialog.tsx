@@ -4,6 +4,7 @@ import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
 import { Stepper } from '@/components/ui/stepper';
 import { CheckCircle2, Loader2, Zap } from 'lucide-react';
 import { useDirtyTracker, useGuardDeSaida } from '@/hooks/useDirtyTracker';
+import { useBloquearVoltar } from '@/components/layout/voltar-bloqueado-contexto';
 import { NewOrderFormView } from './newOrder/NewOrderFormView';
 import { QuotedStep } from './newOrder/QuotedStep';
 import { initialNewOrderForm } from './newOrder/constantes';
@@ -38,6 +39,8 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
   const [confirmarSaida, setConfirmarSaida] = useState(false);
 
   useGuardDeSaida(open && sujo);
+  // Item 611 (UX-037): durante cotacao/criacao o Voltar global fica travado.
+  useBloquearVoltar(open && busy, 'Aguarde a cotacao terminar para voltar');
 
   const fecharSemSalvar = () => {
     setConfirmarSaida(false);
@@ -81,7 +84,7 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
       >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Zap className="w-5 h-5 text-primary animate-pulse" />
+            <Zap aria-hidden="true" className="w-5 h-5 text-primary animate-pulse" />
             Novo Pedido (Lalamove Guardian)
           </DialogTitle>
           <DialogDescription>
@@ -99,7 +102,7 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
         {c.step === 'done' && (
           <div className="flex flex-col items-center gap-3 py-8">
             <div className="w-16 h-16 rounded-full bg-success/20 flex items-center justify-center">
-              <CheckCircle2 className="w-8 h-8 text-success" />
+              <CheckCircle2 aria-hidden="true" className="w-8 h-8 text-success" />
             </div>
             <p className="text-lg font-semibold text-foreground">Pedido Criado!</p>
             <p className="text-sm text-muted-foreground">O pedido foi enviado para a Lalamove.</p>
@@ -122,7 +125,7 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
         {/* Loading States */}
         {busy && (
           <div className="flex flex-col items-center gap-3 py-8">
-            <Loader2 className="w-10 h-10 animate-spin text-primary" />
+            <Loader2 aria-hidden="true" className="w-10 h-10 animate-spin text-primary" />
             <p className="text-sm text-muted-foreground">
               {c.step === 'quoting' ? 'Calculando cotação...' : 'Criando pedido...'}
             </p>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { TruncateText } from '@/components/ui/truncate-text';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -42,13 +43,13 @@ import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { ExternalRecordDialog } from './externalData/ExternalRecordDialog';
 
 const TABLE_ICONS: Record<ExternalTable, React.ReactNode> = {
-  companies: <Building2 className="w-4 h-4" />,
-  customers: <Users className="w-4 h-4" />,
-  suppliers: <ShoppingBag className="w-4 h-4" />,
-  carriers: <Truck className="w-4 h-4" />,
-  contacts: <Contact className="w-4 h-4" />,
-  supplier_branches: <Warehouse className="w-4 h-4" />,
-  employees: <UserCog className="w-4 h-4" />,
+  companies: <Building2 aria-hidden="true" className="w-4 h-4" />,
+  customers: <Users aria-hidden="true" className="w-4 h-4" />,
+  suppliers: <ShoppingBag aria-hidden="true" className="w-4 h-4" />,
+  carriers: <Truck aria-hidden="true" className="w-4 h-4" />,
+  contacts: <Contact aria-hidden="true" className="w-4 h-4" />,
+  supplier_branches: <Warehouse aria-hidden="true" className="w-4 h-4" />,
+  employees: <UserCog aria-hidden="true" className="w-4 h-4" />,
 };
 
 const PAGE_SIZE = 25;
@@ -87,7 +88,7 @@ export default function ExternalDataPage() {
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
-          <Database className="w-6 h-6 text-primary" />
+          <Database aria-hidden="true" className="w-6 h-6 text-primary" />
           Base de Dados CRM
         </h2>
         <p className="text-muted-foreground mt-1">
@@ -145,7 +146,7 @@ export default function ExternalDataPage() {
               )}
             </CardTitle>
             <div className="relative w-full max-w-sm">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
                 placeholder="Buscar por nome ou endereço..."
                 value={search}
@@ -169,7 +170,7 @@ export default function ExternalDataPage() {
             </div>
           ) : !listData?.data?.length ? (
             <div className="text-center py-12 text-muted-foreground">
-              <MapPin className="w-12 h-12 mx-auto mb-3 opacity-30" />
+              <MapPin aria-hidden="true" className="w-12 h-12 mx-auto mb-3 opacity-30" />
               <p>Nenhum registro encontrado</p>
             </div>
           ) : (
@@ -193,7 +194,7 @@ export default function ExternalDataPage() {
                       <TableRow key={record.id}>
                         <TableCell className="font-medium max-w-[200px]">
                           <span className="flex items-center gap-2">
-                            <span title={record.name || '—'} className="truncate">{record.name || '—'}</span>
+                            <TruncateText title={record.name || '—'}>{record.name || '—'}</TruncateText>
                             {record.is_active === false && (
                               <Badge variant="secondary" className="shrink-0">
                                 Inativa
@@ -202,19 +203,28 @@ export default function ExternalDataPage() {
                           </span>
                         </TableCell>
                         {activeTable === 'supplier_branches' && (
-                          <TableCell className="max-w-[180px] truncate text-muted-foreground">
-                            {record.supplier_name || '—'}
+                          <TableCell className="max-w-[180px] text-muted-foreground">
+                            <TruncateText title={record.supplier_name || '—'} className="block">
+                              {record.supplier_name || '—'}
+                            </TruncateText>
                           </TableCell>
                         )}
                         {activeTable === 'employees' && (
-                          <TableCell className="max-w-[200px] truncate text-muted-foreground">
-                            {[record.cargo, record.departamento].filter(Boolean).join(' · ') || '—'}
+                          <TableCell className="max-w-[200px] text-muted-foreground">
+                            <TruncateText
+                              title={[record.cargo, record.departamento].filter(Boolean).join(' · ') || '—'}
+                              className="block"
+                            >
+                              {[record.cargo, record.departamento].filter(Boolean).join(' · ') || '—'}
+                            </TruncateText>
                           </TableCell>
                         )}
-                        <TableCell className="max-w-[250px] truncate text-muted-foreground">
+                        <TableCell className="max-w-[250px] text-muted-foreground">
                           <span className="flex items-center gap-1">
-                            <MapPin className="w-3 h-3 flex-shrink-0" />
-                            {record.address || '—'}
+                            <MapPin aria-hidden="true" className="w-3 h-3 flex-shrink-0" />
+                            <TruncateText title={record.address || '—'}>
+                              {record.address || '—'}
+                            </TruncateText>
                           </span>
                         </TableCell>
                         <TableCell className="text-muted-foreground whitespace-nowrap">
@@ -223,16 +233,16 @@ export default function ExternalDataPage() {
                         <TableCell className="text-muted-foreground whitespace-nowrap">
                           {record.phone ? (
                             <span className="flex items-center gap-1">
-                              <Phone className="w-3 h-3" />
+                              <Phone aria-hidden="true" className="w-3 h-3" />
                               {record.phone}
                             </span>
                           ) : '—'}
                         </TableCell>
-                        <TableCell className="text-muted-foreground max-w-[180px] truncate">
+                        <TableCell className="text-muted-foreground max-w-[180px]">
                           {record.email ? (
                             <span className="flex items-center gap-1">
-                              <Mail className="w-3 h-3 flex-shrink-0" />
-                              {record.email}
+                              <Mail aria-hidden="true" className="w-3 h-3 flex-shrink-0" />
+                              <TruncateText title={record.email}>{record.email}</TruncateText>
                             </span>
                           ) : '—'}
                         </TableCell>
@@ -245,7 +255,7 @@ export default function ExternalDataPage() {
                             title="Ver detalhe"
                             onClick={() => setRegistroAberto(String(record.id))}
                           >
-                            <Eye className="w-4 h-4" />
+                            <Eye aria-hidden="true" className="w-4 h-4" />
                           </Button>
                         </TableCell>
                       </TableRow>
@@ -267,7 +277,7 @@ export default function ExternalDataPage() {
                       disabled={page <= 1}
                       onClick={() => setPage((p) => p - 1)}
                     >
-                      <ChevronLeft className="w-4 h-4" />
+                      <ChevronLeft aria-hidden="true" className="w-4 h-4" />
                     </Button>
                     <Button
                       variant="outline"
@@ -275,7 +285,7 @@ export default function ExternalDataPage() {
                       disabled={page >= totalPages}
                       onClick={() => setPage((p) => p + 1)}
                     >
-                      <ChevronRight className="w-4 h-4" />
+                      <ChevronRight aria-hidden="true" className="w-4 h-4" />
                     </Button>
                   </div>
                 </div>

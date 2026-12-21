@@ -1,13 +1,7 @@
-import { useId, useState } from "react";
-import { toast } from "sonner";
-import { normalizePhone, isWhatsAppGroupJid } from "../../../supabase/functions/_shared/phone";
-import {
-  Bell,
-  Edit,
-  Power,
-  PowerOff,
-  Trash2,
-} from "lucide-react";
+import { useEffect, useId, useMemo, useState } from 'react';
+import { toast } from 'sonner';
+import { normalizePhone, isWhatsAppGroupJid } from '../../../supabase/functions/_shared/phone';
+import { Bell, Edit, Power, PowerOff, Trash2 } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -18,27 +12,43 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { cn } from "@/lib/utils";
+} from '@/components/ui/alert-dialog';
+import { cn } from '@/lib/utils';
 import {
   useUpdateAlertConfiguration,
   useDeleteAlertConfiguration,
   AlertConfiguration,
-} from "@/hooks/useAlertConfigurations";
-import { useTestNotification, TestNotificationChannel } from "@/hooks/useTestNotification";
-import { Card, CardContent, CardHeader, CardDescription, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { alertTypeDescriptions, alertTypeIcons, alertTypeLabels } from "./alertConfigCard/constantes";
-import { ChannelGrid } from "./alertConfigCard/ChannelGrid";
-import { EscalationToggle } from "./alertConfigCard/EscalationToggle";
-import { RecipientsAccordion } from "./alertConfigCard/RecipientsAccordion";
-import { TemplatePreview } from "./alertConfigCard/TemplatePreview";
-import { EditDialog } from "./alertConfigCard/EditDialog";
+} from '@/hooks/useAlertConfigurations';
+import { useTestNotification, TestNotificationChannel } from '@/hooks/useTestNotification';
+import { useDirtyTracker, useGuardDeSaida } from '@/hooks/useDirtyTracker';
+import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
+import { Card, CardContent, CardHeader, CardDescription, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import {
+  alertTypeDescriptions,
+  alertTypeIcons,
+  alertTypeLabels,
+} from './alertConfigCard/constantes';
+import { ChannelGrid } from './alertConfigCard/ChannelGrid';
+import { EscalationToggle } from './alertConfigCard/EscalationToggle';
+import { RecipientsAccordion } from './alertConfigCard/RecipientsAccordion';
+import { TemplatePreview } from './alertConfigCard/TemplatePreview';
+import { EditDialog } from './alertConfigCard/EditDialog';
 
-export function AlertConfigCard({ config, index }: { config: AlertConfiguration; index: number }) {
+export function AlertConfigCard({
+  config,
+  index,
+  focoChannel = null,
+}: {
+  config: AlertConfiguration;
+  index: number;
+  /** Canal que o aviso da pagina mandou corrigir; abre o dialogo no campo certo. */
+  focoChannel?: 'whatsapp' | 'email' | 'slack' | null;
+}) {
   const uid = useId();
-  const [isEditing, setIsEditing] = useState(false);
+  // QA-155: `focoChannel` abre o cartao direto no formulario do canal pendente.
+  const [isEditing, setIsEditing] = useState(focoChannel !== null);
   const [editedTemplate, setEditedTemplate] = useState(config.message_template || '');
   const [editedWhatsapp, setEditedWhatsapp] = useState(config.whatsapp_numbers?.join(', ') || '');
   const [editedEmails, setEditedEmails] = useState(config.email_addresses?.join(', ') || '');
@@ -53,10 +63,86 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
   const testMutation = useTestNotification();
   const AlertIcon = alertTypeIcons[config.alert_type] || Bell;
 
+  // QA-155: o aviso "Canais ligados sem destino" publica o id do cartao e o canal
+  // pendente. Ao abrir, rola ate o cartao para o operador ver o formulario aberto.
+  useEffect(() => {
+    if (!focoChannel) return;
+    // `scrollIntoView` nao existe no jsdom; guarda para o teste nao quebrar.
+    document
+      .getElementById(`alerta-${config.id}`)
+      ?.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+  }, [focoChannel, config.id]);
+
   // Etapa 191: o formulario nasce do config e nunca era resincronizado (a query
   // fica 1h em cache). Reabre sempre com o que esta na tela, e guarda a versao
   // carregada para a trava de concorrencia.
   const [versaoCarregada, setVersaoCarregada] = useState<string | null>(config.updated_at ?? null);
+  const [confirmarDescarteEdicao, setConfirmarDescarteEdicao] = useState(false);
+
+  // Item 235: fechar (X, Cancelar, Esc, clique fora) com alteracao nao salva
+  // apagava o que o gestor digitou sem avisar. Mesma guarda da criacao.
+  const edicaoInstantanea = useMemo(
+    () => ({
+      template: editedTemplate,
+      whatsapp: editedWhatsapp,
+      sms: editedSms,
+      emails: editedEmails,
+      slack: editedSlack,
+      zappGroups: editedZappGroups,
+      n8nUrl: editedN8nUrl,
+    }),
+    [
+      editedTemplate,
+      editedWhatsapp,
+      editedSms,
+      editedEmails,
+      editedSlack,
+      editedZappGroups,
+      editedN8nUrl,
+    ],
+  );
+  const edicaoCarregada = useMemo(
+    () => ({
+      template: config.message_template || '',
+      whatsapp: config.whatsapp_numbers?.join(', ') || '',
+      sms: config.sms_numbers?.join(', ') || '',
+      emails: config.email_addresses?.join(', ') || '',
+      slack: config.slack_channels?.join(', ') || '',
+      zappGroups: config.zapp_group_jids?.join(', ') || '',
+      n8nUrl: config.n8n_webhook_url || '',
+    }),
+    [config],
+  );
+  const edicaoSuja = useDirtyTracker(edicaoInstantanea, edicaoCarregada);
+  const precisaConfirmarEdicao = isEditing && edicaoSuja;
+
+  const descartarEdicao = () => {
+    setConfirmarDescarteEdicao(false);
+    setIsEditing(false);
+    setEditedTemplate(edicaoCarregada.template);
+    setEditedWhatsapp(edicaoCarregada.whatsapp);
+    setEditedSms(edicaoCarregada.sms);
+    setEditedEmails(edicaoCarregada.emails);
+    setEditedSlack(edicaoCarregada.slack);
+    setEditedZappGroups(edicaoCarregada.zappGroups);
+    setEditedN8nUrl(edicaoCarregada.n8nUrl);
+  };
+
+  const pedirFechamentoEdicao = (abrir: boolean) => {
+    if (abrir) {
+      setIsEditing(true);
+      return;
+    }
+    // Salvando: o proprio fluxo de save fecha; nao reabre a confirmacao.
+    if (updateMutation.isPending) return;
+    if (precisaConfirmarEdicao) {
+      setConfirmarDescarteEdicao(true);
+      return;
+    }
+    setIsEditing(false);
+  };
+
+  useGuardDeSaida(precisaConfirmarEdicao);
   const handleEdit = () => {
     setEditedTemplate(config.message_template || '');
     setEditedWhatsapp(config.whatsapp_numbers?.join(', ') || '');
@@ -293,7 +379,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
               aria-label="Editar configuração"
               className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 group-focus-within:opacity-100 transition-opacity"
             >
-              <Edit className="w-4 h-4" />
+              <Edit aria-hidden="true" className="w-4 h-4" />
             </Button>
             <AlertDialog>
               <AlertDialogTrigger asChild>
@@ -304,7 +390,7 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
                   title="Excluir configuração"
                   className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 group-focus-within:opacity-100 transition-opacity text-destructive hover:text-destructive"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 aria-hidden="true" className="w-4 h-4" />
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
@@ -331,12 +417,12 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
             >
               {config.is_enabled ? (
                 <>
-                  <PowerOff className="w-3.5 h-3.5" />
+                  <PowerOff aria-hidden="true" className="w-3.5 h-3.5" />
                   Desativar
                 </>
               ) : (
                 <>
-                  <Power className="w-3.5 h-3.5" />
+                  <Power aria-hidden="true" className="w-3.5 h-3.5" />
                   Ativar
                 </>
               )}
@@ -362,8 +448,9 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
       </CardContent>
       <EditDialog
         open={isEditing}
-        onOpenChange={setIsEditing}
+        onOpenChange={pedirFechamentoEdicao}
         uid={uid}
+        focoInicial={focoChannel}
         alertType={config.alert_type}
         icon={AlertIcon}
         template={editedTemplate}
@@ -382,6 +469,11 @@ export function AlertConfigCard({ config, index }: { config: AlertConfiguration;
         onN8nUrlChange={setEditedN8nUrl}
         onSave={handleSaveEdit}
         saving={updateMutation.isPending}
+      />
+      <ConfirmarDescarte
+        open={confirmarDescarteEdicao}
+        onOpenChange={setConfirmarDescarteEdicao}
+        onDescartar={descartarEdicao}
       />
     </Card>
   );

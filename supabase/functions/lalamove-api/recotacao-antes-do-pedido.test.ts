@@ -44,10 +44,10 @@ Deno.test("o pedido usa o quotationId recotado, nao o vencido", () => {
 
 Deno.test("preço novo vira 409 QUOTATION_PRICE_CHANGED em vez de cobrar sem aviso", () => {
   const inicio = fonte.indexOf("case 'order': {");
-  const bloco = fonte.slice(inicio, inicio + 3000);
+  const bloco = fonte.slice(inicio, inicio + 4000);
   assert(bloco.includes("QUOTATION_PRICE_CHANGED"), "mudanca de preco precisa parar o pedido");
   assert(bloco.includes("totalFee"), "a tela precisa do valor novo para exibir");
-  assert(/status:\s*409/.test(bloco), "409 sinaliza que nada foi criado e pode repetir");
+  assert(/(?:status:\s*409|,\s*409\s*,)/.test(bloco), "409 sinaliza que nada foi criado e pode repetir");
 });
 
 Deno.test("sem recotacao possivel responde QUOTATION_EXPIRED sem chamar a Lalamove", () => {

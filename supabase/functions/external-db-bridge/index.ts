@@ -1,4 +1,4 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import {
   errorResponse,
   parseJsonBody,
@@ -242,7 +242,9 @@ Deno.serve(async (req) => {
     // nenhum admin real passava e o portão nunca era exercido. `requireRole` é
     // a fonte canônica (claim + `public.user_roles`), a mesma de
     // external-companies.
-    const authCheck = await requireRole(req, ["admin"], corsFor(req));
+    // Item 750: esta edge escreve no banco EXTERNO com a service_role de la
+    // (ignora RLS). Admin sem segundo fator nao pode disparar isso.
+    const authCheck = await requireRole(req, ["admin"], corsFor(req), { requireMfa: true });
     if (authCheck.error) return authCheck.error;
 
     const supabaseLocal = createClient(
@@ -273,29 +275,20 @@ Deno.serve(async (req) => {
       (Deno.env.get("EXTERNAL_DB_ALLOWED_RPCS") ?? "").split(",").filter(Boolean),
     );
     if (payload.table && !ALLOWED_TABLES.has(payload.table)) {
-      return new Response(
-        JSON.stringify({ error: `Table '${payload.table}' not allowed` }),
-        { status: 403, headers: { ...corsFor(req), "Content-Type": "application/json" } },
-      );
+      return jsonResponse({ error: `Table '${payload.table}' not allowed` }, 403, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
     }
     // Sem EXTERNAL_DB_ALLOWED_RPCS a lista é vazia e nada é liberado: antes a
     // condição `size > 0` deixava a bridge chamar QUALQUER função do banco
     // externo (inclusive as que apagam ou recalculam).
     if (payload.rpc_name && !ALLOWED_RPCS.has(payload.rpc_name)) {
-      return new Response(
-        JSON.stringify({ error: `RPC '${payload.rpc_name}' not allowed` }),
-        { status: 403, headers: { ...corsFor(req), "Content-Type": "application/json" } },
-      );
+      return jsonResponse({ error: `RPC '${payload.rpc_name}' not allowed` }, 403, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
     }
 
     // External DB client
     const externalUrl = Deno.env.get("EXTERNAL_SUPABASE_URL");
     const externalKey = Deno.env.get("EXTERNAL_SUPABASE_SERVICE_ROLE_KEY");
     if (!externalUrl || !externalKey) {
-      return new Response(
-        JSON.stringify({ error: "External database not configured" }),
-        { status: 500, headers: { ...corsFor(req), "Content-Type": "application/json" } },
-      );
+      return jsonResponse({ error: "External database not configured" }, 500, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
     }
 
     const externalClient = createClient(externalUrl, externalKey);

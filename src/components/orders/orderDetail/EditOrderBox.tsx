@@ -16,7 +16,7 @@ export function EditOrderBox({ c }: { c: OrderActionsController }) {
   if (!c.showEdit) {
     return (
       <Button variant="outline" size="sm" className="gap-2" onClick={c.openEdit}>
-        <Pencil className="w-4 h-4" />
+        <Pencil aria-hidden="true" className="w-4 h-4" />
         Editar pedido
       </Button>
     );
@@ -26,7 +26,7 @@ export function EditOrderBox({ c }: { c: OrderActionsController }) {
     <div className="space-y-3 rounded-md border border-border/60 bg-muted/30 p-3">
       <div>
         <p className="text-sm font-medium text-foreground flex items-center gap-1.5">
-          <Pencil className="w-4 h-4 text-muted-foreground" /> Editar pedido
+          <Pencil aria-hidden="true" className="w-4 h-4 text-muted-foreground" /> Editar pedido
         </p>
         <p className="text-xs text-muted-foreground">
           A Lalamove aplica a alteração na hora e avisa o motorista. Endereço novo exige
@@ -36,7 +36,7 @@ export function EditOrderBox({ c }: { c: OrderActionsController }) {
 
       {c.editStopsLoading && (
         <p className="text-xs text-muted-foreground flex items-center gap-1.5">
-          <Loader2 className="w-3.5 h-3.5 animate-spin" /> Carregando paradas…
+          <Loader2 aria-hidden="true" className="w-3.5 h-3.5 animate-spin" /> Carregando paradas…
         </p>
       )}
 
@@ -105,7 +105,7 @@ export function EditOrderBox({ c }: { c: OrderActionsController }) {
           }
           disabled={c.editMutation.isPending || !c.editCheck.valid}
         >
-          {c.editMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Confirmar edição'}
+          {c.editMutation.isPending ? <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" /> : 'Confirmar edição'}
         </Button>
       </div>
     </div>

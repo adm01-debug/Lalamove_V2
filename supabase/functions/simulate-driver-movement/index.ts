@@ -1,5 +1,5 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { bearingDeg, replaySteps, type ReplayFixture } from "./replay.ts";
 import {
   errorResponse,
@@ -131,10 +131,7 @@ serve(async (req) => {
       ? (body.fixture ?? null)
       : null;
     if (body.replay && !replayFixture) {
-      return new Response(
-        JSON.stringify({ error: 'replay:true exige `fixture` no corpo (route_curitiba.json)' }),
-        { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
-      );
+      return jsonResponse({ error: 'replay:true exige `fixture` no corpo (route_curitiba.json)' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
     let replayCursor = body.cursor ?? 0;
     const replayBatch = body.steps ?? 1;
@@ -291,22 +288,16 @@ serve(async (req) => {
       console.error('Error checking alerts:', alertError);
     }
 
-    return new Response(
-      JSON.stringify({ 
-        success: true, 
-        updated: updates.length,
-        ...(replayFixture ? { replay: { seq: replayStep?.seq ?? null, next_cursor: replayCursor + (replayStep ? 1 : 0), total_points: replayFixture.points.length } } : {}),
-        message: `Updated ${updates.length} driver positions`
-      }),
-      { headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
+    return jsonResponse({ 
+      success: true, 
+      updated: updates.length,
+      ...(replayFixture ? { replay: { seq: replayStep?.seq ?? null, next_cursor: replayCursor + (replayStep ? 1 : 0), total_points: replayFixture.points.length } } : {}),
+      message: `Updated ${updates.length} driver positions`
+    }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
 
   } catch (error: unknown) {
     console.error('Simulation error:', error);
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-    return new Response(
-      JSON.stringify({ error: errorMessage }),
-      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
+    return jsonResponse({ error: errorMessage }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
   }
 });

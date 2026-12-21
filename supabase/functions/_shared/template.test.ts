@@ -80,3 +80,13 @@ Deno.test("escapeHtml aceita numero, null e undefined", () => {
 Deno.test("escapeHtml nao transforma barra ou acento", () => {
   assertEquals(escapeHtml("Av. São João / 10"), "Av. São João / 10");
 });
+
+Deno.test("renderTemplate: action_link entra no corpo quando o operador usa o link canonico", () => {
+  assertEquals(
+    renderTemplate("Pedido {{order_ref}}: {{action_link}}", {
+      order_ref: "LM-1",
+      action_link: "https://app.test/orders?pedido=o-1",
+    }),
+    "Pedido LM-1: https://app.test/orders?pedido=o-1",
+  );
+});

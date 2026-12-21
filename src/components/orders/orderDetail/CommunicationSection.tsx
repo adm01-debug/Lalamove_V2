@@ -5,6 +5,7 @@ import { useOrderMessages, type OrderMessage } from '@/hooks/useOrderMessages';
 import { mascararTelefone } from './mascararTelefone';
 import { ManualMessageComposer } from './ManualMessageComposer';
 import { aguardandoOperador } from './aguardandoOperador';
+import { formatCurrency } from '@/lib/format';
 
 const ROTULO_CANAL: Record<string, string> = {
   whatsapp: 'WhatsApp',
@@ -38,7 +39,7 @@ const COR_STATUS: Record<string, string> = {
 
 
 function formatarCusto(centavos: number): string {
-  return (centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  return formatCurrency(centavos / 100);
 }
 
 function LinhaMensagem({ mensagem }: { mensagem: OrderMessage }) {
@@ -54,7 +55,7 @@ function LinhaMensagem({ mensagem }: { mensagem: OrderMessage }) {
         }`}
         aria-label={enviada ? 'Mensagem enviada' : 'Mensagem recebida'}
       >
-        {enviada ? <ArrowUpRight className="w-3.5 h-3.5" /> : <ArrowDownLeft className="w-3.5 h-3.5" />}
+        {enviada ? <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5" /> : <ArrowDownLeft aria-hidden="true" className="w-3.5 h-3.5" />}
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -108,7 +109,7 @@ export function CommunicationSection({ order }: { order: Order }) {
     <div className="glass-card p-4 rounded-lg">
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-          <MessageSquare className="w-4 h-4" />
+          <MessageSquare aria-hidden="true" className="w-4 h-4" />
           Comunicação com o motorista
         </h3>
         {esperando && (

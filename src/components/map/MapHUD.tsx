@@ -5,8 +5,11 @@ import { Wifi, Navigation, Shield, Clock, Zap, ExternalLink, Eye, MessageSquare,
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { toast } from 'sonner';
 import { openExternal } from '@/lib/html';
 import { toConversaUrl } from '@/lib/phone';
+import { supabase } from '@/integrations/supabase/client';
+import { logger } from '@/utils/logger';
 import { 
   Tooltip,
   TooltipContent,
@@ -15,10 +18,21 @@ import {
 } from "@/components/ui/tooltip";
 import type { TrackingData } from './hooks/useTrackingData';
 import { formatRouteBadge } from './googleLayers';
+import { montarAlertaManual } from './mapHudAlertaCritico';
 
 /** Acima disso o GPS para de atualizar e o operador precisa saber. */
 const PING_ALERTA_S = 120;
 
+/**
+ * Alerta crítico do HUD — item novo derivado do 734.
+ *
+ * O botão existia desde a "Stage 10" mas não tinha `onClick`: apertar não fazia
+ * nada. O caminho é o mesmo dos outros alertas do sistema — grava em `alerts`
+ * e enfileira a notificação (`send-notification` confere `alert_configurations`
+ * antes de sair), então o alerta aparece no painel e chega em quem a operação
+ * configurou. `alerts` só aceita `alert_type` existente, por isso o tipo do
+ * banco é fixo e o motivo do operador fica em `metadata`.
+ */
 interface MapHUDProps {
   selectedTracking: TrackingData | null;
   offRoute?: boolean;
@@ -75,6 +89,54 @@ export function MapHUD({
     if (link) openExternal(link);
   };
 
+  const dispararAlertaCritico = async () => {
+    const motivo = window.prompt('Motivo do alerta crítico (opcional):') ?? '';
+    const rascunho = montarAlertaManual(selectedTracking, motivo);
+    const { data, error } = await supabase
+      .from('alerts')
+      .insert({
+        type: rascunho.type,
+        severity: rascunho.severity,
+        title: rascunho.title,
+        message: rascunho.message,
+        metadata: rascunho.metadata,
+        driver_id: selectedTracking.driver_id || null,
+        order_id: selectedTracking.order_id || null,
+      })
+      .select('id')
+      .single();
+
+    if (error || !data?.id) {
+      logger.error('Falha ao disparar alerta crítico:', error);
+      toast.error('Não foi possível disparar o alerta crítico.');
+      return;
+    }
+
+    // Sem o job, o alerta existe só no painel; avisa o operador em vez de mentir.
+    const { error: filaErro } = await supabase.rpc('add_job', {
+      p_type: 'notification',
+      p_payload: {
+        alert_id: data.id,
+        type: rascunho.type,
+        severity: rascunho.severity,
+        title: rascunho.title,
+        message: rascunho.message,
+        driver_id: selectedTracking.driver_id || null,
+        order_id: selectedTracking.order_id || null,
+      },
+      p_priority: 9,
+      p_max_attempts: 3,
+      p_dedup_key: `notification:${data.id}`,
+      p_metadata: { source: 'MapHUD' },
+    });
+    if (filaErro) {
+      logger.error('Alerta crítico gravado, mas não enfileirado:', filaErro);
+      toast.warning('Alerta registrado no painel, mas a notificação não saiu.');
+      return;
+    }
+    toast.success('Alerta crítico disparado e notificado.');
+  };
+
   return (
     <AnimatePresence>
       <motion.div
@@ -109,7 +171,7 @@ export function MapHUD({
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button variant="secondary" size="icon" className="h-9 w-full bg-primary/10 hover:bg-primary/20 border-primary/20" onClick={openStreetView} aria-label={t('map.actions.streetView')}>
-                      <Eye className="w-4 h-4 text-primary" />
+                      <Eye aria-hidden="true" className="w-4 h-4 text-primary" />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent><p>Abrir Street View</p></TooltipContent>
@@ -120,7 +182,7 @@ export function MapHUD({
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button variant="secondary" size="icon" className="h-9 w-full bg-success/10 hover:bg-success/20 border-success/20" onClick={sendWhatsApp} aria-label={t('map.actions.whatsapp')}>
-                      <MessageSquare className="w-4 h-4 text-success" />
+                      <MessageSquare aria-hidden="true" className="w-4 h-4 text-success" />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent><p>Enviar WhatsApp</p></TooltipContent>
@@ -130,8 +192,8 @@ export function MapHUD({
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="secondary" size="icon" className="h-9 w-full bg-destructive/10 hover:bg-destructive/20 border-destructive/20" aria-label={t('map.actions.criticalAlert')}>
-                      <AlertTriangle className="w-4 h-4 text-destructive" />
+                    <Button variant="secondary" size="icon" className="h-9 w-full bg-destructive/10 hover:bg-destructive/20 border-destructive/20" onClick={dispararAlertaCritico} aria-label={t('map.actions.criticalAlert')}>
+                      <AlertTriangle aria-hidden="true" className="w-4 h-4 text-destructive" />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent><p>Disparar Alerta Crítico</p></TooltipContent>
@@ -149,7 +211,7 @@ export function MapHUD({
                 <div className="absolute inset-0 bg-destructive/5 animate-pulse" />
                 <div className="flex items-center gap-3 relative z-10">
                   <div className="relative">
-                    <AlertTriangle className="w-5 h-5 text-destructive animate-bounce" />
+                    <AlertTriangle aria-hidden="true" className="w-5 h-5 text-destructive animate-bounce" />
                     <div className="absolute inset-0 bg-destructive blur-sm opacity-20 animate-pulse" />
                   </div>
                   <div className="flex-1">
@@ -168,7 +230,7 @@ export function MapHUD({
                 </div>
                 {offRoute && (
                   <div className="text-xs font-bold text-destructive/80 uppercase tracking-widest pl-8 relative z-10 italic">
-                    Protocolo de segurança ativado
+                    Desvio de rota em andamento
                   </div>
                 )}
               </motion.div>
@@ -190,7 +252,7 @@ export function MapHUD({
                     className="bg-success/20 border border-success/30 rounded-lg p-2.5 flex items-center gap-3"
                   >
                     <div className="w-8 h-8 rounded-full bg-success/30 flex items-center justify-center animate-pulse">
-                      <Shield className="w-4 h-4 text-success" />
+                      <Shield aria-hidden="true" className="w-4 h-4 text-success" />
                     </div>
                     <div>
                       <span className="text-xs font-black text-success uppercase block">Geofence de Entrega</span>
@@ -205,15 +267,15 @@ export function MapHUD({
             <div className="bg-primary/10 border border-primary/20 rounded-lg p-3 flex items-center gap-3 relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-full -mr-8 -mt-8 animate-pulse" />
               <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 border border-primary/30">
-                <Navigation className="w-5 h-5 text-primary" />
+                <Navigation aria-hidden="true" className="w-5 h-5 text-primary" />
               </div>
               <p className="text-xs leading-tight text-foreground/90 font-medium">
                 <span className="font-black text-primary uppercase block mb-0.5">Relatório Guardian AI:</span> 
                 {offRoute 
-                  ? "Anomalia de trajetória detectada. Alerta enviado ao centro de comando."
+                  ? `Anomalia de trajetória detectada. Desvio acima de ${offRouteThreshold} m da rota prevista.`
                   : selectedTracking.is_on_route 
                     ? "Vetor de deslocamento otimizado. Sem anomalias críticas no quadrante atual."
-                    : "Desvio de rota detectado. Protocolo de monitoramento intensivo ativado."}
+                    : "Desvio de rota detectado em relação ao trajeto previsto."}
               </p>
             </div>
 
@@ -221,10 +283,10 @@ export function MapHUD({
             <div className="grid grid-cols-2 gap-3">
               <div className="bg-secondary/40 p-4 rounded-xl border border-white/10 relative overflow-hidden group hover:border-primary/50 transition-colors">
                 <div className="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                  <Zap className="w-16 h-16" />
+                  <Zap aria-hidden="true" className="w-16 h-16" />
                 </div>
                 <div className="flex items-center gap-2 text-muted-foreground mb-1">
-                  <Zap className="w-3.5 h-3.5 text-yellow-500" />
+                  <Zap aria-hidden="true" className="w-3.5 h-3.5 text-yellow-500" />
                   <span className="text-xs font-black tracking-widest uppercase opacity-70">Velocidade</span>
                 </div>
                 <div className="text-3xl font-black italic flex items-baseline gap-1 text-foreground">
@@ -235,10 +297,10 @@ export function MapHUD({
               
               <div className="bg-secondary/40 p-4 rounded-xl border border-white/10 relative overflow-hidden group hover:border-primary/50 transition-colors">
                 <div className="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                  <Clock className="w-16 h-16" />
+                  <Clock aria-hidden="true" className="w-16 h-16" />
                 </div>
                 <div className="flex items-center gap-2 text-muted-foreground mb-1">
-                  <Clock className="w-3.5 h-3.5 text-primary" />
+                  <Clock aria-hidden="true" className="w-3.5 h-3.5 text-primary" />
                   <span className="text-xs font-black tracking-widest uppercase opacity-70">Estimativa</span>
                 </div>
                 <div className="text-3xl font-black italic text-primary flex items-baseline gap-1">
@@ -275,7 +337,7 @@ export function MapHUD({
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold">
                   <div className="flex items-center gap-2 text-muted-foreground">
-                    {pingParado ? <AlertTriangle className="w-3 h-3" /> : <Wifi className="w-3 h-3" />}
+                    {pingParado ? <AlertTriangle aria-hidden="true" className="w-3 h-3" /> : <Wifi aria-hidden="true" className="w-3 h-3" />}
                     <span className="uppercase tracking-tighter">Ultimo sinal de GPS</span>
                   </div>
                   <span className={pingParado ? 'text-destructive' : 'text-success'}>
@@ -293,7 +355,7 @@ export function MapHUD({
               <div className="pt-2 border-t border-white/5">
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
-                    <Shield className={`w-3 h-3 ${riskLevel === 'Baixo' ? 'text-success' : 'text-destructive'}`} />
+                    <Shield aria-hidden="true" className={`w-3 h-3 ${riskLevel === 'Baixo' ? 'text-success' : 'text-destructive'}`} />
                     <span className="text-xs font-bold text-muted-foreground uppercase tracking-tighter">Nível de Risco Contextual</span>
                   </div>
                   <span className={`text-xs font-black ${riskLevel === 'Baixo' ? 'text-success' : 'text-destructive'}`}>
@@ -336,11 +398,11 @@ export function MapHUD({
             {/* Coordinates Footer */}
             <div className="pt-1 flex items-center justify-between">
               <div className="flex items-center gap-1 font-mono text-xs text-muted-foreground bg-black/30 px-2 py-1 rounded border border-white/5">
-                <Navigation className="w-2 h-2" />
+                <Navigation aria-hidden="true" className="w-2 h-2" />
                 {selectedTracking.current_latitude.toFixed(6)}, {selectedTracking.current_longitude.toFixed(6)}
               </div>
-              <Button variant="ghost" size="sm" className="h-6 text-xs font-bold uppercase hover:bg-white/5" onClick={() => openExternal(`https://www.google.com/maps/search/?api=1&query=${selectedTracking.current_latitude},${selectedTracking.current_longitude}`)}>
-                Maps <ExternalLink className="w-2 h-2 ml-1" />
+              <Button variant="ghost" size="sm" className="h-6 text-xs font-bold uppercase hover:bg-foreground/5" onClick={() => openExternal(`https://www.google.com/maps/search/?api=1&query=${selectedTracking.current_latitude},${selectedTracking.current_longitude}`)}>
+                Maps <ExternalLink aria-hidden="true" className="w-2 h-2 ml-1" />
               </Button>
             </div>
           </div>

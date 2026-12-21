@@ -33,8 +33,9 @@ const STATUS_ENVIO = [
 ] as const;
 
 export function NotificationHistoryPage() {
-  const [channelFilter, setChannelFilter] = useSearchParamsState('canal', 'ALL', CANAIS);
-  const [statusFilter, setStatusFilter] = useSearchParamsState('status', 'ALL', STATUS_ENVIO);
+  // Etapa 153: filtro usa replace; so a troca de aba empilha historico.
+  const [channelFilter, setChannelFilter] = useSearchParamsState('canal', 'ALL', CANAIS, { replace: true });
+  const [statusFilter, setStatusFilter] = useSearchParamsState('status', 'ALL', STATUS_ENVIO, { replace: true });
 
   const {
     data: notifications,
@@ -64,7 +65,7 @@ export function NotificationHistoryPage() {
           </p>
         </div>
         <Button variant="outline" onClick={() => refetch()} className="gap-2">
-          <RefreshCw className="w-4 h-4" />
+          <RefreshCw aria-hidden="true" className="w-4 h-4" />
           Atualizar
         </Button>
       </div>
@@ -79,7 +80,7 @@ export function NotificationHistoryPage() {
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Filter className="w-4 h-4 text-muted-foreground" />
+              <Filter aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
               <CardTitle className="text-base">Filtros</CardTitle>
             </div>
             <CardDescription>
@@ -139,12 +140,12 @@ export function NotificationHistoryPage() {
             </div>
           ) : error ? (
             <div className="p-8 text-center">
-              <XCircle className="w-12 h-12 text-destructive mx-auto mb-4" />
+              <XCircle aria-hidden="true" className="w-12 h-12 text-destructive mx-auto mb-4" />
               <p className="text-destructive">Erro ao carregar histórico: {error.message}</p>
             </div>
           ) : notifications?.length === 0 ? (
             <EmptyState
-              icon={<Bell className="w-6 h-6" />}
+              icon={<Bell aria-hidden="true" className="w-6 h-6" />}
               title="Nenhuma notificação encontrada"
               description={
                 channelFilter !== 'ALL' || statusFilter !== 'ALL'

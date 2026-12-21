@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
+import { MOTION_BASE, MOTION_EASE, MOTION_SLOW } from '@/lib/motion';
 import { Minus, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 
 interface SparklineProps {
@@ -85,7 +86,7 @@ export function Sparkline({
           fill={`url(#sparkline-gradient-${color})`}
           initial={animated ? { opacity: 0 } : undefined}
           animate={animated ? { opacity: 1 } : undefined}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: MOTION_SLOW }}
         />
       )}
       
@@ -99,7 +100,7 @@ export function Sparkline({
         strokeLinejoin="round"
         initial={animated ? { pathLength: 0 } : undefined}
         animate={animated ? { pathLength: 1 } : undefined}
-        transition={{ duration: 0.8, ease: "easeOut" }}
+        transition={{ duration: MOTION_SLOW, ease: MOTION_EASE }}
       />
       
       {/* Dots */}
@@ -112,7 +113,7 @@ export function Sparkline({
           fill={color}
           initial={animated ? { scale: 0 } : undefined}
           animate={animated ? { scale: 1 } : undefined}
-          transition={{ delay: index * 0.05, duration: 0.2 }}
+          transition={{ delay: index * 0.05, duration: MOTION_BASE }}
         />
       ))}
       
@@ -226,8 +227,8 @@ export function TrendIndicator({
   const isNegative = percentChange < 0;
   
   // Invert colors for metrics where down is good (e.g., error rate)
-  const colorPositive = invertColors ? 'destructive' : 'success';
-  const colorNegative = invertColors ? 'success' : 'destructive';
+  const colorPositive = invertColors ? 'bg-destructive/15 text-destructive' : 'bg-success/15 text-success';
+  const colorNegative = invertColors ? 'bg-success/15 text-success' : 'bg-destructive/15 text-destructive';
   
   const sizeClasses = {
     xs: 'text-xs px-1 py-0.5 gap-0.5',
@@ -265,9 +266,9 @@ export function TrendIndicator({
       className={cn(
         "inline-flex items-center rounded-full font-semibold",
         sizeClasses[size],
-        isPositive && `bg-${colorPositive}/15 text-${colorPositive}`,
+        isPositive && colorPositive,
         isNeutral && "bg-muted text-muted-foreground",
-        isNegative && `bg-${colorNegative}/15 text-${colorNegative}`,
+        isNegative && colorNegative,
         className
       )}
       role="status"
@@ -275,9 +276,9 @@ export function TrendIndicator({
     >
       {showIcon && (
         <>
-          {isPositive && <ArrowUpRight className={iconSizes[size]} />}
-          {isNeutral && <Minus className={iconSizes[size]} />}
-          {isNegative && <ArrowDownRight className={iconSizes[size]} />}
+          {isPositive && <ArrowUpRight aria-hidden="true" className={iconSizes[size]} />}
+          {isNeutral && <Minus aria-hidden="true" className={iconSizes[size]} />}
+          {isNegative && <ArrowDownRight aria-hidden="true" className={iconSizes[size]} />}
         </>
       )}
       {showValue && (

@@ -1,6 +1,6 @@
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { escapeHtml } from "../_shared/template.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 import { logger } from "../_shared/logger.ts";
 import {
@@ -169,13 +169,7 @@ const handler = async (req: Request): Promise<Response> => {
         .eq("user_id", userId)
         .eq("device_fingerprint", deviceFingerprint);
 
-      return new Response(
-        JSON.stringify({ message: "Device is known", isNewDevice: false }),
-        {
-          status: 200,
-          headers: { "Content-Type": "application/json", ...corsFor(req) },
-        },
-      );
+      return jsonResponse({ message: "Device is known", isNewDevice: false }, 200, { "Content-Type": "application/json", ...corsFor(req) }, resolveContractVersion(req));
     }
 
     logger.log("New device detected, registering and sending alert");
@@ -353,30 +347,18 @@ const handler = async (req: Request): Promise<Response> => {
       },
     });
 
-    return new Response(
-      JSON.stringify({
-        message: emailEnviado
-          ? "New device registered and alert sent"
-          : "New device registered; email alert failed",
-        isNewDevice: true,
-        deviceId: newDevice.id,
-        emailSent: emailEnviado,
-        ...(avisoEmail ? { emailError: avisoEmail } : {}),
-      }),
-      {
-        status: 200,
-        headers: { "Content-Type": "application/json", ...corsFor(req) },
-      },
-    );
+    return jsonResponse({
+      message: emailEnviado
+        ? "New device registered and alert sent"
+        : "New device registered; email alert failed",
+      isNewDevice: true,
+      deviceId: newDevice.id,
+      emailSent: emailEnviado,
+      ...(avisoEmail ? { emailError: avisoEmail } : {}),
+    }, 200, { "Content-Type": "application/json", ...corsFor(req) }, resolveContractVersion(req));
   } catch (error: any) {
     logger.error("Error in new-device-alert function:", error);
-    return new Response(
-      JSON.stringify({ error: "Internal server error" }),
-      {
-        status: 500,
-        headers: { "Content-Type": "application/json", ...corsFor(req) },
-      },
-    );
+    return jsonResponse({ error: "Internal server error" }, 500, { "Content-Type": "application/json", ...corsFor(req) }, resolveContractVersion(req));
   }
 };
 

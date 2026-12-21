@@ -16,7 +16,7 @@ Ler quando mexer em papéis/MFA, aprovações, score de risco, alertas, fila de 
   `/ip-whitelist`, `/rate-limiting`, `/geo-blocking`, `/password-reset-approvals`, `/telemetria`,
   `/risk-rules`, `/webhooks`, `/bitrix24`, `/settings/uapi`, `/settings/lalamove`, `/settings/maps`,
   `/settings/messaging`, `/external-data` e `/lalamove-quota`. A lista viva sai de contar as ocorrencias
-  da forma curta (`requireMFA` ou `requireMFA>`) e descontar as 32 com `requireMFA={false}` —
+  da forma curta (`requireMFA` ou `requireMFA>`) e descontar as 29 com `requireMFA={false}` —
   `grep -c "requireMFA" src/App.tsx` conta as duas formas e engana. Nao crave numero sem conferir.
 
 ## Score de risco do motorista
@@ -65,6 +65,31 @@ duplicados de propósito e travados por `risk.test.ts` nos dois lados: mude os d
   `alert_configurations`): alerta novo sem entrada de configuração nasce sem como ser desligado.
 - `new-device-alert` dispara em login de dispositivo novo — não é alerta de entrega; não misture na mesma
   tabela de operação.
+
+## Links canônicos (deep-link de fora da app)
+
+- Um link de fora (WhatsApp, e-mail, Slack, Bitrix) abre **o item**, não o painel. O contrato é fixo e não
+  pode ser reinventado por tela:
+
+  | Item | Link |
+  | --- | --- |
+  | Pedido | `/orders?pedido=<id>` |
+  | Motorista no mapa | `/live-map?motorista=<id>` |
+  | Aprovação da fila | `/approvals?item=<id>` |
+  | Alerta | `/alerts?alerta=<id>` |
+
+- Fonte única no front: `src/lib/linksCanonicos.ts` (`linkDoPedido`, `linkDoMotorista`, `linkDoItem`,
+  `linkDoAlerta`). A busca global (`useCommandPaletteSearch`) e o painel do dashboard já geram por ele.
+- Na edge, `supabase/functions/_shared/links-canonicos.ts` monta a URL absoluta
+  (`linkCanonicoDaNotificacao`, precedência `item > pedido > motorista > alerta`). O domínio vem do secret
+  `APP_URL`; sem ele, cai no alias de produção `https://lalamove-v2.vercel.app` (`docs/agentes/deploy.md`).
+- `send-notification` coloca o link em `{{action_link}}` (variável de `alert_configurations.message_template`)
+  e o anexa no fim da mensagem quando o template não cita a variável — WhatsApp, grupo, e-mail, Slack
+  (`title_link`) e n8n (`action_url`) saem acionáveis sem reescrever as 22 configurações.
+- Deslogado, o link sobrevive ao login: `resolveRedirectFrom` devolve `pathname + search` guardados pelo
+  `ProtectedRoute`, então o usuário cai no item exato (etapas 15/30 do plano de navegação).
+- `?highlight=<id>` continua aceito (busca antiga e links já enviados); código novo usa o parâmetro do próprio
+  item.
 
 ## Rastreamento, fila de jobs e cache
 

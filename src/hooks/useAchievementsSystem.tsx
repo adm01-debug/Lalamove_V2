@@ -140,13 +140,9 @@ const AchievementsContext = createContext<AchievementsContextValue | null>(null)
 function ConfettiParticle({ index }: { index: number }) {
   const colors = ['hsl(var(--primary))', 'hsl(var(--accent))', 'hsl(var(--success))', 'hsl(var(--warning))', 'hsl(var(--info))'];
   const color = colors[index % colors.length];
-  // eslint-disable-next-line react-hooks/purity
   const randomX = Math.random() * 100;
-  // eslint-disable-next-line react-hooks/purity
   const randomDelay = Math.random() * 0.3;
-  // eslint-disable-next-line react-hooks/purity
   const size = 6 + Math.random() * 8;
-  // eslint-disable-next-line react-hooks/purity
   const rotation = Math.random() * 360;
 
   return (
@@ -158,10 +154,8 @@ function ConfettiParticle({ index }: { index: number }) {
         width: size,
         height: size,
         backgroundColor: color,
-        // eslint-disable-next-line react-hooks/purity
         borderRadius: Math.random() > 0.5 ? '50%' : '2px',
         '--confetti-rotate': `${rotation + 720}deg`,
-        // eslint-disable-next-line react-hooks/purity
         animationDuration: `${2 + Math.random()}s`,
         animationDelay: `${randomDelay}s`,
       } as CSSProperties}
@@ -206,7 +200,7 @@ const AchievementNotification = forwardRef<
         <div className="flex-1">
           <div className="animate-fade-up">
             <div className="flex items-center gap-2 mb-1">
-              <Trophy className="w-4 h-4 text-warning" />
+              <Trophy aria-hidden="true" className="w-4 h-4 text-warning" />
               <span className="text-xs font-medium uppercase tracking-wider text-warning">
                 Conquista Desbloqueada!
               </span>
@@ -415,7 +409,7 @@ export function AchievementPoints({ className }: { className?: string }) {
     <div
       className={`flex items-center gap-2 px-3 py-1.5 rounded-full bg-warning/10 border border-warning/30 animate-scale-in ${className}`}
     >
-      <Trophy className="w-4 h-4 text-warning" />
+      <Trophy aria-hidden="true" className="w-4 h-4 text-warning" />
       <span className="text-sm font-bold text-warning">{totalPoints} pts</span>
       <span className="text-xs text-muted-foreground">
         ({unlockedAchievements.size}/{Object.keys(ACHIEVEMENTS).length})

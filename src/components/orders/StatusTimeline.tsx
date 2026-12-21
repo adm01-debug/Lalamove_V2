@@ -62,18 +62,18 @@ export function StatusTimeline({ orderId, enabled = true }: StatusTimelineProps)
   return (
     <div className="glass-card p-4 rounded-lg">
       <h3 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
-        <History className="w-4 h-4" />
+        <History aria-hidden="true" className="w-4 h-4" />
         Timeline de Status
         {totalDuration && (
           <span className="ml-auto flex items-center gap-1 text-xs font-normal">
-            <Clock className="w-3.5 h-3.5" /> {totalDuration}
+            <Clock aria-hidden="true" className="w-3.5 h-3.5" /> {totalDuration}
           </span>
         )}
       </h3>
 
       {isLoading && (
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Loader2 className="w-3.5 h-3.5 animate-spin" /> Carregando histórico…
+          <Loader2 aria-hidden="true" className="w-3.5 h-3.5 animate-spin" /> Carregando histórico…
         </div>
       )}
 
@@ -123,7 +123,7 @@ export function StatusTimeline({ orderId, enabled = true }: StatusTimelineProps)
 
           {timeline.abortedAs && (
             <p className="mb-3 text-xs text-destructive flex items-center gap-1.5">
-              <AlertTriangle className="w-3.5 h-3.5" />
+              <AlertTriangle aria-hidden="true" className="w-3.5 h-3.5" />
               Fluxo interrompido —{' '}
               {timeline.abortedAs === 'CANCELED'
                 ? 'pedido cancelado'

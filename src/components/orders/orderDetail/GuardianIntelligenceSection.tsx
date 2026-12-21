@@ -1,8 +1,8 @@
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Clock, Phone, Shield, Camera } from 'lucide-react';
+import { Clock, Phone, Shield, Camera, ExternalLink } from 'lucide-react';
 import { toast } from 'sonner';
-import { toConversaUrl } from '@/lib/phone';
+import { toChamadaUrl, toConversaUrl } from '@/lib/phone';
 import type { Order } from './tipos';
 
 /**
@@ -22,6 +22,21 @@ function abrirWhatsAppDoFornecedor(contato: string, pedido?: string | null): voi
   window.open(url, '_blank', 'noopener,noreferrer');
 }
 
+/**
+ * Ligar sai pela central do Hello: fila, gravacao e historico no sistema, em vez
+ * do celular pessoal de quem atende. Aceita fixo (`toChamadaUrl`), que o
+ * WhatsApp recusa — por isso um fornecedor so com fixo ganha o botao de ligar
+ * mesmo sem o de WhatsApp.
+ */
+function abrirChamadaDoFornecedor(contato: string, pedido?: string | null): void {
+  const url = toChamadaUrl(contato, { ref: pedido ?? null });
+  if (!url) {
+    toast.error('Telefone do fornecedor nao e um numero valido — nao da para abrir a central.');
+    return;
+  }
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
 export function GuardianIntelligenceSection({ order }: { order: Order }) {
   return (
     <>
@@ -29,14 +44,14 @@ export function GuardianIntelligenceSection({ order }: { order: Order }) {
       {(order.status === 'ON_GOING' || (order.requiresPod && !order.podReceived)) && (
         <div className="glass-card p-4 rounded-lg border-primary/20 bg-primary/5 animate-in zoom-in-95 duration-300">
           <h3 className="text-sm font-semibold text-primary mb-3 flex items-center gap-2">
-            <Shield className="w-4 h-4" />
+            <Shield aria-hidden="true" className="w-4 h-4" />
             Guardian Intelligence
           </h3>
           <div className="space-y-3">
             {order.status === 'ON_GOING' && (
               <div className="flex items-start gap-3 p-2 rounded bg-background/50 border border-border/50">
                 <div className="p-2 rounded-full bg-warning/20">
-                  <Clock className="w-4 h-4 text-warning" />
+                  <Clock aria-hidden="true" className="w-4 h-4 text-warning" />
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-medium">Monitoramento de Parada</p>
@@ -55,7 +70,7 @@ export function GuardianIntelligenceSection({ order }: { order: Order }) {
             {order.requiresPod && !order.podReceived && (
               <div className="flex items-start gap-3 p-2 rounded bg-background/50 border border-border/50">
                 <div className="p-2 rounded-full bg-destructive/20">
-                  <Camera className="w-4 h-4 text-destructive" />
+                  <Camera aria-hidden="true" className="w-4 h-4 text-destructive" />
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-medium">Falta Prova de Entrega (POD)</p>
@@ -72,17 +87,31 @@ export function GuardianIntelligenceSection({ order }: { order: Order }) {
             {order.supplierContact && (
               <div className="flex items-center justify-between p-2 rounded bg-secondary/20">
                 <div className="flex items-center gap-2">
-                  <Phone className="w-3 h-3 text-muted-foreground" />
+                  <Phone aria-hidden="true" className="w-3 h-3 text-muted-foreground" />
                   <span className="text-xs font-medium">Fornecedor: {order.supplierContact}</span>
                 </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-6 text-xs px-2"
-                  onClick={() => abrirWhatsAppDoFornecedor(order.supplierContact!, order.internalOrderId || order.lalamoveId)}
-                >
-                  Contatar via WhatsApp
-                </Button>
+                <div className="flex items-center gap-1">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-6 text-xs px-2"
+                    onClick={() => abrirChamadaDoFornecedor(order.supplierContact!, order.internalOrderId || order.lalamoveId)}
+                  >
+                    Ligar
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    <span className="sr-only">(abre em nova aba)</span>
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-6 text-xs px-2"
+                    onClick={() => abrirWhatsAppDoFornecedor(order.supplierContact!, order.internalOrderId || order.lalamoveId)}
+                  >
+                    Contatar via WhatsApp
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    <span className="sr-only">(abre em nova aba)</span>
+                  </Button>
+                </div>
               </div>
             )}
           </div>

@@ -1,4 +1,5 @@
 import { BellRing } from 'lucide-react';
+import { TruncateText } from '@/components/ui/truncate-text';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -29,7 +30,7 @@ export function TemplatesTab() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <BellRing className="h-5 w-5" /> Templates ativos
+          <BellRing aria-hidden="true" className="h-5 w-5" /> Templates ativos
         </CardTitle>
         <CardDescription>
           Salvar cria uma nova versão e desativa a anterior — o histórico nunca é sobrescrito.
@@ -55,8 +56,10 @@ export function TemplatesTab() {
                     <Badge variant="outline">{template.channel}</Badge>
                   </TableCell>
                   <TableCell>v{template.version}</TableCell>
-                  <TableCell className="max-w-[380px] truncate text-sm text-muted-foreground">
-                    {template.body}
+                  <TableCell className="max-w-[380px] text-sm text-muted-foreground">
+                    <TruncateText title={template.body} className="block">
+                      {template.body}
+                    </TruncateText>
                   </TableCell>
                   <TableCell className="text-right">
                     <Button size="sm" variant="outline" onClick={() => setEditing(template)}>

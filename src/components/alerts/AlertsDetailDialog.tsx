@@ -96,7 +96,7 @@ export function AlertsDetailDialog({ alert, onClose, onAcknowledge, onDismiss }:
               <Badge variant="secondary">{alert.type}</Badge>
               {alert.acknowledgedAt && (
                 <Badge variant="success" className="gap-1">
-                  <BadgeCheck className="w-3 h-3" />
+                  <BadgeCheck aria-hidden="true" className="w-3 h-3" />
                   Reconhecido
                 </Badge>
               )}
@@ -119,7 +119,7 @@ export function AlertsDetailDialog({ alert, onClose, onAcknowledge, onDismiss }:
                 onClose();
               }}
             >
-              <BadgeCheck className="w-4 h-4 mr-1.5" />
+              <BadgeCheck aria-hidden="true" className="w-4 h-4 mr-1.5" />
               Reconhecer
             </Button>
           )}
@@ -131,7 +131,7 @@ export function AlertsDetailDialog({ alert, onClose, onAcknowledge, onDismiss }:
                 onClose();
               }}
             >
-              <X className="w-4 h-4 mr-1.5" />
+              <X aria-hidden="true" className="w-4 h-4 mr-1.5" />
               Dispensar
             </Button>
           )}

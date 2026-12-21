@@ -1,14 +1,18 @@
 import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { logger } from "../_shared/logger.ts";
-import { resolveContractVersion, parseJsonBody, validateContract, errorResponse } from "../_shared/contract.ts";
+import { comRequestId } from '../_shared/logger.ts';
+import { requestIdFrom } from '../_shared/request-id.ts';
+import { jsonResponse, resolveContractVersion, parseJsonBody, validateContract, errorResponse } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { validateHmacSignature, validateLalamoveV3Signature, classifySignatureFailure } from "./security.ts";
+import { apiKeyConfere, apiKeyEsperada } from "./apiKey.ts";
 import { AGGREGATE_WINDOW_MS, buildAggregatePayload, previousWindowStart, windowStart } from "./signatureAggregate.ts";
-import { normalizeLalamoveV3Payload } from "./normalize.ts";
+import { normalizeLalamoveV3Payload } from "../_shared/lalamove/webhook-payload.ts";
+import { dadosMotoristaDoEvento, veiculoDoEvento } from './assignedDriver.ts';
 // Etapa 186: rate limit, IP confiavel e idempotencia eram privados aqui e
 // nenhum teste os alcancava. Agora vivem em replay.ts (mesmo comportamento).
 import {
@@ -29,14 +33,14 @@ import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { shouldSendNextStop } from "../_shared/messaging/auto-notices.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
-import { driverAutoEvaluationEnabled } from "./featureFlag.ts";
+import { driverAutoEvaluationEnabled, type FeatureFlagReader } from "./featureFlag.ts";
 
 // ── Types ──
 interface WebhookRecord { id: string }
 interface OrderIdRecord { id: string }
 interface OrderStatusRecord { status: string }
 interface OrderDriverRecord { driver_id: string | null; customer_name?: string }
-interface DriverRecord { id: string; name: string; risk_score: number; risk_level: string; total_deliveries: number; status: string }
+interface DriverRecord { id: string; name: string; risk_score: number; risk_level: string; total_deliveries: number; status: string; phone?: string | null; vehicle_type?: string | null; vehicle_plate?: string | null; photo_url?: string | null }
 interface DriverStatsRecord { completed_deliveries: number; total_deliveries: number }
 interface TrackingRecord { id: string; driver_id: string }
 interface AlertRecord { id: string }
@@ -99,7 +103,7 @@ export function validateTimestampFreshness(timestamp: string | null | undefined)
 
 /**
  * AI-B20: identidade do evento que a assinatura v3 cobre — `eventId` no topo do
- * payload (normalize.ts:72 preserva o campo). `null` quando a entrega nao tem
+ * payload (_shared/lalamove/webhook-payload.ts preserva o campo). `null` quando a entrega nao tem
  * `eventId`; nesse caso quem deduplica e o `idempotency_key` do corpo.
  */
 export function eventIdentity(
@@ -216,7 +220,9 @@ async function recordRejectedSignature(
   }
 }
 
-serve(async (req) => {
+serve((req) => {
+  const requestId = requestIdFrom(req);
+  return comRequestId(requestId, async () => {
   const contractRes = contractSchemaResponse(req, "lalamove-webhook");
   if (contractRes) return contractRes;
   if (req.method === "OPTIONS") {
@@ -243,10 +249,7 @@ serve(async (req) => {
   };
   
   if (!rateLimit.allowed) {
-    return new Response(
-      JSON.stringify({ error: "Rate limit exceeded" }),
-      { status: 429, headers: { ...rateLimitHeaders, 'Content-Type': 'application/json', "Retry-After": rateLimit.resetIn.toString() } }
-    );
+    return jsonResponse({ error: "Rate limit exceeded" }, 429, { ...rateLimitHeaders, 'Content-Type': 'application/json', "Retry-After": rateLimit.resetIn.toString() }, resolveContractVersion(req));
   }
 
   try {
@@ -259,10 +262,7 @@ serve(async (req) => {
     // falha com ERR_INVALID_RESPONSE e nenhuma URL pode ser registrada.
     if (!rawBody.trim()) {
       logger.log(`[Webhook] Handshake/ping sem corpo — respondendo 200`);
-      return new Response(
-        JSON.stringify({ ok: true }),
-        { status: 200, headers: { ...rateLimitHeaders, 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse({ ok: true }, 200, { ...rateLimitHeaders, 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // HMAC validation.
@@ -275,6 +275,22 @@ serve(async (req) => {
     const signature = req.headers.get("x-lalamove-signature") || req.headers.get("X-Lalamove-Signature");
     let preParsed: Record<string, unknown> | null = null;
     try { preParsed = JSON.parse(rawBody); } catch { preParsed = null; }
+    // Item 181: a Lalamove manda `apiKey` no topo do payload - e a chave com que
+    // a conta assina. Com a chave configurada, chave de outra conta e recusada
+    // antes da HMAC (secret real: `supabase secrets set LALAMOVE_API_KEY=...`).
+    const chaveRecebida = (preParsed && typeof preParsed === 'object')
+      ? (preParsed as Record<string, unknown>).apiKey
+      : undefined;
+    if (!apiKeyConfere(chaveRecebida, apiKeyEsperada())) {
+      logger.warn("[Webhook] apiKey do payload nao e a chave da conta - recusado");
+      await recordRejectedSignature(supabase, {
+        eventType: classifySignatureFailure(true),
+        reason: "apiKey de outra conta",
+        body: rawBody,
+        signature,
+      });
+      return jsonResponse({ error: "Invalid apiKey" }, 401, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+    }
     // Etapa 048: o proxy llm-wh repassa a requisicao, mas a assinatura v3 foi calculada
     // com o caminho registrado na Lalamove (o do proxy). Ele manda esse caminho em
     // `x-original-path`; so entra na lista se estiver na allowlist — assim um caller
@@ -305,10 +321,7 @@ serve(async (req) => {
         body: rawBody,
         signature,
       });
-      return new Response(
-        JSON.stringify({ error: 'Invalid signature' }),
-        { status: 401, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse({ error: 'Invalid signature' }, 401, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
     
     // Normalizacao v3 -> contrato interno: a Lalamove envia eventType +
@@ -374,10 +387,7 @@ serve(async (req) => {
         processed: true,
         error_message: freshness.reason,
       });
-      return new Response(
-        JSON.stringify({ error: 'Stale webhook payload', reason: freshness.reason }),
-        { status: 409, headers: { ...rateLimitHeaders, 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse({ error: 'Stale webhook payload', reason: freshness.reason }, 409, { ...rateLimitHeaders, 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // Idempotency: dedup by content hash. If the same payload was already stored
@@ -414,10 +424,7 @@ serve(async (req) => {
         raw_payload: { event: eventType, originalWebhookId: (duplicate as WebhookRecord).id, idempotencyPrefix: idempotencyKey.substring(0, 16) },
         processed: true,
       });
-      return new Response(
-        JSON.stringify({ success: true, duplicate: true, webhookId: (duplicate as WebhookRecord).id }),
-        { status: 200, headers: { ...rateLimitHeaders, 'Content-Type': 'application/json' } }
-      );
+      return jsonResponse({ success: true, duplicate: true, webhookId: (duplicate as WebhookRecord).id }, 200, { ...rateLimitHeaders, 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
     // Store webhook event
@@ -622,10 +629,22 @@ serve(async (req) => {
         
         if (lalamoveDriverId) {
           const orderUuid = lalamoveOrderId ? await getOrderUuid(lalamoveOrderId) : null;
-          
+          // Item 552: o tipo de veiculo vem do pedido local (service_type/vehicle_type),
+          // nao de um 'MOTORCYCLE' fixo; placa e foto vem do proprio evento.
+          let pedidoVeiculo: { service_type?: unknown; vehicle_type?: unknown } | null = null;
+          if (orderUuid) {
+            const { data: pedidoRow } = await supabase
+              .from('lalamove_orders')
+              .select('service_type, vehicle_type')
+              .eq('id', orderUuid)
+              .maybeSingle();
+            pedidoVeiculo = (pedidoRow as { service_type?: unknown; vehicle_type?: unknown }) ?? null;
+          }
+          const dadosMotorista = dadosMotoristaDoEvento(driverData as Record<string, unknown>, pedidoVeiculo);
+
           const { data: existing } = await supabase
             .from('drivers')
-            .select('id, name, phone, risk_score, risk_level, total_deliveries, status')
+            .select('id, name, phone, risk_score, risk_level, total_deliveries, status, vehicle_type, vehicle_plate, photo_url')
             .eq('lalamove_id', lalamoveDriverId)
             .maybeSingle();
           
@@ -647,12 +666,25 @@ serve(async (req) => {
             driverId = driver.id;
             logger.log(`[Webhook] Found existing driver: ${driver.name} (ID: ${driverId})`);
             logger.log(`[Webhook] Current stats - Risk: ${driver.risk_score}, Level: ${driver.risk_level}, Deliveries: ${driver.total_deliveries}, Status: ${driver.status}`);
-            if (normalizedDriverPhone && (driver as { phone?: string | null }).phone !== normalizedDriverPhone) {
-              const { error: phoneError } = await supabase
+            const driverPatch: Record<string, unknown> = {};
+            if (normalizedDriverPhone && driver.phone !== normalizedDriverPhone) {
+              driverPatch.phone = normalizedDriverPhone;
+            }
+            if (dadosMotorista.plate && driver.vehicle_plate !== dadosMotorista.plate) {
+              driverPatch.vehicle_plate = dadosMotorista.plate;
+            }
+            if (dadosMotorista.photoUrl && driver.photo_url !== dadosMotorista.photoUrl) {
+              driverPatch.photo_url = dadosMotorista.photoUrl;
+            }
+            if (dadosMotorista.vehicleType && driver.vehicle_type !== dadosMotorista.vehicleType) {
+              driverPatch.vehicle_type = dadosMotorista.vehicleType;
+            }
+            if (Object.keys(driverPatch).length > 0) {
+              const { error: updateError } = await supabase
                 .from('drivers')
-                .update({ phone: normalizedDriverPhone })
+                .update(driverPatch)
                 .eq('id', driverId);
-              if (phoneError) logger.error(`[Webhook] Falha ao atualizar telefone do motorista: ${phoneError.message}`);
+              if (updateError) logger.error(`[Webhook] Falha ao atualizar dados do motorista: ${updateError.message}`);
             }
           } else {
             isNewDriver = true;
@@ -662,7 +694,9 @@ serve(async (req) => {
                 lalamove_id: lalamoveDriverId,
                 name: driverData.driverName || 'Unknown',
                 phone: normalizedDriverPhone,
-                vehicle_type: 'MOTORCYCLE',
+                vehicle_type: dadosMotorista.vehicleType ?? 'MOTORCYCLE',
+                vehicle_plate: dadosMotorista.plate,
+                photo_url: dadosMotorista.photoUrl,
                 status: 'PENDING_APPROVAL',
                 risk_score: 5.0,
                 risk_level: 'HIGH',
@@ -728,7 +762,7 @@ serve(async (req) => {
           // (mesmo default do seed da migration 20260513180430).
           // AI-B19/DT-06: a avaliacao sai pela fila, nao por fetch sincrono —
           // `evaluate-driver` lento fazia a Lalamove reenviar o evento.
-          const avaliaAutomaticamente = await driverAutoEvaluationEnabled(supabase);
+          const avaliaAutomaticamente = await driverAutoEvaluationEnabled(supabase as unknown as FeatureFlagReader);
           if (avaliaAutomaticamente) {
             const { error: evalQueueError } = await supabase.rpc('add_job', {
               p_type: 'evaluation',
@@ -1164,11 +1198,12 @@ serve(async (req) => {
           if (orderUuid) {
             // Etapa 107: o "antes" tem que ser lido antes de gravar o total novo.
             const [{ data: editedOrder }, { data: previousStops }] = await Promise.all([
-              supabase.from('lalamove_orders').select('driver_id,total_cost').eq('id', orderUuid).maybeSingle(),
+              supabase.from('lalamove_orders').select('driver_id,total_cost,scheduled_at').eq('id', orderUuid).maybeSingle(),
               supabase.from('lalamove_stops').select('stop_index,address,contact_name,contact_phone').eq('order_id', orderUuid),
             ]);
             const totalBefore = (editedOrder as { total_cost?: number | null } | null)?.total_cost;
-            const diff = diffOrderEdit(editData as Record<string, unknown>, (previousStops ?? []) as StoredStop[], totalBefore);
+            const scheduledBefore = (editedOrder as { scheduled_at?: string | null } | null)?.scheduled_at;
+            const diff = diffOrderEdit(editData as Record<string, unknown>, (previousStops ?? []) as StoredStop[], totalBefore, scheduledBefore);
 
             if (priceBreakdown?.total !== undefined) {
               const totalNum = Number(priceBreakdown.total);
@@ -1177,6 +1212,14 @@ serve(async (req) => {
                   .update({ total_cost: totalNum, updated_at: new Date().toISOString() })
                   .eq('id', orderUuid);
               }
+            }
+            // M7: horario agendado tambem muda no ORDER_EDITED; gravar para a
+            // proxima edicao comparar com o valor certo.
+            if (diff.scheduledAt) {
+              const { error: scheduleError } = await supabase.from('lalamove_orders')
+                .update({ scheduled_at: diff.scheduledAt, updated_at: new Date().toISOString() })
+                .eq('id', orderUuid);
+              if (scheduleError) logger.warn(`[Webhook] Order ${lalamoveOrderId} scheduled_at not updated: ${scheduleError.message}`);
             }
             // Etapa 130: editar o pedido nao muda o estado.
             const editStatusAtual = await statusAtualDoPedido(lalamoveOrderId);
@@ -1214,6 +1257,8 @@ serve(async (req) => {
           if (!orderUuid) {
             const createData = payload.data || {};
             logger.log(`[Webhook] External ORDER_CREATED ${lalamoveOrderId} — not in our DB, registering minimal record`);
+            const veiculoExterno = veiculoDoEvento(createData as Record<string, unknown>, null);
+            const servicoExterno = veiculoExterno ? String((createData as Record<string, unknown>).serviceType ?? '').trim().toUpperCase() : '';
             await supabase.from('lalamove_orders').insert({
               lalamove_id: lalamoveOrderId,
               status: 'ASSIGNING_DRIVER',
@@ -1221,7 +1266,8 @@ serve(async (req) => {
               delivery_address: (createData as Record<string, unknown>).deliveryAddress as string ?? 'External',
               customer_name: (createData as Record<string, unknown>).customerName as string ?? 'External',
               customer_phone: (createData as Record<string, unknown>).customerPhone as string ?? '',
-              vehicle_type: 'MOTORCYCLE',
+              vehicle_type: veiculoExterno ?? 'MOTORCYCLE',
+              ...(servicoExterno ? { service_type: servicoExterno } : {}),
               quotation_id: (createData as Record<string, unknown>).quotationId as string ?? null,
               share_link: (createData as Record<string, unknown>).shareLink as string ?? null,
               tags: ['external'],
@@ -1292,17 +1338,12 @@ serve(async (req) => {
       .update({ processed: true, processed_at: new Date().toISOString() })
       .eq('id', webhookId);
     
-    return new Response(
-      JSON.stringify({ success: true, webhookId, eventType }),
-      { headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
+    return jsonResponse({ success: true, webhookId, eventType }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     
   } catch (error: unknown) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logger.error("[Webhook] Internal Error:", errorMessage);
-    return new Response(
-      JSON.stringify({ error: 'Internal server error' }),
-      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
+    return jsonResponse({ error: 'Internal server error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
   }
+  });
 });

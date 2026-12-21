@@ -13,7 +13,7 @@ import type {
   LalamoveCityCode,
   LalamoveServiceType,
 } from '@/types/lalamove';
-import { CITY_CODES, SERVICE_TYPES } from '@/types/lalamove';
+import { SERVICE_TYPES } from '@/types/lalamove';
 import { SPECIAL_REQUESTS_BY_SERVICE as SHARED_SPECIAL_REQUESTS_BY_SERVICE } from '../../supabase/functions/_shared/specialRequests';
 
 export interface ServiceSpec {
@@ -171,18 +171,6 @@ export function isServiceType(value: string): value is LalamoveServiceType {
   return (SERVICE_TYPES as readonly string[]).includes(value);
 }
 
-export function isCityCode(value: string): value is LalamoveCityCode {
-  return (CITY_CODES as readonly string[]).includes(value);
-}
-
-export function isServiceAvailableInCity(
-  serviceType: LalamoveServiceType,
-  city: LalamoveCityCode,
-): boolean {
-  const spec = SERVICE_CATALOG[serviceType];
-  return spec.cities === null || spec.cities.includes(city);
-}
-
 /** Dimensões efetivas considerando sobrescritas por cidade (TRUCK330/TRUCK_6H no RIO). */
 export function getServiceDimensions(
   serviceType: LalamoveServiceType,
@@ -230,14 +218,6 @@ export function filterValidSpecialRequests(
 /** `true` quando a API realmente processa `deliveryItemSpecification` para o serviço. */
 export function serviceAcceptsItem(serviceType: LalamoveServiceType): boolean {
   return SERVICE_CATALOG[serviceType].acceptsItem;
-}
-
-export function validateItemWeight(serviceType: LalamoveServiceType, weight: string): string | null {
-  const ranges = ITEM_WEIGHT_RANGES[serviceType];
-  if (!ranges) return `O serviço ${serviceType} ignora a especificação de item.`;
-  return ranges.includes(weight)
-    ? null
-    : `Peso "${weight}" inválido para ${serviceType}. Use: ${ranges.join(', ')}.`;
 }
 
 /**

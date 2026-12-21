@@ -16,8 +16,13 @@ import { cn } from '@/lib/utils';
 
 import { SHORTCUTS, SHORTCUT_CATEGORY_ORDER, type ShortcutEntry } from '@/lib/shortcuts';
 
-export function KeyboardShortcutsHelp() {
-  const [open, setOpen] = useState(false);
+interface KeyboardShortcutsHelpProps {
+  /** Item 491: o `?` e o botao flutuante abrem esta ajuda; o estado mora no AppLayout. */
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+export function KeyboardShortcutsHelp({ open, onOpenChange }: KeyboardShortcutsHelpProps) {
   const [search, setSearch] = useState('');
 
   // Etapa 133: o atalho `?` e tratado num lugar so (AppLayout, que abre o
@@ -45,7 +50,7 @@ export function KeyboardShortcutsHelp() {
       {/* Floating help button */}
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => onOpenChange(true)}
         className={cn(
           "fixed bottom-20 left-4 z-40 p-3 rounded-full",
           "bg-card/80 backdrop-blur-xl border border-border shadow-lg",
@@ -54,14 +59,20 @@ export function KeyboardShortcutsHelp() {
         )}
         title="Atalhos de teclado (?)"
       >
-        <Keyboard className="h-5 w-5 text-muted-foreground" />
+        <Keyboard aria-hidden="true" className="h-5 w-5 text-muted-foreground" />
       </button>
 
-      <Dialog open={open} onOpenChange={setOpen}>
+      <Dialog
+        open={open}
+        onOpenChange={(aberto) => {
+          onOpenChange(aberto);
+          if (!aberto) setSearch('');
+        }}
+      >
         <DialogContent className="max-w-2xl max-h-[80vh] p-0 overflow-hidden">
           <DialogHeader className="p-6 pb-4 border-b">
             <DialogTitle className="flex items-center gap-2">
-              <Keyboard className="h-5 w-5 text-primary" />
+              <Keyboard aria-hidden="true" className="h-5 w-5 text-primary" />
               Atalhos de Teclado
             </DialogTitle>
           </DialogHeader>
@@ -69,7 +80,7 @@ export function KeyboardShortcutsHelp() {
           {/* Search */}
           <div className="px-6 py-3 border-b bg-muted/30">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Buscar atalhos..."
                 value={search}
@@ -83,7 +94,7 @@ export function KeyboardShortcutsHelp() {
                   className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7"
                   onClick={() => setSearch('')}
                 >
-                  <X className="h-3 w-3" />
+                  <X aria-hidden="true" className="h-3 w-3" />
                 </Button>
               )}
             </div>
@@ -127,7 +138,7 @@ export function KeyboardShortcutsHelp() {
 
               {filteredShortcuts.length === 0 && (
                 <div className="text-center py-8 text-muted-foreground">
-                  <Keyboard className="h-8 w-8 mx-auto mb-2 opacity-50" />
+                  <Keyboard aria-hidden="true" className="h-8 w-8 mx-auto mb-2 opacity-50" />
                   <p>Nenhum atalho encontrado</p>
                 </div>
               )}

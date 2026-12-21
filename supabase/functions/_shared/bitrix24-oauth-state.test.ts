@@ -1,4 +1,4 @@
-import { assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
+import { assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import { assinarState, STATE_TTL_MS, verificarState } from "./bitrix24-oauth-state.ts";
 
 const SEGREDO = "segredo-de-teste";
