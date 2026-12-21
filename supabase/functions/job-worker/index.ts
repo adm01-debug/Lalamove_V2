@@ -34,11 +34,11 @@ import { contractSchemaResponse } from "../_shared/describe.ts";
 // Espelha o CHECK de job_queue.type (20261122130100_geo_foundation.sql:271).
 // Tipos sem caso no switch caem no default e queimam as 3 tentativas.
 type JobType =
-  | 'webhook' | 'notification' | 'evaluation' | 'bitrix_sync'
+  | 'webhook' | 'notification' | 'evaluation'
   | 'email' | 'whatsapp' | 'slack'
   | 'lalamove_sync' | 'pod_fetch'
   | 'geo_backfill' | 'route_plan' | 'eta_refresh'
-  | 'message_fallback' | 'bitrix_activity';
+  | 'message_fallback';
 
 interface JobPayload {
   jobId: string;
@@ -171,26 +171,6 @@ async function processEvaluation(supabase: any, payload: any): Promise<any> {
   
   return data;
 }
-
-/**
- * `bitrix_sync` — integracao com o Bitrix24 desligada. O tipo permanece no
- * CHECK de `job_queue` ate a migration de remocao; jobs antigos sao encerrados
- * sem erro para nao retentar contra edges que nao existem mais.
- */
-async function processBitrixSync(_supabase: any, payload: any): Promise<any> {
-  internalLogger('info', 'bitrix_sync ignorado: integracao Bitrix24 desligada', { payload });
-  return { skipped: true, motivo: 'bitrix24_desligado' };
-}
-
-/**
- * `bitrix_activity` — idem: a timeline do pedido vive em
- * `lalamove_status_history` (StatusTimeline), nao em card do Bitrix24.
- */
-async function processBitrixActivity(_supabase: any, payload: any): Promise<any> {
-  internalLogger('info', 'bitrix_activity ignorado: integracao Bitrix24 desligada', { payload });
-  return { skipped: true, motivo: 'bitrix24_desligado' };
-}
-
 
 /** Valores de `public.alert_type` (enum do banco). Canais nao sao tipos de alerta. */
 export const ALERT_TYPES: ReadonlySet<string> = new Set([
@@ -1268,14 +1248,6 @@ async function processJob(jobPayload: JobPayload): Promise<JobResult> {
         
       case 'evaluation':
         result = await processEvaluation(supabase, jobPayload.payload);
-        break;
-        
-      case 'bitrix_sync':
-        result = await processBitrixSync(supabase, jobPayload.payload);
-        break;
-
-      case 'bitrix_activity':
-        result = await processBitrixActivity(supabase, jobPayload.payload);
         break;
         
       case 'email':

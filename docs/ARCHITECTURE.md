@@ -437,8 +437,6 @@ CREATE TABLE lalamove_orders (
   price_amount DECIMAL(10,2),
   price_currency TEXT DEFAULT 'BRL',
   
-  -- Integração
-  bitrix24_deal_id TEXT,
   
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
