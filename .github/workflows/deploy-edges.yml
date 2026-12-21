@@ -140,6 +140,10 @@ jobs:
             elif [ "$code" = "401" ] || [ "$code" = "403" ]; then
               # verify_jwt barrou antes do handler: a function esta no ar
               echo "OK   $fn (HTTP $code - no ar, jwt exigido)"
+            elif [ "$code" = "405" ]; then
+              # handler respondeu e recusou o metodo: edge servidor-a-servidor que so
+              # aceita POST (ex.: eventos-inbox do kit promo-tarefas) esta no ar
+              echo "OK   $fn (HTTP $code - no ar, so aceita POST)"
             else
               echo "FAIL $fn (HTTP $code)"
               failed=1
