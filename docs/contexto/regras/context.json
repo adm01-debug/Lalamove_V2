@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e94772658aea252626371245b338102bf2c98928",
+  "sha": "0d4bb61fc6c7812fc06c4c972e496a7847ac4a38",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-21 17:00 UTC",
-  "files_total": 2227,
-  "code_files": 1956,
-  "code_lines": 272318
+  "generated_at": "2026-12-21 18:06 UTC",
+  "files_total": 2229,
+  "code_files": 1958,
+  "code_lines": 272512
  },
  "version": "1.3.2",
- "facts_hash": "767eaab13ed30555",
+ "facts_hash": "b4d439987d5c90f9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -218,7 +218,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 939,
+   ".ts": 941,
    ".tsx": 498,
    ".sql": 366,
    ".mjs": 144,
@@ -30067,8 +30067,8 @@
   },
   {
    "module": "src/integrations",
-   "files": 22,
-   "lines": 6200,
+   "files": 24,
+   "lines": 6394,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -30077,6 +30077,7 @@
     "types.ts: Json, Database, Tables, TablesInsert, TablesUpdate, Enums",
     "acesso.tables.ts: acesso_t",
     "alerts.tables.ts: alerts_t",
+    "barramento.tables.ts: barramento_t",
     "bitrix24.tables.ts: bitrix24_t",
     "contrato.tables.ts: contrato_t",
     "credenciais.tables.ts: credenciais_t",
@@ -30092,6 +30093,7 @@
     "risco.tables.ts: risco_t",
     "sistema.tables.ts: sistema_t",
     "tracking.tables.ts: tracking_t",
+    "views.barramento.tables.ts: barramento_views_t",
     "views.tables.ts: views_t"
    ],
    "docs": [
@@ -30112,6 +30114,7 @@
     "src/integrations/supabase/types.ts",
     "src/integrations/supabase/types/acesso.tables.ts",
     "src/integrations/supabase/types/alerts.tables.ts",
+    "src/integrations/supabase/types/barramento.tables.ts",
     "src/integrations/supabase/types/bitrix24.tables.ts",
     "src/integrations/supabase/types/contrato.tables.ts",
     "src/integrations/supabase/types/credenciais.tables.ts",
@@ -30127,6 +30130,7 @@
     "src/integrations/supabase/types/risco.tables.ts",
     "src/integrations/supabase/types/sistema.tables.ts",
     "src/integrations/supabase/types/tracking.tables.ts",
+    "src/integrations/supabase/types/views.barramento.tables.ts",
     "src/integrations/supabase/types/views.tables.ts"
    ]
   },
@@ -109912,6 +109916,13 @@
     "notify_zapp_message"
    ]
   },
+  "src/integrations/supabase/types/barramento.tables.ts": {
+   "path": "src/integrations/supabase/types/barramento.tables.ts",
+   "lines": 179,
+   "exports": [
+    "type barramento_t"
+   ]
+  },
   "src/integrations/supabase/types/bitrix24.tables.ts": {
    "path": "src/integrations/supabase/types/bitrix24.tables.ts",
    "lines": 236,
@@ -110022,6 +110033,13 @@
    "lines": 434,
    "exports": [
     "type tracking_t"
+   ]
+  },
+  "src/integrations/supabase/types/views.barramento.tables.ts": {
+   "path": "src/integrations/supabase/types/views.barramento.tables.ts",
+   "lines": 15,
+   "exports": [
+    "type barramento_views_t"
    ]
   },
   "src/integrations/supabase/types/views.tables.ts": {
@@ -131318,10 +131336,20 @@
   }
  },
  "git": {
-  "sha": "e94772658aea252626371245b338102bf2c98928",
+  "sha": "0d4bb61fc6c7812fc06c4c972e496a7847ac4a38",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "0d4bb61",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(tipos): adiciona tipos das tabelas e view do barramento de eventos (#1668)",
+    "files": [
+     "src/integrations/supabase/types/barramento.tables.ts",
+     "src/integrations/supabase/types/views.barramento.tables.ts"
+    ]
+   },
    {
     "sha": "e947726",
     "date": "2026-12-21",
@@ -131996,26 +132024,12 @@
      "docs/auditorias/INVENTARIO_TELEFONES_MOTORISTA_2026-12-19.md",
      "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
     ]
-   },
-   {
-    "sha": "57f3b0f",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "fix(pwa): acorda a aba no Background Sync e remove handler push morto (item 80) (#1624)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "inventario/estado/rotas.json",
-     "public/sw.js",
-     "scripts/lib/service-worker-handlers.test.mjs",
-     "src/hooks/useServiceWorker.ts",
-     "src/pages/ApprovalsPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    17
+    16
    ],
    [
     ".github/workflows/ci.yml",
@@ -132039,10 +132053,6 @@
    ],
    [
     "docs/agentes/mapa-repo.md",
-    2
-   ],
-   [
-    "inventario/estado/rotas.json",
     2
    ],
    [
@@ -132091,6 +132101,10 @@
    ],
    [
     "src/components/ui/dropdown-menu.tsx",
+    2
+   ],
+   [
+    "src/components/ui/select.tsx",
     2
    ]
   ]

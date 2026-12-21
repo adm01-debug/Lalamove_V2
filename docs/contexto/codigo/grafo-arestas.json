@@ -2388,6 +2388,9 @@
   "src/integrations/supabase/types/alerts.tables.ts": [
    "src/integrations/supabase/types.ts"
   ],
+  "src/integrations/supabase/types/barramento.tables.ts": [
+   "src/integrations/supabase/types.ts"
+  ],
   "src/integrations/supabase/types/bitrix24.tables.ts": [
    "src/integrations/supabase/types.ts"
   ],

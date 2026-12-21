@@ -17,7 +17,7 @@
   ],
   "servicos_logica": [
    "src/lib (72)",
-   "src/integrations (22)",
+   "src/integrations (24)",
    "src/services (10)"
   ],
   "testes": [
@@ -51,7 +51,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (79%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (78%)",
+  "servicos": "camelCase (77%)",
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (94%)"
  },
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(tipos): adiciona tipos das tabelas e view do barramento de eventos (#1668)",
    "chore(alertas): remove campos mortos do Bitrix24 dos hooks de alerta (#1666)",
    "feat(bitrix): retira a tela legada do Bitrix24 do front (#1664)",
    "feat(saude): cadastros externos (Singu) substituem Bitrix24 no painel e no gate (#1663)",
-   "feat(alertas): canal Zapp colaborador (DP) substitui tarefa Bitrix24 no despacho (#1662)",
-   "feat(eventos): Lalamove publica corrida.status na malha ao mudar de estado (#1661)"
+   "feat(alertas): canal Zapp colaborador (DP) substitui tarefa Bitrix24 no despacho (#1662)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

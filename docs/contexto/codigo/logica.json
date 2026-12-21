@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 114,
+ "total": 116,
  "por_camada": {
   "i18n": 1,
-  "integrations": 22,
+  "integrations": 24,
   "lib": 72,
   "services": 10,
   "types": 4,
@@ -151,7 +151,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 31,
+   "usado_por": 32,
    "usado_por_modulos": [
     "hooks",
     "integrations/supabase",
@@ -207,6 +207,27 @@
    ],
    "coberto_por_testes": 0,
    "orfao": false
+  },
+  {
+   "arquivo": "src/integrations/supabase/types/barramento.tables.ts",
+   "camada": "integrations",
+   "exports": [
+    "barramento_t"
+   ],
+   "export_default": null,
+   "linhas": 179,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/integrations/supabase/types/bitrix24.tables.ts",
@@ -552,6 +573,27 @@
    ],
    "coberto_por_testes": 0,
    "orfao": false
+  },
+  {
+   "arquivo": "src/integrations/supabase/types/views.barramento.tables.ts",
+   "camada": "integrations",
+   "exports": [
+    "barramento_views_t"
+   ],
+   "export_default": null,
+   "linhas": 15,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/integrations/supabase/types/views.tables.ts",

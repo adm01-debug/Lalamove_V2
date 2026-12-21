@@ -3279,9 +3279,9 @@
   },
   {
    "modulo": "integrations/supabase",
-   "arquivos": 21,
+   "arquivos": 23,
    "testes": 0,
-   "linhas": 6161,
+   "linhas": 6355,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],

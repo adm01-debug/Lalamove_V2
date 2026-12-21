@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "e94772658aea252626371245b338102bf2c98928",
+  "commit": "0d4bb61fc6c7812fc06c4c972e496a7847ac4a38",
   "branch": "main",
-  "data_commit": "2026-12-21T13:17:52-03:00",
+  "data_commit": "2026-12-21T14:36:37-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "0d4bb61",
+    "data": "2026-12-21",
+    "assunto": "fix(tipos): adiciona tipos das tabelas e view do barramento de eventos (#1668)"
+   },
    {
     "sha": "e947726",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "dcbf3e6",
     "data": "2026-12-19",
     "assunto": "chore(docs): fecha evidencia dos itens 178/249/254 e classifica 246/599 no itens.csv (#1634)"
-   },
-   {
-    "sha": "19c5b65",
-    "data": "2026-12-19",
-    "assunto": "docs(mapbox): reescreve estado real, drill e paridade ETA com medicao de 19/12 (#1631)"
    }
   ],
-  "arquivos_mudados_7d": 2304,
+  "arquivos_mudados_7d": 2306,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
@@ -188,12 +188,12 @@
     "mudancas": 38
    },
    {
-    "pasta": "src/pages/__tests__",
-    "mudancas": 33
+    "pasta": "src/integrations/supabase",
+    "mudancas": 34
    },
    {
-    "pasta": "src/integrations/supabase",
-    "mudancas": 32
+    "pasta": "src/pages/__tests__",
+    "mudancas": 33
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2261,
-  "arquivos_codigo": 1589,
-  "linhas_codigo": 234732,
+  "arquivos_total": 2263,
+  "arquivos_codigo": 1591,
+  "linhas_codigo": 234926,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -575,8 +575,8 @@
    "linhas": 119
   },
   "src/integrations": {
-   "arquivos": 22,
-   "linhas": 6200
+   "arquivos": 24,
+   "linhas": 6394
   },
   "src/lib": {
    "arquivos": 134,

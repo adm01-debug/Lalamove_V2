@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `e94772658aea252626371245b338102bf2c98928` (2026-12-21T13:17:52-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `0d4bb61fc6c7812fc06c4c972e496a7847ac4a38` (2026-12-21T14:36:37-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1438), SQL (366), Markdown (157), JavaScript (153), JSON (54), YAML (15), Shell (10), Python (7)
+- linguagens: TypeScript (1440), SQL (366), Markdown (157), JavaScript (153), JSON (54), YAML (15), Shell (10), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2261 |
-| arquivos_codigo | 1589 |
-| linhas_codigo | 234732 |
+| arquivos_total | 2263 |
+| arquivos_codigo | 1591 |
+| linhas_codigo | 234926 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - telas: src/pages (52)
 - componentes: src/components (205), src/pages (127), src/hooks (4)
 - hooks: src/hooks (113), src/components (27), src/pages (4)
-- servicos_logica: src/lib (72), src/integrations (22), src/services (10)
+- servicos_logica: src/lib (72), src/integrations (24), src/services (10)
 - testes: co-localizado (__tests__) (273), supabase/functions/<edge> (181), co-localizado (*.test) (73)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
@@ -66,7 +66,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - rotas: src/App.tsx
 - menu: src/components/layout/AppLayout.tsx, src/components/layout/MobileBottomNav.tsx, src/components/layout/sidebar-config.ts, src/lib/shortcuts.ts, src/routes/route-config.ts
 - docs: docs (42), (raiz) (5), .github (1)
-- nomenclatura: {"componentes":"PascalCase (79%)","hooks":"use + PascalCase","servicos":"camelCase (78%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (94%)"}
+- nomenclatura: {"componentes":"PascalCase (79%)","hooks":"use + PascalCase","servicos":"camelCase (77%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (94%)"}
 - instruções para agentes no repo: .hermes.md, AGENTS.md, CLAUDE.md, docs/agentes/banco.md, docs/agentes/deploy.md, docs/agentes/github-ci.md, docs/agentes/incidentes.md, docs/agentes/lalamove-api.md, docs/agentes/mapa-repo.md, docs/agentes/mensageria.md, docs/agentes/navegacao.md, docs/agentes/pendencias-dono.md
 
 ## Módulos (menu → domínio)
@@ -84,7 +84,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | functions | 0 | 0 | 191 | 0 | 9 | 67 |
 | hooks | 0 | 0 | 116 | 289 | 20 | 57 |
 | hooks/advancedReports | 0 | 0 | 5 | 3 | 1 | 2 |
-| integrations/supabase | 0 | 0 | 21 | 0 | 0 | 0 |
+| integrations/supabase | 0 | 0 | 23 | 0 | 0 | 0 |
 | lib | 0 | 0 | 73 | 12 | 5 | 2 |
 | pages | 45 | 52 | 54 | 272 | 19 | 57 |
 | pages/advancedReports | 0 | 0 | 8 | 5 | 2 | 3 |
@@ -327,8 +327,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15188 nós · 34532 arestas · 1013 comunidades · grafo do commit `e9477265`
-- comunidades maiores: contract.ts (214), icones-lucide.tsx (197), utils.ts (174), cn (161), vitest (152), send-notification/index.ts (150), App.tsx (139), Sidebar.tsx (136), react (127), EvaluationsPage.tsx (127), ref_node_fs (123), ref_node_url (121)
+- 15192 nós · 34536 arestas · 1011 comunidades · grafo do commit `0d4bb61f`
+- comunidades maiores: cn (273), vitest (206), card.tsx (201), contract.ts (198), icones-lucide.tsx (197), button.tsx (163), 4. Componentes, hooks, libs e estado — **revisado** (152), @tanstack/react-query (143), send-notification/index.ts (129), AppLayout (119), ref_node_fs (119), schemas.ts (116)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -439,6 +439,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-21 `0d4bb61` fix(tipos): adiciona tipos das tabelas e view do barramento de eventos (#1668)
 - 2026-12-21 `e947726` chore(alertas): remove campos mortos do Bitrix24 dos hooks de alerta (#1666)
 - 2026-12-21 `d7c0eef` feat(bitrix): retira a tela legada do Bitrix24 do front (#1664)
 - 2026-12-21 `b245460` feat(saude): cadastros externos (Singu) substituem Bitrix24 no painel e no gate (#1663)
@@ -453,7 +454,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-19 `4efa9f0` fix(e2e): novo pedido percorre os 4 passos do wizard antes de cotar (#1654)
 - 2026-12-19 `ff322b5` fix(edge): usa WebCrypto nativo no webhook em vez do std/crypto com wasm (#1653)
 - 2026-12-19 `00f6208` fix(a11y): marca icone decorativo do lucide com aria-hidden (item 218) (#1650)
-- 2026-12-19 `c1f6fe9` feat(zapp): envia localizacao, contato e escolha e le mensagem e saude no canal (itens 518/529/530/690/534) (#1649)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

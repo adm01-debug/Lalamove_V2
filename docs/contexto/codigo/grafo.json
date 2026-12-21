@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 957,
- "arestas": 3476,
+ "nos": 959,
+ "arestas": 3477,
  "hubs": [
   {
    "arquivo": "src/lib/icones-lucide.tsx",
@@ -81,11 +81,11 @@
    "importado_por": 33
   },
   {
-   "arquivo": "src/hooks/usePermissions.ts",
-   "importado_por": 31
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 32
   },
   {
-   "arquivo": "src/integrations/supabase/types.ts",
+   "arquivo": "src/hooks/usePermissions.ts",
    "importado_por": 31
   },
   {
