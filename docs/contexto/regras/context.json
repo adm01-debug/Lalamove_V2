@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c8eb46a5ad75ceb0b137b618b10edad44e9b43f3",
+  "sha": "e4073e49debdfb154e56b42c7a50e11ee7df47d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-21 21:26 UTC",
+  "generated_at": "2026-12-21 22:30 UTC",
   "files_total": 2208,
   "code_files": 1937,
   "code_lines": 268462
@@ -129131,10 +129131,19 @@
   }
  },
  "git": {
-  "sha": "c8eb46a5ad75ceb0b137b618b10edad44e9b43f3",
+  "sha": "e4073e49debdfb154e56b42c7a50e11ee7df47d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "e4073e4",
+    "date": "2026-12-21",
+    "author": "github-actions[bot]",
+    "subject": "chore: sincroniza o ledger de migrations de producao (#1671)",
+    "files": [
+     "supabase/migrations-ledger.txt"
+    ]
+   },
    {
     "sha": "c8eb46a",
     "date": "2026-12-21",
@@ -129876,25 +129885,20 @@
      "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
      "e2e/multiaba.e2e.ts"
     ]
-   },
-   {
-    "sha": "6a495cf",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "docs(item 32): fecha tombstones de migrations com evidencia local e do ledger (#1627)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    14
+    13
    ],
    [
     "src/hooks/useAlertConfigurations.ts",
     5
+   ],
+   [
+    "supabase/migrations-ledger.txt",
+    4
    ],
    [
     "docs/ci/MATRIZ_EDGE_TABELA.md",
@@ -129918,10 +129922,6 @@
    ],
    [
     "src/pages/alert-configurations/AlertConfigCard.test.tsx",
-    3
-   ],
-   [
-    "supabase/migrations-ledger.txt",
     3
    ],
    [

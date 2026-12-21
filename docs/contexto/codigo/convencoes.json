@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "chore: sincroniza o ledger de migrations de producao (#1671)",
    "fix(tipos): restaura tipos das tabelas de arquivo do Bitrix e limpa hook de alertas (#1669)",
    "chore(bitrix): limpa o schema do Bitrix24 em producao (tabelas, colunas, triggers, CHECKs) (#1667)",
    "fix(tipos): adiciona tipos das tabelas e view do barramento de eventos (#1668)",
-   "chore(alertas): remove campos mortos do Bitrix24 dos hooks de alerta (#1666)",
-   "feat(bitrix): retira a tela legada do Bitrix24 do front (#1664)"
+   "chore(alertas): remove campos mortos do Bitrix24 dos hooks de alerta (#1666)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
