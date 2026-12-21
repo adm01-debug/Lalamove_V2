@@ -51,18 +51,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-21 06:26:00 | succeeded | 0.02 | 1 row |
-| 2026-12-21 06:21:00 | succeeded | 0.01 | 1 row |
-| 2026-12-21 06:16:00 | succeeded | 0.04 | 1 row |
+| 2026-12-21 17:01:00 | succeeded | 0.10 | 1 row |
+| 2026-12-21 16:56:00 | succeeded | 0.04 | 1 row |
+| 2026-12-21 16:51:00 | succeeded | 0.02 | 1 row |
 
 
 ## 26 · refresh-cache-views
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-21 06:03:00 | succeeded | 0.23 | 3 rows |
-| 2026-12-21 05:03:00 | succeeded | 0.22 | 3 rows |
-| 2026-12-21 04:03:00 | succeeded | 0.24 | 3 rows |
+| 2026-12-21 17:03:00 | succeeded | 0.26 | 3 rows |
+| 2026-12-21 16:03:00 | succeeded | 0.27 | 3 rows |
+| 2026-12-21 15:03:00 | succeeded | 0.33 | 3 rows |
 
 
 ## 30 · notification_messages_scrub_bodies
@@ -78,36 +78,36 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-21 12:00:00 | succeeded | 0.07 | 1 row |
 | 2026-12-21 06:00:00 | succeeded | 0.06 | 1 row |
 | 2026-12-21 00:00:00 | succeeded | 0.05 | 1 row |
-| 2026-12-20 18:00:00 | succeeded | 0.06 | 1 row |
 
 
 ## 42 · check-driver-alerts
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-21 06:28:00 | succeeded | 0.04 | 1 row |
-| 2026-12-21 06:26:00 | succeeded | 0.02 | 1 row |
-| 2026-12-21 06:24:00 | succeeded | 0.06 | 1 row |
+| 2026-12-21 17:04:00 | succeeded | 0.02 | 1 row |
+| 2026-12-21 17:02:00 | succeeded | 0.03 | 1 row |
+| 2026-12-21 17:00:00 | succeeded | 0.04 | 1 row |
 
 
 ## 43 · escalate-unacknowledged-alerts
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-21 06:25:00 | succeeded | 0.02 | 1 row |
-| 2026-12-21 06:20:00 | succeeded | 0.04 | 1 row |
-| 2026-12-21 06:15:00 | succeeded | 0.03 | 1 row |
+| 2026-12-21 17:05:00 | succeeded | 0.02 | 1 row |
+| 2026-12-21 17:00:00 | succeeded | 0.03 | 1 row |
+| 2026-12-21 16:55:00 | succeeded | 0.03 | 1 row |
 
 
 ## 44 · lalamove_uapi_token_refresh_hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-21 06:17:00 | succeeded | 0.01 | 1 row |
-| 2026-12-21 05:17:00 | succeeded | 0.02 | 1 row |
-| 2026-12-21 04:17:00 | succeeded | 0.02 | 1 row |
+| 2026-12-21 16:17:00 | succeeded | 0.01 | 1 row |
+| 2026-12-21 15:17:00 | succeeded | 0.04 | 1 row |
+| 2026-12-21 14:17:00 | succeeded | 0.02 | 1 row |
 
 
 ## 50 · cleanup_processing_logs_daily
@@ -123,27 +123,27 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-21 06:05:00 | succeeded | 0.06 | 1 row |
-| 2026-12-21 05:05:00 | succeeded | 0.06 | 1 row |
-| 2026-12-21 04:05:00 | succeeded | 0.02 | 1 row |
+| 2026-12-21 17:05:00 | succeeded | 0.04 | 1 row |
+| 2026-12-21 16:05:00 | succeeded | 0.02 | 1 row |
+| 2026-12-21 15:05:00 | succeeded | 0.03 | 1 row |
 
 
 ## 53 · process-job-queue
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-21 06:28:00 | succeeded | 0.07 | 1 row |
-| 2026-12-21 06:27:00 | succeeded | 0.02 | 1 row |
-| 2026-12-21 06:26:00 | succeeded | 0.03 | 1 row |
+| 2026-12-21 17:05:00 | succeeded | 0.04 | 1 row |
+| 2026-12-21 17:04:00 | succeeded | 0.03 | 1 row |
+| 2026-12-21 17:03:00 | succeeded | 0.03 | 1 row |
 
 
 ## 54 · singu-sync-espelho
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-21 06:05:00 | succeeded | 0.07 | 1 row |
-| 2026-12-21 05:05:00 | succeeded | 0.06 | 1 row |
-| 2026-12-21 04:05:00 | succeeded | 0.03 | 1 row |
+| 2026-12-21 17:05:00 | succeeded | 0.03 | 1 row |
+| 2026-12-21 16:05:00 | succeeded | 0.01 | 1 row |
+| 2026-12-21 15:05:00 | succeeded | 0.03 | 1 row |
 
 
 ## 55 · dp-sync-espelho
@@ -168,27 +168,27 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-21 06:20:00 | succeeded | 0.07 | 1 row |
-| 2026-12-21 06:10:00 | succeeded | 0.08 | 1 row |
-| 2026-12-21 06:00:00 | succeeded | 0.07 | 1 row |
+| 2026-12-21 17:00:00 | succeeded | 0.07 | 1 row |
+| 2026-12-21 16:50:00 | succeeded | 0.08 | 1 row |
+| 2026-12-21 16:40:00 | succeeded | 0.05 | 1 row |
 
 
 ## 60 · lalamove-stale-order-monitor
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-21 06:26:00 | succeeded | 0.05 | 1 row |
-| 2026-12-21 06:16:00 | succeeded | 0.04 | 1 row |
-| 2026-12-21 06:06:00 | succeeded | 0.17 | 1 row |
+| 2026-12-21 16:56:00 | succeeded | 0.06 | 1 row |
+| 2026-12-21 16:46:00 | succeeded | 0.03 | 1 row |
+| 2026-12-21 16:36:00 | succeeded | 0.04 | 1 row |
 
 
 ## 61 · bitrix24-process-queue-drain
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-21 06:25:00 | succeeded | 0.02 | 0 rows |
-| 2026-12-21 06:20:00 | succeeded | 0.02 | 0 rows |
-| 2026-12-21 06:15:00 | succeeded | 0.02 | 0 rows |
+| 2026-12-21 17:05:00 | succeeded | 0.03 | 0 rows |
+| 2026-12-21 17:00:00 | succeeded | 0.01 | 0 rows |
+| 2026-12-21 16:55:00 | succeeded | 0.01 | 0 rows |
 
 
 ## 66 · cleanup_observability_logs_daily
@@ -227,9 +227,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-21 06:25:00 | succeeded | 0.03 | 1 row |
-| 2026-12-21 06:20:00 | succeeded | 0.04 | 1 row |
-| 2026-12-21 06:15:00 | succeeded | 0.02 | 1 row |
+| 2026-12-21 17:05:00 | succeeded | 0.02 | 1 row |
+| 2026-12-21 17:00:00 | succeeded | 0.01 | 1 row |
+| 2026-12-21 16:55:00 | succeeded | 0.03 | 1 row |
 
 
 ## 77 · limpar_desafios_de_passkey_vencidos

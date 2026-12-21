@@ -25470,11 +25470,15 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/_shared/corridaEventos.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261220013000_barramento_kit_eventos.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.eventos_republicar_sem_destino"
