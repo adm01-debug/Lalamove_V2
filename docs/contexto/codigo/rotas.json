@@ -253,7 +253,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 170
+   "arquivos_puxados": 169
   },
   {
    "caminho": "/*",
@@ -291,7 +291,7 @@
     "manager",
     "operator"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 28
   },
   {
    "caminho": "/alert-configurations",
@@ -352,7 +352,7 @@
    "papeis": [
     "heading"
    ],
-   "arquivos_puxados": 53
+   "arquivos_puxados": 52
   },
   {
    "caminho": "/alerts",
@@ -448,7 +448,7 @@
     "radio",
     "status"
    ],
-   "arquivos_puxados": 89
+   "arquivos_puxados": 88
   },
   {
    "caminho": "/analytics",
@@ -491,7 +491,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 37
   },
   {
    "caminho": "/approvals",
@@ -591,7 +591,7 @@
     "heading",
     "status"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 86
   },
   {
    "caminho": "/auth",
@@ -647,7 +647,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 39
   },
   {
    "caminho": "/cache-monitoring",
@@ -731,7 +731,7 @@
     "alert",
     "manager"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 42
   },
   {
    "caminho": "/cache-status",
@@ -808,7 +808,7 @@
     "button",
     "heading"
    ],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 49
   },
   {
    "caminho": "/dashboard",
@@ -875,7 +875,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 33
   },
   {
    "caminho": "/drivers",
@@ -1005,7 +1005,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 99
+   "arquivos_puxados": 98
   },
   {
    "caminho": "/error-monitoring",
@@ -1066,7 +1066,7 @@
     "heading",
     "manager"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 41
   },
   {
    "caminho": "/evaluations",
@@ -1123,7 +1123,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 45
   },
   {
    "caminho": "/external-data",
@@ -1170,7 +1170,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 37
   },
   {
    "caminho": "/forgot-password",
@@ -1202,7 +1202,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 27
   },
   {
    "caminho": "/geo-blocking",
@@ -1246,7 +1246,7 @@
    "papeis": [
     "heading"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 35
   },
   {
    "caminho": "/heatmap",
@@ -1300,7 +1300,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 44
   },
   {
    "caminho": "/incidents",
@@ -1394,7 +1394,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 63
+   "arquivos_puxados": 62
   },
   {
    "caminho": "/ip-whitelist",
@@ -1463,7 +1463,7 @@
     "heading",
     "manager"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 60
   },
   {
    "caminho": "/job-queue",
@@ -1511,7 +1511,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 35
   },
   {
    "caminho": "/lalamove-operacoes",
@@ -1591,7 +1591,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 59
+   "arquivos_puxados": 58
   },
   {
    "caminho": "/lalamove-quota",
@@ -1626,7 +1626,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 29
   },
   {
    "caminho": "/live-map",
@@ -1749,7 +1749,7 @@
     "radiogroup",
     "status"
    ],
-   "arquivos_puxados": 90
+   "arquivos_puxados": 89
   },
   {
    "caminho": "/map",
@@ -1854,7 +1854,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 49
   },
   {
    "caminho": "/metrics",
@@ -1905,7 +1905,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 43
   },
   {
    "caminho": "/mfa-enroll",
@@ -1949,7 +1949,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 34
   },
   {
    "caminho": "/mfa-verify",
@@ -1993,7 +1993,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 34
   },
   {
    "caminho": "/notification-history",
@@ -2051,7 +2051,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 42
   },
   {
    "caminho": "/orders",
@@ -2295,7 +2295,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 196
+   "arquivos_puxados": 195
   },
   {
    "caminho": "/password-reset-approvals",
@@ -2340,7 +2340,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 37
   },
   {
    "caminho": "/performance",
@@ -2378,7 +2378,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 33
   },
   {
    "caminho": "/permissions",
@@ -2437,7 +2437,7 @@
     "manager",
     "operator"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 48
   },
   {
    "caminho": "/preferences",
@@ -2498,7 +2498,7 @@
    "papeis": [
     "radio"
    ],
-   "arquivos_puxados": 62
+   "arquivos_puxados": 61
   },
   {
    "caminho": "/profile",
@@ -2562,7 +2562,7 @@
     "heading",
     "manager"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 45
   },
   {
    "caminho": "/rate-limiting",
@@ -2626,7 +2626,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 49
   },
   {
    "caminho": "/reports",
@@ -2671,7 +2671,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 40
   },
   {
    "caminho": "/reports/advanced",
@@ -2731,7 +2731,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 62
+   "arquivos_puxados": 61
   },
   {
    "caminho": "/reset-password",
@@ -2764,7 +2764,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 28
   },
   {
    "caminho": "/risk-rules",
@@ -2823,7 +2823,7 @@
     "heading",
     "status"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 38
   },
   {
    "caminho": "/roles",
@@ -2890,7 +2890,7 @@
     "manager",
     "viewer"
    ],
-   "arquivos_puxados": 53
+   "arquivos_puxados": 52
   },
   {
    "caminho": "/security",
@@ -2968,7 +2968,7 @@
     "heading",
     "manager"
    ],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 49
   },
   {
    "caminho": "/settings",
@@ -3011,7 +3011,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 47
   },
   {
    "caminho": "/settings/lalamove",
@@ -3081,7 +3081,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 47
   },
   {
    "caminho": "/settings/maps",
@@ -3178,7 +3178,7 @@
     "heading",
     "manager"
    ],
-   "arquivos_puxados": 52
+   "arquivos_puxados": 51
   },
   {
    "caminho": "/settings/messaging",
@@ -3266,7 +3266,7 @@
     "alert",
     "group"
    ],
-   "arquivos_puxados": 53
+   "arquivos_puxados": 52
   },
   {
    "caminho": "/settings/uapi",
@@ -3348,7 +3348,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 47
   },
   {
    "caminho": "/sla",
@@ -3406,7 +3406,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 38
   },
   {
    "caminho": "/slo",
@@ -3444,7 +3444,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 35
   },
   {
    "caminho": "/system-health",
@@ -3478,7 +3478,6 @@
     "useSystemHealthExpanded"
    ],
    "tabelas": [
-    "bitrix24_sync",
     "cache_status",
     "drivers",
     "lalamove_orders",
@@ -3498,7 +3497,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 36
   },
   {
    "caminho": "/system-health-expanded",
@@ -3580,7 +3579,7 @@
     "alert",
     "heading"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 40
   },
   {
    "caminho": "/unauthorized",
@@ -3684,7 +3683,7 @@
     "heading",
     "manager"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 48
   }
  ],
  "layouts": [
@@ -4311,7 +4310,6 @@
     "alerts",
     "alerts_sent",
     "auth_logs",
-    "bitrix24_sync",
     "blocked_ips",
     "cache_refresh_log",
     "cache_status",
@@ -4441,7 +4439,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 627
+   "arquivos_puxados": 626
   }
  ],
  "menu": [

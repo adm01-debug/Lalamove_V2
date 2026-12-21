@@ -17,12 +17,12 @@
   ],
   "servicos_logica": [
    "src/lib (72)",
-   "src/integrations (24)",
+   "src/integrations (23)",
    "src/services (10)"
   ],
   "testes": [
    "co-localizado (__tests__) (273)",
-   "supabase/functions/<edge> (181)",
+   "supabase/functions/<edge> (173)",
    "co-localizado (*.test) (73)"
   ],
   "edge_functions": "supabase/functions",
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "chore(bitrix): limpa o schema do Bitrix24 em producao (tabelas, colunas, triggers, CHECKs) (#1667)",
    "fix(tipos): adiciona tipos das tabelas e view do barramento de eventos (#1668)",
    "chore(alertas): remove campos mortos do Bitrix24 dos hooks de alerta (#1666)",
    "feat(bitrix): retira a tela legada do Bitrix24 do front (#1664)",
-   "feat(saude): cadastros externos (Singu) substituem Bitrix24 no painel e no gate (#1663)",
-   "feat(alertas): canal Zapp colaborador (DP) substitui tarefa Bitrix24 no despacho (#1662)"
+   "feat(saude): cadastros externos (Singu) substituem Bitrix24 no painel e no gate (#1663)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

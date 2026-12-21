@@ -2089,7 +2089,7 @@
     "useQueueStatistics",
     "useRetryJob"
    ],
-   "linhas": 296,
+   "linhas": 294,
    "dominio": "hooks",
    "tabelas": [
     "job_queue"

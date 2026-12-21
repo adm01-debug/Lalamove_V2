@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "0d4bb61fc6c7812fc06c4c972e496a7847ac4a38",
+  "commit": "f176f862ef7018b3592dc05940e38cfe787ae18f",
   "branch": "main",
-  "data_commit": "2026-12-21T14:36:37-03:00",
+  "data_commit": "2026-12-21T15:35:29-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "f176f86",
+    "data": "2026-12-21",
+    "assunto": "chore(bitrix): limpa o schema do Bitrix24 em producao (tabelas, colunas, triggers, CHECKs) (#1667)"
+   },
    {
     "sha": "0d4bb61",
     "data": "2026-12-21",
@@ -126,26 +131,21 @@
     "sha": "0688359",
     "data": "2026-12-19",
     "assunto": "chore(docs): registra preco oficial Mapbox e PR #1635 no item 50 do itens.csv (#1636)"
-   },
-   {
-    "sha": "dcbf3e6",
-    "data": "2026-12-19",
-    "assunto": "chore(docs): fecha evidencia dos itens 178/249/254 e classifica 246/599 no itens.csv (#1634)"
    }
   ],
-  "arquivos_mudados_7d": 2306,
+  "arquivos_mudados_7d": 2307,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
     "mudancas": 199
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 189
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 196
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 180
+    "pasta": "src/components/ui",
+    "mudancas": 189
    },
    {
     "pasta": "src/components/layout",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 144
+    "mudancas": 145
    },
    {
     "pasta": "src/components/map",
@@ -185,11 +185,11 @@
    },
    {
     "pasta": "inventario/estado/rotas.json",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 34
+    "mudancas": 39
    },
    {
     "pasta": "src/pages/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -222,6 +222,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/components/layout/Header.tsx",
     "mudancas": 12
    },
@@ -232,10 +236,6 @@
    {
     "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
     "mudancas": 12
-   },
-   {
-    "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 11
    },
    {
     "arquivo": "src/routes/route-config.ts",
@@ -250,15 +250,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 10
+   },
+   {
     "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 9
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 9
    },
    {
@@ -278,6 +278,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/contracts/schemas.generated.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/hooks/useCommandPaletteSearch.ts",
     "mudancas": 7
    },
@@ -286,16 +290,12 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/evaluate-driver/index.ts",
+    "arquivo": "supabase/functions/_shared/schemas.ts",
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/ui/back-button.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/contracts/schemas.generated.ts",
-    "mudancas": 6
+    "arquivo": "supabase/functions/evaluate-driver/index.ts",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2263,
-  "arquivos_codigo": 1591,
-  "linhas_codigo": 234926,
+  "arquivos_total": 2242,
+  "arquivos_codigo": 1569,
+  "linhas_codigo": 230516,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -320,11 +320,11 @@
   "modulos": 56,
   "componentes": 338,
   "hooks": 146,
-  "edge_functions": 40,
-  "tabelas": 106,
-  "migrations": 341,
+  "edge_functions": 35,
+  "tabelas": 102,
+  "migrations": 342,
   "cron_jobs": 37,
-  "testes": 642,
+  "testes": 634,
   "workflows": 10,
   "scripts": 131,
   "docs_md": 157
@@ -348,7 +348,7 @@
   },
   "e2e/confirmacoes-destrivas.e2e.ts": {
    "arquivos": 1,
-   "linhas": 232
+   "linhas": 230
   },
   "e2e/deep-link-aba-nova.e2e.ts": {
    "arquivos": 1,
@@ -496,7 +496,7 @@
   },
   "scripts/ci": {
    "arquivos": 83,
-   "linhas": 14319
+   "linhas": 14317
   },
   "scripts/contratos": {
    "arquivos": 2,
@@ -564,7 +564,7 @@
   },
   "src/contracts": {
    "arquivos": 3,
-   "linhas": 1392
+   "linhas": 1310
   },
   "src/hooks": {
    "arquivos": 218,
@@ -575,12 +575,12 @@
    "linhas": 119
   },
   "src/integrations": {
-   "arquivos": 24,
-   "linhas": 6394
+   "arquivos": 23,
+   "linhas": 6142
   },
   "src/lib": {
    "arquivos": 134,
-   "linhas": 10969
+   "linhas": 10971
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -588,7 +588,7 @@
   },
   "src/pages": {
    "arquivos": 184,
-   "linhas": 33179
+   "linhas": 33177
   },
   "src/routes": {
    "arquivos": 8,
@@ -611,8 +611,8 @@
    "linhas": 816
   },
   "supabase/functions": {
-   "arquivos": 374,
-   "linhas": 62042
+   "arquivos": 353,
+   "linhas": 57970
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -638,7 +638,7 @@
   },
   {
    "arquivo": "supabase/functions/job-worker/index.ts",
-   "linhas": 1540
+   "linhas": 1449
   },
   {
    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
@@ -646,11 +646,11 @@
   },
   {
    "arquivo": "src/contracts/schemas.generated.ts",
-   "linhas": 1260
+   "linhas": 1178
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
-   "linhas": 1257
+   "linhas": 1175
   },
   {
    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
@@ -705,14 +705,6 @@
    "linhas": 552
   },
   {
-   "arquivo": "supabase/functions/bitrix24-spa-sync/index.ts",
-   "linhas": 541
-  },
-  {
-   "arquivo": "supabase/functions/bitrix24-sync/index.ts",
-   "linhas": 539
-  },
-  {
    "arquivo": "scripts/seed-database.ts",
    "linhas": 535
   },
@@ -727,15 +719,23 @@
   {
    "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
    "linhas": 511
+  },
+  {
+   "arquivo": "src/hooks/useLalamoveUapi.ts",
+   "linhas": 509
+  },
+  {
+   "arquivo": "src/hooks/useRealtimeSubscriptions.ts",
+   "linhas": 509
   }
  ],
  "qualidade": {
-  "any": 171,
+  "any": 163,
   "console_log": 463,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,
-  "arquivos_acima_500_linhas": 30
+  "arquivos_acima_500_linhas": 28
  },
  "todos": [
   {
@@ -808,18 +808,13 @@
   "componentes_ambiguos": [],
   "menu_sem_destino": [],
   "edges_orfas": [
-   "bitrix24-spa-sync",
-   "bitrix24-sync",
    "dp-sync",
    "external-db-bridge",
    "mfa-session-log",
-   "rotate-tokens",
    "singu-sync"
   ],
   "edges_chamadas_sem_pasta": [],
   "edges_sem_verify_jwt": [
-   "bitrix24-oauth-callback",
-   "bitrix24-process-queue",
    "check-driver-alerts",
    "escalate-alerts",
    "evaluate-driver",

@@ -2365,7 +2365,6 @@
   "src/integrations/supabase/types.ts": [
    "src/integrations/supabase/types/acesso.tables.ts",
    "src/integrations/supabase/types/alerts.tables.ts",
-   "src/integrations/supabase/types/bitrix24.tables.ts",
    "src/integrations/supabase/types/contrato.tables.ts",
    "src/integrations/supabase/types/credenciais.tables.ts",
    "src/integrations/supabase/types/drivers.tables.ts",
@@ -2389,9 +2388,6 @@
    "src/integrations/supabase/types.ts"
   ],
   "src/integrations/supabase/types/barramento.tables.ts": [
-   "src/integrations/supabase/types.ts"
-  ],
-  "src/integrations/supabase/types/bitrix24.tables.ts": [
    "src/integrations/supabase/types.ts"
   ],
   "src/integrations/supabase/types/credenciais.tables.ts": [
@@ -4170,11 +4166,6 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts"
   ],
-  "supabase/functions/_shared/messaging/bitrix-colaboradores.ts": [
-   "supabase/functions/_shared/bitrix24-domain.ts",
-   "supabase/functions/_shared/http.ts",
-   "supabase/functions/_shared/phone.ts"
-  ],
   "supabase/functions/_shared/messaging/colaboradores-dp.ts": [
    "supabase/functions/_shared/phone.ts"
   ],
@@ -4259,52 +4250,6 @@
   ],
   "supabase/functions/_shared/telemetry.ts": [
    "supabase/functions/_shared/contract.ts"
-  ],
-  "supabase/functions/bitrix24-oauth-callback/index.ts": [
-   "supabase/functions/_shared/bitrix24-domain.ts",
-   "supabase/functions/_shared/bitrix24-oauth-state.ts",
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/httpTimeout.ts",
-   "supabase/functions/_shared/logger.ts"
-  ],
-  "supabase/functions/bitrix24-process-queue/index.ts": [
-   "supabase/functions/_shared/bitrix24-domain.ts",
-   "supabase/functions/_shared/contract.ts",
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/describe.ts",
-   "supabase/functions/_shared/dispatcher.ts",
-   "supabase/functions/_shared/httpTimeout.ts",
-   "supabase/functions/_shared/logger.ts",
-   "supabase/functions/_shared/schemas.ts",
-   "supabase/functions/_shared/telemetry.ts",
-   "supabase/functions/bitrix24-process-queue/concurrency.ts"
-  ],
-  "supabase/functions/bitrix24-spa-sync/index.ts": [
-   "supabase/functions/_shared/auth.ts",
-   "supabase/functions/_shared/bitrix24-domain.ts",
-   "supabase/functions/_shared/bitrix24-token.ts",
-   "supabase/functions/_shared/contract.ts",
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/describe.ts",
-   "supabase/functions/_shared/httpTimeout.ts",
-   "supabase/functions/_shared/logger.ts",
-   "supabase/functions/_shared/messaging/bitrix-activity.ts",
-   "supabase/functions/_shared/schemas.ts",
-   "supabase/functions/_shared/telemetry.ts",
-   "supabase/functions/bitrix24-spa-sync/mapping.ts"
-  ],
-  "supabase/functions/bitrix24-sync/index.ts": [
-   "supabase/functions/_shared/bitrix24-domain.ts",
-   "supabase/functions/_shared/bitrix24-oauth-state.ts",
-   "supabase/functions/_shared/bitrix24-token.ts",
-   "supabase/functions/_shared/contract.ts",
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/describe.ts",
-   "supabase/functions/_shared/httpTimeout.ts",
-   "supabase/functions/_shared/logger.ts",
-   "supabase/functions/_shared/order-status-vocabulary.ts",
-   "supabase/functions/_shared/schemas.ts",
-   "supabase/functions/_shared/telemetry.ts"
   ],
   "supabase/functions/check-driver-alerts/index.ts": [
    "supabase/functions/_shared/alert-rule.ts",
@@ -4684,17 +4629,6 @@
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/password-reset-request/rules.ts"
-  ],
-  "supabase/functions/rotate-tokens/index.ts": [
-   "supabase/functions/_shared/auth.ts",
-   "supabase/functions/_shared/contract.ts",
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/describe.ts",
-   "supabase/functions/_shared/httpTimeout.ts",
-   "supabase/functions/_shared/logger.ts",
-   "supabase/functions/_shared/schemas.ts",
-   "supabase/functions/_shared/telemetry.ts",
-   "supabase/functions/rotate-tokens/expiracao.ts"
   ],
   "supabase/functions/route-analyzer/index.ts": [
    "supabase/functions/_shared/contract.ts",

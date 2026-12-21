@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 341,
+ "migrations": 342,
  "seeds": [],
  "avisos": [
-  "21 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "22 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -170,7 +170,6 @@
   "edge_secret",
   "email_has_account",
   "end_order_tracking",
-  "enfileirar_atividade_bitrix24",
   "enfileirar_job",
   "enfileirar_sync_de_pedidos_ativos_antigos",
   "enqueue_lalamove_sync",
@@ -418,13 +417,6 @@
    "funcao": "update_job_queue_updated_at"
   },
   {
-   "nome": "on_order_status_change_sync_bitrix24",
-   "quando": "after",
-   "evento": "update of status",
-   "tabela": "lalamove_orders",
-   "funcao": "trigger_bitrix24_sync"
-  },
-  {
    "nome": "trg_close_tracking_on_order_end",
    "quando": "after",
    "evento": "insert or update of status",
@@ -493,13 +485,6 @@
    "evento": "update",
    "tabela": "notification_messages",
    "funcao": "notification_messages_touch"
-  },
-  {
-   "nome": "trg_bitrix_activity_mensagem",
-   "quando": "after",
-   "evento": "insert or update of status",
-   "tabela": "notification_messages",
-   "funcao": "enfileirar_atividade_bitrix24"
   },
   {
    "nome": "trg_invalidate_old_tokens",
@@ -1086,13 +1071,6 @@
      "default": null,
      "ref": null
     },
-    "bitrix24_user_ids": {
-     "tipo": "integer[]",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
     "channel": {
      "tipo": "text",
      "nn": true,
@@ -1231,13 +1209,6 @@
      "nn": false,
      "pk": false,
      "default": null,
-     "ref": null
-    },
-    "notify_bitrix24_task": {
-     "tipo": "boolean",
-     "nn": false,
-     "pk": false,
-     "default": "FALSE",
      "ref": null
     },
     "notify_email": {
@@ -1694,7 +1665,6 @@
     "lalamove-token-refresh",
     "lalamove-webhook",
     "messaging",
-    "rotate-tokens",
     "route-analyzer",
     "send-notification",
     "zapp-callback"
@@ -2081,519 +2051,47 @@
    "sem_rls": false,
    "nao_usada": false
   },
-  "bitrix24_activities": {
+  "bitrix24_legado_arquivado": {
    "colunas": {
-    "activity_id": {
-     "tipo": "integer",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "activity_type": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "created_at": {
-     "tipo": "timestamp with time zone",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "deal_id": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "notification_message_id": {
-     "tipo": "uuid",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": "notification_messages"
-    },
-    "order_id": {
-     "tipo": "uuid",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": "lalamove_orders"
-    },
-    "spa_id": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "subject": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "Admins can delete activities",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Authorized roles can view activities",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Managers can insert activities",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Managers can update activities",
-     "comando": "update",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
-   "indices": [
-    {
-     "nome": "idx_bitrix24_activities_order_id",
-     "colunas": "order_id",
-     "unico": false
-    },
-    {
-     "nome": "idx_bitrix24_activities_spa",
-     "colunas": "spa_id",
-     "unico": false
-    },
-    {
-     "nome": "uq_bitrix24_activities_notification",
-     "colunas": "notification_message_id",
-     "unico": true
-    }
-   ],
-   "fks": [
-    "notification_message_id->notification_messages",
-    "order_id->lalamove_orders"
-   ],
-   "criada_em": "20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql",
-   "usada_no_front": 0,
-   "usada_em_edges": [
-    "bitrix24-process-queue",
-    "bitrix24-spa-sync",
-    "bitrix24-sync"
-   ],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": false
-  },
-  "bitrix24_spa_sync": {
-   "colunas": {
-    "category_id": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "created_at": {
+    "arquivado_em": {
      "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
      "ref": null
     },
-    "id": {
-     "tipo": "uuid",
-     "nn": false,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "last_error": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "last_stage": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "last_synced_at": {
-     "tipo": "timestamptz",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "order_id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": "lalamove_orders"
-    },
-    "spa_id": {
-     "tipo": "integer",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "sync_status": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": "'pending'",
-     "ref": null
-    },
-    "updated_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "Admin manager view spa sync",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
-   "indices": [
-    {
-     "nome": "idx_bitrix24_spa_sync_spa",
-     "colunas": "spa_id",
-     "unico": false
-    },
-    {
-     "nome": "uq_bitrix24_spa_sync_order",
-     "colunas": "order_id",
-     "unico": true
-    }
-   ],
-   "fks": [
-    "order_id->lalamove_orders"
-   ],
-   "criada_em": "20261122120100_lalamove_integration_columns.sql",
-   "usada_no_front": 0,
-   "usada_em_edges": [
-    "bitrix24-spa-sync"
-   ],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": false
-  },
-  "bitrix24_stage_mappings": {
-   "colunas": {
-    "bitrix_stage_id": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "bitrix_stage_name": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "created_at": {
-     "tipo": "timestamp with time zone",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "lalamove_status": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "Admins can delete stage mappings",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Authorized roles can view stage mappings",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Managers can insert stage mappings",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Managers can update stage mappings",
-     "comando": "update",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
-   "indices": [],
-   "fks": [],
-   "criada_em": "20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql",
-   "usada_no_front": 0,
-   "usada_em_edges": [
-    "bitrix24-process-queue",
-    "bitrix24-spa-sync",
-    "bitrix24-sync"
-   ],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": false
-  },
-  "bitrix24_sync": {
-   "colunas": {
-    "created_at": {
-     "tipo": "timestamp with time zone",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "deal_id": {
-     "tipo": "integer",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "last_error": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "last_synced_at": {
-     "tipo": "timestamp with time zone",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "order_id": {
-     "tipo": "uuid",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": "lalamove_orders"
-    },
-    "sync_status": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": "'pending'",
-     "ref": null
-    },
-    "synced_fields": {
+    "dados": {
      "tipo": "jsonb",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "updated_at": {
-     "tipo": "timestamp with time zone",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "Authorized roles can view sync data",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Managers can delete sync data",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Operators can insert sync data",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Operators can update sync data",
-     "comando": "update",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
-   "indices": [],
-   "fks": [
-    "order_id->lalamove_orders"
-   ],
-   "criada_em": "20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql",
-   "usada_no_front": 1,
-   "usada_em_edges": [
-    "bitrix24-process-queue",
-    "bitrix24-sync"
-   ],
-   "triggers": [
-    "update_bitrix24_sync_updated_at"
-   ],
-   "sem_rls": false,
-   "nao_usada": false
-  },
-  "bitrix24_tokens": {
-   "colunas": {
-    "access_token": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "created_at": {
-     "tipo": "timestamp with time zone",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "domain": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "expires_at": {
-     "tipo": "timestamp with time zone",
      "nn": true,
      "pk": false,
      "default": null,
      "ref": null
     },
     "id": {
-     "tipo": "uuid",
-     "nn": true,
+     "tipo": "bigint",
+     "nn": false,
      "pk": true,
-     "default": "gen_random_uuid()",
+     "default": null,
      "ref": null
     },
-    "refresh_token": {
+    "tabela": {
      "tipo": "text",
      "nn": true,
      "pk": false,
      "default": null,
      "ref": null
-    },
-    "updated_at": {
-     "tipo": "timestamp with time zone",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "Admins can delete tokens",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Admins can insert tokens",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Admins can update tokens",
-     "comando": "update",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Only admins can view tokens",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [],
    "fks": [],
-   "criada_em": "20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql",
+   "criada_em": "20261221150000_descomissiona_bitrix24.sql",
    "usada_no_front": 0,
-   "usada_em_edges": [
-    "bitrix24-oauth-callback",
-    "bitrix24-process-queue",
-    "bitrix24-spa-sync",
-    "bitrix24-sync",
-    "rotate-tokens"
-   ],
-   "triggers": [
-    "update_bitrix24_tokens_updated_at"
-   ],
+   "usada_em_edges": [],
+   "triggers": [],
    "sem_rls": false,
-   "nao_usada": false
+   "nao_usada": true
   },
   "blocked_ips": {
    "colunas": {
@@ -6548,13 +6046,6 @@
      "default": "false",
      "ref": null
     },
-    "bitrix24_deal_id": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
     "cancellation_notes": {
      "tipo": "text",
      "nn": false,
@@ -7160,8 +6651,6 @@
    "usada_no_front": 13,
    "usada_em_edges": [
     "_shared",
-    "bitrix24-spa-sync",
-    "bitrix24-sync",
     "evaluate-driver",
     "job-worker",
     "lalamove-api",
@@ -7174,7 +6663,6 @@
     "zapp-callback"
    ],
    "triggers": [
-    "on_order_status_change_sync_bitrix24",
     "trg_close_tracking_on_order_end",
     "trg_guard_order_status_transition",
     "trg_prazo_do_pedido_bi",
@@ -8084,7 +7572,6 @@
    "criada_em": "20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
    "usada_no_front": 3,
    "usada_em_edges": [
-    "bitrix24-spa-sync",
     "job-worker",
     "lalamove-api",
     "lalamove-webhook",
@@ -9732,14 +9219,12 @@
    "criada_em": "20261125120000_notification_ledger.sql",
    "usada_no_front": 4,
    "usada_em_edges": [
-    "bitrix24-spa-sync",
     "job-worker",
     "messaging",
     "zapp-callback"
    ],
    "triggers": [
-    "notification_messages_touch_trg",
-    "trg_bitrix_activity_mensagem"
+    "notification_messages_touch_trg"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -12775,11 +12260,6 @@
   },
   {
    "nome": "clear_login_attempts",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
-   "nome": "devolver_bitrix24_sync_travado",
    "definida": true,
    "usada_em": 1
   },

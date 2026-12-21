@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0d4bb61fc6c7812fc06c4c972e496a7847ac4a38",
+  "sha": "f176f862ef7018b3592dc05940e38cfe787ae18f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-21 18:06 UTC",
-  "files_total": 2229,
-  "code_files": 1958,
-  "code_lines": 272512
+  "generated_at": "2026-12-21 19:20 UTC",
+  "files_total": 2208,
+  "code_files": 1937,
+  "code_lines": 268409
  },
  "version": "1.3.2",
- "facts_hash": "b4d439987d5c90f9",
+ "facts_hash": "135dd2379d3ba9db",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -218,9 +218,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 941,
+   ".ts": 919,
    ".tsx": 498,
-   ".sql": 366,
+   ".sql": 367,
    ".mjs": 144,
    ".js": 8,
    ".py": 7,
@@ -233,13 +233,11 @@
     "mcp-query",
     "lalamove-webhook",
     "llm-wh",
-    "bitrix24-oauth-callback",
     "login-guard",
     "telemetry-csp-report",
     "web-vitals",
     "sms-callback",
     "zapp-callback",
-    "bitrix24-process-queue",
     "check-driver-alerts",
     "escalate-alerts",
     "evaluate-driver",
@@ -1228,7 +1226,7 @@
      "constraint alert_configurations_min_interval_non_negative CHECK (min_interval_seconds IS NULL OR min_interval_seconds >= 0)",
      "constraint alert_configurations_dedup_window_non_negative CHECK (dedup_window_seconds >= 0)",
      "constraint alert_configurations_escalation_after_positive CHECK (escalation_after_seconds > 0)",
-     "constraint alert_configurations_fallback_channel_valid CHECK (fallback_channel IS NULL OR fallback_channel IN ('whatsapp','email','slack','sms','bitrix24','n8n'))",
+     "constraint alert_configurations_fallback_channel_valid CHECK (fallback_channel IS NULL OR fallback_channel IN ('whatsapp','email','slack','sms','n8n'))",
      "constraint alert_configurations_zapp_group_jids_formato CHECK (public.zapp_group_jids_valid(zapp_group_jids))"
     ],
     "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
@@ -1441,245 +1439,6 @@
     ],
     "src": "supabase/migrations/20251224181603_0ace1e1d-c3a8-4569-b3ec-02bdee6d54c9.sql",
     "comment": "Historico detalhado de posicoes GPS dos motoristas.",
-    "origin": "migration"
-   },
-   "bitrix24_sync": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "order_id",
-      "type": "UUID REFERENCES public.lalamove_orders(id) ON DELETE CASCADE",
-      "fk": "lalamove_orders.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "deal_id",
-      "type": "INTEGER NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "last_synced_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "sync_status",
-      "type": "TEXT NOT NULL DEFAULT 'pending'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "last_error",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "synced_fields",
-      "type": "JSONB",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     }
-    ],
-    "constraints": [
-     "constraint bitrix24_sync_order_id_key UNIQUE (order_id)"
-    ],
-    "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql",
-    "comment": "Registro de sincronizacao de deals com o Bitrix24.",
-    "origin": "migration"
-   },
-   "bitrix24_activities": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "order_id",
-      "type": "UUID REFERENCES public.lalamove_orders(id) ON DELETE CASCADE",
-      "fk": "lalamove_orders.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "deal_id",
-      "type": "INTEGER",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "activity_id",
-      "type": "INTEGER NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "activity_type",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "subject",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "spa_id",
-      "type": "integer",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261221103000_bitrix24_activities_mensageria_spa.sql"
-     }
-    ],
-    "constraints": [
-     "constraint bitrix24_activities_card_requerido CHECK (deal_id IS NOT NULL OR spa_id IS NOT NULL)"
-    ],
-    "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql",
-    "comment": "Atividades/timeline sincronizadas com o CRM Bitrix24.",
-    "origin": "migration"
-   },
-   "bitrix24_tokens": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "access_token",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "refresh_token",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "expires_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "domain",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql",
-    "comment": "Tokens OAuth2 do Bitrix24 com refresh.",
-    "origin": "migration"
-   },
-   "bitrix24_stage_mappings": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "lalamove_status",
-      "type": "TEXT NOT NULL UNIQUE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "bitrix_stage_id",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "bitrix_stage_name",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql",
-    "comment": "Mapeamento de estagios entre o sistema e os funis do Bitrix24.",
     "origin": "migration"
    },
    "driver_evaluations": {
@@ -4832,84 +4591,6 @@
     "comment": "URL de webhook registrada na Lalamove por ambiente (GET /v3/webhook retorna 405, mantemos o registro).",
     "origin": "migration"
    },
-   "bitrix24_spa_sync": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261122120100_lalamove_integration_columns.sql"
-     },
-     {
-      "name": "order_id",
-      "type": "uuid NOT NULL REFERENCES public.lalamove_orders(id) ON DELETE CASCADE",
-      "fk": "lalamove_orders.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/migrations/20261122120100_lalamove_integration_columns.sql"
-     },
-     {
-      "name": "spa_id",
-      "type": "integer NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261122120100_lalamove_integration_columns.sql"
-     },
-     {
-      "name": "category_id",
-      "type": "integer",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261122120100_lalamove_integration_columns.sql"
-     },
-     {
-      "name": "last_stage",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261122120100_lalamove_integration_columns.sql"
-     },
-     {
-      "name": "last_synced_at",
-      "type": "timestamptz",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261122120100_lalamove_integration_columns.sql"
-     },
-     {
-      "name": "last_error",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261122120100_lalamove_integration_columns.sql"
-     },
-     {
-      "name": "sync_status",
-      "type": "text NOT NULL DEFAULT 'pending' CHECK (sync_status IN ('pending','success','error'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261122120100_lalamove_integration_columns.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261122120100_lalamove_integration_columns.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261122120100_lalamove_integration_columns.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/migrations/20261122120100_lalamove_integration_columns.sql",
-    "comment": "Sincronizacao do pedido com o SPA 1690 do Bitrix24 (crm.item.*). Substitui bitrix24_sync (modelo de deals).",
-    "origin": "migration"
-   },
    "geo_settings": {
     "columns": [
      {
@@ -7252,6 +6933,42 @@
     "constraints": [],
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "comment": "",
+    "origin": "migration"
+   },
+   "bitrix24_legado_arquivado": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+     },
+     {
+      "name": "tabela",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+     },
+     {
+      "name": "dados",
+      "type": "jsonb NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+     },
+     {
+      "name": "arquivado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql",
+    "comment": "Conteudo das tabelas bitrix24_* no momento do descomissionamento (2026-12). Guarda historica: nada no app le esta tabela.",
     "origin": "migration"
    },
    "edge_secrets": {
@@ -12085,15 +11802,6 @@
     "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
    },
    {
-    "name": "on_order_status_change_sync_bitrix24",
-    "when": "AFTER UPDATE OF STATUS",
-    "table": "lalamove_orders",
-    "function": "trigger_bitrix24_sync",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20251224183135_7bee6f7f-f6a0-4c50-8a8e-e08a57ff2b25.sql"
-   },
-   {
     "name": "audit_drivers_trigger",
     "when": "AFTER UPDATE",
     "table": "drivers",
@@ -12328,15 +12036,6 @@
     "src": "supabase/migrations/20261219090000_user_preferences.sql"
    },
    {
-    "name": "trg_bitrix_activity_mensagem",
-    "when": "AFTER INSERT OR UPDATE OF STATUS",
-    "table": "notification_messages",
-    "function": "enfileirar_atividade_bitrix24",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261221104000_trigger_atividade_mensagem.sql"
-   },
-   {
     "name": "trg_guard_order_status_transition",
     "when": "BEFORE UPDATE OF STATUS",
     "table": "lalamove_orders",
@@ -12498,22 +12197,6 @@
     "body": "BEGIN NEW.updated_at = now(); RETURN NEW; END;",
     "raises": [],
     "tables": []
-   },
-   "trigger_bitrix24_sync": {
-    "args": "",
-    "returns": "trigger",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261231170000_bitrix24_sync_claim_devolve_pending.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE sync_record RECORD; v_deal_id integer; BEGIN IF OLD.status IS DISTINCT FROM NEW.status THEN SELECT * INTO sync_record FROM bitrix24_sync WHERE order_id = NEW.id LIMIT 1; IF sync_record IS NOT NULL OR NEW.bitrix24_deal_id IS NOT NULL THEN v_deal_id := COALESCE(sync_record.deal_id, NEW.bitrix24_deal_id); INSERT INTO bitrix24_sync (order_id, deal_id, sync_status, last_synced_at) VALUES (NEW.id, v_deal_id, 'pending', now()) ON CONFLICT (order_id) DO UPDATE SET sync_status = 'pending', last_synced_at = now(); PERFORM public.add_job( 'bitrix_sync', jsonb_build_object( 'order_id', NEW.id, 'deal_id', v_deal_id, 'status', NEW.status ), 5, 3, 'bitrix:' || NEW.id::text || ':' || NEW.status::tex …",
-    "raises": [],
-    "tables": [
-     "NEW",
-     "SET",
-     "bitrix24_sync",
-     "sync_record"
-    ]
    },
    "cleanup_old_system_logs": {
     "args": "",
@@ -14226,17 +13909,18 @@
      "lalamove_orders"
     ]
    },
-   "enfileirar_atividade_bitrix24": {
-    "args": "",
-    "returns": "trigger",
+   "enfileirar_job": {
+    "args": "p_type text, p_payload jsonb, p_priority integer DEFAULT 5, p_max_attempts integer DEFAULT 3",
+    "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261221104000_trigger_atividade_mensagem.sql",
+    "src": "supabase/migrations/20270105091000_hardening_enfileirar_job_por_papel.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_notificavel CONSTANT text[] := ARRAY['sent', 'delivered', 'read', 'failed', 'uncertain', 'expired']; v_parte_final CONSTANT text[] := ARRAY['sent', 'delivered', 'read']; BEGIN IF NEW.order_id IS NULL THEN RETURN NEW; END IF; IF NOT (NEW.direction = 'inbound' OR NEW.status = ANY (v_notificavel)) THEN RETURN NEW; END IF; IF TG_OP = 'UPDATE' THEN IF OLD.status = ANY (v_parte_final) AND NEW.status = ANY (v_parte_final) THEN RETURN NEW; END IF; END IF; IF EXISTS ( SELECT 1 FROM public.bitrix24_activities a WHERE a.notification_message_id = NEW.id ) THEN RETURN NEW; END IF; BEGIN PERFORM public.add_job( p_type => 'bitrix_activity', p_payload => jsonb_build_object('orderId', NEW.order_id, …",
+    "body": "DECLARE v_tipos text[] := ARRAY['webhook','notification','evaluation','bitrix_sync','email','whatsapp','slack', 'lalamove_sync','pod_fetch','geo_backfill','route_plan','eta_refresh', 'message_fallback','bitrix_activity']; v_tipos_so_admin text[] := ARRAY['webhook','notification','email','whatsapp','slack']; v_eh_admin boolean; v_eh_gerente boolean; v_id uuid; BEGIN v_eh_admin := public.has_role(auth.uid(), 'admin'::public.app_role); v_eh_gerente := public.has_role(auth.uid(), 'manager'::public.app_role); IF NOT (v_eh_admin OR v_eh_gerente) THEN RETURN jsonb_build_object('created', false, 'reason', 'sem_permissao'); END IF; IF NOT (p_type = ANY (v_tipos)) THEN RETURN jsonb_build_object('creat …",
     "raises": [],
     "tables": [
-     "bitrix24_activities"
+     "job_queue",
+     "v_id"
     ]
    },
    "lgpd_esquecer_telefone": {
@@ -14341,6 +14025,22 @@
      "v_status"
     ]
    },
+   "trigger_bitrix24_sync": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231170000_bitrix24_sync_claim_devolve_pending.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE sync_record RECORD; v_deal_id integer; BEGIN IF OLD.status IS DISTINCT FROM NEW.status THEN SELECT * INTO sync_record FROM bitrix24_sync WHERE order_id = NEW.id LIMIT 1; IF sync_record IS NOT NULL OR NEW.bitrix24_deal_id IS NOT NULL THEN v_deal_id := COALESCE(sync_record.deal_id, NEW.bitrix24_deal_id); INSERT INTO bitrix24_sync (order_id, deal_id, sync_status, last_synced_at) VALUES (NEW.id, v_deal_id, 'pending', now()) ON CONFLICT (order_id) DO UPDATE SET sync_status = 'pending', last_synced_at = now(); PERFORM public.add_job( 'bitrix_sync', jsonb_build_object( 'order_id', NEW.id, 'deal_id', v_deal_id, 'status', NEW.status ), 5, 3, 'bitrix:' || NEW.id::text || ':' || NEW.status::tex …",
+    "raises": [],
+    "tables": [
+     "NEW",
+     "SET",
+     "bitrix24_sync",
+     "sync_record"
+    ]
+   },
    "devolver_bitrix24_sync_travado": {
     "args": "p_idade_minutos integer DEFAULT 10",
     "returns": "integer",
@@ -14420,20 +14120,6 @@
     "raises": [],
     "tables": [
      "cron"
-    ]
-   },
-   "enfileirar_job": {
-    "args": "p_type text, p_payload jsonb, p_priority integer DEFAULT 5, p_max_attempts integer DEFAULT 3",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20270105091000_hardening_enfileirar_job_por_papel.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_tipos text[] := ARRAY['webhook','notification','evaluation','bitrix_sync','email','whatsapp','slack', 'lalamove_sync','pod_fetch','geo_backfill','route_plan','eta_refresh', 'message_fallback','bitrix_activity']; v_tipos_so_admin text[] := ARRAY['webhook','notification','email','whatsapp','slack']; v_eh_admin boolean; v_eh_gerente boolean; v_id uuid; BEGIN v_eh_admin := public.has_role(auth.uid(), 'admin'::public.app_role); v_eh_gerente := public.has_role(auth.uid(), 'manager'::public.app_role); IF NOT (v_eh_admin OR v_eh_gerente) THEN RETURN jsonb_build_object('created', false, 'reason', 'sem_permissao'); END IF; IF NOT (p_type = ANY (v_tipos)) THEN RETURN jsonb_build_object('creat …",
-    "raises": [],
-    "tables": [
-     "job_queue",
-     "v_id"
     ]
    },
    "get_performance_por_periodo": {
@@ -18254,15 +17940,15 @@
    },
    "orders_operator_view": {
     "body": "SELECT id, lalamove_id, status, pickup_address, delivery_address, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN customer_phone ELSE '***RESTRITO***'::text END AS customer_phone, customer_name, vehicle_type, total_cost, currency, scheduled_at, estimated_delivery, actual_delivery, driver_id, is_urgent, outcome, delay_minutes, duration_minutes, distance_meters, tags, department, cost_center, internal_status, internal_order_id, share_link, internal_notes, custom_rating, quotation_id, pickup_latitude, pickup_longitude, delivery_latitude, deliv …",
-    "src": "supabase/migrations/20260315204037_141bd3c8-a60f-4d99-9e9b-8dfb511cb1ac.sql"
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
    },
    "drivers_safe_view": {
     "body": "SELECT id, name, vehicle_type, status, rating, risk_score, risk_level, total_deliveries, completed_deliveries, failed_deliveries, cancelled_deliveries, success_rate, failure_rate, avg_delay_minutes, lalamove_id, vehicle_plate, photo_url, blacklisted, blacklist_reason, whitelisted, notes, last_active_at, last_delivery_at, last_evaluated_at, first_seen_at, external_rating, external_success_rate, external_total_deliveries, risk_reasons, created_at, updated_at, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN phone ELSE '***RESTRITO***'::text EN …",
     "src": "supabase/migrations/20260315204037_141bd3c8-a60f-4d99-9e9b-8dfb511cb1ac.sql"
    },
    "orders_safe_view": {
-    "body": "SELECT id, lalamove_id, status, vehicle_type, customer_name, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN customer_phone ELSE '***RESTRITO***'::text END AS customer_phone, pickup_address, delivery_address, total_cost, currency, scheduled_at, estimated_delivery, actual_delivery, driver_id, bitrix24_deal_id, share_link, tags, metadata, internal_notes, internal_order_id, internal_status, department, cost_center, quotation_id, is_urgent, outcome, delay_minutes, custom_rating, distance_meters, duration_minutes, pickup_latitude, pickup_longitu …",
-    "src": "supabase/migrations/20260315204037_141bd3c8-a60f-4d99-9e9b-8dfb511cb1ac.sql"
+    "body": "SELECT id, lalamove_id, status, vehicle_type, customer_name, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN customer_phone ELSE '***RESTRITO***'::text END AS customer_phone, pickup_address, delivery_address, total_cost, currency, scheduled_at, estimated_delivery, actual_delivery, driver_id, share_link, tags, metadata, internal_notes, internal_order_id, internal_status, department, cost_center, quotation_id, is_urgent, outcome, delay_minutes, custom_rating, distance_meters, duration_minutes, pickup_latitude, pickup_longitude, delivery_latit …",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
    },
    "geo_usage_month": {
     "body": "SELECT provider, function, sku, SUM(count) AS count, SUM(est_cost_usd) AS est_cost_usd FROM public.geo_usage WHERE day >= date_trunc('month', CURRENT_DATE)::date GROUP BY provider, function, sku",
@@ -18567,6 +18253,7 @@
    "supabase/migrations/20261221103000_bitrix24_activities_mensageria_spa.sql",
    "supabase/migrations/20261221103500_bitrix_activity_job_type.sql",
    "supabase/migrations/20261221104000_trigger_atividade_mensagem.sql",
+   "supabase/migrations/20261221150000_descomissiona_bitrix24.sql",
    "supabase/migrations/20261222090000_alert_type_driver_opt_out.sql",
    "supabase/migrations/20261222091000_lgpd_esquecer_telefone.sql",
    "supabase/migrations/20261222120000_messaging_m10_parada_desvio.sql",
@@ -18740,6 +18427,7 @@
    "outbox_entregas": "enabled",
    "evento_inbox": "enabled",
    "evento_publicacao_falha": "enabled",
+   "bitrix24_legado_arquivado": "enabled",
    "edge_secrets": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
@@ -22203,6 +21891,94 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "bitrix24_legado_arquivado",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "bitrix24_legado_arquivado",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "orders_safe_view",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "orders_operator_view",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "orders_safe_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "orders_operator_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "orders_safe_view",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "orders_operator_view",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enfileirar_job",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enfileirar_job",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enfileirar_job",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "lgpd_esquecer_telefone",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -24682,6 +24458,7 @@
    "table:web_vitals": "Web Vitals enviados pelo navegador em producao (edge web-vitals). Leitura: manager/admin.",
    "column:bitrix24_activities.spa_id": "Id do item no SPA 1690 (mesmo valor de bitrix24_spa_sync.spa_id). Usado quando a atividade pertence ao card do funil 730 e nao a um deal.",
    "column:bitrix24_activities.notification_message_id": "Linha de notification_messages que originou a atividade. Chave de idempotencia: uma mensagem, no maximo uma atividade.",
+   "table:bitrix24_legado_arquivado": "Conteudo das tabelas bitrix24_* no momento do descomissionamento (2026-12). Guarda historica: nada no app le esta tabela.",
    "column:alert_configurations.notify_zapp_message": "Envia o alerta como mensagem pelo Zapp Web (contato ou grupo @g.us). Substitui notify_bitrix24_task.",
    "column:alert_configurations.zapp_recipients": "Destinatarios do Zapp: telefone com DDI (ex.: 5511999998888) ou id de grupo (1203630...@g.us).",
    "column:alert_configurations.notify_zapp_group": "Liga o aviso aos grupos de trabalho do WhatsApp, enviado pelo Zapp Web V2.",
@@ -24711,7 +24488,7 @@
      "get_contract_v1_sunset_readiness",
      "upsert_runtime_error"
     ],
-    "deps_count": 40
+    "deps_count": 39
    },
    {
     "path": "",
@@ -24730,7 +24507,7 @@
      "get_performance_por_periodo",
      "upsert_runtime_error"
     ],
-    "deps_count": 60
+    "deps_count": 59
    },
    {
     "path": "",
@@ -24743,7 +24520,7 @@
      "test-notification"
     ],
     "rpc_transitive": [],
-    "deps_count": 52
+    "deps_count": 51
    },
    {
     "path": "",
@@ -24757,7 +24534,7 @@
      "acknowledge_alert",
      "upsert_runtime_error"
     ],
-    "deps_count": 88
+    "deps_count": 87
    },
    {
     "path": "",
@@ -24771,7 +24548,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 35
    },
    {
     "path": "",
@@ -24787,7 +24564,7 @@
      "classificar_motorista_da_fila",
      "upsert_runtime_error"
     ],
-    "deps_count": 86
+    "deps_count": 85
    },
    {
     "path": "",
@@ -24806,7 +24583,7 @@
      "record_failed_login_v2",
      "upsert_runtime_error"
     ],
-    "deps_count": 39
+    "deps_count": 38
    },
    {
     "path": "",
@@ -24828,7 +24605,7 @@
      "refresh_cache_view",
      "upsert_runtime_error"
     ],
-    "deps_count": 42
+    "deps_count": 41
    },
    {
     "path": "",
@@ -24839,7 +24616,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 49
+    "deps_count": 48
    },
    {
     "path": "",
@@ -24862,7 +24639,7 @@
      "classificar_motorista_da_fila",
      "upsert_runtime_error"
     ],
-    "deps_count": 80
+    "deps_count": 79
    },
    {
     "path": "",
@@ -24874,7 +24651,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 33
+    "deps_count": 32
    },
    {
     "path": "",
@@ -24897,7 +24674,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 98
+    "deps_count": 97
    },
    {
     "path": "",
@@ -24914,7 +24691,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 41
+    "deps_count": 40
    },
    {
     "path": "",
@@ -24930,7 +24707,7 @@
     "rpc_transitive": [
      "upsert_runtime_error"
     ],
-    "deps_count": 45
+    "deps_count": 44
    },
    {
     "path": "",
@@ -24941,7 +24718,7 @@
      "external-companies"
     ],
     "rpc_transitive": [],
-    "deps_count": 37
+    "deps_count": 36
    },
    {
     "path": "",
@@ -24950,7 +24727,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 26
    },
    {
     "path": "",
@@ -24961,7 +24738,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 35
+    "deps_count": 34
    },
    {
     "path": "",
@@ -24978,7 +24755,7 @@
     "rpc_transitive": [
      "upsert_runtime_error"
     ],
-    "deps_count": 44
+    "deps_count": 43
    },
    {
     "path": "",
@@ -24995,7 +24772,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 60
+    "deps_count": 59
    },
    {
     "path": "",
@@ -25013,7 +24790,7 @@
      "classificar_motorista_da_fila",
      "upsert_runtime_error"
     ],
-    "deps_count": 62
+    "deps_count": 61
    },
    {
     "path": "",
@@ -25027,7 +24804,7 @@
      "enfileirar_job",
      "retry_job"
     ],
-    "deps_count": 35
+    "deps_count": 34
    },
    {
     "path": "",
@@ -25057,7 +24834,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 28
    },
    {
     "path": "",
@@ -25070,7 +24847,7 @@
      "lalamove-uapi"
     ],
     "rpc_transitive": [],
-    "deps_count": 46
+    "deps_count": 45
    },
    {
     "path": "",
@@ -25092,7 +24869,7 @@
      "add_job",
      "upsert_runtime_error"
     ],
-    "deps_count": 86
+    "deps_count": 85
    },
    {
     "path": "",
@@ -25105,7 +24882,7 @@
     "rpc_transitive": [
      "upsert_runtime_error"
     ],
-    "deps_count": 34
+    "deps_count": 33
    },
    {
     "path": "",
@@ -25201,7 +24978,7 @@
     "rpc_transitive": [
      "messaging_month_cost_cents"
     ],
-    "deps_count": 52
+    "deps_count": 51
    },
    {
     "path": "",
@@ -25223,7 +25000,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 43
+    "deps_count": 42
    },
    {
     "path": "",
@@ -25249,7 +25026,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 42
+    "deps_count": 41
    },
    {
     "path": "",
@@ -25264,7 +25041,7 @@
     "rpc_transitive": [
      "upsert_runtime_error"
     ],
-    "deps_count": 67
+    "deps_count": 66
    },
    {
     "path": "",
@@ -25275,7 +25052,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 37
+    "deps_count": 36
    },
    {
     "path": "",
@@ -25303,7 +25080,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 48
+    "deps_count": 47
    },
    {
     "path": "",
@@ -25321,7 +25098,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 45
+    "deps_count": 44
    },
    {
     "path": "",
@@ -25339,7 +25116,7 @@
     "rpc_transitive": [
      "get_user_permissions"
     ],
-    "deps_count": 48
+    "deps_count": 47
    },
    {
     "path": "",
@@ -25363,7 +25140,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 27
    },
    {
     "path": "",
@@ -25374,7 +25151,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 33
+    "deps_count": 32
    },
    {
     "path": "",
@@ -25385,7 +25162,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 38
+    "deps_count": 37
    },
    {
     "path": "",
@@ -25404,7 +25181,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 52
+    "deps_count": 51
    },
    {
     "path": "",
@@ -25420,7 +25197,7 @@
      "get_sla_metrics",
      "upsert_runtime_error"
     ],
-    "deps_count": 38
+    "deps_count": 37
    },
    {
     "path": "",
@@ -25433,7 +25210,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 34
+    "deps_count": 33
    },
    {
     "path": "",
@@ -25462,7 +25239,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 49
+    "deps_count": 48
    },
    {
     "path": "",
@@ -25475,14 +25252,13 @@
     "rpc_transitive": [
      "upsert_runtime_error"
     ],
-    "deps_count": 47
+    "deps_count": 46
    },
    {
     "path": "",
     "file": "src/pages/SystemHealthPage.tsx",
     "component": "SystemHealthPage",
     "tables_transitive": [
-     "bitrix24_sync",
      "cache_status",
      "drivers",
      "lalamove_orders",
@@ -25499,7 +25275,7 @@
      "get_http_cron_health",
      "upsert_runtime_error"
     ],
-    "deps_count": 36
+    "deps_count": 35
    },
    {
     "path": "",
@@ -25514,7 +25290,7 @@
      "lalamove-uapi"
     ],
     "rpc_transitive": [],
-    "deps_count": 46
+    "deps_count": 45
    },
    {
     "path": "",
@@ -25536,7 +25312,7 @@
     "rpc_transitive": [
      "upsert_runtime_error"
     ],
-    "deps_count": 57
+    "deps_count": 56
    },
    {
     "path": "",
@@ -25555,14 +25331,13 @@
     "rpc_transitive": [
      "get_user_permissions"
     ],
-    "deps_count": 47
+    "deps_count": 46
    },
    {
     "path": "",
     "file": "src/pages/error-state.test.tsx",
     "component": "error-state.test",
     "tables_transitive": [
-     "bitrix24_sync",
      "cache_status",
      "contacts",
      "drivers",
@@ -25600,126 +25375,10 @@
     "rpc_transitive": [
      "upsert_runtime_error"
     ],
-    "deps_count": 28
+    "deps_count": 27
    }
   ],
   "edge_functions": [
-   {
-    "name": "bitrix24-oauth-callback",
-    "file": "supabase/functions/bitrix24-oauth-callback/index.ts",
-    "methods": [
-     "OPTIONS"
-    ],
-    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
-    "tables": [
-     "bitrix24_tokens"
-    ],
-    "env": [
-     "BITRIX24_CLIENT_ID",
-     "BITRIX24_CLIENT_SECRET",
-     "BITRIX24_OAUTH_STATE_SECRET",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
-    "external": [],
-    "invokes": [],
-    "doc": "Retorno do OAuth do Bitrix24 (etapa 280, achado M-142). MOTIVO: o Bitrix24 devolve o usuario com um GET de navegador, sem header `Authorization`. O redirect apontava para `bitrix24-sync`, que tem `verify_jwt = true` — o gateway respondia 401 antes de o codigo rodar, entao `oauth_callback` nunca exec …",
-    "errors": [],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": false
-   },
-   {
-    "name": "bitrix24-process-queue",
-    "file": "supabase/functions/bitrix24-process-queue/index.ts",
-    "methods": [
-     "OPTIONS"
-    ],
-    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
-    "tables": [
-     "bitrix24_activities",
-     "bitrix24_stage_mappings",
-     "bitrix24_sync",
-     "bitrix24_tokens",
-     "user_roles"
-    ],
-    "env": [
-     "BITRIX24_CLIENT_ID",
-     "BITRIX24_CLIENT_SECRET",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
-    "external": [],
-    "invokes": [],
-    "doc": "",
-    "errors": [],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": false
-   },
-   {
-    "name": "bitrix24-spa-sync",
-    "file": "supabase/functions/bitrix24-spa-sync/index.ts",
-    "methods": [
-     "OPTIONS"
-    ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
-    "tables": [
-     "bitrix24_activities",
-     "bitrix24_spa_sync",
-     "bitrix24_stage_mappings",
-     "bitrix24_tokens",
-     "lalamove_orders",
-     "lalamove_stops",
-     "notification_messages",
-     "user_roles"
-    ],
-    "env": [
-     "BITRIX24_WEBHOOK_URL",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
-    "external": [],
-    "invokes": [],
-    "doc": "Edge `bitrix24-spa-sync` — sincroniza o pedido com o SPA 1690 do Bitrix24. MOTIVO (achado AI-1.7/B21): a operacao vive no SPA 1690 (funil 730, `crm.item.*`, campos `ufCrm276_*`), mas o repositorio so falava `crm.deal.*`. A tabela `bitrix24_spa_sync` existia desde 20261122120100 e nenhum codigo a lia …",
-    "errors": [],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": true
-   },
-   {
-    "name": "bitrix24-sync",
-    "file": "supabase/functions/bitrix24-sync/index.ts",
-    "methods": [
-     "OPTIONS"
-    ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [
-     "bitrix24_activities",
-     "bitrix24_stage_mappings",
-     "bitrix24_sync",
-     "bitrix24_tokens",
-     "lalamove_orders"
-    ],
-    "env": [
-     "BITRIX24_CLIENT_ID",
-     "BITRIX24_CLIENT_SECRET",
-     "BITRIX24_OAUTH_STATE_SECRET",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
-    "external": [
-     "https://${domain}/oauth/token/…"
-    ],
-    "invokes": [],
-    "doc": "",
-    "errors": [
-     "Authorization code missing"
-    ],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": false
-   },
    {
     "name": "check-driver-alerts",
     "file": "supabase/functions/check-driver-alerts/index.ts",
@@ -26080,13 +25739,13 @@
     "doc": "============================================================================ EDGE FUNCTION: Job Worker Descrição: Processa jobs da fila de forma assíncrona Versão: 1.0.0 Data: 2025-12-26 ============================================================================",
     "errors": [
      "${fn}: ${detail}",
-     "Bitrix24 nao sincronizou o pedido ${orderId}: ${spaFalha ?? spaResposta?.error ?? ",
      "Unknown job type: ${unknownType}",
      "eta_refresh: pedido ${payload.orderId} não encontrado em lalamove_orders",
      "geo_backfill exige payload.addresses[] ou payload.address",
      "geo_backfill orders: ${error.message}",
-     "payload sem orderId/messageId; nada a registrar no Bitrix24",
-     "payload sem order_id; nada a sincronizar no Bitrix24"
+     "payload.type ausente ou invalido (${String(payload.type)}); esperado um de: ${[...ALERT_TYPES].join(",
+     "pod_fetch exige payload.orderId (lalamove_id ou uuid do pedido)",
+     "pod_fetch: pedido ${key} não encontrado em lalamove_orders"
     ],
     "side_effects": [
      "invoke(",
@@ -26467,32 +26126,6 @@
     "external": [],
     "invokes": [],
     "doc": "============================================================================ password-reset-request — produtor da fila de aprovação de reset de senha. O fluxo \"Esqueci minha senha\" rodava só com `auth.resetPasswordForEmail`, que não grava em `password_reset_requests`. A tela /password-reset-approval …",
-    "errors": [],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": false
-   },
-   {
-    "name": "rotate-tokens",
-    "file": "supabase/functions/rotate-tokens/index.ts",
-    "methods": [
-     "OPTIONS"
-    ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
-    "tables": [
-     "alerts",
-     "bitrix24_tokens",
-     "user_roles"
-    ],
-    "env": [
-     "BITRIX24_CLIENT_ID",
-     "BITRIX24_CLIENT_SECRET",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
-    "external": [],
-    "invokes": [],
-    "doc": "============================================================================ ROTATE-TOKENS EDGE FUNCTION ============================================================================ Rotaciona tokens Bitrix24 que estão próximos de expirar Deve ser chamada periodicamente (ex: a cada hora via cron job …",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -29257,7 +28890,7 @@
   {
    "module": "e2e",
    "files": 40,
-   "lines": 3898,
+   "lines": 3896,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -29342,7 +28975,7 @@
   {
    "module": "scripts",
    "files": 187,
-   "lines": 38373,
+   "lines": 38371,
    "tables": [
     "a",
     "active_tracking",
@@ -29798,7 +29431,7 @@
   {
    "module": "src/contracts",
    "files": 3,
-   "lines": 1392,
+   "lines": 1310,
    "tables": [],
    "exports": [
     "schemas.generated.ts: ContractName, CONTRACT_REGISTRY, OPTIONAL_BODY_CONTRACTS, getSchema"
@@ -29806,7 +29439,7 @@
    "docs": [
     "fixtures.test.ts: Etapa 187 — contract test consumer-driven entre o front e as Edge Functions. `fixtures/contratos.json` tem, para cada contrato do registro, um payload valido e um invalido (tipo errado / valor vazio) no formato que a Edge Function recebe. Os testes Deno (`supabase/functions/_shared/contract.test.ts` …",
     "formularios.test.ts: Etapa 43 — os payloads que o front monta passam no schema da propria edge. Nada aqui roda em producao: `schemas.generated.ts` e o registro inteiro (~16 KB gzip) e por isso NAO entra no bundle do app — este teste e o unico consumidor, junto de `fixtures.test.ts`. O ganho e o mesmo de validar em runti …",
-    "schemas.generated.ts: ARQUIVO GERADO — nao edite a mao. Fonte: supabase/functions/_shared/schemas.ts (sha256 993d1e6ee7481a59f8e9a943d5c8e29366caab32d7fcfbcac83f38b8463c6678) Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as mesmas 81 f …"
+    "schemas.generated.ts: ARQUIVO GERADO — nao edite a mao. Fonte: supabase/functions/_shared/schemas.ts (sha256 bbab315c79c3aebe99995800d10768b98a7b300ed613d5a02e4286ad5f2f96c4) Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as mesmas 81 f …"
    ],
    "deps": [
     "node:crypto",
@@ -29834,7 +29467,6 @@
     "alerts",
     "alerts_sent",
     "auth_logs",
-    "bitrix24_sync",
     "blocked_ips",
     "cache_refresh_log",
     "cache_status",
@@ -30067,8 +29699,8 @@
   },
   {
    "module": "src/integrations",
-   "files": 24,
-   "lines": 6394,
+   "files": 23,
+   "lines": 6142,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -30078,7 +29710,6 @@
     "acesso.tables.ts: acesso_t",
     "alerts.tables.ts: alerts_t",
     "barramento.tables.ts: barramento_t",
-    "bitrix24.tables.ts: bitrix24_t",
     "contrato.tables.ts: contrato_t",
     "credenciais.tables.ts: credenciais_t",
     "drivers.tables.ts: drivers_t",
@@ -30115,7 +29746,6 @@
     "src/integrations/supabase/types/acesso.tables.ts",
     "src/integrations/supabase/types/alerts.tables.ts",
     "src/integrations/supabase/types/barramento.tables.ts",
-    "src/integrations/supabase/types/bitrix24.tables.ts",
     "src/integrations/supabase/types/contrato.tables.ts",
     "src/integrations/supabase/types/credenciais.tables.ts",
     "src/integrations/supabase/types/drivers.tables.ts",
@@ -30137,7 +29767,7 @@
   {
    "module": "src/lib",
    "files": 134,
-   "lines": 10969,
+   "lines": 10971,
    "tables": [
     "active_tracking"
    ],
@@ -30303,7 +29933,7 @@
   {
    "module": "src/pages",
    "files": 184,
-   "lines": 33179,
+   "lines": 33177,
    "tables": [],
    "exports": [
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
@@ -30478,7 +30108,7 @@
    ],
    "docs": [
     "pageImports.ts: Item 605 (UX-008): fonte unica do chunk de cada tela para o prefetch. Antes este mapa vivia dentro de `usePrefetch.ts` com 33 rotas: 20 telas que existem em `App.tsx` (perfil, contatos, operacoes Lalamove, configuracoes, relatorios avancados, telemetria...) nunca eram pre-carregadas, e uma tela nova …",
-    "inventario-rotas.test.ts: UX-020 (item 465): o inventario das rotas x consumidores era feito a mao. Cada rota interna de `App.tsx` tem que estar na config (titulo/secao), passar pelo `ProtectedRoute` (papel) e pelo `SuspenseWrapper` (loader com fallback) — este teste percorre as 57 rotas e cobra os tres por rota."
+    "inventario-rotas.test.ts: UX-020 (item 465): o inventario das rotas x consumidores era feito a mao. Cada rota interna de `App.tsx` tem que estar na config (titulo/secao), passar pelo `ProtectedRoute` (papel) e pelo `SuspenseWrapper` (loader com fallback) — este teste percorre todas as rotas e cobra os tres por rota."
    ],
    "deps": [
     "lucide-react",
@@ -30647,8 +30277,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 374,
-   "lines": 62042,
+   "files": 353,
+   "lines": 57970,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -30656,11 +30286,6 @@
     "alerts_sent",
     "audit_log",
     "auth_logs",
-    "bitrix24_activities",
-    "bitrix24_spa_sync",
-    "bitrix24_stage_mappings",
-    "bitrix24_sync",
-    "bitrix24_tokens",
     "driver_approval_queue",
     "driver_evaluations",
     "driver_incidents",
@@ -30721,9 +30346,6 @@
    "exports": [
     "alert-rule.ts: ALERT_RULE_CHANNEL, AlertRowForRule, pickAlertRuleRows",
     "auth.ts: requireRole, isServiceRoleCaller, requireAdmin, fetchRoleResolution",
-    "bitrix24-domain.ts: ResolucaoDominio, normalizarHost, resolverDominioBitrix24, urlPortalBitrix24",
-    "bitrix24-oauth-state.ts: STATE_TTL_MS, VerificacaoState, assinarState, verificarState",
-    "bitrix24-token.ts: BitrixTokensRefreshable, RefreshResult, RefreshDeps, tokenExpirado, renovarTokenBitrix24",
     "callerId.ts: callerId",
     "contract.fixtures.ts: VALID_PAYLOADS, FieldCase, WRONG_TYPE, EMPTY_VALUE",
     "contract.ts: ContractVersion, SUPPORTED_VERSIONS, DEFAULT_VERSION, RECOMMENDED_VERSION, DEPRECATED_VERSIONS, DEPRECATION_SCHEDULE",
@@ -30758,15 +30380,18 @@
     "uapiVersion.ts: appVersion, appRevision",
     "vehicleType.ts: VehicleTypeEnum, SERVICE_TYPES_ACEITOS, toServiceTypeColumn, toVehicleTypeEnum",
     "sms.ts: TextChannelResult, DeliveryStatus, SmsSendResult, SmsInbound, SmsChannel, toGsm7",
-    "whatsapp-test.ts: WhatsAppTestSender, EnvReader, WHATSAPP_TEST_MISSING_CONFIG, whatsAppTestSender"
+    "whatsapp-test.ts: WhatsAppTestSender, EnvReader, WHATSAPP_TEST_MISSING_CONFIG, whatsAppTestSender",
+    "zapp.ts: ErrorAction, ERROR_CODE_ACTIONS, actionForErrorCode, SendOptions, ZappLocation, ZappContact",
+    "signature.ts: bodyForSignature, canonicalSignatureString, hmacSha256Hex, generateSignature, authorizationHeader",
+    "webhook-payload.ts: normalizeLalamoveV3Payload"
    ],
    "docs": [
     "alert-rule.ts: alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava.",
     "auth.ts: Versao fixa de proposito: `jsr:@supabase/supabase-js@2` resolvia para a ultima publicacao e, em 2026-12-15, a 2.120.1 do JSR trazia `npm:@supabase/auth-js@2.120.1` que o bundler do CLI nao montava — o deploy de TODAS as edges que importam este arquivo (14) falhava com \"failed to create the graph\". P …",
-    "bitrix24-domain.ts: Resolve o dominio do portal Bitrix24 de uma unica fonte confiavel. MOTIVO (achado C-007): bitrix24-sync aceitava `domain` da query string e fazia POST com client_id + client_secret para `https://<domain>/oauth/token/`. Quem tivesse login no sistema podia apontar para um host proprio e receber o secr …",
-    "bitrix24-oauth-state.ts: `state` assinado do retorno OAuth do Bitrix24 (etapa 280, achado M-142). MOTIVO: o redirect do Bitrix24 chega como GET de NAVEGADOR, sem header `Authorization`. Com `bitrix24-sync` em `verify_jwt = true` o gateway do Supabase respondia 401 antes de o codigo rodar, entao `oauth_callback` nunca execut …",
-    "bitrix24-token.ts: Renovacao do token OAuth do Bitrix24. Extraido do `bitrix24-sync` para poder ser chamado direto (sem HTTP contra a propria edge, que exige JWT e devolvia 401). Duas licoes que este modulo carrega, ambas observadas no defeito original: 1. o token renovado PRECISA voltar para quem chamou -- renovar e …",
-    "callerId.ts: Item 888 (J-02): identidade de quem chamou a edge, para o ledger de mensagens. Chamada interna (service_role) nao carrega `sub`: fica registrada como `service_role`, igual ao resto das edges. Token presente mas ilegivel vira `desconhecido` - nunca `service_role`, que mascararia um chamador real."
+    "callerId.ts: Item 888 (J-02): identidade de quem chamou a edge, para o ledger de mensagens. Chamada interna (service_role) nao carrega `sub`: fica registrada como `service_role`, igual ao resto das edges. Token presente mas ilegivel vira `desconhecido` - nunca `service_role`, que mascararia um chamador real.",
+    "contract.fixtures.ts: ============================================================================ Fixtures de contrato — payloads por contrato usados pelos testes do Deno e, via `src/contracts/fixtures/contratos.json`, pelo Vitest do front. Ficam fora do `contract.test.ts` porque um modulo de teste nao pode ser importad …",
+    "contract.integration.test.ts: ============================================================================ Testes de INTEGRAÇÃO I/O REAIS — chamam as Edge Functions IMPLANTADAS via HTTP e validam, contra o runtime real: 1. 422 → payload sem campo obrigatório retorna o formato único de erro. 2. Tipos → payload com tipo/enum incor …",
+    "contract.test.ts: ============================================================================ Testes de Contrato — Validam que payloads válidos e inválidos produzem respostas CONSISTENTES em todos os webhooks e Edge Functions. Cobertura: - Payload válido → ok:true - Campos ausentes → 422 + formato único - Tipos inco …"
    ],
    "deps": [
     "https:",
@@ -30785,12 +30410,6 @@
     "supabase/functions/_shared/approachRange.test.ts",
     "supabase/functions/_shared/auth.test.ts",
     "supabase/functions/_shared/auth.ts",
-    "supabase/functions/_shared/bitrix24-domain.test.ts",
-    "supabase/functions/_shared/bitrix24-domain.ts",
-    "supabase/functions/_shared/bitrix24-oauth-state.test.ts",
-    "supabase/functions/_shared/bitrix24-oauth-state.ts",
-    "supabase/functions/_shared/bitrix24-token.test.ts",
-    "supabase/functions/_shared/bitrix24-token.ts",
     "supabase/functions/_shared/callerId.test.ts",
     "supabase/functions/_shared/callerId.ts",
     "supabase/functions/_shared/contract-catch-scope.test.ts",
@@ -30859,13 +30478,19 @@
     "supabase/functions/_shared/vehicleType.ts",
     "supabase/functions/_shared/channels/sms.test.ts",
     "supabase/functions/_shared/channels/sms.ts",
-    "supabase/functions/_shared/channels/whatsapp-test.test.ts"
+    "supabase/functions/_shared/channels/whatsapp-test.test.ts",
+    "supabase/functions/_shared/channels/whatsapp-test.ts",
+    "supabase/functions/_shared/channels/zapp.circuito.test.ts",
+    "supabase/functions/_shared/channels/zapp.test.ts",
+    "supabase/functions/_shared/channels/zapp.ts",
+    "supabase/functions/_shared/lalamove/signature.test.ts",
+    "supabase/functions/_shared/lalamove/signature.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 341,
-   "lines": 23558,
+   "files": 342,
+   "lines": 23865,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -31063,7 +30688,6 @@
      "supabase/functions/lalamove-gateway/index.ts",
      "supabase/functions/lalamove-token-refresh/index.ts",
      "supabase/functions/lalamove-webhook/index.ts",
-     "supabase/functions/rotate-tokens/index.ts",
      "supabase/functions/zapp-callback/inbound-exec.ts"
     ],
     "select": [
@@ -31115,70 +30739,6 @@
     ],
     "insert": [
      "supabase/functions/new-device-alert/index.ts"
-    ]
-   },
-   "bitrix24_activities": {
-    "select": [
-     "supabase/functions/bitrix24-process-queue/index.ts",
-     "supabase/functions/bitrix24-spa-sync/index.ts"
-    ],
-    "insert": [
-     "supabase/functions/bitrix24-process-queue/index.ts",
-     "supabase/functions/bitrix24-spa-sync/index.ts",
-     "supabase/functions/bitrix24-sync/index.ts"
-    ]
-   },
-   "bitrix24_spa_sync": {
-    "select": [
-     "supabase/functions/bitrix24-spa-sync/index.ts"
-    ],
-    "upsert": [
-     "supabase/functions/bitrix24-spa-sync/index.ts"
-    ]
-   },
-   "bitrix24_stage_mappings": {
-    "select": [
-     "supabase/functions/bitrix24-process-queue/index.ts",
-     "supabase/functions/bitrix24-spa-sync/index.ts",
-     "supabase/functions/bitrix24-sync/index.ts"
-    ]
-   },
-   "bitrix24_sync": {
-    "select": [
-     "src/hooks/healthChecks.ts",
-     "supabase/functions/bitrix24-process-queue/concurrency.ts"
-    ],
-    "update": [
-     "supabase/functions/bitrix24-process-queue/concurrency.ts",
-     "supabase/functions/bitrix24-process-queue/index.ts"
-    ],
-    "ref": [
-     "supabase/functions/bitrix24-process-queue/index.ts"
-    ],
-    "upsert": [
-     "supabase/functions/bitrix24-sync/index.ts"
-    ]
-   },
-   "bitrix24_tokens": {
-    "upsert": [
-     "supabase/functions/bitrix24-oauth-callback/index.ts",
-     "supabase/functions/bitrix24-sync/index.ts"
-    ],
-    "select": [
-     "supabase/functions/bitrix24-process-queue/concurrency.ts",
-     "supabase/functions/bitrix24-process-queue/index.ts",
-     "supabase/functions/bitrix24-spa-sync/index.ts",
-     "supabase/functions/bitrix24-sync/index.ts",
-     "supabase/functions/rotate-tokens/index.ts"
-    ],
-    "update": [
-     "supabase/functions/bitrix24-process-queue/concurrency.ts",
-     "supabase/functions/bitrix24-spa-sync/index.ts",
-     "supabase/functions/bitrix24-sync/index.ts",
-     "supabase/functions/rotate-tokens/index.ts"
-    ],
-    "delete": [
-     "supabase/functions/bitrix24-sync/index.ts"
     ]
    },
    "blocked_ips": {
@@ -31356,7 +30916,6 @@
    },
    "ext_colaboradores": {
     "select": [
-     "supabase/functions/_shared/messaging/bitrix-colaboradores.ts",
      "supabase/functions/_shared/messaging/colaboradores-dp.ts"
     ],
     "ref": [
@@ -31557,8 +31116,6 @@
      "supabase/functions/_shared/messaging/auto-notices.ts",
      "supabase/functions/_shared/messaging/notify-driver.ts",
      "supabase/functions/_shared/pedidoCorrida.ts",
-     "supabase/functions/bitrix24-spa-sync/index.ts",
-     "supabase/functions/bitrix24-sync/index.ts",
      "supabase/functions/evaluate-driver/index.ts",
      "supabase/functions/job-worker/index.ts",
      "supabase/functions/lalamove-api/driverPosition.ts",
@@ -31577,7 +31134,6 @@
      "supabase/functions/job-worker/index.ts"
     ],
     "update": [
-     "supabase/functions/bitrix24-spa-sync/index.ts",
      "supabase/functions/job-worker/index.ts",
      "supabase/functions/lalamove-api/coordinates.ts",
      "supabase/functions/lalamove-api/index.ts",
@@ -31651,7 +31207,6 @@
      "src/hooks/useMessagingOrderVariables.ts",
      "supabase/functions/_shared/messaging/auto-notices.ts",
      "supabase/functions/_shared/messaging/notify-driver.ts",
-     "supabase/functions/bitrix24-spa-sync/index.ts",
      "supabase/functions/job-worker/index.ts",
      "supabase/functions/lalamove-api/index.ts",
      "supabase/functions/lalamove-api/proofsSync.ts",
@@ -31771,7 +31326,6 @@
      "supabase/functions/_shared/messaging/manual.ts",
      "supabase/functions/_shared/messaging/notify-driver.ts",
      "supabase/functions/_shared/messaging/ops-alerts.ts",
-     "supabase/functions/bitrix24-spa-sync/index.ts",
      "supabase/functions/job-worker/message-fallback.ts",
      "supabase/functions/zapp-callback/index.ts",
      "supabase/functions/zapp-callback/ledger.ts"
@@ -32191,33 +31745,6 @@
     "success",
     "user_agent",
     "user_id"
-   ],
-   "bitrix24_activities": [
-    "activity_type",
-    "deal_id",
-    "id",
-    "notification_message_id",
-    "subject"
-   ],
-   "bitrix24_spa_sync": [
-    "last_stage",
-    "order_id",
-    "spa_id",
-    "sync_status"
-   ],
-   "bitrix24_stage_mappings": [
-    "bitrix_stage_id",
-    "lalamove_status"
-   ],
-   "bitrix24_sync": [
-    "id",
-    "sync_status"
-   ],
-   "bitrix24_tokens": [
-    "domain",
-    "expires_at",
-    "id",
-    "refresh_token"
    ],
    "blocked_ips": [
     "attempts_count",
@@ -32936,25 +32463,6 @@
    "APP_URL": [
     "scripts/ui-audit/width-regression.mjs"
    ],
-   "BITRIX24_CLIENT_ID": [
-    "supabase/functions/bitrix24-oauth-callback/index.ts",
-    "supabase/functions/bitrix24-process-queue/index.ts",
-    "supabase/functions/bitrix24-sync/index.ts",
-    "supabase/functions/rotate-tokens/index.ts"
-   ],
-   "BITRIX24_CLIENT_SECRET": [
-    "supabase/functions/bitrix24-oauth-callback/index.ts",
-    "supabase/functions/bitrix24-process-queue/index.ts",
-    "supabase/functions/bitrix24-sync/index.ts",
-    "supabase/functions/rotate-tokens/index.ts"
-   ],
-   "BITRIX24_OAUTH_STATE_SECRET": [
-    "supabase/functions/bitrix24-oauth-callback/index.ts",
-    "supabase/functions/bitrix24-sync/index.ts"
-   ],
-   "BITRIX24_WEBHOOK_URL": [
-    "supabase/functions/bitrix24-spa-sync/index.ts"
-   ],
    "CATALOG_IDENTITY_PATH": [
     "scripts/db-audit/check-manifest-fresh.mjs"
    ],
@@ -33331,10 +32839,6 @@
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/queryTelemetry.ts",
     "supabase/functions/_shared/telemetry.ts",
-    "supabase/functions/bitrix24-oauth-callback/index.ts",
-    "supabase/functions/bitrix24-process-queue/index.ts",
-    "supabase/functions/bitrix24-spa-sync/index.ts",
-    "supabase/functions/bitrix24-sync/index.ts",
     "supabase/functions/check-driver-alerts/index.ts",
     "supabase/functions/check-external-api/index.ts",
     "supabase/functions/dp-sync/index.ts",
@@ -33358,7 +32862,6 @@
     "supabase/functions/passkey-login/index.ts",
     "supabase/functions/passkey-register/index.ts",
     "supabase/functions/password-reset-request/index.ts",
-    "supabase/functions/rotate-tokens/index.ts",
     "supabase/functions/route-analyzer/index.ts",
     "supabase/functions/send-manual-message/index.ts",
     "supabase/functions/send-notification/index.ts",
@@ -33380,10 +32883,6 @@
     "supabase/functions/_shared/logger.ts",
     "supabase/functions/_shared/queryTelemetry.ts",
     "supabase/functions/_shared/telemetry.ts",
-    "supabase/functions/bitrix24-oauth-callback/index.ts",
-    "supabase/functions/bitrix24-process-queue/index.ts",
-    "supabase/functions/bitrix24-spa-sync/index.ts",
-    "supabase/functions/bitrix24-sync/index.ts",
     "supabase/functions/check-driver-alerts/index.ts",
     "supabase/functions/check-external-api/index.ts",
     "supabase/functions/dp-sync/index.ts",
@@ -33408,7 +32907,6 @@
     "supabase/functions/passkey-login/index.ts",
     "supabase/functions/passkey-register/index.ts",
     "supabase/functions/password-reset-request/index.ts",
-    "supabase/functions/rotate-tokens/index.ts",
     "supabase/functions/route-analyzer/index.ts",
     "supabase/functions/send-manual-message/index.ts",
     "supabase/functions/send-notification/index.ts",
@@ -33573,9 +33071,6 @@
    ],
    "demo": [
     "scripts/supabase_snapshot/test_snapshot.py"
-   ],
-   "devolver_bitrix24_sync_travado": [
-    "supabase/functions/bitrix24-process-queue/index.ts"
    ],
    "driver_stats_manager": [
     "src/hooks/useCachedStats.ts"
@@ -33854,12 +33349,6 @@
    ]
   },
   "external": {
-   "https://${deps.domain}": [
-    "supabase/functions/_shared/bitrix24-token.ts"
-   ],
-   "https://${domain}": [
-    "supabase/functions/bitrix24-sync/index.ts"
-   ],
    "https://ai.gateway.lovable.dev": [
     "supabase/functions/route-analyzer/index.ts"
    ],
@@ -33947,12 +33436,9 @@
     "lalamove_status_history",
     "active_tracking",
     "driver_locations",
-    "bitrix24_sync",
-    "bitrix24_activities",
     "tracking_events",
     "lalamove_order_replacements",
     "lalamove_priority_fee_history",
-    "bitrix24_spa_sync",
     "order_geo_events"
    ],
    "drivers": [
@@ -34002,6 +33488,7 @@
    "acesso_papeis",
    "acesso_usuario",
    "alert_dedup",
+   "bitrix24_legado_arquivado",
    "chave_mestra_alvo",
    "chave_mestra_registro",
    "cron_job_logs",
@@ -34433,10 +33920,6 @@
     "column": "updated_at"
    },
    {
-    "table": "bitrix24_activities",
-    "column": "notification_message_id"
-   },
-   {
     "table": "driver_locations",
     "column": "driver_id"
    }
@@ -34568,22 +34051,6 @@
    },
    {
     "file": "src/contracts/schemas.generated.ts",
-    "name": "bitrix24SyncV1",
-    "kind": "discriminatedUnion",
-    "body": "\"action\", [ z.object({ action: z.literal(\"get_auth_url\"), domain: z.string().optional(), }), z.object({ action: z.literal(\"oauth_callback\"), code: z.string().min(1, \"code é obrigatório\"), domain: z.string().optional(), }), z.object({ action: z.literal(\"refresh_token\") }), // Espelha o z.object inline que já existia em index.ts:159-162. z.object({ action: z.literal(\"sync_order\"), orderId: z.string().uuid(\"orderId deve ser um UUID\"), dealId: z.union([z.string().min(1, \"dealId é obrigatório\"), z.number()]), }), z.object({ action: z.literal(\"get_connection_status\") }), z.object({ action: z.literal(\"get_deals\") }), z.object({ action: z.literal(\"disconnect\") }), ]",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "src/contracts/schemas.generated.ts",
-    "name": "bitrix24SpaSyncV1",
-    "kind": "discriminatedUnion",
-    "body": "\"action\", [ z.object({ action: z.literal(\"sync_order\"), orderId: z.string().uuid(\"orderId deve ser um UUID\"), status: z.string().min(1).max(40).optional(), }), z.object({ action: z.literal(\"preview_order\"), orderId: z.string().uuid(\"orderId deve ser um UUID\"), status: z.string().min(1).max(40).optional(), }), // Etapa 118: mensagem do ledger -> atividade na timeline do card do SPA. O // `messageId` e `notification_messages.id`; o handler resolve pedido/card e // nao muda stage, por isso nao aceita `status`. z.object({ action: z.literal(\"activity\"), orderId: z.string().uuid(\"orderId deve ser um UUID\"), messageId: z.string().uuid(\"messageId deve ser um UUID\"), }), ]",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "src/contracts/schemas.generated.ts",
     "name": "externalCompaniesTable",
     "kind": "enum",
     "body": "[ \"companies\", \"customers\", \"suppliers\", \"carriers\", \"contacts\", \"supplier_branches\", \"employees\", ]",
@@ -34689,6 +34156,26 @@
     "name": "lalamoveApiAmount",
     "kind": "union",
     "body": "[z.string().min(1), z.number()]",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/contracts/schemas.generated.ts",
+    "name": "lalamoveApiV1",
+    "kind": "discriminatedUnion",
+    "body": "\"action\", [ // Corpo ignorado pelo handler (index.ts:678-680, :1146-1149) → passthrough, // mesma convenção de cronWorkerBody (schemas.ts:283-288). z.object({ action: z.literal(\"cities\") }).passthrough(), z.object({ action: z.literal(\"sync\") }).passthrough(), // POST /v3/quotations — o case NÃO valida forma: o comentário em // index.ts:682-684 delega a validação à Lalamove (422 com o campo exato). // serviceType/stops ficam opcionais para não transformar erro upstream em 422 local. z.object({ action: z.literal(\"quotation\"), serviceType: z.string().min(1, \"serviceType é obrigatório\").optional(), language: z.string().optional(), scheduleAt: z.string().optional(), isRouteOptimized: z.boolean().optional(), specialRequests: z.array(z.string()).optional(), stops: z .array( z .object({ address: z …",
+    "refines": [
+     "orderId e amount são obrigatórios"
+    ],
+    "chain": [
+     "superRefine"
+    ]
+   },
+   {
+    "file": "src/contracts/schemas.generated.ts",
+    "name": "geoAdminV1",
+    "kind": "discriminatedUnion",
+    "body": "\"action\", [ z.object({ action: z.literal(\"rotate-mapbox-token\"), note: z.string().trim().min(1).max(200).optional(), dry_run: z.boolean().optional(), }), z.object({ action: z.literal(\"revoke-mapbox-token\"), token_id: z.string().regex(/^[0-9a-f]{24}$/i, \"token_id deve ser um ObjectId de 24 hex\"), }), ]",
     "refines": [],
     "chain": []
    },
@@ -34852,22 +34339,6 @@
    },
    {
     "file": "supabase/functions/_shared/schemas.ts",
-    "name": "bitrix24SyncV1",
-    "kind": "discriminatedUnion",
-    "body": "\"action\", [ z.object({ action: z.literal(\"get_auth_url\"), domain: z.string().optional(), }), z.object({ action: z.literal(\"oauth_callback\"), code: z.string().min(1, \"code é obrigatório\"), domain: z.string().optional(), }), z.object({ action: z.literal(\"refresh_token\") }), // Espelha o z.object inline que já existia em index.ts:159-162. z.object({ action: z.literal(\"sync_order\"), orderId: z.string().uuid(\"orderId deve ser um UUID\"), dealId: z.union([z.string().min(1, \"dealId é obrigatório\"), z.number()]), }), z.object({ action: z.literal(\"get_connection_status\") }), z.object({ action: z.literal(\"get_deals\") }), z.object({ action: z.literal(\"disconnect\") }), ]",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/_shared/schemas.ts",
-    "name": "bitrix24SpaSyncV1",
-    "kind": "discriminatedUnion",
-    "body": "\"action\", [ z.object({ action: z.literal(\"sync_order\"), orderId: z.string().uuid(\"orderId deve ser um UUID\"), status: z.string().min(1).max(40).optional(), }), z.object({ action: z.literal(\"preview_order\"), orderId: z.string().uuid(\"orderId deve ser um UUID\"), status: z.string().min(1).max(40).optional(), }), // Etapa 118: mensagem do ledger -> atividade na timeline do card do SPA. O // `messageId` e `notification_messages.id`; o handler resolve pedido/card e // nao muda stage, por isso nao aceita `status`. z.object({ action: z.literal(\"activity\"), orderId: z.string().uuid(\"orderId deve ser um UUID\"), messageId: z.string().uuid(\"messageId deve ser um UUID\"), }), ]",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/_shared/schemas.ts",
     "name": "externalCompaniesTable",
     "kind": "enum",
     "body": "[ \"companies\", \"customers\", \"suppliers\", \"carriers\", \"contacts\", \"supplier_branches\", \"employees\", ]",
@@ -34973,6 +34444,26 @@
     "name": "lalamoveApiAmount",
     "kind": "union",
     "body": "[z.string().min(1), z.number()]",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/schemas.ts",
+    "name": "lalamoveApiV1",
+    "kind": "discriminatedUnion",
+    "body": "\"action\", [ // Corpo ignorado pelo handler (index.ts:678-680, :1146-1149) → passthrough, // mesma convenção de cronWorkerBody (schemas.ts:283-288). z.object({ action: z.literal(\"cities\") }).passthrough(), z.object({ action: z.literal(\"sync\") }).passthrough(), // POST /v3/quotations — o case NÃO valida forma: o comentário em // index.ts:682-684 delega a validação à Lalamove (422 com o campo exato). // serviceType/stops ficam opcionais para não transformar erro upstream em 422 local. z.object({ action: z.literal(\"quotation\"), serviceType: z.string().min(1, \"serviceType é obrigatório\").optional(), language: z.string().optional(), scheduleAt: z.string().optional(), isRouteOptimized: z.boolean().optional(), specialRequests: z.array(z.string()).optional(), stops: z .array( z .object({ address: z …",
+    "refines": [
+     "orderId e amount são obrigatórios"
+    ],
+    "chain": [
+     "superRefine"
+    ]
+   },
+   {
+    "file": "supabase/functions/_shared/schemas.ts",
+    "name": "geoAdminV1",
+    "kind": "discriminatedUnion",
+    "body": "\"action\", [ z.object({ action: z.literal(\"rotate-mapbox-token\"), note: z.string().trim().min(1).max(200).optional(), dry_run: z.boolean().optional(), }), z.object({ action: z.literal(\"revoke-mapbox-token\"), token_id: z.string().regex(/^[0-9a-f]{24}$/i, \"token_id deve ser um ObjectId de 24 hex\"), }), ]",
     "refines": [],
     "chain": []
    },
@@ -35177,7 +34668,7 @@
    {
     "file": "src/contracts/schemas.generated.ts",
     "name": "ContractName",
-    "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | passkey-register | route-analyzer | check-external-api | test-notification | geo-gateway | bitrix24-process-queue | bitrix24-sync | bitrix24-spa-sync | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | rotate-tokens | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin | login-guard | web-vitals | sms-callback | send-manual-message | password-reset-request"
+    "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | passkey-register | route-analyzer | check-external-api | test-notification | geo-gateway | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin | login-guard | web-vitals | sms-callback | send-manual-message | password-reset-request"
    },
    {
     "file": "src/hooks/healthChecks.ts",
@@ -35267,7 +34758,7 @@
    {
     "file": "src/hooks/useJobQueue.ts",
     "name": "JOB_TYPES",
-    "values": "'notification', 'email', 'whatsapp', 'slack', 'bitrix_sync', 'bitrix_activity', 'lalamove_sync', 'pod_fetch', 'evaluation', 'webhook', 'message_fallback', 'geo_backfill', 'route_plan', 'eta_refresh',"
+    "values": "'notification', 'email', 'whatsapp', 'slack', 'lalamove_sync', 'pod_fetch', 'evaluation', 'webhook', 'message_fallback', 'geo_backfill', 'route_plan', 'eta_refresh',"
    },
    {
     "file": "src/hooks/useLalamoveUapi.ts",
@@ -35612,7 +35103,7 @@
    {
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "ContractName",
-    "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | passkey-register | route-analyzer | check-external-api | test-notification | geo-gateway | bitrix24-process-queue | bitrix24-sync | bitrix24-spa-sync | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | rotate-tokens | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin | login-guard | web-vitals | sms-callback | send-manual-message | password-reset-request"
+    "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | passkey-register | route-analyzer | check-external-api | test-notification | geo-gateway | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin | login-guard | web-vitals | sms-callback | send-manual-message | password-reset-request"
    },
    {
     "file": "supabase/functions/_shared/template.ts",
@@ -35738,16 +35229,6 @@
     "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
     "name": "ModoContrato",
     "values": "off | avisar | exigir"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.ts",
-    "name": "ChaveStage",
-    "values": "NEW | PREPARATION | APPROVAL | IN_PROCESS | WON | LOSE"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.ts",
-    "name": "AcaoSync",
-    "values": "criar | atualizar | pular"
    },
    {
     "file": "supabase/functions/evaluate-driver/fila.ts",
@@ -37353,10 +36834,6 @@
     "msg": "AudioContext not supported in this browser"
    },
    {
-    "file": "supabase/functions/_shared/bitrix24-oauth-state.ts",
-    "msg": "segredo ausente para assinar o state"
-   },
-   {
     "file": "supabase/functions/_shared/contract.fixtures.ts",
     "msg": ": {\n    payload: { ...VALID_PAYLOADS["
    },
@@ -37505,10 +36982,6 @@
     "msg": "objeto"
    },
    {
-    "file": "supabase/functions/bitrix24-sync/index.ts",
-    "msg": "Authorization code missing"
-   },
-   {
     "file": "supabase/functions/check-external-api/index.ts",
     "msg": "Unknown service: ${service}"
    },
@@ -37602,10 +37075,6 @@
    },
    {
     "file": "supabase/functions/job-worker/index.ts",
-    "msg": "Bitrix24 nao sincronizou o pedido ${orderId}: ${spaFalha ?? spaResposta?.error ?? "
-   },
-   {
-    "file": "supabase/functions/job-worker/index.ts",
     "msg": "Unknown job type: ${unknownType}"
    },
    {
@@ -37619,14 +37088,6 @@
    {
     "file": "supabase/functions/job-worker/index.ts",
     "msg": "geo_backfill orders: ${error.message}"
-   },
-   {
-    "file": "supabase/functions/job-worker/index.ts",
-    "msg": "payload sem orderId/messageId; nada a registrar no Bitrix24"
-   },
-   {
-    "file": "supabase/functions/job-worker/index.ts",
-    "msg": "payload sem order_id; nada a sincronizar no Bitrix24"
    },
    {
     "file": "supabase/functions/job-worker/index.ts",
@@ -39117,14 +38578,6 @@
     "text": "regra da RLS: admin com MFA validada na sess?o (AAL2)."
    },
    {
-    "file": "supabase/functions/_shared/bitrix24-domain.ts",
-    "text": "// A regra aqui e igualdade com valor configurado, nunca sufixo/regex: um dominio"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-domain.ts",
-    "text": "Aceita apenas host puro (sem esquema, sem caminho, sem porta, sem espaco)."
-   },
-   {
     "file": "supabase/functions/_shared/contract.fixtures.ts",
     "text": "// Ficam fora do `contract.test.ts` porque um modulo de teste nao pode ser"
    },
@@ -39245,10 +38698,6 @@
     "text": "ia de aviso de motorista que nunca sai a negocio do CRM que volta para"
    },
    {
-    "file": "supabase/functions/_shared/order-status-vocabulary.ts",
-    "text": "\"NEW\" e jogava o negocio de volta para a primeira coluna."
-   },
-   {
     "file": "supabase/functions/_shared/orderStatus.ts",
     "text": "o chamador deve ignorar o evento em vez de assumir um estado (o antigo"
    },
@@ -39343,30 +38792,6 @@
    {
     "file": "supabase/functions/_shared/messaging/auto-notices.ts",
     "text": "* M2 (etapa 102): vencido o prazo de resposta da cobranca de confirmacao, o"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-activity.ts",
-    "text": "Texto de card e regra de negocio, entao fica aqui e tem teste proprio."
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-activity.ts",
-    "text": "-1 para o reticulo caber dentro do limite."
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-colaboradores.ts",
-    "text": "2. `ext_colaboradores`, o espelho somente-leitura do Departamento_Pessoal_V3"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-colaboradores.ts",
-    "text": "não o ID, então repetido não pode virar mensagem repetida."
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-colaboradores.ts",
-    "text": "negócio (token vencido, escopo faltando)."
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-colaboradores.ts",
-    "text": "* Cliente Supabase mínimo — só o que este módulo usa. */"
    },
    {
     "file": "supabase/functions/_shared/messaging/colaboradores-dp.ts",
@@ -39515,66 +38940,6 @@
    {
     "file": "supabase/functions/_shared/promo-tarefas/inbox.ts",
     "text": "2. `tarefas.chave_idempotencia` única (`regra:chave_de_negocio`) → dois eventos do mesmo fato, uma tarefa;"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.ts",
-    "text": "criam duas atividades iguais no histórico do negócio. Antes de criar a"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.ts",
-    "text": "* Decide se a atividade de mudança de status já existe no negócio."
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.ts",
-    "text": "deve pular a linha, e não processá-la."
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.ts",
-    "text": "(aí o chamador deve RELER o token, e não renovar de novo)."
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/index.ts",
-    "text": "banco, nao pode derrubar o dreno da fila."
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/index.ts",
-    "text": "Etapa 183: prazo na chamada ao Bitrix."
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/index.ts",
-    "text": "Etapa 129: sem mapeamento, a etapa do negocio fica como esta. O fallback"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/index.ts",
-    "text": "registrada para o negócio (etapa 199: duas execuções sobrepostas liam"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/index.ts",
-    "text": "pertence a regra, nao ao transporte."
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.ts",
-    "text": "deixando `index.ts` apenas com I/O."
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.ts",
-    "text": "* Regra: campo vazio NAO entra. Os campos de endereco/telefone sao digitados"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.ts",
-    "text": "* Erro de negocio do Bitrix volta em HTTP 200 com `error`/`error_description`. */export function erroDaResposta(resposta: unknown): string | null {"
-   },
-   {
-    "file": "supabase/functions/bitrix24-sync/index.ts",
-    "text": "Etapa 183: prazo na chamada ao Bitrix."
-   },
-   {
-    "file": "supabase/functions/bitrix24-sync/index.ts",
-    "text": "Etapa 129: sem mapeamento e sem padrao conhecido, a etapa do negocio fica"
-   },
-   {
-    "file": "supabase/functions/bitrix24-sync/index.ts",
-    "text": "Etapa 244: erro de negocio do Bitrix volta em HTTP 200 com"
    },
    {
     "file": "supabase/functions/check-driver-alerts/index.ts",
@@ -40175,10 +39540,6 @@
    {
     "file": "supabase/functions/password-reset-request/index.ts",
     "text": "como rede de segurança do que é gravado e contado no rate limit."
-   },
-   {
-    "file": "supabase/functions/rotate-tokens/index.ts",
-    "text": "Deve ser chamada periodicamente (ex: a cada hora via cron job externo)"
    },
    {
     "file": "supabase/functions/route-analyzer/index.ts",
@@ -40880,7 +40241,7 @@
    {
     "table": "alert_configurations",
     "column": "(tabela)",
-    "rule": "constraint alert_configurations_fallback_channel_valid CHECK (fallback_channel IS NULL OR fallback_channel IN ('whatsapp','email','slack','sms','bitrix24','n8n'))"
+    "rule": "constraint alert_configurations_fallback_channel_valid CHECK (fallback_channel IS NULL OR fallback_channel IN ('whatsapp','email','slack','sms','n8n'))"
    },
    {
     "table": "alert_configurations",
@@ -40981,136 +40342,6 @@
     "table": "driver_locations",
     "column": "(tabela)",
     "rule": "constraint driver_locations_latitude_check CHECK (latitude >= -90 AND latitude <= 90), ADD CONSTRAINT driver_locations_longitude_check CHECK (longitude >= -180 AND longitude <= 180), ADD CONSTRAINT driver_locations_speed_check CHECK (speed_kmh IS NULL OR speed_kmh >= 0), ADD CONSTRAINT driver_locati …"
-   },
-   {
-    "table": "bitrix24_sync",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "bitrix24_sync",
-    "column": "order_id",
-    "rule": "FK → lalamove_orders.id ON DELETE CASCADE"
-   },
-   {
-    "table": "bitrix24_sync",
-    "column": "deal_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_sync",
-    "column": "last_synced_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "bitrix24_sync",
-    "column": "sync_status",
-    "rule": "default 'pending'"
-   },
-   {
-    "table": "bitrix24_sync",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "bitrix24_sync",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "bitrix24_sync",
-    "column": "(tabela)",
-    "rule": "constraint bitrix24_sync_order_id_key UNIQUE (order_id)"
-   },
-   {
-    "table": "bitrix24_activities",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "bitrix24_activities",
-    "column": "order_id",
-    "rule": "FK → lalamove_orders.id ON DELETE CASCADE"
-   },
-   {
-    "table": "bitrix24_activities",
-    "column": "activity_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_activities",
-    "column": "activity_type",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_activities",
-    "column": "subject",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_activities",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "bitrix24_activities",
-    "column": "(tabela)",
-    "rule": "constraint bitrix24_activities_card_requerido CHECK (deal_id IS NOT NULL OR spa_id IS NOT NULL)"
-   },
-   {
-    "table": "bitrix24_tokens",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "bitrix24_tokens",
-    "column": "access_token",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_tokens",
-    "column": "refresh_token",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_tokens",
-    "column": "expires_at",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_tokens",
-    "column": "domain",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_tokens",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "bitrix24_tokens",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "bitrix24_stage_mappings",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "bitrix24_stage_mappings",
-    "column": "lalamove_status",
-    "rule": "obrigatório; único"
-   },
-   {
-    "table": "bitrix24_stage_mappings",
-    "column": "bitrix_stage_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_stage_mappings",
-    "column": "created_at",
-    "rule": "default now()"
    },
    {
     "table": "driver_evaluations",
@@ -42658,36 +41889,6 @@
     "rule": "constraint lalamove_webhook_config_registered_by_fkey FOREIGN KEY (registered_by) REFERENCES auth.users(id) ON DELETE SET NULL"
    },
    {
-    "table": "bitrix24_spa_sync",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "bitrix24_spa_sync",
-    "column": "order_id",
-    "rule": "obrigatório; FK → lalamove_orders.id ON DELETE CASCADE"
-   },
-   {
-    "table": "bitrix24_spa_sync",
-    "column": "spa_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_spa_sync",
-    "column": "sync_status",
-    "rule": "default 'pending'; CHECK sync_status IN ('pending','success','error')"
-   },
-   {
-    "table": "bitrix24_spa_sync",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "bitrix24_spa_sync",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
     "table": "geo_settings",
     "column": "function",
     "rule": "PK; CHECK function IN ('tiles','autocomplete','geocode','reverse','route','matrix','static','snap','validate')"
@@ -43740,6 +42941,26 @@
    {
     "table": "evento_publicacao_falha",
     "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "bitrix24_legado_arquivado",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "bitrix24_legado_arquivado",
+    "column": "tabela",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "bitrix24_legado_arquivado",
+    "column": "dados",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "bitrix24_legado_arquivado",
+    "column": "arquivado_em",
     "rule": "default now()"
    },
    {
@@ -45375,11 +44596,6 @@
     "value": "\"in_app\""
    },
    {
-    "file": "supabase/functions/_shared/bitrix24-oauth-state.ts",
-    "name": "STATE_TTL_MS",
-    "value": "15"
-   },
-   {
     "file": "supabase/functions/_shared/contract.ts",
     "name": "DEFAULT_VERSION",
     "value": "\"v1\""
@@ -45508,26 +44724,6 @@
     "file": "supabase/functions/_shared/messaging/auto-notices.ts",
     "name": "ESCALATION_LOOKBACK_HOURS",
     "value": "6"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-activity.ts",
-    "name": "TIPO_MENSAGEM_ENVIADA",
-    "value": "\"driver_message\""
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-activity.ts",
-    "name": "TIPO_MENSAGEM_RECEBIDA",
-    "value": "\"driver_reply\""
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-activity.ts",
-    "name": "LIMITE_PREVIA",
-    "value": "280"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-activity.ts",
-    "name": "LIMITE_DESCRICAO",
-    "value": "1200"
    },
    {
     "file": "supabase/functions/_shared/messaging/dispatch.ts",
@@ -45998,11 +45194,6 @@
     "file": "supabase/functions/password-reset-request/rules.ts",
     "name": "MAX_EMAIL_LENGTH",
     "value": "254"
-   },
-   {
-    "file": "supabase/functions/rotate-tokens/expiracao.ts",
-    "name": "JANELA_ROTACAO_HORAS",
-    "value": "2"
    },
    {
     "file": "supabase/functions/route-analyzer/gate.ts",
@@ -47437,12 +46628,6 @@
     "field": "status",
     "value": "down",
     "kind": "compara"
-   },
-   {
-    "file": "src/hooks/healthChecks.ts",
-    "field": "sync_status",
-    "value": "pending",
-    "kind": "filtra"
    },
    {
     "file": "src/hooks/useAccessibilitySettings.ts",
@@ -49899,84 +49084,6 @@
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.ts",
-    "field": "type",
-    "value": "auto_status_update",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.ts",
-    "field": "sync_status",
-    "value": "processing",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.ts",
-    "field": "sync_status",
-    "value": "pending",
-    "kind": "filtra"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/index.ts",
-    "field": "sync_status",
-    "value": "error",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/index.ts",
-    "field": "sync_status",
-    "value": "error",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/index.ts",
-    "field": "type",
-    "value": "auto_status_update",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/index.ts",
-    "field": "sync_status",
-    "value": "error",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/index.ts",
-    "field": "sync_status",
-    "value": "pending",
-    "kind": "filtra"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/index.ts",
-    "field": "sync_status",
-    "value": "pending",
-    "kind": "filtra"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/index.ts",
-    "field": "sync_status",
-    "value": "processing",
-    "kind": "filtra"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/index.ts",
-    "field": "sync_status",
-    "value": "processing",
-    "kind": "filtra"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/index.ts",
-    "field": "sync_status",
-    "value": "processing",
-    "kind": "filtra"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.ts",
-    "field": "sync_status",
-    "value": "success",
-    "kind": "compara"
-   },
-   {
     "file": "supabase/functions/check-driver-alerts/index.ts",
     "field": "type",
     "value": "DRIVER_STOPPED",
@@ -50477,18 +49584,6 @@
    {
     "file": "supabase/functions/job-worker/index.ts",
     "field": "type",
-    "value": "bitrix_sync",
-    "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/job-worker/index.ts",
-    "field": "type",
-    "value": "bitrix_activity",
-    "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/job-worker/index.ts",
-    "field": "type",
     "value": "email",
     "kind": "compara"
    },
@@ -50821,12 +49916,6 @@
     "field": "status",
     "value": "pending",
     "kind": "filtra"
-   },
-   {
-    "file": "supabase/functions/rotate-tokens/index.ts",
-    "field": "type",
-    "value": "INTEGRATION_FAILURE",
-    "kind": "escreve"
    },
    {
     "file": "supabase/functions/route-analyzer/gate.ts",
@@ -51461,12 +50550,6 @@
     "body": "const weights = { LCP: 0.25, INP: 0.30, // INP is now a Core Web Vital CLS: 0.25, FCP: 0.10, TTFB: 0.10, }; let score = 0; let totalWeight = 0; for (const [name, weight] of Object.entries(weights)) { const metric = metrics[name]; if (metric) { const metricRating = metric.rating; const metricScore = metricRating === 'good' ? 100 : metricRating === 'needs-improvement' ? 50 : 0; score += metricScore * weight; totalWeight += weight; } } return totalWeight > 0 ? Math.round(score / totalWeight * 100) …"
    },
    {
-    "file": "supabase/functions/_shared/bitrix24-oauth-state.ts",
-    "name": "iguaisSeguro",
-    "params": "a: string, b: string",
-    "body": "const ba = new TextEncoder().encode(a); const bb = new TextEncoder().encode(b); if (ba.length !== bb.length) return false; let diff = 0; for (let i = 0; i < ba.length; i++) diff |= ba[i] ^ bb[i]; return diff === 0;"
-   },
-   {
     "file": "supabase/functions/_shared/channels/zapp.ts",
     "name": "coordenadasValidas",
     "params": "location: ZappLocation",
@@ -51939,10 +51022,6 @@
    {
     "file": "src/types/lalamove.ts",
     "line": "ORDER_TIMEOUT: 5,"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-oauth-state.ts",
-    "line": "export const STATE_TTL_MS = 15 * 60 * 1000;"
    },
    {
     "file": "supabase/functions/_shared/messaging/notify-driver.ts",
@@ -63961,118 +63040,6 @@
     "name": "requireAdmin existe e devolve 401 sem Authorization (TS2305 corrigido)"
    },
    {
-    "file": "supabase/functions/_shared/bitrix24-domain.test.ts",
-    "name": "normalizarHost aceita host puro e limpa esquema/caminho"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-domain.test.ts",
-    "name": "normalizarHost rejeita esquema, porta, espaco interno e valores nao-string"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-domain.test.ts",
-    "name": "secret vence o dominio gravado"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-domain.test.ts",
-    "name": "dominio envenenado por sufixo e recusado quando o secret define o portal"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-domain.test.ts",
-    "name": "sem secret, cai no dominio gravado quando ele e host valido"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-domain.test.ts",
-    "name": "sem secret e sem dominio gravado, falha com motivo"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-domain.test.ts",
-    "name": "secret invalido falha em vez de cair no gravado"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-oauth-state.test.ts",
-    "name": "state gerado a partir de get_auth_url e aceito no retorno"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-oauth-state.test.ts",
-    "name": "state assinado com outro segredo e recusado"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-oauth-state.test.ts",
-    "name": "state adulterado (expira trocado) e recusado"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-oauth-state.test.ts",
-    "name": "state vencido e recusado mesmo com assinatura valida"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-oauth-state.test.ts",
-    "name": "state ausente ou malformado e recusado"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-oauth-state.test.ts",
-    "name": "sem segredo configurado nada e assinado nem aceito (fail-closed)"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
-    "name": "tokenExpirado: data no passado expira"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
-    "name": "tokenExpirado: data no futuro vale"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
-    "name": "tokenExpirado: data vazia conta como expirada"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
-    "name": "tokenExpirado: data ilegivel conta como expirada"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
-    "name": "renovar: sucesso devolve o access_token NOVO"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
-    "name": "renovar: grava o refresh_token rotacionado"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
-    "name": "renovar: expires_at respeita o expires_in menos a margem de 60s"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
-    "name": "renovar: provedor devolve error -> erro legivel, nao RangeError/500"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
-    "name": "renovar: 401 do provedor vira 400 (credencial, nao indisponibilidade)"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
-    "name": "renovar: 500 do provedor vira 502"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
-    "name": "renovar: sem expires_in nao monta data invalida"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
-    "name": "renovar: resposta sem JSON vira 502"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
-    "name": "renovar: falha de rede vira 502 com detalhe"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
-    "name": "renovar: sem credenciais nao chama o provedor"
-   },
-   {
-    "file": "supabase/functions/_shared/bitrix24-token.test.ts",
-    "name": "renovar: falha ao gravar aborta com 500 (refresh ja rotacionado no Bitrix)"
-   },
-   {
     "file": "supabase/functions/_shared/callerId.test.ts",
     "name": "callerId: sem cabecalho vira service_role (chamada interna)"
    },
@@ -64279,14 +63246,6 @@
    {
     "file": "supabase/functions/_shared/contract.test.ts",
     "name": "[lalamove-gateway] action acima de 64 caracteres retorna 422"
-   },
-   {
-    "file": "supabase/functions/_shared/contract.test.ts",
-    "name": "[bitrix24-sync] oauth_callback sem code retorna 422"
-   },
-   {
-    "file": "supabase/functions/_shared/contract.test.ts",
-    "name": "[bitrix24-sync] ação desconhecida retorna 422 nomeando action"
    },
    {
     "file": "supabase/functions/_shared/contract.test.ts",
@@ -65477,74 +64436,6 @@
     "name": "M2: sem linha de rota o prazo cai no padrao de 5 min"
    },
    {
-    "file": "supabase/functions/_shared/messaging/bitrix-activity.test.ts",
-    "name": "evento vira texto legivel e codigo desconhecido nao quebra"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-activity.test.ts",
-    "name": "mensagem enviada vira atividade de envio com destinatario e previa"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-activity.test.ts",
-    "name": "mensagem recebida vira resposta recebida e nunca leva selo de falha"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-activity.test.ts",
-    "name": "status sem entrega aparece no assunto com o codigo do erro"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-activity.test.ts",
-    "name": "status sem entrega e sem codigo ainda avisa no assunto"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-activity.test.ts",
-    "name": "canal e papel fora do mapa caem no valor cru"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-activity.test.ts",
-    "name": "previa longa e cortada com reticulo"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-activity.test.ts",
-    "name": "sem previa nao gera linha vazia de previa"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts",
-    "name": "parseUsuariosBitrix: junta nome, normaliza e-mail e descarta linha sem ID"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts",
-    "name": "parseUsuariosBitrix: corpo com error (token vencido) nao vira contato"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts",
-    "name": "telefoneDoContato: WORK_PHONE invalido cai para PERSONAL_MOBILE"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts",
-    "name": "resolverDestinos: portal vence o espelho e celular vence telefone"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts",
-    "name": "resolverDestinos: dois cargos com o mesmo telefone nao geram mensagem duplicada"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts",
-    "name": "buscarUsuariosBitrix: auth vai no corpo e FILTER[ID][] em lote"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts",
-    "name": "buscarUsuariosBitrix: 200 com error_description vira erro legivel"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts",
-    "name": "resolverColaboradoresParaZapp: sem token ainda responde, marcando todos como faltando"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts",
-    "name": "buscarEspelhoColaboradores: dedup e-mail e tolera erro do banco"
-   },
-   {
     "file": "supabase/functions/_shared/messaging/colaboradores-dp.test.ts",
     "name": "chaveEmail nao confunde grupo @g.us com e-mail"
    },
@@ -66179,18 +65070,6 @@
    {
     "file": "supabase/functions/_shared/messaging/__tests__/orderStatusVocabulary.test.ts",
     "name": "vocabulario: encerrados ficam fora do pedido vivo"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/__tests__/orderStatusVocabulary.test.ts",
-    "name": "bitrixStageFor: sem mapeamento e sem padrao devolve null (etapa preservada)"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/__tests__/orderStatusVocabulary.test.ts",
-    "name": "bitrixStageFor: mapeamento cadastrado vence o padrao do status"
-   },
-   {
-    "file": "supabase/functions/_shared/messaging/__tests__/orderStatusVocabulary.test.ts",
-    "name": "bitrixStageFor: status novo nao joga o negocio de volta para a primeira coluna"
    },
    {
     "file": "supabase/functions/_shared/messaging/__tests__/rateLimitRecipientFilter.test.ts",
@@ -66915,118 +65794,6 @@
    {
     "file": "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
     "name": "motivoDoErro: só nome, código e motivo em snake_case; texto livre fica de fora"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
-    "name": "atividade: primeira transicao cria"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
-    "name": "atividade: mesma transicao no mesmo deal NAO duplica"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
-    "name": "atividade: status diferente no mesmo deal cria"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
-    "name": "atividade: mesmo status em OUTRO deal cria (a chave e o par deal+status)"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
-    "name": "atividade: atividade de outro tipo com o mesmo texto nao bloqueia"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
-    "name": "token: ganha a corrida quando o update condicional volta linha"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
-    "name": "token: perde a corrida quando ninguem renovou por este processo (0 linhas)"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
-    "name": "token: erro do banco nao e confundido com derrota na corrida"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
-    "name": "claim: linha pending vira processing e conta como reservada"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
-    "name": "claim: quem perde a corrida NAO reserva (select volta vazio)"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
-    "name": "claim: erro do banco nao vira reserva"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-    "name": "montarStageId usa o formato DT<entityType>_<category>:<CHAVE>"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-    "name": "resolverStage traduz status terminal para WON/LOSE"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-    "name": "resolverStage mantem o pedido em IN_PROCESS enquanto esta na rua"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-    "name": "resolverStage cai em IN_PROCESS para status desconhecido"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-    "name": "resolverStage respeita o mapeamento configurado no banco"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-    "name": "montarCamposItem preenche os campos do mapa 7.3 e descarta vazio"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-    "name": "montarCamposItem marca entregue apenas em COMPLETED"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-    "name": "decidirSync cria quando o pedido ainda nao tem spa_id"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-    "name": "decidirSync atualiza quando o spa_id ja existe"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-    "name": "decidirSync pula quando o item ja esta no stage de destino"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-    "name": "decidirSync nao pula quando a ultima sincronizacao falhou"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-    "name": "extrairIdDoComentario le result numerico de crm.timeline.comment.add"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-    "name": "extrairSpaId le result.item.id"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-    "name": "erroDaResposta le a recusa que vem em HTTP 200"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-    "name": "montarCamposItem le priority_fee como taxas e duration_minutes como duracao"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-    "name": "montarCamposItem usa vehicle_type quando o pedido nao tem service_type"
-   },
-   {
-    "file": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-    "name": "montarCamposItem leva pod_received para a flag temPod"
    },
    {
     "file": "supabase/functions/check-driver-alerts/supplierNoticeDedup.test.ts",
@@ -69589,34 +68356,6 @@
     "name": "clientIp: X-Forwarded-For, CDN e ausencia"
    },
    {
-    "file": "supabase/functions/rotate-tokens/expiracao.test.ts",
-    "name": "janela: limite e duas horas a frente do agora"
-   },
-   {
-    "file": "supabase/functions/rotate-tokens/expiracao.test.ts",
-    "name": "janela: nao modifica a data recebida"
-   },
-   {
-    "file": "supabase/functions/rotate-tokens/expiracao.test.ts",
-    "name": "janela: atravessa a virada do dia sem perder horas"
-   },
-   {
-    "file": "supabase/functions/rotate-tokens/expiracao.test.ts",
-    "name": "novaExpiracao: soma expires_in em segundos"
-   },
-   {
-    "file": "supabase/functions/rotate-tokens/expiracao.test.ts",
-    "name": "novaExpiracao: expires_in ausente nao gera data invalida"
-   },
-   {
-    "file": "supabase/functions/rotate-tokens/expiracao.test.ts",
-    "name": "novaExpiracao: valor negativo nao empurra a validade para tras"
-   },
-   {
-    "file": "supabase/functions/rotate-tokens/expiracao.test.ts",
-    "name": "novaExpiracao: fracao de segundo e truncada"
-   },
-   {
     "file": "supabase/functions/route-analyzer/gate.test.ts",
     "name": "getCaller reconhece service_role e o sub do usuario"
    },
@@ -69706,7 +68445,7 @@
    },
    {
     "file": "supabase/functions/send-notification/fallback.test.ts",
-    "name": "o CHECK do banco ainda aceita bitrix24 (por isso a recusa vive no codigo)"
+    "name": "o CHECK do banco recusa bitrix24 (20261221150000 tirou o canal da lista)"
    },
    {
     "file": "supabase/functions/send-notification/fallback.test.ts",
@@ -70834,10 +69573,6 @@
    },
    {
     "file": "src/integrations/supabase/types/alerts.tables.ts",
-    "call": "notify_bitrix24_task"
-   },
-   {
-    "file": "src/integrations/supabase/types/alerts.tables.ts",
     "call": "notify_email"
    },
    {
@@ -70879,10 +69614,6 @@
    {
     "file": "src/lib/lalamove-api.ts",
     "call": "invoke("
-   },
-   {
-    "file": "src/pages/AlertConfigurationsPage.tsx",
-    "call": "notify_bitrix24_task"
    },
    {
     "file": "src/pages/AlertConfigurationsPage.tsx",
@@ -71331,6 +70062,10 @@
    {
     "file": "supabase/migrations/20261221104000_trigger_atividade_mensagem.sql",
     "call": "notify"
+   },
+   {
+    "file": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql",
+    "call": "notify_bitrix24_task"
    },
    {
     "file": "supabase/migrations/20261224140000_alert_driver_no_confirmation.sql",
@@ -74241,15 +72976,6 @@
     "src": "supabase/migrations/20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql"
    },
    {
-    "name": "on_order_status_change_sync_bitrix24",
-    "when": "AFTER UPDATE OF STATUS",
-    "table": "lalamove_orders",
-    "function": "trigger_bitrix24_sync",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20251224183135_7bee6f7f-f6a0-4c50-8a8e-e08a57ff2b25.sql"
-   },
-   {
     "name": "audit_drivers_trigger",
     "when": "AFTER UPDATE",
     "table": "drivers",
@@ -74484,15 +73210,6 @@
     "src": "supabase/migrations/20261219090000_user_preferences.sql"
    },
    {
-    "name": "trg_bitrix_activity_mensagem",
-    "when": "AFTER INSERT OR UPDATE OF STATUS",
-    "table": "notification_messages",
-    "function": "enfileirar_atividade_bitrix24",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261221104000_trigger_atividade_mensagem.sql"
-   },
-   {
     "name": "trg_guard_order_status_transition",
     "when": "BEFORE UPDATE OF STATUS",
     "table": "lalamove_orders",
@@ -74654,22 +73371,6 @@
     "body": "BEGIN NEW.updated_at = now(); RETURN NEW; END;",
     "raises": [],
     "tables": []
-   },
-   "trigger_bitrix24_sync": {
-    "args": "",
-    "returns": "trigger",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261231170000_bitrix24_sync_claim_devolve_pending.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE sync_record RECORD; v_deal_id integer; BEGIN IF OLD.status IS DISTINCT FROM NEW.status THEN SELECT * INTO sync_record FROM bitrix24_sync WHERE order_id = NEW.id LIMIT 1; IF sync_record IS NOT NULL OR NEW.bitrix24_deal_id IS NOT NULL THEN v_deal_id := COALESCE(sync_record.deal_id, NEW.bitrix24_deal_id); INSERT INTO bitrix24_sync (order_id, deal_id, sync_status, last_synced_at) VALUES (NEW.id, v_deal_id, 'pending', now()) ON CONFLICT (order_id) DO UPDATE SET sync_status = 'pending', last_synced_at = now(); PERFORM public.add_job( 'bitrix_sync', jsonb_build_object( 'order_id', NEW.id, 'deal_id', v_deal_id, 'status', NEW.status ), 5, 3, 'bitrix:' || NEW.id::text || ':' || NEW.status::tex …",
-    "raises": [],
-    "tables": [
-     "NEW",
-     "SET",
-     "bitrix24_sync",
-     "sync_record"
-    ]
    },
    "cleanup_old_system_logs": {
     "args": "",
@@ -76382,17 +75083,18 @@
      "lalamove_orders"
     ]
    },
-   "enfileirar_atividade_bitrix24": {
-    "args": "",
-    "returns": "trigger",
+   "enfileirar_job": {
+    "args": "p_type text, p_payload jsonb, p_priority integer DEFAULT 5, p_max_attempts integer DEFAULT 3",
+    "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261221104000_trigger_atividade_mensagem.sql",
+    "src": "supabase/migrations/20270105091000_hardening_enfileirar_job_por_papel.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_notificavel CONSTANT text[] := ARRAY['sent', 'delivered', 'read', 'failed', 'uncertain', 'expired']; v_parte_final CONSTANT text[] := ARRAY['sent', 'delivered', 'read']; BEGIN IF NEW.order_id IS NULL THEN RETURN NEW; END IF; IF NOT (NEW.direction = 'inbound' OR NEW.status = ANY (v_notificavel)) THEN RETURN NEW; END IF; IF TG_OP = 'UPDATE' THEN IF OLD.status = ANY (v_parte_final) AND NEW.status = ANY (v_parte_final) THEN RETURN NEW; END IF; END IF; IF EXISTS ( SELECT 1 FROM public.bitrix24_activities a WHERE a.notification_message_id = NEW.id ) THEN RETURN NEW; END IF; BEGIN PERFORM public.add_job( p_type => 'bitrix_activity', p_payload => jsonb_build_object('orderId', NEW.order_id, …",
+    "body": "DECLARE v_tipos text[] := ARRAY['webhook','notification','evaluation','bitrix_sync','email','whatsapp','slack', 'lalamove_sync','pod_fetch','geo_backfill','route_plan','eta_refresh', 'message_fallback','bitrix_activity']; v_tipos_so_admin text[] := ARRAY['webhook','notification','email','whatsapp','slack']; v_eh_admin boolean; v_eh_gerente boolean; v_id uuid; BEGIN v_eh_admin := public.has_role(auth.uid(), 'admin'::public.app_role); v_eh_gerente := public.has_role(auth.uid(), 'manager'::public.app_role); IF NOT (v_eh_admin OR v_eh_gerente) THEN RETURN jsonb_build_object('created', false, 'reason', 'sem_permissao'); END IF; IF NOT (p_type = ANY (v_tipos)) THEN RETURN jsonb_build_object('creat …",
     "raises": [],
     "tables": [
-     "bitrix24_activities"
+     "job_queue",
+     "v_id"
     ]
    },
    "lgpd_esquecer_telefone": {
@@ -76497,6 +75199,22 @@
      "v_status"
     ]
    },
+   "trigger_bitrix24_sync": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231170000_bitrix24_sync_claim_devolve_pending.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE sync_record RECORD; v_deal_id integer; BEGIN IF OLD.status IS DISTINCT FROM NEW.status THEN SELECT * INTO sync_record FROM bitrix24_sync WHERE order_id = NEW.id LIMIT 1; IF sync_record IS NOT NULL OR NEW.bitrix24_deal_id IS NOT NULL THEN v_deal_id := COALESCE(sync_record.deal_id, NEW.bitrix24_deal_id); INSERT INTO bitrix24_sync (order_id, deal_id, sync_status, last_synced_at) VALUES (NEW.id, v_deal_id, 'pending', now()) ON CONFLICT (order_id) DO UPDATE SET sync_status = 'pending', last_synced_at = now(); PERFORM public.add_job( 'bitrix_sync', jsonb_build_object( 'order_id', NEW.id, 'deal_id', v_deal_id, 'status', NEW.status ), 5, 3, 'bitrix:' || NEW.id::text || ':' || NEW.status::tex …",
+    "raises": [],
+    "tables": [
+     "NEW",
+     "SET",
+     "bitrix24_sync",
+     "sync_record"
+    ]
+   },
    "devolver_bitrix24_sync_travado": {
     "args": "p_idade_minutos integer DEFAULT 10",
     "returns": "integer",
@@ -76576,20 +75294,6 @@
     "raises": [],
     "tables": [
      "cron"
-    ]
-   },
-   "enfileirar_job": {
-    "args": "p_type text, p_payload jsonb, p_priority integer DEFAULT 5, p_max_attempts integer DEFAULT 3",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20270105091000_hardening_enfileirar_job_por_papel.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_tipos text[] := ARRAY['webhook','notification','evaluation','bitrix_sync','email','whatsapp','slack', 'lalamove_sync','pod_fetch','geo_backfill','route_plan','eta_refresh', 'message_fallback','bitrix_activity']; v_tipos_so_admin text[] := ARRAY['webhook','notification','email','whatsapp','slack']; v_eh_admin boolean; v_eh_gerente boolean; v_id uuid; BEGIN v_eh_admin := public.has_role(auth.uid(), 'admin'::public.app_role); v_eh_gerente := public.has_role(auth.uid(), 'manager'::public.app_role); IF NOT (v_eh_admin OR v_eh_gerente) THEN RETURN jsonb_build_object('created', false, 'reason', 'sem_permissao'); END IF; IF NOT (p_type = ANY (v_tipos)) THEN RETURN jsonb_build_object('creat …",
-    "raises": [],
-    "tables": [
-     "job_queue",
-     "v_id"
     ]
    },
    "get_performance_por_periodo": {
@@ -78168,15 +76872,15 @@
    },
    "orders_operator_view": {
     "body": "SELECT id, lalamove_id, status, pickup_address, delivery_address, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN customer_phone ELSE '***RESTRITO***'::text END AS customer_phone, customer_name, vehicle_type, total_cost, currency, scheduled_at, estimated_delivery, actual_delivery, driver_id, is_urgent, outcome, delay_minutes, duration_minutes, distance_meters, tags, department, cost_center, internal_status, internal_order_id, share_link, internal_notes, custom_rating, quotation_id, pickup_latitude, pickup_longitude, delivery_latitude, deliv …",
-    "src": "supabase/migrations/20260315204037_141bd3c8-a60f-4d99-9e9b-8dfb511cb1ac.sql"
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
    },
    "drivers_safe_view": {
     "body": "SELECT id, name, vehicle_type, status, rating, risk_score, risk_level, total_deliveries, completed_deliveries, failed_deliveries, cancelled_deliveries, success_rate, failure_rate, avg_delay_minutes, lalamove_id, vehicle_plate, photo_url, blacklisted, blacklist_reason, whitelisted, notes, last_active_at, last_delivery_at, last_evaluated_at, first_seen_at, external_rating, external_success_rate, external_total_deliveries, risk_reasons, created_at, updated_at, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN phone ELSE '***RESTRITO***'::text EN …",
     "src": "supabase/migrations/20260315204037_141bd3c8-a60f-4d99-9e9b-8dfb511cb1ac.sql"
    },
    "orders_safe_view": {
-    "body": "SELECT id, lalamove_id, status, vehicle_type, customer_name, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN customer_phone ELSE '***RESTRITO***'::text END AS customer_phone, pickup_address, delivery_address, total_cost, currency, scheduled_at, estimated_delivery, actual_delivery, driver_id, bitrix24_deal_id, share_link, tags, metadata, internal_notes, internal_order_id, internal_status, department, cost_center, quotation_id, is_urgent, outcome, delay_minutes, custom_rating, distance_meters, duration_minutes, pickup_latitude, pickup_longitu …",
-    "src": "supabase/migrations/20260315204037_141bd3c8-a60f-4d99-9e9b-8dfb511cb1ac.sql"
+    "body": "SELECT id, lalamove_id, status, vehicle_type, customer_name, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN customer_phone ELSE '***RESTRITO***'::text END AS customer_phone, pickup_address, delivery_address, total_cost, currency, scheduled_at, estimated_delivery, actual_delivery, driver_id, share_link, tags, metadata, internal_notes, internal_order_id, internal_status, department, cost_center, quotation_id, is_urgent, outcome, delay_minutes, custom_rating, distance_meters, duration_minutes, pickup_latitude, pickup_longitude, delivery_latit …",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
    },
    "geo_usage_month": {
     "body": "SELECT provider, function, sku, SUM(count) AS count, SUM(est_cost_usd) AS est_cost_usd FROM public.geo_usage WHERE day >= date_trunc('month', CURRENT_DATE)::date GROUP BY provider, function, sku",
@@ -78381,14 +77085,6 @@
     "limit": "1000"
    },
    {
-    "file": "supabase/functions/bitrix24-process-queue/index.ts",
-    "limit": "1"
-   },
-   {
-    "file": "supabase/functions/bitrix24-process-queue/index.ts",
-    "limit": "10"
-   },
-   {
     "file": "supabase/functions/check-driver-alerts/index.ts",
     "limit": "1"
    },
@@ -78552,30 +77248,6 @@
      "type": "TEXT NOT NULL DEFAULT 'pending'"
     },
     {
-     "table": "bitrix24_sync",
-     "column": "sync_status",
-     "enum": "",
-     "allowed": [],
-     "default": "pending",
-     "type": "TEXT NOT NULL DEFAULT 'pending'"
-    },
-    {
-     "table": "bitrix24_stage_mappings",
-     "column": "lalamove_status",
-     "enum": "",
-     "allowed": [],
-     "default": "",
-     "type": "TEXT NOT NULL UNIQUE"
-    },
-    {
-     "table": "bitrix24_stage_mappings",
-     "column": "bitrix_stage_name",
-     "enum": "",
-     "allowed": [],
-     "default": "",
-     "type": "TEXT"
-    },
-    {
      "table": "job_queue",
      "column": "status",
      "enum": "",
@@ -78636,26 +77308,6 @@
      "allowed": [],
      "default": "",
      "type": "INTEGER NOT NULL"
-    },
-    {
-     "table": "bitrix24_spa_sync",
-     "column": "last_stage",
-     "enum": "",
-     "allowed": [],
-     "default": "",
-     "type": "text"
-    },
-    {
-     "table": "bitrix24_spa_sync",
-     "column": "sync_status",
-     "enum": "",
-     "allowed": [
-      "error",
-      "pending",
-      "success"
-     ],
-     "default": "pending",
-     "type": "text NOT NULL DEFAULT 'pending' CHECK (sync_status IN ('pending','success','error'))"
     },
     {
      "table": "order_geo_events",
@@ -79178,10 +77830,6 @@
      "MESSAGING_CALLBACK_STUCK": [
       "escreve:supabase/functions/_shared/messaging/ops-alerts.ts"
      ],
-     "auto_status_update": [
-      "escreve:supabase/functions/bitrix24-process-queue/concurrency.ts",
-      "escreve:supabase/functions/bitrix24-process-queue/index.ts"
-     ],
      "SUPPLIER_DELAY_NOTICE": [
       "escreve:supabase/functions/check-driver-alerts/index.ts"
      ],
@@ -79202,19 +77850,12 @@
       "escreve:supabase/functions/lalamove-api/index.ts",
       "escreve:supabase/functions/lalamove-gateway/index.ts",
       "escreve:supabase/functions/lalamove-token-refresh/index.ts",
-      "escreve:supabase/functions/rotate-tokens/index.ts",
       "filtra:supabase/functions/lalamove-token-refresh/index.ts"
      ],
      "GEO_BUDGET_WARNING": [
       "escreve:supabase/functions/geo-gateway/index.ts"
      ],
      "evaluation": [
-      "compara:supabase/functions/job-worker/index.ts"
-     ],
-     "bitrix_sync": [
-      "compara:supabase/functions/job-worker/index.ts"
-     ],
-     "bitrix_activity": [
       "compara:supabase/functions/job-worker/index.ts"
      ],
      "email": [
@@ -79876,23 +78517,6 @@
       "escreve:supabase/functions/_shared/resilienciaIntegracao.ts"
      ]
     },
-    "sync_status": {
-     "pending": [
-      "filtra:src/hooks/healthChecks.ts",
-      "filtra:supabase/functions/bitrix24-process-queue/concurrency.ts",
-      "filtra:supabase/functions/bitrix24-process-queue/index.ts"
-     ],
-     "processing": [
-      "escreve:supabase/functions/bitrix24-process-queue/concurrency.ts",
-      "filtra:supabase/functions/bitrix24-process-queue/index.ts"
-     ],
-     "error": [
-      "escreve:supabase/functions/bitrix24-process-queue/index.ts"
-     ],
-     "success": [
-      "compara:supabase/functions/bitrix24-spa-sync/mapping.ts"
-     ]
-    },
     "p_queue_status": {
      "APPROVED": [
       "escreve:src/hooks/useApprovalActions.ts"
@@ -80146,74 +78770,12 @@
     "UPDATE": [],
     "DELETE": []
    },
-   "bitrix24_activities": {
+   "bitrix24_legado_arquivado": {
     "rls": "enabled",
-    "SELECT": [
-     "public: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)"
-    ],
-    "INSERT": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')"
-    ],
-    "UPDATE": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')"
-    ],
-    "DELETE": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
-    ]
-   },
-   "bitrix24_spa_sync": {
-    "rls": "enabled",
-    "SELECT": [
-     "authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'manager'::app_role)"
-    ],
+    "SELECT": [],
     "INSERT": [],
     "UPDATE": [],
     "DELETE": []
-   },
-   "bitrix24_stage_mappings": {
-    "rls": "enabled",
-    "SELECT": [
-     "public: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)"
-    ],
-    "INSERT": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')"
-    ],
-    "UPDATE": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')"
-    ],
-    "DELETE": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
-    ]
-   },
-   "bitrix24_sync": {
-    "rls": "enabled",
-    "SELECT": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')"
-    ],
-    "INSERT": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')"
-    ],
-    "UPDATE": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')"
-    ],
-    "DELETE": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')"
-    ]
-   },
-   "bitrix24_tokens": {
-    "rls": "enabled",
-    "SELECT": [
-     "public: has_role(auth.uid(), 'admin'::app_role)"
-    ],
-    "INSERT": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
-    ],
-    "UPDATE": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
-    ],
-    "DELETE": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
-    ]
    },
    "blocked_ips": {
     "rls": "enabled",
@@ -81615,10 +80177,6 @@
    "supabase/functions/_shared/queryTelemetry.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
-   "supabase/functions/bitrix24-oauth-callback/index.ts",
-   "supabase/functions/bitrix24-process-queue/index.ts",
-   "supabase/functions/bitrix24-spa-sync/index.ts",
-   "supabase/functions/bitrix24-sync/index.ts",
    "supabase/functions/check-driver-alerts/index.ts",
    "supabase/functions/check-external-api/index.ts",
    "supabase/functions/dp-sync/index.ts",
@@ -81653,7 +80211,6 @@
    "supabase/functions/passkey-login/index.ts",
    "supabase/functions/passkey-register/index.ts",
    "supabase/functions/password-reset-request/index.ts",
-   "supabase/functions/rotate-tokens/index.ts",
    "supabase/functions/route-analyzer/gate.test.ts",
    "supabase/functions/route-analyzer/gate.ts",
    "supabase/functions/route-analyzer/index.ts",
@@ -81771,6 +80328,7 @@
    "supabase/migrations/20261220013000_barramento_kit_eventos.sql",
    "supabase/migrations/20261220090000_webhook_events_retencao.sql",
    "supabase/migrations/20261221094000_cron_sync_lalamove_reconciliacao.sql",
+   "supabase/migrations/20261221150000_descomissiona_bitrix24.sql",
    "supabase/migrations/20261222091000_lgpd_esquecer_telefone.sql",
    "supabase/migrations/20261227100100_listar_operadores_mensagem.sql",
    "supabase/migrations/20261228090000_revoke_execute_funcoes_internas_redefinidas.sql",
@@ -81842,7 +80400,6 @@
    "edge_secret",
    "email_has_account",
    "end_order_tracking",
-   "enfileirar_atividade_bitrix24",
    "enfileirar_job",
    "enfileirar_sync_de_pedidos_ativos_antigos",
    "enqueue_lalamove_sync",
@@ -81972,13 +80529,11 @@
    "mcp-query",
    "lalamove-webhook",
    "llm-wh",
-   "bitrix24-oauth-callback",
    "login-guard",
    "telemetry-csp-report",
    "web-vitals",
    "sms-callback",
    "zapp-callback",
-   "bitrix24-process-queue",
    "check-driver-alerts",
    "escalate-alerts",
    "evaluate-driver",
@@ -85423,6 +83978,94 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "bitrix24_legado_arquivado",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "bitrix24_legado_arquivado",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "orders_safe_view",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "orders_operator_view",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "orders_safe_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "orders_operator_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "orders_safe_view",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "orders_operator_view",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enfileirar_job",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enfileirar_job",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enfileirar_job",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "lgpd_esquecer_telefone",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -88165,7 +86808,7 @@
    "ext_fornecedores"
   ],
   "tenant_missing": [],
-  "tenant_cov": 0.02,
+  "tenant_cov": 0.03,
   "soft_delete": [
    [
     "risk_rules",
@@ -88273,20 +86916,6 @@
     "updated_at"
    ],
    "driver_locations": [],
-   "bitrix24_sync": [
-    "created_at",
-    "updated_at"
-   ],
-   "bitrix24_activities": [
-    "created_at"
-   ],
-   "bitrix24_tokens": [
-    "created_at",
-    "updated_at"
-   ],
-   "bitrix24_stage_mappings": [
-    "created_at"
-   ],
    "driver_evaluations": [
     "created_at"
    ],
@@ -88419,10 +87048,6 @@
     "created_at",
     "updated_at"
    ],
-   "bitrix24_spa_sync": [
-    "created_at",
-    "updated_at"
-   ],
    "geo_settings": [
     "updated_at",
     "updated_by"
@@ -88502,6 +87127,7 @@
    "evento_publicacao_falha": [
     "criado_em"
    ],
+   "bitrix24_legado_arquivado": [],
    "edge_secrets": [
     "updated_at"
    ],
@@ -89008,14 +87634,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `processing` para `sync_status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:supabase/functions/bitrix24-process-queue/concurrency.ts",
-     "filtra:supabase/functions/bitrix24-process-queue/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `valid` para `whatsapp_status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/zapp-callback/ledger.ts"
@@ -89515,11 +88133,6 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `notification_message_id` usada no código não existe no schema de `bitrix24_activities`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `driver_id` usada no código não existe no schema de `driver_locations`",
     "where": []
    },
@@ -89885,17 +88498,12 @@
    "`driver_approval_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`active_tracking.tracking_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`alerts_sent.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`bitrix24_sync.sync_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`bitrix24_stage_mappings.lalamove_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`bitrix24_stage_mappings.bitrix_stage_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`job_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`password_reset_requests.status` tem valores ['approved', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`lalamove_stop_proofs.pod_status` tem valores ['NOT_REQUIRED', 'delivered', 'failed', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`lalamove_stop_proofs.pop_status` tem valores ['NOT_REQUIRED', 'failed', 'pending', 'picked_up'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`lalamove_stop_proofs.delivery_code_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lalamove_rate_limits.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`bitrix24_spa_sync.last_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`bitrix24_spa_sync.sync_status` tem valores ['error', 'pending', 'success'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`order_geo_events.notification_status` tem valores ['cancelled', 'deferred', 'failed', 'no_recipient', 'queued', 'sent', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`cache_refresh_log.status` tem valores ['failed', 'running', 'success'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`notification_messages.status` tem valores ['delivered', 'expired', 'failed', 'queued', 'read', 'sent', 'suppressed', 'uncertain'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
@@ -89910,7 +88518,7 @@
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "30/121 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `acesso_usuario`, `tarefa_feriados`, `tarefa_quadros`, `tarefa_colunas`, `tarefa_motivos_cancelamento`, `regras_tarefa`, `tarefas` …",
+   "30/117 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `acesso_usuario`, `tarefa_feriados`, `tarefa_quadros`, `tarefa_colunas`, `tarefa_motivos_cancelamento`, `regras_tarefa`, `tarefas` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -90025,7 +88633,7 @@
   },
   "e2e/confirmacoes-destrivas.e2e.ts": {
    "path": "e2e/confirmacoes-destrivas.e2e.ts",
-   "lines": 232,
+   "lines": 230,
    "params": [
     {
      "name": "DONO_FIXTURE",
@@ -90033,7 +88641,6 @@
     }
    ],
    "side_effects": [
-    "notify_bitrix24_task",
     "notify_email",
     "notify_n8n_webhook",
     "notify_slack",
@@ -91611,7 +90218,7 @@
   },
   "scripts/ci/check-edge-contracts.mjs": {
    "path": "scripts/ci/check-edge-contracts.mjs",
-   "lines": 173,
+   "lines": 171,
    "exports": [
     "const SEM_CONTRATO_POR_DESENHO",
     "function nomesNoRegistro",
@@ -102102,7 +100709,7 @@
   },
   "src/contracts/schemas.generated.ts": {
    "path": "src/contracts/schemas.generated.ts",
-   "lines": 1260,
+   "lines": 1178,
    "exports": [
     "type ContractName",
     "const CONTRACT_REGISTRY",
@@ -102221,20 +100828,6 @@
      "chain": []
     },
     {
-     "name": "bitrix24SyncV1",
-     "kind": "discriminatedUnion",
-     "body": "\"action\", [ z.object({ action: z.literal(\"get_auth_url\"), domain: z.string().optional(), }), z.object({ action: z.literal(\"oauth_callback\"), code: z.string().min(1, \"code é obrigatório\"), domain: z.string().optional(), }), z.object({ action: z.literal(\"refresh_token\") }), // Espelha o z.object inline que já existia em index.ts:159-162. z.object({ action: z.literal(\"sync_order\"), orderId: z.string().uuid(\"orderId deve ser um UUID\"), dealId: z.union([z.string().min(1, \"dealId é obrigatório\"), z.number()]), }), z.object({ action: z.literal(\"get_connection_status\") }), z.object({ action: z.literal(\"get_deals\") }), z.object({ action: z.literal(\"disconnect\") }), ]",
-     "refines": [],
-     "chain": []
-    },
-    {
-     "name": "bitrix24SpaSyncV1",
-     "kind": "discriminatedUnion",
-     "body": "\"action\", [ z.object({ action: z.literal(\"sync_order\"), orderId: z.string().uuid(\"orderId deve ser um UUID\"), status: z.string().min(1).max(40).optional(), }), z.object({ action: z.literal(\"preview_order\"), orderId: z.string().uuid(\"orderId deve ser um UUID\"), status: z.string().min(1).max(40).optional(), }), // Etapa 118: mensagem do ledger -> atividade na timeline do card do SPA. O // `messageId` e `notification_messages.id`; o handler resolve pedido/card e // nao muda stage, por isso nao aceita `status`. z.object({ action: z.literal(\"activity\"), orderId: z.string().uuid(\"orderId deve ser um UUID\"), messageId: z.string().uuid(\"messageId deve ser um UUID\"), }), ]",
-     "refines": [],
-     "chain": []
-    },
-    {
      "name": "externalCompaniesTable",
      "kind": "enum",
      "body": "[ \"companies\", \"customers\", \"suppliers\", \"carriers\", \"contacts\", \"supplier_branches\", \"employees\", ]",
@@ -102330,12 +100923,30 @@
      "body": "[z.string().min(1), z.number()]",
      "refines": [],
      "chain": []
+    },
+    {
+     "name": "lalamoveApiV1",
+     "kind": "discriminatedUnion",
+     "body": "\"action\", [ // Corpo ignorado pelo handler (index.ts:678-680, :1146-1149) → passthrough, // mesma convenção de cronWorkerBody (schemas.ts:283-288). z.object({ action: z.literal(\"cities\") }).passthrough(), z.object({ action: z.literal(\"sync\") }).passthrough(), // POST /v3/quotations — o case NÃO valida forma: o comentário em // index.ts:682-684 delega a validação à Lalamove (422 com o campo exato). // serviceType/stops ficam opcionais para não transformar erro upstream em 422 local. z.object({ action: z.literal(\"quotation\"), serviceType: z.string().min(1, \"serviceType é obrigatório\").optional(), language: z.string().optional(), scheduleAt: z.string().optional(), isRouteOptimized: z.boolean().optional(), specialRequests: z.array(z.string()).optional(), stops: z .array( z .object({ address: z …",
+     "refines": [
+      "orderId e amount são obrigatórios"
+     ],
+     "chain": [
+      "superRefine"
+     ]
+    },
+    {
+     "name": "geoAdminV1",
+     "kind": "discriminatedUnion",
+     "body": "\"action\", [ z.object({ action: z.literal(\"rotate-mapbox-token\"), note: z.string().trim().min(1).max(200).optional(), dry_run: z.boolean().optional(), }), z.object({ action: z.literal(\"revoke-mapbox-token\"), token_id: z.string().regex(/^[0-9a-f]{24}$/i, \"token_id deve ser um ObjectId de 24 hex\"), }), ]",
+     "refines": [],
+     "chain": []
     }
    ],
    "enums": [
     {
      "name": "ContractName",
-     "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | passkey-register | route-analyzer | check-external-api | test-notification | geo-gateway | bitrix24-process-queue | bitrix24-sync | bitrix24-spa-sync | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | rotate-tokens | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin | login-guard | web-vitals | sms-callback | send-manual-message | password-reset-request"
+     "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | passkey-register | route-analyzer | check-external-api | test-notification | geo-gateway | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin | login-guard | web-vitals | sms-callback | send-manual-message | password-reset-request"
     }
    ],
    "rule_comments": [
@@ -102348,7 +100959,7 @@
     "O handler DEVE remover `action`/`orderId` antes de repassar (passo 5 das notas).",
     "mensagem a um numero avulso. Limite de 1000 caracteres porque acima disso a"
    ],
-   "doc": "ARQUIVO GERADO — nao edite a mao. Fonte: supabase/functions/_shared/schemas.ts (sha256 993d1e6ee7481a59f8e9a943d5c8e29366caab32d7fcfbcac83f38b8463c6678) Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as mesmas 81 f …",
+   "doc": "ARQUIVO GERADO — nao edite a mao. Fonte: supabase/functions/_shared/schemas.ts (sha256 bbab315c79c3aebe99995800d10768b98a7b300ed613d5a02e4286ad5f2f96c4) Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as mesmas 81 f …",
    "percents": [
     "// merge do passo 4 das notas de integração, 100% desse tráfego vira 422."
    ],
@@ -102360,7 +100971,7 @@
   },
   "src/hooks/healthChecks.ts": {
    "path": "src/hooks/healthChecks.ts",
-   "lines": 212,
+   "lines": 211,
    "exports": [
     "type HealthStatus",
     "interface ComponentHealth",
@@ -102399,10 +101010,6 @@
     {
      "table": "webhook_events",
      "op": "select"
-    },
-    {
-     "table": "bitrix24_sync",
-     "op": "select"
     }
    ],
    "table_cols": {
@@ -102416,9 +101023,6 @@
     ],
     "webhook_events": [
      "processed"
-    ],
-    "bitrix24_sync": [
-     "sync_status"
     ]
    },
    "invokes": [
@@ -102536,11 +101140,6 @@
      "field": "status",
      "value": "down",
      "kind": "compara"
-    },
-    {
-     "field": "sync_status",
-     "value": "pending",
-     "kind": "filtra"
     }
    ],
    "rule_comments": [
@@ -102560,7 +101159,7 @@
   },
   "src/hooks/jobQueueButtons.test.ts": {
    "path": "src/hooks/jobQueueButtons.test.ts",
-   "lines": 63,
+   "lines": 66,
    "is_test": true,
    "rpc": [
     "enfileirar_job",
@@ -105006,7 +103605,7 @@
   },
   "src/hooks/useJobQueue.ts": {
    "path": "src/hooks/useJobQueue.ts",
-   "lines": 296,
+   "lines": 294,
    "exports": [
     "const useQueueStatistics",
     "const useJobQueue",
@@ -105062,7 +103661,7 @@
    "enums": [
     {
      "name": "JOB_TYPES",
-     "values": "'notification', 'email', 'whatsapp', 'slack', 'bitrix_sync', 'bitrix_activity', 'lalamove_sync', 'pod_fetch', 'evaluation', 'webhook', 'message_fallback', 'geo_backfill', 'route_plan', 'eta_refresh',"
+     "values": "'notification', 'email', 'whatsapp', 'slack', 'lalamove_sync', 'pod_fetch', 'evaluation', 'webhook', 'message_fallback', 'geo_backfill', 'route_plan', 'eta_refresh',"
     }
    ],
    "status_values": [
@@ -109873,7 +108472,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 302,
+   "lines": 301,
    "exports": [
     "type Json",
     "type Database",
@@ -109901,12 +108500,11 @@
   },
   "src/integrations/supabase/types/alerts.tables.ts": {
    "path": "src/integrations/supabase/types/alerts.tables.ts",
-   "lines": 299,
+   "lines": 293,
    "exports": [
     "type alerts_t"
    ],
    "side_effects": [
-    "notify_bitrix24_task",
     "notify_email",
     "notify_n8n_webhook",
     "notify_slack",
@@ -109921,13 +108519,6 @@
    "lines": 179,
    "exports": [
     "type barramento_t"
-   ]
-  },
-  "src/integrations/supabase/types/bitrix24.tables.ts": {
-   "path": "src/integrations/supabase/types/bitrix24.tables.ts",
-   "lines": 236,
-   "exports": [
-    "type bitrix24_t"
    ]
   },
   "src/integrations/supabase/types/contrato.tables.ts": {
@@ -109992,7 +108583,7 @@
   },
   "src/integrations/supabase/types/lalamove_pedido.tables.ts": {
    "path": "src/integrations/supabase/types/lalamove_pedido.tables.ts",
-   "lines": 475,
+   "lines": 472,
    "exports": [
     "type lalamove_pedido_t"
    ],
@@ -110044,7 +108635,7 @@
   },
   "src/integrations/supabase/types/views.tables.ts": {
    "path": "src/integrations/supabase/types/views.tables.ts",
-   "lines": 473,
+   "lines": 467,
    "exports": [
     "type views_t"
    ]
@@ -110502,7 +109093,7 @@
   },
   "src/lib/icones-lucide.tsx": {
    "path": "src/lib/icones-lucide.tsx",
-   "lines": 436,
+   "lines": 438,
    "exports": [
     "interface LucideProps",
     "type LucideIcon",
@@ -112808,7 +111399,6 @@
     "Grupo do Zapp inválido: ${invalidos.join("
    ],
    "side_effects": [
-    "notify_bitrix24_task",
     "notify_email",
     "notify_n8n_webhook",
     "notify_slack",
@@ -113186,7 +111776,7 @@
   },
   "src/pages/JobQueuePage.tsx": {
    "path": "src/pages/JobQueuePage.tsx",
-   "lines": 467,
+   "lines": 465,
    "exports": [
     "function JobQueuePage"
    ],
@@ -115678,7 +114268,7 @@
    "rule_comments": [
     "nivel minimo em roleHierarchy), entao ausencia equivale a viewer."
    ],
-   "doc": "UX-020 (item 465): o inventario das rotas x consumidores era feito a mao. Cada rota interna de `App.tsx` tem que estar na config (titulo/secao), passar pelo `ProtectedRoute` (papel) e pelo `SuspenseWrapper` (loader com fallback) — este teste percorre as 57 rotas e cobra os tres por rota.",
+   "doc": "UX-020 (item 465): o inventario das rotas x consumidores era feito a mao. Cada rota interna de `App.tsx` tem que estar na config (titulo/secao), passar pelo `ProtectedRoute` (papel) e pelo `SuspenseWrapper` (loader com fallback) — este teste percorre todas as rotas e cobra os tres por rota.",
    "tests": [
     "ux-020 — inventario de rotas x consumidores",
     "o parser encontra as rotas reais (nao pode passar em vazio)",
@@ -117072,128 +115662,6 @@
    "doc": "Versao fixa de proposito: `jsr:@supabase/supabase-js@2` resolvia para a ultima publicacao e, em 2026-12-15, a 2.120.1 do JSR trazia `npm:@supabase/auth-js@2.120.1` que o bundler do CLI nao montava — o deploy de TODAS as edges que importam este arquivo (14) falhava com \"failed to create the graph\". P …",
    "uses_service_role": true
   },
-  "supabase/functions/_shared/bitrix24-domain.test.ts": {
-   "path": "supabase/functions/_shared/bitrix24-domain.test.ts",
-   "lines": 51,
-   "is_test": true,
-   "tests": [
-    "normalizarHost aceita host puro e limpa esquema/caminho",
-    "normalizarHost rejeita esquema, porta, espaco interno e valores nao-string",
-    "secret vence o dominio gravado",
-    "dominio envenenado por sufixo e recusado quando o secret define o portal",
-    "sem secret, cai no dominio gravado quando ele e host valido",
-    "sem secret e sem dominio gravado, falha com motivo",
-    "secret invalido falha em vez de cair no gravado"
-   ]
-  },
-  "supabase/functions/_shared/bitrix24-domain.ts": {
-   "path": "supabase/functions/_shared/bitrix24-domain.ts",
-   "lines": 61,
-   "exports": [
-    "type ResolucaoDominio",
-    "function normalizarHost",
-    "function resolverDominioBitrix24",
-    "function urlPortalBitrix24"
-   ],
-   "rule_comments": [
-    "// A regra aqui e igualdade com valor configurado, nunca sufixo/regex: um dominio",
-    "Aceita apenas host puro (sem esquema, sem caminho, sem porta, sem espaco)."
-   ],
-   "doc": "Resolve o dominio do portal Bitrix24 de uma unica fonte confiavel. MOTIVO (achado C-007): bitrix24-sync aceitava `domain` da query string e fazia POST com client_id + client_secret para `https://<domain>/oauth/token/`. Quem tivesse login no sistema podia apontar para um host proprio e receber o secr …"
-  },
-  "supabase/functions/_shared/bitrix24-oauth-state.test.ts": {
-   "path": "supabase/functions/_shared/bitrix24-oauth-state.test.ts",
-   "lines": 51,
-   "is_test": true,
-   "params": [
-    {
-     "name": "SEGREDO",
-     "value": "\"segredo-de-teste\""
-    }
-   ],
-   "tests": [
-    "state gerado a partir de get_auth_url e aceito no retorno",
-    "state assinado com outro segredo e recusado",
-    "state adulterado (expira trocado) e recusado",
-    "state vencido e recusado mesmo com assinatura valida",
-    "state ausente ou malformado e recusado",
-    "sem segredo configurado nada e assinado nem aceito (fail-closed)"
-   ]
-  },
-  "supabase/functions/_shared/bitrix24-oauth-state.ts": {
-   "path": "supabase/functions/_shared/bitrix24-oauth-state.ts",
-   "lines": 83,
-   "exports": [
-    "const STATE_TTL_MS",
-    "type VerificacaoState",
-    "function assinarState",
-    "function verificarState"
-   ],
-   "errors": [
-    "segredo ausente para assinar o state"
-   ],
-   "params": [
-    {
-     "name": "STATE_TTL_MS",
-     "value": "15"
-    }
-   ],
-   "doc": "`state` assinado do retorno OAuth do Bitrix24 (etapa 280, achado M-142). MOTIVO: o redirect do Bitrix24 chega como GET de NAVEGADOR, sem header `Authorization`. Com `bitrix24-sync` em `verify_jwt = true` o gateway do Supabase respondia 401 antes de o codigo rodar, entao `oauth_callback` nunca execut …",
-   "calc_fns": [
-    {
-     "name": "iguaisSeguro",
-     "params": "a: string, b: string",
-     "body": "const ba = new TextEncoder().encode(a); const bb = new TextEncoder().encode(b); if (ba.length !== bb.length) return false; let diff = 0; for (let i = 0; i < ba.length; i++) diff |= ba[i] ^ bb[i]; return diff === 0;"
-    }
-   ],
-   "temporal": [
-    "export const STATE_TTL_MS = 15 * 60 * 1000;"
-   ]
-  },
-  "supabase/functions/_shared/bitrix24-token.test.ts": {
-   "path": "supabase/functions/_shared/bitrix24-token.test.ts",
-   "lines": 174,
-   "is_test": true,
-   "temporal": [
-    "const { d } = deps(json({ access_token: \"a\", refresh_token: \"r\", expires_in: 3600 }), async (n) => {",
-    "const { d, chamadas } = deps(json({ access_token: \"a\", expires_in: 1 }));",
-    "json({ access_[REDACTED], refresh_[REDACTED], expires_in: 3600 }),",
-    "json({ access_token: \"a\", refresh_token: \"r2\", expires_in: 3600 }),",
-    "json({ access_token: \"novo\", refresh_[REDACTED], expires_in: 3600 }),"
-   ],
-   "tests": [
-    "tokenExpirado: data no passado expira",
-    "tokenExpirado: data no futuro vale",
-    "tokenExpirado: data vazia conta como expirada",
-    "tokenExpirado: data ilegivel conta como expirada",
-    "renovar: sucesso devolve o access_token NOVO",
-    "renovar: grava o refresh_token rotacionado",
-    "renovar: expires_at respeita o expires_in menos a margem de 60s",
-    "renovar: provedor devolve error -> erro legivel, nao RangeError/500",
-    "renovar: 401 do provedor vira 400 (credencial, nao indisponibilidade)",
-    "renovar: 500 do provedor vira 502",
-    "renovar: sem expires_in nao monta data invalida",
-    "renovar: resposta sem JSON vira 502",
-    "renovar: falha de rede vira 502 com detalhe",
-    "renovar: sem credenciais nao chama o provedor",
-    "renovar: falha ao gravar aborta com 500 (refresh ja rotacionado no Bitrix)"
-   ]
-  },
-  "supabase/functions/_shared/bitrix24-token.ts": {
-   "path": "supabase/functions/_shared/bitrix24-token.ts",
-   "lines": 135,
-   "exports": [
-    "interface BitrixTokensRefreshable",
-    "type RefreshResult",
-    "interface RefreshDeps",
-    "function tokenExpirado",
-    "function renovarTokenBitrix24"
-   ],
-   "external_urls": [
-    "https://${deps.domain}/oauth/token/…"
-   ],
-   "doc": "Renovacao do token OAuth do Bitrix24. Extraido do `bitrix24-sync` para poder ser chamado direto (sem HTTP contra a propria edge, que exige JWT e devolvia 401). Duas licoes que este modulo carrega, ambas observadas no defeito original: 1. o token renovado PRECISA voltar para quem chamou -- renovar e …"
-  },
   "supabase/functions/_shared/callerId.test.ts": {
    "path": "supabase/functions/_shared/callerId.test.ts",
    "lines": 39,
@@ -117232,7 +115700,7 @@
   },
   "supabase/functions/_shared/contract.fixtures.ts": {
    "path": "supabase/functions/_shared/contract.fixtures.ts",
-   "lines": 273,
+   "lines": 249,
    "exports": [
     "const VALID_PAYLOADS",
     "interface FieldCase",
@@ -117330,7 +115798,7 @@
   },
   "supabase/functions/_shared/contract.test.ts": {
    "path": "supabase/functions/_shared/contract.test.ts",
-   "lines": 1123,
+   "lines": 1099,
    "is_test": true,
    "errors": [
     "], userEmail: "
@@ -117380,8 +115848,6 @@
     "[external-db-bridge] null em campo opcional é aceito (handler trata como ausente)",
     "[mcp-query] operação fora da allowlist retorna 422",
     "[lalamove-gateway] action acima de 64 caracteres retorna 422",
-    "[bitrix24-sync] oauth_callback sem code retorna 422",
-    "[bitrix24-sync] ação desconhecida retorna 422 nomeando action",
     "[external-companies] tabela fora da allowlist retorna 422",
     "[external-companies] defaults do contrato (table/limit/offset) são aplicados",
     "[llm-wh] envelope cru da Lalamove passa sem perder campos",
@@ -118139,7 +116605,7 @@
   },
   "supabase/functions/_shared/order-status-vocabulary.ts": {
    "path": "supabase/functions/_shared/order-status-vocabulary.ts",
-   "lines": 58,
+   "lines": 38,
    "exports": [
     "const STATUS_WAITING_DRIVER",
     "const STATUS_GOING_TO_PICKUP",
@@ -118147,9 +116613,7 @@
     "const STATUS_FINISHED",
     "const STATUS_LIVE",
     "const GEO_PICKUP_STATUSES",
-    "const GEO_DELIVERY_STATUSES",
-    "const BITRIX_FALLBACK_BY_STATUS",
-    "function bitrixStageFor"
+    "const GEO_DELIVERY_STATUSES"
    ],
    "enums": [
     {
@@ -118182,8 +116646,7 @@
     }
    ],
    "rule_comments": [
-    "ia de aviso de motorista que nunca sai a negocio do CRM que volta para",
-    "\"NEW\" e jogava o negocio de volta para a primeira coluna."
+    "ia de aviso de motorista que nunca sai a negocio do CRM que volta para"
    ]
   },
   "supabase/functions/_shared/orderStatus.test.ts": {
@@ -118283,13 +116746,13 @@
   },
   "supabase/functions/_shared/prazoEmChamadasDeTerceiro.test.ts": {
    "path": "supabase/functions/_shared/prazoEmChamadasDeTerceiro.test.ts",
-   "lines": 27,
+   "lines": 25,
    "is_test": true,
    "rule_comments": [
     "Etapa 183: toda chamada a terceiro nas edges de integracao carrega prazo.",
     "invocacao ate o limite de parede da plataforma, e onde existe retry cada"
    ],
-   "doc": "Etapa 183: toda chamada a terceiro nas edges de integracao carrega prazo. Estes quatro arquivos falam com Bitrix, Lalamove e com as proprias funcoes. Sem `signal`, um provedor que aceita a conexao e nunca responde prende a invocacao ate o limite de parede da plataforma, e onde existe retry cada tent …",
+   "doc": "Etapa 183: toda chamada a terceiro nas edges de integracao carrega prazo. Estes arquivos falam com Lalamove e com as proprias funcoes. Sem `signal`, um provedor que aceita a conexao e nunca responde prende a invocacao ate o limite de parede da plataforma, e onde existe retry cada tentativa pendura d …",
    "tests": [
     "chamada a terceiro nas edges de integracao tem prazo"
    ]
@@ -118483,7 +116946,7 @@
   },
   "supabase/functions/_shared/schemas.ts": {
    "path": "supabase/functions/_shared/schemas.ts",
-   "lines": 1257,
+   "lines": 1175,
    "exports": [
     "type ContractName",
     "const CONTRACT_REGISTRY",
@@ -118602,20 +117065,6 @@
      "chain": []
     },
     {
-     "name": "bitrix24SyncV1",
-     "kind": "discriminatedUnion",
-     "body": "\"action\", [ z.object({ action: z.literal(\"get_auth_url\"), domain: z.string().optional(), }), z.object({ action: z.literal(\"oauth_callback\"), code: z.string().min(1, \"code é obrigatório\"), domain: z.string().optional(), }), z.object({ action: z.literal(\"refresh_token\") }), // Espelha o z.object inline que já existia em index.ts:159-162. z.object({ action: z.literal(\"sync_order\"), orderId: z.string().uuid(\"orderId deve ser um UUID\"), dealId: z.union([z.string().min(1, \"dealId é obrigatório\"), z.number()]), }), z.object({ action: z.literal(\"get_connection_status\") }), z.object({ action: z.literal(\"get_deals\") }), z.object({ action: z.literal(\"disconnect\") }), ]",
-     "refines": [],
-     "chain": []
-    },
-    {
-     "name": "bitrix24SpaSyncV1",
-     "kind": "discriminatedUnion",
-     "body": "\"action\", [ z.object({ action: z.literal(\"sync_order\"), orderId: z.string().uuid(\"orderId deve ser um UUID\"), status: z.string().min(1).max(40).optional(), }), z.object({ action: z.literal(\"preview_order\"), orderId: z.string().uuid(\"orderId deve ser um UUID\"), status: z.string().min(1).max(40).optional(), }), // Etapa 118: mensagem do ledger -> atividade na timeline do card do SPA. O // `messageId` e `notification_messages.id`; o handler resolve pedido/card e // nao muda stage, por isso nao aceita `status`. z.object({ action: z.literal(\"activity\"), orderId: z.string().uuid(\"orderId deve ser um UUID\"), messageId: z.string().uuid(\"messageId deve ser um UUID\"), }), ]",
-     "refines": [],
-     "chain": []
-    },
-    {
      "name": "externalCompaniesTable",
      "kind": "enum",
      "body": "[ \"companies\", \"customers\", \"suppliers\", \"carriers\", \"contacts\", \"supplier_branches\", \"employees\", ]",
@@ -118711,12 +117160,30 @@
      "body": "[z.string().min(1), z.number()]",
      "refines": [],
      "chain": []
+    },
+    {
+     "name": "lalamoveApiV1",
+     "kind": "discriminatedUnion",
+     "body": "\"action\", [ // Corpo ignorado pelo handler (index.ts:678-680, :1146-1149) → passthrough, // mesma convenção de cronWorkerBody (schemas.ts:283-288). z.object({ action: z.literal(\"cities\") }).passthrough(), z.object({ action: z.literal(\"sync\") }).passthrough(), // POST /v3/quotations — o case NÃO valida forma: o comentário em // index.ts:682-684 delega a validação à Lalamove (422 com o campo exato). // serviceType/stops ficam opcionais para não transformar erro upstream em 422 local. z.object({ action: z.literal(\"quotation\"), serviceType: z.string().min(1, \"serviceType é obrigatório\").optional(), language: z.string().optional(), scheduleAt: z.string().optional(), isRouteOptimized: z.boolean().optional(), specialRequests: z.array(z.string()).optional(), stops: z .array( z .object({ address: z …",
+     "refines": [
+      "orderId e amount são obrigatórios"
+     ],
+     "chain": [
+      "superRefine"
+     ]
+    },
+    {
+     "name": "geoAdminV1",
+     "kind": "discriminatedUnion",
+     "body": "\"action\", [ z.object({ action: z.literal(\"rotate-mapbox-token\"), note: z.string().trim().min(1).max(200).optional(), dry_run: z.boolean().optional(), }), z.object({ action: z.literal(\"revoke-mapbox-token\"), token_id: z.string().regex(/^[0-9a-f]{24}$/i, \"token_id deve ser um ObjectId de 24 hex\"), }), ]",
+     "refines": [],
+     "chain": []
     }
    ],
    "enums": [
     {
      "name": "ContractName",
-     "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | passkey-register | route-analyzer | check-external-api | test-notification | geo-gateway | bitrix24-process-queue | bitrix24-sync | bitrix24-spa-sync | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | rotate-tokens | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin | login-guard | web-vitals | sms-callback | send-manual-message | password-reset-request"
+     "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | passkey-register | route-analyzer | check-external-api | test-notification | geo-gateway | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin | login-guard | web-vitals | sms-callback | send-manual-message | password-reset-request"
     }
    ],
    "rule_comments": [
@@ -119406,114 +117873,6 @@
     "1",
     "20",
     "50"
-   ]
-  },
-  "supabase/functions/_shared/messaging/bitrix-activity.test.ts": {
-   "path": "supabase/functions/_shared/messaging/bitrix-activity.test.ts",
-   "lines": 89,
-   "is_test": true,
-   "tests": [
-    "evento vira texto legivel e codigo desconhecido nao quebra",
-    "mensagem enviada vira atividade de envio com destinatario e previa",
-    "mensagem recebida vira resposta recebida e nunca leva selo de falha",
-    "status sem entrega aparece no assunto com o codigo do erro",
-    "status sem entrega e sem codigo ainda avisa no assunto",
-    "canal e papel fora do mapa caem no valor cru",
-    "previa longa e cortada com reticulo",
-    "sem previa nao gera linha vazia de previa"
-   ]
-  },
-  "supabase/functions/_shared/messaging/bitrix-activity.ts": {
-   "path": "supabase/functions/_shared/messaging/bitrix-activity.ts",
-   "lines": 112,
-   "exports": [
-    "const TIPO_MENSAGEM_ENVIADA",
-    "const TIPO_MENSAGEM_RECEBIDA",
-    "const LIMITE_PREVIA",
-    "const LIMITE_DESCRICAO",
-    "interface MensagemParaAtividade",
-    "interface AtividadeDaMensagem",
-    "function humanizarCodigo",
-    "function planejarAtividadeMensagem"
-   ],
-   "params": [
-    {
-     "name": "TIPO_MENSAGEM_ENVIADA",
-     "value": "\"driver_message\""
-    },
-    {
-     "name": "TIPO_MENSAGEM_RECEBIDA",
-     "value": "\"driver_reply\""
-    },
-    {
-     "name": "LIMITE_PREVIA",
-     "value": "280"
-    },
-    {
-     "name": "LIMITE_DESCRICAO",
-     "value": "1200"
-    }
-   ],
-   "rule_comments": [
-    "Texto de card e regra de negocio, entao fica aqui e tem teste proprio.",
-    "-1 para o reticulo caber dentro do limite."
-   ],
-   "doc": "Etapa 118 do plano de mensageria: cada mensagem do ledger (`notification_messages`) vira uma atividade no card do SPA 1690 do Bitrix24, para a operacao ver no CRM o que foi dito ao motorista/contato sem abrir outro sistema. Funcoes puras de proposito: a edge `bitrix24-spa-sync` faz so o I/O (buscar …"
-  },
-  "supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts": {
-   "path": "supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts",
-   "lines": 156,
-   "is_test": true,
-   "tests": [
-    "parseUsuariosBitrix: junta nome, normaliza e-mail e descarta linha sem ID",
-    "parseUsuariosBitrix: corpo com error (token vencido) nao vira contato",
-    "telefoneDoContato: WORK_PHONE invalido cai para PERSONAL_MOBILE",
-    "resolverDestinos: portal vence o espelho e celular vence telefone",
-    "resolverDestinos: dois cargos com o mesmo telefone nao geram mensagem duplicada",
-    "buscarUsuariosBitrix: auth vai no corpo e FILTER[ID][] em lote",
-    "buscarUsuariosBitrix: 200 com error_description vira erro legivel",
-    "resolverColaboradoresParaZapp: sem token ainda responde, marcando todos como faltando",
-    "buscarEspelhoColaboradores: dedup e-mail e tolera erro do banco"
-   ]
-  },
-  "supabase/functions/_shared/messaging/bitrix-colaboradores.ts": {
-   "path": "supabase/functions/_shared/messaging/bitrix-colaboradores.ts",
-   "lines": 340,
-   "exports": [
-    "interface ContatoBitrix",
-    "interface DestinoColaborador",
-    "interface ResolucaoColaboradores",
-    "interface ColaboradorEspelho",
-    "function chaveEmail",
-    "function parseUsuariosBitrix",
-    "function telefoneDoContato",
-    "function resolverDestinos",
-    "interface TokenBitrix",
-    "interface OpcoesBuscaBitrix",
-    "function buscarUsuariosBitrix",
-    "function buscarEspelhoColaboradores",
-    "interface OpcoesResolucao",
-    "function resolverColaboradoresParaZapp"
-   ],
-   "tables": [
-    {
-     "table": "ext_colaboradores",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "ext_colaboradores": [
-     "celular",
-     "email",
-     "nome",
-     "telefone"
-    ]
-   },
-   "rule_comments": [
-    "2. `ext_colaboradores`, o espelho somente-leitura do Departamento_Pessoal_V3",
-    "não o ID, então repetido não pode virar mensagem repetida.",
-    "negócio (token vencido, escopo faltando).",
-    "* Cliente Supabase mínimo — só o que este módulo usa. */"
    ]
   },
   "supabase/functions/_shared/messaging/colaboradores-dp.test.ts": {
@@ -120683,15 +119042,12 @@
   },
   "supabase/functions/_shared/messaging/__tests__/orderStatusVocabulary.test.ts": {
    "path": "supabase/functions/_shared/messaging/__tests__/orderStatusVocabulary.test.ts",
-   "lines": 49,
+   "lines": 32,
    "is_test": true,
    "tests": [
     "vocabulario: os status novos do enum contam como pedido vivo",
     "vocabulario: status novos aparecem nos gatilhos geo certos",
-    "vocabulario: encerrados ficam fora do pedido vivo",
-    "bitrixStageFor: sem mapeamento e sem padrao devolve null (etapa preservada)",
-    "bitrixStageFor: mapeamento cadastrado vence o padrao do status",
-    "bitrixStageFor: status novo nao joga o negocio de volta para a primeira coluna"
+    "vocabulario: encerrados ficam fora do pedido vivo"
    ]
   },
   "supabase/functions/_shared/messaging/__tests__/rateLimitRecipientFilter.test.ts": {
@@ -121416,484 +119772,6 @@
     "registradorDe: devolve o injetado; sem ele, o console.error do momento da chamada",
     "motivoDoErro: só nome, código e motivo em snake_case; texto livre fica de fora"
    ]
-  },
-  "supabase/functions/bitrix24-oauth-callback/index.ts": {
-   "path": "supabase/functions/bitrix24-oauth-callback/index.ts",
-   "lines": 122,
-   "tables": [
-    {
-     "table": "bitrix24_tokens",
-     "op": "upsert"
-    }
-   ],
-   "env": [
-    "BITRIX24_CLIENT_ID",
-    "BITRIX24_CLIENT_SECRET",
-    "BITRIX24_OAUTH_STATE_SECRET",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "doc": "Retorno do OAuth do Bitrix24 (etapa 280, achado M-142). MOTIVO: o Bitrix24 devolve o usuario com um GET de navegador, sem header `Authorization`. O redirect apontava para `bitrix24-sync`, que tem `verify_jwt = true` — o gateway respondia 401 antes de o codigo rodar, entao `oauth_callback` nunca exec …",
-   "uses_service_role": true
-  },
-  "supabase/functions/bitrix24-process-queue/concurrency.test.ts": {
-   "path": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
-   "lines": 195,
-   "is_test": true,
-   "tests": [
-    "atividade: primeira transicao cria",
-    "atividade: mesma transicao no mesmo deal NAO duplica",
-    "atividade: status diferente no mesmo deal cria",
-    "atividade: mesmo status em OUTRO deal cria (a chave e o par deal+status)",
-    "atividade: atividade de outro tipo com o mesmo texto nao bloqueia",
-    "token: ganha a corrida quando o update condicional volta linha",
-    "token: perde a corrida quando ninguem renovou por este processo (0 linhas)",
-    "token: erro do banco nao e confundido com derrota na corrida",
-    "claim: linha pending vira processing e conta como reservada",
-    "claim: quem perde a corrida NAO reserva (select volta vazio)",
-    "claim: erro do banco nao vira reserva"
-   ]
-  },
-  "supabase/functions/bitrix24-process-queue/concurrency.ts": {
-   "path": "supabase/functions/bitrix24-process-queue/concurrency.ts",
-   "lines": 119,
-   "exports": [
-    "interface BitrixActivityRow",
-    "type PlanoAtividade",
-    "function subjectStatusNovo",
-    "function planejarAtividade",
-    "interface ClienteDeEscrita",
-    "function reservarLinhaDeSync",
-    "function gravarTokenSeNinguemRenovou"
-   ],
-   "tables": [
-    {
-     "table": "bitrix24_sync",
-     "op": "select,update"
-    },
-    {
-     "table": "bitrix24_tokens",
-     "op": "select,update"
-    }
-   ],
-   "table_cols": {
-    "bitrix24_sync": [
-     "id",
-     "sync_status"
-    ],
-    "bitrix24_tokens": [
-     "expires_at",
-     "id"
-    ]
-   },
-   "status_values": [
-    {
-     "field": "type",
-     "value": "auto_status_update",
-     "kind": "escreve"
-    },
-    {
-     "field": "sync_status",
-     "value": "processing",
-     "kind": "escreve"
-    },
-    {
-     "field": "sync_status",
-     "value": "pending",
-     "kind": "filtra"
-    }
-   ],
-   "rule_comments": [
-    "criam duas atividades iguais no histórico do negócio. Antes de criar a",
-    "* Decide se a atividade de mudança de status já existe no negócio.",
-    "deve pular a linha, e não processá-la.",
-    "(aí o chamador deve RELER o token, e não renovar de novo)."
-   ],
-   "doc": "Etapa 199 (B-017): duas correções de concorrência na fila do Bitrix24. 1) Refresh de token. O Bitrix24 invalida o `refresh_token` anterior a cada troca: dois refreshes simultâneos com o mesmo valor fazem um deles ser recusado e derrubam a integração até alguém reconectar à mão. O update passa a ser …"
-  },
-  "supabase/functions/bitrix24-process-queue/index.ts": {
-   "path": "supabase/functions/bitrix24-process-queue/index.ts",
-   "lines": 375,
-   "tables": [
-    {
-     "table": "bitrix24_sync",
-     "op": "ref"
-    },
-    {
-     "table": "bitrix24_tokens",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_sync",
-     "op": "update"
-    },
-    {
-     "table": "bitrix24_tokens",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_stage_mappings",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_sync",
-     "op": "update"
-    },
-    {
-     "table": "bitrix24_activities",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_sync",
-     "op": "update"
-    },
-    {
-     "table": "bitrix24_activities",
-     "op": "insert"
-    },
-    {
-     "table": "bitrix24_sync",
-     "op": "update"
-    }
-   ],
-   "table_cols": {
-    "bitrix24_sync": [
-     "id",
-     "sync_status"
-    ],
-    "bitrix24_tokens": [
-     "id"
-    ],
-    "bitrix24_activities": [
-     "activity_type",
-     "deal_id",
-     "subject"
-    ]
-   },
-   "rpc": [
-    "devolver_bitrix24_sync_travado"
-   ],
-   "env": [
-    "BITRIX24_CLIENT_ID",
-    "BITRIX24_CLIENT_SECRET",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "status_values": [
-    {
-     "field": "sync_status",
-     "value": "error",
-     "kind": "escreve"
-    },
-    {
-     "field": "sync_status",
-     "value": "error",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "auto_status_update",
-     "kind": "escreve"
-    },
-    {
-     "field": "sync_status",
-     "value": "error",
-     "kind": "escreve"
-    },
-    {
-     "field": "sync_status",
-     "value": "pending",
-     "kind": "filtra"
-    },
-    {
-     "field": "sync_status",
-     "value": "pending",
-     "kind": "filtra"
-    },
-    {
-     "field": "sync_status",
-     "value": "processing",
-     "kind": "filtra"
-    },
-    {
-     "field": "sync_status",
-     "value": "processing",
-     "kind": "filtra"
-    },
-    {
-     "field": "sync_status",
-     "value": "processing",
-     "kind": "filtra"
-    }
-   ],
-   "rule_comments": [
-    "banco, nao pode derrubar o dreno da fila.",
-    "Etapa 183: prazo na chamada ao Bitrix.",
-    "Etapa 129: sem mapeamento, a etapa do negocio fica como esta. O fallback",
-    "registrada para o negócio (etapa 199: duas execuções sobrepostas liam"
-   ],
-   "pagination": [
-    "1",
-    "10"
-   ],
-   "uses_service_role": true
-  },
-  "supabase/functions/bitrix24-spa-sync/index.ts": {
-   "path": "supabase/functions/bitrix24-spa-sync/index.ts",
-   "lines": 541,
-   "tables": [
-    {
-     "table": "bitrix24_tokens",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_tokens",
-     "op": "update"
-    },
-    {
-     "table": "notification_messages",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_activities",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_activities",
-     "op": "insert"
-    },
-    {
-     "table": "lalamove_orders",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_stage_mappings",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_spa_sync",
-     "op": "select"
-    },
-    {
-     "table": "lalamove_stops",
-     "op": "select"
-    },
-    {
-     "table": "lalamove_orders",
-     "op": "update"
-    },
-    {
-     "table": "bitrix24_spa_sync",
-     "op": "upsert"
-    }
-   ],
-   "table_cols": {
-    "bitrix24_tokens": [
-     "id"
-    ],
-    "notification_messages": [
-     "body_preview",
-     "channel",
-     "direction",
-     "error_code",
-     "event",
-     "id",
-     "role",
-     "status",
-     "template_key"
-    ],
-    "bitrix24_activities": [
-     "id",
-     "notification_message_id"
-    ],
-    "lalamove_orders": [
-     "id"
-    ],
-    "bitrix24_stage_mappings": [
-     "bitrix_stage_id",
-     "lalamove_status"
-    ],
-    "bitrix24_spa_sync": [
-     "last_stage",
-     "order_id",
-     "spa_id",
-     "sync_status"
-    ],
-    "lalamove_stops": [
-     "order_id",
-     "stop_id",
-     "stop_index"
-    ]
-   },
-   "env": [
-    "BITRIX24_WEBHOOK_URL",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "rule_comments": [
-    "pertence a regra, nao ao transporte."
-   ],
-   "doc": "Edge `bitrix24-spa-sync` — sincroniza o pedido com o SPA 1690 do Bitrix24. MOTIVO (achado AI-1.7/B21): a operacao vive no SPA 1690 (funil 730, `crm.item.*`, campos `ufCrm276_*`), mas o repositorio so falava `crm.deal.*`. A tabela `bitrix24_spa_sync` existia desde 20261122120100 e nenhum codigo a lia …",
-   "uses_service_role": true
-  },
-  "supabase/functions/bitrix24-spa-sync/mapping.test.ts": {
-   "path": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-   "lines": 160,
-   "is_test": true,
-   "rule_comments": [
-    "Status desconhecido NAO pode virar NEW: NEW significa \"lead sem cotacao\" e"
-   ],
-   "doc": "Testes da logica pura do `bitrix24-spa-sync` (AI-1.7/B21). O que se protege aqui: o card do SPA 1690 receber o pedido certo, no stage certo, uma vez por pedido. Errar o stage devolve o pedido concluido para \"em processo\"; errar a decisao recria o item a cada evento da Lalamove.",
-   "tests": [
-    "montarStageId usa o formato DT<entityType>_<category>:<CHAVE>",
-    "resolverStage traduz status terminal para WON/LOSE",
-    "resolverStage mantem o pedido em IN_PROCESS enquanto esta na rua",
-    "resolverStage cai em IN_PROCESS para status desconhecido",
-    "resolverStage respeita o mapeamento configurado no banco",
-    "montarCamposItem preenche os campos do mapa 7.3 e descarta vazio",
-    "montarCamposItem marca entregue apenas em COMPLETED",
-    "decidirSync cria quando o pedido ainda nao tem spa_id",
-    "decidirSync atualiza quando o spa_id ja existe",
-    "decidirSync pula quando o item ja esta no stage de destino",
-    "decidirSync nao pula quando a ultima sincronizacao falhou",
-    "extrairIdDoComentario le result numerico de crm.timeline.comment.add",
-    "extrairSpaId le result.item.id",
-    "erroDaResposta le a recusa que vem em HTTP 200",
-    "montarCamposItem le priority_fee como taxas e duration_minutes como duracao",
-    "montarCamposItem usa vehicle_type quando o pedido nao tem service_type",
-    "montarCamposItem leva pod_received para a flag temPod"
-   ]
-  },
-  "supabase/functions/bitrix24-spa-sync/mapping.ts": {
-   "path": "supabase/functions/bitrix24-spa-sync/mapping.ts",
-   "lines": 216,
-   "exports": [
-    "const SPA_ENTITY_TYPE_ID",
-    "const SPA_CATEGORY_ID",
-    "const CAMPO_SPA",
-    "type ChaveStage",
-    "function montarStageId",
-    "interface MapeamentoStage",
-    "function resolverStage",
-    "interface PedidoParaSpa",
-    "type CamposItem",
-    "function montarCamposItem",
-    "type AcaoSync",
-    "interface RegistroSpaSync",
-    "interface DecisaoSync",
-    "function decidirSync",
-    "function extrairSpaId",
-    "function extrairIdDoComentario"
-   ],
-   "enums": [
-    {
-     "name": "ChaveStage",
-     "values": "NEW | PREPARATION | APPROVAL | IN_PROCESS | WON | LOSE"
-    },
-    {
-     "name": "AcaoSync",
-     "values": "criar | atualizar | pular"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "sync_status",
-     "value": "success",
-     "kind": "compara"
-    }
-   ],
-   "rule_comments": [
-    "deixando `index.ts` apenas com I/O.",
-    "* Regra: campo vazio NAO entra. Os campos de endereco/telefone sao digitados",
-    "* Erro de negocio do Bitrix volta em HTTP 200 com `error`/`error_description`. */export function erroDaResposta(resposta: unknown): string | null {"
-   ],
-   "doc": "Logica pura do `bitrix24-spa-sync` (achado AI-1.7 / B21; fase 6.1 do plano de integracao). A tabela `bitrix24_spa_sync` nasceu em 20261122120100 sem nenhum codigo que a usasse: a operacao trabalha no SPA 1690 (`crm.item.*`, funil 730) e a edge que existia so fala `crm.deal.*`. Este modulo guarda as …"
-  },
-  "supabase/functions/bitrix24-sync/index.ts": {
-   "path": "supabase/functions/bitrix24-sync/index.ts",
-   "lines": 539,
-   "tables": [
-    {
-     "table": "bitrix24_tokens",
-     "op": "upsert"
-    },
-    {
-     "table": "bitrix24_tokens",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_tokens",
-     "op": "update"
-    },
-    {
-     "table": "bitrix24_tokens",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_tokens",
-     "op": "update"
-    },
-    {
-     "table": "lalamove_orders",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_stage_mappings",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_sync",
-     "op": "upsert"
-    },
-    {
-     "table": "bitrix24_activities",
-     "op": "insert"
-    },
-    {
-     "table": "bitrix24_tokens",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_tokens",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_tokens",
-     "op": "delete"
-    }
-   ],
-   "table_cols": {
-    "bitrix24_tokens": [
-     "domain",
-     "expires_at",
-     "id"
-    ],
-    "lalamove_orders": [
-     "id"
-    ],
-    "bitrix24_stage_mappings": [
-     "lalamove_status"
-    ]
-   },
-   "external_urls": [
-    "https://${domain}/oauth/token/…"
-   ],
-   "env": [
-    "BITRIX24_CLIENT_ID",
-    "BITRIX24_CLIENT_SECRET",
-    "BITRIX24_OAUTH_STATE_SECRET",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "errors": [
-    "Authorization code missing"
-   ],
-   "rule_comments": [
-    "Etapa 183: prazo na chamada ao Bitrix.",
-    "Etapa 129: sem mapeamento e sem padrao conhecido, a etapa do negocio fica",
-    "Etapa 244: erro de negocio do Bitrix volta em HTTP 200 com"
-   ],
-   "uses_service_role": true
   },
   "supabase/functions/check-driver-alerts/index.ts": {
    "path": "supabase/functions/check-driver-alerts/index.ts",
@@ -123780,7 +121658,7 @@
   },
   "supabase/functions/job-worker/index.ts": {
    "path": "supabase/functions/job-worker/index.ts",
-   "lines": 1540,
+   "lines": 1449,
    "exports": [
     "function geoAlertDriverEvent",
     "const ALERT_TYPES",
@@ -123942,13 +121820,10 @@
    ],
    "errors": [
     "${fn}: ${detail}",
-    "Bitrix24 nao sincronizou o pedido ${orderId}: ${spaFalha ?? spaResposta?.error ?? ",
     "Unknown job type: ${unknownType}",
     "eta_refresh: pedido ${payload.orderId} não encontrado em lalamove_orders",
     "geo_backfill exige payload.addresses[] ou payload.address",
     "geo_backfill orders: ${error.message}",
-    "payload sem orderId/messageId; nada a registrar no Bitrix24",
-    "payload sem order_id; nada a sincronizar no Bitrix24",
     "payload.type ausente ou invalido (${String(payload.type)}); esperado um de: ${[...ALERT_TYPES].join(",
     "pod_fetch exige payload.orderId (lalamove_id ou uuid do pedido)",
     "pod_fetch: pedido ${key} não encontrado em lalamove_orders",
@@ -124092,16 +121967,6 @@
     {
      "field": "type",
      "value": "evaluation",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "bitrix_sync",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "bitrix_activity",
      "kind": "compara"
     },
     {
@@ -127541,79 +125406,6 @@
    ],
    "doc": "Regras do produtor da fila de reset de senha, separadas do handler para poderem ser testadas sem rede (mesmo padrao de telemetry-csp-report/report.ts)."
   },
-  "supabase/functions/rotate-tokens/expiracao.test.ts": {
-   "path": "supabase/functions/rotate-tokens/expiracao.test.ts",
-   "lines": 37,
-   "is_test": true,
-   "tests": [
-    "janela: limite e duas horas a frente do agora",
-    "janela: nao modifica a data recebida",
-    "janela: atravessa a virada do dia sem perder horas",
-    "novaExpiracao: soma expires_in em segundos",
-    "novaExpiracao: expires_in ausente nao gera data invalida",
-    "novaExpiracao: valor negativo nao empurra a validade para tras",
-    "novaExpiracao: fracao de segundo e truncada"
-   ]
-  },
-  "supabase/functions/rotate-tokens/expiracao.ts": {
-   "path": "supabase/functions/rotate-tokens/expiracao.ts",
-   "lines": 26,
-   "exports": [
-    "const JANELA_ROTACAO_HORAS",
-    "function limiteDaJanela",
-    "function novaExpiracao"
-   ],
-   "params": [
-    {
-     "name": "JANELA_ROTACAO_HORAS",
-     "value": "2"
-    }
-   ],
-   "doc": "Item 888 (J-02): janela de rotacao e calculo da nova validade do token Bitrix24. Errar a janela para baixo deixa a integracao cair no meio do expediente; errar para cima rotaciona sem necessidade e gasta chamada de OAuth (o Bitrix invalida o refresh_token anterior a cada troca)."
-  },
-  "supabase/functions/rotate-tokens/index.ts": {
-   "path": "supabase/functions/rotate-tokens/index.ts",
-   "lines": 236,
-   "tables": [
-    {
-     "table": "alerts",
-     "op": "insert"
-    },
-    {
-     "table": "bitrix24_tokens",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_tokens",
-     "op": "update"
-    }
-   ],
-   "table_cols": {
-    "bitrix24_tokens": [
-     "expires_at",
-     "id",
-     "refresh_token"
-    ]
-   },
-   "env": [
-    "BITRIX24_CLIENT_ID",
-    "BITRIX24_CLIENT_SECRET",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "INTEGRATION_FAILURE",
-     "kind": "escreve"
-    }
-   ],
-   "rule_comments": [
-    "Deve ser chamada periodicamente (ex: a cada hora via cron job externo)"
-   ],
-   "doc": "============================================================================ ROTATE-TOKENS EDGE FUNCTION ============================================================================ Rotaciona tokens Bitrix24 que estão próximos de expirar Deve ser chamada periodicamente (ex: a cada hora via cron job …",
-   "uses_service_role": true
-  },
   "supabase/functions/route-analyzer/gate.test.ts": {
    "path": "supabase/functions/route-analyzer/gate.test.ts",
    "lines": 195,
@@ -127855,7 +125647,7 @@
   },
   "supabase/functions/send-notification/fallback.test.ts": {
    "path": "supabase/functions/send-notification/fallback.test.ts",
-   "lines": 117,
+   "lines": 123,
    "is_test": true,
    "errors": [
     "funcao sem fechamento"
@@ -127863,13 +125655,13 @@
    "rule_comments": [
     "todos os desfechos, inclusive dedup, opt-out e limite do motorista."
    ],
-   "doc": "B-043 / etapa 263: o CHECK de fallback_channel aceita 'bitrix24', mas o canal Bitrix24 saiu do despacho (aviso interno agora e WhatsApp pelo Zapp Web V2). Antes, o alerta caia no default com \"Unsupported channel: bitrix24\" e nao saia nada.",
+   "doc": "B-043 / etapa 263: o canal Bitrix24 saiu do despacho (aviso interno agora e WhatsApp pelo Zapp Web V2). O valor tambem saiu do CHECK em 20261221150000; a recusa no codigo fica como segunda barreira para configuracao antiga.",
    "tests": [
     "bitrix24 nao e aceito como canal de fallback",
     "canais que o dispatch conhece continuam aceitos",
     "a lista cobre exatamente os cases do switch de dispatch",
     "o laco de fallback recusa antes de chamar dispatch e registra o motivo",
-    "o CHECK do banco ainda aceita bitrix24 (por isso a recusa vive no codigo)",
+    "o CHECK do banco recusa bitrix24 (20261221150000 tirou o canal da lista)",
     "etapa 236: a contagem de entregues/suprimidos acontece no ponto unico de saida",
     "etapa 236: opt-out, dedup e telefone invalido contam como supressao, nao como falha",
     "etapa 236: a contingencia exige zero entregue E zero suprimido",
@@ -130853,6 +128645,14 @@
     "notify"
    ]
   },
+  "supabase/migrations/20261221150000_descomissiona_bitrix24.sql": {
+   "path": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql",
+   "lines": 307,
+   "side_effects": [
+    "notify_bitrix24_task"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261222090000_alert_type_driver_opt_out.sql": {
    "path": "supabase/migrations/20261222090000_alert_type_driver_opt_out.sql",
    "lines": 9
@@ -131336,10 +129136,86 @@
   }
  },
  "git": {
-  "sha": "0d4bb61fc6c7812fc06c4c972e496a7847ac4a38",
+  "sha": "f176f862ef7018b3592dc05940e38cfe787ae18f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "f176f86",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "chore(bitrix): limpa o schema do Bitrix24 em producao (tabelas, colunas, triggers, CHECKs) (#1667)",
+    "files": [
+     ".env.example",
+     ".github/workflows/deploy-edges.yml",
+     "AGENTS.md",
+     "README.md",
+     "docs/API_CONTRACTS.md",
+     "docs/API_REFERENCE.md",
+     "docs/ARCHITECTURE.md",
+     "docs/EDGE_DEPLOY_PIPELINE.md",
+     "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
+     "docs/LALAMOVE_MASTER_ANALYSIS.md",
+     "docs/LEVANTAMENTO_COMPLETO_FUNCIONALIDADES.md",
+     "docs/agentes/regras-dominio.md",
+     "docs/audit_report.md",
+     "docs/ci/MATRIZ_EDGE_TABELA.md",
+     "docs/integracoes/openapi-edges.yaml",
+     "e2e/confirmacoes-destrivas.e2e.ts",
+     "inventario/estado/rotas.json",
+     "scripts/ci/check-edge-contracts.mjs",
+     "src/components/orders/newOrder/GuardianSection.tsx",
+     "src/contracts/fixtures/contratos.json",
+     "src/contracts/schemas.generated.ts",
+     "src/hooks/healthChecks.ts",
+     "src/hooks/jobQueueButtons.test.ts",
+     "src/hooks/useAlertConfigurations.ts",
+     "src/hooks/useJobQueue.ts",
+     "src/integrations/supabase/types.ts",
+     "src/integrations/supabase/types/alerts.tables.ts",
+     "src/integrations/supabase/types/bitrix24.tables.ts",
+     "src/integrations/supabase/types/lalamove_pedido.tables.ts",
+     "src/integrations/supabase/types/views.tables.ts",
+     "src/lib/icones-lucide.tsx",
+     "src/pages/AlertConfigurationsPage.tsx",
+     "src/pages/JobQueuePage.tsx",
+     "src/pages/alert-configurations/AlertConfigCard.test.tsx",
+     "src/routes/__tests__/inventario-rotas.test.ts",
+     "supabase/config.toml",
+     "supabase/functions/_shared/bitrix24-domain.test.ts",
+     "supabase/functions/_shared/bitrix24-domain.ts",
+     "supabase/functions/_shared/bitrix24-oauth-state.test.ts",
+     "supabase/functions/_shared/bitrix24-oauth-state.ts",
+     "supabase/functions/_shared/bitrix24-token.test.ts",
+     "supabase/functions/_shared/bitrix24-token.ts",
+     "supabase/functions/_shared/contract.fixtures.ts",
+     "supabase/functions/_shared/contract.test.ts",
+     "supabase/functions/_shared/messaging/__tests__/orderStatusVocabulary.test.ts",
+     "supabase/functions/_shared/messaging/bitrix-activity.test.ts",
+     "supabase/functions/_shared/messaging/bitrix-activity.ts",
+     "supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts",
+     "supabase/functions/_shared/messaging/bitrix-colaboradores.ts",
+     "supabase/functions/_shared/order-status-vocabulary.ts",
+     "supabase/functions/_shared/prazoEmChamadasDeTerceiro.test.ts",
+     "supabase/functions/_shared/schemas.ts",
+     "supabase/functions/bitrix24-oauth-callback/index.ts",
+     "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
+     "supabase/functions/bitrix24-process-queue/concurrency.ts",
+     "supabase/functions/bitrix24-process-queue/index.ts",
+     "supabase/functions/bitrix24-spa-sync/index.ts",
+     "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
+     "supabase/functions/bitrix24-spa-sync/mapping.ts",
+     "supabase/functions/bitrix24-sync/index.ts",
+     "supabase/functions/job-worker/index.ts",
+     "supabase/functions/rotate-tokens/expiracao.test.ts",
+     "supabase/functions/rotate-tokens/expiracao.ts",
+     "supabase/functions/rotate-tokens/index.ts",
+     "supabase/functions/send-notification/fallback.test.ts",
+     "supabase/functions/send-notification/index.ts",
+     "supabase/migrations-ledger.txt",
+     "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+    ]
+   },
    {
     "sha": "0d4bb61",
     "date": "2026-12-21",
@@ -132014,97 +129890,87 @@
      "docs/CRON_JOBS.md",
      "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
     ]
-   },
-   {
-    "sha": "1a7bb5e",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "docs(msg): registra inventario de telefones de motorista em producao (item 516) (#1625)",
-    "files": [
-     "docs/auditorias/INVENTARIO_TELEFONES_MOTORISTA_2026-12-19.md",
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    16
+    15
+   ],
+   [
+    "docs/ci/MATRIZ_EDGE_TABELA.md",
+    4
+   ],
+   [
+    "src/hooks/useAlertConfigurations.ts",
+    4
    ],
    [
     ".github/workflows/ci.yml",
     4
    ],
    [
-    "src/hooks/useAlertConfigurations.ts",
-    3
-   ],
-   [
-    "docs/ci/MATRIZ_EDGE_TABELA.md",
-    3
-   ],
-   [
-    "src/hooks/useAlertSettings.ts",
-    2
-   ],
-   [
-    "src/pages/alert-configurations/AlertConfigCard.test.tsx",
-    2
-   ],
-   [
-    "docs/agentes/mapa-repo.md",
-    2
-   ],
-   [
     "src/components/orders/newOrder/GuardianSection.tsx",
-    2
-   ],
-   [
-    "src/pages/Bitrix24Page.tsx",
-    2
-   ],
-   [
-    "src/pages/JobQueuePage.tsx",
-    2
-   ],
-   [
-    "src/pages/PermissionsPage.tsx",
-    2
-   ],
-   [
-    "src/pages/bitrix24/Bitrix24SubComponents.tsx",
-    2
-   ],
-   [
-    "src/pages/SystemHealthPage.tsx",
-    2
+    3
    ],
    [
     "src/pages/AlertConfigurationsPage.tsx",
-    2
+    3
    ],
    [
-    "src/pages/alert-configurations/AlertConfigCard.tsx",
-    2
+    "src/pages/JobQueuePage.tsx",
+    3
    ],
    [
-    "src/pages/alert-configurations/alertConfigCard/EditDialog.tsx",
-    2
+    "src/pages/alert-configurations/AlertConfigCard.test.tsx",
+    3
    ],
    [
     "supabase/migrations-ledger.txt",
+    3
+   ],
+   [
+    ".github/workflows/deploy-edges.yml",
     2
    ],
    [
-    "src/components/ui/dialog.tsx",
+    "docs/ARCHITECTURE.md",
     2
    ],
    [
-    "src/components/ui/dropdown-menu.tsx",
+    "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
     2
    ],
    [
-    "src/components/ui/select.tsx",
+    "docs/agentes/regras-dominio.md",
+    2
+   ],
+   [
+    "docs/integracoes/openapi-edges.yaml",
+    2
+   ],
+   [
+    "inventario/estado/rotas.json",
+    2
+   ],
+   [
+    "scripts/ci/check-edge-contracts.mjs",
+    2
+   ],
+   [
+    "src/contracts/schemas.generated.ts",
+    2
+   ],
+   [
+    "src/hooks/healthChecks.ts",
+    2
+   ],
+   [
+    "src/integrations/supabase/types/views.tables.ts",
+    2
+   ],
+   [
+    "src/lib/icones-lucide.tsx",
     2
    ]
   ]

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0d4bb61fc6` · branch `main` · 2026-12-21 18:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f176f862ef` · branch `main` · 2026-12-21 19:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -17,11 +17,7 @@
 | `audit_log` | Registro de auditoria de ações | 10 colunas | migration |
 | `auth.users` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
 | `auth_logs` | Auditoria de autenticacao: IP, user agent e evento de cada acesso. | 9 colunas | migration |
-| `bitrix24_activities` | Atividades/timeline sincronizadas com o CRM Bitrix24. | 8 colunas | migration |
-| `bitrix24_spa_sync` | Sincronizacao do pedido com o SPA 1690 do Bitrix24 (crm.item.*). Substitui bitrix24_sync (modelo de deals). | 10 colunas | migration |
-| `bitrix24_stage_mappings` | Mapeamento de estagios entre o sistema e os funis do Bitrix24. | 5 colunas | migration |
-| `bitrix24_sync` | Registro de sincronizacao de deals com o Bitrix24. | 9 colunas | migration |
-| `bitrix24_tokens` | Tokens OAuth2 do Bitrix24 com refresh. | 7 colunas | migration |
+| `bitrix24_legado_arquivado` | Conteudo das tabelas bitrix24_* no momento do descomissionamento (2026-12). Guarda historica: nada no app le esta tabela. | 4 colunas | migration |
 | `blocked_ips` | IPs bloqueados por rate limit/seguranca com motivo e expiracao. | 11 colunas | migration |
 | `cache_refresh_log` | Historico de refresh das materialized views de cache (inicio, fim, duracao, erro). | 9 colunas | migration |
 | `chave_mestra_alvo` | Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo. | 3 colunas | migration |
@@ -151,7 +147,7 @@
 | `ID_COLUMNS` (TS) | 'orderId', 'order_id', 'OrderID', 'ID', 'id', 'lalamove_id', 'Número do Pedido', 'Order Number', |  | `src/components/orders/csvImport.ts` |
 | `CSV_MIME_TIPOS` (TS) | 'text/csv', 'text/plain', 'application/vnd.ms-excel' |  | `src/components/orders/csvImport.ts` |
 | `Step` (TS) | form \| quoting \| quoted \| creating \| done |  | `src/components/orders/newOrder/tipos.ts` |
-| `ContractName` (TS) | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| passkey-register \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| bitrix24-process-queue \| bitrix24-sync \| bitrix24-spa-sync \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| rotate-tokens \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi \| geo-admin \| login-guard \| web-vitals \| sms-callback \| send-manual-message \| password-reset-request |  | `src/contracts/schemas.generated.ts` |
+| `ContractName` (TS) | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| passkey-register \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi \| geo-admin \| login-guard \| web-vitals \| sms-callback \| send-manual-message \| password-reset-request |  | `src/contracts/schemas.generated.ts` |
 | `HealthStatus` (TS) | ok \| degraded \| down \| unknown |  | `src/hooks/healthChecks.ts` |
 | `ThemeMode` (TS) | light \| dark \| auto \| scheduled |  | `src/hooks/themeSettings.ts` |
 | `MotionPreference` (TS) | auto \| on \| off |  | `src/hooks/useAccessibilitySettings.ts` |
@@ -169,7 +165,7 @@
 | `FusePreset` (TS) | strict \| balanced \| fuzzy |  | `src/hooks/useFuseSearch.ts` |
 | `GeoProviderName` (TS) | mapbox \| google |  | `src/hooks/useGeoAdmin.ts` |
 | `GeoFunction` (TS) | tiles \| autocomplete \| geocode \| reverse \| route \| matrix \| static \| snap \| isochrone \| optimization \| tilequery |  | `src/hooks/useGeoAdmin.ts` |
-| `JOB_TYPES` (TS) | 'notification', 'email', 'whatsapp', 'slack', 'bitrix_sync', 'bitrix_activity', 'lalamove_sync', 'pod_fetch', 'evaluation', 'webhook', 'message_fallback', 'geo_backfill', 'route_plan', 'eta_refresh', |  | `src/hooks/useJobQueue.ts` |
+| `JOB_TYPES` (TS) | 'notification', 'email', 'whatsapp', 'slack', 'lalamove_sync', 'pod_fetch', 'evaluation', 'webhook', 'message_fallback', 'geo_backfill', 'route_plan', 'eta_refresh', |  | `src/hooks/useJobQueue.ts` |
 | `FleetKind` (TS) | favorites \| blocked |  | `src/hooks/useLalamoveUapi.ts` |
 | `TilesProvider` (TS) | mapbox \| google \| off |  | `src/hooks/useMapProviderPolicy.ts` |
 | `MarkerDensity` (TS) | comfortable \| compact |  | `src/hooks/useMapSettings.ts` |
@@ -238,7 +234,7 @@
 | `GEO_DELIVERY_STATUSES` (TS) | ...STATUS_PICKED_UP, ...STATUS_GOING_TO_PICKUP |  | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | `EstadoCircuito` (TS) | fechado \| aberto \| meia_abertura |  | `supabase/functions/_shared/resilienciaIntegracao.ts` |
 | `RiskLevel` (TS) | LOW \| MEDIUM \| HIGH \| CRITICAL |  | `supabase/functions/_shared/risk.ts` |
-| `ContractName` (TS) | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| passkey-register \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| bitrix24-process-queue \| bitrix24-sync \| bitrix24-spa-sync \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| rotate-tokens \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi \| geo-admin \| login-guard \| web-vitals \| sms-callback \| send-manual-message \| password-reset-request |  | `supabase/functions/_shared/schemas.ts` |
+| `ContractName` (TS) | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| passkey-register \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi \| geo-admin \| login-guard \| web-vitals \| sms-callback \| send-manual-message \| password-reset-request |  | `supabase/functions/_shared/schemas.ts` |
 | `TEMPLATE_VARS` (TS) | "pickup_contact_name", "delivery_contact_name", "driver_name", "driver_plate", "eta_min", "distance_m", "share_link", "order_ref", "pickup_address", "delivery_address", "static_map_url", "action_link", |  | `supabase/functions/_shared/template.ts` |
 | `VehicleTypeEnum` (TS) | MOTORCYCLE \| CAR \| VAN \| TRUCK |  | `supabase/functions/_shared/vehicleType.ts` |
 | `DeliveryStatus` (TS) | sent \| delivered \| failed \| unknown |  | `supabase/functions/_shared/channels/sms.ts` |
@@ -264,8 +260,6 @@
 | `FORMATOS_SUPORTADOS` (TS) | 'uuid', 'date-time', 'date' |  | `supabase/functions/_shared/promo-tarefas/contrato.ts` |
 | `ModoEnvelope` (TS) | v1 \| v2 |  | `supabase/functions/_shared/promo-tarefas/envelope.ts` |
 | `ModoContrato` (TS) | off \| avisar \| exigir |  | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
-| `ChaveStage` (TS) | NEW \| PREPARATION \| APPROVAL \| IN_PROCESS \| WON \| LOSE |  | `supabase/functions/bitrix24-spa-sync/mapping.ts` |
-| `AcaoSync` (TS) | criar \| atualizar \| pular |  | `supabase/functions/bitrix24-spa-sync/mapping.ts` |
 | `DestinoDaAvaliacao` (TS) | BLOQUEIO \| FILA_MANUAL \| NADA |  | `supabase/functions/evaluate-driver/fila.ts` |
 | `TOKEN_ADMIN_SCOPES` (TS) | "tokens:write", "tokens:read" |  | `supabase/functions/geo-admin/rotation.ts` |
 | `ErrorOutcome` (TS) | ok \| error \| skipped |  | `supabase/functions/geo-gateway/error-monitor.ts` |
@@ -334,7 +328,6 @@ _nenhum item encontrado_
 | status | valor `object` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/voltaNavegacao.ts` |
 | status | valor `UF` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/externalData/ExternalRecordDialog.tsx` |
 | status | valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/utils/alertSounds.ts` |
-| status | valor `processing` para `sync_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/bitrix24-process-queue/concurrency.ts`<br>`filtra:supabase/functions/bitrix24-process-queue/index.ts` |
 | status | valor `valid` para `whatsapp_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/zapp-callback/ledger.ts` |
 | status | valor `invalid` para `whatsapp_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/zapp-callback/ledger.ts` |
 | coluna | coluna `avg_delay_minutes` usada no código não existe no schema de `drivers` |  |
@@ -434,7 +427,6 @@ _nenhum item encontrado_
 | coluna | coluna `started_at` usada no código não existe no schema de `job_queue` |  |
 | coluna | coluna `type` usada no código não existe no schema de `job_queue` |  |
 | coluna | coluna `updated_at` usada no código não existe no schema de `job_queue` |  |
-| coluna | coluna `notification_message_id` usada no código não existe no schema de `bitrix24_activities` |  |
 | coluna | coluna `driver_id` usada no código não existe no schema de `driver_locations` |  |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
 | tabela | tabela `delivery_metrics_cache` usada no código não existe nas migrations/types do repo | `src/hooks/useCachedStats.ts` |
@@ -499,17 +491,12 @@ _nenhum item encontrado_
 - `driver_approval_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `active_tracking.tracking_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `alerts_sent.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `bitrix24_sync.sync_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `bitrix24_stage_mappings.lalamove_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `bitrix24_stage_mappings.bitrix_stage_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `job_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `password_reset_requests.status` tem valores ['approved', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `lalamove_stop_proofs.pod_status` tem valores ['NOT_REQUIRED', 'delivered', 'failed', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `lalamove_stop_proofs.pop_status` tem valores ['NOT_REQUIRED', 'failed', 'pending', 'picked_up'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `lalamove_stop_proofs.delivery_code_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `lalamove_rate_limits.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `bitrix24_spa_sync.last_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `bitrix24_spa_sync.sync_status` tem valores ['error', 'pending', 'success'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `order_geo_events.notification_status` tem valores ['cancelled', 'deferred', 'failed', 'no_recipient', 'queued', 'sent', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `cache_refresh_log.status` tem valores ['failed', 'running', 'success'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `notification_messages.status` tem valores ['delivered', 'expired', 'failed', 'queued', 'read', 'sent', 'suppressed', 'uncertain'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
@@ -524,7 +511,7 @@ _nenhum item encontrado_
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 30/121 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `acesso_usuario`, `tarefa_feriados`, `tarefa_quadros`, `tarefa_colunas`, `tarefa_motivos_cancelamento`, `regras_tarefa`, `tarefas` …
+- 30/117 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `acesso_usuario`, `tarefa_feriados`, `tarefa_quadros`, `tarefa_colunas`, `tarefa_motivos_cancelamento`, `regras_tarefa`, `tarefas` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

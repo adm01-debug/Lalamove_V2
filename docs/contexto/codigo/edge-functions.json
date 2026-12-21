@@ -2,10 +2,8 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "pasta": "supabase/functions",
- "total": 40,
+ "total": 35,
  "verify_jwt_false": [
-  "bitrix24-oauth-callback",
-  "bitrix24-process-queue",
   "check-driver-alerts",
   "escalate-alerts",
   "evaluate-driver",
@@ -27,12 +25,6 @@
   "supabase/functions/_shared/approachRange.test.ts",
   "supabase/functions/_shared/auth.test.ts",
   "supabase/functions/_shared/auth.ts",
-  "supabase/functions/_shared/bitrix24-domain.test.ts",
-  "supabase/functions/_shared/bitrix24-domain.ts",
-  "supabase/functions/_shared/bitrix24-oauth-state.test.ts",
-  "supabase/functions/_shared/bitrix24-oauth-state.ts",
-  "supabase/functions/_shared/bitrix24-token.test.ts",
-  "supabase/functions/_shared/bitrix24-token.ts",
   "supabase/functions/_shared/callerId.test.ts",
   "supabase/functions/_shared/callerId.ts",
   "supabase/functions/_shared/channels/sms.test.ts",
@@ -84,10 +76,6 @@
   "supabase/functions/_shared/messaging/__tests__/rateLimitRecipientFilter.test.ts",
   "supabase/functions/_shared/messaging/auto-notices.test.ts",
   "supabase/functions/_shared/messaging/auto-notices.ts",
-  "supabase/functions/_shared/messaging/bitrix-activity.test.ts",
-  "supabase/functions/_shared/messaging/bitrix-activity.ts",
-  "supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts",
-  "supabase/functions/_shared/messaging/bitrix-colaboradores.ts",
   "supabase/functions/_shared/messaging/colaboradores-dp.test.ts",
   "supabase/functions/_shared/messaging/colaboradores-dp.ts",
   "supabase/functions/_shared/messaging/dispatch.test.ts",
@@ -164,194 +152,6 @@
   "supabase/functions/_shared/vehicleType.ts"
  ],
  "edges": [
-  {
-   "nome": "bitrix24-oauth-callback",
-   "servico": "Bitrix24",
-   "entrada": "supabase/functions/bitrix24-oauth-callback/index.ts",
-   "arquivos": 1,
-   "linhas": 122,
-   "verify_jwt": false,
-   "metodos": [
-    "OPTIONS"
-   ],
-   "assina_hmac": false,
-   "usa_service_role": true,
-   "tabelas": [
-    "bitrix24_tokens"
-   ],
-   "rpcs": [],
-   "env": [
-    "BITRIX24_CLIENT_ID",
-    "BITRIX24_CLIENT_SECRET",
-    "BITRIX24_OAUTH_STATE_SECRET",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "bitrix24-domain.ts",
-    "bitrix24-oauth-state.ts",
-    "cors.ts",
-    "httpTimeout.ts",
-    "logger.ts"
-   ],
-   "chamada_pelo_front": [],
-   "chamada_por_edges": [
-    "bitrix24-sync"
-   ],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": false,
-   "testes": 0
-  },
-  {
-   "nome": "bitrix24-process-queue",
-   "servico": "Bitrix24",
-   "entrada": "supabase/functions/bitrix24-process-queue/index.ts",
-   "arquivos": 2,
-   "linhas": 494,
-   "verify_jwt": false,
-   "metodos": [
-    "OPTIONS"
-   ],
-   "assina_hmac": false,
-   "usa_service_role": true,
-   "tabelas": [
-    "bitrix24_activities",
-    "bitrix24_stage_mappings",
-    "bitrix24_sync",
-    "bitrix24_tokens"
-   ],
-   "rpcs": [
-    "devolver_bitrix24_sync_travado"
-   ],
-   "env": [
-    "BITRIX24_CLIENT_ID",
-    "BITRIX24_CLIENT_SECRET",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "bitrix24-domain.ts",
-    "contract.ts",
-    "cors.ts",
-    "describe.ts",
-    "dispatcher.ts",
-    "httpTimeout.ts",
-    "logger.ts",
-    "schemas.ts",
-    "telemetry.ts"
-   ],
-   "chamada_pelo_front": [],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": false,
-   "testes": 1
-  },
-  {
-   "nome": "bitrix24-spa-sync",
-   "servico": "Bitrix24",
-   "entrada": "supabase/functions/bitrix24-spa-sync/index.ts",
-   "arquivos": 2,
-   "linhas": 757,
-   "verify_jwt": true,
-   "metodos": [
-    "OPTIONS"
-   ],
-   "assina_hmac": false,
-   "usa_service_role": true,
-   "tabelas": [
-    "bitrix24_activities",
-    "bitrix24_spa_sync",
-    "bitrix24_stage_mappings",
-    "bitrix24_tokens",
-    "lalamove_orders",
-    "lalamove_stops",
-    "notification_messages"
-   ],
-   "rpcs": [],
-   "env": [
-    "BITRIX24_WEBHOOK_URL",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "auth.ts",
-    "bitrix-activity.ts",
-    "bitrix24-domain.ts",
-    "bitrix24-token.ts",
-    "contract.ts",
-    "cors.ts",
-    "describe.ts",
-    "httpTimeout.ts",
-    "logger.ts",
-    "schemas.ts",
-    "telemetry.ts"
-   ],
-   "chamada_pelo_front": [],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": true,
-   "testes": 1
-  },
-  {
-   "nome": "bitrix24-sync",
-   "servico": "Bitrix24",
-   "entrada": "supabase/functions/bitrix24-sync/index.ts",
-   "arquivos": 1,
-   "linhas": 539,
-   "verify_jwt": true,
-   "metodos": [
-    "OPTIONS"
-   ],
-   "assina_hmac": false,
-   "usa_service_role": true,
-   "tabelas": [
-    "bitrix24_activities",
-    "bitrix24_stage_mappings",
-    "bitrix24_sync",
-    "bitrix24_tokens",
-    "lalamove_orders"
-   ],
-   "rpcs": [],
-   "env": [
-    "BITRIX24_CLIENT_ID",
-    "BITRIX24_CLIENT_SECRET",
-    "BITRIX24_OAUTH_STATE_SECRET",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [
-    "bitrix24-oauth-callback"
-   ],
-   "hosts_externos": [],
-   "usa_shared": [
-    "bitrix24-domain.ts",
-    "bitrix24-oauth-state.ts",
-    "bitrix24-token.ts",
-    "contract.ts",
-    "cors.ts",
-    "describe.ts",
-    "httpTimeout.ts",
-    "logger.ts",
-    "order-status-vocabulary.ts",
-    "schemas.ts",
-    "telemetry.ts"
-   ],
-   "chamada_pelo_front": [],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": true,
-   "testes": 0
-  },
   {
    "nome": "check-driver-alerts",
    "servico": "Notificações/Alertas",
@@ -859,7 +659,7 @@
    "servico": "Fila de jobs",
    "entrada": "supabase/functions/job-worker/index.ts",
    "arquivos": 2,
-   "linhas": 1754,
+   "linhas": 1663,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1543,48 +1343,6 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
-  },
-  {
-   "nome": "rotate-tokens",
-   "servico": "Segredos/token",
-   "entrada": "supabase/functions/rotate-tokens/index.ts",
-   "arquivos": 2,
-   "linhas": 262,
-   "verify_jwt": true,
-   "metodos": [
-    "OPTIONS"
-   ],
-   "assina_hmac": false,
-   "usa_service_role": true,
-   "tabelas": [
-    "alerts",
-    "bitrix24_tokens"
-   ],
-   "rpcs": [],
-   "env": [
-    "BITRIX24_CLIENT_ID",
-    "BITRIX24_CLIENT_SECRET",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "auth.ts",
-    "contract.ts",
-    "cors.ts",
-    "describe.ts",
-    "httpTimeout.ts",
-    "logger.ts",
-    "schemas.ts",
-    "telemetry.ts"
-   ],
-   "chamada_pelo_front": [],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": true,
    "testes": 1
   },
   {

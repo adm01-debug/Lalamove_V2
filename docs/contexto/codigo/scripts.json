@@ -231,7 +231,7 @@
    "arquivo": "scripts/ci/check-edge-contracts.mjs",
    "pasta": "scripts/ci",
    "descricao": "Guarda (etapa 45): nenhuma Edge Function nova fica sem contrato. Regua: toda `supabase/functions/<nome>/index.ts` precisa",
-   "linhas": 173,
+   "linhas": 171,
    "env": [],
    "npm_scripts": [],
    "workflows": [

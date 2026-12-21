@@ -3593,6 +3593,7 @@
     "UserCog",
     "UserMinus",
     "UserPlus",
+    "UserRound",
     "UserX",
     "Users",
     "Volume2",
@@ -3609,7 +3610,7 @@
     "Zap"
    ],
    "export_default": null,
-   "linhas": 436,
+   "linhas": 438,
    "dominio": "lib",
    "hooks_locais": [],
    "tabelas": [],
@@ -4479,7 +4480,7 @@
     "JobQueuePage"
    ],
    "export_default": "JobQueuePage",
-   "linhas": 467,
+   "linhas": 465,
    "dominio": "pages",
    "hooks_locais": [
     "useAddJob",

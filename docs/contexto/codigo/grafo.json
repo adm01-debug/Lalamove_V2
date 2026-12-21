@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 959,
- "arestas": 3477,
+ "nos": 945,
+ "arestas": 3425,
  "hubs": [
   {
    "arquivo": "src/lib/icones-lucide.tsx",
@@ -49,27 +49,23 @@
    "importado_por": 48
   },
   {
-   "arquivo": "supabase/functions/_shared/contract.ts",
-   "importado_por": 46
-  },
-  {
    "arquivo": "src/components/ui/select.tsx",
    "importado_por": 43
   },
   {
-   "arquivo": "supabase/functions/_shared/schemas.ts",
-   "importado_por": 41
+   "arquivo": "supabase/functions/_shared/contract.ts",
+   "importado_por": 42
   },
   {
-   "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 40
+   "arquivo": "supabase/functions/_shared/schemas.ts",
+   "importado_por": 37
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
    "importado_por": 35
   },
   {
-   "arquivo": "supabase/functions/_shared/describe.ts",
+   "arquivo": "supabase/functions/_shared/cors.ts",
    "importado_por": 35
   },
   {
@@ -81,11 +77,15 @@
    "importado_por": 33
   },
   {
-   "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 32
+   "arquivo": "src/hooks/usePermissions.ts",
+   "importado_por": 31
   },
   {
-   "arquivo": "src/hooks/usePermissions.ts",
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 31
+  },
+  {
+   "arquivo": "supabase/functions/_shared/describe.ts",
    "importado_por": 31
   },
   {
@@ -94,10 +94,6 @@
   },
   {
    "arquivo": "supabase/functions/_shared/telemetry.ts",
-   "importado_por": 29
-  },
-  {
-   "arquivo": "supabase/functions/_shared/logger.ts",
    "importado_por": 25
   },
   {
@@ -113,6 +109,10 @@
    "importado_por": 21
   },
   {
+   "arquivo": "supabase/functions/_shared/logger.ts",
+   "importado_por": 20
+  },
+  {
    "arquivo": "src/components/map/hooks/useTrackingData.ts",
    "importado_por": 19
   },
@@ -126,10 +126,6 @@
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 18
-  },
-  {
-   "arquivo": "supabase/functions/_shared/httpTimeout.ts",
    "importado_por": 18
   },
   {
@@ -149,19 +145,23 @@
    "importado_por": 16
   },
   {
-   "arquivo": "supabase/functions/_shared/auth.ts",
-   "importado_por": 16
-  },
-  {
-   "arquivo": "supabase/functions/_shared/phone.ts",
-   "importado_por": 16
-  },
-  {
    "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 15
   },
   {
+   "arquivo": "supabase/functions/_shared/phone.ts",
+   "importado_por": 15
+  },
+  {
    "arquivo": "src/components/orders/orderDetail/tipos.ts",
+   "importado_por": 14
+  },
+  {
+   "arquivo": "src/components/ui/data-error-banner.tsx",
+   "importado_por": 14
+  },
+  {
+   "arquivo": "src/lib/edge-error.ts",
    "importado_por": 14
   }
  ],
@@ -169,12 +169,11 @@
   "total": 3,
   "maiores": [
    {
-    "tamanho": 18,
+    "tamanho": 17,
     "arquivos": [
      "src/integrations/supabase/types.ts",
      "src/integrations/supabase/types/acesso.tables.ts",
      "src/integrations/supabase/types/alerts.tables.ts",
-     "src/integrations/supabase/types/bitrix24.tables.ts",
      "src/integrations/supabase/types/credenciais.tables.ts",
      "src/integrations/supabase/types/drivers.tables.ts",
      "src/integrations/supabase/types/externos.tables.ts",
@@ -182,7 +181,8 @@
      "src/integrations/supabase/types/geo.tables.ts",
      "src/integrations/supabase/types/lalamove.tables.ts",
      "src/integrations/supabase/types/lalamove_api.tables.ts",
-     "src/integrations/supabase/types/lalamove_pedido.tables.ts"
+     "src/integrations/supabase/types/lalamove_pedido.tables.ts",
+     "src/integrations/supabase/types/mensageria.tables.ts"
     ]
    },
    {

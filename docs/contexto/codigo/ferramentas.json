@@ -3,8 +3,8 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1440)",
-   "SQL (366)",
+   "TypeScript (1418)",
+   "SQL (367)",
    "Markdown (157)",
    "JavaScript (153)",
    "JSON (54)",
@@ -501,7 +501,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Lalamove V2",
-   "linhas": 162
+   "linhas": 165
   },
   {
    "arquivo": "CHANGELOG.md",
@@ -516,7 +516,7 @@
   {
    "arquivo": "README.md",
    "titulo": "🚀 Lalamove Intelligence",
-   "linhas": 1407
+   "linhas": 1399
   },
   {
    "arquivo": "SECURITY_CHECKLIST.md",
@@ -536,17 +536,17 @@
   {
    "arquivo": "docs/API_CONTRACTS.md",
    "titulo": "📑 Contratos de API — Webhooks & Edge Functions",
-   "linhas": 296
+   "linhas": 293
   },
   {
    "arquivo": "docs/API_REFERENCE.md",
    "titulo": "📘 API Reference - Lalamove Guardian",
-   "linhas": 950
+   "linhas": 906
   },
   {
    "arquivo": "docs/ARCHITECTURE.md",
    "titulo": "🏗️ Arquitetura - Lalamove Guardian",
-   "linhas": 975
+   "linhas": 973
   },
   {
    "arquivo": "docs/AUDITORIA_PRS_FECHADAS_2026-11.md",
@@ -596,7 +596,7 @@
   {
    "arquivo": "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
    "titulo": "📋 Levantamento Completo de Funcionalidades e Ferramentas",
-   "linhas": 725
+   "linhas": 719
   },
   {
    "arquivo": "docs/GEO_CONTRACT.md",
@@ -636,7 +636,7 @@
   {
    "arquivo": "docs/LALAMOVE_MASTER_ANALYSIS.md",
    "titulo": "🔬 Lalamove — Análise Mestra e Roteiro de Evolução",
-   "linhas": 482
+   "linhas": 480
   },
   {
    "arquivo": "docs/LALAMOVE_SCORECARD.md",
@@ -646,7 +646,7 @@
   {
    "arquivo": "docs/LEVANTAMENTO_COMPLETO_FUNCIONALIDADES.md",
    "titulo": "📋 Levantamento Completo e Exaustivo de Funcionalidades",
-   "linhas": 926
+   "linhas": 912
   },
   {
    "arquivo": "docs/LGPD_MENSAGERIA.md",
@@ -726,7 +726,7 @@
   {
    "arquivo": "docs/audit_report.md",
    "titulo": "🏆 Relatório de Auditoria Enterprise - Lalamove Guardian",
-   "linhas": 132
+   "linhas": 131
   },
   {
    "arquivo": "docs/revisao-seguranca-mensageria.md",
@@ -785,8 +785,6 @@
    "VITE_SUPABASE_URL"
   ],
   "comentadas_no_env_example": [
-   "BITRIX24_CLIENT_ID",
-   "BITRIX24_CLIENT_SECRET",
    "GOOGLE_MAPS_API_KEY",
    "LALAMOVE_API_KEY",
    "LALAMOVE_API_SECRET",
@@ -808,10 +806,6 @@
   ],
   "usadas_nas_edges": [
    "ALLOWED_ORIGINS",
-   "BITRIX24_CLIENT_ID",
-   "BITRIX24_CLIENT_SECRET",
-   "BITRIX24_OAUTH_STATE_SECRET",
-   "BITRIX24_WEBHOOK_URL",
    "CORS_ALLOWED_ORIGIN",
    "DISPATCHER_KEY",
    "DP_SUPABASE_SECRET_KEY",
@@ -998,16 +992,6 @@
     "total": 5
    },
    {
-    "servico": "Bitrix24",
-    "edges": [
-     "bitrix24-oauth-callback",
-     "bitrix24-process-queue",
-     "bitrix24-spa-sync",
-     "bitrix24-sync"
-    ],
-    "total": 4
-   },
-   {
     "servico": "Dados externos",
     "edges": [
      "external-companies",
@@ -1042,13 +1026,6 @@
     "servico": "Mapbox",
     "edges": [
      "get-mapbox-token"
-    ],
-    "total": 1
-   },
-   {
-    "servico": "Segredos/token",
-    "edges": [
-     "rotate-tokens"
     ],
     "total": 1
    }
@@ -1191,19 +1168,11 @@
     "arquivos": 1
    },
    {
-    "host": "contratado.bitrix24.com.br",
-    "arquivos": 1
-   },
-   {
     "host": "docs.mapbox.com",
     "arquivos": 1
    },
    {
     "host": "earth.google.com",
-    "arquivos": 1
-   },
-   {
-    "host": "empresa.bitrix24.com",
     "arquivos": 1
    },
    {
@@ -1356,10 +1325,6 @@
    }
   ],
   "env_de_integracao": [
-   "BITRIX24_CLIENT_ID",
-   "BITRIX24_CLIENT_SECRET",
-   "BITRIX24_OAUTH_STATE_SECRET",
-   "BITRIX24_WEBHOOK_URL",
    "DP_SUPABASE_SECRET_KEY",
    "DP_SUPABASE_SERVICE_ROLE_KEY",
    "DP_SUPABASE_URL",
@@ -1397,8 +1362,6 @@
    "ZAPP_CALLBACK_SECRET_PREVIOUS"
   ],
   "webhooks_recebidos": [
-   "bitrix24-oauth-callback",
-   "bitrix24-process-queue",
    "check-driver-alerts",
    "escalate-alerts",
    "evaluate-driver",

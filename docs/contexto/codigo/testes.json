@@ -14,11 +14,11 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 642,
+ "total": 634,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
-  "edge (deno)": 178,
+  "edge (deno)": 170,
   "guard (node --test)": 48,
   "unit (vitest)": 358
  },
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 181
+   "arquivos": 173
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -82,7 +82,7 @@
   {
    "arquivo": "e2e/confirmacoes-destrivas.e2e.ts",
    "tipo": "e2e (playwright)",
-   "linhas": 232,
+   "linhas": 230,
    "testa": [],
    "casos": 4
   },
@@ -2954,7 +2954,7 @@
   {
    "arquivo": "src/hooks/jobQueueButtons.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 63,
+   "linhas": 66,
    "testa": [],
    "casos": 8
   },
@@ -4186,33 +4186,6 @@
    "casos": 19
   },
   {
-   "arquivo": "supabase/functions/_shared/bitrix24-domain.test.ts",
-   "tipo": "edge (deno)",
-   "linhas": 51,
-   "testa": [
-    "supabase/functions/_shared/bitrix24-domain.ts"
-   ],
-   "casos": 7
-  },
-  {
-   "arquivo": "supabase/functions/_shared/bitrix24-oauth-state.test.ts",
-   "tipo": "edge (deno)",
-   "linhas": 51,
-   "testa": [
-    "supabase/functions/_shared/bitrix24-oauth-state.ts"
-   ],
-   "casos": 6
-  },
-  {
-   "arquivo": "supabase/functions/_shared/bitrix24-token.test.ts",
-   "tipo": "edge (deno)",
-   "linhas": 174,
-   "testa": [
-    "supabase/functions/_shared/bitrix24-token.ts"
-   ],
-   "casos": 15
-  },
-  {
    "arquivo": "supabase/functions/_shared/callerId.test.ts",
    "tipo": "edge (deno)",
    "linhas": 39,
@@ -4268,7 +4241,7 @@
   {
    "arquivo": "supabase/functions/_shared/contract.fixtures.ts",
    "tipo": "contrato (deno)",
-   "linhas": 273,
+   "linhas": 249,
    "testa": [
     "supabase/functions/_shared/schemas.ts"
    ],
@@ -4287,14 +4260,14 @@
   {
    "arquivo": "supabase/functions/_shared/contract.test.ts",
    "tipo": "contrato (deno)",
-   "linhas": 1123,
+   "linhas": 1099,
    "testa": [
     "scripts/contratos/gerar-fixtures.ts",
     "scripts/contratos/gerar-openapi.ts",
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/schemas.ts"
    ],
-   "casos": 72
+   "casos": 70
   },
   {
    "arquivo": "supabase/functions/_shared/corridaEventos.test.ts",
@@ -4450,11 +4423,11 @@
   {
    "arquivo": "supabase/functions/_shared/messaging/__tests__/orderStatusVocabulary.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 49,
+   "linhas": 32,
    "testa": [
     "supabase/functions/_shared/order-status-vocabulary.ts"
    ],
-   "casos": 6
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/_shared/messaging/__tests__/rateLimitRecipientFilter.test.ts",
@@ -4473,24 +4446,6 @@
     "supabase/functions/_shared/messaging/auto-notices.ts"
    ],
    "casos": 19
-  },
-  {
-   "arquivo": "supabase/functions/_shared/messaging/bitrix-activity.test.ts",
-   "tipo": "edge (deno)",
-   "linhas": 89,
-   "testa": [
-    "supabase/functions/_shared/messaging/bitrix-activity.ts"
-   ],
-   "casos": 8
-  },
-  {
-   "arquivo": "supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts",
-   "tipo": "edge (deno)",
-   "linhas": 156,
-   "testa": [
-    "supabase/functions/_shared/messaging/bitrix-colaboradores.ts"
-   ],
-   "casos": 9
   },
   {
    "arquivo": "supabase/functions/_shared/messaging/colaboradores-dp.test.ts",
@@ -4645,7 +4600,7 @@
   {
    "arquivo": "supabase/functions/_shared/prazoEmChamadasDeTerceiro.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 27,
+   "linhas": 25,
    "testa": [],
    "casos": 1
   },
@@ -4809,24 +4764,6 @@
     "supabase/functions/_shared/vehicleType.ts"
    ],
    "casos": 4
-  },
-  {
-   "arquivo": "supabase/functions/bitrix24-process-queue/concurrency.test.ts",
-   "tipo": "edge (deno)",
-   "linhas": 195,
-   "testa": [
-    "supabase/functions/bitrix24-process-queue/concurrency.ts"
-   ],
-   "casos": 11
-  },
-  {
-   "arquivo": "supabase/functions/bitrix24-spa-sync/mapping.test.ts",
-   "tipo": "edge (deno)",
-   "linhas": 160,
-   "testa": [
-    "supabase/functions/bitrix24-spa-sync/mapping.ts"
-   ],
-   "casos": 17
   },
   {
    "arquivo": "supabase/functions/check-driver-alerts/supplierNoticeDedup.test.ts",
@@ -5582,15 +5519,6 @@
    "casos": 6
   },
   {
-   "arquivo": "supabase/functions/rotate-tokens/expiracao.test.ts",
-   "tipo": "edge (deno)",
-   "linhas": 37,
-   "testa": [
-    "supabase/functions/rotate-tokens/expiracao.ts"
-   ],
-   "casos": 7
-  },
-  {
    "arquivo": "supabase/functions/route-analyzer/gate.test.ts",
    "tipo": "edge (deno)",
    "linhas": 195,
@@ -5611,11 +5539,11 @@
   {
    "arquivo": "supabase/functions/send-notification/fallback.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 117,
+   "linhas": 123,
    "testa": [
     "supabase/functions/send-notification/fallback-channels.ts"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "supabase/functions/send-notification/ligacao-porta-zapp.test.ts",
@@ -6212,9 +6140,6 @@
   "src/utils/webVitals.ts": 1,
   "supabase/functions/_shared/alert-rule.ts": 1,
   "supabase/functions/_shared/auth.ts": 1,
-  "supabase/functions/_shared/bitrix24-domain.ts": 1,
-  "supabase/functions/_shared/bitrix24-oauth-state.ts": 1,
-  "supabase/functions/_shared/bitrix24-token.ts": 1,
   "supabase/functions/_shared/callerId.ts": 1,
   "supabase/functions/_shared/channels/sms.ts": 3,
   "supabase/functions/_shared/channels/whatsapp-test.ts": 1,
@@ -6235,8 +6160,6 @@
   "supabase/functions/_shared/lalamove/signature.ts": 1,
   "supabase/functions/_shared/links-canonicos.ts": 1,
   "supabase/functions/_shared/messaging/auto-notices.ts": 2,
-  "supabase/functions/_shared/messaging/bitrix-activity.ts": 1,
-  "supabase/functions/_shared/messaging/bitrix-colaboradores.ts": 1,
   "supabase/functions/_shared/messaging/colaboradores-dp.ts": 1,
   "supabase/functions/_shared/messaging/dispatch.ts": 2,
   "supabase/functions/_shared/messaging/fallback.ts": 1,
@@ -6273,8 +6196,6 @@
   "supabase/functions/_shared/template.ts": 1,
   "supabase/functions/_shared/uapiVersion.ts": 1,
   "supabase/functions/_shared/vehicleType.ts": 1,
-  "supabase/functions/bitrix24-process-queue/concurrency.ts": 1,
-  "supabase/functions/bitrix24-spa-sync/mapping.ts": 1,
   "supabase/functions/check-driver-alerts/index.ts": 1,
   "supabase/functions/check-external-api/cache.ts": 1,
   "supabase/functions/check-external-api/classify.ts": 1,
@@ -6337,7 +6258,6 @@
   "supabase/functions/passkey-login/verify.ts": 1,
   "supabase/functions/passkey-register/verifyRegistration.ts": 1,
   "supabase/functions/password-reset-request/rules.ts": 1,
-  "supabase/functions/rotate-tokens/expiracao.ts": 1,
   "supabase/functions/route-analyzer/gate.ts": 1,
   "supabase/functions/send-notification/escalation.ts": 1,
   "supabase/functions/send-notification/fallback-channels.ts": 1,
@@ -6442,8 +6362,6 @@
    "src/pages/mapsSettings/useMapsSettingsController.ts"
   ],
   "edges": [
-   "bitrix24-oauth-callback",
-   "bitrix24-sync",
    "dp-sync",
    "eventos-inbox",
    "external-companies",
