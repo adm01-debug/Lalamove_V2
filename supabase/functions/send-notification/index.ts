@@ -32,11 +32,7 @@ import {
   integracaoAtiva,
   type LeitorFlag,
 } from "../_shared/resilienciaIntegracao.ts";
-import {
-  resolverColaboradoresParaZapp,
-  type OpcoesResolucao,
-  type TokenBitrix,
-} from "../_shared/messaging/bitrix-colaboradores.ts";
+import { resolverDestinosColaborador } from "../_shared/messaging/colaboradores-dp.ts";
 import { smsChannelFromEnv } from "../_shared/channels/sms.ts";
 import {
   loadMessagingSettings,
@@ -676,6 +672,7 @@ serve((req) => {
       email: "notify_email",
       slack: "notify_slack",
       zapp_grupo: "notify_zapp_group",
+      zapp: "notify_zapp_message",
       n8n: "notify_n8n_webhook",
     };
     // A channel is "explicitly disabled" when configs exist for this alert type
@@ -1000,8 +997,8 @@ serve((req) => {
         slack_channels?: string[];
         notify_zapp_group?: boolean;
         zapp_group_jids?: string[];
-        notify_bitrix24_task?: boolean;
-        bitrix24_user_ids?: number[];
+        notify_zapp_message?: boolean;
+        zapp_recipients?: string[];
         notify_n8n_webhook?: boolean;
         n8n_webhook_url?: string;
         escalation_email_addresses?: string[];
@@ -1180,7 +1177,8 @@ serve((req) => {
 
       // Grupos de trabalho do WhatsApp (regra do dono, 14/12/2026: aviso a
       // colaborador sai no contato e aviso a equipe sai no grupo, ambos pelo
-      // Zapp). O Bitrix24 segue fora do despacho (ver bloco acima).
+      // Zapp). O Bitrix24 segue fora do despacho: colaborador recebe por
+      // `notify_zapp_message` (bloco abaixo).
       const zappGroupJids = cfg.zapp_group_jids ?? [];
       if (cfg.notify_zapp_group && zappGroupJids.length > 0) {
         for (const jid of zappGroupJids) {
@@ -1188,55 +1186,42 @@ serve((req) => {
         }
       }
 
-      // Bitrix24: colaboradores responsáveis — decisão do dono (14/12/2026): mensagem a
-      // colaborador da Promo Brindes sai pelo WhatsApp do Zapp Web V2, não por
-      // tarefa no Bitrix24. Os IDs de `bitrix24_user_ids` são resolvidos para
-      // telefone (portal + espelho do DP) e o aviso vai pelo canal `whatsapp`,
-      // que já prefere o Zapp (e mantém opt-out, teto de motorista e ledger).
-      const bitrixUserIds = cfg.bitrix24_user_ids ?? [];
-      if (cfg.notify_bitrix24_task && bitrixUserIds.length > 0) {
+      // Colaboradores (DP): decisão do dono (14/12/2026) — aviso a colaborador
+      // da Promo Brindes sai no contato individual do WhatsApp do Zapp Web V2,
+      // nunca mais por tarefa no Bitrix24. `zapp_recipients` aceita telefone com
+      // DDI, e-mail (telefone resolvido no espelho do DP, `ext_colaboradores`)
+      // ou JID de grupo; o envio usa os canais que já preferem o Zapp e mantêm
+      // opt-out, dedup e ledger. Substitui o bloco `notify_bitrix24_task`.
+      const zappRecipients = cfg.zapp_recipients ?? [];
+      if (cfg.notify_zapp_message && zappRecipients.length > 0) {
         anyAttempted = true;
-
-        // Cast explícito: comparar o SupabaseClient completo com a porta mínima
-        // `SupabaseLike` estoura a profundidade de tipos no Deno 1.46 do CI (TS2589).
-        const resolucao = await resolverColaboradoresParaZapp({
-          supabase: supabase as unknown as OpcoesResolucao["supabase"],
-          ids: bitrixUserIds,
-          token: await carregarTokenBitrix(supabase),
-        });
-        if (resolucao.erro) {
-          logger.log(
-            `[Notification] Colaborador sem resolucao no Bitrix (${resolucao.erro}); segue o espelho do DP`,
-          );
-        }
-
-        for (const destino of resolucao.destinos) {
-          await dispatchIfNew("whatsapp", destino.phone, {
+        const plano = await resolverDestinosColaborador(supabase, zappRecipients);
+        for (const destino of plano.destinos) {
+          if (destino.tipo === "grupo") {
+            await dispatchIfNew("zapp_grupo", destino.grupo);
+            continue;
+          }
+          await dispatchIfNew("whatsapp", destino.telefone, {
             collaboratorEmail: destino.email,
           });
         }
-
-        // `recipient_unmapped`: sem telefone em nenhuma fonte, o motivo fica
-        // explícito no ledger do alerta em vez de silêncio.
-        const semDestino = [
-          ...resolucao.semTelefone.map((c) => c.bitrixUserId),
-          ...resolucao.faltando,
-        ].filter((id, i, lista) => lista.indexOf(id) === i);
-
-        if (semDestino.length > 0) {
-          // Sem telefone em nenhuma fonte o responsável não recebe: a tarefa no
-          // Bitrix24 também não é canal de mensagem (regra do dono, 14/12/2026 —
-          // aviso a colaborador sai pelo WhatsApp do Zapp). A falha fica
-          // registrada no ledger do alerta em vez de silêncio.
-          results.push({ channel: "bitrix24", success: false, error: "recipient_unmapped" });
+        // `recipient_unmapped`: sem telefone no espelho (ou valor inválido), o
+        // motivo fica explícito no ledger do alerta em vez de silêncio.
+        if (plano.semDestino.length > 0) {
+          const pendentes = plano.semDestino.join(",");
+          results.push({
+            channel: "zapp_message",
+            success: false,
+            error: "recipient_unmapped",
+          });
           acct(false, "recipient_unmapped");
           await recordNotificationLog(
             supabase,
             alert_id,
-            "bitrix24",
-            semDestino.join(","),
+            "zapp_message",
+            plano.semDestino[0],
             false,
-            `recipient_unmapped: ${semDestino.join(",")}`,
+            `recipient_unmapped: ${pendentes}`,
           );
         }
       }
@@ -1865,28 +1850,6 @@ async function sendSlack(
     logger.error("[Slack] Error:", error);
     return { success: false, error: error?.message || "Unknown error" };
   }
-}
-
-// Bitrix24 — credencial do portal
-/**
- * Token mais recente do portal. Devolve `null` quando o Bitrix não está
- * conectado: o aviso a colaborador não pode depender disso (o espelho do DP
- * resolve o telefone sem portal).
- */
-async function carregarTokenBitrix(
-  supabase: any,
-): Promise<TokenBitrix | null> {
-  const { data } = await supabase
-    .from("bitrix24_tokens")
-    .select("access_token,domain")
-    .order("updated_at", { ascending: false })
-    .limit(1)
-    .single();
-  if (!data?.access_token) return null;
-  return {
-    access_token: String(data.access_token),
-    domain: String(data.domain ?? ""),
-  };
 }
 
 // N8N Webhook
