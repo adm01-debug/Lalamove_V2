@@ -291,9 +291,6 @@
 |----------------|----------------------|---------|
 | Lalamove API | Edge Function Proxy | `lalamove-api/index.ts` |
 | Lalamove Webhook | Edge Function | `lalamove-webhook/index.ts` |
-| Bitrix24 Sync | Edge Function | `bitrix24-sync/index.ts` |
-| Bitrix24 Queue | Edge Function | `bitrix24-process-queue/index.ts` |
-| Token Rotation | Edge Function | `rotate-tokens/index.ts` |
 
 ### 🔧 Infraestrutura
 | Funcionalidade | Ferramenta/Tecnologia | Arquivo |
@@ -463,8 +460,6 @@
 
 | Função | Diretório | Funcionalidade |
 |--------|-----------|----------------|
-| `bitrix24-process-queue` | `supabase/functions/` | Processa fila de sync Bitrix24 |
-| `bitrix24-sync` | `supabase/functions/` | Sincroniza com Bitrix24 |
 | `check-driver-alerts` | `supabase/functions/` | Verifica alertas de motoristas |
 | `check-external-api` | `supabase/functions/` | Verifica APIs externas |
 | `evaluate-driver` | `supabase/functions/` | Avalia risco do motorista |
@@ -472,7 +467,6 @@
 | `job-worker` | `supabase/functions/` | Worker de jobs assíncronos |
 | `lalamove-api` | `supabase/functions/` | Proxy para API Lalamove |
 | `lalamove-webhook` | `supabase/functions/` | Processa webhooks Lalamove |
-| `rotate-tokens` | `supabase/functions/` | Rotaciona tokens OAuth |
 | `route-analyzer` | `supabase/functions/` | Analisa rotas |
 | `send-notification` | `supabase/functions/` | Envia notificações multicanal |
 | `simulate-driver-movement` | `supabase/functions/` | Simula movimento de motorista |
@@ -607,10 +601,7 @@
 | `alert_configurations` | Configurações de alerta |
 | `risk_rules` | Regras de risco |
 | `webhook_events` | Eventos de webhook |
-| `bitrix24_sync` | Sync com Bitrix24 |
-| `bitrix24_tokens` | Tokens OAuth |
-| `bitrix24_activities` | Atividades Bitrix24 |
-| `bitrix24_stage_mappings` | Mapeamento de estágios |
+| `bitrix24_sync`, `bitrix24_tokens`, `bitrix24_activities`, `bitrix24_stage_mappings`, `bitrix24_spa_sync` | Tabelas legadas do Bitrix24 (serão removidas na migration de desligamento) |
 
 ### Enums
 | Enum | Valores |

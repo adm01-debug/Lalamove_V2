@@ -60,7 +60,7 @@ IA:        Lovable AI Gateway (Google Gemini 2.5 Flash)
 │                      EDGE FUNCTIONS (Deno)                       │
 ├─────────────────────────────────────────────────────────────────┤
 │  evaluate-driver  │  lalamove-webhook  │  route-analyzer       │
-│  send-notification│  bitrix24-sync     │  get-mapbox-token     │
+│  send-notification│  lalamove-api      │  get-mapbox-token     │
 │  check-alerts     │  simulate-movement │  test-notification    │
 └─────────────┬───────────────────────────────────────────────────┘
               │
@@ -359,8 +359,6 @@ async function sendNotification(alertType, severity, recipients) {
 |--------|------------------|
 | `lalamove-api` | Proxy autenticado (HMAC) |
 | `check-driver-alerts` | Verificação de alertas |
-| `bitrix24-sync` | Sincronização CRM |
-| `bitrix24-process-queue` | Processamento de fila |
 | `simulate-driver-movement` | Simulador GPS |
 | `get-mapbox-token` | Token seguro Mapbox |
 | `test-notification` | Teste de push |

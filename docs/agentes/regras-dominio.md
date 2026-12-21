@@ -100,8 +100,8 @@ duplicados de propósito e travados por `risk.test.ts` nos dois lados: mude os d
   (`verify_jwt = true` justamente para ninguém injetar posição de fora). Nunca rode contra produção para
   "ver a tela funcionando".
 - Trabalho assíncrono vai para a fila do banco (`job_queue` + edge `job-worker`): ver
-  `docs/JOB_QUEUE_SYSTEM.md` e `docs/QUEUE_SYSTEM.md` antes de criar outra fila. Integração Bitrix24 tem a
-  própria fila (`bitrix24-process-queue`).
+  `docs/JOB_QUEUE_SYSTEM.md` e `docs/QUEUE_SYSTEM.md` antes de criar outra fila. A integração Bitrix24 foi
+  desligada (edges removidas; `job-worker` apenas encerra os tipos legados).
 - Há cache de views/estatística (`useCacheViews`, `useCachedStats`, telas `/cache-status` e
   `/cache-monitoring`, `docs/CACHE_SYSTEM.md`): número "errado" na tela costuma ser cache, não cálculo —
   confira a origem antes de corrigir a conta.
