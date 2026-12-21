@@ -6,8 +6,40 @@
  * `supabase`, `logger` e o tipo do evento.
  */
 import { decideTransition, TERMINAL } from '../_shared/orderStatus.ts';
+import { publicarTransicao } from '../_shared/corridaEventos.ts';
+import { lerPedidoCorrida } from '../_shared/pedidoCorrida.ts';
 
 type OrderStatusRecord = { status: string };
+
+/**
+ * LA-06 / RB-090: manda a transicao real para o barramento (`corrida.status`).
+ * Falha aqui nunca derruba o webhook: perder a entrega e pior que perder o aviso.
+ */
+async function avisarMalha(
+  supabase: any,
+  logger: OrderStatusUpdaterDeps['logger'],
+  orderUuid: string,
+  de: string | null,
+  para: string,
+  motivo: string | null,
+) {
+  try {
+    const pedido = await lerPedidoCorrida(supabase, orderUuid);
+    const r = await publicarTransicao(supabase, {
+      corrida_id: pedido?.corrida_id ?? orderUuid,
+      lalamove_id: pedido?.lalamove_id ?? null,
+      motorista_id: pedido?.driver_id ?? null,
+      pedido_origem_id: null,
+      atualizado_em: new Date().toISOString(),
+      de,
+      para,
+      motivo,
+    });
+    if (r.falhas > 0) logger.error(`[Webhook] corrida.status ${de} -> ${para} nao publicado: ${r.erro}`);
+  } catch (error) {
+    logger.error('[Webhook] Falha ao avisar a malha:', error);
+  }
+}
 
 export type OrderStatusUpdaterDeps = {
   supabase: any;
@@ -130,5 +162,6 @@ export async function applyOrderStatusUpdate(
         if (endError) logger.error('[Webhook] Falha ao encerrar tracking:', endError);
       }
       logger.log(`[Webhook] Order ${orderUuid} status: ${oldStatus} -> ${newStatus}`);
+      await avisarMalha(supabase, logger, orderUuid, oldStatus, newStatus, typeof metadata?.cancel_reason === 'string' ? metadata.cancel_reason : null);
       return { oldStatus, applied: true };
 }
