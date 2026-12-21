@@ -5639,7 +5639,6 @@ components:
               - slack
               - n8n
               - zapp_grupo
-              - zapp_contato
         recipients:
           type: array
           items:
