@@ -28,8 +28,11 @@ Fonte de verdade: `cron.job` / `cron.job_run_details`. Última auditoria: 19/12/
 
 Migrations: `20261122140000_fix_crons_dispatcher.sql` (`process-job-queue`,
 `escalate-unacknowledged-alerts`, `lalamove_uapi_token_refresh_hourly`),
-`20261123190000_cron_check_driver_alerts.sql` (`check-driver-alerts`) e
-`20261221093000_cron_bitrix24_drain.sql` (`bitrix24-process-queue-drain`).
+`20261123190000_cron_check_driver_alerts.sql` (`check-driver-alerts`).
+
+> **Bitrix24 desagendado:** `20261221093000_cron_bitrix24_drain.sql` agendava
+> `bitrix24-process-queue-drain`; ele e o `bitrix24_rotate_tokens_hourly` saíram de
+> `cron.job` pela migration `20261221150000_descomissiona_bitrix24.sql`.
 
 A chave usada no header vem de `vault.decrypted_secrets` (nome `dispatcher_key`),
 nunca embutida no SQL. Sem esse secret o agendamento não é criado e a migration
