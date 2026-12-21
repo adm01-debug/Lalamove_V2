@@ -44,7 +44,7 @@ export function AlertConfigCard({
   config: AlertConfiguration;
   index: number;
   /** Canal que o aviso da pagina mandou corrigir; abre o dialogo no campo certo. */
-  focoChannel?: 'whatsapp' | 'email' | 'slack' | null;
+  focoChannel?: 'whatsapp' | 'email' | 'slack' | 'zapp' | null;
 }) {
   const uid = useId();
   // QA-155: `focoChannel` abre o cartao direto no formulario do canal pendente.
@@ -56,6 +56,9 @@ export function AlertConfigCard({
   const [editedSlack, setEditedSlack] = useState(config.slack_channels?.join(', ') || '');
   const [editedZappGroups, setEditedZappGroups] = useState(
     config.zapp_group_jids?.join(', ') || '',
+  );
+  const [editedZappRecipients, setEditedZappRecipients] = useState(
+    config.zapp_recipients?.join(', ') || '',
   );
   const [editedN8nUrl, setEditedN8nUrl] = useState(config.n8n_webhook_url || '');
   const updateMutation = useUpdateAlertConfiguration();
@@ -89,6 +92,7 @@ export function AlertConfigCard({
       emails: editedEmails,
       slack: editedSlack,
       zappGroups: editedZappGroups,
+      zappRecipients: editedZappRecipients,
       n8nUrl: editedN8nUrl,
     }),
     [
@@ -98,6 +102,7 @@ export function AlertConfigCard({
       editedEmails,
       editedSlack,
       editedZappGroups,
+      editedZappRecipients,
       editedN8nUrl,
     ],
   );
@@ -109,6 +114,7 @@ export function AlertConfigCard({
       emails: config.email_addresses?.join(', ') || '',
       slack: config.slack_channels?.join(', ') || '',
       zappGroups: config.zapp_group_jids?.join(', ') || '',
+      zappRecipients: config.zapp_recipients?.join(', ') || '',
       n8nUrl: config.n8n_webhook_url || '',
     }),
     [config],
@@ -125,6 +131,7 @@ export function AlertConfigCard({
     setEditedEmails(edicaoCarregada.emails);
     setEditedSlack(edicaoCarregada.slack);
     setEditedZappGroups(edicaoCarregada.zappGroups);
+    setEditedZappRecipients(edicaoCarregada.zappRecipients);
     setEditedN8nUrl(edicaoCarregada.n8nUrl);
   };
 
@@ -150,6 +157,7 @@ export function AlertConfigCard({
     setEditedSms(config.sms_numbers?.join(', ') || '');
     setEditedSlack(config.slack_channels?.join(', ') || '');
     setEditedZappGroups(config.zapp_group_jids?.join(', ') || '');
+    setEditedZappRecipients(config.zapp_recipients?.join(', ') || '');
     setEditedN8nUrl(config.n8n_webhook_url || '');
     setVersaoCarregada(config.updated_at ?? null);
     setIsEditing(true);
@@ -175,6 +183,7 @@ export function AlertConfigCard({
       slack: 'notify_slack',
       n8n: 'notify_n8n_webhook',
       zapp_grupo: 'notify_zapp_group',
+      zapp: 'notify_zapp_message',
     };
     updateMutation.mutate({ id: config.id, updates: { [fieldMap[channel]]: !currentValue } });
   };
@@ -244,6 +253,39 @@ export function AlertConfigCard({
           : `${invalidGroups.length} grupos do Zapp ignorados por não serem JIDs válidos: ${invalidGroups.join(', ')}`,
       );
     }
+    // Zapp (colaborador): telefone com DDI, e-mail do colaborador (o telefone
+    // sai do espelho do DP na hora do envio) ou JID de grupo `<digitos>@g.us`.
+    // Inválido é recusado aqui para o operador ver o motivo em vez de o alerta
+    // falhar calado.
+    const validZapp: string[] = [];
+    const invalidZapp: string[] = [];
+    for (const typed of editedZappRecipients
+      .split(',')
+      .map((s: string) => s.trim())
+      .filter(Boolean)) {
+      const minusculo = typed.toLowerCase();
+      if (minusculo.endsWith('@g.us')) {
+        if (isWhatsAppGroupJid(minusculo)) validZapp.push(minusculo);
+        else invalidZapp.push(typed);
+        continue;
+      }
+      if (typed.includes('@')) {
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typed)) validZapp.push(minusculo);
+        else invalidZapp.push(typed);
+        continue;
+      }
+      const normalized = normalizePhone(typed);
+      if (normalized) validZapp.push(normalized);
+      else invalidZapp.push(typed);
+    }
+    if (invalidZapp.length > 0) {
+      toast.warning(
+        invalidZapp.length === 1
+          ? `Destinatário do Zapp ignorado por não ser telefone, e-mail ou grupo válido: ${invalidZapp[0]}`
+          : `${invalidZapp.length} destinatários do Zapp ignorados por não serem telefone, e-mail ou grupo válidos: ${invalidZapp.join(', ')}`,
+      );
+    }
+    const uniqueZapp = [...new Set(validZapp)];
     // `.filter(Boolean)`: texto terminando em virgula gravava destinatario vazio.
     updateMutation.mutate(
       {
@@ -265,6 +307,7 @@ export function AlertConfigCard({
                 .filter(Boolean)
             : null,
           zapp_group_jids: validGroups,
+          zapp_recipients: uniqueZapp,
           n8n_webhook_url: editedN8nUrl || null,
         },
         esperadoUpdatedAt: versaoCarregada,
@@ -275,6 +318,7 @@ export function AlertConfigCard({
         onSuccess: () => {
           setEditedWhatsapp(validNumbers.join(', '));
           setEditedZappGroups(validGroups.join(', '));
+          setEditedZappRecipients(uniqueZapp.join(', '));
           setIsEditing(false);
         },
       },
@@ -287,6 +331,7 @@ export function AlertConfigCard({
     else if (channelKey === 'email') recipients = config.email_addresses || [];
     else if (channelKey === 'slack') recipients = config.slack_channels || [];
     else if (channelKey === 'zapp_grupo') recipients = config.zapp_group_jids || [];
+    else if (channelKey === 'zapp') recipients = config.zapp_recipients || [];
     else if (channelKey === 'n8n') webhookUrl = config.n8n_webhook_url || undefined;
     testMutation.mutate({
       channel: channelKey,
@@ -311,6 +356,12 @@ export function AlertConfigCard({
       key: 'zapp_grupo',
       enabled: config.notify_zapp_group,
       recipients: config.zapp_group_jids,
+    },
+    {
+      // Colaborador (DP): contato individual pelo WhatsApp do Zapp Web V2.
+      key: 'zapp',
+      enabled: config.notify_zapp_message,
+      recipients: config.zapp_recipients,
     },
   ];
   const activeChannels = channels.filter((c) => c.enabled);
@@ -465,6 +516,8 @@ export function AlertConfigCard({
         onSlackChange={setEditedSlack}
         zappGroups={editedZappGroups}
         onZappGroupsChange={setEditedZappGroups}
+        zappRecipients={editedZappRecipients}
+        onZappRecipientsChange={setEditedZappRecipients}
         n8nUrl={editedN8nUrl}
         onN8nUrlChange={setEditedN8nUrl}
         onSave={handleSaveEdit}

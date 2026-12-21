@@ -23,7 +23,7 @@ interface EditDialogProps {
   whatsapp: string;
   onWhatsappChange: (value: string) => void;
   /** Canal que o aviso da pagina mandou corrigir: recebe o foco ao abrir. */
-  focoInicial?: 'whatsapp' | 'email' | 'slack' | null;
+  focoInicial?: 'whatsapp' | 'email' | 'slack' | 'zapp' | null;
   sms: string;
   onSmsChange: (value: string) => void;
   emails: string;
@@ -32,6 +32,8 @@ interface EditDialogProps {
   onSlackChange: (value: string) => void;
   zappGroups: string;
   onZappGroupsChange: (value: string) => void;
+  zappRecipients: string;
+  onZappRecipientsChange: (value: string) => void;
   n8nUrl: string;
   onN8nUrlChange: (value: string) => void;
   onSave: () => void;
@@ -57,6 +59,8 @@ export function EditDialog({
   onSlackChange,
   zappGroups,
   onZappGroupsChange,
+  zappRecipients,
+  onZappRecipientsChange,
   n8nUrl,
   onN8nUrlChange,
   onSave,
@@ -195,6 +199,24 @@ export function EditDialog({
               <p className="text-xs text-muted-foreground">
                 ID do grupo no WhatsApp, no formato <code>{"<numero>@g.us"}</code> (só dígitos antes de
                 @g.us). O envio sai pelo Zapp Web V2; formato inválido é recusado ao salvar.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor={`${uid}-zapp`} className="flex items-center gap-2">
+                <MessageCircle aria-hidden="true" className="w-4 h-4 text-success" />
+                Zapp — colaboradores (telefone ou e-mail)
+              </Label>
+              <Input
+                id={`${uid}-zapp`}
+                value={zappRecipients}
+                onChange={(e) => onZappRecipientsChange(e.target.value)}
+                placeholder="maria@promo.com.br, 5541999998888"
+              />
+              <p className="text-xs text-muted-foreground">
+                Contato individual no WhatsApp do Zapp Web V2. Telefone com DDI ou e-mail do
+                colaborador (o telefone é buscado no espelho do DP); JID de grupo{" "}
+                <code>{"<numero>@g.us"}</code> também é aceito. Formato inválido é recusado ao
+                salvar.
               </p>
             </div>
           </div>

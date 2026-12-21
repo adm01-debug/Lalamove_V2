@@ -18,6 +18,7 @@ import {
   type WebhookLookupClient,
 } from "./webhook.ts";
 import { resolveDestino } from "./resolveDestino.ts";
+import { resolverDestinosColaborador } from "../_shared/messaging/colaboradores-dp.ts";
 import { TIMEOUT_CURTO_MS, TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 
 import { corsFor } from "../_shared/cors.ts";
@@ -25,7 +26,7 @@ import { contractSchemaResponse } from "../_shared/describe.ts";
 
 import { remetenteObrigatorio } from "../_shared/emailSender.ts";
 interface TestRequest {
-  channel: 'whatsapp' | 'email' | 'slack' | 'n8n' | 'zapp_grupo';
+  channel: 'whatsapp' | 'email' | 'slack' | 'n8n' | 'zapp_grupo' | 'zapp';
   alertType: string;
   recipients?: string[];
   webhookUrl?: string;
@@ -102,6 +103,12 @@ serve(async (req) => {
         // Grupo testado pelo mesmo canal do despacho real (send-notification),
         // senao validar a entrega no painel nao prova nada sobre o motor.
         result = await testZappGroup(testMessage, destinatarios);
+        break;
+      case 'zapp':
+        // Colaborador (DP): mesmo caminho do bloco `notify_zapp_message` do
+        // despacho real — e-mail vira telefone pelo espelho do DP e o envio vai
+        // pelo contato individual do WhatsApp do Zapp Web V2.
+        result = await testZappColaborador(supabase, testMessage, destinatarios);
         break;
       case 'n8n':
         result = await testN8N(supabase, testMessage, alertType, webhookUrl);
@@ -265,6 +272,28 @@ async function testZappGroup(
   const detail = [result.errorCode, result.action, result.error].filter(Boolean).join(" / ");
   return { success: false, message: `Erro no ${zapp.name}: ${detail || "falha sem detalhe"}` };
 }
+async function testZappColaborador(
+  supabase: WebhookLookupClient,
+  message: string,
+  recipients?: string[],
+): Promise<{ success: boolean; message: string }> {
+  if (!recipients || recipients.length === 0) {
+    return { success: false, message: "Nenhum destinatario do Zapp configurado neste alerta" };
+  }
+  const plano = await resolverDestinosColaborador(supabase, recipients);
+  const destino = plano.destinos[0];
+  if (!destino) {
+    return {
+      success: false,
+      message: `Colaborador sem telefone no espelho do DP: ${plano.semDestino.join(", ")}`,
+    };
+  }
+  if (destino.tipo === "grupo") {
+    return testZappGroup(message, [destino.grupo]);
+  }
+  return testWhatsApp(message, [destino.telefone]);
+}
+
 async function testN8N(
   supabase: WebhookLookupClient,
   message: string,
