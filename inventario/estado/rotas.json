@@ -3043,7 +3043,6 @@
         "upsert_runtime_error"
       ],
       "tabelas": [
-        "bitrix24_sync",
         "cache_status",
         "drivers",
         "lalamove_orders",
