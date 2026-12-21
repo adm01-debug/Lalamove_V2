@@ -109,3 +109,16 @@ Deno.test("alerta com mais de uma linha por canal: uniao das linhas e aceita", a
     { ok: true, recipients: ["+5511977770000"] },
   );
 });
+
+Deno.test("canal zapp de colaborador le zapp_recipients e recusa destinatario fora", async () => {
+  const { client, calls } = fake([
+    { zapp_recipients: ["maria@promo.com.br", "+5541999998888"] },
+  ]);
+  const dentro = await resolveDestino(client, "LATE_DELIVERY", "zapp", [
+    "MARIA@promo.com.br",
+  ]);
+  assertEquals(dentro, { ok: true, recipients: ["MARIA@promo.com.br"] });
+  assertEquals(calls[1], "select:zapp_recipients");
+  const fora = await resolveDestino(client, "LATE_DELIVERY", "zapp", ["outro@promo.com.br"]);
+  assertEquals(fora.ok, false);
+});

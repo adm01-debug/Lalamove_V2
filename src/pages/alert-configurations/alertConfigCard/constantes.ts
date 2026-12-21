@@ -55,7 +55,7 @@ export const alertTypeDescriptions: Record<string, string> = {
   LATE_DELIVERY: 'Notifica quando uma entrega ultrapassa o prazo estimado',
   APPROVAL_REQUIRED: 'Avisa quando um motorista precisa de aprovação manual',
   ORDER_CANCELLED: 'Notifica sobre cancelamentos de pedidos',
-  INTEGRATION_FAILURE: 'Notifica quando uma integração externa (Lalamove, UAPI, Bitrix24) falha',
+  INTEGRATION_FAILURE: 'Notifica quando uma integração externa (Lalamove, UAPI) falha',
   DRIVER_APPROACHING_PICKUP: 'Dispara quando o motorista entra no raio de aproximação da coleta',
   DRIVER_ARRIVED_PICKUP: 'Dispara quando o motorista chega na coleta (fora da janela de silêncio)',
   DRIVER_APPROACHING_DELIVERY: 'Dispara quando o motorista entra no raio de aproximação da entrega',
@@ -117,6 +117,8 @@ export const channelIcons = {
   // Grupos de trabalho da Promo: o Zapp Web V2 e o dono unico do WhatsApp
   // interno (ADR 006). `Users` diferencia grupo de contato individual.
   zapp_grupo: Users,
+  // Colaborador (DP): contato individual no WhatsApp do Zapp Web V2.
+  zapp: MessageCircle,
 };
 export const channelLabels = {
   whatsapp: 'WhatsApp',
@@ -125,6 +127,7 @@ export const channelLabels = {
   slack: 'Slack',
   n8n: 'N8N Webhook',
   zapp_grupo: 'Zapp (grupos)',
+  zapp: 'Zapp (colaborador)',
 };
 
 /**

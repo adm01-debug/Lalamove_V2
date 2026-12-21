@@ -40,6 +40,10 @@ export interface AlertConfiguration {
   sms_numbers: string[] | null;
   bitrix24_user_ids: number[] | null;
   zapp_group_jids: string[];
+  // Colaborador (DP): contato individual no WhatsApp do Zapp Web V2 — telefone
+  // com DDI, e-mail do colaborador (telefone sai do espelho do DP) ou JID de grupo.
+  notify_zapp_message: boolean;
+  zapp_recipients: string[] | null;
   n8n_webhook_url: string | null;
   min_interval_seconds: number | null;
   dedup_window_seconds: number;
@@ -63,8 +67,8 @@ dedup_window_seconds,email_addresses,escalation_after_seconds,escalation_email_a
 escalation_enabled,escalation_slack_channels,escalation_whatsapp_numbers,fallback_channel,\
 fallback_recipients,id,is_enabled,message_template,min_interval_seconds,n8n_webhook_url,name,\
 notify_bitrix24_task,notify_email,notify_n8n_webhook,notify_slack,notify_sms,notify_whatsapp,\
-notify_zapp_group,recipients,slack_channels,sms_numbers,updated_at,whatsapp_numbers,\
-zapp_group_jids`)
+notify_zapp_group,notify_zapp_message,recipients,slack_channels,sms_numbers,updated_at,\
+whatsapp_numbers,zapp_group_jids,zapp_recipients`)
     .order('alert_type');
 
   if (error) throw error;
@@ -113,6 +117,8 @@ async function createAlertConfiguration(
     notify_n8n_webhook: config.notify_n8n_webhook,
     notify_zapp_group: config.notify_zapp_group,
     zapp_group_jids: config.zapp_group_jids,
+    notify_zapp_message: config.notify_zapp_message,
+    zapp_recipients: config.zapp_recipients,
     whatsapp_numbers: config.whatsapp_numbers,
     email_addresses: config.email_addresses,
     slack_channels: config.slack_channels,

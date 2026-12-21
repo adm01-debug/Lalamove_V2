@@ -162,7 +162,7 @@ const checkExternalApiV2 = checkExternalApiV1;
 // ── test-notification ────────────────────────────────────────────────────────
 
 const testNotificationV1 = z.object({
-  channel: z.enum(["whatsapp", "email", "slack", "n8n", "zapp_grupo"]),
+  channel: z.enum(["whatsapp", "email", "slack", "n8n", "zapp_grupo", "zapp"]),
   alertType: z.string().min(1, "alertType é obrigatório"),
   recipients: z.array(z.string()).optional(),
   webhookUrl: z.string().url().optional(),

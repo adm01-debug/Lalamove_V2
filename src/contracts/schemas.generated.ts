@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 fd88b9d3881211822762b222abed825f9925ecf98752082b2c9d06e5931e5fac)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 993d1e6ee7481a59f8e9a943d5c8e29366caab32d7fcfbcac83f38b8463c6678)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -167,7 +167,7 @@ const checkExternalApiV2 = checkExternalApiV1;
 // ── test-notification ────────────────────────────────────────────────────────
 
 const testNotificationV1 = z.object({
-  channel: z.enum(["whatsapp", "email", "slack", "n8n", "zapp_grupo"]),
+  channel: z.enum(["whatsapp", "email", "slack", "n8n", "zapp_grupo", "zapp"]),
   alertType: z.string().min(1, "alertType é obrigatório"),
   recipients: z.array(z.string()).optional(),
   webhookUrl: z.string().url().optional(),
