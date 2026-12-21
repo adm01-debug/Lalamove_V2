@@ -1248,10 +1248,10 @@ serve((req) => {
       const needFallback = deliveredCount === 0 && suppressedCount === 0;
       if (needFallback && cfg.fallback_channel) {
         const fallbackRecipients = cfg.fallback_recipients ?? [];
-        // O CHECK de fallback_channel ainda aceita 'bitrix24' (migration
-        // 20260712221144), mas o canal Bitrix24 saiu do despacho: aviso interno
-        // agora e WhatsApp pelo Zapp Web V2. Recusa aqui, com motivo, e registra
-        // em alerts_sent para o alerta nao sumir sem rastro.
+        // O CHECK de fallback_channel so aceita os canais de `dispatch` desde
+        // 20261221150000 (o valor 'bitrix24' saiu do banco junto com o canal).
+        // A recusa aqui, com motivo, e o que registra em alerts_sent para o
+        // alerta nao sumir sem rastro quando a configuracao antiga reaparecer.
         if (!isFallbackChannelSuportado(cfg.fallback_channel)) {
           logger.error(
             `[Notification] fallback_channel '${cfg.fallback_channel}' nao e valido como canal de contingencia ` +

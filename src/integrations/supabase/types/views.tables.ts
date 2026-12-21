@@ -157,7 +157,6 @@ export type views_t = {
   orders_operator_view: {
         Row: {
           actual_delivery: string | null
-          bitrix24_deal_id: number | null
           cost_center: string | null
           created_at: string | null
           currency: string | null
@@ -195,7 +194,6 @@ export type views_t = {
         }
         Insert: {
           actual_delivery?: string | null
-          bitrix24_deal_id?: number | null
           cost_center?: string | null
           created_at?: string | null
           currency?: string | null
@@ -233,7 +231,6 @@ export type views_t = {
         }
         Update: {
           actual_delivery?: string | null
-          bitrix24_deal_id?: number | null
           cost_center?: string | null
           created_at?: string | null
           currency?: string | null
@@ -289,7 +286,6 @@ export type views_t = {
   orders_safe_view: {
         Row: {
           actual_delivery: string | null
-          bitrix24_deal_id: number | null
           cost_center: string | null
           created_at: string | null
           currency: string | null
@@ -327,7 +323,6 @@ export type views_t = {
         }
         Insert: {
           actual_delivery?: string | null
-          bitrix24_deal_id?: number | null
           cost_center?: string | null
           created_at?: string | null
           currency?: string | null
@@ -365,7 +360,6 @@ export type views_t = {
         }
         Update: {
           actual_delivery?: string | null
-          bitrix24_deal_id?: number | null
           cost_center?: string | null
           created_at?: string | null
           currency?: string | null

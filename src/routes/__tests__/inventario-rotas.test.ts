@@ -1,7 +1,7 @@
 // UX-020 (item 465): o inventario das rotas x consumidores era feito a mao.
 // Cada rota interna de `App.tsx` tem que estar na config (titulo/secao), passar
 // pelo `ProtectedRoute` (papel) e pelo `SuspenseWrapper` (loader com fallback) —
-// este teste percorre as 57 rotas e cobra os tres por rota.
+// este teste percorre todas as rotas e cobra os tres por rota.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';

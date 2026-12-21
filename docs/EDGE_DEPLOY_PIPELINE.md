@@ -43,14 +43,14 @@ nomes internos do job, não secrets separados.
 |---|---|---|
 | lalamove-webhook, llm-wh | **false** | Lalamove não envia JWT; assinatura HMAC validada em código |
 | mcp-query | **false** | valida JWT em código + RPC de autorização |
-| bitrix24-oauth-callback, login-guard, password-reset-request | **false** | chamados antes de existir sessão (callback OAuth, login, pedido de redefinição) |
+| login-guard, password-reset-request, eventos-inbox | **false** | chamados antes de existir sessão, ou por sistema externo com segredo próprio (login, redefinição de senha, entrada de evento assinada) |
 | telemetry-csp-report, web-vitals | **false** | o navegador não envia JWT em `report-uri`/beacon |
-| sms-callback, zapp-callback, bitrix24-process-queue, new-device-alert | **false** | webhooks de terceiros; autenticados por assinatura/segredo próprio em código |
+| sms-callback, zapp-callback, new-device-alert | **false** | webhooks de terceiros; autenticados por assinatura/segredo próprio em código |
 | check-driver-alerts, escalate-alerts, evaluate-driver | **false** | chamadas de servidor para servidor (simulate-driver-movement, job-worker, cron e webhook) com Bearer interno, sem sessão de usuário |
-| todas as demais (24) | true | callers são frontend autenticado ou Bearer service_role |
+| todas as demais (21) | true | callers são frontend autenticado ou Bearer service_role |
 
-São **39** functions em `supabase/functions/` (fora `_shared`): 15 com
-`verify_jwt = false` e 24 com `verify_jwt = true`. Fonte da verdade é o
+São **35** functions em `supabase/functions/` (fora `_shared`): 14 com
+`verify_jwt = false` e 21 com `verify_jwt = true`. Fonte da verdade é o
 `supabase/config.toml`; a tabela completa, gerada do arquivo, fica em
 `docs/ci/MATRIZ_EDGE_TABELA.md`.
 

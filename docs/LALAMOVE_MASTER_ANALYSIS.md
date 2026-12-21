@@ -68,7 +68,6 @@ Edge Functions do Hub                   ├─► rest.lalamove.com  (v3, HMAC)
   ├─ lalamove-api      (v3 HMAC direto) └─► br-uapi.lalamove.com (UAPI, token)
   ├─ lalamove-uapi     (UAPI)
   ├─ lalamove-webhook  (HMAC + anti-replay + idempotência)
-  └─ rotate-tokens
 ```
 
 ⚠️ **Duplicidade estrutural:** o frontend fala com um proxy externo usando chaves fixas no bundle
@@ -388,7 +387,6 @@ Legenda: ✅ implementado · 🟡 parcial · ❌ ausente
 | Bulk order | ❌ | Fora de escopo imediato |
 | E-commerce | ❌ | Fora de escopo imediato |
 | Chat MQTT5 do motorista | ❌ | Fora de escopo imediato |
-| Refresh automático de token | 🟡 | `rotate-tokens` existe; falta fallback documentado (etapa 24) |
 
 ### Segurança e observabilidade
 

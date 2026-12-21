@@ -130,8 +130,6 @@ export default function JobQueuePage() {
       webhook: 'bg-accent/10 text-accent border-accent',
       notification: 'bg-info/10 text-info border-info',
       evaluation: 'bg-warning/10 text-warning border-warning',
-      bitrix_sync: 'bg-primary/10 text-primary border-primary',
-      bitrix_activity: 'bg-primary/10 text-primary border-primary',
       cleanup: 'bg-muted text-muted-foreground border-border',
     };
 

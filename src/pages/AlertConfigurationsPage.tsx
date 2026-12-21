@@ -190,11 +190,12 @@ export function AlertConfigurationsPage() {
         notify_whatsapp: numeros.length > 0,
         notify_email: newEmails.trim().length > 0,
         notify_slack: newSlack.trim().length > 0,
-        notify_bitrix24_task: false,
         notify_n8n_webhook: false,
         notify_sms: false,
         notify_zapp_group: grupos.length > 0,
         zapp_group_jids: grupos,
+        // Canal Zapp por contato direto (20261229000000): a configuracao nova
+        // nasce sem contato e o cartao liga se precisar.
         notify_zapp_message: false,
         zapp_recipients: [],
         sms_numbers: [],
@@ -211,7 +212,6 @@ export function AlertConfigurationsPage() {
               .map((s) => s.trim())
               .filter(Boolean)
           : [],
-        bitrix24_user_ids: [],
         n8n_webhook_url: null,
         min_interval_seconds: 300,
         dedup_window_seconds: 300,

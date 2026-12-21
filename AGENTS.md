@@ -124,8 +124,11 @@ Suplemento operacional do Hermes: `.hermes.md` (pastas de chat, cadeado do proje
   descrevem o deploy antigo pela Lovable. Nunca segredo de servidor no Vercel; `VITE_*` é público.
 - **Mapbox** — token servido pela edge `get-mapbox-token` (JWT obrigatório) e chamadas de mapa pelo
   `geo-gateway` (camada única de provedor); `MAPBOX_ACCESS_TOKEN` nunca no front.
-- **Bitrix24** — edges `bitrix24-sync` e `bitrix24-process-queue` (fila + OAuth2); segredos nas edges.
-- **Notificações** — edge `send-notification` (WhatsApp/e-mail/Slack/Bitrix24/n8n) e `escalate-alerts`;
+- **Bitrix24 (descontinuado)** — as edges `bitrix24-sync`, `bitrix24-process-queue`, `bitrix24-spa-sync`,
+  `bitrix24-oauth-callback` e `rotate-tokens` foram removidas; o Bitrix24 nunca operou neste sistema.
+  Integração nova **não** pode depender dele: use `send-notification` (canais próprios, inclusive
+  `zapp_contato`) e as tabelas do próprio banco.
+- **Notificações** — edge `send-notification` (WhatsApp/e-mail/Slack/Zapp/n8n) e `escalate-alerts`;
   chamadas internas usam `service_role`. Mensageria com motorista (Zapp/WhatsApp + SMS de
   contingência, respostas, opt-out, ledger): ler `docs/agentes/mensageria.md` antes de mexer. Quem é dono
   de cada peça (Zapp × Lalamove) está em `docs/integracoes/zapp-lalamove.md` — número/conexão, fila de
