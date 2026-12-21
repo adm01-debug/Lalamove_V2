@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 115,
+ "total": 114,
  "por_camada": {
   "i18n": 1,
   "integrations": 22,
-  "lib": 73,
+  "lib": 72,
   "services": 10,
   "types": 4,
   "utils": 5
@@ -89,7 +89,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 105,
+   "usado_por": 103,
    "usado_por_modulos": [
     "components/dashboard",
     "components/map",
@@ -815,7 +815,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 15,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components/contacts",
     "components/orders",
@@ -1878,31 +1878,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/lib/postMessage.ts",
-   "camada": "lib",
-   "exports": [
-    "BITRIX24_CONNECTED",
-    "BITRIX24_ERROR",
-    "isTrustedBitrix24Origin"
-   ],
-   "export_default": null,
-   "linhas": 25,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "hooks"
-   ],
-   "coberto_por_testes": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/lib/previewHosts.ts",
    "camada": "lib",
    "exports": [
@@ -1935,7 +1910,7 @@
     "qk"
    ],
    "export_default": null,
-   "linhas": 114,
+   "linhas": 110,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1944,7 +1919,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 54,
+   "usado_por": 53,
    "usado_por_modulos": [
     "components/orders",
     "components/webhooks",

@@ -726,7 +726,7 @@
    "modulo": "components/layout",
    "arquivos": 24,
    "testes": 28,
-   "linhas": 2833,
+   "linhas": 2832,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -768,7 +768,6 @@
     "useAuth",
     "useAuthLogs",
     "useAutoRefreshCache",
-    "useBitrix24",
     "useBlockDriver",
     "useBloquearVoltar",
     "useBloqueioDeSaida",
@@ -1028,8 +1027,6 @@
     "useVoltarBloqueado"
    ],
    "edges": [
-    "bitrix24-process-queue",
-    "bitrix24-sync",
     "check-external-api",
     "evaluate-driver",
     "external-companies",
@@ -1056,7 +1053,6 @@
     "alerts",
     "alerts_sent",
     "auth_logs",
-    "bitrix24_stage_mappings",
     "bitrix24_sync",
     "blocked_ips",
     "cache_refresh_log",
@@ -1750,7 +1746,6 @@
     "pages/advancedReports",
     "pages/alert-configurations",
     "pages/approvals",
-    "pages/bitrix24",
     "pages/cacheMonitoring",
     "pages/dashboard",
     "pages/drivers",
@@ -2232,9 +2227,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 117,
+   "arquivos": 116,
    "testes": 14,
-   "linhas": 18910,
+   "linhas": 18633,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2276,7 +2271,6 @@
     "useAuth",
     "useAuthLogs",
     "useAutoRefreshCache",
-    "useBitrix24",
     "useBlockDriver",
     "useBloquearVoltar",
     "useBloqueioDeSaida",
@@ -2562,7 +2556,6 @@
     "useApprovalRealtime",
     "useAuth",
     "useAuthLogs",
-    "useBitrix24",
     "useCachedStats",
     "useDashboardSummary",
     "useDeliveryMetricsCache",
@@ -2801,8 +2794,6 @@
     "useWebVitalsSummary"
    ],
    "edges": [
-    "bitrix24-process-queue",
-    "bitrix24-sync",
     "check-external-api",
     "evaluate-driver",
     "external-companies",
@@ -2830,7 +2821,6 @@
     "alerts",
     "alerts_sent",
     "auth_logs",
-    "bitrix24_stage_mappings",
     "bitrix24_sync",
     "blocked_ips",
     "cache_refresh_log",
@@ -2949,7 +2939,6 @@
    ],
    "diretos": {
     "edges": [
-     "bitrix24-sync",
      "check-external-api",
      "evaluate-driver",
      "external-companies",
@@ -2970,7 +2959,6 @@
      "alerts",
      "alerts_sent",
      "auth_logs",
-     "bitrix24_stage_mappings",
      "bitrix24_sync",
      "blocked_ips",
      "cache_refresh_log",
@@ -3336,9 +3324,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 74,
+   "arquivos": 73,
    "testes": 27,
-   "linhas": 6125,
+   "linhas": 6096,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -3421,7 +3409,6 @@
     "pages/advancedReports",
     "pages/alert-configurations",
     "pages/approvals",
-    "pages/bitrix24",
     "pages/cacheMonitoring",
     "pages/dashboard",
     "pages/drivers",
@@ -3465,9 +3452,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 55,
+   "arquivos": 54,
    "testes": 5,
-   "linhas": 18129,
+   "linhas": 17718,
    "itens_menu": [
     "Alertas",
     "Aprovações",
@@ -3485,7 +3472,6 @@
     "Métricas Entregas",
     "Relatórios Avançados",
     "Base CRM",
-    "Bitrix24",
     "Lalamove API",
     "Mensageria",
     "Provedores de Mapa",
@@ -3524,7 +3510,6 @@
     "/analytics",
     "/approvals",
     "/auth",
-    "/bitrix24",
     "/cache-monitoring",
     "/contacts",
     "/delivery-metrics",
@@ -3577,7 +3562,7 @@
     "operator",
     "viewer"
    ],
-   "componentes": 55,
+   "componentes": 54,
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilitySettings",
@@ -3614,7 +3599,6 @@
     "useAuth",
     "useAuthLogs",
     "useAutoRefreshCache",
-    "useBitrix24",
     "useBlockDriver",
     "useBloquearVoltar",
     "useBloqueioDeSaida",
@@ -3855,8 +3839,6 @@
    ],
    "hooks_definidos": [],
    "edges": [
-    "bitrix24-process-queue",
-    "bitrix24-sync",
     "check-external-api",
     "evaluate-driver",
     "external-companies",
@@ -3883,7 +3865,6 @@
     "alerts",
     "alerts_sent",
     "auth_logs",
-    "bitrix24_stage_mappings",
     "bitrix24_sync",
     "blocked_ips",
     "cache_refresh_log",
@@ -4002,7 +3983,6 @@
    ],
    "diretos": {
     "edges": [
-     "bitrix24-process-queue",
      "password-reset-request",
      "simulate-driver-movement"
     ],
@@ -4038,7 +4018,6 @@
     "pages/advancedReports",
     "pages/alert-configurations",
     "pages/approvals",
-    "pages/bitrix24",
     "pages/cacheMonitoring",
     "pages/dashboard",
     "pages/drivers",
@@ -4233,41 +4212,6 @@
    "pacotes_externos": [
     "date-fns",
     "framer-motion"
-   ]
-  },
-  {
-   "modulo": "pages/bitrix24",
-   "arquivos": 1,
-   "testes": 0,
-   "linhas": 85,
-   "itens_menu": [],
-   "telas": [],
-   "papeis_das_telas": [],
-   "componentes": 1,
-   "hooks_locais": [],
-   "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
-   "rpcs": [],
-   "buckets": [],
-   "canais_realtime": [],
-   "env": [],
-   "flags": [],
-   "papeis": [],
-   "diretos": {
-    "edges": [],
-    "tabelas": [],
-    "rpcs": []
-   },
-   "importado_por_outros_modulos": [
-    "pages"
-   ],
-   "depende_de_modulos": [
-    "components/ui",
-    "lib"
-   ],
-   "pacotes_externos": [
-    "date-fns"
    ]
   },
   {
@@ -5409,7 +5353,7 @@
    "modulo": "routes",
    "arquivos": 3,
    "testes": 5,
-   "linhas": 509,
+   "linhas": 505,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -5450,7 +5394,6 @@
     "useAuth",
     "useAuthLogs",
     "useAutoRefreshCache",
-    "useBitrix24",
     "useBlockDriver",
     "useBloquearVoltar",
     "useBloqueioDeSaida",
@@ -5691,8 +5634,6 @@
    ],
    "hooks_definidos": [],
    "edges": [
-    "bitrix24-process-queue",
-    "bitrix24-sync",
     "check-external-api",
     "evaluate-driver",
     "external-companies",
@@ -5719,7 +5660,6 @@
     "alerts",
     "alerts_sent",
     "auth_logs",
-    "bitrix24_stage_mappings",
     "bitrix24_sync",
     "blocked_ips",
     "cache_refresh_log",

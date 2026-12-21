@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2454606a4` · branch `main` · 2026-12-21 14:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d7c0eef5a3` · branch `main` · 2026-12-21 15:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1014,9 +1014,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `estado` | `meia_abertura` | escreve | `supabase/functions/_shared/resilienciaIntegracao.ts` |
 | `estado` | `pendente` | compara | `src/components/ui/stepper.tsx` |
 | `sync_status` | `error` | escreve | `supabase/functions/bitrix24-process-queue/index.ts` |
-| `sync_status` | `pending` | escreve, filtra | `src/hooks/healthChecks.ts`<br>`src/hooks/useBitrix24.ts`<br>`supabase/functions/bitrix24-process-queue/concurrency.ts`<br>`supabase/functions/bitrix24-process-queue/index.ts` |
+| `sync_status` | `pending` | filtra | `src/hooks/healthChecks.ts`<br>`supabase/functions/bitrix24-process-queue/concurrency.ts`<br>`supabase/functions/bitrix24-process-queue/index.ts` |
 | `sync_status` | `processing` | escreve, filtra | `supabase/functions/bitrix24-process-queue/concurrency.ts`<br>`supabase/functions/bitrix24-process-queue/index.ts` |
-| `sync_status` | `success` | compara | `src/pages/Bitrix24Page.tsx`<br>`supabase/functions/bitrix24-spa-sync/mapping.ts` |
+| `sync_status` | `success` | compara | `supabase/functions/bitrix24-spa-sync/mapping.ts` |
 | `p_queue_status` | `APPROVED` | escreve | `src/hooks/useApprovalActions.ts` |
 | `p_queue_status` | `REJECTED` | escreve | `src/hooks/useApprovalActions.ts` |
 | `p_driver_status` | `BLACKLIST` | escreve | `src/hooks/useApprovalActions.ts` |
@@ -2112,8 +2112,6 @@ _nenhum item encontrado_
 | `MOTION_FAST` | `0.12` | `src/lib/motion.ts` |
 | `MOTION_BASE` | `0.2` | `src/lib/motion.ts` |
 | `MOTION_SLOW` | `0.32` | `src/lib/motion.ts` |
-| `BITRIX24_CONNECTED` | `"bitrix24_connected"` | `src/lib/postMessage.ts` |
-| `BITRIX24_ERROR` | `"bitrix24_error"` | `src/lib/postMessage.ts` |
 | `CHAVE` | `'lalamove:newOrderDraft'` | `src/lib/rascunhoPedido.ts` |
 | `SUFIXO_RASCUNHO` | `'draft'` | `src/lib/rascunhoPedido.ts` |
 | `TTL_RASCUNHO_MS` | `12` | `src/lib/rascunhoPedido.ts` |
@@ -2469,8 +2467,6 @@ _nenhum item encontrado_
 | 5000 | `src/components/webhooks/WebhookSecurityPanel.tsx` |
 | 1 | `src/hooks/healthChecks.ts` |
 | 10 | `src/hooks/useAnalyticsData.ts` |
-| 100 | `src/hooks/useBitrix24.ts` |
-| 50 | `src/hooks/useBitrix24.ts` |
 | 3 | `src/hooks/useCommandPaletteSearch.ts` |
 | 5 | `src/hooks/useCommandPaletteSearch.ts` |
 | 500 | `src/hooks/useContacts.ts` |
@@ -2743,11 +2739,6 @@ _nenhum item encontrado_
 | Falha ao adicionar à blacklist. | `src/hooks/useApprovalActions.ts` |
 | Falha ao adicionar à whitelist. | `src/hooks/useApprovalActions.ts` |
 | useAuth must be used within an AuthProvider | `src/hooks/useAuth.tsx` |
-| Erro ao conectar | `src/hooks/useBitrix24.ts` |
-| Erro ao sincronizar | `src/hooks/useBitrix24.ts` |
-| Erro ao vincular | `src/hooks/useBitrix24.ts` |
-| Não foi possível abrir a janela de autenticação. Permita pop-ups para continuar. | `src/hooks/useBitrix24.ts` |
-| O Bitrix24 não concluiu a conexão. Tente conectar novamente. | `src/hooks/useBitrix24.ts` |
 | Erro ao atualizar cache | `src/hooks/useCacheViews.ts` |
 | , title: alert.title, subtitle: alert.message?.substring(0, 50), badge: { label: alert.severity, variant: alert.severity ===  | `src/hooks/useCommandPaletteSearch.ts` |
 | Nenhum contato foi excluido (sem permissao ou ja removido). | `src/hooks/useContacts.ts` |
@@ -2832,7 +2823,12 @@ _nenhum item encontrado_
 | seletor  | `src/lib/wcag.ts` |
 | Erro ao gerar PDF | `src/pages/AdminTelemetriaPage.tsx` |
 | Erro ao limpar dados antigos | `src/pages/AdminTelemetriaPage.tsx` |
-| … +226 linhas — lista completa em `context.json` | |
+| Nenhum dado para exportar | `src/pages/AdminTelemetriaPage.tsx` |
+| Grupo do Zapp inválido: ${invalidos.join( | `src/pages/AlertConfigurationsPage.tsx` |
+| Alerta não encontrado | `src/pages/AlertsPage.tsx` |
+| Conta bloqueada por ${formatRemainingTime(lockResult.remainingSeconds)} após ${lockResult.attemptCount} tentativas falhadas. | `src/pages/AuthPage.tsx` |
+| Conta temporariamente bloqueada. Tente novamente em ${formatRemainingTime(status.remainingSeconds)}. | `src/pages/AuthPage.tsx` |
+| … +220 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2880,7 +2876,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
 
-## K. Testes como especificação (4505 testes em 543 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4498 testes em 542 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3016,7 +3012,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts` | 10 | matriz de special requests: tela x edge · cobre exatamente as serviceTypes do catálogo · é idêntica, código por código, em todos os veículos · não contém os códigos inventados da matriz antiga da edge … |
 | `src/lib/__tests__/previewHosts.test.ts` | 10 | isPreviewHost · reconhece localhost e 127.0.0.1 · reconhece host exato de preview sem distinguir maiuscula · reconhece sufixo de preview … |
 | `src/pages/MessagingSettingsPage.test.tsx` | 10 | MessagingSettingsPage (etapas 141-151 do plano de mensageria) · mostra carregamento enquanto a configuracao nao chegou · erro de leitura mostra o motivo e o botao de tentar novamente · config salva lista os bloqueios que impedem o envio real … |
-| `src/pages/error-state.test.tsx` | 10 | estado de erro em paginas de dados (item 421) · SystemHealthPage: falha mostra aviso e botao de tentar novamente em vez de tela vazia · SystemHealthPage: enquanto carrega mostra o indicador de carregamento · ContactsPage: falha na listagem mostra aviso e botao de tentar novamente … |
 | `supabase/functions/_shared/guardian-freshness.test.ts` | 10 | tracking atualizado agora conta como fresco · tracking dentro da janela conta como fresco (limite inclusive) · tracking orfao de meses e recusado · um minuto alem da janela recusa … |
 | `supabase/functions/_shared/orderStatus.test.ts` | 10 | mapLalamoveStatus: DELIVERING vira ON_GOING (nao um terceiro nome) · mapLalamoveStatus: desconhecido devolve null em vez de  · decideTransition: evento atrasado nao reabre pedido entregue · decideTransition: cancelado nao volta para em transito … |
 | `supabase/functions/_shared/messaging/inbound-event.test.ts` | 10 | M4: responder 1 e coleta confirmada · M4: responder 2 e problema · M2: responder 1 e confirmacao de que esta a caminho · M10: 1 e transito, 2 e problema no veiculo … |
@@ -3044,6 +3039,7 @@ _nenhum item encontrado_
 | `src/lib/localDay.test.ts` | 9 | localDayKey · agrupa um pedido da noite no dia local, nao no dia UTC · mantem o mesmo dia quando o horario UTC e o de Sao Paulo coincidem · aceita Date e trata o valor como instante real … |
 | `src/lib/uapiSnapshot.test.ts` | 9 | describeSnapshotAge · marca leitura direta como ao vivo · mostra a idade da coleta em minutos · usa singular na primeira unidade … |
 | `src/lib/__tests__/lalamoveContract.test.ts` | 9 | contrato Lalamove — fixtures reais · parseia a resposta de cotação preservando o TTL de 5 minutos · trata driverId vazio na criação como  · normaliza o status do webhook para o enum canônico … |
+| `src/pages/error-state.test.tsx` | 9 | estado de erro em paginas de dados (item 421) · SystemHealthPage: falha mostra aviso e botao de tentar novamente em vez de tela vazia · SystemHealthPage: enquanto carrega mostra o indicador de carregamento · ContactsPage: falha na listagem mostra aviso e botao de tentar novamente … |
 | `src/pages/__tests__/AlertConfigurationsPage.banner.test.tsx` | 9 | AlertConfigurationsPage — aviso de canal sem destino (QA-155) · o botao Configurar aponta para o cartao do alerta pendente · o cartao pendente abre direto no formulario do canal que falta · nao mostra o aviso quando todos os canais ligados tem destino … |
 | `supabase/functions/_shared/describe.test.ts` | 9 | todos os contratos registrados sao descritiveis · contrato desconhecido devolve null · a versao descontinuada aparece sinalizada com sunset · o JSON Schema do contrato traz os campos obrigatorios do schema real … |
 | `supabase/functions/_shared/messaging/bitrix-colaboradores.test.ts` | 9 | parseUsuariosBitrix: junta nome, normaliza e-mail e descarta linha sem ID · parseUsuariosBitrix: corpo com error (token vencido) nao vira contato · telefoneDoContato: WORK_PHONE invalido cai para PERSONAL_MOBILE · resolverDestinos: portal vence o espelho e celular vence telefone … |
@@ -3156,7 +3152,6 @@ _nenhum item encontrado_
 | `src/lib/userPreferences.test.ts` | 6 | preferencias do usuario no servidor (etapa 154) · descarta modo de tema invalido vindo do banco · mantem idioma suportado e ignora idioma desconhecido · preserva chave desconhecida, para outra tela nao perder o ajuste … |
 | `src/lib/__tests__/filterValidSpecialRequests.test.ts` | 6 | filterValidSpecialRequests · remove special request restrito a outra cidade quando o serviço continua válido na nova praça · mantém o special request quando a cidade nova ainda está na lista de restrição · mantém special requests sem restrição de cidade … |
 | `src/lib/__tests__/icones-lucide.test.tsx` | 6 | icones do lucide-react - decorativos por padrao (item 218) · icone sem rotulo sai como aria-hidden · icone com aria-label continua exposto ao leitor de tela · icone com role proprio nao e escondido … |
-| `src/lib/__tests__/postMessage.test.ts` | 6 | isTrustedBitrix24Origin · aceita a origem da própria página · aceita a origem do Supabase (callback da edge function) · rejeita origem desconhecida (XSS por postMessage) … |
 | `src/pages/__tests__/DriversPage.bulk.test.tsx` | 6 | DriversPage — acao em massa · marcar todos seleciona os dois e mostra a barra de acoes · aprovar em massa chama a mutation uma vez por motorista · desfazer devolve cada motorista ao estado anterior (etapa 152) … |
 | `src/pages/drivers/__tests__/driverStats.test.ts` | 6 | buildDriverStats (item 732) · conta cada status sem somar BLACKLIST em aprovados · conta como recente apenas quem foi cadastrado nos ultimos 30 dias · nao inventa recente quando a data e invalida e lida com lista vazia … |
 | `src/routes/__tests__/inventario-rotas.test.ts` | 6 | ux-020 — inventario de rotas x consumidores · o parser encontra as rotas reais (nao pode passar em vazio) · tem linha na config de rotas · tem titulo de cabecalho proprio e breadcrumb que termina nela … |
@@ -3184,7 +3179,8 @@ _nenhum item encontrado_
 | `supabase/functions/sms-callback/convert.test.ts` | 6 | DLR entregue do Comtele vira status delivered · DLR entregue do Zenvia (codigo 400) vira status delivered · falha leva codigo de erro em vez de status vazio · status desconhecido e ignorado: webhook responde 2xx e o provedor nao reenvia … |
 | `supabase/functions/telemetry-csp-report/report.test.ts` | 6 | formato legado: extrai diretiva, host bloqueado e caminho · Reporting API: aceita lista e ignora outros tipos de relatório · payload inválido não gera violação nem exceção · documents e blocked sem host são normalizados sem vazar URL completa … |
 | `scripts/lib/service-worker-handlers.test.mjs` | 5 | item 80: SW nao mantem mais handler push nem a fila morta em Cache Storage · item 80: Background Sync acorda as abas abertas para o app drenar o IndexedDB · item 80: sync de outro tag nao acorda a aba · item 80: clique em notificacao local continua funcionando … |
-| … +243 linhas — lista completa em `context.json` | | |
+| `src/components/ErrorBoundary.rota.test.tsx` | 5 | Etapa 175 - ErrorBoundary por rota · mostra o cartao da rota, nao a tela cheia da app · sem scope mantem o fallback de tela cheia (boundary raiz) · a rota protegida por boundary volta a renderizar quando o erro e corrigido … |
+| … +242 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3235,7 +3231,6 @@ _nenhum item encontrado_
 | `notify_slack` | `src/hooks/useAlertSettings.ts` |
 | `notify_sms` | `src/hooks/useAlertSettings.ts` |
 | `notify_whatsapp` | `src/hooks/useAlertSettings.ts` |
-| `invoke(` | `src/hooks/useBitrix24.ts` |
 | `invoke(` | `src/hooks/useDeviceDetection.ts` |
 | `invoke(` | `src/hooks/useDriverEvaluations.ts` |
 | `invoke(` | `src/hooks/useEvaluateDriver.ts` |
@@ -3283,7 +3278,6 @@ _nenhum item encontrado_
 | `notify_whatsapp` | `src/pages/AlertConfigurationsPage.tsx` |
 | `notify_zapp_group` | `src/pages/AlertConfigurationsPage.tsx` |
 | `notify_zapp_message` | `src/pages/AlertConfigurationsPage.tsx` |
-| `invoke(` | `src/pages/Bitrix24Page.tsx` |
 | `invoke(` | `src/pages/ForgotPasswordPage.tsx` |
 | `invoke(` | `src/pages/LiveMapPage.tsx` |
 | `notify` | `src/pages/MapsSettingsPage.tsx` |

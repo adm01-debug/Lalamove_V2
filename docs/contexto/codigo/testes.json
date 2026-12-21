@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 643,
+ "total": 642,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
   "edge (deno)": 178,
   "guard (node --test)": 48,
-  "unit (vitest)": 359
+  "unit (vitest)": 358
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 274
+   "arquivos": 273
   },
   {
    "padrao": "supabase/functions/<edge>",
@@ -3292,15 +3292,6 @@
    "casos": 5
   },
   {
-   "arquivo": "src/lib/__tests__/postMessage.test.ts",
-   "tipo": "unit (vitest)",
-   "linhas": 25,
-   "testa": [
-    "src/lib/postMessage.ts"
-   ],
-   "casos": 5
-  },
-  {
    "arquivo": "src/lib/__tests__/previewHosts.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 77,
@@ -3657,7 +3648,7 @@
   {
    "arquivo": "src/pages/__tests__/abaNaUrl.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 66,
+   "linhas": 65,
    "testa": [],
    "casos": 5
   },
@@ -3933,19 +3924,18 @@
   {
    "arquivo": "src/pages/error-state.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 258,
+   "linhas": 220,
    "testa": [
     "src/hooks/useAdvancedReports.ts",
     "src/hooks/useSLOMetrics.ts",
     "src/pages/AdvancedReportsPage.tsx",
-    "src/pages/Bitrix24Page.tsx",
     "src/pages/ContactsPage.tsx",
     "src/pages/ExternalDataPage.tsx",
     "src/pages/PermissionsPage.tsx",
     "src/pages/SLODashboardPage.tsx",
     "src/pages/SystemHealthPage.tsx"
    ],
-   "casos": 8
+   "casos": 7
   },
   {
    "arquivo": "src/pages/geo-ip-aviso.test.ts",
@@ -6134,7 +6124,6 @@
   "src/lib/orderSearch.ts": 1,
   "src/lib/permissionKey.ts": 1,
   "src/lib/phone.ts": 3,
-  "src/lib/postMessage.ts": 1,
   "src/lib/postgrest.ts": 2,
   "src/lib/previewHosts.ts": 1,
   "src/lib/queryKeys.ts": 2,
@@ -6164,7 +6153,6 @@
   "src/pages/AlertsPage.tsx": 1,
   "src/pages/ApprovalsPage.tsx": 1,
   "src/pages/AuthPage.tsx": 1,
-  "src/pages/Bitrix24Page.tsx": 1,
   "src/pages/ContactsPage.tsx": 1,
   "src/pages/DashboardRedesigned.tsx": 1,
   "src/pages/DriversPage.tsx": 1,
@@ -6417,7 +6405,6 @@
    "src/hooks/use-mobile.tsx",
    "src/hooks/useApprovalRealtime.ts",
    "src/hooks/useAuthLogs.ts",
-   "src/hooks/useBitrix24.ts",
    "src/hooks/useContacts.ts",
    "src/hooks/useContextualHints.ts",
    "src/hooks/useContractV1SunsetReadiness.ts",

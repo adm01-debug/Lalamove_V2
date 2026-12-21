@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 147,
+ "total": 146,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1153,35 +1153,6 @@
    "coberto_por_testes": 0
   },
   {
-   "arquivo": "src/hooks/useBitrix24.ts",
-   "hooks_exportados": [
-    "useBitrix24"
-   ],
-   "linhas": 276,
-   "dominio": "hooks",
-   "tabelas": [
-    "bitrix24_stage_mappings",
-    "bitrix24_sync",
-    "lalamove_orders"
-   ],
-   "rpcs": [],
-   "edges": [
-    "bitrix24-sync"
-   ],
-   "hooks_internos": [
-    "useMutation",
-    "useQuery",
-    "useQueryClient",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/pages/Bitrix24Page.tsx"
-   ],
-   "coberto_por_testes": 0
-  },
-  {
    "arquivo": "src/hooks/useCachedStats.ts",
    "hooks_exportados": [
     "useCachedStats",
@@ -1251,7 +1222,7 @@
    "hooks_exportados": [
     "useCommandPaletteSearch"
    ],
-   "linhas": 254,
+   "linhas": 253,
    "dominio": "hooks",
    "tabelas": [
     "alerts",
@@ -3193,13 +3164,12 @@
     "useSearchParams"
    ],
    "canais_realtime": [],
-   "usado_por": 15,
+   "usado_por": 14,
    "usado_por_arquivos": [
     "src/hooks/useAlertsUrlState.ts",
     "src/pages/AdvancedReportsPage.tsx",
     "src/pages/AnalyticsDashboardPage.tsx",
     "src/pages/ApprovalsPage.tsx",
-    "src/pages/Bitrix24Page.tsx",
     "src/pages/ContactsPage.tsx",
     "src/pages/MapToolsPage.tsx",
     "src/pages/MessagingSettingsPage.tsx",

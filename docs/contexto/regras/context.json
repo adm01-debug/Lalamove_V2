@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b2454606a41ea24eefd6d75358d0c2a51b7c6fde",
+  "sha": "d7c0eef5a3970ec498b0b857a28a3d602e953290",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-21 14:42 UTC",
-  "files_total": 2232,
-  "code_files": 1961,
-  "code_lines": 273196
+  "generated_at": "2026-12-21 15:20 UTC",
+  "files_total": 2227,
+  "code_files": 1956,
+  "code_lines": 272323
  },
  "version": "1.3.2",
- "facts_hash": "627463e16af446e0",
+ "facts_hash": "f57d86fdbb623443",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -218,8 +218,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 942,
-   ".tsx": 500,
+   ".ts": 939,
+   ".tsx": 498,
    ".sql": 366,
    ".mjs": 144,
    ".js": 8,
@@ -24810,21 +24810,6 @@
    },
    {
     "path": "",
-    "file": "src/pages/Bitrix24Page.tsx",
-    "component": "Bitrix24Page",
-    "tables_transitive": [
-     "bitrix24_stage_mappings",
-     "bitrix24_sync",
-     "lalamove_orders"
-    ],
-    "invokes_transitive": [
-     "bitrix24-sync"
-    ],
-    "rpc_transitive": [],
-    "deps_count": 37
-   },
-   {
-    "path": "",
     "file": "src/pages/CacheMonitoringPage.tsx",
     "component": "CacheMonitoringPage",
     "tables_transitive": [
@@ -25577,7 +25562,6 @@
     "file": "src/pages/error-state.test.tsx",
     "component": "error-state.test",
     "tables_transitive": [
-     "bitrix24_stage_mappings",
      "bitrix24_sync",
      "cache_status",
      "contacts",
@@ -25593,8 +25577,6 @@
      "webhook_events"
     ],
     "invokes_transitive": [
-     "bitrix24-process-queue",
-     "bitrix24-sync",
      "check-external-api",
      "external-companies",
      "geo-gateway",
@@ -25607,7 +25589,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 118
+    "deps_count": 96
    },
    {
     "path": "*",
@@ -27033,15 +27015,6 @@
     "file": "scripts/ai-context/cenarios.mjs"
    },
    {
-    "path": "/bitrix24",
-    "component": "SuspenseWrapper",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
     "path": "/c",
     "component": "C",
     "guard": "",
@@ -28010,10 +27983,6 @@
    {
     "name": "useAuthLogs",
     "file": "src/hooks/useAuthLogs.ts"
-   },
-   {
-    "name": "useBitrix24",
-    "file": "src/hooks/useBitrix24.ts"
    },
    {
     "name": "useCacheStats",
@@ -29212,10 +29181,6 @@
    },
    {
     "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
     "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx"
    },
    {
@@ -29581,7 +29546,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 331,
+   "lines": 329,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -29646,7 +29611,7 @@
   {
    "module": "src/components",
    "files": 381,
-   "lines": 48508,
+   "lines": 48507,
    "tables": [
     "active_tracking",
     "alerts",
@@ -29861,15 +29826,14 @@
   },
   {
    "module": "src/hooks",
-   "files": 219,
-   "lines": 30099,
+   "files": 218,
+   "lines": 29822,
    "tables": [
     "active_tracking",
     "alert_configurations",
     "alerts",
     "alerts_sent",
     "auth_logs",
-    "bitrix24_stage_mappings",
     "bitrix24_sync",
     "blocked_ips",
     "cache_refresh_log",
@@ -29940,7 +29904,6 @@
     "useApprovalActions.ts: useApprovalActions",
     "useAuth.tsx: AuthProvider, useAuth",
     "useAuthLogs.ts: AuthLog, useAuthLogs",
-    "useBitrix24.ts: useBitrix24",
     "useCacheViews.ts: CacheStats, CacheView, CacheRefreshLogEntry, RefreshResult, useCacheStats, useCacheRefreshHistory",
     "useCachedStats.ts: DriverStatsCached, DeliveryMetricsCached, HourlyMetricsCached, TopDriver, useCachedStats, useDriverStatsCache",
     "useCommandPaletteSearch.ts: SearchResult, RecentSearch, NavigationItem, QuickAction, getRecentSearches, saveRecentSearch",
@@ -29960,7 +29923,8 @@
     "useDocumentTitle.ts: TITULO_BASE, formatarTituloDaAba, useDocumentTitle",
     "useDriverEvaluations.ts: useDriverEvaluations, useLatestDriverEvaluation, useCreateEvaluation",
     "useDrivers.ts: useDrivers, useDriver, useUpdateDriver, useAddToWhitelist, useRemoveFromWhitelist, useAddToBlacklist",
-    "useErrorLogs.ts: RuntimeErrorLog, sanitizeSearchTerm, useErrorLogs, useResolveError, useDeleteErrorLog, useErrorStats"
+    "useErrorLogs.ts: RuntimeErrorLog, sanitizeSearchTerm, useErrorLogs, useResolveError, useDeleteErrorLog, useErrorStats",
+    "useEstadoChaveEmail.ts: EstadoChaveEmail, useEstadoChaveEmail"
    ],
    "docs": [
     "useApprovalRealtime.ts: Re-export from centralized realtime subscriptions This file is kept for backward compatibility",
@@ -30019,7 +29983,6 @@
     "src/hooks/useApprovalRealtime.ts",
     "src/hooks/useAuth.tsx",
     "src/hooks/useAuthLogs.ts",
-    "src/hooks/useBitrix24.ts",
     "src/hooks/useCacheViews.test.ts",
     "src/hooks/useCacheViews.ts",
     "src/hooks/useCachedStats.ts",
@@ -30075,7 +30038,8 @@
     "src/hooks/useMessagingMetrics.ts",
     "src/hooks/useMessagingOrderVariables.ts",
     "src/hooks/useMetrics.test.ts",
-    "src/hooks/useMetrics.ts"
+    "src/hooks/useMetrics.ts",
+    "src/hooks/useNotificationHistory.test.ts"
    ]
   },
   {
@@ -30168,8 +30132,8 @@
   },
   {
    "module": "src/lib",
-   "files": 136,
-   "lines": 11023,
+   "files": 134,
+   "lines": 10969,
    "tables": [
     "active_tracking"
    ],
@@ -30314,7 +30278,6 @@
     "src/lib/permissionKey.ts",
     "src/lib/phone.test.ts",
     "src/lib/phone.ts",
-    "src/lib/postMessage.ts",
     "src/lib/postgrest.test.ts",
     "src/lib/postgrest.ts",
     "src/lib/previewHosts.ts",
@@ -30329,13 +30292,14 @@
     "src/lib/roles.ts",
     "src/lib/shortcuts.ts",
     "src/lib/statusPalette.ts",
-    "src/lib/toastErroComRetry.test.ts"
+    "src/lib/toastErroComRetry.test.ts",
+    "src/lib/toastErroComRetry.ts"
    ]
   },
   {
    "module": "src/pages",
-   "files": 186,
-   "lines": 33717,
+   "files": 184,
+   "lines": 33182,
    "tables": [],
    "exports": [
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
@@ -30345,7 +30309,6 @@
     "AnalyticsDashboardPage.tsx: AnalyticsDashboardPage",
     "ApprovalsPage.tsx: ApprovalsPage",
     "AuthPage.tsx: AuthPage",
-    "Bitrix24Page.tsx: Bitrix24Page",
     "CacheMonitoringPage.tsx: CacheMonitoringPage",
     "ContactsPage.tsx: ContactsPage",
     "DashboardRedesigned.tsx: DashboardRedesigned",
@@ -30377,7 +30340,8 @@
     "PasswordResetApprovalsPage.tsx: PasswordResetApprovalsPage",
     "PerformanceDashboardPage.tsx: PerformanceDashboardPage",
     "PermissionsPage.tsx: PermissionsPage",
-    "ProfilePage.tsx: ProfilePage"
+    "ProfilePage.tsx: ProfilePage",
+    "RateLimitDashboardPage.tsx: RateLimitDashboardPage"
    ],
    "docs": [
     "ContactsPage.tsx: Gerenciamento de contatos reutilizáveis. Lista, busca, edita (nome/endereço/tipo) e exclui contatos salvos.",
@@ -30423,7 +30387,6 @@
     "src/pages/AnalyticsDashboardPage.tsx",
     "src/pages/ApprovalsPage.tsx",
     "src/pages/AuthPage.tsx",
-    "src/pages/Bitrix24Page.tsx",
     "src/pages/CacheMonitoringPage.tsx",
     "src/pages/ContactsPage.tsx",
     "src/pages/DashboardRedesigned.tsx",
@@ -30495,13 +30458,14 @@
     "src/pages/__tests__/ResetPasswordPage.gate.test.tsx",
     "src/pages/__tests__/RolesPage.permissions.test.tsx",
     "src/pages/__tests__/SecurityDashboardPage.chaveEmail.test.tsx",
-    "src/pages/__tests__/abaNaUrl.test.ts"
+    "src/pages/__tests__/abaNaUrl.test.ts",
+    "src/pages/__tests__/riskRuleFields.test.ts"
    ]
   },
   {
    "module": "src/routes",
    "files": 8,
-   "lines": 903,
+   "lines": 899,
    "tables": [],
    "exports": [
     "acoes-primarias.ts: AcaoPrimaria, ACAO_PRIMARIA_POR_ROTA, acaoPrimariaDaRota",
@@ -31170,23 +31134,15 @@
    },
    "bitrix24_stage_mappings": {
     "select": [
-     "src/hooks/useBitrix24.ts",
      "supabase/functions/bitrix24-process-queue/index.ts",
      "supabase/functions/bitrix24-spa-sync/index.ts",
      "supabase/functions/bitrix24-sync/index.ts"
-    ],
-    "update": [
-     "src/hooks/useBitrix24.ts"
     ]
    },
    "bitrix24_sync": {
     "select": [
      "src/hooks/healthChecks.ts",
-     "src/hooks/useBitrix24.ts",
      "supabase/functions/bitrix24-process-queue/concurrency.ts"
-    ],
-    "insert": [
-     "src/hooks/useBitrix24.ts"
     ],
     "update": [
      "supabase/functions/bitrix24-process-queue/concurrency.ts",
@@ -31585,7 +31541,6 @@
      "src/hooks/advancedReports/fetchPeriodRange.ts",
      "src/hooks/healthChecks.ts",
      "src/hooks/useAnalyticsData.ts",
-     "src/hooks/useBitrix24.ts",
      "src/hooks/useCommandPaletteSearch.ts",
      "src/hooks/useDashboardStats.ts",
      "src/hooks/useDeliveryHeatmapData.ts",
@@ -31613,8 +31568,11 @@
      "supabase/functions/zapp-callback/inbound-exec.ts",
      "supabase/functions/zapp-callback/ledger.ts"
     ],
+    "ref": [
+     "src/hooks/useGeoSearch.ts",
+     "supabase/functions/job-worker/index.ts"
+    ],
     "update": [
-     "src/hooks/useBitrix24.ts",
      "supabase/functions/bitrix24-spa-sync/index.ts",
      "supabase/functions/job-worker/index.ts",
      "supabase/functions/lalamove-api/coordinates.ts",
@@ -31623,10 +31581,6 @@
      "supabase/functions/lalamove-webhook/index.ts",
      "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
      "supabase/functions/zapp-callback/inbound-exec.ts"
-    ],
-    "ref": [
-     "src/hooks/useGeoSearch.ts",
-     "supabase/functions/job-worker/index.ts"
     ],
     "upsert": [
      "supabase/functions/lalamove-api/index.ts"
@@ -32251,21 +32205,11 @@
    ],
    "bitrix24_stage_mappings": [
     "bitrix_stage_id",
-    "bitrix_stage_name",
-    "created_at",
-    "id",
     "lalamove_status"
    ],
    "bitrix24_sync": [
-    "created_at",
-    "deal_id",
     "id",
-    "last_error",
-    "last_synced_at",
-    "order_id",
-    "sync_status",
-    "synced_fields",
-    "updated_at"
+    "sync_status"
    ],
    "bitrix24_tokens": [
     "domain",
@@ -32552,7 +32496,6 @@
    "lalamove_orders": [
     "actual_delivery",
     "auto_notify_supplier",
-    "bitrix24_deal_id",
     "created_at",
     "currency",
     "customer_name",
@@ -33567,7 +33510,6 @@
     "playwright.config.ts",
     "scripts/ai-context/gerar.unit.mjs",
     "src/components/webhooks/WebhookConfigPanel.tsx",
-    "src/hooks/useBitrix24.ts",
     "src/integrations/supabase/client.ts",
     "src/lib/lalamoveWebhookUrl.ts",
     "src/main.tsx",
@@ -33797,12 +33739,6 @@
    ]
   },
   "invokes": {
-   "bitrix24-process-queue": [
-    "src/pages/Bitrix24Page.tsx"
-   ],
-   "bitrix24-sync": [
-    "src/hooks/useBitrix24.ts"
-   ],
    "check-external-api": [
     "src/hooks/healthChecks.ts",
     "src/hooks/useGeoAdmin.ts",
@@ -34177,10 +34113,6 @@
    {
     "table": "lalamove_orders",
     "column": "actual_delivery"
-   },
-   {
-    "table": "lalamove_orders",
-    "column": "bitrix24_deal_id"
    },
    {
     "table": "lalamove_orders",
@@ -36775,26 +36707,6 @@
     "msg": "useAuth must be used within an AuthProvider"
    },
    {
-    "file": "src/hooks/useBitrix24.ts",
-    "msg": "Erro ao conectar"
-   },
-   {
-    "file": "src/hooks/useBitrix24.ts",
-    "msg": "Erro ao sincronizar"
-   },
-   {
-    "file": "src/hooks/useBitrix24.ts",
-    "msg": "Erro ao vincular"
-   },
-   {
-    "file": "src/hooks/useBitrix24.ts",
-    "msg": "Não foi possível abrir a janela de autenticação. Permita pop-ups para continuar."
-   },
-   {
-    "file": "src/hooks/useBitrix24.ts",
-    "msg": "O Bitrix24 não concluiu a conexão. Tente conectar novamente."
-   },
-   {
     "file": "src/hooks/useCacheViews.ts",
     "msg": "Erro ao atualizar cache"
    },
@@ -37165,10 +37077,6 @@
    {
     "file": "src/pages/AuthPage.tsx",
     "msg": "Erro ao fazer login: "
-   },
-   {
-    "file": "src/pages/Bitrix24Page.tsx",
-    "msg": "Erro ao processar fila"
    },
    {
     "file": "src/pages/CacheMonitoringPage.tsx",
@@ -45308,16 +45216,6 @@
     "value": "0.32"
    },
    {
-    "file": "src/lib/postMessage.ts",
-    "name": "BITRIX24_CONNECTED",
-    "value": "\"bitrix24_connected\""
-   },
-   {
-    "file": "src/lib/postMessage.ts",
-    "name": "BITRIX24_ERROR",
-    "value": "\"bitrix24_error\""
-   },
-   {
     "file": "src/lib/rascunhoPedido.ts",
     "name": "CHAVE",
     "value": "'lalamove:newOrderDraft'"
@@ -47607,12 +47505,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/hooks/useBitrix24.ts",
-    "field": "sync_status",
-    "value": "pending",
-    "kind": "escreve"
-   },
-   {
     "file": "src/hooks/useCacheViews.ts",
     "field": "status",
     "value": "success",
@@ -48744,18 +48636,6 @@
     "file": "src/pages/ApprovalsPage.tsx",
     "field": "type",
     "value": "update",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/Bitrix24Page.tsx",
-    "field": "sync_status",
-    "value": "success",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/Bitrix24Page.tsx",
-    "field": "sync_status",
-    "value": "success",
     "kind": "compara"
    },
    {
@@ -62207,30 +62087,6 @@
     "name": "usa o filtro escapado em vez de colar o termo cru"
    },
    {
-    "file": "src/lib/__tests__/postMessage.test.ts",
-    "name": "isTrustedBitrix24Origin"
-   },
-   {
-    "file": "src/lib/__tests__/postMessage.test.ts",
-    "name": "aceita a origem da própria página"
-   },
-   {
-    "file": "src/lib/__tests__/postMessage.test.ts",
-    "name": "aceita a origem do Supabase (callback da edge function)"
-   },
-   {
-    "file": "src/lib/__tests__/postMessage.test.ts",
-    "name": "rejeita origem desconhecida (XSS por postMessage)"
-   },
-   {
-    "file": "src/lib/__tests__/postMessage.test.ts",
-    "name": "rejeita quando a SUPABASE_URL é inválida"
-   },
-   {
-    "file": "src/lib/__tests__/postMessage.test.ts",
-    "name": "rejeita origem com esquema diferente"
-   },
-   {
     "file": "src/lib/__tests__/postgrest.test.ts",
     "name": "escapeIlike"
    },
@@ -62773,10 +62629,6 @@
    {
     "file": "src/pages/error-state.test.tsx",
     "name": "AdvancedReportsPage: falha mostra aviso com retry em vez de relatorio zerado"
-   },
-   {
-    "file": "src/pages/error-state.test.tsx",
-    "name": "Bitrix24Page: falha na conexao e nos pedidos mostra aviso com retry"
    },
    {
     "file": "src/pages/error-state.test.tsx",
@@ -70883,10 +70735,6 @@
     "call": "notify_whatsapp"
    },
    {
-    "file": "src/hooks/useBitrix24.ts",
-    "call": "invoke("
-   },
-   {
     "file": "src/hooks/useDeviceDetection.ts",
     "call": "invoke("
    },
@@ -71073,10 +70921,6 @@
    {
     "file": "src/pages/AlertConfigurationsPage.tsx",
     "call": "notify_zapp_message"
-   },
-   {
-    "file": "src/pages/Bitrix24Page.tsx",
-    "call": "invoke("
    },
    {
     "file": "src/pages/ForgotPasswordPage.tsx",
@@ -78395,14 +78239,6 @@
     "limit": "10"
    },
    {
-    "file": "src/hooks/useBitrix24.ts",
-    "limit": "100"
-   },
-   {
-    "file": "src/hooks/useBitrix24.ts",
-    "limit": "50"
-   },
-   {
     "file": "src/hooks/useCommandPaletteSearch.ts",
     "limit": "3"
    },
@@ -80052,14 +79888,9 @@
     },
     "sync_status": {
      "pending": [
-      "escreve:src/hooks/useBitrix24.ts",
       "filtra:src/hooks/healthChecks.ts",
       "filtra:supabase/functions/bitrix24-process-queue/concurrency.ts",
       "filtra:supabase/functions/bitrix24-process-queue/index.ts"
-     ],
-     "success": [
-      "compara:src/pages/Bitrix24Page.tsx",
-      "compara:supabase/functions/bitrix24-spa-sync/mapping.ts"
      ],
      "processing": [
       "escreve:supabase/functions/bitrix24-process-queue/concurrency.ts",
@@ -80067,6 +79898,9 @@
      ],
      "error": [
       "escreve:supabase/functions/bitrix24-process-queue/index.ts"
+     ],
+     "success": [
+      "compara:supabase/functions/bitrix24-spa-sync/mapping.ts"
      ]
     },
     "p_queue_status": {
@@ -87812,10 +87646,6 @@
    },
    {
     "guard": "ProtectedRoute",
-    "file": "src/App.tsx"
-   },
-   {
-    "guard": "ProtectedRoute",
     "file": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx"
    },
    {
@@ -87898,15 +87728,6 @@
    },
    {
     "path": "/approvals",
-    "component": "SuspenseWrapper",
-    "guard": "ProtectedRoute",
-    "roles": [
-     "manager"
-    ],
-    "file": "src/App.tsx"
-   },
-   {
-    "path": "/bitrix24",
     "component": "SuspenseWrapper",
     "guard": "ProtectedRoute",
     "roles": [
@@ -89305,11 +89126,6 @@
    {
     "kind": "coluna",
     "msg": "coluna `actual_delivery` usada no código não existe no schema de `lalamove_orders`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `bitrix24_deal_id` usada no código não existe no schema de `lalamove_orders`",
     "where": []
    },
    {
@@ -95387,7 +95203,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 268,
+   "lines": 266,
    "exports": [
     "default App"
    ],
@@ -95701,14 +95517,6 @@
      ]
     },
     {
-     "path": "/bitrix24",
-     "component": "SuspenseWrapper",
-     "guard": "ProtectedRoute",
-     "roles": [
-      "manager"
-     ]
-    },
-    {
      "path": "/settings/uapi",
      "component": "SuspenseWrapper",
      "guard": "ProtectedRoute",
@@ -95828,7 +95636,6 @@
     }
    ],
    "guards": [
-    "ProtectedRoute",
     "ProtectedRoute",
     "ProtectedRoute",
     "ProtectedRoute",
@@ -97787,7 +97594,7 @@
   },
   "src/components/layout/sidebar-config.ts": {
    "path": "src/components/layout/sidebar-config.ts",
-   "lines": 138,
+   "lines": 137,
    "exports": [
     "interface MenuItem",
     "interface MenuCategory",
@@ -103523,101 +103330,6 @@
     "useAuthLogs"
    ]
   },
-  "src/hooks/useBitrix24.ts": {
-   "path": "src/hooks/useBitrix24.ts",
-   "lines": 276,
-   "exports": [
-    "function useBitrix24"
-   ],
-   "tables": [
-    {
-     "table": "bitrix24_stage_mappings",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_sync",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_sync",
-     "op": "select"
-    },
-    {
-     "table": "lalamove_orders",
-     "op": "select"
-    },
-    {
-     "table": "lalamove_orders",
-     "op": "update"
-    },
-    {
-     "table": "bitrix24_sync",
-     "op": "insert"
-    },
-    {
-     "table": "bitrix24_stage_mappings",
-     "op": "update"
-    }
-   ],
-   "table_cols": {
-    "bitrix24_stage_mappings": [
-     "bitrix_stage_id",
-     "bitrix_stage_name",
-     "created_at",
-     "id",
-     "lalamove_status"
-    ],
-    "bitrix24_sync": [
-     "created_at",
-     "deal_id",
-     "id",
-     "last_error",
-     "last_synced_at",
-     "order_id",
-     "sync_status",
-     "synced_fields",
-     "updated_at"
-    ],
-    "lalamove_orders": [
-     "bitrix24_deal_id",
-     "created_at",
-     "customer_name",
-     "id",
-     "lalamove_id",
-     "status"
-    ]
-   },
-   "invokes": [
-    "bitrix24-sync"
-   ],
-   "env": [
-    "VITE_SUPABASE_URL"
-   ],
-   "errors": [
-    "Erro ao conectar",
-    "Erro ao sincronizar",
-    "Erro ao vincular",
-    "Não foi possível abrir a janela de autenticação. Permita pop-ups para continuar.",
-    "O Bitrix24 não concluiu a conexão. Tente conectar novamente."
-   ],
-   "status_values": [
-    {
-     "field": "sync_status",
-     "value": "pending",
-     "kind": "escreve"
-    }
-   ],
-   "hooks": [
-    "useBitrix24"
-   ],
-   "side_effects": [
-    "invoke("
-   ],
-   "pagination": [
-    "100",
-    "50"
-   ]
-  },
   "src/hooks/useCacheViews.test.ts": {
    "path": "src/hooks/useCacheViews.test.ts",
    "lines": 44,
@@ -103807,7 +103519,7 @@
   },
   "src/hooks/useCommandPaletteSearch.ts": {
    "path": "src/hooks/useCommandPaletteSearch.ts",
-   "lines": 254,
+   "lines": 253,
    "exports": [
     "interface SearchResult",
     "interface RecentSearch",
@@ -111688,25 +111400,6 @@
     }
    ]
   },
-  "src/lib/postMessage.ts": {
-   "path": "src/lib/postMessage.ts",
-   "lines": 25,
-   "exports": [
-    "const BITRIX24_CONNECTED",
-    "const BITRIX24_ERROR",
-    "function isTrustedBitrix24Origin"
-   ],
-   "params": [
-    {
-     "name": "BITRIX24_CONNECTED",
-     "value": "\"bitrix24_connected\""
-    },
-    {
-     "name": "BITRIX24_ERROR",
-     "value": "\"bitrix24_error\""
-    }
-   ]
-  },
   "src/lib/postgrest.test.ts": {
    "path": "src/lib/postgrest.test.ts",
    "lines": 30,
@@ -111755,7 +111448,7 @@
   },
   "src/lib/queryKeys.ts": {
    "path": "src/lib/queryKeys.ts",
-   "lines": 114,
+   "lines": 110,
    "exports": [
     "const qk"
    ],
@@ -112851,19 +112544,6 @@
     "usa o filtro escapado em vez de colar o termo cru"
    ]
   },
-  "src/lib/__tests__/postMessage.test.ts": {
-   "path": "src/lib/__tests__/postMessage.test.ts",
-   "lines": 25,
-   "is_test": true,
-   "tests": [
-    "isTrustedBitrix24Origin",
-    "aceita a origem da própria página",
-    "aceita a origem do Supabase (callback da edge function)",
-    "rejeita origem desconhecida (XSS por postMessage)",
-    "rejeita quando a SUPABASE_URL é inválida",
-    "rejeita origem com esquema diferente"
-   ]
-  },
   "src/lib/__tests__/postgrest.test.ts": {
    "path": "src/lib/__tests__/postgrest.test.ts",
    "lines": 32,
@@ -113245,34 +112925,6 @@
     }
    ]
   },
-  "src/pages/Bitrix24Page.tsx": {
-   "path": "src/pages/Bitrix24Page.tsx",
-   "lines": 410,
-   "exports": [
-    "function Bitrix24Page"
-   ],
-   "invokes": [
-    "bitrix24-process-queue"
-   ],
-   "errors": [
-    "Erro ao processar fila"
-   ],
-   "status_values": [
-    {
-     "field": "sync_status",
-     "value": "success",
-     "kind": "compara"
-    },
-    {
-     "field": "sync_status",
-     "value": "success",
-     "kind": "compara"
-    }
-   ],
-   "side_effects": [
-    "invoke("
-   ]
-  },
   "src/pages/CacheMonitoringPage.tsx": {
    "path": "src/pages/CacheMonitoringPage.tsx",
    "lines": 402,
@@ -113545,7 +113197,7 @@
   },
   "src/pages/JobQueuePage.tsx": {
    "path": "src/pages/JobQueuePage.tsx",
-   "lines": 468,
+   "lines": 467,
    "exports": [
     "function JobQueuePage"
    ],
@@ -114227,7 +113879,7 @@
   },
   "src/pages/error-state.test.tsx": {
    "path": "src/pages/error-state.test.tsx",
-   "lines": 258,
+   "lines": 220,
    "is_test": true,
    "tests": [
     "estado de erro em paginas de dados (item 421)",
@@ -114238,7 +113890,6 @@
     "ExternalDataPage: falha nas contagens mostra aviso em vez de totais vazios silenciosos",
     "estado de erro em paginas de dados (item 421, rodada 2)",
     "AdvancedReportsPage: falha mostra aviso com retry em vez de relatorio zerado",
-    "Bitrix24Page: falha na conexao e nos pedidos mostra aviso com retry",
     "SLODashboardPage: falha mostra aviso com retry e nao deixa skeleton eterno"
    ]
   },
@@ -114489,7 +114140,7 @@
   },
   "src/pages/__tests__/abaNaUrl.test.ts": {
    "path": "src/pages/__tests__/abaNaUrl.test.ts",
-   "lines": 66,
+   "lines": 65,
    "is_test": true,
    "tests": [
     "aba na URL (UX-154)",
@@ -114763,14 +114414,6 @@
    "exports": [
     "type PermanentDecision",
     "function PermanentDecisionDialog"
-   ]
-  },
-  "src/pages/bitrix24/Bitrix24SubComponents.tsx": {
-   "path": "src/pages/bitrix24/Bitrix24SubComponents.tsx",
-   "lines": 85,
-   "exports": [
-    "function StageMappingRow",
-    "function LinkOrderRow"
    ]
   },
   "src/pages/cacheMonitoring/CacheRefreshHistoryCard.tsx": {
@@ -115995,7 +115638,7 @@
   },
   "src/routes/pageImports.ts": {
    "path": "src/routes/pageImports.ts",
-   "lines": 68,
+   "lines": 67,
    "exports": [
     "const pageImports"
    ],
@@ -116003,7 +115646,7 @@
   },
   "src/routes/route-config.ts": {
    "path": "src/routes/route-config.ts",
-   "lines": 421,
+   "lines": 418,
    "exports": [
     "interface RouteConfig",
     "const ROTULOS_DE_ACAO_RAPIDA",
@@ -131706,10 +131349,44 @@
   }
  },
  "git": {
-  "sha": "b2454606a41ea24eefd6d75358d0c2a51b7c6fde",
+  "sha": "d7c0eef5a3970ec498b0b857a28a3d602e953290",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "d7c0eef",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "feat(bitrix): retira a tela legada do Bitrix24 do front (#1664)",
+    "files": [
+     "docs/ARCHITECTURE.md",
+     "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
+     "docs/UX_QUERY_PARAMS.md",
+     "docs/agentes/mapa-repo.md",
+     "docs/agentes/regras-dominio.md",
+     "e2e/deep-link-aba-nova.e2e.ts",
+     "inventario/estado/rotas.json",
+     "public/bitrix24-icon.svg",
+     "src/App.tsx",
+     "src/components/layout/route-skeleton-tipos.ts",
+     "src/components/layout/sidebar-config.ts",
+     "src/components/orders/newOrder/GuardianSection.tsx",
+     "src/hooks/useBitrix24.ts",
+     "src/hooks/useCommandPaletteSearch.ts",
+     "src/lib/__tests__/postMessage.test.ts",
+     "src/lib/postMessage.ts",
+     "src/lib/queryKeys.ts",
+     "src/pages/Bitrix24Page.tsx",
+     "src/pages/JobQueuePage.tsx",
+     "src/pages/PermissionsPage.tsx",
+     "src/pages/__tests__/abaNaUrl.test.ts",
+     "src/pages/bitrix24/Bitrix24SubComponents.tsx",
+     "src/pages/error-state.test.tsx",
+     "src/routes/__tests__/inventario-rotas.test.ts",
+     "src/routes/pageImports.ts",
+     "src/routes/route-config.ts"
+    ]
+   },
    {
     "sha": "b245460",
     "date": "2026-12-21",
@@ -132366,29 +132043,12 @@
      "scripts/contratos/gerar-openapi.ts",
      "supabase/functions/_shared/contract.test.ts"
     ]
-   },
-   {
-    "sha": "1d2a7e8",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "fix(ux): cabecalho sem colapso do titulo e idioma completo so acima de 1700px (item 494) (#1621)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "e2e/visual-navegacao.e2e.ts-snapshots/header-desktop-dark-chromium-linux.png",
-     "e2e/visual-navegacao.e2e.ts-snapshots/header-desktop-light-chromium-linux.png",
-     "e2e/visual-navegacao.e2e.ts-snapshots/header-tablet-dark-chromium-linux.png",
-     "e2e/visual-navegacao.e2e.ts-snapshots/header-tablet-light-chromium-linux.png",
-     "src/__tests__/nav-escala-zoom.test.ts",
-     "src/components/layout/Header.tsx",
-     "src/components/layout/HeaderUser.tsx",
-     "src/components/layout/__tests__/Header.tablet.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    19
+    18
    ],
    [
     ".github/workflows/ci.yml",
@@ -132397,6 +132057,34 @@
    [
     "docs/ci/MATRIZ_EDGE_TABELA.md",
     3
+   ],
+   [
+    "docs/agentes/mapa-repo.md",
+    2
+   ],
+   [
+    "inventario/estado/rotas.json",
+    2
+   ],
+   [
+    "src/components/orders/newOrder/GuardianSection.tsx",
+    2
+   ],
+   [
+    "src/pages/Bitrix24Page.tsx",
+    2
+   ],
+   [
+    "src/pages/JobQueuePage.tsx",
+    2
+   ],
+   [
+    "src/pages/PermissionsPage.tsx",
+    2
+   ],
+   [
+    "src/pages/bitrix24/Bitrix24SubComponents.tsx",
+    2
    ],
    [
     "src/pages/SystemHealthPage.tsx",
@@ -132436,34 +132124,6 @@
    ],
    [
     "src/components/ui/select.tsx",
-    2
-   ],
-   [
-    "src/pages/AdvancedReportsPage.tsx",
-    2
-   ],
-   [
-    "src/pages/map-tools/IsochroneTab.tsx",
-    2
-   ],
-   [
-    "src/pages/map-tools/MapMatchingTab.tsx",
-    2
-   ],
-   [
-    "src/components/layout/Header.tsx",
-    2
-   ],
-   [
-    "src/components/layout/HeaderUser.tsx",
-    2
-   ],
-   [
-    "src/pages/ApprovalsPage.tsx",
-    2
-   ],
-   [
-    "docs/integracoes/zapp-lalamove.md",
     2
    ]
   ]

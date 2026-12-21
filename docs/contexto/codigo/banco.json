@@ -2380,7 +2380,7 @@
    "indices": [],
    "fks": [],
    "criada_em": "20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql",
-   "usada_no_front": 1,
+   "usada_no_front": 0,
    "usada_em_edges": [
     "bitrix24-process-queue",
     "bitrix24-spa-sync",
@@ -2488,7 +2488,7 @@
     "order_id->lalamove_orders"
    ],
    "criada_em": "20251224182758_5a658aa1-838d-4163-b50d-46f996e6fe2a.sql",
-   "usada_no_front": 2,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "bitrix24-process-queue",
     "bitrix24-sync"
@@ -7157,7 +7157,7 @@
     "driver_id->drivers"
    ],
    "criada_em": "20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
-   "usada_no_front": 14,
+   "usada_no_front": 13,
    "usada_em_edges": [
     "_shared",
     "bitrix24-spa-sync",

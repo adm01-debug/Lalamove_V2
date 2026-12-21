@@ -246,9 +246,7 @@
     "schemas.ts",
     "telemetry.ts"
    ],
-   "chamada_pelo_front": [
-    "src/pages/Bitrix24Page.tsx"
-   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
@@ -348,12 +346,10 @@
     "schemas.ts",
     "telemetry.ts"
    ],
-   "chamada_pelo_front": [
-    "src/hooks/useBitrix24.ts"
-   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": false,
+   "orfa": true,
    "testes": 0
   },
   {

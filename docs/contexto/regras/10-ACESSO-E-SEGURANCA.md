@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2454606a4` · branch `main` · 2026-12-21 14:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d7c0eef5a3` · branch `main` · 2026-12-21 15:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -481,7 +481,6 @@
 | /alerts | ProtectedRoute | operator | `src/App.tsx` |
 | /analytics | ProtectedRoute | viewer | `src/App.tsx` |
 | /approvals | ProtectedRoute | manager | `src/App.tsx` |
-| /bitrix24 | ProtectedRoute | manager | `src/App.tsx` |
 | /cache-monitoring | ProtectedRoute | manager | `src/App.tsx` |
 | /contacts | ProtectedRoute | operator | `src/App.tsx` |
 | /delivery-metrics | ProtectedRoute | viewer | `src/App.tsx` |

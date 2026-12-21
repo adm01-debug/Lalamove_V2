@@ -3,10 +3,10 @@
  "format_version": 1,
  "descricao": "Rotas React Router de src/App.tsx: url → componente → arquivo → hooks/tabelas/edges (fecho transitivo dos imports). papel_requerido/requer_mfa/permissao_requerida vêm do ProtectedRoute e são herdados do Route pai.",
  "resumo": {
-  "urls": 57,
+  "urls": 56,
   "layouts": 1,
-  "itens_menu": 51,
-  "lazy": 69
+  "itens_menu": 50,
+  "lazy": 68
  },
  "urls": [
   {
@@ -648,55 +648,6 @@
     "alert"
    ],
    "arquivos_puxados": 40
-  },
-  {
-   "caminho": "/bitrix24",
-   "componente": "Bitrix24Page",
-   "arquivo": "src/pages/Bitrix24Page.tsx",
-   "tipo": "tela",
-   "protegida": true,
-   "papel_requerido": "manager",
-   "requer_mfa": true,
-   "permissao_requerida": null,
-   "wrappers": [
-    "ProtectedRoute",
-    "SuspenseWrapper"
-   ],
-   "pai": null,
-   "indice": false,
-   "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
-   "hooks": [
-    "useBitrix24",
-    "useCallback",
-    "useEffect",
-    "useMutation",
-    "useQuery",
-    "useQueryClient",
-    "useRef",
-    "useSearchParams",
-    "useState"
-   ],
-   "hooks_locais": [
-    "useBitrix24"
-   ],
-   "tabelas": [
-    "bitrix24_stage_mappings",
-    "bitrix24_sync",
-    "lalamove_orders"
-   ],
-   "rpcs": [],
-   "edges": [
-    "bitrix24-process-queue",
-    "bitrix24-sync"
-   ],
-   "canais_realtime": [],
-   "flags": [],
-   "papeis": [
-    "alert"
-   ],
-   "arquivos_puxados": 38
   },
   {
    "caminho": "/cache-monitoring",
@@ -3790,7 +3741,6 @@
     "useAuth",
     "useAuthLogs",
     "useAutoRefreshCache",
-    "useBitrix24",
     "useBlockDriver",
     "useBloquearVoltar",
     "useBloqueioDeSaida",
@@ -4104,7 +4054,6 @@
     "useAuth",
     "useAuthLogs",
     "useAutoRefreshCache",
-    "useBitrix24",
     "useBlockDriver",
     "useBloquearVoltar",
     "useBloqueioDeSaida",
@@ -4362,7 +4311,6 @@
     "alerts",
     "alerts_sent",
     "auth_logs",
-    "bitrix24_stage_mappings",
     "bitrix24_sync",
     "blocked_ips",
     "cache_refresh_log",
@@ -4443,8 +4391,6 @@
     "web_vitals_resumo"
    ],
    "edges": [
-    "bitrix24-process-queue",
-    "bitrix24-sync",
     "check-external-api",
     "evaluate-driver",
     "external-companies",
@@ -4495,7 +4441,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 631
+   "arquivos_puxados": 627
   }
  ],
  "menu": [
@@ -4756,20 +4702,6 @@
    "definido_em": "src/components/layout/sidebar-config.ts",
    "papel_efetivo": "manager",
    "resolve_para": "src/pages/ExternalDataPage.tsx"
-  },
-  {
-   "rotulo": "Bitrix24",
-   "destino": "/bitrix24",
-   "grupo": "Integrações",
-   "papel_do_grupo": null,
-   "papeis": [
-    "manager"
-   ],
-   "papeis_nao_resolvidos": null,
-   "badge": null,
-   "definido_em": "src/components/layout/sidebar-config.ts",
-   "papel_efetivo": "manager",
-   "resolve_para": "src/pages/Bitrix24Page.tsx"
   },
   {
    "rotulo": "Lalamove API",
@@ -5181,7 +5113,6 @@
   "ApprovalQueue": "src/components/dashboard/ApprovalQueue.tsx",
   "ApprovalsPage": "src/pages/ApprovalsPage.tsx",
   "AuthPage": "src/pages/AuthPage.tsx",
-  "Bitrix24Page": "src/pages/Bitrix24Page.tsx",
   "CacheMonitoringPage": "src/pages/CacheMonitoringPage.tsx",
   "ContactsPage": "src/pages/ContactsPage.tsx",
   "DashboardHeroSection": "src/components/dashboard/DashboardHeroSection.tsx",

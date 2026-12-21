@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1443)",
+   "TypeScript (1438)",
    "SQL (366)",
    "Markdown (157)",
    "JavaScript (153)",
@@ -546,7 +546,7 @@
   {
    "arquivo": "docs/ARCHITECTURE.md",
    "titulo": "🏗️ Arquitetura - Lalamove Guardian",
-   "linhas": 976
+   "linhas": 975
   },
   {
    "arquivo": "docs/AUDITORIA_PRS_FECHADAS_2026-11.md",
@@ -716,7 +716,7 @@
   {
    "arquivo": "docs/UX_QUERY_PARAMS.md",
    "titulo": "Contrato de query params de tela (UX-145, UX-147, UX-148, UX-149, UX-151)",
-   "linhas": 118
+   "linhas": 117
   },
   {
    "arquivo": "docs/WEBHOOK_HANDLER.md",
@@ -1143,10 +1143,6 @@
     "arquivos": 1
    },
    {
-    "host": "abc.supabase.co",
-    "arquivos": 1
-   },
-   {
     "host": "ai.gateway.lovable.dev",
     "arquivos": 1
    },
@@ -1176,10 +1172,6 @@
    },
    {
     "host": "app.exemplo.com",
-    "arquivos": 1
-   },
-   {
-    "host": "app.lalamove.com",
     "arquivos": 1
    },
    {

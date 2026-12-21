@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 340,
+ "total": 338,
  "orfaos": 0,
  "nomes_duplicados": {
   "Command": [
@@ -40,7 +40,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 268,
+   "linhas": 266,
    "dominio": null,
    "hooks_locais": [
     "useNavigationHistory",
@@ -2323,7 +2323,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 129,
+   "usado_por": 127,
    "orfao": false
   },
   {
@@ -2338,7 +2338,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 179,
+   "usado_por": 177,
    "orfao": false
   },
   {
@@ -2358,7 +2358,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 126,
+   "usado_por": 125,
    "orfao": false
   },
   {
@@ -2440,7 +2440,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 14,
    "orfao": false
   },
   {
@@ -2736,7 +2736,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 55,
+   "usado_por": 53,
    "orfao": false
   },
   {
@@ -2782,7 +2782,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 49,
+   "usado_por": 48,
    "orfao": false
   },
   {
@@ -3187,7 +3187,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 20,
+   "usado_por": 18,
    "orfao": false
   },
   {
@@ -3204,7 +3204,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 12,
+   "usado_por": 11,
    "orfao": false
   },
   {
@@ -3294,7 +3294,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -3614,7 +3614,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 283,
+   "usado_por": 281,
    "orfao": false
   },
   {
@@ -3968,39 +3968,6 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/bitrix24/Bitrix24SubComponents.tsx",
-   "exports": [
-    "LinkOrderRow",
-    "StageMappingRow"
-   ],
-   "export_default": null,
-   "linhas": 85,
-   "dominio": "pages/bitrix24",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/Bitrix24Page.tsx",
-   "exports": [
-    "Bitrix24Page"
-   ],
-   "export_default": "Bitrix24Page",
-   "linhas": 410,
-   "dominio": "pages",
-   "hooks_locais": [
-    "useBitrix24"
-   ],
-   "tabelas": [],
-   "edges": [
-    "bitrix24-process-queue"
-   ],
    "usado_por": 2,
    "orfao": false
   },
@@ -4512,7 +4479,7 @@
     "JobQueuePage"
    ],
    "export_default": "JobQueuePage",
-   "linhas": 468,
+   "linhas": 467,
    "dominio": "pages",
    "hooks_locais": [
     "useAddJob",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "b2454606a41ea24eefd6d75358d0c2a51b7c6fde",
+  "commit": "d7c0eef5a3970ec498b0b857a28a3d602e953290",
   "branch": "main",
-  "data_commit": "2026-12-21T11:29:53-03:00",
+  "data_commit": "2026-12-21T12:07:23-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "d7c0eef",
+    "data": "2026-12-21",
+    "assunto": "feat(bitrix): retira a tela legada do Bitrix24 do front (#1664)"
+   },
    {
     "sha": "b245460",
     "data": "2026-12-21",
@@ -126,11 +131,6 @@
     "sha": "cafbb78",
     "data": "2026-12-19",
     "assunto": "test(e2e): cobre sincronia entre duas abas (item 660) (#1628)"
-   },
-   {
-    "sha": "6a495cf",
-    "data": "2026-12-19",
-    "assunto": "docs(item 32): fecha tombstones de migrations com evidencia local e do ledger (#1627)"
    }
   ],
   "arquivos_mudados_7d": 2304,
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 144
+    "mudancas": 146
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 143
+    "mudancas": 144
    },
    {
     "pasta": "src/components/map",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "pasta": "supabase/functions/geo-gateway",
@@ -238,11 +238,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/layout/MobileSidebar.tsx",
-    "mudancas": 10
+    "arquivo": "src/routes/route-config.ts",
+    "mudancas": 11
    },
    {
-    "arquivo": "src/routes/route-config.ts",
+    "arquivo": "src/components/layout/MobileSidebar.tsx",
     "mudancas": 10
    },
    {
@@ -254,6 +254,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/App.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 9
    },
@@ -262,7 +266,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 8
    },
    {
@@ -270,11 +274,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/agentes/mapa-repo.md",
+    "arquivo": "performance-budget.json",
     "mudancas": 7
    },
    {
-    "arquivo": "performance-budget.json",
+    "arquivo": "src/hooks/useCommandPaletteSearch.ts",
     "mudancas": 7
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/contracts/schemas.generated.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useCommandPaletteSearch.ts",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2267,
-  "arquivos_codigo": 1594,
-  "linhas_codigo": 235610,
-  "rotas": 57,
-  "rotas_protegidas": 46,
-  "rotas_com_mfa": 17,
-  "itens_menu": 51,
-  "modulos": 57,
-  "componentes": 340,
-  "hooks": 147,
+  "arquivos_total": 2261,
+  "arquivos_codigo": 1589,
+  "linhas_codigo": 234737,
+  "rotas": 56,
+  "rotas_protegidas": 45,
+  "rotas_com_mfa": 16,
+  "itens_menu": 50,
+  "modulos": 56,
+  "componentes": 338,
+  "hooks": 146,
   "edge_functions": 40,
   "tabelas": 106,
   "migrations": 341,
   "cron_jobs": 37,
-  "testes": 643,
+  "testes": 642,
   "workflows": 10,
   "scripts": 131,
   "docs_md": 157
@@ -552,7 +552,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 268
+   "linhas": 266
   },
   "src/__tests__": {
    "arquivos": 11,
@@ -560,15 +560,15 @@
   },
   "src/components": {
    "arquivos": 381,
-   "linhas": 48508
+   "linhas": 48507
   },
   "src/contracts": {
    "arquivos": 3,
    "linhas": 1392
   },
   "src/hooks": {
-   "arquivos": 219,
-   "linhas": 30099
+   "arquivos": 218,
+   "linhas": 29822
   },
   "src/i18n": {
    "arquivos": 2,
@@ -579,20 +579,20 @@
    "linhas": 6200
   },
   "src/lib": {
-   "arquivos": 136,
-   "linhas": 11023
+   "arquivos": 134,
+   "linhas": 10969
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 50
   },
   "src/pages": {
-   "arquivos": 186,
-   "linhas": 33717
+   "arquivos": 184,
+   "linhas": 33182
   },
   "src/routes": {
    "arquivos": 8,
-   "linhas": 903
+   "linhas": 899
   },
   "src/services": {
    "arquivos": 13,
@@ -809,6 +809,7 @@
   "menu_sem_destino": [],
   "edges_orfas": [
    "bitrix24-spa-sync",
+   "bitrix24-sync",
    "dp-sync",
    "external-db-bridge",
    "mfa-session-log",

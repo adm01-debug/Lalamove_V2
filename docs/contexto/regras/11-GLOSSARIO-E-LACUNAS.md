@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2454606a4` · branch `main` · 2026-12-21 14:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d7c0eef5a3` · branch `main` · 2026-12-21 15:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -355,7 +355,6 @@ _nenhum item encontrado_
 | coluna | coluna `success_rate` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `whitelisted` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `actual_delivery` usada no código não existe no schema de `lalamove_orders` |  |
-| coluna | coluna `bitrix24_deal_id` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `created_at` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `currency` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `customer_name` usada no código não existe no schema de `lalamove_orders` |  |
