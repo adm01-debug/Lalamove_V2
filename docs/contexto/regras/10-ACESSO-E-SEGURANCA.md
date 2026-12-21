@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `30bf12a4a4` · branch `main` · 2026-12-21 13:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2454606a4` · branch `main` · 2026-12-21 14:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -140,7 +140,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 248 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 247 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.mjs`
@@ -182,7 +182,6 @@
 - `src/contracts/schemas.generated.ts`
 - `src/hooks/jobQueueButtons.test.ts`
 - `src/hooks/useJobQueue.ts`
-- `src/lib/bitrix-config.ts`
 - `supabase/functions/_shared/auth.test.ts`
 - `supabase/functions/_shared/auth.ts`
 - `supabase/functions/_shared/callerId.test.ts`
@@ -292,7 +291,8 @@
 - `supabase/migrations/20260723135010_e3a23b59-7351-4ad8-afaf-6c2a3af32f23.sql`
 - `supabase/migrations/20260723174310_cda85f06-6820-474f-ba32-909ff8ce703d.sql`
 - `supabase/migrations/20260723174521_e57bfc01-fd6e-45e2-b2bb-a4464a64c800.sql`
-- … +98 (lista completa em `context.json`)
+- `supabase/migrations/20260723174804_fdc57530-908c-4784-9758-01d59f616f3b.sql`
+- … +97 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

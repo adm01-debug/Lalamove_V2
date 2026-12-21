@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "30bf12a4a41f8347cd89392889fb8e5127d2c10f",
+  "sha": "b2454606a41ea24eefd6d75358d0c2a51b7c6fde",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-21 13:42 UTC",
-  "files_total": 2230,
-  "code_files": 1959,
-  "code_lines": 273097
+  "generated_at": "2026-12-21 14:42 UTC",
+  "files_total": 2232,
+  "code_files": 1961,
+  "code_lines": 273196
  },
  "version": "1.3.2",
- "facts_hash": "496ba0dd948ef7a2",
+ "facts_hash": "627463e16af446e0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -218,7 +218,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 940,
+   ".ts": 942,
    ".tsx": 500,
    ".sql": 366,
    ".mjs": 144,
@@ -25788,10 +25788,12 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
-     "user_roles"
+     "ext_contatos",
+     "ext_empresas",
+     "user_roles",
+     "vw_colaboradores"
     ],
     "env": [
-     "BITRIX24_WEBHOOK_URL",
      "EVOLUTION_API_KEY",
      "EVOLUTION_API_URL",
      "GOOGLE_MAPS_SERVER_KEY",
@@ -29860,7 +29862,7 @@
   {
    "module": "src/hooks",
    "files": 219,
-   "lines": 30087,
+   "lines": 30099,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -30167,7 +30169,7 @@
   {
    "module": "src/lib",
    "files": 136,
-   "lines": 11008,
+   "lines": 11023,
    "tables": [
     "active_tracking"
    ],
@@ -30177,13 +30179,13 @@
     "approach.ts: APPROACH_RADIUS_RANGE, APPROACH_ETA_RANGE, ApproachValidationResult, validateApproachRadius, validateApproachEta",
     "atalhosFila.ts: AcaoDaFila, alvoAceitaTexto, ContextoTeclaFila, decidirAtalhoFila, vizinhoNaFila",
     "authRedirect.ts: resolveRedirectFrom",
-    "bitrix-config.ts: isBitrixConfigured, setBitrixConfigured",
     "cep.ts: CepValidation, sanitizeCep, maskCep, validateCep, ViaCepAddress, lookupCep",
     "deliveryDuration.ts: MAX_DELIVERY_MINUTES, DeliveryTimes, deliveryDurationMinutes, averageDeliveryMinutes",
     "driverFiltersUrl.ts: filtrosParaUrl, filtrosDaUrl",
     "edge-error.ts: EdgeFieldError, EdgeErrorInfo, parseEdgeError, mensagemDeErro, formatEdgeError",
     "exportExcel.ts: exportToExcel",
     "exportUtils.ts: downloadFile, exportToCSV, exportToJSON, exportToPDFText",
+    "external-data-config.ts: isExternalDataEnabled, setExternalDataEnabled",
     "filaAprovacoes.ts: proximoDaFila",
     "fontes.ts: ativarFontes",
     "format.ts: LOCALE, TIME_ZONE, formatCurrency, FormatDateTimeOptions, formatDateTime, formatDayMonth",
@@ -30218,8 +30220,8 @@
     "approach.ts: Faixas de raio e ETA de aproximacao aceitas pelo gatilho de aviso \"motorista chegando\". Mesmos limites de supabase/functions/_shared/schemas.ts.",
     "atalhosFila.ts: UX-133: atalhos da fila de aprovacao. A ajuda de teclado (KeyboardShortcutsHelp) prometia `a`, `x`, `j` e `k` na categoria \"Aprovacoes\" e nenhum handler os tratava. A decisao de qual acao a tecla significa fica aqui, para o teste nao precisar montar a pagina inteira.",
     "authRedirect.ts: Destino após o login a partir de `location.state.from`. Só caminho interno: `//host` e `/\\host` são protocol-relative e levariam o usuário para fora do app. Item 511 (etapa 162): o `location` do react-router separa `search` e `hash` do `pathname`; preservar os três é o que mantém um deep-link canôni …",
-    "bitrix-config.ts: Habilita o cadastro externo (ação `external-companies` da Edge Function) e a página /external-data. O gate exigia `bitrix24_configured=true` no localStorage, mas nenhum código grava essa flag — nem existe tela para isso. Resultado: a busca de endereço do cadastro e a página de dados externos nunca l …",
-    "cep.ts: Utilidades para CEP brasileiro: - Validação de formato (8 dígitos, não sequencial) - Máscara automática (00000-000) - Consulta ViaCEP com timeout e normalização de endereço"
+    "cep.ts: Utilidades para CEP brasileiro: - Validação de formato (8 dígitos, não sequencial) - Máscara automática (00000-000) - Consulta ViaCEP com timeout e normalização de endereço",
+    "deliveryDuration.ts: Duracao de entrega em minutos, fonte unica dos quatro paineis que mostram \"tempo medio de entrega\" (Analytics, Relatorios, SLA e Metricas). Antes cada tela tinha a sua regra: o Analytics somava apenas pedidos com os dois horarios mas dividia por TODOS os concluidos (media puxada para baixo) e usava …"
    ],
    "deps": [
     "@date-fns/tz",
@@ -30255,8 +30257,6 @@
     "src/lib/approach.ts",
     "src/lib/atalhosFila.ts",
     "src/lib/authRedirect.ts",
-    "src/lib/bitrix-config.test.ts",
-    "src/lib/bitrix-config.ts",
     "src/lib/cep.ts",
     "src/lib/deliveryDuration.test.ts",
     "src/lib/deliveryDuration.ts",
@@ -30265,6 +30265,8 @@
     "src/lib/edge-error.ts",
     "src/lib/exportExcel.ts",
     "src/lib/exportUtils.ts",
+    "src/lib/external-data-config.test.ts",
+    "src/lib/external-data-config.ts",
     "src/lib/filaAprovacoes.ts",
     "src/lib/fontes.ts",
     "src/lib/format.test.ts",
@@ -30677,8 +30679,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 372,
-   "lines": 61970,
+   "files": 374,
+   "lines": 62042,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -30743,6 +30745,7 @@
     "user_passkeys",
     "user_roles",
     "vw_cadastros_externos",
+    "vw_colaboradores",
     "web_vitals",
     "webauthn_challenges",
     "webhook_events"
@@ -31401,6 +31404,9 @@
     ]
    },
    "ext_contatos": {
+    "select": [
+     "supabase/functions/check-external-api/index.ts"
+    ],
     "ref": [
      "supabase/functions/singu-sync/index.ts"
     ]
@@ -31411,6 +31417,9 @@
     ]
    },
    "ext_empresas": {
+    "select": [
+     "supabase/functions/check-external-api/index.ts"
+    ],
     "ref": [
      "supabase/functions/singu-sync/index.ts"
     ]
@@ -32089,6 +32098,11 @@
    "vw_cadastros_externos": {
     "select": [
      "supabase/functions/external-companies/index.ts"
+    ]
+   },
+   "vw_colaboradores": {
+    "select": [
+     "supabase/functions/check-external-api/index.ts"
     ]
    },
    "web_vitals": {
@@ -32994,8 +33008,7 @@
     "supabase/functions/bitrix24-sync/index.ts"
    ],
    "BITRIX24_WEBHOOK_URL": [
-    "supabase/functions/bitrix24-spa-sync/index.ts",
-    "supabase/functions/check-external-api/index.ts"
+    "supabase/functions/bitrix24-spa-sync/index.ts"
    ],
    "CATALOG_IDENTITY_PATH": [
     "scripts/db-audit/check-manifest-fresh.mjs"
@@ -50198,31 +50211,37 @@
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/check-external-api/index.ts",
+    "file": "supabase/functions/check-external-api/espelhos.ts",
+    "field": "status",
+    "value": "ok",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-external-api/espelhos.ts",
     "field": "status",
     "value": "down",
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/check-external-api/index.ts",
-    "field": "status",
-    "value": "unknown",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/check-external-api/index.ts",
+    "file": "supabase/functions/check-external-api/espelhos.ts",
     "field": "status",
     "value": "down",
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/check-external-api/index.ts",
+    "file": "supabase/functions/check-external-api/espelhos.ts",
     "field": "status",
-    "value": "unknown",
+    "value": "degraded",
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/check-external-api/index.ts",
+    "file": "supabase/functions/check-external-api/espelhos.ts",
+    "field": "status",
+    "value": "degraded",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-external-api/espelhos.ts",
     "field": "status",
     "value": "ok",
     "kind": "escreve"
@@ -50230,7 +50249,19 @@
    {
     "file": "supabase/functions/check-external-api/index.ts",
     "field": "status",
-    "value": "degraded",
+    "value": "down",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-external-api/index.ts",
+    "field": "status",
+    "value": "unknown",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-external-api/index.ts",
+    "field": "status",
+    "value": "down",
     "kind": "escreve"
    },
    {
@@ -57429,6 +57460,10 @@
    },
    {
     "file": "src/hooks/systemHealth.test.ts",
+    "name": "o cartao de CRM do Bitrix24 deu lugar ao espelho Singu"
+   },
+   {
+    "file": "src/hooks/systemHealth.test.ts",
     "name": "health check nao devolve o token do Mapbox"
    },
    {
@@ -57950,6 +57985,10 @@
    {
     "file": "src/hooks/__tests__/healthChecks.probesCache.test.ts",
     "name": "cada servico tem sua propria memoria"
+   },
+   {
+    "file": "src/hooks/__tests__/healthChecks.probesCache.test.ts",
+    "name": "cadastros externos sondam o espelho do Singu, nao o Bitrix24"
    },
    {
     "file": "src/hooks/__tests__/healthChecks.probesCache.test.ts",
@@ -60160,22 +60199,6 @@
     "name": "aceita valor dentro da faixa e recusa o resto"
    },
    {
-    "file": "src/lib/bitrix-config.test.ts",
-    "name": "isBitrixConfigured"
-   },
-   {
-    "file": "src/lib/bitrix-config.test.ts",
-    "name": "libera o cadastro externo por padrão (nunca houve tela para gravar a flag)"
-   },
-   {
-    "file": "src/lib/bitrix-config.test.ts",
-    "name": "respeita o desligamento explícito"
-   },
-   {
-    "file": "src/lib/bitrix-config.test.ts",
-    "name": "volta a liberar quando religado"
-   },
-   {
     "file": "src/lib/deliveryDuration.test.ts",
     "name": "deliveryDurationMinutes"
    },
@@ -60262,6 +60285,30 @@
    {
     "file": "src/lib/edge-error.test.ts",
     "name": "usa message quando não há campos"
+   },
+   {
+    "file": "src/lib/external-data-config.test.ts",
+    "name": "external-data-config"
+   },
+   {
+    "file": "src/lib/external-data-config.test.ts",
+    "name": "libera o cadastro externo por padrão"
+   },
+   {
+    "file": "src/lib/external-data-config.test.ts",
+    "name": "respeita o desligamento explícito na chave nova"
+   },
+   {
+    "file": "src/lib/external-data-config.test.ts",
+    "name": "volta a liberar quando religado"
+   },
+   {
+    "file": "src/lib/external-data-config.test.ts",
+    "name": "mantém o desligamento gravado pela chave herdada do Bitrix"
+   },
+   {
+    "file": "src/lib/external-data-config.test.ts",
+    "name": "gravar a chave nova aposenta a herdada"
    },
    {
     "file": "src/lib/format.test.ts",
@@ -67202,6 +67249,22 @@
    {
     "file": "supabase/functions/check-external-api/classify.test.ts",
     "name": "4xx inesperado nao derruba o painel"
+   },
+   {
+    "file": "supabase/functions/check-external-api/espelhos.test.ts",
+    "name": "todos os espelhos populados fica ok com os totais"
+   },
+   {
+    "file": "supabase/functions/check-external-api/espelhos.test.ts",
+    "name": "um espelho fora do ar deixa degradado e nomeia o que falta"
+   },
+   {
+    "file": "supabase/functions/check-external-api/espelhos.test.ts",
+    "name": "todos os espelhos fora do ar fica down"
+   },
+   {
+    "file": "supabase/functions/check-external-api/espelhos.test.ts",
+    "name": "espelhos vazios nao passam por saudaveis"
    },
    {
     "file": "supabase/functions/escalate-alerts/mensagem.test.ts",
@@ -79532,6 +79595,7 @@
       "compara:src/pages/SystemHealthPage.tsx",
       "escreve:src/hooks/healthChecks.ts",
       "escreve:supabase/functions/check-external-api/classify.ts",
+      "escreve:supabase/functions/check-external-api/espelhos.ts",
       "escreve:supabase/functions/check-external-api/index.ts"
      ],
      "degraded": [
@@ -79540,6 +79604,7 @@
       "compara:src/pages/SystemHealthPage.tsx",
       "escreve:src/hooks/healthChecks.ts",
       "escreve:supabase/functions/check-external-api/classify.ts",
+      "escreve:supabase/functions/check-external-api/espelhos.ts",
       "escreve:supabase/functions/check-external-api/index.ts"
      ],
      "ok": [
@@ -79551,6 +79616,7 @@
       "escreve:src/hooks/useGeoAdmin.ts",
       "escreve:src/hooks/useSystemHealthExpanded.ts",
       "escreve:supabase/functions/check-external-api/classify.ts",
+      "escreve:supabase/functions/check-external-api/espelhos.ts",
       "escreve:supabase/functions/check-external-api/index.ts"
      ],
      "unknown": [
@@ -81714,7 +81780,6 @@
    "src/contracts/schemas.generated.ts",
    "src/hooks/jobQueueButtons.test.ts",
    "src/hooks/useJobQueue.ts",
-   "src/lib/bitrix-config.ts",
    "supabase/functions/_shared/auth.test.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/callerId.test.ts",
@@ -102522,7 +102587,7 @@
     "function checkCache",
     "function checkQueue",
     "const checkLalamoveAPI",
-    "const checkBitrix24API",
+    "const checkCadastrosExternosAPI",
     "const checkEvolutionAPI",
     "const checkMapboxAPI",
     "function getOverallStatus"
@@ -102791,13 +102856,14 @@
   },
   "src/hooks/systemHealth.test.ts": {
    "path": "src/hooks/systemHealth.test.ts",
-   "lines": 41,
+   "lines": 47,
    "is_test": true,
    "tests": [
     "painel de saude nao mostra numero inventado (M-067)",
     "uptime e conexoes fixas nao existem mais",
     "a disponibilidade exibida vem da metrica real",
     "latencia da funcao continua sendo medicao real",
+    "o cartao de CRM do Bitrix24 deu lugar ao espelho Singu",
     "health check nao devolve o token do Mapbox",
     "responde { ok: true } antes de montar a resposta com o token",
     "a validacao de contrato vem antes do desvio (corpo invalido continua 422)"
@@ -108625,7 +108691,7 @@
   },
   "src/hooks/__tests__/healthChecks.probesCache.test.ts": {
    "path": "src/hooks/__tests__/healthChecks.probesCache.test.ts",
-   "lines": 93,
+   "lines": 99,
    "is_test": true,
    "tests": [
     "FE-093 - sonda de API externa com memoria",
@@ -108634,6 +108700,7 @@
     "resultado ruim vale so 1 min, para a recuperacao aparecer no ciclo seguinte",
     "resultado ruim nao e refeito antes de 1 min",
     "cada servico tem sua propria memoria",
+    "cadastros externos sondam o espelho do Singu, nao o Bitrix24",
     "esquecerSondas libera a proxima rodada",
     "sonda que lanca nao fica guardada"
    ]
@@ -110433,27 +110500,6 @@
    ],
    "doc": "Destino após o login a partir de `location.state.from`. Só caminho interno: `//host` e `/\\host` são protocol-relative e levariam o usuário para fora do app. Item 511 (etapa 162): o `location` do react-router separa `search` e `hash` do `pathname`; preservar os três é o que mantém um deep-link canôni …"
   },
-  "src/lib/bitrix-config.test.ts": {
-   "path": "src/lib/bitrix-config.test.ts",
-   "lines": 23,
-   "is_test": true,
-   "tests": [
-    "isBitrixConfigured",
-    "libera o cadastro externo por padrão (nunca houve tela para gravar a flag)",
-    "respeita o desligamento explícito",
-    "volta a liberar quando religado"
-   ]
-  },
-  "src/lib/bitrix-config.ts": {
-   "path": "src/lib/bitrix-config.ts",
-   "lines": 28,
-   "exports": [
-    "function isBitrixConfigured",
-    "function setBitrixConfigured"
-   ],
-   "doc": "Habilita o cadastro externo (ação `external-companies` da Edge Function) e a página /external-data. O gate exigia `bitrix24_configured=true` no localStorage, mas nenhum código grava essa flag — nem existe tela para isso. Resultado: a busca de endereço do cadastro e a página de dados externos nunca l …",
-   "uses_service_role": true
-  },
   "src/lib/cep.ts": {
    "path": "src/lib/cep.ts",
    "lines": 144,
@@ -110584,6 +110630,28 @@
     "function exportToPDFText"
    ],
    "doc": "Export utilities for CSV, JSON and PDF text download. O Excel (.xlsx) vive em `./exportExcel` para que nenhuma tela que so faca CSV carregue a lib de planilha."
+  },
+  "src/lib/external-data-config.test.ts": {
+   "path": "src/lib/external-data-config.test.ts",
+   "lines": 36,
+   "is_test": true,
+   "tests": [
+    "external-data-config",
+    "libera o cadastro externo por padrão",
+    "respeita o desligamento explícito na chave nova",
+    "volta a liberar quando religado",
+    "mantém o desligamento gravado pela chave herdada do Bitrix",
+    "gravar a chave nova aposenta a herdada"
+   ]
+  },
+  "src/lib/external-data-config.ts": {
+   "path": "src/lib/external-data-config.ts",
+   "lines": 30,
+   "exports": [
+    "function isExternalDataEnabled",
+    "function setExternalDataEnabled"
+   ],
+   "doc": "Habilita o cadastro externo (ação `external-companies` da Edge Function) e a página /external-data. A chave herdada `bitrix24_configured` é lida só como fallback: quem já tinha desligado o cadastro explicitamente continua desligado até gravar a chave nova."
   },
   "src/lib/filaAprovacoes.ts": {
    "path": "src/lib/filaAprovacoes.ts",
@@ -111331,8 +111399,7 @@
    ],
    "rule_comments": [
     "* Em computador compartilhado o proximo login nao pode herdar tema, som,"
-   ],
-   "doc": "QA-201 (item 564): preferencias que pertencem ao usuario que esta saindo. Em computador compartilhado o proximo login nao pode herdar tema, som, notificacoes, atalhos, buscas, presets, regiao do mapa nem o historico de navegacao do usuario anterior. As chaves de aparencia tambem tem copia no servido …"
+   ]
   },
   "src/lib/linksCanonicos.ts": {
    "path": "src/lib/linksCanonicos.ts",
@@ -122467,14 +122534,80 @@
    ],
    "doc": "M-037: classifica a resposta da sonda `lalamove-api` (action `cities`) no estado que o painel de saude mostra. Separado da edge para poder ser testado sem rede. 2xx -> ok | 401/403 -> credencial recusada | 429 -> quota | 5xx -> down Qualquer outro 4xx (404/422) -> degraded: a Lalamove respondeu, mas …"
   },
+  "supabase/functions/check-external-api/espelhos.test.ts": {
+   "path": "supabase/functions/check-external-api/espelhos.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "tests": [
+    "todos os espelhos populados fica ok com os totais",
+    "um espelho fora do ar deixa degradado e nomeia o que falta",
+    "todos os espelhos fora do ar fica down",
+    "espelhos vazios nao passam por saudaveis"
+   ]
+  },
+  "supabase/functions/check-external-api/espelhos.ts": {
+   "path": "supabase/functions/check-external-api/espelhos.ts",
+   "lines": 40,
+   "exports": [
+    "interface ResultadoEspelho",
+    "interface SondaEspelhos",
+    "function classificarEspelhos"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "ok",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "down",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "down",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "degraded",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "degraded",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ok",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "Sonda dos espelhos do Singu (substitui o ping no webhook do Bitrix24 no painel de saude). As mesmas tabelas que a edge `external-companies` le."
+  },
   "supabase/functions/check-external-api/index.ts": {
    "path": "supabase/functions/check-external-api/index.ts",
-   "lines": 384,
+   "lines": 386,
+   "tables": [
+    {
+     "table": "ext_empresas",
+     "op": "select"
+    },
+    {
+     "table": "ext_contatos",
+     "op": "select"
+    },
+    {
+     "table": "vw_colaboradores",
+     "op": "select"
+    }
+   ],
    "rpc": [
     "geo_usage_increment"
    ],
    "env": [
-    "BITRIX24_WEBHOOK_URL",
     "EVOLUTION_API_KEY",
     "EVOLUTION_API_URL",
     "GOOGLE_MAPS_SERVER_KEY",
@@ -122506,21 +122639,6 @@
     {
      "field": "status",
      "value": "down",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "unknown",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "ok",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "degraded",
      "kind": "escreve"
     },
     {
@@ -131588,10 +131706,35 @@
   }
  },
  "git": {
-  "sha": "30bf12a4a41f8347cd89392889fb8e5127d2c10f",
+  "sha": "b2454606a41ea24eefd6d75358d0c2a51b7c6fde",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "b245460",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "feat(saude): cadastros externos (Singu) substituem Bitrix24 no painel e no gate (#1663)",
+    "files": [
+     "docs/agentes/mapa-repo.md",
+     "docs/ci/MATRIZ_EDGE_TABELA.md",
+     "src/components/orders/AddressAutocomplete.test.tsx",
+     "src/hooks/__tests__/healthChecks.probesCache.test.ts",
+     "src/hooks/healthChecks.ts",
+     "src/hooks/systemHealth.test.ts",
+     "src/hooks/useExternalData.ts",
+     "src/hooks/useSystemHealthExpanded.ts",
+     "src/lib/bitrix-config.test.ts",
+     "src/lib/bitrix-config.ts",
+     "src/lib/external-data-config.test.ts",
+     "src/lib/external-data-config.ts",
+     "src/lib/limpezaDeLogout.ts",
+     "src/pages/SystemHealthPage.tsx",
+     "supabase/functions/check-external-api/espelhos.test.ts",
+     "supabase/functions/check-external-api/espelhos.ts",
+     "supabase/functions/check-external-api/index.ts"
+    ]
+   },
    {
     "sha": "30bf12a",
     "date": "2026-12-21",
@@ -132240,24 +132383,12 @@
      "src/components/layout/HeaderUser.tsx",
      "src/components/layout/__tests__/Header.tablet.test.tsx"
     ]
-   },
-   {
-    "sha": "c9a8a5c",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "feat(ci): matriz edge x tabela passa a listar RPCs, from em variavel e SQL cru (item 711) (#1622)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "docs/ci/MATRIZ_EDGE_TABELA.md",
-     "scripts/ci/gerar-matriz-edge-tabela.mjs",
-     "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    20
+    19
    ],
    [
     ".github/workflows/ci.yml",
@@ -132266,6 +132397,10 @@
    [
     "docs/ci/MATRIZ_EDGE_TABELA.md",
     3
+   ],
+   [
+    "src/pages/SystemHealthPage.tsx",
+    2
    ],
    [
     "docs/integracoes/openapi-edges.yaml",
@@ -132329,10 +132464,6 @@
    ],
    [
     "docs/integracoes/zapp-lalamove.md",
-    2
-   ],
-   [
-    "supabase/functions/_shared/channels/zapp.test.ts",
     2
    ]
   ]

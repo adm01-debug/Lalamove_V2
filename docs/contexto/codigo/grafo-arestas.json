@@ -2051,8 +2051,8 @@
   ],
   "src/hooks/useExternalData.ts": [
    "src/integrations/supabase/client.ts",
-   "src/lib/bitrix-config.ts",
-   "src/lib/edge-error.ts"
+   "src/lib/edge-error.ts",
+   "src/lib/external-data-config.ts"
   ],
   "src/hooks/useFeatureFlags.ts": [
    "src/integrations/supabase/client.ts",
@@ -4359,6 +4359,7 @@
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/check-external-api/cache.ts",
    "supabase/functions/check-external-api/classify.ts",
+   "supabase/functions/check-external-api/espelhos.ts",
    "supabase/functions/geo-gateway/providers/google.ts",
    "supabase/functions/geo-gateway/providers/mapbox.ts",
    "supabase/functions/geo-gateway/providers/types.ts"

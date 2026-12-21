@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `30bf12a4a4` · branch `main` · 2026-12-21 13:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2454606a4` · branch `main` · 2026-12-21 14:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -924,9 +924,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `at_risk` | compara | `src/pages/SLODashboardPage.tsx` |
 | `status` | `breached` | compara | `src/pages/SLODashboardPage.tsx` |
 | `status` | `completed` | compara | `src/components/ui/timeline-item.tsx` |
-| `status` | `degraded` | compara, escreve | `src/hooks/healthChecks.ts`<br>`src/lib/lalamove-config.ts`<br>`src/pages/SystemHealthPage.tsx`<br>`supabase/functions/check-external-api/classify.ts`<br>`supabase/functions/check-external-api/index.ts` |
+| `status` | `degraded` | compara, escreve | `src/hooks/healthChecks.ts`<br>`src/lib/lalamove-config.ts`<br>`src/pages/SystemHealthPage.tsx`<br>`supabase/functions/check-external-api/classify.ts`<br>`supabase/functions/check-external-api/espelhos.ts`<br>… +1 |
 | `status` | `delivered` | compara, escreve | `src/hooks/useMessaging.ts`<br>`src/hooks/useMessagingMetrics.ts`<br>`src/hooks/useNotificationHistory.ts`<br>`supabase/functions/_shared/channels/sms.ts`<br>`supabase/functions/zapp-callback/ledger.ts` |
-| `status` | `down` | compara, escreve | `src/hooks/healthChecks.ts`<br>`src/lib/lalamove-config.ts`<br>`src/pages/SystemHealthPage.tsx`<br>`supabase/functions/check-external-api/classify.ts`<br>`supabase/functions/check-external-api/index.ts` |
+| `status` | `down` | compara, escreve | `src/hooks/healthChecks.ts`<br>`src/lib/lalamove-config.ts`<br>`src/pages/SystemHealthPage.tsx`<br>`supabase/functions/check-external-api/classify.ts`<br>`supabase/functions/check-external-api/espelhos.ts`<br>… +1 |
 | `status` | `duplicate` | compara | `supabase/functions/_shared/channels/zapp.ts` |
 | `status` | `entregue` | compara, escreve | `supabase/functions/_shared/channels/sms.ts`<br>`supabase/functions/_shared/contract.fixtures.ts` |
 | `status` | `enviado` | compara | `supabase/functions/_shared/channels/sms.ts` |
@@ -942,7 +942,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `morto` | compara | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | `status` | `not_found` | compara | `supabase/functions/job-worker/index.ts` |
 | `status` | `number` | compara | `src/lib/geo-gateway.ts` |
-| `status` | `ok` | compara, escreve | `src/hooks/healthChecks.ts`<br>`src/hooks/useGeoAdmin.ts`<br>`src/hooks/useSystemHealthExpanded.ts`<br>`src/pages/MapsSettingsPage.tsx`<br>`src/pages/SystemHealthPage.tsx`<br>… +3 |
+| `status` | `ok` | compara, escreve | `src/hooks/healthChecks.ts`<br>`src/hooks/useGeoAdmin.ts`<br>`src/hooks/useSystemHealthExpanded.ts`<br>`src/pages/MapsSettingsPage.tsx`<br>`src/pages/SystemHealthPage.tsx`<br>… +4 |
 | `status` | `pendente` | escreve | `src/hooks/useLalamoveUapi.ts` |
 | `status` | `pending` | compara, filtra | `src/components/ui/timeline-item.tsx`<br>`src/hooks/useNotificationHistory.ts`<br>`src/hooks/usePasswordResetActions.ts`<br>`src/pages/PasswordResetApprovalsPage.tsx`<br>`supabase/functions/password-reset-request/index.ts` |
 | `status` | `planned` | escreve | `supabase/functions/job-worker/index.ts` |
@@ -2880,7 +2880,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
 
-## K. Testes como especificação (4497 testes em 542 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4505 testes em 543 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3033,6 +3033,7 @@ _nenhum item encontrado_
 | `src/components/ui/__tests__/form-field.test.tsx` | 9 | FormField (etapa 115) · associa o rotulo ao controle pelo id gerado · liga a mensagem de erro ao campo e marca aria-invalid · hint e erro convivem no aria-describedby, na ordem hint -> erro … |
 | `src/hooks/jobQueueButtons.test.ts` | 9 | Fila de Jobs nao confirma acao que nao aconteceu (M-085) · nao existe mais botao de deletar que nao apaga nada · o botao do topo recarrega, nao  · o retry real continua existindo … |
 | `src/hooks/useLalamoveUapi.test.ts` | 9 | extractOrderPage · lê data.order_base_info com valor, data e endereços reais · usa order_datetime_hts quando falta order_time e ignora item sem uuid · devolve o cursor opaco last_id, não o uuid do último item … |
+| `src/hooks/__tests__/healthChecks.probesCache.test.ts` | 9 | FE-093 - sonda de API externa com memoria · duas rodadas dentro de 5 min gastam uma unica chamada · passados 5 min a sonda e refeita · resultado ruim vale so 1 min, para a recuperacao aparecer no ciclo seguinte … |
 | `src/hooks/__tests__/useActiveAlerts.test.ts` | 9 | useActiveAlerts · deve buscar alertas ativos corretamente · deve mapear null order_id/driver_id para undefined · deve lidar com is_read null defaulting para false … |
 | `src/hooks/__tests__/useDeliveryMetrics.test.ts` | 9 | useDeliveryMetrics · deve calcular métricas de entrega corretamente · deve retornar zeros sem dados · deve propagar erro do supabase … |
 | `src/hooks/__tests__/useErrorLogs.test.ts` | 9 | etapa 250 — saneamento do termo de busca · virgula nao cria uma condicao extra · parenteses de mensagem de erro nao fecham o grupo · mantem termo comum intacto … |
@@ -3061,11 +3062,11 @@ _nenhum item encontrado_
 | `src/components/map/hooks/__tests__/useGoogleMapsLoader.test.ts` | 8 | useGoogleMapsLoader · reporta não configurado quando falta a chave do conector · respeita a chave injetada via env do conector · resolve imediatamente quando window.google já existe … |
 | `src/components/map/hooks/__tests__/useMapboxToken.test.ts` | 8 | useMapboxToken · retorna o token quando a edge function responde com sucesso · expõe mensagem de sessão expirada quando a edge recusa com 401 · tenta de novo (no máximo 2 vezes) quando o servidor falha com 5xx … |
 | `src/components/ui/__tests__/confirmar-descarte.test.tsx` | 8 | ConfirmarDescarte (UX-127) · mostra titulo, descricao e as duas saidas · descartar chama onDescartar uma vez · continuar editando pede para fechar o alerta sem descartar … |
+| `src/hooks/systemHealth.test.ts` | 8 | painel de saude nao mostra numero inventado (M-067) · uptime e conexoes fixas nao existem mais · a disponibilidade exibida vem da metrica real · latencia da funcao continua sendo medicao real … |
 | `src/hooks/useEvaluateDriver.test.ts` | 8 | assertEvaluation (A-032) · aceita o payload plano que a edge devolve · aceita o atalho de blacklist (riskScore 10, autoBlocked true) · recusa o envelope antigo inventado em vez de estourar TypeError … |
 | `src/hooks/useLalamoveStatus.test.ts` | 8 | buildLalamoveStatus · marca os dois canais conectados e usa o e-mail como usuário · não inventa usuário quando a UAPI não manda e-mail · canal rejeitado aparece desconectado … |
 | `src/hooks/useMetrics.test.ts` | 8 | autoApprovalRate (M-099) · nao fica negativa quando a fila tem mais linhas que motoristas · conta motorista distinto, nao linha da fila · fila vazia = 100% de auto-aprovacao … |
 | `src/hooks/__tests__/healthChecks.ociosidade.test.ts` | 8 | checkRealtime · canal aberto mas caído não conta como saudável · nenhum canal inscrito fica degradado · checkCache … |
-| `src/hooks/__tests__/healthChecks.probesCache.test.ts` | 8 | FE-093 - sonda de API externa com memoria · duas rodadas dentro de 5 min gastam uma unica chamada · passados 5 min a sonda e refeita · resultado ruim vale so 1 min, para a recuperacao aparecer no ciclo seguinte … |
 | `src/hooks/__tests__/useApprovalActions.test.tsx` | 8 | etapa 094: decisao da fila de aprovacao · aprovar so afeta a solicitacao ainda pendente · segunda decisao nao sobrescreve: fila ja decidida vira erro tratado · etapa 189: whitelist e blacklist sao reversiveis … |
 | `src/hooks/__tests__/useSLAMetrics.test.ts` | 8 | useSLAMetrics · etapa 248: conta motoristas distintos, nao linhas de rastreamento · consome a agregacao do banco em vez de baixar as linhas · devolve onTimeRate null quando nenhuma entrega e mensuravel … |
 | `src/lib/deliveryDuration.test.ts` | 8 | deliveryDurationMinutes · mede do horario agendado ate a entrega · devolve null quando falta um dos horarios · descarta horario invertido em vez de transformar em atraso (Math.abs) … |
@@ -3094,7 +3095,6 @@ _nenhum item encontrado_
 | `src/components/orders/orderDetail/__tests__/iconesVeiculo555.test.ts` | 7 | ícones de veículo do detalhe do pedido (item 555) · cobre os 14 serviceTypes do catálogo · mantém os valores legados que o banco grava · cai no carro quando o tipo é desconhecido ou vazio … |
 | `src/components/ui/__tests__/smart-breadcrumbs.links.test.tsx` | 7 | acoes rapidas da trilha de navegacao (UX-094) · acao rapida e link com href · tela de metricas tem como atalho a tela irma de mapa · acoes rapidas derivadas das rotas irmas (item 617) … |
 | `src/components/webhooks/__tests__/WebhookConfigPanel.test.tsx` | 7 | WebhookConfigPanel (item 697 / AI-5.4) · monta a URL do webhook do ambiente atual · mostra a URL ativa registrada na Lalamove · registra a URL pela acao set-webhook da edge … |
-| `src/hooks/systemHealth.test.ts` | 7 | painel de saude nao mostra numero inventado (M-067) · uptime e conexoes fixas nao existem mais · a disponibilidade exibida vem da metrica real · latencia da funcao continua sendo medicao real … |
 | `src/hooks/useSLOMetrics.test.ts` | 7 | latencyBudgetConsumed · saudavel com p95 abaixo do alvo NAO aparece com 0% livre (era o bug) · saudavel com folga real mostra orcamento livre · situacao saudavel deixa orcamento livre … |
 | `src/hooks/__tests__/useAuth.cache.test.tsx` | 7 | useAuth — troca de usuário limpa o cache · SIGNED_OUT limpa o cache mesmo sem clicar em Sair · login de OUTRO usuário não herda o cache do anterior · TOKEN_REFRESHED do mesmo usuário NÃO zera o cache … |
 | `src/hooks/__tests__/useContractVersionUsageMonthly.test.ts` | 7 | aggregateMonthly — consolidação da série mensal de versões · retorna vazio para entrada vazia · soma múltiplos contratos por mês e versão · ordena os meses cronologicamente (ascendente) … |
@@ -3150,6 +3150,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useVoltarComAtalho.test.ts` | 6 | ehAtalhoDeVoltar (item 607 / UX-031) · no Windows/Linux e Alt+Seta esquerda · no macOS e Cmd+Seta esquerda · nao sequestra Ctrl+Seta (troca de area de trabalho) nem outras teclas … |
 | `src/i18n/index.test.ts` | 6 | i18n - <html lang> acompanha o idioma (etapa 119) · reflete o idioma ativo no boot · acompanha cada troca de idioma · i18n - idioma sob demanda (etapa 96) … |
 | `src/lib/approach.test.ts` | 6 | validateApproachRadius · aceita vazio como padrao do sistema · aceita valor dentro da faixa · recusa negativo, zero, fora da faixa e decimal … |
+| `src/lib/external-data-config.test.ts` | 6 | external-data-config · libera o cadastro externo por padrão · respeita o desligamento explícito na chave nova · volta a liberar quando religado … |
 | `src/lib/postgrest.test.ts` | 6 | escape de filtro PostgREST (etapa 183 / QA-247) · entrega o valor entre aspas, que e o unico jeito de a virgula sobreviver · escapa a aspa e a barra invertida, que fecham o valor · nao mutila o termo: o valor continua reconhecivel na busca … |
 | `src/lib/urgency.test.tsx` | 6 | fila de aprovações — escala de urgência única · $minutos min → nível $nivel · limiares são exatamente 5, 15 e 30 minutos · $minutos min: contador e indicador concordam … |
 | `src/lib/userPreferences.test.ts` | 6 | preferencias do usuario no servidor (etapa 154) · descarta modo de tema invalido vindo do banco · mantem idioma suportado e ignora idioma desconhecido · preserva chave desconhecida, para outra tela nao perder o ajuste … |
@@ -3183,8 +3184,7 @@ _nenhum item encontrado_
 | `supabase/functions/sms-callback/convert.test.ts` | 6 | DLR entregue do Comtele vira status delivered · DLR entregue do Zenvia (codigo 400) vira status delivered · falha leva codigo de erro em vez de status vazio · status desconhecido e ignorado: webhook responde 2xx e o provedor nao reenvia … |
 | `supabase/functions/telemetry-csp-report/report.test.ts` | 6 | formato legado: extrai diretiva, host bloqueado e caminho · Reporting API: aceita lista e ignora outros tipos de relatório · payload inválido não gera violação nem exceção · documents e blocked sem host são normalizados sem vazar URL completa … |
 | `scripts/lib/service-worker-handlers.test.mjs` | 5 | item 80: SW nao mantem mais handler push nem a fila morta em Cache Storage · item 80: Background Sync acorda as abas abertas para o app drenar o IndexedDB · item 80: sync de outro tag nao acorda a aba · item 80: clique em notificacao local continua funcionando … |
-| `src/components/ErrorBoundary.rota.test.tsx` | 5 | Etapa 175 - ErrorBoundary por rota · mostra o cartao da rota, nao a tela cheia da app · sem scope mantem o fallback de tela cheia (boundary raiz) · a rota protegida por boundary volta a renderizar quando o erro e corrigido … |
-| … +242 linhas — lista completa em `context.json` | | |
+| … +243 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

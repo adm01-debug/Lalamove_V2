@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `30bf12a4a41f8347cd89392889fb8e5127d2c10f` (2026-12-21T10:32:53-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `b2454606a41ea24eefd6d75358d0c2a51b7c6fde` (2026-12-21T11:29:53-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1441), SQL (366), Markdown (157), JavaScript (153), JSON (54), YAML (15), Shell (10), Python (7)
+- linguagens: TypeScript (1443), SQL (366), Markdown (157), JavaScript (153), JSON (54), YAML (15), Shell (10), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2265 |
-| arquivos_codigo | 1592 |
-| linhas_codigo | 235511 |
+| arquivos_total | 2267 |
+| arquivos_codigo | 1594 |
+| linhas_codigo | 235610 |
 | rotas | 57 |
 | rotas_protegidas | 46 |
 | rotas_com_mfa | 17 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 106 |
 | migrations | 341 |
 | cron_jobs | 37 |
-| testes | 642 |
+| testes | 643 |
 | workflows | 10 |
 | scripts | 131 |
 | docs_md | 157 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (205), src/pages (129), src/hooks (4)
 - hooks: src/hooks (114), src/components (27), src/pages (4)
 - servicos_logica: src/lib (73), src/integrations (22), src/services (10)
-- testes: co-localizado (__tests__) (274), supabase/functions/<edge> (180), co-localizado (*.test) (73)
+- testes: co-localizado (__tests__) (274), supabase/functions/<edge> (181), co-localizado (*.test) (73)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (43), scripts/legacy (21), scripts/db-audit (20)
@@ -81,7 +81,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | components/notifications | 0 | 0 | 6 | 4 | 0 | 0 |
 | components/orders | 0 | 0 | 52 | 66 | 10 | 15 |
 | components/ui | 0 | 0 | 72 | 18 | 0 | 4 |
-| functions | 0 | 0 | 190 | 0 | 9 | 66 |
+| functions | 0 | 0 | 191 | 0 | 9 | 67 |
 | hooks | 0 | 0 | 117 | 290 | 22 | 58 |
 | hooks/advancedReports | 0 | 0 | 5 | 3 | 1 | 2 |
 | integrations/supabase | 0 | 0 | 21 | 0 | 0 | 0 |
@@ -217,7 +217,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `bitrix24-spa-sync` [Bitrix24] — tabelas: bitrix24_activities, bitrix24_spa_sync, bitrix24_stage_mappings, bitrix24_tokens, lalamove_orders, lalamove_stops, notification_messages; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `bitrix24-sync` [Bitrix24] — tabelas: bitrix24_activities, bitrix24_stage_mappings, bitrix24_sync, bitrix24_tokens, lalamove_orders; chamada por 1 arquivo(s) do front
 - `check-driver-alerts` [Notificações/Alertas] (verify_jwt=false) — tabelas: active_tracking, alert_configurations, alerts; chamada por 0 arquivo(s) do front
-- `check-external-api` — tabelas: -; chamada por 3 arquivo(s) do front
+- `check-external-api` — tabelas: ext_contatos, ext_empresas, vw_colaboradores; chamada por 3 arquivo(s) do front
 - `dp-sync` — tabelas: ext_cargos, ext_colaboradores, ext_departamentos; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `escalate-alerts` [Notificações/Alertas] (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `evaluate-driver` [Motoristas] (verify_jwt=false) — tabelas: alerts, driver_approval_queue, driver_evaluations, driver_incidents, drivers, lalamove_orders, rate_limit_logs, risk_rules; chamada por 3 arquivo(s) do front
@@ -329,13 +329,13 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15201 nós · 34634 arestas · 1008 comunidades · grafo do commit `30bf12a4`
-- comunidades maiores: lucide-react (227), cn (214), contract.ts (208), icones-lucide.tsx (197), vitest (173), @tanstack/react-query (144), send-notification/index.ts (141), ref_node_url (140), lalamove-api/index.ts (138), App.tsx (129), ref_node_fs (126), button.tsx (124)
+- 15208 nós · 34645 arestas · 1001 comunidades · grafo do commit `b2454606`
+- comunidades maiores: cn (249), lucide-react (210), icones-lucide.tsx (197), react (195), contract.ts (188), vitest (187), NewOrderDialog (163), @tanstack/react-query (156), EvaluationsPage.tsx (145), ref_node_fs (127), ref_node_url (125), button.tsx (119)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), internalLogger() (supabase/functions/job-worker/index.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (182)
-- inventario/estado/rotas.json (39)
+- inventario/estado/rotas.json (38)
 - supabase/functions/lalamove-api/index.ts (22)
 - supabase/migrations-ledger.txt (22)
 - src/components/layout/AppLayout.tsx (14)
@@ -343,7 +343,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - src/components/layout/Header.tsx (12)
 - src/components/layout/MobileBottomNav.tsx (12)
 - src/components/ui/smart-breadcrumbs.tsx (12)
-- docs/ci/MATRIZ_EDGE_TABELA.md (10)
+- docs/ci/MATRIZ_EDGE_TABELA.md (11)
 - src/components/layout/MobileSidebar.tsx (10)
 - src/routes/route-config.ts (10)
 - supabase/functions/lalamove-uapi/index.ts (10)
@@ -441,6 +441,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-21 `b245460` feat(saude): cadastros externos (Singu) substituem Bitrix24 no painel e no gate (#1663)
 - 2026-12-21 `30bf12a` feat(alertas): canal Zapp colaborador (DP) substitui tarefa Bitrix24 no despacho (#1662)
 - 2026-12-21 `05a55d8` feat(eventos): Lalamove publica corrida.status na malha ao mudar de estado (#1661)
 - 2026-12-20 `840caf9` feat(eventos): Lalamove recebe eventos da malha do ecossistema (#1658)
@@ -455,7 +456,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-19 `c1f6fe9` feat(zapp): envia localizacao, contato e escolha e le mensagem e saude no canal (itens 518/529/530/690/534) (#1649)
 - 2026-12-19 `37608f5` feat(zapp): header X-Api-Version enviado, aceito e travado no contrato (item 689) (#1588)
 - 2026-12-19 `d8276c0` ci(workflows): liga os guardas offline e o KPI semanal do Actions (item 870) (#1582)
-- 2026-12-19 `0e3a8be` ci(deno): contract-tests roda cada teste uma vez e no Deno 2 (item 875) (#1577)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "30bf12a4a41f8347cd89392889fb8e5127d2c10f",
+  "commit": "b2454606a41ea24eefd6d75358d0c2a51b7c6fde",
   "branch": "main",
-  "data_commit": "2026-12-21T10:32:53-03:00",
+  "data_commit": "2026-12-21T11:29:53-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "b245460",
+    "data": "2026-12-21",
+    "assunto": "feat(saude): cadastros externos (Singu) substituem Bitrix24 no painel e no gate (#1663)"
+   },
    {
     "sha": "30bf12a",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "6a495cf",
     "data": "2026-12-19",
     "assunto": "docs(item 32): fecha tombstones de migrations com evidencia local e do ledger (#1627)"
-   },
-   {
-    "sha": "c8bd428",
-    "data": "2026-12-19",
-    "assunto": "docs(cron): CRON_JOBS.md reflete os 28 jobs reais de producao (item 53) (#1626)"
    }
   ],
-  "arquivos_mudados_7d": 2300,
+  "arquivos_mudados_7d": 2304,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 142
+    "mudancas": 143
    },
    {
     "pasta": "src/components/map",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 87
+    "mudancas": 88
    },
    {
     "pasta": "supabase/functions/lalamove-api",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "inventario/estado/rotas.json",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "pasta": "src/integrations/supabase",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/layout/MobileSidebar.tsx",
@@ -270,6 +270,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "performance-budget.json",
     "mudancas": 7
    },
@@ -280,10 +284,6 @@
    {
     "arquivo": "supabase/functions/evaluate-driver/index.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 6
    },
    {
     "arquivo": "src/components/ui/back-button.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2265,
-  "arquivos_codigo": 1592,
-  "linhas_codigo": 235511,
+  "arquivos_total": 2267,
+  "arquivos_codigo": 1594,
+  "linhas_codigo": 235610,
   "rotas": 57,
   "rotas_protegidas": 46,
   "rotas_com_mfa": 17,
@@ -324,7 +324,7 @@
   "tabelas": 106,
   "migrations": 341,
   "cron_jobs": 37,
-  "testes": 642,
+  "testes": 643,
   "workflows": 10,
   "scripts": 131,
   "docs_md": 157
@@ -568,7 +568,7 @@
   },
   "src/hooks": {
    "arquivos": 219,
-   "linhas": 30087
+   "linhas": 30099
   },
   "src/i18n": {
    "arquivos": 2,
@@ -580,7 +580,7 @@
   },
   "src/lib": {
    "arquivos": 136,
-   "linhas": 11008
+   "linhas": 11023
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -611,8 +611,8 @@
    "linhas": 816
   },
   "supabase/functions": {
-   "arquivos": 372,
-   "linhas": 61970
+   "arquivos": 374,
+   "linhas": 62042
   },
   "tailwind.config.ts": {
    "arquivos": 1,

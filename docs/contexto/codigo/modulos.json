@@ -1914,9 +1914,9 @@
   },
   {
    "modulo": "functions",
-   "arquivos": 190,
-   "testes": 182,
-   "linhas": 38832,
+   "arquivos": 191,
+   "testes": 183,
+   "linhas": 38874,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -1998,6 +1998,7 @@
     "user_passkeys",
     "user_roles",
     "vw_cadastros_externos",
+    "vw_colaboradores",
     "web_vitals",
     "webauthn_challenges",
     "webhook_events"
@@ -2177,6 +2178,7 @@
      "user_passkeys",
      "user_roles",
      "vw_cadastros_externos",
+     "vw_colaboradores",
      "web_vitals",
      "webauthn_challenges",
      "webhook_events"
@@ -3336,7 +3338,7 @@
    "modulo": "lib",
    "arquivos": 74,
    "testes": 27,
-   "linhas": 6123,
+   "linhas": 6125,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],

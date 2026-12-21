@@ -5023,6 +5023,7 @@
    "criada_em": "20261214090000_espelho_cadastros_singu.sql",
    "usada_no_front": 0,
    "usada_em_edges": [
+    "check-external-api",
     "singu-sync"
    ],
    "triggers": [],
@@ -5201,6 +5202,7 @@
    "criada_em": "20261214090000_espelho_cadastros_singu.sql",
    "usada_no_front": 0,
    "usada_em_edges": [
+    "check-external-api",
     "singu-sync"
    ],
    "triggers": [],

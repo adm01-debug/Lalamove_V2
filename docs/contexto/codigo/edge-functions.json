@@ -410,20 +410,23 @@
    "nome": "check-external-api",
    "servico": null,
    "entrada": "supabase/functions/check-external-api/index.ts",
-   "arquivos": 3,
-   "linhas": 420,
+   "arquivos": 4,
+   "linhas": 462,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "assina_hmac": false,
    "usa_service_role": true,
-   "tabelas": [],
+   "tabelas": [
+    "ext_contatos",
+    "ext_empresas",
+    "vw_colaboradores"
+   ],
    "rpcs": [
     "geo_usage_increment"
    ],
    "env": [
-    "BITRIX24_WEBHOOK_URL",
     "EVOLUTION_API_KEY",
     "EVOLUTION_API_URL",
     "GOOGLE_MAPS_SERVER_KEY",
@@ -453,7 +456,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "dp-sync",

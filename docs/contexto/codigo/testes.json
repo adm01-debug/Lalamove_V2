@@ -14,11 +14,11 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 642,
+ "total": 643,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
-  "edge (deno)": 177,
+  "edge (deno)": 178,
   "guard (node --test)": 48,
   "unit (vitest)": 359
  },
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 180
+   "arquivos": 181
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2212,11 +2212,11 @@
   {
    "arquivo": "src/hooks/__tests__/healthChecks.probesCache.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 93,
+   "linhas": 99,
    "testa": [
     "src/hooks/healthChecks.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/normalizeStoppedPair.test.ts",
@@ -2961,9 +2961,9 @@
   {
    "arquivo": "src/hooks/systemHealth.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 41,
+   "linhas": 47,
    "testa": [],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/useAnalyticsData.test.ts",
@@ -3427,15 +3427,6 @@
    "casos": 4
   },
   {
-   "arquivo": "src/lib/bitrix-config.test.ts",
-   "tipo": "unit (vitest)",
-   "linhas": 23,
-   "testa": [
-    "src/lib/bitrix-config.ts"
-   ],
-   "casos": 3
-  },
-  {
    "arquivo": "src/lib/deliveryDuration.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 42,
@@ -3452,6 +3443,15 @@
     "src/lib/edge-error.ts"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "src/lib/external-data-config.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 36,
+   "testa": [
+    "src/lib/external-data-config.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/lib/format.test.ts",
@@ -4873,6 +4873,15 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/check-external-api/espelhos.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 30,
+   "testa": [
+    "supabase/functions/check-external-api/espelhos.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/escalate-alerts/mensagem.test.ts",
    "tipo": "edge (deno)",
    "linhas": 66,
@@ -6090,13 +6099,13 @@
   "src/lib/approach.ts": 2,
   "src/lib/atalhosFila.ts": 1,
   "src/lib/authRedirect.ts": 1,
-  "src/lib/bitrix-config.ts": 1,
   "src/lib/cep.ts": 1,
   "src/lib/deliveryDuration.ts": 1,
   "src/lib/driverFiltersUrl.ts": 1,
   "src/lib/edge-error.ts": 1,
   "src/lib/exportExcel.ts": 1,
   "src/lib/exportUtils.ts": 1,
+  "src/lib/external-data-config.ts": 1,
   "src/lib/filaAprovacoes.ts": 1,
   "src/lib/fontes.ts": 1,
   "src/lib/format.ts": 1,
@@ -6281,6 +6290,7 @@
   "supabase/functions/check-driver-alerts/index.ts": 1,
   "supabase/functions/check-external-api/cache.ts": 1,
   "supabase/functions/check-external-api/classify.ts": 1,
+  "supabase/functions/check-external-api/espelhos.ts": 1,
   "supabase/functions/escalate-alerts/mensagem.ts": 1,
   "supabase/functions/evaluate-driver/condicao.ts": 1,
   "supabase/functions/evaluate-driver/fila.ts": 1,
