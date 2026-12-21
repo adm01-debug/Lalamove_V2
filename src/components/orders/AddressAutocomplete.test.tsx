@@ -14,8 +14,8 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
-const bitrixConfig = vi.hoisted(() => ({ on: false }));
-vi.mock('@/lib/bitrix-config', () => ({ isBitrixConfigured: () => bitrixConfig.on }));
+const externalDataConfig = vi.hoisted(() => ({ on: false }));
+vi.mock('@/lib/external-data-config', () => ({ isExternalDataEnabled: () => externalDataConfig.on }));
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), warning: vi.fn(), success: vi.fn() } }));
 
@@ -301,7 +301,7 @@ describe('AddressAutocomplete — endereco ja conhecido (etapa 231)', () => {
 
   it('escolher no CRM emite o endereco mesmo sem coordenada', async () => {
     // A busca de CRM so roda com o Bitrix configurado.
-    bitrixConfig.on = true;
+    externalDataConfig.on = true;
     noOrders();
     invokeMock.mockResolvedValue({
       data: {
@@ -333,6 +333,6 @@ describe('AddressAutocomplete — endereco ja conhecido (etapa 231)', () => {
         location: null,
       }),
     );
-    bitrixConfig.on = false;
+    externalDataConfig.on = false;
   });
 });

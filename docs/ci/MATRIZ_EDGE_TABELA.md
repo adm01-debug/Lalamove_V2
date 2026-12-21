@@ -17,7 +17,7 @@
 | `bitrix24-spa-sync` | `bitrix24_activities`, `bitrix24_spa_sync`, `bitrix24_stage_mappings`, `bitrix24_tokens`, `lalamove_orders`, `lalamove_stops`, `notification_messages` | — | — | — |
 | `bitrix24-sync` | `bitrix24_activities`, `bitrix24_stage_mappings`, `bitrix24_sync`, `bitrix24_tokens`, `lalamove_orders` | — | — | — |
 | `check-driver-alerts` | `active_tracking`, `alert_configurations`, `alerts` | — | — | — |
-| `check-external-api` | — | `geo_usage_increment` | — | — |
+| `check-external-api` | `ext_contatos`, `ext_empresas`, `vw_colaboradores` | `geo_usage_increment` | — | — |
 | `dp-sync` | `ext_cargos`, `ext_colaboradores`, `ext_departamentos` | — | — | — |
 | `escalate-alerts` | — | `get_pending_escalations` | — | — |
 | `evaluate-driver` | `alerts`, `driver_approval_queue`, `driver_evaluations`, `driver_incidents`, `drivers`, `lalamove_orders`, `rate_limit_logs`, `risk_rules` | — | — | — |
@@ -75,9 +75,9 @@
 | `drivers` | `evaluate-driver`, `lalamove-api`, `lalamove-webhook`, `route-analyzer`, `send-notification`, `zapp-callback` |
 | `ext_cargos` | `dp-sync` |
 | `ext_colaboradores` | `dp-sync` |
-| `ext_contatos` | `singu-sync` |
+| `ext_contatos` | `check-external-api`, `singu-sync` |
 | `ext_departamentos` | `dp-sync` |
-| `ext_empresas` | `singu-sync` |
+| `ext_empresas` | `check-external-api`, `singu-sync` |
 | `ext_fornecedores` | `singu-sync` |
 | `ext_transportadoras` | `singu-sync` |
 | `feature_flags` | `lalamove-webhook` |
@@ -115,6 +115,7 @@
 | `user_passkeys` | `passkey-login`, `passkey-register` |
 | `user_roles` | `geo-admin`, `route-analyzer`, `simulate-driver-movement` |
 | `vw_cadastros_externos` | `external-companies` |
+| `vw_colaboradores` | `check-external-api` |
 | `web_vitals` | `web-vitals` |
 | `webauthn_challenges` | `passkey-login`, `passkey-register` |
 | `webhook_events` | `lalamove-token-refresh`, `lalamove-webhook` |

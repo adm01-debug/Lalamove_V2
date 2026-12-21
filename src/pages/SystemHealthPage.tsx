@@ -260,10 +260,10 @@ export function SystemHealthPage() {
           )}
 
           {renderComponentCard(
-            'Bitrix24',
-            health.externalAPIs.bitrix24,
-            <img src="/bitrix24-icon.svg" width={20} height={20} loading="lazy" decoding="async" className="w-5 h-5" alt="Bitrix24" />,
-            'CRM Integration'
+            'Cadastros Externos',
+            health.externalAPIs.cadastrosExternos,
+            <Database aria-hidden="true" className="w-5 h-5 text-primary" />,
+            'Espelho Singu (empresas, contatos, colaboradores)'
           )}
 
           {renderComponentCard(
