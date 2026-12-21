@@ -31,6 +31,8 @@ function makeConfig(over: Partial<AlertConfiguration> = {}): AlertConfiguration 
     notify_n8n_webhook: false,
     notify_zapp_group: false,
     zapp_group_jids: [],
+    notify_zapp_message: false,
+    zapp_recipients: null,
     whatsapp_numbers: null,
     email_addresses: null,
     slack_channels: null,
@@ -263,5 +265,76 @@ describe('AlertConfigCard — escalonamento (etapa 237)', () => {
     expect(screen.getAllByText('SMS').length).toBeGreaterThan(0);
     fireEvent.click(screen.getByText(/Ver destinatários configurados/i));
     expect(screen.getByText('5541999998888')).toBeTruthy();
+  });
+});
+
+describe('AlertConfigCard — canal Zapp colaborador (DP)', () => {
+  beforeEach(() => mockMutate.mockReset());
+
+  function abrirEdicao() {
+    fireEvent.click(screen.getByLabelText('Editar configuração'));
+  }
+  function campoZapp(): HTMLInputElement {
+    return screen.getAllByPlaceholderText(/maria@/)[0] as HTMLInputElement;
+  }
+
+  it('liga o canal Zapp (colaborador), que existia no banco sem entrada na tela', () => {
+    render(<AlertConfigCard config={makeConfig({ notify_zapp_message: false })} index={0} />);
+
+    const rotulo = screen.getByText('Zapp (colaborador)');
+    const chip = rotulo.closest('.rounded-xl') as HTMLElement;
+    expect(chip).toBeTruthy();
+    fireEvent.click(chip.querySelector('[role="switch"]') as HTMLElement);
+
+    expect(mockMutate).toHaveBeenCalledWith({
+      id: 'cfg-1',
+      updates: { notify_zapp_message: true },
+    });
+  });
+
+  it('salva telefone normalizado, e-mail em minúsculas e grupo, e ignora inválido', () => {
+    render(<AlertConfigCard config={makeConfig()} index={0} />);
+    abrirEdicao();
+    fireEvent.change(campoZapp(), {
+      target: {
+        value: '(41) 99999-8888, Maria@Promo.com.br, 120363000000000000@g.us, 1234, a@b',
+      },
+    });
+    fireEvent.click(screen.getByText('Salvar'));
+
+    const [payload] = mockMutate.mock.calls[0];
+    expect(payload.updates.zapp_recipients).toEqual([
+      '+5541999998888',
+      'maria@promo.com.br',
+      '120363000000000000@g.us',
+    ]);
+  });
+
+  it('reabre o formulário com os destinatários já configurados do canal', () => {
+    render(
+      <AlertConfigCard
+        config={makeConfig({
+          notify_zapp_message: true,
+          zapp_recipients: ['maria@promo.com.br', '+5541999998888'],
+        })}
+        index={0}
+      />,
+    );
+    abrirEdicao();
+    expect(campoZapp().value).toBe('maria@promo.com.br, +5541999998888');
+  });
+
+  it('mostra os destinatários do canal na lista de destinatários configurados', () => {
+    render(
+      <AlertConfigCard
+        config={makeConfig({
+          notify_zapp_message: true,
+          zapp_recipients: ['maria@promo.com.br'],
+        })}
+        index={0}
+      />,
+    );
+    fireEvent.click(screen.getByText(/Ver destinatários configurados/i));
+    expect(screen.getByText('maria@promo.com.br')).toBeTruthy();
   });
 });
