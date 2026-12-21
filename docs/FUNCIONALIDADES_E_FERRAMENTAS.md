@@ -74,7 +74,7 @@
 - Filtros por status, data, motorista
 - Detalhes do pedido em modal
 - Histórico de status
-- Integração com Bitrix24
+- Timeline interna de status (substitui o card do Bitrix24)
 
 ### 3. Motoristas (`/drivers`)
 **Arquivo:** `src/pages/DriversPage.tsx`
@@ -137,7 +137,7 @@
 ### 11. Configuração de Alertas (`/alert-configurations`)
 **Arquivo:** `src/pages/AlertConfigurationsPage.tsx`
 - Configuração de regras de alerta
-- Canais: Email, SMS, WhatsApp, Slack, Bitrix24, N8N Webhook
+- Canais: Email, SMS, WhatsApp, Slack, Zapp (grupos), N8N Webhook
 - Templates de mensagem
 - Intervalo mínimo entre alertas
 - Condições personalizadas
@@ -479,7 +479,7 @@ para os envios antigos.
 | Serviço | Uso | Autenticação |
 |---------|-----|--------------|
 | **Lalamove API** | API de entregas | HMAC-SHA256 |
-| **Bitrix24** | CRM e gestão de deals | OAuth2 |
+| ~~Bitrix24~~ | CRM — **desligado** (migrations `20261221153101`/`20261221150000`; dados arquivados em `bitrix24_legado_*`) | — |
 | **Mapbox** | Mapas e geocoding | API Key |
 | **WhatsApp (Evolution API)** | Notificações | API Key |
 | **Slack** | Notificações | Webhook URL |
@@ -601,10 +601,8 @@ para os envios antigos.
 | `alert_configurations` | Configurações de alerta |
 | `risk_rules` | Regras de risco |
 | `webhook_events` | Eventos de webhook |
-| `bitrix24_sync` | Sync com Bitrix24 |
-| `bitrix24_tokens` | Tokens OAuth |
-| `bitrix24_activities` | Atividades Bitrix24 |
-| `bitrix24_stage_mappings` | Mapeamento de estágios |
+| `bitrix24_legado_arquivado` | Arquivo das tabelas `bitrix24_*` desligadas (somente leitura) |
+| `bitrix24_legado_tokens` | Tokens OAuth do Bitrix24 revogados (acesso só service_role) |
 
 ### Enums
 | Enum | Valores |
@@ -630,7 +628,6 @@ para os envios antigos.
 | **Autenticação** | Supabase Auth |
 | **RLS (Row Level Security)** | Todas as tabelas |
 | **HMAC Webhook Validation** | Lalamove webhooks |
-| **OAuth2** | Bitrix24 integration |
 | **Secrets Management** | Supabase Secrets |
 | **Rate Limiting** | 100 req/min webhooks |
 | **IP Whitelist** | Lalamove AWS IPs |
@@ -705,7 +702,6 @@ para os envios antigos.
 
 ### Integrações
 - Lalamove API
-- Bitrix24 CRM
 - Mapbox
 - WhatsApp (Evolution API)
 - Slack
