@@ -33,9 +33,6 @@ export interface AlertConfiguration {
   // Canal Zapp (grupos de trabalho da Promo): o aviso a colaborador sai pelo
   // Zapp Web V2.
   notify_zapp_group: boolean;
-  notify_zapp_group: boolean;
-  // Canal Zapp por contato direto (telefone): substituto da tarefa no Bitrix24.
-  notify_zapp_message: boolean;
   whatsapp_numbers: string[] | null;
   email_addresses: string[] | null;
   slack_channels: string[] | null;

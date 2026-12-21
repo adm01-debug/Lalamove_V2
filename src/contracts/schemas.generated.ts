@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 993d1e6ee7481a59f8e9a943d5c8e29366caab32d7fcfbcac83f38b8463c6678)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 bbab315c79c3aebe99995800d10768b98a7b300ed613d5a02e4286ad5f2f96c4)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -585,8 +585,8 @@ const llmWhV2 = llmWhV1;
 // desconhecido — index.ts:1078) tem de continuar sendo `throw` DENTRO de processJob, que grava
 // error_message e termina em FAILED após max_attempts.
 // Os 12 tipos aceitos ficam no CHECK job_queue_type_check (20261122130100_geo_foundation.sql:270-272)
-// e no switch de index.ts:1027-1079: webhook, notification, evaluation, bitrix_sync, email, whatsapp,
-// slack, lalamove_sync, pod_fetch, geo_backfill, route_plan, eta_refresh.
+// e no switch de index.ts:1027-1079: webhook, notification, evaluation, email, whatsapp,
+// slack, lalamove_sync, pod_fetch, geo_backfill, route_plan, eta_refresh, message_fallback.
 
 // `job_queue.payload` é jsonb NOT NULL sem checagem de tipo (20261122120200:20); o handler só exige
 // a chave presente (index.ts:1158). Qualquer valor JSON é aceito: um payload absurdo falha dentro de
