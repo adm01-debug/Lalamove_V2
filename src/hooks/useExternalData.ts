@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { isBitrixConfigured } from '@/lib/bitrix-config';
+import { isExternalDataEnabled } from '@/lib/external-data-config';
 import { parseEdgeError, formatEdgeError } from '@/lib/edge-error';
 
 export type ExternalTable =
@@ -61,7 +61,7 @@ export function useExternalList(table: ExternalTable, search?: string, page = 1,
       return data as { data: ExternalRecord[]; count: number; table: string };
     },
     staleTime: 60_000,
-    enabled: isBitrixConfigured(),
+    enabled: isExternalDataEnabled(),
     retry: false,
   });
 }
@@ -76,7 +76,7 @@ export function useExternalRecord(table: ExternalTable, id: string | null) {
       if (error) await edgeThrow(error);
       return data as { data: ExternalRecord };
     },
-    enabled: !!id && isBitrixConfigured(),
+    enabled: !!id && isExternalDataEnabled(),
     retry: false,
   });
 }
@@ -91,7 +91,7 @@ export function useAddressSearch(search: string, enabled = true) {
       if (error) await edgeThrow(error);
       return data as { results: AddressSearchResult[] };
     },
-    enabled: enabled && search.length >= 2 && isBitrixConfigured(),
+    enabled: enabled && search.length >= 2 && isExternalDataEnabled(),
     staleTime: 30_000,
     retry: false,
   });
@@ -108,7 +108,7 @@ export function useExternalStats() {
       return data as { counts: Record<string, number>; unavailable?: ExternalTable[] };
     },
     staleTime: 5 * 60_000,
-    enabled: isBitrixConfigured(),
+    enabled: isExternalDataEnabled(),
     retry: false,
   });
 }

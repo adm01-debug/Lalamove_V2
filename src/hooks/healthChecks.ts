@@ -12,7 +12,7 @@ export interface ComponentHealth {
 
 export interface ExternalAPIHealth {
   lalamove: ComponentHealth;
-  bitrix24: ComponentHealth;
+  cadastrosExternos: ComponentHealth;
   evolutionApi: ComponentHealth;
   mapbox: ComponentHealth;
 }
@@ -193,7 +193,7 @@ async function checkExternalAPI(service: string): Promise<ComponentHealth> {
 }
 
 export const checkLalamoveAPI = () => checkExternalAPI('lalamove');
-export const checkBitrix24API = () => checkExternalAPI('bitrix24');
+export const checkCadastrosExternosAPI = () => checkExternalAPI('cadastros-externos');
 export const checkEvolutionAPI = () => checkExternalAPI('evolution');
 export const checkMapboxAPI = () => checkExternalAPI('mapbox');
 
@@ -201,7 +201,7 @@ export function getOverallStatus(health: Omit<SystemHealth, 'overall'>): HealthS
   const statuses: HealthStatus[] = [
     health.frontend.status, health.database.status, health.edgeFunctions.status,
     health.realtime.status, health.cache.status, health.queue.status,
-    health.externalAPIs.lalamove.status, health.externalAPIs.bitrix24.status,
+    health.externalAPIs.lalamove.status, health.externalAPIs.cadastrosExternos.status,
     health.externalAPIs.evolutionApi.status, health.externalAPIs.mapbox.status,
   ];
   if (health.database.status === 'down' || health.edgeFunctions.status === 'down') return 'down';
