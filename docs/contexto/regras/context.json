@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f85f35790450e413181d803269941afe851c7f97",
+  "sha": "d223d260c32775cd3299478d1f980a0a0d4f1556",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-22 13:19 UTC",
-  "files_total": 2211,
-  "code_files": 1937,
-  "code_lines": 268488
+  "generated_at": "2026-12-22 19:05 UTC",
+  "files_total": 2215,
+  "code_files": 1940,
+  "code_lines": 268613
  },
  "version": "1.3.2",
- "facts_hash": "0e9194067fb9f827",
+ "facts_hash": "8b456c6808a1d973",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -17,7 +17,7 @@
   ],
   "deps": {
    "@radix-ui/react-dialog": {
-    "version": "^1.3.4",
+    "version": "1.3.4",
     "role": "Radix UI / shadcn",
     "in": "package.json"
    },
@@ -226,9 +226,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 919,
+   ".ts": 920,
    ".tsx": 498,
-   ".sql": 367,
+   ".sql": 369,
    ".mjs": 144,
    ".js": 8,
    ".py": 7,
@@ -28901,6 +28901,20 @@
    ]
   },
   {
+   "module": "docs",
+   "files": 2,
+   "lines": 98,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "docs/resgate-bd-docker/3f2a4525c1d5.sql",
+    "docs/resgate-bd-docker/62d557b0a66a.sql"
+   ]
+  },
+  {
    "module": "e2e",
    "files": 40,
    "lines": 3896,
@@ -29779,8 +29793,8 @@
   },
   {
    "module": "src/lib",
-   "files": 134,
-   "lines": 10971,
+   "files": 135,
+   "lines": 10998,
    "tables": [
     "active_tracking"
    ],
@@ -29832,7 +29846,7 @@
     "atalhosFila.ts: UX-133: atalhos da fila de aprovacao. A ajuda de teclado (KeyboardShortcutsHelp) prometia `a`, `x`, `j` e `k` na categoria \"Aprovacoes\" e nenhum handler os tratava. A decisao de qual acao a tecla significa fica aqui, para o teste nao precisar montar a pagina inteira.",
     "authRedirect.ts: Destino após o login a partir de `location.state.from`. Só caminho interno: `//host` e `/\\host` são protocol-relative e levariam o usuário para fora do app. Item 511 (etapa 162): o `location` do react-router separa `search` e `hash` do `pathname`; preservar os três é o que mantém um deep-link canôni …",
     "cep.ts: Utilidades para CEP brasileiro: - Validação de formato (8 dígitos, não sequencial) - Máscara automática (00000-000) - Consulta ViaCEP com timeout e normalização de endereço",
-    "deliveryDuration.ts: Duracao de entrega em minutos, fonte unica dos quatro paineis que mostram \"tempo medio de entrega\" (Analytics, Relatorios, SLA e Metricas). Antes cada tela tinha a sua regra: o Analytics somava apenas pedidos com os dois horarios mas dividia por TODOS os concluidos (media puxada para baixo) e usava …"
+    "dedupeRadix.test.ts: Regressao do budget de bundle (22/12/2026): `@radix-ui/react-alert-dialog` 1.2.1 fixa `@radix-ui/react-dialog` 1.3.1, enquanto o topo pede ^1.3.4. Eram duas copias do dialog no bundle (2,7 KB gzip no chunk react-vendor, que reprovava toda PR com 452,9 KB). O `overrides` do package.json forca o alert …"
    ],
    "deps": [
     "@date-fns/tz",
@@ -29869,6 +29883,7 @@
     "src/lib/atalhosFila.ts",
     "src/lib/authRedirect.ts",
     "src/lib/cep.ts",
+    "src/lib/dedupeRadix.test.ts",
     "src/lib/deliveryDuration.test.ts",
     "src/lib/deliveryDuration.ts",
     "src/lib/driverFiltersUrl.ts",
@@ -29939,8 +29954,7 @@
     "src/lib/roles.ts",
     "src/lib/shortcuts.ts",
     "src/lib/statusPalette.ts",
-    "src/lib/toastErroComRetry.test.ts",
-    "src/lib/toastErroComRetry.ts"
+    "src/lib/toastErroComRetry.test.ts"
    ]
   },
   {
@@ -59163,6 +59177,18 @@
    {
     "file": "src/lib/approach.test.ts",
     "name": "aceita valor dentro da faixa e recusa o resto"
+   },
+   {
+    "file": "src/lib/dedupeRadix.test.ts",
+    "name": "radix sem copia aninhada do dialog"
+   },
+   {
+    "file": "src/lib/dedupeRadix.test.ts",
+    "name": "nao existe node_modules/@radix-ui/react-alert-dialog/node_modules/@radix-ui/react-dialog"
+   },
+   {
+    "file": "src/lib/dedupeRadix.test.ts",
+    "name": "o lock nao declara versao duplicada do react-dialog"
    },
    {
     "file": "src/lib/deliveryDuration.test.ts",
@@ -88605,6 +88631,14 @@
     "// em 51% enquanto quase metade de `src/` nao tinha cobertura."
    ]
   },
+  "docs/resgate-bd-docker/3f2a4525c1d5.sql": {
+   "path": "docs/resgate-bd-docker/3f2a4525c1d5.sql",
+   "lines": 61
+  },
+  "docs/resgate-bd-docker/62d557b0a66a.sql": {
+   "path": "docs/resgate-bd-docker/62d557b0a66a.sql",
+   "lines": 37
+  },
   "e2e/a11y.e2e.ts": {
    "path": "e2e/a11y.e2e.ts",
    "lines": 93,
@@ -108835,6 +108869,17 @@
    ],
    "temporal": [
     "const timeout = setTimeout(() => controller.abort(), 4000);"
+   ]
+  },
+  "src/lib/dedupeRadix.test.ts": {
+   "path": "src/lib/dedupeRadix.test.ts",
+   "lines": 27,
+   "is_test": true,
+   "doc": "Regressao do budget de bundle (22/12/2026): `@radix-ui/react-alert-dialog` 1.2.1 fixa `@radix-ui/react-dialog` 1.3.1, enquanto o topo pede ^1.3.4. Eram duas copias do dialog no bundle (2,7 KB gzip no chunk react-vendor, que reprovava toda PR com 452,9 KB). O `overrides` do package.json forca o alert …",
+   "tests": [
+    "radix sem copia aninhada do dialog",
+    "nao existe node_modules/@radix-ui/react-alert-dialog/node_modules/@radix-ui/react-dialog",
+    "o lock nao declara versao duplicada do react-dialog"
    ]
   },
   "src/lib/deliveryDuration.test.ts": {
@@ -129145,10 +129190,44 @@
   }
  },
  "git": {
-  "sha": "f85f35790450e413181d803269941afe851c7f97",
+  "sha": "d223d260c32775cd3299478d1f980a0a0d4f1556",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "d223d26",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(build): remove copia duplicada do radix dialog no bundle (#1684)",
+    "files": [
+     "package-lock.json",
+     "package.json",
+     "performance-budget.json",
+     "src/lib/dedupeRadix.test.ts"
+    ]
+   },
+   {
+    "sha": "8dcf11a",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(inventario): regenera retrato do sistema (35 edges, sem Bitrix) e sobe timeout da consulta (#1678)",
+    "files": [
+     "inventario/estado/banco.json",
+     "inventario/estado/edges.json",
+     "scripts/inventario/gerar-banco.mjs"
+    ]
+   },
+   {
+    "sha": "bf28c15",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1672)",
+    "files": [
+     "docs/resgate-bd-docker/3f2a4525c1d5.sql",
+     "docs/resgate-bd-docker/62d557b0a66a.sql",
+     "docs/resgate-bd-docker/README.md"
+    ]
+   },
    {
     "sha": "f85f357",
     "date": "2026-12-22",
@@ -129597,314 +129676,19 @@
     "files": [
      "e2e/new-order-autocomplete.e2e.ts"
     ]
-   },
-   {
-    "sha": "ff322b5",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "fix(edge): usa WebCrypto nativo no webhook em vez do std/crypto com wasm (#1653)",
-    "files": [
-     "supabase/functions/lalamove-webhook/replay.ts"
-    ]
-   },
-   {
-    "sha": "00f6208",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): marca icone decorativo do lucide com aria-hidden (item 218) (#1650)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "performance-budget.json",
-     "src/__tests__/a11y-estatica.test.ts",
-     "src/components/CommandPaletteEnhanced.tsx",
-     "src/components/ErrorBoundary.tsx",
-     "src/components/RouteLoadingGuard.tsx",
-     "src/components/admin/telemetry/ContractVersionMonthlyTrend.tsx",
-     "src/components/admin/telemetry/ContractVersionUsagePanel.tsx",
-     "src/components/alerts/AlertsDetailDialog.tsx",
-     "src/components/alerts/AlertsHeader.tsx",
-     "src/components/alerts/PredictiveAlerts.tsx",
-     "src/components/alerts/alertsAdvanced/AlertGroupHeader.tsx",
-     "src/components/alerts/alertsAdvanced/AlertListItem.tsx",
-     "src/components/alerts/alertsAdvanced/AlertsToolbar.tsx",
-     "src/components/alerts/alertsAdvanced/BulkActionsBar.tsx",
-     "src/components/approvals/SwipeableApprovalCard.tsx",
-     "src/components/approvals/UrgencyIndicator.tsx",
-     "src/components/approvals/WaitingTimeCounter.tsx",
-     "src/components/auth/MFAEnroll.tsx",
-     "src/components/auth/MFASettings.tsx",
-     "src/components/auth/MFAVerify.tsx",
-     "src/components/auth/PasskeyLoginButton.tsx",
-     "src/components/auth/PasskeySettings.tsx",
-     "src/components/auth/PasswordStrengthIndicator.tsx",
-     "src/components/auth/PermissionGate.tsx",
-     "src/components/auth/ProtectedRoute.tsx",
-     "src/components/contacts/ImportContactsDialog.tsx",
-     "src/components/dashboard/AIRouteChatbot.tsx",
-     "src/components/dashboard/AlertsPanel.tsx",
-     "src/components/dashboard/ApprovalQueue.tsx",
-     "src/components/dashboard/BatchActionsToolbar.tsx",
-     "src/components/dashboard/DashboardHeroSection.tsx",
-     "src/components/dashboard/DashboardQuickActions.tsx",
-     "src/components/dashboard/LiveMapPlaceholder.tsx",
-     "src/components/dashboard/MetricCard.tsx",
-     "src/components/dashboard/OrdersTable.tsx",
-     "src/components/dashboard/UAPIStatusCards.tsx",
-     "src/components/dashboard/ordersTable/OrderCard.tsx",
-     "src/components/dashboard/ordersTable/OrderPreviewCard.tsx",
-     "src/components/dashboard/ordersTable/OrdersTableDesktop.tsx",
-     "src/components/drivers/AdvancedFilters.tsx",
-     "src/components/drivers/BulkActions.tsx",
-     "src/components/drivers/DriverProfileModal.tsx",
-     "src/components/drivers/DriverProfileTabs.tsx",
-     "src/components/lalamove/UapiCouponsPanel.tsx",
-     "src/components/lalamove/UapiFleetPanel.tsx",
-     "src/components/lalamove/UapiImportHistoricoCard.tsx",
-     "src/components/lalamove/UapiOrderHistoryPanel.tsx",
-     "src/components/lalamove/UapiSessionRequired.tsx",
-     "src/components/lalamove/UapiSnapshotBadge.tsx",
-     "src/components/lalamove/UapiStatementPanel.tsx",
-     "src/components/lalamove/UapiTokenPairForm.tsx",
-     "src/components/layout/AppLayout.tsx",
-     "src/components/layout/Header.tsx",
-     "src/components/layout/HeaderNotifications.tsx",
-     "src/components/layout/HeaderSearch.tsx",
-     "src/components/layout/HeaderUser.tsx",
-     "src/components/layout/MobileBottomNav.tsx",
-     "src/components/layout/MobileSidebar.tsx",
-     "src/components/layout/Sidebar.tsx",
-     "src/components/map/GeoHeatmap.tsx",
-     "src/components/map/Google3DCanvas.tsx",
-     "src/components/map/GoogleMapsCanvas.tsx",
-     "src/components/map/MapHUD.tsx",
-     "src/components/map/MapHistoryPanel.tsx",
-     "src/components/map/MapProviderSelector.tsx",
-     "src/components/map/MapSearchPanel.tsx",
-     "src/components/map/MapSettingsPanel.tsx",
-     "src/components/map/liveMap/LiveMapControlBar.tsx",
-     "src/components/map/liveMap/LiveMapLoadingOverlay.tsx",
-     "src/components/map/liveMap/LiveMapMetricsHud.tsx",
-     "src/components/map/liveMap/LiveMapOverlays.tsx",
-     "src/components/map/liveMap/LiveMapRasterWarning.tsx",
-     "src/components/notifications/NotificationPreferences.tsx",
-     "src/components/notifications/PushNotificationSettings.tsx",
-     "src/components/notifications/SoundSettingsPanel.tsx",
-     "src/components/orders/AddressAutocomplete.tsx",
-     "src/components/orders/CepQuickFill.tsx",
-     "src/components/orders/FetchOrderDialog.tsx",
-     "src/components/orders/ImportCSVDialog.tsx",
-     "src/components/orders/NewOrderDialog.tsx",
-     "src/components/orders/OrderGeoEvents.tsx",
-     "src/components/orders/StatusTimeline.tsx",
-     "src/components/orders/newOrder/CargoSection.tsx",
-     "src/components/orders/newOrder/GuardianSection.tsx",
-     "src/components/orders/newOrder/NewOrderFormView.tsx",
-     "src/components/orders/newOrder/QuotedStep.tsx",
-     "src/components/orders/newOrder/RecipientSection.tsx",
-     "src/components/orders/newOrder/RouteVehicleSection.tsx",
-     "src/components/orders/newOrder/SenderSection.tsx",
-     "src/components/orders/orderDetail/CancelOrderBox.tsx",
-     "src/components/orders/orderDetail/ChangeDriverBox.tsx",
-     "src/components/orders/orderDetail/CommunicationSection.tsx",
-     "src/components/orders/orderDetail/DeliveryCodesSection.tsx",
-     "src/components/orders/orderDetail/DeliveryProofsSection.tsx",
-     "src/components/orders/orderDetail/DriverSection.tsx",
-     "src/components/orders/orderDetail/EditOrderBox.tsx",
-     "src/components/orders/orderDetail/FleetActionsBox.tsx",
-     "src/components/orders/orderDetail/GuardianIntelligenceSection.tsx",
-     "src/components/orders/orderDetail/ManualMessageComposer.tsx",
-     "src/components/orders/orderDetail/OrderActions.tsx",
-     "src/components/orders/orderDetail/OrderAiAnalysisBox.tsx",
-     "src/components/orders/orderDetail/OrderDetailHeader.tsx",
-     "src/components/orders/orderDetail/OrderFactsCard.tsx",
-     "src/components/orders/orderDetail/OrderSummarySection.tsx",
-     "src/components/orders/orderDetail/PriorityFeeBox.tsx",
-     "src/components/orders/orderDetail/RouteSection.tsx",
-     "src/components/orders/orderDetail/TrackingSection.tsx",
-     "src/components/performance/WebVitalsProducao.tsx",
-     "src/components/pwa/OfflineIndicator.tsx",
-     "src/components/ui/accordion.tsx",
-     "src/components/ui/activity-timeline.tsx",
-     "src/components/ui/back-button.tsx",
-     "src/components/ui/checkbox.tsx",
-     "src/components/ui/command.tsx",
-     "src/components/ui/contextual-hints.tsx",
-     "src/components/ui/data-error-banner.tsx",
-     "src/components/ui/dataRefreshIndicator/CompactVariant.tsx",
-     "src/components/ui/dataRefreshIndicator/FloatingVariant.tsx",
-     "src/components/ui/dataRefreshIndicator/FullVariant.tsx",
-     "src/components/ui/dataRefreshIndicator/InlineVariant.tsx",
-     "src/components/ui/dataRefreshIndicator/MinimalVariant.tsx",
-     "src/components/ui/dialog.tsx",
-     "src/components/ui/dropdown-menu.tsx",
-     "src/components/ui/floating-action-button.tsx",
-     "src/components/ui/keyboard-shortcuts-help.tsx",
-     "src/components/ui/language-selector.tsx",
-     "src/components/ui/prediction-card.tsx",
-     "src/components/ui/pull-to-refresh.tsx",
-     "src/components/ui/query-state.tsx",
-     "src/components/ui/radio-group.tsx",
-     "src/components/ui/search-help-tooltip.tsx",
-     "src/components/ui/select.tsx",
-     "src/components/ui/sheet.tsx",
-     "src/components/ui/smart-breadcrumbs.tsx",
-     "src/components/ui/sparkline.tsx",
-     "src/components/ui/stepper.tsx",
-     "src/components/ui/timeline-item.tsx",
-     "src/components/ui/undo-toast.tsx",
-     "src/components/webhooks/WebhookSecurityPanel.tsx",
-     "src/hooks/useAchievementsSystem.tsx",
-     "src/hooks/useGlobalUndo.tsx",
-     "src/lib/__tests__/icones-lucide.test.tsx",
-     "src/lib/icones-lucide.tsx",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/AdvancedReportsPage.tsx",
-     "src/pages/AlertConfigurationsPage.tsx",
-     "src/pages/AlertsPage.tsx",
-     "src/pages/AnalyticsDashboardPage.tsx",
-     "src/pages/ApprovalsPage.tsx",
-     "src/pages/AuthPage.tsx",
-     "src/pages/Bitrix24Page.tsx",
-     "src/pages/CacheMonitoringPage.tsx",
-     "src/pages/ContactsPage.tsx",
-     "src/pages/DeliveryMetricsPage.tsx",
-     "src/pages/DriversPage.tsx",
-     "src/pages/ErrorMonitoringPage.tsx",
-     "src/pages/EvaluationsPage.tsx",
-     "src/pages/ExternalDataPage.tsx",
-     "src/pages/ForgotPasswordPage.tsx",
-     "src/pages/GeoBlockingPage.tsx",
-     "src/pages/HeatmapPage.tsx",
-     "src/pages/IPWhitelistPage.tsx",
-     "src/pages/IncidentsPage.tsx",
-     "src/pages/JobQueuePage.tsx",
-     "src/pages/LalamoveQuotaPage.tsx",
-     "src/pages/LalamoveSettingsPage.tsx",
-     "src/pages/LiveMapPage.tsx",
-     "src/pages/MapToolsPage.tsx",
-     "src/pages/MapsSettingsPage.tsx",
-     "src/pages/MetricsPage.panels.tsx",
-     "src/pages/MetricsPage.tsx",
-     "src/pages/NotFound.tsx",
-     "src/pages/NotificationHistoryPage.tsx",
-     "src/pages/OrdersPage.tsx",
-     "src/pages/PasswordResetApprovalsPage.tsx",
-     "src/pages/PerformanceDashboardPage.tsx",
-     "src/pages/PermissionsPage.tsx",
-     "src/pages/ProfilePage.tsx",
-     "src/pages/RateLimitDashboardPage.tsx",
-     "src/pages/ReportsPage.tsx",
-     "src/pages/ResetPasswordPage.tsx",
-     "src/pages/RiskRulesPage.dialogs.tsx",
-     "src/pages/RiskRulesPage.tsx",
-     "src/pages/RolesPage.tsx",
-     "src/pages/SLADashboardPage.tsx",
-     "src/pages/SLODashboardPage.tsx",
-     "src/pages/SecurityDashboardPage.tsx",
-     "src/pages/SettingsPage.tsx",
-     "src/pages/SystemHealthPage.tsx",
-     "src/pages/UAPISettingsPage.tsx",
-     "src/pages/UnauthorizedPage.tsx",
-     "src/pages/UserPreferencesPage.tsx",
-     "src/pages/WebhooksPage.tsx",
-     "src/pages/advancedReports/ReportsComparisonCard.tsx",
-     "src/pages/advancedReports/ReportsCostTab.tsx",
-     "src/pages/advancedReports/ReportsFilters.tsx",
-     "src/pages/advancedReports/ReportsGeographyTab.tsx",
-     "src/pages/advancedReports/ReportsHeader.tsx",
-     "src/pages/advancedReports/ReportsPerformanceTab.tsx",
-     "src/pages/alert-configurations/AlertConfigCard.tsx",
-     "src/pages/alert-configurations/alertConfigCard/ChannelGrid.tsx",
-     "src/pages/alert-configurations/alertConfigCard/EditDialog.tsx",
-     "src/pages/alert-configurations/alertConfigCard/EscalationToggle.tsx",
-     "src/pages/approvals/ApprovalCard.tsx",
-     "src/pages/approvals/PermanentDecisionDialog.tsx",
-     "src/pages/bitrix24/Bitrix24SubComponents.tsx",
-     "src/pages/cacheMonitoring/CacheRefreshHistoryCard.tsx",
-     "src/pages/drivers/DriverCard.tsx",
-     "src/pages/drivers/DriverConfirmDialog.tsx",
-     "src/pages/drivers/DriverEditDialog.tsx",
-     "src/pages/drivers/useDriversPageController.tsx",
-     "src/pages/evaluations/EvaluationDetails.tsx",
-     "src/pages/heatmap/HeatmapControls.tsx",
-     "src/pages/heatmap/HeatmapStatsPanel.tsx",
-     "src/pages/incidents/IncidentDesktopTable.tsx",
-     "src/pages/incidents/IncidentDialogs.tsx",
-     "src/pages/incidents/IncidentMobileList.tsx",
-     "src/pages/ip-whitelist/IPWhitelistDialogs.tsx",
-     "src/pages/ip-whitelist/ImportIPsDialog.tsx",
-     "src/pages/lalamove/LalamoveV3Explorer.tsx",
-     "src/pages/map-tools/CoordinateInput.tsx",
-     "src/pages/map-tools/GeocodingTab.tsx",
-     "src/pages/map-tools/IsochroneTab.tsx",
-     "src/pages/map-tools/MapMatchingTab.tsx",
-     "src/pages/map-tools/MatrixTab.tsx",
-     "src/pages/map-tools/OptimizationTab.tsx",
-     "src/pages/map-tools/RouteTab.tsx",
-     "src/pages/map-tools/StaticImageTab.tsx",
-     "src/pages/map-tools/TilequeryTab.tsx",
-     "src/pages/mapsSettings/GeoFunctionMatrix.tsx",
-     "src/pages/mapsSettings/GeoParityCard.tsx",
-     "src/pages/mapsSettings/GeoUsageCards.tsx",
-     "src/pages/messagingSettings/LedgerTab.tsx",
-     "src/pages/messagingSettings/OptoutsTab.tsx",
-     "src/pages/messagingSettings/ProvidersTab.tsx",
-     "src/pages/messagingSettings/RouteRow.tsx",
-     "src/pages/messagingSettings/RoutesTab.tsx",
-     "src/pages/messagingSettings/TemplatesTab.tsx",
-     "src/pages/messagingSettings/UsageTab.tsx",
-     "src/pages/notificationHistory/NotificationRow.tsx",
-     "src/pages/notificationHistory/PendingGeoEventsCard.tsx",
-     "src/pages/notificationHistory/StatsCards.tsx",
-     "src/pages/orders/OrderCard.tsx",
-     "src/pages/permissions/PermissionModuleList.tsx",
-     "src/pages/profile/AchievementsGallery.tsx",
-     "src/pages/ratelimit/RateLimitDialogs.tsx",
-     "src/pages/reports/ReportDistributionTab.tsx",
-     "src/pages/reports/ReportDriversTab.tsx",
-     "src/pages/reports/ReportOverviewTab.tsx",
-     "src/pages/reports/ReportStatsCards.tsx",
-     "src/pages/roles/AddUserDialog.tsx",
-     "src/pages/roles/RoleHierarchyCard.tsx",
-     "src/pages/settings/LateDeliveryCard.tsx",
-     "src/pages/settings/PushNotificationsCard.tsx",
-     "src/pages/settings/RouteDeviationCard.tsx",
-     "src/pages/settings/SoundSettingsCard.tsx",
-     "src/pages/settings/StoppedDriverCard.tsx",
-     "src/types/lucide-react-real.d.ts",
-     "tsconfig.app.json",
-     "vite.config.ts",
-     "vitest.config.ts"
-    ]
-   },
-   {
-    "sha": "c1f6fe9",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "feat(zapp): envia localizacao, contato e escolha e le mensagem e saude no canal (itens 518/529/530/690/534) (#1649)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "docs/integracoes/zapp-lalamove.md",
-     "supabase/functions/_shared/channels/zapp.test.ts",
-     "supabase/functions/_shared/channels/zapp.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    7
+    8
    ],
    [
     "package.json",
-    7
+    8
    ],
    [
     "src/hooks/useAlertConfigurations.ts",
-    5
-   ],
-   [
-    "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
     5
    ],
    [
@@ -129924,19 +129708,11 @@
     3
    ],
    [
-    "src/components/orders/newOrder/GuardianSection.tsx",
-    3
-   ],
-   [
-    "src/pages/AlertConfigurationsPage.tsx",
-    3
-   ],
-   [
-    "src/pages/JobQueuePage.tsx",
-    3
-   ],
-   [
     "src/pages/alert-configurations/AlertConfigCard.test.tsx",
+    3
+   ],
+   [
+    "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
     3
    ],
    [
@@ -129964,11 +129740,23 @@
     2
    ],
    [
+    "src/components/orders/newOrder/GuardianSection.tsx",
+    2
+   ],
+   [
     "src/contracts/schemas.generated.ts",
     2
    ],
    [
     "src/hooks/healthChecks.ts",
+    2
+   ],
+   [
+    "src/integrations/supabase/types/views.tables.ts",
+    2
+   ],
+   [
+    "src/pages/AlertConfigurationsPage.tsx",
     2
    ]
   ]

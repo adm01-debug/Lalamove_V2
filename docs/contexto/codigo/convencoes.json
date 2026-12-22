@@ -23,7 +23,7 @@
   "testes": [
    "co-localizado (__tests__) (273)",
    "supabase/functions/<edge> (173)",
-   "co-localizado (*.test) (73)"
+   "co-localizado (*.test) (74)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(build): remove copia duplicada do radix dialog no bundle (#1684)",
+   "chore(inventario): regenera retrato do sistema (35 edges, sem Bitrix) e sobe timeout da consulta (#1678)",
+   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1672)",
    "chore(deps): bump i18next-browser-languagedetector from 8.2.0 to 8.3.1 (#1383)",
-   "chore(deps): bump @radix-ui/react-dialog from 1.3.1 to 1.3.4 (#1382)",
-   "chore(deps-dev): bump @playwright/test from 1.56.0 to 1.66.0 (#1385)",
-   "chore(deps-dev): bump @testing-library/jest-dom from 6.9.1 to 8.0.0 (#1381)",
-   "chore(deps): bump fuse.js from 7.4.2 to 7.5.0 (#1379)"
+   "chore(deps): bump @radix-ui/react-dialog from 1.3.1 to 1.3.4 (#1382)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

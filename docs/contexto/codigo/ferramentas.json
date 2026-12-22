@@ -3,9 +3,9 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1418)",
-   "SQL (367)",
-   "Markdown (157)",
+   "TypeScript (1419)",
+   "SQL (369)",
+   "Markdown (158)",
    "JavaScript (153)",
    "JSON (54)",
    "YAML (16)",
@@ -798,6 +798,10 @@
   {
    "pasta": "docs/integracoes",
    "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/resgate-bd-docker",
+   "arquivos_md": 1
   }
  ],
  "changelog_topo": "[1.6.0] - 2026-11-22",

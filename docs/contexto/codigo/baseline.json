@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "f85f35790450e413181d803269941afe851c7f97",
+  "commit": "d223d260c32775cd3299478d1f980a0a0d4f1556",
   "branch": "main",
-  "data_commit": "2026-12-22T08:54:42-03:00",
+  "data_commit": "2026-12-22T16:05:24-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "d223d26",
+    "data": "2026-12-22",
+    "assunto": "fix(build): remove copia duplicada do radix dialog no bundle (#1684)"
+   },
+   {
+    "sha": "8dcf11a",
+    "data": "2026-12-22",
+    "assunto": "chore(inventario): regenera retrato do sistema (35 edges, sem Bitrix) e sobe timeout da consulta (#1678)"
+   },
+   {
+    "sha": "bf28c15",
+    "data": "2026-12-22",
+    "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1672)"
+   },
    {
     "sha": "f85f357",
     "data": "2026-12-22",
@@ -116,24 +131,9 @@
     "sha": "abf1614",
     "data": "2026-12-19",
     "assunto": "fix(ci): bundle-budget reconhece chunk cujo hash contem hifen (#1640)"
-   },
-   {
-    "sha": "e5547f0",
-    "data": "2026-12-19",
-    "assunto": "chore(migrations): ledger igual a producao e arquivos com o nome do ledger (#1647)"
-   },
-   {
-    "sha": "92a8535",
-    "data": "2026-12-19",
-    "assunto": "fix(ci): tira baseline obsoleta de tipos e tipo da view driver_stats_cache (item 785) (#1652)"
-   },
-   {
-    "sha": "95405ed",
-    "data": "2026-12-19",
-    "assunto": "chore(lint): trava max-len de 400 caracteres em src (item 227) (#1657)"
    }
   ],
-  "arquivos_mudados_7d": 2309,
+  "arquivos_mudados_7d": 2313,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
@@ -238,11 +238,15 @@
     "mudancas": 12
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/routes/route-config.ts",
     "mudancas": 11
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "package-lock.json",
     "mudancas": 10
    },
    {
@@ -256,10 +260,6 @@
    {
     "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 10
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 9
    },
    {
     "arquivo": "src/App.tsx",
@@ -278,12 +278,12 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "arquivo": "performance-budget.json",
     "mudancas": 8
    },
    {
-    "arquivo": "performance-budget.json",
-    "mudancas": 7
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "mudancas": 8
    },
    {
     "arquivo": "src/contracts/schemas.generated.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2243,
-  "arquivos_codigo": 1569,
-  "linhas_codigo": 230595,
+  "arquivos_total": 2247,
+  "arquivos_codigo": 1570,
+  "linhas_codigo": 230622,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -328,10 +328,10 @@
   "tabelas": 102,
   "migrations": 342,
   "cron_jobs": 37,
-  "testes": 634,
+  "testes": 635,
   "workflows": 11,
   "scripts": 131,
-  "docs_md": 157
+  "docs_md": 158
  },
  "por_pasta": {
   "e2e/a11y.e2e.ts": {
@@ -583,8 +583,8 @@
    "linhas": 6197
   },
   "src/lib": {
-   "arquivos": 134,
-   "linhas": 10971
+   "arquivos": 135,
+   "linhas": 10998
   },
   "src/main.tsx": {
    "arquivos": 1,
