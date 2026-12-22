@@ -212,7 +212,7 @@ return [{ json: {
 F01_TEL = """// Guarda os telefones (E.164) da cotacao para o F02, que nao os recebe no webhook.
 // `lalamove_quotations` nao tem coluna de telefone; a referencia vive em
 // `lalamove_cotacao_ref`, gravada pela RPC `lalamove_api_gravar_cotacao_ref`
-// (migration 20261222120000_lalamove_cotacao_ref.sql).
+// (migration 20261222121500_lalamove_cotacao_ref.sql).
 const d = $input.first().json;
 if (!d.quotation_id) throw new Error('Cotacao sem quotationId: ' + JSON.stringify(d).slice(0, 200));
 const tels = JSON.parse(d._tels || '{}');
