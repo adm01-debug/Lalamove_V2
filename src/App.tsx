@@ -15,7 +15,13 @@ import { DeviceDetector } from "@/components/auth/DeviceDetector";
 import { CommandPaletteEnhanced } from "@/components/CommandPaletteEnhanced";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { RouteLoadingGuard } from "@/components/RouteLoadingGuard";
-import { destinoDeVoltar, rotaPorPath } from "@/routes/route-config";
+import {
+  destinoDeVoltar,
+  REDIRECIONAMENTOS,
+  ROTAS_INTERNAS,
+  ROTAS_PUBLICAS,
+  rotaPorPath,
+} from "@/routes/route-config";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { OfflineIndicator, InstallPrompt } from "@/components/pwa/OfflineIndicator";
 import { KeyboardShortcutsHelp } from "@/components/ui/keyboard-shortcuts-help";
@@ -88,6 +94,71 @@ const PasswordResetApprovalsPage = lazyWithRetry(() => import('./pages/PasswordR
 
 // NotFound (item 58) - lazy + com retry de chunk
 const NotFound = lazyWithRetry(() => import("./pages/NotFound"));
+
+// Item 458 (UX-002): as rotas (path, componente e guarda) vivem em
+// src/routes/route-config.ts. Este mapa traduz o nome do componente em
+// route-config para o chunk lazy correspondente; so NotFound fica de fora
+// porque e o catch-all do App.tsx.
+const PAGINAS: Record<string, React.ComponentType> = {
+  AuthPage,
+  ForgotPasswordPage,
+  ResetPasswordPage,
+  MFAVerifyPage,
+  MFAEnrollPage,
+  UnauthorizedPage,
+  DashboardRedesigned,
+  SecurityDashboardPage,
+  RolesPage,
+  PermissionsPage,
+  IPWhitelistPage,
+  RateLimitDashboardPage,
+  GeoBlockingPage,
+  PasswordResetApprovalsPage,
+  AdminTelemetriaPage,
+  MessagingSettingsPage,
+  LalamoveQuotaPage,
+  RiskRulesPage,
+  WebhooksPage,
+  Bitrix24Page,
+  UAPISettingsPage,
+  LalamoveSettingsPage,
+  MapsSettingsPage,
+  ExternalDataPage,
+  OrdersPage,
+  DriversPage,
+  ContactsPage,
+  LalamoveOperationsPage,
+  ApprovalsPage,
+  IncidentsPage,
+  EvaluationsPage,
+  LiveMapPage,
+  MapToolsPage,
+  HeatmapPage,
+  MetricsPage,
+  DeliveryMetricsPage,
+  SLODashboardPage,
+  SLADashboardPage,
+  PerformanceDashboardPage,
+  ErrorMonitoringPage,
+  AlertsPage,
+  AlertConfigurationsPage,
+  NotificationHistoryPage,
+  ReportsPage,
+  AdvancedReportsPage,
+  AnalyticsDashboardPage,
+  ProfilePage,
+  UserPreferencesPage,
+  SystemHealthPage,
+  CacheMonitoringPage,
+  JobQueuePage,
+  SettingsPage,
+};
+
+function paginaDe(nome: string): React.ComponentType {
+  const Pagina = PAGINAS[nome];
+  if (!Pagina) throw new Error(`Rota sem pagina registrada em PAGINAS: ${nome}`);
+  return Pagina;
+}
 
 const makeQueryClient = () =>
   new QueryClient({
@@ -170,16 +241,17 @@ const AppContent = () => {
                 )}
                   <RouteProgressBar />
                   <Routes location={location}>
-                    {/* Public auth routes */}
-                    <Route path="/auth" element={<SuspenseWrapper><AuthPage /></SuspenseWrapper>} />
-                    <Route path="/forgot-password" element={<SuspenseWrapper><ForgotPasswordPage /></SuspenseWrapper>} />
-                    <Route path="/reset-password" element={<SuspenseWrapper><ResetPasswordPage /></SuspenseWrapper>} />
-                    <Route path="/mfa-verify" element={<SuspenseWrapper><MFAVerifyPage /></SuspenseWrapper>} />
-                    <Route path="/mfa-enroll" element={<SuspenseWrapper><MFAEnrollPage /></SuspenseWrapper>} />
-                    <Route path="/unauthorized" element={<SuspenseWrapper><UnauthorizedPage /></SuspenseWrapper>} />
-                    
+                    {/* Item 458 (UX-002): rotas derivadas de src/routes/route-config.ts */}
+                    {ROTAS_PUBLICAS.map((rota) => {
+                      const Pagina = paginaDe(rota.componente);
+                      return (
+                        <Route key={rota.path} path={rota.path} element={<SuspenseWrapper><Pagina /></SuspenseWrapper>} />
+                      );
+                    })}
+
                     {/* Protected routes with layout */}
                     <Route element={<NavigationHistoryProvider><AppLayout /></NavigationHistoryProvider>}>
+<<<<<<< HEAD
                       {/* Dashboard (item 51 — papel mínimo viewer) */}
                       <Route path="/" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><DashboardRedesigned /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/dashboard" element={<Navigate to="/" replace />} />
@@ -237,10 +309,28 @@ const AppContent = () => {
                       <Route path="/map-tools" element={<ProtectedRoute requireMFA={false} requiredRole="manager"><SuspenseWrapper><MapToolsPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/lalamove-quota" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><LalamoveQuotaPage /></SuspenseWrapper></ProtectedRoute>} />
                       <Route path="/lalamove-operacoes" element={<ProtectedRoute requireMFA={false} requiredRole="operator"><SuspenseWrapper><LalamoveOperationsPage /></SuspenseWrapper></ProtectedRoute>} />
+=======
+                      {ROTAS_INTERNAS.map((rota) => {
+                        const Pagina = paginaDe(rota.componente);
+                        return (
+                          <Route
+                            key={rota.path}
+                            path={rota.path}
+                            element={
+                              <ProtectedRoute requireMFA={rota.requireMFA} requiredRole={rota.papel}>
+                                <SuspenseWrapper><Pagina /></SuspenseWrapper>
+                              </ProtectedRoute>
+                            }
+                          />
+                        );
+                      })}
+                      {REDIRECIONAMENTOS.map(({ de, para }) => (
+                        <Route key={de} path={de} element={<Navigate to={para} replace />} />
+                      ))}
+>>>>>>> b48fbe82 (feat(rotas): App.tsx passa a derivar as rotas do route-config (item 458))
 
                       {/* UX-018: 404 dentro do layout, para manter cabecalho, menu e breadcrumb */}
                       <Route path="*" element={<SuspenseWrapper><NotFound /></SuspenseWrapper>} />
-
                     </Route>
                   </Routes>
                 </OverlayStackProvider>
