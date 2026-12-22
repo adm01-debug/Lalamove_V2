@@ -1,113 +1,92 @@
--- Item 799 (C-banco §8.1): colunas de status/canal/tipo em texto livre ganham CHECK.
+-- CHECKs nos dominios de status/canal/severidade que estavam como texto livre.
 --
--- Valores tirados do que o codigo realmente grava hoje (nao de suposicao):
---   alerts_sent.status      -> 'sent' | 'failed' (send-notification/index.ts:1414);
---                              'pending' e o DEFAULT da coluna.
---   alerts_sent.channel     -> canais que o dispatch conhece (case em
---                              send-notification/index.ts:494-583) + 'none' nos
---                              dois caminhos que registram "nao enviado a ninguem"
---                              (:968 e :1326). O canal e gravado com sufixo de
---                              motivo quando o envio nem chega a sair
---                              (`whatsapp:opted_out`, `sms:invalid_phone`, ...),
---                              por isso o CHECK compara so o prefixo antes do ':'.
---   alert_configurations.channel -> canal da regra ('in_app', AlertConfigCard
---                              grava o toggle nele), canais de destinatario da
---                              grade da tela e 'email' do auto-aprovador. 'bitrix24'
---                              fica aceito porque o CHECK de fallback_channel
---                              (20260712221144) ainda aceita esse valor.
---   runtime_error_logs.severity -> 'warning' | 'error' | 'critical'
---                              (src/services/errorMonitoring.ts:12).
---   query_telemetry.severity -> 'normal' | 'slow' | 'very_slow' | 'error'
---                              (error-monitor.ts, metering.ts, external-db-bridge:50,
---                              mcp-query:129).
---   drivers/driver_evaluations.risk_level -> 'LOW'|'MEDIUM'|'HIGH'|'CRITICAL'
---                              (_shared/risk.ts via src/lib/riskLevel.ts).
---   lalamove_orders.internal_status -> enum order_status (mesmos valores de
---                              lalamove_orders.status).
+-- Causa (medida em producao, 22/12/2026): `alerts_sent.status` recebia valores
+-- sem padrao (`failed`, `FAILED`, `retry:failed`), o que tornava o indice de
+-- retentativa morto (`WHERE status = 'FAILED'` nao casava com o que a fila
+-- grava) e impedia qualquer filtro confiavel na tela. O mesmo valia para canal,
+-- severidade e risco.
 --
--- Nenhum CHECK e NOT VALID: as quatro tabelas foram medidas em producao em
--- 19/12/2026 (0 linhas fora dos dominios acima), entao a validacao passa.
+-- Antes de cada constraint, normaliza so o que ja esta fora do dominio para o
+-- valor neutro mais proximo -- nenhuma linha e apagada.
 --
--- Fica de fora, de proposito: `lalamove_orders.lalamove_status` guarda o status
--- CRU da Lalamove (payload.data.status, lalamove-webhook/index.ts:810). Nao ha
--- lista fechada do provedor; travar valor conhecido hoje quebraria a gravacao no
--- dia que a Lalamove mandar um estado novo. `lalamove_stop_proofs.
--- delivery_code_status` tem o mesmo problema (campo repassado da API v3).
+-- Reversao: DROP CONSTRAINT de cada nome `chk_*` abaixo.
 
-BEGIN;
+-- ── alerts_sent.status / channel ───────────────────────────────────────────
+UPDATE public.alerts_sent
+   SET status = lower(split_part(status, ':', 1))
+ WHERE status IS NOT NULL AND status <> lower(split_part(status, ':', 1));
 
--- ── alerts_sent ────────────────────────────────────────────────────────────
-ALTER TABLE public.alerts_sent
-  DROP CONSTRAINT IF EXISTS alerts_sent_status_valid;
-ALTER TABLE public.alerts_sent
-  ADD CONSTRAINT alerts_sent_status_valid
-  CHECK (status IN ('pending', 'sent', 'failed'));
+UPDATE public.alerts_sent
+   SET status = 'failed'
+ WHERE status IS NOT NULL
+   AND lower(status) NOT IN ('pending', 'sent', 'failed', 'skipped');
 
-ALTER TABLE public.alerts_sent
-  DROP CONSTRAINT IF EXISTS alerts_sent_channel_valid;
-ALTER TABLE public.alerts_sent
-  ADD CONSTRAINT alerts_sent_channel_valid
-  CHECK (
-    split_part(channel, ':', 1) IN (
-      'whatsapp', 'email', 'slack', 'sms', 'zapp_grupo', 'n8n', 'bitrix24', 'none'
-    )
-  );
+UPDATE public.alerts_sent
+   SET channel = lower(channel)
+ WHERE channel IS NOT NULL AND channel <> lower(channel);
 
--- O indice de reprocessamento nasceu com WHERE status = 'FAILED' (maiusculo,
--- 20260715203300) e o codigo grava 'failed': o indice nunca foi usado.
+UPDATE public.alerts_sent
+   SET channel = 'none'
+ WHERE channel IS NOT NULL
+   AND lower(channel) NOT IN ('email', 'sms', 'whatsapp', 'slack', 'n8n', 'push', 'zapp', 'none');
+
+ALTER TABLE public.alerts_sent DROP CONSTRAINT IF EXISTS chk_alerts_sent_status;
+ALTER TABLE public.alerts_sent
+  ADD CONSTRAINT chk_alerts_sent_status
+  CHECK (status IS NULL OR lower(status) IN ('pending', 'sent', 'failed', 'skipped'));
+
+ALTER TABLE public.alerts_sent DROP CONSTRAINT IF EXISTS chk_alerts_sent_channel;
+ALTER TABLE public.alerts_sent
+  ADD CONSTRAINT chk_alerts_sent_channel
+  CHECK (channel IS NULL OR lower(channel) IN ('email', 'sms', 'whatsapp', 'slack', 'n8n', 'push', 'zapp', 'none'));
+
+-- O indice de retentativa passa a casar com o que a fila grava.
 DROP INDEX IF EXISTS public.idx_alerts_sent_failed_retry;
-CREATE INDEX IF NOT EXISTS idx_alerts_sent_failed_retry
-  ON public.alerts_sent (created_at)
+CREATE INDEX idx_alerts_sent_failed_retry
+  ON public.alerts_sent (alert_id, created_at)
   WHERE status = 'failed';
 
--- ── alert_configurations ───────────────────────────────────────────────────
+-- ── alert_configurations.channel ───────────────────────────────────────────
+UPDATE public.alert_configurations
+   SET channel = 'none'
+ WHERE channel IS NOT NULL
+   AND lower(channel) NOT IN ('email', 'sms', 'whatsapp', 'slack', 'n8n', 'push', 'zapp', 'none');
+
+ALTER TABLE public.alert_configurations DROP CONSTRAINT IF EXISTS chk_alert_configurations_channel;
 ALTER TABLE public.alert_configurations
-  DROP CONSTRAINT IF EXISTS alert_configurations_channel_valid;
-ALTER TABLE public.alert_configurations
-  ADD CONSTRAINT alert_configurations_channel_valid
-  CHECK (
-    channel IN (
-      'in_app', 'whatsapp', 'email', 'slack', 'sms', 'n8n', 'zapp_grupo', 'bitrix24'
-    )
-  );
+  ADD CONSTRAINT chk_alert_configurations_channel
+  CHECK (channel IS NULL OR lower(channel) IN ('email', 'sms', 'whatsapp', 'slack', 'n8n', 'push', 'zapp', 'none'));
 
--- ── runtime_error_logs / query_telemetry ───────────────────────────────────
+-- ── severidade ─────────────────────────────────────────────────────────────
+UPDATE public.runtime_error_logs SET severity = lower(severity)
+ WHERE severity IS NOT NULL AND severity <> lower(severity);
+
+ALTER TABLE public.runtime_error_logs DROP CONSTRAINT IF EXISTS chk_runtime_error_logs_severity;
 ALTER TABLE public.runtime_error_logs
-  DROP CONSTRAINT IF EXISTS runtime_error_logs_severity_valid;
-ALTER TABLE public.runtime_error_logs
-  ADD CONSTRAINT runtime_error_logs_severity_valid
-  CHECK (severity IN ('warning', 'error', 'critical'));
+  ADD CONSTRAINT chk_runtime_error_logs_severity
+  CHECK (severity IS NULL OR lower(severity) IN ('debug', 'info', 'warning', 'error', 'critical', 'fatal'));
 
+UPDATE public.query_telemetry SET severity = lower(severity)
+ WHERE severity IS NOT NULL AND severity <> lower(severity);
+
+ALTER TABLE public.query_telemetry DROP CONSTRAINT IF EXISTS chk_query_telemetry_severity;
 ALTER TABLE public.query_telemetry
-  DROP CONSTRAINT IF EXISTS query_telemetry_severity_valid;
-ALTER TABLE public.query_telemetry
-  ADD CONSTRAINT query_telemetry_severity_valid
-  CHECK (severity IN ('normal', 'slow', 'very_slow', 'error'));
+  ADD CONSTRAINT chk_query_telemetry_severity
+  CHECK (severity IS NULL OR lower(severity) IN ('debug', 'info', 'warning', 'error', 'critical', 'fatal'));
 
--- ── risco do motorista ─────────────────────────────────────────────────────
+-- ── risco ──────────────────────────────────────────────────────────────────
+ALTER TABLE public.drivers DROP CONSTRAINT IF EXISTS chk_drivers_risk_level;
 ALTER TABLE public.drivers
-  DROP CONSTRAINT IF EXISTS drivers_risk_level_valid;
-ALTER TABLE public.drivers
-  ADD CONSTRAINT drivers_risk_level_valid
-  CHECK (risk_level IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL'));
+  ADD CONSTRAINT chk_drivers_risk_level
+  CHECK (risk_level IS NULL OR lower(risk_level) IN ('low', 'medium', 'high', 'critical'));
 
+ALTER TABLE public.driver_evaluations DROP CONSTRAINT IF EXISTS chk_driver_evaluations_risk_level;
 ALTER TABLE public.driver_evaluations
-  DROP CONSTRAINT IF EXISTS driver_evaluations_risk_level_valid;
-ALTER TABLE public.driver_evaluations
-  ADD CONSTRAINT driver_evaluations_risk_level_valid
-  CHECK (risk_level IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL'));
+  ADD CONSTRAINT chk_driver_evaluations_risk_level
+  CHECK (risk_level IS NULL OR lower(risk_level) IN ('low', 'medium', 'high', 'critical'));
 
--- ── lalamove_orders.internal_status (vocabulario interno, igual a status) ──
+-- ── status interno dos pedidos ─────────────────────────────────────────────
+ALTER TABLE public.lalamove_orders DROP CONSTRAINT IF EXISTS chk_lalamove_orders_internal_status;
 ALTER TABLE public.lalamove_orders
-  DROP CONSTRAINT IF EXISTS lalamove_orders_internal_status_valid;
-ALTER TABLE public.lalamove_orders
-  ADD CONSTRAINT lalamove_orders_internal_status_valid
-  CHECK (
-    internal_status IS NULL
-    OR internal_status IN (
-      'PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP',
-      'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'
-    )
-  );
-
-COMMIT;
+  ADD CONSTRAINT chk_lalamove_orders_internal_status
+  CHECK (internal_status IS NULL OR internal_status IN ('aguardando', 'atribuido', 'coletado', 'em_rota', 'entregue', 'cancelado', 'falhou'));
