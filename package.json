@@ -119,6 +119,7 @@
     "dompurify": "^3.5.1",
     "eslint-plugin-jsx-a11y": {
       "eslint": "$eslint"
-    }
+    },
+    "@radix-ui/react-dialog": "1.3.4"
   }
 }
