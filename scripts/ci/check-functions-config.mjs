@@ -7,8 +7,15 @@
  * cron criada sem bloco e publicada exigindo login falha em producao sem ninguem
  * perceber: o Supabase responde 401 antes do codigo rodar.
  *
+ * Item 880 (descomissionamento do Bitrix24): o contrario tambem conta. Depois
+ * que uma pasta sai do repositorio, `supabase functions deploy` nao apaga a
+ * function publicada — ela fica no ar, acessivel, sem codigo no repositorio que
+ * a mantenha. Aqui o bloco `[functions.<nome>]` sem pasta e tratado como
+ * orfao: o workflow de deploy o remove de producao e este check impede que o
+ * bloco volte sozinho.
+ *
  * Uso: node scripts/ci/check-functions-config.mjs
- * Saida: 0 = todas as edges tem bloco, 1 = falta.
+ * Saida: 0 = todas as edges tem bloco e nenhum bloco e orfao, 1 = falta ou sobra.
  */
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 
@@ -36,6 +43,12 @@ export function nomesComBloco(caminhoConfig = CONFIG_PATH) {
   return nomes;
 }
 
+/** Blocos de config.toml que nao tem mais pasta em `supabase/functions/`. */
+export function blocosOrfaos() {
+  const pastas = new Set(pastasDeFuncao());
+  return [...nomesComBloco()].filter((nome) => !pastas.has(nome)).sort();
+}
+
 export function edgesSemBloco() {
   const blocos = nomesComBloco();
   return pastasDeFuncao().filter((nome) => !blocos.has(nome));
@@ -49,5 +62,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     );
     process.exit(1);
   }
-  console.log(`OK: ${pastasDeFuncao().length} edges, todas com bloco em ${CONFIG_PATH}.`);
+  const orfaos = blocosOrfaos();
+  if (orfaos.length > 0) {
+    console.error(
+      `Blocos [functions.<nome>] sem pasta em ${FUNCTIONS_DIR} (function orfa em producao):\n  ${orfaos.join('\n  ')}`,
+    );
+    process.exit(1);
+  }
+  console.log(
+    `OK: ${pastasDeFuncao().length} edges, todas com bloco em ${CONFIG_PATH}; nenhum bloco orfao.`,
+  );
 }

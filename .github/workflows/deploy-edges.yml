@@ -2,6 +2,7 @@
 #   gatilho: push em main que mexa em supabase/functions/** ou no config.toml; dispatch manual
 #   prova: cada edge alterada foi publicada no projeto iecgydonctmabiijadsf com o SUPABASE_ACCESS_TOKEN de secret e respondeu ao health check por OPTIONS (preflight CORS, que nao chama provedor pago nem grava nada)
 #   falha: a publicacao para na function que falhou e o run fica vermelho; as ja publicadas permanecem no ar
+#   orfas: bloco [functions.<nome>] em config.toml sem pasta em supabase/functions/ e apagado de producao ANTES do deploy e o run fica vermelho pedindo o remove do bloco
 #   avisa: o autor do push pelo run vermelho em main — o token do Supabase nunca aparece no log
 name: Deploy Edge Functions
 
@@ -84,6 +85,34 @@ jobs:
           deno test --node-modules-dir=none --allow-all supabase/functions/geo-gateway/
           deno test --node-modules-dir=none supabase/functions/geo-admin/
           deno test --node-modules-dir=none --allow-env supabase/functions/zapp-callback/
+
+      # Item 880 (descomissionamento do Bitrix24): `functions deploy` so publica
+      # pasta que existe. Quando a pasta sai do repositorio (ex.: as cinco edges
+      # bitrix24-* e rotate-tokens), a function continua no ar em producao, sem
+      # codigo que a mantenha. A lista de orfas vem do proprio repositorio
+      # (bloco [functions.<nome>] sem pasta), entao nao ha nome escrito aqui:
+      # remover o bloco em config.toml e o que tira a function da lista.
+      - name: Remover functions orfas de producao
+        run: |
+          set -euo pipefail
+          orfas=$(node --input-type=module -e '
+            const m = await import("./scripts/ci/check-functions-config.mjs");
+            process.stdout.write(m.blocosOrfaos().join("\n"));
+          ')
+          if [ -z "$orfas" ]; then
+            echo "nenhuma function orfa: config.toml e supabase/functions/ batem"
+            exit 0
+          fi
+          echo "functions orfas: $(printf '%s' "$orfas" | tr '\n' ' ')"
+          for fn in $orfas; do
+            supabase functions delete "$fn" --project-ref "$PROJECT_REF" \
+              || supabase functions delete "$fn" --project-ref "$PROJECT_REF" -y
+          done
+          # De proposito vermelho: a function ja nao esta mais no ar, mas o bloco
+          # orfao em config.toml volta a apaga-la em todo deploy e esconde que o
+          # descomissionamento ficou pela metade. O vermelho pede o remove do bloco.
+          echo "::error::bloco [functions.<nome>] em supabase/config.toml sem pasta em supabase/functions/: $(printf '%s' "$orfas" | tr '\n' ' '). Remova o bloco de supabase/config.toml; as functions foram apagadas de producao."
+          exit 1
 
       - name: Deploy all functions
         # Sem nome = todas as functions de supabase/functions/.
