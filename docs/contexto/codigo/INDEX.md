@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `6bf1dd7dc859c5c06b35a94ae55a526f60ad9cd5` (2026-12-21T19:24:48-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `e0d4b6a5085077aefe27fc7f3732edca9a772ad2` (2026-12-22T08:53:01-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1418), SQL (367), Markdown (157), JavaScript (153), JSON (54), YAML (15), Shell (10), Python (7)
+- linguagens: TypeScript (1418), SQL (367), Markdown (157), JavaScript (153), JSON (54), YAML (16), Shell (10), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2242 |
+| arquivos_total | 2243 |
 | arquivos_codigo | 1569 |
-| linhas_codigo | 230569 |
+| linhas_codigo | 230595 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -50,7 +50,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | migrations | 342 |
 | cron_jobs | 37 |
 | testes | 634 |
-| workflows | 10 |
+| workflows | 11 |
 | scripts | 131 |
 | docs_md | 157 |
 
@@ -322,13 +322,13 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15063 nós · 34169 arestas · 973 comunidades · grafo do commit `6bf1dd7d`
-- comunidades maiores: cn (221), lucide-react (218), contract.ts (213), icones-lucide.tsx (198), vitest (166), react (158), @tanstack/react-query (157), ref_node_fs (127), send-notification/index.ts (125), button.tsx (121), job-worker/index.ts (119), lalamove-api/index.ts (111)
+- 15065 nós · 34174 arestas · 1013 comunidades · grafo do commit `e0d4b6a5`
+- comunidades maiores: lucide-react (219), icones-lucide.tsx (198), utils.ts (182), cn (164), types/index.ts (160), schemas.ts (154), App.tsx (151), vitest (137), jsonResponse (122), ref_node_fs (122), @tanstack/react-query (112), lalamove-webhook/index.ts (105)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), .from() (supabase/functions/zapp-callback/ledger.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (182)
-- inventario/estado/rotas.json (39)
+- inventario/estado/rotas.json (38)
 - supabase/functions/lalamove-api/index.ts (22)
 - supabase/migrations-ledger.txt (21)
 - src/components/layout/AppLayout.tsx (13)
@@ -350,6 +350,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `contexto.yml` — Contexto para agentes de IA (diário) (push, schedule, workflow_dispatch; cron 3 6 * * *)
 - `deploy-edges.yml` — Deploy Edge Functions (push, workflow_dispatch)
 - `e2e-autenticado.yml` — E2E autenticado por papel (push, workflow_dispatch)
+- `graphify-diario.yml` — Grafo do Graphify (diario) (schedule, workflow_dispatch; cron 17 6 * * *)
 - `inventario-estado-semanal.yml` — Inventário do estado real (semanal) (schedule, workflow_dispatch; cron 37 9 * * 1)
 - `kpi-actions.yml` — KPI do GitHub Actions (semanal) (schedule, workflow_dispatch; cron 23 8 * * 1)
 - `migrations-pendentes.yml` — Migrations pendentes (aviso no merge) (push, workflow_dispatch)
@@ -434,6 +435,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-22 `e0d4b6a` chore(deps): bump @radix-ui/react-label from 2.1.17 to 2.1.20 (#1377)
+- 2026-12-22 `a9e1dae` ci(edges): apaga de producao a function que saiu do repositorio (#1675)
+- 2026-12-22 `828c705` ci: regera o grafo do Graphify todo dia e entrega por PR (#1674)
 - 2026-12-21 `6bf1dd7` chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#1673)
 - 2026-12-21 `0f0d522` fix: sonda pos-deploy aceita 405 de edge que so recebe POST (#1659)
 - 2026-12-21 `e4073e4` chore: sincroniza o ledger de migrations de producao (#1671)
@@ -446,9 +450,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-21 `30bf12a` feat(alertas): canal Zapp colaborador (DP) substitui tarefa Bitrix24 no despacho (#1662)
 - 2026-12-21 `05a55d8` feat(eventos): Lalamove publica corrida.status na malha ao mudar de estado (#1661)
 - 2026-12-20 `840caf9` feat(eventos): Lalamove recebe eventos da malha do ecossistema (#1658)
-- 2026-12-19 `abf1614` fix(ci): bundle-budget reconhece chunk cujo hash contem hifen (#1640)
-- 2026-12-19 `e5547f0` chore(migrations): ledger igual a producao e arquivos com o nome do ledger (#1647)
-- 2026-12-19 `92a8535` fix(ci): tira baseline obsoleta de tipos e tipo da view driver_stats_cache (item 785) (#1652)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

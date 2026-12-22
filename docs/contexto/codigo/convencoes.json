@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "chore(deps): bump @radix-ui/react-label from 2.1.17 to 2.1.20 (#1377)",
+   "ci(edges): apaga de producao a function que saiu do repositorio (#1675)",
+   "ci: regera o grafo do Graphify todo dia e entrega por PR (#1674)",
    "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#1673)",
-   "fix: sonda pos-deploy aceita 405 de edge que so recebe POST (#1659)",
-   "chore: sincroniza o ledger de migrations de producao (#1671)",
-   "fix(tipos): restaura tipos das tabelas de arquivo do Bitrix e limpa hook de alertas (#1669)",
-   "chore(bitrix): limpa o schema do Bitrix24 em producao (tabelas, colunas, triggers, CHECKs) (#1667)"
+   "fix: sonda pos-deploy aceita 405 de edge que so recebe POST (#1659)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

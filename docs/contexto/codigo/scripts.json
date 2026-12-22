@@ -270,7 +270,7 @@
    "arquivo": "scripts/ci/check-functions-config.mjs",
    "pasta": "scripts/ci",
    "descricao": "* Item 869: toda pasta em `supabase/functions/` precisa de bloco `[functions.<nome>]`",
-   "linhas": 54,
+   "linhas": 76,
    "env": [],
    "npm_scripts": [],
    "workflows": [

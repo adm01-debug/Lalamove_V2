@@ -460,11 +460,11 @@
   {
    "arquivo": "scripts/ci/check-functions-config.unit.mjs",
    "tipo": "guard (node --test)",
-   "linhas": 9,
+   "linhas": 13,
    "testa": [
     "scripts/ci/check-functions-config.mjs"
    ],
-   "casos": 1
+   "casos": 2
   },
   {
    "arquivo": "scripts/ci/check-i18n-parity.unit.mjs",

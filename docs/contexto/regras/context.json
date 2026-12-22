@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6bf1dd7dc859c5c06b35a94ae55a526f60ad9cd5",
+  "sha": "e0d4b6a5085077aefe27fc7f3732edca9a772ad2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-22 06:24 UTC",
-  "files_total": 2210,
+  "generated_at": "2026-12-22 12:58 UTC",
+  "files_total": 2211,
   "code_files": 1937,
-  "code_lines": 268462
+  "code_lines": 268488
  },
  "version": "1.3.2",
- "facts_hash": "ee306df45e09b1b3",
+ "facts_hash": "5b191e3a10027e1d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -180,6 +180,14 @@
     "name": "E2E autenticado por papel",
     "triggers": [
      "push",
+     "workflow_dispatch"
+    ]
+   },
+   {
+    "file": ".github/workflows/graphify-diario.yml",
+    "name": "Grafo do Graphify (diario)",
+    "triggers": [
+     "schedule",
      "workflow_dispatch"
     ]
    },
@@ -27357,6 +27365,11 @@
    },
    {
     "kind": "GitHub Actions cron",
+    "detail": "17 6 * * *",
+    "file": ".github/workflows/graphify-diario.yml"
+   },
+   {
+    "kind": "GitHub Actions cron",
     "detail": "37 9 * * 1",
     "file": ".github/workflows/inventario-estado-semanal.yml"
    },
@@ -28975,7 +28988,7 @@
   {
    "module": "scripts",
    "files": 187,
-   "lines": 38371,
+   "lines": 38397,
    "tables": [
     "a",
     "active_tracking",
@@ -29023,7 +29036,7 @@
     "check-edge-contracts.mjs: SEM_CONTRATO_POR_DESENHO, nomesNoRegistro, leCorpoComoJson, edgesNoDisco, acharProblemas",
     "check-edge-error-exposure.mjs: acharExposicoes, listarFontes, chaveDaOcorrencia, criarBaseline, lerBaseline, compararComBaseline",
     "check-env-example.mjs: usadosNaFonte, declaradosNoExemplo, comparar",
-    "check-functions-config.mjs: FUNCTIONS_DIR, CONFIG_PATH, pastasDeFuncao, nomesComBloco, edgesSemBloco",
+    "check-functions-config.mjs: FUNCTIONS_DIR, CONFIG_PATH, pastasDeFuncao, nomesComBloco, blocosOrfaos, edgesSemBloco",
     "check-i18n-parity.mjs: AQUI, RAIZ, DIR_LOCALES, IDIOMA_REFERENCIA, achatar, placeholders",
     "check-migration-data-futura.mjs: dataDoNome, limiteAceito, auditar, lerMigrations",
     "check-migrations-least-privilege.mjs: funcoesSecurityDefiner, revogaAnonEPublic, auditar, lerMigrations",
@@ -90328,12 +90341,13 @@
   },
   "scripts/ci/check-functions-config.mjs": {
    "path": "scripts/ci/check-functions-config.mjs",
-   "lines": 54,
+   "lines": 76,
    "exports": [
     "const FUNCTIONS_DIR",
     "const CONFIG_PATH",
     "function pastasDeFuncao",
     "function nomesComBloco",
+    "function blocosOrfaos",
     "function edgesSemBloco"
    ],
    "params": [
@@ -90346,7 +90360,7 @@
   },
   "scripts/ci/check-functions-config.unit.mjs": {
    "path": "scripts/ci/check-functions-config.unit.mjs",
-   "lines": 9
+   "lines": 13
   },
   "scripts/ci/check-i18n-parity.mjs": {
    "path": "scripts/ci/check-i18n-parity.mjs",
@@ -129131,10 +129145,41 @@
   }
  },
  "git": {
-  "sha": "6bf1dd7dc859c5c06b35a94ae55a526f60ad9cd5",
+  "sha": "e0d4b6a5085077aefe27fc7f3732edca9a772ad2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "e0d4b6a",
+    "date": "2026-12-22",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump @radix-ui/react-label from 2.1.17 to 2.1.20 (#1377)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "a9e1dae",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "ci(edges): apaga de producao a function que saiu do repositorio (#1675)",
+    "files": [
+     ".github/workflows/deploy-edges.yml",
+     "scripts/ci/check-functions-config.mjs",
+     "scripts/ci/check-functions-config.unit.mjs"
+    ]
+   },
+   {
+    "sha": "828c705",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "ci: regera o grafo do Graphify todo dia e entrega por PR (#1674)",
+    "files": [
+     ".github/workflows/graphify-diario.yml",
+     "docs/ci/README.md"
+    ]
+   },
    {
     "sha": "6bf1dd7",
     "date": "2026-12-21",
@@ -129858,44 +129903,20 @@
     "files": [
      "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
     ]
-   },
-   {
-    "sha": "7607241",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "docs(planos): data status do plano frontend em 184/190 e ordena a tabela (item 75) (#1639)",
-    "files": [
-     "docs/planos/PLANO_FRONTEND_190_ETAPAS.md",
-     "docs/planos/README.md"
-    ]
-   },
-   {
-    "sha": "0688359",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registra preco oficial Mapbox e PR #1635 no item 50 do itens.csv (#1636)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
-   },
-   {
-    "sha": "dcbf3e6",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "chore(docs): fecha evidencia dos itens 178/249/254 e classifica 246/599 no itens.csv (#1634)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    11
+    9
    ],
    [
     "src/hooks/useAlertConfigurations.ts",
     5
+   ],
+   [
+    ".github/workflows/deploy-edges.yml",
+    4
    ],
    [
     "supabase/migrations-ledger.txt",
@@ -129914,10 +129935,6 @@
     3
    ],
    [
-    ".github/workflows/deploy-edges.yml",
-    3
-   ],
-   [
     "src/components/orders/newOrder/GuardianSection.tsx",
     3
    ],
@@ -129932,6 +129949,10 @@
    [
     "src/pages/alert-configurations/AlertConfigCard.test.tsx",
     3
+   ],
+   [
+    "docs/ci/README.md",
+    2
    ],
    [
     "docs/ARCHITECTURE.md",
@@ -129963,10 +129984,6 @@
    ],
    [
     "src/hooks/healthChecks.ts",
-    2
-   ],
-   [
-    "src/integrations/supabase/types/views.tables.ts",
     2
    ]
   ]

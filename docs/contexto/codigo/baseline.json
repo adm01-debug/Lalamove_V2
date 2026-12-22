@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "6bf1dd7dc859c5c06b35a94ae55a526f60ad9cd5",
+  "commit": "e0d4b6a5085077aefe27fc7f3732edca9a772ad2",
   "branch": "main",
-  "data_commit": "2026-12-21T19:24:48-03:00",
+  "data_commit": "2026-12-22T08:53:01-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "e0d4b6a",
+    "data": "2026-12-22",
+    "assunto": "chore(deps): bump @radix-ui/react-label from 2.1.17 to 2.1.20 (#1377)"
+   },
+   {
+    "sha": "a9e1dae",
+    "data": "2026-12-22",
+    "assunto": "ci(edges): apaga de producao a function que saiu do repositorio (#1675)"
+   },
+   {
+    "sha": "828c705",
+    "data": "2026-12-22",
+    "assunto": "ci: regera o grafo do Graphify todo dia e entrega por PR (#1674)"
+   },
    {
     "sha": "6bf1dd7",
     "data": "2026-12-21",
@@ -116,24 +131,9 @@
     "sha": "37608f5",
     "data": "2026-12-19",
     "assunto": "feat(zapp): header X-Api-Version enviado, aceito e travado no contrato (item 689) (#1588)"
-   },
-   {
-    "sha": "d8276c0",
-    "data": "2026-12-19",
-    "assunto": "ci(workflows): liga os guardas offline e o KPI semanal do Actions (item 870) (#1582)"
-   },
-   {
-    "sha": "0e3a8be",
-    "data": "2026-12-19",
-    "assunto": "ci(deno): contract-tests roda cada teste uma vez e no Deno 2 (item 875) (#1577)"
-   },
-   {
-    "sha": "bd6e439",
-    "data": "2026-12-19",
-    "assunto": "chore(ci): o check tipos x banco passa a rodar no workflow de contexto (item 785) (#1408)"
    }
   ],
-  "arquivos_mudados_7d": 2309,
+  "arquivos_mudados_7d": 2310,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "inventario/estado/rotas.json",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "pasta": "src/pages/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -274,6 +274,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": ".github/workflows/deploy-edges.yml",
+    "mudancas": 7
+   },
+   {
     "arquivo": "performance-budget.json",
     "mudancas": 7
    },
@@ -292,16 +296,16 @@
    {
     "arquivo": "src/pages/OrdersPage.tsx",
     "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/_shared/schemas.ts",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 299
+    "commits": 298
+   },
+   {
+    "autor": "dependabot[bot]",
+    "commits": 1
    },
    {
     "autor": "github-actions[bot]",
@@ -310,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2242,
+  "arquivos_total": 2243,
   "arquivos_codigo": 1569,
-  "linhas_codigo": 230569,
+  "linhas_codigo": 230595,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -325,7 +329,7 @@
   "migrations": 342,
   "cron_jobs": 37,
   "testes": 634,
-  "workflows": 10,
+  "workflows": 11,
   "scripts": 131,
   "docs_md": 157
  },
@@ -496,7 +500,7 @@
   },
   "scripts/ci": {
    "arquivos": 83,
-   "linhas": 14317
+   "linhas": 14343
   },
   "scripts/contratos": {
    "arquivos": 2,
