@@ -17,6 +17,7 @@ import {
   type DriverWithIncidents,
   type UpdateDriverInput,
 } from '@/services/drivers';
+import { cancelarTarefa, concluirTarefa, iniciarTarefa } from '@/services/navigationTelemetry';
 
 export {
   fetchDrivers,
@@ -141,14 +142,19 @@ export function useApproveDriver() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (id: string) => approveDriver(id),
+    mutationFn: (id: string) => {
+      iniciarTarefa('aprovar_motorista');
+      return approveDriver(id);
+    },
     onSuccess: (_data, id) => {
+      concluirTarefa('aprovar_motorista');
       invalidarMotorista(queryClient, id);
       queryClient.invalidateQueries({ queryKey: qk.pendingApprovals.all() });
       queryClient.invalidateQueries({ queryKey: qk.dashboardStats.all() });
       toast.success('Motorista aprovado.');
     },
     onError: (error) => {
+      cancelarTarefa('aprovar_motorista');
       logger.error('Error approving driver:', error);
       toast.error(mensagemDeErroGravacao(error, 'Falha ao aprovar motorista.'));
     },
