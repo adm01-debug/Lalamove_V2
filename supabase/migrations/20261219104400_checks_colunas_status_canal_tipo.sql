@@ -69,10 +69,12 @@ ALTER TABLE public.runtime_error_logs
 UPDATE public.query_telemetry SET severity = lower(severity)
  WHERE severity IS NOT NULL AND severity <> lower(severity);
 
+-- query_telemetry.severity NAO e nivel de log: guarda o grupo de latencia
+-- ('normal'/'slow'/'error') que a tela de telemetria usa. Fica so normalizado.
 ALTER TABLE public.query_telemetry DROP CONSTRAINT IF EXISTS chk_query_telemetry_severity;
 ALTER TABLE public.query_telemetry
   ADD CONSTRAINT chk_query_telemetry_severity
-  CHECK (severity IS NULL OR lower(severity) IN ('debug', 'info', 'warning', 'error', 'critical', 'fatal'));
+  CHECK (severity IS NULL OR lower(severity) IN ('normal', 'slow', 'error', 'warning', 'critical'));
 
 -- ── risco ──────────────────────────────────────────────────────────────────
 ALTER TABLE public.drivers DROP CONSTRAINT IF EXISTS chk_drivers_risk_level;
@@ -85,8 +87,6 @@ ALTER TABLE public.driver_evaluations
   ADD CONSTRAINT chk_driver_evaluations_risk_level
   CHECK (risk_level IS NULL OR lower(risk_level) IN ('low', 'medium', 'high', 'critical'));
 
--- ── status interno dos pedidos ─────────────────────────────────────────────
-ALTER TABLE public.lalamove_orders DROP CONSTRAINT IF EXISTS chk_lalamove_orders_internal_status;
-ALTER TABLE public.lalamove_orders
-  ADD CONSTRAINT chk_lalamove_orders_internal_status
-  CHECK (internal_status IS NULL OR internal_status IN ('aguardando', 'atribuido', 'coletado', 'em_rota', 'entregue', 'cancelado', 'falhou'));
+-- `lalamove_orders.internal_status` ficou de fora de proposito: nasceu como TEXT
+-- livre (20251224181640) e nao tem dominio definido em nenhuma tela ou edge;
+-- travar agora seria inventar regra de negocio.

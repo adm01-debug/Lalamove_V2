@@ -1,51 +1,61 @@
--- Item 790 (auditoria orfaos-e-pendencias-2026-12-14): tabelas com updated_at
--- sem trigger de atualizacao, com o front gravando a hora pelo relogio do
--- navegador. Em producao (conferido em 19/12/2026) sao estas 10 tabelas sem
--- nenhum trigger de updated_at; geo_blocks ja tem update_geo_blocks_updated_at
--- e por isso nao entra aqui.
--- A funcao public.update_updated_at_column() (SET search_path = public, usada
--- por 19 tabelas) sobrescreve NEW.updated_at = now() em todo UPDATE, inclusive
--- o ramo UPDATE de um INSERT ... ON CONFLICT DO UPDATE.
-BEGIN;
+-- updated_at em 13 tabelas que ficaram sem trigger.
+--
+-- Causa (medida em producao, 22/12/2026, pg_trigger x information_schema): havia
+-- 16 objetos com coluna `updated_at` e nenhum trigger. Tres deles sao VIEW
+-- (drivers_safe_view, orders_operator_view, orders_safe_view) e nao recebem
+-- trigger; sobram 13 tabelas base em que `updated_at` nasce com DEFAULT now() e
+-- nunca muda depois do INSERT -- qualquer relatorio "atualizado em" mente.
+--
+-- `bitrix24_spa_sync` estava na lista original e foi removida: a tabela nao
+-- existe mais (Bitrix descomissionado em 20261221150000, dados em
+-- `bitrix24_legado_arquivado`). O laço tambem confere a coluna antes de criar,
+-- entao um ambiente que ainda a tenha ganha o trigger sem quebrar aqui.
+--
+-- Idempotente: CREATE OR REPLACE da funcao + DROP TRIGGER IF EXISTS antes de cada.
+--
+-- Reversao:
+--   DROP TRIGGER IF EXISTS update_<tabela>_updated_at ON public.<tabela>;  (um por tabela)
 
-DROP TRIGGER IF EXISTS update_bitrix24_spa_sync_updated_at ON public.bitrix24_spa_sync;
-CREATE TRIGGER update_bitrix24_spa_sync_updated_at BEFORE UPDATE ON public.bitrix24_spa_sync
-  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+CREATE OR REPLACE FUNCTION public.update_updated_at_column()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $function$
+BEGIN
+  NEW.updated_at := now();
+  RETURN NEW;
+END;
+$function$;
 
-DROP TRIGGER IF EXISTS update_geo_price_list_updated_at ON public.geo_price_list;
-CREATE TRIGGER update_geo_price_list_updated_at BEFORE UPDATE ON public.geo_price_list
-  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
-
-DROP TRIGGER IF EXISTS update_geo_usage_updated_at ON public.geo_usage;
-CREATE TRIGGER update_geo_usage_updated_at BEFORE UPDATE ON public.geo_usage
-  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
-
-DROP TRIGGER IF EXISTS update_lalamove_uapi_sessions_updated_at ON public.lalamove_uapi_sessions;
-CREATE TRIGGER update_lalamove_uapi_sessions_updated_at BEFORE UPDATE ON public.lalamove_uapi_sessions
-  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
-
-DROP TRIGGER IF EXISTS update_lalamove_uapi_snapshot_updated_at ON public.lalamove_uapi_snapshot;
-CREATE TRIGGER update_lalamove_uapi_snapshot_updated_at BEFORE UPDATE ON public.lalamove_uapi_snapshot
-  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
-
-DROP TRIGGER IF EXISTS update_lalamove_webhook_config_updated_at ON public.lalamove_webhook_config;
-CREATE TRIGGER update_lalamove_webhook_config_updated_at BEFORE UPDATE ON public.lalamove_webhook_config
-  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
-
-DROP TRIGGER IF EXISTS update_message_templates_updated_at ON public.message_templates;
-CREATE TRIGGER update_message_templates_updated_at BEFORE UPDATE ON public.message_templates
-  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
-
-DROP TRIGGER IF EXISTS update_messaging_settings_updated_at ON public.messaging_settings;
-CREATE TRIGGER update_messaging_settings_updated_at BEFORE UPDATE ON public.messaging_settings
-  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
-
-DROP TRIGGER IF EXISTS update_messaging_usage_updated_at ON public.messaging_usage;
-CREATE TRIGGER update_messaging_usage_updated_at BEFORE UPDATE ON public.messaging_usage
-  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
-
-DROP TRIGGER IF EXISTS update_notification_routes_updated_at ON public.notification_routes;
-CREATE TRIGGER update_notification_routes_updated_at BEFORE UPDATE ON public.notification_routes
-  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
-
-COMMIT;
+DO $$
+DECLARE
+  v_tabela text;
+BEGIN
+  FOREACH v_tabela IN ARRAY ARRAY[
+    'bitrix24_spa_sync',
+    'edge_secrets',
+    'geo_price_list',
+    'geo_usage',
+    'lalamove_cotacao_ref',
+    'lalamove_quotations',
+    'lalamove_uapi_sessions',
+    'lalamove_uapi_snapshot',
+    'lalamove_webhook_config',
+    'message_templates',
+    'messaging_settings',
+    'messaging_usage',
+    'notification_messages',
+    'notification_routes'
+  ] LOOP
+    IF EXISTS (
+      SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'public' AND table_name = v_tabela AND column_name = 'updated_at'
+    ) THEN
+      EXECUTE format('DROP TRIGGER IF EXISTS %I ON public.%I', 'update_' || v_tabela || '_updated_at', v_tabela);
+      EXECUTE format(
+        'CREATE TRIGGER %I BEFORE UPDATE ON public.%I FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column()',
+        'update_' || v_tabela || '_updated_at', v_tabela);
+    ELSE
+      RAISE NOTICE 'pulando % (sem coluna updated_at)', v_tabela;
+    END IF;
+  END LOOP;
+END $$;
