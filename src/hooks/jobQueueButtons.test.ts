@@ -56,6 +56,14 @@ describe('Fila de Jobs nao confirma acao que nao aconteceu (M-085)', () => {
     expect(bloco).not.toContain("'bitrix_sync'");
   });
 
+  it('permite agendar job para o futuro pela tela (DT-11 / item 718)', () => {
+    expect(hook).toContain('p_run_at');
+    expect(hook).toContain('runAt');
+    expect(page).toContain('type="datetime-local"');
+    expect(page).toContain('Agendado');
+    expect(page).not.toContain('RUN_AT');
+  });
+
   it('todo motivo devolvido pela RPC tem mensagem propria, sem cair no generico', () => {
     // 20270105091000 devolve tipo_requer_admin para gerente nos tipos que
     // disparam envio externo (email/whatsapp/slack/webhook/notification).
