@@ -1,11 +1,11 @@
 {
   "id": "llm-f03",
-  "name": "📡 LLM-F03 — Rastreamento Lalamove",
+  "name": "LLM-F03 - Eventos Lalamove",
   "active": true,
   "nodes": [
     {
       "id": "s3",
-      "name": "📋",
+      "name": "nota",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -14,14 +14,14 @@
       ],
       "parameters": {
         "width": 760,
-        "height": 180,
-        "content": "## 📡 F03 — Rastreamento (Lalamove → Bitrix24)\n**POST** `/webhook/lalamove-eventos`  \nRegistrar esta URL no **Lalamove Dashboard → Webhooks**\n\nEventos: ORDER_ACCEPTED · DRIVER_ARRIVED · ORDER_PICKED_UP · ORDER_DELIVERED · ORDER_CANCELLED",
-        "color": 6
+        "height": 240,
+        "content": "F03 - Eventos / rastreamento Lalamove\\n**POST** `/webhook/lalamove-eventos` -> **Responde 200 na hora**\\n\\n> Desde o desligamento do Bitrix24 o webhook oficial da Lalamove e a edge\\n> `lalamove-webhook`, que grava status, historico, POP e POD. Este fluxo\\n> fica como ponte opcional: recebe o evento, normaliza e, quando o pedido\\n> e concluido, aciona o F04 para conferir as provas.",
+        "color": 4
       }
     },
     {
       "id": "wh",
-      "name": "🎯 Webhook Eventos",
+      "name": "WEBHOOK",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
@@ -31,55 +31,38 @@
       "parameters": {
         "httpMethod": "POST",
         "path": "lalamove-eventos",
-        "responseMode": "onReceived",
+        "responseMode": "lastNode",
         "options": {}
       }
     },
     {
-      "id": "rv",
-      "name": "✅ Respond 200",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.1,
+      "id": "me",
+      "name": "MAP-EVENT",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
         480,
         320
       ],
       "parameters": {
-        "respondWith": "json",
-        "responseBody": "{\"ok\":true}",
-        "options": {
-          "responseCode": 200
-        }
+        "jsCode": "// Normaliza o evento da Lalamove. Substitui o mapeamento para os estagios do\n// Bitrix (PREPARATION/IN_PROCESS/WON/LOSE): o status agora vive em\n// `lalamove_orders.status` + `lalamove_status_history`, gravados pela edge\n// `lalamove-webhook`, que e a URL oficial registrada na Lalamove.\nconst i = $input.first().json;\nconst b = i.body || i;\nconst dados = (b && b.data && typeof b.data === 'object') ? b.data : b;\n\nconst txt = (v) => (typeof v === 'string' ? v.trim() : (v === undefined || v === null ? '' : String(v).trim()));\n\nconst orderId = txt(dados.orderId) || txt(dados.order_id);\nif (!orderId) throw new Error('Evento sem orderId: ' + JSON.stringify(b).slice(0, 200));\n\nconst event = (txt(dados.status) || txt(dados.event) || '').toUpperCase();\nconst eventId = txt(dados.eventId) || txt(dados.event_id);\n\n// POP/POD chegam no fim da entrega; o F04 confirma pela API.\nconst precisaProva = ['COMPLETED', 'DELIVERED'].indexOf(event) >= 0;\n\nreturn [{ json: {\n  orderId,\n  event,\n  eventId,\n  precisa_prova: precisaProva,\n  recebido_em: new Date().toISOString(),\n} }];"
       }
     },
     {
-      "id": "vl",
-      "name": "🔒 Valida HMAC",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        480,
-        480
-      ],
-      "parameters": {
-        "jsCode": "const crypto = require('crypto');\nconst body  = $input.first().json;\nconst ts    = body.headers?.['x-llm-timestamp'] || body.headers?.['x-request-timestamp'] || '';\nconst sig   = body.headers?.['x-llm-signature']  || body.headers?.['x-request-signature']  || '';\nif (!ts || !sig) return [{ json:{ valid:false, reason:'Missing signature headers', body } }];\nconst payload = JSON.stringify(body.body || body);\nconst raw     = ts + '\\r\\nPOST\\r\\n/webhook/lalamove-eventos\\r\\n\\r\\n' + payload;\nconst expected = crypto.createHmac('sha256','{{ $env.LALAMOVE_HMAC_SECRET }}').update(raw).digest('hex');\nreturn [{ json:{ valid: sig === expected, body: body.body || body } }];"
-      }
-    },
-    {
-      "id": "if",
-      "name": "❓ Sig OK?",
+      "id": "ifp",
+      "name": "PRECISA-PROVA",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
         700,
-        480
+        320
       ],
       "parameters": {
         "conditions": {
           "conditions": [
             {
-              "id": "v",
-              "leftValue": "={{ $json.valid }}",
+              "id": "pp",
+              "leftValue": "={{ $json.precisa_prova }}",
               "rightValue": true,
               "operator": {
                 "type": "boolean",
@@ -92,197 +75,106 @@
       }
     },
     {
-      "id": "rj",
-      "name": "⛔ Rejeitar 401",
-      "type": "n8n-nodes-base.noOp",
-      "typeVersion": 1,
+      "id": "ack",
+      "name": "RESPOND-200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
       "position": [
         920,
-        600
-      ],
-      "parameters": {}
-    },
-    {
-      "id": "mp",
-      "name": "🗺️ Map Event",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        920,
-        360
+        200
       ],
       "parameters": {
-        "jsCode": "const body      = $input.first().json.body || $input.first().json;\nconst eventType = body.eventType || body.event;\nconst orderId   = body.orderId || body.data?.orderId || '';\nconst driver    = body.data?.driver || body.driver || {};\n// Mapeamento evento → estágio B24\nconst STAGE = {\n  'ORDER_ACCEPTED':  'PREPARATION',\n  'DRIVER_ARRIVED':  'IN_PROCESS',\n  'ORDER_PICKED_UP': 'IN_PROCESS',\n  'ORDER_COMPLETED': 'WON',\n  'ORDER_DELIVERED': 'WON',\n  'ORDER_CANCELLED': 'LOSE',\n  'DRIVER_REJECTED': 'LOSE',\n};\nconst stage_key = STAGE[eventType] || null;\nreturn [{ json:{\n  eventType, orderId, driver, stage_key,\n  is_final: ['ORDER_COMPLETED','ORDER_DELIVERED','ORDER_CANCELLED','DRIVER_REJECTED'].includes(eventType),\n  trigger_pod: ['ORDER_COMPLETED','ORDER_DELIVERED'].includes(eventType),\n} }];"
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, orderId: $json.orderId, event: $json.event }) }}",
+        "options": {
+          "responseCode": 200
+        }
       }
     },
     {
-      "id": "fs",
-      "name": "🔗 Build Search",
+      "id": "wp",
+      "name": "ACIONAR-F04",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        920,
+        440
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "llm-f04",
+          "cachedResultName": "LLM-F04 - POP/POD Lalamove"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {}
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "fin",
+      "name": "FIM",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         1140,
-        360
+        440
       ],
       "parameters": {
-        "jsCode": "const d     = $input.first().json;\nconst token = $env.B24_TOKEN;\nreturn [{ json:{\n  ...d,\n  _url: 'https://promobrindes.bitrix24.com.br/rest/1/'+token+'/crm.item.list?entityTypeId=1690&filter[ufCrm276_1758817942]='+d.orderId+'&select[]=id&select[]=stageId&select[]=categoryId'\n} }];"
-      }
-    },
-    {
-      "id": "fi",
-      "name": "🔍 Find SPA",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1360,
-        360
-      ],
-      "parameters": {
-        "method": "GET",
-        "url": "={{ $json._url }}",
-        "options": {}
-      }
-    },
-    {
-      "id": "up",
-      "name": "📝 Build Update",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1580,
-        360
-      ],
-      "parameters": {
-        "jsCode": "const evtData = $('🗺️ Map Event').first().json;\nconst items   = $('🔍 Find SPA').first().json?.result?.items || [];\nconst token   = $env.B24_TOKEN;\nif (!items.length) return [{ json:{ skipped:true, reason:'orderId '+evtData.orderId+' não encontrado', _trigger_pod:false } }];\nconst item     = items[0];\nconst stageId  = evtData.stage_key ? 'DT1690_'+item.categoryId+':'+evtData.stage_key : null;\nconst fields   = stageId ? {stageId} : {};\nconst body     = {entityTypeId:1690,id:parseInt(item.id),fields};\nreturn [{ json:{\n  spa_id:       item.id,\n  orderId:      evtData.orderId,\n  eventType:    evtData.eventType,\n  _trigger_pod: evtData.trigger_pod,\n  _url:  'https://promobrindes.bitrix24.com.br/rest/1/'+token+'/crm.item.update',\n  _body: JSON.stringify(body),\n} }];"
-      }
-    },
-    {
-      "id": "b4",
-      "name": "💾 Bitrix24 Update",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1800,
-        360
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "={{ $json._url }}",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ $json._body }}",
-        "options": {}
-      }
-    },
-    {
-      "id": "pt",
-      "name": "🖼️ Trigger POD",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        2020,
-        360
-      ],
-      "parameters": {
-        "jsCode": "const d = $input.first().json;\nif (!d._trigger_pod || d.skipped) return [{ json:{ skipped:true } }];\ntry {\n  await this.helpers.httpRequest({\n    method:'POST', url:'https://webhook.atomicabr.com.br/webhook/lalamove-pod',\n    body:{spa_id:d.spa_id, orderId:d.orderId},\n    headers:{'Content-Type':'application/json'},\n    timeout:5000, ignoreHttpStatusErrors:true,\n  });\n} catch(e) { /* timeout esperado — F04 responde async */ }\nreturn [{ json:{ pod_triggered:true, spa_id:d.spa_id } }];"
+        "jsCode": "return [{ json: { ok: true, orderId: $json.orderId, event: $json.event, acao: 'sem prova a confirmar' } }];"
       }
     }
   ],
   "connections": {
-    "🎯 Webhook Eventos": {
+    "WEBHOOK": {
       "main": [
         [
           {
-            "node": "✅ Respond 200",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "🔒 Valida HMAC",
+            "node": "MAP-EVENT",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "🔒 Valida HMAC": {
+    "MAP-EVENT": {
       "main": [
         [
           {
-            "node": "❓ Sig OK?",
+            "node": "PRECISA-PROVA",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "❓ Sig OK?": {
+    "ACIONAR-F04": {
       "main": [
         [
           {
-            "node": "🗺️ Map Event",
+            "node": "FIM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PRECISA-PROVA": {
+      "main": [
+        [
+          {
+            "node": "RESPOND-200",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "⛔ Rejeitar 401",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "🗺️ Map Event": {
-      "main": [
-        [
-          {
-            "node": "🔗 Build Search",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "🔗 Build Search": {
-      "main": [
-        [
-          {
-            "node": "🔍 Find SPA",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "🔍 Find SPA": {
-      "main": [
-        [
-          {
-            "node": "📝 Build Update",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "📝 Build Update": {
-      "main": [
-        [
-          {
-            "node": "💾 Bitrix24 Update",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "💾 Bitrix24 Update": {
-      "main": [
-        [
-          {
-            "node": "🖼️ Trigger POD",
+            "node": "ACIONAR-F04",
             "type": "main",
             "index": 0
           }

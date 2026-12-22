@@ -575,7 +575,7 @@ F04_RESPOND = """={{ JSON.stringify({
 
 def fluxo_f04():
     nota = ("F04 - POP/POD Lalamove\\n"
-            "**POST** `/webhook/lalamove-pod` - `{ \\"orderId\\": \\"...\\" }`\\n\\n"
+            "**POST** `/webhook/lalamove-pod` - orderId no corpo\\n\\n"
             "> Busca o pedido na Lalamove e confirma POP e POD. A gravacao e feita pela\\n"
             "> edge `lalamove-api` (action `get-order` -> `lalamove_stop_proofs`), a mesma\\n"
             "> que o webhook da Lalamove usa. Nao ha mais Bitrix no caminho.")
@@ -595,3 +595,115 @@ def fluxo_f04():
         ("PARSE-POP-POD", ["RESPOND"]),
     ])
     return fluxo("llm-f04", "LLM-F04 - POP/POD Lalamove", nos, lig)
+
+
+# ===========================================================================
+# F00 - Bootstrap
+# ===========================================================================
+BOOTSTRAP = """// Bootstrap dos fluxos LLM-F00..F04 dentro do proprio n8n.
+// Antes: exigia N8N_API_KEY + B24_TOKEN (os fluxos falavam direto com o Bitrix24).
+// Agora: as edges `lalamove-api`, `lalamove-webhook` e `geo-gateway` substituem o
+// Bitrix, entao basta criar/atualizar os workflows.
+const vars = (typeof $vars !== 'undefined' && $vars) || (typeof $env !== 'undefined' ? $env : {});
+const API_KEY = vars.N8N_API_KEY || '';
+const SUPA_KEY = vars.SUPABASE_SERVICE_ROLE_KEY || '';
+const API_URL = (vars.N8N_API_URL || 'https://n8n.atomicabr.com.br/api/v1').replace(/\\/+$/, '');
+
+if (!API_KEY) throw new Error('Variavel N8N_API_KEY nao configurada em Settings > Variables');
+if (!SUPA_KEY) throw new Error('Variavel SUPABASE_SERVICE_ROLE_KEY nao configurada em Settings > Variables');
+
+const FLOWS = __FLOWS__;
+
+const H = { 'X-N8N-API-KEY': API_KEY, 'Content-Type': 'application/json' };
+const api = async (metodo, caminho, corpo) => await this.helpers.httpRequest({
+  method: metodo,
+  url: API_URL + caminho,
+  headers: H,
+  body: corpo,
+  json: true,
+  timeout: 60000,
+  ignoreHttpStatusErrors: true,
+});
+
+const existentes = await api('GET', '/workflows?limit=250');
+const lista = (existentes && (existentes.data || existentes)) || [];
+const porNome = {};
+for (const w of (Array.isArray(lista) ? lista : [])) porNome[w.name] = w;
+
+const summary = [];
+const webhooks = [];
+for (const f of FLOWS) {
+  const corpo = { name: f.name, nodes: f.nodes, connections: f.connections, settings: f.settings };
+  const atual = porNome[f.name];
+  let id = atual && atual.id;
+  if (id) {
+    await api('PUT', '/workflows/' + id, corpo);
+    summary.push({ fluxo: f.name, acao: 'ATUALIZADO', id });
+  } else {
+    const novo = await api('POST', '/workflows', corpo);
+    const criado = (novo && (novo.data || novo)) || {};
+    id = criado.id;
+    if (!id) throw new Error('n8n nao devolveu id para ' + f.name + ': ' + JSON.stringify(novo).slice(0, 300));
+    summary.push({ fluxo: f.name, acao: 'CRIADO', id });
+  }
+  await api('PATCH', '/workflows/' + id, { active: true });
+  for (const n of f.nodes) {
+    if (n.type === 'n8n-nodes-base.webhook') {
+      webhooks.push({ fluxo: f.name, metodo: 'POST',
+                      url: 'https://webhook.atomicabr.com.br/webhook/' + n.parameters.path });
+    }
+  }
+}
+
+const next_steps = [
+  'Registrar o webhook oficial na Lalamove: POST /functions/v1/lalamove-api com {"action":"set-webhook","url":"https://iecgydonctmabiijadsf.supabase.co/functions/v1/lalamove-webhook"}',
+  'Conferir em Settings > Variables que SUPABASE_SERVICE_ROLE_KEY existe e que a RPC lalamove_api_gravar_cotacao_ref foi aplicada (migration 20261222120000)',
+  'Disparar uma cotacao e um pedido reais e acompanhar em lalamove_quotations / lalamove_orders',
+];
+
+return [{ json: { summary, webhooks, next_steps } }];"""
+
+
+def fluxo_f00(js):
+    nota = ("F00 - Bootstrap\\n"
+            "Cria/atualiza e ativa **F01..F04** no n8n.\\n\\n"
+            "> Precisa de `N8N_API_KEY` e `SUPABASE_SERVICE_ROLE_KEY` em Settings -> Variables.\\n"
+            "> Nao usa mais `B24_TOKEN` (Bitrix24 descomissionado).")
+    nos = [
+        sticky("s0", [-220, -200], nota),
+        webhook("wh", "WEBHOOK", [260, 320], "lalamove-bootstrap"),
+        code("bs", "BOOTSTRAP", [480, 320], js),
+        respond("ok", "RESPOND", [700, 320], "={{ JSON.stringify($json) }}"),
+    ]
+    lig = conns([("WEBHOOK", ["BOOTSTRAP"]), ("BOOTSTRAP", ["RESPOND"])])
+    return fluxo("llm-f00", "LLM-F00 - Bootstrap Lalamove", nos, lig)
+
+
+# ===========================================================================
+# Saida
+# ===========================================================================
+def salvar(nome, dados):
+    caminho = os.path.join(SAIDA, nome)
+    with open(caminho, "w", encoding="utf-8") as fh:
+        json.dump(dados, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    print("escrito", nome, os.path.getsize(caminho), "bytes")
+
+
+def main():
+    f01, f02, f03, f04 = fluxo_f01(), fluxo_f02(), fluxo_f03(), fluxo_f04()
+    js = BOOTSTRAP.replace("__FLOWS__", json.dumps([f01, f02, f03, f04], ensure_ascii=False))
+    f00 = fluxo_f00(js)
+    for nome, dados in [("f00-bootstrap", f00), ("f01-cotacao", f01), ("f02-pedido", f02),
+                        ("f03-rastreamento", f03), ("f04-pop-pod", f04)]:
+        salvar(nome + ".json", dados)
+    salvar("bundle-import.json", {
+        "versao": "2026-12-sem-bitrix",
+        "descricao": ("Importa F00..F04 no n8n. Sem Bitrix24: cotacao e pedido usam a edge "
+                      "lalamove-api; eventos e POP/POD usam lalamove-webhook e get-order."),
+        "workflows": [f00, f01, f02, f03, f04],
+    })
+
+
+if __name__ == "__main__":
+    main()
