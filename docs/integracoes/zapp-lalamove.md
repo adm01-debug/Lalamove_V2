@@ -89,7 +89,7 @@ continua usando o fluxo atual.
 O coordenador do ecossistema determinou um endereco so para mensagem entre os sistemas Promo:
 `POST {ZAPP_EXTERNAL_SEND_URL}` = edge `external-send-message` do Zapp Web, header
 `x-cron-secret: <EXTERNAL_SEND_SECRET>`. Contrato completo no repositório do Zapp Web
-(`docs/integracoes/canal-mensagens-zapp.md`, lá).
+(arquivo `canal-mensagens-zapp.md`, em `docs/integracoes/` de lá).
 
 Implementado em `_shared/channels/zapp.ts` (`postViaPort`):
 

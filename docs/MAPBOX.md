@@ -53,7 +53,7 @@ Setar via: `supabase secrets set MAPBOX_SERVER_TOKEN=<valor> --project-ref iecgy
 | Componente | Arquivo | Estado |
 |---|---|---|
 | Token front | `supabase/functions/get-mapbox-token/index.ts` | ✅ `verify_jwt=true` declarado no `config.toml` |
-| ~~proxy antigo~~ | ~~`supabase/functions/mapbox-proxy/index.ts`~~ | ✅ **removida na etapa 61** — todo o tráfego passa pelo `geo-gateway` |
+| ~~proxy antigo~~ | `mapbox-proxy` (edge removida) | ✅ **removida na etapa 61** — todo o tráfego passa pelo `geo-gateway` |
 | Gateway novo | `supabase/functions/geo-gateway/` | ✅ implementado em `main` (`index.ts`, `resolver.ts`, `polyline.ts`, `metering.ts`, `providers/mapbox.ts`, `providers/google.ts`, testes) |
 | Provedor Google | `supabase/functions/geo-gateway/providers/google.ts` (`supports` :58-64) | ✅ implementado para `autocomplete`, `geocode`, `reverse`, `route`, `matrix`, `static`; `getProvider()` devolve `google` (`index.ts:110-113`); `provider-status` devolve `implemented: true` para os dois provedores (`index.ts:241`). `snap`/`isochrone`/`optimization`/`tilequery` continuam só Mapbox |
 | Hook front | `src/hooks/useGeo.ts` (`useMapbox.ts` é barrel `@deprecated`) | ✅ fala com o `geo-gateway` (etapa 60) |

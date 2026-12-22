@@ -11,8 +11,10 @@
  * Confere:
  *   1. todo `arquivo:linha` citado em `docs/**.md` existe e a linha citada
  *      existe no arquivo — exceto nos relatórios datados (`docs/auditorias/`,
- *      `docs/backups/`, `docs/qa/`, `docs/planos/`), onde a citação é registro
- *      histórico de um estado antigo do repositório e não referência viva;
+ *      `docs/backups/`, `docs/qa/`, `docs/planos/`) e em
+ *      `docs/ci/AUDITORIA_BRANCHES.md`, onde a citação é registro histórico de
+ *      um estado antigo do repositório (ou de arquivo que só existiu numa
+ *      branch) e não referência viva;
  *   2. toda tabela assinada em `postgres_changes` no `src/` está na publication
  *      `supabase_realtime`, provado por REPLAY das migrations (comentário de
  *      linha é ignorado, então rollback documentado não conta);
@@ -96,10 +98,14 @@ function documentos() {
  */
 const PREFIXO_RELATORIO = /^docs\/(?:auditorias|backups|qa|planos)\//;
 
+/** Documento que descreve arquivos que só existem em branch — citação não é referência viva. */
+const RELATORIOS_PONTUAIS = new Set(['docs/ci/AUDITORIA_BRANCHES.md']);
+
 const relatorios = new Set();
 const vivos = new Set();
 for (const doc of documentos()) {
-  const conjunto = PREFIXO_RELATORIO.test(doc.split(sep).join('/')) ? relatorios : vivos;
+  const chave = doc.split(sep).join('/');
+  const conjunto = PREFIXO_RELATORIO.test(chave) || RELATORIOS_PONTUAIS.has(chave) ? relatorios : vivos;
   conjunto.add(doc);
 }
 
