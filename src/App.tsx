@@ -119,7 +119,6 @@ const PAGINAS: Record<string, React.ComponentType> = {
   LalamoveQuotaPage,
   RiskRulesPage,
   WebhooksPage,
-  Bitrix24Page,
   UAPISettingsPage,
   LalamoveSettingsPage,
   MapsSettingsPage,

@@ -2,7 +2,7 @@
 // tabela manual ou no menu lateral. Este teste percorre as rotas reais de
 // `App.tsx` (tabela ROTAS_INTERNAS) e falha quando uma pagina perde o titulo.
 import { describe, it, expect } from 'vitest';
-import { tituloDaPagina } from '../AppLayout';
+import { tituloDaPagina } from '@/routes/route-config';
 import { ROTAS_INTERNAS } from '@/routes/route-config';
 
 /**

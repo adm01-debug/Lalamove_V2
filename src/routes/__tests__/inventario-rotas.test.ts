@@ -16,7 +16,7 @@ import {
   REDIRECIONAMENTOS,
   papelRequerido,
 } from '../route-config';
-import { tituloDaPagina } from '@/components/layout/AppLayout';
+import { tituloDaPagina } from '../route-config';
 
 /** Rotas publicas ficam fora do `ProtectedRoute` e nao tem titulo de menu. */
 const ROTAS_PUBLICAS = new Set(ROTAS_PUBLICAS_TABELA.map((rota) => rota.path));
