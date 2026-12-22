@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Regenera n8n/workflows/f01..f04 sem Bitrix24 e n8n/workflows/bundle-import.json.
+"""Regenera n8n/workflows/f00..f04 e bundle-import.json sem Bitrix24.
 
 Substituto do Bitrix24 (SPA 1690) nos fluxos Lalamove:
   - cotacao -> edge `lalamove-api` action `quotation` (grava `lalamove_quotations`)
   - pedido  -> edge `lalamove-api` action `order`     (grava `lalamove_orders` + `lalamove_stops`)
   - eventos -> edge `lalamove-webhook` (status, historico, POP/POD)
-  - POP/POD -> GET /v3/orders + edge `lalamove-api` action `get-order` (fallback do webhook)
+  - POP/POD -> edge `lalamove-api` action `get-order` (fallback do webhook)
 
 Uso: python3 scripts/n8n/gerar-workflows.py
 """
@@ -35,7 +35,7 @@ def no(id_, nome, tipo, versao, pos, params):
 
 
 def sticky(id_, pos, content, cor=4, largura=760, altura=240):
-    return no(id_, "\U0001F4CB", "n8n-nodes-base.stickyNote", 1, pos,
+    return no(id_, "nota", "n8n-nodes-base.stickyNote", 1, pos,
               {"width": largura, "height": altura, "content": content, "color": cor})
 
 
@@ -70,27 +70,17 @@ def http_supabase(id_, nome, pos, caminho, corpo, timeout_ms=None):
     return no(id_, nome, "n8n-nodes-base.httpRequest", 4.2, pos, params)
 
 
-def http_get(id_, nome, pos, url, headers, timeout_ms=20000):
-    return no(id_, nome, "n8n-nodes-base.httpRequest", 4.2, pos, {
-        "method": "GET",
-        "url": url,
-        "sendHeaders": True,
-        "headerParameters": {"parameters": headers},
-        "options": {"timeout": timeout_ms},
-    })
-
-
 def conns(pares):
-    """pares: lista de (origem, destinos) — cada origem tem um unico ramo de saida."""
+    """pares: [(origem, [destinos])] -> cada origem com um unico ramo de saida."""
     tabela = {}
     for origem, destinos in pares:
-        tabela.setdefault(origem, []).append(
-            [{"node": d, "type": "main", "index": 0} for d in destinos])
+        ramo = [{"node": d, "type": "main", "index": 0} for d in destinos]
+        tabela.setdefault(origem, []).append(ramo)
     return {o: {"main": r} for o, r in tabela.items()}
 
 
 def ramos(pares):
-    """pares: lista de (origem, destino, indice_do_ramo) — para nós IF/Switch."""
+    """pares: [(origem, destino, indice_do_ramo)] -> para nos IF/Switch."""
     tabela = {}
     for origem, destino, indice in pares:
         lista = tabela.setdefault(origem, [])
@@ -102,9 +92,11 @@ def ramos(pares):
 
 def fluxo(id_, nome, nos, ligacoes):
     return {"id": id_, "name": nome, "active": True, "nodes": nos,
-            "connections": ligacoes, "settings": SETTINGS, "meta": {}}# ─────────────────────────────────────────────────────────────────────────────
-# F01 — Cotação
-# ─────────────────────────────────────────────────────────────────────────────
+            "connections": ligacoes, "settings": SETTINGS, "meta": {}}
+
+# ===========================================================================
+# F01 - Cotacao
+# ===========================================================================
 F01_PARSE = """// Item Bitrix24->proprio: nao le mais campos do SPA (ufCrm276_*).
 // Aceita o formato proprio e o formato antigo em que a automacao do Bitrix
 // mandava o item do SPA inteiro (os mesmos dados sem o prefixo ufCrm276_).
@@ -137,8 +129,8 @@ return [{ json: {
 
 F01_BUILD = """// Etapa 42: geocode vem do geo-gateway (action "geocode"); coordenada em `location`.
 // A edge devolve a lista de enderecos direto no corpo; erro vem como { error: { message } }.
-const r0 = $('🌍 Geo Coleta').first().json;
-const r1 = $('🌍 Geo Entrega').first().json;
+const r0 = $('GEO-COLETA').first().json;
+const r1 = $('GEO-ENTREGA').first().json;
 if (r0 && r0.error) throw new Error('Geocode coleta falhou: ' + (r0.error.message || JSON.stringify(r0).slice(0, 200)));
 if (r1 && r1.error) throw new Error('Geocode entrega falhou: ' + (r1.error.message || JSON.stringify(r1).slice(0, 200)));
 const c0 = Array.isArray(r0) ? r0[0] : null;
@@ -146,18 +138,18 @@ const c1 = Array.isArray(r1) ? r1[0] : null;
 if (!c0 || !c0.location) throw new Error('Geocode coleta falhou: ' + JSON.stringify(r0).slice(0, 200));
 if (!c1 || !c1.location) throw new Error('Geocode entrega falhou: ' + JSON.stringify(r1).slice(0, 200));
 
-const p = $('📥 Parse').first().json;
+const p = $('PARSE').first().json;
 
-// Telefones que a automacao antiga mandava crus viram E.164 (+55…).
+// Telefones que a automacao antiga mandava crus viram E.164 (+55...).
 function e164(bruto) {
-  const digitos = String(bruto || '').replace(/\\D/g, '');
+  const digitos = String(bruto || '').replace(/[^0-9]/g, '');
   if (!digitos) return '';
   const nacional = digitos.startsWith('55') && digitos.length >= 12 ? digitos.slice(2) : digitos;
   if (nacional.length < 10 || nacional.length > 11) return '';
   return '+55' + nacional;
 }
 
-// Mapeamento vehicle_id (numerico) / serviceType (v3) -> serviceType da Lalamove.
+// vehicle_id (numerico) / serviceType (v3) -> serviceType da Lalamove.
 const POR_ID = { '120767': 'MOTORCYCLE', '121120': 'MPV', '666': 'VAN', '120768': 'TRUCK550' };
 const POR_NOME = {
   MOTORCYCLE: 'MOTORCYCLE', CAR: 'CAR', MPV: 'MPV', VAN: 'VAN',
@@ -193,7 +185,7 @@ return [{ json: {
 F01_PARSE_QUOTE = """const r = $input.first().json;
 if (r && r.error) {
   const msg = typeof r.error === 'string' ? r.error : (r.error.message || JSON.stringify(r.error));
-  throw new Error('Lalamove recusou a cotacao: ' + msg + (r.code ? ' [' + r.code + ']' : ''));
+  throw new Error('Lalamove recusou a cotacao: ' + msg);
 }
 const q = (r && r.data) || {};
 if (!q.quotationId) throw new Error('Sem quotationId: ' + JSON.stringify(r).slice(0, 300));
@@ -204,8 +196,8 @@ const dist = q.distance && q.distance.value ? (Number(q.distance.value) / 1000).
 const tempo = q.duration && q.duration.value ? Math.round(Number(q.duration.value) / 60) + ' min' : '';
 
 return [{ json: {
-  pedido_referencia: $('📥 Parse').first().json.pedido_referencia,
-  service_type: $('📐 Build Payload').first().json.service_type,
+  pedido_referencia: $('PARSE').first().json.pedido_referencia,
+  service_type: $('BUILD').first().json.service_type,
   quotation_id: q.quotationId,
   stop_coleta: stops[0] ? stops[0].stopId || '' : '',
   stop_entrega: stops.length > 1 ? stops[stops.length - 1].stopId || '' : '',
@@ -214,7 +206,7 @@ return [{ json: {
   distancia: dist,
   tempo,
   expires_at: q.expiresAt || '',
-  _tels: $('📐 Build Payload').first().json._tels,
+  _tels: $('BUILD').first().json._tels,
 } }];"""
 
 F01_TEL = """// Guarda os telefones (E.164) da cotacao para o F02, que nao os recebe no webhook.
@@ -228,13 +220,17 @@ const tels = JSON.parse(d._tels || '{}');
 let ref_ok = true;
 let ref_erro = '';
 try {
-  const resp = await this.helpers.httpRequest({
+  await this.helpers.httpRequest({
     method: 'POST',
     url: SUPABASE + '/rest/v1/rpc/lalamove_api_gravar_cotacao_ref',
     headers: HEADERS,
-    body: { p_quotation_id: d.quotation_id, p_pedido_referencia: d.pedido_referencia || null,
-            p_tel_coleta: tels.coleta || null, p_tel_entrega: tels.entrega || null,
-            p_service_type: d.service_type || null },
+    body: {
+      p_quotation_id: d.quotation_id,
+      p_pedido_referencia: d.pedido_referencia || null,
+      p_tel_coleta: tels.coleta || null,
+      p_tel_entrega: tels.entrega || null,
+      p_service_type: d.service_type || null,
+    },
     json: true,
     timeout: 10000,
   });
@@ -260,41 +256,45 @@ F01_RESPOND = """={{ JSON.stringify({
 
 
 def fluxo_f01():
+    notas = [
+        ("F01 - Cotacao Lalamove\\n**POST** `/webhook/lalamove-cotacao`\\n\\n"
+         "**Envia:** origem, destino, contatos, veiculo -> **Recebe:** quotationId, stopIds, preco\\n\\n"
+         "> Grava em `lalamove_quotations` pela edge `lalamove-api` (action `quotation`).\\n"
+         "> n8n -> Settings -> Variables: `SUPABASE_SERVICE_ROLE_KEY` (geocode via `geo-gateway`)."),
+    ]
     nos = [
-        sticky("s1", [-220, -200],
-               "## \U0001F69A F01 — Cotação Lalamove\n"
-               "**POST** `/webhook/lalamove-cotacao`\n\n"
-               "**Envia:** origem, destino, contatos, veículo → **Recebe:** quotationId, stopIds, preço\n\n"
-               "> Grava em `lalamove_quotations` pela edge `lalamove-api` (action `quotation`).\n"
-               "> n8n → Settings → Variables: `SUPABASE_SERVICE_ROLE_KEY` (geocode via `geo-gateway`)."),
-        webhook("wh", "\U0001F3AF Webhook", [260, 320], "lalamove-cotacao"),
-        code("p1", "\U0001F4E5 Parse", [480, 320], F01_PARSE),
-        http_supabase("g0", "\U0001F30D Geo Coleta", [700, 180], "geo-gateway",
+        sticky("s1", [-220, -200], notas[0]),
+        webhook("wh", "WEBHOOK", [260, 320], "lalamove-cotacao"),
+        code("p1", "PARSE", [480, 320], F01_PARSE),
+        http_supabase("g0", "GEO-COLETA", [700, 180], "geo-gateway",
                       "={{ JSON.stringify({ action: 'geocode', address: $json.end_coleta, country: 'BR', language: 'pt-BR', limit: 1 }) }}"),
-        http_supabase("g1", "\U0001F30D Geo Entrega", [700, 460], "geo-gateway",
+        http_supabase("g1", "GEO-ENTREGA", [700, 460], "geo-gateway",
                       "={{ JSON.stringify({ action: 'geocode', address: $json.end_entrega, country: 'BR', language: 'pt-BR', limit: 1 }) }}"),
-        code("bp", "\U0001F4D0 Build Payload", [920, 320], F01_BUILD),
-        http_supabase("rq", "\U0001F680 Cotar (lalamove-api)", [1140, 320], "lalamove-api",
+        code("bp", "BUILD", [920, 320], F01_BUILD),
+        http_supabase("rq", "COTAR", [1140, 320], "lalamove-api",
                       "={{ $json._body }}", timeout_ms=30000),
-        code("pq", "\U0001F4CA Parse Quote", [1360, 320], F01_PARSE_QUOTE),
-        code("tr", "\U0001F4BE Guardar referencia", [1580, 320], F01_TEL),
-        respond("ok", "\u2705 Respond", [1800, 320], F01_RESPOND),
+        code("pq", "PARSE-QUOTE", [1360, 320], F01_PARSE_QUOTE),
+        code("tr", "GUARDAR-REF", [1580, 320], F01_TEL),
+        respond("ok", "RESPOND", [1800, 320], F01_RESPOND),
     ]
     lig = conns([
-        ("\U0001F3AF Webhook", ["\U0001F4E5 Parse"]),
-        ("\U0001F4E5 Parse", ["\U0001F30D Geo Coleta", "\U0001F30D Geo Entrega"]),
-        ("\U0001F30D Geo Coleta", ["\U0001F4D0 Build Payload"]),
-        ("\U0001F30D Geo Entrega", ["\U0001F4D0 Build Payload"]),
-        ("\U0001F4D0 Build Payload", ["\U0001F680 Cotar (lalamove-api)"]),
-        ("\U0001F680 Cotar (lalamove-api)", ["\U0001F4CA Parse Quote"]),
-        ("\U0001F4CA Parse Quote", ["\U0001F4BE Guardar referencia"]),
-        ("\U0001F4BE Guardar referencia", ["\u2705 Respond"]),
+        ("WEBHOOK", ["PARSE"]),
+        ("PARSE", ["GEO-COLETA", "GEO-ENTREGA"]),
+        ("GEO-COLETA", ["BUILD"]),
+        ("GEO-ENTREGA", ["BUILD"]),
+        ("BUILD", ["COTAR"]),
+        ("COTAR", ["PARSE-QUOTE"]),
+        ("PARSE-QUOTE", ["GUARDAR-REF"]),
+        ("GUARDAR-REF", ["RESPOND"]),
     ])
-    return fluxo("llm-f01", "\U0001F69A LLM-F01 — Cotação Lalamove", nos, lig)# ─────────────────────────────────────────────────────────────────────────────
-# F02 — Pedido
-# ─────────────────────────────────────────────────────────────────────────────
+    return fluxo("llm-f01", "LLM-F01 - Cotacao Lalamove", nos, lig)
+
+
+# ===========================================================================
+# F02 - Pedido
+# ===========================================================================
 F02_REF = """// Le a cotacao (lalamove_quotations, gravada pelo F01 via lalamove-api) e a
-// referencia que o F01 guardou. Substitui o `crm.item.get` do Bitrix.
+// referencia que o F01 guardou em lalamove_cotacao_ref. Substitui o `crm.item.get`.
 const i = $input.first().json;
 const b = i.body || i;
 const txt = (v) => (typeof v === 'string' ? v.trim() : (v === undefined || v === null ? '' : String(v).trim()));
@@ -306,10 +306,10 @@ if (!quotation_id && !pedido_referencia) {
 }
 
 const base = SUPABASE + '/rest/v1';
-const pedir = async (filtro) => {
+const pedir = async (caminho) => {
   const resp = await this.helpers.httpRequest({
-    method: 'GET', url: base + '/lalamove_quotations?' + filtro + '&select=*&limit=1',
-    headers: HEADERS, json: true, timeout: 10000, ignoreHttpStatusErrors: true,
+    method: 'GET', url: base + caminho, headers: HEADERS, json: true,
+    timeout: 10000, ignoreHttpStatusErrors: true,
   });
   return Array.isArray(resp) ? resp : [];
 };
@@ -317,7 +317,7 @@ const pedir = async (filtro) => {
 const filtro = quotation_id
   ? 'quotation_id=eq.' + encodeURIComponent(quotation_id)
   : 'pedido_referencia=eq.' + encodeURIComponent(pedido_referencia) + '&order=created_at.desc';
-const cotacoes = await pedir(filtro);
+const cotacoes = await pedir('/lalamove_quotations?' + filtro + '&select=*&limit=1');
 if (!cotacoes.length) {
   throw new Error('Cotacao nao encontrada em lalamove_quotations (' + (quotation_id || pedido_referencia) + '). Rode o F01 primeiro.');
 }
@@ -327,12 +327,8 @@ if (cot.expires_at && Date.parse(cot.expires_at) <= Date.now()) {
   throw new Error('Cotacao ' + cot.quotation_id + ' venceu em ' + cot.expires_at + '. Cote novamente (F01).');
 }
 
-const refResp = await this.helpers.httpRequest({
-  method: 'GET',
-  url: base + '/lalamove_quotacao_ref?quotation_id=eq.' + encodeURIComponent(cot.quotation_id) + '&select=*&limit=1',
-  headers: HEADERS, json: true, timeout: 10000, ignoreHttpStatusErrors: true,
-});
-const ref = (Array.isArray(refResp) && refResp[0]) || {};
+const refs = await pedir('/lalamove_cotacao_ref?quotation_id=eq.' + encodeURIComponent(cot.quotation_id) + '&select=*&limit=1');
+const ref = refs[0] || {};
 
 const stops = Array.isArray(cot.stops) ? cot.stops : [];
 const sc = stops[0] && stops[0].stopId ? stops[0].stopId : '';
@@ -352,10 +348,10 @@ return [{ json: {
   stop_entrega: se,
 } }];"""
 
-F02_BUILD = """const d = $('🔗 Ler cotacao').first().json;
+F02_BUILD = """const d = $('LER-COTACAO').first().json;
 
 function e164(bruto) {
-  const digitos = String(bruto || '').replace(/\\D/g, '');
+  const digitos = String(bruto || '').replace(/[^0-9]/g, '');
   if (!digitos) return '';
   const nacional = digitos.startsWith('55') && digitos.length >= 12 ? digitos.slice(2) : digitos;
   if (nacional.length < 10 || nacional.length > 11) return '';
@@ -367,7 +363,7 @@ const telDest = e164(d.tel_dest);
 if (!telColeta) throw new Error('tel_coleta obrigatorio para criar o pedido (ex.: +5511999998888)');
 if (!telDest) throw new Error('tel_dest obrigatorio para criar o pedido (ex.: +5511999998888)');
 
-// A edge revalida preco e, se a cotacao venceu, recota sozinha (409 tratado no Parse).
+// A edge revalida preco e, se a cotacao venceu, recota sozinha.
 const corpo = {
   action: 'order',
   quotationId: d.quotation_id,
@@ -387,8 +383,11 @@ const corpo = {
 };
 if (d.service_type) corpo.serviceType = d.service_type;
 
-return [{ json: { pedido_referencia: d.pedido_referencia, quotation_id: d.quotation_id,
-                  _body: JSON.stringify(corpo) } }];"""
+return [{ json: {
+  pedido_referencia: d.pedido_referencia,
+  quotation_id: d.quotation_id,
+  _body: JSON.stringify(corpo),
+} }];"""
 
 F02_PARSE = """const r = $input.first().json;
 if (r && r.error) {
@@ -403,8 +402,8 @@ const pb = o.priceBreakdown || {};
 
 return [{ json: {
   orderId: o.orderId,
-  pedido_referencia: $('🔗 Ler cotacao').first().json.pedido_referencia,
-  quotation_id: $('🔗 Ler cotacao').first().json.quotation_id,
+  pedido_referencia: $('LER-COTACAO').first().json.pedido_referencia,
+  quotation_id: $('LER-COTACAO').first().json.quotation_id,
   share_link: o.shareLink || '',
   status: o.status || '',
   total: pb.total !== undefined ? String(pb.total) : '',
@@ -424,60 +423,58 @@ F02_RESPOND = """={{ JSON.stringify({
 
 
 def fluxo_f02():
+    nota = ("F02 - Pedido Lalamove\\n**POST** `/webhook/lalamove-pedido`\\n\\n"
+            "**Envia:** `quotation_id` (ou `pedido_referencia`) -> **Recebe:** orderId, link de acompanhamento\\n\\n"
+            "> Le a cotacao em `lalamove_quotations` e cria o pedido pela edge `lalamove-api`\\n"
+            "> (action `order`), que grava em `lalamove_orders` e `lalamove_stops`.")
     nos = [
-        sticky("s2", [-220, -200],
-               "## \U0001F4E6 F02 — Pedido Lalamove\n"
-               "**POST** `/webhook/lalamove-pedido`\n\n"
-               "**Envia:** `quotation_id` (ou `pedido_referencia`) → **Recebe:** orderId, link de acompanhamento\n\n"
-               "> Le a cotação em `lalamove_quotations` e cria o pedido pela edge `lalamove-api`\n"
-               "> (action `order`), que grava em `lalamove_orders` e `lalamove_stops`."),
-        webhook("wh", "\U0001F3AF Webhook", [260, 320], "lalamove-pedido"),
-        code("lr", "\U0001F517 Ler cotacao", [480, 320], F02_REF),
-        code("bo", "\U0001F4D0 Build Order", [700, 320], F02_BUILD),
-        http_supabase("po", "\U0001F680 Criar pedido (lalamove-api)", [920, 320], "lalamove-api",
+        sticky("s2", [-220, -200], nota),
+        webhook("wh", "WEBHOOK", [260, 320], "lalamove-pedido"),
+        code("lr", "LER-COTACAO", [480, 320], F02_REF),
+        code("bo", "BUILD", [700, 320], F02_BUILD),
+        http_supabase("po", "CRIAR-PEDIDO", [920, 320], "lalamove-api",
                       "={{ $json._body }}", timeout_ms=30000),
-        code("p2", "\U0001F4CA Parse Order", [1140, 320], F02_PARSE),
-        respond("ok", "\u2705 Respond", [1360, 320], F02_RESPOND),
+        code("p2", "PARSE-ORDER", [1140, 320], F02_PARSE),
+        respond("ok", "RESPOND", [1360, 320], F02_RESPOND),
     ]
     lig = conns([
-        ("\U0001F3AF Webhook", ["\U0001F517 Ler cotacao"]),
-        ("\U0001F517 Ler cotacao", ["\U0001F4D0 Build Order"]),
-        ("\U0001F4D0 Build Order", ["\U0001F680 Criar pedido (lalamove-api)"]),
-        ("\U0001F680 Criar pedido (lalamove-api)", ["\U0001F4CA Parse Order"]),
-        ("\U0001F4CA Parse Order", ["\u2705 Respond"]),
+        ("WEBHOOK", ["LER-COTACAO"]),
+        ("LER-COTACAO", ["BUILD"]),
+        ("BUILD", ["CRIAR-PEDIDO"]),
+        ("CRIAR-PEDIDO", ["PARSE-ORDER"]),
+        ("PARSE-ORDER", ["RESPOND"]),
     ])
-    return fluxo("llm-f02", "\U0001F4E6 LLM-F02 — Pedido Lalamove", nos, lig)
+    return fluxo("llm-f02", "LLM-F02 - Pedido Lalamove", nos, lig)
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# F03 — Eventos / rastreamento
-# ─────────────────────────────────────────────────────────────────────────────
-F03_MAP = """// Normaliza o evento da Lalamove para o formato que o F04 (POP/POD) consome.
-// Substitui o mapeamento para os estagios do Bitrix (PREPARATION/IN_PROCESS/WON/LOSE):
-// o status agora vive em `lalamove_orders.status` + `lalamove_status_history`,
-// gravados pela edge `lalamove-webhook`, que passa a ser a URL oficial do webhook.
+# ===========================================================================
+# F03 - Eventos / rastreamento
+# ===========================================================================
+F03_MAP = """// Normaliza o evento da Lalamove. Substitui o mapeamento para os estagios do
+// Bitrix (PREPARATION/IN_PROCESS/WON/LOSE): o status agora vive em
+// `lalamove_orders.status` + `lalamove_status_history`, gravados pela edge
+// `lalamove-webhook`, que e a URL oficial registrada na Lalamove.
 const i = $input.first().json;
 const b = i.body || i;
-const dados = (b && b.data) && typeof b.data === 'object' ? b.data : b;
+const dados = (b && b.data && typeof b.data === 'object') ? b.data : b;
 
 const txt = (v) => (typeof v === 'string' ? v.trim() : (v === undefined || v === null ? '' : String(v).trim()));
 
 const orderId = txt(dados.orderId) || txt(dados.order_id);
 if (!orderId) throw new Error('Evento sem orderId: ' + JSON.stringify(b).slice(0, 200));
 
-const status = (txt(dados.status) || txt(dados.event) || '').toUpperCase();
+const event = (txt(dados.status) || txt(dados.event) || '').toUpperCase();
 const eventId = txt(dados.eventId) || txt(dados.event_id);
 
-// POP/POD chegam no fim da entrega; o F04 confirma pela API para nao depender do payload.
-const precisaProva = ['COMPLETED', 'DELIVERED'].includes(status);
+// POP/POD chegam no fim da entrega; o F04 confirma pela API.
+const precisaProva = ['COMPLETED', 'DELIVERED'].indexOf(event) >= 0;
 
 return [{ json: {
   orderId,
-  event: status,
+  event,
   eventId,
   precisa_prova: precisaProva,
   recebido_em: new Date().toISOString(),
-  raw: JSON.stringify(b).slice(0, 2000),
 } }];"""
 
 F03_FALSE = """return [{ json: { ok: true, orderId: $json.orderId, event: $json.event, acao: 'sem prova a confirmar' } }];"""
@@ -486,18 +483,17 @@ F03_RESPOND = """={{ JSON.stringify({ ok: true, orderId: $json.orderId, event: $
 
 
 def fluxo_f03():
+    nota = ("F03 - Eventos / rastreamento Lalamove\\n"
+            "**POST** `/webhook/lalamove-eventos` -> **Responde 200 na hora**\\n\\n"
+            "> Desde o desligamento do Bitrix24 o webhook oficial da Lalamove e a edge\\n"
+            "> `lalamove-webhook`, que grava status, historico, POP e POD. Este fluxo\\n"
+            "> fica como ponte opcional: recebe o evento, normaliza e, quando o pedido\\n"
+            "> e concluido, aciona o F04 para conferir as provas.")
     nos = [
-        sticky("s3", [-220, -200],
-               "## \U0001F5FA\uFE0F F03 — Eventos / rastreamento Lalamove\n"
-               "**POST** `/webhook/lalamove-eventos` → **Responde 200 na hora**\n\n"
-               "> Desde o desligamento do Bitrix24 o webhook oficial da Lalamove é a edge\n"
-               "> `lalamove-webhook`, que grava status, histórico, POP e POD. Este fluxo\n"
-               "> fica como **ponte opcional**: recebe o evento, normaliza e, quando o\n"
-               "> pedido é concluído, aciona o F04 para conferir as provas."),
-        webhook("wh", "\U0001F3AF Webhook", [260, 320], "lalamove-eventos"),
-        code("me", "\U0001F5FA\uFE0F Map Event", [480, 320], F03_MAP),
-        respond("ack", "\u2705 Respond 200", [700, 180], F03_RESPOND),
-        no("ifp", "\U0001F9EA Precisa prova?", "n8n-nodes-base.if", 2, [700, 480], {
+        sticky("s3", [-220, -200], nota),
+        webhook("wh", "WEBHOOK", [260, 320], "lalamove-eventos"),
+        code("me", "MAP-EVENT", [480, 320], F03_MAP),
+        no("ifp", "PRECISA-PROVA", "n8n-nodes-base.if", 2, [700, 320], {
             "conditions": {"conditions": [{
                 "id": "pp",
                 "leftValue": "={{ $json.precisa_prova }}",
@@ -505,30 +501,31 @@ def fluxo_f03():
                 "operator": {"type": "boolean", "operation": "equals"},
             }], "options": {}},
         }),
-        no("wp", "\U0001F517 Acionar F04", "n8n-nodes-base.executeWorkflow", 1.2, [920, 380], {
+        respond("ack", "RESPOND-200", [920, 200], F03_RESPOND),
+        no("wp", "ACIONAR-F04", "n8n-nodes-base.executeWorkflow", 1.2, [920, 440], {
             "source": "database",
-            "workflowId": {"__rl": True, "mode": "list", "value": "llm-f04", "cachedResultName": "\U0001F4F8 LLM-F04 — POP/POD Lalamove"},
+            "workflowId": {"__rl": True, "mode": "list", "value": "llm-f04",
+                           "cachedResultName": "LLM-F04 - POP/POD Lalamove"},
             "workflowInputs": {"mappingMode": "defineBelow", "value": {}},
             "options": {},
         }),
-        code("fin", "\U0001F4CA Fim (sem prova)", [920, 600], F03_FALSE),
+        code("fin", "FIM", [1140, 440], F03_FALSE),
     ]
     lig = conns([
-        ("\U0001F3AF Webhook", ["\U0001F5FA\uFE0F Map Event"]),
-        ("\U0001F5FA\uFE0F Map Event", ["\U0001F9EA Precisa prova?"]),
+        ("WEBHOOK", ["MAP-EVENT"]),
+        ("MAP-EVENT", ["PRECISA-PROVA"]),
+        ("ACIONAR-F04", ["FIM"]),
     ])
     lig.update(ramos([
-        ("\U0001F9EA Precisa prova?", "\U0001F517 Acionar F04", 0),
-        ("\U0001F9EA Precisa prova?", "\U0001F4CA Fim (sem prova)", 1),
+        ("PRECISA-PROVA", "RESPOND-200", 0),
+        ("PRECISA-PROVA", "ACIONAR-F04", 1),
     ]))
-    lig["\U0001F5FA\uFE0F Map Event"]["main"].append([])  # ramo sem uso: mantém índices estáveis
-    lig["\U0001F3AF Webhook"]["main"].insert(0, [{"node": "\u2705 Respond 200", "type": "main", "index": 0}])
-    return fluxo("llm-f03", "\U0001F5FA\uFE0F LLM-F03 — Eventos Lalamove", nos, lig)
+    return fluxo("llm-f03", "LLM-F03 - Eventos Lalamove", nos, lig)
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# F04 — POP / POD
-# ─────────────────────────────────────────────────────────────────────────────
+# ===========================================================================
+# F04 - POP / POD
+# ===========================================================================
 F04_REQ = """// POP/POD nao vao mais para o Bitrix (SPA 1690) nem geram comentario de timeline.
 // A prova e buscada na Lalamove e gravada pela edge `lalamove-api` action
 // `get-order`, que sincroniza `lalamove_stop_proofs` + `lalamove_orders.pod_received`.
@@ -552,15 +549,14 @@ const o = pacote.lalamove || pacote;
 const stops = Array.isArray(o.stops) ? o.stops : [];
 const prova = (s) => {
   const p = (s && (s.proofOfDelivery || s.proofOfPickup)) || {};
-  const feito = !!(p.signature || p.photo || p.recipientName || p.time || (Array.isArray(p.proofs) && p.proofs.length));
-  return feito;
+  return !!(p.signature || p.photo || p.recipientName || p.time || (Array.isArray(p.proofs) && p.proofs.length));
 };
-const pop = stops.length ? prova(stops[0]) : false;
-const pod = stops && stops.length > 1 ? prova(stops[stops.length - 1]) : false;
+const pop = stops.length > 0 ? prova(stops[0]) : false;
+const pod = stops.length > 1 ? prova(stops[stops.length - 1]) : false;
 
 return [{ json: {
   ok: true,
-  orderId: o.orderId || $('📥 Parse Input').first().json.orderId,
+  orderId: o.orderId || $('PARSE-INPUT').first().json.orderId,
   status: o.status || '',
   pop_realizado: pop,
   pod_realizado: pod,
@@ -568,29 +564,34 @@ return [{ json: {
   pedido_referencia: (o.metadata && o.metadata.internalOrderId) || '',
 } }];"""
 
-F04_RESPOND = """={{ JSON.stringify({ ok: true, orderId: $json.orderId, status: $json.status,
-                        popRealizado: $json.pop_realizado, podRealizado: $json.pod_realizado }) }}"""
+F04_RESPOND = """={{ JSON.stringify({
+  ok: true,
+  orderId: $json.orderId,
+  status: $json.status,
+  popRealizado: $json.pop_realizado,
+  podRealizado: $json.pod_realizado,
+}) }}"""
 
 
 def fluxo_f04():
+    nota = ("F04 - POP/POD Lalamove\\n"
+            "**POST** `/webhook/lalamove-pod` - `{ \\"orderId\\": \\"...\\" }`\\n\\n"
+            "> Busca o pedido na Lalamove e confirma POP e POD. A gravacao e feita pela\\n"
+            "> edge `lalamove-api` (action `get-order` -> `lalamove_stop_proofs`), a mesma\\n"
+            "> que o webhook da Lalamove usa. Nao ha mais Bitrix no caminho.")
     nos = [
-        sticky("s4", [-220, -200],
-               "## \U0001F4F8 F04 — POP/POD Lalamove\n"
-               "**POST** `/webhook/lalamove-pod` — `{ \"orderId\": \"...\" }`\n\n"
-               "> Busca o pedido na Lalamove e confirma POP e POD. A grava\u00e7\u00e3o \u00e9 feita pela\n"
-               "> edge `lalamove-api` (action `get-order` → `lalamove_stop_proofs`),\n"
-               "> a mesma que o webhook da Lalamove usa. N\u00e3o h\u00e1 mais Bitrix no caminho."),
-        webhook("wh", "\U0001F3AF Webhook", [260, 320], "lalamove-pod"),
-        code("pi", "\U0001F4E5 Parse Input", [480, 320], F04_REQ),
-        http_supabase("go", "\U0001F4E6 Buscar pedido (lalamove-api)", [700, 320], "lalamove-api",
+        sticky("s4", [-220, -200], nota),
+        webhook("wh", "WEBHOOK", [260, 320], "lalamove-pod"),
+        code("pi", "PARSE-INPUT", [480, 320], F04_REQ),
+        http_supabase("go", "BUSCAR-PEDIDO", [700, 320], "lalamove-api",
                       "={{ $json._body }}", timeout_ms=30000),
-        code("pp", "\U0001F4CA Parse POP+POD", [920, 320], F04_PARSE),
-        respond("ok", "\u2705 Respond", [1140, 320], F04_RESPOND),
+        code("pp", "PARSE-POP-POD", [920, 320], F04_PARSE),
+        respond("ok", "RESPOND", [1140, 320], F04_RESPOND),
     ]
     lig = conns([
-        ("\U0001F3AF Webhook", ["\U0001F4E5 Parse Input"]),
-        ("\U0001F4E5 Parse Input", ["\U0001F4E6 Buscar pedido (lalamove-api)"]),
-        ("\U0001F4E6 Buscar pedido (lalamove-api)", ["\U0001F4CA Parse POP+POD"]),
-        ("\U0001F4CA Parse POP+POD", ["\u2705 Respond"]),
+        ("WEBHOOK", ["PARSE-INPUT"]),
+        ("PARSE-INPUT", ["BUSCAR-PEDIDO"]),
+        ("BUSCAR-PEDIDO", ["PARSE-POP-POD"]),
+        ("PARSE-POP-POD", ["RESPOND"]),
     ])
-    return fluxo("llm-f04", "\U0001F4F8 LLM-F04 — POP/POD Lalamove", nos, lig)
+    return fluxo("llm-f04", "LLM-F04 - POP/POD Lalamove", nos, lig)
