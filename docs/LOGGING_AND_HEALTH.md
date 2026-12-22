@@ -79,8 +79,8 @@ Para medir um trecho pontual, use `performance.now()` em volta da operação e r
 | Edge Functions | `checkEdgeFunctions` | `invoke('get-mapbox-token', { healthCheck: true })` |
 | Realtime | `checkRealtime` | canais do Supabase com estado `joined` |
 | Cache | `checkCache` | tabelas + `cache_status` (views vencidas) |
-| Queue | `checkQueue` | `webhook_events` não processados e `job_queue` pendentes |
-| Lalamove / Evolution / Mapbox | `checkExternalAPI` | edge `check-external-api` (secret fica no servidor) |
+| Queue | `checkQueue` | `webhook_events` não processados e `bitrix24_sync` pendentes |
+| Lalamove / Bitrix24 / Evolution / Mapbox | `checkExternalAPI` | edge `check-external-api` (secret fica no servidor) |
 
 Sondas que gastam requisito de terceiro passam por `comCacheDeSonda` (FE-093); banco e realtime rodam
 em todo ciclo.
@@ -167,7 +167,7 @@ const lalamove = await checkLalamoveAPI();   // healthChecks.ts:195
 
 // Por dentro (healthChecks.ts:184):
 const { data } = await supabase.functions.invoke('check-external-api', {
-  body: { service: 'lalamove' },             // 'lalamove' | 'evolution' | 'mapbox' (o nome legado 'bitrix24' ainda responde à sonda dos espelhos do Singu)
+  body: { service: 'lalamove' },             // 'lalamove' | 'bitrix24' | 'evolution' | 'mapbox'
 });
 
 // A edge check-external-api faz a chamada com as secrets do projeto

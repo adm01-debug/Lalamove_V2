@@ -412,7 +412,7 @@ Retorna estrutura idêntica ao POST 201. Útil para verificar validade antes de 
     ],
     "metadata": {
       "pedido_interno": "12345",
-      "sistema":        "lalamove_v2"
+      "sistema":        "bitrix24"
     }
   }
 }

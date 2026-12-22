@@ -1,7 +1,7 @@
 # P-09 · Validacao de transicoes de status ausente no schema
 
 **Status:** RESOLVIDO — enum completo e guarda de transicao existem no repo (conferido em 2026-12-19, item 824)
-**Origem:** docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md (secao lacunas)
+**Origem:** o glossário/lacunas gerado na branch `contexto` (secao lacunas)
 
 > **Conferido no repo (2026-12-19, item 824):**
 >

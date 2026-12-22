@@ -102,7 +102,7 @@ const trustedIPs = [
 **Ações:**
 1. Update lalamove_orders
 2. Insert status_history
-3. Publica o evento na malha (`corrida.status`) — o Bitrix24 foi desligado
+3. Sync com Bitrix24 (se configurado)
 
 ## Monitoramento
 

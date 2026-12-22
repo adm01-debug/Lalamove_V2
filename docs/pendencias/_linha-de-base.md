@@ -9,8 +9,9 @@
 > que já nascia desatualizado. O inventário mora em `inventario/estado/`, que é
 > o lugar certo (ver `inventario/estado/README.md`) — aqui fica só o que se prova rodando comando.
 >
-> **Correção de 2026-12-17 (item 827):** a versão anterior apontava para `docs/mapa-repo.md`, arquivo que
-> não existe. O inventário de fato é gerado por `scripts/inventario/` e versionado em `inventario/estado/`.
+> **Correção de 2026-12-17 (item 827), ajustada em 2026-12-22 (item 870):** a versão anterior apontava
+> para um mapa do repositório que não existe em `docs/`. O inventário de fato é gerado por
+> `scripts/inventario/` e versionado em `inventario/estado/`.
 
 ## Comandos de validação
 
@@ -69,5 +70,5 @@ quem mede isso hoje é o job `security` do CI
 |---|---|---|---|
 | docs/audit_report.md | checklist Implementado vs. Pendente (seção 5) | 14/05/2026 | Desatualizado: marca MFA "Parcial", mas useMFA.ts/MFAEnroll/MFASettings/MFAVerify/Passkey* existem |
 | docs/LEVANTAMENTO_COMPLETO_FUNCIONALIDADES.md | inventário quantitativo | 15/03/2026 | sem marcação de status |
-| docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md (branch `contexto`) | lacunas técnicas | 2026-11-20 | gerado automaticamente |
+| o glossário/lacunas gerado na branch `contexto` (branch `contexto`) | lacunas técnicas | 2026-11-20 | gerado automaticamente |
 | docs/agentes/* | regras de domínio e banco | atual | autoritativo |

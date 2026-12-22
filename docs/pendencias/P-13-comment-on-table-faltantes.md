@@ -1,10 +1,10 @@
 ﻿# P-13 · Documentar tabelas sem COMMENT ON TABLE
 
 **Status:** CONCLUÍDO (2026-11-21) — migration `20261121100000_add_table_comments.sql` mergeada (PR #103, squash `a614869`) e aplicada em produção via Management API; 55/55 `COMMENT ON TABLE` confirmados no banco vivo.
-**Origem:** `docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md` (auto-gerado): ~40 das 65 tabelas sem `COMMENT ON TABLE` ("sem COMMENT ON TABLE — significado não documentado").
+**Origem:** `o glossário/lacunas gerado na branch `contexto`` (auto-gerado): ~40 das 65 tabelas sem `COMMENT ON TABLE` ("sem COMMENT ON TABLE — significado não documentado").
 
 ## O que é
-O schema real do banco (65 tabelas, snapshot `docs/contexto/supabase/tables.md`) tem a maioria das tabelas sem comentário descritivo. Sem `COMMENT ON TABLE`, o glossário auto-gerado não consegue documentar o significado de entidades centrais como `drivers`, `lalamove_orders`, `alerts`, `driver_evaluations` etc.
+O schema real do banco (65 tabelas, snapshot `o inventário de tabelas gerado na branch `contexto``) tem a maioria das tabelas sem comentário descritivo. Sem `COMMENT ON TABLE`, o glossário auto-gerado não consegue documentar o significado de entidades centrais como `drivers`, `lalamove_orders`, `alerts`, `driver_evaluations` etc.
 
 ## Impacto no negócio
 - Manutenção e auditoria: o próximo agente/humano não descobre o que cada tabela significa olhando o schema.
