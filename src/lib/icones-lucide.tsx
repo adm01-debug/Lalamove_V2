@@ -41,6 +41,7 @@ import {
   Bug as BugReal,
   Building2 as Building2Real,
   Calendar as CalendarReal,
+  CalendarClock as CalendarClockReal,
   CalendarIcon as CalendarIconReal,
   CalendarRange as CalendarRangeReal,
   Camera as CameraReal,
@@ -270,6 +271,7 @@ export const Briefcase: LucideIcon = decorar(BriefcaseReal);
 export const Bug: LucideIcon = decorar(BugReal);
 export const Building2: LucideIcon = decorar(Building2Real);
 export const Calendar: LucideIcon = decorar(CalendarReal);
+export const CalendarClock: LucideIcon = decorar(CalendarClockReal);
 export const CalendarIcon: LucideIcon = decorar(CalendarIconReal);
 export const CalendarRange: LucideIcon = decorar(CalendarRangeReal);
 export const Camera: LucideIcon = decorar(CameraReal);

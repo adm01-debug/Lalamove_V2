@@ -22,7 +22,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { AlertCircle, CalendarClockIcon, CheckCircle2, Clock, Loader2, Plus, RefreshCw } from 'lucide-react';
+import { AlertCircle, CalendarClock, CheckCircle2, Clock, Loader2, Plus, RefreshCw } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import {
@@ -152,7 +152,7 @@ export default function JobQueuePage() {
               className="bg-accent/10 text-accent border-accent"
               title={`Agendado para ${formatDate(nextRetryAt!)}`}
             >
-              <CalendarClockIcon className="w-3 h-3 mr-1" />Agendado
+              <CalendarClock className="w-3 h-3 mr-1" />Agendado
             </Badge>
           );
         }
