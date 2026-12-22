@@ -254,8 +254,8 @@ await retryJob('job-uuid-aqui');
 
 ---
 
-### 4. sync_bitrix24 (desligado)
-**Objetivo:** tipo legado — a integração Bitrix24 foi desligada (edges, crons e tabelas removidos).  
+### 4. sync_bitrix24
+**Objetivo:** Sincronizar dados com Bitrix24  
 **Payload:**
 ```json
 {
@@ -270,8 +270,9 @@ await retryJob('job-uuid-aqui');
 ```
 
 **Processamento:**
-- Desligado: o tipo saiu do CHECK de `job_queue` na migration `20261221150000_descomissiona_bitrix24.sql`
-- Nenhum worker chama o Bitrix24; o que restou dos dados está em `bitrix24_legado_arquivado`
+- Chama API Bitrix24
+- Cria/atualiza entidade
+- Trata erros de API
 
 ---
 

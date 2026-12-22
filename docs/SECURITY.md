@@ -106,6 +106,10 @@ const signature = crypto
   .digest('hex');
 ```
 
+### OAuth2 (Bitrix24):
+- Tokens em Supabase Secrets
+- Refresh automÃ¡tico
+
 ## Checklist
 
 Este checklist é o **único** do repositório (não existe `SECURITY_CHECKLIST.md`). `[x]` só com a prova

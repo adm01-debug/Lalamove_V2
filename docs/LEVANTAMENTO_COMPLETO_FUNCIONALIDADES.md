@@ -38,9 +38,9 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 
 - **Triagem automática de motoristas** com scoring de risco (0-10)
 - **Rastreamento em tempo real** com detecção de anomalias
-- **Alertas multicanal** (WhatsApp, Email, Slack, SMS, Push, Zapp)
+- **Alertas multicanal** (WhatsApp, Email, Slack, SMS, Push, Bitrix24)
 - **Dashboards analíticos** com métricas de performance
-- **Timeline interna de status e malha de eventos** (substituem o CRM Bitrix24, desligado)
+- **Integração CRM** com Bitrix24
 
 ### Stack Tecnológico
 
@@ -172,7 +172,7 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 - Histórico de status (`lalamove_status_history`)
 - Paradas/stops (`lalamove_stops`)
 - Link de rastreamento Lalamove
-- Timeline interna de status (substitui o `deal_id` do Bitrix24)
+- Integração Bitrix24 (deal_id)
 
 ### 4.3 Buscar Pedido da Lalamove
 - **Componente:** `FetchOrderDialog.tsx`
@@ -435,6 +435,7 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 | **Slack** | Webhook URL |
 | **SMS** | Via provider |
 | **Push** | Web Push API |
+| **Bitrix24** | Tasks API |
 | **N8N** | Webhook |
 
 ### 10.7 Push Notifications
@@ -801,8 +802,10 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 | `alert_configurations` | Configurações de alertas |
 | `risk_rules` | Regras customizadas de risco |
 | `webhook_events` | Eventos de webhook recebidos |
-| `bitrix24_legado_arquivado` | Arquivo das tabelas `bitrix24_*` desligadas (somente leitura) |
-| `bitrix24_legado_tokens` | Tokens OAuth do Bitrix24 revogados (acesso só service_role) |
+| `bitrix24_sync` | Sync com Bitrix24 |
+| `bitrix24_tokens` | Tokens OAuth2 |
+| `bitrix24_activities` | Atividades/timeline |
+| `bitrix24_stage_mappings` | Mapeamento de estágios |
 | `auth_logs` | Logs de autenticação |
 | `login_attempts` | Tentativas de login |
 | `mfa_sessions` | Sessões MFA |
@@ -867,7 +870,7 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 | Script | Descrição |
 |--------|-----------|
 | `scripts/backup.sh` | Backup do sistema |
-| ~~`scripts/deploy.sh`~~ | Removido em 18/12/2026 — o deploy e por merge na main (CI + Vercel + `deploy-edges.yml`) |
+| ~~`deploy.sh`~~ | Removido em 18/12/2026 — o deploy e por merge na main (CI + Vercel + `deploy-edges.yml`) |
 | `scripts/health-check.sh` | Verificação de saúde |
 | `scripts/pre-commit-secrets.sh` | Verificação de secrets no commit |
 | `.github/workflows/ci.yml` | Pipeline de CI |
