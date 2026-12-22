@@ -483,7 +483,9 @@ Acesse: https://app.com/drivers/[ID]
 
 ### Ajustar Pesos dos Fatores
 
-**Arquivo:** `src/services/RiskCalculatorService.ts`
+**Onde:** não existe mais `src/services/RiskCalculatorService.ts`. O cálculo hoje é o avaliador
+`supabase/functions/evaluate-driver/index.ts` e as regras customizadas vivem na tabela `risk_rules`
+(editáveis em `src/pages/RiskRulesPage.dialogs.tsx`, via `src/hooks/useRiskRules.ts`).
 
 ```typescript
 const WEIGHTS = {
