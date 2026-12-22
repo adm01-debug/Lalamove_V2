@@ -285,6 +285,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261221103000 | [bitrix24_activities_mensageria_spa](migrations/20261221103000_bitrix24_activities_mensageria_spa.sql) | 0 |
 | 20261221103500 | [bitrix_activity_job_type](migrations/20261221103500_bitrix_activity_job_type.sql) | 0 |
 | 20261221104000 | [trigger_atividade_mensagem](migrations/20261221104000_trigger_atividade_mensagem.sql) | 0 |
+| 20261221150000 | [descomissiona_bitrix24](migrations/20261221150000_descomissiona_bitrix24.sql) | 0 |
+| 20261221153101 | [desliga_bitrix24](migrations/20261221153101_desliga_bitrix24.sql) | 0 |
 | 20261222090000 | [alert_type_driver_opt_out](migrations/20261222090000_alert_type_driver_opt_out.sql) | 0 |
 | 20261222091000 | [lgpd_esquecer_telefone](migrations/20261222091000_lgpd_esquecer_telefone.sql) | 0 |
 | 20261222120000 | [messaging_m10_parada_desvio](migrations/20261222120000_messaging_m10_parada_desvio.sql) | 0 |

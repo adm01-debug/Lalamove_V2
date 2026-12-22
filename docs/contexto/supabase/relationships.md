@@ -9,10 +9,6 @@
 | public.alerts | order_id | public.lalamove_orders | id | SET NULL | NO ACTION |
 | public.alerts_sent | alert_id | public.alerts | id | CASCADE | NO ACTION |
 | public.audit_log | user_id | auth.users | id | SET NULL | NO ACTION |
-| public.bitrix24_activities | notification_message_id | public.notification_messages | id | CASCADE | NO ACTION |
-| public.bitrix24_activities | order_id | public.lalamove_orders | id | CASCADE | NO ACTION |
-| public.bitrix24_spa_sync | order_id | public.lalamove_orders | id | CASCADE | NO ACTION |
-| public.bitrix24_sync | order_id | public.lalamove_orders | id | CASCADE | NO ACTION |
 | public.contacts | owner_id | auth.users | id | CASCADE | NO ACTION |
 | public.driver_approval_queue | driver_id | public.drivers | id | CASCADE | NO ACTION |
 | public.driver_approval_queue | order_id | public.lalamove_orders | id | CASCADE | NO ACTION |
@@ -134,12 +130,12 @@ erDiagram
         text__ slack_channels
         boolean notify_sms
         text__ sms_numbers
-        boolean notify_bitrix24_task
-        integer__ bitrix24_user_ids
         boolean notify_n8n_webhook
         text n8n_webhook_url
         jsonb conditions
         text created_by
+        integer dedup_window_seconds
+        boolean escalation_enabled
         text _mais_colunas_
     }
     public_alert_dedup {
@@ -203,48 +199,13 @@ erDiagram
         jsonb metadata
         timestamp_with_time_zone created_at
     }
-    public_bitrix24_activities {
-        uuid id PK
-        uuid order_id FK
-        integer deal_id
-        integer activity_id
-        text activity_type
-        text subject
-        timestamp_with_time_zone created_at
-        integer spa_id
-        uuid notification_message_id FK
+    public_bitrix24_legado_arquivado {
+        bigint id PK
+        text tabela
+        jsonb dados
+        timestamp_with_time_zone arquivado_em
     }
-    public_bitrix24_spa_sync {
-        uuid id PK
-        uuid order_id FK
-        integer spa_id
-        integer category_id
-        text last_stage
-        timestamp_with_time_zone last_synced_at
-        text last_error
-        text sync_status
-        timestamp_with_time_zone created_at
-        timestamp_with_time_zone updated_at
-    }
-    public_bitrix24_stage_mappings {
-        uuid id PK
-        text lalamove_status
-        text bitrix_stage_id
-        text bitrix_stage_name
-        timestamp_with_time_zone created_at
-    }
-    public_bitrix24_sync {
-        uuid id PK
-        uuid order_id FK
-        integer deal_id
-        timestamp_with_time_zone last_synced_at
-        text sync_status
-        text last_error
-        jsonb synced_fields
-        timestamp_with_time_zone created_at
-        timestamp_with_time_zone updated_at
-    }
-    public_bitrix24_tokens {
+    public_bitrix24_legado_tokens {
         uuid id PK
         text access_token
         text refresh_token
@@ -689,7 +650,7 @@ erDiagram
         jsonb metadata
         timestamp_with_time_zone created_at
         timestamp_with_time_zone updated_at
-        integer bitrix24_deal_id
+        text cost_center
         text _mais_colunas_
     }
     public_lalamove_priority_fee_history {
@@ -1231,10 +1192,6 @@ erDiagram
     public_lalamove_orders ||--o{ public_alerts : "alerts_order_id_fkey"
     public_alerts ||--o{ public_alerts_sent : "alerts_sent_alert_id_fkey"
     auth_users ||--o{ public_audit_log : "audit_log_user_id_fkey"
-    public_notification_messages ||--o{ public_bitrix24_activities : "bitrix24_activities_notification_message_id_fkey"
-    public_lalamove_orders ||--o{ public_bitrix24_activities : "bitrix24_activities_order_id_fkey"
-    public_lalamove_orders ||--o{ public_bitrix24_spa_sync : "bitrix24_spa_sync_order_id_fkey"
-    public_lalamove_orders ||--o{ public_bitrix24_sync : "bitrix24_sync_order_id_fkey"
     auth_users ||--o{ public_contacts : "contacts_owner_id_fkey"
     public_drivers ||--o{ public_driver_approval_queue : "driver_approval_queue_driver_id_fkey"
     public_lalamove_orders ||--o{ public_driver_approval_queue : "driver_approval_queue_order_id_fkey"

@@ -69,7 +69,6 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.bitrix24_activities | bitrix24_activities_notification_message_id_fkey | notification_message_id | CASCADE |
 | public.notification_messages | notification_messages_fallback_of_fkey | fallback_of | SET NULL |
 
 
@@ -116,7 +115,6 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | notification_messages_touch_trg | BEFORE | UPDATE | ROW | enabled | public.notification_messages_touch |
-| trg_bitrix_activity_mensagem | AFTER | INSERT OR UPDATE | ROW | enabled | public.enfileirar_atividade_bitrix24 |
 
 
 ## Grants

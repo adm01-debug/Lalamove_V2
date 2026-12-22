@@ -45,7 +45,7 @@
 | job_queue_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | job_queue_priority_check | CHECK | `CHECK (priority >= 1 AND priority <= 10)` |  |  | sim |
 | job_queue_status_check | CHECK | `CHECK (status = ANY (ARRAY['PENDING'::text, 'PROCESSING'::text, 'COMPLETED'::text, 'FAILED'::text, 'CANCELLED'::text]))` |  |  | sim |
-| job_queue_type_check | CHECK | `CHECK (type = ANY (ARRAY['webhook'::text, 'notification'::text, 'evaluation'::text, 'bitrix_sync'::text, 'email'::text, 'whatsapp'::text, 'slack'::text, 'lalamove_sync'::text, 'pod_fetch'::text, 'geo_backfill'::text, 'route_plan'::text, 'eta_refresh'::text, 'message_fallback'::text, 'bitrix_activity'::text]))` |  |  | sim |
+| job_queue_type_check | CHECK | `CHECK (type = ANY (ARRAY['webhook'::text, 'notification'::text, 'evaluation'::text, 'email'::text, 'whatsapp'::text, 'slack'::text, 'lalamove_sync'::text, 'pod_fetch'::text, 'geo_backfill'::text, 'route_plan'::text, 'eta_refresh'::text, 'message_fallback'::text]))` |  |  | sim |
 
 
 ## Índices

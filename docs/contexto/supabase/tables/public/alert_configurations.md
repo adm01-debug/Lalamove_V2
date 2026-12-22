@@ -37,8 +37,6 @@
 | 17 | `slack_channels` | `text[]` | sim |  |  |  |
 | 18 | `notify_sms` | `boolean` | sim | `false` |  |  |
 | 19 | `sms_numbers` | `text[]` | sim |  |  |  |
-| 20 | `notify_bitrix24_task` | `boolean` | sim | `false` |  | DEPRECADO como canal de mensagem (dono, 14/12/2026): mensagem a colaborador sai pelo Zapp Web V2. Mantido para nao perder configuracao historica. |
-| 21 | `bitrix24_user_ids` | `integer[]` | sim |  |  |  |
 | 22 | `notify_n8n_webhook` | `boolean` | sim | `false` |  |  |
 | 23 | `n8n_webhook_url` | `text` | sim |  |  |  |
 | 24 | `conditions` | `jsonb` | sim |  |  |  |
@@ -64,7 +62,7 @@
 | alert_configurations_alert_type_channel_key | UNIQUE | `UNIQUE (alert_type, channel)` |  |  | sim |
 | alert_configurations_dedup_window_non_negative | CHECK | `CHECK (dedup_window_seconds >= 0)` |  |  | sim |
 | alert_configurations_escalation_after_positive | CHECK | `CHECK (escalation_after_seconds > 0)` |  |  | sim |
-| alert_configurations_fallback_channel_valid | CHECK | `CHECK (fallback_channel IS NULL OR (fallback_channel = ANY (ARRAY['whatsapp'::text, 'email'::text, 'slack'::text, 'sms'::text, 'bitrix24'::text, 'n8n'::text])))` |  |  | sim |
+| alert_configurations_fallback_channel_valid | CHECK | `CHECK (fallback_channel IS NULL OR (fallback_channel = ANY (ARRAY['whatsapp'::text, 'email'::text, 'slack'::text, 'sms'::text, 'n8n'::text])))` |  |  | sim |
 | alert_configurations_min_interval_non_negative | CHECK | `CHECK (min_interval_seconds IS NULL OR min_interval_seconds >= 0)` |  |  | sim |
 | alert_configurations_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | alert_configurations_zapp_group_jids_formato | CHECK | `CHECK (zapp_group_jids_valid(zapp_group_jids))` |  |  | sim |

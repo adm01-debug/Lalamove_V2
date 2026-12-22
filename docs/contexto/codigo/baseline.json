@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "e4073e49debdfb154e56b42c7a50e11ee7df47d8",
+  "commit": "6bf1dd7dc859c5c06b35a94ae55a526f60ad9cd5",
   "branch": "main",
-  "data_commit": "2026-12-21T20:49:38Z",
+  "data_commit": "2026-12-21T19:24:48-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "6bf1dd7",
+    "data": "2026-12-21",
+    "assunto": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#1673)"
+   },
+   {
+    "sha": "0f0d522",
+    "data": "2026-12-21",
+    "assunto": "fix: sonda pos-deploy aceita 405 de edge que so recebe POST (#1659)"
+   },
    {
     "sha": "e4073e4",
     "data": "2026-12-21",
@@ -121,19 +131,9 @@
     "sha": "bd6e439",
     "data": "2026-12-19",
     "assunto": "chore(ci): o check tipos x banco passa a rodar no workflow de contexto (item 785) (#1408)"
-   },
-   {
-    "sha": "7e550eb",
-    "data": "2026-12-19",
-    "assunto": "chore(migrations): aposenta duplicata 20250102000001_saved_filters (item 703 / AT-21) (#1620)"
-   },
-   {
-    "sha": "bdce65b",
-    "data": "2026-12-19",
-    "assunto": "docs(inventario): fecha itens 118 e 869 com evidencia (etapa 153 e guarda da CI) (#1643)"
    }
   ],
-  "arquivos_mudados_7d": 2307,
+  "arquivos_mudados_7d": 2309,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 146
+    "mudancas": 145
    },
    {
     "pasta": "src/components/orders",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "pasta": "src/integrations/supabase",
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "src/components/layout/Sidebar.tsx",
@@ -258,15 +258,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 9
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 8
    },
    {

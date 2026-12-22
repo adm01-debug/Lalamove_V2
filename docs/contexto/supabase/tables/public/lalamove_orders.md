@@ -43,7 +43,6 @@
 | 22 | `metadata` | `jsonb` | sim | `'{}'::jsonb` |  |  |
 | 23 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 24 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
-| 25 | `bitrix24_deal_id` | `integer` | sim |  |  |  |
 | 26 | `cost_center` | `text` | sim |  |  |  |
 | 27 | `department` | `text` | sim |  |  |  |
 | 28 | `is_urgent` | `boolean` | sim | `false` |  |  |
@@ -126,9 +125,6 @@
 |---|---|---|---|
 | public.active_tracking | active_tracking_order_id_fkey | order_id | CASCADE |
 | public.alerts | alerts_order_id_fkey | order_id | SET NULL |
-| public.bitrix24_activities | bitrix24_activities_order_id_fkey | order_id | CASCADE |
-| public.bitrix24_spa_sync | bitrix24_spa_sync_order_id_fkey | order_id | CASCADE |
-| public.bitrix24_sync | bitrix24_sync_order_id_fkey | order_id | CASCADE |
 | public.driver_approval_queue | driver_approval_queue_order_id_fkey | order_id | CASCADE |
 | public.driver_evaluations | driver_evaluations_order_id_fkey | order_id | SET NULL |
 | public.driver_incidents | driver_incidents_order_id_fkey | order_id | SET NULL |
@@ -164,7 +160,6 @@
 | idx_lalamove_orders_source | btree | source | não | sim |  | `CREATE INDEX idx_lalamove_orders_source ON public.lalamove_orders USING btree (source)` |
 | idx_lalamove_orders_spa_id | btree | spa_id | não | sim | `(spa_id IS NOT NULL)` | `CREATE INDEX idx_lalamove_orders_spa_id ON public.lalamove_orders USING btree (spa_id) WHERE (spa_id IS NOT NULL)` |
 | idx_lalamove_orders_status_created | btree | status, created_at | não | sim |  | `CREATE INDEX idx_lalamove_orders_status_created ON public.lalamove_orders USING btree (status, created_at DESC)` |
-| idx_orders_bitrix24 | btree | bitrix24_deal_id | não | sim | `(bitrix24_deal_id IS NOT NULL)` | `CREATE INDEX idx_orders_bitrix24 ON public.lalamove_orders USING btree (bitrix24_deal_id) WHERE (bitrix24_deal_id IS NOT NULL)` |
 | idx_orders_cost_center | btree | cost_center | não | sim | `(cost_center IS NOT NULL)` | `CREATE INDEX idx_orders_cost_center ON public.lalamove_orders USING btree (cost_center) WHERE (cost_center IS NOT NULL)` |
 | idx_orders_created | btree | created_at | não | sim |  | `CREATE INDEX idx_orders_created ON public.lalamove_orders USING btree (created_at DESC)` |
 | idx_orders_delivery_place_id | btree | delivery_place_id | não | sim | `(delivery_place_id IS NOT NULL)` | `CREATE INDEX idx_orders_delivery_place_id ON public.lalamove_orders USING btree (delivery_place_id) WHERE (delivery_place_id IS NOT NULL)` |
@@ -243,7 +238,6 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
-| on_order_status_change_sync_bitrix24 | AFTER | UPDATE | ROW | enabled | public.trigger_bitrix24_sync |
 | trg_close_tracking_on_order_end | AFTER | INSERT OR UPDATE | ROW | enabled | public.trg_close_tracking_on_order_end |
 | trg_guard_order_status_transition | BEFORE | UPDATE | ROW | enabled | public.guard_lalamove_order_status_transition |
 | trg_prazo_do_pedido_bi | BEFORE | INSERT | ROW | enabled | public.prazo_do_pedido_antes_de_gravar |

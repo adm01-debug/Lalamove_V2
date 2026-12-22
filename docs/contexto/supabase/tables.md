@@ -5,17 +5,14 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | tabela | tipo | RLS | policies | colunas | realtime | comentário |
 |---|---|---|---|---|---|---|
 | [public.active_tracking](tables/public/active_tracking.md) | table | sim | 5 | 32 | não | Tracking em tempo real dos motoristas: velocidade, heading, ETA, deteccao de parada e desvio de rota. |
-| [public.alert_configurations](tables/public/alert_configurations.md) | table | sim | 5 | 37 | não | Configuracoes de alertas por tipo/canal: templates, intervalo minimo, condicoes personalizadas. |
+| [public.alert_configurations](tables/public/alert_configurations.md) | table | sim | 5 | 35 | não | Configuracoes de alertas por tipo/canal: templates, intervalo minimo, condicoes personalizadas. |
 | [public.alert_dedup](tables/public/alert_dedup.md) | table | sim | 1 | 6 | não | Controle de deduplicacao de alertas para evitar envio duplicado no mesmo intervalo. |
 | [public.alerts](tables/public/alerts.md) | table | sim | 5 | 15 | não | Alertas do sistema (ROUTE_DEVIATION, DRIVER_STOPPED, LATE_DELIVERY etc) com severidade e status. |
 | [public.alerts_sent](tables/public/alerts_sent.md) | table | sim | 4 | 11 | não | Historico de notificacoes enviadas por canal com status, retry e erro. |
 | [public.audit_log](tables/public/audit_log.md) | table | sim | 1 | 10 | não | Registro de auditoria de ações |
 | [public.auth_logs](tables/public/auth_logs.md) | table | sim | 2 | 9 | sim | Auditoria de autenticacao: IP, user agent e evento de cada acesso. |
-| [public.bitrix24_activities](tables/public/bitrix24_activities.md) | table | sim | 4 | 9 | não | Atividades/timeline sincronizadas com o CRM Bitrix24. |
-| [public.bitrix24_spa_sync](tables/public/bitrix24_spa_sync.md) | table | sim | 1 | 10 | não | Sincronizacao do pedido com o SPA 1690 do Bitrix24 (crm.item.*). Substitui bitrix24_sync (modelo de deals). |
-| [public.bitrix24_stage_mappings](tables/public/bitrix24_stage_mappings.md) | table | sim | 4 | 5 | não | Mapeamento de estagios entre o sistema e os funis do Bitrix24. |
-| [public.bitrix24_sync](tables/public/bitrix24_sync.md) | table | sim | 4 | 9 | não | Registro de sincronizacao de deals com o Bitrix24. |
-| [public.bitrix24_tokens](tables/public/bitrix24_tokens.md) | table | sim | 4 | 7 | não | Tokens OAuth2 do Bitrix24 com refresh. |
+| [public.bitrix24_legado_arquivado](tables/public/bitrix24_legado_arquivado.md) | table | sim | 0 | 4 | não | Conteudo das tabelas bitrix24_* no momento do descomissionamento (2026-12). Guarda historica: nada no app le esta tabela. |
+| [public.bitrix24_legado_tokens](tables/public/bitrix24_legado_tokens.md) | table | sim | 4 | 7 | não | Tokens OAuth2 do Bitrix24 com refresh. |
 | [public.blocked_ips](tables/public/blocked_ips.md) | table | sim | 2 | 11 | sim | IPs bloqueados por rate limit/seguranca com motivo e expiracao. |
 | [public.cache_refresh_log](tables/public/cache_refresh_log.md) | table | sim | 1 | 9 | não | Historico de refresh das materialized views de cache (inicio, fim, duracao, erro). |
 | [public.contacts](tables/public/contacts.md) | table | sim | 1 | 10 | não | Contatos cadastrados (empresas/parceiros) para integracao externa. |
@@ -51,7 +48,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.job_queue](tables/public/job_queue.md) | table | sim | 3 | 17 | não | Fila assincrona (webhook, notificacao, POD, sync). Recriada no baseline 2026-11 por drift: estava no ledger mas ausente na producao. |
 | [public.job_queue_processing_log](tables/public/job_queue_processing_log.md) | table | sim | 1 | 8 | não | Historico das rodadas do processador de fila (processados, sucesso, falha, duracao). |
 | [public.lalamove_order_replacements](tables/public/lalamove_order_replacements.md) | table | sim | 2 | 7 | sim | Registro de pedidos de reposicao/reescolha na Lalamove. |
-| [public.lalamove_orders](tables/public/lalamove_orders.md) | table | sim | 6 | 72 | não | Pedidos Lalamove com campos customizados e status em tempo real. |
+| [public.lalamove_orders](tables/public/lalamove_orders.md) | table | sim | 6 | 71 | não | Pedidos Lalamove com campos customizados e status em tempo real. |
 | [public.lalamove_priority_fee_history](tables/public/lalamove_priority_fee_history.md) | table | sim | 2 | 9 | não | Historico de taxas de prioridade aplicadas aos pedidos Lalamove. |
 | [public.lalamove_quotations](tables/public/lalamove_quotations.md) | table | sim | 1 | 16 | não | Item 557 (AI-2.2): cotacao persistida com validade e stops. Nasce ao chamar a acao `quotation` e vence em `expires_at` (5 min na Lalamove). |
 | [public.lalamove_rate_limits](tables/public/lalamove_rate_limits.md) | table | sim | 2 | 12 | não | Controle de rate limit das chamadas a API Lalamove. |

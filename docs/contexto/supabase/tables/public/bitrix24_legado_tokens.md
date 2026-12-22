@@ -1,4 +1,4 @@
-# public.bitrix24_tokens
+# public.bitrix24_legado_tokens
 
 > Tokens OAuth2 do Bitrix24 com refresh.
 
@@ -38,7 +38,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| bitrix24_tokens_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX bitrix24_tokens_pkey ON public.bitrix24_tokens USING btree (id)` |
+| bitrix24_tokens_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX bitrix24_tokens_pkey ON public.bitrix24_legado_tokens USING btree (id)` |
 
 
 ## Policies (RLS)
@@ -95,5 +95,4 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

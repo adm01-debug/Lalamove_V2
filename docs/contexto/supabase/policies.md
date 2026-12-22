@@ -28,23 +28,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.audit_log | audit_log_select | SELECT | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |  |
 | public.auth_logs | Admins can view all auth logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.auth_logs | Users can view own auth logs | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
-| public.bitrix24_activities | Admins can delete activities | DELETE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.bitrix24_activities | Authorized roles can view activities | SELECT | PERMISSIVE | public | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |  |
-| public.bitrix24_activities | Managers can insert activities | INSERT | PERMISSIVE | authenticated |  | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |
-| public.bitrix24_activities | Managers can update activities | UPDATE | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |  |
-| public.bitrix24_spa_sync | Admin manager view spa sync | SELECT | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |  |
-| public.bitrix24_stage_mappings | Admins can delete stage mappings | DELETE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.bitrix24_stage_mappings | Authorized roles can view stage mappings | SELECT | PERMISSIVE | public | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role))` |  |
-| public.bitrix24_stage_mappings | Managers can insert stage mappings | INSERT | PERMISSIVE | authenticated |  | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |
-| public.bitrix24_stage_mappings | Managers can update stage mappings | UPDATE | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |  |
-| public.bitrix24_sync | Authorized roles can view sync data | SELECT | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |  |
-| public.bitrix24_sync | Managers can delete sync data | DELETE | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |  |
-| public.bitrix24_sync | Operators can insert sync data | INSERT | PERMISSIVE | authenticated |  | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role))` |
-| public.bitrix24_sync | Operators can update sync data | UPDATE | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role))` |  |
-| public.bitrix24_tokens | Admins can delete tokens | DELETE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.bitrix24_tokens | Admins can insert tokens | INSERT | PERMISSIVE | authenticated |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| public.bitrix24_tokens | Admins can update tokens | UPDATE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.bitrix24_tokens | Only admins can view tokens | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.bitrix24_legado_tokens | Admins can delete tokens | DELETE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.bitrix24_legado_tokens | Admins can insert tokens | INSERT | PERMISSIVE | authenticated |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.bitrix24_legado_tokens | Admins can update tokens | UPDATE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.bitrix24_legado_tokens | Only admins can view tokens | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.blocked_ips | Admins can manage blocked IPs | ALL | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.blocked_ips | Managers can view blocked IPs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)` |  |
 | public.cache_refresh_log | Admins e managers leem cache refresh log | SELECT | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |  |

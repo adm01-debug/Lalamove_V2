@@ -5,9 +5,9 @@ CREATE OR REPLACE FUNCTION public.enfileirar_job(p_type text, p_payload jsonb, p
  SET search_path TO 'public', 'pg_temp'
 AS $function$
 DECLARE
-  v_tipos text[] := ARRAY['webhook','notification','evaluation','bitrix_sync','email','whatsapp','slack',
+  v_tipos text[] := ARRAY['webhook','notification','evaluation','email','whatsapp','slack',
                            'lalamove_sync','pod_fetch','geo_backfill','route_plan','eta_refresh',
-                           'message_fallback','bitrix_activity'];
+                           'message_fallback'];
   -- Tipos que disparam envio externo ou URL escolhida pelo solicitante.
   v_tipos_so_admin text[] := ARRAY['webhook','notification','email','whatsapp','slack'];
   v_eh_admin boolean;
@@ -21,7 +21,7 @@ BEGIN
     RETURN jsonb_build_object('created', false, 'reason', 'sem_permissao');
   END IF;
 
-  -- Lista identica ao CHECK de job_queue.type (20261221103500): falhar aqui com
+  -- Lista identica ao CHECK de job_queue.type (secao 6): falhar aqui com
   -- mensagem clara e melhor que o 23514 chegar sem contexto no painel.
   IF NOT (p_type = ANY (v_tipos)) THEN
     RETURN jsonb_build_object('created', false, 'reason', 'tipo_invalido', 'type', p_type);

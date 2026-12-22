@@ -669,32 +669,6 @@
         "type": "text[]"
       },
       {
-        "comment": "DEPRECADO como canal de mensagem (dono, 14/12/2026): mensagem a colaborador sai pelo Zapp Web V2. Mantido para nao perder configuracao historica.",
-        "default": "false",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "notify_bitrix24_task",
-        "nullable": true,
-        "position": 20,
-        "schema": "public",
-        "table": "alert_configurations",
-        "type": "boolean"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "bitrix24_user_ids",
-        "nullable": true,
-        "position": 21,
-        "schema": "public",
-        "table": "alert_configurations",
-        "type": "integer[]"
-      },
-      {
         "comment": null,
         "default": "false",
         "generated": null,
@@ -1567,16 +1541,16 @@
       },
       {
         "comment": null,
-        "default": "gen_random_uuid()",
+        "default": null,
         "generated": null,
-        "identity": null,
+        "identity": "a",
         "is_enum": false,
         "name": "id",
         "nullable": false,
         "position": 1,
         "schema": "public",
-        "table": "bitrix24_activities",
-        "type": "uuid"
+        "table": "bitrix24_legado_arquivado",
+        "type": "bigint"
       },
       {
         "comment": null,
@@ -1584,129 +1558,12 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
-        "name": "order_id",
-        "nullable": true,
-        "position": 2,
-        "schema": "public",
-        "table": "bitrix24_activities",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "deal_id",
-        "nullable": true,
-        "position": 3,
-        "schema": "public",
-        "table": "bitrix24_activities",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "activity_id",
-        "nullable": false,
-        "position": 4,
-        "schema": "public",
-        "table": "bitrix24_activities",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "activity_type",
-        "nullable": false,
-        "position": 5,
-        "schema": "public",
-        "table": "bitrix24_activities",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "subject",
-        "nullable": false,
-        "position": 6,
-        "schema": "public",
-        "table": "bitrix24_activities",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": false,
-        "position": 7,
-        "schema": "public",
-        "table": "bitrix24_activities",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": "Id do item no SPA 1690 (mesmo valor de bitrix24_spa_sync.spa_id). Usado quando a atividade pertence ao card do funil 730 e nao a um deal.",
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "spa_id",
-        "nullable": true,
-        "position": 8,
-        "schema": "public",
-        "table": "bitrix24_activities",
-        "type": "integer"
-      },
-      {
-        "comment": "Linha de notification_messages que originou a atividade. Chave de idempotencia: uma mensagem, no maximo uma atividade.",
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "notification_message_id",
-        "nullable": true,
-        "position": 9,
-        "schema": "public",
-        "table": "bitrix24_activities",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
-        "table": "bitrix24_spa_sync",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "order_id",
+        "name": "tabela",
         "nullable": false,
         "position": 2,
         "schema": "public",
-        "table": "bitrix24_spa_sync",
-        "type": "uuid"
+        "table": "bitrix24_legado_arquivado",
+        "type": "text"
       },
       {
         "comment": null,
@@ -1714,258 +1571,11 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
-        "name": "spa_id",
+        "name": "dados",
         "nullable": false,
         "position": 3,
         "schema": "public",
-        "table": "bitrix24_spa_sync",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "category_id",
-        "nullable": true,
-        "position": 4,
-        "schema": "public",
-        "table": "bitrix24_spa_sync",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "last_stage",
-        "nullable": true,
-        "position": 5,
-        "schema": "public",
-        "table": "bitrix24_spa_sync",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "last_synced_at",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "bitrix24_spa_sync",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "last_error",
-        "nullable": true,
-        "position": 7,
-        "schema": "public",
-        "table": "bitrix24_spa_sync",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "'pending'::text",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "sync_status",
-        "nullable": false,
-        "position": 8,
-        "schema": "public",
-        "table": "bitrix24_spa_sync",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": false,
-        "position": 9,
-        "schema": "public",
-        "table": "bitrix24_spa_sync",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "updated_at",
-        "nullable": false,
-        "position": 10,
-        "schema": "public",
-        "table": "bitrix24_spa_sync",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
-        "table": "bitrix24_stage_mappings",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "lalamove_status",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "bitrix24_stage_mappings",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "bitrix_stage_id",
-        "nullable": false,
-        "position": 3,
-        "schema": "public",
-        "table": "bitrix24_stage_mappings",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "bitrix_stage_name",
-        "nullable": true,
-        "position": 4,
-        "schema": "public",
-        "table": "bitrix24_stage_mappings",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": false,
-        "position": 5,
-        "schema": "public",
-        "table": "bitrix24_stage_mappings",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
-        "table": "bitrix24_sync",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "order_id",
-        "nullable": true,
-        "position": 2,
-        "schema": "public",
-        "table": "bitrix24_sync",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "deal_id",
-        "nullable": false,
-        "position": 3,
-        "schema": "public",
-        "table": "bitrix24_sync",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "last_synced_at",
-        "nullable": false,
-        "position": 4,
-        "schema": "public",
-        "table": "bitrix24_sync",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "'pending'::text",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "sync_status",
-        "nullable": false,
-        "position": 5,
-        "schema": "public",
-        "table": "bitrix24_sync",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "last_error",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "bitrix24_sync",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "synced_fields",
-        "nullable": true,
-        "position": 7,
-        "schema": "public",
-        "table": "bitrix24_sync",
+        "table": "bitrix24_legado_arquivado",
         "type": "jsonb"
       },
       {
@@ -1974,24 +1584,11 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
-        "name": "created_at",
+        "name": "arquivado_em",
         "nullable": false,
-        "position": 8,
+        "position": 4,
         "schema": "public",
-        "table": "bitrix24_sync",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "updated_at",
-        "nullable": false,
-        "position": 9,
-        "schema": "public",
-        "table": "bitrix24_sync",
+        "table": "bitrix24_legado_arquivado",
         "type": "timestamp with time zone"
       },
       {
@@ -2004,7 +1601,7 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
-        "table": "bitrix24_tokens",
+        "table": "bitrix24_legado_tokens",
         "type": "uuid"
       },
       {
@@ -2017,7 +1614,7 @@
         "nullable": false,
         "position": 2,
         "schema": "public",
-        "table": "bitrix24_tokens",
+        "table": "bitrix24_legado_tokens",
         "type": "text"
       },
       {
@@ -2030,7 +1627,7 @@
         "nullable": false,
         "position": 3,
         "schema": "public",
-        "table": "bitrix24_tokens",
+        "table": "bitrix24_legado_tokens",
         "type": "text"
       },
       {
@@ -2043,7 +1640,7 @@
         "nullable": false,
         "position": 4,
         "schema": "public",
-        "table": "bitrix24_tokens",
+        "table": "bitrix24_legado_tokens",
         "type": "timestamp with time zone"
       },
       {
@@ -2056,7 +1653,7 @@
         "nullable": false,
         "position": 5,
         "schema": "public",
-        "table": "bitrix24_tokens",
+        "table": "bitrix24_legado_tokens",
         "type": "text"
       },
       {
@@ -2069,7 +1666,7 @@
         "nullable": false,
         "position": 6,
         "schema": "public",
-        "table": "bitrix24_tokens",
+        "table": "bitrix24_legado_tokens",
         "type": "timestamp with time zone"
       },
       {
@@ -2082,7 +1679,7 @@
         "nullable": false,
         "position": 7,
         "schema": "public",
-        "table": "bitrix24_tokens",
+        "table": "bitrix24_legado_tokens",
         "type": "timestamp with time zone"
       },
       {
@@ -7837,19 +7434,6 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
-        "name": "bitrix24_deal_id",
-        "nullable": true,
-        "position": 25,
-        "schema": "public",
-        "table": "lalamove_orders",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
         "name": "cost_center",
         "nullable": true,
         "position": 26,
@@ -12283,22 +11867,9 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
-        "name": "bitrix24_deal_id",
-        "nullable": true,
-        "position": 34,
-        "schema": "public",
-        "table": "orders_operator_view",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
         "name": "created_at",
         "nullable": true,
-        "position": 35,
+        "position": 34,
         "schema": "public",
         "table": "orders_operator_view",
         "type": "timestamp with time zone"
@@ -12311,7 +11882,7 @@
         "is_enum": false,
         "name": "updated_at",
         "nullable": true,
-        "position": 36,
+        "position": 35,
         "schema": "public",
         "table": "orders_operator_view",
         "type": "timestamp with time zone"
@@ -12504,22 +12075,9 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
-        "name": "bitrix24_deal_id",
-        "nullable": true,
-        "position": 15,
-        "schema": "public",
-        "table": "orders_safe_view",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
         "name": "share_link",
         "nullable": true,
-        "position": 16,
+        "position": 15,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "text"
@@ -12532,7 +12090,7 @@
         "is_enum": false,
         "name": "tags",
         "nullable": true,
-        "position": 17,
+        "position": 16,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "text[]"
@@ -12545,7 +12103,7 @@
         "is_enum": false,
         "name": "metadata",
         "nullable": true,
-        "position": 18,
+        "position": 17,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "jsonb"
@@ -12558,7 +12116,7 @@
         "is_enum": false,
         "name": "internal_notes",
         "nullable": true,
-        "position": 19,
+        "position": 18,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "text"
@@ -12571,7 +12129,7 @@
         "is_enum": false,
         "name": "internal_order_id",
         "nullable": true,
-        "position": 20,
+        "position": 19,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "text"
@@ -12584,7 +12142,7 @@
         "is_enum": false,
         "name": "internal_status",
         "nullable": true,
-        "position": 21,
+        "position": 20,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "text"
@@ -12597,7 +12155,7 @@
         "is_enum": false,
         "name": "department",
         "nullable": true,
-        "position": 22,
+        "position": 21,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "text"
@@ -12610,7 +12168,7 @@
         "is_enum": false,
         "name": "cost_center",
         "nullable": true,
-        "position": 23,
+        "position": 22,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "text"
@@ -12623,7 +12181,7 @@
         "is_enum": false,
         "name": "quotation_id",
         "nullable": true,
-        "position": 24,
+        "position": 23,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "text"
@@ -12636,7 +12194,7 @@
         "is_enum": false,
         "name": "is_urgent",
         "nullable": true,
-        "position": 25,
+        "position": 24,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "boolean"
@@ -12649,7 +12207,7 @@
         "is_enum": true,
         "name": "outcome",
         "nullable": true,
-        "position": 26,
+        "position": 25,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "delivery_outcome"
@@ -12662,7 +12220,7 @@
         "is_enum": false,
         "name": "delay_minutes",
         "nullable": true,
-        "position": 27,
+        "position": 26,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "integer"
@@ -12675,7 +12233,7 @@
         "is_enum": false,
         "name": "custom_rating",
         "nullable": true,
-        "position": 28,
+        "position": 27,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "numeric(3,2)"
@@ -12688,7 +12246,7 @@
         "is_enum": false,
         "name": "distance_meters",
         "nullable": true,
-        "position": 29,
+        "position": 28,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "integer"
@@ -12701,7 +12259,7 @@
         "is_enum": false,
         "name": "duration_minutes",
         "nullable": true,
-        "position": 30,
+        "position": 29,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "integer"
@@ -12714,7 +12272,7 @@
         "is_enum": false,
         "name": "pickup_latitude",
         "nullable": true,
-        "position": 31,
+        "position": 30,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "numeric(10,8)"
@@ -12727,7 +12285,7 @@
         "is_enum": false,
         "name": "pickup_longitude",
         "nullable": true,
-        "position": 32,
+        "position": 31,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "numeric(11,8)"
@@ -12740,7 +12298,7 @@
         "is_enum": false,
         "name": "delivery_latitude",
         "nullable": true,
-        "position": 33,
+        "position": 32,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "numeric(10,8)"
@@ -12753,7 +12311,7 @@
         "is_enum": false,
         "name": "delivery_longitude",
         "nullable": true,
-        "position": 34,
+        "position": 33,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "numeric(11,8)"
@@ -12766,7 +12324,7 @@
         "is_enum": false,
         "name": "created_at",
         "nullable": true,
-        "position": 35,
+        "position": 34,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "timestamp with time zone"
@@ -12779,7 +12337,7 @@
         "is_enum": false,
         "name": "updated_at",
         "nullable": true,
-        "position": 36,
+        "position": 35,
         "schema": "public",
         "table": "orders_safe_view",
         "type": "timestamp with time zone"
@@ -17388,7 +16946,7 @@
           "fallback_channel"
         ],
         "deferrable": false,
-        "definition": "CHECK (fallback_channel IS NULL OR (fallback_channel = ANY (ARRAY['whatsapp'::text, 'email'::text, 'slack'::text, 'sms'::text, 'bitrix24'::text, 'n8n'::text])))",
+        "definition": "CHECK (fallback_channel IS NULL OR (fallback_channel = ANY (ARRAY['whatsapp'::text, 'email'::text, 'slack'::text, 'sms'::text, 'n8n'::text])))",
         "name": "alert_configurations_fallback_channel_valid",
         "on_delete": null,
         "on_update": null,
@@ -17614,214 +17172,18 @@
       },
       {
         "columns": [
-          "deal_id",
-          "spa_id"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (deal_id IS NOT NULL OR spa_id IS NOT NULL)",
-        "name": "bitrix24_activities_card_requerido",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "bitrix24_activities",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "notification_message_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (notification_message_id) REFERENCES notification_messages(id) ON DELETE CASCADE",
-        "name": "bitrix24_activities_notification_message_id_fkey",
-        "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "notification_messages",
-        "schema": "public",
-        "table": "bitrix24_activities",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "order_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (order_id) REFERENCES lalamove_orders(id) ON DELETE CASCADE",
-        "name": "bitrix24_activities_order_id_fkey",
-        "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "lalamove_orders",
-        "schema": "public",
-        "table": "bitrix24_activities",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
           "id"
         ],
         "deferrable": false,
         "definition": "PRIMARY KEY (id)",
-        "name": "bitrix24_activities_pkey",
+        "name": "bitrix24_legado_arquivado_pkey",
         "on_delete": null,
         "on_update": null,
         "ref_columns": [],
         "ref_schema": null,
         "ref_table": null,
         "schema": "public",
-        "table": "bitrix24_activities",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "order_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (order_id) REFERENCES lalamove_orders(id) ON DELETE CASCADE",
-        "name": "bitrix24_spa_sync_order_id_fkey",
-        "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "lalamove_orders",
-        "schema": "public",
-        "table": "bitrix24_spa_sync",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "bitrix24_spa_sync_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "bitrix24_spa_sync",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "sync_status"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (sync_status = ANY (ARRAY['pending'::text, 'success'::text, 'error'::text]))",
-        "name": "bitrix24_spa_sync_sync_status_check",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "bitrix24_spa_sync",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "lalamove_status"
-        ],
-        "deferrable": false,
-        "definition": "UNIQUE (lalamove_status)",
-        "name": "bitrix24_stage_mappings_lalamove_status_key",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "bitrix24_stage_mappings",
-        "type": "UNIQUE",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "bitrix24_stage_mappings_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "bitrix24_stage_mappings",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "order_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (order_id) REFERENCES lalamove_orders(id) ON DELETE CASCADE",
-        "name": "bitrix24_sync_order_id_fkey",
-        "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "lalamove_orders",
-        "schema": "public",
-        "table": "bitrix24_sync",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "order_id"
-        ],
-        "deferrable": false,
-        "definition": "UNIQUE (order_id)",
-        "name": "bitrix24_sync_order_id_key",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "bitrix24_sync",
-        "type": "UNIQUE",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "bitrix24_sync_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "bitrix24_sync",
+        "table": "bitrix24_legado_arquivado",
         "type": "PRIMARY KEY",
         "validated": true
       },
@@ -17838,7 +17200,7 @@
         "ref_schema": null,
         "ref_table": null,
         "schema": "public",
-        "table": "bitrix24_tokens",
+        "table": "bitrix24_legado_tokens",
         "type": "PRIMARY KEY",
         "validated": true
       },
@@ -19471,7 +18833,7 @@
           "type"
         ],
         "deferrable": false,
-        "definition": "CHECK (type = ANY (ARRAY['webhook'::text, 'notification'::text, 'evaluation'::text, 'bitrix_sync'::text, 'email'::text, 'whatsapp'::text, 'slack'::text, 'lalamove_sync'::text, 'pod_fetch'::text, 'geo_backfill'::text, 'route_plan'::text, 'eta_refresh'::text, 'message_fallback'::text, 'bitrix_activity'::text]))",
+        "definition": "CHECK (type = ANY (ARRAY['webhook'::text, 'notification'::text, 'evaluation'::text, 'email'::text, 'whatsapp'::text, 'slack'::text, 'lalamove_sync'::text, 'pod_fetch'::text, 'geo_backfill'::text, 'route_plan'::text, 'eta_refresh'::text, 'message_fallback'::text]))",
         "name": "job_queue_type_check",
         "on_delete": null,
         "on_update": null,
@@ -23636,15 +22998,6 @@
         },
         {
           "active": true,
-          "command": "select public.invoke_edge('rotate-tokens', '{}'::jsonb)",
-          "database": "postgres",
-          "jobid": 51,
-          "jobname": "bitrix24_rotate_tokens_hourly",
-          "schedule": "5 * * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": "select public.process_job_queue(20);",
           "database": "postgres",
           "jobid": 53,
@@ -23695,15 +23048,6 @@
           "jobid": 60,
           "jobname": "lalamove-stale-order-monitor",
           "schedule": "6-56/10 * * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
-          "command": "SELECT public.invoke_edge('bitrix24-process-queue')\n         WHERE EXISTS (\n           SELECT 1 FROM public.bitrix24_sync WHERE sync_status = 'pending'\n         );",
-          "database": "postgres",
-          "jobid": 61,
-          "jobname": "bitrix24-process-queue-drain",
-          "schedule": "*/5 * * * *",
           "username": "postgres"
         },
         {
@@ -23929,7 +23273,6 @@
           "code_total_files": 18,
           "cron": [],
           "db": [
-            "public.enfileirar_atividade_bitrix24",
             "public.enfileirar_sync_de_pedidos_ativos_antigos",
             "public.enqueue_lalamove_sync",
             "public.geo_budget_notify_if_needed",
@@ -23937,8 +23280,7 @@
             "public.monitor_stale_active_orders",
             "public.notify_lalamove_quota_low",
             "public.notify_webhook_security_event",
-            "public.refresh_geo_jobs",
-            "public.trigger_bitrix24_sync"
+            "public.refresh_geo_jobs"
           ],
           "triggers": [],
           "views": []
@@ -25038,41 +24380,6 @@
         "volatility": "stable"
       },
       {
-        "args": "p_idade_minutos integer",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/functions/bitrix24-process-queue/index.ts",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": "Devolve para pending as linhas de bitrix24_sync presas em processing por mais tempo que o prazo (QA-199). Chamada pela edge bitrix24-process-queue antes de buscar a fila.",
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "9eac9d97459baef0",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "devolver_bitrix24_sync_travado",
-        "owner": "postgres",
-        "returns": "integer",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "p_metrica text, p_limit integer",
         "callers": {
           "code": [
@@ -25243,47 +24550,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20261221104000_trigger_atividade_mensagem.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261228090000_revoke_execute_funcoes_internas_redefinidas.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [
-            "public.notification_messages.trg_bitrix_activity_mensagem"
-          ],
-          "views": []
-        },
-        "comment": "Etapa 118 do plano de mensageria: mensagem do ledger -> job bitrix_activity (comentario na timeline do card do SPA 1690).",
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "419161fdd1a2a952",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": true,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "enfileirar_atividade_bitrix24",
-        "owner": "postgres",
-        "returns": "trigger",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "p_type text, p_payload jsonb, p_priority integer, p_max_attempts integer",
         "callers": {
           "code": [
@@ -25298,12 +24564,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Enfileira job em job_queue. 20270105091000: tipos de envio externo (webhook, notification, email, whatsapp, slack) exigem admin; priority e max_attempts limitados a 1..10.",
+        "comment": "Enfileira job em job_queue. 20270105091000: tipos de envio externo (webhook, notification, email, whatsapp, slack) exigem admin; priority e max_attempts limitados a 1..10. 20261221150000: tipos bitrix removidos.",
         "config": [
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "61cba6d2b0cd1dc3",
+        "definition_sha": "c273692aa794debb",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -26793,7 +26059,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 80,
+          "code_total_files": 81,
           "cron": [],
           "db": [
             "public.acknowledge_alert",
@@ -26959,10 +26225,8 @@
             "42:check-driver-alerts",
             "43:escalate-unacknowledged-alerts",
             "44:lalamove_uapi_token_refresh_hourly",
-            "51:bitrix24_rotate_tokens_hourly",
             "54:singu-sync-espelho",
-            "55:dp-sync-espelho",
-            "61:bitrix24-process-queue-drain"
+            "55:dp-sync-espelho"
           ],
           "db": [],
           "triggers": [],
@@ -29199,59 +28463,6 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20251224183135_7bee6f7f-f6a0-4c50-8a8e-e08a57ff2b25.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20260712200200_f26229c4-ce82-4a11-852d-d8ecbe008bd7.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20260712210038_deb4d82e-1532-4439-9a20-077335b54d85.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261213090000_fila_bitrix24_drenagem_automatica.sql",
-              "hits": 2
-            },
-            {
-              "file": "supabase/migrations/20261231170000_bitrix24_sync_claim_devolve_pending.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 5,
-          "cron": [],
-          "db": [],
-          "triggers": [
-            "public.lalamove_orders.on_order_status_change_sync_bitrix24"
-          ],
-          "views": []
-        },
-        "comment": "Marca bitrix24_sync como pending e enfileira job bitrix_sync para o dispatcher de 1 min (etapa 218). A mudanca de status sempre devolve a linha para pending, inclusive quando ela estava reservada como processing (QA-199).",
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "29680c3d10d1c114",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": true,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "trigger_bitrix24_sync",
-        "owner": "postgres",
-        "returns": "trigger",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "",
-        "callers": {
-          "code": [
-            {
               "file": "supabase/migrations/20251226000003_create_job_queue.sql",
               "hits": 1
             },
@@ -29370,8 +28581,7 @@
           "db": [],
           "triggers": [
             "public.alert_configurations.update_alert_config_updated_at",
-            "public.bitrix24_sync.update_bitrix24_sync_updated_at",
-            "public.bitrix24_tokens.update_bitrix24_tokens_updated_at",
+            "public.bitrix24_legado_tokens.update_bitrix24_tokens_updated_at",
             "public.contacts.trg_contacts_updated_at",
             "public.contract_version_usage_monthly.update_contract_version_usage_monthly_updated_at",
             "public.drivers.update_drivers_updated_at",
@@ -29826,6 +29036,18 @@
           "grantee": "authenticated",
           "privileges": "USAGE, SELECT, UPDATE",
           "schema": "public",
+          "sequence": "bitrix24_legado_arquivado_id_seq"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "bitrix24_legado_arquivado_id_seq"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
           "sequence": "driver_locations_id_seq"
         },
         {
@@ -29951,64 +29173,16 @@
           "table": "auth_logs"
         },
         {
-          "grantee": "authenticated",
+          "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
-          "table": "bitrix24_activities"
+          "table": "bitrix24_legado_arquivado"
         },
         {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
-          "table": "bitrix24_activities"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "bitrix24_spa_sync"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "bitrix24_spa_sync"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "bitrix24_stage_mappings"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "bitrix24_stage_mappings"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "bitrix24_sync"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "bitrix24_sync"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "bitrix24_tokens"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "bitrix24_tokens"
+          "table": "bitrix24_legado_tokens"
         },
         {
           "grantee": "authenticated",
@@ -30726,7 +29900,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "orders_operator_view"
         },
@@ -30738,7 +29912,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "orders_safe_view"
         },
@@ -31808,161 +30982,21 @@
         "columns": [
           "id"
         ],
-        "definition": "CREATE UNIQUE INDEX bitrix24_activities_pkey ON public.bitrix24_activities USING btree (id)",
+        "definition": "CREATE UNIQUE INDEX bitrix24_legado_arquivado_pkey ON public.bitrix24_legado_arquivado USING btree (id)",
         "is_primary": true,
         "is_unique": true,
         "is_valid": true,
         "method": "btree",
-        "name": "bitrix24_activities_pkey",
+        "name": "bitrix24_legado_arquivado_pkey",
         "predicate": null,
         "schema": "public",
-        "table": "bitrix24_activities"
-      },
-      {
-        "columns": [
-          "order_id"
-        ],
-        "definition": "CREATE INDEX idx_bitrix24_activities_order_id ON public.bitrix24_activities USING btree (order_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_bitrix24_activities_order_id",
-        "predicate": null,
-        "schema": "public",
-        "table": "bitrix24_activities"
-      },
-      {
-        "columns": [
-          "spa_id"
-        ],
-        "definition": "CREATE INDEX idx_bitrix24_activities_spa ON public.bitrix24_activities USING btree (spa_id) WHERE (spa_id IS NOT NULL)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_bitrix24_activities_spa",
-        "predicate": "(spa_id IS NOT NULL)",
-        "schema": "public",
-        "table": "bitrix24_activities"
-      },
-      {
-        "columns": [
-          "notification_message_id"
-        ],
-        "definition": "CREATE UNIQUE INDEX uq_bitrix24_activities_notification ON public.bitrix24_activities USING btree (notification_message_id) WHERE (notification_message_id IS NOT NULL)",
-        "is_primary": false,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "uq_bitrix24_activities_notification",
-        "predicate": "(notification_message_id IS NOT NULL)",
-        "schema": "public",
-        "table": "bitrix24_activities"
+        "table": "bitrix24_legado_arquivado"
       },
       {
         "columns": [
           "id"
         ],
-        "definition": "CREATE UNIQUE INDEX bitrix24_spa_sync_pkey ON public.bitrix24_spa_sync USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "bitrix24_spa_sync_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "bitrix24_spa_sync"
-      },
-      {
-        "columns": [
-          "spa_id"
-        ],
-        "definition": "CREATE INDEX idx_bitrix24_spa_sync_spa ON public.bitrix24_spa_sync USING btree (spa_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_bitrix24_spa_sync_spa",
-        "predicate": null,
-        "schema": "public",
-        "table": "bitrix24_spa_sync"
-      },
-      {
-        "columns": [
-          "order_id"
-        ],
-        "definition": "CREATE UNIQUE INDEX uq_bitrix24_spa_sync_order ON public.bitrix24_spa_sync USING btree (order_id)",
-        "is_primary": false,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "uq_bitrix24_spa_sync_order",
-        "predicate": null,
-        "schema": "public",
-        "table": "bitrix24_spa_sync"
-      },
-      {
-        "columns": [
-          "lalamove_status"
-        ],
-        "definition": "CREATE UNIQUE INDEX bitrix24_stage_mappings_lalamove_status_key ON public.bitrix24_stage_mappings USING btree (lalamove_status)",
-        "is_primary": false,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "bitrix24_stage_mappings_lalamove_status_key",
-        "predicate": null,
-        "schema": "public",
-        "table": "bitrix24_stage_mappings"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX bitrix24_stage_mappings_pkey ON public.bitrix24_stage_mappings USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "bitrix24_stage_mappings_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "bitrix24_stage_mappings"
-      },
-      {
-        "columns": [
-          "order_id"
-        ],
-        "definition": "CREATE UNIQUE INDEX bitrix24_sync_order_id_key ON public.bitrix24_sync USING btree (order_id)",
-        "is_primary": false,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "bitrix24_sync_order_id_key",
-        "predicate": null,
-        "schema": "public",
-        "table": "bitrix24_sync"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX bitrix24_sync_pkey ON public.bitrix24_sync USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "bitrix24_sync_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "bitrix24_sync"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX bitrix24_tokens_pkey ON public.bitrix24_tokens USING btree (id)",
+        "definition": "CREATE UNIQUE INDEX bitrix24_tokens_pkey ON public.bitrix24_legado_tokens USING btree (id)",
         "is_primary": true,
         "is_unique": true,
         "is_valid": true,
@@ -31970,7 +31004,7 @@
         "name": "bitrix24_tokens_pkey",
         "predicate": null,
         "schema": "public",
-        "table": "bitrix24_tokens"
+        "table": "bitrix24_legado_tokens"
       },
       {
         "columns": [
@@ -33629,20 +32663,6 @@
         "method": "btree",
         "name": "idx_lalamove_orders_status_created",
         "predicate": null,
-        "schema": "public",
-        "table": "lalamove_orders"
-      },
-      {
-        "columns": [
-          "bitrix24_deal_id"
-        ],
-        "definition": "CREATE INDEX idx_orders_bitrix24 ON public.lalamove_orders USING btree (bitrix24_deal_id) WHERE (bitrix24_deal_id IS NOT NULL)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_orders_bitrix24",
-        "predicate": "(bitrix24_deal_id IS NOT NULL)",
         "schema": "public",
         "table": "lalamove_orders"
       },
@@ -36532,6 +35552,12 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.bitrix24_legado_arquivado",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.edge_secrets",
         "severity": "MÉDIA"
       },
@@ -38055,6 +37081,16 @@
         "version": "20261221104000"
       },
       {
+        "name": "descomissiona_bitrix24",
+        "statements": null,
+        "version": "20261221150000"
+      },
+      {
+        "name": "desliga_bitrix24",
+        "statements": null,
+        "version": "20261221153101"
+      },
+      {
         "name": "alert_type_driver_opt_out",
         "statements": null,
         "version": "20261222090000"
@@ -38646,169 +37682,13 @@
       },
       {
         "cmd": "DELETE",
-        "name": "Admins can delete activities",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "bitrix24_activities",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "Authorized roles can view activities",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "bitrix24_activities",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))",
-        "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "Managers can insert activities",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "bitrix24_activities",
-        "using": null,
-        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))"
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "Managers can update activities",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "bitrix24_activities",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "Admin manager view spa sync",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "bitrix24_spa_sync",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))",
-        "with_check": null
-      },
-      {
-        "cmd": "DELETE",
-        "name": "Admins can delete stage mappings",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "bitrix24_stage_mappings",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "Authorized roles can view stage mappings",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "bitrix24_stage_mappings",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role))",
-        "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "Managers can insert stage mappings",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "bitrix24_stage_mappings",
-        "using": null,
-        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))"
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "Managers can update stage mappings",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "bitrix24_stage_mappings",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "Authorized roles can view sync data",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "bitrix24_sync",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))",
-        "with_check": null
-      },
-      {
-        "cmd": "DELETE",
-        "name": "Managers can delete sync data",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "bitrix24_sync",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))",
-        "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "Operators can insert sync data",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "bitrix24_sync",
-        "using": null,
-        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role))"
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "Operators can update sync data",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "bitrix24_sync",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role))",
-        "with_check": null
-      },
-      {
-        "cmd": "DELETE",
         "name": "Admins can delete tokens",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
-        "table": "bitrix24_tokens",
+        "table": "bitrix24_legado_tokens",
         "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
       },
@@ -38820,7 +37700,7 @@
           "authenticated"
         ],
         "schema": "public",
-        "table": "bitrix24_tokens",
+        "table": "bitrix24_legado_tokens",
         "using": null,
         "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
       },
@@ -38832,7 +37712,7 @@
           "authenticated"
         ],
         "schema": "public",
-        "table": "bitrix24_tokens",
+        "table": "bitrix24_legado_tokens",
         "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
       },
@@ -38844,7 +37724,7 @@
           "public"
         ],
         "schema": "public",
-        "table": "bitrix24_tokens",
+        "table": "bitrix24_legado_tokens",
         "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
       },
@@ -41557,6 +40437,15 @@
         "cycle": false,
         "data_type": "bigint",
         "increment": 1,
+        "name": "bitrix24_legado_arquivado_id_seq",
+        "owned_by": "public.bitrix24_legado_arquivado.id",
+        "schema": "public",
+        "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
         "name": "driver_locations_id_seq",
         "owned_by": "public.driver_locations.id",
         "schema": "public",
@@ -41715,56 +40604,11 @@
         "schema": "public"
       },
       {
-        "comment": "Atividades/timeline sincronizadas com o CRM Bitrix24.",
+        "comment": "Conteudo das tabelas bitrix24_* no momento do descomissionamento (2026-12). Guarda historica: nada no app le esta tabela.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
-        "name": "bitrix24_activities",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": "Sincronizacao do pedido com o SPA 1690 do Bitrix24 (crm.item.*). Substitui bitrix24_sync (modelo de deals).",
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
-        "name": "bitrix24_spa_sync",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": "Mapeamento de estagios entre o sistema e os funis do Bitrix24.",
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
-        "name": "bitrix24_stage_mappings",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": "Registro de sincronizacao de deals com o Bitrix24.",
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
-        "name": "bitrix24_sync",
+        "name": "bitrix24_legado_arquivado",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -41779,7 +40623,7 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
-        "name": "bitrix24_tokens",
+        "name": "bitrix24_legado_tokens",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -43175,25 +42019,14 @@
         "timing": "BEFORE"
       },
       {
-        "definition": "CREATE TRIGGER update_bitrix24_sync_updated_at BEFORE UPDATE ON bitrix24_sync FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
-        "events": "UPDATE",
-        "function": "public.update_updated_at_column",
-        "level": "ROW",
-        "name": "update_bitrix24_sync_updated_at",
-        "schema": "public",
-        "status": "enabled",
-        "table": "bitrix24_sync",
-        "timing": "BEFORE"
-      },
-      {
-        "definition": "CREATE TRIGGER update_bitrix24_tokens_updated_at BEFORE UPDATE ON bitrix24_tokens FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "definition": "CREATE TRIGGER update_bitrix24_tokens_updated_at BEFORE UPDATE ON bitrix24_legado_tokens FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
         "level": "ROW",
         "name": "update_bitrix24_tokens_updated_at",
         "schema": "public",
         "status": "enabled",
-        "table": "bitrix24_tokens",
+        "table": "bitrix24_legado_tokens",
         "timing": "BEFORE"
       },
       {
@@ -43351,17 +42184,6 @@
         "timing": "BEFORE"
       },
       {
-        "definition": "CREATE TRIGGER on_order_status_change_sync_bitrix24 AFTER UPDATE OF status ON lalamove_orders FOR EACH ROW EXECUTE FUNCTION trigger_bitrix24_sync()",
-        "events": "UPDATE",
-        "function": "public.trigger_bitrix24_sync",
-        "level": "ROW",
-        "name": "on_order_status_change_sync_bitrix24",
-        "schema": "public",
-        "status": "enabled",
-        "table": "lalamove_orders",
-        "timing": "AFTER"
-      },
-      {
         "definition": "CREATE TRIGGER trg_close_tracking_on_order_end AFTER INSERT OR UPDATE OF status ON lalamove_orders FOR EACH ROW EXECUTE FUNCTION trg_close_tracking_on_order_end()",
         "events": "INSERT OR UPDATE",
         "function": "public.trg_close_tracking_on_order_end",
@@ -43470,17 +42292,6 @@
         "status": "enabled",
         "table": "notification_messages",
         "timing": "BEFORE"
-      },
-      {
-        "definition": "CREATE TRIGGER trg_bitrix_activity_mensagem AFTER INSERT OR UPDATE OF status ON notification_messages FOR EACH ROW EXECUTE FUNCTION enfileirar_atividade_bitrix24()",
-        "events": "INSERT OR UPDATE",
-        "function": "public.enfileirar_atividade_bitrix24",
-        "level": "ROW",
-        "name": "trg_bitrix_activity_mensagem",
-        "schema": "public",
-        "status": "enabled",
-        "table": "notification_messages",
-        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_invalidate_old_tokens AFTER INSERT ON password_reset_tokens FOR EACH ROW EXECUTE FUNCTION invalidate_old_tokens()",
@@ -43966,7 +42777,7 @@
       },
       {
         "comment": null,
-        "definition": " SELECT id,\n    lalamove_id,\n    status,\n    pickup_address,\n    delivery_address,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN customer_phone\n            ELSE '***RESTRITO***'::text\n        END AS customer_phone,\n    customer_name,\n    vehicle_type,\n    total_cost,\n    currency,\n    scheduled_at,\n    estimated_delivery,\n    actual_delivery,\n    driver_id,\n    is_urgent,\n    outcome,\n    delay_minutes,\n    duration_minutes,\n    distance_meters,\n    tags,\n    department,\n    cost_center,\n    internal_status,\n    internal_order_id,\n    share_link,\n    internal_notes,\n    custom_rating,\n    quotation_id,\n    pickup_latitude,\n    pickup_longitude,\n    delivery_latitude,\n    delivery_longitude,\n    metadata,\n    bitrix24_deal_id,\n    created_at,\n    updated_at\n   FROM lalamove_orders;",
+        "definition": " SELECT id,\n    lalamove_id,\n    status,\n    pickup_address,\n    delivery_address,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN customer_phone\n            ELSE '***RESTRITO***'::text\n        END AS customer_phone,\n    customer_name,\n    vehicle_type,\n    total_cost,\n    currency,\n    scheduled_at,\n    estimated_delivery,\n    actual_delivery,\n    driver_id,\n    is_urgent,\n    outcome,\n    delay_minutes,\n    duration_minutes,\n    distance_meters,\n    tags,\n    department,\n    cost_center,\n    internal_status,\n    internal_order_id,\n    share_link,\n    internal_notes,\n    custom_rating,\n    quotation_id,\n    pickup_latitude,\n    pickup_longitude,\n    delivery_latitude,\n    delivery_longitude,\n    metadata,\n    created_at,\n    updated_at\n   FROM lalamove_orders;",
         "depends_on": [
           "public.lalamove_orders"
         ],
@@ -43982,7 +42793,7 @@
       },
       {
         "comment": null,
-        "definition": " SELECT id,\n    lalamove_id,\n    status,\n    vehicle_type,\n    customer_name,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN customer_phone\n            ELSE '***RESTRITO***'::text\n        END AS customer_phone,\n    pickup_address,\n    delivery_address,\n    total_cost,\n    currency,\n    scheduled_at,\n    estimated_delivery,\n    actual_delivery,\n    driver_id,\n    bitrix24_deal_id,\n    share_link,\n    tags,\n    metadata,\n    internal_notes,\n    internal_order_id,\n    internal_status,\n    department,\n    cost_center,\n    quotation_id,\n    is_urgent,\n    outcome,\n    delay_minutes,\n    custom_rating,\n    distance_meters,\n    duration_minutes,\n    pickup_latitude,\n    pickup_longitude,\n    delivery_latitude,\n    delivery_longitude,\n    created_at,\n    updated_at\n   FROM lalamove_orders;",
+        "definition": " SELECT id,\n    lalamove_id,\n    status,\n    vehicle_type,\n    customer_name,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN customer_phone\n            ELSE '***RESTRITO***'::text\n        END AS customer_phone,\n    pickup_address,\n    delivery_address,\n    total_cost,\n    currency,\n    scheduled_at,\n    estimated_delivery,\n    actual_delivery,\n    driver_id,\n    share_link,\n    tags,\n    metadata,\n    internal_notes,\n    internal_order_id,\n    internal_status,\n    department,\n    cost_center,\n    quotation_id,\n    is_urgent,\n    outcome,\n    delay_minutes,\n    custom_rating,\n    distance_meters,\n    duration_minutes,\n    pickup_latitude,\n    pickup_longitude,\n    delivery_latitude,\n    delivery_longitude,\n    created_at,\n    updated_at\n   FROM lalamove_orders;",
         "depends_on": [
           "public.lalamove_orders"
         ],

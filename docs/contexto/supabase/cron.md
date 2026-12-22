@@ -18,14 +18,12 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 43 | escalate-unacknowledged-alerts | `*/5 * * * *` | sim | postgres | postgres | `select public.invoke_edge('escalate-alerts')` |
 | 44 | lalamove_uapi_token_refresh_hourly | `17 * * * *` | sim | postgres | postgres | `select public.invoke_edge('lalamove-token-refresh')` |
 | 50 | cleanup_processing_logs_daily | `35 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_processing_logs();` |
-| 51 | bitrix24_rotate_tokens_hourly | `5 * * * *` | sim | postgres | postgres | `select public.invoke_edge('rotate-tokens', '{}'::jsonb)` |
 | 53 | process-job-queue | `* * * * *` | sim | postgres | postgres | `select public.process_job_queue(20);` |
 | 54 | singu-sync-espelho | `5 * * * *` | sim | postgres | postgres | `SELECT public.invoke_edge('singu-sync');` |
 | 55 | dp-sync-espelho | `7 6,18 * * *` | sim | postgres | postgres | `SELECT public.invoke_edge('dp-sync');` |
 | 56 | web-vitals-retencao | `30 4 * * *` | sim | postgres | postgres | `SELECT public.limpar_web_vitals_antigas()` |
 | 59 | lalamove-sync-active | `*/10 * * * *` | sim | postgres | postgres | `SELECT public.enqueue_lalamove_sync();` |
 | 60 | lalamove-stale-order-monitor | `6-56/10 * * * *` | sim | postgres | postgres | `SELECT public.monitor_stale_active_orders();` |
-| 61 | bitrix24-process-queue-drain | `*/5 * * * *` | sim | postgres | postgres | `SELECT public.invoke_edge('bitrix24-process-queue')          WHERE EXISTS (            SELECT 1 FROM public.bitrix24_sync WHERE sync_status = 'pending'          );` |
 | 66 | cleanup_observability_logs_daily | `15 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_observability_logs(30, 14);` |
 | 67 | rollup-contract-version-usage | `30 0 3 * *` | sim | postgres | postgres | `SELECT public.rollup_contract_version_usage(90);` |
 | 69 | cleanup-old-job-queue | `20 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_jobs(30);` |

@@ -41,18 +41,8 @@ Uso e tamanho em `stats.md`.
 | public.auth_logs | idx_auth_logs_event_created | btree | event_type, created_at | não | sim |  |
 | public.auth_logs | idx_auth_logs_failures | btree | created_at | não | sim | `(success = false)` |
 | public.auth_logs | idx_auth_logs_user_created | btree | user_id, created_at | não | sim | `(user_id IS NOT NULL)` |
-| public.bitrix24_activities | bitrix24_activities_pkey | btree | id | sim | sim |  |
-| public.bitrix24_activities | idx_bitrix24_activities_order_id | btree | order_id | não | sim |  |
-| public.bitrix24_activities | idx_bitrix24_activities_spa | btree | spa_id | não | sim | `(spa_id IS NOT NULL)` |
-| public.bitrix24_activities | uq_bitrix24_activities_notification | btree | notification_message_id | sim | sim | `(notification_message_id IS NOT NULL)` |
-| public.bitrix24_spa_sync | bitrix24_spa_sync_pkey | btree | id | sim | sim |  |
-| public.bitrix24_spa_sync | idx_bitrix24_spa_sync_spa | btree | spa_id | não | sim |  |
-| public.bitrix24_spa_sync | uq_bitrix24_spa_sync_order | btree | order_id | sim | sim |  |
-| public.bitrix24_stage_mappings | bitrix24_stage_mappings_lalamove_status_key | btree | lalamove_status | sim | sim |  |
-| public.bitrix24_stage_mappings | bitrix24_stage_mappings_pkey | btree | id | sim | sim |  |
-| public.bitrix24_sync | bitrix24_sync_order_id_key | btree | order_id | sim | sim |  |
-| public.bitrix24_sync | bitrix24_sync_pkey | btree | id | sim | sim |  |
-| public.bitrix24_tokens | bitrix24_tokens_pkey | btree | id | sim | sim |  |
+| public.bitrix24_legado_arquivado | bitrix24_legado_arquivado_pkey | btree | id | sim | sim |  |
+| public.bitrix24_legado_tokens | bitrix24_tokens_pkey | btree | id | sim | sim |  |
 | public.blocked_ips | blocked_ips_ip_address_key | btree | ip_address | sim | sim |  |
 | public.blocked_ips | blocked_ips_pkey | btree | id | sim | sim |  |
 | public.blocked_ips | idx_blocked_ips_expires | btree | expires_at | não | sim |  |
@@ -169,7 +159,6 @@ Uso e tamanho em `stats.md`.
 | public.lalamove_orders | idx_lalamove_orders_source | btree | source | não | sim |  |
 | public.lalamove_orders | idx_lalamove_orders_spa_id | btree | spa_id | não | sim | `(spa_id IS NOT NULL)` |
 | public.lalamove_orders | idx_lalamove_orders_status_created | btree | status, created_at | não | sim |  |
-| public.lalamove_orders | idx_orders_bitrix24 | btree | bitrix24_deal_id | não | sim | `(bitrix24_deal_id IS NOT NULL)` |
 | public.lalamove_orders | idx_orders_cost_center | btree | cost_center | não | sim | `(cost_center IS NOT NULL)` |
 | public.lalamove_orders | idx_orders_created | btree | created_at | não | sim |  |
 | public.lalamove_orders | idx_orders_delivery_place_id | btree | delivery_place_id | não | sim | `(delivery_place_id IS NOT NULL)` |

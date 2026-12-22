@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#1673)",
+   "fix: sonda pos-deploy aceita 405 de edge que so recebe POST (#1659)",
    "chore: sincroniza o ledger de migrations de producao (#1671)",
    "fix(tipos): restaura tipos das tabelas de arquivo do Bitrix e limpa hook de alertas (#1669)",
-   "chore(bitrix): limpa o schema do Bitrix24 em producao (tabelas, colunas, triggers, CHECKs) (#1667)",
-   "fix(tipos): adiciona tipos das tabelas e view do barramento de eventos (#1668)",
-   "chore(alertas): remove campos mortos do Bitrix24 dos hooks de alerta (#1666)"
+   "chore(bitrix): limpa o schema do Bitrix24 em producao (tabelas, colunas, triggers, CHECKs) (#1667)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
