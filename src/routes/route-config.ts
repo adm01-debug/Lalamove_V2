@@ -388,7 +388,6 @@ const PAIS_FORA_DO_PREFIXO: Record<string, string> = {
   '/lalamove-quota': '/lalamove-operacoes',
 };
 
-<<<<<<< HEAD
 /**
  * Item 617: irmao de negocio que mora em outra secao (`/drivers` e resolvido em
  * Operacoes). So o atalho rapido le este mapa; a trilha de `/drivers` e
@@ -403,9 +402,7 @@ const PAIS_DOS_ATALHOS: Record<string, string> = {
 };
 
 export const routeConfig: RouteConfig[] = [
-=======
 const ROTAS_DO_MENU_LATERAL: RouteConfig[] = [
->>>>>>> b48fbe82 (feat(rotas): App.tsx passa a derivar as rotas do route-config (item 458))
   ...menuCategories.flatMap((categoria) =>
     categoria.items.map((item): RouteConfig => ({
       path: item.path,

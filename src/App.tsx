@@ -251,65 +251,6 @@ const AppContent = () => {
 
                     {/* Protected routes with layout */}
                     <Route element={<NavigationHistoryProvider><AppLayout /></NavigationHistoryProvider>}>
-<<<<<<< HEAD
-                      {/* Dashboard (item 51 — papel mínimo viewer) */}
-                      <Route path="/" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><DashboardRedesigned /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/dashboard" element={<Navigate to="/" replace />} />
-                      
-                      {/* Security routes - Admin only */}
-                      <Route path="/security" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><SecurityDashboardPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/roles" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><RolesPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/permissions" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><PermissionsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/ip-whitelist" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><IPWhitelistPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/rate-limiting" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><RateLimitDashboardPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/geo-blocking" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><GeoBlockingPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/password-reset-approvals" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><PasswordResetApprovalsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      
-                      {/* Admin pages - Manager+ */}
-                      <Route path="/system-health" element={<ProtectedRoute requireMFA={false} requiredRole="manager"><SuspenseWrapper><SystemHealthPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/system-health-expanded" element={<Navigate to="/system-health" replace />} />
-                      <Route path="/cache-status" element={<Navigate to="/cache-monitoring" replace />} />
-                      <Route path="/cache-monitoring" element={<ProtectedRoute requireMFA={false} requiredRole="manager"><SuspenseWrapper><CacheMonitoringPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/performance" element={<ProtectedRoute requireMFA={false} requiredRole="manager"><SuspenseWrapper><PerformanceDashboardPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/slo" element={<ProtectedRoute requireMFA={false} requiredRole="manager"><SuspenseWrapper><SLODashboardPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/job-queue" element={<ProtectedRoute requireMFA={false} requiredRole="manager"><SuspenseWrapper><JobQueuePage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/error-monitoring" element={<ProtectedRoute requireMFA={false} requiredRole="manager"><SuspenseWrapper><ErrorMonitoringPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/telemetria" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><AdminTelemetriaPage /></SuspenseWrapper></ProtectedRoute>} />
-                      {/* Existing routes */}
-                      <Route path="/orders" element={<ProtectedRoute requireMFA={false} requiredRole="operator"><SuspenseWrapper><OrdersPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/contacts" element={<ProtectedRoute requireMFA={false} requiredRole="operator"><SuspenseWrapper><ContactsPage /></SuspenseWrapper></ProtectedRoute>} />
-
-                      <Route path="/drivers" element={<ProtectedRoute requireMFA={false} requiredRole="operator"><SuspenseWrapper><DriversPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/approvals" element={<ProtectedRoute requireMFA={false} requiredRole="manager"><SuspenseWrapper><ApprovalsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/incidents" element={<ProtectedRoute requireMFA={false} requiredRole="operator"><SuspenseWrapper><IncidentsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/metrics" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><MetricsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/delivery-metrics" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><DeliveryMetricsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/alerts" element={<ProtectedRoute requireMFA={false} requiredRole="operator"><SuspenseWrapper><AlertsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/alert-configurations" element={<ProtectedRoute requireMFA={false} requiredRole="manager"><SuspenseWrapper><AlertConfigurationsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/notification-history" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><NotificationHistoryPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/live-map" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><LiveMapPage /></SuspenseWrapper></ProtectedRoute>} />
-                      {/* item 50 — /map é alias legado de /live-map; redireciona para a rota canônica */}
-                      <Route path="/map" element={<Navigate to="/live-map" replace />} />
-                      <Route path="/heatmap" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><HeatmapPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/sla" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><SLADashboardPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/risk-rules" element={<ProtectedRoute requiredRole="manager" requireMFA><SuspenseWrapper><RiskRulesPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/evaluations" element={<ProtectedRoute requireMFA={false} requiredRole="operator"><SuspenseWrapper><EvaluationsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/webhooks" element={<ProtectedRoute requiredRole="manager" requireMFA><SuspenseWrapper><WebhooksPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/settings/uapi" element={<ProtectedRoute requiredRole="manager" requireMFA><SuspenseWrapper><UAPISettingsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/settings/lalamove" element={<ProtectedRoute requiredRole="manager" requireMFA><SuspenseWrapper><LalamoveSettingsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/settings/maps" element={<ProtectedRoute requiredRole="manager" requireMFA><SuspenseWrapper><MapsSettingsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/settings/messaging" element={<ProtectedRoute requiredRole="admin" requireMFA><SuspenseWrapper><MessagingSettingsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/reports" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><ReportsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/reports/advanced" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><AdvancedReportsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/settings" element={<ProtectedRoute requireMFA={false} requiredRole="manager"><SuspenseWrapper><SettingsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/profile" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><ProfilePage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/preferences" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><UserPreferencesPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/analytics" element={<ProtectedRoute requireMFA={false} requiredRole="viewer"><SuspenseWrapper><AnalyticsDashboardPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/external-data" element={<ProtectedRoute requiredRole="manager" requireMFA><SuspenseWrapper><ExternalDataPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/map-tools" element={<ProtectedRoute requireMFA={false} requiredRole="manager"><SuspenseWrapper><MapToolsPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/lalamove-quota" element={<ProtectedRoute requireMFA requiredRole="admin"><SuspenseWrapper><LalamoveQuotaPage /></SuspenseWrapper></ProtectedRoute>} />
-                      <Route path="/lalamove-operacoes" element={<ProtectedRoute requireMFA={false} requiredRole="operator"><SuspenseWrapper><LalamoveOperationsPage /></SuspenseWrapper></ProtectedRoute>} />
-=======
                       {ROTAS_INTERNAS.map((rota) => {
                         const Pagina = paginaDe(rota.componente);
                         return (
@@ -327,7 +268,6 @@ const AppContent = () => {
                       {REDIRECIONAMENTOS.map(({ de, para }) => (
                         <Route key={de} path={de} element={<Navigate to={para} replace />} />
                       ))}
->>>>>>> b48fbe82 (feat(rotas): App.tsx passa a derivar as rotas do route-config (item 458))
 
                       {/* UX-018: 404 dentro do layout, para manter cabecalho, menu e breadcrumb */}
                       <Route path="*" element={<SuspenseWrapper><NotFound /></SuspenseWrapper>} />
