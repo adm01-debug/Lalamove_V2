@@ -88,8 +88,7 @@ Migrations: `20261121194500_geo_jobs_scheduler.sql`, `20261122130100_geo_foundat
 | `cleanup-old-job-queue` | `20 3 * * *` | diário 03:20 | `public.cleanup_old_jobs(30)` — `job_queue` com mais de 30 dias (jobid 69, migration `20261217180000_limpeza_fila_e_device_id.sql`) |
 | `cleanup_observability_logs_daily` | `15 3 * * *` | diário 03:15 | `public.cleanup_old_observability_logs(30, 14)` (jobid 66) |
 | `cleanup_processing_logs_daily` | `35 3 * * *` | diário 03:35 | `public.cleanup_processing_logs()` — `job_queue_processing_log` com mais de 7 dias (jobid 50) |
-| `cleanup-webauthn-challenges-daily` | `40 3 * * *` | diário 03:40 | `public.limpar_desafios_de_passkey_vencidos()` — desafios de passkey vencidos há mais de 1 h (**jobid 70**) |
-| `limpar_desafios_de_passkey_vencidos` | `40 3 * * *` | diário 03:40 | **Mesma função do job acima (jobid 77): duplicata em produção.** As migrations `20261217234500` e `20261217190001` agendam a mesma rotina com dois nomes; pendente de migration que desagende um dos dois |
+| `cleanup-webauthn-challenges-daily` | `40 3 * * *` | diário 03:40 | `public.limpar_desafios_de_passkey_vencidos()` — desafios de passkey vencidos há mais de 1 h (jobid 70). O job duplicado `limpar_desafios_de_passkey_vencidos` (jobid 77) é desagendado pela migration `20261219130000_um_unico_job_de_limpeza_de_passkey.sql` |
 | `daily-cleanup-with-logging` | `45 3 * * *` | diário 03:45 | `public.run_daily_cleanup_with_logging()` — tokens de reset expirados e tentativas de login antigas, com registro em `cron_job_logs` (jobid 4) |
 | `cleanup-old-region-cache` | `50 3 * * *` | diário 03:50 | `public.cleanup_old_region_cache(90)` — cache de região com mais de 90 dias (jobid 6) |
 | `cleanup-old-cron-logs` | `15 4 * * 0` | domingo 04:15 | `public.cleanup_old_cron_logs()` — `cron_job_logs` com mais de 30 dias (jobid 5) |
