@@ -335,7 +335,7 @@ export const useQueueStatistics = () => {
 ### Componente JobQueueDashboard
 
 ```typescript
-// src/components/JobQueueDashboard.tsx
+// componente de dashboard da fila (ilustrativo, do documento)
 import { useJobQueueStats } from '@/hooks/useJobQueueStats';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
