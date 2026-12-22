@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `e0d4b6a5085077aefe27fc7f3732edca9a772ad2` (2026-12-22T08:53:01-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `f85f35790450e413181d803269941afe851c7f97` (2026-12-22T08:54:42-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -322,7 +322,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15065 nós · 34174 arestas · 1013 comunidades · grafo do commit `e0d4b6a5`
+- 15065 nós · 34174 arestas · 1013 comunidades · grafo do commit `f85f3579`
 - comunidades maiores: lucide-react (219), icones-lucide.tsx (198), utils.ts (182), cn (164), types/index.ts (160), schemas.ts (154), App.tsx (151), vitest (137), jsonResponse (122), ref_node_fs (122), @tanstack/react-query (112), lalamove-webhook/index.ts (105)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), .from() (supabase/functions/zapp-callback/ledger.ts)
 
@@ -330,7 +330,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (182)
 - inventario/estado/rotas.json (38)
 - supabase/functions/lalamove-api/index.ts (22)
-- supabase/migrations-ledger.txt (21)
+- supabase/migrations-ledger.txt (17)
 - src/components/layout/AppLayout.tsx (13)
 - src/components/layout/Sidebar.tsx (13)
 - docs/ci/MATRIZ_EDGE_TABELA.md (12)
@@ -338,10 +338,10 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - src/components/layout/MobileBottomNav.tsx (12)
 - src/components/ui/smart-breadcrumbs.tsx (12)
 - src/routes/route-config.ts (11)
+- package.json (10)
 - src/components/layout/MobileSidebar.tsx (10)
 - supabase/functions/lalamove-uapi/index.ts (10)
 - supabase/functions/send-notification/index.ts (10)
-- docs/agentes/github-ci.md (9)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -435,6 +435,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-22 `f85f357` chore(deps): bump i18next-browser-languagedetector from 8.2.0 to 8.3.1 (#1383)
+- 2026-12-22 `9df7c94` chore(deps): bump @radix-ui/react-dialog from 1.3.1 to 1.3.4 (#1382)
+- 2026-12-22 `7f81066` chore(deps-dev): bump @playwright/test from 1.56.0 to 1.66.0 (#1385)
+- 2026-12-22 `509ada2` chore(deps-dev): bump @testing-library/jest-dom from 6.9.1 to 8.0.0 (#1381)
+- 2026-12-22 `519a8ad` chore(deps): bump fuse.js from 7.4.2 to 7.5.0 (#1379)
+- 2026-12-22 `121a551` chore(deps): bump @radix-ui/react-tabs from 1.2.1 to 1.2.4 (#1378)
 - 2026-12-22 `e0d4b6a` chore(deps): bump @radix-ui/react-label from 2.1.17 to 2.1.20 (#1377)
 - 2026-12-22 `a9e1dae` ci(edges): apaga de producao a function que saiu do repositorio (#1675)
 - 2026-12-22 `828c705` ci: regera o grafo do Graphify todo dia e entrega por PR (#1674)
@@ -444,12 +450,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-21 `c8eb46a` fix(tipos): restaura tipos das tabelas de arquivo do Bitrix e limpa hook de alertas (#1669)
 - 2026-12-21 `f176f86` chore(bitrix): limpa o schema do Bitrix24 em producao (tabelas, colunas, triggers, CHECKs) (#1667)
 - 2026-12-21 `0d4bb61` fix(tipos): adiciona tipos das tabelas e view do barramento de eventos (#1668)
-- 2026-12-21 `e947726` chore(alertas): remove campos mortos do Bitrix24 dos hooks de alerta (#1666)
-- 2026-12-21 `d7c0eef` feat(bitrix): retira a tela legada do Bitrix24 do front (#1664)
-- 2026-12-21 `b245460` feat(saude): cadastros externos (Singu) substituem Bitrix24 no painel e no gate (#1663)
-- 2026-12-21 `30bf12a` feat(alertas): canal Zapp colaborador (DP) substitui tarefa Bitrix24 no despacho (#1662)
-- 2026-12-21 `05a55d8` feat(eventos): Lalamove publica corrida.status na malha ao mudar de estado (#1661)
-- 2026-12-20 `840caf9` feat(eventos): Lalamove recebe eventos da malha do ecossistema (#1658)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
