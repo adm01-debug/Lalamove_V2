@@ -284,7 +284,7 @@ async function chamarApi(caminho, init = {}) {
   const res = await fetch(`${API}/${encodeURIComponent(projeto())}${caminho}`, {
     ...init,
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', ...(init.headers || {}) },
-    signal: AbortSignal.timeout(120_000),
+    signal: AbortSignal.timeout(600_000),
   });
   // Nunca repassa o corpo do erro: pode ecoar cabecalho ou parte da consulta.
   if (!res.ok) throw new Error(`Management API ${caminho} respondeu HTTP ${res.status}`);
