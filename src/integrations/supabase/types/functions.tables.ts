@@ -548,4 +548,86 @@ export type functions_t = {
           fora_do_bom: number
         }[]
       }
+      registrar_eventos_navegacao: {
+        Args: { _eventos: Json }
+        Returns: number
+      }
+      navegacao_visao_geral: {
+        Args: { _horas?: number }
+        Returns: {
+          to_path: string
+          visitas: number
+          voltar_app: number
+          voltar_navegador: number
+          becos_sem_saida: number
+          cliques_de_frustracao: number
+          ms_mediana_troca: number | null
+          rota_nova: boolean | null
+        }[]
+      }
+      limpar_eventos_de_navegacao_antigos: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      navegacao_tarefas_resumo: {
+        Args: { _semanas?: number }
+        Returns: {
+          task_id: string
+          semana: string
+          amostras: number
+          p50: number
+          p90: number
+        }[]
+      }
+      navegacao_wizard_funil: {
+        Args: { _horas?: number }
+        Returns: {
+          passo: string
+          iniciaram: number
+          concluiram: number
+          abandonaram: number
+        }[]
+      }
+      navegacao_profundidade_largura: {
+        Args: { _dias?: number }
+        Returns: {
+          papel: string
+          sessoes: number
+          rotas_distintas: number
+          profundidade_media: number | null
+          profundidade_p50: number | null
+          profundidade_p90: number | null
+        }[]
+      }
+      navegacao_rotas_sem_visita: {
+        Args: { _rotas: string[]; _dias?: number }
+        Returns: {
+          rota: string
+        }[]
+      }
+      navegacao_heatmap_cliques: {
+        Args: { _dias?: number }
+        Returns: {
+          rota: string
+          viewport: string
+          celula: string
+          cliques: number
+        }[]
+      }
+      navegacao_experimentos: {
+        Args: { _dias?: number }
+        Returns: {
+          experimento: string
+          variante: string
+          usuarios: number
+          sessoes: number
+          cliques_no_voltar: number
+          cliques_no_fab: number
+          tarefas_concluidas: number
+          voltar_do_navegador: number
+          rage_clicks: number
+          cliques_canto_inferior: number
+          usuarios_com_fab: number
+        }[]
+      }
 };

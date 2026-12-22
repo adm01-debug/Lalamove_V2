@@ -23,11 +23,19 @@ import { QueryState } from '@/components/ui/query-state';
 import { toast } from "sonner";
 import { DayPicker } from "react-day-picker";
 import { cn } from "@/lib/utils";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useSearchParamsState } from "@/hooks/useSearchParamsState";
+import { NavegacaoTelemetria } from "@/components/admin/telemetry/NavegacaoTelemetria";
 
 type SeverityFilter = TelemetrySeverityFilter;
 type TimeFilter = TelemetryTimeFilter;
 
+const ABAS = ["queries", "navegacao"] as const;
+type Aba = (typeof ABAS)[number];
+
 export default function AdminTelemetriaPage() {
+  // Etapa 174: aba na URL (`?aba=navegacao`), como o resto das telas com aba.
+  const [aba, setAba] = useSearchParamsState<Aba>("aba", "queries", ABAS);
   const [severityFilter, setSeverityFilter] = useState<SeverityFilter>("all");
   const [timeFilter, setTimeFilter] = useState<TimeFilter>("24h");
   const [customDateFrom, setCustomDateFrom] = useState<Date | undefined>();
@@ -194,6 +202,8 @@ export default function AdminTelemetriaPage() {
           </div>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
+          {aba === "queries" && (
+          <>
           <Button variant="outline" size="sm" onClick={handleExportCSV} disabled={rows.length === 0}>
             <Download aria-hidden="true" className="h-3.5 w-3.5 mr-1.5" />
             CSV
@@ -210,8 +220,20 @@ export default function AdminTelemetriaPage() {
             <RefreshCw aria-hidden="true" className={`h-3.5 w-3.5 mr-1.5 ${isRefetching ? "animate-spin" : ""}`} />
             Atualizar
           </Button>
+          </>
+          )}
         </div>
       </div>
+
+      <Tabs value={aba} onValueChange={(v) => setAba(v as Aba)}>
+        <TabsList>
+          <TabsTrigger value="queries">Queries</TabsTrigger>
+          <TabsTrigger value="navegacao">Navegação</TabsTrigger>
+        </TabsList>
+        <TabsContent value="navegacao" className="space-y-6">
+          <NavegacaoTelemetria />
+        </TabsContent>
+        <TabsContent value="queries" className="space-y-6">
 
       {/* Stats Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -439,6 +461,8 @@ export default function AdminTelemetriaPage() {
           )}
         </CardContent>
       </Card>
+        </TabsContent>
+      </Tabs>
 
       <AlertDialog open={cleanupOpen} onOpenChange={setCleanupOpen}>
         <AlertDialogContent>
