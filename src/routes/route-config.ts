@@ -246,7 +246,6 @@ const ROTAS_ADMIN: RotaInterna[] = [
 const ROTAS_COM_MFA: RotaInterna[] = [
   { path: '/risk-rules', papel: 'manager', componente: 'RiskRulesPage', requireMFA: true },
   { path: '/webhooks', papel: 'manager', componente: 'WebhooksPage', requireMFA: true },
-  { path: '/bitrix24', papel: 'manager', componente: 'Bitrix24Page', requireMFA: true },
   { path: '/settings/uapi', papel: 'manager', componente: 'UAPISettingsPage', requireMFA: true },
   { path: '/settings/lalamove', papel: 'manager', componente: 'LalamoveSettingsPage', requireMFA: true },
   { path: '/settings/maps', papel: 'manager', componente: 'MapsSettingsPage', requireMFA: true },
@@ -401,7 +400,6 @@ const PAIS_DOS_ATALHOS: Record<string, string> = {
   '/delivery-metrics': '/orders',
 };
 
-export const routeConfig: RouteConfig[] = [
 const ROTAS_DO_MENU_LATERAL: RouteConfig[] = [
   ...menuCategories.flatMap((categoria) =>
     categoria.items.map((item): RouteConfig => ({

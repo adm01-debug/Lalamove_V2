@@ -2,14 +2,8 @@
 // tabela manual ou no menu lateral. Este teste percorre as rotas reais de
 // `App.tsx` (tabela ROTAS_INTERNAS) e falha quando uma pagina perde o titulo.
 import { describe, it, expect } from 'vitest';
-<<<<<<< HEAD
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { tituloDaPagina } from '@/routes/route-config';
-=======
 import { tituloDaPagina } from '../AppLayout';
 import { ROTAS_INTERNAS } from '@/routes/route-config';
->>>>>>> b48fbe82 (feat(rotas): App.tsx passa a derivar as rotas do route-config (item 458))
 
 /**
  * Rotas de pagina: as internas que o `App.tsx` monta a partir de

@@ -1,13 +1,6 @@
 // UX-020 (item 465): o inventario das rotas x consumidores era feito a mao.
 // Cada rota interna de `App.tsx` tem que estar na config (titulo/secao), passar
 // pelo `ProtectedRoute` (papel) e pelo `SuspenseWrapper` (loader com fallback) —
-<<<<<<< HEAD
-// este teste percorre todas as rotas e cobra os tres por rota.
-import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { rotaPorPath, ALIASES_DE_ROTA, breadcrumbDoPath, tituloDaPagina } from '../route-config';
-=======
 // este teste percorre as 57 rotas e cobra os tres por rota.
 //
 // Item 458 (UX-002): o `App.tsx` passou a montar as rotas a partir das tabelas
@@ -24,7 +17,6 @@ import {
   papelRequerido,
 } from '../route-config';
 import { tituloDaPagina } from '@/components/layout/AppLayout';
->>>>>>> b48fbe82 (feat(rotas): App.tsx passa a derivar as rotas do route-config (item 458))
 
 /** Rotas publicas ficam fora do `ProtectedRoute` e nao tem titulo de menu. */
 const ROTAS_PUBLICAS = new Set(ROTAS_PUBLICAS_TABELA.map((rota) => rota.path));
