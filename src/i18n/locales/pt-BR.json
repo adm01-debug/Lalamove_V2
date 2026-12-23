@@ -255,11 +255,16 @@
     "reducedMotionDesc": "Minimiza efeitos de movimento",
     "highContrast": "Alto contraste",
     "highContrastDesc": "Aumenta o contraste das cores",
+<<<<<<< HEAD
     "fontSize": "Tamanho do texto",
     "fontSizeDesc": "Ajusta o tamanho da fonte em todo o app",
     "fontSizeSmall": "Pequeno",
     "fontSizeMedium": "Médio",
     "fontSizeLarge": "Grande",
+=======
+    "largerText": "Texto maior",
+    "largerTextDesc": "Aumenta o tamanho da fonte",
+>>>>>>> 6051be022 (docs: corrigir 18 documentos que afirmavam coisa falsa sobre o sistema)
     "keyboardNavigation": "Navegação por Teclado",
     "focusIndicators": "Indicadores de foco visíveis",
     "focusIndicatorsDesc": "Destaca elementos selecionados",
