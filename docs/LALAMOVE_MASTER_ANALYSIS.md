@@ -68,6 +68,7 @@ Edge Functions do Hub                   ├─► rest.lalamove.com  (v3, HMAC)
   ├─ lalamove-api      (v3 HMAC direto) └─► br-uapi.lalamove.com (UAPI, token)
   ├─ lalamove-uapi     (UAPI)
   ├─ lalamove-webhook  (HMAC + anti-replay + idempotência)
+  └─ rotate-tokens
 ```
 
 ⚠️ **Duplicidade estrutural:** o frontend fala com um proxy externo usando chaves fixas no bundle
@@ -320,8 +321,7 @@ Mensagens reais de `ERR_INVALID_FIELD`:
 | 10012 | OPS_CONFIGURATION_ERROR |
 | 10102 | ORDER_CANCELLATION_PERIOD_EXPIRED |
 | 22018 | SELECTED_PRICE_OPTION_UNAVAILABLE |
-| 40125 | Survey WONT_SHOW (motorista recusou a pesquisa) — informativo, em `src/lib/uapiErrors.ts` |
-| 40126 | Survey NEVER_SHOW (motorista pediu para não receber) — informativo, em `src/lib/uapiErrors.ts` |
+| 40125 / 40126 | Survey WONT_SHOW / NEVER_SHOW |
 | 40304 | Contract: erro de configuração |
 | 42000 | order_tracking: link expirado |
 | 42201 | RATE_LIMIT_EXCEEDED |
@@ -387,6 +387,7 @@ Legenda: ✅ implementado · 🟡 parcial · ❌ ausente
 | Bulk order | ❌ | Fora de escopo imediato |
 | E-commerce | ❌ | Fora de escopo imediato |
 | Chat MQTT5 do motorista | ❌ | Fora de escopo imediato |
+| Refresh automático de token | 🟡 | `rotate-tokens` existe; falta fallback documentado (etapa 24) |
 
 ### Segurança e observabilidade
 
