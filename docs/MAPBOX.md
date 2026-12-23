@@ -1,4 +1,4 @@
-# MAPBOX — Inventário e Referência (21/11/2026 · atualizado em 19/12/2026)
+# MAPBOX — Inventário e Referência (21/11/2026)
 
 > Fonte canônica sobre a integração Mapbox no Lalamove V2.
 > Plano detalhado: `docs/planos/PLANO_MAPBOX_100_ETAPAS.md`
@@ -12,16 +12,16 @@ Terceiro provedor (HERE/TomTom): `docs/GEO_PROVIDERS.md`.
 
 - **Username:** `promobrindes`
 - **Plano / cartão / limite:** NÃO VERIFICADO — acessar mapbox.com/account
-- **Tokens existentes:** existe um token `sk.` válido para servidor (validado em 19/12/2026 contra a Directions API: HTTP 200, ver "Paridade ETA"). Os nomes/scopes exatos na conta NÃO VERIFICADO — acessar mapbox.com/account/access-tokens (valores nunca neste arquivo).
-- **Secrets no projeto Supabase (19/12/2026):** `MAPBOX_ACCESS_TOKEN` presente; `MAPBOX_SERVER_TOKEN`, `MAPBOX_TOKENS_API_TOKEN` e `MAPBOX_USERNAME` **ausentes** na lista de secrets do projeto.
+- **Tokens existentes:** NÃO VERIFICADO — acessar mapbox.com/account/access-tokens
+  (valores nunca neste arquivo; registrar apenas nome, prefixo, scopes e allowedUrls)
 
-## Tokens do plano (etapas 2–3)
+## Tokens a criar (etapas 2–3 do plano)
 
-| Nome | Tipo | Scopes mínimos | Uso | Estado (19/12/2026) |
-|---|---|---|---|---|
-| `lalamove-v2-web` | `pk.` | `styles:read`, `fonts:read`, `styles:tiles` | Front-end via edge `get-mapbox-token` | em uso (front recebe o token pela edge) |
-| `lalamove-v2-server` | `sk.` | Geocoding, Search Box, Directions, Matrix, Map Matching, Static Images, Isochrone | Edge `geo-gateway` (`MAPBOX_SERVER_TOKEN`) | token `sk.` existe e funciona; secret `MAPBOX_SERVER_TOKEN` ausente — gateway usa o fallback `MAPBOX_ACCESS_TOKEN` (`index.ts:30`) |
-| `lalamove-v2-rotation` | `sk.` | `tokens:write`, `tokens:read` | Rotação automática (edge `geo-admin`, etapa 9) | não cadastrado (`MAPBOX_TOKENS_API_TOKEN` ausente) — rotação automática não habilitada |
+| Nome | Tipo | Scopes mínimos | Uso |
+|---|---|---|---|
+| `lalamove-v2-web` | `pk.` | `styles:read`, `fonts:read`, `styles:tiles` | Front-end via edge `get-mapbox-token` |
+| `lalamove-v2-server` | `sk.` | Geocoding, Search Box, Directions, Matrix, Map Matching, Static Images, Isochrone | Edge `geo-gateway` (`MAPBOX_SERVER_TOKEN`) |
+| `lalamove-v2-rotation` | `sk.` | `tokens:write`, `tokens:read` | Rotação automática (edge `geo-admin`, etapa 9) |
 
 **`allowedUrls` do `pk.`:** `https://lalamove-v2.vercel.app`, `https://lalamove-v2-*.vercel.app`, domínio de produção, `http://localhost:*`.
 
@@ -32,10 +32,10 @@ Avaliado e **descartado**. O `pk.` é público por construção: ele vai no `acc
 ## Secrets (etapa 4)
 
 ```
-MAPBOX_ACCESS_TOKEN       # presente — get-mapbox-token e fallback do geo-gateway
-MAPBOX_SERVER_TOKEN       # AUSENTE no projeto (19/12/2026) — geo-gateway cai no fallback acima
-MAPBOX_TOKENS_API_TOKEN   # AUSENTE — rotação automática (etapa 9) não habilitada
-MAPBOX_USERNAME           # AUSENTE no projeto (19/12/2026)
+MAPBOX_ACCESS_TOKEN       # pk. — front-end via get-mapbox-token  (já existe)
+MAPBOX_SERVER_TOKEN       # sk. — geo-gateway server-side          (a criar)
+MAPBOX_TOKENS_API_TOKEN   # sk. com tokens:write — rotação         (a criar)
+MAPBOX_USERNAME           # promobrindes                           (a criar)
 ```
 
 Setar via: `supabase secrets set MAPBOX_SERVER_TOKEN=<valor> --project-ref iecgydonctmabiijadsf`
@@ -54,8 +54,7 @@ Setar via: `supabase secrets set MAPBOX_SERVER_TOKEN=<valor> --project-ref iecgy
 |---|---|---|
 | Token front | `supabase/functions/get-mapbox-token/index.ts` | ✅ `verify_jwt=true` declarado no `config.toml` |
 | Proxy legado | ~~`supabase/functions/mapbox-proxy/index.ts`~~ | ✅ **removida na etapa 61** — todo o tráfego passa pelo `geo-gateway` |
-| Gateway novo | `supabase/functions/geo-gateway/` | ✅ implementado em `main` (`index.ts`, `resolver.ts`, `polyline.ts`, `metering.ts`, `providers/mapbox.ts`, `providers/google.ts`, testes) |
-| Provedor Google | `supabase/functions/geo-gateway/providers/google.ts` (`supports` :58-64) | ✅ implementado para `autocomplete`, `geocode`, `reverse`, `route`, `matrix`, `static`; `getProvider()` devolve `google` (`index.ts:110-113`); `provider-status` devolve `implemented: true` para os dois provedores (`index.ts:241`). `snap`/`isochrone`/`optimization`/`tilequery` continuam só Mapbox |
+| Gateway novo | `supabase/functions/geo-gateway/` | ✅ implementado em `main` (`index.ts`, `resolver.ts`, `polyline.ts`, `metering.ts`, `providers/mapbox.ts`, testes) |
 | Hook front | `src/hooks/useGeo.ts` (`useMapbox.ts` é barrel `@deprecated`) | ✅ fala com o `geo-gateway` (etapa 60) |
 | Health check | `supabase/functions/check-external-api/index.ts` | ✅ testa Mapbox v6 (`permanent=false`) e Google v4, devolve latência/SKU/req-min (etapa 67) |
 | Seletor visual | `src/pages/MapsSettingsPage.tsx` | ✅ lê e grava `geo_settings`; modo `auto`, painel de uso, matriz de paridade, escrita só admin |
@@ -72,25 +71,25 @@ Motivo: o Standard é o mesmo SKU (`map_load`) — o custo por carregamento não
 
 ## Drill de troca Google→Mapbox (etapa 72)
 
-Roteiro e o que está realmente verificado. **Estado (19/12/2026): passos 1 e 4–6 EXECUTADOS em produção (2026-11-22); a pré-condição do Google foi cumprida no código; os passos 2, 3 e 7 seguem NÃO VERIFICADOS em execução (dependem de sessão real de usuário `manager`/`admin`) e a troca real com entrega ativa ainda não foi rodada.**
+Roteiro e o que está realmente verificado. **Estado: passos 1 e 4–6 EXECUTADOS em produção (2026-11-22); passos 2, 3 e 7 dependem de sessão de usuário real; troca Google→Mapbox segue bloqueada** — ver pré-condição.
 
-**Pré-condição (Google implementado) — cumprida em `main`:** `supabase/functions/geo-gateway/providers/google.ts:58-64` declara `supports` para `autocomplete`, `geocode`, `reverse`, `route`, `matrix`, `static`; `getProvider()` devolve `google` (`geo-gateway/index.ts:110-113`); `provider-status` devolve `implemented: true` para `mapbox` e `google` (`index.ts:239-242`); o secret `GOOGLE_MAPS_SERVER_KEY` está presente no projeto Supabase e há chamadas `google` registradas em `geo_usage` desde 2026-11-22. **Produção (19/12/2026):** todas as funções estão com `provider='mapbox'`; `fallback_provider='mapbox'` em autocomplete, geocode, reverse, route, matrix, static e snap; `fallback_provider='google'` em tiles; fallback vazio em isochrone/optimization/tilequery; `validate` desligado.
+**Pré-condição real:** o gateway **só tem o provedor Mapbox implementado**. `geo-gateway/index.ts:95-98` — `getProvider()` lança `GEO_NOT_CONFIGURED` para `google`, e `provider-status` devolve `implemented: false` para Google (`index.ts:124`). Portanto o sentido literal do drill (Google→Mapbox com pedido ativo) **não é executável** até o Bloco 2 do plano Google. O roteiro abaixo é o que será rodado quando o Google existir; os passos 1–3 e 7 já são verificáveis hoje.
 
 | Passo | O que fazer | Esperado | Status |
 |---|---|---|---|
-| 1 | `geo-gateway` action `provider-status` | `mapbox.configured=true`, `google.implemented=true` | ✅ verificado no código (`index.ts:239-242`); resposta HTTP real com JWT de admin NÃO VERIFICADA |
+| 1 | `geo-gateway` action `provider-status` | `mapbox.configured=true`, `google.implemented=false` | ✅ verificado no código (`index.ts:118-127`) |
 | 2 | `/settings/maps` com usuário `manager` | troca desabilitada + aviso "modo leitura" | ✅ implementado (etapa 71); NÃO VERIFICADO em execução |
 | 3 | `/settings/maps` com usuário `admin` | troca habilitada | ✅ implementado (etapa 71); NÃO VERIFICADO em execução |
 | 4 | Trocar `route` para `off` **e anular `fallback_provider`** e salvar | `resolve()` lança 503 "Função route está desligada" | ✅ EXECUTADO em produção 2026-11-22 01:15 UTC: job `route_plan` voltou `skipped` com `GEO_UNAVAILABLE` / "Função route está desligada em geo_settings" |
 | 4b | Trocar `route` para `off` mantendo `fallback_provider='mapbox'` | rota continua sendo calculada pelo fallback | ✅ EXECUTADO: 2 jobs `COMPLETED` com rota — **não é bug**, `tryOne(primary) ?? tryOne(fallback)` (`resolver.ts:120`). `off` só desliga de fato com o fallback nulo |
 | 5 | Voltar `route` para `mapbox` | ETA/traçado voltam em ≤ 60 s (TTL do `resolver`) | ✅ EXECUTADO: após restaurar, `route_plan` voltou `planned` com 205 pontos, 5563 m, 817 s; `geo_usage` de `route/directions` incrementou 45→46 (chamada real cobrada) |
 | 6 | Conferir `audit_log` | linha `resource_type='geo_settings'` com antes/depois | ✅ EXECUTADO: 3 linhas `UPDATE` registradas com `before`/`after` completos (`provider` e `fallback_provider`) |
-| 7 | Escolher `google` em qualquer função suportada (autocomplete, geocode, reverse, route, matrix, static) | seleção habilitada na UI quando `provider-status` devolve `implemented: true` (`useMapsSettingsController.ts:79` → `GeoFunctionMatrix.tsx:76`) | ✅ código pronto; NÃO VERIFICADO em execução com usuário real. `snap`, `isochrone`, `optimization` e `tilequery` continuam desabilitados para Google (`constantes.ts:31-45`) |
+| 7 | Escolher `google` em qualquer função | seleção bloqueada na UI ("em implementação") | ✅ implementado (etapa 71/paridade); NÃO VERIFICADO em execução |
 
 **Tempo esperado do ciclo de troca:** ≤ 60 s, sem deploy (TTL do `resolver`).
-**Incidentes:** nenhum. O drill de 2026-11-22 deixou `geo_settings.route` em `off` por ~4 min e foi restaurado para `mapbox`/`mapbox`; nenhuma rota foi perdida (os jobs do período rodaram pelo fallback).
+**Incidentes:** nenhum. O drill deixou `geo_settings.route` em `off` por ~4 min e foi restaurado para `mapbox`/`mapbox`; nenhuma rota foi perdida (os jobs do período rodaram pelo fallback).
 
-**Para fechar a etapa 72:** (a) rodar os passos 2, 3 e 7 com um usuário real e preencher a coluna de resultado; (b) executar a troca real Google→Mapbox (e volta) com uma entrega ativa e conferir ETA/traçado no painel.
+**Para fechar a etapa 72:** (a) implementar o provedor Google no `geo-gateway` (Bloco 2 do plano Google); (b) rodar os passos 2, 3 e 7 com um usuário real e preencher a coluna de resultado.
 
 ## Cobertura BR do Search Box (etapa 36) — MEDIDO em 2026-11-22
 
@@ -149,32 +148,24 @@ interpolada), não de endpoint. Caminhos efetivos, em ordem de custo:
 
 1. Enriquecer a base de entrada (o CSV é amostra genérica; a lista real vem do Bitrix24 com CEP).
    Com CEP, o `structured` do Geocoding v6 sobe de `interpolated` para `rooftop`.
-2. Google Geocoding v4 (etapa 94) como `fallback_provider` para `autocomplete` — **capacidade disponível, mas
-   não configurada em produção**: `GOOGLE_MAPS_SERVER_KEY` existe no projeto Supabase e
-   `providers/google.ts` implementa `autocomplete`/`geocode`/`reverse`/`route`/`matrix`/`static`, então
-   `provider-status` mostra `google configured=true` e `implemented=true`; porém `geo_settings` está com
-   `provider='mapbox'` e `fallback_provider='mapbox'` em autocomplete/geocode/reverse (19/12/2026) — nenhum
-   failover para o Google está armado hoje. O caminho foi exercitado em produção em 2026-11-22 (geocode Google
-   devolvendo `precision=exact`; `geo_usage` com 5 `places_autocomplete_request` + 1 `place_details_essentials`).
-   O que falta não é a chave: é armazenar o Google como fallback e medir se ele erra nos mesmos 6 casos que a
-   Mapbox erra — o doc registra que nos casos reconferidos ele erra igual.
+2. Google Geocoding v4 (etapa 94) como `fallback_provider` para `autocomplete` — **já ativo**:
+   `GOOGLE_MAPS_SERVER_KEY` está configurado e `provider-status` mostra `google configured=true`.
+   O caminho existe (`resolver.failoverFor`) e foi exercitado em produção (geocode Google devolvendo
+   `precision=exact`). O que falta não é a chave e sim medir se o Google erra nos mesmos 6 casos que
+   a Mapbox erra — o doc registra que nos casos reconferidos ele erra igual.
 3. Pedir correção da malha à Mapbox para os eixos críticos.
 
 Regenerar a medição: `MAPBOX_SERVER_TOKEN=<pk|sk> deno run --allow-net --allow-env --allow-read scripts/geo/searchbox-coverage.ts scripts/geo/enderecos.sample.csv`
 
-## Estado real da camada geo (medido em 2026-11-22; secrets e settings reconferidos em 2026-12-19)
+## Estado real da camada geo (medido em 2026-11-22)
 
 | Item | Valor observado |
 |---|---|
-| Conta Mapbox | `promobrindes` |
-| `MAPBOX_SERVER_TOKEN` (`sk.`) | **ausente** na lista de secrets do projeto Supabase (19/12/2026). O gateway cai no fallback `MAPBOX_ACCESS_TOKEN` (`geo-gateway/index.ts:30`), e o token configurado funciona para servidor: `geo_usage` registrou 245 sessões Search Box em 19/12/2026 e 412 em 18/12/2026. Um token `sk.` válido para Directions foi confirmado no arquivo de credenciais em 19/12/2026 (ver "Paridade ETA") |
-| Provedor padrão por função | `mapbox` em todas em produção (19/12/2026); `validate` desligado. Fallback: `mapbox` em autocomplete, geocode, reverse, route, matrix, static e snap; `google` em tiles; vazio em isochrone/optimization/tilequery |
-| Google | `GOOGLE_MAPS_SERVER_KEY` **presente** na lista de secrets do projeto (19/12/2026); `providers/google.ts` implementado para 6 funções; `provider-status` devolve `implemented: true` para Mapbox e Google (`index.ts:241`); `geo_usage` tem chamadas Google de 2026-11-22 (5 `places_autocomplete_request` + 1 `place_details_essentials`) |
+| Conta Mapbox | `promobrindes` (token `pk.` público do front, sem restrição de URL) |
+| `MAPBOX_SERVER_TOKEN` (`sk.`) | **ausente** — `provider-status` sinaliza, e toda chamada de servidor usa o `pk.` de `MAPBOX_ACCESS_TOKEN` |
+| Provedor padrão por função | `mapbox` em todas; `fallback_provider = google` |
+| Google | sem `GOOGLE_MAPS_SERVER_KEY` — nunca ativado em produção |
 | Único caminho de código do front | `geo-gateway` (o `mapbox-proxy` ficou sem chamador após a etapa 60/61) |
-
-> A lista de secrets do projeto foi lida pela Management API (`GET /v1/projects/{ref}/secrets`), que devolve
-> apenas nome e hash — nunca o valor. Os testes de API deste documento leram as chaves do arquivo local de
-> credenciais, não desse endpoint.
 
 ### Custo real × estimativa (30 dias até 2026-11-22, `geo_usage`)
 
@@ -196,22 +187,9 @@ válida como projeção para o regime de 30 pedidos/dia.
 
 ### Retenção de coordenada (verificado)
 
-Query de aceite (deve devolver **0 linhas** enquanto o geocoding Mapbox usado for temporário, `permanent=false`):
-
-```sql
-SELECT geocode_provider, count(*) FROM public.lalamove_orders
- WHERE geocode_provider ILIKE '%mapbox%' GROUP BY 1;
-SELECT geocode_precision, count(*) FROM public.lalamove_stops
- WHERE geocode_precision ILIKE '%mapbox%' GROUP BY 1;
-```
-
-Resultado em produção em 19/12/2026: `lalamove_orders` tem 50 linhas e todas com `geocode_provider IS NULL`;
-`lalamove_stops` está vazia — **0 coordenadas Mapbox persistidas**, como exige o termo de uso do Mapbox.
-(`lalamove_orders.geocode_provider` não tem valor 'mapbox' nem 'lalamove' nos dados atuais; a coordenada gravada
-nos pedidos reais vem da cotação Lalamove.)
-
-Antes da correção MB-039, `SELECT count(*) FROM lalamove_orders WHERE geocode_provider = 'mapbox'` também dava
-**0**; a query acima separa por prefixo e cobre também `lalamove_stops`.
+`SELECT count(*) FROM lalamove_orders WHERE geocode_provider = 'mapbox'` → **0**.
+Nenhuma coordenada temporária do Mapbox foi persistida — a coordenada gravada vem da
+cotação Lalamove (`geocode_provider='lalamove'`), como exige o termo de uso do Mapbox.
 
 ## Custo estimado em regime (30 pedidos/dia ≈ 900/mês)
 
@@ -228,51 +206,12 @@ Antes da correção MB-039, `SELECT count(*) FROM lalamove_orders WHERE geocode_
 Break-even: ~80 pedidos/dia → Search Box ultrapassa 2.500 sessões/mês (US$ 11,50/1k adicional).
 Acima desse volume o modo `auto` deve desviar autocomplete para Google (US$ 2,83/1k) ou Geocoding v6 (100k grátis).
 
-## Paridade ETA Google × Mapbox (etapa 51) — MEDIDO em 2026-12-19
+## Paridade ETA Google × Mapbox (etapa 51)
 
-Critério do script (`scripts/geo/eta-parity.ts`): cada par é "dentro" se `|Δ| ≤ 20 %` do ETA do Google;
-veredito **APROVADO** exige ≥ 80 % dos pares comparáveis dentro da faixa. Execução:
-`MAPBOX_SERVER_TOKEN=<sk> GOOGLE_MAPS_SERVER_KEY=<chave> deno run --allow-net --allow-env --allow-read scripts/geo/eta-parity.ts`
-(Directions `driving-traffic` do Mapbox × `computeRoutes` Google `TRAFFIC_AWARE`).
+NÃO VERIFICADO — executar `scripts/geo/eta-parity.ts` após criar `MAPBOX_SERVER_TOKEN`.
 
-**Resultado: REPROVADO — 15/20 pares dentro de 20 % (75,0 %); 20/20 comparáveis.**
-O Mapbox subestimou o ETA em 19 dos 20 pares (Δ entre **−47,5 %** e **+7,7 %**).
-
-| Par | Mapbox (s) | Google (s) | Δ (s) | Δ (%) | ≤20% |
-|---|---|---|---|---|---|
-| Centro -> Batel | 235 | 448 | -213 | -47.5 | não |
-| Centro -> Agua Verde | 549 | 751 | -202 | -26.9 | não |
-| Centro -> Barreirinha | 619 | 746 | -127 | -17.0 | sim |
-| Batel -> Pinheiros | 686 | 795 | -109 | -13.7 | sim |
-| Pinheiros -> Portao | 674 | 810 | -136 | -16.8 | sim |
-| Portao -> CIC | 731 | 824 | -93 | -11.3 | sim |
-| CIC -> Centro | 1327 | 1437 | -110 | -7.7 | sim |
-| Barreirinha -> Centro | 872 | 882 | -10 | -1.1 | sim |
-| Centro -> Novo Mundo | 1075 | 1478 | -403 | -27.3 | não |
-| Novo Mundo -> Batel | 1139 | 1212 | -73 | -6.0 | sim |
-| Batel -> Santa Felicidade | 1066 | 990 | 76 | 7.7 | sim |
-| Santa Felicidade -> Centro | 770 | 803 | -33 | -4.1 | sim |
-| Centro -> Boqueirao | 1078 | 1374 | -296 | -21.5 | não |
-| Boqueirao -> Pinheiros | 1499 | 1727 | -228 | -13.2 | sim |
-| Pinheiros -> CIC | 630 | 641 | -11 | -1.7 | sim |
-| CIC -> Novo Mundo | 716 | 946 | -230 | -24.3 | não |
-| Portao -> Centro | 834 | 916 | -82 | -9.0 | sim |
-| Centro -> Juveve | 521 | 551 | -30 | -5.4 | sim |
-| Juveve -> Barreirinha | 1004 | 1074 | -70 | -6.5 | sim |
-| Barreirinha -> Pinheiros | 751 | 783 | -32 | -4.1 | sim |
-
-**Veredito do script:** REPROVADO — `mantenha eta_provider='google' ou restrinja o Mapbox a driving (sem trânsito)`.
-
-Implicação: `active_tracking.eta_provider` é gravado com o provedor que calculou a rota
-(`job-worker/index.ts:1253` usa `'mapbox'` como padrão) e a configuração de produção está com `route` e `matrix`
-em `mapbox` (fallback `mapbox`). **Trocar ETA para o Google ou restringir o Mapbox a `driving` é decisão pendente
-do dono** — a medição fecha a etapa 51, mas a troca de provedor não foi feita.
-
-> Nota operacional (19/12/2026): a primeira tentativa de rodar o script leu as chaves pela Management API de
-> secrets, que devolve **hash** (64 hex), não o valor — as duas APIs responderam 401/400 e o script deu
-> "0/20 comparáveis". Rodar sempre com o valor real das chaves.
-> `MAPBOX_SERVER_TOKEN` continua ausente na lista de secrets do projeto (o gateway usa o fallback
-> `MAPBOX_ACCESS_TOKEN`, que funciona para servidor — ver "Estado real").
+> Nota (2026-11-22): o token que está em produção é um `pk.` (público) — ver "Estado real". Enquanto
+> não existir `sk.`, todo tráfego de servidor sai com o token público, que não tem escopo de servidor.
 
 ## Decisões de arquitetura (M1–M10)
 
