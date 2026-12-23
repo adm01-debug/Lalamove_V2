@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-23 06:21 UTC
+
+- **colunas** adicionado (7): `public.lalamove_cotacao_ref.created_at`, `public.lalamove_cotacao_ref.pedido_referencia`, `public.lalamove_cotacao_ref.quotation_id`, `public.lalamove_cotacao_ref.service_type`, `public.lalamove_cotacao_ref.tel_coleta`, `public.lalamove_cotacao_ref.tel_entrega`, `public.lalamove_cotacao_ref.updated_at`
+- **constraints** adicionado (1): `public.lalamove_cotacao_ref.lalamove_cotacao_ref_pkey`
+- **functions** adicionado (1): `public.lalamove_api_gravar_cotacao_ref(p_quotation_id text, p_pedido_referencia text, p_tel_coleta text, p_tel_entrega text, p_service_type text)`
+- **functions** alterado (1): `public.has_role(_user_id uuid, _role app_role)`
+- **grants** adicionado (1): `public.lalamove_cotacao_ref:service_role`
+- **indexes** adicionado (2): `public.lalamove_cotacao_ref_pedido_idx`, `public.lalamove_cotacao_ref_pkey`
+- **lints** adicionado (1): `policy_auth_fn_not_wrapped:public.lalamove_cotacao_ref.lalamove_cotacao_ref_leitura_autenticada`
+- **policies (RLS)** adicionado (1): `public.lalamove_cotacao_ref.lalamove_cotacao_ref_leitura_autenticada`
+- **tabelas** adicionado (1): `public.lalamove_cotacao_ref`
+
 ## 2026-12-22 06:24 UTC
 
 - **colunas** adicionado (11): `public.bitrix24_legado_arquivado.arquivado_em`, `public.bitrix24_legado_arquivado.dados`, `public.bitrix24_legado_arquivado.id`, `public.bitrix24_legado_arquivado.tabela`, `public.bitrix24_legado_tokens.access_token`, `public.bitrix24_legado_tokens.created_at`, `public.bitrix24_legado_tokens.domain`, `public.bitrix24_legado_tokens.expires_at`, `public.bitrix24_legado_tokens.id`, `public.bitrix24_legado_tokens.refresh_token`, `public.bitrix24_legado_tokens.updated_at`

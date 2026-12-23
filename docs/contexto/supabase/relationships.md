@@ -616,6 +616,15 @@ erDiagram
         integer duration_ms
         jsonb metadata
     }
+    public_lalamove_cotacao_ref {
+        text quotation_id PK
+        text pedido_referencia
+        text tel_coleta
+        text tel_entrega
+        text service_type
+        timestamp_with_time_zone created_at
+        timestamp_with_time_zone updated_at
+    }
     public_lalamove_order_replacements {
         uuid id PK
         uuid order_id FK

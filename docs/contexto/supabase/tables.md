@@ -47,6 +47,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.ip_whitelist](tables/public/ip_whitelist.md) | table | sim | 5 | 8 | não | IPs autorizados com CIDR para acesso privilegiado. |
 | [public.job_queue](tables/public/job_queue.md) | table | sim | 3 | 17 | não | Fila assincrona (webhook, notificacao, POD, sync). Recriada no baseline 2026-11 por drift: estava no ledger mas ausente na producao. |
 | [public.job_queue_processing_log](tables/public/job_queue_processing_log.md) | table | sim | 1 | 8 | não | Historico das rodadas do processador de fila (processados, sucesso, falha, duracao). |
+| [public.lalamove_cotacao_ref](tables/public/lalamove_cotacao_ref.md) | table | sim | 1 | 7 | não | Dados da cotacao que a Lalamove nao devolve e que o pedido precisa (telefones E.164 e referencia do pedido no Promo Gifts). Gravada pelo F01 do n8n pela RPC lalamove_api_gravar_cotacao_ref. |
 | [public.lalamove_order_replacements](tables/public/lalamove_order_replacements.md) | table | sim | 2 | 7 | sim | Registro de pedidos de reposicao/reescolha na Lalamove. |
 | [public.lalamove_orders](tables/public/lalamove_orders.md) | table | sim | 6 | 71 | não | Pedidos Lalamove com campos customizados e status em tempo real. |
 | [public.lalamove_priority_fee_history](tables/public/lalamove_priority_fee_history.md) | table | sim | 2 | 9 | não | Historico de taxas de prioridade aplicadas aos pedidos Lalamove. |

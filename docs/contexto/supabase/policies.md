@@ -98,6 +98,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.job_queue | Managers and admins view jobs | SELECT | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |  |
 | public.job_queue | Service role full access | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.job_queue_processing_log | Admins read job queue processing log | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.lalamove_cotacao_ref | lalamove_cotacao_ref_leitura_autenticada | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'viewer'::app_role)` |  |
 | public.lalamove_order_replacements | Admins can delete order_replacements | DELETE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.lalamove_order_replacements | Admins managers can view order_replacements | SELECT | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role))` |  |
 | public.lalamove_orders | Admins managers can view all orders | SELECT | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |  |

@@ -7027,6 +7027,97 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quotation_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "lalamove_cotacao_ref",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pedido_referencia",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "lalamove_cotacao_ref",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tel_coleta",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "lalamove_cotacao_ref",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tel_entrega",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "lalamove_cotacao_ref",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "service_type",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "lalamove_cotacao_ref",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "lalamove_cotacao_ref",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "lalamove_cotacao_ref",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -18864,6 +18955,23 @@
       },
       {
         "columns": [
+          "quotation_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (quotation_id)",
+        "name": "lalamove_cotacao_ref_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lalamove_cotacao_ref",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "previous_lalamove_id",
           "new_lalamove_id"
         ],
@@ -26059,7 +26167,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 81,
+          "code_total_files": 82,
           "cron": [],
           "db": [
             "public.acknowledge_alert",
@@ -26526,6 +26634,36 @@
         "name": "is_token_valid",
         "owner": "postgres",
         "returns": "TABLE(is_valid boolean, user_id uuid, expires_in_seconds integer)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_quotation_id text, p_pedido_referencia text, p_tel_coleta text, p_tel_entrega text, p_service_type text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Upsert da referencia da cotacao (telefones, pedido do Promo Gifts). Chamada pelo F01 do n8n com service_role.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "18630ac16e066e91",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "lalamove_api_gravar_cotacao_ref",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -29611,6 +29749,12 @@
           "table": "job_queue_processing_log"
         },
         {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "lalamove_cotacao_ref"
+        },
+        {
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -32493,6 +32637,34 @@
         "predicate": null,
         "schema": "public",
         "table": "job_queue_processing_log"
+      },
+      {
+        "columns": [
+          "pedido_referencia"
+        ],
+        "definition": "CREATE INDEX lalamove_cotacao_ref_pedido_idx ON public.lalamove_cotacao_ref USING btree (pedido_referencia)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "lalamove_cotacao_ref_pedido_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "lalamove_cotacao_ref"
+      },
+      {
+        "columns": [
+          "quotation_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX lalamove_cotacao_ref_pkey ON public.lalamove_cotacao_ref USING btree (quotation_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "lalamove_cotacao_ref_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "lalamove_cotacao_ref"
       },
       {
         "columns": [
@@ -35624,6 +35796,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.lalamove_cotacao_ref.lalamove_cotacao_ref_leitura_autenticada",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.lalamove_uapi_write_queue.Operational roles can view uapi write queue",
         "severity": "BAIXA"
       },
@@ -38521,6 +38699,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "lalamove_cotacao_ref_leitura_autenticada",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "lalamove_cotacao_ref",
+        "using": "has_role(auth.uid(), 'viewer'::app_role)",
+        "with_check": null
+      },
+      {
         "cmd": "DELETE",
         "name": "Admins can delete order_replacements",
         "permissive": "PERMISSIVE",
@@ -41134,6 +41324,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "job_queue_processing_log",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Dados da cotacao que a Lalamove nao devolve e que o pedido precisa (telefones E.164 e referencia do pedido no Promo Gifts). Gravada pelo F01 do n8n pela RPC lalamove_api_gravar_cotacao_ref.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "lalamove_cotacao_ref",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

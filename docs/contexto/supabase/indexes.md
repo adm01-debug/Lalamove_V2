@@ -147,6 +147,8 @@ Uso e tamanho em `stats.md`.
 | public.job_queue | uq_job_queue_dedup_open | btree | dedup_key | sim | sim | `((dedup_key IS NOT NULL) AND (status = ANY (ARRAY['PENDING'::text, 'PROCESSING'::text])))` |
 | public.job_queue_processing_log | idx_job_queue_processing_log_run_at | btree | run_at | não | sim |  |
 | public.job_queue_processing_log | job_queue_processing_log_pkey | btree | id | sim | sim |  |
+| public.lalamove_cotacao_ref | lalamove_cotacao_ref_pedido_idx | btree | pedido_referencia | não | sim |  |
+| public.lalamove_cotacao_ref | lalamove_cotacao_ref_pkey | btree | quotation_id | sim | sim |  |
 | public.lalamove_order_replacements | idx_order_replacements_new_id | btree | new_lalamove_id | não | sim |  |
 | public.lalamove_order_replacements | idx_order_replacements_order_id | btree | order_id | não | sim |  |
 | public.lalamove_order_replacements | lalamove_order_replacements_pair_unique | btree | previous_lalamove_id, new_lalamove_id | sim | sim |  |
