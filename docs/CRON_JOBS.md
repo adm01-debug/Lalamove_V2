@@ -81,6 +81,12 @@ Migrations: `20261121194500_geo_jobs_scheduler.sql`, `20261122130100_geo_foundat
 > chama `public.refresh_cache_view()` (singular) — nao existe
 > `public.refresh_cache_views()`.
 
+### Navegação (UX)
+
+| Job | Schedule | Frequência | O que faz |
+|-----|----------|------------|-----------|
+| `navegacao-alerta-regressao` | `0 11 * * 1` | segunda 11:00 UTC (08:00 de Brasília) | `public.navegacao_regressao()` — compara a janela de 7 dias com a anterior e cria alerta `NAVIGATION_REGRESSION` quando a taxa de Voltar do navegador piora mais de 20% (mínimo de 50 telas abertas em cada janela) ou quando uma rota ganha `dead_end` que não tinha; grava em `alerts` e enfileira `notification` (`20261219121010_navegacao_alerta_regressao.sql`). Canal semente em `alert_configurations` com `recipients` vazio até o dono apontar o WhatsApp em `/alert-configurations` |
+
 ### Limpeza e retenção
 
 | Job | Schedule | Frequência | O que remove |
@@ -94,6 +100,10 @@ Migrations: `20261121194500_geo_jobs_scheduler.sql`, `20261122130100_geo_foundat
 | `cleanup-old-cron-logs` | `15 4 * * 0` | domingo 04:15 | `public.cleanup_old_cron_logs()` — `cron_job_logs` com mais de 30 dias (jobid 5) |
 | `notification_messages_scrub_bodies` | `25 4 * * *` | diário 04:25 | `public.notification_messages_scrub_bodies(90)` — corpo das mensagens com mais de 90 dias (jobid 30) |
 | `web-vitals-retencao` | `30 4 * * *` | diário 04:30 | `public.limpar_web_vitals_antigas()` — beacons de Web Vitals com mais de 90 dias (jobid 56) |
+| `web-vitals-retencao` | `30 4 * * *` | diário 04:30 | `public.limpar_web_vitals_antigas()` — beacons de Web Vitals com mais de 90 dias (jobid 56) |
+| `ui-navigation-retencao` | `40 4 * * *` | diário 04:40 | `public.limpar_eventos_de_navegacao_antigos()` — eventos de navegação (`ui_navigation_events`) com mais de 90 dias (item 166) |
+
+
 
 `cleanup-old-jobs` (`0 3 * * *`, "jobs antigos da fila") **não existe** em
 `cron.job`; a rotina real é `cleanup-old-job-queue` (`20 3 * * *`, jobid 69),
