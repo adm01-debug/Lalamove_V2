@@ -11,7 +11,7 @@
  * Confere:
  *   1. todo `arquivo:linha` citado em `docs/**.md` existe e a linha citada
  *      existe no arquivo — exceto nos relatórios datados (`docs/auditorias/`,
- *      `docs/backups/`, `docs/qa/`, `docs/planos/`) e em
+ *      `docs/backups/`, `docs/qa/`, `docs/planos/`, `docs/auditoria-design/`) e em
  *      `docs/ci/AUDITORIA_BRANCHES.md`, onde a citação é registro histórico de
  *      um estado antigo do repositório (ou de arquivo que só existiu numa
  *      branch) e não referência viva;
@@ -96,7 +96,7 @@ function documentos() {
  * este verificador fora do CI (item 870). Eles continuam entrando na checagem de Realtime, que é
  * sobre o código e o banco atuais.
  */
-const PREFIXO_RELATORIO = /^docs\/(?:auditorias|backups|qa|planos)\//;
+const PREFIXO_RELATORIO = /^docs\/(?:auditorias|auditoria-design|backups|qa|planos)\//;
 
 /** Documento que descreve arquivos que só existem em branch — citação não é referência viva. */
 const RELATORIOS_PONTUAIS = new Set(['docs/ci/AUDITORIA_BRANCHES.md']);
