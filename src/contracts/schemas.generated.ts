@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 bbab315c79c3aebe99995800d10768b98a7b300ed613d5a02e4286ad5f2f96c4)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 1ad911d8c76c89558af38ad8e774568cc45a9b75763eea31ac5242f3d4d3095d)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -428,6 +428,10 @@ const externalCompaniesV1 = z.discriminatedUnion("action", [
     action: z.literal("search_address"),
     search: z.string().optional().nullable(),
     limit: z.number().int().positive().max(200).default(20),
+  }),
+  z.object({
+    action: z.literal("schema"),
+    table: externalCompaniesTable,
   }),
   z.object({ action: z.literal("stats") }),
 ]);

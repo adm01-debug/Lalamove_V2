@@ -57,6 +57,8 @@ EXCLUDE_PATTERNS=(
     'build/'
     '\.env\.example'
     'types\.ts$'           # Supabase generated types
+    'schemas\.generated\.ts$'  # Contrato gerado: carrega sha256 da fonte, nao segredo
+    'scripts/pre-commit-secrets\.sh$'  # O proprio detector lista os padroes
 )
 
 # Get staged files
