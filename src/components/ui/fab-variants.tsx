@@ -58,7 +58,7 @@ export function ExtendedFAB({ icon: Icon, label, onClick, position = "bottom-rig
   return (
     <motion.div className={cn("fixed z-50", positionClasses[position], className)} initial={{ scale: 0, opacity: 0, y: 50 }} animate={{ scale: 1, opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 300, damping: 25, delay: 0.2 }} whileHover={{ scale: 1.03, y: -2 }} whileTap={{ scale: 0.97 }}>
       <Button onClick={onClick} disabled={loading} className={cn("h-14 px-6 rounded-full shadow-2xl gap-3 relative overflow-hidden hover:shadow-xl transition-shadow duration-300", variantStyles[variant])}>
-        {loading ? <motion.div className="w-5 h-5 border-2 border-current border-t-transparent rounded-full" animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }} /> : <Icon className="w-5 h-5" />}
+        {loading ? <motion.div className="w-5 h-5 border-2 border-current border-t-transparent rounded-full" animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }} /> : <Icon className="w-5 h-5" aria-hidden="true" />}
         <span className="font-semibold">{label}</span>
         <motion.div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent" initial={{ x: "-100%" }} whileHover={{ x: "100%" }} transition={{ duration: 0.6 }} />
         {badge !== undefined && badge > 0 && <FABBadge count={badge} className="-top-2 -right-2" />}
@@ -80,7 +80,7 @@ export function MiniFAB({ icon: Icon, onClick, position = "bottom-right", classN
   return (
     <motion.div className={cn("fixed z-40", positionClasses[position], className)} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 400, damping: 25 }} whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
       <Button size="icon" variant="secondary" onClick={onClick} className="w-10 h-10 rounded-full shadow-lg" title={tooltip}>
-        <Icon className="w-4 h-4" />
+        <Icon className="w-4 h-4" aria-hidden="true" />
       </Button>
     </motion.div>
   );
@@ -109,7 +109,7 @@ export function SpeedDialFAB({ actions, position = "bottom-right", className }: 
             <motion.div key={index} className="absolute" initial={{ x: 0, y: 0, scale: 0, opacity: 0 }} animate={{ x, y: -y, scale: 1, opacity: 1, transition: { delay: index * 0.05, type: "spring", stiffness: 400 } }} exit={{ x: 0, y: 0, scale: 0, opacity: 0, transition: { delay: (actions.length - index) * 0.03 } }} style={{ left: "50%", top: "50%", marginLeft: -20, marginTop: -20 }}>
               <motion.div whileHover={{ scale: 1.15 }} whileTap={{ scale: 0.9 }}>
                 <Button size="icon" onClick={() => { action.onClick(); setIsOpen(false); }} className={cn("w-10 h-10 rounded-full shadow-lg", variantStyles[action.variant || "primary"])} title={action.label}>
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-4 h-4" aria-hidden="true" />
                 </Button>
               </motion.div>
             </motion.div>
@@ -120,7 +120,7 @@ export function SpeedDialFAB({ actions, position = "bottom-right", className }: 
       <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
         <Button aria-label="Alternar ações rápidas" size="icon" onClick={() => setIsOpen(!isOpen)} className="w-14 h-14 rounded-full shadow-2xl relative z-10 bg-gradient-to-br from-primary to-accent">
           <motion.div animate={{ rotate: isOpen ? 45 : 0 }} transition={{ type: "spring", stiffness: 300 }}>
-            <Plus className="w-6 h-6" />
+            <Plus className="w-6 h-6" aria-hidden="true" />
           </motion.div>
         </Button>
       </motion.div>
