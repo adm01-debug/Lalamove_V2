@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 342,
+ "migrations": 343,
  "seeds": [],
  "avisos": [
   "22 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -224,6 +224,7 @@
   "is_known_device",
   "is_phone_opted_out",
   "is_token_valid",
+  "lalamove_api_gravar_cotacao_ref",
   "lgpd_esquecer_telefone",
   "limpar_desafios_de_passkey_vencidos",
   "limpar_web_vitals_antigas",
@@ -5919,6 +5920,82 @@
    ],
    "fks": [],
    "criada_em": "20251226010001_configure_pg_cron.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "lalamove_cotacao_ref": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "pedido_referencia": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "quotation_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "service_type": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tel_coleta": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tel_entrega": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "lalamove_cotacao_ref_leitura_autenticada",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "lalamove_cotacao_ref_pedido_idx",
+     "colunas": "pedido_referencia",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261222121500_lalamove_cotacao_ref.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],

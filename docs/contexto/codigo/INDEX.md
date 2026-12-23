@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `d223d260c32775cd3299478d1f980a0a0d4f1556` (2026-12-22T16:05:24-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `bcc425a3b5873fc71ffce20f4080653fa1c1d948` (2026-12-22T21:24:30-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1419), SQL (369), Markdown (158), JavaScript (153), JSON (54), YAML (16), Shell (10), Python (7)
+- linguagens: TypeScript (1419), SQL (370), Markdown (159), JavaScript (153), JSON (54), YAML (16), Shell (10), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,7 +35,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2247 |
+| arquivos_total | 2250 |
 | arquivos_codigo | 1570 |
 | linhas_codigo | 230622 |
 | rotas | 56 |
@@ -46,13 +46,13 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | componentes | 338 |
 | hooks | 146 |
 | edge_functions | 35 |
-| tabelas | 102 |
-| migrations | 342 |
+| tabelas | 103 |
+| migrations | 343 |
 | cron_jobs | 37 |
 | testes | 635 |
 | workflows | 11 |
-| scripts | 131 |
-| docs_md | 158 |
+| scripts | 132 |
+| docs_md | 159 |
 
 ## Onde ficam as coisas
 - telas: src/pages (52)
@@ -322,15 +322,15 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15085 nós · 34193 arestas · 1015 comunidades · grafo do commit `d223d260`
-- comunidades maiores: cn (303), lucide-react (220), vitest (214), contract.ts (200), icones-lucide.tsx (198), @tanstack/react-query (192), 4. Componentes, hooks, libs e estado — **revisado** (181), AppLayout.tsx (166), App.tsx (165), Button (153), button.tsx (147), send-notification/index.ts (141)
+- 15114 nós · 34262 arestas · 984 comunidades · grafo do commit `bcc425a3`
+- comunidades maiores: cn (243), contract.ts (201), icones-lucide.tsx (198), @tanstack/react-query (176), EvaluationsPage.tsx (164), lucide-react (157), vitest (152), card.tsx (141), schemas.ts (134), drivers.ts (133), button.tsx (131), ref_node_url (126)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), .from() (supabase/functions/zapp-callback/ledger.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (182)
 - inventario/estado/rotas.json (38)
 - supabase/functions/lalamove-api/index.ts (22)
-- supabase/migrations-ledger.txt (16)
+- supabase/migrations-ledger.txt (17)
 - src/components/layout/AppLayout.tsx (13)
 - src/components/layout/Sidebar.tsx (13)
 - docs/ci/MATRIZ_EDGE_TABELA.md (12)
@@ -399,7 +399,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `docs/BACKUP_E_RESTORE.md` — Backup e restore do banco (83 linhas)
 - `docs/CACHE_SYSTEM.md` — 📊 Sistema de Cache - Materialized Views (52 linhas)
 - `docs/CONTRIBUTING.md` — 🤝 Contributing - Lalamove Guardian (110 linhas)
-- `docs/CRON_JOBS.md` — ⏱️ Cron Jobs & Rotinas de Manutenção (181 linhas)
+- `docs/CRON_JOBS.md` — ⏱️ Cron Jobs & Rotinas de Manutenção (180 linhas)
 - `docs/DATA_DICTIONARY.md` — 📖 Dicionário de Dados — Lalamove Intelligence (100 linhas)
 - `docs/DEPLOYMENT.md` — 🚀 Deployment - Lalamove Guardian (153 linhas)
 - `docs/EDGE_DEPLOY_PIPELINE.md` — Pipeline de deploy das edge functions — 2026-11 (75 linhas)
@@ -431,10 +431,13 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `docs/WEBHOOK_HANDLER.md` — 📡 Webhook Handler - Lalamove Guardian (152 linhas)
 - `docs/audit_report.md` — 🏆 Relatório de Auditoria Enterprise - Lalamove Guardian (131 linhas)
 - `docs/revisao-seguranca-mensageria.md` — Revisão de segurança da mensageria (etapa 143) (75 linhas)
-- subpastas de docs/: docs/auditorias (22), docs/pendencias (22), docs/agentes (10), docs/planos (7), docs/adr (6), docs/qa (6), docs/ci (3), docs/backups (2), docs/contexto (2), docs/integracoes (2), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/auditorias (23), docs/pendencias (22), docs/agentes (10), docs/planos (7), docs/adr (6), docs/qa (6), docs/ci (3), docs/backups (2), docs/contexto (2), docs/integracoes (2), docs/resgate-bd-docker (1)
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-22 `bcc425a` feat(n8n): tira o Bitrix24 dos fluxos Lalamove (F00-F04) (#1676)
+- 2026-12-22 `76a3fd5` docs(auditoria): retrato das 45 branches vivas e o que de fato nao foi incorporado (#1681)
+- 2026-12-22 `503b7c1` docs(cron): registra que a duplicata do job de passkey nao existe mais (#1689)
 - 2026-12-22 `d223d26` fix(build): remove copia duplicada do radix dialog no bundle (#1684)
 - 2026-12-22 `8dcf11a` chore(inventario): regenera retrato do sistema (35 edges, sem Bitrix) e sobe timeout da consulta (#1678)
 - 2026-12-22 `bf28c15` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1672)
@@ -447,9 +450,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-22 `e0d4b6a` chore(deps): bump @radix-ui/react-label from 2.1.17 to 2.1.20 (#1377)
 - 2026-12-22 `a9e1dae` ci(edges): apaga de producao a function que saiu do repositorio (#1675)
 - 2026-12-22 `828c705` ci: regera o grafo do Graphify todo dia e entrega por PR (#1674)
-- 2026-12-21 `6bf1dd7` chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#1673)
-- 2026-12-21 `0f0d522` fix: sonda pos-deploy aceita 405 de edge que so recebe POST (#1659)
-- 2026-12-21 `e4073e4` chore: sincroniza o ledger de migrations de producao (#1671)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

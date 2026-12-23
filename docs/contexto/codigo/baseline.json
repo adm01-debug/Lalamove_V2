@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "d223d260c32775cd3299478d1f980a0a0d4f1556",
+  "commit": "bcc425a3b5873fc71ffce20f4080653fa1c1d948",
   "branch": "main",
-  "data_commit": "2026-12-22T16:05:24-03:00",
+  "data_commit": "2026-12-22T21:24:30-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "bcc425a",
+    "data": "2026-12-22",
+    "assunto": "feat(n8n): tira o Bitrix24 dos fluxos Lalamove (F00-F04) (#1676)"
+   },
+   {
+    "sha": "76a3fd5",
+    "data": "2026-12-22",
+    "assunto": "docs(auditoria): retrato das 45 branches vivas e o que de fato nao foi incorporado (#1681)"
+   },
+   {
+    "sha": "503b7c1",
+    "data": "2026-12-22",
+    "assunto": "docs(cron): registra que a duplicata do job de passkey nao existe mais (#1689)"
+   },
    {
     "sha": "d223d26",
     "data": "2026-12-22",
@@ -116,24 +131,9 @@
     "sha": "30bf12a",
     "data": "2026-12-21",
     "assunto": "feat(alertas): canal Zapp colaborador (DP) substitui tarefa Bitrix24 no despacho (#1662)"
-   },
-   {
-    "sha": "05a55d8",
-    "data": "2026-12-21",
-    "assunto": "feat(eventos): Lalamove publica corrida.status na malha ao mudar de estado (#1661)"
-   },
-   {
-    "sha": "840caf9",
-    "data": "2026-12-20",
-    "assunto": "feat(eventos): Lalamove recebe eventos da malha do ecossistema (#1658)"
-   },
-   {
-    "sha": "abf1614",
-    "data": "2026-12-19",
-    "assunto": "fix(ci): bundle-budget reconhece chunk cujo hash contem hifen (#1640)"
    }
   ],
-  "arquivos_mudados_7d": 2313,
+  "arquivos_mudados_7d": 2316,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
@@ -266,10 +266,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
-   },
-   {
     "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 8
    },
@@ -284,6 +280,10 @@
    {
     "arquivo": "supabase/functions/lalamove-webhook/index.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 7
    },
    {
     "arquivo": "src/contracts/schemas.generated.ts",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2247,
+  "arquivos_total": 2250,
   "arquivos_codigo": 1570,
   "linhas_codigo": 230622,
   "rotas": 56,
@@ -325,13 +325,13 @@
   "componentes": 338,
   "hooks": 146,
   "edge_functions": 35,
-  "tabelas": 102,
-  "migrations": 342,
+  "tabelas": 103,
+  "migrations": 343,
   "cron_jobs": 37,
   "testes": 635,
   "workflows": 11,
-  "scripts": 131,
-  "docs_md": 158
+  "scripts": 132,
+  "docs_md": 159
  },
  "por_pasta": {
   "e2e/a11y.e2e.ts": {

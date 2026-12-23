@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d223d260c32775cd3299478d1f980a0a0d4f1556",
+  "sha": "bcc425a3b5873fc71ffce20f4080653fa1c1d948",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-22 19:05 UTC",
-  "files_total": 2215,
-  "code_files": 1940,
-  "code_lines": 268613
+  "generated_at": "2026-12-23 00:31 UTC",
+  "files_total": 2218,
+  "code_files": 1942,
+  "code_lines": 269408
  },
  "version": "1.3.2",
- "facts_hash": "8b456c6808a1d973",
+ "facts_hash": "757ec00645dfc861",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -228,10 +228,10 @@
   "languages": {
    ".ts": 920,
    ".tsx": 498,
-   ".sql": 369,
+   ".sql": 370,
    ".mjs": 144,
    ".js": 8,
-   ".py": 7,
+   ".py": 8,
    ".cjs": 1
   },
   "monorepo_packages": [],
@@ -6979,6 +6979,63 @@
     "comment": "Conteudo das tabelas bitrix24_* no momento do descomissionamento (2026-12). Guarda historica: nada no app le esta tabela.",
     "origin": "migration"
    },
+   "lalamove_cotacao_ref": {
+    "columns": [
+     {
+      "name": "quotation_id",
+      "type": "text PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+     },
+     {
+      "name": "pedido_referencia",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+     },
+     {
+      "name": "tel_coleta",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+     },
+     {
+      "name": "tel_entrega",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+     },
+     {
+      "name": "service_type",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql",
+    "comment": "Dados da cotacao que a Lalamove nao devolve e que o pedido precisa (telefones E.164 e referencia do pedido no Promo Gifts). Gravada pelo F01 do n8n pela RPC lalamove_api_gravar_cotacao_ref.",
+    "origin": "migration"
+   },
    "edge_secrets": {
     "columns": [
      {
@@ -10856,6 +10913,16 @@
     "src": "supabase/migrations/20261219093000_web_vitals.sql"
    },
    {
+    "name": "lalamove_cotacao_ref_leitura_autenticada",
+    "table": "lalamove_cotacao_ref",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'viewer')",
+    "check": "",
+    "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+   },
+   {
     "name": "Admins e managers leem cache refresh log",
     "table": "cache_refresh_log",
     "cmd": "SELECT",
@@ -13945,6 +14012,22 @@
     "tables": [
      "notification_messages",
      "notification_optouts"
+    ]
+   },
+   "lalamove_api_gravar_cotacao_ref": {
+    "args": "p_quotation_id text, p_pedido_referencia text DEFAULT NULL, p_tel_coleta text DEFAULT NULL, p_tel_entrega text DEFAULT NULL, p_service_type text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF p_quotation_id IS NULL OR btrim(p_quotation_id) = '' THEN RAISE EXCEPTION 'p_quotation_id obrigatorio' USING ERRCODE = '22023'; END IF; INSERT INTO public.lalamove_cotacao_ref AS t ( quotation_id, pedido_referencia, tel_coleta, tel_entrega, service_type, updated_at ) VALUES ( btrim(p_quotation_id), nullif(btrim(coalesce(p_pedido_referencia, '')), ''), nullif(btrim(coalesce(p_tel_coleta, '')), ''), nullif(btrim(coalesce(p_tel_entrega, '')), ''), nullif(btrim(coalesce(p_service_type, '')), ''), now() ) ON CONFLICT (quotation_id) DO UPDATE SET pedido_referencia = coalesce(EXCLUDED.pedido_referencia, t.pedido_referencia), tel_coleta = coalesce(EXCLUDED.tel_coleta, t.tel_coleta), tel_ent …",
+    "raises": [
+     "p_quotation_id obrigatorio"
+    ],
+    "tables": [
+     "SET",
+     "lalamove_cotacao_ref"
     ]
    },
    "listar_operadores_mensagem": {
@@ -17415,6 +17498,14 @@
     "src": "supabase/migrations/20261221103000_bitrix24_activities_mensageria_spa.sql"
    },
    {
+    "name": "lalamove_cotacao_ref_pedido_idx",
+    "table": "lalamove_cotacao_ref",
+    "columns": "pedido_referencia",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+   },
+   {
     "name": "idx_geo_blocks_active",
     "table": "geo_blocks",
     "columns": "is_blocked",
@@ -18265,6 +18356,7 @@
    "supabase/migrations/20261222090000_alert_type_driver_opt_out.sql",
    "supabase/migrations/20261222091000_lgpd_esquecer_telefone.sql",
    "supabase/migrations/20261222120000_messaging_m10_parada_desvio.sql",
+   "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql",
    "supabase/migrations/20261223120000_messaging_alert_types.sql",
    "supabase/migrations/20261224130000_alert_operator_attention.sql",
    "supabase/migrations/20261224140000_alert_driver_no_confirmation.sql",
@@ -18436,6 +18528,7 @@
    "evento_inbox": "enabled",
    "evento_publicacao_falha": "enabled",
    "bitrix24_legado_arquivado": "enabled",
+   "lalamove_cotacao_ref": "enabled",
    "edge_secrets": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
@@ -22003,6 +22096,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "lalamove_cotacao_ref",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "lalamove_cotacao_ref",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lalamove_api_gravar_cotacao_ref",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lalamove_api_gravar_cotacao_ref",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "listar_operadores_mensagem",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -24037,6 +24162,11 @@
     "src": "supabase/migrations/20261222091000_lgpd_esquecer_telefone.sql"
    },
    {
+    "function": "lalamove_api_gravar_cotacao_ref",
+    "msg": "p_quotation_id obrigatorio",
+    "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+   },
+   {
     "function": "guard_lalamove_order_status_transition",
     "msg": "pedido % ja esta em estado final (%): transicao para % bloqueada",
     "src": "supabase/migrations/20261231190000_recupera_migrations_orfas.sql"
@@ -24467,6 +24597,7 @@
    "column:bitrix24_activities.spa_id": "Id do item no SPA 1690 (mesmo valor de bitrix24_spa_sync.spa_id). Usado quando a atividade pertence ao card do funil 730 e nao a um deal.",
    "column:bitrix24_activities.notification_message_id": "Linha de notification_messages que originou a atividade. Chave de idempotencia: uma mensagem, no maximo uma atividade.",
    "table:bitrix24_legado_arquivado": "Conteudo das tabelas bitrix24_* no momento do descomissionamento (2026-12). Guarda historica: nada no app le esta tabela.",
+   "table:lalamove_cotacao_ref": "Dados da cotacao que a Lalamove nao devolve e que o pedido precisa (telefones E.164 e referencia do pedido no Promo Gifts). Gravada pelo F01 do n8n pela RPC lalamove_api_gravar_cotacao_ref.",
    "column:alert_configurations.notify_zapp_message": "Envia o alerta como mensagem pelo Zapp Web (contato ou grupo @g.us). Substitui notify_bitrix24_task.",
    "column:alert_configurations.zapp_recipients": "Destinatarios do Zapp: telefone com DDI (ex.: 5511999998888) ou id de grupo (1203630...@g.us).",
    "column:alert_configurations.notify_zapp_group": "Liga o aviso aos grupos de trabalho do WhatsApp, enviado pelo Zapp Web V2.",
@@ -29001,8 +29132,8 @@
   },
   {
    "module": "scripts",
-   "files": 187,
-   "lines": 38397,
+   "files": 188,
+   "lines": 39107,
    "tables": [
     "a",
     "active_tracking",
@@ -30516,8 +30647,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 342,
-   "lines": 23865,
+   "files": 343,
+   "lines": 23950,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -33526,6 +33657,7 @@
    "fixture_route_curitiba",
    "geo_usage",
    "job_queue_processing_log",
+   "lalamove_cotacao_ref",
    "login_attempts",
    "mcp_diagnostics_grants",
    "outbox",
@@ -35743,6 +35875,94 @@
    {
     "file": "scripts/lib/seguranca-processo.mjs",
     "msg": "comando nao encontrado no PATH: "
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "A cotacao "
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "Cotacao "
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "Cotacao nao encontrada em lalamove_quotations ("
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "Cotacao sem quotationId: "
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "Evento sem orderId: "
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "Falha ao buscar o pedido na Lalamove: "
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "Geocode coleta falhou: "
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "Geocode entrega falhou: "
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "Informe quotation_id (saida do F01) ou pedido_referencia"
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "Lalamove recusou a cotacao: "
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "Lalamove recusou o pedido: "
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "Sem orderId na resposta da edge: "
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "Sem quotationId: "
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "Variavel N8N_API_KEY nao configurada em Settings > Variables"
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "Variavel SUPABASE_SERVICE_ROLE_KEY nao configurada em Settings > Variables"
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "end_coleta obrigatorio"
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "end_entrega obrigatorio"
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "n8n nao devolveu id para "
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "orderId obrigatorio (saida do F02 ou do evento)"
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "tel_coleta obrigatorio (DDD + numero, ex.: 11999998888)"
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "tel_coleta obrigatorio para criar o pedido (ex.: +5511999998888)"
+   },
+   {
+    "file": "scripts/n8n/gerar-workflows.py",
+    "msg": "tel_dest obrigatorio para criar o pedido (ex.: +5511999998888)"
    },
    {
     "file": "scripts/qa/contraste-auditores.unit.mjs",
@@ -42988,6 +43208,21 @@
    {
     "table": "bitrix24_legado_arquivado",
     "column": "arquivado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "lalamove_cotacao_ref",
+    "column": "quotation_id",
+    "rule": "PK"
+   },
+   {
+    "table": "lalamove_cotacao_ref",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "lalamove_cotacao_ref",
+    "column": "updated_at",
     "rule": "default now()"
    },
    {
@@ -72057,6 +72292,16 @@
     "src": "supabase/migrations/20261219093000_web_vitals.sql"
    },
    {
+    "name": "lalamove_cotacao_ref_leitura_autenticada",
+    "table": "lalamove_cotacao_ref",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'viewer')",
+    "check": "",
+    "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+   },
+   {
     "name": "Admins e managers leem cache refresh log",
     "table": "cache_refresh_log",
     "cmd": "SELECT",
@@ -75148,6 +75393,22 @@
      "notification_optouts"
     ]
    },
+   "lalamove_api_gravar_cotacao_ref": {
+    "args": "p_quotation_id text, p_pedido_referencia text DEFAULT NULL, p_tel_coleta text DEFAULT NULL, p_tel_entrega text DEFAULT NULL, p_service_type text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF p_quotation_id IS NULL OR btrim(p_quotation_id) = '' THEN RAISE EXCEPTION 'p_quotation_id obrigatorio' USING ERRCODE = '22023'; END IF; INSERT INTO public.lalamove_cotacao_ref AS t ( quotation_id, pedido_referencia, tel_coleta, tel_entrega, service_type, updated_at ) VALUES ( btrim(p_quotation_id), nullif(btrim(coalesce(p_pedido_referencia, '')), ''), nullif(btrim(coalesce(p_tel_coleta, '')), ''), nullif(btrim(coalesce(p_tel_entrega, '')), ''), nullif(btrim(coalesce(p_service_type, '')), ''), now() ) ON CONFLICT (quotation_id) DO UPDATE SET pedido_referencia = coalesce(EXCLUDED.pedido_referencia, t.pedido_referencia), tel_coleta = coalesce(EXCLUDED.tel_coleta, t.tel_coleta), tel_ent …",
+    "raises": [
+     "p_quotation_id obrigatorio"
+    ],
+    "tables": [
+     "SET",
+     "lalamove_cotacao_ref"
+    ]
+   },
    "listar_operadores_mensagem": {
     "args": "p_ids uuid[]",
     "returns": "TABLE (id uuid, nome text, email text)",
@@ -76592,6 +76853,11 @@
     "function": "lgpd_esquecer_telefone",
     "msg": "telefone invalido: informe DDD + numero",
     "src": "supabase/migrations/20261222091000_lgpd_esquecer_telefone.sql"
+   },
+   {
+    "function": "lalamove_api_gravar_cotacao_ref",
+    "msg": "p_quotation_id obrigatorio",
+    "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
    },
    {
     "function": "guard_lalamove_order_status_transition",
@@ -79218,6 +79484,15 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "lalamove_cotacao_ref": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_role(auth.uid(), 'viewer')"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "lalamove_order_replacements": {
     "rls": "enabled",
     "SELECT": [
@@ -80193,6 +80468,7 @@
    "scripts/legacy/set-user-admin.ts",
    "scripts/legacy/test-after-fix.ts",
    "scripts/legacy/test-user-permissions.ts",
+   "scripts/n8n/gerar-workflows.py",
    "scripts/regras_negocio/generate.py",
    "scripts/restore-drill-stub.sql",
    "scripts/seed-database.ts",
@@ -80365,6 +80641,7 @@
    "supabase/migrations/20261221094000_cron_sync_lalamove_reconciliacao.sql",
    "supabase/migrations/20261221150000_descomissiona_bitrix24.sql",
    "supabase/migrations/20261222091000_lgpd_esquecer_telefone.sql",
+   "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql",
    "supabase/migrations/20261227100100_listar_operadores_mensagem.sql",
    "supabase/migrations/20261228090000_revoke_execute_funcoes_internas_redefinidas.sql",
    "supabase/migrations/20261228091000_vw_colaboradores_security_invoker.sql",
@@ -80475,6 +80752,7 @@
    "is_known_device",
    "is_phone_opted_out",
    "is_token_valid",
+   "lalamove_api_gravar_cotacao_ref",
    "lgpd_esquecer_telefone",
    "limpar_desafios_de_passkey_vencidos",
    "limpar_web_vitals_antigas",
@@ -84117,6 +84395,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "lalamove_cotacao_ref",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "lalamove_cotacao_ref",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lalamove_api_gravar_cotacao_ref",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lalamove_api_gravar_cotacao_ref",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "listar_operadores_mensagem",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -87163,6 +87473,10 @@
     "criado_em"
    ],
    "bitrix24_legado_arquivado": [],
+   "lalamove_cotacao_ref": [
+    "created_at",
+    "updated_at"
+   ],
    "edge_secrets": [
     "updated_at"
    ],
@@ -88553,7 +88867,7 @@
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "30/117 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `acesso_usuario`, `tarefa_feriados`, `tarefa_quadros`, `tarefa_colunas`, `tarefa_motivos_cancelamento`, `regras_tarefa`, `tarefas` …",
+   "30/118 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `acesso_usuario`, `tarefa_feriados`, `tarefa_quadros`, `tarefa_colunas`, `tarefa_motivos_cancelamento`, `regras_tarefa`, `tarefas` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -93123,6 +93437,59 @@
     "item 80: clique em notificacao local continua funcionando",
     "item 80: janela repassa SYNC_PENDING_ACTIONS e ApprovalsPage drena a fila"
    ]
+  },
+  "scripts/n8n/gerar-workflows.py": {
+   "path": "scripts/n8n/gerar-workflows.py",
+   "lines": 710,
+   "exports": [
+    "def no",
+    "def sticky",
+    "def code",
+    "def webhook",
+    "def respond",
+    "def http_supabase",
+    "def conns",
+    "def ramos",
+    "def fluxo",
+    "def fluxo_f01",
+    "def fluxo_f02",
+    "def fluxo_f03",
+    "def fluxo_f04",
+    "def fluxo_f00",
+    "def salvar",
+    "def main"
+   ],
+   "errors": [
+    "A cotacao ",
+    "Cotacao ",
+    "Cotacao nao encontrada em lalamove_quotations (",
+    "Cotacao sem quotationId: ",
+    "Evento sem orderId: ",
+    "Falha ao buscar o pedido na Lalamove: ",
+    "Geocode coleta falhou: ",
+    "Geocode entrega falhou: ",
+    "Informe quotation_id (saida do F01) ou pedido_referencia",
+    "Lalamove recusou a cotacao: ",
+    "Lalamove recusou o pedido: ",
+    "Sem orderId na resposta da edge: ",
+    "Sem quotationId: ",
+    "Variavel N8N_API_KEY nao configurada em Settings > Variables",
+    "Variavel SUPABASE_SERVICE_ROLE_KEY nao configurada em Settings > Variables",
+    "end_coleta obrigatorio",
+    "end_entrega obrigatorio",
+    "n8n nao devolveu id para ",
+    "orderId obrigatorio (saida do F02 ou do evento)",
+    "tel_coleta obrigatorio (DDD + numero, ex.: 11999998888)",
+    "tel_coleta obrigatorio para criar o pedido (ex.: +5511999998888)",
+    "tel_dest obrigatorio para criar o pedido (ex.: +5511999998888)"
+   ],
+   "doc": "!/usr/bin/env python3",
+   "temporal": [
+    "timeout: 10000,",
+    "timeout: 10000, ignoreHttpStatusErrors: true,",
+    "timeout: 60000,"
+   ],
+   "uses_service_role": true
   },
   "scripts/qa/carga-cenarios.unit.mjs": {
    "path": "scripts/qa/carga-cenarios.unit.mjs",
@@ -128720,6 +129087,11 @@
    "path": "supabase/migrations/20261222120000_messaging_m10_parada_desvio.sql",
    "lines": 16
   },
+  "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql": {
+   "path": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql",
+   "lines": 85,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261223120000_messaging_alert_types.sql": {
    "path": "supabase/migrations/20261223120000_messaging_alert_types.sql",
    "lines": 18
@@ -129190,10 +129562,46 @@
   }
  },
  "git": {
-  "sha": "d223d260c32775cd3299478d1f980a0a0d4f1556",
+  "sha": "bcc425a3b5873fc71ffce20f4080653fa1c1d948",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "bcc425a",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(n8n): tira o Bitrix24 dos fluxos Lalamove (F00-F04) (#1676)",
+    "files": [
+     "n8n/README.md",
+     "n8n/workflows/bundle-import.json",
+     "n8n/workflows/f00-bootstrap.json",
+     "n8n/workflows/f01-cotacao.json",
+     "n8n/workflows/f02-pedido.json",
+     "n8n/workflows/f03-rastreamento.json",
+     "n8n/workflows/f04-pop-pod.json",
+     "scripts/n8n/gerar-workflows.py",
+     "supabase/migrations-ledger.txt",
+     "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
+    ]
+   },
+   {
+    "sha": "76a3fd5",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): retrato das 45 branches vivas e o que de fato nao foi incorporado (#1681)",
+    "files": [
+     "docs/auditorias/branches-vivas-2026-12-22.md"
+    ]
+   },
+   {
+    "sha": "503b7c1",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(cron): registra que a duplicata do job de passkey nao existe mais (#1689)",
+    "files": [
+     "docs/CRON_JOBS.md"
+    ]
+   },
    {
     "sha": "d223d26",
     "date": "2026-12-22",
@@ -129634,48 +130042,6 @@
      "scripts/ci/tipos-vs-banco-baseline.json",
      "src/integrations/supabase/types/views.tables.ts"
     ]
-   },
-   {
-    "sha": "95405ed",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "chore(lint): trava max-len de 400 caracteres em src (item 227) (#1657)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "eslint.config.js",
-     "scripts/ci/eslint-baseline.json"
-    ]
-   },
-   {
-    "sha": "a6523e7",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "chore(estilo): reformatar as 18 linhas com 400+ caracteres em src (item 227) (#1656)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "src/components/map/markerFactories.ts",
-     "src/components/ui/alert-dialog.tsx",
-     "src/components/ui/button.tsx",
-     "src/components/ui/dialog.tsx",
-     "src/components/ui/dropdown-menu.tsx",
-     "src/components/ui/popover.tsx",
-     "src/components/ui/select.tsx",
-     "src/hooks/useAlertConfigurations.ts",
-     "src/hooks/useAlertSettings.ts",
-     "src/pages/AdvancedReportsPage.tsx",
-     "src/pages/map-tools/IsochroneTab.tsx",
-     "src/pages/map-tools/MapMatchingTab.tsx",
-     "src/services/drivers.ts"
-    ]
-   },
-   {
-    "sha": "4efa9f0",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): novo pedido percorre os 4 passos do wizard antes de cotar (#1654)",
-    "files": [
-     "e2e/new-order-autocomplete.e2e.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -129688,11 +130054,11 @@
     8
    ],
    [
-    "src/hooks/useAlertConfigurations.ts",
+    "supabase/migrations-ledger.txt",
     5
    ],
    [
-    "supabase/migrations-ledger.txt",
+    "src/hooks/useAlertConfigurations.ts",
     4
    ],
    [
@@ -129709,10 +130075,6 @@
    ],
    [
     "src/pages/alert-configurations/AlertConfigCard.test.tsx",
-    3
-   ],
-   [
-    "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
     3
    ],
    [
@@ -129757,6 +130119,10 @@
    ],
    [
     "src/pages/AlertConfigurationsPage.tsx",
+    2
+   ],
+   [
+    "src/pages/JobQueuePage.tsx",
     2
    ]
   ]

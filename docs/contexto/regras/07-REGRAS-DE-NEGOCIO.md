@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d223d260c3` · branch `main` · 2026-12-22 19:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bcc425a3b5` · branch `main` · 2026-12-23 00:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -195,6 +195,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `lalamove_uapi_write_queue` | Operational roles can view uapi write queue | SELECT | public | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') OR public.has_role(auth.uid(), 'viewer')` |  |
 | `user_preferences` | user_preferences do proprio usuario | ALL | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
 | `web_vitals` | Web vitals: leitura para gestao | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
+| `lalamove_cotacao_ref` | lalamove_cotacao_ref_leitura_autenticada | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'viewer')` |  |
 | `cache_refresh_log` | Admins e managers leem cache refresh log | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role)` |  |
 | `ip_whitelist` | Admins can manage IP whitelist | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |
 | `ip_whitelist` | Admins can delete whitelist | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |  |
@@ -588,7 +589,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `query_telemetry` | `operation` | default 'select' |
 | `query_telemetry` | `duration_ms` | default 0 |
 | `query_telemetry` | `severity` | default 'normal' |
-| … +522 linhas — lista completa em `context.json` | | |
+| … +525 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -665,6 +666,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `upsert_runtime_error` | upsert_runtime_error: sem sessao | `supabase/migrations/20261219091000_runtime_error_upsert_rpc.sql` |
 | `web_vitals_resumo` | sem permissao para ler as web vitals | `supabase/migrations/20261219093000_web_vitals.sql` |
 | `lgpd_esquecer_telefone` | telefone invalido: informe DDD + numero | `supabase/migrations/20261222091000_lgpd_esquecer_telefone.sql` |
+| `lalamove_api_gravar_cotacao_ref` | p_quotation_id obrigatorio | `supabase/migrations/20261222121500_lalamove_cotacao_ref.sql` |
 | `guard_lalamove_order_status_transition` | pedido % ja esta em estado final (%): transicao para % bloqueada | `supabase/migrations/20261231190000_recupera_migrations_orfas.sql` |
 | `guard_lalamove_order_status_transition` | pedido %: transicao regressiva bloqueada (% -> %) | `supabase/migrations/20261231190000_recupera_migrations_orfas.sql` |
 | `exigir_papel_de_aprovacao` | aprovacao exige usuario autenticado | `supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql` |
@@ -2596,6 +2598,28 @@ _nenhum item encontrado_
 | build-service-worker: placeholder  | `scripts/lib/build-service-worker.mjs` |
 | caminho de  | `scripts/lib/seguranca-processo.mjs` |
 | comando nao encontrado no PATH:  | `scripts/lib/seguranca-processo.mjs` |
+| A cotacao  | `scripts/n8n/gerar-workflows.py` |
+| Cotacao  | `scripts/n8n/gerar-workflows.py` |
+| Cotacao nao encontrada em lalamove_quotations ( | `scripts/n8n/gerar-workflows.py` |
+| Cotacao sem quotationId:  | `scripts/n8n/gerar-workflows.py` |
+| Evento sem orderId:  | `scripts/n8n/gerar-workflows.py` |
+| Falha ao buscar o pedido na Lalamove:  | `scripts/n8n/gerar-workflows.py` |
+| Geocode coleta falhou:  | `scripts/n8n/gerar-workflows.py` |
+| Geocode entrega falhou:  | `scripts/n8n/gerar-workflows.py` |
+| Informe quotation_id (saida do F01) ou pedido_referencia | `scripts/n8n/gerar-workflows.py` |
+| Lalamove recusou a cotacao:  | `scripts/n8n/gerar-workflows.py` |
+| Lalamove recusou o pedido:  | `scripts/n8n/gerar-workflows.py` |
+| Sem orderId na resposta da edge:  | `scripts/n8n/gerar-workflows.py` |
+| Sem quotationId:  | `scripts/n8n/gerar-workflows.py` |
+| Variavel N8N_API_KEY nao configurada em Settings > Variables | `scripts/n8n/gerar-workflows.py` |
+| Variavel SUPABASE_SERVICE_ROLE_KEY nao configurada em Settings > Variables | `scripts/n8n/gerar-workflows.py` |
+| end_coleta obrigatorio | `scripts/n8n/gerar-workflows.py` |
+| end_entrega obrigatorio | `scripts/n8n/gerar-workflows.py` |
+| n8n nao devolveu id para  | `scripts/n8n/gerar-workflows.py` |
+| orderId obrigatorio (saida do F02 ou do evento) | `scripts/n8n/gerar-workflows.py` |
+| tel_coleta obrigatorio (DDD + numero, ex.: 11999998888) | `scripts/n8n/gerar-workflows.py` |
+| tel_coleta obrigatorio para criar o pedido (ex.: +5511999998888) | `scripts/n8n/gerar-workflows.py` |
+| tel_dest obrigatorio para criar o pedido (ex.: +5511999998888) | `scripts/n8n/gerar-workflows.py` |
 | bloco ${abre} sem fechamento | `scripts/qa/contraste-auditores.unit.mjs` |
 | --${t} ausente (${tema}) | `scripts/qa/contraste-busca.mjs` |
 | highlightClassName padrão não encontrado em highlight-match.tsx | `scripts/qa/contraste-busca.mjs` |
@@ -2779,29 +2803,7 @@ _nenhum item encontrado_
 | Erro na autenticacao: ${error.message} | `src/hooks/useWebAuthn.ts` |
 | Este dispositivo já está registrado | `src/hooks/useWebAuthn.ts` |
 | Falha ao criar credencial | `src/hooks/useWebAuthn.ts` |
-| Falha ao obter o desafio | `src/hooks/useWebAuthn.ts` |
-| Falha ao registrar a passkey | `src/hooks/useWebAuthn.ts` |
-| Falha na autenticacao | `src/hooks/useWebAuthn.ts` |
-| Registro cancelado pelo usuário | `src/hooks/useWebAuthn.ts` |
-| Usuário não autenticado | `src/hooks/useWebAuthn.ts` |
-| WebAuthn nao e suportado neste navegador | `src/hooks/useWebAuthn.ts` |
-| WebAuthn não é suportado neste navegador | `src/hooks/useWebAuthn.ts` |
-| O periodo tem mais de ${limite.toLocaleString( | `src/hooks/advancedReports/fetchPeriodRange.ts` |
-| Rota precisa de pelo menos 2 coordenadas | `src/hooks/mapbox/helpers.ts` |
-| CEP incompleto na base pública | `src/lib/cep.ts` |
-| CEP não encontrado | `src/lib/cep.ts` |
-| Falha ao consultar CEP (${res.status}) | `src/lib/cep.ts` |
-| Tempo esgotado ao consultar CEP | `src/lib/cep.ts` |
-| Resposta vazia do gateway Lalamove | `src/lib/lalamove-api.ts` |
-| seletor  | `src/lib/wcag.ts` |
-| Erro ao gerar PDF | `src/pages/AdminTelemetriaPage.tsx` |
-| Erro ao limpar dados antigos | `src/pages/AdminTelemetriaPage.tsx` |
-| Nenhum dado para exportar | `src/pages/AdminTelemetriaPage.tsx` |
-| Grupo do Zapp inválido: ${invalidos.join( | `src/pages/AlertConfigurationsPage.tsx` |
-| Alerta não encontrado | `src/pages/AlertsPage.tsx` |
-| Conta bloqueada por ${formatRemainingTime(lockResult.remainingSeconds)} após ${lockResult.attemptCount} tentativas falhadas. | `src/pages/AuthPage.tsx` |
-| Conta temporariamente bloqueada. Tente novamente em ${formatRemainingTime(status.remainingSeconds)}. | `src/pages/AuthPage.tsx` |
-| … +215 linhas — lista completa em `context.json` | |
+| … +237 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 131,
+ "total": 132,
  "nota": "scripts soltos na raiz de scripts/ são legado de sessões antigas (alguns com segredo commitado) — ver AGENTS.md; automação nova vai em scripts/<nome>/ com README.",
  "scripts": [
   {
@@ -1391,6 +1391,17 @@
    "env": [
     "PATH"
    ],
+   "npm_scripts": [],
+   "workflows": [],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/n8n/gerar-workflows.py",
+   "pasta": "scripts/n8n",
+   "descricao": "Regenera n8n/workflows/f00..f04 e bundle-import.json sem Bitrix24.",
+   "linhas": 710,
+   "env": [],
    "npm_scripts": [],
    "workflows": [],
    "solto_na_raiz_de_scripts": false,
