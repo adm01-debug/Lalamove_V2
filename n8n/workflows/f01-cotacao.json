@@ -1,11 +1,11 @@
 {
   "id": "llm-f01",
-  "name": "🚚 LLM-F01 — Cotação Lalamove",
+  "name": "LLM-F01 - Cotacao Lalamove",
   "active": true,
   "nodes": [
     {
       "id": "s1",
-      "name": "📋",
+      "name": "nota",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -13,15 +13,15 @@
         -200
       ],
       "parameters": {
-        "width": 680,
-        "height": 160,
-        "content": "## 🚚 F01 — Cotação Lalamove\n**POST** `/webhook/lalamove-cotacao`\n\n**Envia:** spa_id + campos endereço → **Recebe:** quotationId + stopIds + preço\n\n> Configurar em n8n → Settings → Variables: `B24_TOKEN` e `SUPABASE_SERVICE_ROLE_KEY` (geocode via `geo-gateway`, etapa 42)",
+        "width": 760,
+        "height": 240,
+        "content": "F01 - Cotacao Lalamove\\n**POST** `/webhook/lalamove-cotacao`\\n\\n**Envia:** origem, destino, contatos, veiculo -> **Recebe:** quotationId, stopIds, preco\\n\\n> Grava em `lalamove_quotations` pela edge `lalamove-api` (action `quotation`).\\n> n8n -> Settings -> Variables: `SUPABASE_SERVICE_ROLE_KEY` (geocode via `geo-gateway`).",
         "color": 4
       }
     },
     {
       "id": "wh",
-      "name": "🎯 Webhook",
+      "name": "WEBHOOK",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
@@ -37,7 +37,7 @@
     },
     {
       "id": "p1",
-      "name": "📥 Parse",
+      "name": "PARSE",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -45,21 +45,21 @@
         320
       ],
       "parameters": {
-        "jsCode": "const b = $input.first().json.body || $input.first().json;\nconst spa_id = String(b.spa_id || b.id || '');\nif (!spa_id) throw new Error('spa_id obrigatório');\nreturn [{ json: {\n  spa_id,\n  end_coleta:  b['ufCrm276_1758913732']  || b.end_coleta  || '',\n  end_entrega: b['ufCrm276_1758913724'] || b.end_entrega || '',\n  tel_coleta:  b['ufCrm276_1758913712']  || b.tel_coleta  || '',\n  tel_dest:    b['ufCrm276_1758913684']    || b.tel_dest    || '',\n  nome_dest:   b['ufCrm276_1758913742']   || b.nome_dest   || '',\n  referencia:  b['ufCrm276_1758913748']  || b.referencia  || '',\n  veiculo:     (b['ufCrm276_1764346660'] || ['120767'])[0]   || '120767',\n  category_id: b.categoryId         || 730,\n} }];"
+        "jsCode": "// Item Bitrix24->proprio: nao le mais campos do SPA (ufCrm276_*).\n// Aceita o formato proprio e o formato antigo em que a automacao do Bitrix\n// mandava o item do SPA inteiro (os mesmos dados sem o prefixo ufCrm276_).\nconst i = $input.first().json;\nconst b = i.body || i;\n\nconst txt = (v) => (typeof v === 'string' ? v.trim() : (v === undefined || v === null ? '' : String(v).trim()));\nconst primeiro = (v) => (Array.isArray(v) ? txt(v[0]) : txt(v));\n\nconst end_coleta = txt(b.end_coleta);\nconst end_entrega = txt(b.end_entrega);\nif (!end_coleta) throw new Error('end_coleta obrigatorio');\nif (!end_entrega) throw new Error('end_entrega obrigatorio');\n\nconst tel_coleta = primeiro(b.tel_coleta);\nif (!tel_coleta) throw new Error('tel_coleta obrigatorio (DDD + numero, ex.: 11999998888)');\n\nreturn [{ json: {\n  pedido_referencia: txt(b.pedido_referencia),\n  end_coleta,\n  end_entrega,\n  tel_coleta,\n  tel_dest: primeiro(b.tel_dest),\n  nome_dest: txt(b.nome_dest),\n  referencia: txt(b.referencia),\n  veiculo: primeiro(b.veiculo) || '120767',\n  service_type: txt(b.service_type),\n  schedule_at: txt(b.schedule_at),\n} }];"
       }
     },
     {
       "id": "g0",
-      "name": "🌍 Geo Coleta",
+      "name": "GEO-COLETA",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
         700,
-        240
+        180
       ],
       "parameters": {
         "method": "POST",
-        "url": "=https://iecgydonctmabiijadsf.supabase.co/functions/v1/geo-gateway",
+        "url": "https://iecgydonctmabiijadsf.supabase.co/functions/v1/geo-gateway",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -75,22 +75,22 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ action: 'geocode', address: $json.end_coleta, country: 'BR', language: 'pt-BR', limit: 1, persist: true }) }}",
+        "jsonBody": "={{ JSON.stringify({ action: 'geocode', address: $json.end_coleta, country: 'BR', language: 'pt-BR', limit: 1 }) }}",
         "options": {}
       }
     },
     {
       "id": "g1",
-      "name": "🌍 Geo Entrega",
+      "name": "GEO-ENTREGA",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
         700,
-        400
+        460
       ],
       "parameters": {
         "method": "POST",
-        "url": "=https://iecgydonctmabiijadsf.supabase.co/functions/v1/geo-gateway",
+        "url": "https://iecgydonctmabiijadsf.supabase.co/functions/v1/geo-gateway",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -106,58 +106,41 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ action: 'geocode', address: $json.end_entrega, country: 'BR', language: 'pt-BR', limit: 1, persist: true }) }}",
+        "jsonBody": "={{ JSON.stringify({ action: 'geocode', address: $json.end_entrega, country: 'BR', language: 'pt-BR', limit: 1 }) }}",
         "options": {}
       }
     },
     {
       "id": "bp",
-      "name": "📐 Build Payload",
+      "name": "BUILD",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        940,
+        920,
         320
       ],
       "parameters": {
-        "jsCode": "// Etapa 42: geocode vem do geo-gateway (action \"geocode\"); coordenada em `location`.\nconst r0 = $('🌍 Geo Coleta').first().json;\nconst r1 = $('🌍 Geo Entrega').first().json;\nconst g0 = r0?.[0]?.location;   // antes: r0.results[0].geometry.location\nconst g1 = r1?.[0]?.location;\nif (!g0) throw new Error('Geocode coleta falhou: ' + JSON.stringify(r0).slice(0,200));\nif (!g1) throw new Error('Geocode entrega falhou: ' + JSON.stringify(r1).slice(0,200));\nconst p = $('📥 Parse').first().json;\n// Mapeamento vehicle_id → serviceType\nconst SVC = {'120767':'MOTORCYCLE','121120':'MPV','666':'VAN','120768':'TRUCK550'};\nconst payload = {\n  serviceType: SVC[p.veiculo] || 'MOTORCYCLE',\n  language: 'pt_BR',\n  stops: [\n    { coordinates:{lat:String(g0.lat),lng:String(g0.lng)}, address:p.end_coleta,\n      phone:{displayNumber:p.tel_coleta,countryCode:'+55'} },\n    { coordinates:{lat:String(g1.lat),lng:String(g1.lng)}, address:p.end_entrega,\n      phone:{displayNumber:p.tel_dest,countryCode:'+55'},\n      ...(p.nome_dest ? {poc:p.nome_dest} : {}) }\n  ],\n  requesterContact:{name:'Promo Brindes',phone:{displayNumber:'1146375517',countryCode:'+55'}},\n  specialRequests:[], isRouteOptimized:false\n};\nreturn [{ json:{\n  spa_id:p.spa_id, category_id:p.category_id,\n  http_method:'POST', http_path:'/v3/quotations',\n  http_body:JSON.stringify(payload)\n}}];"
-      }
-    },
-    {
-      "id": "hm",
-      "name": "🔐 HMAC",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1160,
-        320
-      ],
-      "parameters": {
-        "jsCode": "const crypto = require('crypto');\nconst ts  = Date.now().toString();\nconst method  = $json.http_method || 'POST';\nconst path    = $json.http_path;\nconst bodyStr = $json.http_body || '';\nconst raw = ts + '\\r\\n' + method + '\\r\\n' + path + '\\r\\n\\r\\n' + bodyStr;\nconst sig = crypto.createHmac('sha256', '{{ $env.LALAMOVE_HMAC_SECRET }}').update(raw).digest('hex');\nreturn [{ json: { ...$json,\n  _auth: 'hmac {{ $env.LALAMOVE_API_KEY }}:' + ts + ':' + sig,\n  _ts: ts\n}}];"
+        "jsCode": "// Etapa 42: geocode vem do geo-gateway (action \"geocode\"); coordenada em `location`.\n// A edge devolve a lista de enderecos direto no corpo; erro vem como { error: { message } }.\nconst r0 = $('GEO-COLETA').first().json;\nconst r1 = $('GEO-ENTREGA').first().json;\nif (r0 && r0.error) throw new Error('Geocode coleta falhou: ' + (r0.error.message || JSON.stringify(r0).slice(0, 200)));\nif (r1 && r1.error) throw new Error('Geocode entrega falhou: ' + (r1.error.message || JSON.stringify(r1).slice(0, 200)));\nconst c0 = Array.isArray(r0) ? r0[0] : null;\nconst c1 = Array.isArray(r1) ? r1[0] : null;\nif (!c0 || !c0.location) throw new Error('Geocode coleta falhou: ' + JSON.stringify(r0).slice(0, 200));\nif (!c1 || !c1.location) throw new Error('Geocode entrega falhou: ' + JSON.stringify(r1).slice(0, 200));\n\nconst p = $('PARSE').first().json;\n\n// Telefones que a automacao antiga mandava crus viram E.164 (+55...).\nfunction e164(bruto) {\n  const digitos = String(bruto || '').replace(/[^0-9]/g, '');\n  if (!digitos) return '';\n  const nacional = digitos.startsWith('55') && digitos.length >= 12 ? digitos.slice(2) : digitos;\n  if (nacional.length < 10 || nacional.length > 11) return '';\n  return '+55' + nacional;\n}\n\n// vehicle_id (numerico) / serviceType (v3) -> serviceType da Lalamove.\nconst POR_ID = { '120767': 'MOTORCYCLE', '121120': 'MPV', '666': 'VAN', '120768': 'TRUCK550' };\nconst POR_NOME = {\n  MOTORCYCLE: 'MOTORCYCLE', CAR: 'CAR', MPV: 'MPV', VAN: 'VAN',\n  FRAGILE: 'FRAGILE', TRUCK330: 'TRUCK330', TRUCK550: 'TRUCK550',\n  TRUCK_LORRY_14FT: 'TRUCK_LORRY_14FT', TRUCK14FT: 'TRUCK_LORRY_14FT',\n  TRUCK_LORRY_24FT: 'TRUCK_LORRY_24FT', TRUCK24FT: 'TRUCK_LORRY_24FT',\n};\nconst serviceType = POR_NOME[(p.service_type || '').toUpperCase()] || POR_ID[p.veiculo] || 'MOTORCYCLE';\n\nconst stops = [{\n  coordinates: { lat: String(c0.location.lat), lng: String(c0.location.lng) },\n  address: p.end_coleta,\n}];\nstops.push({\n  coordinates: { lat: String(c1.location.lat), lng: String(c1.location.lng) },\n  address: p.end_entrega,\n});\n\n// A edge persiste a cotacao (persistirCotacao -> lalamove_quotations).\n// sender/recipients com telefone so existem no pedido (F02).\nconst corpo = { action: 'quotation', serviceType, language: 'pt_BR', stops, isRouteOptimized: false };\nif (p.schedule_at) corpo.scheduleAt = p.schedule_at;\n\nconst tels = { coleta: e164(p.tel_coleta), entrega: e164(p.tel_dest) };\n\nreturn [{ json: {\n  pedido_referencia: p.pedido_referencia,\n  service_type: serviceType,\n  _body: JSON.stringify(corpo),\n  _tels: JSON.stringify(tels),\n} }];"
       }
     },
     {
       "id": "rq",
-      "name": "🚀 POST Quotation",
+      "name": "COTAR",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1380,
+        1140,
         320
       ],
       "parameters": {
         "method": "POST",
-        "url": "https://rest.lalamove.com/v3/quotations",
+        "url": "https://iecgydonctmabiijadsf.supabase.co/functions/v1/lalamove-api",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
               "name": "Authorization",
-              "value": "={{ $json._auth }}"
-            },
-            {
-              "name": "Market",
-              "value": "BR"
+              "value": "=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}"
             },
             {
               "name": "Content-Type",
@@ -167,66 +150,50 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ $json.http_body }}",
-        "options": {}
+        "jsonBody": "={{ $json._body }}",
+        "options": {
+          "timeout": 30000
+        }
       }
     },
     {
       "id": "pq",
-      "name": "📊 Parse Quote",
+      "name": "PARSE-QUOTE",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1600,
+        1360,
         320
       ],
       "parameters": {
-        "jsCode": "const q = $('🚀 POST Quotation').first().json;\nconst d = $('📐 Build Payload').first().json;\nif (!q.quotationId) throw new Error('Sem quotationId: ' + JSON.stringify(q).slice(0,200));\nconst stops = q.stops || [];\nconst total  = parseInt(q.priceBreakdown?.total || '0');\nconst taxas  = parseInt(q.priceBreakdown?.specialRequests || '0');\nconst dist   = q.distance?.value ? ((q.distance.value/1000).toFixed(1)+' km') : '';\nconst tempo  = q.duration?.value ? (Math.round(q.duration.value/60)+' mins') : '';\nreturn [{ json:{\n  spa_id: d.spa_id, category_id: d.category_id,\n  quotation_id: q.quotationId,\n  stop_coleta:  stops[0]?.stopId || '',\n  stop_entrega: stops[1]?.stopId || '',\n  b24_fields: {\n    'ufCrm276_1758655595': q.quotationId,\n    'ufCrm276_1758654848':  stops[0]?.stopId || '',\n    'ufCrm276_1758654830': stops[1]?.stopId || '',\n    'ufCrm276_1758654032':  (total/100).toFixed(2)+'|BRL',\n    'ufCrm276_1759402004059':    (taxas/100).toFixed(2)+'|BRL',\n    'ufCrm276_1759098131243':    dist,\n    'ufCrm276_1759098064876':    tempo,\n  }\n} }];"
+        "jsCode": "const r = $input.first().json;\nif (r && r.error) {\n  const msg = typeof r.error === 'string' ? r.error : (r.error.message || JSON.stringify(r.error));\n  throw new Error('Lalamove recusou a cotacao: ' + msg);\n}\nconst q = (r && r.data) || {};\nif (!q.quotationId) throw new Error('Sem quotationId: ' + JSON.stringify(r).slice(0, 300));\n\nconst stops = Array.isArray(q.stops) ? q.stops : [];\nconst pb = q.priceBreakdown || {};\nconst dist = q.distance && q.distance.value ? (Number(q.distance.value) / 1000).toFixed(1) + ' km' : '';\nconst tempo = q.duration && q.duration.value ? Math.round(Number(q.duration.value) / 60) + ' min' : '';\n\nreturn [{ json: {\n  pedido_referencia: $('PARSE').first().json.pedido_referencia,\n  service_type: $('BUILD').first().json.service_type,\n  quotation_id: q.quotationId,\n  stop_coleta: stops[0] ? stops[0].stopId || '' : '',\n  stop_entrega: stops.length > 1 ? stops[stops.length - 1].stopId || '' : '',\n  total: pb.total !== undefined ? String(pb.total) : '',\n  currency: pb.currency || 'BRL',\n  distancia: dist,\n  tempo,\n  expires_at: q.expiresAt || '',\n  _tels: $('BUILD').first().json._tels,\n} }];"
       }
     },
     {
-      "id": "bu",
-      "name": "🔗 Build B24",
+      "id": "tr",
+      "name": "GUARDAR-REF",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1820,
+        1580,
         320
       ],
       "parameters": {
-        "jsCode": "const d = $input.first().json;\nconst token = $env.B24_TOKEN;\nconst url = 'https://promobrindes.bitrix24.com.br/rest/1/'+token+'/crm.item.update';\nconst body = {entityTypeId:1690,id:parseInt(d.spa_id),fields:d.b24_fields};\nreturn [{ json:{ _url:url, _body:JSON.stringify(body) } }];"
-      }
-    },
-    {
-      "id": "b4",
-      "name": "💾 Bitrix24 Update",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        2040,
-        320
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "={{ $json._url }}",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ $json._body }}",
-        "options": {}
+        "jsCode": "// Guarda os telefones (E.164) da cotacao para o F02, que nao os recebe no webhook.\n// `lalamove_quotations` nao tem coluna de telefone; a referencia vive em\n// `lalamove_cotacao_ref`, gravada pela RPC `lalamove_api_gravar_cotacao_ref`\n// (migration 20261222121500_lalamove_cotacao_ref.sql).\nconst d = $input.first().json;\nif (!d.quotation_id) throw new Error('Cotacao sem quotationId: ' + JSON.stringify(d).slice(0, 200));\nconst tels = JSON.parse(d._tels || '{}');\n\nlet ref_ok = true;\nlet ref_erro = '';\ntry {\n  await this.helpers.httpRequest({\n    method: 'POST',\n    url: SUPABASE + '/rest/v1/rpc/lalamove_api_gravar_cotacao_ref',\n    headers: HEADERS,\n    body: {\n      p_quotation_id: d.quotation_id,\n      p_pedido_referencia: d.pedido_referencia || null,\n      p_tel_coleta: tels.coleta || null,\n      p_tel_entrega: tels.entrega || null,\n      p_service_type: d.service_type || null,\n    },\n    json: true,\n    timeout: 10000,\n  });\n} catch (e) {\n  ref_ok = false;\n  ref_erro = e.message || String(e);\n}\n\nreturn [{ json: { ...d, ref_ok, ref_erro } }];"
       }
     },
     {
       "id": "ok",
-      "name": "✅ Respond",
+      "name": "RESPOND",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        2260,
+        1800,
         320
       ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={\"ok\":true,\"quotationId\":\"{{ $json.quotationId }}\"}",
+        "responseBody": "={{ JSON.stringify({\n  ok: true,\n  quotationId: $json.quotation_id,\n  stopIds: [$json.stop_coleta, $json.stop_entrega],\n  total: $json.total,\n  totalCurrency: $json.currency,\n  distancia: $json.distancia,\n  tempo: $json.tempo,\n  expiresAt: $json.expires_at,\n  pedido_referencia: $json.pedido_referencia,\n  referencia_guardada: $json.ref_ok,\n}) }}",
         "options": {
           "responseCode": 200
         }
@@ -234,115 +201,93 @@
     }
   ],
   "connections": {
-    "🎯 Webhook": {
+    "WEBHOOK": {
       "main": [
         [
           {
-            "node": "📥 Parse",
+            "node": "PARSE",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "📥 Parse": {
+    "PARSE": {
       "main": [
         [
           {
-            "node": "🌍 Geo Coleta",
+            "node": "GEO-COLETA",
             "type": "main",
             "index": 0
           },
           {
-            "node": "🌍 Geo Entrega",
+            "node": "GEO-ENTREGA",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "🌍 Geo Coleta": {
+    "GEO-COLETA": {
       "main": [
         [
           {
-            "node": "📐 Build Payload",
+            "node": "BUILD",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "🌍 Geo Entrega": {
+    "GEO-ENTREGA": {
       "main": [
         [
           {
-            "node": "📐 Build Payload",
+            "node": "BUILD",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "📐 Build Payload": {
+    "BUILD": {
       "main": [
         [
           {
-            "node": "🔐 HMAC",
+            "node": "COTAR",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "🔐 HMAC": {
+    "COTAR": {
       "main": [
         [
           {
-            "node": "🚀 POST Quotation",
+            "node": "PARSE-QUOTE",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "🚀 POST Quotation": {
+    "PARSE-QUOTE": {
       "main": [
         [
           {
-            "node": "📊 Parse Quote",
+            "node": "GUARDAR-REF",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "📊 Parse Quote": {
+    "GUARDAR-REF": {
       "main": [
         [
           {
-            "node": "🔗 Build B24",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "🔗 Build B24": {
-      "main": [
-        [
-          {
-            "node": "💾 Bitrix24 Update",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "💾 Bitrix24 Update": {
-      "main": [
-        [
-          {
-            "node": "✅ Respond",
+            "node": "RESPOND",
             "type": "main",
             "index": 0
           }
