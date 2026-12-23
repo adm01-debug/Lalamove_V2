@@ -130,10 +130,7 @@ function SuspenseWrapper({ children }: { children: React.ReactNode }) {
       aoVoltar={() => navigate(destino)}
     >
       <RouteLoadingGuard>
-<<<<<<< HEAD
-=======
         <RouteProgressBar />
->>>>>>> 78559738 (feat(ux): esqueleto proprio por tipo de rota e barra de progresso no Suspense (itens 480 e 481))
         <Suspense fallback={<FallbackDeRota pathname={pathname} />}>
           {children}
         </Suspense>
