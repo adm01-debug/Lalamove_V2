@@ -188,6 +188,10 @@ export type JobType = (typeof JOB_TYPES)[number];
  * usava tipos ('sync_bitrix24', 'cleanup') que não existem no CHECK da tabela.
  * Nunca teve consumidor. Agora chama a RPC `enfileirar_job`, que valida o tipo
  * e o papel (admin/manager) no banco.
+ *
+ * `runAt` (ISO 8601, opcional) agenda o job para o futuro: a RPC grava em
+ * `job_queue.next_retry_at` e `get_next_jobs` so devolve o job quando a hora
+ * chega (DT-11 / item 718).
  */
 export const useAddJob = () => {
   const queryClient = useQueryClient();
@@ -196,13 +200,15 @@ export const useAddJob = () => {
     type: JobType,
     payload: JobPayload,
     priority = 5,
-    maxAttempts = 3
+    maxAttempts = 3,
+    runAt?: string
   ): Promise<string> => {
     const { data, error } = await supabase.rpc('enfileirar_job', {
       p_type: type,
       p_payload: payload as Json,
       p_priority: priority,
       p_max_attempts: maxAttempts,
+      p_run_at: runAt ?? null,
     });
 
     if (error) throw error;
