@@ -144,7 +144,7 @@ export function routeAction(target: GatewayTarget, action: string): RouteResult 
 
     // ── UAPI (sessão logada do portal) ───────────────────────────────────
     case 'user':
-      return { fn: 'lalamove-api', action: 'user-info' };
+      return { fn: 'lalamove-uapi', action: 'user-info' };
     case 'wallet':
       return { fn: 'lalamove-uapi', action: 'wallet-balance' };
     case 'wallet_flow_list':
@@ -152,7 +152,7 @@ export function routeAction(target: GatewayTarget, action: string): RouteResult 
     case 'vehicles':
     case 'service_areas':
       // o portal devolve veículos e áreas de serviço na mesma resposta
-      return { fn: 'lalamove-api', action: 'city-info' };
+      return { fn: 'lalamove-uapi', action: 'city-info' };
     case 'refresh_token':
       return { fn: 'lalamove-uapi', action: 'refresh-token' };
     case 'orders':

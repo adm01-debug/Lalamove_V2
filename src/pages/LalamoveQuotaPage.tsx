@@ -2,7 +2,6 @@ import { format, formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Activity, AlertTriangle, Gauge, TrendingUp } from 'lucide-react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend } from 'recharts';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -66,10 +65,10 @@ export default function LalamoveQuotaPage() {
 
       <header className="flex items-start justify-between flex-wrap gap-4">
         <div>
-          <PageHeader
-            titulo="Quota Lalamove"
-            descricao="Rate limits da API v3 nas últimas 24 horas — atualização automática a cada 30s."
-          />
+          <h1 className="text-3xl font-bold tracking-tight">Quota Lalamove</h1>
+          <p className="text-muted-foreground mt-1">
+            Rate limits da API v3 nas últimas 24 horas — atualização automática a cada 30s.
+          </p>
         </div>
         {summary.latestResetAt && (
           <Badge variant="outline" className="text-xs">

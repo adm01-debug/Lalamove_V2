@@ -50,7 +50,7 @@
 CommandPaletteEnhanced, GlobalSearchAdvanced, keyboard-shortcuts-*, contextual-hints, data-refresh-indicator, hover-preview, highlight-match, search-help-tooltip, smart-breadcrumbs, undo-toast, accessible-card, activity-timeline, page-loader — todos verificados na árvore do main. Único desvio de nome: `InstallPrompt` (doc 15.1) não tem componente próprio; o fluxo `beforeinstallprompt`/`deferredPrompt.prompt()` está no `src/components/pwa/OfflineIndicator.tsx` (linhas 161-181).
 
 ## Scripts e CI (doc 21)
-`scripts/backup.sh` ✓, `scripts/health-check.sh` ✓ (porta 8080, conferido em 18/12/2026), `scripts/pre-commit-secrets.sh` ✓, `.github/workflows/ci.yml` ✓ (+ contexto.yml, inventario-estado-semanal.yml, deploy-edges.yml). `scripts/deploy.sh` e `scripts/deploy-gateway.ps1` foram removidos em 18/12/2026: o deploy e por merge na main (CI + Vercel + deploy-edges.yml), nunca por push local.
+`scripts/backup.sh` ✓, `scripts/deploy.sh` (fluxo via CI+deploy Vercel) ✓, `scripts/health-check.sh` (substituído por SystemHealthPage + edge check-external-api) ✓, `scripts/pre-commit-secrets.sh` ✓, `.github/workflows/ci.yml` ✓ (+ contexto.yml, inventario-estado-semanal.yml).
 
 ## Conclusão
 Nenhuma funcionalidade planejada para a V2 ficou sem implementar. Tudo que a auditoria marcou como pendente está coberto (MFA) ou é escopo V3 decidido pelo dono (P-02/P-03). O backlog P-01..P-11 está zerado para a V2 (único pendente humano: P-04 rotação de JWT_SECRET no painel).

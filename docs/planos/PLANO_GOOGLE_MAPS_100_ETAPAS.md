@@ -259,7 +259,7 @@ Varredura de 2026-11-24: as 6 branches `claude/*` no remoto foram comparadas com
 ### 22 — Contrato zod em `_shared/schemas.ts`
 - [x] Schemas por action (input normalizado, independente de provedor): `AutocompleteReq{input, sessionToken?, bias?{lat,lng,radius_m}}`, `GeocodeReq{address, region='br'}`, `RouteReq{origin, destination, waypoints?, mode='DRIVE', traffic?:bool}`, `MatrixReq{origins[], destinations[]}`, `StaticReq{path?, markers[], size}`
 - [x] Registrar em `CONTRACT_REGISTRY` (`schemas.ts:136`)
-- [x] Teste dos schemas: os casos de `geo-gateway` vivem em `_shared/contract.test.ts` (não existe `geo-gateway/schemas.test.ts` — ver desvio na etapa 22 do bloco de auditoria)
+- [x] Teste Deno `geo-gateway/schemas.test.ts`
 - **Evidência:** `deno test` verde na CI (`contract-tests`)
 
 ### 23 — Interface `GeoProvider` em `geo-gateway/providers/types.ts`

@@ -1,4 +1,3 @@
-import { matchPath } from 'react-router-dom';
 import { menuCategories } from '@/components/layout/sidebar-config';
 import type { AppRole } from '@/lib/roles';
 
@@ -64,59 +63,12 @@ const DESCRICOES: Record<string, string> = {
 };
 
 /**
- * Item 604: titulo e subtitulo exibidos no cabecalho da pagina. Eram uma tabela
- * paralela (`pageConfig`) dentro do AppLayout, que divergia do rotulo do menu ao
- * renomear uma tela. Agora vivem aqui, no mesmo registro que alimenta menu,
- * breadcrumb e busca: onde nao ha entrada propria, o titulo e o `label`.
- */
-const TITULOS_DA_PAGINA: Record<string, string> = {
-  '/alert-configurations': 'Configurações de Alertas',
-  '/cache-monitoring': 'Monitoramento de Cache',
-  '/contacts': 'Contatos salvos',
-  '/delivery-metrics': 'Métricas de Entrega',
-  '/lalamove-quota': 'Quota Lalamove',
-  '/notification-history': 'Histórico de Notificações',
-  '/profile': 'Meu Perfil',
-};
-
-const SUBTITULOS_DA_PAGINA: Record<string, string> = {
-  '/': 'Visão geral do sistema',
-  '/orders': 'Gerencie entregas Lalamove',
-  '/drivers': 'Avaliação e screening',
-  '/approvals': 'Fila de aprovação manual',
-  '/incidents': 'Gestão de ocorrências',
-  '/metrics': 'Dashboard de performance',
-  '/live-map': 'Rastreamento em tempo real',
-  '/alerts': 'Central de notificações',
-  '/reports': 'Análises e métricas',
-  '/heatmap': 'Regiões com maior volume',
-  '/sla': 'Métricas de performance em tempo real',
-  '/risk-rules': 'Configure o cálculo de score',
-  '/webhooks': 'Eventos recebidos do Lalamove',
-  '/bitrix24': 'Integração com CRM',
-  '/settings': 'Preferências do sistema',
-  '/profile': 'Informações da sua conta',
-  '/delivery-metrics': 'Análise detalhada de performance',
-  '/evaluations': 'Histórico de avaliações de motoristas',
-  '/alert-configurations': 'Canais e templates de notificação',
-  '/system-health': 'Monitoramento de serviços',
-  '/cache-monitoring': 'Performance e estatísticas',
-  '/job-queue': 'Tarefas em processamento',
-  '/notification-history': 'Registro de alertas enviados',
-  '/contacts': 'Busca, edição e exclusão de contatos',
-  '/lalamove-quota': 'Painel de rate limit',
-  '/lalamove-operacoes': 'Histórico, extratos, cupons e frota',
-};
-
-/**
  * UX-019: rotas que só existem por compatibilidade e redirecionam para a
  * canônica (`App.tsx` usa `<Navigate replace>`). Recentes, favoritos e
  * prefetch gravam a canônica, para o menu não ter a mesma tela duas vezes.
  */
 export const ALIASES_DE_ROTA: Record<string, string> = {
   '/dashboard': '/',
-  // item 50: `/map` e o link legado do mapa; a tela mora em `/live-map`.
-  '/map': '/live-map',
 };
 
 /** Telas internas com rota em `App.tsx` que nao aparecem no menu lateral. */
@@ -149,13 +101,6 @@ function paiDoPath(path: string): string | undefined {
  */
 const PAIS_FORA_DO_PREFIXO: Record<string, string> = {
   '/alert-configurations': '/alerts',
-  // UX-016 (item 460): telas de URL plana que pertencem a uma tela-mae. Sem o
-  // pai declarado o Voltar e a trilha caem na rota anterior em vez de subir.
-  '/notification-history': '/alerts',
-  '/delivery-metrics': '/metrics',
-  '/risk-rules': '/approvals',
-  '/password-reset-approvals': '/profile',
-  '/lalamove-quota': '/lalamove-operacoes',
 };
 
 export const routeConfig: RouteConfig[] = [
@@ -166,10 +111,7 @@ export const routeConfig: RouteConfig[] = [
       description: DESCRICOES[segmentoDePath(item.path)] ?? '',
       section: categoria.label,
       parent: PAIS_FORA_DO_PREFIXO[item.path] ?? paiDoPath(item.path),
-      // Item 465: item sem papel explicito herda o papel da categoria (e o que a
-      // lateral ja aplica). Sem herdar, `/settings` e `/risk-rules` entravam na
-      // config como viewer enquanto o App.tsx exige manager.
-      requiredRole: item.requiredRole ?? categoria.requiredRole,
+      requiredRole: item.requiredRole,
       menu: true,
     })),
   ),
@@ -178,31 +120,6 @@ export const routeConfig: RouteConfig[] = [
 
 export function rotaPorPath(path: string): RouteConfig | undefined {
   return routeConfig.find((rota) => rota.path === path);
-}
-
-export function tituloDaPagina(pathname: string): { title: string; subtitle?: string } {
-  const canonico = ALIASES_DE_ROTA[pathname] ?? pathname;
-  const rota = rotaPorPath(canonico);
-  const title = TITULOS_DA_PAGINA[canonico] ?? rota?.label ?? 'Dashboard';
-  const subtitle = SUBTITULOS_DA_PAGINA[canonico];
-  return subtitle ? { title, subtitle } : { title };
-}
-
-/**
- * Item 620: a regra de "item de menu ativo" num lugar so. Antes cada menu
- * decidia do seu jeito — a lateral e o menu mobile usavam `matchPath`, a barra
- * inferior usava `startsWith`, entao `/cache-status` acendia "Configuracoes" na
- * barra e nao acendia na lateral.
- *
- * So a rota atual acende. Pai declarado (`/alert-configurations` -> `/alerts`)
- * NAO acende: ele recebe o destaque de ancestral, que e outra coisa (UX-050),
- * e por isso continua separado em `cadeiaDeAncestrais`. `end` na raiz, para
- * `/` nao acender todas as telas.
- */
-export function rotaAtiva(itemPath: string, pathname: string): boolean {
-  if (itemPath === '/' || itemPath === '') return pathname === '/';
-  if (itemPath.startsWith('#')) return false;
-  return pathname === itemPath || matchPath({ path: itemPath, end: false }, pathname) !== null;
 }
 
 /**

@@ -149,3 +149,31 @@ export const RISK_LEVEL_LABELS: Record<RiskLevel, string> = {
   [RiskLevel.HIGH]: 'Alto',
   [RiskLevel.CRITICAL]: 'Crítico'
 };
+
+export const PRIORITY_COLORS: Record<ApprovalPriority, string> = {
+  LOW: 'bg-slate-100 text-slate-800',
+  MEDIUM: 'bg-blue-100 text-blue-800',
+  HIGH: 'bg-yellow-100 text-yellow-800',
+  URGENT: 'bg-orange-100 text-orange-800',
+  CRITICAL: 'bg-red-100 text-red-800'
+};
+
+export const OUTCOME_LABELS: Record<DeliveryOutcome, string> = {
+  SUCCESS: 'Sucesso',
+  FAILED: 'Falhou',
+  DAMAGED: 'Danificado',
+  STOLEN: 'Roubado',
+  LATE: 'Atrasado',
+  WRONG_ADDRESS: 'Endereço Errado',
+  CUSTOMER_UNAVAILABLE: 'Cliente Indisponível'
+};
+
+export const OUTCOME_COLORS: Record<DeliveryOutcome, string> = {
+  SUCCESS: 'bg-green-100 text-green-800',
+  FAILED: 'bg-red-100 text-red-800',
+  DAMAGED: 'bg-orange-100 text-orange-800',
+  STOLEN: 'bg-red-100 text-red-800',
+  LATE: 'bg-yellow-100 text-yellow-800',
+  WRONG_ADDRESS: 'bg-orange-100 text-orange-800',
+  CUSTOMER_UNAVAILABLE: 'bg-yellow-100 text-yellow-800'
+};

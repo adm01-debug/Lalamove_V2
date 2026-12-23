@@ -5,11 +5,8 @@ import { Wifi, Navigation, Shield, Clock, Zap, ExternalLink, Eye, MessageSquare,
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { toast } from 'sonner';
 import { openExternal } from '@/lib/html';
 import { toConversaUrl } from '@/lib/phone';
-import { supabase } from '@/integrations/supabase/client';
-import { logger } from '@/utils/logger';
 import { 
   Tooltip,
   TooltipContent,
@@ -18,21 +15,10 @@ import {
 } from "@/components/ui/tooltip";
 import type { TrackingData } from './hooks/useTrackingData';
 import { formatRouteBadge } from './googleLayers';
-import { montarAlertaManual } from './mapHudAlertaCritico';
 
 /** Acima disso o GPS para de atualizar e o operador precisa saber. */
 const PING_ALERTA_S = 120;
 
-/**
- * Alerta crítico do HUD — item novo derivado do 734.
- *
- * O botão existia desde a "Stage 10" mas não tinha `onClick`: apertar não fazia
- * nada. O caminho é o mesmo dos outros alertas do sistema — grava em `alerts`
- * e enfileira a notificação (`send-notification` confere `alert_configurations`
- * antes de sair), então o alerta aparece no painel e chega em quem a operação
- * configurou. `alerts` só aceita `alert_type` existente, por isso o tipo do
- * banco é fixo e o motivo do operador fica em `metadata`.
- */
 interface MapHUDProps {
   selectedTracking: TrackingData | null;
   offRoute?: boolean;
@@ -87,54 +73,6 @@ export function MapHUD({
     const phone = selectedTracking.driver?.phone || '';
     const link = toConversaUrl(phone);
     if (link) openExternal(link);
-  };
-
-  const dispararAlertaCritico = async () => {
-    const motivo = window.prompt('Motivo do alerta crítico (opcional):') ?? '';
-    const rascunho = montarAlertaManual(selectedTracking, motivo);
-    const { data, error } = await supabase
-      .from('alerts')
-      .insert({
-        type: rascunho.type,
-        severity: rascunho.severity,
-        title: rascunho.title,
-        message: rascunho.message,
-        metadata: rascunho.metadata,
-        driver_id: selectedTracking.driver_id || null,
-        order_id: selectedTracking.order_id || null,
-      })
-      .select('id')
-      .single();
-
-    if (error || !data?.id) {
-      logger.error('Falha ao disparar alerta crítico:', error);
-      toast.error('Não foi possível disparar o alerta crítico.');
-      return;
-    }
-
-    // Sem o job, o alerta existe só no painel; avisa o operador em vez de mentir.
-    const { error: filaErro } = await supabase.rpc('add_job', {
-      p_type: 'notification',
-      p_payload: {
-        alert_id: data.id,
-        type: rascunho.type,
-        severity: rascunho.severity,
-        title: rascunho.title,
-        message: rascunho.message,
-        driver_id: selectedTracking.driver_id || null,
-        order_id: selectedTracking.order_id || null,
-      },
-      p_priority: 9,
-      p_max_attempts: 3,
-      p_dedup_key: `notification:${data.id}`,
-      p_metadata: { source: 'MapHUD' },
-    });
-    if (filaErro) {
-      logger.error('Alerta crítico gravado, mas não enfileirado:', filaErro);
-      toast.warning('Alerta registrado no painel, mas a notificação não saiu.');
-      return;
-    }
-    toast.success('Alerta crítico disparado e notificado.');
   };
 
   return (
@@ -192,7 +130,7 @@ export function MapHUD({
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="secondary" size="icon" className="h-9 w-full bg-destructive/10 hover:bg-destructive/20 border-destructive/20" onClick={dispararAlertaCritico} aria-label={t('map.actions.criticalAlert')}>
+                    <Button variant="secondary" size="icon" className="h-9 w-full bg-destructive/10 hover:bg-destructive/20 border-destructive/20" aria-label={t('map.actions.criticalAlert')}>
                       <AlertTriangle className="w-4 h-4 text-destructive" />
                     </Button>
                   </TooltipTrigger>
@@ -230,7 +168,7 @@ export function MapHUD({
                 </div>
                 {offRoute && (
                   <div className="text-xs font-bold text-destructive/80 uppercase tracking-widest pl-8 relative z-10 italic">
-                    Desvio de rota em andamento
+                    Protocolo de segurança ativado
                   </div>
                 )}
               </motion.div>
@@ -272,10 +210,10 @@ export function MapHUD({
               <p className="text-xs leading-tight text-foreground/90 font-medium">
                 <span className="font-black text-primary uppercase block mb-0.5">Relatório Guardian AI:</span> 
                 {offRoute 
-                  ? `Anomalia de trajetória detectada. Desvio acima de ${offRouteThreshold} m da rota prevista.`
+                  ? "Anomalia de trajetória detectada. Alerta enviado ao centro de comando."
                   : selectedTracking.is_on_route 
                     ? "Vetor de deslocamento otimizado. Sem anomalias críticas no quadrante atual."
-                    : "Desvio de rota detectado em relação ao trajeto previsto."}
+                    : "Desvio de rota detectado. Protocolo de monitoramento intensivo ativado."}
               </p>
             </div>
 

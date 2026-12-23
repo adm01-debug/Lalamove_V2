@@ -659,7 +659,7 @@
 | Script | Localização | Uso |
 |--------|-------------|-----|
 | `backup.sh` | `scripts/` | Backup do sistema |
-| ~~`deploy.sh`~~ | removido em 18/12/2026 | O deploy e por merge na main (CI + Vercel + `deploy-edges.yml`) |
+| `deploy.sh` | `scripts/` | Deploy automatizado |
 | `health-check.sh` | `scripts/` | Verificação de saúde |
 | `pre-commit-secrets.sh` | `scripts/` | Verificação de secrets |
 

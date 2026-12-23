@@ -1,5 +1,4 @@
 import { Truck } from 'lucide-react';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { UapiOrderHistoryPanel } from '@/components/lalamove/UapiOrderHistoryPanel';
 import { UapiStatementPanel } from '@/components/lalamove/UapiStatementPanel';
 import { UapiCouponsPanel } from '@/components/lalamove/UapiCouponsPanel';
@@ -18,10 +17,10 @@ export default function LalamoveOperationsPage() {
           <Truck className="h-5 w-5 text-primary" aria-hidden="true" />
         </div>
         <div>
-          <PageHeader
-            titulo="Operações Lalamove"
-            descricao="Histórico, financeiro, cupons e frota diretamente da conta corporativa."
-          />
+          <h1 className="text-2xl font-bold text-foreground">Operações Lalamove</h1>
+          <p className="text-sm text-muted-foreground">
+            Histórico, financeiro, cupons e frota diretamente da conta corporativa.
+          </p>
         </div>
       </header>
 

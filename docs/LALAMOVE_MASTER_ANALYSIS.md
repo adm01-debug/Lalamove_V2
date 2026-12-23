@@ -321,8 +321,7 @@ Mensagens reais de `ERR_INVALID_FIELD`:
 | 10012 | OPS_CONFIGURATION_ERROR |
 | 10102 | ORDER_CANCELLATION_PERIOD_EXPIRED |
 | 22018 | SELECTED_PRICE_OPTION_UNAVAILABLE |
-| 40125 | Survey WONT_SHOW (motorista recusou a pesquisa) — informativo, em `src/lib/uapiErrors.ts` |
-| 40126 | Survey NEVER_SHOW (motorista pediu para não receber) — informativo, em `src/lib/uapiErrors.ts` |
+| 40125 / 40126 | Survey WONT_SHOW / NEVER_SHOW |
 | 40304 | Contract: erro de configuração |
 | 42000 | order_tracking: link expirado |
 | 42201 | RATE_LIMIT_EXCEEDED |

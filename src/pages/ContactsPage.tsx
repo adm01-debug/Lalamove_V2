@@ -5,7 +5,6 @@
 import { useMemo, useState } from 'react';
 import { Pencil, Trash2, Users, Search, Loader2 } from 'lucide-react';
 import { useContacts, type Contact, type ContactKind } from '@/hooks/useContacts';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -78,10 +77,10 @@ export default function ContactsPage() {
             <Users className="h-5 w-5 text-primary" aria-hidden="true" />
           </div>
           <div>
-            <PageHeader
-              titulo="Contatos salvos"
-              descricao={`${contacts.length} contato${contacts.length === 1 ? '' : 's'} · reutilizados automaticamente em novos pedidos`}
-            />
+            <h1 className="text-2xl font-semibold text-foreground">Contatos salvos</h1>
+            <p className="text-sm text-muted-foreground">
+              {contacts.length} contato{contacts.length === 1 ? '' : 's'} · reutilizados automaticamente em novos pedidos
+            </p>
           </div>
         </header>
 

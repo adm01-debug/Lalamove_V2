@@ -70,3 +70,12 @@ function toOptions(codes: readonly string[]): ReasonOption[] {
 
 export const changeDriverReasonOptions: ReasonOption[] = toOptions(CHANGE_DRIVER_REASONS);
 export const cancelOrderReasonOptions: ReasonOption[] = toOptions(CANCEL_ORDER_REASONS);
+
+/** Guarda de runtime: impede enviar um motivo fora do contrato. */
+export function isChangeDriverReason(value: string): value is ChangeDriverReason {
+  return (CHANGE_DRIVER_REASONS as readonly string[]).includes(value);
+}
+
+export function isCancelOrderReason(value: string): value is CancelOrderReason {
+  return (CANCEL_ORDER_REASONS as readonly string[]).includes(value);
+}

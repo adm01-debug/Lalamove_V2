@@ -2,8 +2,10 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, 
   Package, 
+  Users, 
   Shield, 
   Bell, 
+  Map,
   MoreHorizontal,
   Search,
   X,
@@ -19,8 +21,8 @@ import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/u
 import { usePrefetch } from '@/hooks/usePrefetch';
 import { usePermissions } from '@/hooks/usePermissions';
 import { getHighestRole, meetsRole, type AppRole } from '@/lib/roles';
-import { destinoDeVoltar, rotaAtiva } from '@/routes/route-config';
-import { moreMenuItems, requiredRoleFor, type MoreMenuItem } from './more-menu-items';
+import { menuCategories } from './sidebar-config';
+import { destinoDeVoltar } from '@/routes/route-config';
 import { acaoPrimariaDaRota } from '@/routes/acoes-primarias';
 import { useNavigationHistory, useOverlayRegistrado, useOverlayStack } from '@/hooks/navegacao';
 import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
@@ -34,6 +36,51 @@ interface NavItem {
   critical?: boolean;
   requiredRole?: AppRole;
 }
+
+// Etapa 258 (M-134): o drawer mobile tinha a sua própria tabela de itens e
+// mostrava Aprovações, Webhooks, Regras de Risco e Configurações para todo
+// mundo. Agora `requiredRole` de cada item vem da fonte única
+// (sidebar-config), por path, e a lista só é montada depois do filtro de papel.
+const roleByPath: Record<string, AppRole | undefined> = (() => {
+  const map: Record<string, AppRole | undefined> = {};
+  for (const category of menuCategories) {
+    for (const item of category.items) {
+      if (item.requiredRole) map[item.path] = item.requiredRole;
+    }
+  }
+  return map;
+})();
+
+const requiredRoleFor = (path: string, fallback?: AppRole): AppRole | undefined =>
+  roleByPath[path] ?? fallback;
+
+interface MoreMenuItem {
+  id: string;
+  label: string;
+  requiredRole?: AppRole;
+  icon: React.ElementType;
+  path: string;
+  category: string;
+}
+
+const moreMenuItems: MoreMenuItem[] = [
+  // Operações
+  { id: 'incidents', label: 'Incidentes', icon: Shield, path: '/incidents', category: 'Operações', requiredRole: 'operator' },
+  { id: 'evaluations', label: 'Avaliações', icon: Users, path: '/evaluations', category: 'Operações', requiredRole: 'operator' },
+  { id: 'risk-rules', label: 'Regras de Risco', icon: Shield, path: '/risk-rules', category: 'Operações', requiredRole: 'manager' },
+  
+  // Analytics
+  { id: 'metrics', label: 'Métricas', icon: LayoutDashboard, path: '/metrics', category: 'Analytics' },
+  { id: 'delivery-metrics', label: 'Métricas Entregas', icon: Package, path: '/delivery-metrics', category: 'Analytics' },
+  { id: 'sla', label: 'Dashboard SLA', icon: LayoutDashboard, path: '/sla', category: 'Analytics' },
+  { id: 'heatmap', label: 'Mapa de Calor', icon: Map, path: '/heatmap', category: 'Analytics' },
+  { id: 'reports', label: 'Relatórios', icon: Package, path: '/reports', category: 'Analytics' },
+  
+  // Configurações
+  { id: 'alert-config', label: 'Config. Alertas', icon: Bell, path: '/alert-configurations', category: 'Sistema', requiredRole: 'manager' },
+  { id: 'webhooks', label: 'Webhooks', icon: Package, path: '/webhooks', category: 'Sistema', requiredRole: 'manager' },
+  { id: 'settings', label: 'Configurações', icon: LayoutDashboard, path: '/settings', category: 'Sistema' },
+];
 
 export function MobileBottomNav() {
   const location = useLocation();
@@ -86,10 +133,10 @@ export function MobileBottomNav() {
     // Sem "Aprovações" no meio, os botões ficam melhor distribuídos.
     .map((item) => ({ ...item, requiredRole: item.requiredRole }));
   
-  // Item 619/620: mesma regra dos menus laterais. `startsWith` acendia a aba
-  // errada (/cache-status acendia Configuracoes, /orders/fila acendia Pedidos
-  // mesmo quando a rota pertencia a outra secao).
-  const isActive = (path: string) => rotaAtiva(path, location.pathname);
+  const isActive = (path: string) => {
+    if (path === '/') return location.pathname === '/';
+    return location.pathname.startsWith(path);
+  };
 
   const handleNavigation = useCallback((path: string) => {
     if (path === '#more') {
@@ -203,8 +250,34 @@ export function MobileBottomNav() {
           </DrawerHeader>
           
           <div className="overflow-y-auto px-4 py-4 space-y-6">
-            {/* Item 138: os atalhos fixos de Motoristas/Mapa sairam — agora o
-                menu derivado ja traz as duas telas (com papel e icone da fonte). */}
+            {/* Quick actions */}
+            <div className="flex gap-2">
+              {can('operator') && (
+                <Button
+                  variant="outline"
+                  className="flex-1 h-12"
+                  onClick={() => {
+                    setMoreOpen(false);
+                    navigate('/drivers');
+                  }}
+                >
+                  <Users className="h-4 w-4 mr-2" />
+                  Motoristas
+                </Button>
+              )}
+              <Button
+                variant="outline"
+                className="flex-1 h-12"
+                onClick={() => {
+                  setMoreOpen(false);
+                  navigate('/map');
+                }}
+              >
+                <Map className="h-4 w-4 mr-2" />
+                Mapa ao Vivo
+              </Button>
+            </div>
+            
             {/* Grouped menu items */}
             {Object.entries(groupedMenuItems).map(([category, items]) => (
               <div key={category}>

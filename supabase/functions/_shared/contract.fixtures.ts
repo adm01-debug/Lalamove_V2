@@ -257,7 +257,7 @@ export const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
     field: "orderId",
   },
   "lalamove-uapi": {
-    payload: { action: "download-receipt", order_uuid: "" },
+    payload: { action: "order-detail", order_uuid: "" },
     field: "order_uuid",
   },
   "send-manual-message": {

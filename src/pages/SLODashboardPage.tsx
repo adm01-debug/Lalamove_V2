@@ -9,7 +9,6 @@ import {
   AreaChart, Area, LineChart, Line, XAxis, YAxis, Tooltip as RTooltip,
   ResponsiveContainer, CartesianGrid,
 } from 'recharts';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
@@ -142,10 +141,13 @@ export default function SLODashboardPage() {
       {/* Header */}
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <PageHeader
-            titulo="Dashboard de SLO"
-            descricao="Objetivos de nível de serviço — disponibilidade, latência e taxa de falhas do sistema de entregas."
-          />
+          <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
+            <Gauge className="w-6 h-6 text-primary" />
+            Dashboard de SLO
+          </h1>
+          <p className="text-sm text-muted-foreground mt-1">
+            Objetivos de nível de serviço — disponibilidade, latência e taxa de falhas do sistema de entregas.
+          </p>
         </div>
         <div className="flex items-center gap-2">
           <Select value={window} onValueChange={(v) => setWindow(v as SLOWindow)}>

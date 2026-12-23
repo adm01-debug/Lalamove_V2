@@ -463,7 +463,7 @@
       "tipo": "valor-vazio",
       "campo": "order_uuid",
       "payload": {
-        "action": "download-receipt",
+        "action": "order-detail",
         "order_uuid": ""
       }
     },

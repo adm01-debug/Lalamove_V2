@@ -5,8 +5,8 @@
     "rotas": 57,
     "rotas_protegidas": 46,
     "rotas_com_mfa": 17,
-    "itens_de_menu": 46,
-    "hooks_distintos": 219,
+    "itens_de_menu": 47,
+    "hooks_distintos": 220,
     "problemas": 0
   },
   "rotas": [
@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 59,
+      "arquivos_lidos": 58,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -129,6 +129,8 @@
       ],
       "rpcs": [
         "acknowledge_alert",
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "classificar_motorista_da_fila",
         "get_user_permissions",
         "upsert_runtime_error"
@@ -165,7 +167,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useAlertConfigurations",
@@ -225,7 +227,7 @@
         "papel_efetivo": "operator",
         "badge": "alerts"
       },
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -548,6 +550,8 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "driver_stats_manager",
         "get_user_permissions",
         "refresh_cache_view",
@@ -601,7 +605,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 13,
       "hooks": [
         {
           "nome": "useContacts",
@@ -796,6 +800,8 @@
         "evaluate-driver"
       ],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
@@ -858,6 +864,8 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
@@ -1176,6 +1184,8 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
@@ -1259,7 +1269,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1316,6 +1326,8 @@
         "lalamove-uapi"
       ],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
@@ -1346,7 +1358,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 4,
       "hooks": [
         {
           "nome": "useLalamoveQuota",
@@ -1380,7 +1392,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 38,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useEffectiveMapProvider",
@@ -1445,12 +1457,10 @@
         "simulate-driver-movement"
       ],
       "rpcs": [
-        "add_job",
         "upsert_runtime_error"
       ],
       "tabelas": [
         "active_tracking",
-        "alerts",
         "feature_flags",
         "geo_settings",
         "map_settings_overrides",
@@ -1467,7 +1477,16 @@
       "papel": null,
       "requer_mfa": false,
       "redireciona": "/live-map",
-      "menu": null,
+      "menu": {
+        "id": "map",
+        "rotulo": "Mapa ao Vivo",
+        "categoria": "operations",
+        "categoria_rotulo": "Operações",
+        "papel": null,
+        "papel_categoria": null,
+        "papel_efetivo": null,
+        "badge": null
+      },
       "arquivos_lidos": 0,
       "hooks": [],
       "buckets": [],
@@ -1723,7 +1742,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 48,
+      "arquivos_lidos": 47,
       "hooks": [
         {
           "nome": "useDirtyTracker",
@@ -1909,6 +1928,8 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
@@ -1998,7 +2019,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useAchievementsSystem",
@@ -2028,6 +2049,8 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
@@ -2085,6 +2108,8 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
@@ -2159,7 +2184,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 33,
+      "arquivos_lidos": 32,
       "hooks": [
         {
           "nome": "useAdvancedReports",
@@ -2442,12 +2467,12 @@
         "rotulo": "Configurações",
         "categoria": "system",
         "categoria_rotulo": "Sistema",
-        "papel": "manager",
+        "papel": null,
         "papel_categoria": "manager",
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 19,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useAlertSettings",
@@ -2655,6 +2680,8 @@
         "geo-gateway"
       ],
       "rpcs": [
+        "admin_assign_user_role",
+        "admin_revoke_user_role",
         "geo_budget_status",
         "get_user_permissions",
         "upsert_runtime_error"
@@ -2832,7 +2859,7 @@
           "arquivo": "src/hooks/useUAPI.ts"
         },
         {
-          "nome": "useWallet",
+          "nome": "useWalletBalance",
           "arquivo": "src/hooks/useLalamove.ts"
         }
       ],
@@ -2912,7 +2939,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useSLOMetrics",
@@ -4506,7 +4533,12 @@
       "arquivo": "src/hooks/useLalamove.ts",
       "rotas": [
         "/",
-        "/settings/lalamove",
+        "/settings/lalamove"
+      ]
+    },
+    "useWalletBalance": {
+      "arquivo": "src/hooks/useLalamove.ts",
+      "rotas": [
         "/settings/uapi"
       ]
     },

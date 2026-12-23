@@ -45,7 +45,7 @@ export const menuCategories: MenuCategory[] = [
     items: [
       { id: 'approvals', path: '/approvals', label: 'Aprovações', icon: Shield, badgeType: 'approvals', requiredRole: 'manager' },
       { id: 'incidents', path: '/incidents', label: 'Incidentes', icon: AlertTriangle, badgeType: 'incidents', requiredRole: 'operator' },
-      // `/map` so redireciona para `/live-map` (App.tsx); o menu tem uma entrada so.
+      { id: 'map', path: '/map', label: 'Mapa ao Vivo', icon: Map },
       { id: 'live-map', path: '/live-map', label: 'Mapa ao Vivo', icon: Map },
       { id: 'evaluations', path: '/evaluations', label: 'Avaliações', icon: ClipboardCheck, requiredRole: 'operator' },
     ]
@@ -107,7 +107,7 @@ export const menuCategories: MenuCategory[] = [
       { id: 'performance', path: '/performance', label: 'Performance', icon: Gauge, requiredRole: 'manager' },
       { id: 'slo', path: '/slo', label: 'Dashboard SLO', icon: Activity, requiredRole: 'manager' },
       { id: 'telemetria', path: '/telemetria', label: 'Telemetria BD', icon: Activity, requiredRole: 'admin' },
-      { id: 'settings', path: '/settings', label: 'Configurações', icon: Settings, requiredRole: 'manager' },
+      { id: 'settings', path: '/settings', label: 'Configurações', icon: Settings },
     ]
   },
   {

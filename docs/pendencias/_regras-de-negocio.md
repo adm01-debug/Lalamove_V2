@@ -5,7 +5,7 @@
 ## Papéis e MFA
 - Roles: admin > manager > operator > viewer (numérico em src/components/auth/ProtectedRoute.tsx: viewer 1 < operator 2 < manager 3 < admin 4). requiredRole="operator" libera operator+manager+admin.
 - Toda rota nova: requiredRole explícito em src/App.tsx + entrada em src/components/layout/sidebar-config.ts — senão a tela não é acessível no menu.
-- requireMFA obrigatório em 17 rotas (lista viva e forma de contar em docs/agentes/regras-dominio.md:15-22: /security, /roles, /permissions, /ip-whitelist, /rate-limiting, /geo-blocking, /password-reset-approvals, /telemetria, /risk-rules, /webhooks, /bitrix24, /settings/uapi, /settings/lalamove, /settings/maps, /settings/messaging, /external-data, /lalamove-quota). Quem mexe em segredo/webhook/integração passa por MFA.
+- requireMFA obrigatório em 6 rotas (risk-rules, webhooks, bitrix24, settings/uapi, settings/lalamove, external-data). Quem mexe em segredo/webhook/integração passa por MFA.
 - Autorização de dado é RLS, não front (docs/adr/001-rls-first-architecture.md).
 
 ## Score de risco do motorista

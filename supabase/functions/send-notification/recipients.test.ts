@@ -5,6 +5,7 @@
  */
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
+  firstByRole,
   normalizeRecipients,
   recipientKey,
   unionRecipients,
@@ -64,3 +65,11 @@ Deno.test("chave ignora caixa e espaço nas pontas do destino", () => {
   assertEquals(recipientKey("Email", " Ops@X.com "), "Email:ops@x.com");
 });
 
+Deno.test("primeiro por papel alimenta o template", () => {
+  const list: NotificationRecipient[] = [
+    { channel: "whatsapp", to: "1", role: "pickup_contact", name: "Fornecedor" },
+    { channel: "whatsapp", to: "2", role: "delivery_contact", name: "Cliente" },
+  ];
+  assertEquals(firstByRole(list, "delivery_contact")?.name, "Cliente");
+  assertEquals(firstByRole(list, "internal"), undefined);
+});
