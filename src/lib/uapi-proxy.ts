@@ -74,9 +74,35 @@ function proxyFetch<T = unknown>(
   return callLalamoveGateway<UAPIResponse<T>>({ target: 'uapi', action, params, method: 'GET' });
 }
 
+function proxyPost<T = unknown>(
+  method: string,
+  args: unknown = {},
+  extraParams: Record<string, string> = {},
+): Promise<UAPIResponse<T>> {
+  return callLalamoveGateway<UAPIResponse<T>>({
+    target: 'uapi',
+    action: 'call',
+    params: { method },
+    body: { args, extra_params: extraParams },
+    method: 'POST',
+  });
+}
+
 export const uapi = {
   getStatus: () => callLalamoveGateway<UAPISessionStatus>({ target: 'uapi', action: 'status', method: 'GET' }),
+  testConnection: () => proxyFetch('test'),
   getUserInfo: () => proxyFetch<UAPIUserData>('user'),
+  getWalletBalance: () => proxyFetch<UAPIUserData>('wallet'),
+  getOrders: (page = 1, size = 10, lastId = '') =>
+    proxyFetch('orders', {
+      page: String(page),
+      size: String(size),
+      ...(lastId ? { last_id: lastId } : {}),
+    }),
+  getVehicles: () => proxyFetch('vehicles'),
+  getServiceAreas: () => proxyFetch('service_areas'),
+  call: <T = unknown>(method: string, args?: unknown, extraParams?: Record<string, string>) =>
+    proxyPost<T>(method, args, extraParams),
   updateToken: (accessToken: string, refreshToken: string) =>
     setUapiSessionToken(accessToken, refreshToken),
 };

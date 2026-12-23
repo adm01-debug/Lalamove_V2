@@ -28,3 +28,10 @@ export function comPrazo(fetchFn: typeof fetch, timeoutMs: number): typeof fetch
     return fetchFn(input, { ...init, signal });
   }) as typeof fetch;
 }
+
+/** Diferencia prazo estourado de erro de rede — a mensagem vai para o log e para o 502. */
+export function ehTimeout(err: unknown): boolean {
+  return err instanceof DOMException
+    ? err.name === "TimeoutError" || err.name === "AbortError"
+    : Boolean((err as { name?: string } | null)?.name?.match(/Timeout|Abort/));
+}

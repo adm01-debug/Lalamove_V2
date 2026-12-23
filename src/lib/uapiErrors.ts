@@ -60,20 +60,6 @@ export const UAPI_ERROR_MAP: Readonly<Record<number, UapiErrorInfo>> = Object.fr
     hint: 'Cupons são vinculados a cidade, serviço e faixa de valor.',
   },
 
-  // ── Pesquisa de satisfação (survey) ──────────────────────────────────────
-  // A UAPI devolve estes dois códigos quando o motorista recusa a pesquisa
-  // (WONT_SHOW) ou pediu para não receber mais (NEVER_SHOW). É informativo,
-  // não erro de operação: o fluxo de pedido já terminou com sucesso.
-  40125: {
-    code: 40125,
-    message: 'Motorista optou por não exibir a pesquisa de satisfação.',
-    hint: 'O pedido segue normalmente — a avaliação pode ser feita depois pelo app.',
-  },
-  40126: {
-    code: 40126,
-    message: 'Motorista pediu para não receber mais pesquisas de satisfação.',
-  },
-
   // ── Pedido ───────────────────────────────────────────────────────────────
   20001: { code: 20001, message: 'Pedido não encontrado na Lalamove.' },
   20002: {
@@ -108,6 +94,11 @@ export function resolveUapiError(ret: number, rawMessage?: string | null): UapiE
       ? `Erro Lalamove (${ret}): ${rawMessage.trim()}`
       : `Erro Lalamove não catalogado (código ${ret}).`,
   };
+}
+
+/** `true` quando o erro indica falha de autenticação e deve gerar alerta. */
+export function isUapiAuthFailure(ret: number): boolean {
+  return UAPI_ERROR_MAP[ret]?.critical === true;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

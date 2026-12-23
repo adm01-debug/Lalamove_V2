@@ -885,7 +885,7 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 | Script | Descrição |
 |--------|-----------|
 | `scripts/backup.sh` | Backup do sistema |
-| ~~`scripts/deploy.sh`~~ | Removido em 18/12/2026 — o deploy e por merge na main (CI + Vercel + `deploy-edges.yml`) |
+| `scripts/deploy.sh` | Deploy automatizado |
 | `scripts/health-check.sh` | Verificação de saúde |
 | `scripts/pre-commit-secrets.sh` | Verificação de secrets no commit |
 | `.github/workflows/ci.yml` | Pipeline de CI |

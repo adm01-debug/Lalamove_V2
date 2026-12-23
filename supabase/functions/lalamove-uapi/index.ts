@@ -414,6 +414,12 @@ async function listOrders(
   });
 }
 
+// Get order detail
+
+// Get order status
+
+// Search orders
+
 // Get wallet balance
 async function getWalletBalance(token: string) {
   return uapiRequest('wallet_balance', token, { city_id: parseInt(CITY_ID) });
@@ -458,6 +464,28 @@ async function manageBlockedDriver(token: string, driverFid: string, action: 'bl
   return uapiRequest(method, token, { driver_fid: driverFid });
 }
 
+// Rate driver
+async function rateDriver(
+  token: string,
+  args: { order_uuid: string; driver_fid: string; rating: number; comment_ids?: number[]; custom_comment?: string }
+) {
+  return uapiRequest('user_rating', token, {
+    order_uuid: args.order_uuid,
+    driver_fid: args.driver_fid,
+    rating: args.rating,
+    comment_ids: args.comment_ids || [],
+    custom_comment: args.custom_comment || '',
+    op_to_driver: 0,
+    msg: '',
+  });
+}
+
+// Get user info
+
+// Get corporate info
+
+// Get city info with vehicles and pricing
+
 // Download receipt
 async function downloadReceipt(token: string, orderUuid: string) {
   return uapiRequest('download_pdf_receipt', token, {
@@ -482,6 +510,12 @@ async function getCoupons(
 async function exchangeCoupon(token: string, code: string) {
   return uapiRequest('coupon_exchange_web', token, { exchange_code: code });
 }
+
+// Get last order
+
+// Cancel order (UAPI)
+
+// Get cancellation eligibility
 
 // Bulk import: percorre todas as páginas da UAPI e grava em lalamove_orders.
 //
@@ -718,7 +752,7 @@ serve(async (req) => {
       // Qualquer perfil autenticado pode saber SE existe sessão ativa (o card do
       // painel é para a operação toda). Os metadados da credencial — token
       // mascarado, user_fid, cidade, datas — só para admin, que é quem acessa
-      // /settings/uapi. Antes a resposta completa vazava para
+      // /settings/uapi e o `token-status`. Antes a resposta completa vazava para
       // viewer/operator.
       const adminCheck = await requireRole(req, ['admin'], corsFor(req));
       const isAdmin = !adminCheck.error;
@@ -826,6 +860,30 @@ serve(async (req) => {
       );
     }
 
+    // Special action: token status — protegido por admin para não expor metadados do token
+    if (action === 'token-status') {
+      const adminCheck = await requireRole(req, ['admin'], corsFor(req));
+      if (adminCheck.error) return adminCheck.error;
+      const { data: session } = await supabase.rpc('get_active_uapi_token');
+      if (!session || session.length === 0) {
+        return new Response(
+          JSON.stringify({ hasToken: false, message: 'No active UAPI session. Use set-token action first.' }),
+          { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+        );
+      }
+      const s = session[0];
+      return new Response(
+        JSON.stringify({
+          hasToken: true,
+          userFid: s.user_fid,
+          tokenAgeHours: parseFloat(parseFloat(s.token_age_hours).toFixed(1)),
+          needsRefresh: s.needs_refresh,
+          maxAgeHours: 24,
+        }),
+        { status: 200, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
+      );
+    }
+
     // As chaves da API v3 são secrets do projeto, lidos no cold start de
     // `lalamove-api`: nenhuma escrita em banco as usaria. A tela só mostra se
     // estão configuradas; a troca é feita nos secrets do projeto.
@@ -851,7 +909,7 @@ serve(async (req) => {
         JSON.stringify({ 
           error: 'No active UAPI session',
           message: 'Configure a UAPI session token first using action: set-token',
-          actions: ['set-token'],
+          actions: ['set-token', 'token-status'],
         }),
         { status: 401, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
       );
@@ -1049,7 +1107,7 @@ serve(async (req) => {
           JSON.stringify({
             error: 'Invalid action',
             availableActions: [
-              'set-token', 'refresh-token', 'v3-keys-status',
+              'set-token', 'token-status', 'refresh-token', 'v3-keys-status',
               'list-orders', 'wallet-balance', 'wallet-transactions',
               'fleet-favorites', 'fleet-blocked', 'favorite-driver', 'block-driver',
               'rate-driver',

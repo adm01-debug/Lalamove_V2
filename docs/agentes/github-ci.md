@@ -65,7 +65,7 @@ Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 |---|---|---|
 | `ci.yml` | `CI/CD` | `push` em `main`/`develop`, `pull_request` para `main` |
 | `deploy-edges.yml` | `Deploy Edge Functions` | `push` em `main` quando muda `supabase/functions/**` + `workflow_dispatch` |
-| `contexto.yml` | `Contexto para agentes de IA (diário)` | `push` em `main` (paths de contexto), `schedule` e `workflow_dispatch` |
+| `contexto.yml` | `Contexto para agentes de IA (10 min)` | `push` em `main` (paths de contexto), `schedule` e `workflow_dispatch` |
 | `inventario-estado-semanal.yml` | `Inventário do estado real (semanal)` | `schedule` + `workflow_dispatch` (abre PR com `inventario/estado/*.json`) |
 | `apply-migrations.yml` | `Apply Migrations (manual)` | só `workflow_dispatch` (inputs: `files`) |
 | `migrations-pendentes.yml` | `Migrations pendentes (aviso no merge)` | `push` em `main` + `workflow_dispatch` — compara `supabase/migrations/` com o ledger de produção e abre PR com o `migrations-ledger.txt`; **não aplica DDL** |

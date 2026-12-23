@@ -74,6 +74,14 @@ export function unionRecipients(...lists: NotificationRecipient[][]): Notificati
   return out;
 }
 
+/** Primeiro destinatário de um papel — alimenta `{{pickup_contact_name}}` etc. */
+export function firstByRole(
+  list: NotificationRecipient[],
+  role: RecipientRole,
+): NotificationRecipient | undefined {
+  return list.find((r) => r.role === role);
+}
+
 /**
  * Zapp Web V2 (regra do dono, 14/12/2026): mensagem para a equipe da Promo sai
  * no grupo de trabalho. O destino de grupo é JID (`<digitos>@g.us`), não

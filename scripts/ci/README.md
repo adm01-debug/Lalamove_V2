@@ -17,10 +17,9 @@ node --test scripts/ci/*.unit.mjs        # testes dos próprios guardas
 > `lint-ratchet`, `typecheck-ratchet`, `implicit-any-ratchet`, `a11y-button-name-ratchet`,
 > `check-i18n-parity` e `bundle-budget` no job `guards-qualidade`; `workflow-invariants`,
 > `check-workflow-pins`, `check-workflow-pins-resolvem`, `gerar-matriz-edge-tabela --check`
-> e `github-settings-guard` (com `GITHUB_TOKEN`) no job `guards-perimetro`; `node --test
-> scripts/ci/*.unit.mjs` (os testes destes guardas) e `check-test-inventory` no job
-> `guard-agents-md`. O que ainda **não** roda em workflow nenhum está em
-> [Pendências de ligação](#pendências-de-ligação).
+> e `github-settings-guard` (com `GITHUB_TOKEN`) no job `guards-perimetro`. Os demais continuam
+> só em teste unitário — os comandos para ligar cada um estão na coluna "como rodar" e o passo
+> que falta está em [Pendências de ligação](#pendências-de-ligação).
 
 ---
 
@@ -47,22 +46,31 @@ node --test scripts/ci/*.unit.mjs        # testes dos próprios guardas
 
 ### Pendências de ligação
 
-Estado real (conferido no `ci.yml` desta branch, 2026-12-18). O que **não** roda em lugar
-nenhum hoje:
+Nenhum passo foi acrescentado ao `ci.yml` (PR #81 aberta no arquivo). Para ligar o grupo 1
+num workflow, estes são os comandos:
 
-| Guarda | Por que ainda não roda | Como ligar |
-|---|---|---|
-| `render-workflow-docs.mjs --check` | O `ci.yml` já carrega o bloco `# docs:` em cada workflow, mas nenhum passo compara o render com `docs/ci/README.md`, então o bloco pode envelhecer calado. | `run: node scripts/ci/render-workflow-docs.mjs --check` no `guard-agents-md` (depois de gerar o `docs/ci/README.md` na mesma PR) |
+```yaml
+- run: node --test scripts/ci/*.unit.mjs
+- run: node scripts/ci/workflow-invariants.mjs
+- run: node scripts/ci/check-workflow-pins.mjs
+- run: node scripts/ci/check-workflow-pins-resolvem.mjs
+- run: node scripts/ci/check-test-inventory.mjs
+- run: node scripts/ci/check-quarantine.mjs
+- run: node scripts/ci/render-workflow-docs.mjs --check
+- run: node scripts/ci/gerar-matriz-edge-tabela.mjs --check
+```
 
-O que já está ligado (não "falta ligar"): `node --test scripts/ci/*.unit.mjs`,
-`check-test-inventory`, `check-quarantine`, `workflow-invariants`, `check-workflow-pins`,
-`check-workflow-pins-resolvem`, `gerar-matriz-edge-tabela --check` e
-`redigir-relatorio` (passo "Redigir segredos do relatorio do Playwright", antes do
-`upload-artifact`, em `ci.yml` e em `e2e-autenticado.yml`).
+E, no job `e2e`, antes do `upload-artifact`:
 
-A quarentena tem efeito de verdade: `playwright.config.ts:20` usa
-`testIgnore: specsEmQuarentena(quarentena)`, então o spec em quarentena não roda e
-`check-quarantine.mjs` derruba o CI quando o prazo vence.
+```yaml
+- name: Redigir segredos do relatório
+  if: ${{ !cancelled() }}
+  run: node scripts/ci/redigir-relatorio.mjs playwright-report --segredo-env=VITE_SUPABASE_PUBLISHABLE_KEY
+```
+
+Para a quarentena ter efeito de verdade, o `playwright.config.ts` precisa ignorar os specs
+declarados (`testIgnore: specsEmQuarentena(quarentena)` — ver `check-quarantine.mjs`). Hoje
+não ignora: o guarda valida a lista, mas o Playwright ainda roda os specs.
 
 ### Limitações conhecidas
 
@@ -83,8 +91,8 @@ A quarentena tem efeito de verdade: `playwright.config.ts:20` usa
 
 | Script do Zapp | Motivo |
 |---|---|
-| `reuso-arvore.mjs` | Dispensa a CI do push quando a árvore já foi aprovada na PR. Só funciona com branch protection `strict=true` + squash — **premissa vencida (item 829, 2026-12-17):** a `main` deste repo hoje tem branch protection com 10 required checks (ver `docs/agentes/github-ci.md`), então a árvore pode coincidir de fato. O script continua fora da CI porque precisa de um job próprio dentro do `ci.yml`; sem `strict=true` na branch protection o ganho é zero. |
-| `fila-merge` com `github-settings-baseline.json` | Portado, mas **sem** o baseline: a `main` tem branch protection com 10 required checks (medido pela API em 2026-12-18), mas o baseline do Zapp não tem equivalente aqui. A regra "check vermelho segura a PR" passou a valer para todos os checks do rollup (fail-closed). |
+| `reuso-arvore.mjs` | Dispensa a CI do push quando a árvore já foi aprovada na PR. Só funciona com branch protection `strict=true` + squash — **premissa vencida (item 829, 2026-12-17):** a `main` deste repo hoje tem branch protection com 10 required checks (ver `docs/agentes/github-ci.md`), então a árvore pode coincidir de fato. O script continua fora da CI por outro motivo: ele precisa de um job dentro do `ci.yml`. Além disso precisaria de um job dentro do `ci.yml`, que está bloqueado. Zero benefício hoje. |
+| `fila-merge` com `github-settings-baseline.json` | Portado, mas **sem** o baseline: não existe `required_status_checks` aqui. A regra "check vermelho segura a PR" passou a valer para todos os checks do rollup (fail-closed). |
 | `check-audit-pdf-determinism.mjs` | Verifica que `generate_audit_pdf.ts` gera PDF byte-idêntico em 3 fusos. Este repo não tem gerador de PDF — `docs/audit_report.pdf` é arquivo estático commitado. Sem o gerador, o guarda não tem o que rodar. |
 | `check-claude-md-integrity.mjs` | Já existe equivalente: `scripts/ci/check-agents-md-integrity.mjs`. |
 | `commit-msg-lint.mjs` | Já existe neste repo. |

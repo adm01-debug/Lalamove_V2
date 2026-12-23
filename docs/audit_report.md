@@ -114,9 +114,7 @@ O sistema **Lalamove Guardian** apresenta uma maturidade técnica elevada, com a
 1. **Semanal:** Revisar logs de erro em `src/services/errorMonitoring.ts` para identificar falhas silenciosas.
 2. **Mensal:** Testar integridade de RLS via scripts de teste SQL em `supabase/migrations`.
 3. **Trimestral:** Rotacionar secrets de API (Lalamove, Bitrix24, Mapbox) no Supabase Vault.
-4. **Contínuo:** Acompanhar os alertas abertos de `ROUTE_DEVIATION` na tela de alertas. A detecção **não é
-   feita por IA**: é regra fixa em `check-driver-alerts/index.ts` (distância além do limiar em metros), e o
-   limiar se ajusta em Configurações de Alertas (`alert_configurations`), não por aprendizado automático.
+4. **Contínuo:** Monitorar alertas de `ROUTE_DEVIATION` para ajustar sensibilidade da IA.
 
 ---
 

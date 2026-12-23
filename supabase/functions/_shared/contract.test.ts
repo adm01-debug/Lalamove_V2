@@ -723,7 +723,7 @@ Deno.test("[lalamove-uapi] ids da UAPI aceitam string e número", () => {
   for (const orderUuid of ["abc-123", 987654321]) {
     const result = validateContract(
       getSchema("lalamove-uapi", "v1"),
-      { action: "download-receipt", order_uuid: orderUuid },
+      { action: "order-detail", order_uuid: orderUuid },
       "v1",
     );
     assert(result.ok, `order_uuid=${orderUuid}: ${JSON.stringify(result)}`);

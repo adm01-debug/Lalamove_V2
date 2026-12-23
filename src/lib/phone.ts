@@ -10,7 +10,6 @@
  * canônica para o telefone quando válido.
  */
 
-import { toHelloChamadaUrl } from '@/lib/helloWeb';
 import { toZappConversaUrl } from '@/lib/zappWeb';
 
 export type PhoneValidationResult =
@@ -148,21 +147,4 @@ export function toConversaUrl(phone: string, message?: string): string | null {
   // continua exigindo celular.
   if (!normalized.valid || !normalized.isMobile) return null;
   return toZappConversaUrl(normalized.e164, { texto: message ?? null });
-}
-
-/**
- * Monta a URL que abre a central de chamadas do Hello V3 com o número
- * preenchido. Diferente de `toConversaUrl`, aceita TELEFONE FIXO: dá para ligar
- * para um fixo, só não dá para mandar WhatsApp.
- *
- * Retorna `null` quando o número não é um telefone brasileiro válido — quem
- * chama deixa de oferecer o botão em vez de abrir link quebrado.
- */
-export function toChamadaUrl(
-  phone: string | null | undefined,
-  opcoes: { ref?: string | null; nome?: string | null } = {},
-): string | null {
-  const normalized = validateBrazilianPhone(phone ?? '');
-  if (!normalized.valid || !normalized.e164) return null;
-  return toHelloChamadaUrl(normalized.e164, opcoes);
 }

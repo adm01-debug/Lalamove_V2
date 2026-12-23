@@ -58,6 +58,19 @@ export function interpolatePosition(
   };
 }
 
+/** Distancia (m) entre dois pontos por haversine — espelha o calculo do backend. */
+export function haversineM(a: LatLngLiteral, b: LatLngLiteral): number {
+  const R = 6_371_000;
+  const toRad = (v: number) => (v * Math.PI) / 180;
+  const dLat = toRad(b.lat - a.lat);
+  const dLng = toRad(b.lng - a.lng);
+  const lat1 = toRad(a.lat);
+  const lat2 = toRad(b.lat);
+  const h =
+    Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
 /**
  * Badge do HUD. Usa `distance_to_next_stop_m` (escrito pelo trigger
  * `geo_evaluate_tracking`) e cai no `eta_minutes` quando a distancia ainda nao

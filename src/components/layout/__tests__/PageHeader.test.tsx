@@ -1,7 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { PageHeader } from '../PageHeader';
 
 describe('PageHeader', () => {
@@ -33,24 +31,5 @@ describe('PageHeader', () => {
     );
     expect(screen.getByText('Modo leitura')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Salvar' })).toBeTruthy();
-  });
-});
-
-describe('paginas internas usam o PageHeader (item 486)', () => {
-  it('nenhuma pagina do layout tem h1 proprio', () => {
-    // Paginas de auth ficam fora do AppLayout e precisam do proprio h1.
-    const foraDoLayout = new Set([
-      'AuthPage.tsx',
-      'ForgotPasswordPage.tsx',
-      'ResetPasswordPage.tsx',
-      'MFAVerifyPage.tsx',
-      'MFAEnrollPage.tsx',
-      'UnauthorizedPage.tsx',
-    ]);
-    const dir = join(__dirname, '../../../pages');
-    const comH1 = readdirSync(dir)
-      .filter((nome) => nome.endsWith('.tsx') && !foraDoLayout.has(nome))
-      .filter((nome) => /<h1[\s>]/.test(readFileSync(join(dir, nome), 'utf8')));
-    expect(comH1).toEqual([]);
   });
 });

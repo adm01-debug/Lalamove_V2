@@ -19,13 +19,13 @@ O coletor foi portado do Zapp Web V2 e a suíte offline (109 testes, conexão si
 
 ## Onde está o resultado
 
-O job `banco` de `.github/workflows/contexto.yml` roda 1×/dia no cron (06:03 UTC; ver `contexto.yml`) e publica em
+O job `banco` de `.github/workflows/contexto.yml` roda a cada 10 min e publica em
 `docs/contexto/supabase/` da branch **`contexto`** (junto com `codigo/` e `regras/`; índice em
 `docs/contexto/00-INDEX.md`). Só há commit quando algo mudou.
 
-A publicação não vai para a `main` de propósito: a `main` tem branch protection (10 required checks), e
-um commit nela dispararia o `ci.yml` inteiro e um deploy da Vercel (projeto `lalamove-v2`) a cada
-coleta.
+A publicação não vai para a `main` de propósito: a `main` deste repo não tem branch protection, mas um
+commit a cada 10 min nela dispararia o `ci.yml` inteiro e um deploy da Vercel (projeto `lalamove-v2`) a
+cada coleta.
 
 Como ler, sem trocar de branch:
 
@@ -156,9 +156,8 @@ Monte a `SUPABASE_DB_URL` com esse usuário.
 
 ## Custo
 
-O cron diário (06:03 UTC) ⇒ **1 run/dia** do workflow. Antes era 1 a cada 10 min (~144 runs/dia);
-a decisão do dono está em "Custo" no `.github/workflows/contexto.yml` e no README de
-`scripts/regras_negocio/`.
+O cron de 10 min ⇒ **~144 runs/dia** do workflow. Decisão do dono: ver "Custo" em
+`.github/workflows/contexto.yml` e no README de `scripts/regras_negocio/`.
 
 ## Rodar localmente
 

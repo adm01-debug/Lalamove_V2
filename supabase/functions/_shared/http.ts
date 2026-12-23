@@ -78,3 +78,19 @@ export async function postRaw(
     clearTimeout(timer);
   }
 }
+
+/** GET com prazo, para os provedores consultados por URL. */
+export async function getComPrazo(
+  url: string,
+  init: { headers?: Record<string, string> },
+  timeoutMs: number,
+  doFetch: typeof fetch,
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await doFetch(url, { method: "GET", headers: init.headers, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}

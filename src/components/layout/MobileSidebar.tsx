@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, matchPath } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { Truck, ChevronDown, Sparkles } from 'lucide-react';
 import { BounceBadge } from '@/components/ui/micro-interactions';
@@ -11,7 +11,7 @@ import { useState, useEffect } from 'react';
 import { BackButton } from '@/components/ui/back-button';
 import { getHighestRole } from '@/lib/roles';
 import { buildVisibleCategories, menuCategories } from '@/components/layout/sidebar-config';
-import { cadeiaDeAncestrais, rotaAtiva } from '@/routes/route-config';
+import { cadeiaDeAncestrais } from '@/routes/route-config';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useSidebarCounts } from '@/hooks/useSidebarCounts';
 import { useSidebarCountsRealtime } from '@/hooks/useRealtimeSubscriptions';
@@ -55,10 +55,12 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
     return typeof value === 'number' && value > 0 ? value : 0;
   };
 
+  const isActive = (path: string) => {
+    if (path === '/') return location.pathname === '/';
+    return matchPath({ path, end: false }, location.pathname) !== null;
+  };
   // UX-050: pais declarados (ex.: /alerts quando se esta em /alert-configurations).
   const ancestraisAtivos = new Set(cadeiaDeAncestrais(location.pathname));
-  // Item 620: a mesma regra do menu lateral e da barra inferior.
-  const isActive = (path: string) => rotaAtiva(path, location.pathname);
   const isAncestral = (path: string) => !isActive(path) && ancestraisAtivos.has(path);
 
   const toggleCategory = (categoryId: string) => {

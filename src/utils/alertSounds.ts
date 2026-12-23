@@ -178,3 +178,4 @@ export const enableAudioOnInteraction = () => {
   document.addEventListener('touchstart', enableAudio);
 };
 
+export const isAudioEnabled = () => userInteracted;

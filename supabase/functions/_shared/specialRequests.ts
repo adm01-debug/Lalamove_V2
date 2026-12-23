@@ -55,11 +55,7 @@ export const SPECIAL_REQUESTS_BY_SERVICE: Readonly<Record<string, readonly strin
   ],
 };
 
-/**
- * Chaves da matriz, na ordem do objeto. A tela e a edge precisam concordar:
- * o teste de paridade (`lalamoveSpecialRequests.parity.test.ts`) compara esta
- * lista com a do catalogo e reprova quando alguem mexe so de um lado.
- */
+/** Todas as serviceTypes do catálogo BR. */
 export const SERVICE_TYPES: readonly string[] = Object.keys(SPECIAL_REQUESTS_BY_SERVICE);
 
 export function isKnownServiceType(serviceType: string): boolean {
