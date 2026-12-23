@@ -21,6 +21,8 @@ import { OfflineIndicator, InstallPrompt } from "@/components/pwa/OfflineIndicat
 import { KeyboardShortcutsHelp } from "@/components/ui/keyboard-shortcuts-help";
 import { HintProvider } from "@/components/ui/contextual-hints";
 import { FallbackDeRota, RouteProgressBar } from "@/components/layout/RouteProgressBar";
+import { NavV2Provider } from "@/hooks/NavV2Provider";
+import { ExperimentsProvider } from "@/hooks/ExperimentsProvider";
 import { useScrollRestoration } from "@/hooks/useScrollRestoration";
 
 // Lazy loaded pages - Auth
@@ -155,7 +157,9 @@ const AppContent = () => {
     <MotionConfig reducedMotion="user">
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
+        <NavV2Provider>
         <AuthProvider>
+          <ExperimentsProvider>
           <AchievementsProvider>
             <TooltipProvider>
               <HintProvider>
@@ -247,7 +251,9 @@ const AppContent = () => {
               </HintProvider>
             </TooltipProvider>
           </AchievementsProvider>
+          </ExperimentsProvider>
         </AuthProvider>
+        </NavV2Provider>
       </QueryClientProvider>
     </ErrorBoundary>
     </MotionConfig>
