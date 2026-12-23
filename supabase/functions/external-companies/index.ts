@@ -239,6 +239,33 @@ serve(async (req) => {
         return jsonResponse({ results }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, contractVersion);
       }
 
+      // Resgate da lote edge/front (branch claude/fix-lote-edge-front-261217-2145):
+      // a tela de dados externos precisa listar as colunas reais da tabela, e a
+      // unica forma sem expor o banco era esta acao. Devolve so os nomes das
+      // colunas e ate 3 linhas de amostra.
+      case 'schema': {
+        const { table = 'companies' } = params;
+
+        if (!ALLOWED_TABLES.includes(table as AllowedTable)) {
+          return jsonResponse(
+            { error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` },
+            400,
+            { ...corsFor(req), 'Content-Type': 'application/json' },
+            contractVersion,
+          );
+        }
+
+        const { data, error } = await supabase
+          .from(EXTERNAL_TABLES[table]?.table ?? 'ext_empresas')
+          .select('*')
+          .limit(3);
+
+        if (error) throw error;
+
+        const columns = data && data.length > 0 ? Object.keys(data[0]) : [];
+        return jsonResponse({ columns, sample: data, table }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, contractVersion);
+      }
+
       case 'stats': {
         const counts: Record<string, number> = {};
         const unavailable: string[] = [];
@@ -265,7 +292,7 @@ serve(async (req) => {
       }
 
       default:
-        return jsonResponse({ error: 'Invalid action', available: ['list', 'get', 'search_address', 'stats'] }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        return jsonResponse({ error: 'Invalid action', available: ['list', 'get', 'search_address', 'schema', 'stats'] }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
   } catch (error) {
     console.error('External companies error:', error);
