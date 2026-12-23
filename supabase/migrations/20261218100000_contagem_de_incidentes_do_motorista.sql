@@ -27,7 +27,7 @@ COMMENT ON FUNCTION public.driver_incident_stats(uuid) IS
   'Existe porque contar linhas no cliente trunca em db-max-rows e subestima o risco.';
 
 -- So o service_role (edge evaluate-driver) e o proprio motorista precisam disto.
-REVOKE ALL ON FUNCTION public.driver_incident_stats(uuid) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.driver_incident_stats(uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.driver_incident_stats(uuid) TO service_role;
 
 -- Guarda de contrato: se alguem trocar o nome/assinatura, o edge quebra em
