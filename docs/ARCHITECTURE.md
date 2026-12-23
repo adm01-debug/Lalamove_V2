@@ -25,7 +25,7 @@
 - ✅ **Rastreamento GPS em tempo real**
 - ✅ **Sistema de aprovações manuais**
 - ✅ **Alertas multi-canal**
-- ✅ **Integração com CRM (Bitrix24)**
+- ✅ **Timeline interna de status e malha de eventos** (substituem a integração Bitrix24, desligada)
 - ✅ **Análise de rotas com IA**
 
 ### Stack Tecnológica
@@ -49,18 +49,18 @@ IA:        Lovable AI Gateway (Google Gemini 2.5 Flash)
 └─────────────────────────────────────────────────────────────────┘
 
 ┌─────────────┐      ┌──────────────┐      ┌─────────────────┐
-│  Lalamove   │      │   Bitrix24   │      │   Lovable AI    │
-│     API     │◄────►│     CRM      │◄────►│    (Gemini)     │
+│  Lalamove   │      │  Timeline    │      │   Lovable AI    │
+│     API     │◄────►│  Interna     │◄────►│    (Gemini)     │
 └──────┬──────┘      └──────┬───────┘      └────────┬────────┘
        │                    │                       │
-       │ Webhooks          │ OAuth2               │ API
+       │ Webhooks          │ Eventos               │ API
        │                    │                       │
        ▼                    ▼                       ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │                      EDGE FUNCTIONS (Deno)                       │
 ├─────────────────────────────────────────────────────────────────┤
 │  evaluate-driver  │  lalamove-webhook  │  route-analyzer       │
-│  send-notification│  bitrix24-sync     │  get-mapbox-token     │
+│  send-notification│  lalamove-api      │  get-mapbox-token     │
 │  check-alerts     │  simulate-movement │  test-notification    │
 └─────────────┬───────────────────────────────────────────────────┘
               │
@@ -318,7 +318,7 @@ const trustedIPs = [
 3. SMS (Twilio)
 4. WhatsApp (Twilio)
 5. Slack (Webhooks)
-6. Bitrix24 (Tasks)
+6. Zapp (grupos)
 7. n8n (Webhooks)
 
 **Lógica:**
@@ -436,9 +436,6 @@ CREATE TABLE lalamove_orders (
   -- Valores
   price_amount DECIMAL(10,2),
   price_currency TEXT DEFAULT 'BRL',
-  
-  -- Integração
-  bitrix24_deal_id TEXT,
   
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
@@ -659,26 +656,14 @@ const headers = {
 - `GET /orders/:id` - Detalhes do pedido
 - `PUT /orders/:id/cancel` - Cancelar pedido
 
-### 2. Bitrix24 CRM
+### 2. Bitrix24 CRM — desligado
 
-**Autenticação:** OAuth2
-
-**Fluxo:**
-```
-1. Usuário clica "Conectar Bitrix24"
-2. Redirect para Bitrix24 OAuth
-3. Usuário autoriza
-4. Callback com code
-5. Trocar code por access_token
-6. Salvar tokens no banco
-7. Refresh automático quando expira
-```
-
-**Integrações:**
-- Sincronização de deals (pedidos)
-- Mapeamento de stages (status)
-- Criação de atividades
-- Atualização de campos customizados
+Integração **descontinuada** (migrations `20261221153101_desliga_bitrix24.sql` e
+`20261221150000_descomissiona_bitrix24.sql`): edges `bitrix24-*`/`rotate-tokens`, crons, tabelas,
+triggers e a coluna `bitrix24_deal_id` foram removidos. O que ficou no banco são só as tabelas de
+arquivo `bitrix24_legado_arquivado` e `bitrix24_legado_tokens` (tokens revogados). Os dados que o
+CRM guardava agora vivem na timeline interna (`lalamove_status_history`), na malha de eventos e no
+Promo Champions. Nenhuma funcionalidade nova depende do Bitrix24.
 
 ### 3. Mapbox GL
 
@@ -934,7 +919,6 @@ Os registros formais ficam em [`docs/adr/`](./adr/):
 
 **1. API:**
 - HMAC-SHA256 (Lalamove)
-- OAuth2 (Bitrix24)
 - JWT (Supabase Auth)
 - Rate limiting (100 req/min)
 
