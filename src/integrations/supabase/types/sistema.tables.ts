@@ -164,6 +164,8 @@ export type sistema_t = {
           completed_at: string | null
           created_at: string
           created_by: string | null
+          dead_letter_reason: string | null
+          dead_lettered_at: string | null
           dedup_key: string | null
           error_message: string | null
           error_stack: string | null
@@ -183,6 +185,8 @@ export type sistema_t = {
           completed_at?: string | null
           created_at?: string
           created_by?: string | null
+          dead_letter_reason?: string | null
+          dead_lettered_at?: string | null
           dedup_key?: string | null
           error_message?: string | null
           error_stack?: string | null
@@ -202,6 +206,8 @@ export type sistema_t = {
           completed_at?: string | null
           created_at?: string
           created_by?: string | null
+          dead_letter_reason?: string | null
+          dead_lettered_at?: string | null
           dedup_key?: string | null
           error_message?: string | null
           error_stack?: string | null
