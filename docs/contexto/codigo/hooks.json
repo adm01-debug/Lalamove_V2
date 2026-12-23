@@ -1222,7 +1222,7 @@
    "hooks_exportados": [
     "useCommandPaletteSearch"
    ],
-   "linhas": 253,
+   "linhas": 254,
    "dominio": "hooks",
    "tabelas": [
     "alerts",

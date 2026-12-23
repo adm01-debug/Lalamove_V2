@@ -40,7 +40,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 266,
+   "linhas": 267,
    "dominio": null,
    "hooks_locais": [
     "useNavigationHistory",

@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
-   "feat(n8n): tira o Bitrix24 dos fluxos Lalamove (F00-F04) (#1676)",
-   "docs(auditoria): retrato das 45 branches vivas e o que de fato nao foi incorporado (#1681)",
-   "docs(cron): registra que a duplicata do job de passkey nao existe mais (#1689)",
-   "fix(build): remove copia duplicada do radix dialog no bundle (#1684)",
-   "chore(inventario): regenera retrato do sistema (35 edges, sem Bitrix) e sobe timeout da consulta (#1678)"
+   "fix(busca): resultados da busca rapida usam os links canonicos (#1710)",
+   "feat(ux): esqueleto por rota, barra de progresso e teste do tentar de novo (itens 480, 481, 132, 133) (#1702)",
+   "docs(design): publica auditoria de design e plano de 150 etapas (#1699)",
+   "chore(deps): bump es-toolkit from 1.47.1 to 1.54.0 (#1687)",
+   "feat(n8n): tira o Bitrix24 dos fluxos Lalamove (F00-F04) (#1676)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

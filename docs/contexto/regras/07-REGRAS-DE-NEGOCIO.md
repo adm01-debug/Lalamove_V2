@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bcc425a3b5` · branch `main` · 2026-12-23 00:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3f7dbafc91` · branch `main` · 2026-12-23 20:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1998,7 +1998,6 @@ _nenhum item encontrado_
 | `CHAVE_MENU_RECOLHIDO` | `'lalamove:menu:recolhido'` | `src/components/layout/preferencias-menu.ts` |
 | `CHAVE_MENU_PREFERENCIA_TABLET` | `'lalamove:menu:preferencia-tablet'` | `src/components/layout/preferencias-menu.ts` |
 | `CHAVE_CATEGORIAS_ABERTAS` | `'lalamove:menu:categorias-abertas'` | `src/components/layout/preferencias-menu.ts` |
-| `ATRASO_BARRA_MS` | `150` | `src/components/layout/route-progresso.ts` |
 | `HEATMAP_LAYER` | `'deliveries-heat'` | `src/components/map/GeoHeatmap.tsx` |
 | `PICKUP_HEAT_LAYER` | `'pickups-heat'` | `src/components/map/GeoHeatmap.tsx` |
 | `CLUSTER_SOURCE` | `'deliveries-clustered'` | `src/components/map/GeoHeatmap.tsx` |
@@ -2851,7 +2850,7 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
 
-## K. Testes como especificação (4416 testes em 535 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4413 testes em 535 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3148,13 +3147,13 @@ _nenhum item encontrado_
 | `src/components/ErrorBoundary.rota.test.tsx` | 5 | Etapa 175 - ErrorBoundary por rota · mostra o cartao da rota, nao a tela cheia da app · sem scope mantem o fallback de tela cheia (boundary raiz) · a rota protegida por boundary volta a renderizar quando o erro e corrigido … |
 | `src/components/RouteLoadingGuard.test.tsx` | 5 | RouteLoadingGuard (item 483) · espera 10s antes de desistir e mostra Tentar de novo e Voltar para o pai · rota que nao carrega vira cartao de erro com Voltar para o pai · navegar so mudando a query nao expira o temporizador com a tela ja montada … |
 | `src/components/import/__tests__/csvImportUtil.test.ts` | 5 | csvImportUtil · normaliza cabecalho sem acento, minusculo e com underscore · acha a coluna pelo nome normalizado, devolvendo o cabecalho original · cai para correspondencia parcial quando nao ha nome exato … |
-| `src/components/layout/RouteProgressBar.test.tsx` | 5 | FallbackDeRota + RouteProgressBar (itens 480 e 481) · mostra o esqueleto da rota e a barra enquanto carrega, e some quando o conteudo monta · RouteProgressBar - UX-101 (atraso de 150 ms e anuncio ao leitor de tela) · nao pisca em troca rapida: some antes de 150 ms sem renderizar a barra … |
 | `src/components/layout/RouteSkeleton.test.tsx` | 5 | RouteSkeleton (item 481) · %s usa esqueleto %s · tem um unico status acessivel e o corpo do esqueleto fica escondido dos leitores de tela · nao estoura o conteudo principal enquanto carrega (axe scrollable-region-focusable) … |
 | `src/components/layout/__tests__/MobileBottomNav.contraste.test.ts` | 5 | contraste AA do menu inferior mobile — tema %s (item 489) · rotulo inativo (muted-foreground sobre background) atinge 4,5:1 · rotulo ativo (primary sobre background) atinge 4,5:1 · MobileBottomNav usa os tokens comprovados (item 489) … |
 | `src/components/layout/__tests__/MobileSidebar.teclado.test.tsx` | 5 | UX-114 — teclado na gaveta mobile · seta para baixo leva do primeiro ao segundo item focável · seta para cima volta do segundo para o primeiro · End vai para o último item e Home volta para o primeiro … |
 | `src/components/layout/__tests__/Sidebar.persistencia.test.tsx` | 5 | Sidebar — estado do menu persistido (itens 621 e 622) · reabre com o menu recolhido quando o usuario recolheu antes de recarregar · grava o recolhimento ao alternar o menu · no tablet (768–1023px) o menu nasce recolhido e expandir grava a escolha do tablet … |
 | `src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts` | 5 | UX-087: retorno visual de clique nos itens de navegacao · %s tem active:scale no link do item e respeita motion-reduce · as migalhas tambem afundam no clique · UX-088: h1 sem gradiente e legivel em alto contraste … |
 | `src/components/layout/__tests__/navigation-a11y.test.tsx` | 5 | acessibilidade da navegacao (UX-115) · menu lateral: item ativo marcado com aria-current e categoria alterna aria-expanded · barra inferior: uma unica rota marcada e o botao Mais anuncia aberto/fechado · gaveta mobile: item da rota atual tem aria-current e categorias anunciam estado … |
+| `src/components/map/hooks/__tests__/useMapAlerts.test.ts` | 5 | useMapAlerts · detecta fora de rota via is_on_route=false · registra timestamp de parada e o preserva enquanto continua parado · calcula tendência de ETA (improving / worsening / stable) … |
 | … +235 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

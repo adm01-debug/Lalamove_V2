@@ -1968,6 +1968,7 @@
    "src/hooks/useTheme.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/icones-lucide.tsx",
+   "src/lib/linksCanonicos.ts",
    "src/lib/postgrest.ts",
    "src/lib/roles.ts",
    "src/utils/logger.ts"

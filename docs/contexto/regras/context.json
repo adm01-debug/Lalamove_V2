@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bcc425a3b5873fc71ffce20f4080653fa1c1d948",
+  "sha": "3f7dbafc91d0efae9310eb82bcee3c6488debd0c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-23 00:31 UTC",
-  "files_total": 2218,
+  "generated_at": "2026-12-23 20:00 UTC",
+  "files_total": 2222,
   "code_files": 1942,
-  "code_lines": 269408
+  "code_lines": 269370
  },
  "version": "1.3.2",
- "facts_hash": "757ec00645dfc861",
+ "facts_hash": "a5fa31c385107bde",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -29337,7 +29337,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 329,
+   "lines": 330,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -29402,7 +29402,7 @@
   {
    "module": "src/components",
    "files": 381,
-   "lines": 48507,
+   "lines": 48467,
    "tables": [
     "active_tracking",
     "alerts",
@@ -29618,7 +29618,7 @@
   {
    "module": "src/hooks",
    "files": 218,
-   "lines": 29818,
+   "lines": 29819,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -44203,11 +44203,6 @@
     "value": "'lalamove:menu:categorias-abertas'"
    },
    {
-    "file": "src/components/layout/route-progresso.ts",
-    "name": "ATRASO_BARRA_MS",
-    "value": "150"
-   },
-   {
     "file": "src/components/map/GeoHeatmap.tsx",
     "name": "HEATMAP_LAYER",
     "value": "'deliveries-heat'"
@@ -53712,18 +53707,6 @@
    {
     "file": "src/components/layout/RouteProgressBar.test.tsx",
     "name": "mostra o esqueleto da rota e a barra enquanto carrega, e some quando o conteudo monta"
-   },
-   {
-    "file": "src/components/layout/RouteProgressBar.test.tsx",
-    "name": "RouteProgressBar - UX-101 (atraso de 150 ms e anuncio ao leitor de tela)"
-   },
-   {
-    "file": "src/components/layout/RouteProgressBar.test.tsx",
-    "name": "nao pisca em troca rapida: some antes de 150 ms sem renderizar a barra"
-   },
-   {
-    "file": "src/components/layout/RouteProgressBar.test.tsx",
-    "name": "aparece depois de 150 ms e e anunciada com aria-live=polite"
    },
    {
     "file": "src/components/layout/RouteSkeleton.test.tsx",
@@ -94201,7 +94184,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 266,
+   "lines": 267,
    "exports": [
     "default App"
    ],
@@ -96358,17 +96341,14 @@
   },
   "src/components/layout/RouteProgressBar.test.tsx": {
    "path": "src/components/layout/RouteProgressBar.test.tsx",
-   "lines": 68,
+   "lines": 40,
    "is_test": true,
    "temporal": [
     "await waitFor(() => expect(screen.queryByRole('progressbar')).toBeNull(), { timeout: 2000 });"
    ],
    "tests": [
     "FallbackDeRota + RouteProgressBar (itens 480 e 481)",
-    "mostra o esqueleto da rota e a barra enquanto carrega, e some quando o conteudo monta",
-    "RouteProgressBar - UX-101 (atraso de 150 ms e anuncio ao leitor de tela)",
-    "nao pisca em troca rapida: some antes de 150 ms sem renderizar a barra",
-    "aparece depois de 150 ms e e anunciada com aria-live=polite"
+    "mostra o esqueleto da rota e a barra enquanto carrega, e some quando o conteudo monta"
    ]
   },
   "src/components/layout/RouteProgressBar.tsx": {
@@ -96519,20 +96499,13 @@
   },
   "src/components/layout/route-progresso.ts": {
    "path": "src/components/layout/route-progresso.ts",
-   "lines": 63,
+   "lines": 51,
    "exports": [
     "type EstadoProgresso",
-    "const ATRASO_BARRA_MS",
     "function iniciarProgresso",
     "function concluirProgresso",
     "function assinarProgresso",
     "function lerProgresso"
-   ],
-   "params": [
-    {
-     "name": "ATRASO_BARRA_MS",
-     "value": "150"
-    }
    ],
    "doc": "Item 480: barra de progresso no topo enquanto a proxima rota (lazy) carrega. Quem suspende avisa pelo fallback; quando o conteudo monta a barra fecha."
   },
@@ -102503,7 +102476,7 @@
   },
   "src/hooks/useCommandPaletteSearch.ts": {
    "path": "src/hooks/useCommandPaletteSearch.ts",
-   "lines": 253,
+   "lines": 254,
    "exports": [
     "interface SearchResult",
     "interface RecentSearch",
@@ -129562,10 +129535,52 @@
   }
  },
  "git": {
-  "sha": "bcc425a3b5873fc71ffce20f4080653fa1c1d948",
+  "sha": "3f7dbafc91d0efae9310eb82bcee3c6488debd0c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "3f7dbaf",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(busca): resultados da busca rapida usam os links canonicos (#1710)",
+    "files": [
+     "src/hooks/useCommandPaletteSearch.ts"
+    ]
+   },
+   {
+    "sha": "b7069f8",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "feat(ux): esqueleto por rota, barra de progresso e teste do tentar de novo (itens 480, 481, 132, 133) (#1702)",
+    "files": [
+     "src/App.tsx",
+     "src/components/layout/RouteProgressBar.test.tsx",
+     "src/components/layout/route-progresso.ts",
+     "src/components/layout/route-skeleton-tipos.ts"
+    ]
+   },
+   {
+    "sha": "7583419",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(design): publica auditoria de design e plano de 150 etapas (#1699)",
+    "files": [
+     "docs/auditoria-design/AUDITORIA.md",
+     "docs/auditoria-design/BRIEFING.md",
+     "docs/auditoria-design/PADRAO-ALVO.md",
+     "docs/auditoria-design/PLANO-150.md"
+    ]
+   },
+   {
+    "sha": "5364a57",
+    "date": "2026-12-23",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump es-toolkit from 1.47.1 to 1.54.0 (#1687)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "bcc425a",
     "date": "2026-12-22",
@@ -129964,106 +129979,24 @@
      "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
      "supabase/functions/lalamove-webhook/orderStatusUpdate.ts"
     ]
-   },
-   {
-    "sha": "840caf9",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "feat(eventos): Lalamove recebe eventos da malha do ecossistema (#1658)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".promo-tarefas.lock",
-     "docs/ci/MATRIZ_EDGE_TABELA.md",
-     "scripts/check-migrations.mjs",
-     "scripts/check-promo-tarefas.mjs",
-     "scripts/ci/check-edge-contracts.mjs",
-     "scripts/db-audit/known-violations.json",
-     "supabase/config.toml",
-     "supabase/functions/_shared/promo-tarefas/api.ts",
-     "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
-     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
-     "supabase/functions/_shared/promo-tarefas/banco.ts",
-     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
-     "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
-     "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.ts",
-     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-     "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
-     "supabase/functions/_shared/promo-tarefas/envelope.ts",
-     "supabase/functions/_shared/promo-tarefas/eventos.ts",
-     "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
-     "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
-     "supabase/functions/_shared/promo-tarefas/http.ts",
-     "supabase/functions/_shared/promo-tarefas/inbox.ts",
-     "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
-     "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
-     "supabase/functions/eventos-inbox/index.ts",
-     "supabase/migrations-ledger.txt",
-     "supabase/migrations/20261220013000_barramento_kit_eventos.sql",
-     "supabase/promo-tarefas/modelo_chaves_mestras.sql",
-     "supabase/promo-tarefas/promo_eventos_modelo.sql",
-     "supabase/promo-tarefas/promo_tarefas_modelo.sql"
-    ]
-   },
-   {
-    "sha": "abf1614",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "fix(ci): bundle-budget reconhece chunk cujo hash contem hifen (#1640)",
-    "files": [
-     "scripts/ci/bundle-budget.mjs",
-     "scripts/ci/bundle-budget.unit.mjs"
-    ]
-   },
-   {
-    "sha": "e5547f0",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "chore(migrations): ledger igual a producao e arquivos com o nome do ledger (#1647)",
-    "files": [
-     "scripts/ci/migration-data-futura-baseline.json",
-     "scripts/ci/migrations-least-privilege-baseline.json",
-     "supabase/migrations-ledger.txt",
-     "supabase/migrations/20260813124905_c5b09dca_mcp_helpers_baseline.sql",
-     "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql",
-     "supabase/migrations/20260813143344_cc47eddb_mcp_helpers_3.sql"
-    ]
-   },
-   {
-    "sha": "92a8535",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "fix(ci): tira baseline obsoleta de tipos e tipo da view driver_stats_cache (item 785) (#1652)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "scripts/ci/check-tipos-vs-banco.unit.mjs",
-     "scripts/ci/tipos-vs-banco-baseline.json",
-     "src/integrations/supabase/types/views.tables.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    8
+    9
    ],
    [
     "package.json",
     8
    ],
    [
-    "supabase/migrations-ledger.txt",
-    5
-   ],
-   [
     "src/hooks/useAlertConfigurations.ts",
     4
    ],
    [
-    "docs/ci/MATRIZ_EDGE_TABELA.md",
-    4
+    "supabase/migrations-ledger.txt",
+    3
    ],
    [
     ".github/workflows/deploy-edges.yml",
@@ -130074,8 +130007,24 @@
     3
    ],
    [
+    "docs/ci/MATRIZ_EDGE_TABELA.md",
+    3
+   ],
+   [
     "src/pages/alert-configurations/AlertConfigCard.test.tsx",
     3
+   ],
+   [
+    "src/hooks/useCommandPaletteSearch.ts",
+    2
+   ],
+   [
+    "src/App.tsx",
+    2
+   ],
+   [
+    "src/components/layout/route-skeleton-tipos.ts",
+    2
    ],
    [
     "docs/ARCHITECTURE.md",
@@ -130098,10 +130047,6 @@
     2
    ],
    [
-    "scripts/ci/check-edge-contracts.mjs",
-    2
-   ],
-   [
     "src/components/orders/newOrder/GuardianSection.tsx",
     2
    ],
@@ -130114,15 +130059,7 @@
     2
    ],
    [
-    "src/integrations/supabase/types/views.tables.ts",
-    2
-   ],
-   [
     "src/pages/AlertConfigurationsPage.tsx",
-    2
-   ],
-   [
-    "src/pages/JobQueuePage.tsx",
     2
    ]
   ]

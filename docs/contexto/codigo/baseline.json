@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "bcc425a3b5873fc71ffce20f4080653fa1c1d948",
+  "commit": "3f7dbafc91d0efae9310eb82bcee3c6488debd0c",
   "branch": "main",
-  "data_commit": "2026-12-22T21:24:30-03:00",
+  "data_commit": "2026-12-23T19:50:54Z",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "3f7dbaf",
+    "data": "2026-12-23",
+    "assunto": "fix(busca): resultados da busca rapida usam os links canonicos (#1710)"
+   },
+   {
+    "sha": "b7069f8",
+    "data": "2026-12-23",
+    "assunto": "feat(ux): esqueleto por rota, barra de progresso e teste do tentar de novo (itens 480, 481, 132, 133) (#1702)"
+   },
+   {
+    "sha": "7583419",
+    "data": "2026-12-23",
+    "assunto": "docs(design): publica auditoria de design e plano de 150 etapas (#1699)"
+   },
+   {
+    "sha": "5364a57",
+    "data": "2026-12-23",
+    "assunto": "chore(deps): bump es-toolkit from 1.47.1 to 1.54.0 (#1687)"
+   },
    {
     "sha": "bcc425a",
     "data": "2026-12-22",
@@ -111,29 +131,9 @@
     "sha": "0d4bb61",
     "data": "2026-12-21",
     "assunto": "fix(tipos): adiciona tipos das tabelas e view do barramento de eventos (#1668)"
-   },
-   {
-    "sha": "e947726",
-    "data": "2026-12-21",
-    "assunto": "chore(alertas): remove campos mortos do Bitrix24 dos hooks de alerta (#1666)"
-   },
-   {
-    "sha": "d7c0eef",
-    "data": "2026-12-21",
-    "assunto": "feat(bitrix): retira a tela legada do Bitrix24 do front (#1664)"
-   },
-   {
-    "sha": "b245460",
-    "data": "2026-12-21",
-    "assunto": "feat(saude): cadastros externos (Singu) substituem Bitrix24 no painel e no gate (#1663)"
-   },
-   {
-    "sha": "30bf12a",
-    "data": "2026-12-21",
-    "assunto": "feat(alertas): canal Zapp colaborador (DP) substitui tarefa Bitrix24 no despacho (#1662)"
    }
   ],
-  "arquivos_mudados_7d": 2316,
+  "arquivos_mudados_7d": 2320,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 145
+    "mudancas": 148
    },
    {
     "pasta": "src/components/orders",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "inventario/estado/rotas.json",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "pasta": "src/pages/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -238,6 +238,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 11
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 11
    },
@@ -246,7 +250,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "src/App.tsx",
     "mudancas": 10
    },
    {
@@ -262,10 +266,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 8
    },
@@ -275,6 +275,10 @@
    },
    {
     "arquivo": "performance-budget.json",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/hooks/useCommandPaletteSearch.ts",
     "mudancas": 8
    },
    {
@@ -292,20 +296,16 @@
    {
     "arquivo": "src/hooks/useAlertConfigurations.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/useCommandPaletteSearch.ts",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 292
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 7
+    "commits": 8
    },
    {
     "autor": "github-actions[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2250,
+  "arquivos_total": 2254,
   "arquivos_codigo": 1570,
-  "linhas_codigo": 230622,
+  "linhas_codigo": 230584,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -331,7 +331,7 @@
   "testes": 635,
   "workflows": 11,
   "scripts": 132,
-  "docs_md": 159
+  "docs_md": 163
  },
  "por_pasta": {
   "e2e/a11y.e2e.ts": {
@@ -556,7 +556,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 266
+   "linhas": 267
   },
   "src/__tests__": {
    "arquivos": 11,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 381,
-   "linhas": 48507
+   "linhas": 48467
   },
   "src/contracts": {
    "arquivos": 3,
@@ -572,7 +572,7 @@
   },
   "src/hooks": {
    "arquivos": 218,
-   "linhas": 29818
+   "linhas": 29819
   },
   "src/i18n": {
    "arquivos": 2,
