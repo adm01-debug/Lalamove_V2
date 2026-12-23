@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { Plus } from 'lucide-react';
 import { ExtendedFAB, MiniFAB, SpeedDialFAB } from '../fab-variants';
 
@@ -8,11 +7,10 @@ import { ExtendedFAB, MiniFAB, SpeedDialFAB } from '../fab-variants';
 // existiam so la. O teste garante que o re-export de floating-action-button
 // continua entregando componente funcional.
 describe('fab-variants', () => {
-  it('ExtendedFAB mostra o rotulo e chama onClick', async () => {
+  it('ExtendedFAB mostra o rotulo e chama onClick', () => {
     const onClick = vi.fn();
     render(<ExtendedFAB icon={Plus} label="Novo pedido" onClick={onClick} />);
-    const botao = screen.getByRole('button', { name: /novo pedido/i });
-    await userEvent.click(botao);
+    fireEvent.click(screen.getByRole('button', { name: /novo pedido/i }));
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
@@ -21,11 +19,11 @@ describe('fab-variants', () => {
     expect(screen.getByRole('button', { name: /adicionar/i })).toBeInTheDocument();
   });
 
-  it('SpeedDialFAB abre as acoes ao clicar', async () => {
+  it('SpeedDialFAB abre as acoes ao clicar', () => {
     const criar = vi.fn();
     render(<SpeedDialFAB actions={[{ icon: Plus, label: 'Criar', onClick: criar }]} />);
-    await userEvent.click(screen.getByRole('button'));
-    await userEvent.click(screen.getByRole('button', { name: /criar/i }));
+    fireEvent.click(screen.getByRole('button'));
+    fireEvent.click(screen.getByRole('button', { name: /criar/i }));
     expect(criar).toHaveBeenCalledTimes(1);
   });
 });
