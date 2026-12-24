@@ -2100,6 +2100,22 @@ components:
         - type: object
           properties:
             action:
+              const: schema
+            table:
+              type: string
+              enum:
+                - companies
+                - customers
+                - suppliers
+                - carriers
+                - contacts
+                - supplier_branches
+                - employees
+          required:
+            - action
+        - type: object
+          properties:
+            action:
               const: stats
           required:
             - action
@@ -2173,6 +2189,22 @@ components:
           required:
             - action
             - search
+        - type: object
+          properties:
+            action:
+              const: schema
+            table:
+              type: string
+              enum:
+                - companies
+                - customers
+                - suppliers
+                - carriers
+                - contacts
+                - supplier_branches
+                - employees
+          required:
+            - action
         - type: object
           properties:
             action:
