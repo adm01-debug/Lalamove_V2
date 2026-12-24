@@ -76,8 +76,13 @@ describe('Fila de Jobs nao confirma acao que nao aconteceu (M-085)', () => {
   it('job esgotado entra na DLQ com motivo e aparece no filtro proprio da tela', () => {
     // Item 716: esgotar max_attempts marca dead_lettered_at/reason em FAILED,
     // a tela ganha filtro "Esgotados (DLQ)" e a limpeza guarda o job por 180 dias.
+    // Caminho literal de proposito: security/detect-non-literal-fs-filename
+    // reprova readFileSync que aponta para arquivo aberto em tempo de execucao.
     const migracao = readFileSync(
-      resolve(__dirname, '../../supabase/migrations/20261220000000_job_queue_dead_letter.sql'),
+      resolve(
+        __dirname,
+        '../../supabase/migrations/20261220000000_job_queue_dead_letter.sql' // eslint-disable-line security/detect-non-literal-fs-filename
+      ),
       'utf-8'
     );
     expect(migracao).toContain('dead_lettered_at=now()');
