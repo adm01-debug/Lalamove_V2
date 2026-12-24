@@ -10,7 +10,8 @@
 --     (`eventos_destino_salvar`), `contratos_produzidos`, `evento_inbox_erros`,
 --     segredo de destino e do cron conferidos pelo Vault.
 --
--- Este arquivo e COPIA LITERAL de supabase/promo-tarefas/promo_eventos_modelo.sql
+-- Este arquivo e COPIA LITERAL de supabase/promo-tarefas/promo_eventos_modelo.sql, mais o
+-- bloco final "Postura do Lalamove"
 -- (kit 0.20.1, commit 77d993fc). Nao editar aqui:
 -- editar no kit e refazer o vendor-sync, senao scripts/check-promo-tarefas.mjs reprova.
 --
@@ -1033,3 +1034,11 @@ grant all on public.evento_destinos, public.outbox, public.outbox_entregas, publ
 grant select, insert, update on public.contratos_produzidos to service_role;
 grant usage on sequence public.evento_publicacao_falha_id_seq to service_role;
 -- Sem policy para anon/authenticated = nenhuma linha (deny por padrão); service_role ignora RLS.
+
+-- =============================================================================
+-- Postura do Lalamove: publicar so por funcao SECURITY DEFINER ou service_role.
+-- O modelo 0.20.1 da EXECUTE em eventos_publicar a `authenticated`; o Lalamove nao
+-- tem funcao que publique com o papel de quem usa o app, entao nao precisa dele.
+-- =============================================================================
+revoke all on function public.eventos_publicar(text, text, jsonb, jsonb, text, int) from public, anon, authenticated;
+grant execute on function public.eventos_publicar(text, text, jsonb, jsonb, text, int) to service_role;
