@@ -16,7 +16,7 @@
 | `check-external-api` | `ext_contatos`, `ext_empresas`, `vw_colaboradores` | `geo_usage_increment` | — | — |
 | `dp-sync` | `ext_cargos`, `ext_colaboradores`, `ext_departamentos` | — | — | — |
 | `escalate-alerts` | — | `get_pending_escalations` | — | — |
-| `evaluate-driver` | `alerts`, `driver_approval_queue`, `driver_evaluations`, `driver_incidents`, `drivers`, `lalamove_orders`, `rate_limit_logs`, `risk_rules` | — | — | — |
+| `evaluate-driver` | `alerts`, `driver_approval_queue`, `driver_evaluations`, `drivers`, `lalamove_orders`, `rate_limit_logs`, `risk_rules` | `driver_incident_stats` | — | — |
 | `eventos-inbox` | — | — | — | — |
 | `external-companies` | `vw_cadastros_externos` | — | `config.table`, `getConfig.table`, `listConfig.table` | — |
 | `external-db-bridge` | `query_telemetry` | — | `payload.table` | — |
@@ -60,7 +60,7 @@
 | `auth_logs` | `new-device-alert` |
 | `driver_approval_queue` | `evaluate-driver` |
 | `driver_evaluations` | `evaluate-driver` |
-| `driver_incidents` | `evaluate-driver`, `zapp-callback` |
+| `driver_incidents` | `zapp-callback` |
 | `driver_locations` | `job-worker`, `lalamove-webhook` |
 | `drivers` | `evaluate-driver`, `lalamove-api`, `lalamove-webhook`, `route-analyzer`, `send-notification`, `zapp-callback` |
 | `ext_cargos` | `dp-sync` |
@@ -119,6 +119,7 @@
 | `check_login_lockout_v2` | `login-guard` |
 | `claim_alert_notification` | `lalamove-api`, `lalamove-gateway`, `lalamove-token-refresh`, `send-notification` |
 | `clear_login_attempts` | `login-guard` |
+| `driver_incident_stats` | `evaluate-driver` |
 | `edge_secret` | `new-device-alert` |
 | `email_has_account` | `password-reset-request` |
 | `end_order_tracking` | `lalamove-webhook` |
