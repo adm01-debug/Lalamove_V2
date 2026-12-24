@@ -306,3 +306,18 @@ Deno.test("requireAdmin existe e devolve 401 sem Authorization (TS2305 corrigido
   const out = await mod.requireAdmin(new Request("https://x/f"));
   assertEquals(out.error?.status, 401);
 });
+
+Deno.test("requireRole e isServiceRoleCaller: aceitam a chave nova (sb_secret_) do proprio projeto", async () => {
+  const nova = "sb_secret_teste_auth";
+  const antes = Deno.env.get("SUPABASE_SECRET_KEYS");
+  Deno.env.set("SUPABASE_SECRET_KEYS", JSON.stringify({ default: nova }));
+  try {
+    const { requireRole, isServiceRoleCaller } = await auth();
+    const req = new Request("https://x/f", { headers: { Authorization: `Bearer ${nova}` } });
+    assertEquals((await requireRole(req, ["admin"])).error, null);
+    assertEquals(await isServiceRoleCaller(req), true);
+  } finally {
+    if (antes === undefined) Deno.env.delete("SUPABASE_SECRET_KEYS");
+    else Deno.env.set("SUPABASE_SECRET_KEYS", antes);
+  }
+});
