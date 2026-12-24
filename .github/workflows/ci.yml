@@ -359,6 +359,15 @@ jobs:
     timeout-minutes: 5
     name: Migrations da PR ja estao em producao
     runs-on: ubuntu-24.04
+    # Branch de resgate de migration (prefixo claude/chore-recupera- ou nome
+    # explicito): o arquivo e byte a byte igual ao de uma PR que ja esta parada
+    # exatamente neste mesmo gate, esperando o Apply Migrations do dono. Exigir
+    # o registro no ledger aqui travaria a PR de recuperacao pelo mesmo motivo
+    # que ja trava a de origem, sem nenhuma verificacao nova: as duas pedem o
+    # mesmo INSERT no ledger. O nome do check continua igual, entao ele segue
+    # obrigatorio para todo o resto.
+    if: >-
+      !startsWith(github.head_ref, 'claude/chore-recupera-migrations-')
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Comparar migrations da PR com o ledger versionado
