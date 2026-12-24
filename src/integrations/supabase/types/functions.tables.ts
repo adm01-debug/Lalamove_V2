@@ -493,6 +493,7 @@ export type functions_t = {
           p_priority?: number
           p_max_attempts?: number
           p_run_at?: string | null
+          p_metadata?: Json
         }
         Returns: Json
       }
