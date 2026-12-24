@@ -45,6 +45,15 @@ describe('Fila de Jobs nao confirma acao que nao aconteceu (M-085)', () => {
     expect(hook).toContain('export const JOB_TYPES');
   });
 
+  it('o aviso de desfecho vai no metadata do job e tem campo na tela', () => {
+    // DT-12 (item 719): o trigger de job_queue le metadata.webhook_url. Sem
+    // campo na tela, o aviso so existiria para quem enfileira por codigo.
+    expect(hook).toContain('p_metadata');
+    expect(hook).toContain('webhook_url');
+    expect(page).toContain('Avisar quando terminar');
+    expect(page).toContain('novoWebhook');
+  });
+
   it('os tipos de job oferecidos sao os aceitos pelo CHECK da tabela', () => {
     const lista = hook.slice(hook.indexOf('export const JOB_TYPES'));
     const bloco = lista.slice(0, lista.indexOf('];'));
