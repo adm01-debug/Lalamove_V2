@@ -21,15 +21,17 @@ Fonte de verdade: `cron.job` / `cron.job_run_details`. Última auditoria: 19/12/
 | `check-driver-alerts` | `*/2 * * * *` | 2 min | `/functions/v1/check-driver-alerts` (Guardian System) |
 | `escalate-unacknowledged-alerts` | `*/5 * * * *` | 5 min | `/functions/v1/escalate-alerts` |
 | `lalamove_uapi_token_refresh_hourly` | `17 * * * *` | 1 h | `/functions/v1/lalamove-token-refresh` |
-| `bitrix24-process-queue-drain` | `*/5 * * * *` | 5 min | `/functions/v1/bitrix24-process-queue` — **só quando** existe linha `sync_status = 'pending'` em `bitrix24_sync` |
-| `bitrix24_rotate_tokens_hourly` | `5 * * * *` | 1 h | `/functions/v1/rotate-tokens` (jobid 51) |
 | `singu-sync-espelho` | `5 * * * *` | 1 h | `/functions/v1/singu-sync` (jobid 54) |
 | `dp-sync-espelho` | `7 6,18 * * *` | 2×/dia | `/functions/v1/dp-sync` (jobid 55) |
 
 Migrations: `20261122140000_fix_crons_dispatcher.sql` (`process-job-queue`,
 `escalate-unacknowledged-alerts`, `lalamove_uapi_token_refresh_hourly`),
-`20261123190000_cron_check_driver_alerts.sql` (`check-driver-alerts`) e
-`20261221093000_cron_bitrix24_drain.sql` (`bitrix24-process-queue-drain`).
+`20261123190000_cron_check_driver_alerts.sql` (`check-driver-alerts`).
+
+> **Bitrix24 desagendado:** `20261221093000_cron_bitrix24_drain.sql` agendava
+> `bitrix24-process-queue-drain`; ele e o `bitrix24_rotate_tokens_hourly` (jobid 51)
+> saíram de `cron.job` pela migration `20261221150000_descomissiona_bitrix24.sql`.
+> Nenhum job ativo chama `/functions/v1/bitrix24-*` nem `/functions/v1/rotate-tokens`.
 
 A chave usada no header vem de `vault.decrypted_secrets` (nome `dispatcher_key`),
 nunca embutida no SQL. Sem esse secret o agendamento não é criado e a migration
@@ -88,7 +90,7 @@ Migrations: `20261121194500_geo_jobs_scheduler.sql`, `20261122130100_geo_foundat
 | `cleanup-old-job-queue` | `20 3 * * *` | diário 03:20 | `public.cleanup_old_jobs(30)` — `job_queue` com mais de 30 dias (jobid 69, migration `20261217180000_limpeza_fila_e_device_id.sql`) |
 | `cleanup_observability_logs_daily` | `15 3 * * *` | diário 03:15 | `public.cleanup_old_observability_logs(30, 14)` (jobid 66) |
 | `cleanup_processing_logs_daily` | `35 3 * * *` | diário 03:35 | `public.cleanup_processing_logs()` — `job_queue_processing_log` com mais de 7 dias (jobid 50) |
-| `cleanup-webauthn-challenges-daily` | `40 3 * * *` | diário 03:40 | `public.limpar_desafios_de_passkey_vencidos()` — desafios de passkey vencidos há mais de 1 h (jobid 70). O job duplicado `limpar_desafios_de_passkey_vencidos` (jobid 77) é desagendado pela migration `20261219130000_um_unico_job_de_limpeza_de_passkey.sql` |
+| `cleanup-webauthn-challenges-daily` | `40 3 * * *` | diário 03:40 | `public.limpar_desafios_de_passkey_vencidos()` — desafios de passkey vencidos há mais de 1 h (jobid 70). O job duplicado `limpar_desafios_de_passkey_vencidos` (jobid 77) é desagendado pela migration `20261217234500_agenda_limpeza_desafio_passkey.sql` |
 | `daily-cleanup-with-logging` | `45 3 * * *` | diário 03:45 | `public.run_daily_cleanup_with_logging()` — tokens de reset expirados e tentativas de login antigas, com registro em `cron_job_logs` (jobid 4) |
 | `cleanup-old-region-cache` | `50 3 * * *` | diário 03:50 | `public.cleanup_old_region_cache(90)` — cache de região com mais de 90 dias (jobid 6) |
 | `cleanup-old-cron-logs` | `15 4 * * 0` | domingo 04:15 | `public.cleanup_old_cron_logs()` — `cron_job_logs` com mais de 30 dias (jobid 5) |

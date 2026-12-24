@@ -305,7 +305,7 @@ UPSERT da UAPI — confira `last_updated` antes de investigar o trigger.
 - `supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql:189` — DDL original de `active_tracking`
 - `supabase/migrations/20251224181640_86877442-4075-4c58-8fcf-7a698b3af567.sql:30-40` — `expected_route`, `tracking_status`, `tracking_*_at`
 - `supabase/migrations/20261122130100_geo_foundation.sql:389-533` — trigger, métricas e eventos
-- `supabase/migrations/20261122131000_geo_route_replan_and_eta_delay.sql` — `route_plan` por desvio e `ETA_DELAY`
+- `supabase/migrations/20261122131000_geo_eta_delay.sql` — `route_plan` por desvio e `ETA_DELAY`
 - `supabase/migrations/20261121194500_geo_jobs_scheduler.sql` — cron de `eta_refresh` / `route_plan`
 - `supabase/functions/job-worker/index.ts:420,567` — `processRoutePlan`, `processEtaRefresh`
 - `docs/GEO_PROVIDERS.md`, `docs/GOOGLE_MAPS.md`, `docs/MAPBOX.md`

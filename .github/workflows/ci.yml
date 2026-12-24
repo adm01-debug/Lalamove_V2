@@ -151,6 +151,8 @@ jobs:
           node scripts/db-audit/check-migration-drift.mjs
           node scripts/db-audit/check-realtime-subscriptions.mjs
           node scripts/db-audit/supabase-usage-guard.mjs
+      - name: Documentacao viva x repositorio (citacoes arquivo:linha e Realtime)
+        run: node scripts/docs/verificar-docs-realtime.mjs
       # A pasta supabase/functions/_shared/promo-tarefas e COPIA do kit
       # (adm01-debug/Promo_Tarefas_Integra-o_Sistemas), nao codigo deste repo. Sem
       # este passo, uma edicao local na copia passa despercebida e o proximo
