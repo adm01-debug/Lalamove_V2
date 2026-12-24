@@ -903,6 +903,18 @@ BEGIN
     duration_ms integer, metadata jsonb DEFAULT '{}'::jsonb, created_at timestamptz DEFAULT now()
   );
 
+  -- DT-12: o desfecho do job dispara o trigger trg_job_queue_webhook_status,
+  -- que le alert_configurations. Existe em producao; aqui precisa existir antes
+  -- da primeira transicao para COMPLETED/FAILED deste bloco.
+  CREATE TABLE IF NOT EXISTS public.alert_configurations (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    alert_type public.alert_type NOT NULL,
+    channel text NOT NULL,
+    is_enabled boolean NOT NULL DEFAULT true,
+    n8n_webhook_url text,
+    UNIQUE (alert_type, channel)
+  );
+
   -- Reserva a linha como o dispatcher real faz.
   CREATE OR REPLACE FUNCTION public.mark_job_processing(p_job_id uuid)
   RETURNS boolean LANGUAGE plpgsql AS $body$
