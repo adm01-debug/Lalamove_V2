@@ -32,7 +32,7 @@ Deno.test("isServiceKeyToken: aceita a chave da env e todas as nomeadas", () =>
 Deno.test("isServiceKeyToken: recusa vazio, prefixo certo com valor errado e chave publicavel", () =>
   comEnv(NOVAS, () => {
     assertEquals(isServiceKeyToken(""), false);
-    assertEquals(isServiceKeyToken("sb_secret_outro_valor_qualquer"), false);
+    assertEquals(isServiceKeyToken("sb_secret_outro_valor"), false);
     assertEquals(isServiceKeyToken("sb_publishable_teste"), false);
   }));
 
