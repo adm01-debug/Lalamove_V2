@@ -66,6 +66,8 @@ Lista completa: [`itens.csv`](itens.csv).
 
 ### 1.4 O que mais pesa no negócio
 
+> **Correção (23/12/2026):** o projeto que serve a produção é o `lalamove-v2` (`prj_RNi6mWRC2uXguu4HqiWhliR9Xhzv`, dono do domínio `lalamove-v2.vercel.app`), e não o `lalamove-v2-pro`. O bloqueio de 14/12 descrito no item 1 abaixo afetou o `lalamove-v2-pro`; desde 21/12 ele está com `live: false` e cancela os deploys, enquanto o `lalamove-v2` publica a `main` (ex.: `3f7dbaf`, READY). Onde este documento chama o `lalamove-v2` de "projeto antigo" que não serve nada, leia o contrário. Não pause nem desconecte o `lalamove-v2`. Fonte: `docs/agentes/deploy.md`.
+
 1. **Deploy de produção travado agora.** Desde 14/12 às 00:05 UTC, todo deploy do projeto `lalamove-v2-pro`
    na Vercel sai `BLOCKED`, de todos os agentes, inclusive o da `main` (`dpl_51khn2GJ5EqeyFUYXJzgrVDLADwV`,
    commit `40f4d89`). A produção continua no deploy `dpl_AuNgdjPt9a521mXYrvu5vfTt7GQ8` (commit `84cb1cc`, de
