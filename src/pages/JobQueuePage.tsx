@@ -156,7 +156,7 @@ export default function JobQueuePage() {
             </Badge>
           );
         }
-        return <Badge variant="outline" className="bg-warning/10 text-warning border-warning"><Clock className="w-3 h-3 mr-1" />Pendente</Badge>;
+        return <Badge variant="outline" className="bg-warning/10 text-warning border-warning"><Clock aria-hidden="true" className="w-3 h-3 mr-1" />Pendente</Badge>;
       }
       case 'PROCESSING':
         return <Badge variant="outline" className="bg-info/10 text-info border-info"><Loader2 aria-hidden="true" className="w-3 h-3 mr-1 animate-spin" />Processando</Badge>;
