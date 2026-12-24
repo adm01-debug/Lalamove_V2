@@ -210,7 +210,8 @@ export const useAddJob = () => {
     payload: JobPayload,
     priority = 5,
     maxAttempts = 3,
-    runAt?: string
+    runAt?: string,
+    webhookUrl?: string
   ): Promise<string> => {
     const { data, error } = await supabase.rpc('enfileirar_job', {
       p_type: type,
@@ -218,6 +219,11 @@ export const useAddJob = () => {
       p_priority: priority,
       p_max_attempts: maxAttempts,
       p_run_at: runAt ?? null,
+      // Aviso de desfecho (DT-12, item 719): o trigger de job_queue le
+      // metadata.webhook_url. Vazio = cai no n8n_webhook_url do alerta.
+      p_metadata: webhookUrl?.trim()
+        ? ({ webhook_url: webhookUrl.trim() } as unknown as Json)
+        : ({} as Json),
     });
 
     if (error) throw error;

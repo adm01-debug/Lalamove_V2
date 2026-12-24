@@ -51,6 +51,9 @@ export default function JobQueuePage() {
   const [novoPayload, setNovoPayload] = useState('{}');
   // DT-11 (item 718): agendamento opcional. Vazio = roda na proxima rodada.
   const [novoAgendamento, setNovoAgendamento] = useState('');
+  // DT-12 (item 719): destino do aviso quando o job terminar. Vazio = o job
+  // nao chama webhook (cai no destino do alerta OPERATOR_ATTENTION).
+  const [novoWebhook, setNovoWebhook] = useState('');
   // Relogio estavel por minuto: `Date.now()` direto no render viola
   // react-hooks/purity (mesmo padrao de DashboardRedesigned).
   const [agoraTick, setAgoraTick] = useState(() => Date.now());
@@ -93,9 +96,22 @@ export default function JobQueuePage() {
       runAt = quando.toISOString();
     }
 
+    const webhook = novoWebhook.trim();
+    if (webhook && !/^https?:\/\/[^\s]+$/i.test(webhook)) {
+      toast.error('O endereço do aviso precisa começar com http:// ou https://');
+      return;
+    }
+
     setEnfileirando(true);
     try {
-      await addJob(novoTipo as JobType, payload as Record<string, unknown>, prioridade, 3, runAt);
+      await addJob(
+        novoTipo as JobType,
+        payload as Record<string, unknown>,
+        prioridade,
+        3,
+        runAt,
+        webhook || undefined
+      );
       toast.success(
         runAt
           ? `Job agendado para ${formatDate(runAt)}`
@@ -104,6 +120,7 @@ export default function JobQueuePage() {
       setEnfileirarAberto(false);
       setNovoPayload('{}');
       setNovoAgendamento('');
+      setNovoWebhook('');
       refetch();
     } catch (error) {
       // A RPC devolve o motivo real (sem_permissao, tipo_invalido, payload_invalido).
@@ -288,6 +305,20 @@ export default function JobQueuePage() {
               />
               <p className="text-xs text-muted-foreground">
                 Em branco, o job roda na próxima rodada (até 1 minuto). O horário usa o fuso deste computador.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="job-webhook">Avisar quando terminar (opcional)</Label>
+              <Input
+                id="job-webhook"
+                type="url"
+                inputMode="url"
+                placeholder="https://..."
+                value={novoWebhook}
+                onChange={(e) => setNovoWebhook(e.target.value)}
+              />
+              <p className="text-xs text-muted-foreground">
+                Endereço que recebe o resultado do job (concluído ou falhou). Em branco, ninguém é avisado.
               </p>
             </div>
             <div className="space-y-2">

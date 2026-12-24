@@ -80,7 +80,8 @@ CREATE OR REPLACE FUNCTION public.enfileirar_job(
   p_payload jsonb,
   p_priority integer DEFAULT 5,
   p_max_attempts integer DEFAULT 3,
-  p_run_at timestamptz DEFAULT NULL
+  p_run_at timestamptz DEFAULT NULL,
+  p_metadata jsonb DEFAULT '{}'::jsonb
 )
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -125,13 +126,26 @@ BEGIN
     RETURN jsonb_build_object('created', false, 'reason', 'payload_invalido');
   END IF;
 
-  INSERT INTO public.job_queue (type, payload, priority, max_attempts, created_by, next_retry_at)
+  IF p_metadata IS NOT NULL AND jsonb_typeof(p_metadata) <> 'object' THEN
+    RETURN jsonb_build_object('created', false, 'reason', 'metadata_invalido');
+  END IF;
+
+  -- `metadata.webhook_url` escolhe o destino do aviso de desfecho (trigger de
+  -- 20261219140000). Mesma trava de la: destino arbitrario so para admin. Sem
+  -- isso a tela viraria SSRF pela RPC, que roda como o solicitante.
+  IF NULLIF(btrim(COALESCE(p_metadata ->> 'webhook_url', '')), '') IS NOT NULL
+     AND NOT v_eh_admin THEN
+    RETURN jsonb_build_object('created', false, 'reason', 'tipo_requer_admin', 'type', p_type);
+  END IF;
+
+  INSERT INTO public.job_queue (type, payload, priority, max_attempts, created_by, metadata, next_retry_at)
   VALUES (
     p_type,
     p_payload,
     LEAST(GREATEST(COALESCE(p_priority, 5), 1), 10),
     LEAST(GREATEST(COALESCE(p_max_attempts, 3), 1), 10),
     auth.uid(),
+    COALESCE(p_metadata, '{}'::jsonb),
     p_run_at
   )
   RETURNING id INTO v_id;
