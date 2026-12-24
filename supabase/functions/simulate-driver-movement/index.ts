@@ -13,6 +13,7 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { isServiceKeyToken } from "../_shared/serviceKey.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
 // Decodifica o JWT (verify_jwt=true já validou a assinatura) para checar role.
@@ -22,6 +23,7 @@ import { contractSchemaResponse } from "../_shared/describe.ts";
 function getCaller(req: Request): { uid: string | null; isServiceRole: boolean } {
   try {
     const token = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
+    if (isServiceKeyToken(token)) return { uid: null, isServiceRole: true };
     const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
     if (payload.role === 'service_role') return { uid: null, isServiceRole: true };
     return { uid: payload.sub ?? null, isServiceRole: false };
