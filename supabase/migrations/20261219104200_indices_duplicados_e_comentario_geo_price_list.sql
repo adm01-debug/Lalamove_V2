@@ -17,7 +17,19 @@
 -- Reversao: `CREATE INDEX idx_orders_status ON public.lalamove_orders(status);`
 -- e `COMMENT ON TABLE public.geo_price_list IS NULL;`
 
+-- Revisao de 24/12/2026 (antes do primeiro apply): DROP INDEX sem CONCURRENTLY
+-- pede ACCESS EXCLUSIVE em lalamove_orders. Com uma leitura longa aberta (relatorio,
+-- cron de reconciliacao), o DROP ficaria na fila e toda leitura/escrita de pedido
+-- que chegasse depois esperaria atras dele. lock_timeout faz o apply desistir em 5 s
+-- (erro limpo, nada aplicado) em vez de travar a tabela; e so rodar de novo fora do
+-- pico. SET LOCAL vale so para esta transacao (BEGIN explicito: o apply manda o
+-- arquivo numa requisicao so e nao e garantido que ela abra transacao sozinha).
+BEGIN;
+SET LOCAL lock_timeout = '5s';
+
 DROP INDEX IF EXISTS public.idx_orders_status;
 
 COMMENT ON TABLE public.geo_price_list IS
-  'Tabela de precos por provedor e SKU geo (colunas provider, sku, free_quota_month, unit_cost_per_1000). Usada pelo painel de custo de mapas e pelo orcamento geo; valores conferidos contra producao em 19/12/2026.';
+  'Tabela de precos por provedor e SKU geo (colunas provider, sku, free_quota_month, unit_cost_per_1000). Usada pelo painel de custo de mapas e pelo orcamento geo.';
+
+COMMIT;
