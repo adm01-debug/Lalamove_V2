@@ -24,6 +24,7 @@ describe('menu do sidebar × rotas do App (etapa 49)', () => {
     // Item 458 (UX-002): as rotas do App.tsx saem de ROTAS_INTERNAS.
     const routePaths = ROTAS_INTERNAS.map((rota) => rota.path);
 
+    // eslint-disable-next-line security/detect-non-literal-fs-filename -- caminho montado com join(process.cwd(), ...), nao vem de entrada externa
     const sidebar = readFileSync(join(process.cwd(), SIDEBAR_PATH), 'utf-8');
     const menuPaths = [...sidebar.matchAll(/path:\s*'([^']+)'/g)].map(m => m[1]);
 
@@ -41,6 +42,7 @@ describe('menu do sidebar × rotas do App (etapa 49)', () => {
     const routeRoles: Record<string, string> = {};
     for (const rota of ROTAS_INTERNAS) routeRoles[rota.path] = rota.papel;
 
+    // eslint-disable-next-line security/detect-non-literal-fs-filename -- caminho montado com join(process.cwd(), ...), nao vem de entrada externa
     const sidebar = readFileSync(join(process.cwd(), SIDEBAR_PATH), 'utf-8');
 
     // O bloco menuCategories, fatiado por categoria (para herdar o
