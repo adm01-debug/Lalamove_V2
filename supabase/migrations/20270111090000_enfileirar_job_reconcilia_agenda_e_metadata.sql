@@ -10,13 +10,10 @@
 -- Esta migration reaplica o corpo com as garantias das DUAS: papel admin/manager,
 -- tipos de envio externo so admin, clamp 1..10, trava de SSRF em metadata.webhook_url
 -- (20261219140000), p_run_at -> next_retry_at e p_metadata -> metadata.
--- Depois derruba as sobrecargas antigas para sobrar uma assinatura, evitando que
--- uma chamada ambigua escolha a versao sem as travas.
+-- Depois derruba a sobrecarga antiga para sobrar uma assinatura so.
 --
 -- Idempotente. Sem DROP de tabela/coluna e sem perda de dado.
--- Corpo identico ao vigente na producao (20270105091000): papel admin/manager,
--- tipos de envio externo so admin, clamp 1..10 em prioridade e tentativas.
--- Unica diferenca: aceita p_run_at e grava em next_retry_at.
+
 CREATE OR REPLACE FUNCTION public.enfileirar_job(
   p_type text,
   p_payload jsonb,
@@ -96,20 +93,13 @@ BEGIN
 END;
 $function$;
 
-DROP FUNCTION IF EXISTS public.enfileirar_job(text, jsonb, integer, integer);
-
-COMMENT ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz) IS
-  'Enfileira job em job_queue. 20270105091000: tipos de envio externo exigem admin; priority e max_attempts limitados a 1..10. p_run_at (opcional) agenda o job para o futuro (next_retry_at).';
-
--- enfileirar_job e ferramenta operacional (gerente/admin): anon nunca teve
--- motivo para enfileirar job. Grants iguais aos vigentes em producao.
-REVOKE ALL ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz) FROM PUBLIC, anon;
-
 -- Sobrecarga de 4 argumentos (20270105091000): some depois que a de 6 esta no
 -- lugar, senao `enfileirar_job('x','{}'::jsonb)` fica ambiguo entre as duas.
 DROP FUNCTION IF EXISTS public.enfileirar_job(text, jsonb, integer, integer);
 
--- Reafirma grants na assinatura vigente (idempotente).
+COMMENT ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz, jsonb) IS
+  'Enfileira job em job_queue. Tipos de envio externo exigem admin; priority e max_attempts limitados a 1..10. p_run_at (opcional) agenda para o futuro (next_retry_at); p_metadata.webhook_url recebe o aviso de desfecho.';
+
 REVOKE ALL ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz, jsonb) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz, jsonb) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz, jsonb) TO service_role;
