@@ -14,8 +14,8 @@
 --   alert_configurations.channel -> canal da regra ('in_app', AlertConfigCard
 --                              grava o toggle nele), canais de destinatario da
 --                              grade da tela e 'email' do auto-aprovador. 'bitrix24'
---                              fica aceito porque o CHECK de fallback_channel
---                              (20260712221144) ainda aceita esse valor.
+--                              fica aceito so para nao barrar linha historica (o
+--                              Bitrix24 foi descomissionado em 20261221150000).
 --   runtime_error_logs.severity -> 'warning' | 'error' | 'critical'
 --                              (src/services/errorMonitoring.ts:12).
 --   query_telemetry.severity -> 'normal' | 'slow' | 'very_slow' | 'error'
@@ -36,8 +36,13 @@
 --     chegou a deadlock com transacao que toca lalamove_orders e drivers).
 --   * lock_timeout de 5 s: se uma tabela estiver ocupada, o apply desiste com
 --     erro limpo em vez de enfileirar o trafego atras dele.
---   * Tabelas quentes (drivers, lalamove_orders) por ultimo, para segurar o lock
---     delas o menor tempo possivel.
+--   * Tabelas quentes por ultimo, para segurar o lock delas o menor tempo
+--     possivel, e lalamove_orders ANTES de drivers: a FK lalamove_orders.driver_id
+--     -> drivers faz o app travar pedido e depois motorista; na ordem inversa
+--     (simulado) o app tomava deadlock.
+--   * lock_timeout vale por comando, nao pelo arquivo: no pior caso cada ALTER
+--     espera ate 5 s e as tabelas ja travadas ficam presas ate o COMMIT (alguns
+--     segundos a mais). Sem varredura, o caso normal leva milissegundos.
 --   * O indice de reprocessamento (CREATE INDEX varre alerts_sent) foi para o
 --     arquivo de validacao.
 --   * A medicao de 19/12 ("0 linhas fora do dominio") e anterior ao deploy que
@@ -101,13 +106,6 @@ ALTER TABLE public.alerts_sent
     )
   ) NOT VALID;
 
--- ── risco do motorista ─────────────────────────────────────────────────────
-ALTER TABLE public.drivers
-  DROP CONSTRAINT IF EXISTS drivers_risk_level_valid;
-ALTER TABLE public.drivers
-  ADD CONSTRAINT drivers_risk_level_valid
-  CHECK (risk_level IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')) NOT VALID;
-
 -- ── lalamove_orders.internal_status (vocabulario interno, igual a status) ──
 ALTER TABLE public.lalamove_orders
   DROP CONSTRAINT IF EXISTS lalamove_orders_internal_status_valid;
@@ -121,5 +119,12 @@ ALTER TABLE public.lalamove_orders
       'QUOTED', 'ASSIGNING_DRIVER', 'DELIVERING'
     )
   ) NOT VALID;
+
+-- ── risco do motorista ─────────────────────────────────────────────────────
+ALTER TABLE public.drivers
+  DROP CONSTRAINT IF EXISTS drivers_risk_level_valid;
+ALTER TABLE public.drivers
+  ADD CONSTRAINT drivers_risk_level_valid
+  CHECK (risk_level IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')) NOT VALID;
 
 COMMIT;

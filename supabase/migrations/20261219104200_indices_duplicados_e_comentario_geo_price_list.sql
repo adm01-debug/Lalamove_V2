@@ -4,7 +4,7 @@
 -- 254 — indice duplicado. `idx_orders_status` (status) e prefixo exato de
 -- `idx_lalamove_orders_status_created` (status, created_at DESC), criado em
 -- 20251224143803:270 e nunca removido; conferido em producao em 19/12/2026:
--- os dois existem em `lalamove_orders`. `idx_orders_status_created` atende
+-- os dois existem em `lalamove_orders`. `idx_lalamove_orders_status_created` atende
 -- qualquer consulta que use so `status`. O item tambem pede unique em
 -- `webhook_events.event_id`: a deduplicacao de webhook ja e feita por
 -- `idx_webhook_events_idempotency_key` (unique parcial, conferido em producao)
