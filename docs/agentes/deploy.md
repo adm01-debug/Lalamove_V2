@@ -23,14 +23,21 @@ Em todo commit de `main` aparecem **dois** status de Vercel, e isso confunde:
 
 | Status | Projeto | Resultado |
 |---|---|---|
-| `Vercel – lalamove-v2-pro` | conta **`promo-brindes-2027`** — é o projeto que serve a produção | `success` |
-| `Vercel – lalamove-v2` | conta **`tipromos-projects`** — integração antiga, ainda conectada ao repo | `failure` |
+| `Vercel – lalamove-v2` | `prj_RNi6mWRC2uXguu4HqiWhliR9Xhzv` (team `promo-brindes-2027`) — **serve a produção**: dono do domínio `lalamove-v2.vercel.app` | `success` na `main` |
+| `Vercel – lalamove-v2-pro` | `prj_u03AHcOrQeO7nf3oZk9pVOngGCcE` (mesmo team) — parado: `live: false`, deploys `CANCELED` | ignorado |
 
 Medido em 12/12/2026 no commit `db357528` (`gh api .../commits/<sha>/status`): `lalamove-v2-pro` = `success`,
 `lalamove-v2` = `failure`. O domínio `https://lalamove-v2.vercel.app` respondeu `200` no mesmo momento, então
 **a falha do `lalamove-v2` não afeta produção** e não é um dos 10 required checks da branch protection —
 mergear não depende dele. Para parar o ruído, o dono precisa remover a integração GitHub do projeto
 `lalamove-v2` na conta `tipromos-projects` (ação de painel, não de código).
+
+**Atualizado em 23/12/2026 (MCP `Vercel`, `list_project_domains` + `list_deployments`):** a medição de 12/12 acima
+inverteu os papéis. O domínio oficial `lalamove-v2.vercel.app` pertence ao projeto `lalamove-v2`, que publicou a
+`main` em produção (`dpl_41eqc1Bs7xeucUxVPmacHwxSNd5T`, commit `3f7dbaf`, READY). O `lalamove-v2-pro` só tem
+`lalamove-v2-pro.vercel.app`, está com `live: false` e cancela os deploys; o último deploy de produção dele que ficou READY
+é de 21/12 (`f176f86`). **Não pause nem desconecte o `lalamove-v2`**: isso tira o sistema do ar. Para confirmar deploy,
+use `list_deployments` com `projectId=prj_RNi6mWRC2uXguu4HqiWhliR9Xhzv` e `sha=<commit>`.
 
 **Limite de evidência (não é configuração errada):** com o token desta sessão,
 `mcp__Vercel__list_deployments` responde **403**, `get_project` com `teamId` explícito responde **404**
