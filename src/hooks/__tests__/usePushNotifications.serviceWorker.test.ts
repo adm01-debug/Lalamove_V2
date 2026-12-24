@@ -9,7 +9,14 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 const showNotificationMock = vi.fn().mockResolvedValue(undefined);
 const getRegistrationMock = vi.fn();
 
+// O horario de silencio e decidido por `new Date().getHours()`: sem relogio fixo
+// o teste depende da hora da maquina. A janela usada abaixo vai de 0 a 23 e o
+// fim e exclusivo (`now < endHour`), entao as 23h o teste caia — 1 hora por dia
+// de CI vermelho sem nenhum codigo errado. 12h UTC cai dentro da janela em
+// qualquer fuso entre -11 e +10.
 beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-12-24T12:00:00Z'));
   localStorage.clear();
   showNotificationMock.mockClear();
   getRegistrationMock.mockReset();
