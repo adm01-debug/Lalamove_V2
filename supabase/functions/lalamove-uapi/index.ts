@@ -907,6 +907,14 @@ serve(async (req) => {
           return jsonResponse({ error: 'order_uuid, driver_fid, and rating are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
+<<<<<<< ours
+=======
+        break;
+
+      // --- User & Account ---
+      case 'user-info':
+        result = await getUserInfo(accessToken);
+>>>>>>> theirs
         break;
 
 
@@ -1060,7 +1068,7 @@ serve(async (req) => {
 
     // B-EDGE-04: escrita da UAPI nao sai daqui — o gateway assinado recusa
     // chamada de servidor (ret 10010). Fica na fila para o coletor executar
-<<<<<<< HEAD
+<<<<<<< ours
     // dentro da pagina autenticada. Item 753: a chamada acima sempre volta com
     // ret != 0 (o servidor nao consegue escrever), entao a fila nao pode
     // depender de `ret === 0` — era isso que fazia o botao sempre dar erro.
@@ -1077,7 +1085,7 @@ serve(async (req) => {
           JSON.stringify({ error: `payload incompleto para ${action}` }),
           { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
         );
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
+>>>>>>> theirs
       }
       const { data: naFila, error: erroFila } = await enfileirarEscrita(
         supabase,
@@ -1088,14 +1096,14 @@ serve(async (req) => {
       );
       if (erroFila || !naFila) {
         logger.error(`Fila de escrita ${action} indisponivel:`, erroFila ?? 'sem id');
-<<<<<<< HEAD
+<<<<<<< ours
         return jsonResponse({ error: 'Nao foi possivel registrar o pedido' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
 =======
         return new Response(
           JSON.stringify({ error: 'Nao foi possivel registrar o pedido' }),
           { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
         );
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
+>>>>>>> theirs
       }
       result = {
         ret: 0,
@@ -1104,7 +1112,7 @@ serve(async (req) => {
       } as { ret: number; data?: unknown; msg?: string };
     }
 
-<<<<<<< HEAD
+<<<<<<< ours
     return jsonResponse({
       ...result,
       _meta: {
@@ -1129,18 +1137,18 @@ serve(async (req) => {
       }),
       { status: result.ret === 0 ? 200 : 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
     );
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
+>>>>>>> theirs
 
   } catch (error) {
     // B-EDGE-24: so a mensagem — o objeto pode carregar payload e sessao.
     logger.error('UAPI Error:', error instanceof Error ? error.message : String(error));
-<<<<<<< HEAD
+<<<<<<< ours
     return jsonResponse({ error: 'Internal server error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
 =======
     return new Response(
       JSON.stringify({ error: 'Internal server error' }),
       { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
     );
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
+>>>>>>> theirs
   }
 });
