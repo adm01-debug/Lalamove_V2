@@ -151,13 +151,13 @@ BEGIN
      OR has_function_privilege('authenticated', 'public.add_job(text,jsonb,integer,integer,text,jsonb,timestamptz)', 'EXECUTE') THEN
     RAISE EXCEPTION 'FALHOU: anon/authenticated executam add_job (so service_role deveria)';
   END IF;
-  IF NOT has_function_privilege('authenticated', 'public.enfileirar_job(text,jsonb,integer,integer,timestamptz)', 'EXECUTE') THEN
+  IF NOT has_function_privilege('authenticated', 'public.enfileirar_job(text,jsonb,integer,integer,timestamptz,jsonb)', 'EXECUTE') THEN
     RAISE EXCEPTION 'FALHOU: authenticated nao tem EXECUTE em enfileirar_job';
   END IF;
-  IF has_function_privilege('anon', 'public.enfileirar_job(text,jsonb,integer,integer,timestamptz)', 'EXECUTE') THEN
+  IF has_function_privilege('anon', 'public.enfileirar_job(text,jsonb,integer,integer,timestamptz,jsonb)', 'EXECUTE') THEN
     RAISE EXCEPTION 'FALHOU: anon tem EXECUTE em enfileirar_job';
   END IF;
-  IF NOT has_function_privilege('service_role', 'public.enfileirar_job(text,jsonb,integer,integer,timestamptz)', 'EXECUTE') THEN
+  IF NOT has_function_privilege('service_role', 'public.enfileirar_job(text,jsonb,integer,integer,timestamptz,jsonb)', 'EXECUTE') THEN
     RAISE EXCEPTION 'FALHOU: service_role sem EXECUTE em enfileirar_job';
   END IF;
   RAISE NOTICE 'ok: caso 8 - assinaturas antigas removidas e privilegios corretos';
