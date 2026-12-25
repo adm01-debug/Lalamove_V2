@@ -16,7 +16,7 @@ const getRegistrationMock = vi.fn();
 // qualquer fuso entre -11 e +10.
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
-  vi.setSystemTime(new Date('2026-12-24T12:00:00Z'));
+  vi.setSystemTime(new Date('2026-12-24T23:30:00Z'));
   localStorage.clear();
   showNotificationMock.mockClear();
   getRegistrationMock.mockReset();
