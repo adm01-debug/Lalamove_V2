@@ -49,6 +49,7 @@ export default function JobQueuePage() {
   const [novoTipo, setNovoTipo] = useState<string>('notification');
   const [novaPrioridade, setNovaPrioridade] = useState('5');
   const [novoPayload, setNovoPayload] = useState('{}');
+<<<<<<< HEAD
   // DT-11 (item 718): agendamento opcional. Vazio = roda na proxima rodada.
   const [novoAgendamento, setNovoAgendamento] = useState('');
   // DT-12 (item 719): destino do aviso quando o job terminar. Vazio = o job
@@ -61,6 +62,10 @@ export default function JobQueuePage() {
     const id = setInterval(() => setAgoraTick(Date.now()), 60_000);
     return () => clearInterval(id);
   }, []);
+=======
+  // DT-12 (item 719): quem enfileira pode pedir o aviso de conclusao/falha.
+  const [novoWebhook, setNovoWebhook] = useState('');
+>>>>>>> origin/claude/feat-fila-webhook-limpezas-2212-2140
   const [enfileirando, setEnfileirando] = useState(false);
 
   const handleEnfileirar = async () => {
@@ -102,8 +107,15 @@ export default function JobQueuePage() {
       return;
     }
 
+    const webhook = novoWebhook.trim();
+    if (webhook && !/^https?:\/\/\S+$/i.test(webhook)) {
+      toast.error('O webhook precisa ser uma URL http:// ou https://');
+      return;
+    }
+
     setEnfileirando(true);
     try {
+<<<<<<< HEAD
       await addJob(
         novoTipo as JobType,
         payload as Record<string, unknown>,
@@ -120,6 +132,16 @@ export default function JobQueuePage() {
       setEnfileirarAberto(false);
       setNovoPayload('{}');
       setNovoAgendamento('');
+=======
+      // A URL vai no metadata do job: e de la que o trigger de status a lê.
+      const payloadFinal = webhook
+        ? { ...(payload as Record<string, unknown>), webhook_url: webhook }
+        : (payload as Record<string, unknown>);
+      await addJob(novoTipo as JobType, payloadFinal, prioridade);
+      toast.success(webhook ? 'Job enfileirado — o aviso vai para a URL informada' : 'Job enfileirado');
+      setEnfileirarAberto(false);
+      setNovoPayload('{}');
+>>>>>>> origin/claude/feat-fila-webhook-limpezas-2212-2140
       setNovoWebhook('');
       refetch();
     } catch (error) {
@@ -331,6 +353,20 @@ export default function JobQueuePage() {
                 onChange={(e) => setNovoPayload(e.target.value)}
               />
             </div>
+            <div className="space-y-2">
+              <Label htmlFor="job-webhook">Avisar quando terminar (opcional)</Label>
+              <Input
+                id="job-webhook"
+                type="url"
+                placeholder="https://..."
+                value={novoWebhook}
+                onChange={(e) => setNovoWebhook(e.target.value)}
+              />
+              <p className="text-xs text-muted-foreground">
+                Recebe um POST com o resultado (concluído ou falha) ao final do job.
+                Sem URL, o aviso usa o destino configurado em Alertas.
+              </p>
+            </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setEnfileirarAberto(false)} disabled={enfileirando}>
@@ -530,6 +566,9 @@ export default function JobQueuePage() {
                         <TruncateText title={job.deadLetteredAt ? `${job.errorMessage || ''} ${job.deadLetterReason || ''}` : (job.errorMessage || '-')} className="block">
                           {job.errorMessage || job.deadLetterReason || '-'}
                         </TruncateText>
+                        {job.status === 'FAILED' && (
+                          <span className="mt-1 block text-muted-foreground">Veja também em Alertas</span>
+                        )}
                       </TableCell>
                       <TableCell>
                         <div className="flex gap-1">
