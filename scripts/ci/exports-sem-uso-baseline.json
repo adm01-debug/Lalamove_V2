@@ -2392,6 +2392,18 @@
     "nome": "FallbackOutcome"
   },
   {
+    "arquivo": "supabase/functions/lalamove-api/compararCotacao.ts",
+    "nome": "ComparacaoDeCotacao"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-api/compararCotacao.ts",
+    "nome": "CotacaoUapi"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-api/compararCotacao.ts",
+    "nome": "CotacaoV3"
+  },
+  {
     "arquivo": "supabase/functions/lalamove-api/corpoRequisicao.ts",
     "nome": "CorpoPedido"
   },

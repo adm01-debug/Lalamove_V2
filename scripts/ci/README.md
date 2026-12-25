@@ -122,3 +122,7 @@ trazer mais uma dependencia de dev. O passivo herdado (663 exports em
 2026-12-25) fica em `exports-sem-uso-baseline.json`; o ratchet falha tanto para
 export orfao novo quanto para baseline vencido (export que passou a ter uso),
 entao a lista so encolhe.
+
+Depois de uma mudanca legitima de exports (feature nova, arquivo removido),
+reancore o baseline com `node scripts/ci/check-exports-sem-uso.mjs --gravar-baseline`
+e commite o JSON no mesmo PR explicando o que mudou.
