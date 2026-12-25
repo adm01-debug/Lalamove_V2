@@ -530,6 +530,42 @@ async function getCityInfo(token: string) {
   });
 }
 
+// Item AI-4.7r: cotacao comparativa. A UAPI expoe `price_calculate` com os
+// mesmos campos de trecho da v3, mas em snake_case e com `service_id` no lugar
+// de `serviceType`. Sem isso o operador nao tinha como saber se a API v3 esta
+// cobrando acima do que a conta dele aceita no app.
+async function priceCalculate(
+  token: string,
+  args: {
+    from?: { lat?: number; lng?: number };
+    to?: { lat?: number; lng?: number };
+    service_id?: number | string;
+    vehicle_type?: string;
+    send_time?: string;
+    remark?: string;
+  }
+) {
+  const ponto = (p?: { lat?: number; lng?: number }) =>
+    p && Number.isFinite(p.lat) && Number.isFinite(p.lng)
+      ? { lat: String(p.lat), lng: String(p.lng) }
+      : undefined;
+  const origem = ponto(args.from);
+  const destino = ponto(args.to);
+  if (!origem || !destino) {
+    return { ret: 1, msg: 'from.lat/lng e to.lat/lng sao obrigatorios' } as { ret: number; data?: unknown; msg?: string };
+  }
+  return uapiRequest('price_calculate', token, {
+    city_id: parseInt(CITY_ID),
+    from: origem,
+    to: destino,
+    ...(args.service_id !== undefined && { service_id: args.service_id }),
+    ...(args.vehicle_type && { vehicle_type: args.vehicle_type }),
+    ...(args.send_time && { send_time: args.send_time }),
+    ...(args.remark && { remark: args.remark }),
+    revision: parseInt(appRevision(), 10),
+  });
+}
+
 // Download receipt
 async function downloadReceipt(token: string, orderUuid: string) {
   return uapiRequest('download_pdf_receipt', token, {
@@ -1031,6 +1067,18 @@ serve(async (req) => {
 
       case 'city-info':
         result = await getCityInfo(accessToken);
+        break;
+
+      // --- Cotacao comparativa (AI-4.7r) ---
+      case 'price-calculate':
+        result = await priceCalculate(accessToken, {
+          from: body.from as { lat?: number; lng?: number } | undefined,
+          to: body.to as { lat?: number; lng?: number } | undefined,
+          service_id: body.service_id as number | string | undefined,
+          vehicle_type: body.vehicle_type as string | undefined,
+          send_time: body.send_time as string | undefined,
+          remark: body.remark as string | undefined,
+        });
         break;
 
       // --- Receipts ---

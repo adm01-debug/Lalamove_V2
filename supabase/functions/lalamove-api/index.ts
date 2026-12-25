@@ -36,6 +36,7 @@ import { publicarTransicao } from "../_shared/corridaEventos.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
 import { calcularEsperaDeCota, type CotaRegistrada } from "./cotaPreventiva.ts";
 import { descreverCotacao, QUOTATION_TTL_MS } from "./cotacaoPersistida.ts";
+import { compararCotacoes } from "./compararCotacao.ts";
 import { enfileirarNotificacao } from "../lalamove-webhook/notificationQueue.ts";
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
@@ -646,6 +647,44 @@ interface QuotationRequest {
     categories?: string[];
     handlingInstructions?: string[];
   };
+}
+
+/**
+ * Chama a edge lalamove-uapi (action price-calculate) com a service_role.
+ * Devolve null quando a edge nao responde, para a comparacao ser best-effort.
+ */
+async function cotarNaUapi(
+  req: Request,
+  args: {
+    from?: { lat?: number; lng?: number };
+    to?: { lat?: number; lng?: number };
+    service_id?: string;
+    send_time?: string;
+  },
+): Promise<{ ret?: number; data?: unknown; msg?: string } | null> {
+  const base = Deno.env.get('SUPABASE_URL');
+  const chave = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  if (!base || !chave) return null;
+  try {
+    const resposta = await fetch(base.replace(/\/$/, '') + '/functions/v1/lalamove-uapi', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + chave,
+        apikey: chave,
+        ...(req.headers.get('x-contract-version')
+          ? { 'x-contract-version': req.headers.get('x-contract-version') as string }
+          : {}),
+      },
+      body: JSON.stringify({ action: 'price-calculate', ...args }),
+      signal: AbortSignal.timeout(TIMEOUT_CURTO_MS * 3),
+    });
+    if (!resposta.ok) return { ret: resposta.status, msg: 'lalamove-uapi respondeu ' + resposta.status };
+    return await resposta.json();
+  } catch (err) {
+    logger.warn('[comparar-cotacao] uapi falhou: ' + String((err as Error)?.message ?? err));
+    return null;
+  }
 }
 
 async function createQuotation(request: QuotationRequest) {
@@ -1453,6 +1492,7 @@ serve(async (req) => {
       'city-info': ['viewer'],
       'get-driver': ['viewer'],
       quotation: ['operator'],
+      'comparar-cotacao': ['operator'],
       order: ['operator'],
       cancel: ['operator'],
       'edit-order': ['operator'],
@@ -1518,6 +1558,38 @@ serve(async (req) => {
         // perdia o preco e o operador nao tinha como saber quando expirava.
         await persistirCotacao(req, body as unknown as QuotationRequest, result);
         break;
+
+      // Item AI-4.7r: cota o mesmo trecho nas duas APIs e devolve a diferenca.
+      // A UAPI roda em outra edge, entao a comparacao e best-effort: se ela nao
+      // responder, a cotacao v3 ainda volta para o operador.
+      case 'comparar-cotacao': {
+        const trecho = body as unknown as QuotationRequest;
+        if (!Array.isArray(trecho?.stops) || trecho.stops.length < 2) {
+          return jsonResponse(
+            { error: 'stops precisa ter origem e destino' },
+            400,
+            { ...corsFor(req), 'Content-Type': 'application/json' },
+            resolveContractVersion(req),
+          );
+        }
+        result = await createQuotation(trecho);
+        const cotacaoV3 = (result as { data?: unknown }).data as { total?: unknown } | undefined;
+        const v3 = (cotacaoV3 ?? {}) as Record<string, unknown>;
+        const primeira = trecho.stops[0]?.coordinates;
+        const ultima = trecho.stops[trecho.stops.length - 1]?.coordinates;
+        const uapi = await cotarNaUapi(req, {
+          from: primeira ? { lat: Number(primeira.lat), lng: Number(primeira.lng) } : undefined,
+          to: ultima ? { lat: Number(ultima.lat), lng: Number(ultima.lng) } : undefined,
+          service_id: trecho.serviceType,
+          send_time: trecho.scheduleAt,
+        });
+        const comparacao = compararCotacoes(
+          v3 as { total?: string | number | null },
+          uapi ?? { ret: -1, msg: 'lalamove-uapi indisponivel' },
+        );
+        result = { ...result, comparacao } as unknown as ApiResult;
+        break;
+      }
 
       // --- Conta (gateway `user`/`vehicles`/`service_areas`) ---
       case 'user-info':
