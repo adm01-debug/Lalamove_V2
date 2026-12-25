@@ -224,7 +224,7 @@ export function lerRotas(raiz) {
       protegida: true,
       papel: (attrs.match(/papel:\s*'([^']+)'/) || [])[1] ?? null,
       // O padrao do ProtectedRoute e exigir MFA (ProtectedRoute.tsx:24); so `requireMFA: false` dispensa.
-      requer_mfa: attrs.includes('requireMFA: true'),
+      requer_mfa: !/requireMFA\s*:\s*false/.test(attrs),
     }));
   }
 

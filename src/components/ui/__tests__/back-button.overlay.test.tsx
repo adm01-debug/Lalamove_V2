@@ -86,3 +86,36 @@ describe('BackButton + navegacao (UX-023/034) — tela filha', () => {
     expect(screen.getByRole('link', { name: /voltar para configuracoes/i })).toBeTruthy();
   });
 });
+
+describe('BackButton + navegacao (UX-023/034)', () => {
+  function montarRota(rota: string, label?: string) {
+    return render(
+      <MemoryRouter initialEntries={[rota]}>
+        <TooltipProvider>
+          <NavigationHistoryProvider>
+            <OverlayStackProvider>
+              <BackButton label={label} showLabel={Boolean(label)} />
+              <RotaAtual />
+            </OverlayStackProvider>
+          </NavigationHistoryProvider>
+        </TooltipProvider>
+      </MemoryRouter>,
+    );
+  }
+
+  it('nao aparece em tela raiz, sem pai no route-config', () => {
+    montarRota('/dashboard');
+    expect(screen.queryByRole('button', { name: /voltar/i })).toBeNull();
+  });
+
+  it('aparece em tela filha e volta para o pai declarado', () => {
+    montarRota('/cache-status');
+    act(() => screen.getByRole('button', { name: /voltar/i }).click());
+    expect(screen.getByTestId('rota').textContent).toBe('/settings');
+  });
+
+  it('com rotulo visivel, o leitor de tela ouve o destino', () => {
+    montarRota('/cache-status', 'Voltar para Configuracoes');
+    expect(screen.getByRole('button', { name: /voltar para configuracoes/i })).toBeTruthy();
+  });
+});
