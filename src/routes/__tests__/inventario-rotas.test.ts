@@ -1,16 +1,25 @@
 // UX-020 (item 465): o inventario das rotas x consumidores era feito a mao.
 // Cada rota interna de `App.tsx` tem que estar na config (titulo/secao), passar
 // pelo `ProtectedRoute` (papel) e pelo `SuspenseWrapper` (loader com fallback) —
-// este teste percorre todas as rotas e cobra os tres por rota.
+// este teste percorre as 57 rotas e cobra os tres por rota.
+//
+// Item 458 (UX-002): o `App.tsx` passou a montar as rotas a partir das tabelas
+// de `route-config`, entao o inventario le as tabelas (fonte unica) em vez de
+// procurar `<Route path=...>` no arquivo.
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { rotaPorPath, ALIASES_DE_ROTA, breadcrumbDoPath, tituloDaPagina } from '../route-config';
-
-const appSrc = readFileSync(resolve(__dirname, '../../App.tsx'), 'utf8');
+import {
+  rotaPorPath,
+  ALIASES_DE_ROTA,
+  breadcrumbDoPath,
+  ROTAS_PUBLICAS as ROTAS_PUBLICAS_TABELA,
+  ROTAS_INTERNAS,
+  REDIRECIONAMENTOS,
+  papelRequerido,
+} from '../route-config';
+import { tituloDaPagina } from '../route-config';
 
 /** Rotas publicas ficam fora do `ProtectedRoute` e nao tem titulo de menu. */
-const ROTAS_PUBLICAS = new Set(['/auth', '/forgot-password', '/reset-password', '/mfa-verify', '/mfa-enroll', '/unauthorized']);
+const ROTAS_PUBLICAS = new Set(ROTAS_PUBLICAS_TABELA.map((rota) => rota.path));
 
 interface RotaDoApp {
   path: string;
@@ -19,24 +28,16 @@ interface RotaDoApp {
   comLoader: boolean;
 }
 
-function rotasDoApp(fonte: string): RotaDoApp[] {
-  const rotas: RotaDoApp[] = [];
-  for (const linha of fonte.split('\n')) {
-    const m = linha.match(/<Route\s+path="([^"]+)"/);
-    if (!m) continue;
-    const path = m[1];
-    if (path === '*' || path.endsWith('/*')) continue;
-    rotas.push({
-      path,
-      redirect: /<Navigate\b/.test(linha),
-      protegida: linha.includes('<ProtectedRoute'),
-      comLoader: linha.includes('<SuspenseWrapper>'),
-    });
-  }
-  return rotas;
+/** O que o `App.tsx` monta: publicas, internas (atras do ProtectedRoute) e redirecionamentos. */
+function rotasDoApp(): RotaDoApp[] {
+  return [
+    ...ROTAS_PUBLICAS_TABELA.map((rota) => ({ path: rota.path, redirect: false, protegida: false, comLoader: true })),
+    ...ROTAS_INTERNAS.map((rota) => ({ path: rota.path, redirect: false, protegida: true, comLoader: true })),
+    ...REDIRECIONAMENTOS.map((rota) => ({ path: rota.de, redirect: true, protegida: false, comLoader: false })),
+  ];
 }
 
-const ROTAS = rotasDoApp(appSrc);
+const ROTAS = rotasDoApp();
 const INTERNAS = ROTAS.filter((r) => r.protegida);
 
 describe('ux-020 — inventario de rotas x consumidores', () => {
@@ -89,14 +90,11 @@ describe('ux-020 — inventario de rotas x consumidores', () => {
       expect(rota.comLoader, `${path} sem SuspenseWrapper`).toBe(true);
     });
 
-    it('o papel exigido pela config bate com o do App.tsx', () => {
+    it('o papel exigido pela config bate com o que o App.tsx aplica na guarda', () => {
       if (!rota.protegida) return;
-      const m = appSrc.split('\n').find((l) => l.includes(`path="${path}"`))?.match(/requiredRole="([^"]+)"/);
-      const doApp = m?.[1];
-      // Sem `requiredRole` na config a rota vale para qualquer papel (viewer e o
-      // nivel minimo em roleHierarchy), entao ausencia equivale a viewer.
       const daConfig = rotaPorPath(path)?.requiredRole ?? 'viewer';
-      if (!doApp) return;
+      // Ausencia de `requiredRole` na config equivale a viewer (nivel minimo em roleHierarchy).
+      const doApp = papelRequerido(path);
       expect(daConfig, `${path}: App exige ${doApp} e a config tem ${daConfig}`).toBe(doApp);
     });
   });

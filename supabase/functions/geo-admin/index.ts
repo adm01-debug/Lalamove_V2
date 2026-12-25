@@ -23,6 +23,7 @@ import {
 } from "./rotation.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { isServiceKeyToken } from "../_shared/serviceKey.ts";
 import {
   errorResponse,
   parseJsonBody,
@@ -47,6 +48,7 @@ function json(req: Request, body: unknown, status = 200): Response {
 function getCaller(req: Request): { uid: string | null; isServiceRole: boolean } {
   try {
     const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
+    if (isServiceKeyToken(token)) return { uid: null, isServiceRole: true };
     const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
     if (payload.role === "service_role") return { uid: null, isServiceRole: true };
     return { uid: payload.sub ?? null, isServiceRole: false };

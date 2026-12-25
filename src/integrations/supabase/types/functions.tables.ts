@@ -139,6 +139,19 @@ export type functions_t = {
         }
         Returns: undefined
       }
+      delivery_metrics_manager: {
+        Args: { p_days?: number }
+        Returns: {
+          avg_value: number | null
+          cached_at: string | null
+          cancelled_orders: number | null
+          completed_orders: number | null
+          delivery_date: string
+          in_progress_orders: number | null
+          total_orders: number | null
+          total_value: number | null
+        }[]
+      }
       driver_stats_manager: {
         Args: { p_limit?: number; p_metrica?: string }
         Returns: {
@@ -160,6 +173,17 @@ export type functions_t = {
       ensure_tracking_events_partition: {
         Args: { p_month: string }
         Returns: string
+      }
+      hourly_metrics_manager: {
+        Args: { p_hours?: number }
+        Returns: {
+          avg_value: number | null
+          cached_at: string | null
+          completed_orders: number | null
+          hour: string
+          total_orders: number | null
+          total_value: number | null
+        }[]
       }
       get_sla_metrics: {
         Args: { p_from: string; p_now?: string }
