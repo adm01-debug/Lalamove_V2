@@ -315,6 +315,10 @@ const SNAPSHOT_ACTIONS: Record<string, (body: Record<string, unknown>) => string
   'fleet-blocked': (body) => pageKey(body, 'get_fleet:2'),
   'list-orders': (body) =>
     typeof body?.last_id === 'string' && body.last_id ? `order_list_new:${body.last_id}` : 'order_list_new',
+  'user-info': () => 'get_user_info',
+  'corporate-info': () => 'get_corporate',
+  'last-order': () => 'get_laster_order',
+  'city-info': () => 'city_info',
   'download-receipt': (body) => `download_pdf_receipt:${String(body?.order_uuid ?? '')}`,
 };
 
@@ -453,6 +457,77 @@ async function manageFavoriteDriver(token: string, driverFid: string, action: 'a
 async function manageBlockedDriver(token: string, driverFid: string, action: 'block' | 'unblock') {
   const method = action === 'block' ? 'fleet_add_ban' : 'fleet_del_ban';
   return uapiRequest(method, token, { driver_fid: driverFid });
+}
+
+// Get order detail
+async function getOrderDetail(token: string, orderUuid: string) {
+  return uapiRequest('order_detail', token, {
+    order_uuid: orderUuid,
+    interest_id: 0,
+    daylight_zone: 'America/Sao_Paulo',
+  });
+}
+
+// Get order status
+async function getOrderStatus(token: string, orderUuid: string) {
+  return uapiRequest('order_status', token, {
+    order_uuid: orderUuid,
+    find_drivers: 0,
+    send_type: 0,
+  });
+}
+
+// Search orders
+async function searchOrders(
+  token: string,
+  args: { search_order_display_id?: string; order_statuses?: number[]; start_datetime?: string; end_datetime?: string }
+) {
+  return uapiRequest('order_search', token, args);
+}
+
+// Get last order
+async function getLastOrder(token: string) {
+  return uapiRequest('get_laster_order', token, {});
+}
+
+// Cancel order (UAPI)
+async function cancelOrderUapi(
+  token: string,
+  args: { order_uuid: string; reason?: string; reason_id?: number }
+) {
+  return uapiRequest('order_cancel', token, {
+    order_uuid: args.order_uuid,
+    reason: args.reason || '',
+    reason_id: args.reason_id || 0,
+    order_status: 0,
+    cancellation_fee_fen: 0,
+  });
+}
+
+// Get cancellation eligibility
+async function getCancelEligibility(token: string, orderUuid: string) {
+  return uapiRequest('order_cancellation_eligibility', token, { order_uuid: orderUuid });
+}
+
+// Get user info
+async function getUserInfo(token: string) {
+  return uapiRequest('get_user_info', token, {});
+}
+
+// Get corporate info
+async function getCorporateInfo(token: string) {
+  return uapiRequest('get_corporate', token, {});
+}
+
+// Get city info with vehicles and pricing
+async function getCityInfo(token: string) {
+  return uapiRequest('city_info', token, {
+    city_id: parseInt(CITY_ID),
+    fetch_spec_req: 1,
+    fetch_vehicle_std: 1,
+    fetch_vehicle_price: 1,
+    revision: parseInt(appRevision(), 10),
+  });
 }
 
 // Download receipt
@@ -858,6 +933,41 @@ serve(async (req) => {
       case 'list-orders':
         result = await listOrders(accessToken, body);
         break;
+      case 'order-detail':
+        if (!body.order_uuid) {
+          return jsonResponse({ error: 'order_uuid is required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        }
+        result = await getOrderDetail(accessToken, String(body.order_uuid));
+        break;
+
+      case 'order-status':
+        if (!body.order_uuid) {
+          return jsonResponse({ error: 'order_uuid is required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        }
+        result = await getOrderStatus(accessToken, String(body.order_uuid));
+        break;
+
+      case 'search-orders':
+        result = await searchOrders(accessToken, body);
+        break;
+
+      case 'cancel-order':
+        if (!body.order_uuid) {
+          return jsonResponse({ error: 'order_uuid is required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        }
+        result = await cancelOrderUapi(accessToken, { ...body, order_uuid: String(body.order_uuid) });
+        break;
+
+      case 'cancel-eligibility':
+        if (!body.order_uuid) {
+          return jsonResponse({ error: 'order_uuid is required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        }
+        result = await getCancelEligibility(accessToken, String(body.order_uuid));
+        break;
+
+      case 'last-order':
+        result = await getLastOrder(accessToken);
+        break;
       // --- Wallet ---
       case 'wallet-balance':
         result = await getWalletBalance(accessToken);
@@ -907,16 +1017,21 @@ serve(async (req) => {
           return jsonResponse({ error: 'order_uuid, driver_fid, and rating are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
         result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
-<<<<<<< ours
-=======
         break;
+
 
       // --- User & Account ---
       case 'user-info':
         result = await getUserInfo(accessToken);
->>>>>>> theirs
         break;
 
+      case 'corporate-info':
+        result = await getCorporateInfo(accessToken);
+        break;
+
+      case 'city-info':
+        result = await getCityInfo(accessToken);
+        break;
 
       // --- Receipts ---
       case 'download-receipt':
@@ -1068,7 +1183,6 @@ serve(async (req) => {
 
     // B-EDGE-04: escrita da UAPI nao sai daqui — o gateway assinado recusa
     // chamada de servidor (ret 10010). Fica na fila para o coletor executar
-<<<<<<< ours
     // dentro da pagina autenticada. Item 753: a chamada acima sempre volta com
     // ret != 0 (o servidor nao consegue escrever), entao a fila nao pode
     // depender de `ret === 0` — era isso que fazia o botao sempre dar erro.
@@ -1076,16 +1190,6 @@ serve(async (req) => {
       const pedido = resolverEscrita(action, body);
       if (!pedido) {
         return jsonResponse({ error: `payload incompleto para ${action}` }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
-=======
-    // dentro da pagina autenticada.
-    if (action && vaiParaFila(action) && result.ret === 0) {
-      const pedido = resolverEscrita(action, body);
-      if (!pedido) {
-        return new Response(
-          JSON.stringify({ error: `payload incompleto para ${action}` }),
-          { status: 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-        );
->>>>>>> theirs
       }
       const { data: naFila, error: erroFila } = await enfileirarEscrita(
         supabase,
@@ -1096,14 +1200,7 @@ serve(async (req) => {
       );
       if (erroFila || !naFila) {
         logger.error(`Fila de escrita ${action} indisponivel:`, erroFila ?? 'sem id');
-<<<<<<< ours
         return jsonResponse({ error: 'Nao foi possivel registrar o pedido' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
-=======
-        return new Response(
-          JSON.stringify({ error: 'Nao foi possivel registrar o pedido' }),
-          { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-        );
->>>>>>> theirs
       }
       result = {
         ret: 0,
@@ -1112,7 +1209,6 @@ serve(async (req) => {
       } as { ret: number; data?: unknown; msg?: string };
     }
 
-<<<<<<< ours
     return jsonResponse({
       ...result,
       _meta: {
@@ -1123,32 +1219,10 @@ serve(async (req) => {
         ...(endOfHistory && { endOfHistory: true }),
       },
     }, result.ret === 0 ? 200 : 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
-=======
-    return new Response(
-      JSON.stringify({
-        ...result,
-        _meta: {
-          tokenRefreshed: wasRefreshed,
-          servedFromSnapshot: snapshotCollectedAt !== null,
-          ...(snapshotCollectedAt && { snapshotCollectedAt }),
-          ...(servedFromItems && { servedFromItems: true }),
-          ...(endOfHistory && { endOfHistory: true }),
-        },
-      }),
-      { status: result.ret === 0 ? 200 : 400, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
->>>>>>> theirs
 
   } catch (error) {
     // B-EDGE-24: so a mensagem — o objeto pode carregar payload e sessao.
     logger.error('UAPI Error:', error instanceof Error ? error.message : String(error));
-<<<<<<< ours
     return jsonResponse({ error: 'Internal server error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
-=======
-    return new Response(
-      JSON.stringify({ error: 'Internal server error' }),
-      { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } }
-    );
->>>>>>> theirs
   }
 });
