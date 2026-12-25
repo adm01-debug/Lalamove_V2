@@ -127,20 +127,6 @@ BEGIN
   END IF;
   RAISE NOTICE 'ok: caso 6 - admin/manager e bloqueio de envio externo preservados';
 
-<<<<<<< HEAD
-  -- Caso 7: chamada de 6 args sem p_run_at continua imediata (o app sempre
-  -- manda os 6; a de 4 args era legado e a reconciliacao 20261224230000 a removeu).
-  PERFORM set_config('request.jwt.claim.sub', v_admin::text, false);
-  v_res := public.enfileirar_job('bitrix_sync', '{}'::jsonb, 5, 3, NULL, '{}'::jsonb);
-  IF (v_res ->> 'created')::boolean IS NOT TRUE THEN
-    RAISE EXCEPTION 'FALHOU: enfileirar_job de 6 args sem p_run_at recusou: %', v_res;
-  END IF;
-  SELECT next_retry_at INTO v_next FROM public.job_queue WHERE id = (v_res ->> 'id')::uuid;
-  IF v_next IS NOT NULL THEN
-    RAISE EXCEPTION 'FALHOU: enfileirar_job sem p_run_at gravou next_retry_at = %', v_next;
-  END IF;
-  RAISE NOTICE 'ok: caso 7 - enfileirar_job sem p_run_at continua imediato';
-=======
   -- Caso 7: chamada antiga de 4 args de enfileirar_job continua imediata.
   PERFORM set_config('request.jwt.claim.sub', v_admin::text, false);
   v_res := public.enfileirar_job('bitrix_sync', '{}'::jsonb, 5, 3);
@@ -152,7 +138,6 @@ BEGIN
     RAISE EXCEPTION 'FALHOU: enfileirar_job de 4 args gravou next_retry_at = %', v_next;
   END IF;
   RAISE NOTICE 'ok: caso 7 - enfileirar_job de 4 args continua imediato';
->>>>>>> origin/claude/feat-fila-agendamento-e-dlq-2212-2055
 
   -- Caso 8: sobrecargas antigas removidas e least privilege aplicado.
   IF to_regprocedure('public.add_job(text,jsonb,integer,integer,text,jsonb)') IS NOT NULL THEN
@@ -165,15 +150,6 @@ BEGIN
      OR has_function_privilege('authenticated', 'public.add_job(text,jsonb,integer,integer,text,jsonb,timestamptz)', 'EXECUTE') THEN
     RAISE EXCEPTION 'FALHOU: anon/authenticated executam add_job (so service_role deveria)';
   END IF;
-<<<<<<< HEAD
-  IF NOT has_function_privilege('authenticated', 'public.enfileirar_job(text,jsonb,integer,integer,timestamptz,jsonb)', 'EXECUTE') THEN
-    RAISE EXCEPTION 'FALHOU: authenticated nao tem EXECUTE em enfileirar_job';
-  END IF;
-  IF has_function_privilege('anon', 'public.enfileirar_job(text,jsonb,integer,integer,timestamptz,jsonb)', 'EXECUTE') THEN
-    RAISE EXCEPTION 'FALHOU: anon tem EXECUTE em enfileirar_job';
-  END IF;
-  IF NOT has_function_privilege('service_role', 'public.enfileirar_job(text,jsonb,integer,integer,timestamptz,jsonb)', 'EXECUTE') THEN
-=======
   IF NOT has_function_privilege('authenticated', 'public.enfileirar_job(text,jsonb,integer,integer,timestamptz)', 'EXECUTE') THEN
     RAISE EXCEPTION 'FALHOU: authenticated nao tem EXECUTE em enfileirar_job';
   END IF;
@@ -181,7 +157,6 @@ BEGIN
     RAISE EXCEPTION 'FALHOU: anon tem EXECUTE em enfileirar_job';
   END IF;
   IF NOT has_function_privilege('service_role', 'public.enfileirar_job(text,jsonb,integer,integer,timestamptz)', 'EXECUTE') THEN
->>>>>>> origin/claude/feat-fila-agendamento-e-dlq-2212-2055
     RAISE EXCEPTION 'FALHOU: service_role sem EXECUTE em enfileirar_job';
   END IF;
   RAISE NOTICE 'ok: caso 8 - assinaturas antigas removidas e privilegios corretos';
