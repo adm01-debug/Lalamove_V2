@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 1ad911d8c76c89558af38ad8e774568cc45a9b75763eea31ac5242f3d4d3095d)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 c9cba4ee58e458c53188dacb63a577780f04a415fe7b6da226fe422df845f71d)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -797,6 +797,30 @@ const lalamoveApiV1 = z
     }),
 
     // Conta — o gateway roteia `user`/`vehicles`/`service_areas` para cá.
+    // Item AI-4.7r: cotacao comparativa. Mesmo corpo da quotation ? as duas
+    // APIs recebem o trecho e a resposta traz o bloco comparacao.
+    z
+      .object({
+        action: z.literal("comparar-cotacao"),
+        stops: z
+          .array(
+            z
+              .object({
+                address: z.string().optional(),
+                coordinates: z
+                  .object({
+                    lat: z.union([z.string(), z.number()]),
+                    lng: z.union([z.string(), z.number()]),
+                  })
+                  .passthrough()
+                  .optional(),
+              })
+              .passthrough(),
+          )
+          .min(2, "stops precisa ter origem e destino"),
+      })
+      .passthrough(),
+
     z.object({ action: z.literal("user-info") }),
     z.object({ action: z.literal("city-info") }),
 
