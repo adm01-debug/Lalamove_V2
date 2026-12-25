@@ -3874,6 +3874,34 @@ components:
         - type: object
           properties:
             action:
+              const: comparar-cotacao
+            stops:
+              type: array
+              items:
+                type: object
+                properties:
+                  address:
+                    type: string
+                  coordinates:
+                    type: object
+                    properties:
+                      lat:
+                        anyOf:
+                          - type: string
+                          - type: number
+                      lng:
+                        anyOf:
+                          - type: string
+                          - type: number
+                    required:
+                      - lat
+                      - lng
+          required:
+            - action
+            - stops
+        - type: object
+          properties:
+            action:
               const: user-info
           required:
             - action
@@ -4200,6 +4228,34 @@ components:
                     type: string
           required:
             - action
+        - type: object
+          properties:
+            action:
+              const: comparar-cotacao
+            stops:
+              type: array
+              items:
+                type: object
+                properties:
+                  address:
+                    type: string
+                  coordinates:
+                    type: object
+                    properties:
+                      lat:
+                        anyOf:
+                          - type: string
+                          - type: number
+                      lng:
+                        anyOf:
+                          - type: string
+                          - type: number
+                    required:
+                      - lat
+                      - lng
+          required:
+            - action
+            - stops
         - type: object
           properties:
             action:
