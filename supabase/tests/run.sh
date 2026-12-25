@@ -78,17 +78,14 @@ LOCKOUT = '20260109204414_4f9e55d1-a4a0-41ad-b2c3-e7bc13f39347.sql'
 # Etapa 234: versao canonica (ACTIVE/ENDED) do encerramento de tracking.
 OPTEND = '20261208140100_tracking_status_normalizacao.sql'
 CLEAR = '20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql'
-<<<<<<< HEAD
 # DT-11 (item 718): add_job/enfileirar_job com p_run_at (agendamento).
 AGENDA = '20261219120000_agenda_job_para_o_futuro.sql'
 # A reconciliacao (era 20270111090000) recria `enfileirar_job` com 6 args e da
-# DROP na sobrecarga de 4 — as duas precisam entrar na mesma ordem, senao o
+# DROP na sobrecarga de 4 ? as duas precisam entrar na mesma ordem, senao o
 # 01_functions.sql fica com o GRANT apontando para uma assinatura ja removida.
 AGENDA_RECONCILIA = '20261224230000_enfileirar_job_reconcilia_agenda_e_metadata.sql'
-=======
 # DT-12 (item 719): entrega do webhook de status e alerta de job que falhou.
 WEBHOOKJOB = '20261219140000_webhook_status_de_job.sql'
->>>>>>> origin/claude/feat-fila-webhook-limpezas-2212-2140
 
 parts = ['-- GERADO por supabase/tests/run.sh — nao editar a mao.',
          '-- Funcoes reais copiadas das migrations, sem alteracao de logica.', '']
