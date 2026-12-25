@@ -68,7 +68,7 @@
       "filename": "20260813125422_795480be_mcp_helpers_2.sql",
       "ledger_name": "795480be_mcp_helpers_2",
       "kind": "ledger-only/name-and-file-pinned",
-      "file_sha256": "9f0b2ba11257c9c85388dc02ae77ba720c291abcb74048adf3063228c396f5b9",
+      "file_sha256": "e536858bfe8e93c14847e17789876d8b81f38e4b18624fb75efbea541ef5e81a",
       "justification": "Arquivo recuperado da branch lovable-sync (PR #88) com nome de export UUID; o ledger guarda a mesma versao sob o slug 795480be_mcp_helpers_2, sem statements nem hash. Renomeado para o slug do ledger e fixado pelo hash do arquivo."
     },
     {
