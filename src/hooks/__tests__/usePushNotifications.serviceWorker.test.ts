@@ -9,7 +9,18 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 const showNotificationMock = vi.fn().mockResolvedValue(undefined);
 const getRegistrationMock = vi.fn();
 
+// O horario de silencio e decidido por `new Date().getHours()`: sem relogio fixo
+// o teste depende da hora da maquina. A janela usada abaixo vai de 0 a 23 e o
+// fim e exclusivo (`now < endHour`), entao as 23h o teste caia — 1 hora por dia
+// de CI vermelho sem nenhum codigo errado. Fixar a hora *local* (e nao um
+// instante em UTC) mantem o teste valido em qualquer fuso.
+const HORA_LOCAL_DO_TESTE = 10;
+
 beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  const agora = new Date();
+  agora.setHours(HORA_LOCAL_DO_TESTE, 0, 0, 0);
+  vi.setSystemTime(agora);
   localStorage.clear();
   showNotificationMock.mockClear();
   getRegistrationMock.mockReset();
@@ -29,6 +40,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
 });
 
