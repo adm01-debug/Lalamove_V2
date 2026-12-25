@@ -62,7 +62,7 @@
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
     "lucide-react": "^0.462.0",
-    "mapbox-gl": "^3.30.0",
+    "mapbox-gl": "^3.37.1",
     "papaparse": "^5.7.1",
     "pg": "^8.23.1",
     "react": "^19.3.1",
