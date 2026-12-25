@@ -56,6 +56,30 @@
       "justification": "Versao aplicada por agente direto no banco via MCP, sem arquivo no repo e sem statements registrados no ledger. O stub mantem a versao na cadeia sem reexecutar DDL."
     },
     {
+      "version": "20260813124905",
+      "filename": "20260813124905_c5b09dca_mcp_helpers_baseline.sql",
+      "ledger_name": "c5b09dca_mcp_helpers_baseline",
+      "kind": "ledger-only/name-and-file-pinned",
+      "file_sha256": "dc4e319e004805a041fe361d94d243b82d85de22b628988ab26154ace98a143e",
+      "justification": "Arquivo recuperado da branch lovable-sync (PR #88) com nome de export UUID; o ledger guarda a mesma versao sob o slug c5b09dca_mcp_helpers_baseline, sem statements nem hash. Renomeado para o slug do ledger e fixado pelo hash do arquivo."
+    },
+    {
+      "version": "20260813125422",
+      "filename": "20260813125422_795480be_mcp_helpers_2.sql",
+      "ledger_name": "795480be_mcp_helpers_2",
+      "kind": "ledger-only/name-and-file-pinned",
+      "file_sha256": "9f0b2ba11257c9c85388dc02ae77ba720c291abcb74048adf3063228c396f5b9",
+      "justification": "Arquivo recuperado da branch lovable-sync (PR #88) com nome de export UUID; o ledger guarda a mesma versao sob o slug 795480be_mcp_helpers_2, sem statements nem hash. Renomeado para o slug do ledger e fixado pelo hash do arquivo."
+    },
+    {
+      "version": "20260813143344",
+      "filename": "20260813143344_cc47eddb_mcp_helpers_3.sql",
+      "ledger_name": "cc47eddb_mcp_helpers_3",
+      "kind": "ledger-only/name-and-file-pinned",
+      "file_sha256": "3ae57bf3ef25b7381469f00d7990ec8592e82ae8c1bbc8e4b2caa5a2706f2bcb",
+      "justification": "Arquivo recuperado da branch lovable-sync (PR #88) com nome de export UUID; o ledger guarda a mesma versao sob o slug cc47eddb_mcp_helpers_3, sem statements nem hash. Renomeado para o slug do ledger e fixado pelo hash do arquivo."
+    },
+    {
       "version": "20260821130000",
       "filename": "20260821130000_baseline_migracao_lovable_iecgydon.sql",
       "ledger_name": "baseline_migracao_lovable_iecgydon",
@@ -90,6 +114,90 @@
       "file_sha256": "6d0ebc73309e56737dc7d04af5c75405911621eddf365ef04dd473d9a2ce691d",
       "ledger_statements_sha256": "e55042bc47cfa28497cf823a8eb1fcfa9180e9cddb8f7547f5abe76a9fe32a29",
       "justification": "Aplicada direto no banco antes de existir arquivo no repo e sem statements no ledger. O SQL original, da modelagem antiga, esta aposentado em _superseded/ e foi substituido por 20261123170000_indices_fk_faltantes.sql."
+    },
+    {
+      "version": "20261122110913",
+      "filename": "20261122110913_revoke_anon_geo_rpcs.sql",
+      "ledger_name": "revoke_anon_geo_rpcs",
+      "kind": "ledger-divergence/pinned-replay",
+      "reason": "safer-replay",
+      "related_migration": null,
+      "file_sha256": "b1df612536d1b054310eccfcd9942619b4e9c0dc3febc25a4e5e065b45a0bbde",
+      "file_sql_sha256": "822ae07d4783158bc1912bb623e5107cc9002d519e1143a9c200ed6ee18b6d0f",
+      "ledger_sql_sha256": "2f8e656be76bbcbccbf9911fe8a1447a55b607f8147d85b02b22029fc779556b",
+      "ledger_statements_sha256": "6dacdf83dc8de9c227321652b325df381348797bc46cc1a876ee85875f224305",
+      "justification": "Ledger guarda os 5 REVOKE originais, aplicados antes de 20261122130100_geo_foundation.sql (que cria as funcoes). O arquivo local virou no-op (select 1) para nao quebrar o db reset; o REVOKE de verdade esta em 20261123190001_revoke_anon_geo_rpcs.sql."
+    },
+    {
+      "version": "20261122120000",
+      "filename": "20261122120000_baseline_order_status_values.sql",
+      "ledger_name": "baseline_order_status_values",
+      "kind": "ledger-only/name-and-file-pinned",
+      "file_sha256": "2198219053396663a817bf261e75d91414cecedb0ed2dbabe55415f1aa03d510",
+      "justification": "Aplicada via Management API em 2026-11-21; o ledger so tem a prosa de registro, sem SQL nem hash. O arquivo local traz o SQL real do baseline do enum de status de pedido e fica fixado pelo hash."
+    },
+    {
+      "version": "20261122120100",
+      "filename": "20261122120100_lalamove_integration_columns.sql",
+      "ledger_name": "lalamove_integration_columns",
+      "kind": "ledger-only/name-and-file-pinned",
+      "file_sha256": "8a6b9273134f8904371ac2af11852d06b421ea7086a525051a368637ffac15ba",
+      "justification": "Aplicada via Management API em 2026-11-21; o ledger so tem a prosa de registro, sem SQL nem hash. O arquivo local traz o SQL real das colunas de integracao Lalamove e fica fixado pelo hash."
+    },
+    {
+      "version": "20261122120200",
+      "filename": "20261122120200_job_queue_system.sql",
+      "ledger_name": "job_queue_system",
+      "kind": "ledger-only/name-and-file-pinned",
+      "file_sha256": "9041447d2b57d12ea0053069bc5e92752d195b3c62db3b1e4353b4d4e5a75d81",
+      "justification": "Aplicada via Management API em 2026-11-21; o ledger so tem a prosa de registro, sem SQL nem hash. O arquivo local traz o SQL real do job_queue (docs/MIGRATION_RECONCILIATION_2026-11.md) e fica fixado pelo hash."
+    },
+    {
+      "version": "20261123120000",
+      "filename": "20261123120000_geo_budget_cron.sql",
+      "ledger_name": "geo_budget_cron",
+      "kind": "ledger-only/name-and-file-pinned",
+      "file_sha256": "2f55e3b1bda1f3509cf2072f08bb58a5fa78b746e23f8338555d28273fa08803",
+      "justification": "Aplicada direto no banco; o ledger so tem a prosa de registro, sem SQL nem hash. O arquivo local traz o SQL real do aviso geo_budget e do cron geo-budget-notify e fica fixado pelo hash."
+    },
+    {
+      "version": "20261126180000",
+      "filename": "20261126180000_hardening_searchpath_indices_fk.sql",
+      "ledger_name": "hardening_searchpath_indices_fk",
+      "kind": "ledger-divergence/pinned-replay",
+      "reason": "safer-replay",
+      "related_migration": null,
+      "file_sha256": "87ab4ffca568977665a81da6d1f1d4e3b8f14ce269cf05490661b19ba10a1b5b",
+      "file_sql_sha256": "465589da72dea5d1e1d1938ffdada4b1587f35ac0c1b2008caf3bb5b9d6d602e",
+      "ledger_sql_sha256": "25a0615ef0d4b00451cc493692f4691b006565c036ea47e1d6c13f2f016ca92a",
+      "ledger_statements_sha256": "8a198f292f46f5146e90eb9914a00ef377392fe3cfa73a6c1a526b8334f95f23",
+      "justification": "Ledger guarda a versao aplicada sem o indice system_logs_user_id_idx; o arquivo local (PR #758) acrescenta esse indice com IF NOT EXISTS para o replay do zero fechar as FKs indexadas. Producao ainda nao tem o indice."
+    },
+    {
+      "version": "20261126190000",
+      "filename": "20261126190000_audit_log_policies_restritas.sql",
+      "ledger_name": "audit_log_policies_restritas",
+      "kind": "ledger-divergence/pinned-replay",
+      "reason": "safer-replay",
+      "related_migration": null,
+      "file_sha256": "df1bfe4bc0f335a4c125d1a1084f14788a851d7792b98f975abd69c317567782",
+      "file_sql_sha256": "a1fa58af53fa7c13ec6eafc22abf31f695f7e013298679b3c957c15468d8b946",
+      "ledger_sql_sha256": "092d133a49420f800c053db0d02bbb1aef3edda08a53ac6dcafa4fc155be0325",
+      "ledger_statements_sha256": "1f0ba99d52c1cfa23dd0e8814f2b7dad69fe0aece6aefcaa0bdb73b69fd41fc1",
+      "justification": "Ledger guarda a versao aplicada com a checagem ampla (qual ou with_check = true); o arquivo local restringe o DROP a policies INSERT/SELECT abertas ou expostas a public/anon, que e o replay mais seguro."
+    },
+    {
+      "version": "20270104000400",
+      "filename": "20270104000400_recupera_policies_geo_blocks.sql",
+      "ledger_name": "recupera_policies_geo_blocks",
+      "kind": "ledger-divergence/pinned-replay",
+      "reason": "ledger-summary",
+      "related_migration": null,
+      "file_sha256": "0aadc8441e0f88f884fa3bf48cdb62b04f74e00952411e2592e96028618e83e9",
+      "file_sql_sha256": "cb7ba102151167614e05bf084381e514ab0ec6961d4bc5f9577f7fd33155eb0d",
+      "ledger_sql_sha256": "8de6617ca2d25660d892780376efbd6e546883f3363faa76c2a4684e27490ca6",
+      "ledger_statements_sha256": "ee3f577dff304651345838c3262b68d4df9e57f3665ed54c0d0df9b3ea7fc933",
+      "justification": "Ledger registrou 7 statements sem o trigger update_geo_blocks_updated_at (que existe em producao); o arquivo local e o replay alinhado a producao com as policies de geo_blocks e o trigger de updated_at."
     }
   ]
 }

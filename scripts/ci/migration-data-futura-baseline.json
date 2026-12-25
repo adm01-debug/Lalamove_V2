@@ -150,6 +150,12 @@
   "20260723174804_fdc57530-908c-4784-9758-01d59f616f3b.sql",
   "20260726162225_ee473b1b-27ac-43c6-9548-ad89eede55d5.sql",
   "20260726183530_dba04ac0-388f-4e70-972f-15110f056791.sql",
+<<<<<<< HEAD
+=======
+  "20260813124905_c5b09dca_mcp_helpers_baseline.sql",
+  "20260813125422_795480be_mcp_helpers_2.sql",
+  "20260813143344_cc47eddb_mcp_helpers_3.sql",
+>>>>>>> 8de26846 (fix(migrations): reconcilia as 12 divergencias entre repo e ledger no manifesto de evidencia)
   "20260821130000_baseline_migracao_lovable_iecgydon.sql",
   "20260828000001_seed_fix_rls.sql",
   "20260828000002_dashboard_fixes.sql",
