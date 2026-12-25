@@ -4,7 +4,6 @@ Exports JSON dos workflows n8n que operam a cotação, o pedido, o rastreamento 
 Lalamove. Ficam versionados aqui porque são parte da operação e não existem em nenhum outro lugar
 do repositório — só na instância n8n.
 
-<<<<<<< HEAD
 O Bitrix24 foi descomissionado (migrations `20261221150000_descomissiona_bitrix24.sql` e
 `20261221153101_desliga_bitrix24.sql`). Os fluxos abaixo falam com as edges do próprio projeto:
 
@@ -15,11 +14,6 @@ O Bitrix24 foi descomissionado (migrations `20261221150000_descomissiona_bitrix2
 | `lalamove-api` (action `get-order`) | busca o pedido e sincroniza `lalamove_stop_proofs` (POP/POD) |
 | `lalamove-webhook` | webhook oficial da Lalamove: status, histórico, POP e POD |
 | `geo-gateway` (action `geocode`) | geocodificação de coleta e entrega |
-=======
-Ver `docs/integracoes/README.md` (visão geral) e
-`supabase/functions/lalamove-webhook/security.ts` (assinatura HMAC usada pelo n8n). O caminho
-`supabase/functions/_shared/security.ts` nunca existiu — item 883 do quadro de auditoria.
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
 
 ## Conteúdo
 

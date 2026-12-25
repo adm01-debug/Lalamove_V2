@@ -92,13 +92,8 @@ A quarentena tem efeito de verdade: `playwright.config.ts:20` usa
 
 | Script do Zapp | Motivo |
 |---|---|
-<<<<<<< HEAD
 | `reuso-arvore.mjs` | Dispensa a CI do push quando a árvore já foi aprovada na PR. Só funciona com branch protection `strict=true` + squash — **premissa vencida (item 829, 2026-12-17):** a `main` deste repo hoje tem branch protection com 10 required checks (ver `docs/agentes/github-ci.md`), então a árvore pode coincidir de fato. O script continua fora da CI porque precisa de um job próprio dentro do `ci.yml`; sem `strict=true` na branch protection o ganho é zero. |
 | `fila-merge` com `github-settings-baseline.json` | Portado, mas **sem** o baseline: a `main` tem branch protection com 10 required checks (medido pela API em 2026-12-18), mas o baseline do Zapp não tem equivalente aqui. A regra "check vermelho segura a PR" passou a valer para todos os checks do rollup (fail-closed). |
-=======
-| `reuso-arvore.mjs` | Dispensa a CI do push quando a árvore já foi aprovada na PR. Só funciona com branch protection `strict=true` + squash — **premissa vencida (item 829, 2026-12-17):** a `main` deste repo hoje tem branch protection com 10 required checks (ver `docs/agentes/github-ci.md`), então a árvore pode coincidir de fato. O script continua fora da CI por outro motivo: ele precisa de um job dentro do `ci.yml`. Além disso precisaria de um job dentro do `ci.yml`, que está bloqueado. Zero benefício hoje. |
-| `fila-merge` com `github-settings-baseline.json` | Portado, mas **sem** o baseline: não existe `required_status_checks` aqui. A regra "check vermelho segura a PR" passou a valer para todos os checks do rollup (fail-closed). |
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
 | `check-audit-pdf-determinism.mjs` | Verifica que `generate_audit_pdf.ts` gera PDF byte-idêntico em 3 fusos. Este repo não tem gerador de PDF — `docs/audit_report.pdf` é arquivo estático commitado. Sem o gerador, o guarda não tem o que rodar. |
 | `check-claude-md-integrity.mjs` | Já existe equivalente: `scripts/ci/check-agents-md-integrity.mjs`. |
 | `commit-msg-lint.mjs` | Já existe neste repo. |

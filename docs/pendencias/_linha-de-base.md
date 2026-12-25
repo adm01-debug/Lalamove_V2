@@ -9,14 +9,9 @@
 > que já nascia desatualizado. O inventário mora em `inventario/estado/`, que é
 > o lugar certo (ver `inventario/estado/README.md`) — aqui fica só o que se prova rodando comando.
 >
-<<<<<<< HEAD
 > **Correção de 2026-12-17 (item 827), ajustada em 2026-12-22 (item 870):** a versão anterior apontava
 > para um mapa do repositório que não existe em `docs/`. O inventário de fato é gerado por
 > `scripts/inventario/` e versionado em `inventario/estado/`.
-=======
-> **Correção de 2026-12-17 (item 827):** a versão anterior apontava para `docs/mapa-repo.md`, arquivo que
-> não existe. O inventário de fato é gerado por `scripts/inventario/` e versionado em `inventario/estado/`.
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
 
 ## Comandos de validação
 

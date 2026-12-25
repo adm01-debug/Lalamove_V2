@@ -255,16 +255,11 @@
     "reducedMotionDesc": "Minimiza efeitos de movimento",
     "highContrast": "Alto contraste",
     "highContrastDesc": "Aumenta o contraste das cores",
-<<<<<<< HEAD
     "fontSize": "Tamanho do texto",
     "fontSizeDesc": "Ajusta o tamanho da fonte em todo o app",
     "fontSizeSmall": "Pequeno",
     "fontSizeMedium": "Médio",
     "fontSizeLarge": "Grande",
-=======
-    "largerText": "Texto maior",
-    "largerTextDesc": "Aumenta o tamanho da fonte",
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
     "keyboardNavigation": "Navegação por Teclado",
     "focusIndicators": "Indicadores de foco visíveis",
     "focusIndicatorsDesc": "Destaca elementos selecionados",

@@ -1,12 +1,6 @@
-<<<<<<< HEAD
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { statusDaBorda } from "./borda.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
-=======
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { statusDaBorda } from "./borda.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
 import { logger } from "../_shared/logger.ts";
 import { persistOrderCoordinates, stopsCoords } from './coordinates.ts';
 import { persistStopProofs } from './proofsSync.ts';
@@ -2317,17 +2311,7 @@ serve(async (req) => {
     // e o pedido JA foi cancelado nesse ponto - antes o erro virava 500 e o
     // front dizia que o cancelamento falhou. O corpo `{data:{success:true}}`
     // existe e o lalamove-gateway/ o front esperam JSON, entao sai como 200.
-<<<<<<< HEAD
     return jsonResponse(result, statusDaBorda(result.status), { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
-=======
-    return new Response(
-      JSON.stringify(result),
-      { 
-        status: statusDaBorda(result.status),
-        headers: { ...corsFor(req), 'Content-Type': 'application/json' } 
-      }
-    );
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
 
   } catch (error) {
     logger.error('Lalamove API error:', error);

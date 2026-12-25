@@ -128,7 +128,6 @@ export function BackButton({
         <div className="flex-shrink-0 animate-scale-in">
           <Tooltip>
             <TooltipTrigger asChild>
-<<<<<<< HEAD
               {travado ? (
                 <Button
                   variant={variant}
@@ -156,30 +155,6 @@ export function BackButton({
                   </Link>
                 </Button>
               )}
-=======
-              <Button
-                variant={variant}
-                size={showLabel ? 'default' : size}
-                onClick={handleBack}
-                className={cn(
-                  "group transition-all duration-300 relative overflow-hidden",
-                  variant === 'glass' && "bg-background/20 backdrop-blur-md border-border/30 hover:bg-background/40 hover:border-primary/30",
-                  !showLabel && "rounded-xl h-10 w-10",
-                  className
-                )}
-                /* UX-030: o leitor de tela precisa ouvir o destino, nao so "voltar" */
-                aria-label={showLabel ? label : 'Voltar para a página anterior'}
-              >
-                {/* Hover glow effect */}
-                <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                
-                <ArrowLeft className={cn(
-                  "w-4 h-4 relative z-10 transition-transform duration-300 group-hover:-translate-x-1",
-                  showLabel && "mr-2"
-                )} />
-                {showLabel && <span className="relative z-10 font-medium">{label}</span>}
-              </Button>
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
             </TooltipTrigger>
             <TooltipContent side="right" sideOffset={10} className="bg-background/95 backdrop-blur-xl border-border/50 text-xs">
               <p>{textoDoVoltar}</p>

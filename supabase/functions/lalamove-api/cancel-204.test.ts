@@ -41,11 +41,7 @@ Deno.test("borda: erro real (404/422/500) nao e mascarado", () => {
 Deno.test("index.ts usa a borda extraida (nao voltou a copiar a regra)", async () => {
   const fonte = await Deno.readTextFile(new URL("./index.ts", import.meta.url));
   assert(
-<<<<<<< HEAD
     /statusDaBorda\(result\.status\)/.test(fonte),
-=======
-    fonte.includes("status: statusDaBorda(result.status)"),
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
     "a borda voltou a propagar 204 com corpo — o cancelamento volta a responder 500 depois de cancelar",
   );
 });

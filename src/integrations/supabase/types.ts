@@ -29,11 +29,7 @@ export type Database = {
     PostgrestVersion: "14.15"
   }
   public: {
-<<<<<<< HEAD
     Tables: acesso_t & alerts_t & contrato_t & credenciais_t & drivers_t &
-=======
-    Tables: acesso_t & alerts_t & bitrix24_t & contrato_t & credenciais_t & drivers_t &
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
       externos_t & geo_t & lalamove_t & lalamove_api_t & lalamove_pedido_t & mensageria_t & pedidos_t &
       risco_t & sistema_t & tracking_t;
     Views: views_t;

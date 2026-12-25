@@ -1,6 +1,5 @@
 # P-09 · Validacao de transicoes de status ausente no schema
 
-<<<<<<< HEAD
 **Status:** RESOLVIDO — enum completo e guarda de transicao existem no repo (conferido em 2026-12-19, item 824)
 **Origem:** o glossário/lacunas gerado na branch `contexto` (secao lacunas)
 
@@ -11,17 +10,6 @@
 > - `drivers.status` (`driver_status`) e `driver_approval_queue.status` (`approval_status`) sao enums; colunas text sem CHECK restantes estao sem uso.
 >
 > Nada pendente nesta frente.
-=======
-**Status:** ENCERRADO (real, nao apenas documental) — verificado no banco real em 2026-11-20 e reconferido
-em 2026-12-18
-
-> **Por que nao e "OBSOLETO":** "obsoleto" diz que a pendencia nao existe mais por ter perdido o sentido.
-> Aqui ela foi **resolvida**: o enum e os tipos existem e sao a garantia. O defeito original era real em
-> 2026-11, e marcá-lo de obsoleto faz o proximo agente achar que nunca houve problema.
-**Origem:** docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md (seção lacunas)
-
-> **Verificação real:** `lalamove_orders.status` é um **enum `order_status`** com **11** valores (PENDING, MATCHED, ON_GOING, PICKED_UP, COMPLETED, CANCELLED, REJECTED, EXPIRED, **QUOTED, ASSIGNING_DRIVER, DELIVERING**) — a nota de 2026-11 dizia 8; os tres ultimos entraram depois e estao em `src/integrations/supabase/types.ts:89-100` — o Postgres já rejeita valores inválidos, não é coluna text. O mesmo para `drivers.status` (`driver_status`: APPROVED/BLOCKED/PENDING_APPROVAL) e `driver_approval_queue.status` (`approval_status`). Colunas text sem CHECK restantes (`internal_status`, `alerts_sent`, bitrix24) estão **100% não-usadas** (todos os valores NULL/vazios nas ~50 ordens de produção) — sem dado inválido possível hoje. Nada a corrigir; transições são regra de aplicação (código), não de schema.
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
 
 ## Problema
 Vários status têm valores conhecidos mas NENHUM mapa de transições (CHECK/enum) no banco. Exemplos:

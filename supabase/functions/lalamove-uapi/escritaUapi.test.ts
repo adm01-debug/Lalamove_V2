@@ -65,11 +65,7 @@ Deno.test("so as acoes de escrita passam pela fila", () => {
   for (const a of ["favorite-driver", "block-driver", "rate-driver", "exchange-coupon"]) {
     assertEquals(vaiParaFila(a), true, a);
   }
-<<<<<<< HEAD
   for (const a of ["list-orders","coupons","wallet-transactions","fleet-favorites"]) {
-=======
-  for (const a of ["list-orders", "wallet-balance", "coupons", "user-info", "cancel-order"]) {
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
     assertEquals(vaiParaFila(a), false, a);
   }
 });

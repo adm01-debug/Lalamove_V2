@@ -1,9 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-<<<<<<< HEAD
 // Fonte: supabase/functions/_shared/schemas.ts (sha256 1ad911d8c76c89558af38ad8e774568cc45a9b75763eea31ac5242f3d4d3095d)
-=======
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 6d478dbcfcf18211fe3f317e849db3729a9f955c70b8a5ee232b1214b9fed4b3)
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).

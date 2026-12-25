@@ -1,10 +1,3 @@
 {
-<<<<<<< HEAD
   "_nota": "Divida conhecida: cada entrada aqui e uma divergencia aceita de proposito, com motivo. Quando o motivo deixar de valer, a entrada tem de sair -- entrada que nao casa mais com nenhuma divergencia e reportada e derruba o check, para a baseline nao apodrecer."
-=======
-  "_nota": "Divida conhecida: cada entrada aqui e uma divergencia aceita de proposito, com motivo. Quando o motivo deixar de valer, a entrada tem de sair -- entrada que nao casa mais com nenhuma divergencia e reportada e derruba o check, para a baseline nao apodrecer.",
-  "relacao-fantasma": {
-    "lalamove_uapi_write_queue": "Criada por supabase/migrations/20261217230000_fila_de_escrita_da_uapi.sql, ainda NAO aplicada em producao (DDL pendente de aprovacao do dono). O tipo esta correto e antecipa a tabela; sai desta baseline quando a migration rodar."
-  }
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
 }

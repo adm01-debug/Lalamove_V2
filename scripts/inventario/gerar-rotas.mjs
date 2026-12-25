@@ -190,7 +190,6 @@ export function lerRotas(raiz) {
   const componentes = componentesDoApp(app);
   const registro = (caminho, componente, extras = {}) => {
     const esp = componente ? componentes[componente] : null;
-<<<<<<< HEAD
     const alvo = esp ? resolverImport(raiz, absApp, esp) : null;
     return {
       caminho,
@@ -209,30 +208,6 @@ export function lerRotas(raiz) {
   // Publicas: fora do ProtectedRoute e do AppLayout.
   for (const m of blocoDeTabela(config, 'ROTAS_PUBLICAS').matchAll(/\{\s*path:\s*'([^']+)'\s*,\s*componente:\s*'([^']+)'\s*\}/g)) {
     rotas.push(registro(m[1], m[2]));
-=======
-    const alvo = esp ? resolverImport(raiz, abs, esp) : null;
-    const layout = pilha[pilha.length - 1] ?? null;
-    if (caminho) {
-      rotas.push({
-        caminho,
-        componente,
-        arquivo: alvo ? rel(raiz, alvo) : null,
-        layout,
-        protegida: pedaco.includes('<ProtectedRoute'),
-        papel,
-        // D-2.9-MFA: o padrao do componente e `requireMFA = true`
-        // (ProtectedRoute.tsx:24), entao <ProtectedRoute> sem a prop PEDE MFA e
-        // so `requireMFA={false}` dispensa. A regex antiga contava todo
-        // ProtectedRoute como se pedisse, inflando `rotas_com_mfa`.
-        requer_mfa: pedaco.includes('<ProtectedRoute') &&
-          !/requireMFA=\{\s*false\s*\}/.test(pedaco),
-        redireciona: (pedaco.match(/<Navigate\s+to=["']([^"']+)["']/) || [])[1] ?? null,
-      });
-    } else if (componente) {
-      pilha.push(componente); // rota de layout: envolve as proximas
-    }
-    for (let i = (pedaco.match(/<\/Route>/g) || []).length; i > 0; i -= 1) pilha.pop();
->>>>>>> origin/claude/fix-lote-edge-front-261217-2145
   }
 
   // Internas: ROTA_INICIAL + ROTAS_ADMIN + ROTAS_COM_MFA + ROTAS_SEM_MFA.
@@ -249,7 +224,7 @@ export function lerRotas(raiz) {
       protegida: true,
       papel: (attrs.match(/papel:\s*'([^']+)'/) || [])[1] ?? null,
       // O padrao do ProtectedRoute e exigir MFA (ProtectedRoute.tsx:24); so `requireMFA: false` dispensa.
-      requer_mfa: attrs.includes('requireMFA: true'),
+      requer_mfa: !/requireMFA\s*:\s*false/.test(attrs),
     }));
   }
 
