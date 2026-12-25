@@ -156,11 +156,11 @@ $function$;
 
 DROP FUNCTION IF EXISTS public.enfileirar_job(text, jsonb, integer, integer);
 
-COMMENT ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz) IS
+COMMENT ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz, jsonb) IS
   'Enfileira job em job_queue. 20270105091000: tipos de envio externo exigem admin; priority e max_attempts limitados a 1..10. p_run_at (opcional) agenda o job para o futuro (next_retry_at).';
 
 -- enfileirar_job e ferramenta operacional (gerente/admin): anon nunca teve
 -- motivo para enfileirar job. Grants iguais aos vigentes em producao.
-REVOKE ALL ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz) TO authenticated;
-GRANT EXECUTE ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz) TO service_role;
+REVOKE ALL ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz, jsonb) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz, jsonb) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz, jsonb) TO service_role;
