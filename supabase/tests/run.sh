@@ -80,6 +80,10 @@ OPTEND = '20261208140100_tracking_status_normalizacao.sql'
 CLEAR = '20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql'
 # DT-11 (item 718): add_job/enfileirar_job com p_run_at (agendamento).
 AGENDA = '20261219120000_agenda_job_para_o_futuro.sql'
+# A reconciliacao (era 20270111090000) recria `enfileirar_job` com 6 args e da
+# DROP na sobrecarga de 4 — as duas precisam entrar na mesma ordem, senao o
+# 01_functions.sql fica com o GRANT apontando para uma assinatura ja removida.
+AGENDA_RECONCILIA = '20261224230000_enfileirar_job_reconcilia_agenda_e_metadata.sql'
 
 parts = ['-- GERADO por supabase/tests/run.sh — nao editar a mao.',
          '-- Funcoes reais copiadas das migrations, sem alteracao de logica.', '']
@@ -108,7 +112,7 @@ parts += ['-- privilegios de retry_job (REVOKE/GRANT reais da migration)',
           privileges('20261231130000_retry_job_manual.sql', 'retry_job'), '']
 parts += ['-- privilegios de add_job/enfileirar_job (REVOKE/GRANT reais da migration)',
           privileges(AGENDA, 'add_job'),
-          privileges(AGENDA, 'enfileirar_job'), '']
+          privileges(AGENDA_RECONCILIA, 'enfileirar_job'), '']
 (here / '01_functions.sql').write_text('\n'.join(parts) + '\n', encoding='utf-8')
 print('01_functions.sql regenerado a partir das migrations')
 # get_next_jobs real fica fora de 01_functions.sql: 02_scenarios.sql troca a
