@@ -111,7 +111,7 @@ for fn, src in [('geo_haversine_m', FOUNDATION),
 parts += ['-- privilegios de retry_job (REVOKE/GRANT reais da migration)',
           privileges('20261231130000_retry_job_manual.sql', 'retry_job'), '']
 parts += ['-- privilegios de add_job/enfileirar_job (REVOKE/GRANT reais da migration)',
-          privileges(AGENDA_RECONCILIA, 'add_job'),
+          privileges(AGENDA, 'add_job'),
           privileges(AGENDA_RECONCILIA, 'enfileirar_job'), '']
 (here / '01_functions.sql').write_text('\n'.join(parts) + '\n', encoding='utf-8')
 print('01_functions.sql regenerado a partir das migrations')
