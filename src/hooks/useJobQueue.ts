@@ -30,6 +30,8 @@ interface JobQueueItem {
   updatedAt: string;
   completedAt?: string;
   nextRetryAt?: string;
+  deadLetteredAt?: string;
+  deadLetterReason?: string;
 }
 
 type JobPayload = {
@@ -132,11 +134,16 @@ export const useJobQueue = (status?: string, limit = 50) => {
     queryFn: async (): Promise<JobQueueItem[]> => {
       let query = supabase
         .from('job_queue')
-        .select('attempts,completed_at,created_at,created_by,dedup_key,error_message,error_stack,id,max_attempts,metadata,next_retry_at,payload,priority,started_at,status,type,updated_at')
+        .select('attempts,completed_at,created_at,created_by,dedup_key,dead_letter_reason,dead_lettered_at,error_message,error_stack,id,max_attempts,metadata,next_retry_at,payload,priority,started_at,status,type,updated_at')
         .order('created_at', { ascending: false })
         .limit(limit);
 
-      if (status) query = query.eq('status', status);
+      if (status === 'DLQ') {
+        // Esgotados: FAILED com marca de dead letter (nao e status proprio no CHECK).
+        query = query.eq('status', 'FAILED').not('dead_lettered_at', 'is', null);
+      } else if (status) {
+        query = query.eq('status', status);
+      }
 
       const { data, error } = await query;
       if (error) throw error;
@@ -154,6 +161,8 @@ export const useJobQueue = (status?: string, limit = 50) => {
         updatedAt: job.updated_at,
         completedAt: job.completed_at || undefined,
         nextRetryAt: job.next_retry_at || undefined,
+        deadLetteredAt: job.dead_lettered_at || undefined,
+        deadLetterReason: job.dead_letter_reason || undefined,
       }));
     },
     refetchInterval: 15000,
@@ -188,6 +197,10 @@ export type JobType = (typeof JOB_TYPES)[number];
  * usava tipos ('sync_bitrix24', 'cleanup') que não existem no CHECK da tabela.
  * Nunca teve consumidor. Agora chama a RPC `enfileirar_job`, que valida o tipo
  * e o papel (admin/manager) no banco.
+ *
+ * `runAt` (ISO 8601, opcional) agenda o job para o futuro: a RPC grava em
+ * `job_queue.next_retry_at` e `get_next_jobs` so devolve o job quando a hora
+ * chega (DT-11 / item 718).
  */
 export const useAddJob = () => {
   const queryClient = useQueryClient();
@@ -196,13 +209,21 @@ export const useAddJob = () => {
     type: JobType,
     payload: JobPayload,
     priority = 5,
-    maxAttempts = 3
+    maxAttempts = 3,
+    runAt?: string,
+    webhookUrl?: string
   ): Promise<string> => {
     const { data, error } = await supabase.rpc('enfileirar_job', {
       p_type: type,
       p_payload: payload as Json,
       p_priority: priority,
       p_max_attempts: maxAttempts,
+      p_run_at: runAt ?? null,
+      // Aviso de desfecho (DT-12, item 719): o trigger de job_queue le
+      // metadata.webhook_url. Vazio = cai no n8n_webhook_url do alerta.
+      p_metadata: webhookUrl?.trim()
+        ? ({ webhook_url: webhookUrl.trim() } as unknown as Json)
+        : ({} as Json),
     });
 
     if (error) throw error;
@@ -236,7 +257,7 @@ const MENSAGEM_ENFILEIRAR: Record<string, string> = {
  *
  * Nao faz UPDATE direto: a policy de escrita de job_queue e so do service_role,
  * entao a tela falharia calada para admin/manager. A RPC `retry_job` e a dona do
- * reenvio manual: exige admin, aceita job FAILED/CANCELLED e reinicia o ciclo
+ * reenvio manual: exige admin/manager, aceita job FAILED/CANCELLED e reinicia o ciclo
  * (attempts = 0) para PENDING.
  *
  * A versao anterior chamava `mark_job_failed`, que e a RPC do job-worker: ela so

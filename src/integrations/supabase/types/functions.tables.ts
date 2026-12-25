@@ -47,6 +47,7 @@ export type functions_t = {
           p_metadata?: Json
           p_payload: Json
           p_priority?: number
+          p_run_at?: string | null
           p_type: string
         }
         Returns: string
@@ -491,6 +492,8 @@ export type functions_t = {
           p_payload: Json
           p_priority?: number
           p_max_attempts?: number
+          p_run_at?: string | null
+          p_metadata?: Json
         }
         Returns: Json
       }

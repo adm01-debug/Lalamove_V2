@@ -45,6 +45,15 @@ describe('Fila de Jobs nao confirma acao que nao aconteceu (M-085)', () => {
     expect(hook).toContain('export const JOB_TYPES');
   });
 
+  it('o aviso de desfecho vai no metadata do job e tem campo na tela', () => {
+    // DT-12 (item 719): o trigger de job_queue le metadata.webhook_url. Sem
+    // campo na tela, o aviso so existiria para quem enfileira por codigo.
+    expect(hook).toContain('p_metadata');
+    expect(hook).toContain('webhook_url');
+    expect(page).toContain('Avisar quando terminar');
+    expect(page).toContain('novoWebhook');
+  });
+
   it('os tipos de job oferecidos sao os aceitos pelo CHECK da tabela', () => {
     const lista = hook.slice(hook.indexOf('export const JOB_TYPES'));
     const bloco = lista.slice(0, lista.indexOf('];'));
@@ -54,6 +63,33 @@ describe('Fila de Jobs nao confirma acao que nao aconteceu (M-085)', () => {
     // Bitrix24 descomissionado: os tipos saíram do CHECK em 20261221150000.
     expect(bloco).not.toContain("'bitrix_activity'");
     expect(bloco).not.toContain("'bitrix_sync'");
+  });
+
+  it('permite agendar job para o futuro pela tela (DT-11 / item 718)', () => {
+    expect(hook).toContain('p_run_at');
+    expect(hook).toContain('runAt');
+    expect(page).toContain('type="datetime-local"');
+    expect(page).toContain('Agendado');
+    expect(page).not.toContain('RUN_AT');
+  });
+
+  it('job esgotado entra na DLQ com motivo e aparece no filtro proprio da tela', () => {
+    // Item 716: esgotar max_attempts marca dead_lettered_at/reason em FAILED,
+    // a tela ganha filtro "Esgotados (DLQ)" e a limpeza guarda o job por 180 dias.
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
+    const migracao = readFileSync(
+      resolve(__dirname, '../../supabase/migrations/20261220000000_job_queue_dead_letter.sql'),
+      'utf-8'
+    );
+    expect(migracao).toContain('dead_lettered_at=now()');
+    expect(migracao).toContain('dead_letter_reason=p_error_message');
+    expect(migracao).toContain('GREATEST(p_days_old, 180)');
+    expect(page).toContain("setSelectedStatus('DLQ')");
+    expect(page).toContain('Esgotados (DLQ)');
+    expect(page).toContain('job.deadLetteredAt');
+    expect(hook).toContain("status === 'DLQ'");
+    expect(hook).toContain(".not('dead_lettered_at', 'is', null)");
+    expect(hook).toContain('deadLetteredAt: job.dead_lettered_at');
   });
 
   it('todo motivo devolvido pela RPC tem mensagem propria, sem cair no generico', () => {

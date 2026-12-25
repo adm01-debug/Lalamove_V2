@@ -111,11 +111,21 @@ BEGIN
   RETURN v_event_id;
 END; $$;
 
--- add_job <- 20261122120200_job_queue_system.sql
+-- add_job <- 20261219120000_agenda_job_para_o_futuro.sql
 CREATE OR REPLACE FUNCTION public.add_job(
-  p_type text, p_payload jsonb, p_priority integer DEFAULT 5,
-  p_max_attempts integer DEFAULT 3, p_dedup_key text DEFAULT NULL, p_metadata jsonb DEFAULT '{}'::jsonb)
-RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+  p_type text,
+  p_payload jsonb,
+  p_priority integer DEFAULT 5,
+  p_max_attempts integer DEFAULT 3,
+  p_dedup_key text DEFAULT NULL,
+  p_metadata jsonb DEFAULT '{}'::jsonb,
+  p_run_at timestamptz DEFAULT NULL
+)
+RETURNS uuid
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public'
+AS $$
 DECLARE v_job_id uuid;
 BEGIN
   IF p_dedup_key IS NOT NULL THEN
@@ -123,8 +133,8 @@ BEGIN
       WHERE dedup_key = p_dedup_key AND status IN ('PENDING','PROCESSING') LIMIT 1;
     IF v_job_id IS NOT NULL THEN RETURN v_job_id; END IF;
   END IF;
-  INSERT INTO job_queue (type, payload, priority, max_attempts, dedup_key, metadata, created_by)
-    VALUES (p_type, p_payload, p_priority, p_max_attempts, p_dedup_key, p_metadata, auth.uid())
+  INSERT INTO job_queue (type, payload, priority, max_attempts, dedup_key, metadata, created_by, next_retry_at)
+    VALUES (p_type, p_payload, p_priority, p_max_attempts, p_dedup_key, p_metadata, auth.uid(), p_run_at)
     RETURNING id INTO v_job_id;
   RETURN v_job_id;
 END; $$;
@@ -148,6 +158,86 @@ BEGIN
   END IF;
   RETURN true;
 END; $$;
+
+-- enfileirar_job <- 20261219120000_agenda_job_para_o_futuro.sql
+CREATE OR REPLACE FUNCTION public.enfileirar_job(
+  p_type text,
+  p_payload jsonb,
+  p_priority integer DEFAULT 5,
+  p_max_attempts integer DEFAULT 3,
+  p_run_at timestamptz DEFAULT NULL,
+  p_metadata jsonb DEFAULT '{}'::jsonb
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public', 'pg_temp'
+AS $function$
+DECLARE
+  v_tipos text[] := ARRAY['webhook','notification','evaluation','bitrix_sync','email','whatsapp','slack',
+                           'lalamove_sync','pod_fetch','geo_backfill','route_plan','eta_refresh',
+                           'message_fallback','bitrix_activity'];
+  -- Tipos que disparam envio externo ou URL escolhida pelo solicitante.
+  v_tipos_so_admin text[] := ARRAY['webhook','notification','email','whatsapp','slack'];
+  v_eh_admin boolean;
+  v_eh_gerente boolean;
+  v_id uuid;
+BEGIN
+  v_eh_admin := public.has_role(auth.uid(), 'admin'::public.app_role);
+  v_eh_gerente := public.has_role(auth.uid(), 'manager'::public.app_role);
+
+  IF NOT (v_eh_admin OR v_eh_gerente) THEN
+    RETURN jsonb_build_object('created', false, 'reason', 'sem_permissao');
+  END IF;
+
+  -- Lista identica ao CHECK de job_queue.type: falhar aqui com mensagem clara
+  -- e melhor que o 23514 chegar sem contexto no painel.
+  IF NOT (p_type = ANY (v_tipos)) THEN
+    RETURN jsonb_build_object('created', false, 'reason', 'tipo_invalido', 'type', p_type);
+  END IF;
+
+  IF p_type = ANY (v_tipos_so_admin) AND NOT v_eh_admin THEN
+    RETURN jsonb_build_object('created', false, 'reason', 'tipo_requer_admin', 'type', p_type);
+  END IF;
+
+  -- `webhooks`/`notification` levam URL e corpo livre; so admin enfileira.
+  IF p_type = 'webhook'
+     AND jsonb_typeof(p_payload -> 'url') = 'string'
+     AND NOT v_eh_admin THEN
+    RETURN jsonb_build_object('created', false, 'reason', 'tipo_requer_admin', 'type', p_type);
+  END IF;
+
+  IF p_payload IS NULL OR jsonb_typeof(p_payload) <> 'object' THEN
+    RETURN jsonb_build_object('created', false, 'reason', 'payload_invalido');
+  END IF;
+
+  IF p_metadata IS NOT NULL AND jsonb_typeof(p_metadata) <> 'object' THEN
+    RETURN jsonb_build_object('created', false, 'reason', 'metadata_invalido');
+  END IF;
+
+  -- `metadata.webhook_url` escolhe o destino do aviso de desfecho (trigger de
+  -- 20261219140000). Mesma trava de la: destino arbitrario so para admin. Sem
+  -- isso a tela viraria SSRF pela RPC, que roda como o solicitante.
+  IF NULLIF(btrim(COALESCE(p_metadata ->> 'webhook_url', '')), '') IS NOT NULL
+     AND NOT v_eh_admin THEN
+    RETURN jsonb_build_object('created', false, 'reason', 'tipo_requer_admin', 'type', p_type);
+  END IF;
+
+  INSERT INTO public.job_queue (type, payload, priority, max_attempts, created_by, metadata, next_retry_at)
+  VALUES (
+    p_type,
+    p_payload,
+    LEAST(GREATEST(COALESCE(p_priority, 5), 1), 10),
+    LEAST(GREATEST(COALESCE(p_max_attempts, 3), 1), 10),
+    auth.uid(),
+    COALESCE(p_metadata, '{}'::jsonb),
+    p_run_at
+  )
+  RETURNING id INTO v_id;
+
+  RETURN jsonb_build_object('created', true, 'id', v_id);
+END;
+$function$;
 
 -- retry_job <- 20261231130000_retry_job_manual.sql
 CREATE OR REPLACE FUNCTION public.retry_job(p_job_id uuid)
@@ -186,12 +276,6 @@ BEGIN
   RETURN jsonb_build_object('retried', true, 'status', 'PENDING');
 END;
 $fn$;
-
-COMMENT ON FUNCTION public.retry_job(uuid) IS
-  'Reenvio manual da tela Fila de Jobs: reinicia job FAILED/CANCELLED (attempts=0) para PENDING. So admin.';
-
-GRANT EXECUTE ON FUNCTION public.retry_job(uuid) TO authenticated, service_role;
-
 
 -- process_job_queue <- 20261231140000_process_job_queue_stale_attempts.sql
 CREATE OR REPLACE FUNCTION public.process_job_queue(p_limit integer DEFAULT 10)
@@ -286,8 +370,6 @@ BEGIN
   RETURN QUERY SELECT v_processed, v_requeued;
 END;
 $function$;
-
-
 
 -- geo_evaluate_tracking <- 20261231120000_geo_status_live_vocabulary.sql
 CREATE OR REPLACE FUNCTION public.geo_evaluate_tracking()
@@ -770,4 +852,10 @@ $$;
 -- privilegios de retry_job (REVOKE/GRANT reais da migration)
 REVOKE ALL ON FUNCTION public.retry_job(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.retry_job(uuid) TO authenticated, service_role;
+
+-- privilegios de add_job/enfileirar_job (REVOKE/GRANT reais da migration)
+REVOKE ALL ON FUNCTION public.add_job(text, jsonb, integer, integer, text, jsonb, timestamptz) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz, jsonb) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz, jsonb) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz, jsonb) TO service_role;
 

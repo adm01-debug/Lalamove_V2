@@ -22,8 +22,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { AlertCircle, CheckCircle2, Clock, Loader2, Plus, RefreshCw } from 'lucide-react';
-import { useState } from 'react';
+import { AlertCircle, CheckCircle2, Clock, Loader2, Plus, RefreshCw, Timer } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import {
   Table,
@@ -49,6 +49,18 @@ export default function JobQueuePage() {
   const [novoTipo, setNovoTipo] = useState<string>('notification');
   const [novaPrioridade, setNovaPrioridade] = useState('5');
   const [novoPayload, setNovoPayload] = useState('{}');
+  // DT-11 (item 718): agendamento opcional. Vazio = roda na proxima rodada.
+  const [novoAgendamento, setNovoAgendamento] = useState('');
+  // DT-12 (item 719): destino do aviso quando o job terminar. Vazio = o job
+  // nao chama webhook (cai no destino do alerta OPERATOR_ATTENTION).
+  const [novoWebhook, setNovoWebhook] = useState('');
+  // Relogio estavel por minuto: `Date.now()` direto no render viola
+  // react-hooks/purity (mesmo padrao de DashboardRedesigned).
+  const [agoraTick, setAgoraTick] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setAgoraTick(Date.now()), 60_000);
+    return () => clearInterval(id);
+  }, []);
   const [enfileirando, setEnfileirando] = useState(false);
 
   const handleEnfileirar = async () => {
@@ -68,13 +80,47 @@ export default function JobQueuePage() {
       toast.error('A prioridade precisa ser um número entre 1 e 10');
       return;
     }
+    let runAt: string | undefined;
+    if (novoAgendamento.trim()) {
+      const quando = new Date(novoAgendamento);
+      if (Number.isNaN(quando.getTime())) {
+        toast.error('Informe uma data e hora válidas para o agendamento');
+        return;
+      }
+      // Relogio no momento do clique (handler de evento, nao render).
+      const referencia = new Date();
+      if (quando.getTime() <= referencia.getTime()) {
+        toast.error('O agendamento precisa ser para um horário no futuro');
+        return;
+      }
+      runAt = quando.toISOString();
+    }
+
+    const webhook = novoWebhook.trim();
+    if (webhook && !/^https?:\/\/[^\s]+$/i.test(webhook)) {
+      toast.error('O endereço do aviso precisa começar com http:// ou https://');
+      return;
+    }
 
     setEnfileirando(true);
     try {
-      await addJob(novoTipo as JobType, payload as Record<string, unknown>, prioridade);
-      toast.success('Job enfileirado');
+      await addJob(
+        novoTipo as JobType,
+        payload as Record<string, unknown>,
+        prioridade,
+        3,
+        runAt,
+        webhook || undefined
+      );
+      toast.success(
+        runAt
+          ? `Job agendado para ${formatDate(runAt)}`
+          : 'Job enfileirado'
+      );
       setEnfileirarAberto(false);
       setNovoPayload('{}');
+      setNovoAgendamento('');
+      setNovoWebhook('');
       refetch();
     } catch (error) {
       // A RPC devolve o motivo real (sem_permissao, tipo_invalido, payload_invalido).
@@ -110,10 +156,25 @@ export default function JobQueuePage() {
     }
   };
 
-  const getStatusBadge = (status: string) => {
+  const getStatusBadge = (status: string, nextRetryAt?: string) => {
     switch (status) {
-      case 'PENDING':
+      case 'PENDING': {
+        // Job PENDING com next_retry_at no futuro e um job agendado (p_run_at
+        // da DT-11 ou backoff de retry): so roda quando a hora chegar.
+        const agendadoPara = nextRetryAt ? new Date(nextRetryAt).getTime() : 0;
+        if (agendadoPara > agoraTick) {
+          return (
+            <Badge
+              variant="outline"
+              className="bg-accent/10 text-accent border-accent"
+              title={`Agendado para ${formatDate(nextRetryAt!)}`}
+            >
+              <Timer aria-hidden="true" className="w-3 h-3 mr-1" />Agendado
+            </Badge>
+          );
+        }
         return <Badge variant="outline" className="bg-warning/10 text-warning border-warning"><Clock aria-hidden="true" className="w-3 h-3 mr-1" />Pendente</Badge>;
+      }
       case 'PROCESSING':
         return <Badge variant="outline" className="bg-info/10 text-info border-info"><Loader2 aria-hidden="true" className="w-3 h-3 mr-1 animate-spin" />Processando</Badge>;
       case 'COMPLETED':
@@ -204,6 +265,7 @@ export default function JobQueuePage() {
             <DialogTitle>Enfileirar job</DialogTitle>
             <DialogDescription>
               O job entra como pendente e é processado pelo job-worker, igual a um job criado por evento.
+              Para executar só mais tarde, informe data e hora em "Agendar para".
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
@@ -232,6 +294,32 @@ export default function JobQueuePage() {
                 value={novaPrioridade}
                 onChange={(e) => setNovaPrioridade(e.target.value)}
               />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="job-agendamento">Agendar para (opcional)</Label>
+              <Input
+                id="job-agendamento"
+                type="datetime-local"
+                value={novoAgendamento}
+                onChange={(e) => setNovoAgendamento(e.target.value)}
+              />
+              <p className="text-xs text-muted-foreground">
+                Em branco, o job roda na próxima rodada (até 1 minuto). O horário usa o fuso deste computador.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="job-webhook">Avisar quando terminar (opcional)</Label>
+              <Input
+                id="job-webhook"
+                type="url"
+                inputMode="url"
+                placeholder="https://..."
+                value={novoWebhook}
+                onChange={(e) => setNovoWebhook(e.target.value)}
+              />
+              <p className="text-xs text-muted-foreground">
+                Endereço que recebe o resultado do job (concluído ou falhou). Em branco, ninguém é avisado.
+              </p>
             </div>
             <div className="space-y-2">
               <Label htmlFor="job-payload">Conteúdo (JSON)</Label>
@@ -377,6 +465,13 @@ export default function JobQueuePage() {
             >
               Falhados
             </Button>
+            <Button
+              variant={selectedStatus === 'DLQ' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setSelectedStatus('DLQ')}
+            >
+              Esgotados (DLQ)
+            </Button>
           </div>
         </CardContent>
       </Card>
@@ -386,7 +481,7 @@ export default function JobQueuePage() {
         <CardHeader>
           <CardTitle>Jobs ({jobs?.length || 0})</CardTitle>
           <CardDescription>
-            Últimos {jobs?.length || 0} jobs {selectedStatus ? `com status ${selectedStatus}` : ''}
+            Últimos {jobs?.length || 0} jobs {selectedStatus === 'DLQ' ? 'esgotados (DLQ)' : selectedStatus ? `com status ${selectedStatus}` : ''}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -403,7 +498,7 @@ export default function JobQueuePage() {
                   <TableHead>Tentativas</TableHead>
                   <TableHead>Prioridade</TableHead>
                   <TableHead>Criado</TableHead>
-                  <TableHead>Próximo Retry</TableHead>
+                  <TableHead>Agendado / Retry</TableHead>
                   <TableHead>Erro</TableHead>
                   <TableHead>Ações</TableHead>
                 </TableRow>
@@ -413,7 +508,12 @@ export default function JobQueuePage() {
                   jobs.map((job) => (
                     <TableRow key={job.id}>
                       <TableCell>{getTypeBadge(job.type)}</TableCell>
-                      <TableCell>{getStatusBadge(job.status)}</TableCell>
+                      <TableCell>
+                        {getStatusBadge(job.status, job.nextRetryAt)}
+                        {job.deadLetteredAt && (
+                          <Badge variant="outline" className="ml-1 bg-destructive/10 text-destructive border-destructive">Esgotado</Badge>
+                        )}
+                      </TableCell>
                       <TableCell>
                         {job.attempts}/{job.maxAttempts}
                       </TableCell>
@@ -427,8 +527,8 @@ export default function JobQueuePage() {
                         {job.nextRetryAt ? formatDate(job.nextRetryAt) : '-'}
                       </TableCell>
                       <TableCell className="max-w-xs text-xs text-destructive">
-                        <TruncateText title={job.errorMessage || '-'} className="block">
-                          {job.errorMessage || '-'}
+                        <TruncateText title={job.deadLetteredAt ? `${job.errorMessage || ''} ${job.deadLetterReason || ''}` : (job.errorMessage || '-')} className="block">
+                          {job.errorMessage || job.deadLetterReason || '-'}
                         </TruncateText>
                       </TableCell>
                       <TableCell>
