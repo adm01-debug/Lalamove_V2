@@ -131,8 +131,10 @@ Avaliar motorista
 }
 ```
 
-### 4. bitrix_sync
-Sincronizar com Bitrix24
+### 4. bitrix_sync (desligado)
+Tipo legado do Bitrix24: o `job-worker` encerra o job como `skipped` sem chamar edge. O valor saiu do
+CHECK de `job_queue` na migration `20261221150000_descomissiona_bitrix24.sql`, então enfileirá-lo
+agora falha na gravação.
 
 **Payload:**
 ```json
