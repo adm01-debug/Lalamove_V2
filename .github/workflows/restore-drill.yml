@@ -82,6 +82,7 @@ jobs:
         id: baixar
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
         run: |
           ID=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=backup-banco&per_page=100" \
                  --jq '.artifacts | map(select(.expired == false)) | sort_by(.created_at) | reverse | .[0].id // empty')
@@ -94,6 +95,11 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ID/zip" > ./backups/backup.zip
           unzip -o -q ./backups/backup.zip -d ./backups
           rm -f ./backups/backup.zip
+          for f in ./backups/*.sql.gz.enc; do
+            [ -e "$f" ] || continue
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in "$f" -out "${f%.enc}" -pass env:BACKUP_ENCRYPTION_KEY
+            rm -f "$f"
+          done
           ARQUIVO=$(find ./backups -maxdepth 1 -name '*.sql.gz' | sort | head -1)
           echo "arquivo=$ARQUIVO" >> "$GITHUB_OUTPUT"
           echo "artefato=$ID" >> "$GITHUB_OUTPUT"
