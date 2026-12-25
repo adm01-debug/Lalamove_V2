@@ -81,9 +81,11 @@ CLEAR = '20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql'
 # DT-11 (item 718): add_job/enfileirar_job com p_run_at (agendamento).
 AGENDA = '20261219120000_agenda_job_para_o_futuro.sql'
 # A reconciliacao (era 20270111090000) recria `enfileirar_job` com 6 args e da
-# DROP na sobrecarga de 4 — as duas precisam entrar na mesma ordem, senao o
+# DROP na sobrecarga de 4 ? as duas precisam entrar na mesma ordem, senao o
 # 01_functions.sql fica com o GRANT apontando para uma assinatura ja removida.
 AGENDA_RECONCILIA = '20261224230000_enfileirar_job_reconcilia_agenda_e_metadata.sql'
+# DT-12 (item 719): entrega do webhook de status e alerta de job que falhou.
+WEBHOOKJOB = '20261219140000_webhook_status_de_job.sql'
 
 parts = ['-- GERADO por supabase/tests/run.sh — nao editar a mao.',
          '-- Funcoes reais copiadas das migrations, sem alteracao de logica.', '']
@@ -100,7 +102,9 @@ for fn, src in [('geo_haversine_m', FOUNDATION),
                 ('end_order_tracking', OPTEND),
                 ('check_login_lockout_v2', LOCKOUT),
                 ('record_failed_login_v2', LOCKOUT),
-                ('clear_login_attempts', CLEAR)]:
+                ('clear_login_attempts', CLEAR),
+                ('entregar_webhook_status_job', WEBHOOKJOB),
+                ('registrar_alerta_status_job', WEBHOOKJOB)]:
     txt = block(src, fn)
     # O harness nao cria os roles anon/authenticated (nao tem RLS): o REVOKE da
     # migration nao e logica da funcao e derrubaria o carregamento.
@@ -295,6 +299,11 @@ echo "--- 06_get_next_jobs_real.sql"
 run_sql < "$HERE/06_get_next_jobs_real.sql"
 echo "--- agenda_job.test.sql"
 run_sql < "$HERE/agenda_job.test.sql"
+# DT-12 (item 719): o desfecho do job (COMPLETED/FAILED) alimenta a tela de
+# Alertas e entregou o webhook de status. net.http_post vira tabela-sombra
+# dentro do proprio teste.
+echo "--- webhook_status_job.test.sql"
+run_sql < "$HERE/webhook_status_job.test.sql"
 
 # AT-12: suite negativa de RLS. Roda por ultimo porque liga RLS nas tabelas
 # (05_policies_rls.sql), o que mudaria o resultado dos cenarios acima caso
