@@ -113,3 +113,12 @@ porte, feito em paralelo — a documentação deles entra aqui depois, pelo dono
 
 `check-agents-md-integrity.mjs` e `commit-msg-lint.mjs` são do próprio repositório e estão
 descritos em `AGENTS.md` > "Stack e comandos".
+
+### `check-exports-sem-uso.mjs` (FE-179)
+
+Export nomeado em `src/` ou `supabase/functions/` que nenhum outro arquivo cita.
+Substitui o `knip`/`ts-prune` planejado no item FE-179: o mesmo efeito, sem
+trazer mais uma dependencia de dev. O passivo herdado (663 exports em
+2026-12-25) fica em `exports-sem-uso-baseline.json`; o ratchet falha tanto para
+export orfao novo quanto para baseline vencido (export que passou a ter uso),
+entao a lista so encolhe.
