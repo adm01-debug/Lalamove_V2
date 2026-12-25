@@ -179,6 +179,13 @@ verify_jwt = true
 # A-FE-26: cadastro de passkey. Exige sessao (o desafio e amarrado ao usuario),
 # entao o JWT e obrigatorio — diferente do login.
 [functions.passkey-register]
+<<<<<<< HEAD
+=======
+verify_jwt = true
+
+# Rotacao de tokens, operacao administrativa (admin/manager no codigo).
+[functions.rotate-tokens]
+>>>>>>> origin/claude/fix-lote-edge-front-261217-2145
 verify_jwt = true
 
 # Mensagem manual pelo painel de mensageria (JWT da sessao).

@@ -483,6 +483,7 @@ jobs:
       # fixado no script e o mesmo numero que o lado Zapp usa para travar a copia.
       - name: Contrato Zapp <-> Lalamove (eventos, status, codigos, versao, hash)
         run: node scripts/ci/contrato-zapp.mjs
+<<<<<<< HEAD
       # Etapa 283 (M-145): o inventario acusava 48 `.test.ts` de edge function
       # no disco que nenhum workflow executava - "CI verde" dava a impressao de
       # que eles passavam. O glob cobre TODOS os testes de edge que rodam sem
@@ -501,6 +502,16 @@ jobs:
       # "Could not find \"@supabase/supabase-js\" in a node_modules folder"
       # em lalamove-api/fetch-timeout.test.ts. `=none` resolve do cache global
       # nas duas situacoes.
+=======
+      # H-CI-07: este job listava caminho por caminho o que o glob da etapa 283
+      # ja roda no fim do mesmo job — os mesmos testes executavam duas vezes e
+      # bastava alguem esquecer de acrescentar o arquivo novo na lista para o
+      # passo velho virar decoracao. Agora so o glob roda, que e o que o
+      # `check-test-inventory` cobra, e o que e exclusivo dele (contrato do
+      # Zapp e os dois de integracao acima) fica aqui.
+      - name: Check test inventory (nenhum teste orfao, etapa 283)
+        run: node scripts/ci/check-test-inventory.mjs
+>>>>>>> origin/claude/fix-lote-edge-front-261217-2145
       - name: Run edge function unit tests (glob, etapa 283)
         run: |
           deno test --node-modules-dir=none --allow-all --no-check \

@@ -432,7 +432,11 @@ export default function AnalyticsDashboardPage() {
                   </div>
                   <Badge variant={p.trend === 'up' ? 'default' : 'destructive'} className="gap-1">
                     {p.trend === 'up' ? (
+<<<<<<< HEAD
                       <TrendingUp aria-hidden="true" className="w-3 h-3" />
+=======
+                      <TrendingUp className="w-3 h-3" />
+>>>>>>> origin/claude/fix-lote-edge-front-261217-2145
                     ) : (
                       <TrendingDown aria-hidden="true" className="w-3 h-3" />
                     )}

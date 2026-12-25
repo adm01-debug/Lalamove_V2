@@ -9,10 +9,16 @@
  * O token do usuario e conferido aqui (nao ha RLS decidindo por nos): sem sessao
  * valida, `401`.
  */
+<<<<<<< HEAD
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { corsFor } from "../_shared/cors.ts";
 import {
   jsonResponse,
+=======
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
+import { corsFor } from "../_shared/cors.ts";
+import {
+>>>>>>> origin/claude/fix-lote-edge-front-261217-2145
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -28,7 +34,14 @@ import {
 import { verifyRegistration } from "./verifyRegistration.ts";
 
 function json(req: Request, body: unknown, status = 200): Response {
+<<<<<<< HEAD
   return jsonResponse(body, status, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
+=======
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsFor(req), "Content-Type": "application/json" },
+  });
+>>>>>>> origin/claude/fix-lote-edge-front-261217-2145
 }
 
 function randomChallenge(): string {

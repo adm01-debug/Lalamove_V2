@@ -1,7 +1,18 @@
 # P-08 · geo_blocks sem RLS (acesso do front)
 
+<<<<<<< HEAD
 **Status:** RESOLVIDO — conferido no repo em 2026-12-19 (item 824 da auditoria)
 **Origem:** o glossário/lacunas gerado na branch `contexto` (linha rls)
+=======
+**Status:** ENCERRADO (real, nao apenas documental) — verificado no banco real em 2026-11-20 e reconferido
+em 2026-12-18
+
+> **Por que nao e "OBSOLETO":** a pendencia foi **resolvida** e, mais que isso, o repo foi alinhado ao banco:
+> `supabase/migrations/20270104000400_recupera_policies_geo_blocks.sql` versiona as policies reais de producao
+> (uma `FOR ALL` de admin + leitura para `manager`), que antes so existiam no banco. Recriar o ambiente pelo
+> repo deixou de perder o acesso do gestor a tela de configuracao.
+**Origem:** docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md (linha rls)
+>>>>>>> origin/claude/fix-lote-edge-front-261217-2145
 
 > **Verificacao real (2026-11-20, banco de producao):** `geo_blocks` tem policies RLS ativas em producao: admin ALL + manager SELECT.
 >

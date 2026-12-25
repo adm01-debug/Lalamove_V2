@@ -548,6 +548,7 @@ export type sistema_t = {
         }
         Relationships: []
     }
+<<<<<<< HEAD
   ui_navigation_events: {
         Row: {
           created_at: string
@@ -590,6 +591,8 @@ export type sistema_t = {
         }
         Relationships: []
     }
+=======
+>>>>>>> origin/claude/fix-lote-edge-front-261217-2145
   edge_secrets: {
         Row: {
           name: string

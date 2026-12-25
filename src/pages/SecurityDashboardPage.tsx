@@ -372,7 +372,11 @@ export default function SecurityDashboardPage() {
       {scoreIndisponivel && (
         <Card className="glass-card border-warning/20 bg-warning/5">
           <CardContent className="flex items-center gap-2 pt-6 text-sm text-muted-foreground">
+<<<<<<< HEAD
             <AlertTriangle aria-hidden="true" className="h-4 w-4 text-warning" />
+=======
+            <AlertTriangle className="h-4 w-4 text-warning" />
+>>>>>>> origin/claude/fix-lote-edge-front-261217-2145
             <span>
               Não foi possível lê as proteções da conta agora, então o score fica em branco em vez
               de aparecer baixo por engano. Recarregue a página para tentar de novo.
