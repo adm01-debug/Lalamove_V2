@@ -18,7 +18,7 @@
 //   node scripts/ci/check-exports-sem-uso.mjs
 //   node scripts/ci/check-exports-sem-uso.mjs --root <dir> --baseline <arquivo>
 
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -135,6 +135,15 @@ function principal() {
     : [];
 
   const orfaos = exportsSemUso(raiz);
+
+  // Reancora o baseline depois de uma mudanca legitima de exports (feature nova,
+  // remocao de arquivo). O CI nunca usa esta saida: o baseline e versionado no PR.
+  if (argv.includes("--gravar-baseline")) {
+    writeFileSync(caminhoBaseline, `${JSON.stringify(orfaos, null, 2)}\n`, "utf8");
+    console.log(`baseline regravado: ${orfaos.length} export(s) sem chamador em ${caminhoBaseline}`);
+    process.exit(0);
+  }
+
   const { novos, vencidos } = compararBaseline(orfaos, baseline);
   console.log(`exports sem uso: ${orfaos.length} (baseline: ${baseline.length})`);
 
