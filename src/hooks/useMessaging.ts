@@ -84,7 +84,6 @@ export function useUpdateMessagingSettings() {
         .update({
           ...patch,
           updated_by: auth.user?.id ?? null,
-          updated_at: new Date().toISOString(),
         })
         .eq('id', true)
         .select()
@@ -151,7 +150,7 @@ export function useUpdateNotificationRoute() {
       const { data: auth } = await supabase.auth.getUser();
       const { data, error } = await supabase
         .from('notification_routes')
-        .update({ ...input.patch, updated_by: auth.user?.id ?? null, updated_at: new Date().toISOString() })
+        .update({ ...input.patch, updated_by: auth.user?.id ?? null })
         .eq('event', input.event)
         .eq('role', input.role)
         .select()
