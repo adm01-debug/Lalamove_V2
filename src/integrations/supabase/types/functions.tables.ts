@@ -517,7 +517,10 @@ export type functions_t = {
           p_priority?: number
           p_max_attempts?: number
           p_run_at?: string | null
+<<<<<<< HEAD
           p_metadata?: Json
+=======
+>>>>>>> origin/claude/feat-fila-agendamento-e-dlq-2212-2055
         }
         Returns: Json
       }

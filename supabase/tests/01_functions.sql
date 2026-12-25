@@ -165,8 +165,12 @@ CREATE OR REPLACE FUNCTION public.enfileirar_job(
   p_payload jsonb,
   p_priority integer DEFAULT 5,
   p_max_attempts integer DEFAULT 3,
+<<<<<<< HEAD
   p_run_at timestamptz DEFAULT NULL,
   p_metadata jsonb DEFAULT '{}'::jsonb
+=======
+  p_run_at timestamptz DEFAULT NULL
+>>>>>>> origin/claude/feat-fila-agendamento-e-dlq-2212-2055
 )
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -211,6 +215,7 @@ BEGIN
     RETURN jsonb_build_object('created', false, 'reason', 'payload_invalido');
   END IF;
 
+<<<<<<< HEAD
   IF p_metadata IS NOT NULL AND jsonb_typeof(p_metadata) <> 'object' THEN
     RETURN jsonb_build_object('created', false, 'reason', 'metadata_invalido');
   END IF;
@@ -224,13 +229,19 @@ BEGIN
   END IF;
 
   INSERT INTO public.job_queue (type, payload, priority, max_attempts, created_by, metadata, next_retry_at)
+=======
+  INSERT INTO public.job_queue (type, payload, priority, max_attempts, created_by, next_retry_at)
+>>>>>>> origin/claude/feat-fila-agendamento-e-dlq-2212-2055
   VALUES (
     p_type,
     p_payload,
     LEAST(GREATEST(COALESCE(p_priority, 5), 1), 10),
     LEAST(GREATEST(COALESCE(p_max_attempts, 3), 1), 10),
     auth.uid(),
+<<<<<<< HEAD
     COALESCE(p_metadata, '{}'::jsonb),
+=======
+>>>>>>> origin/claude/feat-fila-agendamento-e-dlq-2212-2055
     p_run_at
   )
   RETURNING id INTO v_id;
@@ -855,7 +866,13 @@ GRANT EXECUTE ON FUNCTION public.retry_job(uuid) TO authenticated, service_role;
 
 -- privilegios de add_job/enfileirar_job (REVOKE/GRANT reais da migration)
 REVOKE ALL ON FUNCTION public.add_job(text, jsonb, integer, integer, text, jsonb, timestamptz) FROM PUBLIC, anon, authenticated;
+<<<<<<< HEAD
 REVOKE ALL ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz, jsonb) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz, jsonb) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz, jsonb) TO service_role;
+=======
+REVOKE ALL ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.enfileirar_job(text, jsonb, integer, integer, timestamptz) TO service_role;
+>>>>>>> origin/claude/feat-fila-agendamento-e-dlq-2212-2055
 

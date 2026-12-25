@@ -22,7 +22,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+<<<<<<< HEAD
 import { AlertCircle, CheckCircle2, Clock, Loader2, Plus, RefreshCw, Timer } from 'lucide-react';
+=======
+import { AlertCircle, CalendarClock, CheckCircle2, Clock, Loader2, Plus, RefreshCw } from 'lucide-react';
+>>>>>>> origin/claude/feat-fila-agendamento-e-dlq-2212-2055
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import {
@@ -51,9 +55,12 @@ export default function JobQueuePage() {
   const [novoPayload, setNovoPayload] = useState('{}');
   // DT-11 (item 718): agendamento opcional. Vazio = roda na proxima rodada.
   const [novoAgendamento, setNovoAgendamento] = useState('');
+<<<<<<< HEAD
   // DT-12 (item 719): destino do aviso quando o job terminar. Vazio = o job
   // nao chama webhook (cai no destino do alerta OPERATOR_ATTENTION).
   const [novoWebhook, setNovoWebhook] = useState('');
+=======
+>>>>>>> origin/claude/feat-fila-agendamento-e-dlq-2212-2055
   // Relogio estavel por minuto: `Date.now()` direto no render viola
   // react-hooks/purity (mesmo padrao de DashboardRedesigned).
   const [agoraTick, setAgoraTick] = useState(() => Date.now());
@@ -95,6 +102,7 @@ export default function JobQueuePage() {
       }
       runAt = quando.toISOString();
     }
+<<<<<<< HEAD
 
     const webhook = novoWebhook.trim();
     if (webhook && !/^https?:\/\/[^\s]+$/i.test(webhook)) {
@@ -112,6 +120,12 @@ export default function JobQueuePage() {
         runAt,
         webhook || undefined
       );
+=======
+
+    setEnfileirando(true);
+    try {
+      await addJob(novoTipo as JobType, payload as Record<string, unknown>, prioridade, 3, runAt);
+>>>>>>> origin/claude/feat-fila-agendamento-e-dlq-2212-2055
       toast.success(
         runAt
           ? `Job agendado para ${formatDate(runAt)}`
@@ -120,7 +134,10 @@ export default function JobQueuePage() {
       setEnfileirarAberto(false);
       setNovoPayload('{}');
       setNovoAgendamento('');
+<<<<<<< HEAD
       setNovoWebhook('');
+=======
+>>>>>>> origin/claude/feat-fila-agendamento-e-dlq-2212-2055
       refetch();
     } catch (error) {
       // A RPC devolve o motivo real (sem_permissao, tipo_invalido, payload_invalido).
@@ -169,11 +186,19 @@ export default function JobQueuePage() {
               className="bg-accent/10 text-accent border-accent"
               title={`Agendado para ${formatDate(nextRetryAt!)}`}
             >
+<<<<<<< HEAD
               <Timer aria-hidden="true" className="w-3 h-3 mr-1" />Agendado
             </Badge>
           );
         }
         return <Badge variant="outline" className="bg-warning/10 text-warning border-warning"><Clock aria-hidden="true" className="w-3 h-3 mr-1" />Pendente</Badge>;
+=======
+              <CalendarClock className="w-3 h-3 mr-1" />Agendado
+            </Badge>
+          );
+        }
+        return <Badge variant="outline" className="bg-warning/10 text-warning border-warning"><Clock className="w-3 h-3 mr-1" />Pendente</Badge>;
+>>>>>>> origin/claude/feat-fila-agendamento-e-dlq-2212-2055
       }
       case 'PROCESSING':
         return <Badge variant="outline" className="bg-info/10 text-info border-info"><Loader2 aria-hidden="true" className="w-3 h-3 mr-1 animate-spin" />Processando</Badge>;
@@ -308,6 +333,7 @@ export default function JobQueuePage() {
               </p>
             </div>
             <div className="space-y-2">
+<<<<<<< HEAD
               <Label htmlFor="job-webhook">Avisar quando terminar (opcional)</Label>
               <Input
                 id="job-webhook"
@@ -322,6 +348,8 @@ export default function JobQueuePage() {
               </p>
             </div>
             <div className="space-y-2">
+=======
+>>>>>>> origin/claude/feat-fila-agendamento-e-dlq-2212-2055
               <Label htmlFor="job-payload">Conteúdo (JSON)</Label>
               <Textarea
                 id="job-payload"
