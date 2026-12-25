@@ -1492,6 +1492,7 @@ serve(async (req) => {
       'city-info': ['viewer'],
       'get-driver': ['viewer'],
       quotation: ['operator'],
+      'comparar-cotacao': ['operator'],
       order: ['operator'],
       cancel: ['operator'],
       'edit-order': ['operator'],

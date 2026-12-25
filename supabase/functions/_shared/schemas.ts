@@ -794,6 +794,30 @@ const lalamoveApiV1 = z
     }),
 
     // Conta — o gateway roteia `user`/`vehicles`/`service_areas` para cá.
+    // Item AI-4.7r: cotacao comparativa. Mesmo corpo da quotation ? as duas
+    // APIs recebem o trecho e a resposta traz o bloco comparacao.
+    z
+      .object({
+        action: z.literal("comparar-cotacao"),
+        stops: z
+          .array(
+            z
+              .object({
+                address: z.string().optional(),
+                coordinates: z
+                  .object({
+                    lat: z.union([z.string(), z.number()]),
+                    lng: z.union([z.string(), z.number()]),
+                  })
+                  .passthrough()
+                  .optional(),
+              })
+              .passthrough(),
+          )
+          .min(2, "stops precisa ter origem e destino"),
+      })
+      .passthrough(),
+
     z.object({ action: z.literal("user-info") }),
     z.object({ action: z.literal("city-info") }),
 
