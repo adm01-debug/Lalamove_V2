@@ -314,10 +314,30 @@ Deno.serve(async (req) => {
     );
     await emitTelemetry(supabaseService, telemetry);
 
+    // Etapa 36: a mensagem do PostgREST (relation, coluna, constraint) fica no
+    // log; o cliente recebe o codigo estavel. E 500, nao 422: 422 e reservado a
+    // falha de validacao de payload (contract.ts) e saia daqui com o corpo do
+    // caminho feliz, sem `error.code` nem `fields` — indistinguivel, para quem
+    // chama, do 422 que a propria edge emite via `errorResponse`.
+    if (result.error) {
+      console.error("[external-db-bridge] consulta falhou:", result.error);
+      return jsonResponse(
+        buildErrorBody(
+          ERROR_CODES.INTERNAL_ERROR,
+          "Erro ao consultar o banco externo",
+          [],
+          resolveContractVersion(req),
+        ),
+        500,
+        { ...corsFor(req), "Content-Type": "application/json" },
+        resolveContractVersion(req),
+      );
+    }
+
     const responseBody = {
       data: result.data,
       count: result.count,
-      error: result.error,
+      error: null,
       telemetry: {
         duration_ms: telemetry.duration_ms,
         severity: telemetry.severity,
@@ -326,7 +346,7 @@ Deno.serve(async (req) => {
 
     return jsonResponse(
       responseBody,
-      result.error ? 422 : 200,
+      200,
       { ...corsFor(req), "Content-Type": "application/json" },
       resolveContractVersion(req),
     );

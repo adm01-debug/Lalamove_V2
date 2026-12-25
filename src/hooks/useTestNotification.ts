@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { parseEdgeError } from '@/lib/edge-error';
 
 export type TestNotificationChannel = 'whatsapp' | 'email' | 'slack' | 'n8n' | 'zapp_grupo' | 'zapp';
 
@@ -29,6 +30,15 @@ async function testNotification(params: TestNotificationParams): Promise<{ succe
   });
 
   if (error) {
+    // A edge responde 403 (destinatário fora de `alert_configurations`), 422
+    // (payload fora do contrato) e 500 no formato único de erro. Sem ler o corpo,
+    // o operador via só "Edge Function returned a non-2xx status code" e não
+    // sabia por que o teste do canal falhou.
+    const info = await parseEdgeError(error);
+    if (info) {
+      const campos = info.fields.map((f) => `${f.field}: ${f.message}`).join('; ');
+      throw new Error(campos ? `${info.message} (${campos})` : info.message);
+    }
     throw new Error(error.message || 'Erro ao testar notificação');
   }
 
