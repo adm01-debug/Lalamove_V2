@@ -3,9 +3,16 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { requireRole } from "../_shared/auth.ts";
 import { corsFor } from "../_shared/cors.ts";
 import {
+  buildErrorBody,
+  errorCodeForStatus,
+  errorResponse,
   jsonResponse,
+  parseJsonBody,
   resolveContractVersion,
+  validateContract,
 } from "../_shared/contract.ts";
+import { getSchema } from "../_shared/schemas.ts";
+import { trackContractUsage } from "../_shared/telemetry.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 import { comPrazo, TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 
@@ -85,6 +92,25 @@ interface SupplierRow {
 function json(req: Request, body: unknown, status = 200) {
   // Etapa 35: o 200 também leva `x-contract-version`.
   return jsonResponse(body, status, corsFor(req), resolveContractVersion(req));
+}
+
+/**
+ * Toda falha sai no envelope unico do contrato (code/message/fields), igual ao
+ * 422 da validacao: antes cada status daqui saia como `{ error, code }`. O code
+ * proprio da edge (`SINGU_*`) nao existe em ERROR_CODES e segue em `fields`,
+ * para nao perder informacao.
+ */
+function erro(req: Request, message: string, status: number, code: string): Response {
+  return json(
+    req,
+    buildErrorBody(
+      errorCodeForStatus(status),
+      message,
+      [{ field: "code", message: code, code: "detail" }],
+      resolveContractVersion(req),
+    ),
+    status,
+  );
 }
 
 /** Primeiro nome nao vazio, porque `nome_crm` tem registros em branco. */
@@ -174,15 +200,24 @@ serve(async (req) => {
   const authCheck = await requireRole(req, ["admin", "manager"]);
   if (authCheck.error) return authCheck.error;
 
+  // Contrato de entrada DEPOIS do gate de papel: quem nao tem papel recebe
+  // 401/403 e nao descobre o formato do payload (mesma ordem de `geo-admin`).
+  const contractVersion = resolveContractVersion(req);
+  trackContractUsage("singu-sync", contractVersion);
+  const parsedBody = await parseJsonBody(req, contractVersion);
+  if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
+  const contract = validateContract(
+    getSchema("singu-sync", contractVersion),
+    parsedBody.value,
+    contractVersion,
+  );
+  if (!contract.ok) return errorResponse(contract, corsFor(req));
+
   const singuUrl = (Deno.env.get("SINGU_SUPABASE_URL") ?? "").replace(/\/$/, "");
   const singuKey = Deno.env.get("SINGU_SUPABASE_SECRET_KEY") ??
     Deno.env.get("SINGU_SUPABASE_SERVICE_ROLE_KEY") ?? "";
   if (!singuUrl || !singuKey) {
-    return json(
-      req,
-      { error: "Sincronizacao do Singu nao configurada", code: "SINGU_NOT_CONFIGURED" },
-      503,
-    );
+    return erro(req, "Sincronizacao do Singu nao configurada", 503, "SINGU_NOT_CONFIGURED");
   }
 
   const supabase = createClient(
@@ -296,6 +331,6 @@ serve(async (req) => {
   } catch (err) {
     // Nunca devolve detalhe bruto do banco para o cliente.
     console.error("singu-sync falhou:", err);
-    return json(req, { error: "Falha ao sincronizar cadastros do Singu", code: "SINGU_SYNC_FAILED" }, 502);
+    return erro(req, "Falha ao sincronizar cadastros do Singu", 502, "SINGU_SYNC_FAILED");
   }
 });

@@ -3,9 +3,16 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { requireRole } from "../_shared/auth.ts";
 import { corsFor } from "../_shared/cors.ts";
 import {
+  buildErrorBody,
+  errorCodeForStatus,
+  errorResponse,
   jsonResponse,
+  parseJsonBody,
   resolveContractVersion,
+  validateContract,
 } from "../_shared/contract.ts";
+import { getSchema } from "../_shared/schemas.ts";
+import { trackContractUsage } from "../_shared/telemetry.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 import { comPrazo, TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 
@@ -74,6 +81,25 @@ function json(req: Request, body: unknown, status = 200) {
   return jsonResponse(body, status, corsFor(req), resolveContractVersion(req));
 }
 
+/**
+ * Toda falha sai no envelope unico do contrato (code/message/fields), igual ao
+ * 422 da validacao: antes cada status daqui saia como `{ error, code }`. O
+ * codigo de dominio (`DP_SYNC_FAILED`, `DP_NOT_CONFIGURED`) nao existe em
+ * ERROR_CODES, entao viaja no inicio da `message` para nao se perder.
+ */
+function erro(req: Request, codigoDominio: string, message: string, status: number): Response {
+  return json(
+    req,
+    buildErrorBody(
+      errorCodeForStatus(status),
+      `${codigoDominio}: ${message}`,
+      [],
+      resolveContractVersion(req),
+    ),
+    status,
+  );
+}
+
 async function fetchAll<T>(
   baseUrl: string,
   key: string,
@@ -134,13 +160,27 @@ serve(async (req) => {
   const authCheck = await requireRole(req, ["admin", "manager"]);
   if (authCheck.error) return authCheck.error;
 
+  // Contrato de entrada DEPOIS do gate de papel: quem nao tem papel recebe
+  // 401/403 e nao descobre o formato do payload (mesma ordem de `geo-admin`).
+  const contractVersion = resolveContractVersion(req);
+  trackContractUsage("dp-sync", contractVersion);
+  const parsedBody = await parseJsonBody(req, contractVersion);
+  if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
+  const contract = validateContract(
+    getSchema("dp-sync", contractVersion),
+    parsedBody.value,
+    contractVersion,
+  );
+  if (!contract.ok) return errorResponse(contract, corsFor(req));
+
   const dpUrl = (Deno.env.get("DP_SUPABASE_URL") ?? "").replace(/\/$/, "");
   const dpKey = Deno.env.get("DP_SUPABASE_SECRET_KEY") ??
     Deno.env.get("DP_SUPABASE_SERVICE_ROLE_KEY") ?? "";
   if (!dpUrl || !dpKey) {
-    return json(
+    return erro(
       req,
-      { error: "Sincronizacao do Departamento Pessoal nao configurada", code: "DP_NOT_CONFIGURED" },
+      "DP_NOT_CONFIGURED",
+      "Sincronizacao do Departamento Pessoal nao configurada",
       503,
     );
   }
@@ -209,6 +249,6 @@ serve(async (req) => {
   } catch (err) {
     // Nunca devolve detalhe bruto do banco para o cliente.
     console.error("dp-sync falhou:", err);
-    return json(req, { error: "Falha ao sincronizar colaboradores", code: "DP_SYNC_FAILED" }, 502);
+    return erro(req, "DP_SYNC_FAILED", "Falha ao sincronizar colaboradores", 502);
   }
 });

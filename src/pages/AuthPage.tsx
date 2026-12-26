@@ -210,6 +210,7 @@ export function AuthPage() {
                         <Input
                           {...props}
                           type="email"
+                          autoComplete="email"
                           placeholder="seu@email.com"
                           value={email}
                           onChange={(e) => { setEmail(e.target.value); setFieldErrors((atual) => ({ ...atual, email: undefined })); }}
@@ -236,6 +237,7 @@ export function AuthPage() {
                       <Input
                         {...props}
                         type={showPassword ? 'text' : 'password'}
+                        autoComplete="current-password"
                         placeholder="••••••••"
                         value={password}
                         onChange={(e) => { setPassword(e.target.value); setFieldErrors((atual) => ({ ...atual, password: undefined })); }}

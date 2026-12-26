@@ -141,6 +141,8 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
     const [isDragging, setIsDragging] = useState(false);
     const [offset, setOffset] = useState({ x: 0, y: 0 });
     const dragStart = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
+    const menuRef = useRef<HTMLDivElement | null>(null);
+    const gatilhoRef = useRef<HTMLButtonElement | null>(null);
     const isOpen = controlledIsOpen !== undefined ? controlledIsOpen : internalIsOpen;
     const setIsOpen = useCallback(
       (open: boolean) => {
@@ -150,6 +152,29 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
       [onOpenChange],
     );
     const sizes = sizeClasses[size];
+
+    const itensDoMenu = useCallback(
+      () =>
+        Array.from(
+          menuRef.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not([disabled])') ?? [],
+        ),
+      [],
+    );
+
+    // 2.4.3: o bloco do menu vem ANTES do gatilho no DOM, entao o Tab seguinte ao
+    // abrir caía no botao invisivel de fechar e no resto da pagina — so dava para
+    // chegar nos itens com Shift+Tab, em ordem invertida. Levar o foco para dentro
+    // resolve a ordem sem reordenar o JSX (a animacao depende dessa ordem).
+    const estavaAberto = useRef(false);
+    useEffect(() => {
+      if (isOpen && !estavaAberto.current) {
+        itensDoMenu()[0]?.focus();
+      } else if (!isOpen && estavaAberto.current) {
+        // Fechou: devolve o foco a quem abriu, senao ele cai no <body>.
+        gatilhoRef.current?.focus();
+      }
+      estavaAberto.current = isOpen;
+    }, [isOpen, itensDoMenu]);
 
     useEffect(() => {
       const handleKeyDown = (e: KeyboardEvent) => {
@@ -163,11 +188,27 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
             setIsOpen(false);
           }
         }
-        if (e.key === 'Escape') setIsOpen(false);
+        if (e.key === 'Escape') {
+          setIsOpen(false);
+          return;
+        }
+        // role="menu" promete navegacao por setas ao leitor de tela (4.1.2); sem
+        // isto a promessa era falsa. O menu e horizontal, entao os dois eixos valem.
+        const itens = itensDoMenu();
+        if (!itens.length) return;
+        const atual = itens.indexOf(document.activeElement as HTMLButtonElement);
+        const ir = (i: number) => {
+          e.preventDefault();
+          itens[(i + itens.length) % itens.length]?.focus();
+        };
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') ir(atual + 1);
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ir(atual <= 0 ? itens.length - 1 : atual - 1);
+        else if (e.key === 'Home') ir(0);
+        else if (e.key === 'End') ir(itens.length - 1);
       };
       window.addEventListener('keydown', handleKeyDown);
       return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [isOpen, actions, setIsOpen]);
+    }, [isOpen, actions, setIsOpen, itensDoMenu]);
 
     useImperativeHandle(
       ref,
@@ -272,6 +313,7 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
 
           {isOpen && (
               <div
+                ref={menuRef}
                 role="menu"
                 aria-label="Ações rápidas"
                 className={cn('absolute flex gap-3 animate-fade-in', getActionContainerStyles())}
@@ -358,7 +400,8 @@ export const FloatingActionButton = forwardRef<FloatingActionButtonRef, Floating
             {(pulse || glowColor) && !isOpen && (
               <GlowEffect color={glowColor || 'primary'} pulse={pulse} />
             )}
-            <Button aria-label={isOpen ? 'Fechar menu de ações' : 'Abrir menu de ações'}
+            <Button ref={gatilhoRef}
+              aria-label={isOpen ? 'Fechar menu de ações' : 'Abrir menu de ações'}
               aria-expanded={isOpen}
               aria-haspopup="menu"
               size="icon"

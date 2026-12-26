@@ -18,7 +18,9 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { clientIp, clientUserAgent } from "./request.ts";
 import {
+  buildErrorBody,
   DEFAULT_VERSION,
+  ERROR_CODES,
   errorResponse,
   jsonResponse,
   parseJsonBody,
@@ -52,9 +54,17 @@ Deno.serve(async (req: Request): Promise<Response> => {
   const json = (body: unknown, status = 200, version: ContractVersion = DEFAULT_VERSION): Response =>
     jsonResponse(body, status, CORS, version);
 
+  // Falha sempre no envelope unico do contrato, igual ao 422 da validacao.
+  const erro = (
+    code: typeof ERROR_CODES[keyof typeof ERROR_CODES],
+    message: string,
+    status: number,
+    version: ContractVersion = DEFAULT_VERSION,
+  ): Response => jsonResponse(buildErrorBody(code, message, [], version), status, CORS, version);
+
   const version = resolveContractVersion(req);
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsFor(req) });
-  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, version);
+  if (req.method !== "POST") return erro(ERROR_CODES.INVALID_REQUEST, "method_not_allowed", 405, version);
 
   // Etapa 44: o schema saiu daqui para o registro central (etapa 123 já o
   // tinha adicionado em `_shared/schemas.ts`, mas a edge seguia com a cópia
@@ -83,7 +93,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     const { error } = await supabase.rpc("clear_login_attempts", { p_email: email });
     if (error) {
       console.error(`[login_guard] clear falhou: ${error.code ?? ""} ${error.message}`);
-      return json({ error: "rpc_failed" }, 500, version);
+      return erro(ERROR_CODES.INTERNAL_ERROR, "rpc_failed", 500, version);
     }
     return json(NO_LOCK, 200, version);
   }
