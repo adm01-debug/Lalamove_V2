@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d2ef9e0152` · branch `main` · 2026-12-26 15:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `53ed6eb1e9` · branch `main` · 2026-12-26 21:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2943,7 +2943,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
 | `admin` | `supabase/migrations/20261219140000_webhook_status_de_job.sql` |
 
-## K. Testes como especificação (4599 testes em 567 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4600 testes em 567 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2977,11 +2977,11 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/messaging/inbound-actions.test.ts` | 22 | etapa 114: confirmacao carimba o pedido e abre evento de rastreio · etapa 112: pedido encerrado nao carimba confirmacao, vai para o operador · etapa 112: pedido cancelado tambem fecha a correlacao · etapa 112: pedido em andamento segue com os efeitos normais … |
 | `supabase/functions/geo-gateway/mapbox.test.ts` | 22 | autocomplete: Search Box suggest normalizado, sessão exigida, units=0 (sessão conta no gateway) · placeDetails: retrieve → endereço com componentes, precisão exact, routable_point, não retível · geocode: temporário vs permanent decide sku e retainable; structured input vira parâmetros v6 · route: Directions driving-traffic, polyline6 decodificada, legs … |
 | `supabase/functions/zapp-callback/security.test.ts` | 22 | parseSignatureHeader le t e v1 · parseSignatureHeader aceita espacos e ordem invertida · parseSignatureHeader rejeita header ausente ou malformado · timingSafeEqual compara conteudo e tamanho … |
+| `supabase/functions/_shared/auth.test.ts` | 21 | user_metadata.role nao promove ninguem (escalonamento por updateUser) · papel com expires_at vencido nao libera a edge (item 861) · papel com expires_at no futuro continua liberando (item 861) · admin reconhecido por user_roles mesmo sem claim de papel … |
 | `src/components/ui/__tests__/accessible-card.test.tsx` | 20 | AccessibleCard · renderiza como article quando nao ha onClick · renderiza como button focavel quando ha onClick · dispara onClick ao clicar … |
 | `src/hooks/useGeoSearch.test.tsx` | 20 | useAddressSearchBox · busca sugestÃµes com action autocomplete e session_token · isError fica true quando a busca de sugestÃµes falha (ex.: 429) · retrieve manda o mesmo session_token do autocomplete e depois renova para a prÃ³xima sessÃ£o … |
 | `src/lib/__tests__/roles.test.ts` | 20 | roleHierarchy · admin > manager > operator > viewer · ROLE_ORDER é a sequência crescente dos papéis · roleLevel … |
 | `src/utils/__tests__/timeUtils.test.ts` | 20 | getElapsedTime · deve calcular segundos corretamente · deve calcular minutos corretamente · deve calcular horas corretamente … |
-| `supabase/functions/_shared/auth.test.ts` | 20 | user_metadata.role nao promove ninguem (escalonamento por updateUser) · papel com expires_at vencido nao libera a edge (item 861) · papel com expires_at no futuro continua liberando (item 861) · admin reconhecido por user_roles mesmo sem claim de papel … |
 | `supabase/functions/_shared/messaging/router.test.ts` | 20 | etapa 88: ORDER_CANCELLED para o motorista sai por whatsapp e cai para sms · etapa 88: evento ou papel sem rota nao envia nada · etapa 88: rota desabilitada devolve lista vazia (desligado e desligado) · etapa 88: resolveChannels nao devolve a referencia interna do catalogo … |
 | `supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts` | 20 | todo formato declarado no registro é legível por este módulo · os 4 formatos do plano estão declarados nos tipos certos · formato mal escrito é recusado, não compilado em silêncio · {ciclo} e {k} só aceitam número; {id} aceita uuid e código … |
 | `src/components/orders/AddressAutocomplete.test.tsx` | 19 | AddressAutocomplete — estados de falha (etapa 40) · 429 mostra  · erro sem status (rede) tem mensagem distinta do 429 · sem resultado e sem falha sugere incluir número ou CEP … |

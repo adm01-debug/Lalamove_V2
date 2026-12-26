@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d2ef9e0152252c4b3e59c83103ac1a9a76ecc21a",
+  "sha": "53ed6eb1e95a703b219bfcc15091f94145a8def8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-26 15:12 UTC",
+  "generated_at": "2026-12-26 21:06 UTC",
   "files_total": 2344,
   "code_files": 2033,
-  "code_lines": 283049
+  "code_lines": 283089
  },
  "version": "1.3.2",
- "facts_hash": "d2ab32e9a1ed10e8",
+ "facts_hash": "d7e92dfb310c6823",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -32689,7 +32689,7 @@
   {
    "module": "supabase/functions",
    "files": 360,
-   "lines": 59702,
+   "lines": 59742,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -66769,7 +66769,11 @@
    },
    {
     "file": "supabase/functions/_shared/auth.test.ts",
-    "name": "getUser falhando nao derruba o admin: getClaims resolve o sub"
+    "name": "getUser sem id nao derruba o admin: getClaims resolve o sub"
+   },
+   {
+    "file": "supabase/functions/_shared/auth.test.ts",
+    "name": "token com assinatura recusada pela Auth API -> 401, mesmo com sub no payload"
    },
    {
     "file": "supabase/functions/_shared/auth.test.ts",
@@ -121840,7 +121844,7 @@
   },
   "supabase/functions/_shared/auth.test.ts": {
    "path": "supabase/functions/_shared/auth.test.ts",
-   "lines": 324,
+   "lines": 362,
    "is_test": true,
    "env": [
     "SUPABASE_SECRET_KEYS"
@@ -121860,7 +121864,8 @@
     }
    ],
    "rule_comments": [
-    "Item 861: `has_role()` no banco ja expira papel vencido; o gate da edge nao."
+    "Item 861: `has_role()` no banco ja expira papel vencido; o gate da edge nao.",
+    "so `atob`, escolhido por quem chama — nao pode valer. Antes deste teste, o"
    ],
    "tests": [
     "user_metadata.role nao promove ninguem (escalonamento por updateUser)",
@@ -121868,7 +121873,8 @@
     "papel com expires_at no futuro continua liberando (item 861)",
     "admin reconhecido por user_roles mesmo sem claim de papel",
     "app_metadata.role so decide quando vem da Auth API",
-    "getUser falhando nao derruba o admin: getClaims resolve o sub",
+    "getUser sem id nao derruba o admin: getClaims resolve o sub",
+    "token com assinatura recusada pela Auth API -> 401, mesmo com sub no payload",
     "token sem sub valido e jwt invalido -> 401",
     "requireMfa: sessao aal1 recebe 403 MFA_REQUIRED",
     "requireMfa: sessao aal2 passa",
@@ -121888,7 +121894,7 @@
   },
   "supabase/functions/_shared/auth.ts": {
    "path": "supabase/functions/_shared/auth.ts",
-   "lines": 267,
+   "lines": 269,
    "exports": [
     "function requireRole",
     "function isServiceRoleCaller",
@@ -135774,12 +135780,40 @@
   }
  },
  "git": {
-  "sha": "d2ef9e0152252c4b3e59c83103ac1a9a76ecc21a",
+  "sha": "53ed6eb1e95a703b219bfcc15091f94145a8def8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
    {
-    "sha": "d2ef9e0",
+    "sha": "53ed6eb1e",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)",
+    "files": [
+     "supabase/functions/_shared/auth.test.ts",
+     "supabase/functions/_shared/auth.ts"
+    ]
+   },
+   {
+    "sha": "886a2e270",
+    "date": "2026-12-26",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
+   {
+    "sha": "6cb21cf22",
+    "date": "2026-12-26",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
+   {
+    "sha": "d2ef9e015",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)",
@@ -135788,7 +135822,7 @@
     ]
    },
    {
-    "sha": "0085983",
+    "sha": "008598374",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)",
@@ -135797,7 +135831,7 @@
     ]
    },
    {
-    "sha": "8a0d9c5",
+    "sha": "8a0d9c522",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)",
@@ -135860,7 +135894,7 @@
     ]
    },
    {
-    "sha": "a195e5d",
+    "sha": "a195e5d6c",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "security(notification): exige papel operator+ para disparar notificacao (#1775)",
@@ -135870,7 +135904,7 @@
     ]
    },
    {
-    "sha": "3ccb790",
+    "sha": "3ccb7903a",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)",
@@ -135880,7 +135914,7 @@
     ]
    },
    {
-    "sha": "4b6714e",
+    "sha": "4b6714e3c",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)",
@@ -135890,7 +135924,7 @@
     ]
    },
    {
-    "sha": "5a6e786",
+    "sha": "5a6e78678",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)",
@@ -135900,7 +135934,7 @@
     ]
    },
    {
-    "sha": "1f42d1d",
+    "sha": "1f42d1d20",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)",
@@ -135910,7 +135944,7 @@
     ]
    },
    {
-    "sha": "a8ebe33",
+    "sha": "a8ebe33e8",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)",
@@ -135922,7 +135956,7 @@
     ]
    },
    {
-    "sha": "aacf857",
+    "sha": "aacf857e2",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): busca de CEP avisa o erro e o endereco encontrado (#1783)",
@@ -135932,7 +135966,7 @@
     ]
    },
    {
-    "sha": "74550f9",
+    "sha": "74550f951",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): caixas de selecao de pedido dizem qual pedido marcam (#1782)",
@@ -135943,7 +135977,7 @@
     ]
    },
    {
-    "sha": "3b6ef5e",
+    "sha": "3b6ef5e5b",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): interruptores de permissao dizem qual permissao ligam (#1781)",
@@ -135953,7 +135987,7 @@
     ]
    },
    {
-    "sha": "0d64813",
+    "sha": "0d648133f",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): preenchimento automatico e nome dos controles no acesso (#1780)",
@@ -135965,7 +135999,7 @@
     ]
    },
    {
-    "sha": "5ac8c09",
+    "sha": "5ac8c090d",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): previa do pedido acessivel por teclado (#1779)",
@@ -135975,7 +136009,7 @@
     ]
    },
    {
-    "sha": "cb27fd3",
+    "sha": "cb27fd30c",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): campo do codigo MFA ganha nome acessivel (#1778)",
@@ -135985,7 +136019,7 @@
     ]
    },
    {
-    "sha": "2db6fc3",
+    "sha": "2db6fc381",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): Esc no autocomplete fecha a lista, nao o pedido inteiro (#1777)",
@@ -135995,7 +136029,7 @@
     ]
    },
    {
-    "sha": "b479941",
+    "sha": "b4799413f",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): atalho que aprova motorista so vale com foco na fila (#1776)",
@@ -136005,7 +136039,7 @@
     ]
    },
    {
-    "sha": "c05ec45",
+    "sha": "c05ec45a3",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "docs(auditoria): relatorio de performance, SEO e responsividade (#1767)",
@@ -136014,7 +136048,7 @@
     ]
    },
    {
-    "sha": "3ce4164",
+    "sha": "3ce416400",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "docs(auditoria): acessibilidade do front — 32 confirmados, 6 refutados (#1772)",
@@ -136023,7 +136057,7 @@
     ]
    },
    {
-    "sha": "26bc4b3",
+    "sha": "26bc4b3a9",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(responsivo): paineis do mapa sem largura e modal do motorista recortado (#1768)",
@@ -136037,7 +136071,7 @@
     ]
    },
    {
-    "sha": "7f206a2",
+    "sha": "7f206a236",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(pedidos): contato salvo deixa de herdar a coordenada antiga (#1766)",
@@ -136047,7 +136081,7 @@
     ]
    },
    {
-    "sha": "a7b625d",
+    "sha": "a7b625da8",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(bundle): consolida as copias aninhadas do Radix e devolve o budget ao verde (#1790)",
@@ -136057,7 +136091,7 @@
     ]
    },
    {
-    "sha": "0f9eafe",
+    "sha": "0f9eafe3f",
     "date": "2026-12-26",
     "author": "github-actions[bot]",
     "subject": "chore: atualiza o grafo do Graphify [auto] (#1788)",
@@ -136067,7 +136101,7 @@
     ]
    },
    {
-    "sha": "9f2c38c",
+    "sha": "9f2c38c8d",
     "date": "2026-12-25",
     "author": "dependabot[bot]",
     "subject": "chore(deps): bump @radix-ui/react-select from 2.2.5 to 2.5.1 (#1729)",
@@ -136077,7 +136111,7 @@
     ]
    },
    {
-    "sha": "d0e3e21",
+    "sha": "d0e3e2181",
     "date": "2026-12-25",
     "author": "dependabot[bot]",
     "subject": "chore(deps): bump @radix-ui/react-dialog from 1.3.4 to 1.3.6 (#1724)",
@@ -136087,7 +136121,7 @@
     ]
    },
    {
-    "sha": "7bc591c",
+    "sha": "7bc591c57",
     "date": "2026-12-25",
     "author": "adm01-debug",
     "subject": "feat(cotacao): compara o preco da API v3 com o da UAPI no mesmo trecho (AI-4.7r) (#1753)",
@@ -136103,40 +136137,10 @@
     ]
    },
    {
-    "sha": "b00504b",
+    "sha": "b00504bdd",
     "date": "2026-12-25",
     "author": "dependabot[bot]",
     "subject": "chore(deps): bump @radix-ui/react-separator from 1.1.15 to 1.2.4 (#1726)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "5a2b764",
-    "date": "2026-12-25",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump @tanstack/react-query from 5.108.4 to 5.108.9 (#1723)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "a539a99",
-    "date": "2026-12-25",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump mapbox-gl from 3.30.0 to 3.37.1 (#1730)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "19b124b",
-    "date": "2026-12-25",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump @testing-library/dom from 10.4.1 to 10.4.2 (#1728)",
     "files": [
      "package-lock.json",
      "package.json"
@@ -136146,11 +136150,11 @@
   "hot_files": [
    [
     "package-lock.json",
-    7
+    6
    ],
    [
     "package.json",
-    7
+    4
    ],
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
@@ -136179,6 +136183,14 @@
    [
     "supabase/functions/send-notification/index.ts",
     2
+   ],
+   [
+    "supabase/functions/_shared/auth.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/auth.ts",
+    1
    ],
    [
     "docs/auditorias/AUDITORIA_CONTRATOS_E_FRONT_2026-12-25.md",
@@ -136214,14 +136226,6 @@
    ],
    [
     "scripts/ci/edge-error-envelope-baseline.json",
-    1
-   ],
-   [
-    "scripts/ci/edge-error-envelope-ratchet.mjs",
-    1
-   ],
-   [
-    "scripts/ci/edge-error-envelope-ratchet.unit.mjs",
     1
    ]
   ]

@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)",
+   "chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)",
+   "chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)",
    "chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)",
-   "docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)",
-   "feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)",
-   "security(notification): exige papel operator+ para disparar notificacao (#1775)",
-   "ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)"
+   "docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

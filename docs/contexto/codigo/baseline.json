@@ -2,150 +2,150 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "d2ef9e0152252c4b3e59c83103ac1a9a76ecc21a",
+  "commit": "53ed6eb1e95a703b219bfcc15091f94145a8def8",
   "branch": "main",
-  "data_commit": "2026-12-26T11:22:13-03:00",
+  "data_commit": "2026-12-26T19:48:35+00:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
    {
-    "sha": "d2ef9e0",
+    "sha": "53ed6eb1e",
+    "data": "2026-12-26",
+    "assunto": "fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)"
+   },
+   {
+    "sha": "886a2e270",
+    "data": "2026-12-26",
+    "assunto": "chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)"
+   },
+   {
+    "sha": "6cb21cf22",
+    "data": "2026-12-26",
+    "assunto": "chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)"
+   },
+   {
+    "sha": "d2ef9e015",
     "data": "2026-12-26",
     "assunto": "chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)"
    },
    {
-    "sha": "0085983",
+    "sha": "008598374",
     "data": "2026-12-26",
     "assunto": "docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)"
    },
    {
-    "sha": "8a0d9c5",
+    "sha": "8a0d9c522",
     "data": "2026-12-26",
     "assunto": "feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)"
    },
    {
-    "sha": "a195e5d",
+    "sha": "a195e5d6c",
     "data": "2026-12-26",
     "assunto": "security(notification): exige papel operator+ para disparar notificacao (#1775)"
    },
    {
-    "sha": "3ccb790",
+    "sha": "3ccb7903a",
     "data": "2026-12-26",
     "assunto": "ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)"
    },
    {
-    "sha": "4b6714e",
+    "sha": "4b6714e3c",
     "data": "2026-12-26",
     "assunto": "fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)"
    },
    {
-    "sha": "5a6e786",
+    "sha": "5a6e78678",
     "data": "2026-12-26",
     "assunto": "fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)"
    },
    {
-    "sha": "1f42d1d",
+    "sha": "1f42d1d20",
     "data": "2026-12-26",
     "assunto": "fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)"
    },
    {
-    "sha": "a8ebe33",
+    "sha": "a8ebe33e8",
     "data": "2026-12-26",
     "assunto": "fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)"
    },
    {
-    "sha": "aacf857",
+    "sha": "aacf857e2",
     "data": "2026-12-26",
     "assunto": "fix(a11y): busca de CEP avisa o erro e o endereco encontrado (#1783)"
    },
    {
-    "sha": "74550f9",
+    "sha": "74550f951",
     "data": "2026-12-26",
     "assunto": "fix(a11y): caixas de selecao de pedido dizem qual pedido marcam (#1782)"
    },
    {
-    "sha": "3b6ef5e",
+    "sha": "3b6ef5e5b",
     "data": "2026-12-26",
     "assunto": "fix(a11y): interruptores de permissao dizem qual permissao ligam (#1781)"
    },
    {
-    "sha": "0d64813",
+    "sha": "0d648133f",
     "data": "2026-12-26",
     "assunto": "fix(a11y): preenchimento automatico e nome dos controles no acesso (#1780)"
    },
    {
-    "sha": "5ac8c09",
+    "sha": "5ac8c090d",
     "data": "2026-12-26",
     "assunto": "fix(a11y): previa do pedido acessivel por teclado (#1779)"
    },
    {
-    "sha": "cb27fd3",
+    "sha": "cb27fd30c",
     "data": "2026-12-26",
     "assunto": "fix(a11y): campo do codigo MFA ganha nome acessivel (#1778)"
    },
    {
-    "sha": "2db6fc3",
+    "sha": "2db6fc381",
     "data": "2026-12-26",
     "assunto": "fix(a11y): Esc no autocomplete fecha a lista, nao o pedido inteiro (#1777)"
    },
    {
-    "sha": "b479941",
+    "sha": "b4799413f",
     "data": "2026-12-26",
     "assunto": "fix(a11y): atalho que aprova motorista so vale com foco na fila (#1776)"
    },
    {
-    "sha": "c05ec45",
+    "sha": "c05ec45a3",
     "data": "2026-12-26",
     "assunto": "docs(auditoria): relatorio de performance, SEO e responsividade (#1767)"
    },
    {
-    "sha": "3ce4164",
+    "sha": "3ce416400",
     "data": "2026-12-26",
     "assunto": "docs(auditoria): acessibilidade do front — 32 confirmados, 6 refutados (#1772)"
    },
    {
-    "sha": "26bc4b3",
+    "sha": "26bc4b3a9",
     "data": "2026-12-26",
     "assunto": "fix(responsivo): paineis do mapa sem largura e modal do motorista recortado (#1768)"
    },
    {
-    "sha": "7f206a2",
+    "sha": "7f206a236",
     "data": "2026-12-26",
     "assunto": "fix(pedidos): contato salvo deixa de herdar a coordenada antiga (#1766)"
    },
    {
-    "sha": "a7b625d",
+    "sha": "a7b625da8",
     "data": "2026-12-26",
     "assunto": "fix(bundle): consolida as copias aninhadas do Radix e devolve o budget ao verde (#1790)"
-   },
-   {
-    "sha": "0f9eafe",
-    "data": "2026-12-26",
-    "assunto": "chore: atualiza o grafo do Graphify [auto] (#1788)"
-   },
-   {
-    "sha": "9f2c38c",
-    "data": "2026-12-25",
-    "assunto": "chore(deps): bump @radix-ui/react-select from 2.2.5 to 2.5.1 (#1729)"
-   },
-   {
-    "sha": "d0e3e21",
-    "data": "2026-12-25",
-    "assunto": "chore(deps): bump @radix-ui/react-dialog from 1.3.4 to 1.3.6 (#1724)"
    }
   ],
-  "arquivos_mudados_7d": 470,
+  "arquivos_mudados_7d": 457,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 209
+    "mudancas": 211
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 196
+    "mudancas": 191
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 175
+    "mudancas": 173
    },
    {
     "pasta": "src/components/layout",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 139
+    "mudancas": 136
    },
    {
     "pasta": "src/components/map",
@@ -192,22 +192,22 @@
     "mudancas": 36
    },
    {
-    "pasta": "inventario/estado/rotas.json",
+    "pasta": "src/pages/__tests__",
     "mudancas": 34
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 157
+    "mudancas": 155
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 20
+    "mudancas": 22
    },
    {
     "arquivo": "package.json",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 277
+    "commits": 275
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 16
+    "commits": 18
    },
    {
     "autor": "github-actions[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2376,
   "arquivos_codigo": 1632,
-  "linhas_codigo": 238036,
+  "linhas_codigo": 238076,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -616,7 +616,7 @@
   },
   "supabase/functions": {
    "arquivos": 360,
-   "linhas": 59702
+   "linhas": 59742
   },
   "tailwind.config.ts": {
    "arquivos": 1,

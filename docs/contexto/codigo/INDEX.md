@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `d2ef9e0152252c4b3e59c83103ac1a9a76ecc21a` (2026-12-26T11:22:13-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `53ed6eb1e95a703b219bfcc15091f94145a8def8` (2026-12-26T19:48:35+00:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 2376 |
 | arquivos_codigo | 1632 |
-| linhas_codigo | 238036 |
+| linhas_codigo | 238076 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -325,14 +325,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16334 nós · 36406 arestas · 1088 comunidades · grafo do commit `d2ef9e01`
-- comunidades maiores: cn (297), @tanstack/react-query (239), lucide-react (220), contract.ts (209), vitest (204), send-notification/index.ts (202), icones-lucide.tsx (198), App.tsx (177), react (154), lalamove-api/index.ts (139), Sidebar.tsx (132), schemas.ts (128)
-- símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), jsonResponse() (supabase/functions/_shared/contract.ts), useAuth() (src/hooks/useAuth.tsx), resolveContractVersion() (supabase/functions/_shared/contract.ts), usePermissions() (src/hooks/usePermissions.ts), buildErrorBody() (supabase/functions/_shared/contract.ts), corsFor() (supabase/functions/_shared/cors.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
+- não gerado neste run (o gerador segue sem ele). npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (157)
-- inventario/estado/rotas.json (34)
-- package-lock.json (20)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (155)
+- inventario/estado/rotas.json (33)
+- package-lock.json (22)
 - package.json (20)
 - supabase/migrations-ledger.txt (19)
 - supabase/functions/lalamove-api/index.ts (15)
@@ -438,21 +436,21 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
-- 2026-12-26 `d2ef9e0` chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)
-- 2026-12-26 `0085983` docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)
-- 2026-12-26 `8a0d9c5` feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)
-- 2026-12-26 `a195e5d` security(notification): exige papel operator+ para disparar notificacao (#1775)
-- 2026-12-26 `3ccb790` ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)
-- 2026-12-26 `4b6714e` fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)
-- 2026-12-26 `5a6e786` fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)
-- 2026-12-26 `1f42d1d` fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)
-- 2026-12-26 `a8ebe33` fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)
-- 2026-12-26 `aacf857` fix(a11y): busca de CEP avisa o erro e o endereco encontrado (#1783)
-- 2026-12-26 `74550f9` fix(a11y): caixas de selecao de pedido dizem qual pedido marcam (#1782)
-- 2026-12-26 `3b6ef5e` fix(a11y): interruptores de permissao dizem qual permissao ligam (#1781)
-- 2026-12-26 `0d64813` fix(a11y): preenchimento automatico e nome dos controles no acesso (#1780)
-- 2026-12-26 `5ac8c09` fix(a11y): previa do pedido acessivel por teclado (#1779)
-- 2026-12-26 `cb27fd3` fix(a11y): campo do codigo MFA ganha nome acessivel (#1778)
+- 2026-12-26 `53ed6eb1e` fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)
+- 2026-12-26 `886a2e270` chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)
+- 2026-12-26 `6cb21cf22` chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)
+- 2026-12-26 `d2ef9e015` chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)
+- 2026-12-26 `008598374` docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)
+- 2026-12-26 `8a0d9c522` feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)
+- 2026-12-26 `a195e5d6c` security(notification): exige papel operator+ para disparar notificacao (#1775)
+- 2026-12-26 `3ccb7903a` ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)
+- 2026-12-26 `4b6714e3c` fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)
+- 2026-12-26 `5a6e78678` fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)
+- 2026-12-26 `1f42d1d20` fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)
+- 2026-12-26 `a8ebe33e8` fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)
+- 2026-12-26 `aacf857e2` fix(a11y): busca de CEP avisa o erro e o endereco encontrado (#1783)
+- 2026-12-26 `74550f951` fix(a11y): caixas de selecao de pedido dizem qual pedido marcam (#1782)
+- 2026-12-26 `3b6ef5e5b` fix(a11y): interruptores de permissao dizem qual permissao ligam (#1781)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
