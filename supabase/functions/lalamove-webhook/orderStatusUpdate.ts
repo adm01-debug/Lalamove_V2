@@ -8,6 +8,8 @@
 import { decideTransition, TERMINAL } from '../_shared/orderStatus.ts';
 import { publicarTransicao } from '../_shared/corridaEventos.ts';
 import { lerPedidoCorrida } from '../_shared/pedidoCorrida.ts';
+import { erroTransitorio } from '../_shared/dbError.ts';
+import { registrarFalha } from './gravacao.ts';
 
 type OrderStatusRecord = { status: string };
 
@@ -66,6 +68,7 @@ export async function applyOrderStatusUpdate(
   if (newStatus === 'MATCHED') {
     const { data: current, error: readError } = await supabase
       .from('lalamove_orders').select('status').eq('id', orderUuid).maybeSingle();
+    if (erroTransitorio(readError)) throw new Error(`status atual do pedido ${orderUuid} nao lido`);
     if (readError || !current) {
       logger.error(`[Webhook] Pedido ${orderUuid} nao encontrado; atribuicao ignorada`);
       return naoAplicado();
@@ -73,19 +76,19 @@ export async function applyOrderStatusUpdate(
     const atual = (current as OrderStatusRecord).status;
     if (TERMINAL.has(atual)) {
       logger.log(`[Webhook] Atribuicao ignorada (pedido em ${atual})`);
-      await supabase.from('lalamove_status_history').insert({
+      registrarFalha('historico', await supabase.from('lalamove_status_history').insert({
         order_id: orderUuid, status: atual, old_status: atual,
         change_reason: `Webhook: ${eventType} (ignorado: pedido em ${atual})`,
         metadata: { ...(metadata || {}), ignored: true, target_status: newStatus },
-      });
+      }));
       return naoAplicado(atual);
     }
     if (atual === 'MATCHED' || atual === 'ON_GOING' || atual === 'PICKED_UP') {
-      await supabase.from('lalamove_status_history').insert({
+      registrarFalha('historico', await supabase.from('lalamove_status_history').insert({
         order_id: orderUuid, status: atual, old_status: atual,
         change_reason: `Webhook: ${eventType} (motorista trocado)`,
         metadata: { ...(metadata || {}), target_status: newStatus },
-      });
+      }));
       return naoAplicado(atual);
     }
   }
@@ -93,6 +96,7 @@ export async function applyOrderStatusUpdate(
         .from('lalamove_orders').select('status').eq('id', orderUuid).maybeSingle();
       // Etapa 093: pedido apagado/inexistente nao pode cair em `oldStatus = null`
       // e ser recriado implicitamente pelo UPDATE abaixo.
+      if (erroTransitorio(currentError)) throw new Error(`status atual do pedido ${orderUuid} nao lido`);
       if (currentError || !currentOrder) {
         logger.error(`[Webhook] Pedido ${orderUuid} nao encontrado; transicao para ${newStatus} ignorada`);
         return naoAplicado();
@@ -107,11 +111,11 @@ export async function applyOrderStatusUpdate(
       const decisao = decideTransition(oldStatus, newStatus, previousStatus);
       if (!decisao.apply) {
         logger.log(`[Webhook] Transicao ignorada (${decisao.reason}): ${oldStatus} -> ${newStatus}`);
-        await supabase.from('lalamove_status_history').insert({
+        registrarFalha('historico', await supabase.from('lalamove_status_history').insert({
           order_id: orderUuid, status: oldStatus ?? newStatus, old_status: oldStatus,
           change_reason: `Webhook: ${eventType} (ignorado: ${decisao.reason}; pedido em ${newStatus})`,
           metadata: { ...(metadata || {}), ignored: true, target_status: newStatus },
-        });
+        }));
         return naoAplicado(oldStatus);
       }
 
@@ -133,23 +137,28 @@ export async function applyOrderStatusUpdate(
         // 22P02 = valor fora do enum; 23P01/23505 nao se aplicam aqui. Qualquer
         // erro aqui antes era silencioso e o historico mentia.
         logger.error(`[Webhook] Falha ao gravar status ${oldStatus} -> ${newStatus}:`, updateError);
-        await supabase.from('webhook_events').insert({
+        registrarFalha('auditoria de status', await supabase.from('webhook_events').insert({
           event_type: 'STATUS_UPDATE_FAILED',
           lalamove_order_id: null,
           raw_payload: { orderUuid, from: oldStatus, to: newStatus, code: updateError.code, message: updateError.message },
           processed: true,
           error_message: updateError.message,
-        });
+        }));
+        // Nada foi aplicado: falha passageira vira 500 e o reenvio grava o status
+        // e roda os efeitos. Falha permanente (ex.: 22P02) se repetiria igual.
+        if (erroTransitorio(updateError)) throw new Error(`status ${oldStatus} -> ${newStatus} nao gravado`);
         return naoAplicado(oldStatus);
       }
       if (!updatedRows || updatedRows.length === 0) {
         logger.log(`[Webhook] Transicao perdida para concorrente: ${oldStatus} -> ${newStatus}`);
         return naoAplicado(oldStatus);
       }
-      await supabase.from('lalamove_status_history').insert({
+      // Status ja aplicado: um reenvio cairia em "transicao ignorada" e perderia
+      // os efeitos, entao a falha do historico so e registrada.
+      registrarFalha('historico', await supabase.from('lalamove_status_history').insert({
         order_id: orderUuid, status: newStatus, old_status: oldStatus,
         change_reason: `Webhook: ${eventType}`, metadata: metadata || {},
-      });
+      }));
       // Etapa 61 do plano Google: pedido em estado final encerra o rastreio.
       // Sem isso o job-worker continuava pedindo rota ao geo-gateway (custo
       // Mapbox) para pedido encerrado. O trigger trg_close_tracking_on_order_end
