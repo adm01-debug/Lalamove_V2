@@ -1,24 +1,26 @@
-# 🤝 Contributing - Lalamove Guardian
+# 🤝 Contributing - Lalamove V2
 
 ## Setup do Ambiente
 
+Requer Node.js 22+ e npm.
+
 ```bash
 # Clone
-git clone https://github.com/adm01-debug/lalamove-guardian.git
-cd lalamove-guardian
+git clone https://github.com/adm01-debug/Lalamove_V2.git
+cd Lalamove_V2
 
-# Supabase CLI
-brew install supabase/tap/supabase
+# Instalar deps (tambem liga os hooks de git de .githooks/)
+npm ci
 
-# Iniciar local
-supabase start
-
-# Instalar deps
-npm install
+# Configurar o ambiente: preencha VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY
+cp .env.example .env
 
 # Rodar dev
 npm run dev
 ```
+
+Banco local (opcional): instale a [Supabase CLI](https://supabase.com/docs/guides/local-development) e rode
+`supabase start`.
 
 ## Criar Branch
 
@@ -47,6 +49,7 @@ git commit -m "feat: adiciona avaliação por região"
 - `refactor:` - Refatoração
 - `test:` - Testes
 - `chore:` - Manutenção
+- `perf:`, `build:`, `ci:`, `security:`, `revert:`
 
 ## Pull Request
 
