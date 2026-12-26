@@ -26,10 +26,20 @@
  */
 
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
+import type { ContractVersion } from "../_shared/contract.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { logger } from "../_shared/logger.ts";
-import { DEFAULT_VERSION, jsonResponse } from "../_shared/contract.ts";
+import {
+  buildErrorBody,
+  errorCodeForStatus,
+  errorResponse,
+  jsonResponse,
+  parseJsonText,
+  resolveContractVersion,
+  validateContract,
+} from "../_shared/contract.ts";
+import { getSchema } from "../_shared/schemas.ts";
 import { smsChannelFromEnv } from "../_shared/channels/sms.ts";
 import {
   loadMessagingSettings,
@@ -42,8 +52,16 @@ import { inboundToWrite } from "./inbound.ts";
 
 const JSON_HEADERS = { ...corsHeaders, "Content-Type": "application/json" };
 
-function json(body: unknown, status = 200): Response {
-  return jsonResponse(body, status, JSON_HEADERS, DEFAULT_VERSION);
+function json(body: unknown, status: number, version: ContractVersion): Response {
+  return jsonResponse(body, status, JSON_HEADERS, version);
+}
+
+/**
+ * Toda falha sai no envelope unico do contrato (code/message/fields), igual ao
+ * 422 da validacao: antes cada status daqui saia como `{ error: "texto" }`.
+ */
+function erro(message: string, status: number, version: ContractVersion): Response {
+  return json(buildErrorBody(errorCodeForStatus(status), message, [], version), status, version);
 }
 
 /** Header compartilhado aceito em dois formatos dos provedores brasileiros. */
@@ -56,23 +74,26 @@ function segredoDoHeader(req: Request): string {
 
 serve(async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
-  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const version = resolveContractVersion(req);
+  if (req.method !== "POST") {
+    return erro("method_not_allowed", 405, version);
+  }
 
   const secret = Deno.env.get("SMS_WEBHOOK_SECRET") ?? "";
   if (!secret) {
     logger.error("[sms-callback] SMS_WEBHOOK_SECRET ausente: callback recusado");
-    return json({ error: "server_misconfigured" }, 503);
+    return erro("server_misconfigured", 503, version);
   }
   if (!timingSafeEqual(segredoDoHeader(req), secret)) {
     logger.error("[sms-callback] segredo de webhook invalido");
-    return json({ error: "unauthorized" }, 401);
+    return erro("unauthorized", 401, version);
   }
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!supabaseUrl || !serviceKey) {
     logger.error("[sms-callback] SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY ausentes");
-    return json({ error: "server_misconfigured" }, 500);
+    return erro("server_misconfigured", 500, version);
   }
 
   const supabase = createClient(supabaseUrl, serviceKey);
@@ -85,22 +106,31 @@ serve(async (req: Request): Promise<Response> => {
   const channel = smsChannelFromEnv(undefined, undefined, settings.smsProvider);
   if (!channel) {
     logger.error("[sms-callback] provedor de SMS nao configurado (SMS_PROVIDER/SMS_PROVIDER_API_KEY)");
-    return json({ error: "sms_nao_configurado" }, 503);
+    return erro("sms_nao_configurado", 503, version);
   }
 
-  let payload: unknown;
-  try {
-    payload = JSON.parse(await req.text());
-  } catch {
-    return json({ error: "json_invalido" }, 400);
-  }
+  // O contrato `sms-callback` existia no CONTRACT_REGISTRY e nunca era aplicado:
+  // o corpo entrava por `JSON.parse` cru e o JSON malformado saia como 400
+  // `{error:"json_invalido"}`, enquanto a OpenAPI publicada promete 422 no
+  // formato unico. O schema e de corpo opcional (OPTIONAL_BODY_CONTRACTS) porque
+  // o payload e do provedor de SMS, entao o que ele recusa e corpo que nao seja
+  // objeto; o reconhecimento do evento segue com `parseDeliveryReport`/`parseInbound`.
+  const parsed = parseJsonText(await req.text(), version);
+  if (!parsed.ok) return errorResponse(parsed, JSON_HEADERS);
+  const contrato = validateContract(
+    getSchema("sms-callback", version),
+    parsed.value,
+    version,
+  );
+  if (!contrato.ok) return errorResponse(contrato, JSON_HEADERS);
+  const payload: unknown = contrato.data;
 
   const report = channel.parseDeliveryReport(payload);
   const inbound = report ? null : channel.parseInbound(payload);
   const write = report ? deliveryReportToWrite(report) : inboundToWrite(inbound, channel.name);
   if (write.ignore) {
     logger.log("[sms-callback] evento ignorado:", write.ignoreReason);
-    return json({ ok: true, ignored: write.ignoreReason });
+    return json({ ok: true, ignored: write.ignoreReason }, 200, version);
   }
 
   const ledger = supabase as unknown as LedgerClient;
@@ -114,5 +144,5 @@ serve(async (req: Request): Promise<Response> => {
     outcome: result.outcome,
     message_id: result.messageId,
     effects: result.effects ?? [],
-  });
+  }, 200, version);
 });

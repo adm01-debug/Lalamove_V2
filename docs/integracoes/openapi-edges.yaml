@@ -9,7 +9,7 @@ info:
     
     Erro de validacao responde 422 no formato unico (`ContractValidationError`). Edges com corpo opcional aceitam `{}`.
     
-    `GET /functions/v1/<nome>?contract=schema` esta documentado nas edges cujo `index.ts` chama `contractSchemaResponse` (26 de 29); ainda sem a rota: passkey-register, sms-callback, web-vitals.
+    `GET /functions/v1/<nome>?contract=schema` esta documentado nas edges cujo `index.ts` chama `contractSchemaResponse` (29 de 34); ainda sem a rota: passkey-register, sms-callback, telemetry-csp-report, web-vitals, zapp-callback.
     
     Autenticacao varia por Edge Function (JWT de usuario, `service_role`, assinatura HMAC de webhook ou rota publica de descoberta); ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`.
     
@@ -133,6 +133,66 @@ paths:
               anyOf:
                 - $ref: "#/components/schemas/check-external-api_v1"
                 - $ref: "#/components/schemas/check-external-api_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/dp-sync:
+    get:
+      operationId: dp-sync__schema
+      summary: Descobre o contrato de dp-sync (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: dp-sync__post
+      summary: Envia payload para a Edge Function dp-sync
+      description: "Recebe o payload da Edge Function `dp-sync` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo opcional: `{}` e valido. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/dp-sync_v1"
+                - $ref: "#/components/schemas/dp-sync_v2"
       responses:
         "200":
           description: Resposta da Edge Function (formato varia conforme a implementacao).
@@ -1107,6 +1167,66 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/mfa-session-log:
+    get:
+      operationId: mfa-session-log__schema
+      summary: Descobre o contrato de mfa-session-log (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: mfa-session-log__post
+      summary: Envia payload para a Edge Function mfa-session-log
+      description: "Recebe o payload da Edge Function `mfa-session-log` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo opcional: `{}` e valido. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/mfa-session-log_v1"
+                - $ref: "#/components/schemas/mfa-session-log_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
   /functions/v1/new-device-alert:
     get:
       operationId: new-device-alert__schema
@@ -1560,6 +1680,66 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/singu-sync:
+    get:
+      operationId: singu-sync__schema
+      summary: Descobre o contrato de singu-sync (JSON Schema por versao)
+      description: "Rota publica de descoberta: devolve o JSON Schema de cada versao aceita, sem dado de negocio e sem exigir JWT (Cache-Control: public, max-age=300)."
+      tags:
+        - descoberta
+      parameters:
+        - name: contract
+          in: query
+          required: true
+          description: Valor fixo `schema`.
+          schema:
+            type: string
+            const: schema
+      responses:
+        "200":
+          description: Descricao do contrato com JSON Schema por versao.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractDescription"
+        "404":
+          description: Edge sem contrato registrado (UNKNOWN_CONTRACT).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnknownContractError"
+    post:
+      operationId: singu-sync__post
+      summary: Envia payload para a Edge Function singu-sync
+      description: "Recebe o payload da Edge Function `singu-sync` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo opcional: `{}` e valido. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/singu-sync_v1"
+                - $ref: "#/components/schemas/singu-sync_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
   /functions/v1/sms-callback:
     post:
       operationId: sms-callback__post
@@ -1579,6 +1759,39 @@ paths:
               anyOf:
                 - $ref: "#/components/schemas/sms-callback_v1"
                 - $ref: "#/components/schemas/sms-callback_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/telemetry-csp-report:
+    post:
+      operationId: telemetry-csp-report__post
+      summary: Envia payload para a Edge Function telemetry-csp-report
+      description: "Recebe o payload da Edge Function `telemetry-csp-report` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo obrigatorio. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/telemetry-csp-report_v1"
+                - $ref: "#/components/schemas/telemetry-csp-report_v2"
       responses:
         "200":
           description: Resposta da Edge Function (formato varia conforme a implementacao).
@@ -1672,6 +1885,39 @@ paths:
               anyOf:
                 - $ref: "#/components/schemas/web-vitals_v1"
                 - $ref: "#/components/schemas/web-vitals_v2"
+      responses:
+        "200":
+          description: Resposta da Edge Function (formato varia conforme a implementacao).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "422":
+          description: Payload invalido — formato unico de erro (code, message, fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractValidationError"
+  /functions/v1/zapp-callback:
+    post:
+      operationId: zapp-callback__post
+      summary: Envia payload para a Edge Function zapp-callback
+      description: "Recebe o payload da Edge Function `zapp-callback` em JSON. Versoes aceitas: v1 descontinuada (sunset 2026-12-31); v2 ativa (recomendada). Corpo opcional: `{}` e valido. A versao e resolvida por `x-contract-version`, depois `?v=`/`?version=`, depois `v1`. Autenticacao e efeitos variam por Edge Function; ver `docs/API_CONTRACTS.md` e `docs/API_REFERENCE.md`."
+      tags:
+        - edge-functions
+      parameters:
+        - $ref: "#/components/parameters/ContractVersionHeader"
+        - $ref: "#/components/parameters/ContractVersionQueryV"
+        - $ref: "#/components/parameters/ContractVersionQueryVersion"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - $ref: "#/components/schemas/zapp-callback_v1"
+                - $ref: "#/components/schemas/zapp-callback_v2"
       responses:
         "200":
           description: Resposta da Edge Function (formato varia conforme a implementacao).
@@ -1903,6 +2149,20 @@ components:
             - min 1
       required:
         - service
+    dp-sync_v1:
+      type: object
+      properties:
+        time:
+          type: string
+      required:
+        - time
+    dp-sync_v2:
+      type: object
+      properties:
+        time:
+          type: string
+      required:
+        - time
     escalate-alerts_v1:
       type: object
       properties:
@@ -3874,6 +4134,34 @@ components:
         - type: object
           properties:
             action:
+              const: comparar-cotacao
+            stops:
+              type: array
+              items:
+                type: object
+                properties:
+                  address:
+                    type: string
+                  coordinates:
+                    type: object
+                    properties:
+                      lat:
+                        anyOf:
+                          - type: string
+                          - type: number
+                      lng:
+                        anyOf:
+                          - type: string
+                          - type: number
+                    required:
+                      - lat
+                      - lng
+          required:
+            - action
+            - stops
+        - type: object
+          properties:
+            action:
               const: user-info
           required:
             - action
@@ -4200,6 +4488,34 @@ components:
                     type: string
           required:
             - action
+        - type: object
+          properties:
+            action:
+              const: comparar-cotacao
+            stops:
+              type: array
+              items:
+                type: object
+                properties:
+                  address:
+                    type: string
+                  coordinates:
+                    type: object
+                    properties:
+                      lat:
+                        anyOf:
+                          - type: string
+                          - type: number
+                      lng:
+                        anyOf:
+                          - type: string
+                          - type: number
+                    required:
+                      - lat
+                      - lng
+          required:
+            - action
+            - stops
         - type: object
           properties:
             action:
@@ -5235,6 +5551,20 @@ components:
       required:
         - operation
         - params
+    mfa-session-log_v1:
+      type: object
+      properties:
+        time:
+          type: string
+      required:
+        - time
+    mfa-session-log_v2:
+      type: object
+      properties:
+        time:
+          type: string
+      required:
+        - time
     new-device-alert_v1:
       type: object
       properties:
@@ -5821,6 +6151,20 @@ components:
       required:
         - time
         - fixture
+    singu-sync_v1:
+      type: object
+      properties:
+        time:
+          type: string
+      required:
+        - time
+    singu-sync_v2:
+      type: object
+      properties:
+        time:
+          type: string
+      required:
+        - time
     sms-callback_v1:
       type: object
       properties:
@@ -5843,6 +6187,42 @@ components:
         id:
           type: string
         data: {}
+    telemetry-csp-report_v1:
+      type: object
+      properties:
+        csp-report:
+          type: object
+          additionalProperties: {}
+        reports:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+                rules:
+                  - max 64
+              body:
+                type: object
+                additionalProperties: {}
+    telemetry-csp-report_v2:
+      type: object
+      properties:
+        csp-report:
+          type: object
+          additionalProperties: {}
+        reports:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+                rules:
+                  - max 64
+              body:
+                type: object
+                additionalProperties: {}
     test-notification_v1:
       type: object
       properties:
@@ -5995,3 +6375,69 @@ components:
         - rating
         - id
         - page
+    zapp-callback_v1:
+      type: object
+      properties:
+        event:
+          type: string
+          rules:
+            - min 1
+            - max 64
+        client_message_id:
+          type: string
+          rules:
+            - min 1
+            - max 200
+        message_id:
+          type: string
+          rules:
+            - min 1
+            - max 200
+        status:
+          type: string
+          rules:
+            - min 1
+            - max 32
+        occurred_at:
+          type: string
+          rules:
+            - min 1
+            - max 64
+        sequence:
+          type: number
+          rules:
+            - inteiro
+        data: {}
+    zapp-callback_v2:
+      type: object
+      properties:
+        event:
+          type: string
+          rules:
+            - min 1
+            - max 64
+        client_message_id:
+          type: string
+          rules:
+            - min 1
+            - max 200
+        message_id:
+          type: string
+          rules:
+            - min 1
+            - max 200
+        status:
+          type: string
+          rules:
+            - min 1
+            - max 32
+        occurred_at:
+          type: string
+          rules:
+            - min 1
+            - max 64
+        sequence:
+          type: number
+          rules:
+            - inteiro
+        data: {}

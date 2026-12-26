@@ -14,6 +14,8 @@ import {
   generateSignature,
 } from './signature.ts';
 import {
+  buildErrorBody,
+  errorCodeForStatus,
   jsonResponse,
   errorResponse,
   parseJsonBody,
@@ -36,6 +38,7 @@ import { publicarTransicao } from "../_shared/corridaEventos.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
 import { calcularEsperaDeCota, type CotaRegistrada } from "./cotaPreventiva.ts";
 import { descreverCotacao, QUOTATION_TTL_MS } from "./cotacaoPersistida.ts";
+import { compararCotacoes } from "./compararCotacao.ts";
 import { enfileirarNotificacao } from "../lalamove-webhook/notificationQueue.ts";
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
@@ -646,6 +649,44 @@ interface QuotationRequest {
     categories?: string[];
     handlingInstructions?: string[];
   };
+}
+
+/**
+ * Chama a edge lalamove-uapi (action price-calculate) com a service_role.
+ * Devolve null quando a edge nao responde, para a comparacao ser best-effort.
+ */
+async function cotarNaUapi(
+  req: Request,
+  args: {
+    from?: { lat?: number; lng?: number };
+    to?: { lat?: number; lng?: number };
+    service_id?: string;
+    send_time?: string;
+  },
+): Promise<{ ret?: number; data?: unknown; msg?: string } | null> {
+  const base = Deno.env.get('SUPABASE_URL');
+  const chave = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  if (!base || !chave) return null;
+  try {
+    const resposta = await fetch(base.replace(/\/$/, '') + '/functions/v1/lalamove-uapi', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + chave,
+        apikey: chave,
+        ...(req.headers.get('x-contract-version')
+          ? { 'x-contract-version': req.headers.get('x-contract-version') as string }
+          : {}),
+      },
+      body: JSON.stringify({ action: 'price-calculate', ...args }),
+      signal: AbortSignal.timeout(TIMEOUT_CURTO_MS * 3),
+    });
+    if (!resposta.ok) return { ret: resposta.status, msg: 'lalamove-uapi respondeu ' + resposta.status };
+    return await resposta.json();
+  } catch (err) {
+    logger.warn('[comparar-cotacao] uapi falhou: ' + String((err as Error)?.message ?? err));
+    return null;
+  }
 }
 
 async function createQuotation(request: QuotationRequest) {
@@ -1390,6 +1431,22 @@ async function registrarRecusaDeRede(
   }
 }
 
+/**
+ * Toda falha desta edge sai no envelope unico do contrato (code/message/fields),
+ * igual ao 422 da validacao: antes cada status daqui saia como
+ * `{ error: "texto" }`, que o front so lia pelo fallback de
+ * `src/lib/edge-error.ts`. Mantem os mesmos headers (CORS + versao) de antes.
+ */
+function erro(req: Request, message: string, status: number): Response {
+  const version = resolveContractVersion(req);
+  return jsonResponse(
+    buildErrorBody(errorCodeForStatus(status), message, [], version),
+    status,
+    { ...corsFor(req), 'Content-Type': 'application/json' },
+    version,
+  );
+}
+
 // ========== Main Handler ==========
 serve(async (req) => {
   const contractRes = contractSchemaResponse(req, "lalamove-api");
@@ -1399,7 +1456,7 @@ serve(async (req) => {
   }
 
   if (!LALAMOVE_API_KEY || !LALAMOVE_API_SECRET) {
-    return jsonResponse({ error: 'Lalamove API credentials not configured' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+    return erro(req, 'Lalamove API credentials not configured', 500);
   }
 
   const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
@@ -1453,6 +1510,7 @@ serve(async (req) => {
       'city-info': ['viewer'],
       'get-driver': ['viewer'],
       quotation: ['operator'],
+      'comparar-cotacao': ['operator'],
       order: ['operator'],
       cancel: ['operator'],
       'edit-order': ['operator'],
@@ -1486,7 +1544,9 @@ serve(async (req) => {
       });
       if (!acesso.allowed) {
         await registrarRecusaDeRede(adminDb, req.headers, acesso, action);
-        return jsonResponse({ error: 'NETWORK_ACCESS_DENIED', message: mensagemDeRecusa(acesso) }, 403, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        // `NETWORK_ACCESS_DENIED` nao existe em ERROR_CODES: segue no inicio da
+        // message para o envelope nao perder o motivo da recusa.
+        return erro(req, `NETWORK_ACCESS_DENIED: ${mensagemDeRecusa(acesso)}`, 403);
       }
     }
 
@@ -1510,7 +1570,7 @@ serve(async (req) => {
           // serviceType fora do catalogo BR e erro de entrada: 400 antes de gastar chamada.
           const pre = sanitizeSpecialRequests(String(body.serviceType ?? ''));
           if (pre.error) {
-            return jsonResponse({ error: pre.error }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+            return erro(req, pre.error, 400);
           }
         }
         result = await createQuotation(body as unknown as QuotationRequest);
@@ -1518,6 +1578,33 @@ serve(async (req) => {
         // perdia o preco e o operador nao tinha como saber quando expirava.
         await persistirCotacao(req, body as unknown as QuotationRequest, result);
         break;
+
+      // Item AI-4.7r: cota o mesmo trecho nas duas APIs e devolve a diferenca.
+      // A UAPI roda em outra edge, entao a comparacao e best-effort: se ela nao
+      // responder, a cotacao v3 ainda volta para o operador.
+      case 'comparar-cotacao': {
+        const trecho = body as unknown as QuotationRequest;
+        if (!Array.isArray(trecho?.stops) || trecho.stops.length < 2) {
+          return erro(req, 'stops precisa ter origem e destino', 400);
+        }
+        result = await createQuotation(trecho);
+        const cotacaoV3 = (result as { data?: unknown }).data as { total?: unknown } | undefined;
+        const v3 = (cotacaoV3 ?? {}) as Record<string, unknown>;
+        const primeira = trecho.stops[0]?.coordinates;
+        const ultima = trecho.stops[trecho.stops.length - 1]?.coordinates;
+        const uapi = await cotarNaUapi(req, {
+          from: primeira ? { lat: Number(primeira.lat), lng: Number(primeira.lng) } : undefined,
+          to: ultima ? { lat: Number(ultima.lat), lng: Number(ultima.lng) } : undefined,
+          service_id: trecho.serviceType,
+          send_time: trecho.scheduleAt,
+        });
+        const comparacao = compararCotacoes(
+          v3 as { total?: string | number | null },
+          uapi ?? { ret: -1, msg: 'lalamove-uapi indisponivel' },
+        );
+        result = { ...result, comparacao } as unknown as ApiResult;
+        break;
+      }
 
       // --- Conta (gateway `user`/`vehicles`/`service_areas`) ---
       case 'user-info':
@@ -1882,7 +1969,10 @@ serve(async (req) => {
           .maybeSingle();
         if (erroPedido) {
           logger.error('[lalamove-api] cancel: falha ao ler o status local', erroPedido);
-          return jsonResponse({ error: 'Nao foi possivel confirmar o status do pedido', code: 'ERR_ORDER_STATUS_UNKNOWN' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          // `ERR_ORDER_STATUS_UNKNOWN` nao existe em ERROR_CODES: segue no
+          // inicio da message (como em evaluate-driver) para a tela continuar
+          // distinguindo "nao consegui ler o status" de falha generica.
+          return erro(req, 'ERR_ORDER_STATUS_UNKNOWN: Nao foi possivel confirmar o status do pedido', 500);
         }
         const statusLocal = pedidoLocal?.status ?? null;
         if (statusLocal === 'PICKED_UP' || statusLocal === 'DELIVERING' || statusLocal === 'ON_GOING') {
@@ -2060,13 +2150,13 @@ serve(async (req) => {
         const reason = typeof body.reason === 'string' ? body.reason.slice(0, 200) : null;
 
         if (!pfOrderId || rawAmount === undefined || rawAmount === null) {
-          return jsonResponse({ error: 'orderId e amount são obrigatórios' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'orderId e amount são obrigatórios', 400);
         }
 
         // Validação numérica: > 0, até 2 casas decimais, teto de segurança R$500.
         const amountNum = Number.parseFloat(String(rawAmount));
         if (!Number.isFinite(amountNum) || amountNum <= 0 || amountNum > 500) {
-          return jsonResponse({ error: 'Valor inválido (deve ser numérico, > 0 e ≤ 500)' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'Valor inválido (deve ser numérico, > 0 e ≤ 500)', 400);
         }
         const amountStr = amountNum.toFixed(2);
 
@@ -2079,7 +2169,7 @@ serve(async (req) => {
 
         const previous = current?.priority_fee != null ? Number(current.priority_fee) : null;
         if (previous !== null && amountNum <= previous) {
-          return jsonResponse({ error: `Novo valor deve ser maior que o atual (R$ ${previous.toFixed(2)})` }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, `Novo valor deve ser maior que o atual (R$ ${previous.toFixed(2)})`, 400);
         }
 
         // Identifica o usuário para trilha de auditoria.
@@ -2140,11 +2230,11 @@ serve(async (req) => {
         const dOrderId = (body.orderId as string | undefined) ?? null;
         const dDriverId = (body.driverId as string | undefined) ?? null;
         if (!dOrderId || !dDriverId) {
-          return jsonResponse({ error: 'orderId and driverId are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'orderId and driverId are required', 400);
         }
         // ERRATA: driverId is always string, never null. Only call when !== ""
         if (dDriverId === "") {
-          return jsonResponse({ error: 'driverId is empty — no driver assigned yet' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'driverId is empty — no driver assigned yet', 400);
         }
         result = await getDriver(dOrderId, dDriverId);
         break;
@@ -2157,7 +2247,7 @@ serve(async (req) => {
         const cdDriverId = body.driverId as string;
         const cdReason = (body.reason as string) || '';
         if (!cdOrderId || !cdDriverId || !cdReason) {
-          return jsonResponse({ error: 'orderId, driverId and reason are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'orderId, driverId and reason are required', 400);
         }
         if (!CHANGE_DRIVER_REASONS.includes(cdReason as typeof CHANGE_DRIVER_REASONS[number])) {
           return jsonResponse({
@@ -2226,7 +2316,7 @@ serve(async (req) => {
         const SELFTEST_PREFIX = 'E2E-SELFTEST-';
         const orderId = typeof body.orderId === 'string' ? body.orderId : '';
         if (!orderId.startsWith(SELFTEST_PREFIX)) {
-          return jsonResponse({ error: `orderId deve comecar com ${SELFTEST_PREFIX}` }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, `orderId deve comecar com ${SELFTEST_PREFIX}`, 400);
         }
         const eventType = typeof body.eventType === 'string' ? body.eventType : 'ORDER_STATUS_CHANGED';
         const status = typeof body.status === 'string' ? body.status : 'ON_GOING';
@@ -2315,7 +2405,7 @@ serve(async (req) => {
 
   } catch (error) {
     logger.error('Lalamove API error:', error);
-    return jsonResponse({ error: 'Internal server error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+    return erro(req, 'Internal server error', 500);
   } finally {
     // Nao deixa a correlacao de uma requisicao vazar para a proxima (item 804).
     requestIdDaRequisicao = undefined;

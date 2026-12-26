@@ -55,7 +55,7 @@ export function DriverProfileModal({ driver: driverDaLista, open, onOpenChange, 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[90vh] overflow-hidden p-0 bg-card/95 backdrop-blur-xl">
+      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto p-0 bg-card/95 backdrop-blur-xl">
         {/* Header */}
         <div className={cn(
           "relative p-6 bg-gradient-to-br overflow-hidden",
@@ -107,7 +107,7 @@ export function DriverProfileModal({ driver: driverDaLista, open, onOpenChange, 
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 overflow-hidden">
-          <div className="px-6 border-b border-border/50">
+          <div className="px-6 border-b border-border/50 overflow-x-auto">
             <TabsList className="h-12 bg-transparent p-0 gap-6">
               {[
                 { value: 'overview', icon: BarChart3, label: 'Visão Geral' },
@@ -122,7 +122,7 @@ export function DriverProfileModal({ driver: driverDaLista, open, onOpenChange, 
               ))}
             </TabsList>
           </div>
-          <div className="overflow-y-auto max-h-[calc(90vh-280px)] p-6">
+          <div className="p-6">
             <TabsContent value="overview" className="mt-0">
               <OverviewTab driver={driver} completionRate={completionRate} failureRate={failureRate} failedDeliveries={failedDeliveries} />
             </TabsContent>

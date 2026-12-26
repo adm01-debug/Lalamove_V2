@@ -5,7 +5,7 @@ import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { logger } from "../_shared/logger.ts";
 import { comRequestId } from '../_shared/logger.ts';
 import { requestIdFrom } from '../_shared/request-id.ts';
-import { jsonResponse, resolveContractVersion, parseJsonBody, validateContract, errorResponse } from "../_shared/contract.ts";
+import { jsonResponse, resolveContractVersion, parseJsonBody, validateContract, errorResponse, buildErrorBody, errorCodeForStatus, type ContractFieldError } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { validateHmacSignature, validateLalamoveV3Signature, classifySignatureFailure } from "./security.ts";
@@ -220,6 +220,22 @@ async function recordRejectedSignature(
   }
 }
 
+/**
+ * Toda falha sai no envelope unico do contrato (code/message/fields), igual ao
+ * 422 da validacao: antes cada status daqui saia como `{ error: "texto" }`.
+ * Os headers (CORS, rate limit, Retry-After) continuam sendo os de cada chamada.
+ */
+function erro(
+  req: Request,
+  message: string,
+  status: number,
+  headers: Record<string, string>,
+  fields: ContractFieldError[] = [],
+): Response {
+  const version = resolveContractVersion(req);
+  return jsonResponse(buildErrorBody(errorCodeForStatus(status), message, fields, version), status, headers, version);
+}
+
 serve((req) => {
   const requestId = requestIdFrom(req);
   return comRequestId(requestId, async () => {
@@ -249,7 +265,7 @@ serve((req) => {
   };
   
   if (!rateLimit.allowed) {
-    return jsonResponse({ error: "Rate limit exceeded" }, 429, { ...rateLimitHeaders, 'Content-Type': 'application/json', "Retry-After": rateLimit.resetIn.toString() }, resolveContractVersion(req));
+    return erro(req, "Rate limit exceeded", 429, { ...rateLimitHeaders, 'Content-Type': 'application/json', "Retry-After": rateLimit.resetIn.toString() });
   }
 
   try {
@@ -289,7 +305,7 @@ serve((req) => {
         body: rawBody,
         signature,
       });
-      return jsonResponse({ error: "Invalid apiKey" }, 401, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+      return erro(req, "Invalid apiKey", 401, { ...corsFor(req), 'Content-Type': 'application/json' });
     }
     // Etapa 048: o proxy llm-wh repassa a requisicao, mas a assinatura v3 foi calculada
     // com o caminho registrado na Lalamove (o do proxy). Ele manda esse caminho em
@@ -321,7 +337,7 @@ serve((req) => {
         body: rawBody,
         signature,
       });
-      return jsonResponse({ error: 'Invalid signature' }, 401, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+      return erro(req, 'Invalid signature', 401, { ...corsFor(req), 'Content-Type': 'application/json' });
     }
     
     // Normalizacao v3 -> contrato interno: a Lalamove envia eventType +
@@ -387,7 +403,10 @@ serve((req) => {
         processed: true,
         error_message: freshness.reason,
       });
-      return jsonResponse({ error: 'Stale webhook payload', reason: freshness.reason }, 409, { ...rateLimitHeaders, 'Content-Type': 'application/json' }, resolveContractVersion(req));
+      // O `reason` do frescor nao se perde: vai em `fields` do envelope.
+      return erro(req, 'Stale webhook payload', 409, { ...rateLimitHeaders, 'Content-Type': 'application/json' }, [
+        { field: 'reason', message: String(freshness.reason ?? ''), code: 'detail' },
+      ]);
     }
 
     // Idempotency: dedup by content hash. If the same payload was already stored
@@ -1343,7 +1362,7 @@ serve((req) => {
   } catch (error: unknown) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logger.error("[Webhook] Internal Error:", errorMessage);
-    return jsonResponse({ error: 'Internal server error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+    return erro(req, 'Internal server error', 500, { ...corsFor(req), 'Content-Type': 'application/json' });
   }
   });
 });
