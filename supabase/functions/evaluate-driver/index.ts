@@ -2,7 +2,7 @@ import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { logger } from "../_shared/logger.ts";
-import { jsonResponse, resolveContractVersion, parseJsonBody, validateContract, errorResponse } from "../_shared/contract.ts";
+import { jsonResponse, resolveContractVersion, parseJsonBody, validateContract, errorResponse, buildErrorBody, errorCodeForStatus, type ContractFieldError } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
@@ -206,6 +206,20 @@ function calculateStatsFromDriver(driver: Driver): DriverStats {
 
 // ============= MAIN HANDLER =============
 
+/**
+ * Toda falha sai no envelope unico do contrato (code/message/fields), igual ao
+ * 422 da validacao: antes cada status daqui saia como `{ error: "texto" }`.
+ */
+function erro(req: Request, message: string, status: number, fields: ContractFieldError[] = []): Response {
+  const versao = resolveContractVersion(req);
+  return jsonResponse(
+    buildErrorBody(errorCodeForStatus(status), message, fields, versao),
+    status,
+    { ...corsFor(req), 'Content-Type': 'application/json' },
+    versao,
+  );
+}
+
 serve(async (req) => {
   const contractRes = contractSchemaResponse(req, "evaluate-driver");
   if (contractRes) return contractRes;
@@ -250,7 +264,9 @@ serve(async (req) => {
           });
           if (erroLog) console.warn('[network-guard] nao registrou rate_limit_logs', erroLog.message);
         }
-        return jsonResponse({ error: 'NETWORK_ACCESS_DENIED', message: mensagemDeRecusa(acesso) }, 403, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        // `NETWORK_ACCESS_DENIED` nao existe em ERROR_CODES: segue no inicio da
+        // mensagem para nao se perder.
+        return erro(req, `NETWORK_ACCESS_DENIED: ${mensagemDeRecusa(acesso)}`, 403);
       }
     }
 
@@ -299,8 +315,10 @@ serve(async (req) => {
       .maybeSingle();
 
     if (driverError) {
+      // O detalhe do erro do banco fica no log, NAO no corpo da resposta: num 5xx
+      // isso e vazamento de detalhe interno (alerta #13, scripts/ci/check-edge-error-exposure.mjs).
       logger.error('[evaluate-driver] Error fetching driver:', driverError);
-      return jsonResponse({ error: 'Erro ao buscar motorista', details: driverError }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+      return erro(req, 'Erro ao buscar motorista', 500);
     }
 
     // If driver doesn't exist, create a new one
@@ -326,8 +344,9 @@ serve(async (req) => {
         .single();
 
       if (createError) {
+        // Mesmo motivo do fetch acima: detalhe do banco so no log.
         logger.error('[evaluate-driver] Error creating driver:', createError);
-        return jsonResponse({ error: 'Erro ao criar motorista', details: createError }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        return erro(req, 'Erro ao criar motorista', 500);
       }
       
       evaluatedDriver = newDriver as Driver;
@@ -424,10 +443,7 @@ serve(async (req) => {
       // Nao seguir com contagem zero: subestimaria o risco e poderia aprovar
       // motorista que deveria ser bloqueado.
       logger.error('[evaluate-driver] Falha ao contar incidentes:', erroIncidentes);
-      return new Response(
-        JSON.stringify({ error: 'Nao foi possivel contar os incidentes do motorista' }),
-        { status: 500, headers: { ...corsFor(req), 'Content-Type': 'application/json' } },
-      );
+      return erro(req, 'Nao foi possivel contar os incidentes do motorista', 500);
     }
     const linhaIncidentes = Array.isArray(statsIncidentes) ? statsIncidentes[0] : statsIncidentes;
     const incidentCount = Number(linhaIncidentes?.total ?? 0);
@@ -646,7 +662,7 @@ serve(async (req) => {
 
   } catch (error: unknown) {
     logger.error('[evaluate-driver] Error:', error);
-    return jsonResponse({ error: 'Internal server error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+    return erro(req, 'Internal server error', 500);
   }
 });
 

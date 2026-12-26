@@ -89,9 +89,13 @@ function PermanentDecisionForm({ decision, isProcessing, onConfirm }: Omit<Props
               rows={2}
               className="resize-none"
               aria-invalid={touched && motivoVazio}
+              // 3.3.1: o campo se declarava invalido sem dizer por que. O texto do
+              // erro ja existia na tela, so nao estava ligado a ele. Mesmo padrao
+              // de src/components/ui/form-field.tsx:73.
+              aria-describedby={touched && motivoVazio ? 'blacklist-reason-erro' : undefined}
             />
             {touched && motivoVazio && (
-              <p className="text-xs text-destructive">Informe o motivo — ele fica no histórico da decisão.</p>
+              <p id="blacklist-reason-erro" role="alert" className="text-xs text-destructive">Informe o motivo — ele fica no histórico da decisão.</p>
             )}
           </div>
         )}
