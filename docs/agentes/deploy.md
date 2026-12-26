@@ -69,6 +69,14 @@ merge sobe, confirme no painel do Vercel — nao repita o doc.
   `SUPABASE_ACCESS_TOKEN`. **Merge em `main` que toque `supabase/functions/**` publica em producao** —
   nao e um passo manual.
   - `workflow_dispatch` tambem esta habilitado, para reimplantar sem novo commit.
+  - Antes e depois de publicar, o run faz health check (OPTIONS) das edges afetadas desde o ultimo run
+    verde (`scripts/ci/edges-afetadas.mjs`: pasta, import de `_shared` ou de outra edge, bloco do
+    `config.toml`; no `workflow_dispatch`, todas). Falhou a publicacao, republica as afetadas do ultimo
+    SHA verde; falhou o health check, so as que respondiam antes e pararam. O run fica vermelho; function
+    nova nao tem para onde voltar. A volta nao desfaz migration nem a `main`.
+    Smoke test vermelho do `geo-gateway` republica so o `geo-gateway`, e so se ele estiver afetado.
+  - Edge que ja nao respondia antes do deploy e continua sem responder gera so um aviso (`::warning::`)
+    no run: nao e republicada e nao segura o SHA verde. Olhe os avisos.
   - O workflow le `supabase/config.toml`. Declarar ali uma funcao que nao existe em
     `supabase/functions/` **derruba o deploy inteiro** — ver o aviso em `supabase/config.toml` perto do
     fim do arquivo, antes de acrescentar entrada nova.
@@ -88,7 +96,7 @@ fica o que muda a decisão do agente.
 | Peça | Como volta | O que NÃO volta |
 |---|---|---|
 | Front (Vercel) | `npx vercel rollback <url-do-deploy-anterior>` ou painel > Deployments > `⋯` > Promote to Production no build antigo | nada — o código da `main` continua o novo |
-| Edge functions | `git revert <sha>` + push em `main` (o `deploy-edges.yml` republica todas as funções do novo HEAD) | publicar um SHA antigo sem revert exige `SUPABASE_ACCESS_TOKEN` local e é manual |
+| Edge functions | automático se o deploy falhar (afetadas) ou se o health check falhar (só as que pararam de responder), do último SHA verde; senão `git revert <sha>` + push em `main` | publicar um SHA antigo sem revert, fora desse caso, exige `SUPABASE_ACCESS_TOKEN` local e é manual |
 | Migration | **não tem rollback**: escreva outra migration que desfaça o DDL e aplique por `apply-migrations.yml` | o ledger (`schema_migrations`) não apaga a versão aplicada |
 
 - `git revert` restaura código, **não** desfaz migration aplicada nem deploy já promovido. Depois do

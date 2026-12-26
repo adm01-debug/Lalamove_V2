@@ -1,7 +1,7 @@
 # docs:
 #   gatilho: push em main que mexa em supabase/functions/** ou no config.toml; dispatch manual
-#   prova: cada edge alterada foi publicada no projeto iecgydonctmabiijadsf com o SUPABASE_ACCESS_TOKEN de secret e respondeu ao health check por OPTIONS (preflight CORS, que nao chama provedor pago nem grava nada)
-#   falha: a publicacao para na function que falhou e o run fica vermelho; as ja publicadas permanecem no ar
+#   prova: cada edge afetada desde o ultimo run verde (pasta, import de _shared ou de outra edge, bloco do config.toml) foi publicada no projeto iecgydonctmabiijadsf e respondeu ao health check por OPTIONS (preflight CORS, que nao chama provedor pago nem grava nada)
+#   falha: se a publicacao falhar, as edges afetadas sao republicadas a partir do ultimo SHA verde; se o health check falhar, so as que respondiam antes do deploy e pararam de responder; o run fica vermelho. Function nova segue como foi publicada; edge que ja nao respondia antes vira aviso no run
 #   orfas: bloco [functions.<nome>] em config.toml sem pasta em supabase/functions/ e apagado de producao ANTES do deploy e o run fica vermelho pedindo o remove do bloco
 #   avisa: o autor do push pelo run vermelho em main — o token do Supabase nunca aparece no log
 name: Deploy Edge Functions
@@ -22,6 +22,11 @@ on:
       - 'supabase/config.toml'
   workflow_dispatch:
 
+# actions: read e so para achar o SHA do ultimo run verde deste workflow.
+permissions:
+  contents: read
+  actions: read
+
 concurrency:
   group: deploy-edges
   cancel-in-progress: false
@@ -29,7 +34,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # cabe publicar tudo e, se preciso, voltar atras
+    timeout-minutes: 25
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       PROJECT_REF: iecgydonctmabiijadsf
@@ -41,10 +47,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # O health check compara `github.event.before` com HEAD. Com o clone
-          # raso padrao (depth 1) esse commit nao existe e o `git diff` aborta
-          # com `fatal: bad object` (run 50053386675) — o deploy acontecia e o
-          # run ficava vermelho sem testar edge nenhuma.
+          # O diff e a volta usam o SHA do ultimo run verde. Com o clone raso
+          # padrao (depth 1) esse commit nao existe e o `git diff` aborta com
+          # `fatal: bad object` (run 50053386675).
           fetch-depth: 0
 
       - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
@@ -114,7 +119,52 @@ jobs:
           echo "::error::bloco [functions.<nome>] em supabase/config.toml sem pasta em supabase/functions/: $(printf '%s' "$orfas" | tr '\n' ' '). Remova o bloco de supabase/config.toml; as functions foram apagadas de producao."
           exit 1
 
+      - name: Calcular SHA anterior e edges afetadas
+        id: afetadas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANTES_DO_PUSH: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          # Ultimo run verde = ultima versao publicada que respondeu. So o
+          # `github.event.before` nao serve: a concurrency descarta run pendente
+          # e o push descartado ficaria fora do diff.
+          base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-edges.yml/runs?branch=main&status=success&per_page=1" \
+            --jq '.workflow_runs[0].head_sha // empty') || base=""
+          git cat-file -e "$base^{commit}" 2>/dev/null || base="$ANTES_DO_PUSH"
+          git cat-file -e "$base^{commit}" 2>/dev/null || base=$(git rev-parse HEAD~1)
+          # Dispatch manual e o caminho de recuperacao: confere todas, mesmo sem diff de edge.
+          todas=""
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then todas="--todas"; fi
+          edges=$(node scripts/ci/edges-afetadas.mjs "$base" $todas)
+          echo "SHA anterior: $base"
+          echo "edges afetadas: ${edges:-nenhuma}"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "edges=$edges" >> "$GITHUB_OUTPUT"
+
+      # Linha de base: so volta atras o que respondia antes e deixou de responder.
+      # Sem ela, uma edge que ja estava fora do ar republicaria codigo antigo por
+      # cima do novo em todo deploy. Edge nova fica de fora: falhar depois e erro.
+      - name: Health check antes do deploy (linha de base)
+        id: antes
+        env:
+          EDGE_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          BASE: ${{ steps.afetadas.outputs.base }}
+          EDGES: ${{ steps.afetadas.outputs.edges }}
+        run: |
+          set -euo pipefail
+          existentes=""
+          for fn in $EDGES; do
+            if git cat-file -e "$BASE:supabase/functions/$fn/index.ts" 2>/dev/null; then
+              existentes="$existentes $fn"
+            fi
+          done
+          falhavam=$(node scripts/ci/edges-health-check.mjs $existentes) || [ "$?" = "1" ]
+          echo "ja falhavam antes do deploy: ${falhavam:-nenhuma}"
+          echo "falhavam=$falhavam" >> "$GITHUB_OUTPUT"
+
       - name: Deploy all functions
+        id: deploy
         # Sem nome = todas as functions de supabase/functions/.
         # O CLI le supabase/config.toml e aplica o verify_jwt por function,
         # entao as flags declaradas la valem no deploy.
@@ -129,61 +179,26 @@ jobs:
       # function respondeu. provider-status e read-only (nao chama provedor pago,
       # nao grava geo_usage) e devolve o mapa de provedor por funcao, entao serve
       # como smoke test do gateway recem-implantado. Falha aqui = deploy sem efeito.
-      # H-CI-03: o cabecalho deste workflow prometia health check de "cada edge
-      # alterada", mas so o geo-gateway era testado — um deploy podia deixar
-      # outra function fora do ar com o run verde. Este passo descobre quais
-      # functions o push tocou e exige HTTP 200 (ou 204) do preflight OPTIONS de
-      # cada uma. OPTIONS responde antes do corpo, nao chama provedor pago e nao
-      # grava nada; 404 significa function fora do ar.
-      - name: Health check das edges alteradas
+      # H-CI-03: o health check cobre toda edge afetada, nao so o geo-gateway.
+      - name: Health check das edges afetadas
+        id: health
         env:
           EDGE_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          EDGES: ${{ steps.afetadas.outputs.edges }}
+          JA_FALHAVAM: ${{ steps.antes.outputs.falhavam }}
         run: |
           set -euo pipefail
-          # base do diff: push em main usa o commit anterior; dispatch usa o ultimo commit
-          base="${{ github.event.before }}"
-          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
-            base="HEAD~1"
+          if ! falharam=$(node scripts/ci/edges-health-check.mjs $EDGES); then
+            echo "falharam=$falharam" >> "$GITHUB_OUTPUT"
+            echo "::error::edges sem resposta apos o deploy: $falharam"
+            exit 1
           fi
-          changed=$(git diff --name-only "$base" HEAD -- supabase/functions \
-                    | awk -F/ 'NF>2 && $3!="_shared" && $3!="" {print $3}' | sort -u)
-          if [ -z "$changed" ]; then
-            echo "nenhuma edge alterada neste push; nada a testar"
-            exit 0
-          fi
-          echo "edges alteradas: $(printf '%s' "$changed" | tr '\n' ' ')"
-          failed=0
-          for fn in $changed; do
-            if [ ! -d "supabase/functions/$fn" ]; then
-              echo "SKIP $fn (removida)"
-              continue
-            fi
-            code=$(curl -sS -o /dev/null -w '%{http_code}' -X OPTIONS \
-              "$SUPABASE_URL/functions/v1/$fn" \
-              -H "apikey: $EDGE_KEY" \
-              -H "Authorization: Bearer $EDGE_KEY" \
-              -H "Origin: https://lalamove.app" \
-              -H "Access-Control-Request-Method: POST") || code="000"
-            if [ "$code" = "200" ] || [ "$code" = "204" ]; then
-              echo "OK   $fn (HTTP $code)"
-            elif [ "$code" = "401" ] || [ "$code" = "403" ]; then
-              # verify_jwt barrou antes do handler: a function esta no ar
-              echo "OK   $fn (HTTP $code - no ar, jwt exigido)"
-            elif [ "$code" = "405" ]; then
-              # handler respondeu e recusou o metodo: edge servidor-a-servidor que so
-              # aceita POST (ex.: eventos-inbox do kit promo-tarefas) esta no ar
-              echo "OK   $fn (HTTP $code - no ar, so aceita POST)"
-            else
-              echo "FAIL $fn (HTTP $code)"
-              failed=1
-            fi
-          done
-          [ "$failed" = "0" ] || { echo "uma ou mais edges nao responderam apos o deploy"; exit 1; }
 
       - name: Smoke test geo-gateway (provider-status)
+        id: smoke
         run: |
           set -euo pipefail
-          resp=$(curl -sS -w '\n%{http_code}' -X POST "$SUPABASE_URL/functions/v1/geo-gateway" \
+          resp=$(curl -sS --max-time 60 -w '\n%{http_code}' -X POST "$SUPABASE_URL/functions/v1/geo-gateway" \
             -H "Authorization: Bearer $GATEWAY_KEY" \
             -H "apikey: $GATEWAY_KEY" \
             -H "Content-Type: application/json" \
@@ -204,3 +219,49 @@ jobs:
               sys.exit("nenhum provedor configurado: o gateway nao tem token e toda chamada vai falhar")
           print("provedores configurados:", ", ".join(p["provider"] for p in ok))
           '
+
+      # Publicacao parcial volta todas as afetadas; publicacao completa, so as que
+      # quebraram. Smoke test vermelho so volta o geo-gateway, e so quando ele esta
+      # entre as afetadas: sem isso a causa e ambiente (token, orcamento) e voltar
+      # codigo alheio nao resolve. O codigo antigo sai de um worktree do SHA
+      # anterior, com o config.toml dele; a main nao e tocada.
+      - name: Voltar atras (republica o SHA anterior)
+        if: >-
+          failure() && steps.afetadas.outputs.edges != '' && (
+          steps.deploy.outcome == 'failure' || steps.health.outputs.falharam != '' ||
+          (steps.smoke.outcome == 'failure' &&
+          contains(format(' {0} ', steps.afetadas.outputs.edges), ' geo-gateway ')))
+        env:
+          BASE: ${{ steps.afetadas.outputs.base }}
+          EDGES: ${{ steps.afetadas.outputs.edges }}
+          DEPLOY: ${{ steps.deploy.outcome }}
+          FALHARAM: ${{ steps.health.outputs.falharam }}
+          JA_FALHAVAM: ${{ steps.antes.outputs.falhavam }}
+          EDGE_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          set -euo pipefail
+          if [ "$BASE" = "$(git rev-parse HEAD)" ]; then
+            echo "::error::reimplantacao do mesmo SHA: nao ha versao anterior para republicar"
+            exit 1
+          fi
+          if [ "$DEPLOY" = "failure" ]; then alvo="$EDGES"; else alvo="${FALHARAM:-geo-gateway}"; fi
+          git worktree add --detach "$RUNNER_TEMP/anterior" "$BASE"
+          voltaram=""
+          erro=0
+          for fn in $alvo; do
+            if [ ! -f "$RUNNER_TEMP/anterior/supabase/functions/$fn/index.ts" ]; then
+              echo "::warning::$fn nao existe em $BASE: sem versao anterior, segue como foi publicada"
+            elif (cd "$RUNNER_TEMP/anterior" && supabase functions deploy "$fn" --yes --project-ref "$PROJECT_REF"); then
+              voltaram="$voltaram $fn"
+            else
+              echo "::error::nao foi possivel republicar $fn"
+              erro=1
+            fi
+          done
+          if [ -z "$voltaram" ]; then
+            echo "::error::nada foi republicado: conferir producao"
+            exit 1
+          fi
+          node scripts/ci/edges-health-check.mjs $voltaram || erro=1
+          [ "$erro" = "0" ] || { echo "::error::volta atras incompleta: conferir producao"; exit 1; }
+          echo "::error::producao voltou para $BASE nas edges:$voltaram. A main continua com o codigo novo: corrigir ou reverter o commit."
