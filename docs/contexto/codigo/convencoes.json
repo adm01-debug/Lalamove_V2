@@ -22,13 +22,13 @@
   ],
   "testes": [
    "co-localizado (__tests__) (296)",
-   "supabase/functions/<edge> (177)",
+   "supabase/functions/<edge> (178)",
    "co-localizado (*.test) (78)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/ci (43)",
+   "scripts/ci (44)",
    "scripts/legacy (21)",
    "scripts/db-audit (20)"
   ],
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
-   "ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)",
-   "fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)",
-   "fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)",
-   "fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)",
-   "fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)"
+   "chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)",
+   "docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)",
+   "feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)",
+   "security(notification): exige papel operator+ para disparar notificacao (#1775)",
+   "ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

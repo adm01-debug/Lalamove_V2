@@ -107,6 +107,7 @@
 | lalamove_orders_distance_nonneg | CHECK | `CHECK (distance_meters IS NULL OR distance_meters >= 0)` |  |  | sim |
 | lalamove_orders_driver_id_fkey | FOREIGN KEY | `FOREIGN KEY (driver_id) REFERENCES drivers(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | lalamove_orders_duration_nonneg | CHECK | `CHECK (duration_minutes IS NULL OR duration_minutes >= 0)` |  |  | sim |
+| lalamove_orders_internal_status_valid | CHECK | `CHECK (internal_status IS NULL OR (internal_status = ANY (ARRAY['PENDING'::text, 'MATCHED'::text, 'ON_GOING'::text, 'PICKED_UP'::text, 'COMPLETED'::text, 'CANCELLED'::text, 'REJECTED'::text, 'EXPIRED'::text, 'QUOTED'::text, 'ASSIGNING_DRIVER'::text, 'DELIVERING'::text])))` |  |  | sim |
 | lalamove_orders_lalamove_id_key | UNIQUE | `UNIQUE (lalamove_id)` |  |  | sim |
 | lalamove_orders_pickup_lat_range | CHECK | `CHECK (pickup_latitude IS NULL OR pickup_latitude >= '-90'::integer::numeric AND pickup_latitude <= 90::numeric)` |  |  | sim |
 | lalamove_orders_pickup_lng_range | CHECK | `CHECK (pickup_longitude IS NULL OR pickup_longitude >= '-180'::integer::numeric AND pickup_longitude <= 180::numeric)` |  |  | sim |
@@ -165,7 +166,6 @@
 | idx_orders_delivery_place_id | btree | delivery_place_id | não | sim | `(delivery_place_id IS NOT NULL)` | `CREATE INDEX idx_orders_delivery_place_id ON public.lalamove_orders USING btree (delivery_place_id) WHERE (delivery_place_id IS NOT NULL)` |
 | idx_orders_driver | btree | driver_id | não | sim |  | `CREATE INDEX idx_orders_driver ON public.lalamove_orders USING btree (driver_id)` |
 | idx_orders_pickup_place_id | btree | pickup_place_id | não | sim | `(pickup_place_id IS NOT NULL)` | `CREATE INDEX idx_orders_pickup_place_id ON public.lalamove_orders USING btree (pickup_place_id) WHERE (pickup_place_id IS NOT NULL)` |
-| idx_orders_status | btree | status | não | sim |  | `CREATE INDEX idx_orders_status ON public.lalamove_orders USING btree (status)` |
 | idx_orders_urgent | btree | is_urgent | não | sim | `(is_urgent = true)` | `CREATE INDEX idx_orders_urgent ON public.lalamove_orders USING btree (is_urgent) WHERE (is_urgent = true)` |
 | lalamove_orders_lalamove_id_key | btree | lalamove_id | sim | sim |  | `CREATE UNIQUE INDEX lalamove_orders_lalamove_id_key ON public.lalamove_orders USING btree (lalamove_id)` |
 | lalamove_orders_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX lalamove_orders_pkey ON public.lalamove_orders USING btree (id)` |

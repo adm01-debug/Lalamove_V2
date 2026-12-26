@@ -206,6 +206,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.tracking_events_y2026m12 | Operational roles can view tracking | SELECT | PERMISSIVE | public | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'viewer'::app_role))` |  |
 | public.tracking_events_y2027m01 | Operational roles can view tracking | SELECT | PERMISSIVE | public | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'viewer'::app_role))` |  |
 | public.tracking_events_y2027m02 | Operational roles can view tracking | SELECT | PERMISSIVE | public | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'viewer'::app_role))` |  |
+| public.ui_navigation_events | Navegacao: leitura para admin | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.user_devices | Users can delete their devices | DELETE | PERMISSIVE | authenticated | `((( SELECT auth.uid() AS uid) = user_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |  |
 | public.user_devices | Users can insert their devices | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.user_devices | Users can manage own devices | ALL | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
@@ -216,9 +217,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.user_passkeys | Users can update own passkeys | UPDATE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.user_passkeys | Users can view own passkeys | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.user_preferences | user_preferences do proprio usuario | ALL | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
-| public.user_roles | MFA admins can delete roles | DELETE | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND is_aal2())` |  |
-| public.user_roles | MFA admins can insert roles | INSERT | PERMISSIVE | authenticated |  | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND is_aal2())` |
-| public.user_roles | MFA admins can update roles | UPDATE | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND is_aal2())` | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND is_aal2())` |
+| public.user_roles | MFA admins can delete roles | DELETE | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) AND current_aal2())` |  |
+| public.user_roles | MFA admins can insert roles | INSERT | PERMISSIVE | authenticated |  | `(has_role(auth.uid(), 'admin'::app_role) AND current_aal2())` |
+| public.user_roles | MFA admins can update roles | UPDATE | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) AND current_aal2())` | `(has_role(auth.uid(), 'admin'::app_role) AND current_aal2())` |
 | public.user_roles | Users can view own roles | SELECT | PERMISSIVE | authenticated | `((( SELECT auth.uid() AS uid) = user_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |  |
 | public.web_vitals | Web vitals: leitura para gestao | SELECT | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |  |
 | public.webauthn_challenges | Authenticated can create challenges | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |

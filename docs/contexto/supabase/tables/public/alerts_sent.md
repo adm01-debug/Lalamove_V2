@@ -36,7 +36,9 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | alerts_sent_alert_id_fkey | FOREIGN KEY | `FOREIGN KEY (alert_id) REFERENCES alerts(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| alerts_sent_channel_valid | CHECK | `CHECK (split_part(channel, ':'::text, 1) = ANY (ARRAY['whatsapp'::text, 'email'::text, 'slack'::text, 'sms'::text, 'zapp_grupo'::text, 'zapp_message'::text, 'n8n'::text, 'bitrix24'::text, 'none'::text]))` |  |  | sim |
 | alerts_sent_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| alerts_sent_status_valid | CHECK | `CHECK (status = ANY (ARRAY['pending'::text, 'sent'::text, 'failed'::text]))` |  |  | sim |
 
 
 ## Índices
@@ -46,7 +48,7 @@
 | alerts_sent_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX alerts_sent_pkey ON public.alerts_sent USING btree (id)` |
 | idx_alerts_sent_alert_id | btree | alert_id | não | sim |  | `CREATE INDEX idx_alerts_sent_alert_id ON public.alerts_sent USING btree (alert_id)` |
 | idx_alerts_sent_channel_recent | btree | channel, sent_at | não | sim |  | `CREATE INDEX idx_alerts_sent_channel_recent ON public.alerts_sent USING btree (channel, sent_at DESC)` |
-| idx_alerts_sent_failed_retry | btree | created_at | não | sim | `(status = 'FAILED'::text)` | `CREATE INDEX idx_alerts_sent_failed_retry ON public.alerts_sent USING btree (created_at) WHERE (status = 'FAILED'::text)` |
+| idx_alerts_sent_failed_retry | btree | created_at | não | sim | `(status = 'failed'::text)` | `CREATE INDEX idx_alerts_sent_failed_retry ON public.alerts_sent USING btree (created_at) WHERE (status = 'failed'::text)` |
 | idx_alerts_sent_recipient_sent_at | btree | recipient, sent_at | não | sim |  | `CREATE INDEX idx_alerts_sent_recipient_sent_at ON public.alerts_sent USING btree (recipient, sent_at DESC)` |
 
 

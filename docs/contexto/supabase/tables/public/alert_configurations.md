@@ -60,6 +60,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | alert_configurations_alert_type_channel_key | UNIQUE | `UNIQUE (alert_type, channel)` |  |  | sim |
+| alert_configurations_channel_valid | CHECK | `CHECK (channel = ANY (ARRAY['in_app'::text, 'whatsapp'::text, 'email'::text, 'slack'::text, 'sms'::text, 'n8n'::text, 'zapp_grupo'::text, 'bitrix24'::text]))` |  |  | sim |
 | alert_configurations_dedup_window_non_negative | CHECK | `CHECK (dedup_window_seconds >= 0)` |  |  | sim |
 | alert_configurations_escalation_after_positive | CHECK | `CHECK (escalation_after_seconds > 0)` |  |  | sim |
 | alert_configurations_fallback_channel_valid | CHECK | `CHECK (fallback_channel IS NULL OR (fallback_channel = ANY (ARRAY['whatsapp'::text, 'email'::text, 'slack'::text, 'sms'::text, 'n8n'::text])))` |  |  | sim |

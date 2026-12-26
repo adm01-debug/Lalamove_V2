@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 973,
- "arestas": 3524,
+ "nos": 974,
+ "arestas": 3537,
  "hubs": [
   {
    "arquivo": "src/lib/icones-lucide.tsx",
@@ -54,14 +54,14 @@
   },
   {
    "arquivo": "supabase/functions/_shared/contract.ts",
-   "importado_por": 42
-  },
-  {
-   "arquivo": "src/components/ui/query-state.tsx",
-   "importado_por": 37
+   "importado_por": 44
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
+   "importado_por": 43
+  },
+  {
+   "arquivo": "src/components/ui/query-state.tsx",
    "importado_por": 37
   },
   {
@@ -93,15 +93,15 @@
    "importado_por": 31
   },
   {
+   "arquivo": "supabase/functions/_shared/telemetry.ts",
+   "importado_por": 28
+  },
+  {
    "arquivo": "src/routes/route-config.ts",
    "importado_por": 26
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 25
-  },
-  {
-   "arquivo": "supabase/functions/_shared/telemetry.ts",
    "importado_por": 25
   },
   {
@@ -145,7 +145,15 @@
    "importado_por": 16
   },
   {
+   "arquivo": "supabase/functions/_shared/auth.ts",
+   "importado_por": 16
+  },
+  {
    "arquivo": "src/components/ui/textarea.tsx",
+   "importado_por": 15
+  },
+  {
+   "arquivo": "src/lib/edge-error.ts",
    "importado_por": 15
   },
   {
@@ -154,14 +162,6 @@
   },
   {
    "arquivo": "src/components/orders/orderDetail/tipos.ts",
-   "importado_por": 14
-  },
-  {
-   "arquivo": "src/components/ui/data-error-banner.tsx",
-   "importado_por": 14
-  },
-  {
-   "arquivo": "src/lib/edge-error.ts",
    "importado_por": 14
   }
  ],

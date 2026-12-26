@@ -3,11 +3,11 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1478)",
+   "TypeScript (1479)",
    "SQL (399)",
-   "Markdown (191)",
-   "JavaScript (153)",
-   "JSON (54)",
+   "Markdown (192)",
+   "JavaScript (155)",
+   "JSON (55)",
    "YAML (16)",
    "Shell (10)",
    "Python (8)"
@@ -224,6 +224,7 @@
     "scripts/ci/check-workflow-pins.mjs",
     "scripts/ci/commit-msg-lint.mjs",
     "scripts/ci/contrato-zapp.mjs",
+    "scripts/ci/edge-error-envelope-ratchet.mjs",
     "scripts/ci/gerar-matriz-edge-tabela.mjs",
     "scripts/ci/github-settings-guard.mjs",
     "scripts/ci/implicit-any-ratchet.mjs",
@@ -561,7 +562,7 @@
   {
    "arquivo": "docs/API_CONTRACTS.md",
    "titulo": "📑 Contratos de API — Webhooks & Edge Functions",
-   "linhas": 293
+   "linhas": 363
   },
   {
    "arquivo": "docs/API_REFERENCE.md",
@@ -766,7 +767,7 @@
   },
   {
    "pasta": "docs/auditorias",
-   "arquivos_md": 25
+   "arquivos_md": 26
   },
   {
    "pasta": "docs/pendencias",
@@ -1090,6 +1091,10 @@
     "arquivos": 4
    },
    {
+    "host": "projeto.supabase.co",
+    "arquivos": 4
+   },
+   {
     "host": "x.supabase.co",
     "arquivos": 4
    },
@@ -1107,10 +1112,6 @@
    },
    {
     "host": "maps.googleapis.com",
-    "arquivos": 3
-   },
-   {
-    "host": "projeto.supabase.co",
     "arquivos": 3
    },
    {
@@ -1191,6 +1192,10 @@
    },
    {
     "host": "c.tile.openstreetmap.org",
+    "arquivos": 1
+   },
+   {
+    "host": "cdn.exemplo.com",
     "arquivos": 1
    },
    {

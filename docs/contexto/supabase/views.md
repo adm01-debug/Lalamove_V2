@@ -116,6 +116,51 @@ SELECT id,
    FROM drivers;
 ```
 
+## public.evento_fila_motivos (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções |  |
+| depende de | public.evento_inbox_erros, public.evento_publicacao_falha, public.outbox_entregas |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT 'sem_destino'::text AS motivo,
+    NULL::text AS destino,
+    count(*) AS quantidade,
+    min(f.criado_em) AS mais_antiga
+   FROM evento_publicacao_falha f
+  WHERE f.motivo = 'sem_destino'::text AND f.republicado_em IS NULL
+  GROUP BY 'sem_destino'::text
+UNION ALL
+ SELECT 'entrega_morta'::text AS motivo,
+    e.destino,
+    count(*) AS quantidade,
+    min(e.proxima_tentativa_em) AS mais_antiga
+   FROM outbox_entregas e
+  WHERE e.status = 'morto'::text
+  GROUP BY e.destino
+UNION ALL
+ SELECT 'entrega_com_erro'::text AS motivo,
+    e.destino,
+    count(*) AS quantidade,
+    min(e.proxima_tentativa_em) AS mais_antiga
+   FROM outbox_entregas e
+  WHERE e.status = 'erro'::text
+  GROUP BY e.destino
+UNION ALL
+ SELECT 'inbox_com_erro'::text AS motivo,
+    NULL::text AS destino,
+    count(*) AS quantidade,
+    min(x.primeiro_em) AS mais_antiga
+   FROM evento_inbox_erros x
+  WHERE x.resolvido_em IS NULL;
+```
+
 ## public.evento_fila_saude (view)
 
 | campo | valor |
@@ -142,6 +187,70 @@ SELECT d.nome AS destino,
      LEFT JOIN outbox_entregas e ON e.destino = d.nome
      LEFT JOIN outbox o ON o.evento_id = e.evento_id
   GROUP BY d.nome, d.ativo;
+```
+
+## public.evento_rota_entrada (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções |  |
+| depende de | public.evento_inbox |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT origem,
+    max(recebido_em) AS ultimo_teste_recebido_em,
+    count(*) AS testes_recebidos
+   FROM evento_inbox i
+  WHERE tipo = 'kit.rota.teste'::text
+  GROUP BY origem;
+```
+
+## public.evento_rota_saude (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções |  |
+| depende de | public.evento_destinos, public.outbox, public.outbox_entregas |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT d.nome AS destino,
+    d.ativo,
+        CASE
+            WHEN NOT d.ativo THEN 'desligado'::text
+            WHEN t.status IS NULL THEN 'sem_teste'::text
+            WHEN t.status = 'entregue'::text THEN 'ok'::text
+            WHEN (t.status = ANY (ARRAY['pendente'::text, 'enviando'::text])) AND t.ultimo_erro IS NULL THEN 'aguardando'::text
+            ELSE 'falhando'::text
+        END AS situacao,
+    t.pedido_em AS ultimo_teste_em,
+    t.status AS ultimo_teste_status,
+    t.entregue_em AS ultimo_teste_entregue_em,
+    t.ultimo_erro AS ultimo_teste_erro,
+    r.ultima_entrega_real_em
+   FROM evento_destinos d
+     LEFT JOIN LATERAL ( SELECT o.ocorrido_em AS pedido_em,
+            e.status,
+            e.entregue_em,
+            e.ultimo_erro
+           FROM outbox_entregas e
+             JOIN outbox o ON o.evento_id = e.evento_id
+          WHERE e.destino = d.nome AND o.tipo = 'kit.rota.teste'::text
+          ORDER BY o.ocorrido_em DESC
+         LIMIT 1) t ON true
+     LEFT JOIN LATERAL ( SELECT max(e.entregue_em) AS ultima_entrega_real_em
+           FROM outbox_entregas e
+             JOIN outbox o ON o.evento_id = e.evento_id
+          WHERE e.destino = d.nome AND e.status = 'entregue'::text AND o.tipo <> 'kit.rota.teste'::text) r ON true;
 ```
 
 ## public.geo_usage_month (view)

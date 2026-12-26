@@ -10,7 +10,8 @@ BEGIN
   v_job.attempts := v_job.attempts + 1;
   IF v_job.attempts >= v_job.max_attempts THEN
     UPDATE job_queue SET status='FAILED', attempts=v_job.attempts, error_message=p_error_message,
-      error_stack=p_error_stack, completed_at=now(), updated_at=now() WHERE id=p_job_id;
+      error_stack=p_error_stack, completed_at=now(), dead_lettered_at=now(),
+      dead_letter_reason=p_error_message, updated_at=now() WHERE id=p_job_id;
   ELSE
     v_backoff := POWER(2, v_job.attempts)::integer;
     UPDATE job_queue SET status='PENDING', attempts=v_job.attempts, error_message=p_error_message,

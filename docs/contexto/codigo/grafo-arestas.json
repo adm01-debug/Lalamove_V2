@@ -2415,7 +2415,8 @@
    "src/utils/logger.ts"
   ],
   "src/hooks/useTestNotification.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/edge-error.ts"
   ],
   "src/hooks/useTheme.ts": [
    "src/hooks/themeSettings.ts",
@@ -4307,6 +4308,7 @@
   ],
   "supabase/functions/_shared/dispatcher.ts": [
    "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts"
   ],
   "supabase/functions/_shared/messaging/colaboradores-dp.ts": [
@@ -4428,7 +4430,9 @@
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/describe.ts",
-   "supabase/functions/_shared/httpTimeout.ts"
+   "supabase/functions/_shared/httpTimeout.ts",
+   "supabase/functions/_shared/schemas.ts",
+   "supabase/functions/_shared/telemetry.ts"
   ],
   "supabase/functions/escalate-alerts/index.ts": [
    "supabase/functions/_shared/contract.ts",
@@ -4729,6 +4733,8 @@
   "supabase/functions/mfa-session-log/index.ts": [
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/describe.ts",
+   "supabase/functions/_shared/schemas.ts",
+   "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/login-guard/request.ts",
    "supabase/functions/mfa-session-log/aal.ts"
   ],
@@ -4802,6 +4808,7 @@
    "supabase/functions/_shared/serviceKey.ts"
   ],
   "supabase/functions/send-notification/index.ts": [
+   "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/channels/sms.ts",
    "supabase/functions/_shared/channels/zapp.ts",
    "supabase/functions/_shared/contract.ts",
@@ -4853,7 +4860,9 @@
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/describe.ts",
-   "supabase/functions/_shared/httpTimeout.ts"
+   "supabase/functions/_shared/httpTimeout.ts",
+   "supabase/functions/_shared/schemas.ts",
+   "supabase/functions/_shared/telemetry.ts"
   ],
   "supabase/functions/sms-callback/convert.ts": [
    "supabase/functions/_shared/channels/sms.ts",
@@ -4869,12 +4878,15 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/messaging/registry.ts",
+   "supabase/functions/_shared/schemas.ts",
    "supabase/functions/sms-callback/convert.ts",
    "supabase/functions/sms-callback/inbound.ts",
    "supabase/functions/zapp-callback/ledger.ts",
    "supabase/functions/zapp-callback/security.ts"
   ],
   "supabase/functions/telemetry-csp-report/index.ts": [
+   "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/schemas.ts",
    "supabase/functions/telemetry-csp-report/report.ts"
   ],
   "supabase/functions/test-notification/index.ts": [
@@ -4911,6 +4923,7 @@
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/logger.ts",
+   "supabase/functions/_shared/schemas.ts",
    "supabase/functions/zapp-callback/ledger.ts",
    "supabase/functions/zapp-callback/payload.ts",
    "supabase/functions/zapp-callback/security.ts"

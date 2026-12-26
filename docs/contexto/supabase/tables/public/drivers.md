@@ -65,6 +65,7 @@
 | drivers_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | drivers_preferred_channel_check | CHECK | `CHECK (preferred_channel = ANY (ARRAY['auto'::text, 'whatsapp'::text, 'sms'::text]))` |  |  | sim |
 | drivers_rating_check | CHECK | `CHECK (rating >= 0::numeric AND rating <= 5::numeric)` |  |  | sim |
+| drivers_risk_level_valid | CHECK | `CHECK (risk_level = ANY (ARRAY['LOW'::text, 'MEDIUM'::text, 'HIGH'::text, 'CRITICAL'::text]))` |  |  | sim |
 | drivers_risk_score_check | CHECK | `CHECK (risk_score >= 0::numeric AND risk_score <= 10::numeric)` |  |  | sim |
 | drivers_whatsapp_status_check | CHECK | `CHECK (whatsapp_status = ANY (ARRAY['valid'::text, 'invalid'::text, 'unknown'::text]))` |  |  | sim |
 

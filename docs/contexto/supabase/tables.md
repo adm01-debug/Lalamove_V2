@@ -18,6 +18,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.contacts](tables/public/contacts.md) | table | sim | 1 | 10 | não | Contatos cadastrados (empresas/parceiros) para integracao externa. |
 | [public.contract_version_usage](tables/public/contract_version_usage.md) | table | sim | 1 | 8 | não | Uso de versoes de contrato por periodo. |
 | [public.contract_version_usage_monthly](tables/public/contract_version_usage_monthly.md) | table | sim | 1 | 9 | não | Agregado mensal de uso de versoes de contrato. |
+| [public.contratos_produzidos](tables/public/contratos_produzidos.md) | table | sim | 0 | 5 | não |  |
 | [public.cron_job_logs](tables/public/cron_job_logs.md) | table | sim | 1 | 9 | não | Historico de execucoes dos cron jobs do sistema com duracao e resultado. |
 | [public.driver_approval_queue](tables/public/driver_approval_queue.md) | table | sim | 5 | 14 | não | Fila de aprovacao de motoristas com score de risco, prioridade e status. |
 | [public.driver_evaluations](tables/public/driver_evaluations.md) | table | sim | 5 | 19 | não | Historico de avaliacoes de risco dos motoristas com fatores detalhados. |
@@ -28,6 +29,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.email_verifications](tables/public/email_verifications.md) | table | sim | 4 | 7 | não | Tokens de verificacao de email com expiracao. |
 | [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 0 | 8 | não |  |
 | [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 0 | 8 | não |  |
+| [public.evento_inbox_erros](tables/public/evento_inbox_erros.md) | table | sim | 0 | 7 | não |  |
 | [public.evento_publicacao_falha](tables/public/evento_publicacao_falha.md) | table | sim | 0 | 11 | não |  |
 | [public.ext_cargos](tables/public/ext_cargos.md) | table | sim | 1 | 6 | não | Espelho de Departamento_Pessoal_V3.cargos. Fonte unica: DP. |
 | [public.ext_colaboradores](tables/public/ext_colaboradores.md) | table | sim | 1 | 15 | não | Espelho de Departamento_Pessoal_V3.colaboradores. Fonte unica: DP. Sem cpf, salario ou dados bancarios (LGPD). |
@@ -41,11 +43,11 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.geo_budget](tables/public/geo_budget.md) | table | sim | 2 | 8 | não | Orcamento mensal por provedor; geo_budget_status() informa bloqueio/aviso. |
 | [public.geo_cache](tables/public/geo_cache.md) | table | sim | 0 | 6 | não | Cache de respostas de geocode/rota/static por hash de request (TTL por funcao). |
 | [public.geo_defaults](tables/public/geo_defaults.md) | table | sim | 2 | 12 | não | Parametros globais de geofence/notificacao (raio, ETA, horario silencioso). |
-| [public.geo_price_list](tables/public/geo_price_list.md) | table | sim | 2 | 6 | não | P-13: tabela de precos de referencia para geo-frete usada pelo motor de cotacao (geo_*). |
+| [public.geo_price_list](tables/public/geo_price_list.md) | table | sim | 2 | 6 | não | Tabela de precos por provedor e SKU geo (colunas provider, sku, free_quota_month, unit_cost_per_1000). Usada pelo painel de custo de mapas e pelo orcamento geo. |
 | [public.geo_settings](tables/public/geo_settings.md) | table | sim | 2 | 6 | não | Provedor de mapas por funcao (google\|mapbox\|off) com fallback. Admin edita em /settings/maps. |
 | [public.geo_usage](tables/public/geo_usage.md) | table | sim | 1 | 7 | não | Uso diario de APIs de mapa por provedor/funcao/sku com custo estimado (USD). |
 | [public.ip_whitelist](tables/public/ip_whitelist.md) | table | sim | 5 | 8 | não | IPs autorizados com CIDR para acesso privilegiado. |
-| [public.job_queue](tables/public/job_queue.md) | table | sim | 3 | 17 | não | Fila assincrona (webhook, notificacao, POD, sync). Recriada no baseline 2026-11 por drift: estava no ledger mas ausente na producao. |
+| [public.job_queue](tables/public/job_queue.md) | table | sim | 3 | 19 | não | Fila assincrona (webhook, notificacao, POD, sync). Recriada no baseline 2026-11 por drift: estava no ledger mas ausente na producao. |
 | [public.job_queue_processing_log](tables/public/job_queue_processing_log.md) | table | sim | 1 | 8 | não | Historico das rodadas do processador de fila (processados, sucesso, falha, duracao). |
 | [public.lalamove_cotacao_ref](tables/public/lalamove_cotacao_ref.md) | table | sim | 1 | 7 | não | Dados da cotacao que a Lalamove nao devolve e que o pedido precisa (telefones E.164 e referencia do pedido no Promo Gifts). Gravada pelo F01 do n8n pela RPC lalamove_api_gravar_cotacao_ref. |
 | [public.lalamove_order_replacements](tables/public/lalamove_order_replacements.md) | table | sim | 2 | 7 | sim | Registro de pedidos de reposicao/reescolha na Lalamove. |
@@ -97,6 +99,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.tracking_events_y2026m12](tables/public/tracking_events_y2026m12.md) | table (partição) | sim | 1 | 10 | não |  |
 | [public.tracking_events_y2027m01](tables/public/tracking_events_y2027m01.md) | table (partição) | sim | 1 | 10 | não |  |
 | [public.tracking_events_y2027m02](tables/public/tracking_events_y2027m02.md) | table (partição) | sim | 1 | 10 | não |  |
+| [public.ui_navigation_events](tables/public/ui_navigation_events.md) | table | sim | 1 | 13 | não | Eventos de navegacao do app (etapas 166/167). Escrita: RPC registrar_eventos_navegacao. Leitura: admin. |
 | [public.user_devices](tables/public/user_devices.md) | table | sim | 5 | 14 | não | Dispositivos registrados dos usuarios para deteccao de novo login. |
 | [public.user_passkeys](tables/public/user_passkeys.md) | table | sim | 4 | 11 | não | Chaves WebAuthn/passkeys registradas por usuario. |
 | [public.user_preferences](tables/public/user_preferences.md) | table | sim | 1 | 4 | não | Preferencias de UI por usuario (tema, idioma, densidade, acessibilidade). Espelho do localStorage. |

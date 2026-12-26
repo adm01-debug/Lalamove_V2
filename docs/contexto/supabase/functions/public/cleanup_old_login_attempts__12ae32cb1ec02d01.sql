@@ -12,8 +12,7 @@ BEGIN
   
   GET DIAGNOSTICS v_deleted = ROW_COUNT;
   
-  DELETE FROM blocked_ips
-  WHERE is_permanent = false AND expires_at < now() - interval '1 day';
+  -- Guardar tudo: o apagamento por idade foi retirado desta rotina.
   
   RETURN v_deleted;
 END;

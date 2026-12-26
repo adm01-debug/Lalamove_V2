@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3ccb7903a86471e325a620897a7762ad3446201a",
+  "sha": "d2ef9e0152252c4b3e59c83103ac1a9a76ecc21a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-26 14:56 UTC",
-  "files_total": 2339,
-  "code_files": 2030,
-  "code_lines": 281633
+  "generated_at": "2026-12-26 15:12 UTC",
+  "files_total": 2344,
+  "code_files": 2033,
+  "code_lines": 283049
  },
  "version": "1.3.2",
- "facts_hash": "0c980cd87ed220ff",
+ "facts_hash": "d2ab32e9a1ed10e8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -226,10 +226,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 946,
+   ".ts": 947,
    ".tsx": 531,
    ".sql": 399,
-   ".mjs": 144,
+   ".mjs": 146,
    ".js": 8,
    ".py": 8,
    ".cjs": 1
@@ -27524,7 +27524,7 @@
      "test-notification"
     ],
     "rpc_transitive": [],
-    "deps_count": 51
+    "deps_count": 52
    },
    {
     "path": "",
@@ -29220,7 +29220,8 @@
      "message_templates",
      "messaging_settings",
      "notification_routes",
-     "order_geo_events"
+     "order_geo_events",
+     "user_roles"
     ],
     "env": [
      "EVOLUTION_API_KEY",
@@ -31379,8 +31380,8 @@
   },
   {
    "module": "scripts",
-   "files": 188,
-   "lines": 39195,
+   "files": 190,
+   "lines": 39491,
    "tables": [
     "a",
     "active_tracking",
@@ -31444,13 +31445,13 @@
     "commit-msg-lint.mjs: TIPOS, SUBJECT_MIN_LENGTH, cabecalhoDaMensagem, validarMensagem, main",
     "contrato-zapp.mjs: CONTRATO_PATH, PAYLOAD_PATH, CANAIS_PATH, CALLBACK_PATH, CONTRATO_SHA256, SENTINELA_SEM_PIN",
     "contrato-zapp.unit.mjs: PROVIDER_STATUSES, ERROR_CODE_ACTIONS",
+    "edge-error-envelope-ratchet.mjs: respostasForaDoEnvelope, contarPorEdge, compararComBaseline, runRatchet, main",
     "fila-merge.mjs: resolverExecutavel, checksObrigatorios, estadoDoCheck, nomesParaConferir, classificar, decidir",
     "gerar-esquemas-contrato.mjs: gerar",
     "gerar-matriz-edge-tabela.mjs: SAIDA, extrairTabelas, extrairRpcs, extrairFromVariavel, extrairSqlCru, montarMatriz",
     "github-settings-guard.mjs: semQuebra, NaoVerificavel, TokenRecusado, gh, lerPerimetro, comparar",
     "implicit-any-ratchet.mjs: assertUsableCompilerResult, runTsc, runRatchet, main",
-    "issue-rotativa.mjs: LIMITE_COMENTARIOS, contarComentarios, encontrarIssue, abrirOuRotacionar, fecharSeAberta",
-    "lint-ratchet.mjs: createBaseline, stripVolatilePosition, compareBaseline, stagedLintableFiles, stagedRemovedFiles, changedLintableFiles"
+    "issue-rotativa.mjs: LIMITE_COMENTARIOS, contarComentarios, encontrarIssue, abrirOuRotacionar, fecharSeAberta"
    ],
    "docs": [
     "check-migrations.mjs: !/usr/bin/env node",
@@ -31564,6 +31565,8 @@
     "scripts/ci/commit-msg-lint.unit.mjs",
     "scripts/ci/contrato-zapp.mjs",
     "scripts/ci/contrato-zapp.unit.mjs",
+    "scripts/ci/edge-error-envelope-ratchet.mjs",
+    "scripts/ci/edge-error-envelope-ratchet.unit.mjs",
     "scripts/ci/fila-merge.mjs",
     "scripts/ci/fila-merge.unit.mjs",
     "scripts/ci/gerar-esquemas-contrato.mjs",
@@ -31576,9 +31579,7 @@
     "scripts/ci/install-git-hooks.mjs",
     "scripts/ci/issue-rotativa.mjs",
     "scripts/ci/issue-rotativa.unit.mjs",
-    "scripts/ci/lint-ratchet.mjs",
-    "scripts/ci/lint-ratchet.unit.mjs",
-    "scripts/ci/marcador-specs.mjs"
+    "scripts/ci/lint-ratchet.mjs"
    ]
   },
   {
@@ -31836,7 +31837,7 @@
   {
    "module": "src/contracts",
    "files": 3,
-   "lines": 1338,
+   "lines": 1436,
    "tables": [],
    "exports": [
     "schemas.generated.ts: ContractName, CONTRACT_REGISTRY, OPTIONAL_BODY_CONTRACTS, getSchema"
@@ -31844,7 +31845,7 @@
    "docs": [
     "fixtures.test.ts: Etapa 187 — contract test consumer-driven entre o front e as Edge Functions. `fixtures/contratos.json` tem, para cada contrato do registro, um payload valido e um invalido (tipo errado / valor vazio) no formato que a Edge Function recebe. Os testes Deno (`supabase/functions/_shared/contract.test.ts` …",
     "formularios.test.ts: Etapa 43 — os payloads que o front monta passam no schema da propria edge. Nada aqui roda em producao: `schemas.generated.ts` e o registro inteiro (~16 KB gzip) e por isso NAO entra no bundle do app — este teste e o unico consumidor, junto de `fixtures.test.ts`. O ganho e o mesmo de validar em runti …",
-    "schemas.generated.ts: ARQUIVO GERADO — nao edite a mao. Fonte: supabase/functions/_shared/schemas.ts (sha256 c9cba4ee58e458c53188dacb63a577780f04a415fe7b6da226fe422df845f71d) Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as mesmas 81 f …"
+    "schemas.generated.ts: ARQUIVO GERADO — nao edite a mao. Fonte: supabase/functions/_shared/schemas.ts (sha256 e35c50c86c46239989d2a24e66cdd15aeba413a61b82f0c30b169ce1bfd8b634) Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as mesmas 81 f …"
    ],
    "deps": [
     "node:crypto",
@@ -31865,7 +31866,7 @@
   {
    "module": "src/hooks",
    "files": 236,
-   "lines": 30866,
+   "lines": 30881,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -32170,7 +32171,7 @@
   {
    "module": "src/lib",
    "files": 139,
-   "lines": 11197,
+   "lines": 11192,
    "tables": [
     "active_tracking"
    ],
@@ -32687,8 +32688,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 359,
-   "lines": 58690,
+   "files": 360,
+   "lines": 59702,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -36495,6 +36496,14 @@
    },
    {
     "file": "src/contracts/schemas.generated.ts",
+    "name": "cspReportItem",
+    "kind": "object",
+    "body": "{ type: z.string().trim().max(64).optional(), body: z.record(z.string(), z.unknown()).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/contracts/schemas.generated.ts",
     "name": "simulateReplayPoint",
     "kind": "object",
     "body": "{ seq: z.number(), lat: z.number(), lng: z.number(), speed_kmh: z.number().optional(), heading: z.number().optional(), elapsed_s: z.number().optional(), }",
@@ -36630,14 +36639,6 @@
     "chain": [
      "superRefine"
     ]
-   },
-   {
-    "file": "src/contracts/schemas.generated.ts",
-    "name": "geoAdminV1",
-    "kind": "discriminatedUnion",
-    "body": "\"action\", [ z.object({ action: z.literal(\"rotate-mapbox-token\"), note: z.string().trim().min(1).max(200).optional(), dry_run: z.boolean().optional(), }), z.object({ action: z.literal(\"revoke-mapbox-token\"), token_id: z.string().regex(/^[0-9a-f]{24}$/i, \"token_id deve ser um ObjectId de 24 hex\"), }), ]",
-    "refines": [],
-    "chain": []
    },
    {
     "file": "src/lib/ipValidation.ts",
@@ -36783,6 +36784,14 @@
    },
    {
     "file": "supabase/functions/_shared/schemas.ts",
+    "name": "cspReportItem",
+    "kind": "object",
+    "body": "{ type: z.string().trim().max(64).optional(), body: z.record(z.unknown()).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/schemas.ts",
     "name": "simulateReplayPoint",
     "kind": "object",
     "body": "{ seq: z.number(), lat: z.number(), lng: z.number(), speed_kmh: z.number().optional(), heading: z.number().optional(), elapsed_s: z.number().optional(), }",
@@ -36918,14 +36927,6 @@
     "chain": [
      "superRefine"
     ]
-   },
-   {
-    "file": "supabase/functions/_shared/schemas.ts",
-    "name": "geoAdminV1",
-    "kind": "discriminatedUnion",
-    "body": "\"action\", [ z.object({ action: z.literal(\"rotate-mapbox-token\"), note: z.string().trim().min(1).max(200).optional(), dry_run: z.boolean().optional(), }), z.object({ action: z.literal(\"revoke-mapbox-token\"), token_id: z.string().regex(/^[0-9a-f]{24}$/i, \"token_id deve ser um ObjectId de 24 hex\"), }), ]",
-    "refines": [],
-    "chain": []
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
@@ -37138,7 +37139,7 @@
    {
     "file": "src/contracts/schemas.generated.ts",
     "name": "ContractName",
-    "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | passkey-register | route-analyzer | check-external-api | test-notification | geo-gateway | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin | login-guard | web-vitals | sms-callback | send-manual-message | password-reset-request"
+    "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | passkey-register | route-analyzer | check-external-api | test-notification | geo-gateway | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin | login-guard | web-vitals | sms-callback | send-manual-message | password-reset-request | zapp-callback | dp-sync | singu-sync | mfa-session-log | telemetry-csp-report"
    },
    {
     "file": "src/hooks/healthChecks.ts",
@@ -37598,7 +37599,7 @@
    {
     "file": "supabase/functions/_shared/schemas.ts",
     "name": "ContractName",
-    "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | passkey-register | route-analyzer | check-external-api | test-notification | geo-gateway | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin | login-guard | web-vitals | sms-callback | send-manual-message | password-reset-request"
+    "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | passkey-register | route-analyzer | check-external-api | test-notification | geo-gateway | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin | login-guard | web-vitals | sms-callback | send-manual-message | password-reset-request | zapp-callback | dp-sync | singu-sync | mfa-session-log | telemetry-csp-report"
    },
    {
     "file": "supabase/functions/_shared/template.ts",
@@ -37939,6 +37940,14 @@
    {
     "file": "scripts/ci/contrato-zapp.unit.mjs",
     "msg": ");\n  entrada.shaEsperado = sha256(entrada.yaml);\n  const problemas = compararContrato(entrada);\n  assert.ok(problemas.some((p) => p.startsWith("
+   },
+   {
+    "file": "scripts/ci/edge-error-envelope-ratchet.mjs",
+    "msg": "Argumento desconhecido: ${arg}"
+   },
+   {
+    "file": "scripts/ci/edge-error-envelope-ratchet.mjs",
+    "msg": "Valor ausente para ${arg}."
    },
    {
     "file": "scripts/ci/fila-merge.mjs",
@@ -41266,6 +41275,10 @@
    },
    {
     "file": "supabase/functions/_shared/contract.ts",
+    "text": "validacao de schema. Mantem o mapeamento num lugar so: sem isso cada edge"
+   },
+   {
+    "file": "supabase/functions/_shared/contract.ts",
     "text": "── Resultado de validação (puro, testável) ──────────────────────────────────"
    },
    {
@@ -41295,6 +41308,10 @@
    {
     "file": "supabase/functions/_shared/describe.ts",
     "text": "* Publica de proposito: o corpo sao os schemas do payload, sem dado de negocio,"
+   },
+   {
+    "file": "supabase/functions/_shared/dispatcher.ts",
+    "text": "O codigo acompanha o status: era 401 carregando `code: \"FORBIDDEN\"` e texto"
    },
    {
     "file": "supabase/functions/_shared/emailSender.ts",
@@ -41642,7 +41659,15 @@
    },
    {
     "file": "supabase/functions/dp-sync/index.ts",
+    "text": "422 da validacao: antes cada status daqui saia como `{ error, code }`. O"
+   },
+   {
+    "file": "supabase/functions/dp-sync/index.ts",
     "text": "Etapa 183/B-EDGE-27: leitura paginada no banco de origem sem prazo"
+   },
+   {
+    "file": "supabase/functions/escalate-alerts/index.ts",
+    "text": "422 da validacao: antes cada 500 daqui saia como `{ error: \"texto\" }`."
    },
    {
     "file": "supabase/functions/escalate-alerts/mensagem.ts",
@@ -41670,6 +41695,10 @@
    },
    {
     "file": "supabase/functions/evaluate-driver/index.ts",
+    "text": "422 da validacao: antes cada status daqui saia como `{ error: \"texto\" }`."
+   },
+   {
+    "file": "supabase/functions/evaluate-driver/index.ts",
     "text": "maximo `db-max-rows` (padrao 1000) linhas, entao acima disso a contagem"
    },
    {
@@ -41689,12 +41718,28 @@
     "text": "apenas em `suppliers` (sede) e `supplier_branches` (filial/CD)."
    },
    {
+    "file": "supabase/functions/external-companies/index.ts",
+    "text": "422 da validacao e ao 500 do `catch`: antes cada 400 daqui saia como"
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/index.ts",
+    "text": "422 da validacao: antes cada status daqui saia como `{ error: \"texto\" }`."
+   },
+   {
     "file": "supabase/functions/external-db-bridge/index.ts",
     "text": "Apenas administradores: leitura E escrita no banco externo rodam com a"
    },
    {
     "file": "supabase/functions/external-db-bridge/index.ts",
     "text": "(ignora RLS). Admin sem segundo fator nao pode disparar isso."
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/index.ts",
+    "text": "falha de validacao de payload (contract.ts) e saia daqui com o corpo do"
+   },
+   {
+    "file": "supabase/functions/geo-admin/index.ts",
+    "text": "422 da validacao: antes cada 401/403/500 daqui saia como `{ error: \"texto\" }`."
    },
    {
     "file": "supabase/functions/geo-admin/index.ts",
@@ -41970,6 +42015,10 @@
    },
    {
     "file": "supabase/functions/lalamove-gateway/index.ts",
+    "text": "igual ao 422 da validacao: antes cada status daqui saia como"
+   },
+   {
+    "file": "supabase/functions/lalamove-gateway/index.ts",
     "text": "── 2. Validação de entrada (contrato: 422 no formato único + v1/v2) ───"
    },
    {
@@ -42013,6 +42062,10 @@
     "text": "Watchdog nao pode derrubar o worker de refresh."
    },
    {
+    "file": "supabase/functions/lalamove-token-refresh/index.ts",
+    "text": "da validacao: antes era `{ error: \"texto\" }`. `ok: false` continua no corpo"
+   },
+   {
     "file": "supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts",
     "text": "* Regra do watchdog do snapshot UAPI, isolada do worker para poder ser testada"
    },
@@ -42031,6 +42084,10 @@
    {
     "file": "supabase/functions/lalamove-uapi/index.ts",
     "text": "lenta prende a requisicao ate o limite da plataforma e o operador nao recebe"
+   },
+   {
+    "file": "supabase/functions/lalamove-uapi/index.ts",
+    "text": "422 da validacao: antes cada status daqui saia como `{ error: \"texto\" }`."
    },
    {
     "file": "supabase/functions/lalamove-uapi/index.ts",
@@ -42071,6 +42128,14 @@
    {
     "file": "supabase/functions/lalamove-webhook/index.ts",
     "text": "regra. DELIVERING entrou no mapa (antes caia no fallback 'ON_GOING')."
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/index.ts",
+    "text": "422 da validacao: antes cada status daqui saia como `{ error: \"texto\" }`."
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/index.ts",
+    "text": "Os headers (CORS, rate limit, Retry-After) continuam sendo os de cada chamada."
    },
    {
     "file": "supabase/functions/lalamove-webhook/index.ts",
@@ -42157,6 +42222,10 @@
     "text": "escolhe qual IP será bloqueado, e isso não pode ficar na mão do atacante."
    },
    {
+    "file": "supabase/functions/login-guard/index.ts",
+    "text": "Falha sempre no envelope unico do contrato, igual ao 422 da validacao."
+   },
+   {
     "file": "supabase/functions/mcp-query/index.ts",
     "text": "3. NÃO existe SQL cru, NÃO existe leitura de tabelas de negócio e NÃO existe"
    },
@@ -42173,12 +42242,20 @@
     "text": "── 3. Validação de entrada (contrato: 422 no formato único + v1/v2) ─────"
    },
    {
+    "file": "supabase/functions/mcp-query/index.ts",
+    "text": "acima. E 500, nao 422: 422 e reservado a falha de validacao de payload"
+   },
+   {
     "file": "supabase/functions/mfa-session-log/index.ts",
     "text": "Assim a linha gravada nao pode ser forjada (o front nao escolhe de quem e a"
    },
    {
     "file": "supabase/functions/new-device-alert/index.ts",
     "text": "e o evento continuam gravados, mas a resposta nao pode dizer \"alert sent\"."
+   },
+   {
+    "file": "supabase/functions/passkey-login/index.ts",
+    "text": "422 da validacao: antes cada 401/403/500 daqui saia como `{ error: \"texto\" }`."
    },
    {
     "file": "supabase/functions/passkey-login/limite.ts",
@@ -42191,6 +42268,10 @@
    {
     "file": "supabase/functions/passkey-login/verify.ts",
     "text": "Replay: o contador nao pode retroceder (0 significa \"autenticador sem contador\")."
+   },
+   {
+    "file": "supabase/functions/passkey-register/index.ts",
+    "text": "422 da validacao: antes cada 401/403/500 daqui saia como `{ error: \"texto\" }`."
    },
    {
     "file": "supabase/functions/passkey-register/index.ts",
@@ -42210,7 +42291,15 @@
    },
    {
     "file": "supabase/functions/route-analyzer/index.ts",
+    "text": "422 da validacao: antes cada status daqui saia como `{ error: \"texto\" }`."
+   },
+   {
+    "file": "supabase/functions/route-analyzer/index.ts",
     "text": "Etapa 183: inferencia de IA demora; prazo longo, mas com prazo."
+   },
+   {
+    "file": "supabase/functions/send-manual-message/index.ts",
+    "text": "422 da validacao. `outcome`/`reason` continuam no corpo ao lado do envelope"
    },
    {
     "file": "supabase/functions/send-notification/index.ts",
@@ -42231,6 +42320,10 @@
    {
     "file": "supabase/functions/send-notification/index.ts",
     "text": "Grupos de trabalho do WhatsApp (regra do dono, 14/12/2026: aviso a"
+   },
+   {
+    "file": "supabase/functions/send-notification/index.ts",
+    "text": "422 da validacao: antes este 500 saia como `{ error: \"texto\" }`."
    },
    {
     "file": "supabase/functions/send-notification/index.ts",
@@ -42266,6 +42359,14 @@
    },
    {
     "file": "supabase/functions/simulate-driver-movement/index.ts",
+    "text": "422 da validacao: antes cada status daqui saia como `{ error: \"texto\" }`."
+   },
+   {
+    "file": "supabase/functions/simulate-driver-movement/index.ts",
+    "text": "trocaria a mensagem de ambiente pela de permissão na tela."
+   },
+   {
+    "file": "supabase/functions/simulate-driver-movement/index.ts",
     "text": "sem `fixture` agora falha na validação, não no meio do laço."
    },
    {
@@ -42279,6 +42380,10 @@
    {
     "file": "supabase/functions/singu-sync/index.ts",
     "text": "* Leitura paginada no banco de origem com prazo por pagina. */"
+   },
+   {
+    "file": "supabase/functions/singu-sync/index.ts",
+    "text": "422 da validacao: antes cada status daqui saia como `{ error, code }`. O code"
    },
    {
     "file": "supabase/functions/singu-sync/index.ts",
@@ -42303,6 +42408,10 @@
    {
     "file": "supabase/functions/sms-callback/index.ts",
     "text": "* O `serve()` roda no import, então a regra testável vive em `convert.ts`."
+   },
+   {
+    "file": "supabase/functions/sms-callback/index.ts",
+    "text": "422 da validacao: antes cada status daqui saia como `{ error: \"texto\" }`."
    },
    {
     "file": "supabase/functions/telemetry-csp-report/index.ts",
@@ -42367,6 +42476,10 @@
    {
     "file": "supabase/functions/zapp-callback/index.ts",
     "text": "de banco nao pode virar uma fila de retentativas identicas."
+   },
+   {
+    "file": "supabase/functions/zapp-callback/index.ts",
+    "text": "422 da validacao: antes cada status daqui saia como `{ error: \"texto\" }`."
    },
    {
     "file": "supabase/functions/zapp-callback/index.ts",
@@ -51620,6 +51733,12 @@
     "file": "supabase/functions/_shared/contract.fixtures.ts",
     "field": "status",
     "value": "entregue",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/contract.fixtures.ts",
+    "field": "status",
+    "value": "delivered",
     "kind": "escreve"
    },
    {
@@ -67038,7 +67157,19 @@
    },
    {
     "file": "supabase/functions/_shared/contract.test.ts",
+    "name": "todo contrato do registro e APLICADO no index.ts da sua edge"
+   },
+   {
+    "file": "supabase/functions/_shared/contract.test.ts",
     "name": "toda edge que importa contractSchemaResponse expoe a rota de descoberta"
+   },
+   {
+    "file": "supabase/functions/_shared/contract.test.ts",
+    "name": "errorCodeForStatus mapeia cada status para o codigo do envelope"
+   },
+   {
+    "file": "supabase/functions/_shared/contract.test.ts",
+    "name": "as edges internas ja nao respondem erro no formato plano"
    },
    {
     "file": "supabase/functions/_shared/corridaEventos.test.ts",
@@ -67095,6 +67226,14 @@
    {
     "file": "supabase/functions/_shared/cors.test.ts",
     "name": "cors: chamada servidor-a-servidor (sem Origin) não ecoa nada"
+   },
+   {
+    "file": "supabase/functions/_shared/cors.test.ts",
+    "name": "cors: preflight aceita x-contract-version (senão o front não negocia versão)"
+   },
+   {
+    "file": "supabase/functions/_shared/cors.test.ts",
+    "name": "cors: expõe a versão negociada e os avisos de descontinuação ao front"
    },
    {
     "file": "supabase/functions/_shared/cors.test.ts",
@@ -67182,7 +67321,7 @@
    },
    {
     "file": "supabase/functions/_shared/dispatcher.test.ts",
-    "name": "requireCronCaller: 401 FORBIDDEN sem chave e null com chave"
+    "name": "requireCronCaller: 401 UNAUTHORIZED no formato unico e null com chave"
    },
    {
     "file": "supabase/functions/_shared/emailSender.test.ts",
@@ -72199,6 +72338,26 @@
    {
     "file": "supabase/functions/send-notification/fallback.test.ts",
     "name": "etapa 236: os canais fora dos lacos tambem contam o desfecho"
+   },
+   {
+    "file": "supabase/functions/send-notification/gate-papel.test.ts",
+    "name": "gate: chamada interna com service_role continua passando (as 8 edges que chamam)"
+   },
+   {
+    "file": "supabase/functions/send-notification/gate-papel.test.ts",
+    "name": "gate: viewer autenticado e recusado com 403"
+   },
+   {
+    "file": "supabase/functions/send-notification/gate-papel.test.ts",
+    "name": "gate: operator passa (o reenvio manual de evento geo e trabalho de operador)"
+   },
+   {
+    "file": "supabase/functions/send-notification/gate-papel.test.ts",
+    "name": "gate: sem Authorization e 401, sem consultar a Auth API"
+   },
+   {
+    "file": "supabase/functions/send-notification/gate-papel.test.ts",
+    "name": "gate: a edge realmente chama requireRole com operator/manager/admin"
    },
    {
     "file": "supabase/functions/send-notification/ligacao-porta-zapp.test.ts",
@@ -82870,6 +83029,7 @@
       "compara:src/hooks/useMessagingMetrics.ts",
       "compara:src/hooks/useNotificationHistory.ts",
       "compara:supabase/functions/_shared/channels/sms.ts",
+      "escreve:supabase/functions/_shared/contract.fixtures.ts",
       "escreve:supabase/functions/zapp-callback/ledger.ts"
      ],
      "read": [
@@ -84995,6 +85155,7 @@
    "supabase/functions/send-manual-message/index.ts",
    "supabase/functions/send-notification/escalation.test.ts",
    "supabase/functions/send-notification/escalation.ts",
+   "supabase/functions/send-notification/gate-papel.test.ts",
    "supabase/functions/send-notification/index.ts",
    "supabase/functions/send-notification/quiet-hours-payload.test.ts",
    "supabase/functions/send-notification/quiet-hours-payload.ts",
@@ -95803,7 +95964,7 @@
   },
   "scripts/ci/check-edge-contracts.mjs": {
    "path": "scripts/ci/check-edge-contracts.mjs",
-   "lines": 171,
+   "lines": 163,
    "exports": [
     "const SEM_CONTRATO_POR_DESENHO",
     "function nomesNoRegistro",
@@ -95820,14 +95981,13 @@
    "rule_comments": [
     "// Excecoes: as 4 edges que de proposito nao validam payload de negocio",
     "NEGOCIO escolhido pelo chamador — no maximo le query de OAuth ou o header.",
-    "Navegador so manda `report-uri`; nao ha campo de negocio.",
     "edge ler campo do JSON, o chamador escolhe dado de negocio e o contrato"
    ],
    "doc": "!/usr/bin/env node Guarda (etapa 45): nenhuma Edge Function nova fica sem contrato. Regua: toda `supabase/functions/<nome>/index.ts` precisa 1. importar a camada de `_shared/contract.ts`; e 2. ter entrada em `CONTRACT_REGISTRY` (`_shared/schemas.ts`). O teste de contrato ja falha quando o REGISTRO d …"
   },
   "scripts/ci/check-edge-contracts.unit.mjs": {
    "path": "scripts/ci/check-edge-contracts.unit.mjs",
-   "lines": 138,
+   "lines": 144,
    "params": [
     {
      "name": "CAMADA",
@@ -95837,7 +95997,7 @@
   },
   "scripts/ci/check-edge-error-exposure.mjs": {
    "path": "scripts/ci/check-edge-error-exposure.mjs",
-   "lines": 379,
+   "lines": 395,
    "exports": [
     "function acharExposicoes",
     "function listarFontes",
@@ -95866,18 +96026,20 @@
    ],
    "rule_comments": [
     "cliente (e validacao de entrada); 5xx nao, porque o detalhe e interno — e",
-    "`auth.admin.createUser` num 400). O que nao pode vazar e detalhe interno num 5xx, ou stack trace"
+    "`auth.admin.createUser` num 400). O que nao pode vazar e detalhe interno num 5xx, ou stack trace",
+    "`send-manual-message` usa `(status, payload, req)`. Regra posicional erraria em"
    ],
    "doc": "!/usr/bin/env node Guarda: nenhuma Edge Function pode devolver detalhe interno (`error.message`, `error.stack`) ao cliente numa resposta 5xx. ORIGEM: portada do Zapp_Web_V2, onde fechou o alerta de Code Scanning #13 (js/stack-trace-exposure). A regua e a mesma: 4xx PODE explicar o erro ao cliente (e …"
   },
   "scripts/ci/check-edge-error-exposure.unit.mjs": {
    "path": "scripts/ci/check-edge-error-exposure.unit.mjs",
-   "lines": 242,
+   "lines": 267,
    "errors": [
     "), { recursive: true });\n  mkdirSync(path.join(raiz, "
    ],
    "rule_comments": [
-    "Caso real de _shared/validation.ts: a docstring cita o bug que corrigiu."
+    "Caso real de _shared/validation.ts: a docstring cita o bug que corrigiu.",
+    "Sem 5xx nao e achado: 4xx pode levar mensagem de validacao."
    ]
   },
   "scripts/ci/check-env-example.mjs": {
@@ -96413,6 +96575,47 @@
      "value": "1"
     }
    ]
+  },
+  "scripts/ci/edge-error-envelope-ratchet.mjs": {
+   "path": "scripts/ci/edge-error-envelope-ratchet.mjs",
+   "lines": 167,
+   "exports": [
+    "function respostasForaDoEnvelope",
+    "function contarPorEdge",
+    "function compararComBaseline",
+    "function runRatchet",
+    "function main"
+   ],
+   "errors": [
+    "Argumento desconhecido: ${arg}",
+    "Valor ausente para ${arg}."
+   ],
+   "params": [
+    {
+     "name": "JANELA_ACIMA",
+     "value": "13"
+    },
+    {
+     "name": "JANELA_ABAIXO",
+     "value": "2"
+    }
+   ],
+   "rule_comments": [
+    "cobriu o caminho de validacao (422) e algumas respostas escolhidas a dedo,",
+    "por edge, o numero de respostas de erro fora do envelope nao pode crescer, e"
+   ],
+   "doc": "!/usr/bin/env node Ratchet do envelope de erro das Edge Functions. O contrato unico de erro (_shared/contract.ts) manda toda falha sair como { error: { code, message, fields }, meta: { contractVersion, timestamp } } produzido por `buildErrorBody` / `errorResponse`. A normalizacao de 25/12 cobriu o c …",
+   "calc_fns": [
+    {
+     "name": "total",
+     "params": "contagem",
+     "body": "return Object.values(contagem).reduce((soma, n) => soma + n, 0);"
+    }
+   ]
+  },
+  "scripts/ci/edge-error-envelope-ratchet.unit.mjs": {
+   "path": "scripts/ci/edge-error-envelope-ratchet.unit.mjs",
+   "lines": 90
   },
   "scripts/ci/fila-merge.mjs": {
    "path": "scripts/ci/fila-merge.mjs",
@@ -106240,7 +106443,7 @@
   },
   "src/contracts/schemas.generated.ts": {
    "path": "src/contracts/schemas.generated.ts",
-   "lines": 1206,
+   "lines": 1304,
    "exports": [
     "type ContractName",
     "const CONTRACT_REGISTRY",
@@ -106341,6 +106544,13 @@
      "name": "cronWorkerBody",
      "kind": "object",
      "body": "{ time: z.string().optional().nullable(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "cspReportItem",
+     "kind": "object",
+     "body": "{ type: z.string().trim().max(64).optional(), body: z.record(z.string(), z.unknown()).optional(), }",
      "refines": [],
      "chain": []
     },
@@ -106465,19 +106675,12 @@
      "chain": [
       "superRefine"
      ]
-    },
-    {
-     "name": "geoAdminV1",
-     "kind": "discriminatedUnion",
-     "body": "\"action\", [ z.object({ action: z.literal(\"rotate-mapbox-token\"), note: z.string().trim().min(1).max(200).optional(), dry_run: z.boolean().optional(), }), z.object({ action: z.literal(\"revoke-mapbox-token\"), token_id: z.string().regex(/^[0-9a-f]{24}$/i, \"token_id deve ser um ObjectId de 24 hex\"), }), ]",
-     "refines": [],
-     "chain": []
     }
    ],
    "enums": [
     {
      "name": "ContractName",
-     "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | passkey-register | route-analyzer | check-external-api | test-notification | geo-gateway | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin | login-guard | web-vitals | sms-callback | send-manual-message | password-reset-request"
+     "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | passkey-register | route-analyzer | check-external-api | test-notification | geo-gateway | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin | login-guard | web-vitals | sms-callback | send-manual-message | password-reset-request | zapp-callback | dp-sync | singu-sync | mfa-session-log | telemetry-csp-report"
     }
    ],
    "rule_comments": [
@@ -106490,7 +106693,7 @@
     "O handler DEVE remover `action`/`orderId` antes de repassar (passo 5 das notas).",
     "mensagem a um numero avulso. Limite de 1000 caracteres porque acima disso a"
    ],
-   "doc": "ARQUIVO GERADO — nao edite a mao. Fonte: supabase/functions/_shared/schemas.ts (sha256 c9cba4ee58e458c53188dacb63a577780f04a415fe7b6da226fe422df845f71d) Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as mesmas 81 f …",
+   "doc": "ARQUIVO GERADO — nao edite a mao. Fonte: supabase/functions/_shared/schemas.ts (sha256 e35c50c86c46239989d2a24e66cdd15aeba413a61b82f0c30b169ce1bfd8b634) Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as mesmas 81 f …",
    "percents": [
     "// merge do passo 4 das notas de integração, 100% desse tráfego vira 422."
    ],
@@ -112225,7 +112428,7 @@
   },
   "src/hooks/useTestNotification.ts": {
    "path": "src/hooks/useTestNotification.ts",
-   "lines": 59,
+   "lines": 69,
    "exports": [
     "type TestNotificationChannel",
     "interface TestNotificationParams",
@@ -112494,7 +112697,7 @@
   },
   "src/hooks/useWebAuthn.ts": {
    "path": "src/hooks/useWebAuthn.ts",
-   "lines": 331,
+   "lines": 336,
    "exports": [
     "interface Passkey",
     "function useWebAuthn"
@@ -115108,7 +115311,7 @@
   },
   "src/lib/lalamove-api.ts": {
    "path": "src/lib/lalamove-api.ts",
-   "lines": 224,
+   "lines": 219,
    "exports": [
     "interface LalamoveApiResponse",
     "interface LalamoveStatusResponse",
@@ -121779,7 +121982,7 @@
   },
   "supabase/functions/_shared/contract.fixtures.ts": {
    "path": "supabase/functions/_shared/contract.fixtures.ts",
-   "lines": 249,
+   "lines": 283,
    "exports": [
     "const VALID_PAYLOADS",
     "interface FieldCase",
@@ -121806,6 +122009,11 @@
     {
      "field": "status",
      "value": "entregue",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "delivered",
      "kind": "escreve"
     },
     {
@@ -121877,7 +122085,7 @@
   },
   "supabase/functions/_shared/contract.test.ts": {
    "path": "supabase/functions/_shared/contract.test.ts",
-   "lines": 1099,
+   "lines": 1157,
    "is_test": true,
    "errors": [
     "], userEmail: "
@@ -121957,12 +122165,15 @@
     "jsonResponse marca versão e headers de deprecação em v1",
     "jsonResponse em v2 não anuncia deprecação",
     "lalamove-api order: contato da coleta no metadata",
-    "toda edge que importa contractSchemaResponse expoe a rota de descoberta"
+    "todo contrato do registro e APLICADO no index.ts da sua edge",
+    "toda edge que importa contractSchemaResponse expoe a rota de descoberta",
+    "errorCodeForStatus mapeia cada status para o codigo do envelope",
+    "as edges internas ja nao respondem erro no formato plano"
    ]
   },
   "supabase/functions/_shared/contract.ts": {
    "path": "supabase/functions/_shared/contract.ts",
-   "lines": 332,
+   "lines": 346,
    "exports": [
     "type ContractVersion",
     "const SUPPORTED_VERSIONS",
@@ -121981,6 +122192,7 @@
     "interface ContractErrorBody",
     "const ERROR_CODES",
     "type ErrorCode",
+    "function errorCodeForStatus",
     "function zodIssuesToFields",
     "function buildErrorBody",
     "type ContractResult",
@@ -122016,6 +122228,7 @@
     "* Presente somente quando a versão usada está descontinuada. */",
     "Chamador sem permissao para a acao (403) e pedido malformado sem ser",
     "validacao de schema (400). Os dois eram usados como literal/cast em",
+    "validacao de schema. Mantem o mapeamento num lugar so: sem isso cada edge",
     "── Resultado de validação (puro, testável) ──────────────────────────────────",
     "Falhas de validação usam SEMPRE status 422 e o formato único de erro.",
     "* Mesma validação de `parseJsonBody`, mas sobre um corpo JÁ LIDO. Usada pelos"
@@ -122093,7 +122306,7 @@
   },
   "supabase/functions/_shared/cors.test.ts": {
    "path": "supabase/functions/_shared/cors.test.ts",
-   "lines": 54,
+   "lines": 70,
    "is_test": true,
    "env": [
     "ALLOWED_ORIGINS"
@@ -122104,12 +122317,14 @@
     "cors: origem desconhecida não recebe header e não cai em *",
     "cors: Vary: Origin entra mesmo quando a origem é recusada",
     "cors: chamada servidor-a-servidor (sem Origin) não ecoa nada",
+    "cors: preflight aceita x-contract-version (senão o front não negocia versão)",
+    "cors: expõe a versão negociada e os avisos de descontinuação ao front",
     "cors: sem ALLOWED_ORIGINS nada é emitido (fail-closed)"
    ]
   },
   "supabase/functions/_shared/cors.ts": {
    "path": "supabase/functions/_shared/cors.ts",
-   "lines": 58,
+   "lines": 62,
    "exports": [
     "function corsOrigin",
     "function corsFor",
@@ -122122,7 +122337,7 @@
   },
   "supabase/functions/_shared/describe.test.ts": {
    "path": "supabase/functions/_shared/describe.test.ts",
-   "lines": 116,
+   "lines": 118,
    "is_test": true,
    "rule_comments": [
     "Opcional nao entra em required; campo com regra expoe `rules` legivel."
@@ -122259,7 +122474,7 @@
   },
   "supabase/functions/_shared/dispatcher.test.ts": {
    "path": "supabase/functions/_shared/dispatcher.test.ts",
-   "lines": 89,
+   "lines": 95,
    "is_test": true,
    "params": [
     {
@@ -122271,6 +122486,9 @@
      "value": "\"service-role-key\""
     }
    ],
+   "rule_comments": [
+    "acompanha o status: antes saia 401 carregando `code: \"FORBIDDEN\"` no topo do"
+   ],
    "tests": [
     "bearerToken: extrai o token e recusa header sem Bearer",
     "isCronCaller: chave do vault entra sem consultar a Auth API",
@@ -122278,13 +122496,13 @@
     "isCronCaller: token de anon nega",
     "isCronCaller: service_role continua autorizado (chamada manual)",
     "isCronCaller: sem DISPATCHER_KEY e sem token => fail-closed",
-    "requireCronCaller: 401 FORBIDDEN sem chave e null com chave"
+    "requireCronCaller: 401 UNAUTHORIZED no formato unico e null com chave"
    ],
    "uses_service_role": true
   },
   "supabase/functions/_shared/dispatcher.ts": {
    "path": "supabase/functions/_shared/dispatcher.ts",
-   "lines": 49,
+   "lines": 59,
    "exports": [
     "function bearerToken",
     "function isCronCaller",
@@ -122292,6 +122510,9 @@
    ],
    "env": [
     "DISPATCHER_KEY"
+   ],
+   "rule_comments": [
+    "O codigo acompanha o status: era 401 carregando `code: \"FORBIDDEN\"` e texto"
    ],
    "uses_service_role": true
   },
@@ -123025,7 +123246,7 @@
   },
   "supabase/functions/_shared/schemas.ts": {
    "path": "supabase/functions/_shared/schemas.ts",
-   "lines": 1203,
+   "lines": 1301,
    "exports": [
     "type ContractName",
     "const CONTRACT_REGISTRY",
@@ -123126,6 +123347,13 @@
      "name": "cronWorkerBody",
      "kind": "object",
      "body": "{ time: z.string().optional().nullable(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "cspReportItem",
+     "kind": "object",
+     "body": "{ type: z.string().trim().max(64).optional(), body: z.record(z.unknown()).optional(), }",
      "refines": [],
      "chain": []
     },
@@ -123250,19 +123478,12 @@
      "chain": [
       "superRefine"
      ]
-    },
-    {
-     "name": "geoAdminV1",
-     "kind": "discriminatedUnion",
-     "body": "\"action\", [ z.object({ action: z.literal(\"rotate-mapbox-token\"), note: z.string().trim().min(1).max(200).optional(), dry_run: z.boolean().optional(), }), z.object({ action: z.literal(\"revoke-mapbox-token\"), token_id: z.string().regex(/^[0-9a-f]{24}$/i, \"token_id deve ser um ObjectId de 24 hex\"), }), ]",
-     "refines": [],
-     "chain": []
     }
    ],
    "enums": [
     {
      "name": "ContractName",
-     "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | passkey-register | route-analyzer | check-external-api | test-notification | geo-gateway | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin | login-guard | web-vitals | sms-callback | send-manual-message | password-reset-request"
+     "values": "lalamove-webhook | evaluate-driver | send-notification | new-device-alert | passkey-login | passkey-register | route-analyzer | check-external-api | test-notification | geo-gateway | check-driver-alerts | escalate-alerts | external-companies | external-db-bridge | get-mapbox-token | lalamove-gateway | lalamove-token-refresh | llm-wh | mcp-query | simulate-driver-movement | job-worker | lalamove-api | lalamove-uapi | geo-admin | login-guard | web-vitals | sms-callback | send-manual-message | password-reset-request | zapp-callback | dp-sync | singu-sync | mfa-session-log | telemetry-csp-report"
     }
    ],
    "rule_comments": [
@@ -126359,7 +126580,7 @@
   },
   "supabase/functions/dp-sync/index.ts": {
    "path": "supabase/functions/dp-sync/index.ts",
-   "lines": 215,
+   "lines": 255,
    "tables": [
     {
      "table": "ext_cargos",
@@ -126394,13 +126615,14 @@
    "rule_comments": [
     "* Leitura paginada no banco de origem com prazo por pagina. */",
     "para `cargos`/`departamentos`, que sao apenas os catalogos.",
+    "422 da validacao: antes cada status daqui saia como `{ error, code }`. O",
     "Etapa 183/B-EDGE-27: leitura paginada no banco de origem sem prazo"
    ],
    "uses_service_role": true
   },
   "supabase/functions/escalate-alerts/index.ts": {
    "path": "supabase/functions/escalate-alerts/index.ts",
-   "lines": 110,
+   "lines": 127,
    "rpc": [
     "get_pending_escalations"
    ],
@@ -126410,6 +126632,9 @@
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "422 da validacao: antes cada 500 daqui saia como `{ error: \"texto\" }`."
    ],
    "side_effects": [
     "invoke("
@@ -126513,7 +126738,7 @@
   },
   "supabase/functions/evaluate-driver/index.ts": {
    "path": "supabase/functions/evaluate-driver/index.ts",
-   "lines": 697,
+   "lines": 713,
    "tables": [
     {
      "table": "rate_limit_logs",
@@ -126655,6 +126880,7 @@
    ],
    "rule_comments": [
     "============= RULE EVALUATOR =============",
+    "422 da validacao: antes cada status daqui saia como `{ error: \"texto\" }`.",
     "maximo `db-max-rows` (padrao 1000) linhas, entao acima disso a contagem",
     "O valor digitado na regra e o que soma: a tela e o texto de",
     "bonus de regra mudar de faixa com numeros diferentes dos do calculo.",
@@ -126743,7 +126969,7 @@
   },
   "supabase/functions/external-companies/index.ts": {
    "path": "supabase/functions/external-companies/index.ts",
-   "lines": 369,
+   "lines": 400,
    "tables": [
     {
      "table": "vw_cadastros_externos",
@@ -126775,7 +127001,8 @@
     }
    ],
    "rule_comments": [
-    "apenas em `suppliers` (sede) e `supplier_branches` (filial/CD)."
+    "apenas em `suppliers` (sede) e `supplier_branches` (filial/CD).",
+    "422 da validacao e ao 500 do `catch`: antes cada 400 daqui saia como"
    ],
    "pagination": [
     "3"
@@ -126784,7 +127011,7 @@
   },
   "supabase/functions/external-db-bridge/index.test.ts": {
    "path": "supabase/functions/external-db-bridge/index.test.ts",
-   "lines": 472,
+   "lines": 474,
    "is_test": true,
    "env": [
     "ALLOWED_ORIGINS",
@@ -126841,7 +127068,7 @@
   },
   "supabase/functions/external-db-bridge/index.ts": {
    "path": "supabase/functions/external-db-bridge/index.ts",
-   "lines": 350,
+   "lines": 380,
    "exports": [
     "function classifySeverity",
     "function buildTelemetry",
@@ -126863,14 +127090,16 @@
     "SUPABASE_URL"
    ],
    "rule_comments": [
+    "422 da validacao: antes cada status daqui saia como `{ error: \"texto\" }`.",
     "Apenas administradores: leitura E escrita no banco externo rodam com a",
-    "(ignora RLS). Admin sem segundo fator nao pode disparar isso."
+    "(ignora RLS). Admin sem segundo fator nao pode disparar isso.",
+    "falha de validacao de payload (contract.ts) e saia daqui com o corpo do"
    ],
    "uses_service_role": true
   },
   "supabase/functions/geo-admin/index.ts": {
    "path": "supabase/functions/geo-admin/index.ts",
-   "lines": 259,
+   "lines": 271,
    "tables": [
     {
      "table": "user_roles",
@@ -126916,6 +127145,7 @@
     "service_role"
    ],
    "rule_comments": [
+    "422 da validacao: antes cada 401/403/500 daqui saia como `{ error: \"texto\" }`.",
     "Etapa 183: prazo nas chamadas a Tokens API.",
     "Qual id o passo 3 do runbook deve revogar. `pickTokenToRevoke` devolve null"
    ],
@@ -127628,7 +127858,7 @@
   },
   "supabase/functions/get-mapbox-token/index.ts": {
    "path": "supabase/functions/get-mapbox-token/index.ts",
-   "lines": 86,
+   "lines": 102,
    "env": [
     "MAPBOX_ACCESS_TOKEN"
    ]
@@ -128435,7 +128665,7 @@
   },
   "supabase/functions/lalamove-api/cancel-apos-coleta-549.test.ts": {
    "path": "supabase/functions/lalamove-api/cancel-apos-coleta-549.test.ts",
-   "lines": 44,
+   "lines": 49,
    "is_test": true,
    "doc": "Item 549 da auditoria de 14/12: a tela ja bloqueia o cancelamento depois da coleta (`evaluateOrderOperation`), mas a edge nao — chamar `cancel` direto na API devolvia o erro generico da Lalamove em vez de uma recusa clara.",
    "tests": [
@@ -128819,7 +129049,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 2396,
+   "lines": 2414,
    "exports": [
     "function fetchComTimeout",
     "const CHANGE_DRIVER_REASONS"
@@ -129325,7 +129555,7 @@
   },
   "supabase/functions/lalamove-gateway/index.ts": {
    "path": "supabase/functions/lalamove-gateway/index.ts",
-   "lines": 394,
+   "lines": 411,
    "tables": [
     {
      "table": "lalamove_rate_limits",
@@ -129360,6 +129590,7 @@
    "rule_comments": [
     "* Persistência best-effort da telemetria de rate limit. Nunca deve derrubar a",
     "requisição principal — falhas são apenas logadas.",
+    "igual ao 422 da validacao: antes cada status daqui saia como",
     "── 2. Validação de entrada (contrato: 422 no formato único + v1/v2) ───",
     "edge entende: `limit`/`last_id` em `list-orders` (cursor), e",
     "── 4. Chamada com deadline ────────────────────────────────────────────",
@@ -129441,7 +129672,7 @@
   },
   "supabase/functions/lalamove-token-refresh/index.ts": {
    "path": "supabase/functions/lalamove-token-refresh/index.ts",
-   "lines": 561,
+   "lines": 570,
    "tables": [
     {
      "table": "alerts",
@@ -129560,7 +129791,8 @@
    "rule_comments": [
     "Mesmo limite que o webhook usa para saldo baixo (50 unidades da moeda),",
     "`max(updated_at)`. A regra por recurso nomeia qual tela parou de ser",
-    "Watchdog nao pode derrubar o worker de refresh."
+    "Watchdog nao pode derrubar o worker de refresh.",
+    "da validacao: antes era `{ error: \"texto\" }`. `ok: false` continua no corpo"
    ],
    "pagination": [
     "1"
@@ -129864,7 +130096,7 @@
   },
   "supabase/functions/lalamove-uapi/index.ts": {
    "path": "supabase/functions/lalamove-uapi/index.ts",
-   "lines": 1277,
+   "lines": 1299,
    "tables": [
     {
      "table": "lalamove_uapi_snapshot",
@@ -129983,6 +130215,7 @@
     "Anti-WAF headers required for UAPI",
     "Deadline do upstream, no mesmo valor do lalamove-gateway. Sem ele, uma UAPI",
     "lenta prende a requisicao ate o limite da plataforma e o operador nao recebe",
+    "422 da validacao: antes cada status daqui saia como `{ error: \"texto\" }`.",
     "worker apenas vigia e grava o token quando a renovacao acontece.",
     "Rate limit respect",
     "UAPI nem consumir rate limit. Devolve apenas metadados — o token sai",
@@ -130224,7 +130457,7 @@
   },
   "supabase/functions/lalamove-webhook/index.ts": {
    "path": "supabase/functions/lalamove-webhook/index.ts",
-   "lines": 1350,
+   "lines": 1369,
    "exports": [
     "const WEBHOOK_MAX_AGE_MS",
     "const WEBHOOK_FUTURE_TOLERANCE_MS",
@@ -130550,6 +130783,8 @@
    "rule_comments": [
     "Etapa 186: rate limit, IP confiavel e idempotencia eram privados aqui e",
     "regra. DELIVERING entrou no mapa (antes caia no fallback 'ON_GOING').",
+    "422 da validacao: antes cada status daqui saia como `{ error: \"texto\" }`.",
+    "Os headers (CORS, rate limit, Retry-After) continuam sendo os de cada chamada.",
     "HMAC validation.",
     "funcoes locais chamadas pelos dois caminhos, sem duplicar regra.",
     "entao nao pode rodar depois do patch.",
@@ -130972,7 +131207,7 @@
   },
   "supabase/functions/login-guard/index.ts": {
    "path": "supabase/functions/login-guard/index.ts",
-   "lines": 115,
+   "lines": 125,
    "exports": [
     "type LoginGuardAction"
    ],
@@ -130993,7 +131228,8 @@
    ],
    "rule_comments": [
     "// A regra é: IP só vem do header `x-forwarded-for`, que é escrito pelo proxy do",
-    "escolhe qual IP será bloqueado, e isso não pode ficar na mão do atacante."
+    "escolhe qual IP será bloqueado, e isso não pode ficar na mão do atacante.",
+    "Falha sempre no envelope unico do contrato, igual ao 422 da validacao."
    ],
    "doc": "============================================================================ login-guard — o único lugar onde o IP do login existe. As RPCs `check_login_lockout_v2` / `record_failed_login_v2` aceitam `p_ip_address`, mas o navegador não tem como saber o próprio IP público: o front passava `undefined` …",
    "uses_service_role": true
@@ -131021,7 +131257,7 @@
   },
   "supabase/functions/mcp-query/index.ts": {
    "path": "supabase/functions/mcp-query/index.ts",
-   "lines": 243,
+   "lines": 282,
    "tables": [
     {
      "table": "query_telemetry",
@@ -131053,7 +131289,8 @@
     "3. NÃO existe SQL cru, NÃO existe leitura de tabelas de negócio e NÃO existe",
     "`mcp_introspect`, que aceita apenas operações de uma allowlist fixa.",
     "* Normaliza os parâmetros: apenas campos conhecidos, tipos coagidos e",
-    "── 3. Validação de entrada (contrato: 422 no formato único + v1/v2) ─────"
+    "── 3. Validação de entrada (contrato: 422 no formato único + v1/v2) ─────",
+    "acima. E 500, nao 422: 422 e reservado a falha de validacao de payload"
    ],
    "doc": "============================================================================ mcp-query — introspecção e diagnóstico de banco para administradores. Modelo de segurança (mesmo padrão do external-db-bridge / migrate-helper): 1. Exige `Authorization: Bearer <JWT>` válido (validado em código, pois a funç …"
   },
@@ -131077,7 +131314,7 @@
   },
   "supabase/functions/mfa-session-log/index.ts": {
    "path": "supabase/functions/mfa-session-log/index.ts",
-   "lines": 90,
+   "lines": 127,
    "tables": [
     {
      "table": "mfa_sessions",
@@ -131143,7 +131380,7 @@
   },
   "supabase/functions/new-device-alert/index.ts": {
    "path": "supabase/functions/new-device-alert/index.ts",
-   "lines": 366,
+   "lines": 378,
    "tables": [
     {
      "table": "user_devices",
@@ -131216,7 +131453,7 @@
   },
   "supabase/functions/passkey-login/index.ts": {
    "path": "supabase/functions/passkey-login/index.ts",
-   "lines": 159,
+   "lines": 173,
    "exports": [
     "function expectedOrigin",
     "function expectedRpId"
@@ -131238,6 +131475,9 @@
      "value": "magiclink",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "422 da validacao: antes cada 401/403/500 daqui saia como `{ error: \"texto\" }`."
    ],
    "temporal": [
     "timeout: 60000,"
@@ -131401,7 +131641,7 @@
   },
   "supabase/functions/passkey-register/index.ts": {
    "path": "supabase/functions/passkey-register/index.ts",
-   "lines": 223,
+   "lines": 237,
    "exports": [
     "function expectedOrigin"
    ],
@@ -131455,6 +131695,7 @@
     }
    ],
    "rule_comments": [
+    "422 da validacao: antes cada 401/403/500 daqui saia como `{ error: \"texto\" }`.",
     "* Mesma regra do `passkey-login`: origin fixa quando configurada. */",
     "Mesmo limite por IP do login, mas o desafio sai marcado como"
    ],
@@ -131655,7 +131896,7 @@
   },
   "supabase/functions/route-analyzer/index.ts": {
    "path": "supabase/functions/route-analyzer/index.ts",
-   "lines": 239,
+   "lines": 252,
    "tables": [
     {
      "table": "lalamove_orders",
@@ -131741,6 +131982,7 @@
     }
    ],
    "rule_comments": [
+    "422 da validacao: antes cada status daqui saia como `{ error: \"texto\" }`.",
     "Etapa 183: inferencia de IA demora; prazo longo, mas com prazo."
    ],
    "pagination": [
@@ -131750,7 +131992,7 @@
   },
   "supabase/functions/send-manual-message/index.ts": {
    "path": "supabase/functions/send-manual-message/index.ts",
-   "lines": 101,
+   "lines": 122,
    "tables": [
     {
      "table": "lalamove_orders",
@@ -131766,6 +132008,9 @@
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "422 da validacao. `outcome`/`reason` continuam no corpo ao lado do envelope"
    ],
    "uses_service_role": true
   },
@@ -131849,9 +132094,35 @@
     "etapa 236: os canais fora dos lacos tambem contam o desfecho"
    ]
   },
+  "supabase/functions/send-notification/gate-papel.test.ts": {
+   "path": "supabase/functions/send-notification/gate-papel.test.ts",
+   "lines": 131,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ANON",
+     "value": "\"anon-key\""
+    },
+    {
+     "name": "SERVICE",
+     "value": "\"service-role-key\""
+    }
+   ],
+   "rule_comments": [
+    "O atalho de service_role nao pode custar ida a Auth API: cada alerta de cron"
+   ],
+   "tests": [
+    "gate: chamada interna com service_role continua passando (as 8 edges que chamam)",
+    "gate: viewer autenticado e recusado com 403",
+    "gate: operator passa (o reenvio manual de evento geo e trabalho de operador)",
+    "gate: sem Authorization e 401, sem consultar a Auth API",
+    "gate: a edge realmente chama requireRole com operator/manager/admin"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 1887,
+   "lines": 1911,
    "tables": [
     {
      "table": "lalamove_orders",
@@ -131995,6 +132266,7 @@
     "Etapa 174: SMS desligado pelo operador nao pode ser cobrado por aqui.",
     "O limite e por PESSOA, nao por pedido: um motorista com 20 entregas no",
     "Grupos de trabalho do WhatsApp (regra do dono, 14/12/2026: aviso a",
+    "422 da validacao: antes este 500 saia como `{ error: \"texto\" }`.",
     "Sem prazo, uma Evolution pendurada trava o laco de destinatarios e os",
     "Mensagem em grupo de trabalho (regra do dono, 14/12/2026: aviso a equipe sai",
     "Etapa 183: o prazo vem do `timeoutMs` do postRaw (DEFAULT_TIMEOUT_MS)."
@@ -132274,7 +132546,7 @@
   },
   "supabase/functions/simulate-driver-movement/index.ts": {
    "path": "supabase/functions/simulate-driver-movement/index.ts",
-   "lines": 306,
+   "lines": 330,
    "tables": [
     {
      "table": "user_roles",
@@ -132325,6 +132597,8 @@
     "service_role"
    ],
    "rule_comments": [
+    "422 da validacao: antes cada status daqui saia como `{ error: \"texto\" }`.",
+    "trocaria a mensagem de ambiente pela de permissão na tela.",
     "sem `fixture` agora falha na validação, não no meio do laço.",
     "`code` separa \"recurso desligado por ambiente\" de \"sem permissão\" — os dois",
     "Item 776: sem prazo, a funcao do outro lado travada prende a rodada"
@@ -132370,7 +132644,7 @@
   },
   "supabase/functions/singu-sync/index.ts": {
    "path": "supabase/functions/singu-sync/index.ts",
-   "lines": 302,
+   "lines": 337,
    "tables": [
     {
      "table": "ext_empresas",
@@ -132416,6 +132690,7 @@
    ],
    "rule_comments": [
     "* Leitura paginada no banco de origem com prazo por pagina. */",
+    "422 da validacao: antes cada status daqui saia como `{ error, code }`. O code",
     "sozinha ja consumia metade do tempo maximo da edge.",
     "Contato cuja empresa nao veio na carga nao pode ser gravado: a FK"
    ],
@@ -132491,7 +132766,7 @@
   },
   "supabase/functions/sms-callback/index.ts": {
    "path": "supabase/functions/sms-callback/index.ts",
-   "lines": 118,
+   "lines": 148,
    "env": [
     "SMS_WEBHOOK_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -132499,13 +132774,14 @@
    ],
    "rule_comments": [
     "`notification_messages`, usando a MESMA regra do `zapp-callback`",
-    "* O `serve()` roda no import, então a regra testável vive em `convert.ts`."
+    "* O `serve()` roda no import, então a regra testável vive em `convert.ts`.",
+    "422 da validacao: antes cada status daqui saia como `{ error: \"texto\" }`."
    ],
    "uses_service_role": true
   },
   "supabase/functions/telemetry-csp-report/index.ts": {
    "path": "supabase/functions/telemetry-csp-report/index.ts",
-   "lines": 45,
+   "lines": 73,
    "params": [
     {
      "name": "RATE_LIMIT_MAX",
@@ -132574,7 +132850,7 @@
   },
   "supabase/functions/test-notification/index.ts": {
    "path": "supabase/functions/test-notification/index.ts",
-   "lines": 348,
+   "lines": 367,
    "external_urls": [
     "https://api.resend.com/emails"
    ],
@@ -132700,7 +132976,7 @@
   },
   "supabase/functions/web-vitals/index.ts": {
    "path": "supabase/functions/web-vitals/index.ts",
-   "lines": 91,
+   "lines": 116,
    "tables": [
     {
      "table": "web_vitals",
@@ -132963,7 +133239,7 @@
   },
   "supabase/functions/zapp-callback/index.ts": {
    "path": "supabase/functions/zapp-callback/index.ts",
-   "lines": 186,
+   "lines": 226,
    "exports": [
     "const API_VERSION"
    ],
@@ -133021,6 +133297,7 @@
    ],
    "rule_comments": [
     "de banco nao pode virar uma fila de retentativas identicas.",
+    "422 da validacao: antes cada status daqui saia como `{ error: \"texto\" }`.",
     "200 de proposito: evento que nao sabemos tratar nao pode ser reenviado"
    ],
    "pagination": [
@@ -135497,10 +135774,101 @@
   }
  },
  "git": {
-  "sha": "3ccb7903a86471e325a620897a7762ad3446201a",
+  "sha": "d2ef9e0152252c4b3e59c83103ac1a9a76ecc21a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "d2ef9e0",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
+    ]
+   },
+   {
+    "sha": "0085983",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)",
+    "files": [
+     "docs/auditorias/AUDITORIA_CONTRATOS_E_FRONT_2026-12-25.md"
+    ]
+   },
+   {
+    "sha": "8a0d9c5",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/API_CONTRACTS.md",
+     "docs/integracoes/openapi-edges.yaml",
+     "inventario/estado/rotas.json",
+     "scripts/ci/check-edge-contracts.mjs",
+     "scripts/ci/check-edge-contracts.unit.mjs",
+     "scripts/ci/check-edge-error-exposure.mjs",
+     "scripts/ci/check-edge-error-exposure.unit.mjs",
+     "scripts/ci/edge-error-envelope-baseline.json",
+     "scripts/ci/edge-error-envelope-ratchet.mjs",
+     "scripts/ci/edge-error-envelope-ratchet.unit.mjs",
+     "src/contracts/fixtures/contratos.json",
+     "src/contracts/schemas.generated.ts",
+     "src/hooks/useTestNotification.ts",
+     "src/hooks/useWebAuthn.ts",
+     "src/lib/lalamove-api.ts",
+     "supabase/functions/_shared/contract.fixtures.ts",
+     "supabase/functions/_shared/contract.test.ts",
+     "supabase/functions/_shared/contract.ts",
+     "supabase/functions/_shared/cors.test.ts",
+     "supabase/functions/_shared/cors.ts",
+     "supabase/functions/_shared/describe.test.ts",
+     "supabase/functions/_shared/dispatcher.test.ts",
+     "supabase/functions/_shared/dispatcher.ts",
+     "supabase/functions/_shared/schemas.ts",
+     "supabase/functions/dp-sync/index.ts",
+     "supabase/functions/escalate-alerts/index.ts",
+     "supabase/functions/evaluate-driver/index.ts",
+     "supabase/functions/external-companies/index.ts",
+     "supabase/functions/external-db-bridge/index.test.ts",
+     "supabase/functions/external-db-bridge/index.ts",
+     "supabase/functions/geo-admin/index.ts",
+     "supabase/functions/get-mapbox-token/index.ts",
+     "supabase/functions/lalamove-api/cancel-apos-coleta-549.test.ts",
+     "supabase/functions/lalamove-api/index.ts",
+     "supabase/functions/lalamove-gateway/index.ts",
+     "supabase/functions/lalamove-token-refresh/index.ts",
+     "supabase/functions/lalamove-uapi/index.ts",
+     "supabase/functions/lalamove-webhook/index.ts",
+     "supabase/functions/login-guard/index.ts",
+     "supabase/functions/mcp-query/index.ts",
+     "supabase/functions/mfa-session-log/index.ts",
+     "supabase/functions/new-device-alert/index.ts",
+     "supabase/functions/passkey-login/index.ts",
+     "supabase/functions/passkey-register/index.ts",
+     "supabase/functions/route-analyzer/index.ts",
+     "supabase/functions/send-manual-message/index.ts",
+     "supabase/functions/send-notification/index.ts",
+     "supabase/functions/simulate-driver-movement/index.ts",
+     "supabase/functions/singu-sync/index.ts",
+     "supabase/functions/sms-callback/index.ts",
+     "supabase/functions/telemetry-csp-report/index.ts",
+     "supabase/functions/test-notification/index.ts",
+     "supabase/functions/web-vitals/index.ts",
+     "supabase/functions/zapp-callback/index.ts"
+    ]
+   },
+   {
+    "sha": "a195e5d",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "security(notification): exige papel operator+ para disparar notificacao (#1775)",
+    "files": [
+     "supabase/functions/send-notification/gate-papel.test.ts",
+     "supabase/functions/send-notification/index.ts"
+    ]
+   },
    {
     "sha": "3ccb790",
     "date": "2026-12-26",
@@ -135773,65 +136141,35 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "86d3f8e",
-    "date": "2026-12-25",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump @radix-ui/react-alert-dialog from 1.2.1 to 1.2.6 (#1725)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "88c93f5",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(lalamove-uapi): resgata as 9 acoes de pedido/conta que a main nao tinha e corrige a contagem de MFA (#1752)",
-    "files": [
-     ".github/workflows/deploy-edges.yml",
-     "docs/agentes/mapa-repo.md",
-     "scripts/inventario/gerar-rotas.mjs",
-     "supabase/functions/lalamove-uapi/index.ts",
-     "supabase/migrations-ledger.txt",
-     "supabase/migrations/20261226093000_policies_mortas_e_leitura_com_mfa.sql"
-    ]
-   },
-   {
-    "sha": "6785046",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "test(fila): volta a carregar o webhook de status no harness SQL (#1751)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "supabase/migrations-ledger.txt",
-     "supabase/tests/01_functions.sql",
-     "supabase/tests/run.sh"
-    ]
-   },
-   {
-    "sha": "6d45baa",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "docs(bitrix): manuais de crons e fila refletem o descomissionamento do Bitrix24 (#1750)",
-    "files": [
-     "docs/CRON_JOBS.md",
-     "docs/JOB_QUEUE_SYSTEM.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    8
+    7
    ],
    [
     "package.json",
-    8
+    7
    ],
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+    2
+   ],
+   [
+    "docs/integracoes/openapi-edges.yaml",
+    2
+   ],
+   [
+    "src/contracts/schemas.generated.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/schemas.ts",
+    2
+   ],
+   [
+    "supabase/functions/lalamove-api/index.ts",
     2
    ],
    [
@@ -135839,67 +136177,51 @@
     2
    ],
    [
-    "supabase/migrations-ledger.txt",
+    "supabase/functions/send-notification/index.ts",
     2
    ],
    [
-    ".github/workflows/contexto.yml",
+    "docs/auditorias/AUDITORIA_CONTRATOS_E_FRONT_2026-12-25.md",
     1
    ],
    [
-    "docs/ci/README.md",
+    ".github/workflows/ci.yml",
     1
    ],
    [
-    "src/components/ui/__tests__/floating-action-button.a11y.test.tsx",
+    "docs/API_CONTRACTS.md",
     1
    ],
    [
-    "src/components/ui/floating-action-button.tsx",
+    "inventario/estado/rotas.json",
     1
    ],
    [
-    "src/components/ui/__tests__/swipeAction.contraste.test.tsx",
+    "scripts/ci/check-edge-contracts.mjs",
     1
    ],
    [
-    "src/components/ui/swipeable-list.tsx",
+    "scripts/ci/check-edge-contracts.unit.mjs",
     1
    ],
    [
-    "src/pages/LiveMapPage.tsx",
+    "scripts/ci/check-edge-error-exposure.mjs",
     1
    ],
    [
-    "src/pages/__tests__/LiveMapPage.erroUnico.test.tsx",
+    "scripts/ci/check-edge-error-exposure.unit.mjs",
     1
    ],
    [
-    "src/pages/approvals/PermanentDecisionDialog.tsx",
+    "scripts/ci/edge-error-envelope-baseline.json",
     1
    ],
    [
-    "src/pages/approvals/__tests__/PermanentDecisionDialog.erro.test.tsx",
+    "scripts/ci/edge-error-envelope-ratchet.mjs",
     1
    ],
    [
-    "src/pages/drivers/DriverEditDialog.tsx",
-    1
-   ],
-   [
-    "src/pages/drivers/__tests__/DriverEditDialog.test.tsx",
-    1
-   ],
-   [
-    "src/components/orders/CepQuickFill.anuncio.test.tsx",
-    1
-   ],
-   [
-    "src/components/orders/CepQuickFill.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/__tests__/selecaoPedidos.nome.test.tsx",
+    "scripts/ci/edge-error-envelope-ratchet.unit.mjs",
     1
    ]
   ]

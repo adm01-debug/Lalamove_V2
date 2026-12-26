@@ -29,7 +29,7 @@ Uso e tamanho em `stats.md`.
 | public.alerts_sent | alerts_sent_pkey | btree | id | sim | sim |  |
 | public.alerts_sent | idx_alerts_sent_alert_id | btree | alert_id | não | sim |  |
 | public.alerts_sent | idx_alerts_sent_channel_recent | btree | channel, sent_at | não | sim |  |
-| public.alerts_sent | idx_alerts_sent_failed_retry | btree | created_at | não | sim | `(status = 'FAILED'::text)` |
+| public.alerts_sent | idx_alerts_sent_failed_retry | btree | created_at | não | sim | `(status = 'failed'::text)` |
 | public.alerts_sent | idx_alerts_sent_recipient_sent_at | btree | recipient, sent_at | não | sim |  |
 | public.audit_log | audit_log_created_at_idx | btree | created_at | não | sim |  |
 | public.audit_log | audit_log_pkey | btree | id | sim | sim |  |
@@ -64,6 +64,7 @@ Uso e tamanho em `stats.md`.
 | public.contract_version_usage_monthly | contract_version_usage_monthly_pkey | btree | id | sim | sim |  |
 | public.contract_version_usage_monthly | contract_version_usage_monthly_unique | btree | contract_name, contract_version, usage_month | sim | sim |  |
 | public.contract_version_usage_monthly | idx_contract_version_usage_monthly_month_cover | btree | usage_month, contract_version, request_count | não | sim |  |
+| public.contratos_produzidos | contratos_produzidos_pkey | btree | tipo | sim | sim |  |
 | public.cron_job_logs | cron_job_logs_pkey | btree | id | sim | sim |  |
 | public.cron_job_logs | idx_cron_job_logs_created_at | btree | created_at | não | sim |  |
 | public.cron_job_logs | idx_cron_job_logs_job_name | btree | job_name, executed_at | não | sim |  |
@@ -105,6 +106,8 @@ Uso e tamanho em `stats.md`.
 | public.evento_destinos | evento_destinos_pkey | btree | nome | sim | sim |  |
 | public.evento_inbox | evento_inbox_pkey | btree | evento_id | sim | sim |  |
 | public.evento_inbox | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  |
+| public.evento_inbox_erros | evento_inbox_erros_abertos_idx | btree | ultimo_em | não | sim | `(resolvido_em IS NULL)` |
+| public.evento_inbox_erros | evento_inbox_erros_pkey | btree | evento_id | sim | sim |  |
 | public.evento_publicacao_falha | evento_publicacao_falha_aberta_idx | btree | tipo, id | não | sim | `(republicado_em IS NULL)` |
 | public.evento_publicacao_falha | evento_publicacao_falha_pkey | btree | id | sim | sim |  |
 | public.evento_publicacao_falha | evento_publicacao_falha_vez_idx | btree | criado_em | não | sim |  |
@@ -139,6 +142,7 @@ Uso e tamanho em `stats.md`.
 | public.hourly_metrics_cache | idx_hourly_metrics_cache_hour | btree | hour | sim | sim |  |
 | public.ip_whitelist | ip_whitelist_pkey | btree | id | sim | sim |  |
 | public.job_queue | idx_job_queue_created_by | btree | created_by | não | sim |  |
+| public.job_queue | idx_job_queue_dead_letter | btree | dead_lettered_at | não | sim | `(dead_lettered_at IS NOT NULL)` |
 | public.job_queue | idx_job_queue_monitoring | btree | type, status, created_at | não | sim |  |
 | public.job_queue | idx_job_queue_pending | btree | next_retry_at, priority | não | sim | `(status = 'PENDING'::text)` |
 | public.job_queue | idx_job_queue_status | btree | status | não | sim |  |
@@ -166,7 +170,6 @@ Uso e tamanho em `stats.md`.
 | public.lalamove_orders | idx_orders_delivery_place_id | btree | delivery_place_id | não | sim | `(delivery_place_id IS NOT NULL)` |
 | public.lalamove_orders | idx_orders_driver | btree | driver_id | não | sim |  |
 | public.lalamove_orders | idx_orders_pickup_place_id | btree | pickup_place_id | não | sim | `(pickup_place_id IS NOT NULL)` |
-| public.lalamove_orders | idx_orders_status | btree | status | não | sim |  |
 | public.lalamove_orders | idx_orders_urgent | btree | is_urgent | não | sim | `(is_urgent = true)` |
 | public.lalamove_orders | lalamove_orders_lalamove_id_key | btree | lalamove_id | sim | sim |  |
 | public.lalamove_orders | lalamove_orders_pkey | btree | id | sim | sim |  |
@@ -336,6 +339,9 @@ Uso e tamanho em `stats.md`.
 | public.tracking_events_y2027m02 | tracking_events_y2027m02_driver_id_created_at_idx | btree | driver_id, created_at | não | sim |  |
 | public.tracking_events_y2027m02 | tracking_events_y2027m02_order_id_created_at_idx | btree | order_id, created_at | não | sim |  |
 | public.tracking_events_y2027m02 | tracking_events_y2027m02_pkey | btree | id, created_at | sim | sim |  |
+| public.ui_navigation_events | idx_ui_navigation_events_created | btree | created_at | não | sim |  |
+| public.ui_navigation_events | idx_ui_navigation_events_event_created | btree | event, created_at | não | sim |  |
+| public.ui_navigation_events | ui_navigation_events_pkey | btree | id | sim | sim |  |
 | public.user_devices | idx_user_devices_last_seen | btree | last_seen_at | não | sim |  |
 | public.user_devices | user_devices_pkey | btree | id | sim | sim |  |
 | public.user_devices | user_devices_user_id_device_fingerprint_key | btree | user_id, device_fingerprint | sim | sim |  |

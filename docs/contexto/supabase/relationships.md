@@ -17,6 +17,7 @@
 | public.driver_incidents | driver_id | public.drivers | id | CASCADE | NO ACTION |
 | public.driver_incidents | order_id | public.lalamove_orders | id | SET NULL | NO ACTION |
 | public.driver_locations | tracking_id | public.active_tracking | id | CASCADE | NO ACTION |
+| public.evento_inbox_erros | evento_id | public.evento_inbox | evento_id | CASCADE | NO ACTION |
 | public.ext_contatos | empresa_id | public.ext_empresas | id | CASCADE | NO ACTION |
 | public.ext_fornecedores | empresa_id | public.ext_empresas | id | CASCADE | NO ACTION |
 | public.ext_transportadoras | empresa_id | public.ext_empresas | id | CASCADE | NO ACTION |
@@ -271,6 +272,13 @@ erDiagram
         timestamp_with_time_zone created_at
         timestamp_with_time_zone updated_at
     }
+    public_contratos_produzidos {
+        text tipo PK
+        integer versao
+        text dono
+        text chave_negocio
+        timestamp_with_time_zone criado_em
+    }
     public_cron_job_logs {
         uuid id PK
         text job_name
@@ -407,6 +415,15 @@ erDiagram
         jsonb dados
         timestamp_with_time_zone recebido_em
         timestamp_with_time_zone processado_em
+    }
+    public_evento_inbox_erros {
+        uuid evento_id PK
+        text tipo
+        text erro
+        integer tentativas
+        timestamp_with_time_zone primeiro_em
+        timestamp_with_time_zone ultimo_em
+        timestamp_with_time_zone resolvido_em
     }
     public_evento_publicacao_falha {
         bigint id PK
@@ -605,6 +622,8 @@ erDiagram
         timestamp_with_time_zone created_at
         timestamp_with_time_zone updated_at
         uuid created_by FK
+        timestamp_with_time_zone dead_lettered_at
+        text dead_letter_reason
     }
     public_job_queue_processing_log {
         uuid id PK
@@ -1116,6 +1135,21 @@ erDiagram
         jsonb metadata
         timestamp_with_time_zone created_at PK
     }
+    public_ui_navigation_events {
+        bigint id PK
+        uuid user_id
+        text session_id
+        text event
+        text from_path
+        text to_path
+        text via
+        text variante
+        text task_id
+        integer duration_ms
+        text viewport
+        text click_grid
+        timestamp_with_time_zone created_at
+    }
     public_user_devices {
         uuid id PK
         uuid user_id
@@ -1209,6 +1243,7 @@ erDiagram
     public_drivers ||--o{ public_driver_incidents : "driver_incidents_driver_id_fkey"
     public_lalamove_orders ||--o{ public_driver_incidents : "driver_incidents_order_id_fkey"
     public_active_tracking ||--o{ public_driver_locations : "driver_locations_tracking_id_fkey"
+    public_evento_inbox ||--o{ public_evento_inbox_erros : "evento_inbox_erros_evento_id_fkey"
     public_ext_empresas ||--o{ public_ext_contatos : "ext_contatos_empresa_id_fkey"
     public_ext_empresas ||--o{ public_ext_fornecedores : "ext_fornecedores_empresa_id_fkey"
     public_ext_empresas ||--o{ public_ext_transportadoras : "ext_transportadoras_empresa_id_fkey"

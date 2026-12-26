@@ -5,11 +5,27 @@ CREATE OR REPLACE FUNCTION public.refresh_geo_jobs()
  SET search_path TO 'public'
 AS $function$
 DECLARE
-  r       RECORD;
-  v_eta   integer := 0;
-  v_route integer := 0;
-  v_slot  text := to_char(now(), 'YYYYMMDDHH24') || lpad((extract(minute FROM now())::int / 5 * 5)::text, 2, '0');
+  r             RECORD;
+  v_eta         integer := 0;
+  v_route       integer := 0;
+  v_refresh_s   integer;
+  v_slot        text;
 BEGIN
+  -- Item 151: janela de refresh vem de `geo_settings.matrix.config`. Ausente ou
+  -- acima de 60 s => mantem o bloco de 5 min do comportamento anterior.
+  SELECT COALESCE(
+           NULLIF(regexp_replace(COALESCE(config ->> 'refresh_seconds', ''), '\D', '', 'g'), '')::integer,
+           300)
+    INTO v_refresh_s
+    FROM geo_settings
+   WHERE function = 'matrix';
+
+  IF COALESCE(v_refresh_s, 300) <= 60 THEN
+    v_slot := to_char(now(), 'YYYYMMDDHH24MI');
+  ELSE
+    v_slot := to_char(now(), 'YYYYMMDDHH24') || lpad((extract(minute FROM now())::int / 5 * 5)::text, 2, '0');
+  END IF;
+
   -- Etapa 219: prioridade 2 (abaixo das notificacoes, que sao 3).
   FOR r IN
     SELECT t.id

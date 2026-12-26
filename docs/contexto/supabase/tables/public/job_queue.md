@@ -35,6 +35,8 @@
 | 15 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 16 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 17 | `created_by` | `uuid` | sim |  |  |  |
+| 18 | `dead_lettered_at` | `timestamp with time zone` | sim |  |  | Quando o job esgotou max_attempts e entrou na dead letter queue (status FAILED). NULL = falha comum. |
+| 19 | `dead_letter_reason` | `text` | sim |  |  | Ultimo erro que levou o job a esgotar as tentativas (motivo da entrada na DLQ). |
 
 
 ## Constraints
@@ -53,6 +55,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | idx_job_queue_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_job_queue_created_by ON public.job_queue USING btree (created_by)` |
+| idx_job_queue_dead_letter | btree | dead_lettered_at | não | sim | `(dead_lettered_at IS NOT NULL)` | `CREATE INDEX idx_job_queue_dead_letter ON public.job_queue USING btree (dead_lettered_at DESC) WHERE (dead_lettered_at IS NOT NULL)` |
 | idx_job_queue_monitoring | btree | type, status, created_at | não | sim |  | `CREATE INDEX idx_job_queue_monitoring ON public.job_queue USING btree (type, status, created_at DESC)` |
 | idx_job_queue_pending | btree | next_retry_at, priority | não | sim | `(status = 'PENDING'::text)` | `CREATE INDEX idx_job_queue_pending ON public.job_queue USING btree (next_retry_at, priority DESC) WHERE (status = 'PENDING'::text)` |
 | idx_job_queue_status | btree | status | não | sim |  | `CREATE INDEX idx_job_queue_status ON public.job_queue USING btree (status)` |
@@ -98,6 +101,8 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_job_queue_alerta_status | AFTER | UPDATE | ROW | enabled | public.registrar_alerta_status_job |
+| trg_job_queue_webhook_status | AFTER | UPDATE | ROW | enabled | public.entregar_webhook_status_job |
 | trigger_update_job_queue_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_job_queue_updated_at |
 
 

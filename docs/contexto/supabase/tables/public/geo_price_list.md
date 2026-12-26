@@ -1,6 +1,6 @@
 # public.geo_price_list
 
-> P-13: tabela de precos de referencia para geo-frete usada pelo motor de cotacao (geo_*).
+> Tabela de precos por provedor e SKU geo (colunas provider, sku, free_quota_month, unit_cost_per_1000). Usada pelo painel de custo de mapas e pelo orcamento geo.
 
 | propriedade | valor |
 |---|---|
@@ -66,7 +66,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| update_geo_price_list_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
 ## Grants

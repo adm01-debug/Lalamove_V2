@@ -263,7 +263,7 @@
    "servico": null,
    "entrada": "supabase/functions/dp-sync/index.ts",
    "arquivos": 1,
-   "linhas": 215,
+   "linhas": 255,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -291,7 +291,9 @@
     "contract.ts",
     "cors.ts",
     "describe.ts",
-    "httpTimeout.ts"
+    "httpTimeout.ts",
+    "schemas.ts",
+    "telemetry.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -304,7 +306,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/escalate-alerts/index.ts",
    "arquivos": 2,
-   "linhas": 160,
+   "linhas": 177,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -345,7 +347,7 @@
    "servico": "Motoristas",
    "entrada": "supabase/functions/evaluate-driver/index.ts",
    "arquivos": 4,
-   "linhas": 1055,
+   "linhas": 1071,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -434,7 +436,7 @@
    "servico": "Dados externos",
    "entrada": "supabase/functions/external-companies/index.ts",
    "arquivos": 1,
-   "linhas": 369,
+   "linhas": 400,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -473,7 +475,7 @@
    "servico": "Dados externos",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 1,
-   "linhas": 350,
+   "linhas": 380,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -514,7 +516,7 @@
    "servico": null,
    "entrada": "supabase/functions/geo-admin/index.ts",
    "arquivos": 2,
-   "linhas": 368,
+   "linhas": 380,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -628,7 +630,7 @@
    "servico": "Mapbox",
    "entrada": "supabase/functions/get-mapbox-token/index.ts",
    "arquivos": 2,
-   "linhas": 109,
+   "linhas": 125,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -727,7 +729,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
    "arquivos": 13,
-   "linhas": 3332,
+   "linhas": 3350,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -809,7 +811,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-gateway/index.ts",
    "arquivos": 2,
-   "linhas": 599,
+   "linhas": 616,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -853,7 +855,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-token-refresh/index.ts",
    "arquivos": 5,
-   "linhas": 849,
+   "linhas": 858,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -904,7 +906,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-uapi/index.ts",
    "arquivos": 7,
-   "linhas": 1696,
+   "linhas": 1718,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -964,7 +966,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-webhook/index.ts",
    "arquivos": 11,
-   "linhas": 2204,
+   "linhas": 2223,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1074,7 +1076,7 @@
    "servico": null,
    "entrada": "supabase/functions/login-guard/index.ts",
    "arquivos": 2,
-   "linhas": 130,
+   "linhas": 140,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1114,7 +1116,7 @@
    "servico": null,
    "entrada": "supabase/functions/mcp-query/index.ts",
    "arquivos": 1,
-   "linhas": 243,
+   "linhas": 282,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1154,7 +1156,7 @@
    "servico": null,
    "entrada": "supabase/functions/mfa-session-log/index.ts",
    "arquivos": 2,
-   "linhas": 94,
+   "linhas": 131,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1175,7 +1177,9 @@
    "hosts_externos": [],
    "usa_shared": [
     "contract.ts",
-    "describe.ts"
+    "describe.ts",
+    "schemas.ts",
+    "telemetry.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -1188,7 +1192,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/new-device-alert/index.ts",
    "arquivos": 3,
-   "linhas": 429,
+   "linhas": 441,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1237,7 +1241,7 @@
    "servico": null,
    "entrada": "supabase/functions/passkey-login/index.ts",
    "arquivos": 3,
-   "linhas": 690,
+   "linhas": 704,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1279,7 +1283,7 @@
    "servico": null,
    "entrada": "supabase/functions/passkey-register/index.ts",
    "arquivos": 2,
-   "linhas": 423,
+   "linhas": 437,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1360,7 +1364,7 @@
    "servico": "Lovable AI (custo por token)",
    "entrada": "supabase/functions/route-analyzer/index.ts",
    "arquivos": 2,
-   "linhas": 357,
+   "linhas": 370,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1407,7 +1411,7 @@
    "servico": null,
    "entrada": "supabase/functions/send-manual-message/index.ts",
    "arquivos": 1,
-   "linhas": 101,
+   "linhas": 122,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1448,7 +1452,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 9,
-   "linhas": 2515,
+   "linhas": 2539,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1488,6 +1492,7 @@
     "api.resend.com"
    ],
    "usa_shared": [
+    "auth.ts",
     "colaboradores-dp.ts",
     "contract.ts",
     "cors.ts",
@@ -1518,14 +1523,14 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 10
+   "testes": 11
   },
   {
    "nome": "simulate-driver-movement",
    "servico": "Motoristas",
    "entrada": "supabase/functions/simulate-driver-movement/index.ts",
    "arquivos": 2,
-   "linhas": 399,
+   "linhas": 423,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1570,7 +1575,7 @@
    "servico": null,
    "entrada": "supabase/functions/singu-sync/index.ts",
    "arquivos": 1,
-   "linhas": 302,
+   "linhas": 337,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1599,7 +1604,9 @@
     "contract.ts",
     "cors.ts",
     "describe.ts",
-    "httpTimeout.ts"
+    "httpTimeout.ts",
+    "schemas.ts",
+    "telemetry.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -1612,7 +1619,7 @@
    "servico": null,
    "entrada": "supabase/functions/sms-callback/index.ts",
    "arquivos": 3,
-   "linhas": 258,
+   "linhas": 288,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1635,6 +1642,7 @@
     "cors.ts",
     "logger.ts",
     "registry.ts",
+    "schemas.ts",
     "sms.ts"
    ],
    "chamada_pelo_front": [],
@@ -1648,7 +1656,7 @@
    "servico": null,
    "entrada": "supabase/functions/telemetry-csp-report/index.ts",
    "arquivos": 2,
-   "linhas": 157,
+   "linhas": 185,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1662,7 +1670,10 @@
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
-   "usa_shared": [],
+   "usa_shared": [
+    "contract.ts",
+    "schemas.ts"
+   ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
@@ -1674,7 +1685,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/test-notification/index.ts",
    "arquivos": 3,
-   "linhas": 537,
+   "linhas": 556,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1723,7 +1734,7 @@
    "servico": null,
    "entrada": "supabase/functions/web-vitals/index.ts",
    "arquivos": 2,
-   "linhas": 174,
+   "linhas": 199,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1760,7 +1771,7 @@
    "servico": null,
    "entrada": "supabase/functions/zapp-callback/index.ts",
    "arquivos": 5,
-   "linhas": 1500,
+   "linhas": 1540,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -1798,7 +1809,8 @@
     "inbound-event.ts",
     "inbound.ts",
     "logger.ts",
-    "phone.ts"
+    "phone.ts",
+    "schemas.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],

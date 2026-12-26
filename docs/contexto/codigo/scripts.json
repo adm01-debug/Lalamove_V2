@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 132,
+ "total": 133,
  "nota": "scripts soltos na raiz de scripts/ são legado de sessões antigas (alguns com segredo commitado) — ver AGENTS.md; automação nova vai em scripts/<nome>/ com README.",
  "scripts": [
   {
@@ -231,7 +231,7 @@
    "arquivo": "scripts/ci/check-edge-contracts.mjs",
    "pasta": "scripts/ci",
    "descricao": "Guarda (etapa 45): nenhuma Edge Function nova fica sem contrato. Regua: toda `supabase/functions/<nome>/index.ts` precisa",
-   "linhas": 171,
+   "linhas": 163,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -244,7 +244,7 @@
    "arquivo": "scripts/ci/check-edge-error-exposure.mjs",
    "pasta": "scripts/ci",
    "descricao": "Guarda: nenhuma Edge Function pode devolver detalhe interno (`error.message`, `error.stack`) ao cliente numa resposta 5xx.",
-   "linhas": 379,
+   "linhas": 395,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -461,6 +461,19 @@
    "pasta": "scripts/ci",
    "descricao": "* Etapa 19 do plano de mensageria: o contrato Zapp <-> Lalamove e UM documento",
    "linhas": 223,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/edge-error-envelope-ratchet.mjs",
+   "pasta": "scripts/ci",
+   "descricao": "Ratchet do envelope de erro das Edge Functions. O contrato unico de erro (_shared/contract.ts) manda toda falha sair como",
+   "linhas": 167,
    "env": [],
    "npm_scripts": [],
    "workflows": [

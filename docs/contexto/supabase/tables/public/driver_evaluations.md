@@ -50,6 +50,7 @@
 | driver_evaluations_incident_count_non_negative | CHECK | `CHECK (incident_count IS NULL OR incident_count >= 0)` |  |  | sim |
 | driver_evaluations_order_id_fkey | FOREIGN KEY | `FOREIGN KEY (order_id) REFERENCES lalamove_orders(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | driver_evaluations_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| driver_evaluations_risk_level_valid | CHECK | `CHECK (risk_level = ANY (ARRAY['LOW'::text, 'MEDIUM'::text, 'HIGH'::text, 'CRITICAL'::text]))` |  |  | sim |
 | driver_evaluations_risk_score_range | CHECK | `CHECK (risk_score >= 0::numeric AND risk_score <= 100::numeric)` |  |  | sim |
 | driver_evaluations_total_deliveries_non_negative | CHECK | `CHECK (total_deliveries IS NULL OR total_deliveries >= 0)` |  |  | sim |
 

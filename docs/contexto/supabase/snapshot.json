@@ -2373,6 +2373,71 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "contratos_produzidos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "versao",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "contratos_produzidos",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dono",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "contratos_produzidos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "chave_negocio",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "contratos_produzidos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "contratos_produzidos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -4483,6 +4548,58 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "motivo",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "evento_fila_motivos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "destino",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "evento_fila_motivos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quantidade",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "evento_fila_motivos",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mais_antiga",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "evento_fila_motivos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "destino",
         "nullable": true,
         "position": 1,
@@ -4674,6 +4791,97 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "evento_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "evento_inbox_erros",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "evento_inbox_erros",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "erro",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "evento_inbox_erros",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tentativas",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "evento_inbox_erros",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "primeiro_em",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "evento_inbox_erros",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_em",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "evento_inbox_erros",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resolvido_em",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "evento_inbox_erros",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "nextval('evento_publicacao_falha_id_seq'::regclass)",
         "generated": null,
         "identity": null,
@@ -4813,6 +5021,149 @@
         "position": 11,
         "schema": "public",
         "table": "evento_publicacao_falha",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "evento_rota_entrada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_teste_recebido_em",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "evento_rota_entrada",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "testes_recebidos",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "evento_rota_entrada",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "destino",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "evento_rota_saude",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "evento_rota_saude",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "situacao",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "evento_rota_saude",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_teste_em",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "evento_rota_saude",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_teste_status",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "evento_rota_saude",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_teste_entregue_em",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "evento_rota_saude",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_teste_erro",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "evento_rota_saude",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultima_entrega_real_em",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "evento_rota_saude",
         "type": "timestamp with time zone"
       },
       {
@@ -6920,6 +7271,32 @@
         "schema": "public",
         "table": "job_queue",
         "type": "uuid"
+      },
+      {
+        "comment": "Quando o job esgotou max_attempts e entrou na dead letter queue (status FAILED). NULL = falha comum.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dead_lettered_at",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "job_queue",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Ultimo erro que levou o job a esgotar as tentativas (motivo da entrada na DLQ).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dead_letter_reason",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "job_queue",
+        "type": "text"
       },
       {
         "comment": null,
@@ -15360,6 +15737,175 @@
       },
       {
         "comment": null,
+        "default": "nextval('ui_navigation_events_id_seq'::regclass)",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": "auth.uid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "session_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "event",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "from_path",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "to_path",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "via",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "variante",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "task_id",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "duration_ms",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "viewport",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "click_grid",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -17000,6 +17546,23 @@
       },
       {
         "columns": [
+          "channel"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (channel = ANY (ARRAY['in_app'::text, 'whatsapp'::text, 'email'::text, 'slack'::text, 'sms'::text, 'n8n'::text, 'zapp_grupo'::text, 'bitrix24'::text]))",
+        "name": "alert_configurations_channel_valid",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "alert_configurations",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "dedup_window_seconds"
         ],
         "deferrable": false,
@@ -17193,6 +17756,23 @@
       },
       {
         "columns": [
+          "channel"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (split_part(channel, ':'::text, 1) = ANY (ARRAY['whatsapp'::text, 'email'::text, 'slack'::text, 'sms'::text, 'zapp_grupo'::text, 'zapp_message'::text, 'n8n'::text, 'bitrix24'::text, 'none'::text]))",
+        "name": "alerts_sent_channel_valid",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "alerts_sent",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -17206,6 +17786,23 @@
         "schema": "public",
         "table": "alerts_sent",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'sent'::text, 'failed'::text]))",
+        "name": "alerts_sent_status_valid",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "alerts_sent",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -17525,6 +18122,57 @@
       },
       {
         "columns": [
+          "tipo"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (tipo)",
+        "name": "contratos_produzidos_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contratos_produzidos",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tipo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (tipo ~ '^[a-z0-9_]+(\\.[a-z0-9_]+)+$'::text)",
+        "name": "contratos_produzidos_tipo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contratos_produzidos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "versao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (versao >= 1)",
+        "name": "contratos_produzidos_versao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "contratos_produzidos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -17751,6 +18399,23 @@
         "schema": "public",
         "table": "driver_evaluations",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "risk_level"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (risk_level = ANY (ARRAY['LOW'::text, 'MEDIUM'::text, 'HIGH'::text, 'CRITICAL'::text]))",
+        "name": "driver_evaluations_risk_level_valid",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "driver_evaluations",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -18051,6 +18716,23 @@
       },
       {
         "columns": [
+          "risk_level"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (risk_level = ANY (ARRAY['LOW'::text, 'MEDIUM'::text, 'HIGH'::text, 'CRITICAL'::text]))",
+        "name": "drivers_risk_level_valid",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "drivers",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "risk_score"
         ],
         "deferrable": false,
@@ -18233,6 +18915,42 @@
         "ref_table": null,
         "schema": "public",
         "table": "evento_inbox",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "evento_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (evento_id) REFERENCES evento_inbox(evento_id) ON DELETE CASCADE",
+        "name": "evento_inbox_erros_evento_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "evento_id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "evento_inbox",
+        "schema": "public",
+        "table": "evento_inbox_erros",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "evento_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (evento_id)",
+        "name": "evento_inbox_erros_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "evento_inbox_erros",
         "type": "PRIMARY KEY",
         "validated": true
       },
@@ -19223,6 +19941,23 @@
         "deferrable": false,
         "definition": "CHECK (duration_minutes IS NULL OR duration_minutes >= 0)",
         "name": "lalamove_orders_duration_nonneg",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lalamove_orders",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "internal_status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (internal_status IS NULL OR (internal_status = ANY (ARRAY['PENDING'::text, 'MATCHED'::text, 'ON_GOING'::text, 'PICKED_UP'::text, 'COMPLETED'::text, 'CANCELLED'::text, 'REJECTED'::text, 'EXPIRED'::text, 'QUOTED'::text, 'ASSIGNING_DRIVER'::text, 'DELIVERING'::text])))",
+        "name": "lalamove_orders_internal_status_valid",
         "on_delete": null,
         "on_update": null,
         "ref_columns": [],
@@ -21124,6 +21859,23 @@
       },
       {
         "columns": [
+          "severity"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (severity = ANY (ARRAY['normal'::text, 'slow'::text, 'very_slow'::text, 'error'::text]))",
+        "name": "query_telemetry_severity_valid",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "query_telemetry",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -21313,6 +22065,23 @@
         "schema": "public",
         "table": "runtime_error_logs",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "severity"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (severity = ANY (ARRAY['warning'::text, 'error'::text, 'critical'::text]))",
+        "name": "runtime_error_logs_severity_valid",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "runtime_error_logs",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -22698,6 +23467,91 @@
       },
       {
         "columns": [
+          "click_grid"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (click_grid IS NULL OR click_grid ~ '^([0-9]|1[0-9]),([0-9]|1[0-9])$'::text)",
+        "name": "ui_navigation_events_click_grid_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "duration_ms"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (duration_ms IS NULL OR duration_ms >= 0)",
+        "name": "ui_navigation_events_duration_ms_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "event"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (event = ANY (ARRAY['route_change'::text, 'back_click'::text, 'browser_back'::text, 'overlay_open'::text, 'overlay_close'::text, 'wizard_step'::text, 'wizard_abandon'::text, 'guard_blocked'::text, 'dead_end'::text, 'rage_click'::text, 'task_start'::text, 'task_end'::text, 'click_grid'::text, 'fab_click'::text]))",
+        "name": "ui_navigation_events_event_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "ui_navigation_events_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "variante"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (variante IS NULL OR char_length(variante) <= 80)",
+        "name": "ui_navigation_events_variante_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -22988,7 +23842,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.prune_tracking_events_partitions(6);",
           "database": "postgres",
           "jobid": 2,
@@ -23038,7 +23892,7 @@
           "database": "postgres",
           "jobid": 25,
           "jobname": "geo-jobs-refresh",
-          "schedule": "1-59/5 * * * *",
+          "schedule": "* * * * *",
           "username": "postgres"
         },
         {
@@ -23051,7 +23905,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.notification_messages_scrub_bodies(90)",
           "database": "postgres",
           "jobid": 30,
@@ -23132,7 +23986,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.limpar_web_vitals_antigas()",
           "database": "postgres",
           "jobid": 56,
@@ -23159,7 +24013,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_old_observability_logs(30, 14);",
           "database": "postgres",
           "jobid": 66,
@@ -23177,21 +24031,12 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_old_jobs(30);",
           "database": "postgres",
           "jobid": 69,
           "jobname": "cleanup-old-job-queue",
           "schedule": "20 3 * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
-          "command": "SELECT public.limpar_desafios_de_passkey_vencidos();",
-          "database": "postgres",
-          "jobid": 70,
-          "jobname": "cleanup-webauthn-challenges-daily",
-          "schedule": "40 3 * * *",
           "username": "postgres"
         },
         {
@@ -23210,6 +24055,24 @@
           "jobid": 77,
           "jobname": "limpar_desafios_de_passkey_vencidos",
           "schedule": "40 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": false,
+          "command": "SELECT public.limpar_eventos_de_navegacao_antigos()",
+          "database": "postgres",
+          "jobid": 81,
+          "jobname": "ui-navigation-retencao",
+          "schedule": "40 4 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.navegacao_regressao()",
+          "database": "postgres",
+          "jobid": 82,
+          "jobname": "navegacao-alerta-regressao",
+          "schedule": "0 11 * * 1",
           "username": "postgres"
         }
       ]
@@ -23302,7 +24165,7 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_type text, p_payload jsonb, p_priority integer, p_max_attempts integer, p_dedup_key text, p_metadata jsonb",
+        "args": "p_type text, p_payload jsonb, p_priority integer, p_max_attempts integer, p_dedup_key text, p_metadata jsonb, p_run_at timestamp with time zone",
         "callers": {
           "code": [
             {
@@ -23358,6 +24221,14 @@
               "hits": 2
             },
             {
+              "file": "supabase/migrations/20261219104100_eta_refresh_a_cada_minuto.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261219121010_navegacao_alerta_regressao.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261221094000_cron_sync_lalamove_reconciliacao.sql",
               "hits": 2
             },
@@ -23378,7 +24249,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 18,
+          "code_total_files": 20,
           "cron": [],
           "db": [
             "public.enfileirar_sync_de_pedidos_ativos_antigos",
@@ -23386,6 +24257,7 @@
             "public.geo_budget_notify_if_needed",
             "public.geo_emit_event",
             "public.monitor_stale_active_orders",
+            "public.navegacao_regressao",
             "public.notify_lalamove_quota_low",
             "public.notify_webhook_security_event",
             "public.refresh_geo_jobs"
@@ -23393,12 +24265,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Enfileira job em job_queue. p_run_at (opcional) agenda para o futuro gravando next_retry_at; get_next_jobs so devolve o job quando next_retry_at <= now().",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "5d7ffdf02bdac11e",
+        "definition_sha": "6b4102d5651847fa",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -23948,13 +24820,18 @@
               "hits": 2
             },
             {
+              "file": "supabase/migrations/20261219121010_navegacao_alerta_regressao.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261228130000_fecha_rpc_credencial_uapi.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
+            "public.navegacao_regressao",
             "public.notify_lalamove_quota_low",
             "public.notify_webhook_security_event"
           ],
@@ -24178,12 +25055,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Remove jobs finalizados antigos. Job da DLQ (FAILED com dead_lettered_at) fica no minimo 180 dias para triagem.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9de809f783695bee",
+        "definition_sha": "10bac33b2d575700",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -24228,7 +25105,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1a50e4ce1fb0b9d0",
+        "definition_sha": "8bb192c8503d9a93",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -24441,6 +25318,14 @@
               "hits": 3
             },
             {
+              "file": "supabase/migrations/20261219094500_policies_mortas_e_leitura_com_mfa.sql",
+              "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20261226093000_policies_mortas_e_leitura_com_mfa.sql",
+              "hits": 7
+            },
+            {
               "file": "supabase/migrations/20270104000200_recupera_rpcs_aplicadas_sem_migration.sql",
               "hits": 3
             },
@@ -24457,7 +25342,7 @@
               "hits": 7
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.admin_assign_user_role",
@@ -24484,6 +25369,84 @@
         "returns": "boolean",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_days integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useCachedStats.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219094000_mvs_metricas_via_rpc_manager.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Painel de cache (/cache-monitoring): metricas diarias de entrega. So responde a manager/admin. Substitui a leitura direta de delivery_metrics_cache pelo front.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "5b9abc53b5d23d87",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "delivery_metrics_manager",
+        "owner": "postgres",
+        "returns": "TABLE(delivery_date date, total_orders bigint, completed_orders bigint, cancelled_orders bigint, in_progress_orders bigint, total_value numeric, avg_value numeric, cached_at timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_driver_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/evaluate-driver/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261218100000_contagem_de_incidentes_do_motorista.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Contagem de incidentes abertos e flag de severidade alta/critica por motorista. Existe porque contar linhas no cliente trunca em db-max-rows e subestima o risco.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "2eedb4202077051c",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "driver_incident_stats",
+        "owner": "postgres",
+        "returns": "TABLE(total bigint, has_critical boolean)",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -24658,26 +25621,30 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_type text, p_payload jsonb, p_priority integer, p_max_attempts integer",
+        "args": "p_type text, p_payload jsonb, p_priority integer, p_max_attempts integer, p_run_at timestamp with time zone, p_metadata jsonb",
         "callers": {
           "code": [
             {
               "file": "src/hooks/useJobQueue.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261224230000_enfileirar_job_reconcilia_agenda_e_metadata.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "Enfileira job em job_queue. 20270105091000: tipos de envio externo (webhook, notification, email, whatsapp, slack) exigem admin; priority e max_attempts limitados a 1..10. 20261221150000: tipos bitrix removidos.",
+        "comment": "Enfileira job em job_queue. 20270105091000: tipos de envio externo exigem admin; priority e max_attempts limitados a 1..10. p_run_at (opcional) agenda o job para o futuro (next_retry_at).",
         "config": [
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "c273692aa794debb",
+        "definition_sha": "f8119c502dcc65e5",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -24805,6 +25772,209 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261219140000_webhook_status_de_job.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.job_queue.trg_job_queue_webhook_status"
+          ],
+          "views": []
+        },
+        "comment": "DT-12 (item 719): entrega HTTP do desfecho de job. Destino = job_queue.metadata.webhook_url (admin ou service_role) ou alert_configurations.n8n_webhook_url do alerta OPERATOR_ATTENTION.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "2c154c9372ba1f84",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "entregar_webhook_status_job",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.evento_inbox.trg_evento_inbox_processar"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "07840b876f30da93",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "evento_inbox_ao_receber",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_evento_id uuid, p_processar text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.evento_inbox_ao_receber",
+            "public.eventos_receber",
+            "public.eventos_reprocessar_entrada"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "5e787986b04d0be4",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "evento_inbox_processar",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_token text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "5d4393eeafa68e9b",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_cron_valido",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_nome text, p_ativo boolean",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "bb47bb0650b38422",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_destino_ativar",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "81dcb015ba3a5e99",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_destino_salvar",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_evento_id uuid, p_destino text, p_ok boolean, p_erro text",
         "callers": {
           "code": [
@@ -24850,9 +26020,13 @@
             {
               "file": "supabase/migrations/20261220013000_barramento_kit_eventos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.eventos_republicar_sem_destino"
@@ -24865,7 +26039,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "e6e04763ed05cb15",
+        "definition_sha": "6c9d5e1aefc2a993",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -24874,22 +26048,26 @@
         "leakproof": false,
         "name": "eventos_publicar",
         "owner": "postgres",
-        "returns": "uuid",
+        "returns": "text",
         "schema": "public",
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
       {
-        "args": "p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
+        "args": "p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb, p_processar text",
         "callers": {
           "code": [
             {
               "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -24900,7 +26078,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "67ef5dd318d96e70",
+        "definition_sha": "b65aea80c20fc0b6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -24990,7 +26168,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "f7f7d854277e4e5e",
+        "definition_sha": "13faa87213404b52",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -25012,9 +26190,13 @@
             {
               "file": "supabase/migrations/20261220013000_barramento_kit_eventos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -25025,7 +26207,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "b5c81aa65f5ead09",
+        "definition_sha": "b665f3bc0bc4657f",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -25074,6 +26256,71 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_origem text, p_destino text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "3c37b60dcd74fa8a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_rota_testar",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_nome text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "4c821b677c3391c5",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_segredo_destino",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -26167,7 +27414,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 82,
+          "code_total_files": 91,
           "cron": [],
           "db": [
             "public.acknowledge_alert",
@@ -26177,16 +27424,26 @@
             "public.aprovar_motorista_da_fila",
             "public.can_run_db_diagnostics",
             "public.classificar_motorista_da_fila",
+            "public.delivery_metrics_manager",
             "public.driver_stats_manager",
             "public.enfileirar_job",
             "public.ensure_tracking_events_partition",
+            "public.entregar_webhook_status_job",
             "public.exigir_papel_de_aprovacao",
             "public.get_contract_v1_sunset_readiness",
             "public.get_cron_jobs_health",
             "public.get_http_cron_health",
             "public.get_user_permissions",
             "public.get_user_roles",
+            "public.hourly_metrics_manager",
             "public.listar_operadores_mensagem",
+            "public.navegacao_experimentos",
+            "public.navegacao_heatmap_cliques",
+            "public.navegacao_profundidade_largura",
+            "public.navegacao_rotas_sem_visita",
+            "public.navegacao_tarefas_resumo",
+            "public.navegacao_visao_geral",
+            "public.navegacao_wizard_funil",
             "public.refresh_cache_view",
             "public.rejeitar_motorista_da_fila",
             "public.retry_job",
@@ -26214,6 +27471,45 @@
         "name": "has_role",
         "owner": "postgres",
         "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_hours integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useCachedStats.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219094000_mvs_metricas_via_rpc_manager.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Painel de cache (/cache-monitoring): metricas horarias de entrega. So responde a manager/admin. Substitui a leitura direta de hourly_metrics_cache pelo front.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "bc4132046ed2fcea",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "hourly_metrics_manager",
+        "owner": "postgres",
+        "returns": "TABLE(hour timestamp with time zone, total_orders bigint, completed_orders bigint, avg_value numeric, total_value numeric, cached_at timestamp with time zone)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -26379,9 +27675,17 @@
             {
               "file": "supabase/migrations/20261212090000_fix_mfa_sessions_contrato.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219094500_policies_mortas_e_leitura_com_mfa.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261226093000_policies_mortas_e_leitura_com_mfa.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -26713,13 +28017,16 @@
               "hits": 3
             },
             {
+              "file": "supabase/migrations/20261217190002_agenda_limpeza_desafio_passkey_job_unico.sql",
+              "hits": 3
+            },
+            {
               "file": "supabase/migrations/20261217234500_agenda_limpeza_desafio_passkey.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
-            "70:cleanup-webauthn-challenges-daily",
             "77:limpar_desafios_de_passkey_vencidos"
           ],
           "db": [],
@@ -26739,6 +28046,43 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "limpar_desafios_de_passkey_vencidos",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261218191000_ui_navigation_events.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "81:ui-navigation-retencao"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Retencao de 90 dias dos eventos de navegacao (cron ui-navigation-retencao).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "623fb80bb97a005b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "limpar_eventos_de_navegacao_antigos",
         "owner": "postgres",
         "returns": "integer",
         "schema": "public",
@@ -27036,20 +28380,24 @@
             {
               "file": "supabase/migrations/20261122120200_job_queue_system.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219140000_webhook_status_de_job.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Registra falha do job: reenfileira com backoff exponencial ou, esgotando max_attempts, entra na DLQ (FAILED + dead_lettered_at/reason).",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "252eb2e201f02cd7",
+        "definition_sha": "c099ed16eed30c05",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -27310,6 +28658,325 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "_dias integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useNavegacaoExperimentos.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Etapas 178/179/180: numeros por braco dos experimentos de navegacao na janela de dias (1..90). Exige papel admin.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "29ee1627f8b61da5",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "navegacao_experimentos",
+        "owner": "postgres",
+        "returns": "TABLE(experimento text, variante text, usuarios bigint, sessoes bigint, cliques_no_voltar bigint, cliques_no_fab bigint, tarefas_concluidas bigint, voltar_do_navegador bigint, rage_clicks bigint, cliques_canto_inferior bigint, usuarios_com_fab bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_dias integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useNavegacaoHeatmapCliques.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Etapa 176: cliques amostrados (5%) por rota, bucket de viewport e celula da grade 20x20 na janela de dias (1..90). Exige papel admin.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "fbabacd396fed6ff",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "navegacao_heatmap_cliques",
+        "owner": "postgres",
+        "returns": "TABLE(rota text, viewport text, celula text, cliques bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_user_id uuid, _chave text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261218191000_ui_navigation_events.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.navegacao_experimentos"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Etapa 178: braco (0 ou 1) do usuario no experimento de chave informada. Espelho SQL de src/lib/experiment.ts.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "a39d06a1f285037a",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "navegacao_indice_experimento",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "_dias integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useNavegacaoProfundidadeLargura.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "KPI 6 (etapa 173): sessoes, rotas distintas e telas por sessao (media/p50/p90) por papel na janela de dias (1..90). Exige papel admin.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "21808520d0c02095",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "navegacao_profundidade_largura",
+        "owner": "postgres",
+        "returns": "TABLE(papel text, sessoes bigint, rotas_distintas bigint, profundidade_media double precision, profundidade_p50 double precision, profundidade_p90 double precision)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_semanas integer, _minimo_visitas integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261219121010_navegacao_alerta_regressao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "82:navegacao-alerta-regressao"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Etapa 181: cria alerta NAVIGATION_REGRESSION quando o Voltar do navegador sobe >20% ou quando uma rota ganha dead_end. Cron navegacao-alerta-regressao.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "c47c89914a847136",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "navegacao_regressao",
+        "owner": "postgres",
+        "returns": "TABLE(verificacao text, detalhe text, disparou boolean, alert_id uuid)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_rotas text[], _dias integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useNavegacaoRotasSemVisita.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "KPI 6 (etapa 173): das rotas recebidas, devolve as que nao tiveram route_change na janela de dias (1..90). Exige papel admin.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "caf8207687f2d738",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "navegacao_rotas_sem_visita",
+        "owner": "postgres",
+        "returns": "TABLE(rota text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_semanas integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useNavegacaoTarefas.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "p50/p90 por semana das 4 tarefas-chave (task_end.duration_ms). Exige papel admin.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "9d94e0cba22679a6",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "navegacao_tarefas_resumo",
+        "owner": "postgres",
+        "returns": "TABLE(task_id text, semana date, amostras bigint, p50 double precision, p90 double precision)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_horas integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useNavegacaoVisaoGeral.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Numeros da navegacao por rota na janela (1..2160 h). Exige papel admin. rota_nova = nunca visitada antes da janela.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "4b0d50116d2b9a54",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "navegacao_visao_geral",
+        "owner": "postgres",
+        "returns": "TABLE(to_path text, visitas bigint, voltar_app bigint, voltar_navegador bigint, becos_sem_saida bigint, cliques_de_frustracao bigint, ms_mediana_troca double precision, rota_nova boolean)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_horas integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useNavegacaoWizardFunil.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Funil do wizard de novo pedido por passo (wizard_step/wizard_abandon x task_end criar_pedido). Exige papel admin.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "28ecb51a0551e4a2",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "navegacao_wizard_funil",
+        "owner": "postgres",
+        "returns": "TABLE(passo text, iniciaram bigint, concluiram bigint, abandonaram bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_phone text",
@@ -28049,11 +29716,19 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20261219104100_eta_refresh_a_cada_minuto.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261223150000_recupera_perdas_das_6_migrations.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261228090000_revoke_execute_funcoes_internas_redefinidas.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [
             "25:geo-jobs-refresh"
           ],
@@ -28066,7 +29741,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "f54594ee337babe6",
+        "definition_sha": "474c8e737c385c3c",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -28076,6 +29751,78 @@
         "name": "refresh_geo_jobs",
         "owner": "postgres",
         "returns": "TABLE(eta_jobs integer, route_jobs integer)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261219140000_webhook_status_de_job.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.job_queue.trg_job_queue_alerta_status"
+          ],
+          "views": []
+        },
+        "comment": "DT-12 (item 719): cria/atualiza um alerta OPERATOR_ATTENTION por job que terminou em FAILED.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "adb072b8c9ddae7a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_alerta_status_job",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_eventos jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/navigationTelemetry.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Grava ate 50 eventos de navegacao para o usuario da sessao. Evento desconhecido e descartado.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "795ba3a17925619a",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_eventos_navegacao",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -28710,11 +30457,15 @@
               "hits": 3
             },
             {
+              "file": "supabase/migrations/20261219104500_triggers_updated_at_9_tabelas.sql",
+              "hits": 10
+            },
+            {
               "file": "supabase/migrations/20270104000400_recupera_policies_geo_blocks.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 17,
+          "code_total_files": 18,
           "cron": [],
           "db": [],
           "triggers": [
@@ -28727,12 +30478,21 @@
             "public.geo_blocks.update_geo_blocks_updated_at",
             "public.geo_budget.update_geo_budget_updated_at",
             "public.geo_defaults.update_geo_defaults_updated_at",
+            "public.geo_price_list.update_geo_price_list_updated_at",
             "public.geo_settings.update_geo_settings_updated_at",
+            "public.geo_usage.update_geo_usage_updated_at",
             "public.ip_whitelist.update_ip_whitelist_updated_at",
             "public.lalamove_orders.update_orders_updated_at",
             "public.lalamove_stop_proofs.trg_stop_proofs_updated_at",
+            "public.lalamove_uapi_sessions.update_lalamove_uapi_sessions_updated_at",
+            "public.lalamove_uapi_snapshot.update_lalamove_uapi_snapshot_updated_at",
+            "public.lalamove_webhook_config.update_lalamove_webhook_config_updated_at",
             "public.map_settings_overrides.update_map_settings_overrides_updated_at",
             "public.mcp_diagnostics_grants.trg_mcp_diagnostics_grants_updated_at",
+            "public.message_templates.update_message_templates_updated_at",
+            "public.messaging_settings.update_messaging_settings_updated_at",
+            "public.messaging_usage.update_messaging_usage_updated_at",
+            "public.notification_routes.update_notification_routes_updated_at",
             "public.region_cache.update_region_cache_updated_at",
             "public.report_presets.update_report_presets_updated_at",
             "public.risk_rules.update_risk_rules_updated_at",
@@ -29216,6 +30976,18 @@
           "grantee": "authenticated",
           "privileges": "USAGE, SELECT, UPDATE",
           "schema": "public",
+          "sequence": "ui_navigation_events_id_seq"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "ui_navigation_events_id_seq"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
           "sequence": "web_vitals_id_seq"
         },
         {
@@ -29395,6 +31167,12 @@
           "table": "contract_version_usage_monthly"
         },
         {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "contratos_produzidos"
+        },
+        {
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -29506,6 +31284,12 @@
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
+          "table": "evento_fila_motivos"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
           "table": "evento_fila_saude"
         },
         {
@@ -29518,7 +31302,25 @@
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
+          "table": "evento_inbox_erros"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
           "table": "evento_publicacao_falha"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "evento_rota_entrada"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "evento_rota_saude"
         },
         {
           "grantee": "authenticated",
@@ -30346,6 +32148,18 @@
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
+          "table": "ui_navigation_events"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "ui_navigation_events"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
           "table": "user_devices"
         },
         {
@@ -30953,13 +32767,13 @@
         "columns": [
           "created_at"
         ],
-        "definition": "CREATE INDEX idx_alerts_sent_failed_retry ON public.alerts_sent USING btree (created_at) WHERE (status = 'FAILED'::text)",
+        "definition": "CREATE INDEX idx_alerts_sent_failed_retry ON public.alerts_sent USING btree (created_at) WHERE (status = 'failed'::text)",
         "is_primary": false,
         "is_unique": false,
         "is_valid": true,
         "method": "btree",
         "name": "idx_alerts_sent_failed_retry",
-        "predicate": "(status = 'FAILED'::text)",
+        "predicate": "(status = 'failed'::text)",
         "schema": "public",
         "table": "alerts_sent"
       },
@@ -31460,6 +33274,20 @@
         "predicate": null,
         "schema": "public",
         "table": "contract_version_usage_monthly"
+      },
+      {
+        "columns": [
+          "tipo"
+        ],
+        "definition": "CREATE UNIQUE INDEX contratos_produzidos_pkey ON public.contratos_produzidos USING btree (tipo)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "contratos_produzidos_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "contratos_produzidos"
       },
       {
         "columns": [
@@ -32045,6 +33873,34 @@
       },
       {
         "columns": [
+          "ultimo_em"
+        ],
+        "definition": "CREATE INDEX evento_inbox_erros_abertos_idx ON public.evento_inbox_erros USING btree (ultimo_em DESC) WHERE (resolvido_em IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "evento_inbox_erros_abertos_idx",
+        "predicate": "(resolvido_em IS NULL)",
+        "schema": "public",
+        "table": "evento_inbox_erros"
+      },
+      {
+        "columns": [
+          "evento_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX evento_inbox_erros_pkey ON public.evento_inbox_erros USING btree (evento_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "evento_inbox_erros_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "evento_inbox_erros"
+      },
+      {
+        "columns": [
           "tipo",
           "id"
         ],
@@ -32525,6 +34381,20 @@
       },
       {
         "columns": [
+          "dead_lettered_at"
+        ],
+        "definition": "CREATE INDEX idx_job_queue_dead_letter ON public.job_queue USING btree (dead_lettered_at DESC) WHERE (dead_lettered_at IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_job_queue_dead_letter",
+        "predicate": "(dead_lettered_at IS NOT NULL)",
+        "schema": "public",
+        "table": "job_queue"
+      },
+      {
+        "columns": [
           "type",
           "status",
           "created_at"
@@ -32905,20 +34775,6 @@
         "method": "btree",
         "name": "idx_orders_pickup_place_id",
         "predicate": "(pickup_place_id IS NOT NULL)",
-        "schema": "public",
-        "table": "lalamove_orders"
-      },
-      {
-        "columns": [
-          "status"
-        ],
-        "definition": "CREATE INDEX idx_orders_status ON public.lalamove_orders USING btree (status)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_orders_status",
-        "predicate": null,
         "schema": "public",
         "table": "lalamove_orders"
       },
@@ -35359,6 +37215,49 @@
       },
       {
         "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_ui_navigation_events_created ON public.ui_navigation_events USING btree (created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ui_navigation_events_created",
+        "predicate": null,
+        "schema": "public",
+        "table": "ui_navigation_events"
+      },
+      {
+        "columns": [
+          "event",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_ui_navigation_events_event_created ON public.ui_navigation_events USING btree (event, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ui_navigation_events_event_created",
+        "predicate": null,
+        "schema": "public",
+        "table": "ui_navigation_events"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX ui_navigation_events_pkey ON public.ui_navigation_events USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ui_navigation_events_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "ui_navigation_events"
+      },
+      {
+        "columns": [
           "last_seen_at"
         ],
         "definition": "CREATE INDEX idx_user_devices_last_seen ON public.user_devices USING btree (last_seen_at DESC)",
@@ -35718,13 +37617,37 @@
       {
         "code": "view_security_definer",
         "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.evento_fila_motivos",
+        "severity": "ALTA"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
         "object": "public.evento_fila_saude",
+        "severity": "ALTA"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.evento_rota_entrada",
+        "severity": "ALTA"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.evento_rota_saude",
         "severity": "ALTA"
       },
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.bitrix24_legado_arquivado",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.contratos_produzidos",
         "severity": "MÉDIA"
       },
       {
@@ -35743,6 +37666,12 @@
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.evento_inbox",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.evento_inbox_erros",
         "severity": "MÉDIA"
       },
       {
@@ -35803,6 +37732,30 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.lalamove_uapi_write_queue.Operational roles can view uapi write queue",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ui_navigation_events.Navegacao: leitura para admin",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.user_roles.MFA admins can delete roles",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.user_roles.MFA admins can insert roles",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.user_roles.MFA admins can update roles",
         "severity": "BAIXA"
       },
       {
@@ -37144,6 +39097,11 @@
         "version": "20261217190001"
       },
       {
+        "name": null,
+        "statements": null,
+        "version": "20261217190002"
+      },
+      {
         "name": "cotacao_persistida",
         "statements": null,
         "version": "20261217200000"
@@ -37194,6 +39152,21 @@
         "version": "20261218090000"
       },
       {
+        "name": "contagem_de_incidentes_do_motorista",
+        "statements": null,
+        "version": "20261218100000"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261218191000"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261218203000"
+      },
+      {
         "name": "user_preferences",
         "statements": null,
         "version": "20261219090000"
@@ -37217,6 +39190,81 @@
         "name": "cron_web_vitals_retencao",
         "statements": null,
         "version": "20261219093100"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261219094000"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261219094500"
+      },
+      {
+        "name": "eta_refresh_a_cada_minuto",
+        "statements": null,
+        "version": "20261219104100"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261219104200"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261219104300"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261219104400"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261219104410"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261219104420"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261219104500"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261219120000"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261219120500"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261219121000"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261219121010"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261219140000"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261220000000"
       },
       {
         "name": "barramento_kit_eventos",
@@ -37284,9 +39332,19 @@
         "version": "20261222120000"
       },
       {
+        "name": null,
+        "statements": null,
+        "version": "20261222121500"
+      },
+      {
         "name": "messaging_alert_types",
         "statements": null,
         "version": "20261223120000"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261223150000"
       },
       {
         "name": "alert_operator_attention",
@@ -37299,9 +39357,31 @@
         "version": "20261224140000"
       },
       {
+        "name": "barramento_kit_eventos_0201",
+        "statements": null,
+        "version": "20261224190000"
+      },
+      {
+        "name": null,
+        "statements": null,
+        "version": "20261224230000"
+      },
+      {
+        "name": "policies_mortas_e_leitura_com_mfa",
+        "statements": 10,
+        "statements_sha": "b8df63943ec1e487",
+        "version": "20261226093000"
+      },
+      {
         "name": "alert_configurations_mensageria_operacional",
         "statements": null,
         "version": "20261226153100"
+      },
+      {
+        "name": "pausa_rotinas_de_expurgo",
+        "statements": 3,
+        "statements_sha": "1009e24048a0632b",
+        "version": "20261226210000"
       },
       {
         "name": "realtime_notification_messages",
@@ -39995,6 +42075,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "Navegacao: leitura para admin",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ui_navigation_events",
+        "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
         "cmd": "DELETE",
         "name": "Users can delete their devices",
         "permissive": "PERMISSIVE",
@@ -40123,7 +42215,7 @@
         ],
         "schema": "public",
         "table": "user_roles",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND is_aal2())",
+        "using": "(has_role(auth.uid(), 'admin'::app_role) AND current_aal2())",
         "with_check": null
       },
       {
@@ -40136,7 +42228,7 @@
         "schema": "public",
         "table": "user_roles",
         "using": null,
-        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND is_aal2())"
+        "with_check": "(has_role(auth.uid(), 'admin'::app_role) AND current_aal2())"
       },
       {
         "cmd": "UPDATE",
@@ -40147,8 +42239,8 @@
         ],
         "schema": "public",
         "table": "user_roles",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND is_aal2())",
-        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND is_aal2())"
+        "using": "(has_role(auth.uid(), 'admin'::app_role) AND current_aal2())",
+        "with_check": "(has_role(auth.uid(), 'admin'::app_role) AND current_aal2())"
       },
       {
         "cmd": "SELECT",
@@ -40663,6 +42755,15 @@
         "cycle": false,
         "data_type": "bigint",
         "increment": 1,
+        "name": "ui_navigation_events_id_seq",
+        "owned_by": "public.ui_navigation_events.id",
+        "schema": "public",
+        "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
         "name": "web_vitals_id_seq",
         "owned_by": "public.web_vitals.id",
         "schema": "public",
@@ -40899,6 +43000,21 @@
         "schema": "public"
       },
       {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "contratos_produzidos",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Historico de execucoes dos cron jobs do sistema com duracao e resultado.",
         "from_extension": false,
         "is_partition": false,
@@ -41039,6 +43155,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "evento_inbox",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "evento_inbox_erros",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -41244,7 +43375,7 @@
         "schema": "public"
       },
       {
-        "comment": "P-13: tabela de precos de referencia para geo-frete usada pelo motor de cotacao (geo_*).",
+        "comment": "Tabela de precos por provedor e SKU geo (colunas provider, sku, free_quota_month, unit_cost_per_1000). Usada pelo painel de custo de mapas e pelo orcamento geo.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -42084,6 +44215,21 @@
         "schema": "public"
       },
       {
+        "comment": "Eventos de navegacao do app (etapas 166/167). Escrita: RPC registrar_eventos_navegacao. Leitura: admin.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "ui_navigation_events",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Dispositivos registrados dos usuarios para deteccao de novo login.",
         "from_extension": false,
         "is_partition": false,
@@ -42279,6 +44425,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_evento_inbox_processar AFTER INSERT ON evento_inbox FOR EACH ROW EXECUTE FUNCTION evento_inbox_ao_receber()",
+        "events": "INSERT",
+        "function": "public.evento_inbox_ao_receber",
+        "level": "ROW",
+        "name": "trg_evento_inbox_processar",
+        "schema": "public",
+        "status": "enabled",
+        "table": "evento_inbox",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER update_feature_flags_updated_at BEFORE UPDATE ON feature_flags FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -42345,6 +44502,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER update_geo_price_list_updated_at BEFORE UPDATE ON geo_price_list FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "update_geo_price_list_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "geo_price_list",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_geo_settings_audit AFTER INSERT OR DELETE OR UPDATE ON geo_settings FOR EACH ROW EXECUTE FUNCTION geo_audit_config()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "public.geo_audit_config",
@@ -42367,6 +44535,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER update_geo_usage_updated_at BEFORE UPDATE ON geo_usage FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "update_geo_usage_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "geo_usage",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER update_ip_whitelist_updated_at BEFORE UPDATE ON ip_whitelist FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -42376,6 +44555,28 @@
         "status": "enabled",
         "table": "ip_whitelist",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_job_queue_alerta_status AFTER UPDATE OF status ON job_queue FOR EACH ROW WHEN (new.status = 'FAILED'::text AND old.status IS DISTINCT FROM new.status) EXECUTE FUNCTION registrar_alerta_status_job()",
+        "events": "UPDATE",
+        "function": "public.registrar_alerta_status_job",
+        "level": "ROW",
+        "name": "trg_job_queue_alerta_status",
+        "schema": "public",
+        "status": "enabled",
+        "table": "job_queue",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_job_queue_webhook_status AFTER UPDATE OF status ON job_queue FOR EACH ROW WHEN ((new.status = ANY (ARRAY['COMPLETED'::text, 'FAILED'::text])) AND old.status IS DISTINCT FROM new.status) EXECUTE FUNCTION entregar_webhook_status_job()",
+        "events": "UPDATE",
+        "function": "public.entregar_webhook_status_job",
+        "level": "ROW",
+        "name": "trg_job_queue_webhook_status",
+        "schema": "public",
+        "status": "enabled",
+        "table": "job_queue",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trigger_update_job_queue_updated_at BEFORE UPDATE ON job_queue FOR EACH ROW EXECUTE FUNCTION update_job_queue_updated_at()",
@@ -42466,6 +44667,39 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER update_lalamove_uapi_sessions_updated_at BEFORE UPDATE ON lalamove_uapi_sessions FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "update_lalamove_uapi_sessions_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "lalamove_uapi_sessions",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER update_lalamove_uapi_snapshot_updated_at BEFORE UPDATE ON lalamove_uapi_snapshot FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "update_lalamove_uapi_snapshot_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "lalamove_uapi_snapshot",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER update_lalamove_webhook_config_updated_at BEFORE UPDATE ON lalamove_webhook_config FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "update_lalamove_webhook_config_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "lalamove_webhook_config",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER update_map_settings_overrides_updated_at BEFORE UPDATE ON map_settings_overrides FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -42488,6 +44722,39 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER update_message_templates_updated_at BEFORE UPDATE ON message_templates FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "update_message_templates_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "message_templates",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER update_messaging_settings_updated_at BEFORE UPDATE ON messaging_settings FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "update_messaging_settings_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "messaging_settings",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER update_messaging_usage_updated_at BEFORE UPDATE ON messaging_usage FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "update_messaging_usage_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "messaging_usage",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER notification_messages_touch_trg BEFORE UPDATE ON notification_messages FOR EACH ROW EXECUTE FUNCTION notification_messages_touch()",
         "events": "UPDATE",
         "function": "public.notification_messages_touch",
@@ -42496,6 +44763,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "notification_messages",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER update_notification_routes_updated_at BEFORE UPDATE ON notification_routes FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "update_notification_routes_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "notification_routes",
         "timing": "BEFORE"
       },
       {
@@ -42749,7 +45027,8 @@
           "MESSAGING_FAILURE_RATE",
           "MESSAGING_CALLBACK_STUCK",
           "MESSAGING_CHANNEL_DOWN",
-          "OPERATOR_ATTENTION"
+          "OPERATOR_ATTENTION",
+          "NAVIGATION_REGRESSION"
         ]
       },
       {
@@ -42935,6 +45214,22 @@
       },
       {
         "comment": null,
+        "definition": " SELECT 'sem_destino'::text AS motivo,\n    NULL::text AS destino,\n    count(*) AS quantidade,\n    min(f.criado_em) AS mais_antiga\n   FROM evento_publicacao_falha f\n  WHERE f.motivo = 'sem_destino'::text AND f.republicado_em IS NULL\n  GROUP BY 'sem_destino'::text\nUNION ALL\n SELECT 'entrega_morta'::text AS motivo,\n    e.destino,\n    count(*) AS quantidade,\n    min(e.proxima_tentativa_em) AS mais_antiga\n   FROM outbox_entregas e\n  WHERE e.status = 'morto'::text\n  GROUP BY e.destino\nUNION ALL\n SELECT 'entrega_com_erro'::text AS motivo,\n    e.destino,\n    count(*) AS quantidade,\n    min(e.proxima_tentativa_em) AS mais_antiga\n   FROM outbox_entregas e\n  WHERE e.status = 'erro'::text\n  GROUP BY e.destino\nUNION ALL\n SELECT 'inbox_com_erro'::text AS motivo,\n    NULL::text AS destino,\n    count(*) AS quantidade,\n    min(x.primeiro_em) AS mais_antiga\n   FROM evento_inbox_erros x\n  WHERE x.resolvido_em IS NULL;",
+        "depends_on": [
+          "public.evento_inbox_erros",
+          "public.evento_publicacao_falha",
+          "public.outbox_entregas"
+        ],
+        "kind": "view",
+        "name": "evento_fila_motivos",
+        "options": null,
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": false
+      },
+      {
+        "comment": null,
         "definition": " SELECT d.nome AS destino,\n    d.ativo,\n    count(*) FILTER (WHERE e.status = 'pendente'::text) AS pendentes,\n    count(*) FILTER (WHERE (e.status = ANY (ARRAY['erro'::text, 'enviando'::text])) AND e.ultimo_erro IS NOT NULL) AS com_erro,\n    count(*) FILTER (WHERE e.status = 'morto'::text) AS mortos,\n    ( SELECT count(*) AS count\n           FROM evento_publicacao_falha f\n          WHERE f.motivo = 'sem_destino'::text AND f.republicado_em IS NULL) AS sem_destino,\n    COALESCE(round(EXTRACT(epoch FROM now() - min(o.ocorrido_em) FILTER (WHERE e.status = ANY (ARRAY['pendente'::text, 'erro'::text, 'enviando'::text]))) / 60.0, 2), 0::numeric) AS idade_minutos\n   FROM evento_destinos d\n     LEFT JOIN outbox_entregas e ON e.destino = d.nome\n     LEFT JOIN outbox o ON o.evento_id = e.evento_id\n  GROUP BY d.nome, d.ativo;",
         "depends_on": [
           "public.evento_destinos",
@@ -42944,6 +45239,36 @@
         ],
         "kind": "view",
         "name": "evento_fila_saude",
+        "options": null,
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": false
+      },
+      {
+        "comment": null,
+        "definition": " SELECT origem,\n    max(recebido_em) AS ultimo_teste_recebido_em,\n    count(*) AS testes_recebidos\n   FROM evento_inbox i\n  WHERE tipo = 'kit.rota.teste'::text\n  GROUP BY origem;",
+        "depends_on": [
+          "public.evento_inbox"
+        ],
+        "kind": "view",
+        "name": "evento_rota_entrada",
+        "options": null,
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": false
+      },
+      {
+        "comment": null,
+        "definition": " SELECT d.nome AS destino,\n    d.ativo,\n        CASE\n            WHEN NOT d.ativo THEN 'desligado'::text\n            WHEN t.status IS NULL THEN 'sem_teste'::text\n            WHEN t.status = 'entregue'::text THEN 'ok'::text\n            WHEN (t.status = ANY (ARRAY['pendente'::text, 'enviando'::text])) AND t.ultimo_erro IS NULL THEN 'aguardando'::text\n            ELSE 'falhando'::text\n        END AS situacao,\n    t.pedido_em AS ultimo_teste_em,\n    t.status AS ultimo_teste_status,\n    t.entregue_em AS ultimo_teste_entregue_em,\n    t.ultimo_erro AS ultimo_teste_erro,\n    r.ultima_entrega_real_em\n   FROM evento_destinos d\n     LEFT JOIN LATERAL ( SELECT o.ocorrido_em AS pedido_em,\n            e.status,\n            e.entregue_em,\n            e.ultimo_erro\n           FROM outbox_entregas e\n             JOIN outbox o ON o.evento_id = e.evento_id\n          WHERE e.destino = d.nome AND o.tipo = 'kit.rota.teste'::text\n          ORDER BY o.ocorrido_em DESC\n         LIMIT 1) t ON true\n     LEFT JOIN LATERAL ( SELECT max(e.entregue_em) AS ultima_entrega_real_em\n           FROM outbox_entregas e\n             JOIN outbox o ON o.evento_id = e.evento_id\n          WHERE e.destino = d.nome AND e.status = 'entregue'::text AND o.tipo <> 'kit.rota.teste'::text) r ON true;",
+        "depends_on": [
+          "public.evento_destinos",
+          "public.outbox",
+          "public.outbox_entregas"
+        ],
+        "kind": "view",
+        "name": "evento_rota_saude",
         "options": null,
         "owner": "postgres",
         "populated": null,

@@ -10,7 +10,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
-| usada por views | public.evento_fila_saude |
+| usada por views | public.evento_fila_saude, public.evento_rota_saude |
 
 
 ## Colunas

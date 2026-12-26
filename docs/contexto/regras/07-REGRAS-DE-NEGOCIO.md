@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ccb7903a8` · branch `main` · 2026-12-26 14:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d2ef9e0152` · branch `main` · 2026-12-26 15:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -959,7 +959,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `breached` | compara | `src/pages/SLODashboardPage.tsx` |
 | `status` | `completed` | compara | `src/components/ui/timeline-item.tsx` |
 | `status` | `degraded` | compara, escreve | `src/hooks/healthChecks.ts`<br>`src/lib/lalamove-config.ts`<br>`src/pages/SystemHealthPage.tsx`<br>`supabase/functions/check-external-api/classify.ts`<br>`supabase/functions/check-external-api/espelhos.ts`<br>… +1 |
-| `status` | `delivered` | compara, escreve | `src/hooks/useMessaging.ts`<br>`src/hooks/useMessagingMetrics.ts`<br>`src/hooks/useNotificationHistory.ts`<br>`supabase/functions/_shared/channels/sms.ts`<br>`supabase/functions/zapp-callback/ledger.ts` |
+| `status` | `delivered` | compara, escreve | `src/hooks/useMessaging.ts`<br>`src/hooks/useMessagingMetrics.ts`<br>`src/hooks/useNotificationHistory.ts`<br>`supabase/functions/_shared/channels/sms.ts`<br>`supabase/functions/_shared/contract.fixtures.ts`<br>… +1 |
 | `status` | `down` | compara, escreve | `src/hooks/healthChecks.ts`<br>`src/lib/lalamove-config.ts`<br>`src/pages/SystemHealthPage.tsx`<br>`supabase/functions/check-external-api/classify.ts`<br>`supabase/functions/check-external-api/espelhos.ts`<br>… +1 |
 | `status` | `duplicate` | compara | `supabase/functions/_shared/channels/zapp.ts` |
 | `status` | `entregue` | compara, escreve | `supabase/functions/_shared/channels/sms.ts`<br>`supabase/functions/_shared/contract.fixtures.ts` |
@@ -1086,7 +1086,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ID_COLUMNS | 'orderId', 'order_id', 'OrderID', 'ID', 'id', 'lalamove_id', 'Número do Pedido', 'Order Number', | `src/components/orders/csvImport.ts` |
 | CSV_MIME_TIPOS | 'text/csv', 'text/plain', 'application/vnd.ms-excel' | `src/components/orders/csvImport.ts` |
 | Step | form \| quoting \| quoted \| creating \| done | `src/components/orders/newOrder/tipos.ts` |
-| ContractName | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| passkey-register \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi \| geo-admin \| login-guard \| web-vitals \| sms-callback \| send-manual-message \| password-reset-request | `src/contracts/schemas.generated.ts` |
+| ContractName | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| passkey-register \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi \| geo-admin \| login-guard \| web-vitals \| sms-callback \| send-manual-message \| password-reset-request \| zapp-callback \| dp-sync \| singu-sync \| mfa-session-log \| telemetry-csp-report | `src/contracts/schemas.generated.ts` |
 | HealthStatus | ok \| degraded \| down \| unknown | `src/hooks/healthChecks.ts` |
 | ThemeMode | light \| dark \| auto \| scheduled | `src/hooks/themeSettings.ts` |
 | MotionPreference | auto \| on \| off | `src/hooks/useAccessibilitySettings.ts` |
@@ -1178,7 +1178,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | GEO_DELIVERY_STATUSES | ...STATUS_PICKED_UP, ...STATUS_GOING_TO_PICKUP | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | EstadoCircuito | fechado \| aberto \| meia_abertura | `supabase/functions/_shared/resilienciaIntegracao.ts` |
 | RiskLevel | LOW \| MEDIUM \| HIGH \| CRITICAL | `supabase/functions/_shared/risk.ts` |
-| ContractName | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| passkey-register \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi \| geo-admin \| login-guard \| web-vitals \| sms-callback \| send-manual-message \| password-reset-request | `supabase/functions/_shared/schemas.ts` |
+| ContractName | lalamove-webhook \| evaluate-driver \| send-notification \| new-device-alert \| passkey-login \| passkey-register \| route-analyzer \| check-external-api \| test-notification \| geo-gateway \| check-driver-alerts \| escalate-alerts \| external-companies \| external-db-bridge \| get-mapbox-token \| lalamove-gateway \| lalamove-token-refresh \| llm-wh \| mcp-query \| simulate-driver-movement \| job-worker \| lalamove-api \| lalamove-uapi \| geo-admin \| login-guard \| web-vitals \| sms-callback \| send-manual-message \| password-reset-request \| zapp-callback \| dp-sync \| singu-sync \| mfa-session-log \| telemetry-csp-report | `supabase/functions/_shared/schemas.ts` |
 | TEMPLATE_VARS | "pickup_contact_name", "delivery_contact_name", "driver_name", "driver_plate", "eta_min", "distance_m", "share_link", "order_ref", "pickup_address", "delivery_address", "static_map_url", "action_link", | `supabase/functions/_shared/template.ts` |
 | VehicleTypeEnum | MOTORCYCLE \| CAR \| VAN \| TRUCK | `supabase/functions/_shared/vehicleType.ts` |
 | DeliveryStatus | sent \| delivered \| failed \| unknown | `supabase/functions/_shared/channels/sms.ts` |
@@ -1282,6 +1282,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { time: z.string().optional().nullable(), }
   ```
+- **cspReportItem** (`src/contracts/schemas.generated.ts`, z.object):
+  ```ts
+  { type: z.string().trim().max(64).optional(), body: z.record(z.string(), z.unknown()).optional(), }
+  ```
 - **simulateReplayPoint** (`src/contracts/schemas.generated.ts`, z.object):
   ```ts
   { seq: z.number(), lat: z.number(), lng: z.number(), speed_kmh: z.number().optional(), heading: z.number().optional(), elapsed_s: z.number().optional(), }
@@ -1348,10 +1352,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   "action", [ // Corpo ignorado pelo handler (index.ts:678-680, :1146-1149) → passthrough, // mesma convenção de cronWorkerBody (schemas.ts:283-288). z.object({ action: z.literal("cities") }).passthrough(), z.object({ action: z.literal("sync") }).passthrough(), // POST /v3/quotations — o case NÃO valida forma: o comentário em // index.ts:682-684 delega a validação à Lalamove (422 com o campo exato). // serviceType/stops ficam opcionais para não transformar erro upstream em 422 local. z.object({ action: z.literal("quotation"), serviceType: z.string().min(1, "serviceType é obrigatório").optional(), language: z.string().optional(), scheduleAt: z.string().optional(), isRouteOptimized: z.boolean().optional(), specialRequests: z.array(z.string()).optional(), stops: z .array( z .object({ address: z …
   ```
   - Regras cruzadas (refine): “orderId e amount são obrigatórios”
-- **geoAdminV1** (`src/contracts/schemas.generated.ts`, z.discriminatedUnion):
-  ```ts
-  "action", [ z.object({ action: z.literal("rotate-mapbox-token"), note: z.string().trim().min(1).max(200).optional(), dry_run: z.boolean().optional(), }), z.object({ action: z.literal("revoke-mapbox-token"), token_id: z.string().regex(/^[0-9a-f]{24}$/i, "token_id deve ser um ObjectId de 24 hex"), }), ]
-  ```
 - **ipWhitelistFormSchema** (`src/lib/ipValidation.ts`, z.object, encadeia superRefine):
   ```ts
   { ip_address: z.string(), description: z.string().trim().min(1, 'Descri\u00e7\u00e3o obrigat\u00f3ria').max(255), cidr_range: z.string().optional(), }
@@ -1421,6 +1421,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { time: z.string().optional().nullable(), }
   ```
+- **cspReportItem** (`supabase/functions/_shared/schemas.ts`, z.object):
+  ```ts
+  { type: z.string().trim().max(64).optional(), body: z.record(z.unknown()).optional(), }
+  ```
 - **simulateReplayPoint** (`supabase/functions/_shared/schemas.ts`, z.object):
   ```ts
   { seq: z.number(), lat: z.number(), lng: z.number(), speed_kmh: z.number().optional(), heading: z.number().optional(), elapsed_s: z.number().optional(), }
@@ -1487,10 +1491,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   "action", [ // Corpo ignorado pelo handler (index.ts:678-680, :1146-1149) → passthrough, // mesma convenção de cronWorkerBody (schemas.ts:283-288). z.object({ action: z.literal("cities") }).passthrough(), z.object({ action: z.literal("sync") }).passthrough(), // POST /v3/quotations — o case NÃO valida forma: o comentário em // index.ts:682-684 delega a validação à Lalamove (422 com o campo exato). // serviceType/stops ficam opcionais para não transformar erro upstream em 422 local. z.object({ action: z.literal("quotation"), serviceType: z.string().min(1, "serviceType é obrigatório").optional(), language: z.string().optional(), scheduleAt: z.string().optional(), isRouteOptimized: z.boolean().optional(), specialRequests: z.array(z.string()).optional(), stops: z .array( z .object({ address: z …
   ```
   - Regras cruzadas (refine): “orderId e amount são obrigatórios”
-- **geoAdminV1** (`supabase/functions/_shared/schemas.ts`, z.discriminatedUnion):
-  ```ts
-  "action", [ z.object({ action: z.literal("rotate-mapbox-token"), note: z.string().trim().min(1).max(200).optional(), dry_run: z.boolean().optional(), }), z.object({ action: z.literal("revoke-mapbox-token"), token_id: z.string().regex(/^[0-9a-f]{24}$/i, "token_id deve ser um ObjectId de 24 hex"), }), ]
-  ```
 - **EnvelopeSchema** (`supabase/functions/_shared/promo-tarefas/eventos.ts`, z.object):
   ```ts
   { evento_id: z.string().regex(UUID), tipo: z.string().regex(TIPO), dados: z.unknown() .transform((v) => v ?? {}) .pipe(z.record(z.unknown())), ids: z.unknown() .transform((v) => v ?? {}) .pipe( z.record(z.string()).superRefine((ids, ctx) => { for (const chave of Object.keys(ids)) { if (!NOME_ID.test(chave)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: chave }); } }), ), ocorrido_em: z.unknown() .transform((v) => v ?? null) .pipe(z.union([z.null(), z.string().refine((s) => !Number.isNaN(Date.parse(s)))])), versao: z.unknown().transform((v) => (typeof v === 'number' ? v : 1)), origem: z.unknown().transform((v) => (typeof v === 'string' ? v : null)), correlacao_id: z.unknown().transform((v) => (typeof v === 'string' && v.trim() ? v.trim() : undefined)), }
@@ -2621,6 +2621,8 @@ _nenhum item encontrado_
 | fonte única de versões incompleta em ${TOOLCHAIN_PATH}: falta a versão de  | `scripts/ci/check-workflow-pins.mjs` |
 | fonte única de versões inválida em ${TOOLCHAIN_PATH}: precisa ser um objeto JSON | `scripts/ci/check-workflow-pins.mjs` |
 | );   entrada.shaEsperado = sha256(entrada.yaml);   const problemas = compararContrato(entrada);   assert.ok(problemas.some((p) => p.startsWith( | `scripts/ci/contrato-zapp.unit.mjs` |
+| Argumento desconhecido: ${arg} | `scripts/ci/edge-error-envelope-ratchet.mjs` |
+| Valor ausente para ${arg}. | `scripts/ci/edge-error-envelope-ratchet.mjs` |
 | comando nao encontrado no PATH: ${comando} | `scripts/ci/fila-merge.mjs` |
 | sem rede | `scripts/ci/fila-merge.unit.mjs` |
 | nao encontrei o import do zod no Deno em ${FONTE} — ajuste o gerador antes de seguir | `scripts/ci/gerar-esquemas-contrato.mjs` |
@@ -2892,9 +2894,7 @@ _nenhum item encontrado_
 | Autenticacao cancelada pelo usuario | `src/hooks/useWebAuthn.ts` |
 | Erro ao registrar passkey: ${error.message} | `src/hooks/useWebAuthn.ts` |
 | Erro ao remover passkey: ${error.message} | `src/hooks/useWebAuthn.ts` |
-| Erro ao renomear: ${error.message} | `src/hooks/useWebAuthn.ts` |
-| Erro na autenticacao: ${error.message} | `src/hooks/useWebAuthn.ts` |
-| … +245 linhas — lista completa em `context.json` | |
+| … +247 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2943,13 +2943,13 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
 | `admin` | `supabase/migrations/20261219140000_webhook_status_de_job.sql` |
 
-## K. Testes como especificação (4589 testes em 566 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4599 testes em 567 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `scripts/db-audit/check-migration-drift.test.mjs` | 76 | aceita migration com nome e SQL equivalentes no ledger · aceita registro legado sem name/statements, sem inventar evidencia · fixa arquivo legado por hash sem chamar seus bytes de conteudo historico · name-and-file-pinned falha para arquivo/nome alterado ou SQL recuperado no ledger … |
 | `supabase/functions/_shared/promo-tarefas/contrato.test.ts` | 75 | o registro tem os 64 contratos da espinha e dos acrescimos · cada contrato diz quem e o dono e para quem vai · tipo ou versao sem contrato registrado levanta erro (nunca passa calado) · pedido.criado com todos os ids e aprovado … |
-| `supabase/functions/_shared/contract.test.ts` | 69 | formato único de erro: estrutura consistente · [${name}] payload válido é aceito (v1) · [${name}] corpo vazio é aceito (contrato de corpo opcional) · [${name}] corpo que não é objeto retorna 422 no formato único … |
+| `supabase/functions/_shared/contract.test.ts` | 72 | formato único de erro: estrutura consistente · [${name}] payload válido é aceito (v1) · [${name}] corpo vazio é aceito (contrato de corpo opcional) · [${name}] corpo que não é objeto retorna 422 no formato único … |
 | `supabase/functions/_shared/channels/zapp.test.ts` | 47 | zapp: envia POST com Bearer, número só com dígitos e corpo JSON · zapp: omite instance quando ausente · zapp: destinatário vazio não chama a API · zapp: erro HTTP devolve status e trecho do corpo … |
 | `src/components/ui/__tests__/data-refresh-indicator.test.tsx` | 34 | DataRefreshIndicator · minimal: mostra tempo relativo quando nao ha erro nem refresh · minimal: mostra Erro quando error e informado · minimal: mostra Atualizando... durante refresh … |
 | `src/lib/lalamoveUapiPayload.test.ts` | 34 | uapiData · desembrulha o payload cru da UAPI · continua aceitando o envelope do proxy externo legado · devolve undefined quando a UAPI recusa a chamada … |
@@ -3140,6 +3140,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/rascunhoPedido.test.ts` | 8 | rascunho do novo pedido · grava e devolve o mesmo formulario e as coordenadas · descarta rascunho mais velho que o TTL · descarta rascunho de versao anterior do shape … |
 | `src/pages/__tests__/OrdersPage.estados.test.tsx` | 8 | OrdersPage — estados de carga (etapa 184) · mostra o esqueleto enquanto carrega · mostra  · mostra o estado vazio quando nao ha pedido … |
 | `supabase/functions/_shared/contract.integration.test.ts` | 8 | [I/O] todo contrato do registro tem caso missing e wrongType validos · [I/O][${c.fn}] campo ausente → 422 formato único · [I/O][${c.fn}] tipo incorreto → 422 no campo ${c.wrongTypeField} · [I/O][${c.fn}] compat: v1 e v2 rejeitam o inválido identicamente … |
+| `supabase/functions/_shared/cors.test.ts` | 8 | cors: primeira origem permitida recebe eco · cors: SEGUNDA origem permitida também recebe eco (antes quebrava) · cors: origem desconhecida não recebe header e não cai em * · cors: Vary: Origin entra mesmo quando a origem é recusada … |
 | `supabase/functions/_shared/resilienciaIntegracao.test.ts` | 8 | statusDeQueda: 5xx, 429 e rede contam; 4xx de cliente nao · circuito fecha com falhas isoladas e abre apos o limite · circuito aberto bloqueia chamadas ate o cooldown · meia-abertura com sucesso fecha; com falha reabre por outro cooldown … |
 | `supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts` | 8 | lerModoContrato: so aceita avisar e exigir; qualquer outra coisa e off · off: nada muda — corpo fora do contrato ainda entra (como antes da etapa) · avisar: entra, mas o defeito fica no log em vez de sumir · exigir: 422 com o motivo, e a caixa de entrada nao e tocada … |
 | `supabase/functions/lalamove-webhook/signatureAggregate.test.ts` | 8 | windowStart alinha a janela em multiplos exatos · previousWindowStart devolve a janela anterior · primeira recusa da janela cria a linha com count 1 · recusa seguinte incrementa a contagem da MESMA linha … |
@@ -3225,7 +3226,6 @@ _nenhum item encontrado_
 | `src/routes/__tests__/inventario-rotas.test.ts` | 6 | ux-020 — inventario de rotas x consumidores · o parser encontra as rotas reais (nao pode passar em vazio) · tem linha na config de rotas · tem titulo de cabecalho proprio e breadcrumb que termina nela … |
 | `src/routes/__tests__/rotaAtiva.test.ts` | 6 | rotaAtiva — regra unica de item de menu ativo · acende a rota exata e as filhas de URL · a raiz so acende na raiz · nao acende por prefixo de texto (o bug do startsWith) … |
 | `src/routes/__tests__/tituloDaPagina.test.ts` | 6 | tituloDaPagina — fonte unica em route-config (item 604) · nenhuma rota cai no titulo padrao Dashboard · alias /dashboard devolve o mesmo titulo e subtitulo da raiz · preserva os titulos proprios que o menu abrevia … |
-| `supabase/functions/_shared/cors.test.ts` | 6 | cors: primeira origem permitida recebe eco · cors: SEGUNDA origem permitida também recebe eco (antes quebrava) · cors: origem desconhecida não recebe header e não cai em * · cors: Vary: Origin entra mesmo quando a origem é recusada … |
 | `supabase/functions/_shared/lalamove/signature.test.ts` | 6 | [HMAC API] string canônica tem os 4 campos e o \\r\\n\\r\\n literal · [HMAC API] GET/DELETE vão com corpo vazio, mas o \\r\\n\\r\\n permanece · [HMAC API] corpo é serializado igual ao que vai no fio (sem espaço) · [HMAC API] assinatura bate com implementação de referência … |
 | `supabase/functions/evaluate-driver/fila.test.ts` | 6 | [F-9] revisao sem pedido vai para a fila (incidente nao se perde) · [F-9] bloqueio automatico tem precedencia sobre a fila manual · [F-9] aprovado sem pendencia nao cria nada · [F-9] prioridade: CRITICAL sobe para CRITICAL … |
 | `supabase/functions/evaluate-driver/risk.test.ts` | 6 | [risk 091] motorista limpo tem score zero e LOW · [risk 091] mais fatores de risco nunca baixam o score (divisor constante) · [risk 091] os pesos somam 1 e o score fica em 0-10 · [risk 091] criterio de bloqueio: acumulo de risco vira CRITICAL … |
@@ -3247,7 +3247,7 @@ _nenhum item encontrado_
 | `scripts/lib/service-worker-handlers.test.mjs` | 5 | item 80: SW nao mantem mais handler push nem a fila morta em Cache Storage · item 80: Background Sync acorda as abas abertas para o app drenar o IndexedDB · item 80: sync de outro tag nao acorda a aba · item 80: clique em notificacao local continua funcionando … |
 | `src/components/ErrorBoundary.rota.test.tsx` | 5 | Etapa 175 - ErrorBoundary por rota · mostra o cartao da rota, nao a tela cheia da app · sem scope mantem o fallback de tela cheia (boundary raiz) · a rota protegida por boundary volta a renderizar quando o erro e corrigido … |
 | `src/components/RouteLoadingGuard.test.tsx` | 5 | RouteLoadingGuard (item 483) · espera 10s antes de desistir e mostra Tentar de novo e Voltar para o pai · rota que nao carrega vira cartao de erro com Voltar para o pai · navegar so mudando a query nao expira o temporizador com a tela ja montada … |
-| … +266 linhas — lista completa em `context.json` | | |
+| … +267 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3754,6 +3754,7 @@ _nenhum item encontrado_
 | * Presente somente quando a versão usada está descontinuada. */ | `supabase/functions/_shared/contract.ts` |
 | Chamador sem permissao para a acao (403) e pedido malformado sem ser | `supabase/functions/_shared/contract.ts` |
 | validacao de schema (400). Os dois eram usados como literal/cast em | `supabase/functions/_shared/contract.ts` |
+| validacao de schema. Mantem o mapeamento num lugar so: sem isso cada edge | `supabase/functions/_shared/contract.ts` |
 | ── Resultado de validação (puro, testável) ────────────────────────────────── | `supabase/functions/_shared/contract.ts` |
 | Falhas de validação usam SEMPRE status 422 e o formato único de erro. | `supabase/functions/_shared/contract.ts` |
 | * Mesma validação de `parseJsonBody`, mas sobre um corpo JÁ LIDO. Usada pelos | `supabase/functions/_shared/contract.ts` |
@@ -3762,6 +3763,7 @@ _nenhum item encontrado_
 | enquanto nenhum sistema assina `corrida.status`, e o chamador nao deve | `supabase/functions/_shared/corridaEventos.ts` |
 | ficam em `rules`, para o schema nao virar uma copia da validacao. | `supabase/functions/_shared/describe.ts` |
 | * Publica de proposito: o corpo sao os schemas do payload, sem dado de negocio, | `supabase/functions/_shared/describe.ts` |
+| O codigo acompanha o status: era 401 carregando `code: "FORBIDDEN"` e texto | `supabase/functions/_shared/dispatcher.ts` |
 | O chamador deve tratar como falha do envio (devolver `success: false` ou | `supabase/functions/_shared/emailSender.ts` |
 | (`properties.coordinates.accuracy`) para o vocabulario de negocio `GeoPrecision`. | `supabase/functions/_shared/geo-precision.ts` |
 | * Mapeamento oficial Mapbox Geocoding v6 `accuracy` -> precisao de negocio. */ | `supabase/functions/_shared/geo-precision.ts` |
@@ -3782,6 +3784,4 @@ _nenhum item encontrado_
 | 1) o servidor emite o challenge (o cliente anonimo nao pode gravar em | `supabase/functions/_shared/schemas.ts` |
 | validação (ou derrubava a função em 500, quando `req.json()` falhava). O | `supabase/functions/_shared/schemas.ts` |
 | index.ts:104 usa Number(src.limit): string numérica é aceita e o clamp | `supabase/functions/_shared/schemas.ts` |
-| lido aqui. A validação roda sobre o texto já lido, sem reconsumir o stream. | `supabase/functions/_shared/schemas.ts` |
-| e deixa o job em loop PROCESSING→PENDING→PROCESSING para sempre. Toda regra de negócio | `supabase/functions/_shared/schemas.ts` |
-| … +267 linhas — lista completa em `context.json` | |
+| … +293 linhas — lista completa em `context.json` | |

@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "3ccb7903a86471e325a620897a7762ad3446201a",
+  "commit": "d2ef9e0152252c4b3e59c83103ac1a9a76ecc21a",
   "branch": "main",
-  "data_commit": "2026-12-26T11:12:05-03:00",
+  "data_commit": "2026-12-26T11:22:13-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "d2ef9e0",
+    "data": "2026-12-26",
+    "assunto": "chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)"
+   },
+   {
+    "sha": "0085983",
+    "data": "2026-12-26",
+    "assunto": "docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)"
+   },
+   {
+    "sha": "8a0d9c5",
+    "data": "2026-12-26",
+    "assunto": "feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)"
+   },
+   {
+    "sha": "a195e5d",
+    "data": "2026-12-26",
+    "assunto": "security(notification): exige papel operator+ para disparar notificacao (#1775)"
+   },
    {
     "sha": "3ccb790",
     "data": "2026-12-26",
@@ -111,45 +131,25 @@
     "sha": "d0e3e21",
     "data": "2026-12-25",
     "assunto": "chore(deps): bump @radix-ui/react-dialog from 1.3.4 to 1.3.6 (#1724)"
-   },
-   {
-    "sha": "7bc591c",
-    "data": "2026-12-25",
-    "assunto": "feat(cotacao): compara o preco da API v3 com o da UAPI no mesmo trecho (AI-4.7r) (#1753)"
-   },
-   {
-    "sha": "b00504b",
-    "data": "2026-12-25",
-    "assunto": "chore(deps): bump @radix-ui/react-separator from 1.1.15 to 1.2.4 (#1726)"
-   },
-   {
-    "sha": "5a2b764",
-    "data": "2026-12-25",
-    "assunto": "chore(deps): bump @tanstack/react-query from 5.108.4 to 5.108.9 (#1723)"
-   },
-   {
-    "sha": "a539a99",
-    "data": "2026-12-25",
-    "assunto": "chore(deps): bump mapbox-gl from 3.30.0 to 3.37.1 (#1730)"
    }
   ],
-  "arquivos_mudados_7d": 432,
+  "arquivos_mudados_7d": 470,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 200
+    "mudancas": 209
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 197
+    "mudancas": 196
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 178
+    "mudancas": 175
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 156
+    "mudancas": 154
    },
    {
     "pasta": "src/components/orders",
@@ -164,16 +164,16 @@
     "mudancas": 91
    },
    {
+    "pasta": "supabase/functions/lalamove-api",
+    "mudancas": 58
+   },
+   {
     "pasta": "src/components/dashboard",
     "mudancas": 56
    },
    {
-    "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 56
-   },
-   {
     "pasta": "supabase/functions/lalamove-webhook",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "pasta": "src/lib/__tests__",
@@ -184,22 +184,22 @@
     "mudancas": 41
    },
    {
+    "pasta": "supabase/functions/send-notification",
+    "mudancas": 37
+   },
+   {
     "pasta": "src/integrations/supabase",
     "mudancas": 36
    },
    {
     "pasta": "inventario/estado/rotas.json",
     "mudancas": 34
-   },
-   {
-    "pasta": "src/pages/__tests__",
-    "mudancas": 34
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 160
+    "mudancas": 157
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -219,11 +219,7 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "src/components/layout/AppLayout.tsx",
-    "mudancas": 13
+    "mudancas": 15
    },
    {
     "arquivo": "src/components/layout/MobileBottomNav.tsx",
@@ -234,7 +230,15 @@
     "mudancas": 13
    },
    {
+    "arquivo": "src/components/layout/AppLayout.tsx",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/components/layout/Header.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 12
    },
    {
@@ -250,14 +254,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/routes/route-config.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 9
    },
@@ -270,7 +266,23 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/routes/route-config.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/CRON_JOBS.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/contracts/schemas.generated.ts",
     "mudancas": 8
    },
    {
@@ -282,20 +294,8 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "arquivo": "supabase/functions/_shared/schemas.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/agentes/github-ci.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/contracts/schemas.generated.ts",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2371,
-  "arquivos_codigo": 1629,
-  "linhas_codigo": 236620,
+  "arquivos_total": 2376,
+  "arquivos_codigo": 1632,
+  "linhas_codigo": 238036,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -328,10 +328,10 @@
   "tabelas": 106,
   "migrations": 368,
   "cron_jobs": 39,
-  "testes": 669,
+  "testes": 671,
   "workflows": 11,
-  "scripts": 132,
-  "docs_md": 191
+  "scripts": 133,
+  "docs_md": 192
  },
  "por_pasta": {
   "e2e/a11y.e2e.ts": {
@@ -499,8 +499,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 83,
-   "linhas": 14343
+   "arquivos": 85,
+   "linhas": 14639
   },
   "scripts/contratos": {
    "arquivos": 2,
@@ -568,11 +568,11 @@
   },
   "src/contracts": {
    "arquivos": 3,
-   "linhas": 1338
+   "linhas": 1436
   },
   "src/hooks": {
    "arquivos": 236,
-   "linhas": 30866
+   "linhas": 30881
   },
   "src/i18n": {
    "arquivos": 2,
@@ -584,7 +584,7 @@
   },
   "src/lib": {
    "arquivos": 139,
-   "linhas": 11197
+   "linhas": 11192
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -615,8 +615,8 @@
    "linhas": 816
   },
   "supabase/functions": {
-   "arquivos": 359,
-   "linhas": 58690
+   "arquivos": 360,
+   "linhas": 59702
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -634,11 +634,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 2396
+   "linhas": 2414
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",
-   "linhas": 1887
+   "linhas": 1911
   },
   {
    "arquivo": "supabase/functions/job-worker/index.ts",
@@ -646,19 +646,19 @@
   },
   {
    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-   "linhas": 1350
-  },
-  {
-   "arquivo": "supabase/functions/lalamove-uapi/index.ts",
-   "linhas": 1277
+   "linhas": 1369
   },
   {
    "arquivo": "src/contracts/schemas.generated.ts",
-   "linhas": 1206
+   "linhas": 1304
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
-   "linhas": 1203
+   "linhas": 1301
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+   "linhas": 1299
   },
   {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
@@ -686,7 +686,7 @@
   },
   {
    "arquivo": "supabase/functions/evaluate-driver/index.ts",
-   "linhas": 697
+   "linhas": 713
   },
   {
    "arquivo": "scripts/ci/lint-ratchet.mjs",
@@ -713,12 +713,12 @@
    "linhas": 584
   },
   {
-   "arquivo": "src/pages/JobQueuePage.tsx",
-   "linhas": 565
+   "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
+   "linhas": 570
   },
   {
-   "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
-   "linhas": 561
+   "arquivo": "src/pages/JobQueuePage.tsx",
+   "linhas": 565
   },
   {
    "arquivo": "scripts/seed-database.ts",
@@ -735,7 +735,7 @@
  ],
  "qualidade": {
   "any": 159,
-  "console_log": 463,
+  "console_log": 468,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,

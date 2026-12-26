@@ -38,6 +38,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | query_telemetry_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| query_telemetry_severity_valid | CHECK | `CHECK (severity = ANY (ARRAY['normal'::text, 'slow'::text, 'very_slow'::text, 'error'::text]))` |  |  | sim |
 
 
 ## Índices

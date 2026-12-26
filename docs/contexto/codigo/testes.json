@@ -14,12 +14,12 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 669,
+ "total": 671,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
-  "edge (deno)": 174,
-  "guard (node --test)": 48,
+  "edge (deno)": 175,
+  "guard (node --test)": 49,
   "unit (vitest)": 386
  },
  "onde_ficam": [
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 177
+   "arquivos": 178
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "guards em scripts/",
-   "arquivos": 64
+   "arquivos": 65
   },
   {
    "padrao": "e2e/",
@@ -426,7 +426,7 @@
   {
    "arquivo": "scripts/ci/check-edge-contracts.unit.mjs",
    "tipo": "guard (node --test)",
-   "linhas": 138,
+   "linhas": 144,
    "testa": [
     "scripts/ci/check-edge-contracts.mjs"
    ],
@@ -435,11 +435,11 @@
   {
    "arquivo": "scripts/ci/check-edge-error-exposure.unit.mjs",
    "tipo": "guard (node --test)",
-   "linhas": 242,
+   "linhas": 267,
    "testa": [
     "scripts/ci/check-edge-error-exposure.mjs"
    ],
-   "casos": 22
+   "casos": 23
   },
   {
    "arquivo": "scripts/ci/check-env-example.unit.mjs",
@@ -591,6 +591,15 @@
     "scripts/ci/contrato-zapp.mjs"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "scripts/ci/edge-error-envelope-ratchet.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 90,
+   "testa": [
+    "scripts/ci/edge-error-envelope-ratchet.mjs"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "scripts/ci/fila-merge.unit.mjs",
@@ -4522,7 +4531,7 @@
   {
    "arquivo": "supabase/functions/_shared/contract.fixtures.ts",
    "tipo": "contrato (deno)",
-   "linhas": 249,
+   "linhas": 283,
    "testa": [
     "supabase/functions/_shared/schemas.ts"
    ],
@@ -4541,14 +4550,14 @@
   {
    "arquivo": "supabase/functions/_shared/contract.test.ts",
    "tipo": "contrato (deno)",
-   "linhas": 1099,
+   "linhas": 1157,
    "testa": [
     "scripts/contratos/gerar-fixtures.ts",
     "scripts/contratos/gerar-openapi.ts",
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/schemas.ts"
    ],
-   "casos": 70
+   "casos": 73
   },
   {
    "arquivo": "supabase/functions/_shared/corridaEventos.test.ts",
@@ -4569,16 +4578,16 @@
   {
    "arquivo": "supabase/functions/_shared/cors.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 54,
+   "linhas": 70,
    "testa": [
     "supabase/functions/_shared/cors.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/_shared/describe.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 116,
+   "linhas": 118,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/describe.ts",
@@ -4598,7 +4607,7 @@
   {
    "arquivo": "supabase/functions/_shared/dispatcher.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 89,
+   "linhas": 95,
    "testa": [
     "supabase/functions/_shared/dispatcher.ts"
    ],
@@ -5158,7 +5167,7 @@
   {
    "arquivo": "supabase/functions/external-db-bridge/index.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 472,
+   "linhas": 474,
    "testa": [],
    "casos": 26
   },
@@ -5392,7 +5401,7 @@
   {
    "arquivo": "supabase/functions/lalamove-api/cancel-apos-coleta-549.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 44,
+   "linhas": 49,
    "testa": [],
    "casos": 4
   },
@@ -5866,6 +5875,15 @@
    "casos": 11
   },
   {
+   "arquivo": "supabase/functions/send-notification/gate-papel.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 131,
+   "testa": [
+    "supabase/functions/_shared/auth.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/send-notification/ligacao-porta-zapp.test.ts",
    "tipo": "edge (deno)",
    "linhas": 37,
@@ -6092,6 +6110,7 @@
   "scripts/ci/check-workflow-pins.mjs": 1,
   "scripts/ci/commit-msg-lint.mjs": 1,
   "scripts/ci/contrato-zapp.mjs": 1,
+  "scripts/ci/edge-error-envelope-ratchet.mjs": 1,
   "scripts/ci/fila-merge.mjs": 1,
   "scripts/ci/gerar-matriz-edge-tabela.mjs": 1,
   "scripts/ci/github-settings-guard.mjs": 1,
@@ -6485,7 +6504,7 @@
   "src/utils/timeUtils.ts": 1,
   "src/utils/webVitals.ts": 1,
   "supabase/functions/_shared/alert-rule.ts": 1,
-  "supabase/functions/_shared/auth.ts": 1,
+  "supabase/functions/_shared/auth.ts": 2,
   "supabase/functions/_shared/callerId.ts": 1,
   "supabase/functions/_shared/channels/sms.ts": 3,
   "supabase/functions/_shared/channels/whatsapp-test.ts": 1,

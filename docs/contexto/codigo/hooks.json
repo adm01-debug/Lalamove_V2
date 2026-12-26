@@ -3697,7 +3697,7 @@
    "hooks_exportados": [
     "useTestNotification"
    ],
-   "linhas": 59,
+   "linhas": 69,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3932,7 +3932,7 @@
    "hooks_exportados": [
     "useWebAuthn"
    ],
-   "linhas": 331,
+   "linhas": 336,
    "dominio": "hooks",
    "tabelas": [
     "user_passkeys"

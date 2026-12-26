@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.eventos_republicar_sem_destino(p_tipo text DEF
 AS $function$
 declare
   r record;
-  v_id uuid;
+  v_id text;
   v_n int := 0;
 begin
   if p_limite is null or p_limite < 1 then
@@ -26,9 +26,10 @@ begin
        for update of f skip locked
   loop
     v_id := public.eventos_publicar(r.tipo, r.origem, r.dados, r.ids, r.chave_negocio, coalesce(r.versao, 1));
-    if v_id is not null then
+    -- 0.19.30: o retorno e texto; 'sem_destino_ativo' nao conta como republicado.
+    if v_id is not null and v_id <> 'sem_destino_ativo' then
       update public.evento_publicacao_falha
-         set republicado_em = now(), evento_id = v_id
+         set republicado_em = now(), evento_id = v_id::uuid
        where id = r.id;
       v_n := v_n + 1;
     end if;

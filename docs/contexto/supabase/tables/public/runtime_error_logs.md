@@ -46,6 +46,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | runtime_error_logs_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| runtime_error_logs_severity_valid | CHECK | `CHECK (severity = ANY (ARRAY['warning'::text, 'error'::text, 'critical'::text]))` |  |  | sim |
 
 
 ## Índices

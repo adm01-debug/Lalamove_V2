@@ -1,6 +1,6 @@
 # CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO
 
-> Gerado automaticamente por indice.py · 2026-12-26 15:02 UTC · HEAD `3ccb7903a8` · Não edite à mão.
+> Gerado automaticamente por indice.py · 2026-12-26 15:35 UTC · HEAD `d2ef9e0152` · Não edite à mão.
 
 Um sistema, três fontes de verdade, três produtores independentes. **Leia este arquivo e vá direto à fonte certa.** Cada fato tem um dono: se duas fontes discordarem, vale o dono.
 
@@ -8,9 +8,9 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 
 | Preciso de… | Fonte (dona do fato) | Onde ler | Estado |
 |---|---|---|---|
-| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 6 min atrás |
-| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | desatualizado · 80h atrás · ⚠️ desatualizado há 80h40 |
-| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 5 min atrás |
+| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 23 min atrás |
+| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | ok · 20 min atrás |
+| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 26 min atrás |
 
 ## Ordem de leitura antes de qualquer tarefa ou planejamento
 
@@ -71,6 +71,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/tables/public/contacts.md`
 - `docs/contexto/supabase/tables/public/contract_version_usage.md`
 - `docs/contexto/supabase/tables/public/contract_version_usage_monthly.md`
+- `docs/contexto/supabase/tables/public/contratos_produzidos.md`
 - `docs/contexto/supabase/tables/public/cron_job_logs.md`
 - `docs/contexto/supabase/tables/public/driver_approval_queue.md`
 - `docs/contexto/supabase/tables/public/driver_evaluations.md`
@@ -81,6 +82,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/tables/public/email_verifications.md`
 - `docs/contexto/supabase/tables/public/evento_destinos.md`
 - `docs/contexto/supabase/tables/public/evento_inbox.md`
+- `docs/contexto/supabase/tables/public/evento_inbox_erros.md`
 - `docs/contexto/supabase/tables/public/evento_publicacao_falha.md`
 - `docs/contexto/supabase/tables/public/ext_cargos.md`
 - `docs/contexto/supabase/tables/public/ext_colaboradores.md`
@@ -106,9 +108,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/tables/public/lalamove_priority_fee_history.md`
 - `docs/contexto/supabase/tables/public/lalamove_quotations.md`
 - `docs/contexto/supabase/tables/public/lalamove_rate_limits.md`
-- `docs/contexto/supabase/tables/public/lalamove_status_history.md`
-- `docs/contexto/supabase/tables/public/lalamove_stop_proofs.md`
-- … +54
+- … +57
 
 </details>
 
