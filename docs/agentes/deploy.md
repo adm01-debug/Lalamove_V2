@@ -9,7 +9,7 @@ Tudo abaixo foi lido em 2026-11-08 (HEAD `924454e`) pelo MCP `Vercel` e pelo MCP
 |---|---|
 | Projeto Vercel | `lalamove-v2` · `prj_RNi6mWRC2uXguu4HqiWhliR9Xhzv` |
 | Team | `promo-brindes-2027` · `team_MhzzrRgj5WOTw9VgJ1lmV9HD` |
-| Framework / Node / região | `vite` · **24.x** · `iad1` |
+| Framework / Node / região | `vite` · projeto em 24.x, mas o `engines` `>=22` do `package.json` prevalece (build de 26/12/2026: **26.x**) · `iad1` |
 | Domínios de produção | `lalamove-v2.vercel.app`, `lalamove-v2-juca1.vercel.app` e `lalamove-v2-git-main-juca1.vercel.app` — os três são alias do **mesmo** deploy de produção (`dpl_5Rh9kCvk2tPjqBsf46xt1c5fxuWx`) |
 | Proteção | `ssoProtection = all_except_custom_domains` (todo `*.vercel.app` pede login no Vercel) · sem password protection |
 | Origem dos deploys | Git (integração GitHub): `source: "git"` com `githubOrg/githubRepo = adm01-debug/Lalamove_V2`; environments `Preview` e `Production` existem no GitHub |
@@ -47,17 +47,16 @@ sessão também **bloqueia** `https://lalamove-v2*.vercel.app` e `https://lalamo
 (por id e por hostname), mas **o log de build e o histórico completo de deploys ficam `NÃO VERIFICADO`** —
 a causa exata do `npm install` falhando só sai no painel do Vercel ou por `npx vercel inspect <dpl> --logs`.
 Para confirmar **o que foi construido**, use `github_list_workflow_runs?branch=main` (o run do merge) e
-`github_get_run_failure_summary` quando vermelho; o `deploy` do `ci.yml` so imprime uma linha e **nao implanta
-nada**. Para confirmar **o que esta no ar**, painel do Vercel ou `npx vercel ls lalamove-v2` ? `get_deployment`
+`github_get_run_failure_summary` quando vermelho; o `ci.yml` **nao implanta nada**. Para confirmar **o que esta
+no ar**, painel do Vercel ou `npx vercel ls lalamove-v2` ? `get_deployment`
 por id/hostname esta fora do escopo do token.
 
 ## Lovable
 
 O repo nasceu na Lovable e ainda carrega a dependência (`lovable-tagger` em `vite.config.ts`,
 `@lovable.dev/cloud-auth-js` e `src/integrations/lovable/index.ts`, branches `lovable-sync-*` no remoto).
-`docs/DEPLOYMENT.md` descreve a produção como `https://lalamove-guardian.lovable.app` com auto-deploy e
-migrations aplicadas pela Lovable, e o job `deploy` do `.github/workflows/ci.yml` só imprime
-O doc antigo nunca foi retificado. **Hoje quem constroi o front e a Vercel a partir do GitHub**; a Lovable
+`docs/DEPLOYMENT.md` foi retificado em 2026-11-29: o auto-deploy pela Lovable não vale mais.
+**Hoje quem constroi o front e a Vercel a partir do GitHub**; a Lovable
 so aparece como dependencia de build (`lovable-tagger`) e no historico de branches. Antes de afirmar onde um
 merge sobe, confirme no painel do Vercel — nao repita o doc.
 
@@ -121,5 +120,4 @@ Estado atual: **19 env vars em `production`**, 17 delas criadas pela integraçã
    bloqueia deploy hoje é **cobrança**, não compilação: as PRs e a `main` reprovam em
    "Deployment was blocked" no time `promo-brindes-2027`. Sem isso resolvido, nenhum merge em `main`
    chega à produção — é ação no painel da Vercel, com o dono.
-4. Alinhar o Node do CI (22) com o do Vercel (24.x) e corrigir `docs/DEPLOYMENT.md`, que ainda aponta a
-   produção para a Lovable.
+4. Alinhar o Node do CI (22) com o do Vercel (o `engines` `>=22` leva o build ao major mais novo).

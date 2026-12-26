@@ -19,7 +19,7 @@ Ler quando precisar saber onde fica algo antes de buscar por texto.
 | Histórico | `CHANGELOG.md`, `docs/LALAMOVE_MASTER_ANALYSIS.md`, `docs/LALAMOVE_SCORECARD.md`, os `lalamove_*.md/html/docx/pdf` da raiz — contexto, **não** fonte de verdade |
 
 Nenhum dos docs listados acima é gerado por script; **são gerados**: `docs/contexto/**` (workflow `contexto.yml`, publica na branch `contexto`) e `inventario/estado/*.json` (workflow `inventario-estado-semanal.yml`) — editar esses à mão se perde na próxima execução. todos foram escritos à mão em sessões anteriores e **podem estar
-desatualizados** (o `docs/DEPLOYMENT.md`, por exemplo, ainda descreve só o deploy pela Lovable). Divergência
+desatualizados**. Divergência
 entre doc e código: o código ganha; corrija o doc no mesmo PR.
 
 ## Mapa rápido
@@ -47,7 +47,8 @@ entre doc e código: o código ganha; corrija o doc no mesmo PR.
 
 ## Comandos
 
-O repo usa **npm**: há `package-lock.json` e **não** há `bun.lock` — `npm ci` (é o que o CI roda).
+O repo usa **npm**: `package-lock.json` + `npm ci` (é o que o CI roda). Há também um `bun.lock` na raiz, que
+o CI não usa e que diverge do `package.json` — não instale com bun.
 
 - testes unitários só do que você tocou: `npx vitest run <caminho>` (`vitest.config.ts`: `jsdom`, setup em
   `src/test/setup.ts`, inclui `src/**/*.{test,spec}.{ts,tsx}`, piso de cobertura 44/37/39/46
