@@ -59,7 +59,8 @@ Os 18 cenários acima testam cálculo. Este arquivo testa **recusa**: assume um 
 simulado (`request.jwt.claim.sub`, que o stub de `auth.uid()` lê) e prova o que cada um
 pode e o que não pode em `active_tracking`, `tracking_events`, `alerts`, `alerts_sent`,
 `lalamove_orders`, `lalamove_stops`, `drivers`, `driver_approval_queue`,
-`driver_incidents` e `lalamove_status_history`.
+`driver_incidents`, `lalamove_status_history`, `user_roles`, `permissions` e
+`role_permissions`.
 
 Cobre:
 
@@ -70,7 +71,9 @@ Cobre:
 | 3 | `operator` lê rastreamento e insere alerta (permitido), mas **não** apaga alerta. |
 | 4 | `admin` apaga. |
 | 5 | `service_role` lê tudo (`BYPASSRLS`). |
-| 6 | Regressão: nenhuma das tabelas pode ter policy para `anon` — foi o bug de `20260828000001_seed_fix_rls.sql`, corrigido em `20261122150100_fix_public_rls_bypass.sql`. |
+| 6 | RBAC (`user_roles`, `permissions`, `role_permissions`): `anon`, sem papel, `operator`, `manager` e `admin` em aal1 não inserem, alteram nem apagam; cada um lê só o que o papel permite. |
+| 7 | `admin` com aal2 grava nas três tabelas de RBAC. |
+| 8 | Regressão: nenhuma das tabelas pode ter policy para `anon` — foi o bug de `20260828000001_seed_fix_rls.sql`, corrigido em `20261122150100_fix_public_rls_bypass.sql`. |
 
 As policies vêm **literais** das migrations (`05_policies_rls.sql`), inclusive os `DROP` das
 migrations de correção: sem eles, policies permissivas antigas sobreviveriam no harness e o
