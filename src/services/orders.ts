@@ -15,6 +15,10 @@ export interface OrdersResult {
   totalPages: number;
 }
 
+// Item 796: leitura de pedido vai para `orders_operator_view`, unica porta com
+// `customer_phone` liberado — na tabela o grant de coluna do operador nao inclui
+// mais o telefone. `drivers(...)` da view e embed pela FK `driver_id`, que a view
+// preserva. Escrita continua em `lalamove_orders`.
 const ORDERS_COLUNAS = `
   *,
   drivers:driver_id (
@@ -23,6 +27,8 @@ const ORDERS_COLUNAS = `
     lalamove_id
   )
 `;
+
+const ORDERS_FONTE_LEITURA = 'orders_operator_view';
 
 /** Guarda defensiva: o hook também é chamado de fora da página, e NaN/0/negativo gera intervalo inválido. */
 function normalizarPagina(page: number): number {
