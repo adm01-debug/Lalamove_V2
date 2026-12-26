@@ -3,6 +3,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { comRequestId, logger, requestIdAtual } from "../_shared/logger.ts";
 import { requestIdFrom } from "../_shared/request-id.ts";
 import {
+  buildErrorBody,
+  errorCodeForStatus,
   jsonResponse,
   errorResponse,
   parseJsonBody,
@@ -1359,7 +1361,10 @@ serve((req) => {
     }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
   } catch (error: unknown) {
     logger.error("Notification Internal Error:", error);
-    return jsonResponse({ error: "Internal server error" }, 500, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
+    // Falha sai no envelope unico do contrato (code/message/fields), igual ao
+    // 422 da validacao: antes este 500 saia como `{ error: "texto" }`.
+    const versao = resolveContractVersion(req);
+    return jsonResponse(buildErrorBody(errorCodeForStatus(500), "Internal server error", [], versao), 500, { ...corsFor(req), "Content-Type": "application/json" }, versao);
   }
   }).then((resposta) => {
     const headers = new Headers(resposta.headers);

@@ -16,6 +16,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import {
+  buildErrorBody,
+  ERROR_CODES,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -86,6 +88,15 @@ function json(payload: unknown, status = 200, req?: Request): Response {
   );
 }
 
+/** Erro no formato unico, com a versao que o chamador negociou. */
+function erro(
+  req: Request,
+  code: typeof ERROR_CODES[keyof typeof ERROR_CODES],
+  message: string,
+) {
+  return buildErrorBody(code, message, [], resolveContractVersion(req));
+}
+
 function isOperation(value: unknown): value is Operation {
   return typeof value === "string" &&
     (ALLOWED_OPERATIONS as readonly string[]).includes(value);
@@ -139,13 +150,21 @@ Deno.serve(async (req) => {
   }
 
   if (req.method !== "POST") {
-    return json({ error: "method_not_allowed" }, 405);
+    return json(
+      erro(req, ERROR_CODES.INVALID_REQUEST, "Use POST."),
+      405,
+      req,
+    );
   }
 
   // ── 1. Autenticação ──────────────────────────────────────────────────────
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) {
-    return json({ error: "unauthorized" }, 401);
+    return json(
+      erro(req, ERROR_CODES.UNAUTHORIZED, "Authorization Bearer ausente."),
+      401,
+      req,
+    );
   }
 
   const supabase = createClient(
@@ -160,7 +179,11 @@ Deno.serve(async (req) => {
   const { data: userData, error: userError } = await supabase.auth.getUser();
   const user = userData?.user;
   if (userError || !user) {
-    return json({ error: "unauthorized" }, 401);
+    return json(
+      erro(req, ERROR_CODES.UNAUTHORIZED, "Sessao invalida."),
+      401,
+      req,
+    );
   }
 
   // ── 2. Autorização: admin ou grant de diagnóstico ────────────────────────
@@ -172,12 +195,21 @@ Deno.serve(async (req) => {
   );
   if (roleError) {
     console.error("[mcp-query] permission check failed:", roleError.message);
-    return json({ error: "Falha ao verificar permissões" }, 500);
+    return json(
+      erro(req, ERROR_CODES.INTERNAL_ERROR, "Falha ao verificar permissoes."),
+      500,
+      req,
+    );
   }
   if (canRun !== true) {
     return json(
-      { error: "forbidden: requer papel admin ou concessão de diagnóstico" },
+      erro(
+        req,
+        ERROR_CODES.FORBIDDEN,
+        "Requer papel admin ou concessao de diagnostico.",
+      ),
       403,
+      req,
     );
   }
 
@@ -229,8 +261,15 @@ Deno.serve(async (req) => {
     });
 
   if (error) {
+    // Etapa 36: a mensagem do Postgres (relation, coluna, constraint) fica no log
+    // acima. E 500, nao 422: 422 e reservado a falha de validacao de payload
+    // (contract.ts), e aqui o payload passou — quem falhou foi a execucao.
     console.error(`[mcp-query] ${operation} falhou: ${error.message}`);
-    return json({ error: error.message, operation }, 422);
+    return json(
+      erro(req, ERROR_CODES.INTERNAL_ERROR, `Falha ao executar ${operation}.`),
+      500,
+      req,
+    );
   }
 
   return json({
@@ -238,5 +277,5 @@ Deno.serve(async (req) => {
     rows,
     count: rows.length,
     telemetry: { duration_ms: durationMs, severity },
-  });
+  }, 200, req);
 });

@@ -1,5 +1,7 @@
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import {
+  buildErrorBody,
+  ERROR_CODES,
   resolveContractVersion,
   jsonResponse,
   parseJsonBody,
@@ -83,7 +85,19 @@ serve(async (req) => {
     // qualquer usando as credenciais da empresa.
     const destino = await resolveDestino(supabase, alertType, channel, recipients);
     if (!destino.ok) {
-      return jsonResponse({ success: false, message: destino.message }, 403, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
+      // Envelope unico: sem a chave `error`, `parseEdgeError` no front devolve
+      // null e o operador le "non-2xx status code" em vez do motivo real.
+      return jsonResponse(
+        buildErrorBody(
+          ERROR_CODES.FORBIDDEN,
+          destino.message,
+          [],
+          resolveContractVersion(req),
+        ),
+        403,
+        { ...corsFor(req), "Content-Type": "application/json" },
+        resolveContractVersion(req),
+      );
     }
     const destinatarios = destino.recipients;
 
@@ -124,7 +138,12 @@ serve(async (req) => {
     console.error("[Test] Error:", error);
     // Etapa 36: o erro interno fica no console acima.
     return jsonResponse(
-      { success: false, message: "Falha ao enviar a notificação de teste" },
+      buildErrorBody(
+        ERROR_CODES.INTERNAL_ERROR,
+        "Falha ao enviar a notificação de teste",
+        [],
+        resolveContractVersion(req),
+      ),
       500,
       { ...corsFor(req), "Content-Type": "application/json" },
       resolveContractVersion(req),

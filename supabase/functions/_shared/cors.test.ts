@@ -43,6 +43,22 @@ Deno.test('cors: chamada servidor-a-servidor (sem Origin) não ecoa nada', () =>
   assertEquals(corsFor(reqCom())['Access-Control-Allow-Origin'], undefined);
 });
 
+Deno.test('cors: preflight aceita x-contract-version (senão o front não negocia versão)', () => {
+  const permitidos = corsFor(reqCom('https://app.exemplo.com'))['Access-Control-Allow-Headers']
+    .split(',')
+    .map((h) => h.trim());
+  assertEquals(permitidos.includes('x-contract-version'), true);
+});
+
+Deno.test('cors: expõe a versão negociada e os avisos de descontinuação ao front', () => {
+  const expostos = corsFor(reqCom('https://app.exemplo.com'))['Access-Control-Expose-Headers']
+    .split(',')
+    .map((h) => h.trim());
+  for (const h of ['x-contract-version', 'warning', 'sunset']) {
+    assertEquals(expostos.includes(h), true, `faltou expor ${h}`);
+  }
+});
+
 Deno.test('cors: sem ALLOWED_ORIGINS nada é emitido (fail-closed)', async () => {
   Deno.env.delete('ALLOWED_ORIGINS');
   const mod = await import('./cors.ts?semvar');
