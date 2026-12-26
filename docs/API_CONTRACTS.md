@@ -274,15 +274,29 @@ que a edge passar a interpretar o corpo como JSON.
 
 ### Envelope de erro: o que já está no formato único e o que não está
 
-A **entrada validada** é 34/34, mas o **envelope de saída** não: o formato único
-(`{error:{code,message,fields}, meta:{contractVersion,…}}`) vale hoje nas falhas de validação (422), nos
-erros de parse e nas respostas normalizadas em 25/12. Medição de 26/12 com
-`node scripts/ci/edge-error-envelope-ratchet.mjs`: **120 respostas de erro em 24 das 35 edges** ainda saem
-no formato antigo e plano (`{ error: "texto" }`), que o front só lê pelo fallback de `src/lib/edge-error.ts`.
+A **entrada validada** é 34/34. O **envelope de saída** ainda não: o formato único
+(`{error:{code,message,fields}, meta:{contractVersion,…}}`) vale nas falhas de validação (422), nos erros de
+parse, nas respostas normalizadas em 25/12 e nas 5 edges internas convertidas em 26/12. O que sobra sai no
+formato antigo e plano (`{ error: "texto" }`), que o front só lê pelo fallback de `src/lib/edge-error.ts`.
 
-Converter as 120 muda a forma da resposta de 24 endpoints — decisão do dono, porque quebra consumidor
-externo. Até lá o ratchet congela a dívida: a contagem **por edge** não pode crescer e nenhuma edge nova
-pode entrar na lista. Baseline em `scripts/ci/edge-error-envelope-baseline.json`; para travar uma melhoria,
+Medição com `node scripts/ci/edge-error-envelope-ratchet.mjs`:
+
+| Data | Fora do envelope | Edges |
+| --- | --- | --- |
+| 26/12 (medição inicial) | 120 | 24 de 35 |
+| 26/12 (depois das internas) | **88** | **19 de 35** |
+
+**Convertidas** (consumidas só pelo front — nenhum caller externo, e as citações em `supabase/migrations/`
+são comentário, não invocação): `geo-admin`, `get-mapbox-token`, `login-guard`, `passkey-login`,
+`passkey-register`. Cada uma ganhou um helper `erro(req, message, status)` que monta o envelope com
+`buildErrorBody` e tira o código de `errorCodeForStatus` (mapa único em `_shared/contract.ts`:
+401→UNAUTHORIZED, 403→FORBIDDEN, 422→VALIDATION_FAILED, 429→RATE_LIMITED, 5xx→INTERNAL_ERROR, demais
+4xx→INVALID_REQUEST). `contract.test.ts` tem um teste que falha se qualquer uma voltar ao formato plano.
+
+**As 88 que ficam** têm consumidor fora deste front (webhook da Lalamove, gateway, Zapp, SMS) ou são
+proxy de API externa: converter muda a forma da resposta para terceiros, então é **decisão do dono**. Até
+lá o ratchet congela a dívida: a contagem **por edge** não pode crescer e nenhuma edge nova pode entrar na
+lista. Baseline em `scripts/ci/edge-error-envelope-baseline.json`; para travar uma melhoria,
 `--update-baseline`. Roda no job `Guardas de qualidade`.
 
 ### Entrada mesclada: query + corpo (`lalamove-api`, `lalamove-uapi`)

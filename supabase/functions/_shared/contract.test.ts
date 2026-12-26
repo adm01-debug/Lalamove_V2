@@ -29,6 +29,7 @@ import {
   DEPRECATION_SCHEDULE,
   deprecationNotice,
   ERROR_CODES,
+  errorCodeForStatus,
   isDeprecated,
   jsonResponse,
   normalizeVersion,
@@ -1119,4 +1120,37 @@ Deno.test("toda edge que importa contractSchemaResponse expoe a rota de descober
     if (!/contractSchemaResponse\(\s*req/.test(fonte)) semRota.push(entrada.name);
   }
   assertEquals(semRota, []);
+});
+
+Deno.test("errorCodeForStatus mapeia cada status para o codigo do envelope", () => {
+  assertEquals(errorCodeForStatus(401), ERROR_CODES.UNAUTHORIZED);
+  assertEquals(errorCodeForStatus(403), ERROR_CODES.FORBIDDEN);
+  assertEquals(errorCodeForStatus(422), ERROR_CODES.VALIDATION_FAILED);
+  assertEquals(errorCodeForStatus(429), ERROR_CODES.RATE_LIMITED);
+  assertEquals(errorCodeForStatus(500), ERROR_CODES.INTERNAL_ERROR);
+  assertEquals(errorCodeForStatus(502), ERROR_CODES.INTERNAL_ERROR);
+  assertEquals(errorCodeForStatus(503), ERROR_CODES.INTERNAL_ERROR);
+  // Tudo o que sobra de 4xx (400, 404, 405, 409) e pedido malformado.
+  assertEquals(errorCodeForStatus(400), ERROR_CODES.INVALID_REQUEST);
+  assertEquals(errorCodeForStatus(404), ERROR_CODES.INVALID_REQUEST);
+  assertEquals(errorCodeForStatus(405), ERROR_CODES.INVALID_REQUEST);
+  assertEquals(errorCodeForStatus(409), ERROR_CODES.INVALID_REQUEST);
+});
+
+Deno.test("as edges internas ja nao respondem erro no formato plano", async () => {
+  // As 5 edges consumidas so pelo front (nenhum caller externo nem SQL):
+  // toda falha delas sai no envelope unico.
+  for (const edge of [
+    "geo-admin",
+    "get-mapbox-token",
+    "login-guard",
+    "passkey-login",
+    "passkey-register",
+  ]) {
+    const fonte = await Deno.readTextFile(
+      new URL(`../${edge}/index.ts`, import.meta.url),
+    );
+    const planas = fonte.match(/json\((?:req,\s*)?\{\s*error:/g) ?? [];
+    assertEquals(planas.length, 0, `${edge} voltou a responder { error: "texto" }`);
+  }
 });
