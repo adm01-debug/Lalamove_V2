@@ -4,7 +4,7 @@
 > `--check` falha se este arquivo divergir do bloco `# docs:` de cada workflow.
 > Para mudar o que está aqui, mude o bloco no YAML.
 
-**11 workflows.**
+**12 workflows.**
 
 | Workflow | Arquivo | Gatilho | O que prova | Quando falha | Quem é avisado | Custo/sem (min) | Falha (7 d) |
 |---|---|---|---|---|---|---|---|
@@ -18,6 +18,7 @@
 | Inventário do estado real (semanal) | [`inventario-estado-semanal.yml`](../../.github/workflows/inventario-estado-semanal.yml) | agendado (seg 09:37 UTC) e dispatch | inventario/estado (rotas, edges e, com token, banco) regerado do codigo e do banco oficial | o job fica vermelho e o inventario nao e atualizado | PR automation/inventario-estado com o inventario novo | — | — |
 | KPI do GitHub Actions (semanal) | [`kpi-actions.yml`](../../.github/workflows/kpi-actions.yml) | agendado (segunda 08:23 UTC) e dispatch manual | KPI de uso do GitHub Actions dos ultimos 7 dias (runs, cancelados, falhas, minutos e 5 jobs mais lentos) publicado no resumo e na issue rotativa [kpi-actions] | o job fica vermelho com o erro da API do GitHub; nenhum arquivo do repositorio e alterado | o dono, pelo run vermelho e pela issue [kpi-actions] atualizada | — | — |
 | Migrations pendentes (aviso no merge) | [`migrations-pendentes.yml`](../../.github/workflows/migrations-pendentes.yml) | push na main e execucao manual | compara supabase/migrations/ com o ledger de producao e lista o que nao foi aplicado | o nome da migration pendente aparece no resumo do run e no issue fixo; o job nao aplica DDL | o dono, pelo issue fixo e pela anotacao no run | — | — |
+| Replay das migrations | [`replay-migrations.yml`](../../.github/workflows/replay-migrations.yml) | pull request para main que toca supabase/migrations, scripts/db ou este workflow | a cadeia inteira de migrations remonta um Postgres 17 vazio (stubs do Supabase), com as quebras conhecidas listadas em scripts/db/replay-excecoes | o job fica vermelho e nomeia a migration; NAO e required check, entao nao bloqueia o merge sozinho | o autor do PR, pelo check vermelho | — | — |
 | Restore drill mensal | [`restore-drill.yml`](../../.github/workflows/restore-drill.yml) | agendado (dia 1 de cada mes, 05:47 UTC) e dispatch | o ultimo artefato backup-banco volta: restaura num Postgres descartavel e a contagem de linhas de cada tabela bate com a que o dump declara | o job fica vermelho, nomeando a tabela cuja contagem divergiu ou o erro de restore que nao e de ambiente | o resumo do run | — | — |
 
 ## Detalhe
@@ -91,6 +92,13 @@
 - **O que prova:** compara supabase/migrations/ com o ledger de producao e lista o que nao foi aplicado
 - **Quando falha:** o nome da migration pendente aparece no resumo do run e no issue fixo; o job nao aplica DDL
 - **Quem é avisado:** o dono, pelo issue fixo e pela anotacao no run
+
+### Replay das migrations (`replay-migrations.yml`)
+
+- **Gatilho:** pull request para main que toca supabase/migrations, scripts/db ou este workflow
+- **O que prova:** a cadeia inteira de migrations remonta um Postgres 17 vazio (stubs do Supabase), com as quebras conhecidas listadas em scripts/db/replay-excecoes
+- **Quando falha:** o job fica vermelho e nomeia a migration; NAO e required check, entao nao bloqueia o merge sozinho
+- **Quem é avisado:** o autor do PR, pelo check vermelho
 
 ### Restore drill mensal (`restore-drill.yml`)
 

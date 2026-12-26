@@ -1,0 +1,3 @@
+-- erro: selftest: entrega adiantada deveria gravar negativo
+-- motivo: reemissao de 20270109140000 (difere so no id do selftest), que roda
+-- depois. Aqui o trigger de 20270104000100 ainda nao existe. Pular nao perde nada.

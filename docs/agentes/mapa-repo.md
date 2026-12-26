@@ -61,9 +61,9 @@ O repo usa **npm**: há `package-lock.json` e **não** há `bun.lock` — `npm c
   supabase/functions/lalamove-webhook/security.test.ts`;
 - guards do padrão de agentes: `node scripts/ci/check-agents-md-integrity.mjs`,
   `node scripts/ci/commit-msg-lint.mjs <arquivo>` e `node --test scripts/ci/*.unit.mjs`;
-- banco local: `supabase start` + `supabase db reset` (aplica **todas** as migrations do zero, em
-  ordem de nome de arquivo — a contagem sai de `ls supabase/migrations/*.sql | wc -l`, nao de um numero
-  fixo neste doc).
+- banco local: `bash scripts/db/replay.sh` aplica **todas** as migrations do zero num Postgres descartável,
+  em ordem de nome de arquivo, com as quebras conhecidas em `scripts/db/replay-excecoes/` (o `supabase db
+  reset` puro deve parar na primeira delas, não testado com a CLI; ver `scripts/db/README.md`).
 
 **Hooks de git versionados em `.githooks/`** (`pre-commit` roda `scripts/ci/check-repo-secrets.mjs` e
 `scripts/pre-commit-secrets.sh`; `commit-msg` roda `scripts/ci/commit-msg-lint.mjs`). São ligados por
