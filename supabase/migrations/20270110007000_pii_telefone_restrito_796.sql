@@ -11,7 +11,10 @@
 -- devolve o numero para admin/manager e `***RESTRITO***` para os demais.
 
 -- 1) orders_operator_view completa 3 colunas de telefone que a view nao expunha.
-CREATE OR REPLACE VIEW public.orders_operator_view AS
+--    `security_invoker=true` e mantido de proposito: a view roda com os direitos de
+--    quem consulta, e sem isso ela viraria uma porta lateral ao grant de coluna
+--    fechado no passo 2. As views ja estavam assim em producao.
+CREATE OR REPLACE VIEW public.orders_operator_view WITH (security_invoker = true) AS
  SELECT id,
     lalamove_id,
     status,
