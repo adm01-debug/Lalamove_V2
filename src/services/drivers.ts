@@ -34,12 +34,12 @@ const DRIVERS_MAX_PAGES = 50;
 const DRIVERS_COLUNAS = `avg_delay_minutes,blacklist_reason,blacklisted,cancelled_deliveries,completed_deliveries,\
 created_at,external_rating,external_success_rate,external_total_deliveries,failed_deliveries,\
 failure_rate,first_seen_at,id,lalamove_id,last_active_at,last_delivery_at,last_evaluated_at,\
-last_reply_at,name,notes,phone,photo_url,preferred_channel,rating,risk_level,risk_reasons,\
+name,notes,phone,photo_url,rating,risk_level,risk_reasons,\
 risk_score,status,success_rate,total_deliveries,updated_at,vehicle_plate,vehicle_type,\
-whatsapp_checked_at,whatsapp_status,whitelisted`;
+whitelisted`;
 
 function consultaDrivers() {
-  return supabase.from('drivers').select(DRIVERS_COLUNAS);
+  return supabase.from('drivers_safe_view').select(DRIVERS_COLUNAS);
 }
 
 async function carregarPaginaDeDrivers(inicio: number) {
@@ -134,9 +134,9 @@ export async function fetchDriverById(id: string): Promise<DriverWithIncidents |
     .select(`avg_delay_minutes,blacklist_reason,blacklisted,cancelled_deliveries,completed_deliveries,\
 created_at,external_rating,external_success_rate,external_total_deliveries,failed_deliveries,\
 failure_rate,first_seen_at,id,lalamove_id,last_active_at,last_delivery_at,last_evaluated_at,\
-last_reply_at,name,notes,phone,photo_url,preferred_channel,rating,risk_level,risk_reasons,\
+name,notes,phone,photo_url,rating,risk_level,risk_reasons,\
 risk_score,status,success_rate,total_deliveries,updated_at,vehicle_plate,vehicle_type,\
-whatsapp_checked_at,whatsapp_status,whitelisted`)
+whitelisted`)
     .eq('id', id)
     .maybeSingle();
 
