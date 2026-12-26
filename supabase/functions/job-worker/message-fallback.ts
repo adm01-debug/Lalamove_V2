@@ -17,6 +17,7 @@ import {
 import { shouldFallback } from "../_shared/messaging/router.ts";
 import { smsFallbackText } from "../_shared/messaging/fallback.ts";
 import { smsChannelFromEnv, smsSegments } from "../_shared/channels/sms.ts";
+import { logger } from "../_shared/logger.ts";
 
 export interface FallbackClient extends ReadClient {
   // deno-lint-ignore no-explicit-any
@@ -192,18 +193,17 @@ export async function processMessageFallback(
   // uma vez so, entao nao e erro.
   if (insertError && insertError.code !== "23505") throw insertError;
 
-  try {
-    await supabase.rpc("record_messaging_usage", {
-      p_channel: "sms",
-      p_provider: settings.smsProvider,
-      p_messages: 1,
-      p_segments: segments,
-      p_cost_cents: 0,
-    });
-  } catch {
-    // Custo sem tabela de preco por segmento (etapa 129): registrar 0 e o
-    // mesmo comportamento do despacho normal.
-  }
+  // So registra: o SMS ja saiu, falhar o job o mandaria de novo.
+  // Custo sem tabela de preco por segmento (etapa 129): registrar 0 e o
+  // mesmo comportamento do despacho normal.
+  const { error: usageError } = await supabase.rpc("record_messaging_usage", {
+    p_channel: "sms",
+    p_provider: settings.smsProvider,
+    p_messages: 1,
+    p_segments: segments,
+    p_cost_cents: 0,
+  });
+  if (usageError) logger.error("[message_fallback] uso de SMS nao registrado:", usageError.message);
 
   return {
     status: "sent",

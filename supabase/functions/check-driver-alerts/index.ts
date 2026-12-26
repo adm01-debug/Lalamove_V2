@@ -408,7 +408,8 @@ serve(async (req) => {
 
     // Insert remaining new alerts (not handled individually above)
     if (alertsToCreate.length > 0) {
-      await supabase.from('alerts').insert(alertsToCreate);
+      const { error: insertError } = await supabase.from('alerts').insert(alertsToCreate);
+      if (insertError) logger.error('[Guardian] Alertas nao gravados:', insertError.message);
     }
 
     // Etapas 129 e 141: teto de mensageria (80 %/100 %), taxa de falha, mensagem
