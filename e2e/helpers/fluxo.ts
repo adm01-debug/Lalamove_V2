@@ -97,6 +97,17 @@ async function instalarFixtures(
   await page.route(/\/rest\/v1\/rpc\/get_user_permissions/, (rota) =>
     rota.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
+  // RPCs de agregados sao POST: respondidas como "funcao ausente", a tela calcula
+  // a partir das tabelas das fixtures.
+  await page.route(
+    /\/rest\/v1\/rpc\/(get_metricas_de_entrega|get_entregas_por_motorista|get_mapa_de_calor_de_entregas)(\?|$)/,
+    (rota) =>
+      rota.fulfill({
+        status: 404,
+        contentType: 'application/json',
+        body: JSON.stringify({ code: 'PGRST202', message: 'Funcao ausente' }),
+      }),
+  );
   // Sem papel o ProtectedRoute cai em /unauthorized: a fixture precisa conceder
   // o papel que a rota exige (admin passa em todas as rotas do app).
   await page.route(/\/rest\/v1\/user_roles(\?|$)/, (rota) =>

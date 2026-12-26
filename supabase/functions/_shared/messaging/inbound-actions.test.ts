@@ -40,6 +40,13 @@ Deno.test("etapa 112: pedido cancelado tambem fecha a correlacao", () => {
   assertEquals(plan.effects[0], { kind: "operator_badge", reason: "pedido_encerrado" });
 });
 
+Deno.test("etapa 112: pedido rejeitado ou expirado tambem fecha a correlacao", () => {
+  for (const orderStatus of ["REJECTED", "EXPIRED"]) {
+    const plan = planFor("cheguei", { ...FULL, orderStatus });
+    assertEquals(plan.effects, [{ kind: "operator_badge", reason: "pedido_encerrado" }], orderStatus);
+  }
+});
+
 Deno.test("etapa 112: pedido em andamento segue com os efeitos normais", () => {
   const plan = planFor("sim, confirmo o pedido", { ...FULL, orderStatus: "ON_GOING" });
   assertEquals(plan.effects[0], {

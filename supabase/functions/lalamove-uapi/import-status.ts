@@ -17,7 +17,9 @@ export const UAPI_STATUS_PARA_LOCAL: Record<number, string> = {
 /** Ordem de progressão do pedido; espelha ORDER_STATUS_RANK de src/types/lalamove.ts. */
 export const ORDEM_STATUS: Record<string, number> = {
   PENDING: 0,
+  QUOTED: 0,
   ASSIGNING_DRIVER: 0,
+  MATCHED: 0,
   ON_GOING: 1,
   PICKED_UP: 2,
   DELIVERING: 3,

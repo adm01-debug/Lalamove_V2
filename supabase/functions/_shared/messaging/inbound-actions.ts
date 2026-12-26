@@ -16,6 +16,7 @@
 
 import { classifyInboundMedia, type InboundResult } from "./inbound.ts";
 import { isM10Event } from "./inbound-event.ts";
+import { STATUS_FINISHED } from "../order-status-vocabulary.ts";
 
 /** O que o pedido precisa ter para cada efeito ser gravavel. */
 export interface InboundContext {
@@ -44,7 +45,7 @@ export interface InboundContext {
  * partir daqui, resposta dele nao carimba nada nem abre incidente: vai para o
  * operador, que e quem sabe se ainda ha algo a fazer.
  */
-const CLOSED_ORDER_STATUSES = ["COMPLETED", "CANCELLED", "CANCELED", "FAILED"];
+const CLOSED_ORDER_STATUSES: readonly string[] = [...STATUS_FINISHED, "CANCELED", "FAILED"];
 
 export type IncidentType =
   | "LATE_DELIVERY"

@@ -5,6 +5,7 @@ import { TZDate } from '@date-fns/tz';
 import { DashboardStats } from '@/types';
 import { onTimeRate as onTimeRateOf } from '@/lib/onTimeRate';
 import { qk } from '@/lib/queryKeys';
+import { STATUS_IN_PROGRESS } from '../../supabase/functions/_shared/order-status-vocabulary';
 
 export type { DashboardStats } from '@/types';
 
@@ -43,11 +44,11 @@ async function fetchDashboardStats(): Promise<DashboardStatsResult> {
       .gte('created_at', thirtyDaysAgo)
       .limit(5000),
 
-    // Active deliveries (ON_GOING or PICKED_UP)
+    // Active deliveries (com motorista)
     supabase
       .from('lalamove_orders')
       .select('id', { count: 'exact', head: true })
-      .in('status', ['ON_GOING', 'PICKED_UP']),
+      .in('status', [...STATUS_IN_PROGRESS]),
 
     // Completed today
     supabase

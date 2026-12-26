@@ -42,3 +42,8 @@ Deno.test("[bulk-import] CANCELLED gravado no banco é terminal", () => {
   assertEquals(statusPodeAvancar("CANCELLED", 1).avanca, false);
   assertEquals(statusPodeAvancar("CANCELLED", 2).avanca, false);
 });
+
+Deno.test("[bulk-import] MATCHED e QUOTED avançam para ON_GOING", () => {
+  assertEquals(statusPodeAvancar("MATCHED", 1), { avanca: true, status: "ON_GOING" });
+  assertEquals(statusPodeAvancar("QUOTED", 1), { avanca: true, status: "ON_GOING" });
+});

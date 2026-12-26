@@ -4,6 +4,10 @@ import type { OrderStatus } from '@/types';
 import { format, subDays, eachDayOfInterval, startOfDay, endOfDay } from 'date-fns';
 import { averageDeliveryMinutes } from '@/lib/deliveryDuration';
 import { localDayKey } from '@/lib/localDay';
+import {
+  STATUS_IN_PROGRESS,
+  STATUS_WAITING_DRIVER,
+} from '../../supabase/functions/_shared/order-status-vocabulary';
 
 interface DailyChartData {
   date: string;
@@ -91,9 +95,9 @@ async function fetchAnalyticsData(days: number): Promise<AnalyticsData> {
   const [totalOrders, totalCompleted, totalOngoing, totalCancelled, totalPending, prevTotalOrders, prevTotalCompleted] = await Promise.all([
     countOrders(startDate, endDate),
     countOrders(startDate, endDate, ['COMPLETED']),
-    countOrders(startDate, endDate, ['ON_GOING', 'PICKED_UP', 'MATCHED']),
+    countOrders(startDate, endDate, [...STATUS_IN_PROGRESS]),
     countOrders(startDate, endDate, ['CANCELLED', 'REJECTED']),
-    countOrders(startDate, endDate, ['PENDING']),
+    countOrders(startDate, endDate, [...STATUS_WAITING_DRIVER]),
     countOrders(prevStartDate, prevEndDate),
     countOrders(prevStartDate, prevEndDate, ['COMPLETED']),
   ]);
