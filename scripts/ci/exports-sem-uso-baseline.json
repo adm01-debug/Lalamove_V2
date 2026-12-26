@@ -1,0 +1,2662 @@
+[
+  {
+    "arquivo": "src/components/auth/PasswordStrengthIndicator.tsx",
+    "nome": "getStrengthLabel"
+  },
+  {
+    "arquivo": "src/components/dashboard/batchWhatsApp.ts",
+    "nome": "textoDaColeta"
+  },
+  {
+    "arquivo": "src/components/dashboard/ordersTable/OrdersTableDesktop.tsx",
+    "nome": "DesktopProps"
+  },
+  {
+    "arquivo": "src/components/drivers/AdvancedFilters.tsx",
+    "nome": "getActiveFilterCount"
+  },
+  {
+    "arquivo": "src/components/drivers/BulkActions.tsx",
+    "nome": "BulkActionsProps"
+  },
+  {
+    "arquivo": "src/components/ErrorBoundary.tsx",
+    "nome": "useErrorHandler"
+  },
+  {
+    "arquivo": "src/components/ErrorBoundary.tsx",
+    "nome": "withErrorBoundary"
+  },
+  {
+    "arquivo": "src/components/import/csvImportUtil.ts",
+    "nome": "IMPORT_MAX_BYTES"
+  },
+  {
+    "arquivo": "src/components/import/csvImportUtil.ts",
+    "nome": "IMPORT_MAX_ROWS"
+  },
+  {
+    "arquivo": "src/components/import/csvImportUtil.ts",
+    "nome": "LeituraCsv"
+  },
+  {
+    "arquivo": "src/components/layout/header/header-utils.ts",
+    "nome": "SeverityConfig"
+  },
+  {
+    "arquivo": "src/components/layout/IndicadorItemAtivo.tsx",
+    "nome": "CLASSES_ITEM_ATIVO"
+  },
+  {
+    "arquivo": "src/components/layout/PageHeader.tsx",
+    "nome": "PageHeaderProps"
+  },
+  {
+    "arquivo": "src/components/layout/preferencias-menu.ts",
+    "nome": "CHAVE_CATEGORIAS_ABERTAS"
+  },
+  {
+    "arquivo": "src/components/layout/preferencias-menu.ts",
+    "nome": "CHAVE_MENU_PREFERENCIA_TABLET"
+  },
+  {
+    "arquivo": "src/components/layout/preferencias-menu.ts",
+    "nome": "CHAVE_MENU_RECOLHIDO"
+  },
+  {
+    "arquivo": "src/components/layout/route-progresso.ts",
+    "nome": "ATRASO_BARRA_MS"
+  },
+  {
+    "arquivo": "src/components/layout/route-progresso.ts",
+    "nome": "EstadoProgresso"
+  },
+  {
+    "arquivo": "src/components/layout/route-skeleton-tipos.ts",
+    "nome": "TipoDeEsqueleto"
+  },
+  {
+    "arquivo": "src/components/layout/saida-protegida-contexto.ts",
+    "nome": "SaidaProtegida"
+  },
+  {
+    "arquivo": "src/components/layout/sidebar-config.ts",
+    "nome": "MenuCategory"
+  },
+  {
+    "arquivo": "src/components/layout/voltar-bloqueado-contexto.ts",
+    "nome": "ContextoVoltarBloqueado"
+  },
+  {
+    "arquivo": "src/components/map/GeoHeatmap.tsx",
+    "nome": "GeoHeatmapProps"
+  },
+  {
+    "arquivo": "src/components/map/googleLayers.ts",
+    "nome": "TRAIL_MAX_POINTS"
+  },
+  {
+    "arquivo": "src/components/map/hooks/useGoogleMapsLoader.ts",
+    "nome": "isGoogleMapsConfigured"
+  },
+  {
+    "arquivo": "src/components/map/hooks/useMapAlerts.ts",
+    "nome": "EtaIndicator"
+  },
+  {
+    "arquivo": "src/components/map/hooks/useMapAlerts.ts",
+    "nome": "EtaTrend"
+  },
+  {
+    "arquivo": "src/components/map/hooks/useTrackingData.ts",
+    "nome": "EVENT_BATCH_MS"
+  },
+  {
+    "arquivo": "src/components/map/mapHudAlertaCritico.ts",
+    "nome": "AlertaManualDoHud"
+  },
+  {
+    "arquivo": "src/components/map/mapHudAlertaCritico.ts",
+    "nome": "TIPO_ALERTA_MANUAL"
+  },
+  {
+    "arquivo": "src/components/map/mapLayers.ts",
+    "nome": "RiskZone"
+  },
+  {
+    "arquivo": "src/components/map/mapLayers.ts",
+    "nome": "setRiskZones"
+  },
+  {
+    "arquivo": "src/components/map/markerFactories.ts",
+    "nome": "ClusterInfo"
+  },
+  {
+    "arquivo": "src/components/map/markerFactories.ts",
+    "nome": "createDriverPopupHTML"
+  },
+  {
+    "arquivo": "src/components/map/OrderTrackingMap.tsx",
+    "nome": "OrderTrackingMapProps"
+  },
+  {
+    "arquivo": "src/components/notifications/quietHours.ts",
+    "nome": "QUIET_HOURS_KEY"
+  },
+  {
+    "arquivo": "src/components/notifications/typePreferences.ts",
+    "nome": "TYPE_PREFS_KEY"
+  },
+  {
+    "arquivo": "src/components/orders/csvImport.ts",
+    "nome": "ArquivoRejeitado"
+  },
+  {
+    "arquivo": "src/components/orders/csvImport.ts",
+    "nome": "CSV_MIME_TIPOS"
+  },
+  {
+    "arquivo": "src/components/orders/csvImport.ts",
+    "nome": "ExtractedIds"
+  },
+  {
+    "arquivo": "src/components/orders/csvImport.ts",
+    "nome": "ID_COLUMNS"
+  },
+  {
+    "arquivo": "src/components/orders/csvImport.ts",
+    "nome": "LinhaInvalida"
+  },
+  {
+    "arquivo": "src/components/orders/csvImport.ts",
+    "nome": "looksLikeLalamoveId"
+  },
+  {
+    "arquivo": "src/components/orders/newOrder/ConfirmacaoNoMapa.tsx",
+    "nome": "ConfirmacaoNoMapaProps"
+  },
+  {
+    "arquivo": "src/components/orders/newOrder/passos.ts",
+    "nome": "PassoDoPedido"
+  },
+  {
+    "arquivo": "src/components/orders/orderDetail/tipos.ts",
+    "nome": "StopProof"
+  },
+  {
+    "arquivo": "src/components/pwa/OfflineIndicator.tsx",
+    "nome": "ConnectionQuality"
+  },
+  {
+    "arquivo": "src/components/pwa/OfflineIndicator.tsx",
+    "nome": "ConnectionStatus"
+  },
+  {
+    "arquivo": "src/components/pwa/OfflineIndicator.tsx",
+    "nome": "OfflineStatusBadge"
+  },
+  {
+    "arquivo": "src/components/RouteLoadingGuard.tsx",
+    "nome": "TIMEOUT_CARREGAMENTO_MS"
+  },
+  {
+    "arquivo": "src/components/ui/accessible-card.tsx",
+    "nome": "AccessibleCard"
+  },
+  {
+    "arquivo": "src/components/ui/accessible-card.tsx",
+    "nome": "AccessibleCardList"
+  },
+  {
+    "arquivo": "src/components/ui/accessible-card.tsx",
+    "nome": "AccessibleCardListItem"
+  },
+  {
+    "arquivo": "src/components/ui/activity-timeline.tsx",
+    "nome": "CompactTimeline"
+  },
+  {
+    "arquivo": "src/components/ui/activity-timeline.tsx",
+    "nome": "HorizontalTimeline"
+  },
+  {
+    "arquivo": "src/components/ui/badge.tsx",
+    "nome": "BadgeProps"
+  },
+  {
+    "arquivo": "src/components/ui/breadcrumb-config.ts",
+    "nome": "PageQuickAction"
+  },
+  {
+    "arquivo": "src/components/ui/card.tsx",
+    "nome": "CardProps"
+  },
+  {
+    "arquivo": "src/components/ui/contextual-hints.tsx",
+    "nome": "FeatureSpotlight"
+  },
+  {
+    "arquivo": "src/components/ui/contextual-hints.tsx",
+    "nome": "InlineHint"
+  },
+  {
+    "arquivo": "src/components/ui/dialog.tsx",
+    "nome": "DialogClose"
+  },
+  {
+    "arquivo": "src/components/ui/drawer.tsx",
+    "nome": "DrawerClose"
+  },
+  {
+    "arquivo": "src/components/ui/drawer.tsx",
+    "nome": "DrawerDescription"
+  },
+  {
+    "arquivo": "src/components/ui/drawer.tsx",
+    "nome": "DrawerTrigger"
+  },
+  {
+    "arquivo": "src/components/ui/dropdown-menu.tsx",
+    "nome": "DropdownMenuGroup"
+  },
+  {
+    "arquivo": "src/components/ui/dropdown-menu.tsx",
+    "nome": "DropdownMenuPortal"
+  },
+  {
+    "arquivo": "src/components/ui/dropdown-menu.tsx",
+    "nome": "DropdownMenuRadioGroup"
+  },
+  {
+    "arquivo": "src/components/ui/dropdown-menu.tsx",
+    "nome": "DropdownMenuRadioItem"
+  },
+  {
+    "arquivo": "src/components/ui/dropdown-menu.tsx",
+    "nome": "DropdownMenuSub"
+  },
+  {
+    "arquivo": "src/components/ui/dropdown-menu.tsx",
+    "nome": "DropdownMenuSubContent"
+  },
+  {
+    "arquivo": "src/components/ui/dropdown-menu.tsx",
+    "nome": "DropdownMenuSubTrigger"
+  },
+  {
+    "arquivo": "src/components/ui/empty-state.tsx",
+    "nome": "EmptyStateAction"
+  },
+  {
+    "arquivo": "src/components/ui/empty-state.tsx",
+    "nome": "EmptyStateProps"
+  },
+  {
+    "arquivo": "src/components/ui/form-field.tsx",
+    "nome": "ControlProps"
+  },
+  {
+    "arquivo": "src/components/ui/form-field.tsx",
+    "nome": "FormFieldProps"
+  },
+  {
+    "arquivo": "src/components/ui/highlight-match.tsx",
+    "nome": "getMatchIndices"
+  },
+  {
+    "arquivo": "src/components/ui/highlight-match.tsx",
+    "nome": "HighlightMatch"
+  },
+  {
+    "arquivo": "src/components/ui/hover-preview.tsx",
+    "nome": "DriverPreview"
+  },
+  {
+    "arquivo": "src/components/ui/hover-preview.tsx",
+    "nome": "EntityPreview"
+  },
+  {
+    "arquivo": "src/components/ui/hover-preview.tsx",
+    "nome": "OrderPreview"
+  },
+  {
+    "arquivo": "src/components/ui/icon-button.tsx",
+    "nome": "IconButtonProps"
+  },
+  {
+    "arquivo": "src/components/ui/keyboard-shortcuts-help.tsx",
+    "nome": "useKeyboardShortcuts"
+  },
+  {
+    "arquivo": "src/components/ui/micro-interactions.tsx",
+    "nome": "AnimatedCounter"
+  },
+  {
+    "arquivo": "src/components/ui/micro-interactions.tsx",
+    "nome": "AnimatedPercentage"
+  },
+  {
+    "arquivo": "src/components/ui/micro-interactions.tsx",
+    "nome": "NumberTicker"
+  },
+  {
+    "arquivo": "src/components/ui/micro-interactions.tsx",
+    "nome": "RippleButton"
+  },
+  {
+    "arquivo": "src/components/ui/micro-interactions.tsx",
+    "nome": "Shimmer"
+  },
+  {
+    "arquivo": "src/components/ui/micro-interactions.tsx",
+    "nome": "SkeletonShimmer"
+  },
+  {
+    "arquivo": "src/components/ui/micro-interactions.tsx",
+    "nome": "StaggeredList"
+  },
+  {
+    "arquivo": "src/components/ui/micro-interactions.tsx",
+    "nome": "SuccessCheck"
+  },
+  {
+    "arquivo": "src/components/ui/micro-interactions.tsx",
+    "nome": "TypingText"
+  },
+  {
+    "arquivo": "src/components/ui/motion.tsx",
+    "nome": "MotionBadge"
+  },
+  {
+    "arquivo": "src/components/ui/motion.tsx",
+    "nome": "MotionButton"
+  },
+  {
+    "arquivo": "src/components/ui/motion.tsx",
+    "nome": "MotionCard"
+  },
+  {
+    "arquivo": "src/components/ui/motion.tsx",
+    "nome": "MotionContainer"
+  },
+  {
+    "arquivo": "src/components/ui/motion.tsx",
+    "nome": "MotionIcon"
+  },
+  {
+    "arquivo": "src/components/ui/motion.tsx",
+    "nome": "MotionItem"
+  },
+  {
+    "arquivo": "src/components/ui/motion.tsx",
+    "nome": "MotionList"
+  },
+  {
+    "arquivo": "src/components/ui/motion.tsx",
+    "nome": "MotionListItem"
+  },
+  {
+    "arquivo": "src/components/ui/motion.tsx",
+    "nome": "MotionOverlay"
+  },
+  {
+    "arquivo": "src/components/ui/motion.tsx",
+    "nome": "MotionPage"
+  },
+  {
+    "arquivo": "src/components/ui/motion.tsx",
+    "nome": "MotionPanel"
+  },
+  {
+    "arquivo": "src/components/ui/motion.tsx",
+    "nome": "MotionStat"
+  },
+  {
+    "arquivo": "src/components/ui/page-loader.tsx",
+    "nome": "InlineLoader"
+  },
+  {
+    "arquivo": "src/components/ui/popover.tsx",
+    "nome": "PopoverAnchor"
+  },
+  {
+    "arquivo": "src/components/ui/prediction-card.tsx",
+    "nome": "InsightCard"
+  },
+  {
+    "arquivo": "src/components/ui/pull-to-refresh.tsx",
+    "nome": "usePullToRefresh"
+  },
+  {
+    "arquivo": "src/components/ui/search-help-tooltip.tsx",
+    "nome": "SearchHelpBadges"
+  },
+  {
+    "arquivo": "src/components/ui/select.tsx",
+    "nome": "SelectGroup"
+  },
+  {
+    "arquivo": "src/components/ui/select.tsx",
+    "nome": "SelectLabel"
+  },
+  {
+    "arquivo": "src/components/ui/select.tsx",
+    "nome": "SelectSeparator"
+  },
+  {
+    "arquivo": "src/components/ui/sheet.tsx",
+    "nome": "SheetClose"
+  },
+  {
+    "arquivo": "src/components/ui/sparkline.tsx",
+    "nome": "TrendIndicator"
+  },
+  {
+    "arquivo": "src/components/ui/textarea.tsx",
+    "nome": "TextareaProps"
+  },
+  {
+    "arquivo": "src/components/ui/timeline-item.tsx",
+    "nome": "priorityStyles"
+  },
+  {
+    "arquivo": "src/components/ui/undo-toast.tsx",
+    "nome": "undoableToast"
+  },
+  {
+    "arquivo": "src/components/ui/undo-toast.tsx",
+    "nome": "useOptimisticList"
+  },
+  {
+    "arquivo": "src/components/ui/undo-toast.tsx",
+    "nome": "useOptimisticUpdate"
+  },
+  {
+    "arquivo": "src/hooks/advancedReports/fetchPerformance.ts",
+    "nome": "paraComparison"
+  },
+  {
+    "arquivo": "src/hooks/healthChecks.ts",
+    "nome": "esquecerSondas"
+  },
+  {
+    "arquivo": "src/hooks/marcacaoDeExperimento.ts",
+    "nome": "MarcacaoDeExperimento"
+  },
+  {
+    "arquivo": "src/hooks/navegacao.ts",
+    "nome": "HISTORICO_VAZIO"
+  },
+  {
+    "arquivo": "src/hooks/navegacao.ts",
+    "nome": "OVERLAY_VAZIO"
+  },
+  {
+    "arquivo": "src/hooks/rateLimitChart.ts",
+    "nome": "JANELA_HORAS"
+  },
+  {
+    "arquivo": "src/hooks/rateLimitChart.ts",
+    "nome": "RateLimitBucket"
+  },
+  {
+    "arquivo": "src/hooks/rateLimitChart.ts",
+    "nome": "requestsDaLinha"
+  },
+  {
+    "arquivo": "src/hooks/themeSettings.ts",
+    "nome": "LEGACY_THEME_KEY"
+  },
+  {
+    "arquivo": "src/hooks/themeSettings.ts",
+    "nome": "THEME_KEY"
+  },
+  {
+    "arquivo": "src/hooks/useAccessibility.tsx",
+    "nome": "useInputMethod"
+  },
+  {
+    "arquivo": "src/hooks/useAccessibilitySettings.ts",
+    "nome": "MotionPreference"
+  },
+  {
+    "arquivo": "src/hooks/useActiveAlerts.ts",
+    "nome": "useAlertById"
+  },
+  {
+    "arquivo": "src/hooks/useAlertSettings.ts",
+    "nome": "normalizeStoppedPair"
+  },
+  {
+    "arquivo": "src/hooks/useAlertsUrlState.ts",
+    "nome": "AlertsUrlState"
+  },
+  {
+    "arquivo": "src/hooks/useAnalyticsData.ts",
+    "nome": "analyticsChange"
+  },
+  {
+    "arquivo": "src/hooks/useAnalyticsData.ts",
+    "nome": "AnalyticsData"
+  },
+  {
+    "arquivo": "src/hooks/useAnalyticsData.ts",
+    "nome": "calcChangePercent"
+  },
+  {
+    "arquivo": "src/hooks/useAnalyticsData.ts",
+    "nome": "countDrivers"
+  },
+  {
+    "arquivo": "src/hooks/useAnalyticsData.ts",
+    "nome": "previousWindow"
+  },
+  {
+    "arquivo": "src/hooks/useAuthLogs.ts",
+    "nome": "AuthLog"
+  },
+  {
+    "arquivo": "src/hooks/useCachedStats.ts",
+    "nome": "DeliveryMetricsCached"
+  },
+  {
+    "arquivo": "src/hooks/useCachedStats.ts",
+    "nome": "DriverStatsCached"
+  },
+  {
+    "arquivo": "src/hooks/useCachedStats.ts",
+    "nome": "formatRating"
+  },
+  {
+    "arquivo": "src/hooks/useCachedStats.ts",
+    "nome": "HourlyMetricsCached"
+  },
+  {
+    "arquivo": "src/hooks/useCachedStats.ts",
+    "nome": "janelaDeDias"
+  },
+  {
+    "arquivo": "src/hooks/useCachedStats.ts",
+    "nome": "TopDriver"
+  },
+  {
+    "arquivo": "src/hooks/useCachedStats.ts",
+    "nome": "useDeliveryMetricsCache"
+  },
+  {
+    "arquivo": "src/hooks/useCachedStats.ts",
+    "nome": "useDriverStatsCache"
+  },
+  {
+    "arquivo": "src/hooks/useCachedStats.ts",
+    "nome": "useHourlyMetricsCache"
+  },
+  {
+    "arquivo": "src/hooks/useCachedStats.ts",
+    "nome": "useMetricsComparison"
+  },
+  {
+    "arquivo": "src/hooks/useCacheViews.ts",
+    "nome": "CacheRefreshLogEntry"
+  },
+  {
+    "arquivo": "src/hooks/useCacheViews.ts",
+    "nome": "formatLastRefresh"
+  },
+  {
+    "arquivo": "src/hooks/useCacheViews.ts",
+    "nome": "formatRefreshDuration"
+  },
+  {
+    "arquivo": "src/hooks/useCacheViews.ts",
+    "nome": "RefreshResult"
+  },
+  {
+    "arquivo": "src/hooks/useCacheViews.ts",
+    "nome": "toCacheViews"
+  },
+  {
+    "arquivo": "src/hooks/useCacheViews.ts",
+    "nome": "useCacheNeedsRefresh"
+  },
+  {
+    "arquivo": "src/hooks/useCommandPaletteSearch.ts",
+    "nome": "getFavorites"
+  },
+  {
+    "arquivo": "src/hooks/useCommandPaletteSearch.ts",
+    "nome": "QuickAction"
+  },
+  {
+    "arquivo": "src/hooks/useCommandPaletteSearch.ts",
+    "nome": "saveRecentSearch"
+  },
+  {
+    "arquivo": "src/hooks/useContextualHints.ts",
+    "nome": "pageHints"
+  },
+  {
+    "arquivo": "src/hooks/useContractV1SunsetReadiness.ts",
+    "nome": "ContractV1SunsetReadiness"
+  },
+  {
+    "arquivo": "src/hooks/useContractVersionUsage.ts",
+    "nome": "ContractUsageRow"
+  },
+  {
+    "arquivo": "src/hooks/useContractVersionUsage.ts",
+    "nome": "ContractUsageSummary"
+  },
+  {
+    "arquivo": "src/hooks/useContractVersionUsage.ts",
+    "nome": "ContractUsageTrend"
+  },
+  {
+    "arquivo": "src/hooks/useContractVersionUsage.ts",
+    "nome": "detectSustainedReversal"
+  },
+  {
+    "arquivo": "src/hooks/useContractVersionUsage.ts",
+    "nome": "detectTrend"
+  },
+  {
+    "arquivo": "src/hooks/useContractVersionUsageMonthly.ts",
+    "nome": "aggregateMonthly"
+  },
+  {
+    "arquivo": "src/hooks/useContractVersionUsageMonthly.ts",
+    "nome": "MonthlyUsageRow"
+  },
+  {
+    "arquivo": "src/hooks/useDashboardStats.ts",
+    "nome": "DashboardStatsResult"
+  },
+  {
+    "arquivo": "src/hooks/useDataRefresh.ts",
+    "nome": "DataRefreshOptions"
+  },
+  {
+    "arquivo": "src/hooks/useDataRefresh.ts",
+    "nome": "DataRefreshResult"
+  },
+  {
+    "arquivo": "src/hooks/useDataRefresh.ts",
+    "nome": "useDataRefresh"
+  },
+  {
+    "arquivo": "src/hooks/useDeliveryMetrics.ts",
+    "nome": "DeliveryMetrics"
+  },
+  {
+    "arquivo": "src/hooks/useDeliveryMetrics.ts",
+    "nome": "DeliveryTrend"
+  },
+  {
+    "arquivo": "src/hooks/useDeliveryMetrics.ts",
+    "nome": "DriverDeliveryStats"
+  },
+  {
+    "arquivo": "src/hooks/useDirtyTracker.ts",
+    "nome": "BloqueioDeSaida"
+  },
+  {
+    "arquivo": "src/hooks/useDocumentTitle.ts",
+    "nome": "formatarTituloDaAba"
+  },
+  {
+    "arquivo": "src/hooks/useErrorLogs.ts",
+    "nome": "sanitizeSearchTerm"
+  },
+  {
+    "arquivo": "src/hooks/useEstadoChaveEmail.ts",
+    "nome": "EstadoChaveEmail"
+  },
+  {
+    "arquivo": "src/hooks/useFuseSearch.ts",
+    "nome": "FusePreset"
+  },
+  {
+    "arquivo": "src/hooks/useFuseSearch.ts",
+    "nome": "fuseSearch"
+  },
+  {
+    "arquivo": "src/hooks/useFuseSearch.ts",
+    "nome": "useFuseSearchWithPreset"
+  },
+  {
+    "arquivo": "src/hooks/useGeo.ts",
+    "nome": "GeoPlaceDetailsVars"
+  },
+  {
+    "arquivo": "src/hooks/useGeo.ts",
+    "nome": "UseGeoAutocompleteOptions"
+  },
+  {
+    "arquivo": "src/hooks/useGeo.ts",
+    "nome": "UseGeoAutocompleteResult"
+  },
+  {
+    "arquivo": "src/hooks/useGeoAdmin.ts",
+    "nome": "aggregateGeoLatency"
+  },
+  {
+    "arquivo": "src/hooks/useGeoAdmin.ts",
+    "nome": "GeoAdminTokenResult"
+  },
+  {
+    "arquivo": "src/hooks/useGeoAdmin.ts",
+    "nome": "GeoBudgetStatusRow"
+  },
+  {
+    "arquivo": "src/hooks/useGeoAdmin.ts",
+    "nome": "GeoHealthDetails"
+  },
+  {
+    "arquivo": "src/hooks/useGeoAdmin.ts",
+    "nome": "GeoLatencyRow"
+  },
+  {
+    "arquivo": "src/hooks/useGeoAdmin.ts",
+    "nome": "GeoPriceRow"
+  },
+  {
+    "arquivo": "src/hooks/useGeoAdmin.ts",
+    "nome": "GeoProviderStatus"
+  },
+  {
+    "arquivo": "src/hooks/useGeoAdmin.ts",
+    "nome": "GeoUsageMonthRow"
+  },
+  {
+    "arquivo": "src/hooks/useIncidents.ts",
+    "nome": "fetchIncidentCounts"
+  },
+  {
+    "arquivo": "src/hooks/useIncidents.ts",
+    "nome": "IncidentCounts"
+  },
+  {
+    "arquivo": "src/hooks/useLalamove.ts",
+    "nome": "buildLalamoveStatus"
+  },
+  {
+    "arquivo": "src/hooks/useLalamoveQuota.ts",
+    "nome": "EndpointStat"
+  },
+  {
+    "arquivo": "src/hooks/useLalamoveQuota.ts",
+    "nome": "QuotaSummary"
+  },
+  {
+    "arquivo": "src/hooks/useLalamoveUapi.ts",
+    "nome": "extractOrderPage"
+  },
+  {
+    "arquivo": "src/hooks/useLalamoveUapi.ts",
+    "nome": "fleetDriverMatches"
+  },
+  {
+    "arquivo": "src/hooks/useLalamoveUapi.ts",
+    "nome": "FleetMutationInput"
+  },
+  {
+    "arquivo": "src/hooks/useLalamoveUapi.ts",
+    "nome": "RawFleetDriver"
+  },
+  {
+    "arquivo": "src/hooks/useLalamoveUapi.ts",
+    "nome": "UapiCoupon"
+  },
+  {
+    "arquivo": "src/hooks/useLalamoveUapi.ts",
+    "nome": "UapiEnvelope"
+  },
+  {
+    "arquivo": "src/hooks/useLalamoveUapi.ts",
+    "nome": "UapiFleetDriver"
+  },
+  {
+    "arquivo": "src/hooks/useMapbox.ts",
+    "nome": "useMapboxGeocode"
+  },
+  {
+    "arquivo": "src/hooks/useMapbox.ts",
+    "nome": "useMapboxReverseGeocode"
+  },
+  {
+    "arquivo": "src/hooks/useMapProviderPolicy.ts",
+    "nome": "allowedProvidersFor"
+  },
+  {
+    "arquivo": "src/hooks/useMapProviderPolicy.ts",
+    "nome": "useAllowedMapProviders"
+  },
+  {
+    "arquivo": "src/hooks/useMapProviderPolicy.ts",
+    "nome": "useTilesProvider"
+  },
+  {
+    "arquivo": "src/hooks/useMessaging.ts",
+    "nome": "ChannelHealthRow"
+  },
+  {
+    "arquivo": "src/hooks/useMessaging.ts",
+    "nome": "ChannelsHealth"
+  },
+  {
+    "arquivo": "src/hooks/useMessaging.ts",
+    "nome": "ChannelStatusRow"
+  },
+  {
+    "arquivo": "src/hooks/useMessaging.ts",
+    "nome": "LEDGER_STATUSES"
+  },
+  {
+    "arquivo": "src/hooks/useMessaging.ts",
+    "nome": "MESSAGING_ROLES"
+  },
+  {
+    "arquivo": "src/hooks/useMessaging.ts",
+    "nome": "MessagingRole"
+  },
+  {
+    "arquivo": "src/hooks/useMessaging.ts",
+    "nome": "MessagingUsageRow"
+  },
+  {
+    "arquivo": "src/hooks/useMessaging.ts",
+    "nome": "normalizeChannelState"
+  },
+  {
+    "arquivo": "src/hooks/useMessaging.ts",
+    "nome": "normalizeOptoutPhone"
+  },
+  {
+    "arquivo": "src/hooks/useMessaging.ts",
+    "nome": "NotificationMessageRow"
+  },
+  {
+    "arquivo": "src/hooks/useMessaging.ts",
+    "nome": "NotificationOptoutRow"
+  },
+  {
+    "arquivo": "src/hooks/useMessaging.ts",
+    "nome": "payloadTestWhatsApp"
+  },
+  {
+    "arquivo": "src/hooks/useMessaging.ts",
+    "nome": "SmsProvider"
+  },
+  {
+    "arquivo": "src/hooks/useMessaging.ts",
+    "nome": "summarizeChannelHealth"
+  },
+  {
+    "arquivo": "src/hooks/useMessaging.ts",
+    "nome": "TestMessageResult"
+  },
+  {
+    "arquivo": "src/hooks/useMessaging.ts",
+    "nome": "WhatsappProvider"
+  },
+  {
+    "arquivo": "src/hooks/useMessagingMetrics.ts",
+    "nome": "BadgeParaMetrica"
+  },
+  {
+    "arquivo": "src/hooks/useMessagingMetrics.ts",
+    "nome": "calcularMetricas"
+  },
+  {
+    "arquivo": "src/hooks/useMessagingMetrics.ts",
+    "nome": "MensagemParaMetrica"
+  },
+  {
+    "arquivo": "src/hooks/useMessagingMetrics.ts",
+    "nome": "MetricasEntrega"
+  },
+  {
+    "arquivo": "src/hooks/useMessagingOrderVariables.ts",
+    "nome": "janelaBrt"
+  },
+  {
+    "arquivo": "src/hooks/useMessagingOrderVariables.ts",
+    "nome": "LIMITE_PEDIDOS_PREVIA"
+  },
+  {
+    "arquivo": "src/hooks/useMessagingOrderVariables.ts",
+    "nome": "PedidoParaPrevia"
+  },
+  {
+    "arquivo": "src/hooks/useMessagingOrderVariables.ts",
+    "nome": "StopParaPrevia"
+  },
+  {
+    "arquivo": "src/hooks/useMetrics.ts",
+    "nome": "ApprovalMetrics"
+  },
+  {
+    "arquivo": "src/hooks/useMetrics.ts",
+    "nome": "DriverMetrics"
+  },
+  {
+    "arquivo": "src/hooks/useMetrics.ts",
+    "nome": "IncidentMetrics"
+  },
+  {
+    "arquivo": "src/hooks/useMFA.ts",
+    "nome": "MFAChallenge"
+  },
+  {
+    "arquivo": "src/hooks/useMFA.ts",
+    "nome": "MFAFactor"
+  },
+  {
+    "arquivo": "src/hooks/useNavegacaoRegressoes.ts",
+    "nome": "RegressaoDeNavegacao"
+  },
+  {
+    "arquivo": "src/hooks/useNavegacaoRotasSemVisita.ts",
+    "nome": "NavegacaoRotaSemVisita"
+  },
+  {
+    "arquivo": "src/hooks/useNotificationHistory.ts",
+    "nome": "GeoEventPending"
+  },
+  {
+    "arquivo": "src/hooks/useNotificationHistory.ts",
+    "nome": "mapLedgerRow"
+  },
+  {
+    "arquivo": "src/hooks/useNotificationHistory.ts",
+    "nome": "NotificationLedgerRow"
+  },
+  {
+    "arquivo": "src/hooks/useNotificationHistory.ts",
+    "nome": "summarizeNotificationStatus"
+  },
+  {
+    "arquivo": "src/hooks/useOfflineStorage.ts",
+    "nome": "SyncableAction"
+  },
+  {
+    "arquivo": "src/hooks/useOfflineStorage.ts",
+    "nome": "useOfflineSettings"
+  },
+  {
+    "arquivo": "src/hooks/usePermissions.ts",
+    "nome": "RolePermission"
+  },
+  {
+    "arquivo": "src/hooks/usePredictiveAnalysis.ts",
+    "nome": "fetchAnalysisData"
+  },
+  {
+    "arquivo": "src/hooks/usePushNotifications.ts",
+    "nome": "PushMessage"
+  },
+  {
+    "arquivo": "src/hooks/usePushNotifications.ts",
+    "nome": "requestNotificationPermission"
+  },
+  {
+    "arquivo": "src/hooks/usePushNotifications.ts",
+    "nome": "savePushSettings"
+  },
+  {
+    "arquivo": "src/hooks/useQueryTelemetry.ts",
+    "nome": "calcularJanela"
+  },
+  {
+    "arquivo": "src/hooks/useQuotationExpiry.ts",
+    "nome": "QuotationExpiryState"
+  },
+  {
+    "arquivo": "src/hooks/useRateLimiting.ts",
+    "nome": "BlockedIP"
+  },
+  {
+    "arquivo": "src/hooks/useRateLimiting.ts",
+    "nome": "IPWhitelist"
+  },
+  {
+    "arquivo": "src/hooks/useRateLimiting.ts",
+    "nome": "RATE_LIMIT_CHART_HOURS"
+  },
+  {
+    "arquivo": "src/hooks/useRateLimiting.ts",
+    "nome": "RATE_LIMIT_CHART_MAX_ROWS"
+  },
+  {
+    "arquivo": "src/hooks/useRateLimiting.ts",
+    "nome": "RATE_LIMIT_PAGE_SIZE"
+  },
+  {
+    "arquivo": "src/hooks/useRateLimiting.ts",
+    "nome": "RateLimitPage"
+  },
+  {
+    "arquivo": "src/hooks/useRealtimeSubscriptions.ts",
+    "nome": "useLiveMapRealtime"
+  },
+  {
+    "arquivo": "src/hooks/useRealtimeSubscriptions.ts",
+    "nome": "useRealtimeManager"
+  },
+  {
+    "arquivo": "src/hooks/useRecentOrders.ts",
+    "nome": "PedidoPorIdResultado"
+  },
+  {
+    "arquivo": "src/hooks/useRecentOrders.ts",
+    "nome": "useOrderById"
+  },
+  {
+    "arquivo": "src/hooks/useRegionResolver.ts",
+    "nome": "regionFromAddress"
+  },
+  {
+    "arquivo": "src/hooks/useRegistroDeNavegacao.ts",
+    "nome": "esquecerVia"
+  },
+  {
+    "arquivo": "src/hooks/useRegistroDeNavegacao.ts",
+    "nome": "instalarDeteccaoDePopstate"
+  },
+  {
+    "arquivo": "src/hooks/useRegistroDeNavegacao.ts",
+    "nome": "instalarDeteccaoDeRageClick"
+  },
+  {
+    "arquivo": "src/hooks/useRegistroDeNavegacao.ts",
+    "nome": "instalarHeatmapDeCliques"
+  },
+  {
+    "arquivo": "src/hooks/useRole.ts",
+    "nome": "RoleWithUsers"
+  },
+  {
+    "arquivo": "src/hooks/useRouteMeta.ts",
+    "nome": "rotaMetaDePath"
+  },
+  {
+    "arquivo": "src/hooks/useRouteMeta.ts",
+    "nome": "RouteMeta"
+  },
+  {
+    "arquivo": "src/hooks/useSLAMetrics.ts",
+    "nome": "SLAMetrics"
+  },
+  {
+    "arquivo": "src/hooks/useSLOMetrics.ts",
+    "nome": "availabilityPercent"
+  },
+  {
+    "arquivo": "src/hooks/useSLOMetrics.ts",
+    "nome": "failureRatePercent"
+  },
+  {
+    "arquivo": "src/hooks/useSLOMetrics.ts",
+    "nome": "latencyBudgetConsumed"
+  },
+  {
+    "arquivo": "src/hooks/useSLOMetrics.ts",
+    "nome": "SLOMetrics"
+  },
+  {
+    "arquivo": "src/hooks/useSLOMetrics.ts",
+    "nome": "SLOTimePoint"
+  },
+  {
+    "arquivo": "src/hooks/useSoundSettings.ts",
+    "nome": "PriorityTones"
+  },
+  {
+    "arquivo": "src/hooks/useSoundSettings.ts",
+    "nome": "saveSoundSettings"
+  },
+  {
+    "arquivo": "src/hooks/useSoundSettings.ts",
+    "nome": "ToneConfig"
+  },
+  {
+    "arquivo": "src/hooks/useSystemHealth.ts",
+    "nome": "useSystemHealth"
+  },
+  {
+    "arquivo": "src/hooks/useTestNotification.ts",
+    "nome": "payloadTestNotification"
+  },
+  {
+    "arquivo": "src/hooks/useUAPIImport.ts",
+    "nome": "CursorImportacao"
+  },
+  {
+    "arquivo": "src/hooks/useUserDevices.ts",
+    "nome": "UserDevice"
+  },
+  {
+    "arquivo": "src/hooks/useWebhookEvents.ts",
+    "nome": "WebhookCounts"
+  },
+  {
+    "arquivo": "src/hooks/useWebhookEvents.ts",
+    "nome": "WebhookPage"
+  },
+  {
+    "arquivo": "src/hooks/useWebhookSecurityMetrics.ts",
+    "nome": "SECURITY_EVENT_TYPES"
+  },
+  {
+    "arquivo": "src/hooks/useWebhookSecurityMetrics.ts",
+    "nome": "WebhookSecurityBucket"
+  },
+  {
+    "arquivo": "src/hooks/useWebhookSecurityMetrics.ts",
+    "nome": "WebhookSecurityMetrics"
+  },
+  {
+    "arquivo": "src/i18n/index.ts",
+    "nome": "loadLocale"
+  },
+  {
+    "arquivo": "src/i18n/index.ts",
+    "nome": "resources"
+  },
+  {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "nome": "Constants"
+  },
+  {
+    "arquivo": "src/integrations/supabase/types/barramento.tables.ts",
+    "nome": "barramento_t"
+  },
+  {
+    "arquivo": "src/integrations/supabase/types/views.barramento.tables.ts",
+    "nome": "barramento_views_t"
+  },
+  {
+    "arquivo": "src/lib/activeDeliveries.ts",
+    "nome": "JANELA_EVENTOS_MS"
+  },
+  {
+    "arquivo": "src/lib/activeDeliveries.ts",
+    "nome": "REDE_SEGURANCA_CAIDA_MS"
+  },
+  {
+    "arquivo": "src/lib/activeDeliveries.ts",
+    "nome": "resetActiveDeliveriesCache"
+  },
+  {
+    "arquivo": "src/lib/approach.ts",
+    "nome": "APPROACH_ETA_RANGE"
+  },
+  {
+    "arquivo": "src/lib/approach.ts",
+    "nome": "APPROACH_RADIUS_RANGE"
+  },
+  {
+    "arquivo": "src/lib/atalhosFila.ts",
+    "nome": "AcaoDaFila"
+  },
+  {
+    "arquivo": "src/lib/atalhosFila.ts",
+    "nome": "alvoAceitaTexto"
+  },
+  {
+    "arquivo": "src/lib/atalhosFila.ts",
+    "nome": "ContextoTeclaFila"
+  },
+  {
+    "arquivo": "src/lib/deliveryDuration.ts",
+    "nome": "MAX_DELIVERY_MINUTES"
+  },
+  {
+    "arquivo": "src/lib/edge-error.ts",
+    "nome": "EdgeFieldError"
+  },
+  {
+    "arquivo": "src/lib/experiment.ts",
+    "nome": "hashDaAtribuicao"
+  },
+  {
+    "arquivo": "src/lib/external-data-config.ts",
+    "nome": "setExternalDataEnabled"
+  },
+  {
+    "arquivo": "src/lib/format.ts",
+    "nome": "FormatDateTimeOptions"
+  },
+  {
+    "arquivo": "src/lib/helloWeb.ts",
+    "nome": "helloBaseUrl"
+  },
+  {
+    "arquivo": "src/lib/icones-lucide.tsx",
+    "nome": "ArrowRightLeft"
+  },
+  {
+    "arquivo": "src/lib/icones-lucide.tsx",
+    "nome": "Link2"
+  },
+  {
+    "arquivo": "src/lib/icones-lucide.tsx",
+    "nome": "Unlink"
+  },
+  {
+    "arquivo": "src/lib/icones-lucide.tsx",
+    "nome": "UserRound"
+  },
+  {
+    "arquivo": "src/lib/ipValidation.ts",
+    "nome": "IpValidationResult"
+  },
+  {
+    "arquivo": "src/lib/ipValidation.ts",
+    "nome": "isValidIpv6"
+  },
+  {
+    "arquivo": "src/lib/lalamove-api.ts",
+    "nome": "fetchV3KeysStatus"
+  },
+  {
+    "arquivo": "src/lib/lalamove-config.ts",
+    "nome": "resetLalamoveConfigured"
+  },
+  {
+    "arquivo": "src/lib/lalamove-config.ts",
+    "nome": "setLalamoveCredentialMissing"
+  },
+  {
+    "arquivo": "src/lib/lalamoveCatalog.ts",
+    "nome": "ServiceSpec"
+  },
+  {
+    "arquivo": "src/lib/lalamoveCatalog.ts",
+    "nome": "validateSpecialRequest"
+  },
+  {
+    "arquivo": "src/lib/lalamoveErrors.ts",
+    "nome": "LalamoveErrorInfo"
+  },
+  {
+    "arquivo": "src/lib/lalamoveGuards.ts",
+    "nome": "extractCityServices"
+  },
+  {
+    "arquivo": "src/lib/lalamoveGuards.ts",
+    "nome": "hasAssignedDriver"
+  },
+  {
+    "arquivo": "src/lib/lalamoveGuards.ts",
+    "nome": "isCancellationSuccess"
+  },
+  {
+    "arquivo": "src/lib/lalamoveGuards.ts",
+    "nome": "normalizeDriverId"
+  },
+  {
+    "arquivo": "src/lib/lalamoveGuards.ts",
+    "nome": "parseMoney"
+  },
+  {
+    "arquivo": "src/lib/lalamoveGuards.ts",
+    "nome": "shouldApplyStatusTransition"
+  },
+  {
+    "arquivo": "src/lib/lalamoveLabels.ts",
+    "nome": "SPECIAL_REQUEST_LABELS"
+  },
+  {
+    "arquivo": "src/lib/lalamoveLabels.ts",
+    "nome": "WEIGHT_RANGE_LABELS"
+  },
+  {
+    "arquivo": "src/lib/lalamoveOrderEdit.ts",
+    "nome": "CHANGE_DRIVER_MIN_WAIT_MINUTES"
+  },
+  {
+    "arquivo": "src/lib/lalamoveOrderEdit.ts",
+    "nome": "EditOrderValidation"
+  },
+  {
+    "arquivo": "src/lib/lalamoveOrderEdit.ts",
+    "nome": "MAX_PRIORITY_FEE_BRL"
+  },
+  {
+    "arquivo": "src/lib/lalamoveOrderEdit.ts",
+    "nome": "OperationVerdict"
+  },
+  {
+    "arquivo": "src/lib/lalamoveOrderEdit.ts",
+    "nome": "OrderEditContext"
+  },
+  {
+    "arquivo": "src/lib/lalamoveOrderEdit.ts",
+    "nome": "OrderOperation"
+  },
+  {
+    "arquivo": "src/lib/lalamoveOrderEdit.ts",
+    "nome": "PriorityFeeValidation"
+  },
+  {
+    "arquivo": "src/lib/lalamoveOrderEdit.ts",
+    "nome": "StopEditPayload"
+  },
+  {
+    "arquivo": "src/lib/lalamoveReasons.ts",
+    "nome": "CANCEL_ORDER_REASONS"
+  },
+  {
+    "arquivo": "src/lib/lalamoveReasons.ts",
+    "nome": "CancelOrderReason"
+  },
+  {
+    "arquivo": "src/lib/lalamoveTimeline.ts",
+    "nome": "CANONICAL_STAGES"
+  },
+  {
+    "arquivo": "src/lib/lalamoveTimeline.ts",
+    "nome": "OrderTimeline"
+  },
+  {
+    "arquivo": "src/lib/lalamoveTimeline.ts",
+    "nome": "STATUS_LABEL_PT"
+  },
+  {
+    "arquivo": "src/lib/lalamoveTimeline.ts",
+    "nome": "TimelineStage"
+  },
+  {
+    "arquivo": "src/lib/lalamoveUapiPayload.ts",
+    "nome": "epochFromUapiDateTime"
+  },
+  {
+    "arquivo": "src/lib/lalamoveUapiPayload.ts",
+    "nome": "formatBRLFromFen"
+  },
+  {
+    "arquivo": "src/lib/lalamoveUapiPayload.ts",
+    "nome": "UapiServiceArea"
+  },
+  {
+    "arquivo": "src/lib/lalamoveUapiPayload.ts",
+    "nome": "UapiSnapshotMeta"
+  },
+  {
+    "arquivo": "src/lib/lalamoveUapiPayload.ts",
+    "nome": "UapiVehicle"
+  },
+  {
+    "arquivo": "src/lib/lalamoveUapiPayload.ts",
+    "nome": "WalletFlowItem"
+  },
+  {
+    "arquivo": "src/lib/lalamoveUapiPayload.ts",
+    "nome": "WalletSummary"
+  },
+  {
+    "arquivo": "src/lib/lalamoveValidation.ts",
+    "nome": "ScheduleAtValidation"
+  },
+  {
+    "arquivo": "src/lib/lalamoveValidation.ts",
+    "nome": "SPECIAL_REQUESTS_BY_VEHICLE"
+  },
+  {
+    "arquivo": "src/lib/lalamoveValidation.ts",
+    "nome": "SpecialRequestValidation"
+  },
+  {
+    "arquivo": "src/lib/lalamoveValidation.ts",
+    "nome": "validateSpecialRequests"
+  },
+  {
+    "arquivo": "src/lib/limpezaDeLogout.ts",
+    "nome": "CHAVES_LOCAIS_POR_USUARIO"
+  },
+  {
+    "arquivo": "src/lib/limpezaDeLogout.ts",
+    "nome": "CHAVES_SESSAO_POR_USUARIO"
+  },
+  {
+    "arquivo": "src/lib/localDay.ts",
+    "nome": "OPERATION_TIME_ZONE"
+  },
+  {
+    "arquivo": "src/lib/onTimeRate.ts",
+    "nome": "isOnTime"
+  },
+  {
+    "arquivo": "src/lib/onTimeRate.ts",
+    "nome": "isOnTimeMeasurable"
+  },
+  {
+    "arquivo": "src/lib/onTimeRate.ts",
+    "nome": "OnTimeResult"
+  },
+  {
+    "arquivo": "src/lib/orderErrors.ts",
+    "nome": "ParsedOrderError"
+  },
+  {
+    "arquivo": "src/lib/orderSearch.ts",
+    "nome": "splitSearchTerms"
+  },
+  {
+    "arquivo": "src/lib/orderSearch.ts",
+    "nome": "UNSUPPORTED_OPERATORS"
+  },
+  {
+    "arquivo": "src/lib/previewHosts.ts",
+    "nome": "PREVIEW_HOSTS_EXATOS"
+  },
+  {
+    "arquivo": "src/lib/previewHosts.ts",
+    "nome": "PREVIEW_HOSTS_PREFIXOS"
+  },
+  {
+    "arquivo": "src/lib/previewHosts.ts",
+    "nome": "PREVIEW_HOSTS_SUFIXOS"
+  },
+  {
+    "arquivo": "src/lib/rascunhoPedido.ts",
+    "nome": "TTL_RASCUNHO_MS"
+  },
+  {
+    "arquivo": "src/lib/rascunhoPedido.ts",
+    "nome": "VERSAO_RASCUNHO"
+  },
+  {
+    "arquivo": "src/lib/roleAssignment.ts",
+    "nome": "isEmail"
+  },
+  {
+    "arquivo": "src/lib/roleAssignment.ts",
+    "nome": "validateUserId"
+  },
+  {
+    "arquivo": "src/lib/roles.ts",
+    "nome": "ROLE_ORDER"
+  },
+  {
+    "arquivo": "src/lib/roles.ts",
+    "nome": "roleLevel"
+  },
+  {
+    "arquivo": "src/lib/shortcuts.ts",
+    "nome": "DestinoDeNavegacao"
+  },
+  {
+    "arquivo": "src/lib/shortcuts.ts",
+    "nome": "NavegacaoLetra"
+  },
+  {
+    "arquivo": "src/lib/shortcuts.ts",
+    "nome": "ShortcutCategory"
+  },
+  {
+    "arquivo": "src/lib/shortcuts.ts",
+    "nome": "validarAtalhos"
+  },
+  {
+    "arquivo": "src/lib/toneClasses.ts",
+    "nome": "ClassesDoTom"
+  },
+  {
+    "arquivo": "src/lib/toneClasses.ts",
+    "nome": "TomDoTema"
+  },
+  {
+    "arquivo": "src/lib/uapiErrors.ts",
+    "nome": "UAPI_ERROR_MAP"
+  },
+  {
+    "arquivo": "src/lib/uapiErrors.ts",
+    "nome": "UapiErrorInfo"
+  },
+  {
+    "arquivo": "src/lib/uapiSnapshot.ts",
+    "nome": "SnapshotDescription"
+  },
+  {
+    "arquivo": "src/lib/uapiSnapshot.ts",
+    "nome": "SnapshotTone"
+  },
+  {
+    "arquivo": "src/lib/uapiStatement.ts",
+    "nome": "AccountingRow"
+  },
+  {
+    "arquivo": "src/lib/uapiStatement.ts",
+    "nome": "fenToDecimal"
+  },
+  {
+    "arquivo": "src/lib/uapiStatement.ts",
+    "nome": "toIsoDate"
+  },
+  {
+    "arquivo": "src/lib/uiChannel.ts",
+    "nome": "CANAL_UI"
+  },
+  {
+    "arquivo": "src/lib/uiChannel.ts",
+    "nome": "CHAVE_STORAGE_UI"
+  },
+  {
+    "arquivo": "src/lib/uiChannel.ts",
+    "nome": "ehEventoUi"
+  },
+  {
+    "arquivo": "src/lib/uiChannel.ts",
+    "nome": "PreferenciasAcessibilidade"
+  },
+  {
+    "arquivo": "src/lib/userPreferences.ts",
+    "nome": "CHAVE_IDIOMA"
+  },
+  {
+    "arquivo": "src/lib/userPreferences.ts",
+    "nome": "IDIOMAS_SUPORTADOS"
+  },
+  {
+    "arquivo": "src/lib/voltaNavegacao.ts",
+    "nome": "ehVolta"
+  },
+  {
+    "arquivo": "src/lib/voltaNavegacao.ts",
+    "nome": "EstadoVolta"
+  },
+  {
+    "arquivo": "src/lib/wcag.ts",
+    "nome": "hslParaRgb"
+  },
+  {
+    "arquivo": "src/lib/wcag.ts",
+    "nome": "parseTokens"
+  },
+  {
+    "arquivo": "src/lib/zappWeb.ts",
+    "nome": "zappBaseUrl"
+  },
+  {
+    "arquivo": "src/pages/alert-configurations/alertConfigCard/constantes.ts",
+    "nome": "TEMPLATE_SAMPLE"
+  },
+  {
+    "arquivo": "src/pages/approvals/PermanentDecisionDialog.tsx",
+    "nome": "PermanentDecision"
+  },
+  {
+    "arquivo": "src/pages/dashboard/useDashboardDerived.ts",
+    "nome": "DashboardDerivedInput"
+  },
+  {
+    "arquivo": "src/pages/drivers/driverStats.ts",
+    "nome": "DriverParaStats"
+  },
+  {
+    "arquivo": "src/pages/drivers/driverStats.ts",
+    "nome": "JANELA_RECENTE_DIAS"
+  },
+  {
+    "arquivo": "src/pages/drivers/useDriversPageController.tsx",
+    "nome": "DriversPageController"
+  },
+  {
+    "arquivo": "src/pages/mapsSettings/constantes.ts",
+    "nome": "PROVIDER_LABEL"
+  },
+  {
+    "arquivo": "src/pages/mapsSettings/GeoUsageCards.tsx",
+    "nome": "UsageByFunctionRow"
+  },
+  {
+    "arquivo": "src/pages/reports/useReportData.ts",
+    "nome": "acumularAvgTimeDiario"
+  },
+  {
+    "arquivo": "src/pages/RiskRulesPage.dialogs.tsx",
+    "nome": "RISK_RULE_FIELDS"
+  },
+  {
+    "arquivo": "src/pages/roles/AddUserDialog.tsx",
+    "nome": "NovoUsuario"
+  },
+  {
+    "arquivo": "src/routes/acoes-primarias.ts",
+    "nome": "ACAO_PRIMARIA_POR_ROTA"
+  },
+  {
+    "arquivo": "src/routes/acoes-primarias.ts",
+    "nome": "AcaoPrimaria"
+  },
+  {
+    "arquivo": "src/routes/route-config.ts",
+    "nome": "liberaSemMFA"
+  },
+  {
+    "arquivo": "src/routes/route-config.ts",
+    "nome": "MAX_ACOES_RAPIDAS"
+  },
+  {
+    "arquivo": "src/routes/route-config.ts",
+    "nome": "papelRequerido"
+  },
+  {
+    "arquivo": "src/routes/route-config.ts",
+    "nome": "Redirecionamento"
+  },
+  {
+    "arquivo": "src/routes/route-config.ts",
+    "nome": "rotaDaSecao"
+  },
+  {
+    "arquivo": "src/routes/route-config.ts",
+    "nome": "RotaPublica"
+  },
+  {
+    "arquivo": "src/services/drivers.ts",
+    "nome": "ALREADY_DECIDED"
+  },
+  {
+    "arquivo": "src/services/drivers.ts",
+    "nome": "ClassificacaoParams"
+  },
+  {
+    "arquivo": "src/services/drivers.ts",
+    "nome": "mapApprovalData"
+  },
+  {
+    "arquivo": "src/services/drivers.ts",
+    "nome": "reabrirSolicitacao"
+  },
+  {
+    "arquivo": "src/services/evaluations.ts",
+    "nome": "DriverEvaluationDTO"
+  },
+  {
+    "arquivo": "src/services/evaluations.ts",
+    "nome": "EvaluationRiskFactor"
+  },
+  {
+    "arquivo": "src/services/geoBlocks.ts",
+    "nome": "GeoBlock"
+  },
+  {
+    "arquivo": "src/services/navigationTelemetry.ts",
+    "nome": "AMOSTRA_DO_HEATMAP"
+  },
+  {
+    "arquivo": "src/services/navigationTelemetry.ts",
+    "nome": "EventoDeNavegacao"
+  },
+  {
+    "arquivo": "src/services/navigationTelemetry.ts",
+    "nome": "EVENTOS_DE_NAVEGACAO"
+  },
+  {
+    "arquivo": "src/services/navigationTelemetry.ts",
+    "nome": "normalizarRota"
+  },
+  {
+    "arquivo": "src/services/navigationTelemetry.ts",
+    "nome": "TAREFAS_CHAVE"
+  },
+  {
+    "arquivo": "src/services/navigationTelemetry.ts",
+    "nome": "telemetriaDeNavegacaoParaTeste"
+  },
+  {
+    "arquivo": "src/types/driver.ts",
+    "nome": "ApprovalDecision"
+  },
+  {
+    "arquivo": "src/types/driver.ts",
+    "nome": "ApprovalRequest"
+  },
+  {
+    "arquivo": "src/types/driver.ts",
+    "nome": "CreateEvaluationInput"
+  },
+  {
+    "arquivo": "src/types/driver.ts",
+    "nome": "DriverEvaluationResult"
+  },
+  {
+    "arquivo": "src/types/geo.ts",
+    "nome": "GeoMode"
+  },
+  {
+    "arquivo": "src/types/geo.ts",
+    "nome": "GeoPlaceDetailsRequest"
+  },
+  {
+    "arquivo": "src/types/index.ts",
+    "nome": "DriverIncident"
+  },
+  {
+    "arquivo": "src/types/index.ts",
+    "nome": "TrackingPoint"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "LalamoveCity"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "LalamoveCoordinates"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "LalamoveDelivery"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "LalamoveDeliveryRecipient"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "LalamoveDriver"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "LalamoveItemSpecification"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "LalamoveOrder"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "LalamovePriceBreakdown"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "LalamoveQuotation"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "LalamoveV3Error"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "LalamoveV3ErrorEnvelope"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "ORDER_STATUSES"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "UAPI_POD_STATUS"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "UapiAddrOpMode"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "UapiFleetType"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "UapiOrderType"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "UapiPodFeedback"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "UapiPodStatus"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "UapiPriorityLevel"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "UapiProfileType"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "UapiSpecialRequestPriceType"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "UapiStaffRole"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "UapiTerminal"
+  },
+  {
+    "arquivo": "src/types/lalamove.ts",
+    "nome": "UapiVehicleWheel"
+  },
+  {
+    "arquivo": "src/utils/alertSounds.ts",
+    "nome": "playToneType"
+  },
+  {
+    "arquivo": "src/utils/circuitBreaker.ts",
+    "nome": "CircuitBreakerOpenError"
+  },
+  {
+    "arquivo": "src/utils/circuitBreaker.ts",
+    "nome": "CircuitBreakerOptions"
+  },
+  {
+    "arquivo": "src/utils/circuitBreaker.ts",
+    "nome": "CircuitState"
+  },
+  {
+    "arquivo": "src/utils/circuitBreaker.ts",
+    "nome": "getCircuitState"
+  },
+  {
+    "arquivo": "src/utils/circuitBreaker.ts",
+    "nome": "resetCircuit"
+  },
+  {
+    "arquivo": "src/utils/webVitals.ts",
+    "nome": "getStoredMetrics"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/channels/whatsapp-test.ts",
+    "nome": "EnvReader"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/channels/whatsapp-test.ts",
+    "nome": "WhatsAppTestSender"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/channels/zapp.ts",
+    "nome": "errorCodeFromResponse"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/channels/zapp.ts",
+    "nome": "normalizeZappGroupId"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/channels/zapp.ts",
+    "nome": "parseZappAccepted"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/channels/zapp.ts",
+    "nome": "TextChannel"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/channels/zapp.ts",
+    "nome": "ZappConfig"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/channels/zapp.ts",
+    "nome": "ZappMessageState"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/contract.ts",
+    "nome": "ContractResult"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/contract.ts",
+    "nome": "ContractUsageEvent"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/contract.ts",
+    "nome": "DeprecationInfo"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/contract.ts",
+    "nome": "ErrorCode"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/contract.ts",
+    "nome": "JsonParseResult"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/contract.ts",
+    "nome": "zodIssuesToFields"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/corridaEventos.ts",
+    "nome": "CorridaStatusEnvelope"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/corridaEventos.ts",
+    "nome": "ResultadoPublicacao"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/corridaEventos.ts",
+    "nome": "TIPOS_PUBLICADOS"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/describe.ts",
+    "nome": "ContractDescription"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/describe.ts",
+    "nome": "ContractSchemaVersion"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/describe.ts",
+    "nome": "isKnownContract"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/describe.ts",
+    "nome": "UNKNOWN_CONTRACT_BODY"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/despacho-alerta.ts",
+    "nome": "AlertaDespachavel"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/emailSender.ts",
+    "nome": "REMETENTE_PADRAO_ENV"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/guardian-freshness.ts",
+    "nome": "isRecent"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/http.ts",
+    "nome": "JsonPostOptions"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/http.ts",
+    "nome": "JsonPostResult"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/auto-notices.ts",
+    "nome": "ConfirmationEscalationResult"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/auto-notices.ts",
+    "nome": "ConfirmationNudgeResult"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/auto-notices.ts",
+    "nome": "MULTI_STOP_MIN"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/auto-notices.ts",
+    "nome": "ScheduledReminderResult"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/colaboradores-dp.ts",
+    "nome": "DestinoColaboradorDp"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/colaboradores-dp.ts",
+    "nome": "PlanoColaboradoresDp"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/dispatch.ts",
+    "nome": "DispatchInput"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/dispatch.ts",
+    "nome": "DriverMessageReason"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/dispatch.ts",
+    "nome": "PlanAction"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/fallback.ts",
+    "nome": "FallbackJobParams"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/fallback.ts",
+    "nome": "FallbackJobRow"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/fallback.ts",
+    "nome": "FallbackScheduleInput"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/fallback.ts",
+    "nome": "MIN_FALLBACK_AFTER_MIN"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/inbound-event.ts",
+    "nome": "EVENT_CHOICES"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/inbound.ts",
+    "nome": "InboundIntent"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/inbound.ts",
+    "nome": "InboundMediaKind"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/inbound.ts",
+    "nome": "OPTOUT_KEYWORDS"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/manual.ts",
+    "nome": "ManualMessageRequest"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/notify-driver.ts",
+    "nome": "NotifyDriverOptions"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/notify-driver.ts",
+    "nome": "NotifyDriverResult"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/ops-alert-channel.ts",
+    "nome": "OpsAlertQueueClient"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/ops-alerts.ts",
+    "nome": "BudgetLevel"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/ops-alerts.ts",
+    "nome": "ChannelStatusNotice"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/ops-alerts.ts",
+    "nome": "FAILURE_RATE_MIN_SAMPLES"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/ops-alerts.ts",
+    "nome": "FAILURE_RATE_THRESHOLD"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/ops-alerts.ts",
+    "nome": "FAILURE_WINDOW_MIN"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/ops-alerts.ts",
+    "nome": "OpsAlertsResult"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/ops-alerts.ts",
+    "nome": "readChannelStatusNotice"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/registry.ts",
+    "nome": "MESSAGE_CHANNELS"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/registry.ts",
+    "nome": "MESSAGE_ROLES"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/registry.ts",
+    "nome": "settingsFromRow"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/router.ts",
+    "nome": "IMMEDIATE_FALLBACK_REASONS"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/router.ts",
+    "nome": "ImmediateFallbackReason"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/router.ts",
+    "nome": "RateLimitInput"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/messaging/router.ts",
+    "nome": "SilenceDecision"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/networkGuard.ts",
+    "nome": "COUNTRY_HEADERS"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/networkGuard.ts",
+    "nome": "IP_HEADERS"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/networkGuard.ts",
+    "nome": "NetworkGuardOptions"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/networkGuard.ts",
+    "nome": "NetworkGuardReason"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/order-status-vocabulary.ts",
+    "nome": "STATUS_PICKED_UP"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/order-status-vocabulary.ts",
+    "nome": "STATUS_WAITING_DRIVER"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/orderStatus.ts",
+    "nome": "LALAMOVE_TO_INTERNAL"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/orderStatus.ts",
+    "nome": "TransitionDecision"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/pedidoCorrida.ts",
+    "nome": "PedidoCorrida"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "nome": "JANELA_SEGUNDOS"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "nome": "MotivoAssinatura"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "nome": "ResultadoAssinatura"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "nome": "ResultadoAssinaturaCompativel"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/banco.ts",
+    "nome": "EventoRecebido"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+    "nome": "ClienteRpc"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+    "nome": "criarBancoSupabase"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.ts",
+    "nome": "chaveDoContrato"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.ts",
+    "nome": "FORMATOS_SUPORTADOS"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.ts",
+    "nome": "KEYWORDS_SUPORTADAS"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.ts",
+    "nome": "ResultadoContrato"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.ts",
+    "nome": "validate"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/envelope.ts",
+    "nome": "APELIDOS_DE_ID"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "nome": "ClienteRpcEventos"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "nome": "criarFilaSupabase"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "nome": "EnvelopeSchema"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "nome": "ResumoDespacho"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "nome": "SegredoDe"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "nome": "diaNoFuso"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "nome": "horasDoDiaUtil"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "nome": "horasUteisEntre"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "nome": "LocalDoFeriado"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "nome": "MAX_HORAS_SOMA"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "nome": "msDoDiaNoFuso"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/request-id.ts",
+    "nome": "REQUEST_ID_HEADER"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/resilienciaIntegracao.ts",
+    "nome": "DecisaoCircuito"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/resilienciaIntegracao.ts",
+    "nome": "EstadoCircuito"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/resilienciaIntegracao.ts",
+    "nome": "NomeIntegracao"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/resilienciaIntegracao.ts",
+    "nome": "OpcoesCircuito"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/specialRequests.ts",
+    "nome": "isKnownServiceType"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/specialRequests.ts",
+    "nome": "SanitizedSpecialRequests"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/template.ts",
+    "nome": "TEMPLATE_VARS"
+  },
+  {
+    "arquivo": "supabase/functions/check-external-api/espelhos.ts",
+    "nome": "SondaEspelhos"
+  },
+  {
+    "arquivo": "supabase/functions/evaluate-driver/fila.ts",
+    "nome": "AvaliacaoParaFila"
+  },
+  {
+    "arquivo": "supabase/functions/evaluate-driver/fila.ts",
+    "nome": "DestinoDaAvaliacao"
+  },
+  {
+    "arquivo": "supabase/functions/evaluate-driver/risk.ts",
+    "nome": "delaySubScore"
+  },
+  {
+    "arquivo": "supabase/functions/evaluate-driver/risk.ts",
+    "nome": "failureSubScore"
+  },
+  {
+    "arquivo": "supabase/functions/evaluate-driver/risk.ts",
+    "nome": "incidentsSubScore"
+  },
+  {
+    "arquivo": "supabase/functions/evaluate-driver/risk.ts",
+    "nome": "ratingSubScore"
+  },
+  {
+    "arquivo": "supabase/functions/evaluate-driver/risk.ts",
+    "nome": "RECENCY_BAD_DAYS"
+  },
+  {
+    "arquivo": "supabase/functions/evaluate-driver/risk.ts",
+    "nome": "volumeSubScore"
+  },
+  {
+    "arquivo": "supabase/functions/geo-admin/rotation.ts",
+    "nome": "TOKEN_ADMIN_SCOPES"
+  },
+  {
+    "arquivo": "supabase/functions/geo-gateway/error-monitor.ts",
+    "nome": "claimAlertSlot"
+  },
+  {
+    "arquivo": "supabase/functions/geo-gateway/error-monitor.ts",
+    "nome": "ERROR_ALERT_COOLDOWN_MINUTES"
+  },
+  {
+    "arquivo": "supabase/functions/geo-gateway/error-monitor.ts",
+    "nome": "ERROR_RATE_WINDOW_MINUTES"
+  },
+  {
+    "arquivo": "supabase/functions/geo-gateway/error-monitor.ts",
+    "nome": "ErrorAlertDecision"
+  },
+  {
+    "arquivo": "supabase/functions/geo-gateway/error-monitor.ts",
+    "nome": "ErrorOutcome"
+  },
+  {
+    "arquivo": "supabase/functions/geo-gateway/error-monitor.ts",
+    "nome": "ErrorRateSample"
+  },
+  {
+    "arquivo": "supabase/functions/geo-gateway/error-monitor.ts",
+    "nome": "readErrorRate"
+  },
+  {
+    "arquivo": "supabase/functions/geo-gateway/failover.ts",
+    "nome": "FailoverDeps"
+  },
+  {
+    "arquivo": "supabase/functions/geo-gateway/failover.ts",
+    "nome": "FailoverOutcome"
+  },
+  {
+    "arquivo": "supabase/functions/geo-gateway/failover.ts",
+    "nome": "FailoverResolver"
+  },
+  {
+    "arquivo": "supabase/functions/geo-gateway/index.ts",
+    "nome": "DEFAULT_SETTINGS"
+  },
+  {
+    "arquivo": "supabase/functions/geo-gateway/providers/google.ts",
+    "nome": "GoogleOptions"
+  },
+  {
+    "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
+    "nome": "MapboxOptions"
+  },
+  {
+    "arquivo": "supabase/functions/geo-gateway/resolver.ts",
+    "nome": "PRIMARY_SKU"
+  },
+  {
+    "arquivo": "supabase/functions/geo-gateway/resolver.ts",
+    "nome": "ResolverDeps"
+  },
+  {
+    "arquivo": "supabase/functions/get-mapbox-token/token-guard.ts",
+    "nome": "PublicTokenCheck"
+  },
+  {
+    "arquivo": "supabase/functions/job-worker/index.ts",
+    "nome": "DriverAvisoFn"
+  },
+  {
+    "arquivo": "supabase/functions/job-worker/message-fallback.ts",
+    "nome": "FallbackClient"
+  },
+  {
+    "arquivo": "supabase/functions/job-worker/message-fallback.ts",
+    "nome": "FallbackOptions"
+  },
+  {
+    "arquivo": "supabase/functions/job-worker/message-fallback.ts",
+    "nome": "FallbackOutcome"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-api/compararCotacao.ts",
+    "nome": "ComparacaoDeCotacao"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-api/compararCotacao.ts",
+    "nome": "CotacaoUapi"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-api/compararCotacao.ts",
+    "nome": "CotacaoV3"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-api/corpoRequisicao.ts",
+    "nome": "CorpoPedido"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-api/cotacaoPersistida.ts",
+    "nome": "LinhaDaCotacao"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-api/driverPosition.ts",
+    "nome": "PosicaoMotorista"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-api/geocode-fallback.ts",
+    "nome": "GeocodeFallbackDeps"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-api/geocode-fallback.ts",
+    "nome": "GeocodeFallbackResult"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-api/proofsSync.ts",
+    "nome": "ComprovantesResultado"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-gateway/route.ts",
+    "nome": "GatewayTarget"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-gateway/route.ts",
+    "nome": "RoutedCall"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-gateway/route.ts",
+    "nome": "RouteResult"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-token-refresh/integration-watchdog.ts",
+    "nome": "SilenceReason"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts",
+    "nome": "ResourceFreshness"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts",
+    "nome": "SnapshotHealth"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts",
+    "nome": "SnapshotHealthReason"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-token-refresh/snapshot-watchdog.ts",
+    "nome": "SnapshotResourceRow"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-token-refresh/uapi-direct.ts",
+    "nome": "UapiRefreshRequest"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-token-refresh/uapi-direct.ts",
+    "nome": "UapiRefreshResult"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-uapi/escritaUapi.ts",
+    "nome": "ACOES_NA_FILA"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-uapi/escritaUapi.ts",
+    "nome": "EscritaEnfileiravel"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-uapi/escritaUapi.ts",
+    "nome": "PedidoDeEscrita"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-uapi/import-history.ts",
+    "nome": "ProgressoImportacao"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-uapi/import-history.ts",
+    "nome": "VEHICLE_ID_PARA_SERVICE_TYPE"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-uapi/import-status.ts",
+    "nome": "ORDEM_STATUS"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-uapi/session-health.ts",
+    "nome": "SessionHealth"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-uapi/session-health.ts",
+    "nome": "SessionHealthInput"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-webhook/assignedDriver.ts",
+    "nome": "DadosMotoristaDoEvento"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-webhook/assignedDriver.ts",
+    "nome": "PedidoParaVeiculo"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-webhook/editSummary.ts",
+    "nome": "OrderEditDiff"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-webhook/featureFlag.ts",
+    "nome": "DRIVER_AUTO_EVALUATION_FLAG"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "nome": "DeliveryDecision"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-webhook/notificationQueue.ts",
+    "nome": "NotificacaoParaFila"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-webhook/notificationQueue.ts",
+    "nome": "ResultadoDaFila"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
+    "nome": "OrderStatusUpdaterDeps"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-webhook/replay.ts",
+    "nome": "RateLimitDecision"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-webhook/replay.ts",
+    "nome": "TRUSTED_IP_PATTERNS"
+  },
+  {
+    "arquivo": "supabase/functions/lalamove-webhook/signatureAggregate.ts",
+    "nome": "AggregateRow"
+  },
+  {
+    "arquivo": "supabase/functions/login-guard/index.ts",
+    "nome": "LoginGuardAction"
+  },
+  {
+    "arquivo": "supabase/functions/new-device-alert/authorize.ts",
+    "nome": "CallerCheck"
+  },
+  {
+    "arquivo": "supabase/functions/passkey-login/limite.ts",
+    "nome": "OpcoesDesafio"
+  },
+  {
+    "arquivo": "supabase/functions/passkey-login/limite.ts",
+    "nome": "ResultadoDesafio"
+  },
+  {
+    "arquivo": "supabase/functions/passkey-login/limite.ts",
+    "nome": "TipoDesafio"
+  },
+  {
+    "arquivo": "supabase/functions/passkey-register/verifyRegistration.ts",
+    "nome": "AuthenticatorAttestation"
+  },
+  {
+    "arquivo": "supabase/functions/passkey-register/verifyRegistration.ts",
+    "nome": "bytesToHex"
+  },
+  {
+    "arquivo": "supabase/functions/passkey-register/verifyRegistration.ts",
+    "nome": "VerifyRegistrationResult"
+  },
+  {
+    "arquivo": "supabase/functions/password-reset-request/rules.ts",
+    "nome": "Limiter"
+  },
+  {
+    "arquivo": "supabase/functions/password-reset-request/rules.ts",
+    "nome": "MAX_EMAIL_LENGTH"
+  },
+  {
+    "arquivo": "supabase/functions/route-analyzer/gate.ts",
+    "nome": "GateResult"
+  },
+  {
+    "arquivo": "supabase/functions/send-notification/fallback-channels.ts",
+    "nome": "FallbackChannel"
+  },
+  {
+    "arquivo": "supabase/functions/send-notification/message-id.ts",
+    "nome": "MessageIdParts"
+  },
+  {
+    "arquivo": "supabase/functions/send-notification/recipients.ts",
+    "nome": "RecipientRole"
+  },
+  {
+    "arquivo": "supabase/functions/send-notification/sms-dispatch.ts",
+    "nome": "SmsDispatchInput"
+  },
+  {
+    "arquivo": "supabase/functions/send-notification/sms-dispatch.ts",
+    "nome": "SmsDispatchResult"
+  },
+  {
+    "arquivo": "supabase/functions/send-notification/static-map.ts",
+    "nome": "StaticMapDeps"
+  },
+  {
+    "arquivo": "supabase/functions/send-notification/static-map.ts",
+    "nome": "StaticMapMarker"
+  },
+  {
+    "arquivo": "supabase/functions/simulate-driver-movement/replay.ts",
+    "nome": "ReplayPoint"
+  },
+  {
+    "arquivo": "supabase/functions/simulate-driver-movement/replay.ts",
+    "nome": "ReplayStep"
+  },
+  {
+    "arquivo": "supabase/functions/sms-callback/convert.ts",
+    "nome": "SmsDeliveryReport"
+  },
+  {
+    "arquivo": "supabase/functions/web-vitals/payload.ts",
+    "nome": "LinhaWebVital"
+  },
+  {
+    "arquivo": "supabase/functions/zapp-callback/inbound-exec.ts",
+    "nome": "ExecuteResult"
+  },
+  {
+    "arquivo": "supabase/functions/zapp-callback/ledger.ts",
+    "nome": "ApplyOptions"
+  },
+  {
+    "arquivo": "supabase/functions/zapp-callback/payload.ts",
+    "nome": "CallbackEvent"
+  },
+  {
+    "arquivo": "supabase/functions/zapp-callback/payload.ts",
+    "nome": "InboundContent"
+  },
+  {
+    "arquivo": "supabase/functions/zapp-callback/payload.ts",
+    "nome": "PROVIDER_STATUSES"
+  },
+  {
+    "arquivo": "supabase/functions/zapp-callback/security.ts",
+    "nome": "ParsedSignature"
+  },
+  {
+    "arquivo": "supabase/functions/zapp-callback/security.ts",
+    "nome": "VerifyOptions"
+  }
+]

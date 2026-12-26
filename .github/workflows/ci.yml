@@ -327,6 +327,10 @@ jobs:
         run: node scripts/ci/check-i18n-parity.mjs
       - name: Bundle inicial dentro do budget
         run: node scripts/ci/bundle-budget.mjs
+      # FE-179: export nomeado que nenhum arquivo importa. Substitui o
+      # knip/ts-prune planejado por um ratchet com baseline, sem dependencia nova.
+      - name: Nenhum export sem chamador novo
+        run: node scripts/ci/check-exports-sem-uso.mjs
       # Etapa 45: o teste de contrato parte do REGISTRO, entao uma edge nova que
       # nunca foi registrada passava liso. Esta guarda comeca pelo disco.
       - name: Nenhuma Edge Function nova sem contrato
