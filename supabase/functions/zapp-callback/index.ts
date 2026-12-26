@@ -17,7 +17,12 @@ import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { logger } from "../_shared/logger.ts";
-import { DEFAULT_VERSION, jsonResponse } from "../_shared/contract.ts";
+import {
+  DEFAULT_VERSION,
+  jsonResponse,
+  validateContract,
+} from "../_shared/contract.ts";
+import { getSchema } from "../_shared/schemas.ts";
 import { matchesAnySecret, readSecrets, verifyCallbackSignature } from "./security.ts";
 import { parseCallback } from "./payload.ts";
 import { applyCallback, type LedgerClient } from "./ledger.ts";
@@ -110,7 +115,30 @@ serve(async (req: Request): Promise<Response> => {
     return json({ error: "json_invalido" }, 400);
   }
 
-  const write = parseCallback(payload);
+  // O contrato `zapp-callback` passa a ser APLICADO: antes a edge lia o corpo e
+  // gravava no ledger sem schema nenhum, apoiada so na dispensa do guard
+  // (check-edge-contracts.mjs), que a classificava como "corpo opaco".
+  //
+  // A reprovacao NAO vira 422 de proposito. Este endpoint responde 2xx em tudo
+  // que nao sabe tratar (ver o cabecalho deste arquivo): o provedor reenfileira
+  // em nao-2xx, entao um corpo que nunca vai mudar viraria retentativa infinita.
+  // O payload fora do contrato segue o mesmo caminho do `payload_invalido` do
+  // parser — registrado no log, 200 com o motivo. Quem chega aqui ja passou pelo
+  // HMAC sobre os bytes crus, entao nao e caminho de chamador anonimo.
+  const contrato = validateContract(
+    getSchema("zapp-callback", DEFAULT_VERSION),
+    payload,
+    DEFAULT_VERSION,
+  );
+  if (!contrato.ok) {
+    logger.warn(
+      "[zapp-callback] corpo fora do contrato:",
+      contrato.body.error.fields.map((f) => f.field).join(",") || "(root)",
+    );
+    return json({ ok: true, ignored: "fora_do_contrato" });
+  }
+
+  const write = parseCallback(contrato.data);
   if (write.ignore) {
     // 200 de proposito: evento que nao sabemos tratar nao pode ser reenviado
     // eternamente. Fica registrado no log para diagnostico.

@@ -70,6 +70,13 @@ export const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
     type: "sms.status",
     data: { id: "dlr-1", status: "entregue", receiver: "5511999999999" },
   },
+  "zapp-callback": {
+    event: "message.status",
+    message_id: "zapp-1",
+    status: "delivered",
+    occurred_at: "2026-12-25T12:00:00Z",
+    sequence: 7,
+  },
   "external-companies": { action: "stats" },
   "external-db-bridge": { operation: "select", table: "drivers" },
   "lalamove-gateway": { action: "cities" },
@@ -140,6 +147,10 @@ export const WRONG_TYPE: Record<ContractName, FieldCase> = {
   "simulate-driver-movement": { payload: { cursor: "1" }, field: "cursor" },
   "llm-wh": { payload: { event: 123 }, field: "event" },
   "sms-callback": { payload: { type: 123 }, field: "type" },
+  "zapp-callback": {
+    payload: { event: "message.status", sequence: "sete" },
+    field: "sequence",
+  },
   "external-companies": {
     payload: { action: "list", table: "companies", limit: "cinquenta" },
     field: "limit",
@@ -214,6 +225,7 @@ export const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
   "simulate-driver-movement": { payload: { steps: 0 }, field: "steps" },
   "llm-wh": { payload: { event: "" }, field: "event" },
   "sms-callback": { payload: { type: "" }, field: "type" },
+  "zapp-callback": { payload: { event: "" }, field: "event" },
   "external-companies": {
     payload: { action: "get", table: "companies", id: "" },
     field: "id",

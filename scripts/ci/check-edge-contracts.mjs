@@ -34,8 +34,6 @@ export const SEM_CONTRATO_POR_DESENHO = new Map([
   ["seed-fix-rls", "edge legada de manutencao (AGENTS.md)"],
   // Navegador so manda `report-uri`; nao ha campo de negocio.
   ["telemetry-csp-report", "recebe apenas relatorio CSP do navegador"],
-  // Webhook de terceiro com corpo livre; autentica por assinatura.
-  ["zapp-callback", "webhook de terceiro, corpo opaco validado por assinatura"],
   // Recebedor da malha de eventos (kit promo-tarefas vendorizado). O corpo JA tem
   // contrato, so nao e o desta casa: o envelope e conferido pelo kit contra os
   // contratos publicados do ecossistema (contratos/eventos/<tipo>/v1.json, modo

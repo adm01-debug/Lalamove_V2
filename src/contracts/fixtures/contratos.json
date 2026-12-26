@@ -836,6 +836,37 @@
         "id": "v5-1",
         "page": ""
       }
+    },
+    {
+      "contrato": "zapp-callback",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "event": "message.status",
+        "message_id": "zapp-1",
+        "status": "delivered",
+        "occurred_at": "2026-12-25T12:00:00Z",
+        "sequence": 7
+      }
+    },
+    {
+      "contrato": "zapp-callback",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "sequence",
+      "payload": {
+        "event": "message.status",
+        "sequence": "sete"
+      }
+    },
+    {
+      "contrato": "zapp-callback",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "event",
+      "payload": {
+        "event": ""
+      }
     }
   ]
 }

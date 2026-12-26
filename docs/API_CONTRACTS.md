@@ -250,14 +250,19 @@ Efeitos colaterais são evitados: funções que disparam e-mail/IA/notificaçõe
 | lalamove-api              |    ✅     | união por `action`; input MESCLADO (query + corpo)                |
 | lalamove-uapi             |    ✅     | união por `action` (24 ações); input mesclado (query + corpo)      |
 | geo-admin                 |    ✅     | união por `action` (2 ações); `token_id` = ObjectId de 24 hex      |
+| zapp-callback             |    ✅     | contrato permissivo após o HMAC; corpo fora do contrato → 200 ignorado |
 
-**27 de 27** Edge Functions com entrada validada pela camada. `contract.test.ts` tem um teste que falha se o
-registro deixar de cobrir 27 contratos, e as fixtures são `Record<ContractName, …>`: uma função nova sem
-contrato não compila o job `Deno Contract Tests`.
+**30 de 30** Edge Functions com entrada validada pela camada. `contract.test.ts` tem um teste que falha se o
+registro deixar de cobrir 30 contratos, outro que falha se algum contrato do registro não for aplicado no
+`index.ts` da sua edge, e as fixtures são `Record<ContractName, …>`: uma função nova sem contrato não
+compila o job `Deno Contract Tests`.
 
-Fora da camada, de propósito: `apply-fixes`, `seed-fix-rls`, `telemetry-csp-report` e `zapp-callback` — as
-duas primeiras são edges legadas de manutenção (ver `AGENTS.md`), a terceira só recebe `report-uri` do
-navegador e a quarta é webhook de terceiro com corpo livre. Nenhuma delas aceita payload de negócio.
+Fora da camada, de propósito (lista completa em `SEM_CONTRATO_POR_DESENHO`, em
+`scripts/ci/check-edge-contracts.mjs`): `apply-fixes` e `seed-fix-rls` (edges legadas de manutenção, ver
+`AGENTS.md`), `telemetry-csp-report` (só recebe `report-uri` do navegador), `eventos-inbox` (contrato é do
+ecossistema `contratos/eventos/*`, HMAC sobre bytes crus) e `dp-sync`, `singu-sync`, `mfa-session-log` (cron
+ou ação autenticada, sem corpo). Nenhuma delas lê payload de negócio — o guard revoga a dispensa sozinho no
+dia em que a edge passar a interpretar o corpo como JSON.
 
 `geo-admin` roda o gate de papel **antes** de ler o corpo (etapa 206): um chamador sem papel admin recebe
 401/403, não 422, e não descobre o formato do payload.

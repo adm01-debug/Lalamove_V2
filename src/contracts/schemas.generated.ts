@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 c9cba4ee58e458c53188dacb63a577780f04a415fe7b6da226fe422df845f71d)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 57ff36ebabeec2713b90277c0659f27d531ff507c7bb2a36e34a860aaa80370c)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -1069,6 +1069,39 @@ const smsCallbackV1 = z
   .passthrough();
 const smsCallbackV2 = smsCallbackV1;
 
+// zapp-callback (etapa 400 / este contrato) -------------------------------
+/**
+ * Callback do Zapp Web V2: recibo de mensagem, resposta do motorista, aviso de
+ * instancia e descadastro. A edge autentica por HMAC sobre os BYTES CRUS, entao
+ * o contrato nunca substitui a assinatura — ele documenta o envelope e barra
+ * corpo que nao seja objeto.
+ *
+ * Dois envelopes convivem (`unwrapPayload`, zapp-callback/payload.ts:137): os
+ * campos na raiz, ou aninhados em `data` quando a raiz nao tem `event`. Por
+ * isso `data` e opcional e tudo passa com `.passthrough()`.
+ *
+ * Cada campo aparece sob varios nomes (`client_message_id`/`clientMessageId`,
+ * `message_id`/`messageId`/`id`, `phone`/`contact_phone`/`number`/`remote_jid`),
+ * e `payload.ts` normaliza com `asString`/`asNumber`. O contrato tipa os nomes
+ * canonicos, deixa os apelidos passarem e NAO fecha `event` no vocabulario de
+ * CALLBACK_EVENTS: evento novo do Zapp hoje responde 2xx ignorado, e o
+ * vocabulario ja e travado por scripts/ci/contrato-zapp.mjs contra a copia do
+ * outro lado. Fechar aqui transformaria "evento que ainda nao tratamos" em
+ * recusa — e o provedor reenfileira em nao-2xx.
+ */
+const zappCallbackV1 = z
+  .object({
+    event: z.string().trim().min(1).max(64).optional(),
+    client_message_id: z.string().trim().min(1).max(200).optional(),
+    message_id: z.string().trim().min(1).max(200).optional(),
+    status: z.string().trim().min(1).max(32).optional(),
+    occurred_at: z.string().trim().min(1).max(64).optional(),
+    sequence: z.number().int().optional(),
+    data: z.unknown().optional(),
+  })
+  .passthrough();
+const zappCallbackV2 = zappCallbackV1;
+
 // ── Registro central de contratos ────────────────────────────────────────────
 
 // send-manual-message (etapa 132) ------------------------------------------
@@ -1130,7 +1163,8 @@ export type ContractName =
   | "web-vitals"
   | "sms-callback"
   | "send-manual-message"
-  | "password-reset-request";
+  | "password-reset-request"
+  | "zapp-callback";
 
 type VersionedSchema = Record<ContractVersion, z.ZodTypeAny>;
 
@@ -1173,6 +1207,7 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
     v1: passwordResetRequestV1,
     v2: passwordResetRequestV2,
   },
+  "zapp-callback": { v1: zappCallbackV1, v2: zappCallbackV2 },
 };
 
 /**
@@ -1192,6 +1227,9 @@ export const OPTIONAL_BODY_CONTRACTS: readonly ContractName[] = [
   // Webhook do provedor de SMS: o corpo é do provedor e varia por fornecedor.
   // Corpo que não reconhecemos responde 2xx sem gravar (ver sms-callback/index.ts).
   "sms-callback",
+  // Mesma razão no callback do Zapp: todo campo do envelope é opcional porque o
+  // provedor manda uns na raiz e outros em `data` (ver zappCallbackV1).
+  "zapp-callback",
 ] as const;
 
 /**
