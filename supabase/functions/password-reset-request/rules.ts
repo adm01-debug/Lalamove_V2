@@ -39,10 +39,4 @@ export function normalizeEmail(value: unknown): string | null {
   return EMAIL_RE.test(email) ? email : null;
 }
 
-/** Primeiro IP do X-Forwarded-For, ou o header da CDN; null quando nao ha. */
-export function clientIp(headers: Headers): string | null {
-  const forwarded = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  if (forwarded) return forwarded;
-  const cdn = headers.get("cf-connecting-ip")?.trim();
-  return cdn || null;
-}
+export { clientIp } from "../login-guard/request.ts";
