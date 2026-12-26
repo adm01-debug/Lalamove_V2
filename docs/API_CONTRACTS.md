@@ -251,18 +251,23 @@ Efeitos colaterais são evitados: funções que disparam e-mail/IA/notificaçõe
 | lalamove-uapi             |    ✅     | união por `action` (24 ações); input mesclado (query + corpo)      |
 | geo-admin                 |    ✅     | união por `action` (2 ações); `token_id` = ObjectId de 24 hex      |
 | zapp-callback             |    ✅     | contrato permissivo após o HMAC; corpo fora do contrato → 200 ignorado |
+| dp-sync                   |    ✅     | corpo opcional; contrato DEPOIS do gate de papel (admin/manager)  |
+| singu-sync                |    ✅     | corpo opcional; contrato DEPOIS do gate de papel (admin/manager)  |
+| mfa-session-log           |    ✅     | corpo opcional; contrato depois do Bearer; 401/405 no envelope    |
+| telemetry-csp-report      |    ✅     | `report-uri` ou Reporting API; fora do contrato → 204 ignorado     |
 
-**30 de 30** Edge Functions com entrada validada pela camada. `contract.test.ts` tem um teste que falha se o
-registro deixar de cobrir 30 contratos, outro que falha se algum contrato do registro não for aplicado no
+**34 de 34** Edge Functions com entrada validada pela camada. `contract.test.ts` tem um teste que falha se o
+registro deixar de cobrir 34 contratos, outro que falha se algum contrato do registro não for aplicado no
 `index.ts` da sua edge, e as fixtures são `Record<ContractName, …>`: uma função nova sem contrato não
 compila o job `Deno Contract Tests`.
 
 Fora da camada, de propósito (lista completa em `SEM_CONTRATO_POR_DESENHO`, em
-`scripts/ci/check-edge-contracts.mjs`): `apply-fixes` e `seed-fix-rls` (edges legadas de manutenção, ver
-`AGENTS.md`), `telemetry-csp-report` (só recebe `report-uri` do navegador), `eventos-inbox` (contrato é do
-ecossistema `contratos/eventos/*`, HMAC sobre bytes crus) e `dp-sync`, `singu-sync`, `mfa-session-log` (cron
-ou ação autenticada, sem corpo). Nenhuma delas lê payload de negócio — o guard revoga a dispensa sozinho no
-dia em que a edge passar a interpretar o corpo como JSON.
+`scripts/ci/check-edge-contracts.mjs`): `eventos-inbox` — o corpo JÁ tem contrato, só não é o desta casa: o
+envelope é conferido pelo kit vendorizado contra `contratos/eventos/<tipo>/v1.json`
+(`PROMO_EVENTOS_CONTRATO=exigir`) e a assinatura é HMAC sobre os bytes crus; `index.ts` é cópia literal do
+kit, reprovada por `scripts/check-promo-tarefas.mjs` se editada. As entradas `apply-fixes` e `seed-fix-rls`
+não têm diretório em `supabase/functions/` (não são endpoint). O guard revoga a dispensa sozinho no dia em
+que a edge passar a interpretar o corpo como JSON.
 
 `geo-admin` roda o gate de papel **antes** de ler o corpo (etapa 206): um chamador sem papel admin recebe
 401/403, não 422, e não descobre o formato do payload.

@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 57ff36ebabeec2713b90277c0659f27d531ff507c7bb2a36e34a860aaa80370c)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 e35c50c86c46239989d2a24e66cdd15aeba413a61b82f0c30b169ce1bfd8b634)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -347,6 +347,51 @@ const escalateAlertsV2 = escalateAlertsV1;
 // lalamove-token-refresh — cron horário; o corpo é ignorado.
 const lalamoveTokenRefreshV1 = cronWorkerBody;
 const lalamoveTokenRefreshV2 = lalamoveTokenRefreshV1;
+
+// dp-sync / singu-sync — espelhamento por cron ou ação de admin; o corpo é
+// ignorado (o papel vem do JWT). Contrato registrado para que nenhuma edge que
+// aceite POST fique fora do registro e para servir `?contract=schema`.
+const dpSyncV1 = cronWorkerBody;
+const dpSyncV2 = dpSyncV1;
+
+const singuSyncV1 = cronWorkerBody;
+const singuSyncV2 = singuSyncV1;
+
+// mfa-session-log — registro de sessão autenticado por Bearer; o corpo é ignorado.
+const mfaSessionLogV1 = cronWorkerBody;
+const mfaSessionLogV2 = mfaSessionLogV1;
+
+// telemetry-csp-report — relatório de violação de CSP mandado pelo NAVEGADOR em
+// dois formatos: legado (`report-uri`) `{ "csp-report": {...} }` e Reporting API
+// (`report-to`) `[{ type, body }]`. O array é normalizado para `{ reports: [...] }`
+// antes do parse para que a falha aponte um CAMPO, e não a raiz de uma união.
+// O corpo nunca é persistido e a edge responde 204 mesmo fora do contrato
+// (navegador ignora erro de report-uri) — ver telemetry-csp-report/index.ts.
+const cspReportItem = z
+  .object({
+    type: z.string().trim().max(64).optional(),
+    body: z.record(z.string(), z.unknown()).optional(),
+  })
+  .passthrough();
+
+const telemetryCspReportV1 = z.preprocess(
+  (valor) => (Array.isArray(valor) ? { reports: valor } : valor),
+  z
+    .object({
+      "csp-report": z.record(z.string(), z.unknown()).optional(),
+      reports: z.array(cspReportItem).max(20).optional(),
+    })
+    .passthrough()
+    .refine(
+      (corpo) => corpo["csp-report"] !== undefined || corpo.reports !== undefined,
+      {
+        path: ["csp-report"],
+        message:
+          "informe `csp-report` (report-uri) ou a lista `reports` (Reporting API)",
+      },
+    ),
+);
+const telemetryCspReportV2 = telemetryCspReportV1;
 
 const getMapboxTokenV1 = cronWorkerBody.extend({
   healthCheck: z.boolean().optional(),
@@ -1164,7 +1209,11 @@ export type ContractName =
   | "sms-callback"
   | "send-manual-message"
   | "password-reset-request"
-  | "zapp-callback";
+  | "zapp-callback"
+  | "dp-sync"
+  | "singu-sync"
+  | "mfa-session-log"
+  | "telemetry-csp-report";
 
 type VersionedSchema = Record<ContractVersion, z.ZodTypeAny>;
 
@@ -1188,6 +1237,13 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
   "lalamove-token-refresh": {
     v1: lalamoveTokenRefreshV1,
     v2: lalamoveTokenRefreshV2,
+  },
+  "dp-sync": { v1: dpSyncV1, v2: dpSyncV2 },
+  "singu-sync": { v1: singuSyncV1, v2: singuSyncV2 },
+  "mfa-session-log": { v1: mfaSessionLogV1, v2: mfaSessionLogV2 },
+  "telemetry-csp-report": {
+    v1: telemetryCspReportV1,
+    v2: telemetryCspReportV2,
   },
   "llm-wh": { v1: llmWhV1, v2: llmWhV2 },
   "mcp-query": { v1: mcpQueryV1, v2: mcpQueryV2 },
@@ -1219,6 +1275,10 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
  */
 export const OPTIONAL_BODY_CONTRACTS: readonly ContractName[] = [
   "check-driver-alerts",
+  // Cron/ação de admin: o despachante manda `{time}` ou corpo nenhum.
+  "dp-sync",
+  "singu-sync",
+  "mfa-session-log",
   "escalate-alerts",
   "get-mapbox-token",
   "lalamove-token-refresh",

@@ -3,9 +3,14 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { requireRole } from "../_shared/auth.ts";
 import { corsFor } from "../_shared/cors.ts";
 import {
+  errorResponse,
   jsonResponse,
+  parseJsonBody,
   resolveContractVersion,
+  validateContract,
 } from "../_shared/contract.ts";
+import { getSchema } from "../_shared/schemas.ts";
+import { trackContractUsage } from "../_shared/telemetry.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 import { comPrazo, TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 
@@ -133,6 +138,19 @@ serve(async (req) => {
 
   const authCheck = await requireRole(req, ["admin", "manager"]);
   if (authCheck.error) return authCheck.error;
+
+  // Contrato de entrada DEPOIS do gate de papel: quem nao tem papel recebe
+  // 401/403 e nao descobre o formato do payload (mesma ordem de `geo-admin`).
+  const contractVersion = resolveContractVersion(req);
+  trackContractUsage("dp-sync", contractVersion);
+  const parsedBody = await parseJsonBody(req, contractVersion);
+  if (!parsedBody.ok) return errorResponse(parsedBody, corsFor(req));
+  const contract = validateContract(
+    getSchema("dp-sync", contractVersion),
+    parsedBody.value,
+    contractVersion,
+  );
+  if (!contract.ok) return errorResponse(contract, corsFor(req));
 
   const dpUrl = (Deno.env.get("DP_SUPABASE_URL") ?? "").replace(/\/$/, "");
   const dpKey = Deno.env.get("DP_SUPABASE_SECRET_KEY") ??

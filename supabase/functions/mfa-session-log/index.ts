@@ -17,12 +17,19 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { clientIp } from "../login-guard/request.ts";
 import { aalFromClaim } from "./aal.ts";
 import {
+  buildErrorBody,
   DEFAULT_VERSION,
+  ERROR_CODES,
+  errorResponse,
   jsonResponse,
+  parseJsonBody,
   resolveContractVersion,
+  validateContract,
   type ContractVersion,
 } from "../_shared/contract.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { getSchema } from "../_shared/schemas.ts";
+import { trackContractUsage } from "../_shared/telemetry.ts";
 
 // Etapa 35: o 200 também leva `x-contract-version`. `login-guard` roda com
 // `verify_jwt=false`, então a versão vem do header quando o cliente manda.
@@ -40,10 +47,34 @@ Deno.serve(async (req: Request): Promise<Response> => {
   if (contractRes) return contractRes;
   const version = resolveContractVersion(req);
   if (req.method === "OPTIONS") return new Response(null, { status: 204 });
-  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, version);
+  if (req.method !== "POST") {
+    return json(
+      buildErrorBody(ERROR_CODES.INVALID_REQUEST, "Metodo nao permitido.", [], version),
+      405,
+      version,
+    );
+  }
 
   const authHeader = req.headers.get("Authorization") ?? "";
-  if (!authHeader.startsWith("Bearer ")) return json({ error: "unauthorized" }, 401, version);
+  if (!authHeader.startsWith("Bearer ")) {
+    return json(
+      buildErrorBody(ERROR_CODES.UNAUTHORIZED, "Autenticacao obrigatoria.", [], version),
+      401,
+      version,
+    );
+  }
+
+  // Contrato de entrada: corpo opcional (a edge nao le campo nenhum), mas corpo
+  // com tipo errado responde 422 no formato unico em vez de ser ignorado.
+  trackContractUsage("mfa-session-log", version);
+  const parsedBody = await parseJsonBody(req, version);
+  if (!parsedBody.ok) return errorResponse(parsedBody, { "Cache-Control": "no-store" });
+  const contract = validateContract(
+    getSchema("mfa-session-log", version),
+    parsedBody.value,
+    version,
+  );
+  if (!contract.ok) return errorResponse(contract, { "Cache-Control": "no-store" });
 
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,
@@ -55,7 +86,13 @@ Deno.serve(async (req: Request): Promise<Response> => {
   const { data: auth, error: authError } = await supabase.auth.getUser(
     authHeader.slice("Bearer ".length),
   );
-  if (authError || !auth?.user) return json({ error: "unauthorized" }, 401, version);
+  if (authError || !auth?.user) {
+    return json(
+      buildErrorBody(ERROR_CODES.UNAUTHORIZED, "Autenticacao obrigatoria.", [], version),
+      401,
+      version,
+    );
+  }
 
   const token = authHeader.slice("Bearer ".length);
   let aalClaim: string | undefined;

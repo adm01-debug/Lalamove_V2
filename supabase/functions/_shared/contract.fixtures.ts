@@ -60,6 +60,16 @@ export const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
   "escalate-alerts": {},
   "get-mapbox-token": {},
   "lalamove-token-refresh": {},
+  "dp-sync": {},
+  "singu-sync": {},
+  "mfa-session-log": {},
+  "telemetry-csp-report": {
+    "csp-report": {
+      "violated-directive": "script-src",
+      "document-uri": "https://app.example.com/orders?id=1",
+      "blocked-uri": "https://cdn.exemplo.com/x.js",
+    },
+  },
   "simulate-driver-movement": {},
   "llm-wh": {
     eventType: "ORDER_STATUS_CHANGED",
@@ -139,6 +149,13 @@ export const WRONG_TYPE: Record<ContractName, FieldCase> = {
   },
   "check-driver-alerts": { payload: { time: 123 }, field: "time" },
   "escalate-alerts": { payload: { time: 123 }, field: "time" },
+  "dp-sync": { payload: { time: 123 }, field: "time" },
+  "singu-sync": { payload: { time: 123 }, field: "time" },
+  "mfa-session-log": { payload: { time: 123 }, field: "time" },
+  "telemetry-csp-report": {
+    payload: { "csp-report": "script-src" },
+    field: "csp-report",
+  },
   "get-mapbox-token": {
     payload: { healthCheck: "true" },
     field: "healthCheck",
@@ -220,6 +237,11 @@ export const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
   // é o único "vazio" que o contrato rejeita.
   "check-driver-alerts": { payload: { time: 123 }, field: "time" },
   "escalate-alerts": { payload: { time: 123 }, field: "time" },
+  "dp-sync": { payload: { time: 123 }, field: "time" },
+  "singu-sync": { payload: { time: 123 }, field: "time" },
+  "mfa-session-log": { payload: { time: 123 }, field: "time" },
+  // String vazia onde se espera o objeto do relatório.
+  "telemetry-csp-report": { payload: { "csp-report": "" }, field: "csp-report" },
   "get-mapbox-token": { payload: { healthCheck: null }, field: "healthCheck" },
   "lalamove-token-refresh": { payload: { time: 123 }, field: "time" },
   "simulate-driver-movement": { payload: { steps: 0 }, field: "steps" },

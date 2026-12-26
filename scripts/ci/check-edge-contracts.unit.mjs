@@ -84,13 +84,14 @@ test("registro ilegivel derruba a guarda em vez de passar vazio", () => {
 });
 
 test("dispensa vale para corpo opaco (HMAC/relatorio) e nao gera problema", () => {
-  // telemetry-csp-report recebe o `report-uri` do navegador: nenhum campo de
-  // negocio escolhido pelo chamador. (O exemplo era `zapp-callback`, que deixou
-  // de ser dispensado quando ganhou contrato em CONTRACT_REGISTRY.)
+  // eventos-inbox autentica por HMAC sobre os BYTES CRUS e tem contrato proprio
+  // (contratos/eventos/*), nao o desta camada. (Os exemplos anteriores,
+  // `zapp-callback` e `telemetry-csp-report`, sairam da lista ao ganhar
+  // contrato em CONTRACT_REGISTRY.)
   const raiz = repoFalso(
     {
       "com-contrato": CAMADA,
-      "telemetry-csp-report": 'const raw = await req.text();\nresumir(raw);\n',
+      "eventos-inbox": 'const raw = await req.text();\nresumir(raw);\n',
     },
     SCHEMAS,
   );
@@ -106,7 +107,7 @@ test("dispensa de edge que passou a ler JSON e revogada", () => {
   const raiz = repoFalso(
     {
       "com-contrato": CAMADA,
-      "telemetry-csp-report": 'const b = await req.json();\n',
+      "eventos-inbox": 'const b = await req.json();\n',
     },
     SCHEMAS,
   );

@@ -32,8 +32,6 @@ export const SEM_CONTRATO_POR_DESENHO = new Map([
   // Legadas de manutencao manual, documentadas no AGENTS.md.
   ["apply-fixes", "edge legada de manutencao (AGENTS.md)"],
   ["seed-fix-rls", "edge legada de manutencao (AGENTS.md)"],
-  // Navegador so manda `report-uri`; nao ha campo de negocio.
-  ["telemetry-csp-report", "recebe apenas relatorio CSP do navegador"],
   // Recebedor da malha de eventos (kit promo-tarefas vendorizado). O corpo JA tem
   // contrato, so nao e o desta casa: o envelope e conferido pelo kit contra os
   // contratos publicados do ecossistema (contratos/eventos/<tipo>/v1.json, modo
@@ -44,10 +42,6 @@ export const SEM_CONTRATO_POR_DESENHO = new Map([
   // evento da malha nasceria marcado como obsoleto; e o index.ts e copia literal
   // do kit, conferida por scripts/check-promo-tarefas.mjs, que reprova se editado.
   ["eventos-inbox", "recebedor da malha: contrato e do ecossistema (contratos/eventos/*), assinatura HMAC sobre bytes crus"],
-  // Cron/acao autenticada por JWT: nenhuma le `req.json`/`req.text`.
-  ["dp-sync", "sincronizacao por cron sem corpo; papel vem do JWT"],
-  ["singu-sync", "sincronizacao por cron sem corpo; papel vem do JWT"],
-  ["mfa-session-log", "registro autenticado por Bearer, sem corpo"],
 ]);
 
 /** Nomes de contrato declarados em `CONTRACT_REGISTRY` (chaves no topo do objeto). */
