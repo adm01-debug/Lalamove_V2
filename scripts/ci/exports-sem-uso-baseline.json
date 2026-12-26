@@ -2641,10 +2641,6 @@
   },
   {
     "arquivo": "supabase/functions/zapp-callback/payload.ts",
-    "nome": "CALLBACK_EVENTS"
-  },
-  {
-    "arquivo": "supabase/functions/zapp-callback/payload.ts",
     "nome": "CallbackEvent"
   },
   {
