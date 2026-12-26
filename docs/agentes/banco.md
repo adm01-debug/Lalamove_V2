@@ -141,8 +141,9 @@ Regra para qualquer agente: **nunca imprima esses valores** (nem em chat, commit
   `provision_tracking_partitions()` quebra a inserção de GPS e deixa linha presa na partição DEFAULT.
 - Rotinas de limpeza (`run_daily_cleanup`, `cleanup_expired_tokens`, `cleanup_old_login_attempts`,
   `cleanup_old_cron_logs`) **existem e não estão agendadas** — ver `docs/CRON_JOBS.md` antes de criar outra.
-- Fluxo pré-login (lockout, reset de senha, MFA) depende de RPCs `SECURITY DEFINER` com `EXECUTE` para
-  `anon` (`check_login_lockout_v2`, `record_failed_login_v2`). `REVOKE` nessas funções derruba o login.
+- Fluxo pré-login (lockout, reset de senha, MFA): `check_login_lockout_v2` é `SECURITY DEFINER` com `EXECUTE`
+  para `anon` (`REVOKE` nela derruba o login). `record_failed_login_v2` e `clear_login_attempts` são só
+  `service_role` (`20261231160000`): a escrita passa pela edge `login-guard`.
 - Sessões paralelas commitam no mesmo repo e no mesmo banco: re-sync antes de editar e confira
   `max(version)` antes de registrar migration.
 
