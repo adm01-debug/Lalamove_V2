@@ -25,6 +25,8 @@ import {
 import { corsFor } from "../_shared/cors.ts";
 import { isServiceKeyToken } from "../_shared/serviceKey.ts";
 import {
+  buildErrorBody,
+  errorCodeForStatus,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -41,6 +43,18 @@ const TOKENS_API = "https://api.mapbox.com/tokens/v2";
 function json(req: Request, body: unknown, status = 200): Response {
   // Etapa 35: o 200 também leva `x-contract-version`.
   return jsonResponse(body, status, corsFor(req), resolveContractVersion(req));
+}
+
+// Falha sempre no envelope unico do contrato (code/message/fields), igual ao
+// 422 da validacao: antes cada 401/403/500 daqui saia como `{ error: "texto" }`.
+function erro(req: Request, message: string, status: number): Response {
+  const version = resolveContractVersion(req);
+  return jsonResponse(
+    buildErrorBody(errorCodeForStatus(status), message, [], version),
+    status,
+    corsFor(req),
+    version,
+  );
 }
 
 // verify_jwt=true ja validou a assinatura; aqui so lemos o payload para saber
@@ -72,7 +86,7 @@ serve(async (req) => {
   const contractRes = contractSchemaResponse(req, "geo-admin");
   if (contractRes) return contractRes;
   if (req.method === "OPTIONS") return new Response(null, { headers: corsFor(req) });
-  if (req.method !== "POST") return json(req, { error: "Method not allowed" }, 405);
+  if (req.method !== "POST") return erro(req, "Method not allowed", 405);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
   const supabase = createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -82,7 +96,7 @@ serve(async (req) => {
   // operacao fica no nivel de administrador — gerente nao cunha nem apaga credencial.
   const { uid, isServiceRole } = getCaller(req);
   if (!isServiceRole) {
-    if (!uid) return json(req, { error: "Unauthorized" }, 401);
+    if (!uid) return erro(req, "Unauthorized", 401);
     // has_role() depende de auth.uid(), que e null com service_role; com o client
     // service_role (bypassa RLS) consultamos user_roles replicando a condicao.
     const { data: roles, error: rolesError } = await supabase
@@ -90,12 +104,12 @@ serve(async (req) => {
       .select("role, is_active, expires_at")
       .eq("user_id", uid)
       .eq("role", "admin");
-    if (rolesError) return json(req, { error: "Internal server error" }, 500);
+    if (rolesError) return erro(req, "Internal server error", 500);
     const now = Date.now();
     const allowed = (roles ?? []).some(
       (r) => r.is_active === true && (!r.expires_at || new Date(r.expires_at).getTime() > now),
     );
-    if (!allowed) return json(req, { error: "Forbidden: requires admin role" }, 403);
+    if (!allowed) return erro(req, "Forbidden: requires admin role", 403);
   }
 
   // Etapa 206: o gate de papel acima roda ANTES da leitura do corpo, de proposito —
@@ -116,9 +130,7 @@ serve(async (req) => {
   const username = Deno.env.get("MAPBOX_USERNAME");
   const adminToken = Deno.env.get("MAPBOX_TOKENS_API_TOKEN");
   if (!username || !adminToken) {
-    return json(req, {
-      error: "MAPBOX_USERNAME e MAPBOX_TOKENS_API_TOKEN precisam estar configurados como secrets",
-    }, 500);
+    return erro(req, "MAPBOX_USERNAME e MAPBOX_TOKENS_API_TOKEN precisam estar configurados como secrets", 500);
   }
 
   // Id de correlacao para o audit_log: resource_id e UUID NOT NULL, e o id de
@@ -148,7 +160,7 @@ serve(async (req) => {
       const previous = serverTokens[0];
 
       if (!previous) {
-        return json(req, { error: "Nenhum token secreto (sk.) de servico encontrado para herdar scopes" }, 409);
+        return erro(req, "Nenhum token secreto (sk.) de servico encontrado para herdar scopes", 409);
       }
 
       const note = body.note ?? `${previous.note ?? "lalamove-v2-server"} rotated ${new Date().toISOString().slice(0, 10)}`;
@@ -168,7 +180,7 @@ serve(async (req) => {
         });
       }
       if (payload.scopes.length === 0) {
-        return json(req, { error: "Token atual nao tem scopes para herdar; crie o novo manualmente" }, 409);
+        return erro(req, "Token atual nao tem scopes para herdar; crie o novo manualmente", 409);
       }
 
       const createRes = await fetch(`${TOKENS_API}/${encodeURIComponent(username)}?access_token=${encodeURIComponent(adminToken)}`, {
@@ -178,11 +190,11 @@ serve(async (req) => {
         body: JSON.stringify(payload),
       });
       if (!createRes.ok) {
-        return json(req, { error: `Tokens API create ${createRes.status}: ${(await createRes.text()).slice(0, 200)}` }, 502);
+        return erro(req, `Tokens API create ${createRes.status}: ${(await createRes.text()).slice(0, 200)}`, 502);
       }
       const created = (await createRes.json()).token as MapboxToken | undefined;
       const invalid = validateNewToken(created?.token, created?.scopes ?? payload.scopes);
-      if (invalid) return json(req, { error: invalid }, 502);
+      if (invalid) return erro(req, invalid, 502);
 
       await audit("mapbox_token.rotate", {
         correlation_id: correlationId,
@@ -222,15 +234,15 @@ serve(async (req) => {
       // uso, o gateway cai na proxima requisicao e nao ha como voltar atras.
       const tokens = await listTokens(username, adminToken);
       const target = tokens.find((t) => t.id === tokenId);
-      if (!target) return json(req, { error: "token_id nao encontrado na conta" }, 404);
+      if (!target) return erro(req, "token_id nao encontrado na conta", 404);
       if ((target.usage ?? "").toLowerCase() !== "sk") {
-        return json(req, { error: "So tokens secretos (sk.) sao revogados aqui" }, 409);
+        return erro(req, "So tokens secretos (sk.) sao revogados aqui", 409);
       }
       const otherSecrets = tokens.filter(
         (t) => t.id !== target.id && (t.usage ?? "").toLowerCase() === "sk",
       );
       if (otherSecrets.length === 0) {
-        return json(req, { error: "esse e o unico token secreto restante; criar o novo antes de revogar" }, 409);
+        return erro(req, "esse e o unico token secreto restante; criar o novo antes de revogar", 409);
       }
 
       const delRes = await fetch(
@@ -238,7 +250,7 @@ serve(async (req) => {
         { method: "DELETE", signal: AbortSignal.timeout(TIMEOUT_CURTO_MS) },
       );
       if (!delRes.ok) {
-        return json(req, { error: `Tokens API delete ${delRes.status}: ${(await delRes.text()).slice(0, 200)}` }, 502);
+        return erro(req, `Tokens API delete ${delRes.status}: ${(await delRes.text()).slice(0, 200)}`, 502);
       }
 
       await audit("mapbox_token.revoke", {
@@ -251,9 +263,9 @@ serve(async (req) => {
       return json(req, { revoked: true, token_id: target.id });
     }
 
-    return json(req, { error: "action desconhecida (rotate-mapbox-token | revoke-mapbox-token)" }, 400);
+    return erro(req, "action desconhecida (rotate-mapbox-token | revoke-mapbox-token)", 400);
   } catch (err) {
     console.error("geo-admin:", err instanceof Error ? err.message : err);
-    return json(req, { error: "Internal server error" }, 500);
+    return erro(req, "Internal server error", 500);
   }
 });

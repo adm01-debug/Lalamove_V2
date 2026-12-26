@@ -180,6 +180,20 @@ export const ERROR_CODES = {
 export type ErrorCode = (typeof ERROR_CODES)[keyof typeof ERROR_CODES];
 
 /**
+ * Codigo do envelope a partir do status HTTP, para as falhas que nao vem da
+ * validacao de schema. Mantem o mapeamento num lugar so: sem isso cada edge
+ * escolhia um literal diferente (ou `code: undefined`) para o mesmo 401.
+ */
+export function errorCodeForStatus(status: number): ErrorCode {
+  if (status === 401) return ERROR_CODES.UNAUTHORIZED;
+  if (status === 403) return ERROR_CODES.FORBIDDEN;
+  if (status === 422) return ERROR_CODES.VALIDATION_FAILED;
+  if (status === 429) return ERROR_CODES.RATE_LIMITED;
+  if (status >= 500) return ERROR_CODES.INTERNAL_ERROR;
+  return ERROR_CODES.INVALID_REQUEST;
+}
+
+/**
  * Converte um ZodError em lista de campos no formato único.
  * Cada issue vira { field, message, code } — `field` usa dot-notation.
  */

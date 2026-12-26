@@ -331,6 +331,8 @@ jobs:
       # nunca foi registrada passava liso. Esta guarda comeca pelo disco.
       - name: Nenhuma Edge Function nova sem contrato
         run: node scripts/ci/check-edge-contracts.mjs
+      - name: Envelope de erro das edges nao ganha divida nova
+        run: node scripts/ci/edge-error-envelope-ratchet.mjs
       # Etapa 160: VITE_* lida em src e ausente do .env.example (ou o inverso)
       # deixa quem clona sem saber qual variavel falta.
       - name: .env.example em dia com o src
