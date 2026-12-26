@@ -34,12 +34,12 @@ const DRIVERS_MAX_PAGES = 50;
 const DRIVERS_COLUNAS = `avg_delay_minutes,blacklist_reason,blacklisted,cancelled_deliveries,completed_deliveries,\
 created_at,external_rating,external_success_rate,external_total_deliveries,failed_deliveries,\
 failure_rate,first_seen_at,id,lalamove_id,last_active_at,last_delivery_at,last_evaluated_at,\
-last_reply_at,name,notes,phone,photo_url,preferred_channel,rating,risk_level,risk_reasons,\
+name,notes,phone,photo_url,rating,risk_level,risk_reasons,\
 risk_score,status,success_rate,total_deliveries,updated_at,vehicle_plate,vehicle_type,\
-whatsapp_checked_at,whatsapp_status,whitelisted`;
+whitelisted`;
 
 function consultaDrivers() {
-  return supabase.from('drivers').select(DRIVERS_COLUNAS);
+  return supabase.from('drivers_safe_view').select(DRIVERS_COLUNAS);
 }
 
 async function carregarPaginaDeDrivers(inicio: number) {
@@ -104,16 +104,16 @@ export async function fetchDrivers(): Promise<DriverWithIncidents[]> {
   });
 
   return (linhasDriver || []).map((driver): DriverWithIncidents => ({
-    id: driver.id,
+    id: driver.id ?? '',
     lalamoveId: driver.lalamove_id,
-    name: driver.name,
+    name: driver.name ?? '',
     phone: driver.phone,
     photoUrl: driver.photo_url,
-    vehicleType: driver.vehicle_type,
+    vehicleType: driver.vehicle_type ?? 'MOTORCYCLE',
     vehiclePlate: driver.vehicle_plate,
     riskScore: driver.risk_score ?? 5.0,
     riskLevel: driver.risk_level,
-    status: driver.status,
+    status: driver.status ?? 'PENDING_APPROVAL',
     totalDeliveries: driver.total_deliveries ?? 0,
     completedDeliveries: driver.completed_deliveries ?? 0,
     rating: driver.rating ?? 5.0,
@@ -122,21 +122,16 @@ export async function fetchDrivers(): Promise<DriverWithIncidents[]> {
     blacklistReason: driver.blacklist_reason,
     notes: driver.notes,
     lastActiveAt: driver.last_active_at ? new Date(driver.last_active_at) : null,
-    createdAt: new Date(driver.created_at),
-    updatedAt: new Date(driver.updated_at),
-    incidentCount: incidentMap.get(driver.id) || 0,
+    createdAt: driver.created_at ? new Date(driver.created_at) : new Date(),
+    updatedAt: driver.updated_at ? new Date(driver.updated_at) : new Date(),
+    incidentCount: driver.id ? incidentMap.get(driver.id) || 0 : 0,
   }));
 }
 
 export async function fetchDriverById(id: string): Promise<DriverWithIncidents | null> {
   const { data: driver, error } = await supabase
-    .from('drivers')
-    .select(`avg_delay_minutes,blacklist_reason,blacklisted,cancelled_deliveries,completed_deliveries,\
-created_at,external_rating,external_success_rate,external_total_deliveries,failed_deliveries,\
-failure_rate,first_seen_at,id,lalamove_id,last_active_at,last_delivery_at,last_evaluated_at,\
-last_reply_at,name,notes,phone,photo_url,preferred_channel,rating,risk_level,risk_reasons,\
-risk_score,status,success_rate,total_deliveries,updated_at,vehicle_plate,vehicle_type,\
-whatsapp_checked_at,whatsapp_status,whitelisted`)
+    .from('drivers_safe_view')
+    .select(DRIVERS_COLUNAS)
     .eq('id', id)
     .maybeSingle();
 
@@ -154,16 +149,16 @@ whatsapp_checked_at,whatsapp_status,whitelisted`)
     .eq('resolved', false);
 
   return {
-    id: driver.id,
+    id: driver.id ?? '',
     lalamoveId: driver.lalamove_id,
-    name: driver.name,
+    name: driver.name ?? '',
     phone: driver.phone,
     photoUrl: driver.photo_url,
-    vehicleType: driver.vehicle_type,
+    vehicleType: driver.vehicle_type ?? 'MOTORCYCLE',
     vehiclePlate: driver.vehicle_plate,
     riskScore: driver.risk_score ?? 5.0,
     riskLevel: driver.risk_level,
-    status: driver.status,
+    status: driver.status ?? 'PENDING_APPROVAL',
     totalDeliveries: driver.total_deliveries ?? 0,
     completedDeliveries: driver.completed_deliveries ?? 0,
     rating: driver.rating ?? 5.0,
@@ -172,8 +167,8 @@ whatsapp_checked_at,whatsapp_status,whitelisted`)
     blacklistReason: driver.blacklist_reason,
     notes: driver.notes,
     lastActiveAt: driver.last_active_at ? new Date(driver.last_active_at) : null,
-    createdAt: new Date(driver.created_at),
-    updatedAt: new Date(driver.updated_at),
+    createdAt: driver.created_at ? new Date(driver.created_at) : new Date(),
+    updatedAt: driver.updated_at ? new Date(driver.updated_at) : new Date(),
     incidentCount: incidents?.length || 0,
   };
 }
@@ -328,6 +323,8 @@ interface ApprovalDataRow {
   reviewed_by: string | null;
   notes: string | null;
   approval_priority: 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT' | 'CRITICAL' | null;
+  driver_name: string | null;
+  decision_notes: string | null;
   drivers: {
     id: string; lalamove_id: string | null; name: string; phone: string | null;
     photo_url: string | null; vehicle_type: string; vehicle_plate: string | null;
@@ -336,11 +333,11 @@ interface ApprovalDataRow {
     last_active_at: string | null; created_at: string;
   } | null;
   lalamove_orders: {
-    id: string; lalamove_id: string; internal_order_id: string | null;
-    status: string; pickup_address: string; delivery_address: string;
-    customer_name: string; customer_phone: string | null; scheduled_at: string | null;
-    estimated_delivery: string | null; vehicle_type: string; total_cost: number;
-    currency: string; tags: string[] | null; created_at: string; updated_at: string;
+    id: string | null; lalamove_id: string | null; internal_order_id: string | null;
+    status: string | null; pickup_address: string | null; delivery_address: string | null;
+    customer_name: string | null; customer_phone: string | null; scheduled_at: string | null;
+    estimated_delivery: string | null; vehicle_type: string | null; total_cost: number | null;
+    currency: string | null; tags: string[] | null; created_at: string | null; updated_at: string | null;
   } | null;
 }
 
@@ -351,7 +348,7 @@ const SELECT_QUERY = `
     risk_score, status, total_deliveries, completed_deliveries, rating,
     last_active_at, created_at
   ),
-  lalamove_orders:order_id (
+  lalamove_orders:orders_operator_view (
     id, lalamove_id, internal_order_id, status, pickup_address, delivery_address,
     customer_name, customer_phone, scheduled_at, estimated_delivery, vehicle_type,
     total_cost, currency, tags, created_at, updated_at
@@ -566,7 +563,7 @@ export type RiskState = {
 };
 
 export async function captureRiskState(driverId: string): Promise<RiskState | null> {
-  const { data } = await supabase.from('drivers')
+  const { data } = await supabase.from('drivers_safe_view')
     .select('status, blacklisted, whitelisted, risk_level, risk_score, blacklist_reason')
     .eq('id', driverId)
     .maybeSingle();

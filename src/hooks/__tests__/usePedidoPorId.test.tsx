@@ -69,7 +69,7 @@ describe('usePedidoPorId (UX-147)', () => {
     expect(result.current.pedido?.lalamoveId).toBe('LLM-77');
     expect(result.current.buscando).toBe(false);
     expect(result.current.naoEncontrado).toBe(false);
-    expect(supabase.from).toHaveBeenCalledWith('lalamove_orders');
+    expect(supabase.from).toHaveBeenCalledWith('orders_operator_view');
   });
 
   it('marca naoEncontrado quando o id nao existe mais', async () => {

@@ -95,8 +95,11 @@ export function useCustomerSearchBias(customerPhone?: string | null): SearchBias
   const { data } = useQuery<SearchBias | null>({
     queryKey: ['geo-search', 'customer-bias', customerPhone ?? null],
     queryFn: async () => {
+      // Item 796: a view devolve `***RESTRITO***` no telefone para quem nao e
+      // admin/manager, entao este filtro so acha historico para esses papeis. Para
+      // os demais o resultado vem vazio e a busca usa o centro do mapa.
       const { data, error } = await supabase
-        .from('lalamove_orders')
+        .from('orders_operator_view')
         // `pickup_latitude/longitude` é a geocodificação da coleta (etapa 37).
         // `delivery_*` como fallback cobre pedido cuja coleta não foi geocodificada.
         .select('pickup_latitude, pickup_longitude, delivery_latitude, delivery_longitude, created_at')
