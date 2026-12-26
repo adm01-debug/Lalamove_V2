@@ -4,6 +4,7 @@ import type { useRecentOrders } from '@/hooks/useRecentOrders';
 import { RISK_HIGH_FROM } from '@/lib/riskLevel';
 import type { Alert, DashboardStats, DriverApproval } from '@/types';
 import { defaultStats } from './constants';
+import { STATUS_IN_PROGRESS } from '../../../supabase/functions/_shared/order-status-vocabulary';
 
 export type DashboardDerivedInput = {
   ordersData: ReturnType<typeof useRecentOrders>['data'];
@@ -59,7 +60,7 @@ export function useDashboardDerived({
     // Orders that are active and close to estimated delivery
     const activeOrders =
       ordersData?.orders?.filter(
-        (o) => ['ON_GOING', 'PICKED_UP'].includes(o.status) && o.estimatedDelivery,
+        (o) => (STATUS_IN_PROGRESS as readonly string[]).includes(o.status) && o.estimatedDelivery,
       ) ?? [];
     const now = nowTick;
     return activeOrders.filter((o) => {

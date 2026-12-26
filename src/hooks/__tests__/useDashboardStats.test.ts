@@ -71,6 +71,21 @@ describe('useDashboardStats', () => {
     expect(stats.onTimeRate).toBe(0);
   });
 
+  it('entregas ativas contam todo pedido com motorista', async () => {
+    const chains: ReturnType<typeof chainable>[] = [];
+    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() => {
+      const chain = chainable({ count: 0, data: [], error: null });
+      chains.push(chain);
+      return chain;
+    });
+
+    const { result } = renderHook(() => useDashboardStats(), { wrapper: createWrapper() });
+    await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    const filtros = chains.flatMap((c) => c.in.mock.calls);
+    expect(filtros).toContainEqual(['status', ['MATCHED', 'ON_GOING', 'PICKED_UP', 'DELIVERING']]);
+  });
+
   it('deve calcular onTimeRate corretamente com dados de entrega', async () => {
     const now = new Date();
     const scheduled = new Date(now.getTime() - 30 * 60 * 1000);

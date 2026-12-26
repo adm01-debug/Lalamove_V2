@@ -12,16 +12,26 @@
  */
 
 /** Etapa em que o motorista ainda nao foi atribuido. */
-export const STATUS_WAITING_DRIVER = ['PENDING', 'QUOTED'] as const;
+export const STATUS_WAITING_DRIVER = ['PENDING', 'QUOTED', 'ASSIGNING_DRIVER'] as const;
 
 /** Etapa de coleta: motorista atribuido, ainda indo buscar o pedido. */
-export const STATUS_GOING_TO_PICKUP = ['MATCHED', 'ASSIGNING_DRIVER', 'ON_GOING'] as const;
+export const STATUS_GOING_TO_PICKUP = ['MATCHED', 'ON_GOING'] as const;
 
 /** Pedido ja coletado, em rota para o destino. */
 export const STATUS_PICKED_UP = ['PICKED_UP', 'DELIVERING'] as const;
 
 /** Pedido encerrado, sem ciclo de vida em andamento. */
 export const STATUS_FINISHED = ['COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] as const;
+
+/** Encerrado, incluindo grafias fora do enum `order_status` que chegam como texto. */
+export const STATUS_CLOSED_ANY_SPELLING = [
+  ...STATUS_FINISHED,
+  'CANCELED',
+  'DELIVERED',
+] as const;
+
+/** Pedido com motorista trabalhando nele: da atribuicao ate a entrega. */
+export const STATUS_IN_PROGRESS = [...STATUS_GOING_TO_PICKUP, ...STATUS_PICKED_UP] as const;
 
 /** Pedido vivo: aceita alerta e rastreamento. */
 export const STATUS_LIVE = [
