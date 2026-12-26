@@ -10,7 +10,7 @@
 #   - codigo-pulado: enquanto scripts/ai-context/gerar.mjs não existir neste repo o job de código sai verde com aviso e a pasta codigo/ fica como estava
 name: Contexto para agentes de IA (diário)
 
-# UM workflow, TRÊS produtores independentes (um job cada), UM índice, UMA branch:
+# UM workflow, TRES produtores independentes (um job cada), UM indice, UMA branch
 # Falha fatal deixa o workflow vermelho; publicar ainda reúne as fontes disponíveis via !cancelled().
 #
 #   codigo/   ← scripts/ai-context/gerar.mjs   (rotas, módulos, hooks, edges, grafo, testes, convenções, baseline)
