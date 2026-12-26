@@ -237,7 +237,12 @@ export function useWebAuthn() {
 
       if (error) throw error;
       if (!data?.token) {
-        throw new Error(data?.error ?? 'Falha na autenticacao');
+        // O envelope unico do contrato traz `error` como objeto
+        // ({ code, message, fields }); as edges antigas mandam string.
+        const detalhe = typeof data?.error === 'string'
+          ? data.error
+          : (data?.error as { message?: string } | undefined)?.message;
+        throw new Error(detalhe ?? 'Falha na autenticacao');
       }
 
       // Troca o token de uso unico por sessao real.

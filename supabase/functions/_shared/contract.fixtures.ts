@@ -60,6 +60,16 @@ export const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
   "escalate-alerts": {},
   "get-mapbox-token": {},
   "lalamove-token-refresh": {},
+  "dp-sync": {},
+  "singu-sync": {},
+  "mfa-session-log": {},
+  "telemetry-csp-report": {
+    "csp-report": {
+      "violated-directive": "script-src",
+      "document-uri": "https://app.example.com/orders?id=1",
+      "blocked-uri": "https://cdn.exemplo.com/x.js",
+    },
+  },
   "simulate-driver-movement": {},
   "llm-wh": {
     eventType: "ORDER_STATUS_CHANGED",
@@ -69,6 +79,13 @@ export const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
   "sms-callback": {
     type: "sms.status",
     data: { id: "dlr-1", status: "entregue", receiver: "5511999999999" },
+  },
+  "zapp-callback": {
+    event: "message.status",
+    message_id: "zapp-1",
+    status: "delivered",
+    occurred_at: "2026-12-25T12:00:00Z",
+    sequence: 7,
   },
   "external-companies": { action: "stats" },
   "external-db-bridge": { operation: "select", table: "drivers" },
@@ -132,6 +149,13 @@ export const WRONG_TYPE: Record<ContractName, FieldCase> = {
   },
   "check-driver-alerts": { payload: { time: 123 }, field: "time" },
   "escalate-alerts": { payload: { time: 123 }, field: "time" },
+  "dp-sync": { payload: { time: 123 }, field: "time" },
+  "singu-sync": { payload: { time: 123 }, field: "time" },
+  "mfa-session-log": { payload: { time: 123 }, field: "time" },
+  "telemetry-csp-report": {
+    payload: { "csp-report": "script-src" },
+    field: "csp-report",
+  },
   "get-mapbox-token": {
     payload: { healthCheck: "true" },
     field: "healthCheck",
@@ -140,6 +164,10 @@ export const WRONG_TYPE: Record<ContractName, FieldCase> = {
   "simulate-driver-movement": { payload: { cursor: "1" }, field: "cursor" },
   "llm-wh": { payload: { event: 123 }, field: "event" },
   "sms-callback": { payload: { type: 123 }, field: "type" },
+  "zapp-callback": {
+    payload: { event: "message.status", sequence: "sete" },
+    field: "sequence",
+  },
   "external-companies": {
     payload: { action: "list", table: "companies", limit: "cinquenta" },
     field: "limit",
@@ -209,11 +237,17 @@ export const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
   // é o único "vazio" que o contrato rejeita.
   "check-driver-alerts": { payload: { time: 123 }, field: "time" },
   "escalate-alerts": { payload: { time: 123 }, field: "time" },
+  "dp-sync": { payload: { time: 123 }, field: "time" },
+  "singu-sync": { payload: { time: 123 }, field: "time" },
+  "mfa-session-log": { payload: { time: 123 }, field: "time" },
+  // String vazia onde se espera o objeto do relatório.
+  "telemetry-csp-report": { payload: { "csp-report": "" }, field: "csp-report" },
   "get-mapbox-token": { payload: { healthCheck: null }, field: "healthCheck" },
   "lalamove-token-refresh": { payload: { time: 123 }, field: "time" },
   "simulate-driver-movement": { payload: { steps: 0 }, field: "steps" },
   "llm-wh": { payload: { event: "" }, field: "event" },
   "sms-callback": { payload: { type: "" }, field: "type" },
+  "zapp-callback": { payload: { event: "" }, field: "event" },
   "external-companies": {
     payload: { action: "get", table: "companies", id: "" },
     field: "id",

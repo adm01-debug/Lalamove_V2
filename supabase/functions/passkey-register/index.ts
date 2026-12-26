@@ -12,6 +12,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { corsFor } from "../_shared/cors.ts";
 import {
+  buildErrorBody,
+  errorCodeForStatus,
   jsonResponse,
   errorResponse,
   parseJsonBody,
@@ -29,6 +31,18 @@ import { verifyRegistration } from "./verifyRegistration.ts";
 
 function json(req: Request, body: unknown, status = 200): Response {
   return jsonResponse(body, status, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
+}
+
+// Falha sempre no envelope unico do contrato (code/message/fields), igual ao
+// 422 da validacao: antes cada 401/403/500 daqui saia como `{ error: "texto" }`.
+function erro(req: Request, message: string, status: number): Response {
+  const version = resolveContractVersion(req);
+  return jsonResponse(
+    buildErrorBody(errorCodeForStatus(status), message, [], version),
+    status,
+    { ...corsFor(req), "Content-Type": "application/json" },
+    version,
+  );
 }
 
 function randomChallenge(): string {
@@ -76,19 +90,19 @@ Deno.serve(async (req) => {
     return new Response(null, { headers: corsFor(req) });
   }
   if (req.method !== "POST") {
-    return json(req, { error: "Metodo nao permitido" }, 405);
+    return erro(req, "Metodo nao permitido", 405);
   }
 
   try {
     const origin = expectedOrigin(req);
     const rpId = expectedRpId(origin);
     if (!origin || !rpId) {
-      return json(req, { error: "Origin nao identificado" }, 400);
+      return erro(req, "Origin nao identificado", 400);
     }
 
     const auth = req.headers.get("Authorization") ?? "";
     const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
-    if (!token) return json(req, { error: "Sessao ausente" }, 401);
+    if (!token) return erro(req, "Sessao ausente", 401);
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
@@ -99,7 +113,7 @@ Deno.serve(async (req) => {
     const { data: userData, error: userError } = await supabase.auth.getUser(token);
     const userId = userData?.user?.id;
     if (userError || !userId) {
-      return json(req, { error: "Sessao invalida" }, 401);
+      return erro(req, "Sessao invalida", 401);
     }
 
     const versao = resolveContractVersion(req);
@@ -126,7 +140,7 @@ Deno.serve(async (req) => {
         if (pedido.status === 500) {
           console.error("[passkey-register] challenge insert:", pedido.error);
         }
-        return json(req, { error: pedido.error }, pedido.status);
+        return erro(req, pedido.error ?? "falha ao emitir o desafio", pedido.status);
       }
       return json(req, { challenge: pedido.challenge, rpId, origin, timeout: 60000 });
     }
@@ -134,7 +148,7 @@ Deno.serve(async (req) => {
     if (corpo.action === "register") {
       const { credentialId, clientDataJSON, attestationObject } = corpo;
       if (!credentialId || !clientDataJSON || !attestationObject) {
-        return json(req, { error: "Atestado incompleto" }, 400);
+        return erro(req, "Atestado incompleto", 400);
       }
 
       // O desafio e o que esta em `clientDataJSON`; ele tem que ser o que esta
@@ -151,10 +165,10 @@ Deno.serve(async (req) => {
         ) as { challenge?: string };
         challengeDaCerimonia = cd.challenge ?? "";
       } catch {
-        return json(req, { error: "clientDataJSON invalido" }, 400);
+        return erro(req, "clientDataJSON invalido", 400);
       }
       if (!challengeDaCerimonia) {
-        return json(req, { error: "clientDataJSON sem challenge" }, 400);
+        return erro(req, "clientDataJSON sem challenge", 400);
       }
 
       const { data: linha, error: leituraErro } = await supabase
@@ -162,19 +176,19 @@ Deno.serve(async (req) => {
         .select("id, challenge, type, expires_at, user_id")
         .eq("challenge", challengeDaCerimonia)
         .maybeSingle();
-      if (leituraErro) return json(req, { error: "Falha ao ler o desafio" }, 409);
+      if (leituraErro) return erro(req, "Falha ao ler o desafio", 409);
       const desafio = linha as
         | { id: string; type: string; expires_at: string; user_id: string | null }
         | null;
-      if (!desafio) return json(req, { error: "Desafio desconhecido" }, 401);
+      if (!desafio) return erro(req, "Desafio desconhecido", 401);
       if (desafio.type !== "registration") {
-        return json(req, { error: "Desafio de tipo errado" }, 401);
+        return erro(req, "Desafio de tipo errado", 401);
       }
       if (desafio.user_id !== userId) {
-        return json(req, { error: "Desafio de outro usuario" }, 403);
+        return erro(req, "Desafio de outro usuario", 403);
       }
       if (new Date(desafio.expires_at).getTime() < Date.now()) {
-        return json(req, { error: "Desafio expirado" }, 401);
+        return erro(req, "Desafio expirado", 401);
       }
 
       const confere = await verifyRegistration(
@@ -183,7 +197,7 @@ Deno.serve(async (req) => {
         origin,
         rpId,
       );
-      if (!confere.ok) return json(req, { error: confere.error }, confere.status);
+      if (!confere.ok) return erro(req, confere.error, confere.status);
 
       const { data: existente } = await supabase
         .from("user_passkeys")
@@ -191,7 +205,7 @@ Deno.serve(async (req) => {
         .eq("credential_id", credentialId)
         .maybeSingle();
       if (existente) {
-        return json(req, { error: "Este dispositivo ja esta registrado" }, 409);
+        return erro(req, "Este dispositivo ja esta registrado", 409);
       }
 
       const { error: gravaErro } = await supabase.from("user_passkeys").insert({
@@ -206,7 +220,7 @@ Deno.serve(async (req) => {
       });
       if (gravaErro) {
         console.error("[passkey-register] insert:", gravaErro.message);
-        return json(req, { error: "Falha ao salvar a passkey" }, 500);
+        return erro(req, "Falha ao salvar a passkey", 500);
       }
 
       // Desafio de uso unico: some depois de conferir, e nao antes.
@@ -215,9 +229,9 @@ Deno.serve(async (req) => {
       return json(req, { credentialId: confere.credentialId });
     }
 
-    return json(req, { error: "Acao desconhecida" }, 400);
+    return erro(req, "Acao desconhecida", 400);
   } catch (error) {
     console.error("[passkey-register] Error:", error);
-    return json(req, { error: "Internal server error" }, 500);
+    return erro(req, "Internal server error", 500);
   }
 });

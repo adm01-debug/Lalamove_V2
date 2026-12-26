@@ -52,6 +52,30 @@
       }
     },
     {
+      "contrato": "dp-sync",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {}
+    },
+    {
+      "contrato": "dp-sync",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "time",
+      "payload": {
+        "time": 123
+      }
+    },
+    {
+      "contrato": "dp-sync",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "time",
+      "payload": {
+        "time": 123
+      }
+    },
+    {
       "contrato": "escalate-alerts",
       "versao": "v1",
       "tipo": "valido",
@@ -500,6 +524,30 @@
       }
     },
     {
+      "contrato": "mfa-session-log",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {}
+    },
+    {
+      "contrato": "mfa-session-log",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "time",
+      "payload": {
+        "time": 123
+      }
+    },
+    {
+      "contrato": "mfa-session-log",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "time",
+      "payload": {
+        "time": 123
+      }
+    },
+    {
       "contrato": "new-device-alert",
       "versao": "v1",
       "tipo": "valido",
@@ -740,6 +788,30 @@
       }
     },
     {
+      "contrato": "singu-sync",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {}
+    },
+    {
+      "contrato": "singu-sync",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "time",
+      "payload": {
+        "time": 123
+      }
+    },
+    {
+      "contrato": "singu-sync",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "time",
+      "payload": {
+        "time": 123
+      }
+    },
+    {
       "contrato": "sms-callback",
       "versao": "v1",
       "tipo": "valido",
@@ -768,6 +840,36 @@
       "campo": "type",
       "payload": {
         "type": ""
+      }
+    },
+    {
+      "contrato": "telemetry-csp-report",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "csp-report": {
+          "violated-directive": "script-src",
+          "document-uri": "https://app.example.com/orders?id=1",
+          "blocked-uri": "https://cdn.exemplo.com/x.js"
+        }
+      }
+    },
+    {
+      "contrato": "telemetry-csp-report",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "csp-report",
+      "payload": {
+        "csp-report": "script-src"
+      }
+    },
+    {
+      "contrato": "telemetry-csp-report",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "csp-report",
+      "payload": {
+        "csp-report": ""
       }
     },
     {
@@ -835,6 +937,37 @@
         "rating": "good",
         "id": "v5-1",
         "page": ""
+      }
+    },
+    {
+      "contrato": "zapp-callback",
+      "versao": "v1",
+      "tipo": "valido",
+      "payload": {
+        "event": "message.status",
+        "message_id": "zapp-1",
+        "status": "delivered",
+        "occurred_at": "2026-12-25T12:00:00Z",
+        "sequence": 7
+      }
+    },
+    {
+      "contrato": "zapp-callback",
+      "versao": "v1",
+      "tipo": "tipo-errado",
+      "campo": "sequence",
+      "payload": {
+        "event": "message.status",
+        "sequence": "sete"
+      }
+    },
+    {
+      "contrato": "zapp-callback",
+      "versao": "v1",
+      "tipo": "valor-vazio",
+      "campo": "event",
+      "payload": {
+        "event": ""
       }
     }
   ]

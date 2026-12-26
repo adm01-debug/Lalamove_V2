@@ -2,6 +2,8 @@ import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { bearingDeg, replaySteps, type ReplayFixture } from "./replay.ts";
 import {
+  buildErrorBody,
+  errorCodeForStatus,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -30,6 +32,28 @@ function getCaller(req: Request): { uid: string | null; isServiceRole: boolean }
   } catch {
     return { uid: null, isServiceRole: false };
   }
+}
+
+/**
+ * Toda falha sai no envelope unico do contrato (code/message/fields), igual ao
+ * 422 da validacao: antes cada status daqui saia como `{ error: "texto" }`.
+ * `extra` existe para os campos planos que o front ja le fora do envelope
+ * (ex.: `code: 'SIMULATION_DISABLED'` em LiveMapPage.tsx) — removê-los
+ * trocaria a mensagem de ambiente pela de permissão na tela.
+ */
+function erro(
+  req: Request,
+  message: string,
+  status: number,
+  extra: Record<string, unknown> = {},
+): Response {
+  const version = resolveContractVersion(req);
+  return jsonResponse(
+    { ...buildErrorBody(errorCodeForStatus(status), message, [], version), ...extra },
+    status,
+    { ...corsFor(req), 'Content-Type': 'application/json' },
+    version,
+  );
 }
 
 serve(async (req) => {
@@ -75,13 +99,13 @@ serve(async (req) => {
     if (!isDev) {
       // `code` separa "recurso desligado por ambiente" de "sem permissão" — os dois
       // são 403 e o app precisa mostrar mensagens diferentes (item B-041).
-      return jsonResponse({ error: 'Simulação disponível apenas em ambiente de desenvolvimento', code: 'SIMULATION_DISABLED' }, 403, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+      return erro(req, 'Simulação disponível apenas em ambiente de desenvolvimento', 403, { code: 'SIMULATION_DISABLED' });
     }
 
     const { uid, isServiceRole } = getCaller(req);
     if (!isServiceRole) {
       if (!uid) {
-        return jsonResponse({ error: 'Unauthorized' }, 401, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        return erro(req, 'Unauthorized', 401);
       }
       // has_role() (migration 20260712210653) exige auth.uid() = _user_id, que é
       // null com o client service_role — a RPC sempre voltaria false e bloquearia
@@ -93,12 +117,12 @@ serve(async (req) => {
         .eq('user_id', uid)
         .in('role', ['admin', 'manager']);
       if (rolesError) {
-        return jsonResponse({ error: 'Internal server error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        return erro(req, 'Internal server error', 500);
       }
       const now = Date.now();
       const hasAccess = (roles ?? []).some((r) => r.is_active === true && (!r.expires_at || new Date(r.expires_at).getTime() > now));
       if (!hasAccess) {
-        return jsonResponse({ error: 'Forbidden: requires admin or manager role' }, 403, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        return erro(req, 'Forbidden: requires admin or manager role', 403);
       }
     }
 
@@ -133,7 +157,7 @@ serve(async (req) => {
       ? (body.fixture ?? null)
       : null;
     if (body.replay && !replayFixture) {
-      return jsonResponse({ error: 'replay:true exige `fixture` no corpo (route_curitiba.json)' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+      return erro(req, 'replay:true exige `fixture` no corpo (route_curitiba.json)', 400);
     }
     let replayCursor = body.cursor ?? 0;
     const replayBatch = body.steps ?? 1;
@@ -300,6 +324,6 @@ serve(async (req) => {
   } catch (error: unknown) {
     console.error('Simulation error:', error);
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-    return jsonResponse({ error: errorMessage }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+    return erro(req, errorMessage, 500);
   }
 });

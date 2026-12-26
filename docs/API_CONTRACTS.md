@@ -250,17 +250,87 @@ Efeitos colaterais são evitados: funções que disparam e-mail/IA/notificaçõe
 | lalamove-api              |    ✅     | união por `action`; input MESCLADO (query + corpo)                |
 | lalamove-uapi             |    ✅     | união por `action` (24 ações); input mesclado (query + corpo)      |
 | geo-admin                 |    ✅     | união por `action` (2 ações); `token_id` = ObjectId de 24 hex      |
+| zapp-callback             |    ✅     | contrato permissivo após o HMAC; corpo fora do contrato → 200 ignorado |
+| dp-sync                   |    ✅     | corpo opcional; contrato DEPOIS do gate de papel (admin/manager)  |
+| singu-sync                |    ✅     | corpo opcional; contrato DEPOIS do gate de papel (admin/manager)  |
+| mfa-session-log           |    ✅     | corpo opcional; contrato depois do Bearer; 401/405 no envelope    |
+| telemetry-csp-report      |    ✅     | `report-uri` ou Reporting API; fora do contrato → 204 ignorado     |
 
-**27 de 27** Edge Functions com entrada validada pela camada. `contract.test.ts` tem um teste que falha se o
-registro deixar de cobrir 27 contratos, e as fixtures são `Record<ContractName, …>`: uma função nova sem
-contrato não compila o job `Deno Contract Tests`.
+**34 de 34** Edge Functions com entrada validada pela camada. `contract.test.ts` tem um teste que falha se o
+registro deixar de cobrir 34 contratos, outro que falha se algum contrato do registro não for aplicado no
+`index.ts` da sua edge, e as fixtures são `Record<ContractName, …>`: uma função nova sem contrato não
+compila o job `Deno Contract Tests`.
 
-Fora da camada, de propósito: `apply-fixes`, `seed-fix-rls`, `telemetry-csp-report` e `zapp-callback` — as
-duas primeiras são edges legadas de manutenção (ver `AGENTS.md`), a terceira só recebe `report-uri` do
-navegador e a quarta é webhook de terceiro com corpo livre. Nenhuma delas aceita payload de negócio.
+Fora da camada, de propósito (lista completa em `SEM_CONTRATO_POR_DESENHO`, em
+`scripts/ci/check-edge-contracts.mjs`): `eventos-inbox` — o corpo JÁ tem contrato, só não é o desta casa: o
+envelope é conferido pelo kit vendorizado contra `contratos/eventos/<tipo>/v1.json`
+(`PROMO_EVENTOS_CONTRATO=exigir`) e a assinatura é HMAC sobre os bytes crus; `index.ts` é cópia literal do
+kit, reprovada por `scripts/check-promo-tarefas.mjs` se editada. As entradas `apply-fixes` e `seed-fix-rls`
+não têm diretório em `supabase/functions/` (não são endpoint). O guard revoga a dispensa sozinho no dia em
+que a edge passar a interpretar o corpo como JSON.
 
 `geo-admin` roda o gate de papel **antes** de ler o corpo (etapa 206): um chamador sem papel admin recebe
 401/403, não 422, e não descobre o formato do payload.
+
+### Envelope de erro: o que já está no formato único e o que não está
+
+A **entrada validada** é 34/34. O **envelope de saída** ainda não: o formato único
+(`{error:{code,message,fields}, meta:{contractVersion,…}}`) vale nas falhas de validação (422), nos erros de
+parse, nas respostas normalizadas em 25/12 e nas 5 edges internas convertidas em 26/12. O que sobra sai no
+formato antigo e plano (`{ error: "texto" }`), que o front só lê pelo fallback de `src/lib/edge-error.ts`.
+
+Medição com `node scripts/ci/edge-error-envelope-ratchet.mjs`:
+
+| Data | Fora do envelope | Edges |
+| --- | --- | --- |
+| 26/12 (medição inicial) | 120 | 24 de 35 |
+| 26/12 (depois das internas) | 88 | 19 de 35 |
+| 26/12 (depois das externas) | **11** | **4 de 35** |
+
+**Convertidas em 26/12, segunda rodada** (as 18 com chamador externo ou interno, uma PR só): `zapp-callback`,
+`lalamove-api`, `lalamove-uapi`, `lalamove-gateway`, `simulate-driver-movement`, `evaluate-driver`,
+`lalamove-webhook`, `sms-callback`, `route-analyzer`, `external-companies`, `external-db-bridge`,
+`dp-sync`, `escalate-alerts`, `lalamove-token-refresh`, `new-device-alert`, `send-manual-message`,
+`send-notification`, `singu-sync`.
+
+Três consumidores leem o corpo de 4xx/5xx **na mão**, sem passar por `parseEdgeError`, e por isso ditaram
+o formato de cada conversão:
+
+- `src/lib/lalamove-api.ts:161` (`invokeAdminAction`) lia `body2?.message ?? body2?.error`. Com o envelope,
+  `message` some do topo e `error` vira objeto: a tela `/settings/uapi` mostraria `[object Object]`.
+  Passou a usar `parseEdgeError`, que lê as duas formas.
+- `src/hooks/useSendManualMessage.ts:48` exige `typeof body.outcome === 'string'`. Por isso
+  `send-manual-message` responde `{ ...payload, ...buildErrorBody(...) }`: `outcome`/`reason` continuam no
+  topo, ao lado do envelope.
+- `src/pages/LiveMapPage.tsx:102` compara `body?.code === 'SIMULATION_DISABLED'` para separar os dois 403
+  de `simulate-driver-movement` (ambiente × permissão). O helper dessa edge ganhou um parâmetro `extra`
+  só para manter esse `code` no topo.
+
+**Convertidas em 26/12, primeira rodada** (consumidas só pelo front — nenhum caller externo, e as citações em `supabase/migrations/`
+são comentário, não invocação): `geo-admin`, `get-mapbox-token`, `login-guard`, `passkey-login`,
+`passkey-register`. Cada uma ganhou um helper `erro(req, message, status)` que monta o envelope com
+`buildErrorBody` e tira o código de `errorCodeForStatus` (mapa único em `_shared/contract.ts`:
+401→UNAUTHORIZED, 403→FORBIDDEN, 422→VALIDATION_FAILED, 429→RATE_LIMITED, 5xx→INTERNAL_ERROR, demais
+4xx→INVALID_REQUEST). `contract.test.ts` tem um teste que falha se qualquer uma voltar ao formato plano.
+
+**As 11 que ficam não são resposta plana nenhuma** — 7 são falso positivo do próprio guarda e 4 são
+resposta sem corpo, de propósito:
+
+| Onde | O que é | Por que fica |
+| --- | --- | --- |
+| `lalamove-api` 407, 419, 702 | objeto `ApiResult` interno de `lalamoveRequest()`/`createQuotation()` | não é `Response`; vira corpo só no pass-through final, que serve 2xx pelo mesmo caminho |
+| `lalamove-api` 516 | `return { error, status: 404, not_found: true }` | `not_found` é lido por `syncActiveOrders` e testado em `sync-404-encerra.test.ts` |
+| `lalamove-api` 514, `lalamove-gateway` 361, `lalamove-uapi` 315 | `persistRateLimit(...)`, `recordGatewayTelemetry(...)`, `recordQueryTelemetry(...)` | `status:` é argumento de telemetria, não de resposta — no gateway a resposta logo abaixo já é `erro(...)` |
+| `telemetry-csp-report` 33, 36, 40, 44 | `new Response(null, { status })` | endpoint de beacon: o navegador descarta o corpo, e inventar JSON só para satisfazer o guarda seria ruído |
+
+O guarda usa janela de 13 linhas acima e 2 abaixo da linha com `status:`/`json(`, então uma chamada de
+telemetria com `status: 5xx` três linhas antes do `return` cai como falso positivo. A precisão do guarda
+é dívida conhecida; o ratchet continua funcionando, porque uma resposta plana NOVA faz a contagem por
+edge subir e reprova igual.
+
+O ratchet congela a dívida: a contagem **por edge** não pode crescer e nenhuma edge nova pode entrar na
+lista. Baseline em `scripts/ci/edge-error-envelope-baseline.json`; para travar uma melhoria,
+`--update-baseline`. Roda no job `Guardas de qualidade`.
 
 ### Entrada mesclada: query + corpo (`lalamove-api`, `lalamove-uapi`)
 

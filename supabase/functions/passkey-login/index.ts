@@ -1,6 +1,8 @@
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import {
+  buildErrorBody,
+  errorCodeForStatus,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -27,6 +29,18 @@ const json = (req: Request, body: unknown, status = 200) =>
     { ...corsFor(req), "Content-Type": "application/json" },
     resolveContractVersion(req),
   );
+
+// Falha sempre no envelope unico do contrato (code/message/fields), igual ao
+// 422 da validacao: antes cada 401/403/500 daqui saia como `{ error: "texto" }`.
+const erro = (req: Request, message: string, status: number) => {
+  const version = resolveContractVersion(req);
+  return jsonResponse(
+    buildErrorBody(errorCodeForStatus(status), message, [], version),
+    status,
+    { ...corsFor(req), "Content-Type": "application/json" },
+    version,
+  );
+};
 
 /**
  * Origin/rpId esperados. Quando `PASSKEY_EXPECTED_ORIGIN` está definido, ele
@@ -85,7 +99,7 @@ serve(async (req) => {
     const origin = expectedOrigin(req);
     const rpId = expectedRpId(origin);
     if (!origin || !rpId) {
-      return json(req, { error: "Origin nao identificado" }, 400);
+      return erro(req, "Origin nao identificado", 400);
     }
 
     const supabase = createClient(
@@ -110,7 +124,7 @@ serve(async (req) => {
         if (pedido.status === 500) {
           console.error("[passkey-login] challenge insert:", pedido.error);
         }
-        return json(req, { error: pedido.error }, pedido.status);
+        return erro(req, pedido.error ?? "falha ao emitir o desafio", pedido.status);
       }
       return json(req, {
         challenge: pedido.challenge,
@@ -128,7 +142,7 @@ serve(async (req) => {
       rpId,
       supabase as unknown as PasskeyClient,
     );
-    if (!result.ok) return json(req, { error: result.error }, result.status);
+    if (!result.ok) return erro(req, result.error, result.status);
 
     // Só depois de a assinatura conferir: emite um token de uso único que o
     // cliente troca por sessão com `verifyOtp({ type: "magiclink" })`.
@@ -136,7 +150,7 @@ serve(async (req) => {
       .getUserById(result.userId);
     const email = userData?.user?.email;
     if (userError || !email) {
-      return json(req, { error: "Usuario sem e-mail para sessao" }, 409);
+      return erro(req, "Usuario sem e-mail para sessao", 409);
     }
 
     const { data: linkData, error: linkError } = await supabase.auth.admin
@@ -147,12 +161,12 @@ serve(async (req) => {
     const token = linkData?.properties?.hashed_token;
     if (linkError || !token) {
       console.error("[passkey-login] generateLink:", linkError?.message);
-      return json(req, { error: "Falha ao emitir a sessao" }, 500);
+      return erro(req, "Falha ao emitir a sessao", 500);
     }
 
     return json(req, { token, userId: result.userId, email });
   } catch (error) {
     console.error("[passkey-login] Error:", error);
-    return json(req, { error: "Internal server error" }, 500);
+    return erro(req, "Internal server error", 500);
   }
 });

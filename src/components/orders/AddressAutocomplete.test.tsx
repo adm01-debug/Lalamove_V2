@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
@@ -334,5 +334,69 @@ describe('AddressAutocomplete — endereco ja conhecido (etapa 231)', () => {
       }),
     );
     externalDataConfig.on = false;
+  });
+});
+
+describe('AddressAutocomplete — Esc fecha a lista, nao o wizard (ARIA combobox)', () => {
+  const aoLimpar: Array<() => void> = [];
+  beforeEach(() => {
+    invokeMock.mockReset();
+    orderQueryMock.mockReset();
+    noOrders();
+  });
+  afterEach(() => {
+    while (aoLimpar.length) aoLimpar.pop()?.();
+  });
+
+  /**
+   * O `NewOrderDialog` trata `onEscapeKeyDown` e, com dado digitado, pede
+   * confirmacao de descarte do pedido (NewOrderDialog.tsx:87). Enquanto o
+   * autocomplete nao tratava Esc, quem so queria sumir com as sugestoes levava
+   * esse pedido de descarte. O padrao ARIA de combobox manda o popup fechar
+   * primeiro — por isso o evento nao pode subir.
+   */
+  async function abrirSugestoes() {
+    invokeMock.mockResolvedValue({
+      data: [{ id: 'mapbox:1', main_text: 'Rua Mapbox', secondary_text: 'Curitiba', type: 'address', provider: 'mapbox' }],
+      error: null,
+    });
+    // O Radix escuta o Esc em `document` (DismissableLayer), nao num wrapper
+    // React: o espiao fica no mesmo lugar que o do wizard, para o teste medir a
+    // propagacao de verdade.
+    const aoSubirEsc = vi.fn();
+    document.addEventListener('keydown', aoSubirEsc);
+    aoLimpar.push(() => document.removeEventListener('keydown', aoSubirEsc));
+    render(<AddressAutocomplete value="" onChange={() => {}} />, { wrapper });
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'Rua XV' } });
+    await waitFor(() => expect(screen.getByText('Rua Mapbox')).toBeTruthy());
+    return aoSubirEsc;
+  }
+
+  it('com a lista aberta, Esc fecha a lista e NAO sobe para o dialogo', async () => {
+    const aoSubirEsc = await abrirSugestoes();
+
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Escape' });
+
+    await waitFor(() => expect(screen.queryByText('Rua Mapbox')).toBeNull());
+    expect(aoSubirEsc).not.toHaveBeenCalled();
+  });
+
+  it('com a lista fechada, Esc sobe normalmente (o dialogo segue fechando pelo Esc)', async () => {
+    const aoSubirEsc = await abrirSugestoes();
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByText('Rua Mapbox')).toBeNull());
+
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Escape' });
+
+    expect(aoSubirEsc).toHaveBeenCalledTimes(1);
+  });
+
+  it('outra tecla nao e engolida', async () => {
+    const aoSubirEsc = await abrirSugestoes();
+
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' });
+
+    expect(aoSubirEsc).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('Rua Mapbox')).toBeTruthy();
   });
 });

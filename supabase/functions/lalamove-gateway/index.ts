@@ -3,10 +3,14 @@ import { recordQueryTelemetry } from "../_shared/queryTelemetry.ts";
 import { corsFor } from "../_shared/cors.ts";
 import { isUnsupported, localBodyFor, routeAction, translateParams } from './route.ts';
 import {
+  buildErrorBody,
+  errorCodeForStatus,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
   jsonResponse,
+  DEFAULT_VERSION,
+  type ContractFieldError,
   type ContractVersion,
   validateContract,
 } from "../_shared/contract.ts";
@@ -194,11 +198,24 @@ Deno.serve(async (req) => {
   // Item 698 (AI-12.1-reqid): so aceita UUID do cliente; texto livre vira UUID novo.
   const requestId = acceptRequestId(req.headers.get('x-request-id')) ?? crypto.randomUUID();
 
+  /**
+   * Toda falha 4xx/5xx sai no envelope unico do contrato (code/message/fields),
+   * igual ao 422 da validacao: antes cada status daqui saia como
+   * `{ error: "texto" }`. O `requestId` continua no header `x-request-id` que o
+   * `json` acima ja envia em todas estas respostas.
+   */
+  const erro = (message: string, status: number, fields: ContractFieldError[] = []): Response =>
+    json(
+      buildErrorBody(errorCodeForStatus(status), message, fields, DEFAULT_VERSION),
+      status,
+      requestId,
+    );
+
   try {
     // ── 1. Autenticação obrigatória ────────────────────────────────────────
     const authHeader = req.headers.get('Authorization');
     if (!authHeader?.startsWith('Bearer ')) {
-      return json({ error: 'Unauthorized' }, 401, requestId);
+      return erro('Unauthorized', 401);
     }
 
     const supabase = createClient(
@@ -210,7 +227,7 @@ Deno.serve(async (req) => {
     const token = authHeader.replace('Bearer ', '');
     const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
     if (claimsError || !claimsData?.claims) {
-      return json({ error: 'Unauthorized' }, 401, requestId);
+      return erro('Unauthorized', 401);
     }
 
     // ── 2. Validação de entrada (contrato: 422 no formato único + v1/v2) ───
@@ -255,14 +272,16 @@ Deno.serve(async (req) => {
     } else {
       const routed = routeAction(target, action);
       if (routed === null) {
-        return json({ error: `Ação "${action}" não é reconhecida`, requestId }, 400, requestId);
+        return erro(`Ação "${action}" não é reconhecida`, 400);
       }
       if (isUnsupported(routed)) {
-        return json({ error: routed.reason, action, requestId }, 501, requestId);
+        return erro(routed.reason, 501, [
+          { field: 'action', message: action, code: 'detail' },
+        ]);
       }
       const functionsBase = Deno.env.get('SUPABASE_URL');
       if (!functionsBase) {
-        return json({ error: 'SUPABASE_URL ausente no ambiente da função' }, 500, requestId);
+        return erro('SUPABASE_URL ausente no ambiente da função', 500);
       }
       url = new URL(`${functionsBase}/functions/v1/${routed.fn}`);
       url.searchParams.set('action', routed.action);
@@ -317,7 +336,7 @@ Deno.serve(async (req) => {
         status: aborted ? 504 : 502,
         errorMessage: failureMessage,
       });
-      return json({ error: failureMessage, requestId }, aborted ? 504 : 502, requestId);
+      return erro(failureMessage, aborted ? 504 : 502);
     }
     clearTimeout(timer);
     const durationMs = Date.now() - startedAt;
@@ -342,11 +361,9 @@ Deno.serve(async (req) => {
         status: 502,
         errorMessage: 'Resposta inválida do proxy Lalamove',
       });
-      return json(
-        { error: 'Resposta inválida do proxy Lalamove', status: upstream.status, requestId },
-        502,
-        requestId,
-      );
+      return erro('Resposta inválida do proxy Lalamove', 502, [
+        { field: 'status', message: String(upstream.status), code: 'detail' },
+      ]);
     }
 
     // ── 6. Etapa 27/28 — telemetria por endpoint e alerta de auth ──────────
@@ -375,10 +392,10 @@ Deno.serve(async (req) => {
     }
 
     if (!upstream.ok) {
-      return json(
-        { error: `Proxy error: ${upstream.status}`, status: upstream.status, requestId },
+      return erro(
+        `Proxy error: ${upstream.status}`,
         upstream.status >= 500 ? 502 : upstream.status,
-        requestId,
+        [{ field: 'status', message: String(upstream.status), code: 'detail' }],
       );
 
     }
@@ -388,6 +405,6 @@ Deno.serve(async (req) => {
     // err.message pode carregar env ausente, URL interna ou detalhe de driver de
     // banco. O requestId liga a reclamacao do usuario ao log do servidor.
     console.error('[lalamove-gateway] falha nao prevista', requestId, err instanceof Error ? err.message : err);
-    return json({ error: 'Erro interno no gateway', requestId }, 500, requestId);
+    return erro('Erro interno no gateway', 500);
   }
 });
