@@ -64,13 +64,44 @@ COMMENT ON VIEW public.orders_operator_view IS
   'Pedidos para operador/visualizador: telefones mascarados, numero real so para admin/manager (item 796).';
 
 -- 2) A tabela deixa de entregar os telefones crus para `authenticated`.
---    `service_role` (edges, jobs) manteve o grant completo e segue sem mudanca.
-REVOKE SELECT (customer_phone, driver_phone, pickup_contact_phone)
-  ON public.lalamove_orders FROM authenticated;
-REVOKE SELECT (customer_phone, driver_phone, pickup_contact_phone)
-  ON public.lalamove_orders FROM anon;
-REVOKE SELECT (phone) ON public.drivers FROM authenticated;
-REVOKE SELECT (phone) ON public.drivers FROM anon;
+--    `REVOKE SELECT (coluna)` NAO funciona aqui: o grant de tabela ja cobre todas
+--    as colunas e o Postgres continua autorizando por ele. O caminho e derrubar o
+--    `SELECT` da tabela e reconceder coluna a coluna, sem os telefones. Por isso a
+--    concessao e gerada a partir do catalogo: se amanha nascer uma coluna nova, o
+--    `DO` abaixo cobre ela na proxima execucao e nada fica invisivel para o app.
+--    `service_role` (edges, jobs) mantem o grant completo e segue sem mudanca.
+REVOKE SELECT ON public.lalamove_orders FROM authenticated;
+REVOKE SELECT ON public.lalamove_orders FROM anon;
+REVOKE SELECT ON public.drivers FROM authenticated;
+REVOKE SELECT ON public.drivers FROM anon;
+
+DO $$
+DECLARE
+  alvo record;
+  cols text;
+BEGIN
+  FOR alvo IN
+    SELECT * FROM (VALUES
+      ('lalamove_orders', ARRAY['customer_phone', 'driver_phone', 'pickup_contact_phone']),
+      ('drivers',         ARRAY['phone'])
+    ) AS t(tabela, proibidas)
+  LOOP
+    SELECT string_agg(quote_ident(attname), ', ' ORDER BY attnum)
+      INTO cols
+      FROM pg_attribute
+     WHERE attrelid = format('public.%I', alvo.tabela)::regclass
+       AND attnum > 0
+       AND NOT attisdropped
+       AND NOT (attname = ANY (alvo.proibidas));
+
+    IF cols IS NULL THEN
+      RAISE EXCEPTION 'sem colunas liberaveis em %', alvo.tabela;
+    END IF;
+
+    EXECUTE format('GRANT SELECT (%s) ON public.%I TO authenticated', cols, alvo.tabela);
+  END LOOP;
+END
+$$;
 
 -- 3) A view de motorista era gravavel para `authenticated` (INSERT, UPDATE,
 --    DELETE, TRUNCATE herdados do grant padrao). Ela nao tem INSTEAD OF trigger,
