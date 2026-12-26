@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)",
+   "ci: E2E só quando a PR muda a interface (#1811)",
    "fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)",
    "feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)",
-   "fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)",
-   "chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)",
-   "chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)"
+   "fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

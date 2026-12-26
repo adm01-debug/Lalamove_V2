@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "270d18ca91f69822a96a486865b450fd5ea977b8",
+  "commit": "33406c842cb367b343e11e04bbc7906003edafb2",
   "branch": "main",
-  "data_commit": "2026-12-26T21:15:48Z",
+  "data_commit": "2026-12-26T18:48:53-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "33406c8",
+    "data": "2026-12-26",
+    "assunto": "ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)"
+   },
+   {
+    "sha": "cc7dfac",
+    "data": "2026-12-26",
+    "assunto": "ci: E2E só quando a PR muda a interface (#1811)"
+   },
    {
     "sha": "270d18c",
     "data": "2026-12-26",
@@ -121,19 +131,9 @@
     "sha": "c05ec45",
     "data": "2026-12-26",
     "assunto": "docs(auditoria): relatorio de performance, SEO e responsividade (#1767)"
-   },
-   {
-    "sha": "3ce4164",
-    "data": "2026-12-26",
-    "assunto": "docs(auditoria): acessibilidade do front — 32 confirmados, 6 refutados (#1772)"
-   },
-   {
-    "sha": "26bc4b3",
-    "data": "2026-12-26",
-    "assunto": "fix(responsivo): paineis do mapa sem largura e modal do motorista recortado (#1768)"
    }
   ],
-  "arquivos_mudados_7d": 453,
+  "arquivos_mudados_7d": 454,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 191
+    "mudancas": 190
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 172
+    "mudancas": 170
    },
    {
     "pasta": "src/components/layout",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 154
+    "mudancas": 152
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -246,12 +246,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
-    "mudancas": 11
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
+    "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
+    "mudancas": 10
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2379,
+  "arquivos_total": 2380,
   "arquivos_codigo": 1634,
   "linhas_codigo": 238471,
   "rotas": 56,

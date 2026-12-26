@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `270d18ca91f69822a96a486865b450fd5ea977b8` (2026-12-26T21:15:48Z).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `33406c842cb367b343e11e04bbc7906003edafb2` (2026-12-26T18:48:53-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1479), SQL (399), Markdown (192), JavaScript (157), JSON (56), YAML (16), Shell (10), Python (8)
+- linguagens: TypeScript (1479), SQL (399), Markdown (192), JavaScript (157), JSON (56), YAML (17), Shell (10), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,7 +35,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2379 |
+| arquivos_total | 2380 |
 | arquivos_codigo | 1634 |
 | linhas_codigo | 238471 |
 | rotas | 56 |
@@ -325,12 +325,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16351 nós · 36439 arestas · 1112 comunidades · grafo do commit `270d18ca`
+- 16351 nós · 36439 arestas · 1112 comunidades · grafo do commit `33406c84`
 - comunidades maiores: vitest (233), contract.ts (222), card.tsx (214), icones-lucide.tsx (198), @tanstack/react-query (192), react (181), send-notification/index.ts (165), cn (164), App.tsx (163), framer-motion (162), AppLayout.tsx (133), lalamove-api/index.ts (132)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), jsonResponse() (supabase/functions/_shared/contract.ts), useAuth() (src/hooks/useAuth.tsx), resolveContractVersion() (supabase/functions/_shared/contract.ts), usePermissions() (src/hooks/usePermissions.ts), buildErrorBody() (supabase/functions/_shared/contract.ts), corsFor() (supabase/functions/_shared/cors.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (154)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (152)
 - inventario/estado/rotas.json (33)
 - package-lock.json (22)
 - package.json (20)
@@ -342,8 +342,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - src/components/layout/Sidebar.tsx (12)
 - supabase/functions/send-notification/index.ts (12)
 - src/App.tsx (11)
-- src/components/ui/smart-breadcrumbs.tsx (11)
-- .github/workflows/ci.yml (9)
+- .github/workflows/ci.yml (10)
+- src/components/ui/smart-breadcrumbs.tsx (10)
 - docs/agentes/mapa-repo.md (9)
 
 ## Workflows
@@ -438,6 +438,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-26 `33406c8` ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)
+- 2026-12-26 `cc7dfac` ci: E2E só quando a PR muda a interface (#1811)
 - 2026-12-26 `270d18c` fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)
 - 2026-12-26 `d2e17f9` feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)
 - 2026-12-26 `53ed6eb` fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)
@@ -451,8 +453,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-26 `4b6714e` fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)
 - 2026-12-26 `5a6e786` fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)
 - 2026-12-26 `1f42d1d` fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)
-- 2026-12-26 `a8ebe33` fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)
-- 2026-12-26 `aacf857` fix(a11y): busca de CEP avisa o erro e o endereco encontrado (#1783)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

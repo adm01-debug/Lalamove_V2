@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "270d18ca91f69822a96a486865b450fd5ea977b8",
+  "sha": "33406c842cb367b343e11e04bbc7906003edafb2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-26 21:41 UTC",
-  "files_total": 2347,
+  "generated_at": "2026-12-26 22:49 UTC",
+  "files_total": 2348,
   "code_files": 2035,
   "code_lines": 283484
  },
@@ -135811,12 +135811,31 @@
   }
  },
  "git": {
-  "sha": "270d18ca91f69822a96a486865b450fd5ea977b8",
+  "sha": "33406c842cb367b343e11e04bbc7906003edafb2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
    {
-    "sha": "270d18ca9",
+    "sha": "33406c8",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)",
+    "files": [
+     ".github/workflows/contexto.yml"
+    ]
+   },
+   {
+    "sha": "cc7dfac",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "ci: E2E só quando a PR muda a interface (#1811)",
+    "files": [
+     ".github/actions/escopo/action.yml",
+     ".github/workflows/ci.yml"
+    ]
+   },
+   {
+    "sha": "270d18c",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)",
@@ -135829,7 +135848,7 @@
     ]
    },
    {
-    "sha": "d2e17f998",
+    "sha": "d2e17f9",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)",
@@ -135843,7 +135862,7 @@
     ]
    },
    {
-    "sha": "53ed6eb1e",
+    "sha": "53ed6eb",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)",
@@ -135853,7 +135872,7 @@
     ]
    },
    {
-    "sha": "886a2e270",
+    "sha": "886a2e2",
     "date": "2026-12-26",
     "author": "dependabot[bot]",
     "subject": "chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)",
@@ -135862,7 +135881,7 @@
     ]
    },
    {
-    "sha": "6cb21cf22",
+    "sha": "6cb21cf",
     "date": "2026-12-26",
     "author": "dependabot[bot]",
     "subject": "chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)",
@@ -135871,7 +135890,7 @@
     ]
    },
    {
-    "sha": "d2ef9e015",
+    "sha": "d2ef9e0",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)",
@@ -135880,7 +135899,7 @@
     ]
    },
    {
-    "sha": "008598374",
+    "sha": "0085983",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)",
@@ -135889,7 +135908,7 @@
     ]
    },
    {
-    "sha": "8a0d9c522",
+    "sha": "8a0d9c5",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)",
@@ -135952,7 +135971,7 @@
     ]
    },
    {
-    "sha": "a195e5d6c",
+    "sha": "a195e5d",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "security(notification): exige papel operator+ para disparar notificacao (#1775)",
@@ -135962,7 +135981,7 @@
     ]
    },
    {
-    "sha": "3ccb7903a",
+    "sha": "3ccb790",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)",
@@ -135972,7 +135991,7 @@
     ]
    },
    {
-    "sha": "4b6714e3c",
+    "sha": "4b6714e",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)",
@@ -135982,7 +136001,7 @@
     ]
    },
    {
-    "sha": "5a6e78678",
+    "sha": "5a6e786",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)",
@@ -135992,7 +136011,7 @@
     ]
    },
    {
-    "sha": "1f42d1d20",
+    "sha": "1f42d1d",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)",
@@ -136002,7 +136021,7 @@
     ]
    },
    {
-    "sha": "a8ebe33e8",
+    "sha": "a8ebe33",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)",
@@ -136014,7 +136033,7 @@
     ]
    },
    {
-    "sha": "aacf857e2",
+    "sha": "aacf857",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): busca de CEP avisa o erro e o endereco encontrado (#1783)",
@@ -136024,7 +136043,7 @@
     ]
    },
    {
-    "sha": "74550f951",
+    "sha": "74550f9",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): caixas de selecao de pedido dizem qual pedido marcam (#1782)",
@@ -136035,7 +136054,7 @@
     ]
    },
    {
-    "sha": "3b6ef5e5b",
+    "sha": "3b6ef5e",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): interruptores de permissao dizem qual permissao ligam (#1781)",
@@ -136045,7 +136064,7 @@
     ]
    },
    {
-    "sha": "0d648133f",
+    "sha": "0d64813",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): preenchimento automatico e nome dos controles no acesso (#1780)",
@@ -136057,7 +136076,7 @@
     ]
    },
    {
-    "sha": "5ac8c090d",
+    "sha": "5ac8c09",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): previa do pedido acessivel por teclado (#1779)",
@@ -136067,7 +136086,7 @@
     ]
    },
    {
-    "sha": "cb27fd30c",
+    "sha": "cb27fd3",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): campo do codigo MFA ganha nome acessivel (#1778)",
@@ -136077,7 +136096,7 @@
     ]
    },
    {
-    "sha": "2db6fc381",
+    "sha": "2db6fc3",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): Esc no autocomplete fecha a lista, nao o pedido inteiro (#1777)",
@@ -136087,7 +136106,7 @@
     ]
    },
    {
-    "sha": "b4799413f",
+    "sha": "b479941",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): atalho que aprova motorista so vale com foco na fila (#1776)",
@@ -136097,7 +136116,7 @@
     ]
    },
    {
-    "sha": "c05ec45a3",
+    "sha": "c05ec45",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "docs(auditoria): relatorio de performance, SEO e responsividade (#1767)",
@@ -136106,7 +136125,7 @@
     ]
    },
    {
-    "sha": "3ce416400",
+    "sha": "3ce4164",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "docs(auditoria): acessibilidade do front — 32 confirmados, 6 refutados (#1772)",
@@ -136115,7 +136134,7 @@
     ]
    },
    {
-    "sha": "26bc4b3a9",
+    "sha": "26bc4b3",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(responsivo): paineis do mapa sem largura e modal do motorista recortado (#1768)",
@@ -136129,7 +136148,7 @@
     ]
    },
    {
-    "sha": "7f206a236",
+    "sha": "7f206a2",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(pedidos): contato salvo deixa de herdar a coordenada antiga (#1766)",
@@ -136139,7 +136158,7 @@
     ]
    },
    {
-    "sha": "a7b625da8",
+    "sha": "a7b625d",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(bundle): consolida as copias aninhadas do Radix e devolve o budget ao verde (#1790)",
@@ -136149,7 +136168,7 @@
     ]
    },
    {
-    "sha": "0f9eafe3f",
+    "sha": "0f9eafe",
     "date": "2026-12-26",
     "author": "github-actions[bot]",
     "subject": "chore: atualiza o grafo do Graphify [auto] (#1788)",
@@ -136157,39 +136176,19 @@
      "graphify-out/GRAPH_REPORT.md",
      "graphify-out/manifest.json"
     ]
-   },
-   {
-    "sha": "9f2c38c8d",
-    "date": "2026-12-25",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump @radix-ui/react-select from 2.2.5 to 2.5.1 (#1729)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "d0e3e2181",
-    "date": "2026-12-25",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump @radix-ui/react-dialog from 1.3.4 to 1.3.6 (#1724)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
-    "package-lock.json",
-    5
-   ],
-   [
-    "package.json",
+    ".github/workflows/ci.yml",
     3
    ],
    [
-    ".github/workflows/ci.yml",
+    "package-lock.json",
+    3
+   ],
+   [
+    ".github/workflows/contexto.yml",
     2
    ],
    [
@@ -136199,6 +136198,10 @@
    [
     "supabase/functions/send-notification/index.ts",
     2
+   ],
+   [
+    ".github/actions/escopo/action.yml",
+    1
    ],
    [
     "src/integrations/supabase/types/barramento.tables.ts",
@@ -136254,10 +136257,6 @@
    ],
    [
     "docs/integracoes/openapi-edges.yaml",
-    1
-   ],
-   [
-    "inventario/estado/rotas.json",
     1
    ]
   ]
