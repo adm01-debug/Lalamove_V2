@@ -1,6 +1,6 @@
 -- GERADO por supabase/tests/run.sh — nao editar a mao.
 
--- has_role() real (20260712210653), sem alteracao de logica.
+-- has_role()/is_aal2()/current_aal2() reais, sem alteracao de logica.
 CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role app_role)
 RETURNS boolean
 LANGUAGE sql
@@ -18,6 +18,19 @@ AS $function$
       AND auth.uid() = _user_id
   )
 $function$;
+CREATE OR REPLACE FUNCTION public.is_aal2()
+RETURNS BOOLEAN AS $$
+BEGIN
+  RETURN (SELECT auth.jwt() ->> 'aal' = 'aal2');
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
+create or replace function public.current_aal2()
+returns boolean
+language sql
+stable
+as $$
+  select coalesce((auth.jwt() ->> 'aal') = 'aal2', false);
+$$;
 -- O teste mede a RLS, nao a falta de GRANT: anon e authenticated recebem
 -- EXECUTE em has_role e DML nas tabelas, como no Supabase de producao.
 -- auth.uid() vive no schema auth: no Supabase, anon e authenticated tem USAGE nele.
@@ -37,7 +50,10 @@ BEGIN
     'drivers',
     'driver_approval_queue',
     'driver_incidents',
-    'lalamove_status_history'
+    'lalamove_status_history',
+    'user_roles',
+    'permissions',
+    'role_permissions'
   ] LOOP
     IF to_regclass('public.' || t) IS NOT NULL THEN
       EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', t);
@@ -46,6 +62,36 @@ BEGIN
   END LOOP;
 END $rls$;
 
+
+-- 20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql:255
+DROP POLICY IF EXISTS "Admins can manage all roles" ON public.user_roles;
+CREATE POLICY "Admins can manage all roles" ON public.user_roles
+FOR ALL USING (public.has_role(auth.uid(), 'admin'));
+
+-- 20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql:258
+DROP POLICY IF EXISTS "Users can view own roles" ON public.user_roles;
+CREATE POLICY "Users can view own roles" ON public.user_roles
+FOR SELECT USING (auth.uid() = user_id);
+
+-- 20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql:262
+DROP POLICY IF EXISTS "Anyone authenticated can view permissions" ON public.permissions;
+CREATE POLICY "Anyone authenticated can view permissions" ON public.permissions
+FOR SELECT USING (auth.uid() IS NOT NULL);
+
+-- 20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql:265
+DROP POLICY IF EXISTS "Admins can manage permissions" ON public.permissions;
+CREATE POLICY "Admins can manage permissions" ON public.permissions
+FOR ALL USING (public.has_role(auth.uid(), 'admin'));
+
+-- 20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql:269
+DROP POLICY IF EXISTS "Anyone authenticated can view role_permissions" ON public.role_permissions;
+CREATE POLICY "Anyone authenticated can view role_permissions" ON public.role_permissions
+FOR SELECT USING (auth.uid() IS NOT NULL);
+
+-- 20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql:272
+DROP POLICY IF EXISTS "Admins can manage role_permissions" ON public.role_permissions;
+CREATE POLICY "Admins can manage role_permissions" ON public.role_permissions
+FOR ALL USING (public.has_role(auth.uid(), 'admin'));
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:7
 DROP POLICY IF EXISTS "Authenticated users can manage tracking" ON public.active_tracking;
@@ -199,6 +245,69 @@ USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'mana
 CREATE POLICY "Managers can delete orders" ON public.lalamove_orders
 FOR DELETE TO authenticated
 USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
+
+-- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:295
+DROP POLICY IF EXISTS "Admins can manage permissions" ON public.permissions;
+
+-- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:297
+DROP POLICY IF EXISTS "Admins can insert permissions" ON public.permissions;
+CREATE POLICY "Admins can insert permissions" ON public.permissions
+FOR INSERT TO authenticated
+WITH CHECK (public.has_role(auth.uid(), 'admin'));
+
+-- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:301
+DROP POLICY IF EXISTS "Admins can update permissions" ON public.permissions;
+CREATE POLICY "Admins can update permissions" ON public.permissions
+FOR UPDATE TO authenticated
+USING (public.has_role(auth.uid(), 'admin'));
+
+-- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:305
+DROP POLICY IF EXISTS "Admins can delete permissions" ON public.permissions;
+CREATE POLICY "Admins can delete permissions" ON public.permissions
+FOR DELETE TO authenticated
+USING (public.has_role(auth.uid(), 'admin'));
+
+-- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:325
+DROP POLICY IF EXISTS "Admins can manage role permissions" ON public.role_permissions;
+
+-- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:327
+DROP POLICY IF EXISTS "Admins can insert role permissions" ON public.role_permissions;
+CREATE POLICY "Admins can insert role permissions" ON public.role_permissions
+FOR INSERT TO authenticated
+WITH CHECK (public.has_role(auth.uid(), 'admin'));
+
+-- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:331
+DROP POLICY IF EXISTS "Admins can update role permissions" ON public.role_permissions;
+CREATE POLICY "Admins can update role permissions" ON public.role_permissions
+FOR UPDATE TO authenticated
+USING (public.has_role(auth.uid(), 'admin'));
+
+-- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:335
+DROP POLICY IF EXISTS "Admins can delete role permissions" ON public.role_permissions;
+CREATE POLICY "Admins can delete role permissions" ON public.role_permissions
+FOR DELETE TO authenticated
+USING (public.has_role(auth.uid(), 'admin'));
+
+-- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:371
+DROP POLICY IF EXISTS "Admins can manage user roles" ON public.user_roles;
+
+-- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:373
+DROP POLICY IF EXISTS "Admins can insert user roles" ON public.user_roles;
+CREATE POLICY "Admins can insert user roles" ON public.user_roles
+FOR INSERT TO authenticated
+WITH CHECK (public.has_role(auth.uid(), 'admin'));
+
+-- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:377
+DROP POLICY IF EXISTS "Admins can update user roles" ON public.user_roles;
+CREATE POLICY "Admins can update user roles" ON public.user_roles
+FOR UPDATE TO authenticated
+USING (public.has_role(auth.uid(), 'admin'));
+
+-- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:381
+DROP POLICY IF EXISTS "Admins can delete user roles" ON public.user_roles;
+CREATE POLICY "Admins can delete user roles" ON public.user_roles
+FOR DELETE TO authenticated
+USING (public.has_role(auth.uid(), 'admin'));
 
 -- 20260108144200_f760b5fc-115e-4968-850b-f169eb73680a.sql:21
 DROP POLICY IF EXISTS "Authenticated users can insert status history" ON public.lalamove_status_history;
@@ -376,6 +485,94 @@ DROP POLICY IF EXISTS "Authorized roles can view orders" ON public.lalamove_orde
 
 -- 20260306010157_2749db05-0155-4f69-8d62-ce8978871315.sql:23
 DROP POLICY IF EXISTS "Authorized roles can view stops" ON public.lalamove_stops;
+
+-- 20260516112923_4931320e-6f67-4667-8eae-490bb7d9564c.sql:39
+DROP POLICY IF EXISTS "Admins require MFA to manage roles" ON public.user_roles;
+    CREATE POLICY "Admins require MFA to manage roles"
+    ON public.user_roles
+    FOR ALL
+    USING (
+        (SELECT role FROM public.user_roles WHERE user_id = auth.uid()) = 'admin' 
+        AND (auth.jwt() ->> 'aal' = 'aal2')
+    );
+
+-- 20260516112942_b9c0abe8-e1db-4359-beb0-161ccb805b61.sql:27
+DROP POLICY IF EXISTS "Admins require MFA to manage roles" ON public.user_roles;
+        CREATE POLICY "Admins require MFA to manage roles"
+        ON public.user_roles
+        FOR ALL
+        TO authenticated
+        USING (
+            (SELECT role FROM public.user_roles WHERE user_id = auth.uid()) = 'admin' 
+            AND (auth.jwt() ->> 'aal' = 'aal2')
+        );
+
+-- 20260712202439_22b0c67b-a04f-4143-8b53-6b8c6b659bc8.sql:2
+DROP POLICY IF EXISTS "Admins can manage all roles" ON public.user_roles;
+
+-- 20260712202439_22b0c67b-a04f-4143-8b53-6b8c6b659bc8.sql:3
+DROP POLICY IF EXISTS "Admins require MFA to manage roles" ON public.user_roles;
+
+-- 20260712202439_22b0c67b-a04f-4143-8b53-6b8c6b659bc8.sql:4
+DROP POLICY IF EXISTS "Admins can insert user roles" ON public.user_roles;
+
+-- 20260712202439_22b0c67b-a04f-4143-8b53-6b8c6b659bc8.sql:5
+DROP POLICY IF EXISTS "Admins can update user roles" ON public.user_roles;
+
+-- 20260712202439_22b0c67b-a04f-4143-8b53-6b8c6b659bc8.sql:6
+DROP POLICY IF EXISTS "Admins can delete user roles" ON public.user_roles;
+
+-- 20260712202439_22b0c67b-a04f-4143-8b53-6b8c6b659bc8.sql:9
+DROP POLICY IF EXISTS "Users can view own roles" ON public.user_roles;
+
+-- 20260712202439_22b0c67b-a04f-4143-8b53-6b8c6b659bc8.sql:10
+DROP POLICY IF EXISTS "Users can view own roles" ON public.user_roles;
+CREATE POLICY "Users can view own roles"
+  ON public.user_roles FOR SELECT
+  TO authenticated
+  USING (auth.uid() = user_id OR public.has_role(auth.uid(), 'admin'));
+
+-- 20260712202439_22b0c67b-a04f-4143-8b53-6b8c6b659bc8.sql:17
+DROP POLICY IF EXISTS "MFA admins can insert roles" ON public.user_roles;
+CREATE POLICY "MFA admins can insert roles"
+  ON public.user_roles FOR INSERT
+  TO authenticated
+  WITH CHECK (public.has_role(auth.uid(), 'admin') AND public.is_aal2());
+
+-- 20260712202439_22b0c67b-a04f-4143-8b53-6b8c6b659bc8.sql:22
+DROP POLICY IF EXISTS "MFA admins can update roles" ON public.user_roles;
+CREATE POLICY "MFA admins can update roles"
+  ON public.user_roles FOR UPDATE
+  TO authenticated
+  USING (public.has_role(auth.uid(), 'admin') AND public.is_aal2())
+  WITH CHECK (public.has_role(auth.uid(), 'admin') AND public.is_aal2());
+
+-- 20260712202439_22b0c67b-a04f-4143-8b53-6b8c6b659bc8.sql:28
+DROP POLICY IF EXISTS "MFA admins can delete roles" ON public.user_roles;
+CREATE POLICY "MFA admins can delete roles"
+  ON public.user_roles FOR DELETE
+  TO authenticated
+  USING (public.has_role(auth.uid(), 'admin') AND public.is_aal2());
+
+-- 20260712202918_b13ea951-2767-4823-ba17-2e40e9ddb2df.sql:2
+DROP POLICY IF EXISTS "Anyone authenticated can view permissions" ON public.permissions;
+
+-- 20260712202918_b13ea951-2767-4823-ba17-2e40e9ddb2df.sql:3
+DROP POLICY IF EXISTS "Authorized roles can view permissions" ON public.permissions;
+CREATE POLICY "Authorized roles can view permissions"
+  ON public.permissions FOR SELECT
+  TO authenticated
+  USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
+
+-- 20260712202918_b13ea951-2767-4823-ba17-2e40e9ddb2df.sql:9
+DROP POLICY IF EXISTS "Anyone authenticated can view role_permissions" ON public.role_permissions;
+
+-- 20260712202918_b13ea951-2767-4823-ba17-2e40e9ddb2df.sql:10
+DROP POLICY IF EXISTS "Authorized roles can view role_permissions" ON public.role_permissions;
+CREATE POLICY "Authorized roles can view role_permissions"
+  ON public.role_permissions FOR SELECT
+  TO authenticated
+  USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
 
 -- 20260828000001_seed_fix_rls.sql:9
 DROP POLICY IF EXISTS "Authenticated users can view drivers" ON public.drivers;
@@ -581,6 +778,66 @@ CREATE POLICY "Public can insert alerts sent" ON public.alerts_sent FOR INSERT T
 -- 20260828000001_seed_fix_rls.sql:104
 CREATE POLICY "Service role full access alerts sent" ON public.alerts_sent FOR ALL TO service_role USING (true) WITH CHECK (true);
 
+-- 20260828000002_dashboard_fixes.sql:8
+DROP POLICY IF EXISTS "Users can view their own roles" ON public.user_roles;
+
+-- 20260828000002_dashboard_fixes.sql:9
+DROP POLICY IF EXISTS "Admins can manage user roles" ON public.user_roles;
+
+-- 20260828000002_dashboard_fixes.sql:12
+DROP POLICY IF EXISTS "Authenticated users can view roles" ON public.user_roles;
+CREATE POLICY "Authenticated users can view roles" ON public.user_roles
+  FOR SELECT TO authenticated USING (true);
+
+-- 20260828000002_dashboard_fixes.sql:15
+DROP POLICY IF EXISTS "Authenticated users can insert roles" ON public.user_roles;
+CREATE POLICY "Authenticated users can insert roles" ON public.user_roles
+  FOR INSERT TO authenticated WITH CHECK (true);
+
+-- 20260828000002_dashboard_fixes.sql:18
+DROP POLICY IF EXISTS "Authenticated users can update roles" ON public.user_roles;
+CREATE POLICY "Authenticated users can update roles" ON public.user_roles
+  FOR UPDATE TO authenticated USING (true);
+
+-- 20260828000002_dashboard_fixes.sql:21
+DROP POLICY IF EXISTS "Service role full access user_roles" ON public.user_roles;
+CREATE POLICY "Service role full access user_roles" ON public.user_roles
+  FOR ALL TO service_role USING (true) WITH CHECK (true);
+
+-- 20260828000003_comprehensive_rls_fix.sql:10
+DROP POLICY IF EXISTS "Authenticated users can view roles" ON public.user_roles;
+
+-- 20260828000003_comprehensive_rls_fix.sql:11
+DROP POLICY IF EXISTS "Authenticated users can insert roles" ON public.user_roles;
+
+-- 20260828000003_comprehensive_rls_fix.sql:12
+DROP POLICY IF EXISTS "Authenticated users can update roles" ON public.user_roles;
+
+-- 20260828000003_comprehensive_rls_fix.sql:13
+DROP POLICY IF EXISTS "Service role full access user_roles" ON public.user_roles;
+
+-- 20260828000003_comprehensive_rls_fix.sql:14
+DROP POLICY IF EXISTS "Users can view their own roles" ON public.user_roles;
+
+-- 20260828000003_comprehensive_rls_fix.sql:15
+DROP POLICY IF EXISTS "Admins can manage user roles" ON public.user_roles;
+
+-- 20260828000003_comprehensive_rls_fix.sql:17
+DROP POLICY IF EXISTS "Authenticated users can view roles" ON public.user_roles;
+CREATE POLICY "Authenticated users can view roles" ON public.user_roles FOR SELECT TO authenticated USING (true);
+
+-- 20260828000003_comprehensive_rls_fix.sql:18
+DROP POLICY IF EXISTS "Authenticated users can insert roles" ON public.user_roles;
+CREATE POLICY "Authenticated users can insert roles" ON public.user_roles FOR INSERT TO authenticated WITH CHECK (true);
+
+-- 20260828000003_comprehensive_rls_fix.sql:19
+DROP POLICY IF EXISTS "Authenticated users can update roles" ON public.user_roles;
+CREATE POLICY "Authenticated users can update roles" ON public.user_roles FOR UPDATE TO authenticated USING (true);
+
+-- 20260828000003_comprehensive_rls_fix.sql:20
+DROP POLICY IF EXISTS "Service role full access user_roles" ON public.user_roles;
+CREATE POLICY "Service role full access user_roles" ON public.user_roles FOR ALL TO service_role USING (true) WITH CHECK (true);
+
 -- 20261122005320_fix_public_rls_bypass.sql:7
 DROP POLICY IF EXISTS "Public can view drivers" ON public.drivers;
 
@@ -742,4 +999,143 @@ DROP POLICY IF EXISTS "Public can view alerts sent" ON public.alerts_sent;
 
 -- 20261122150100_fix_public_rls_bypass.sql:69
 DROP POLICY IF EXISTS "Public can insert alerts sent" ON public.alerts_sent;
+
+-- 20261128140000_harden_user_roles_rls.sql:22
+drop policy if exists "Authenticated users can insert roles" on public.user_roles;
+
+-- 20261128140000_harden_user_roles_rls.sql:23
+drop policy if exists "Authenticated users can update roles" on public.user_roles;
+
+-- 20261128140000_harden_user_roles_rls.sql:27
+drop policy if exists "Authenticated users can view roles" on public.user_roles;
+
+-- 20261128140000_harden_user_roles_rls.sql:28
+drop policy if exists "Users can view own roles" on public.user_roles;
+
+-- 20261128140000_harden_user_roles_rls.sql:29
+DROP POLICY IF EXISTS "Users can view own roles" ON public.user_roles;
+create policy "Users can view own roles" on public.user_roles
+  for select to authenticated
+  using (auth.uid() = user_id or public.has_role(auth.uid(), 'admin'::public.app_role));
+
+-- 20261219094500_policies_mortas_e_leitura_com_mfa.sql:30
+drop policy if exists "MFA admins can insert roles" on public.user_roles;
+
+-- 20261219094500_policies_mortas_e_leitura_com_mfa.sql:31
+drop policy if exists "MFA admins can update roles" on public.user_roles;
+
+-- 20261219094500_policies_mortas_e_leitura_com_mfa.sql:32
+drop policy if exists "MFA admins can delete roles" on public.user_roles;
+
+-- 20261219094500_policies_mortas_e_leitura_com_mfa.sql:34
+DROP POLICY IF EXISTS "MFA admins can insert roles" ON public.user_roles;
+create policy "MFA admins can insert roles"
+  on public.user_roles for insert
+  to authenticated
+  with check (public.has_role(auth.uid(), 'admin') and public.current_aal2());
+
+-- 20261219094500_policies_mortas_e_leitura_com_mfa.sql:39
+DROP POLICY IF EXISTS "MFA admins can update roles" ON public.user_roles;
+create policy "MFA admins can update roles"
+  on public.user_roles for update
+  to authenticated
+  using (public.has_role(auth.uid(), 'admin') and public.current_aal2())
+  with check (public.has_role(auth.uid(), 'admin') and public.current_aal2());
+
+-- 20261219094500_policies_mortas_e_leitura_com_mfa.sql:45
+DROP POLICY IF EXISTS "MFA admins can delete roles" ON public.user_roles;
+create policy "MFA admins can delete roles"
+  on public.user_roles for delete
+  to authenticated
+  using (public.has_role(auth.uid(), 'admin') and public.current_aal2());
+
+-- 20261226093000_policies_mortas_e_leitura_com_mfa.sql:30
+drop policy if exists "MFA admins can insert roles" on public.user_roles;
+
+-- 20261226093000_policies_mortas_e_leitura_com_mfa.sql:31
+drop policy if exists "MFA admins can update roles" on public.user_roles;
+
+-- 20261226093000_policies_mortas_e_leitura_com_mfa.sql:32
+drop policy if exists "MFA admins can delete roles" on public.user_roles;
+
+-- 20261226093000_policies_mortas_e_leitura_com_mfa.sql:34
+DROP POLICY IF EXISTS "MFA admins can insert roles" ON public.user_roles;
+create policy "MFA admins can insert roles"
+  on public.user_roles for insert
+  to authenticated
+  with check (public.has_role(auth.uid(), 'admin') and public.current_aal2());
+
+-- 20261226093000_policies_mortas_e_leitura_com_mfa.sql:39
+DROP POLICY IF EXISTS "MFA admins can update roles" ON public.user_roles;
+create policy "MFA admins can update roles"
+  on public.user_roles for update
+  to authenticated
+  using (public.has_role(auth.uid(), 'admin') and public.current_aal2())
+  with check (public.has_role(auth.uid(), 'admin') and public.current_aal2());
+
+-- 20261226093000_policies_mortas_e_leitura_com_mfa.sql:45
+DROP POLICY IF EXISTS "MFA admins can delete roles" ON public.user_roles;
+create policy "MFA admins can delete roles"
+  on public.user_roles for delete
+  to authenticated
+  using (public.has_role(auth.uid(), 'admin') and public.current_aal2());
+
+-- 20261226161601_role_permissions_escrita_exige_aal2.sql:16
+DROP POLICY IF EXISTS "Admins can manage role_permissions" ON public.role_permissions;
+
+-- 20261226161601_role_permissions_escrita_exige_aal2.sql:18
+DROP POLICY IF EXISTS "Admins can insert role permissions" ON public.role_permissions;
+
+-- 20261226161601_role_permissions_escrita_exige_aal2.sql:19
+DROP POLICY IF EXISTS "Admins can insert role permissions" ON public.role_permissions;
+CREATE POLICY "Admins can insert role permissions" ON public.role_permissions
+  FOR INSERT TO authenticated
+  WITH CHECK (public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2());
+
+-- 20261226161601_role_permissions_escrita_exige_aal2.sql:23
+DROP POLICY IF EXISTS "Admins can update role permissions" ON public.role_permissions;
+
+-- 20261226161601_role_permissions_escrita_exige_aal2.sql:24
+DROP POLICY IF EXISTS "Admins can update role permissions" ON public.role_permissions;
+CREATE POLICY "Admins can update role permissions" ON public.role_permissions
+  FOR UPDATE TO authenticated
+  USING (public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2())
+  WITH CHECK (public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2());
+
+-- 20261226161601_role_permissions_escrita_exige_aal2.sql:29
+DROP POLICY IF EXISTS "Admins can delete role permissions" ON public.role_permissions;
+
+-- 20261226161601_role_permissions_escrita_exige_aal2.sql:30
+DROP POLICY IF EXISTS "Admins can delete role permissions" ON public.role_permissions;
+CREATE POLICY "Admins can delete role permissions" ON public.role_permissions
+  FOR DELETE TO authenticated
+  USING (public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2());
+
+-- 20270110003000_mfa_em_permissions_e_mensageria.sql:31
+DROP POLICY IF EXISTS "Admins can insert permissions" ON public.permissions;
+
+-- 20270110003000_mfa_em_permissions_e_mensageria.sql:32
+DROP POLICY IF EXISTS "Admins can insert permissions" ON public.permissions;
+CREATE POLICY "Admins can insert permissions" ON public.permissions
+  FOR INSERT TO authenticated
+  WITH CHECK (public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2());
+
+-- 20270110003000_mfa_em_permissions_e_mensageria.sql:36
+DROP POLICY IF EXISTS "Admins can update permissions" ON public.permissions;
+
+-- 20270110003000_mfa_em_permissions_e_mensageria.sql:37
+DROP POLICY IF EXISTS "Admins can update permissions" ON public.permissions;
+CREATE POLICY "Admins can update permissions" ON public.permissions
+  FOR UPDATE TO authenticated
+  USING (public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2())
+  WITH CHECK (public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2());
+
+-- 20270110003000_mfa_em_permissions_e_mensageria.sql:42
+DROP POLICY IF EXISTS "Admins can delete permissions" ON public.permissions;
+
+-- 20270110003000_mfa_em_permissions_e_mensageria.sql:43
+DROP POLICY IF EXISTS "Admins can delete permissions" ON public.permissions;
+CREATE POLICY "Admins can delete permissions" ON public.permissions
+  FOR DELETE TO authenticated
+  USING (public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2());
 

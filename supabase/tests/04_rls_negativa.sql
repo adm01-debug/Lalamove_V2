@@ -4,7 +4,7 @@
 -- assume um papel (anon, authenticated sem role, operator, admin, service_role),
 -- aponta o JWT simulado e prova o que aquele papel pode e o que NÃO pode fazer
 -- nas tabelas sensíveis (rastreamento ao vivo, alertas, pedidos, aprovação de
--- motorista). As policies são as de produção, extraídas das migrations pelo
+-- motorista e RBAC). As policies são as de produção, extraídas das migrations pelo
 -- run.sh (05_policies_rls.sql) — este arquivo não inventa regra nenhuma.
 --
 -- Roda com `set ON_ERROR_STOP on`, então um ASSERT falso aborta o harness.
@@ -13,10 +13,17 @@
 
 BEGIN;
 
--- Usuários de teste: admin, operator e um autenticado sem nenhum papel.
+-- Usuários de teste: admin, operator, manager e um autenticado sem nenhum papel.
 INSERT INTO public.user_roles (user_id, role) VALUES
   ('11111111-1111-1111-1111-111111111111', 'admin'),
-  ('22222222-2222-2222-2222-222222222222', 'operator');
+  ('22222222-2222-2222-2222-222222222222', 'operator'),
+  ('44444444-4444-4444-4444-444444444444', 'manager');
+
+INSERT INTO public.permissions (id, name, module, action)
+VALUES ('dddddddd-dddd-dddd-dddd-dddddddddddd', 'teste.ler', 'teste', 'ler');
+
+INSERT INTO public.role_permissions (role, permission_id)
+VALUES ('operator', 'dddddddd-dddd-dddd-dddd-dddddddddddd');
 
 -- Linhas de referência, inseridas como superusuário (bypassa RLS).
 INSERT INTO public.lalamove_orders (id, lalamove_id, status)
@@ -176,7 +183,103 @@ END $test$;
 RESET ROLE;
 
 -- ---------------------------------------------------------------------------
--- 6. Regressão: nenhuma tabela sensível pode voltar a ter policy para anon.
+-- 6. RBAC: ninguém escreve papel/permissão sem ser admin COM segundo fator.
+--    UPDATE/DELETE vão sem WHERE: filtrar por coluna passaria pela policy de
+--    SELECT e esconderia uma policy de escrita frouxa.
+-- ---------------------------------------------------------------------------
+DO $test$
+DECLARE
+  p record; cmd text; n integer; n_ur integer; n_perm integer; n_rp integer;
+  -- Os testes anteriores do harness tambem deixam papeis: admin le todos.
+  todos integer := (SELECT count(*) FROM public.user_roles);
+BEGIN
+  FOR p IN SELECT * FROM (VALUES
+    ('anon',        'anon',          '',                                     'aal1', 0, 0, 0),
+    ('sem papel',   'authenticated', '33333333-3333-3333-3333-333333333333', 'aal2', 0, 0, 0),
+    ('operator',    'authenticated', '22222222-2222-2222-2222-222222222222', 'aal2', 1, 0, 0),
+    ('manager',     'authenticated', '44444444-4444-4444-4444-444444444444', 'aal2', 1, 1, 1),
+    ('admin aal1',  'authenticated', '11111111-1111-1111-1111-111111111111', 'aal1', NULL, 1, 1)
+  ) AS v(nome, papel_db, sub, aal, le_user_roles, le_permissions, le_role_permissions)
+  LOOP
+    PERFORM set_config('request.jwt.claim.sub', p.sub, true);
+    PERFORM set_config('request.jwt.claims', json_build_object('aal', p.aal)::text, true);
+    PERFORM set_config('role', p.papel_db, true);
+
+    SELECT count(*) INTO n_ur FROM public.user_roles;
+    SELECT count(*) INTO n_perm FROM public.permissions;
+    SELECT count(*) INTO n_rp FROM public.role_permissions;
+    ASSERT n_ur = coalesce(p.le_user_roles, todos)
+       AND n_perm = p.le_permissions AND n_rp = p.le_role_permissions,
+      format('%s leu user_roles=%s permissions=%s role_permissions=%s', p.nome, n_ur, n_perm, n_rp);
+
+    FOREACH cmd IN ARRAY ARRAY[
+      $$INSERT INTO public.user_roles (user_id, role)
+        VALUES ('33333333-3333-3333-3333-333333333333', 'admin')$$,
+      $$INSERT INTO public.permissions (name, module, action) VALUES ('teste.x', 'teste', 'x')$$,
+      $$INSERT INTO public.role_permissions (role, permission_id)
+        VALUES ('viewer', 'dddddddd-dddd-dddd-dddd-dddddddddddd')$$
+    ] LOOP
+      BEGIN
+        EXECUTE cmd;
+        RAISE EXCEPTION '% conseguiu: %', p.nome, cmd;
+      EXCEPTION WHEN insufficient_privilege THEN
+        NULL; -- esperado
+      END;
+    END LOOP;
+
+    FOREACH cmd IN ARRAY ARRAY[
+      'UPDATE public.user_roles SET role = ''admin''',
+      'UPDATE public.permissions SET action = ''x''',
+      'UPDATE public.role_permissions SET role = ''viewer''',
+      'DELETE FROM public.user_roles',
+      'DELETE FROM public.role_permissions',
+      'DELETE FROM public.permissions'
+    ] LOOP
+      EXECUTE cmd;
+      GET DIAGNOSTICS n = ROW_COUNT;
+      ASSERT n = 0, format('%s afetou %s linhas: %s', p.nome, n, cmd);
+    END LOOP;
+
+    PERFORM set_config('role', 'none', true);
+  END LOOP;
+END $test$;
+
+-- ---------------------------------------------------------------------------
+-- 7. admin com aal2: o caminho legítimo continua gravando.
+-- ---------------------------------------------------------------------------
+SET LOCAL ROLE authenticated;
+SET LOCAL "request.jwt.claim.sub" = '11111111-1111-1111-1111-111111111111';
+SET LOCAL "request.jwt.claims" = '{"aal":"aal2"}';
+
+DO $test$
+DECLARE cmd text; n integer;
+BEGIN
+  FOREACH cmd IN ARRAY ARRAY[
+    $$INSERT INTO public.user_roles (user_id, role)
+      VALUES ('33333333-3333-3333-3333-333333333333', 'viewer')$$,
+    $$UPDATE public.user_roles SET is_active = false
+      WHERE user_id = '33333333-3333-3333-3333-333333333333'$$,
+    $$DELETE FROM public.user_roles WHERE user_id = '33333333-3333-3333-3333-333333333333'$$,
+    $$INSERT INTO public.permissions (id, name, module, action)
+      VALUES ('eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee', 'teste.x', 'teste', 'x')$$,
+    $$UPDATE public.permissions SET action = 'y' WHERE id = 'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee'$$,
+    $$INSERT INTO public.role_permissions (role, permission_id)
+      VALUES ('viewer', 'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee')$$,
+    $$UPDATE public.role_permissions SET role = 'manager'
+      WHERE permission_id = 'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee'$$,
+    $$DELETE FROM public.role_permissions WHERE permission_id = 'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee'$$,
+    $$DELETE FROM public.permissions WHERE id = 'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee'$$
+  ] LOOP
+    EXECUTE cmd;
+    GET DIAGNOSTICS n = ROW_COUNT;
+    ASSERT n = 1, format('admin aal2 afetou %s linhas: %s', n, cmd);
+  END LOOP;
+END $test$;
+
+RESET ROLE;
+
+-- ---------------------------------------------------------------------------
+-- 8. Regressão: nenhuma tabela sensível pode voltar a ter policy para anon.
 --    (foi o bug de 20260828000001_seed_fix_rls.sql, corrigido em 20261122150100)
 -- ---------------------------------------------------------------------------
 DO $test$
@@ -185,7 +288,8 @@ BEGIN
   FOREACH tabela IN ARRAY ARRAY[
     'active_tracking', 'tracking_events', 'alerts', 'alerts_sent',
     'lalamove_orders', 'lalamove_stops', 'drivers', 'driver_approval_queue',
-    'driver_incidents', 'lalamove_status_history'
+    'driver_incidents', 'lalamove_status_history',
+    'user_roles', 'permissions', 'role_permissions'
   ] LOOP
     SELECT count(*) INTO n
     FROM pg_policies

@@ -13,6 +13,10 @@ CREATE SCHEMA IF NOT EXISTS auth;
 CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
   SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;
+-- auth.jwt(): so o claim `aal` importa aqui (current_aal2/is_aal2).
+CREATE OR REPLACE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql STABLE AS $$
+  SELECT COALESCE(NULLIF(current_setting('request.jwt.claims', true), ''), '{}')::jsonb
+$$;
 
 -- Roles do Supabase, para o teste negativo de RLS (04_rls_negativa.sql) poder
 -- dizer "sou anon" ou "sou o viewer X". Nada aqui existe em produção por este arquivo.
@@ -30,6 +34,20 @@ CREATE TABLE IF NOT EXISTS public.user_roles (
   role     public.app_role NOT NULL,
   is_active boolean NOT NULL DEFAULT true,
   expires_at timestamptz
+);
+
+-- permissions / role_permissions: DDL de 20251231115949, sem os timestamps.
+CREATE TABLE IF NOT EXISTS public.permissions (
+  id     uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name   text NOT NULL UNIQUE,
+  module text NOT NULL,
+  action text NOT NULL
+);
+CREATE TABLE IF NOT EXISTS public.role_permissions (
+  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  role          public.app_role NOT NULL,
+  permission_id uuid REFERENCES public.permissions(id) ON DELETE CASCADE,
+  UNIQUE (role, permission_id)
 );
 
 DO $$ BEGIN

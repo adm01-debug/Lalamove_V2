@@ -164,6 +164,9 @@ TABELAS = ('active_tracking', 'tracking_events', 'alerts', 'alerts_sent',
 # DROP tambem: sem os DROP das migrations de correcao, policies permissivas
 # antigas sobrevivem e o teste acusaria um vazamento que a producao ja fechou.
 alvo = re.compile(r'^(?:CREATE|DROP) POLICY\b.*?\bON public\.(' + '|'.join(TABELAS) + r')\b', re.I)
+# RBAC: ha policies dessas tabelas que quebram a linha antes do ON.
+rbac = re.compile(r'^(CREATE|DROP) POLICY (?:IF EXISTS )?("[^"]+"|\w+)\s+ON public\.'
+                  r'(user_roles|permissions|role_permissions)\b', re.I)
 
 out = ['-- GERADO por supabase/tests/run.sh — nao editar a mao.',
        '-- Policies RLS reais, copiadas das migrations na ordem dos arquivos.', '']
@@ -180,6 +183,19 @@ for path in sorted(mig.glob('*.sql')):
                     break
                 i += 1
             out.append('')
+        elif linha.strip().upper().startswith(('CREATE POLICY', 'DROP POLICY')):
+            fim = i
+            while not lines[fim].split('--')[0].rstrip().endswith(';'):
+                fim += 1
+            m = rbac.match(' '.join(l.split('--')[0].strip() for l in lines[i:fim + 1]))
+            if m:
+                out.append(f'-- {path.name}:{i + 1}')
+                # CREATE condicional (DO ... IF NOT EXISTS) sai daqui sem a
+                # condicao; o DROP antes evita "policy already exists".
+                if m[1].upper() == 'CREATE':
+                    out.append(f'DROP POLICY IF EXISTS {m[2]} ON public.{m[3]};')
+                out += lines[i:fim + 1] + ['']
+            i = fim
         i += 1
 if not out[2:]:
     raise SystemExit('nenhuma policy RLS encontrada nas migrations — alvo do gerador errado?')
@@ -187,30 +203,39 @@ if not out[2:]:
 print('05_policies_rls.sql gerado com %d policies' % sum(1 for l in out if l.startswith('-- ') and '.sql:' in l))
 PY
 
-# --- 2c. has_role real, RLS ligada e GRANT nas tabelas do teste ------------
+# --- 2c. funcoes reais, RLS ligada e GRANT nas tabelas do teste ------------
 python3 - "$MIG" "$HERE" <<'PY'
 import sys, pathlib
 mig, here = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 
 TABELAS = ('active_tracking', 'tracking_events', 'alerts', 'alerts_sent',
            'lalamove_orders', 'lalamove_stops', 'drivers', 'driver_approval_queue',
-           'driver_incidents', 'lalamove_status_history')
+           'driver_incidents', 'lalamove_status_history',
+           'user_roles', 'permissions', 'role_permissions')
 
-src = mig / '20260712210653_6e89d2ad-c5be-4089-8af5-661a47ae8899.sql'
-lines = src.read_text(encoding='utf-8').split('\n')
-start = next(i for i, l in enumerate(lines) if l.startswith('CREATE OR REPLACE FUNCTION public.has_role('))
-bloco = []
+def funcao(arquivo, nome):
+    """Do 'CREATE OR REPLACE FUNCTION public.<nome>(' ate o ';' depois do corpo $...$."""
+    lines = (mig / arquivo).read_text(encoding='utf-8', errors='replace').split('\n')
+    marca = 'create or replace function public.' + nome + '('
+    start = next(i for i, l in enumerate(lines) if l.lower().startswith(marca))
+    bloco = []
+    for l in lines[start:]:
+        bloco.append(l)
+        if len(re.findall(r'\$[A-Za-z_]*\$', '\n'.join(bloco))) >= 2 and l.rstrip().endswith(';'):
+            return '\n'.join(bloco)
+
 import re
-FIM = re.compile(r'\$[A-Za-z_]*\$;\s*$')
-for l in lines[start:]:
-    bloco.append(l)
-    if FIM.search(l):  # termina em $$; ou $function$; / $body$;
-        break
+# is_aal2 so existe porque policies antigas de user_roles (depois removidas) a citam.
+funcoes = '\n'.join(funcao(a, n) for a, n in [
+    ('20260712210653_6e89d2ad-c5be-4089-8af5-661a47ae8899.sql', 'has_role'),
+    ('20260516112923_4931320e-6f67-4667-8eae-490bb7d9564c.sql', 'is_aal2'),
+    ('20261203190000_user_roles_gestao_com_mfa.sql', 'current_aal2'),
+])
 
 tabelas_sql = ',\n    '.join(f"'{t}'" for t in TABELAS)
 extra = f"""
--- has_role() real (20260712210653), sem alteracao de logica.
-{chr(10).join(bloco)}
+-- has_role()/is_aal2()/current_aal2() reais, sem alteracao de logica.
+{funcoes}
 -- O teste mede a RLS, nao a falta de GRANT: anon e authenticated recebem
 -- EXECUTE em has_role e DML nas tabelas, como no Supabase de producao.
 -- auth.uid() vive no schema auth: no Supabase, anon e authenticated tem USAGE nele.
@@ -230,7 +255,7 @@ BEGIN
   END LOOP;
 END $rls$;
 """
-# has_role() tem de existir ANTES das policies: varias delas chamam
+# As funcoes tem de existir ANTES das policies: varias delas chamam
 # has_role(auth.uid(), 'admin') e o corpo da policy e validado no CREATE.
 gerado = (here / '05_policies_rls.sql').read_text(encoding='utf-8')
 policies = gerado.split('\n', 2)[2]
