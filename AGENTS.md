@@ -110,8 +110,8 @@ Suplemento operacional do Hermes: `.hermes.md` (pastas de chat, cadeado do proje
   `SUPABASE - GESTÃO DE PRODUTOS` (`doufsxqlfjyuvxuezpln`) — **não escreva em nenhum deles**. Sem MCP do
   banco do Lalamove, qualquer afirmação sobre o estado da produção é "NÃO VERIFICADO" até o dono liberar
   acesso.
-- Diagnóstico = produção só leitura; teste = Postgres descartável (`supabase start`); nunca "escrever para
-  testar".
+- Diagnóstico = produção só leitura; teste = Postgres descartável (`bash scripts/db/replay.sh`, ver
+  `banco.md`); nunca "escrever para testar".
 - DDL só pelo fluxo de `banco.md` (arquivo em `supabase/migrations/` → PR → merge → deploy do código →
   apply). Destrutivo, segredos e rotação: só com o dono.
 

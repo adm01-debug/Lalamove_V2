@@ -1,0 +1,48 @@
+# docs:
+#   gatilho: pull request para main que toca supabase/migrations, scripts/db ou este workflow
+#   prova: a cadeia inteira de migrations remonta um Postgres 17 vazio (stubs do Supabase), com as quebras conhecidas listadas em scripts/db/replay-excecoes
+#   falha: o job fica vermelho e nomeia a migration; NAO e required check, entao nao bloqueia o merge sozinho
+#   avisa: o autor do PR, pelo check vermelho
+name: Replay das migrations
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'supabase/migrations/**'
+      - 'scripts/db/**'
+      - '.github/workflows/replay-migrations.yml'
+
+concurrency:
+  group: replay-migrations-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Replay das migrations do zero
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Aplicar todas as migrations em banco vazio
+        env:
+          PGHOST: localhost
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: bash scripts/db/replay.sh

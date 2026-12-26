@@ -148,7 +148,9 @@ export function findToolchainDrift(source, file = 'workflow.yml', toolchain = {}
 
     const image = line.match(IMAGE_LINE);
     if (image && image[1].trim().startsWith('postgres')) {
-      report('postgres-image', scalarValue(image[1]));
+      // Producao e Postgres 17: o replay das migrations tem pin proprio.
+      const value = scalarValue(image[1]);
+      report(value?.startsWith('postgres:17') ? 'postgres17-image' : 'postgres-image', value);
       continue;
     }
 
