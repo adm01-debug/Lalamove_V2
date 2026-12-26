@@ -42,10 +42,15 @@ Deno.test("marcacao de processado insiste e, se nao der, devolve false sem lanca
 
 type Falhas = { leitura?: typeof REDE; status?: typeof REDE; historico?: typeof REDE };
 
-/** Pedido em memoria: o UPDATE so muda o status quando nao falha. */
-function fakePedido(inicial: string, falhas: Falhas) {
+/**
+ * Pedido em memoria. Sem `comRpc` a funcao responde PGRST202 e vale o caminho de
+ * duas escritas; com ela, status e historico entram juntos ou nenhum entra.
+ */
+function fakePedido(inicial: string, falhas: Falhas, comRpc = false) {
   const pedido = { status: inicial };
   const historico: string[] = [];
+  const auditoria: string[] = [];
+  let updatesDiretos = 0;
   const client = {
     from(tabela: string) {
       const q = {
@@ -58,13 +63,15 @@ function fakePedido(inicial: string, falhas: Falhas) {
           Promise.resolve(falhas.leitura
             ? { data: null, error: falhas.leitura }
             : { data: { status: pedido.status }, error: null }),
-        insert: (dados: { status?: string }) => {
+        insert: (dados: { status?: string; event_type?: string }) => {
+          if (tabela === "webhook_events") auditoria.push(String(dados.event_type));
           if (tabela !== "lalamove_status_history") return Promise.resolve({ error: null });
           if (falhas.historico) return Promise.resolve({ error: falhas.historico });
           historico.push(String(dados.status));
           return Promise.resolve({ error: null });
         },
         update: (dados: { status: string }) => {
+          updatesDiretos++;
           const u = {
             eq: () => u,
             select: () => {
@@ -78,34 +85,76 @@ function fakePedido(inicial: string, falhas: Falhas) {
       };
       return q;
     },
-    rpc: () => Promise.resolve({ data: null, error: null }),
+    rpc: (nome: string, args: { p_novo_status: string }) => {
+      if (nome !== "aplicar_transicao_status_pedido") return Promise.resolve({ data: null, error: null });
+      if (!comRpc) return Promise.resolve({ data: null, error: { code: "PGRST202", message: "sem a funcao" } });
+      const erro = falhas.status ?? falhas.historico;
+      if (erro) return Promise.resolve({ data: null, error: erro });
+      pedido.status = args.p_novo_status;
+      historico.push(args.p_novo_status);
+      return Promise.resolve({ data: true, error: null });
+    },
   };
   const aplicar = (novo: string) =>
     applyOrderStatusUpdate({ supabase: client, logger, eventType: "ORDER_STATUS_CHANGED" }, "o1", novo);
-  return { aplicar, pedido, historico };
+  return { aplicar, pedido, historico, auditoria, updatesDiretos: () => updatesDiretos };
 }
 
-Deno.test("status nao gravado por falha passageira lanca, e o reenvio aplica uma unica vez", async () => {
-  const falhas: Falhas = { status: REDE };
-  const { aplicar, pedido } = fakePedido("ON_GOING", falhas);
-  await assertRejects(() => aplicar("COMPLETED"));
-  assertEquals(pedido.status, "ON_GOING");
+for (const comRpc of [false, true]) {
+  const caminho = comRpc ? "com a RPC" : "sem a RPC";
 
-  delete falhas.status;
-  assertEquals((await aplicar("COMPLETED")).applied, true);
-  // Entrega repetida depois de aplicada: efeito (aviso) nao roda de novo.
-  assertEquals((await aplicar("COMPLETED")).applied, false);
-});
+  Deno.test(`${caminho}: status nao gravado por falha passageira lanca, e o reenvio aplica uma unica vez`, async () => {
+    const falhas: Falhas = { status: REDE };
+    const { aplicar, pedido, historico, auditoria, updatesDiretos } = fakePedido("ON_GOING", falhas, comRpc);
+    await assertRejects(() => aplicar("COMPLETED"));
+    assertEquals(pedido.status, "ON_GOING");
+    assertEquals(historico, []);
+    assertEquals(auditoria, ["STATUS_UPDATE_FAILED"]);
 
-Deno.test("status recusado pelo banco nao vira reenvio em laco", async () => {
-  const { aplicar } = fakePedido("ON_GOING", { status: ENUM });
-  assertEquals((await aplicar("COMPLETED")).applied, false);
-});
+    delete falhas.status;
+    assertEquals((await aplicar("COMPLETED")).applied, true);
+    // Entrega repetida depois de aplicada: efeito (aviso) nao roda de novo.
+    assertEquals((await aplicar("COMPLETED")).applied, false);
+    // Com a funcao no banco, nenhum erro dela pode cair no UPDATE direto.
+    assertEquals(updatesDiretos(), comRpc ? 0 : 2);
+  });
 
-Deno.test("historico que falha depois do status aplicado nao segura os efeitos", async () => {
+  Deno.test(`${caminho}: status recusado pelo banco nao vira reenvio em laco`, async () => {
+    const { aplicar, pedido, auditoria, updatesDiretos } = fakePedido("ON_GOING", { status: ENUM }, comRpc);
+    assertEquals((await aplicar("COMPLETED")).applied, false);
+    assertEquals(pedido.status, "ON_GOING");
+    assertEquals(auditoria, ["STATUS_UPDATE_FAILED"]);
+    assertEquals(updatesDiretos(), comRpc ? 0 : 1);
+  });
+}
+
+Deno.test("sem a RPC: historico que falha depois do status aplicado so e registrado e nao segura os efeitos", async () => {
   const { aplicar, pedido } = fakePedido("ON_GOING", { historico: REDE });
-  assertEquals((await aplicar("CANCELLED")).applied, true);
+  const erros: string[] = [];
+  const original = console.error;
+  console.error = (...args: unknown[]) => void erros.push(args.join(" "));
+  try {
+    assertEquals((await aplicar("CANCELLED")).applied, true);
+  } finally {
+    console.error = original;
+  }
   assertEquals(pedido.status, "CANCELLED");
+  assertEquals(erros.filter((e) => e.includes("Falha ao gravar historico: fetch failed")).length, 1);
+});
+
+Deno.test("com a RPC: historico que falha desfaz o status, entao vale a regra do status nao gravado", async () => {
+  const falhas: Falhas = { historico: REDE };
+  const passageira = fakePedido("ON_GOING", falhas, true);
+  await assertRejects(() => passageira.aplicar("CANCELLED"));
+  assertEquals(passageira.pedido.status, "ON_GOING");
+  delete falhas.historico;
+  assertEquals((await passageira.aplicar("CANCELLED")).applied, true);
+  assertEquals(passageira.historico, ["CANCELLED"]);
+
+  const permanente = fakePedido("ON_GOING", { historico: ENUM }, true);
+  assertEquals((await permanente.aplicar("CANCELLED")).applied, false);
+  assertEquals(permanente.pedido.status, "ON_GOING");
+  assertEquals(permanente.auditoria, ["STATUS_UPDATE_FAILED"]);
 });
 
 Deno.test("falha ao ler o status atual nao e tratada como pedido inexistente", async () => {
