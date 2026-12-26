@@ -57,14 +57,27 @@ jobs:
     needs: lint-and-typecheck
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2 # o escopo compara a PR com a main
+
+      # Check obrigatório: banco e documentação não mudam a interface, então responde verde sem executar.
+      - name: Ver se a PR muda a interface
+        id: escopo
+        uses: ./.github/actions/escopo
+        with:
+          dispensa: '^docs/|^supabase/|\.md$'
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.escopo.outputs.rodar == 'true'
         with:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
+        if: steps.escopo.outputs.rodar == 'true'
       - name: Install Playwright browsers
+        if: steps.escopo.outputs.rodar == 'true'
         run: npx playwright install --with-deps chromium
       - name: Run E2E tests
+        if: steps.escopo.outputs.rodar == 'true'
         run: npx playwright test
         env:
           CI: 'true'
@@ -76,7 +89,7 @@ jobs:
       # Hoje a unica credencial do job e a chave publicavel (que vai no bundle de qualquer
       # forma), mas o passo ja fica pronto para quando a sessao autenticada for injetada.
       - name: Redigir segredos do relatorio do Playwright
-        if: ${{ !cancelled() && hashFiles('playwright-report/**') != '' }}
+        if: ${{ !cancelled() && hashFiles('playwright-report/**') != '' && steps.escopo.outputs.rodar == 'true' }}
         id: redigir
         run: >-
           node scripts/ci/redigir-relatorio.mjs playwright-report
@@ -86,9 +99,10 @@ jobs:
       # Etapa 027: a regra "injetou sessao, redija o relatorio" nao pode depender de
       # memoria humana. Este guarda ja conhece os dois nomes de sessao do E2E.
       - name: Report do Playwright so sobe redigido
+        if: steps.escopo.outputs.rodar == 'true'
         run: node scripts/ci/check-e2e-artifact-secrets.mjs
       - name: Upload Playwright report
-        if: ${{ !cancelled() && steps.redigir.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.redigir.outcome == 'success' && steps.escopo.outputs.rodar == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-report
