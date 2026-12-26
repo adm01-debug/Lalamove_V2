@@ -6,6 +6,8 @@
  * coluna de data preencher, se o evento e ignorado) fica testavel sem banco.
  */
 
+import { CHANNEL_STATES, type ChannelState } from "../_shared/messaging/channel-state.ts";
+
 /**
  * Etapa 96: eventos que o Zapp manda (etapas 15, 16, 59 e 68).
  *
@@ -22,11 +24,6 @@ export const CALLBACK_EVENTS = [
   "channel.status",
   "contact.optout",
 ] as const;
-
-/** Etapa 59: estados de instancia que o Zapp reporta em `channel.status`. */
-export const CHANNEL_STATES = ["connected", "connecting", "down"] as const;
-
-export type ChannelState = (typeof CHANNEL_STATES)[number];
 
 export type CallbackEvent = (typeof CALLBACK_EVENTS)[number];
 

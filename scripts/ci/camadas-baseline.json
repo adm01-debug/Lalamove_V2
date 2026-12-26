@@ -1,0 +1,89 @@
+{
+  "baseline": {
+    "src/components/dashboard/AIRouteChatbot.tsx": {
+      "import": 1,
+      "from": 0
+    },
+    "src/components/map/MapHUD.tsx": {
+      "import": 1,
+      "from": 1
+    },
+    "src/components/map/hooks/useMapboxToken.ts": {
+      "import": 1,
+      "from": 0
+    },
+    "src/components/map/hooks/useTrackingTrails.ts": {
+      "import": 1,
+      "from": 1
+    },
+    "src/components/orders/FetchOrderDialog.tsx": {
+      "import": 1,
+      "from": 0
+    },
+    "src/components/orders/ImportCSVDialog.tsx": {
+      "import": 1,
+      "from": 0
+    },
+    "src/components/orders/OrderGeoEvents.tsx": {
+      "import": 1,
+      "from": 1
+    },
+    "src/components/orders/StatusTimeline.tsx": {
+      "import": 1,
+      "from": 1
+    },
+    "src/components/orders/newOrder/useOrderSubmission.ts": {
+      "import": 1,
+      "from": 0
+    },
+    "src/components/orders/orderDetail/OrderAiAnalysisBox.tsx": {
+      "import": 1,
+      "from": 0
+    },
+    "src/components/orders/orderDetail/useDriverEvaluation.ts": {
+      "import": 1,
+      "from": 1
+    },
+    "src/components/orders/orderDetail/useOrderActionsController.ts": {
+      "import": 1,
+      "from": 2
+    },
+    "src/components/orders/orderDetail/useOrderDetailData.ts": {
+      "import": 1,
+      "from": 3
+    },
+    "src/components/webhooks/WebhookConfigPanel.tsx": {
+      "import": 1,
+      "from": 1
+    },
+    "src/components/webhooks/WebhookSecurityPanel.tsx": {
+      "import": 1,
+      "from": 1
+    },
+    "src/pages/ForgotPasswordPage.tsx": {
+      "import": 1,
+      "from": 0
+    },
+    "src/pages/LiveMapPage.tsx": {
+      "import": 1,
+      "from": 0
+    },
+    "src/pages/PasswordResetApprovalsPage.tsx": {
+      "import": 1,
+      "from": 0
+    },
+    "src/pages/ProfilePage.tsx": {
+      "import": 1,
+      "from": 0
+    },
+    "src/pages/ResetPasswordPage.tsx": {
+      "import": 1,
+      "from": 0
+    }
+  },
+  "total": {
+    "import": 20,
+    "from": 12
+  },
+  "schemaVersion": 1
+}
