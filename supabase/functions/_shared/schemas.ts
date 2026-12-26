@@ -343,6 +343,51 @@ const escalateAlertsV2 = escalateAlertsV1;
 const lalamoveTokenRefreshV1 = cronWorkerBody;
 const lalamoveTokenRefreshV2 = lalamoveTokenRefreshV1;
 
+// dp-sync / singu-sync — espelhamento por cron ou ação de admin; o corpo é
+// ignorado (o papel vem do JWT). Contrato registrado para que nenhuma edge que
+// aceite POST fique fora do registro e para servir `?contract=schema`.
+const dpSyncV1 = cronWorkerBody;
+const dpSyncV2 = dpSyncV1;
+
+const singuSyncV1 = cronWorkerBody;
+const singuSyncV2 = singuSyncV1;
+
+// mfa-session-log — registro de sessão autenticado por Bearer; o corpo é ignorado.
+const mfaSessionLogV1 = cronWorkerBody;
+const mfaSessionLogV2 = mfaSessionLogV1;
+
+// telemetry-csp-report — relatório de violação de CSP mandado pelo NAVEGADOR em
+// dois formatos: legado (`report-uri`) `{ "csp-report": {...} }` e Reporting API
+// (`report-to`) `[{ type, body }]`. O array é normalizado para `{ reports: [...] }`
+// antes do parse para que a falha aponte um CAMPO, e não a raiz de uma união.
+// O corpo nunca é persistido e a edge responde 204 mesmo fora do contrato
+// (navegador ignora erro de report-uri) — ver telemetry-csp-report/index.ts.
+const cspReportItem = z
+  .object({
+    type: z.string().trim().max(64).optional(),
+    body: z.record(z.unknown()).optional(),
+  })
+  .passthrough();
+
+const telemetryCspReportV1 = z.preprocess(
+  (valor) => (Array.isArray(valor) ? { reports: valor } : valor),
+  z
+    .object({
+      "csp-report": z.record(z.unknown()).optional(),
+      reports: z.array(cspReportItem).max(20).optional(),
+    })
+    .passthrough()
+    .refine(
+      (corpo) => corpo["csp-report"] !== undefined || corpo.reports !== undefined,
+      {
+        path: ["csp-report"],
+        message:
+          "informe `csp-report` (report-uri) ou a lista `reports` (Reporting API)",
+      },
+    ),
+);
+const telemetryCspReportV2 = telemetryCspReportV1;
+
 const getMapboxTokenV1 = cronWorkerBody.extend({
   healthCheck: z.boolean().optional(),
 });
@@ -1066,6 +1111,39 @@ const smsCallbackV1 = z
   .passthrough();
 const smsCallbackV2 = smsCallbackV1;
 
+// zapp-callback (etapa 400 / este contrato) -------------------------------
+/**
+ * Callback do Zapp Web V2: recibo de mensagem, resposta do motorista, aviso de
+ * instancia e descadastro. A edge autentica por HMAC sobre os BYTES CRUS, entao
+ * o contrato nunca substitui a assinatura — ele documenta o envelope e barra
+ * corpo que nao seja objeto.
+ *
+ * Dois envelopes convivem (`unwrapPayload`, zapp-callback/payload.ts:137): os
+ * campos na raiz, ou aninhados em `data` quando a raiz nao tem `event`. Por
+ * isso `data` e opcional e tudo passa com `.passthrough()`.
+ *
+ * Cada campo aparece sob varios nomes (`client_message_id`/`clientMessageId`,
+ * `message_id`/`messageId`/`id`, `phone`/`contact_phone`/`number`/`remote_jid`),
+ * e `payload.ts` normaliza com `asString`/`asNumber`. O contrato tipa os nomes
+ * canonicos, deixa os apelidos passarem e NAO fecha `event` no vocabulario de
+ * CALLBACK_EVENTS: evento novo do Zapp hoje responde 2xx ignorado, e o
+ * vocabulario ja e travado por scripts/ci/contrato-zapp.mjs contra a copia do
+ * outro lado. Fechar aqui transformaria "evento que ainda nao tratamos" em
+ * recusa — e o provedor reenfileira em nao-2xx.
+ */
+const zappCallbackV1 = z
+  .object({
+    event: z.string().trim().min(1).max(64).optional(),
+    client_message_id: z.string().trim().min(1).max(200).optional(),
+    message_id: z.string().trim().min(1).max(200).optional(),
+    status: z.string().trim().min(1).max(32).optional(),
+    occurred_at: z.string().trim().min(1).max(64).optional(),
+    sequence: z.number().int().optional(),
+    data: z.unknown().optional(),
+  })
+  .passthrough();
+const zappCallbackV2 = zappCallbackV1;
+
 // ── Registro central de contratos ────────────────────────────────────────────
 
 // send-manual-message (etapa 132) ------------------------------------------
@@ -1127,7 +1205,12 @@ export type ContractName =
   | "web-vitals"
   | "sms-callback"
   | "send-manual-message"
-  | "password-reset-request";
+  | "password-reset-request"
+  | "zapp-callback"
+  | "dp-sync"
+  | "singu-sync"
+  | "mfa-session-log"
+  | "telemetry-csp-report";
 
 type VersionedSchema = Record<ContractVersion, z.ZodTypeAny>;
 
@@ -1152,6 +1235,13 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
     v1: lalamoveTokenRefreshV1,
     v2: lalamoveTokenRefreshV2,
   },
+  "dp-sync": { v1: dpSyncV1, v2: dpSyncV2 },
+  "singu-sync": { v1: singuSyncV1, v2: singuSyncV2 },
+  "mfa-session-log": { v1: mfaSessionLogV1, v2: mfaSessionLogV2 },
+  "telemetry-csp-report": {
+    v1: telemetryCspReportV1,
+    v2: telemetryCspReportV2,
+  },
   "llm-wh": { v1: llmWhV1, v2: llmWhV2 },
   "mcp-query": { v1: mcpQueryV1, v2: mcpQueryV2 },
   "simulate-driver-movement": {
@@ -1170,6 +1260,7 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
     v1: passwordResetRequestV1,
     v2: passwordResetRequestV2,
   },
+  "zapp-callback": { v1: zappCallbackV1, v2: zappCallbackV2 },
 };
 
 /**
@@ -1181,6 +1272,10 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
  */
 export const OPTIONAL_BODY_CONTRACTS: readonly ContractName[] = [
   "check-driver-alerts",
+  // Cron/ação de admin: o despachante manda `{time}` ou corpo nenhum.
+  "dp-sync",
+  "singu-sync",
+  "mfa-session-log",
   "escalate-alerts",
   "get-mapbox-token",
   "lalamove-token-refresh",
@@ -1189,6 +1284,9 @@ export const OPTIONAL_BODY_CONTRACTS: readonly ContractName[] = [
   // Webhook do provedor de SMS: o corpo é do provedor e varia por fornecedor.
   // Corpo que não reconhecemos responde 2xx sem gravar (ver sms-callback/index.ts).
   "sms-callback",
+  // Mesma razão no callback do Zapp: todo campo do envelope é opcional porque o
+  // provedor manda uns na raiz e outros em `data` (ver zappCallbackV1).
+  "zapp-callback",
 ] as const;
 
 /**

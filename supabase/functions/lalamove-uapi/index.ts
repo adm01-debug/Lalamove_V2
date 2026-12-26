@@ -2,6 +2,9 @@ import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { logger } from "../_shared/logger.ts";
 import {
+  buildErrorBody,
+  type ContractFieldError,
+  errorCodeForStatus,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -108,6 +111,25 @@ function buildUapiUrl(method: string, su?: string, deviceId?: string): string {
   return `${UAPI_BASE_URL}?${params.toString()}`;
 }
 
+/**
+ * Toda falha sai no envelope unico do contrato (code/message/fields), igual ao
+ * 422 da validacao: antes cada status daqui saia como `{ error: "texto" }`.
+ */
+function erro(
+  req: Request,
+  message: string,
+  status: number,
+  fields: ContractFieldError[] = [],
+): Response {
+  const version = resolveContractVersion(req);
+  return jsonResponse(
+    buildErrorBody(errorCodeForStatus(status), message, fields, version),
+    status,
+    { ...corsFor(req), 'Content-Type': 'application/json' },
+    version,
+  );
+}
+
 // Ações administrativas (set-token, token-status) usam o `requireRole` de
 // `_shared/auth.ts`. A cópia local que existia aqui lia o papel só de
 // `app_metadata.role`/`user_metadata.role`: como nenhuma conta tem esses campos,
@@ -142,10 +164,11 @@ async function requireMfaElevation(req: Request): Promise<{ error: Response | nu
   if (!hasVerifiedFactor) return { error: null };
 
   return {
-    error: jsonResponse({
-        error: 'mfa_required',
-        message: 'Confirme o segundo fator (MFA) antes de trocar a sessão UAPI.',
-      }, 403, { ...corsFor(req), 'Content-Type': 'application/json' }),
+    error: erro(
+      req,
+      'mfa_required: Confirme o segundo fator (MFA) antes de trocar a sessão UAPI.',
+      403,
+    ),
   };
 }
 
@@ -882,7 +905,7 @@ serve(async (req) => {
       if (mfaCheck.error) return mfaCheck.error;
 
       if (!body.access_token || !body.refresh_token) {
-        return jsonResponse({ error: 'access_token and refresh_token are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        return erro(req, 'access_token and refresh_token are required', 400);
       }
 
       // Insere a sessão nova ANTES de desativar as antigas: se o insert falhar, a
@@ -909,12 +932,7 @@ serve(async (req) => {
         // Etapa 36: `error.message` do PostgREST pode citar coluna/constraint —
         // fica no console, não na resposta.
         console.error('lalamove-uapi: falha ao gravar token', error);
-        return jsonResponse(
-          { error: 'Failed to save token' },
-          500,
-          { ...corsFor(req), 'Content-Type': 'application/json' },
-          resolveContractVersion(req),
-        );
+        return erro(req, 'Failed to save token', 500);
       }
 
       await supabase
@@ -944,11 +962,12 @@ serve(async (req) => {
     // All other actions need an active token
     const tokenData = await getActiveToken(supabase);
     if (!tokenData) {
-      return jsonResponse({ 
-        error: 'No active UAPI session',
-        message: 'Configure a UAPI session token first using action: set-token',
-        actions: ['set-token'],
-      }, 401, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+      return erro(
+        req,
+        'No active UAPI session. Configure a UAPI session token first using action: set-token',
+        401,
+        [{ field: 'actions', message: 'set-token', code: 'detail' }],
+      );
     }
 
     const { accessToken, wasRefreshed } = tokenData;
@@ -971,14 +990,14 @@ serve(async (req) => {
         break;
       case 'order-detail':
         if (!body.order_uuid) {
-          return jsonResponse({ error: 'order_uuid is required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'order_uuid is required', 400);
         }
         result = await getOrderDetail(accessToken, String(body.order_uuid));
         break;
 
       case 'order-status':
         if (!body.order_uuid) {
-          return jsonResponse({ error: 'order_uuid is required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'order_uuid is required', 400);
         }
         result = await getOrderStatus(accessToken, String(body.order_uuid));
         break;
@@ -989,14 +1008,14 @@ serve(async (req) => {
 
       case 'cancel-order':
         if (!body.order_uuid) {
-          return jsonResponse({ error: 'order_uuid is required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'order_uuid is required', 400);
         }
         result = await cancelOrderUapi(accessToken, { ...body, order_uuid: String(body.order_uuid) });
         break;
 
       case 'cancel-eligibility':
         if (!body.order_uuid) {
-          return jsonResponse({ error: 'order_uuid is required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'order_uuid is required', 400);
         }
         result = await getCancelEligibility(accessToken, String(body.order_uuid));
         break;
@@ -1030,7 +1049,7 @@ serve(async (req) => {
         const gateFrota = await requireRole(req, ['admin', 'manager'], corsFor(req));
         if (gateFrota.error) return gateFrota.error;
         if (!body.driver_fid || !body.driver_action) {
-          return jsonResponse({ error: 'driver_fid and driver_action (add/remove) are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'driver_fid and driver_action (add/remove) are required', 400);
         }
         // B-EDGE-04: a fila executa no coletor; aqui so marcamos sucesso.
         result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
@@ -1041,7 +1060,7 @@ serve(async (req) => {
         const gateBloqueio = await requireRole(req, ['admin', 'manager'], corsFor(req));
         if (gateBloqueio.error) return gateBloqueio.error;
         if (!body.driver_fid || !body.driver_action) {
-          return jsonResponse({ error: 'driver_fid and driver_action (block/unblock) are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'driver_fid and driver_action (block/unblock) are required', 400);
         }
         result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
         break;
@@ -1050,7 +1069,7 @@ serve(async (req) => {
       // --- Driver Rating ---
       case 'rate-driver':
         if (!body.order_uuid || !body.driver_fid || body.rating === undefined) {
-          return jsonResponse({ error: 'order_uuid, driver_fid, and rating are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'order_uuid, driver_fid, and rating are required', 400);
         }
         result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
         break;
@@ -1084,7 +1103,7 @@ serve(async (req) => {
       // --- Receipts ---
       case 'download-receipt':
         if (!body.order_uuid) {
-          return jsonResponse({ error: 'order_uuid is required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'order_uuid is required', 400);
         }
         result = await downloadReceipt(accessToken, body.order_uuid);
         break;
@@ -1096,7 +1115,7 @@ serve(async (req) => {
 
       case 'exchange-coupon':
         if (!body.code) {
-          return jsonResponse({ error: 'code is required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'code is required', 400);
         }
         result = { ret: 0 } as { ret: number; data?: unknown; msg?: string };
         break;
@@ -1120,7 +1139,7 @@ serve(async (req) => {
 
         if (erroSessao) {
           logger.error('Falha ao ler a sessão UAPI para o bulk-import:', erroSessao);
-          return jsonResponse({ error: 'Falha ao ler a sessão UAPI' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'Falha ao ler a sessão UAPI', 500);
         }
 
         const importResult = await bulkImportOrders(supabase, accessToken, {
@@ -1167,22 +1186,25 @@ serve(async (req) => {
           }, workerRes.ok ? 200 : 502, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         } catch (err) {
           logger.error('Falha ao invocar lalamove-token-refresh:', err);
-          return jsonResponse({ success: false, error: 'Falha ao invocar o worker de renovacao' }, 502, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'Falha ao invocar o worker de renovacao', 502);
         }
       }
 
       default:
-        return jsonResponse({
-          error: 'Invalid action',
-          availableActions: [
-            'set-token', 'refresh-token', 'v3-keys-status',
-            'list-orders', 'wallet-balance', 'wallet-transactions',
-            'fleet-favorites', 'fleet-blocked', 'favorite-driver', 'block-driver',
-            'rate-driver',
-            'download-receipt', 'coupons', 'exchange-coupon',
-            'bulk-import',
-          ],
-        }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        return erro(req, 'Invalid action', 400, [
+          {
+            field: 'availableActions',
+            message: [
+              'set-token', 'refresh-token', 'v3-keys-status',
+              'list-orders', 'wallet-balance', 'wallet-transactions',
+              'fleet-favorites', 'fleet-blocked', 'favorite-driver', 'block-driver',
+              'rate-driver',
+              'download-receipt', 'coupons', 'exchange-coupon',
+              'bulk-import',
+            ].join(', '),
+            code: 'detail',
+          },
+        ]);
     }
 
     // Gateway assinado nao aceita chamada de servidor (ret 10010): serve o
@@ -1237,7 +1259,7 @@ serve(async (req) => {
     if (action && vaiParaFila(action)) {
       const pedido = resolverEscrita(action, body);
       if (!pedido) {
-        return jsonResponse({ error: `payload incompleto para ${action}` }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        return erro(req, `payload incompleto para ${action}`, 400);
       }
       const { data: naFila, error: erroFila } = await enfileirarEscrita(
         supabase,
@@ -1248,7 +1270,7 @@ serve(async (req) => {
       );
       if (erroFila || !naFila) {
         logger.error(`Fila de escrita ${action} indisponivel:`, erroFila ?? 'sem id');
-        return jsonResponse({ error: 'Nao foi possivel registrar o pedido' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        return erro(req, 'Nao foi possivel registrar o pedido', 500);
       }
       result = {
         ret: 0,
@@ -1271,6 +1293,6 @@ serve(async (req) => {
   } catch (error) {
     // B-EDGE-24: so a mensagem — o objeto pode carregar payload e sessao.
     logger.error('UAPI Error:', error instanceof Error ? error.message : String(error));
-    return jsonResponse({ error: 'Internal server error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+    return erro(req, 'Internal server error', 500);
   }
 });

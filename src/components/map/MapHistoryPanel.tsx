@@ -128,7 +128,7 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
         initial={{ opacity: 0, y: 20, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.95 }}
-        className="absolute bottom-6 right-6 z-30 w-85 glass-card bg-background/60 backdrop-blur-xl border-primary/20 shadow-2xl overflow-hidden rounded-xl"
+        className="absolute bottom-6 right-6 z-30 w-[21.25rem] max-w-[calc(100vw-3rem)] glass-card bg-background/60 backdrop-blur-xl border-primary/20 shadow-2xl overflow-hidden rounded-xl"
       >
         <div className="absolute top-0 left-0 w-full h-1 bg-primary/50" />
         

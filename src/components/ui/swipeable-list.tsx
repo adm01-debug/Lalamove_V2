@@ -159,7 +159,7 @@ export function createSwipeAction(
   const variants = {
     primary: { color: 'text-white', bgColor: 'bg-primary' },
     success: { color: 'text-white', bgColor: 'bg-success' },
-    warning: { color: 'text-white', bgColor: 'bg-warning' },
+    warning: { color: 'text-warning-foreground', bgColor: 'bg-warning' },
     destructive: { color: 'text-white', bgColor: 'bg-destructive' },
     info: { color: 'text-white', bgColor: 'bg-info' },
   };

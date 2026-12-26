@@ -145,7 +145,7 @@ export function MapHUD({
         exit={{ opacity: 0, x: 20, scale: 0.95 }}
         className="absolute top-6 right-20 z-20 pointer-events-auto"
       >
-        <Card className="w-85 glass-card border-primary/20 bg-background/40 backdrop-blur-xl shadow-2xl overflow-hidden">
+        <Card className="w-[21.25rem] max-w-[calc(100vw-6rem)] glass-card border-primary/20 bg-background/40 backdrop-blur-xl shadow-2xl overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-accent to-primary animate-pulse" />
           
           <div className="p-4 space-y-4">
