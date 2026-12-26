@@ -14,12 +14,12 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 671,
+ "total": 672,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
   "edge (deno)": 175,
-  "guard (node --test)": 49,
+  "guard (node --test)": 50,
   "unit (vitest)": 386
  },
  "onde_ficam": [
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "guards em scripts/",
-   "arquivos": 65
+   "arquivos": 66
   },
   {
    "padrao": "e2e/",
@@ -449,6 +449,15 @@
     "scripts/ci/check-env-example.mjs"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "scripts/ci/check-exports-sem-uso.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 72,
+   "testa": [
+    "scripts/ci/check-exports-sem-uso.mjs"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "scripts/ci/check-fk-autoria.unit.mjs",
@@ -6095,6 +6104,7 @@
   "scripts/ci/check-edge-contracts.mjs": 1,
   "scripts/ci/check-edge-error-exposure.mjs": 1,
   "scripts/ci/check-env-example.mjs": 1,
+  "scripts/ci/check-exports-sem-uso.mjs": 1,
   "scripts/ci/check-functions-config.mjs": 1,
   "scripts/ci/check-i18n-parity.mjs": 1,
   "scripts/ci/check-migration-data-futura.mjs": 1,

@@ -2,142 +2,142 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "53ed6eb1e95a703b219bfcc15091f94145a8def8",
+  "commit": "270d18ca91f69822a96a486865b450fd5ea977b8",
   "branch": "main",
-  "data_commit": "2026-12-26T19:48:35+00:00",
+  "data_commit": "2026-12-26T21:15:48Z",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
    {
-    "sha": "53ed6eb1e",
+    "sha": "270d18c",
+    "data": "2026-12-26",
+    "assunto": "fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)"
+   },
+   {
+    "sha": "d2e17f9",
+    "data": "2026-12-26",
+    "assunto": "feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)"
+   },
+   {
+    "sha": "53ed6eb",
     "data": "2026-12-26",
     "assunto": "fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)"
    },
    {
-    "sha": "886a2e270",
+    "sha": "886a2e2",
     "data": "2026-12-26",
     "assunto": "chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)"
    },
    {
-    "sha": "6cb21cf22",
+    "sha": "6cb21cf",
     "data": "2026-12-26",
     "assunto": "chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)"
    },
    {
-    "sha": "d2ef9e015",
+    "sha": "d2ef9e0",
     "data": "2026-12-26",
     "assunto": "chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)"
    },
    {
-    "sha": "008598374",
+    "sha": "0085983",
     "data": "2026-12-26",
     "assunto": "docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)"
    },
    {
-    "sha": "8a0d9c522",
+    "sha": "8a0d9c5",
     "data": "2026-12-26",
     "assunto": "feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)"
    },
    {
-    "sha": "a195e5d6c",
+    "sha": "a195e5d",
     "data": "2026-12-26",
     "assunto": "security(notification): exige papel operator+ para disparar notificacao (#1775)"
    },
    {
-    "sha": "3ccb7903a",
+    "sha": "3ccb790",
     "data": "2026-12-26",
     "assunto": "ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)"
    },
    {
-    "sha": "4b6714e3c",
+    "sha": "4b6714e",
     "data": "2026-12-26",
     "assunto": "fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)"
    },
    {
-    "sha": "5a6e78678",
+    "sha": "5a6e786",
     "data": "2026-12-26",
     "assunto": "fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)"
    },
    {
-    "sha": "1f42d1d20",
+    "sha": "1f42d1d",
     "data": "2026-12-26",
     "assunto": "fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)"
    },
    {
-    "sha": "a8ebe33e8",
+    "sha": "a8ebe33",
     "data": "2026-12-26",
     "assunto": "fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)"
    },
    {
-    "sha": "aacf857e2",
+    "sha": "aacf857",
     "data": "2026-12-26",
     "assunto": "fix(a11y): busca de CEP avisa o erro e o endereco encontrado (#1783)"
    },
    {
-    "sha": "74550f951",
+    "sha": "74550f9",
     "data": "2026-12-26",
     "assunto": "fix(a11y): caixas de selecao de pedido dizem qual pedido marcam (#1782)"
    },
    {
-    "sha": "3b6ef5e5b",
+    "sha": "3b6ef5e",
     "data": "2026-12-26",
     "assunto": "fix(a11y): interruptores de permissao dizem qual permissao ligam (#1781)"
    },
    {
-    "sha": "0d648133f",
+    "sha": "0d64813",
     "data": "2026-12-26",
     "assunto": "fix(a11y): preenchimento automatico e nome dos controles no acesso (#1780)"
    },
    {
-    "sha": "5ac8c090d",
+    "sha": "5ac8c09",
     "data": "2026-12-26",
     "assunto": "fix(a11y): previa do pedido acessivel por teclado (#1779)"
    },
    {
-    "sha": "cb27fd30c",
+    "sha": "cb27fd3",
     "data": "2026-12-26",
     "assunto": "fix(a11y): campo do codigo MFA ganha nome acessivel (#1778)"
    },
    {
-    "sha": "2db6fc381",
+    "sha": "2db6fc3",
     "data": "2026-12-26",
     "assunto": "fix(a11y): Esc no autocomplete fecha a lista, nao o pedido inteiro (#1777)"
    },
    {
-    "sha": "b4799413f",
+    "sha": "b479941",
     "data": "2026-12-26",
     "assunto": "fix(a11y): atalho que aprova motorista so vale com foco na fila (#1776)"
    },
    {
-    "sha": "c05ec45a3",
+    "sha": "c05ec45",
     "data": "2026-12-26",
     "assunto": "docs(auditoria): relatorio de performance, SEO e responsividade (#1767)"
    },
    {
-    "sha": "3ce416400",
+    "sha": "3ce4164",
     "data": "2026-12-26",
     "assunto": "docs(auditoria): acessibilidade do front — 32 confirmados, 6 refutados (#1772)"
    },
    {
-    "sha": "26bc4b3a9",
+    "sha": "26bc4b3",
     "data": "2026-12-26",
     "assunto": "fix(responsivo): paineis do mapa sem largura e modal do motorista recortado (#1768)"
-   },
-   {
-    "sha": "7f206a236",
-    "data": "2026-12-26",
-    "assunto": "fix(pedidos): contato salvo deixa de herdar a coordenada antiga (#1766)"
-   },
-   {
-    "sha": "a7b625da8",
-    "data": "2026-12-26",
-    "assunto": "fix(bundle): consolida as copias aninhadas do Radix e devolve o budget ao verde (#1790)"
    }
   ],
-  "arquivos_mudados_7d": 457,
+  "arquivos_mudados_7d": 453,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 211
+    "mudancas": 208
    },
    {
     "pasta": "src/components/ui",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 173
+    "mudancas": 172
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 154
+    "mudancas": 151
    },
    {
     "pasta": "src/components/orders",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 58
+    "mudancas": 57
    },
    {
     "pasta": "src/components/dashboard",
@@ -180,16 +180,16 @@
     "mudancas": 49
    },
    {
+    "pasta": "src/integrations/supabase",
+    "mudancas": 41
+   },
+   {
     "pasta": "supabase/functions/geo-gateway",
     "mudancas": 41
    },
    {
     "pasta": "supabase/functions/send-notification",
     "mudancas": 37
-   },
-   {
-    "pasta": "src/integrations/supabase",
-    "mudancas": 36
    },
    {
     "pasta": "src/pages/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 155
+    "mudancas": 154
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -219,15 +219,7 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "src/components/layout/MobileBottomNav.tsx",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "src/components/layout/Sidebar.tsx",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
@@ -235,6 +227,14 @@
    },
    {
     "arquivo": "src/components/layout/Header.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/layout/MobileBottomNav.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/layout/Sidebar.tsx",
     "mudancas": 12
    },
    {
@@ -250,8 +250,8 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/layout/MobileSidebar.tsx",
-    "mudancas": 10
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
@@ -266,7 +266,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/routes/route-config.ts",
+    "arquivo": "src/components/layout/MobileSidebar.tsx",
     "mudancas": 9
    },
    {
@@ -274,15 +274,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
-   },
-   {
     "arquivo": "docs/CRON_JOBS.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/contracts/schemas.generated.ts",
     "mudancas": 8
    },
    {
@@ -294,8 +286,16 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/_shared/schemas.ts",
+    "arquivo": "src/routes/route-config.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": "docs/agentes/github-ci.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/contracts/schemas.generated.ts",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2376,
-  "arquivos_codigo": 1632,
-  "linhas_codigo": 238076,
+  "arquivos_total": 2379,
+  "arquivos_codigo": 1634,
+  "linhas_codigo": 238471,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -328,9 +328,9 @@
   "tabelas": 106,
   "migrations": 368,
   "cron_jobs": 39,
-  "testes": 671,
+  "testes": 672,
   "workflows": 11,
-  "scripts": 133,
+  "scripts": 134,
   "docs_md": 192
  },
  "por_pasta": {
@@ -499,8 +499,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 85,
-   "linhas": 14639
+   "arquivos": 87,
+   "linhas": 14872
   },
   "scripts/contratos": {
    "arquivos": 2,
@@ -580,7 +580,7 @@
   },
   "src/integrations": {
    "arquivos": 23,
-   "linhas": 6356
+   "linhas": 6518
   },
   "src/lib": {
    "arquivos": 139,
@@ -706,7 +706,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/types/sistema.tables.ts",
-   "linhas": 615
+   "linhas": 621
   },
   {
    "arquivo": "src/routes/route-config.ts",
@@ -735,7 +735,7 @@
  ],
  "qualidade": {
   "any": 159,
-  "console_log": 468,
+  "console_log": 472,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,

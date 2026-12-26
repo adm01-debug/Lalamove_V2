@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 133,
+ "total": 134,
  "nota": "scripts soltos na raiz de scripts/ são legado de sessões antigas (alguns com segredo commitado) — ver AGENTS.md; automação nova vai em scripts/<nome>/ com README.",
  "scripts": [
   {
@@ -258,6 +258,19 @@
    "pasta": "scripts/ci",
    "descricao": "Guarda (etapa 160): `.env.example` e o que o front lê nao podem divergir. Duas falhas silenciosas motivam isto:",
    "linhas": 91,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-exports-sem-uso.mjs",
+   "pasta": "scripts/ci",
+   "descricao": "Guarda (FE-179): export de modulo que nenhum outro arquivo importa. O item FE-179 pedia knip/ts-prune no CI. Trazer mais uma dependencia de dev",
+   "linhas": 161,
    "env": [],
    "npm_scripts": [],
    "workflows": [

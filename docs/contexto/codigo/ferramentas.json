@@ -6,8 +6,8 @@
    "TypeScript (1479)",
    "SQL (399)",
    "Markdown (192)",
-   "JavaScript (155)",
-   "JSON (55)",
+   "JavaScript (157)",
+   "JSON (56)",
    "YAML (16)",
    "Shell (10)",
    "Python (8)"
@@ -210,6 +210,7 @@
     "scripts/ci/check-edge-contracts.mjs",
     "scripts/ci/check-edge-error-exposure.mjs",
     "scripts/ci/check-env-example.mjs",
+    "scripts/ci/check-exports-sem-uso.mjs",
     "scripts/ci/check-functions-config.mjs",
     "scripts/ci/check-i18n-parity.mjs",
     "scripts/ci/check-migration-data-futura.mjs",

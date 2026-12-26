@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `53ed6eb1e95a703b219bfcc15091f94145a8def8` (2026-12-26T19:48:35+00:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `270d18ca91f69822a96a486865b450fd5ea977b8` (2026-12-26T21:15:48Z).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1479), SQL (399), Markdown (192), JavaScript (155), JSON (55), YAML (16), Shell (10), Python (8)
+- linguagens: TypeScript (1479), SQL (399), Markdown (192), JavaScript (157), JSON (56), YAML (16), Shell (10), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2376 |
-| arquivos_codigo | 1632 |
-| linhas_codigo | 238076 |
+| arquivos_total | 2379 |
+| arquivos_codigo | 1634 |
+| linhas_codigo | 238471 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -49,9 +49,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 106 |
 | migrations | 368 |
 | cron_jobs | 39 |
-| testes | 671 |
+| testes | 672 |
 | workflows | 11 |
-| scripts | 133 |
+| scripts | 134 |
 | docs_md | 192 |
 
 ## Onde ficam as coisas
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - testes: co-localizado (__tests__) (296), supabase/functions/<edge> (178), co-localizado (*.test) (78)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/ci (44), scripts/legacy (21), scripts/db-audit (20)
+- scripts: scripts/ci (45), scripts/legacy (21), scripts/db-audit (20)
 - rotas: src/App.tsx
 - menu: src/components/layout/AppLayout.tsx, src/components/layout/MobileBottomNav.tsx, src/components/layout/sidebar-config.ts, src/lib/shortcuts.ts, src/routes/route-config.ts
 - docs: docs (42), (raiz) (5), .github (1)
@@ -325,23 +325,25 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- não gerado neste run (o gerador segue sem ele). npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.
+- 16351 nós · 36439 arestas · 1112 comunidades · grafo do commit `270d18ca`
+- comunidades maiores: vitest (233), contract.ts (222), card.tsx (214), icones-lucide.tsx (198), @tanstack/react-query (192), react (181), send-notification/index.ts (165), cn (164), App.tsx (163), framer-motion (162), AppLayout.tsx (133), lalamove-api/index.ts (132)
+- símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), jsonResponse() (supabase/functions/_shared/contract.ts), useAuth() (src/hooks/useAuth.tsx), resolveContractVersion() (supabase/functions/_shared/contract.ts), usePermissions() (src/hooks/usePermissions.ts), buildErrorBody() (supabase/functions/_shared/contract.ts), corsFor() (supabase/functions/_shared/cors.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (155)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (154)
 - inventario/estado/rotas.json (33)
 - package-lock.json (22)
 - package.json (20)
 - supabase/migrations-ledger.txt (19)
-- supabase/functions/lalamove-api/index.ts (15)
-- src/components/layout/MobileBottomNav.tsx (13)
-- src/components/layout/Sidebar.tsx (13)
+- supabase/functions/lalamove-api/index.ts (14)
 - src/components/layout/AppLayout.tsx (12)
 - src/components/layout/Header.tsx (12)
+- src/components/layout/MobileBottomNav.tsx (12)
+- src/components/layout/Sidebar.tsx (12)
 - supabase/functions/send-notification/index.ts (12)
 - src/App.tsx (11)
 - src/components/ui/smart-breadcrumbs.tsx (11)
-- src/components/layout/MobileSidebar.tsx (10)
+- .github/workflows/ci.yml (9)
 - docs/agentes/mapa-repo.md (9)
 
 ## Workflows
@@ -436,21 +438,21 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
-- 2026-12-26 `53ed6eb1e` fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)
-- 2026-12-26 `886a2e270` chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)
-- 2026-12-26 `6cb21cf22` chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)
-- 2026-12-26 `d2ef9e015` chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)
-- 2026-12-26 `008598374` docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)
-- 2026-12-26 `8a0d9c522` feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)
-- 2026-12-26 `a195e5d6c` security(notification): exige papel operator+ para disparar notificacao (#1775)
-- 2026-12-26 `3ccb7903a` ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)
-- 2026-12-26 `4b6714e3c` fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)
-- 2026-12-26 `5a6e78678` fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)
-- 2026-12-26 `1f42d1d20` fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)
-- 2026-12-26 `a8ebe33e8` fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)
-- 2026-12-26 `aacf857e2` fix(a11y): busca de CEP avisa o erro e o endereco encontrado (#1783)
-- 2026-12-26 `74550f951` fix(a11y): caixas de selecao de pedido dizem qual pedido marcam (#1782)
-- 2026-12-26 `3b6ef5e5b` fix(a11y): interruptores de permissao dizem qual permissao ligam (#1781)
+- 2026-12-26 `270d18c` fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)
+- 2026-12-26 `d2e17f9` feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)
+- 2026-12-26 `53ed6eb` fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)
+- 2026-12-26 `886a2e2` chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)
+- 2026-12-26 `6cb21cf` chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)
+- 2026-12-26 `d2ef9e0` chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)
+- 2026-12-26 `0085983` docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)
+- 2026-12-26 `8a0d9c5` feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)
+- 2026-12-26 `a195e5d` security(notification): exige papel operator+ para disparar notificacao (#1775)
+- 2026-12-26 `3ccb790` ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)
+- 2026-12-26 `4b6714e` fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)
+- 2026-12-26 `5a6e786` fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)
+- 2026-12-26 `1f42d1d` fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)
+- 2026-12-26 `a8ebe33` fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)
+- 2026-12-26 `aacf857` fix(a11y): busca de CEP avisa o erro e o endereco encontrado (#1783)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

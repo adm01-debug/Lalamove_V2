@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "53ed6eb1e95a703b219bfcc15091f94145a8def8",
+  "sha": "270d18ca91f69822a96a486865b450fd5ea977b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-26 21:06 UTC",
-  "files_total": 2344,
-  "code_files": 2033,
-  "code_lines": 283089
+  "generated_at": "2026-12-26 21:41 UTC",
+  "files_total": 2347,
+  "code_files": 2035,
+  "code_lines": 283484
  },
  "version": "1.3.2",
- "facts_hash": "d7e92dfb310c6823",
+ "facts_hash": "853414f00a84945b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -229,7 +229,7 @@
    ".ts": 947,
    ".tsx": 531,
    ".sql": 399,
-   ".mjs": 146,
+   ".mjs": 148,
    ".js": 8,
    ".py": 8,
    ".cjs": 1
@@ -31380,8 +31380,8 @@
   },
   {
    "module": "scripts",
-   "files": 190,
-   "lines": 39491,
+   "files": 192,
+   "lines": 39724,
    "tables": [
     "a",
     "active_tracking",
@@ -31429,6 +31429,7 @@
     "check-edge-contracts.mjs: SEM_CONTRATO_POR_DESENHO, nomesNoRegistro, leCorpoComoJson, edgesNoDisco, acharProblemas",
     "check-edge-error-exposure.mjs: acharExposicoes, listarFontes, chaveDaOcorrencia, criarBaseline, lerBaseline, compararComBaseline",
     "check-env-example.mjs: usadosNaFonte, declaradosNoExemplo, comparar",
+    "check-exports-sem-uso.mjs: exportsDoRepo, exportsSemUso, compararBaseline",
     "check-functions-config.mjs: FUNCTIONS_DIR, CONFIG_PATH, pastasDeFuncao, nomesComBloco, blocosOrfaos, edgesSemBloco",
     "check-i18n-parity.mjs: AQUI, RAIZ, DIR_LOCALES, IDIOMA_REFERENCIA, achatar, placeholders",
     "check-migration-data-futura.mjs: dataDoNome, limiteAceito, auditar, lerMigrations",
@@ -31450,8 +31451,7 @@
     "gerar-esquemas-contrato.mjs: gerar",
     "gerar-matriz-edge-tabela.mjs: SAIDA, extrairTabelas, extrairRpcs, extrairFromVariavel, extrairSqlCru, montarMatriz",
     "github-settings-guard.mjs: semQuebra, NaoVerificavel, TokenRecusado, gh, lerPerimetro, comparar",
-    "implicit-any-ratchet.mjs: assertUsableCompilerResult, runTsc, runRatchet, main",
-    "issue-rotativa.mjs: LIMITE_COMENTARIOS, contarComentarios, encontrarIssue, abrirOuRotacionar, fecharSeAberta"
+    "implicit-any-ratchet.mjs: assertUsableCompilerResult, runTsc, runRatchet, main"
    ],
    "docs": [
     "check-migrations.mjs: !/usr/bin/env node",
@@ -31534,6 +31534,8 @@
     "scripts/ci/check-edge-error-exposure.unit.mjs",
     "scripts/ci/check-env-example.mjs",
     "scripts/ci/check-env-example.unit.mjs",
+    "scripts/ci/check-exports-sem-uso.mjs",
+    "scripts/ci/check-exports-sem-uso.unit.mjs",
     "scripts/ci/check-fk-autoria.unit.mjs",
     "scripts/ci/check-functions-config.mjs",
     "scripts/ci/check-functions-config.unit.mjs",
@@ -31577,9 +31579,7 @@
     "scripts/ci/implicit-any-ratchet.mjs",
     "scripts/ci/implicit-any-ratchet.unit.mjs",
     "scripts/ci/install-git-hooks.mjs",
-    "scripts/ci/issue-rotativa.mjs",
-    "scripts/ci/issue-rotativa.unit.mjs",
-    "scripts/ci/lint-ratchet.mjs"
+    "scripts/ci/issue-rotativa.mjs"
    ]
   },
   {
@@ -32104,7 +32104,7 @@
   {
    "module": "src/integrations",
    "files": 23,
-   "lines": 6356,
+   "lines": 6518,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -96070,6 +96070,37 @@
    "path": "scripts/ci/check-env-example.unit.mjs",
    "lines": 46
   },
+  "scripts/ci/check-exports-sem-uso.mjs": {
+   "path": "scripts/ci/check-exports-sem-uso.mjs",
+   "lines": 161,
+   "exports": [
+    "function exportsDoRepo",
+    "function exportsSemUso",
+    "function compararBaseline"
+   ],
+   "rule_comments": [
+    "// Regra: um `export` nomeado em `src/` ou `supabase/functions/` precisa ser",
+    "Dentro do proprio arquivo vale apenas se for reexport/reuso real"
+   ],
+   "doc": "!/usr/bin/env node Guarda (FE-179): export de modulo que nenhum outro arquivo importa. O item FE-179 pedia knip/ts-prune no CI. Trazer mais uma dependencia de dev so para achar simbolo orfao e caro; o padrao que o repo ja usa (ratchet com baseline JSON) resolve o mesmo problema com ~0 de instalacao …"
+  },
+  "scripts/ci/check-exports-sem-uso.unit.mjs": {
+   "path": "scripts/ci/check-exports-sem-uso.unit.mjs",
+   "lines": 72,
+   "params": [
+    {
+     "name": "MARGEM_OCULTA",
+     "value": "3"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "calcularTotal",
+     "params": "",
+     "body": "return 1;"
+    }
+   ]
+  },
   "scripts/ci/check-fk-autoria.unit.mjs": {
    "path": "scripts/ci/check-fk-autoria.unit.mjs",
    "lines": 47,
@@ -114508,14 +114539,14 @@
   },
   "src/integrations/supabase/types/barramento.tables.ts": {
    "path": "src/integrations/supabase/types/barramento.tables.ts",
-   "lines": 179,
+   "lines": 209,
    "exports": [
     "type barramento_t"
    ]
   },
   "src/integrations/supabase/types/contrato.tables.ts": {
    "path": "src/integrations/supabase/types/contrato.tables.ts",
-   "lines": 113,
+   "lines": 137,
    "exports": [
     "type contrato_t"
    ],
@@ -114561,7 +114592,7 @@
   },
   "src/integrations/supabase/types/lalamove.tables.ts": {
    "path": "src/integrations/supabase/types/lalamove.tables.ts",
-   "lines": 121,
+   "lines": 151,
    "exports": [
     "type lalamove_t"
    ]
@@ -114606,7 +114637,7 @@
   },
   "src/integrations/supabase/types/sistema.tables.ts": {
    "path": "src/integrations/supabase/types/sistema.tables.ts",
-   "lines": 615,
+   "lines": 621,
    "exports": [
     "type sistema_t"
    ]
@@ -114620,7 +114651,7 @@
   },
   "src/integrations/supabase/types/views.barramento.tables.ts": {
    "path": "src/integrations/supabase/types/views.barramento.tables.ts",
-   "lines": 15,
+   "lines": 87,
    "exports": [
     "type barramento_views_t"
    ]
@@ -135780,10 +135811,37 @@
   }
  },
  "git": {
-  "sha": "53ed6eb1e95a703b219bfcc15091f94145a8def8",
+  "sha": "270d18ca91f69822a96a486865b450fd5ea977b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "270d18ca9",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)",
+    "files": [
+     "src/integrations/supabase/types/barramento.tables.ts",
+     "src/integrations/supabase/types/contrato.tables.ts",
+     "src/integrations/supabase/types/lalamove.tables.ts",
+     "src/integrations/supabase/types/sistema.tables.ts",
+     "src/integrations/supabase/types/views.barramento.tables.ts"
+    ]
+   },
+   {
+    "sha": "d2e17f998",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "scripts/ci/README.md",
+     "scripts/ci/check-exports-sem-uso.mjs",
+     "scripts/ci/check-exports-sem-uso.unit.mjs",
+     "scripts/ci/exports-sem-uso-baseline.json"
+    ]
+   },
    {
     "sha": "53ed6eb1e",
     "date": "2026-12-26",
@@ -136119,70 +136177,64 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "7bc591c57",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(cotacao): compara o preco da API v3 com o da UAPI no mesmo trecho (AI-4.7r) (#1753)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "docs/integracoes/openapi-edges.yaml",
-     "src/contracts/schemas.generated.ts",
-     "supabase/functions/_shared/schemas.ts",
-     "supabase/functions/lalamove-api/compararCotacao.test.ts",
-     "supabase/functions/lalamove-api/compararCotacao.ts",
-     "supabase/functions/lalamove-api/index.ts",
-     "supabase/functions/lalamove-uapi/index.ts"
-    ]
-   },
-   {
-    "sha": "b00504bdd",
-    "date": "2026-12-25",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump @radix-ui/react-separator from 1.1.15 to 1.2.4 (#1726)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    6
+    5
    ],
    [
     "package.json",
-    4
+    3
+   ],
+   [
+    ".github/workflows/ci.yml",
+    2
    ],
    [
     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
     2
    ],
    [
-    "docs/integracoes/openapi-edges.yaml",
-    2
-   ],
-   [
-    "src/contracts/schemas.generated.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/schemas.ts",
-    2
-   ],
-   [
-    "supabase/functions/lalamove-api/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/lalamove-uapi/index.ts",
-    2
-   ],
-   [
     "supabase/functions/send-notification/index.ts",
     2
+   ],
+   [
+    "src/integrations/supabase/types/barramento.tables.ts",
+    1
+   ],
+   [
+    "src/integrations/supabase/types/contrato.tables.ts",
+    1
+   ],
+   [
+    "src/integrations/supabase/types/lalamove.tables.ts",
+    1
+   ],
+   [
+    "src/integrations/supabase/types/sistema.tables.ts",
+    1
+   ],
+   [
+    "src/integrations/supabase/types/views.barramento.tables.ts",
+    1
+   ],
+   [
+    "scripts/ci/README.md",
+    1
+   ],
+   [
+    "scripts/ci/check-exports-sem-uso.mjs",
+    1
+   ],
+   [
+    "scripts/ci/check-exports-sem-uso.unit.mjs",
+    1
+   ],
+   [
+    "scripts/ci/exports-sem-uso-baseline.json",
+    1
    ],
    [
     "supabase/functions/_shared/auth.test.ts",
@@ -136197,35 +136249,15 @@
     1
    ],
    [
-    ".github/workflows/ci.yml",
-    1
-   ],
-   [
     "docs/API_CONTRACTS.md",
     1
    ],
    [
+    "docs/integracoes/openapi-edges.yaml",
+    1
+   ],
+   [
     "inventario/estado/rotas.json",
-    1
-   ],
-   [
-    "scripts/ci/check-edge-contracts.mjs",
-    1
-   ],
-   [
-    "scripts/ci/check-edge-contracts.unit.mjs",
-    1
-   ],
-   [
-    "scripts/ci/check-edge-error-exposure.mjs",
-    1
-   ],
-   [
-    "scripts/ci/check-edge-error-exposure.unit.mjs",
-    1
-   ],
-   [
-    "scripts/ci/edge-error-envelope-baseline.json",
     1
    ]
   ]
