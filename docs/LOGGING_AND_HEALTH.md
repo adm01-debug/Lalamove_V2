@@ -50,9 +50,10 @@ O monitoramento de erro do navegador é ligado em `src/main.tsx:38` (`initErrorM
 - A tela é `/error-monitoring` (`ErrorMonitoringPage.tsx`, `useErrorLogs` / `useErrorStats`,
   papel `manager`).
 
-> `system_logs` existe no banco mas **não recebe escrita do navegador** desde a migration
-> `20270109130000` (a policy de INSERT foi fechada e nenhuma edge function escreve nela). Não use a
-> tabela para acompanhar erro de front — use `runtime_error_logs` e a tela acima.
+> `system_logs` **não existe em produção** e nenhum código a lê ou grava. Em banco recriado pelas
+> migrations ela existe, com escrita só por `service_role` e leitura só de `admin`
+> (`20261226161602`). Não use a tabela para acompanhar erro de front — use `runtime_error_logs` e a
+> tela acima.
 
 ### Medição de performance
 
