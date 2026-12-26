@@ -10,6 +10,7 @@ import {
   sendScheduledReminders,
   shouldSendNextStop,
 } from "./auto-notices.ts";
+import { decideTransition } from "../orderStatus.ts";
 
 /** M6/M11 — plano de mensageria, etapas 106 e 111. */
 
@@ -88,6 +89,7 @@ Deno.test("M11: avisa uma vez o pedido agendado dentro de 30 min", async () => {
     orders: [
       { id: "o1", driver_id: "d1", scheduled_at: "2026-11-24T12:20:00.000Z", status: "MATCHED" },
       { id: "o2", driver_id: "d2", scheduled_at: "2026-11-24T12:29:00.000Z", status: "PENDING" },
+      { id: "o3", driver_id: "d3", scheduled_at: "2026-11-24T12:25:00.000Z", status: "ON_GOING" },
     ],
     ledger: new Set<string>(),
   };
@@ -96,8 +98,9 @@ Deno.test("M11: avisa uma vez o pedido agendado dentro de 30 min", async () => {
     avisos.push([e, d, o]);
     opts.ledger.add(o);
   });
-  assertEquals(r, { checked: 2, sent: 2 });
-  assertEquals(avisos.map((a) => a[0]), ["ORDER_SCHEDULED_REMINDER", "ORDER_SCHEDULED_REMINDER"]);
+  assertEquals(r, { checked: 3, sent: 3 });
+  assertEquals(avisos.map((a) => a[2]), ["o1", "o2", "o3"]);
+  assertEquals(new Set(avisos.map((a) => a[0])), new Set(["ORDER_SCHEDULED_REMINDER"]));
 });
 
 Deno.test("M11: segunda passada do cron nao repete o lembrete", async () => {
@@ -121,7 +124,9 @@ Deno.test("M11: pedido cancelado, concluido, coletado ou sem motorista nao avisa
       { id: "c1", driver_id: "d1", scheduled_at: "2026-11-24T12:10:00.000Z", status: "CANCELLED" },
       { id: "c2", driver_id: "d1", scheduled_at: "2026-11-24T12:10:00.000Z", status: "completed" },
       { id: "p1", driver_id: "d1", scheduled_at: "2026-11-24T12:10:00.000Z", status: "PICKED_UP" },
-      { id: "g1", driver_id: "d1", scheduled_at: "2026-11-24T12:10:00.000Z", status: "ON_GOING" },
+      { id: "g1", driver_id: "d1", scheduled_at: "2026-11-24T12:10:00.000Z", status: "DELIVERING" },
+      { id: "r1", driver_id: "d1", scheduled_at: "2026-11-24T12:10:00.000Z", status: "REJECTED" },
+      { id: "e1", driver_id: "d1", scheduled_at: "2026-11-24T12:10:00.000Z", status: "EXPIRED" },
       { id: "n1", driver_id: null, scheduled_at: "2026-11-24T12:10:00.000Z", status: "PENDING" },
     ],
     ledger: new Set<string>(),
@@ -254,11 +259,13 @@ Deno.test("M2: cobranca ja registrada no ledger nao vira segunda mensagem", asyn
 
 Deno.test("M2: pedido coletado, cancelado, concluido ou sem motorista nao cobra", async () => {
   const opts: NudgeOpts = {
-    notices: [{ order_id: "p" }, { order_id: "c" }, { order_id: "g" }, { order_id: "x" }, { order_id: "n" }],
+    notices: ["p", "c", "g", "x", "n", "r", "e"].map((order_id) => ({ order_id })),
     orders: {
       p: { id: "p", driver_id: "d1", status: "PICKED_UP", metadata: {} },
       c: { id: "c", driver_id: "d1", status: "CANCELLED", metadata: {} },
-      g: { id: "g", driver_id: "d1", status: "ON_GOING", metadata: {} },
+      g: { id: "g", driver_id: "d1", status: "DELIVERING", metadata: {} },
+      r: { id: "r", driver_id: "d1", status: "REJECTED", metadata: {} },
+      e: { id: "e", driver_id: "d1", status: "EXPIRED", metadata: {} },
       x: { id: "x", driver_id: "d1", status: "COMPLETED", metadata: {} },
       n: { id: "n", driver_id: null, status: "PENDING", metadata: {} },
     },
@@ -268,7 +275,7 @@ Deno.test("M2: pedido coletado, cancelado, concluido ou sem motorista nao cobra"
   const r = await sendConfirmationNudges(nudgeClient(opts) as never, NOW, async () => {
     calls++;
   });
-  assertEquals(r, { checked: 5, sent: 0 });
+  assertEquals(r, { checked: 7, sent: 0 });
   assertEquals(calls, 0);
 });
 
@@ -463,6 +470,9 @@ Deno.test("M2: coletado, confirmado, cancelado e sem motorista nao alertam", asy
       { order_id: "c", created_at: NUDGE_6MIN_ATRAS },
       { order_id: "k", created_at: NUDGE_6MIN_ATRAS },
       { order_id: "n", created_at: NUDGE_6MIN_ATRAS },
+      { order_id: "d", created_at: NUDGE_6MIN_ATRAS },
+      { order_id: "r", created_at: NUDGE_6MIN_ATRAS },
+      { order_id: "e", created_at: NUDGE_6MIN_ATRAS },
     ],
     orders: {
       p: { id: "p", driver_id: "d1", status: "PICKED_UP", metadata: {} },
@@ -474,6 +484,9 @@ Deno.test("M2: coletado, confirmado, cancelado e sem motorista nao alertam", asy
         metadata: { driver_pickup_confirmed_at: NUDGE_6MIN_ATRAS },
       },
       n: { id: "n", driver_id: null, status: "PENDING", metadata: {} },
+      d: { id: "d", driver_id: "d1", status: "DELIVERING", metadata: {} },
+      r: { id: "r", driver_id: "d1", status: "REJECTED", metadata: {} },
+      e: { id: "e", driver_id: "d1", status: "EXPIRED", metadata: {} },
     },
     replied: new Set<string>(),
     alerts: {},
@@ -481,8 +494,33 @@ Deno.test("M2: coletado, confirmado, cancelado e sem motorista nao alertam", asy
   };
   const { client, inserted } = escalationClient(opts);
   const r = await sendConfirmationEscalations(client as never, NOW);
-  assertEquals(r, { checked: 4, alerted: 0, timeoutMin: 5 });
+  assertEquals(r, { checked: 7, alerted: 0, timeoutMin: 5 });
   assertEquals(inserted.length, 0);
+});
+
+Deno.test("M2: aceite leva MATCHED a ON_GOING e a cobranca e o alerta continuam saindo", async () => {
+  assertEquals(decideTransition("MATCHED", "ON_GOING", "ASSIGNING_DRIVER").apply, true);
+  const pedido = { id: "o1", driver_id: "d1", status: "ON_GOING", metadata: {} };
+
+  const avisos: string[] = [];
+  await sendConfirmationNudges(
+    nudgeClient({ notices: [{ order_id: "o1" }], orders: { o1: pedido }, dup: new Set() }) as never,
+    NOW,
+    async (event) => {
+      avisos.push(event);
+    },
+  );
+  assertEquals(avisos, ["DRIVER_CONFIRMATION_DUE"]);
+
+  const { client, inserted } = escalationClient({
+    nudges: [{ order_id: "o1", created_at: NUDGE_6MIN_ATRAS }],
+    orders: { o1: pedido },
+    replied: new Set(),
+    alerts: {},
+    route: 5,
+  });
+  await sendConfirmationEscalations(client as never, NOW);
+  assertEquals(inserted.map((a) => a.type), ["DRIVER_NO_CONFIRMATION"]);
 });
 
 Deno.test("M2: prazo vem da rota e a janela vai de now-6h a now-prazo", async () => {

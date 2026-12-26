@@ -17,6 +17,7 @@ import { requireManagerOrServiceRole } from "./gate.ts";
 import { corsFor } from "../_shared/cors.ts";
 import { TIMEOUT_LONGO_MS } from "../_shared/httpTimeout.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { STATUS_IN_PROGRESS } from "../_shared/order-status-vocabulary.ts";
 
 // Etapa 35: o 200 também leva `x-contract-version`.
 const json = (req: Request, body: unknown, status = 200) =>
@@ -103,7 +104,7 @@ serve(async (req) => {
           drivers:driver_id (name, vehicle_type, rating, risk_score),
           active_tracking (current_latitude, current_longitude, eta_minutes, speed, is_on_route)
         `)
-        .in('status', ['ON_GOING', 'PICKED_UP', 'MATCHED'])
+        .in('status', [...STATUS_IN_PROGRESS])
         .limit(20);
 
       if (ordersError) {
