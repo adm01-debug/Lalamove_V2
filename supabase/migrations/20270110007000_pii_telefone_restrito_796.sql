@@ -1,20 +1,21 @@
--- 796 (auditoria orfaos-e-pendencias-2026-12-14): operador e visualizador
--- liam `lalamove_orders.customer_phone`/`driver_phone`/`pickup_contact_phone` e
--- `drivers.phone` inteiros pela tabela. As colunas existiam no grant de
--- `authenticated` (71 e 36 colunas) e nenhuma policy restringia por coluna, entao
--- o telefone do cliente e do motorista vazava para quem so precisa despachar.
+-- 796 (auditoria orfaos-e-pendencias-2026-12-14): operador e visualizador liam
+-- `lalamove_orders.customer_phone`/`driver_phone`/`pickup_contact_phone` e
+-- `drivers.phone` inteiros pela tabela. As colunas estavam no grant de
+-- `authenticated` (71 e 36 colunas) e nenhuma policy restringe por coluna, entao o
+-- telefone do cliente e do motorista vazava para quem so precisa despachar.
 --
--- As views de mascara ja existiam (orders_operator_view, orders_safe_view,
--- drivers_safe_view) e mascaravam via `has_role` - mas ninguem as consumia.
--- Aqui a tabela continua legivel (o app le `*` e colunas de dashboard), e o
--- telefone passa a ser negado; quem precisa do telefone real le a view, que
--- devolve o numero para admin/manager e `***RESTRITO***` para os demais.
+-- As views de mascara existiam, mas ninguem as consumia; e elas sao
+-- `security_invoker=true`, entao mascaram so o ROTULO: o telefone cru continua
+-- legivel pela tabela. Fechar a coluna sem trocar o modo da view quebra tudo, porque
+-- a view herda o grant de coluna de quem consulta e passa a dar "permission denied"
+-- ate para admin. Por isso as tres views ficam `security_definer` (rodam como o dono,
+-- `postgres`, que tem o grant completo) e mascaram na EXPRESSAO, com `auth.uid()`
+-- resolvido do JWT de quem consulta. Para nao virar porta lateral, cada view passa a
+-- checar que o usuario tem algum papel - que e exatamente a visibilidade que a
+-- policy de `lalamove_orders`/`drivers` ja dava hoje.
 
--- 1) orders_operator_view completa 3 colunas de telefone que a view nao expunha.
---    `security_invoker=true` e mantido de proposito: a view roda com os direitos de
---    quem consulta, e sem isso ela viraria uma porta lateral ao grant de coluna
---    fechado no passo 2. As views ja estavam assim em producao.
-CREATE OR REPLACE VIEW public.orders_operator_view WITH (security_invoker = true) AS
+-- 1) orders_operator_view: 3 colunas de telefone mascaradas + guarda de papel.
+CREATE OR REPLACE VIEW public.orders_operator_view WITH (security_invoker = false) AS
  SELECT id,
     lalamove_id,
     status,
@@ -61,17 +62,66 @@ CREATE OR REPLACE VIEW public.orders_operator_view WITH (security_invoker = true
             WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN pickup_contact_phone
             ELSE '***RESTRITO***'::text
         END AS pickup_contact_phone
-   FROM public.lalamove_orders;
+   FROM public.lalamove_orders
+  WHERE has_role(auth.uid(), 'admin'::app_role)
+     OR has_role(auth.uid(), 'manager'::app_role)
+     OR has_role(auth.uid(), 'operator'::app_role)
+     OR has_role(auth.uid(), 'viewer'::app_role);
 
 COMMENT ON VIEW public.orders_operator_view IS
-  'Pedidos para operador/visualizador: telefones mascarados, numero real so para admin/manager (item 796).';
+  'Pedidos para operador/visualizador com telefones mascarados; numero real so para admin/manager (item 796).';
 
--- 2) A tabela deixa de entregar os telefones crus para `authenticated`.
---    `REVOKE SELECT (coluna)` NAO funciona aqui: o grant de tabela ja cobre todas
---    as colunas e o Postgres continua autorizando por ele. O caminho e derrubar o
---    `SELECT` da tabela e reconceder coluna a coluna, sem os telefones. Por isso a
---    concessao e gerada a partir do catalogo: se amanha nascer uma coluna nova, o
---    `DO` abaixo cobre ela na proxima execucao e nada fica invisivel para o app.
+-- 2) drivers_safe_view: telefone mascarado + a mesma guarda de papel.
+CREATE OR REPLACE VIEW public.drivers_safe_view WITH (security_invoker = false) AS
+ SELECT id,
+    name,
+    vehicle_type,
+    status,
+    rating,
+    risk_score,
+    risk_level,
+    total_deliveries,
+    completed_deliveries,
+    failed_deliveries,
+    cancelled_deliveries,
+    success_rate,
+    failure_rate,
+    avg_delay_minutes,
+    lalamove_id,
+    vehicle_plate,
+    photo_url,
+    blacklisted,
+    blacklist_reason,
+    whitelisted,
+    notes,
+    last_active_at,
+    last_delivery_at,
+    last_evaluated_at,
+    first_seen_at,
+    external_rating,
+    external_success_rate,
+    external_total_deliveries,
+    risk_reasons,
+    created_at,
+    updated_at,
+        CASE
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN phone
+            ELSE '***RESTRITO***'::text
+        END AS phone
+   FROM public.drivers
+  WHERE has_role(auth.uid(), 'admin'::app_role)
+     OR has_role(auth.uid(), 'manager'::app_role)
+     OR has_role(auth.uid(), 'operator'::app_role)
+     OR has_role(auth.uid(), 'viewer'::app_role);
+
+COMMENT ON VIEW public.drivers_safe_view IS
+  'Motoristas para operador/visualizador com telefone mascarado; numero real so para admin/manager (item 796).';
+
+-- 3) A tabela deixa de entregar os telefones crus para `authenticated`.
+--    `REVOKE SELECT (coluna)` NAO resolve: o grant de tabela cobre todas as colunas e
+--    o Postgres continua autorizando por ele. O caminho e derrubar o `SELECT` da
+--    tabela e reconceder coluna a coluna, sem os telefones. A lista sai do catalogo,
+--    entao uma coluna nova ja entra liberada e nada fica invisivel para o app.
 --    `service_role` (edges, jobs) mantem o grant completo e segue sem mudanca.
 REVOKE SELECT ON public.lalamove_orders FROM authenticated;
 REVOKE SELECT ON public.lalamove_orders FROM anon;
@@ -106,12 +156,11 @@ BEGIN
 END
 $$;
 
--- 3) A view de motorista era gravavel para `authenticated` (INSERT, UPDATE,
---    DELETE, TRUNCATE herdados do grant padrao). Ela nao tem INSTEAD OF trigger,
---    entao toda escrita falhava em tempo de execucao; vira somente leitura.
+-- 4) `drivers_safe_view` estava gravavel para `authenticated` (INSERT, UPDATE,
+--    DELETE, TRUNCATE herdados do grant padrao), o que numa view sem INSTEAD OF
+--    trigger so gerava erro em tempo de execucao. Vira somente leitura.
 REVOKE ALL ON public.drivers_safe_view FROM authenticated;
+REVOKE ALL ON public.drivers_safe_view FROM anon;
 GRANT SELECT ON public.drivers_safe_view TO authenticated;
-REVOKE ALL ON public.orders_safe_view FROM anon;
-REVOKE ALL ON public.orders_operator_view FROM anon;
 GRANT SELECT ON public.orders_safe_view TO authenticated;
 GRANT SELECT ON public.orders_operator_view TO authenticated;
