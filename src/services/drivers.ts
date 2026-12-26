@@ -34,12 +34,12 @@ const DRIVERS_MAX_PAGES = 50;
 const DRIVERS_COLUNAS = `avg_delay_minutes,blacklist_reason,blacklisted,cancelled_deliveries,completed_deliveries,\
 created_at,external_rating,external_success_rate,external_total_deliveries,failed_deliveries,\
 failure_rate,first_seen_at,id,lalamove_id,last_active_at,last_delivery_at,last_evaluated_at,\
-last_reply_at,name,notes,phone,photo_url,preferred_channel,rating,risk_level,risk_reasons,\
+name,notes,phone,photo_url,rating,risk_level,risk_reasons,\
 risk_score,status,success_rate,total_deliveries,updated_at,vehicle_plate,vehicle_type,\
-whatsapp_checked_at,whatsapp_status,whitelisted`;
+whitelisted`;
 
 function consultaDrivers() {
-  return supabase.from('drivers').select(DRIVERS_COLUNAS);
+  return supabase.from('drivers_safe_view').select(DRIVERS_COLUNAS);
 }
 
 async function carregarPaginaDeDrivers(inicio: number) {
@@ -130,13 +130,8 @@ export async function fetchDrivers(): Promise<DriverWithIncidents[]> {
 
 export async function fetchDriverById(id: string): Promise<DriverWithIncidents | null> {
   const { data: driver, error } = await supabase
-    .from('drivers')
-    .select(`avg_delay_minutes,blacklist_reason,blacklisted,cancelled_deliveries,completed_deliveries,\
-created_at,external_rating,external_success_rate,external_total_deliveries,failed_deliveries,\
-failure_rate,first_seen_at,id,lalamove_id,last_active_at,last_delivery_at,last_evaluated_at,\
-last_reply_at,name,notes,phone,photo_url,preferred_channel,rating,risk_level,risk_reasons,\
-risk_score,status,success_rate,total_deliveries,updated_at,vehicle_plate,vehicle_type,\
-whatsapp_checked_at,whatsapp_status,whitelisted`)
+    .from('drivers_safe_view')
+    .select(DRIVERS_COLUNAS)
     .eq('id', id)
     .maybeSingle();
 
@@ -351,7 +346,7 @@ const SELECT_QUERY = `
     risk_score, status, total_deliveries, completed_deliveries, rating,
     last_active_at, created_at
   ),
-  lalamove_orders:order_id (
+  lalamove_orders:orders_operator_view (
     id, lalamove_id, internal_order_id, status, pickup_address, delivery_address,
     customer_name, customer_phone, scheduled_at, estimated_delivery, vehicle_type,
     total_cost, currency, tags, created_at, updated_at
@@ -566,7 +561,7 @@ export type RiskState = {
 };
 
 export async function captureRiskState(driverId: string): Promise<RiskState | null> {
-  const { data } = await supabase.from('drivers')
+  const { data } = await supabase.from('drivers_safe_view')
     .select('status, blacklisted, whitelisted, risk_level, risk_score, blacklist_reason')
     .eq('id', driverId)
     .maybeSingle();
