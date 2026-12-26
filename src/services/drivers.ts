@@ -346,7 +346,7 @@ const SELECT_QUERY = `
     risk_score, status, total_deliveries, completed_deliveries, rating,
     last_active_at, created_at
   ),
-  lalamove_orders:order_id (
+  lalamove_orders:orders_operator_view (
     id, lalamove_id, internal_order_id, status, pickup_address, delivery_address,
     customer_name, customer_phone, scheduled_at, estimated_delivery, vehicle_type,
     total_cost, currency, tags, created_at, updated_at
