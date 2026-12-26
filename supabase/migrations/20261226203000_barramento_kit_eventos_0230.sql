@@ -12,13 +12,16 @@
 -- ha nelas, os gatilhos que publicam e o agendamento do despachante. Nada e enviado aqui.
 --
 -- COPIA LITERAL de supabase/promo-tarefas/promo_eventos_modelo.sql (kit 0.23.0, commit
--- ca589910), mais o bloco final de prova. Nao editar aqui: mudanca no modelo vem do kit,
+-- ca589910), mais o limite de espera acima e o bloco final de prova. Nao editar aqui: mudanca no modelo vem do kit,
 -- em nova migration. Idempotente: `if not exists`, `create or replace`, `drop ... if exists`.
 -- Volta: reaplicar a migration anterior do kit; a coluna `motivo` pode ficar (e opcional).
 --
 -- SECURITY DEFINER justificado: as funcoes do barramento gravam e leem filas que so o
 -- service_role alcanca; todas tem `set search_path = ''` e EXECUTE revogado do app.
 -- RLS: nenhuma tabela nova. A visao nova e as funcoes novas sao so de service_role.
+
+-- Espera no maximo 5 segundos por uma trava. Passando disso, nada e aplicado e o app segue.
+set local lock_timeout = '5s';
 
 -- =============================================================================
 -- promo-tarefas — kit de EVENTOS, migration-MODELO (RB-004 · Parte 7 §3)
