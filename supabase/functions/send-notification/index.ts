@@ -74,6 +74,7 @@ import {
 } from "./static-map.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { requireRole } from "../_shared/auth.ts";
 import { isFallbackChannelSuportado } from "./fallback-channels.ts";
 import { escalacaoAutorizada, isServiceRoleCaller, skipDedupAutorizado } from "./escalation.ts";
 import {
@@ -157,6 +158,24 @@ serve((req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsFor(req) });
   }
+
+  /**
+   * `verify_jwt = true` (supabase/config.toml:25) so exige sessao valida: um
+   * `viewer` autenticado conseguia disparar `title`/`message` arbitrarios nos
+   * canais configurados (WhatsApp/e-mail/Slack/Zapp) como se fosse alerta do
+   * sistema. Os gatilhos privilegiados ja eram de service_role
+   * (`escalacaoAutorizada`, `skipDedupAutorizado`, `recipients`), mas o ENVIO
+   * em si nao tinha gate de papel nenhum.
+   *
+   * Papeis do enum `app_role`: admin, manager, operator, viewer. O corte em
+   * operator+ e o mesmo de `send-manual-message/index.ts:85`, que tambem e
+   * envio disparado por gente; `requireRole` libera service_role sem consultar
+   * `user_roles` (_shared/auth.ts:74-79), entao as 8 edges que chamam esta aqui
+   * (job-worker, escalate-alerts, lalamove-webhook, lalamove-api e as demais)
+   * seguem passando.
+   */
+  const auth = await requireRole(req, ["operator", "manager", "admin"], corsFor(req));
+  if (auth.error) return auth.error;
 
   try {
     const supabase = createClient(
