@@ -24,6 +24,7 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { notifyDriver } from '../_shared/messaging/notify-driver.ts';
 import { normalizePhone, resolveGeoRecipient } from '../_shared/phone.ts';
 import { processMessageFallback } from './message-fallback.ts';
+import { concluirJob, falharJob } from './finalizacao.ts';
 import { isTrackingFresh, trackingAgeMinutes } from '../_shared/guardian-freshness.ts';
 import { contractSchemaResponse } from "../_shared/describe.ts";
 
@@ -1306,10 +1307,7 @@ async function processJob(jobPayload: JobPayload): Promise<JobResult> {
     });
     
     // Marcar job como completo
-    await supabase.rpc('mark_job_completed', {
-      p_job_id: jobPayload.jobId,
-      p_result: result
-    });
+    await concluirJob(supabase, jobPayload.jobId, result);
     
     return {
       success: true,
@@ -1331,11 +1329,7 @@ async function processJob(jobPayload: JobPayload): Promise<JobResult> {
     });
     
     // Marcar job como falhado (com retry automático)
-    await supabase.rpc('mark_job_failed', {
-      p_job_id: jobPayload.jobId,
-      p_error_message: errorMessage,
-      p_error_stack: errorStack
-    });
+    await falharJob(supabase, jobPayload.jobId, errorMessage, errorStack);
     
     // Item 771: mensagem e pilha cruas ficam no log interno, nao no corpo da
     // resposta - a edge e chamada por quem esta logado, e `error.message` de
@@ -1401,10 +1395,7 @@ Deno.serve(async (req: Request) => {
       if (typeof rejectedJobId === 'string' && rejectedJobId) {
         // best-effort: o 422 é devolvido mesmo se a marcação falhar.
         try {
-          await createSupabaseClient().rpc('mark_job_failed', {
-            p_job_id: rejectedJobId,
-            p_error_message: 'Envelope do job rejeitado pelo contrato (422)',
-          });
+          await falharJob(createSupabaseClient(), rejectedJobId, 'Envelope do job rejeitado pelo contrato (422)');
         } catch (markError) {
           internalLogger('warn', 'Falha ao marcar job rejeitado como FAILED', {
             jobId: rejectedJobId,
