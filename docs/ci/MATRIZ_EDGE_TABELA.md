@@ -17,6 +17,7 @@
 | `dp-sync` | `ext_cargos`, `ext_colaboradores`, `ext_departamentos` | — | — | — |
 | `escalate-alerts` | — | `get_pending_escalations` | — | — |
 | `evaluate-driver` | `alerts`, `driver_approval_queue`, `driver_evaluations`, `drivers`, `lalamove_orders`, `rate_limit_logs`, `risk_rules` | `driver_incident_stats` | — | — |
+| `eventos-despachante` | — | `eventos_cron_valido`, `eventos_segredo_destino` | — | — |
 | `eventos-inbox` | — | — | — | — |
 | `external-companies` | `vw_cadastros_externos` | — | `config.table`, `getConfig.table`, `listConfig.table` | — |
 | `external-db-bridge` | `query_telemetry` | — | `payload.table` | — |
@@ -123,6 +124,8 @@
 | `edge_secret` | `new-device-alert` |
 | `email_has_account` | `password-reset-request` |
 | `end_order_tracking` | `lalamove-webhook` |
+| `eventos_cron_valido` | `eventos-despachante` |
+| `eventos_segredo_destino` | `eventos-despachante` |
 | `geo_budget_status` | `geo-gateway` |
 | `geo_emit_event` | `job-worker` |
 | `geo_usage_increment` | `check-external-api`, `geo-gateway` |

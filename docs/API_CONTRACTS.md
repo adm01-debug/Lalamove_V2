@@ -265,7 +265,8 @@ Fora da camada, de propósito (lista completa em `SEM_CONTRATO_POR_DESENHO`, em
 `scripts/ci/check-edge-contracts.mjs`): `eventos-inbox` — o corpo JÁ tem contrato, só não é o desta casa: o
 envelope é conferido pelo kit vendorizado contra `contratos/eventos/<tipo>/v1.json`
 (`PROMO_EVENTOS_CONTRATO=exigir`) e a assinatura é HMAC sobre os bytes crus; `index.ts` é cópia literal do
-kit, reprovada por `scripts/check-promo-tarefas.mjs` se editada. As entradas `apply-fixes` e `seed-fix-rls`
+kit, reprovada por `scripts/check-promo-tarefas.mjs` se editada — e `eventos-despachante`, do mesmo kit, que
+é chamada pelo cron sem corpo e autentica por `x-cron-secret`. As entradas `apply-fixes` e `seed-fix-rls`
 não têm diretório em `supabase/functions/` (não são endpoint). O guard revoga a dispensa sozinho no dia em
 que a edge passar a interpretar o corpo como JSON.
 
