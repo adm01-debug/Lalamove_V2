@@ -3,9 +3,9 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1419)",
-   "SQL (370)",
-   "Markdown (163)",
+   "TypeScript (1478)",
+   "SQL (399)",
+   "Markdown (191)",
    "JavaScript (153)",
    "JSON (54)",
    "YAML (16)",
@@ -69,14 +69,14 @@
   "dev_dependencias": 32,
   "principais": {
    "@supabase/supabase-js": "^2.116.0",
-   "@tanstack/react-query": "^5.108.4",
+   "@tanstack/react-query": "^5.108.9",
    "date-fns": "^4.4.0",
    "framer-motion": "^12.23.26",
    "i18next": "^27.2.10",
-   "i18next-browser-languagedetector": "^8.3.1",
+   "i18next-browser-languagedetector": "^8.3.2",
    "jspdf": "^4.2.1",
    "jspdf-autotable": "^5.0.9",
-   "mapbox-gl": "^3.30.0",
+   "mapbox-gl": "^3.37.1",
    "pg": "^8.23.1",
    "react": "^19.3.1",
    "react-day-picker": "^10.0.1",
@@ -236,6 +236,7 @@
     "scripts/db-audit/check-migration-drift.mjs",
     "scripts/db-audit/check-realtime-subscriptions.mjs",
     "scripts/db-audit/supabase-usage-guard.mjs",
+    "scripts/docs/verificar-docs-realtime.mjs",
     "scripts/inventario/gerar-rotas.mjs"
    ],
    "npm_scripts": [
@@ -570,7 +571,7 @@
   {
    "arquivo": "docs/ARCHITECTURE.md",
    "titulo": "🏗️ Arquitetura - Lalamove Guardian",
-   "linhas": 973
+   "linhas": 957
   },
   {
    "arquivo": "docs/AUDITORIA_PRS_FECHADAS_2026-11.md",
@@ -600,7 +601,7 @@
   {
    "arquivo": "docs/CRON_JOBS.md",
    "titulo": "⏱️ Cron Jobs & Rotinas de Manutenção",
-   "linhas": 180
+   "linhas": 192
   },
   {
    "arquivo": "docs/DATA_DICTIONARY.md",
@@ -620,7 +621,7 @@
   {
    "arquivo": "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
    "titulo": "📋 Levantamento Completo de Funcionalidades e Ferramentas",
-   "linhas": 719
+   "linhas": 715
   },
   {
    "arquivo": "docs/GEO_CONTRACT.md",
@@ -645,7 +646,7 @@
   {
    "arquivo": "docs/JOB_QUEUE_SYSTEM.md",
    "titulo": "📦 Sistema de Filas Assíncronas - Job Queue",
-   "linhas": 545
+   "linhas": 495
   },
   {
    "arquivo": "docs/LALAMOVE_API_V3.md",
@@ -670,7 +671,7 @@
   {
    "arquivo": "docs/LEVANTAMENTO_COMPLETO_FUNCIONALIDADES.md",
    "titulo": "📋 Levantamento Completo e Exaustivo de Funcionalidades",
-   "linhas": 912
+   "linhas": 909
   },
   {
    "arquivo": "docs/LGPD_MENSAGERIA.md",
@@ -695,7 +696,7 @@
   {
    "arquivo": "docs/MIGRATION_RECONCILIATION_2026-11.md",
    "titulo": "Reconciliação ledger × schema × repo — 2026-11-21",
-   "linhas": 70
+   "linhas": 71
   },
   {
    "arquivo": "docs/PLANO_ESTADO_LALAMOVE_V2_2026-11-21.md",
@@ -705,7 +706,7 @@
   {
    "arquivo": "docs/QUEUE_SYSTEM.md",
    "titulo": "🔄 Sistema de Filas Assíncronas",
-   "linhas": 612
+   "linhas": 611
   },
   {
    "arquivo": "docs/RUNBOOK_GOOGLE_MAPS.md",
@@ -725,12 +726,12 @@
   {
    "arquivo": "docs/SCREENING_SYSTEM.md",
    "titulo": "🔍 Sistema de Screening - Lalamove Guardian",
-   "linhas": 717
+   "linhas": 719
   },
   {
    "arquivo": "docs/SECURITY.md",
    "titulo": "ðŸ”’ Security - Lalamove Guardian",
-   "linhas": 149
+   "linhas": 145
   },
   {
    "arquivo": "docs/TROUBLESHOOTING.md",
@@ -760,8 +761,12 @@
  ],
  "docs_em_subpastas": [
   {
+   "pasta": "docs/planos",
+   "arquivos_md": 33
+  },
+  {
    "pasta": "docs/auditorias",
-   "arquivos_md": 23
+   "arquivos_md": 25
   },
   {
    "pasta": "docs/pendencias",
@@ -770,10 +775,6 @@
   {
    "pasta": "docs/agentes",
    "arquivos_md": 10
-  },
-  {
-   "pasta": "docs/planos",
-   "arquivos_md": 7
   },
   {
    "pasta": "docs/adr",
@@ -879,6 +880,7 @@
    "SMS_WEBHOOK_SECRET",
    "SUPABASE_ANON_KEY",
    "SUPABASE_PROJECT_REF",
+   "SUPABASE_SECRET_KEYS",
    "SUPABASE_SERVICE_ROLE_KEY",
    "SUPABASE_URL",
    "TEST_ADMIN_EMAIL",
@@ -962,7 +964,7 @@
    {
     "pacote": "mapbox-gl",
     "servico": "Mapbox GL",
-    "versao": "^3.30.0"
+    "versao": "^3.37.1"
    },
    {
     "pacote": "pg",
@@ -972,7 +974,7 @@
    {
     "pacote": "@tanstack/react-query",
     "servico": "react-query",
-    "versao": "^5.108.4"
+    "versao": "^5.108.9"
    },
    {
     "pacote": "recharts",
@@ -1200,6 +1202,10 @@
     "arquivos": 1
    },
    {
+    "host": "destino.invalid",
+    "arquivos": 1
+   },
+   {
     "host": "docs.mapbox.com",
     "arquivos": 1
    },
@@ -1386,6 +1392,7 @@
    "SMS_WEBHOOK_SECRET",
    "SUPABASE_ANON_KEY",
    "SUPABASE_PROJECT_REF",
+   "SUPABASE_SECRET_KEYS",
    "SUPABASE_SERVICE_ROLE_KEY",
    "SUPABASE_URL",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -1445,7 +1452,9 @@
    "AuthProvider",
    "BrowserRouter",
    "ErrorBoundary",
+   "ExperimentsProvider",
    "HintProvider",
+   "NavV2Provider",
    "NavigationHistoryProvider",
    "OverlayStackProvider",
    "QueryClientProvider",

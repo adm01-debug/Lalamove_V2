@@ -121,6 +121,8 @@
   "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
   "supabase/functions/_shared/promo-tarefas/contrato.ts",
   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+  "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
+  "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
   "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
   "supabase/functions/_shared/promo-tarefas/envelope.ts",
   "supabase/functions/_shared/promo-tarefas/eventos.ts",
@@ -141,6 +143,8 @@
   "supabase/functions/_shared/risk.test.ts",
   "supabase/functions/_shared/risk.ts",
   "supabase/functions/_shared/schemas.ts",
+  "supabase/functions/_shared/serviceKey.test.ts",
+  "supabase/functions/_shared/serviceKey.ts",
   "supabase/functions/_shared/specialRequests.test.ts",
   "supabase/functions/_shared/specialRequests.ts",
   "supabase/functions/_shared/telemetry.ts",
@@ -341,7 +345,7 @@
    "servico": "Motoristas",
    "entrada": "supabase/functions/evaluate-driver/index.ts",
    "arquivos": 4,
-   "linhas": 1047,
+   "linhas": 1055,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -352,13 +356,14 @@
     "alerts",
     "driver_approval_queue",
     "driver_evaluations",
-    "driver_incidents",
     "drivers",
     "lalamove_orders",
     "rate_limit_logs",
     "risk_rules"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "driver_incident_stats"
+   ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -429,7 +434,7 @@
    "servico": "Dados externos",
    "entrada": "supabase/functions/external-companies/index.ts",
    "arquivos": 1,
-   "linhas": 342,
+   "linhas": 369,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -509,7 +514,7 @@
    "servico": null,
    "entrada": "supabase/functions/geo-admin/index.ts",
    "arquivos": 2,
-   "linhas": 366,
+   "linhas": 368,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -541,6 +546,7 @@
     "describe.ts",
     "httpTimeout.ts",
     "schemas.ts",
+    "serviceKey.ts",
     "telemetry.ts"
    ],
    "chamada_pelo_front": [
@@ -556,7 +562,7 @@
    "servico": null,
    "entrada": "supabase/functions/geo-gateway/index.ts",
    "arquivos": 10,
-   "linhas": 2187,
+   "linhas": 2189,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -600,6 +606,7 @@
     "httpTimeout.ts",
     "logger.ts",
     "schemas.ts",
+    "serviceKey.ts",
     "telemetry.ts"
    ],
    "chamada_pelo_front": [
@@ -659,7 +666,7 @@
    "servico": "Fila de jobs",
    "entrada": "supabase/functions/job-worker/index.ts",
    "arquivos": 2,
-   "linhas": 1663,
+   "linhas": 1665,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -719,8 +726,8 @@
    "nome": "lalamove-api",
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
-   "arquivos": 12,
-   "linhas": 3169,
+   "arquivos": 13,
+   "linhas": 3332,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -756,6 +763,7 @@
    "buckets": [],
    "chama_edges": [
     "geo-gateway",
+    "lalamove-uapi",
     "lalamove-webhook"
    ],
    "hosts_externos": [
@@ -794,7 +802,7 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 22
+   "testes": 23
   },
   {
    "nome": "lalamove-gateway",
@@ -896,7 +904,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-uapi/index.ts",
    "arquivos": 7,
-   "linhas": 1524,
+   "linhas": 1696,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -944,7 +952,9 @@
     "src/hooks/useUAPIImport.ts",
     "src/lib/lalamove-api.ts"
    ],
-   "chamada_por_edges": [],
+   "chamada_por_edges": [
+    "lalamove-api"
+   ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 6
@@ -1350,7 +1360,7 @@
    "servico": "Lovable AI (custo por token)",
    "entrada": "supabase/functions/route-analyzer/index.ts",
    "arquivos": 2,
-   "linhas": 354,
+   "linhas": 357,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1380,6 +1390,7 @@
     "describe.ts",
     "httpTimeout.ts",
     "schemas.ts",
+    "serviceKey.ts",
     "telemetry.ts"
    ],
    "chamada_pelo_front": [
@@ -1437,7 +1448,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 9,
-   "linhas": 2512,
+   "linhas": 2515,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1491,6 +1502,7 @@
     "resilienciaIntegracao.ts",
     "router.ts",
     "schemas.ts",
+    "serviceKey.ts",
     "sms.ts",
     "telemetry.ts",
     "template.ts",
@@ -1513,7 +1525,7 @@
    "servico": "Motoristas",
    "entrada": "supabase/functions/simulate-driver-movement/index.ts",
    "arquivos": 2,
-   "linhas": 397,
+   "linhas": 399,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1542,6 +1554,7 @@
     "describe.ts",
     "httpTimeout.ts",
     "schemas.ts",
+    "serviceKey.ts",
     "telemetry.ts"
    ],
    "chamada_pelo_front": [

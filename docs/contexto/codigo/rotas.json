@@ -25,8 +25,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAccessibility",
     "useActiveAlerts",
@@ -289,7 +288,8 @@
    "papeis": [
     "admin",
     "manager",
-    "operator"
+    "operator",
+    "viewer"
    ],
    "arquivos_puxados": 28
   },
@@ -309,8 +309,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAlertConfigurations",
     "useBloqueioDeSaida",
@@ -370,8 +369,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useActiveAlerts",
     "useAlertActions",
@@ -439,6 +437,7 @@
    ],
    "rpcs": [
     "acknowledge_alert",
+    "registrar_eventos_navegacao",
     "upsert_runtime_error"
    ],
    "edges": [],
@@ -448,7 +447,7 @@
     "radio",
     "status"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 89
   },
   {
    "caminho": "/analytics",
@@ -466,8 +465,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAnalyticsData",
     "useCallback",
@@ -509,8 +507,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAchievementsSystem",
     "useAlertsRealtime",
@@ -602,14 +599,11 @@
    "papel_requerido": null,
    "requer_mfa": false,
    "permissao_requerida": null,
-   "wrappers": [
-    "SuspenseWrapper"
-   ],
+   "wrappers": [],
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAuth",
     "useCallback",
@@ -665,8 +659,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAuth",
     "useAutoRefreshCache",
@@ -711,15 +704,15 @@
    "tabelas": [
     "cache_refresh_log",
     "cache_status",
-    "delivery_metrics_cache",
-    "hourly_metrics_cache",
     "permissions",
     "role_permissions",
     "user_roles"
    ],
    "rpcs": [
+    "delivery_metrics_manager",
     "driver_stats_manager",
     "get_user_permissions",
+    "hourly_metrics_manager",
     "refresh_cache_view",
     "upsert_runtime_error"
    ],
@@ -748,7 +741,7 @@
    "pai": null,
    "indice": false,
    "lazy": false,
-   "definida_em": "src/App.tsx",
+   "definida_em": "src/routes/route-config.ts",
    "redireciona": "/cache-monitoring",
    "hooks": [],
    "hooks_locais": [],
@@ -776,8 +769,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useCallback",
     "useContacts",
@@ -825,7 +817,7 @@
    "pai": null,
    "indice": false,
    "lazy": false,
-   "definida_em": "src/App.tsx",
+   "definida_em": "src/routes/route-config.ts",
    "redireciona": "/",
    "hooks": [],
    "hooks_locais": [],
@@ -853,8 +845,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useDeliveryMetrics",
     "useDeliveryTrends",
@@ -893,8 +884,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAddToBlacklist",
     "useAddToWhitelist",
@@ -993,6 +983,7 @@
    "rpcs": [
     "classificar_motorista_da_fila",
     "get_user_permissions",
+    "registrar_eventos_navegacao",
     "upsert_runtime_error"
    ],
    "edges": [
@@ -1002,10 +993,11 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "manager",
     "status"
    ],
-   "arquivos_puxados": 98
+   "arquivos_puxados": 99
   },
   {
    "caminho": "/error-monitoring",
@@ -1023,8 +1015,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAuth",
     "useCallback",
@@ -1084,8 +1075,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useCreateEvaluation",
     "useDriverEvaluations",
@@ -1141,8 +1131,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAddressSearch",
     "useDebouncedValue",
@@ -1181,14 +1170,11 @@
    "papel_requerido": null,
    "requer_mfa": false,
    "permissao_requerida": null,
-   "wrappers": [
-    "SuspenseWrapper"
-   ],
+   "wrappers": [],
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useCallback",
     "useState"
@@ -1220,8 +1206,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useFuseSearch",
     "useFuseSearchWithMatches",
@@ -1264,8 +1249,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useCallback",
     "useDeliveryHeatmapData",
@@ -1318,8 +1302,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAddToBlacklist",
     "useAddToWhitelist",
@@ -1386,6 +1369,7 @@
    ],
    "rpcs": [
     "classificar_motorista_da_fila",
+    "registrar_eventos_navegacao",
     "upsert_runtime_error"
    ],
    "edges": [
@@ -1394,7 +1378,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 62
+   "arquivos_puxados": 63
   },
   {
    "caminho": "/ip-whitelist",
@@ -1412,8 +1396,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAuth",
     "useBloqueioDeSaida",
@@ -1481,10 +1464,10 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAddJob",
+    "useEffect",
     "useJobQueue",
     "useProcessQueue",
     "useQuery",
@@ -1529,8 +1512,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAuth",
     "useCallback",
@@ -1609,8 +1591,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useLalamoveQuota",
     "useQuery"
@@ -1644,8 +1625,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAllowedMapProviders",
     "useCallback",
@@ -1743,6 +1723,7 @@
     "realtime_map_updates"
    ],
    "papeis": [
+    "alert",
     "heading",
     "img",
     "radio",
@@ -1766,7 +1747,7 @@
    "pai": null,
    "indice": false,
    "lazy": false,
-   "definida_em": "src/App.tsx",
+   "definida_em": "src/routes/route-config.ts",
    "redireciona": "/live-map",
    "hooks": [],
    "hooks_locais": [],
@@ -1794,8 +1775,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAddressSearchBox",
     "useCallback",
@@ -1872,8 +1852,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useApprovalMetrics",
     "useCallback",
@@ -1916,14 +1895,11 @@
    "papel_requerido": null,
    "requer_mfa": false,
    "permissao_requerida": null,
-   "wrappers": [
-    "SuspenseWrapper"
-   ],
+   "wrappers": [],
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAuth",
     "useCallback",
@@ -1960,19 +1936,17 @@
    "papel_requerido": null,
    "requer_mfa": false,
    "permissao_requerida": null,
-   "wrappers": [
-    "SuspenseWrapper"
-   ],
+   "wrappers": [],
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAuth",
     "useCallback",
     "useContext",
     "useEffect",
+    "useId",
     "useLocation",
     "useMFA",
     "useMutation",
@@ -2011,8 +1985,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAlertGrouping",
     "useAlertSelection",
@@ -2069,8 +2042,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAddressSearch",
     "useAddressSearchBox",
@@ -2263,6 +2235,7 @@
    "rpcs": [
     "get_user_permissions",
     "listar_operadores_mensagem",
+    "registrar_eventos_navegacao",
     "upsert_runtime_error"
    ],
    "edges": [
@@ -2295,7 +2268,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 195
+   "arquivos_puxados": 196
   },
   {
    "caminho": "/password-reset-approvals",
@@ -2313,8 +2286,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useEffect",
     "useFuseSearch",
@@ -2358,8 +2330,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useEffect",
     "useWebVitals",
@@ -2396,8 +2367,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAuth",
     "useCallback",
@@ -2455,8 +2425,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAccessibilitySettings",
     "useAuth",
@@ -2516,8 +2485,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAchievementsSystem",
     "useApprovalAchievements",
@@ -2580,8 +2548,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAuth",
     "useCallback",
@@ -2644,8 +2611,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useCallback",
     "useEffect",
@@ -2689,8 +2655,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAdvancedReports",
     "useCallback",
@@ -2742,14 +2707,11 @@
    "papel_requerido": null,
    "requer_mfa": false,
    "permissao_requerida": null,
-   "wrappers": [
-    "SuspenseWrapper"
-   ],
+   "wrappers": [],
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useCallback",
     "useEffect",
@@ -2782,8 +2744,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useBloqueioDeSaida",
     "useContext",
@@ -2841,8 +2802,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAuth",
     "useCallback",
@@ -2908,8 +2868,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAuth",
     "useAuthLogs",
@@ -2986,8 +2945,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAlertSettings",
     "useCallback",
@@ -3029,8 +2987,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useEffect",
     "useId",
@@ -3099,8 +3056,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAuth",
     "useBloqueioDeSaida",
@@ -3196,8 +3152,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAddNotificationOptout",
     "useCallback",
@@ -3284,8 +3239,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useEffect",
     "useId",
@@ -3366,8 +3320,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAlertsRealtime",
     "useApprovalsRealtime",
@@ -3424,8 +3377,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useMemo",
     "useQuery",
@@ -3462,8 +3414,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useCronJobsHealth",
     "useHttpCronHealth",
@@ -3514,7 +3465,7 @@
    "pai": null,
    "indice": false,
    "lazy": false,
-   "definida_em": "src/App.tsx",
+   "definida_em": "src/routes/route-config.ts",
    "redireciona": "/system-health",
    "hooks": [],
    "hooks_locais": [],
@@ -3542,18 +3493,29 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
+    "useCallback",
     "useContractV1SunsetReadiness",
     "useContractVersionUsage",
     "useContractVersionUsageMonthly",
+    "useEffect",
     "useLimparQueryTelemetry",
     "useMemo",
     "useMutation",
+    "useNavegacaoExperimentos",
+    "useNavegacaoHeatmapCliques",
+    "useNavegacaoProfundidadeLargura",
+    "useNavegacaoRegressoes",
+    "useNavegacaoRotasSemVisita",
+    "useNavegacaoTarefas",
+    "useNavegacaoVisaoGeral",
+    "useNavegacaoWizardFunil",
     "useQuery",
     "useQueryClient",
     "useQueryTelemetry",
+    "useRef",
+    "useSearchParams",
     "useState"
    ],
    "hooks_locais": [
@@ -3561,25 +3523,49 @@
     "useContractVersionUsage",
     "useContractVersionUsageMonthly",
     "useLimparQueryTelemetry",
+    "useNavegacaoExperimentos",
+    "useNavegacaoHeatmapCliques",
+    "useNavegacaoProfundidadeLargura",
+    "useNavegacaoRegressoes",
+    "useNavegacaoRotasSemVisita",
+    "useNavegacaoTarefas",
+    "useNavegacaoVisaoGeral",
+    "useNavegacaoWizardFunil",
     "useQueryTelemetry"
    ],
    "tabelas": [
+    "alerts",
     "contract_version_usage",
     "contract_version_usage_monthly",
     "query_telemetry"
    ],
    "rpcs": [
     "get_contract_v1_sunset_readiness",
+    "navegacao_experimentos",
+    "navegacao_heatmap_cliques",
+    "navegacao_profundidade_largura",
+    "navegacao_rotas_sem_visita",
+    "navegacao_tarefas_resumo",
+    "navegacao_visao_geral",
+    "navegacao_wizard_funil",
     "upsert_runtime_error"
    ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
-    "heading"
+    "heading",
+    "img",
+    "manager",
+    "operator",
+    "string",
+    "tab",
+    "tablist",
+    "viewer"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 60
   },
   {
    "caminho": "/unauthorized",
@@ -3590,14 +3576,11 @@
    "papel_requerido": null,
    "requer_mfa": false,
    "permissao_requerida": null,
-   "wrappers": [
-    "SuspenseWrapper"
-   ],
+   "wrappers": [],
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useLocation",
     "useNavigate"
@@ -3627,8 +3610,7 @@
    "pai": null,
    "indice": false,
    "lazy": true,
-   "definida_em": "src/App.tsx",
-   "redireciona": null,
+   "definida_em": "src/routes/route-config.ts",
    "hooks": [
     "useAuth",
     "useCallback",
@@ -3798,6 +3780,8 @@
     "useEvaluateDriverOnAssignment",
     "useEventTypes",
     "useExchangeCoupon",
+    "useExperiment",
+    "useExperimentContext",
     "useExternalList",
     "useExternalRecord",
     "useExternalStats",
@@ -3887,6 +3871,15 @@
     "useMotionValue",
     "useMotionValueEvent",
     "useMutation",
+    "useNavV2Ativa",
+    "useNavegacaoExperimentos",
+    "useNavegacaoHeatmapCliques",
+    "useNavegacaoProfundidadeLargura",
+    "useNavegacaoRegressoes",
+    "useNavegacaoRotasSemVisita",
+    "useNavegacaoTarefas",
+    "useNavegacaoVisaoGeral",
+    "useNavegacaoWizardFunil",
     "useNavigate",
     "useNavigationHistory",
     "useNewOrderController",
@@ -3935,6 +3928,7 @@
     "useRefreshUapiToken",
     "useRegionResolution",
     "useRegionResolver",
+    "useRegistroDeNavegacao",
     "useRemoveFromBlacklist",
     "useRemoveFromWhitelist",
     "useRemoveNotificationOptout",
@@ -4108,6 +4102,8 @@
     "useEvaluateDriverOnAssignment",
     "useEventTypes",
     "useExchangeCoupon",
+    "useExperiment",
+    "useExperimentContext",
     "useExternalList",
     "useExternalRecord",
     "useExternalStats",
@@ -4186,6 +4182,15 @@
     "useMessagingSettings",
     "useMessagingUsage",
     "useMetricsComparison",
+    "useNavV2Ativa",
+    "useNavegacaoExperimentos",
+    "useNavegacaoHeatmapCliques",
+    "useNavegacaoProfundidadeLargura",
+    "useNavegacaoRegressoes",
+    "useNavegacaoRotasSemVisita",
+    "useNavegacaoTarefas",
+    "useNavegacaoVisaoGeral",
+    "useNavegacaoWizardFunil",
     "useNavigationHistory",
     "useNewOrderController",
     "useNewOrderForm",
@@ -4229,6 +4234,7 @@
     "useRefreshUapiToken",
     "useRegionResolution",
     "useRegionResolver",
+    "useRegistroDeNavegacao",
     "useRemoveFromBlacklist",
     "useRemoveFromWhitelist",
     "useRemoveNotificationOptout",
@@ -4316,7 +4322,6 @@
     "contacts",
     "contract_version_usage",
     "contract_version_usage_monthly",
-    "delivery_metrics_cache",
     "driver_approval_queue",
     "driver_evaluations",
     "driver_incidents",
@@ -4328,7 +4333,6 @@
     "geo_price_list",
     "geo_settings",
     "geo_usage_month",
-    "hourly_metrics_cache",
     "ip_whitelist",
     "job_queue",
     "lalamove_orders",
@@ -4371,6 +4375,7 @@
     "alertas_email_sem_chave",
     "check_login_lockout_v2",
     "classificar_motorista_da_fila",
+    "delivery_metrics_manager",
     "driver_stats_manager",
     "enfileirar_job",
     "geo_budget_status",
@@ -4380,10 +4385,19 @@
     "get_performance_por_periodo",
     "get_sla_metrics",
     "get_user_permissions",
+    "hourly_metrics_manager",
     "listar_operadores_mensagem",
     "messaging_month_cost_cents",
+    "navegacao_experimentos",
+    "navegacao_heatmap_cliques",
+    "navegacao_profundidade_largura",
+    "navegacao_rotas_sem_visita",
+    "navegacao_tarefas_resumo",
+    "navegacao_visao_geral",
+    "navegacao_wizard_funil",
     "record_failed_login_v2",
     "refresh_cache_view",
+    "registrar_eventos_navegacao",
     "retry_job",
     "upsert_runtime_error",
     "web_vitals_resumo"
@@ -4436,10 +4450,13 @@
     "radiogroup",
     "region",
     "status",
+    "string",
+    "tab",
+    "tablist",
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 626
+   "arquivos_puxados": 649
   }
  ],
  "menu": [

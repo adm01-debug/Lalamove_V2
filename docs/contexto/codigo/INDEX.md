@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `3f7dbafc91d0efae9310eb82bcee3c6488debd0c` (2026-12-23T19:50:54Z).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `3ccb7903a86471e325a620897a7762ad3446201a` (2026-12-26T11:12:05-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1419), SQL (370), Markdown (163), JavaScript (153), JSON (54), YAML (16), Shell (10), Python (8)
+- linguagens: TypeScript (1478), SQL (399), Markdown (191), JavaScript (153), JSON (54), YAML (16), Shell (10), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,58 +35,59 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2254 |
-| arquivos_codigo | 1570 |
-| linhas_codigo | 230584 |
+| arquivos_total | 2371 |
+| arquivos_codigo | 1629 |
+| linhas_codigo | 236620 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
 | itens_menu | 50 |
 | modulos | 56 |
-| componentes | 338 |
-| hooks | 146 |
+| componentes | 348 |
+| hooks | 158 |
 | edge_functions | 35 |
-| tabelas | 103 |
-| migrations | 343 |
-| cron_jobs | 37 |
-| testes | 635 |
+| tabelas | 106 |
+| migrations | 368 |
+| cron_jobs | 39 |
+| testes | 669 |
 | workflows | 11 |
 | scripts | 132 |
-| docs_md | 163 |
+| docs_md | 191 |
 
 ## Onde ficam as coisas
 - telas: src/pages (52)
-- componentes: src/components (205), src/pages (127), src/hooks (4)
-- hooks: src/hooks (113), src/components (27), src/pages (4)
-- servicos_logica: src/lib (72), src/integrations (23), src/services (10)
-- testes: co-localizado (__tests__) (273), supabase/functions/<edge> (173), co-localizado (*.test) (74)
+- componentes: src/components (213), src/pages (127), src/hooks (6)
+- hooks: src/hooks (125), src/components (27), src/pages (4)
+- servicos_logica: src/lib (74), src/integrations (23), src/services (11)
+- testes: co-localizado (__tests__) (296), supabase/functions/<edge> (177), co-localizado (*.test) (78)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (43), scripts/legacy (21), scripts/db-audit (20)
 - rotas: src/App.tsx
 - menu: src/components/layout/AppLayout.tsx, src/components/layout/MobileBottomNav.tsx, src/components/layout/sidebar-config.ts, src/lib/shortcuts.ts, src/routes/route-config.ts
 - docs: docs (42), (raiz) (5), .github (1)
-- nomenclatura: {"componentes":"PascalCase (79%)","hooks":"use + PascalCase","servicos":"camelCase (77%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (94%)"}
+- nomenclatura: {"componentes":"PascalCase (80%)","hooks":"use + PascalCase","servicos":"camelCase (78%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (94%)"}
 - instruções para agentes no repo: .hermes.md, AGENTS.md, CLAUDE.md, docs/agentes/banco.md, docs/agentes/deploy.md, docs/agentes/github-ci.md, docs/agentes/incidentes.md, docs/agentes/lalamove-api.md, docs/agentes/mapa-repo.md, docs/agentes/mensageria.md, docs/agentes/navegacao.md, docs/agentes/pendencias-dono.md
 
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
+| components/admin | 0 | 0 | 10 | 11 | 0 | 3 |
 | components/alerts | 0 | 0 | 9 | 6 | 0 | 5 |
 | components/auth | 0 | 0 | 9 | 5 | 3 | 4 |
 | components/dashboard | 0 | 0 | 19 | 47 | 6 | 9 |
 | components/lalamove | 0 | 0 | 9 | 15 | 2 | 5 |
-| components/layout | 0 | 0 | 24 | 286 | 19 | 56 |
+| components/layout | 0 | 0 | 24 | 298 | 19 | 54 |
 | components/map | 0 | 0 | 38 | 30 | 2 | 6 |
 | components/notifications | 0 | 0 | 6 | 4 | 0 | 0 |
 | components/orders | 0 | 0 | 52 | 66 | 10 | 15 |
-| components/ui | 0 | 0 | 72 | 18 | 0 | 4 |
-| functions | 0 | 0 | 178 | 0 | 8 | 62 |
-| hooks | 0 | 0 | 116 | 289 | 20 | 56 |
+| components/ui | 0 | 0 | 73 | 21 | 0 | 4 |
+| functions | 0 | 0 | 180 | 0 | 9 | 62 |
+| hooks | 0 | 0 | 131 | 301 | 20 | 54 |
 | hooks/advancedReports | 0 | 0 | 5 | 3 | 1 | 2 |
 | integrations/supabase | 0 | 0 | 22 | 0 | 0 | 0 |
-| lib | 0 | 0 | 73 | 12 | 5 | 2 |
-| pages | 45 | 52 | 54 | 272 | 19 | 56 |
+| lib | 0 | 0 | 75 | 14 | 5 | 3 |
+| pages | 45 | 52 | 54 | 280 | 19 | 54 |
 | pages/advancedReports | 0 | 0 | 8 | 5 | 2 | 3 |
 | pages/alert-configurations | 0 | 0 | 8 | 8 | 1 | 1 |
 | pages/drivers | 0 | 0 | 8 | 16 | 0 | 3 |
@@ -96,7 +97,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | pages/reports | 0 | 0 | 5 | 1 | 0 | 3 |
 | pages/roles | 0 | 0 | 5 | 2 | 0 | 3 |
 | pages/settings | 0 | 0 | 5 | 1 | 0 | 1 |
-| services | 0 | 0 | 10 | 3 | 0 | 12 |
+| services | 0 | 0 | 11 | 3 | 0 | 12 |
 | utils | 0 | 0 | 5 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo → papel)
@@ -214,7 +215,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `check-external-api` — tabelas: ext_contatos, ext_empresas, vw_colaboradores; chamada por 3 arquivo(s) do front
 - `dp-sync` — tabelas: ext_cargos, ext_colaboradores, ext_departamentos; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `escalate-alerts` [Notificações/Alertas] (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
-- `evaluate-driver` [Motoristas] (verify_jwt=false) — tabelas: alerts, driver_approval_queue, driver_evaluations, driver_incidents, drivers, lalamove_orders, rate_limit_logs, risk_rules; chamada por 3 arquivo(s) do front
+- `evaluate-driver` [Motoristas] (verify_jwt=false) — tabelas: alerts, driver_approval_queue, driver_evaluations, drivers, lalamove_orders, rate_limit_logs, risk_rules; chamada por 3 arquivo(s) do front
 - `eventos-inbox` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
 - `external-companies` [Dados externos] — tabelas: vw_cadastros_externos; chamada por 1 arquivo(s) do front
 - `external-db-bridge` [Dados externos] — tabelas: query_telemetry; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -258,7 +259,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `cleanup-old-jobs` 0 3 * * * (20251226010001_configure_pg_cron.sql)
 - `cleanup-old-region-cache` 50 3 * * * (20260713110255_6aaaebe5-58db-4f07-b425-9d337432b66b.sql)
 - `cleanup-processing-logs` 0 4 * * * (20251226010001_configure_pg_cron.sql)
-- `cleanup-webauthn-challenges-daily` 40 3 * * * (20261217190001_agenda_limpeza_desafio_passkey.sql)
+- `cleanup-webauthn-challenges-daily` 40 3 * * * (20261217190002_agenda_limpeza_desafio_passkey_job_unico.sql)
 - `cotacoes-vencidas` */5 * * * * (20261217200100_cron_cotacoes_vencidas.sql)
 - `daily-cleanup-tokens-and-attempts` 0 3 * * * (20260109205309_5747a020-5d75-4401-a623-b5688143f754.sql)
 - `daily-cleanup-with-logging` 45 3 * * * (20260712202307_d4575c89-bdd8-439f-92bc-3d5524309049.sql)
@@ -271,6 +272,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `lalamove-stale-order-monitor` 6-56/10 * * * * (20261221094000_cron_sync_lalamove_reconciliacao.sql)
 - `lalamove-sync-active` */10 * * * * (20261221094000_cron_sync_lalamove_reconciliacao.sql)
 - `limpar_desafios_de_passkey_vencidos` 40 3 * * * (20261217234500_agenda_limpeza_desafio_passkey.sql)
+- `navegacao-alerta-regressao` 0 11 * * 1 (20261219121010_navegacao_alerta_regressao.sql)
 - `notification_messages_scrub_bodies` 25 4 * * * (20261125120000_notification_ledger.sql)
 - `process-job-queue` * * * * * → edge escalate-alerts (20251226010001_configure_pg_cron.sql)
 - `provision-tracking-partitions` 5 0 1 * * (20260711192431_6df39da5-eab7-41bd-8d4e-f6f7ad4e777e.sql)
@@ -281,6 +283,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `refresh-risk-distribution` */30 * * * * (20251226020000_create_materialized_views_cache.sql)
 - `rollup-contract-version-usage` 30 0 3 * * (20270110004000_cron_observabilidade_e_rollup.sql)
 - `singu-sync-espelho` 5 * * * * (20261216090000_cron_espelhos_singu_dp.sql)
+- `ui-navigation-retencao` 40 4 * * * (20261218191000_ui_navigation_events.sql)
 - `web-vitals-retencao` 30 4 * * * (20261219093100_cron_web_vitals_retencao.sql)
 - `webhook-events-retencao` 40 4 * * * (20261220090000_webhook_events_retencao.sql)
 - `weekly-cleanup-cron-logs` 0 4 * * 0 (20260109205309_5747a020-5d75-4401-a623-b5688143f754.sql)
@@ -290,7 +293,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - serviços por edge: Lalamove API v3 (5), Notificações/Alertas (5), Dados externos (3), Motoristas (2), Fila de jobs (1), Lovable AI (custo por token) (1), Mapbox (1)
 - hosts mais citados: iecgydonctmabiijadsf.supabase.co, api.supabase.com, www.google.com, api.mapbox.com, br-uapi.lalamove.com, lalamove-v2.vercel.app, x.supabase.co, api.resend.com, fonts.googleapis.com, hello-v3.vercel.app, maps.googleapis.com, projeto.supabase.co, supabase.com, web.lalamove.com, app.test
 - webhooks recebidos (verify_jwt=false): check-driver-alerts, escalate-alerts, evaluate-driver, eventos-inbox, lalamove-webhook, llm-wh, login-guard, mcp-query, new-device-alert, password-reset-request, sms-callback, telemetry-csp-report, web-vitals, zapp-callback
-- env de integração (só NOMES, nunca valores): DP_SUPABASE_SECRET_KEY, DP_SUPABASE_SERVICE_ROLE_KEY, DP_SUPABASE_URL, EVOLUTION_API_KEY, EXTERNAL_SUPABASE_SERVICE_ROLE_KEY, EXTERNAL_SUPABASE_URL, GOOGLE_MAPS_API_KEY, LALAMOVE_API_KEY, LALAMOVE_API_SECRET, LALAMOVE_APP_VERSION, LALAMOVE_BASE_URL, LALAMOVE_ENVIRONMENT, LALAMOVE_TRUSTED_IPS, LALAMOVE_UNIFIED_PROXY_KEY, LALAMOVE_UNIFIED_PROXY_URL, LOVABLE_API_KEY, MAPBOX_ACCESS_TOKEN, MAPBOX_SERVER_TOKEN, MAPBOX_TOKENS_API_TOKEN, MAPBOX_USERNAME, PROMO_EVENTOS_WEBHOOK_SECRETS, RESEND_API_KEY, SINGU_SUPABASE_SECRET_KEY, SINGU_SUPABASE_SERVICE_ROLE_KEY, SINGU_SUPABASE_URL, SLACK_WEBHOOK_URL, SMS_WEBHOOK_SECRET, SUPABASE_ANON_KEY, SUPABASE_PROJECT_REF, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, VITE_SUPABASE_URL, ZAPP_CALLBACK_SECRET, ZAPP_CALLBACK_SECRET_PREVIOUS
+- env de integração (só NOMES, nunca valores): DP_SUPABASE_SECRET_KEY, DP_SUPABASE_SERVICE_ROLE_KEY, DP_SUPABASE_URL, EVOLUTION_API_KEY, EXTERNAL_SUPABASE_SERVICE_ROLE_KEY, EXTERNAL_SUPABASE_URL, GOOGLE_MAPS_API_KEY, LALAMOVE_API_KEY, LALAMOVE_API_SECRET, LALAMOVE_APP_VERSION, LALAMOVE_BASE_URL, LALAMOVE_ENVIRONMENT, LALAMOVE_TRUSTED_IPS, LALAMOVE_UNIFIED_PROXY_KEY, LALAMOVE_UNIFIED_PROXY_URL, LOVABLE_API_KEY, MAPBOX_ACCESS_TOKEN, MAPBOX_SERVER_TOKEN, MAPBOX_TOKENS_API_TOKEN, MAPBOX_USERNAME, PROMO_EVENTOS_WEBHOOK_SECRETS, RESEND_API_KEY, SINGU_SUPABASE_SECRET_KEY, SINGU_SUPABASE_SERVICE_ROLE_KEY, SINGU_SUPABASE_URL, SLACK_WEBHOOK_URL, SMS_WEBHOOK_SECRET, SUPABASE_ANON_KEY, SUPABASE_PROJECT_REF, SUPABASE_SECRET_KEYS, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, VITE_SUPABASE_URL, ZAPP_CALLBACK_SECRET, ZAPP_CALLBACK_SECRET_PREVIOUS
 
 ## RBAC
 - hierarquia: viewer=1 < operator=2 < manager=3 < admin=4
@@ -312,9 +315,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 0
-- rpcs_sem_definicao: 3 — ex.: tarefas_api_atualizar, tarefas_api_listar, tarefas_processar_evento
+- rpcs_sem_definicao: 4 — ex.: add_job, tarefas_api_atualizar, tarefas_api_listar
 - componentes_orfaos: 0
-- componentes_com_nome_duplicado: 7 — ex.: Command, LiveIndicator, OrderCard
+- componentes_com_nome_duplicado: 10 — ex.: Command, ExtendedFAB, LiveIndicator
 - scripts_orfaos: 14 — ex.: scripts/check-migrations.mjs, scripts/fix_corrupted_imports.py, scripts/fix_logs.py
 - scripts_soltos_na_raiz: 10 — ex.: scripts/backup.sh, scripts/check-migrations.mjs, scripts/check-promo-tarefas.mjs
 - env_usadas_nao_declaradas: 4 — ex.: DEV, PROD, VITE_GOOGLE_MAPS_BROWSER_KEY
@@ -322,26 +325,26 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15426 nós · 34587 arestas · 1024 comunidades · grafo do commit `3f7dbafc`
-- comunidades maiores: cn (251), vitest (227), contract.ts (203), icones-lucide.tsx (198), button.tsx (194), @tanstack/react-query (176), 4. Componentes, hooks, libs e estado — **revisado** (131), badge.tsx (130), App.tsx (127), drivers.ts (125), send-notification/index.ts (120), lalamove-api/index.ts (115)
-- símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts), .from() (supabase/functions/zapp-callback/ledger.ts)
+- 16269 nós · 36119 arestas · 1107 comunidades · grafo do commit `3ccb7903`
+- comunidades maiores: cn (298), vitest (258), lucide-react (234), contract.ts (201), icones-lucide.tsx (198), @tanstack/react-query (175), ProtectedRoute (145), button.tsx (143), lalamove-api/index.ts (136), Button (136), types/index.ts (134), ref_node_url (134)
+- símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), formatCurrency() (src/lib/format.ts), jsonResponse() (supabase/functions/_shared/contract.ts), rotaPorPath() (src/routes/route-config.ts)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (182)
-- inventario/estado/rotas.json (37)
-- supabase/functions/lalamove-api/index.ts (22)
-- supabase/migrations-ledger.txt (17)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (160)
+- inventario/estado/rotas.json (34)
+- package-lock.json (20)
+- package.json (20)
+- supabase/migrations-ledger.txt (19)
+- supabase/functions/lalamove-api/index.ts (14)
 - src/components/layout/AppLayout.tsx (13)
+- src/components/layout/MobileBottomNav.tsx (13)
 - src/components/layout/Sidebar.tsx (13)
-- docs/ci/MATRIZ_EDGE_TABELA.md (12)
 - src/components/layout/Header.tsx (12)
-- src/components/layout/MobileBottomNav.tsx (12)
-- src/components/ui/smart-breadcrumbs.tsx (12)
-- package-lock.json (11)
-- package.json (11)
-- src/routes/route-config.ts (11)
-- src/App.tsx (10)
+- src/App.tsx (11)
+- src/components/ui/smart-breadcrumbs.tsx (11)
 - src/components/layout/MobileSidebar.tsx (10)
+- src/routes/route-config.ts (10)
+- supabase/functions/send-notification/index.ts (10)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -393,63 +396,63 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md` — Lalamove V2 — Análise Exaustiva e Plano de Integração Completo (709 linhas)
 - `docs/API_CONTRACTS.md` — 📑 Contratos de API — Webhooks & Edge Functions (293 linhas)
 - `docs/API_REFERENCE.md` — 📘 API Reference - Lalamove Guardian (906 linhas)
-- `docs/ARCHITECTURE.md` — 🏗️ Arquitetura - Lalamove Guardian (973 linhas)
+- `docs/ARCHITECTURE.md` — 🏗️ Arquitetura - Lalamove Guardian (957 linhas)
 - `docs/AUDITORIA_PRS_FECHADAS_2026-11.md` — Auditoria das PRs fechadas sem merge — 2026-11-21 (byte a byte) (67 linhas)
 - `docs/AUDITORIA_TECNICA_2026-09.md` — 🔬 Auditoria Técnica — Lalamove V2 (223 linhas)
 - `docs/BACKUP_E_RESTORE.md` — Backup e restore do banco (83 linhas)
 - `docs/CACHE_SYSTEM.md` — 📊 Sistema de Cache - Materialized Views (52 linhas)
 - `docs/CONTRIBUTING.md` — 🤝 Contributing - Lalamove Guardian (110 linhas)
-- `docs/CRON_JOBS.md` — ⏱️ Cron Jobs & Rotinas de Manutenção (180 linhas)
+- `docs/CRON_JOBS.md` — ⏱️ Cron Jobs & Rotinas de Manutenção (192 linhas)
 - `docs/DATA_DICTIONARY.md` — 📖 Dicionário de Dados — Lalamove Intelligence (100 linhas)
 - `docs/DEPLOYMENT.md` — 🚀 Deployment - Lalamove Guardian (153 linhas)
 - `docs/EDGE_DEPLOY_PIPELINE.md` — Pipeline de deploy das edge functions — 2026-11 (75 linhas)
-- `docs/FUNCIONALIDADES_E_FERRAMENTAS.md` — 📋 Levantamento Completo de Funcionalidades e Ferramentas (719 linhas)
+- `docs/FUNCIONALIDADES_E_FERRAMENTAS.md` — 📋 Levantamento Completo de Funcionalidades e Ferramentas (715 linhas)
 - `docs/GEO_CONTRACT.md` — Contrato de dados do motor geo (312 linhas)
 - `docs/GEO_PENDENCIAS.md` — O que ficou desligado ou para depois (47 linhas)
 - `docs/GEO_PROVIDERS.md` — Como adicionar um provedor de mapa (HERE, TomTom, …) (59 linhas)
 - `docs/GOOGLE_MAPS.md` — Google Maps na Lalamove V2 (157 linhas)
-- `docs/JOB_QUEUE_SYSTEM.md` — 📦 Sistema de Filas Assíncronas - Job Queue (545 linhas)
+- `docs/JOB_QUEUE_SYSTEM.md` — 📦 Sistema de Filas Assíncronas - Job Queue (495 linhas)
 - `docs/LALAMOVE_API_V3.md` — Lalamove API v3 — Documentação Técnica Completa (Brasil) (653 linhas)
 - `docs/LALAMOVE_FAILURE_SIMULATION.md` — Simulação exaustiva de cenários de falha — Lalamove (v3 + UAPI) (70 linhas)
 - `docs/LALAMOVE_MASTER_ANALYSIS.md` — 🔬 Lalamove — Análise Mestra e Roteiro de Evolução (480 linhas)
 - `docs/LALAMOVE_SCORECARD.md` — Scorecard de Conformidade Lalamove — 22 dimensões (45 linhas)
-- `docs/LEVANTAMENTO_COMPLETO_FUNCIONALIDADES.md` — 📋 Levantamento Completo e Exaustivo de Funcionalidades (912 linhas)
+- `docs/LEVANTAMENTO_COMPLETO_FUNCIONALIDADES.md` — 📋 Levantamento Completo e Exaustivo de Funcionalidades (909 linhas)
 - `docs/LGPD_MENSAGERIA.md` — LGPD na mensageria (etapa 142) (71 linhas)
 - `docs/LGPD_SISTEMA.md` — LGPD — inventário do sistema inteiro (item 101) (136 linhas)
 - `docs/LOGGING_AND_HEALTH.md` — 📊 Logging & Health Checks (342 linhas)
 - `docs/MAPBOX.md` — MAPBOX — Inventário e Referência (21/11/2026 · atualizado em 19/12/2026) (306 linhas)
-- `docs/MIGRATION_RECONCILIATION_2026-11.md` — Reconciliação ledger × schema × repo — 2026-11-21 (70 linhas)
+- `docs/MIGRATION_RECONCILIATION_2026-11.md` — Reconciliação ledger × schema × repo — 2026-11-21 (71 linhas)
 - `docs/PLANO_ESTADO_LALAMOVE_V2_2026-11-21.md` — Lalamove V2 — estado da sessão de 21/11/2026 (continuidade) (197 linhas)
-- `docs/QUEUE_SYSTEM.md` — 🔄 Sistema de Filas Assíncronas (612 linhas)
+- `docs/QUEUE_SYSTEM.md` — 🔄 Sistema de Filas Assíncronas (611 linhas)
 - `docs/RUNBOOK_GOOGLE_MAPS.md` — RUNBOOK — Google Maps Platform (operação) (136 linhas)
 - `docs/RUNBOOK_LALAMOVE.md` — Runbook — Integração Lalamove (v3 REST + UAPI) (215 linhas)
 - `docs/RUNBOOK_MAPBOX.md` — RUNBOOK — Mapbox (operação) (78 linhas)
-- `docs/SCREENING_SYSTEM.md` — 🔍 Sistema de Screening - Lalamove Guardian (717 linhas)
-- `docs/SECURITY.md` — ðŸ”’ Security - Lalamove Guardian (149 linhas)
+- `docs/SCREENING_SYSTEM.md` — 🔍 Sistema de Screening - Lalamove Guardian (719 linhas)
+- `docs/SECURITY.md` — ðŸ”’ Security - Lalamove Guardian (145 linhas)
 - `docs/TROUBLESHOOTING.md` — 🔧 Troubleshooting - Lalamove Guardian (178 linhas)
 - `docs/UX_QUERY_PARAMS.md` — Contrato de query params de tela (UX-145, UX-147, UX-148, UX-149, UX-151) (117 linhas)
 - `docs/WEBHOOK_HANDLER.md` — 📡 Webhook Handler - Lalamove Guardian (152 linhas)
 - `docs/audit_report.md` — 🏆 Relatório de Auditoria Enterprise - Lalamove Guardian (131 linhas)
 - `docs/revisao-seguranca-mensageria.md` — Revisão de segurança da mensageria (etapa 143) (75 linhas)
-- subpastas de docs/: docs/auditorias (23), docs/pendencias (22), docs/agentes (10), docs/planos (7), docs/adr (6), docs/qa (6), docs/auditoria-design (4), docs/ci (3), docs/backups (2), docs/contexto (2), docs/integracoes (2), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/planos (33), docs/auditorias (25), docs/pendencias (22), docs/agentes (10), docs/adr (6), docs/qa (6), docs/auditoria-design (4), docs/ci (3), docs/backups (2), docs/contexto (2), docs/integracoes (2), docs/resgate-bd-docker (1)
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
-- 2026-12-23 `3f7dbaf` fix(busca): resultados da busca rapida usam os links canonicos (#1710)
-- 2026-12-23 `b7069f8` feat(ux): esqueleto por rota, barra de progresso e teste do tentar de novo (itens 480, 481, 132, 133) (#1702)
-- 2026-12-23 `7583419` docs(design): publica auditoria de design e plano de 150 etapas (#1699)
-- 2026-12-23 `5364a57` chore(deps): bump es-toolkit from 1.47.1 to 1.54.0 (#1687)
-- 2026-12-22 `bcc425a` feat(n8n): tira o Bitrix24 dos fluxos Lalamove (F00-F04) (#1676)
-- 2026-12-22 `76a3fd5` docs(auditoria): retrato das 45 branches vivas e o que de fato nao foi incorporado (#1681)
-- 2026-12-22 `503b7c1` docs(cron): registra que a duplicata do job de passkey nao existe mais (#1689)
-- 2026-12-22 `d223d26` fix(build): remove copia duplicada do radix dialog no bundle (#1684)
-- 2026-12-22 `8dcf11a` chore(inventario): regenera retrato do sistema (35 edges, sem Bitrix) e sobe timeout da consulta (#1678)
-- 2026-12-22 `bf28c15` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1672)
-- 2026-12-22 `f85f357` chore(deps): bump i18next-browser-languagedetector from 8.2.0 to 8.3.1 (#1383)
-- 2026-12-22 `9df7c94` chore(deps): bump @radix-ui/react-dialog from 1.3.1 to 1.3.4 (#1382)
-- 2026-12-22 `7f81066` chore(deps-dev): bump @playwright/test from 1.56.0 to 1.66.0 (#1385)
-- 2026-12-22 `509ada2` chore(deps-dev): bump @testing-library/jest-dom from 6.9.1 to 8.0.0 (#1381)
-- 2026-12-22 `519a8ad` chore(deps): bump fuse.js from 7.4.2 to 7.5.0 (#1379)
+- 2026-12-26 `3ccb790` ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)
+- 2026-12-26 `4b6714e` fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)
+- 2026-12-26 `5a6e786` fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)
+- 2026-12-26 `1f42d1d` fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)
+- 2026-12-26 `a8ebe33` fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)
+- 2026-12-26 `aacf857` fix(a11y): busca de CEP avisa o erro e o endereco encontrado (#1783)
+- 2026-12-26 `74550f9` fix(a11y): caixas de selecao de pedido dizem qual pedido marcam (#1782)
+- 2026-12-26 `3b6ef5e` fix(a11y): interruptores de permissao dizem qual permissao ligam (#1781)
+- 2026-12-26 `0d64813` fix(a11y): preenchimento automatico e nome dos controles no acesso (#1780)
+- 2026-12-26 `5ac8c09` fix(a11y): previa do pedido acessivel por teclado (#1779)
+- 2026-12-26 `cb27fd3` fix(a11y): campo do codigo MFA ganha nome acessivel (#1778)
+- 2026-12-26 `2db6fc3` fix(a11y): Esc no autocomplete fecha a lista, nao o pedido inteiro (#1777)
+- 2026-12-26 `b479941` fix(a11y): atalho que aprova motorista so vale com foco na fila (#1776)
+- 2026-12-26 `c05ec45` docs(auditoria): relatorio de performance, SEO e responsividade (#1767)
+- 2026-12-26 `3ce4164` docs(auditoria): acessibilidade do front — 32 confirmados, 6 refutados (#1772)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -6,14 +6,16 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 343,
+ "migrations": 368,
  "seeds": [],
  "avisos": [
-  "22 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "25 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
-  "pg_trgm"
+  "pg_net",
+  "pg_trgm",
+  "supabase_vault"
  ],
  "enums": {
   "alert_severity": [
@@ -39,6 +41,8 @@
    "GEO_BUDGET_WARNING",
    "DRIVER_ASSIGNED",
    "DRIVER_NO_CONFIRMATION",
+   "NAVIGATION_REGRESSION",
+   "OPERATOR_ATTENTION",
    "DRIVER_OPT_OUT",
    "MESSAGING_BUDGET_WARNING",
    "MESSAGING_BUDGET_EXCEEDED",
@@ -127,7 +131,10 @@
   "cron_job_run_history",
   "driver_stats_cache",
   "drivers_safe_view",
+  "evento_fila_motivos",
   "evento_fila_saude",
+  "evento_rota_entrada",
+  "evento_rota_saude",
   "geo_usage_month",
   "job_queue_stats",
   "orders_operator_view",
@@ -137,7 +144,6 @@
  ],
  "funcoes": [
   "acknowledge_alert",
-  "add_job",
   "admin_assign_user_role",
   "admin_list_user_roles",
   "admin_revoke_user_role",
@@ -165,7 +171,9 @@
   "clear_login_attempts",
   "create_audit_log",
   "current_aal2",
+  "delivery_metrics_manager",
   "devolver_bitrix24_sync_travado",
+  "driver_incident_stats",
   "driver_stats_manager",
   "edge_secret",
   "email_has_account",
@@ -175,6 +183,12 @@
   "enqueue_lalamove_sync",
   "ensure_single_default_filter",
   "ensure_tracking_events_partition",
+  "entregar_webhook_status_job",
+  "evento_inbox_ao_receber",
+  "evento_inbox_processar",
+  "eventos_cron_valido",
+  "eventos_destino_ativar",
+  "eventos_destino_salvar",
   "eventos_finalizar",
   "eventos_publicar",
   "eventos_receber",
@@ -183,6 +197,8 @@
   "eventos_reprocessar_entrada",
   "eventos_republicar_sem_destino",
   "eventos_reservar_lote",
+  "eventos_rota_testar",
+  "eventos_segredo_destino",
   "exigir_papel_de_aprovacao",
   "geo_audit_config",
   "geo_budget_notify_if_needed",
@@ -214,6 +230,7 @@
   "guard_lalamove_order_status_transition",
   "has_permission",
   "has_role",
+  "hourly_metrics_manager",
   "increment_contract_usage",
   "invalidate_old_tokens",
   "invoke_edge",
@@ -227,6 +244,7 @@
   "lalamove_api_gravar_cotacao_ref",
   "lgpd_esquecer_telefone",
   "limpar_desafios_de_passkey_vencidos",
+  "limpar_eventos_de_navegacao_antigos",
   "limpar_web_vitals_antigas",
   "limpar_webhook_events_antigos",
   "listar_operadores_mensagem",
@@ -240,6 +258,15 @@
   "messaging_month_cost_cents",
   "monitor_queue_health",
   "monitor_stale_active_orders",
+  "navegacao_experimentos",
+  "navegacao_heatmap_cliques",
+  "navegacao_indice_experimento",
+  "navegacao_profundidade_largura",
+  "navegacao_regressao",
+  "navegacao_rotas_sem_visita",
+  "navegacao_tarefas_resumo",
+  "navegacao_visao_geral",
+  "navegacao_wizard_funil",
   "normalize_br_phone",
   "notification_messages_scrub_bodies",
   "notification_messages_touch",
@@ -261,6 +288,8 @@
   "refresh_all_caches",
   "refresh_cache_view",
   "refresh_geo_jobs",
+  "registrar_alerta_status_job",
+  "registrar_eventos_navegacao",
   "rejeitar_motorista_da_fila",
   "resolve_alerts_por_titulo",
   "resume_cron_job",
@@ -348,6 +377,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_evento_inbox_processar",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "evento_inbox",
+   "funcao": "evento_inbox_ao_receber"
+  },
+  {
    "nome": "update_feature_flags_updated_at",
    "quando": "before",
    "evento": "update",
@@ -390,6 +426,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "update_geo_price_list_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "geo_price_list",
+   "funcao": "update_updated_at_column"
+  },
+  {
    "nome": "trg_geo_settings_audit",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -404,11 +447,32 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "update_geo_usage_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "geo_usage",
+   "funcao": "update_updated_at_column"
+  },
+  {
    "nome": "update_ip_whitelist_updated_at",
    "quando": "before",
    "evento": "update",
    "tabela": "ip_whitelist",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_job_queue_alerta_status",
+   "quando": "after",
+   "evento": "update of status",
+   "tabela": "job_queue",
+   "funcao": "registrar_alerta_status_job"
+  },
+  {
+   "nome": "trg_job_queue_webhook_status",
+   "quando": "after",
+   "evento": "update of status",
+   "tabela": "job_queue",
+   "funcao": "entregar_webhook_status_job"
   },
   {
    "nome": "trigger_update_job_queue_updated_at",
@@ -467,6 +531,27 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "update_lalamove_uapi_sessions_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "lalamove_uapi_sessions",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "update_lalamove_uapi_snapshot_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "lalamove_uapi_snapshot",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "update_lalamove_webhook_config_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "lalamove_webhook_config",
+   "funcao": "update_updated_at_column"
+  },
+  {
    "nome": "update_map_settings_overrides_updated_at",
    "quando": "before",
    "evento": "update",
@@ -481,11 +566,39 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "update_message_templates_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "message_templates",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "update_messaging_settings_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "messaging_settings",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "update_messaging_usage_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "messaging_usage",
+   "funcao": "update_updated_at_column"
+  },
+  {
    "nome": "notification_messages_touch_trg",
    "quando": "before",
    "evento": "update",
    "tabela": "notification_messages",
    "funcao": "notification_messages_touch"
+  },
+  {
+   "nome": "update_notification_routes_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "notification_routes",
+   "funcao": "update_updated_at_column"
   },
   {
    "nome": "trg_invalidate_old_tokens",
@@ -617,7 +730,7 @@
   {
    "nome": "cleanup-webauthn-challenges-daily",
    "agenda": "40 3 * * *",
-   "migration": "20261217190001_agenda_limpeza_desafio_passkey.sql"
+   "migration": "20261217190002_agenda_limpeza_desafio_passkey_job_unico.sql"
   },
   {
    "nome": "cotacoes-vencidas",
@@ -682,6 +795,11 @@
    "migration": "20261217234500_agenda_limpeza_desafio_passkey.sql"
   },
   {
+   "nome": "navegacao-alerta-regressao",
+   "agenda": "0 11 * * 1",
+   "migration": "20261219121010_navegacao_alerta_regressao.sql"
+  },
+  {
    "nome": "notification_messages_scrub_bodies",
    "agenda": "25 4 * * *",
    "migration": "20261125120000_notification_ledger.sql"
@@ -731,6 +849,11 @@
    "nome": "singu-sync-espelho",
    "agenda": "5 * * * *",
    "migration": "20261216090000_cron_espelhos_singu_dp.sql"
+  },
+  {
+   "nome": "ui-navigation-retencao",
+   "agenda": "40 4 * * *",
+   "migration": "20261218191000_ui_navigation_events.sql"
   },
   {
    "nome": "web-vitals-retencao",
@@ -1656,7 +1779,7 @@
     "order_id->lalamove_orders"
    ],
    "criada_em": "20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
-   "usada_no_front": 9,
+   "usada_no_front": 10,
    "usada_em_edges": [
     "check-driver-alerts",
     "evaluate-driver",
@@ -2605,6 +2728,55 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "contratos_produzidos": {
+   "colunas": {
+    "chave_negocio": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "dono": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "versao": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261224190000_barramento_kit_eventos_0201.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "cron_job_logs": {
    "colunas": {
     "completed_at": {
@@ -2732,11 +2904,11 @@
    ],
    "fks": [],
    "criada_em": null,
-   "usada_no_front": 1,
+   "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": false
+   "nao_usada": true
   },
   "driver_approval_queue": {
    "colunas": {
@@ -3311,7 +3483,6 @@
    "criada_em": "20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
    "usada_no_front": 6,
    "usada_em_edges": [
-    "evaluate-driver",
     "zapp-callback"
    ],
    "triggers": [],
@@ -4114,6 +4285,79 @@
    ],
    "fks": [],
    "criada_em": "20261220013000_barramento_kit_eventos.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_evento_inbox_processar"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "evento_inbox_erros": {
+   "colunas": {
+    "erro": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": "evento_inbox"
+    },
+    "primeiro_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "resolvido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tentativas": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ultimo_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "evento_inbox_erros_abertos_idx",
+     "colunas": "ultimo_em desc",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "evento_id->evento_inbox"
+   ],
+   "criada_em": "20261224190000_barramento_kit_eventos_0201.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -5367,7 +5611,9 @@
    "usada_em_edges": [
     "geo-gateway"
    ],
-   "triggers": [],
+   "triggers": [
+    "update_geo_price_list_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -5512,7 +5758,9 @@
    "criada_em": "20261122130100_geo_foundation.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "update_geo_usage_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -5529,11 +5777,11 @@
    ],
    "fks": [],
    "criada_em": null,
-   "usada_no_front": 1,
+   "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": false
+   "nao_usada": true
   },
   "ip_whitelist": {
    "colunas": {
@@ -5668,6 +5916,20 @@
      "default": null,
      "ref": "auth"
     },
+    "dead_letter_reason": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "dead_lettered_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "dedup_key": {
      "tipo": "text",
      "nn": false,
@@ -5793,6 +6055,11 @@
      "unico": false
     },
     {
+     "nome": "idx_job_queue_dead_letter",
+     "colunas": "dead_lettered_at DESC",
+     "unico": false
+    },
+    {
      "nome": "idx_job_queue_failed",
      "colunas": "created_at DESC",
      "unico": false
@@ -5838,6 +6105,8 @@
     "send-notification"
    ],
    "triggers": [
+    "trg_job_queue_alerta_status",
+    "trg_job_queue_webhook_status",
     "trigger_update_job_queue_updated_at"
    ],
    "sem_rls": false,
@@ -6707,11 +6976,6 @@
     {
      "nome": "idx_orders_pickup_place_id",
      "colunas": "pickup_place_id",
-     "unico": false
-    },
-    {
-     "nome": "idx_orders_status",
-     "colunas": "status",
      "unico": false
     },
     {
@@ -7788,7 +8052,9 @@
     "lalamove-token-refresh",
     "lalamove-uapi"
    ],
-   "triggers": [],
+   "triggers": [
+    "update_lalamove_uapi_sessions_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -7873,7 +8139,9 @@
     "lalamove-token-refresh",
     "lalamove-uapi"
    ],
-   "triggers": [],
+   "triggers": [
+    "update_lalamove_uapi_snapshot_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -8142,7 +8410,9 @@
    "usada_em_edges": [
     "lalamove-api"
    ],
-   "triggers": [],
+   "triggers": [
+    "update_lalamove_webhook_config_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -8569,7 +8839,9 @@
    "usada_em_edges": [
     "messaging"
    ],
-   "triggers": [],
+   "triggers": [
+    "update_message_templates_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -8682,7 +8954,9 @@
    "usada_em_edges": [
     "messaging"
    ],
-   "triggers": [],
+   "triggers": [
+    "update_messaging_settings_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -8766,7 +9040,9 @@
    "usada_em_edges": [
     "messaging"
    ],
-   "triggers": [],
+   "triggers": [
+    "update_messaging_usage_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -9483,7 +9759,9 @@
    "usada_em_edges": [
     "messaging"
    ],
-   "triggers": [],
+   "triggers": [
+    "update_notification_routes_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -11456,6 +11734,129 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "ui_navigation_events": {
+   "colunas": {
+    "click_grid": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "duration_ms": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "event": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "from_path": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigserial",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "session_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "task_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "to_path": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": "auth.uid()",
+     "ref": null
+    },
+    "variante": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "via": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "viewport": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Navegacao: leitura para admin",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_ui_navigation_events_created",
+     "colunas": "created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_ui_navigation_events_event_created",
+     "colunas": "event, created_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261218191000_ui_navigation_events.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "user_devices": {
    "colunas": {
     "browser": {
@@ -12287,7 +12688,7 @@
   },
   {
    "nome": "add_job",
-   "definida": true,
+   "definida": false,
    "usada_em": 4
   },
   {
@@ -12337,6 +12738,16 @@
   },
   {
    "nome": "clear_login_attempts",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "delivery_metrics_manager",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "driver_incident_stats",
    "definida": true,
    "usada_em": 1
   },
@@ -12441,6 +12852,11 @@
    "usada_em": 1
   },
   {
+   "nome": "hourly_metrics_manager",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "increment_contract_usage",
    "definida": true,
    "usada_em": 1
@@ -12481,6 +12897,41 @@
    "usada_em": 2
   },
   {
+   "nome": "navegacao_experimentos",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "navegacao_heatmap_cliques",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "navegacao_profundidade_largura",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "navegacao_rotas_sem_visita",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "navegacao_tarefas_resumo",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "navegacao_visao_geral",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "navegacao_wizard_funil",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "record_blocked_attempt",
    "definida": true,
    "usada_em": 1
@@ -12497,6 +12948,11 @@
   },
   {
    "nome": "refresh_cache_view",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "registrar_eventos_navegacao",
    "definida": true,
    "usada_em": 1
   },

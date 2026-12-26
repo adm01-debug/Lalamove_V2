@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 115,
+ "total": 118,
  "por_camada": {
   "i18n": 1,
   "integrations": 23,
-  "lib": 72,
-  "services": 10,
+  "lib": 74,
+  "services": 11,
   "types": 4,
   "utils": 5
  },
@@ -89,7 +89,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 103,
+   "usado_por": 112,
    "usado_por_modulos": [
     "components/dashboard",
     "components/map",
@@ -142,7 +142,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 301,
+   "linhas": 303,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -151,7 +151,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 31,
+   "usado_por": 32,
    "usado_por_modulos": [
     "hooks",
     "integrations/supabase",
@@ -328,7 +328,7 @@
     "functions_t"
    ],
    "export_default": null,
-   "linhas": 552,
+   "linhas": 661,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -512,7 +512,7 @@
     "sistema_t"
    ],
    "export_default": null,
-   "linhas": 567,
+   "linhas": 615,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -758,7 +758,7 @@
     "components/orders",
     "lib"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -845,6 +845,39 @@
     "pages/ip-whitelist"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/experiment.ts",
+   "camada": "lib",
+   "exports": [
+    "AtribuicaoDeExperimento",
+    "EXPERIMENTO_FAB_MOBILE",
+    "EXPERIMENTO_ROTULO_VOLTAR",
+    "VARIANTES_FAB_MOBILE",
+    "VARIANTES_ROTULO_VOLTAR",
+    "atribuirExperimento",
+    "hashDaAtribuicao",
+    "rotuloDoBraco",
+    "viaComAtribuicao"
+   ],
+   "export_default": null,
+   "linhas": 68,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
+   "usado_por_modulos": [
+    "components/layout",
+    "components/ui",
+    "hooks"
+   ],
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -946,6 +979,31 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/flags.ts",
+   "camada": "lib",
+   "exports": [
+    "FLAG_NAV_AB",
+    "FLAG_NAV_V2",
+    "flagAtiva"
+   ],
+   "export_default": null,
+   "linhas": 28,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -2508,7 +2566,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 142,
+   "usado_por": 143,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -2853,6 +2911,52 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/navigationTelemetry.ts",
+   "camada": "services",
+   "exports": [
+    "AMOSTRA_DO_HEATMAP",
+    "EVENTOS_DE_NAVEGACAO",
+    "EventoDeNavegacao",
+    "EventoNavegacao",
+    "TAREFAS_CHAVE",
+    "TarefaChave",
+    "ViaDeNavegacao",
+    "amostraDoHeatmap",
+    "cancelarTarefa",
+    "celulaDaGrade",
+    "concluirTarefa",
+    "descarregar",
+    "idDaSessao",
+    "iniciarTarefa",
+    "instalarEnvioAoFechar",
+    "normalizarRota",
+    "telemetriaDeNavegacaoParaTeste",
+    "trackNavigation"
+   ],
+   "export_default": null,
+   "linhas": 287,
+   "tabelas": [],
+   "rpcs": [
+    "registrar_eventos_navegacao"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 9,
+   "usado_por_modulos": [
+    "components/layout",
+    "components/orders",
+    "components/ui",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 4,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/orders.ts",
    "camada": "services",
    "exports": [
@@ -3091,7 +3195,7 @@
     "services",
     "types"
    ],
-   "coberto_por_testes": 14,
+   "coberto_por_testes": 15,
    "orfao": false
   },
   {
@@ -3236,7 +3340,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 50,
+   "usado_por": 51,
    "usado_por_modulos": [
     "components",
     "components/map",

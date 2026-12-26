@@ -1,18 +1,20 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3f7dbafc91` · branch `main` · 2026-12-23 20:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ccb7903a8` · branch `main` · 2026-12-26 14:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
 
 | Termo | Significado / valores | Tamanho | Origem |
 |---|---|---|---|
+| `acesso_auditoria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `acesso_delegacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `acesso_papeis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `active_tracking` | Tracking em tempo real dos motoristas: velocidade, heading, ETA, deteccao de parada e desvio de rota. | 15 colunas | migration |
-| `alert_configurations` | Configuracoes de alertas por tipo/canal: templates, intervalo minimo, condicoes personalizadas. | 12 colunas | migration |
+| `alert_configurations` | Configuracoes de alertas por tipo/canal: templates, intervalo minimo, condicoes personalizadas. | 5 colunas | migration |
 | `alert_dedup` | Controle de deduplicacao de alertas para evitar envio duplicado no mesmo intervalo. | 6 colunas | migration |
-| `alerts` | Alertas do sistema (ROUTE_DEVIATION, DRIVER_STOPPED, LATE_DELIVERY etc) com severidade e status. | 11 colunas | migration |
+| `alerts` | Alertas do sistema (ROUTE_DEVIATION, DRIVER_STOPPED, LATE_DELIVERY etc) com severidade e status. | 12 colunas | migration |
 | `alerts_sent` | Historico de notificacoes enviadas por canal com status, retry e erro. | 10 colunas | migration |
 | `audit_log` | Registro de auditoria de ações | 10 colunas | migration |
 | `auth.users` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
@@ -25,6 +27,7 @@
 | `contacts` | Contatos cadastrados (empresas/parceiros) para integracao externa. | 10 colunas | migration |
 | `contract_version_usage` | Uso de versoes de contrato por periodo. | 8 colunas | migration |
 | `contract_version_usage_monthly` | Agregado mensal de uso de versoes de contrato. | 9 colunas | migration |
+| `contratos_produzidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `cron_job_logs` | Historico de execucoes dos cron jobs do sistema com duracao e resultado. | 9 colunas | migration |
 | `driver_approval_queue` | Fila de aprovacao de motoristas com score de risco, prioridade e status. | 4 colunas | migration |
 | `driver_evaluations` | Historico de avaliacoes de risco dos motoristas com fatores detalhados. | 19 colunas | migration |
@@ -35,6 +38,7 @@
 | `email_verifications` | Tokens de verificacao de email com expiracao. | 7 colunas | migration |
 | `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `evento_inbox_erros` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `ext_cargos` | Espelho de Departamento_Pessoal_V3.cargos. Fonte unica: DP. | 6 colunas | migration |
 | `ext_colaboradores` | Espelho de Departamento_Pessoal_V3.colaboradores. Fonte unica: DP. Sem cpf, salario ou dados bancarios (LGPD). | 15 colunas | migration |
@@ -49,9 +53,10 @@
 | `geo_budget` | Orcamento mensal por provedor; geo_budget_status() informa bloqueio/aviso. | 8 colunas | migration |
 | `geo_cache` | Cache de respostas de geocode/rota/static por hash de request (TTL por funcao). | 6 colunas | migration |
 | `geo_defaults` | Parametros globais de geofence/notificacao (raio, ETA, horario silencioso). | 6 colunas | migration |
-| `geo_price_list` | P-13: tabela de precos de referencia para geo-frete usada pelo motor de cotacao (geo_*). | 6 colunas | migration |
+| `geo_price_list` | Tabela de precos por provedor e SKU geo (colunas provider, sku, free_quota_month, unit_cost_per_1000). Usada pelo painel de custo de mapas e pelo orcamento geo. | 6 colunas | migration |
 | `geo_settings` | Provedor de mapas por funcao (google\|mapbox\|off) com fallback. Admin edita em /settings/maps. | 6 colunas | migration |
 | `geo_usage` | Uso diario de APIs de mapa por provedor/funcao/sku com custo estimado (USD). | 7 colunas | migration |
+| `http_post_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `ip_whitelist` | IPs autorizados com CIDR para acesso privilegiado. | 8 colunas | migration |
 | `job_queue` | Fila assincrona (webhook, notificacao, POD, sync). Recriada no baseline 2026-11 por drift: estava no ledger mas ausente na producao. | 11 colunas | migration |
 | `job_queue_processing_log` | Historico das rodadas do processador de fila (processados, sucesso, falha, duracao). | 8 colunas | migration |
@@ -89,7 +94,7 @@
 | `query_telemetry` | Telemetria de consultas (logica/duracao/erro) para auditoria. | 13 colunas | migration |
 | `rate_limit_logs` | Log de requisicoes por endpoint para monitoramento de rate limiting. | 11 colunas | migration |
 | `region_cache` | Cache por regiao para performance de consultas. | 4 colunas | migration |
-| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
+| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `report_presets` | Presets de relatorios salvos pelos usuarios. | 6 colunas | migration |
 | `risk_rules` | Regras configuráveis para cálculo de risk score. Campos aceitos pelo avaliador  | 8 colunas | migration |
 | `role_permissions` | Associacao entre roles e permissoes (RBAC). | 4 colunas | migration |
@@ -118,10 +123,12 @@
 | `tarefa_times_dp` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `tarefas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 50 colunas | migration |
 | `tracking_events` | Eventos de tracking particionados por mes (particionamento). | 10 colunas | migration |
+| `ui_navigation_events` | Eventos de navegacao do app (etapas 166/167). Escrita: RPC registrar_eventos_navegacao. Leitura: admin. | 13 colunas | migration |
 | `user_devices` | Dispositivos registrados dos usuarios para deteccao de novo login. | 14 colunas | migration |
 | `user_passkeys` | Chaves WebAuthn/passkeys registradas por usuario. | 11 colunas | migration |
 | `user_preferences` | Preferencias de UI por usuario (tema, idioma, densidade, acessibilidade). Espelho do localStorage. | 4 colunas | migration |
 | `user_roles` | Roles atribuidas a cada usuario (RBAC). | 5 colunas | migration |
+| `vault.decrypted_secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `web_vitals` | Web Vitals enviados pelo navegador em producao (edge web-vitals). Leitura: manager/admin. | 10 colunas | migration |
 | `webauthn_challenges` | Challenges WebAuthn para fluxo de autenticacao sem senha. | 7 colunas | migration |
 | `webhook_events` | Log completo de todos webhooks recebidos do Lalamove. | 9 colunas | migration |
@@ -188,6 +195,8 @@
 | `TestNotificationChannel` (TS) | whatsapp \| email \| slack \| n8n \| zapp_grupo \| zapp |  | `src/hooks/useTestNotification.ts` |
 | `PlataformaDeAtalho` (TS) | mac \| outros |  | `src/hooks/useVoltarComAtalho.ts` |
 | `AcaoDaFila` (TS) | aprovar \| rejeitar \| proximo \| anterior |  | `src/lib/atalhosFila.ts` |
+| `VARIANTES_ROTULO_VOLTAR` (TS) | 'icone', 'icone+texto' |  | `src/lib/experiment.ts` |
+| `VARIANTES_FAB_MOBILE` (TS) | 'com', 'sem' |  | `src/lib/experiment.ts` |
 | `NivelDeRisco` (TS) | BAIXO \| MEDIO \| ALTO \| CRITICO |  | `src/lib/indicadorDeRisco.ts` |
 | `OrderOperation` (TS) | edit \| cancel \| priorityFee \| changeDriver |  | `src/lib/lalamoveOrderEdit.ts` |
 | `CHANGE_DRIVER_REASONS` (TS) | 'DRIVER_UNRESPONSIVE', 'DRIVER_LATE', 'DRIVER_ASKED_CHANGE', 'DRIVER_RUDE', 'DRIVER_ASKED_FOR_MORE_MONEY', |  | `src/lib/lalamoveReasons.ts` |
@@ -207,6 +216,9 @@
 | `UrgencyLevel` (TS) | normal \| attention \| urgent \| critical |  | `src/lib/urgency.ts` |
 | `IDIOMAS_SUPORTADOS` (TS) | 'pt-BR', 'en', 'es' |  | `src/lib/userPreferences.ts` |
 | `QueueDecision` (TS) | APPROVED \| REJECTED |  | `src/services/drivers.ts` |
+| `ViaDeNavegacao` (TS) | menu \| breadcrumb \| back-button \| browser-back \| swipe \| shortcut \| deep-link \| fab \| search \| programatico \| desconhecida |  | `src/services/navigationTelemetry.ts` |
+| `EVENTOS_DE_NAVEGACAO` (TS) | 'route_change', 'back_click', 'fab_click', 'browser_back', 'overlay_open', 'overlay_close', 'wizard_step', 'wizard_abandon', 'guard_blocked', 'dead_end', 'rage_click', 'task_start', 'task_end', 'click_grid', |  | `src/services/navigationTelemetry.ts` |
+| `TAREFAS_CHAVE` (TS) | 'criar_pedido', 'aprovar_motorista', 'achar_pedido', 'responder_alerta', |  | `src/services/navigationTelemetry.ts` |
 | `RiskLevel` (TS) | LOW = 'LOW', MEDIUM = 'MEDIUM', HIGH = 'HIGH', CRITICAL = 'CRITICAL' |  | `src/types/driver.ts` |
 | `ProviderName` (TS) | google \| mapbox |  | `src/types/geo.ts` |
 | `GeoFunction` (TS) | tiles \| autocomplete \| geocode \| reverse \| route \| matrix \| static \| snap \| isochrone \| optimization \| tilequery |  | `src/types/geo.ts` |
@@ -302,6 +314,7 @@ _nenhum item encontrado_
 | status | valor `completed` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/timeline-item.tsx` |
 | status | valor `in_progress` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/timeline-item.tsx` |
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useDashboardStats.ts`<br>`compara:src/hooks/useLalamove.ts` |
+| status | valor `DLQ` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useJobQueue.ts` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/activeDeliveries.ts` |
 | status | valor `number` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/geo-gateway.ts` |
 | status | valor `PROCESSING` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/JobQueuePage.tsx` |
@@ -372,7 +385,6 @@ _nenhum item encontrado_
 | coluna | coluna `updated_at` usada no código não existe no schema de `user_roles` |  |
 | coluna | coluna `acknowledged_at` usada no código não existe no schema de `alerts` |  |
 | coluna | coluna `is_dismissed` usada no código não existe no schema de `alerts` |  |
-| coluna | coluna `is_read` usada no código não existe no schema de `alerts` |  |
 | coluna | coluna `change_reason` usada no código não existe no schema de `lalamove_status_history` |  |
 | coluna | coluna `changed_by` usada no código não existe no schema de `lalamove_status_history` |  |
 | coluna | coluna `completed_at` usada no código não existe no schema de `lalamove_stops` |  |
@@ -387,6 +399,8 @@ _nenhum item encontrado_
 | coluna | coluna `speed` usada no código não existe no schema de `active_tracking` |  |
 | coluna | coluna `tracking_ended_at` usada no código não existe no schema de `active_tracking` |  |
 | coluna | coluna `conditions` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `config` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `created_at` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `created_by` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `email_addresses` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `escalation_after_seconds` usada no código não existe no schema de `alert_configurations` |  |
@@ -396,13 +410,16 @@ _nenhum item encontrado_
 | coluna | coluna `fallback_channel` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `message_template` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `min_interval_seconds` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `n8n_webhook_url` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `name` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `notify_n8n_webhook` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `notify_slack` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `notify_sms` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `notify_whatsapp` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `notify_zapp_message` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `recipients` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `slack_channels` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `sms_numbers` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `updated_at` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `whatsapp_numbers` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `zapp_group_jids` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `zapp_recipients` usada no código não existe no schema de `alert_configurations` |  |
@@ -422,6 +439,8 @@ _nenhum item encontrado_
 | coluna | coluna `resolved_at` usada no código não existe no schema de `driver_incidents` |  |
 | coluna | coluna `completed_at` usada no código não existe no schema de `job_queue` |  |
 | coluna | coluna `created_by` usada no código não existe no schema de `job_queue` |  |
+| coluna | coluna `dead_letter_reason` usada no código não existe no schema de `job_queue` |  |
+| coluna | coluna `dead_lettered_at` usada no código não existe no schema de `job_queue` |  |
 | coluna | coluna `dedup_key` usada no código não existe no schema de `job_queue` |  |
 | coluna | coluna `error_stack` usada no código não existe no schema de `job_queue` |  |
 | coluna | coluna `next_retry_at` usada no código não existe no schema de `job_queue` |  |
@@ -430,9 +449,7 @@ _nenhum item encontrado_
 | coluna | coluna `updated_at` usada no código não existe no schema de `job_queue` |  |
 | coluna | coluna `driver_id` usada no código não existe no schema de `driver_locations` |  |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
-| tabela | tabela `delivery_metrics_cache` usada no código não existe nas migrations/types do repo | `src/hooks/useCachedStats.ts` |
 | tabela | tabela `fantasma` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
-| tabela | tabela `hourly_metrics_cache` usada no código não existe nas migrations/types do repo | `src/hooks/useCachedStats.ts` |
 | tabela | tabela `ignorada` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
 | tabela | tabela `information_schema.tables` usada no código não existe nas migrations/types do repo | `scripts/legacy/list-tables.ts` |
 | tabela | tabela `orders` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
@@ -491,7 +508,7 @@ _nenhum item encontrado_
 - `lalamove_status_history.old_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `driver_approval_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `active_tracking.tracking_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `alerts_sent.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `alerts_sent.status` tem valores ['failed', 'pending', 'sent'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `job_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `password_reset_requests.status` tem valores ['approved', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `lalamove_stop_proofs.pod_status` tem valores ['NOT_REQUIRED', 'delivered', 'failed', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
@@ -512,7 +529,7 @@ _nenhum item encontrado_
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 30/118 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `acesso_usuario`, `tarefa_feriados`, `tarefa_quadros`, `tarefa_colunas`, `tarefa_motivos_cancelamento`, `regras_tarefa`, `tarefas` …
+- 36/125 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

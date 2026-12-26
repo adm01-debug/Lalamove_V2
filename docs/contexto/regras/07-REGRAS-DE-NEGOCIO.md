@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3f7dbafc91` · branch `main` · 2026-12-23 20:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ccb7903a8` · branch `main` · 2026-12-26 14:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -129,9 +129,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `tracking_events_y2026m06` | Allow authenticated users to view tracking | SELECT | public | permissive | `auth.role() = 'authenticated'` |  |
 | `contract_version_usage` | admins read contract usage | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `contract_version_usage_monthly` | Admins can view monthly contract usage | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
-| `user_roles` | MFA admins can insert roles | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') AND public.is_aal2()` |
-| `user_roles` | MFA admins can update roles | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND public.is_aal2()` | `public.has_role(auth.uid(), 'admin') AND public.is_aal2()` |
-| `user_roles` | MFA admins can delete roles | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND public.is_aal2()` |  |
 | `bitrix24_sync` | Authorized roles can view sync data | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `webhook_events` | Authorized roles can view webhook events | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'viewer')` |  |
 | `user_passkeys` | Users can insert own passkeys | INSERT | authenticated | permissive |  | `auth.uid() = user_id` |
@@ -193,9 +190,13 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `ext_departamentos` | Departamentos externos: leitura autenticada | SELECT | authenticated | permissive | `true` |  |
 | `lalamove_quotations` | lalamove_quotations_select | SELECT | authenticated | permissive | `created_by = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin') OR public.has_role((SELECT auth.uid()), 'manager')` |  |
 | `lalamove_uapi_write_queue` | Operational roles can view uapi write queue | SELECT | public | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') OR public.has_role(auth.uid(), 'viewer')` |  |
+| `ui_navigation_events` | Navegacao: leitura para admin | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `user_preferences` | user_preferences do proprio usuario | ALL | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
 | `web_vitals` | Web vitals: leitura para gestao | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `lalamove_cotacao_ref` | lalamove_cotacao_ref_leitura_autenticada | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'viewer')` |  |
+| `user_roles` | MFA admins can insert roles | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') and public.current_aal2()` |
+| `user_roles` | MFA admins can update roles | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') and public.current_aal2()` | `public.has_role(auth.uid(), 'admin') and public.current_aal2()` |
+| `user_roles` | MFA admins can delete roles | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') and public.current_aal2()` |  |
 | `cache_refresh_log` | Admins e managers leem cache refresh log | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role)` |  |
 | `ip_whitelist` | Admins can manage IP whitelist | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |
 | `ip_whitelist` | Admins can delete whitelist | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |  |
@@ -213,9 +214,13 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | Admins can update permissions | UPDATE | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
 | `permissions` | Admins can delete permissions | DELETE | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |  |
 | `messaging_settings` | admin edita configuracao de mensageria | ALL | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
-| `acesso_usuario` | acesso_usuario_ler_proprio | SELECT | authenticated | permissive | `auth_user_id = auth.uid()` |  |
+| `acesso_usuario` | acesso_usuario_ler_proprio | SELECT | authenticated | permissive | `user_id = auth.uid() or auth_user_id = auth.uid()` |  |
+| `acesso_usuario` | acesso_usuario_ler_time | SELECT | authenticated | permissive | `time_id is not null and time_id = (select x.time_id from public.acesso_usuario x where x.user_id = auth.uid() or x.auth_user_id = auth.uid() limit 1)` |  |
+| `acesso_usuario` | acesso_usuario_atualizar_proprio | UPDATE | authenticated | permissive | `user_id = auth.uid() or auth_user_id = auth.uid()` | `user_id = auth.uid() or auth_user_id = auth.uid()` |
+| `acesso_papeis` | acesso_papeis_ler_proprio | SELECT | authenticated | permissive | `colaborador_id = public.acesso_meu_colaborador_id()` |  |
+| `acesso_delegacao` | acesso_delegacao_ler_minhas | SELECT | authenticated | permissive | `para_colaborador = public.acesso_meu_colaborador_id() or de_colaborador = public.acesso_meu_colaborador_id()` |  |
+| `acesso_auditoria` | acesso_auditoria_sem_app | SELECT | authenticated | permissive | `false` |  |
 | `tarefa_feriados` | tarefa_feriados_ler | SELECT | authenticated | permissive | `removido_em is null` |  |
-| `acesso_papeis` | acesso_papeis_ler_proprio | SELECT | authenticated | permissive | `colaborador_id = public.tarefas_meu_colaborador_id()` |  |
 | `tarefa_times_dp` | tarefa_times_dp_ler | SELECT | authenticated | permissive | `public.tarefas_meu_colaborador_id() is not null` |  |
 | `tarefa_config` | tarefa_config_ler | SELECT | authenticated | permissive | `public.tarefas_meu_colaborador_id() is not null` |  |
 | `tarefa_quadros` | tarefa_quadros_ler | SELECT | authenticated | permissive | `public.tarefas_pode_ver_quadro(id)` |  |
@@ -311,6 +316,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `drivers` | `updated_at` | default now() |
 | `drivers` | `failed_deliveries` | default 0 |
 | `drivers` | `whatsapp_status` | default 'unknown' |
+| `drivers` | `(tabela)` | constraint drivers_risk_level_valid CHECK (risk_level IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')) NOT VALID |
 | `lalamove_orders` | `id` | PK; default gen_random_uuid() |
 | `lalamove_orders` | `lalamove_id` | obrigatório; único |
 | `lalamove_orders` | `status` | default 'PENDING' |
@@ -358,6 +364,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `alerts` | `order_id` | FK → lalamove_orders.id ON DELETE SET NULL |
 | `alerts` | `metadata` | default '{}' |
 | `alerts` | `created_at` | default now() |
+| `alerts` | `is_read` | default false |
 | `alerts_sent` | `id` | PK; default gen_random_uuid() |
 | `alerts_sent` | `alert_id` | obrigatório; FK → alerts.id ON DELETE CASCADE |
 | `alerts_sent` | `channel` | obrigatório |
@@ -365,23 +372,13 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `alerts_sent` | `status` | default 'pending' |
 | `alerts_sent` | `metadata` | default '{}' |
 | `alerts_sent` | `created_at` | default now() |
+| `alerts_sent` | `(tabela)` | constraint alerts_sent_status_valid CHECK (status IN ('pending', 'sent', 'failed')) NOT VALID |
+| `alerts_sent` | `(tabela)` | constraint alerts_sent_channel_valid CHECK ( split_part(channel, ':', 1) IN ( 'whatsapp', 'email', 'slack', 'sms', 'zapp_grupo', 'zapp_message', 'n8n', 'bitrix24', 'none' ) ) NOT VALID |
 | `alert_configurations` | `id` | PK; default gen_random_uuid() |
 | `alert_configurations` | `alert_type` | obrigatório |
 | `alert_configurations` | `channel` | obrigatório |
 | `alert_configurations` | `is_enabled` | default true |
-| `alert_configurations` | `recipients` | default '{}' |
-| `alert_configurations` | `config` | default '{}' |
-| `alert_configurations` | `created_at` | default now() |
-| `alert_configurations` | `updated_at` | default now() |
-| `alert_configurations` | `dedup_window_seconds` | default 300 |
-| `alert_configurations` | `notify_zapp_message` | default FALSE |
-| `alert_configurations` | `notify_zapp_group` | default false |
-| `alert_configurations` | `(tabela)` | UNIQUE(alert_type, channel) |
-| `alert_configurations` | `(tabela)` | constraint alert_configurations_min_interval_non_negative CHECK (min_interval_seconds IS NULL OR min_interval_seconds >= 0) |
-| `alert_configurations` | `(tabela)` | constraint alert_configurations_dedup_window_non_negative CHECK (dedup_window_seconds >= 0) |
-| `alert_configurations` | `(tabela)` | constraint alert_configurations_escalation_after_positive CHECK (escalation_after_seconds > 0) |
-| `alert_configurations` | `(tabela)` | constraint alert_configurations_fallback_channel_valid CHECK (fallback_channel IS NULL OR fallback_channel IN ('whatsapp','email','slack','sms','n8n')) |
-| `alert_configurations` | `(tabela)` | constraint alert_configurations_zapp_group_jids_formato CHECK (public.zapp_group_jids_valid(zapp_group_jids)) |
+| `alert_configurations` | `(tabela)` | UNIQUE (alert_type, channel) |
 | `webhook_events` | `id` | PK; default gen_random_uuid() |
 | `webhook_events` | `event_type` | obrigatório |
 | `webhook_events` | `raw_payload` | obrigatório |
@@ -420,6 +417,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `driver_evaluations` | `created_at` | default now() |
 | `driver_evaluations` | `(tabela)` | constraint driver_evaluations_risk_score_range CHECK (risk_score >= 0 AND risk_score <= 100), ADD CONSTRAINT driver_evaluations_failure_rate_range CHECK (failure_rate IS NULL OR (failure_rate >= 0 AND failure_rate <= 1)), ADD CONSTRAINT driver_evaluations_total_deliveries_non_negative CHECK (total_d … |
 | `driver_evaluations` | `(tabela)` | constraint driver_evaluations_failure_rate_range CHECK (failure_rate IS NULL OR (failure_rate >= 0 AND failure_rate <= 100)) |
+| `driver_evaluations` | `(tabela)` | constraint driver_evaluations_risk_level_valid CHECK (risk_level IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')) NOT VALID |
 | `system_logs` | `id` | PK; default gen_random_uuid() |
 | `system_logs` | `level` | obrigatório; CHECK level IN ('debug', 'info', 'warn', 'error', 'critical') |
 | `system_logs` | `source` | obrigatório |
@@ -574,6 +572,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `runtime_error_logs` | `metadata` | default '{}'::jsonb |
 | `runtime_error_logs` | `resolved` | default false |
 | `runtime_error_logs` | `created_at` | default now() |
+| `runtime_error_logs` | `(tabela)` | constraint runtime_error_logs_severity_valid CHECK (severity IN ('warning', 'error', 'critical')) NOT VALID |
 | `lalamove_uapi_sessions` | `id` | PK; default gen_random_uuid() |
 | `lalamove_uapi_sessions` | `access_token` | obrigatório |
 | `lalamove_uapi_sessions` | `refresh_token` | obrigatório |
@@ -589,7 +588,13 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `query_telemetry` | `operation` | default 'select' |
 | `query_telemetry` | `duration_ms` | default 0 |
 | `query_telemetry` | `severity` | default 'normal' |
-| … +525 linhas — lista completa em `context.json` | | |
+| `query_telemetry` | `created_at` | default now() |
+| `query_telemetry` | `(tabela)` | constraint query_telemetry_severity_valid CHECK (severity IN ('normal', 'slow', 'very_slow', 'error')) NOT VALID |
+| `feature_flags` | `id` | PK; default gen_random_uuid() |
+| `feature_flags` | `name` | obrigatório; único |
+| `feature_flags` | `is_enabled` | default false |
+| `feature_flags` | `rules` | default '{}'::jsonb |
+| … +555 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -629,11 +634,21 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_close_tracking_on_order_end | AFTER INSERT OR UPDATE OF STATUS | `lalamove_orders` | `trg_close_tracking_on_order_end` |  |
 | notification_messages_touch_trg | BEFORE UPDATE | `notification_messages` | `notification_messages_touch` |  |
 | trg_user_preferences_updated_at | BEFORE UPDATE | `user_preferences` | `touch_user_preferences_updated_at` |  |
+| update_geo_price_list_updated_at | BEFORE UPDATE | `geo_price_list` | `update_updated_at_column` |  |
+| update_geo_usage_updated_at | BEFORE UPDATE | `geo_usage` | `update_updated_at_column` |  |
+| update_lalamove_uapi_sessions_updated_at | BEFORE UPDATE | `lalamove_uapi_sessions` | `update_updated_at_column` |  |
+| update_lalamove_uapi_snapshot_updated_at | BEFORE UPDATE | `lalamove_uapi_snapshot` | `update_updated_at_column` |  |
+| update_lalamove_webhook_config_updated_at | BEFORE UPDATE | `lalamove_webhook_config` | `update_updated_at_column` |  |
+| update_message_templates_updated_at | BEFORE UPDATE | `message_templates` | `update_updated_at_column` |  |
+| update_messaging_settings_updated_at | BEFORE UPDATE | `messaging_settings` | `update_updated_at_column` |  |
+| update_messaging_usage_updated_at | BEFORE UPDATE | `messaging_usage` | `update_updated_at_column` |  |
+| update_notification_routes_updated_at | BEFORE UPDATE | `notification_routes` | `update_updated_at_column` |  |
 | trg_guard_order_status_transition | BEFORE UPDATE OF STATUS | `lalamove_orders` | `guard_lalamove_order_status_transition` |  |
 | update_geo_blocks_updated_at | BEFORE UPDATE | `geo_blocks` | `update_updated_at_column` |  |
 | trg_prazo_do_pedido_bi | BEFORE INSERT | `lalamove_orders` | `prazo_do_pedido_antes_de_gravar` |  |
 | trg_prazo_do_pedido_bu | BEFORE UPDATE | `lalamove_orders` | `prazo_do_pedido_antes_de_gravar` |  |
 | trg_auditar_decisao_da_fila | AFTER UPDATE OF STATUS | `driver_approval_queue` | `auditar_decisao_da_fila` |  |
+| trg_evento_inbox_processar | AFTER INSERT | `evento_inbox` | `evento_inbox_ao_receber` |  |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
 | tarefas_conferir_checklist | BEFORE UPDATE | `tarefas` | `tarefas_conferir_checklist` |  |
@@ -643,6 +658,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | tarefas_robo_guardar_versao | AFTER INSERT OR UPDATE | `tarefa_robos` | `tarefas_robo_guardar_versao` |  |
 | tarefas_robos_disparar | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_robos_disparar` |  |
 | tarefas_robos_disparar_comentario | AFTER INSERT | `tarefa_comentarios` | `tarefas_robos_disparar_comentario` |  |
+| trg_job_queue_webhook_status | AFTER UPDATE OF STATUS | `job_queue` | `entregar_webhook_status_job` | `NEW.status IN ('COMPLETED', 'FAILED') AND OLD.status IS DISTINCT FROM NEW.status` |
+| trg_job_queue_alerta_status | AFTER UPDATE OF STATUS | `job_queue` | `registrar_alerta_status_job` | `NEW.status = 'FAILED' AND OLD.status IS DISTINCT FROM NEW.status` |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -663,8 +680,18 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_http_cron_health` | Acesso negado: requer papel de administrador | `supabase/migrations/20261204130000_http_cron_health.sql` |
 | `get_http_cron_health` | Janela invalida: use um intervalo positivo | `supabase/migrations/20261204130000_http_cron_health.sql` |
 | `get_http_cron_health` | Janela maxima de 6 horas: o pg_net purga net._http_response antes disso | `supabase/migrations/20261204130000_http_cron_health.sql` |
+| `registrar_eventos_navegacao` | sem sessao para registrar navegacao | `supabase/migrations/20261218191000_ui_navigation_events.sql` |
+| `registrar_eventos_navegacao` | payload de navegacao deve ser uma lista | `supabase/migrations/20261218191000_ui_navigation_events.sql` |
+| `registrar_eventos_navegacao` | no maximo 50 eventos por chamada | `supabase/migrations/20261218191000_ui_navigation_events.sql` |
+| `navegacao_wizard_funil` | sem permissao para ler o funil do wizard | `supabase/migrations/20261218191000_ui_navigation_events.sql` |
+| `navegacao_heatmap_cliques` | sem permissao para ler o heatmap de cliques | `supabase/migrations/20261218191000_ui_navigation_events.sql` |
+| `navegacao_experimentos` | sem permissao para ler os experimentos de navegacao | `supabase/migrations/20261218191000_ui_navigation_events.sql` |
+| `navegacao_profundidade_largura` | sem permissao para ler a profundidade da navegacao | `supabase/migrations/20261218191000_ui_navigation_events.sql` |
+| `navegacao_rotas_sem_visita` | sem permissao para ler as rotas sem visita | `supabase/migrations/20261218191000_ui_navigation_events.sql` |
+| `navegacao_tarefas_resumo` | sem permissao para ler as tarefas de navegacao | `supabase/migrations/20261218191000_ui_navigation_events.sql` |
 | `upsert_runtime_error` | upsert_runtime_error: sem sessao | `supabase/migrations/20261219091000_runtime_error_upsert_rpc.sql` |
 | `web_vitals_resumo` | sem permissao para ler as web vitals | `supabase/migrations/20261219093000_web_vitals.sql` |
+| `navegacao_visao_geral` | sem permissao para ler a navegacao | `supabase/migrations/20261219121010_navegacao_alerta_regressao.sql` |
 | `lgpd_esquecer_telefone` | telefone invalido: informe DDD + numero | `supabase/migrations/20261222091000_lgpd_esquecer_telefone.sql` |
 | `lalamove_api_gravar_cotacao_ref` | p_quotation_id obrigatorio | `supabase/migrations/20261222121500_lalamove_cotacao_ref.sql` |
 | `guard_lalamove_order_status_transition` | pedido % ja esta em estado final (%): transicao para % bloqueada | `supabase/migrations/20261231190000_recupera_migrations_orfas.sql` |
@@ -680,10 +707,23 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `pedir_desafio_de_passkey` | challenge invalido | `supabase/migrations/20270109110000_limite_de_desafio_de_passkey.sql` |
 | `admin_assign_user_role` | gestao de papeis exige admin com MFA validada (aal2) | `supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql` |
 | `admin_assign_user_role` | usuario nao encontrado: informe uuid ou e-mail cadastrado | `supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql` |
+| `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
+| `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
+| `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `eventos_publicar` | chave_negocio_obrigatoria: % | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `eventos_publicar` | versao_invalida: % v% | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `eventos_reenviar_janela` | janela_invalida | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `eventos_republicar_sem_destino` | limite_invalido | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_destino_salvar` | nome_obrigatorio | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_destino_salvar` | url_invalida: % (https ou localhost/127.0.0.1) | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_destino_salvar` | tipos_obrigatorios | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_destino_salvar` | tipo_invalido: % | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_destino_salvar` | segredo_env_invalido: % | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_destino_salvar` | max_tentativas_invalido: % | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_destino_ativar` | parametro_invalido | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_destino_ativar` | destino_inexistente: % | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_rota_testar` | origem_obrigatoria | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_rota_testar` | destino_inexistente: % | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `tarefas_prazo_horas_uteis` | prazo_horas_uteis_longe_demais: % horas | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_horas_uteis_entre` | horas_uteis_entre_longe_demais: % a % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_proximo_dia_util` | sem_dia_util_em_10_anos: % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
@@ -739,7 +779,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `lalamove_status_history` | `old_status` | **livre (sem enum/CHECK)** |  |
 | `driver_approval_queue` | `status` | **livre (sem enum/CHECK)** | `PENDING` |
 | `active_tracking` | `tracking_status` | **livre (sem enum/CHECK)** | `ACTIVE` |
-| `alerts_sent` | `status` | **livre (sem enum/CHECK)** | `pending` |
+| `alerts_sent` | `status` | `failed`, `pending`, `sent` | `pending` |
 | `job_queue` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `password_reset_requests` | `status` | `approved`, `pending`, `rejected` | `pending` |
 | `lalamove_stop_proofs` | `pod_status` | `NOT_REQUIRED`, `delivered`, `failed`, `pending` |  |
@@ -793,6 +833,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `MISSING_POD` | escreve, filtra | `supabase/functions/check-driver-alerts/index.ts`<br>`supabase/functions/zapp-callback/inbound-exec.ts` |
 | `type` | `MOTORCYCLE` | compara | `src/components/map/MapLegend.tsx` |
 | `type` | `Moto` | compara | `src/pages/reports/ReportDistributionTab.tsx` |
+| `type` | `NAVIGATION_REGRESSION` | filtra | `src/hooks/useNavegacaoRegressoes.ts` |
 | `type` | `OPERATOR_ATTENTION` | escreve | `supabase/functions/zapp-callback/inbound-exec.ts` |
 | `type` | `ORDER_CANCELLED` | escreve | `supabase/functions/lalamove-api/index.ts` |
 | `type` | `Point` | compara, escreve | `src/components/map/GeoHeatmap.tsx`<br>`src/components/map/OrderTrackingMap.tsx`<br>`src/components/orders/AddressAutocomplete.tsx`<br>`src/hooks/mapbox/helpers.ts` |
@@ -864,7 +905,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `silent` | escreve | `src/hooks/useSoundSettings.ts` |
 | `type` | `sla_breach` | escreve | `src/hooks/usePredictiveAnalysis.ts` |
 | `type` | `slack` | compara | `supabase/functions/job-worker/index.ts` |
-| `type` | `spring` | escreve | `src/components/ui/dataRefreshIndicator/FloatingVariant.tsx`<br>`src/components/ui/micro-interactions.tsx`<br>`src/components/ui/motion-variants.ts`<br>`src/components/ui/motion.tsx`<br>`src/components/ui/sparkline.tsx`<br>… +14 |
+| `type` | `spring` | escreve | `src/components/ui/dataRefreshIndicator/FloatingVariant.tsx`<br>`src/components/ui/fab-variants.tsx`<br>`src/components/ui/micro-interactions.tsx`<br>`src/components/ui/motion-variants.ts`<br>`src/components/ui/motion.tsx`<br>… +15 |
 | `type` | `string` | compara, escreve | `supabase/functions/_shared/describe.ts`<br>`supabase/functions/job-worker/index.ts` |
 | `type` | `symbol` | escreve | `src/components/map/GeoHeatmap.tsx` |
 | `type` | `test` | escreve | `src/hooks/usePushNotifications.ts` |
@@ -892,11 +933,12 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `COMPLETED` | compara, filtra | `src/components/dashboard/ordersTable/config.ts`<br>`src/hooks/useAnalyticsData.ts`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/useDeliveryHeatmapData.ts`<br>… +6 |
 | `status` | `CONSUMED` | escreve | `supabase/functions/lalamove-api/index.ts` |
 | `status` | `DELIVERING` | compara | `src/lib/lalamoveOrderEdit.ts` |
+| `status` | `DLQ` | compara | `src/hooks/useJobQueue.ts` |
 | `status` | `DRIVER_CHANGED` | escreve | `supabase/functions/lalamove-api/index.ts` |
 | `status` | `Disponível` | compara | `src/components/ui/hover-preview.tsx` |
 | `status` | `EXPIRED` | escreve | `supabase/functions/lalamove-api/index.ts` |
 | `status` | `Entregue` | compara | `src/components/ui/hover-preview.tsx` |
-| `status` | `FAILED` | compara | `src/hooks/useJobQueue.ts`<br>`src/pages/JobQueuePage.tsx` |
+| `status` | `FAILED` | compara, filtra | `src/hooks/useJobQueue.ts`<br>`src/pages/JobQueuePage.tsx` |
 | `status` | `OK` | compara | `supabase/functions/geo-gateway/providers/google.ts` |
 | `status` | `ON_GOING` | compara, escreve, filtra | `src/components/dashboard/ordersTable/OrderCard.tsx`<br>`src/components/dashboard/ordersTable/OrdersTableDesktop.tsx`<br>`src/components/dashboard/ordersTable/config.ts`<br>`src/components/orders/orderDetail/GuardianIntelligenceSection.tsx`<br>`src/hooks/useDashboardStats.ts`<br>… +5 |
 | `status` | `OPEN` | compara | `src/pages/IncidentsPage.tsx` |
@@ -1084,6 +1126,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | TestNotificationChannel | whatsapp \| email \| slack \| n8n \| zapp_grupo \| zapp | `src/hooks/useTestNotification.ts` |
 | PlataformaDeAtalho | mac \| outros | `src/hooks/useVoltarComAtalho.ts` |
 | AcaoDaFila | aprovar \| rejeitar \| proximo \| anterior | `src/lib/atalhosFila.ts` |
+| VARIANTES_ROTULO_VOLTAR | 'icone', 'icone+texto' | `src/lib/experiment.ts` |
+| VARIANTES_FAB_MOBILE | 'com', 'sem' | `src/lib/experiment.ts` |
 | NivelDeRisco | BAIXO \| MEDIO \| ALTO \| CRITICO | `src/lib/indicadorDeRisco.ts` |
 | OrderOperation | edit \| cancel \| priorityFee \| changeDriver | `src/lib/lalamoveOrderEdit.ts` |
 | CHANGE_DRIVER_REASONS | 'DRIVER_UNRESPONSIVE', 'DRIVER_LATE', 'DRIVER_ASKED_CHANGE', 'DRIVER_RUDE', 'DRIVER_ASKED_FOR_MORE_MONEY', | `src/lib/lalamoveReasons.ts` |
@@ -1103,6 +1147,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | UrgencyLevel | normal \| attention \| urgent \| critical | `src/lib/urgency.ts` |
 | IDIOMAS_SUPORTADOS | 'pt-BR', 'en', 'es' | `src/lib/userPreferences.ts` |
 | QueueDecision | APPROVED \| REJECTED | `src/services/drivers.ts` |
+| ViaDeNavegacao | menu \| breadcrumb \| back-button \| browser-back \| swipe \| shortcut \| deep-link \| fab \| search \| programatico \| desconhecida | `src/services/navigationTelemetry.ts` |
+| EVENTOS_DE_NAVEGACAO | 'route_change', 'back_click', 'fab_click', 'browser_back', 'overlay_open', 'overlay_close', 'wizard_step', 'wizard_abandon', 'guard_blocked', 'dead_end', 'rage_click', 'task_start', 'task_end', 'click_grid', | `src/services/navigationTelemetry.ts` |
+| TAREFAS_CHAVE | 'criar_pedido', 'aprovar_motorista', 'achar_pedido', 'responder_alerta', | `src/services/navigationTelemetry.ts` |
 | RiskLevel | LOW = 'LOW', MEDIUM = 'MEDIUM', HIGH = 'HIGH', CRITICAL = 'CRITICAL' | `src/types/driver.ts` |
 | ProviderName | google \| mapbox | `src/types/geo.ts` |
 | GeoFunction | tiles \| autocomplete \| geocode \| reverse \| route \| matrix \| static \| snap \| isochrone \| optimization \| tilequery | `src/types/geo.ts` |
@@ -1249,7 +1296,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **externalCompaniesV1** (`src/contracts/schemas.generated.ts`, z.discriminatedUnion):
   ```ts
-  "action", [ z.object({ action: z.literal("list"), table: externalCompaniesTable, search: z.string().optional().nullable(), limit: z.number().int().positive().max(200).default(50), offset: z.number().int().nonnegative().default(0), }), z.object({ action: z.literal("get"), table: externalCompaniesTable, id: z.union([ z.string().min(1, "id é obrigatório"), z.number().refine((n) => n !== 0, "id é obrigatório"), ]), }), z.object({ action: z.literal("search_address"), search: z.string().optional().nullable(), limit: z.number().int().positive().max(200).default(20), }), z.object({ action: z.literal("stats") }), ]
+  "action", [ z.object({ action: z.literal("list"), table: externalCompaniesTable, search: z.string().optional().nullable(), limit: z.number().int().positive().max(200).default(50), offset: z.number().int().nonnegative().default(0), }), z.object({ action: z.literal("get"), table: externalCompaniesTable, id: z.union([ z.string().min(1, "id é obrigatório"), z.number().refine((n) => n !== 0, "id é obrigatório"), ]), }), z.object({ action: z.literal("search_address"), search: z.string().optional().nullable(), limit: z.number().int().positive().max(200).default(20), }), z.object({ action: z.literal("schema"), table: externalCompaniesTable, }), z.object({ action: z.literal("stats") }), ]
   ```
   - Regras cruzadas (refine): “id é obrigatório”
 - **externalDbBridgeV1** (`src/contracts/schemas.generated.ts`, z.discriminatedUnion):
@@ -1388,7 +1435,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **externalCompaniesV1** (`supabase/functions/_shared/schemas.ts`, z.discriminatedUnion):
   ```ts
-  "action", [ z.object({ action: z.literal("list"), table: externalCompaniesTable, search: z.string().optional().nullable(), limit: z.number().int().positive().max(200).default(50), offset: z.number().int().nonnegative().default(0), }), z.object({ action: z.literal("get"), table: externalCompaniesTable, id: z.union([ z.string().min(1, "id é obrigatório"), z.number().refine((n) => n !== 0, "id é obrigatório"), ]), }), z.object({ action: z.literal("search_address"), search: z.string().optional().nullable(), limit: z.number().int().positive().max(200).default(20), }), z.object({ action: z.literal("stats") }), ]
+  "action", [ z.object({ action: z.literal("list"), table: externalCompaniesTable, search: z.string().optional().nullable(), limit: z.number().int().positive().max(200).default(50), offset: z.number().int().nonnegative().default(0), }), z.object({ action: z.literal("get"), table: externalCompaniesTable, id: z.union([ z.string().min(1, "id é obrigatório"), z.number().refine((n) => n !== 0, "id é obrigatório"), ]), }), z.object({ action: z.literal("search_address"), search: z.string().optional().nullable(), limit: z.number().int().positive().max(200).default(20), }), z.object({ action: z.literal("schema"), table: externalCompaniesTable, }), z.object({ action: z.literal("stats") }), ]
   ```
   - Regras cruzadas (refine): “id é obrigatório”
 - **externalDbBridgeV1** (`supabase/functions/_shared/schemas.ts`, z.discriminatedUnion):
@@ -1463,6 +1510,8 @@ _nenhum item encontrado_
 | `edit-phone` | disabled, readOnly | `src/pages/ContactsPage.tsx` |
 | `email` | type=email | `src/pages/ForgotPasswordPage.tsx` |
 | `job-prioridade` | type=number, min=1, max=10 | `src/pages/JobQueuePage.tsx` |
+| `job-agendamento` | type=datetime-local | `src/pages/JobQueuePage.tsx` |
+| `job-webhook` | type=url | `src/pages/JobQueuePage.tsx` |
 | `def-approach-radius` | type=number, min=0 | `src/pages/MapsSettingsPage.tsx` |
 | `def-approach-eta` | type=number, min=0 | `src/pages/MapsSettingsPage.tsx` |
 | `def-arrived-radius` | type=number, min=0 | `src/pages/MapsSettingsPage.tsx` |
@@ -1506,6 +1555,9 @@ _nenhum item encontrado_
 | `vw_cadastros_externos` | `SELECT e.id, e.nome AS name, e.nome_fantasia AS trading_name, e.razao_social, e.cnpj, e.website, e.ramo_atividade, e.status, array_remove(ARRAY[ CASE WHEN e.is_customer THEN 'customer' END, CASE WHEN e.is_supplier THEN 'supplier' END, CASE WHEN e.is_carrier THEN 'carrier' END ], NULL) AS papeis, c.n …` |
 | `vw_colaboradores` | `SELECT c.id, c.nome, c.nome_social, COALESCE(c.nome_social, c.nome) AS nome_exibicao, c.email, c.telefone, c.celular, c.cargo, c.departamento, c.cbo, c.data_admissao, c.data_demissao, c.status, c.foto_url, c.sincronizado_em FROM public.ext_colaboradores c` |
 | `evento_fila_saude` | `select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falh …` |
+| `evento_fila_motivos` | `select 'sem_destino'::text as motivo, null::text as destino, count(*)::bigint as quantidade, min(f.criado_em) as mais_antiga from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null group by 1 union all select 'entrega_morta', e.destino, count(*), min(e.proxi …` |
+| `evento_rota_saude` | `select d.nome as destino, d.ativo, case when not d.ativo then 'desligado' when t.status is null then 'sem_teste' when t.status = 'entregue' then 'ok' when t.status in ('pendente', 'enviando') and t.ultimo_erro is null then 'aguardando' else 'falhando' end as situacao, t.pedido_em as ultimo_teste_em, …` |
+| `evento_rota_entrada` | `select i.origem, max(i.recebido_em) as ultimo_teste_recebido_em, count(*)::bigint as testes_recebidos from public.evento_inbox i where i.tipo = 'kit.rota.teste' group by i.origem` |
 | `vw_chaves_sem_dono` | `select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()` |
 
 ### G.3 Funções de cálculo/decisão no código
@@ -1580,7 +1632,7 @@ _nenhum item encontrado_
   ```
 - **applyContact(which: 'sender' | 'recipient', contact: Contact)** — `src/components/orders/newOrder/useNewOrderForm.ts`
   ```
-  // Reaproveita telefone já validado (E.164) mascarado para o input BR. const localDigits = contact.phone_e164.replace(/^\+55/, ''); const maskedPhone = maskBrazilianPhone(localDigits); if (which === 'sender') { setForm(prev => ({ ...prev, senderName: contact.name, senderPhone: maskedPhone, ...(contact.address ? { pickupAddress: contact.address } : {}), })); } else { setForm(prev => ({ ...prev, recipientName: contact.name, recipientPhone: maskedPhone, ...(contact.address ? { deliveryAddress: cont …
+  // Reaproveita telefone já validado (E.164) mascarado para o input BR. const localDigits = contact.phone_e164.replace(/^\+55/, ''); const maskedPhone = maskBrazilianPhone(localDigits); if (which === 'sender') { setForm(prev => ({ ...prev, senderName: contact.name, senderPhone: maskedPhone, ...(contact.address ? { pickupAddress: contact.address } : {}), })); // O endereco do contato nao traz coordenada: manter a do autocomplete // anterior faria a cotacao e o pedido saírem no ponto do endereco an …
   ```
 - **aplicarPrecoRecotado(body: Record<string, unknown>)** — `src/components/orders/newOrder/useOrderSubmission.ts`
   ```
@@ -1850,6 +1902,10 @@ _nenhum item encontrado_
   ```
   const pct = sample.total > 0 ? Math.round((sample.errors / sample.total) * 10000) / 100 : 0; const fire = sample.total >= ERROR_RATE_MIN_SAMPLES && sample.errors / sample.total > ERROR_RATE_THRESHOLD; return { fire, total: sample.total, errors: sample.errors, pct };
   ```
+- **totalDaUapi(uapi: CotacaoUapi)** — `supabase/functions/lalamove-api/compararCotacao.ts`
+  ```
+  total: number | null; currency: string | null; motivo?: string
+  ```
 - **statusPodeAvancar(statusAtual: string | null | undefined, codigoUapi: number | undefined,)** — `supabase/functions/lalamove-uapi/import-status.ts`
   ```
   avanca: boolean; status: string | undefined
@@ -1861,6 +1917,10 @@ _nenhum item encontrado_
 - **generateDeviceId()** — `supabase/functions/lalamove-uapi/index.ts`
   ```
   return crypto.randomUUID();
+  ```
+- **priceCalculate(token: string, args: { from?: { lat?: number; lng?: number }; to?: { lat?: number; lng?: number }; service_id?: number |)** — `supabase/functions/lalamove-uapi/index.ts`
+  ```
+  const ponto = (p?: { lat?: number; lng?: number }) => p && Number.isFinite(p.lat) && Number.isFinite(p.lng) ? { lat: String(p.lat), lng: String(p.lng) } : undefined; const origem = ponto(args.from); const destino = ponto(args.to); if (!origem || !destino) { return { ret: 1, msg: 'from.lat/lng e to.lat/lng sao obrigatorios' } as { ret: number; data?: unknown; msg?: string }; } return uapiRequest('price_calculate', token, { city_id: parseInt(CITY_ID), from: origem, to: destino, ...(args.service_id …
   ```
 - **validateTimestampFreshness(timestamp: string | null | undefined)** — `supabase/functions/lalamove-webhook/index.ts`
   ```
@@ -1920,6 +1980,10 @@ _nenhum item encontrado_
 | Trecho | Arquivo |
 |---|---|
 | `// em 51% enquanto quase metade de `src/` nao tinha cobertura.` | `vitest.config.ts` |
+| `devolve todos ao comportamento A. Cliques no canto inferior usam a amostra de 5% do heatmap.` | `src/components/admin/telemetry/ExperimentosDeNavegacao.tsx` |
+| `* A amostra sai do app: 5% das sessoes mandam `click_grid` com a celula da` | `src/components/admin/telemetry/MapaDeCalorDosCliques.tsx` |
+| `? { backgroundColor: `hsl(var(--primary) / ${(0.2 + intensidade * 0.8).toFixed(2)})` }` | `src/components/admin/telemetry/MapaDeCalorDosCliques.tsx` |
+| `Verificado toda segunda às 08:00: avisa quando o Voltar do navegador piora mais de 20% ou` | `src/components/admin/telemetry/RegressoesDeNavegacao.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/auth/PasskeySettings.tsx` |
 | `transition={{ delay: index * 0.03 }}` | `src/components/dashboard/AlertsPanel.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/dashboard/ApprovalQueue.tsx` |
@@ -1928,6 +1992,7 @@ _nenhum item encontrado_
 | `const arrowLength = Math.min(speed * 0.8, 60);` | `src/components/map/markerFactories.ts` |
 | `// no DOM de todo motorista mesmo sem ninguem se mover (a LERP de 5% se aproxima do alvo` | `src/components/map/hooks/useMapMarkers.ts` |
 | `// 40 % dos endereços BR medidos (etapa 36) caem em `interpolated`; sem isto o operador` | `src/components/orders/AddressAutocomplete.tsx` |
+| `const angle = ((index / actions.length) * Math.PI * 0.75) + Math.PI * 0.625;` | `src/components/ui/fab-variants.tsx` |
 | `delay: index * 0.1,` | `src/components/ui/motion.tsx` |
 | `const resistance = Math.min(diff * 0.5, threshold * 1.5);` | `src/components/ui/pull-to-refresh.tsx` |
 | `transition={{ delay: index * 0.05, duration: MOTION_BASE }}` | `src/components/ui/sparkline.tsx` |
@@ -1965,6 +2030,7 @@ _nenhum item encontrado_
 | `80% avisa, 100% bloqueia o envio (exceto cancelamento).` | `src/pages/messagingSettings/ProvidersTab.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/pages/orders/OrderCard.tsx` |
 | `transition={{ delay: index * 0.1 }}` | `src/pages/roles/RoleHierarchyCard.tsx` |
+| `* Etapa 176: amostragem do heatmap de cliques. 5% das sessoes (sorteio estavel` | `src/services/navigationTelemetry.ts` |
 | `* Bitrix24 manda query string na URL). Os headers ficam 100% a cargo do` | `supabase/functions/_shared/http.ts` |
 | `// merge do passo 4 das notas de integração, 100% desse tráfego vira 422.` | `supabase/functions/_shared/schemas.ts` |
 | `* Etapa 141: taxa de falha acima de 20 %. Piso de amostra para nao gritar com` | `supabase/functions/_shared/messaging/ops-alerts.ts` |
@@ -1991,6 +2057,10 @@ _nenhum item encontrado_
 |---|---|---|
 | `TIMEOUT_CARREGAMENTO_MS` | `10` | `src/components/RouteLoadingGuard.tsx` |
 | `SAFE_REMOVAL_THRESHOLD` | `1` | `src/components/admin/telemetry/ContractVersionUsagePanel.tsx` |
+| `GRADE` | `20` | `src/components/admin/telemetry/MapaDeCalorDosCliques.tsx` |
+| `TOP_ROTAS` | `5` | `src/components/admin/telemetry/MapaDeCalorDosCliques.tsx` |
+| `DIAS_MINIMOS` | `30` | `src/components/admin/telemetry/RegressoesDeNavegacao.tsx` |
+| `SEMANAS` | `8` | `src/components/admin/telemetry/TempoPorTarefa.tsx` |
 | `SWIPE_THRESHOLD` | `100` | `src/components/approvals/SwipeableApprovalCard.tsx` |
 | `LIMITE_JANELAS_NAVEGADOR` | `5` | `src/components/dashboard/BatchActionsToolbar.tsx` |
 | `IMPORT_MAX_ROWS` | `500` | `src/components/import/csvImportUtil.ts` |
@@ -1998,6 +2068,7 @@ _nenhum item encontrado_
 | `CHAVE_MENU_RECOLHIDO` | `'lalamove:menu:recolhido'` | `src/components/layout/preferencias-menu.ts` |
 | `CHAVE_MENU_PREFERENCIA_TABLET` | `'lalamove:menu:preferencia-tablet'` | `src/components/layout/preferencias-menu.ts` |
 | `CHAVE_CATEGORIAS_ABERTAS` | `'lalamove:menu:categorias-abertas'` | `src/components/layout/preferencias-menu.ts` |
+| `ATRASO_BARRA_MS` | `150` | `src/components/layout/route-progresso.ts` |
 | `HEATMAP_LAYER` | `'deliveries-heat'` | `src/components/map/GeoHeatmap.tsx` |
 | `PICKUP_HEAT_LAYER` | `'pickups-heat'` | `src/components/map/GeoHeatmap.tsx` |
 | `CLUSTER_SOURCE` | `'deliveries-clustered'` | `src/components/map/GeoHeatmap.tsx` |
@@ -2065,6 +2136,8 @@ _nenhum item encontrado_
 | `MAX_PER_RUN` | `60` | `src/hooks/useRegionResolver.ts` |
 | `CONCURRENCY` | `5` | `src/hooks/useRegionResolver.ts` |
 | `BACKEND_CHUNK` | `100` | `src/hooks/useRegionResolver.ts` |
+| `LIMITE_DE_BECO_MS` | `3` | `src/hooks/useRegistroDeNavegacao.ts` |
+| `ALVO_INTERNO` | `'button, a, input, select, textarea, [role="` | `src/hooks/useRegistroDeNavegacao.ts` |
 | `CHAVE_MAPA` | `'lalamove:scroll-por-rota'` | `src/hooks/useScrollRestoration.ts` |
 | `SYNC_PENDING_ACTIONS_EVENT` | `'lalamove:sync-pending-actions'` | `src/hooks/useServiceWorker.ts` |
 | `STALE_TIME_MS` | `30` | `src/hooks/useSidebarCounts.ts` |
@@ -2081,6 +2154,10 @@ _nenhum item encontrado_
 | `REDE_SEGURANCA_CAIDA_MS` | `15` | `src/lib/activeDeliveries.ts` |
 | `ALERT_RULE_CHANNEL` | `'in_app'` | `src/lib/alertRuleChannel.ts` |
 | `MAX_DELIVERY_MINUTES` | `480` | `src/lib/deliveryDuration.ts` |
+| `EXPERIMENTO_ROTULO_VOLTAR` | `'back-button-label'` | `src/lib/experiment.ts` |
+| `EXPERIMENTO_FAB_MOBILE` | `'fab-mobile'` | `src/lib/experiment.ts` |
+| `FLAG_NAV_V2` | `'nav-v2'` | `src/lib/flags.ts` |
+| `FLAG_NAV_AB` | `'nav-ab'` | `src/lib/flags.ts` |
 | `LOCALE` | `'pt-BR'` | `src/lib/format.ts` |
 | `TIME_ZONE` | `'America/Sao_Paulo'` | `src/lib/format.ts` |
 | `FALLBACK_CURRENCY` | `'BRL'` | `src/lib/format.ts` |
@@ -2122,6 +2199,11 @@ _nenhum item encontrado_
 | `RISK_PAGE_SIZE` | `1000` | `src/services/drivers.ts` |
 | `ALREADY_DECIDED` | `'ALREADY_DECIDED'` | `src/services/drivers.ts` |
 | `DEDUP_WINDOW_MS` | `30` | `src/services/errorMonitoring.ts` |
+| `TAMANHO_DO_LOTE` | `10` | `src/services/navigationTelemetry.ts` |
+| `ESPERA_DO_LOTE_MS` | `5` | `src/services/navigationTelemetry.ts` |
+| `MAXIMO_NO_BUFFER` | `50` | `src/services/navigationTelemetry.ts` |
+| `AMOSTRA_DO_HEATMAP` | `0.05` | `src/services/navigationTelemetry.ts` |
+| `SEMENTE_DO_LOTE` | `2` | `src/services/navigationTelemetry.ts` |
 | `PEDIDOS_PAGE_SIZE` | `20` | `src/services/orders.ts` |
 | `EXPORT_PAGE_SIZE` | `1000` | `src/services/orders.ts` |
 | `INCIDENT_SCAN_LIMIT` | `5000` | `src/services/reportData.ts` |
@@ -2403,7 +2485,11 @@ _nenhum item encontrado_
 | `VALUES (NULL, p_challenge, 'authentication', now() + interval '5 minutes', p_ip)` | `supabase/migrations/20261217234500_agenda_limpeza_desafio_passkey.sql` |
 | `WHERE expires_at < now() - interval '1 hour';` | `supabase/migrations/20261217234500_agenda_limpeza_desafio_passkey.sql` |
 | `VALUES (p_user_id, p_challenge, p_tipo, now() + interval '5 minutes', p_ip)` | `supabase/migrations/20261218090000_desafio_de_passkey_com_tipo_e_usuario.sql` |
+| `DELETE FROM public.ui_navigation_events WHERE created_at < now() - interval '90 days';` | `supabase/migrations/20261218191000_ui_navigation_events.sql` |
 | `DELETE FROM public.web_vitals WHERE created_at < now() - interval '90 days';` | `supabase/migrations/20261219093000_web_vitals.sql` |
+| `AND (t.route_computed_at IS NULL OR t.route_computed_at < now() - interval '5 minutes')` | `supabase/migrations/20261219104100_eta_refresh_a_cada_minuto.sql` |
+| `AND t.last_updated > now() - interval '2 hours'` | `supabase/migrations/20261219104100_eta_refresh_a_cada_minuto.sql` |
+| `OR t.route_computed_at < now() - interval '30 minutes'` | `supabase/migrations/20261219104100_eta_refresh_a_cada_minuto.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/migrations/20261220013000_barramento_kit_eventos.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/migrations/20261220013000_barramento_kit_eventos.sql` |
 | `AND received_at < now() - interval '180 days'` | `supabase/migrations/20261220090000_webhook_events_retencao.sql` |
@@ -2412,6 +2498,10 @@ _nenhum item encontrado_
 | `AND a.created_at > now() - interval '24 hours'` | `supabase/migrations/20261221090000_escalonamento_janela_24h.sql` |
 | `p_lookback interval DEFAULT interval '7 days'` | `supabase/migrations/20261221094000_cron_sync_lalamove_reconciliacao.sql` |
 | `p_stale_after interval DEFAULT interval '1 hour',` | `supabase/migrations/20261221094000_cron_sync_lalamove_reconciliacao.sql` |
+| `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql` |
+| `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql` |
+| `-- cleanup_old_login_attempts: DELETE FROM blocked_ips WHERE is_permanent = false AND expires_at < now() - interval '1 day';` | `supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql` |
+| `WHERE last_attempt_at < now() - interval '7 days';` | `supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql` |
 | `AND a.created_at > now() - interval '24 hours'` | `supabase/migrations/20261229000000_alerta_canal_zapp_substitui_bitrix.sql` |
 | `AND started_at < now() - interval '10 minutes'` | `supabase/migrations/20261231140000_process_job_queue_stale_attempts.sql` |
 | `AND a.created_at > now() - interval '24 hours'` | `supabase/migrations/20261231200000_escalonamento_inclui_canal_zapp.sql` |
@@ -2461,6 +2551,7 @@ _nenhum item encontrado_
 | 200 | `src/hooks/useMessaging.ts` |
 | 500 | `src/hooks/useMessaging.ts` |
 | 60 | `src/hooks/useMessaging.ts` |
+| 10 | `src/hooks/useNavegacaoRegressoes.ts` |
 | 100 | `src/hooks/useNotificationHistory.ts` |
 | 5000 | `src/hooks/useNotificationHistory.ts` |
 | 100 | `src/hooks/usePredictiveAnalysis.ts` |
@@ -2483,6 +2574,7 @@ _nenhum item encontrado_
 | 1000 | `supabase/functions/_shared/messaging/ops-alerts.ts` |
 | 1 | `supabase/functions/check-driver-alerts/index.ts` |
 | 50 | `supabase/functions/evaluate-driver/index.ts` |
+| 3 | `supabase/functions/external-companies/index.ts` |
 | 5 | `supabase/functions/job-worker/index.ts` |
 | 9 | `supabase/functions/job-worker/index.ts` |
 | 1 | `supabase/functions/lalamove-api/index.ts` |
@@ -2664,6 +2756,7 @@ _nenhum item encontrado_
 | no ar ainda esta ${servido}; esperado ${expectedEntry} | `scripts/vercel/verify-release-targets.mjs` |
 | use --expected-entry OU --from-dist, nao os dois | `scripts/vercel/verify-release-targets.mjs` |
 | fetch failed | `scripts/vercel/verify-release-targets.unit.mjs` |
+| Rota sem pagina registrada em PAGINAS: ${nome} | `src/App.tsx` |
 | : return  | `src/components/CommandPaletteEnhanced.tsx` |
 | : return Bell;     case  | `src/components/CommandPaletteEnhanced.tsx` |
 |  className= | `src/components/RouteLoadingGuard.tsx` |
@@ -2689,6 +2782,7 @@ _nenhum item encontrado_
 | Endereço encontrado sem coordenada — selecione outro resultado ou marque o ponto no mapa. | `src/components/orders/AddressAutocomplete.tsx` |
 | Endereço localizado com precisão aproximada — confira o ponto no mapa antes de salvar. | `src/components/orders/AddressAutocomplete.tsx` |
 | Não foi possível buscar os detalhes deste endereço. Tente novamente. | `src/components/orders/AddressAutocomplete.tsx` |
+|  className= | `src/components/orders/CepQuickFill.tsx` |
 | Erro ao buscar corrida | `src/components/orders/FetchOrderDialog.tsx` |
 | Arquivo tem ${totalBeforeLimit} IDs; serao importados os primeiros ${CSV_MAX_ROWS}. | `src/components/orders/ImportCSVDialog.tsx` |
 | Erro ao ler CSV | `src/components/orders/ImportCSVDialog.tsx` |
@@ -2800,9 +2894,7 @@ _nenhum item encontrado_
 | Erro ao remover passkey: ${error.message} | `src/hooks/useWebAuthn.ts` |
 | Erro ao renomear: ${error.message} | `src/hooks/useWebAuthn.ts` |
 | Erro na autenticacao: ${error.message} | `src/hooks/useWebAuthn.ts` |
-| Este dispositivo já está registrado | `src/hooks/useWebAuthn.ts` |
-| Falha ao criar credencial | `src/hooks/useWebAuthn.ts` |
-| … +237 linhas — lista completa em `context.json` | |
+| … +245 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2849,13 +2941,14 @@ _nenhum item encontrado_
 | `string` | `supabase/functions/send-notification/recipients.ts` |
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
+| `admin` | `supabase/migrations/20261219140000_webhook_status_de_job.sql` |
 
-## K. Testes como especificação (4413 testes em 535 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4589 testes em 566 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `scripts/db-audit/check-migration-drift.test.mjs` | 76 | aceita migration com nome e SQL equivalentes no ledger · aceita registro legado sem name/statements, sem inventar evidencia · fixa arquivo legado por hash sem chamar seus bytes de conteudo historico · name-and-file-pinned falha para arquivo/nome alterado ou SQL recuperado no ledger … |
-| `supabase/functions/_shared/promo-tarefas/contrato.test.ts` | 75 | o registro tem os 63 contratos da espinha e dos acrescimos · cada contrato diz quem e o dono e para quem vai · tipo ou versao sem contrato registrado levanta erro (nunca passa calado) · pedido.criado com todos os ids e aprovado … |
+| `supabase/functions/_shared/promo-tarefas/contrato.test.ts` | 75 | o registro tem os 64 contratos da espinha e dos acrescimos · cada contrato diz quem e o dono e para quem vai · tipo ou versao sem contrato registrado levanta erro (nunca passa calado) · pedido.criado com todos os ids e aprovado … |
 | `supabase/functions/_shared/contract.test.ts` | 69 | formato único de erro: estrutura consistente · [${name}] payload válido é aceito (v1) · [${name}] corpo vazio é aceito (contrato de corpo opcional) · [${name}] corpo que não é objeto retorna 422 no formato único … |
 | `supabase/functions/_shared/channels/zapp.test.ts` | 47 | zapp: envia POST com Bearer, número só com dígitos e corpo JSON · zapp: omite instance quando ausente · zapp: destinatário vazio não chama a API · zapp: erro HTTP devolve status e trecho do corpo … |
 | `src/components/ui/__tests__/data-refresh-indicator.test.tsx` | 34 | DataRefreshIndicator · minimal: mostra tempo relativo quando nao ha erro nem refresh · minimal: mostra Erro quando error e informado · minimal: mostra Atualizando... durante refresh … |
@@ -2880,6 +2973,7 @@ _nenhum item encontrado_
 | `supabase/functions/zapp-callback/inbound-exec.test.ts` | 23 | etapa 114: coleta carimba o pedido e grava evento de rastreio · etapa 114: carimbo nao sobrescreve o que ja aconteceu · etapa 114: problema vira incidente do motorista · etapa 110: resposta do M10 grava o motivo no pedido … |
 | `src/components/admin/telemetry/__tests__/AdminTelemetriaPage.test.tsx` | 22 | AdminTelemetriaPage · renders page header · renders stat cards · renders filter controls … |
 | `src/components/auth/ProtectedRoute.test.tsx` | 22 | ProtectedRoute · não renderiza o filho enquanto o AAL está carregando (loadingAAL true) · renderiza o filho quando tudo carrega e não exige verificação MFA · redireciona para /mfa-verify quando requireMFA e needsMFAVerification … |
+| `src/services/__tests__/navigationTelemetry.test.ts` | 22 | navigationTelemetry (etapas 166/167) · nao envia nada na primeira tela: guarda no buffer · envia o lote depois de 5 s · envia ao juntar 10 eventos sem esperar os 5 s … |
 | `supabase/functions/_shared/messaging/inbound-actions.test.ts` | 22 | etapa 114: confirmacao carimba o pedido e abre evento de rastreio · etapa 112: pedido encerrado nao carimba confirmacao, vai para o operador · etapa 112: pedido cancelado tambem fecha a correlacao · etapa 112: pedido em andamento segue com os efeitos normais … |
 | `supabase/functions/geo-gateway/mapbox.test.ts` | 22 | autocomplete: Search Box suggest normalizado, sessão exigida, units=0 (sessão conta no gateway) · placeDetails: retrieve → endereço com componentes, precisão exact, routable_point, não retível · geocode: temporário vs permanent decide sku e retainable; structured input vira parâmetros v6 · route: Directions driving-traffic, polyline6 decodificada, legs … |
 | `supabase/functions/zapp-callback/security.test.ts` | 22 | parseSignatureHeader le t e v1 · parseSignatureHeader aceita espacos e ordem invertida · parseSignatureHeader rejeita header ausente ou malformado · timingSafeEqual compara conteudo e tamanho … |
@@ -2887,11 +2981,12 @@ _nenhum item encontrado_
 | `src/hooks/useGeoSearch.test.tsx` | 20 | useAddressSearchBox · busca sugestÃµes com action autocomplete e session_token · isError fica true quando a busca de sugestÃµes falha (ex.: 429) · retrieve manda o mesmo session_token do autocomplete e depois renova para a prÃ³xima sessÃ£o … |
 | `src/lib/__tests__/roles.test.ts` | 20 | roleHierarchy · admin > manager > operator > viewer · ROLE_ORDER é a sequência crescente dos papéis · roleLevel … |
 | `src/utils/__tests__/timeUtils.test.ts` | 20 | getElapsedTime · deve calcular segundos corretamente · deve calcular minutos corretamente · deve calcular horas corretamente … |
+| `supabase/functions/_shared/auth.test.ts` | 20 | user_metadata.role nao promove ninguem (escalonamento por updateUser) · papel com expires_at vencido nao libera a edge (item 861) · papel com expires_at no futuro continua liberando (item 861) · admin reconhecido por user_roles mesmo sem claim de papel … |
 | `supabase/functions/_shared/messaging/router.test.ts` | 20 | etapa 88: ORDER_CANCELLED para o motorista sai por whatsapp e cai para sms · etapa 88: evento ou papel sem rota nao envia nada · etapa 88: rota desabilitada devolve lista vazia (desligado e desligado) · etapa 88: resolveChannels nao devolve a referencia interna do catalogo … |
 | `supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts` | 20 | todo formato declarado no registro é legível por este módulo · os 4 formatos do plano estão declarados nos tipos certos · formato mal escrito é recusado, não compilado em silêncio · {ciclo} e {k} só aceitam número; {id} aceita uuid e código … |
+| `src/components/orders/AddressAutocomplete.test.tsx` | 19 | AddressAutocomplete — estados de falha (etapa 40) · 429 mostra  · erro sem status (rede) tem mensagem distinta do 429 · sem resultado e sem falha sugere incluir número ou CEP … |
 | `src/components/orders/csvImport.test.ts` | 19 | detectIdColumn · nao adivinha a primeira coluna quando nada e reconhecido · reconhece os cabecalhos do projeto · extractOrderIds … |
 | `src/components/orders/orderDetail/__tests__/orderDetailSections.test.tsx` | 19 | OrderDetailHeader · mostra o id interno e o id Lalamove · cai para o id Lalamove no titulo quando nao ha id interno · sem link de rastreio nao aparece o botao Rastrear … |
-| `supabase/functions/_shared/auth.test.ts` | 19 | user_metadata.role nao promove ninguem (escalonamento por updateUser) · papel com expires_at vencido nao libera a edge (item 861) · papel com expires_at no futuro continua liberando (item 861) · admin reconhecido por user_roles mesmo sem claim de papel … |
 | `supabase/functions/_shared/messaging/auto-notices.test.ts` | 19 | M6: pedido de 2 paradas nao gera aviso de proxima parada · M6: multi-parada com parada em aberto gera aviso · M6: multi-parada sem parada em aberto nao gera aviso · M11: avisa uma vez o pedido agendado dentro de 30 min … |
 | `supabase/functions/external-db-bridge/index.test.ts` | 19 | classifySeverity: error takes priority · classifySeverity: very_slow threshold at 8000ms · classifySeverity: slow threshold at 3000ms · classifySeverity: normal for fast queries … |
 | `src/components/admin/telemetry/__tests__/TelemetryCharts.test.tsx` | 18 | TelemetryCharts · renders nothing when rows are empty · renders charts when rows have data · groups by table correctly … |
@@ -2909,7 +3004,6 @@ _nenhum item encontrado_
 | `supabase/functions/geo-gateway/resolver.test.ts` | 16 | primário configurado é escolhido; Google sem chave cai para fallback Mapbox · orçamento estourado: fallback usável assume; sem fallback → 429 · off → 503 com mensagem clara; fallback cobre função que o primário não tem · auto: escolhe quem tem cota grátis; empate → mapbox; sem cota → o primeiro usável … |
 | `scripts/db-audit/check-grants-fresh.test.mjs` | 15 | aceita baselines identicas · ignora mudanca so em metadados (generated_at/note/how_to_regenerate) · falha quando um grant novo aparece no banco (anon_execute) · falha quando um grant e removido do banco (anon_table_select) … |
 | `scripts/db-audit/check-manifest-fresh.test.mjs` | 15 | aceita manifesto identico apesar da ordem e do generated_at · detecta objeto novo na secao  · detecta alteracao de default pelo hash · detecta constraint removida do banco … |
-| `src/components/orders/AddressAutocomplete.test.tsx` | 15 | AddressAutocomplete — estados de falha (etapa 40) · 429 mostra  · erro sem status (rede) tem mensagem distinta do 429 · sem resultado e sem falha sugere incluir número ou CEP … |
 | `src/components/ui/__tests__/pull-to-refresh.test.tsx` | 15 | PullToRefresh · renderiza o conteudo · nao mostra indicador antes de puxar · mostra texto de puxar ao iniciar o gesto … |
 | `src/hooks/__tests__/useContractVersionUsage.trend.test.ts` | 15 | detectTrend — alerta de reversão de uso v1 · marca amostra insuficiente com menos de 4 pontos válidos · não alerta quando a proporção está descendo · não alerta quando a proporção é estável em zero … |
 | `src/hooks/__tests__/useMapSettings.test.ts` | 15 | useMapSettings Persistence · should load default values initially · should update state when setters are called · should load settings from supabase for a specific context (driver/delivery) … |
@@ -2938,11 +3032,13 @@ _nenhum item encontrado_
 | `src/components/alerts/__tests__/alertsSections.test.tsx` | 13 | AlertsHeader · dispara a ação global de marcar todos como lidos · desabilita  · AlertsStatsCards … |
 | `src/hooks/useAnalyticsData.test.ts` | 13 | analyticsChange (A-059) · nao devolve variacao inventada: sem base de comparacao = null · pedidos subindo 25% · alertas caindo pela metade … |
 | `src/hooks/__tests__/useMFA.test.ts` | 13 | useMFA - auditoria (etapa 096) · registra a sessao MFA no enrollment apos o verify · registra a sessao MFA no login apos o verify · nao registra nada quando o verify falha … |
+| `src/hooks/__tests__/useRegistroDeNavegacao.test.tsx` | 13 | useRegistroDeNavegacao (etapas 166/167) · registra a primeira tela como deep-link · registra origem, destino, via e tempo na troca de tela · consome a marca: a tela seguinte sem marca fica como programatico … |
 | `src/lib/__tests__/activeDeliveries.test.ts` | 13 | fonte unica de active_tracking (etapa 229) · duas assinaturas simultaneas fazem uma unica consulta · o hook do mapa consome a fonte em vez de abrir a sua propria consulta · a consulta traz coordenadas de coleta/entrega para o mapa desenhar a rota … |
 | `src/lib/__tests__/zappWeb.test.ts` | 13 | zappBaseUrl · usa o endereço de produção quando VITE_ZAPP_URL não está definida · toZappConversaUrl · monta a rota da inbox com a chave do contato … |
 | `supabase/functions/_shared/template.test.ts` | 13 | renderTemplate: substitui as variaveis do template PT-BR de coleta · renderTemplate: placeholder sem valor e preservado, nunca vira undefined · renderTemplate: null e string vazia tambem preservam o placeholder · renderTemplate: aceita espacos dentro das chaves … |
 | `supabase/functions/lalamove-api/geocode-fallback.test.ts` | 13 | geocodeAddress devolve coordenada e place_id do gateway · geocodeAddress marca revisao quando o endereco nao tem numero · geocodeAddress marca revisao com precisao baixa · geocodeAddress nao marca revisao com precisao exact e numero … |
 | `supabase/functions/lalamove-webhook/replay.test.ts` | 13 | [idempotencia] o mesmo corpo entregue duas vezes gera a mesma chave · [idempotencia] qualquer byte diferente muda a chave · [idempotencia] a chave e SHA-256 em hexadecimal (64 chars) · [idempotencia] corpo vazio e aceito e tem chave estavel … |
+| `src/hooks/jobQueueButtons.test.ts` | 12 | Fila de Jobs nao confirma acao que nao aconteceu (M-085) · nao existe mais botao de deletar que nao apaga nada · o botao do topo recarrega, nao  · o retry real continua existindo … |
 | `src/hooks/useMessaging.test.ts` | 12 | summarizeChannelHealth · sem mensagens no periodo devolve sem_dados · so entregas libera o canal · falha com entrega no periodo vira atencao e mostra o ultimo erro … |
 | `src/hooks/__tests__/useDirtyTracker.test.tsx` | 12 | useDirtyTracker (UX-127) · nao marca sujo quando o valor e igual ao inicial · marca sujo quando um campo muda · volta a limpo quando o valor retorna ao inicial (reset do form) … |
 | `src/hooks/__tests__/usePendingApprovals.test.ts` | 12 | usePendingApprovals · deve buscar e mapear aprovações pendentes · deve lidar com driver e order null · deve propagar erro do supabase … |
@@ -2975,7 +3071,6 @@ _nenhum item encontrado_
 | `scripts/lib/seguranca-processo.test.mjs` | 10 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · estaDentro aceita a raiz e subpastas · estaDentro recusa  … |
 | `src/components/layout/sidebar-config.test.ts` | 10 | buildVisibleCategories · admin enxerga todos os itens cadastrados · viewer nao recebe item nem categoria que exige admin ou manager · manager enxerga itens de manager e nao os de admin … |
 | `src/components/map/hooks/__tests__/useTrackingData.test.ts` | 10 | useTrackingData · faz o fetch inicial e popula trackingData/allTrackingData · filtra por tipo de veículo · filtra por status STOPPED … |
-| `src/components/ui/__tests__/back-button.overlay.test.tsx` | 10 | BackButton + overlay (UX-028) · com overlay aberto fecha o overlay e nao navega · sem overlay navega para o pai declarado no route-config · UX-023: tela raiz sem anterior nao mostra Voltar … |
 | `src/hooks/__tests__/useRegionResolver.test.ts` | 10 | coordKey · arredonda para 3 casas decimais (~110m) · agrupa coordenadas muito próximas na mesma chave · gera chaves distintas para pontos distantes … |
 | `src/hooks/__tests__/useSearchParamsState.test.tsx` | 10 | useSearchParamsState (item 659) · le o valor da URL quando ele e valido · cai no padrao quando a URL nao traz o parametro · cai no padrao quando o valor da URL nao esta na lista de validos … |
 | `src/hooks/__tests__/useSidebarCounts.test.ts` | 10 | badgeCount (M-066) · devolve a contagem real quando a consulta deu certo · zero real continua sendo zero, nao vira  · falha na consulta nao vira zero: o badge some … |
@@ -2997,7 +3092,6 @@ _nenhum item encontrado_
 | `src/components/orders/newOrder/__tests__/ConfirmacaoNoMapa.test.tsx` | 9 | ConfirmacaoNoMapa · nao renderiza nada sem endereco resolvido · nao renderiza quando o provedor nao devolveu coordenada · pede a imagem estatica centrada no ponto, com marcador … |
 | `src/components/orders/newOrder/__tests__/newOrderWizard.test.tsx` | 9 | newOrder/passos (UX-117) · divide o pedido em 4 etapas com id estavel · etapa de remetente explica cada campo que falta · etapa de rota exige praca e veiculo disponivel nela … |
 | `src/components/ui/__tests__/form-field.test.tsx` | 9 | FormField (etapa 115) · associa o rotulo ao controle pelo id gerado · liga a mensagem de erro ao campo e marca aria-invalid · hint e erro convivem no aria-describedby, na ordem hint -> erro … |
-| `src/hooks/jobQueueButtons.test.ts` | 9 | Fila de Jobs nao confirma acao que nao aconteceu (M-085) · nao existe mais botao de deletar que nao apaga nada · o botao do topo recarrega, nao  · o retry real continua existindo … |
 | `src/hooks/useLalamoveUapi.test.ts` | 9 | extractOrderPage · lê data.order_base_info com valor, data e endereços reais · usa order_datetime_hts quando falta order_time e ignora item sem uuid · devolve o cursor opaco last_id, não o uuid do último item … |
 | `src/hooks/__tests__/healthChecks.probesCache.test.ts` | 9 | FE-093 - sonda de API externa com memoria · duas rodadas dentro de 5 min gastam uma unica chamada · passados 5 min a sonda e refeita · resultado ruim vale so 1 min, para a recuperacao aparecer no ciclo seguinte … |
 | `src/hooks/__tests__/useActiveAlerts.test.ts` | 9 | useActiveAlerts · deve buscar alertas ativos corretamente · deve mapear null order_id/driver_id para undefined · deve lidar com is_read null defaulting para false … |
@@ -3023,11 +3117,14 @@ _nenhum item encontrado_
 | `supabase/functions/send-notification/quiet-hours-payload.test.ts` | 9 | chamador comum perde recipients do corpo e do metadata · service_role mantem os destinatarios ad-hoc · nao muta os objetos de entrada · metadata ausente nao explode … |
 | `supabase/functions/test-notification/resolveDestino.test.ts` | 9 | whatsapp dentro da configuracao e aceito · whatsapp fora da configuracao e recusado · um destinatario fora ja recusa o lote inteiro · e-mail compara sem diferenciar maiusculas … |
 | `src/__tests__/a11y-estatica.test.ts` | 8 | etapas 129/130/131 - guardas de acessibilidade estatica · nenhum tabIndex positivo em src · nenhum autoFocus em src (etapa 116: foco programatico via useFocusOnMount) · toda <img> tem alt, inclusive multilinha … |
+| `src/components/layout/__tests__/saida-protegida.test.tsx` | 8 | SaidaProtegidaProvider (item 278) · sem formulario sujo navega direto, sem perguntar · com formulario sujo pergunta antes de trocar de tela · continuar editando mantem o usuario na tela e preserva o dado … |
 | `src/components/map/__tests__/OrderTrackingMap.test.tsx` | 8 | OrderTrackingMap (etapa 58) · mostra aviso quando o token do Mapbox não está disponível · expõe a região com rótulo acessível quando há token · não quebra sem coordenadas nem rota … |
 | `src/components/map/__tests__/mapA11yNames.test.tsx` | 8 | etapa 82 — aria-label dos controles de mapa vem do i18n · MapHistoryPanel: botão fechar usa map.actions.closeHistory · MapHistoryPanel: em inglês o aria-label muda de idioma · MapHUD: as três ações expõem nome acessível traduzido … |
 | `src/components/map/hooks/__tests__/useGoogleMapsLoader.test.ts` | 8 | useGoogleMapsLoader · reporta não configurado quando falta a chave do conector · respeita a chave injetada via env do conector · resolve imediatamente quando window.google já existe … |
 | `src/components/map/hooks/__tests__/useMapboxToken.test.ts` | 8 | useMapboxToken · retorna o token quando a edge function responde com sucesso · expõe mensagem de sessão expirada quando a edge recusa com 401 · tenta de novo (no máximo 2 vezes) quando o servidor falha com 5xx … |
+| `src/components/ui/__tests__/back-button.overlay.test.tsx` | 8 | BackButton + overlay (UX-028) · com overlay aberto fecha o overlay e nao navega · sem overlay navega para o pai declarado no route-config · UX-023: tela raiz sem anterior nao mostra Voltar … |
 | `src/components/ui/__tests__/confirmar-descarte.test.tsx` | 8 | ConfirmarDescarte (UX-127) · mostra titulo, descricao e as duas saidas · descartar chama onDescartar uma vez · continuar editando pede para fechar o alerta sem descartar … |
+| `src/components/ui/__tests__/floating-action-button.a11y.test.tsx` | 8 | FloatingActionButton - semantica de menu (etapa 122) · o gatilho anuncia a acao correta e o estado do menu · as acoes ficam dentro de um menu com itens nomeados · Esc fecha o menu … |
 | `src/hooks/systemHealth.test.ts` | 8 | painel de saude nao mostra numero inventado (M-067) · uptime e conexoes fixas nao existem mais · a disponibilidade exibida vem da metrica real · latencia da funcao continua sendo medicao real … |
 | `src/hooks/useEvaluateDriver.test.ts` | 8 | assertEvaluation (A-032) · aceita o payload plano que a edge devolve · aceita o atalho de blacklist (riskScore 10, autoBlocked true) · recusa o envelope antigo inventado em vez de estourar TypeError … |
 | `src/hooks/useLalamoveStatus.test.ts` | 8 | buildLalamoveStatus · marca os dois canais conectados e usa o e-mail como usuário · não inventa usuário quando a UAPI não manda e-mail · canal rejeitado aparece desconectado … |
@@ -3056,7 +3153,6 @@ _nenhum item encontrado_
 | `src/components/layout/__tests__/MobileBottomNav.rbac.test.tsx` | 7 | MobileBottomNav — RBAC (etapa 258) · viewer não vê Aprovações, Pedidos nem atalhos restritos · viewer nao recebe Configuracoes no menu Mais (item 864) · manager vê Aprovações e os itens de gestão … |
 | `src/components/layout/__tests__/PageHeader.test.tsx` | 7 | PageHeader · mostra um unico h1 com o titulo e a descricao · o botao de voltar chama quem decide a saida (guarda de dado nao salvo) · sem onVoltar nao inventa botao de voltar … |
 | `src/components/layout/__tests__/preferencias-menu.test.ts` | 7 | preferencias-menu (itens 621 e 622) · sem nada gravado, usa o padrao aberto e Principal expandida · guarda e devolve o menu recolhido · preferencia do tablet e tri-estado: sem escolha devolve null (padrao recolhido) … |
-| `src/components/layout/__tests__/saida-protegida.test.tsx` | 7 | SaidaProtegidaProvider (item 278) · sem formulario sujo navega direto, sem perguntar · com formulario sujo pergunta antes de trocar de tela · continuar editando mantem o usuario na tela e preserva o dado … |
 | `src/components/orders/orderDetail/__tests__/iconesVeiculo555.test.ts` | 7 | ícones de veículo do detalhe do pedido (item 555) · cobre os 14 serviceTypes do catálogo · mantém os valores legados que o banco grava · cai no carro quando o tipo é desconhecido ou vazio … |
 | `src/components/ui/__tests__/smart-breadcrumbs.links.test.tsx` | 7 | acoes rapidas da trilha de navegacao (UX-094) · acao rapida e link com href · tela de metricas tem como atalho a tela irma de mapa · acoes rapidas derivadas das rotas irmas (item 617) … |
 | `src/components/webhooks/__tests__/WebhookConfigPanel.test.tsx` | 7 | WebhookConfigPanel (item 697 / AI-5.4) · monta a URL do webhook do ambiente atual · mostra a URL ativa registrada na Lalamove · registra a URL pela acao set-webhook da edge … |
@@ -3074,6 +3170,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useRiskRules.test.ts` | 7 | useRiskRules · deve buscar e mapear regras de risco · deve retornar lista vazia sem regras · deve propagar erro … |
 | `src/hooks/__tests__/useTransicaoDeRota.test.tsx` | 7 | ux-060 — View Transitions na troca de rota · sem suporte no navegador, navega direto e nao marca a rota como animada · com suporte, abre a transicao, marca o html e so libera a foto depois da rota nova pintada · com reduced-motion escolhido em /preferences, nao usa a API e navega direto … |
 | `src/lib/permissionKey.test.ts` | 7 | permissionKey / parsePermissionKey (A-041) · ida e volta preserva o UUID inteiro · UUID nao e truncado no primeiro hifen (o bug) · separa papel e permissao corretamente para todos os papeis … |
+| `src/lib/__tests__/experiment.test.ts` | 7 | experimentos A/B de navegacao (etapa 178) · hash e o FNV-1a de 32 bits conhecido (espelhado no SQL) · o mesmo usuario cai sempre no mesmo braco · divide ~50/50 entre os dois bracos em 10 mil usuarios … |
 | `src/lib/__tests__/filaAprovacoes.test.ts` | 7 | proximoDaFila (UX-132) · decidir o primeiro leva ao segundo · decidir o do meio leva ao que ocupa o lugar dele · decidir o ultimo recua para o anterior … |
 | `src/lib/__tests__/html.test.ts` | 7 | escapeHtml · escapa as 5 entidades de HTML · escapa cada símbolo individualmente · não altera strings sem caracteres especiais … |
 | `src/lib/__tests__/lalamoveConfig554.test.ts` | 7 | lalamove-config — estado vindo do servidor (item 554) · começa tentando: sem resposta do servidor não esconde telas · não usa mais o localStorage · desliga só quando o servidor diz que falta credencial … |
@@ -3097,7 +3194,10 @@ _nenhum item encontrado_
 | `scripts/lib/build-service-worker.test.mjs` | 6 | troca o build id e as listas de hosts · builds diferentes geram sw.js diferentes, senao o navegador nunca atualiza · build id com dois pontos nao quebra o cache name · falha se o sw.js perdeu um placeholder … |
 | `src/__tests__/csp-bloqueio.test.ts` | 6 | CSP de bloqueio (etapa 133) · usa o cabecalho de bloqueio, nao o de observacao · mantem o report-uri para acompanhar violacao · trava o que nao tem excecao legitima … |
 | `src/__tests__/nav-escala-zoom.test.ts` | 6 | navegacao escala com fonte ampliada (UX-111) · o cabecalho usa min-h em vez de altura fixa · o titulo do cabecalho quebra linha em vez de truncar · a barra inferior usa min-h em vez de altura fixa … |
+| `src/components/admin/telemetry/__tests__/NavegacaoTelemetria.test.tsx` | 6 | NavegacaoTelemetria (etapa 174) · chama a RPC da navegacao com a janela de 24 h · soma os totais e mostra a mediana formatada · mostra o vazio quando nao ha evento no periodo … |
+| `src/components/admin/telemetry/__tests__/TempoPorTarefa.test.tsx` | 6 | TempoPorTarefa (etapa 170) · consulta a RPC das tarefas com 8 semanas · mostra p50 e p90 em segundos e o total de amostras · cai no rotulo cru quando a tarefa nao esta mapeada … |
 | `src/components/auth/ProtectedRoute.mfaDefault.test.tsx` | 6 | etapa 038: ProtectedRoute exige MFA por padrão · rota que nao declara a flag nao abre para quem parou no primeiro fator · quem ainda nao tem fator cai no cadastro, nao na verificacao · etapa 038: App.tsx nao tem rota sem decisao explicita … |
+| `src/components/dashboard/__tests__/selecaoPedidos.nome.test.tsx` | 6 | Selecao de pedidos — nome das caixas de selecao · a caixa da linha diz qual pedido seleciona · a caixa do cabecalho diz que seleciona a pagina toda · cai no id da Lalamove quando nao ha id interno … |
 | `src/components/lalamove/__tests__/UapiSessionRequired.test.tsx` | 6 | sessão UAPI ausente não vira erro genérico · avisa que falta configuração, com link de configuração e retry · painel do extrato mostra o caminho de configuração em vez do erro cru da edge · painel do extrato mantém o aviso de erro para falhas que não são de sessão … |
 | `src/components/lalamove/__tests__/UapiTokenPairForm.test.tsx` | 6 | UapiTokenPairForm (etapa 171) · mantem o envio bloqueado enquanto falta um dos tokens · libera o envio quando os dois tokens estao preenchidos · toggle de visibilidade mostra os dois campos … |
 | `src/components/layout/__tests__/MobileBottomNav.ariaCurrent.test.tsx` | 6 | ux-055 - a barra inferior declara aria-current · a rota atual e a unica marcada · abas de navegacao sao links e as acoes do drawer continuam botoes · em outra rota a marca acompanha … |
@@ -3119,6 +3219,7 @@ _nenhum item encontrado_
 | `src/lib/userPreferences.test.ts` | 6 | preferencias do usuario no servidor (etapa 154) · descarta modo de tema invalido vindo do banco · mantem idioma suportado e ignora idioma desconhecido · preserva chave desconhecida, para outra tela nao perder o ajuste … |
 | `src/lib/__tests__/filterValidSpecialRequests.test.ts` | 6 | filterValidSpecialRequests · remove special request restrito a outra cidade quando o serviço continua válido na nova praça · mantém o special request quando a cidade nova ainda está na lista de restrição · mantém special requests sem restrição de cidade … |
 | `src/lib/__tests__/icones-lucide.test.tsx` | 6 | icones do lucide-react - decorativos por padrao (item 218) · icone sem rotulo sai como aria-hidden · icone com aria-label continua exposto ao leitor de tela · icone com role proprio nao e escondido … |
+| `src/pages/__tests__/ApprovalsPage.atalhoFoco.test.tsx` | 6 | ApprovalsPage — atalho destrutivo so com foco na fila (WCAG 2.1.4) · tecla  · tecla  · tecla  … |
 | `src/pages/__tests__/DriversPage.bulk.test.tsx` | 6 | DriversPage — acao em massa · marcar todos seleciona os dois e mostra a barra de acoes · aprovar em massa chama a mutation uma vez por motorista · desfazer devolve cada motorista ao estado anterior (etapa 152) … |
 | `src/pages/drivers/__tests__/driverStats.test.ts` | 6 | buildDriverStats (item 732) · conta cada status sem somar BLACKLIST em aprovados · conta como recente apenas quem foi cadastrado nos ultimos 30 dias · nao inventa recente quando a data e invalida e lida com lista vazia … |
 | `src/routes/__tests__/inventario-rotas.test.ts` | 6 | ux-020 — inventario de rotas x consumidores · o parser encontra as rotas reais (nao pode passar em vazio) · tem linha na config de rotas · tem titulo de cabecalho proprio e breadcrumb que termina nela … |
@@ -3146,15 +3247,7 @@ _nenhum item encontrado_
 | `scripts/lib/service-worker-handlers.test.mjs` | 5 | item 80: SW nao mantem mais handler push nem a fila morta em Cache Storage · item 80: Background Sync acorda as abas abertas para o app drenar o IndexedDB · item 80: sync de outro tag nao acorda a aba · item 80: clique em notificacao local continua funcionando … |
 | `src/components/ErrorBoundary.rota.test.tsx` | 5 | Etapa 175 - ErrorBoundary por rota · mostra o cartao da rota, nao a tela cheia da app · sem scope mantem o fallback de tela cheia (boundary raiz) · a rota protegida por boundary volta a renderizar quando o erro e corrigido … |
 | `src/components/RouteLoadingGuard.test.tsx` | 5 | RouteLoadingGuard (item 483) · espera 10s antes de desistir e mostra Tentar de novo e Voltar para o pai · rota que nao carrega vira cartao de erro com Voltar para o pai · navegar so mudando a query nao expira o temporizador com a tela ja montada … |
-| `src/components/import/__tests__/csvImportUtil.test.ts` | 5 | csvImportUtil · normaliza cabecalho sem acento, minusculo e com underscore · acha a coluna pelo nome normalizado, devolvendo o cabecalho original · cai para correspondencia parcial quando nao ha nome exato … |
-| `src/components/layout/RouteSkeleton.test.tsx` | 5 | RouteSkeleton (item 481) · %s usa esqueleto %s · tem um unico status acessivel e o corpo do esqueleto fica escondido dos leitores de tela · nao estoura o conteudo principal enquanto carrega (axe scrollable-region-focusable) … |
-| `src/components/layout/__tests__/MobileBottomNav.contraste.test.ts` | 5 | contraste AA do menu inferior mobile — tema %s (item 489) · rotulo inativo (muted-foreground sobre background) atinge 4,5:1 · rotulo ativo (primary sobre background) atinge 4,5:1 · MobileBottomNav usa os tokens comprovados (item 489) … |
-| `src/components/layout/__tests__/MobileSidebar.teclado.test.tsx` | 5 | UX-114 — teclado na gaveta mobile · seta para baixo leva do primeiro ao segundo item focável · seta para cima volta do segundo para o primeiro · End vai para o último item e Home volta para o primeiro … |
-| `src/components/layout/__tests__/Sidebar.persistencia.test.tsx` | 5 | Sidebar — estado do menu persistido (itens 621 e 622) · reabre com o menu recolhido quando o usuario recolheu antes de recarregar · grava o recolhimento ao alternar o menu · no tablet (768–1023px) o menu nasce recolhido e expandir grava a escolha do tablet … |
-| `src/components/layout/__tests__/navegacaoFeedbackVisual.test.ts` | 5 | UX-087: retorno visual de clique nos itens de navegacao · %s tem active:scale no link do item e respeita motion-reduce · as migalhas tambem afundam no clique · UX-088: h1 sem gradiente e legivel em alto contraste … |
-| `src/components/layout/__tests__/navigation-a11y.test.tsx` | 5 | acessibilidade da navegacao (UX-115) · menu lateral: item ativo marcado com aria-current e categoria alterna aria-expanded · barra inferior: uma unica rota marcada e o botao Mais anuncia aberto/fechado · gaveta mobile: item da rota atual tem aria-current e categorias anunciam estado … |
-| `src/components/map/hooks/__tests__/useMapAlerts.test.ts` | 5 | useMapAlerts · detecta fora de rota via is_on_route=false · registra timestamp de parada e o preserva enquanto continua parado · calcula tendência de ETA (improving / worsening / stable) … |
-| … +235 linhas — lista completa em `context.json` | | |
+| … +266 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3346,6 +3439,8 @@ _nenhum item encontrado_
 | `notify_lalamove_quota_low` | `supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql` |
 | `notify_webhook_security_event` | `supabase/migrations/20261203230000_alertas_seguranca_enfileiram_entrega.sql` |
 | `notify` | `supabase/migrations/20261209211000_message_fallback_job_type.sql` |
+| `notify_whatsapp` | `supabase/migrations/20261219121010_navegacao_alerta_regressao.sql` |
+| `notify_webhook_security_event` | `supabase/migrations/20261219140000_webhook_status_de_job.sql` |
 | `notify_` | `supabase/migrations/20261221090000_escalonamento_janela_24h.sql` |
 | `notify_bitrix24_task` | `supabase/migrations/20261221090000_escalonamento_janela_24h.sql` |
 | `notify_email` | `supabase/migrations/20261221090000_escalonamento_janela_24h.sql` |
@@ -3354,6 +3449,8 @@ _nenhum item encontrado_
 | `notify_whatsapp` | `supabase/migrations/20261221090000_escalonamento_janela_24h.sql` |
 | `notify` | `supabase/migrations/20261221104000_trigger_atividade_mensagem.sql` |
 | `notify_bitrix24_task` | `supabase/migrations/20261221150000_descomissiona_bitrix24.sql` |
+| `notify_zapp_group` | `supabase/migrations/20261221153101_desliga_bitrix24.sql` |
+| `notify_zapp_message` | `supabase/migrations/20261221153101_desliga_bitrix24.sql` |
 | `notify_whatsapp` | `supabase/migrations/20261224140000_alert_driver_no_confirmation.sql` |
 | `notify_whatsapp` | `supabase/migrations/20261226153100_alert_configurations_mensageria_operacional.sql` |
 | `notify_` | `supabase/migrations/20261229000000_alerta_canal_zapp_substitui_bitrix.sql` |
@@ -3395,11 +3492,11 @@ _nenhum item encontrado_
 | quebra com "supabaseUrl is required" e o teste acusa falha falsa. O CI | `playwright.config.ts` |
 | sobe. Os valores antigos (51 / 40 / 43 / 49) foram medidos apenas sobre | `vitest.config.ts` |
 | Item 483: o carregamento tem limite de 10 s e oferece Tentar de novo/Voltar. | `src/App.tsx` |
-| Dashboard (item 51 — papel mínimo viewer) */} | `src/App.tsx` |
 | validação vira uma violação de CSP. `jitless` desliga o gerador de código e | `src/main.tsx` |
 | mantém a validação pelo interpretador — nada muda para quem usa os schemas. | `src/main.tsx` |
 | * Gráfico de tendência de longo prazo (série mensal agregada) da proporção de | `src/components/admin/telemetry/ContractVersionMonthlyTrend.tsx` |
 | Tendência de longo prazo (série mensal consolidada) */} | `src/components/admin/telemetry/ContractVersionUsagePanel.tsx` |
+| "usuarios" de cada variante deve ficar proxima da metade do total. As | `src/components/admin/telemetry/ExperimentosDeNavegacao.tsx` |
 | "urgente" no indicador, ela não pode continuar parecendo "atenção" aqui. | `src/components/approvals/WaitingTimeCounter.tsx` |
 | Check permission | `src/components/auth/PermissionGate.tsx` |
 | normalmente; so 18 das 49 rotas tinham a flag. Quem deve ficar sem declara | `src/components/auth/ProtectedRoute.tsx` |
@@ -3611,12 +3708,17 @@ _nenhum item encontrado_
 | cidr (opcionais). Cada linha passa pela mesma validacao do formulario manual. | `src/pages/ip-whitelist/ImportIPsDialog.tsx` |
 | * Rótulo de negócio para cada função geo (a chave é o CHECK do banco). */ | `src/pages/mapsSettings/constantes.ts` |
 | O clique no checkbox ou em "Todos" nao pode abrir/fechar o modulo. | `src/pages/permissions/PermissionModuleList.tsx` |
+| O nome da permissao fica num <span> irmao (linha acima), sem | `src/pages/permissions/PermissionModuleList.tsx` |
+| "interruptor, ligado". Em RBAC, ligar a permissao errada e | `src/pages/permissions/PermissionModuleList.tsx` |
 | regra dos demais paineis (`deliveryDurationMinutes` descarta horario invertido e | `src/pages/reports/useReportData.ts` |
 | A-FE-20: a falha de rede/permissao ficava so no log e a tela mostrava os | `src/pages/reports/useReportData.ts` |
 | no mesmo laco, com a mesma regra (deliveryDurationMinutes descarta horario | `src/pages/reports/useReportData.ts` |
 | * Item 617: pai apenas para o atalho rapido do breadcrumb (irma de negocio em | `src/routes/route-config.ts` |
 | * Item 617: quantos atalhos a trilha mostra no maximo. */ | `src/routes/route-config.ts` |
 | mesmo pai de atalho; no maximo `MAX_ACOES_RAPIDAS`. Antes era um record | `src/routes/route-config.ts` |
+| * Papel minimo exigido pelo `ProtectedRoute` do `App.tsx`. */ | `src/routes/route-config.ts` |
+| Item 51: papel minimo viewer. | `src/routes/route-config.ts` |
+| * Somente admin, com o segundo fator obrigatorio (etapa 37). */ | `src/routes/route-config.ts` |
 | * Item 617: irmao de negocio que mora em outra secao (`/drivers` e resolvido em | `src/routes/route-config.ts` |
 | * Item 620: a regra de "item de menu ativo" num lugar so. Antes cada menu | `src/routes/route-config.ts` |
 | resposta no maximo de linhas (1000) sem devolver erro. Acima disso o mapa | `src/services/drivers.ts` |
@@ -3624,6 +3726,10 @@ _nenhum item encontrado_
 | Falhar aqui nao pode impedir a acao em si: o desfazer degrada para devolver | `src/services/drivers.ts` |
 | * Reabre a solicitacao somente se ela ainda estiver no status que a decisao deixou. */ | `src/services/drivers.ts` |
 | regra continuava la (item 856). Com `.select()->count`, zero linha e erro. | `src/services/ipWhitelist.ts` |
+| maximo 3 requests em vez de 20. | `src/services/navigationTelemetry.ts` |
+| Falha de telemetria nunca aparece para o operador (mesma regra do web-vitals). | `src/services/navigationTelemetry.ts` |
+| de tela nao pode depender da telemetria. | `src/services/navigationTelemetry.ts` |
+| de crescer sem limite. | `src/services/navigationTelemetry.ts` |
 | Pagina de 1000 em 1000 (limite padrao do PostgREST) ate o setimo lote, para | `src/services/orders.ts` |
 | PostgREST devolve no maximo 1000 linhas por request. Sem paginar, o relatorio | `src/services/reportData.ts` |
 | subcontava total, concluidos, cancelados, taxa no prazo e distribuicoes. | `src/services/reportData.ts` |
@@ -3678,13 +3784,4 @@ _nenhum item encontrado_
 | index.ts:104 usa Number(src.limit): string numérica é aceita e o clamp | `supabase/functions/_shared/schemas.ts` |
 | lido aqui. A validação roda sobre o texto já lido, sem reconsumir o stream. | `supabase/functions/_shared/schemas.ts` |
 | e deixa o job em loop PROCESSING→PENDING→PROCESSING para sempre. Toda regra de negócio | `supabase/functions/_shared/schemas.ts` |
-| index.ts:682-684 delega a validação à Lalamove (422 com o campo exato). | `supabase/functions/_shared/schemas.ts` |
-| O handler DEVE remover `action`/`orderId` antes de repassar (passo 5 das notas). | `supabase/functions/_shared/schemas.ts` |
-| mensagem a um numero avulso. Limite de 1000 caracteres porque acima disso a | `supabase/functions/_shared/schemas.ts` |
-| - Fire-and-forget: NUNCA deve quebrar ou atrasar o fluxo principal. | `supabase/functions/_shared/telemetry.ts` |
-| Ambiente sem credenciais (ex.: testes): apenas log. | `supabase/functions/_shared/telemetry.ts` |
-| * A regra e gravar o serviceType real em `service_type` (text com CHECK dos 14 | `supabase/functions/_shared/vehicleType.ts` |
-| coleta - via Avenida" com um "A" acentuado custa 2. A regra e agressiva de | `supabase/functions/_shared/channels/sms.ts` |
-| é o mesmo do WhatsApp, então reusar a regra evita divergência entre canais. | `supabase/functions/_shared/channels/zapp.ts` |
-| Mesmo limite do contrato (`integration-messages`, GROUP_JID): id curto demais | `supabase/functions/_shared/channels/zapp.ts` |
-| … +254 linhas — lista completa em `context.json` | |
+| … +267 linhas — lista completa em `context.json` | |

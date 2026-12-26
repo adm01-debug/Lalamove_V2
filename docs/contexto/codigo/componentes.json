@@ -1,16 +1,24 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 338,
+ "total": 348,
  "orfaos": 0,
  "nomes_duplicados": {
   "Command": [
    "src/components/ui/command.tsx",
    "src/lib/icones-lucide.tsx"
   ],
+  "ExtendedFAB": [
+   "src/components/ui/fab-variants.tsx",
+   "src/components/ui/floating-action-button.tsx"
+  ],
   "LiveIndicator": [
    "src/components/ui/data-refresh-indicator.tsx",
    "src/components/ui/dataRefreshIndicator/LiveIndicator.tsx"
+  ],
+  "MiniFAB": [
+   "src/components/ui/fab-variants.tsx",
+   "src/components/ui/floating-action-button.tsx"
   ],
   "OrderCard": [
    "src/components/dashboard/ordersTable/OrderCard.tsx",
@@ -23,6 +31,10 @@
   "Sheet": [
    "src/components/ui/sheet.tsx",
    "src/lib/icones-lucide.tsx"
+  ],
+  "SpeedDialFAB": [
+   "src/components/ui/fab-variants.tsx",
+   "src/components/ui/floating-action-button.tsx"
   ],
   "SyncStatusBadge": [
    "src/components/ui/data-refresh-indicator.tsx",
@@ -40,11 +52,28 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 267,
+   "linhas": 302,
    "dominio": null,
    "hooks_locais": [
     "useNavigationHistory",
     "useScrollRestoration"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/AlcanceDaNavegacao.tsx",
+   "exports": [
+    "AlcanceDaNavegacao"
+   ],
+   "export_default": null,
+   "linhas": 144,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useNavegacaoProfundidadeLargura",
+    "useNavegacaoRotasSemVisita"
    ],
    "tabelas": [],
    "edges": [],
@@ -85,6 +114,86 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/telemetry/ExperimentosDeNavegacao.tsx",
+   "exports": [
+    "ExperimentosDeNavegacao"
+   ],
+   "export_default": null,
+   "linhas": 146,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useNavegacaoExperimentos"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/FunilDoWizard.tsx",
+   "exports": [
+    "FunilDoWizard"
+   ],
+   "export_default": null,
+   "linhas": 92,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useNavegacaoWizardFunil"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/MapaDeCalorDosCliques.tsx",
+   "exports": [
+    "MapaDeCalorDosCliques"
+   ],
+   "export_default": null,
+   "linhas": 187,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useNavegacaoHeatmapCliques"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/NavegacaoTelemetria.tsx",
+   "exports": [
+    "NavegacaoTelemetria"
+   ],
+   "export_default": null,
+   "linhas": 187,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useNavegacaoVisaoGeral"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/RegressoesDeNavegacao.tsx",
+   "exports": [
+    "RegressoesDeNavegacao"
+   ],
+   "export_default": null,
+   "linhas": 78,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useNavegacaoRegressoes"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/telemetry/TelemetryCharts.tsx",
    "exports": [
     "TelemetryCharts"
@@ -93,6 +202,22 @@
    "linhas": 195,
    "dominio": "components/admin",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/TempoPorTarefa.tsx",
+   "exports": [
+    "TempoPorTarefa"
+   ],
+   "export_default": null,
+   "linhas": 92,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useNavegacaoTarefas"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -160,7 +285,7 @@
     "AlertsDetailDialog"
    ],
    "export_default": null,
-   "linhas": 143,
+   "linhas": 144,
    "dominio": "components/alerts",
    "hooks_locais": [],
    "tabelas": [],
@@ -296,7 +421,7 @@
     "MFAVerify"
    ],
    "export_default": null,
-   "linhas": 127,
+   "linhas": 135,
    "dominio": "components/auth",
    "hooks_locais": [
     "useMFA"
@@ -607,7 +732,7 @@
     "OrderCard"
    ],
    "export_default": null,
-   "linhas": 153,
+   "linhas": 154,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -636,7 +761,7 @@
     "OrdersTableDesktop"
    ],
    "export_default": null,
-   "linhas": 266,
+   "linhas": 271,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -954,7 +1079,7 @@
     "AppLayout"
    ],
    "export_default": null,
-   "linhas": 399,
+   "linhas": 402,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAccessibility",
@@ -968,6 +1093,7 @@
     "useIsMobile",
     "useOrdersRealtime",
     "usePermissions",
+    "useRegistroDeNavegacao",
     "useSaidaProtegida",
     "useSincroniaEntreAbas",
     "useVoltarComAtalho"
@@ -1077,11 +1203,12 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 322,
+   "linhas": 342,
    "dominio": "components/layout",
    "hooks_locais": [
     "useActiveAlerts",
     "useApprovalStats",
+    "useExperiment",
     "useNavigationHistory",
     "useOverlayRegistrado",
     "useOverlayStack",
@@ -1138,9 +1265,11 @@
     "RouteProgressBar"
    ],
    "export_default": null,
-   "linhas": 36,
+   "linhas": 38,
    "dominio": "components/layout",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useNavV2Ativa"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -1166,7 +1295,7 @@
     "SaidaProtegidaProvider"
    ],
    "export_default": null,
-   "linhas": 81,
+   "linhas": 87,
    "dominio": "components/layout",
    "hooks_locais": [
     "useTransicaoDeRota"
@@ -1564,7 +1693,7 @@
     "AddressAutocomplete"
    ],
    "export_default": null,
-   "linhas": 459,
+   "linhas": 470,
    "dominio": "components/orders",
    "hooks_locais": [
     "useAddressSearch",
@@ -1584,7 +1713,7 @@
     "CepQuickFill"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 134,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -1806,7 +1935,7 @@
     "NewOrderDialog"
    ],
    "export_default": null,
-   "linhas": 161,
+   "linhas": 175,
    "dominio": "components/orders",
    "hooks_locais": [
     "useBloquearVoltar",
@@ -2299,9 +2428,10 @@
     "BackButton"
    ],
    "export_default": null,
-   "linhas": 135,
+   "linhas": 172,
    "dominio": "components/ui",
    "hooks_locais": [
+    "useExperiment",
     "useNavigationHistory",
     "useOverlayStack",
     "useVoltarBloqueado"
@@ -2338,7 +2468,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 177,
+   "usado_por": 178,
    "orfao": false
   },
   {
@@ -2358,7 +2488,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 125,
+   "usado_por": 132,
    "orfao": false
   },
   {
@@ -2648,13 +2778,32 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/ui/floating-action-button.tsx",
+   "arquivo": "src/components/ui/fab-variants.tsx",
    "exports": [
-    "FloatingActionButton",
-    "FloatingActionButtonRef"
+    "ExtendedFAB",
+    "MiniFAB",
+    "SpeedDialFAB"
    ],
    "export_default": null,
-   "linhas": 394,
+   "linhas": 134,
+   "dominio": "components/ui",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ui/floating-action-button.tsx",
+   "exports": [
+    "ExtendedFAB",
+    "FloatingActionButton",
+    "FloatingActionButtonRef",
+    "MiniFAB",
+    "SpeedDialFAB"
+   ],
+   "export_default": null,
+   "linhas": 440,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -2702,7 +2851,7 @@
     "OrderPreview"
    ],
    "export_default": null,
-   "linhas": 245,
+   "linhas": 274,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -2939,7 +3088,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 30,
+   "usado_por": 37,
    "orfao": false
   },
   {
@@ -3007,7 +3156,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "orfao": false
   },
   {
@@ -3204,7 +3353,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "orfao": false
   },
   {
@@ -3337,15 +3486,48 @@
    "orfao": false
   },
   {
+   "arquivo": "src/hooks/ExperimentsProvider.tsx",
+   "exports": [
+    "ExperimentsProvider"
+   ],
+   "export_default": null,
+   "linhas": 35,
+   "dominio": "hooks",
+   "hooks_locais": [
+    "useAuth",
+    "useFeatureFlags"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/hooks/navegacaoProviders.tsx",
    "exports": [
     "NavigationHistoryProvider",
     "OverlayStackProvider"
    ],
    "export_default": null,
-   "linhas": 98,
+   "linhas": 105,
    "dominio": "hooks",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/hooks/NavV2Provider.tsx",
+   "exports": [
+    "NavV2Provider"
+   ],
+   "export_default": null,
+   "linhas": 16,
+   "dominio": "hooks",
+   "hooks_locais": [
+    "useFeatureFlag"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -3406,7 +3588,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "orfao": false
   },
   {
@@ -3615,7 +3797,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 281,
+   "usado_por": 289,
    "orfao": false
   },
   {
@@ -3624,7 +3806,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 467,
+   "linhas": 491,
    "dominio": "pages",
    "hooks_locais": [
     "useLimparQueryTelemetry",
@@ -3849,7 +4031,7 @@
     "AlertConfigurationsPage"
    ],
    "export_default": null,
-   "linhas": 440,
+   "linhas": 444,
    "dominio": "pages",
    "hooks_locais": [
     "useAlertConfigurations",
@@ -3868,7 +4050,7 @@
     "AlertsPage"
    ],
    "export_default": null,
-   "linhas": 385,
+   "linhas": 400,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveAlerts",
@@ -3923,7 +4105,7 @@
     "PermanentDecisionDialog"
    ],
    "export_default": null,
-   "linhas": 128,
+   "linhas": 132,
    "dominio": "pages/approvals",
    "hooks_locais": [],
    "tabelas": [],
@@ -3937,7 +4119,7 @@
     "ApprovalsPage"
    ],
    "export_default": null,
-   "linhas": 737,
+   "linhas": 754,
    "dominio": "pages",
    "hooks_locais": [
     "useApprovalAchievements",
@@ -3961,7 +4143,7 @@
     "AuthPage"
    ],
    "export_default": null,
-   "linhas": 319,
+   "linhas": 321,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -4106,7 +4288,7 @@
     "DriverEditDialog"
    ],
    "export_default": null,
-   "linhas": 180,
+   "linhas": 181,
    "dominio": "pages/drivers",
    "hooks_locais": [
     "useUpdateDriver"
@@ -4281,7 +4463,7 @@
     "ForgotPasswordPage"
    ],
    "export_default": "ForgotPasswordPage",
-   "linhas": 200,
+   "linhas": 201,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -4480,7 +4662,7 @@
     "JobQueuePage"
    ],
    "export_default": "JobQueuePage",
-   "linhas": 465,
+   "linhas": 565,
    "dominio": "pages",
    "hooks_locais": [
     "useAddJob",
@@ -4572,7 +4754,7 @@
     "LiveMapPage"
    ],
    "export_default": null,
-   "linhas": 460,
+   "linhas": 450,
    "dominio": "pages",
    "hooks_locais": [
     "useFeatureFlag"
@@ -5135,7 +5317,7 @@
     "OrdersPage"
    ],
    "export_default": null,
-   "linhas": 507,
+   "linhas": 516,
    "dominio": "pages",
    "hooks_locais": [
     "useHeaderActions",
@@ -5189,7 +5371,7 @@
     "PermissionModuleList"
    ],
    "export_default": null,
-   "linhas": 145,
+   "linhas": 151,
    "dominio": "pages/permissions",
    "hooks_locais": [],
    "tabelas": [],
@@ -5359,7 +5541,7 @@
     "ResetPasswordPage"
    ],
    "export_default": "ResetPasswordPage",
-   "linhas": 270,
+   "linhas": 274,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

@@ -2,174 +2,174 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "3f7dbafc91d0efae9310eb82bcee3c6488debd0c",
+  "commit": "3ccb7903a86471e325a620897a7762ad3446201a",
   "branch": "main",
-  "data_commit": "2026-12-23T19:50:54Z",
+  "data_commit": "2026-12-26T11:12:05-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
    {
-    "sha": "3f7dbaf",
-    "data": "2026-12-23",
-    "assunto": "fix(busca): resultados da busca rapida usam os links canonicos (#1710)"
+    "sha": "3ccb790",
+    "data": "2026-12-26",
+    "assunto": "ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)"
    },
    {
-    "sha": "b7069f8",
-    "data": "2026-12-23",
-    "assunto": "feat(ux): esqueleto por rota, barra de progresso e teste do tentar de novo (itens 480, 481, 132, 133) (#1702)"
+    "sha": "4b6714e",
+    "data": "2026-12-26",
+    "assunto": "fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)"
    },
    {
-    "sha": "7583419",
-    "data": "2026-12-23",
-    "assunto": "docs(design): publica auditoria de design e plano de 150 etapas (#1699)"
+    "sha": "5a6e786",
+    "data": "2026-12-26",
+    "assunto": "fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)"
    },
    {
-    "sha": "5364a57",
-    "data": "2026-12-23",
-    "assunto": "chore(deps): bump es-toolkit from 1.47.1 to 1.54.0 (#1687)"
+    "sha": "1f42d1d",
+    "data": "2026-12-26",
+    "assunto": "fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)"
    },
    {
-    "sha": "bcc425a",
-    "data": "2026-12-22",
-    "assunto": "feat(n8n): tira o Bitrix24 dos fluxos Lalamove (F00-F04) (#1676)"
+    "sha": "a8ebe33",
+    "data": "2026-12-26",
+    "assunto": "fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)"
    },
    {
-    "sha": "76a3fd5",
-    "data": "2026-12-22",
-    "assunto": "docs(auditoria): retrato das 45 branches vivas e o que de fato nao foi incorporado (#1681)"
+    "sha": "aacf857",
+    "data": "2026-12-26",
+    "assunto": "fix(a11y): busca de CEP avisa o erro e o endereco encontrado (#1783)"
    },
    {
-    "sha": "503b7c1",
-    "data": "2026-12-22",
-    "assunto": "docs(cron): registra que a duplicata do job de passkey nao existe mais (#1689)"
+    "sha": "74550f9",
+    "data": "2026-12-26",
+    "assunto": "fix(a11y): caixas de selecao de pedido dizem qual pedido marcam (#1782)"
    },
    {
-    "sha": "d223d26",
-    "data": "2026-12-22",
-    "assunto": "fix(build): remove copia duplicada do radix dialog no bundle (#1684)"
+    "sha": "3b6ef5e",
+    "data": "2026-12-26",
+    "assunto": "fix(a11y): interruptores de permissao dizem qual permissao ligam (#1781)"
    },
    {
-    "sha": "8dcf11a",
-    "data": "2026-12-22",
-    "assunto": "chore(inventario): regenera retrato do sistema (35 edges, sem Bitrix) e sobe timeout da consulta (#1678)"
+    "sha": "0d64813",
+    "data": "2026-12-26",
+    "assunto": "fix(a11y): preenchimento automatico e nome dos controles no acesso (#1780)"
    },
    {
-    "sha": "bf28c15",
-    "data": "2026-12-22",
-    "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1672)"
+    "sha": "5ac8c09",
+    "data": "2026-12-26",
+    "assunto": "fix(a11y): previa do pedido acessivel por teclado (#1779)"
    },
    {
-    "sha": "f85f357",
-    "data": "2026-12-22",
-    "assunto": "chore(deps): bump i18next-browser-languagedetector from 8.2.0 to 8.3.1 (#1383)"
+    "sha": "cb27fd3",
+    "data": "2026-12-26",
+    "assunto": "fix(a11y): campo do codigo MFA ganha nome acessivel (#1778)"
    },
    {
-    "sha": "9df7c94",
-    "data": "2026-12-22",
-    "assunto": "chore(deps): bump @radix-ui/react-dialog from 1.3.1 to 1.3.4 (#1382)"
+    "sha": "2db6fc3",
+    "data": "2026-12-26",
+    "assunto": "fix(a11y): Esc no autocomplete fecha a lista, nao o pedido inteiro (#1777)"
    },
    {
-    "sha": "7f81066",
-    "data": "2026-12-22",
-    "assunto": "chore(deps-dev): bump @playwright/test from 1.56.0 to 1.66.0 (#1385)"
+    "sha": "b479941",
+    "data": "2026-12-26",
+    "assunto": "fix(a11y): atalho que aprova motorista so vale com foco na fila (#1776)"
    },
    {
-    "sha": "509ada2",
-    "data": "2026-12-22",
-    "assunto": "chore(deps-dev): bump @testing-library/jest-dom from 6.9.1 to 8.0.0 (#1381)"
+    "sha": "c05ec45",
+    "data": "2026-12-26",
+    "assunto": "docs(auditoria): relatorio de performance, SEO e responsividade (#1767)"
    },
    {
-    "sha": "519a8ad",
-    "data": "2026-12-22",
-    "assunto": "chore(deps): bump fuse.js from 7.4.2 to 7.5.0 (#1379)"
+    "sha": "3ce4164",
+    "data": "2026-12-26",
+    "assunto": "docs(auditoria): acessibilidade do front — 32 confirmados, 6 refutados (#1772)"
    },
    {
-    "sha": "121a551",
-    "data": "2026-12-22",
-    "assunto": "chore(deps): bump @radix-ui/react-tabs from 1.2.1 to 1.2.4 (#1378)"
+    "sha": "26bc4b3",
+    "data": "2026-12-26",
+    "assunto": "fix(responsivo): paineis do mapa sem largura e modal do motorista recortado (#1768)"
    },
    {
-    "sha": "e0d4b6a",
-    "data": "2026-12-22",
-    "assunto": "chore(deps): bump @radix-ui/react-label from 2.1.17 to 2.1.20 (#1377)"
+    "sha": "7f206a2",
+    "data": "2026-12-26",
+    "assunto": "fix(pedidos): contato salvo deixa de herdar a coordenada antiga (#1766)"
    },
    {
-    "sha": "a9e1dae",
-    "data": "2026-12-22",
-    "assunto": "ci(edges): apaga de producao a function que saiu do repositorio (#1675)"
+    "sha": "a7b625d",
+    "data": "2026-12-26",
+    "assunto": "fix(bundle): consolida as copias aninhadas do Radix e devolve o budget ao verde (#1790)"
    },
    {
-    "sha": "828c705",
-    "data": "2026-12-22",
-    "assunto": "ci: regera o grafo do Graphify todo dia e entrega por PR (#1674)"
+    "sha": "0f9eafe",
+    "data": "2026-12-26",
+    "assunto": "chore: atualiza o grafo do Graphify [auto] (#1788)"
    },
    {
-    "sha": "6bf1dd7",
-    "data": "2026-12-21",
-    "assunto": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#1673)"
+    "sha": "9f2c38c",
+    "data": "2026-12-25",
+    "assunto": "chore(deps): bump @radix-ui/react-select from 2.2.5 to 2.5.1 (#1729)"
    },
    {
-    "sha": "0f0d522",
-    "data": "2026-12-21",
-    "assunto": "fix: sonda pos-deploy aceita 405 de edge que so recebe POST (#1659)"
+    "sha": "d0e3e21",
+    "data": "2026-12-25",
+    "assunto": "chore(deps): bump @radix-ui/react-dialog from 1.3.4 to 1.3.6 (#1724)"
    },
    {
-    "sha": "e4073e4",
-    "data": "2026-12-21",
-    "assunto": "chore: sincroniza o ledger de migrations de producao (#1671)"
+    "sha": "7bc591c",
+    "data": "2026-12-25",
+    "assunto": "feat(cotacao): compara o preco da API v3 com o da UAPI no mesmo trecho (AI-4.7r) (#1753)"
    },
    {
-    "sha": "c8eb46a",
-    "data": "2026-12-21",
-    "assunto": "fix(tipos): restaura tipos das tabelas de arquivo do Bitrix e limpa hook de alertas (#1669)"
+    "sha": "b00504b",
+    "data": "2026-12-25",
+    "assunto": "chore(deps): bump @radix-ui/react-separator from 1.1.15 to 1.2.4 (#1726)"
    },
    {
-    "sha": "f176f86",
-    "data": "2026-12-21",
-    "assunto": "chore(bitrix): limpa o schema do Bitrix24 em producao (tabelas, colunas, triggers, CHECKs) (#1667)"
+    "sha": "5a2b764",
+    "data": "2026-12-25",
+    "assunto": "chore(deps): bump @tanstack/react-query from 5.108.4 to 5.108.9 (#1723)"
    },
    {
-    "sha": "0d4bb61",
-    "data": "2026-12-21",
-    "assunto": "fix(tipos): adiciona tipos das tabelas e view do barramento de eventos (#1668)"
+    "sha": "a539a99",
+    "data": "2026-12-25",
+    "assunto": "chore(deps): bump mapbox-gl from 3.30.0 to 3.37.1 (#1730)"
    }
   ],
-  "arquivos_mudados_7d": 2320,
+  "arquivos_mudados_7d": 432,
   "pastas_mais_mudadas_30d": [
    {
-    "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 199
-   },
-   {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 196
+    "mudancas": 200
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 189
+    "mudancas": 197
+   },
+   {
+    "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
+    "mudancas": 178
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 148
+    "mudancas": 156
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 145
+    "mudancas": 139
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 93
+    "mudancas": 96
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 88
-   },
-   {
-    "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 66
+    "mudancas": 91
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 53
+    "mudancas": 56
+   },
+   {
+    "pasta": "supabase/functions/lalamove-api",
+    "mudancas": 56
    },
    {
     "pasta": "supabase/functions/lalamove-webhook",
@@ -177,44 +177,56 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 47
-   },
-   {
-    "pasta": "src/integrations/supabase",
-    "mudancas": 40
+    "mudancas": 49
    },
    {
     "pasta": "supabase/functions/geo-gateway",
-    "mudancas": 40
+    "mudancas": 41
+   },
+   {
+    "pasta": "src/integrations/supabase",
+    "mudancas": 36
    },
    {
     "pasta": "inventario/estado/rotas.json",
-    "mudancas": 37
+    "mudancas": 34
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 33
+    "mudancas": 34
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 182
+    "mudancas": 160
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 37
+    "mudancas": 34
    },
    {
-    "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 22
+    "arquivo": "package-lock.json",
+    "mudancas": 20
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 20
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 17
+    "mudancas": 19
+   },
+   {
+    "arquivo": "supabase/functions/lalamove-api/index.ts",
+    "mudancas": 14
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "src/components/layout/MobileBottomNav.tsx",
     "mudancas": 13
    },
    {
@@ -222,43 +234,23 @@
     "mudancas": 13
    },
    {
-    "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/components/layout/Header.tsx",
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/layout/MobileBottomNav.tsx",
-    "mudancas": 12
+    "arquivo": "src/App.tsx",
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 11
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/routes/route-config.ts",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/App.tsx",
-    "mudancas": 10
    },
    {
     "arquivo": "src/components/layout/MobileSidebar.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+    "arquivo": "src/routes/route-config.ts",
     "mudancas": 10
    },
    {
@@ -266,19 +258,27 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/agentes/github-ci.md",
-    "mudancas": 8
+    "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 9
    },
    {
-    "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 8
+    "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 9
    },
    {
     "arquivo": "performance-budget.json",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/CRON_JOBS.md",
     "mudancas": 8
    },
    {
     "arquivo": "src/hooks/useCommandPaletteSearch.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/OrdersPage.tsx",
     "mudancas": 8
    },
    {
@@ -290,48 +290,48 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/contracts/schemas.generated.ts",
+    "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useAlertConfigurations.ts",
+    "arquivo": "src/contracts/schemas.generated.ts",
     "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 277
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 8
+    "commits": 16
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 1
+    "commits": 7
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 2254,
-  "arquivos_codigo": 1570,
-  "linhas_codigo": 230584,
+  "arquivos_total": 2371,
+  "arquivos_codigo": 1629,
+  "linhas_codigo": 236620,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
   "itens_menu": 50,
   "modulos": 56,
-  "componentes": 338,
-  "hooks": 146,
+  "componentes": 348,
+  "hooks": 158,
   "edge_functions": 35,
-  "tabelas": 103,
-  "migrations": 343,
-  "cron_jobs": 37,
-  "testes": 635,
+  "tabelas": 106,
+  "migrations": 368,
+  "cron_jobs": 39,
+  "testes": 669,
   "workflows": 11,
   "scripts": 132,
-  "docs_md": 163
+  "docs_md": 191
  },
  "por_pasta": {
   "e2e/a11y.e2e.ts": {
@@ -488,7 +488,7 @@
   },
   "scripts/ai-context": {
    "arquivos": 3,
-   "linhas": 1543
+   "linhas": 1568
   },
   "scripts/check-migrations.mjs": {
    "arquivos": 1,
@@ -512,7 +512,7 @@
   },
   "scripts/docs": {
    "arquivos": 1,
-   "linhas": 198
+   "linhas": 224
   },
   "scripts/eslint": {
    "arquivos": 1,
@@ -524,7 +524,7 @@
   },
   "scripts/inventario": {
    "arquivos": 4,
-   "linhas": 848
+   "linhas": 885
   },
   "scripts/legacy": {
    "arquivos": 21,
@@ -556,23 +556,23 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 267
+   "linhas": 302
   },
   "src/__tests__": {
    "arquivos": 11,
    "linhas": 711
   },
   "src/components": {
-   "arquivos": 381,
-   "linhas": 48467
+   "arquivos": 405,
+   "linhas": 50990
   },
   "src/contracts": {
    "arquivos": 3,
-   "linhas": 1310
+   "linhas": 1338
   },
   "src/hooks": {
-   "arquivos": 218,
-   "linhas": 29819
+   "arquivos": 236,
+   "linhas": 30866
   },
   "src/i18n": {
    "arquivos": 2,
@@ -580,27 +580,27 @@
   },
   "src/integrations": {
    "arquivos": 23,
-   "linhas": 6197
+   "linhas": 6356
   },
   "src/lib": {
-   "arquivos": 135,
-   "linhas": 10998
+   "arquivos": 139,
+   "linhas": 11197
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 50
   },
   "src/pages": {
-   "arquivos": 184,
-   "linhas": 33177
+   "arquivos": 189,
+   "linhas": 33781
   },
   "src/routes": {
    "arquivos": 8,
-   "linhas": 899
+   "linhas": 1058
   },
   "src/services": {
-   "arquivos": 13,
-   "linhas": 1565
+   "arquivos": 15,
+   "linhas": 2039
   },
   "src/test": {
    "arquivos": 1,
@@ -615,8 +615,8 @@
    "linhas": 816
   },
   "supabase/functions": {
-   "arquivos": 353,
-   "linhas": 57970
+   "arquivos": 359,
+   "linhas": 58690
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -634,7 +634,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 2324
+   "linhas": 2396
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",
@@ -642,23 +642,23 @@
   },
   {
    "arquivo": "supabase/functions/job-worker/index.ts",
-   "linhas": 1449
+   "linhas": 1451
   },
   {
    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
    "linhas": 1350
   },
   {
+   "arquivo": "supabase/functions/lalamove-uapi/index.ts",
+   "linhas": 1277
+  },
+  {
    "arquivo": "src/contracts/schemas.generated.ts",
-   "linhas": 1178
+   "linhas": 1206
   },
   {
    "arquivo": "supabase/functions/_shared/schemas.ts",
-   "linhas": 1175
-  },
-  {
-   "arquivo": "supabase/functions/lalamove-uapi/index.ts",
-   "linhas": 1105
+   "linhas": 1203
   },
   {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
@@ -669,24 +669,24 @@
    "linhas": 984
   },
   {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linhas": 926
+  },
+  {
    "arquivo": "scripts/uapi-collector/collect.mjs",
    "linhas": 913
   },
   {
-   "arquivo": "scripts/ai-context/gerar.mjs",
-   "linhas": 901
-  },
-  {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-   "linhas": 827
+   "linhas": 840
   },
   {
    "arquivo": "src/pages/ApprovalsPage.tsx",
-   "linhas": 737
+   "linhas": 754
   },
   {
    "arquivo": "supabase/functions/evaluate-driver/index.ts",
-   "linhas": 689
+   "linhas": 697
   },
   {
    "arquivo": "scripts/ci/lint-ratchet.mjs",
@@ -697,20 +697,28 @@
    "linhas": 675
   },
   {
+   "arquivo": "src/integrations/supabase/types/functions.tables.ts",
+   "linhas": 661
+  },
+  {
    "arquivo": "src/services/drivers.ts",
    "linhas": 628
   },
   {
    "arquivo": "src/integrations/supabase/types/sistema.tables.ts",
-   "linhas": 567
+   "linhas": 615
+  },
+  {
+   "arquivo": "src/routes/route-config.ts",
+   "linhas": 584
+  },
+  {
+   "arquivo": "src/pages/JobQueuePage.tsx",
+   "linhas": 565
   },
   {
    "arquivo": "supabase/functions/lalamove-token-refresh/index.ts",
    "linhas": 561
-  },
-  {
-   "arquivo": "src/integrations/supabase/types/functions.tables.ts",
-   "linhas": 552
   },
   {
    "arquivo": "scripts/seed-database.ts",
@@ -721,25 +729,17 @@
    "linhas": 534
   },
   {
-   "arquivo": "supabase/functions/geo-gateway/providers/mapbox.ts",
-   "linhas": 511
-  },
-  {
-   "arquivo": "src/hooks/useLalamoveUapi.ts",
-   "linhas": 509
-  },
-  {
-   "arquivo": "src/hooks/useRealtimeSubscriptions.ts",
-   "linhas": 509
+   "arquivo": "src/pages/OrdersPage.tsx",
+   "linhas": 516
   }
  ],
  "qualidade": {
-  "any": 163,
+  "any": 159,
   "console_log": 463,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,
-  "arquivos_acima_500_linhas": 28
+  "arquivos_acima_500_linhas": 29
  },
  "todos": [
   {
@@ -750,7 +750,7 @@
   },
   {
    "arquivo": "scripts/docs/verificar-docs-realtime.mjs",
-   "linha": 61,
+   "linha": 65,
    "tipo": "XXX",
    "texto": "|\\.\\.\\.|<[^>]+>)/;"
   },
@@ -762,7 +762,7 @@
   },
   {
    "arquivo": "src/pages/OrdersPage.tsx",
-   "linha": 189,
+   "linha": 198,
    "tipo": "XXX",
    "texto": "(item 572): `?page=999` levava o range para além do fim e a tela"
   },
@@ -792,7 +792,7 @@
   },
   {
    "arquivo": "supabase/functions/geo-gateway/rate-limit.ts",
-   "linha": 10,
+   "linha": 11,
    "tipo": "TODO",
    "texto": "o trabalho de fila"
   }
@@ -838,6 +838,7 @@
   "tabelas_usadas_sem_definicao": [],
   "tabelas_com_drift_migration_vs_types": [],
   "rpcs_sem_definicao": [
+   "add_job",
    "tarefas_api_atualizar",
    "tarefas_api_listar",
    "tarefas_processar_evento"
@@ -845,10 +846,13 @@
   "componentes_orfaos": [],
   "componentes_com_nome_duplicado": [
    "Command",
+   "ExtendedFAB",
    "LiveIndicator",
+   "MiniFAB",
    "OrderCard",
    "QuickActionsPanel",
    "Sheet",
+   "SpeedDialFAB",
    "SyncStatusBadge",
    "WelcomeBanner"
   ],

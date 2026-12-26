@@ -6,24 +6,24 @@
    "src/pages (52)"
   ],
   "componentes": [
-   "src/components (205)",
+   "src/components (213)",
    "src/pages (127)",
-   "src/hooks (4)"
+   "src/hooks (6)"
   ],
   "hooks": [
-   "src/hooks (113)",
+   "src/hooks (125)",
    "src/components (27)",
    "src/pages (4)"
   ],
   "servicos_logica": [
-   "src/lib (72)",
+   "src/lib (74)",
    "src/integrations (23)",
-   "src/services (10)"
+   "src/services (11)"
   ],
   "testes": [
-   "co-localizado (__tests__) (273)",
-   "supabase/functions/<edge> (173)",
-   "co-localizado (*.test) (74)"
+   "co-localizado (__tests__) (296)",
+   "supabase/functions/<edge> (177)",
+   "co-localizado (*.test) (78)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -49,15 +49,15 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (79%)",
+  "componentes": "PascalCase (80%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (77%)",
+  "servicos": "camelCase (78%)",
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (94%)"
  },
  "barrels_index": 5,
  "extensao_componentes": [
-  ".tsx (338)"
+  ".tsx (348)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
-   "fix(busca): resultados da busca rapida usam os links canonicos (#1710)",
-   "feat(ux): esqueleto por rota, barra de progresso e teste do tentar de novo (itens 480, 481, 132, 133) (#1702)",
-   "docs(design): publica auditoria de design e plano de 150 etapas (#1699)",
-   "chore(deps): bump es-toolkit from 1.47.1 to 1.54.0 (#1687)",
-   "feat(n8n): tira o Bitrix24 dos fluxos Lalamove (F00-F04) (#1676)"
+   "ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)",
+   "fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)",
+   "fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)",
+   "fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)",
+   "fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

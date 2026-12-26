@@ -31,7 +31,7 @@
    "arquivo": "scripts/ai-context/gerar.mjs",
    "pasta": "scripts/ai-context",
    "descricao": "Gera o contexto de código do Lalamove V2 para agentes de IA (padrão: docs/contexto/codigo/). Zero dependências, só APIs nativas do Node (>= 22). Lê o repositório e escreve JSONs + INDEX.md:",
-   "linhas": 901,
+   "linhas": 926,
    "env": [
     "AI_CONTEXT_DIR",
     "AI_CONTEXT_PUBLICACAO",
@@ -941,10 +941,12 @@
    "arquivo": "scripts/docs/verificar-docs-realtime.mjs",
    "pasta": "scripts/docs",
    "descricao": "* Verificador da documentação e do Realtime.",
-   "linhas": 198,
+   "linhas": 224,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "solto_na_raiz_de_scripts": false,
    "orfao": false
   },
@@ -1081,7 +1083,7 @@
    "arquivo": "scripts/inventario/gerar-rotas.mjs",
    "pasta": "scripts/inventario",
    "descricao": "* Inventario das rotas do front -> inventario/estado/rotas.json (fonte de consulta dos agentes).",
-   "linhas": 316,
+   "linhas": 353,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -1411,7 +1413,7 @@
    "arquivo": "scripts/pre-commit-secrets.sh",
    "pasta": "scripts",
    "descricao": "============================================================================= PRE-COMMIT HOOK: Secret Detection",
-   "linhas": 141,
+   "linhas": 143,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

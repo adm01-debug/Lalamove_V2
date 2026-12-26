@@ -84,6 +84,8 @@
    "src/components/ui/keyboard-shortcuts-help.tsx",
    "src/components/ui/sonner.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/hooks/ExperimentsProvider.tsx",
+   "src/hooks/NavV2Provider.tsx",
    "src/hooks/navegacao.ts",
    "src/hooks/navegacaoProviders.tsx",
    "src/hooks/useAchievementsSystem.tsx",
@@ -168,6 +170,14 @@
    "src/lib/voltaNavegacao.ts",
    "src/routes/route-config.ts"
   ],
+  "src/components/admin/telemetry/AlcanceDaNavegacao.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/query-state.tsx",
+   "src/hooks/useNavegacaoProfundidadeLargura.ts",
+   "src/hooks/useNavegacaoRotasSemVisita.ts",
+   "src/lib/icones-lucide.tsx",
+   "src/routes/route-config.ts"
+  ],
   "src/components/admin/telemetry/ContractVersionMonthlyTrend.tsx": [
    "src/components/ui/skeleton.tsx",
    "src/hooks/useContractVersionUsageMonthly.ts",
@@ -185,8 +195,52 @@
    "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/admin/telemetry/ExperimentosDeNavegacao.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/query-state.tsx",
+   "src/hooks/useNavegacaoExperimentos.ts",
+   "src/lib/icones-lucide.tsx"
+  ],
+  "src/components/admin/telemetry/FunilDoWizard.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/query-state.tsx",
+   "src/hooks/useNavegacaoWizardFunil.ts",
+   "src/lib/icones-lucide.tsx"
+  ],
+  "src/components/admin/telemetry/MapaDeCalorDosCliques.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/query-state.tsx",
+   "src/hooks/useNavegacaoHeatmapCliques.ts",
+   "src/lib/icones-lucide.tsx",
+   "src/routes/route-config.ts"
+  ],
+  "src/components/admin/telemetry/NavegacaoTelemetria.tsx": [
+   "src/components/admin/telemetry/AlcanceDaNavegacao.tsx",
+   "src/components/admin/telemetry/ExperimentosDeNavegacao.tsx",
+   "src/components/admin/telemetry/FunilDoWizard.tsx",
+   "src/components/admin/telemetry/MapaDeCalorDosCliques.tsx",
+   "src/components/admin/telemetry/RegressoesDeNavegacao.tsx",
+   "src/components/admin/telemetry/TempoPorTarefa.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/query-state.tsx",
+   "src/components/ui/select.tsx",
+   "src/hooks/useNavegacaoVisaoGeral.ts",
+   "src/lib/icones-lucide.tsx"
+  ],
+  "src/components/admin/telemetry/RegressoesDeNavegacao.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/query-state.tsx",
+   "src/hooks/useNavegacaoRegressoes.ts",
+   "src/lib/icones-lucide.tsx"
+  ],
   "src/components/admin/telemetry/TelemetryCharts.tsx": [
    "src/components/ui/card.tsx"
+  ],
+  "src/components/admin/telemetry/TempoPorTarefa.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/query-state.tsx",
+   "src/hooks/useNavegacaoTarefas.ts",
+   "src/lib/icones-lucide.tsx"
   ],
   "src/components/alerts/AlertsAdvanced.tsx": [
    "src/components/alerts/alertsAdvanced/AlertGroupHeader.tsx",
@@ -667,6 +721,7 @@
    "src/hooks/usePendingApprovals.ts",
    "src/hooks/usePermissions.ts",
    "src/hooks/useRealtimeSubscriptions.ts",
+   "src/hooks/useRegistroDeNavegacao.ts",
    "src/hooks/useSincroniaEntreAbas.ts",
    "src/hooks/useVoltarComAtalho.ts",
    "src/lib/icones-lucide.tsx",
@@ -725,16 +780,19 @@
    "src/components/ui/drawer.tsx",
    "src/hooks/navegacao.ts",
    "src/hooks/useActiveAlerts.ts",
+   "src/hooks/useExperiment.ts",
    "src/hooks/usePendingApprovals.ts",
    "src/hooks/usePermissions.ts",
    "src/hooks/usePrefetch.ts",
    "src/hooks/useTransicaoDeRota.ts",
+   "src/lib/experiment.ts",
    "src/lib/icones-lucide.tsx",
    "src/lib/roles.ts",
    "src/lib/utils.ts",
    "src/lib/voltaNavegacao.ts",
    "src/routes/acoes-primarias.ts",
-   "src/routes/route-config.ts"
+   "src/routes/route-config.ts",
+   "src/services/navigationTelemetry.ts"
   ],
   "src/components/layout/MobileSidebar.tsx": [
    "src/components/layout/IndicadorItemAtivo.tsx",
@@ -763,7 +821,8 @@
   ],
   "src/components/layout/RouteProgressBar.tsx": [
    "src/components/layout/RouteSkeleton.tsx",
-   "src/components/layout/route-progresso.ts"
+   "src/components/layout/route-progresso.ts",
+   "src/hooks/navV2Contexto.ts"
   ],
   "src/components/layout/RouteSkeleton.tsx": [
    "src/components/layout/route-skeleton-tipos.ts",
@@ -812,7 +871,9 @@
    "src/components/layout/saida-protegida-contexto.ts",
    "src/components/ui/confirmar-descarte.tsx",
    "src/hooks/useDirtyTracker.ts",
-   "src/hooks/useTransicaoDeRota.ts"
+   "src/hooks/useRegistroDeNavegacao.ts",
+   "src/hooks/useTransicaoDeRota.ts",
+   "src/services/navigationTelemetry.ts"
   ],
   "src/components/layout/sidebar-config.ts": [
    "src/lib/icones-lucide.tsx",
@@ -1143,7 +1204,8 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/stepper.tsx",
    "src/hooks/useDirtyTracker.ts",
-   "src/lib/icones-lucide.tsx"
+   "src/lib/icones-lucide.tsx",
+   "src/services/navigationTelemetry.ts"
   ],
   "src/components/orders/OrderDetailModal.tsx": [
    "src/components/orders/orderDetail/CommunicationSection.tsx",
@@ -1529,11 +1591,15 @@
    "src/components/ui/button.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/navegacao.ts",
+   "src/hooks/useExperiment.ts",
+   "src/hooks/useRegistroDeNavegacao.ts",
    "src/hooks/useVoltarComAtalho.ts",
+   "src/lib/experiment.ts",
    "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/lib/voltaNavegacao.ts",
-   "src/routes/route-config.ts"
+   "src/routes/route-config.ts",
+   "src/services/navigationTelemetry.ts"
   ],
   "src/components/ui/badge.tsx": [
    "src/lib/utils.ts"
@@ -1631,8 +1697,14 @@
    "src/components/ui/button.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/ui/fab-variants.tsx": [
+   "src/components/ui/button.tsx",
+   "src/lib/icones-lucide.tsx",
+   "src/lib/utils.ts"
+  ],
   "src/components/ui/floating-action-button.tsx": [
    "src/components/ui/button.tsx",
+   "src/components/ui/fab-variants.tsx",
    "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
@@ -1841,6 +1913,18 @@
    "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
+  "src/hooks/ExperimentsProvider.tsx": [
+   "src/hooks/experimentoContexto.ts",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useFeatureFlags.ts",
+   "src/lib/experiment.ts",
+   "src/lib/flags.ts"
+  ],
+  "src/hooks/NavV2Provider.tsx": [
+   "src/hooks/navV2Contexto.ts",
+   "src/hooks/useFeatureFlags.ts",
+   "src/lib/flags.ts"
+  ],
   "src/hooks/advancedReports/fetchPerformance.ts": [
    "src/hooks/advancedReports/tipos.ts",
    "src/integrations/supabase/client.ts"
@@ -1863,6 +1947,9 @@
    "src/integrations/supabase/client.ts",
    "src/utils/logger.ts"
   ],
+  "src/hooks/experimentoContexto.ts": [
+   "src/lib/experiment.ts"
+  ],
   "src/hooks/healthChecks.ts": [
    "src/integrations/supabase/client.ts",
    "src/utils/logger.ts"
@@ -1871,8 +1958,12 @@
    "src/hooks/mapbox/types.ts",
    "src/lib/geo-gateway.ts"
   ],
+  "src/hooks/marcacaoDeExperimento.ts": [
+   "src/lib/experiment.ts"
+  ],
   "src/hooks/navegacaoProviders.tsx": [
-   "src/hooks/navegacao.ts"
+   "src/hooks/navegacao.ts",
+   "src/services/navigationTelemetry.ts"
   ],
   "src/hooks/useAccessibility.tsx": [
    "src/lib/reducedMotion.ts"
@@ -2028,6 +2119,7 @@
    "src/lib/queryKeys.ts",
    "src/lib/writeGuard.ts",
    "src/services/drivers.ts",
+   "src/services/navigationTelemetry.ts",
    "src/utils/logger.ts"
   ],
   "src/hooks/useErrorLogs.ts": [
@@ -2042,6 +2134,10 @@
   "src/hooks/useEvaluateDriver.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/queryKeys.ts"
+  ],
+  "src/hooks/useExperiment.ts": [
+   "src/hooks/experimentoContexto.ts",
+   "src/lib/experiment.ts"
   ],
   "src/hooks/useExternalData.ts": [
    "src/integrations/supabase/client.ts",
@@ -2143,6 +2239,30 @@
   "src/hooks/useMetrics.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useNavegacaoExperimentos.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useNavegacaoHeatmapCliques.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useNavegacaoProfundidadeLargura.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useNavegacaoRegressoes.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useNavegacaoRotasSemVisita.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useNavegacaoTarefas.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useNavegacaoVisaoGeral.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useNavegacaoWizardFunil.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useNotificationHistory.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/queryKeys.ts"
@@ -2219,6 +2339,11 @@
   "src/hooks/useRegionResolver.ts": [
    "src/integrations/supabase/client.ts",
    "src/utils/logger.ts"
+  ],
+  "src/hooks/useRegistroDeNavegacao.ts": [
+   "src/hooks/experimentoContexto.ts",
+   "src/hooks/marcacaoDeExperimento.ts",
+   "src/services/navigationTelemetry.ts"
   ],
   "src/hooks/useReportPresets.ts": [
    "src/hooks/useAdvancedReports.ts",
@@ -2303,6 +2428,7 @@
    "src/utils/logger.ts"
   ],
   "src/hooks/useTransicaoDeRota.ts": [
+   "src/hooks/navV2Contexto.ts",
    "src/lib/reducedMotion.ts"
   ],
   "src/hooks/useUAPI.ts": [
@@ -2444,6 +2570,9 @@
   "src/lib/exportUtils.ts": [
    "src/lib/html.ts"
   ],
+  "src/lib/flags.ts": [
+   "src/hooks/useFeatureFlags.ts"
+  ],
   "src/lib/geo-gateway.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -2524,6 +2653,7 @@
   ],
   "src/pages/AdminTelemetriaPage.tsx": [
    "src/components/admin/telemetry/ContractVersionUsagePanel.tsx",
+   "src/components/admin/telemetry/NavegacaoTelemetria.tsx",
    "src/components/admin/telemetry/TelemetryCharts.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
@@ -2532,7 +2662,9 @@
    "src/components/ui/popover.tsx",
    "src/components/ui/query-state.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/tabs.tsx",
    "src/hooks/useQueryTelemetry.ts",
+   "src/hooks/useSearchParamsState.ts",
    "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts",
    "src/utils/logger.ts"
@@ -2595,6 +2727,7 @@
    "src/hooks/useOverlayParam.ts",
    "src/lib/icones-lucide.tsx",
    "src/lib/queryKeys.ts",
+   "src/services/navigationTelemetry.ts",
    "src/types/index.ts"
   ],
   "src/pages/AnalyticsDashboardPage.tsx": [
@@ -3045,6 +3178,7 @@
    "src/lib/queryKeys.ts",
    "src/lib/utils.ts",
    "src/pages/orders/OrderCard.tsx",
+   "src/services/navigationTelemetry.ts",
    "src/types/index.ts"
   ],
   "src/pages/PasswordResetApprovalsPage.tsx": [
@@ -4112,6 +4246,11 @@
   "src/services/ipWhitelist.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/services/navigationTelemetry.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/utils/logger.ts"
+  ],
   "src/services/orders.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/orderSearch.ts",
@@ -4147,6 +4286,9 @@
   ],
   "src/utils/webVitals.ts": [
    "src/utils/logger.ts"
+  ],
+  "supabase/functions/_shared/auth.ts": [
+   "supabase/functions/_shared/serviceKey.ts"
   ],
   "supabase/functions/_shared/channels/sms.ts": [
    "supabase/functions/_shared/http.ts"
@@ -4344,6 +4486,7 @@
    "supabase/functions/_shared/describe.ts",
    "supabase/functions/_shared/httpTimeout.ts",
    "supabase/functions/_shared/schemas.ts",
+   "supabase/functions/_shared/serviceKey.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/geo-admin/rotation.ts"
   ],
@@ -4391,6 +4534,7 @@
    "supabase/functions/_shared/geo-precision.ts"
   ],
   "supabase/functions/geo-gateway/rate-limit.ts": [
+   "supabase/functions/_shared/serviceKey.ts",
    "supabase/functions/geo-gateway/providers/types.ts"
   ],
   "supabase/functions/geo-gateway/resolver.ts": [
@@ -4456,6 +4600,7 @@
    "supabase/functions/lalamove-api/authFailure.ts",
    "supabase/functions/lalamove-api/borda.ts",
    "supabase/functions/lalamove-api/clockSkew.ts",
+   "supabase/functions/lalamove-api/compararCotacao.ts",
    "supabase/functions/lalamove-api/coordinates.ts",
    "supabase/functions/lalamove-api/corpoRequisicao.ts",
    "supabase/functions/lalamove-api/cotaPreventiva.ts",
@@ -4631,6 +4776,9 @@
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/password-reset-request/rules.ts"
   ],
+  "supabase/functions/route-analyzer/gate.ts": [
+   "supabase/functions/_shared/serviceKey.ts"
+  ],
   "supabase/functions/route-analyzer/index.ts": [
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
@@ -4649,6 +4797,9 @@
    "supabase/functions/_shared/messaging/manual.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts"
+  ],
+  "supabase/functions/send-notification/escalation.ts": [
+   "supabase/functions/_shared/serviceKey.ts"
   ],
   "supabase/functions/send-notification/index.ts": [
    "supabase/functions/_shared/channels/sms.ts",
@@ -4693,6 +4844,7 @@
    "supabase/functions/_shared/describe.ts",
    "supabase/functions/_shared/httpTimeout.ts",
    "supabase/functions/_shared/schemas.ts",
+   "supabase/functions/_shared/serviceKey.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/simulate-driver-movement/replay.ts"
   ],

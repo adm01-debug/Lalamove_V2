@@ -14,26 +14,26 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 635,
+ "total": 669,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
-  "edge (deno)": 170,
+  "edge (deno)": 174,
   "guard (node --test)": 48,
-  "unit (vitest)": 359
+  "unit (vitest)": 386
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 273
+   "arquivos": 296
   },
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 173
+   "arquivos": 177
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 74
+   "arquivos": 78
   },
   {
    "padrao": "guards em scripts/",
@@ -986,6 +986,60 @@
    "casos": 21
   },
   {
+   "arquivo": "src/components/admin/telemetry/__tests__/AlcanceDaNavegacao.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 73,
+   "testa": [
+    "src/components/admin/telemetry/AlcanceDaNavegacao.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/__tests__/ExperimentosDeNavegacao.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 73,
+   "testa": [
+    "src/components/admin/telemetry/ExperimentosDeNavegacao.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/__tests__/FunilDoWizard.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 59,
+   "testa": [
+    "src/components/admin/telemetry/FunilDoWizard.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/__tests__/MapaDeCalorDosCliques.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 56,
+   "testa": [
+    "src/components/admin/telemetry/MapaDeCalorDosCliques.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/__tests__/NavegacaoTelemetria.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 101,
+   "testa": [
+    "src/components/admin/telemetry/NavegacaoTelemetria.tsx"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/__tests__/RegressoesDeNavegacao.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 70,
+   "testa": [
+    "src/components/admin/telemetry/RegressoesDeNavegacao.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/admin/telemetry/__tests__/TelemetryCharts.test.tsx",
    "tipo": "unit (vitest)",
    "linhas": 169,
@@ -993,6 +1047,15 @@
     "src/components/admin/telemetry/TelemetryCharts.tsx"
    ],
    "casos": 17
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/__tests__/TempoPorTarefa.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 66,
+   "testa": [
+    "src/components/admin/telemetry/TempoPorTarefa.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/alerts/__tests__/alertsSections.test.tsx",
@@ -1008,11 +1071,21 @@
    "casos": 10
   },
   {
+   "arquivo": "src/components/auth/MFAVerify.nomeAcessivel.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 46,
+   "testa": [
+    "src/components/auth/MFAVerify.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/auth/ProtectedRoute.mfaDefault.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 85,
+   "linhas": 82,
    "testa": [
-    "src/components/auth/ProtectedRoute.tsx"
+    "src/components/auth/ProtectedRoute.tsx",
+    "src/routes/route-config.ts"
    ],
    "casos": 4
   },
@@ -1086,6 +1159,17 @@
     "src/types/index.ts"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "src/components/dashboard/__tests__/selecaoPedidos.nome.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 83,
+   "testa": [
+    "src/components/dashboard/OrdersTable.tsx",
+    "src/components/dashboard/ordersTable/OrderCard.tsx",
+    "src/types/index.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/dashboard/batchWhatsApp.test.ts",
@@ -1286,6 +1370,18 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/layout/__tests__/MobileBottomNav.experimento.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 81,
+   "testa": [
+    "src/components/layout/MobileBottomNav.tsx",
+    "src/hooks/experimentoContexto.ts",
+    "src/lib/experiment.ts",
+    "src/services/navigationTelemetry.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/layout/__tests__/MobileBottomNav.fab.test.tsx",
    "tipo": "unit (vitest)",
    "linhas": 54,
@@ -1356,13 +1452,13 @@
   {
    "arquivo": "src/components/layout/__tests__/saida-protegida.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 114,
+   "linhas": 150,
    "testa": [
     "src/components/layout/saida-protegida-contexto.ts",
     "src/components/layout/saida-protegida.tsx",
     "src/hooks/useDirtyTracker.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/components/layout/__tests__/Sidebar.ancestrais.test.tsx",
@@ -1410,20 +1506,21 @@
   {
    "arquivo": "src/components/layout/__tests__/tituloDaPagina.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 48,
+   "linhas": 35,
    "testa": [
     "src/routes/route-config.ts"
    ],
-   "casos": 4
+   "casos": 3
   },
   {
    "arquivo": "src/components/layout/RouteProgressBar.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 40,
+   "linhas": 68,
    "testa": [
-    "src/components/layout/RouteProgressBar.tsx"
+    "src/components/layout/RouteProgressBar.tsx",
+    "src/components/layout/route-progresso.ts"
    ],
-   "casos": 1
+   "casos": 3
   },
   {
    "arquivo": "src/components/layout/RouteSkeleton.test.tsx",
@@ -1663,11 +1760,21 @@
   {
    "arquivo": "src/components/orders/AddressAutocomplete.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 339,
+   "linhas": 403,
    "testa": [
     "src/components/orders/AddressAutocomplete.tsx"
    ],
-   "casos": 10
+   "casos": 13
+  },
+  {
+   "arquivo": "src/components/orders/CepQuickFill.anuncio.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 76,
+   "testa": [
+    "src/components/orders/CepQuickFill.tsx",
+    "src/lib/cep.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/orders/csvImport.test.ts",
@@ -1687,6 +1794,17 @@
     "src/hooks/useGeoSearch.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/components/orders/newOrder/__tests__/contatoLimpaCoordenada.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 70,
+   "testa": [
+    "src/components/orders/newOrder/useNewOrderForm.ts",
+    "src/hooks/useContacts.ts",
+    "src/hooks/useGeoSearch.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/orders/newOrder/__tests__/newOrderSections.test.tsx",
@@ -1895,6 +2013,23 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/ui/__tests__/back-button.experimento.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 97,
+   "testa": [
+    "src/components/layout/voltar-bloqueado.tsx",
+    "src/components/ui/back-button.tsx",
+    "src/components/ui/tooltip.tsx",
+    "src/hooks/experimentoContexto.ts",
+    "src/hooks/navegacaoProviders.tsx",
+    "src/hooks/useRegistroDeNavegacao.ts",
+    "src/lib/experiment.ts",
+    "src/routes/route-config.ts",
+    "src/services/navigationTelemetry.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/ui/__tests__/back-button.link-bloqueio.test.tsx",
    "tipo": "unit (vitest)",
    "linhas": 62,
@@ -1910,14 +2045,14 @@
   {
    "arquivo": "src/components/ui/__tests__/back-button.overlay.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 100,
+   "linhas": 89,
    "testa": [
     "src/components/ui/back-button.tsx",
     "src/components/ui/tooltip.tsx",
     "src/hooks/navegacao.ts",
     "src/hooks/navegacaoProviders.tsx"
    ],
-   "casos": 8
+   "casos": 6
   },
   {
    "arquivo": "src/components/ui/__tests__/breadcrumb-alias.test.ts",
@@ -1994,14 +2129,24 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/ui/__tests__/fab-variants.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 30,
+   "testa": [
+    "src/components/ui/fab-variants.tsx",
+    "src/lib/icones-lucide.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/ui/__tests__/floating-action-button.a11y.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 44,
+   "linhas": 94,
    "testa": [
     "src/components/ui/floating-action-button.tsx",
     "src/lib/icones-lucide.tsx"
    ],
-   "casos": 3
+   "casos": 7
   },
   {
    "arquivo": "src/components/ui/__tests__/form-field.test.tsx",
@@ -2142,6 +2287,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/ui/__tests__/swipeAction.contraste.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 40,
+   "testa": [
+    "src/components/ui/swipeable-list.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/ui/__tests__/truncate-text.test.tsx",
    "tipo": "unit (vitest)",
    "linhas": 34,
@@ -2158,6 +2312,15 @@
     "src/components/ui/undo-toast.tsx"
    ],
    "casos": 21
+  },
+  {
+   "arquivo": "src/components/ui/hover-preview.teclado.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 82,
+   "testa": [
+    "src/components/ui/hover-preview.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/webhooks/__tests__/WebhookConfigPanel.test.tsx",
@@ -2340,7 +2503,7 @@
   {
    "arquivo": "src/hooks/__tests__/useAlertGrouping.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 42,
+   "linhas": 50,
    "testa": [
     "src/hooks/useAlertGrouping.ts",
     "src/types/index.ts"
@@ -2382,6 +2545,15 @@
     "src/hooks/useCachedStats.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useCachedStats.rpcManager.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 64,
+   "testa": [
+    "src/hooks/useCachedStats.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/useCommandPaletteSearch.papel.test.tsx",
@@ -2666,6 +2838,20 @@
    "casos": 13
   },
   {
+   "arquivo": "src/hooks/__tests__/useNavV2.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 124,
+   "testa": [
+    "src/components/layout/RouteProgressBar.tsx",
+    "src/components/layout/route-progresso.ts",
+    "src/hooks/NavV2Provider.tsx",
+    "src/hooks/navV2Contexto.ts",
+    "src/hooks/useTransicaoDeRota.ts",
+    "src/lib/flags.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/hooks/__tests__/useOfflineStorage.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 172,
@@ -2762,7 +2948,7 @@
   {
    "arquivo": "src/hooks/__tests__/usePushNotifications.serviceWorker.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 89,
+   "linhas": 101,
    "testa": [
     "src/hooks/usePushNotifications.ts"
    ],
@@ -2805,6 +2991,16 @@
     "src/hooks/useRegionResolver.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useRegistroDeNavegacao.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 217,
+   "testa": [
+    "src/hooks/useRegistroDeNavegacao.ts",
+    "src/services/navigationTelemetry.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "src/hooks/__tests__/useRiskRules.test.ts",
@@ -2953,9 +3149,9 @@
   {
    "arquivo": "src/hooks/jobQueueButtons.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 66,
+   "linhas": 102,
    "testa": [],
-   "casos": 8
+   "casos": 11
   },
   {
    "arquivo": "src/hooks/systemHealth.test.ts",
@@ -3107,6 +3303,16 @@
     "src/lib/authRedirect.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/lib/__tests__/experiment.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 69,
+   "testa": [
+    "src/hooks/marcacaoDeExperimento.ts",
+    "src/lib/experiment.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/lib/__tests__/exportUtils.test.ts",
@@ -3302,9 +3508,11 @@
   {
    "arquivo": "src/lib/__tests__/privilegedRoutesMfa.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 56,
-   "testa": [],
-   "casos": 3
+   "linhas": 46,
+   "testa": [
+    "src/routes/route-config.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/lib/__tests__/rascunhoPedido.test.ts",
@@ -3345,8 +3553,10 @@
   {
    "arquivo": "src/lib/__tests__/sidebarRoutes.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 87,
-   "testa": [],
+   "linhas": 82,
+   "testa": [
+    "src/routes/route-config.ts"
+   ],
    "casos": 2
   },
   {
@@ -3596,6 +3806,13 @@
    "casos": 8
   },
   {
+   "arquivo": "src/lib/tailwindEscalaValida.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 49,
+   "testa": [],
+   "casos": 2
+  },
+  {
    "arquivo": "src/lib/toastErroComRetry.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 29,
@@ -3679,6 +3896,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/pages/__tests__/ApprovalsPage.atalhoFoco.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 129,
+   "testa": [
+    "src/pages/ApprovalsPage.tsx"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/pages/__tests__/ApprovalsPage.estados.test.tsx",
    "tipo": "unit (vitest)",
    "linhas": 74,
@@ -3686,6 +3912,17 @@
     "src/pages/ApprovalsPage.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/autenticacao.preenchimento.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 103,
+   "testa": [
+    "src/pages/AuthPage.tsx",
+    "src/pages/ForgotPasswordPage.tsx",
+    "src/pages/ResetPasswordPage.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/pages/__tests__/AuthPage.campos.test.tsx",
@@ -3755,6 +3992,15 @@
    "linhas": 123,
    "testa": [
     "src/pages/HeatmapPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/pages/__tests__/LiveMapPage.erroUnico.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 69,
+   "testa": [
+    "src/pages/LiveMapPage.tsx"
    ],
    "casos": 2
   },
@@ -3873,6 +4119,15 @@
    "casos": 19
   },
   {
+   "arquivo": "src/pages/approvals/__tests__/PermanentDecisionDialog.erro.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 45,
+   "testa": [
+    "src/pages/approvals/PermanentDecisionDialog.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/pages/cacheMonitoring/__tests__/CacheRefreshHistoryCard.test.tsx",
    "tipo": "unit (vitest)",
    "linhas": 58,
@@ -3910,12 +4165,12 @@
   {
    "arquivo": "src/pages/drivers/__tests__/DriverEditDialog.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 68,
+   "linhas": 88,
    "testa": [
     "src/hooks/useDrivers.ts",
     "src/pages/drivers/DriverEditDialog.tsx"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "src/pages/drivers/__tests__/driverStats.test.ts",
@@ -4030,6 +4285,16 @@
    "casos": 3
   },
   {
+   "arquivo": "src/pages/permissions/__tests__/PermissionModuleList.nomes.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 57,
+   "testa": [
+    "src/lib/icones-lucide.tsx",
+    "src/pages/permissions/PermissionModuleList.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/pages/profile/__tests__/AchievementsGallery.test.tsx",
    "tipo": "unit (vitest)",
    "linhas": 49,
@@ -4051,18 +4316,19 @@
   {
    "arquivo": "src/routes/__tests__/inventario-rotas.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 103,
+   "linhas": 102,
    "testa": [
     "src/routes/route-config.ts"
    ],
-   "casos": 6
+   "casos": 5
   },
   {
    "arquivo": "src/routes/__tests__/prefetchCobertura.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 64,
+   "linhas": 69,
    "testa": [
-    "src/routes/pageImports.ts"
+    "src/routes/pageImports.ts",
+    "src/routes/route-config.ts"
    ],
    "casos": 3
   },
@@ -4078,7 +4344,7 @@
   {
    "arquivo": "src/routes/__tests__/route-config.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 162,
+   "linhas": 151,
    "testa": [
     "src/components/ui/breadcrumb-config.ts",
     "src/lib/roles.ts",
@@ -4094,6 +4360,15 @@
     "src/routes/route-config.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/services/__tests__/navigationTelemetry.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 187,
+   "testa": [
+    "src/services/navigationTelemetry.ts"
+   ],
+   "casos": 18
   },
   {
    "arquivo": "src/services/__tests__/reportData.test.ts",
@@ -4185,11 +4460,11 @@
   {
    "arquivo": "supabase/functions/_shared/auth.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 309,
+   "linhas": 324,
    "testa": [
     "supabase/functions/_shared/auth.ts"
    ],
-   "casos": 19
+   "casos": 20
   },
   {
    "arquivo": "supabase/functions/_shared/callerId.test.ts",
@@ -4649,6 +4924,24 @@
    "casos": 75
   },
   {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 55,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 56,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
    "tipo": "edge (deno)",
    "linhas": 368,
@@ -4734,6 +5027,18 @@
     "supabase/functions/_shared/risk.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/_shared/serviceKey.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 62,
+   "testa": [
+    "supabase/functions/_shared/serviceKey.ts",
+    "supabase/functions/geo-gateway/rate-limit.ts",
+    "supabase/functions/route-analyzer/gate.ts",
+    "supabase/functions/send-notification/escalation.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/specialRequests.test.ts",
@@ -5113,6 +5418,15 @@
     "supabase/functions/lalamove-api/clockSkew.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-api/compararCotacao.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 50,
+   "testa": [
+    "supabase/functions/lalamove-api/compararCotacao.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/lalamove-api/coordinates.test.ts",
@@ -5744,10 +6058,13 @@
   "supabase/tests/03_fixture.sql",
   "supabase/tests/04_rls_negativa.sql",
   "supabase/tests/05_policies_rls.sql",
+  "supabase/tests/06_get_next_jobs_real.sql",
+  "supabase/tests/agenda_job.test.sql",
   "supabase/tests/fixtures/geo_trigger_schema.sql",
   "supabase/tests/geo_functions.test.sql",
   "supabase/tests/geo_trigger_recuperado.test.sql",
-  "supabase/tests/retry_job.test.sql"
+  "supabase/tests/retry_job.test.sql",
+  "supabase/tests/webhook_status_job.test.sql"
  ],
  "cobertura_por_arquivo": {
   "scripts/ci/actions-kpi.mjs": 1,
@@ -5805,22 +6122,30 @@
   "scripts/vercel/verify-release-targets.mjs": 1,
   "src/components/ErrorBoundary.tsx": 1,
   "src/components/RouteLoadingGuard.tsx": 1,
+  "src/components/admin/telemetry/AlcanceDaNavegacao.tsx": 1,
+  "src/components/admin/telemetry/ExperimentosDeNavegacao.tsx": 1,
+  "src/components/admin/telemetry/FunilDoWizard.tsx": 1,
+  "src/components/admin/telemetry/MapaDeCalorDosCliques.tsx": 1,
+  "src/components/admin/telemetry/NavegacaoTelemetria.tsx": 1,
+  "src/components/admin/telemetry/RegressoesDeNavegacao.tsx": 1,
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
+  "src/components/admin/telemetry/TempoPorTarefa.tsx": 1,
   "src/components/alerts/AlertsDetailDialog.tsx": 1,
   "src/components/alerts/AlertsHeader.tsx": 1,
   "src/components/alerts/AlertsStatsCards.tsx": 1,
   "src/components/approvals/UrgencyIndicator.tsx": 1,
   "src/components/approvals/WaitingTimeCounter.tsx": 1,
+  "src/components/auth/MFAVerify.tsx": 1,
   "src/components/auth/ProtectedRoute.tsx": 2,
   "src/components/contacts/ImportContactsDialog.tsx": 1,
   "src/components/dashboard/AlertsPanel.tsx": 1,
   "src/components/dashboard/BatchActionsToolbar.tsx": 2,
   "src/components/dashboard/CardBoundary.tsx": 1,
   "src/components/dashboard/DashboardQuickActions.tsx": 1,
-  "src/components/dashboard/OrdersTable.tsx": 1,
+  "src/components/dashboard/OrdersTable.tsx": 2,
   "src/components/dashboard/UAPIStatusCards.tsx": 1,
   "src/components/dashboard/batchWhatsApp.ts": 1,
-  "src/components/dashboard/ordersTable/OrderCard.tsx": 1,
+  "src/components/dashboard/ordersTable/OrderCard.tsx": 2,
   "src/components/dashboard/ordersTable/config.ts": 2,
   "src/components/drivers/AdvancedFilters.tsx": 1,
   "src/components/drivers/DriverProfileTabs.tsx": 2,
@@ -5832,22 +6157,23 @@
   "src/components/layout/AppLayout.tsx": 2,
   "src/components/layout/Header.tsx": 5,
   "src/components/layout/HeaderActionsProvider.tsx": 1,
-  "src/components/layout/MobileBottomNav.tsx": 5,
+  "src/components/layout/MobileBottomNav.tsx": 6,
   "src/components/layout/MobileSidebar.tsx": 4,
   "src/components/layout/PageHeader.tsx": 1,
-  "src/components/layout/RouteProgressBar.tsx": 1,
+  "src/components/layout/RouteProgressBar.tsx": 2,
   "src/components/layout/RouteSkeleton.tsx": 1,
   "src/components/layout/Sidebar.tsx": 6,
   "src/components/layout/header-actions-contexto.ts": 1,
   "src/components/layout/header/header-utils.ts": 1,
   "src/components/layout/more-menu-items.ts": 1,
   "src/components/layout/preferencias-menu.ts": 2,
+  "src/components/layout/route-progresso.ts": 2,
   "src/components/layout/route-skeleton-tipos.ts": 1,
   "src/components/layout/saida-protegida-contexto.ts": 1,
   "src/components/layout/saida-protegida.tsx": 1,
   "src/components/layout/sidebar-config.ts": 3,
   "src/components/layout/voltar-bloqueado-contexto.ts": 1,
-  "src/components/layout/voltar-bloqueado.tsx": 1,
+  "src/components/layout/voltar-bloqueado.tsx": 2,
   "src/components/map/GeoHeatmap.tsx": 1,
   "src/components/map/GoogleMapsCanvas.tsx": 1,
   "src/components/map/LiveMap.tsx": 2,
@@ -5874,7 +6200,7 @@
   "src/components/map/mapLayers.ts": 2,
   "src/components/map/markerFactories.ts": 1,
   "src/components/orders/AddressAutocomplete.tsx": 1,
-  "src/components/orders/CepQuickFill.tsx": 1,
+  "src/components/orders/CepQuickFill.tsx": 2,
   "src/components/orders/NewOrderDialog.tsx": 2,
   "src/components/orders/OrderDetailModal.tsx": 1,
   "src/components/orders/OrderGeoEvents.tsx": 1,
@@ -5890,7 +6216,7 @@
   "src/components/orders/newOrder/constantes.ts": 3,
   "src/components/orders/newOrder/passos.ts": 1,
   "src/components/orders/newOrder/useNewOrderController.ts": 1,
-  "src/components/orders/newOrder/useNewOrderForm.ts": 1,
+  "src/components/orders/newOrder/useNewOrderForm.ts": 2,
   "src/components/orders/newOrder/useOrderSubmission.ts": 1,
   "src/components/orders/orderDetail/ChangeDriverBox.tsx": 1,
   "src/components/orders/orderDetail/CommunicationSection.tsx": 1,
@@ -5909,15 +6235,17 @@
   "src/components/performance/WebVitalsProducao.tsx": 1,
   "src/components/ui/accessible-card.tsx": 1,
   "src/components/ui/alert-dialog.tsx": 1,
-  "src/components/ui/back-button.tsx": 3,
+  "src/components/ui/back-button.tsx": 4,
   "src/components/ui/breadcrumb-config.ts": 5,
   "src/components/ui/button.tsx": 3,
   "src/components/ui/command.tsx": 1,
   "src/components/ui/confirmar-descarte.tsx": 1,
   "src/components/ui/data-refresh-indicator.tsx": 1,
   "src/components/ui/dialog.tsx": 3,
+  "src/components/ui/fab-variants.tsx": 1,
   "src/components/ui/floating-action-button.tsx": 1,
   "src/components/ui/form-field.tsx": 1,
+  "src/components/ui/hover-preview.tsx": 1,
   "src/components/ui/icon-button.tsx": 1,
   "src/components/ui/input.tsx": 1,
   "src/components/ui/page-loader.tsx": 1,
@@ -5926,18 +6254,23 @@
   "src/components/ui/smart-breadcrumbs.tsx": 8,
   "src/components/ui/sparkline.tsx": 1,
   "src/components/ui/stepper.tsx": 1,
+  "src/components/ui/swipeable-list.tsx": 1,
   "src/components/ui/tabs.tsx": 1,
-  "src/components/ui/tooltip.tsx": 19,
+  "src/components/ui/tooltip.tsx": 20,
   "src/components/ui/truncate-text.tsx": 1,
   "src/components/ui/undo-toast.tsx": 1,
   "src/components/webhooks/WebhookConfigPanel.tsx": 1,
   "src/contracts/schemas.generated.ts": 2,
+  "src/hooks/NavV2Provider.tsx": 1,
   "src/hooks/advancedReports/fetchPerformance.ts": 1,
   "src/hooks/advancedReports/resumos.ts": 2,
   "src/hooks/advancedReports/tipos.ts": 2,
+  "src/hooks/experimentoContexto.ts": 2,
   "src/hooks/healthChecks.ts": 2,
+  "src/hooks/marcacaoDeExperimento.ts": 1,
+  "src/hooks/navV2Contexto.ts": 1,
   "src/hooks/navegacao.ts": 3,
-  "src/hooks/navegacaoProviders.tsx": 6,
+  "src/hooks/navegacaoProviders.tsx": 7,
   "src/hooks/rateLimitChart.ts": 1,
   "src/hooks/themeSettings.ts": 1,
   "src/hooks/useAccessibility.tsx": 2,
@@ -5953,8 +6286,9 @@
   "src/hooks/useApprovalActions.ts": 1,
   "src/hooks/useAuth.tsx": 1,
   "src/hooks/useCacheViews.ts": 1,
-  "src/hooks/useCachedStats.ts": 1,
+  "src/hooks/useCachedStats.ts": 2,
   "src/hooks/useCommandPaletteSearch.ts": 2,
+  "src/hooks/useContacts.ts": 1,
   "src/hooks/useContractVersionUsage.ts": 1,
   "src/hooks/useContractVersionUsageMonthly.ts": 1,
   "src/hooks/useCronJobsHealth.ts": 1,
@@ -5971,7 +6305,7 @@
   "src/hooks/useFocoDeRota.ts": 2,
   "src/hooks/useGeo.ts": 2,
   "src/hooks/useGeoAdmin.ts": 2,
-  "src/hooks/useGeoSearch.ts": 2,
+  "src/hooks/useGeoSearch.ts": 3,
   "src/hooks/useHighlightParam.ts": 1,
   "src/hooks/useIncidents.ts": 2,
   "src/hooks/useLalamove.ts": 1,
@@ -6000,6 +6334,7 @@
   "src/hooks/useRealtimeSubscriptions.ts": 3,
   "src/hooks/useRecentOrders.ts": 4,
   "src/hooks/useRegionResolver.ts": 1,
+  "src/hooks/useRegistroDeNavegacao.ts": 2,
   "src/hooks/useReportPresets.ts": 1,
   "src/hooks/useRiskRules.ts": 1,
   "src/hooks/useRouteMeta.ts": 2,
@@ -6012,7 +6347,7 @@
   "src/hooks/useSincroniaEntreAbas.ts": 1,
   "src/hooks/useTestNotification.ts": 1,
   "src/hooks/useTrackingHistory.ts": 1,
-  "src/hooks/useTransicaoDeRota.ts": 1,
+  "src/hooks/useTransicaoDeRota.ts": 2,
   "src/hooks/useVoltarComAtalho.ts": 1,
   "src/hooks/useWebhookEvents.ts": 1,
   "src/i18n/index.ts": 2,
@@ -6022,20 +6357,22 @@
   "src/lib/approach.ts": 2,
   "src/lib/atalhosFila.ts": 1,
   "src/lib/authRedirect.ts": 1,
-  "src/lib/cep.ts": 1,
+  "src/lib/cep.ts": 2,
   "src/lib/deliveryDuration.ts": 1,
   "src/lib/driverFiltersUrl.ts": 1,
   "src/lib/edge-error.ts": 1,
+  "src/lib/experiment.ts": 3,
   "src/lib/exportExcel.ts": 1,
   "src/lib/exportUtils.ts": 1,
   "src/lib/external-data-config.ts": 1,
   "src/lib/filaAprovacoes.ts": 1,
+  "src/lib/flags.ts": 1,
   "src/lib/fontes.ts": 1,
   "src/lib/format.ts": 1,
   "src/lib/geo-gateway.ts": 6,
   "src/lib/helloWeb.ts": 1,
   "src/lib/html.ts": 2,
-  "src/lib/icones-lucide.tsx": 5,
+  "src/lib/icones-lucide.tsx": 7,
   "src/lib/indicadorDeRisco.ts": 1,
   "src/lib/ipValidation.ts": 1,
   "src/lib/lalamove-config.ts": 1,
@@ -6084,23 +6421,24 @@
   "src/pages/AdvancedReportsPage.tsx": 1,
   "src/pages/AlertConfigurationsPage.tsx": 1,
   "src/pages/AlertsPage.tsx": 1,
-  "src/pages/ApprovalsPage.tsx": 1,
-  "src/pages/AuthPage.tsx": 1,
+  "src/pages/ApprovalsPage.tsx": 2,
+  "src/pages/AuthPage.tsx": 2,
   "src/pages/ContactsPage.tsx": 1,
   "src/pages/DashboardRedesigned.tsx": 1,
   "src/pages/DriversPage.tsx": 1,
   "src/pages/ErrorMonitoringPage.tsx": 1,
   "src/pages/ExternalDataPage.tsx": 2,
+  "src/pages/ForgotPasswordPage.tsx": 1,
   "src/pages/GeoBlockingPage.tsx": 1,
   "src/pages/HeatmapPage.tsx": 1,
-  "src/pages/LiveMapPage.tsx": 1,
+  "src/pages/LiveMapPage.tsx": 2,
   "src/pages/MessagingSettingsPage.tsx": 1,
   "src/pages/NotFound.tsx": 1,
   "src/pages/NotificationHistoryPage.tsx": 1,
   "src/pages/OrdersPage.tsx": 1,
   "src/pages/PerformanceDashboardPage.tsx": 1,
   "src/pages/PermissionsPage.tsx": 2,
-  "src/pages/ResetPasswordPage.tsx": 1,
+  "src/pages/ResetPasswordPage.tsx": 2,
   "src/pages/RiskRulesPage.dialogs.tsx": 1,
   "src/pages/RolesPage.tsx": 1,
   "src/pages/SLODashboardPage.tsx": 1,
@@ -6116,6 +6454,7 @@
   "src/pages/advancedReports/constantes.ts": 1,
   "src/pages/alert-configurations/AlertConfigCard.tsx": 1,
   "src/pages/alert-configurations/separarDestinos.ts": 1,
+  "src/pages/approvals/PermanentDecisionDialog.tsx": 1,
   "src/pages/cacheMonitoring/CacheRefreshHistoryCard.tsx": 1,
   "src/pages/dashboard/useDashboardDerived.ts": 1,
   "src/pages/drivers/DriverEditDialog.tsx": 1,
@@ -6130,15 +6469,17 @@
   "src/pages/mapsSettings/GeoParityCard.tsx": 1,
   "src/pages/mapsSettings/GeoUsageCards.tsx": 1,
   "src/pages/mapsSettings/constantes.ts": 1,
+  "src/pages/permissions/PermissionModuleList.tsx": 1,
   "src/pages/profile/AchievementsGallery.tsx": 1,
   "src/pages/reports/useReportData.ts": 1,
   "src/routes/pageImports.ts": 1,
-  "src/routes/route-config.ts": 7,
+  "src/routes/route-config.ts": 12,
   "src/services/errorMonitoring.ts": 1,
   "src/services/geoBlocks.ts": 1,
   "src/services/ipWhitelist.ts": 1,
+  "src/services/navigationTelemetry.ts": 4,
   "src/services/reportData.ts": 1,
-  "src/types/index.ts": 14,
+  "src/types/index.ts": 15,
   "src/types/lalamove.ts": 6,
   "src/utils/circuitBreaker.ts": 1,
   "src/utils/timeUtils.ts": 1,
@@ -6188,7 +6529,7 @@
   "supabase/functions/_shared/promo-tarefas/contrato.ts": 1,
   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": 1,
   "supabase/functions/_shared/promo-tarefas/envelope.ts": 1,
-  "supabase/functions/_shared/promo-tarefas/eventos.ts": 4,
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": 6,
   "supabase/functions/_shared/promo-tarefas/horasUteis.ts": 1,
   "supabase/functions/_shared/promo-tarefas/http.ts": 1,
   "supabase/functions/_shared/promo-tarefas/inbox.ts": 1,
@@ -6197,6 +6538,7 @@
   "supabase/functions/_shared/resilienciaIntegracao.ts": 1,
   "supabase/functions/_shared/risk.ts": 1,
   "supabase/functions/_shared/schemas.ts": 6,
+  "supabase/functions/_shared/serviceKey.ts": 1,
   "supabase/functions/_shared/specialRequests.ts": 2,
   "supabase/functions/_shared/template.ts": 1,
   "supabase/functions/_shared/uapiVersion.ts": 1,
@@ -6217,7 +6559,7 @@
   "supabase/functions/geo-gateway/providers/google.ts": 1,
   "supabase/functions/geo-gateway/providers/mapbox.ts": 2,
   "supabase/functions/geo-gateway/providers/types.ts": 3,
-  "supabase/functions/geo-gateway/rate-limit.ts": 1,
+  "supabase/functions/geo-gateway/rate-limit.ts": 2,
   "supabase/functions/geo-gateway/resolver.ts": 2,
   "supabase/functions/get-mapbox-token/token-guard.ts": 1,
   "supabase/functions/job-worker/index.ts": 6,
@@ -6225,6 +6567,7 @@
   "supabase/functions/lalamove-api/authFailure.ts": 1,
   "supabase/functions/lalamove-api/borda.ts": 1,
   "supabase/functions/lalamove-api/clockSkew.ts": 1,
+  "supabase/functions/lalamove-api/compararCotacao.ts": 1,
   "supabase/functions/lalamove-api/coordinates.ts": 1,
   "supabase/functions/lalamove-api/corpoRequisicao.ts": 1,
   "supabase/functions/lalamove-api/cotaPreventiva.ts": 1,
@@ -6263,8 +6606,8 @@
   "supabase/functions/passkey-login/verify.ts": 1,
   "supabase/functions/passkey-register/verifyRegistration.ts": 1,
   "supabase/functions/password-reset-request/rules.ts": 1,
-  "supabase/functions/route-analyzer/gate.ts": 1,
-  "supabase/functions/send-notification/escalation.ts": 1,
+  "supabase/functions/route-analyzer/gate.ts": 2,
+  "supabase/functions/send-notification/escalation.ts": 2,
   "supabase/functions/send-notification/fallback-channels.ts": 1,
   "supabase/functions/send-notification/message-id.ts": 1,
   "supabase/functions/send-notification/quiet-hours-payload.ts": 1,
@@ -6291,7 +6634,6 @@
    "src/pages/CacheMonitoringPage.tsx",
    "src/pages/DeliveryMetricsPage.tsx",
    "src/pages/EvaluationsPage.tsx",
-   "src/pages/ForgotPasswordPage.tsx",
    "src/pages/IPWhitelistPage.tsx",
    "src/pages/IncidentsPage.tsx",
    "src/pages/JobQueuePage.tsx",
@@ -6330,7 +6672,6 @@
    "src/hooks/use-mobile.tsx",
    "src/hooks/useApprovalRealtime.ts",
    "src/hooks/useAuthLogs.ts",
-   "src/hooks/useContacts.ts",
    "src/hooks/useContextualHints.ts",
    "src/hooks/useContractV1SunsetReadiness.ts",
    "src/hooks/useDataRefresh.ts",
@@ -6338,12 +6679,21 @@
    "src/hooks/useDeliveryHeatmapData.ts",
    "src/hooks/useDeviceDetection.ts",
    "src/hooks/useDriverEvaluations.ts",
+   "src/hooks/useExperiment.ts",
    "src/hooks/useFocusOnMount.ts",
    "src/hooks/useFuseSearch.ts",
    "src/hooks/useGlobalUndo.tsx",
    "src/hooks/useHighlightScroll.ts",
    "src/hooks/useJobQueue.ts",
    "src/hooks/useLalamoveConfig.ts",
+   "src/hooks/useNavegacaoExperimentos.ts",
+   "src/hooks/useNavegacaoHeatmapCliques.ts",
+   "src/hooks/useNavegacaoProfundidadeLargura.ts",
+   "src/hooks/useNavegacaoRegressoes.ts",
+   "src/hooks/useNavegacaoRotasSemVisita.ts",
+   "src/hooks/useNavegacaoTarefas.ts",
+   "src/hooks/useNavegacaoVisaoGeral.ts",
+   "src/hooks/useNavegacaoWizardFunil.ts",
    "src/hooks/usePasswordResetActions.ts",
    "src/hooks/useQueryTelemetry.ts",
    "src/hooks/useQuotationExpiry.ts",
