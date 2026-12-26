@@ -204,3 +204,8 @@ verify_jwt = false
 # fica false — quem chama e outro sistema, nao um usuario logado.
 [functions.eventos-inbox]
 verify_jwt = false
+
+# health: "estou vivo" para monitor externo (GET/HEAD). Publica de proposito — o
+# monitor nao tem JWT; a resposta e so 200/503 e a consulta ao banco tem cache.
+[functions.health]
+verify_jwt = false
