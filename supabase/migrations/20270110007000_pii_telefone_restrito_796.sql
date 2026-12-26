@@ -15,7 +15,11 @@
 -- policy de `lalamove_orders`/`drivers` ja dava hoje.
 
 -- 1) orders_operator_view: 3 colunas de telefone mascaradas + guarda de papel.
-CREATE OR REPLACE VIEW public.orders_operator_view WITH (security_invoker = false) AS
+--    `DROP` antes do `CREATE`: `CREATE OR REPLACE VIEW` exige manter nome e ordem de
+--    toda coluna ja existente, e as colunas de telefone entram no fim. Os grants sao
+--    recolocados no fim da migration.
+DROP VIEW IF EXISTS public.orders_operator_view;
+CREATE VIEW public.orders_operator_view WITH (security_invoker = false) AS
  SELECT id,
     lalamove_id,
     status,
@@ -72,7 +76,8 @@ COMMENT ON VIEW public.orders_operator_view IS
   'Pedidos para operador/visualizador com telefones mascarados; numero real so para admin/manager (item 796).';
 
 -- 2) drivers_safe_view: telefone mascarado + a mesma guarda de papel.
-CREATE OR REPLACE VIEW public.drivers_safe_view WITH (security_invoker = false) AS
+DROP VIEW IF EXISTS public.drivers_safe_view;
+CREATE VIEW public.drivers_safe_view WITH (security_invoker = false) AS
  SELECT id,
     name,
     vehicle_type,
