@@ -284,18 +284,51 @@ Medição com `node scripts/ci/edge-error-envelope-ratchet.mjs`:
 | Data | Fora do envelope | Edges |
 | --- | --- | --- |
 | 26/12 (medição inicial) | 120 | 24 de 35 |
-| 26/12 (depois das internas) | **88** | **19 de 35** |
+| 26/12 (depois das internas) | 88 | 19 de 35 |
+| 26/12 (depois das externas) | **11** | **4 de 35** |
 
-**Convertidas** (consumidas só pelo front — nenhum caller externo, e as citações em `supabase/migrations/`
+**Convertidas em 26/12, segunda rodada** (as 18 com chamador externo ou interno, uma PR só): `zapp-callback`,
+`lalamove-api`, `lalamove-uapi`, `lalamove-gateway`, `simulate-driver-movement`, `evaluate-driver`,
+`lalamove-webhook`, `sms-callback`, `route-analyzer`, `external-companies`, `external-db-bridge`,
+`dp-sync`, `escalate-alerts`, `lalamove-token-refresh`, `new-device-alert`, `send-manual-message`,
+`send-notification`, `singu-sync`.
+
+Três consumidores leem o corpo de 4xx/5xx **na mão**, sem passar por `parseEdgeError`, e por isso ditaram
+o formato de cada conversão:
+
+- `src/lib/lalamove-api.ts:161` (`invokeAdminAction`) lia `body2?.message ?? body2?.error`. Com o envelope,
+  `message` some do topo e `error` vira objeto: a tela `/settings/uapi` mostraria `[object Object]`.
+  Passou a usar `parseEdgeError`, que lê as duas formas.
+- `src/hooks/useSendManualMessage.ts:48` exige `typeof body.outcome === 'string'`. Por isso
+  `send-manual-message` responde `{ ...payload, ...buildErrorBody(...) }`: `outcome`/`reason` continuam no
+  topo, ao lado do envelope.
+- `src/pages/LiveMapPage.tsx:102` compara `body?.code === 'SIMULATION_DISABLED'` para separar os dois 403
+  de `simulate-driver-movement` (ambiente × permissão). O helper dessa edge ganhou um parâmetro `extra`
+  só para manter esse `code` no topo.
+
+**Convertidas em 26/12, primeira rodada** (consumidas só pelo front — nenhum caller externo, e as citações em `supabase/migrations/`
 são comentário, não invocação): `geo-admin`, `get-mapbox-token`, `login-guard`, `passkey-login`,
 `passkey-register`. Cada uma ganhou um helper `erro(req, message, status)` que monta o envelope com
 `buildErrorBody` e tira o código de `errorCodeForStatus` (mapa único em `_shared/contract.ts`:
 401→UNAUTHORIZED, 403→FORBIDDEN, 422→VALIDATION_FAILED, 429→RATE_LIMITED, 5xx→INTERNAL_ERROR, demais
 4xx→INVALID_REQUEST). `contract.test.ts` tem um teste que falha se qualquer uma voltar ao formato plano.
 
-**As 88 que ficam** têm consumidor fora deste front (webhook da Lalamove, gateway, Zapp, SMS) ou são
-proxy de API externa: converter muda a forma da resposta para terceiros, então é **decisão do dono**. Até
-lá o ratchet congela a dívida: a contagem **por edge** não pode crescer e nenhuma edge nova pode entrar na
+**As 11 que ficam não são resposta plana nenhuma** — 7 são falso positivo do próprio guarda e 4 são
+resposta sem corpo, de propósito:
+
+| Onde | O que é | Por que fica |
+| --- | --- | --- |
+| `lalamove-api` 407, 419, 702 | objeto `ApiResult` interno de `lalamoveRequest()`/`createQuotation()` | não é `Response`; vira corpo só no pass-through final, que serve 2xx pelo mesmo caminho |
+| `lalamove-api` 516 | `return { error, status: 404, not_found: true }` | `not_found` é lido por `syncActiveOrders` e testado em `sync-404-encerra.test.ts` |
+| `lalamove-api` 514, `lalamove-gateway` 361, `lalamove-uapi` 315 | `persistRateLimit(...)`, `recordGatewayTelemetry(...)`, `recordQueryTelemetry(...)` | `status:` é argumento de telemetria, não de resposta — no gateway a resposta logo abaixo já é `erro(...)` |
+| `telemetry-csp-report` 33, 36, 40, 44 | `new Response(null, { status })` | endpoint de beacon: o navegador descarta o corpo, e inventar JSON só para satisfazer o guarda seria ruído |
+
+O guarda usa janela de 13 linhas acima e 2 abaixo da linha com `status:`/`json(`, então uma chamada de
+telemetria com `status: 5xx` três linhas antes do `return` cai como falso positivo. A precisão do guarda
+é dívida conhecida; o ratchet continua funcionando, porque uma resposta plana NOVA faz a contagem por
+edge subir e reprova igual.
+
+O ratchet congela a dívida: a contagem **por edge** não pode crescer e nenhuma edge nova pode entrar na
 lista. Baseline em `scripts/ci/edge-error-envelope-baseline.json`; para travar uma melhoria,
 `--update-baseline`. Roda no job `Guardas de qualidade`.
 

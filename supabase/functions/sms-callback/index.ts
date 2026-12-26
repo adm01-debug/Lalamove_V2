@@ -31,6 +31,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { logger } from "../_shared/logger.ts";
 import {
+  buildErrorBody,
+  errorCodeForStatus,
   errorResponse,
   jsonResponse,
   parseJsonText,
@@ -54,6 +56,14 @@ function json(body: unknown, status: number, version: ContractVersion): Response
   return jsonResponse(body, status, JSON_HEADERS, version);
 }
 
+/**
+ * Toda falha sai no envelope unico do contrato (code/message/fields), igual ao
+ * 422 da validacao: antes cada status daqui saia como `{ error: "texto" }`.
+ */
+function erro(message: string, status: number, version: ContractVersion): Response {
+  return json(buildErrorBody(errorCodeForStatus(status), message, [], version), status, version);
+}
+
 /** Header compartilhado aceito em dois formatos dos provedores brasileiros. */
 function segredoDoHeader(req: Request): string {
   const direto = req.headers.get("x-webhook-secret") ?? "";
@@ -66,24 +76,24 @@ serve(async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   const version = resolveContractVersion(req);
   if (req.method !== "POST") {
-    return json({ error: "method_not_allowed" }, 405, version);
+    return erro("method_not_allowed", 405, version);
   }
 
   const secret = Deno.env.get("SMS_WEBHOOK_SECRET") ?? "";
   if (!secret) {
     logger.error("[sms-callback] SMS_WEBHOOK_SECRET ausente: callback recusado");
-    return json({ error: "server_misconfigured" }, 503, version);
+    return erro("server_misconfigured", 503, version);
   }
   if (!timingSafeEqual(segredoDoHeader(req), secret)) {
     logger.error("[sms-callback] segredo de webhook invalido");
-    return json({ error: "unauthorized" }, 401, version);
+    return erro("unauthorized", 401, version);
   }
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!supabaseUrl || !serviceKey) {
     logger.error("[sms-callback] SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY ausentes");
-    return json({ error: "server_misconfigured" }, 500, version);
+    return erro("server_misconfigured", 500, version);
   }
 
   const supabase = createClient(supabaseUrl, serviceKey);
@@ -96,7 +106,7 @@ serve(async (req: Request): Promise<Response> => {
   const channel = smsChannelFromEnv(undefined, undefined, settings.smsProvider);
   if (!channel) {
     logger.error("[sms-callback] provedor de SMS nao configurado (SMS_PROVIDER/SMS_PROVIDER_API_KEY)");
-    return json({ error: "sms_nao_configurado" }, 503, version);
+    return erro("sms_nao_configurado", 503, version);
   }
 
   // O contrato `sms-callback` existia no CONTRACT_REGISTRY e nunca era aplicado:

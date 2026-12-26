@@ -358,7 +358,19 @@ const handler = async (req: Request): Promise<Response> => {
     }, 200, { "Content-Type": "application/json", ...corsFor(req) }, resolveContractVersion(req));
   } catch (error: any) {
     logger.error("Error in new-device-alert function:", error);
-    return jsonResponse({ error: "Internal server error" }, 500, { "Content-Type": "application/json", ...corsFor(req) }, resolveContractVersion(req));
+    // Envelope unico do contrato (code/message/fields), igual ao 401/403 acima:
+    // antes esta falha saia como `{ error: "texto" }`.
+    return jsonResponse(
+      buildErrorBody(
+        ERROR_CODES.INTERNAL_ERROR,
+        "Internal server error",
+        [],
+        resolveContractVersion(req),
+      ),
+      500,
+      { "Content-Type": "application/json", ...corsFor(req) },
+      resolveContractVersion(req),
+    );
   }
 };
 

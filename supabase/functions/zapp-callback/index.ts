@@ -18,7 +18,9 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { corsHeaders } from "../_shared/cors.ts";
 import { logger } from "../_shared/logger.ts";
 import {
+  buildErrorBody,
   DEFAULT_VERSION,
+  errorCodeForStatus,
   jsonResponse,
   validateContract,
 } from "../_shared/contract.ts";
@@ -44,6 +46,16 @@ function json(body: unknown, status = 200): Response {
   return response;
 }
 
+/**
+ * Toda falha sai no envelope unico do contrato (code/message/fields), igual ao
+ * 422 da validacao: antes cada status daqui saia como `{ error: "texto" }`.
+ * O Zapp so olha o status (reenfileira em nao-2xx), entao o corpo novo muda o
+ * que aparece no log dele, nao o comportamento da fila.
+ */
+function erro(message: string, status: number): Response {
+  return json(buildErrorBody(errorCodeForStatus(status), message, [], DEFAULT_VERSION), status);
+}
+
 serve(async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
@@ -56,7 +68,7 @@ serve(async (req: Request): Promise<Response> => {
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!supabaseUrl || !serviceKey) {
     logger.error("[zapp-callback] SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY ausentes");
-    return json({ error: "server_misconfigured" }, 500);
+    return erro("server_misconfigured", 500);
   }
   const supabase = createClient(supabaseUrl, serviceKey);
   const ledger = supabase as unknown as LedgerClient;
@@ -68,10 +80,10 @@ serve(async (req: Request): Promise<Response> => {
     const bearer = auth.startsWith("Bearer ") ? auth.slice("Bearer ".length) : "";
     const presented = apiKey || bearer;
     if (!matchesAnySecret(presented, readSecretList)) {
-      return json({ error: "unauthorized" }, 401);
+      return erro("unauthorized", 401);
     }
     const orderId = new URL(req.url).searchParams.get("order_id");
-    if (!orderId) return json({ error: "order_id_obrigatorio" }, 400);
+    if (!orderId) return erro("order_id_obrigatorio", 400);
     const { data, error } = await supabase
       .from("notification_messages")
       .select("id,event,role,direction,channel,status,body_preview,created_at,metadata")
@@ -80,12 +92,12 @@ serve(async (req: Request): Promise<Response> => {
       .limit(50);
     if (error) {
       logger.error("[zapp-callback] falha ao ler ledger:", error.message);
-      return json({ error: "query_falhou" }, 500);
+      return erro("query_falhou", 500);
     }
     return json({ messages: data ?? [] });
   }
 
-  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (req.method !== "POST") return erro("method_not_allowed", 405);
 
   // A assinatura cobre o corpo cru - ler o texto ANTES de qualquer parse.
   const rawBody = await req.text();
@@ -100,7 +112,7 @@ serve(async (req: Request): Promise<Response> => {
     // 401 sem detalhe do motivo no corpo: o motivo vai para o log, nao para o
     // chamador (quem forjou a assinatura nao precisa de dica).
     logger.error("[zapp-callback] assinatura rejeitada:", verified.reason);
-    return json({ error: "unauthorized" }, 401);
+    return erro("unauthorized", 401);
   }
   if (verified.keyId === "previous") {
     // Etapa 400: aviso para fechar a rotacao - trocar o segredo no Zapp e
@@ -112,7 +124,7 @@ serve(async (req: Request): Promise<Response> => {
   try {
     payload = JSON.parse(rawBody);
   } catch {
-    return json({ error: "json_invalido" }, 400);
+    return erro("json_invalido", 400);
   }
 
   // O contrato `zapp-callback` passa a ser APLICADO: antes a edge lia o corpo e
@@ -189,7 +201,7 @@ serve(async (req: Request): Promise<Response> => {
     const already = error && /duplicate key|unique/i.test(error.message);
     if (error && !already) {
       logger.error("[zapp-callback] falha ao gravar opt-out:", error.message);
-      return json({ error: "optout_falhou" }, 500);
+      return erro("optout_falhou", 500);
     }
     logger.warn("[zapp-callback] opt-out do Zapp registrado:", phone, already ? "(ja estava)" : "");
     return json({ ok: true, outcome: already ? "optout_ja_estava" : "optout" });

@@ -6,6 +6,8 @@ import {
   validateContract,
   errorResponse,
   jsonResponse,
+  buildErrorBody,
+  errorCodeForStatus,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
@@ -23,6 +25,17 @@ const json = (req: Request, body: unknown, status = 200) =>
     status,
     { ...corsFor(req), 'Content-Type': 'application/json' },
     resolveContractVersion(req),
+  );
+
+/**
+ * Toda falha sai no envelope unico do contrato (code/message/fields), igual ao
+ * 422 da validacao: antes cada status daqui saia como `{ error: "texto" }`.
+ */
+const erro = (req: Request, message: string, status: number) =>
+  json(
+    req,
+    buildErrorBody(errorCodeForStatus(status), message, [], resolveContractVersion(req)),
+    status,
   );
 
 serve(async (req) => {
@@ -49,7 +62,7 @@ serve(async (req) => {
 
     // Analise de rota/desempenho e informacao de gestao: so admin/manager. Ver gate.ts.
     const gate = await requireManagerOrServiceRole(req, supabase as unknown as Parameters<typeof requireManagerOrServiceRole>[1]);
-    if (!gate.ok) return json(req, { error: gate.error }, gate.status);
+    if (!gate.ok) return erro(req, gate.error, gate.status);
 
     const version = resolveContractVersion(req);
     trackContractUsage("route-analyzer", version);
@@ -208,11 +221,11 @@ ${contextData}`;
       console.error('AI Gateway error:', response.status, errorText);
       
       if (response.status === 429) {
-        return json(req, { error: 'Rate limit exceeded. Please try again in a moment.' }, 429);
+        return erro(req, 'Rate limit exceeded. Please try again in a moment.', 429);
       }
       
       if (response.status === 402) {
-        return json(req, { error: 'AI credits exhausted. Please add more credits to continue.' }, 402);
+        return erro(req, 'AI credits exhausted. Please add more credits to continue.', 402);
       }
       
       throw new Error(`AI Gateway error: ${response.status}`);
@@ -224,7 +237,7 @@ ${contextData}`;
     // Sem este cheque a tela mostrava analise vazia como se fosse sucesso.
     if (typeof aiResponse !== 'string' || aiResponse.trim().length === 0) {
       console.error('AI Gateway respondeu sem conteudo', JSON.stringify(data).slice(0, 300));
-      return json(req, { error: 'AI returned an empty response' }, 502);
+      return erro(req, 'AI returned an empty response', 502);
     }
 
     console.log('AI response received successfully');
@@ -233,6 +246,6 @@ ${contextData}`;
 
   } catch (error) {
     console.error('Error in route-analyzer:', error);
-    return json(req, { error: 'An internal error occurred during analysis' }, 500);
+    return erro(req, 'An internal error occurred during analysis', 500);
   }
 });

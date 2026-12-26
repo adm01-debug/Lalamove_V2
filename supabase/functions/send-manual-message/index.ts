@@ -5,6 +5,8 @@ import {
   parseJsonBody,
   validateContract,
   errorResponse,
+  buildErrorBody,
+  errorCodeForStatus,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
@@ -43,6 +45,24 @@ function body(status: number, payload: Record<string, unknown>, req: Request): R
   return jsonResponse(payload, status, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
 }
 
+/**
+ * Toda falha sai no envelope unico do contrato (code/message/fields), igual ao
+ * 422 da validacao. `outcome`/`reason` continuam no corpo ao lado do envelope
+ * porque `src/hooks/useSendManualMessage.ts` le os dois do body de erro
+ * (409/502/500) para traduzir o motivo ao operador.
+ */
+function erro(status: number, payload: Record<string, unknown>, req: Request): Response {
+  const version = resolveContractVersion(req);
+  const message = typeof payload.reason === "string" && payload.reason
+    ? payload.reason
+    : String(payload.outcome ?? "erro");
+  return body(
+    status,
+    { ...payload, ...buildErrorBody(errorCodeForStatus(status), message, [], version) },
+    req,
+  );
+}
+
 serve(async (req) => {
   const contractRes = contractSchemaResponse(req, "send-manual-message");
   if (contractRes) return contractRes;
@@ -75,13 +95,13 @@ serve(async (req) => {
       .maybeSingle();
     if (pedidoError) {
       console.error("[Manual] Falha ao ler pedido:", pedidoError.message);
-      return body(500, { outcome: "failed", reason: "erro_ao_ler_pedido" }, req);
+      return erro(500, { outcome: "failed", reason: "erro_ao_ler_pedido" }, req);
     }
-    if (!pedido) return body(404, { outcome: "blocked", reason: "pedido_desconhecido" }, req);
+    if (!pedido) return erro(404, { outcome: "blocked", reason: "pedido_desconhecido" }, req);
 
     const driverId = (pedido as { driver_id?: unknown }).driver_id;
     if (typeof driverId !== "string" || !driverId) {
-      return body(409, { outcome: "blocked", reason: "pedido_sem_motorista" }, req);
+      return erro(409, { outcome: "blocked", reason: "pedido_sem_motorista" }, req);
     }
 
     const resultado = await sendManualDriverMessage(supabase, {
@@ -91,10 +111,11 @@ serve(async (req) => {
       operatorId: callerId(req),
     });
 
-    const status = resultado.outcome === "sent" ? 200 : resultado.outcome === "blocked" ? 409 : 502;
-    return body(status, { ...resultado }, req);
+    if (resultado.outcome === "sent") return body(200, { ...resultado }, req);
+    const status = resultado.outcome === "blocked" ? 409 : 502;
+    return erro(status, { ...resultado }, req);
   } catch (error) {
     console.error("[Manual] Erro inesperado:", error);
-    return jsonResponse({ outcome: "failed", reason: "erro_inesperado" }, 500, corsFor(req));
+    return erro(500, { outcome: "failed", reason: "erro_inesperado" }, req);
   }
 });

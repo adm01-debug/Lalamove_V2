@@ -5,6 +5,7 @@ import {
   resolveContractVersion,
   jsonResponse,
   buildErrorBody,
+  errorCodeForStatus,
   ERROR_CODES,
   validateContract,
 } from "../_shared/contract.ts";
@@ -218,6 +219,20 @@ async function executeExternalQuery(
   return { data: null, count: null, error: `Unknown operation: ${payload.operation}` };
 }
 
+/**
+ * Toda falha sai no envelope unico do contrato (code/message/fields), igual ao
+ * 422 da validacao: antes cada status daqui saia como `{ error: "texto" }`.
+ */
+function erro(req: Request, message: string, status: number): Response {
+  const version = resolveContractVersion(req);
+  return jsonResponse(
+    buildErrorBody(errorCodeForStatus(status), message, [], version),
+    status,
+    { ...corsFor(req), "Content-Type": "application/json" },
+    version,
+  );
+}
+
 Deno.serve(async (req) => {
   const contractRes = contractSchemaResponse(req, "external-db-bridge");
   if (contractRes) return contractRes;
@@ -228,12 +243,7 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader?.startsWith("Bearer ")) {
-      return jsonResponse(
-        { error: "Unauthorized" },
-        401,
-        { ...corsFor(req), "Content-Type": "application/json" },
-        resolveContractVersion(req),
-      );
+      return erro(req, "Unauthorized", 401);
     }
 
     // Apenas administradores: leitura E escrita no banco externo rodam com a
@@ -275,20 +285,20 @@ Deno.serve(async (req) => {
       (Deno.env.get("EXTERNAL_DB_ALLOWED_RPCS") ?? "").split(",").filter(Boolean),
     );
     if (payload.table && !ALLOWED_TABLES.has(payload.table)) {
-      return jsonResponse({ error: `Table '${payload.table}' not allowed` }, 403, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
+      return erro(req, `Table '${payload.table}' not allowed`, 403);
     }
     // Sem EXTERNAL_DB_ALLOWED_RPCS a lista é vazia e nada é liberado: antes a
     // condição `size > 0` deixava a bridge chamar QUALQUER função do banco
     // externo (inclusive as que apagam ou recalculam).
     if (payload.rpc_name && !ALLOWED_RPCS.has(payload.rpc_name)) {
-      return jsonResponse({ error: `RPC '${payload.rpc_name}' not allowed` }, 403, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
+      return erro(req, `RPC '${payload.rpc_name}' not allowed`, 403);
     }
 
     // External DB client
     const externalUrl = Deno.env.get("EXTERNAL_SUPABASE_URL");
     const externalKey = Deno.env.get("EXTERNAL_SUPABASE_SERVICE_ROLE_KEY");
     if (!externalUrl || !externalKey) {
-      return jsonResponse({ error: "External database not configured" }, 500, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
+      return erro(req, "External database not configured", 500);
     }
 
     const externalClient = createClient(externalUrl, externalKey);

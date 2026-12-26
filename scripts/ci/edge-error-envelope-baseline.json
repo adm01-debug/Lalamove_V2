@@ -1,25 +1,10 @@
 {
   "baseline": {
-    "dp-sync": 1,
-    "escalate-alerts": 1,
-    "evaluate-driver": 5,
-    "external-companies": 3,
-    "external-db-bridge": 2,
-    "lalamove-api": 16,
-    "lalamove-gateway": 7,
-    "lalamove-token-refresh": 1,
-    "lalamove-uapi": 16,
-    "lalamove-webhook": 5,
-    "new-device-alert": 1,
-    "route-analyzer": 4,
-    "send-manual-message": 1,
-    "send-notification": 1,
-    "simulate-driver-movement": 6,
-    "singu-sync": 1,
-    "sms-callback": 5,
-    "telemetry-csp-report": 4,
-    "zapp-callback": 8
+    "lalamove-api": 5,
+    "lalamove-gateway": 1,
+    "lalamove-uapi": 1,
+    "telemetry-csp-report": 4
   },
-  "total": 88,
+  "total": 11,
   "schemaVersion": 1
 }
