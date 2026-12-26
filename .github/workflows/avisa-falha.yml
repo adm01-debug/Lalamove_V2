@@ -1,0 +1,166 @@
+# docs:
+#   gatilho: fim de um run na main de CI/CD, deploy de edges, migrations (aplicar e pendentes), backup, restore drill, E2E autenticado ou contexto
+#   prova: cada um desses workflows que falhou na main tem uma issue com label alerta-ci aberta ate os jobs que falharam rodarem de novo e passarem
+#   falha: o run fica vermelho e a issue nao e aberta, comentada ou fechada; o workflow vigiado nao e afetado
+#   avisa: o dono, por mencao na issue alerta-ci, que fecha sozinha quando os jobs que falharam voltam a passar
+# nao-e-bug:
+#   - cancelado-ignorado: run pulado, ou cancelado por concorrencia ou a mao, nao abre nem fecha issue; vale o ultimo que passou, falhou ou estourou timeout-minutes
+#   - verde-e-aberta: run verde nao fecha a issue enquanto um job que falhou for pulado nele, nem dry run do Apply Migrations
+name: Avisa falha de workflow
+
+# `workflow_run` roda com token de escrita: este workflow nao faz checkout, nao
+# baixa artefato e so recebe dado do evento por `env`.
+# A lista abaixo casa por `name:`; renomear um vigiado sem atualizar aqui o
+# silencia (scripts/ci/avisa-falha.unit.mjs barra isso).
+
+on:
+  workflow_run:
+    workflows:
+      - 'CI/CD'
+      - 'Deploy Edge Functions'
+      - 'Apply Migrations (manual)'
+      - 'Migrations pendentes (aviso no merge)'
+      - 'Backup diario do banco'
+      - 'Restore drill mensal'
+      - 'E2E autenticado por papel'
+      - 'Contexto para agentes de IA (diário)'
+    branches: [main]
+    types: [completed]
+
+permissions:
+  actions: read
+  checks: read # anotacoes do job: unico lugar que diz se o cancelamento foi timeout
+  issues: write
+
+jobs:
+  avisa:
+    if: >-
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.event != 'pull_request' &&
+      contains(fromJSON('["success","failure","timed_out","startup_failure","cancelled"]'), github.event.workflow_run.conclusion)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # No job, nao no workflow: run que o `if` pula nao pode derrubar um aviso na fila.
+    concurrency:
+      group: avisa-falha-${{ github.event.workflow_run.workflow_id }}
+      cancel-in-progress: false
+      # Sem isto um run cancelado tomaria o lugar de um aviso pendente.
+      queue: max
+    steps:
+      - name: Abrir, atualizar ou fechar a issue de alerta
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          WORKFLOW_NOME: ${{ github.event.workflow.name }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          shopt -s inherit_errexit
+
+          # Jobs do run. Em run cancelado, job parado por timeout-minutes vira timed_out e o
+          # resto dos cancelados (concorrencia, a mao) vira skipped: a API chama os dois de
+          # cancelled e so a anotacao do check run distingue.
+          jobs_do_run() { # $1=run $2=conclusao do run
+            local jobs ids id notas estouros=()
+            jobs=$(gh api "repos/$REPO/actions/runs/$1/jobs?per_page=100" --jq '.jobs[]' | jq -cs .)
+            if [ "$2" = cancelled ]; then
+              # Sem step o job nem comecou, logo nao estourou.
+              ids=$(jq -r '.[] | select(.conclusion == "cancelled" and (.steps | length) > 0) | .id' <<< "$jobs")
+              for id in $ids; do
+                notas=$(gh api "repos/$REPO/check-runs/$id/annotations?per_page=100" --jq '.[] | select(.path == ".github") | .message')
+                if grep -qE '^The job( running on runner .*)? has exceeded the maximum execution time' <<< "$notas"; then
+                  estouros+=("$id")
+                fi
+              done
+              jobs=$(jq -c --arg e "${estouros[*]}" '($e | split(" ") | map(tonumber)) as $e
+                | map(if .conclusion == "cancelled" then .conclusion = (if IN(.id; $e[]) then "timed_out" else "skipped" end) else . end)' <<< "$jobs")
+            fi
+            printf '%s\n' "$jobs"
+          }
+          estourou() { jq -e 'any(.[]; .conclusion == "timed_out")' <<< "$1" >/dev/null; }
+
+          # Cancelado sem timeout nao mexe em nada, nem reabre issue fechada a mao.
+          evento=$(gh api "repos/$REPO/actions/runs/$RUN_ID")
+          if [ "$(jq -r .conclusion <<< "$evento")" = cancelled ]; then
+            jobs=$(jobs_do_run "$RUN_ID" cancelled)
+            estourou "$jobs" || exit 0
+          fi
+
+          # Vale o run concluido mais recente, nao o do evento: runs terminam fora de ordem.
+          candidatas=$({
+              gh api "repos/$REPO/actions/workflows/$WORKFLOW_ID/runs?branch=main&status=completed&per_page=100" --jq '.workflow_runs[]' &&
+              printf '%s\n' "$evento"
+            } | jq -rs --arg repo "$REPO" '
+              map(select(
+                (.conclusion | . == "success" or . == "failure" or . == "timed_out" or . == "startup_failure" or . == "cancelled")
+                and .head_branch == "main" and .head_repository.full_name == $repo and .event != "pull_request"))
+              | group_by(.id) | map(last) | sort_by(.created_at) | reverse[]
+              | "\(.conclusion) \(.id) \(.head_sha) \(.html_url)"')
+          conclusao=
+          while read -r c run sha url; do
+            if [ "$c" = cancelled ]; then
+              jobs=$(jobs_do_run "$run" cancelled)
+              estourou "$jobs" || continue
+              c=timed_out
+            else
+              jobs=
+            fi
+            conclusao=$c
+            break
+          done <<< "$candidatas"
+          [ -n "$conclusao" ] || exit 0
+
+          titulo="Workflow falhando na main: $WORKFLOW_NOME"
+          issue=$(gh api --paginate "repos/$REPO/issues?labels=alerta-ci&state=open&per_page=100" |
+            jq -cs --arg t "$titulo" 'add // [] | map(select(.title == $t and .pull_request == null)) | .[0] // empty')
+          numero=$(jq -r '.number' <<< "$issue")
+          if [ "$conclusao" = success ] && [ -z "$numero" ]; then exit 0; fi
+
+          [ -n "$jobs" ] || jobs=$(jobs_do_run "$run" "$conclusao")
+
+          # Dry run passa sem aplicar nada: nao desfaz alerta de apply.
+          if [ "$conclusao" = success ] && [ "$WORKFLOW_NOME" = 'Apply Migrations (manual)' ]; then
+            jq -e 'any(.[].steps[]?; .name == "Aplicar arquivos" and .conclusion == "success")' <<< "$jobs" >/dev/null || exit 0
+          fi
+
+          # Pendente = job que falhou e ainda nao passou. Pulado (ex.: banco no push do
+          # Contexto) continua pendente; a lista vive no corpo da issue.
+          antes=$(jq -c '(.body // "") | capture("<!-- pendentes:(?<p>.*) -->").p | fromjson' <<< "$issue")
+          antes=${antes:-[]}
+          falhos=$(jq -c --arg c "$conclusao" \
+            '[.[] | select($c != "success" and (.conclusion | . == "failure" or . == "timed_out" or . == "cancelled")) | .name]' <<< "$jobs")
+          # Run vermelho pode vir sem job nenhum (YAML ilegivel): ausencia so tira da lista no verde.
+          pendentes=$(jq -c --arg c "$conclusao" --argjson antes "$antes" --argjson falhos "$falhos" '
+            . as $jobs
+            | [$antes[] | select(. as $n | [$jobs[] | select(.name == $n) | .conclusion]
+                | if . == [] then $c != "success" else any(.[]; . != "success") end)]
+              + $falhos | unique' <<< "$jobs")
+
+          if [ "$conclusao" = success ]; then
+            if [ "$pendentes" = '[]' ]; then
+              gh api "repos/$REPO/issues/$numero/comments" -f body="Voltou a passar: $url" >/dev/null
+              gh api -X PATCH "repos/$REPO/issues/$numero" -f state=closed -f state_reason=completed >/dev/null
+              exit 0
+            fi
+            falha=$(jq -r '(.body // "") | capture("(?<l>Último run com falha: [^\r\n]*)").l' <<< "$issue")
+          else
+            falha="Último run com falha: $url (\`$conclusao\`, commit \`${sha:0:7}\`)"
+          fi
+
+          lista=$(jq -r 'join(", ")' <<< "$pendentes")
+          corpo=$(printf '@adm01-debug o workflow **%s** falhou na `main`.\n\n%s\nJobs que ainda não voltaram a passar: %s\n\nEsta issue fecha sozinha quando eles rodarem de novo e passarem.\n<!-- pendentes:%s -->' \
+            "$WORKFLOW_NOME" "$falha" "${lista:--}" "$pendentes")
+
+          if [ -z "$numero" ]; then
+            gh api "repos/$REPO/labels" -f name=alerta-ci -f color=B60205 -f description="Workflow falhando na main" >/dev/null 2>&1 || true
+            gh api "repos/$REPO/issues" -f title="$titulo" -f body="$corpo" -f "labels[]=alerta-ci" >/dev/null
+            exit 0
+          fi
+
+          # Comentario notifica: so quando um job novo entra na lista. O resto e edicao do corpo.
+          novos=$(jq -rn --argjson f "$falhos" --argjson a "$antes" '$f - $a | join(", ")')
+          if [ -n "$novos" ]; then
+            gh api "repos/$REPO/issues/$numero/comments" -f body="Também falhando: $novos. Run: $url" >/dev/null
+          fi
+          gh api -X PATCH "repos/$REPO/issues/$numero" -f body="$corpo" >/dev/null

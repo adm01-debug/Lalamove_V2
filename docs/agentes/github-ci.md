@@ -59,7 +59,7 @@ Consequências práticas, não teóricas:
 
 ## Workflows
 
-Há **10** arquivos em `.github/workflows/` (mais os workflows dinâmicos do GitHub: Dependabot,
+Há **12** arquivos em `.github/workflows/` (mais os workflows dinâmicos do GitHub: Dependabot,
 Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 
 | Workflow | `name:` | Gatilho |
@@ -74,6 +74,8 @@ Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 | `backup-diario.yml` | `Backup diario do banco` | `schedule` (diário 05:17 UTC) + `workflow_dispatch` — `pg_dump` de `public` para artefato do GitHub usando `SUPABASE_DB_URL`; sem o secret sai verde com aviso |
 | `restore-drill.yml` | `Restore drill mensal` | `schedule` (dia 1, 05:47 UTC) + `workflow_dispatch` — restaura o último artefato `backup-banco` num Postgres descartável e compara contagem por tabela |
 | `kpi-actions.yml` | `KPI do GitHub Actions (semanal)` | `schedule` (segunda 08:23 UTC) + `workflow_dispatch` — publica o KPI de uso do Actions no resumo e na issue rotativa `[kpi-actions]` |
+| `graphify-diario.yml` | `Grafo do Graphify (diario)` | `schedule` (diário 06:17 UTC) + `workflow_dispatch` — refaz `graphify-out/` e abre PR |
+| `avisa-falha.yml` | `Avisa falha de workflow` | `workflow_run` na `main` (CI, deploy de edges, migrations, backup, restore drill, E2E autenticado, contexto) — abre a issue `alerta-ci` mencionando o dono (comenta só quando um job novo falha) e a fecha quando os jobs que falharam rodarem de novo e passarem; job que estoura `timeout-minutes` chega como `cancelled` e é reconhecido pela anotação do check run (concorrência/manual continua ignorado); casa por `name:`, renomeou um vigiado → atualize a lista |
 
 | Job | `name:` | O que roda | Depende de | Required |
 |---|---|---|---|---|
