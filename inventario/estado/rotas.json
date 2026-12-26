@@ -647,7 +647,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useDeliveryMetrics",
@@ -664,7 +664,10 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "get_entregas_por_motorista",
+        "get_metricas_de_entrega"
+      ],
       "tabelas": [
         "drivers",
         "lalamove_orders"
@@ -1025,7 +1028,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useDeliveryHeatmapData",
@@ -1042,6 +1045,7 @@
         "get-mapbox-token"
       ],
       "rpcs": [
+        "get_mapa_de_calor_de_entregas",
         "upsert_runtime_error"
       ],
       "tabelas": [

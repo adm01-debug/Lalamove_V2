@@ -15,7 +15,11 @@ function chainable(value: unknown): Record<string, ReturnType<typeof vi.fn>> {
 }
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: vi.fn() },
+  supabase: {
+    from: vi.fn(),
+    // Sem a migration aplicada: os testes abaixo cobrem o caminho no navegador.
+    rpc: vi.fn().mockResolvedValue({ data: null, error: { code: 'PGRST202' } }),
+  },
 }));
 
 import { supabase } from '@/integrations/supabase/client';

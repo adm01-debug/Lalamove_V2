@@ -305,6 +305,17 @@ run_sql < "$HERE/agenda_job.test.sql"
 echo "--- webhook_status_job.test.sql"
 run_sql < "$HERE/webhook_status_job.test.sql"
 
+# RPCs de Metricas de Entregas e Mapa de Calor, sobre a migration real e o
+# mesmo fixture do vitest de paridade. Banco proprio (ver o setup).
+echo "--- agregados_de_entrega.test.sql"
+{
+  cat "$HERE/agregados_de_entrega.setup.sql" "$MIG/20261226161604_agregados_de_entrega_no_banco.sql"
+  printf 'SET teste.fixture = $fx$'
+  cat "$HERE/fixtures/agregados_de_entrega.json"
+  printf '$fx$;\n'
+  cat "$HERE/agregados_de_entrega.test.sql"
+} | run_sql
+
 # AT-12: suite negativa de RLS. Roda por ultimo porque liga RLS nas tabelas
 # (05_policies_rls.sql), o que mudaria o resultado dos cenarios acima caso
 # rodasse antes; os cenarios rodam como superusuario e nao sao afetados.
