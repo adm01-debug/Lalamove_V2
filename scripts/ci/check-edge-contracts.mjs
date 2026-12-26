@@ -32,6 +32,8 @@ export const SEM_CONTRATO_POR_DESENHO = new Map([
   // Legadas de manutencao manual, documentadas no AGENTS.md.
   ["apply-fixes", "edge legada de manutencao (AGENTS.md)"],
   ["seed-fix-rls", "edge legada de manutencao (AGENTS.md)"],
+  // Sonda publica para monitor externo: nao le corpo nem query do chamador.
+  ["health", "sonda de disponibilidade: GET/HEAD sem corpo nem parametro"],
   // Recebedor da malha de eventos (kit promo-tarefas vendorizado). O corpo JA tem
   // contrato, so nao e o desta casa: o envelope e conferido pelo kit contra os
   // contratos publicados do ecossistema (contratos/eventos/<tipo>/v1.json, modo

@@ -23,6 +23,7 @@
 | `geo-admin` | `audit_log`, `user_roles` | — | — | — |
 | `geo-gateway` | `alerts`, `geo_budget`, `geo_cache`, `geo_price_list`, `geo_settings`, `geo_usage_month`, `query_telemetry` | `geo_budget_status`, `geo_usage_increment` | — | — |
 | `get-mapbox-token` | — | — | — | — |
+| `health` | `geo_settings` | — | — | — |
 | `job-worker` | `active_tracking`, `alert_configurations`, `driver_locations`, `geo_defaults`, `lalamove_orders`, `lalamove_stops`, `notification_messages`, `tracking_events` | `geo_emit_event`, `mark_job_completed`, `mark_job_failed`, `record_messaging_usage` | — | — |
 | `lalamove-api` | `active_tracking`, `alerts`, `drivers`, `lalamove_orders`, `lalamove_priority_fee_history`, `lalamove_quotations`, `lalamove_rate_limits`, `lalamove_status_history`, `lalamove_stop_proofs`, `lalamove_stops`, `lalamove_webhook_config`, `rate_limit_logs` | `claim_alert_notification` | — | — |
 | `lalamove-gateway` | `alerts`, `lalamove_rate_limits` | `claim_alert_notification` | — | — |
@@ -75,7 +76,7 @@
 | `geo_cache` | `geo-gateway` |
 | `geo_defaults` | `job-worker`, `send-notification` |
 | `geo_price_list` | `geo-gateway` |
-| `geo_settings` | `geo-gateway` |
+| `geo_settings` | `geo-gateway`, `health` |
 | `geo_usage_month` | `geo-gateway` |
 | `job_queue` | `send-notification` |
 | `lalamove_order_replacements` | `lalamove-webhook` |
