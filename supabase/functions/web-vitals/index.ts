@@ -18,6 +18,8 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsFor } from "../_shared/cors.ts";
 import {
+  buildErrorBody,
+  ERROR_CODES,
   errorResponse,
   jsonResponse,
   parseJsonText,
@@ -44,7 +46,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (req.method !== "POST") {
     return jsonResponse(
-      { error: { code: "method_not_allowed", message: "Use POST." } },
+      buildErrorBody(ERROR_CODES.INVALID_REQUEST, "Use POST.", [], version),
       405,
       headers,
       version,
@@ -52,15 +54,38 @@ Deno.serve(async (req: Request): Promise<Response> => {
   }
 
   const ip = clientIp(req.headers) || "desconhecido";
-  if (!aceitarEnvio(ip)) return new Response(null, { status: 429, headers });
-
-  const declarado = Number(req.headers.get("content-length") ?? "0");
-  if (Number.isFinite(declarado) && declarado > MAX_BODY_BYTES) {
-    return new Response(null, { status: 413, headers });
+  if (!aceitarEnvio(ip)) {
+    return jsonResponse(
+      buildErrorBody(
+        ERROR_CODES.RATE_LIMITED,
+        "Limite de envios por IP atingido.",
+        [],
+        version,
+      ),
+      429,
+      headers,
+      version,
+    );
   }
 
+  const corpoGrande = () =>
+    jsonResponse(
+      buildErrorBody(
+        ERROR_CODES.INVALID_REQUEST,
+        `Corpo acima de ${MAX_BODY_BYTES} bytes.`,
+        [],
+        version,
+      ),
+      413,
+      headers,
+      version,
+    );
+
+  const declarado = Number(req.headers.get("content-length") ?? "0");
+  if (Number.isFinite(declarado) && declarado > MAX_BODY_BYTES) return corpoGrande();
+
   const corpo = await req.text();
-  if (corpo.length > MAX_BODY_BYTES) return new Response(null, { status: 413, headers });
+  if (corpo.length > MAX_BODY_BYTES) return corpoGrande();
 
   const parseado = parseJsonText(corpo, version);
   if (!parseado.ok) return errorResponse(parseado, headers);

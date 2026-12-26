@@ -77,13 +77,19 @@ Deno.test("isCronCaller: sem DISPATCHER_KEY e sem token => fail-closed", async (
   assertEquals(await m.isCronCaller(req()), false);
 });
 
-Deno.test("requireCronCaller: 401 FORBIDDEN sem chave e null com chave", async () => {
+// O corpo segue o formato unico (`{error:{code,message,fields},meta}`) e o codigo
+// acompanha o status: antes saia 401 carregando `code: "FORBIDDEN"` no topo do
+// body, sem `fields`, sem `meta` e sem `x-contract-version`.
+Deno.test("requireCronCaller: 401 UNAUTHORIZED no formato unico e null com chave", async () => {
   Deno.env.set("DISPATCHER_KEY", DISPATCHER);
   const m = await mod();
   const negado = await m.requireCronCaller(req());
   assertEquals(negado instanceof Response, true);
   assertEquals(negado!.status, 401);
+  assertEquals(negado!.headers.get("x-contract-version"), "v1");
   const corpo = await negado!.json();
-  assertEquals(corpo.code, "FORBIDDEN");
+  assertEquals(corpo.error.code, "UNAUTHORIZED");
+  assertEquals(corpo.error.fields, []);
+  assertEquals(typeof corpo.meta.timestamp, "string");
   assertEquals(await m.requireCronCaller(req({ Authorization: `Bearer ${DISPATCHER}` })), null);
 });

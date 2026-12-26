@@ -1079,6 +1079,30 @@ Deno.test("lalamove-api order: contato da coleta no metadata", () => {
 // integrador montar o payload antes de ter credencial. Edge que importa
 // `contractSchemaResponse` e nao a chama responde 401 no GET e o schema fica
 // inalcancavel — foi o que aconteceu com `check-driver-alerts`.
+// O guard `scripts/ci/check-edge-contracts.mjs` cobra import da camada + chave no
+// registro — e `sms-callback` passava nos dois sem nunca validar nada: importava
+// `jsonResponse` e lia o corpo com `JSON.parse` cru. Schema registrado que o
+// handler nao aplica e contrato de fachada: a OpenAPI publica promete 422 no
+// formato unico e o endpoint respondia 400 com `{error:"json_invalido"}`.
+Deno.test("todo contrato do registro e APLICADO no index.ts da sua edge", async () => {
+  const semAplicar: string[] = [];
+  for (const nome of Object.keys(CONTRACT_REGISTRY)) {
+    let fonte: string;
+    try {
+      fonte = await Deno.readTextFile(`supabase/functions/${nome}/index.ts`);
+    } catch {
+      semAplicar.push(`${nome} (index.ts ausente)`);
+      continue;
+    }
+    // A edge precisa buscar O SEU schema; `getSchema` de outro nome nao conta.
+    // As duas formas de aspas convivem no repo (`getSchema('job-worker'`).
+    const aplica = fonte.includes(`getSchema("${nome}"`) ||
+      fonte.includes(`getSchema('${nome}'`);
+    if (!aplica) semAplicar.push(nome);
+  }
+  assertEquals(semAplicar, []);
+});
+
 Deno.test("toda edge que importa contractSchemaResponse expoe a rota de descoberta", async () => {
   const base = "supabase/functions";
   const semRota: string[] = [];
