@@ -1,0 +1,30 @@
+{
+  "baseline": {
+    "dp-sync": 1,
+    "escalate-alerts": 1,
+    "evaluate-driver": 5,
+    "external-companies": 3,
+    "external-db-bridge": 2,
+    "geo-admin": 10,
+    "get-mapbox-token": 1,
+    "lalamove-api": 16,
+    "lalamove-gateway": 7,
+    "lalamove-token-refresh": 1,
+    "lalamove-uapi": 16,
+    "lalamove-webhook": 5,
+    "login-guard": 2,
+    "new-device-alert": 1,
+    "passkey-login": 3,
+    "passkey-register": 16,
+    "route-analyzer": 4,
+    "send-manual-message": 1,
+    "send-notification": 1,
+    "simulate-driver-movement": 6,
+    "singu-sync": 1,
+    "sms-callback": 5,
+    "telemetry-csp-report": 4,
+    "zapp-callback": 8
+  },
+  "total": 120,
+  "schemaVersion": 1
+}

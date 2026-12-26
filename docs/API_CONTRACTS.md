@@ -272,6 +272,19 @@ que a edge passar a interpretar o corpo como JSON.
 `geo-admin` roda o gate de papel **antes** de ler o corpo (etapa 206): um chamador sem papel admin recebe
 401/403, não 422, e não descobre o formato do payload.
 
+### Envelope de erro: o que já está no formato único e o que não está
+
+A **entrada validada** é 34/34, mas o **envelope de saída** não: o formato único
+(`{error:{code,message,fields}, meta:{contractVersion,…}}`) vale hoje nas falhas de validação (422), nos
+erros de parse e nas respostas normalizadas em 25/12. Medição de 26/12 com
+`node scripts/ci/edge-error-envelope-ratchet.mjs`: **120 respostas de erro em 24 das 35 edges** ainda saem
+no formato antigo e plano (`{ error: "texto" }`), que o front só lê pelo fallback de `src/lib/edge-error.ts`.
+
+Converter as 120 muda a forma da resposta de 24 endpoints — decisão do dono, porque quebra consumidor
+externo. Até lá o ratchet congela a dívida: a contagem **por edge** não pode crescer e nenhuma edge nova
+pode entrar na lista. Baseline em `scripts/ci/edge-error-envelope-baseline.json`; para travar uma melhoria,
+`--update-baseline`. Roda no job `Guardas de qualidade`.
+
 ### Entrada mesclada: query + corpo (`lalamove-api`, `lalamove-uapi`)
 
 Nessas duas funções `action` e os identificadores podem chegar pela **query**, e é assim que todo o tráfego da
