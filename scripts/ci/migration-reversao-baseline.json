@@ -62,6 +62,7 @@
   "20261224190000_barramento_kit_eventos_0201.sql",
   "20261224230000_enfileirar_job_reconcilia_agenda_e_metadata.sql",
   "20261226093000_policies_mortas_e_leitura_com_mfa.sql",
+  "20261226203000_barramento_kit_eventos_0230.sql",
   "20261230130000_rate_limit_logs_sem_insert_usuario.sql",
   "20261231150000_audit_log_insert_fechado.sql",
   "20261231220000_cron_jobs_so_service_role.sql",
