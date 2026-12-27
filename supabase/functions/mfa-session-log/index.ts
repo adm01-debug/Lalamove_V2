@@ -28,6 +28,7 @@ import {
   type ContractVersion,
 } from "../_shared/contract.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { corsFor } from "../_shared/cors.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 
@@ -46,7 +47,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
   const contractRes = contractSchemaResponse(req, "mfa-session-log");
   if (contractRes) return contractRes;
   const version = resolveContractVersion(req);
-  if (req.method === "OPTIONS") return new Response(null, { status: 204 });
+  if (req.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: corsFor(req) });
+  }
   if (req.method !== "POST") {
     return json(
       buildErrorBody(ERROR_CODES.INVALID_REQUEST, "Metodo nao permitido.", [], version),
