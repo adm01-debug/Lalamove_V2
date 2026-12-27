@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "cbfd8332adcfce280563da9cbebc6ba80fe3c26b",
+  "commit": "8ae39f94522d19254c12028af09a549e59352ed0",
   "branch": "main",
-  "data_commit": "2026-12-27T12:01:05-03:00",
+  "data_commit": "2026-12-27T18:45:05Z",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "8ae39f9",
+    "data": "2026-12-27",
+    "assunto": "chore(db): permissoes das visoes de operador (#1828)"
+   },
+   {
+    "sha": "50f3d5b",
+    "data": "2026-12-27",
+    "assunto": "ci: aviso de falha guarda na fila só o último de cada workflow (#1827)"
+   },
+   {
+    "sha": "e0fd95e",
+    "data": "2026-12-27",
+    "assunto": "chore(ci): destrava duas guardas estaticas quebradas na main (#1826)"
+   },
    {
     "sha": "cbfd833",
     "data": "2026-12-27",
@@ -116,28 +131,13 @@
     "sha": "53ed6eb",
     "data": "2026-12-26",
     "assunto": "fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)"
-   },
-   {
-    "sha": "886a2e2",
-    "data": "2026-12-26",
-    "assunto": "chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)"
-   },
-   {
-    "sha": "6cb21cf",
-    "data": "2026-12-26",
-    "assunto": "chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)"
-   },
-   {
-    "sha": "d2ef9e0",
-    "data": "2026-12-26",
-    "assunto": "chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)"
    }
   ],
-  "arquivos_mudados_7d": 520,
+  "arquivos_mudados_7d": 523,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 233
+    "mudancas": 227
    },
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 155
+    "mudancas": 152
    },
    {
     "pasta": "src/components/layout",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 94
+    "mudancas": 92
    },
    {
     "pasta": "supabase/functions/lalamove-api",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 48
+    "mudancas": 45
    },
    {
     "pasta": "src/integrations/supabase",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "supabase/functions/send-notification",
-    "mudancas": 37
+    "mudancas": 35
    },
    {
     "pasta": "src/pages/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 137
+    "mudancas": 134
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -254,15 +254,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "supabase/functions/lalamove-webhook/index.ts",
     "mudancas": 10
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/App.tsx",
     "mudancas": 9
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2423,
+  "arquivos_total": 2425,
   "arquivos_codigo": 1664,
   "linhas_codigo": 243081,
   "rotas": 56,
@@ -326,7 +326,7 @@
   "hooks": 158,
   "edge_functions": 37,
   "tabelas": 106,
-  "migrations": 373,
+  "migrations": 374,
   "cron_jobs": 39,
   "testes": 691,
   "workflows": 12,

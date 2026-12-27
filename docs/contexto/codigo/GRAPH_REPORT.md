@@ -1,17 +1,17 @@
 # Graph Report - Lalamove_V2  (2026-12-27)
 
 ## Corpus Check
-- 2344 files · ~2,198,371 words
+- 2346 files · ~2,198,596 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 27 file(s) not represented in the graph (top: .csv 9, .toml 5, (none) 5)
 
 ## Summary
-- 16672 nodes · 37182 edges · 1117 communities (702 shown, 415 thin omitted)
+- 16674 nodes · 37182 edges · 1119 communities (702 shown, 417 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 2583 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `cbfd8332`
+- Built from commit: `8ae39f94`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -916,7 +916,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (1117 total, 415 thin omitted)
+## Communities (1119 total, 417 thin omitted)
 
 ### Community 0 - "cn"
 Cohesion: 0.01
@@ -3728,8 +3728,8 @@ Nodes (3): public.drivers, public.lalamove_orders, public.tracking_events
 
 ## Knowledge Gaps
 - **5681 isolated node(s):** `session-start.sh script`, `PATH`, `$schema`, `style`, `rsc` (+5676 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 7577 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **415 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 7579 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **417 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -3739,7 +3739,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `react` connect `react` to `cn`, `vitest`, `@tanstack/react-query`, `card.tsx`, `icones-lucide.tsx`, `useMessaging.ts`, `4. Componentes, hooks, libs e estado — **revisado**`, `useIncidents.ts`, `button.tsx`, `drivers.ts`, `AdvancedReportsPage.tsx`, `useAchievementsSystem.tsx`, `PasswordResetApprovalsPage.tsx`, `Bloco 8 — Manutenibilidade e arquitetura (166–180)`, `types/index.ts`, `route-config.ts`, `useOrderSubmission.ts`, `AppLayout.tsx`, `Bloco 6 — Fluxos complexos: wizard, rascunho e guarda de saída (117–144)`, `OrderDetailModal.tsx`, `24. Recebido um evento do GitHub — 2026-12-14T01:33:51Z`, `Sidebar.tsx`, `back-button.tsx`, `useTheme.ts`, `useOfflineStorage.ts`, `useServiceWorker.ts`, `utils/logger.ts`, `useMapMarkers.ts`, `useReportData.ts`, `AddressAutocomplete.tsx`, `useGoogleMapsLoader.ts`, `useRegionResolver.ts`, `DashboardRedesigned.tsx`, `package.json`, `navigationTelemetry.ts`, `useLiveMapView.ts`, `NotificationPreferences.tsx`, `AppRole`, `RouteProgressBar.tsx`, `AddressAutocomplete`, `useGeo.ts`, `OrderTrackingMap.tsx`, `rascunhoPedido.ts`, `WaitingTimeCounter.tsx`, `ErrorBoundary`, `NavegacaoTelemetria.test.tsx`, `RolesPage.tsx`, `GoogleMapsCanvas.tsx`, `AddressAutocomplete.test.tsx`, `motion.tsx`, `useMapbox.ts`, `useNewOrderForm.ts`, `ExperimentosDeNavegacao.tsx`, `useOrderActionsController.ts`, `useRecentOrders.ts`, `LiveMap.tsx`, `useLalamoveConfig.ts`, `webVitals.ts`, `masks.ts`, `MobileBottomNav.tsx`, `useDeliveryMetrics.ts`, `useAdvancedReports.ts`, `useLalamoveUapi.ts`, `@supabase/supabase-js`, `Header.split.test.tsx`, `contextual-hints.tsx`, `rotas-inventario.ts`, `useMFA.test.ts`, `NavegacaoTelemetria.tsx`, `usePredictiveAnalysis.ts`, `GeoHeatmap.tsx`, `useGeo.test.ts`, `useGeoAdmin.ts`, `Bloco 3 — Feedback visual da transição (59–78)`, `header-actions-contexto.ts`, `micro-interactions.tsx`?**
   _High betweenness centrality (0.074) - this node is a cross-community bridge._
 - **Why does `cn()` connect `cn` to `@tanstack/react-query`, `card.tsx`, `useMessaging.ts`, `4. Componentes, hooks, libs e estado — **revisado**`, `button.tsx`, `drivers.ts`, `react`, `AdvancedReportsPage.tsx`, `useAchievementsSystem.tsx`, `PasswordResetApprovalsPage.tsx`, `types/index.ts`, `route-config.ts`, `Auditoria de branches — nenhum trabalho de agente perdido`, `AppLayout.tsx`, `useOrderSubmission.ts`, `OrderDetailModal.tsx`, `24. Recebido um evento do GitHub — 2026-12-14T01:33:51Z`, `Sidebar.tsx`, `back-button.tsx`, `AddressAutocomplete.tsx`, `AppLayout`, `NotificationPreferences.tsx`, `layout-guard.mjs`, `WaitingTimeCounter.tsx`, `AddressAutocomplete`, `motion.tsx`, `RolesPage.tsx`, `useRecentOrders.ts`, `MobileBottomNav.tsx`, `contextual-hints.tsx`, `usePredictiveAnalysis.ts`, `GeoHeatmap.tsx`, `AdminTelemetriaPage`, `parcial (179)`, `micro-interactions.tsx`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+  _High betweenness centrality (0.052) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `cn()` (e.g. with `Adicionado` and `layout-guard.mjs`) actually correct?**
   _`cn()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `session-start.sh script`, `PATH`, `$schema` to the rest of the system?**

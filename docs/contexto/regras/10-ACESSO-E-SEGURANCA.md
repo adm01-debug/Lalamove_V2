@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cbfd8332ad` · branch `main` · 2026-12-27 16:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8ae39f9452` · branch `main` · 2026-12-27 20:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -549,7 +549,7 @@ Middleware matcher (Next.js): nenhum
 | grant | anon, authenticated, service_role | execute | `check_login_lockout_v2`, `record_failed_login_v2`, `check_login_lockout_v2`, `has_role` |
 | grant | authenticated | all | `public`, `public` |
 | grant | authenticated | execute | `is_aal2`, `log_mfa_session`, `get_cron_jobs_health`, `get_contract_v1_sunset_readiness`, `get_contract_v1_sunset_readiness`, `acknowledge_alert`, `mcp_introspect`, `can_run_db_diagnostics`, `get_http_cron_health`, `get_sla_metrics`, `registrar_eventos_navegacao`, `navegacao_visao_geral`, `navegacao_wizard_funil`, `navegacao_tarefas_resumo`, `upsert_runtime_error` … +20 |
-| grant | authenticated | select | `drivers_safe_view`, `orders_safe_view`, `orders_operator_view`, `security_test_logs`, `contract_version_usage`, `contract_version_usage_monthly`, `alert_dedup`, `lalamove_order_replacements`, `lalamove_rate_limits`, `cache_refresh_log`, `job_queue_processing_log`, `job_queue`, `lalamove_quotations`, `lalamove_uapi_write_queue`, `ui_navigation_events` … +8 |
+| grant | authenticated | select | `drivers_safe_view`, `orders_safe_view`, `orders_operator_view`, `security_test_logs`, `contract_version_usage`, `contract_version_usage_monthly`, `alert_dedup`, `lalamove_order_replacements`, `lalamove_rate_limits`, `cache_refresh_log`, `job_queue_processing_log`, `job_queue`, `lalamove_quotations`, `lalamove_uapi_write_queue`, `ui_navigation_events` … +10 |
 | grant | authenticated | select, insert | `lalamove_rate_limits`, `lalamove_priority_fee_history`, `region_cache`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos` |
 | grant | authenticated | select, insert, update | `region_cache` |
 | grant | authenticated | select, insert, update, delete | `report_presets`, `lalamove_stop_proofs`, `contacts`, `mcp_diagnostics_grants`, `webauthn_challenges`, `user_preferences` |
@@ -577,7 +577,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon | all privileges | `public`, `public` |
 | revoke | anon | execute | `get_contract_v1_sunset_readiness`, `rollup_contract_version_usage`, `rollup_contract_version_usage`, `get_cron_jobs_health`, `get_contract_v1_sunset_readiness`, `get_contract_v1_sunset_readiness`, `get_cron_jobs_health`, `get_active_uapi_token`, `get_user_permissions`, `get_user_roles`, `is_aal2`, `is_known_device`, `clear_login_attempts`, `clear_login_attempts`, `has_role` … +2 |
 | revoke | anon | select | `drivers_safe_view`, `orders_safe_view`, `orders_operator_view`, `driver_stats_cache`, `delivery_metrics_cache`, `hourly_metrics_cache`, `cache_status` |
-| revoke | anon, authenticated | all | `lalamove_uapi_statement_item`, `lalamove_uapi_sessions`, `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `devolver_bitrix24_sync_travado`, `pedir_desafio_de_passkey`, `limpar_desafios_de_passkey_vencidos`, `vw_chaves_sem_dono`, `acesso_auditoria_id_seq`, `evento_publicacao_falha_id_seq`, `tarefa_feriados`, `tarefa_ferias`, `tarefa_motivos_cancelamento`, `entregar_webhook_status_job` … +1 |
+| revoke | anon, authenticated | all | `lalamove_uapi_statement_item`, `lalamove_uapi_sessions`, `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `devolver_bitrix24_sync_travado`, `pedir_desafio_de_passkey`, `limpar_desafios_de_passkey_vencidos`, `orders_operator_view`, `vw_chaves_sem_dono`, `acesso_auditoria_id_seq`, `evento_publicacao_falha_id_seq`, `tarefa_feriados`, `tarefa_ferias`, `tarefa_motivos_cancelamento` … +2 |
 | revoke | anon, authenticated | execute | `cleanup_old_login_attempts`, `cleanup_expired_tokens`, `cleanup_old_cron_logs`, `run_daily_cleanup`, `run_daily_cleanup_with_logging`, `run_rls_security_audit`, `test_rls_policies`, `provision_tracking_partitions`, `prune_tracking_events_partitions`, `ensure_tracking_events_partition`, `rollup_contract_version_usage`, `increment_contract_usage`, `update_updated_at_column`, `trigger_bitrix24_sync`, `invalidate_old_tokens` … +22 |
 | revoke | anon, public | execute | `claim_alert_notification`, `get_pending_escalations`, `acknowledge_alert`, `claim_alert_notification` |
 | revoke | authenticated | all | `drivers_safe_view`, `orders_safe_view`, `orders_operator_view`, `resolve_alerts_por_titulo`, `enfileirar_sync_de_pedidos_ativos_antigos` |

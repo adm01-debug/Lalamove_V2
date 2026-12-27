@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cbfd8332adcfce280563da9cbebc6ba80fe3c26b",
+  "sha": "8ae39f94522d19254c12028af09a549e59352ed0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-27 16:20 UTC",
-  "files_total": 2391,
-  "code_files": 2074,
-  "code_lines": 290840
+  "generated_at": "2026-12-27 20:14 UTC",
+  "files_total": 2393,
+  "code_files": 2076,
+  "code_lines": 290879
  },
  "version": "1.3.2",
- "facts_hash": "2728d307a74275c4",
+ "facts_hash": "5a77cc79ba6919ae",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -233,7 +233,7 @@
   "languages": {
    ".ts": 972,
    ".tsx": 531,
-   ".sql": 408,
+   ".sql": 410,
    ".mjs": 153,
    ".js": 8,
    ".py": 8,
@@ -20144,11 +20144,13 @@
    "supabase/migrations/20270110004000_cron_observabilidade_e_rollup.sql",
    "supabase/migrations/20270110005000_driver_stats_cache_versao_correta.sql",
    "supabase/migrations/20270110006000_remove_mvs_mortas_do_replay.sql",
+   "supabase/migrations/20270110008000_permissoes_visoes_de_operador.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
+   "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/02_scenarios.sql",
@@ -26032,6 +26034,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "orders_operator_view",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110008000_permissoes_visoes_de_operador.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "orders_operator_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110008000_permissoes_visoes_de_operador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -27540,6 +27558,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "orders_operator_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql"
    },
    {
     "kind": "grant",
@@ -33854,8 +33880,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 373,
-   "lines": 29188,
+   "files": 374,
+   "lines": 29222,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -33959,6 +33985,19 @@
     "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   ]
+  },
+  {
+   "module": "supabase/rollbacks",
+   "files": 1,
+   "lines": 5,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql"
    ]
   },
   {
@@ -93301,6 +93340,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "orders_operator_view",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110008000_permissoes_visoes_de_operador.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "orders_operator_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110008000_permissoes_visoes_de_operador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -94809,6 +94864,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "orders_operator_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql"
    },
    {
     "kind": "grant",
@@ -139180,6 +139243,10 @@
    "path": "supabase/migrations/20270110006000_remove_mvs_mortas_do_replay.sql",
    "lines": 38
   },
+  "supabase/migrations/20270110008000_permissoes_visoes_de_operador.sql": {
+   "path": "supabase/migrations/20270110008000_permissoes_visoes_de_operador.sql",
+   "lines": 34
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -139220,6 +139287,10 @@
    "path": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
    "lines": 170,
    "uses_service_role": true
+  },
+  "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql": {
+   "path": "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql",
+   "lines": 5
   },
   "supabase/tests/00_stubs.sql": {
    "path": "supabase/tests/00_stubs.sql",
@@ -139360,10 +139431,40 @@
   }
  },
  "git": {
-  "sha": "cbfd8332adcfce280563da9cbebc6ba80fe3c26b",
+  "sha": "8ae39f94522d19254c12028af09a549e59352ed0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "8ae39f9",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore(db): permissoes das visoes de operador (#1828)",
+    "files": [
+     "scripts/ci/migration-data-futura-baseline.json",
+     "supabase/migrations/20270110008000_permissoes_visoes_de_operador.sql",
+     "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql"
+    ]
+   },
+   {
+    "sha": "50f3d5b",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "ci: aviso de falha guarda na fila só o último de cada workflow (#1827)",
+    "files": [
+     ".github/workflows/avisa-falha.yml"
+    ]
+   },
+   {
+    "sha": "e0fd95e",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore(ci): destrava duas guardas estaticas quebradas na main (#1826)",
+    "files": [
+     "scripts/ci/exports-sem-uso-baseline.json",
+     "scripts/ci/migration-data-futura-baseline.json"
+    ]
+   },
    {
     "sha": "cbfd833",
     "date": "2026-12-27",
@@ -139794,39 +139895,13 @@
      "supabase/functions/web-vitals/index.ts",
      "supabase/functions/zapp-callback/index.ts"
     ]
-   },
-   {
-    "sha": "a195e5d",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "security(notification): exige papel operator+ para disparar notificacao (#1775)",
-    "files": [
-     "supabase/functions/send-notification/gate-papel.test.ts",
-     "supabase/functions/send-notification/index.ts"
-    ]
-   },
-   {
-    "sha": "3ccb790",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)",
-    "files": [
-     ".github/workflows/contexto.yml",
-     "docs/ci/README.md"
-    ]
-   },
-   {
-    "sha": "4b6714e",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)",
-    "files": [
-     "src/components/ui/__tests__/floating-action-button.a11y.test.tsx",
-     "src/components/ui/floating-action-button.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "scripts/ci/exports-sem-uso-baseline.json",
+    3
+   ],
    [
     "supabase/tests/run.sh",
     3
@@ -139846,6 +139921,14 @@
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "scripts/ci/migration-data-futura-baseline.json",
+    2
+   ],
+   [
+    ".github/workflows/avisa-falha.yml",
+    2
    ],
    [
     "supabase/functions/mfa-session-log/index.ts",
@@ -139893,18 +139976,6 @@
    ],
    [
     "supabase/functions/job-worker/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/lalamove-webhook/index.ts",
-    2
-   ],
-   [
-    "docs/agentes/github-ci.md",
-    2
-   ],
-   [
-    "docs/ci/README.md",
     2
    ]
   ]
