@@ -15,8 +15,11 @@ const ARQUIVO = 'supabase/functions/exemplar/index.ts';
 const pastas = [];
 after(() => pastas.forEach((p) => rmSync(p, { recursive: true, force: true })));
 
-/** Roda a guarda com `depois` no commit; `main` e o arquivo em origin/main (null = sem origin/main). */
-function rodar({ main = null, depois, arquivo = ARQUIVO }) {
+/**
+ * Roda a guarda com `depois` no commit; `main` e o arquivo em origin/main (null = sem
+ * origin/main). `mexer` faz o que o caso precisar antes da guarda (renomear, mudar o disco).
+ */
+function rodar({ main = null, depois = null, arquivo = ARQUIVO, mexer = () => {} }) {
   const repo = mkdtempSync(path.join(tmpdir(), 'guarda-segredos-'));
   pastas.push(repo);
   const git = (...args) =>
@@ -31,7 +34,8 @@ function rodar({ main = null, depois, arquivo = ARQUIVO }) {
   if (main !== null) gravar(ARQUIVO, main);
   git('commit', '-q', '-m', 'base');
   if (main !== null) git('update-ref', 'refs/remotes/origin/main', 'HEAD');
-  gravar(arquivo, depois);
+  if (depois !== null) gravar(arquivo, depois);
+  mexer({ git, gravar, disco: (nome, conteudo) => writeFileSync(path.join(repo, nome), conteudo) });
   const r = spawnSync('bash', [GUARDA], { cwd: repo, encoding: 'utf8' });
   return { barrou: r.status === 1, passou: r.status === 0, saida: r.stdout + r.stderr };
 }
@@ -103,4 +107,59 @@ test('formato conhecido e barrado mesmo que ja esteja na main', () => {
     assert.ok(r.barrou, `${padrao} passou`);
     assert.ok(r.saida.includes(`Pattern: ${padrao}`), `${padrao} barrado por outro motivo:\n${r.saida}`);
   }
+});
+
+// Montada em pedacos pelo mesmo motivo das chaves la de cima.
+const SENHA = `pass${'word'}`;
+const comSenha = (valor, aspas = "'") => `const c = { ${SENHA}: ${aspas}${valor}${aspas} };`;
+
+test('valor entre aspas simples ou duplas e barrado, seja qual for o caractere', () => {
+  for (const nome of [SENHA, `sec${'ret'}`, `api${'_key'}`, `api${'Key'}`.toLowerCase()]) {
+    for (const aspas of ["'", '"']) {
+      for (const valor of ['Abcdefgh-ijklmnop', 'x2x7-27x2-7x2x-7272']) {
+        const r = rodar({ main: '', depois: `${nome} = ${aspas}${valor}${aspas}\n` });
+        assert.ok(r.barrou, `${nome} ${aspas}${valor}`);
+      }
+    }
+  }
+  assert.ok(rodar({ main: '', depois: `${SENHA}: 'curta'\n` }).passou);
+});
+
+test('arquivo renomeado e alterado e lido; so renomear nome longo passa', () => {
+  const corpo = `${NOMES}\n${'linha de enchimento\n'.repeat(40)}`;
+  const novo = 'supabase/functions/exemplar/outro-nome.ts';
+  const mover = (extra) => ({ git, gravar }) => {
+    git('mv', ARQUIVO, novo);
+    if (extra) gravar(novo, `${corpo}${extra}\n`);
+  };
+  assert.ok(rodar({ main: corpo, mexer: mover() }).passou);
+  assert.ok(rodar({ main: corpo, mexer: mover(comSenha('Abcdefgh-ijk')) }).barrou);
+  assert.ok(rodar({ main: corpo, mexer: mover(COM_NUMERO) }).barrou);
+});
+
+test('linha de exemplo ou de variavel de ambiente nao esconde a vizinha', () => {
+  const vizinhas = [comSenha('example-value'), comSenha('placeholder-1'), `${comSenha('Abcdefgh-0')} // VITE_ALGO`];
+  for (const vizinha of vizinhas) {
+    assert.ok(rodar({ main: '', depois: `${vizinha}\n` }).passou, `sozinha: ${vizinha}`);
+    const r = rodar({ main: '', depois: `${vizinha}\n${comSenha('Abcdefgh-ijk')}\n` });
+    assert.ok(r.barrou, vizinha);
+    assert.ok(!r.saida.includes(vizinha), 'o aviso nao repete a linha liberada');
+  }
+});
+
+test('nome de arquivo com espaco, acento ou quebra de linha e lido', () => {
+  for (const arquivo of ['docs/nota com espaco.md', 'docs/anota\u00e7\u00e3o.md', 'docs/a\nb.md', 'docs/[x]*.md']) {
+    assert.ok(rodar({ main: '', depois: `${comSenha('Abcdefgh-ijk')}\n`, arquivo }).barrou, arquivo);
+    assert.ok(rodar({ main: '', depois: 'texto comum\n', arquivo }).passou, arquivo);
+  }
+});
+
+test('vale o que vai no commit, nao o que esta no disco', () => {
+  const chave = `${comSenha('Abcdefgh-ijk')}\n`;
+  assert.ok(rodar({ main: '', depois: chave, mexer: ({ disco }) => disco(ARQUIVO, 'limpo\n') }).barrou);
+  assert.ok(rodar({ main: '', depois: 'limpo\n', mexer: ({ disco }) => disco(ARQUIVO, chave) }).passou);
+});
+
+test('commit sem arquivo para ler passa', () => {
+  assert.ok(rodar({ main: 'x\n', mexer: ({ git }) => git('rm', '-q', ARQUIVO) }).passou);
 });
