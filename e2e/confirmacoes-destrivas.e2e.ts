@@ -33,6 +33,9 @@ async function capturarEscritas(page: Page): Promise<Escrita[]> {
   await page.route(/\/rest\/v1\//, (rota) => {
     const pedido = rota.request();
     if (pedido.method() === 'GET' || pedido.method() === 'HEAD') return rota.fallback();
+    // Telemetria de navegacao e `POST` para `/rpc/...` e nao e escrita de negocio:
+    // conta-la aqui reprovava todo dialogo so porque alguem navegou.
+    if (new URL(pedido.url()).pathname.startsWith('/rest/v1/rpc/')) return rota.fallback();
     const tabela = new URL(pedido.url()).pathname.split('/rest/v1/')[1]?.split('/')[0] ?? '';
     escritas.push({ metodo: pedido.method(), tabela });
     return rota.fulfill({

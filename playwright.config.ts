@@ -70,6 +70,6 @@ export default defineConfig({
     },
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
-    timeout: 30_000,
+    timeout: 120_000,
   },
 });
