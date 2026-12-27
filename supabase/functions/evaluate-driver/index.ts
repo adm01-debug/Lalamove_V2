@@ -558,10 +558,30 @@ serve(async (req) => {
     if (result.autoBlocked) {
       logger.log('[evaluate-driver] AUTO-BLOCKING driver');
       
-      await supabase
+      // Sem isto o alerta dizia "bloqueado" com o motorista ainda ativo.
+      const { error: blockError } = await supabase
         .from('drivers')
         .update({ status: 'BLOCKED' })
         .eq('id', driverId);
+      if (blockError) {
+        // Tipo proprio: com DRIVER_BLOCKED o dedup de 1h engoliria o aviso do bloqueio refeito.
+        const falha = {
+          type: 'INTEGRATION_FAILURE',
+          severity: 'CRITICAL',
+          title: 'Falha ao bloquear motorista',
+          message: `Motorista ${evaluatedDriver.name} está em risco crítico (score: ${result.riskScore.toFixed(1)}), mas o bloqueio não foi gravado. Bloqueie manualmente.`,
+          driver_id: driverId,
+          order_id: orderId || null,
+        };
+        const { data: alertaFalha, error: falhaAlertError } = await supabase.from('alerts')
+          .insert(falha).select('id').maybeSingle();
+        if (falhaAlertError) {
+          logger.error('[evaluate-driver] Falha ao registrar alerta de bloqueio nao gravado:', falhaAlertError);
+        } else if (alertaFalha?.id) {
+          await despacharAlerta(supabase, { id: alertaFalha.id, ...falha });
+        }
+        throw new Error(`Falha ao bloquear o motorista: ${blockError.message}`);
+      }
 
       const msgBloqueio = `Motorista ${evaluatedDriver.name} foi bloqueado devido a risco crítico (score: ${result.riskScore.toFixed(1)}).`;
       const { data: alertaBloqueio, error: blockedAlertError } = await supabase.from('alerts').insert({

@@ -79,8 +79,9 @@ Suplemento operacional do Hermes: `.hermes.md` (pastas de chat, cadeado do proje
   clone — branch nova basta.
 - Commit PT-BR, 1 atômico, `<tipo>(<escopo>): <assunto ≥10 chars, sem ponto>`; tipos aceitos por
   `scripts/ci/commit-msg-lint.mjs`: `feat fix docs style refactor perf test build ci chore security revert`
-  (não há `infra:` — branch `infra` → `ci:`/`chore:`). **Não há hook `commit-msg` instalado** (sem husky no
-  `package.json`): rode `node scripts/ci/commit-msg-lint.mjs <arquivo>` à mão ou escreva certo de primeira.
+  (não há `infra:` — branch `infra` → `ci:`/`chore:`). Os hooks `pre-commit` e `commit-msg` de `.githooks/`
+  (sem husky) são ligados pelo `prepare` do npm (`scripts/ci/install-git-hooks.mjs`); em clone sem instalar
+  dependências, rode esse script ou `node scripts/ci/commit-msg-lint.mjs <arquivo>` à mão.
 - PR sempre: título = o que muda; corpo = causa + o que foi verificado, com evidência; o template é
   `.github/PULL_REQUEST_TEMPLATE.md`.
 - Mergeie sem aprovação (squash, apague a branch à mão — `delete_branch_on_merge` está desligado) PR sua
@@ -120,8 +121,8 @@ Suplemento operacional do Hermes: `.hermes.md` (pastas de chat, cadeado do proje
   token ou webhook. Edges `lalamove-api`, `lalamove-gateway`, `lalamove-uapi`, `lalamove-token-refresh`,
   `lalamove-webhook`; segredos `LALAMOVE_API_KEY`/`LALAMOVE_API_SECRET` só nas edges (HMAC).
 - **Deploy (Vercel + Lovable)** — ler `docs/agentes/deploy.md` ao confirmar deploy ou mexer em env/domínio.
-  Projeto Vercel `lalamove-v2` (team `promo-brindes-2027`) ligado a este repo; o `README`/`docs/DEPLOYMENT.md` ainda
-  descrevem o deploy antigo pela Lovable. Nunca segredo de servidor no Vercel; `VITE_*` é público.
+  Projeto Vercel `lalamove-v2` (team `promo-brindes-2027`) ligado a este repo; é o Vercel que constrói o
+  front, não a Lovable. Nunca segredo de servidor no Vercel; `VITE_*` é público.
 - **Mapbox** — token servido pela edge `get-mapbox-token` (JWT obrigatório) e chamadas de mapa pelo
   `geo-gateway` (camada única de provedor); `MAPBOX_ACCESS_TOKEN` nunca no front.
 - **Bitrix24 (descontinuado)** — as edges `bitrix24-sync`, `bitrix24-process-queue`, `bitrix24-spa-sync`,
@@ -143,7 +144,9 @@ Suplemento operacional do Hermes: `.hermes.md` (pastas de chat, cadeado do proje
 
 ## Stack e comandos — detalhe em `docs/agentes/mapa-repo.md`
 - Vite + React + TS (`src/`), Supabase (`supabase/functions/`, `supabase/migrations/`), Playwright (`e2e/`),
-  **npm** (`package-lock.json`; não há `bun.lock` — `npm ci`), Node 22 no CI e 24.x no Vercel.
+  **npm** (`package-lock.json`, `npm ci`; o `bun.lock` da raiz não é usado pelo CI e diverge do
+  `package.json` — não instale com bun). Node 22 no CI; no Vercel o `engines` `>=22` vence o 24.x do projeto
+  (build de 26/12/2026 usou 26.x).
 - `npx vitest run <caminho>` (configuração em `vitest.config.ts`, inclui `src/**/*.{test,spec}.{ts,tsx}`);
   `npx tsc --noEmit -p tsconfig.app.json`; `npx eslint <arquivos>`; `npx playwright test` (specs
   `e2e/*.e2e.ts`); contratos das edges: `deno test --allow-net --allow-env

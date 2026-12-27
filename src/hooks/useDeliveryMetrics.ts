@@ -4,6 +4,7 @@ import { format, subDays } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import type { OrderStatus } from '@/types';
 import { deliveryDurationMinutes } from '@/lib/deliveryDuration';
+import { STATUS_LIVE } from '../../supabase/functions/_shared/order-status-vocabulary';
 
 export interface DeliveryMetrics {
   totalOrders: number;
@@ -106,7 +107,7 @@ async function fetchDeliveryMetrics(daysBack: number = 90): Promise<DeliveryMetr
       }
     } else if (order.status === 'CANCELLED' || order.status === 'REJECTED') {
       cancelledCount++;
-    } else if (['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP'].includes(order.status)) {
+    } else if ((STATUS_LIVE as readonly string[]).includes(order.status)) {
       pendingCount++;
     }
     
