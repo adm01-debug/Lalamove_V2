@@ -28,7 +28,7 @@
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/ci (47)",
+   "scripts/ci (49)",
    "scripts/legacy (21)",
    "scripts/db-audit (20)"
   ],
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
-   "fix(tests): timeout real e DOM limpo nos 9 testes herdados (#1825)",
-   "chore(db): permissoes das visoes de operador (#1828)",
-   "ci: aviso de falha guarda na fila só o último de cada workflow (#1827)",
-   "chore(ci): destrava duas guardas estaticas quebradas na main (#1826)",
-   "fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)"
+   "feat(db): telefone digitado no pedido fica guardado para sempre (#1843)",
+   "test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)",
+   "ci(deploy-edges): confere as edges afetadas e volta ao SHA verde em falha (#1837)",
+   "ci(db): replay das migrations do zero em Postgres descartavel (#1838)",
+   "fix(ci): o job \"E2E por papel\" roda so o RBAC (#1834)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

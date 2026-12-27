@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 374,
+ "migrations": 375,
  "seeds": [],
  "avisos": [
   "26 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -234,6 +234,8 @@
   "get_user_permissions",
   "get_user_roles",
   "guard_lalamove_order_status_transition",
+  "guardar_telefone_digitado",
+  "guardar_telefones_do_pedido",
   "has_permission",
   "has_role",
   "hourly_metrics_manager",
@@ -280,6 +282,7 @@
   "notify_lalamove_quota_low",
   "notify_webhook_security_event",
   "pause_cron_job",
+  "pedido_telefones_digitados_so_acrescenta",
   "pedir_desafio_de_passkey",
   "pg_temp",
   "prazo_do_pedido_antes_de_gravar",
@@ -537,6 +540,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "guardar_telefones_do_pedido",
+   "quando": "after",
+   "evento": "insert or update of contact_phone",
+   "tabela": "lalamove_stops",
+   "funcao": "guardar_telefones_do_pedido"
+  },
+  {
    "nome": "update_lalamove_uapi_sessions_updated_at",
    "quando": "before",
    "evento": "update",
@@ -619,6 +629,20 @@
    "evento": "insert",
    "tabela": "password_reset_tokens",
    "funcao": "set_token_expiration"
+  },
+  {
+   "nome": "so_acrescenta",
+   "quando": "before",
+   "evento": "update or delete",
+   "tabela": "pedido_telefones_digitados",
+   "funcao": "pedido_telefones_digitados_so_acrescenta"
+  },
+  {
+   "nome": "so_acrescenta_truncate",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "pedido_telefones_digitados",
+   "funcao": "pedido_telefones_digitados_so_acrescenta"
   },
   {
    "nome": "update_region_cache_updated_at",
@@ -7938,7 +7962,9 @@
     "messaging",
     "zapp-callback"
    ],
-   "triggers": [],
+   "triggers": [
+    "guardar_telefones_do_pedido"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -10302,6 +10328,101 @@
    "triggers": [
     "trg_invalidate_old_tokens",
     "trg_set_token_expiration"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "pedido_telefones_digitados": {
+   "colunas": {
+    "id": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "informado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "informado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "order_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "lalamove_orders"
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'digitado'",
+     "ref": null
+    },
+    "papel": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "stop_index": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "telefone": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Telefones digitados: administrador e gerente leem",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "pedido_telefones_digitados_por_pedido",
+     "colunas": "order_id, papel, stop_index, id DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "order_id->lalamove_orders"
+   ],
+   "criada_em": "20270110009500_telefone_digitado_fica_no_pedido.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "so_acrescenta",
+    "so_acrescenta_truncate"
    ],
    "sem_rls": false,
    "nao_usada": true

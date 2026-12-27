@@ -14,12 +14,12 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 691,
+ "total": 697,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
   "edge (deno)": 187,
-  "guard (node --test)": 53,
+  "guard (node --test)": 57,
   "unit (vitest)": 387
  },
  "onde_ficam": [
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "guards em scripts/",
-   "arquivos": 69
+   "arquivos": 73
   },
   {
    "padrao": "e2e/",
@@ -606,11 +606,11 @@
   {
    "arquivo": "scripts/ci/check-workflow-pins.unit.mjs",
    "tipo": "guard (node --test)",
-   "linhas": 88,
+   "linhas": 95,
    "testa": [
     "scripts/ci/check-workflow-pins.mjs"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "scripts/ci/commit-msg-lint.unit.mjs",
@@ -631,6 +631,15 @@
    "casos": 14
   },
   {
+   "arquivo": "scripts/ci/deploy-edges.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 284,
+   "testa": [
+    "scripts/ci/workflow-test-support.mjs"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "scripts/ci/edge-error-envelope-ratchet.unit.mjs",
    "tipo": "guard (node --test)",
    "linhas": 90,
@@ -638,6 +647,25 @@
     "scripts/ci/edge-error-envelope-ratchet.mjs"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "scripts/ci/edges-afetadas.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 81,
+   "testa": [
+    "scripts/ci/check-functions-config.mjs",
+    "scripts/ci/edges-afetadas.mjs"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "scripts/ci/edges-health-check.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 53,
+   "testa": [
+    "scripts/ci/edges-health-check.mjs"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "scripts/ci/fila-merge.unit.mjs",
@@ -699,6 +727,13 @@
     "scripts/ci/marcador-specs.mjs"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "scripts/ci/pre-commit-secrets.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 107,
+   "testa": [],
+   "casos": 7
   },
   {
    "arquivo": "scripts/ci/redigir-relatorio.unit.mjs",
@@ -6258,6 +6293,8 @@
   "supabase/tests/geo_functions.test.sql",
   "supabase/tests/geo_trigger_recuperado.test.sql",
   "supabase/tests/retry_job.test.sql",
+  "supabase/tests/telefone_digitado.setup.sql",
+  "supabase/tests/telefone_digitado.test.sql",
   "supabase/tests/transicao_status_pedido.test.sql",
   "supabase/tests/webhook_status_job.test.sql"
  ],
@@ -6274,7 +6311,7 @@
   "scripts/ci/check-edge-error-exposure.mjs": 1,
   "scripts/ci/check-env-example.mjs": 1,
   "scripts/ci/check-exports-sem-uso.mjs": 1,
-  "scripts/ci/check-functions-config.mjs": 1,
+  "scripts/ci/check-functions-config.mjs": 2,
   "scripts/ci/check-i18n-parity.mjs": 1,
   "scripts/ci/check-migration-data-futura.mjs": 1,
   "scripts/ci/check-migrations-least-privilege.mjs": 1,
@@ -6291,6 +6328,8 @@
   "scripts/ci/commit-msg-lint.mjs": 1,
   "scripts/ci/contrato-zapp.mjs": 1,
   "scripts/ci/edge-error-envelope-ratchet.mjs": 1,
+  "scripts/ci/edges-afetadas.mjs": 1,
+  "scripts/ci/edges-health-check.mjs": 1,
   "scripts/ci/fila-merge.mjs": 1,
   "scripts/ci/gerar-matriz-edge-tabela.mjs": 1,
   "scripts/ci/github-settings-guard.mjs": 1,
@@ -6302,7 +6341,7 @@
   "scripts/ci/typecheck-ratchet.mjs": 1,
   "scripts/ci/vercel-env-baseline.mjs": 1,
   "scripts/ci/workflow-invariants.mjs": 1,
-  "scripts/ci/workflow-test-support.mjs": 2,
+  "scripts/ci/workflow-test-support.mjs": 3,
   "scripts/contratos/gerar-fixtures.ts": 1,
   "scripts/contratos/gerar-openapi.ts": 1,
   "scripts/db-audit/catalog-from-types.mjs": 1,

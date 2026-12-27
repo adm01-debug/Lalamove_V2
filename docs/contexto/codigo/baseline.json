@@ -2,11 +2,41 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "4b90049cab8cb95e886e8d8171a7d45b8dcc3042",
+  "commit": "1519b1ccfe0e2b60bfd989f0e339dcccf264c174",
   "branch": "main",
-  "data_commit": "2026-12-27T18:58:20+00:00",
+  "data_commit": "2026-12-27T20:43:58+00:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "1519b1cc",
+    "data": "2026-12-27",
+    "assunto": "feat(db): telefone digitado no pedido fica guardado para sempre (#1843)"
+   },
+   {
+    "sha": "1a796e13",
+    "data": "2026-12-27",
+    "assunto": "test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)"
+   },
+   {
+    "sha": "2664c1a7",
+    "data": "2026-12-27",
+    "assunto": "ci(deploy-edges): confere as edges afetadas e volta ao SHA verde em falha (#1837)"
+   },
+   {
+    "sha": "d94a2133",
+    "data": "2026-12-27",
+    "assunto": "ci(db): replay das migrations do zero em Postgres descartavel (#1838)"
+   },
+   {
+    "sha": "cfad6b37",
+    "data": "2026-12-27",
+    "assunto": "fix(ci): o job \"E2E por papel\" roda so o RBAC (#1834)"
+   },
+   {
+    "sha": "a104e673",
+    "data": "2026-12-27",
+    "assunto": "fix(ci): guarda local de segredos aceita nome longo que ja esta na main (#1831)"
+   },
    {
     "sha": "4b90049c",
     "data": "2026-12-27",
@@ -101,39 +131,9 @@
     "sha": "810d20ad",
     "data": "2026-12-27",
     "assunto": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1813)"
-   },
-   {
-    "sha": "d26a06c2",
-    "data": "2026-12-27",
-    "assunto": "chore: atualiza o grafo do Graphify [auto] (#1814)"
-   },
-   {
-    "sha": "0960a40d",
-    "data": "2026-12-27",
-    "assunto": "feat(eventos): kit promo-tarefas 0.23.0, despachante da malha e banco do barramento (#1812)"
-   },
-   {
-    "sha": "33406c84",
-    "data": "2026-12-26",
-    "assunto": "ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)"
-   },
-   {
-    "sha": "cc7dfacc",
-    "data": "2026-12-26",
-    "assunto": "ci: E2E só quando a PR muda a interface (#1811)"
-   },
-   {
-    "sha": "270d18ca",
-    "data": "2026-12-26",
-    "assunto": "fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)"
-   },
-   {
-    "sha": "d2e17f99",
-    "data": "2026-12-26",
-    "assunto": "feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)"
    }
   ],
-  "arquivos_mudados_7d": 525,
+  "arquivos_mudados_7d": 555,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 151
+    "mudancas": 149
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 150
+    "mudancas": 142
    },
    {
     "pasta": "src/components/orders",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 92
+    "mudancas": 91
    },
    {
     "pasta": "supabase/functions/lalamove-api",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 133
+    "mudancas": 131
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 32
+    "mudancas": 27
    },
    {
     "arquivo": "package-lock.json",
@@ -230,10 +230,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/layout/MobileBottomNav.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/components/layout/Sidebar.tsx",
     "mudancas": 12
    },
@@ -250,20 +246,20 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "performance-budget.json",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/layout/MobileBottomNav.tsx",
     "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/lalamove-webhook/index.ts",
     "mudancas": 10
-   },
-   {
-    "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/App.tsx",
-    "mudancas": 9
    },
    {
     "arquivo": "src/components/layout/MobileSidebar.tsx",
@@ -286,7 +282,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/useCommandPaletteSearch.ts",
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/App.tsx",
     "mudancas": 8
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/contracts/schemas.generated.ts",
+    "arquivo": ".github/workflows/deploy-edges.yml",
     "mudancas": 7
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2425,
-  "arquivos_codigo": 1664,
-  "linhas_codigo": 243085,
+  "arquivos_total": 2449,
+  "arquivos_codigo": 1670,
+  "linhas_codigo": 243823,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -325,13 +325,13 @@
   "componentes": 348,
   "hooks": 158,
   "edge_functions": 37,
-  "tabelas": 106,
-  "migrations": 374,
+  "tabelas": 107,
+  "migrations": 375,
   "cron_jobs": 39,
-  "testes": 691,
-  "workflows": 12,
-  "scripts": 136,
-  "docs_md": 192
+  "testes": 697,
+  "workflows": 13,
+  "scripts": 150,
+  "docs_md": 193
  },
  "por_pasta": {
   "e2e/a11y.e2e.ts": {
@@ -499,8 +499,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 92,
-   "linhas": 15589
+   "arquivos": 98,
+   "linhas": 16326
   },
   "scripts/contratos": {
    "arquivos": 2,
@@ -628,7 +628,7 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 65
+   "linhas": 66
   }
  },
  "maiores_arquivos": [
@@ -735,7 +735,7 @@
  ],
  "qualidade": {
   "any": 166,
-  "console_log": 478,
+  "console_log": 480,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,
@@ -860,6 +860,10 @@
   ],
   "scripts_orfaos": [
    "scripts/check-migrations.mjs",
+   "scripts/db/replay-excecoes/20261217190000_backfill_delay_minutes_e_check.sql",
+   "scripts/db/replay-excecoes/20261217190001_agenda_limpeza_desafio_passkey.sql",
+   "scripts/db/replay-excecoes/20261217203000_aprovacao_motorista_exige_papel.sql",
+   "scripts/db/replay-excecoes/20261217234500_agenda_limpeza_desafio_passkey.sql",
    "scripts/fix_corrupted_imports.py",
    "scripts/fix_logs.py",
    "scripts/legacy/add-security-manage.ts",

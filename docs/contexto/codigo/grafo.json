@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 989,
- "arestas": 3581,
+ "nos": 991,
+ "arestas": 3582,
  "hubs": [
   {
    "arquivo": "src/lib/icones-lucide.tsx",

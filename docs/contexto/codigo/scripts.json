@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 136,
+ "total": 150,
  "nota": "scripts soltos na raiz de scripts/ são legado de sessões antigas (alguns com segredo commitado) — ver AGENTS.md; automação nova vai em scripts/<nome>/ com README.",
  "scripts": [
   {
@@ -469,7 +469,7 @@
    "arquivo": "scripts/ci/check-workflow-pins.mjs",
    "pasta": "scripts/ci",
    "descricao": "* Guarda de supply chain dos workflows. Portado do Zapp Web V2 e reduzido ao que",
-   "linhas": 240,
+   "linhas": 242,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -513,6 +513,32 @@
    "npm_scripts": [],
    "workflows": [
     "ci.yml"
+   ],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/edges-afetadas.mjs",
+   "pasta": "scripts/ci",
+   "descricao": "* Quais edge functions um intervalo de commits muda de verdade.",
+   "linhas": 117,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "deploy-edges.yml"
+   ],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/edges-health-check.mjs",
+   "pasta": "scripts/ci",
+   "descricao": "* Preflight OPTIONS em cada edge publicada. OPTIONS responde antes do corpo: nao",
+   "linhas": 86,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "deploy-edges.yml"
    ],
    "solto_na_raiz_de_scripts": false,
    "orfao": false
@@ -981,6 +1007,140 @@
    "npm_scripts": [],
    "workflows": [
     "ci.yml"
+   ],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db/replay-excecoes/20261122111505_revoke_anon_geo_rpcs_v2_ledger_parity.sql",
+   "pasta": "scripts/db/replay-excecoes",
+   "descricao": null,
+   "linhas": 4,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db/replay-excecoes/20261217190000_backfill_delay_minutes_e_check.sql",
+   "pasta": "scripts/db/replay-excecoes",
+   "descricao": null,
+   "linhas": 4,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/db/replay-excecoes/20261217190001_agenda_limpeza_desafio_passkey.sql",
+   "pasta": "scripts/db/replay-excecoes",
+   "descricao": null,
+   "linhas": 5,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/db/replay-excecoes/20261217203000_aprovacao_motorista_exige_papel.sql",
+   "pasta": "scripts/db/replay-excecoes",
+   "descricao": null,
+   "linhas": 5,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/db/replay-excecoes/20261217234500_agenda_limpeza_desafio_passkey.sql",
+   "pasta": "scripts/db/replay-excecoes",
+   "descricao": null,
+   "linhas": 5,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/db/replay-excecoes/20261228090000_revoke_execute_funcoes_internas_redefinidas.sql",
+   "pasta": "scripts/db/replay-excecoes",
+   "descricao": null,
+   "linhas": 5,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db/replay-excecoes/20261228092100_driver_stats_cache_encerra_grant.sql",
+   "pasta": "scripts/db/replay-excecoes",
+   "descricao": null,
+   "linhas": 4,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db/replay-excecoes/20261229000000_alerta_canal_zapp_substitui_bitrix.sql",
+   "pasta": "scripts/db/replay-excecoes",
+   "descricao": null,
+   "linhas": 8,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db/replay-excecoes/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql",
+   "pasta": "scripts/db/replay-excecoes",
+   "descricao": null,
+   "linhas": 5,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db/replay-excecoes/_limpeza-bitrix.sql",
+   "pasta": "scripts/db/replay-excecoes",
+   "descricao": null,
+   "linhas": 8,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db/replay-stubs.sql",
+   "pasta": "scripts/db",
+   "descricao": null,
+   "linhas": 184,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db/replay.sh",
+   "pasta": "scripts/db",
+   "descricao": "Remonta o banco do zero: aplica TODA a cadeia de supabase/migrations em um Postgres descartavel com os stubs de replay-stubs.sql. Ver scripts/db/README.md.",
+   "linhas": 146,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "replay-migrations.yml"
    ],
    "solto_na_raiz_de_scripts": false,
    "orfao": false
@@ -1461,7 +1621,7 @@
    "arquivo": "scripts/pre-commit-secrets.sh",
    "pasta": "scripts",
    "descricao": "============================================================================= PRE-COMMIT HOOK: Secret Detection",
-   "linhas": 143,
+   "linhas": 162,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

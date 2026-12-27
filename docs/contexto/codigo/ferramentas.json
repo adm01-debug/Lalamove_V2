@@ -4,12 +4,12 @@
  "stack": {
   "linguagens": [
    "TypeScript (1504)",
-   "SQL (410)",
-   "Markdown (192)",
-   "JavaScript (162)",
+   "SQL (425)",
+   "Markdown (193)",
+   "JavaScript (168)",
    "JSON (59)",
-   "YAML (18)",
-   "Shell (10)",
+   "YAML (19)",
+   "Shell (11)",
    "Python (8)"
   ],
   "linguagem_principal": "TypeScript",
@@ -342,8 +342,14 @@
    "jobs": [
     "deploy"
    ],
-   "permissoes": [],
-   "scripts_usados": [],
+   "permissoes": [
+    "contents: read",
+    "actions: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/edges-afetadas.mjs",
+    "scripts/ci/edges-health-check.mjs"
+   ],
    "npm_scripts": [],
    "secrets": [
     "SUPABASE_ACCESS_TOKEN",
@@ -513,6 +519,31 @@
    ]
   },
   {
+   "arquivo": ".github/workflows/replay-migrations.yml",
+   "nome": "Replay das migrations",
+   "gatilhos": [
+    "pull_request"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "replay"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/db/replay.sh"
+   ],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout"
+   ]
+  },
+  {
    "arquivo": ".github/workflows/restore-drill.yml",
    "nome": "Restore drill mensal",
    "gatilhos": [
@@ -636,7 +667,7 @@
   {
    "arquivo": "docs/DEPLOYMENT.md",
    "titulo": "🚀 Deployment - Lalamove Guardian",
-   "linhas": 153
+   "linhas": 157
   },
   {
    "arquivo": "docs/EDGE_DEPLOY_PIPELINE.md",
@@ -706,7 +737,7 @@
   {
    "arquivo": "docs/LGPD_SISTEMA.md",
    "titulo": "LGPD — inventário do sistema inteiro (item 101)",
-   "linhas": 136
+   "linhas": 139
   },
   {
    "arquivo": "docs/LOGGING_AND_HEALTH.md",
@@ -1111,6 +1142,10 @@
     "arquivos": 6
    },
    {
+    "host": "x.supabase.co",
+    "arquivos": 5
+   },
+   {
     "host": "br-uapi.lalamove.com",
     "arquivos": 4
    },
@@ -1120,10 +1155,6 @@
    },
    {
     "host": "projeto.supabase.co",
-    "arquivos": 4
-   },
-   {
-    "host": "x.supabase.co",
     "arquivos": 4
    },
    {
@@ -1292,6 +1323,10 @@
    },
    {
     "host": "i.pravatar.cc",
+    "arquivos": 1
+   },
+   {
+    "host": "lalamove.app",
     "arquivos": 1
    },
    {

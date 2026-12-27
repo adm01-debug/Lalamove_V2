@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b90049cab` · branch `main` · 2026-12-27 21:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1519b1ccfe` · branch `main` · 2026-12-27 21:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -200,6 +200,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `ip_whitelist` | Admins can view IP whitelist | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |  |
 | `password_reset_requests` | Admins can view reset requests | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |  |
 | `messaging_settings` | admin edita configuracao de mensageria | ALL | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
+| `pedido_telefones_digitados` | Telefones digitados: administrador e gerente leem | SELECT | authenticated | permissive | `(SELECT public.current_aal2()) AND (public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role))` |  |
 | `acesso_usuario` | acesso_usuario_ler_proprio | SELECT | authenticated | permissive | `user_id = auth.uid() or auth_user_id = auth.uid()` |  |
 | `acesso_usuario` | acesso_usuario_ler_time | SELECT | authenticated | permissive | `time_id is not null and time_id = public.acesso_meu_time_id()` |  |
 | `acesso_usuario` | acesso_usuario_atualizar_proprio | UPDATE | authenticated | permissive | `user_id = auth.uid() or auth_user_id = auth.uid()` | `user_id = auth.uid() or auth_user_id = auth.uid()` |
@@ -323,7 +324,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `lalamove_stops` | `id` | PK; default gen_random_uuid() |
 | `lalamove_stops` | `order_id` | obrigatório; FK → lalamove_orders.id ON DELETE CASCADE |
 | `lalamove_stops` | `stop_index` | obrigatório |
-| `lalamove_stops` | `address` | default '' |
 | `lalamove_status_history` | `id` | PK; default gen_random_uuid() |
 | `lalamove_status_history` | `order_id` | obrigatório; FK → lalamove_orders.id |
 | `lalamove_status_history` | `status` | obrigatório |
@@ -594,7 +594,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `security_test_logs` | `table_name` | obrigatório |
 | `security_test_logs` | `role_tested` | obrigatório |
 | `security_test_logs` | `operation` | obrigatório |
-| … +557 linhas — lista completa em `context.json` | | |
+| `security_test_logs` | `success` | obrigatório |
+| … +563 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -648,6 +649,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_prazo_do_pedido_bi | BEFORE INSERT | `lalamove_orders` | `prazo_do_pedido_antes_de_gravar` |  |
 | trg_prazo_do_pedido_bu | BEFORE UPDATE | `lalamove_orders` | `prazo_do_pedido_antes_de_gravar` |  |
 | trg_auditar_decisao_da_fila | AFTER UPDATE OF STATUS | `driver_approval_queue` | `auditar_decisao_da_fila` |  |
+| so_acrescenta | BEFORE UPDATE OR DELETE | `pedido_telefones_digitados` | `pedido_telefones_digitados_so_acrescenta` |  |
+| so_acrescenta_truncate | BEFORE TRUNCATE | `pedido_telefones_digitados` | `pedido_telefones_digitados_so_acrescenta` |  |
 | trg_evento_inbox_processar | AFTER INSERT | `evento_inbox` | `evento_inbox_ao_receber` |  |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
@@ -707,6 +710,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `pedir_desafio_de_passkey` | challenge invalido | `supabase/migrations/20270109110000_limite_de_desafio_de_passkey.sql` |
 | `admin_assign_user_role` | gestao de papeis exige admin com MFA validada (aal2) | `supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql` |
 | `admin_assign_user_role` | usuario nao encontrado: informe uuid ou e-mail cadastrado | `supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql` |
+| `pedido_telefones_digitados_so_acrescenta` | telefone_digitado_nao_se_apaga | `supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql` |
 | `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |

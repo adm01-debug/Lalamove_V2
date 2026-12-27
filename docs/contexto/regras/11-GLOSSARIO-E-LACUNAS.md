@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b90049cab` · branch `main` · 2026-12-27 21:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1519b1ccfe` · branch `main` · 2026-12-27 21:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -68,7 +68,7 @@
 | `lalamove_rate_limits` | Controle de rate limit das chamadas a API Lalamove. | 12 colunas | migration |
 | `lalamove_status_history` | Historico de mudancas de status de cada pedido Lalamove. | 6 colunas | migration |
 | `lalamove_stop_proofs` | Comprovantes (foto/assinatura) das paradas dos pedidos Lalamove. | 14 colunas | migration |
-| `lalamove_stops` | Paradas/stops dos pedidos Lalamove com endereco e horarios. | 11 colunas | migration |
+| `lalamove_stops` | Paradas/stops dos pedidos Lalamove com endereco e horarios. | 5 colunas | migration |
 | `lalamove_uapi_sessions` | Sessoes da Unified API da Lalamove (token e expiracao). | 15 colunas | migration |
 | `lalamove_uapi_snapshot` | Ultimo estado conhecido das respostas UAPI capturadas por navegador; fallback da edge lalamove-uapi quando o gateway assinado recusa a chamada direta (ret 10010). | 7 colunas | migration |
 | `lalamove_uapi_statement_item` | Lançamentos do extrato UAPI deduplicados por conteúdo (item_key). Base da paginação por chave montada na edge. | 6 colunas | migration |
@@ -90,6 +90,7 @@
 | `outbox_entregas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `password_reset_requests` | Requisicoes de reset de senha com aprovacao de admin. | 11 colunas | migration |
 | `password_reset_tokens` | Tokens de reset de senha com expiracao. | 7 colunas | migration |
+| `pedido_telefones_digitados` | Todo telefone digitado em pedido ou parada, na ordem em que foi informado. So acrescenta: ver 20270110009500. | 9 colunas | migration |
 | `permissions` | Permissoes granulares do sistema por modulo e acao. | 4 colunas | migration |
 | `query_telemetry` | Telemetria de consultas (logica/duracao/erro) para auditoria. | 13 colunas | migration |
 | `rate_limit_logs` | Log de requisicoes por endpoint para monitoramento de rate limiting. | 11 colunas | migration |
@@ -402,7 +403,10 @@ _nenhum item encontrado_
 | coluna | coluna `changed_by` usada no código não existe no schema de `lalamove_status_history` |  |
 | coluna | coluna `created_at` usada no código não existe no schema de `lalamove_status_history` |  |
 | coluna | coluna `notes` usada no código não existe no schema de `lalamove_status_history` |  |
+| coluna | coluna `address` usada no código não existe no schema de `lalamove_stops` |  |
 | coluna | coluna `completed_at` usada no código não existe no schema de `lalamove_stops` |  |
+| coluna | coluna `latitude` usada no código não existe no schema de `lalamove_stops` |  |
+| coluna | coluna `longitude` usada no código não existe no schema de `lalamove_stops` |  |
 | coluna | coluna `pod_delivered_at` usada no código não existe no schema de `lalamove_stops` |  |
 | coluna | coluna `pod_image_url` usada no código não existe no schema de `lalamove_stops` |  |
 | coluna | coluna `pod_status` usada no código não existe no schema de `lalamove_stops` |  |
@@ -549,7 +553,7 @@ _nenhum item encontrado_
 - `tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 37/126 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados` …
+- 37/127 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

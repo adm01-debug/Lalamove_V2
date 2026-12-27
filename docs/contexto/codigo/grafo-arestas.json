@@ -15,6 +15,9 @@
   "scripts/ci/actions-kpi.mjs": [
    "scripts/ci/issue-rotativa.mjs"
   ],
+  "scripts/ci/edges-afetadas.mjs": [
+   "scripts/ci/check-functions-config.mjs"
+  ],
   "scripts/contratos/gerar-fixtures.ts": [
    "supabase/functions/_shared/contract.fixtures.ts",
    "supabase/functions/_shared/schemas.ts"

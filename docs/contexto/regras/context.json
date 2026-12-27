@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4b90049cab8cb95e886e8d8171a7d45b8dcc3042",
+  "sha": "1519b1ccfe0e2b60bfd989f0e339dcccf264c174",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-27 21:20 UTC",
-  "files_total": 2393,
-  "code_files": 2076,
-  "code_lines": 290883
+  "generated_at": "2026-12-27 21:45 UTC",
+  "files_total": 2417,
+  "code_files": 2097,
+  "code_lines": 292052
  },
  "version": "1.3.2",
- "facts_hash": "6b5b1fced1abfd33",
+ "facts_hash": "1074287f1e11491f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -221,6 +221,13 @@
     ]
    },
    {
+    "file": ".github/workflows/replay-migrations.yml",
+    "name": "Replay das migrations",
+    "triggers": [
+     "pull_request"
+    ]
+   },
+   {
     "file": ".github/workflows/restore-drill.yml",
     "name": "Restore drill mensal",
     "triggers": [
@@ -233,8 +240,8 @@
   "languages": {
    ".ts": 972,
    ".tsx": 531,
-   ".sql": 410,
-   ".mjs": 153,
+   ".sql": 425,
+   ".mjs": 159,
    ".js": 8,
    ".py": 8,
    ".cjs": 1
@@ -519,81 +526,39 @@
       "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
+      "src": "supabase/tests/telefone_digitado.setup.sql"
      },
      {
       "name": "order_id",
       "type": "uuid NOT NULL REFERENCES public.lalamove_orders(id) ON DELETE CASCADE",
       "fk": "lalamove_orders.id ON DELETE CASCADE",
       "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
+      "src": "supabase/tests/telefone_digitado.setup.sql"
      },
      {
       "name": "stop_index",
       "type": "integer NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "address",
-      "type": "text NOT NULL DEFAULT ''",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "latitude",
-      "type": "decimal(10,8)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "longitude",
-      "type": "decimal(11,8)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
+      "src": "supabase/tests/telefone_digitado.setup.sql"
      },
      {
       "name": "contact_name",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
+      "src": "supabase/tests/telefone_digitado.setup.sql"
      },
      {
       "name": "contact_phone",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "place_id",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "address_components",
-      "type": "jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "geocode_precision",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
+      "src": "supabase/tests/telefone_digitado.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/fixtures/geo_trigger_schema.sql",
+    "src": "supabase/tests/telefone_digitado.setup.sql",
     "comment": "Paradas/stops dos pedidos Lalamove com endereco e horarios.",
     "origin": "migration"
    },
@@ -7108,6 +7073,77 @@
     "comment": "Cofre de chaves de servico lido por edges e por RPC SECURITY DEFINER. Sem policy de SELECT: o valor nunca vai ao navegador.",
     "origin": "migration"
    },
+   "pedido_telefones_digitados": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+     },
+     {
+      "name": "order_id",
+      "type": "uuid NOT NULL REFERENCES public.lalamove_orders(id) ON DELETE RESTRICT",
+      "fk": "lalamove_orders.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+     },
+     {
+      "name": "papel",
+      "type": "text NOT NULL CHECK (papel IN ('coleta', 'entrega', 'parada'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+     },
+     {
+      "name": "stop_index",
+      "type": "integer CHECK ((papel = 'parada') = (stop_index IS NOT NULL))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+     },
+     {
+      "name": "nome",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+     },
+     {
+      "name": "telefone",
+      "type": "text NOT NULL CHECK (btrim(telefone) <> '')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+     },
+     {
+      "name": "origem",
+      "type": "text NOT NULL DEFAULT 'digitado' CHECK (origem = 'digitado')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+     },
+     {
+      "name": "informado_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+     },
+     {
+      "name": "informado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
+    "comment": "Todo telefone digitado em pedido ou parada, na ordem em que foi informado. So acrescenta: ver 20270110009500.",
+    "origin": "migration"
+   },
    "chave_mestra_registro": {
     "columns": [
      {
@@ -11331,6 +11367,16 @@
     "src": "supabase/migrations/20270110003000_mfa_em_permissions_e_mensageria.sql"
    },
    {
+    "name": "Telefones digitados: administrador e gerente leem",
+    "table": "pedido_telefones_digitados",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.current_aal2()) AND (public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role))",
+    "check": "",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -12655,6 +12701,24 @@
     "src": "supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql"
    },
    {
+    "name": "so_acrescenta",
+    "when": "BEFORE UPDATE OR DELETE",
+    "table": "pedido_telefones_digitados",
+    "function": "pedido_telefones_digitados_so_acrescenta",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+   },
+   {
+    "name": "so_acrescenta_truncate",
+    "when": "BEFORE TRUNCATE",
+    "table": "pedido_telefones_digitados",
+    "function": "pedido_telefones_digitados_so_acrescenta",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -13034,17 +13098,15 @@
     "tables": []
    },
    "has_role": {
-    "args": "_user_id uuid, _role app_role",
+    "args": "p_user uuid, p_role public.app_role",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/05_policies_rls.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role AND is_active = true AND (expires_at IS NULL OR expires_at > now()) AND auth.uid() = _user_id )",
+    "src": "supabase/tests/telefone_digitado.setup.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT current_setting('teste.papel', true) = p_role::text",
     "raises": [],
-    "tables": [
-     "user_roles"
-    ]
+    "tables": []
    },
    "has_permission": {
     "args": "_user_id uuid, _permission_name text",
@@ -14044,10 +14106,10 @@
     "args": "",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/05_policies_rls.sql",
+    "src": "supabase/tests/telefone_digitado.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "select coalesce((auth.jwt() ->> 'aal') = 'aal2', false);",
+    "body": "SELECT current_setting('teste.aal', true) = 'aal2'",
     "raises": [],
     "tables": []
    },
@@ -15230,6 +15292,19 @@
     "tables": [
      "audit_log"
     ]
+   },
+   "pedido_telefones_digitados_so_acrescenta": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN RAISE EXCEPTION 'telefone_digitado_nao_se_apaga' USING ERRCODE = '42501'; END;",
+    "raises": [
+     "telefone_digitado_nao_se_apaga"
+    ],
+    "tables": []
    },
    "chaves_mestras_aplicar": {
     "args": "",
@@ -16575,10 +16650,10 @@
     "args": "",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/00_stubs.sql",
+    "src": "supabase/tests/telefone_digitado.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid",
+    "body": "SELECT nullif(current_setting('teste.uid', true), '')::uuid",
     "raises": [],
     "tables": []
    },
@@ -19080,6 +19155,14 @@
     "src": "supabase/migrations/20270110005000_driver_stats_cache_versao_correta.sql"
    },
    {
+    "name": "pedido_telefones_digitados_por_pedido",
+    "table": "pedido_telefones_digitados",
+    "columns": "order_id, papel, stop_index, id DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -20145,12 +20228,14 @@
    "supabase/migrations/20270110005000_driver_stats_cache_versao_correta.sql",
    "supabase/migrations/20270110006000_remove_mvs_mortas_do_replay.sql",
    "supabase/migrations/20270110008000_permissoes_visoes_de_operador.sql",
+   "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
    "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql",
+   "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/02_scenarios.sql",
@@ -20165,6 +20250,8 @@
    "supabase/tests/geo_functions.test.sql",
    "supabase/tests/geo_trigger_recuperado.test.sql",
    "supabase/tests/retry_job.test.sql",
+   "supabase/tests/telefone_digitado.setup.sql",
+   "supabase/tests/telefone_digitado.test.sql",
    "supabase/tests/transicao_status_pedido.test.sql",
    "supabase/tests/webhook_status_job.test.sql",
    "src/integrations/supabase/types.ts"
@@ -20273,6 +20360,7 @@
    "evento_inbox_erros": "enabled",
    "contratos_produzidos": "enabled",
    "edge_secrets": "enabled",
+   "pedido_telefones_digitados": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "acesso_usuario": "enabled",
@@ -26050,6 +26138,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "pedido_telefones_digitados",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "pedido_telefones_digitados",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guardar_telefone_digitado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guardar_telefones_do_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -27664,6 +27784,14 @@
     "src": "supabase/tests/agregados_de_entrega.setup.sql"
    },
    {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "service_role",
+    "src": "supabase/tests/telefone_digitado.setup.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "entregar_webhook_status_job",
@@ -27922,6 +28050,11 @@
     "function": "admin_assign_user_role",
     "msg": "usuario nao encontrado: informe uuid ou e-mail cadastrado",
     "src": "supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql"
+   },
+   {
+    "function": "pedido_telefones_digitados_so_acrescenta",
+    "msg": "telefone_digitado_nao_se_apaga",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
    },
    {
     "function": "acesso_pode",
@@ -28391,6 +28524,7 @@
    "table:edge_secrets": "Cofre de chaves de servico lido por edges e por RPC SECURITY DEFINER. Sem policy de SELECT: o valor nunca vai ao navegador.",
    "column:webauthn_challenges.created_by_ip": "Item 770: IP que pediu o desafio, usado para limitar a geracao. NULL em linha anterior a migration.",
    "column:driver_approval_queue.order_id": "Pedido que motivou a revisao. NULL quando a revisao veio do proprio motorista (incidente, score), sem pedido associado.",
+   "table:pedido_telefones_digitados": "Todo telefone digitado em pedido ou parada, na ordem em que foi informado. So acrescenta: ver 20270110009500.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -32214,7 +32348,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 612,
+   "lines": 613,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -32356,8 +32490,8 @@
   },
   {
    "module": "scripts",
-   "files": 197,
-   "lines": 40441,
+   "files": 214,
+   "lines": 41415,
    "tables": [
     "...",
     "a",
@@ -32426,9 +32560,9 @@
     "contrato-zapp.mjs: CONTRATO_PATH, PAYLOAD_PATH, CANAIS_PATH, CALLBACK_PATH, CONTRATO_SHA256, SENTINELA_SEM_PIN",
     "contrato-zapp.unit.mjs: PROVIDER_STATUSES, ERROR_CODE_ACTIONS",
     "edge-error-envelope-ratchet.mjs: respostasForaDoEnvelope, contarPorEdge, compararComBaseline, runRatchet, main",
-    "fila-merge.mjs: resolverExecutavel, checksObrigatorios, estadoDoCheck, nomesParaConferir, classificar, decidir",
-    "gerar-esquemas-contrato.mjs: gerar",
-    "gerar-matriz-edge-tabela.mjs: SAIDA, extrairTabelas, extrairRpcs, extrairFromVariavel, extrairSqlCru, montarMatriz"
+    "edges-afetadas.mjs: importsRelativos, grafoDe, blocosDeConfig, edgesAfetadas",
+    "edges-health-check.mjs: classificar, conferir",
+    "fila-merge.mjs: resolverExecutavel, checksObrigatorios, estadoDoCheck, nomesParaConferir, classificar, decidir"
    ],
    "docs": [
     "check-migrations.mjs: !/usr/bin/env node",
@@ -32550,14 +32684,14 @@
     "scripts/ci/commit-msg-lint.unit.mjs",
     "scripts/ci/contrato-zapp.mjs",
     "scripts/ci/contrato-zapp.unit.mjs",
+    "scripts/ci/deploy-edges.unit.mjs",
     "scripts/ci/edge-error-envelope-ratchet.mjs",
     "scripts/ci/edge-error-envelope-ratchet.unit.mjs",
-    "scripts/ci/fila-merge.mjs",
-    "scripts/ci/fila-merge.unit.mjs",
-    "scripts/ci/gerar-esquemas-contrato.mjs",
-    "scripts/ci/gerar-matriz-edge-tabela.mjs",
-    "scripts/ci/gerar-matriz-edge-tabela.unit.mjs",
-    "scripts/ci/github-settings-guard.mjs"
+    "scripts/ci/edges-afetadas.mjs",
+    "scripts/ci/edges-afetadas.unit.mjs",
+    "scripts/ci/edges-health-check.mjs",
+    "scripts/ci/edges-health-check.unit.mjs",
+    "scripts/ci/fila-merge.mjs"
    ]
   },
   {
@@ -33880,8 +34014,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 374,
-   "lines": 29222,
+   "files": 375,
+   "lines": 29325,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -33989,21 +34123,22 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 1,
-   "lines": 5,
+   "files": 2,
+   "lines": 12,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [],
    "imports_modules": [],
    "file_list": [
-    "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql"
+    "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql",
+    "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql"
    ]
   },
   {
    "module": "supabase/tests",
-   "files": 16,
-   "lines": 4973,
+   "files": 18,
+   "lines": 5057,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34023,6 +34158,8 @@
     "supabase/tests/geo_functions.test.sql",
     "supabase/tests/geo_trigger_recuperado.test.sql",
     "supabase/tests/retry_job.test.sql",
+    "supabase/tests/telefone_digitado.setup.sql",
+    "supabase/tests/telefone_digitado.test.sql",
     "supabase/tests/transicao_status_pedido.test.sql",
     "supabase/tests/webhook_status_job.test.sql",
     "supabase/tests/fixtures/geo_trigger_schema.sql"
@@ -36100,6 +36237,7 @@
     "scripts/ci/avisa-falha.unit.mjs",
     "scripts/ci/check-test-inventory.mjs",
     "scripts/ci/check-workflow-pins-resolvem.mjs",
+    "scripts/ci/deploy-edges.unit.mjs",
     "scripts/ci/fila-merge.mjs",
     "scripts/ci/fila-merge.unit.mjs",
     "scripts/ci/lint-ratchet.mjs",
@@ -36992,6 +37130,7 @@
    "outbox",
    "outbox_entregas",
    "password_reset_tokens",
+   "pedido_telefones_digitados",
    "regras_tarefa",
    "saved_filters",
    "security_test_logs",
@@ -37235,7 +37374,19 @@
    },
    {
     "table": "lalamove_stops",
+    "column": "address"
+   },
+   {
+    "table": "lalamove_stops",
     "column": "completed_at"
+   },
+   {
+    "table": "lalamove_stops",
+    "column": "latitude"
+   },
+   {
+    "table": "lalamove_stops",
+    "column": "longitude"
    },
    {
     "table": "lalamove_stops",
@@ -43997,11 +44148,6 @@
     "rule": "obrigatório"
    },
    {
-    "table": "lalamove_stops",
-    "column": "address",
-    "rule": "default ''"
-   },
-   {
     "table": "lalamove_status_history",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -47084,6 +47230,41 @@
    {
     "table": "edge_secrets",
     "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "pedido_telefones_digitados",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "pedido_telefones_digitados",
+    "column": "order_id",
+    "rule": "obrigatório; FK → lalamove_orders.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "pedido_telefones_digitados",
+    "column": "papel",
+    "rule": "obrigatório; CHECK papel IN ('coleta', 'entrega', 'parada')"
+   },
+   {
+    "table": "pedido_telefones_digitados",
+    "column": "stop_index",
+    "rule": "obrigatório; CHECK (papel = 'parada') = (stop_index IS NOT NULL)"
+   },
+   {
+    "table": "pedido_telefones_digitados",
+    "column": "telefone",
+    "rule": "obrigatório; CHECK btrim(telefone) <> ''"
+   },
+   {
+    "table": "pedido_telefones_digitados",
+    "column": "origem",
+    "rule": "default 'digitado'; CHECK origem = 'digitado'"
+   },
+   {
+    "table": "pedido_telefones_digitados",
+    "column": "informado_em",
     "rule": "default now()"
    },
    {
@@ -77762,6 +77943,16 @@
     "src": "supabase/migrations/20270110003000_mfa_em_permissions_e_mensageria.sql"
    },
    {
+    "name": "Telefones digitados: administrador e gerente leem",
+    "table": "pedido_telefones_digitados",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.current_aal2()) AND (public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role))",
+    "check": "",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -79086,6 +79277,24 @@
     "src": "supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql"
    },
    {
+    "name": "so_acrescenta",
+    "when": "BEFORE UPDATE OR DELETE",
+    "table": "pedido_telefones_digitados",
+    "function": "pedido_telefones_digitados_so_acrescenta",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+   },
+   {
+    "name": "so_acrescenta_truncate",
+    "when": "BEFORE TRUNCATE",
+    "table": "pedido_telefones_digitados",
+    "function": "pedido_telefones_digitados_so_acrescenta",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -79465,17 +79674,15 @@
     "tables": []
    },
    "has_role": {
-    "args": "_user_id uuid, _role app_role",
+    "args": "p_user uuid, p_role public.app_role",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/05_policies_rls.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role AND is_active = true AND (expires_at IS NULL OR expires_at > now()) AND auth.uid() = _user_id )",
+    "src": "supabase/tests/telefone_digitado.setup.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT current_setting('teste.papel', true) = p_role::text",
     "raises": [],
-    "tables": [
-     "user_roles"
-    ]
+    "tables": []
    },
    "has_permission": {
     "args": "_user_id uuid, _permission_name text",
@@ -80475,10 +80682,10 @@
     "args": "",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/05_policies_rls.sql",
+    "src": "supabase/tests/telefone_digitado.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "select coalesce((auth.jwt() ->> 'aal') = 'aal2', false);",
+    "body": "SELECT current_setting('teste.aal', true) = 'aal2'",
     "raises": [],
     "tables": []
    },
@@ -81661,6 +81868,19 @@
     "tables": [
      "audit_log"
     ]
+   },
+   "pedido_telefones_digitados_so_acrescenta": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN RAISE EXCEPTION 'telefone_digitado_nao_se_apaga' USING ERRCODE = '42501'; END;",
+    "raises": [
+     "telefone_digitado_nao_se_apaga"
+    ],
+    "tables": []
    },
    "chaves_mestras_aplicar": {
     "args": "",
@@ -83006,10 +83226,10 @@
     "args": "",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/00_stubs.sql",
+    "src": "supabase/tests/telefone_digitado.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid",
+    "body": "SELECT nullif(current_setting('teste.uid', true), '')::uuid",
     "raises": [],
     "tables": []
    },
@@ -83391,6 +83611,11 @@
     "function": "admin_assign_user_role",
     "msg": "usuario nao encontrado: informe uuid ou e-mail cadastrado",
     "src": "supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql"
+   },
+   {
+    "function": "pedido_telefones_digitados_so_acrescenta",
+    "msg": "telefone_digitado_nao_se_apaga",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
    },
    {
     "function": "acesso_pode",
@@ -85533,6 +85758,11 @@
     "text NOT NULL CHECK (role IN ('driver','supplier','customer','internal'))"
    ],
    [
+    "pedido_telefones_digitados",
+    "papel",
+    "text NOT NULL CHECK (papel IN ('coleta', 'entrega', 'parada'))"
+   ],
+   [
     "acesso_papeis",
     "papel",
     "text not null"
@@ -86564,6 +86794,15 @@
      "authenticated: public.has_role(auth.uid(), 'admin')"
     ]
    },
+   "pedido_telefones_digitados": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: (SELECT public.current_aal2()) AND (public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR public.has_role((SELECT"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "permissions": {
     "rls": "enabled",
     "SELECT": [
@@ -87129,6 +87368,8 @@
    "scripts/db-audit/check-grants-fresh.test.mjs",
    "scripts/db-audit/grants-baseline.sql",
    "scripts/db-audit/register-migration.test.mjs",
+   "scripts/db/replay-excecoes/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql",
+   "scripts/db/replay-stubs.sql",
    "scripts/eslint/no-secret-compare.js",
    "scripts/inventario/gerar-banco.mjs",
    "scripts/legacy/apply-dashboard-fixes.ts",
@@ -87372,6 +87613,7 @@
    "supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql",
    "supabase/migrations/20270110002000_grant_execute_helpers_para_authenticated.sql",
    "supabase/migrations/20270110005000_driver_stats_cache_versao_correta.sql",
+   "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -87384,6 +87626,8 @@
    "supabase/tests/agenda_job.test.sql",
    "supabase/tests/agregados_de_entrega.setup.sql",
    "supabase/tests/retry_job.test.sql",
+   "supabase/tests/telefone_digitado.setup.sql",
+   "supabase/tests/telefone_digitado.test.sql",
    "supabase/tests/transicao_status_pedido.test.sql",
    "supabase/tests/webhook_status_job.test.sql"
   ],
@@ -87466,7 +87710,6 @@
    "get_user_permissions",
    "get_user_roles",
    "has_permission",
-   "has_role",
    "hourly_metrics_manager",
    "increment_contract_usage",
    "invalidate_old_tokens",
@@ -93356,6 +93599,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "pedido_telefones_digitados",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "pedido_telefones_digitados",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guardar_telefone_digitado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guardar_telefones_do_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -94970,6 +95245,14 @@
     "src": "supabase/tests/agregados_de_entrega.setup.sql"
    },
    {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "service_role",
+    "src": "supabase/tests/telefone_digitado.setup.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "entregar_webhook_status_job",
@@ -95516,6 +95799,7 @@
    "edge_secrets": [
     "updated_at"
    ],
+   "pedido_telefones_digitados": [],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -95602,18 +95886,6 @@
    [
     "drivers",
     "phone"
-   ],
-   [
-    "lalamove_stops",
-    "address"
-   ],
-   [
-    "lalamove_stops",
-    "latitude"
-   ],
-   [
-    "lalamove_stops",
-    "longitude"
    ],
    [
     "driver_locations",
@@ -95718,6 +95990,10 @@
    [
     "ext_colaboradores",
     "celular"
+   ],
+   [
+    "pedido_telefones_digitados",
+    "telefone"
    ],
    [
     "acesso_usuario",
@@ -96323,7 +96599,22 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `address` usada no código não existe no schema de `lalamove_stops`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `completed_at` usada no código não existe no schema de `lalamove_stops`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `latitude` usada no código não existe no schema de `lalamove_stops`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `longitude` usada no código não existe no schema de `lalamove_stops`",
     "where": []
    },
    {
@@ -97021,7 +97312,7 @@
    "`tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "37/126 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados` …",
+   "37/127 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -97084,7 +97375,7 @@
   },
   "vitest.config.ts": {
    "path": "vitest.config.ts",
-   "lines": 65,
+   "lines": 66,
    "exports": [
     "default defineConfig"
    ],
@@ -99361,7 +99652,7 @@
   },
   "scripts/ci/check-workflow-pins.mjs": {
    "path": "scripts/ci/check-workflow-pins.mjs",
-   "lines": 240,
+   "lines": 242,
    "exports": [
     "const TOOLCHAIN_PATH",
     "const TOOLCHAIN_KEYS",
@@ -99382,7 +99673,7 @@
   },
   "scripts/ci/check-workflow-pins.unit.mjs": {
    "path": "scripts/ci/check-workflow-pins.unit.mjs",
-   "lines": 88,
+   "lines": 95,
    "params": [
     {
      "name": "SHA",
@@ -99501,6 +99792,14 @@
     }
    ]
   },
+  "scripts/ci/deploy-edges.unit.mjs": {
+   "path": "scripts/ci/deploy-edges.unit.mjs",
+   "lines": 284,
+   "env": [
+    "PATH"
+   ],
+   "doc": "node --test scripts/ci/deploy-edges.unit.mjs Executa os `run` do deploy-edges.yml num repositorio git temporario, com `gh` e `supabase` falsos e um servidor local no lugar das edges."
+  },
   "scripts/ci/edge-error-envelope-ratchet.mjs": {
    "path": "scripts/ci/edge-error-envelope-ratchet.mjs",
    "lines": 167,
@@ -99541,6 +99840,39 @@
   "scripts/ci/edge-error-envelope-ratchet.unit.mjs": {
    "path": "scripts/ci/edge-error-envelope-ratchet.unit.mjs",
    "lines": 90
+  },
+  "scripts/ci/edges-afetadas.mjs": {
+   "path": "scripts/ci/edges-afetadas.mjs",
+   "lines": 117,
+   "exports": [
+    "function importsRelativos",
+    "function grafoDe",
+    "function blocosDeConfig",
+    "function edgesAfetadas"
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/ci/edges-afetadas.unit.mjs": {
+   "path": "scripts/ci/edges-afetadas.unit.mjs",
+   "lines": 81,
+   "doc": "node --test scripts/ci/edges-afetadas.unit.mjs"
+  },
+  "scripts/ci/edges-health-check.mjs": {
+   "path": "scripts/ci/edges-health-check.mjs",
+   "lines": 86,
+   "exports": [
+    "const classificar",
+    "function conferir"
+   ],
+   "rule_comments": [
+    "Repete antes de acusar: um cold start logo apos o deploy nao pode disparar a volta."
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/ci/edges-health-check.unit.mjs": {
+   "path": "scripts/ci/edges-health-check.unit.mjs",
+   "lines": 53,
+   "doc": "node --test scripts/ci/edges-health-check.unit.mjs"
   },
   "scripts/ci/fila-merge.mjs": {
    "path": "scripts/ci/fila-merge.mjs",
@@ -99949,6 +100281,17 @@
    "path": "scripts/ci/marcador-specs.unit.mjs",
    "lines": 73
   },
+  "scripts/ci/pre-commit-secrets.unit.mjs": {
+   "path": "scripts/ci/pre-commit-secrets.unit.mjs",
+   "lines": 107,
+   "params": [
+    {
+     "name": "ARQUIVO",
+     "value": "'supabase/functions/exemplar/index.ts'"
+    }
+   ],
+   "doc": "Guarda local de segredos (scripts/pre-commit-secrets.sh): o padrao generico recusava nome de funcao longo que ja estava na main e obrigava a pular a guarda inteira. Aqui ela roda de verdade, em repositorios temporarios. As chaves sao inventadas e montadas em pedacos, para o proprio teste nao parecer …"
+  },
   "scripts/ci/redigir-relatorio.mjs": {
    "path": "scripts/ci/redigir-relatorio.mjs",
    "lines": 420,
@@ -100193,6 +100536,60 @@
     }
    ],
    "uses_service_role": true
+  },
+  "scripts/db/replay-stubs.sql": {
+   "path": "scripts/db/replay-stubs.sql",
+   "lines": 184,
+   "uses_service_role": true
+  },
+  "scripts/db/replay-excecoes/20261122111505_revoke_anon_geo_rpcs_v2_ledger_parity.sql": {
+   "path": "scripts/db/replay-excecoes/20261122111505_revoke_anon_geo_rpcs_v2_ledger_parity.sql",
+   "lines": 4
+  },
+  "scripts/db/replay-excecoes/20261217190000_backfill_delay_minutes_e_check.sql": {
+   "path": "scripts/db/replay-excecoes/20261217190000_backfill_delay_minutes_e_check.sql",
+   "lines": 4
+  },
+  "scripts/db/replay-excecoes/20261217190001_agenda_limpeza_desafio_passkey.sql": {
+   "path": "scripts/db/replay-excecoes/20261217190001_agenda_limpeza_desafio_passkey.sql",
+   "lines": 5
+  },
+  "scripts/db/replay-excecoes/20261217203000_aprovacao_motorista_exige_papel.sql": {
+   "path": "scripts/db/replay-excecoes/20261217203000_aprovacao_motorista_exige_papel.sql",
+   "lines": 5
+  },
+  "scripts/db/replay-excecoes/20261217234500_agenda_limpeza_desafio_passkey.sql": {
+   "path": "scripts/db/replay-excecoes/20261217234500_agenda_limpeza_desafio_passkey.sql",
+   "lines": 5
+  },
+  "scripts/db/replay-excecoes/20261228090000_revoke_execute_funcoes_internas_redefinidas.sql": {
+   "path": "scripts/db/replay-excecoes/20261228090000_revoke_execute_funcoes_internas_redefinidas.sql",
+   "lines": 5
+  },
+  "scripts/db/replay-excecoes/20261228092100_driver_stats_cache_encerra_grant.sql": {
+   "path": "scripts/db/replay-excecoes/20261228092100_driver_stats_cache_encerra_grant.sql",
+   "lines": 4
+  },
+  "scripts/db/replay-excecoes/20261229000000_alerta_canal_zapp_substitui_bitrix.sql": {
+   "path": "scripts/db/replay-excecoes/20261229000000_alerta_canal_zapp_substitui_bitrix.sql",
+   "lines": 8,
+   "side_effects": [
+    "notify_bitrix24_task",
+    "notify_zapp_group",
+    "notify_zapp_message"
+   ]
+  },
+  "scripts/db/replay-excecoes/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql": {
+   "path": "scripts/db/replay-excecoes/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql",
+   "lines": 5,
+   "uses_service_role": true
+  },
+  "scripts/db/replay-excecoes/_limpeza-bitrix.sql": {
+   "path": "scripts/db/replay-excecoes/_limpeza-bitrix.sql",
+   "lines": 8,
+   "side_effects": [
+    "notify_bitrix24_task"
+   ]
   },
   "scripts/db-audit/catalog-from-types.mjs": {
    "path": "scripts/db-audit/catalog-from-types.mjs",
@@ -139247,6 +139644,11 @@
    "path": "supabase/migrations/20270110008000_permissoes_visoes_de_operador.sql",
    "lines": 34
   },
+  "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql": {
+   "path": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
+   "lines": 103,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -139291,6 +139693,10 @@
   "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql": {
    "path": "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql",
    "lines": 5
+  },
+  "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql": {
+   "path": "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql",
+   "lines": 7
   },
   "supabase/tests/00_stubs.sql": {
    "path": "supabase/tests/00_stubs.sql",
@@ -139409,6 +139815,18 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/tests/telefone_digitado.setup.sql": {
+   "path": "supabase/tests/telefone_digitado.setup.sql",
+   "lines": 29,
+   "is_test": true,
+   "uses_service_role": true
+  },
+  "supabase/tests/telefone_digitado.test.sql": {
+   "path": "supabase/tests/telefone_digitado.test.sql",
+   "lines": 55,
+   "is_test": true,
+   "uses_service_role": true
+  },
   "supabase/tests/transicao_status_pedido.test.sql": {
    "path": "supabase/tests/transicao_status_pedido.test.sql",
    "lines": 98,
@@ -139431,10 +139849,99 @@
   }
  },
  "git": {
-  "sha": "4b90049cab8cb95e886e8d8171a7d45b8dcc3042",
+  "sha": "1519b1ccfe0e2b60bfd989f0e339dcccf264c174",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "1519b1cc",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(db): telefone digitado no pedido fica guardado para sempre (#1843)",
+    "files": [
+     "docs/LGPD_SISTEMA.md",
+     "scripts/ci/migration-data-futura-baseline.json",
+     "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
+     "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql",
+     "supabase/tests/run.sh",
+     "supabase/tests/telefone_digitado.setup.sql",
+     "supabase/tests/telefone_digitado.test.sql"
+    ]
+   },
+   {
+    "sha": "1a796e13",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)",
+    "files": [
+     "vitest.config.ts"
+    ]
+   },
+   {
+    "sha": "2664c1a7",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "ci(deploy-edges): confere as edges afetadas e volta ao SHA verde em falha (#1837)",
+    "files": [
+     ".github/workflows/deploy-edges.yml",
+     "docs/DEPLOYMENT.md",
+     "docs/agentes/deploy.md",
+     "docs/ci/README.md",
+     "scripts/ci/deploy-edges.unit.mjs",
+     "scripts/ci/edges-afetadas.mjs",
+     "scripts/ci/edges-afetadas.unit.mjs",
+     "scripts/ci/edges-health-check.mjs",
+     "scripts/ci/edges-health-check.unit.mjs"
+    ]
+   },
+   {
+    "sha": "d94a2133",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "ci(db): replay das migrations do zero em Postgres descartavel (#1838)",
+    "files": [
+     ".github/toolchain.json",
+     ".github/workflows/replay-migrations.yml",
+     "AGENTS.md",
+     "docs/agentes/banco.md",
+     "docs/agentes/mapa-repo.md",
+     "docs/ci/README.md",
+     "scripts/ci/check-workflow-pins.mjs",
+     "scripts/ci/check-workflow-pins.unit.mjs",
+     "scripts/db/README.md",
+     "scripts/db/replay-excecoes/20261122111505_revoke_anon_geo_rpcs_v2_ledger_parity.sql",
+     "scripts/db/replay-excecoes/20261217190000_backfill_delay_minutes_e_check.sql",
+     "scripts/db/replay-excecoes/20261217190001_agenda_limpeza_desafio_passkey.sql",
+     "scripts/db/replay-excecoes/20261217203000_aprovacao_motorista_exige_papel.sql",
+     "scripts/db/replay-excecoes/20261217234500_agenda_limpeza_desafio_passkey.sql",
+     "scripts/db/replay-excecoes/20261228090000_revoke_execute_funcoes_internas_redefinidas.sql",
+     "scripts/db/replay-excecoes/20261228092100_driver_stats_cache_encerra_grant.sql",
+     "scripts/db/replay-excecoes/20261229000000_alerta_canal_zapp_substitui_bitrix.sql",
+     "scripts/db/replay-excecoes/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql",
+     "scripts/db/replay-excecoes/_limpeza-bitrix.sql",
+     "scripts/db/replay-stubs.sql",
+     "scripts/db/replay.sh"
+    ]
+   },
+   {
+    "sha": "cfad6b37",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ci): o job \"E2E por papel\" roda so o RBAC (#1834)",
+    "files": [
+     ".github/workflows/e2e-autenticado.yml"
+    ]
+   },
+   {
+    "sha": "a104e673",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ci): guarda local de segredos aceita nome longo que ja esta na main (#1831)",
+    "files": [
+     "scripts/ci/pre-commit-secrets.unit.mjs",
+     "scripts/pre-commit-secrets.sh"
+    ]
+   },
    {
     "sha": "4b90049c",
     "date": "2026-12-27",
@@ -139783,75 +140290,19 @@
      "src/integrations/supabase/types/sistema.tables.ts",
      "src/integrations/supabase/types/views.barramento.tables.ts"
     ]
-   },
-   {
-    "sha": "d2e17f99",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "scripts/ci/README.md",
-     "scripts/ci/check-exports-sem-uso.mjs",
-     "scripts/ci/check-exports-sem-uso.unit.mjs",
-     "scripts/ci/exports-sem-uso-baseline.json"
-    ]
-   },
-   {
-    "sha": "53ed6eb1",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)",
-    "files": [
-     "supabase/functions/_shared/auth.test.ts",
-     "supabase/functions/_shared/auth.ts"
-    ]
-   },
-   {
-    "sha": "886a2e27",
-    "date": "2026-12-26",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)",
-    "files": [
-     "package-lock.json"
-    ]
-   },
-   {
-    "sha": "6cb21cf2",
-    "date": "2026-12-26",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)",
-    "files": [
-     "package-lock.json"
-    ]
-   },
-   {
-    "sha": "d2ef9e01",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv"
-    ]
-   },
-   {
-    "sha": "00859837",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)",
-    "files": [
-     "docs/auditorias/AUDITORIA_CONTRATOS_E_FRONT_2026-12-25.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "scripts/ci/exports-sem-uso-baseline.json",
+    "supabase/tests/run.sh",
+    4
+   ],
+   [
+    "scripts/ci/migration-data-futura-baseline.json",
     3
    ],
    [
-    "supabase/tests/run.sh",
+    "docs/ci/README.md",
     3
    ],
    [
@@ -139859,11 +140310,31 @@
     3
    ],
    [
-    "scripts/ci/migration-data-futura-baseline.json",
+    "docs/LGPD_SISTEMA.md",
+    2
+   ],
+   [
+    "docs/agentes/deploy.md",
+    2
+   ],
+   [
+    "AGENTS.md",
+    2
+   ],
+   [
+    "docs/agentes/banco.md",
+    2
+   ],
+   [
+    "docs/agentes/mapa-repo.md",
     2
    ],
    [
     ".github/workflows/avisa-falha.yml",
+    2
+   ],
+   [
+    "scripts/ci/exports-sem-uso-baseline.json",
     2
    ],
    [
@@ -139901,30 +140372,6 @@
    [
     "supabase/functions/lalamove-api/index.ts",
     2
-   ],
-   [
-    "docs/agentes/github-ci.md",
-    2
-   ],
-   [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
-    "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    2
-   ],
-   [
-    "package-lock.json",
-    2
-   ],
-   [
-    "src/hooks/__tests__/usePushNotifications.gate.test.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/usePushNotifications.serviceWorker.test.ts",
-    1
    ]
   ]
  }
