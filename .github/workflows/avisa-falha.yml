@@ -42,10 +42,10 @@ jobs:
     timeout-minutes: 5
     # No job, nao no workflow: run que o `if` pula nao pode derrubar um aviso na fila.
     concurrency:
-      group: avisa-falha-${{ github.event.workflow_run.workflow_id }}
+      # Na fila fica so o ultimo aviso de cada workflow: a fila do GitHub e uma so para todos os
+      # sistemas. Run cancelado tem grupo proprio, para nao tomar o lugar de um aviso pendente.
+      group: avisa-falha-${{ github.event.workflow_run.workflow_id }}-${{ github.event.workflow_run.conclusion == 'cancelled' && github.run_id || 'ultimo' }}
       cancel-in-progress: false
-      # Sem isto um run cancelado tomaria o lugar de um aviso pendente.
-      queue: max
     steps:
       - name: Abrir, atualizar ou fechar a issue de alerta
         env:
