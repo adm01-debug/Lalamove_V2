@@ -47,7 +47,15 @@
     "allowed_actions": "all",
     "sha_pinning_required": false
   },
-  "rulesets_count": 0,
+  "_rulesets": "Trava de liberacao de banco, coordenacao, 27/12/2026: a verificacao 'Liberacao de banco' e obrigatoria na main.",
+  "rulesets": [
+    {
+      "nome": "NAO DESLIGAR - ordem do dono 27-12 - trava de banco - pedir rotulo ao joaquim-x na Promo_Ecossistema 200",
+      "situacao": "active",
+      "ramos": ["~DEFAULT_BRANCH"],
+      "verificacoes": ["Liberacao de banco"]
+    }
+  ],
   "environments": [
     "Preview",
     "Preview – lalamove-v2",

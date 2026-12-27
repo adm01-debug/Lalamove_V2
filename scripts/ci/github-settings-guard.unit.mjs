@@ -54,3 +54,29 @@ test('security_and_analysis presente e diferente continua divergencia', async ()
   assert.equal(r.divergencias.length, 1, 'politica realmente desligada tem que falhar');
   assert.equal(r.divergencias[0].campo, 'repo.security_and_analysis');
 });
+
+test('regra de protecao: acusa quando some, e desligada, troca de ramo ou perde a verificacao', async () => {
+  const certa = {
+    id: 7,
+    name: 'trava',
+    enforcement: 'active',
+    conditions: { ref_name: { include: ['~DEFAULT_BRANCH'] } },
+    rules: [{ type: 'required_status_checks', parameters: { required_status_checks: [{ context: 'Liberacao de banco' }] } }],
+  };
+  const baseline = {
+    rulesets: [{ nome: 'trava', situacao: 'active', ramos: ['~DEFAULT_BRANCH'], verificacoes: ['Liberacao de banco'] }],
+  };
+  const ler = async (regras) => {
+    const corpos = { '/repos/o/x': repo, '/repos/o/x/rulesets': regras.map(({ id, name }) => ({ id, name })) };
+    for (const r of regras) corpos[`/repos/o/x/rulesets/${r.id}`] = r;
+    const { perimetro, pontosCegos } = await lerPerimetro({ repo: 'o/x', token: 't', fetchImpl: fetchFalso(corpos) });
+    return comparar(baseline, perimetro, pontosCegos).divergencias.map((d) => d.campo);
+  };
+
+  assert.deepEqual(await ler([certa]), []);
+  assert.deepEqual(await ler([]), ['rulesets'], 'apagada');
+  assert.deepEqual(await ler([{ ...certa, enforcement: 'disabled' }]), ['rulesets'], 'desligada');
+  assert.deepEqual(await ler([{ ...certa, conditions: { ref_name: { include: ['refs/heads/outro'] } } }]), ['rulesets'], 'outro ramo');
+  assert.deepEqual(await ler([{ ...certa, rules: [] }]), ['rulesets'], 'sem a verificacao');
+  assert.deepEqual(await ler([certa, { ...certa, id: 8, name: 'nova' }]), ['rulesets'], 'regra a mais');
+});
