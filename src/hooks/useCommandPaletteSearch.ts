@@ -109,6 +109,19 @@ export function useCommandPaletteSearch() {
   const [favorites, setFavorites] = useState<string[]>([]);
   const debouncedQuery = useDebouncedValue(query, 300);
 
+  // Ao fechar, limpa o termo e a lista: feito na transicao (evento), nao num
+  // efeito, para nao disparar render em cascata.
+  const handleOpenChange = useCallback((next: boolean) => {
+    setOpen(next);
+    if (next) {
+      setRecentSearches(getRecentSearches());
+      setFavorites(getFavorites());
+    } else {
+      setQuery('');
+      setSearchResults([]);
+    }
+  }, []);
+
   const navigate = useNavigate();
   const location = useLocation();
   const { signOut, user } = useAuth();
@@ -123,24 +136,17 @@ export function useCommandPaletteSearch() {
         e.preventDefault();
         setOpen(o => !o);
       }
-      if (e.key === 'Escape' && open) setOpen(false);
+      if (e.key === 'Escape' && open) handleOpenChange(false);
     };
     document.addEventListener('keydown', down);
     return () => document.removeEventListener('keydown', down);
-  }, [open]);
+  }, [open, handleOpenChange]);
 
-  useEffect(() => {
-    if (open) {
-      setRecentSearches(getRecentSearches());
-      setFavorites(getFavorites());
-    }
-  }, [open]);
 
   const navigateTo = useCallback((path: string) => {
     navigate(path);
-    setOpen(false);
-    setQuery('');
-  }, [navigate]);
+    handleOpenChange(false);
+  }, [navigate, handleOpenChange]);
 
   const handleSelectResult = useCallback((path: string, searchQuery?: string) => {
     if (searchQuery) saveRecentSearch(searchQuery);
@@ -200,7 +206,7 @@ export function useCommandPaletteSearch() {
 
   // Search database — paralelo com AbortController para cancelar buscas anteriores
   useEffect(() => {
-    if (!debouncedQuery || debouncedQuery.length < 2) { setSearchResults([]); return; }
+    if (!debouncedQuery || debouncedQuery.length < 2) { return; }
     const controller = new AbortController();
     const searchDatabase = async () => {
       setIsSearching(true);
@@ -236,10 +242,14 @@ export function useCommandPaletteSearch() {
     return () => controller.abort();
   }, [debouncedQuery]);
 
-  useEffect(() => { if (!open) { setQuery(''); setSearchResults([]); } }, [open]);
+
 
   const navSearchKeys = useMemo(() => ['label', 'keywords'], []);
   const navSearchResults = useFuseSearchWithMatches(navigationItems, navSearchKeys, query);
+  // Termo curto demais nao deixa resultado antigo na tela (derivado, sem efeito).
+  const buscaCurta = !debouncedQuery || debouncedQuery.length < 2;
+  const resultadosVisiveis = buscaCurta ? [] : searchResults;
+
   const filteredNavigation = query.trim() ? navSearchResults.map(r => ({ ...r.item, _matches: r.matches })) : navigationItems;
 
   const groupedNavigation = useMemo(() => {
@@ -251,7 +261,7 @@ export function useCommandPaletteSearch() {
   const favoriteItems = useMemo(() => navigationItems.filter(item => favorites.includes(item.path)), [navigationItems, favorites]);
 
   return {
-    open, setOpen, query, setQuery, isSearching, searchResults, recentSearches, setRecentSearches,
+    open, setOpen, handleOpenChange, query, setQuery, isSearching, searchResults: resultadosVisiveis, recentSearches, setRecentSearches,
     favorites, setFavorites, navigateTo, handleSelectResult, quickActions, groupedNavigation,
     favoriteItems, navigationItems, location, user,
   };
