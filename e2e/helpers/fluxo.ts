@@ -108,6 +108,13 @@ async function instalarFixtures(
       ]),
     }),
   );
+  // RPC de telemetria: e `POST` (a rede de seguranca acima so cobre GET/HEAD) e
+  // o app chama a cada navegacao com a rede real do Supabase no CI — dezenas de
+  // requests por segundo que atrasam o `load` e vazam para o console
+  // ("[nav-telemetry] lote descartado"). O evento nao e o objeto destes specs.
+  await page.route(/\/rest\/v1\/rpc\/registrar_eventos_navegacao/, (rota) =>
+    rota.fulfill({ status: 204, contentType: 'application/json', body: '' }),
+  );
   // Item 796: a leitura de pedido do app sai de `orders_operator_view`, nao de
   // `lalamove_orders`. Sem esta rota a rede de seguranca acima responde lista
   // vazia, o detalhe `?pedido=<id>` conclui "nao encontrado" e o modal nunca abre.

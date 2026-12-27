@@ -22,7 +22,7 @@ export default defineConfig({
   // Gera `e2e/.auth/<papel>.json` (storageState por papel) antes da suíte.
   globalSetup: './e2e/global-setup.ts',
   // Timeout conservador: fluxos de auth dependem de rede/backend.
-  timeout: 120_000,
+  timeout: 30_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
@@ -70,6 +70,6 @@ export default defineConfig({
     },
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
+    timeout: 30_000,
   },
 });
