@@ -90,7 +90,7 @@ function cenario() {
 }
 
 // Roda o passo como o runner: `${{ }}` do env resolvido por `contexto`, `bash -e`.
-async function rodar(c, step, contexto = {}, evento = 'push') {
+async function rodar(c, step, contexto = {}, evento = 'push', pastaTemp) {
   const valores = {
     'github.token': 't',
     'github.event.before': c.anterior,
@@ -107,7 +107,7 @@ async function rodar(c, step, contexto = {}, evento = 'push') {
   }
   const saida = join(c.raiz, 'github-output');
   writeFileSync(saida, '');
-  const temp = mkdtempSync(join(c.raiz, 'runner-'));
+  const temp = pastaTemp ?? mkdtempSync(join(c.raiz, 'runner-'));
   const opcoes = {
     cwd: c.repo,
     env: {
@@ -135,9 +135,11 @@ async function rodar(c, step, contexto = {}, evento = 'push') {
   const outputs = Object.fromEntries(
     readFileSync(saida, 'utf8').split('\n').filter(Boolean).map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)]),
   );
-  // o runner e descartavel; aqui o worktree da volta precisa sair do repositorio
-  rmSync(temp, { recursive: true, force: true });
-  execFileSync('git', ['worktree', 'prune'], { cwd: c.repo });
+  // runner descartavel por padrao; com pastaTemp quem chama simula o runner persistente
+  if (!pastaTemp) {
+    rmSync(temp, { recursive: true, force: true });
+    execFileSync('git', ['worktree', 'prune'], { cwd: c.repo });
+  }
   return { codigo, log, outputs, chamadas: readFileSync(c.chamadas, 'utf8') };
 }
 
@@ -207,6 +209,26 @@ test('publicacao parcial: volta todas as afetadas', async () => {
   });
   assert.equal(r.codigo, 0, r.log);
   assert.equal(r.chamadas, 'a export const v = "antigo";\nb export const v = "antigo";\n');
+});
+
+test('runner persistente: a segunda volta atras reusa o mesmo RUNNER_TEMP', async () => {
+  const c = cenario();
+  status = NO_AR;
+  const temp = join(c.raiz, 'runner-fixo');
+  const contexto = {
+    'steps.afetadas.outputs.base': c.verde,
+    'steps.afetadas.outputs.edges': 'a',
+    'steps.antes.outputs.falhavam': '',
+    'steps.deploy.outcome': 'failure',
+    'steps.health.outputs.falharam': '',
+  };
+  for (const vez of ['primeira', 'segunda']) {
+    // o runner limpa a pasta entre jobs, mas o registro do worktree fica no repositorio
+    rmSync(temp, { recursive: true, force: true });
+    mkdirSync(temp);
+    const r = await rodar(c, volta, contexto, 'push', temp);
+    assert.equal(r.codigo, 0, `${vez}: ${r.log}`);
+  }
 });
 
 test('sem versao anterior para nenhuma: erro explicito, sem health check', async () => {

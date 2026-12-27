@@ -245,6 +245,7 @@ jobs:
             exit 1
           fi
           if [ "$DEPLOY" = "failure" ]; then alvo="$EDGES"; else alvo="${FALHARAM:-geo-gateway}"; fi
+          git worktree prune # runner persistente: o registro da volta anterior sobrevive à pasta
           git worktree add --detach "$RUNNER_TEMP/anterior" "$BASE"
           voltaram=""
           erro=0
