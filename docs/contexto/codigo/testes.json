@@ -14,11 +14,11 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 674,
+ "total": 676,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
-  "edge (deno)": 177,
+  "edge (deno)": 179,
   "guard (node --test)": 50,
   "unit (vitest)": 386
  },
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 180
+   "arquivos": 182
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2621,22 +2621,22 @@
   {
    "arquivo": "src/hooks/__tests__/useDashboardStats.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 244,
+   "linhas": 259,
    "testa": [
     "src/hooks/useDashboardStats.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/hooks/__tests__/useDeliveryMetrics.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 212,
+   "linhas": 232,
    "testa": [
     "src/hooks/useDeliveryMetrics.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useDirtyTracker.test.tsx",
@@ -2939,11 +2939,11 @@
   {
    "arquivo": "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 85,
+   "linhas": 91,
    "testa": [
     "src/hooks/usePredictiveAnalysis.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/hooks/__tests__/usePrefetch.dados.test.tsx",
@@ -3181,11 +3181,11 @@
   {
    "arquivo": "src/hooks/useAnalyticsData.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 59,
+   "linhas": 99,
    "testa": [
     "src/hooks/useAnalyticsData.ts"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "src/hooks/useCacheViews.test.ts",
@@ -4173,12 +4173,12 @@
   {
    "arquivo": "src/pages/dashboard/__tests__/useDashboardDerived.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 35,
+   "linhas": 55,
    "testa": [
     "src/pages/dashboard/useDashboardDerived.ts",
     "src/types/index.ts"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/pages/drivers/__tests__/DriverEditDialog.test.tsx",
@@ -4740,11 +4740,12 @@
   {
    "arquivo": "supabase/functions/_shared/messaging/auto-notices.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 521,
+   "linhas": 559,
    "testa": [
-    "supabase/functions/_shared/messaging/auto-notices.ts"
+    "supabase/functions/_shared/messaging/auto-notices.ts",
+    "supabase/functions/_shared/orderStatus.ts"
    ],
-   "casos": 19
+   "casos": 20
   },
   {
    "arquivo": "supabase/functions/_shared/messaging/colaboradores-dp.test.ts",
@@ -4778,13 +4779,13 @@
   {
    "arquivo": "supabase/functions/_shared/messaging/inbound-actions.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 208,
+   "linhas": 215,
    "testa": [
     "supabase/functions/_shared/messaging/inbound-actions.ts",
     "supabase/functions/_shared/messaging/inbound-event.ts",
     "supabase/functions/_shared/messaging/inbound.ts"
    ],
-   "casos": 22
+   "casos": 23
   },
   {
    "arquivo": "supabase/functions/_shared/messaging/inbound-event.test.ts",
@@ -4881,11 +4882,12 @@
   {
    "arquivo": "supabase/functions/_shared/orderStatus.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 58,
+   "linhas": 85,
    "testa": [
+    "supabase/functions/_shared/order-status-vocabulary.ts",
     "supabase/functions/_shared/orderStatus.ts"
    ],
-   "casos": 10
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/_shared/phone.test.ts",
@@ -5589,6 +5591,15 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/lalamove-api/status-importacao.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 42,
+   "testa": [
+    "supabase/functions/lalamove-api/statusImportacao.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/lalamove-api/sync-404-encerra.test.ts",
    "tipo": "edge (deno)",
    "linhas": 68,
@@ -5670,11 +5681,11 @@
   {
    "arquivo": "supabase/functions/lalamove-uapi/import-status.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 45,
+   "linhas": 50,
    "testa": [
     "supabase/functions/lalamove-uapi/import-status.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "supabase/functions/lalamove-uapi/session-health.test.ts",
@@ -5899,6 +5910,15 @@
     "supabase/functions/route-analyzer/gate.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "supabase/functions/route-analyzer/status-ativos.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 9,
+   "testa": [
+    "supabase/functions/_shared/order-status-vocabulary.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "supabase/functions/send-notification/escalation.test.ts",
@@ -6583,8 +6603,8 @@
   "supabase/functions/_shared/messaging/registry.ts": 2,
   "supabase/functions/_shared/messaging/router.ts": 4,
   "supabase/functions/_shared/networkGuard.ts": 1,
-  "supabase/functions/_shared/order-status-vocabulary.ts": 1,
-  "supabase/functions/_shared/orderStatus.ts": 3,
+  "supabase/functions/_shared/order-status-vocabulary.ts": 3,
+  "supabase/functions/_shared/orderStatus.ts": 4,
   "supabase/functions/_shared/phone.ts": 3,
   "supabase/functions/_shared/promo-tarefas/api.ts": 2,
   "supabase/functions/_shared/promo-tarefas/assinatura.ts": 7,
@@ -6642,6 +6662,7 @@
   "supabase/functions/lalamove-api/geocode-fallback.ts": 1,
   "supabase/functions/lalamove-api/index.ts": 1,
   "supabase/functions/lalamove-api/proofsSync.ts": 1,
+  "supabase/functions/lalamove-api/statusImportacao.ts": 1,
   "supabase/functions/lalamove-gateway/route.ts": 1,
   "supabase/functions/lalamove-token-refresh/integration-watchdog.ts": 1,
   "supabase/functions/lalamove-token-refresh/session-renewal.ts": 1,

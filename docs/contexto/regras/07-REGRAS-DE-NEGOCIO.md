@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0960a40d0d` · branch `main` · 2026-12-27 04:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c512969714` · branch `main` · 2026-12-27 12:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -931,7 +931,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `step` | `start` | compara | `src/components/auth/MFAEnroll.tsx` |
 | `status` | `ALL` | compara | `src/hooks/useNotificationHistory.ts`<br>`src/pages/DriversPage.tsx`<br>`src/pages/IncidentsPage.tsx`<br>`src/pages/OrdersPage.tsx`<br>`src/services/orders.ts` |
 | `status` | `APPROVED` | compara, escreve, filtra | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useMetrics.ts`<br>`src/hooks/useRealtimeSubscriptions.ts`<br>`src/pages/approvals/ApprovalCard.tsx`<br>… +3 |
-| `status` | `ASSIGNING_DRIVER` | compara, escreve, filtra | `src/lib/lalamoveOrderEdit.ts`<br>`supabase/functions/lalamove-api/index.ts`<br>`supabase/functions/lalamove-webhook/index.ts` |
+| `status` | `ASSIGNING_DRIVER` | compara, escreve | `src/lib/lalamoveOrderEdit.ts`<br>`supabase/functions/lalamove-api/index.ts`<br>`supabase/functions/lalamove-webhook/index.ts` |
 | `status` | `BLACKLIST` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/components/drivers/DriverProfileTabs.tsx`<br>`src/hooks/useMetrics.ts`<br>`src/pages/drivers/DriverCard.tsx`<br>`src/pages/drivers/useDriversPageController.tsx`<br>… +2 |
 | `status` | `BLOCKED` | compara, escreve | `src/components/drivers/DriverProfileModal.tsx`<br>`src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useMetrics.ts`<br>`src/pages/drivers/DriverCard.tsx`<br>`src/services/drivers.ts`<br>… +2 |
 | `status` | `CANCELLED` | compara, escreve | `src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDeliveryMetrics.ts`<br>`src/pages/reports/useReportData.ts`<br>`supabase/functions/evaluate-driver/index.ts`<br>`supabase/functions/lalamove-api/index.ts` |
@@ -945,7 +945,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `Entregue` | compara | `src/components/ui/hover-preview.tsx` |
 | `status` | `FAILED` | compara, filtra | `src/hooks/useJobQueue.ts`<br>`src/pages/JobQueuePage.tsx` |
 | `status` | `OK` | compara | `supabase/functions/geo-gateway/providers/google.ts` |
-| `status` | `ON_GOING` | compara, escreve, filtra | `src/components/dashboard/ordersTable/OrderCard.tsx`<br>`src/components/dashboard/ordersTable/OrdersTableDesktop.tsx`<br>`src/components/dashboard/ordersTable/config.ts`<br>`src/components/orders/orderDetail/GuardianIntelligenceSection.tsx`<br>`src/hooks/useDashboardStats.ts`<br>… +5 |
+| `status` | `ON_GOING` | compara, escreve | `src/components/dashboard/ordersTable/OrderCard.tsx`<br>`src/components/dashboard/ordersTable/OrdersTableDesktop.tsx`<br>`src/components/dashboard/ordersTable/config.ts`<br>`src/components/orders/orderDetail/GuardianIntelligenceSection.tsx`<br>`src/pages/orders/OrderCard.tsx`<br>… +2 |
 | `status` | `OPEN` | compara | `src/pages/IncidentsPage.tsx` |
 | `status` | `OVER_QUERY_LIMIT` | compara | `supabase/functions/geo-gateway/providers/google.ts` |
 | `status` | `PENDING` | compara, escreve, filtra | `src/hooks/useCommandPaletteSearch.ts`<br>`src/hooks/useDashboardStats.ts`<br>`src/hooks/useJobQueue.ts`<br>`src/hooks/useMetrics.ts`<br>`src/hooks/usePredictiveAnalysis.ts`<br>… +7 |
@@ -1174,10 +1174,12 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | NetworkGuardReason | OK \| COUNTRY_BLOCKED \| IP_NOT_WHITELISTED \| IP_BLOCKED \| WHITELIST_DISABLED | `supabase/functions/_shared/networkGuard.ts` |
 | IP_HEADERS | 'cf-connecting-ip', 'x-vercel-forwarded-for', 'x-real-ip', 'x-forwarded-for', | `supabase/functions/_shared/networkGuard.ts` |
 | COUNTRY_HEADERS | 'cf-ipcountry', 'x-vercel-ip-country' | `supabase/functions/_shared/networkGuard.ts` |
-| STATUS_WAITING_DRIVER | 'PENDING', 'QUOTED' | `supabase/functions/_shared/order-status-vocabulary.ts` |
-| STATUS_GOING_TO_PICKUP | 'MATCHED', 'ASSIGNING_DRIVER', 'ON_GOING' | `supabase/functions/_shared/order-status-vocabulary.ts` |
+| STATUS_WAITING_DRIVER | 'PENDING', 'QUOTED', 'ASSIGNING_DRIVER' | `supabase/functions/_shared/order-status-vocabulary.ts` |
+| STATUS_GOING_TO_PICKUP | 'MATCHED', 'ON_GOING' | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | STATUS_PICKED_UP | 'PICKED_UP', 'DELIVERING' | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | STATUS_FINISHED | 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED' | `supabase/functions/_shared/order-status-vocabulary.ts` |
+| STATUS_CLOSED_ANY_SPELLING | ...STATUS_FINISHED, 'CANCELED', 'DELIVERED', | `supabase/functions/_shared/order-status-vocabulary.ts` |
+| STATUS_IN_PROGRESS | ...STATUS_GOING_TO_PICKUP, ...STATUS_PICKED_UP | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | STATUS_LIVE | ...STATUS_WAITING_DRIVER, ...STATUS_GOING_TO_PICKUP, ...STATUS_PICKED_UP, | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | GEO_PICKUP_STATUSES | ...STATUS_WAITING_DRIVER, ...STATUS_GOING_TO_PICKUP | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | GEO_DELIVERY_STATUSES | ...STATUS_PICKED_UP, ...STATUS_GOING_TO_PICKUP | `supabase/functions/_shared/order-status-vocabulary.ts` |
@@ -2987,7 +2989,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
 | `admin` | `supabase/migrations/20261219140000_webhook_status_de_job.sql` |
 
-## K. Testes como especificação (4641 testes em 569 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4660 testes em 571 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3014,12 +3016,12 @@ _nenhum item encontrado_
 | `src/pages/advancedReports/__tests__/reportsSections.test.tsx` | 25 | fmtCurrency · formata em reais e trata valor zero · StatsCards · KpiCard mostra rótulo, valor e dica … |
 | `supabase/functions/_shared/promo-tarefas/envelope.test.ts` | 25 | lerChaves: vazio nao devolve chave nenhuma (fail-closed) · lerChaves: formato v1 (texto e virgula) continua valendo · lerChaves: JSON com nomes · lerChaves: JSON por sistema vira sistema.nome … |
 | `src/pages/alert-configurations/AlertConfigCard.test.tsx` | 23 | AlertConfigCard — eventos geo (etapa 72) · mostra rótulo em PT-BR para os 8 tipos geo, não o alert_type cru · renderiza o preview com os valores de exemplo, sem deixar {{ }} no texto · preserva variável desconhecida no preview em vez de apagar … |
+| `supabase/functions/_shared/messaging/inbound-actions.test.ts` | 23 | etapa 114: confirmacao carimba o pedido e abre evento de rastreio · etapa 112: pedido encerrado nao carimba confirmacao, vai para o operador · etapa 112: pedido cancelado tambem fecha a correlacao · etapa 112: pedido rejeitado ou expirado tambem fecha a correlacao … |
 | `supabase/functions/lalamove-gateway/route.test.ts` | 23 | nenhuma ação do cliente cai em 400 por ser desconhecida · uapi.getStatus ( · testConnection ( · uapi.getOrders ( … |
 | `supabase/functions/zapp-callback/inbound-exec.test.ts` | 23 | etapa 114: coleta carimba o pedido e grava evento de rastreio · etapa 114: carimbo nao sobrescreve o que ja aconteceu · etapa 114: problema vira incidente do motorista · etapa 110: resposta do M10 grava o motivo no pedido … |
 | `src/components/admin/telemetry/__tests__/AdminTelemetriaPage.test.tsx` | 22 | AdminTelemetriaPage · renders page header · renders stat cards · renders filter controls … |
 | `src/components/auth/ProtectedRoute.test.tsx` | 22 | ProtectedRoute · não renderiza o filho enquanto o AAL está carregando (loadingAAL true) · renderiza o filho quando tudo carrega e não exige verificação MFA · redireciona para /mfa-verify quando requireMFA e needsMFAVerification … |
 | `src/services/__tests__/navigationTelemetry.test.ts` | 22 | navigationTelemetry (etapas 166/167) · nao envia nada na primeira tela: guarda no buffer · envia o lote depois de 5 s · envia ao juntar 10 eventos sem esperar os 5 s … |
-| `supabase/functions/_shared/messaging/inbound-actions.test.ts` | 22 | etapa 114: confirmacao carimba o pedido e abre evento de rastreio · etapa 112: pedido encerrado nao carimba confirmacao, vai para o operador · etapa 112: pedido cancelado tambem fecha a correlacao · etapa 112: pedido em andamento segue com os efeitos normais … |
 | `supabase/functions/geo-gateway/mapbox.test.ts` | 22 | autocomplete: Search Box suggest normalizado, sessão exigida, units=0 (sessão conta no gateway) · placeDetails: retrieve → endereço com componentes, precisão exact, routable_point, não retível · geocode: temporário vs permanent decide sku e retainable; structured input vira parâmetros v6 · route: Directions driving-traffic, polyline6 decodificada, legs … |
 | `supabase/functions/zapp-callback/security.test.ts` | 22 | parseSignatureHeader le t e v1 · parseSignatureHeader aceita espacos e ordem invertida · parseSignatureHeader rejeita header ausente ou malformado · timingSafeEqual compara conteudo e tamanho … |
 | `supabase/functions/_shared/auth.test.ts` | 21 | user_metadata.role nao promove ninguem (escalonamento por updateUser) · papel com expires_at vencido nao libera a edge (item 861) · papel com expires_at no futuro continua liberando (item 861) · admin reconhecido por user_roles mesmo sem claim de papel … |
@@ -3027,12 +3029,12 @@ _nenhum item encontrado_
 | `src/hooks/useGeoSearch.test.tsx` | 20 | useAddressSearchBox · busca sugestÃµes com action autocomplete e session_token · isError fica true quando a busca de sugestÃµes falha (ex.: 429) · retrieve manda o mesmo session_token do autocomplete e depois renova para a prÃ³xima sessÃ£o … |
 | `src/lib/__tests__/roles.test.ts` | 20 | roleHierarchy · admin > manager > operator > viewer · ROLE_ORDER é a sequência crescente dos papéis · roleLevel … |
 | `src/utils/__tests__/timeUtils.test.ts` | 20 | getElapsedTime · deve calcular segundos corretamente · deve calcular minutos corretamente · deve calcular horas corretamente … |
+| `supabase/functions/_shared/messaging/auto-notices.test.ts` | 20 | M6: pedido de 2 paradas nao gera aviso de proxima parada · M6: multi-parada com parada em aberto gera aviso · M6: multi-parada sem parada em aberto nao gera aviso · M11: avisa uma vez o pedido agendado dentro de 30 min … |
 | `supabase/functions/_shared/messaging/router.test.ts` | 20 | etapa 88: ORDER_CANCELLED para o motorista sai por whatsapp e cai para sms · etapa 88: evento ou papel sem rota nao envia nada · etapa 88: rota desabilitada devolve lista vazia (desligado e desligado) · etapa 88: resolveChannels nao devolve a referencia interna do catalogo … |
 | `supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts` | 20 | todo formato declarado no registro é legível por este módulo · os 4 formatos do plano estão declarados nos tipos certos · formato mal escrito é recusado, não compilado em silêncio · {ciclo} e {k} só aceitam número; {id} aceita uuid e código … |
 | `src/components/orders/AddressAutocomplete.test.tsx` | 19 | AddressAutocomplete — estados de falha (etapa 40) · 429 mostra  · erro sem status (rede) tem mensagem distinta do 429 · sem resultado e sem falha sugere incluir número ou CEP … |
 | `src/components/orders/csvImport.test.ts` | 19 | detectIdColumn · nao adivinha a primeira coluna quando nada e reconhecido · reconhece os cabecalhos do projeto · extractOrderIds … |
 | `src/components/orders/orderDetail/__tests__/orderDetailSections.test.tsx` | 19 | OrderDetailHeader · mostra o id interno e o id Lalamove · cai para o id Lalamove no titulo quando nao ha id interno · sem link de rastreio nao aparece o botao Rastrear … |
-| `supabase/functions/_shared/messaging/auto-notices.test.ts` | 19 | M6: pedido de 2 paradas nao gera aviso de proxima parada · M6: multi-parada com parada em aberto gera aviso · M6: multi-parada sem parada em aberto nao gera aviso · M11: avisa uma vez o pedido agendado dentro de 30 min … |
 | `supabase/functions/external-db-bridge/index.test.ts` | 19 | classifySeverity: error takes priority · classifySeverity: very_slow threshold at 8000ms · classifySeverity: slow threshold at 3000ms · classifySeverity: normal for fast queries … |
 | `src/components/admin/telemetry/__tests__/TelemetryCharts.test.tsx` | 18 | TelemetryCharts · renders nothing when rows are empty · renders charts when rows have data · groups by table correctly … |
 | `src/components/map/__tests__/mapLayers.test.ts` | 18 | setupMapLayers · adiciona sources e layers de zonas de risco, heatmap e geofence · adiciona a camada de tráfego somente quando showTraffic=true · é idempotente: não recria sources já existentes … |
@@ -3050,6 +3052,7 @@ _nenhum item encontrado_
 | `scripts/db-audit/check-grants-fresh.test.mjs` | 15 | aceita baselines identicas · ignora mudanca so em metadados (generated_at/note/how_to_regenerate) · falha quando um grant novo aparece no banco (anon_execute) · falha quando um grant e removido do banco (anon_table_select) … |
 | `scripts/db-audit/check-manifest-fresh.test.mjs` | 15 | aceita manifesto identico apesar da ordem e do generated_at · detecta objeto novo na secao  · detecta alteracao de default pelo hash · detecta constraint removida do banco … |
 | `src/components/ui/__tests__/pull-to-refresh.test.tsx` | 15 | PullToRefresh · renderiza o conteudo · nao mostra indicador antes de puxar · mostra texto de puxar ao iniciar o gesto … |
+| `src/hooks/useAnalyticsData.test.ts` | 15 | useAnalyticsData — recorte por status · conta em andamento e pendentes pelo vocabulario unico · analyticsChange (A-059) · nao devolve variacao inventada: sem base de comparacao = null … |
 | `src/hooks/__tests__/useContractVersionUsage.trend.test.ts` | 15 | detectTrend — alerta de reversão de uso v1 · marca amostra insuficiente com menos de 4 pontos válidos · não alerta quando a proporção está descendo · não alerta quando a proporção é estável em zero … |
 | `src/hooks/__tests__/useMapSettings.test.ts` | 15 | useMapSettings Persistence · should load default values initially · should update state when setters are called · should load settings from supabase for a specific context (driver/delivery) … |
 | `src/hooks/__tests__/useNavigationHistory.test.tsx` | 15 | useNavigationHistory (UX-012 / UX-021) · empilha as rotas visitadas e expoe a anterior · REPLACE troca a tela atual sem criar nivel novo · ignora navegacao repetida para a mesma rota … |
@@ -3070,12 +3073,12 @@ _nenhum item encontrado_
 | `src/lib/__tests__/atalhosFila.test.ts` | 14 | decidirAtalhoFila (UX-133) · mapeia as quatro teclas · nao depende de caixa · ignora outra tecla … |
 | `src/lib/__tests__/shortcuts.test.ts` | 14 | registro de atalhos (etapa 133) · o registro de producao esta valido · detecta a mesma combinacao registrada duas vezes · detecta o mesmo id registrado duas vezes … |
 | `supabase/functions/_shared/networkGuard.test.ts` | 14 | clientIp: pega o primeiro elemento de x-forwarded-for · clientIp: prefere cf-connecting-ip ao x-forwarded-for · clientIp: sem cabecalho devolve null (nao inventa IP) · clientCountry: XX e T1 (desconhecido do Cloudflare) viram null … |
+| `supabase/functions/_shared/orderStatus.test.ts` | 14 | mapLalamoveStatus: DELIVERING vira ON_GOING (nao um terceiro nome) · mapLalamoveStatus: desconhecido devolve null em vez de  · decideTransition: evento atrasado nao reabre pedido entregue · decideTransition: cancelado nao volta para em transito … |
 | `supabase/functions/_shared/messaging/inbound.test.ts` | 14 | etapa 113: id da opcao tem prioridade sobre qualquer palavra · etapa 113: digito escolhe a opcao oferecida no envio · etapa 113: digito sem mapa de opcoes nao vira escolha · etapa 113: variacoes de chegada caem na mesma intencao … |
 | `supabase/functions/_shared/messaging/notify-driver.test.ts` | 14 | etapa 86: pedido vira variaveis do catalogo · etapa 86: pedido incompleto nao inventa valor nem placeholder vazio · etapa 86: pedido sem uuid nao consulta nada · motorista desconhecido nao gera mensagem … |
 | `supabase/functions/geo-gateway/error-monitor.test.ts` | 14 | shouldAlert: taxa abaixo do limite não dispara · shouldAlert: taxa exatamente no limite não dispara (é > 5%, não >=) · shouldAlert: taxa acima do limite dispara · shouldAlert: amostra pequena não dispara mesmo com 100% de erro … |
 | `scripts/db-audit/database-identity.test.mjs` | 13 | fingerprint versionado corresponde ao projeto oficial documentado · extrai project-ref do host direto sem depender de senha · extrai project-ref do usuario do pooler · rejeita host parecido que nao e Supabase Cloud … |
 | `src/components/alerts/__tests__/alertsSections.test.tsx` | 13 | AlertsHeader · dispara a ação global de marcar todos como lidos · desabilita  · AlertsStatsCards … |
-| `src/hooks/useAnalyticsData.test.ts` | 13 | analyticsChange (A-059) · nao devolve variacao inventada: sem base de comparacao = null · pedidos subindo 25% · alertas caindo pela metade … |
 | `src/hooks/__tests__/useMFA.test.ts` | 13 | useMFA - auditoria (etapa 096) · registra a sessao MFA no enrollment apos o verify · registra a sessao MFA no login apos o verify · nao registra nada quando o verify falha … |
 | `src/hooks/__tests__/useRegistroDeNavegacao.test.tsx` | 13 | useRegistroDeNavegacao (etapas 166/167) · registra a primeira tela como deep-link · registra origem, destino, via e tempo na troca de tela · consome a marca: a tela seguinte sem marca fica como programatico … |
 | `src/lib/__tests__/activeDeliveries.test.ts` | 13 | fonte unica de active_tracking (etapa 229) · duas assinaturas simultaneas fazem uma unica consulta · o hook do mapa consome a fonte em vez de abrir a sua propria consulta · a consulta traz coordenadas de coleta/entrega para o mapa desenhar a rota … |
@@ -3117,6 +3120,7 @@ _nenhum item encontrado_
 | `scripts/lib/seguranca-processo.test.mjs` | 10 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · estaDentro aceita a raiz e subpastas · estaDentro recusa  … |
 | `src/components/layout/sidebar-config.test.ts` | 10 | buildVisibleCategories · admin enxerga todos os itens cadastrados · viewer nao recebe item nem categoria que exige admin ou manager · manager enxerga itens de manager e nao os de admin … |
 | `src/components/map/hooks/__tests__/useTrackingData.test.ts` | 10 | useTrackingData · faz o fetch inicial e popula trackingData/allTrackingData · filtra por tipo de veículo · filtra por status STOPPED … |
+| `src/hooks/__tests__/useDeliveryMetrics.test.ts` | 10 | useDeliveryMetrics · deve calcular métricas de entrega corretamente · conta como pendente tambem QUOTED, ASSIGNING_DRIVER e DELIVERING · deve retornar zeros sem dados … |
 | `src/hooks/__tests__/useRegionResolver.test.ts` | 10 | coordKey · arredonda para 3 casas decimais (~110m) · agrupa coordenadas muito próximas na mesma chave · gera chaves distintas para pontos distantes … |
 | `src/hooks/__tests__/useSearchParamsState.test.tsx` | 10 | useSearchParamsState (item 659) · le o valor da URL quando ele e valido · cai no padrao quando a URL nao traz o parametro · cai no padrao quando o valor da URL nao esta na lista de validos … |
 | `src/hooks/__tests__/useSidebarCounts.test.ts` | 10 | badgeCount (M-066) · devolve a contagem real quando a consulta deu certo · zero real continua sendo zero, nao vira  · falha na consulta nao vira zero: o badge some … |
@@ -3125,10 +3129,10 @@ _nenhum item encontrado_
 | `src/lib/__tests__/previewHosts.test.ts` | 10 | isPreviewHost · reconhece localhost e 127.0.0.1 · reconhece host exato de preview sem distinguir maiuscula · reconhece sufixo de preview … |
 | `src/pages/MessagingSettingsPage.test.tsx` | 10 | MessagingSettingsPage (etapas 141-151 do plano de mensageria) · mostra carregamento enquanto a configuracao nao chegou · erro de leitura mostra o motivo e o botao de tentar novamente · config salva lista os bloqueios que impedem o envio real … |
 | `supabase/functions/_shared/guardian-freshness.test.ts` | 10 | tracking atualizado agora conta como fresco · tracking dentro da janela conta como fresco (limite inclusive) · tracking orfao de meses e recusado · um minuto alem da janela recusa … |
-| `supabase/functions/_shared/orderStatus.test.ts` | 10 | mapLalamoveStatus: DELIVERING vira ON_GOING (nao um terceiro nome) · mapLalamoveStatus: desconhecido devolve null em vez de  · decideTransition: evento atrasado nao reabre pedido entregue · decideTransition: cancelado nao volta para em transito … |
 | `supabase/functions/_shared/messaging/inbound-event.test.ts` | 10 | M4: responder 1 e coleta confirmada · M4: responder 2 e problema · M2: responder 1 e confirmacao de que esta a caminho · M10: 1 e transito, 2 e problema no veiculo … |
 | `supabase/functions/_shared/messaging/registry.test.ts` | 10 | etapa 88: tabela ausente devolve o catalogo do codigo · etapa 88: tabela vazia tambem cai no catalogo do codigo · etapa 88: rota do banco e lida e canal desconhecido e descartado · etapa 145: rota desligada continua vindo do banco com is_enabled falso … |
 | `supabase/functions/lalamove-token-refresh/integration-watchdog.test.ts` | 10 | webhook silencioso ha mais de 6 h · webhook recente nao alarma · nunca recebeu webhook conta como silencioso · data invalida nao vira silencio falso-negativo … |
+| `supabase/functions/lalamove-uapi/import-status.test.ts` | 10 | [bulk-import] pedido novo (sem status) aceita o status mapeado da UAPI · [bulk-import] PICKED_UP não regride para ON_GOING vindo da UAPI · [bulk-import] DELIVERING não regride para ASSIGNING_DRIVER · [bulk-import] COMPLETED é terminal: não é sobrescrito … |
 | `supabase/functions/lalamove-webhook/editSummary.test.ts` | 10 | etapa 107: endereco alterado aparece no resumo e vira patch · etapa 107: contato alterado (nome e telefone) vira um item so · etapa 107: sem mudanca real nao gera resumo nem patch · etapa 107: parada nova e parada removida aparecem no resumo … |
 | `scripts/db-audit/check-screen-permission-db-guards.test.mjs` | 9 | cruza permissao e papel da tela com a trava no banco e marca TRAVADA / SEM TRAVA · ignora papel ARIA, papel de mensagem e permissao que so aparece em teste da tela · declara o vocabulario de papeis lido do enum app_role · resume a contagem e lista a trava do banco que a tela ainda nao usa … |
 | `src/components/dashboard/__tests__/BatchActionsToolbar.resumo.test.tsx` | 9 | UX-139 — resumo do lote antes de abrir as conversas · mostra quantos abrem e quantos ficam sem contato, e nada abre antes de confirmar · so abre as conversas depois de confirmar · cancelar nao abre nenhuma conversa … |
@@ -3141,7 +3145,6 @@ _nenhum item encontrado_
 | `src/hooks/useLalamoveUapi.test.ts` | 9 | extractOrderPage · lê data.order_base_info com valor, data e endereços reais · usa order_datetime_hts quando falta order_time e ignora item sem uuid · devolve o cursor opaco last_id, não o uuid do último item … |
 | `src/hooks/__tests__/healthChecks.probesCache.test.ts` | 9 | FE-093 - sonda de API externa com memoria · duas rodadas dentro de 5 min gastam uma unica chamada · passados 5 min a sonda e refeita · resultado ruim vale so 1 min, para a recuperacao aparecer no ciclo seguinte … |
 | `src/hooks/__tests__/useActiveAlerts.test.ts` | 9 | useActiveAlerts · deve buscar alertas ativos corretamente · deve mapear null order_id/driver_id para undefined · deve lidar com is_read null defaulting para false … |
-| `src/hooks/__tests__/useDeliveryMetrics.test.ts` | 9 | useDeliveryMetrics · deve calcular métricas de entrega corretamente · deve retornar zeros sem dados · deve propagar erro do supabase … |
 | `src/hooks/__tests__/useErrorLogs.test.ts` | 9 | etapa 250 — saneamento do termo de busca · virgula nao cria uma condicao extra · parenteses de mensagem de erro nao fecham o grupo · mantem termo comum intacto … |
 | `src/hooks/__tests__/useGeo.contract.test.ts` | 9 | etapa 33 — hooks do contrato do geo-gateway · useGeocode devolve GeoAddress[] cru com o lugar tipado · useGeocode 404 vira lista vazia e não dispara abaixo de 3 caracteres · useRoute envia origin/destination/waypoints como objetos … |
 | `src/hooks/__tests__/useGeo.test.ts` | 9 | useGeo · geocode converte GeoAddress[] em features no formato v5 (picker e autocomplete) · geocode 404 vira lista vazia (estado vazio da UI, não erro) · directions monta origin/destination/waypoints e preserva perfil explícito … |
@@ -3155,7 +3158,6 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/describe.test.ts` | 9 | todos os contratos registrados sao descritiveis · contrato desconhecido devolve null · a versao descontinuada aparece sinalizada com sunset · o JSON Schema do contrato traz os campos obrigatorios do schema real … |
 | `supabase/functions/escalate-alerts/mensagem.test.ts` | 9 | tituloEscalonado: marca o alerta como escalonado · tituloEscalonado: reentrega nao empilha prefixo · tituloEscalonado: titulo vazio nao gera prefixo solto com sobra · corpoEscalonado: prazo em minutos quando arredonda … |
 | `supabase/functions/job-worker/geo-backfill-orders.test.ts` | 9 | grava coordenada de coleta e entrega e marca provedor/precisão · endereço sem número liga requires_address_review · precisão low liga requires_address_review · lado que já tem coordenada não é recotado nem sobrescrito … |
-| `supabase/functions/lalamove-uapi/import-status.test.ts` | 9 | [bulk-import] pedido novo (sem status) aceita o status mapeado da UAPI · [bulk-import] PICKED_UP não regride para ON_GOING vindo da UAPI · [bulk-import] DELIVERING não regride para ASSIGNING_DRIVER · [bulk-import] COMPLETED é terminal: não é sobrescrito … |
 | `supabase/functions/new-device-alert/client-ip.test.ts` | 9 | x-forwarded-for com um salto devolve o proprio IP · x-forwarded-for com varios saltos devolve o cliente, nao o proxy · espacos em volta do valor sao removidos · cf-connecting-ip e usado quando nao ha x-forwarded-for … |
 | `supabase/functions/route-analyzer/gate.test.ts` | 9 | getCaller reconhece service_role e o sub do usuario · service_role passa sem consultar user_roles · sem JWT e 401 · viewer recebe 403 (nao gasta IA) … |
 | `supabase/functions/send-notification/escalation.test.ts` | 9 | isServiceRoleCaller: token de service_role entra · isServiceRoleCaller: usuario comum autenticado nao entra · isServiceRoleCaller: token ilegivel e header ausente devolvem false · escalacaoAutorizada: service_role pedindo escalacao passa … |
@@ -3177,6 +3179,8 @@ _nenhum item encontrado_
 | `src/hooks/useMetrics.test.ts` | 8 | autoApprovalRate (M-099) · nao fica negativa quando a fila tem mais linhas que motoristas · conta motorista distinto, nao linha da fila · fila vazia = 100% de auto-aprovacao … |
 | `src/hooks/__tests__/healthChecks.ociosidade.test.ts` | 8 | checkRealtime · canal aberto mas caído não conta como saudável · nenhum canal inscrito fica degradado · checkCache … |
 | `src/hooks/__tests__/useApprovalActions.test.tsx` | 8 | etapa 094: decisao da fila de aprovacao · aprovar so afeta a solicitacao ainda pendente · segunda decisao nao sobrescreve: fila ja decidida vira erro tratado · etapa 189: whitelist e blacklist sao reversiveis … |
+| `src/hooks/__tests__/useDashboardStats.test.ts` | 8 | useDashboardStats · deve retornar stats padrão quando supabase retorna zeros · entregas ativas contam todo pedido com motorista · deve calcular onTimeRate corretamente com dados de entrega … |
+| `src/hooks/__tests__/usePredictiveAnalysis.test.ts` | 8 | fetchAnalysisData - motorista parado e desvio (etapa 125) · tolerancia alta no pedido nao marca motorista como parado · delay alto com tolerancia folgada tambem nao marca parado · alerta DRIVER_STOPPED aberto vira motorista parado, com os minutos do alerta … |
 | `src/hooks/__tests__/useSLAMetrics.test.ts` | 8 | useSLAMetrics · etapa 248: conta motoristas distintos, nao linhas de rastreamento · consome a agregacao do banco em vez de baixar as linhas · devolve onTimeRate null quando nenhuma entrega e mensuravel … |
 | `src/lib/deliveryDuration.test.ts` | 8 | deliveryDurationMinutes · mede do horario agendado ate a entrega · devolve null quando falta um dos horarios · descarta horario invertido em vez de transformar em atraso (Math.abs) … |
 | `src/lib/indicadorDeRisco.test.ts` | 8 | A-FE-10: nivel de risco qualitativo · marca BAIXO antes do limiar medio · sobe para ALTO quando passa do limiar alto · limiar medio e inclusivo … |
@@ -3206,14 +3210,12 @@ _nenhum item encontrado_
 | `src/hooks/useSLOMetrics.test.ts` | 7 | latencyBudgetConsumed · saudavel com p95 abaixo do alvo NAO aparece com 0% livre (era o bug) · saudavel com folga real mostra orcamento livre · situacao saudavel deixa orcamento livre … |
 | `src/hooks/__tests__/useAuth.cache.test.tsx` | 7 | useAuth — troca de usuário limpa o cache · SIGNED_OUT limpa o cache mesmo sem clicar em Sair · login de OUTRO usuário não herda o cache do anterior · TOKEN_REFRESHED do mesmo usuário NÃO zera o cache … |
 | `src/hooks/__tests__/useContractVersionUsageMonthly.test.ts` | 7 | aggregateMonthly — consolidação da série mensal de versões · retorna vazio para entrada vazia · soma múltiplos contratos por mês e versão · ordena os meses cronologicamente (ascendente) … |
-| `src/hooks/__tests__/useDashboardStats.test.ts` | 7 | useDashboardStats · deve retornar stats padrão quando supabase retorna zeros · deve calcular onTimeRate corretamente com dados de entrega · deve consultar 7 queries do supabase … |
 | `src/hooks/__tests__/useDocumentTitle.test.ts` | 7 | ux-067 — titulo da aba por rota · combina o titulo da rota com o nome do produto · sem titulo devolve o titulo base, sem barra solta · UX-056: com secao intercala a area entre a tela e o produto … |
 | `src/hooks/__tests__/useMapProviderPolicy.test.ts` | 7 | allowedProvidersFor · libera tudo quando a política é off (fail-open) · restrito a mapbox mantém raster gratuito e tira Google · restrito a google mantém raster gratuito e tira Mapbox … |
 | `src/hooks/__tests__/useMessagingMetrics.test.ts` | 7 | calcularMetricas (etapa 140) · sem dados devolve null, nao zero · % entregue ignora fila e bloqueio e conta tempo ate entregar · ignora entrega acima de 72 h na media … |
 | `src/hooks/__tests__/useOrderMessages.test.tsx` | 7 | useOrderMessages (etapa 131) · assina notification_messages filtrado pelo pedido · chegada de mensagem invalida a consulta do pedido sem esperar o polling · sem pedido ou desabilitado nao abre canal … |
 | `src/hooks/__tests__/useOverlayParam.test.tsx` | 7 | useOverlayParam (UX-149) · le o id da URL · sem o parametro devolve null · abrir define o parametro e preserva os filtros … |
 | `src/hooks/__tests__/usePermissions.test.ts` | 7 | usePermissions · deve carregar roles e permissões do usuário · empurra o prazo do papel temporário para a consulta, e não para o JavaScript · deve retornar false para permissões inexistentes … |
-| `src/hooks/__tests__/usePredictiveAnalysis.test.ts` | 7 | fetchAnalysisData - motorista parado e desvio (etapa 125) · tolerancia alta no pedido nao marca motorista como parado · delay alto com tolerancia folgada tambem nao marca parado · alerta DRIVER_STOPPED aberto vira motorista parado, com os minutos do alerta … |
 | `src/hooks/__tests__/useRiskRules.test.ts` | 7 | useRiskRules · deve buscar e mapear regras de risco · deve retornar lista vazia sem regras · deve propagar erro … |
 | `src/hooks/__tests__/useTransicaoDeRota.test.tsx` | 7 | ux-060 — View Transitions na troca de rota · sem suporte no navegador, navega direto e nao marca a rota como animada · com suporte, abre a transicao, marca o html e so libera a foto depois da rota nova pintada · com reduced-motion escolhido em /preferences, nao usa a API e navega direto … |
 | `src/lib/permissionKey.test.ts` | 7 | permissionKey / parsePermissionKey (A-041) · ida e volta preserva o UUID inteiro · UUID nao e truncado no primeiro hifen (o bug) · separa papel e permissao corretamente para todos os papeis … |
@@ -3291,7 +3293,7 @@ _nenhum item encontrado_
 | `supabase/functions/sms-callback/convert.test.ts` | 6 | DLR entregue do Comtele vira status delivered · DLR entregue do Zenvia (codigo 400) vira status delivered · falha leva codigo de erro em vez de status vazio · status desconhecido e ignorado: webhook responde 2xx e o provedor nao reenvia … |
 | `supabase/functions/telemetry-csp-report/report.test.ts` | 6 | formato legado: extrai diretiva, host bloqueado e caminho · Reporting API: aceita lista e ignora outros tipos de relatório · payload inválido não gera violação nem exceção · documents e blocked sem host são normalizados sem vazar URL completa … |
 | `scripts/lib/service-worker-handlers.test.mjs` | 5 | item 80: SW nao mantem mais handler push nem a fila morta em Cache Storage · item 80: Background Sync acorda as abas abertas para o app drenar o IndexedDB · item 80: sync de outro tag nao acorda a aba · item 80: clique em notificacao local continua funcionando … |
-| … +269 linhas — lista completa em `context.json` | | |
+| … +271 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

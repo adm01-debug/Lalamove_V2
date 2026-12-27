@@ -166,7 +166,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/check-driver-alerts/index.ts",
    "arquivos": 1,
-   "linhas": 439,
+   "linhas": 440,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -200,6 +200,7 @@
     "notify-driver.ts",
     "ops-alert-channel.ts",
     "ops-alerts.ts",
+    "order-status-vocabulary.ts",
     "schemas.ts",
     "telemetry.ts"
    ],
@@ -707,7 +708,7 @@
    "servico": "Fila de jobs",
    "entrada": "supabase/functions/job-worker/index.ts",
    "arquivos": 2,
-   "linhas": 1665,
+   "linhas": 1666,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -749,6 +750,7 @@
     "guardian-freshness.ts",
     "logger.ts",
     "notify-driver.ts",
+    "order-status-vocabulary.ts",
     "phone.ts",
     "registry.ts",
     "request-id.ts",
@@ -767,8 +769,8 @@
    "nome": "lalamove-api",
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
-   "arquivos": 13,
-   "linhas": 3350,
+   "arquivos": 14,
+   "linhas": 3385,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -821,6 +823,7 @@
     "logger.ts",
     "networkGuard.ts",
     "notify-driver.ts",
+    "order-status-vocabulary.ts",
     "orderStatus.ts",
     "phone.ts",
     "queryTelemetry.ts",
@@ -843,7 +846,7 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 23
+   "testes": 24
   },
   {
    "nome": "lalamove-gateway",
@@ -945,7 +948,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-uapi/index.ts",
    "arquivos": 7,
-   "linhas": 1718,
+   "linhas": 1720,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1403,7 +1406,7 @@
    "servico": "Lovable AI (custo por token)",
    "entrada": "supabase/functions/route-analyzer/index.ts",
    "arquivos": 2,
-   "linhas": 370,
+   "linhas": 371,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1432,6 +1435,7 @@
     "cors.ts",
     "describe.ts",
     "httpTimeout.ts",
+    "order-status-vocabulary.ts",
     "schemas.ts",
     "serviceKey.ts",
     "telemetry.ts"
@@ -1443,7 +1447,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "send-manual-message",

@@ -1067,7 +1067,7 @@
    "hooks_exportados": [
     "useAnalyticsData"
    ],
-   "linhas": 173,
+   "linhas": 177,
    "dominio": "hooks",
    "tabelas": [
     "alerts",
@@ -1446,7 +1446,7 @@
    "hooks_exportados": [
     "useDashboardStats"
    ],
-   "linhas": 200,
+   "linhas": 201,
    "dominio": "hooks",
    "tabelas": [
     "alerts",
@@ -1541,7 +1541,7 @@
     "useDeliveryTrends",
     "useDriverDeliveryStats"
    ],
-   "linhas": 340,
+   "linhas": 341,
    "dominio": "hooks",
    "tabelas": [
     "drivers",
@@ -2996,7 +2996,7 @@
    "hooks_exportados": [
     "usePredictiveAnalysis"
    ],
-   "linhas": 257,
+   "linhas": 258,
    "dominio": "hooks",
    "tabelas": [
     "alerts",
@@ -4034,7 +4034,7 @@
    "hooks_exportados": [
     "useDashboardDerived"
    ],
-   "linhas": 155,
+   "linhas": 156,
    "dominio": "pages/dashboard",
    "tabelas": [],
    "rpcs": [],

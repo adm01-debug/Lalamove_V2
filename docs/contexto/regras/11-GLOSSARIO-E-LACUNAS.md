@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0960a40d0d` · branch `main` · 2026-12-27 04:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c512969714` · branch `main` · 2026-12-27 12:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -239,10 +239,12 @@
 | `NetworkGuardReason` (TS) | OK \| COUNTRY_BLOCKED \| IP_NOT_WHITELISTED \| IP_BLOCKED \| WHITELIST_DISABLED |  | `supabase/functions/_shared/networkGuard.ts` |
 | `IP_HEADERS` (TS) | 'cf-connecting-ip', 'x-vercel-forwarded-for', 'x-real-ip', 'x-forwarded-for', |  | `supabase/functions/_shared/networkGuard.ts` |
 | `COUNTRY_HEADERS` (TS) | 'cf-ipcountry', 'x-vercel-ip-country' |  | `supabase/functions/_shared/networkGuard.ts` |
-| `STATUS_WAITING_DRIVER` (TS) | 'PENDING', 'QUOTED' |  | `supabase/functions/_shared/order-status-vocabulary.ts` |
-| `STATUS_GOING_TO_PICKUP` (TS) | 'MATCHED', 'ASSIGNING_DRIVER', 'ON_GOING' |  | `supabase/functions/_shared/order-status-vocabulary.ts` |
+| `STATUS_WAITING_DRIVER` (TS) | 'PENDING', 'QUOTED', 'ASSIGNING_DRIVER' |  | `supabase/functions/_shared/order-status-vocabulary.ts` |
+| `STATUS_GOING_TO_PICKUP` (TS) | 'MATCHED', 'ON_GOING' |  | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | `STATUS_PICKED_UP` (TS) | 'PICKED_UP', 'DELIVERING' |  | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | `STATUS_FINISHED` (TS) | 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED' |  | `supabase/functions/_shared/order-status-vocabulary.ts` |
+| `STATUS_CLOSED_ANY_SPELLING` (TS) | ...STATUS_FINISHED, 'CANCELED', 'DELIVERED', |  | `supabase/functions/_shared/order-status-vocabulary.ts` |
+| `STATUS_IN_PROGRESS` (TS) | ...STATUS_GOING_TO_PICKUP, ...STATUS_PICKED_UP |  | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | `STATUS_LIVE` (TS) | ...STATUS_WAITING_DRIVER, ...STATUS_GOING_TO_PICKUP, ...STATUS_PICKED_UP, |  | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | `GEO_PICKUP_STATUSES` (TS) | ...STATUS_WAITING_DRIVER, ...STATUS_GOING_TO_PICKUP |  | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | `GEO_DELIVERY_STATUSES` (TS) | ...STATUS_PICKED_UP, ...STATUS_GOING_TO_PICKUP |  | `supabase/functions/_shared/order-status-vocabulary.ts` |

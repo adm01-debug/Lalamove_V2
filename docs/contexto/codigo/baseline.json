@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "0960a40d0dbc1b81a29778c8bf5ec0660894698a",
+  "commit": "c512969714ef38e063f5bcf3cdfdde02de4248c7",
   "branch": "main",
-  "data_commit": "2026-12-27T01:35:10-03:00",
+  "data_commit": "2026-12-27T09:30:47-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "c512969",
+    "data": "2026-12-27",
+    "assunto": "fix(pedidos): unifica as listas de status e destrava eventos da Lalamove (#1797)"
+   },
+   {
+    "sha": "810d20a",
+    "data": "2026-12-27",
+    "assunto": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1813)"
+   },
+   {
+    "sha": "d26a06c",
+    "data": "2026-12-27",
+    "assunto": "chore: atualiza o grafo do Graphify [auto] (#1814)"
+   },
    {
     "sha": "0960a40",
     "data": "2026-12-27",
@@ -116,36 +131,21 @@
     "sha": "5ac8c09",
     "data": "2026-12-26",
     "assunto": "fix(a11y): previa do pedido acessivel por teclado (#1779)"
-   },
-   {
-    "sha": "cb27fd3",
-    "data": "2026-12-26",
-    "assunto": "fix(a11y): campo do codigo MFA ganha nome acessivel (#1778)"
-   },
-   {
-    "sha": "2db6fc3",
-    "data": "2026-12-26",
-    "assunto": "fix(a11y): Esc no autocomplete fecha a lista, nao o pedido inteiro (#1777)"
-   },
-   {
-    "sha": "b479941",
-    "data": "2026-12-26",
-    "assunto": "fix(a11y): atalho que aprova motorista so vale com foco na fila (#1776)"
    }
   ],
-  "arquivos_mudados_7d": 461,
+  "arquivos_mudados_7d": 471,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 222
+    "mudancas": 229
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 190
+    "mudancas": 189
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 169
+    "mudancas": 166
    },
    {
     "pasta": "src/components/layout",
@@ -157,15 +157,15 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 96
+    "mudancas": 94
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 91
+    "mudancas": 94
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 57
+    "mudancas": 60
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 151
+    "mudancas": 148
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "src/components/layout/AppLayout.tsx",
@@ -254,7 +254,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
+    "arquivo": "performance-budget.json",
     "mudancas": 10
    },
    {
@@ -262,11 +262,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "performance-budget.json",
+    "arquivo": "src/components/layout/MobileSidebar.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/layout/MobileSidebar.tsx",
+    "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
     "mudancas": 9
    },
    {
@@ -286,22 +286,22 @@
     "mudancas": 8
    },
    {
+    "arquivo": "supabase/functions/job-worker/index.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 7
    },
    {
     "arquivo": "src/contracts/schemas.generated.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/useAlertConfigurations.ts",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 275
+    "commits": 274
    },
    {
     "autor": "dependabot[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 7
+    "commits": 8
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 2387,
-  "arquivos_codigo": 1639,
-  "linhas_codigo": 240690,
+  "arquivos_total": 2390,
+  "arquivos_codigo": 1642,
+  "linhas_codigo": 240998,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -328,7 +328,7 @@
   "tabelas": 106,
   "migrations": 369,
   "cron_jobs": 39,
-  "testes": 674,
+  "testes": 676,
   "workflows": 11,
   "scripts": 134,
   "docs_md": 192
@@ -572,7 +572,7 @@
   },
   "src/hooks": {
    "arquivos": 236,
-   "linhas": 30881
+   "linhas": 30969
   },
   "src/i18n": {
    "arquivos": 2,
@@ -592,7 +592,7 @@
   },
   "src/pages": {
    "arquivos": 189,
-   "linhas": 33781
+   "linhas": 33802
   },
   "src/routes": {
    "arquivos": 8,
@@ -615,8 +615,8 @@
    "linhas": 816
   },
   "supabase/functions": {
-   "arquivos": 365,
-   "linhas": 61958
+   "arquivos": 368,
+   "linhas": 62157
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -634,7 +634,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 2414
+   "linhas": 2410
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",
@@ -642,7 +642,7 @@
   },
   {
    "arquivo": "supabase/functions/job-worker/index.ts",
-   "linhas": 1451
+   "linhas": 1452
   },
   {
    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
@@ -734,7 +734,7 @@
   }
  ],
  "qualidade": {
-  "any": 160,
+  "any": 161,
   "console_log": 472,
   "ts_ignore": 0,
   "eslint_disable": 1,

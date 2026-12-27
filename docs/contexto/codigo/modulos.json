@@ -1969,9 +1969,9 @@
   },
   {
    "modulo": "functions",
-   "arquivos": 183,
-   "testes": 182,
-   "linhas": 38108,
+   "arquivos": 184,
+   "testes": 184,
+   "linhas": 38179,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2268,8 +2268,10 @@
     ]
    },
    "importado_por_outros_modulos": [
+    "hooks",
     "lib",
-    "pages/alert-configurations"
+    "pages/alert-configurations",
+    "pages/dashboard"
    ],
    "depende_de_modulos": [],
    "pacotes_externos": [
@@ -2282,7 +2284,7 @@
    "modulo": "hooks",
    "arquivos": 131,
    "testes": 14,
-   "linhas": 19228,
+   "linhas": 19235,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -3172,6 +3174,7 @@
     "components/map",
     "components/notifications",
     "components/ui",
+    "functions",
     "hooks/advancedReports",
     "hooks/mapbox",
     "integrations/supabase",
@@ -4386,7 +4389,7 @@
    "modulo": "pages/dashboard",
    "arquivos": 3,
    "testes": 2,
-   "linhas": 279,
+   "linhas": 280,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -4498,6 +4501,7 @@
     "components/alerts",
     "components/dashboard",
     "components/ui",
+    "functions",
     "hooks",
     "lib",
     "types"

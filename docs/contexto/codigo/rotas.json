@@ -252,7 +252,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 169
+   "arquivos_puxados": 170
   },
   {
    "caminho": "/*",
@@ -489,7 +489,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 38
   },
   {
    "caminho": "/approvals",
@@ -866,7 +866,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 34
   },
   {
    "caminho": "/drivers",
@@ -4456,7 +4456,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 649
+   "arquivos_puxados": 650
   }
  ],
  "menu": [

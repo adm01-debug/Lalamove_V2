@@ -2019,7 +2019,8 @@
    "src/integrations/supabase/client.ts",
    "src/lib/deliveryDuration.ts",
    "src/lib/localDay.ts",
-   "src/types/index.ts"
+   "src/types/index.ts",
+   "supabase/functions/_shared/order-status-vocabulary.ts"
   ],
   "src/hooks/useApprovalActions.ts": [
    "src/hooks/useGlobalUndo.tsx",
@@ -2088,7 +2089,8 @@
    "src/integrations/supabase/client.ts",
    "src/lib/onTimeRate.ts",
    "src/lib/queryKeys.ts",
-   "src/types/index.ts"
+   "src/types/index.ts",
+   "supabase/functions/_shared/order-status-vocabulary.ts"
   ],
   "src/hooks/useDataRefresh.ts": [
    "src/lib/edge-error.ts"
@@ -2100,7 +2102,8 @@
   "src/hooks/useDeliveryMetrics.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/deliveryDuration.ts",
-   "src/types/index.ts"
+   "src/types/index.ts",
+   "supabase/functions/_shared/order-status-vocabulary.ts"
   ],
   "src/hooks/useDeviceDetection.ts": [
    "src/hooks/useAuth.tsx",
@@ -2294,7 +2297,8 @@
    "src/integrations/supabase/client.ts",
    "src/lib/indicadorDeRisco.ts",
    "src/lib/onTimeRate.ts",
-   "src/utils/logger.ts"
+   "src/utils/logger.ts",
+   "supabase/functions/_shared/order-status-vocabulary.ts"
   ],
   "src/hooks/usePrefetch.ts": [
    "src/hooks/useActiveAlerts.ts",
@@ -3609,7 +3613,8 @@
    "src/hooks/useRecentOrders.ts",
    "src/lib/riskLevel.ts",
    "src/pages/dashboard/constants.ts",
-   "src/types/index.ts"
+   "src/types/index.ts",
+   "supabase/functions/_shared/order-status-vocabulary.ts"
   ],
   "src/pages/drivers/DriverCard.tsx": [
    "src/components/dashboard/RiskScoreGauge.tsx",
@@ -4311,6 +4316,9 @@
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts"
   ],
+  "supabase/functions/_shared/messaging/auto-notices.ts": [
+   "supabase/functions/_shared/order-status-vocabulary.ts"
+  ],
   "supabase/functions/_shared/messaging/colaboradores-dp.ts": [
    "supabase/functions/_shared/phone.ts"
   ],
@@ -4326,7 +4334,8 @@
   ],
   "supabase/functions/_shared/messaging/inbound-actions.ts": [
    "supabase/functions/_shared/messaging/inbound-event.ts",
-   "supabase/functions/_shared/messaging/inbound.ts"
+   "supabase/functions/_shared/messaging/inbound.ts",
+   "supabase/functions/_shared/order-status-vocabulary.ts"
   ],
   "supabase/functions/_shared/messaging/inbound-event.ts": [
    "supabase/functions/_shared/messaging/inbound.ts"
@@ -4420,6 +4429,7 @@
    "supabase/functions/_shared/messaging/notify-driver.ts",
    "supabase/functions/_shared/messaging/ops-alert-channel.ts",
    "supabase/functions/_shared/messaging/ops-alerts.ts",
+   "supabase/functions/_shared/order-status-vocabulary.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts"
   ],
@@ -4577,6 +4587,7 @@
    "supabase/functions/_shared/guardian-freshness.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/messaging/notify-driver.ts",
+   "supabase/functions/_shared/order-status-vocabulary.ts",
    "supabase/functions/_shared/phone.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/schemas.ts",
@@ -4609,6 +4620,7 @@
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/messaging/notify-driver.ts",
    "supabase/functions/_shared/networkGuard.ts",
+   "supabase/functions/_shared/order-status-vocabulary.ts",
    "supabase/functions/_shared/orderStatus.ts",
    "supabase/functions/_shared/phone.ts",
    "supabase/functions/_shared/queryTelemetry.ts",
@@ -4629,6 +4641,7 @@
    "supabase/functions/lalamove-api/geocode-fallback.ts",
    "supabase/functions/lalamove-api/proofsSync.ts",
    "supabase/functions/lalamove-api/signature.ts",
+   "supabase/functions/lalamove-api/statusImportacao.ts",
    "supabase/functions/lalamove-webhook/notificationQueue.ts"
   ],
   "supabase/functions/lalamove-api/proofsSync.ts": [
@@ -4636,6 +4649,9 @@
   ],
   "supabase/functions/lalamove-api/signature.ts": [
    "supabase/functions/_shared/lalamove/signature.ts"
+  ],
+  "supabase/functions/lalamove-api/statusImportacao.ts": [
+   "supabase/functions/_shared/orderStatus.ts"
   ],
   "supabase/functions/lalamove-gateway/index.ts": [
    "supabase/functions/_shared/contract.ts",
@@ -4806,6 +4822,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/describe.ts",
    "supabase/functions/_shared/httpTimeout.ts",
+   "supabase/functions/_shared/order-status-vocabulary.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/route-analyzer/gate.ts"

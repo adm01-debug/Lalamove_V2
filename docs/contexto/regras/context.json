@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0960a40d0dbc1b81a29778c8bf5ec0660894698a",
+  "sha": "c512969714ef38e063f5bcf3cdfdde02de4248c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-27 04:39 UTC",
-  "files_total": 2355,
-  "code_files": 2042,
-  "code_lines": 287431
+  "generated_at": "2026-12-27 12:32 UTC",
+  "files_total": 2358,
+  "code_files": 2045,
+  "code_lines": 287739
  },
  "version": "1.3.2",
- "facts_hash": "0e88ae2a433530a3",
+ "facts_hash": "d9cd15e81068b318",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -226,7 +226,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 952,
+   ".ts": 955,
    ".tsx": 531,
    ".sql": 401,
    ".mjs": 148,
@@ -28420,7 +28420,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "",
@@ -28511,7 +28511,7 @@
      "classificar_motorista_da_fila",
      "upsert_runtime_error"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -28523,7 +28523,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "",
@@ -32755,7 +32755,7 @@
   {
    "module": "src/hooks",
    "files": 236,
-   "lines": 30881,
+   "lines": 30969,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -32882,7 +32882,8 @@
     "src/routes",
     "src/services",
     "src/types",
-    "src/utils"
+    "src/utils",
+    "supabase/functions"
    ],
    "file_list": [
     "src/hooks/ExperimentsProvider.tsx",
@@ -33228,7 +33229,7 @@
   {
    "module": "src/pages",
    "files": 189,
-   "lines": 33781,
+   "lines": 33802,
    "tables": [],
    "exports": [
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
@@ -33577,8 +33578,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 365,
-   "lines": 61958,
+   "files": 368,
+   "lines": 62157,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -33664,7 +33665,7 @@
     "links-canonicos.ts: APP_URL_PADRAO, baseUrlDoApp, linkCanonicoDoPedido, linkCanonicoDoMotorista, linkCanonicoDoItem, linkCanonicoDoAlerta",
     "logger.ts: comRequestId, requestIdAtual, logger",
     "networkGuard.ts: NetworkGuardReason, NetworkAccess, NetworkGuardClient, IP_HEADERS, COUNTRY_HEADERS, clientIp",
-    "order-status-vocabulary.ts: STATUS_WAITING_DRIVER, STATUS_GOING_TO_PICKUP, STATUS_PICKED_UP, STATUS_FINISHED, STATUS_LIVE, GEO_PICKUP_STATUSES",
+    "order-status-vocabulary.ts: STATUS_WAITING_DRIVER, STATUS_GOING_TO_PICKUP, STATUS_PICKED_UP, STATUS_FINISHED, STATUS_CLOSED_ANY_SPELLING, STATUS_IN_PROGRESS",
     "orderStatus.ts: RANK, TERMINAL, LALAMOVE_TO_INTERNAL, mapLalamoveStatus, TransitionDecision, decideTransition",
     "pedidoCorrida.ts: PedidoCorrida, lerPedidoCorrida",
     "phone.ts: isWhatsAppGroupJid, normalizeGroupJid, normalizePhone, maskPhone, resolveGeoRecipient",
@@ -34415,6 +34416,7 @@
      "supabase/functions/job-worker/index.ts",
      "supabase/functions/lalamove-api/driverPosition.ts",
      "supabase/functions/lalamove-api/index.ts",
+     "supabase/functions/lalamove-api/statusImportacao.ts",
      "supabase/functions/lalamove-uapi/index.ts",
      "supabase/functions/lalamove-webhook/index.ts",
      "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
@@ -35318,7 +35320,6 @@
     "internal_order_id",
     "lalamove_id",
     "lalamove_order_id",
-    "lalamove_status",
     "metadata",
     "pickup_address",
     "pickup_contact_name",
@@ -38511,12 +38512,12 @@
    {
     "file": "supabase/functions/_shared/order-status-vocabulary.ts",
     "name": "STATUS_WAITING_DRIVER",
-    "values": "'PENDING', 'QUOTED'"
+    "values": "'PENDING', 'QUOTED', 'ASSIGNING_DRIVER'"
    },
    {
     "file": "supabase/functions/_shared/order-status-vocabulary.ts",
     "name": "STATUS_GOING_TO_PICKUP",
-    "values": "'MATCHED', 'ASSIGNING_DRIVER', 'ON_GOING'"
+    "values": "'MATCHED', 'ON_GOING'"
    },
    {
     "file": "supabase/functions/_shared/order-status-vocabulary.ts",
@@ -38527,6 +38528,16 @@
     "file": "supabase/functions/_shared/order-status-vocabulary.ts",
     "name": "STATUS_FINISHED",
     "values": "'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'"
+   },
+   {
+    "file": "supabase/functions/_shared/order-status-vocabulary.ts",
+    "name": "STATUS_CLOSED_ANY_SPELLING",
+    "values": "...STATUS_FINISHED, 'CANCELED', 'DELIVERED',"
+   },
+   {
+    "file": "supabase/functions/_shared/order-status-vocabulary.ts",
+    "name": "STATUS_IN_PROGRESS",
+    "values": "...STATUS_GOING_TO_PICKUP, ...STATUS_PICKED_UP"
    },
    {
     "file": "supabase/functions/_shared/order-status-vocabulary.ts",
@@ -50947,12 +50958,6 @@
    {
     "file": "src/hooks/useDashboardStats.ts",
     "field": "status",
-    "value": "ON_GOING",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/useDashboardStats.ts",
-    "field": "status",
     "value": "COMPLETED",
     "kind": "filtra"
    },
@@ -51404,12 +51409,6 @@
     "file": "src/hooks/usePredictiveAnalysis.ts",
     "field": "status",
     "value": "PENDING",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/usePredictiveAnalysis.ts",
-    "field": "status",
-    "value": "ON_GOING",
     "kind": "filtra"
    },
    {
@@ -53975,12 +53974,6 @@
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/lalamove-api/index.ts",
-    "field": "status",
-    "value": "ASSIGNING_DRIVER",
-    "kind": "filtra"
-   },
-   {
     "file": "supabase/functions/lalamove-api/proofsSync.ts",
     "field": "status",
     "value": "string",
@@ -54105,12 +54098,6 @@
     "field": "role",
     "value": "user",
     "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/route-analyzer/index.ts",
-    "field": "status",
-    "value": "ON_GOING",
-    "kind": "filtra"
    },
    {
     "file": "supabase/functions/send-notification/escalation.ts",
@@ -61000,6 +60987,14 @@
    },
    {
     "file": "src/hooks/useAnalyticsData.test.ts",
+    "name": "useAnalyticsData — recorte por status"
+   },
+   {
+    "file": "src/hooks/useAnalyticsData.test.ts",
+    "name": "conta em andamento e pendentes pelo vocabulario unico"
+   },
+   {
+    "file": "src/hooks/useAnalyticsData.test.ts",
     "name": "analyticsChange (A-059)"
    },
    {
@@ -62064,6 +62059,10 @@
    },
    {
     "file": "src/hooks/__tests__/useDashboardStats.test.ts",
+    "name": "entregas ativas contam todo pedido com motorista"
+   },
+   {
+    "file": "src/hooks/__tests__/useDashboardStats.test.ts",
     "name": "deve calcular onTimeRate corretamente com dados de entrega"
    },
    {
@@ -62089,6 +62088,10 @@
    {
     "file": "src/hooks/__tests__/useDeliveryMetrics.test.ts",
     "name": "deve calcular métricas de entrega corretamente"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeliveryMetrics.test.ts",
+    "name": "conta como pendente tambem QUOTED, ASSIGNING_DRIVER e DELIVERING"
    },
    {
     "file": "src/hooks/__tests__/useDeliveryMetrics.test.ts",
@@ -63029,6 +63032,10 @@
    {
     "file": "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
     "name": "alerta ROUTE_DEVIATION aberto vira desvio com a distancia do alerta"
+   },
+   {
+    "file": "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
+    "name": "analisa todo pedido com motorista, inclusive DELIVERING"
    },
    {
     "file": "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
@@ -67091,6 +67098,14 @@
     "name": "nao conta ninguem quando todos estao abaixo do corte"
    },
    {
+    "file": "src/pages/dashboard/__tests__/useDashboardDerived.test.ts",
+    "name": "useDashboardDerived — pedidos perto do SLA"
+   },
+   {
+    "file": "src/pages/dashboard/__tests__/useDashboardDerived.test.ts",
+    "name": "conta todo pedido com motorista e ignora quem ainda nao tem"
+   },
+   {
     "file": "src/pages/drivers/__tests__/DriverEditDialog.test.tsx",
     "name": "DriverEditDialog"
    },
@@ -68727,6 +68742,22 @@
     "name": "decideTransition: mesmo status e status fora do enum nao aplicam"
    },
    {
+    "file": "supabase/functions/_shared/orderStatus.test.ts",
+    "name": "decideTransition: pedido em ASSIGNING_DRIVER/MATCHED aceita o ON_GOING da Lalamove"
+   },
+   {
+    "file": "supabase/functions/_shared/orderStatus.test.ts",
+    "name": "decideTransition: DELIVERING gravado nao regride para ON_GOING e conclui"
+   },
+   {
+    "file": "supabase/functions/_shared/orderStatus.test.ts",
+    "name": "decideTransition: status atual fora do enum nao aplica"
+   },
+   {
+    "file": "supabase/functions/_shared/orderStatus.test.ts",
+    "name": "decideTransition: nenhum status do vocabulario e desconhecido como atual"
+   },
+   {
     "file": "supabase/functions/_shared/phone.test.ts",
     "name": "normaliza celular com máscara"
    },
@@ -69368,6 +69399,10 @@
    },
    {
     "file": "supabase/functions/_shared/messaging/auto-notices.test.ts",
+    "name": "M2: aceite leva MATCHED a ON_GOING e a cobranca e o alerta continuam saindo"
+   },
+   {
+    "file": "supabase/functions/_shared/messaging/auto-notices.test.ts",
     "name": "M2: prazo vem da rota e a janela vai de now-6h a now-prazo"
    },
    {
@@ -69537,6 +69572,10 @@
    {
     "file": "supabase/functions/_shared/messaging/inbound-actions.test.ts",
     "name": "etapa 112: pedido cancelado tambem fecha a correlacao"
+   },
+   {
+    "file": "supabase/functions/_shared/messaging/inbound-actions.test.ts",
+    "name": "etapa 112: pedido rejeitado ou expirado tambem fecha a correlacao"
    },
    {
     "file": "supabase/functions/_shared/messaging/inbound-actions.test.ts",
@@ -72419,6 +72458,22 @@
     "name": "o contrato da acao order aceita scheduleAt"
    },
    {
+    "file": "supabase/functions/lalamove-api/status-importacao.test.ts",
+    "name": "importacao: avanco e pedido novo gravam o status traduzido"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/status-importacao.test.ts",
+    "name": "importacao: regressao, pedido encerrado e status desconhecido nao gravam"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/status-importacao.test.ts",
+    "name": "importacao: falha ao ler o status atual nao grava status"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/status-importacao.test.ts",
+    "name": "importacao: o upsert usa o guarda"
+   },
+   {
     "file": "supabase/functions/lalamove-api/sync-404-encerra.test.ts",
     "name": "404 do provedor vem marcado como not_found, nao como erro generico"
    },
@@ -72777,6 +72832,10 @@
    {
     "file": "supabase/functions/lalamove-uapi/import-status.test.ts",
     "name": "[bulk-import] CANCELLED gravado no banco é terminal"
+   },
+   {
+    "file": "supabase/functions/lalamove-uapi/import-status.test.ts",
+    "name": "[bulk-import] MATCHED e QUOTED avançam para ON_GOING"
    },
    {
     "file": "supabase/functions/lalamove-uapi/session-health.test.ts",
@@ -73541,6 +73600,10 @@
    {
     "file": "supabase/functions/route-analyzer/gate.test.ts",
     "name": "limite de ${AI_REQUESTS_PER_MINUTE}/min por usuario, renovando a cada minuto"
+   },
+   {
+    "file": "supabase/functions/route-analyzer/status-ativos.test.ts",
+    "name": "analise de rotas inclui todo pedido com motorista"
    },
    {
     "file": "supabase/functions/send-notification/escalation.test.ts",
@@ -84250,10 +84313,7 @@
       "compara:src/components/orders/orderDetail/GuardianIntelligenceSection.tsx",
       "compara:src/pages/orders/OrderCard.tsx",
       "escreve:supabase/functions/_shared/contract.fixtures.ts",
-      "escreve:supabase/functions/lalamove-api/index.ts",
-      "filtra:src/hooks/useDashboardStats.ts",
-      "filtra:src/hooks/usePredictiveAnalysis.ts",
-      "filtra:supabase/functions/route-analyzer/index.ts"
+      "escreve:supabase/functions/lalamove-api/index.ts"
      ],
      "PICKED_UP": [
       "compara:src/components/dashboard/ordersTable/config.ts",
@@ -84528,8 +84588,7 @@
      "ASSIGNING_DRIVER": [
       "compara:src/lib/lalamoveOrderEdit.ts",
       "escreve:supabase/functions/lalamove-api/index.ts",
-      "escreve:supabase/functions/lalamove-webhook/index.ts",
-      "filtra:supabase/functions/lalamove-api/index.ts"
+      "escreve:supabase/functions/lalamove-webhook/index.ts"
      ],
      "stale": [
       "compara:src/pages/CacheMonitoringPage.tsx"
@@ -109484,9 +109543,11 @@
   },
   "src/hooks/useAnalyticsData.test.ts": {
    "path": "src/hooks/useAnalyticsData.test.ts",
-   "lines": 59,
+   "lines": 99,
    "is_test": true,
    "tests": [
+    "useAnalyticsData — recorte por status",
+    "conta em andamento e pendentes pelo vocabulario unico",
     "analyticsChange (A-059)",
     "nao devolve variacao inventada: sem base de comparacao = null",
     "pedidos subindo 25%",
@@ -109504,7 +109565,7 @@
   },
   "src/hooks/useAnalyticsData.ts": {
    "path": "src/hooks/useAnalyticsData.ts",
-   "lines": 173,
+   "lines": 177,
    "exports": [
     "interface AnalyticsData",
     "function calcChangePercent",
@@ -110214,7 +110275,7 @@
   },
   "src/hooks/useDashboardStats.ts": {
    "path": "src/hooks/useDashboardStats.ts",
-   "lines": 200,
+   "lines": 201,
    "exports": [
     "type DailyOrdersPoint",
     "type DashboardStatsResult",
@@ -110292,11 +110353,6 @@
      "field": "status",
      "value": "COMPLETED",
      "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "ON_GOING",
-     "kind": "filtra"
     },
     {
      "field": "status",
@@ -110392,7 +110448,7 @@
   },
   "src/hooks/useDeliveryMetrics.ts": {
    "path": "src/hooks/useDeliveryMetrics.ts",
-   "lines": 340,
+   "lines": 341,
    "exports": [
     "interface DeliveryMetrics",
     "interface DriverDeliveryStats",
@@ -113087,7 +113143,7 @@
   },
   "src/hooks/usePredictiveAnalysis.ts": {
    "path": "src/hooks/usePredictiveAnalysis.ts",
-   "lines": 257,
+   "lines": 258,
    "exports": [
     "interface PredictiveAlert",
     "function usePredictiveAnalysis"
@@ -113211,11 +113267,6 @@
     {
      "field": "status",
      "value": "PENDING",
-     "kind": "filtra"
-    },
-    {
-     "field": "status",
-     "value": "ON_GOING",
      "kind": "filtra"
     },
     {
@@ -115268,7 +115319,7 @@
   },
   "src/hooks/__tests__/useDashboardStats.test.ts": {
    "path": "src/hooks/__tests__/useDashboardStats.test.ts",
-   "lines": 244,
+   "lines": 259,
    "is_test": true,
    "rule_comments": [
     "With no deliveries the dashboard must report real zeros, not fabricated defaults.",
@@ -115283,6 +115334,7 @@
    "tests": [
     "useDashboardStats",
     "deve retornar stats padrão quando supabase retorna zeros",
+    "entregas ativas contam todo pedido com motorista",
     "deve calcular onTimeRate corretamente com dados de entrega",
     "deve consultar 7 queries do supabase",
     "uma query rejeitada não derruba os outros KPIs",
@@ -115292,11 +115344,12 @@
   },
   "src/hooks/__tests__/useDeliveryMetrics.test.ts": {
    "path": "src/hooks/__tests__/useDeliveryMetrics.test.ts",
-   "lines": 212,
+   "lines": 232,
    "is_test": true,
    "tests": [
     "useDeliveryMetrics",
     "deve calcular métricas de entrega corretamente",
+    "conta como pendente tambem QUOTED, ASSIGNING_DRIVER e DELIVERING",
     "deve retornar zeros sem dados",
     "deve propagar erro do supabase",
     "deve simular 500 pedidos de stress test",
@@ -115781,7 +115834,7 @@
   },
   "src/hooks/__tests__/usePredictiveAnalysis.test.ts": {
    "path": "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
-   "lines": 85,
+   "lines": 91,
    "is_test": true,
    "tests": [
     "fetchAnalysisData - motorista parado e desvio (etapa 125)",
@@ -115789,6 +115842,7 @@
     "delay alto com tolerancia folgada tambem nao marca parado",
     "alerta DRIVER_STOPPED aberto vira motorista parado, com os minutos do alerta",
     "alerta ROUTE_DEVIATION aberto vira desvio com a distancia do alerta",
+    "analisa todo pedido com motorista, inclusive DELIVERING",
     "consulta so alertas de parada e desvio, e so os nao dispensados",
     "alerta sem pedido correspondente na lista nao quebra"
    ]
@@ -121210,7 +121264,7 @@
   },
   "src/pages/dashboard/useDashboardDerived.ts": {
    "path": "src/pages/dashboard/useDashboardDerived.ts",
-   "lines": 155,
+   "lines": 156,
    "exports": [
     "type DashboardDerivedInput",
     "function useDashboardDerived"
@@ -121261,12 +121315,14 @@
   },
   "src/pages/dashboard/__tests__/useDashboardDerived.test.ts": {
    "path": "src/pages/dashboard/__tests__/useDashboardDerived.test.ts",
-   "lines": 35,
+   "lines": 55,
    "is_test": true,
    "tests": [
     "useDashboardDerived — motoristas de alto risco",
     "conta HIGH e CRITICAL na escala 0-10",
-    "nao conta ninguem quando todos estao abaixo do corte"
+    "nao conta ninguem quando todos estao abaixo do corte",
+    "useDashboardDerived — pedidos perto do SLA",
+    "conta todo pedido com motorista e ignora quem ainda nao tem"
    ]
   },
   "src/pages/drivers/DriverCard.tsx": {
@@ -124929,12 +124985,14 @@
   },
   "supabase/functions/_shared/order-status-vocabulary.ts": {
    "path": "supabase/functions/_shared/order-status-vocabulary.ts",
-   "lines": 38,
+   "lines": 48,
    "exports": [
     "const STATUS_WAITING_DRIVER",
     "const STATUS_GOING_TO_PICKUP",
     "const STATUS_PICKED_UP",
     "const STATUS_FINISHED",
+    "const STATUS_CLOSED_ANY_SPELLING",
+    "const STATUS_IN_PROGRESS",
     "const STATUS_LIVE",
     "const GEO_PICKUP_STATUSES",
     "const GEO_DELIVERY_STATUSES"
@@ -124942,11 +125000,11 @@
    "enums": [
     {
      "name": "STATUS_WAITING_DRIVER",
-     "values": "'PENDING', 'QUOTED'"
+     "values": "'PENDING', 'QUOTED', 'ASSIGNING_DRIVER'"
     },
     {
      "name": "STATUS_GOING_TO_PICKUP",
-     "values": "'MATCHED', 'ASSIGNING_DRIVER', 'ON_GOING'"
+     "values": "'MATCHED', 'ON_GOING'"
     },
     {
      "name": "STATUS_PICKED_UP",
@@ -124955,6 +125013,14 @@
     {
      "name": "STATUS_FINISHED",
      "values": "'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'"
+    },
+    {
+     "name": "STATUS_CLOSED_ANY_SPELLING",
+     "values": "...STATUS_FINISHED, 'CANCELED', 'DELIVERED',"
+    },
+    {
+     "name": "STATUS_IN_PROGRESS",
+     "values": "...STATUS_GOING_TO_PICKUP, ...STATUS_PICKED_UP"
     },
     {
      "name": "STATUS_LIVE",
@@ -124975,7 +125041,7 @@
   },
   "supabase/functions/_shared/orderStatus.test.ts": {
    "path": "supabase/functions/_shared/orderStatus.test.ts",
-   "lines": 58,
+   "lines": 85,
    "is_test": true,
    "tests": [
     "mapLalamoveStatus: DELIVERING vira ON_GOING (nao um terceiro nome)",
@@ -124987,12 +125053,16 @@
     "decideTransition: previousStatus divergente = evento fora de ordem",
     "decideTransition: previousStatus coerente deixa passar",
     "decideTransition: sem oldStatus (SELECT falhou) ainda aplica",
-    "decideTransition: mesmo status e status fora do enum nao aplicam"
+    "decideTransition: mesmo status e status fora do enum nao aplicam",
+    "decideTransition: pedido em ASSIGNING_DRIVER/MATCHED aceita o ON_GOING da Lalamove",
+    "decideTransition: DELIVERING gravado nao regride para ON_GOING e conclui",
+    "decideTransition: status atual fora do enum nao aplica",
+    "decideTransition: nenhum status do vocabulario e desconhecido como atual"
    ]
   },
   "supabase/functions/_shared/orderStatus.ts": {
    "path": "supabase/functions/_shared/orderStatus.ts",
-   "lines": 100,
+   "lines": 112,
    "exports": [
     "const RANK",
     "const TERMINAL",
@@ -126044,7 +126114,7 @@
   },
   "supabase/functions/_shared/messaging/auto-notices.test.ts": {
    "path": "supabase/functions/_shared/messaging/auto-notices.test.ts",
-   "lines": 521,
+   "lines": 559,
    "is_test": true,
    "errors": [
     "tabela inesperada: ${table}"
@@ -126070,13 +126140,14 @@
     "M2: resposta do motorista depois da cobranca nao vira alerta",
     "M2: alerta aberto nao duplica, alerta arquivado nao bloqueia",
     "M2: coletado, confirmado, cancelado e sem motorista nao alertam",
+    "M2: aceite leva MATCHED a ON_GOING e a cobranca e o alerta continuam saindo",
     "M2: prazo vem da rota e a janela vai de now-6h a now-prazo",
     "M2: sem linha de rota o prazo cai no padrao de 5 min"
    ]
   },
   "supabase/functions/_shared/messaging/auto-notices.ts": {
    "path": "supabase/functions/_shared/messaging/auto-notices.ts",
-   "lines": 308,
+   "lines": 316,
    "exports": [
     "const MULTI_STOP_MIN",
     "const SCHEDULED_REMINDER_WINDOW_MIN",
@@ -126461,12 +126532,13 @@
   },
   "supabase/functions/_shared/messaging/inbound-actions.test.ts": {
    "path": "supabase/functions/_shared/messaging/inbound-actions.test.ts",
-   "lines": 208,
+   "lines": 215,
    "is_test": true,
    "tests": [
     "etapa 114: confirmacao carimba o pedido e abre evento de rastreio",
     "etapa 112: pedido encerrado nao carimba confirmacao, vai para o operador",
     "etapa 112: pedido cancelado tambem fecha a correlacao",
+    "etapa 112: pedido rejeitado ou expirado tambem fecha a correlacao",
     "etapa 112: pedido em andamento segue com os efeitos normais",
     "etapa 112: opt-out continua valendo com o pedido encerrado",
     "etapa 114: chegada carimba driver_arrived_at",
@@ -126490,7 +126562,7 @@
   },
   "supabase/functions/_shared/messaging/inbound-actions.ts": {
    "path": "supabase/functions/_shared/messaging/inbound-actions.ts",
-   "lines": 316,
+   "lines": 317,
    "exports": [
     "interface InboundContext",
     "type IncidentType",
@@ -128451,7 +128523,7 @@
   },
   "supabase/functions/check-driver-alerts/index.ts": {
    "path": "supabase/functions/check-driver-alerts/index.ts",
-   "lines": 439,
+   "lines": 440,
    "exports": [
     "function resolveStalledThresholds"
    ],
@@ -130358,7 +130430,7 @@
   },
   "supabase/functions/job-worker/index.ts": {
    "path": "supabase/functions/job-worker/index.ts",
-   "lines": 1451,
+   "lines": 1452,
    "exports": [
     "function geoAlertDriverEvent",
     "const ALERT_TYPES",
@@ -130451,7 +130523,6 @@
      "delivery_longitude",
      "id",
      "lalamove_id",
-     "lalamove_status",
      "pickup_address",
      "pickup_latitude",
      "pickup_longitude",
@@ -131376,7 +131447,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 2414,
+   "lines": 2410,
    "exports": [
     "function fetchComTimeout",
     "const CHANGE_DRIVER_REASONS"
@@ -131673,11 +131744,6 @@
      "field": "status",
      "value": "string",
      "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "ASSIGNING_DRIVER",
-     "kind": "filtra"
     }
    ],
    "rule_comments": [
@@ -131855,6 +131921,37 @@
    "path": "supabase/functions/lalamove-api/signature.ts",
    "lines": 10,
    "doc": "Item 187: a formula do HMAC da API mora em `_shared/lalamove/signature.ts` para valer em todas as edges da Lalamove. Reexport mantido para imports antigos."
+  },
+  "supabase/functions/lalamove-api/status-importacao.test.ts": {
+   "path": "supabase/functions/lalamove-api/status-importacao.test.ts",
+   "lines": 42,
+   "is_test": true,
+   "tests": [
+    "importacao: avanco e pedido novo gravam o status traduzido",
+    "importacao: regressao, pedido encerrado e status desconhecido nao gravam",
+    "importacao: falha ao ler o status atual nao grava status",
+    "importacao: o upsert usa o guarda"
+   ]
+  },
+  "supabase/functions/lalamove-api/statusImportacao.ts": {
+   "path": "supabase/functions/lalamove-api/statusImportacao.ts",
+   "lines": 39,
+   "exports": [
+    "function statusDaImportacao"
+   ],
+   "tables": [
+    {
+     "table": "lalamove_orders",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "lalamove_orders": [
+     "lalamove_id",
+     "status"
+    ]
+   },
+   "doc": "Status que a importacao (`fetch-order`) pode gravar no pedido. Fica fora de `index.ts` porque `serve()` roda no import e impediria o teste."
   },
   "supabase/functions/lalamove-api/sync-404-encerra.test.ts": {
    "path": "supabase/functions/lalamove-api/sync-404-encerra.test.ts",
@@ -132390,7 +132487,7 @@
   },
   "supabase/functions/lalamove-uapi/import-status.test.ts": {
    "path": "supabase/functions/lalamove-uapi/import-status.test.ts",
-   "lines": 45,
+   "lines": 50,
    "is_test": true,
    "tests": [
     "[bulk-import] pedido novo (sem status) aceita o status mapeado da UAPI",
@@ -132401,12 +132498,13 @@
     "[bulk-import] código desconhecido da UAPI não mexe na coluna",
     "[bulk-import] o mapa da UAPI só tem os 4 códigos confirmados",
     "[bulk-import] cancelado da UAPI usa a grafia do enum order_status (CANCELLED)",
-    "[bulk-import] CANCELLED gravado no banco é terminal"
+    "[bulk-import] CANCELLED gravado no banco é terminal",
+    "[bulk-import] MATCHED e QUOTED avançam para ON_GOING"
    ]
   },
   "supabase/functions/lalamove-uapi/import-status.ts": {
    "path": "supabase/functions/lalamove-uapi/import-status.ts",
-   "lines": 50,
+   "lines": 52,
    "exports": [
     "const UAPI_STATUS_PARA_LOCAL",
     "const ORDEM_STATUS",
@@ -134223,7 +134321,7 @@
   },
   "supabase/functions/route-analyzer/index.ts": {
    "path": "supabase/functions/route-analyzer/index.ts",
-   "lines": 252,
+   "lines": 253,
    "tables": [
     {
      "table": "lalamove_orders",
@@ -134301,11 +134399,6 @@
      "field": "role",
      "value": "user",
      "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "ON_GOING",
-     "kind": "filtra"
     }
    ],
    "rule_comments": [
@@ -134316,6 +134409,14 @@
     "20"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/route-analyzer/status-ativos.test.ts": {
+   "path": "supabase/functions/route-analyzer/status-ativos.test.ts",
+   "lines": 9,
+   "is_test": true,
+   "tests": [
+    "analise de rotas inclui todo pedido com motorista"
+   ]
   },
   "supabase/functions/send-manual-message/index.ts": {
    "path": "supabase/functions/send-manual-message/index.ts",
@@ -138116,10 +138217,65 @@
   }
  },
  "git": {
-  "sha": "0960a40d0dbc1b81a29778c8bf5ec0660894698a",
+  "sha": "c512969714ef38e063f5bcf3cdfdde02de4248c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "c512969",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(pedidos): unifica as listas de status e destrava eventos da Lalamove (#1797)",
+    "files": [
+     "performance-budget.json",
+     "src/hooks/__tests__/useDashboardStats.test.ts",
+     "src/hooks/__tests__/useDeliveryMetrics.test.ts",
+     "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
+     "src/hooks/useAnalyticsData.test.ts",
+     "src/hooks/useAnalyticsData.ts",
+     "src/hooks/useDashboardStats.ts",
+     "src/hooks/useDeliveryMetrics.ts",
+     "src/hooks/usePredictiveAnalysis.ts",
+     "src/pages/dashboard/__tests__/useDashboardDerived.test.ts",
+     "src/pages/dashboard/useDashboardDerived.ts",
+     "supabase/functions/_shared/messaging/auto-notices.test.ts",
+     "supabase/functions/_shared/messaging/auto-notices.ts",
+     "supabase/functions/_shared/messaging/inbound-actions.test.ts",
+     "supabase/functions/_shared/messaging/inbound-actions.ts",
+     "supabase/functions/_shared/order-status-vocabulary.ts",
+     "supabase/functions/_shared/orderStatus.test.ts",
+     "supabase/functions/_shared/orderStatus.ts",
+     "supabase/functions/check-driver-alerts/index.ts",
+     "supabase/functions/job-worker/geo-backfill-orders.test.ts",
+     "supabase/functions/job-worker/index.ts",
+     "supabase/functions/lalamove-api/index.ts",
+     "supabase/functions/lalamove-api/status-importacao.test.ts",
+     "supabase/functions/lalamove-api/statusImportacao.ts",
+     "supabase/functions/lalamove-uapi/import-status.test.ts",
+     "supabase/functions/lalamove-uapi/import-status.ts",
+     "supabase/functions/route-analyzer/index.ts",
+     "supabase/functions/route-analyzer/status-ativos.test.ts"
+    ]
+   },
+   {
+    "sha": "810d20a",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1813)",
+    "files": [
+     "vercel.json"
+    ]
+   },
+   {
+    "sha": "d26a06c",
+    "date": "2026-12-27",
+    "author": "github-actions[bot]",
+    "subject": "chore: atualiza o grafo do Graphify [auto] (#1814)",
+    "files": [
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json"
+    ]
+   },
    {
     "sha": "0960a40",
     "date": "2026-12-27",
@@ -138474,40 +138630,6 @@
     "files": [
      "docs/auditorias/AUDITORIA_ACESSIBILIDADE_2026-12-26.md"
     ]
-   },
-   {
-    "sha": "26bc4b3",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(responsivo): paineis do mapa sem largura e modal do motorista recortado (#1768)",
-    "files": [
-     "index.html",
-     "src/components/drivers/DriverProfileModal.tsx",
-     "src/components/map/MapHUD.tsx",
-     "src/components/map/MapHistoryPanel.tsx",
-     "src/components/map/MapSettingsPanel.tsx",
-     "src/lib/tailwindEscalaValida.test.ts"
-    ]
-   },
-   {
-    "sha": "7f206a2",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(pedidos): contato salvo deixa de herdar a coordenada antiga (#1766)",
-    "files": [
-     "src/components/orders/newOrder/__tests__/contatoLimpaCoordenada.test.ts",
-     "src/components/orders/newOrder/useNewOrderForm.ts"
-    ]
-   },
-   {
-    "sha": "a7b625d",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(bundle): consolida as copias aninhadas do Radix e devolve o budget ao verde (#1790)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -138516,8 +138638,12 @@
     3
    ],
    [
-    "package-lock.json",
-    3
+    "supabase/functions/lalamove-api/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/route-analyzer/index.ts",
+    2
    ],
    [
     "docs/API_CONTRACTS.md",
@@ -138540,55 +138666,51 @@
     2
    ],
    [
+    "package-lock.json",
+    2
+   ],
+   [
     "supabase/functions/send-notification/index.ts",
     2
    ],
    [
-    ".promo-tarefas.lock",
+    "performance-budget.json",
     1
    ],
    [
-    "docs/EDGE_DEPLOY_PIPELINE.md",
+    "src/hooks/__tests__/useDashboardStats.test.ts",
     1
    ],
    [
-    "docs/ci/MATRIZ_EDGE_TABELA.md",
+    "src/hooks/__tests__/useDeliveryMetrics.test.ts",
     1
    ],
    [
-    "supabase/config.toml",
+    "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
     1
    ],
    [
-    "supabase/functions/_shared/promo-tarefas/api.ts",
+    "src/hooks/useAnalyticsData.test.ts",
     1
    ],
    [
-    "supabase/functions/_shared/promo-tarefas/banco.ts",
+    "src/hooks/useAnalyticsData.ts",
     1
    ],
    [
-    "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "src/hooks/useDashboardStats.ts",
     1
    ],
    [
-    "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+    "src/hooks/useDeliveryMetrics.ts",
     1
    ],
    [
-    "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "src/hooks/usePredictiveAnalysis.ts",
     1
    ],
    [
-    "supabase/functions/_shared/promo-tarefas/contrato.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/envelope.ts",
+    "src/pages/dashboard/__tests__/useDashboardDerived.test.ts",
     1
    ]
   ]

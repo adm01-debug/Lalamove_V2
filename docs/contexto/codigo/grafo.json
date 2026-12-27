@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 978,
- "arestas": 3549,
+ "nos": 979,
+ "arestas": 3562,
  "hubs": [
   {
    "arquivo": "src/lib/icones-lucide.tsx",
@@ -157,12 +157,12 @@
    "importado_por": 15
   },
   {
-   "arquivo": "supabase/functions/_shared/phone.ts",
+   "arquivo": "supabase/functions/_shared/order-status-vocabulary.ts",
    "importado_por": 15
   },
   {
-   "arquivo": "src/components/orders/orderDetail/tipos.ts",
-   "importado_por": 14
+   "arquivo": "supabase/functions/_shared/phone.ts",
+   "importado_por": 15
   }
  ],
  "ciclos": {
@@ -214,7 +214,7 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
-   "depende_de": 12,
+   "depende_de": 13,
    "importado_por": 41
   },
   {
@@ -288,6 +288,11 @@
    "importado_por": 6
   },
   {
+   "modulo": "pages/dashboard",
+   "depende_de": 7,
+   "importado_por": 1
+  },
+  {
    "modulo": "components",
    "depende_de": 6,
    "importado_por": 1
@@ -301,11 +306,6 @@
    "modulo": "components/notifications",
    "depende_de": 4,
    "importado_por": 3
-  },
-  {
-   "modulo": "pages/dashboard",
-   "depende_de": 6,
-   "importado_por": 1
   },
   {
    "modulo": "pages/drivers",
