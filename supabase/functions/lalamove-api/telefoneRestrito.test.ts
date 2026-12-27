@@ -1,10 +1,10 @@
 import { assert, assertEquals, assertMatch } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { completarTelefones, ocultarTelefones, TELEFONE_RESTRITO } from "./telefoneRestrito.ts";
+import { completarTelefones, mascararTelefones, ocultarTelefones, reporTelefones, TELEFONE_RESTRITO } from "./telefoneRestrito.ts";
 
 const GUARDADAS = [
-  { stop_index: 0, stop_id: "s0", contact_phone: "+5541900000021" },
-  { stop_index: 1, stop_id: null, contact_phone: "+5541900000022" },
-  { stop_index: 2, stop_id: null, contact_phone: null },
+  { stop_index: 0, stop_id: "s0", contact_phone: "+5541900000021", remarks: "Ligar (62) 98888-7777 ou 62.98888.6666" },
+  { stop_index: 1, stop_id: null, contact_phone: "+5541900000022", remarks: null },
+  { stop_index: 2, stop_id: null, contact_phone: null, remarks: null },
 ];
 
 Deno.test("mascara intocada volta a ser o numero guardado; numero digitado fica", async () => {
@@ -20,6 +20,24 @@ Deno.test("mascara intocada volta a ser o numero guardado; numero digitado fica"
 Deno.test("sem numero guardado nao manda a mascara a Lalamove", async () => {
   assertEquals(await completarTelefones([{ stopIndex: 2, phone: TELEFONE_RESTRITO }], () => Promise.resolve(GUARDADAS)), null);
   assertEquals(await completarTelefones([{ stopIndex: 9, phone: TELEFONE_RESTRITO }], () => Promise.resolve([])), null);
+});
+
+Deno.test("observacao: a mascara volta a ser o numero guardado, com o resto como a pessoa editou", async () => {
+  const guardado = GUARDADAS[0].remarks as string;
+  const visto = mascararTelefones(guardado);
+  assertEquals(visto, `Ligar ${TELEFONE_RESTRITO} ou ${TELEFONE_RESTRITO}`);
+  assertEquals(reporTelefones(visto, guardado), guardado);
+  assertEquals(reporTelefones(`Portao 2. Ligar ${TELEFONE_RESTRITO}`, guardado), "Portao 2. Ligar (62) 98888-7777");
+  const r = await completarTelefones([{ stopId: "s0", phone: "+5541911112222", remarks: `${visto}, bloco B` }], () => Promise.resolve(GUARDADAS));
+  assertEquals(r, [{ stopId: "s0", phone: "+5541911112222", remarks: `${guardado}, bloco B` }]);
+  // Mais mascaras que numeros: recusa em vez de mandar a mascara.
+  assertEquals(await completarTelefones([{ stopIndex: 1, remarks: TELEFONE_RESTRITO }], () => Promise.resolve(GUARDADAS)), null);
+});
+
+Deno.test("so telefone e mascarado no texto", () => {
+  const texto = "Pedido 12345678, sala 101, 0800 123 4567, CEP 80000-000";
+  assertEquals(mascararTelefones(texto), texto);
+  assertEquals(ocultarTelefones({ stops: [{ remarks: "Zap 5562988887777" }] }), { stops: [{ remarks: `Zap ${TELEFONE_RESTRITO}` }] });
 });
 
 Deno.test("sem mascara nao consulta o banco", async () => {

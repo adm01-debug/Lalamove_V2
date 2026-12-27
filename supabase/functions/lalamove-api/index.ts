@@ -1946,12 +1946,12 @@ serve(async (req) => {
           const stops = await completarTelefones(editPatch.stops, async () => {
             const { data, error } = await supabase
               .from('lalamove_stops')
-              .select('stop_index, stop_id, contact_phone, lalamove_orders!inner(lalamove_id)')
+              .select('stop_index, stop_id, contact_phone, remarks, lalamove_orders!inner(lalamove_id)')
               .eq('lalamove_orders.lalamove_id', editOrderId);
             if (error) throw error;
             return data ?? [];
           });
-          if (!stops) return erro(req, 'Telefone da parada nao encontrado. Informe o numero e tente de novo.', 422);
+          if (!stops) return erro(req, 'Telefone da parada nao encontrado. Informe o numero, no telefone ou na observacao, e tente de novo.', 422);
           editPatch.stops = stops;
         }
         result = await editOrder(editOrderId, editPatch);
