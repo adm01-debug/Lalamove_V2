@@ -340,6 +340,13 @@ echo "--- transicao_status_pedido.test.sql"
   cat "$MIG/20261226161603_transicao_status_pedido_atomica.sql" "$HERE/transicao_status_pedido.test.sql"
 } | run_sql
 
+# O telefone digitado num pedido nao some. Banco proprio; a migration entra duas vezes.
+echo "--- telefone_digitado.test.sql"
+cat "$HERE/telefone_digitado.setup.sql" \
+  "$MIG/20270110009500_telefone_digitado_fica_no_pedido.sql" \
+  "$MIG/20270110009500_telefone_digitado_fica_no_pedido.sql" \
+  "$HERE/telefone_digitado.test.sql" | run_sql
+
 # RPCs de Metricas de Entregas e Mapa de Calor, sobre a migration real e o
 # mesmo fixture do vitest de paridade. Banco proprio (ver o setup).
 echo "--- agregados_de_entrega.test.sql"

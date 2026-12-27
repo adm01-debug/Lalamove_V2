@@ -322,5 +322,6 @@
   "20270110004000_cron_observabilidade_e_rollup.sql",
   "20270110005000_driver_stats_cache_versao_correta.sql",
   "20270110006000_remove_mvs_mortas_do_replay.sql",
-  "20270110007000_pii_telefone_restrito_796.sql"
+  "20270110007000_pii_telefone_restrito_796.sql",
+  "20270110009500_telefone_digitado_fica_no_pedido.sql"
 ]
