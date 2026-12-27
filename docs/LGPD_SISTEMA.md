@@ -94,6 +94,9 @@ guardam nome de tabela/função/erro, não conteúdo de linha.
 
 ## Direitos do titular
 
+- **Telefone digitado no pedido:** todo número informado em pedido ou parada fica em
+  `pedido_telefones_digitados`, que só acrescenta (`20270110009500`). Não é apagado por edição, rotina nem pela
+  exclusão abaixo; só administrador e gerente leem.
 - **Exclusão de telefone:** `20261222091000_lgpd_esquecer_telefone.sql` expõe a
   RPC `lgpd_esquecer_telefone` (confirmada em produção), restrita a `service_role` e chamada pelo painel
   administrativo. Cobre `drivers.phone`, `lalamove_orders.*_phone` e
