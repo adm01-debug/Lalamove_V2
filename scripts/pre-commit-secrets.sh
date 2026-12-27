@@ -42,9 +42,9 @@ PATTERNS=(
     'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+'  # JWT (Supabase anon/service keys)
     
     # Generic patterns
-    'password\s*[:=]\s*["\x27][^"\x27]{8,}["\x27]'   # Password assignments
-    'secret\s*[:=]\s*["\x27][^"\x27]{8,}["\x27]'     # Secret assignments
-    'api[_-]?key\s*[:=]\s*["\x27][^"\x27]{16,}["\x27]'  # API key assignments
+    'password\s*[:=]\s*["'"'"'][^"'"'"']{8,}["'"'"']'   # Password assignments
+    'secret\s*[:=]\s*["'"'"'][^"'"'"']{8,}["'"'"']'     # Secret assignments
+    'api[_-]?key\s*[:=]\s*["'"'"'][^"'"'"']{16,}["'"'"']'  # API key assignments
     'private[_-]?key'                         # Private key mentions
     'BEGIN RSA PRIVATE KEY'                   # RSA Private Key
     'BEGIN OPENSSH PRIVATE KEY'               # OpenSSH Private Key
@@ -65,73 +65,82 @@ EXCLUDE_PATTERNS=(
     'scripts/pre-commit-secrets\.sh$'  # O proprio detector lista os padroes
 )
 
-# Linhas do arquivo com palavra de 32+ letras/numeros que nao existe, inteira, na
-# versao dele em origin/main. Sem essa versao, toda palavra longa conta como nova.
+# Linhas que so citam variavel de ambiente ou valor de exemplo. Valem linha a linha:
+# uma delas nao pode esconder a vizinha.
+ENV_REFERENCE='process\.env|Deno\.env|import\.meta\.env|VITE_'
+EXAMPLE_VALUE='example|placeholder|your[-_]?key|xxx|test123'
+
+# Linhas do conteudo ($1) com palavra de 32+ letras/numeros que nao existe, inteira,
+# no mesmo arquivo em origin/main ($2, o nome antigo se ele foi renomeado). Sem essa
+# versao, toda palavra longa conta como nova.
 linhas_com_palavra_nova() {
-    local arquivo="$1" na_main novas
+    local conteudo="$1" arquivo="$2" na_main novas
     na_main=$(git show "origin/main:$arquivo" 2>/dev/null | grep -aoE '[a-zA-Z0-9]{32,}' | sort -u) || true
-    novas=$(grep -aoE '[a-zA-Z0-9]{32,}' "$arquivo" 2>/dev/null | sort -u | grep -vxF -f <(printf '%s\n' "$na_main")) || true
+    novas=$(grep -aoE '[a-zA-Z0-9]{32,}' "$conteudo" 2>/dev/null | sort -u | grep -vxF -f <(printf '%s\n' "$na_main")) || true
     if [ -n "$novas" ]; then
-        grep -nF -f <(printf '%s\n' "$novas") "$arquivo" 2>/dev/null || true
+        grep -nF -f <(printf '%s\n' "$novas") "$conteudo" 2>/dev/null || true
     fi
 }
 
-# Get staged files
-STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM 2>/dev/null || echo "")
-
-if [ -z "$STAGED_FILES" ]; then
-    echo -e "${GREEN}✅ No staged files to scan${NC}"
-    exit 0
-fi
-
 FOUND_SECRETS=0
 WARNINGS=()
+# O que vai no commit, nao o que esta no disco: os dois podem ser diferentes.
+CONTEUDO=$(mktemp)
+trap 'rm -f "$CONTEUDO"' EXIT
 
-for FILE in $STAGED_FILES; do
+verificar_arquivo() {
+    local FILE="$1" NA_MAIN="$2" EXCLUDE PATTERN MATCHES
+
     # Skip excluded patterns
-    SKIP=0
     for EXCLUDE in "${EXCLUDE_PATTERNS[@]}"; do
         if [[ "$FILE" =~ $EXCLUDE ]]; then
-            SKIP=1
-            break
+            return 0
         fi
     done
-    
-    if [ $SKIP -eq 1 ]; then
-        continue
+
+    # Submodulo nao tem conteudo para ler; qualquer outra falha de leitura barra.
+    if [ "$(git ls-files -s -- ":(literal)$FILE" | cut -c1-6)" = "160000" ]; then
+        return 0
     fi
-    
-    # Skip if file doesn't exist
-    if [ ! -f "$FILE" ]; then
-        continue
+    if ! git cat-file blob ":$FILE" > "$CONTEUDO"; then
+        WARNINGS+=("${RED}⚠️  Could not read staged content of $FILE${NC}")
+        FOUND_SECRETS=$((FOUND_SECRETS + 1))
+        return 0
     fi
-    
+
     # Scan file for each pattern
     for PATTERN in "${PATTERNS[@]}"; do
         if [ "$PATTERN" = "$GENERIC_PATTERN" ]; then
-            MATCHES=$(linhas_com_palavra_nova "$FILE")
+            MATCHES=$(linhas_com_palavra_nova "$CONTEUDO" "$NA_MAIN")
         else
-            MATCHES=$(grep -nE "$PATTERN" "$FILE" 2>/dev/null || true)
+            MATCHES=$(grep -nE "$PATTERN" "$CONTEUDO" 2>/dev/null || true)
         fi
+        MATCHES=$(printf '%s' "$MATCHES" | grep -vE "$ENV_REFERENCE" | grep -viE "$EXAMPLE_VALUE" || true)
         if [ -n "$MATCHES" ]; then
-            # Filter out false positives
-            # Skip if it's referencing env variables properly
-            if echo "$MATCHES" | grep -qE '(process\.env|Deno\.env|import\.meta\.env|VITE_)'; then
-                continue
-            fi
-            
-            # Skip example/placeholder values
-            if echo "$MATCHES" | grep -qiE '(example|placeholder|your[-_]?key|xxx|test123)'; then
-                continue
-            fi
-            
             WARNINGS+=("${RED}⚠️  Potential secret in $FILE:${NC}")
             WARNINGS+=("   Pattern: $PATTERN")
             WARNINGS+=("   $MATCHES")
             FOUND_SECRETS=$((FOUND_SECRETS + 1))
         fi
     done
-done
+}
+
+# Staged files, separados por \0: nome com espaco ou acento chega inteiro. Renomeado
+# (R) traz o nome antigo e o novo.
+VISTOS=0
+while IFS= read -r -d '' STATUS && IFS= read -r -d '' FILE; do
+    ANTIGO="$FILE"
+    if [[ "$STATUS" == [RC]* ]]; then
+        IFS= read -r -d '' FILE
+    fi
+    VISTOS=$((VISTOS + 1))
+    verificar_arquivo "$FILE" "$ANTIGO"
+done < <(git diff --cached --name-status -z -M --diff-filter=ACMR 2>/dev/null)
+
+if [ $VISTOS -eq 0 ]; then
+    echo -e "${GREEN}✅ No staged files to scan${NC}"
+    exit 0
+fi
 
 # Report findings
 if [ $FOUND_SECRETS -gt 0 ]; then
