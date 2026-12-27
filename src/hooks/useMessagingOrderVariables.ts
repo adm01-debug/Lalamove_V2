@@ -153,7 +153,9 @@ export function useVariaveisDoPedido(orderId: string | null) {
         .select('address, contact_name, contact_phone, completed_at, stop_index')
         .eq('order_id', orderId)
         .order('stop_index', { ascending: true });
-      const linha = pedido ? { ...(pedido as unknown as LinhaPedido), ...telefones } : null;
+      const linha = pedido
+        ? { ...(pedido as unknown as LinhaPedido), ...(telefones as unknown as LinhaPedido | null) }
+        : null;
       return variaveisDoPedido(linha, (stops ?? []) as StopParaPrevia[]);
     },
   });

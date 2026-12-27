@@ -445,7 +445,7 @@ export async function fetchApprovalHistory(): Promise<DriverApproval[]> {
     .from('driver_approval_queue').select(SELECT_QUERY)
     .in('status', ['APPROVED', 'REJECTED']).order('reviewed_at', { ascending: false }).limit(50);
   if (error) { logger.error('Error fetching approval history:', error); throw error; }
-  return mapApprovalData(data || []);
+  return mapApprovalData((data || []) as unknown as ApprovalDataRow[]);
 }
 
 const RISK_PAGE_SIZE = 1000;
