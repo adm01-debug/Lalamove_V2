@@ -2,138 +2,138 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "d89e6c72b0ac4f81a3b03e950141f6d53668e875",
+  "commit": "bf02a0dd113c128591f7ba8521143786bceafb41",
   "branch": "main",
-  "data_commit": "2026-12-27T09:33:28-03:00",
+  "data_commit": "2026-12-27T13:49:22+00:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
    {
-    "sha": "d89e6c72b",
+    "sha": "bf02a0dd",
+    "data": "2026-12-27",
+    "assunto": "fix(login-guard): exige sessão para limpar tentativas e freia o registro anônimo (#1794)"
+   },
+   {
+    "sha": "d89e6c72",
     "data": "2026-12-27",
     "assunto": "fix(webhook): grava status do pedido e historico na mesma transacao (#1800)"
    },
    {
-    "sha": "72d30edea",
+    "sha": "72d30ede",
     "data": "2026-12-27",
     "assunto": "ci(alerta): abre issue quando um workflow da main falha (#1807)"
    },
    {
-    "sha": "7b2952330",
+    "sha": "7b295233",
     "data": "2026-12-27",
     "assunto": "docs(agentes): corrige afirmacoes falsas nos documentos lidos por agentes (#1806)"
    },
    {
-    "sha": "ea95dfdde",
+    "sha": "ea95dfdd",
     "data": "2026-12-27",
     "assunto": "chore(camadas): trava acesso novo ao banco em componentes e paginas (#1804)"
    },
    {
-    "sha": "c51296971",
+    "sha": "c5129697",
     "data": "2026-12-27",
     "assunto": "fix(pedidos): unifica as listas de status e destrava eventos da Lalamove (#1797)"
    },
    {
-    "sha": "810d20add",
+    "sha": "810d20ad",
     "data": "2026-12-27",
     "assunto": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1813)"
    },
    {
-    "sha": "d26a06c2b",
+    "sha": "d26a06c2",
     "data": "2026-12-27",
     "assunto": "chore: atualiza o grafo do Graphify [auto] (#1814)"
    },
    {
-    "sha": "0960a40d0",
+    "sha": "0960a40d",
     "data": "2026-12-27",
     "assunto": "feat(eventos): kit promo-tarefas 0.23.0, despachante da malha e banco do barramento (#1812)"
    },
    {
-    "sha": "33406c842",
+    "sha": "33406c84",
     "data": "2026-12-26",
     "assunto": "ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)"
    },
    {
-    "sha": "cc7dfacca",
+    "sha": "cc7dfacc",
     "data": "2026-12-26",
     "assunto": "ci: E2E só quando a PR muda a interface (#1811)"
    },
    {
-    "sha": "270d18ca9",
+    "sha": "270d18ca",
     "data": "2026-12-26",
     "assunto": "fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)"
    },
    {
-    "sha": "d2e17f998",
+    "sha": "d2e17f99",
     "data": "2026-12-26",
     "assunto": "feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)"
    },
    {
-    "sha": "53ed6eb1e",
+    "sha": "53ed6eb1",
     "data": "2026-12-26",
     "assunto": "fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)"
    },
    {
-    "sha": "886a2e270",
+    "sha": "886a2e27",
     "data": "2026-12-26",
     "assunto": "chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)"
    },
    {
-    "sha": "6cb21cf22",
+    "sha": "6cb21cf2",
     "data": "2026-12-26",
     "assunto": "chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)"
    },
    {
-    "sha": "d2ef9e015",
+    "sha": "d2ef9e01",
     "data": "2026-12-26",
     "assunto": "chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)"
    },
    {
-    "sha": "008598374",
+    "sha": "00859837",
     "data": "2026-12-26",
     "assunto": "docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)"
    },
    {
-    "sha": "8a0d9c522",
+    "sha": "8a0d9c52",
     "data": "2026-12-26",
     "assunto": "feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)"
    },
    {
-    "sha": "a195e5d6c",
+    "sha": "a195e5d6",
     "data": "2026-12-26",
     "assunto": "security(notification): exige papel operator+ para disparar notificacao (#1775)"
    },
    {
-    "sha": "3ccb7903a",
+    "sha": "3ccb7903",
     "data": "2026-12-26",
     "assunto": "ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)"
    },
    {
-    "sha": "4b6714e3c",
+    "sha": "4b6714e3",
     "data": "2026-12-26",
     "assunto": "fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)"
    },
    {
-    "sha": "5a6e78678",
+    "sha": "5a6e7867",
     "data": "2026-12-26",
     "assunto": "fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)"
    },
    {
-    "sha": "1f42d1d20",
+    "sha": "1f42d1d2",
     "data": "2026-12-26",
     "assunto": "fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)"
    },
    {
-    "sha": "a8ebe33e8",
+    "sha": "a8ebe33e",
     "data": "2026-12-26",
     "assunto": "fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)"
-   },
-   {
-    "sha": "aacf857e2",
-    "data": "2026-12-26",
-    "assunto": "fix(a11y): busca de CEP avisa o erro e o endereco encontrado (#1783)"
    }
   ],
-  "arquivos_mudados_7d": 491,
+  "arquivos_mudados_7d": 496,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 162
+    "mudancas": 161
    },
    {
     "pasta": "src/components/layout",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 144
+    "mudancas": 143
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2406,
-  "arquivos_codigo": 1654,
-  "linhas_codigo": 242232,
+  "arquivos_total": 2407,
+  "arquivos_codigo": 1655,
+  "linhas_codigo": 242366,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -328,7 +328,7 @@
   "tabelas": 106,
   "migrations": 370,
   "cron_jobs": 39,
-  "testes": 684,
+  "testes": 685,
   "workflows": 12,
   "scripts": 135,
   "docs_md": 192
@@ -615,8 +615,8 @@
    "linhas": 816
   },
   "supabase/functions": {
-   "arquivos": 377,
-   "linhas": 62914
+   "arquivos": 378,
+   "linhas": 63048
   },
   "tailwind.config.ts": {
    "arquivos": 1,

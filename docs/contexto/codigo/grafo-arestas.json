@@ -4766,7 +4766,8 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/describe.ts",
    "supabase/functions/_shared/schemas.ts",
-   "supabase/functions/login-guard/request.ts"
+   "supabase/functions/login-guard/request.ts",
+   "supabase/functions/web-vitals/payload.ts"
   ],
   "supabase/functions/mcp-query/index.ts": [
    "supabase/functions/_shared/contract.ts",
@@ -4826,6 +4827,9 @@
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/password-reset-request/rules.ts"
+  ],
+  "supabase/functions/password-reset-request/rules.ts": [
+   "supabase/functions/login-guard/request.ts"
   ],
   "supabase/functions/route-analyzer/gate.ts": [
    "supabase/functions/_shared/serviceKey.ts"

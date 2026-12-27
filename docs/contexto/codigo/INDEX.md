@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `d89e6c72b0ac4f81a3b03e950141f6d53668e875` (2026-12-27T09:33:28-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `bf02a0dd113c128591f7ba8521143786bceafb41` (2026-12-27T13:49:22+00:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1496), SQL (403), Markdown (192), JavaScript (160), JSON (57), YAML (18), Shell (10), Python (8)
+- linguagens: TypeScript (1497), SQL (403), Markdown (192), JavaScript (160), JSON (57), YAML (18), Shell (10), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2406 |
-| arquivos_codigo | 1654 |
-| linhas_codigo | 242232 |
+| arquivos_total | 2407 |
+| arquivos_codigo | 1655 |
+| linhas_codigo | 242366 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 106 |
 | migrations | 370 |
 | cron_jobs | 39 |
-| testes | 684 |
+| testes | 685 |
 | workflows | 12 |
 | scripts | 135 |
 | docs_md | 192 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (213), src/pages (127), src/hooks (6)
 - hooks: src/hooks (125), src/components (27), src/pages (4)
 - servicos_logica: src/lib (74), src/integrations (23), src/services (11)
-- testes: co-localizado (__tests__) (296), supabase/functions/<edge> (187), co-localizado (*.test) (78)
+- testes: co-localizado (__tests__) (296), supabase/functions/<edge> (188), co-localizado (*.test) (78)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (46), scripts/legacy (21), scripts/db-audit (20)
@@ -329,7 +329,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - não gerado neste run (o gerador segue sem ele). npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (144)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (143)
 - inventario/estado/rotas.json (32)
 - package-lock.json (22)
 - package.json (20)
@@ -438,21 +438,21 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
-- 2026-12-27 `d89e6c72b` fix(webhook): grava status do pedido e historico na mesma transacao (#1800)
-- 2026-12-27 `72d30edea` ci(alerta): abre issue quando um workflow da main falha (#1807)
-- 2026-12-27 `7b2952330` docs(agentes): corrige afirmacoes falsas nos documentos lidos por agentes (#1806)
-- 2026-12-27 `ea95dfdde` chore(camadas): trava acesso novo ao banco em componentes e paginas (#1804)
-- 2026-12-27 `c51296971` fix(pedidos): unifica as listas de status e destrava eventos da Lalamove (#1797)
-- 2026-12-27 `810d20add` chore(ci): para de publicar prévia da Vercel em ramo de agente (#1813)
-- 2026-12-27 `d26a06c2b` chore: atualiza o grafo do Graphify [auto] (#1814)
-- 2026-12-27 `0960a40d0` feat(eventos): kit promo-tarefas 0.23.0, despachante da malha e banco do barramento (#1812)
-- 2026-12-26 `33406c842` ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)
-- 2026-12-26 `cc7dfacca` ci: E2E só quando a PR muda a interface (#1811)
-- 2026-12-26 `270d18ca9` fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)
-- 2026-12-26 `d2e17f998` feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)
-- 2026-12-26 `53ed6eb1e` fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)
-- 2026-12-26 `886a2e270` chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)
-- 2026-12-26 `6cb21cf22` chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)
+- 2026-12-27 `bf02a0dd` fix(login-guard): exige sessão para limpar tentativas e freia o registro anônimo (#1794)
+- 2026-12-27 `d89e6c72` fix(webhook): grava status do pedido e historico na mesma transacao (#1800)
+- 2026-12-27 `72d30ede` ci(alerta): abre issue quando um workflow da main falha (#1807)
+- 2026-12-27 `7b295233` docs(agentes): corrige afirmacoes falsas nos documentos lidos por agentes (#1806)
+- 2026-12-27 `ea95dfdd` chore(camadas): trava acesso novo ao banco em componentes e paginas (#1804)
+- 2026-12-27 `c5129697` fix(pedidos): unifica as listas de status e destrava eventos da Lalamove (#1797)
+- 2026-12-27 `810d20ad` chore(ci): para de publicar prévia da Vercel em ramo de agente (#1813)
+- 2026-12-27 `d26a06c2` chore: atualiza o grafo do Graphify [auto] (#1814)
+- 2026-12-27 `0960a40d` feat(eventos): kit promo-tarefas 0.23.0, despachante da malha e banco do barramento (#1812)
+- 2026-12-26 `33406c84` ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)
+- 2026-12-26 `cc7dfacc` ci: E2E só quando a PR muda a interface (#1811)
+- 2026-12-26 `270d18ca` fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)
+- 2026-12-26 `d2e17f99` feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)
+- 2026-12-26 `53ed6eb1` fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)
+- 2026-12-26 `886a2e27` chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

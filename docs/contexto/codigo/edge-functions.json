@@ -1124,7 +1124,7 @@
    "servico": null,
    "entrada": "supabase/functions/login-guard/index.ts",
    "arquivos": 2,
-   "linhas": 140,
+   "linhas": 174,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1157,7 +1157,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "mcp-query",
@@ -1371,7 +1371,7 @@
    "servico": null,
    "entrada": "supabase/functions/password-reset-request/index.ts",
    "arquivos": 2,
-   "linhas": 184,
+   "linhas": 178,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

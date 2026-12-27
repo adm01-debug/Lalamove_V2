@@ -14,11 +14,11 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 684,
+ "total": 685,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
-  "edge (deno)": 184,
+  "edge (deno)": 185,
   "guard (node --test)": 52,
   "unit (vitest)": 386
  },
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 187
+   "arquivos": 188
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -5886,13 +5886,22 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/login-guard/index.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 99,
+   "testa": [
+    "supabase/functions/login-guard/index.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/login-guard/request.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 23,
+   "linhas": 30,
    "testa": [
     "supabase/functions/login-guard/request.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/mfa-session-log/aal.test.ts",
@@ -6753,6 +6762,7 @@
   "supabase/functions/lalamove-webhook/replay.ts": 1,
   "supabase/functions/lalamove-webhook/security.ts": 1,
   "supabase/functions/lalamove-webhook/signatureAggregate.ts": 1,
+  "supabase/functions/login-guard/index.ts": 1,
   "supabase/functions/login-guard/request.ts": 1,
   "supabase/functions/mfa-session-log/aal.ts": 1,
   "supabase/functions/new-device-alert/authorize.ts": 1,

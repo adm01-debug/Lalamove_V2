@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1496)",
+   "TypeScript (1497)",
    "SQL (403)",
    "Markdown (192)",
    "JavaScript (160)",
@@ -1245,6 +1245,10 @@
     "arquivos": 1
    },
    {
+    "host": "edge.invalid",
+    "arquivos": 1
+   },
+   {
     "host": "events.mapbox.com",
     "arquivos": 1
    },
@@ -1362,6 +1366,10 @@
    },
    {
     "host": "site-de-teste.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "supabase.invalid",
     "arquivos": 1
    },
    {

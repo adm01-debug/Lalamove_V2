@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d89e6c72b0ac4f81a3b03e950141f6d53668e875",
+  "sha": "bf02a0dd113c128591f7ba8521143786bceafb41",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-27 12:52 UTC",
-  "files_total": 2374,
-  "code_files": 2059,
-  "code_lines": 289124
+  "generated_at": "2026-12-27 14:23 UTC",
+  "files_total": 2375,
+  "code_files": 2060,
+  "code_lines": 289258
  },
  "version": "1.3.2",
- "facts_hash": "6dc1ecb975f2f15f",
+ "facts_hash": "e54510f5bcb95952",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -231,7 +231,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 964,
+   ".ts": 965,
    ".tsx": 531,
    ".sql": 403,
    ".mjs": 151,
@@ -33499,8 +33499,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 377,
-   "lines": 62914,
+   "files": 378,
+   "lines": 63048,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -43285,11 +43285,11 @@
    },
    {
     "file": "supabase/functions/login-guard/index.ts",
-    "text": "// A regra é: IP só vem do header `x-forwarded-for`, que é escrito pelo proxy do"
+    "text": "// A regra é: IP só vem dos headers da borda (ver `request.ts`). Valor vindo do"
    },
    {
     "file": "supabase/functions/login-guard/index.ts",
-    "text": "escolhe qual IP será bloqueado, e isso não pode ficar na mão do atacante."
+    "text": "bloqueado, e isso não pode ficar na mão do atacante."
    },
    {
     "file": "supabase/functions/login-guard/index.ts",
@@ -73502,8 +73502,32 @@
     "name": "unknown-status: o mapa de status recusa e o handler deve ignorar"
    },
    {
+    "file": "supabase/functions/login-guard/index.test.ts",
+    "name": "clear sem sessão (sem token ou só com a anon key) não apaga nada"
+   },
+   {
+    "file": "supabase/functions/login-guard/index.test.ts",
+    "name": "clear com a sessão de outra pessoa não apaga nada"
+   },
+   {
+    "file": "supabase/functions/login-guard/index.test.ts",
+    "name": "clear com a sessão do próprio e-mail apaga"
+   },
+   {
+    "file": "supabase/functions/login-guard/index.test.ts",
+    "name": "record para no 21º pedido do mesmo IP, mesmo trocando o x-forwarded-for"
+   },
+   {
+    "file": "supabase/functions/login-guard/index.test.ts",
+    "name": "record de IP já bloqueado no banco não escreve"
+   },
+   {
     "file": "supabase/functions/login-guard/request.test.ts",
     "name": "clientIp pega o primeiro endereço da cadeia do proxy"
+   },
+   {
+    "file": "supabase/functions/login-guard/request.test.ts",
+    "name": "clientIp ignora o x-forwarded-for forjado quando a borda informa o IP"
    },
    {
     "file": "supabase/functions/login-guard/request.test.ts",
@@ -86824,6 +86848,7 @@
    "supabase/functions/lalamove-webhook/index.ts",
    "supabase/functions/lalamove-webhook/signatureAggregate.ts",
    "supabase/functions/llm-wh/index.ts",
+   "supabase/functions/login-guard/index.test.ts",
    "supabase/functions/login-guard/index.ts",
    "supabase/functions/mfa-session-log/index.ts",
    "supabase/functions/new-device-alert/authorize.test.ts",
@@ -134184,9 +134209,23 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/login-guard/index.test.ts": {
+   "path": "supabase/functions/login-guard/index.test.ts",
+   "lines": 99,
+   "is_test": true,
+   "doc": "A edge é pública (`verify_jwt = false`): quem pode limpar o histórico e quanto se pode registrar tem de ser decidido dentro dela. Banco e Auth são simulados no `fetch`.",
+   "tests": [
+    "clear sem sessão (sem token ou só com a anon key) não apaga nada",
+    "clear com a sessão de outra pessoa não apaga nada",
+    "clear com a sessão do próprio e-mail apaga",
+    "record para no 21º pedido do mesmo IP, mesmo trocando o x-forwarded-for",
+    "record de IP já bloqueado no banco não escreve"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/login-guard/index.ts": {
    "path": "supabase/functions/login-guard/index.ts",
-   "lines": 125,
+   "lines": 155,
    "exports": [
     "type LoginGuardAction"
    ],
@@ -134206,8 +134245,8 @@
     }
    ],
    "rule_comments": [
-    "// A regra é: IP só vem do header `x-forwarded-for`, que é escrito pelo proxy do",
-    "escolhe qual IP será bloqueado, e isso não pode ficar na mão do atacante.",
+    "// A regra é: IP só vem dos headers da borda (ver `request.ts`). Valor vindo do",
+    "bloqueado, e isso não pode ficar na mão do atacante.",
     "Falha sempre no envelope unico do contrato, igual ao 422 da validacao."
    ],
    "doc": "============================================================================ login-guard — o único lugar onde o IP do login existe. As RPCs `check_login_lockout_v2` / `record_failed_login_v2` aceitam `p_ip_address`, mas o navegador não tem como saber o próprio IP público: o front passava `undefined` …",
@@ -134215,11 +134254,12 @@
   },
   "supabase/functions/login-guard/request.test.ts": {
    "path": "supabase/functions/login-guard/request.test.ts",
-   "lines": 23,
+   "lines": 30,
    "is_test": true,
    "doc": "Etapa 123: o IP do login só pode vir do header. Se alguém voltar a ler o IP do corpo da requisição, o atacante escolhe qual IP será bloqueado.",
    "tests": [
     "clientIp pega o primeiro endereço da cadeia do proxy",
+    "clientIp ignora o x-forwarded-for forjado quando a borda informa o IP",
     "clientIp devolve null sem header, em vez de inventar origem",
     "clientIp descarta header absurdo (tamanho de injeção)",
     "clientUserAgent corta em 400 caracteres e trata vazio como null"
@@ -134227,7 +134267,7 @@
   },
   "supabase/functions/login-guard/request.ts": {
    "path": "supabase/functions/login-guard/request.ts",
-   "lines": 15,
+   "lines": 19,
    "exports": [
     "function clientIp",
     "function clientUserAgent"
@@ -134777,7 +134817,7 @@
   },
   "supabase/functions/password-reset-request/rules.ts": {
    "path": "supabase/functions/password-reset-request/rules.ts",
-   "lines": 49,
+   "lines": 43,
    "exports": [
     "const MAX_IP_PER_WINDOW",
     "const MAX_EMAIL_PER_WINDOW",
@@ -134785,8 +134825,7 @@
     "const MAX_EMAIL_LENGTH",
     "interface Limiter",
     "function createLimiter",
-    "function normalizeEmail",
-    "function clientIp"
+    "function normalizeEmail"
    ],
    "params": [
     {
@@ -138776,12 +138815,26 @@
   }
  },
  "git": {
-  "sha": "d89e6c72b0ac4f81a3b03e950141f6d53668e875",
+  "sha": "bf02a0dd113c128591f7ba8521143786bceafb41",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
    {
-    "sha": "d89e6c7",
+    "sha": "bf02a0dd",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(login-guard): exige sessão para limpar tentativas e freia o registro anônimo (#1794)",
+    "files": [
+     "docs/agentes/banco.md",
+     "supabase/functions/login-guard/index.test.ts",
+     "supabase/functions/login-guard/index.ts",
+     "supabase/functions/login-guard/request.test.ts",
+     "supabase/functions/login-guard/request.ts",
+     "supabase/functions/password-reset-request/rules.ts"
+    ]
+   },
+   {
+    "sha": "d89e6c72",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(webhook): grava status do pedido e historico na mesma transacao (#1800)",
@@ -138809,7 +138862,7 @@
     ]
    },
    {
-    "sha": "72d30ed",
+    "sha": "72d30ede",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci(alerta): abre issue quando um workflow da main falha (#1807)",
@@ -138821,7 +138874,7 @@
     ]
    },
    {
-    "sha": "7b29523",
+    "sha": "7b295233",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "docs(agentes): corrige afirmacoes falsas nos documentos lidos por agentes (#1806)",
@@ -138835,7 +138888,7 @@
     ]
    },
    {
-    "sha": "ea95dfd",
+    "sha": "ea95dfdd",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(camadas): trava acesso novo ao banco em componentes e paginas (#1804)",
@@ -138849,7 +138902,7 @@
     ]
    },
    {
-    "sha": "c512969",
+    "sha": "c5129697",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(pedidos): unifica as listas de status e destrava eventos da Lalamove (#1797)",
@@ -138885,7 +138938,7 @@
     ]
    },
    {
-    "sha": "810d20a",
+    "sha": "810d20ad",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1813)",
@@ -138894,7 +138947,7 @@
     ]
    },
    {
-    "sha": "d26a06c",
+    "sha": "d26a06c2",
     "date": "2026-12-27",
     "author": "github-actions[bot]",
     "subject": "chore: atualiza o grafo do Graphify [auto] (#1814)",
@@ -138904,7 +138957,7 @@
     ]
    },
    {
-    "sha": "0960a40",
+    "sha": "0960a40d",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "feat(eventos): kit promo-tarefas 0.23.0, despachante da malha e banco do barramento (#1812)",
@@ -138941,7 +138994,7 @@
     ]
    },
    {
-    "sha": "33406c8",
+    "sha": "33406c84",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)",
@@ -138950,7 +139003,7 @@
     ]
    },
    {
-    "sha": "cc7dfac",
+    "sha": "cc7dfacc",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "ci: E2E só quando a PR muda a interface (#1811)",
@@ -138960,7 +139013,7 @@
     ]
    },
    {
-    "sha": "270d18c",
+    "sha": "270d18ca",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)",
@@ -138973,7 +139026,7 @@
     ]
    },
    {
-    "sha": "d2e17f9",
+    "sha": "d2e17f99",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)",
@@ -138987,7 +139040,7 @@
     ]
    },
    {
-    "sha": "53ed6eb",
+    "sha": "53ed6eb1",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)",
@@ -138997,7 +139050,7 @@
     ]
    },
    {
-    "sha": "886a2e2",
+    "sha": "886a2e27",
     "date": "2026-12-26",
     "author": "dependabot[bot]",
     "subject": "chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)",
@@ -139006,7 +139059,7 @@
     ]
    },
    {
-    "sha": "6cb21cf",
+    "sha": "6cb21cf2",
     "date": "2026-12-26",
     "author": "dependabot[bot]",
     "subject": "chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)",
@@ -139015,7 +139068,7 @@
     ]
    },
    {
-    "sha": "d2ef9e0",
+    "sha": "d2ef9e01",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)",
@@ -139024,7 +139077,7 @@
     ]
    },
    {
-    "sha": "0085983",
+    "sha": "00859837",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)",
@@ -139033,7 +139086,7 @@
     ]
    },
    {
-    "sha": "8a0d9c5",
+    "sha": "8a0d9c52",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)",
@@ -139096,7 +139149,7 @@
     ]
    },
    {
-    "sha": "a195e5d",
+    "sha": "a195e5d6",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "security(notification): exige papel operator+ para disparar notificacao (#1775)",
@@ -139106,7 +139159,7 @@
     ]
    },
    {
-    "sha": "3ccb790",
+    "sha": "3ccb7903",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)",
@@ -139116,7 +139169,7 @@
     ]
    },
    {
-    "sha": "4b6714e",
+    "sha": "4b6714e3",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)",
@@ -139126,7 +139179,7 @@
     ]
    },
    {
-    "sha": "5a6e786",
+    "sha": "5a6e7867",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)",
@@ -139136,7 +139189,7 @@
     ]
    },
    {
-    "sha": "1f42d1d",
+    "sha": "1f42d1d2",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)",
@@ -139146,7 +139199,7 @@
     ]
    },
    {
-    "sha": "a8ebe33",
+    "sha": "a8ebe33e",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)",
@@ -139158,7 +139211,7 @@
     ]
    },
    {
-    "sha": "aacf857",
+    "sha": "aacf857e",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): busca de CEP avisa o erro e o endereco encontrado (#1783)",
@@ -139168,7 +139221,7 @@
     ]
    },
    {
-    "sha": "74550f9",
+    "sha": "74550f95",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): caixas de selecao de pedido dizem qual pedido marcam (#1782)",
@@ -139179,7 +139232,7 @@
     ]
    },
    {
-    "sha": "3b6ef5e",
+    "sha": "3b6ef5e5",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): interruptores de permissao dizem qual permissao ligam (#1781)",
@@ -139189,7 +139242,7 @@
     ]
    },
    {
-    "sha": "0d64813",
+    "sha": "0d648133",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): preenchimento automatico e nome dos controles no acesso (#1780)",
@@ -139201,23 +139254,13 @@
     ]
    },
    {
-    "sha": "5ac8c09",
+    "sha": "5ac8c090",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): previa do pedido acessivel por teclado (#1779)",
     "files": [
      "src/components/ui/hover-preview.teclado.test.tsx",
      "src/components/ui/hover-preview.tsx"
-    ]
-   },
-   {
-    "sha": "cb27fd3",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): campo do codigo MFA ganha nome acessivel (#1778)",
-    "files": [
-     "src/components/auth/MFAVerify.nomeAcessivel.test.tsx",
-     "src/components/auth/MFAVerify.tsx"
     ]
    }
   ],
@@ -139229,6 +139272,10 @@
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "supabase/functions/login-guard/index.ts",
+    2
    ],
    [
     "docs/ci/MATRIZ_EDGE_TABELA.md",
@@ -139291,15 +139338,11 @@
     2
    ],
    [
-    "supabase/functions/_shared/dbError.test.ts",
+    "docs/agentes/banco.md",
     1
    ],
    [
-    "supabase/functions/_shared/dbError.ts",
-    1
-   ],
-   [
-    "supabase/functions/evaluate-driver/bloqueio-nao-gravado.test.ts",
+    "supabase/functions/login-guard/index.test.ts",
     1
    ]
   ]

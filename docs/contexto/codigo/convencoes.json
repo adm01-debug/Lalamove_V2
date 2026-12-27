@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (296)",
-   "supabase/functions/<edge> (187)",
+   "supabase/functions/<edge> (188)",
    "co-localizado (*.test) (78)"
   ],
   "edge_functions": "supabase/functions",
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(login-guard): exige sessão para limpar tentativas e freia o registro anônimo (#1794)",
    "fix(webhook): grava status do pedido e historico na mesma transacao (#1800)",
    "ci(alerta): abre issue quando um workflow da main falha (#1807)",
    "docs(agentes): corrige afirmacoes falsas nos documentos lidos por agentes (#1806)",
-   "chore(camadas): trava acesso novo ao banco em componentes e paginas (#1804)",
-   "fix(pedidos): unifica as listas de status e destrava eventos da Lalamove (#1797)"
+   "chore(camadas): trava acesso novo ao banco em componentes e paginas (#1804)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
