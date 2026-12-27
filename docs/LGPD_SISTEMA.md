@@ -57,7 +57,7 @@ Coberto por `docs/LGPD_MENSAGERIA.md` — `notification_messages`,
 
 `login_attempts`, `password_reset_requests`, `password_reset_tokens`,
 `new_device_alerts`, `rate_limit_logs`, `ip_whitelist`: e-mail e IP, para
-autenticar e conter abuso. `auth_logs` e `system_logs` guardam o log de acesso.
+autenticar e conter abuso. `auth_logs` guarda o log de acesso.
 
 ### Espelho de terceiros
 
@@ -87,7 +87,7 @@ guardam nome de tabela/função/erro, não conteúdo de linha.
 | Rota (`tracking_events_y*`) | 6 meses | cron `prune_tracking_events_partitions(6)` (jobid 2, dia 2 de cada mês) |
 | Posição atual (`driver_locations`, `order_geo_events`) | durante a corrida | sobrescrita pela posição seguinte |
 | Pedido e comprovante | 5 anos | obrigação fiscal/civil |
-| Log de acesso (`auth_logs`, `system_logs`) | 6 meses | obrigação do Marco Civil; `cleanup_old_observability_logs(30, 14)` roda diário |
+| Log de acesso (`auth_logs`) | 6 meses | obrigação do Marco Civil; sem expiração automática desde `20270105092000` (`cleanup_old_audit_logs()` fora da agenda, só sob demanda) |
 | IP em `login_attempts` | 7 dias | `cleanup_old_login_attempts()` no cron diário `run_daily_cleanup_with_logging` (jobid 4) |
 | Mensagem enviada (prévia) | 12 meses | ver `LGPD_MENSAGERIA.md` |
 | Descadastro (`notification_optouts`) | permanente | precisa sobreviver a toda reimportação |
