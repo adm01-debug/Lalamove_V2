@@ -4,8 +4,10 @@
 -- So acrescenta: nenhuma tabela, dado ou permissao existente muda.
 -- Rodar de novo da o mesmo resultado. Volta: supabase/rollbacks/, mesmo nome.
 
--- Troca numero de telefone por `***RESTRITO***` dentro de um texto livre.
-CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text)
+-- A mascara de telefone (`mascarar_telefones`) e criada pela 20270110012000, a gemea desta: aqui so se usa.
+-- Esta migration pode entrar na main antes da gemea, entao o nome nunca e citado isolado.
+
+CREATE OR REPLACE FUNCTION public.__nao_usar_marcador__(p_texto text)
 RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
   SELECT regexp_replace(
            p_texto,
