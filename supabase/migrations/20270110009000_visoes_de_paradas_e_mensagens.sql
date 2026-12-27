@@ -43,10 +43,13 @@ CREATE OR REPLACE VIEW public.notification_messages_operator_view WITH (security
         m.status, m.error_code, m.attempt, m.fallback_of, m.cost_cents, m.segments,
         m.provider_sequence, m.occurred_at, m.sent_at, m.delivered_at, m.read_at,
         m.failed_at, m.expires_at,
-        -- Retorno cru do provedor pode citar o destinatario.
+        -- Para os demais papeis, so as chaves que as telas usam: o resto pode trazer o retorno
+        -- cru do provedor.
         CASE
           WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.metadata
-          ELSE m.metadata - 'error' - 'attempts'
+          ELSE (SELECT COALESCE(jsonb_object_agg(e.chave, e.valor), '{}'::jsonb)
+                  FROM jsonb_each(CASE WHEN jsonb_typeof(m.metadata) = 'object' THEN m.metadata END) e(chave, valor)
+                 WHERE e.chave IN ('source', 'reason', 'operator_id', 'state', 'instance'))
         END AS metadata,
         m.created_at, m.updated_at
    FROM public.notification_messages m
