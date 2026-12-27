@@ -21,10 +21,8 @@ export default defineConfig({
   testIgnore: specsEmQuarentena(quarentena),
   // Gera `e2e/.auth/<papel>.json` (storageState por papel) antes da suíte.
   globalSetup: './e2e/global-setup.ts',
-  // Timeout conservador: fluxos de auth dependem de rede/backend e o primeiro
-  // carregamento em CI compila o bundle sob demanda (Vite dev) — 30 s reprovava
-  // o primeiro caso de cada worker por lentidao, nao por regressao.
-  timeout: 60_000,
+  // Timeout conservador: fluxos de auth dependem de rede/backend.
+  timeout: 30_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
