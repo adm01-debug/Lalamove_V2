@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 06:20 UTC
+
+- **colunas** adicionado (6): `public.evento_inbox.motivo`, `public.evento_inbox_sem_tratador.mais_antigo`, `public.evento_inbox_sem_tratador.mais_recente`, `public.evento_inbox_sem_tratador.origem`, `public.evento_inbox_sem_tratador.quantidade`, `public.evento_inbox_sem_tratador.tipo`
+- **functions** adicionado (1): `public.eventos_reprocessar_sem_tratador(p_tipo text, p_desde timestamp with time zone, p_limite integer)`
+- **functions** alterado (9): `public.evento_inbox_ao_receber()`, `public.evento_inbox_processar(p_evento_id uuid, p_processar text)`, `public.eventos_cron_valido(p_token text)`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.eventos_receber(p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb, p_processar text)`, `public.eventos_reprocessar_entrada(p_evento_id uuid)`, `public.eventos_republicar_sem_destino(p_tipo text, p_limite integer)`, `public.eventos_rota_testar(p_origem text, p_destino text)`, `public.eventos_segredo_destino(p_nome text)`
+- **grants** adicionado (1): `public.evento_inbox_sem_tratador:service_role`
+- **indexes** adicionado (1): `public.evento_inbox_motivo_idx`
+- **lints** removido (4): `view_security_definer:public.evento_fila_motivos`, `view_security_definer:public.evento_fila_saude`, `view_security_definer:public.evento_rota_entrada`, `view_security_definer:public.evento_rota_saude`
+- **migrations** adicionado (1): `20261226203000_barramento_kit_eventos_0230`
+- **views** adicionado (1): `public.evento_inbox_sem_tratador`
+- **views** alterado (4): `public.evento_fila_motivos`, `public.evento_fila_saude`, `public.evento_rota_entrada`, `public.evento_rota_saude`
+
 ## 2026-12-26 15:15 UTC
 
 - **colunas** adicionado (42): `public.contratos_produzidos.chave_negocio`, `public.contratos_produzidos.criado_em`, `public.contratos_produzidos.dono`, `public.contratos_produzidos.tipo`, `public.contratos_produzidos.versao`, `public.evento_fila_motivos.destino`, `public.evento_fila_motivos.mais_antiga`, `public.evento_fila_motivos.motivo`, `public.evento_fila_motivos.quantidade`, `public.evento_inbox_erros.erro`, `public.evento_inbox_erros.evento_id`, `public.evento_inbox_erros.primeiro_em`, `public.evento_inbox_erros.resolvido_em`, `public.evento_inbox_erros.tentativas`, `public.evento_inbox_erros.tipo`, `public.evento_inbox_erros.ultimo_em`, `public.evento_rota_entrada.origem`, `public.evento_rota_entrada.testes_recebidos`, `public.evento_rota_entrada.ultimo_teste_recebido_em`, `public.evento_rota_saude.ativo`, `public.evento_rota_saude.destino`, `public.evento_rota_saude.situacao`, `public.evento_rota_saude.ultima_entrega_real_em`, `public.evento_rota_saude.ultimo_teste_em`, `public.evento_rota_saude.ultimo_teste_entregue_em`, `public.evento_rota_saude.ultimo_teste_erro`, `public.evento_rota_saude.ultimo_teste_status`, `public.job_queue.dead_letter_reason`, `public.job_queue.dead_lettered_at`, `public.ui_navigation_events.click_grid`, `public.ui_navigation_events.created_at`, `public.ui_navigation_events.duration_ms`, `public.ui_navigation_events.event`, `public.ui_navigation_events.from_path`, `public.ui_navigation_events.id`, `public.ui_navigation_events.session_id`, `public.ui_navigation_events.task_id`, `public.ui_navigation_events.to_path`, `public.ui_navigation_events.user_id`, `public.ui_navigation_events.variante` … (+2)

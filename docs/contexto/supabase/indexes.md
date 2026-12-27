@@ -104,6 +104,7 @@ Uso e tamanho em `stats.md`.
 | public.email_verifications | email_verifications_pkey | btree | id | sim | sim |  |
 | public.email_verifications | email_verifications_token_hash_key | btree | token_hash | sim | sim |  |
 | public.evento_destinos | evento_destinos_pkey | btree | nome | sim | sim |  |
+| public.evento_inbox | evento_inbox_motivo_idx | btree | motivo, tipo, recebido_em | não | sim | `(motivo IS NOT NULL)` |
 | public.evento_inbox | evento_inbox_pkey | btree | evento_id | sim | sim |  |
 | public.evento_inbox | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  |
 | public.evento_inbox_erros | evento_inbox_erros_abertos_idx | btree | ultimo_em | não | sim | `(resolvido_em IS NULL)` |

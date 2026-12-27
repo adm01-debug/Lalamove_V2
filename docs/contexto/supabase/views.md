@@ -121,9 +121,9 @@ SELECT id,
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | não |
-| opções |  |
-| depende de | public.evento_inbox_erros, public.evento_publicacao_falha, public.outbox_entregas |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.evento_inbox, public.evento_inbox_erros, public.evento_publicacao_falha, public.outbox_entregas |
 | populada | n/a |
 | comentário |  |
 
@@ -158,7 +158,16 @@ UNION ALL
     count(*) AS quantidade,
     min(x.primeiro_em) AS mais_antiga
    FROM evento_inbox_erros x
-  WHERE x.resolvido_em IS NULL;
+  WHERE x.resolvido_em IS NULL
+ HAVING count(*) > 0
+UNION ALL
+ SELECT 'sem_tratador'::text AS motivo,
+    NULL::text AS destino,
+    count(*) AS quantidade,
+    min(i.recebido_em) AS mais_antiga
+   FROM evento_inbox i
+  WHERE i.processado_em IS NULL AND i.motivo = 'sem_tratador'::text
+ HAVING count(*) > 0;
 ```
 
 ## public.evento_fila_saude (view)
@@ -166,8 +175,8 @@ UNION ALL
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | não |
-| opções |  |
+| security_invoker | sim |
+| opções | security_invoker=true |
 | depende de | public.evento_destinos, public.evento_publicacao_falha, public.outbox, public.outbox_entregas |
 | populada | n/a |
 | comentário |  |
@@ -189,13 +198,38 @@ SELECT d.nome AS destino,
   GROUP BY d.nome, d.ativo;
 ```
 
+## public.evento_inbox_sem_tratador (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.evento_inbox, public.evento_inbox_erros |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT tipo,
+    origem,
+    count(*) AS quantidade,
+    min(recebido_em) AS mais_antigo,
+    max(recebido_em) AS mais_recente
+   FROM evento_inbox i
+  WHERE processado_em IS NULL AND (motivo = 'sem_tratador'::text OR (EXISTS ( SELECT 1
+           FROM evento_inbox_erros x
+          WHERE x.evento_id = i.evento_id AND x.resolvido_em IS NULL AND x.erro ~~ 'tipo_nao_tratado%'::text)))
+  GROUP BY tipo, origem;
+```
+
 ## public.evento_rota_entrada (view)
 
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | não |
-| opções |  |
+| security_invoker | sim |
+| opções | security_invoker=true |
 | depende de | public.evento_inbox |
 | populada | n/a |
 | comentário |  |
@@ -215,8 +249,8 @@ SELECT origem,
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | não |
-| opções |  |
+| security_invoker | sim |
+| opções | security_invoker=true |
 | depende de | public.evento_destinos, public.outbox, public.outbox_entregas |
 | populada | n/a |
 | comentário |  |

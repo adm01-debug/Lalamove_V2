@@ -4795,6 +4795,19 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "motivo",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "evento_id",
         "nullable": false,
         "position": 1,
@@ -4878,6 +4891,71 @@
         "position": 7,
         "schema": "public",
         "table": "evento_inbox_erros",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "evento_inbox_sem_tratador",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "evento_inbox_sem_tratador",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quantidade",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "evento_inbox_sem_tratador",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mais_antigo",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "evento_inbox_sem_tratador",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mais_recente",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "evento_inbox_sem_tratador",
         "type": "timestamp with time zone"
       },
       {
@@ -25815,9 +25893,13 @@
             {
               "file": "supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -25852,14 +25934,19 @@
             {
               "file": "supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.evento_inbox_ao_receber",
             "public.eventos_receber",
-            "public.eventos_reprocessar_entrada"
+            "public.eventos_reprocessar_entrada",
+            "public.eventos_reprocessar_sem_tratador"
           ],
           "triggers": [],
           "views": []
@@ -25869,7 +25956,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "5e787986b04d0be4",
+        "definition_sha": "5d47d7b583369e87",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -25887,8 +25974,13 @@
       {
         "args": "p_token text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/eventos-despachante/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -26024,9 +26116,13 @@
             {
               "file": "supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.eventos_republicar_sem_destino"
@@ -26065,9 +26161,13 @@
             {
               "file": "supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -26168,7 +26268,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "13faa87213404b52",
+        "definition_sha": "d32c2f9b1d4ee1d0",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -26178,6 +26278,41 @@
         "name": "eventos_reprocessar_entrada",
         "owner": "postgres",
         "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_tipo text, p_desde timestamp with time zone, p_limite integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "312f76a5a126cb83",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_reprocessar_sem_tratador",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -26194,9 +26329,13 @@
             {
               "file": "supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -26264,9 +26403,13 @@
             {
               "file": "supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -26295,8 +26438,13 @@
       {
         "args": "p_nome text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/eventos-despachante/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -31308,6 +31456,12 @@
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
+          "table": "evento_inbox_sem_tratador"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
           "table": "evento_publicacao_falha"
         },
         {
@@ -33841,6 +33995,22 @@
         "predicate": null,
         "schema": "public",
         "table": "evento_destinos"
+      },
+      {
+        "columns": [
+          "motivo",
+          "tipo",
+          "recebido_em"
+        ],
+        "definition": "CREATE INDEX evento_inbox_motivo_idx ON public.evento_inbox USING btree (motivo, tipo, recebido_em) WHERE (motivo IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "evento_inbox_motivo_idx",
+        "predicate": "(motivo IS NOT NULL)",
+        "schema": "public",
+        "table": "evento_inbox"
       },
       {
         "columns": [
@@ -37615,30 +37785,6 @@
     ],
     "lints": [
       {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.evento_fila_motivos",
-        "severity": "ALTA"
-      },
-      {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.evento_fila_saude",
-        "severity": "ALTA"
-      },
-      {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.evento_rota_entrada",
-        "severity": "ALTA"
-      },
-      {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.evento_rota_saude",
-        "severity": "ALTA"
-      },
-      {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.bitrix24_legado_arquivado",
@@ -39376,6 +39522,11 @@
         "name": "alert_configurations_mensageria_operacional",
         "statements": null,
         "version": "20261226153100"
+      },
+      {
+        "name": "barramento_kit_eventos_0230",
+        "statements": null,
+        "version": "20261226203000"
       },
       {
         "name": "pausa_rotinas_de_expurgo",
@@ -45214,19 +45365,22 @@
       },
       {
         "comment": null,
-        "definition": " SELECT 'sem_destino'::text AS motivo,\n    NULL::text AS destino,\n    count(*) AS quantidade,\n    min(f.criado_em) AS mais_antiga\n   FROM evento_publicacao_falha f\n  WHERE f.motivo = 'sem_destino'::text AND f.republicado_em IS NULL\n  GROUP BY 'sem_destino'::text\nUNION ALL\n SELECT 'entrega_morta'::text AS motivo,\n    e.destino,\n    count(*) AS quantidade,\n    min(e.proxima_tentativa_em) AS mais_antiga\n   FROM outbox_entregas e\n  WHERE e.status = 'morto'::text\n  GROUP BY e.destino\nUNION ALL\n SELECT 'entrega_com_erro'::text AS motivo,\n    e.destino,\n    count(*) AS quantidade,\n    min(e.proxima_tentativa_em) AS mais_antiga\n   FROM outbox_entregas e\n  WHERE e.status = 'erro'::text\n  GROUP BY e.destino\nUNION ALL\n SELECT 'inbox_com_erro'::text AS motivo,\n    NULL::text AS destino,\n    count(*) AS quantidade,\n    min(x.primeiro_em) AS mais_antiga\n   FROM evento_inbox_erros x\n  WHERE x.resolvido_em IS NULL;",
+        "definition": " SELECT 'sem_destino'::text AS motivo,\n    NULL::text AS destino,\n    count(*) AS quantidade,\n    min(f.criado_em) AS mais_antiga\n   FROM evento_publicacao_falha f\n  WHERE f.motivo = 'sem_destino'::text AND f.republicado_em IS NULL\n  GROUP BY 'sem_destino'::text\nUNION ALL\n SELECT 'entrega_morta'::text AS motivo,\n    e.destino,\n    count(*) AS quantidade,\n    min(e.proxima_tentativa_em) AS mais_antiga\n   FROM outbox_entregas e\n  WHERE e.status = 'morto'::text\n  GROUP BY e.destino\nUNION ALL\n SELECT 'entrega_com_erro'::text AS motivo,\n    e.destino,\n    count(*) AS quantidade,\n    min(e.proxima_tentativa_em) AS mais_antiga\n   FROM outbox_entregas e\n  WHERE e.status = 'erro'::text\n  GROUP BY e.destino\nUNION ALL\n SELECT 'inbox_com_erro'::text AS motivo,\n    NULL::text AS destino,\n    count(*) AS quantidade,\n    min(x.primeiro_em) AS mais_antiga\n   FROM evento_inbox_erros x\n  WHERE x.resolvido_em IS NULL\n HAVING count(*) > 0\nUNION ALL\n SELECT 'sem_tratador'::text AS motivo,\n    NULL::text AS destino,\n    count(*) AS quantidade,\n    min(i.recebido_em) AS mais_antiga\n   FROM evento_inbox i\n  WHERE i.processado_em IS NULL AND i.motivo = 'sem_tratador'::text\n HAVING count(*) > 0;",
         "depends_on": [
+          "public.evento_inbox",
           "public.evento_inbox_erros",
           "public.evento_publicacao_falha",
           "public.outbox_entregas"
         ],
         "kind": "view",
         "name": "evento_fila_motivos",
-        "options": null,
+        "options": [
+          "security_invoker=true"
+        ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": false
+        "security_invoker": true
       },
       {
         "comment": null,
@@ -45239,11 +45393,30 @@
         ],
         "kind": "view",
         "name": "evento_fila_saude",
-        "options": null,
+        "options": [
+          "security_invoker=true"
+        ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": false
+        "security_invoker": true
+      },
+      {
+        "comment": null,
+        "definition": " SELECT tipo,\n    origem,\n    count(*) AS quantidade,\n    min(recebido_em) AS mais_antigo,\n    max(recebido_em) AS mais_recente\n   FROM evento_inbox i\n  WHERE processado_em IS NULL AND (motivo = 'sem_tratador'::text OR (EXISTS ( SELECT 1\n           FROM evento_inbox_erros x\n          WHERE x.evento_id = i.evento_id AND x.resolvido_em IS NULL AND x.erro ~~ 'tipo_nao_tratado%'::text)))\n  GROUP BY tipo, origem;",
+        "depends_on": [
+          "public.evento_inbox",
+          "public.evento_inbox_erros"
+        ],
+        "kind": "view",
+        "name": "evento_inbox_sem_tratador",
+        "options": [
+          "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
       },
       {
         "comment": null,
@@ -45253,11 +45426,13 @@
         ],
         "kind": "view",
         "name": "evento_rota_entrada",
-        "options": null,
+        "options": [
+          "security_invoker=true"
+        ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": false
+        "security_invoker": true
       },
       {
         "comment": null,
@@ -45269,11 +45444,13 @@
         ],
         "kind": "view",
         "name": "evento_rota_saude",
-        "options": null,
+        "options": [
+          "security_invoker=true"
+        ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": false
+        "security_invoker": true
       },
       {
         "comment": null,

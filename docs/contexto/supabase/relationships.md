@@ -415,6 +415,7 @@ erDiagram
         jsonb dados
         timestamp_with_time_zone recebido_em
         timestamp_with_time_zone processado_em
+        text motivo
     }
     public_evento_inbox_erros {
         uuid evento_id PK

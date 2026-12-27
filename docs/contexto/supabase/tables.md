@@ -28,7 +28,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.edge_secrets](tables/public/edge_secrets.md) | table | sim | 0 | 4 | não | Cofre de chaves de servico lido por edges e por RPC SECURITY DEFINER. Sem policy de SELECT: o valor nunca vai ao navegador. |
 | [public.email_verifications](tables/public/email_verifications.md) | table | sim | 4 | 7 | não | Tokens de verificacao de email com expiracao. |
 | [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 0 | 8 | não |  |
-| [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 0 | 8 | não |  |
+| [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 0 | 9 | não |  |
 | [public.evento_inbox_erros](tables/public/evento_inbox_erros.md) | table | sim | 0 | 7 | não |  |
 | [public.evento_publicacao_falha](tables/public/evento_publicacao_falha.md) | table | sim | 0 | 11 | não |  |
 | [public.ext_cargos](tables/public/ext_cargos.md) | table | sim | 1 | 6 | não | Espelho de Departamento_Pessoal_V3.cargos. Fonte unica: DP. |

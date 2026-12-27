@@ -10,7 +10,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
-| usada por views | public.evento_rota_entrada |
+| usada por views | public.evento_fila_motivos, public.evento_inbox_sem_tratador, public.evento_rota_entrada |
 
 
 ## Colunas
@@ -25,6 +25,7 @@
 | 6 | `dados` | `jsonb` | não | `'{}'::jsonb` |  |  |
 | 7 | `recebido_em` | `timestamp with time zone` | não | `now()` |  |  |
 | 8 | `processado_em` | `timestamp with time zone` | sim |  |  |  |
+| 9 | `motivo` | `text` | sim |  |  |  |
 
 
 ## Constraints
@@ -45,6 +46,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| evento_inbox_motivo_idx | btree | motivo, tipo, recebido_em | não | sim | `(motivo IS NOT NULL)` | `CREATE INDEX evento_inbox_motivo_idx ON public.evento_inbox USING btree (motivo, tipo, recebido_em) WHERE (motivo IS NOT NULL)` |
 | evento_inbox_pkey | btree | evento_id | sim | sim |  | `CREATE UNIQUE INDEX evento_inbox_pkey ON public.evento_inbox USING btree (evento_id)` |
 | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  | `CREATE INDEX evento_inbox_tipo_idx ON public.evento_inbox USING btree (tipo, recebido_em)` |
 

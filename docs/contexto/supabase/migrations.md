@@ -318,6 +318,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261224230000 | [](migrations/20261224230000.sql) | 0 |
 | 20261226093000 | [policies_mortas_e_leitura_com_mfa](migrations/20261226093000_policies_mortas_e_leitura_com_mfa.sql) | 10 |
 | 20261226153100 | [alert_configurations_mensageria_operacional](migrations/20261226153100_alert_configurations_mensageria_operacional.sql) | 0 |
+| 20261226203000 | [barramento_kit_eventos_0230](migrations/20261226203000_barramento_kit_eventos_0230.sql) | 0 |
 | 20261226210000 | [pausa_rotinas_de_expurgo](migrations/20261226210000_pausa_rotinas_de_expurgo.sql) | 3 |
 | 20261227100000 | [realtime_notification_messages](migrations/20261227100000_realtime_notification_messages.sql) | 0 |
 | 20261227100100 | [listar_operadores_mensagem](migrations/20261227100100_listar_operadores_mensagem.sql) | 0 |
