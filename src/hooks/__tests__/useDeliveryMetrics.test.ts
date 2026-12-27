@@ -64,6 +64,26 @@ describe('useDeliveryMetrics', () => {
     expect(m.todayCancelled).toBe(1);
   });
 
+  it('conta como pendente tambem QUOTED, ASSIGNING_DRIVER e DELIVERING', async () => {
+    const orders = ['QUOTED', 'ASSIGNING_DRIVER', 'DELIVERING'].map((status) => ({
+      status,
+      vehicle_type: 'CAR',
+      scheduled_at: null,
+      actual_delivery: null,
+      estimated_delivery: null,
+      created_at: '2026-03-15T08:00:00Z',
+    }));
+    (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() =>
+      chainable({ data: orders, error: null })
+    );
+
+    const { useDeliveryMetrics } = await import('../useDeliveryMetrics');
+    const { result } = renderHook(() => useDeliveryMetrics(), { wrapper: createWrapper() });
+
+    await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data!.pendingOrders).toBe(3);
+  });
+
   it('deve retornar zeros sem dados', async () => {
     (supabase.from as ReturnType<typeof vi.fn>).mockImplementation(() =>
       chainable({ data: [], error: null })

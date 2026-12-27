@@ -550,6 +550,7 @@ export type sistema_t = {
     }
   ui_navigation_events: {
         Row: {
+          click_grid: string | null
           created_at: string
           duration_ms: number | null
           event: string
@@ -559,10 +560,12 @@ export type sistema_t = {
           task_id: string | null
           to_path: string | null
           user_id: string
+          variante: string | null
           via: string | null
           viewport: string | null
         }
         Insert: {
+          click_grid?: string | null
           created_at?: string
           duration_ms?: number | null
           event: string
@@ -572,10 +575,12 @@ export type sistema_t = {
           task_id?: string | null
           to_path?: string | null
           user_id?: string
+          variante?: string | null
           via?: string | null
           viewport?: string | null
         }
         Update: {
+          click_grid?: string | null
           created_at?: string
           duration_ms?: number | null
           event?: string
@@ -585,6 +590,7 @@ export type sistema_t = {
           task_id?: string | null
           to_path?: string | null
           user_id?: string
+          variante?: string | null
           via?: string | null
           viewport?: string | null
         }
