@@ -109,4 +109,28 @@ export type contrato_t = {
         }
         Relationships: []
     }
+  contratos_produzidos: {
+        Row: {
+          chave_negocio: string | null
+          criado_em: string
+          dono: string
+          tipo: string
+          versao: number
+        }
+        Insert: {
+          chave_negocio?: string | null
+          criado_em?: string
+          dono: string
+          tipo: string
+          versao: number
+        }
+        Update: {
+          chave_negocio?: string | null
+          criado_em?: string
+          dono?: string
+          tipo?: string
+          versao?: number
+        }
+        Relationships: []
+  },
 };
