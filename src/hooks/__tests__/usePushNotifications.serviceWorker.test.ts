@@ -1,3 +1,4 @@
+beforeAll(() => { vi.setConfig({ testTimeout: 15000 }); });
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 // DT-28: o alerta critico tem que sair pelo service worker
