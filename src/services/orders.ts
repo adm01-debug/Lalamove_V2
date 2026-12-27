@@ -2,6 +2,7 @@ import { logger } from '@/utils/logger';
 import { supabase } from '@/integrations/supabase/client';
 import type { Order, OrderStatus, VehicleType } from '@/types';
 import { buildOrdersFilter } from '@/lib/orderSearch';
+import { TELEFONE_INDISPONIVEL } from '@/lib/telefoneRestrito';
 
 export type OrderStatusFilter = OrderStatus | 'ALL';
 
@@ -15,14 +16,53 @@ export interface OrdersResult {
   totalPages: number;
 }
 
+// Coluna a coluna: a tabela nao entrega telefone a quem esta logado, e `*` pediria
+// tambem esses campos e derrubaria a lista inteira. Telefone vem das visoes, que
+// decidem pelo papel. As visoes nao servem para o resto: nao trazem comprovante
+// nem Guardian (`requires_pod`, `pod_received`, `supplier_contact`...).
 const ORDERS_COLUNAS = `
-  *,
-  drivers:driver_id (
+  id, lalamove_id, internal_order_id, status, pickup_address, delivery_address,
+  customer_name, scheduled_at, estimated_delivery, actual_delivery, driver_id,
+  vehicle_type, total_cost, currency, tags, supplier_contact, auto_notify_supplier,
+  stalled_threshold_minutes, requires_pod, pod_received, share_link, created_at, updated_at,
+  drivers:drivers_safe_view (
     name,
     phone,
     lalamove_id
   )
 `;
+
+/** Ids por consulta: 100 uuids cabem com folga no limite de tamanho da URL. */
+const TELEFONES_POR_LOTE = 100;
+
+/**
+ * Junta o telefone do cliente (inteiro ou mascarado, conforme o papel) aos pedidos.
+ * Falha aqui nao derruba a lista: o pedido continua operavel e o campo avisa que o
+ * telefone esta indisponivel, em vez de sumir.
+ */
+async function comTelefoneDoCliente(linhas: unknown[]): Promise<Record<string, unknown>[]> {
+  const pedidos = linhas as Record<string, unknown>[];
+  const ids = pedidos.map((pedido) => pedido.id as string);
+  const lotes: string[][] = [];
+  for (let i = 0; i < ids.length; i += TELEFONES_POR_LOTE) {
+    lotes.push(ids.slice(i, i + TELEFONES_POR_LOTE));
+  }
+
+  const telefones = new Map<string, string>();
+  await Promise.all(lotes.map(async (lote) => {
+    const { data, error } = await supabase
+      .from('orders_operator_view')
+      .select('id, customer_phone')
+      .in('id', lote);
+    if (error) {
+      logger.error('Error fetching customer phones:', error);
+      lote.forEach((id) => telefones.set(id, TELEFONE_INDISPONIVEL));
+      return;
+    }
+    data?.forEach((linha) => telefones.set(linha.id ?? '', linha.customer_phone ?? ''));
+  }));
+  return pedidos.map((pedido) => ({ ...pedido, customer_phone: telefones.get(pedido.id as string) }));
+}
 
 /** Guarda defensiva: o hook também é chamado de fora da página, e NaN/0/negativo gera intervalo inválido. */
 function normalizarPagina(page: number): number {
@@ -61,7 +101,7 @@ export async function fetchOrders(
     throw error;
   }
 
-  return buildResult(data, count, safePage, pageSize);
+  return buildResult(await comTelefoneDoCliente(data ?? []), count, safePage, pageSize);
 }
 
 function mapOrder(order: Record<string, unknown>): Order {
@@ -99,13 +139,13 @@ function mapOrder(order: Record<string, unknown>): Order {
 }
 
 function buildResult(
-  data: unknown[] | null,
+  data: Record<string, unknown>[],
   count: number | null,
   page: number,
   pageSize: number = PEDIDOS_PAGE_SIZE,
 ): OrdersResult {
   const totalCount = count ?? 0;
-  const orders = (data || []).map((order) => mapOrder(order as Record<string, unknown>));
+  const orders = data.map(mapOrder);
 
   return {
     orders,
@@ -128,7 +168,9 @@ export async function fetchOrderById(id: string): Promise<Order | null> {
     logger.error('Error fetching order by id:', error);
     throw error;
   }
-  return data ? mapOrder(data as Record<string, unknown>) : null;
+  if (!data) return null;
+  const [pedido] = await comTelefoneDoCliente([data]);
+  return mapOrder(pedido);
 }
 
 const EXPORT_PAGE_SIZE = 1000;
@@ -145,7 +187,7 @@ export async function fetchAllOrders(status?: OrderStatusFilter, query?: string)
     const from = pagina * EXPORT_PAGE_SIZE;
     let q = supabase
       .from('lalamove_orders')
-      .select(`*, drivers:driver_id (name, phone, lalamove_id)`);
+      .select(ORDERS_COLUNAS);
     if (status && status !== 'ALL') q = q.eq('status', status);
     if (searchFilter) q = q.or(searchFilter);
     const { data, error } = await q
@@ -155,7 +197,7 @@ export async function fetchAllOrders(status?: OrderStatusFilter, query?: string)
       logger.error('Error fetching orders for export:', error);
       throw error;
     }
-    const lote = (data || []).map((order) => mapOrder(order as Record<string, unknown>));
+    const lote = (await comTelefoneDoCliente(data ?? [])).map(mapOrder);
     todos.push(...lote);
     if (lote.length < EXPORT_PAGE_SIZE) break;
   }
