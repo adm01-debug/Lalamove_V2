@@ -17,6 +17,7 @@
 | `dp-sync` | `ext_cargos`, `ext_colaboradores`, `ext_departamentos` | — | — | — |
 | `escalate-alerts` | — | `get_pending_escalations` | — | — |
 | `evaluate-driver` | `alerts`, `driver_approval_queue`, `driver_evaluations`, `drivers`, `lalamove_orders`, `rate_limit_logs`, `risk_rules` | `driver_incident_stats` | — | — |
+| `eventos-despachante` | — | `eventos_cron_valido`, `eventos_segredo_destino` | — | — |
 | `eventos-inbox` | — | — | — | — |
 | `external-companies` | `vw_cadastros_externos` | — | `config.table`, `getConfig.table`, `listConfig.table` | — |
 | `external-db-bridge` | `query_telemetry` | — | `payload.table` | — |
@@ -29,7 +30,7 @@
 | `lalamove-gateway` | `alerts`, `lalamove_rate_limits` | `claim_alert_notification` | — | — |
 | `lalamove-token-refresh` | `alerts`, `lalamove_uapi_sessions`, `lalamove_uapi_snapshot`, `webhook_events` | `claim_alert_notification`, `resolve_alerts_por_titulo` | — | — |
 | `lalamove-uapi` | `lalamove_orders`, `lalamove_uapi_sessions`, `lalamove_uapi_snapshot`, `lalamove_uapi_statement_item`, `lalamove_uapi_write_queue` | `get_active_uapi_token` | — | — |
-| `lalamove-webhook` | `active_tracking`, `alerts`, `driver_locations`, `drivers`, `feature_flags`, `lalamove_order_replacements`, `lalamove_orders`, `lalamove_status_history`, `lalamove_stop_proofs`, `lalamove_stops`, `tracking_events`, `webhook_events` | `add_job`, `end_order_tracking` | — | — |
+| `lalamove-webhook` | `active_tracking`, `alerts`, `driver_locations`, `drivers`, `feature_flags`, `lalamove_order_replacements`, `lalamove_orders`, `lalamove_status_history`, `lalamove_stop_proofs`, `lalamove_stops`, `tracking_events`, `webhook_events` | `add_job`, `aplicar_transicao_status_pedido`, `end_order_tracking` | — | — |
 | `llm-wh` | — | — | — | — |
 | `login-guard` | — | `check_login_lockout_v2`, `clear_login_attempts`, `record_failed_login_v2` | — | — |
 | `mcp-query` | `query_telemetry` | `can_run_db_diagnostics`, `mcp_introspect` | — | — |
@@ -116,6 +117,7 @@
 | RPC | Funções |
 |---|---|
 | `add_job` | `lalamove-webhook` |
+| `aplicar_transicao_status_pedido` | `lalamove-webhook` |
 | `can_run_db_diagnostics` | `mcp-query` |
 | `check_login_lockout_v2` | `login-guard` |
 | `claim_alert_notification` | `lalamove-api`, `lalamove-gateway`, `lalamove-token-refresh`, `send-notification` |
@@ -124,6 +126,8 @@
 | `edge_secret` | `new-device-alert` |
 | `email_has_account` | `password-reset-request` |
 | `end_order_tracking` | `lalamove-webhook` |
+| `eventos_cron_valido` | `eventos-despachante` |
+| `eventos_segredo_destino` | `eventos-despachante` |
 | `geo_budget_status` | `geo-gateway` |
 | `geo_emit_event` | `job-worker` |
 | `geo_usage_increment` | `check-external-api`, `geo-gateway` |

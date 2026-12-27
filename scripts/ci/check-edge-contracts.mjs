@@ -9,7 +9,7 @@
 // mas ele parte do registro: uma edge nova que nunca foi registrada passava
 // liso. Esta guarda comeca pelo disco e cobra o caminho contrario.
 //
-// Excecoes: as 4 edges que de proposito nao validam payload de negocio
+// Excecoes: as 5 edges que de proposito nao validam payload de negocio
 // (legadas de manutencao, `report-uri` do navegador e webhook de terceiro com
 // corpo livre). Adicionar nome aqui exige motivo no comentario.
 //
@@ -44,6 +44,9 @@ export const SEM_CONTRATO_POR_DESENHO = new Map([
   // evento da malha nasceria marcado como obsoleto; e o index.ts e copia literal
   // do kit, conferida por scripts/check-promo-tarefas.mjs, que reprova se editado.
   ["eventos-inbox", "recebedor da malha: contrato e do ecossistema (contratos/eventos/*), assinatura HMAC sobre bytes crus"],
+  // Despachante da malha (mesmo kit): quem chama e o pg_cron, sem corpo; a
+  // autenticacao e o header x-cron-secret e o index.ts tambem e copia literal.
+  ["eventos-despachante", "despachante da malha: chamado pelo cron, nao le corpo, autentica por x-cron-secret"],
 ]);
 
 /** Nomes de contrato declarados em `CONTRACT_REGISTRY` (chaves no topo do objeto). */

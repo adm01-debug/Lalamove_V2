@@ -209,3 +209,9 @@ verify_jwt = false
 # fica false — quem chama e outro sistema, nao um usuario logado.
 [functions.eventos-inbox]
 verify_jwt = false
+
+# Despachante da malha de eventos (kit promo-tarefas): entrega a outbox aos
+# destinos, assinada. Quem chama e o pg_cron via pg_net, sem JWT; a funcao
+# recusa com 401 quem nao mandar o x-cron-secret certo.
+[functions.eventos-despachante]
+verify_jwt = false

@@ -22,6 +22,18 @@ export const RANK: Readonly<Record<string, number>> = {
   EXPIRED: 4,
 };
 
+/**
+ * Posto do status que ja esta no pedido. Cobre o enum inteiro: `QUOTED`,
+ * `ASSIGNING_DRIVER` e `DELIVERING` sao estados gravados validos, mas nunca
+ * destino de um evento (a traducao abaixo nao os produz).
+ */
+const POSTO_ATUAL: Readonly<Record<string, number>> = {
+  ...RANK,
+  QUOTED: 0,
+  ASSIGNING_DRIVER: 0,
+  DELIVERING: 2,
+};
+
 /** Estados finais: nunca sao "regredidos" por um evento atrasado. */
 export const TERMINAL: ReadonlySet<string> = new Set([
   'COMPLETED',
@@ -69,9 +81,10 @@ export type TransitionDecision =
  * - `oldStatus` terminal -> nunca aplica.
  * - posto novo < posto atual -> evento atrasado, nao aplica.
  * - mesmo status -> nao aplica (nada a gravar).
- * - `previousStatus` (o que a Lalamove diz que era antes) divergente do estado
- *   atual -> evento fora de ordem, nao aplica.
- * - status desconhecido -> nao aplica.
+ * - `previousStatus` (o que a Lalamove diz que era antes) em etapa diferente do
+ *   estado atual -> evento fora de ordem, nao aplica. `ASSIGNING_DRIVER`,
+ *   `PENDING`, `MATCHED` e `QUOTED` sao a mesma etapa.
+ * - status desconhecido (novo ou atual) -> nao aplica.
  */
 export function decideTransition(
   oldStatus: string | null | undefined,
@@ -84,14 +97,13 @@ export function decideTransition(
   if (atual !== null) {
     if (TERMINAL.has(atual)) return { apply: false, reason: 'terminal' };
     if (atual === newStatus) return { apply: false, reason: 'same_status' };
-    const postoAtual = RANK[atual];
-    if (postoAtual !== undefined && RANK[newStatus] < postoAtual) {
-      return { apply: false, reason: 'regression' };
-    }
+    const postoAtual = POSTO_ATUAL[atual];
+    if (postoAtual === undefined) return { apply: false, reason: 'unknown_status' };
+    if (RANK[newStatus] < postoAtual) return { apply: false, reason: 'regression' };
   }
 
   const anterior = mapLalamoveStatus(previousStatus);
-  if (anterior !== null && atual !== null && anterior !== atual) {
+  if (anterior !== null && atual !== null && POSTO_ATUAL[anterior] !== POSTO_ATUAL[atual]) {
     return { apply: false, reason: 'previous_status_mismatch' };
   }
 
