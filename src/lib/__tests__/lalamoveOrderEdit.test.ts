@@ -9,6 +9,7 @@ import {
   MAX_PRIORITY_FEE_BRL,
   type EditableStop,
 } from '../lalamoveOrderEdit';
+import { TELEFONE_RESTRITO } from '../telefoneRestrito';
 
 describe('normalizeOrderStatus', () => {
   it('mapeia aliases legados para o enum canônico', () => {
@@ -159,6 +160,17 @@ describe('validateEditOrderStops', () => {
     edited[1].address = 'Rua B, 250 - Vila';
     const v = validateEditOrderStops(stops, edited);
     expect(v).toEqual({ valid: true, error: null, changedIndexes: [1] });
+  });
+
+  it('aceita a mascara de telefone intocada, mas nao digitada por cima de um numero', () => {
+    const mascaradas = stops.map((s) => ({ ...s, contactPhone: TELEFONE_RESTRITO }));
+    const edited = mascaradas.map((s) => ({ ...s }));
+    edited[1].address = 'Rua B, 250 - Vila';
+    expect(validateEditOrderStops(mascaradas, edited)).toEqual({ valid: true, error: null, changedIndexes: [1] });
+    expect(buildEditOrderStopsPatch(edited)[0].phone).toBe(TELEFONE_RESTRITO);
+
+    const trocada = stops.map((s) => ({ ...s, contactPhone: TELEFONE_RESTRITO }));
+    expect(validateEditOrderStops(stops, trocada).valid).toBe(false);
   });
 
   it('recusa telefone sem DDD', () => {
