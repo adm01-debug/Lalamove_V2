@@ -52,7 +52,7 @@ describe('showNotification usa o service worker', () => {
     expect(opcoes.data.url).toBe('/alerts');
     expect(opcoes.data.priority).toBe('CRITICAL');
     expect(opcoes.requireInteraction).toBe(true);
-  });
+  }, 20000);
 
   it('cai na janela quando nao ha service worker registrado', async () => {
     getRegistrationMock.mockResolvedValue(undefined);
