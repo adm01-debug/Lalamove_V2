@@ -45,6 +45,8 @@
   "supabase/functions/_shared/cors-edges.test.ts",
   "supabase/functions/_shared/cors.test.ts",
   "supabase/functions/_shared/cors.ts",
+  "supabase/functions/_shared/dbError.test.ts",
+  "supabase/functions/_shared/dbError.ts",
   "supabase/functions/_shared/describe.test.ts",
   "supabase/functions/_shared/describe.ts",
   "supabase/functions/_shared/despacho-alerta.test.ts",
@@ -77,6 +79,7 @@
   "supabase/functions/_shared/messaging/__tests__/rateLimitRecipientFilter.test.ts",
   "supabase/functions/_shared/messaging/auto-notices.test.ts",
   "supabase/functions/_shared/messaging/auto-notices.ts",
+  "supabase/functions/_shared/messaging/channel-state.ts",
   "supabase/functions/_shared/messaging/colaboradores-dp.test.ts",
   "supabase/functions/_shared/messaging/colaboradores-dp.ts",
   "supabase/functions/_shared/messaging/dispatch.test.ts",
@@ -166,7 +169,7 @@
    "servico": "Notificações/Alertas",
    "entrada": "supabase/functions/check-driver-alerts/index.ts",
    "arquivos": 1,
-   "linhas": 440,
+   "linhas": 441,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -353,7 +356,7 @@
    "servico": "Motoristas",
    "entrada": "supabase/functions/evaluate-driver/index.ts",
    "arquivos": 4,
-   "linhas": 1071,
+   "linhas": 1091,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -401,7 +404,7 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   },
   {
    "nome": "eventos-despachante",
@@ -707,8 +710,8 @@
    "nome": "job-worker",
    "servico": "Fila de jobs",
    "entrada": "supabase/functions/job-worker/index.ts",
-   "arquivos": 2,
-   "linhas": 1666,
+   "arquivos": 3,
+   "linhas": 1713,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -744,6 +747,7 @@
    "usa_shared": [
     "contract.ts",
     "cors.ts",
+    "dbError.ts",
     "describe.ts",
     "dispatcher.ts",
     "fallback.ts",
@@ -763,14 +767,14 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 8
+   "testes": 9
   },
   {
    "nome": "lalamove-api",
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
    "arquivos": 14,
-   "linhas": 3385,
+   "linhas": 3429,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -846,7 +850,7 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 24
+   "testes": 25
   },
   {
    "nome": "lalamove-gateway",
@@ -1007,8 +1011,8 @@
    "nome": "lalamove-webhook",
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-webhook/index.ts",
-   "arquivos": 11,
-   "linhas": 2223,
+   "arquivos": 12,
+   "linhas": 2360,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1031,6 +1035,7 @@
    ],
    "rpcs": [
     "add_job",
+    "aplicar_transicao_status_pedido",
     "end_order_tracking"
    ],
    "env": [
@@ -1049,6 +1054,7 @@
     "contract.ts",
     "corridaEventos.ts",
     "cors.ts",
+    "dbError.ts",
     "describe.ts",
     "httpTimeout.ts",
     "logger.ts",
@@ -1072,7 +1078,7 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 18
+   "testes": 19
   },
   {
    "nome": "llm-wh",
@@ -1814,7 +1820,7 @@
    "servico": null,
    "entrada": "supabase/functions/zapp-callback/index.ts",
    "arquivos": 5,
-   "linhas": 1540,
+   "linhas": 1537,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -1846,6 +1852,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "channel-state.ts",
     "contract.ts",
     "cors.ts",
     "inbound-actions.ts",

@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `c512969714ef38e063f5bcf3cdfdde02de4248c7` (2026-12-27T09:30:47-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `d89e6c72b0ac4f81a3b03e950141f6d53668e875` (2026-12-27T09:33:28-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1487), SQL (401), Markdown (192), JavaScript (157), JSON (56), YAML (17), Shell (10), Python (8)
+- linguagens: TypeScript (1496), SQL (403), Markdown (192), JavaScript (160), JSON (57), YAML (18), Shell (10), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2390 |
-| arquivos_codigo | 1642 |
-| linhas_codigo | 240998 |
+| arquivos_total | 2406 |
+| arquivos_codigo | 1654 |
+| linhas_codigo | 242232 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -47,11 +47,11 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | hooks | 158 |
 | edge_functions | 36 |
 | tabelas | 106 |
-| migrations | 369 |
+| migrations | 370 |
 | cron_jobs | 39 |
-| testes | 676 |
-| workflows | 11 |
-| scripts | 134 |
+| testes | 684 |
+| workflows | 12 |
+| scripts | 135 |
 | docs_md | 192 |
 
 ## Onde ficam as coisas
@@ -59,10 +59,10 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (213), src/pages (127), src/hooks (6)
 - hooks: src/hooks (125), src/components (27), src/pages (4)
 - servicos_logica: src/lib (74), src/integrations (23), src/services (11)
-- testes: co-localizado (__tests__) (296), supabase/functions/<edge> (182), co-localizado (*.test) (78)
+- testes: co-localizado (__tests__) (296), supabase/functions/<edge> (187), co-localizado (*.test) (78)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/ci (45), scripts/legacy (21), scripts/db-audit (20)
+- scripts: scripts/ci (46), scripts/legacy (21), scripts/db-audit (20)
 - rotas: src/App.tsx
 - menu: src/components/layout/AppLayout.tsx, src/components/layout/MobileBottomNav.tsx, src/components/layout/sidebar-config.ts, src/lib/shortcuts.ts, src/routes/route-config.ts
 - docs: docs (42), (raiz) (5), .github (1)
@@ -82,7 +82,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | components/notifications | 0 | 0 | 6 | 4 | 0 | 0 |
 | components/orders | 0 | 0 | 52 | 66 | 10 | 15 |
 | components/ui | 0 | 0 | 73 | 21 | 0 | 4 |
-| functions | 0 | 0 | 184 | 0 | 9 | 62 |
+| functions | 0 | 0 | 188 | 0 | 9 | 62 |
 | hooks | 0 | 0 | 131 | 301 | 20 | 54 |
 | hooks/advancedReports | 0 | 0 | 5 | 3 | 1 | 2 |
 | integrations/supabase | 0 | 0 | 22 | 0 | 0 | 0 |
@@ -326,29 +326,28 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16528 nós · 36882 arestas · 1089 comunidades · grafo do commit `c5129697`
-- comunidades maiores: App.tsx (249), contract.ts (210), vitest (208), icones-lucide.tsx (198), cn (192), react (187), @tanstack/react-query (177), send-notification/index.ts (173), AppLayout.tsx (155), OrdersPage.tsx (152), lalamove-api/index.ts (126), ref_node_fs (124)
-- símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), jsonResponse() (supabase/functions/_shared/contract.ts), useAuth() (src/hooks/useAuth.tsx), resolveContractVersion() (supabase/functions/_shared/contract.ts), usePermissions() (src/hooks/usePermissions.ts), buildErrorBody() (supabase/functions/_shared/contract.ts), corsFor() (supabase/functions/_shared/cors.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
+- não gerado neste run (o gerador segue sem ele). npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (148)
-- inventario/estado/rotas.json (33)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (144)
+- inventario/estado/rotas.json (32)
 - package-lock.json (22)
 - package.json (20)
 - supabase/migrations-ledger.txt (20)
-- supabase/functions/lalamove-api/index.ts (15)
+- supabase/functions/lalamove-api/index.ts (16)
 - src/components/layout/AppLayout.tsx (12)
 - src/components/layout/Header.tsx (12)
 - src/components/layout/MobileBottomNav.tsx (12)
 - src/components/layout/Sidebar.tsx (12)
 - supabase/functions/send-notification/index.ts (12)
+- docs/ci/MATRIZ_EDGE_TABELA.md (11)
 - src/App.tsx (11)
 - .github/workflows/ci.yml (10)
-- docs/ci/MATRIZ_EDGE_TABELA.md (10)
-- performance-budget.json (10)
+- docs/agentes/mapa-repo.md (10)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
+- `avisa-falha.yml` — Avisa falha de workflow (workflow_run)
 - `backup-diario.yml` — Backup diario do banco (schedule, workflow_dispatch; cron 17 5 * * *)
 - `ci.yml` — CI/CD (pull_request, push)
 - `contexto.yml` — Contexto para agentes de IA (diário) (push, schedule, workflow_dispatch; cron 3 6 * * *)
@@ -388,10 +387,10 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 
 ## Documentos (raiz e docs/)
 - `.github/PULL_REQUEST_TEMPLATE.md` (35 linhas)
-- `AGENTS.md` — AGENTS.md — Lalamove V2 (165 linhas)
+- `AGENTS.md` — AGENTS.md — Lalamove V2 (168 linhas)
 - `CHANGELOG.md` — Changelog (490 linhas)
 - `CLAUDE.md` (2 linhas)
-- `README.md` — 🚀 Lalamove Intelligence (1399 linhas)
+- `README.md` — 🚀 Lalamove Intelligence (1364 linhas)
 - `SECURITY_CHECKLIST.md` — Security Checklist - Lalamove Guardian (102 linhas)
 - `docs/ACHADO_GATEWAY_PROXY_2026-11.md` — Achado: o `lalamove-gateway` aponta para um proxy que não existe (48 linhas)
 - `docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md` — Lalamove V2 — Análise Exaustiva e Plano de Integração Completo (709 linhas)
@@ -402,7 +401,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `docs/AUDITORIA_TECNICA_2026-09.md` — 🔬 Auditoria Técnica — Lalamove V2 (223 linhas)
 - `docs/BACKUP_E_RESTORE.md` — Backup e restore do banco (83 linhas)
 - `docs/CACHE_SYSTEM.md` — 📊 Sistema de Cache - Materialized Views (52 linhas)
-- `docs/CONTRIBUTING.md` — 🤝 Contributing - Lalamove Guardian (110 linhas)
+- `docs/CONTRIBUTING.md` — 🤝 Contributing - Lalamove V2 (113 linhas)
 - `docs/CRON_JOBS.md` — ⏱️ Cron Jobs & Rotinas de Manutenção (192 linhas)
 - `docs/DATA_DICTIONARY.md` — 📖 Dicionário de Dados — Lalamove Intelligence (100 linhas)
 - `docs/DEPLOYMENT.md` — 🚀 Deployment - Lalamove Guardian (153 linhas)
@@ -439,21 +438,21 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
-- 2026-12-27 `c512969` fix(pedidos): unifica as listas de status e destrava eventos da Lalamove (#1797)
-- 2026-12-27 `810d20a` chore(ci): para de publicar prévia da Vercel em ramo de agente (#1813)
-- 2026-12-27 `d26a06c` chore: atualiza o grafo do Graphify [auto] (#1814)
-- 2026-12-27 `0960a40` feat(eventos): kit promo-tarefas 0.23.0, despachante da malha e banco do barramento (#1812)
-- 2026-12-26 `33406c8` ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)
-- 2026-12-26 `cc7dfac` ci: E2E só quando a PR muda a interface (#1811)
-- 2026-12-26 `270d18c` fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)
-- 2026-12-26 `d2e17f9` feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)
-- 2026-12-26 `53ed6eb` fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)
-- 2026-12-26 `886a2e2` chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)
-- 2026-12-26 `6cb21cf` chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)
-- 2026-12-26 `d2ef9e0` chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)
-- 2026-12-26 `0085983` docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)
-- 2026-12-26 `8a0d9c5` feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)
-- 2026-12-26 `a195e5d` security(notification): exige papel operator+ para disparar notificacao (#1775)
+- 2026-12-27 `d89e6c72b` fix(webhook): grava status do pedido e historico na mesma transacao (#1800)
+- 2026-12-27 `72d30edea` ci(alerta): abre issue quando um workflow da main falha (#1807)
+- 2026-12-27 `7b2952330` docs(agentes): corrige afirmacoes falsas nos documentos lidos por agentes (#1806)
+- 2026-12-27 `ea95dfdde` chore(camadas): trava acesso novo ao banco em componentes e paginas (#1804)
+- 2026-12-27 `c51296971` fix(pedidos): unifica as listas de status e destrava eventos da Lalamove (#1797)
+- 2026-12-27 `810d20add` chore(ci): para de publicar prévia da Vercel em ramo de agente (#1813)
+- 2026-12-27 `d26a06c2b` chore: atualiza o grafo do Graphify [auto] (#1814)
+- 2026-12-27 `0960a40d0` feat(eventos): kit promo-tarefas 0.23.0, despachante da malha e banco do barramento (#1812)
+- 2026-12-26 `33406c842` ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)
+- 2026-12-26 `cc7dfacca` ci: E2E só quando a PR muda a interface (#1811)
+- 2026-12-26 `270d18ca9` fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)
+- 2026-12-26 `d2e17f998` feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)
+- 2026-12-26 `53ed6eb1e` fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)
+- 2026-12-26 `886a2e270` chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)
+- 2026-12-26 `6cb21cf22` chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

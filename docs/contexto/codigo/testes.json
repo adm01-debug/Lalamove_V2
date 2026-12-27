@@ -14,12 +14,12 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 676,
+ "total": 684,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
-  "edge (deno)": 179,
-  "guard (node --test)": 50,
+  "edge (deno)": 184,
+  "guard (node --test)": 52,
   "unit (vitest)": 386
  },
  "onde_ficam": [
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 182
+   "arquivos": 187
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "guards em scripts/",
-   "arquivos": 66
+   "arquivos": 68
   },
   {
    "padrao": "e2e/",
@@ -363,6 +363,15 @@
    "casos": 12
   },
   {
+   "arquivo": "scripts/ci/avisa-falha.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 219,
+   "testa": [
+    "scripts/ci/workflow-test-support.mjs"
+   ],
+   "casos": 18
+  },
+  {
    "arquivo": "scripts/ci/branch-podaveis.unit.mjs",
    "tipo": "guard (node --test)",
    "linhas": 141,
@@ -397,6 +406,17 @@
     "scripts/ci/check-bundle-secrets.mjs"
    ],
    "casos": 27
+  },
+  {
+   "arquivo": "scripts/ci/check-camadas.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 94,
+   "testa": [
+    "scripts/ci/check-camadas.mjs",
+    "src/integrations/supabase/client.ts",
+    "src/integrations/supabase/types.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "scripts/ci/check-crons-deduplicados.unit.mjs",
@@ -4594,6 +4614,15 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/_shared/dbError.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 30,
+   "testa": [
+    "supabase/functions/_shared/dbError.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/_shared/describe.test.ts",
    "tipo": "edge (deno)",
    "linhas": 118,
@@ -5184,6 +5213,13 @@
    "casos": 9
   },
   {
+   "arquivo": "supabase/functions/evaluate-driver/bloqueio-nao-gravado.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 18,
+   "testa": [],
+   "casos": 1
+  },
+  {
    "arquivo": "supabase/functions/evaluate-driver/condicao.test.ts",
    "tipo": "edge (deno)",
    "linhas": 79,
@@ -5375,6 +5411,15 @@
    "casos": 27
   },
   {
+   "arquivo": "supabase/functions/job-worker/finalizacao.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 78,
+   "testa": [
+    "supabase/functions/job-worker/finalizacao.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "supabase/functions/job-worker/geo-backfill-orders.test.ts",
    "tipo": "edge (deno)",
    "linhas": 177,
@@ -5545,6 +5590,13 @@
     "supabase/functions/lalamove-api/geocode-fallback.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "supabase/functions/lalamove-api/importacao-sem-gravacao.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 32,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/lalamove-api/order-not-persisted.test.ts",
@@ -5761,6 +5813,16 @@
    "casos": 7
   },
   {
+   "arquivo": "supabase/functions/lalamove-webhook/gravacao.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 229,
+   "testa": [
+    "supabase/functions/lalamove-webhook/gravacao.ts",
+    "supabase/functions/lalamove-webhook/orderStatusUpdate.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "supabase/functions/lalamove-webhook/notificationQueue.test.ts",
    "tipo": "edge (deno)",
    "linhas": 64,
@@ -5772,11 +5834,11 @@
   {
    "arquivo": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 196,
+   "linhas": 286,
    "testa": [
     "supabase/functions/lalamove-webhook/orderStatusUpdate.ts"
    ],
-   "casos": 14
+   "casos": 19
   },
   {
    "arquivo": "supabase/functions/lalamove-webhook/podPreserve.test.ts",
@@ -6146,6 +6208,7 @@
   "supabase/tests/geo_functions.test.sql",
   "supabase/tests/geo_trigger_recuperado.test.sql",
   "supabase/tests/retry_job.test.sql",
+  "supabase/tests/transicao_status_pedido.test.sql",
   "supabase/tests/webhook_status_job.test.sql"
  ],
  "cobertura_por_arquivo": {
@@ -6154,6 +6217,7 @@
   "scripts/ci/bump-toolchain.mjs": 1,
   "scripts/ci/bundle-budget.mjs": 1,
   "scripts/ci/check-bundle-secrets.mjs": 1,
+  "scripts/ci/check-camadas.mjs": 1,
   "scripts/ci/check-deps-sem-uso.mjs": 1,
   "scripts/ci/check-e2e-artifact-secrets.mjs": 1,
   "scripts/ci/check-edge-contracts.mjs": 1,
@@ -6187,7 +6251,7 @@
   "scripts/ci/typecheck-ratchet.mjs": 1,
   "scripts/ci/vercel-env-baseline.mjs": 1,
   "scripts/ci/workflow-invariants.mjs": 1,
-  "scripts/ci/workflow-test-support.mjs": 1,
+  "scripts/ci/workflow-test-support.mjs": 2,
   "scripts/contratos/gerar-fixtures.ts": 1,
   "scripts/contratos/gerar-openapi.ts": 1,
   "scripts/db-audit/catalog-from-types.mjs": 1,
@@ -6435,7 +6499,8 @@
   "src/hooks/useVoltarComAtalho.ts": 1,
   "src/hooks/useWebhookEvents.ts": 1,
   "src/i18n/index.ts": 2,
-  "src/integrations/supabase/client.ts": 20,
+  "src/integrations/supabase/client.ts": 21,
+  "src/integrations/supabase/types.ts": 1,
   "src/lib/activeDeliveries.ts": 3,
   "src/lib/alertRuleChannel.ts": 1,
   "src/lib/approach.ts": 2,
@@ -6577,6 +6642,7 @@
   "supabase/functions/_shared/contract.ts": 5,
   "supabase/functions/_shared/corridaEventos.ts": 1,
   "supabase/functions/_shared/cors.ts": 1,
+  "supabase/functions/_shared/dbError.ts": 1,
   "supabase/functions/_shared/describe.ts": 1,
   "supabase/functions/_shared/despacho-alerta.ts": 1,
   "supabase/functions/_shared/dispatcher.ts": 1,
@@ -6648,6 +6714,7 @@
   "supabase/functions/geo-gateway/rate-limit.ts": 2,
   "supabase/functions/geo-gateway/resolver.ts": 2,
   "supabase/functions/get-mapbox-token/token-guard.ts": 1,
+  "supabase/functions/job-worker/finalizacao.ts": 1,
   "supabase/functions/job-worker/index.ts": 6,
   "supabase/functions/job-worker/message-fallback.ts": 1,
   "supabase/functions/lalamove-api/authFailure.ts": 1,
@@ -6678,10 +6745,11 @@
   "supabase/functions/lalamove-webhook/assignedDriver.ts": 1,
   "supabase/functions/lalamove-webhook/editSummary.ts": 1,
   "supabase/functions/lalamove-webhook/featureFlag.ts": 1,
+  "supabase/functions/lalamove-webhook/gravacao.ts": 1,
   "supabase/functions/lalamove-webhook/index.ts": 2,
   "supabase/functions/lalamove-webhook/normalize.ts": 1,
   "supabase/functions/lalamove-webhook/notificationQueue.ts": 1,
-  "supabase/functions/lalamove-webhook/orderStatusUpdate.ts": 1,
+  "supabase/functions/lalamove-webhook/orderStatusUpdate.ts": 2,
   "supabase/functions/lalamove-webhook/replay.ts": 1,
   "supabase/functions/lalamove-webhook/security.ts": 1,
   "supabase/functions/lalamove-webhook/signatureAggregate.ts": 1,

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 369,
+ "migrations": 370,
  "seeds": [],
  "avisos": [
   "26 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -149,6 +149,7 @@
   "admin_list_user_roles",
   "admin_revoke_user_role",
   "alertas_email_sem_chave",
+  "aplicar_transicao_status_pedido",
   "aprovar_motorista_da_fila",
   "audit_driver_changes",
   "auditar_decisao_da_fila",
@@ -12722,6 +12723,11 @@
   },
   {
    "nome": "alertas_email_sem_chave",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "aplicar_transicao_status_pedido",
    "definida": true,
    "usada_em": 1
   },

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c512969714` · branch `main` · 2026-12-27 12:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d89e6c72b0` · branch `main` · 2026-12-27 12:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -62,11 +62,11 @@
 | `job_queue_processing_log` | Historico das rodadas do processador de fila (processados, sucesso, falha, duracao). | 8 colunas | migration |
 | `lalamove_cotacao_ref` | Dados da cotacao que a Lalamove nao devolve e que o pedido precisa (telefones E.164 e referencia do pedido no Promo Gifts). Gravada pelo F01 do n8n pela RPC lalamove_api_gravar_cotacao_ref. | 7 colunas | migration |
 | `lalamove_order_replacements` | Registro de pedidos de reposicao/reescolha na Lalamove. | 7 colunas | migration |
-| `lalamove_orders` | Pedidos Lalamove com campos customizados e status em tempo real. | 21 colunas | migration |
+| `lalamove_orders` | Pedidos Lalamove com campos customizados e status em tempo real. | 5 colunas | migration |
 | `lalamove_priority_fee_history` | Historico de taxas de prioridade aplicadas aos pedidos Lalamove. | 9 colunas | migration |
 | `lalamove_quotations` | Item 557 (AI-2.2): cotacao persistida com validade e stops. Nasce ao chamar a acao `quotation` e vence em `expires_at` (5 min na Lalamove). | 16 colunas | migration |
 | `lalamove_rate_limits` | Controle de rate limit das chamadas a API Lalamove. | 12 colunas | migration |
-| `lalamove_status_history` | Historico de mudancas de status de cada pedido Lalamove. | 7 colunas | migration |
+| `lalamove_status_history` | Historico de mudancas de status de cada pedido Lalamove. | 6 colunas | migration |
 | `lalamove_stop_proofs` | Comprovantes (foto/assinatura) das paradas dos pedidos Lalamove. | 14 colunas | migration |
 | `lalamove_stops` | Paradas/stops dos pedidos Lalamove com endereco e horarios. | 11 colunas | migration |
 | `lalamove_uapi_sessions` | Sessoes da Unified API da Lalamove (token e expiracao). | 15 colunas | migration |
@@ -255,6 +255,7 @@
 | `VehicleTypeEnum` (TS) | MOTORCYCLE \| CAR \| VAN \| TRUCK |  | `supabase/functions/_shared/vehicleType.ts` |
 | `DeliveryStatus` (TS) | sent \| delivered \| failed \| unknown |  | `supabase/functions/_shared/channels/sms.ts` |
 | `ErrorAction` (TS) | fallback \| retry \| give_up \| alert |  | `supabase/functions/_shared/channels/zapp.ts` |
+| `CHANNEL_STATES` (TS) | "connected", "connecting", "down" |  | `supabase/functions/_shared/messaging/channel-state.ts` |
 | `PlanAction` (TS) | send \| shadow \| suppress |  | `supabase/functions/_shared/messaging/dispatch.ts` |
 | `DriverMessageReason` (TS) | sem_telefone \| opt_out \| sem_rota \| evento_desligado \| sem_template \| horario_silencio \| limite_motorista \| sem_canal_disponivel \| orcamento_estourado \| modo_sombra |  | `supabase/functions/_shared/messaging/dispatch.ts` |
 | `IncidentType` (TS) | LATE_DELIVERY \| DAMAGE \| CUSTOMER_COMPLAINT \| OTHER |  | `supabase/functions/_shared/messaging/inbound-actions.ts` |
@@ -296,7 +297,6 @@
 | `Canal` (TS) | whatsapp \| email \| slack \| n8n \| zapp_grupo \| zapp |  | `supabase/functions/test-notification/resolveDestino.ts` |
 | `ErrorAction` (TS) | fallback \| retry \| give_up \| alert |  | `supabase/functions/zapp-callback/payload.ts` |
 | `CALLBACK_EVENTS` (TS) | "message.status", "message.inbound", "message.outbound_manual", "channel.status", "contact.optout", |  | `supabase/functions/zapp-callback/payload.ts` |
-| `CHANNEL_STATES` (TS) | "connected", "connecting", "down" |  | `supabase/functions/zapp-callback/payload.ts` |
 | `PROVIDER_STATUSES` (TS) | "queued", "sent", "delivered", "read", "failed", "uncertain", |  | `supabase/functions/zapp-callback/payload.ts` |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
@@ -346,6 +346,7 @@ _nenhum item encontrado_
 | status | valor `object` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/voltaNavegacao.ts` |
 | status | valor `UF` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/externalData/ExternalRecordDialog.tsx` |
 | status | valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/utils/alertSounds.ts` |
+| status | valor `string` para `lalamove_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/lalamove-webhook/orderStatusUpdate.ts` |
 | status | valor `valid` para `whatsapp_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/zapp-callback/ledger.ts` |
 | status | valor `invalid` para `whatsapp_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/zapp-callback/ledger.ts` |
 | coluna | coluna `avg_delay_minutes` usada no código não existe no schema de `drivers` |  |
@@ -365,22 +366,31 @@ _nenhum item encontrado_
 | coluna | coluna `risk_reasons` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `success_rate` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `whitelisted` usada no código não existe no schema de `drivers` |  |
-| coluna | coluna `actual_delivery` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `auto_notify_supplier` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `created_at` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `currency` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `customer_name` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `delay_minutes` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `delivery_address` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `delivery_latitude` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `delivery_longitude` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `distance_meters` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `driver_id` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `estimated_delivery` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `internal_order_id` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `lalamove_id` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `lalamove_order_id` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `metadata` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `pickup_address` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `pickup_contact_name` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `pickup_latitude` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `pickup_longitude` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `pod_received` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `priority_fee` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `scheduled_at` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `service_type` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `supplier_contact` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `total_cost` usada no código não existe no schema de `lalamove_orders` |  |
-| coluna | coluna `updated_at` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `vehicle_type` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `assigned_at` usada no código não existe no schema de `user_roles` |  |
 | coluna | coluna `assigned_by` usada no código não existe no schema de `user_roles` |  |
@@ -389,8 +399,9 @@ _nenhum item encontrado_
 | coluna | coluna `updated_at` usada no código não existe no schema de `user_roles` |  |
 | coluna | coluna `acknowledged_at` usada no código não existe no schema de `alerts` |  |
 | coluna | coluna `is_dismissed` usada no código não existe no schema de `alerts` |  |
-| coluna | coluna `change_reason` usada no código não existe no schema de `lalamove_status_history` |  |
 | coluna | coluna `changed_by` usada no código não existe no schema de `lalamove_status_history` |  |
+| coluna | coluna `created_at` usada no código não existe no schema de `lalamove_status_history` |  |
+| coluna | coluna `notes` usada no código não existe no schema de `lalamove_status_history` |  |
 | coluna | coluna `completed_at` usada no código não existe no schema de `lalamove_stops` |  |
 | coluna | coluna `pod_delivered_at` usada no código não existe no schema de `lalamove_stops` |  |
 | coluna | coluna `pod_image_url` usada no código não existe no schema de `lalamove_stops` |  |
@@ -452,11 +463,12 @@ _nenhum item encontrado_
 | coluna | coluna `type` usada no código não existe no schema de `job_queue` |  |
 | coluna | coluna `updated_at` usada no código não existe no schema de `job_queue` |  |
 | coluna | coluna `driver_id` usada no código não existe no schema de `driver_locations` |  |
+| tabela | tabela `...` usada no código não existe nas migrations/types do repo | `scripts/ci/check-camadas.mjs` |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
 | tabela | tabela `fantasma` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `ignorada` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
 | tabela | tabela `information_schema.tables` usada no código não existe nas migrations/types do repo | `scripts/legacy/list-tables.ts` |
-| tabela | tabela `orders` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
+| tabela | tabela `orders` usada no código não existe nas migrations/types do repo | `scripts/ci/check-camadas.unit.mjs`<br>`scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
 | tabela | tabela `profiles` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
 | tabela | tabela `shared_nao_conta` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
 | tabela | tabela `so_teste` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
@@ -464,7 +476,7 @@ _nenhum item encontrado_
 | tabela | tabela `t1` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `tabela` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.mjs`<br>`scripts/inventario/gerar-banco.mjs`<br>`scripts/inventario/gerar-repo.mjs` |
 | tabela | tabela `tx` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
-| tabela | tabela `x` usada no código não existe nas migrations/types do repo | `scripts/db-audit/supabase-usage-guard.mjs`<br>`scripts/inventario/gerar-rotas.mjs` |
+| tabela | tabela `x` usada no código não existe nas migrations/types do repo | `scripts/ci/check-camadas.unit.mjs`<br>`scripts/db-audit/supabase-usage-guard.mjs`<br>`scripts/inventario/gerar-rotas.mjs` |
 | rls | `evento_destinos`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `geo_budget`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useGeoAdmin.ts` |
 | rls | `geo_cache`: RLS ligado sem nenhuma política → só service_role acessa |  |
@@ -493,6 +505,7 @@ _nenhum item encontrado_
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/regras_negocio/generate.py` |
 | dinâmico | 3 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/external-companies/index.ts` |
 | dinâmico | 4 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/external-db-bridge/index.ts` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts` |
 | segurança | função `cleanup_old_system_logs` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20251226000001_create_system_logs.sql` |
 | segurança | função `run_rls_security_audit` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260513180724_3f8df4ed-2b79-4254-a66e-c07ac0297cfe.sql` |
 | segurança | função `admin_list_user_roles` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20270104000200_recupera_rpcs_aplicadas_sem_migration.sql` |
@@ -508,7 +521,7 @@ _nenhum item encontrado_
 - `drivers.whatsapp_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `lalamove_orders.status` tem valores ['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `lalamove_orders.lalamove_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `lalamove_status_history.status` tem valores ['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `lalamove_status_history.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `lalamove_status_history.old_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `driver_approval_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `active_tracking.tracking_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.

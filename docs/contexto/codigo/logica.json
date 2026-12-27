@@ -102,7 +102,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 20,
+   "coberto_por_testes": 21,
    "orfao": false
   },
   {
@@ -159,7 +159,7 @@
     "services",
     "types"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

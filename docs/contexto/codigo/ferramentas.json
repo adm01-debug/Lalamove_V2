@@ -3,12 +3,12 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1487)",
-   "SQL (401)",
+   "TypeScript (1496)",
+   "SQL (403)",
    "Markdown (192)",
-   "JavaScript (157)",
-   "JSON (56)",
-   "YAML (17)",
+   "JavaScript (160)",
+   "JSON (57)",
+   "YAML (18)",
    "Shell (10)",
    "Python (8)"
   ],
@@ -137,6 +137,29 @@
    "actions": [
     "actions/checkout"
    ]
+  },
+  {
+   "arquivo": ".github/workflows/avisa-falha.yml",
+   "nome": "Avisa falha de workflow",
+   "gatilhos": [
+    "workflow_run"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "avisa"
+   ],
+   "permissoes": [
+    "actions: read",
+    "checks: read # anotacoes do job: unico lugar que diz se o cancelamento foi timeout",
+    "issues: write"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": []
   },
   {
    "arquivo": ".github/workflows/backup-diario.yml",
@@ -528,7 +551,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Lalamove V2",
-   "linhas": 165
+   "linhas": 168
   },
   {
    "arquivo": "CHANGELOG.md",
@@ -543,7 +566,7 @@
   {
    "arquivo": "README.md",
    "titulo": "🚀 Lalamove Intelligence",
-   "linhas": 1399
+   "linhas": 1364
   },
   {
    "arquivo": "SECURITY_CHECKLIST.md",
@@ -597,8 +620,8 @@
   },
   {
    "arquivo": "docs/CONTRIBUTING.md",
-   "titulo": "🤝 Contributing - Lalamove Guardian",
-   "linhas": 110
+   "titulo": "🤝 Contributing - Lalamove V2",
+   "linhas": 113
   },
   {
    "arquivo": "docs/CRON_JOBS.md",

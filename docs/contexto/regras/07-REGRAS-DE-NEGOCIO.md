@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c512969714` · branch `main` · 2026-12-27 12:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d89e6c72b0` · branch `main` · 2026-12-27 12:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -317,22 +317,17 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `drivers` | `failed_deliveries` | default 0 |
 | `drivers` | `whatsapp_status` | default 'unknown' |
 | `drivers` | `(tabela)` | constraint drivers_risk_level_valid CHECK (risk_level IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')) NOT VALID |
-| `lalamove_orders` | `id` | PK; default gen_random_uuid() |
-| `lalamove_orders` | `lalamove_id` | obrigatório; único |
-| `lalamove_orders` | `status` | default 'PENDING' |
-| `lalamove_orders` | `pickup_address` | default '' |
-| `lalamove_orders` | `delivery_address` | default '' |
-| `lalamove_orders` | `scheduled_at` | default now() |
-| `lalamove_orders` | `auto_notify_supplier` | default false |
+| `lalamove_orders` | `id` | PK |
+| `lalamove_orders` | `status` | obrigatório |
+| `lalamove_orders` | `updated_at` | default '2000-01-01' |
 | `lalamove_stops` | `id` | PK; default gen_random_uuid() |
 | `lalamove_stops` | `order_id` | obrigatório; FK → lalamove_orders.id ON DELETE CASCADE |
 | `lalamove_stops` | `stop_index` | obrigatório |
 | `lalamove_stops` | `address` | default '' |
 | `lalamove_status_history` | `id` | PK; default gen_random_uuid() |
-| `lalamove_status_history` | `order_id` | obrigatório; FK → lalamove_orders.id ON DELETE CASCADE |
+| `lalamove_status_history` | `order_id` | obrigatório; FK → lalamove_orders.id |
 | `lalamove_status_history` | `status` | obrigatório |
 | `lalamove_status_history` | `metadata` | default '{}' |
-| `lalamove_status_history` | `created_at` | default now() |
 | `driver_incidents` | `id` | PK; default gen_random_uuid() |
 | `driver_incidents` | `driver_id` | obrigatório; FK → drivers.id ON DELETE CASCADE |
 | `driver_incidents` | `order_id` | FK → lalamove_orders.id ON DELETE SET NULL |
@@ -594,7 +589,12 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `feature_flags` | `name` | obrigatório; único |
 | `feature_flags` | `is_enabled` | default false |
 | `feature_flags` | `rules` | default '{}'::jsonb |
-| … +564 linhas — lista completa em `context.json` | | |
+| `feature_flags` | `created_at` | default now() |
+| `feature_flags` | `updated_at` | default now() |
+| `security_test_logs` | `id` | PK; default gen_random_uuid() |
+| `security_test_logs` | `test_name` | obrigatório |
+| `security_test_logs` | `table_name` | obrigatório |
+| … +559 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -777,9 +777,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 |---|---|---|---|
 | `drivers` | `status` | `APPROVED`, `PENDING_APPROVAL`, `BLOCKED`, `WHITELIST`, `BLACKLIST` | `PENDING_APPROVAL` |
 | `drivers` | `whatsapp_status` | **livre (sem enum/CHECK)** | `unknown` |
-| `lalamove_orders` | `status` | `PENDING`, `MATCHED`, `ON_GOING`, `PICKED_UP`, `COMPLETED`, `CANCELLED`, `REJECTED`, `EXPIRED` | `PENDING` |
+| `lalamove_orders` | `status` | `PENDING`, `MATCHED`, `ON_GOING`, `PICKED_UP`, `COMPLETED`, `CANCELLED`, `REJECTED`, `EXPIRED` |  |
 | `lalamove_orders` | `lalamove_status` | **livre (sem enum/CHECK)** |  |
-| `lalamove_status_history` | `status` | `PENDING`, `MATCHED`, `ON_GOING`, `PICKED_UP`, `COMPLETED`, `CANCELLED`, `REJECTED`, `EXPIRED` |  |
+| `lalamove_status_history` | `status` | **livre (sem enum/CHECK)** |  |
 | `lalamove_status_history` | `old_status` | **livre (sem enum/CHECK)** |  |
 | `driver_approval_queue` | `status` | **livre (sem enum/CHECK)** | `PENDING` |
 | `active_tracking` | `tracking_status` | **livre (sem enum/CHECK)** | `ACTIVE` |
@@ -828,7 +828,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `FeatureCollection` | escreve | `src/components/map/GeoHeatmap.tsx`<br>`src/components/map/OrderTrackingMap.tsx`<br>`src/components/map/mapLayers.ts`<br>`src/hooks/mapbox/types.ts` |
 | `type` | `GEO_BUDGET_WARNING` | escreve | `supabase/functions/geo-gateway/index.ts` |
 | `type` | `GET_VERSION` | compara, escreve | `public/sw.js`<br>`src/hooks/useServiceWorker.ts` |
-| `type` | `INTEGRATION_FAILURE` | escreve, filtra | `supabase/functions/geo-gateway/error-monitor.ts`<br>`supabase/functions/lalamove-api/index.ts`<br>`supabase/functions/lalamove-gateway/index.ts`<br>`supabase/functions/lalamove-token-refresh/index.ts` |
+| `type` | `INTEGRATION_FAILURE` | escreve, filtra | `supabase/functions/evaluate-driver/index.ts`<br>`supabase/functions/geo-gateway/error-monitor.ts`<br>`supabase/functions/lalamove-api/index.ts`<br>`supabase/functions/lalamove-gateway/index.ts`<br>`supabase/functions/lalamove-token-refresh/index.ts` |
 | `type` | `LineString` | escreve | `src/components/map/hooks/useMapMarkers.ts`<br>`src/components/map/mapLayers.ts`<br>`src/hooks/mapbox/helpers.ts`<br>`src/hooks/useMapbox.ts` |
 | `type` | `MESSAGING_BUDGET_EXCEEDED` | escreve | `supabase/functions/_shared/messaging/ops-alerts.ts` |
 | `type` | `MESSAGING_BUDGET_WARNING` | escreve | `supabase/functions/_shared/messaging/ops-alerts.ts` |
@@ -1059,6 +1059,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `refresh_status` | `success` | escreve | `src/hooks/useCacheViews.ts` |
 | `approval_status` | `PENDING` | escreve | `src/integrations/supabase/types.ts` |
 | `pop_status` | `picked_up` | escreve | `supabase/functions/lalamove-webhook/index.ts`<br>`supabase/functions/zapp-callback/inbound-exec.ts` |
+| `lalamove_status` | `string` | compara | `supabase/functions/lalamove-webhook/orderStatusUpdate.ts` |
 | `pod_status` | `NOT_REQUIRED` | compara | `supabase/migrations/20251224181640_86877442-4075-4c58-8fcf-7a698b3af567.sql` |
 | `pod_status` | `delivered` | escreve | `supabase/functions/zapp-callback/inbound-exec.ts` |
 | `whatsapp_status` | `invalid` | escreve | `supabase/functions/zapp-callback/ledger.ts` |
@@ -1190,6 +1191,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | VehicleTypeEnum | MOTORCYCLE \| CAR \| VAN \| TRUCK | `supabase/functions/_shared/vehicleType.ts` |
 | DeliveryStatus | sent \| delivered \| failed \| unknown | `supabase/functions/_shared/channels/sms.ts` |
 | ErrorAction | fallback \| retry \| give_up \| alert | `supabase/functions/_shared/channels/zapp.ts` |
+| CHANNEL_STATES | "connected", "connecting", "down" | `supabase/functions/_shared/messaging/channel-state.ts` |
 | PlanAction | send \| shadow \| suppress | `supabase/functions/_shared/messaging/dispatch.ts` |
 | DriverMessageReason | sem_telefone \| opt_out \| sem_rota \| evento_desligado \| sem_template \| horario_silencio \| limite_motorista \| sem_canal_disponivel \| orcamento_estourado \| modo_sombra | `supabase/functions/_shared/messaging/dispatch.ts` |
 | IncidentType | LATE_DELIVERY \| DAMAGE \| CUSTOMER_COMPLAINT \| OTHER | `supabase/functions/_shared/messaging/inbound-actions.ts` |
@@ -1231,7 +1233,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Canal | whatsapp \| email \| slack \| n8n \| zapp_grupo \| zapp | `supabase/functions/test-notification/resolveDestino.ts` |
 | ErrorAction | fallback \| retry \| give_up \| alert | `supabase/functions/zapp-callback/payload.ts` |
 | CALLBACK_EVENTS | "message.status", "message.inbound", "message.outbound_manual", "channel.status", "contact.optout", | `supabase/functions/zapp-callback/payload.ts` |
-| CHANNEL_STATES | "connected", "connecting", "down" | `supabase/functions/zapp-callback/payload.ts` |
 | PROVIDER_STATUSES | "queued", "sent", "delivered", "read", "failed", "uncertain", | `supabase/functions/zapp-callback/payload.ts` |
 
 ## F. Validações de entrada
@@ -2626,6 +2627,7 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/lalamove-api/index.ts` |
 | 1 | `supabase/functions/lalamove-token-refresh/index.ts` |
 | 1 | `supabase/functions/lalamove-uapi/index.ts` |
+| 1 | `supabase/functions/lalamove-webhook/gravacao.ts` |
 | 1 | `supabase/functions/lalamove-webhook/index.ts` |
 | 1 | `supabase/functions/password-reset-request/index.ts` |
 | 20 | `supabase/functions/route-analyzer/index.ts` |
@@ -2655,6 +2657,8 @@ _nenhum item encontrado_
 | Argumento desconhecido: ${argv[index]} | `scripts/ci/bundle-budget.mjs` |
 | asset referenciado no index.html nao existe: ${href} | `scripts/ci/bundle-budget.mjs` |
 | Argumento desconhecido: ${argv[i]} | `scripts/ci/check-bundle-secrets.mjs` |
+| Argumento desconhecido: ${arg} | `scripts/ci/check-camadas.mjs` |
+| Valor ausente para ${arg}. | `scripts/ci/check-camadas.mjs` |
 | baseline invalido ou com schema diferente de ${SCHEMA_BASELINE}: ${caminho} | `scripts/ci/check-edge-error-exposure.mjs` |
 | ), { recursive: true });   mkdirSync(path.join(raiz,  | `scripts/ci/check-edge-error-exposure.unit.mjs` |
 | Argumento desconhecido: ${arg} | `scripts/ci/check-i18n-parity.mjs` |
@@ -2938,9 +2942,7 @@ _nenhum item encontrado_
 | Teste executado | `src/hooks/useTestNotification.ts` |
 | Erro: ${error.message} | `src/hooks/useUserDevices.ts` |
 | Autenticacao cancelada pelo usuario | `src/hooks/useWebAuthn.ts` |
-| Erro ao registrar passkey: ${error.message} | `src/hooks/useWebAuthn.ts` |
-| Erro ao remover passkey: ${error.message} | `src/hooks/useWebAuthn.ts` |
-| … +247 linhas — lista completa em `context.json` | |
+| … +254 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2989,7 +2991,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
 | `admin` | `supabase/migrations/20261219140000_webhook_status_de_job.sql` |
 
-## K. Testes como especificação (4660 testes em 571 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4690 testes em 576 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3042,6 +3044,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/phone.test.ts` | 18 | normaliza celular com máscara · normaliza celular já com DDI · normaliza celular cru e remove zero de discagem · normaliza telefone fixo de 10 dígitos … |
 | `supabase/functions/zapp-callback/ledger.test.ts` | 18 | status delivered atualiza a linha e grava delivered_at · status atrasado nao regride o ledger · status de mensagem desconhecida nao inventa linha · status failed grava failed_at e o codigo do erro … |
 | `supabase/functions/lalamove-api/coordinates.test.ts` | 17 | stopsCoords converte as coordenadas string da Lalamove em numero · stopsCoords preserva a ordem das paradas (indice = stop_index) · stopsCoords anula 0,0 — placeholder que a Lalamove rejeita · stopsCoords anula coordenada invalida em vez de gravar NaN … |
+| `supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts` | 17 | etapa 093: em pedido pendente a atribuicao grava MATCHED e a linha do historico · etapa 093: troca de motorista em pedido vivo vira linha de historico, sem regredir status · etapa 093: DRIVER_ASSIGNED atrasado NAO rebaixa pedido concluido · etapa 093: pedido inexistente nao vira escrita fantasma … |
 | `scripts/db-audit/register-migration.test.mjs` | 16 | splitStatements respects dollar-quoted function bodies (does not split on internal semicolons) · splitStatements strips line comments but preserves them inside dollar-quoted bodies · buildInsertSql picks a dollar-quote tag that does not collide with the statement body · parseMigrationFile rejects a filename that does not match the version_name.sql convention … |
 | `src/components/dashboard/__tests__/OrdersTable.test.tsx` | 16 | OrdersTable - rotulo de status · mostra  · mantem os rotulos que ja existiam · OrdersTable - icone do veiculo … |
 | `src/components/map/__tests__/googleLayers.test.ts` | 16 | toGooglePath (etapa 77) · converte expected_route em path do Google · devolve path vazio para rota ausente ou corrompida (nunca Polyline quebrada) · buildTrailPath (etapa 77) … |
@@ -3098,7 +3101,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/channels/sms.test.ts` | 12 | toGsm7 remove acento para nao pagar 2 segmentos · smsSegments conta 160 no primeiro e 153 nos seguintes · composeSmsText corta no espaco e sinaliza truncamento · composeSmsText nao trunca mensagem curta … |
 | `supabase/functions/job-worker/eta-cadence.test.ts` | 12 | nunca medido: nao pula (primeira medicao sempre acontece) · ETA na janela de aproximacao sempre mede, mesmo recem-medido e parado · ETA 15 (fronteira) ainda mede; 16 ja entra na regra de custo · motorista andou mais de 300 m: mede mesmo com ETA alto … |
 | `supabase/functions/lalamove-token-refresh/snapshot-watchdog.test.ts` | 12 | [watchdog] coleta recente mantém o painel servido e sem alerta · [watchdog] fronteira de 120 min ainda é considerada saudável · [watchdog] 121 min já alerta: é o que evita carteira congelada em silêncio · [watchdog] snapshot vazio alerta mesmo sem data … |
-| `supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts` | 12 | etapa 093: em pedido pendente a atribuicao grava MATCHED e a linha do historico · etapa 093: troca de motorista em pedido vivo vira linha de historico, sem regredir status · etapa 093: DRIVER_ASSIGNED atrasado NAO rebaixa pedido concluido · etapa 093: pedido inexistente nao vira escrita fantasma … |
+| `supabase/functions/lalamove-webhook/gravacao.test.ts` | 12 | passo repetivel: falha passageira lanca, permanente e sucesso seguem · passo que so registra nunca lanca · leitura do pedido que falha pede reenvio, menos em posicao do motorista · marcacao de processado insiste e, se nao der, devolve false sem lancar … |
 | `supabase/functions/passkey-login/verify.test.ts` | 12 | assercao valida autentica o dono da credencial e consome o challenge · assinatura adulterada e 401 e nada e consumido · credencial de outra chave nao autentica (assinatura de terceiro) · origin diferente e 401 (cerimonia de outro site) … |
 | `supabase/functions/send-notification/static-map.test.ts` | 12 | só as aproximações levam imagem · markers na ordem coleta → entrega → motorista, com rota quando há 2+ pontos · rota de um ponto só não vira path (path exige 2) · sem nenhum ponto não gera request (Google exige center/markers/path) … |
 | `scripts/db-audit/psql-environment.test.mjs` | 11 | separates URI parameters, preserves TLS and hides credentials in private temporary passfile · cleans the exact temporary password file on child failure · IPv6, escaped usernames/databases and empty password preserve libpq semantics · rejects URI overrides/ambiguous options: ${query.split( … |
@@ -3279,6 +3282,7 @@ _nenhum item encontrado_
 | `supabase/functions/evaluate-driver/risk.test.ts` | 6 | [risk 091] motorista limpo tem score zero e LOW · [risk 091] mais fatores de risco nunca baixam o score (divisor constante) · [risk 091] os pesos somam 1 e o score fica em 0-10 · [risk 091] criterio de bloqueio: acumulo de risco vira CRITICAL … |
 | `supabase/functions/geo-gateway/failover.test.ts` | 6 | primário OK: nenhum fallback é consultado e o provedor é o primário · primário 5xx → fallback responde em UMA chamada e o header aponta o fallback · primário 5xx sem alternativo usável → erro ORIGINAL sobe · entrada inválida NÃO troca de provedor (a falha se repetiria no outro) … |
 | `supabase/functions/geo-gateway/metering.test.ts` | 6 | resolveTtl sem config usa o TTL de codigo · geocode Mapbox temporario nunca cacheia (termos Mapbox) · config.retention reduz o TTL de codigo · config.retention nao aumenta o TTL acima do padrao … |
+| `supabase/functions/job-worker/finalizacao.test.ts` | 6 | falha passageira: repete mark_job_completed com o mesmo resultado · banco fora: desiste na terceira sem lancar e sem marcar falha · resultado recusado pelo jsonb: conclui sem ele em vez de reexecutar o job · CAS perdido (false) nao repete e aparece no log de producao … |
 | `supabase/functions/lalamove-api/clock-skew-195.test.ts` | 6 | relogio dentro de 30 s nao alerta · exatamente 30 s ainda nao alerta (limite e acima de 30 s) · relogio local adiantado em mais de 30 s alerta · relogio local atrasado em mais de 30 s alerta … |
 | `supabase/functions/lalamove-api/cotacao-persistida-557.test.ts` | 6 | 557: cotacao completa vira linha com preco, validade e stops · 557: sem quotationId nao grava linha orfa · 557: expiresAt ausente cai no TTL de 5 min · 557: expiresAt ilegivel nao vira linha sem validade … |
 | `supabase/functions/lalamove-api/driverPosition.test.ts` | 6 | grava a posicao do motorista no rastreio do pedido · abre o rastreio quando o pedido ainda nao tem linha em active_tracking · sem coordenada nao escreve nada — nao apaga a ultima posicao boa · rastreio encerrado nao recebe posicao nova … |
@@ -3291,9 +3295,7 @@ _nenhum item encontrado_
 | `supabase/functions/send-notification/recipients.test.ts` | 6 | normaliza o formato do trigger e descarta o que não tem canal ou destino · entrada que não é array devolve lista vazia, sem lançar · une pedido + configuração preservando os dois · mesmo destino no pedido e na configuração sai uma vez só … |
 | `supabase/functions/send-notification/sms-dispatch.test.ts` | 6 | buildSmsBody junta titulo, mensagem e pedido sem partes vazias · sem provedor configurado devolve erro explicito e nao envia · dispatchSms repassa o texto montado e a referencia do pedido · dispatchSms propaga a falha do provedor com o texto que tentou … |
 | `supabase/functions/sms-callback/convert.test.ts` | 6 | DLR entregue do Comtele vira status delivered · DLR entregue do Zenvia (codigo 400) vira status delivered · falha leva codigo de erro em vez de status vazio · status desconhecido e ignorado: webhook responde 2xx e o provedor nao reenvia … |
-| `supabase/functions/telemetry-csp-report/report.test.ts` | 6 | formato legado: extrai diretiva, host bloqueado e caminho · Reporting API: aceita lista e ignora outros tipos de relatório · payload inválido não gera violação nem exceção · documents e blocked sem host são normalizados sem vazar URL completa … |
-| `scripts/lib/service-worker-handlers.test.mjs` | 5 | item 80: SW nao mantem mais handler push nem a fila morta em Cache Storage · item 80: Background Sync acorda as abas abertas para o app drenar o IndexedDB · item 80: sync de outro tag nao acorda a aba · item 80: clique em notificacao local continua funcionando … |
-| … +271 linhas — lista completa em `context.json` | | |
+| … +276 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3807,6 +3809,7 @@ _nenhum item encontrado_
 | 2. UMA VEZ POR ESTADO. A chave de negocio e `lalamove:corrida:<id>:<status>`; | `supabase/functions/_shared/corridaEventos.ts` |
 | * Chave de negocio do evento (formato livre por tipo; ver `chaveNegocio.ts` do kit). */ | `supabase/functions/_shared/corridaEventos.ts` |
 | enquanto nenhum sistema assina `corrida.status`, e o chamador nao deve | `supabase/functions/_shared/corridaEventos.ts` |
+| timeout e PostgREST sem banco. Erro de dado, permissao ou schema se repete | `supabase/functions/_shared/dbError.ts` |
 | ficam em `rules`, para o schema nao virar uma copia da validacao. | `supabase/functions/_shared/describe.ts` |
 | * Publica de proposito: o corpo sao os schemas do payload, sem dado de negocio, | `supabase/functions/_shared/describe.ts` |
 | O codigo acompanha o status: era 401 carregando `code: "FORBIDDEN"` e texto | `supabase/functions/_shared/dispatcher.ts` |
@@ -3829,5 +3832,4 @@ _nenhum item encontrado_
 | * Zapp Web V2 (regra de negocio do dono, 14/12/2026): mensagem para a equipe da | `supabase/functions/_shared/phone.ts` |
 | 1) o servidor emite o challenge (o cliente anonimo nao pode gravar em | `supabase/functions/_shared/schemas.ts` |
 | validação (ou derrubava a função em 500, quando `req.json()` falhava). O | `supabase/functions/_shared/schemas.ts` |
-| index.ts:104 usa Number(src.limit): string numérica é aceita e o clamp | `supabase/functions/_shared/schemas.ts` |
-| … +309 linhas — lista completa em `context.json` | |
+| … +313 linhas — lista completa em `context.json` | |

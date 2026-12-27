@@ -22,13 +22,13 @@
   ],
   "testes": [
    "co-localizado (__tests__) (296)",
-   "supabase/functions/<edge> (182)",
+   "supabase/functions/<edge> (187)",
    "co-localizado (*.test) (78)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/ci (45)",
+   "scripts/ci (46)",
    "scripts/legacy (21)",
    "scripts/db-audit (20)"
   ],
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
-   "fix(pedidos): unifica as listas de status e destrava eventos da Lalamove (#1797)",
-   "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1813)",
-   "chore: atualiza o grafo do Graphify [auto] (#1814)",
-   "feat(eventos): kit promo-tarefas 0.23.0, despachante da malha e banco do barramento (#1812)",
-   "ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)"
+   "fix(webhook): grava status do pedido e historico na mesma transacao (#1800)",
+   "ci(alerta): abre issue quando um workflow da main falha (#1807)",
+   "docs(agentes): corrige afirmacoes falsas nos documentos lidos por agentes (#1806)",
+   "chore(camadas): trava acesso novo ao banco em componentes e paginas (#1804)",
+   "fix(pedidos): unifica as listas de status e destrava eventos da Lalamove (#1797)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

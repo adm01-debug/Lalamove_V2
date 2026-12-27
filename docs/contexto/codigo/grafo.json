@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 979,
- "arestas": 3562,
+ "nos": 984,
+ "arestas": 3572,
  "hubs": [
   {
    "arquivo": "src/lib/icones-lucide.tsx",
@@ -17,11 +17,11 @@
    "importado_por": 144
   },
   {
-   "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 132
+   "arquivo": "src/integrations/supabase/client.ts",
+   "importado_por": 133
   },
   {
-   "arquivo": "src/integrations/supabase/client.ts",
+   "arquivo": "src/components/ui/card.tsx",
    "importado_por": 132
   },
   {
@@ -82,7 +82,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 32
+   "importado_por": 33
   },
   {
    "arquivo": "src/hooks/usePermissions.ts",
@@ -105,16 +105,16 @@
    "importado_por": 25
   },
   {
+   "arquivo": "supabase/functions/_shared/logger.ts",
+   "importado_por": 23
+  },
+  {
    "arquivo": "src/lib/format.ts",
    "importado_por": 22
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
    "importado_por": 21
-  },
-  {
-   "arquivo": "supabase/functions/_shared/logger.ts",
-   "importado_por": 20
   },
   {
    "arquivo": "src/components/map/hooks/useTrackingData.ts",

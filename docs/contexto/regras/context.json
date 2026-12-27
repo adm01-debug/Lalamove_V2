@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c512969714ef38e063f5bcf3cdfdde02de4248c7",
+  "sha": "d89e6c72b0ac4f81a3b03e950141f6d53668e875",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-27 12:32 UTC",
-  "files_total": 2358,
-  "code_files": 2045,
-  "code_lines": 287739
+  "generated_at": "2026-12-27 12:52 UTC",
+  "files_total": 2374,
+  "code_files": 2059,
+  "code_lines": 289124
  },
  "version": "1.3.2",
- "facts_hash": "d9cd15e81068b318",
+ "facts_hash": "6dc1ecb975f2f15f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -143,6 +143,11 @@
     ]
    },
    {
+    "file": ".github/workflows/avisa-falha.yml",
+    "name": "Avisa falha de workflow",
+    "triggers": []
+   },
+   {
     "file": ".github/workflows/backup-diario.yml",
     "name": "Backup diario do banco",
     "triggers": [
@@ -226,10 +231,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 955,
+   ".ts": 964,
    ".tsx": 531,
-   ".sql": 401,
-   ".mjs": 148,
+   ".sql": 403,
+   ".mjs": 151,
    ".js": 8,
    ".py": 8,
    ".cjs": 1
@@ -467,154 +472,42 @@
     "columns": [
      {
       "name": "id",
-      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "type": "uuid PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "lalamove_id",
-      "type": "text UNIQUE NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
+      "src": "supabase/tests/transicao_status_pedido.test.sql"
      },
      {
       "name": "status",
-      "type": "public.order_status NOT NULL DEFAULT 'PENDING'",
+      "type": "public.order_status NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
+      "src": "supabase/tests/transicao_status_pedido.test.sql"
      },
      {
       "name": "lalamove_status",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
+      "src": "supabase/tests/transicao_status_pedido.test.sql"
      },
      {
-      "name": "pickup_address",
-      "type": "text NOT NULL DEFAULT ''",
+      "name": "actual_delivery",
+      "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
+      "src": "supabase/tests/transicao_status_pedido.test.sql"
      },
      {
-      "name": "pickup_latitude",
-      "type": "decimal(10,8)",
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT '2000-01-01'",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "pickup_longitude",
-      "type": "decimal(11,8)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "delivery_address",
-      "type": "text NOT NULL DEFAULT ''",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "delivery_latitude",
-      "type": "decimal(10,8)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "delivery_longitude",
-      "type": "decimal(11,8)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "scheduled_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "share_link",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "driver_name",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "driver_plate",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "supplier_contact",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "auto_notify_supplier",
-      "type": "boolean DEFAULT false",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "pickup_contact_name",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "pickup_contact_phone",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "approach_radius_m",
-      "type": "integer",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "approach_eta_min",
-      "type": "integer",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "notify_delivery_contact",
-      "type": "boolean",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
+      "src": "supabase/tests/transicao_status_pedido.test.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/fixtures/geo_trigger_schema.sql",
+    "src": "supabase/tests/transicao_status_pedido.test.sql",
     "comment": "Pedidos Lalamove com campos customizados e status em tempo real.",
     "origin": "migration"
    },
@@ -707,56 +600,49 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
+      "src": "supabase/tests/transicao_status_pedido.test.sql"
      },
      {
       "name": "order_id",
-      "type": "UUID REFERENCES public.lalamove_orders(id) ON DELETE CASCADE NOT NULL",
-      "fk": "lalamove_orders.id ON DELETE CASCADE",
+      "type": "uuid NOT NULL REFERENCES public.lalamove_orders(id)",
+      "fk": "lalamove_orders.id",
       "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
+      "src": "supabase/tests/transicao_status_pedido.test.sql"
      },
      {
       "name": "status",
-      "type": "public.order_status NOT NULL",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "notes",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "metadata",
-      "type": "JSONB DEFAULT '{}'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
+      "src": "supabase/tests/transicao_status_pedido.test.sql"
      },
      {
       "name": "old_status",
-      "type": "TEXT",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251224181640_86877442-4075-4c58-8fcf-7a698b3af567.sql"
+      "src": "supabase/tests/transicao_status_pedido.test.sql"
+     },
+     {
+      "name": "change_reason",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/transicao_status_pedido.test.sql"
+     },
+     {
+      "name": "metadata",
+      "type": "jsonb DEFAULT '{}'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/transicao_status_pedido.test.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
+    "src": "supabase/tests/transicao_status_pedido.test.sql",
     "comment": "Historico de mudancas de status de cada pedido Lalamove.",
     "origin": "migration"
    },
@@ -14982,6 +14868,20 @@
      "v_id"
     ]
    },
+   "aplicar_transicao_status_pedido": {
+    "args": "p_order_id uuid, p_status_esperado text, p_novo_status text, p_lalamove_status text, p_change_reason text, p_metadata jsonb",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN UPDATE public.lalamove_orders SET status = p_novo_status::public.order_status, updated_at = now(), lalamove_status = COALESCE(NULLIF(p_lalamove_status, ''), lalamove_status), actual_delivery = CASE WHEN p_novo_status = 'COMPLETED' THEN now() ELSE actual_delivery END WHERE id = p_order_id AND (p_status_esperado IS NULL OR status::text = p_status_esperado); IF NOT FOUND THEN RETURN false; END IF; INSERT INTO public.lalamove_status_history (order_id, status, old_status, change_reason, metadata) VALUES (p_order_id, p_novo_status, p_status_esperado, p_change_reason, COALESCE(p_metadata, '{}'::jsonb)); RETURN true; END;",
+    "raises": [],
+    "tables": [
+     "lalamove_orders",
+     "lalamove_status_history"
+    ]
+   },
    "eventos_reprocessar_sem_tratador": {
     "args": "p_tipo text default null, p_desde timestamptz default null, p_limite int default 200",
     "returns": "integer",
@@ -20134,6 +20034,7 @@
    "supabase/migrations/20261224230000_enfileirar_job_reconcilia_agenda_e_metadata.sql",
    "supabase/migrations/20261226093000_policies_mortas_e_leitura_com_mfa.sql",
    "supabase/migrations/20261226153100_alert_configurations_mensageria_operacional.sql",
+   "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql",
    "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
    "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
    "supabase/migrations/20261227100000_realtime_notification_messages.sql",
@@ -20206,6 +20107,7 @@
    "supabase/tests/geo_functions.test.sql",
    "supabase/tests/geo_trigger_recuperado.test.sql",
    "supabase/tests/retry_job.test.sql",
+   "supabase/tests/transicao_status_pedido.test.sql",
    "supabase/tests/webhook_status_job.test.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -24726,6 +24628,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261224230000_enfileirar_job_reconcilia_agenda_e_metadata.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_transicao_status_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_transicao_status_pedido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql"
    },
    {
     "kind": "revoke",
@@ -29411,11 +29329,12 @@
     "invokes": [],
     "doc": "",
     "errors": [
+     "Falha ao bloquear o motorista: ${blockError.message}",
      "Falha ao gravar o risco no motorista: ${driverUpdateError.message}"
     ],
     "side_effects": [],
     "webhook_events": [],
-    "idempotency": false
+    "idempotency": true
    },
    {
     "name": "eventos-despachante",
@@ -32269,9 +32188,10 @@
   },
   {
    "module": "scripts",
-   "files": 192,
-   "lines": 39727,
+   "files": 195,
+   "lines": 40204,
    "tables": [
+    "...",
     "a",
     "active_tracking",
     "alerts",
@@ -32313,6 +32233,7 @@
     "bump-toolchain.mjs: FERRAMENTAS, piso, maisNova, versoesFixadas, relatorio, executar",
     "bundle-budget.mjs: extractInitialAssets, gzipKB, measure, evaluate, budgetFromMeasurement, main",
     "check-bundle-secrets.mjs: extrairTokens, decodificarPayload, ehArquivoVarrido, listarArquivosVarridos, varrer, varrerEnv",
+    "check-camadas.mjs: analisar, contar, compararComBaseline, runRatchet, main",
     "check-deps-sem-uso.mjs: depsSemUso, compararBaseline",
     "check-e2e-artifact-secrets.mjs: CAMINHOS_SENSIVEIS, VARIAVEIS_CREDENCIAL, REDATOR, semComentarios, credenciaisUsadas, usaCredencial",
     "check-edge-contracts.mjs: SEM_CONTRATO_POR_DESENHO, nomesNoRegistro, leCorpoComoJson, edgesNoDisco, acharProblemas",
@@ -32339,8 +32260,7 @@
     "fila-merge.mjs: resolverExecutavel, checksObrigatorios, estadoDoCheck, nomesParaConferir, classificar, decidir",
     "gerar-esquemas-contrato.mjs: gerar",
     "gerar-matriz-edge-tabela.mjs: SAIDA, extrairTabelas, extrairRpcs, extrairFromVariavel, extrairSqlCru, montarMatriz",
-    "github-settings-guard.mjs: semQuebra, NaoVerificavel, TokenRecusado, gh, lerPerimetro, comparar",
-    "implicit-any-ratchet.mjs: assertUsableCompilerResult, runTsc, runRatchet, main"
+    "github-settings-guard.mjs: semQuebra, NaoVerificavel, TokenRecusado, gh, lerPerimetro, comparar"
    ],
    "docs": [
     "check-migrations.mjs: !/usr/bin/env node",
@@ -32378,6 +32298,7 @@
     "node:url"
    ],
    "imports_modules": [
+    "integrations",
     "src/b",
     "src/components",
     "src/hooks",
@@ -32402,6 +32323,7 @@
     "scripts/ci/a11y-button-name-ratchet.unit.mjs",
     "scripts/ci/actions-kpi.mjs",
     "scripts/ci/actions-kpi.unit.mjs",
+    "scripts/ci/avisa-falha.unit.mjs",
     "scripts/ci/branch-podaveis.mjs",
     "scripts/ci/branch-podaveis.unit.mjs",
     "scripts/ci/bump-toolchain.mjs",
@@ -32411,6 +32333,8 @@
     "scripts/ci/check-agents-md-integrity.mjs",
     "scripts/ci/check-bundle-secrets.mjs",
     "scripts/ci/check-bundle-secrets.unit.mjs",
+    "scripts/ci/check-camadas.mjs",
+    "scripts/ci/check-camadas.unit.mjs",
     "scripts/ci/check-crons-deduplicados.unit.mjs",
     "scripts/ci/check-deps-sem-uso.mjs",
     "scripts/ci/check-deps-sem-uso.unit.mjs",
@@ -32465,10 +32389,7 @@
     "scripts/ci/gerar-matriz-edge-tabela.unit.mjs",
     "scripts/ci/github-settings-guard.mjs",
     "scripts/ci/github-settings-guard.unit.mjs",
-    "scripts/ci/implicit-any-ratchet.mjs",
-    "scripts/ci/implicit-any-ratchet.unit.mjs",
-    "scripts/ci/install-git-hooks.mjs",
-    "scripts/ci/issue-rotativa.mjs"
+    "scripts/ci/implicit-any-ratchet.mjs"
    ]
   },
   {
@@ -33578,8 +33499,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 368,
-   "lines": 62157,
+   "files": 377,
+   "lines": 62914,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -33652,6 +33573,7 @@
     "contract.ts: ContractVersion, SUPPORTED_VERSIONS, DEFAULT_VERSION, RECOMMENDED_VERSION, DEPRECATED_VERSIONS, DEPRECATION_SCHEDULE",
     "corridaEventos.ts: TIPOS_PUBLICADOS, CorridaStatusEnvelope, ResultadoPublicacao, chaveCorridaStatus, publicarCorridaStatus, publicarTransicao",
     "cors.ts: corsOrigin, corsFor, corsHeaders",
+    "dbError.ts: ErroDeBanco, erroTransitorio, repetirSeTransitorio",
     "describe.ts: JsonSchema, zodToJsonSchema, ContractSchemaVersion, ContractDescription, isKnownContract, describeContract",
     "despacho-alerta.ts: AlertaDespachavel, tipoTemCanalAtivo, despacharAlerta",
     "dispatcher.ts: bearerToken, isCronCaller, requireCronCaller",
@@ -33683,8 +33605,7 @@
     "vehicleType.ts: VehicleTypeEnum, SERVICE_TYPES_ACEITOS, toServiceTypeColumn, toVehicleTypeEnum",
     "sms.ts: TextChannelResult, DeliveryStatus, SmsSendResult, SmsInbound, SmsChannel, toGsm7",
     "whatsapp-test.ts: WhatsAppTestSender, EnvReader, WHATSAPP_TEST_MISSING_CONFIG, whatsAppTestSender",
-    "zapp.ts: ErrorAction, ERROR_CODE_ACTIONS, actionForErrorCode, SendOptions, ZappLocation, ZappContact",
-    "signature.ts: bodyForSignature, canonicalSignatureString, hmacSha256Hex, generateSignature, authorizationHeader"
+    "zapp.ts: ErrorAction, ERROR_CODE_ACTIONS, actionForErrorCode, SendOptions, ZappLocation, ZappContact"
    ],
    "docs": [
     "alert-rule.ts: alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava.",
@@ -33723,6 +33644,8 @@
     "supabase/functions/_shared/cors-edges.test.ts",
     "supabase/functions/_shared/cors.test.ts",
     "supabase/functions/_shared/cors.ts",
+    "supabase/functions/_shared/dbError.test.ts",
+    "supabase/functions/_shared/dbError.ts",
     "supabase/functions/_shared/describe.test.ts",
     "supabase/functions/_shared/describe.ts",
     "supabase/functions/_shared/despacho-alerta.test.ts",
@@ -33783,15 +33706,13 @@
     "supabase/functions/_shared/channels/sms.ts",
     "supabase/functions/_shared/channels/whatsapp-test.test.ts",
     "supabase/functions/_shared/channels/whatsapp-test.ts",
-    "supabase/functions/_shared/channels/zapp.circuito.test.ts",
-    "supabase/functions/_shared/channels/zapp.test.ts",
-    "supabase/functions/_shared/channels/zapp.ts"
+    "supabase/functions/_shared/channels/zapp.circuito.test.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 369,
-   "lines": 28878,
+   "files": 370,
+   "lines": 28931,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -33899,8 +33820,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 13,
-   "lines": 4265,
+   "files": 14,
+   "lines": 4363,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -33918,6 +33839,7 @@
     "supabase/tests/geo_functions.test.sql",
     "supabase/tests/geo_trigger_recuperado.test.sql",
     "supabase/tests/retry_job.test.sql",
+    "supabase/tests/transicao_status_pedido.test.sql",
     "supabase/tests/webhook_status_job.test.sql",
     "supabase/tests/fixtures/geo_trigger_schema.sql"
    ]
@@ -33925,6 +33847,11 @@
  ],
  "dataflow": {
   "tables": {
+   "...": {
+    "ref": [
+     "scripts/ci/check-camadas.mjs"
+    ]
+   },
    "a": {
     "ref": [
      "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
@@ -34017,6 +33944,9 @@
      "supabase/functions/lalamove-webhook/index.ts",
      "supabase/functions/route-analyzer/index.ts",
      "supabase/functions/zapp-callback/inbound-exec.ts"
+    ],
+    "ref": [
+     "scripts/ci/check-camadas.unit.mjs"
     ],
     "update": [
      "src/services/alerts.ts",
@@ -34427,6 +34357,7 @@
      "supabase/functions/zapp-callback/ledger.ts"
     ],
     "ref": [
+     "scripts/ci/check-camadas.unit.mjs",
      "src/hooks/useGeoSearch.ts",
      "supabase/functions/job-worker/index.ts"
     ],
@@ -34675,10 +34606,11 @@
     ]
    },
    "orders": {
-    "select": [
+    "ref": [
+     "scripts/ci/check-camadas.unit.mjs",
      "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
     ],
-    "ref": [
+    "select": [
      "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
     ]
    },
@@ -34943,10 +34875,12 @@
      "src/hooks/useWebhookEvents.ts",
      "src/hooks/useWebhookSecurityMetrics.ts",
      "supabase/functions/lalamove-token-refresh/index.ts",
+     "supabase/functions/lalamove-webhook/gravacao.ts",
      "supabase/functions/lalamove-webhook/index.ts"
     ],
     "update": [
      "src/hooks/useWebhookEvents.ts",
+     "supabase/functions/lalamove-webhook/gravacao.ts",
      "supabase/functions/lalamove-webhook/index.ts"
     ],
     "delete": [
@@ -34955,6 +34889,7 @@
    },
    "x": {
     "ref": [
+     "scripts/ci/check-camadas.unit.mjs",
      "scripts/db-audit/supabase-usage-guard.mjs",
      "scripts/inventario/gerar-rotas.mjs"
     ]
@@ -35845,6 +35780,12 @@
    "GEN_TYPES": [
     "scripts/supabase_snapshot/snapshot.py"
    ],
+   "GH_FIXTURE": [
+    "scripts/ci/avisa-falha.unit.mjs"
+   ],
+   "GH_LOG": [
+    "scripts/ci/avisa-falha.unit.mjs"
+   ],
    "GH_TOKEN": [
     "scripts/ci/actions-kpi.mjs",
     "scripts/ci/bump-toolchain.mjs"
@@ -35971,6 +35912,7 @@
    ],
    "PATH": [
     "scripts/ci/actions-kpi.unit.mjs",
+    "scripts/ci/avisa-falha.unit.mjs",
     "scripts/ci/check-test-inventory.mjs",
     "scripts/ci/check-workflow-pins-resolvem.mjs",
     "scripts/ci/fila-merge.mjs",
@@ -36341,6 +36283,9 @@
    "alertas_email_sem_chave": [
     "src/hooks/useEstadoChaveEmail.ts"
    ],
+   "aplicar_transicao_status_pedido": [
+    "supabase/functions/lalamove-webhook/orderStatusUpdate.ts"
+   ],
    "can_run_db_diagnostics": [
     "supabase/functions/mcp-query/index.ts"
    ],
@@ -36479,11 +36424,11 @@
     "src/hooks/useOrderMessages.ts"
    ],
    "mark_job_completed": [
-    "supabase/functions/job-worker/index.ts"
+    "supabase/functions/job-worker/finalizacao.ts"
    ],
    "mark_job_failed": [
     "src/hooks/jobQueueButtons.test.ts",
-    "supabase/functions/job-worker/index.ts"
+    "supabase/functions/job-worker/finalizacao.ts"
    ],
    "mcp_introspect": [
     "supabase/functions/mcp-query/index.ts"
@@ -36751,6 +36696,10 @@
    {
     "file": "supabase/functions/external-db-bridge/index.ts",
     "count": 4
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+    "count": 1
    }
   ],
   "cascade_chains": {
@@ -36766,7 +36715,6 @@
    "lalamove_orders": [
     "lalamove_stops",
     "lalamove_stop_proofs",
-    "lalamove_status_history",
     "active_tracking",
     "driver_locations",
     "tracking_events",
@@ -36804,6 +36752,7 @@
    ]
   },
   "tables_only_in_code": [
+   "...",
    "a",
    "fantasma",
    "ignorada",
@@ -36944,7 +36893,7 @@
    },
    {
     "table": "lalamove_orders",
-    "column": "actual_delivery"
+    "column": "auto_notify_supplier"
    },
    {
     "table": "lalamove_orders",
@@ -36964,6 +36913,18 @@
    },
    {
     "table": "lalamove_orders",
+    "column": "delivery_address"
+   },
+   {
+    "table": "lalamove_orders",
+    "column": "delivery_latitude"
+   },
+   {
+    "table": "lalamove_orders",
+    "column": "delivery_longitude"
+   },
+   {
+    "table": "lalamove_orders",
     "column": "distance_meters"
    },
    {
@@ -36980,11 +36941,31 @@
    },
    {
     "table": "lalamove_orders",
+    "column": "lalamove_id"
+   },
+   {
+    "table": "lalamove_orders",
     "column": "lalamove_order_id"
    },
    {
     "table": "lalamove_orders",
     "column": "metadata"
+   },
+   {
+    "table": "lalamove_orders",
+    "column": "pickup_address"
+   },
+   {
+    "table": "lalamove_orders",
+    "column": "pickup_contact_name"
+   },
+   {
+    "table": "lalamove_orders",
+    "column": "pickup_latitude"
+   },
+   {
+    "table": "lalamove_orders",
+    "column": "pickup_longitude"
    },
    {
     "table": "lalamove_orders",
@@ -36996,15 +36977,19 @@
    },
    {
     "table": "lalamove_orders",
+    "column": "scheduled_at"
+   },
+   {
+    "table": "lalamove_orders",
     "column": "service_type"
    },
    {
     "table": "lalamove_orders",
-    "column": "total_cost"
+    "column": "supplier_contact"
    },
    {
     "table": "lalamove_orders",
-    "column": "updated_at"
+    "column": "total_cost"
    },
    {
     "table": "lalamove_orders",
@@ -37040,11 +37025,15 @@
    },
    {
     "table": "lalamove_status_history",
-    "column": "change_reason"
+    "column": "changed_by"
    },
    {
     "table": "lalamove_status_history",
-    "column": "changed_by"
+    "column": "created_at"
+   },
+   {
+    "table": "lalamove_status_history",
+    "column": "notes"
    },
    {
     "table": "lalamove_stops",
@@ -38590,6 +38579,11 @@
     "values": "fallback | retry | give_up | alert"
    },
    {
+    "file": "supabase/functions/_shared/messaging/channel-state.ts",
+    "name": "CHANNEL_STATES",
+    "values": "\"connected\", \"connecting\", \"down\""
+   },
+   {
     "file": "supabase/functions/_shared/messaging/dispatch.ts",
     "name": "PlanAction",
     "values": "send | shadow | suppress"
@@ -38796,11 +38790,6 @@
    },
    {
     "file": "supabase/functions/zapp-callback/payload.ts",
-    "name": "CHANNEL_STATES",
-    "values": "\"connected\", \"connecting\", \"down\""
-   },
-   {
-    "file": "supabase/functions/zapp-callback/payload.ts",
     "name": "PROVIDER_STATUSES",
     "values": "\"queued\", \"sent\", \"delivered\", \"read\", \"failed\", \"uncertain\","
    }
@@ -38865,6 +38854,14 @@
    {
     "file": "scripts/ci/check-bundle-secrets.mjs",
     "msg": "Argumento desconhecido: ${argv[i]}"
+   },
+   {
+    "file": "scripts/ci/check-camadas.mjs",
+    "msg": "Argumento desconhecido: ${arg}"
+   },
+   {
+    "file": "scripts/ci/check-camadas.mjs",
+    "msg": "Valor ausente para ${arg}."
    },
    {
     "file": "scripts/ci/check-edge-error-exposure.mjs",
@@ -40592,6 +40589,10 @@
    },
    {
     "file": "supabase/functions/evaluate-driver/index.ts",
+    "msg": "Falha ao bloquear o motorista: ${blockError.message}"
+   },
+   {
+    "file": "supabase/functions/evaluate-driver/index.ts",
     "msg": "Falha ao gravar o risco no motorista: ${driverUpdateError.message}"
    },
    {
@@ -40717,6 +40718,22 @@
    {
     "file": "supabase/functions/lalamove-api/index.ts",
     "msg": "Telefone inválido em ${label}: esperado formato E.164 (+5511...)"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/gravacao.ts",
+    "msg": "gravacao pendente: ${oQue}"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/gravacao.ts",
+    "msg": "leitura pendente: ${oQue}"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
+    "msg": "status ${oldStatus} -> ${newStatus} nao gravado"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
+    "msg": "status atual do pedido ${orderUuid} nao lido"
    },
    {
     "file": "supabase/functions/new-device-alert/index.ts",
@@ -42275,6 +42292,10 @@
     "text": "enquanto nenhum sistema assina `corrida.status`, e o chamador nao deve"
    },
    {
+    "file": "supabase/functions/_shared/dbError.ts",
+    "text": "timeout e PostgREST sem banco. Erro de dado, permissao ou schema se repete"
+   },
+   {
     "file": "supabase/functions/_shared/describe.ts",
     "text": "ficam em `rules`, para o schema nao virar uma copia da validacao."
    },
@@ -42907,6 +42928,10 @@
     "text": "* Etapa 38: validação de endereço. Opcional — o gateway devolve 501 quando ausente,"
    },
    {
+    "file": "supabase/functions/job-worker/finalizacao.ts",
+    "text": "Resultado recusado pelo jsonb nao pode deixar o job preso em PROCESSING."
+   },
+   {
     "file": "supabase/functions/job-worker/index.ts",
     "text": "Provedor desligado / orçamento estourado / rate limit: não é falha do job."
    },
@@ -43157,6 +43182,14 @@
    {
     "file": "supabase/functions/lalamove-webhook/featureFlag.ts",
     "text": "leitura que falha nao pode derrubar o fluxo de status do pedido."
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/gravacao.ts",
+    "text": "* Leitura que decide se o evento tem pedido: falha passageira nao pode virar"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/gravacao.ts",
+    "text": "* Os efeitos do evento ja sairam: falha aqui nao pode virar 500, senao o reenvio"
    },
    {
     "file": "supabase/functions/lalamove-webhook/index.ts",
@@ -43722,37 +43755,17 @@
    {
     "table": "lalamove_orders",
     "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "lalamove_orders",
-    "column": "lalamove_id",
-    "rule": "obrigatório; único"
+    "rule": "PK"
    },
    {
     "table": "lalamove_orders",
     "column": "status",
-    "rule": "default 'PENDING'"
+    "rule": "obrigatório"
    },
    {
     "table": "lalamove_orders",
-    "column": "pickup_address",
-    "rule": "default ''"
-   },
-   {
-    "table": "lalamove_orders",
-    "column": "delivery_address",
-    "rule": "default ''"
-   },
-   {
-    "table": "lalamove_orders",
-    "column": "scheduled_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "lalamove_orders",
-    "column": "auto_notify_supplier",
-    "rule": "default false"
+    "column": "updated_at",
+    "rule": "default '2000-01-01'"
    },
    {
     "table": "lalamove_stops",
@@ -43782,7 +43795,7 @@
    {
     "table": "lalamove_status_history",
     "column": "order_id",
-    "rule": "obrigatório; FK → lalamove_orders.id ON DELETE CASCADE"
+    "rule": "obrigatório; FK → lalamove_orders.id"
    },
    {
     "table": "lalamove_status_history",
@@ -43793,11 +43806,6 @@
     "table": "lalamove_status_history",
     "column": "metadata",
     "rule": "default '{}'"
-   },
-   {
-    "table": "lalamove_status_history",
-    "column": "created_at",
-    "rule": "default now()"
    },
    {
     "table": "driver_incidents",
@@ -53502,6 +53510,12 @@
    {
     "file": "supabase/functions/evaluate-driver/index.ts",
     "field": "type",
+    "value": "INTEGRATION_FAILURE",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/evaluate-driver/index.ts",
+    "field": "type",
     "value": "DRIVER_BLOCKED",
     "kind": "escreve"
    },
@@ -53951,8 +53965,20 @@
    },
    {
     "file": "supabase/functions/lalamove-api/index.ts",
+    "field": "type",
+    "value": "INTEGRATION_FAILURE",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/index.ts",
     "field": "status",
     "value": "ASSIGNING_DRIVER",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/index.ts",
+    "field": "type",
+    "value": "INTEGRATION_FAILURE",
     "kind": "escreve"
    },
    {
@@ -54038,6 +54064,12 @@
     "field": "status",
     "value": "ASSIGNING_DRIVER",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
+    "field": "lalamove_status",
+    "value": "string",
+    "kind": "compara"
    },
    {
     "file": "supabase/functions/passkey-login/index.ts",
@@ -68366,6 +68398,18 @@
     "name": "cors: sem ALLOWED_ORIGINS nada é emitido (fail-closed)"
    },
    {
+    "file": "supabase/functions/_shared/dbError.test.ts",
+    "name": "rede, conexao, deadlock, timeout e PostgREST sem banco valem nova tentativa"
+   },
+   {
+    "file": "supabase/functions/_shared/dbError.test.ts",
+    "name": "erro de dado, permissao ou schema nao e repetido"
+   },
+   {
+    "file": "supabase/functions/_shared/dbError.test.ts",
+    "name": "repetirSeTransitorio para no primeiro sucesso e desiste na terceira"
+   },
+   {
     "file": "supabase/functions/_shared/describe.test.ts",
     "name": "todos os contratos registrados sao descritiveis"
    },
@@ -71086,6 +71130,10 @@
     "name": "payloadEscalonado: marca is_escalation e mantem vinculos do pedido"
    },
    {
+    "file": "supabase/functions/evaluate-driver/bloqueio-nao-gravado.test.ts",
+    "name": "falha no bloqueio gera alerta proprio e lanca antes do alerta de bloqueado"
+   },
+   {
     "file": "supabase/functions/evaluate-driver/condicao.test.ts",
     "name": "[888] operadores simbolicos e por extenso dao o mesmo veredito"
    },
@@ -71854,6 +71902,30 @@
     "name": "D1 (GM-059): ETA_DELAY na entrega usa o telefone da parada normalizado"
    },
    {
+    "file": "supabase/functions/job-worker/finalizacao.test.ts",
+    "name": "falha passageira: repete mark_job_completed com o mesmo resultado"
+   },
+   {
+    "file": "supabase/functions/job-worker/finalizacao.test.ts",
+    "name": "banco fora: desiste na terceira sem lancar e sem marcar falha"
+   },
+   {
+    "file": "supabase/functions/job-worker/finalizacao.test.ts",
+    "name": "resultado recusado pelo jsonb: conclui sem ele em vez de reexecutar o job"
+   },
+   {
+    "file": "supabase/functions/job-worker/finalizacao.test.ts",
+    "name": "CAS perdido (false) nao repete e aparece no log de producao"
+   },
+   {
+    "file": "supabase/functions/job-worker/finalizacao.test.ts",
+    "name": "mark_job_failed nao e repetido: cada chamada conta uma tentativa"
+   },
+   {
+    "file": "supabase/functions/job-worker/finalizacao.test.ts",
+    "name": "o worker fecha o job so por concluirJob/falharJob"
+   },
+   {
     "file": "supabase/functions/job-worker/geo-backfill-orders.test.ts",
     "name": "grava coordenada de coleta e entrega e marca provedor/precisão"
    },
@@ -72340,6 +72412,18 @@
    {
     "file": "supabase/functions/lalamove-api/geocode-fallback.test.ts",
     "name": "geocodeOrderFallback nao inventa coordenada parcial"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/importacao-sem-gravacao.test.ts",
+    "name": "fetch-order responde erro quando o pedido nao foi gravado"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/importacao-sem-gravacao.test.ts",
+    "name": "fetch-orders-bulk conta como falha o pedido que nao foi gravado"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/importacao-sem-gravacao.test.ts",
+    "name": "priority-fee e change-driver aceitos sem gravacao avisam a tela e o painel"
    },
    {
     "file": "supabase/functions/lalamove-api/order-not-persisted.test.ts",
@@ -72986,6 +73070,54 @@
     "name": "DT-41: falha de leitura nao derruba o fluxo do pedido"
    },
    {
+    "file": "supabase/functions/lalamove-webhook/gravacao.test.ts",
+    "name": "passo repetivel: falha passageira lanca, permanente e sucesso seguem"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/gravacao.test.ts",
+    "name": "passo que so registra nunca lanca"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/gravacao.test.ts",
+    "name": "leitura do pedido que falha pede reenvio, menos em posicao do motorista"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/gravacao.test.ts",
+    "name": "marcacao de processado insiste e, se nao der, devolve false sem lancar"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/gravacao.test.ts",
+    "name": "${caminho}: status nao gravado por falha passageira lanca, e o reenvio aplica uma unica vez"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/gravacao.test.ts",
+    "name": "${caminho}: status recusado pelo banco nao vira reenvio em laco"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/gravacao.test.ts",
+    "name": "sem a RPC: historico que falha depois do status aplicado so e registrado e nao segura os efeitos"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/gravacao.test.ts",
+    "name": "com a RPC: historico que falha desfaz o status, entao vale a regra do status nao gravado"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/gravacao.test.ts",
+    "name": "falha ao ler o status atual nao e tratada como pedido inexistente"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/gravacao.test.ts",
+    "name": "reenvio de atribuicao e descartado quando a troca posterior ja foi processada"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/gravacao.test.ts",
+    "name": "sem conseguir ler os eventos posteriores o reenvio nao e aplicado"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/gravacao.test.ts",
+    "name": "o webhook usa a decisao certa em cada gravacao do pedido"
+   },
+   {
     "file": "supabase/functions/lalamove-webhook/notificationQueue.test.ts",
     "name": "enfileira a notificacao em vez de chamar a edge pela rede"
    },
@@ -73048,6 +73180,26 @@
    {
     "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
     "name": "QA-126: evento sem status cru nao sobrescreve lalamove_status com undefined"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+    "name": "transicao atomica: status e historico vao juntos pela RPC, sem escrita direta"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+    "name": "transicao atomica: RPC devolve false (concorrente passou na frente) e nada mais e escrito"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+    "name": "transicao atomica: erro da RPC vira STATUS_UPDATE_FAILED e nao cai no caminho antigo"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+    "name": "transicao atomica: sem a RPC (PGRST202) o guarda de concorrencia antigo continua valendo"
+   },
+   {
+    "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+    "name": "transicao atomica: os argumentos da edge batem com a assinatura da migration"
    },
    {
     "file": "supabase/functions/lalamove-webhook/podPreserve.test.ts",
@@ -80835,6 +80987,20 @@
      "v_id"
     ]
    },
+   "aplicar_transicao_status_pedido": {
+    "args": "p_order_id uuid, p_status_esperado text, p_novo_status text, p_lalamove_status text, p_change_reason text, p_metadata jsonb",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN UPDATE public.lalamove_orders SET status = p_novo_status::public.order_status, updated_at = now(), lalamove_status = COALESCE(NULLIF(p_lalamove_status, ''), lalamove_status), actual_delivery = CASE WHEN p_novo_status = 'COMPLETED' THEN now() ELSE actual_delivery END WHERE id = p_order_id AND (p_status_esperado IS NULL OR status::text = p_status_esperado); IF NOT FOUND THEN RETURN false; END IF; INSERT INTO public.lalamove_status_history (order_id, status, old_status, change_reason, metadata) VALUES (p_order_id, p_novo_status, p_status_esperado, p_change_reason, COALESCE(p_metadata, '{}'::jsonb)); RETURN true; END;",
+    "raises": [],
+    "tables": [
+     "lalamove_orders",
+     "lalamove_status_history"
+    ]
+   },
    "eventos_reprocessar_sem_tratador": {
     "args": "p_tipo text default null, p_desde timestamptz default null, p_limite int default 200",
     "returns": "integer",
@@ -83466,6 +83632,10 @@
     "limit": "1"
    },
    {
+    "file": "supabase/functions/lalamove-webhook/gravacao.ts",
+    "limit": "1"
+   },
+   {
     "file": "supabase/functions/lalamove-webhook/index.ts",
     "limit": "1"
    },
@@ -83540,8 +83710,8 @@
       "REJECTED",
       "EXPIRED"
      ],
-     "default": "PENDING",
-     "type": "public.order_status NOT NULL DEFAULT 'PENDING'"
+     "default": "",
+     "type": "public.order_status NOT NULL"
     },
     {
      "table": "lalamove_orders",
@@ -83554,19 +83724,10 @@
     {
      "table": "lalamove_status_history",
      "column": "status",
-     "enum": "order_status",
-     "allowed": [
-      "PENDING",
-      "MATCHED",
-      "ON_GOING",
-      "PICKED_UP",
-      "COMPLETED",
-      "CANCELLED",
-      "REJECTED",
-      "EXPIRED"
-     ],
+     "enum": "",
+     "allowed": [],
      "default": "",
-     "type": "public.order_status NOT NULL"
+     "type": "text NOT NULL"
     },
     {
      "table": "lalamove_status_history",
@@ -83574,7 +83735,7 @@
      "enum": "",
      "allowed": [],
      "default": "",
-     "type": "TEXT"
+     "type": "text"
     },
     {
      "table": "driver_approval_queue",
@@ -84214,16 +84375,17 @@
      "DRIVER_BLOCKED": [
       "escreve:supabase/functions/evaluate-driver/index.ts"
      ],
-     "APPROVAL_REQUIRED": [
-      "escreve:supabase/functions/evaluate-driver/index.ts",
-      "escreve:supabase/functions/lalamove-api/index.ts"
-     ],
      "INTEGRATION_FAILURE": [
+      "escreve:supabase/functions/evaluate-driver/index.ts",
       "escreve:supabase/functions/geo-gateway/error-monitor.ts",
       "escreve:supabase/functions/lalamove-api/index.ts",
       "escreve:supabase/functions/lalamove-gateway/index.ts",
       "escreve:supabase/functions/lalamove-token-refresh/index.ts",
       "filtra:supabase/functions/lalamove-token-refresh/index.ts"
+     ],
+     "APPROVAL_REQUIRED": [
+      "escreve:supabase/functions/evaluate-driver/index.ts",
+      "escreve:supabase/functions/lalamove-api/index.ts"
      ],
      "GEO_BUDGET_WARNING": [
       "escreve:supabase/functions/geo-gateway/index.ts"
@@ -84922,6 +85084,11 @@
      "picked_up": [
       "escreve:supabase/functions/lalamove-webhook/index.ts",
       "escreve:supabase/functions/zapp-callback/inbound-exec.ts"
+     ]
+    },
+    "lalamove_status": {
+     "string": [
+      "compara:supabase/functions/lalamove-webhook/orderStatusUpdate.ts"
      ]
     },
     "pod_status": {
@@ -86796,6 +86963,7 @@
    "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql",
    "supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql",
    "supabase/migrations/20261224230000_enfileirar_job_reconcilia_agenda_e_metadata.sql",
+   "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql",
    "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
    "supabase/migrations/20261227100100_listar_operadores_mensagem.sql",
    "supabase/migrations/20261228090000_revoke_execute_funcoes_internas_redefinidas.sql",
@@ -86839,6 +87007,7 @@
    "supabase/tests/05_policies_rls.sql",
    "supabase/tests/agenda_job.test.sql",
    "supabase/tests/retry_job.test.sql",
+   "supabase/tests/transicao_status_pedido.test.sql",
    "supabase/tests/webhook_status_job.test.sql"
   ],
   "security_definer_fns": [
@@ -86855,6 +87024,7 @@
    "admin_list_user_roles",
    "admin_revoke_user_role",
    "alertas_email_sem_chave",
+   "aplicar_transicao_status_pedido",
    "aprovar_motorista_da_fila",
    "auditar_decisao_da_fila",
    "cache_view_count",
@@ -91448,6 +91618,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "aplicar_transicao_status_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_transicao_status_pedido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -94625,11 +94811,11 @@
     "created_at",
     "updated_at"
    ],
-   "lalamove_orders": [],
-   "lalamove_stops": [],
-   "lalamove_status_history": [
-    "created_at"
+   "lalamove_orders": [
+    "updated_at"
    ],
+   "lalamove_stops": [],
+   "lalamove_status_history": [],
    "driver_incidents": [
     "created_at"
    ],
@@ -95397,6 +95583,13 @@
    },
    {
     "kind": "status",
+    "msg": "valor `string` para `lalamove_status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/lalamove-webhook/orderStatusUpdate.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `valid` para `whatsapp_status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/zapp-callback/ledger.ts"
@@ -95496,7 +95689,7 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `actual_delivery` usada no código não existe no schema de `lalamove_orders`",
+    "msg": "coluna `auto_notify_supplier` usada no código não existe no schema de `lalamove_orders`",
     "where": []
    },
    {
@@ -95521,6 +95714,21 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `delivery_address` usada no código não existe no schema de `lalamove_orders`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `delivery_latitude` usada no código não existe no schema de `lalamove_orders`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `delivery_longitude` usada no código não existe no schema de `lalamove_orders`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `distance_meters` usada no código não existe no schema de `lalamove_orders`",
     "where": []
    },
@@ -95541,12 +95749,37 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `lalamove_id` usada no código não existe no schema de `lalamove_orders`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `lalamove_order_id` usada no código não existe no schema de `lalamove_orders`",
     "where": []
    },
    {
     "kind": "coluna",
     "msg": "coluna `metadata` usada no código não existe no schema de `lalamove_orders`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `pickup_address` usada no código não existe no schema de `lalamove_orders`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `pickup_contact_name` usada no código não existe no schema de `lalamove_orders`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `pickup_latitude` usada no código não existe no schema de `lalamove_orders`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `pickup_longitude` usada no código não existe no schema de `lalamove_orders`",
     "where": []
    },
    {
@@ -95561,17 +95794,22 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `scheduled_at` usada no código não existe no schema de `lalamove_orders`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `service_type` usada no código não existe no schema de `lalamove_orders`",
     "where": []
    },
    {
     "kind": "coluna",
-    "msg": "coluna `total_cost` usada no código não existe no schema de `lalamove_orders`",
+    "msg": "coluna `supplier_contact` usada no código não existe no schema de `lalamove_orders`",
     "where": []
    },
    {
     "kind": "coluna",
-    "msg": "coluna `updated_at` usada no código não existe no schema de `lalamove_orders`",
+    "msg": "coluna `total_cost` usada no código não existe no schema de `lalamove_orders`",
     "where": []
    },
    {
@@ -95616,12 +95854,17 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `change_reason` usada no código não existe no schema de `lalamove_status_history`",
+    "msg": "coluna `changed_by` usada no código não existe no schema de `lalamove_status_history`",
     "where": []
    },
    {
     "kind": "coluna",
-    "msg": "coluna `changed_by` usada no código não existe no schema de `lalamove_status_history`",
+    "msg": "coluna `created_at` usada no código não existe no schema de `lalamove_status_history`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `notes` usada no código não existe no schema de `lalamove_status_history`",
     "where": []
    },
    {
@@ -95931,6 +96174,13 @@
    },
    {
     "kind": "tabela",
+    "msg": "tabela `...` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "scripts/ci/check-camadas.mjs"
+    ]
+   },
+   {
+    "kind": "tabela",
     "msg": "tabela `a` usada no código não existe nas migrations/types do repo",
     "where": [
      "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
@@ -95961,6 +96211,7 @@
     "kind": "tabela",
     "msg": "tabela `orders` usada no código não existe nas migrations/types do repo",
     "where": [
+     "scripts/ci/check-camadas.unit.mjs",
      "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
     ]
    },
@@ -96019,6 +96270,7 @@
     "kind": "tabela",
     "msg": "tabela `x` usada no código não existe nas migrations/types do repo",
     "where": [
+     "scripts/ci/check-camadas.unit.mjs",
      "scripts/db-audit/supabase-usage-guard.mjs",
      "scripts/inventario/gerar-rotas.mjs"
     ]
@@ -96217,6 +96469,13 @@
     ]
    },
    {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts"
+    ]
+   },
+   {
     "kind": "segurança",
     "msg": "função `cleanup_old_system_logs` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
@@ -96272,7 +96531,7 @@
    "`drivers.whatsapp_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lalamove_orders.status` tem valores ['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`lalamove_orders.lalamove_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`lalamove_status_history.status` tem valores ['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "`lalamove_status_history.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lalamove_status_history.old_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`driver_approval_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`active_tracking.tracking_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -96303,7 +96562,7 @@
   ]
  },
  "manual": [],
- "readme": "# 🚀 Lalamove Intelligence\n\n> Sistema completo de gestão e rastreamento de entregas Lalamove com screening de motoristas, alertas em tempo real e integrações.\n\n![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)\n![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)\n![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)\n![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)\n![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)\n\n---\n\n## 📋 Índice\n\n- [🏆 Relatório de Auditoria](#-relatório-de-auditoria)\n- [🎯 Visão Geral](#-visão-geral)\n- [🏗 Arquitetura](#-arquitetura)\n- [🛠 Stack Tecnológico](#-stack-tecnológico)\n- [📁 Estrutura do Projeto](#-estrutura-do-projeto)\n- [Instalação e Configuração](#-instalação-e-configuração)\n- [🗄️ Banco de Dados](#-banco-de-dados)\n- [⚡ Edge Functions](#-edge-functions)\n- [🧩 Componentes](#-componentes)\n- [🪝 Hooks Customizados](#-hooks-customizados)\n- [📡 Serviços](#-serviços)\n- [📄 Páginas](#-páginas)\n- [🚀 Funcionalidades Principais](#-funcionalidades-principais)\n- [🔗 Integrações](#-integrações)\n- [🔐 Variáveis de Ambiente](#-variáveis-de-ambiente)\n- [🚢 Deploy](#-deploy)\n\n---\n\n## 🏆 Relatório de Auditoria\n\nO sistema passa por auditorias regulares para garantir os mais altos padrões de segurança e performance.\n\n- **[Versão Markdown](docs/audit_report.md)**: Relatório técnico completo e detalhado.\n- **[Versão PDF (Geração via CI)](docs/audit_report.pdf)**: Versão formatada para exportação e apresentações executivas.\n- **[Análise Mestra Lalamove](docs/LALAMOVE_MASTER_ANALYSIS.md)**: Fonte única de verdade da integração Lalamove (v3 + UAPI), errata de produção, matriz de cobertura e roteiro de 30 etapas.\n\n> *Nota: O PDF é gerado automaticamente a partir do Markdown durante o processo de build.*\n\n---\n\n## 🎯 Visão Geral\n\nO **Lalamove Intelligence** é uma plataforma completa de gestão logística que integra com a API Lalamove para:\n\n- **Monitoramento em tempo real** de entregas com mapa interativo\n- **Avaliação automática de motoristas** com scoring de risco baseado em IA\n- **Sistema de aprovações** com fila de aprovação manual para motoristas de risco\n- **Alertas multicanal** (Push, Email, SMS, WhatsApp, Slack, Bitrix24)\n- **Rastreamento GPS** com detecção de desvio de rota e paradas prolongadas\n- **Dashboard analítico** com métricas de desempenho e SLA\n- **Integração Bitrix24** para sincronização de deals/pedidos\n\n---\n\n## 📊 Diagramas de Fluxo\n\n### Fluxo de Avaliação de Motorista\n\n```mermaid\nflowchart TD\n    A[🚚 Webhook Lalamove<br/>DRIVER_ASSIGNED] --> B{Motorista existe<br/>no sistema?}\n    \n    B -->|Não| C[Criar novo motorista<br/>status: PENDING_APPROVAL]\n    B -->|Sim| D{Verificar<br/>Whitelist/Blacklist}\n    C --> D\n    \n    D -->|Blacklist| E[❌ BLOQUEADO<br/>Rejeitar automaticamente]\n    D -->|Whitelist| F[✅ APROVADO<br/>Permitir automaticamente]\n    D -->|Nenhum| G[Buscar Histórico]\n    \n    G --> H[📊 Buscar pedidos<br/>últimos 90 dias]\n    G --> I[⚠️ Buscar incidentes<br/>não resolvidos]\n    \n    H --> J[Calcular Estatísticas]\n    I --> J\n    \n    J --> K[🧮 Cálculo de risco<br/>avaliacoes.ts]\n    \n    K --> L{Score de Risco}\n    \n    L -->|0-2.5 LOW| M[✅ Aprovar<br/>Automaticamente]\n    L -->|2.5-5.0 MEDIUM| N[⚠️ Aprovação<br/>Manual Requerida]\n    L -->|5.0-7.5 HIGH| N\n    L -->|7.5-10 CRITICAL| O[❌ Bloquear<br/>Automaticamente]\n    \n    N --> P[📋 Criar entrada na<br/>Fila de Aprovações]\n    P --> Q[🔔 Enviar Alerta<br/>APPROVAL_REQUIRED]\n    \n    M --> R[💾 Salvar Avaliação]\n    N --> R\n    O --> R\n    \n    R --> S[📈 Atualizar driver<br/>risk_score, risk_level]\n    \n    style E fill:#ff6b6b,color:#fff\n    style F fill:#51cf66,color:#fff\n    style M fill:#51cf66,color:#fff\n    style O fill:#ff6b6b,color:#fff\n    style N fill:#ffd43b,color:#000\n` …",
+ "readme": "# 🚀 Lalamove Intelligence\n\n> Sistema completo de gestão e rastreamento de entregas Lalamove com screening de motoristas, alertas em tempo real e integrações.\n\n![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)\n![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)\n![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)\n![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)\n![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)\n\n---\n\n## 📋 Índice\n\n- [🏆 Relatório de Auditoria](#-relatório-de-auditoria)\n- [🎯 Visão Geral](#-visão-geral)\n- [🏗 Arquitetura](#-arquitetura)\n- [🛠 Stack Tecnológico](#-stack-tecnológico)\n- [📁 Estrutura do Projeto](#-estrutura-do-projeto)\n- [Instalação e Configuração](#-instalação-e-configuração)\n- [🗄️ Banco de Dados](#-banco-de-dados)\n- [⚡ Edge Functions](#-edge-functions)\n- [🧩 Componentes](#-componentes)\n- [🪝 Hooks Customizados](#-hooks-customizados)\n- [📡 Serviços](#-serviços)\n- [📄 Páginas](#-páginas)\n- [🚀 Funcionalidades Principais](#-funcionalidades-principais)\n- [🔗 Integrações](#-integrações)\n- [🔐 Variáveis de Ambiente](#-variáveis-de-ambiente)\n- [🚢 Deploy](#-deploy)\n\n---\n\n## 🏆 Relatório de Auditoria\n\nO sistema passa por auditorias regulares para garantir os mais altos padrões de segurança e performance.\n\n- **[Versão Markdown](docs/audit_report.md)**: Relatório técnico completo e detalhado.\n- **[Versão PDF (Geração via CI)](docs/audit_report.pdf)**: Versão formatada para exportação e apresentações executivas.\n- **[Análise Mestra Lalamove](docs/LALAMOVE_MASTER_ANALYSIS.md)**: Fonte única de verdade da integração Lalamove (v3 + UAPI), errata de produção, matriz de cobertura e roteiro de 30 etapas.\n\n> *Nota: O PDF é gerado automaticamente a partir do Markdown durante o processo de build.*\n\n---\n\n## 🎯 Visão Geral\n\nO **Lalamove Intelligence** é uma plataforma completa de gestão logística que integra com a API Lalamove para:\n\n- **Monitoramento em tempo real** de entregas com mapa interativo\n- **Avaliação automática de motoristas** com scoring de risco baseado em IA\n- **Sistema de aprovações** com fila de aprovação manual para motoristas de risco\n- **Alertas multicanal** (Push, Email, SMS, WhatsApp, Slack)\n- **Rastreamento GPS** com detecção de desvio de rota e paradas prolongadas\n- **Dashboard analítico** com métricas de desempenho e SLA\n\n---\n\n## 📊 Diagramas de Fluxo\n\n### Fluxo de Avaliação de Motorista\n\n```mermaid\nflowchart TD\n    A[🚚 Webhook Lalamove<br/>DRIVER_ASSIGNED] --> B{Motorista existe<br/>no sistema?}\n    \n    B -->|Não| C[Criar novo motorista<br/>status: PENDING_APPROVAL]\n    B -->|Sim| D{Verificar<br/>Whitelist/Blacklist}\n    C --> D\n    \n    D -->|Blacklist| E[❌ BLOQUEADO<br/>Rejeitar automaticamente]\n    D -->|Whitelist| F[✅ APROVADO<br/>Permitir automaticamente]\n    D -->|Nenhum| G[Buscar Histórico]\n    \n    G --> H[📊 Buscar pedidos<br/>últimos 90 dias]\n    G --> I[⚠️ Buscar incidentes<br/>não resolvidos]\n    \n    H --> J[Calcular Estatísticas]\n    I --> J\n    \n    J --> K[🧮 Cálculo de risco<br/>avaliacoes.ts]\n    \n    K --> L{Score de Risco}\n    \n    L -->|0-2.5 LOW| M[✅ Aprovar<br/>Automaticamente]\n    L -->|2.5-5.0 MEDIUM| N[⚠️ Aprovação<br/>Manual Requerida]\n    L -->|5.0-7.5 HIGH| N\n    L -->|7.5-10 CRITICAL| O[❌ Bloquear<br/>Automaticamente]\n    \n    N --> P[📋 Criar entrada na<br/>Fila de Aprovações]\n    P --> Q[🔔 Enviar Alerta<br/>APPROVAL_REQUIRED]\n    \n    M --> R[💾 Salvar Avaliação]\n    N --> R\n    O --> R\n    \n    R --> S[📈 Atualizar driver<br/>risk_score, risk_level]\n    \n    style E fill:#ff6b6b,color:#fff\n    style F fill:#51cf66,color:#fff\n    style M fill:#51cf66,color:#fff\n    style O fill:#ff6b6b,color:#fff\n    style N fill:#ffd43b,color:#000\n```\n\n### Cálculo do Score de Risco\n\n```mermaid\nflowchart LR\n    subgraph …",
  "code_files": {
   "eslint.config.js": {
    "path": "eslint.config.js",
@@ -97734,6 +97993,29 @@
     "PATH"
    ]
   },
+  "scripts/ci/avisa-falha.unit.mjs": {
+   "path": "scripts/ci/avisa-falha.unit.mjs",
+   "lines": 219,
+   "env": [
+    "GH_FIXTURE",
+    "GH_LOG",
+    "PATH"
+   ],
+   "params": [
+    {
+     "name": "TITULO",
+     "value": "'Workflow falhando na main: CI/CD'"
+    },
+    {
+     "name": "COMENTAR",
+     "value": "'repos/o/r/issues/9/comments'"
+    },
+    {
+     "name": "ISSUE",
+     "value": "'repos/o/r/issues/9'"
+    }
+   ]
+  },
   "scripts/ci/branch-podaveis.mjs": {
    "path": "scripts/ci/branch-podaveis.mjs",
    "lines": 200,
@@ -97936,6 +98218,76 @@
     }
    ],
    "uses_service_role": true
+  },
+  "scripts/ci/check-camadas.mjs": {
+   "path": "scripts/ci/check-camadas.mjs",
+   "lines": 164,
+   "exports": [
+    "function analisar",
+    "function contar",
+    "function compararComBaseline",
+    "function runRatchet",
+    "function main"
+   ],
+   "tables": [
+    {
+     "table": "...",
+     "op": "ref"
+    },
+    {
+     "table": "...",
+     "op": "ref"
+    }
+   ],
+   "errors": [
+    "Argumento desconhecido: ${arg}",
+    "Valor ausente para ${arg}."
+   ],
+   "params": [
+    {
+     "name": "CLIENTE",
+     "value": "\"src/integrations/supabase/client\""
+    }
+   ],
+   "rule_comments": [
+    "numero de imports do client Supabase e de `.from('...')` nao pode crescer, e"
+   ],
+   "doc": "!/usr/bin/env node Ratchet de camadas: componente e pagina nao falam direto com o banco. Acesso a dado mora em `src/hooks` e `src/services`. A divida que ja existe em `src/components` e `src/pages` fica congelada no baseline: por arquivo, o numero de imports do client Supabase e de `.from('...')` na …",
+   "calc_fns": [
+    {
+     "name": "total",
+     "params": "contagem",
+     "body": "const soma = { import: 0, from: 0 }; for (const item of Object.values(contagem)) { soma.import += item.import; soma.from += item.from; } return soma;"
+    }
+   ]
+  },
+  "scripts/ci/check-camadas.unit.mjs": {
+   "path": "scripts/ci/check-camadas.unit.mjs",
+   "lines": 94,
+   "tables": [
+    {
+     "table": "orders",
+     "op": "ref"
+    },
+    {
+     "table": "alerts",
+     "op": "ref"
+    },
+    {
+     "table": "lalamove_orders",
+     "op": "ref"
+    },
+    {
+     "table": "x",
+     "op": "ref"
+    }
+   ],
+   "params": [
+    {
+     "name": "ARQUIVO",
+     "value": "\"src/components/orders/Exemplo.tsx\""
+    }
+   ]
   },
   "scripts/ci/check-crons-deduplicados.unit.mjs": {
    "path": "scripts/ci/check-crons-deduplicados.unit.mjs",
@@ -124415,6 +124767,29 @@
    ],
    "doc": "Shared CORS headers for Edge Functions (etapa 058 / B-004). Antes: `allowedOrigins[0]` devolvia sempre a PRIMEIRA origem configurada — com dois domínios (produção + preview da Vercel) o segundo quebrava por CORS sem mensagem útil — e sem `ALLOWED_ORIGINS` o header saía como `*`, deixando qualquer si …"
   },
+  "supabase/functions/_shared/dbError.test.ts": {
+   "path": "supabase/functions/_shared/dbError.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "tests": [
+    "rede, conexao, deadlock, timeout e PostgREST sem banco valem nova tentativa",
+    "erro de dado, permissao ou schema nao e repetido",
+    "repetirSeTransitorio para no primeiro sucesso e desiste na terceira"
+   ]
+  },
+  "supabase/functions/_shared/dbError.ts": {
+   "path": "supabase/functions/_shared/dbError.ts",
+   "lines": 29,
+   "exports": [
+    "type ErroDeBanco",
+    "function erroTransitorio",
+    "function repetirSeTransitorio"
+   ],
+   "rule_comments": [
+    "timeout e PostgREST sem banco. Erro de dado, permissao ou schema se repete"
+   ],
+   "doc": "Erro devolvido pelo supabase-js em `{ error }` (PostgREST ou rede)."
+  },
   "supabase/functions/_shared/describe.test.ts": {
    "path": "supabase/functions/_shared/describe.test.ts",
    "lines": 118,
@@ -126304,6 +126679,21 @@
     "20",
     "50"
    ]
+  },
+  "supabase/functions/_shared/messaging/channel-state.ts": {
+   "path": "supabase/functions/_shared/messaging/channel-state.ts",
+   "lines": 5,
+   "exports": [
+    "const CHANNEL_STATES",
+    "type ChannelState"
+   ],
+   "enums": [
+    {
+     "name": "CHANNEL_STATES",
+     "values": "\"connected\", \"connecting\", \"down\""
+    }
+   ],
+   "doc": "Etapa 59: estados de instancia que o Zapp reporta em `channel.status`."
   },
   "supabase/functions/_shared/messaging/colaboradores-dp.test.ts": {
    "path": "supabase/functions/_shared/messaging/colaboradores-dp.test.ts",
@@ -128523,7 +128913,7 @@
   },
   "supabase/functions/check-driver-alerts/index.ts": {
    "path": "supabase/functions/check-driver-alerts/index.ts",
-   "lines": 440,
+   "lines": 441,
    "exports": [
     "function resolveStalledThresholds"
    ],
@@ -129055,6 +129445,18 @@
    ],
    "doc": "Item 888 (J-02): texto e corpo do alerta escalonado. Fica fora do `serve` porque o que o operador le e o que decide se ele reconhece o alerta - e ate aqui nao havia teste nenhum sobre isso."
   },
+  "supabase/functions/evaluate-driver/bloqueio-nao-gravado.test.ts": {
+   "path": "supabase/functions/evaluate-driver/bloqueio-nao-gravado.test.ts",
+   "lines": 18,
+   "is_test": true,
+   "rule_comments": [
+    "Bloqueio que nao grava nao pode sair como \"bloqueado\": avisa a falha e lanca,"
+   ],
+   "doc": "Bloqueio que nao grava nao pode sair como \"bloqueado\": avisa a falha e lanca, para o job `evaluation` tentar de novo. O `index.ts` sobe o servidor ao ser importado, entao a prova e sobre o fonte.",
+   "tests": [
+    "falha no bloqueio gera alerta proprio e lanca antes do alerta de bloqueado"
+   ]
+  },
   "supabase/functions/evaluate-driver/condicao.test.ts": {
    "path": "supabase/functions/evaluate-driver/condicao.test.ts",
    "lines": 79,
@@ -129121,7 +129523,7 @@
   },
   "supabase/functions/evaluate-driver/index.ts": {
    "path": "supabase/functions/evaluate-driver/index.ts",
-   "lines": 713,
+   "lines": 733,
    "tables": [
     {
      "table": "rate_limit_logs",
@@ -129154,6 +129556,10 @@
     {
      "table": "drivers",
      "op": "update"
+    },
+    {
+     "table": "alerts",
+     "op": "insert,select"
     },
     {
      "table": "alerts",
@@ -129197,6 +129603,7 @@
     "SUPABASE_URL"
    ],
    "errors": [
+    "Falha ao bloquear o motorista: ${blockError.message}",
     "Falha ao gravar o risco no motorista: ${driverUpdateError.message}"
    ],
    "status_values": [
@@ -129218,6 +129625,11 @@
     {
      "field": "status",
      "value": "BLOCKED",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "INTEGRATION_FAILURE",
      "kind": "escreve"
     },
     {
@@ -130395,6 +130807,36 @@
     "notifyDriver"
    ]
   },
+  "supabase/functions/job-worker/finalizacao.test.ts": {
+   "path": "supabase/functions/job-worker/finalizacao.test.ts",
+   "lines": 78,
+   "is_test": true,
+   "doc": "Job ja executado: a marcacao na fila insiste, nunca lanca e nunca vira `mark_job_failed` (que reenfileiraria e repetiria o aviso).",
+   "tests": [
+    "falha passageira: repete mark_job_completed com o mesmo resultado",
+    "banco fora: desiste na terceira sem lancar e sem marcar falha",
+    "resultado recusado pelo jsonb: conclui sem ele em vez de reexecutar o job",
+    "CAS perdido (false) nao repete e aparece no log de producao",
+    "mark_job_failed nao e repetido: cada chamada conta uma tentativa",
+    "o worker fecha o job so por concluirJob/falharJob"
+   ]
+  },
+  "supabase/functions/job-worker/finalizacao.ts": {
+   "path": "supabase/functions/job-worker/finalizacao.ts",
+   "lines": 56,
+   "exports": [
+    "function concluirJob",
+    "function falharJob"
+   ],
+   "rpc": [
+    "mark_job_completed",
+    "mark_job_failed"
+   ],
+   "rule_comments": [
+    "Resultado recusado pelo jsonb nao pode deixar o job preso em PROCESSING."
+   ],
+   "doc": "Desfecho do job na fila. Nenhuma falha aqui pode lancar: o job ja executou, e cair no `mark_job_failed` o reenfileiraria, repetindo o aviso ao destinatario."
+  },
   "supabase/functions/job-worker/geo-backfill-orders.test.ts": {
    "path": "supabase/functions/job-worker/geo-backfill-orders.test.ts",
    "lines": 177,
@@ -130430,7 +130872,7 @@
   },
   "supabase/functions/job-worker/index.ts": {
    "path": "supabase/functions/job-worker/index.ts",
-   "lines": 1452,
+   "lines": 1443,
    "exports": [
     "function geoAlertDriverEvent",
     "const ALERT_TYPES",
@@ -130577,9 +131019,7 @@
     ]
    },
    "rpc": [
-    "geo_emit_event",
-    "mark_job_completed",
-    "mark_job_failed"
+    "geo_emit_event"
    ],
    "invokes": [
     "evaluate-driver",
@@ -131445,9 +131885,23 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/lalamove-api/importacao-sem-gravacao.test.ts": {
+   "path": "supabase/functions/lalamove-api/importacao-sem-gravacao.test.ts",
+   "lines": 32,
+   "is_test": true,
+   "rule_comments": [
+    "Importacao cujo upsert falha nao pode voltar como sucesso: a tela anunciava"
+   ],
+   "doc": "Importacao cujo upsert falha nao pode voltar como sucesso: a tela anunciava \"importada\" e o job `lalamove_sync`/`pod_fetch` encerrava sem nova tentativa. O `index.ts` sobe o servidor ao ser importado, entao a prova e sobre o fonte.",
+   "tests": [
+    "fetch-order responde erro quando o pedido nao foi gravado",
+    "fetch-orders-bulk conta como falha o pedido que nao foi gravado",
+    "priority-fee e change-driver aceitos sem gravacao avisam a tela e o painel"
+   ]
+  },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 2410,
+   "lines": 2454,
    "exports": [
     "function fetchComTimeout",
     "const CHANGE_DRIVER_REASONS"
@@ -131726,8 +132180,18 @@
      "kind": "escreve"
     },
     {
+     "field": "type",
+     "value": "INTEGRATION_FAILURE",
+     "kind": "escreve"
+    },
+    {
      "field": "status",
      "value": "ASSIGNING_DRIVER",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "INTEGRATION_FAILURE",
      "kind": "escreve"
     },
     {
@@ -132880,9 +133344,78 @@
    ],
    "doc": "DT-41 / P-16: `public.feature_flags.driver_auto_evaluation` e o kill-switch de produto da avaliacao automatica do motorista no webhook. A tabela existe desde 20260513180430 (is_enabled=false) e nenhuma edge a lia — o webhook avaliava sempre. Sem linha na tabela a avaliacao acontece: e o default do s …"
   },
+  "supabase/functions/lalamove-webhook/gravacao.test.ts": {
+   "path": "supabase/functions/lalamove-webhook/gravacao.test.ts",
+   "lines": 229,
+   "is_test": true,
+   "doc": "Escrita que falha no webhook: o que vira 500 (a Lalamove reenvia), o que so e registrado, e por que um reenvio nunca repete aviso.",
+   "calc_fns": [
+    {
+     "name": "aplicar",
+     "params": "novo: string",
+     "body": ""
+    }
+   ],
+   "tests": [
+    "passo repetivel: falha passageira lanca, permanente e sucesso seguem",
+    "passo que so registra nunca lanca",
+    "leitura do pedido que falha pede reenvio, menos em posicao do motorista",
+    "marcacao de processado insiste e, se nao der, devolve false sem lancar",
+    "${caminho}: status nao gravado por falha passageira lanca, e o reenvio aplica uma unica vez",
+    "${caminho}: status recusado pelo banco nao vira reenvio em laco",
+    "sem a RPC: historico que falha depois do status aplicado so e registrado e nao segura os efeitos",
+    "com a RPC: historico que falha desfaz o status, entao vale a regra do status nao gravado",
+    "falha ao ler o status atual nao e tratada como pedido inexistente",
+    "reenvio de atribuicao e descartado quando a troca posterior ja foi processada",
+    "sem conseguir ler os eventos posteriores o reenvio nao e aplicado",
+    "o webhook usa a decisao certa em cada gravacao do pedido"
+   ]
+  },
+  "supabase/functions/lalamove-webhook/gravacao.ts": {
+   "path": "supabase/functions/lalamove-webhook/gravacao.ts",
+   "lines": 85,
+   "exports": [
+    "function registrarFalha",
+    "function exigirGravacao",
+    "function exigirLeitura",
+    "function reenvioSuperado",
+    "function marcarProcessado"
+   ],
+   "tables": [
+    {
+     "table": "webhook_events",
+     "op": "select"
+    },
+    {
+     "table": "webhook_events",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "webhook_events": [
+     "event_type",
+     "id",
+     "lalamove_order_id",
+     "processed",
+     "received_at"
+    ]
+   },
+   "errors": [
+    "gravacao pendente: ${oQue}",
+    "leitura pendente: ${oQue}"
+   ],
+   "rule_comments": [
+    "* Leitura que decide se o evento tem pedido: falha passageira nao pode virar",
+    "* Os efeitos do evento ja sairam: falha aqui nao pode virar 500, senao o reenvio"
+   ],
+   "doc": "O que fazer quando uma escrita do webhook falha. Responder 500 faz a Lalamove reenviar, e a linha de `webhook_events` com `processed=false` e reprocessada (`decideDelivery` = legacy-retry). Isso so serve quando o passo e idempotente e nenhum aviso saiu ainda.",
+   "pagination": [
+    "1"
+   ]
+  },
   "supabase/functions/lalamove-webhook/index.ts": {
    "path": "supabase/functions/lalamove-webhook/index.ts",
-   "lines": 1369,
+   "lines": 1377,
    "exports": [
     "const WEBHOOK_MAX_AGE_MS",
     "const WEBHOOK_FUTURE_TOLERANCE_MS",
@@ -133089,10 +133622,6 @@
     {
      "table": "lalamove_status_history",
      "op": "insert"
-    },
-    {
-     "table": "webhook_events",
-     "op": "update"
     }
    ],
    "table_cols": {
@@ -133102,7 +133631,8 @@
      "id",
      "idempotency_key",
      "processed",
-     "raw_payload"
+     "raw_payload",
+     "received_at"
     ],
     "lalamove_orders": [
      "auto_notify_supplier",
@@ -133278,8 +133808,15 @@
   },
   "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts": {
    "path": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
-   "lines": 196,
+   "lines": 286,
    "is_test": true,
+   "dyn_from": 1,
+   "params": [
+    {
+     "name": "RPC_TRANSICAO",
+     "value": "\"aplicar_transicao_status_pedido\""
+    }
+   ],
    "doc": "Etapa 093 (A-054): a atribuicao de motorista precisa passar pelo helper de status â€” com guarda de estado terminal e linha no historico â€” e nao por um UPDATE cru que rebaixava pedido concluido para 'MATCHED'.",
    "tests": [
     "etapa 093: em pedido pendente a atribuicao grava MATCHED e a linha do historico",
@@ -133293,12 +133830,17 @@
     "etapa 068: pedido ja COMPLETED devolve oldStatus COMPLETED para nao contar a entrega duas vezes",
     "etapa 068: transicao ignorada devolve applied=false e nao dispara efeito",
     "QA-126: o status cru da Lalamove vai para lalamove_orders.lalamove_status",
-    "QA-126: evento sem status cru nao sobrescreve lalamove_status com undefined"
+    "QA-126: evento sem status cru nao sobrescreve lalamove_status com undefined",
+    "transicao atomica: status e historico vao juntos pela RPC, sem escrita direta",
+    "transicao atomica: RPC devolve false (concorrente passou na frente) e nada mais e escrito",
+    "transicao atomica: erro da RPC vira STATUS_UPDATE_FAILED e nao cai no caminho antigo",
+    "transicao atomica: sem a RPC (PGRST202) o guarda de concorrencia antigo continua valendo",
+    "transicao atomica: os argumentos da edge batem com a assinatura da migration"
    ]
   },
   "supabase/functions/lalamove-webhook/orderStatusUpdate.ts": {
    "path": "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
-   "lines": 168,
+   "lines": 212,
    "exports": [
     "type OrderStatusUpdaterDeps",
     "function applyOrderStatusUpdate"
@@ -133306,34 +133848,34 @@
    "tables": [
     {
      "table": "lalamove_orders",
-     "op": "select"
-    },
-    {
-     "table": "lalamove_status_history",
-     "op": "insert"
-    },
-    {
-     "table": "lalamove_status_history",
-     "op": "insert"
-    },
-    {
-     "table": "lalamove_orders",
-     "op": "select"
-    },
-    {
-     "table": "lalamove_status_history",
-     "op": "insert"
-    },
-    {
-     "table": "lalamove_orders",
      "op": "update"
     },
     {
-     "table": "webhook_events",
+     "table": "lalamove_status_history",
+     "op": "insert"
+    },
+    {
+     "table": "lalamove_orders",
+     "op": "select"
+    },
+    {
+     "table": "lalamove_status_history",
      "op": "insert"
     },
     {
      "table": "lalamove_status_history",
+     "op": "insert"
+    },
+    {
+     "table": "lalamove_orders",
+     "op": "select"
+    },
+    {
+     "table": "lalamove_status_history",
+     "op": "insert"
+    },
+    {
+     "table": "webhook_events",
      "op": "insert"
     }
    ],
@@ -133344,7 +133886,19 @@
     ]
    },
    "rpc": [
+    "aplicar_transicao_status_pedido",
     "end_order_tracking"
+   ],
+   "errors": [
+    "status ${oldStatus} -> ${newStatus} nao gravado",
+    "status atual do pedido ${orderUuid} nao lido"
+   ],
+   "status_values": [
+    {
+     "field": "lalamove_status",
+     "value": "string",
+     "kind": "compara"
+    }
    ],
    "rule_comments": [
     "codigo que antes estava dentro de `index.ts`, apenas parametrizado com",
@@ -135939,11 +136493,9 @@
   },
   "supabase/functions/zapp-callback/payload.ts": {
    "path": "supabase/functions/zapp-callback/payload.ts",
-   "lines": 349,
+   "lines": 346,
    "exports": [
     "const CALLBACK_EVENTS",
-    "const CHANNEL_STATES",
-    "type ChannelState",
     "type CallbackEvent",
     "const PROVIDER_STATUSES",
     "type ProviderStatus",
@@ -135973,10 +136525,6 @@
     {
      "name": "CALLBACK_EVENTS",
      "values": "\"message.status\", \"message.inbound\", \"message.outbound_manual\", \"channel.status\", \"contact.optout\","
-    },
-    {
-     "name": "CHANNEL_STATES",
-     "values": "\"connected\", \"connecting\", \"down\""
     },
     {
      "name": "PROVIDER_STATUSES",
@@ -137716,6 +138264,11 @@
     "notify_whatsapp"
    ]
   },
+  "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql": {
+   "path": "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql",
+   "lines": 53,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql": {
    "path": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
    "lines": 1168,
@@ -138201,6 +138754,12 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/tests/transicao_status_pedido.test.sql": {
+   "path": "supabase/tests/transicao_status_pedido.test.sql",
+   "lines": 98,
+   "is_test": true,
+   "uses_service_role": true
+  },
   "supabase/tests/webhook_status_job.test.sql": {
    "path": "supabase/tests/webhook_status_job.test.sql",
    "lines": 198,
@@ -138217,10 +138776,78 @@
   }
  },
  "git": {
-  "sha": "c512969714ef38e063f5bcf3cdfdde02de4248c7",
+  "sha": "d89e6c72b0ac4f81a3b03e950141f6d53668e875",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "d89e6c7",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(webhook): grava status do pedido e historico na mesma transacao (#1800)",
+    "files": [
+     "docs/ci/MATRIZ_EDGE_TABELA.md",
+     "supabase/functions/_shared/dbError.test.ts",
+     "supabase/functions/_shared/dbError.ts",
+     "supabase/functions/check-driver-alerts/index.ts",
+     "supabase/functions/evaluate-driver/bloqueio-nao-gravado.test.ts",
+     "supabase/functions/evaluate-driver/index.ts",
+     "supabase/functions/job-worker/finalizacao.test.ts",
+     "supabase/functions/job-worker/finalizacao.ts",
+     "supabase/functions/job-worker/index.ts",
+     "supabase/functions/job-worker/message-fallback.ts",
+     "supabase/functions/lalamove-api/importacao-sem-gravacao.test.ts",
+     "supabase/functions/lalamove-api/index.ts",
+     "supabase/functions/lalamove-webhook/gravacao.test.ts",
+     "supabase/functions/lalamove-webhook/gravacao.ts",
+     "supabase/functions/lalamove-webhook/index.ts",
+     "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
+     "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
+     "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql",
+     "supabase/tests/run.sh",
+     "supabase/tests/transicao_status_pedido.test.sql"
+    ]
+   },
+   {
+    "sha": "72d30ed",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "ci(alerta): abre issue quando um workflow da main falha (#1807)",
+    "files": [
+     ".github/workflows/avisa-falha.yml",
+     "docs/agentes/github-ci.md",
+     "docs/ci/README.md",
+     "scripts/ci/avisa-falha.unit.mjs"
+    ]
+   },
+   {
+    "sha": "7b29523",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): corrige afirmacoes falsas nos documentos lidos por agentes (#1806)",
+    "files": [
+     "AGENTS.md",
+     "README.md",
+     "docs/CONTRIBUTING.md",
+     "docs/agentes/deploy.md",
+     "docs/agentes/github-ci.md",
+     "docs/agentes/mapa-repo.md"
+    ]
+   },
+   {
+    "sha": "ea95dfd",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore(camadas): trava acesso novo ao banco em componentes e paginas (#1804)",
+    "files": [
+     "scripts/ci/camadas-baseline.json",
+     "scripts/ci/check-camadas.mjs",
+     "scripts/ci/check-camadas.unit.mjs",
+     "supabase/functions/_shared/messaging/channel-state.ts",
+     "supabase/functions/_shared/messaging/ops-alerts.ts",
+     "supabase/functions/zapp-callback/payload.ts"
+    ]
+   },
    {
     "sha": "c512969",
     "date": "2026-12-27",
@@ -138592,53 +139219,43 @@
      "src/components/auth/MFAVerify.nomeAcessivel.test.tsx",
      "src/components/auth/MFAVerify.tsx"
     ]
-   },
-   {
-    "sha": "2db6fc3",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): Esc no autocomplete fecha a lista, nao o pedido inteiro (#1777)",
-    "files": [
-     "src/components/orders/AddressAutocomplete.test.tsx",
-     "src/components/orders/AddressAutocomplete.tsx"
-    ]
-   },
-   {
-    "sha": "b479941",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): atalho que aprova motorista so vale com foco na fila (#1776)",
-    "files": [
-     "src/pages/ApprovalsPage.tsx",
-     "src/pages/__tests__/ApprovalsPage.atalhoFoco.test.tsx"
-    ]
-   },
-   {
-    "sha": "c05ec45",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): relatorio de performance, SEO e responsividade (#1767)",
-    "files": [
-     "docs/auditorias/AUDITORIA_PERF_SEO_RESPONSIVO_2026-12-26.md"
-    ]
-   },
-   {
-    "sha": "3ce4164",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): acessibilidade do front — 32 confirmados, 6 refutados (#1772)",
-    "files": [
-     "docs/auditorias/AUDITORIA_ACESSIBILIDADE_2026-12-26.md"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/functions/lalamove-api/index.ts",
+    3
+   ],
    [
     ".github/workflows/ci.yml",
     3
    ],
    [
-    "supabase/functions/lalamove-api/index.ts",
+    "docs/ci/MATRIZ_EDGE_TABELA.md",
+    2
+   ],
+   [
+    "supabase/functions/check-driver-alerts/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/evaluate-driver/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/job-worker/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/lalamove-webhook/index.ts",
+    2
+   ],
+   [
+    "docs/agentes/github-ci.md",
+    2
+   ],
+   [
+    "docs/ci/README.md",
     2
    ],
    [
@@ -138674,43 +139291,15 @@
     2
    ],
    [
-    "performance-budget.json",
+    "supabase/functions/_shared/dbError.test.ts",
     1
    ],
    [
-    "src/hooks/__tests__/useDashboardStats.test.ts",
+    "supabase/functions/_shared/dbError.ts",
     1
    ],
    [
-    "src/hooks/__tests__/useDeliveryMetrics.test.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/usePredictiveAnalysis.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useAnalyticsData.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useAnalyticsData.ts",
-    1
-   ],
-   [
-    "src/hooks/useDashboardStats.ts",
-    1
-   ],
-   [
-    "src/hooks/useDeliveryMetrics.ts",
-    1
-   ],
-   [
-    "src/hooks/usePredictiveAnalysis.ts",
-    1
-   ],
-   [
-    "src/pages/dashboard/__tests__/useDashboardDerived.test.ts",
+    "supabase/functions/evaluate-driver/bloqueio-nao-gravado.test.ts",
     1
    ]
   ]

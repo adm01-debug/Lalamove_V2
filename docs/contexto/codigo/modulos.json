@@ -1969,9 +1969,9 @@
   },
   {
    "modulo": "functions",
-   "arquivos": 184,
-   "testes": 184,
-   "linhas": 38179,
+   "arquivos": 188,
+   "testes": 189,
+   "linhas": 38459,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2055,6 +2055,7 @@
    ],
    "rpcs": [
     "add_job",
+    "aplicar_transicao_status_pedido",
     "can_run_db_diagnostics",
     "check_login_lockout_v2",
     "check_network_access",
@@ -2231,6 +2232,7 @@
     ],
     "rpcs": [
      "add_job",
+     "aplicar_transicao_status_pedido",
      "can_run_db_diagnostics",
      "check_login_lockout_v2",
      "check_network_access",

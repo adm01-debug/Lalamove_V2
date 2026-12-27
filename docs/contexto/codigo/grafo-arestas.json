@@ -4362,8 +4362,8 @@
    "supabase/functions/_shared/messaging/ops-alerts.ts"
   ],
   "supabase/functions/_shared/messaging/ops-alerts.ts": [
-   "supabase/functions/_shared/messaging/registry.ts",
-   "supabase/functions/zapp-callback/payload.ts"
+   "supabase/functions/_shared/messaging/channel-state.ts",
+   "supabase/functions/_shared/messaging/registry.ts"
   ],
   "supabase/functions/_shared/messaging/registry.ts": [
    "supabase/functions/_shared/messaging/router.ts"
@@ -4579,6 +4579,10 @@
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/get-mapbox-token/token-guard.ts"
   ],
+  "supabase/functions/job-worker/finalizacao.ts": [
+   "supabase/functions/_shared/dbError.ts",
+   "supabase/functions/_shared/logger.ts"
+  ],
   "supabase/functions/job-worker/index.ts": [
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
@@ -4592,10 +4596,12 @@
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
+   "supabase/functions/job-worker/finalizacao.ts",
    "supabase/functions/job-worker/message-fallback.ts"
   ],
   "supabase/functions/job-worker/message-fallback.ts": [
    "supabase/functions/_shared/channels/sms.ts",
+   "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/messaging/fallback.ts",
    "supabase/functions/_shared/messaging/registry.ts",
    "supabase/functions/_shared/messaging/router.ts"
@@ -4701,6 +4707,10 @@
   "supabase/functions/lalamove-webhook/assignedDriver.ts": [
    "supabase/functions/_shared/vehicleType.ts"
   ],
+  "supabase/functions/lalamove-webhook/gravacao.ts": [
+   "supabase/functions/_shared/dbError.ts",
+   "supabase/functions/_shared/logger.ts"
+  ],
   "supabase/functions/lalamove-webhook/index.ts": [
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
@@ -4719,6 +4729,7 @@
    "supabase/functions/lalamove-webhook/assignedDriver.ts",
    "supabase/functions/lalamove-webhook/editSummary.ts",
    "supabase/functions/lalamove-webhook/featureFlag.ts",
+   "supabase/functions/lalamove-webhook/gravacao.ts",
    "supabase/functions/lalamove-webhook/notificationQueue.ts",
    "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
    "supabase/functions/lalamove-webhook/replay.ts",
@@ -4734,8 +4745,10 @@
   ],
   "supabase/functions/lalamove-webhook/orderStatusUpdate.ts": [
    "supabase/functions/_shared/corridaEventos.ts",
+   "supabase/functions/_shared/dbError.ts",
    "supabase/functions/_shared/orderStatus.ts",
-   "supabase/functions/_shared/pedidoCorrida.ts"
+   "supabase/functions/_shared/pedidoCorrida.ts",
+   "supabase/functions/lalamove-webhook/gravacao.ts"
   ],
   "supabase/functions/lalamove-webhook/security.ts": [
    "supabase/functions/_shared/logger.ts"
@@ -4967,6 +4980,9 @@
    "supabase/functions/_shared/messaging/inbound.ts",
    "supabase/functions/zapp-callback/inbound-exec.ts",
    "supabase/functions/zapp-callback/payload.ts"
+  ],
+  "supabase/functions/zapp-callback/payload.ts": [
+   "supabase/functions/_shared/messaging/channel-state.ts"
   ],
   "vite.config.ts": [
    "scripts/lib/build-service-worker.mjs",
