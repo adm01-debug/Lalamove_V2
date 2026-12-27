@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)",
+   "fix(ci): baseline do perimetro registra a trava de banco aprovada pelo dono (#1844)",
    "feat(db): telefone digitado no pedido fica guardado para sempre (#1843)",
    "test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)",
-   "ci(deploy-edges): confere as edges afetadas e volta ao SHA verde em falha (#1837)",
-   "ci(db): replay das migrations do zero em Postgres descartavel (#1838)",
-   "fix(ci): o job \"E2E por papel\" roda so o RBAC (#1834)"
+   "ci(deploy-edges): confere as edges afetadas e volta ao SHA verde em falha (#1837)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

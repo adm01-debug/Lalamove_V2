@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "1519b1ccfe0e2b60bfd989f0e339dcccf264c174",
+  "sha": "cf0020754794458a2a9ee0c6c857c2e54f66e293",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-27 21:45 UTC",
+  "generated_at": "2026-12-27 21:46 UTC",
   "files_total": 2417,
   "code_files": 2097,
   "code_lines": 292052
@@ -139849,12 +139849,30 @@
   }
  },
  "git": {
-  "sha": "1519b1ccfe0e2b60bfd989f0e339dcccf264c174",
+  "sha": "cf0020754794458a2a9ee0c6c857c2e54f66e293",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
    {
-    "sha": "1519b1cc",
+    "sha": "cf00207",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)",
+    "files": [
+     "supabase/migrations-ledger.txt"
+    ]
+   },
+   {
+    "sha": "97e298f",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ci): baseline do perimetro registra a trava de banco aprovada pelo dono (#1844)",
+    "files": [
+     "scripts/ci/github-settings-baseline.json"
+    ]
+   },
+   {
+    "sha": "1519b1c",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "feat(db): telefone digitado no pedido fica guardado para sempre (#1843)",
@@ -139869,7 +139887,7 @@
     ]
    },
    {
-    "sha": "1a796e13",
+    "sha": "1a796e1",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)",
@@ -139878,7 +139896,7 @@
     ]
    },
    {
-    "sha": "2664c1a7",
+    "sha": "2664c1a",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci(deploy-edges): confere as edges afetadas e volta ao SHA verde em falha (#1837)",
@@ -139895,7 +139913,7 @@
     ]
    },
    {
-    "sha": "d94a2133",
+    "sha": "d94a213",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci(db): replay das migrations do zero em Postgres descartavel (#1838)",
@@ -139924,7 +139942,7 @@
     ]
    },
    {
-    "sha": "cfad6b37",
+    "sha": "cfad6b3",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(ci): o job \"E2E por papel\" roda so o RBAC (#1834)",
@@ -139933,7 +139951,7 @@
     ]
    },
    {
-    "sha": "a104e673",
+    "sha": "a104e67",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(ci): guarda local de segredos aceita nome longo que ja esta na main (#1831)",
@@ -139943,7 +139961,7 @@
     ]
    },
    {
-    "sha": "4b90049c",
+    "sha": "4b90049",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(tests): timeout real e DOM limpo nos 9 testes herdados (#1825)",
@@ -139954,7 +139972,7 @@
     ]
    },
    {
-    "sha": "8ae39f94",
+    "sha": "8ae39f9",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(db): permissoes das visoes de operador (#1828)",
@@ -139965,7 +139983,7 @@
     ]
    },
    {
-    "sha": "50f3d5b9",
+    "sha": "50f3d5b",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci: aviso de falha guarda na fila só o último de cada workflow (#1827)",
@@ -139974,7 +139992,7 @@
     ]
    },
    {
-    "sha": "e0fd95e3",
+    "sha": "e0fd95e",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(ci): destrava duas guardas estaticas quebradas na main (#1826)",
@@ -139984,7 +140002,7 @@
     ]
    },
    {
-    "sha": "cbfd8332",
+    "sha": "cbfd833",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)",
@@ -139994,7 +140012,7 @@
     ]
    },
    {
-    "sha": "9cd86df0",
+    "sha": "9cd86df",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "security(rls): exige aal2 na escrita de role_permissions e testa o RBAC (#1798)",
@@ -140008,7 +140026,7 @@
     ]
    },
    {
-    "sha": "dab7eeee",
+    "sha": "dab7eee",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "security(llm-wh): repassa webhook sem service_role e sem IP do chamador (#1795)",
@@ -140019,7 +140037,7 @@
     ]
    },
    {
-    "sha": "4fac1cb6",
+    "sha": "4fac1cb",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "feat(health): endereco publico de disponibilidade para monitor externo (#1805)",
@@ -140033,7 +140051,7 @@
     ]
    },
    {
-    "sha": "c338a401",
+    "sha": "c338a40",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(migrations): ledger registra as 5 migrations ja aplicadas em producao (#1820)",
@@ -140042,7 +140060,7 @@
     ]
    },
    {
-    "sha": "cf4f36f7",
+    "sha": "cf4f36f",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "perf(relatorios): agrega métricas de entrega e mapa de calor no banco (#1801)",
@@ -140064,7 +140082,7 @@
     ]
    },
    {
-    "sha": "9a335b7b",
+    "sha": "9a335b7",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(banco): restringe system_logs em banco recriado pelas migrations (#1799)",
@@ -140075,7 +140093,7 @@
     ]
    },
    {
-    "sha": "9cad8a66",
+    "sha": "9cad8a6",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(ci): guarda de RLS para migrations novas (#1802)",
@@ -140086,7 +140104,7 @@
     ]
    },
    {
-    "sha": "bf02a0dd",
+    "sha": "bf02a0d",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(login-guard): exige sessão para limpar tentativas e freia o registro anônimo (#1794)",
@@ -140100,7 +140118,7 @@
     ]
    },
    {
-    "sha": "d89e6c72",
+    "sha": "d89e6c7",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(webhook): grava status do pedido e historico na mesma transacao (#1800)",
@@ -140128,7 +140146,7 @@
     ]
    },
    {
-    "sha": "72d30ede",
+    "sha": "72d30ed",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci(alerta): abre issue quando um workflow da main falha (#1807)",
@@ -140140,7 +140158,7 @@
     ]
    },
    {
-    "sha": "7b295233",
+    "sha": "7b29523",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "docs(agentes): corrige afirmacoes falsas nos documentos lidos por agentes (#1806)",
@@ -140154,7 +140172,7 @@
     ]
    },
    {
-    "sha": "ea95dfdd",
+    "sha": "ea95dfd",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(camadas): trava acesso novo ao banco em componentes e paginas (#1804)",
@@ -140168,7 +140186,7 @@
     ]
    },
    {
-    "sha": "c5129697",
+    "sha": "c512969",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(pedidos): unifica as listas de status e destrava eventos da Lalamove (#1797)",
@@ -140204,7 +140222,7 @@
     ]
    },
    {
-    "sha": "810d20ad",
+    "sha": "810d20a",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1813)",
@@ -140213,7 +140231,7 @@
     ]
    },
    {
-    "sha": "d26a06c2",
+    "sha": "d26a06c",
     "date": "2026-12-27",
     "author": "github-actions[bot]",
     "subject": "chore: atualiza o grafo do Graphify [auto] (#1814)",
@@ -140223,7 +140241,7 @@
     ]
    },
    {
-    "sha": "0960a40d",
+    "sha": "0960a40",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "feat(eventos): kit promo-tarefas 0.23.0, despachante da malha e banco do barramento (#1812)",
@@ -140260,35 +140278,12 @@
     ]
    },
    {
-    "sha": "33406c84",
+    "sha": "33406c8",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)",
     "files": [
      ".github/workflows/contexto.yml"
-    ]
-   },
-   {
-    "sha": "cc7dfacc",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "ci: E2E só quando a PR muda a interface (#1811)",
-    "files": [
-     ".github/actions/escopo/action.yml",
-     ".github/workflows/ci.yml"
-    ]
-   },
-   {
-    "sha": "270d18ca",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)",
-    "files": [
-     "src/integrations/supabase/types/barramento.tables.ts",
-     "src/integrations/supabase/types/contrato.tables.ts",
-     "src/integrations/supabase/types/lalamove.tables.ts",
-     "src/integrations/supabase/types/sistema.tables.ts",
-     "src/integrations/supabase/types/views.barramento.tables.ts"
     ]
    }
   ],
@@ -140296,6 +140291,10 @@
    [
     "supabase/tests/run.sh",
     4
+   ],
+   [
+    "supabase/migrations-ledger.txt",
+    3
    ],
    [
     "scripts/ci/migration-data-futura-baseline.json",
@@ -140347,10 +140346,6 @@
    ],
    [
     "supabase/config.toml",
-    2
-   ],
-   [
-    "supabase/migrations-ledger.txt",
     2
    ],
    [

@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `1519b1ccfe0e2b60bfd989f0e339dcccf264c174` (2026-12-27T20:43:58+00:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `cf0020754794458a2a9ee0c6c857c2e54f66e293` (2026-12-27T21:45:38Z).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -327,23 +327,25 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- não gerado neste run (o gerador segue sem ele). npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.
+- 16786 nós · 37339 arestas · 1120 comunidades · grafo do commit `cf002075`
+- comunidades maiores: lucide-react (232), contract.ts (230), cn (223), vitest (204), icones-lucide.tsx (198), @tanstack/react-query (193), react (193), types/index.ts (176), send-notification/index.ts (146), lalamove-api/index.ts (143), DashboardRedesigned.tsx (136), App.tsx (128)
+- símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), jsonResponse() (supabase/functions/_shared/contract.ts), useAuth() (src/hooks/useAuth.tsx), resolveContractVersion() (supabase/functions/_shared/contract.ts), buildErrorBody() (supabase/functions/_shared/contract.ts), usePermissions() (src/hooks/usePermissions.ts), corsFor() (supabase/functions/_shared/cors.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (131)
-- inventario/estado/rotas.json (27)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (130)
+- inventario/estado/rotas.json (26)
 - package-lock.json (22)
-- supabase/migrations-ledger.txt (21)
+- supabase/migrations-ledger.txt (22)
 - package.json (20)
 - supabase/functions/lalamove-api/index.ts (16)
 - docs/ci/MATRIZ_EDGE_TABELA.md (12)
 - src/components/layout/Header.tsx (12)
 - src/components/layout/Sidebar.tsx (12)
 - supabase/functions/send-notification/index.ts (12)
-- src/components/layout/AppLayout.tsx (11)
 - .github/workflows/ci.yml (10)
 - docs/agentes/mapa-repo.md (10)
 - performance-budget.json (10)
+- src/components/layout/AppLayout.tsx (10)
 - src/components/layout/MobileBottomNav.tsx (10)
 
 ## Workflows
@@ -440,21 +442,21 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
-- 2026-12-27 `1519b1cc` feat(db): telefone digitado no pedido fica guardado para sempre (#1843)
-- 2026-12-27 `1a796e13` test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)
-- 2026-12-27 `2664c1a7` ci(deploy-edges): confere as edges afetadas e volta ao SHA verde em falha (#1837)
-- 2026-12-27 `d94a2133` ci(db): replay das migrations do zero em Postgres descartavel (#1838)
-- 2026-12-27 `cfad6b37` fix(ci): o job "E2E por papel" roda so o RBAC (#1834)
-- 2026-12-27 `a104e673` fix(ci): guarda local de segredos aceita nome longo que ja esta na main (#1831)
-- 2026-12-27 `4b90049c` fix(tests): timeout real e DOM limpo nos 9 testes herdados (#1825)
-- 2026-12-27 `8ae39f94` chore(db): permissoes das visoes de operador (#1828)
-- 2026-12-27 `50f3d5b9` ci: aviso de falha guarda na fila só o último de cada workflow (#1827)
-- 2026-12-27 `e0fd95e3` chore(ci): destrava duas guardas estaticas quebradas na main (#1826)
-- 2026-12-27 `cbfd8332` fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)
-- 2026-12-27 `9cd86df0` security(rls): exige aal2 na escrita de role_permissions e testa o RBAC (#1798)
-- 2026-12-27 `dab7eeee` security(llm-wh): repassa webhook sem service_role e sem IP do chamador (#1795)
-- 2026-12-27 `4fac1cb6` feat(health): endereco publico de disponibilidade para monitor externo (#1805)
-- 2026-12-27 `c338a401` chore(migrations): ledger registra as 5 migrations ja aplicadas em producao (#1820)
+- 2026-12-27 `cf00207` chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)
+- 2026-12-27 `97e298f` fix(ci): baseline do perimetro registra a trava de banco aprovada pelo dono (#1844)
+- 2026-12-27 `1519b1c` feat(db): telefone digitado no pedido fica guardado para sempre (#1843)
+- 2026-12-27 `1a796e1` test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)
+- 2026-12-27 `2664c1a` ci(deploy-edges): confere as edges afetadas e volta ao SHA verde em falha (#1837)
+- 2026-12-27 `d94a213` ci(db): replay das migrations do zero em Postgres descartavel (#1838)
+- 2026-12-27 `cfad6b3` fix(ci): o job "E2E por papel" roda so o RBAC (#1834)
+- 2026-12-27 `a104e67` fix(ci): guarda local de segredos aceita nome longo que ja esta na main (#1831)
+- 2026-12-27 `4b90049` fix(tests): timeout real e DOM limpo nos 9 testes herdados (#1825)
+- 2026-12-27 `8ae39f9` chore(db): permissoes das visoes de operador (#1828)
+- 2026-12-27 `50f3d5b` ci: aviso de falha guarda na fila só o último de cada workflow (#1827)
+- 2026-12-27 `e0fd95e` chore(ci): destrava duas guardas estaticas quebradas na main (#1826)
+- 2026-12-27 `cbfd833` fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)
+- 2026-12-27 `9cd86df` security(rls): exige aal2 na escrita de role_permissions e testa o RBAC (#1798)
+- 2026-12-27 `dab7eee` security(llm-wh): repassa webhook sem service_role e sem IP do chamador (#1795)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,142 +2,142 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "1519b1ccfe0e2b60bfd989f0e339dcccf264c174",
+  "commit": "cf0020754794458a2a9ee0c6c857c2e54f66e293",
   "branch": "main",
-  "data_commit": "2026-12-27T20:43:58+00:00",
+  "data_commit": "2026-12-27T21:45:38Z",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
    {
-    "sha": "1519b1cc",
+    "sha": "cf00207",
+    "data": "2026-12-27",
+    "assunto": "chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)"
+   },
+   {
+    "sha": "97e298f",
+    "data": "2026-12-27",
+    "assunto": "fix(ci): baseline do perimetro registra a trava de banco aprovada pelo dono (#1844)"
+   },
+   {
+    "sha": "1519b1c",
     "data": "2026-12-27",
     "assunto": "feat(db): telefone digitado no pedido fica guardado para sempre (#1843)"
    },
    {
-    "sha": "1a796e13",
+    "sha": "1a796e1",
     "data": "2026-12-27",
     "assunto": "test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)"
    },
    {
-    "sha": "2664c1a7",
+    "sha": "2664c1a",
     "data": "2026-12-27",
     "assunto": "ci(deploy-edges): confere as edges afetadas e volta ao SHA verde em falha (#1837)"
    },
    {
-    "sha": "d94a2133",
+    "sha": "d94a213",
     "data": "2026-12-27",
     "assunto": "ci(db): replay das migrations do zero em Postgres descartavel (#1838)"
    },
    {
-    "sha": "cfad6b37",
+    "sha": "cfad6b3",
     "data": "2026-12-27",
     "assunto": "fix(ci): o job \"E2E por papel\" roda so o RBAC (#1834)"
    },
    {
-    "sha": "a104e673",
+    "sha": "a104e67",
     "data": "2026-12-27",
     "assunto": "fix(ci): guarda local de segredos aceita nome longo que ja esta na main (#1831)"
    },
    {
-    "sha": "4b90049c",
+    "sha": "4b90049",
     "data": "2026-12-27",
     "assunto": "fix(tests): timeout real e DOM limpo nos 9 testes herdados (#1825)"
    },
    {
-    "sha": "8ae39f94",
+    "sha": "8ae39f9",
     "data": "2026-12-27",
     "assunto": "chore(db): permissoes das visoes de operador (#1828)"
    },
    {
-    "sha": "50f3d5b9",
+    "sha": "50f3d5b",
     "data": "2026-12-27",
     "assunto": "ci: aviso de falha guarda na fila só o último de cada workflow (#1827)"
    },
    {
-    "sha": "e0fd95e3",
+    "sha": "e0fd95e",
     "data": "2026-12-27",
     "assunto": "chore(ci): destrava duas guardas estaticas quebradas na main (#1826)"
    },
    {
-    "sha": "cbfd8332",
+    "sha": "cbfd833",
     "data": "2026-12-27",
     "assunto": "fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)"
    },
    {
-    "sha": "9cd86df0",
+    "sha": "9cd86df",
     "data": "2026-12-27",
     "assunto": "security(rls): exige aal2 na escrita de role_permissions e testa o RBAC (#1798)"
    },
    {
-    "sha": "dab7eeee",
+    "sha": "dab7eee",
     "data": "2026-12-27",
     "assunto": "security(llm-wh): repassa webhook sem service_role e sem IP do chamador (#1795)"
    },
    {
-    "sha": "4fac1cb6",
+    "sha": "4fac1cb",
     "data": "2026-12-27",
     "assunto": "feat(health): endereco publico de disponibilidade para monitor externo (#1805)"
    },
    {
-    "sha": "c338a401",
+    "sha": "c338a40",
     "data": "2026-12-27",
     "assunto": "chore(migrations): ledger registra as 5 migrations ja aplicadas em producao (#1820)"
    },
    {
-    "sha": "cf4f36f7",
+    "sha": "cf4f36f",
     "data": "2026-12-27",
     "assunto": "perf(relatorios): agrega métricas de entrega e mapa de calor no banco (#1801)"
    },
    {
-    "sha": "9a335b7b",
+    "sha": "9a335b7",
     "data": "2026-12-27",
     "assunto": "fix(banco): restringe system_logs em banco recriado pelas migrations (#1799)"
    },
    {
-    "sha": "9cad8a66",
+    "sha": "9cad8a6",
     "data": "2026-12-27",
     "assunto": "chore(ci): guarda de RLS para migrations novas (#1802)"
    },
    {
-    "sha": "bf02a0dd",
+    "sha": "bf02a0d",
     "data": "2026-12-27",
     "assunto": "fix(login-guard): exige sessão para limpar tentativas e freia o registro anônimo (#1794)"
    },
    {
-    "sha": "d89e6c72",
+    "sha": "d89e6c7",
     "data": "2026-12-27",
     "assunto": "fix(webhook): grava status do pedido e historico na mesma transacao (#1800)"
    },
    {
-    "sha": "72d30ede",
+    "sha": "72d30ed",
     "data": "2026-12-27",
     "assunto": "ci(alerta): abre issue quando um workflow da main falha (#1807)"
    },
    {
-    "sha": "7b295233",
+    "sha": "7b29523",
     "data": "2026-12-27",
     "assunto": "docs(agentes): corrige afirmacoes falsas nos documentos lidos por agentes (#1806)"
    },
    {
-    "sha": "ea95dfdd",
+    "sha": "ea95dfd",
     "data": "2026-12-27",
     "assunto": "chore(camadas): trava acesso novo ao banco em componentes e paginas (#1804)"
-   },
-   {
-    "sha": "c5129697",
-    "data": "2026-12-27",
-    "assunto": "fix(pedidos): unifica as listas de status e destrava eventos da Lalamove (#1797)"
-   },
-   {
-    "sha": "810d20ad",
-    "data": "2026-12-27",
-    "assunto": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1813)"
    }
   ],
-  "arquivos_mudados_7d": 555,
+  "arquivos_mudados_7d": 556,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 227
+    "mudancas": 225
    },
    {
     "pasta": "src/components/ui",
@@ -145,15 +145,15 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 149
+    "mudancas": 148
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 142
+    "mudancas": 141
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 136
+    "mudancas": 135
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "supabase/functions/geo-gateway",
-    "mudancas": 41
+    "mudancas": 36
    },
    {
     "pasta": "src/pages/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 131
+    "mudancas": 130
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "package-lock.json",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "package.json",
@@ -238,10 +238,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/layout/AppLayout.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 10
    },
@@ -251,6 +247,10 @@
    },
    {
     "arquivo": "performance-budget.json",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/layout/AppLayout.tsx",
     "mudancas": 10
    },
    {
