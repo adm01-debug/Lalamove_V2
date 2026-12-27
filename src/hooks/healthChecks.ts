@@ -186,7 +186,7 @@ async function checkExternalAPI(service: string): Promise<ComponentHealth> {
       return { status: 'down', latency, message: error.message, lastChecked: new Date().toISOString() };
     }
     return { status: data?.status || 'unknown', latency, message: data?.message, lastChecked: new Date().toISOString() };
-  } catch (error) {
+  } catch {
     return { status: 'unknown', message: 'Unable to check', lastChecked: new Date().toISOString() };
   }
 }
