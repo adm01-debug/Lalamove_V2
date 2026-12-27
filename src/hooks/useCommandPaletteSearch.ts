@@ -6,6 +6,7 @@ import { useTheme } from '@/hooks/useTheme';
 import { supabase } from '@/integrations/supabase/client';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { buildOrIlike } from '@/lib/postgrest';
+import { colunasDaBuscaDeMotorista } from '@/lib/telefoneRestrito';
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
 import { getHighestRole, meetsRole, type AppRole } from '@/lib/roles';
 import { usePermissions } from '@/hooks/usePermissions';
@@ -206,7 +207,7 @@ export function useCommandPaletteSearch() {
       try {
         const [ordersRes, driversRes, alertsRes, approvalsRes] = await Promise.all([
           supabase.from('lalamove_orders').select('id, lalamove_id, customer_name, delivery_address, status, created_at').or(buildOrIlike(['customer_name', 'lalamove_id', 'delivery_address'], debouncedQuery)).order('created_at', { ascending: false }).limit(5).abortSignal(controller.signal),
-          supabase.from('drivers').select('id, name, phone, vehicle_type, status, risk_level').or(buildOrIlike(['name', 'phone', 'vehicle_plate'], debouncedQuery)).limit(5).abortSignal(controller.signal),
+          supabase.from('drivers_safe_view').select('id, name, phone, vehicle_type, status, risk_level').or(buildOrIlike(colunasDaBuscaDeMotorista(debouncedQuery), debouncedQuery)).limit(5).abortSignal(controller.signal),
           supabase.from('alerts').select('id, title, message, severity, type, created_at, is_read').or(buildOrIlike(['title', 'message'], debouncedQuery)).order('created_at', { ascending: false }).limit(5).abortSignal(controller.signal),
           supabase.from('driver_approval_queue').select('id, driver_name, driver_id, status, risk_score, requested_at').eq('status', 'PENDING').or(buildOrIlike(['driver_name'], debouncedQuery)).limit(3).abortSignal(controller.signal),
         ]);
@@ -215,7 +216,7 @@ export function useCommandPaletteSearch() {
         if (ordersRes.error) logger.error('Busca de pedidos falhou:', ordersRes.error);
         ordersRes.data?.forEach(order => results.push({ id: order.id, type: 'order', title: order.customer_name, subtitle: order.lalamove_id, badge: { label: order.status, variant: order.status === 'COMPLETED' ? 'default' : order.status === 'CANCELLED' ? 'destructive' : 'secondary' }, path: linkDoPedido(order.id), timestamp: order.created_at }));
         if (driversRes.error) logger.error('Busca de motoristas falhou:', driversRes.error);
-        driversRes.data?.forEach(driver => results.push({ id: driver.id, type: 'driver', title: driver.name, subtitle: driver.phone || driver.vehicle_type, badge: { label: driver.risk_level || driver.status, variant: driver.status === 'BLOCKED' || driver.risk_level === 'HIGH' ? 'destructive' : driver.status === 'APPROVED' ? 'default' : 'secondary' }, path: linkDoMotorista(driver.id) }));
+        driversRes.data?.forEach(driver => results.push({ id: driver.id ?? '', type: 'driver', title: driver.name ?? '', subtitle: driver.phone || driver.vehicle_type || '', badge: { label: driver.risk_level || driver.status || '', variant: driver.status === 'BLOCKED' || driver.risk_level === 'HIGH' ? 'destructive' : driver.status === 'APPROVED' ? 'default' : 'secondary' }, path: linkDoMotorista(driver.id ?? '') }));
         if (alertsRes.error) logger.error('Busca de alertas falhou:', alertsRes.error);
         alertsRes.data?.forEach(alert => results.push({ id: alert.id, type: 'alert', title: alert.title, subtitle: alert.message?.substring(0, 50), badge: { label: alert.severity, variant: alert.severity === 'CRITICAL' ? 'destructive' : alert.severity === 'WARNING' ? 'secondary' : 'outline' }, path: linkDoAlerta(alert.id), timestamp: alert.created_at }));
         if (approvalsRes.error) logger.error('Busca de aprovações falhou:', approvalsRes.error);
