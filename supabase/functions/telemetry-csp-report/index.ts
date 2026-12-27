@@ -19,6 +19,7 @@ import {
   validateContract,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
+import { corsFor } from "../_shared/cors.ts";
 import { createRateLimiter, MAX_BODY_BYTES, summarize } from "./report.ts";
 
 const RATE_LIMIT_MAX = 120;
@@ -29,7 +30,9 @@ const acceptReports = createRateLimiter(RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS);
 const noContent = (): Response => new Response(null, { status: 204 });
 
 Deno.serve(async (req: Request): Promise<Response> => {
-  if (req.method === "OPTIONS") return noContent();
+  if (req.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: corsFor(req) });
+  }
   if (req.method !== "POST") return new Response(null, { status: 405 });
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "desconhecido";
