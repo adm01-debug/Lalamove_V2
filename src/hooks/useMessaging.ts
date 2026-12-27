@@ -310,14 +310,14 @@ export function useNotificationLedger(status: string, limit = 100) {
     queryKey: [...LEDGER_KEY, status, limit],
     queryFn: async (): Promise<NotificationMessageRow[]> => {
       let request = supabase
-        .from('notification_messages')
+        .from('notification_messages_operator_view')
         .select('alert_id,attempt,body_preview,channel,client_message_id,cost_cents,created_at,delivered_at,direction,driver_id,error_code,event,expires_at,failed_at,fallback_of,id,metadata,occurred_at,order_id,provider,provider_message_id,provider_sequence,read_at,recipient_phone,role,segments,sent_at,status,stop_id,template_key,template_version,updated_at')
         .order('created_at', { ascending: false })
         .limit(limit);
       if (status !== 'all') request = request.eq('status', status);
       const { data, error } = await request;
       if (error) throw error;
-      return data ?? [];
+      return (data ?? []) as NotificationMessageRow[];
     },
     staleTime: 15_000,
   });
@@ -429,7 +429,7 @@ export function useChannelHealth() {
         // Zapp so avisa quando o estado muda — um "down" de ontem continua
         // valendo ate chegar o "connected".
         supabase
-          .from('notification_messages')
+          .from('notification_messages_operator_view')
           .select('metadata,created_at')
           .eq('event', 'channel.status')
           .order('created_at', { ascending: false })

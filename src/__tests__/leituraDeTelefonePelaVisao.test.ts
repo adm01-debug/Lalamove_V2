@@ -3,14 +3,20 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 
 /**
- * `lalamove_orders` e `drivers` nao entregam telefone a quem esta logado: pedir a
- * coluna, ou `*`, devolve 42501 e a tela inteira fica vazia. Telefone se le por
- * `orders_operator_view` e `drivers_safe_view`.
+ * As tabelas abaixo nao entregam estas colunas a quem esta logado: pedir uma delas, ou
+ * `*`, devolve 42501 e a tela inteira fica vazia. Quem precisa le pela visao da tabela
+ * (`drivers_safe_view`, `*_operator_view`).
  */
 const SRC = resolve(__dirname, '..');
-const TABELAS = ['lalamove_orders', 'drivers'];
+const SO_PELA_VISAO: Record<string, RegExp> = {
+  lalamove_orders: /\*|phone/,
+  drivers: /\*|phone/,
+  lalamove_stops: /\*|phone/,
+  notification_messages: /\*|phone|body_preview|metadata/,
+};
+const TABELAS = Object.keys(SO_PELA_VISAO);
 /** Alvos de embed que chegam nessas tabelas (pelo nome ou pela coluna do vinculo). */
-const EMBEDS = [...TABELAS, 'driver_id', 'order_id'];
+const EMBEDS = [...TABELAS, 'driver_id', 'order_id', 'stop_id'];
 
 function arquivos(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -35,7 +41,7 @@ function problemas(fonte: string): string[] {
   for (const m of fonte.matchAll(direto)) {
     // Tira os vinculos entre parenteses: eles sao conferidos na regra de baixo.
     const colunas = colunasDoSelect(fonte, fonte.slice(m.index + m[0].length)).replace(/\([^()]*\)/g, '');
-    if (/\*|phone/.test(colunas)) achados.push(`${m[1]}: ${colunas.trim().slice(0, 60)}`);
+    if (SO_PELA_VISAO[m[1]].test(colunas)) achados.push(`${m[1]}: ${colunas.trim().slice(0, 60)}`);
   }
   const embed = new RegExp(`(?<![\\w.])(${EMBEDS.join('|')})(?:![a-z_]+)?\\s*\\(([^()]*)\\)`, 'g');
   for (const m of fonte.matchAll(embed)) {
@@ -49,6 +55,9 @@ describe('telefone so se le pelas visoes', () => {
     expect(problemas(".from('drivers').select('id, phone')")).toHaveLength(1);
     expect(problemas(".from('lalamove_orders')\n .select('*', { head: true })")).toHaveLength(1);
     expect(problemas('const C = `*, drivers:driver_id (name, phone)`;\n x.from("lalamove_orders").select(C)')).toHaveLength(2);
+    expect(problemas(".from('lalamove_stops')\n .select('address, contact_phone')")).toHaveLength(1);
+    expect(problemas(".from('notification_messages').select('status, body_preview')")).toHaveLength(1);
+    expect(problemas(".from('notification_messages').select('status, created_at')")).toEqual([]);
     expect(problemas(".from('lalamove_orders').select('id, drivers:drivers_safe_view (name, phone)')")).toEqual([]);
   });
 
