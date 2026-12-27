@@ -138,6 +138,7 @@
         "driver_approval_queue",
         "driver_incidents",
         "drivers",
+        "drivers_safe_view",
         "feature_flags",
         "lalamove_orders",
         "permissions",
@@ -420,7 +421,8 @@
       "tabelas": [
         "driver_approval_queue",
         "driver_incidents",
-        "drivers"
+        "drivers",
+        "drivers_safe_view"
       ],
       "imports_quebrados": []
     },
@@ -795,6 +797,7 @@
         "driver_evaluations",
         "driver_incidents",
         "drivers",
+        "drivers_safe_view",
         "permissions",
         "role_permissions",
         "user_roles"
@@ -1127,7 +1130,8 @@
       "tabelas": [
         "driver_approval_queue",
         "driver_incidents",
-        "drivers"
+        "drivers",
+        "drivers_safe_view"
       ],
       "imports_quebrados": []
     },
@@ -1568,7 +1572,8 @@
       ],
       "rpcs": [],
       "tabelas": [
-        "lalamove_orders"
+        "lalamove_orders",
+        "orders_operator_view"
       ],
       "imports_quebrados": []
     },
@@ -1862,6 +1867,7 @@
         "lalamove_orders",
         "lalamove_stops",
         "notification_messages",
+        "orders_operator_view",
         "permissions",
         "role_permissions",
         "user_roles"

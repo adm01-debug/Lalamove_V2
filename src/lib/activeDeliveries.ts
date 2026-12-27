@@ -47,10 +47,10 @@ export interface ActiveDelivery {
 const LIST_SELECT = `
   *,
   driver:drivers(name, phone, vehicle_type),
-  order:lalamove_orders(
+  order:orders_operator_view(
     lalamove_id, internal_order_id, customer_name,
     pickup_address, delivery_address, status,
-    pickup_latitude, pickup_longitude, delivery_latitude, delivery_longitude
+    pickup_latitude, pickup_longitude, delivery_latitude, delivery_longitude, customer_phone
   )
 `;
 

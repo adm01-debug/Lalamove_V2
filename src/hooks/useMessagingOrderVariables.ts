@@ -17,9 +17,7 @@ const COLUNAS_PEDIDO = [
   'pickup_address',
   'delivery_address',
   'customer_name',
-  'customer_phone',
   'pickup_contact_name',
-  'pickup_contact_phone',
   'scheduled_at',
   'estimated_delivery',
   'share_link',
@@ -93,8 +91,10 @@ export function variaveisDoPedido(
   put('order_number', texto(row.lalamove_id));
   put('pickup_address', texto(row.pickup_address));
   put('delivery_address', texto(row.delivery_address));
-  put('pickup_contact', contato(row.pickup_contact_name, row.pickup_contact_phone));
-  put('delivery_contact', contato(row.customer_name, row.customer_phone));
+  // Item 796: telefone de coleta e de entrega saiu do grant do operador — a previa
+  // mostra so o nome, sem prometer um numero que a tela nao tem mais.
+  put('pickup_contact', contato(row.pickup_contact_name, null));
+  put('delivery_contact', contato(row.customer_name, null));
   put('pickup_window', janelaBrt(row.scheduled_at));
   put('delivery_window', janelaBrt(row.estimated_delivery));
   put('pickup_location_link', linkDeMapa(row.pickup_latitude, row.pickup_longitude));
