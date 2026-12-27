@@ -1,0 +1,3 @@
+-- erro: relation "public.driver_stats_cache" does not exist
+-- motivo: 20261217213000 remove a MV legada antes deste revoke. 20270110005000
+-- recria a MV com os mesmos revoke/grant, entao pular nao perde nada.

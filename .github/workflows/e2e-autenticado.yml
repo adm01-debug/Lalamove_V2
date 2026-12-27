@@ -51,7 +51,18 @@ jobs:
           E2E_VIEWER_EMAIL: ${{ secrets.E2E_VIEWER_EMAIL }}
           E2E_VIEWER_PASSWORD: ${{ secrets.E2E_VIEWER_PASSWORD }}
       - name: Run E2E tests
-        run: npx playwright test
+        # Etapa 185: este job prova o RBAC com sessao real. Rodar
+        # `npx playwright test` (a suite inteira) misturava regressao visual
+        # -- cujo snapshot e do Chromium do Linux e nunca casa com o runner --
+        # e specs de fluxo que dependem de dados vivos. O job ficava vermelho
+        # na main para sempre, e o check "E2E por papel" barrava toda PR.
+        # Cada um desses specs tem o seu dono: `visual` no proprio workflow,
+        # `new-order-autenticacao` no fluxo de pedidos. Aqui so o RBAC.
+        run: >-
+          npx playwright test
+          e2e/rbac-autenticado.e2e.ts
+          e2e/rbac-menu-por-papel.e2e.ts
+          e2e/rbac.e2e.ts
         env:
           CI: 'true'
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}

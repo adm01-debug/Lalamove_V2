@@ -85,3 +85,10 @@ test('ci.yml real não tem drift de toolchain (node 22 / deno v2.x)', async () =
   const ci = fs.readFileSync(`${RAIZ}/.github/workflows/ci.yml`, 'utf8');
   assert.deepEqual(findToolchainDrift(ci, 'ci.yml', loadToolchain(RAIZ)), []);
 });
+
+test('imagem postgres:17 e conferida contra o pin proprio, nao o da 16', () => {
+  const toolchain = { 'postgres-image': 'postgres:16@sha256:a', 'postgres17-image': 'postgres:17@sha256:b' };
+  assert.deepEqual(findToolchainDrift('        image: postgres:17@sha256:b\n', 'x.yml', toolchain), []);
+  const v = findToolchainDrift('        image: postgres:17@sha256:c\n', 'x.yml', toolchain);
+  assert.deepEqual([v[0].tool, v[0].expected], ['postgres17-image', 'postgres:17@sha256:b']);
+});
