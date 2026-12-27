@@ -345,6 +345,8 @@ echo "--- telefone_digitado.test.sql"
 cat "$HERE/telefone_digitado.setup.sql" \
   "$MIG/20270110009500_telefone_digitado_fica_no_pedido.sql" \
   "$MIG/20270110009500_telefone_digitado_fica_no_pedido.sql" \
+  "$MIG/20270110010500_telefone_digitado_trava_sempre.sql" \
+  "$MIG/20270110010500_telefone_digitado_trava_sempre.sql" \
   "$HERE/telefone_digitado.test.sql" | run_sql
 
 # RPCs de Metricas de Entregas e Mapa de Calor, sobre a migration real e o

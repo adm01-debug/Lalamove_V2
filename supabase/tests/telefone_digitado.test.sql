@@ -31,6 +31,21 @@ BEGIN
     END;
     RAISE EXCEPTION 'deveria ser recusado: %', c;
   END LOOP;
+
+  -- Nem em sessao de replicacao, usada para restaurar e copiar dados (20270110010500).
+  SET LOCAL session_replication_role = replica;
+  FOREACH c IN ARRAY ARRAY[
+    'UPDATE public.pedido_telefones_digitados SET telefone = ''1''',
+    'DELETE FROM public.pedido_telefones_digitados',
+    'TRUNCATE public.pedido_telefones_digitados'
+  ] LOOP
+    BEGIN
+      EXECUTE c;
+    EXCEPTION WHEN insufficient_privilege THEN CONTINUE;
+    END;
+    RAISE EXCEPTION 'deveria ser recusado em replicacao: %', c;
+  END LOOP;
+  SET LOCAL session_replication_role = origin;
 END $$;
 
 -- Quem le: administrador e gerente com segundo fator.
