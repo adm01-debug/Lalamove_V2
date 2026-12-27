@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `8ae39f94522d19254c12028af09a549e59352ed0` (2026-12-27T18:45:05Z).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `4b90049cab8cb95e886e8d8171a7d45b8dcc3042` (2026-12-27T18:58:20+00:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 2425 |
 | arquivos_codigo | 1664 |
-| linhas_codigo | 243081 |
+| linhas_codigo | 243085 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -327,12 +327,10 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16674 nós · 37182 arestas · 1119 comunidades · grafo do commit `8ae39f94`
-- comunidades maiores: cn (341), vitest (212), @tanstack/react-query (211), card.tsx (203), contract.ts (198), icones-lucide.tsx (198), useMessaging.ts (196), 4. Componentes, hooks, libs e estado — **revisado** (158), send-notification/index.ts (149), button.tsx (138), ref_node_url (138), drivers.ts (137)
-- símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), jsonResponse() (supabase/functions/_shared/contract.ts), useAuth() (src/hooks/useAuth.tsx), resolveContractVersion() (supabase/functions/_shared/contract.ts), buildErrorBody() (supabase/functions/_shared/contract.ts), usePermissions() (src/hooks/usePermissions.ts), corsFor() (supabase/functions/_shared/cors.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
+- não gerado neste run (o gerador segue sem ele). npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (134)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (133)
 - inventario/estado/rotas.json (32)
 - package-lock.json (22)
 - supabase/migrations-ledger.txt (21)
@@ -441,21 +439,21 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
-- 2026-12-27 `8ae39f9` chore(db): permissoes das visoes de operador (#1828)
-- 2026-12-27 `50f3d5b` ci: aviso de falha guarda na fila só o último de cada workflow (#1827)
-- 2026-12-27 `e0fd95e` chore(ci): destrava duas guardas estaticas quebradas na main (#1826)
-- 2026-12-27 `cbfd833` fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)
-- 2026-12-27 `9cd86df` security(rls): exige aal2 na escrita de role_permissions e testa o RBAC (#1798)
-- 2026-12-27 `dab7eee` security(llm-wh): repassa webhook sem service_role e sem IP do chamador (#1795)
-- 2026-12-27 `4fac1cb` feat(health): endereco publico de disponibilidade para monitor externo (#1805)
-- 2026-12-27 `c338a40` chore(migrations): ledger registra as 5 migrations ja aplicadas em producao (#1820)
-- 2026-12-27 `cf4f36f` perf(relatorios): agrega métricas de entrega e mapa de calor no banco (#1801)
-- 2026-12-27 `9a335b7` fix(banco): restringe system_logs em banco recriado pelas migrations (#1799)
-- 2026-12-27 `9cad8a6` chore(ci): guarda de RLS para migrations novas (#1802)
-- 2026-12-27 `bf02a0d` fix(login-guard): exige sessão para limpar tentativas e freia o registro anônimo (#1794)
-- 2026-12-27 `d89e6c7` fix(webhook): grava status do pedido e historico na mesma transacao (#1800)
-- 2026-12-27 `72d30ed` ci(alerta): abre issue quando um workflow da main falha (#1807)
-- 2026-12-27 `7b29523` docs(agentes): corrige afirmacoes falsas nos documentos lidos por agentes (#1806)
+- 2026-12-27 `4b90049c` fix(tests): timeout real e DOM limpo nos 9 testes herdados (#1825)
+- 2026-12-27 `8ae39f94` chore(db): permissoes das visoes de operador (#1828)
+- 2026-12-27 `50f3d5b9` ci: aviso de falha guarda na fila só o último de cada workflow (#1827)
+- 2026-12-27 `e0fd95e3` chore(ci): destrava duas guardas estaticas quebradas na main (#1826)
+- 2026-12-27 `cbfd8332` fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)
+- 2026-12-27 `9cd86df0` security(rls): exige aal2 na escrita de role_permissions e testa o RBAC (#1798)
+- 2026-12-27 `dab7eeee` security(llm-wh): repassa webhook sem service_role e sem IP do chamador (#1795)
+- 2026-12-27 `4fac1cb6` feat(health): endereco publico de disponibilidade para monitor externo (#1805)
+- 2026-12-27 `c338a401` chore(migrations): ledger registra as 5 migrations ja aplicadas em producao (#1820)
+- 2026-12-27 `cf4f36f7` perf(relatorios): agrega métricas de entrega e mapa de calor no banco (#1801)
+- 2026-12-27 `9a335b7b` fix(banco): restringe system_logs em banco recriado pelas migrations (#1799)
+- 2026-12-27 `9cad8a66` chore(ci): guarda de RLS para migrations novas (#1802)
+- 2026-12-27 `bf02a0dd` fix(login-guard): exige sessão para limpar tentativas e freia o registro anônimo (#1794)
+- 2026-12-27 `d89e6c72` fix(webhook): grava status do pedido e historico na mesma transacao (#1800)
+- 2026-12-27 `72d30ede` ci(alerta): abre issue quando um workflow da main falha (#1807)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

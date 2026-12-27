@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(tests): timeout real e DOM limpo nos 9 testes herdados (#1825)",
    "chore(db): permissoes das visoes de operador (#1828)",
    "ci: aviso de falha guarda na fila só o último de cada workflow (#1827)",
    "chore(ci): destrava duas guardas estaticas quebradas na main (#1826)",
-   "fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)",
-   "security(rls): exige aal2 na escrita de role_permissions e testa o RBAC (#1798)"
+   "fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,138 +2,138 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "8ae39f94522d19254c12028af09a549e59352ed0",
+  "commit": "4b90049cab8cb95e886e8d8171a7d45b8dcc3042",
   "branch": "main",
-  "data_commit": "2026-12-27T18:45:05Z",
+  "data_commit": "2026-12-27T18:58:20+00:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
    {
-    "sha": "8ae39f9",
+    "sha": "4b90049c",
+    "data": "2026-12-27",
+    "assunto": "fix(tests): timeout real e DOM limpo nos 9 testes herdados (#1825)"
+   },
+   {
+    "sha": "8ae39f94",
     "data": "2026-12-27",
     "assunto": "chore(db): permissoes das visoes de operador (#1828)"
    },
    {
-    "sha": "50f3d5b",
+    "sha": "50f3d5b9",
     "data": "2026-12-27",
     "assunto": "ci: aviso de falha guarda na fila só o último de cada workflow (#1827)"
    },
    {
-    "sha": "e0fd95e",
+    "sha": "e0fd95e3",
     "data": "2026-12-27",
     "assunto": "chore(ci): destrava duas guardas estaticas quebradas na main (#1826)"
    },
    {
-    "sha": "cbfd833",
+    "sha": "cbfd8332",
     "data": "2026-12-27",
     "assunto": "fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)"
    },
    {
-    "sha": "9cd86df",
+    "sha": "9cd86df0",
     "data": "2026-12-27",
     "assunto": "security(rls): exige aal2 na escrita de role_permissions e testa o RBAC (#1798)"
    },
    {
-    "sha": "dab7eee",
+    "sha": "dab7eeee",
     "data": "2026-12-27",
     "assunto": "security(llm-wh): repassa webhook sem service_role e sem IP do chamador (#1795)"
    },
    {
-    "sha": "4fac1cb",
+    "sha": "4fac1cb6",
     "data": "2026-12-27",
     "assunto": "feat(health): endereco publico de disponibilidade para monitor externo (#1805)"
    },
    {
-    "sha": "c338a40",
+    "sha": "c338a401",
     "data": "2026-12-27",
     "assunto": "chore(migrations): ledger registra as 5 migrations ja aplicadas em producao (#1820)"
    },
    {
-    "sha": "cf4f36f",
+    "sha": "cf4f36f7",
     "data": "2026-12-27",
     "assunto": "perf(relatorios): agrega métricas de entrega e mapa de calor no banco (#1801)"
    },
    {
-    "sha": "9a335b7",
+    "sha": "9a335b7b",
     "data": "2026-12-27",
     "assunto": "fix(banco): restringe system_logs em banco recriado pelas migrations (#1799)"
    },
    {
-    "sha": "9cad8a6",
+    "sha": "9cad8a66",
     "data": "2026-12-27",
     "assunto": "chore(ci): guarda de RLS para migrations novas (#1802)"
    },
    {
-    "sha": "bf02a0d",
+    "sha": "bf02a0dd",
     "data": "2026-12-27",
     "assunto": "fix(login-guard): exige sessão para limpar tentativas e freia o registro anônimo (#1794)"
    },
    {
-    "sha": "d89e6c7",
+    "sha": "d89e6c72",
     "data": "2026-12-27",
     "assunto": "fix(webhook): grava status do pedido e historico na mesma transacao (#1800)"
    },
    {
-    "sha": "72d30ed",
+    "sha": "72d30ede",
     "data": "2026-12-27",
     "assunto": "ci(alerta): abre issue quando um workflow da main falha (#1807)"
    },
    {
-    "sha": "7b29523",
+    "sha": "7b295233",
     "data": "2026-12-27",
     "assunto": "docs(agentes): corrige afirmacoes falsas nos documentos lidos por agentes (#1806)"
    },
    {
-    "sha": "ea95dfd",
+    "sha": "ea95dfdd",
     "data": "2026-12-27",
     "assunto": "chore(camadas): trava acesso novo ao banco em componentes e paginas (#1804)"
    },
    {
-    "sha": "c512969",
+    "sha": "c5129697",
     "data": "2026-12-27",
     "assunto": "fix(pedidos): unifica as listas de status e destrava eventos da Lalamove (#1797)"
    },
    {
-    "sha": "810d20a",
+    "sha": "810d20ad",
     "data": "2026-12-27",
     "assunto": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1813)"
    },
    {
-    "sha": "d26a06c",
+    "sha": "d26a06c2",
     "data": "2026-12-27",
     "assunto": "chore: atualiza o grafo do Graphify [auto] (#1814)"
    },
    {
-    "sha": "0960a40",
+    "sha": "0960a40d",
     "data": "2026-12-27",
     "assunto": "feat(eventos): kit promo-tarefas 0.23.0, despachante da malha e banco do barramento (#1812)"
    },
    {
-    "sha": "33406c8",
+    "sha": "33406c84",
     "data": "2026-12-26",
     "assunto": "ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)"
    },
    {
-    "sha": "cc7dfac",
+    "sha": "cc7dfacc",
     "data": "2026-12-26",
     "assunto": "ci: E2E só quando a PR muda a interface (#1811)"
    },
    {
-    "sha": "270d18c",
+    "sha": "270d18ca",
     "data": "2026-12-26",
     "assunto": "fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)"
    },
    {
-    "sha": "d2e17f9",
+    "sha": "d2e17f99",
     "data": "2026-12-26",
     "assunto": "feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)"
-   },
-   {
-    "sha": "53ed6eb",
-    "data": "2026-12-26",
-    "assunto": "fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)"
    }
   ],
-  "arquivos_mudados_7d": 523,
+  "arquivos_mudados_7d": 525,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 152
+    "mudancas": 151
    },
    {
     "pasta": "src/components/layout",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 96
+    "mudancas": 98
    },
    {
     "pasta": "src/components/map",
@@ -188,18 +188,18 @@
     "mudancas": 41
    },
    {
-    "pasta": "supabase/functions/send-notification",
+    "pasta": "src/pages/__tests__",
     "mudancas": 35
    },
    {
-    "pasta": "src/pages/__tests__",
-    "mudancas": 34
+    "pasta": "supabase/functions/send-notification",
+    "mudancas": 35
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 134
+    "mudancas": 133
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2425,
   "arquivos_codigo": 1664,
-  "linhas_codigo": 243081,
+  "linhas_codigo": 243085,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -592,7 +592,7 @@
   },
   "src/pages": {
    "arquivos": 189,
-   "linhas": 33802
+   "linhas": 33806
   },
   "src/routes": {
    "arquivos": 8,

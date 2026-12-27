@@ -3985,7 +3985,7 @@
   {
    "arquivo": "src/pages/__tests__/AuthPage.campos.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 69,
+   "linhas": 73,
    "testa": [
     "src/pages/AuthPage.tsx"
    ],
