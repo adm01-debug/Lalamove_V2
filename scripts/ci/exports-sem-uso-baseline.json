@@ -2124,14 +2124,6 @@
     "nome": "NetworkGuardReason"
   },
   {
-    "arquivo": "supabase/functions/_shared/order-status-vocabulary.ts",
-    "nome": "STATUS_PICKED_UP"
-  },
-  {
-    "arquivo": "supabase/functions/_shared/order-status-vocabulary.ts",
-    "nome": "STATUS_WAITING_DRIVER"
-  },
-  {
     "arquivo": "supabase/functions/_shared/orderStatus.ts",
     "nome": "LALAMOVE_TO_INTERNAL"
   },
