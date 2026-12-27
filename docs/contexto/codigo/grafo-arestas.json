@@ -4581,6 +4581,10 @@
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/get-mapbox-token/token-guard.ts"
   ],
+  "supabase/functions/health/index.ts": [
+   "supabase/functions/_shared/contract.ts",
+   "supabase/functions/health/probe.ts"
+  ],
   "supabase/functions/job-worker/finalizacao.ts": [
    "supabase/functions/_shared/dbError.ts",
    "supabase/functions/_shared/logger.ts"
@@ -4761,7 +4765,8 @@
    "supabase/functions/_shared/describe.ts",
    "supabase/functions/_shared/httpTimeout.ts",
    "supabase/functions/_shared/schemas.ts",
-   "supabase/functions/_shared/telemetry.ts"
+   "supabase/functions/_shared/telemetry.ts",
+   "supabase/functions/llm-wh/forward.ts"
   ],
   "supabase/functions/login-guard/index.ts": [
    "supabase/functions/_shared/contract.ts",
@@ -4780,6 +4785,7 @@
   ],
   "supabase/functions/mfa-session-log/index.ts": [
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/describe.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/_shared/telemetry.ts",
@@ -4938,6 +4944,7 @@
   ],
   "supabase/functions/telemetry-csp-report/index.ts": [
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/schemas.ts",
    "supabase/functions/telemetry-csp-report/report.ts"
   ],

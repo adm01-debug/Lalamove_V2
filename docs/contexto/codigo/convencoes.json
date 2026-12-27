@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (297)",
-   "supabase/functions/<edge> (188)",
+   "supabase/functions/<edge> (190)",
    "co-localizado (*.test) (78)"
   ],
   "edge_functions": "supabase/functions",
@@ -52,7 +52,7 @@
   "componentes": "PascalCase (80%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (78%)",
-  "edge_functions": "kebab-case (100%)",
+  "edge_functions": "kebab-case (97%)",
   "tabelas": "snake_case (94%)"
  },
  "barrels_index": 5,
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
-   "chore(migrations): ledger registra as 5 migrations ja aplicadas em producao (#1820)",
-   "perf(relatorios): agrega métricas de entrega e mapa de calor no banco (#1801)",
-   "fix(banco): restringe system_logs em banco recriado pelas migrations (#1799)",
-   "chore(ci): guarda de RLS para migrations novas (#1802)",
-   "fix(login-guard): exige sessão para limpar tentativas e freia o registro anônimo (#1794)"
+   "fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)",
+   "security(rls): exige aal2 na escrita de role_permissions e testa o RBAC (#1798)",
+   "security(llm-wh): repassa webhook sem service_role e sem IP do chamador (#1795)",
+   "feat(health): endereco publico de disponibilidade para monitor externo (#1805)",
+   "chore(migrations): ledger registra as 5 migrations ja aplicadas em producao (#1820)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

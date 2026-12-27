@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c338a40142` · branch `main` · 2026-12-27 15:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cbfd8332ad` · branch `main` · 2026-12-27 16:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -17,7 +17,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `saved_filters` | Users can delete own filters | DELETE | public | permissive | `auth.uid() = user_id` |  |
 | `system_logs` | system_logs_select | SELECT | public | permissive | `auth.uid() IS NOT NULL` |  |
 | `system_logs` | system_logs_insert | INSERT | public | permissive |  | `true` |
-| `role_permissions` | Admins can manage role_permissions | ALL | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `rate_limit_logs` | Admins can view rate limit logs | SELECT | public | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `blocked_ips` | Admins can manage blocked IPs | ALL | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `blocked_ips` | Managers can view blocked IPs | SELECT | public | permissive | `public.has_role(auth.uid(), 'manager')` |  |
@@ -53,9 +52,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `risk_rules` | Managers can insert risk rules | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |
 | `risk_rules` | Managers can update risk rules | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `risk_rules` | Admins can delete risk rules | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
-| `role_permissions` | Admins can insert role permissions | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin')` |
-| `role_permissions` | Admins can update role permissions | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
-| `role_permissions` | Admins can delete role permissions | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `user_devices` | Users can insert their devices | INSERT | authenticated | permissive |  | `auth.uid() = user_id` |
 | `user_devices` | Users can update their devices | UPDATE | authenticated | permissive | `auth.uid() = user_id OR public.has_role(auth.uid(), 'admin')` |  |
 | `user_devices` | Users can delete their devices | DELETE | authenticated | permissive | `auth.uid() = user_id OR public.has_role(auth.uid(), 'admin')` |  |
@@ -134,8 +130,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_passkeys` | Users can insert own passkeys | INSERT | authenticated | permissive |  | `auth.uid() = user_id` |
 | `user_passkeys` | Users can update own passkeys | UPDATE | authenticated | permissive | `auth.uid() = user_id` | `auth.uid() = user_id` |
 | `user_passkeys` | Users can delete own passkeys | DELETE | authenticated | permissive | `auth.uid() = user_id OR public.has_role(auth.uid(), 'admin')` |  |
-| `permissions` | Authorized roles can view permissions | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
-| `role_permissions` | Authorized roles can view role_permissions | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `feature_flags` | Feature flags are viewable by authenticated users | SELECT | authenticated | permissive | `true` |  |
 | `alert_dedup` | Authorized roles can view alert dedup | SELECT | public | permissive | `has_role(auth.uid(),'admin') OR has_role(auth.uid(),'manager')` |  |
 | `report_presets` | Users can manage their own report presets | ALL | public | permissive | `auth.uid() = user_id` | `auth.uid() = user_id` |
@@ -154,7 +148,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `lalamove_priority_fee_history` | Admin/manager insert priority fee history | INSERT | public | permissive |  | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |
 | `contacts` | Users manage their own contacts | ALL | public | permissive | `auth.uid() = owner_id` | `auth.uid() = owner_id` |
 | `mcp_diagnostics_grants` | Admins manage diagnostics grants | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
-| `user_roles` | Service role full access user_roles | ALL | service_role | permissive | `true` | `true` |
 | `query_telemetry` | System can insert telemetry | INSERT | authenticated | permissive |  | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR public.can_run_db_diagnostics(auth.uid())` |
 | `lalamove_webhook_config` | Admins manage webhook config | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` | `public.has_role(auth.uid(), 'admin'::app_role)` |
 | `bitrix24_spa_sync` | Admin manager view spa sync | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'manager'::app_role)` |  |
@@ -179,7 +172,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `lalamove_uapi_snapshot` | equipe le snapshot uapi | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'operator'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
 | `lalamove_uapi_snapshot` | service role escreve snapshot uapi | ALL | service_role | permissive | `true` | `true` |
 | `audit_log` | audit_log_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role)` |  |
-| `user_roles` | Users can view own roles | SELECT | authenticated | permissive | `auth.uid() = user_id or public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
 | `job_queue` | Managers and admins view jobs | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role)` |  |
 | `ext_empresas` | Cadastros externos: leitura autenticada | SELECT | authenticated | permissive | `true` |  |
 | `ext_contatos` | Contatos externos: leitura autenticada | SELECT | authenticated | permissive | `true` |  |
@@ -194,9 +186,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_preferences` | user_preferences do proprio usuario | ALL | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
 | `web_vitals` | Web vitals: leitura para gestao | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `lalamove_cotacao_ref` | lalamove_cotacao_ref_leitura_autenticada | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'viewer')` |  |
-| `user_roles` | MFA admins can insert roles | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') and public.current_aal2()` |
-| `user_roles` | MFA admins can update roles | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') and public.current_aal2()` | `public.has_role(auth.uid(), 'admin') and public.current_aal2()` |
-| `user_roles` | MFA admins can delete roles | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') and public.current_aal2()` |  |
 | `cache_refresh_log` | Admins e managers leem cache refresh log | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role)` |  |
 | `ip_whitelist` | Admins can manage IP whitelist | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |
 | `ip_whitelist` | Admins can delete whitelist | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |  |
@@ -210,9 +199,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `alert_configurations` | Admins can delete alert configs | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |  |
 | `ip_whitelist` | Admins can view IP whitelist | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |  |
 | `password_reset_requests` | Admins can view reset requests | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |  |
-| `permissions` | Admins can insert permissions | INSERT | authenticated | permissive |  | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
-| `permissions` | Admins can update permissions | UPDATE | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
-| `permissions` | Admins can delete permissions | DELETE | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |  |
 | `messaging_settings` | admin edita configuracao de mensageria | ALL | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
 | `acesso_usuario` | acesso_usuario_ler_proprio | SELECT | authenticated | permissive | `user_id = auth.uid() or auth_user_id = auth.uid()` |  |
 | `acesso_usuario` | acesso_usuario_ler_time | SELECT | authenticated | permissive | `time_id is not null and time_id = public.acesso_meu_time_id()` |  |
@@ -279,6 +265,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `driver_incidents` | Authorized roles can view incidents | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)` |  |
 | `lalamove_status_history` | Authorized roles can view status history | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)` |  |
 | `tracking_events` | Authorized roles can view tracking events | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)` |  |
+| `permissions` | Authorized roles can view permissions | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
+| `role_permissions` | Authorized roles can view role_permissions | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `drivers` | Service role full access drivers | ALL | service_role | permissive | `true` | `true` |
 | `lalamove_orders` | Service role full access orders | ALL | service_role | permissive | `true` | `true` |
 | `lalamove_stops` | Service role full access stops | ALL | service_role | permissive | `true` | `true` |
@@ -289,6 +277,17 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `tracking_events` | Service role full access tracking events | ALL | service_role | permissive | `true` | `true` |
 | `alerts` | Service role full access alerts | ALL | service_role | permissive | `true` | `true` |
 | `alerts_sent` | Service role full access alerts sent | ALL | service_role | permissive | `true` | `true` |
+| `user_roles` | Service role full access user_roles | ALL | service_role | permissive | `true` | `true` |
+| `user_roles` | Users can view own roles | SELECT | authenticated | permissive | `auth.uid() = user_id or public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
+| `user_roles` | MFA admins can insert roles | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') and public.current_aal2()` |
+| `user_roles` | MFA admins can update roles | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') and public.current_aal2()` | `public.has_role(auth.uid(), 'admin') and public.current_aal2()` |
+| `user_roles` | MFA admins can delete roles | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') and public.current_aal2()` |  |
+| `role_permissions` | Admins can insert role permissions | INSERT | authenticated | permissive |  | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
+| `role_permissions` | Admins can update role permissions | UPDATE | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
+| `role_permissions` | Admins can delete role permissions | DELETE | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |  |
+| `permissions` | Admins can insert permissions | INSERT | authenticated | permissive |  | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
+| `permissions` | Admins can update permissions | UPDATE | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
+| `permissions` | Admins can delete permissions | DELETE | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |  |
 | `lalamove_orders` | ve_quem_tem_papel | SELECT | authenticated | permissive | `current_setting('teste.papel', true) = 'operador'` |  |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
@@ -460,11 +459,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | `name` | obrigatório; único |
 | `permissions` | `module` | obrigatório |
 | `permissions` | `action` | obrigatório |
-| `permissions` | `created_at` | default now() |
 | `role_permissions` | `id` | PK; default gen_random_uuid() |
 | `role_permissions` | `role` | obrigatório |
 | `role_permissions` | `permission_id` | FK → permissions.id ON DELETE CASCADE |
-| `role_permissions` | `created_at` | default now() |
 | `role_permissions` | `(tabela)` | UNIQUE (role, permission_id) |
 | `rate_limit_logs` | `id` | PK; default gen_random_uuid() |
 | `rate_limit_logs` | `ip_address` | obrigatório |
@@ -595,7 +592,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `security_test_logs` | `id` | PK; default gen_random_uuid() |
 | `security_test_logs` | `test_name` | obrigatório |
 | `security_test_logs` | `table_name` | obrigatório |
-| … +559 linhas — lista completa em `context.json` | | |
+| `security_test_logs` | `role_tested` | obrigatório |
+| `security_test_logs` | `operation` | obrigatório |
+| … +557 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -983,7 +982,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `morto` | compara | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | `status` | `not_found` | compara | `supabase/functions/job-worker/index.ts` |
 | `status` | `number` | compara | `src/lib/geo-gateway.ts` |
-| `status` | `ok` | compara, escreve | `src/hooks/healthChecks.ts`<br>`src/hooks/useGeoAdmin.ts`<br>`src/hooks/useSystemHealthExpanded.ts`<br>`src/pages/MapsSettingsPage.tsx`<br>`src/pages/SystemHealthPage.tsx`<br>… +4 |
+| `status` | `ok` | compara, escreve | `src/hooks/healthChecks.ts`<br>`src/hooks/useGeoAdmin.ts`<br>`src/hooks/useSystemHealthExpanded.ts`<br>`src/pages/MapsSettingsPage.tsx`<br>`src/pages/SystemHealthPage.tsx`<br>… +5 |
 | `status` | `pendente` | escreve | `src/hooks/useLalamoveUapi.ts` |
 | `status` | `pending` | compara, filtra | `src/components/ui/timeline-item.tsx`<br>`src/hooks/useNotificationHistory.ts`<br>`src/hooks/usePasswordResetActions.ts`<br>`src/pages/PasswordResetApprovalsPage.tsx`<br>`supabase/functions/password-reset-request/index.ts` |
 | `status` | `planned` | escreve | `supabase/functions/job-worker/index.ts` |
@@ -2320,6 +2319,8 @@ _nenhum item encontrado_
 | `GEOCODE_BASE` | `"https://maps.googleapis.com/maps/api/geocode/json"` | `supabase/functions/geo-gateway/providers/google.ts` |
 | `STATIC_BASE` | `"https://maps.googleapis.com/maps/api/staticmap"` | `supabase/functions/geo-gateway/providers/google.ts` |
 | `BASE` | `"https://api.mapbox.com"` | `supabase/functions/geo-gateway/providers/mapbox.ts` |
+| `PRAZO_CONSULTA_MS` | `3` | `supabase/functions/health/index.ts` |
+| `CACHE_TTL_MS` | `10` | `supabase/functions/health/probe.ts` |
 | `ETA_TRAFFIC_THRESHOLD_MIN` | `15` | `supabase/functions/job-worker/index.ts` |
 | `ETA_MIN_INTERVAL_MS` | `60` | `supabase/functions/job-worker/index.ts` |
 | `ETA_MIN_MOVED_M` | `300` | `supabase/functions/job-worker/index.ts` |
@@ -2624,6 +2625,7 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/check-driver-alerts/index.ts` |
 | 50 | `supabase/functions/evaluate-driver/index.ts` |
 | 3 | `supabase/functions/external-companies/index.ts` |
+| 1 | `supabase/functions/health/index.ts` |
 | 5 | `supabase/functions/job-worker/index.ts` |
 | 9 | `supabase/functions/job-worker/index.ts` |
 | 1 | `supabase/functions/lalamove-api/index.ts` |
@@ -2993,7 +2995,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
 | `admin` | `supabase/migrations/20261219140000_webhook_status_de_job.sql` |
 
-## K. Testes como especificação (4701 testes em 578 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4708 testes em 580 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3297,7 +3299,7 @@ _nenhum item encontrado_
 | `supabase/functions/send-notification/recipients.test.ts` | 6 | normaliza o formato do trigger e descarta o que não tem canal ou destino · entrada que não é array devolve lista vazia, sem lançar · une pedido + configuração preservando os dois · mesmo destino no pedido e na configuração sai uma vez só … |
 | `supabase/functions/send-notification/sms-dispatch.test.ts` | 6 | buildSmsBody junta titulo, mensagem e pedido sem partes vazias · sem provedor configurado devolve erro explicito e nao envia · dispatchSms repassa o texto montado e a referencia do pedido · dispatchSms propaga a falha do provedor com o texto que tentou … |
 | `supabase/functions/sms-callback/convert.test.ts` | 6 | DLR entregue do Comtele vira status delivered · DLR entregue do Zenvia (codigo 400) vira status delivered · falha leva codigo de erro em vez de status vazio · status desconhecido e ignorado: webhook responde 2xx e o provedor nao reenvia … |
-| … +278 linhas — lista completa em `context.json` | | |
+| … +280 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3834,4 +3836,4 @@ _nenhum item encontrado_
 | * Zapp Web V2 (regra de negocio do dono, 14/12/2026): mensagem para a equipe da | `supabase/functions/_shared/phone.ts` |
 | 1) o servidor emite o challenge (o cliente anonimo nao pode gravar em | `supabase/functions/_shared/schemas.ts` |
 | validação (ou derrubava a função em 500, quando `req.json()` falhava). O | `supabase/functions/_shared/schemas.ts` |
-| … +313 linhas — lista completa em `context.json` | |
+| … +315 linhas — lista completa em `context.json` | |

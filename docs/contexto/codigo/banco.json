@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 372,
+ "migrations": 373,
  "seeds": [],
  "avisos": [
   "26 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -5695,7 +5695,8 @@
    "criada_em": "20261122130100_geo_foundation.sql",
    "usada_no_front": 2,
    "usada_em_edges": [
-    "geo-gateway"
+    "geo-gateway",
+    "health"
    ],
    "triggers": [
     "trg_geo_settings_audit",
@@ -10960,12 +10961,6 @@
      "nome": "Admins can insert role permissions",
      "comando": "insert",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Admins can manage role_permissions",
-     "comando": "all",
-     "para": "public",
      "tipo": "permissive"
     },
     {

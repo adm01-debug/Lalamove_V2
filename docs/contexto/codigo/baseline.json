@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "c338a4014273ea65da6ed1c28d7699d60b9640ce",
+  "commit": "cbfd8332adcfce280563da9cbebc6ba80fe3c26b",
   "branch": "main",
-  "data_commit": "2026-12-27T11:42:23-03:00",
+  "data_commit": "2026-12-27T12:01:05-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "cbfd833",
+    "data": "2026-12-27",
+    "assunto": "fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)"
+   },
+   {
+    "sha": "9cd86df",
+    "data": "2026-12-27",
+    "assunto": "security(rls): exige aal2 na escrita de role_permissions e testa o RBAC (#1798)"
+   },
+   {
+    "sha": "dab7eee",
+    "data": "2026-12-27",
+    "assunto": "security(llm-wh): repassa webhook sem service_role e sem IP do chamador (#1795)"
+   },
+   {
+    "sha": "4fac1cb",
+    "data": "2026-12-27",
+    "assunto": "feat(health): endereco publico de disponibilidade para monitor externo (#1805)"
+   },
    {
     "sha": "c338a40",
     "data": "2026-12-27",
@@ -111,29 +131,9 @@
     "sha": "d2ef9e0",
     "data": "2026-12-26",
     "assunto": "chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)"
-   },
-   {
-    "sha": "0085983",
-    "data": "2026-12-26",
-    "assunto": "docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)"
-   },
-   {
-    "sha": "8a0d9c5",
-    "data": "2026-12-26",
-    "assunto": "feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)"
-   },
-   {
-    "sha": "a195e5d",
-    "data": "2026-12-26",
-    "assunto": "security(notification): exige papel operator+ para disparar notificacao (#1775)"
-   },
-   {
-    "sha": "3ccb790",
-    "data": "2026-12-26",
-    "assunto": "ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)"
    }
   ],
-  "arquivos_mudados_7d": 510,
+  "arquivos_mudados_7d": 520,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,15 +141,15 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 188
+    "mudancas": 187
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 158
+    "mudancas": 155
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 151
+    "mudancas": 150
    },
    {
     "pasta": "src/components/orders",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 140
+    "mudancas": 137
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -222,7 +222,7 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/components/layout/AppLayout.tsx",
+    "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
     "mudancas": 12
    },
    {
@@ -242,15 +242,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
+    "arquivo": "src/components/layout/AppLayout.tsx",
     "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 10
    },
    {
@@ -264,6 +260,10 @@
    {
     "arquivo": "supabase/functions/lalamove-webhook/index.ts",
     "mudancas": 10
+   },
+   {
+    "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/layout/MobileSidebar.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2417,
-  "arquivos_codigo": 1659,
-  "linhas_codigo": 242865,
+  "arquivos_total": 2423,
+  "arquivos_codigo": 1664,
+  "linhas_codigo": 243081,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -324,11 +324,11 @@
   "modulos": 56,
   "componentes": 348,
   "hooks": 158,
-  "edge_functions": 36,
+  "edge_functions": 37,
   "tabelas": 106,
-  "migrations": 372,
+  "migrations": 373,
   "cron_jobs": 39,
-  "testes": 689,
+  "testes": 691,
   "workflows": 12,
   "scripts": 136,
   "docs_md": 192
@@ -500,7 +500,7 @@
   },
   "scripts/ci": {
    "arquivos": 92,
-   "linhas": 15587
+   "linhas": 15589
   },
   "scripts/contratos": {
    "arquivos": 2,
@@ -615,8 +615,8 @@
    "linhas": 816
   },
   "supabase/functions": {
-   "arquivos": 378,
-   "linhas": 63048
+   "arquivos": 383,
+   "linhas": 63262
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -824,6 +824,7 @@
    "evaluate-driver",
    "eventos-despachante",
    "eventos-inbox",
+   "health",
    "lalamove-webhook",
    "llm-wh",
    "login-guard",

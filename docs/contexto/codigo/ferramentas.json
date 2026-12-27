@@ -3,8 +3,8 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1499)",
-   "SQL (407)",
+   "TypeScript (1504)",
+   "SQL (408)",
    "Markdown (192)",
    "JavaScript (162)",
    "JSON (59)",
@@ -1375,6 +1375,10 @@
     "arquivos": 1
    },
    {
+    "host": "supabase.local",
+    "arquivos": 1
+   },
+   {
     "host": "tinyurl.com",
     "arquivos": 1
    },
@@ -1448,6 +1452,7 @@
    "evaluate-driver",
    "eventos-despachante",
    "eventos-inbox",
+   "health",
    "lalamove-webhook",
    "llm-wh",
    "login-guard",

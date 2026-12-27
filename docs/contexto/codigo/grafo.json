@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 986,
- "arestas": 3576,
+ "nos": 989,
+ "arestas": 3581,
  "hubs": [
   {
    "arquivo": "src/lib/icones-lucide.tsx",
@@ -49,11 +49,11 @@
    "importado_por": 48
   },
   {
-   "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 44
+   "arquivo": "supabase/functions/_shared/contract.ts",
+   "importado_por": 45
   },
   {
-   "arquivo": "supabase/functions/_shared/contract.ts",
+   "arquivo": "src/components/ui/select.tsx",
    "importado_por": 44
   },
   {
@@ -65,11 +65,11 @@
    "importado_por": 37
   },
   {
-   "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 35
+   "arquivo": "supabase/functions/_shared/cors.ts",
+   "importado_por": 37
   },
   {
-   "arquivo": "supabase/functions/_shared/cors.ts",
+   "arquivo": "src/components/ui/skeleton.tsx",
    "importado_por": 35
   },
   {

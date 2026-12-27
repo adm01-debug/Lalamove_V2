@@ -2,13 +2,14 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "pasta": "supabase/functions",
- "total": 36,
+ "total": 37,
  "verify_jwt_false": [
   "check-driver-alerts",
   "escalate-alerts",
   "evaluate-driver",
   "eventos-despachante",
   "eventos-inbox",
+  "health",
   "lalamove-webhook",
   "llm-wh",
   "login-guard",
@@ -707,6 +708,40 @@
    "testes": 2
   },
   {
+   "nome": "health",
+   "servico": null,
+   "entrada": "supabase/functions/health/index.ts",
+   "arquivos": 2,
+   "linhas": 66,
+   "verify_jwt": false,
+   "metodos": [
+    "GET",
+    "HEAD",
+    "OPTIONS"
+   ],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [
+    "geo_settings"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 2
+  },
+  {
    "nome": "job-worker",
    "servico": "Fila de jobs",
    "entrada": "supabase/functions/job-worker/index.ts",
@@ -1084,18 +1119,17 @@
    "nome": "llm-wh",
    "servico": "Dados externos",
    "entrada": "supabase/functions/llm-wh/index.ts",
-   "arquivos": 1,
-   "linhas": 108,
+   "arquivos": 2,
+   "linhas": 109,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
    "assina_hmac": false,
-   "usa_service_role": true,
+   "usa_service_role": false,
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -1117,7 +1151,7 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "login-guard",
@@ -1204,7 +1238,7 @@
    "servico": null,
    "entrada": "supabase/functions/mfa-session-log/index.ts",
    "arquivos": 2,
-   "linhas": 131,
+   "linhas": 134,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1225,6 +1259,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "contract.ts",
+    "cors.ts",
     "describe.ts",
     "schemas.ts",
     "telemetry.ts"
@@ -1705,7 +1740,7 @@
    "servico": null,
    "entrada": "supabase/functions/telemetry-csp-report/index.ts",
    "arquivos": 2,
-   "linhas": 185,
+   "linhas": 188,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1721,6 +1756,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "contract.ts",
+    "cors.ts",
     "schemas.ts"
    ],
    "chamada_pelo_front": [],

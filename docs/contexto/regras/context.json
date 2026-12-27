@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c338a4014273ea65da6ed1c28d7699d60b9640ce",
+  "sha": "cbfd8332adcfce280563da9cbebc6ba80fe3c26b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-27 15:34 UTC",
-  "files_total": 2385,
-  "code_files": 2068,
-  "code_lines": 290044
+  "generated_at": "2026-12-27 16:20 UTC",
+  "files_total": 2391,
+  "code_files": 2074,
+  "code_lines": 290840
  },
  "version": "1.3.2",
- "facts_hash": "89540b57dc213456",
+ "facts_hash": "2728d307a74275c4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -231,9 +231,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 967,
+   ".ts": 972,
    ".tsx": 531,
-   ".sql": 407,
+   ".sql": 408,
    ".mjs": 153,
    ".js": 8,
    ".py": 8,
@@ -249,6 +249,7 @@
     "login-guard",
     "telemetry-csp-report",
     "web-vitals",
+    "health",
     "sms-callback",
     "zapp-callback",
     "check-driver-alerts",
@@ -1850,49 +1851,35 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "name",
-      "type": "TEXT NOT NULL UNIQUE",
+      "type": "text NOT NULL UNIQUE",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
-     },
-     {
-      "name": "description",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "module",
-      "type": "TEXT NOT NULL",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "action",
-      "type": "TEXT NOT NULL",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql",
+    "src": "supabase/tests/00_stubs.sql",
     "comment": "Permissoes granulares do sistema por modulo e acao.",
     "origin": "migration"
    },
@@ -1900,37 +1887,30 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "role",
-      "type": "app_role NOT NULL",
+      "type": "public.app_role NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      },
      {
       "name": "permission_id",
-      "type": "UUID REFERENCES public.permissions(id) ON DELETE CASCADE",
+      "type": "uuid REFERENCES public.permissions(id) ON DELETE CASCADE",
       "fk": "permissions.id ON DELETE CASCADE",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/00_stubs.sql"
      }
     ],
     "constraints": [
      "UNIQUE (role, permission_id)"
     ],
-    "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql",
+    "src": "supabase/tests/00_stubs.sql",
     "comment": "Associacao entre roles e permissoes (RBAC).",
     "origin": "migration"
    },
@@ -9521,16 +9501,6 @@
     "src": "supabase/migrations/20251226000001_create_system_logs.sql"
    },
    {
-    "name": "Admins can manage role_permissions",
-    "table": "role_permissions",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
-   },
-   {
     "name": "Admins can view rate limit logs",
     "table": "rate_limit_logs",
     "cmd": "SELECT",
@@ -9873,36 +9843,6 @@
    {
     "name": "Admins can delete risk rules",
     "table": "risk_rules",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql"
-   },
-   {
-    "name": "Admins can insert role permissions",
-    "table": "role_permissions",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.has_role(auth.uid(), 'admin')",
-    "src": "supabase/migrations/20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql"
-   },
-   {
-    "name": "Admins can update role permissions",
-    "table": "role_permissions",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql"
-   },
-   {
-    "name": "Admins can delete role permissions",
-    "table": "role_permissions",
     "cmd": "DELETE",
     "roles": "authenticated",
     "mode": "permissive",
@@ -10691,26 +10631,6 @@
     "src": "supabase/migrations/20260712202736_e47b9fdb-67a5-4f5e-8c99-9c52cc0aa6b7.sql"
    },
    {
-    "name": "Authorized roles can view permissions",
-    "table": "permissions",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
-    "check": "",
-    "src": "supabase/migrations/20260712202918_b13ea951-2767-4823-ba17-2e40e9ddb2df.sql"
-   },
-   {
-    "name": "Authorized roles can view role_permissions",
-    "table": "role_permissions",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
-    "check": "",
-    "src": "supabase/migrations/20260712202918_b13ea951-2767-4823-ba17-2e40e9ddb2df.sql"
-   },
-   {
     "name": "Feature flags are viewable by authenticated users",
     "table": "feature_flags",
     "cmd": "SELECT",
@@ -10889,16 +10809,6 @@
     "using": "public.has_role(auth.uid(), 'admin')",
     "check": "public.has_role(auth.uid(), 'admin')",
     "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
-   },
-   {
-    "name": "Service role full access user_roles",
-    "table": "user_roles",
-    "cmd": "ALL",
-    "roles": "service_role",
-    "mode": "permissive",
-    "using": "true",
-    "check": "true",
-    "src": "supabase/migrations/20260828000003_comprehensive_rls_fix.sql"
    },
    {
     "name": "System can insert telemetry",
@@ -11141,16 +11051,6 @@
     "src": "supabase/migrations/20261126190000_audit_log_policies_restritas.sql"
    },
    {
-    "name": "Users can view own roles",
-    "table": "user_roles",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id or public.has_role(auth.uid(), 'admin'::public.app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261128140000_harden_user_roles_rls.sql"
-   },
-   {
     "name": "Managers and admins view jobs",
     "table": "job_queue",
     "cmd": "SELECT",
@@ -11291,36 +11191,6 @@
     "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
    },
    {
-    "name": "MFA admins can insert roles",
-    "table": "user_roles",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.has_role(auth.uid(), 'admin') and public.current_aal2()",
-    "src": "supabase/migrations/20261226093000_policies_mortas_e_leitura_com_mfa.sql"
-   },
-   {
-    "name": "MFA admins can update roles",
-    "table": "user_roles",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') and public.current_aal2()",
-    "check": "public.has_role(auth.uid(), 'admin') and public.current_aal2()",
-    "src": "supabase/migrations/20261226093000_policies_mortas_e_leitura_com_mfa.sql"
-   },
-   {
-    "name": "MFA admins can delete roles",
-    "table": "user_roles",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') and public.current_aal2()",
-    "check": "",
-    "src": "supabase/migrations/20261226093000_policies_mortas_e_leitura_com_mfa.sql"
-   },
-   {
     "name": "Admins e managers leem cache refresh log",
     "table": "cache_refresh_log",
     "cmd": "SELECT",
@@ -11449,36 +11319,6 @@
     "using": "public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
     "check": "",
     "src": "supabase/migrations/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql"
-   },
-   {
-    "name": "Admins can insert permissions",
-    "table": "permissions",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "src": "supabase/migrations/20270110003000_mfa_em_permissions_e_mensageria.sql"
-   },
-   {
-    "name": "Admins can update permissions",
-    "table": "permissions",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "src": "supabase/migrations/20270110003000_mfa_em_permissions_e_mensageria.sql"
-   },
-   {
-    "name": "Admins can delete permissions",
-    "table": "permissions",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "check": "",
-    "src": "supabase/migrations/20270110003000_mfa_em_permissions_e_mensageria.sql"
    },
    {
     "name": "admin edita configuracao de mensageria",
@@ -12141,6 +11981,26 @@
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
+    "name": "Authorized roles can view permissions",
+    "table": "permissions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Authorized roles can view role_permissions",
+    "table": "role_permissions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
     "name": "Service role full access drivers",
     "table": "drivers",
     "cmd": "ALL",
@@ -12238,6 +12098,116 @@
     "mode": "permissive",
     "using": "true",
     "check": "true",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Service role full access user_roles",
+    "table": "user_roles",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Users can view own roles",
+    "table": "user_roles",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "auth.uid() = user_id or public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "MFA admins can insert roles",
+    "table": "user_roles",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role(auth.uid(), 'admin') and public.current_aal2()",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "MFA admins can update roles",
+    "table": "user_roles",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') and public.current_aal2()",
+    "check": "public.has_role(auth.uid(), 'admin') and public.current_aal2()",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "MFA admins can delete roles",
+    "table": "user_roles",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') and public.current_aal2()",
+    "check": "",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Admins can insert role permissions",
+    "table": "role_permissions",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Admins can update role permissions",
+    "table": "role_permissions",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
+    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Admins can delete role permissions",
+    "table": "role_permissions",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
+    "check": "",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Admins can insert permissions",
+    "table": "permissions",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Admins can update permissions",
+    "table": "permissions",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
+    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Admins can delete permissions",
+    "table": "permissions",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
+    "check": "",
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
@@ -13378,7 +13348,7 @@
     "args": "",
     "returns": "BOOLEAN",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260516112923_4931320e-6f67-4667-8eae-490bb7d9564c.sql",
+    "src": "supabase/tests/05_policies_rls.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN RETURN (SELECT auth.jwt() ->> 'aal' = 'aal2'); END;",
@@ -14073,8 +14043,8 @@
    "current_aal2": {
     "args": "",
     "returns": "boolean",
-    "lang": "",
-    "src": "supabase/migrations/20270104000200_recupera_rpcs_aplicadas_sem_migration.sql",
+    "lang": "sql",
+    "src": "supabase/tests/05_policies_rls.sql",
     "security_definer": false,
     "search_path": false,
     "body": "select coalesce((auth.jwt() ->> 'aal') = 'aal2', false);",
@@ -16609,6 +16579,17 @@
     "security_definer": false,
     "search_path": false,
     "body": "SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid",
+    "raises": [],
+    "tables": []
+   },
+   "jwt": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/00_stubs.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(NULLIF(current_setting('request.jwt.claims', true), ''), '{}')::jsonb",
     "raises": [],
     "tables": []
    },
@@ -20104,6 +20085,7 @@
    "supabase/migrations/20261224230000_enfileirar_job_reconcilia_agenda_e_metadata.sql",
    "supabase/migrations/20261226093000_policies_mortas_e_leitura_com_mfa.sql",
    "supabase/migrations/20261226153100_alert_configurations_mensageria_operacional.sql",
+   "supabase/migrations/20261226161601_role_permissions_escrita_exige_aal2.sql",
    "supabase/migrations/20261226161602_fecha_rls_system_logs.sql",
    "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql",
    "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql",
@@ -29658,6 +29640,28 @@
     "idempotency": false
    },
    {
+    "name": "health",
+    "file": "supabase/functions/health/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "geo_settings"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "============================================================================ health — endereco publico de \"estou vivo\" para monitor externo (GET/HEAD). Responde 200 se a edge consegue consultar o banco e 503 se nao. Publica (`verify_jwt = false`), entao a resposta nao leva versao, dado nem o erro in …",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "job-worker",
     "file": "supabase/functions/job-worker/index.ts",
     "methods": [
@@ -29906,7 +29910,6 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [],
     "env": [
-     "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
     "external": [],
@@ -32328,7 +32331,7 @@
   {
    "module": "scripts",
    "files": 197,
-   "lines": 40439,
+   "lines": 40441,
    "tables": [
     "...",
     "a",
@@ -33639,8 +33642,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 378,
-   "lines": 63048,
+   "files": 383,
+   "lines": 63262,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -33851,8 +33854,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 372,
-   "lines": 29126,
+   "files": 373,
+   "lines": 29188,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -33961,7 +33964,7 @@
   {
    "module": "supabase/tests",
    "files": 16,
-   "lines": 4455,
+   "lines": 4973,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34404,7 +34407,8 @@
     ],
     "select": [
      "src/hooks/useMapProviderPolicy.ts",
-     "supabase/functions/geo-gateway/index.ts"
+     "supabase/functions/geo-gateway/index.ts",
+     "supabase/functions/health/index.ts"
     ]
    },
    "geo_usage_month": {
@@ -36225,13 +36229,13 @@
     "supabase/functions/external-db-bridge/index.ts",
     "supabase/functions/geo-admin/index.ts",
     "supabase/functions/geo-gateway/index.ts",
+    "supabase/functions/health/index.ts",
     "supabase/functions/job-worker/index.ts",
     "supabase/functions/lalamove-api/index.ts",
     "supabase/functions/lalamove-gateway/index.ts",
     "supabase/functions/lalamove-token-refresh/index.ts",
     "supabase/functions/lalamove-uapi/index.ts",
     "supabase/functions/lalamove-webhook/index.ts",
-    "supabase/functions/llm-wh/index.ts",
     "supabase/functions/login-guard/index.ts",
     "supabase/functions/mfa-session-log/index.ts",
     "supabase/functions/new-device-alert/index.ts",
@@ -36270,6 +36274,7 @@
     "supabase/functions/external-db-bridge/index.ts",
     "supabase/functions/geo-admin/index.ts",
     "supabase/functions/geo-gateway/index.ts",
+    "supabase/functions/health/index.ts",
     "supabase/functions/job-worker/index.ts",
     "supabase/functions/lalamove-api/index.ts",
     "supabase/functions/lalamove-gateway/index.ts",
@@ -37428,6 +37433,14 @@
    {
     "table": "job_queue",
     "column": "updated_at"
+   },
+   {
+    "table": "permissions",
+    "column": "created_at"
+   },
+   {
+    "table": "permissions",
+    "column": "description"
    },
    {
     "table": "driver_locations",
@@ -43082,6 +43095,10 @@
     "text": "* Etapa 38: validação de endereço. Opcional — o gateway devolve 501 quando ausente,"
    },
    {
+    "file": "supabase/functions/health/index.ts",
+    "text": "interno (que so vai para o log), e o banco e consultado no maximo uma vez a"
+   },
+   {
     "file": "supabase/functions/job-worker/finalizacao.ts",
     "text": "Resultado recusado pelo jsonb nao pode deixar o job preso em PROCESSING."
    },
@@ -43428,6 +43445,10 @@
    {
     "file": "supabase/functions/lalamove-webhook/signatureAggregate.ts",
     "text": "crescer sem limite (o problema de custo que esta etapa resolve)."
+   },
+   {
+    "file": "supabase/functions/llm-wh/forward.ts",
+    "text": "O webhook usa o primeiro endereco como chave de rate limit, entao so segue o"
    },
    {
     "file": "supabase/functions/llm-wh/index.ts",
@@ -44617,11 +44638,6 @@
     "rule": "obrigatório"
    },
    {
-    "table": "permissions",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
     "table": "role_permissions",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -44635,11 +44651,6 @@
     "table": "role_permissions",
     "column": "permission_id",
     "rule": "FK → permissions.id ON DELETE CASCADE"
-   },
-   {
-    "table": "role_permissions",
-    "column": "created_at",
-    "rule": "default now()"
    },
    {
     "table": "role_permissions",
@@ -49192,6 +49203,16 @@
     "file": "supabase/functions/geo-gateway/providers/mapbox.ts",
     "name": "BASE",
     "value": "\"https://api.mapbox.com\""
+   },
+   {
+    "file": "supabase/functions/health/index.ts",
+    "name": "PRAZO_CONSULTA_MS",
+    "value": "3"
+   },
+   {
+    "file": "supabase/functions/health/probe.ts",
+    "name": "CACHE_TTL_MS",
+    "value": "10"
    },
    {
     "file": "supabase/functions/job-worker/index.ts",
@@ -53768,6 +53789,12 @@
     "field": "status",
     "value": "OK",
     "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/health/index.ts",
+    "field": "status",
+    "value": "ok",
+    "kind": "escreve"
    },
    {
     "file": "supabase/functions/job-worker/index.ts",
@@ -71916,6 +71943,14 @@
     "name": "valor sem prefixo conhecido nao passa"
    },
    {
+    "file": "supabase/functions/health/probe.test.ts",
+    "name": "health: requisicoes dentro do TTL fazem uma unica consulta"
+   },
+   {
+    "file": "supabase/functions/health/probe.test.ts",
+    "name": "health: consulta que falha ou estoura vira false e tambem fica em cache"
+   },
+   {
     "file": "supabase/functions/job-worker/alert-types.test.ts",
     "name": "job-worker: todo valor de alert_type das migrations passa pelo filtro do canal"
    },
@@ -73674,6 +73709,26 @@
    {
     "file": "supabase/functions/lalamove-webhook/fixtures/contract.test.ts",
     "name": "unknown-status: o mapa de status recusa e o handler deve ignorar"
+   },
+   {
+    "file": "supabase/functions/llm-wh/forward.test.ts",
+    "name": "repasse nao leva credencial, nem a do chamador"
+   },
+   {
+    "file": "supabase/functions/llm-wh/forward.test.ts",
+    "name": "IP escrito pelo chamador nao vira chave de rate limit"
+   },
+   {
+    "file": "supabase/functions/llm-wh/forward.test.ts",
+    "name": "sem cf-connecting-ip vale o ultimo salto, anexado pela borda"
+   },
+   {
+    "file": "supabase/functions/llm-wh/forward.test.ts",
+    "name": "assinatura e tipo do corpo seguem intactos"
+   },
+   {
+    "file": "supabase/functions/llm-wh/forward.test.ts",
+    "name": "o caminho enviado e um que o lalamove-webhook aceita"
    },
    {
     "file": "supabase/functions/login-guard/index.test.ts",
@@ -75838,16 +75893,6 @@
     "src": "supabase/migrations/20251226000001_create_system_logs.sql"
    },
    {
-    "name": "Admins can manage role_permissions",
-    "table": "role_permissions",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
-   },
-   {
     "name": "Admins can view rate limit logs",
     "table": "rate_limit_logs",
     "cmd": "SELECT",
@@ -76190,36 +76235,6 @@
    {
     "name": "Admins can delete risk rules",
     "table": "risk_rules",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql"
-   },
-   {
-    "name": "Admins can insert role permissions",
-    "table": "role_permissions",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.has_role(auth.uid(), 'admin')",
-    "src": "supabase/migrations/20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql"
-   },
-   {
-    "name": "Admins can update role permissions",
-    "table": "role_permissions",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql"
-   },
-   {
-    "name": "Admins can delete role permissions",
-    "table": "role_permissions",
     "cmd": "DELETE",
     "roles": "authenticated",
     "mode": "permissive",
@@ -77008,26 +77023,6 @@
     "src": "supabase/migrations/20260712202736_e47b9fdb-67a5-4f5e-8c99-9c52cc0aa6b7.sql"
    },
    {
-    "name": "Authorized roles can view permissions",
-    "table": "permissions",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
-    "check": "",
-    "src": "supabase/migrations/20260712202918_b13ea951-2767-4823-ba17-2e40e9ddb2df.sql"
-   },
-   {
-    "name": "Authorized roles can view role_permissions",
-    "table": "role_permissions",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
-    "check": "",
-    "src": "supabase/migrations/20260712202918_b13ea951-2767-4823-ba17-2e40e9ddb2df.sql"
-   },
-   {
     "name": "Feature flags are viewable by authenticated users",
     "table": "feature_flags",
     "cmd": "SELECT",
@@ -77206,16 +77201,6 @@
     "using": "public.has_role(auth.uid(), 'admin')",
     "check": "public.has_role(auth.uid(), 'admin')",
     "src": "supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql"
-   },
-   {
-    "name": "Service role full access user_roles",
-    "table": "user_roles",
-    "cmd": "ALL",
-    "roles": "service_role",
-    "mode": "permissive",
-    "using": "true",
-    "check": "true",
-    "src": "supabase/migrations/20260828000003_comprehensive_rls_fix.sql"
    },
    {
     "name": "System can insert telemetry",
@@ -77458,16 +77443,6 @@
     "src": "supabase/migrations/20261126190000_audit_log_policies_restritas.sql"
    },
    {
-    "name": "Users can view own roles",
-    "table": "user_roles",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id or public.has_role(auth.uid(), 'admin'::public.app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261128140000_harden_user_roles_rls.sql"
-   },
-   {
     "name": "Managers and admins view jobs",
     "table": "job_queue",
     "cmd": "SELECT",
@@ -77608,36 +77583,6 @@
     "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
    },
    {
-    "name": "MFA admins can insert roles",
-    "table": "user_roles",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.has_role(auth.uid(), 'admin') and public.current_aal2()",
-    "src": "supabase/migrations/20261226093000_policies_mortas_e_leitura_com_mfa.sql"
-   },
-   {
-    "name": "MFA admins can update roles",
-    "table": "user_roles",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') and public.current_aal2()",
-    "check": "public.has_role(auth.uid(), 'admin') and public.current_aal2()",
-    "src": "supabase/migrations/20261226093000_policies_mortas_e_leitura_com_mfa.sql"
-   },
-   {
-    "name": "MFA admins can delete roles",
-    "table": "user_roles",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') and public.current_aal2()",
-    "check": "",
-    "src": "supabase/migrations/20261226093000_policies_mortas_e_leitura_com_mfa.sql"
-   },
-   {
     "name": "Admins e managers leem cache refresh log",
     "table": "cache_refresh_log",
     "cmd": "SELECT",
@@ -77766,36 +77711,6 @@
     "using": "public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
     "check": "",
     "src": "supabase/migrations/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql"
-   },
-   {
-    "name": "Admins can insert permissions",
-    "table": "permissions",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "src": "supabase/migrations/20270110003000_mfa_em_permissions_e_mensageria.sql"
-   },
-   {
-    "name": "Admins can update permissions",
-    "table": "permissions",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "src": "supabase/migrations/20270110003000_mfa_em_permissions_e_mensageria.sql"
-   },
-   {
-    "name": "Admins can delete permissions",
-    "table": "permissions",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "check": "",
-    "src": "supabase/migrations/20270110003000_mfa_em_permissions_e_mensageria.sql"
    },
    {
     "name": "admin edita configuracao de mensageria",
@@ -78458,6 +78373,26 @@
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
+    "name": "Authorized roles can view permissions",
+    "table": "permissions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Authorized roles can view role_permissions",
+    "table": "role_permissions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
     "name": "Service role full access drivers",
     "table": "drivers",
     "cmd": "ALL",
@@ -78555,6 +78490,116 @@
     "mode": "permissive",
     "using": "true",
     "check": "true",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Service role full access user_roles",
+    "table": "user_roles",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Users can view own roles",
+    "table": "user_roles",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "auth.uid() = user_id or public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "MFA admins can insert roles",
+    "table": "user_roles",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role(auth.uid(), 'admin') and public.current_aal2()",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "MFA admins can update roles",
+    "table": "user_roles",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') and public.current_aal2()",
+    "check": "public.has_role(auth.uid(), 'admin') and public.current_aal2()",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "MFA admins can delete roles",
+    "table": "user_roles",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') and public.current_aal2()",
+    "check": "",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Admins can insert role permissions",
+    "table": "role_permissions",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Admins can update role permissions",
+    "table": "role_permissions",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
+    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Admins can delete role permissions",
+    "table": "role_permissions",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
+    "check": "",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Admins can insert permissions",
+    "table": "permissions",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Admins can update permissions",
+    "table": "permissions",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
+    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
+    "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "Admins can delete permissions",
+    "table": "permissions",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
+    "check": "",
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
@@ -79695,7 +79740,7 @@
     "args": "",
     "returns": "BOOLEAN",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260516112923_4931320e-6f67-4667-8eae-490bb7d9564c.sql",
+    "src": "supabase/tests/05_policies_rls.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN RETURN (SELECT auth.jwt() ->> 'aal' = 'aal2'); END;",
@@ -80390,8 +80435,8 @@
    "current_aal2": {
     "args": "",
     "returns": "boolean",
-    "lang": "",
-    "src": "supabase/migrations/20270104000200_recupera_rpcs_aplicadas_sem_migration.sql",
+    "lang": "sql",
+    "src": "supabase/tests/05_policies_rls.sql",
     "security_definer": false,
     "search_path": false,
     "body": "select coalesce((auth.jwt() ->> 'aal') = 'aal2', false);",
@@ -82929,6 +82974,17 @@
     "raises": [],
     "tables": []
    },
+   "jwt": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/00_stubs.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(NULLIF(current_setting('request.jwt.claims', true), ''), '{}')::jsonb",
+    "raises": [],
+    "tables": []
+   },
    "add_job": {
     "args": "p_job_type text, p_payload jsonb, p_priority integer DEFAULT 0, p_max_attempts integer DEFAULT 3, p_idempotency_key text DEFAULT NULL, p_metadata jsonb DEFAULT '{}'",
     "returns": "uuid",
@@ -83883,6 +83939,10 @@
    {
     "file": "supabase/functions/external-companies/index.ts",
     "limit": "3"
+   },
+   {
+    "file": "supabase/functions/health/index.ts",
+    "limit": "1"
    },
    {
     "file": "supabase/functions/job-worker/index.ts",
@@ -84889,7 +84949,8 @@
       "escreve:src/hooks/useSystemHealthExpanded.ts",
       "escreve:supabase/functions/check-external-api/classify.ts",
       "escreve:supabase/functions/check-external-api/espelhos.ts",
-      "escreve:supabase/functions/check-external-api/index.ts"
+      "escreve:supabase/functions/check-external-api/index.ts",
+      "escreve:supabase/functions/health/index.ts"
      ],
      "unknown": [
       "compara:src/pages/MapsSettingsPage.tsx",
@@ -85415,7 +85476,7 @@
    [
     "role_permissions",
     "role",
-    "app_role NOT NULL"
+    "public.app_role NOT NULL"
    ],
    [
     "notification_messages",
@@ -86559,20 +86620,16 @@
    "role_permissions": {
     "rls": "enabled",
     "SELECT": [
-     "public: public.has_role(auth.uid(), 'admin')",
      "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')"
     ],
     "INSERT": [
-     "public: public.has_role(auth.uid(), 'admin')",
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()"
     ],
     "UPDATE": [
-     "public: public.has_role(auth.uid(), 'admin')",
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()"
     ],
     "DELETE": [
-     "public: public.has_role(auth.uid(), 'admin')",
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()"
     ]
    },
    "runtime_error_logs": {
@@ -87088,6 +87145,8 @@
    "supabase/functions/geo-gateway/metering.ts",
    "supabase/functions/geo-gateway/rate-limit.test.ts",
    "supabase/functions/geo-gateway/rate-limit.ts",
+   "supabase/functions/health/index.ts",
+   "supabase/functions/health/probe.test.ts",
    "supabase/functions/job-worker/index.ts",
    "supabase/functions/lalamove-api/fetch-timeout.test.ts",
    "supabase/functions/lalamove-api/geocode-fallback.test.ts",
@@ -87099,7 +87158,6 @@
    "supabase/functions/lalamove-uapi/index.ts",
    "supabase/functions/lalamove-webhook/index.ts",
    "supabase/functions/lalamove-webhook/signatureAggregate.ts",
-   "supabase/functions/llm-wh/index.ts",
    "supabase/functions/login-guard/index.test.ts",
    "supabase/functions/login-guard/index.ts",
    "supabase/functions/mfa-session-log/index.ts",
@@ -87499,6 +87557,7 @@
    "login-guard",
    "telemetry-csp-report",
    "web-vitals",
+   "health",
    "sms-callback",
    "zapp-callback",
    "check-driver-alerts",
@@ -95190,12 +95249,8 @@
     "updated_at"
    ],
    "user_roles": [],
-   "permissions": [
-    "created_at"
-   ],
-   "role_permissions": [
-    "created_at"
-   ],
+   "permissions": [],
+   "role_permissions": [],
    "rate_limit_logs": [
     "created_at"
    ],
@@ -96501,6 +96556,16 @@
    {
     "kind": "coluna",
     "msg": "coluna `updated_at` usada no código não existe no schema de `job_queue`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `created_at` usada no código não existe no schema de `permissions`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `description` usada no código não existe no schema de `permissions`",
     "where": []
    },
    {
@@ -98702,7 +98767,7 @@
   },
   "scripts/ci/check-edge-contracts.mjs": {
    "path": "scripts/ci/check-edge-contracts.mjs",
-   "lines": 166,
+   "lines": 168,
    "exports": [
     "const SEM_CONTRATO_POR_DESENHO",
     "function nomesNoRegistro",
@@ -131112,6 +131177,70 @@
    ],
    "doc": "Guarda do token de mapa entregue ao navegador. O `MAPBOX_ACCESS_TOKEN` vai para o bundle e para o `localStorage` do operador; por isso ele tem de ser o token PUBLICAVEL (`pk.`). Um token secreto (`sk.`) configurado nesse nome de secret vazaria para qualquer visitante do painel — e, com ele, a cota e …"
   },
+  "supabase/functions/health/index.ts": {
+   "path": "supabase/functions/health/index.ts",
+   "lines": 45,
+   "tables": [
+    {
+     "table": "geo_settings",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "geo_settings": [
+     "function"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "PRAZO_CONSULTA_MS",
+     "value": "3"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "ok",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "interno (que so vai para o log), e o banco e consultado no maximo uma vez a"
+   ],
+   "doc": "============================================================================ health — endereco publico de \"estou vivo\" para monitor externo (GET/HEAD). Responde 200 se a edge consegue consultar o banco e 503 se nao. Publica (`verify_jwt = false`), entao a resposta nao leva versao, dado nem o erro in …",
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/health/probe.test.ts": {
+   "path": "supabase/functions/health/probe.test.ts",
+   "lines": 94,
+   "is_test": true,
+   "tests": [
+    "health: requisicoes dentro do TTL fazem uma unica consulta",
+    "health: consulta que falha ou estoura vira false e tambem fica em cache"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/health/probe.ts": {
+   "path": "supabase/functions/health/probe.ts",
+   "lines": 21,
+   "exports": [
+    "const CACHE_TTL_MS",
+    "function criarSonda"
+   ],
+   "params": [
+    {
+     "name": "CACHE_TTL_MS",
+     "value": "10"
+    }
+   ]
+  },
   "supabase/functions/job-worker/alert-types.test.ts": {
    "path": "supabase/functions/job-worker/alert-types.test.ts",
    "lines": 38,
@@ -134566,18 +134695,39 @@
     "unknown-status: o mapa de status recusa e o handler deve ignorar"
    ]
   },
+  "supabase/functions/llm-wh/forward.test.ts": {
+   "path": "supabase/functions/llm-wh/forward.test.ts",
+   "lines": 47,
+   "is_test": true,
+   "tests": [
+    "repasse nao leva credencial, nem a do chamador",
+    "IP escrito pelo chamador nao vira chave de rate limit",
+    "sem cf-connecting-ip vale o ultimo salto, anexado pela borda",
+    "assinatura e tipo do corpo seguem intactos",
+    "o caminho enviado e um que o lalamove-webhook aceita"
+   ]
+  },
+  "supabase/functions/llm-wh/forward.ts": {
+   "path": "supabase/functions/llm-wh/forward.ts",
+   "lines": 22,
+   "exports": [
+    "function cabecalhosDeRepasse"
+   ],
+   "rule_comments": [
+    "O webhook usa o primeiro endereco como chave de rate limit, entao so segue o"
+   ],
+   "doc": "Cabecalhos que o proxy manda ao lalamove-webhook. Lista fechada e sem credencial: o webhook e `verify_jwt = false` e quem autentica e a HMAC."
+  },
   "supabase/functions/llm-wh/index.ts": {
    "path": "supabase/functions/llm-wh/index.ts",
-   "lines": 108,
+   "lines": 87,
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "rule_comments": [
     "Sem prazo, um lalamove-webhook que aceita a conexao e trava pendura o",
     "proxy ate o limite de parede da plataforma (etapa 183)."
-   ],
-   "uses_service_role": true
+   ]
   },
   "supabase/functions/login-guard/index.test.ts": {
    "path": "supabase/functions/login-guard/index.test.ts",
@@ -134703,7 +134853,7 @@
   },
   "supabase/functions/mfa-session-log/index.ts": {
    "path": "supabase/functions/mfa-session-log/index.ts",
-   "lines": 127,
+   "lines": 130,
    "tables": [
     {
      "table": "mfa_sessions",
@@ -136172,7 +136322,7 @@
   },
   "supabase/functions/telemetry-csp-report/index.ts": {
    "path": "supabase/functions/telemetry-csp-report/index.ts",
-   "lines": 73,
+   "lines": 76,
    "params": [
     {
      "name": "RATE_LIMIT_MAX",
@@ -138673,6 +138823,10 @@
     "notify_whatsapp"
    ]
   },
+  "supabase/migrations/20261226161601_role_permissions_escrita_exige_aal2.sql": {
+   "path": "supabase/migrations/20261226161601_role_permissions_escrita_exige_aal2.sql",
+   "lines": 62
+  },
   "supabase/migrations/20261226161602_fecha_rls_system_logs.sql": {
    "path": "supabase/migrations/20261226161602_fecha_rls_system_logs.sql",
    "lines": 34,
@@ -139069,7 +139223,7 @@
   },
   "supabase/tests/00_stubs.sql": {
    "path": "supabase/tests/00_stubs.sql",
-   "lines": 216,
+   "lines": 234,
    "is_test": true,
    "side_effects": [
     "notify_delivery_contact"
@@ -139131,13 +139285,13 @@
   },
   "supabase/tests/04_rls_negativa.sql": {
    "path": "supabase/tests/04_rls_negativa.sql",
-   "lines": 198,
+   "lines": 302,
    "is_test": true,
    "uses_service_role": true
   },
   "supabase/tests/05_policies_rls.sql": {
    "path": "supabase/tests/05_policies_rls.sql",
-   "lines": 746,
+   "lines": 1142,
    "is_test": true,
    "uses_service_role": true
   },
@@ -139206,10 +139360,59 @@
   }
  },
  "git": {
-  "sha": "c338a4014273ea65da6ed1c28d7699d60b9640ce",
+  "sha": "cbfd8332adcfce280563da9cbebc6ba80fe3c26b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "cbfd833",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)",
+    "files": [
+     "supabase/functions/mfa-session-log/index.ts",
+     "supabase/functions/telemetry-csp-report/index.ts"
+    ]
+   },
+   {
+    "sha": "9cd86df",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "security(rls): exige aal2 na escrita de role_permissions e testa o RBAC (#1798)",
+    "files": [
+     "supabase/migrations/20261226161601_role_permissions_escrita_exige_aal2.sql",
+     "supabase/tests/00_stubs.sql",
+     "supabase/tests/04_rls_negativa.sql",
+     "supabase/tests/05_policies_rls.sql",
+     "supabase/tests/README.md",
+     "supabase/tests/run.sh"
+    ]
+   },
+   {
+    "sha": "dab7eee",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "security(llm-wh): repassa webhook sem service_role e sem IP do chamador (#1795)",
+    "files": [
+     "supabase/functions/llm-wh/forward.test.ts",
+     "supabase/functions/llm-wh/forward.ts",
+     "supabase/functions/llm-wh/index.ts"
+    ]
+   },
+   {
+    "sha": "4fac1cb",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(health): endereco publico de disponibilidade para monitor externo (#1805)",
+    "files": [
+     "docs/ci/MATRIZ_EDGE_TABELA.md",
+     "scripts/ci/check-edge-contracts.mjs",
+     "supabase/config.toml",
+     "supabase/functions/health/index.ts",
+     "supabase/functions/health/probe.test.ts",
+     "supabase/functions/health/probe.ts"
+    ]
+   },
    {
     "sha": "c338a40",
     "date": "2026-12-27",
@@ -139621,51 +139824,21 @@
      "src/components/ui/__tests__/floating-action-button.a11y.test.tsx",
      "src/components/ui/floating-action-button.tsx"
     ]
-   },
-   {
-    "sha": "5a6e786",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)",
-    "files": [
-     "src/components/ui/__tests__/swipeAction.contraste.test.tsx",
-     "src/components/ui/swipeable-list.tsx"
-    ]
-   },
-   {
-    "sha": "1f42d1d",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)",
-    "files": [
-     "src/pages/LiveMapPage.tsx",
-     "src/pages/__tests__/LiveMapPage.erroUnico.test.tsx"
-    ]
-   },
-   {
-    "sha": "a8ebe33",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)",
-    "files": [
-     "src/pages/approvals/PermanentDecisionDialog.tsx",
-     "src/pages/approvals/__tests__/PermanentDecisionDialog.erro.test.tsx",
-     "src/pages/drivers/DriverEditDialog.tsx",
-     "src/pages/drivers/__tests__/DriverEditDialog.test.tsx"
-    ]
-   },
-   {
-    "sha": "aacf857",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): busca de CEP avisa o erro e o endereco encontrado (#1783)",
-    "files": [
-     "src/components/orders/CepQuickFill.anuncio.test.tsx",
-     "src/components/orders/CepQuickFill.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/tests/run.sh",
+    3
+   ],
+   [
+    "docs/ci/MATRIZ_EDGE_TABELA.md",
+    3
+   ],
+   [
+    "scripts/ci/check-edge-contracts.mjs",
+    3
+   ],
    [
     "supabase/functions/lalamove-api/index.ts",
     3
@@ -139673,6 +139846,22 @@
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "supabase/functions/mfa-session-log/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/telemetry-csp-report/index.ts",
+    2
+   ],
+   [
+    "supabase/tests/README.md",
+    2
+   ],
+   [
+    "supabase/config.toml",
+    2
    ],
    [
     "supabase/migrations-ledger.txt",
@@ -139691,15 +139880,7 @@
     2
    ],
    [
-    "supabase/tests/run.sh",
-    2
-   ],
-   [
     "supabase/functions/login-guard/index.ts",
-    2
-   ],
-   [
-    "docs/ci/MATRIZ_EDGE_TABELA.md",
     2
    ],
    [
@@ -139724,26 +139905,6 @@
    ],
    [
     "docs/ci/README.md",
-    2
-   ],
-   [
-    "supabase/functions/route-analyzer/index.ts",
-    2
-   ],
-   [
-    "docs/API_CONTRACTS.md",
-    2
-   ],
-   [
-    "scripts/ci/check-edge-contracts.mjs",
-    2
-   ],
-   [
-    "scripts/ci/exports-sem-uso-baseline.json",
-    2
-   ],
-   [
-    ".github/workflows/contexto.yml",
     2
    ]
   ]

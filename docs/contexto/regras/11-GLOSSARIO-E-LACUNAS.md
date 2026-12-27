@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c338a40142` · branch `main` · 2026-12-27 15:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cbfd8332ad` · branch `main` · 2026-12-27 16:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -90,14 +90,14 @@
 | `outbox_entregas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `password_reset_requests` | Requisicoes de reset de senha com aprovacao de admin. | 11 colunas | migration |
 | `password_reset_tokens` | Tokens de reset de senha com expiracao. | 7 colunas | migration |
-| `permissions` | Permissoes granulares do sistema por modulo e acao. | 6 colunas | migration |
+| `permissions` | Permissoes granulares do sistema por modulo e acao. | 4 colunas | migration |
 | `query_telemetry` | Telemetria de consultas (logica/duracao/erro) para auditoria. | 13 colunas | migration |
 | `rate_limit_logs` | Log de requisicoes por endpoint para monitoramento de rate limiting. | 11 colunas | migration |
 | `region_cache` | Cache por regiao para performance de consultas. | 4 colunas | migration |
 | `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 27 colunas | migration |
 | `report_presets` | Presets de relatorios salvos pelos usuarios. | 6 colunas | migration |
 | `risk_rules` | Regras configuráveis para cálculo de risk score. Campos aceitos pelo avaliador  | 8 colunas | migration |
-| `role_permissions` | Associacao entre roles e permissoes (RBAC). | 4 colunas | migration |
+| `role_permissions` | Associacao entre roles e permissoes (RBAC). | 3 colunas | migration |
 | `runtime_error_logs` | Logs de erros em runtime capturados pelo monitoramento. | 21 colunas | migration |
 | `saved_filters` | Filtros salvos por usuários para diferentes entidades | 8 colunas | migration |
 | `security_test_logs` | Registro de testes de seguranca executados. | 8 colunas | migration |
@@ -462,6 +462,8 @@ _nenhum item encontrado_
 | coluna | coluna `started_at` usada no código não existe no schema de `job_queue` |  |
 | coluna | coluna `type` usada no código não existe no schema de `job_queue` |  |
 | coluna | coluna `updated_at` usada no código não existe no schema de `job_queue` |  |
+| coluna | coluna `created_at` usada no código não existe no schema de `permissions` |  |
+| coluna | coluna `description` usada no código não existe no schema de `permissions` |  |
 | coluna | coluna `driver_id` usada no código não existe no schema de `driver_locations` |  |
 | tabela | tabela `...` usada no código não existe nas migrations/types do repo | `scripts/ci/check-camadas.mjs` |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |

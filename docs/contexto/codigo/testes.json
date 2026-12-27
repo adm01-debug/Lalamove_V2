@@ -14,11 +14,11 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 689,
+ "total": 691,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
-  "edge (deno)": 185,
+  "edge (deno)": 187,
   "guard (node --test)": 53,
   "unit (vitest)": 387
  },
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 188
+   "arquivos": 190
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -5404,6 +5404,16 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/health/probe.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 94,
+   "testa": [
+    "supabase/functions/health/index.ts",
+    "supabase/functions/health/probe.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/job-worker/alert-types.test.ts",
    "tipo": "edge (deno)",
    "linhas": 38,
@@ -5904,6 +5914,15 @@
     "supabase/functions/lalamove-webhook/signatureAggregate.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/llm-wh/forward.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 47,
+   "testa": [
+    "supabase/functions/llm-wh/forward.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/login-guard/index.test.ts",
@@ -6747,6 +6766,8 @@
   "supabase/functions/geo-gateway/rate-limit.ts": 2,
   "supabase/functions/geo-gateway/resolver.ts": 2,
   "supabase/functions/get-mapbox-token/token-guard.ts": 1,
+  "supabase/functions/health/index.ts": 1,
+  "supabase/functions/health/probe.ts": 1,
   "supabase/functions/job-worker/finalizacao.ts": 1,
   "supabase/functions/job-worker/index.ts": 6,
   "supabase/functions/job-worker/message-fallback.ts": 1,
@@ -6786,6 +6807,7 @@
   "supabase/functions/lalamove-webhook/replay.ts": 1,
   "supabase/functions/lalamove-webhook/security.ts": 1,
   "supabase/functions/lalamove-webhook/signatureAggregate.ts": 1,
+  "supabase/functions/llm-wh/forward.ts": 1,
   "supabase/functions/login-guard/index.ts": 1,
   "supabase/functions/login-guard/request.ts": 1,
   "supabase/functions/mfa-session-log/aal.ts": 1,
@@ -6910,7 +6932,6 @@
    "eventos-despachante",
    "eventos-inbox",
    "external-companies",
-   "llm-wh",
    "mcp-query",
    "send-manual-message",
    "singu-sync"

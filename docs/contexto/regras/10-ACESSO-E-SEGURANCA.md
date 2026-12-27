@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c338a40142` · branch `main` · 2026-12-27 15:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cbfd8332ad` · branch `main` · 2026-12-27 16:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -8,7 +8,7 @@
 `admin`, `assistant`, `delivery_contact`, `denied`, `driver`, `granted`, `manager`, `operator`, `option`, `permission`, `role`, `service_role`, `string`, `user`, `viewer`
 
 - Tabelas de perfil/permissão: `user_roles`, `permissions`, `role_permissions`
-- Colunas de perfil: `user_roles.role` (public.app_role NOT NULL), `role_permissions.role` (app_role NOT NULL), `notification_messages.role` (text NOT NULL CHECK (role IN ('driver','pickup_contact','delivery_contact','internal'))), `message_templates.role` (text NOT NULL DEFAULT 'driver' CHECK (role IN ('driver','supplier','customer','internal'))), `notification_routes.role` (text NOT NULL CHECK (role IN ('driver','supplier','customer','internal'))), `acesso_papeis.papel` (text not null), `tarefa_papeis_vagos.papel` (text not null)
+- Colunas de perfil: `user_roles.role` (public.app_role NOT NULL), `role_permissions.role` (public.app_role NOT NULL), `notification_messages.role` (text NOT NULL CHECK (role IN ('driver','pickup_contact','delivery_contact','internal'))), `message_templates.role` (text NOT NULL DEFAULT 'driver' CHECK (role IN ('driver','supplier','customer','internal'))), `notification_routes.role` (text NOT NULL CHECK (role IN ('driver','supplier','customer','internal'))), `acesso_papeis.papel` (text not null), `tarefa_papeis_vagos.papel` (text not null)
 - Claims do JWT usados em políticas/funções: `aal`
 - Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `acesso_meu_colaborador_id`, `acesso_meu_time_id`, `can_run_db_diagnostics`, `has_permission`, `has_role`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `tarefas_pode_ver_quadro`, `uid`
 
@@ -106,7 +106,7 @@
 | `regras_tarefa` | enabled | authenticated: public.tarefas_meu_colaborador_id() is not null | — | — | — |
 | `report_presets` | enabled | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id |
 | `risk_rules` | enabled | public: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)<br>authenticated: public.has_role(auth.uid(), 'viewer'::app_role) | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') | authenticated: public.has_role(auth.uid(), 'admin') |
-| `role_permissions` | enabled | public: public.has_role(auth.uid(), 'admin')<br>authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') | public: public.has_role(auth.uid(), 'admin')<br>authenticated: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin')<br>authenticated: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin')<br>authenticated: public.has_role(auth.uid(), 'admin') |
+| `role_permissions` | enabled | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') | authenticated: public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2() | authenticated: public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2() | authenticated: public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2() |
 | `runtime_error_logs` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) | authenticated: auth.uid() IS NOT NULL | authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
 | `saved_filters` | enabled | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id |
 | `security_test_logs` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | — | — | — |
@@ -145,7 +145,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 272 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 273 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.mjs`
@@ -218,6 +218,8 @@
 - `supabase/functions/geo-gateway/metering.ts`
 - `supabase/functions/geo-gateway/rate-limit.test.ts`
 - `supabase/functions/geo-gateway/rate-limit.ts`
+- `supabase/functions/health/index.ts`
+- `supabase/functions/health/probe.test.ts`
 - `supabase/functions/job-worker/index.ts`
 - `supabase/functions/lalamove-api/fetch-timeout.test.ts`
 - `supabase/functions/lalamove-api/geocode-fallback.test.ts`
@@ -229,7 +231,6 @@
 - `supabase/functions/lalamove-uapi/index.ts`
 - `supabase/functions/lalamove-webhook/index.ts`
 - `supabase/functions/lalamove-webhook/signatureAggregate.ts`
-- `supabase/functions/llm-wh/index.ts`
 - `supabase/functions/login-guard/index.test.ts`
 - `supabase/functions/login-guard/index.ts`
 - `supabase/functions/mfa-session-log/index.ts`
@@ -296,8 +297,7 @@
 - `supabase/migrations/20260723130425_76481d2c-7b89-4ed7-9e3c-b89a98051ac3.sql`
 - `supabase/migrations/20260723131806_a3854e60-0935-4d4c-be8a-51b57157d413.sql`
 - `supabase/migrations/20260723133439_622ac986-0c37-4560-84ca-de587b0496cc.sql`
-- `supabase/migrations/20260723135010_e3a23b59-7351-4ad8-afaf-6c2a3af32f23.sql`
-- … +122 (lista completa em `context.json`)
+- … +123 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -510,6 +510,7 @@
 - `login-guard`
 - `telemetry-csp-report`
 - `web-vitals`
+- `health`
 - `sms-callback`
 - `zapp-callback`
 - `check-driver-alerts`
@@ -650,8 +651,6 @@ Middleware matcher (Next.js): nenhum
 | `audit_log` | `created_at` |
 | `job_queue` | `created_at` |
 | `geo_blocks` | `created_at`, `updated_at` |
-| `permissions` | `created_at` |
-| `role_permissions` | `created_at` |
 | `rate_limit_logs` | `created_at` |
 | `blocked_ips` | `created_at` |
 | `ip_whitelist` | `created_at`, `updated_at` |
