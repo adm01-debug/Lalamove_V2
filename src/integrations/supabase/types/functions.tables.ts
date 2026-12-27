@@ -550,6 +550,18 @@ export type functions_t = {
         Args: { p_ip_address?: unknown; p_token_hash: string }
         Returns: boolean
       }
+      get_metricas_de_entrega: {
+        Args: { p_from: string; p_hoje: string }
+        Returns: Json
+      }
+      get_entregas_por_motorista: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      get_mapa_de_calor_de_entregas: {
+        Args: { p_from: string }
+        Returns: Json
+      }
       get_performance_por_periodo: {
         Args: { p_from: string; p_to: string }
         Returns: {

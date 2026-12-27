@@ -25,6 +25,7 @@ gravado no banco de produção e o container é removido ao final.
 | `03_fixture.sql` | **Gerado.** Converte `fixtures/route_curitiba.json` em tabela. |
 | `05_policies_rls.sql` | **Gerado.** `DROP`/`CREATE POLICY` reais das tabelas sensíveis (na ordem das migrations) + `has_role()` real + RLS ligada. Alimenta o `04`. |
 | `02_scenarios.sql` | Os 18 cenários. Falha = `RAISE EXCEPTION` + `ON_ERROR_STOP`. |
+| `agregados_de_entrega.{setup,test}.sql` | RPCs de Métricas de Entregas e Mapa de Calor, em banco próprio e sobre a migration real: resultado igual ao `fixtures/agregados_de_entrega.json` (o mesmo que o vitest de paridade usa), RLS respeitada e `anon` sem execute. |
 | `04_rls_negativa.sql` | Suíte **negativa** de RLS: prova que `anon`, usuário sem papel e `operator` são *bloqueados*. Só um teste que falha quando a RLS cai vale alguma coisa. |
 
 Porta padrão `55433`; use `PG_TEST_PORT` para trocar.
