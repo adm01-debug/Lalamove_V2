@@ -46,7 +46,7 @@ export interface ActiveDelivery {
  */
 const LIST_SELECT = `
   *,
-  driver:drivers(name, phone, vehicle_type),
+  driver:drivers_safe_view(name, phone, vehicle_type),
   order:lalamove_orders(
     lalamove_id, internal_order_id, customer_name,
     pickup_address, delivery_address, status,
