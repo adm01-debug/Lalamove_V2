@@ -13,6 +13,10 @@ NC='\033[0m' # No Color
 
 echo -e "${YELLOW}🔍 Scanning for secrets in staged files...${NC}"
 
+# Palavra longa sem formato conhecido. So para este padrao, a palavra que o mesmo
+# arquivo ja tem em origin/main e ignorada: e nome de funcao, nao chave nova.
+GENERIC_PATTERN='[a-zA-Z0-9]{32,45}'
+
 # Patterns to detect
 PATTERNS=(
     # API Keys
@@ -26,7 +30,7 @@ PATTERNS=(
     'sk_test_[a-zA-Z0-9]{24,}'               # Stripe Test
     'pk_live_[a-zA-Z0-9]{24,}'               # Stripe Publishable Live
     'AKIA[0-9A-Z]{16}'                       # AWS Access Key
-    '[a-zA-Z0-9]{32,45}'                     # Generic long key (careful)
+    "$GENERIC_PATTERN"                       # Generic long key (careful)
     
     # Tokens
     'ghp_[a-zA-Z0-9]{36}'                    # GitHub Personal Token
@@ -61,6 +65,17 @@ EXCLUDE_PATTERNS=(
     'scripts/pre-commit-secrets\.sh$'  # O proprio detector lista os padroes
 )
 
+# Linhas do arquivo com palavra de 32+ letras/numeros que nao existe, inteira, na
+# versao dele em origin/main. Sem essa versao, toda palavra longa conta como nova.
+linhas_com_palavra_nova() {
+    local arquivo="$1" na_main novas
+    na_main=$(git show "origin/main:$arquivo" 2>/dev/null | grep -aoE '[a-zA-Z0-9]{32,}' | sort -u) || true
+    novas=$(grep -aoE '[a-zA-Z0-9]{32,}' "$arquivo" 2>/dev/null | sort -u | grep -vxF -f <(printf '%s\n' "$na_main")) || true
+    if [ -n "$novas" ]; then
+        grep -nF -f <(printf '%s\n' "$novas") "$arquivo" 2>/dev/null || true
+    fi
+}
+
 # Get staged files
 STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM 2>/dev/null || echo "")
 
@@ -93,7 +108,11 @@ for FILE in $STAGED_FILES; do
     
     # Scan file for each pattern
     for PATTERN in "${PATTERNS[@]}"; do
-        MATCHES=$(grep -nE "$PATTERN" "$FILE" 2>/dev/null || true)
+        if [ "$PATTERN" = "$GENERIC_PATTERN" ]; then
+            MATCHES=$(linhas_com_palavra_nova "$FILE")
+        else
+            MATCHES=$(grep -nE "$PATTERN" "$FILE" 2>/dev/null || true)
+        fi
         if [ -n "$MATCHES" ]; then
             # Filter out false positives
             # Skip if it's referencing env variables properly
