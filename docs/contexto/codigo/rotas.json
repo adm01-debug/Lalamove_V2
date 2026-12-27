@@ -861,12 +861,15 @@
     "drivers",
     "lalamove_orders"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_entregas_por_motorista",
+    "get_metricas_de_entrega"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 35
   },
   {
    "caminho": "/drivers",
@@ -1272,6 +1275,7 @@
     "region_cache"
    ],
    "rpcs": [
+    "get_mapa_de_calor_de_entregas",
     "upsert_runtime_error"
    ],
    "edges": [
@@ -1284,7 +1288,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 45
   },
   {
    "caminho": "/incidents",
@@ -4381,7 +4385,10 @@
     "geo_budget_status",
     "get_contract_v1_sunset_readiness",
     "get_cron_jobs_health",
+    "get_entregas_por_motorista",
     "get_http_cron_health",
+    "get_mapa_de_calor_de_entregas",
+    "get_metricas_de_entrega",
     "get_performance_por_periodo",
     "get_sla_metrics",
     "get_user_permissions",
@@ -4456,7 +4463,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 650
+   "arquivos_puxados": 651
   }
  ],
  "menu": [

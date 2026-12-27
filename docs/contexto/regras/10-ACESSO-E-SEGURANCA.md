@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bf02a0dd11` · branch `main` · 2026-12-27 14:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c338a40142` · branch `main` · 2026-12-27 15:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -71,7 +71,7 @@
 | `job_queue_processing_log` | enabled | — | — | — | — |
 | `lalamove_cotacao_ref` | enabled | authenticated: public.has_role(auth.uid(), 'viewer') | — | — | — |
 | `lalamove_order_replacements` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'manager'::app_role) OR public.has_role(auth.ui | — | — | authenticated: public.has_role(auth.uid(), 'admin'::app_role) |
-| `lalamove_orders` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)<br>authenticated: has_role(auth.uid(), 'operator'::app_role)<br>authenticated: public.has_role(auth.uid(), 'viewer'::app_role)<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')<br>service_role: true |
+| `lalamove_orders` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)<br>authenticated: has_role(auth.uid(), 'operator'::app_role)<br>authenticated: public.has_role(auth.uid(), 'viewer'::app_role)<br>service_role: true<br>authenticated: current_setting('teste.papel', true) = 'operador' | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')<br>service_role: true |
 | `lalamove_priority_fee_history` | enabled | public: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') | public: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') | — | — |
 | `lalamove_quotations` | enabled | authenticated: created_by = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin') OR public.has_role((SELECT auth.uid()), 'ma | — | — | — |
 | `lalamove_rate_limits` | enabled | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') | — | — |
@@ -145,7 +145,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 267 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 272 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.mjs`
@@ -153,6 +153,8 @@
 - `scripts/ci/check-bundle-secrets.mjs`
 - `scripts/ci/check-bundle-secrets.unit.mjs`
 - `scripts/ci/check-migrations-least-privilege.unit.mjs`
+- `scripts/ci/check-migrations-rls.mjs`
+- `scripts/ci/check-migrations-rls.unit.mjs`
 - `scripts/ci/check-pr-workflow-secrets.unit.mjs`
 - `scripts/ci/vercel-env-baseline.mjs`
 - `scripts/ci/vercel-env-baseline.unit.mjs`
@@ -295,9 +297,7 @@
 - `supabase/migrations/20260723131806_a3854e60-0935-4d4c-be8a-51b57157d413.sql`
 - `supabase/migrations/20260723133439_622ac986-0c37-4560-84ca-de587b0496cc.sql`
 - `supabase/migrations/20260723135010_e3a23b59-7351-4ad8-afaf-6c2a3af32f23.sql`
-- `supabase/migrations/20260723174310_cda85f06-6820-474f-ba32-909ff8ce703d.sql`
-- `supabase/migrations/20260723174521_e57bfc01-fd6e-45e2-b2bb-a4464a64c800.sql`
-- … +117 (lista completa em `context.json`)
+- … +122 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -552,8 +552,9 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | select, insert | `lalamove_rate_limits`, `lalamove_priority_fee_history`, `region_cache`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos` |
 | grant | authenticated | select, insert, update | `region_cache` |
 | grant | authenticated | select, insert, update, delete | `report_presets`, `lalamove_stop_proofs`, `contacts`, `mcp_diagnostics_grants`, `webauthn_challenges`, `user_preferences` |
+| grant | authenticated, anon | select | `lalamove_orders` |
 | grant | authenticated, anon, service_role | select | `driver_stats_cache`, `delivery_metrics_cache`, `hourly_metrics_cache`, `cache_status` |
-| grant | authenticated, service_role | execute | `get_driver_stats`, `get_top_drivers`, `get_hourly_stats`, `get_risk_distribution`, `get_user_permissions`, `get_user_roles`, `has_permission`, `is_aal2`, `get_user_permissions`, `get_user_roles`, `has_role`, `has_permission`, `has_role`, `create_audit_log`, `refresh_cache_view` … +70 |
+| grant | authenticated, service_role | execute | `get_driver_stats`, `get_top_drivers`, `get_hourly_stats`, `get_risk_distribution`, `get_user_permissions`, `get_user_roles`, `has_permission`, `is_aal2`, `get_user_permissions`, `get_user_roles`, `has_role`, `has_permission`, `has_role`, `create_audit_log`, `refresh_cache_view` … +73 |
 | grant | authenticated, service_role | select | `driver_stats_cache`, `delivery_hourly_stats_cache`, `risk_level_distribution_cache`, `cache_status` |
 | grant | service_role | all | `security_test_logs`, `contract_version_usage`, `contract_version_usage_monthly`, `alert_dedup`, `report_presets`, `region_cache`, `lalamove_stop_proofs`, `lalamove_order_replacements`, `lalamove_rate_limits`, `lalamove_priority_fee_history`, `contacts`, `lalamove_rate_limits`, `mcp_diagnostics_grants`, `cache_refresh_log`, `job_queue_processing_log` … +11 |
 | grant | service_role | execute | `process_job_queue`, `get_cron_jobs_status`, `monitor_queue_health`, `is_country_blocked`, `refresh_all_caches`, `cleanup_expired_tokens`, `cleanup_old_cron_logs`, `cleanup_old_login_attempts`, `run_daily_cleanup`, `run_daily_cleanup_with_logging`, `run_rls_security_audit`, `get_active_uapi_token`, `is_known_device`, `is_country_blocked`, `is_ip_blocked` … +189 |
@@ -566,7 +567,7 @@ Middleware matcher (Next.js): nenhum
 | grant | service_role, authenticated | execute | `normalize_br_phone`, `is_phone_opted_out`, `end_order_tracking`, `messaging_month_cost_cents` |
 | revoke | PUBLIC | all | `is_country_blocked`, `mcp_introspect`, `can_run_db_diagnostics`, `create_audit_log`, `refresh_geo_jobs`, `geo_budget_notify_if_needed`, `normalize_br_phone`, `is_phone_opted_out`, `end_order_tracking`, `notification_messages_scrub_bodies`, `record_messaging_usage`, `messaging_month_cost_cents`, `refresh_geo_jobs`, `lalamove_uapi_sessions`, `get_sla_metrics` … +19 |
 | revoke | PUBLIC | execute | `is_aal2`, `log_mfa_session`, `get_contract_v1_sunset_readiness`, `rollup_contract_version_usage`, `rollup_contract_version_usage`, `clear_login_attempts`, `get_user_permissions`, `get_user_roles`, `has_role`, `has_permission`, `has_role`, `check_login_lockout_v2`, `record_failed_login_v2`, `refresh_cache_view`, `refresh_cache_view` … +1 |
-| revoke | PUBLIC, anon | all | `get_user_permissions`, `get_user_roles`, `has_permission`, `is_aal2`, `get_cron_jobs_health`, `mcp_introspect`, `can_run_db_diagnostics`, `get_http_cron_health`, `aprovar_motorista_da_fila`, `rejeitar_motorista_da_fila`, `classificar_motorista_da_fila`, `marcar_cotacoes_vencidas`, `aprovar_motorista_da_fila`, `rejeitar_motorista_da_fila`, `classificar_motorista_da_fila` … +33 |
+| revoke | PUBLIC, anon | all | `get_user_permissions`, `get_user_roles`, `has_permission`, `is_aal2`, `get_cron_jobs_health`, `mcp_introspect`, `can_run_db_diagnostics`, `get_http_cron_health`, `aprovar_motorista_da_fila`, `rejeitar_motorista_da_fila`, `classificar_motorista_da_fila`, `marcar_cotacoes_vencidas`, `aprovar_motorista_da_fila`, `rejeitar_motorista_da_fila`, `classificar_motorista_da_fila` … +36 |
 | revoke | PUBLIC, anon | execute | `refresh_cache_view`, `listar_operadores_mensagem`, `web_vitals_resumo` |
 | revoke | PUBLIC, anon, authenticated | all | `cleanup_expired_tokens`, `cleanup_old_cron_logs`, `cleanup_old_login_attempts`, `run_daily_cleanup`, `run_daily_cleanup_with_logging`, `run_rls_security_audit`, `get_active_uapi_token`, `is_known_device`, `invalidate_old_tokens`, `sanitize_auth_log_metadata`, `set_token_expiration`, `trigger_bitrix24_sync`, `log_mfa_session`, `is_country_blocked`, `is_ip_blocked` … +58 |
 | revoke | PUBLIC, anon, authenticated | execute | `process_job_queue`, `ensure_tracking_events_partition`, `provision_tracking_partitions`, `prune_tracking_events_partitions`, `cleanup_old_region_cache`, `check_login_lockout`, `record_failed_login`, `has_role`, `has_permission`, `is_aal2`, `get_user_roles`, `is_token_valid`, `use_reset_token`, `notify_lalamove_quota_low`, `notify_webhook_security_event` … +6 |

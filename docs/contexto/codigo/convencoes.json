@@ -16,19 +16,19 @@
    "src/pages (4)"
   ],
   "servicos_logica": [
-   "src/lib (74)",
+   "src/lib (75)",
    "src/integrations (23)",
    "src/services (11)"
   ],
   "testes": [
-   "co-localizado (__tests__) (296)",
+   "co-localizado (__tests__) (297)",
    "supabase/functions/<edge> (188)",
    "co-localizado (*.test) (78)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/ci (46)",
+   "scripts/ci (47)",
    "scripts/legacy (21)",
    "scripts/db-audit (20)"
   ],
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
-   "fix(login-guard): exige sessão para limpar tentativas e freia o registro anônimo (#1794)",
-   "fix(webhook): grava status do pedido e historico na mesma transacao (#1800)",
-   "ci(alerta): abre issue quando um workflow da main falha (#1807)",
-   "docs(agentes): corrige afirmacoes falsas nos documentos lidos por agentes (#1806)",
-   "chore(camadas): trava acesso novo ao banco em componentes e paginas (#1804)"
+   "chore(migrations): ledger registra as 5 migrations ja aplicadas em producao (#1820)",
+   "perf(relatorios): agrega métricas de entrega e mapa de calor no banco (#1801)",
+   "fix(banco): restringe system_logs em banco recriado pelas migrations (#1799)",
+   "chore(ci): guarda de RLS para migrations novas (#1802)",
+   "fix(login-guard): exige sessão para limpar tentativas e freia o registro anônimo (#1794)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -3,11 +3,11 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1497)",
-   "SQL (403)",
+   "TypeScript (1499)",
+   "SQL (407)",
    "Markdown (192)",
-   "JavaScript (160)",
-   "JSON (57)",
+   "JavaScript (162)",
+   "JSON (59)",
    "YAML (18)",
    "Shell (10)",
    "Python (8)"
@@ -711,7 +711,7 @@
   {
    "arquivo": "docs/LOGGING_AND_HEALTH.md",
    "titulo": "📊 Logging & Health Checks",
-   "linhas": 342
+   "linhas": 343
   },
   {
    "arquivo": "docs/MAPBOX.md",
@@ -857,6 +857,7 @@
   "usadas_no_front": [
    "DEV",
    "PROD",
+   "TZ",
    "VITE_GOOGLE_MAPS_BROWSER_KEY",
    "VITE_GOOGLE_MAPS_MAP_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -920,6 +921,7 @@
   "usadas_mas_nao_declaradas": [
    "DEV",
    "PROD",
+   "TZ",
    "VITE_GOOGLE_MAPS_BROWSER_KEY",
    "VITE_GOOGLE_MAPS_MAP_ID"
   ],

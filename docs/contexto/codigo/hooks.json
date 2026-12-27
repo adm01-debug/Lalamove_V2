@@ -1517,12 +1517,14 @@
    "hooks_exportados": [
     "useDeliveryHeatmapData"
    ],
-   "linhas": 113,
+   "linhas": 125,
    "dominio": "hooks",
    "tabelas": [
     "lalamove_orders"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_mapa_de_calor_de_entregas"
+   ],
    "edges": [],
    "hooks_internos": [
     "useQuery"
@@ -1532,7 +1534,7 @@
    "usado_por_arquivos": [
     "src/pages/HeatmapPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useDeliveryMetrics.ts",
@@ -1541,13 +1543,16 @@
     "useDeliveryTrends",
     "useDriverDeliveryStats"
    ],
-   "linhas": 341,
+   "linhas": 409,
    "dominio": "hooks",
    "tabelas": [
     "drivers",
     "lalamove_orders"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_entregas_por_motorista",
+    "get_metricas_de_entrega"
+   ],
    "edges": [],
    "hooks_internos": [
     "useQuery"
@@ -1557,7 +1562,7 @@
    "usado_por_arquivos": [
     "src/pages/DeliveryMetricsPage.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useDeviceDetection.ts",

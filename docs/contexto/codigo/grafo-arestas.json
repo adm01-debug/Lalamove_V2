@@ -2097,11 +2097,13 @@
   ],
   "src/hooks/useDeliveryHeatmapData.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/rpcAusente.ts",
    "src/utils/logger.ts"
   ],
   "src/hooks/useDeliveryMetrics.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/deliveryDuration.ts",
+   "src/lib/rpcAusente.ts",
    "src/types/index.ts",
    "supabase/functions/_shared/order-status-vocabulary.ts"
   ],

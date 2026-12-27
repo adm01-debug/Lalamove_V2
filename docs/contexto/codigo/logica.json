@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 118,
+ "total": 119,
  "por_camada": {
   "i18n": 1,
   "integrations": 23,
-  "lib": 74,
+  "lib": 75,
   "services": 11,
   "types": 4,
   "utils": 5
@@ -328,7 +328,7 @@
     "functions_t"
    ],
    "export_default": null,
-   "linhas": 661,
+   "linhas": 673,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2185,6 +2185,29 @@
     "routes"
    ],
    "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/rpcAusente.ts",
+   "camada": "lib",
+   "exports": [
+    "rpcAusente"
+   ],
+   "export_default": null,
+   "linhas": 9,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 685,
+ "total": 689,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
   "edge (deno)": 185,
-  "guard (node --test)": 52,
-  "unit (vitest)": 386
+  "guard (node --test)": 53,
+  "unit (vitest)": 387
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 296
+   "arquivos": 297
   },
   {
    "padrao": "supabase/functions/<edge>",
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "guards em scripts/",
-   "arquivos": 68
+   "arquivos": 69
   },
   {
    "padrao": "e2e/",
@@ -166,7 +166,7 @@
   {
    "arquivo": "e2e/helpers/fluxo.ts",
    "tipo": "e2e (playwright)",
-   "linhas": 179,
+   "linhas": 190,
    "testa": [],
    "casos": 1
   },
@@ -521,6 +521,15 @@
     "scripts/ci/check-migrations-least-privilege.mjs"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "scripts/ci/check-migrations-rls.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 79,
+   "testa": [
+    "scripts/ci/check-migrations-rls.mjs"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "scripts/ci/check-pr-workflow-secrets.unit.mjs",
@@ -2391,6 +2400,17 @@
    "casos": 5
   },
   {
+   "arquivo": "src/hooks/__tests__/agregadosDeEntrega.paridade.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 148,
+   "testa": [
+    "src/hooks/useDeliveryHeatmapData.ts",
+    "src/hooks/useDeliveryMetrics.ts",
+    "supabase/tests/fixtures/agregados_de_entrega.json"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/hooks/__tests__/driverFiltersUrl.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 37,
@@ -2651,7 +2671,7 @@
   {
    "arquivo": "src/hooks/__tests__/useDeliveryMetrics.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 232,
+   "linhas": 236,
    "testa": [
     "src/hooks/useDeliveryMetrics.ts",
     "src/integrations/supabase/client.ts"
@@ -6213,6 +6233,8 @@
   "supabase/tests/05_policies_rls.sql",
   "supabase/tests/06_get_next_jobs_real.sql",
   "supabase/tests/agenda_job.test.sql",
+  "supabase/tests/agregados_de_entrega.setup.sql",
+  "supabase/tests/agregados_de_entrega.test.sql",
   "supabase/tests/fixtures/geo_trigger_schema.sql",
   "supabase/tests/geo_functions.test.sql",
   "supabase/tests/geo_trigger_recuperado.test.sql",
@@ -6237,6 +6259,7 @@
   "scripts/ci/check-i18n-parity.mjs": 1,
   "scripts/ci/check-migration-data-futura.mjs": 1,
   "scripts/ci/check-migrations-least-privilege.mjs": 1,
+  "scripts/ci/check-migrations-rls.mjs": 1,
   "scripts/ci/check-pr-workflow-secrets.mjs": 1,
   "scripts/ci/check-pwa-metatags.mjs": 1,
   "scripts/ci/check-quarantine.mjs": 1,
@@ -6450,7 +6473,8 @@
   "src/hooks/useContractVersionUsageMonthly.ts": 1,
   "src/hooks/useCronJobsHealth.ts": 1,
   "src/hooks/useDashboardStats.ts": 1,
-  "src/hooks/useDeliveryMetrics.ts": 1,
+  "src/hooks/useDeliveryHeatmapData.ts": 1,
+  "src/hooks/useDeliveryMetrics.ts": 2,
   "src/hooks/useDirtyTracker.ts": 4,
   "src/hooks/useDocumentTitle.ts": 1,
   "src/hooks/useDrivers.ts": 3,
@@ -6791,6 +6815,7 @@
   "supabase/functions/zapp-callback/ledger.ts": 2,
   "supabase/functions/zapp-callback/payload.ts": 2,
   "supabase/functions/zapp-callback/security.ts": 1,
+  "supabase/tests/fixtures/agregados_de_entrega.json": 1,
   "supabase/tests/fixtures/route_curitiba.json": 2
  },
  "sem_teste": {
@@ -6841,7 +6866,6 @@
    "src/hooks/useContractV1SunsetReadiness.ts",
    "src/hooks/useDataRefresh.ts",
    "src/hooks/useDebouncedValue.ts",
-   "src/hooks/useDeliveryHeatmapData.ts",
    "src/hooks/useDeviceDetection.ts",
    "src/hooks/useDriverEvaluations.ts",
    "src/hooks/useExperiment.ts",

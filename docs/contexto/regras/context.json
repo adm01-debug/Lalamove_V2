@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bf02a0dd113c128591f7ba8521143786bceafb41",
+  "sha": "c338a4014273ea65da6ed1c28d7699d60b9640ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-27 14:23 UTC",
-  "files_total": 2375,
-  "code_files": 2060,
-  "code_lines": 289258
+  "generated_at": "2026-12-27 15:34 UTC",
+  "files_total": 2385,
+  "code_files": 2068,
+  "code_lines": 290044
  },
  "version": "1.3.2",
- "facts_hash": "e54510f5bcb95952",
+ "facts_hash": "89540b57dc213456",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -231,10 +231,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 965,
+   ".ts": 967,
    ".tsx": 531,
-   ".sql": 403,
-   ".mjs": 151,
+   ".sql": 407,
+   ".mjs": 153,
    ".js": 8,
    ".py": 8,
    ".cjs": 1
@@ -12239,6 +12239,16 @@
     "using": "true",
     "check": "true",
     "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "ve_quem_tem_papel",
+    "table": "lalamove_orders",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "current_setting('teste.papel', true) = 'operador'",
+    "check": "",
+    "src": "supabase/tests/agregados_de_entrega.setup.sql"
    }
   ],
   "triggers": [
@@ -14882,6 +14892,51 @@
      "lalamove_status_history"
     ]
    },
+   "get_metricas_de_entrega": {
+    "args": "p_from timestamptz, p_hoje timestamptz",
+    "returns": "json",
+    "lang": "sql",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "WITH base AS ( SELECT o.status::text AS status, o.vehicle_type::text AS vehicle_type, o.created_at, CASE WHEN o.status::text = 'COMPLETED' THEN floor(extract(epoch FROM o.actual_delivery) * 1000) - floor(extract(epoch FROM o.scheduled_at) * 1000) END AS duracao_ms FROM public.lalamove_orders o WHERE o.created_at >= p_from ) SELECT json_build_object( 'total', count(*), 'today_total', count(*) FILTER (WHERE created_at >= p_hoje), 'today_completed', count(*) FILTER (WHERE created_at >= p_hoje AND status = 'COMPLETED'), 'today_cancelled', count(*) FILTER (WHERE created_at >= p_hoje AND status IN ('CANCELLED', 'REJECTED')), 'duration_sum_ms', coalesce(sum(duracao_ms) FILTER (WHERE duracao_ms > 0 …",
+    "raises": [],
+    "tables": [
+     "base",
+     "lalamove_orders",
+     "o"
+    ]
+   },
+   "get_entregas_por_motorista": {
+    "args": "",
+    "returns": "json",
+    "lang": "sql",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "WITH base AS ( SELECT o.driver_id, o.status::text AS status, CASE WHEN o.status::text = 'COMPLETED' THEN floor(extract(epoch FROM o.actual_delivery) * 1000) - floor(extract(epoch FROM o.scheduled_at) * 1000) END AS duracao_ms FROM public.lalamove_orders o WHERE o.driver_id IS NOT NULL ), por_motorista AS ( SELECT driver_id, count(*) AS total, count(*) FILTER (WHERE status = 'COMPLETED') AS completed, count(*) FILTER (WHERE status IN ('CANCELLED', 'REJECTED')) AS cancelled, coalesce(sum(duracao_ms) FILTER (WHERE duracao_ms > 0 AND duracao_ms < 86400000), 0) AS duration_sum_ms, count(*) FILTER (WHERE duracao_ms > 0 AND duracao_ms < 86400000) AS duration_count FROM base GROUP BY driver_id ) SEL …",
+    "raises": [],
+    "tables": [
+     "base",
+     "lalamove_orders",
+     "o",
+     "por_motorista"
+    ]
+   },
+   "get_mapa_de_calor_de_entregas": {
+    "args": "p_from timestamptz",
+    "returns": "json",
+    "lang": "sql",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "WITH base AS ( SELECT o.status::text AS status, o.pickup_latitude, o.pickup_longitude, o.delivery_latitude, o.delivery_longitude, o.delivery_address, row_number() OVER (ORDER BY o.created_at, o.id) AS ordem FROM public.lalamove_orders o WHERE o.created_at >= p_from ) SELECT json_build_object( 'total', count(*), 'completed', count(*) FILTER (WHERE status = 'COMPLETED'), 'pickups', ( SELECT coalesce(json_agg(json_build_object('lat', g.lat, 'lng', g.lng, 'count', g.n) ORDER BY g.ordem), '[]'::json) FROM ( SELECT pickup_latitude AS lat, pickup_longitude AS lng, count(*) AS n, min(ordem) AS ordem FROM base WHERE pickup_latitude <> 0 AND pickup_longitude <> 0 GROUP BY pickup_latitude, pickup_longi …",
+    "raises": [],
+    "tables": [
+     "base",
+     "lalamove_orders"
+    ]
+   },
    "eventos_reprocessar_sem_tratador": {
     "args": "p_tipo text default null, p_desde timestamptz default null, p_limite int default 200",
     "returns": "integer",
@@ -16596,6 +16651,21 @@
     "tables": [
      "SKIP",
      "job_queue"
+    ]
+   },
+   "conferir_agregados": {
+    "args": "",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/agregados_de_entrega.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE f jsonb := current_setting('teste.fixture')::jsonb; c jsonb := f -> 'chamadas'; obtido jsonb; nome text; BEGIN FOREACH nome IN ARRAY ARRAY['get_metricas_de_entrega','get_entregas_por_motorista','get_mapa_de_calor_de_entregas'] LOOP obtido := CASE nome WHEN 'get_metricas_de_entrega' THEN public.get_metricas_de_entrega( (c -> nome ->> 'p_from')::timestamptz, (c -> nome ->> 'p_hoje')::timestamptz)::jsonb WHEN 'get_entregas_por_motorista' THEN public.get_entregas_por_motorista()::jsonb ELSE public.get_mapa_de_calor_de_entregas((c -> nome ->> 'p_from')::timestamptz)::jsonb END; IF obtido IS DISTINCT FROM f -> 'rpc' -> nome THEN RAISE EXCEPTION '% divergiu do fixture: %', nome, obtido; END …",
+    "raises": [
+     "% divergiu do fixture: %"
+    ],
+    "tables": [
+     "f"
     ]
    },
    "http_post": {
@@ -20034,7 +20104,9 @@
    "supabase/migrations/20261224230000_enfileirar_job_reconcilia_agenda_e_metadata.sql",
    "supabase/migrations/20261226093000_policies_mortas_e_leitura_com_mfa.sql",
    "supabase/migrations/20261226153100_alert_configurations_mensageria_operacional.sql",
+   "supabase/migrations/20261226161602_fecha_rls_system_logs.sql",
    "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql",
+   "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql",
    "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
    "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
    "supabase/migrations/20261227100000_realtime_notification_messages.sql",
@@ -20103,6 +20175,8 @@
    "supabase/tests/05_policies_rls.sql",
    "supabase/tests/06_get_next_jobs_real.sql",
    "supabase/tests/agenda_job.test.sql",
+   "supabase/tests/agregados_de_entrega.setup.sql",
+   "supabase/tests/agregados_de_entrega.test.sql",
    "supabase/tests/fixtures/geo_trigger_schema.sql",
    "supabase/tests/geo_functions.test.sql",
    "supabase/tests/geo_trigger_recuperado.test.sql",
@@ -24648,6 +24722,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "get_metricas_de_entrega",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_entregas_por_motorista",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_mapa_de_calor_de_entregas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_metricas_de_entrega",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_entregas_por_motorista",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_mapa_de_calor_de_entregas",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -27526,6 +27648,14 @@
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select",
+    "object": "lalamove_orders",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/tests/agregados_de_entrega.setup.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "entregar_webhook_status_job",
@@ -28089,6 +28219,11 @@
     "function": "assert_true",
     "msg": "FALHOU: %",
     "src": "supabase/tests/02_scenarios.sql"
+   },
+   {
+    "function": "conferir_agregados",
+    "msg": "% divergiu do fixture: %",
+    "src": "supabase/tests/agregados_de_entrega.test.sql"
    }
   ],
   "seed": [],
@@ -28440,8 +28575,11 @@
      "lalamove_orders"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 33
+    "rpc_transitive": [
+     "get_entregas_por_motorista",
+     "get_metricas_de_entrega"
+    ],
+    "deps_count": 34
    },
    {
     "path": "",
@@ -28544,9 +28682,10 @@
      "get-mapbox-token"
     ],
     "rpc_transitive": [
+     "get_mapa_de_calor_de_entregas",
      "upsert_runtime_error"
     ],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "",
@@ -32104,7 +32243,7 @@
   {
    "module": "e2e",
    "files": 40,
-   "lines": 3896,
+   "lines": 3907,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -32188,8 +32327,8 @@
   },
   {
    "module": "scripts",
-   "files": 195,
-   "lines": 40204,
+   "files": 197,
+   "lines": 40439,
    "tables": [
     "...",
     "a",
@@ -32244,6 +32383,7 @@
     "check-i18n-parity.mjs: AQUI, RAIZ, DIR_LOCALES, IDIOMA_REFERENCIA, achatar, placeholders",
     "check-migration-data-futura.mjs: dataDoNome, limiteAceito, auditar, lerMigrations",
     "check-migrations-least-privilege.mjs: funcoesSecurityDefiner, revogaAnonEPublic, auditar, lerMigrations",
+    "check-migrations-rls.mjs: semComentarios, violacoesDoSql, auditar, lerMigrations, lerBaseline",
     "check-pr-workflow-secrets.mjs: BRANCHES_CONFIAVEIS, hasPullRequestTrigger, hasPushTriggerUnrestricted, findPullRequestSecretLeaks, findPushSecretLeaks, scanWorkflowDirectory",
     "check-pwa-metatags.mjs: refsLocaisNoHtml, refsDoManifest, refsFaltando, problemasDoManifest, imagemSocialRelativa",
     "check-quarantine.mjs: RAIZ, CAMINHO_PADRAO, hojeISO, carregarQuarentena, validar, specsEmQuarentena",
@@ -32259,8 +32399,7 @@
     "edge-error-envelope-ratchet.mjs: respostasForaDoEnvelope, contarPorEdge, compararComBaseline, runRatchet, main",
     "fila-merge.mjs: resolverExecutavel, checksObrigatorios, estadoDoCheck, nomesParaConferir, classificar, decidir",
     "gerar-esquemas-contrato.mjs: gerar",
-    "gerar-matriz-edge-tabela.mjs: SAIDA, extrairTabelas, extrairRpcs, extrairFromVariavel, extrairSqlCru, montarMatriz",
-    "github-settings-guard.mjs: semQuebra, NaoVerificavel, TokenRecusado, gh, lerPerimetro, comparar"
+    "gerar-matriz-edge-tabela.mjs: SAIDA, extrairTabelas, extrairRpcs, extrairFromVariavel, extrairSqlCru, montarMatriz"
    ],
    "docs": [
     "check-migrations.mjs: !/usr/bin/env node",
@@ -32358,6 +32497,8 @@
     "scripts/ci/check-migration-data-futura.unit.mjs",
     "scripts/ci/check-migrations-least-privilege.mjs",
     "scripts/ci/check-migrations-least-privilege.unit.mjs",
+    "scripts/ci/check-migrations-rls.mjs",
+    "scripts/ci/check-migrations-rls.unit.mjs",
     "scripts/ci/check-pr-workflow-secrets.mjs",
     "scripts/ci/check-pr-workflow-secrets.unit.mjs",
     "scripts/ci/check-pwa-metatags.mjs",
@@ -32387,9 +32528,7 @@
     "scripts/ci/gerar-esquemas-contrato.mjs",
     "scripts/ci/gerar-matriz-edge-tabela.mjs",
     "scripts/ci/gerar-matriz-edge-tabela.unit.mjs",
-    "scripts/ci/github-settings-guard.mjs",
-    "scripts/ci/github-settings-guard.unit.mjs",
-    "scripts/ci/implicit-any-ratchet.mjs"
+    "scripts/ci/github-settings-guard.mjs"
    ]
   },
   {
@@ -32675,8 +32814,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 236,
-   "lines": 30969,
+   "files": 237,
+   "lines": 31201,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -32804,7 +32943,8 @@
     "src/services",
     "src/types",
     "src/utils",
-    "supabase/functions"
+    "supabase/functions",
+    "supabase/tests"
    ],
    "file_list": [
     "src/hooks/ExperimentsProvider.tsx",
@@ -32915,7 +33055,7 @@
   {
    "module": "src/integrations",
    "files": 23,
-   "lines": 6518,
+   "lines": 6530,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -32981,8 +33121,8 @@
   },
   {
    "module": "src/lib",
-   "files": 139,
-   "lines": 11192,
+   "files": 140,
+   "lines": 11201,
    "tables": [
     "active_tracking"
    ],
@@ -33144,7 +33284,7 @@
     "src/lib/roleAssignment.test.ts",
     "src/lib/roleAssignment.ts",
     "src/lib/roles.ts",
-    "src/lib/shortcuts.ts"
+    "src/lib/rpcAusente.ts"
    ]
   },
   {
@@ -33711,8 +33851,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 370,
-   "lines": 28931,
+   "files": 372,
+   "lines": 29126,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -33820,8 +33960,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 14,
-   "lines": 4363,
+   "files": 16,
+   "lines": 4455,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -33836,6 +33976,8 @@
     "supabase/tests/05_policies_rls.sql",
     "supabase/tests/06_get_next_jobs_real.sql",
     "supabase/tests/agenda_job.test.sql",
+    "supabase/tests/agregados_de_entrega.setup.sql",
+    "supabase/tests/agregados_de_entrega.test.sql",
     "supabase/tests/geo_functions.test.sql",
     "supabase/tests/geo_trigger_recuperado.test.sql",
     "supabase/tests/retry_job.test.sql",
@@ -36158,6 +36300,9 @@
    "TEST_ADMIN_PASSWORD": [
     "supabase/functions/_shared/contract.integration.test.ts"
    ],
+   "TZ": [
+    "src/hooks/__tests__/agregadosDeEntrega.paridade.test.ts"
+   ],
    "UAPI_CITY_ID": [
     "scripts/uapi-collector/collect.mjs"
    ],
@@ -36381,8 +36526,17 @@
    "get_cron_jobs_health": [
     "src/hooks/useCronJobsHealth.ts"
    ],
+   "get_entregas_por_motorista": [
+    "src/hooks/useDeliveryMetrics.ts"
+   ],
    "get_http_cron_health": [
     "src/hooks/useCronJobsHealth.ts"
+   ],
+   "get_mapa_de_calor_de_entregas": [
+    "src/hooks/useDeliveryHeatmapData.ts"
+   ],
+   "get_metricas_de_entrega": [
+    "src/hooks/useDeliveryMetrics.ts"
    ],
    "get_order_stats": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -61466,6 +61620,26 @@
     "name": "acima do tolerado satura em 999 e nao fica negativo"
    },
    {
+    "file": "src/hooks/__tests__/agregadosDeEntrega.paridade.test.ts",
+    "name": "paridade entre as RPCs de agregados e o calculo no navegador"
+   },
+   {
+    "file": "src/hooks/__tests__/agregadosDeEntrega.paridade.test.ts",
+    "name": "cartoes e graficos de Metricas de Entregas"
+   },
+   {
+    "file": "src/hooks/__tests__/agregadosDeEntrega.paridade.test.ts",
+    "name": "desempenho por motorista sobre todo o historico"
+   },
+   {
+    "file": "src/hooks/__tests__/agregadosDeEntrega.paridade.test.ts",
+    "name": "mapa de calor"
+   },
+   {
+    "file": "src/hooks/__tests__/agregadosDeEntrega.paridade.test.ts",
+    "name": "erro da RPC que nao seja "
+   },
+   {
     "file": "src/hooks/__tests__/driverFiltersUrl.test.ts",
     "name": "filtros de motorista na URL"
    },
@@ -78382,6 +78556,16 @@
     "using": "true",
     "check": "true",
     "src": "supabase/tests/05_policies_rls.sql"
+   },
+   {
+    "name": "ve_quem_tem_papel",
+    "table": "lalamove_orders",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "current_setting('teste.papel', true) = 'operador'",
+    "check": "",
+    "src": "supabase/tests/agregados_de_entrega.setup.sql"
    }
   ],
   "db_triggers": [
@@ -81025,6 +81209,51 @@
      "lalamove_status_history"
     ]
    },
+   "get_metricas_de_entrega": {
+    "args": "p_from timestamptz, p_hoje timestamptz",
+    "returns": "json",
+    "lang": "sql",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "WITH base AS ( SELECT o.status::text AS status, o.vehicle_type::text AS vehicle_type, o.created_at, CASE WHEN o.status::text = 'COMPLETED' THEN floor(extract(epoch FROM o.actual_delivery) * 1000) - floor(extract(epoch FROM o.scheduled_at) * 1000) END AS duracao_ms FROM public.lalamove_orders o WHERE o.created_at >= p_from ) SELECT json_build_object( 'total', count(*), 'today_total', count(*) FILTER (WHERE created_at >= p_hoje), 'today_completed', count(*) FILTER (WHERE created_at >= p_hoje AND status = 'COMPLETED'), 'today_cancelled', count(*) FILTER (WHERE created_at >= p_hoje AND status IN ('CANCELLED', 'REJECTED')), 'duration_sum_ms', coalesce(sum(duracao_ms) FILTER (WHERE duracao_ms > 0 …",
+    "raises": [],
+    "tables": [
+     "base",
+     "lalamove_orders",
+     "o"
+    ]
+   },
+   "get_entregas_por_motorista": {
+    "args": "",
+    "returns": "json",
+    "lang": "sql",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "WITH base AS ( SELECT o.driver_id, o.status::text AS status, CASE WHEN o.status::text = 'COMPLETED' THEN floor(extract(epoch FROM o.actual_delivery) * 1000) - floor(extract(epoch FROM o.scheduled_at) * 1000) END AS duracao_ms FROM public.lalamove_orders o WHERE o.driver_id IS NOT NULL ), por_motorista AS ( SELECT driver_id, count(*) AS total, count(*) FILTER (WHERE status = 'COMPLETED') AS completed, count(*) FILTER (WHERE status IN ('CANCELLED', 'REJECTED')) AS cancelled, coalesce(sum(duracao_ms) FILTER (WHERE duracao_ms > 0 AND duracao_ms < 86400000), 0) AS duration_sum_ms, count(*) FILTER (WHERE duracao_ms > 0 AND duracao_ms < 86400000) AS duration_count FROM base GROUP BY driver_id ) SEL …",
+    "raises": [],
+    "tables": [
+     "base",
+     "lalamove_orders",
+     "o",
+     "por_motorista"
+    ]
+   },
+   "get_mapa_de_calor_de_entregas": {
+    "args": "p_from timestamptz",
+    "returns": "json",
+    "lang": "sql",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "WITH base AS ( SELECT o.status::text AS status, o.pickup_latitude, o.pickup_longitude, o.delivery_latitude, o.delivery_longitude, o.delivery_address, row_number() OVER (ORDER BY o.created_at, o.id) AS ordem FROM public.lalamove_orders o WHERE o.created_at >= p_from ) SELECT json_build_object( 'total', count(*), 'completed', count(*) FILTER (WHERE status = 'COMPLETED'), 'pickups', ( SELECT coalesce(json_agg(json_build_object('lat', g.lat, 'lng', g.lng, 'count', g.n) ORDER BY g.ordem), '[]'::json) FROM ( SELECT pickup_latitude AS lat, pickup_longitude AS lng, count(*) AS n, min(ordem) AS ordem FROM base WHERE pickup_latitude <> 0 AND pickup_longitude <> 0 GROUP BY pickup_latitude, pickup_longi …",
+    "raises": [],
+    "tables": [
+     "base",
+     "lalamove_orders"
+    ]
+   },
    "eventos_reprocessar_sem_tratador": {
     "args": "p_tipo text default null, p_desde timestamptz default null, p_limite int default 200",
     "returns": "integer",
@@ -82741,6 +82970,21 @@
      "job_queue"
     ]
    },
+   "conferir_agregados": {
+    "args": "",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/agregados_de_entrega.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE f jsonb := current_setting('teste.fixture')::jsonb; c jsonb := f -> 'chamadas'; obtido jsonb; nome text; BEGIN FOREACH nome IN ARRAY ARRAY['get_metricas_de_entrega','get_entregas_por_motorista','get_mapa_de_calor_de_entregas'] LOOP obtido := CASE nome WHEN 'get_metricas_de_entrega' THEN public.get_metricas_de_entrega( (c -> nome ->> 'p_from')::timestamptz, (c -> nome ->> 'p_hoje')::timestamptz)::jsonb WHEN 'get_entregas_por_motorista' THEN public.get_entregas_por_motorista()::jsonb ELSE public.get_mapa_de_calor_de_entregas((c -> nome ->> 'p_from')::timestamptz)::jsonb END; IF obtido IS DISTINCT FROM f -> 'rpc' -> nome THEN RAISE EXCEPTION '% divergiu do fixture: %', nome, obtido; END …",
+    "raises": [
+     "% divergiu do fixture: %"
+    ],
+    "tables": [
+     "f"
+    ]
+   },
    "http_post": {
     "args": "url text, headers jsonb DEFAULT '{}'::jsonb, body jsonb DEFAULT '{}'::jsonb, timeout_milliseconds integer DEFAULT 5000",
     "returns": "bigint",
@@ -83357,6 +83601,11 @@
     "function": "assert_true",
     "msg": "FALHOU: %",
     "src": "supabase/tests/02_scenarios.sql"
+   },
+   {
+    "function": "conferir_agregados",
+    "msg": "% divergiu do fixture: %",
+    "src": "supabase/tests/agregados_de_entrega.test.sql"
    }
   ],
   "db_generated": [],
@@ -85818,7 +86067,8 @@
      "authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)",
      "authenticated: has_role(auth.uid(), 'operator'::app_role)",
      "authenticated: public.has_role(auth.uid(), 'viewer'::app_role)",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: current_setting('teste.papel', true) = 'operador'"
     ],
     "INSERT": [
      "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
@@ -86773,6 +87023,8 @@
    "scripts/ci/check-bundle-secrets.mjs",
    "scripts/ci/check-bundle-secrets.unit.mjs",
    "scripts/ci/check-migrations-least-privilege.unit.mjs",
+   "scripts/ci/check-migrations-rls.mjs",
+   "scripts/ci/check-migrations-rls.unit.mjs",
    "scripts/ci/check-pr-workflow-secrets.unit.mjs",
    "scripts/ci/vercel-env-baseline.mjs",
    "scripts/ci/vercel-env-baseline.unit.mjs",
@@ -86988,7 +87240,9 @@
    "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql",
    "supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql",
    "supabase/migrations/20261224230000_enfileirar_job_reconcilia_agenda_e_metadata.sql",
+   "supabase/migrations/20261226161602_fecha_rls_system_logs.sql",
    "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql",
+   "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql",
    "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
    "supabase/migrations/20261227100100_listar_operadores_mensagem.sql",
    "supabase/migrations/20261228090000_revoke_execute_funcoes_internas_redefinidas.sql",
@@ -87031,6 +87285,7 @@
    "supabase/tests/04_rls_negativa.sql",
    "supabase/tests/05_policies_rls.sql",
    "supabase/tests/agenda_job.test.sql",
+   "supabase/tests/agregados_de_entrega.setup.sql",
    "supabase/tests/retry_job.test.sql",
    "supabase/tests/transicao_status_pedido.test.sql",
    "supabase/tests/webhook_status_job.test.sql"
@@ -91659,6 +91914,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "get_metricas_de_entrega",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_entregas_por_motorista",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_mapa_de_calor_de_entregas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_metricas_de_entrega",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_entregas_por_motorista",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_mapa_de_calor_de_entregas",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -94537,6 +94840,14 @@
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select",
+    "object": "lalamove_orders",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/tests/agregados_de_entrega.setup.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "entregar_webhook_status_job",
@@ -97159,7 +97470,7 @@
   },
   "e2e/helpers/fluxo.ts": {
    "path": "e2e/helpers/fluxo.ts",
-   "lines": 179,
+   "lines": 190,
    "exports": [
     "type LinhasFixture",
     "type PapelSintetico",
@@ -98633,6 +98944,34 @@
   "scripts/ci/check-migrations-least-privilege.unit.mjs": {
    "path": "scripts/ci/check-migrations-least-privilege.unit.mjs",
    "lines": 93,
+   "uses_service_role": true
+  },
+  "scripts/ci/check-migrations-rls.mjs": {
+   "path": "scripts/ci/check-migrations-rls.mjs",
+   "lines": 156,
+   "exports": [
+    "function semComentarios",
+    "function violacoesDoSql",
+    "function auditar",
+    "function lerMigrations",
+    "function lerBaseline"
+   ],
+   "rule_comments": [
+    "// Regra cobrada, por arquivo:",
+    "// Limite conhecido: e leitura de texto. Expressao montada em tempo de execucao"
+   ],
+   "doc": "!/usr/bin/env node Guard de RLS nas migrations. Regra cobrada, por arquivo: 1. toda tabela criada (exceto TEMP) recebe ENABLE ROW LEVEL SECURITY no mesmo arquivo -- sem isso a chave publica do bundle le e escreve a tabela. Vale tambem para particao, que nao herda o RLS no acesso direto; 2. nenhuma p …",
+   "uses_service_role": true
+  },
+  "scripts/ci/check-migrations-rls.unit.mjs": {
+   "path": "scripts/ci/check-migrations-rls.unit.mjs",
+   "lines": 79,
+   "params": [
+    {
+     "name": "RLS",
+     "value": "'ALTER TABLE public.x ENABLE ROW LEVEL SECURITY;'"
+    }
+   ],
    "uses_service_role": true
   },
   "scripts/ci/check-pr-workflow-secrets.mjs": {
@@ -110787,7 +111126,7 @@
   },
   "src/hooks/useDeliveryHeatmapData.ts": {
    "path": "src/hooks/useDeliveryHeatmapData.ts",
-   "lines": 113,
+   "lines": 125,
    "exports": [
     "interface HeatmapPoint",
     "function useDeliveryHeatmapData"
@@ -110809,6 +111148,9 @@
      "status"
     ]
    },
+   "rpc": [
+    "get_mapa_de_calor_de_entregas"
+   ],
    "status_values": [
     {
      "field": "status",
@@ -110825,7 +111167,7 @@
   },
   "src/hooks/useDeliveryMetrics.ts": {
    "path": "src/hooks/useDeliveryMetrics.ts",
-   "lines": 341,
+   "lines": 409,
    "exports": [
     "interface DeliveryMetrics",
     "interface DriverDeliveryStats",
@@ -110844,11 +111186,11 @@
      "op": "select"
     },
     {
-     "table": "drivers",
+     "table": "lalamove_orders",
      "op": "select"
     },
     {
-     "table": "lalamove_orders",
+     "table": "drivers",
      "op": "select"
     },
     {
@@ -110880,6 +111222,10 @@
      "total_deliveries"
     ]
    },
+   "rpc": [
+    "get_entregas_por_motorista",
+    "get_metricas_de_entrega"
+   ],
    "errors": [
     "Contagem por dia maior que a do periodo: limites de fuso inconsistentes"
    ],
@@ -115335,6 +115681,22 @@
     "5000"
    ]
   },
+  "src/hooks/__tests__/agregadosDeEntrega.paridade.test.ts": {
+   "path": "src/hooks/__tests__/agregadosDeEntrega.paridade.test.ts",
+   "lines": 148,
+   "is_test": true,
+   "env": [
+    "TZ"
+   ],
+   "doc": "Metricas de Entregas e Mapa de Calor: a tela tem de mostrar os mesmos numeros pela RPC e pelo calculo no navegador (usado enquanto a migration nao esta aplicada). O bloco `rpc` do fixture e o que o Postgres devolve para as mesmas linhas — conferido por supabase/tests/agregados_de_entrega.test.sql.",
+   "tests": [
+    "paridade entre as RPCs de agregados e o calculo no navegador",
+    "cartoes e graficos de Metricas de Entregas",
+    "desempenho por motorista sobre todo o historico",
+    "mapa de calor",
+    "erro da RPC que nao seja "
+   ]
+  },
   "src/hooks/__tests__/driverFiltersUrl.test.ts": {
    "path": "src/hooks/__tests__/driverFiltersUrl.test.ts",
    "lines": 37,
@@ -115721,7 +116083,7 @@
   },
   "src/hooks/__tests__/useDeliveryMetrics.test.ts": {
    "path": "src/hooks/__tests__/useDeliveryMetrics.test.ts",
-   "lines": 232,
+   "lines": 236,
    "is_test": true,
    "tests": [
     "useDeliveryMetrics",
@@ -116993,7 +117355,7 @@
   },
   "src/integrations/supabase/types/functions.tables.ts": {
    "path": "src/integrations/supabase/types/functions.tables.ts",
-   "lines": 661,
+   "lines": 673,
    "exports": [
     "type functions_t"
    ]
@@ -118763,6 +119125,14 @@
     "* `true` se `role` atende (ou supera) o nível de `required`. */"
    ],
    "doc": "Fonte de verdade única para papéis e hierarquia de acesso (item 48). Todas as camadas (roteamento, sidebar, gates de permissão) leem daqui para não divergirem a ordem dos papéis. `roleHierarchy` é a ordem numérica usada nas comparações \"admin > manager > operator > viewer\"."
+  },
+  "src/lib/rpcAusente.ts": {
+   "path": "src/lib/rpcAusente.ts",
+   "lines": 9,
+   "exports": [
+    "function rpcAusente"
+   ],
+   "doc": "A migration e aplicada a mao, depois do merge: ate la a funcao nao existe no banco (PGRST202 no PostgREST, 42883 no Postgres) e a tela segue pelo caminho antigo. Qualquer outro erro continua sendo erro."
   },
   "src/lib/shortcuts.ts": {
    "path": "src/lib/shortcuts.ts",
@@ -138303,9 +138673,19 @@
     "notify_whatsapp"
    ]
   },
+  "supabase/migrations/20261226161602_fecha_rls_system_logs.sql": {
+   "path": "supabase/migrations/20261226161602_fecha_rls_system_logs.sql",
+   "lines": 34,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql": {
    "path": "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql",
    "lines": 53,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql": {
+   "path": "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql",
+   "lines": 161,
    "uses_service_role": true
   },
   "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql": {
@@ -138777,6 +139157,17 @@
    ],
    "uses_service_role": true
   },
+  "supabase/tests/agregados_de_entrega.setup.sql": {
+   "path": "supabase/tests/agregados_de_entrega.setup.sql",
+   "lines": 39,
+   "is_test": true,
+   "uses_service_role": true
+  },
+  "supabase/tests/agregados_de_entrega.test.sql": {
+   "path": "supabase/tests/agregados_de_entrega.test.sql",
+   "lines": 53,
+   "is_test": true
+  },
   "supabase/tests/geo_functions.test.sql": {
    "path": "supabase/tests/geo_functions.test.sql",
    "lines": 55,
@@ -138815,12 +139206,65 @@
   }
  },
  "git": {
-  "sha": "bf02a0dd113c128591f7ba8521143786bceafb41",
+  "sha": "c338a4014273ea65da6ed1c28d7699d60b9640ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
    {
-    "sha": "bf02a0dd",
+    "sha": "c338a40",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore(migrations): ledger registra as 5 migrations ja aplicadas em producao (#1820)",
+    "files": [
+     "supabase/migrations-ledger.txt"
+    ]
+   },
+   {
+    "sha": "cf4f36f",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "perf(relatorios): agrega métricas de entrega e mapa de calor no banco (#1801)",
+    "files": [
+     "e2e/helpers/fluxo.ts",
+     "inventario/estado/rotas.json",
+     "src/hooks/__tests__/agregadosDeEntrega.paridade.test.ts",
+     "src/hooks/__tests__/useDeliveryMetrics.test.ts",
+     "src/hooks/useDeliveryHeatmapData.ts",
+     "src/hooks/useDeliveryMetrics.ts",
+     "src/integrations/supabase/types/functions.tables.ts",
+     "src/lib/rpcAusente.ts",
+     "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql",
+     "supabase/tests/README.md",
+     "supabase/tests/agregados_de_entrega.setup.sql",
+     "supabase/tests/agregados_de_entrega.test.sql",
+     "supabase/tests/fixtures/agregados_de_entrega.json",
+     "supabase/tests/run.sh"
+    ]
+   },
+   {
+    "sha": "9a335b7",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(banco): restringe system_logs em banco recriado pelas migrations (#1799)",
+    "files": [
+     "docs/LGPD_SISTEMA.md",
+     "docs/LOGGING_AND_HEALTH.md",
+     "supabase/migrations/20261226161602_fecha_rls_system_logs.sql"
+    ]
+   },
+   {
+    "sha": "9cad8a6",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore(ci): guarda de RLS para migrations novas (#1802)",
+    "files": [
+     "scripts/ci/check-migrations-rls.mjs",
+     "scripts/ci/check-migrations-rls.unit.mjs",
+     "scripts/ci/migrations-rls-baseline.json"
+    ]
+   },
+   {
+    "sha": "bf02a0d",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(login-guard): exige sessão para limpar tentativas e freia o registro anônimo (#1794)",
@@ -138834,7 +139278,7 @@
     ]
    },
    {
-    "sha": "d89e6c72",
+    "sha": "d89e6c7",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(webhook): grava status do pedido e historico na mesma transacao (#1800)",
@@ -138862,7 +139306,7 @@
     ]
    },
    {
-    "sha": "72d30ede",
+    "sha": "72d30ed",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci(alerta): abre issue quando um workflow da main falha (#1807)",
@@ -138874,7 +139318,7 @@
     ]
    },
    {
-    "sha": "7b295233",
+    "sha": "7b29523",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "docs(agentes): corrige afirmacoes falsas nos documentos lidos por agentes (#1806)",
@@ -138888,7 +139332,7 @@
     ]
    },
    {
-    "sha": "ea95dfdd",
+    "sha": "ea95dfd",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(camadas): trava acesso novo ao banco em componentes e paginas (#1804)",
@@ -138902,7 +139346,7 @@
     ]
    },
    {
-    "sha": "c5129697",
+    "sha": "c512969",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(pedidos): unifica as listas de status e destrava eventos da Lalamove (#1797)",
@@ -138938,7 +139382,7 @@
     ]
    },
    {
-    "sha": "810d20ad",
+    "sha": "810d20a",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1813)",
@@ -138947,7 +139391,7 @@
     ]
    },
    {
-    "sha": "d26a06c2",
+    "sha": "d26a06c",
     "date": "2026-12-27",
     "author": "github-actions[bot]",
     "subject": "chore: atualiza o grafo do Graphify [auto] (#1814)",
@@ -138957,7 +139401,7 @@
     ]
    },
    {
-    "sha": "0960a40d",
+    "sha": "0960a40",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "feat(eventos): kit promo-tarefas 0.23.0, despachante da malha e banco do barramento (#1812)",
@@ -138994,7 +139438,7 @@
     ]
    },
    {
-    "sha": "33406c84",
+    "sha": "33406c8",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)",
@@ -139003,7 +139447,7 @@
     ]
    },
    {
-    "sha": "cc7dfacc",
+    "sha": "cc7dfac",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "ci: E2E só quando a PR muda a interface (#1811)",
@@ -139013,7 +139457,7 @@
     ]
    },
    {
-    "sha": "270d18ca",
+    "sha": "270d18c",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)",
@@ -139026,7 +139470,7 @@
     ]
    },
    {
-    "sha": "d2e17f99",
+    "sha": "d2e17f9",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)",
@@ -139040,7 +139484,7 @@
     ]
    },
    {
-    "sha": "53ed6eb1",
+    "sha": "53ed6eb",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)",
@@ -139050,7 +139494,7 @@
     ]
    },
    {
-    "sha": "886a2e27",
+    "sha": "886a2e2",
     "date": "2026-12-26",
     "author": "dependabot[bot]",
     "subject": "chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)",
@@ -139059,7 +139503,7 @@
     ]
    },
    {
-    "sha": "6cb21cf2",
+    "sha": "6cb21cf",
     "date": "2026-12-26",
     "author": "dependabot[bot]",
     "subject": "chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)",
@@ -139068,7 +139512,7 @@
     ]
    },
    {
-    "sha": "d2ef9e01",
+    "sha": "d2ef9e0",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)",
@@ -139077,7 +139521,7 @@
     ]
    },
    {
-    "sha": "00859837",
+    "sha": "0085983",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)",
@@ -139086,7 +139530,7 @@
     ]
    },
    {
-    "sha": "8a0d9c52",
+    "sha": "8a0d9c5",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)",
@@ -139149,7 +139593,7 @@
     ]
    },
    {
-    "sha": "a195e5d6",
+    "sha": "a195e5d",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "security(notification): exige papel operator+ para disparar notificacao (#1775)",
@@ -139159,7 +139603,7 @@
     ]
    },
    {
-    "sha": "3ccb7903",
+    "sha": "3ccb790",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)",
@@ -139169,7 +139613,7 @@
     ]
    },
    {
-    "sha": "4b6714e3",
+    "sha": "4b6714e",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)",
@@ -139179,7 +139623,7 @@
     ]
    },
    {
-    "sha": "5a6e7867",
+    "sha": "5a6e786",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)",
@@ -139189,7 +139633,7 @@
     ]
    },
    {
-    "sha": "1f42d1d2",
+    "sha": "1f42d1d",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)",
@@ -139199,7 +139643,7 @@
     ]
    },
    {
-    "sha": "a8ebe33e",
+    "sha": "a8ebe33",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)",
@@ -139211,56 +139655,13 @@
     ]
    },
    {
-    "sha": "aacf857e",
+    "sha": "aacf857",
     "date": "2026-12-26",
     "author": "adm01-debug",
     "subject": "fix(a11y): busca de CEP avisa o erro e o endereco encontrado (#1783)",
     "files": [
      "src/components/orders/CepQuickFill.anuncio.test.tsx",
      "src/components/orders/CepQuickFill.tsx"
-    ]
-   },
-   {
-    "sha": "74550f95",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): caixas de selecao de pedido dizem qual pedido marcam (#1782)",
-    "files": [
-     "src/components/dashboard/__tests__/selecaoPedidos.nome.test.tsx",
-     "src/components/dashboard/ordersTable/OrderCard.tsx",
-     "src/components/dashboard/ordersTable/OrdersTableDesktop.tsx"
-    ]
-   },
-   {
-    "sha": "3b6ef5e5",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): interruptores de permissao dizem qual permissao ligam (#1781)",
-    "files": [
-     "src/pages/permissions/PermissionModuleList.tsx",
-     "src/pages/permissions/__tests__/PermissionModuleList.nomes.test.tsx"
-    ]
-   },
-   {
-    "sha": "0d648133",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): preenchimento automatico e nome dos controles no acesso (#1780)",
-    "files": [
-     "src/pages/AuthPage.tsx",
-     "src/pages/ForgotPasswordPage.tsx",
-     "src/pages/ResetPasswordPage.tsx",
-     "src/pages/__tests__/autenticacao.preenchimento.test.tsx"
-    ]
-   },
-   {
-    "sha": "5ac8c090",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): previa do pedido acessivel por teclado (#1779)",
-    "files": [
-     "src/components/ui/hover-preview.teclado.test.tsx",
-     "src/components/ui/hover-preview.tsx"
     ]
    }
   ],
@@ -139272,6 +139673,26 @@
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "supabase/migrations-ledger.txt",
+    2
+   ],
+   [
+    "inventario/estado/rotas.json",
+    2
+   ],
+   [
+    "src/hooks/__tests__/useDeliveryMetrics.test.ts",
+    2
+   ],
+   [
+    "src/hooks/useDeliveryMetrics.ts",
+    2
+   ],
+   [
+    "supabase/tests/run.sh",
+    2
    ],
    [
     "supabase/functions/login-guard/index.ts",
@@ -139324,26 +139745,6 @@
    [
     ".github/workflows/contexto.yml",
     2
-   ],
-   [
-    "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    2
-   ],
-   [
-    "package-lock.json",
-    2
-   ],
-   [
-    "supabase/functions/send-notification/index.ts",
-    2
-   ],
-   [
-    "docs/agentes/banco.md",
-    1
-   ],
-   [
-    "supabase/functions/login-guard/index.test.ts",
-    1
    ]
   ]
  }

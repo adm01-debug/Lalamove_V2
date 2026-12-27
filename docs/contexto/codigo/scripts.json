@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 135,
+ "total": 136,
  "nota": "scripts soltos na raiz de scripts/ são legado de sessões antigas (alguns com segredo commitado) — ver AGENTS.md; automação nova vai em scripts/<nome>/ com README.",
  "scripts": [
   {
@@ -341,6 +341,17 @@
    "workflows": [
     "ci.yml"
    ],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-migrations-rls.mjs",
+   "pasta": "scripts/ci",
+   "descricao": "Guard de RLS nas migrations. Regra cobrada, por arquivo:",
+   "linhas": 156,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
    "solto_na_raiz_de_scripts": false,
    "orfao": false
   },

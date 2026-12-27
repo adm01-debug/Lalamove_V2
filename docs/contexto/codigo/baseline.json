@@ -2,138 +2,138 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "bf02a0dd113c128591f7ba8521143786bceafb41",
+  "commit": "c338a4014273ea65da6ed1c28d7699d60b9640ce",
   "branch": "main",
-  "data_commit": "2026-12-27T13:49:22+00:00",
+  "data_commit": "2026-12-27T11:42:23-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
    {
-    "sha": "bf02a0dd",
+    "sha": "c338a40",
+    "data": "2026-12-27",
+    "assunto": "chore(migrations): ledger registra as 5 migrations ja aplicadas em producao (#1820)"
+   },
+   {
+    "sha": "cf4f36f",
+    "data": "2026-12-27",
+    "assunto": "perf(relatorios): agrega métricas de entrega e mapa de calor no banco (#1801)"
+   },
+   {
+    "sha": "9a335b7",
+    "data": "2026-12-27",
+    "assunto": "fix(banco): restringe system_logs em banco recriado pelas migrations (#1799)"
+   },
+   {
+    "sha": "9cad8a6",
+    "data": "2026-12-27",
+    "assunto": "chore(ci): guarda de RLS para migrations novas (#1802)"
+   },
+   {
+    "sha": "bf02a0d",
     "data": "2026-12-27",
     "assunto": "fix(login-guard): exige sessão para limpar tentativas e freia o registro anônimo (#1794)"
    },
    {
-    "sha": "d89e6c72",
+    "sha": "d89e6c7",
     "data": "2026-12-27",
     "assunto": "fix(webhook): grava status do pedido e historico na mesma transacao (#1800)"
    },
    {
-    "sha": "72d30ede",
+    "sha": "72d30ed",
     "data": "2026-12-27",
     "assunto": "ci(alerta): abre issue quando um workflow da main falha (#1807)"
    },
    {
-    "sha": "7b295233",
+    "sha": "7b29523",
     "data": "2026-12-27",
     "assunto": "docs(agentes): corrige afirmacoes falsas nos documentos lidos por agentes (#1806)"
    },
    {
-    "sha": "ea95dfdd",
+    "sha": "ea95dfd",
     "data": "2026-12-27",
     "assunto": "chore(camadas): trava acesso novo ao banco em componentes e paginas (#1804)"
    },
    {
-    "sha": "c5129697",
+    "sha": "c512969",
     "data": "2026-12-27",
     "assunto": "fix(pedidos): unifica as listas de status e destrava eventos da Lalamove (#1797)"
    },
    {
-    "sha": "810d20ad",
+    "sha": "810d20a",
     "data": "2026-12-27",
     "assunto": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1813)"
    },
    {
-    "sha": "d26a06c2",
+    "sha": "d26a06c",
     "data": "2026-12-27",
     "assunto": "chore: atualiza o grafo do Graphify [auto] (#1814)"
    },
    {
-    "sha": "0960a40d",
+    "sha": "0960a40",
     "data": "2026-12-27",
     "assunto": "feat(eventos): kit promo-tarefas 0.23.0, despachante da malha e banco do barramento (#1812)"
    },
    {
-    "sha": "33406c84",
+    "sha": "33406c8",
     "data": "2026-12-26",
     "assunto": "ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)"
    },
    {
-    "sha": "cc7dfacc",
+    "sha": "cc7dfac",
     "data": "2026-12-26",
     "assunto": "ci: E2E só quando a PR muda a interface (#1811)"
    },
    {
-    "sha": "270d18ca",
+    "sha": "270d18c",
     "data": "2026-12-26",
     "assunto": "fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)"
    },
    {
-    "sha": "d2e17f99",
+    "sha": "d2e17f9",
     "data": "2026-12-26",
     "assunto": "feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)"
    },
    {
-    "sha": "53ed6eb1",
+    "sha": "53ed6eb",
     "data": "2026-12-26",
     "assunto": "fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)"
    },
    {
-    "sha": "886a2e27",
+    "sha": "886a2e2",
     "data": "2026-12-26",
     "assunto": "chore(deps): bump semver from 6.3.1 to 6.3.2 (#1756)"
    },
    {
-    "sha": "6cb21cf2",
+    "sha": "6cb21cf",
     "data": "2026-12-26",
     "assunto": "chore(deps-dev): bump parse5 from 8.0.1 to 8.1.1 (#1757)"
    },
    {
-    "sha": "d2ef9e01",
+    "sha": "d2ef9e0",
     "data": "2026-12-26",
     "assunto": "chore(docs): fecha os 26 itens do Bitrix com prova de producao e de codigo (#1760)"
    },
    {
-    "sha": "00859837",
+    "sha": "0085983",
     "data": "2026-12-26",
     "assunto": "docs(auditoria): relatorio de contratos das edges e do front (25/12/2026) (#1762)"
    },
    {
-    "sha": "8a0d9c52",
+    "sha": "8a0d9c5",
     "data": "2026-12-26",
     "assunto": "feat(contratos): formato único de erro em todas as edges — 120 → 11 respostas fora do envelope (#1774)"
    },
    {
-    "sha": "a195e5d6",
+    "sha": "a195e5d",
     "data": "2026-12-26",
     "assunto": "security(notification): exige papel operator+ para disparar notificacao (#1775)"
    },
    {
-    "sha": "3ccb7903",
+    "sha": "3ccb790",
     "data": "2026-12-26",
     "assunto": "ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)"
-   },
-   {
-    "sha": "4b6714e3",
-    "data": "2026-12-26",
-    "assunto": "fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)"
-   },
-   {
-    "sha": "5a6e7867",
-    "data": "2026-12-26",
-    "assunto": "fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)"
-   },
-   {
-    "sha": "1f42d1d2",
-    "data": "2026-12-26",
-    "assunto": "fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)"
-   },
-   {
-    "sha": "a8ebe33e",
-    "data": "2026-12-26",
-    "assunto": "fix(a11y): liga o erro ao campo no bloqueio e na edicao de motorista (#1784)"
    }
   ],
-  "arquivos_mudados_7d": 496,
+  "arquivos_mudados_7d": 510,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 189
+    "mudancas": 188
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 161
+    "mudancas": 158
    },
    {
     "pasta": "src/components/layout",
@@ -156,11 +156,11 @@
     "mudancas": 136
    },
    {
-    "pasta": "src/components/map",
-    "mudancas": 94
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 96
    },
    {
-    "pasta": "src/hooks/__tests__",
+    "pasta": "src/components/map",
     "mudancas": 94
    },
    {
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "pasta": "supabase/functions/geo-gateway",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 143
+    "mudancas": 140
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -210,11 +210,11 @@
     "mudancas": 22
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 20
+    "arquivo": "supabase/migrations-ledger.txt",
+    "mudancas": 21
    },
    {
-    "arquivo": "supabase/migrations-ledger.txt",
+    "arquivo": "package.json",
     "mudancas": 20
    },
    {
@@ -246,10 +246,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 10
    },
@@ -259,6 +255,10 @@
    },
    {
     "arquivo": "performance-budget.json",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/App.tsx",
     "mudancas": 10
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2407,
-  "arquivos_codigo": 1655,
-  "linhas_codigo": 242366,
+  "arquivos_total": 2417,
+  "arquivos_codigo": 1659,
+  "linhas_codigo": 242865,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -326,11 +326,11 @@
   "hooks": 158,
   "edge_functions": 36,
   "tabelas": 106,
-  "migrations": 370,
+  "migrations": 372,
   "cron_jobs": 39,
-  "testes": 685,
+  "testes": 689,
   "workflows": 12,
-  "scripts": 135,
+  "scripts": 136,
   "docs_md": 192
  },
  "por_pasta": {
@@ -392,7 +392,7 @@
   },
   "e2e/helpers": {
    "arquivos": 7,
-   "linhas": 447
+   "linhas": 458
   },
   "e2e/livemap-route.e2e.ts": {
    "arquivos": 1,
@@ -499,8 +499,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 90,
-   "linhas": 15352
+   "arquivos": 92,
+   "linhas": 15587
   },
   "scripts/contratos": {
    "arquivos": 2,
@@ -571,8 +571,8 @@
    "linhas": 1436
   },
   "src/hooks": {
-   "arquivos": 236,
-   "linhas": 30969
+   "arquivos": 237,
+   "linhas": 31201
   },
   "src/i18n": {
    "arquivos": 2,
@@ -580,11 +580,11 @@
   },
   "src/integrations": {
    "arquivos": 23,
-   "linhas": 6518
+   "linhas": 6530
   },
   "src/lib": {
-   "arquivos": 139,
-   "linhas": 11192
+   "arquivos": 140,
+   "linhas": 11201
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -698,7 +698,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/types/functions.tables.ts",
-   "linhas": 661
+   "linhas": 673
   },
   {
    "arquivo": "src/services/drivers.ts",
@@ -735,7 +735,7 @@
  ],
  "qualidade": {
   "any": 166,
-  "console_log": 476,
+  "console_log": 478,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,
@@ -888,6 +888,7 @@
   "env_usadas_nao_declaradas": [
    "DEV",
    "PROD",
+   "TZ",
    "VITE_GOOGLE_MAPS_BROWSER_KEY",
    "VITE_GOOGLE_MAPS_MAP_ID"
   ],
