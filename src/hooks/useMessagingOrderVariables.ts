@@ -17,9 +17,7 @@ const COLUNAS_PEDIDO = [
   'pickup_address',
   'delivery_address',
   'customer_name',
-  'customer_phone',
   'pickup_contact_name',
-  'pickup_contact_phone',
   'scheduled_at',
   'estimated_delivery',
   'share_link',
@@ -139,18 +137,26 @@ export function useVariaveisDoPedido(orderId: string | null) {
     staleTime: 60_000,
     queryFn: async (): Promise<VariaveisDePrevia> => {
       if (!orderId) return {};
-      const { data: pedido, error } = await supabase
-        .from('lalamove_orders')
-        .select(COLUNAS_PEDIDO)
-        .eq('id', orderId)
-        .maybeSingle();
+      // Telefone vem da visao, que decide pelo papel; a tabela nao o entrega.
+      const [{ data: pedido, error }, { data: telefones, error: erroTelefones }] = await Promise.all([
+        supabase.from('lalamove_orders').select(COLUNAS_PEDIDO).eq('id', orderId).maybeSingle(),
+        supabase
+          .from('orders_operator_view')
+          .select('customer_phone, pickup_contact_phone')
+          .eq('id', orderId)
+          .maybeSingle(),
+      ]);
       if (error) throw error;
+      if (erroTelefones) throw erroTelefones;
       const { data: stops } = await supabase
         .from('lalamove_stops')
         .select('address, contact_name, contact_phone, completed_at, stop_index')
         .eq('order_id', orderId)
         .order('stop_index', { ascending: true });
-      return variaveisDoPedido(pedido as LinhaPedido | null, (stops ?? []) as StopParaPrevia[]);
+      const linha = pedido
+        ? { ...(pedido as unknown as LinhaPedido), ...(telefones as unknown as LinhaPedido | null) }
+        : null;
+      return variaveisDoPedido(linha, (stops ?? []) as StopParaPrevia[]);
     },
   });
 }

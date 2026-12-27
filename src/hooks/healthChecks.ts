@@ -112,8 +112,8 @@ export async function checkRealtime(): Promise<ComponentHealth> {
 export async function checkCache(): Promise<ComponentHealth> {
   const startTime = performance.now();
   try {
-    const { count: ordersCount, error: ordersError } = await supabase.from('lalamove_orders').select('*', { count: 'exact', head: true });
-    const { count: driversCount, error: driversError } = await supabase.from('drivers').select('*', { count: 'exact', head: true });
+    const { count: ordersCount, error: ordersError } = await supabase.from('lalamove_orders').select('id', { count: 'exact', head: true });
+    const { count: driversCount, error: driversError } = await supabase.from('drivers').select('id', { count: 'exact', head: true });
     const latency = performance.now() - startTime;
     if (ordersError || driversError) {
       return { status: 'degraded', latency, message: 'Some tables unreachable', lastChecked: new Date().toISOString() };
