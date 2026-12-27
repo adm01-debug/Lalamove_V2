@@ -108,6 +108,32 @@ async function instalarFixtures(
       ]),
     }),
   );
+  // Item 796: a leitura de pedido do app sai de `orders_operator_view`, nao de
+  // `lalamove_orders`. Sem esta rota a rede de seguranca acima responde lista
+  // vazia, o detalhe `?pedido=<id>` conclui "nao encontrado" e o modal nunca abre.
+  await page.route(/\/rest\/v1\/orders_operator_view(\?|$)/, (rota) => {
+    const objetoUnico = (rota.request().headers()['accept'] ?? '').includes('vnd.pgrst.object');
+    const corpo = linhas['lalamove_orders'] ?? [];
+    if (objetoUnico && corpo.length === 0) {
+      return rota.fulfill({
+        status: 406,
+        contentType: 'application/json',
+        headers: { 'content-range': '*/0', 'content-profile': 'public' },
+        body: JSON.stringify({ code: 'PGRST116', message: 'Nenhuma linha encontrada' }),
+      });
+    }
+    const faixa = corpo.length === 0 ? '0-0/0' : `0-${corpo.length - 1}/${corpo.length}`;
+    return rota.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      headers: {
+        'content-range': faixa,
+        'content-profile': 'public',
+        'access-control-expose-headers': 'content-range, content-profile',
+      },
+      body: JSON.stringify(objetoUnico ? corpo[0] : corpo),
+    });
+  });
   // Item 547: tabela extra pedida pela fixture (ex.: notification_messages,
   // lalamove_status_history) tambem responde o corpo da fixture.
   const tabelas = Array.from(new Set([...TABELAS_VAZIAS, ...Object.keys(linhas)]));
