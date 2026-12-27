@@ -32,3 +32,23 @@ describe('useDashboardDerived — motoristas de alto risco', () => {
     expect(countHighRisk([0, 1, 4.9])).toBe(0);
   });
 });
+
+describe('useDashboardDerived — pedidos perto do SLA', () => {
+  it('conta todo pedido com motorista e ignora quem ainda nao tem', () => {
+    const now = Date.now();
+    const estimatedDelivery = new Date(now + 10 * 60_000).toISOString();
+    const orders = ['MATCHED', 'ON_GOING', 'PICKED_UP', 'DELIVERING', 'PENDING', 'COMPLETED'].map(
+      (status) => ({ id: status, status, estimatedDelivery, createdAt: estimatedDelivery }),
+    );
+    const { result } = renderHook(() =>
+      useDashboardDerived({
+        ordersData: { orders } as unknown as Parameters<typeof useDashboardDerived>[0]['ordersData'],
+        approvals: [],
+        alerts: undefined,
+        stats: undefined,
+        nowTick: now,
+      }),
+    );
+    expect(result.current.nearSLACount).toBe(4);
+  });
+});

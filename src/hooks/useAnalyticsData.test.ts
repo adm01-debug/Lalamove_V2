@@ -1,5 +1,45 @@
-import { describe, expect, it } from 'vitest';
-import { analyticsChange, calcChangePercent, previousWindow } from '@/hooks/useAnalyticsData';
+import { describe, expect, it, vi } from 'vitest';
+import { renderHook } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { createElement, type ReactNode } from 'react';
+import {
+  analyticsChange,
+  calcChangePercent,
+  previousWindow,
+  useAnalyticsData,
+} from '@/hooks/useAnalyticsData';
+
+const filtros = vi.hoisted(() => [] as unknown[][]);
+
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: {
+    from: () => {
+      const q: Record<string, unknown> = {};
+      for (const m of ['select', 'gte', 'lte', 'order', 'limit']) q[m] = () => q;
+      q.in = (...args: unknown[]) => {
+        filtros.push(args);
+        return q;
+      };
+      q.then = (res: (v: unknown) => unknown) =>
+        Promise.resolve({ data: [], count: 0, error: null }).then(res);
+      return q;
+    },
+  },
+}));
+
+describe('useAnalyticsData — recorte por status', () => {
+  it('conta em andamento e pendentes pelo vocabulario unico', async () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
+    const wrapper = ({ children }: { children: ReactNode }) =>
+      createElement(QueryClientProvider, { client }, children);
+
+    const { result } = renderHook(() => useAnalyticsData(7), { wrapper });
+    await vi.waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    expect(filtros).toContainEqual(['status', ['MATCHED', 'ON_GOING', 'PICKED_UP', 'DELIVERING']]);
+    expect(filtros).toContainEqual(['status', ['PENDING', 'QUOTED', 'ASSIGNING_DRIVER']]);
+  });
+});
 
 describe('analyticsChange (A-059)', () => {
   it('nao devolve variacao inventada: sem base de comparacao = null', () => {

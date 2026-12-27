@@ -34,6 +34,8 @@ import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 import { normalizePhone } from "../_shared/phone.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
+import { STATUS_LIVE } from "../_shared/order-status-vocabulary.ts";
+import { statusDaImportacao } from "./statusImportacao.ts";
 import { publicarTransicao } from "../_shared/corridaEventos.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
 import { calcularEsperaDeCota, type CotaRegistrada } from "./cotaPreventiva.ts";
@@ -1175,23 +1177,17 @@ async function upsertOrderToDatabase(
   const distance = orderData.distance as Record<string, string> | undefined;
   const stops = orderData.stops as Array<Record<string, unknown>> | undefined;
 
-  // Map Lalamove status to our enum
-  const statusMap: Record<string, string> = {
-    'ASSIGNING_DRIVER': 'PENDING',
-    'ON_GOING': 'ON_GOING',
-    'PICKED_UP': 'PICKED_UP',
-    'DELIVERING': 'ON_GOING',
-    'COMPLETED': 'COMPLETED',
-    'CANCELED': 'CANCELLED',
-    'REJECTED': 'REJECTED',
-    'EXPIRED': 'EXPIRED',
-  };
-  const mappedStatus = statusMap[orderData.status as string] || 'PENDING';
+  const mappedStatus = await statusDaImportacao(
+    supabase,
+    logger,
+    orderData.orderId as string,
+    orderData.status,
+  );
 
   const order: Record<string, unknown> = {
     lalamove_id: orderData.orderId as string,
     quotation_id: orderData.quotationId as string || null,
-    status: mappedStatus,
+    ...(mappedStatus ? { status: mappedStatus } : {}),
     total_cost: priceBreakdown ? parseFloat(priceBreakdown.total) : 0,
     currency: priceBreakdown?.currency || 'BRL',
     share_link: orderData.shareLink as string || null,
@@ -1363,7 +1359,7 @@ async function syncActiveOrders(
   const { data: activeOrders, error } = await supabase
     .from('lalamove_orders')
     .select('id, lalamove_id')
-    .in('status', ['ASSIGNING_DRIVER', 'PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'DELIVERING']);
+    .in('status', [...STATUS_LIVE]);
 
   if (error || !activeOrders) {
     logger.error('Error fetching active orders:', error);

@@ -24,6 +24,7 @@ import { corsFor } from "../_shared/cors.ts";
 import { requireCronCaller } from "../_shared/dispatcher.ts";
 import { pickAlertRuleRows } from "../_shared/alert-rule.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { STATUS_CLOSED_ANY_SPELLING } from "../_shared/order-status-vocabulary.ts";
 import { runMessagingOpsAlerts } from "../_shared/messaging/ops-alerts.ts";
 import { dispatchAlertChannel } from "../_shared/messaging/ops-alert-channel.ts";
 
@@ -208,7 +209,7 @@ serve(async (req) => {
       // "motorista parado", "desvio de rota" e ate WhatsApp ao fornecedor sobre
       // uma entrega que ja acabou. Mesmo vocabulario usado no job-worker.
       const orderStatus = String(order.status ?? '').toUpperCase();
-      if (['COMPLETED', 'CANCELLED', 'CANCELED', 'REJECTED', 'EXPIRED', 'DELIVERED'].includes(orderStatus)) {
+      if ((STATUS_CLOSED_ANY_SPELLING as readonly string[]).includes(orderStatus)) {
         continue;
       }
 
