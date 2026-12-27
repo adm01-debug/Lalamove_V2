@@ -1,5 +1,4 @@
-beforeAll(() => { vi.setConfig({ testTimeout: 15000 }); });
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -8,7 +7,12 @@ const signIn = vi.fn();
 // Etapa 132: erro de validacao do login fica ligado ao campo (aria-invalid +
 // aria-describedby), nao apenas num toast.
 describe("AuthPage - erros ligados ao campo (etapa 132)", () => {
+  // `cleanup()` no `afterEach` roda DEPOIS do automatico do testing-library e
+  // com o React que o `resetModules` do proximo caso trouxe ? nao desmonta
+  // nada, e os dois formularios ficam no DOM. Limpar o container antes do
+  // `resetModules` resolve: cada caso comeca com a tela vazia.
   beforeEach(() => {
+    document.body.innerHTML = "";
     vi.resetModules();
     signIn.mockReset();
   });
@@ -38,6 +42,7 @@ describe("AuthPage - erros ligados ao campo (etapa 132)", () => {
         <AuthPage />
       </MemoryRouter>,
     );
+    console.log("DBG", document.querySelectorAll("label").length, Array.from(document.querySelectorAll("label")).map((l) => l.textContent + "->" + (l.htmlFor||"")).join(" | "), "inputs", document.querySelectorAll("input").length);
     return screen.getByLabelText(/Email/) as HTMLInputElement;
   };
 

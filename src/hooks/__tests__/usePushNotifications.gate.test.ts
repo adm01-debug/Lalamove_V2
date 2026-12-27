@@ -1,3 +1,4 @@
+import { beforeAll } from 'vitest';
 beforeAll(() => { vi.setConfig({ testTimeout: 15000 }); });
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
