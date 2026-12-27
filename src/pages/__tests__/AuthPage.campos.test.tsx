@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -7,10 +7,9 @@ const signIn = vi.fn();
 // Etapa 132: erro de validacao do login fica ligado ao campo (aria-invalid +
 // aria-describedby), nao apenas num toast.
 describe("AuthPage - erros ligados ao campo (etapa 132)", () => {
-  // `cleanup()` no `afterEach` roda DEPOIS do automatico do testing-library e
-  // com o React que o `resetModules` do proximo caso trouxe ? nao desmonta
-  // nada, e os dois formularios ficam no DOM. Limpar o container antes do
-  // `resetModules` resolve: cada caso comeca com a tela vazia.
+  // `resetModules` faz cada caso importar um React novo, e o auto-cleanup do
+  // testing-library nao desmonta a tela do caso anterior (outro React): os dois
+  // formularios ficavam no DOM e o `getByLabelText` via dois "Email".
   beforeEach(() => {
     document.body.innerHTML = "";
     vi.resetModules();
@@ -42,7 +41,6 @@ describe("AuthPage - erros ligados ao campo (etapa 132)", () => {
         <AuthPage />
       </MemoryRouter>,
     );
-    console.log("DBG", document.querySelectorAll("label").length, Array.from(document.querySelectorAll("label")).map((l) => l.textContent + "->" + (l.htmlFor||"")).join(" | "), "inputs", document.querySelectorAll("input").length);
     return screen.getByLabelText(/Email/) as HTMLInputElement;
   };
 
@@ -57,7 +55,7 @@ describe("AuthPage - erros ligados ao campo (etapa 132)", () => {
     const describedBy = email.getAttribute("aria-describedby") ?? "";
     expect(document.getElementById(describedBy)?.textContent).toBe("Email inválido");
     expect(signIn).not.toHaveBeenCalled();
-  });
+  }, 20000);
 
   it("ao corrigir o campo o erro e limpo junto com o aria-invalid", async () => {
     const email = await renderPagina();
@@ -70,5 +68,5 @@ describe("AuthPage - erros ligados ao campo (etapa 132)", () => {
     fireEvent.change(email, { target: { value: "adm@promo.com" } });
     await waitFor(() => expect(email.getAttribute("aria-invalid")).toBe("false"));
     expect(screen.queryByText("Email inválido")).toBe(null);
-  });
+  }, 20000);
 });

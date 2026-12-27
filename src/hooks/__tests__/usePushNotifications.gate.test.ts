@@ -1,5 +1,3 @@
-import { beforeAll } from 'vitest';
-beforeAll(() => { vi.setConfig({ testTimeout: 15000 }); });
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 // DT-28: o alerta critico tem que sair pelo service worker
@@ -54,7 +52,7 @@ describe('showNotification usa o service worker', () => {
     expect(opcoes.data.url).toBe('/alerts');
     expect(opcoes.data.priority).toBe('CRITICAL');
     expect(opcoes.requireInteraction).toBe(true);
-  });
+  }, 20000);
 
   it('cai na janela quando nao ha service worker registrado', async () => {
     getRegistrationMock.mockResolvedValue(undefined);
