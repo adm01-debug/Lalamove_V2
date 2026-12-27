@@ -34,6 +34,8 @@ import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 import { normalizePhone } from "../_shared/phone.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
+import { STATUS_LIVE } from "../_shared/order-status-vocabulary.ts";
+import { statusDaImportacao } from "./statusImportacao.ts";
 import { publicarTransicao } from "../_shared/corridaEventos.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
 import { calcularEsperaDeCota, type CotaRegistrada } from "./cotaPreventiva.ts";
@@ -739,10 +741,11 @@ async function persistirCotacao(
     const linha = descreverCotacao(result.data, request, createdBy);
     if (!linha) return;
 
-    await adminDb.from('lalamove_quotations').upsert(
+    const { error } = await adminDb.from('lalamove_quotations').upsert(
       { ...linha, request_payload: request as unknown as Record<string, unknown> },
       { onConflict: 'quotation_id' },
     );
+    if (error) console.warn('[lalamove-api] Falha ao persistir cotacao (item 557):', error);
   } catch (error) {
     console.warn('[lalamove-api] Falha ao persistir cotacao (item 557):', error);
   }
@@ -943,11 +946,12 @@ async function registrarWebhookConfig(
       registeredBy = userData.user?.id ?? null;
     }
     const environment = Deno.env.get('LALAMOVE_ENVIRONMENT') === 'sandbox' ? 'sandbox' : 'production';
-    await adminDb
+    const { error: deactivateError } = await adminDb
       .from('lalamove_webhook_config')
       .update({ is_active: false, updated_at: new Date().toISOString() })
       .eq('environment', environment)
       .eq('is_active', true);
+    if (deactivateError) console.warn('[lalamove-api] Falha ao desativar webhook config anterior:', deactivateError);
     const { error } = await adminDb.from('lalamove_webhook_config').insert({
       environment,
       url,
@@ -1013,7 +1017,8 @@ async function syncOrderToDatabase(
         vehicle_plate: driverData?.plateNumber as string || null,
       };
       if (normalizedDriverPhone) driverUpsert.phone = normalizedDriverPhone;
-      await supabase.from('drivers').upsert(driverUpsert, { onConflict: 'lalamove_id' });
+      const { error: driverError } = await supabase.from('drivers').upsert(driverUpsert, { onConflict: 'lalamove_id' });
+      if (driverError) logger.error('[Sync] Motorista nao gravado:', driverError.message);
 
       const { data: driverRecord } = await supabase
         .from('drivers')
@@ -1086,20 +1091,23 @@ async function syncOrderToDatabase(
       .eq('id', updatedOrder.driver_id)
       .maybeSingle();
     if (driver) {
-      await supabase.from('drivers').update({
+      // So registra: o status ja foi gravado, o proximo sync nao reconta a entrega.
+      const { error: countError } = await supabase.from('drivers').update({
         completed_deliveries: ((driver.completed_deliveries as number) || 0) + 1,
         total_deliveries: ((driver.total_deliveries as number) || 0) + 1,
         last_active_at: new Date().toISOString(),
       }).eq('id', updatedOrder.driver_id);
+      if (countError) logger.error('[Sync] Contador de entregas nao gravado:', countError.message);
     }
   }
 
   // Insert status history
-  await supabase.from('lalamove_status_history').insert({
+  const { error: historyError } = await supabase.from('lalamove_status_history').insert({
     order_id: updatedOrder.id,
     status: mappedStatus ?? (orderData.status as string),
     metadata: { source: 'api_sync' },
   });
+  if (historyError) logger.error('[Sync] Historico nao gravado:', historyError.message);
 
   // GET /v3/orders/{id} devolve stops[].coordinates: pedidos antigos (criados antes
   // desta correção) ganham a coordenada no primeiro sync, sem depender de nova cotação.
@@ -1175,23 +1183,17 @@ async function upsertOrderToDatabase(
   const distance = orderData.distance as Record<string, string> | undefined;
   const stops = orderData.stops as Array<Record<string, unknown>> | undefined;
 
-  // Map Lalamove status to our enum
-  const statusMap: Record<string, string> = {
-    'ASSIGNING_DRIVER': 'PENDING',
-    'ON_GOING': 'ON_GOING',
-    'PICKED_UP': 'PICKED_UP',
-    'DELIVERING': 'ON_GOING',
-    'COMPLETED': 'COMPLETED',
-    'CANCELED': 'CANCELLED',
-    'REJECTED': 'REJECTED',
-    'EXPIRED': 'EXPIRED',
-  };
-  const mappedStatus = statusMap[orderData.status as string] || 'PENDING';
+  const mappedStatus = await statusDaImportacao(
+    supabase,
+    logger,
+    orderData.orderId as string,
+    orderData.status,
+  );
 
   const order: Record<string, unknown> = {
     lalamove_id: orderData.orderId as string,
     quotation_id: orderData.quotationId as string || null,
-    status: mappedStatus,
+    ...(mappedStatus ? { status: mappedStatus } : {}),
     total_cost: priceBreakdown ? parseFloat(priceBreakdown.total) : 0,
     currency: priceBreakdown?.currency || 'BRL',
     share_link: orderData.shareLink as string || null,
@@ -1221,7 +1223,8 @@ async function upsertOrderToDatabase(
         vehicle_plate: driverData?.plateNumber as string || null,
       };
       if (normalizedDriverPhone) driverUpsert.phone = normalizedDriverPhone;
-      await supabase.from('drivers').upsert(driverUpsert, { onConflict: 'lalamove_id' });
+      const { error: driverError } = await supabase.from('drivers').upsert(driverUpsert, { onConflict: 'lalamove_id' });
+      if (driverError) logger.error('[Sync] Motorista nao gravado:', driverError.message);
 
       const { data: driverRecord } = await supabase
         .from('drivers')
@@ -1363,7 +1366,7 @@ async function syncActiveOrders(
   const { data: activeOrders, error } = await supabase
     .from('lalamove_orders')
     .select('id, lalamove_id')
-    .in('status', ['ASSIGNING_DRIVER', 'PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'DELIVERING']);
+    .in('status', [...STATUS_LIVE]);
 
   if (error || !activeOrders) {
     logger.error('Error fetching active orders:', error);
@@ -1890,6 +1893,8 @@ serve(async (req) => {
         result = await getOrder(fetchOrderId);
         if (result.data && !result.error) {
           const saved = await upsertOrderToDatabase(supabase, result.data as Record<string, unknown>);
+          // Sem erro a tela anunciava "importada" e o job encerrava sem nova tentativa.
+          if (!saved) return erro(req, 'Pedido encontrado na Lalamove, mas nao foi gravado aqui. Tente novamente.', 500);
           result = { data: { lalamove: (result.data as Record<string, unknown>).data, saved }, status: 200 };
         }
         break;
@@ -1916,8 +1921,10 @@ serve(async (req) => {
           }
           const r = await getOrder(oid);
           if (r.data && !r.error) {
-            await upsertOrderToDatabase(supabase, r.data as Record<string, unknown>);
-            results.push({ orderId: oid, success: true });
+            const saved = await upsertOrderToDatabase(supabase, r.data as Record<string, unknown>);
+            results.push(saved
+              ? { orderId: oid, success: true }
+              : { orderId: oid, success: false, error: 'gravação local falhou' });
           } else {
             results.push({ orderId: oid, success: false, error: r.error });
           }
@@ -2201,7 +2208,7 @@ serve(async (req) => {
 
         // Persistência local (fire-and-forget não é aceitável aqui: precisa auditar).
         if (current?.id) {
-          await adminDb
+          const { error: feeError } = await adminDb
             .from('lalamove_orders')
             .update({
               priority_fee: amountNum,
@@ -2209,8 +2216,23 @@ serve(async (req) => {
               priority_fee_updated_at: new Date().toISOString(),
             })
             .eq('id', current.id);
+          // A Lalamove ja cobrou: erro puro faria o operador somar a taxa de novo.
+          if (feeError) {
+            logger.error('[lalamove-api] priority-fee aceita mas nao gravada:', feeError.message);
+            result = { ...result, warning: 'Taxa aceita pela Lalamove, mas a gravacao local falhou.', db_sync: false };
+            try {
+              await gravarAlertaComDespacho(adminDb, {
+                type: 'INTEGRATION_FAILURE',
+                severity: 'CRITICAL',
+                title: 'Taxa de prioridade cobrada sem reflexo no banco',
+                message: `A Lalamove aceitou a taxa de R$ ${amountStr} no pedido ${pfOrderId}, mas o valor nao foi gravado: ${feeError.message}. Nao envie de novo; reconcilie manualmente.`,
+                order_id: current.id,
+                metadata: { lalamove_id: pfOrderId, priority_fee: amountNum, db_sync: false },
+              });
+            } catch (_) { /* o alerta e best-effort; o log acima e a garantia */ }
+          }
 
-          await adminDb
+          const { error: feeHistoryError } = await adminDb
             .from('lalamove_priority_fee_history')
             .insert({
               order_id: current.id,
@@ -2221,6 +2243,9 @@ serve(async (req) => {
               reason,
               changed_by: changedBy,
             });
+          if (feeHistoryError) {
+            logger.error('[lalamove-api] priority-fee: historico nao gravado:', feeHistoryError.message);
+          }
         }
         break;
       }
@@ -2265,7 +2290,7 @@ serve(async (req) => {
           .maybeSingle();
         result = await changeDriver(cdOrderId, cdDriverId, cdReason as typeof CHANGE_DRIVER_REASONS[number]);
         if (!result.error) {
-          await supabase
+          const { error: cdUpdateError } = await supabase
             .from('lalamove_orders')
             .update({
               driver_id: null,
@@ -2276,6 +2301,21 @@ serve(async (req) => {
               updated_at: new Date().toISOString(),
             })
             .eq('lalamove_id', cdOrderId);
+          // A troca ja valeu na Lalamove: sucesso parcial, para o operador nao repetir.
+          if (cdUpdateError) {
+            logger.error('[lalamove-api] change-driver: pedido nao atualizado:', cdUpdateError.message);
+            result = { ...result, warning: 'Motorista trocado na Lalamove, mas a gravacao local falhou.', db_sync: false };
+            try {
+              await gravarAlertaComDespacho(supabase, {
+                type: 'INTEGRATION_FAILURE',
+                severity: 'CRITICAL',
+                title: 'Troca de motorista sem reflexo no banco',
+                message: `O motorista do pedido ${cdOrderId} foi trocado na Lalamove, mas o pedido local nao foi atualizado: ${cdUpdateError.message}. Reconcilie manualmente.`,
+                order_id: cdOrder?.id ?? null,
+                metadata: { lalamove_id: cdOrderId, db_sync: false },
+              });
+            } catch (_) { /* o alerta e best-effort; o log acima e a garantia */ }
+          }
           if (cdOrder?.id) {
             const { error: cdHistoryError } = await supabase.from('lalamove_status_history').insert({
               order_id: cdOrder.id,

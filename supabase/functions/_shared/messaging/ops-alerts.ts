@@ -12,7 +12,7 @@
  */
 
 import { loadMessagingSettings, type ReadClient } from "./registry.ts";
-import { CHANNEL_STATES, type ChannelState } from "../../zapp-callback/payload.ts";
+import { CHANNEL_STATES, type ChannelState } from "./channel-state.ts";
 
 /** Cliente minimo: leitura do registry + escrita em `alerts`. */
 export interface OpsClient {

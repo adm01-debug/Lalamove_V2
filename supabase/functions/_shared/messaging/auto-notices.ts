@@ -13,6 +13,11 @@
  * impediria o teste. Ver auto-notices.test.ts.
  */
 
+import {
+  STATUS_CLOSED_ANY_SPELLING,
+  STATUS_PICKED_UP,
+} from "../order-status-vocabulary.ts";
+
 type MessagingClient = { from: (table: string) => any };
 
 export const MULTI_STOP_MIN = 3;
@@ -61,7 +66,10 @@ export interface ScheduledReminderResult {
 }
 
 /** Status em que a coleta ja aconteceu ou o pedido morreu: lembrete nao vale. */
-const REMINDER_BLOCKED_STATUS = ["CANCELLED", "CANCELED", "COMPLETED", "PICKED_UP", "ON_GOING"];
+const REMINDER_BLOCKED_STATUS: readonly string[] = [
+  ...STATUS_CLOSED_ANY_SPELLING,
+  ...STATUS_PICKED_UP,
+];
 
 /**
  * M11: um lembrete por pedido. O cron de `check-driver-alerts` roda a cada

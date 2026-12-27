@@ -225,14 +225,16 @@ export async function fetchRoleResolution(
     const claimsResult = await anonClient.auth.getClaims(token);
     const claims = claimsResult.data?.claims as { sub?: unknown; aal?: unknown } | undefined;
     if (typeof claims?.aal === "string") aal = claims.aal;
-    const sub = claims?.sub ?? decoded.sub;
-    if (claimsResult.error && typeof decoded.sub !== "string") {
+    // SEGURANCA: o `sub` so pode vir de `getClaims`, que confere a ASSINATURA do
+    // JWT. `decodeJwtPayload` e so `atob`: quando o fallback aceitava o `sub`
+    // dele, bastava forjar `cabecalho.payload.assinatura-qualquer` com o uuid de
+    // um usuario que tenha papel para passar neste gate — o papel e lido logo
+    // abaixo com service_role, sem outra barreira. Em `evaluate-driver`
+    // (config.toml: verify_jwt = false) nem o gateway validava o token antes.
+    if (claimsResult.error || typeof claims?.sub !== "string") {
       return { status: 401, userId: null, aal: null };
     }
-    if (typeof sub !== "string") {
-      return { status: 401, userId: null, aal: null };
-    }
-    userId = sub;
+    userId = claims.sub;
   }
 
   const adminClient = createClient(supabaseUrl, serviceRoleKey, {

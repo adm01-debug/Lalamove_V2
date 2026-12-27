@@ -4,11 +4,12 @@
 > `--check` falha se este arquivo divergir do bloco `# docs:` de cada workflow.
 > Para mudar o que está aqui, mude o bloco no YAML.
 
-**11 workflows.**
+**12 workflows.**
 
 | Workflow | Arquivo | Gatilho | O que prova | Quando falha | Quem é avisado | Custo/sem (min) | Falha (7 d) |
 |---|---|---|---|---|---|---|---|
 | Apply Migrations (manual) | [`apply-migrations.yml`](../../.github/workflows/apply-migrations.yml) | dispatch manual, com o token do Supabase que a CI nao tem (o apply de DDL em producao e decisao do dono) | cada arquivo de supabase/migrations/ listado foi aplicado em requisicao propria e registrado no ledger supabase_migrations.schema_migrations | o apply para naquele arquivo e a etapa fica vermelha com o erro da Management API no log; os anteriores ja registrados permanecem | o dono, pelo proprio run vermelho do dispatch | — | — |
+| Avisa falha de workflow | [`avisa-falha.yml`](../../.github/workflows/avisa-falha.yml) | fim de um run na main de CI/CD, deploy de edges, migrations (aplicar e pendentes), backup, restore drill, E2E autenticado ou contexto | cada um desses workflows que falhou na main tem uma issue com label alerta-ci aberta ate os jobs que falharam rodarem de novo e passarem | o run fica vermelho e a issue nao e aberta, comentada ou fechada; o workflow vigiado nao e afetado | o dono, por mencao na issue alerta-ci, que fecha sozinha quando os jobs que falharam voltam a passar | — | — |
 | Backup diario do banco | [`backup-diario.yml`](../../.github/workflows/backup-diario.yml) | agendado (diario 05:17 UTC) e dispatch | pg_dump de public e gerado, comprimido e verificado (gzip integro, tabelas centrais presentes) e publicado como artefato backup-banco | o job fica vermelho e o dump invalido e descartado — nenhum artefato e publicado | o resumo do run; no dispatch manual a falta do secret derruba o job | — | — |
 | CI/CD | [`ci.yml`](../../.github/workflows/ci.yml) | push em main/develop e pull request para main | tipagem, testes, build, seguranca, contrato das edges, guarda de AGENTS.md/docs/agentes e as suites SQL de geo passam; na main roda tambem o teste de I/O das edges (o deploy de verdade sai pelo deploy-edges.yml e pelo Vercel/Lovable) | o job fica vermelho e o required check da PR bloqueia o merge enquanto nao ficar verde | o autor do push pelo PR e pelo e-mail do GitHub Actions; o dono, pelo run vermelho em main | — | — |
 | Contexto para agentes de IA (diário) | [`contexto.yml`](../../.github/workflows/contexto.yml) | push em main que toque código, banco, scripts das automações, e2e ou docs/contexto/regras/manual/; 1x/dia às 06:03 UTC; dispatch | branch contexto com docs/contexto/{codigo,supabase,regras}/ regerados das três fontes de verdade (código em main, banco oficial iecgydonctmabiijadsf, código+migrations+manual/) e um índice (00-INDEX.md) montado a partir dos manifests | falha fatal de produtor reprova o workflow; fontes com artefato publicam e as demais mantêm a última versão; erro de download impede a publicação | ninguém (a branch contexto é a prova; errors.md em supabase/ e 11-GLOSSARIO-E-LACUNAS.md em regras/ listam seções com falha e lacunas) | — | — |
@@ -28,6 +29,13 @@
 - **O que prova:** cada arquivo de supabase/migrations/ listado foi aplicado em requisicao propria e registrado no ledger supabase_migrations.schema_migrations
 - **Quando falha:** o apply para naquele arquivo e a etapa fica vermelha com o erro da Management API no log; os anteriores ja registrados permanecem
 - **Quem é avisado:** o dono, pelo proprio run vermelho do dispatch
+
+### Avisa falha de workflow (`avisa-falha.yml`)
+
+- **Gatilho:** fim de um run na main de CI/CD, deploy de edges, migrations (aplicar e pendentes), backup, restore drill, E2E autenticado ou contexto
+- **O que prova:** cada um desses workflows que falhou na main tem uma issue com label alerta-ci aberta ate os jobs que falharam rodarem de novo e passarem
+- **Quando falha:** o run fica vermelho e a issue nao e aberta, comentada ou fechada; o workflow vigiado nao e afetado
+- **Quem é avisado:** o dono, por mencao na issue alerta-ci, que fecha sozinha quando os jobs que falharam voltam a passar
 
 ### Backup diario do banco (`backup-diario.yml`)
 
@@ -106,6 +114,8 @@
 
 | Workflow | Situação | Por quê não é bug |
 |---|---|---|
+| [`avisa-falha.yml`](../../.github/workflows/avisa-falha.yml) | **cancelado-ignorado** | run pulado, ou cancelado por concorrencia ou a mao, nao abre nem fecha issue; vale o ultimo que passou, falhou ou estourou timeout-minutes |
+| [`avisa-falha.yml`](../../.github/workflows/avisa-falha.yml) | **verde-e-aberta** | run verde nao fecha a issue enquanto um job que falhou for pulado nele, nem dry run do Apply Migrations |
 | [`backup-diario.yml`](../../.github/workflows/backup-diario.yml) | **sem-secret-verde** | sem SUPABASE_DB_URL o job sai verde com aviso, para a falta do secret nao pintar 30 runs vermelhos por mes |
 | [`backup-diario.yml`](../../.github/workflows/backup-diario.yml) | **auth-e-storage** | o dump cobre so public; usuarios e arquivos voltam pelo backup nativo do Supabase |
 | [`contexto.yml`](../../.github/workflows/contexto.yml) | **sem-commit** | "nada mudou" no publicar significa que nenhuma das três fontes mudou desde a última publicação |
