@@ -69,6 +69,12 @@ describe('fetchAnalysisData - motorista parado e desvio (etapa 125)', () => {
     expect(d.offRouteDrivers[0]).toMatchObject({ id: 'd1', deviation: 3.4 });
   });
 
+  it('analisa todo pedido com motorista, inclusive DELIVERING', async () => {
+    await fetchAnalysisData();
+    const valores = (capturado.lalamove_orders ?? []).map(m => (m as { valor: unknown }).valor);
+    expect(valores).toContainEqual(['MATCHED', 'ON_GOING', 'PICKED_UP', 'DELIVERING']);
+  });
+
   it('consulta so alertas de parada e desvio, e so os nao dispensados', async () => {
     await fetchAnalysisData();
     const valores = (capturado.alerts ?? []).map(m => (m as { valor: unknown }).valor);
