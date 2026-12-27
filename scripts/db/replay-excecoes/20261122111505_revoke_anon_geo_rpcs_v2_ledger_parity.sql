@@ -1,0 +1,3 @@
+-- erro: function public.geo_audit_config() does not exist
+-- motivo: SQL recuperado do ledger, com versao anterior a 20261122130100, que
+-- cria as funcoes. 20261123190001 repete os mesmos cinco REVOKE: pular nao perde nada.
