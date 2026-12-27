@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "33406c842cb367b343e11e04bbc7906003edafb2",
+  "sha": "0960a40d0dbc1b81a29778c8bf5ec0660894698a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-26 22:49 UTC",
-  "files_total": 2348,
-  "code_files": 2035,
-  "code_lines": 283484
+  "generated_at": "2026-12-27 04:39 UTC",
+  "files_total": 2355,
+  "code_files": 2042,
+  "code_lines": 287431
  },
  "version": "1.3.2",
- "facts_hash": "853414f00a84945b",
+ "facts_hash": "0e88ae2a433530a3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -226,9 +226,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 947,
+   ".ts": 952,
    ".tsx": 531,
-   ".sql": 399,
+   ".sql": 401,
    ".mjs": 148,
    ".js": 8,
    ".py": 8,
@@ -251,7 +251,8 @@
     "evaluate-driver",
     "new-device-alert",
     "password-reset-request",
-    "eventos-inbox"
+    "eventos-inbox",
+    "eventos-despachante"
    ],
    "auth": {}
   },
@@ -6934,6 +6935,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
      }
     ],
     "constraints": [],
@@ -8092,6 +8100,34 @@
       "fk": "",
       "generated": "",
       "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+     },
+     {
+      "name": "prazo_dias_uteis",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+     },
+     {
+      "name": "prazo_horas_corridas",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+     },
+     {
+      "name": "para_cada",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+     },
+     {
+      "name": "condicao_conclusao",
+      "type": "jsonb not null default '[]'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
      }
     ],
     "constraints": [
@@ -8960,6 +8996,65 @@
      }
     ],
     "constraints": [],
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "tarefa_ferias": {
+    "columns": [
+     {
+      "name": "dp_ferias_id",
+      "type": "text primary key",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+     },
+     {
+      "name": "colaborador_id",
+      "type": "uuid not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+     },
+     {
+      "name": "inicio",
+      "type": "date not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+     },
+     {
+      "name": "fim",
+      "type": "date not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+     },
+     {
+      "name": "situacao",
+      "type": "text not null check (situacao in ('marcada', 'encerrada', 'cancelada'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+     },
+     {
+      "name": "ocorrido_em",
+      "type": "timestamptz not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+     },
+     {
+      "name": "atualizado_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+     }
+    ],
+    "constraints": [
+     "check (fim >= inicio)"
+    ],
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "comment": "",
     "origin": "migration"
@@ -11525,7 +11620,7 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "time_id is not null and time_id = (select x.time_id from public.acesso_usuario x where x.user_id = auth.uid() or x.auth_user_id = auth.uid() limit 1)",
+    "using": "time_id is not null and time_id = public.acesso_meu_time_id()",
     "check": "",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
    },
@@ -14657,19 +14752,6 @@
      "v_status"
     ]
    },
-   "eventos_reenfileirar": {
-    "args": "p_evento_id uuid, p_destino text default null",
-    "returns": "int",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_n int; begin update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null where e.evento_id = p_evento_id and (p_destino is null or e.destino = p_destino) and e.status in ('erro', 'morto'); get diagnostics v_n = row_count; return v_n; end;",
-    "raises": [],
-    "tables": [
-     "outbox_entregas"
-    ]
-   },
    "eventos_reprocessar_entrada": {
     "args": "p_evento_id uuid",
     "returns": "boolean",
@@ -14677,7 +14759,7 @@
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "begin if not exists (select 1 from public.evento_inbox i where i.evento_id = p_evento_id and i.processado_em is not null) then return false; end if; update public.evento_inbox i set processado_em = null where i.evento_id = p_evento_id; perform public.evento_inbox_processar(p_evento_id, null); return true; end;",
+    "body": "begin if not exists (select 1 from public.evento_inbox i where i.evento_id = p_evento_id) then return false; end if; update public.evento_inbox i set processado_em = null where i.evento_id = p_evento_id and i.processado_em is not null; perform public.evento_inbox_processar(p_evento_id, null); return true; end;",
     "raises": [],
     "tables": [
      "evento_inbox"
@@ -14795,7 +14877,7 @@
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare i public.evento_inbox%rowtype; v_fn text := coalesce(nullif(btrim(coalesce(p_processar, '')), ''), 'public.tarefas_processar_evento'); v_ret jsonb; begin select * into i from public.evento_inbox where evento_id = p_evento_id; if not found or i.processado_em is not null then return null; end if; if v_fn = 'public.tarefas_processar_evento' then if to_regprocedure(v_fn || '(uuid,text,text,jsonb)') is null then return null; end if; elsif to_regprocedure(v_fn || '(uuid)') is null then return null; end if; begin if v_fn = 'public.tarefas_processar_evento' then v_ret := public.tarefas_processar_evento(p_evento_id, i.tipo, i.origem, coalesce(i.ids, '{}'::jsonb) || coalesce(i.dados, '{}'::jso …",
+    "body": "declare i public.evento_inbox%rowtype; v_fn text := coalesce( nullif(btrim(coalesce(p_processar, '')), ''), case when to_regprocedure('public.eventos_tratador_do_sistema(uuid)') is not null then 'public.eventos_tratador_do_sistema' else 'public.tarefas_processar_evento' end); v_ret jsonb; begin select * into i from public.evento_inbox where evento_id = p_evento_id; if not found or i.processado_em is not null then return null; end if; if to_regprocedure(v_fn || case when v_fn = 'public.tarefas_processar_evento' then '(uuid,text,text,jsonb)' else '(uuid)' end) is null then update public.evento_inbox set motivo = 'sem_tratador' where evento_id = p_evento_id and motivo is distinct from 'sem_trat …",
     "raises": [],
     "tables": [
      "evento_inbox",
@@ -14898,6 +14980,19 @@
      "outbox",
      "outbox_entregas",
      "v_id"
+    ]
+   },
+   "eventos_reprocessar_sem_tratador": {
+    "args": "p_tipo text default null, p_desde timestamptz default null, p_limite int default 200",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id uuid; v_n integer := 0; begin for v_id in select i.evento_id from public.evento_inbox i where i.processado_em is null and i.motivo = 'sem_tratador' and (p_tipo is null or i.tipo = p_tipo) and (p_desde is null or i.recebido_em >= p_desde) order by i.recebido_em, i.evento_id limit greatest(coalesce(p_limite, 200), 0) loop perform public.evento_inbox_processar(v_id, null); if exists (select 1 from public.evento_inbox i where i.evento_id = v_id and i.processado_em is not null) then v_n := v_n + 1; end if; end loop; return v_n; end;",
+    "raises": [],
+    "tables": [
+     "evento_inbox"
     ]
    },
    "listar_operadores_mensagem": {
@@ -15345,6 +15440,19 @@
      "v_id"
     ]
    },
+   "acesso_meu_time_id": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select u.time_id from public.acesso_usuario u where (u.user_id = auth.uid() or u.auth_user_id = auth.uid()) and u.ativo and (u.valido_ate is null or u.valido_ate > now()) limit 1",
+    "raises": [],
+    "tables": [
+     "acesso_usuario"
+    ]
+   },
    "eventos_publicar": {
     "args": "p_tipo text, p_origem text, p_dados jsonb default '{}'::jsonb, p_ids jsonb default '{}'::jsonb, p_chave_unica text default null, p_versao int default 1",
     "returns": "text",
@@ -15376,6 +15484,19 @@
     "raises": [],
     "tables": [
      "evento_inbox"
+    ]
+   },
+   "eventos_reenfileirar": {
+    "args": "p_evento_id uuid, p_destino text default null",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n int; begin update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null where e.evento_id = p_evento_id and (p_destino is null or e.destino = p_destino) and e.status in ('erro', 'morto'); get diagnostics v_n = row_count; return v_n; end;",
+    "raises": [],
+    "tables": [
+     "outbox_entregas"
     ]
    },
    "tarefas_meu_colaborador_id": {
@@ -15748,10 +15869,11 @@
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "select coalesce(( select u.ativo and (u.valido_ate is null or u.valido_ate > now()) and coalesce(u.situacao, 'ativo') not in ('ferias', 'afastado', 'desligado') from public.acesso_usuario u where coalesce(u.dp_colaborador_id, u.colaborador_id) = p_colaborador_id), false)",
+    "body": "select coalesce(( select u.ativo and (u.valido_ate is null or u.valido_ate > now()) and coalesce(u.situacao, 'ativo') not in ('ferias', 'afastado', 'desligado') and not exists (select 1 from public.tarefa_ferias f where f.colaborador_id = p_colaborador_id and f.situacao = 'marcada' and (now() at time zone 'America/Sao_Paulo')::date between f.inicio and f.fim) from public.acesso_usuario u where coalesce(u.dp_colaborador_id, u.colaborador_id) = p_colaborador_id), false)",
     "raises": [],
     "tables": [
-     "acesso_usuario"
+     "acesso_usuario",
+     "tarefa_ferias"
     ]
    },
    "tarefas_ocupantes": {
@@ -15850,16 +15972,34 @@
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare u public.acesso_usuario%rowtype; v_achou boolean; v_id uuid := coalesce(nullif(p_dados->>'colaborador_id', ''), nullif(p_dados->>'dp_colaborador_id', ''))::uuid; v_em timestamptz := nullif(p_dados->>'atualizado_em', '')::timestamptz; v_time text; v_dep text; v_cargo text; v_chefe uuid; begin if v_id is null then raise exception 'colaborador_sem_id' using errcode = '22023'; end if; select * into u from public.acesso_usuario where dp_colaborador_id = v_id for update; v_achou := found; if v_achou and u.dp_atualizado_em is not null and v_em is not null and v_em < u.dp_atualizado_em then return jsonb_build_object('colaborador_id', v_id, 'aplicado', false, 'motivo', 'evento_mais_velho'); e …",
+    "body": "declare u public.acesso_usuario%rowtype; v_achou boolean; v_id uuid := coalesce(nullif(p_dados->>'colaborador_id', ''), nullif(p_dados->>'dp_colaborador_id', ''))::uuid; v_em timestamptz := nullif(p_dados->>'atualizado_em', '')::timestamptz; v_time text; v_dep text; v_cargo text; v_chefe uuid; v_mudou_dep boolean := p_tipo = 'colaborador.cargo.alterado' and (nullif(p_dados->>'departamento_id', '') is distinct from nullif(p_dados->>'departamento_id_anterior', '') or lower(btrim(coalesce(p_dados->>'departamento', ''))) <> lower(btrim(coalesce(p_dados->>'departamento_anterior', '')))); begin if v_id is null then raise exception 'colaborador_sem_id' using errcode = '22023'; end if; select * into …",
     "raises": [
      "colaborador_sem_id"
     ],
     "tables": [
      "acesso_usuario",
+     "nullif",
      "set",
      "tarefa_times_dp",
      "u",
      "v_time"
+    ]
+   },
+   "tarefas_aplicar_ferias": {
+    "args": "p_tipo text, p_dados jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id text := coalesce(nullif(p_dados->>'dp_ferias_id', ''), nullif(p_dados->>'ferias_id', '')); v_col uuid := coalesce(nullif(p_dados->>'dp_colaborador_id', ''), nullif(p_dados->>'colaborador_id', ''))::uuid; v_inicio date := nullif(p_dados->>'data_inicio', '')::date; v_fim date := nullif(p_dados->>'data_fim', '')::date; v_em timestamptz := coalesce(nullif(p_dados->>'ocorrido_em', '')::timestamptz, now()); v_status text := coalesce(p_dados->>'status', ''); v_sit text; v_n int; begin if v_id is null or v_col is null then raise exception 'ferias_sem_id_ou_colaborador' using errcode = '22023'; end if; v_sit := case when p_tipo = 'ferias.cancelada' or p_dados->>'cancelado' = 'true' then …",
+    "raises": [
+     "ferias_sem_id_ou_colaborador",
+     "ferias_sem_periodo"
+    ],
+    "tables": [
+     "set",
+     "tarefa_ferias"
     ]
    },
    "tarefas_aplicar_acesso": {
@@ -15970,6 +16110,44 @@
      "jsonb_array_elements"
     ]
    },
+   "tarefas_prazo_da_regra": {
+    "args": "p_regra public.regras_tarefa, p_dados jsonb, p_agora timestamptz default now(",
+    "returns": "timestamptz",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare c_fuso constant text := 'America/Sao_Paulo'; v_texto text; v_local timestamp := p_agora at time zone c_fuso; v_dia date; v_fer date[]; begin if p_regra.prazo_campo is not null then v_texto := nullif(btrim(public.tarefas_valor(p_dados, p_regra.prazo_campo) #>> '{}'), ''); if v_texto ~ '^\\d{4}-\\d{2}-\\d{2}$' then return (v_texto::date + time '18:00') at time zone c_fuso; elsif v_texto is not null then return v_texto::timestamptz; end if; end if; if p_regra.sla_horas_uteis is not null then return public.tarefas_prazo_horas_uteis(p_agora, p_regra.sla_horas_uteis); elsif p_regra.prazo_dias_uteis is not null then v_fer := public.tarefas_feriados_do_espelho(); v_dia := public.tarefas_proximo …",
+    "raises": [],
+    "tables": []
+   },
+   "tarefas_dados_por_item": {
+    "args": "p_para_cada text, p_dados jsonb",
+    "returns": "setof jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "declare v_lista jsonb; begin if p_para_cada is null then return next p_dados; return; end if; v_lista := public.tarefas_valor(p_dados, p_para_cada); if jsonb_typeof(v_lista) = 'array' then return query select p_dados || jsonb_build_object('item', t.valor, 'item_posicao', t.ord) from jsonb_array_elements(v_lista) with ordinality as t(valor, ord) order by t.ord; end if; end;",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements"
+    ]
+   },
+   "tarefas_trata_tipo": {
+    "args": "p_tipo text",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin return p_tipo in ('kit.rota.teste', 'tarefa.solicitada', 'singu.carteira.transferida', 'acesso.provisionar', 'acesso.revogar', 'calendario.feriado.criado', 'calendario.feriado.alterado', 'calendario.feriado.removido', 'colaborador.criado', 'colaborador.atualizado', 'colaborador.cargo.alterado', 'colaborador.desligado', 'ferias.solicitada', 'ferias.aprovada', 'ferias.iniciada', 'ferias.concluida', 'ferias.cancelada', 'ferias.alterada') or exists (select 1 from public.regras_tarefa r where r.ativa and (r.evento = p_tipo or r.evento_conclusao = p_tipo)) or exists (select 1 from public.tarefa_robos b where b.ativo and b.gatilho = 'evento' and b.evento = p_tipo); end;",
+    "raises": [],
+    "tables": [
+     "regras_tarefa",
+     "tarefa_robos"
+    ]
+   },
    "tarefas_processar_evento": {
     "args": "p_evento_id uuid, p_tipo text, p_origem text, p_dados jsonb",
     "returns": "jsonb",
@@ -15977,7 +16155,7 @@
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare r public.regras_tarefa%rowtype; v_chave text; v_id uuid; v_resp uuid; v_prazo timestamptz; v_criadas uuid[] := '{}'; v_concluidas uuid[] := '{}'; v_retidas jsonb := '[]'::jsonb; v_coluna uuid; v_retida uuid; v_hint text; v_resultado jsonb; v_quem jsonb; v_aplicado jsonb; v_vagas jsonb := '[]'::jsonb; v_vagas_fechadas uuid[] := '{}'; rb record; v_robos jsonb := '[]'::jsonb; v_exec uuid; v_achou boolean; v_fer_id text; v_fer_data date; v_fer_uf text; v_fer_cidade text; begin if p_evento_id is null or coalesce(btrim(p_tipo), '') = '' then raise exception 'evento sem evento_id ou tipo' using errcode = '22023'; end if; insert into public.tarefa_inbox (evento_id, tipo, origem, dados) value …",
+    "body": "declare r public.regras_tarefa%rowtype; v_chave text; v_id uuid; v_resp uuid; v_prazo timestamptz; v_criadas uuid[] := '{}'; v_concluidas uuid[] := '{}'; v_retidas jsonb := '[]'::jsonb; v_avisos jsonb := '[]'::jsonb; v_item jsonb; v_coluna uuid; v_retida uuid; v_hint text; v_resultado jsonb; v_quem jsonb; v_aplicado jsonb; v_vagas jsonb := '[]'::jsonb; v_vagas_fechadas uuid[] := '{}'; rb record; v_robos jsonb := '[]'::jsonb; v_exec uuid; v_achou boolean; v_fer_id text; v_fer_data date; v_fer_uf text; v_fer_cidade text; begin if p_evento_id is null or coalesce(btrim(p_tipo), '') = '' then raise exception 'evento sem evento_id ou tipo' using errcode = '22023'; end if; insert into public.tarefa …",
     "raises": [
      "evento sem evento_id ou tipo",
      "calendario_feriado_sem_data",
@@ -15994,6 +16172,7 @@
      "tarefa_inbox",
      "tarefa_robos",
      "tarefas",
+     "tarefas_dados_por_item",
      "v_id"
     ]
    },
@@ -16063,7 +16242,7 @@
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_id uuid := nullif(p_regra->>'id', '')::uuid; v_time text := nullif(btrim(coalesce(p_regra->>'time_id', '')), ''); v_time_atual text; v_cond jsonb := coalesce(p_regra->'condicao', '[]'::jsonb); v_resp jsonb := coalesce(p_regra->'responsavel', '{\"tipo\":\"fila\"}'::jsonb); v_check jsonb := coalesce(p_regra->'checklist_modelo', '[]'::jsonb); v_concl text := coalesce(nullif(p_regra->>'conclusao', ''), 'manual'); v_evento_concl text := nullif(btrim(coalesce(p_regra->>'evento_conclusao', '')), ''); v_chave text := nullif(btrim(coalesce(p_regra->>'chave_negocio', '')), ''); v_sla numeric := nullif(p_regra->>'sla_horas_uteis', '')::numeric; begin if v_time is null then return jsonb_build_obje …",
+    "body": "declare v_id uuid := nullif(p_regra->>'id', '')::uuid; v_time text := nullif(btrim(coalesce(p_regra->>'time_id', '')), ''); v_time_atual text; v_cond jsonb := coalesce(p_regra->'condicao', '[]'::jsonb); v_resp jsonb := coalesce(p_regra->'responsavel', '{\"tipo\":\"fila\"}'::jsonb); v_check jsonb := coalesce(p_regra->'checklist_modelo', '[]'::jsonb); v_concl text := coalesce(nullif(p_regra->>'conclusao', ''), 'manual'); v_evento_concl text := nullif(btrim(coalesce(p_regra->>'evento_conclusao', '')), ''); v_chave text := nullif(btrim(coalesce(p_regra->>'chave_negocio', '')), ''); v_sla numeric := nullif(p_regra->>'sla_horas_uteis', '')::numeric; v_dias integer := nullif(p_regra->>'prazo_dias_uteis …",
     "raises": [],
     "tables": [
      "regras_tarefa",
@@ -16416,6 +16595,55 @@
      "cron",
      "lateral",
      "pg_catalog"
+    ]
+   },
+   "tarefas_regras_semente": {
+    "args": "p_sistema text default null",
+    "returns": "setof jsonb",
+    "lang": "sql",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "select r.regra from jsonb_array_elements($semente$[ {\"regra\": 1, \"chave_regra\": \"R-01a\", \"sistema\": \"finance\", \"nome\": \"R-01 Pagar fornecedor (liberada, até R$ 5.000)\", \"evento\": \"conta_pagar.criada\", \"tipo\": \"pagar_fornecedor\", \"titulo_modelo\": \"Pagar fornecedor {fornecedor} — OC {oc}, parcela {parcela} de {total_parcelas}\", \"time_id\": \"financeiro\", \"quadro\": \"contas-a-pagar\", \"responsavel\": {\"tipo\": \"papel\", \"papel\": \"analista_financeiro\"}, \"chave_negocio\": \"compra:{supply_pedido_compra_id}:parcela:{parcela}\", \"conclusao\": \"por_evento\", \"prioridade\": \"medium\", \"prazo_campo\": \"vencimento\", \"descricao_modelo\": \"Parcela de R$ {valor_parcela_texto}, vencimento em {vencimento_data}. Aprovar em …",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements"
+    ]
+   },
+   "tarefas_regras_semear": {
+    "args": "p_sistema text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_sis text := lower(btrim(coalesce(p_sistema, ''))); s jsonb; v_quadro public.tarefa_quadros%rowtype; v_coluna uuid; v_criadas text[] := '{}'; v_havia text[] := '{}'; v_sem_quadro text[] := '{}'; begin if not exists (select 1 from public.tarefas_regras_semente(v_sis)) then raise exception 'sistema_sem_regra_na_semente: %', p_sistema using errcode = '22023'; end if; perform pg_advisory_xact_lock(hashtextextended('promo_tarefas:semente:' || v_sis, 0)); for s in select x from public.tarefas_regras_semente(v_sis) as x loop if exists (select 1 from public.regras_tarefa r where r.sistema = v_sis and (r.chave_regra = s->>'chave_regra' or (r.chave_regra is null and r.evento = s->>'evento' an …",
+    "raises": [
+     "sistema_sem_regra_na_semente: %"
+    ],
+    "tables": [
+     "regras_tarefa",
+     "tarefa_colunas",
+     "tarefa_quadros",
+     "tarefas_regras_semente",
+     "v_coluna",
+     "v_quadro"
+    ]
+   },
+   "tarefas_regras_ligar": {
+    "args": "p_sistema text, p_chaves text[], p_ligar boolean default true",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n integer; begin if coalesce(cardinality(p_chaves), 0) = 0 then raise exception 'chaves_obrigatorias' using errcode = '22023', hint = 'diga quais: tarefas_regras_ligar(''supply'', array[''R-20''])'; end if; update public.regras_tarefa r set ativa = p_ligar, atualizado_em = now() where r.sistema = lower(btrim(p_sistema)) and r.chave_regra = any (p_chaves) and r.ativa is distinct from p_ligar; get diagnostics v_n = row_count; return v_n; end;",
+    "raises": [
+     "chaves_obrigatorias"
+    ],
+    "tables": [
+     "p_ligar",
+     "regras_tarefa"
     ]
    },
    "uid": {
@@ -18789,6 +19017,78 @@
     "src": "supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql"
    },
    {
+    "name": "outbox_tipo_idx",
+    "table": "outbox",
+    "columns": "tipo, ocorrido_em",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "name": "outbox_tipo_chave_idx",
+    "table": "outbox",
+    "columns": "tipo, chave_unica",
+    "unique": true,
+    "where": "where chave_unica is not null",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "name": "outbox_entregas_vez_idx",
+    "table": "outbox_entregas",
+    "columns": "proxima_tentativa_em",
+    "unique": false,
+    "where": "where status in ('pendente', 'enviando', 'erro')",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "name": "outbox_entregas_destino_idx",
+    "table": "outbox_entregas",
+    "columns": "destino",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "name": "evento_inbox_tipo_idx",
+    "table": "evento_inbox",
+    "columns": "tipo, recebido_em",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "name": "evento_inbox_motivo_idx",
+    "table": "evento_inbox",
+    "columns": "motivo, tipo, recebido_em",
+    "unique": false,
+    "where": "where motivo is not null",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "name": "evento_publicacao_falha_vez_idx",
+    "table": "evento_publicacao_falha",
+    "columns": "criado_em desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "name": "evento_inbox_erros_abertos_idx",
+    "table": "evento_inbox_erros",
+    "columns": "ultimo_em desc",
+    "unique": false,
+    "where": "where resolvido_em is null",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "name": "evento_publicacao_falha_aberta_idx",
+    "table": "evento_publicacao_falha",
+    "columns": "tipo, id",
+    "unique": false,
+    "where": "where republicado_em is null",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
     "name": "idx_geo_blocks_active",
     "table": "geo_blocks",
     "columns": "is_blocked",
@@ -18978,6 +19278,14 @@
     "columns": "tipo, recebido_em",
     "unique": false,
     "where": "",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "name": "evento_inbox_motivo_idx",
+    "table": "evento_inbox",
+    "columns": "motivo, tipo, recebido_em",
+    "unique": false,
+    "where": "where motivo is not null",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
    {
@@ -19202,6 +19510,14 @@
     "columns": "papel, escopo",
     "unique": true,
     "where": "where fechada_em is null",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "name": "tarefa_ferias_colaborador_idx",
+    "table": "tarefa_ferias",
+    "columns": "colaborador_id, inicio, fim",
+    "unique": false,
+    "where": "where situacao = 'marcada'",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
    },
    {
@@ -19490,9 +19806,17 @@
     "body": "select i.origem, max(i.recebido_em) as ultimo_teste_recebido_em, count(*)::bigint as testes_recebidos from public.evento_inbox i where i.tipo = 'kit.rota.teste' group by i.origem",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
+   "evento_inbox_sem_tratador": {
+    "body": "select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.evento_inbox i where i.processado_em is null and (i.motivo = 'sem_tratador' or exists (select 1 from public.evento_inbox_erros x where x.evento_id = i.evento_id and x.resolvido_em is null and x.erro like 'tipo_nao_tratado%')) group by i.tipo, i.origem",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
     "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
+   },
+   "tarefa_inbox_sem_tratador": {
+    "body": "select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.tarefa_inbox i where i.processado_em is null and i.resultado->>'sem_tratador' = 'true' group by i.tipo, i.origem",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
    }
   },
   "sources": [
@@ -19810,6 +20134,7 @@
    "supabase/migrations/20261224230000_enfileirar_job_reconcilia_agenda_e_metadata.sql",
    "supabase/migrations/20261226093000_policies_mortas_e_leitura_com_mfa.sql",
    "supabase/migrations/20261226153100_alert_configurations_mensageria_operacional.sql",
+   "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
    "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
    "supabase/migrations/20261227100000_realtime_notification_messages.sql",
    "supabase/migrations/20261227100100_listar_operadores_mensagem.sql",
@@ -19868,6 +20193,7 @@
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+   "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/02_scenarios.sql",
@@ -19994,6 +20320,7 @@
    "acesso_delegacao": "enabled",
    "acesso_auditoria": "enabled",
    "tarefa_feriados": "enabled",
+   "tarefa_ferias": "enabled",
    "tarefa_times_dp": "enabled",
    "tarefa_config": "enabled",
    "tarefa_rodizio_posicao": "enabled",
@@ -24403,6 +24730,358 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_processar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evento_inbox_processar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_ao_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_sem_tratador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_sem_tratador",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_destino_salvar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_destino_salvar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_destino_ativar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_destino_ativar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_fila_motivos",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_fila_motivos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_rota_testar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_rota_testar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_rota_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_rota_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_rota_entrada",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_rota_entrada",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "contratos_produzidos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "cleanup_old_login_attempts",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -25410,6 +26089,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_meu_time_id",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_meu_time_id",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "update",
     "object": "acesso_usuario",
     "objkind": "table",
@@ -25429,7 +26124,7 @@
     "privs": "execute",
     "object": "eventos_publicar",
     "objkind": "function",
-    "roles": "authenticated, service_role",
+    "roles": "service_role",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
    {
@@ -25539,6 +26234,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "eventos_reprocessar_sem_tratador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_sem_tratador",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_reenviar_janela",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -25660,6 +26371,22 @@
     "kind": "grant",
     "privs": "select",
     "object": "evento_fila_motivos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_inbox_sem_tratador",
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -26075,6 +26802,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "tarefa_ferias",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "tarefa_ferias",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "tarefas_config",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -26132,6 +26875,14 @@
     "kind": "revoke",
     "privs": "all",
     "object": "tarefas_aplicar_colaborador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_aplicar_ferias",
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -26213,6 +26964,54 @@
     "privs": "execute",
     "object": "tarefas_avaliar_condicao",
     "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_prazo_da_regra",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_prazo_da_regra",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_trata_tipo",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_trata_tipo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefa_inbox_sem_tratador",
+    "objkind": "table",
     "roles": "service_role",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
    },
@@ -26671,6 +27470,54 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regras_semente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regras_semear",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regras_ligar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regras_semente",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regras_semear",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regras_ligar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
    },
    {
     "kind": "grant",
@@ -27216,6 +28063,16 @@
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
    },
    {
+    "function": "tarefas_aplicar_ferias",
+    "msg": "ferias_sem_id_ou_colaborador",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "function": "tarefas_aplicar_ferias",
+    "msg": "ferias_sem_periodo",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
     "function": "tarefas_aplicar_acesso",
     "msg": "acesso_sem_colaborador_sistema_ou_perfil",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -27299,6 +28156,16 @@
     "function": "tarefas_robo_acao",
     "msg": "ação de robô desconhecida: %",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "function": "tarefas_regras_semear",
+    "msg": "sistema_sem_regra_na_semente: %",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "function": "tarefas_regras_ligar",
+    "msg": "chaves_obrigatorias",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
    },
    {
     "function": "assert_true",
@@ -28551,6 +29418,27 @@
     "idempotency": false
    },
    {
+    "name": "eventos-despachante",
+    "file": "supabase/functions/eventos-despachante/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [],
+    "env": [
+     "PROMO_EVENTOS_CRON_SECRET",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "Edge `eventos-despachante`: entrega a outbox aos destinos, assinada. Chamada pelo cron (pg_cron + pg_net) a cada minuto com `x-cron-secret`. Segredo do cron: o valor de `promo_eventos_cron_secret` no Vault, conferido pelo banco (eventos_cron_valido) — o mesmo que o job do pg_cron lê, então não há có …",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "eventos-inbox",
     "file": "supabase/functions/eventos-inbox/index.ts",
     "methods": [
@@ -28562,6 +29450,7 @@
      "PROMO_EVENTOS_ASSINATURA",
      "PROMO_EVENTOS_CONTRATO",
      "PROMO_EVENTOS_ENVELOPE",
+     "PROMO_EVENTOS_ENVELOPE_SUNSET",
      "PROMO_EVENTOS_WEBHOOK_SECRETS",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -31381,7 +32270,7 @@
   {
    "module": "scripts",
    "files": 192,
-   "lines": 39724,
+   "lines": 39727,
    "tables": [
     "a",
     "active_tracking",
@@ -32688,8 +33577,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 360,
-   "lines": 59742,
+   "files": 365,
+   "lines": 61958,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -32900,8 +33789,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 368,
-   "lines": 27710,
+   "files": 369,
+   "lines": 28878,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -32992,8 +33881,8 @@
   },
   {
    "module": "supabase/promo-tarefas",
-   "files": 4,
-   "lines": 6038,
+   "files": 5,
+   "lines": 6598,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -33003,7 +33892,8 @@
     "supabase/promo-tarefas/modelo_chaves_mestras.sql",
     "supabase/promo-tarefas/promo_acessos_modelo.sql",
     "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
    ]
   },
   {
@@ -35110,7 +36000,13 @@
    "PROMO_EVENTOS_CONTRATO": [
     "supabase/functions/eventos-inbox/index.ts"
    ],
+   "PROMO_EVENTOS_CRON_SECRET": [
+    "supabase/functions/eventos-despachante/index.ts"
+   ],
    "PROMO_EVENTOS_ENVELOPE": [
+    "supabase/functions/eventos-inbox/index.ts"
+   ],
+   "PROMO_EVENTOS_ENVELOPE_SUNSET": [
     "supabase/functions/eventos-inbox/index.ts"
    ],
    "PROMO_EVENTOS_WEBHOOK_SECRETS": [
@@ -35238,6 +36134,7 @@
     "supabase/functions/dp-sync/index.ts",
     "supabase/functions/escalate-alerts/index.ts",
     "supabase/functions/evaluate-driver/index.ts",
+    "supabase/functions/eventos-despachante/index.ts",
     "supabase/functions/eventos-inbox/index.ts",
     "supabase/functions/external-companies/index.ts",
     "supabase/functions/external-db-bridge/index.ts",
@@ -35282,6 +36179,7 @@
     "supabase/functions/dp-sync/index.ts",
     "supabase/functions/escalate-alerts/index.ts",
     "supabase/functions/evaluate-driver/index.ts",
+    "supabase/functions/eventos-despachante/index.ts",
     "supabase/functions/eventos-inbox/index.ts",
     "supabase/functions/external-companies/index.ts",
     "supabase/functions/external-db-bridge/index.ts",
@@ -35489,6 +36387,9 @@
     "src/hooks/jobQueueButtons.test.ts",
     "src/hooks/useJobQueue.ts"
    ],
+   "eventos_cron_valido": [
+    "supabase/functions/eventos-despachante/index.ts"
+   ],
    "eventos_finalizar": [
     "supabase/functions/_shared/promo-tarefas/eventos.ts"
    ],
@@ -35500,6 +36401,9 @@
    ],
    "eventos_reservar_lote": [
     "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "eventos_segredo_destino": [
+    "supabase/functions/eventos-despachante/index.ts"
    ],
    "exec_sql": [
     "scripts/legacy/fix-dashboard-via-api.ts",
@@ -35952,6 +36856,7 @@
    "tarefa_config",
    "tarefa_eventos",
    "tarefa_feriados",
+   "tarefa_ferias",
    "tarefa_inbox",
    "tarefa_modelos_aviso",
    "tarefa_motivos_cancelamento",
@@ -36929,12 +37834,64 @@
     ]
    },
    {
+    "file": "supabase/functions/_shared/promo-tarefas/api.ts",
+    "name": "Uuid",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/api.ts",
+    "name": "PedidoListarSchema",
+    "kind": "object",
+    "body": "{ acao: z.literal('listar'), responsavel_id: Uuid, desde_seq: z.unknown().transform((v) => (typeof v === 'number' && v >= 0 ? v : 0)), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/api.ts",
+    "name": "PedidoAtualizarSchema",
+    "kind": "object",
+    "body": "{ acao: z.literal('atualizar'), tarefa_id: Uuid, autor_id: Uuid, versao: z.number().int(), patch: z.record(z.unknown()), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/api.ts",
+    "name": "PedidoApiSchema",
+    "kind": "discriminatedUnion",
+    "body": "'acao', [PedidoListarSchema, PedidoAtualizarSchema]",
+    "refines": [],
+    "chain": []
+   },
+   {
     "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
     "name": "EnvelopeSchema",
     "kind": "object",
-    "body": "{ evento_id: z.string().regex(UUID), tipo: z.string().regex(TIPO), dados: z.unknown() .transform((v) => v ?? {}) .pipe(z.record(z.unknown())), ids: z.unknown() .transform((v) => v ?? {}) .pipe( z.record(z.string()).superRefine((ids, ctx) => { for (const chave of Object.keys(ids)) { if (!NOME_ID.test(chave)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: chave }); } }), ), ocorrido_em: z.unknown() .transform((v) => v ?? null) .pipe(z.union([z.null(), z.string().refine((s) => !Number.isNaN(Date.parse(s)))])), versao: z.unknown().transform((v) => (typeof v === 'number' ? v : 1)), origem: z.unknown().transform((v) => (typeof v === 'string' ? v : null)), correlacao_id: z.unknown().transform((v) => (typeof v === 'string' && v.trim() ? v.trim() : undefined)), }",
+    "body": "{ evento_id: z.string().min(1).regex(UUID), tipo: z.string().min(1).regex(TIPO), dados: z.unknown() .transform((v) => v ?? {}) .pipe(z.record(z.unknown())), ids: z.unknown() .transform((v) => v ?? {}) .pipe( z.record(z.string()).superRefine((ids, ctx) => { for (const chave of Object.keys(ids)) { if (!NOME_ID.test(chave)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: chave, path: [chave] }); } }), ), ocorrido_em: z.unknown() .transform((v) => v ?? null) .pipe(z.string().refine((s) => !Number.isNaN(Date.parse(s))).nullable()), versao: z.unknown().transform((v) => (typeof v === 'number' ? v : 1)), origem: z.unknown().transform((v) => (typeof v === 'string' ? v : null)), correlacao_id: z.unknown().transform((v) => (typeof v === 'string' && v.trim() ? v.trim() : undefined)), }",
     "refines": [],
     "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/validacao.ts",
+    "name": "CampoInvalidoSchema",
+    "kind": "object",
+    "body": "{ campo: z.string().min(1), motivo: z.enum(MOTIVOS_DE_CAMPO), mensagem: z.string().min(1), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/validacao.ts",
+    "name": "ErroDeValidacaoSchema",
+    "kind": "object",
+    "body": "{ erro: z.string().regex(/^[a-z][a-z0-9_]*$/), codigo: z.string().regex(/^[a-z][a-z0-9_]*$/), mensagem: z.string().min(1), campos: z.array(CampoInvalidoSchema), }",
+    "refines": [
+     "erro_e_codigo_diferentes"
+    ],
+    "chain": [
+     "refine"
+    ]
    }
   ],
   "rhf": [],
@@ -37719,12 +38676,17 @@
    {
     "file": "supabase/functions/_shared/promo-tarefas/envelope.ts",
     "name": "ModoEnvelope",
-    "values": "v1 | v2"
+    "values": "v1 | v2 | transicao"
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
     "name": "ModoContrato",
     "values": "off | avisar | exigir"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/validacao.ts",
+    "name": "MOTIVOS_DE_CAMPO",
+    "values": "'obrigatorio', // ausente ou null 'tipo_invalido', // veio número onde se espera texto, lista onde se espera objeto... 'vazio', // texto vazio, lista vazia 'formato_invalido', // não é uuid, data, `dominio.fato`... 'valor_invalido', // fora da lista de valores aceitos 'nao_previsto', // campo que o …"
    },
    {
     "file": "supabase/functions/evaluate-driver/fila.ts",
@@ -41574,8 +42536,32 @@
     "text": "para coluna cheia ou além do limite por pessoa do quadro (A-05), cancelar sem"
    },
    {
+    "file": "supabase/functions/_shared/promo-tarefas/api.ts",
+    "text": "`validacao.ts` (`erro`, `codigo`, `mensagem`, `campos`)."
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/api.ts",
+    "text": "* Recusa do banco que é validação (422), com o campo do `patch` que a causou. */"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/api.ts",
+    "text": "Recusa de regra = validação: formato único, com `ok`, `campo` e `versao` do banco ao lado."
+   },
+   {
     "file": "supabase/functions/_shared/promo-tarefas/banco.ts",
     "text": "* A-05: tarefas criadas FORA da coluna pedida pela regra, porque ela estava cheia. */"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/banco.ts",
+    "text": "* 0.23.0: nada neste sistema usa o tipo (regra ativa, robô ou espelho). O evento fica"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/banco.ts",
+    "text": "guardado com esse motivo e volta quando a regra existir (`tarefa_inbox_sem_tratador`)."
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/banco.ts",
+    "text": "* 0.23.0: regra `para_cada` cuja lista não veio no evento (ex.: pedido.formalizado v1, sem itens). */"
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
@@ -41590,6 +42576,10 @@
     "text": "repagamento depois de um estorno publica evento NOVO em vez de ser engolido."
    },
    {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.ts",
+    "text": "(validacao.ts): caminho sem o prefixo `payload.` (`dados.valor_total`)."
+   },
+   {
     "file": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
     "text": "* Formato da chave de negocio do publish (E015). Ver chaveNegocio.ts. */"
    },
@@ -41599,7 +42589,15 @@
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
-    "text": "A correlação é metadado do envelope, não id de negócio: fica fora da"
+    "text": "+ campos no formato único de validacao.ts; a edge responde 422)."
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "text": "A correlação é metadado do envelope, não id de negócio: fica fora da conferência."
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "text": "mesma regra no `eventos-inbox` e no `tarefas-inbox`. `envelope.ids` já vem"
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
@@ -41616,6 +42614,34 @@
    {
     "file": "supabase/functions/_shared/promo-tarefas/inbox.ts",
     "text": "2. `tarefas.chave_idempotencia` única (`regra:chave_de_negocio`) → dois eventos do mesmo fato, uma tarefa;"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/inbox.ts",
+    "text": "* Validação: envelope fora do contrato (EnvelopeSchema) → 422 no formato único"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/inbox.ts",
+    "text": "de validacao.ts. `modoContrato` (padrão `off`, nada muda) confere também o"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/inbox.ts",
+    "text": "mesma regra do `eventos-inbox` — `v2` recusa o que falta, `transicao` aceita"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/validacao.ts",
+    "text": "* Formato ÚNICO da recusa por validação (HTTP 422) em todas as edges do kit"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/validacao.ts",
+    "text": "número/lista/texto abaixo do mínimo"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/validacao.ts",
+    "text": "o valor é bem formado, mas a regra do quadro/tarefa não deixa"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/versionamento.ts",
+    "text": "* Regra de compatibilidade retroativa: enquanto uma versão está descontinuada"
    },
    {
     "file": "supabase/functions/check-driver-alerts/index.ts",
@@ -46249,6 +47275,11 @@
    },
    {
     "table": "regras_tarefa",
+    "column": "condicao_conclusao",
+    "rule": "default '[]'::jsonb"
+   },
+   {
+    "table": "regras_tarefa",
     "column": "(tabela)",
     "rule": "checklist_modelo jsonb not null default '[]'::jsonb check (jsonb_typeof(checklist_modelo) = 'array')"
    },
@@ -46576,6 +47607,46 @@
     "table": "tarefa_papeis_vagos",
     "column": "aberta_em",
     "rule": "default now()"
+   },
+   {
+    "table": "tarefa_ferias",
+    "column": "dp_ferias_id",
+    "rule": "PK"
+   },
+   {
+    "table": "tarefa_ferias",
+    "column": "colaborador_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "tarefa_ferias",
+    "column": "inicio",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "tarefa_ferias",
+    "column": "fim",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "tarefa_ferias",
+    "column": "situacao",
+    "rule": "obrigatório; CHECK situacao in ('marcada', 'encerrada', 'cancelada')"
+   },
+   {
+    "table": "tarefa_ferias",
+    "column": "ocorrido_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "tarefa_ferias",
+    "column": "atualizado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "tarefa_ferias",
+    "column": "(tabela)",
+    "rule": "check (fim >= inicio)"
    },
    {
     "table": "tarefa_modelos_aviso",
@@ -47848,6 +48919,16 @@
     "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
     "name": "MAX_DIAS",
     "value": "3700"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/validacao.ts",
+    "name": "STATUS_VALIDACAO",
+    "value": "422"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/versionamento.ts",
+    "name": "CABECALHO_DESCONTINUADO",
+    "value": "'x-promo-descontinuado'"
    },
    {
     "file": "supabase/functions/check-driver-alerts/index.ts",
@@ -53703,7 +54784,13 @@
     "file": "supabase/functions/_shared/promo-tarefas/contrato.ts",
     "name": "validarContrato",
     "params": "tipo: string, versao: number, payload: unknown",
-    "body": "const esquema = ESQUEMAS[chaveDoContrato(tipo, versao)] as Esquema | undefined; if (!esquema) throw new Error(`contrato_nao_registrado: ${tipo} v${versao}`); const erros: string[] = []; conferir(esquema, payload, 'payload', erros); return { ok: erros.length === 0, erros };"
+    "body": "const esquema = ESQUEMAS[chaveDoContrato(tipo, versao)] as Esquema | undefined; if (!esquema) throw new Error(`contrato_nao_registrado: ${tipo} v${versao}`); const c: Coletor = { erros: [], falhas: [] }; conferir(esquema, payload, 'payload', c); return { ok: c.erros.length === 0, erros: c.erros, falhas: c.falhas };"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/validacao.ts",
+    "name": "valorNoCaminho",
+    "params": "entrada: unknown, caminho: ReadonlyArray<string | number>",
+    "body": "let atual = entrada; for (const passo of caminho) { if (atual === null || typeof atual !== 'object') return undefined; atual = (atual as Record<string | number, unknown>)[passo]; } return atual;"
    },
    {
     "file": "supabase/functions/evaluate-driver/index.ts",
@@ -54440,6 +55527,14 @@
     "line": "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
    },
    {
+    "file": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
+    "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
+   },
+   {
+    "file": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
+    "line": "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
+   },
+   {
     "file": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
     "line": "-- cleanup_old_login_attempts: DELETE FROM blocked_ips WHERE is_permanent = false AND expires_at < now() - interval '1 day';"
    },
@@ -54510,6 +55605,10 @@
    {
     "file": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "line": "return (v_desde + (v_resta * interval '1 hour')) at time zone c_fuso;"
+   },
+   {
+    "file": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "line": "return p_agora + p_regra.prazo_horas_corridas * interval '1 hour';"
    },
    {
     "file": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -54752,6 +55851,14 @@
    {
     "file": "supabase/functions/_shared/messaging/ops-alerts.ts",
     "line": "/** Etapa 129: 80 % avisa, 100 % avisa mais forte (o corte ja acontece no dispatch). */"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/banco.ts",
+    "line": "* 0.23.0: nada neste sistema usa o tipo (regra ativa, robô ou espelho). O evento fica"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/banco.ts",
+    "line": "/** 0.23.0: regra `para_cada` cuja lista não veio no evento (ex.: pedido.formalizado v1, sem itens). */"
    },
    {
     "file": "supabase/functions/lalamove-api/coordinates.ts",
@@ -69044,6 +70151,118 @@
     "name": "tipo com formato declarado é conferido pelo formato, não pela regra solta"
    },
    {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "tarefas-api válido: listar e atualizar passam, com resposta de forma fixa"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "tarefas-api válido: desde_seq ausente, negativo ou texto vira 0 (como sempre foi)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "tarefas-api válido: chave fora do contrato é descartada, não recusada"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "tarefas-api: acao ausente, null, tipo errado, vazia ou desconhecida → 422 acao_desconhecida"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "tarefas-api listar: responsavel_id ausente/null/tipo/vazio/formato → 422 responsavel_id_invalido"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "tarefas-api atualizar: tarefa_id e autor_id ausente/null/tipo/vazio/formato → 422 com o campo"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "tarefas-api atualizar: versao ausente/null/texto/fracionária/objeto → 422 versao_invalida"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "tarefas-api atualizar: patch ausente/null/lista/texto → 422 patch_invalido"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "tarefas-api: vários campos errados → código do primeiro na ordem de sempre, todos em campos"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "tarefas-api: recusa de regra do banco é 422 no formato único, com ok/campo/versao do banco ao lado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "tarefas-api: 404 e 409 não são validação e seguem como sempre"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "envelope válido: as duas inboxes aceitam, com resposta de forma fixa"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "envelope válido: dados/ids/ocorrido_em ausentes ou null seguem aceitos (normalizados, como sempre)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "envelope ${grupo.chave}: cada caso inválido → 422 ${grupo.codigo}, IGUAL nas duas inboxes, sem tocar o banco"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "envelope: corpo que não é objeto JSON segue 400 json_invalido (sintaxe, não validação) nas três edges POST"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "a recusa não ecoa o valor recebido (pode ser dado pessoal)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "contrato exigir: payload no contrato passa nas duas inboxes"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "contrato exigir: ausente, null, tipo errado e vazio em dados → 422 contrato_invalido com o campo, nas duas inboxes"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "contrato exigir: id obrigatório ausente e id fora do contrato → 422 com ids.<nome>"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "contrato exigir: tipo sem contrato → 422 campo tipo; versão sem contrato → 422 campo versao"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "contrato avisar e off: o defeito não recusa (só avisar registra), nas duas inboxes"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "tarefas-inbox exigir: apelido de id (pedido_id) é conferido como universal, e as regras recebem como veio"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "envelope v2: correlação, versão, ocorrido_em e ids ausentes ou errados → 422 com o campo"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "despachante: método e segredo errados seguem 405/401/500 no formato {erro}"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "despachante → recebedor: o envelope que sai assinado cabe no EnvelopeSchema e no contrato do destino"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "despachante: recusa 422 do destino vai inteira (formato único) para ultimo_erro e o evento volta para a fila"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "todos os ${REGISTRO.eventos.length} contratos registrados: amostra mínima válida passa pela edge em exigir"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+    "name": "todos os contratos registrados: cada obrigatório ausente, null, de tipo errado ou vazio → 422 com o campo exato"
+   },
+   {
     "file": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
     "name": "lerModoContrato: so aceita avisar e exigir; qualquer outra coisa e off"
    },
@@ -69077,7 +70296,7 @@
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-    "name": "o registro tem os 64 contratos da espinha e dos acrescimos"
+    "name": "o registro tem os 97 contratos da espinha e dos acrescimos"
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
@@ -69654,6 +70873,58 @@
    {
     "file": "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
     "name": "motivoDoErro: só nome, código e motivo em snake_case; texto livre fica de fora"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+    "name": "lerData: só AAAA-MM-DD de calendário vira data; o resto some (env mal escrita não vira cabeçalho)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+    "name": "lerModoEnvelope: v1 (padrão), v2 e transicao; qualquer outra coisa é v1"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+    "name": "cabeçalhos: Deprecation @epoch (RFC 9745), Sunset em data HTTP (RFC 8594), datas mais cedo vencem"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+    "name": "registro: a marca vale só para a versão marcada; a v2 e os outros tipos seguem em dia"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+    "name": "v1 descontinuada: nas duas edges e nos 3 modos, mesmo status e mesmo corpo de antes + Deprecation/Sunset"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+    "name": "a substituta (v2) passa sem aviso, nas duas edges e nos 3 modos"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+    "name": "v1 descontinuada e inválida em exigir: a mesma 422 no formato único de antes, agora com o aviso"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+    "name": "versão que não existe (v3) continua recusada em exigir como contrato_nao_registrado no campo versao"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+    "name": "registro real: toda versão antiga de tipo com v2 segue aceita em exigir nas duas edges, com aviso só na que sai"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+    "name": "envelope: v1 aceita sem aviso; transicao aceita o v1 com aviso; v2 recusa o v1 (422) — nas duas edges"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+    "name": "envelope transicao + contrato descontinuado: os dois avisos na mesma resposta"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+    "name": "despachante → recebedor com v1 descontinuada: entregue (2xx), e o aviso vai para detalhes[].descontinuado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+    "name": "pedido.formalizado@1 e pedido.criado@1: aceitos em exigir nas duas edges, e o aviso aponta o pedido completo"
    },
    {
     "file": "supabase/functions/check-driver-alerts/supplierNoticeDedup.test.ts",
@@ -76139,7 +77410,7 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "time_id is not null and time_id = (select x.time_id from public.acesso_usuario x where x.user_id = auth.uid() or x.auth_user_id = auth.uid() limit 1)",
+    "using": "time_id is not null and time_id = public.acesso_meu_time_id()",
     "check": "",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
    },
@@ -79271,19 +80542,6 @@
      "v_status"
     ]
    },
-   "eventos_reenfileirar": {
-    "args": "p_evento_id uuid, p_destino text default null",
-    "returns": "int",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_n int; begin update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null where e.evento_id = p_evento_id and (p_destino is null or e.destino = p_destino) and e.status in ('erro', 'morto'); get diagnostics v_n = row_count; return v_n; end;",
-    "raises": [],
-    "tables": [
-     "outbox_entregas"
-    ]
-   },
    "eventos_reprocessar_entrada": {
     "args": "p_evento_id uuid",
     "returns": "boolean",
@@ -79291,7 +80549,7 @@
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "begin if not exists (select 1 from public.evento_inbox i where i.evento_id = p_evento_id and i.processado_em is not null) then return false; end if; update public.evento_inbox i set processado_em = null where i.evento_id = p_evento_id; perform public.evento_inbox_processar(p_evento_id, null); return true; end;",
+    "body": "begin if not exists (select 1 from public.evento_inbox i where i.evento_id = p_evento_id) then return false; end if; update public.evento_inbox i set processado_em = null where i.evento_id = p_evento_id and i.processado_em is not null; perform public.evento_inbox_processar(p_evento_id, null); return true; end;",
     "raises": [],
     "tables": [
      "evento_inbox"
@@ -79409,7 +80667,7 @@
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare i public.evento_inbox%rowtype; v_fn text := coalesce(nullif(btrim(coalesce(p_processar, '')), ''), 'public.tarefas_processar_evento'); v_ret jsonb; begin select * into i from public.evento_inbox where evento_id = p_evento_id; if not found or i.processado_em is not null then return null; end if; if v_fn = 'public.tarefas_processar_evento' then if to_regprocedure(v_fn || '(uuid,text,text,jsonb)') is null then return null; end if; elsif to_regprocedure(v_fn || '(uuid)') is null then return null; end if; begin if v_fn = 'public.tarefas_processar_evento' then v_ret := public.tarefas_processar_evento(p_evento_id, i.tipo, i.origem, coalesce(i.ids, '{}'::jsonb) || coalesce(i.dados, '{}'::jso …",
+    "body": "declare i public.evento_inbox%rowtype; v_fn text := coalesce( nullif(btrim(coalesce(p_processar, '')), ''), case when to_regprocedure('public.eventos_tratador_do_sistema(uuid)') is not null then 'public.eventos_tratador_do_sistema' else 'public.tarefas_processar_evento' end); v_ret jsonb; begin select * into i from public.evento_inbox where evento_id = p_evento_id; if not found or i.processado_em is not null then return null; end if; if to_regprocedure(v_fn || case when v_fn = 'public.tarefas_processar_evento' then '(uuid,text,text,jsonb)' else '(uuid)' end) is null then update public.evento_inbox set motivo = 'sem_tratador' where evento_id = p_evento_id and motivo is distinct from 'sem_trat …",
     "raises": [],
     "tables": [
      "evento_inbox",
@@ -79512,6 +80770,19 @@
      "outbox",
      "outbox_entregas",
      "v_id"
+    ]
+   },
+   "eventos_reprocessar_sem_tratador": {
+    "args": "p_tipo text default null, p_desde timestamptz default null, p_limite int default 200",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id uuid; v_n integer := 0; begin for v_id in select i.evento_id from public.evento_inbox i where i.processado_em is null and i.motivo = 'sem_tratador' and (p_tipo is null or i.tipo = p_tipo) and (p_desde is null or i.recebido_em >= p_desde) order by i.recebido_em, i.evento_id limit greatest(coalesce(p_limite, 200), 0) loop perform public.evento_inbox_processar(v_id, null); if exists (select 1 from public.evento_inbox i where i.evento_id = v_id and i.processado_em is not null) then v_n := v_n + 1; end if; end loop; return v_n; end;",
+    "raises": [],
+    "tables": [
+     "evento_inbox"
     ]
    },
    "listar_operadores_mensagem": {
@@ -79959,6 +81230,19 @@
      "v_id"
     ]
    },
+   "acesso_meu_time_id": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select u.time_id from public.acesso_usuario u where (u.user_id = auth.uid() or u.auth_user_id = auth.uid()) and u.ativo and (u.valido_ate is null or u.valido_ate > now()) limit 1",
+    "raises": [],
+    "tables": [
+     "acesso_usuario"
+    ]
+   },
    "eventos_publicar": {
     "args": "p_tipo text, p_origem text, p_dados jsonb default '{}'::jsonb, p_ids jsonb default '{}'::jsonb, p_chave_unica text default null, p_versao int default 1",
     "returns": "text",
@@ -79990,6 +81274,19 @@
     "raises": [],
     "tables": [
      "evento_inbox"
+    ]
+   },
+   "eventos_reenfileirar": {
+    "args": "p_evento_id uuid, p_destino text default null",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n int; begin update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null where e.evento_id = p_evento_id and (p_destino is null or e.destino = p_destino) and e.status in ('erro', 'morto'); get diagnostics v_n = row_count; return v_n; end;",
+    "raises": [],
+    "tables": [
+     "outbox_entregas"
     ]
    },
    "tarefas_meu_colaborador_id": {
@@ -80362,10 +81659,11 @@
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "select coalesce(( select u.ativo and (u.valido_ate is null or u.valido_ate > now()) and coalesce(u.situacao, 'ativo') not in ('ferias', 'afastado', 'desligado') from public.acesso_usuario u where coalesce(u.dp_colaborador_id, u.colaborador_id) = p_colaborador_id), false)",
+    "body": "select coalesce(( select u.ativo and (u.valido_ate is null or u.valido_ate > now()) and coalesce(u.situacao, 'ativo') not in ('ferias', 'afastado', 'desligado') and not exists (select 1 from public.tarefa_ferias f where f.colaborador_id = p_colaborador_id and f.situacao = 'marcada' and (now() at time zone 'America/Sao_Paulo')::date between f.inicio and f.fim) from public.acesso_usuario u where coalesce(u.dp_colaborador_id, u.colaborador_id) = p_colaborador_id), false)",
     "raises": [],
     "tables": [
-     "acesso_usuario"
+     "acesso_usuario",
+     "tarefa_ferias"
     ]
    },
    "tarefas_ocupantes": {
@@ -80464,16 +81762,34 @@
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare u public.acesso_usuario%rowtype; v_achou boolean; v_id uuid := coalesce(nullif(p_dados->>'colaborador_id', ''), nullif(p_dados->>'dp_colaborador_id', ''))::uuid; v_em timestamptz := nullif(p_dados->>'atualizado_em', '')::timestamptz; v_time text; v_dep text; v_cargo text; v_chefe uuid; begin if v_id is null then raise exception 'colaborador_sem_id' using errcode = '22023'; end if; select * into u from public.acesso_usuario where dp_colaborador_id = v_id for update; v_achou := found; if v_achou and u.dp_atualizado_em is not null and v_em is not null and v_em < u.dp_atualizado_em then return jsonb_build_object('colaborador_id', v_id, 'aplicado', false, 'motivo', 'evento_mais_velho'); e …",
+    "body": "declare u public.acesso_usuario%rowtype; v_achou boolean; v_id uuid := coalesce(nullif(p_dados->>'colaborador_id', ''), nullif(p_dados->>'dp_colaborador_id', ''))::uuid; v_em timestamptz := nullif(p_dados->>'atualizado_em', '')::timestamptz; v_time text; v_dep text; v_cargo text; v_chefe uuid; v_mudou_dep boolean := p_tipo = 'colaborador.cargo.alterado' and (nullif(p_dados->>'departamento_id', '') is distinct from nullif(p_dados->>'departamento_id_anterior', '') or lower(btrim(coalesce(p_dados->>'departamento', ''))) <> lower(btrim(coalesce(p_dados->>'departamento_anterior', '')))); begin if v_id is null then raise exception 'colaborador_sem_id' using errcode = '22023'; end if; select * into …",
     "raises": [
      "colaborador_sem_id"
     ],
     "tables": [
      "acesso_usuario",
+     "nullif",
      "set",
      "tarefa_times_dp",
      "u",
      "v_time"
+    ]
+   },
+   "tarefas_aplicar_ferias": {
+    "args": "p_tipo text, p_dados jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id text := coalesce(nullif(p_dados->>'dp_ferias_id', ''), nullif(p_dados->>'ferias_id', '')); v_col uuid := coalesce(nullif(p_dados->>'dp_colaborador_id', ''), nullif(p_dados->>'colaborador_id', ''))::uuid; v_inicio date := nullif(p_dados->>'data_inicio', '')::date; v_fim date := nullif(p_dados->>'data_fim', '')::date; v_em timestamptz := coalesce(nullif(p_dados->>'ocorrido_em', '')::timestamptz, now()); v_status text := coalesce(p_dados->>'status', ''); v_sit text; v_n int; begin if v_id is null or v_col is null then raise exception 'ferias_sem_id_ou_colaborador' using errcode = '22023'; end if; v_sit := case when p_tipo = 'ferias.cancelada' or p_dados->>'cancelado' = 'true' then …",
+    "raises": [
+     "ferias_sem_id_ou_colaborador",
+     "ferias_sem_periodo"
+    ],
+    "tables": [
+     "set",
+     "tarefa_ferias"
     ]
    },
    "tarefas_aplicar_acesso": {
@@ -80584,6 +81900,44 @@
      "jsonb_array_elements"
     ]
    },
+   "tarefas_prazo_da_regra": {
+    "args": "p_regra public.regras_tarefa, p_dados jsonb, p_agora timestamptz default now(",
+    "returns": "timestamptz",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare c_fuso constant text := 'America/Sao_Paulo'; v_texto text; v_local timestamp := p_agora at time zone c_fuso; v_dia date; v_fer date[]; begin if p_regra.prazo_campo is not null then v_texto := nullif(btrim(public.tarefas_valor(p_dados, p_regra.prazo_campo) #>> '{}'), ''); if v_texto ~ '^\\d{4}-\\d{2}-\\d{2}$' then return (v_texto::date + time '18:00') at time zone c_fuso; elsif v_texto is not null then return v_texto::timestamptz; end if; end if; if p_regra.sla_horas_uteis is not null then return public.tarefas_prazo_horas_uteis(p_agora, p_regra.sla_horas_uteis); elsif p_regra.prazo_dias_uteis is not null then v_fer := public.tarefas_feriados_do_espelho(); v_dia := public.tarefas_proximo …",
+    "raises": [],
+    "tables": []
+   },
+   "tarefas_dados_por_item": {
+    "args": "p_para_cada text, p_dados jsonb",
+    "returns": "setof jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "declare v_lista jsonb; begin if p_para_cada is null then return next p_dados; return; end if; v_lista := public.tarefas_valor(p_dados, p_para_cada); if jsonb_typeof(v_lista) = 'array' then return query select p_dados || jsonb_build_object('item', t.valor, 'item_posicao', t.ord) from jsonb_array_elements(v_lista) with ordinality as t(valor, ord) order by t.ord; end if; end;",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements"
+    ]
+   },
+   "tarefas_trata_tipo": {
+    "args": "p_tipo text",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin return p_tipo in ('kit.rota.teste', 'tarefa.solicitada', 'singu.carteira.transferida', 'acesso.provisionar', 'acesso.revogar', 'calendario.feriado.criado', 'calendario.feriado.alterado', 'calendario.feriado.removido', 'colaborador.criado', 'colaborador.atualizado', 'colaborador.cargo.alterado', 'colaborador.desligado', 'ferias.solicitada', 'ferias.aprovada', 'ferias.iniciada', 'ferias.concluida', 'ferias.cancelada', 'ferias.alterada') or exists (select 1 from public.regras_tarefa r where r.ativa and (r.evento = p_tipo or r.evento_conclusao = p_tipo)) or exists (select 1 from public.tarefa_robos b where b.ativo and b.gatilho = 'evento' and b.evento = p_tipo); end;",
+    "raises": [],
+    "tables": [
+     "regras_tarefa",
+     "tarefa_robos"
+    ]
+   },
    "tarefas_processar_evento": {
     "args": "p_evento_id uuid, p_tipo text, p_origem text, p_dados jsonb",
     "returns": "jsonb",
@@ -80591,7 +81945,7 @@
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare r public.regras_tarefa%rowtype; v_chave text; v_id uuid; v_resp uuid; v_prazo timestamptz; v_criadas uuid[] := '{}'; v_concluidas uuid[] := '{}'; v_retidas jsonb := '[]'::jsonb; v_coluna uuid; v_retida uuid; v_hint text; v_resultado jsonb; v_quem jsonb; v_aplicado jsonb; v_vagas jsonb := '[]'::jsonb; v_vagas_fechadas uuid[] := '{}'; rb record; v_robos jsonb := '[]'::jsonb; v_exec uuid; v_achou boolean; v_fer_id text; v_fer_data date; v_fer_uf text; v_fer_cidade text; begin if p_evento_id is null or coalesce(btrim(p_tipo), '') = '' then raise exception 'evento sem evento_id ou tipo' using errcode = '22023'; end if; insert into public.tarefa_inbox (evento_id, tipo, origem, dados) value …",
+    "body": "declare r public.regras_tarefa%rowtype; v_chave text; v_id uuid; v_resp uuid; v_prazo timestamptz; v_criadas uuid[] := '{}'; v_concluidas uuid[] := '{}'; v_retidas jsonb := '[]'::jsonb; v_avisos jsonb := '[]'::jsonb; v_item jsonb; v_coluna uuid; v_retida uuid; v_hint text; v_resultado jsonb; v_quem jsonb; v_aplicado jsonb; v_vagas jsonb := '[]'::jsonb; v_vagas_fechadas uuid[] := '{}'; rb record; v_robos jsonb := '[]'::jsonb; v_exec uuid; v_achou boolean; v_fer_id text; v_fer_data date; v_fer_uf text; v_fer_cidade text; begin if p_evento_id is null or coalesce(btrim(p_tipo), '') = '' then raise exception 'evento sem evento_id ou tipo' using errcode = '22023'; end if; insert into public.tarefa …",
     "raises": [
      "evento sem evento_id ou tipo",
      "calendario_feriado_sem_data",
@@ -80608,6 +81962,7 @@
      "tarefa_inbox",
      "tarefa_robos",
      "tarefas",
+     "tarefas_dados_por_item",
      "v_id"
     ]
    },
@@ -80677,7 +82032,7 @@
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_id uuid := nullif(p_regra->>'id', '')::uuid; v_time text := nullif(btrim(coalesce(p_regra->>'time_id', '')), ''); v_time_atual text; v_cond jsonb := coalesce(p_regra->'condicao', '[]'::jsonb); v_resp jsonb := coalesce(p_regra->'responsavel', '{\"tipo\":\"fila\"}'::jsonb); v_check jsonb := coalesce(p_regra->'checklist_modelo', '[]'::jsonb); v_concl text := coalesce(nullif(p_regra->>'conclusao', ''), 'manual'); v_evento_concl text := nullif(btrim(coalesce(p_regra->>'evento_conclusao', '')), ''); v_chave text := nullif(btrim(coalesce(p_regra->>'chave_negocio', '')), ''); v_sla numeric := nullif(p_regra->>'sla_horas_uteis', '')::numeric; begin if v_time is null then return jsonb_build_obje …",
+    "body": "declare v_id uuid := nullif(p_regra->>'id', '')::uuid; v_time text := nullif(btrim(coalesce(p_regra->>'time_id', '')), ''); v_time_atual text; v_cond jsonb := coalesce(p_regra->'condicao', '[]'::jsonb); v_resp jsonb := coalesce(p_regra->'responsavel', '{\"tipo\":\"fila\"}'::jsonb); v_check jsonb := coalesce(p_regra->'checklist_modelo', '[]'::jsonb); v_concl text := coalesce(nullif(p_regra->>'conclusao', ''), 'manual'); v_evento_concl text := nullif(btrim(coalesce(p_regra->>'evento_conclusao', '')), ''); v_chave text := nullif(btrim(coalesce(p_regra->>'chave_negocio', '')), ''); v_sla numeric := nullif(p_regra->>'sla_horas_uteis', '')::numeric; v_dias integer := nullif(p_regra->>'prazo_dias_uteis …",
     "raises": [],
     "tables": [
      "regras_tarefa",
@@ -81030,6 +82385,55 @@
      "cron",
      "lateral",
      "pg_catalog"
+    ]
+   },
+   "tarefas_regras_semente": {
+    "args": "p_sistema text default null",
+    "returns": "setof jsonb",
+    "lang": "sql",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "select r.regra from jsonb_array_elements($semente$[ {\"regra\": 1, \"chave_regra\": \"R-01a\", \"sistema\": \"finance\", \"nome\": \"R-01 Pagar fornecedor (liberada, até R$ 5.000)\", \"evento\": \"conta_pagar.criada\", \"tipo\": \"pagar_fornecedor\", \"titulo_modelo\": \"Pagar fornecedor {fornecedor} — OC {oc}, parcela {parcela} de {total_parcelas}\", \"time_id\": \"financeiro\", \"quadro\": \"contas-a-pagar\", \"responsavel\": {\"tipo\": \"papel\", \"papel\": \"analista_financeiro\"}, \"chave_negocio\": \"compra:{supply_pedido_compra_id}:parcela:{parcela}\", \"conclusao\": \"por_evento\", \"prioridade\": \"medium\", \"prazo_campo\": \"vencimento\", \"descricao_modelo\": \"Parcela de R$ {valor_parcela_texto}, vencimento em {vencimento_data}. Aprovar em …",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements"
+    ]
+   },
+   "tarefas_regras_semear": {
+    "args": "p_sistema text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_sis text := lower(btrim(coalesce(p_sistema, ''))); s jsonb; v_quadro public.tarefa_quadros%rowtype; v_coluna uuid; v_criadas text[] := '{}'; v_havia text[] := '{}'; v_sem_quadro text[] := '{}'; begin if not exists (select 1 from public.tarefas_regras_semente(v_sis)) then raise exception 'sistema_sem_regra_na_semente: %', p_sistema using errcode = '22023'; end if; perform pg_advisory_xact_lock(hashtextextended('promo_tarefas:semente:' || v_sis, 0)); for s in select x from public.tarefas_regras_semente(v_sis) as x loop if exists (select 1 from public.regras_tarefa r where r.sistema = v_sis and (r.chave_regra = s->>'chave_regra' or (r.chave_regra is null and r.evento = s->>'evento' an …",
+    "raises": [
+     "sistema_sem_regra_na_semente: %"
+    ],
+    "tables": [
+     "regras_tarefa",
+     "tarefa_colunas",
+     "tarefa_quadros",
+     "tarefas_regras_semente",
+     "v_coluna",
+     "v_quadro"
+    ]
+   },
+   "tarefas_regras_ligar": {
+    "args": "p_sistema text, p_chaves text[], p_ligar boolean default true",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n integer; begin if coalesce(cardinality(p_chaves), 0) = 0 then raise exception 'chaves_obrigatorias' using errcode = '22023', hint = 'diga quais: tarefas_regras_ligar(''supply'', array[''R-20''])'; end if; update public.regras_tarefa r set ativa = p_ligar, atualizado_em = now() where r.sistema = lower(btrim(p_sistema)) and r.chave_regra = any (p_chaves) and r.ativa is distinct from p_ligar; get diagnostics v_n = row_count; return v_n; end;",
+    "raises": [
+     "chaves_obrigatorias"
+    ],
+    "tables": [
+     "p_ligar",
+     "regras_tarefa"
     ]
    },
    "uid": {
@@ -81592,6 +82996,16 @@
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
    },
    {
+    "function": "tarefas_aplicar_ferias",
+    "msg": "ferias_sem_id_ou_colaborador",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "function": "tarefas_aplicar_ferias",
+    "msg": "ferias_sem_periodo",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
     "function": "tarefas_aplicar_acesso",
     "msg": "acesso_sem_colaborador_sistema_ou_perfil",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -81677,6 +83091,16 @@
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
    },
    {
+    "function": "tarefas_regras_semear",
+    "msg": "sistema_sem_regra_na_semente: %",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "function": "tarefas_regras_ligar",
+    "msg": "chaves_obrigatorias",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
     "function": "assert_true",
     "msg": "FALHOU: %",
     "src": "supabase/tests/02_scenarios.sql"
@@ -81748,9 +83172,17 @@
     "body": "select i.origem, max(i.recebido_em) as ultimo_teste_recebido_em, count(*)::bigint as testes_recebidos from public.evento_inbox i where i.tipo = 'kit.rota.teste' group by i.origem",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
+   "evento_inbox_sem_tratador": {
+    "body": "select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.evento_inbox i where i.processado_em is null and (i.motivo = 'sem_tratador' or exists (select 1 from public.evento_inbox_erros x where x.evento_id = i.evento_id and x.resolvido_em is null and x.erro like 'tipo_nao_tratado%')) group by i.tipo, i.origem",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
     "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
+   },
+   "tarefa_inbox_sem_tratador": {
+    "body": "select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.tarefa_inbox i where i.processado_em is null and i.resultado->>'sem_tratador' = 'true' group by i.tipo, i.origem",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
    }
   },
   "pagination": [
@@ -82316,6 +83748,18 @@
      "allowed": [],
      "default": "now",
      "type": "timestamptz not null default now()"
+    },
+    {
+     "table": "tarefa_ferias",
+     "column": "situacao",
+     "enum": "",
+     "allowed": [
+      "cancelada",
+      "encerrada",
+      "marcada"
+     ],
+     "default": "",
+     "type": "text not null check (situacao in ('marcada', 'encerrada', 'cancelada'))"
     },
     {
      "table": "tarefa_robo_execucoes",
@@ -83505,6 +84949,7 @@
   ],
   "policy_fns": [
    "acesso_meu_colaborador_id",
+   "acesso_meu_time_id",
    "can_run_db_diagnostics",
    "has_permission",
    "has_role",
@@ -83546,7 +84991,7 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: user_id = auth.uid() or auth_user_id = auth.uid()",
-     "authenticated: time_id is not null and time_id = (select x.time_id from public.acesso_usuario x where x.user_id = auth.uid() or x.auth_user_"
+     "authenticated: time_id is not null and time_id = public.acesso_meu_time_id()"
     ],
     "INSERT": [],
     "UPDATE": [
@@ -84758,6 +86203,13 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "tarefa_ferias": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "tarefa_inbox": {
     "rls": "enabled",
     "SELECT": [],
@@ -85124,6 +86576,7 @@
    "supabase/functions/dp-sync/index.ts",
    "supabase/functions/escalate-alerts/index.ts",
    "supabase/functions/evaluate-driver/index.ts",
+   "supabase/functions/eventos-despachante/index.ts",
    "supabase/functions/eventos-inbox/index.ts",
    "supabase/functions/external-companies/index.ts",
    "supabase/functions/external-db-bridge/index.test.ts",
@@ -85284,6 +86737,7 @@
    "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql",
    "supabase/migrations/20261224190000_barramento_kit_eventos_0201.sql",
    "supabase/migrations/20261224230000_enfileirar_job_reconcilia_agenda_e_metadata.sql",
+   "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
    "supabase/migrations/20261227100100_listar_operadores_mensagem.sql",
    "supabase/migrations/20261228090000_revoke_execute_funcoes_internas_redefinidas.sql",
    "supabase/migrations/20261228091000_vw_colaboradores_security_invoker.sql",
@@ -85319,6 +86773,7 @@
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+   "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/04_rls_negativa.sql",
@@ -85331,6 +86786,7 @@
    "acesso_auditar",
    "acesso_chefe_id",
    "acesso_meu_colaborador_id",
+   "acesso_meu_time_id",
    "acesso_meus_papeis",
    "acesso_minha_conta_id",
    "acesso_pode",
@@ -85382,6 +86838,7 @@
    "eventos_reenfileirar",
    "eventos_reenviar_janela",
    "eventos_reprocessar_entrada",
+   "eventos_reprocessar_sem_tratador",
    "eventos_republicar_sem_destino",
    "eventos_reservar_lote",
    "eventos_rota_testar",
@@ -85470,6 +86927,7 @@
    "tarefas_aplicar_acesso",
    "tarefas_aplicar_carteira",
    "tarefas_aplicar_colaborador",
+   "tarefas_aplicar_ferias",
    "tarefas_avaliar_condicao",
    "tarefas_avaliar_folha",
    "tarefas_condicao_data",
@@ -85495,12 +86953,15 @@
    "tarefas_pode_na_tarefa",
    "tarefas_pode_no_anexo",
    "tarefas_pode_ver_quadro",
+   "tarefas_prazo_da_regra",
    "tarefas_prazo_horas_uteis",
    "tarefas_processar_evento",
    "tarefas_publicar_ponte",
    "tarefas_registrar_evento",
    "tarefas_regra_remover",
    "tarefas_regra_salvar",
+   "tarefas_regras_ligar",
+   "tarefas_regras_semear",
    "tarefas_resolver_responsavel",
    "tarefas_robo_acao",
    "tarefas_robo_antes_de_gravar",
@@ -85514,6 +86975,7 @@
    "tarefas_robos_reprocessar",
    "tarefas_robos_rodar",
    "tarefas_rodizio_escolher",
+   "tarefas_trata_tipo",
    "tarefas_varrer_atrasos",
    "trg_close_tracking_on_order_end",
    "upsert_runtime_error",
@@ -85535,7 +86997,8 @@
    "evaluate-driver",
    "new-device-alert",
    "password-reset-request",
-   "eventos-inbox"
+   "eventos-inbox",
+   "eventos-despachante"
   ],
   "auth_config": {},
   "grants": [
@@ -89926,6 +91389,358 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_processar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evento_inbox_processar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_ao_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_sem_tratador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_sem_tratador",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_destino_salvar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_destino_salvar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_destino_ativar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_destino_ativar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_fila_motivos",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_fila_motivos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_rota_testar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_rota_testar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_rota_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_rota_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_rota_entrada",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_rota_entrada",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "contratos_produzidos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "cleanup_old_login_attempts",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -90933,6 +92748,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_meu_time_id",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_meu_time_id",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "update",
     "object": "acesso_usuario",
     "objkind": "table",
@@ -90952,7 +92783,7 @@
     "privs": "execute",
     "object": "eventos_publicar",
     "objkind": "function",
-    "roles": "authenticated, service_role",
+    "roles": "service_role",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
    {
@@ -91062,6 +92893,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "eventos_reprocessar_sem_tratador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_sem_tratador",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_reenviar_janela",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -91183,6 +93030,22 @@
     "kind": "grant",
     "privs": "select",
     "object": "evento_fila_motivos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_inbox_sem_tratador",
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -91598,6 +93461,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "tarefa_ferias",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "tarefa_ferias",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "tarefas_config",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -91655,6 +93534,14 @@
     "kind": "revoke",
     "privs": "all",
     "object": "tarefas_aplicar_colaborador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_aplicar_ferias",
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -91736,6 +93623,54 @@
     "privs": "execute",
     "object": "tarefas_avaliar_condicao",
     "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_prazo_da_regra",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_prazo_da_regra",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_trata_tipo",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_trata_tipo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefa_inbox_sem_tratador",
+    "objkind": "table",
     "roles": "service_role",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
    },
@@ -92194,6 +94129,54 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regras_semente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regras_semear",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regras_ligar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regras_semente",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regras_semear",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regras_ligar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
    },
    {
     "kind": "grant",
@@ -92894,6 +94877,9 @@
     "atualizado_em"
    ],
    "tarefa_papeis_vagos": [],
+   "tarefa_ferias": [
+    "atualizado_em"
+   ],
    "tarefa_modelos_aviso": [
     "criado_em"
    ],
@@ -94250,9 +96236,10 @@
    "`tarefa_colunas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "36/125 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados` …",
+   "37/126 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -95968,7 +97955,7 @@
   },
   "scripts/ci/check-edge-contracts.mjs": {
    "path": "scripts/ci/check-edge-contracts.mjs",
-   "lines": 163,
+   "lines": 166,
    "exports": [
     "const SEM_CONTRATO_POR_DESENHO",
     "function nomesNoRegistro",
@@ -95983,7 +97970,7 @@
     }
    ],
    "rule_comments": [
-    "// Excecoes: as 4 edges que de proposito nao validam payload de negocio",
+    "// Excecoes: as 5 edges que de proposito nao validam payload de negocio",
     "NEGOCIO escolhido pelo chamador — no maximo le query de OAuth ou o header.",
     "edge ler campo do JSON, o chamador escolhe dado de negocio e o contrato"
    ],
@@ -125436,13 +127423,51 @@
   },
   "supabase/functions/_shared/promo-tarefas/api.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/api.ts",
-   "lines": 71,
+   "lines": 124,
    "exports": [
+    "const PedidoListarSchema",
+    "const PedidoAtualizarSchema",
+    "const PedidoApiSchema",
+    "type PedidoApi",
+    "function lerPedidoApi",
     "function criarHandlerApi"
+   ],
+   "zod": [
+    {
+     "name": "Uuid",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "PedidoListarSchema",
+     "kind": "object",
+     "body": "{ acao: z.literal('listar'), responsavel_id: Uuid, desde_seq: z.unknown().transform((v) => (typeof v === 'number' && v >= 0 ? v : 0)), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "PedidoAtualizarSchema",
+     "kind": "object",
+     "body": "{ acao: z.literal('atualizar'), tarefa_id: Uuid, autor_id: Uuid, versao: z.number().int(), patch: z.record(z.unknown()), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "PedidoApiSchema",
+     "kind": "discriminatedUnion",
+     "body": "'acao', [PedidoListarSchema, PedidoAtualizarSchema]",
+     "refines": [],
+     "chain": []
+    }
    ],
    "rule_comments": [
     "\"patch\": { \"status\": \"doing\", \"prazo\": \"...\" } }",
-    "para coluna cheia ou além do limite por pessoa do quadro (A-05), cancelar sem"
+    "para coluna cheia ou além do limite por pessoa do quadro (A-05), cancelar sem",
+    "`validacao.ts` (`erro`, `codigo`, `mensagem`, `campos`).",
+    "* Recusa do banco que é validação (422), com o campo do `patch` que a causou. */",
+    "Recusa de regra = validação: formato único, com `ok`, `campo` e `versao` do banco ao lado."
    ]
   },
   "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts": {
@@ -125533,7 +127558,7 @@
   },
   "supabase/functions/_shared/promo-tarefas/banco.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/banco.ts",
-   "lines": 67,
+   "lines": 74,
    "exports": [
     "interface EventoRecebido",
     "interface ResultadoDoEvento",
@@ -125542,9 +127567,16 @@
     "function travaDoErro"
    ],
    "rule_comments": [
-    "* A-05: tarefas criadas FORA da coluna pedida pela regra, porque ela estava cheia. */"
+    "* A-05: tarefas criadas FORA da coluna pedida pela regra, porque ela estava cheia. */",
+    "* 0.23.0: nada neste sistema usa o tipo (regra ativa, robô ou espelho). O evento fica",
+    "guardado com esse motivo e volta quando a regra existir (`tarefa_inbox_sem_tratador`).",
+    "* 0.23.0: regra `para_cada` cuja lista não veio no evento (ex.: pedido.formalizado v1, sem itens). */"
    ],
-   "doc": "A porta das edges para o banco. As regras moram nas funções SQL da migration-modelo (`tarefas_processar_evento`, `tarefas_api_listar`, `tarefas_api_atualizar`): as implementações aqui só chamam essas funções."
+   "doc": "A porta das edges para o banco. As regras moram nas funções SQL da migration-modelo (`tarefas_processar_evento`, `tarefas_api_listar`, `tarefas_api_atualizar`): as implementações aqui só chamam essas funções.",
+   "percents": [
+    "* 0.23.0: nada neste sistema usa o tipo (regra ativa, robô ou espelho). O evento fica",
+    "/** 0.23.0: regra `para_cada` cuja lista não veio no evento (ex.: pedido.formalizado v1, sem itens). */"
+   ]
   },
   "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
@@ -125633,9 +127665,112 @@
     "repagamento depois de um estorno publica evento NOVO em vez de ser engolido."
    ]
   },
+  "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+   "lines": 744,
+   "is_test": true,
+   "zod": [
+    {
+     "name": "RespostaListarSchema",
+     "kind": "object",
+     "body": "{ ok: z.literal(true) }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "RespostaAtualizarSchema",
+     "kind": "object",
+     "body": "{ ok: z.literal(true), versao: z.number().int() }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "RespostaTarefasInboxSchema",
+     "kind": "object",
+     "body": "{ ok: z.literal(true), repetido: z.boolean(), criadas: z.array(z.string()), concluidas: z.array(z.string()), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "RespostaEventosInboxSchema",
+     "kind": "object",
+     "body": "{ ok: z.literal(true), repetido: z.boolean() }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "RespostaDespachanteSchema",
+     "kind": "object",
+     "body": "{ ok: z.literal(true), entregues: z.number().int().min(0), falhas: z.number().int().min(0), mortos: z.number().int().min(0), detalhes: z.array(z.object({ evento_id: z.string(), destino: z.string(), status: z.string().nullable(), erro: z.string().optional(), descontinuado: z.string().optional(), }).strict()), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "RespostaErroSimplesSchema",
+     "kind": "object",
+     "body": "{ erro: z.string().regex(/^[a-z_]+$/) }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-de-teste-sem-valor-em-producao'"
+    },
+    {
+     "name": "UUID_A",
+     "value": "'11111111-1111-4111-8111-111111111111'"
+    },
+    {
+     "name": "UUID_B",
+     "value": "'22222222-2222-4222-8222-222222222222'"
+    },
+    {
+     "name": "COR",
+     "value": "'44444444-4444-4444-8444-444444444444'"
+    }
+   ],
+   "rule_comments": [
+    "- TODA recusa de validação é 422 no formato único de validacao.ts",
+    "payload mínimo válido e recusa, campo obrigatório a campo obrigatório,",
+    "* O que toda recusa de validação tem de cumprir, por edge. */",
+    "Todos os contratos registrados: válido mínimo + ausente / tipo errado / vazio"
+   ],
+   "tests": [
+    "tarefas-api válido: listar e atualizar passam, com resposta de forma fixa",
+    "tarefas-api válido: desde_seq ausente, negativo ou texto vira 0 (como sempre foi)",
+    "tarefas-api válido: chave fora do contrato é descartada, não recusada",
+    "tarefas-api: acao ausente, null, tipo errado, vazia ou desconhecida → 422 acao_desconhecida",
+    "tarefas-api listar: responsavel_id ausente/null/tipo/vazio/formato → 422 responsavel_id_invalido",
+    "tarefas-api atualizar: tarefa_id e autor_id ausente/null/tipo/vazio/formato → 422 com o campo",
+    "tarefas-api atualizar: versao ausente/null/texto/fracionária/objeto → 422 versao_invalida",
+    "tarefas-api atualizar: patch ausente/null/lista/texto → 422 patch_invalido",
+    "tarefas-api: vários campos errados → código do primeiro na ordem de sempre, todos em campos",
+    "tarefas-api: recusa de regra do banco é 422 no formato único, com ok/campo/versao do banco ao lado",
+    "tarefas-api: 404 e 409 não são validação e seguem como sempre",
+    "envelope válido: as duas inboxes aceitam, com resposta de forma fixa",
+    "envelope válido: dados/ids/ocorrido_em ausentes ou null seguem aceitos (normalizados, como sempre)",
+    "envelope ${grupo.chave}: cada caso inválido → 422 ${grupo.codigo}, IGUAL nas duas inboxes, sem tocar o banco",
+    "envelope: corpo que não é objeto JSON segue 400 json_invalido (sintaxe, não validação) nas três edges POST",
+    "a recusa não ecoa o valor recebido (pode ser dado pessoal)",
+    "contrato exigir: payload no contrato passa nas duas inboxes",
+    "contrato exigir: ausente, null, tipo errado e vazio em dados → 422 contrato_invalido com o campo, nas duas inboxes",
+    "contrato exigir: id obrigatório ausente e id fora do contrato → 422 com ids.<nome>",
+    "contrato exigir: tipo sem contrato → 422 campo tipo; versão sem contrato → 422 campo versao",
+    "contrato avisar e off: o defeito não recusa (só avisar registra), nas duas inboxes",
+    "tarefas-inbox exigir: apelido de id (pedido_id) é conferido como universal, e as regras recebem como veio",
+    "envelope v2: correlação, versão, ocorrido_em e ids ausentes ou errados → 422 com o campo",
+    "despachante: método e segredo errados seguem 405/401/500 no formato {erro}",
+    "despachante → recebedor: o envelope que sai assinado cabe no EnvelopeSchema e no contrato do destino",
+    "despachante: recusa 422 do destino vai inteira (formato único) para ultimo_erro e o evento volta para a fila",
+    "todos os ${REGISTRO.eventos.length} contratos registrados: amostra mínima válida passa pela edge em exigir",
+    "todos os contratos registrados: cada obrigatório ausente, null, de tipo errado ou vazio → 422 com o campo exato"
+   ]
+  },
   "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
-   "lines": 118,
+   "lines": 122,
    "is_test": true,
    "params": [
     {
@@ -125668,7 +127803,7 @@
   },
   "supabase/functions/_shared/promo-tarefas/contrato.test.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-   "lines": 1189,
+   "lines": 1200,
    "is_test": true,
    "params": [
     {
@@ -125690,11 +127825,12 @@
     "Entram aqui porque `required` neste kit significa NAO-NULO (contrato.ts:82-85):",
     "sem este teste, um campo que o DDL permite nulo entra em `required` sem que",
     "required = nao-nulo: concluida_em null nao vale",
-    "--- 0.19.11: frete e prazo no orcamento, inicio do prazo, data de despacho e excecao comercial ---"
+    "--- 0.19.11: frete e prazo no orcamento, inicio do prazo, data de despacho e excecao comercial ---",
+    "0.23.0: desconto acima da alçada e orçamento abaixo do pedido mínimo são exceção também (regra 7)."
    ],
    "doc": "Contrato de evento (E013): o registro central reprova o que hoje chega errado. Teste puro — sem banco, sem rede: deno test --node-modules-dir=none edge/_shared/promo-tarefas/contrato.test.ts",
    "tests": [
-    "o registro tem os 64 contratos da espinha e dos acrescimos",
+    "o registro tem os 97 contratos da espinha e dos acrescimos",
     "cada contrato diz quem e o dono e para quem vai",
     "tipo ou versao sem contrato registrado levanta erro (nunca passa calado)",
     "pedido.criado com todos os ids e aprovado",
@@ -125773,7 +127909,7 @@
   },
   "supabase/functions/_shared/promo-tarefas/contrato.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/contrato.ts",
-   "lines": 148,
+   "lines": 165,
    "exports": [
     "const KEYWORDS_SUPORTADAS",
     "const FORMATOS_SUPORTADOS",
@@ -125796,19 +127932,23 @@
      "values": "'uuid', 'date-time', 'date'"
     }
    ],
+   "rule_comments": [
+    "(validacao.ts): caminho sem o prefixo `payload.` (`dados.valor_total`)."
+   ],
    "calc_fns": [
     {
      "name": "validarContrato",
      "params": "tipo: string, versao: number, payload: unknown",
-     "body": "const esquema = ESQUEMAS[chaveDoContrato(tipo, versao)] as Esquema | undefined; if (!esquema) throw new Error(`contrato_nao_registrado: ${tipo} v${versao}`); const erros: string[] = []; conferir(esquema, payload, 'payload', erros); return { ok: erros.length === 0, erros };"
+     "body": "const esquema = ESQUEMAS[chaveDoContrato(tipo, versao)] as Esquema | undefined; if (!esquema) throw new Error(`contrato_nao_registrado: ${tipo} v${versao}`); const c: Coletor = { erros: [], falhas: [] }; conferir(esquema, payload, 'payload', c); return { ok: c.erros.length === 0, erros: c.erros, falhas: c.falhas };"
     }
    ]
   },
   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-   "lines": 840,
+   "lines": 1309,
    "exports": [
     "interface EventoRegistrado",
+    "interface Descontinuacao",
     "interface Registro",
     "const REGISTRO",
     "const ESQUEMAS"
@@ -125900,7 +128040,7 @@
   },
   "supabase/functions/_shared/promo-tarefas/envelope.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/envelope.ts",
-   "lines": 152,
+   "lines": 178,
    "exports": [
     "const CABECALHO_CONTRATO",
     "const CHAVE_PADRAO",
@@ -125914,12 +128054,13 @@
     "type ModoEnvelope",
     "function lerModoEnvelope",
     "function correlacaoDe",
-    "function conferirEnvelopeV2"
+    "function conferirEnvelopeV2",
+    "function camposDaFaltaV2"
    ],
    "enums": [
     {
      "name": "ModoEnvelope",
-     "values": "v1 | v2"
+     "values": "v1 | v2 | transicao"
     }
    ],
    "params": [
@@ -125938,11 +128079,12 @@
   },
   "supabase/functions/_shared/promo-tarefas/eventos.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/eventos.ts",
-   "lines": 340,
+   "lines": 439,
    "exports": [
     "interface Envelope",
     "const EnvelopeSchema",
     "function lerEnvelope",
+    "function recusaDoEnvelope",
     "interface EntregaReservada",
     "interface FilaDeSaida",
     "interface ResumoDespacho",
@@ -125952,6 +128094,9 @@
     "interface CaixaDeEntrada",
     "type ModoContrato",
     "function lerModoContrato",
+    "function conferirContratoDoEnvelope",
+    "function conferirVersaoDoEnvelope",
+    "function registrarAvisos",
     "function criarHandlerRecebedor",
     "interface ClienteRpcEventos",
     "function criarFilaSupabase",
@@ -125966,7 +128111,7 @@
     {
      "name": "EnvelopeSchema",
      "kind": "object",
-     "body": "{ evento_id: z.string().regex(UUID), tipo: z.string().regex(TIPO), dados: z.unknown() .transform((v) => v ?? {}) .pipe(z.record(z.unknown())), ids: z.unknown() .transform((v) => v ?? {}) .pipe( z.record(z.string()).superRefine((ids, ctx) => { for (const chave of Object.keys(ids)) { if (!NOME_ID.test(chave)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: chave }); } }), ), ocorrido_em: z.unknown() .transform((v) => v ?? null) .pipe(z.union([z.null(), z.string().refine((s) => !Number.isNaN(Date.parse(s)))])), versao: z.unknown().transform((v) => (typeof v === 'number' ? v : 1)), origem: z.unknown().transform((v) => (typeof v === 'string' ? v : null)), correlacao_id: z.unknown().transform((v) => (typeof v === 'string' && v.trim() ? v.trim() : undefined)), }",
+     "body": "{ evento_id: z.string().min(1).regex(UUID), tipo: z.string().min(1).regex(TIPO), dados: z.unknown() .transform((v) => v ?? {}) .pipe(z.record(z.unknown())), ids: z.unknown() .transform((v) => v ?? {}) .pipe( z.record(z.string()).superRefine((ids, ctx) => { for (const chave of Object.keys(ids)) { if (!NOME_ID.test(chave)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: chave, path: [chave] }); } }), ), ocorrido_em: z.unknown() .transform((v) => v ?? null) .pipe(z.string().refine((s) => !Number.isNaN(Date.parse(s))).nullable()), versao: z.unknown().transform((v) => (typeof v === 'number' ? v : 1)), origem: z.unknown().transform((v) => (typeof v === 'string' ? v : null)), correlacao_id: z.unknown().transform((v) => (typeof v === 'string' && v.trim() ? v.trim() : undefined)), }",
      "refines": [],
      "chain": []
     }
@@ -125990,7 +128135,9 @@
     }
    ],
    "rule_comments": [
-    "A correlação é metadado do envelope, não id de negócio: fica fora da"
+    "+ campos no formato único de validacao.ts; a edge responde 422).",
+    "A correlação é metadado do envelope, não id de negócio: fica fora da conferência.",
+    "mesma regra no `eventos-inbox` e no `tarefas-inbox`. `envelope.ids` já vem"
    ],
    "doc": "Kit de eventos (RB-004): despachante assinado da outbox e recebedor genérico. Envelope único: { evento_id, tipo, versao, origem, ocorrido_em, ids, dados }. `ids` são os identificadores universais da Parte 2.5 (`champions_pedido_id`, `supply_pedido_compra_id`, ...). Toda entrega sai assinada (assinat …",
    "uses_service_role": true
@@ -126112,12 +128259,15 @@
   },
   "supabase/functions/_shared/promo-tarefas/inbox.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/inbox.ts",
-   "lines": 49,
+   "lines": 100,
    "exports": [
     "function criarHandlerInbox"
    ],
    "rule_comments": [
-    "2. `tarefas.chave_idempotencia` única (`regra:chave_de_negocio`) → dois eventos do mesmo fato, uma tarefa;"
+    "2. `tarefas.chave_idempotencia` única (`regra:chave_de_negocio`) → dois eventos do mesmo fato, uma tarefa;",
+    "* Validação: envelope fora do contrato (EnvelopeSchema) → 422 no formato único",
+    "de validacao.ts. `modoContrato` (padrão `off`, nada muda) confere também o",
+    "mesma regra do `eventos-inbox` — `v2` recusa o que falta, `transicao` aceita"
    ]
   },
   "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts": {
@@ -126143,7 +128293,7 @@
   },
   "supabase/functions/_shared/promo-tarefas/registrador.test.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
-   "lines": 200,
+   "lines": 204,
    "is_test": true,
    "params": [
     {
@@ -126173,6 +128323,130 @@
     "as falhas levam tipo, id do evento e código — o suficiente para achar o evento",
     "registradorDe: devolve o injetado; sem ele, o console.error do momento da chamada",
     "motivoDoErro: só nome, código e motivo em snake_case; texto livre fica de fora"
+   ]
+  },
+  "supabase/functions/_shared/promo-tarefas/validacao.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/validacao.ts",
+   "lines": 217,
+   "exports": [
+    "const STATUS_VALIDACAO",
+    "const MOTIVOS_DE_CAMPO",
+    "type MotivoDoCampo",
+    "interface CampoInvalido",
+    "interface ErroDeValidacao",
+    "const CampoInvalidoSchema",
+    "const ErroDeValidacaoSchema",
+    "const MENSAGENS",
+    "function mensagemDo",
+    "function campo",
+    "function erroDeValidacao",
+    "function respostaDeValidacao",
+    "function camposDoZod"
+   ],
+   "zod": [
+    {
+     "name": "CampoInvalidoSchema",
+     "kind": "object",
+     "body": "{ campo: z.string().min(1), motivo: z.enum(MOTIVOS_DE_CAMPO), mensagem: z.string().min(1), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "ErroDeValidacaoSchema",
+     "kind": "object",
+     "body": "{ erro: z.string().regex(/^[a-z][a-z0-9_]*$/), codigo: z.string().regex(/^[a-z][a-z0-9_]*$/), mensagem: z.string().min(1), campos: z.array(CampoInvalidoSchema), }",
+     "refines": [
+      "erro_e_codigo_diferentes"
+     ],
+     "chain": [
+      "refine"
+     ]
+    }
+   ],
+   "enums": [
+    {
+     "name": "MOTIVOS_DE_CAMPO",
+     "values": "'obrigatorio', // ausente ou null 'tipo_invalido', // veio número onde se espera texto, lista onde se espera objeto... 'vazio', // texto vazio, lista vazia 'formato_invalido', // não é uuid, data, `dominio.fato`... 'valor_invalido', // fora da lista de valores aceitos 'nao_previsto', // campo que o …"
+    }
+   ],
+   "params": [
+    {
+     "name": "STATUS_VALIDACAO",
+     "value": "422"
+    }
+   ],
+   "rule_comments": [
+    "* Formato ÚNICO da recusa por validação (HTTP 422) em todas as edges do kit",
+    "número/lista/texto abaixo do mínimo",
+    "o valor é bem formado, mas a regra do quadro/tarefa não deixa"
+   ],
+   "calc_fns": [
+    {
+     "name": "valorNoCaminho",
+     "params": "entrada: unknown, caminho: ReadonlyArray<string | number>",
+     "body": "let atual = entrada; for (const passo of caminho) { if (atual === null || typeof atual !== 'object') return undefined; atual = (atual as Record<string | number, unknown>)[passo]; } return atual;"
+    }
+   ]
+  },
+  "supabase/functions/_shared/promo-tarefas/versionamento.test.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+   "lines": 363,
+   "is_test": true,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-de-teste-sem-valor-em-producao'"
+    },
+    {
+     "name": "UUID_A",
+     "value": "'11111111-1111-4111-8111-111111111111'"
+    },
+    {
+     "name": "COR",
+     "value": "'44444444-4444-4444-8444-444444444444'"
+    }
+   ],
+   "rule_comments": [
+    "* Envelope v2 completo (correlação, versão, ocorrido_em) com o payload mínimo do contrato. */"
+   ],
+   "doc": "deno test edge/_shared/ — versionamento de contrato (v1/v2) e de envelope, com compatibilidade retroativa enquanto uma versão está descontinuada. Fora os dois casos reais (pedido.formalizado@1 e pedido.criado@1, no fim do arquivo), os testes injetam uma cópia em que `tarefa.concluida@1` sai em favor …",
+   "tests": [
+    "lerData: só AAAA-MM-DD de calendário vira data; o resto some (env mal escrita não vira cabeçalho)",
+    "lerModoEnvelope: v1 (padrão), v2 e transicao; qualquer outra coisa é v1",
+    "cabeçalhos: Deprecation @epoch (RFC 9745), Sunset em data HTTP (RFC 8594), datas mais cedo vencem",
+    "registro: a marca vale só para a versão marcada; a v2 e os outros tipos seguem em dia",
+    "v1 descontinuada: nas duas edges e nos 3 modos, mesmo status e mesmo corpo de antes + Deprecation/Sunset",
+    "a substituta (v2) passa sem aviso, nas duas edges e nos 3 modos",
+    "v1 descontinuada e inválida em exigir: a mesma 422 no formato único de antes, agora com o aviso",
+    "versão que não existe (v3) continua recusada em exigir como contrato_nao_registrado no campo versao",
+    "registro real: toda versão antiga de tipo com v2 segue aceita em exigir nas duas edges, com aviso só na que sai",
+    "envelope: v1 aceita sem aviso; transicao aceita o v1 com aviso; v2 recusa o v1 (422) — nas duas edges",
+    "envelope transicao + contrato descontinuado: os dois avisos na mesma resposta",
+    "despachante → recebedor com v1 descontinuada: entregue (2xx), e o aviso vai para detalhes[].descontinuado",
+    "pedido.formalizado@1 e pedido.criado@1: aceitos em exigir nas duas edges, e o aviso aponta o pedido completo"
+   ]
+  },
+  "supabase/functions/_shared/promo-tarefas/versionamento.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/versionamento.ts",
+   "lines": 104,
+   "exports": [
+    "const CABECALHO_DESCONTINUADO",
+    "interface AvisoDeDescontinuacao",
+    "function lerData",
+    "function descontinuacaoDo",
+    "function avisoDoContrato",
+    "function avisoDoEnvelopeV1",
+    "function cabecalhosDeDescontinuacao",
+    "function comAvisos"
+   ],
+   "params": [
+    {
+     "name": "CABECALHO_DESCONTINUADO",
+     "value": "'x-promo-descontinuado'"
+    }
+   ],
+   "rule_comments": [
+    "* Regra de compatibilidade retroativa: enquanto uma versão está descontinuada"
    ]
   },
   "supabase/functions/check-driver-alerts/index.ts": {
@@ -126990,13 +129264,29 @@
    ],
    "doc": "Calculo unico do score de risco do motorista (etapa 091). Antes o score era `soma(score x multiplicador) / numero de fatores disparados`: quem tinha UM fator de peso baixo podia sair com score maior que quem tinha o mesmo fator + outros, porque o divisor variava. Agora cada fator vira um sub-score 0 …"
   },
+  "supabase/functions/eventos-despachante/index.ts": {
+   "path": "supabase/functions/eventos-despachante/index.ts",
+   "lines": 42,
+   "rpc": [
+    "eventos_cron_valido",
+    "eventos_segredo_destino"
+   ],
+   "env": [
+    "PROMO_EVENTOS_CRON_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "doc": "Edge `eventos-despachante`: entrega a outbox aos destinos, assinada. Chamada pelo cron (pg_cron + pg_net) a cada minuto com `x-cron-secret`. Segredo do cron: o valor de `promo_eventos_cron_secret` no Vault, conferido pelo banco (eventos_cron_valido) — o mesmo que o job do pg_cron lê, então não há có …",
+   "uses_service_role": true
+  },
   "supabase/functions/eventos-inbox/index.ts": {
    "path": "supabase/functions/eventos-inbox/index.ts",
-   "lines": 34,
+   "lines": 39,
    "env": [
     "PROMO_EVENTOS_ASSINATURA",
     "PROMO_EVENTOS_CONTRATO",
     "PROMO_EVENTOS_ENVELOPE",
+    "PROMO_EVENTOS_ENVELOPE_SUNSET",
     "PROMO_EVENTOS_WEBHOOK_SECRETS",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -135325,6 +137615,15 @@
     "notify_whatsapp"
    ]
   },
+  "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql": {
+   "path": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
+   "lines": 1168,
+   "temporal": [
+    "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,",
+    "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql": {
    "path": "supabase/migrations/20261226210000_pausa_rotinas_de_expurgo.sql",
    "lines": 60,
@@ -135661,12 +137960,12 @@
   },
   "supabase/promo-tarefas/promo_acessos_modelo.sql": {
    "path": "supabase/promo-tarefas/promo_acessos_modelo.sql",
-   "lines": 470,
+   "lines": 487,
    "uses_service_role": true
   },
   "supabase/promo-tarefas/promo_eventos_modelo.sql": {
    "path": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-   "lines": 1017,
+   "lines": 1119,
    "temporal": [
     "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,",
     "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
@@ -135675,7 +137974,7 @@
   },
   "supabase/promo-tarefas/promo_tarefas_modelo.sql": {
    "path": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-   "lines": 4368,
+   "lines": 4639,
    "temporal": [
     "and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')",
     "c_abre constant interval := interval '8 hours'; -- 08:00",
@@ -135683,10 +137982,16 @@
     "from (select d::date as dia from generate_series(v_ini::date, v_fim::date, interval '1 day') as d) g",
     "from generate_series((t.prazo at time zone c_fuso)::date, v_hoje, interval '1 day') as d",
     "return (v_desde + (v_resta * interval '1 hour')) at time zone c_fuso;",
+    "return p_agora + p_regra.prazo_horas_corridas * interval '1 hour';",
     "return p_inicio + (p_horas * interval '1 hour');",
     "v_espera interval[] := array[interval '30 seconds', interval '1 minute', interval '2 minutes', interval '4 minutes'];",
     "v_resta := p_horas * interval '1 hour';"
    ],
+   "uses_service_role": true
+  },
+  "supabase/promo-tarefas/promo_tarefas_regras_semente.sql": {
+   "path": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
+   "lines": 170,
    "uses_service_role": true
   },
   "supabase/tests/00_stubs.sql": {
@@ -135811,10 +138116,47 @@
   }
  },
  "git": {
-  "sha": "33406c842cb367b343e11e04bbc7906003edafb2",
+  "sha": "0960a40d0dbc1b81a29778c8bf5ec0660894698a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "0960a40",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(eventos): kit promo-tarefas 0.23.0, despachante da malha e banco do barramento (#1812)",
+    "files": [
+     ".promo-tarefas.lock",
+     "docs/API_CONTRACTS.md",
+     "docs/EDGE_DEPLOY_PIPELINE.md",
+     "docs/ci/MATRIZ_EDGE_TABELA.md",
+     "scripts/ci/check-edge-contracts.mjs",
+     "scripts/ci/exports-sem-uso-baseline.json",
+     "supabase/config.toml",
+     "supabase/functions/_shared/promo-tarefas/api.ts",
+     "supabase/functions/_shared/promo-tarefas/banco.ts",
+     "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
+     "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+     "supabase/functions/_shared/promo-tarefas/contrato.ts",
+     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+     "supabase/functions/_shared/promo-tarefas/envelope.ts",
+     "supabase/functions/_shared/promo-tarefas/eventos.ts",
+     "supabase/functions/_shared/promo-tarefas/inbox.ts",
+     "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
+     "supabase/functions/_shared/promo-tarefas/validacao.ts",
+     "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+     "supabase/functions/_shared/promo-tarefas/versionamento.ts",
+     "supabase/functions/eventos-despachante/index.ts",
+     "supabase/functions/eventos-inbox/index.ts",
+     "supabase/migrations-ledger.txt",
+     "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
+     "supabase/promo-tarefas/promo_acessos_modelo.sql",
+     "supabase/promo-tarefas/promo_eventos_modelo.sql",
+     "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+     "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+    ]
+   },
    {
     "sha": "33406c8",
     "date": "2026-12-26",
@@ -136166,16 +138508,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "0f9eafe",
-    "date": "2026-12-26",
-    "author": "github-actions[bot]",
-    "subject": "chore: atualiza o grafo do Graphify [auto] (#1788)",
-    "files": [
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json"
-    ]
    }
   ],
   "hot_files": [
@@ -136186,6 +138518,18 @@
    [
     "package-lock.json",
     3
+   ],
+   [
+    "docs/API_CONTRACTS.md",
+    2
+   ],
+   [
+    "scripts/ci/check-edge-contracts.mjs",
+    2
+   ],
+   [
+    "scripts/ci/exports-sem-uso-baseline.json",
+    2
    ],
    [
     ".github/workflows/contexto.yml",
@@ -136200,63 +138544,51 @@
     2
    ],
    [
-    ".github/actions/escopo/action.yml",
+    ".promo-tarefas.lock",
     1
    ],
    [
-    "src/integrations/supabase/types/barramento.tables.ts",
+    "docs/EDGE_DEPLOY_PIPELINE.md",
     1
    ],
    [
-    "src/integrations/supabase/types/contrato.tables.ts",
+    "docs/ci/MATRIZ_EDGE_TABELA.md",
     1
    ],
    [
-    "src/integrations/supabase/types/lalamove.tables.ts",
+    "supabase/config.toml",
     1
    ],
    [
-    "src/integrations/supabase/types/sistema.tables.ts",
+    "supabase/functions/_shared/promo-tarefas/api.ts",
     1
    ],
    [
-    "src/integrations/supabase/types/views.barramento.tables.ts",
+    "supabase/functions/_shared/promo-tarefas/banco.ts",
     1
    ],
    [
-    "scripts/ci/README.md",
+    "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
     1
    ],
    [
-    "scripts/ci/check-exports-sem-uso.mjs",
+    "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
     1
    ],
    [
-    "scripts/ci/check-exports-sem-uso.unit.mjs",
+    "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
     1
    ],
    [
-    "scripts/ci/exports-sem-uso-baseline.json",
+    "supabase/functions/_shared/promo-tarefas/contrato.ts",
     1
    ],
    [
-    "supabase/functions/_shared/auth.test.ts",
+    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
     1
    ],
    [
-    "supabase/functions/_shared/auth.ts",
-    1
-   ],
-   [
-    "docs/auditorias/AUDITORIA_CONTRATOS_E_FRONT_2026-12-25.md",
-    1
-   ],
-   [
-    "docs/API_CONTRACTS.md",
-    1
-   ],
-   [
-    "docs/integracoes/openapi-edges.yaml",
+    "supabase/functions/_shared/promo-tarefas/envelope.ts",
     1
    ]
   ]

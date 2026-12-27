@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `33406c842c` · branch `main` · 2026-12-26 22:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0960a40d0d` · branch `main` · 2026-12-27 04:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -37,7 +37,7 @@
 | `edge_secrets` | Cofre de chaves de servico lido por edges e por RPC SECURITY DEFINER. Sem policy de SELECT: o valor nunca vai ao navegador. | 4 colunas | migration |
 | `email_verifications` | Tokens de verificacao de email com expiracao. | 7 colunas | migration |
 | `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `evento_inbox_erros` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `ext_cargos` | Espelho de Departamento_Pessoal_V3.cargos. Fonte unica: DP. | 6 colunas | migration |
@@ -94,7 +94,7 @@
 | `query_telemetry` | Telemetria de consultas (logica/duracao/erro) para auditoria. | 13 colunas | migration |
 | `rate_limit_logs` | Log de requisicoes por endpoint para monitoramento de rate limiting. | 11 colunas | migration |
 | `region_cache` | Cache por regiao para performance de consultas. | 4 colunas | migration |
-| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
+| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 27 colunas | migration |
 | `report_presets` | Presets de relatorios salvos pelos usuarios. | 6 colunas | migration |
 | `risk_rules` | Regras configuráveis para cálculo de risk score. Campos aceitos pelo avaliador  | 8 colunas | migration |
 | `role_permissions` | Associacao entre roles e permissoes (RBAC). | 4 colunas | migration |
@@ -110,6 +110,7 @@
 | `tarefa_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `tarefa_eventos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `tarefa_feriados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `tarefa_ferias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `tarefa_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `tarefa_modelos_aviso` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `tarefa_motivos_cancelamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -271,8 +272,9 @@
 | `TIPOS_COM_CICLO` (TS) | 'os.fechada', 'triagem.ok', 'gravacao.concluida' |  | `supabase/functions/_shared/promo-tarefas/chaveNegocio.ts` |
 | `KEYWORDS_SUPORTADAS` (TS) | '$schema', '$id', 'title', 'description', 'type', 'required', 'properties', 'additionalProperties', 'items', 'minItems', 'enum', 'minLength', 'minimum', 'format', |  | `supabase/functions/_shared/promo-tarefas/contrato.ts` |
 | `FORMATOS_SUPORTADOS` (TS) | 'uuid', 'date-time', 'date' |  | `supabase/functions/_shared/promo-tarefas/contrato.ts` |
-| `ModoEnvelope` (TS) | v1 \| v2 |  | `supabase/functions/_shared/promo-tarefas/envelope.ts` |
+| `ModoEnvelope` (TS) | v1 \| v2 \| transicao |  | `supabase/functions/_shared/promo-tarefas/envelope.ts` |
 | `ModoContrato` (TS) | off \| avisar \| exigir |  | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
+| `MOTIVOS_DE_CAMPO` (TS) | 'obrigatorio', // ausente ou null 'tipo_invalido', // veio número onde se espera texto, lista onde se espera objeto... 'vazio', // texto vazio, lista vazia 'formato_invalido', // não é uuid, data, `dominio.fato`... 'valor_invalido', // fora da lista de valores aceitos 'nao_previsto', // campo que o … |  | `supabase/functions/_shared/promo-tarefas/validacao.ts` |
 | `DestinoDaAvaliacao` (TS) | BLOQUEIO \| FILA_MANUAL \| NADA |  | `supabase/functions/evaluate-driver/fila.ts` |
 | `TOKEN_ADMIN_SCOPES` (TS) | "tokens:write", "tokens:read" |  | `supabase/functions/geo-admin/rotation.ts` |
 | `ErrorOutcome` (TS) | ok \| error \| skipped |  | `supabase/functions/geo-gateway/error-monitor.ts` |
@@ -527,9 +529,10 @@ _nenhum item encontrado_
 - `tarefa_colunas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 36/125 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados` …
+- 37/126 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

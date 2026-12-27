@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `33406c842cb367b343e11e04bbc7906003edafb2` (2026-12-26T18:48:53-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `0960a40d0dbc1b81a29778c8bf5ec0660894698a` (2026-12-27T01:35:10-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1479), SQL (399), Markdown (192), JavaScript (157), JSON (56), YAML (17), Shell (10), Python (8)
+- linguagens: TypeScript (1484), SQL (401), Markdown (192), JavaScript (157), JSON (56), YAML (17), Shell (10), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2380 |
-| arquivos_codigo | 1634 |
-| linhas_codigo | 238471 |
+| arquivos_total | 2387 |
+| arquivos_codigo | 1639 |
+| linhas_codigo | 240690 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -45,11 +45,11 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | modulos | 56 |
 | componentes | 348 |
 | hooks | 158 |
-| edge_functions | 35 |
+| edge_functions | 36 |
 | tabelas | 106 |
-| migrations | 368 |
+| migrations | 369 |
 | cron_jobs | 39 |
-| testes | 672 |
+| testes | 674 |
 | workflows | 11 |
 | scripts | 134 |
 | docs_md | 192 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (213), src/pages (127), src/hooks (6)
 - hooks: src/hooks (125), src/components (27), src/pages (4)
 - servicos_logica: src/lib (74), src/integrations (23), src/services (11)
-- testes: co-localizado (__tests__) (296), supabase/functions/<edge> (178), co-localizado (*.test) (78)
+- testes: co-localizado (__tests__) (296), supabase/functions/<edge> (180), co-localizado (*.test) (78)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (45), scripts/legacy (21), scripts/db-audit (20)
@@ -82,7 +82,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | components/notifications | 0 | 0 | 6 | 4 | 0 | 0 |
 | components/orders | 0 | 0 | 52 | 66 | 10 | 15 |
 | components/ui | 0 | 0 | 73 | 21 | 0 | 4 |
-| functions | 0 | 0 | 180 | 0 | 9 | 62 |
+| functions | 0 | 0 | 183 | 0 | 9 | 62 |
 | hooks | 0 | 0 | 131 | 301 | 20 | 54 |
 | hooks/advancedReports | 0 | 0 | 5 | 3 | 1 | 2 |
 | integrations/supabase | 0 | 0 | 22 | 0 | 0 | 0 |
@@ -216,6 +216,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `dp-sync` — tabelas: ext_cargos, ext_colaboradores, ext_departamentos; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `escalate-alerts` [Notificações/Alertas] (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `evaluate-driver` [Motoristas] (verify_jwt=false) — tabelas: alerts, driver_approval_queue, driver_evaluations, drivers, lalamove_orders, rate_limit_logs, risk_rules; chamada por 3 arquivo(s) do front
+- `eventos-despachante` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
 - `eventos-inbox` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
 - `external-companies` [Dados externos] — tabelas: vw_cadastros_externos; chamada por 1 arquivo(s) do front
 - `external-db-bridge` [Dados externos] — tabelas: query_telemetry; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -292,8 +293,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - SDKs: CSV (papaparse), Lovable Cloud, Mapbox GL, Postgres (pg, scripts), Recharts, Supabase, Web Vitals, i18next, jsPDF (export), react-query, zod, zustand
 - serviços por edge: Lalamove API v3 (5), Notificações/Alertas (5), Dados externos (3), Motoristas (2), Fila de jobs (1), Lovable AI (custo por token) (1), Mapbox (1)
 - hosts mais citados: iecgydonctmabiijadsf.supabase.co, api.supabase.com, www.google.com, api.mapbox.com, br-uapi.lalamove.com, lalamove-v2.vercel.app, projeto.supabase.co, x.supabase.co, api.resend.com, fonts.googleapis.com, hello-v3.vercel.app, maps.googleapis.com, supabase.com, web.lalamove.com, app.test
-- webhooks recebidos (verify_jwt=false): check-driver-alerts, escalate-alerts, evaluate-driver, eventos-inbox, lalamove-webhook, llm-wh, login-guard, mcp-query, new-device-alert, password-reset-request, sms-callback, telemetry-csp-report, web-vitals, zapp-callback
-- env de integração (só NOMES, nunca valores): DP_SUPABASE_SECRET_KEY, DP_SUPABASE_SERVICE_ROLE_KEY, DP_SUPABASE_URL, EVOLUTION_API_KEY, EXTERNAL_SUPABASE_SERVICE_ROLE_KEY, EXTERNAL_SUPABASE_URL, GOOGLE_MAPS_API_KEY, LALAMOVE_API_KEY, LALAMOVE_API_SECRET, LALAMOVE_APP_VERSION, LALAMOVE_BASE_URL, LALAMOVE_ENVIRONMENT, LALAMOVE_TRUSTED_IPS, LALAMOVE_UNIFIED_PROXY_KEY, LALAMOVE_UNIFIED_PROXY_URL, LOVABLE_API_KEY, MAPBOX_ACCESS_TOKEN, MAPBOX_SERVER_TOKEN, MAPBOX_TOKENS_API_TOKEN, MAPBOX_USERNAME, PROMO_EVENTOS_WEBHOOK_SECRETS, RESEND_API_KEY, SINGU_SUPABASE_SECRET_KEY, SINGU_SUPABASE_SERVICE_ROLE_KEY, SINGU_SUPABASE_URL, SLACK_WEBHOOK_URL, SMS_WEBHOOK_SECRET, SUPABASE_ANON_KEY, SUPABASE_PROJECT_REF, SUPABASE_SECRET_KEYS, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, VITE_SUPABASE_URL, ZAPP_CALLBACK_SECRET, ZAPP_CALLBACK_SECRET_PREVIOUS
+- webhooks recebidos (verify_jwt=false): check-driver-alerts, escalate-alerts, evaluate-driver, eventos-despachante, eventos-inbox, lalamove-webhook, llm-wh, login-guard, mcp-query, new-device-alert, password-reset-request, sms-callback, telemetry-csp-report, web-vitals, zapp-callback
+- env de integração (só NOMES, nunca valores): DP_SUPABASE_SECRET_KEY, DP_SUPABASE_SERVICE_ROLE_KEY, DP_SUPABASE_URL, EVOLUTION_API_KEY, EXTERNAL_SUPABASE_SERVICE_ROLE_KEY, EXTERNAL_SUPABASE_URL, GOOGLE_MAPS_API_KEY, LALAMOVE_API_KEY, LALAMOVE_API_SECRET, LALAMOVE_APP_VERSION, LALAMOVE_BASE_URL, LALAMOVE_ENVIRONMENT, LALAMOVE_TRUSTED_IPS, LALAMOVE_UNIFIED_PROXY_KEY, LALAMOVE_UNIFIED_PROXY_URL, LOVABLE_API_KEY, MAPBOX_ACCESS_TOKEN, MAPBOX_SERVER_TOKEN, MAPBOX_TOKENS_API_TOKEN, MAPBOX_USERNAME, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, RESEND_API_KEY, SINGU_SUPABASE_SECRET_KEY, SINGU_SUPABASE_SERVICE_ROLE_KEY, SINGU_SUPABASE_URL, SLACK_WEBHOOK_URL, SMS_WEBHOOK_SECRET, SUPABASE_ANON_KEY, SUPABASE_PROJECT_REF, SUPABASE_SECRET_KEYS, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, VITE_SUPABASE_URL, ZAPP_CALLBACK_SECRET, ZAPP_CALLBACK_SECRET_PREVIOUS
 
 ## RBAC
 - hierarquia: viewer=1 < operator=2 < manager=3 < admin=4
@@ -311,7 +312,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - menu_sem_destino: 0
 - edges_orfas: 4 — ex.: dp-sync, external-db-bridge, mfa-session-log
 - edges_chamadas_sem_pasta: 0
-- edges_sem_verify_jwt: 14 — ex.: check-driver-alerts, escalate-alerts, evaluate-driver
+- edges_sem_verify_jwt: 15 — ex.: check-driver-alerts, escalate-alerts, evaluate-driver
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 0
@@ -325,16 +326,16 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16351 nós · 36439 arestas · 1112 comunidades · grafo do commit `33406c84`
-- comunidades maiores: vitest (233), contract.ts (222), card.tsx (214), icones-lucide.tsx (198), @tanstack/react-query (192), react (181), send-notification/index.ts (165), cn (164), App.tsx (163), framer-motion (162), AppLayout.tsx (133), lalamove-api/index.ts (132)
+- 16507 nós · 36814 arestas · 1093 comunidades · grafo do commit `0960a40d`
+- comunidades maiores: cn (296), lucide-react (256), contract.ts (234), vitest (204), @tanstack/react-query (198), icones-lucide.tsx (198), App.tsx (174), react (166), 4. Componentes, hooks, libs e estado — **revisado** (154), ref_node_url (141), lalamove-api/index.ts (131), send-notification/index.ts (124)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), jsonResponse() (supabase/functions/_shared/contract.ts), useAuth() (src/hooks/useAuth.tsx), resolveContractVersion() (supabase/functions/_shared/contract.ts), usePermissions() (src/hooks/usePermissions.ts), buildErrorBody() (supabase/functions/_shared/contract.ts), corsFor() (supabase/functions/_shared/cors.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (152)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (151)
 - inventario/estado/rotas.json (33)
 - package-lock.json (22)
 - package.json (20)
-- supabase/migrations-ledger.txt (19)
+- supabase/migrations-ledger.txt (20)
 - supabase/functions/lalamove-api/index.ts (14)
 - src/components/layout/AppLayout.tsx (12)
 - src/components/layout/Header.tsx (12)
@@ -343,8 +344,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - supabase/functions/send-notification/index.ts (12)
 - src/App.tsx (11)
 - .github/workflows/ci.yml (10)
+- docs/ci/MATRIZ_EDGE_TABELA.md (10)
 - src/components/ui/smart-breadcrumbs.tsx (10)
-- docs/agentes/mapa-repo.md (9)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -394,7 +395,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `SECURITY_CHECKLIST.md` — Security Checklist - Lalamove Guardian (102 linhas)
 - `docs/ACHADO_GATEWAY_PROXY_2026-11.md` — Achado: o `lalamove-gateway` aponta para um proxy que não existe (48 linhas)
 - `docs/ANALISE_EXAUSTIVA_E_PLANO_INTEGRACAO_2026-11-21.md` — Lalamove V2 — Análise Exaustiva e Plano de Integração Completo (709 linhas)
-- `docs/API_CONTRACTS.md` — 📑 Contratos de API — Webhooks & Edge Functions (363 linhas)
+- `docs/API_CONTRACTS.md` — 📑 Contratos de API — Webhooks & Edge Functions (364 linhas)
 - `docs/API_REFERENCE.md` — 📘 API Reference - Lalamove Guardian (906 linhas)
 - `docs/ARCHITECTURE.md` — 🏗️ Arquitetura - Lalamove Guardian (957 linhas)
 - `docs/AUDITORIA_PRS_FECHADAS_2026-11.md` — Auditoria das PRs fechadas sem merge — 2026-11-21 (byte a byte) (67 linhas)
@@ -405,7 +406,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `docs/CRON_JOBS.md` — ⏱️ Cron Jobs & Rotinas de Manutenção (192 linhas)
 - `docs/DATA_DICTIONARY.md` — 📖 Dicionário de Dados — Lalamove Intelligence (100 linhas)
 - `docs/DEPLOYMENT.md` — 🚀 Deployment - Lalamove Guardian (153 linhas)
-- `docs/EDGE_DEPLOY_PIPELINE.md` — Pipeline de deploy das edge functions — 2026-11 (75 linhas)
+- `docs/EDGE_DEPLOY_PIPELINE.md` — Pipeline de deploy das edge functions — 2026-11 (76 linhas)
 - `docs/FUNCIONALIDADES_E_FERRAMENTAS.md` — 📋 Levantamento Completo de Funcionalidades e Ferramentas (715 linhas)
 - `docs/GEO_CONTRACT.md` — Contrato de dados do motor geo (312 linhas)
 - `docs/GEO_PENDENCIAS.md` — O que ficou desligado ou para depois (47 linhas)
@@ -438,6 +439,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-27 `0960a40` feat(eventos): kit promo-tarefas 0.23.0, despachante da malha e banco do barramento (#1812)
 - 2026-12-26 `33406c8` ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)
 - 2026-12-26 `cc7dfac` ci: E2E só quando a PR muda a interface (#1811)
 - 2026-12-26 `270d18c` fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)
@@ -452,7 +454,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-26 `3ccb790` ci(workflows): remove o byte nulo que impede o GitHub de ler o contexto.yml (#1771)
 - 2026-12-26 `4b6714e` fix(a11y): menu do botao flutuante fica navegavel pelo teclado (#1787)
 - 2026-12-26 `5a6e786` fix(a11y): rotulo da acao de swipe amarela fica legivel (#1786)
-- 2026-12-26 `1f42d1d` fix(mapa): aviso de falha deixa de aparecer em duplicata e passa a ser anunciado (#1785)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

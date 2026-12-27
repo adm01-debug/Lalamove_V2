@@ -2,11 +2,12 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "pasta": "supabase/functions",
- "total": 35,
+ "total": 36,
  "verify_jwt_false": [
   "check-driver-alerts",
   "escalate-alerts",
   "evaluate-driver",
+  "eventos-despachante",
   "eventos-inbox",
   "lalamove-webhook",
   "llm-wh",
@@ -117,6 +118,7 @@
   "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
   "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
   "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+  "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
   "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
   "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
   "supabase/functions/_shared/promo-tarefas/contrato.ts",
@@ -132,6 +134,9 @@
   "supabase/functions/_shared/promo-tarefas/inbox.ts",
   "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
   "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
+  "supabase/functions/_shared/promo-tarefas/validacao.ts",
+  "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+  "supabase/functions/_shared/promo-tarefas/versionamento.ts",
   "supabase/functions/_shared/queryTelemetry.ts",
   "supabase/functions/_shared/request-id.test.ts",
   "supabase/functions/_shared/request-id.ts",
@@ -398,11 +403,43 @@
    "testes": 3
   },
   {
+   "nome": "eventos-despachante",
+   "servico": null,
+   "entrada": "supabase/functions/eventos-despachante/index.ts",
+   "arquivos": 1,
+   "linhas": 42,
+   "verify_jwt": false,
+   "metodos": [],
+   "assina_hmac": false,
+   "usa_service_role": true,
+   "tabelas": [],
+   "rpcs": [
+    "eventos_cron_valido",
+    "eventos_segredo_destino"
+   ],
+   "env": [
+    "PROMO_EVENTOS_CRON_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "eventos.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
    "nome": "eventos-inbox",
    "servico": null,
    "entrada": "supabase/functions/eventos-inbox/index.ts",
    "arquivos": 1,
-   "linhas": 34,
+   "linhas": 39,
    "verify_jwt": false,
    "metodos": [],
    "assina_hmac": false,
@@ -413,6 +450,7 @@
     "PROMO_EVENTOS_ASSINATURA",
     "PROMO_EVENTOS_CONTRATO",
     "PROMO_EVENTOS_ENVELOPE",
+    "PROMO_EVENTOS_ENVELOPE_SUNSET",
     "PROMO_EVENTOS_WEBHOOK_SECRETS",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -423,7 +461,8 @@
    "usa_shared": [
     "assinatura.ts",
     "envelope.ts",
-    "eventos.ts"
+    "eventos.ts",
+    "versionamento.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],

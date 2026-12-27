@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 368,
+ "migrations": 369,
  "seeds": [],
  "avisos": [
-  "25 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "26 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -133,6 +133,7 @@
   "drivers_safe_view",
   "evento_fila_motivos",
   "evento_fila_saude",
+  "evento_inbox_sem_tratador",
   "evento_rota_entrada",
   "evento_rota_saude",
   "geo_usage_month",
@@ -195,6 +196,7 @@
   "eventos_reenfileirar",
   "eventos_reenviar_janela",
   "eventos_reprocessar_entrada",
+  "eventos_reprocessar_sem_tratador",
   "eventos_republicar_sem_destino",
   "eventos_reservar_lote",
   "eventos_rota_testar",
@@ -4238,6 +4240,13 @@
      "default": "'{}'::jsonb",
      "ref": null
     },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "ocorrido_em": {
      "tipo": "timestamptz",
      "nn": false,
@@ -4277,6 +4286,11 @@
    "rls": true,
    "policies": [],
    "indices": [
+    {
+     "nome": "evento_inbox_motivo_idx",
+     "colunas": "motivo, tipo, recebido_em",
+     "unico": false
+    },
     {
      "nome": "evento_inbox_tipo_idx",
      "colunas": "tipo, recebido_em",
@@ -12777,6 +12791,11 @@
    "usada_em": 1
   },
   {
+   "nome": "eventos_cron_valido",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "eventos_finalizar",
    "definida": true,
    "usada_em": 1
@@ -12793,6 +12812,11 @@
   },
   {
    "nome": "eventos_reservar_lote",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_segredo_destino",
    "definida": true,
    "usada_em": 1
   },

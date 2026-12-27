@@ -3,8 +3,8 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1479)",
-   "SQL (399)",
+   "TypeScript (1484)",
+   "SQL (401)",
    "Markdown (192)",
    "JavaScript (157)",
    "JSON (56)",
@@ -563,7 +563,7 @@
   {
    "arquivo": "docs/API_CONTRACTS.md",
    "titulo": "📑 Contratos de API — Webhooks & Edge Functions",
-   "linhas": 363
+   "linhas": 364
   },
   {
    "arquivo": "docs/API_REFERENCE.md",
@@ -618,7 +618,7 @@
   {
    "arquivo": "docs/EDGE_DEPLOY_PIPELINE.md",
    "titulo": "Pipeline de deploy das edge functions — 2026-11",
-   "linhas": 75
+   "linhas": 76
   },
   {
    "arquivo": "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
@@ -871,7 +871,9 @@
    "PASSKEY_EXPECTED_ORIGIN",
    "PROMO_EVENTOS_ASSINATURA",
    "PROMO_EVENTOS_CONTRATO",
+   "PROMO_EVENTOS_CRON_SECRET",
    "PROMO_EVENTOS_ENVELOPE",
+   "PROMO_EVENTOS_ENVELOPE_SUNSET",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "QUOTATION_REVALIDATE_AFTER_MS",
    "RESEND_API_KEY",
@@ -1389,6 +1391,7 @@
    "MAPBOX_SERVER_TOKEN",
    "MAPBOX_TOKENS_API_TOKEN",
    "MAPBOX_USERNAME",
+   "PROMO_EVENTOS_CRON_SECRET",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "RESEND_API_KEY",
    "SINGU_SUPABASE_SECRET_KEY",
@@ -1410,6 +1413,7 @@
    "check-driver-alerts",
    "escalate-alerts",
    "evaluate-driver",
+   "eventos-despachante",
    "eventos-inbox",
    "lalamove-webhook",
    "llm-wh",

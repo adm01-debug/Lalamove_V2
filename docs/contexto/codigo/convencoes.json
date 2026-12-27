@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (296)",
-   "supabase/functions/<edge> (178)",
+   "supabase/functions/<edge> (180)",
    "co-localizado (*.test) (78)"
   ],
   "edge_functions": "supabase/functions",
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "feat(eventos): kit promo-tarefas 0.23.0, despachante da malha e banco do barramento (#1812)",
    "ci(workflows): forca o GitHub a reprocessar o contexto.yml (#1792)",
    "ci: E2E só quando a PR muda a interface (#1811)",
    "fix(tipos): completa os tipos das 7 relacoes que nao batiam com o banco (#1793)",
-   "feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)",
-   "fix(auth): gate de papel so aceita sub de JWT com assinatura conferida (#1759)"
+   "feat(ci): guarda contra export sem chamador no lugar do knip (FE-179) [reconciliada] (#1791)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

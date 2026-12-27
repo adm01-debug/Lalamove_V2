@@ -4361,7 +4361,8 @@
   ],
   "supabase/functions/_shared/promo-tarefas/api.ts": [
    "supabase/functions/_shared/promo-tarefas/banco.ts",
-   "supabase/functions/_shared/promo-tarefas/http.ts"
+   "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/_shared/promo-tarefas/validacao.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts": [
    "supabase/functions/_shared/promo-tarefas/banco.ts"
@@ -4370,16 +4371,21 @@
    "supabase/functions/_shared/promo-tarefas/contrato.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/contrato.ts": [
-   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "supabase/functions/_shared/promo-tarefas/validacao.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/envelope.ts": [
-   "supabase/functions/_shared/promo-tarefas/http.ts"
+   "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/_shared/promo-tarefas/validacao.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/eventos.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "supabase/functions/_shared/promo-tarefas/contrato.ts",
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
    "supabase/functions/_shared/promo-tarefas/envelope.ts",
-   "supabase/functions/_shared/promo-tarefas/http.ts"
+   "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/_shared/promo-tarefas/validacao.ts",
+   "supabase/functions/_shared/promo-tarefas/versionamento.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/http.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts"
@@ -4387,8 +4393,14 @@
   "supabase/functions/_shared/promo-tarefas/inbox.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "supabase/functions/_shared/promo-tarefas/banco.ts",
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "supabase/functions/_shared/promo-tarefas/envelope.ts",
    "supabase/functions/_shared/promo-tarefas/eventos.ts",
-   "supabase/functions/_shared/promo-tarefas/http.ts"
+   "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/_shared/promo-tarefas/versionamento.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/versionamento.ts": [
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
   ],
   "supabase/functions/_shared/schemas.ts": [
    "supabase/functions/_shared/contract.ts"
@@ -4463,10 +4475,14 @@
   "supabase/functions/evaluate-driver/risk.ts": [
    "supabase/functions/_shared/risk.ts"
   ],
+  "supabase/functions/eventos-despachante/index.ts": [
+   "supabase/functions/_shared/promo-tarefas/eventos.ts"
+  ],
   "supabase/functions/eventos-inbox/index.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "supabase/functions/_shared/promo-tarefas/envelope.ts",
-   "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "supabase/functions/_shared/promo-tarefas/versionamento.ts"
   ],
   "supabase/functions/external-companies/index.ts": [
    "supabase/functions/_shared/auth.ts",

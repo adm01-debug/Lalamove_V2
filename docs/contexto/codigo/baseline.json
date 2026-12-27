@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "33406c842cb367b343e11e04bbc7906003edafb2",
+  "commit": "0960a40d0dbc1b81a29778c8bf5ec0660894698a",
   "branch": "main",
-  "data_commit": "2026-12-26T18:48:53-03:00",
+  "data_commit": "2026-12-27T01:35:10-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "0960a40",
+    "data": "2026-12-27",
+    "assunto": "feat(eventos): kit promo-tarefas 0.23.0, despachante da malha e banco do barramento (#1812)"
+   },
    {
     "sha": "33406c8",
     "data": "2026-12-26",
@@ -126,18 +131,13 @@
     "sha": "b479941",
     "data": "2026-12-26",
     "assunto": "fix(a11y): atalho que aprova motorista so vale com foco na fila (#1776)"
-   },
-   {
-    "sha": "c05ec45",
-    "data": "2026-12-26",
-    "assunto": "docs(auditoria): relatorio de performance, SEO e responsividade (#1767)"
    }
   ],
-  "arquivos_mudados_7d": 454,
+  "arquivos_mudados_7d": 461,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 208
+    "mudancas": 222
    },
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 170
+    "mudancas": 169
    },
    {
     "pasta": "src/components/layout",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 152
+    "mudancas": 151
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
@@ -250,15 +250,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
     "mudancas": 10
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
     "mudancas": 9
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/routes/route-config.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 7
    },
    {
     "arquivo": "src/contracts/schemas.generated.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/hooks/useAlertConfigurations.ts",
     "mudancas": 7
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2380,
-  "arquivos_codigo": 1634,
-  "linhas_codigo": 238471,
+  "arquivos_total": 2387,
+  "arquivos_codigo": 1639,
+  "linhas_codigo": 240690,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -324,11 +324,11 @@
   "modulos": 56,
   "componentes": 348,
   "hooks": 158,
-  "edge_functions": 35,
+  "edge_functions": 36,
   "tabelas": 106,
-  "migrations": 368,
+  "migrations": 369,
   "cron_jobs": 39,
-  "testes": 672,
+  "testes": 674,
   "workflows": 11,
   "scripts": 134,
   "docs_md": 192
@@ -500,7 +500,7 @@
   },
   "scripts/ci": {
    "arquivos": 87,
-   "linhas": 14872
+   "linhas": 14875
   },
   "scripts/contratos": {
    "arquivos": 2,
@@ -615,8 +615,8 @@
    "linhas": 816
   },
   "supabase/functions": {
-   "arquivos": 360,
-   "linhas": 59742
+   "arquivos": 365,
+   "linhas": 61958
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -649,6 +649,10 @@
    "linhas": 1369
   },
   {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "linhas": 1309
+  },
+  {
    "arquivo": "src/contracts/schemas.generated.ts",
    "linhas": 1304
   },
@@ -675,10 +679,6 @@
   {
    "arquivo": "scripts/uapi-collector/collect.mjs",
    "linhas": 913
-  },
-  {
-   "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-   "linhas": 840
   },
   {
    "arquivo": "src/pages/ApprovalsPage.tsx",
@@ -734,7 +734,7 @@
   }
  ],
  "qualidade": {
-  "any": 159,
+  "any": 160,
   "console_log": 472,
   "ts_ignore": 0,
   "eslint_disable": 1,
@@ -822,6 +822,7 @@
    "check-driver-alerts",
    "escalate-alerts",
    "evaluate-driver",
+   "eventos-despachante",
    "eventos-inbox",
    "lalamove-webhook",
    "llm-wh",
