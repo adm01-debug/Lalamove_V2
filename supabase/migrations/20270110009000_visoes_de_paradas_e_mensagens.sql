@@ -4,6 +4,17 @@
 -- So acrescenta: nenhuma tabela, dado ou permissao existente muda.
 -- Rodar de novo da o mesmo resultado. Volta: supabase/rollbacks/, mesmo nome.
 
+-- Troca numero de telefone por `***RESTRITO***` dentro de um texto livre.
+CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text)
+RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
+  SELECT regexp_replace(
+           p_texto,
+           '(?<!\d)(\+?55[\s.-]?)?\(?\d{2}\)?[\s.-]?9?[\s.-]?\d{4}[\s.-]?\d{4}(?!\d)',
+           '***RESTRITO***', 'g');
+$$;
+REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
+
 CREATE OR REPLACE VIEW public.lalamove_stops_operator_view WITH (security_invoker = false) AS
  SELECT s.id, s.order_id, s.stop_index, s.stop_id, s.address, s.latitude, s.longitude,
         s.contact_name,
@@ -12,7 +23,11 @@ CREATE OR REPLACE VIEW public.lalamove_stops_operator_view WITH (security_invoke
           WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.contact_phone
           ELSE '***RESTRITO***'::text
         END AS contact_phone,
-        s.remarks, s.arrived_at, s.completed_at, s.created_at,
+        CASE
+          WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.remarks
+          ELSE public.mascarar_telefones(s.remarks)
+        END AS remarks,
+        s.arrived_at, s.completed_at, s.created_at,
         s.pod_status, s.pod_image_url, s.pod_delivered_at,
         s.place_id, s.address_components, s.geocode_precision, s.geocode_match_confidence
    FROM public.lalamove_stops s
@@ -31,23 +46,32 @@ CREATE OR REPLACE VIEW public.notification_messages_operator_view WITH (security
           WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.recipient_phone
           ELSE '***RESTRITO***'::text
         END AS recipient_phone,
-        m.client_message_id, m.provider_message_id, m.template_key, m.template_version,
+        -- Identificadores internos do envio: nenhuma tela dos demais papeis usa.
+        CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)
+          THEN m.client_message_id END AS client_message_id,
+        CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)
+          THEN m.provider_message_id END AS provider_message_id,
+        m.template_key, m.template_version,
         -- O texto leva o contato da coleta e da entrega ("Nome - telefone").
         CASE
           WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.body_preview
-          ELSE regexp_replace(
-                 m.body_preview,
-                 '(?<!\d)(\+?55[\s.-]?)?\(?\d{2}\)?[\s.-]?9?[\s.-]?\d{4}[\s.-]?\d{4}(?!\d)',
-                 '***RESTRITO***', 'g')
+          ELSE public.mascarar_telefones(m.body_preview)
         END AS body_preview,
-        m.status, m.error_code, m.attempt, m.fallback_of, m.cost_cents, m.segments,
+        m.status,
+        CASE
+          WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.error_code
+          ELSE public.mascarar_telefones(m.error_code)
+        END AS error_code,
+        m.attempt, m.fallback_of, m.cost_cents, m.segments,
         m.provider_sequence, m.occurred_at, m.sent_at, m.delivered_at, m.read_at,
         m.failed_at, m.expires_at,
         -- Para os demais papeis, so as chaves que as telas usam: o resto pode trazer o retorno
         -- cru do provedor.
         CASE
           WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.metadata
-          ELSE (SELECT COALESCE(jsonb_object_agg(e.chave, e.valor), '{}'::jsonb)
+          ELSE (SELECT COALESCE(jsonb_object_agg(e.chave, CASE
+                         WHEN e.chave <> 'operator_id' AND jsonb_typeof(e.valor) = 'string'
+                         THEN to_jsonb(public.mascarar_telefones(e.valor #>> '{}')) ELSE e.valor END), '{}'::jsonb)
                   FROM jsonb_each(CASE WHEN jsonb_typeof(m.metadata) = 'object' THEN m.metadata END) e(chave, valor)
                  WHERE e.chave IN ('source', 'reason', 'operator_id', 'state', 'instance'))
         END AS metadata,
