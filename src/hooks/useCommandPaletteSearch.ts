@@ -216,7 +216,11 @@ export function useCommandPaletteSearch() {
         if (ordersRes.error) logger.error('Busca de pedidos falhou:', ordersRes.error);
         ordersRes.data?.forEach(order => results.push({ id: order.id, type: 'order', title: order.customer_name, subtitle: order.lalamove_id, badge: { label: order.status, variant: order.status === 'COMPLETED' ? 'default' : order.status === 'CANCELLED' ? 'destructive' : 'secondary' }, path: linkDoPedido(order.id), timestamp: order.created_at }));
         if (driversRes.error) logger.error('Busca de motoristas falhou:', driversRes.error);
-        driversRes.data?.forEach(driver => results.push({ id: driver.id ?? '', type: 'driver', title: driver.name ?? '', subtitle: driver.phone || driver.vehicle_type || '', badge: { label: driver.risk_level || driver.status || '', variant: driver.status === 'BLOCKED' || driver.risk_level === 'HIGH' ? 'destructive' : driver.status === 'APPROVED' ? 'default' : 'secondary' }, path: linkDoMotorista(driver.id ?? '') }));
+        driversRes.data?.forEach(driver => results.push({
+          id: driver.id ?? '', type: 'driver', title: driver.name ?? '', subtitle: driver.phone || driver.vehicle_type || '',
+          badge: { label: driver.risk_level || driver.status || '', variant: driver.status === 'BLOCKED' || driver.risk_level === 'HIGH' ? 'destructive' : driver.status === 'APPROVED' ? 'default' : 'secondary' },
+          path: linkDoMotorista(driver.id ?? ''),
+        }));
         if (alertsRes.error) logger.error('Busca de alertas falhou:', alertsRes.error);
         alertsRes.data?.forEach(alert => results.push({ id: alert.id, type: 'alert', title: alert.title, subtitle: alert.message?.substring(0, 50), badge: { label: alert.severity, variant: alert.severity === 'CRITICAL' ? 'destructive' : alert.severity === 'WARNING' ? 'secondary' : 'outline' }, path: linkDoAlerta(alert.id), timestamp: alert.created_at }));
         if (approvalsRes.error) logger.error('Busca de aprovações falhou:', approvalsRes.error);
