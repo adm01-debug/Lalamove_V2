@@ -50,10 +50,9 @@ O **Lalamove Intelligence** é uma plataforma completa de gestão logística que
 - **Monitoramento em tempo real** de entregas com mapa interativo
 - **Avaliação automática de motoristas** com scoring de risco baseado em IA
 - **Sistema de aprovações** com fila de aprovação manual para motoristas de risco
-- **Alertas multicanal** (Push, Email, SMS, WhatsApp, Slack, Bitrix24)
+- **Alertas multicanal** (Push, Email, SMS, WhatsApp, Slack)
 - **Rastreamento GPS** com detecção de desvio de rota e paradas prolongadas
 - **Dashboard analítico** com métricas de desempenho e SLA
-- **Integração Bitrix24** para sincronização de deals/pedidos
 
 ---
 
@@ -223,7 +222,6 @@ flowchart TD
         C3[📱 SMS]
         C4[💬 WhatsApp]
         C5[💼 Slack]
-        C6[📋 Bitrix24 Task]
         C7[🔗 n8n Webhook]
     end
     
@@ -250,7 +248,6 @@ flowchart TD
     E4 --> C3
     E4 --> C4
     E4 --> C5
-    E4 --> C6
     E4 --> C7
     
     C1 --> D1
@@ -258,7 +255,6 @@ flowchart TD
     C3 --> D1
     C4 --> D1
     C5 --> D1
-    C6 --> D1
     C7 --> D1
     
     D1 --> D2
@@ -427,7 +423,7 @@ flowchart TD
           ┌─────────────────────┼─────────────────────┐
           │                     │                     │
    ┌──────▼──────┐      ┌──────▼──────┐      ┌──────▼──────┐
-   │  Lalamove   │      │  Bitrix24   │      │ Lovable AI  │
+   │  Lalamove   │      │   Mapbox    │      │ Lovable AI  │
    │    API      │      │    API      │      │  (Gemini)   │
    └─────────────┘      └─────────────┘      └─────────────┘
 ```
@@ -437,21 +433,22 @@ flowchart TD
 ## 🛠 Stack Tecnológico
 
 ### Frontend
+Versão exata de cada pacote: `package.json`.
+
 | Tecnologia | Versão | Descrição |
 |------------|--------|-----------|
-| React | 18.3.1 | Biblioteca UI |
-| TypeScript | 5.x | Tipagem estática |
-| Vite | 5.x | Build tool |
+| React | 19.x | Biblioteca UI |
+| TypeScript | 6.x | Tipagem estática |
+| Vite | 8.x | Build tool |
 | Tailwind CSS | 3.x | Framework CSS |
 | shadcn/ui | - | Componentes UI |
-| React Query | 5.83.0 | Gerenciamento de estado servidor |
-| React Router | 6.30.1 | Roteamento |
-| Mapbox GL | 3.17.0 | Mapas interativos |
-| Recharts | 2.15.4 | Gráficos |
-| React Hook Form | 7.61.1 | Formulários |
-| Zod | 3.25.76 | Validação de schemas |
-| Lucide React | 0.462.0 | Ícones |
-| date-fns | 3.6.0 | Manipulação de datas |
+| React Query | 5.x | Gerenciamento de estado servidor |
+| React Router | 7.x | Roteamento |
+| Mapbox GL | 3.x | Mapas interativos |
+| Recharts | 3.x | Gráficos |
+| Zod | 4.x | Validação de schemas |
+| Lucide React | 0.x | Ícones |
+| date-fns | 4.x | Manipulação de datas |
 
 ### Backend (Supabase)
 | Tecnologia | Descrição |
@@ -466,7 +463,6 @@ flowchart TD
 | Serviço | Descrição |
 |---------|-----------|
 | Lalamove API | API de entregas |
-| Bitrix24 API | CRM sync |
 | Lovable AI Gateway | IA (Gemini 2.5) |
 | Mapbox | Mapas e geocoding |
 
@@ -475,7 +471,7 @@ flowchart TD
 ## 📁 Estrutura do Projeto
 
 ```
-lalamove-intelligence/
+Lalamove_V2/
 ├── public/
 │   ├── favicon.ico
 │   ├── placeholder.svg
@@ -529,7 +525,6 @@ lalamove-intelligence/
 │   │   ├── useAlertConfigurations.ts     # Config alertas
 │   │   ├── useApprovalRealtime.ts        # Realtime aprovações
 │   │   ├── useAuth.tsx                   # Autenticação
-│   │   ├── useBitrix24.ts                # Integração Bitrix
 │   │   ├── useDashboardStats.ts          # Stats dashboard
 │   │   ├── useDeliveryHeatmapData.ts     # Dados heatmap
 │   │   ├── useDeliveryMetrics.ts         # Métricas entrega
@@ -555,14 +550,12 @@ lalamove-intelligence/
 │   │       ├── client.ts                 # Cliente Supabase
 │   │       └── types.ts                  # Tipos auto-gerados
 │   ├── lib/
-│   │   ├── mock-data.ts                  # Dados de exemplo
 │   │   └── utils.ts                      # Utilitários (cn)
 │   ├── pages/
 │   │   ├── AlertConfigurationsPage.tsx   # Config alertas
 │   │   ├── AlertsPage.tsx                # Lista alertas
 │   │   ├── ApprovalsPage.tsx             # Fila aprovações
 │   │   ├── AuthPage.tsx                  # Login/Registro
-│   │   ├── Bitrix24Page.tsx              # Integração Bitrix
 │   │   ├── Dashboard.tsx                 # Dashboard principal
 │   │   ├── DeliveryMetricsPage.tsx       # Métricas entrega
 │   │   ├── DriversPage.tsx               # Gestão motoristas
@@ -629,21 +622,24 @@ lalamove-intelligence/
 ## ⚙️ Instalação e Configuração
 
 ### Pré-requisitos
-- Node.js 18+
-- npm ou bun
-- Conta Lovable (para Supabase integrado)
+- Node.js 22+ (`engines` do `package.json`; o CI usa 22)
+- npm (o CI roda `npm ci`)
+- URL e chave publicável de um projeto Supabase (o oficial está em `supabase/config.toml`)
 
 ### Instalação Local
 
 ```bash
 # Clone o repositório
-git clone <YOUR_GIT_URL>
+git clone https://github.com/adm01-debug/Lalamove_V2.git
 
 # Navegue até o diretório
-cd lalamove-intelligence
+cd Lalamove_V2
 
 # Instale as dependências
-npm install
+npm ci
+
+# Configure o ambiente (preencha as variáveis VITE_SUPABASE_*)
+cp .env.example .env
 
 # Inicie o servidor de desenvolvimento
 npm run dev
@@ -724,7 +720,6 @@ npm run dev
 | outcome | ENUM | Resultado |
 | is_urgent | BOOLEAN | Urgente |
 | tags | TEXT[] | Tags |
-| bitrix24_deal_id | INT | Deal Bitrix |
 | created_at | TIMESTAMP | Criado em |
 | updated_at | TIMESTAMP | Atualizado em |
 
@@ -835,13 +830,11 @@ npm run dev
 | notify_sms | BOOLEAN | SMS |
 | notify_whatsapp | BOOLEAN | WhatsApp |
 | notify_slack | BOOLEAN | Slack |
-| notify_bitrix24_task | BOOLEAN | Bitrix24 |
 | notify_n8n_webhook | BOOLEAN | n8n |
 | email_addresses | TEXT[] | Emails |
 | sms_numbers | TEXT[] | Números SMS |
 | whatsapp_numbers | TEXT[] | Números WhatsApp |
 | slack_channels | TEXT[] | Canais Slack |
-| bitrix24_user_ids | INT[] | IDs Bitrix24 |
 | n8n_webhook_url | TEXT | URL n8n |
 | conditions | JSONB | Condições |
 | message_template | TEXT | Template |
@@ -860,10 +853,6 @@ npm run dev
 | `lalamove_status_history` | Histórico status pedidos |
 | `lalamove_stops` | Paradas do pedido |
 | `webhook_events` | Eventos webhook recebidos |
-| `bitrix24_sync` | Sincronização Bitrix24 |
-| `bitrix24_tokens` | Tokens OAuth Bitrix24 |
-| `bitrix24_activities` | Atividades Bitrix24 |
-| `bitrix24_stage_mappings` | Mapeamento estágios |
 
 ### Enums
 
@@ -1016,7 +1005,6 @@ Sistema multicanal de notificações.
 - sms       // SMS (via API)
 - whatsapp  // WhatsApp (via API)
 - slack     // Slack webhooks
-- bitrix24  // Bitrix24 tasks
 - n8n       // n8n webhooks
 ```
 
@@ -1123,7 +1111,6 @@ Endpoint para teste de notificações push.
 
 | Hook | Descrição | Exports |
 |------|-----------|---------|
-| `useBitrix24` | Integração Bitrix24 | `sync`, `status`, `mappings` |
 | `useWebhookEvents` | Eventos webhook | `events`, `isLoading` |
 | `useTrackingHistory` | Histórico tracking | `history`, `isLoading` |
 
@@ -1177,7 +1164,6 @@ No front, `src/services/` guarda só chamadas de domínio: `errorMonitoring.ts`,
 | `/reports` | ReportsPage | Relatórios |
 | `/webhooks` | WebhooksPage | Eventos webhook |
 | `/notification-history` | NotificationHistoryPage | Histórico notificações |
-| `/bitrix24` | Bitrix24Page | Integração Bitrix24 |
 | `/settings` | SettingsPage | Configurações (sons, push, etc.) |
 
 ---
@@ -1204,7 +1190,6 @@ No front, `src/services/` guarda só chamadas de domínio: `errorMonitoring.ts`,
 - SMS
 - WhatsApp
 - Slack
-- Bitrix24 Tasks
 - n8n Webhooks
 - Sons configuráveis por tipo
 
@@ -1227,32 +1212,26 @@ No front, `src/services/` guarda só chamadas de domínio: `errorMonitoring.ts`,
 - Proxy autenticado para API
 - Cotações e criação de pedidos
 
-### 7. Integração Bitrix24
-- Sincronização de deals
-- Mapeamento de estágios
-- Criação de atividades
-- OAuth2 flow
-
-### 8. Dashboard Analítico
+### 7. Dashboard Analítico
 - KPIs em tempo real
 - Gráficos de performance
 - Métricas de SLA
 - Mapa de calor de entregas
 
-### 9. Gestão de Incidentes
+### 8. Gestão de Incidentes
 - Registro de incidentes por tipo
 - Severidade (LOW/MEDIUM/HIGH/CRITICAL)
 - Workflow de resolução
 - Impacto no score de risco
 
-### 10. Sons de Alerta Configuráveis
+### 9. Sons de Alerta Configuráveis
 - Web Audio API
 - 4 tipos de som por severidade
 - Volume ajustável
 - Teste de sons
 - Persistência em localStorage
 
-### 11. Push Notifications
+### 10. Push Notifications
 - Service Worker nativo
 - Permission request
 - Notificações ricas com ações
@@ -1276,19 +1255,6 @@ const signature = hmac(
   'X-LLM-Market': 'BR',
   'Content-Type': 'application/json'
 }
-```
-
-### Bitrix24 API
-```typescript
-// OAuth2 Flow
-// 1. Autorização: /oauth/authorize
-// 2. Token: /oauth/token
-// 3. Refresh: /oauth/token (refresh_token)
-
-// Endpoints
-// crm.deal.list - Listar deals
-// crm.deal.update - Atualizar deal
-// crm.activity.add - Criar atividade
 ```
 
 ### Lovable AI Gateway
@@ -1327,11 +1293,10 @@ const map = new mapboxgl.Map({
 
 ## 🔐 Variáveis de Ambiente
 
-### Automáticas (Lovable Cloud)
+### Front (`.env` local e variáveis do Vercel; públicas)
 ```env
 VITE_SUPABASE_URL=https://xxx.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=eyJ...
-VITE_SUPABASE_PROJECT_ID=xxx
 ```
 
 ### Secrets (Supabase)
@@ -1395,4 +1360,4 @@ Projeto privado. Todos os direitos reservados.
 
 ## 📞 Suporte
 
-Para suporte, entre em contato através da plataforma Lovable ou abra uma issue no repositório.
+Para suporte, abra uma issue no repositório (ele é público: não inclua credenciais nem dados pessoais).

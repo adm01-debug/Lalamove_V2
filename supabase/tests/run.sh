@@ -305,6 +305,16 @@ run_sql < "$HERE/agenda_job.test.sql"
 echo "--- webhook_status_job.test.sql"
 run_sql < "$HERE/webhook_status_job.test.sql"
 
+# RPC de transicao + historico do webhook. Banco proprio (enum e historico reais);
+# o default privilege imita o Supabase, que da EXECUTE direto a anon/authenticated.
+echo "--- transicao_status_pedido.test.sql"
+{
+  printf '%s\n' 'DROP DATABASE IF EXISTS lalamove_transicao;' 'CREATE DATABASE lalamove_transicao;' \
+    '\c lalamove_transicao' \
+    'ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO anon, authenticated, service_role;'
+  cat "$MIG/20261226161603_transicao_status_pedido_atomica.sql" "$HERE/transicao_status_pedido.test.sql"
+} | run_sql
+
 # AT-12: suite negativa de RLS. Roda por ultimo porque liga RLS nas tabelas
 # (05_policies_rls.sql), o que mudaria o resultado dos cenarios acima caso
 # rodasse antes; os cenarios rodam como superusuario e nao sao afetados.

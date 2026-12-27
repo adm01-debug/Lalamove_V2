@@ -128,19 +128,57 @@ Deno.test("app_metadata.role so decide quando vem da Auth API", async () => {
   );
 });
 
-Deno.test("getUser falhando nao derruba o admin: getClaims resolve o sub", async () => {
+function tokenAssinaturaQualquer(sub: string): string {
+  const enc = (o: unknown) =>
+    btoa(JSON.stringify(o)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return `${enc({ alg: "HS256", typ: "JWT" })}.${
+    enc({ sub, role: "authenticated", exp: Math.floor(Date.now() / 1000) + 3600 })
+  }.${btoa("sig")}`;
+}
+
+// A Auth API aceita o token (200 em /auth/v1/user), mas o corpo nao traz `id`,
+// entao `getUser()` nao resolve usuario e quem resolve o `sub` e o `getClaims`.
+// Sem essa segunda via, um usuario legitimo levaria 401 na edge.
+Deno.test("getUser sem id nao derruba o admin: getClaims resolve o sub", async () => {
   const sub = "u4";
-  const payload = btoa(JSON.stringify({ sub, role: "authenticated", exp: Math.floor(Date.now() / 1000) + 3600 }))
-    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  const token = `x.${payload}.${btoa("sig")}`;
-  // getUser() responde 200 com body JSON vazio quando a sessao nao resolve
-  // usuario; um 5xx viraria AuthRetryableFetchError e abortaria o token.
   await withFetch(
-    handlerFor({ user: null, dbRoles: ["admin"] }),
+    (url: string) => {
+      if (url.includes("/auth/v1/user")) return json({});
+      if (url.includes("/rest/v1/user_roles")) return json([{ role: "admin", expires_at: null }]);
+      return json({ message: "rota inesperada" }, 404);
+    },
     async () => {
-      const { status, userId } = await (await auth()).fetchRoleResolution(`Bearer ${token}`, ROLES, URL_, ANON, SERVICE);
+      const { status, userId } = await (await auth())
+        .fetchRoleResolution(`Bearer ${tokenAssinaturaQualquer(sub)}`, ROLES, URL_, ANON, SERVICE);
       assertEquals(userId, sub);
       assertEquals(status, 200);
+    },
+  );
+});
+
+// SEGURANCA: o inverso do teste acima. Quando a Auth API RECUSA o token
+// (assinatura invalida), `getClaims` devolve erro e o `sub` do payload — que e
+// so `atob`, escolhido por quem chama — nao pode valer. Antes deste teste, o
+// fallback aceitava o `sub` decodificado e qualquer um que soubesse o uuid de um
+// usuario com papel passava no gate; em `evaluate-driver` (verify_jwt = false)
+// sem nem o gateway validar o token antes.
+Deno.test("token com assinatura recusada pela Auth API -> 401, mesmo com sub no payload", async () => {
+  let consultouPapel = false;
+  await withFetch(
+    (url: string) => {
+      if (url.includes("/auth/v1/user")) return json({ message: "invalid JWT: signature is invalid" }, 401);
+      if (url.includes("/rest/v1/user_roles")) {
+        consultouPapel = true;
+        return json([{ role: "admin", expires_at: null }]);
+      }
+      return json({ message: "rota inesperada" }, 404);
+    },
+    async () => {
+      const { status, userId } = await (await auth())
+        .fetchRoleResolution(`Bearer ${tokenAssinaturaQualquer("uuid-de-um-admin")}`, ROLES, URL_, ANON, SERVICE);
+      assertEquals(status, 401);
+      assertEquals(userId, null);
+      assert(!consultouPapel, "nao deve consultar user_roles com token nao verificado");
     },
   );
 });

@@ -403,6 +403,26 @@ grant all on public.acesso_usuario, public.acesso_papeis, public.acesso_delegaca
   public.acesso_auditoria to service_role;
 grant usage on sequence public.acesso_auditoria_id_seq to service_role;
 
+-- Time de quem esta logado, para a policy abaixo. A policy lia a propria tabela e o
+-- Postgres recusa ("infinite recursion detected in policy"): nenhum usuario logado
+-- conseguia ler acesso_usuario, nem a propria linha (0.23.0).
+create or replace function public.acesso_meu_time_id()
+returns text
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select u.time_id
+    from public.acesso_usuario u
+   where (u.user_id = auth.uid() or u.auth_user_id = auth.uid())
+     and u.ativo
+     and (u.valido_ate is null or u.valido_ate > now())
+   limit 1
+$$;
+revoke all on function public.acesso_meu_time_id() from public, anon;
+grant execute on function public.acesso_meu_time_id() to authenticated, service_role;
+
 -- acesso_usuario: vejo a minha linha; vejo tambem as linhas dos meus colegas de
 -- time (a fila sem dono precisa saber quem e quem), mas so leitura.
 drop policy if exists acesso_usuario_ler_proprio on public.acesso_usuario;
@@ -414,10 +434,7 @@ drop policy if exists acesso_usuario_ler_time on public.acesso_usuario;
 create policy acesso_usuario_ler_time on public.acesso_usuario
   for select to authenticated
   using (
-    time_id is not null
-    and time_id = (select x.time_id from public.acesso_usuario x
-                    where x.user_id = auth.uid() or x.auth_user_id = auth.uid()
-                    limit 1)
+    time_id is not null and time_id = public.acesso_meu_time_id()
   );
 
 -- O app atualiza apenas contato proprio (email/apelido do perfil); ativo, papel,
