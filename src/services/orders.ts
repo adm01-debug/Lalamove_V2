@@ -15,6 +15,10 @@ export interface OrdersResult {
   totalPages: number;
 }
 
+// Item 796: leitura de pedido vai para `orders_operator_view`, unica porta com
+// `customer_phone` liberado — na tabela o grant de coluna do operador nao inclui
+// mais o telefone. `drivers(...)` da view e embed pela FK `driver_id`, que a view
+// preserva. Escrita continua em `lalamove_orders`.
 const ORDERS_COLUNAS = `
   *,
   drivers:driver_id (
@@ -23,6 +27,8 @@ const ORDERS_COLUNAS = `
     lalamove_id
   )
 `;
+
+const ORDERS_FONTE_LEITURA = 'orders_operator_view';
 
 /** Guarda defensiva: o hook também é chamado de fora da página, e NaN/0/negativo gera intervalo inválido. */
 function normalizarPagina(page: number): number {
@@ -40,7 +46,7 @@ export async function fetchOrders(
   const to = from + pageSize - 1;
 
   let supabaseQuery = supabase
-    .from('lalamove_orders')
+    .from(ORDERS_FONTE_LEITURA)
     .select(ORDERS_COLUNAS, { count: 'exact' });
 
   if (status && status !== 'ALL') {
@@ -119,7 +125,7 @@ function buildResult(
 /** Busca um pedido pelo id do banco, fora da pagina carregada (para `?pedido=<id>`). */
 export async function fetchOrderById(id: string): Promise<Order | null> {
   const { data, error } = await supabase
-    .from('lalamove_orders')
+    .from(ORDERS_FONTE_LEITURA)
     .select(ORDERS_COLUNAS)
     .eq('id', id)
     .maybeSingle();
@@ -144,7 +150,7 @@ export async function fetchAllOrders(status?: OrderStatusFilter, query?: string)
   for (let pagina = 0; pagina < 7; pagina++) {
     const from = pagina * EXPORT_PAGE_SIZE;
     let q = supabase
-      .from('lalamove_orders')
+      .from(ORDERS_FONTE_LEITURA)
       .select(`*, drivers:driver_id (name, phone, lalamove_id)`);
     if (status && status !== 'ALL') q = q.eq('status', status);
     if (searchFilter) q = q.or(searchFilter);

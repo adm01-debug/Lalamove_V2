@@ -23,8 +23,9 @@ describe('variaveisDoPedido (etapa 134)', () => {
   it('traduz o pedido para o vocabulario dos templates', () => {
     const variaveis = variaveisDoPedido(PEDIDO, []);
     expect(variaveis.order_number).toBe('LMV-777');
-    expect(variaveis.pickup_contact).toBe('Joao - 41988887777');
-    expect(variaveis.delivery_contact).toBe('Maria - 41999990000');
+    // Item 796: telefone saiu do grant do operador — a previa mostra so o nome.
+    expect(variaveis.pickup_contact).toBe('Joao');
+    expect(variaveis.delivery_contact).toBe('Maria');
     expect(variaveis.pickup_location_link).toBe(
       'https://www.google.com/maps/search/?api=1&query=-23.5613,-46.6565',
     );
