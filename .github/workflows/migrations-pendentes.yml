@@ -126,10 +126,16 @@ jobs:
           fi
 
           branch="bot/ledger-migrations"
-          cp "$tmp" supabase/migrations-ledger.txt
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git checkout -q -b "$branch"
+          # A branch nasce SEMPRE de origin/main atual, nunca do commit em que o
+          # run comecou: um run enfileirado por horas carrega main velha e, ao
+          # commitar por cima, o diff contra a main vira um revert silencioso de
+          # tudo que entrou nesse meio tempo (arquivos de migration, testes e
+          # scripts apagados). Aconteceu em 27-12 com as PRs #1845, #1848 e #1849.
+          git fetch -q origin main
+          git checkout -q -B "$branch" origin/main
+          cp "$tmp" supabase/migrations-ledger.txt
           git add supabase/migrations-ledger.txt
           git commit -q -m 'chore: sincroniza o ledger de migrations de producao'
           git push -f origin "$branch"
