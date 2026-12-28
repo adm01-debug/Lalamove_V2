@@ -420,7 +420,7 @@ export function useChannelHealth() {
       const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
       const [ledgerResult, statusResult] = await Promise.all([
         supabase
-          .from('notification_messages')
+          .from('notification_messages_operator_view')
           .select('channel,status,error_code,created_at')
           .gte('created_at', since)
           .order('created_at', { ascending: false })
