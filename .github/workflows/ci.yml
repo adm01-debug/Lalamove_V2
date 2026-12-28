@@ -563,8 +563,6 @@ jobs:
         image: postgres:16-alpine@sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585
         env:
           POSTGRES_PASSWORD: x
-        ports:
-          - 5432
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
@@ -572,7 +570,7 @@ jobs:
           --health-retries 10
     env:
       PGHOST: postgres
-      PGPORT: 5432
+      PGPORT: '5432'
       PGUSER: postgres
       PGPASSWORD: x
     steps:
@@ -619,8 +617,6 @@ jobs:
         env:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: geotest
-        ports:
-          - 5432
         options: >-
           --health-cmd pg_isready
           --health-interval 5s
@@ -632,7 +628,7 @@ jobs:
         env:
           PGPASSWORD: postgres
           PGHOST: postgres
-          PGPORT: 5432
+          PGPORT: '5432'
           PGUSER: postgres
           PGDATABASE: geotest
           GEO_ONLY: '1'
@@ -656,8 +652,6 @@ jobs:
         env:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: geotest
-        ports:
-          - 5432
         options: >-
           --health-cmd pg_isready
           --health-interval 5s
@@ -669,7 +663,7 @@ jobs:
         env:
           PGPASSWORD: postgres
           PGHOST: postgres
-          PGPORT: 5432
+          PGPORT: '5432'
           PGUSER: postgres
           PGDATABASE: geotest
         run: bash supabase/tests/run.sh
