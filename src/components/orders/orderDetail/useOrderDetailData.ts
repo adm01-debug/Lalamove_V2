@@ -24,13 +24,13 @@ export function useOrderDetailData(
     queryFn: async (): Promise<Stop[]> => {
       if (!order?.id) return [];
       const { data, error } = await supabase
-        .from('lalamove_stops')
+        .from('lalamove_stops_operator_view')
         .select('*, lalamove_stop_proofs(*)')
         .eq('order_id', order.id)
         .order('stop_index');
       // Sem o throw, isError nunca fica true e a falha aparece como "pedido sem paradas"
       if (error) throw error;
-      return (data ?? []) as Stop[];
+      return (data ?? []) as unknown as Stop[];
     },
     enabled: !!order?.id && open,
   });
