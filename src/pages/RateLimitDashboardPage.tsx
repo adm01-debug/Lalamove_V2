@@ -17,6 +17,7 @@ import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import { BlockIPDialog, WhitelistDialog } from './ratelimit/RateLimitDialogs';
 import { QueryState } from '@/components/ui/query-state';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
+import { validateIpOrCidr } from '@/lib/ipValidation';
 
 export default function RateLimitDashboardPage() {
   const [aba, setAba] = useSearchParamsState<string>('aba', 'blocked', ['blocked', 'whitelist', 'logs'] as const);
@@ -48,6 +49,8 @@ export default function RateLimitDashboardPage() {
   const [showWhitelistDialog, setShowWhitelistDialog] = useState(false);
   const [blockData, setBlockData] = useState({ ip: '', reason: '', duration: '24h', isPermanent: false });
   const [whitelistData, setWhitelistData] = useState({ ip: '', description: '', cidrRange: '' });
+  const [blockErrors, setBlockErrors] = useState<Record<string, string>>({});
+  const [whitelistErrors, setWhitelistErrors] = useState<Record<string, string>>({});
 
   // Preparar dados para o gráfico
   // Etapa 252: buckets horarios reais da janela de 24h, somando request_count.
@@ -71,13 +74,19 @@ export default function RateLimitDashboardPage() {
 
   const handleBlockIP = () => {
     if (!blockData.ip || !blockData.reason) return;
-    
+
+    // `blocked_ips.ip_address` e INET: um valor livre chega ao banco e volta
+    // como erro cru de cast na cara do admin.
+    const ip = validateIpOrCidr(blockData.ip);
+    if (!ip.ok) { setBlockErrors({ ip: ip.error }); return; }
+    setBlockErrors({});
+
     const expiresAt = blockData.isPermanent 
       ? undefined 
       : new Date(Date.now() + parseDuration(blockData.duration)).toISOString();
 
     blockIP({
-      ipAddress: blockData.ip,
+      ipAddress: ip.value,
       reason: blockData.reason,
       isPermanent: blockData.isPermanent,
       expiresAt,
@@ -90,10 +99,24 @@ export default function RateLimitDashboardPage() {
   const handleAddToWhitelist = () => {
     if (!whitelistData.ip || !whitelistData.description) return;
 
+    const ip = validateIpOrCidr(whitelistData.ip);
+    if (!ip.ok) { setWhitelistErrors({ ip: ip.error }); return; }
+    // `cidr_range` vira `::inet` dentro de is_ip_whitelisted; valor malformado
+    // derrubava a checagem de IP de todos (mesma razao de ipValidation.ts).
+    const faixa = (whitelistData.cidrRange || '').trim();
+    if (faixa) {
+      const cidr = validateIpOrCidr(faixa);
+      if (!cidr.ok || cidr.value.indexOf('/') === -1) {
+        setWhitelistErrors({ ip: 'Faixa CIDR inválida. Use endereço/prefixo, ex: 192.168.1.0/24' });
+        return;
+      }
+    }
+    setWhitelistErrors({});
+
     addToWhitelist({
-      ipAddress: whitelistData.ip,
+      ipAddress: ip.value,
       description: whitelistData.description,
-      cidrRange: whitelistData.cidrRange || undefined,
+      cidrRange: faixa || undefined,
     });
 
     setShowWhitelistDialog(false);
@@ -470,6 +493,7 @@ export default function RateLimitDashboardPage() {
           onOpenChange={setShowBlockDialog}
           blockData={blockData}
           setBlockData={setBlockData}
+          errors={blockErrors}
           onSubmit={handleBlockIP}
           isBlocking={isBlocking}
         />
@@ -479,6 +503,7 @@ export default function RateLimitDashboardPage() {
           onOpenChange={setShowWhitelistDialog}
           whitelistData={whitelistData}
           setWhitelistData={setWhitelistData}
+          errors={whitelistErrors}
           onSubmit={handleAddToWhitelist}
           isAdding={isAddingToWhitelist}
         />
