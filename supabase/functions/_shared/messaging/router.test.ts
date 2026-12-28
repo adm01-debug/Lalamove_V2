@@ -83,6 +83,12 @@ Deno.test("etapa 89: seq diferente no mesmo evento gera id diferente (2o aviso e
   assert(a !== b);
 });
 
+Deno.test("o identificador distingue o telefone sem leva-lo", () => {
+  const id = clientMessageId("ord-1", "ETA_DELAY", "driver", "+55 (41) 99999-8888", 0);
+  assertFalse(/99999|8888/.test(id));
+  assert(id !== clientMessageId("ord-1", "ETA_DELAY", "driver", "41999998887", 0));
+});
+
 Deno.test("etapa 90: fallback temporizado so dispara depois da janela", () => {
   const sent = new Date("2026-11-21T10:00:00Z");
   assertFalse(shouldFallback(sent, new Date("2026-11-21T10:09:59Z"), 10));

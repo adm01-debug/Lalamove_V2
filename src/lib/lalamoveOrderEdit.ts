@@ -9,6 +9,7 @@
  * Fonte: docs/LALAMOVE_MASTER_ANALYSIS.md (Bloco B) + errata de produção.
  */
 
+import { ehTelefoneRestrito } from '@/lib/telefoneRestrito';
 import type { LalamoveOrderStatus } from '@/types/lalamove';
 import { formatCurrency } from '@/lib/format';
 
@@ -291,8 +292,11 @@ export function validateEditOrderStops(
         changedIndexes,
       };
     }
+    // Quem ve o telefone mascarado edita o resto da parada: a mascara intocada vai
+    // assim mesmo e o servidor a troca pelo numero guardado.
+    const telefoneMantido = ehTelefoneRestrito(stop.contactPhone) && ehTelefoneRestrito(original.contactPhone);
     const digits = stop.contactPhone.replace(/\D/g, '');
-    if (digits.length < 10 || digits.length > 13) {
+    if (!telefoneMantido && (digits.length < 10 || digits.length > 13)) {
       return {
         valid: false,
         error: `Parada ${stop.stopIndex + 1}: telefone deve ter DDD + número (10 a 13 dígitos).`,
