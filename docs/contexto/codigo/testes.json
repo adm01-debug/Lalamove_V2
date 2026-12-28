@@ -82,7 +82,7 @@
   {
    "arquivo": "e2e/confirmacoes-destrivas.e2e.ts",
    "tipo": "e2e (playwright)",
-   "linhas": 230,
+   "linhas": 233,
    "testa": [],
    "casos": 4
   },
@@ -166,7 +166,7 @@
   {
    "arquivo": "e2e/helpers/fluxo.ts",
    "tipo": "e2e (playwright)",
-   "linhas": 190,
+   "linhas": 223,
    "testa": [],
    "casos": 1
   },

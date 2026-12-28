@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `cf0020754794458a2a9ee0c6c857c2e54f66e293` (2026-12-27T21:45:38Z).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `efefe1324f418b66cbda5857e23a542fe7f4b058` (2026-12-28T22:06:50Z).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 2449 |
 | arquivos_codigo | 1670 |
-| linhas_codigo | 243823 |
+| linhas_codigo | 243876 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -327,12 +327,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16786 nós · 37339 arestas · 1120 comunidades · grafo do commit `cf002075`
+- 16786 nós · 37339 arestas · 1120 comunidades · grafo do commit `efefe132`
 - comunidades maiores: lucide-react (232), contract.ts (230), cn (223), vitest (204), icones-lucide.tsx (198), @tanstack/react-query (193), react (193), types/index.ts (176), send-notification/index.ts (146), lalamove-api/index.ts (143), DashboardRedesigned.tsx (136), App.tsx (128)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), jsonResponse() (supabase/functions/_shared/contract.ts), useAuth() (src/hooks/useAuth.tsx), resolveContractVersion() (supabase/functions/_shared/contract.ts), buildErrorBody() (supabase/functions/_shared/contract.ts), usePermissions() (src/hooks/usePermissions.ts), corsFor() (supabase/functions/_shared/cors.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (130)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (127)
 - inventario/estado/rotas.json (26)
 - package-lock.json (22)
 - supabase/migrations-ledger.txt (22)
@@ -442,6 +442,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-28 `efefe13` fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)
+- 2026-12-28 `e40f95c` chore(lint): passa a lintar as edge functions no eslint e no ratchet (#1839)
+- 2026-12-28 `3454713` chore: atualiza o grafo do Graphify [auto] (#1852)
 - 2026-12-27 `cf00207` chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)
 - 2026-12-27 `97e298f` fix(ci): baseline do perimetro registra a trava de banco aprovada pelo dono (#1844)
 - 2026-12-27 `1519b1c` feat(db): telefone digitado no pedido fica guardado para sempre (#1843)
@@ -454,9 +457,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-27 `8ae39f9` chore(db): permissoes das visoes de operador (#1828)
 - 2026-12-27 `50f3d5b` ci: aviso de falha guarda na fila só o último de cada workflow (#1827)
 - 2026-12-27 `e0fd95e` chore(ci): destrava duas guardas estaticas quebradas na main (#1826)
-- 2026-12-27 `cbfd833` fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)
-- 2026-12-27 `9cd86df` security(rls): exige aal2 na escrita de role_permissions e testa o RBAC (#1798)
-- 2026-12-27 `dab7eee` security(llm-wh): repassa webhook sem service_role e sem IP do chamador (#1795)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

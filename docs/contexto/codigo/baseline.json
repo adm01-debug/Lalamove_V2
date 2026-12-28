@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "cf0020754794458a2a9ee0c6c857c2e54f66e293",
+  "commit": "efefe1324f418b66cbda5857e23a542fe7f4b058",
   "branch": "main",
-  "data_commit": "2026-12-27T21:45:38Z",
+  "data_commit": "2026-12-28T22:06:50Z",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "efefe13",
+    "data": "2026-12-28",
+    "assunto": "fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)"
+   },
+   {
+    "sha": "e40f95c",
+    "data": "2026-12-28",
+    "assunto": "chore(lint): passa a lintar as edge functions no eslint e no ratchet (#1839)"
+   },
+   {
+    "sha": "3454713",
+    "data": "2026-12-28",
+    "assunto": "chore: atualiza o grafo do Graphify [auto] (#1852)"
+   },
    {
     "sha": "cf00207",
     "data": "2026-12-27",
@@ -116,24 +131,9 @@
     "sha": "d89e6c7",
     "data": "2026-12-27",
     "assunto": "fix(webhook): grava status do pedido e historico na mesma transacao (#1800)"
-   },
-   {
-    "sha": "72d30ed",
-    "data": "2026-12-27",
-    "assunto": "ci(alerta): abre issue quando um workflow da main falha (#1807)"
-   },
-   {
-    "sha": "7b29523",
-    "data": "2026-12-27",
-    "assunto": "docs(agentes): corrige afirmacoes falsas nos documentos lidos por agentes (#1806)"
-   },
-   {
-    "sha": "ea95dfd",
-    "data": "2026-12-27",
-    "assunto": "chore(camadas): trava acesso novo ao banco em componentes e paginas (#1804)"
    }
   ],
-  "arquivos_mudados_7d": 556,
+  "arquivos_mudados_7d": 479,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 187
+    "mudancas": 186
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 148
+    "mudancas": 145
    },
    {
     "pasta": "src/components/layout",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 91
+    "mudancas": 89
    },
    {
     "pasta": "supabase/functions/lalamove-api",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 130
+    "mudancas": 127
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -286,22 +286,22 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/OrdersPage.tsx",
     "mudancas": 8
    },
    {
     "arquivo": ".github/workflows/deploy-edges.yml",
     "mudancas": 7
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 274
+    "commits": 273
    },
    {
     "autor": "dependabot[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 8
+    "commits": 9
    }
   ]
  },
  "contagens": {
   "arquivos_total": 2449,
   "arquivos_codigo": 1670,
-  "linhas_codigo": 243823,
+  "linhas_codigo": 243876,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -352,7 +352,7 @@
   },
   "e2e/confirmacoes-destrivas.e2e.ts": {
    "arquivos": 1,
-   "linhas": 230
+   "linhas": 233
   },
   "e2e/deep-link-aba-nova.e2e.ts": {
    "arquivos": 1,
@@ -392,7 +392,7 @@
   },
   "e2e/helpers": {
    "arquivos": 7,
-   "linhas": 458
+   "linhas": 491
   },
   "e2e/livemap-route.e2e.ts": {
    "arquivos": 1,
@@ -472,7 +472,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 96
+   "linhas": 113
   },
   "playwright.config.ts": {
    "arquivos": 1,
