@@ -180,5 +180,46 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, REFERENCES, TRIGGER, TRUNCATE, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| avg_delay_minutes | authenticated | SELECT |
+| blacklist_reason | authenticated | SELECT |
+| blacklisted | authenticated | SELECT |
+| cancelled_deliveries | authenticated | SELECT |
+| completed_deliveries | authenticated | SELECT |
+| created_at | authenticated | SELECT |
+| external_rating | authenticated | SELECT |
+| external_success_rate | authenticated | SELECT |
+| external_total_deliveries | authenticated | SELECT |
+| failed_deliveries | authenticated | SELECT |
+| failure_rate | authenticated | SELECT |
+| first_seen_at | authenticated | SELECT |
+| id | authenticated | SELECT |
+| lalamove_id | authenticated | SELECT |
+| last_active_at | authenticated | SELECT |
+| last_delivery_at | authenticated | SELECT |
+| last_evaluated_at | authenticated | SELECT |
+| last_reply_at | authenticated | SELECT |
+| name | authenticated | SELECT |
+| notes | authenticated | SELECT |
+| photo_url | authenticated | SELECT |
+| preferred_channel | authenticated | SELECT |
+| rating | authenticated | SELECT |
+| risk_level | authenticated | SELECT |
+| risk_reasons | authenticated | SELECT |
+| risk_score | authenticated | SELECT |
+| status | authenticated | SELECT |
+| success_rate | authenticated | SELECT |
+| total_deliveries | authenticated | SELECT |
+| updated_at | authenticated | SELECT |
+| vehicle_plate | authenticated | SELECT |
+| vehicle_type | authenticated | SELECT |
+| whatsapp_checked_at | authenticated | SELECT |
+| whatsapp_status | authenticated | SELECT |
+| whitelisted | authenticated | SELECT |

@@ -70,11 +70,11 @@ SELECT date(created_at) AS delivery_date,
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | sim |
-| opções | security_invoker=true |
+| security_invoker | não |
+| opções | security_invoker=false |
 | depende de | public.drivers |
 | populada | n/a |
-| comentário |  |
+| comentário | Motoristas para operador/visualizador com telefone mascarado; numero real so para admin/manager (item 796). |
 
 
 ```sql
@@ -113,7 +113,8 @@ SELECT id,
             WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN phone
             ELSE '***RESTRITO***'::text
         END AS phone
-   FROM drivers;
+   FROM drivers
+  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);
 ```
 
 ## public.evento_fila_motivos (view)
@@ -333,16 +334,138 @@ SELECT date_trunc('hour'::text, created_at) AS hour,
   GROUP BY (date_trunc('hour'::text, created_at));
 ```
 
+## public.lalamove_stops_operator_view (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções | security_invoker=false |
+| depende de | public.lalamove_stops |
+| populada | n/a |
+| comentário | Paradas do pedido para as telas; telefone inteiro so para administrador e gerente. |
+
+
+```sql
+SELECT id,
+    order_id,
+    stop_index,
+    stop_id,
+    address,
+    latitude,
+    longitude,
+    contact_name,
+        CASE
+            WHEN contact_phone IS NULL THEN NULL::text
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN contact_phone
+            ELSE '***RESTRITO***'::text
+        END AS contact_phone,
+        CASE
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN remarks
+            ELSE mascarar_telefones(remarks)
+        END AS remarks,
+    arrived_at,
+    completed_at,
+    created_at,
+    pod_status,
+    pod_image_url,
+    pod_delivered_at,
+    place_id,
+    address_components,
+    geocode_precision,
+    geocode_match_confidence
+   FROM lalamove_stops s
+  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role);
+```
+
+## public.notification_messages_operator_view (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções | security_invoker=false |
+| depende de | public.notification_messages |
+| populada | n/a |
+| comentário | Livro de mensagens para as telas; telefone inteiro so para administrador e gerente. |
+
+
+```sql
+SELECT id,
+    alert_id,
+    order_id,
+    driver_id,
+    stop_id,
+    event,
+    role,
+    direction,
+    channel,
+    provider,
+        CASE
+            WHEN recipient_phone IS NULL THEN NULL::text
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN recipient_phone
+            ELSE '***RESTRITO***'::text
+        END AS recipient_phone,
+        CASE
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN client_message_id
+            ELSE NULL::text
+        END AS client_message_id,
+        CASE
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN provider_message_id
+            ELSE NULL::text
+        END AS provider_message_id,
+    template_key,
+    template_version,
+        CASE
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN body_preview
+            ELSE mascarar_telefones(body_preview)
+        END AS body_preview,
+    status,
+        CASE
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN error_code
+            ELSE mascarar_telefones(error_code)
+        END AS error_code,
+    attempt,
+    fallback_of,
+    cost_cents,
+    segments,
+    provider_sequence,
+    occurred_at,
+    sent_at,
+    delivered_at,
+    read_at,
+    failed_at,
+    expires_at,
+        CASE
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN metadata
+            ELSE ( SELECT COALESCE(jsonb_object_agg(e.chave,
+                    CASE
+                        WHEN e.chave <> 'operator_id'::text AND jsonb_typeof(e.valor) = 'string'::text THEN to_jsonb(mascarar_telefones(e.valor #>> '{}'::text[]))
+                        ELSE e.valor
+                    END), '{}'::jsonb) AS "coalesce"
+               FROM jsonb_each(
+                    CASE
+                        WHEN jsonb_typeof(m.metadata) = 'object'::text THEN m.metadata
+                        ELSE NULL::jsonb
+                    END) e(chave, valor)
+              WHERE e.chave = ANY (ARRAY['source'::text, 'reason'::text, 'operator_id'::text, 'state'::text, 'instance'::text]))
+        END AS metadata,
+    created_at,
+    updated_at
+   FROM notification_messages m
+  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role);
+```
+
 ## public.orders_operator_view (view)
 
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | sim |
-| opções | security_invoker=true |
+| security_invoker | não |
+| opções | security_invoker=false |
 | depende de | public.lalamove_orders |
 | populada | n/a |
-| comentário |  |
+| comentário | Pedidos para operador/visualizador com telefones mascarados; numero real so para admin/manager (item 796). |
 
 
 ```sql
@@ -383,8 +506,17 @@ SELECT id,
     delivery_longitude,
     metadata,
     created_at,
-    updated_at
-   FROM lalamove_orders;
+    updated_at,
+        CASE
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN driver_phone
+            ELSE '***RESTRITO***'::text
+        END AS driver_phone,
+        CASE
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN pickup_contact_phone
+            ELSE '***RESTRITO***'::text
+        END AS pickup_contact_phone
+   FROM lalamove_orders
+  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);
 ```
 
 ## public.orders_safe_view (view)

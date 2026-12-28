@@ -46,9 +46,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.driver_incidents | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.driver_locations | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.driver_locations | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.drivers | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.drivers | authenticated | DELETE, INSERT, REFERENCES, TRIGGER, TRUNCATE, UPDATE |
 | public.drivers | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.drivers_safe_view | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.drivers_safe_view | authenticated | SELECT |
 | public.drivers_safe_view | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.edge_secrets | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.email_verifications | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -103,7 +103,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.lalamove_cotacao_ref | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_order_replacements | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_order_replacements | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.lalamove_orders | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.lalamove_orders | authenticated | DELETE, INSERT, REFERENCES, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_orders | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_priority_fee_history | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_priority_fee_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -117,6 +117,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.lalamove_stop_proofs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_stops | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_stops | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.lalamove_stops_operator_view | authenticated | SELECT |
+| public.lalamove_stops_operator_view | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_uapi_sessions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_uapi_snapshot | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_uapi_snapshot | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -143,6 +145,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.new_device_alerts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.notification_messages | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.notification_messages | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.notification_messages_operator_view | authenticated | SELECT |
+| public.notification_messages_operator_view | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.notification_optouts | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.notification_optouts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.notification_routes | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -159,6 +163,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.password_reset_requests | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.password_reset_tokens | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.password_reset_tokens | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.pedido_telefones_digitados | authenticated | SELECT |
+| public.pedido_telefones_digitados | service_role | SELECT |
 | public.permissions | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.permissions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.query_telemetry | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -246,7 +252,111 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 ## Colunas (grants parciais)
 
-_nenhum_
+| coluna | role | privilégios |
+|---|---|---|
+| public.drivers.avg_delay_minutes | authenticated | SELECT |
+| public.drivers.blacklist_reason | authenticated | SELECT |
+| public.drivers.blacklisted | authenticated | SELECT |
+| public.drivers.cancelled_deliveries | authenticated | SELECT |
+| public.drivers.completed_deliveries | authenticated | SELECT |
+| public.drivers.created_at | authenticated | SELECT |
+| public.drivers.external_rating | authenticated | SELECT |
+| public.drivers.external_success_rate | authenticated | SELECT |
+| public.drivers.external_total_deliveries | authenticated | SELECT |
+| public.drivers.failed_deliveries | authenticated | SELECT |
+| public.drivers.failure_rate | authenticated | SELECT |
+| public.drivers.first_seen_at | authenticated | SELECT |
+| public.drivers.id | authenticated | SELECT |
+| public.drivers.lalamove_id | authenticated | SELECT |
+| public.drivers.last_active_at | authenticated | SELECT |
+| public.drivers.last_delivery_at | authenticated | SELECT |
+| public.drivers.last_evaluated_at | authenticated | SELECT |
+| public.drivers.last_reply_at | authenticated | SELECT |
+| public.drivers.name | authenticated | SELECT |
+| public.drivers.notes | authenticated | SELECT |
+| public.drivers.photo_url | authenticated | SELECT |
+| public.drivers.preferred_channel | authenticated | SELECT |
+| public.drivers.rating | authenticated | SELECT |
+| public.drivers.risk_level | authenticated | SELECT |
+| public.drivers.risk_reasons | authenticated | SELECT |
+| public.drivers.risk_score | authenticated | SELECT |
+| public.drivers.status | authenticated | SELECT |
+| public.drivers.success_rate | authenticated | SELECT |
+| public.drivers.total_deliveries | authenticated | SELECT |
+| public.drivers.updated_at | authenticated | SELECT |
+| public.drivers.vehicle_plate | authenticated | SELECT |
+| public.drivers.vehicle_type | authenticated | SELECT |
+| public.drivers.whatsapp_checked_at | authenticated | SELECT |
+| public.drivers.whatsapp_status | authenticated | SELECT |
+| public.drivers.whitelisted | authenticated | SELECT |
+| public.lalamove_orders.actual_delivery | authenticated | SELECT |
+| public.lalamove_orders.approach_eta_min | authenticated | SELECT |
+| public.lalamove_orders.approach_radius_m | authenticated | SELECT |
+| public.lalamove_orders.auto_notify_supplier | authenticated | SELECT |
+| public.lalamove_orders.cancellation_notes | authenticated | SELECT |
+| public.lalamove_orders.cancellation_reason | authenticated | SELECT |
+| public.lalamove_orders.cancelled_at | authenticated | SELECT |
+| public.lalamove_orders.cancelled_by | authenticated | SELECT |
+| public.lalamove_orders.cost_center | authenticated | SELECT |
+| public.lalamove_orders.created_at | authenticated | SELECT |
+| public.lalamove_orders.currency | authenticated | SELECT |
+| public.lalamove_orders.custom_rating | authenticated | SELECT |
+| public.lalamove_orders.customer_name | authenticated | SELECT |
+| public.lalamove_orders.delay_minutes | authenticated | SELECT |
+| public.lalamove_orders.delivery_address | authenticated | SELECT |
+| public.lalamove_orders.delivery_address_components | authenticated | SELECT |
+| public.lalamove_orders.delivery_latitude | authenticated | SELECT |
+| public.lalamove_orders.delivery_longitude | authenticated | SELECT |
+| public.lalamove_orders.delivery_place_id | authenticated | SELECT |
+| public.lalamove_orders.department | authenticated | SELECT |
+| public.lalamove_orders.distance_meters | authenticated | SELECT |
+| public.lalamove_orders.driver_id | authenticated | SELECT |
+| public.lalamove_orders.driver_lalamove_id | authenticated | SELECT |
+| public.lalamove_orders.driver_name | authenticated | SELECT |
+| public.lalamove_orders.driver_plate | authenticated | SELECT |
+| public.lalamove_orders.duration_minutes | authenticated | SELECT |
+| public.lalamove_orders.estimated_delivery | authenticated | SELECT |
+| public.lalamove_orders.geocode_match_confidence | authenticated | SELECT |
+| public.lalamove_orders.geocode_precision | authenticated | SELECT |
+| public.lalamove_orders.geocode_provider | authenticated | SELECT |
+| public.lalamove_orders.id | authenticated | SELECT |
+| public.lalamove_orders.internal_notes | authenticated | SELECT |
+| public.lalamove_orders.internal_order_id | authenticated | SELECT |
+| public.lalamove_orders.internal_status | authenticated | SELECT |
+| public.lalamove_orders.is_urgent | authenticated | SELECT |
+| public.lalamove_orders.lalamove_id | authenticated | SELECT |
+| public.lalamove_orders.lalamove_status | authenticated | SELECT |
+| public.lalamove_orders.metadata | authenticated | SELECT |
+| public.lalamove_orders.notify_delivery_contact | authenticated | SELECT |
+| public.lalamove_orders.outcome | authenticated | SELECT |
+| public.lalamove_orders.pickup_address | authenticated | SELECT |
+| public.lalamove_orders.pickup_address_components | authenticated | SELECT |
+| public.lalamove_orders.pickup_contact_name | authenticated | SELECT |
+| public.lalamove_orders.pickup_latitude | authenticated | SELECT |
+| public.lalamove_orders.pickup_longitude | authenticated | SELECT |
+| public.lalamove_orders.pickup_place_id | authenticated | SELECT |
+| public.lalamove_orders.pod_received | authenticated | SELECT |
+| public.lalamove_orders.priority_fee | authenticated | SELECT |
+| public.lalamove_orders.priority_fee_currency | authenticated | SELECT |
+| public.lalamove_orders.priority_fee_updated_at | authenticated | SELECT |
+| public.lalamove_orders.quotation_expires_at | authenticated | SELECT |
+| public.lalamove_orders.quotation_id | authenticated | SELECT |
+| public.lalamove_orders.requires_address_review | authenticated | SELECT |
+| public.lalamove_orders.requires_pod | authenticated | SELECT |
+| public.lalamove_orders.route_deviation_threshold_minutes | authenticated | SELECT |
+| public.lalamove_orders.scheduled_at | authenticated | SELECT |
+| public.lalamove_orders.service_type | authenticated | SELECT |
+| public.lalamove_orders.share_link | authenticated | SELECT |
+| public.lalamove_orders.source | authenticated | SELECT |
+| public.lalamove_orders.spa_category_id | authenticated | SELECT |
+| public.lalamove_orders.spa_id | authenticated | SELECT |
+| public.lalamove_orders.stalled_threshold_minutes | authenticated | SELECT |
+| public.lalamove_orders.status | authenticated | SELECT |
+| public.lalamove_orders.supplier_contact | authenticated | SELECT |
+| public.lalamove_orders.tags | authenticated | SELECT |
+| public.lalamove_orders.total_cost | authenticated | SELECT |
+| public.lalamove_orders.updated_at | authenticated | SELECT |
+| public.lalamove_orders.vehicle_type | authenticated | SELECT |
 
 
 ## Sequences (roles da API)
@@ -260,6 +370,8 @@ _nenhum_
 | public.evento_publicacao_falha_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.lalamove_uapi_write_queue_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.lalamove_uapi_write_queue_id_seq | service_role | USAGE, SELECT, UPDATE |
+| public.pedido_telefones_digitados_id_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.pedido_telefones_digitados_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.ui_navigation_events_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.ui_navigation_events_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.web_vitals_id_seq | authenticated | USAGE, SELECT, UPDATE |

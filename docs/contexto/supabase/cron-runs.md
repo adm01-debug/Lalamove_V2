@@ -17,9 +17,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-28 03:45:00 | succeeded | 0.13 | 1 row |
 | 2026-12-27 03:45:00 | succeeded | 0.07 | 1 row |
 | 2026-12-26 03:45:00 | succeeded | 0.08 | 1 row |
-| 2026-12-25 03:45:00 | succeeded | 0.07 | 1 row |
 
 
 ## 5 · cleanup-old-cron-logs
@@ -33,36 +33,36 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-28 03:50:00 | succeeded | 0.04 | 1 row |
 | 2026-12-27 03:50:00 | succeeded | 0.05 | 1 row |
 | 2026-12-26 03:50:00 | succeeded | 0.02 | 1 row |
-| 2026-12-25 03:50:00 | succeeded | 0.03 | 1 row |
 
 
 ## 17 · geo-cache-prune
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-28 03:15:00 | succeeded | 0.04 | DELETE 36 |
 | 2026-12-27 03:15:00 | succeeded | 0.05 | DELETE 36 |
 | 2026-12-26 03:15:00 | succeeded | 0.04 | DELETE 94 |
-| 2026-12-25 03:15:00 | succeeded | 0.04 | DELETE 61 |
 
 
 ## 25 · geo-jobs-refresh
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-27 06:20:00 | succeeded | 0.04 | 1 row |
-| 2026-12-27 06:19:00 | succeeded | 0.02 | 1 row |
-| 2026-12-27 06:18:00 | succeeded | 0.02 | 1 row |
+| 2026-12-28 06:29:00 | succeeded | 0.03 | 1 row |
+| 2026-12-28 06:28:00 | succeeded | 0.02 | 1 row |
+| 2026-12-28 06:27:00 | succeeded | 0.02 | 1 row |
 
 
 ## 26 · refresh-cache-views
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-27 06:03:00 | succeeded | 0.25 | 3 rows |
-| 2026-12-27 05:03:00 | succeeded | 0.36 | 3 rows |
-| 2026-12-27 04:03:00 | succeeded | 0.26 | 3 rows |
+| 2026-12-28 06:03:00 | succeeded | 0.23 | 3 rows |
+| 2026-12-28 05:03:00 | succeeded | 0.39 | 3 rows |
+| 2026-12-28 04:03:00 | succeeded | 0.24 | 3 rows |
 
 
 ## 30 · notification_messages_scrub_bodies
@@ -78,72 +78,72 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-27 06:00:00 | succeeded | 0.06 | 1 row |
-| 2026-12-27 00:00:00 | succeeded | 0.06 | 1 row |
-| 2026-12-26 18:00:00 | succeeded | 0.05 | 1 row |
+| 2026-12-28 06:00:00 | succeeded | 0.08 | 1 row |
+| 2026-12-28 00:00:00 | succeeded | 0.07 | 1 row |
+| 2026-12-27 18:00:00 | succeeded | 0.09 | 1 row |
 
 
 ## 42 · check-driver-alerts
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-27 06:20:00 | succeeded | 0.04 | 1 row |
-| 2026-12-27 06:18:00 | succeeded | 0.02 | 1 row |
-| 2026-12-27 06:16:00 | succeeded | 0.03 | 1 row |
+| 2026-12-28 06:28:00 | succeeded | 0.04 | 1 row |
+| 2026-12-28 06:26:00 | succeeded | 0.03 | 1 row |
+| 2026-12-28 06:24:00 | succeeded | 0.03 | 1 row |
 
 
 ## 43 · escalate-unacknowledged-alerts
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-27 06:20:00 | succeeded | 0.05 | 1 row |
-| 2026-12-27 06:15:00 | succeeded | 0.04 | 1 row |
-| 2026-12-27 06:10:00 | succeeded | 0.03 | 1 row |
+| 2026-12-28 06:25:00 | succeeded | 0.03 | 1 row |
+| 2026-12-28 06:20:00 | succeeded | 0.03 | 1 row |
+| 2026-12-28 06:15:00 | succeeded | 0.04 | 1 row |
 
 
 ## 44 · lalamove_uapi_token_refresh_hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-27 06:17:00 | succeeded | 0.02 | 1 row |
-| 2026-12-27 05:17:00 | succeeded | 0.01 | 1 row |
-| 2026-12-27 04:17:00 | succeeded | 0.02 | 1 row |
+| 2026-12-28 06:17:00 | succeeded | 0.02 | 1 row |
+| 2026-12-28 05:17:00 | succeeded | 0.02 | 1 row |
+| 2026-12-28 04:17:00 | succeeded | 0.01 | 1 row |
 
 
 ## 50 · cleanup_processing_logs_daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-28 03:35:00 | succeeded | 0.39 | 1 row |
 | 2026-12-27 03:35:00 | succeeded | 0.42 | 1 row |
 | 2026-12-26 03:35:00 | succeeded | 0.41 | 1 row |
-| 2026-12-25 03:35:00 | succeeded | 0.41 | 1 row |
 
 
 ## 53 · process-job-queue
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-27 06:20:00 | succeeded | 0.05 | 1 row |
-| 2026-12-27 06:19:00 | succeeded | 0.03 | 1 row |
-| 2026-12-27 06:18:00 | succeeded | 0.03 | 1 row |
+| 2026-12-28 06:29:00 | succeeded | 0.06 | 1 row |
+| 2026-12-28 06:28:00 | succeeded | 0.03 | 1 row |
+| 2026-12-28 06:27:00 | succeeded | 0.02 | 1 row |
 
 
 ## 54 · singu-sync-espelho
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-27 06:05:00 | succeeded | 0.03 | 1 row |
-| 2026-12-27 05:05:00 | succeeded | 0.02 | 1 row |
-| 2026-12-27 04:05:00 | succeeded | 0.01 | 1 row |
+| 2026-12-28 06:05:00 | succeeded | 0.04 | 1 row |
+| 2026-12-28 05:05:00 | succeeded | 0.03 | 1 row |
+| 2026-12-28 04:05:00 | succeeded | 0.03 | 1 row |
 
 
 ## 55 · dp-sync-espelho
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-28 06:07:00 | succeeded | 0.04 | 1 row |
+| 2026-12-27 18:07:00 | succeeded | 0.04 | 1 row |
 | 2026-12-27 06:07:00 | succeeded | 0.05 | 1 row |
-| 2026-12-26 18:07:00 | succeeded | 0.06 | 1 row |
-| 2026-12-26 06:07:00 | succeeded | 0.02 | 1 row |
 
 
 ## 56 · web-vitals-retencao
@@ -159,18 +159,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-27 06:20:00 | succeeded | 0.07 | 1 row |
-| 2026-12-27 06:10:00 | succeeded | 0.07 | 1 row |
-| 2026-12-27 06:00:00 | succeeded | 0.09 | 1 row |
+| 2026-12-28 06:20:00 | succeeded | 0.07 | 1 row |
+| 2026-12-28 06:10:00 | succeeded | 0.09 | 1 row |
+| 2026-12-28 06:00:00 | succeeded | 0.09 | 1 row |
 
 
 ## 60 · lalamove-stale-order-monitor
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-27 06:16:00 | succeeded | 0.03 | 1 row |
-| 2026-12-27 06:06:00 | succeeded | 0.22 | 1 row |
-| 2026-12-27 05:56:00 | succeeded | 0.03 | 1 row |
+| 2026-12-28 06:26:00 | succeeded | 0.02 | 1 row |
+| 2026-12-28 06:16:00 | succeeded | 0.05 | 1 row |
+| 2026-12-28 06:06:00 | succeeded | 0.23 | 1 row |
 
 
 ## 66 · cleanup_observability_logs_daily
@@ -200,18 +200,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-27 06:20:00 | succeeded | 0.04 | 1 row |
-| 2026-12-27 06:15:00 | succeeded | 0.02 | 1 row |
-| 2026-12-27 06:10:00 | succeeded | 0.03 | 1 row |
+| 2026-12-28 06:25:00 | succeeded | 0.03 | 1 row |
+| 2026-12-28 06:20:00 | succeeded | 0.02 | 1 row |
+| 2026-12-28 06:15:00 | succeeded | 0.03 | 1 row |
 
 
 ## 77 · limpar_desafios_de_passkey_vencidos
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-28 03:40:00 | succeeded | 0.05 | 1 row |
 | 2026-12-27 03:40:00 | succeeded | 0.07 | 1 row |
 | 2026-12-26 03:40:00 | succeeded | 0.05 | 1 row |
-| 2026-12-25 03:40:00 | succeeded | 0.06 | 1 row |
 
 
 ## 81 · ui-navigation-retencao

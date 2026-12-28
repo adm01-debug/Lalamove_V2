@@ -136,6 +136,7 @@
 | public.lalamove_stop_proofs | lalamove_stop_proofs_order_id_fkey | order_id | CASCADE |
 | public.lalamove_stops | lalamove_stops_order_id_fkey | order_id | CASCADE |
 | public.order_geo_events | order_geo_events_order_id_fkey | order_id | CASCADE |
+| public.pedido_telefones_digitados | pedido_telefones_digitados_order_id_fkey | order_id | RESTRICT |
 | public.tracking_events | tracking_events_order_id_fkey | order_id | CASCADE |
 | public.tracking_events_default | tracking_events_order_id_fkey | order_id | CASCADE |
 | public.tracking_events_y2026m06 | tracking_events_order_id_fkey | order_id | CASCADE |
@@ -238,6 +239,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| guardar_telefones_do_pedido | AFTER | INSERT OR UPDATE | ROW | enabled | public.guardar_telefones_do_pedido |
 | trg_close_tracking_on_order_end | AFTER | INSERT OR UPDATE | ROW | enabled | public.trg_close_tracking_on_order_end |
 | trg_guard_order_status_transition | BEFORE | UPDATE | ROW | enabled | public.guard_lalamove_order_status_transition |
 | trg_prazo_do_pedido_bi | BEFORE | INSERT | ROW | enabled | public.prazo_do_pedido_antes_de_gravar |
@@ -249,5 +251,79 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, REFERENCES, TRIGGER, TRUNCATE, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| actual_delivery | authenticated | SELECT |
+| approach_eta_min | authenticated | SELECT |
+| approach_radius_m | authenticated | SELECT |
+| auto_notify_supplier | authenticated | SELECT |
+| cancellation_notes | authenticated | SELECT |
+| cancellation_reason | authenticated | SELECT |
+| cancelled_at | authenticated | SELECT |
+| cancelled_by | authenticated | SELECT |
+| cost_center | authenticated | SELECT |
+| created_at | authenticated | SELECT |
+| currency | authenticated | SELECT |
+| custom_rating | authenticated | SELECT |
+| customer_name | authenticated | SELECT |
+| delay_minutes | authenticated | SELECT |
+| delivery_address | authenticated | SELECT |
+| delivery_address_components | authenticated | SELECT |
+| delivery_latitude | authenticated | SELECT |
+| delivery_longitude | authenticated | SELECT |
+| delivery_place_id | authenticated | SELECT |
+| department | authenticated | SELECT |
+| distance_meters | authenticated | SELECT |
+| driver_id | authenticated | SELECT |
+| driver_lalamove_id | authenticated | SELECT |
+| driver_name | authenticated | SELECT |
+| driver_plate | authenticated | SELECT |
+| duration_minutes | authenticated | SELECT |
+| estimated_delivery | authenticated | SELECT |
+| geocode_match_confidence | authenticated | SELECT |
+| geocode_precision | authenticated | SELECT |
+| geocode_provider | authenticated | SELECT |
+| id | authenticated | SELECT |
+| internal_notes | authenticated | SELECT |
+| internal_order_id | authenticated | SELECT |
+| internal_status | authenticated | SELECT |
+| is_urgent | authenticated | SELECT |
+| lalamove_id | authenticated | SELECT |
+| lalamove_status | authenticated | SELECT |
+| metadata | authenticated | SELECT |
+| notify_delivery_contact | authenticated | SELECT |
+| outcome | authenticated | SELECT |
+| pickup_address | authenticated | SELECT |
+| pickup_address_components | authenticated | SELECT |
+| pickup_contact_name | authenticated | SELECT |
+| pickup_latitude | authenticated | SELECT |
+| pickup_longitude | authenticated | SELECT |
+| pickup_place_id | authenticated | SELECT |
+| pod_received | authenticated | SELECT |
+| priority_fee | authenticated | SELECT |
+| priority_fee_currency | authenticated | SELECT |
+| priority_fee_updated_at | authenticated | SELECT |
+| quotation_expires_at | authenticated | SELECT |
+| quotation_id | authenticated | SELECT |
+| requires_address_review | authenticated | SELECT |
+| requires_pod | authenticated | SELECT |
+| route_deviation_threshold_minutes | authenticated | SELECT |
+| scheduled_at | authenticated | SELECT |
+| service_type | authenticated | SELECT |
+| share_link | authenticated | SELECT |
+| source | authenticated | SELECT |
+| spa_category_id | authenticated | SELECT |
+| spa_id | authenticated | SELECT |
+| stalled_threshold_minutes | authenticated | SELECT |
+| status | authenticated | SELECT |
+| supplier_contact | authenticated | SELECT |
+| tags | authenticated | SELECT |
+| total_cost | authenticated | SELECT |
+| updated_at | authenticated | SELECT |
+| vehicle_type | authenticated | SELECT |

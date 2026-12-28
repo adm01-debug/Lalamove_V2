@@ -318,6 +318,10 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261224230000 | [](migrations/20261224230000.sql) | 0 |
 | 20261226093000 | [policies_mortas_e_leitura_com_mfa](migrations/20261226093000_policies_mortas_e_leitura_com_mfa.sql) | 10 |
 | 20261226153100 | [alert_configurations_mensageria_operacional](migrations/20261226153100_alert_configurations_mensageria_operacional.sql) | 0 |
+| 20261226161601 | [role_permissions_escrita_exige_aal2](migrations/20261226161601_role_permissions_escrita_exige_aal2.sql) | 0 |
+| 20261226161602 | [fecha_rls_system_logs](migrations/20261226161602_fecha_rls_system_logs.sql) | 0 |
+| 20261226161603 | [transicao_status_pedido_atomica](migrations/20261226161603_transicao_status_pedido_atomica.sql) | 4 |
+| 20261226161604 | [agregados_de_entrega_no_banco](migrations/20261226161604_agregados_de_entrega_no_banco.sql) | 0 |
 | 20261226203000 | [barramento_kit_eventos_0230](migrations/20261226203000_barramento_kit_eventos_0230.sql) | 0 |
 | 20261226210000 | [pausa_rotinas_de_expurgo](migrations/20261226210000_pausa_rotinas_de_expurgo.sql) | 3 |
 | 20261227100000 | [realtime_notification_messages](migrations/20261227100000_realtime_notification_messages.sql) | 0 |
@@ -373,3 +377,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20270110004000 | [cron_observabilidade_e_rollup](migrations/20270110004000_cron_observabilidade_e_rollup.sql) | 0 |
 | 20270110005000 | [driver_stats_cache_versao_correta](migrations/20270110005000_driver_stats_cache_versao_correta.sql) | 0 |
 | 20270110006000 | [remove_mvs_mortas_do_replay](migrations/20270110006000_remove_mvs_mortas_do_replay.sql) | 0 |
+| 20270110007000 | [pii_telefone_restrito_796](migrations/20270110007000_pii_telefone_restrito_796.sql) | 0 |
+| 20270110008000 | [permissoes_visoes_de_operador](migrations/20270110008000_permissoes_visoes_de_operador.sql) | 0 |
+| 20270110009000 | [visoes_de_paradas_e_mensagens](migrations/20270110009000_visoes_de_paradas_e_mensagens.sql) | 0 |
+| 20270110009500 | [telefone_digitado_fica_no_pedido](migrations/20270110009500_telefone_digitado_fica_no_pedido.sql) | 0 |

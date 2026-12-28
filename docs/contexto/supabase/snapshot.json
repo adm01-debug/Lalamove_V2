@@ -9627,6 +9627,266 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "order_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "stop_index",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "stop_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "address",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "latitude",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "numeric(10,8)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "longitude",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "numeric(11,8)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_name",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contact_phone",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "remarks",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arrived_at",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "completed_at",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pod_status",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pod_image_url",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pod_delivered_at",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "place_id",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "address_components",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "geocode_precision",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "geocode_match_confidence",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "lalamove_stops_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -11633,6 +11893,422 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "alert_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "order_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "driver_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "stop_id",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "event",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "role",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "direction",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "channel",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "provider",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "recipient_phone",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "client_message_id",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "provider_message_id",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "template_key",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "template_version",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "body_preview",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "error_code",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "attempt",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fallback_of",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cost_cents",
+        "nullable": true,
+        "position": 21,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "segments",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "provider_sequence",
+        "nullable": true,
+        "position": 23,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "occurred_at",
+        "nullable": true,
+        "position": 24,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sent_at",
+        "nullable": true,
+        "position": 25,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "delivered_at",
+        "nullable": true,
+        "position": 26,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "read_at",
+        "nullable": true,
+        "position": 27,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "failed_at",
+        "nullable": true,
+        "position": 28,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "expires_at",
+        "nullable": true,
+        "position": 29,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "metadata",
+        "nullable": true,
+        "position": 30,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": true,
+        "position": 31,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": true,
+        "position": 32,
+        "schema": "public",
+        "table": "notification_messages_operator_view",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "phone",
         "nullable": false,
         "position": 1,
@@ -12432,6 +13108,32 @@
         "schema": "public",
         "table": "orders_operator_view",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "driver_phone",
+        "nullable": true,
+        "position": 36,
+        "schema": "public",
+        "table": "orders_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pickup_contact_phone",
+        "nullable": true,
+        "position": 37,
+        "schema": "public",
+        "table": "orders_operator_view",
+        "type": "text"
       },
       {
         "comment": null,
@@ -13328,6 +14030,123 @@
         "position": 7,
         "schema": "public",
         "table": "password_reset_tokens",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": "a",
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "pedido_telefones_digitados",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "order_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "pedido_telefones_digitados",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "papel",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "pedido_telefones_digitados",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "stop_index",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "pedido_telefones_digitados",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "pedido_telefones_digitados",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "telefone",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "pedido_telefones_digitados",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'digitado'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "pedido_telefones_digitados",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "informado_por",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "pedido_telefones_digitados",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "informado_em",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "pedido_telefones_digitados",
         "type": "timestamp with time zone"
       },
       {
@@ -21886,6 +22705,111 @@
       },
       {
         "columns": [
+          "papel",
+          "stop_index"
+        ],
+        "deferrable": false,
+        "definition": "CHECK ((papel = 'parada'::text) = (stop_index IS NOT NULL))",
+        "name": "pedido_telefones_digitados_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedido_telefones_digitados",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "order_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (order_id) REFERENCES lalamove_orders(id) ON DELETE RESTRICT",
+        "name": "pedido_telefones_digitados_order_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "lalamove_orders",
+        "schema": "public",
+        "table": "pedido_telefones_digitados",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (origem = 'digitado'::text)",
+        "name": "pedido_telefones_digitados_origem_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedido_telefones_digitados",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "papel"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (papel = ANY (ARRAY['coleta'::text, 'entrega'::text, 'parada'::text]))",
+        "name": "pedido_telefones_digitados_papel_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedido_telefones_digitados",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "pedido_telefones_digitados_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedido_telefones_digitados",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "telefone"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (btrim(telefone) <> ''::text)",
+        "name": "pedido_telefones_digitados_telefone_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedido_telefones_digitados",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "name"
         ],
         "deferrable": false,
@@ -24520,6 +25444,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_order_id uuid, p_status_esperado text, p_novo_status text, p_lalamove_status text, p_change_reason text, p_metadata jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Grava status do pedido e historico na mesma transacao; false = pedido ja nao estava no status esperado.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "83ab18aad053201c",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "aplicar_transicao_status_pedido",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_approval_id uuid, p_notes text",
         "callers": {
           "code": [],
@@ -24746,7 +25705,7 @@
             },
             {
               "file": "supabase/functions/login-guard/index.ts",
-              "hits": 1
+              "hits": 2
             },
             {
               "file": "supabase/migrations/20261126220000_revoke_anon_funcoes_definer.sql",
@@ -24793,7 +25752,7 @@
             },
             {
               "file": "supabase/functions/login-guard/index.ts",
-              "hits": 1
+              "hits": 2
             },
             {
               "file": "supabase/migrations/20261126220000_revoke_anon_funcoes_definer.sql",
@@ -25404,6 +26363,10 @@
               "hits": 7
             },
             {
+              "file": "supabase/migrations/20261226161601_role_permissions_escrita_exige_aal2.sql",
+              "hits": 4
+            },
+            {
               "file": "supabase/migrations/20270104000200_recupera_rpcs_aplicadas_sem_migration.sql",
               "hits": 3
             },
@@ -25418,9 +26381,13 @@
             {
               "file": "supabase/migrations/20270110003000_mfa_em_permissions_e_mensageria.sql",
               "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.admin_assign_user_role",
@@ -26510,11 +27477,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db/replay-excecoes/20261122111505_revoke_anon_geo_rpcs_v2_ledger_parity.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261122130100_geo_foundation.sql",
               "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -27061,6 +28032,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useDeliveryMetrics.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Entregas por motorista sobre todo o historico, agregadas no banco (SECURITY INVOKER).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "85948c35d2959d01",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "get_entregas_por_motorista",
+        "owner": "postgres",
+        "returns": "json",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_window interval",
         "callers": {
           "code": [
@@ -27092,6 +28098,76 @@
         "returns": "TABLE(status_code integer, timed_out boolean, total bigint, first_seen timestamp with time zone, last_seen timestamp with time zone, last_error_sample text)",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_from timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useDeliveryHeatmapData.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Pontos e regioes do Mapa de Calor agrupados no banco (SECURITY INVOKER).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "d9b2eb72e0fa5008",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "get_mapa_de_calor_de_entregas",
+        "owner": "postgres",
+        "returns": "json",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_from timestamp with time zone, p_hoje timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useDeliveryMetrics.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Cartoes e graficos de Metricas de Entregas agregados no banco (SECURITY INVOKER).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "4cde1591f7ed4ca4",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "get_metricas_de_entrega",
+        "owner": "postgres",
+        "returns": "json",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "stable"
       },
@@ -27403,6 +28479,81 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_order_id uuid, p_papel text, p_stop_index integer, p_nome text, p_telefone text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.guardar_telefones_do_pedido"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "6d7c09f1643eca19",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "guardar_telefone_digitado",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.lalamove_orders.guardar_telefones_do_pedido",
+            "public.lalamove_stops.guardar_telefones_do_pedido"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "4009275d5f4099fa",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "guardar_telefones_do_pedido",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_user_id uuid, _permission_name text",
         "callers": {
           "code": [
@@ -27562,7 +28713,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 91,
+          "code_total_files": 94,
           "cron": [],
           "db": [
             "public.acknowledge_alert",
@@ -27600,6 +28751,8 @@
           "triggers": [],
           "views": [
             "public.drivers_safe_view",
+            "public.lalamove_stops_operator_view",
+            "public.notification_messages_operator_view",
             "public.orders_operator_view",
             "public.orders_safe_view"
           ]
@@ -28161,6 +29314,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db/replay-excecoes/20261217190001_agenda_limpeza_desafio_passkey.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261217190001_agenda_limpeza_desafio_passkey.sql",
               "hits": 3
             },
@@ -28173,7 +29330,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [
             "77:limpar_desafios_de_passkey_vencidos"
           ],
@@ -28475,7 +29632,7 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/functions/job-worker/index.ts",
+              "file": "supabase/functions/job-worker/finalizacao.ts",
               "hits": 1
             },
             {
@@ -28514,8 +29671,8 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/functions/job-worker/index.ts",
-              "hits": 2
+              "file": "supabase/functions/job-worker/finalizacao.ts",
+              "hits": 1
             },
             {
               "file": "supabase/migrations/20251226000003_create_job_queue.sql",
@@ -28620,6 +29777,39 @@
         "security_definer": false,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_texto text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": [
+            "public.lalamove_stops_operator_view",
+            "public.notification_messages_operator_view"
+          ]
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "55e7864632fa5a05",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "mascarar_telefones",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "sql text, max_rows integer",
@@ -29377,6 +30567,44 @@
         "returns": "boolean",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.pedido_telefones_digitados.so_acrescenta",
+            "public.pedido_telefones_digitados.so_acrescenta_truncate"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "8bd3b907d2dcb0bf",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "pedido_telefones_digitados_so_acrescenta",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -30809,7 +32037,729 @@
       }
     ],
     "grants": {
-      "columns": [],
+      "columns": [
+        {
+          "column": "avg_delay_minutes",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "blacklist_reason",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "blacklisted",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "cancelled_deliveries",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "completed_deliveries",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "created_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "external_rating",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "external_success_rate",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "external_total_deliveries",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "failed_deliveries",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "failure_rate",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "first_seen_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "lalamove_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "last_active_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "last_delivery_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "last_evaluated_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "last_reply_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "name",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "notes",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "photo_url",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "preferred_channel",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "rating",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "risk_level",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "risk_reasons",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "risk_score",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "status",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "success_rate",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "total_deliveries",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "updated_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "vehicle_plate",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "vehicle_type",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "whatsapp_checked_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "whatsapp_status",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "whitelisted",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "drivers"
+        },
+        {
+          "column": "actual_delivery",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "approach_eta_min",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "approach_radius_m",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "auto_notify_supplier",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "cancellation_notes",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "cancellation_reason",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "cancelled_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "cancelled_by",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "cost_center",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "created_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "currency",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "custom_rating",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "customer_name",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "delay_minutes",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "delivery_address",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "delivery_address_components",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "delivery_latitude",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "delivery_longitude",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "delivery_place_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "department",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "distance_meters",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "driver_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "driver_lalamove_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "driver_name",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "driver_plate",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "duration_minutes",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "estimated_delivery",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "geocode_match_confidence",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "geocode_precision",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "geocode_provider",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "internal_notes",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "internal_order_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "internal_status",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "is_urgent",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "lalamove_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "lalamove_status",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "metadata",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "notify_delivery_contact",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "outcome",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "pickup_address",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "pickup_address_components",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "pickup_contact_name",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "pickup_latitude",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "pickup_longitude",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "pickup_place_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "pod_received",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "priority_fee",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "priority_fee_currency",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "priority_fee_updated_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "quotation_expires_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "quotation_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "requires_address_review",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "requires_pod",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "route_deviation_threshold_minutes",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "scheduled_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "service_type",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "share_link",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "source",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "spa_category_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "spa_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "stalled_threshold_minutes",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "status",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "supplier_contact",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "tags",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "total_cost",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "updated_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        },
+        {
+          "column": "vehicle_type",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_orders"
+        }
+      ],
       "default_privileges": [
         {
           "acl": [
@@ -31124,6 +33074,18 @@
           "grantee": "authenticated",
           "privileges": "USAGE, SELECT, UPDATE",
           "schema": "public",
+          "sequence": "pedido_telefones_digitados_id_seq"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "pedido_telefones_digitados_id_seq"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
           "sequence": "ui_navigation_events_id_seq"
         },
         {
@@ -31382,7 +33344,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, REFERENCES, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "drivers"
         },
@@ -31394,7 +33356,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "drivers_safe_view"
         },
@@ -31724,7 +33686,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, REFERENCES, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "lalamove_orders"
         },
@@ -31805,6 +33767,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "lalamove_stops"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_stops_operator_view"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops_operator_view"
         },
         {
           "grantee": "service_role",
@@ -31964,6 +33938,18 @@
         },
         {
           "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "notification_messages_operator_view"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "notification_messages_operator_view"
+        },
+        {
+          "grantee": "authenticated",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "notification_optouts"
@@ -32057,6 +34043,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "password_reset_tokens"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "pedido_telefones_digitados"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "pedido_telefones_digitados"
         },
         {
           "grantee": "authenticated",
@@ -36293,6 +38291,37 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX pedido_telefones_digitados_pkey ON public.pedido_telefones_digitados USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "pedido_telefones_digitados_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "pedido_telefones_digitados"
+      },
+      {
+        "columns": [
+          "order_id",
+          "papel",
+          "stop_index",
+          "id"
+        ],
+        "definition": "CREATE INDEX pedido_telefones_digitados_por_pedido ON public.pedido_telefones_digitados USING btree (order_id, papel, stop_index, id DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "pedido_telefones_digitados_por_pedido",
+        "predicate": null,
+        "schema": "public",
+        "table": "pedido_telefones_digitados"
+      },
+      {
+        "columns": [
           "name"
         ],
         "definition": "CREATE UNIQUE INDEX permissions_name_key ON public.permissions USING btree (name)",
@@ -37784,6 +39813,30 @@
       }
     ],
     "lints": [
+      {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.drivers_safe_view",
+        "severity": "ALTA"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.lalamove_stops_operator_view",
+        "severity": "ALTA"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.notification_messages_operator_view",
+        "severity": "ALTA"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.orders_operator_view",
+        "severity": "ALTA"
+      },
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
@@ -39524,6 +41577,27 @@
         "version": "20261226153100"
       },
       {
+        "name": "role_permissions_escrita_exige_aal2",
+        "statements": null,
+        "version": "20261226161601"
+      },
+      {
+        "name": "fecha_rls_system_logs",
+        "statements": null,
+        "version": "20261226161602"
+      },
+      {
+        "name": "transicao_status_pedido_atomica",
+        "statements": 4,
+        "statements_sha": "64101359df7f5a36",
+        "version": "20261226161603"
+      },
+      {
+        "name": "agregados_de_entrega_no_banco",
+        "statements": null,
+        "version": "20261226161604"
+      },
+      {
         "name": "barramento_kit_eventos_0230",
         "statements": null,
         "version": "20261226203000"
@@ -39810,6 +41884,26 @@
         "name": "remove_mvs_mortas_do_replay",
         "statements": null,
         "version": "20270110006000"
+      },
+      {
+        "name": "pii_telefone_restrito_796",
+        "statements": null,
+        "version": "20270110007000"
+      },
+      {
+        "name": "permissoes_visoes_de_operador",
+        "statements": null,
+        "version": "20270110008000"
+      },
+      {
+        "name": "visoes_de_paradas_e_mensagens",
+        "statements": null,
+        "version": "20270110009000"
+      },
+      {
+        "name": "telefone_digitado_fica_no_pedido",
+        "statements": null,
+        "version": "20270110009500"
       }
     ],
     "policies": [
@@ -41782,6 +43876,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "Telefones digitados: administrador e gerente leem",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "pedido_telefones_digitados",
+        "using": "(( SELECT current_aal2() AS current_aal2) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)))",
+        "with_check": null
+      },
+      {
         "cmd": "DELETE",
         "name": "Admins can delete permissions",
         "permissive": "PERMISSIVE",
@@ -41982,7 +44088,7 @@
         ],
         "schema": "public",
         "table": "role_permissions",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND current_aal2())",
         "with_check": null
       },
       {
@@ -41995,19 +44101,7 @@
         "schema": "public",
         "table": "role_permissions",
         "using": null,
-        "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
-      },
-      {
-        "cmd": "ALL",
-        "name": "Admins can manage role_permissions",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "role_permissions",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": null
+        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND current_aal2())"
       },
       {
         "cmd": "UPDATE",
@@ -42018,8 +44112,8 @@
         ],
         "schema": "public",
         "table": "role_permissions",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": null
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND current_aal2())",
+        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND current_aal2())"
       },
       {
         "cmd": "SELECT",
@@ -42899,6 +44993,15 @@
         "increment": 1,
         "name": "lalamove_uapi_write_queue_id_seq",
         "owned_by": "public.lalamove_uapi_write_queue.id",
+        "schema": "public",
+        "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
+        "name": "pedido_telefones_digitados_id_seq",
+        "owned_by": "public.pedido_telefones_digitados.id",
         "schema": "public",
         "start_value": 1
       },
@@ -44066,6 +46169,21 @@
         "schema": "public"
       },
       {
+        "comment": "Todo telefone digitado em pedido ou parada, na ordem em que foi informado. So acrescenta: ver 20270110009500.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "pedido_telefones_digitados",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Permissoes granulares do sistema por modulo e acao.",
         "from_extension": false,
         "is_partition": false,
@@ -44741,6 +46859,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER guardar_telefones_do_pedido AFTER INSERT OR UPDATE OF customer_phone, pickup_contact_phone ON lalamove_orders FOR EACH ROW EXECUTE FUNCTION guardar_telefones_do_pedido()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.guardar_telefones_do_pedido",
+        "level": "ROW",
+        "name": "guardar_telefones_do_pedido",
+        "schema": "public",
+        "status": "enabled",
+        "table": "lalamove_orders",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_close_tracking_on_order_end AFTER INSERT OR UPDATE OF status ON lalamove_orders FOR EACH ROW EXECUTE FUNCTION trg_close_tracking_on_order_end()",
         "events": "INSERT OR UPDATE",
         "function": "public.trg_close_tracking_on_order_end",
@@ -44816,6 +46945,17 @@
         "status": "enabled",
         "table": "lalamove_stop_proofs",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER guardar_telefones_do_pedido AFTER INSERT OR UPDATE OF contact_phone ON lalamove_stops FOR EACH ROW EXECUTE FUNCTION guardar_telefones_do_pedido()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.guardar_telefones_do_pedido",
+        "level": "ROW",
+        "name": "guardar_telefones_do_pedido",
+        "schema": "public",
+        "status": "enabled",
+        "table": "lalamove_stops",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER update_lalamove_uapi_sessions_updated_at BEFORE UPDATE ON lalamove_uapi_sessions FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
@@ -44947,6 +47087,28 @@
         "schema": "public",
         "status": "enabled",
         "table": "password_reset_tokens",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER so_acrescenta BEFORE DELETE OR UPDATE ON pedido_telefones_digitados FOR EACH ROW EXECUTE FUNCTION pedido_telefones_digitados_so_acrescenta()",
+        "events": "DELETE OR UPDATE",
+        "function": "public.pedido_telefones_digitados_so_acrescenta",
+        "level": "ROW",
+        "name": "so_acrescenta",
+        "schema": "public",
+        "status": "enabled",
+        "table": "pedido_telefones_digitados",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER so_acrescenta_truncate BEFORE TRUNCATE ON pedido_telefones_digitados FOR EACH STATEMENT EXECUTE FUNCTION pedido_telefones_digitados_so_acrescenta()",
+        "events": "TRUNCATE",
+        "function": "public.pedido_telefones_digitados_so_acrescenta",
+        "level": "STATEMENT",
+        "name": "so_acrescenta_truncate",
+        "schema": "public",
+        "status": "enabled",
+        "table": "pedido_telefones_digitados",
         "timing": "BEFORE"
       },
       {
@@ -45348,20 +47510,20 @@
         "security_invoker": false
       },
       {
-        "comment": null,
-        "definition": " SELECT id,\n    name,\n    vehicle_type,\n    status,\n    rating,\n    risk_score,\n    risk_level,\n    total_deliveries,\n    completed_deliveries,\n    failed_deliveries,\n    cancelled_deliveries,\n    success_rate,\n    failure_rate,\n    avg_delay_minutes,\n    lalamove_id,\n    vehicle_plate,\n    photo_url,\n    blacklisted,\n    blacklist_reason,\n    whitelisted,\n    notes,\n    last_active_at,\n    last_delivery_at,\n    last_evaluated_at,\n    first_seen_at,\n    external_rating,\n    external_success_rate,\n    external_total_deliveries,\n    risk_reasons,\n    created_at,\n    updated_at,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN phone\n            ELSE '***RESTRITO***'::text\n        END AS phone\n   FROM drivers;",
+        "comment": "Motoristas para operador/visualizador com telefone mascarado; numero real so para admin/manager (item 796).",
+        "definition": " SELECT id,\n    name,\n    vehicle_type,\n    status,\n    rating,\n    risk_score,\n    risk_level,\n    total_deliveries,\n    completed_deliveries,\n    failed_deliveries,\n    cancelled_deliveries,\n    success_rate,\n    failure_rate,\n    avg_delay_minutes,\n    lalamove_id,\n    vehicle_plate,\n    photo_url,\n    blacklisted,\n    blacklist_reason,\n    whitelisted,\n    notes,\n    last_active_at,\n    last_delivery_at,\n    last_evaluated_at,\n    first_seen_at,\n    external_rating,\n    external_success_rate,\n    external_total_deliveries,\n    risk_reasons,\n    created_at,\n    updated_at,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN phone\n            ELSE '***RESTRITO***'::text\n        END AS phone\n   FROM drivers\n  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);",
         "depends_on": [
           "public.drivers"
         ],
         "kind": "view",
         "name": "drivers_safe_view",
         "options": [
-          "security_invoker=true"
+          "security_invoker=false"
         ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": true
+        "security_invoker": false
       },
       {
         "comment": null,
@@ -45483,20 +47645,52 @@
         "security_invoker": false
       },
       {
-        "comment": null,
-        "definition": " SELECT id,\n    lalamove_id,\n    status,\n    pickup_address,\n    delivery_address,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN customer_phone\n            ELSE '***RESTRITO***'::text\n        END AS customer_phone,\n    customer_name,\n    vehicle_type,\n    total_cost,\n    currency,\n    scheduled_at,\n    estimated_delivery,\n    actual_delivery,\n    driver_id,\n    is_urgent,\n    outcome,\n    delay_minutes,\n    duration_minutes,\n    distance_meters,\n    tags,\n    department,\n    cost_center,\n    internal_status,\n    internal_order_id,\n    share_link,\n    internal_notes,\n    custom_rating,\n    quotation_id,\n    pickup_latitude,\n    pickup_longitude,\n    delivery_latitude,\n    delivery_longitude,\n    metadata,\n    created_at,\n    updated_at\n   FROM lalamove_orders;",
+        "comment": "Paradas do pedido para as telas; telefone inteiro so para administrador e gerente.",
+        "definition": " SELECT id,\n    order_id,\n    stop_index,\n    stop_id,\n    address,\n    latitude,\n    longitude,\n    contact_name,\n        CASE\n            WHEN contact_phone IS NULL THEN NULL::text\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN contact_phone\n            ELSE '***RESTRITO***'::text\n        END AS contact_phone,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN remarks\n            ELSE mascarar_telefones(remarks)\n        END AS remarks,\n    arrived_at,\n    completed_at,\n    created_at,\n    pod_status,\n    pod_image_url,\n    pod_delivered_at,\n    place_id,\n    address_components,\n    geocode_precision,\n    geocode_match_confidence\n   FROM lalamove_stops s\n  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role);",
+        "depends_on": [
+          "public.lalamove_stops"
+        ],
+        "kind": "view",
+        "name": "lalamove_stops_operator_view",
+        "options": [
+          "security_invoker=false"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": false
+      },
+      {
+        "comment": "Livro de mensagens para as telas; telefone inteiro so para administrador e gerente.",
+        "definition": " SELECT id,\n    alert_id,\n    order_id,\n    driver_id,\n    stop_id,\n    event,\n    role,\n    direction,\n    channel,\n    provider,\n        CASE\n            WHEN recipient_phone IS NULL THEN NULL::text\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN recipient_phone\n            ELSE '***RESTRITO***'::text\n        END AS recipient_phone,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN client_message_id\n            ELSE NULL::text\n        END AS client_message_id,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN provider_message_id\n            ELSE NULL::text\n        END AS provider_message_id,\n    template_key,\n    template_version,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN body_preview\n            ELSE mascarar_telefones(body_preview)\n        END AS body_preview,\n    status,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN error_code\n            ELSE mascarar_telefones(error_code)\n        END AS error_code,\n    attempt,\n    fallback_of,\n    cost_cents,\n    segments,\n    provider_sequence,\n    occurred_at,\n    sent_at,\n    delivered_at,\n    read_at,\n    failed_at,\n    expires_at,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN metadata\n            ELSE ( SELECT COALESCE(jsonb_object_agg(e.chave,\n                    CASE\n                        WHEN e.chave <> 'operator_id'::text AND jsonb_typeof(e.valor) = 'string'::text THEN to_jsonb(mascarar_telefones(e.valor #>> '{}'::text[]))\n                        ELSE e.valor\n                    END), '{}'::jsonb) AS \"coalesce\"\n               FROM jsonb_each(\n                    CASE\n                        WHEN jsonb_typeof(m.metadata) = 'object'::text THEN m.metadata\n                        ELSE NULL::jsonb\n                    END) e(chave, valor)\n              WHERE e.chave = ANY (ARRAY['source'::text, 'reason'::text, 'operator_id'::text, 'state'::text, 'instance'::text]))\n        END AS metadata,\n    created_at,\n    updated_at\n   FROM notification_messages m\n  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role);",
+        "depends_on": [
+          "public.notification_messages"
+        ],
+        "kind": "view",
+        "name": "notification_messages_operator_view",
+        "options": [
+          "security_invoker=false"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": false
+      },
+      {
+        "comment": "Pedidos para operador/visualizador com telefones mascarados; numero real so para admin/manager (item 796).",
+        "definition": " SELECT id,\n    lalamove_id,\n    status,\n    pickup_address,\n    delivery_address,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN customer_phone\n            ELSE '***RESTRITO***'::text\n        END AS customer_phone,\n    customer_name,\n    vehicle_type,\n    total_cost,\n    currency,\n    scheduled_at,\n    estimated_delivery,\n    actual_delivery,\n    driver_id,\n    is_urgent,\n    outcome,\n    delay_minutes,\n    duration_minutes,\n    distance_meters,\n    tags,\n    department,\n    cost_center,\n    internal_status,\n    internal_order_id,\n    share_link,\n    internal_notes,\n    custom_rating,\n    quotation_id,\n    pickup_latitude,\n    pickup_longitude,\n    delivery_latitude,\n    delivery_longitude,\n    metadata,\n    created_at,\n    updated_at,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN driver_phone\n            ELSE '***RESTRITO***'::text\n        END AS driver_phone,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN pickup_contact_phone\n            ELSE '***RESTRITO***'::text\n        END AS pickup_contact_phone\n   FROM lalamove_orders\n  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);",
         "depends_on": [
           "public.lalamove_orders"
         ],
         "kind": "view",
         "name": "orders_operator_view",
         "options": [
-          "security_invoker=true"
+          "security_invoker=false"
         ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": true
+        "security_invoker": false
       },
       {
         "comment": null,

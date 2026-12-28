@@ -12,6 +12,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
+| usada por views | public.lalamove_stops_operator_view |
 
 
 ## Colunas
@@ -125,7 +126,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| guardar_telefones_do_pedido | AFTER | INSERT OR UPDATE | ROW | enabled | public.guardar_telefones_do_pedido |
 
 
 ## Grants

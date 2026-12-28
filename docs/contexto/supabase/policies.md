@@ -169,6 +169,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.password_reset_tokens | Authenticated can insert own reset tokens | INSERT | PERMISSIVE | authenticated |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.password_reset_tokens | Users can select own reset tokens | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.password_reset_tokens | Users can view own reset tokens | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
+| public.pedido_telefones_digitados | Telefones digitados: administrador e gerente leem | SELECT | PERMISSIVE | authenticated | `(( SELECT current_aal2() AS current_aal2) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)))` |  |
 | public.permissions | Admins can delete permissions | DELETE | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND current_aal2())` |  |
 | public.permissions | Admins can insert permissions | INSERT | PERMISSIVE | authenticated |  | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND current_aal2())` |
 | public.permissions | Admins can update permissions | UPDATE | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND current_aal2())` | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND current_aal2())` |
@@ -185,10 +186,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.risk_rules | Managers can insert risk rules | INSERT | PERMISSIVE | authenticated |  | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |
 | public.risk_rules | Managers can update risk rules | UPDATE | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |  |
 | public.risk_rules | Viewers can view risk rules | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'viewer'::app_role)` |  |
-| public.role_permissions | Admins can delete role permissions | DELETE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.role_permissions | Admins can insert role permissions | INSERT | PERMISSIVE | authenticated |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| public.role_permissions | Admins can manage role_permissions | ALL | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.role_permissions | Admins can update role permissions | UPDATE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.role_permissions | Admins can delete role permissions | DELETE | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND current_aal2())` |  |
+| public.role_permissions | Admins can insert role permissions | INSERT | PERMISSIVE | authenticated |  | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND current_aal2())` |
+| public.role_permissions | Admins can update role permissions | UPDATE | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND current_aal2())` | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND current_aal2())` |
 | public.role_permissions | Authorized roles can view role_permissions | SELECT | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |  |
 | public.runtime_error_logs | Admins can delete error logs | DELETE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.runtime_error_logs | Admins can update error logs | UPDATE | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |  |

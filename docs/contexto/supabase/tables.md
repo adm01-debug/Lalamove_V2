@@ -79,13 +79,14 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.outbox_entregas](tables/public/outbox_entregas.md) | table | sim | 0 | 8 | não |  |
 | [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 3 | 11 | não | Requisicoes de reset de senha com aprovacao de admin. |
 | [public.password_reset_tokens](tables/public/password_reset_tokens.md) | table | sim | 4 | 7 | não | Tokens de reset de senha com expiracao. |
+| [public.pedido_telefones_digitados](tables/public/pedido_telefones_digitados.md) | table | sim | 1 | 9 | não | Todo telefone digitado em pedido ou parada, na ordem em que foi informado. So acrescenta: ver 20270110009500. |
 | [public.permissions](tables/public/permissions.md) | table | sim | 4 | 6 | não | Permissoes granulares do sistema por modulo e acao. |
 | [public.query_telemetry](tables/public/query_telemetry.md) | table | sim | 3 | 13 | não | Telemetria de consultas (logica/duracao/erro) para auditoria. |
 | [public.rate_limit_logs](tables/public/rate_limit_logs.md) | table | sim | 1 | 11 | não | Log de requisicoes por endpoint para monitoramento de rate limiting. |
 | [public.region_cache](tables/public/region_cache.md) | table | sim | 2 | 4 | não | Cache por regiao para performance de consultas. |
 | [public.report_presets](tables/public/report_presets.md) | table | sim | 1 | 6 | sim | Presets de relatorios salvos pelos usuarios. |
 | [public.risk_rules](tables/public/risk_rules.md) | table | sim | 5 | 8 | não | Regras configuráveis para cálculo de risk score. Campos aceitos pelo avaliador (evaluate-driver/index.ts, evaluateCondition): total_deliveries, completed_deliveries, failed_deliveries, cancelled_deliveries, rating, risk_score, failure_rate, success_rate, completion_rate, avg_delay_minutes, incident_count, days_since_registration, external_rating, external_total_deliveries, external_success_rate. |
-| [public.role_permissions](tables/public/role_permissions.md) | table | sim | 5 | 4 | não | Associacao entre roles e permissoes (RBAC). |
+| [public.role_permissions](tables/public/role_permissions.md) | table | sim | 4 | 4 | não | Associacao entre roles e permissoes (RBAC). |
 | [public.runtime_error_logs](tables/public/runtime_error_logs.md) | table | sim | 4 | 21 | não | Logs de erros em runtime capturados pelo monitoramento. |
 | [public.security_test_logs](tables/public/security_test_logs.md) | table | sim | 1 | 8 | não | Registro de testes de seguranca executados. |
 | [public.tracking_events](tables/public/tracking_events.md) | partitioned | sim | 1 | 10 | não | Eventos de tracking particionados por mes (particionamento). |

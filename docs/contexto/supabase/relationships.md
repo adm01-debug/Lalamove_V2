@@ -51,6 +51,7 @@
 | public.outbox_entregas | destino | public.evento_destinos | nome | NO ACTION | NO ACTION |
 | public.outbox_entregas | evento_id | public.outbox | evento_id | NO ACTION | NO ACTION |
 | public.password_reset_requests | reviewed_by | auth.users | id | SET NULL | NO ACTION |
+| public.pedido_telefones_digitados | order_id | public.lalamove_orders | id | RESTRICT | NO ACTION |
 | public.report_presets | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.role_permissions | permission_id | public.permissions | id | CASCADE | NO ACTION |
 | public.tracking_events | driver_id | public.drivers | id | CASCADE | NO ACTION |
@@ -1025,6 +1026,17 @@ erDiagram
         inet ip_address
         timestamp_with_time_zone created_at
     }
+    public_pedido_telefones_digitados {
+        bigint id PK
+        uuid order_id FK
+        text papel
+        integer stop_index
+        text nome
+        text telefone
+        text origem
+        uuid informado_por
+        timestamp_with_time_zone informado_em
+    }
     public_permissions {
         uuid id PK
         text name
@@ -1278,6 +1290,7 @@ erDiagram
     public_evento_destinos ||--o{ public_outbox_entregas : "outbox_entregas_destino_fkey"
     public_outbox ||--o{ public_outbox_entregas : "outbox_entregas_evento_id_fkey"
     auth_users ||--o{ public_password_reset_requests : "password_reset_requests_reviewed_by_fkey"
+    public_lalamove_orders ||--o{ public_pedido_telefones_digitados : "pedido_telefones_digitados_order_id_fkey"
     auth_users ||--o{ public_report_presets : "report_presets_user_id_fkey"
     public_permissions ||--o{ public_role_permissions : "role_permissions_permission_id_fkey"
     public_drivers ||--o{ public_tracking_events : "tracking_events_driver_id_fkey"

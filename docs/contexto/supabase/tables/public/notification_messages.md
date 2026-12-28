@@ -12,6 +12,7 @@
 | realtime (publication) | sim |
 | replica identity | full |
 | vem de extensão | não |
+| usada por views | public.notification_messages_operator_view |
 
 
 ## Colunas

@@ -265,6 +265,8 @@ Uso e tamanho em `stats.md`.
 | public.password_reset_tokens | idx_password_reset_tokens_lookup | btree | token_hash, expires_at | não | sim | `(used_at IS NULL)` |
 | public.password_reset_tokens | password_reset_tokens_pkey | btree | id | sim | sim |  |
 | public.password_reset_tokens | password_reset_tokens_token_hash_key | btree | token_hash | sim | sim |  |
+| public.pedido_telefones_digitados | pedido_telefones_digitados_pkey | btree | id | sim | sim |  |
+| public.pedido_telefones_digitados | pedido_telefones_digitados_por_pedido | btree | order_id, papel, stop_index, id | não | sim |  |
 | public.permissions | permissions_name_key | btree | name | sim | sim |  |
 | public.permissions | permissions_pkey | btree | id | sim | sim |  |
 | public.query_telemetry | idx_query_telemetry_created_at | btree | created_at | não | sim |  |
