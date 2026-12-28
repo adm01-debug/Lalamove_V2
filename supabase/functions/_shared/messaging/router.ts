@@ -6,6 +6,7 @@
  * testar os casos de borda que custam dinheiro — limite por motorista, silencio
  * noturno, fallback — sem subir edge function.
  */
+import { hash64 } from "./hash64.ts";
 
 export type MessageRole =
   | "driver"
@@ -151,7 +152,8 @@ export function findRoute(
 /**
  * Etapa 89: chave de idempotencia. Dois webhooks do mesmo evento para o mesmo
  * telefone tem que virar uma mensagem so — e o `seq` existe para o caso legitimo
- * de dois avisos do mesmo evento no mesmo pedido (ex.: 2x ETA_DELAY).
+ * de dois avisos do mesmo evento no mesmo pedido (ex.: 2x ETA_DELAY). O telefone
+ * entra so no resumo: o identificador vai para o provedor e para registros.
  */
 export function clientMessageId(
   orderId: string,
@@ -160,9 +162,8 @@ export function clientMessageId(
   phone: string,
   seq: number,
 ): string {
-  return [orderId, event, role, phone.replace(/\D/g, ""), String(seq)].join(
-    "|",
-  );
+  const digest = hash64([orderId, event, role, phone.replace(/\D/g, "")].join("|"));
+  return [orderId, event, role, digest, String(seq)].join("|");
 }
 
 /**
