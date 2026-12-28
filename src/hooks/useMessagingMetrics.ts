@@ -139,7 +139,7 @@ export function useMessagingMetrics(dias = 30) {
 
       const [mensagens, badges] = await Promise.all([
         supabase
-          .from('notification_messages')
+          .from('notification_messages_operator_view')
           .select('direction,status,channel,event,driver_id,sent_at,delivered_at,created_at,fallback_of')
           .gte('created_at', desde)
           .order('created_at', { ascending: false })

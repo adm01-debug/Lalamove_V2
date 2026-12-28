@@ -214,7 +214,7 @@ export function summarizeNotificationStatus(rows: { status: string | null }[]) {
 
 async function fetchNotificationStats() {
   const [ledger, legacy] = await Promise.all([
-    supabase.from('notification_messages').select('channel, status').limit(5000),
+    supabase.from('notification_messages_operator_view').select('channel, status').limit(5000),
     supabase.from('alerts_sent').select('channel, status'),
   ]);
 
