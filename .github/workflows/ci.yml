@@ -563,16 +563,14 @@ jobs:
         image: postgres:16-alpine@sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585
         env:
           POSTGRES_PASSWORD: x
-        ports:
-          - 5432:5432
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
           --health-timeout 5s
           --health-retries 10
     env:
-      PGHOST: localhost
-      PGPORT: 5432
+      PGHOST: postgres
+      PGPORT: '5432'
       PGUSER: postgres
       PGPASSWORD: x
     steps:
@@ -619,8 +617,6 @@ jobs:
         env:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: geotest
-        ports:
-          - 5432:5432
         options: >-
           --health-cmd pg_isready
           --health-interval 5s
@@ -631,7 +627,7 @@ jobs:
       - name: Rodar os asserts de geometria (haversine, ponto-segmento, polilinha)
         env:
           PGPASSWORD: postgres
-          PGHOST: localhost
+          PGHOST: postgres
           PGPORT: '5432'
           PGUSER: postgres
           PGDATABASE: geotest
@@ -656,8 +652,6 @@ jobs:
         env:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: geotest
-        ports:
-          - 5432:5432
         options: >-
           --health-cmd pg_isready
           --health-interval 5s
@@ -668,7 +662,7 @@ jobs:
       - name: Rodar os cenarios do trigger geo_evaluate_tracking
         env:
           PGPASSWORD: postgres
-          PGHOST: localhost
+          PGHOST: postgres
           PGPORT: '5432'
           PGUSER: postgres
           PGDATABASE: geotest
