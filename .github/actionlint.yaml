@@ -1,0 +1,7 @@
+# Etiquetas dos runners deste projeto. `executor-local` e `executor-segredo` sao as etiquetas do
+# executor-github do computador do dono (projetos/_ferramentas/executor-github), que se registra sozinho
+# e so pega trabalho marcado com elas. Sem esta lista o actionlint acusa a etiqueta como desconhecida.
+self-hosted-runner:
+  labels:
+    - executor-local
+    - executor-segredo
