@@ -78,6 +78,14 @@ test("soma gzip dos chunks iniciais e compara com o budget", () => {
   assert.match(failures[2], /total-assets: .* > budget 20 KB/u);
 });
 
+test("teto arredondado a 1 casa nao reprova a medicao que o gerou", () => {
+  // O teto gravado por budgetFromMeasurement e ceil(a 1 casa). Comparar a medicao crua
+  // com ele reprovava o build com "453.8 KB > budget 453.8 KB" quando sobrava fracao.
+  const budgets = { "initial-js": { maxKB: 453.8 }, "initial-css": { maxKB: 21.7 } };
+  assert.deepEqual(evaluate({ jsKB: 453.84, cssKB: 21.74, largestChunkKB: 0, totalAssetsKB: 0, chunks: [] }, budgets), []);
+  assert.equal(evaluate({ jsKB: 454.9, cssKB: 21.7, largestChunkKB: 0, totalAssetsKB: 0, chunks: [] }, budgets).length, 1);
+});
+
 test("teto por chunk nomeado reprova acima do limite e falha se o chunk sumir", () => {
   const dir = fixture(4);
   const result = measure(dir, html);

@@ -171,7 +171,13 @@ export function useDriversPageController() {
     );
   }, [selectedDrivers]);
 
-  const driverSearchKeys = useMemo(() => ['name', 'phone', 'vehiclePlate'], []);
+  // Telefone so entra na busca quando o termo tem numero: quem ve o telefone mascarado
+  // acharia todos os motoristas ao procurar um pedaco do texto da mascara.
+  const buscaTemNumero = /\d/.test(debouncedSearchQuery);
+  const driverSearchKeys = useMemo(
+    () => (buscaTemNumero ? ['name', 'phone', 'vehiclePlate'] : ['name', 'vehiclePlate']),
+    [buscaTemNumero],
+  );
   const driverSearchResults = useFuseSearchWithMatches(
     drivers || [],
     driverSearchKeys,

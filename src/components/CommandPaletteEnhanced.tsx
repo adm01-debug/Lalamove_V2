@@ -43,13 +43,13 @@ const getCategoryLabel = (category: string) => {
 
 export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function CommandPaletteEnhanced(_props, _ref) {
   const {
-    open, setOpen, query, setQuery, isSearching, searchResults, recentSearches, setRecentSearches,
+    open, handleOpenChange, query, setQuery, isSearching, searchResults, recentSearches, setRecentSearches,
     favorites, setFavorites, navigateTo, handleSelectResult, quickActions, groupedNavigation,
     favoriteItems, location, user,
   } = useCommandPaletteSearch();
 
   // UX-028: com a paleta aberta, o Voltar fecha a paleta antes de navegar.
-  useOverlayRegistrado(open, () => setOpen(false));
+  useOverlayRegistrado(open, () => handleOpenChange(false));
 
 
   const handleRecentSearchClick = useCallback((q: string) => setQuery(q), [setQuery]);
@@ -74,7 +74,7 @@ export const CommandPaletteEnhanced = forwardRef<HTMLDivElement>(function Comman
   if (!user) return null;
 
   return (
-    <CommandDialog open={open} onOpenChange={setOpen}>
+    <CommandDialog open={open} onOpenChange={handleOpenChange}>
       <div className="flex items-center border-b px-3 py-2 bg-muted/30">
         <Command aria-hidden="true" className="h-4 w-4 mr-2 text-muted-foreground" />
         <span className="text-xs text-muted-foreground">Command Palette</span>
