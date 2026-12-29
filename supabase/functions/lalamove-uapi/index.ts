@@ -14,6 +14,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
+import { ocultarTelefones, papeisDaAcao } from "./acesso.ts";
 import { enfileirarEscrita, resolverEscrita, vaiParaFila } from "./escritaUapi.ts";
 import { statusPodeAvancar, UAPI_STATUS_PARA_LOCAL } from "./import-status.ts";
 import {
@@ -837,6 +838,13 @@ serve(async (req) => {
     );
     if (!contract.ok) return errorResponse(contract, corsFor(req));
 
+    // Toda acao exige uma pessoa com papel; a que nao esta na tabela e recusada. Vem antes de renovar o
+    // token da sessao e de falar com a Lalamove.
+    const papeis = papeisDaAcao(action);
+    if (!papeis) return erro(req, 'Invalid action', 400);
+    const acesso = await requireRole(req, papeis, corsFor(req));
+    if (acesso.error) return acesso.error;
+
     // deno-lint-ignore no-explicit-any
     const body: any = (({ action: _a, ...rest }: Record<string, unknown>) => rest)(
       contract.data as Record<string, unknown>,
@@ -1279,8 +1287,11 @@ serve(async (req) => {
       } as { ret: number; data?: unknown; msg?: string };
     }
 
+    // Abaixo de gerente a resposta sai sem telefone, como nas telas.
+    const semTelefone = papeis.includes('operator') &&
+      (await requireRole(req, ['admin', 'manager'], corsFor(req))).error !== null;
     return jsonResponse({
-      ...result,
+      ...(semTelefone ? ocultarTelefones(result) as typeof result : result),
       _meta: {
         tokenRefreshed: wasRefreshed,
         servedFromSnapshot: snapshotCollectedAt !== null,
