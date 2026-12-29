@@ -569,7 +569,7 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     env:
-      PGHOST: postgres
+      PGHOST: localhost
       PGPORT: '5432'
       PGUSER: postgres
       PGPASSWORD: x
@@ -627,7 +627,7 @@ jobs:
       - name: Rodar os asserts de geometria (haversine, ponto-segmento, polilinha)
         env:
           PGPASSWORD: postgres
-          PGHOST: postgres
+          PGHOST: localhost
           PGPORT: '5432'
           PGUSER: postgres
           PGDATABASE: geotest
@@ -662,7 +662,7 @@ jobs:
       - name: Rodar os cenarios do trigger geo_evaluate_tracking
         env:
           PGPASSWORD: postgres
-          PGHOST: postgres
+          PGHOST: localhost
           PGPORT: '5432'
           PGUSER: postgres
           PGDATABASE: geotest
