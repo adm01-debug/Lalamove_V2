@@ -26,6 +26,18 @@
 /** Tipos que este sistema publica hoje. `evento_destinos.tipos` decide quem os recebe. */
 export const TIPOS_PUBLICADOS = ['corrida.status'] as const;
 
+/** O que o Loggi precisa alem do estado. So entra o que existe. */
+export interface ComplementoCorrida {
+  /** Ids que o Loggi mandou no pedido da corrida, devolvidos iguais. */
+  ids: Record<string, string>;
+  /** Valor cobrado: vai so em COMPLETED. */
+  custo?: number;
+  motorista_primeiro_nome?: string;
+  veiculo_placa?: string;
+}
+
+const COM_MOTORISTA = new Set(['ON_GOING', 'PICKED_UP', 'COMPLETED']);
+
 export interface CorridaStatusEnvelope {
   /** `lalamove_orders.id`. */
   corrida_id: string;
@@ -41,6 +53,7 @@ export interface CorridaStatusEnvelope {
    */
   pedido_origem_id: string | null;
   atualizado_em: string;
+  complemento?: ComplementoCorrida;
 }
 
 export interface ResultadoPublicacao {
@@ -93,8 +106,13 @@ export async function publicarCorridaStatus(
       motivo: env.motivo,
       pedido_origem_id: env.pedido_origem_id,
       atualizado_em: env.atualizado_em,
+      ...(env.status === 'COMPLETED' && env.complemento?.custo !== undefined && { custo: env.complemento.custo }),
+      ...(COM_MOTORISTA.has(env.status) && env.complemento?.motorista_primeiro_nome &&
+        { motorista_primeiro_nome: env.complemento.motorista_primeiro_nome }),
+      ...(COM_MOTORISTA.has(env.status) && env.complemento?.veiculo_placa && { veiculo_placa: env.complemento.veiculo_placa }),
     },
     p_ids: {
+      ...env.complemento?.ids,
       lalamove_corrida_id: env.corrida_id,
       ...(env.lalamove_id ? { lalamove_order_id: env.lalamove_id } : {}),
       ...(env.pedido_origem_id ? { pedido_id: env.pedido_origem_id } : {}),
