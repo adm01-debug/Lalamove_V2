@@ -1941,7 +1941,8 @@ serve(async (req) => {
         const editOrderId = body.orderId as string;
         // `orderId` identifica o pedido na URL do PATCH e não pode viajar
         // dentro do `data` enviado à Lalamove.
-        const { orderId: _editOrderIdField, ...editPatch } = body;
+        const editPatch = { ...body };
+        delete editPatch.orderId;
         if (Array.isArray(editPatch.stops)) {
           const stops = await completarTelefones(editPatch.stops, async () => {
             const { data, error } = await supabase

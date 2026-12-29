@@ -18,7 +18,12 @@ export const ACOES_COM_TELEFONE = new Set([
   "get-driver",
 ]);
 
-/** Mesma expressao de `mascarar_telefones` no banco. */
+/**
+ * Mesma expressao de `mascarar_telefones` no banco. O detector de regex insegura
+ * acusa o padrao por heuristica, mas nao ha alternancia aninhada nem repeticao
+ * sobre grupo ambiguo: cada trecho tem tamanho fixo e o pior caso e linear.
+ */
+// eslint-disable-next-line security/detect-unsafe-regex
 const TELEFONE_NO_TEXTO = /(?<!\d)(\+?55[\s.-]?)?\(?\d{2}\)?[\s.-]?9?[\s.-]?\d{4}[\s.-]?\d{4}(?!\d)/g;
 
 export const mascararTelefones = (texto: string) => texto.replace(TELEFONE_NO_TEXTO, TELEFONE_RESTRITO);
