@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Inbox, Loader2 } from 'lucide-react';
+import { Package, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader,
@@ -83,7 +83,7 @@ export function CorridasDoLoggiPanel() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Inbox aria-hidden="true" className="h-4 w-4" />
+          <Package aria-hidden="true" className="h-4 w-4" />
           Corridas pedidas pelo Loggi
         </CardTitle>
         <CardDescription>
