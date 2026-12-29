@@ -1,6 +1,30 @@
 import type { Json } from "../types";
 
 export type sistema_t = {
+  corrida_automatica: {
+        Row: {
+          alterada_em: string
+          alterada_por: string | null
+          id: number
+          ligada: boolean
+          teto_sem_aprovacao: number
+        }
+        Insert: {
+          alterada_em?: string
+          alterada_por?: string | null
+          id?: number
+          ligada?: boolean
+          teto_sem_aprovacao?: number
+        }
+        Update: {
+          alterada_em?: string
+          alterada_por?: string | null
+          id?: number
+          ligada?: boolean
+          teto_sem_aprovacao?: number
+        }
+        Relationships: []
+  },
   // O esquema do Bitrix24 foi descomissionado em producao pela migration
   // `20261221150000_descomissiona_bitrix24`. Sobraram duas tabelas de arquivo,
   // que existem so para auditoria e nao tem consumidor no front -- ficam tipadas

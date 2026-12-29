@@ -40,7 +40,7 @@ type JobType =
   | 'email' | 'whatsapp' | 'slack'
   | 'lalamove_sync' | 'pod_fetch'
   | 'geo_backfill' | 'route_plan' | 'eta_refresh'
-  | 'message_fallback';
+  | 'message_fallback' | 'corrida_solicitada';
 
 interface JobPayload {
   jobId: string;
@@ -1288,12 +1288,17 @@ async function processJob(jobPayload: JobPayload): Promise<JobResult> {
         result = await processEtaRefresh(supabase, jobPayload.payload);
         break;
 
+      case 'corrida_solicitada':
+        // Uma tentativa so: a `lalamove-api` reserva a corrida e nao chama duas vezes.
+        result = await invokeEdge(supabase, 'lalamove-api', { action: 'corrida-solicitada', corridaId: String(jobPayload.payload.corrida_id), decisao: 'chamar' });
+        break;
+
       case 'message_fallback':
         result = await processMessageFallback(supabase, jobPayload.payload);
         break;
 
       default: {
-        // Inalcançável enquanto type for JobType: o CHECK do banco cobre os 12 tipos.
+        // Inalcançável enquanto type for JobType: o CHECK do banco cobre os 13 tipos.
         const unknownType: never = jobPayload.type;
         throw new Error(`Unknown job type: ${unknownType}`);
       }

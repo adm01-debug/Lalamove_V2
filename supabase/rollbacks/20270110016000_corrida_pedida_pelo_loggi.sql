@@ -8,6 +8,11 @@ BEGIN
   END IF;
 END $$;
 UPDATE public.corrida_automatica SET ligada = false WHERE id = 1;
+DROP TRIGGER IF EXISTS trg_corrida_solicitada_do_pedido ON public.lalamove_orders;
+DROP TRIGGER IF EXISTS trg_corrida_solicitada_devolvida ON public.corridas_solicitadas;
+DROP FUNCTION IF EXISTS public.corrida_solicitada_do_pedido();
+DROP FUNCTION IF EXISTS public.corrida_solicitada_devolvida();
+DROP FUNCTION IF EXISTS public.corrida_solicitada_avisar(uuid, text, text, text, public.lalamove_orders);
 DROP FUNCTION IF EXISTS public.eventos_tratador_do_sistema(uuid);
 DROP FUNCTION IF EXISTS public.corrida_solicitada_receber(uuid, jsonb, jsonb);
 DROP FUNCTION IF EXISTS public.corrida_solicitada_pendencias(jsonb);

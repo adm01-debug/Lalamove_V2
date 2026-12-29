@@ -110,12 +110,13 @@ const CASOS: [Record<string, unknown>, number][] = [
   [{ action: "order", quotationId: "q1", sender: { stopId: "s0", name: "A", phone: "+5511900000000" }, recipients: [{ stopId: "s1", name: "B", phone: "+5511900000000" }] }, 4],
   [{ action: "cancel", orderId: "1" }, 4],
   [{ action: "edit-order", orderId: "1", stops: PARADAS }, 4],
+  [{ action: "corrida-solicitada", corridaId: "00000000-0000-4000-8000-000000000001", decisao: "devolver" }, 4],
   [{ action: "change-driver", orderId: "1", driverId: "d1", reason: "DRIVER_LATE" }, 5],
   [{ action: "priority-fee", orderId: "1", amount: 10 }, 5],
-  [{ action: "fetch-orders-bulk", orderIds: [] }, 5],
+  [{ action: "fetch-orders-bulk", orderIds: ["1"] }, 5],
   [{ action: "sync" }, 5],
   [{ action: "set-webhook", url: "https://exemplo.com/w" }, 6],
-  [{ action: "webhook-selftest" }, 6],
+  [{ action: "webhook-selftest", orderId: "E2E-SELFTEST-1" }, 6],
 ];
 
 for (const [corpo, primeiro] of CASOS) {
@@ -134,7 +135,7 @@ for (const [corpo, primeiro] of CASOS) {
 Deno.test("os casos cobrem todas as acoes do contrato e da tabela", () => {
   const testadas = CASOS.map(([c]) => String(c.action)).sort();
   // deno-lint-ignore no-explicit-any
-  const doContrato = ((getSchema("lalamove-api", "v1") as any).options ?? []) as any[];
+  const doContrato = ((getSchema("lalamove-api", "v1") as any)._def.schema.options ?? []) as any[];
   const acoes = doContrato.map((o) => o.shape?.action?.value ?? o._def?.shape?.()?.action?._def?.value).filter(Boolean).sort();
   assertEquals(testadas, Object.keys(PAPEIS_POR_ACAO).sort());
   assertEquals(acoes, testadas);
@@ -148,7 +149,7 @@ Deno.test("ninguem perdeu acesso, e o leitor so consulta", () => {
     "change-driver": "manager", "priority-fee": "manager", "fetch-orders-bulk": "manager", sync: "manager",
     "set-webhook": "admin", "webhook-selftest": "admin",
   };
-  assertEquals(Object.keys(ANTES).sort(), Object.keys(PAPEIS_POR_ACAO).sort());
+  assertEquals(Object.keys(ANTES).sort(), Object.keys(PAPEIS_POR_ACAO).filter((a) => a !== "corrida-solicitada").sort());
   for (const [acao, papel] of Object.entries(ANTES)) {
     assert(PAPEIS_POR_ACAO[acao].includes(papel), acao);
     assertEquals(PAPEIS_POR_ACAO[acao].includes("viewer"), papel === "viewer", acao);

@@ -6,6 +6,8 @@
 --   * `eventos_tratador_do_sistema`: o barramento entrega `corrida.solicitada` e ele guarda. O mesmo aviso duas vezes nao
 --     muda nada.
 --   * `corrida_automatica`: chave de liga e desliga e o teto sem aprovacao. Comeca DESLIGADA: o pedido espera uma pessoa.
+--   * a volta (`corrida.status`) sai do proprio banco, junto com a mudanca do pedido: webhook, sincronizacao e cancelamento
+--     pela tela passam todos por aqui. So para corrida que veio do Loggi; as outras seguem como estao.
 --   * `corridas_solicitadas_lista`: o que a tela le. Telefone inteiro so para administrador e gerente.
 --
 -- O QUE NAO FAZ: nao chama corrida, nao gasta e nao envia aviso. Quem chama e a `lalamove-api`, e so com a chave ligada
@@ -163,7 +165,7 @@ RETURNS text[] LANGUAGE sql IMMUTABLE SET search_path = '' AS $$
     CASE WHEN EXISTS (SELECT 1 FROM jsonb_array_elements(p_dados->'paradas') p
                        WHERE nullif(btrim(coalesce(p->>'contato_nome', '')), '') IS NULL
                           OR length(regexp_replace(coalesce(p->>'contato_telefone', ''), '\D', '', 'g')) NOT BETWEEN 10 AND 13) THEN 'sem_contato' END,
-    CASE WHEN p_dados->'paradas'->0->>'papel' IS DISTINCT FROM 'coleta' THEN 'primeira_parada_nao_e_coleta' END
+    CASE WHEN (SELECT p->>'papel' FROM jsonb_array_elements(p_dados->'paradas') p ORDER BY (p->>'ordem')::int LIMIT 1) IS DISTINCT FROM 'coleta' THEN 'primeira_parada_nao_e_coleta' END
   ], NULL);
 $$;
 REVOKE ALL ON FUNCTION public.corrida_solicitada_pendencias(jsonb) FROM PUBLIC, anon, authenticated;
@@ -200,7 +202,7 @@ BEGIN
   END IF;
   -- Uma tentativa so: se a chamada parar no meio, quem decide e uma pessoa.
   INSERT INTO public.job_queue (type, payload, status, priority, max_attempts, dedup_key)
-  SELECT 'corrida_solicitada', jsonb_build_object('corrida_id', v_id), 'pending', 1, 1, 'corrida_solicitada:' || v_id
+  SELECT 'corrida_solicitada', jsonb_build_object('corrida_id', v_id), 'PENDING', 1, 1, 'corrida_solicitada:' || v_id
     FROM public.corrida_automatica a WHERE a.id = 1 AND a.ligada;
   RETURN v_id;
 END;
@@ -231,7 +233,87 @@ REVOKE ALL ON FUNCTION public.eventos_tratador_do_sistema(uuid) FROM PUBLIC, ano
 GRANT EXECUTE ON FUNCTION public.eventos_tratador_do_sistema(uuid) TO service_role;
 
 -- ---------------------------------------------------------------------------
--- 6. Envio da volta: a cada minuto, so com destino ligado e com o segredo no cofre. Sem os dois, nao chama nada.
+-- 6. A volta ao Loggi
+-- ---------------------------------------------------------------------------
+-- Uma vez por estado (chave do contrato). Nunca derruba a mudanca do pedido: falha fica em evento_publicacao_falha.
+CREATE OR REPLACE FUNCTION public.corrida_solicitada_avisar(p_id uuid, p_status text, p_anterior text, p_motivo text, p_pedido public.lalamove_orders)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+  v_ids   jsonb;
+  v_chave text := 'lalamove:corrida:' || p_id || ':' || p_status;
+  v_dados jsonb;
+BEGIN
+  IF p_status NOT IN ('ASSIGNING_DRIVER', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELED', 'CANCELLED', 'REJECTED', 'EXPIRED') THEN
+    RETURN; -- estado que o contrato nao conhece
+  END IF;
+  SELECT coalesce(jsonb_object_agg(i.key, i.value), '{}'::jsonb) INTO v_ids
+    FROM public.corridas_solicitadas c, jsonb_each(c.ids) i
+   WHERE c.id = p_id AND jsonb_typeof(i.value) = 'string'
+     AND i.key IN ('loggi_corrida_id', 'champions_pedido_id', 'loggi_coleta_id', 'loggi_entrega_id', 'supply_pedido_compra_id', 'champions_devolucao_id');
+  v_ids := v_ids || jsonb_strip_nulls(jsonb_build_object('lalamove_corrida_id', p_id::text, 'lalamove_order_id', nullif(p_pedido.lalamove_id, '')));
+  -- Telefone do motorista nunca entra.
+  v_dados := jsonb_build_object('corrida_id', p_id::text, 'lalamove_id', nullif(p_pedido.lalamove_id, ''), 'status', p_status,
+      'status_anterior', p_anterior, 'motorista_id', p_pedido.driver_id::text, 'motivo', nullif(p_motivo, ''), 'pedido_origem_id', NULL,
+      'atualizado_em', to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'))
+    || jsonb_strip_nulls(jsonb_build_object(
+      'motorista_primeiro_nome', CASE WHEN p_status IN ('ON_GOING', 'PICKED_UP', 'COMPLETED') THEN nullif(split_part(btrim(p_pedido.driver_name), ' ', 1), '') END,
+      'veiculo_placa', CASE WHEN p_status IN ('ON_GOING', 'PICKED_UP', 'COMPLETED') THEN nullif(btrim(p_pedido.driver_plate), '') END,
+      'custo', CASE WHEN p_status = 'COMPLETED' THEN p_pedido.total_cost END));
+  PERFORM public.eventos_publicar('corrida.status', 'lalamove', v_dados, v_ids, v_chave, 1);
+EXCEPTION WHEN OTHERS THEN
+  INSERT INTO public.evento_publicacao_falha (tipo, chave_negocio, origem, motivo, versao, dados, ids)
+  VALUES ('corrida.status', v_chave, 'lalamove', 'erro: ' || left(SQLERRM, 300), 1, v_dados, v_ids);
+END;
+$$;
+REVOKE ALL ON FUNCTION public.corrida_solicitada_avisar(uuid, text, text, text, public.lalamove_orders) FROM PUBLIC, anon, authenticated, service_role;
+
+CREATE OR REPLACE FUNCTION public.corrida_solicitada_do_pedido()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE
+  v_status   text := NEW.status::text;
+  v_anterior text := CASE WHEN TG_OP = 'UPDATE' THEN OLD.status::text END;
+  v_mudou    boolean := TG_OP = 'INSERT' OR OLD.status IS DISTINCT FROM NEW.status;
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM public.corridas_solicitadas c WHERE c.id = NEW.id) THEN
+    RETURN NULL;
+  END IF;
+  -- `a caminho` sai quando a placa chega: sem ela a portaria nao libera a entrada.
+  IF v_status = 'ON_GOING' THEN
+    IF nullif(btrim(NEW.driver_plate), '') IS NOT NULL AND (v_mudou OR nullif(btrim(OLD.driver_plate), '') IS NULL) THEN
+      PERFORM public.corrida_solicitada_avisar(NEW.id, v_status, v_anterior, NULL, NEW);
+    END IF;
+    RETURN NULL;
+  END IF;
+  IF v_mudou THEN
+    -- O aviso de coletado pode nao ter chegado: entregue vale tambem como coletado.
+    IF v_status = 'COMPLETED' THEN
+      PERFORM public.corrida_solicitada_avisar(NEW.id, 'PICKED_UP', v_anterior, NULL, NEW);
+    END IF;
+    PERFORM public.corrida_solicitada_avisar(NEW.id, v_status, v_anterior, NEW.cancellation_reason, NEW);
+  END IF;
+  RETURN NULL;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.corrida_solicitada_do_pedido() FROM PUBLIC, anon, authenticated, service_role;
+DROP TRIGGER IF EXISTS trg_corrida_solicitada_do_pedido ON public.lalamove_orders;
+CREATE TRIGGER trg_corrida_solicitada_do_pedido AFTER INSERT OR UPDATE OF status, driver_plate ON public.lalamove_orders
+  FOR EACH ROW EXECUTE FUNCTION public.corrida_solicitada_do_pedido();
+
+CREATE OR REPLACE FUNCTION public.corrida_solicitada_devolvida()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+BEGIN
+  PERFORM public.corrida_solicitada_avisar(NEW.id, 'REJECTED', NULL, NEW.motivo, NULL::public.lalamove_orders);
+  RETURN NULL;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.corrida_solicitada_devolvida() FROM PUBLIC, anon, authenticated, service_role;
+DROP TRIGGER IF EXISTS trg_corrida_solicitada_devolvida ON public.corridas_solicitadas;
+CREATE TRIGGER trg_corrida_solicitada_devolvida AFTER UPDATE OF situacao ON public.corridas_solicitadas
+  FOR EACH ROW WHEN (NEW.situacao = 'devolvida' AND OLD.situacao IS DISTINCT FROM 'devolvida')
+  EXECUTE FUNCTION public.corrida_solicitada_devolvida();
+
+-- ---------------------------------------------------------------------------
+-- 7. Envio da volta: a cada minuto, so com destino ligado e com o segredo no cofre. Sem os dois, nao chama nada.
 -- ---------------------------------------------------------------------------
 DO $$
 BEGIN

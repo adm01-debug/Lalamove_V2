@@ -76,8 +76,8 @@ export interface Dependencias {
   tetoSemAprovacao(): Promise<number>;
   cotar(corpo: Record<string, unknown>): Promise<Resposta>;
   chamar(corpo: Record<string, unknown>): Promise<Resposta>;
+  /** O banco avisa o Loggi quando a situacao vira `devolvida`. */
   gravar(id: string, campos: Record<string, unknown>): Promise<void>;
-  devolver(corrida: CorridaSolicitada, motivo: MotivoDevolucao): Promise<void>;
 }
 
 export type Resultado =
@@ -105,7 +105,6 @@ export async function chamarCorridaSolicitada(id: string, dep: Dependencias): Pr
   };
   const devolver = async (motivo: MotivoDevolucao, preco?: number): Promise<Resultado> => {
     await dep.gravar(id, { situacao: "devolvida", motivo, situacao_em: agora(), ...(preco !== undefined && { preco }) });
-    await dep.devolver(corrida, motivo);
     return { situacao: "devolvida", motivo, ...(preco !== undefined && { preco }) };
   };
 
