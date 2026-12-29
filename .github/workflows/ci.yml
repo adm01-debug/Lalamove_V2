@@ -21,7 +21,7 @@ concurrency:
 jobs:
   lint-and-typecheck:
     timeout-minutes: 15
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -39,7 +39,7 @@ jobs:
 
   test:
     timeout-minutes: 15
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     needs: lint-and-typecheck
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -53,7 +53,7 @@ jobs:
   e2e:
     timeout-minutes: 15
     name: E2E (Playwright)
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     needs: lint-and-typecheck
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -113,7 +113,7 @@ jobs:
 
   build:
     timeout-minutes: 15
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     needs: [test, contract-tests]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -137,7 +137,7 @@ jobs:
   guard-agents-md:
     timeout-minutes: 15
     name: Guarda AGENTS.md / docs/agentes
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -214,7 +214,7 @@ jobs:
     timeout-minutes: 15
     name: Guardas de seguranca (bundle, e2e, edge, workflow)
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -245,7 +245,7 @@ jobs:
   edge-typecheck:
     name: Deno Check das edge functions
     timeout-minutes: 15
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Deno
@@ -271,7 +271,7 @@ jobs:
   guards-perimetro:
     timeout-minutes: 15
     name: Guardas de perimetro (pins, invariantes, matriz edge, settings)
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -310,7 +310,7 @@ jobs:
     timeout-minutes: 25
     name: Guardas de qualidade (lint, tipos, a11y, i18n, bundle)
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -378,7 +378,7 @@ jobs:
   migrations-gate:
     timeout-minutes: 5
     name: Migrations da PR ja estao em producao
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     # Branch de resgate de migration (prefixo claude/chore-recupera- ou nome
     # explicito): o arquivo e byte a byte igual ao de uma PR que ja esta parada
     # exatamente neste mesmo gate, esperando o Apply Migrations do dono. Exigir
@@ -453,7 +453,7 @@ jobs:
           exit 1
   security:
     timeout-minutes: 15
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -490,7 +490,7 @@ jobs:
   contract-tests:
     timeout-minutes: 15
     name: Deno Contract Tests
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Deno
@@ -531,7 +531,7 @@ jobs:
   registry-aquecer:
     timeout-minutes: 10
     name: Aquece a imagem do Postgres no runner
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     needs: lint-and-typecheck
     permissions:
       contents: read
@@ -552,7 +552,7 @@ jobs:
   sql-geo-tests:
     timeout-minutes: 30
     name: SQL Geo Trigger Tests
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     needs: [lint-and-typecheck, registry-aquecer]
     # O trigger geo_evaluate_tracking e o codigo que decide aproximacao, chegada,
     # avanco de parada e atraso. Nenhum outro job executa SQL, entao uma regressao
@@ -583,7 +583,7 @@ jobs:
   edge-integration-tests:
     timeout-minutes: 30
     name: Deno Edge Function I/O Integration Tests
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     # Testes de I/O reais chamam as Edge Functions IMPLANTADAS; sÃƒÂ³ rodam quando
     # os secrets do ambiente estÃƒÂ£o disponÃƒÂ­veis (push na main).
     if: github.ref == 'refs/heads/main'
@@ -611,7 +611,7 @@ jobs:
     timeout-minutes: 30
     # Nome fixado pelo required status check da main (branches/main/protection).
     name: Geo geometry SQL tests
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     needs: [lint-and-typecheck, registry-aquecer]
     services:
       postgres:
@@ -648,7 +648,7 @@ jobs:
     timeout-minutes: 30
     # Nome fixado pelo required status check da main (branches/main/protection).
     name: Geo trigger SQL tests
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     needs: [lint-and-typecheck, registry-aquecer]
     services:
       postgres:

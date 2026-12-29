@@ -13,6 +13,7 @@ vi.mock('@/integrations/supabase/client', () => {
   };
   builder.select = registrar('select');
   builder.eq = registrar('eq');
+  builder.in = registrar('in');
   builder.or = registrar('or');
   builder.order = registrar('order');
   builder.range = registrar('range');

@@ -9,7 +9,7 @@ Resumo das regras no `AGENTS.md`; aqui está o detalhe.
 |---|---|---|
 | Diagnóstico | **produção, só leitura** | sem MCP nesta sessão (abaixo); use o painel Supabase ou a CLI linkada do dono. Nunca escrita para "testar" |
 | Migration nova | arquivo em `supabase/migrations/` | PR → merge em `main` → apply (abaixo) |
-| Teste de comportamento de banco | **Postgres descartável** | `supabase start` + `supabase db reset` (aplica a cadeia inteira); nunca no banco oficial |
+| Teste de comportamento de banco | **Postgres descartável** | `bash scripts/db/replay.sh` (cadeia inteira + exceções); para consultar o banco depois, suba um Postgres local e rode com `PGHOST`/`PGPORT`/`PGUSER` (banco `replay_migrations`; sem `PGHOST` ele é apagado ao sair); nunca no banco oficial |
 | Migration destrutiva, segredos, rotação de chaves | **só com o dono do projeto** | — |
 
 O front **só** fala com o banco que estiver em `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY`
@@ -71,7 +71,10 @@ dono), toda afirmação sobre tabelas, RLS, policies, funções, crons e ledger 
    um UUID no lugar do slug). Confirme no ledger (`SELECT max(version) FROM
    supabase_migrations.schema_migrations`) antes de assumir que a produção está na mesma altura do repo.
 4. **Idempotência obrigatória:** `IF NOT EXISTS`, `OR REPLACE`, `DROP ... IF EXISTS`, `ON CONFLICT`. A
-   cadeia é reaplicada do zero em todo `supabase db reset` local e em qualquer remix Lovable.
+   cadeia é reaplicada do zero em todo `supabase db reset` local e em qualquer remix Lovable. Prove com
+   `bash scripts/db/replay.sh` (ver `scripts/db/README.md`): há quebras conhecidas, contornadas só no
+   replay por `scripts/db/replay-excecoes/` — pela ordem das
+   dependências, o `supabase db reset` puro deve parar na primeira delas (não testado com a CLI).
 5. `CREATE INDEX CONCURRENTLY` e `VACUUM` não rodam dentro de transação — fora de migration.
 6. Migration que contenha segredo (URL + key para `pg_cron`/`pg_net`) **não entra no repo**: o agendamento
    é feito por inserção direta, como `docs/CRON_JOBS.md` registra ("o agendamento contém segredos … não via

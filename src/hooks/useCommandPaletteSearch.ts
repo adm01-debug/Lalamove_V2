@@ -6,6 +6,7 @@ import { useTheme } from '@/hooks/useTheme';
 import { supabase } from '@/integrations/supabase/client';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { buildOrIlike } from '@/lib/postgrest';
+import { colunasDaBuscaDeMotorista } from '@/lib/telefoneRestrito';
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
 import { getHighestRole, meetsRole, type AppRole } from '@/lib/roles';
 import { usePermissions } from '@/hooks/usePermissions';
@@ -108,6 +109,19 @@ export function useCommandPaletteSearch() {
   const [favorites, setFavorites] = useState<string[]>([]);
   const debouncedQuery = useDebouncedValue(query, 300);
 
+  // Ao fechar, limpa o termo e a lista: feito na transicao (evento), nao num
+  // efeito, para nao disparar render em cascata.
+  const handleOpenChange = useCallback((next: boolean) => {
+    setOpen(next);
+    if (next) {
+      setRecentSearches(getRecentSearches());
+      setFavorites(getFavorites());
+    } else {
+      setQuery('');
+      setSearchResults([]);
+    }
+  }, []);
+
   const navigate = useNavigate();
   const location = useLocation();
   const { signOut, user } = useAuth();
@@ -122,24 +136,17 @@ export function useCommandPaletteSearch() {
         e.preventDefault();
         setOpen(o => !o);
       }
-      if (e.key === 'Escape' && open) setOpen(false);
+      if (e.key === 'Escape' && open) handleOpenChange(false);
     };
     document.addEventListener('keydown', down);
     return () => document.removeEventListener('keydown', down);
-  }, [open]);
+  }, [open, handleOpenChange]);
 
-  useEffect(() => {
-    if (open) {
-      setRecentSearches(getRecentSearches());
-      setFavorites(getFavorites());
-    }
-  }, [open]);
 
   const navigateTo = useCallback((path: string) => {
     navigate(path);
-    setOpen(false);
-    setQuery('');
-  }, [navigate]);
+    handleOpenChange(false);
+  }, [navigate, handleOpenChange]);
 
   const handleSelectResult = useCallback((path: string, searchQuery?: string) => {
     if (searchQuery) saveRecentSearch(searchQuery);
@@ -199,14 +206,14 @@ export function useCommandPaletteSearch() {
 
   // Search database — paralelo com AbortController para cancelar buscas anteriores
   useEffect(() => {
-    if (!debouncedQuery || debouncedQuery.length < 2) { setSearchResults([]); return; }
+    if (!debouncedQuery || debouncedQuery.length < 2) { return; }
     const controller = new AbortController();
     const searchDatabase = async () => {
       setIsSearching(true);
       try {
         const [ordersRes, driversRes, alertsRes, approvalsRes] = await Promise.all([
           supabase.from('lalamove_orders').select('id, lalamove_id, customer_name, delivery_address, status, created_at').or(buildOrIlike(['customer_name', 'lalamove_id', 'delivery_address'], debouncedQuery)).order('created_at', { ascending: false }).limit(5).abortSignal(controller.signal),
-          supabase.from('drivers').select('id, name, phone, vehicle_type, status, risk_level').or(buildOrIlike(['name', 'phone', 'vehicle_plate'], debouncedQuery)).limit(5).abortSignal(controller.signal),
+          supabase.from('drivers_safe_view').select('id, name, phone, vehicle_type, status, risk_level').or(buildOrIlike(colunasDaBuscaDeMotorista(debouncedQuery), debouncedQuery)).limit(5).abortSignal(controller.signal),
           supabase.from('alerts').select('id, title, message, severity, type, created_at, is_read').or(buildOrIlike(['title', 'message'], debouncedQuery)).order('created_at', { ascending: false }).limit(5).abortSignal(controller.signal),
           supabase.from('driver_approval_queue').select('id, driver_name, driver_id, status, risk_score, requested_at').eq('status', 'PENDING').or(buildOrIlike(['driver_name'], debouncedQuery)).limit(3).abortSignal(controller.signal),
         ]);
@@ -215,7 +222,11 @@ export function useCommandPaletteSearch() {
         if (ordersRes.error) logger.error('Busca de pedidos falhou:', ordersRes.error);
         ordersRes.data?.forEach(order => results.push({ id: order.id, type: 'order', title: order.customer_name, subtitle: order.lalamove_id, badge: { label: order.status, variant: order.status === 'COMPLETED' ? 'default' : order.status === 'CANCELLED' ? 'destructive' : 'secondary' }, path: linkDoPedido(order.id), timestamp: order.created_at }));
         if (driversRes.error) logger.error('Busca de motoristas falhou:', driversRes.error);
-        driversRes.data?.forEach(driver => results.push({ id: driver.id, type: 'driver', title: driver.name, subtitle: driver.phone || driver.vehicle_type, badge: { label: driver.risk_level || driver.status, variant: driver.status === 'BLOCKED' || driver.risk_level === 'HIGH' ? 'destructive' : driver.status === 'APPROVED' ? 'default' : 'secondary' }, path: linkDoMotorista(driver.id) }));
+        driversRes.data?.forEach(driver => results.push({
+          id: driver.id ?? '', type: 'driver', title: driver.name ?? '', subtitle: driver.phone || driver.vehicle_type || '',
+          badge: { label: driver.risk_level || driver.status || '', variant: driver.status === 'BLOCKED' || driver.risk_level === 'HIGH' ? 'destructive' : driver.status === 'APPROVED' ? 'default' : 'secondary' },
+          path: linkDoMotorista(driver.id ?? ''),
+        }));
         if (alertsRes.error) logger.error('Busca de alertas falhou:', alertsRes.error);
         alertsRes.data?.forEach(alert => results.push({ id: alert.id, type: 'alert', title: alert.title, subtitle: alert.message?.substring(0, 50), badge: { label: alert.severity, variant: alert.severity === 'CRITICAL' ? 'destructive' : alert.severity === 'WARNING' ? 'secondary' : 'outline' }, path: linkDoAlerta(alert.id), timestamp: alert.created_at }));
         if (approvalsRes.error) logger.error('Busca de aprovações falhou:', approvalsRes.error);
@@ -231,10 +242,14 @@ export function useCommandPaletteSearch() {
     return () => controller.abort();
   }, [debouncedQuery]);
 
-  useEffect(() => { if (!open) { setQuery(''); setSearchResults([]); } }, [open]);
+
 
   const navSearchKeys = useMemo(() => ['label', 'keywords'], []);
   const navSearchResults = useFuseSearchWithMatches(navigationItems, navSearchKeys, query);
+  // Termo curto demais nao deixa resultado antigo na tela (derivado, sem efeito).
+  const buscaCurta = !debouncedQuery || debouncedQuery.length < 2;
+  const resultadosVisiveis = buscaCurta ? [] : searchResults;
+
   const filteredNavigation = query.trim() ? navSearchResults.map(r => ({ ...r.item, _matches: r.matches })) : navigationItems;
 
   const groupedNavigation = useMemo(() => {
@@ -246,7 +261,7 @@ export function useCommandPaletteSearch() {
   const favoriteItems = useMemo(() => navigationItems.filter(item => favorites.includes(item.path)), [navigationItems, favorites]);
 
   return {
-    open, setOpen, query, setQuery, isSearching, searchResults, recentSearches, setRecentSearches,
+    open, setOpen, handleOpenChange, query, setQuery, isSearching, searchResults: resultadosVisiveis, recentSearches, setRecentSearches,
     favorites, setFavorites, navigateTo, handleSelectResult, quickActions, groupedNavigation,
     favoriteItems, navigationItems, location, user,
   };

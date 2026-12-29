@@ -8,6 +8,7 @@ import { HighlightText } from '@/components/ui/highlight-match';
 import type { WithMatches } from '@/hooks/useFuseSearch';
 import { forwardRef } from 'react';
 import { formatCurrency, formatDateTime } from '@/lib/format';
+import { TELEFONE_RESTRITO } from '@/lib/telefoneRestrito';
 
 const statusConfig: Record<OrderStatus, { label: string; variant: 'success' | 'warning' | 'destructive' | 'info' | 'muted' | 'live' | 'pending' }> = {
   PENDING: { label: 'Pendente', variant: 'pending' },
@@ -110,7 +111,9 @@ export const OrderCard = forwardRef<HTMLDivElement, OrderCardProps>(function Ord
                     order.driverName
                   )}
                 </p>
-                <p title={order.driverPhone} className="text-xs text-muted-foreground truncate">{order.driverPhone}</p>
+                {order.driverPhone !== TELEFONE_RESTRITO && (
+                  <p title={order.driverPhone} className="text-xs text-muted-foreground truncate">{order.driverPhone}</p>
+                )}
               </div>
             </div>
           )}

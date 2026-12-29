@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 67,
+      "arquivos_lidos": 68,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -138,8 +138,10 @@
         "driver_approval_queue",
         "driver_incidents",
         "drivers",
+        "drivers_safe_view",
         "feature_flags",
         "lalamove_orders",
+        "orders_operator_view",
         "permissions",
         "role_permissions",
         "user_roles"
@@ -420,7 +422,8 @@
       "tabelas": [
         "driver_approval_queue",
         "driver_incidents",
-        "drivers"
+        "drivers",
+        "drivers_safe_view"
       ],
       "imports_quebrados": []
     },
@@ -795,6 +798,7 @@
         "driver_evaluations",
         "driver_incidents",
         "drivers",
+        "drivers_safe_view",
         "permissions",
         "role_permissions",
         "user_roles"
@@ -1127,7 +1131,8 @@
       "tabelas": [
         "driver_approval_queue",
         "driver_incidents",
-        "drivers"
+        "drivers",
+        "drivers_safe_view"
       ],
       "imports_quebrados": []
     },
@@ -1568,7 +1573,8 @@
       ],
       "rpcs": [],
       "tabelas": [
-        "lalamove_orders"
+        "lalamove_orders",
+        "orders_operator_view"
       ],
       "imports_quebrados": []
     },
@@ -1757,7 +1763,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 61,
+      "arquivos_lidos": 62,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1862,6 +1868,7 @@
         "lalamove_orders",
         "lalamove_stops",
         "notification_messages",
+        "orders_operator_view",
         "permissions",
         "role_permissions",
         "user_roles"
@@ -2851,7 +2858,8 @@
         "messaging_usage",
         "notification_messages",
         "notification_optouts",
-        "notification_routes"
+        "notification_routes",
+        "orders_operator_view"
       ],
       "imports_quebrados": []
     },

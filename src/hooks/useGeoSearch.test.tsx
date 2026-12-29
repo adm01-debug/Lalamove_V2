@@ -225,7 +225,7 @@ describe('useAddressSearchBox — viés de localização (etapa 81)', () => {
     const { result } = renderHook(() => useCustomerSearchBias('+5541999998888'), { wrapper });
     await waitFor(() => expect(result.current).toEqual({ lat: -25.44, lng: -49.28, radius_m: 50_000 }));
 
-    expect(orderQueryMock).toHaveBeenCalledWith('lalamove_orders');
+    expect(orderQueryMock).toHaveBeenCalledWith('orders_operator_view');
     expect(chain.eq).toHaveBeenCalledWith('customer_phone', '+5541999998888');
     expect(chain.limit).toHaveBeenCalledWith(1);
   });
