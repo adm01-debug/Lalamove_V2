@@ -12,6 +12,16 @@
 -- dessas em vez de 1, incluindo o telefone de outro pedido. Aqui as quatro passam a
 -- respeitar quem consulta. Nenhuma coluna, nenhuma policy e nenhum dado mudam.
 --
+-- Medido no replay do zero, com dois pedidos e um usuario SEM papel nenhum:
+--
+--   security_invoker = false  ->  sem papel le 0 pela tabela e 2 pela view (bypass do RLS)
+--   security_invoker = true   ->  operador le os 2 pedidos com telefone `***RESTRITO***`
+--
+-- Ou seja, nao se perde linha para quem tem papel: o que muda e que quem NAO tem
+-- papel deixa de ler. E o nome da migration e posterior a criacao das visoes
+-- (`20270110009000_visoes_de_paradas_e_mensagens.sql`) porque a guarda abaixo falha
+-- se rodar antes delas.
+--
 -- As quatro tabelas por tras mascaram o telefone na EXPRESSAO da view (`***RESTRITO***`
 -- para quem nao e admin/manager), entao a mascara continua valendo: `auth.uid()` e
 -- resolvido do JWT de quem consulta, nao do dono. E as policies de `lalamove_orders`
