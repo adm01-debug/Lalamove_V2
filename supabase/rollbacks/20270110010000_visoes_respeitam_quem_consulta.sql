@@ -1,4 +1,4 @@
--- Desfaz 20270110011000: as visoes voltam a rodar com o dono e a ignorar o RLS.
+-- Desfaz 20270110010000: as visoes voltam a rodar com o dono e a ignorar o RLS.
 -- Use so se as telas NAO estiverem lendo pelas visoes ainda.
 
 DO $$
