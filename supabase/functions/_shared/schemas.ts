@@ -865,6 +865,13 @@ const lalamoveApiV1 = z
       })
       .passthrough(),
 
+    // Corrida pedida pelo Loggi (E284): chamar ou devolver sem contratar.
+    z.object({
+      action: z.literal("corrida-solicitada"),
+      corridaId: z.string().uuid("corridaId é obrigatório"),
+      decisao: z.enum(["chamar", "devolver"]),
+    }),
+
     z.object({ action: z.literal("user-info") }),
     z.object({ action: z.literal("city-info") }),
 

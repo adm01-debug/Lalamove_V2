@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 e46005c9025646a7f27be0ada993cc50e24064e62f3152a6169da12982f4e243)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 da59450c628ebab473d5eec7aa6a2a09681a85b7eda0f7f6aebf978bae4ca15a)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -867,6 +867,13 @@ const lalamoveApiV1 = z
           .min(2, "stops precisa ter origem e destino"),
       })
       .passthrough(),
+
+    // Corrida pedida pelo Loggi (E284): chamar ou devolver sem contratar.
+    z.object({
+      action: z.literal("corrida-solicitada"),
+      corridaId: z.string().uuid("corridaId é obrigatório"),
+      decisao: z.enum(["chamar", "devolver"]),
+    }),
 
     z.object({ action: z.literal("user-info") }),
     z.object({ action: z.literal("city-info") }),
