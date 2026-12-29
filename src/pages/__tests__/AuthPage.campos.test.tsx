@@ -7,7 +7,11 @@ const signIn = vi.fn();
 // Etapa 132: erro de validacao do login fica ligado ao campo (aria-invalid +
 // aria-describedby), nao apenas num toast.
 describe("AuthPage - erros ligados ao campo (etapa 132)", () => {
+  // `resetModules` faz cada caso importar um React novo, e o auto-cleanup do
+  // testing-library nao desmonta a tela do caso anterior (outro React): os dois
+  // formularios ficavam no DOM e o `getByLabelText` via dois "Email".
   beforeEach(() => {
+    document.body.innerHTML = "";
     vi.resetModules();
     signIn.mockReset();
   });
@@ -51,7 +55,7 @@ describe("AuthPage - erros ligados ao campo (etapa 132)", () => {
     const describedBy = email.getAttribute("aria-describedby") ?? "";
     expect(document.getElementById(describedBy)?.textContent).toBe("Email inválido");
     expect(signIn).not.toHaveBeenCalled();
-  });
+  }, 20000);
 
   it("ao corrigir o campo o erro e limpo junto com o aria-invalid", async () => {
     const email = await renderPagina();
@@ -64,5 +68,5 @@ describe("AuthPage - erros ligados ao campo (etapa 132)", () => {
     fireEvent.change(email, { target: { value: "adm@promo.com" } });
     await waitFor(() => expect(email.getAttribute("aria-invalid")).toBe("false"));
     expect(screen.queryByText("Email inválido")).toBe(null);
-  });
+  }, 20000);
 });

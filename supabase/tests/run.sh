@@ -276,6 +276,13 @@ run_sql() {
 
 if [ "$EXTERNAL_PG" = 1 ]; then
   echo "usando Postgres externo em $PGHOST:${PGPORT:-5432}"
+  # Uma checagem so perdia a corrida: o container do service passa pelo init
+  # (server stopped) e o job comeca antes do segundo start, com "Postgres
+  # externo nao respondeu" mesmo com o banco bom.
+  for _ in $(seq 1 60); do
+    if pg_isready -q 2>/dev/null; then break; fi
+    sleep 1
+  done
   pg_isready -q || { echo "Postgres externo nao respondeu"; exit 1; }
 else
   echo "subindo $CONT (postgres:16-alpine na porta $PORT)..."
@@ -339,6 +346,13 @@ echo "--- transicao_status_pedido.test.sql"
     'ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO anon, authenticated, service_role;'
   cat "$MIG/20261226161603_transicao_status_pedido_atomica.sql" "$HERE/transicao_status_pedido.test.sql"
 } | run_sql
+
+# O telefone digitado num pedido nao some. Banco proprio; a migration entra duas vezes.
+echo "--- telefone_digitado.test.sql"
+cat "$HERE/telefone_digitado.setup.sql" \
+  "$MIG/20270110009500_telefone_digitado_fica_no_pedido.sql" \
+  "$MIG/20270110009500_telefone_digitado_fica_no_pedido.sql" \
+  "$HERE/telefone_digitado.test.sql" | run_sql
 
 # RPCs de Metricas de Entregas e Mapa de Calor, sobre a migration real e o
 # mesmo fixture do vitest de paridade. Banco proprio (ver o setup).

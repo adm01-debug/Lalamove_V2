@@ -30,7 +30,8 @@
 
 Detalhes que mudam a decisão: `deploy-edges.yml` publica **todas** as funções de uma vez
 (`functions deploy --yes` sem nome) com CLI pinado em 3.2.0 — declarar no `config.toml` uma função
-cujo diretório não existe derruba o deploy inteiro; e `apply-migrations.yml` roda **cada arquivo em
+cujo diretório não existe derruba o deploy inteiro; se a publicação falhar, o workflow republica as
+edges afetadas do último SHA verde (no health check, só as que pararam de responder); e `apply-migrations.yml` roda **cada arquivo em
 requisição própria** (transação própria) e registra no ledger. Ver `docs/agentes/deploy.md` e
 `docs/agentes/banco.md`.
 
@@ -110,7 +111,10 @@ poucos segundos, sem rebuild.
 ### Edge functions — reverter o commit e deixar o workflow republicar
 
 `deploy-edges.yml` publica **todas** as funções a partir do commit que disparou o `push` em `main`.
-Então o rollback correto é reverter o commit que quebrou a função:
+Se a publicação falhar, ele já republica as edges afetadas a partir do último SHA verde; se o health
+check falhar, só as que respondiam antes e pararam. O run fica vermelho e a `main` continua com o
+código novo. Então o rollback correto (inclusive para
+defeito que o health check não pega) é reverter o commit que quebrou a função:
 
 ```bash
 git revert <sha-do-commit-da-edge>
@@ -122,7 +126,7 @@ a `version` nova e a função responde no formato antigo.
 
 Republicar **um SHA antigo sem reverter a `main`** exige token do Supabase na máquina
 (`supabase functions deploy <nome> --project-ref iecgydonctmabiijadsf` a partir de um worktree no SHA
-anterior) — caminho manual, não automatizado no repo. Prefira o revert: o `main` continua sendo a fonte
+anterior) — no repo isso só é automático quando o próprio deploy falha. Prefira o revert: o `main` continua sendo a fonte
 de verdade e ninguém esquece a função publicada à mão.
 
 ### Migrations — só para frente

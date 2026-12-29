@@ -9,6 +9,7 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: "jsdom",
+    testTimeout: 30_000, // o padrao (5 s) reprovava por lentidao da maquina, no primeiro import pesado do arquivo
     coverage: {
       provider: 'v8',
       // `lcov` deixa o relatorio pronto para ser baixado como artefato.

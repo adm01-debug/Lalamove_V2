@@ -115,22 +115,29 @@ export function measure(distDir, html) {
   };
 }
 
+// O teto gravado por budgetFromMeasurement e ceil(a 1 casa), mas o valor medido tem fracao
+// arbitraria: comparar os dois crus reprovava o build com "453.8 KB > budget 453.8 KB"
+// (qualquer fracao acima de 453.80 estoura). Medido e teto sao arredondados juntos para
+// a mesma casa, que e a precisao que o JSON publica.
 export function evaluate(result, budgets) {
   const failures = [];
+  // O +1e-6 corrige a representacao binaria (453.84 * 10 = 4538.400000000001), que fazia
+  // o mesmo numero medido e gravado cair em casas decimais diferentes.
+  const kb1 = (kb) => Math.round(kb * 10 + 1e-6) / 10;
   const jsMax = budgets["initial-js"]?.maxKB;
   const cssMax = budgets["initial-css"]?.maxKB;
-  if (typeof jsMax === "number" && result.jsKB > jsMax) {
+  if (typeof jsMax === "number" && kb1(result.jsKB) > kb1(jsMax)) {
     failures.push(`initial-js: ${result.jsKB.toFixed(1)} KB gzip > budget ${jsMax} KB`);
   }
-  if (typeof cssMax === "number" && result.cssKB > cssMax) {
+  if (typeof cssMax === "number" && kb1(result.cssKB) > kb1(cssMax)) {
     failures.push(`initial-css: ${result.cssKB.toFixed(1)} KB gzip > budget ${cssMax} KB`);
   }
   const largestChunkMax = budgets["largest-chunk"]?.maxKB;
-  if (typeof largestChunkMax === "number" && result.largestChunkKB > largestChunkMax) {
+  if (typeof largestChunkMax === "number" && kb1(result.largestChunkKB) > kb1(largestChunkMax)) {
     failures.push(`largest-chunk: ${result.largestChunkKB.toFixed(1)} KB gzip > budget ${largestChunkMax} KB`);
   }
   const totalAssetsMax = budgets["total-assets"]?.maxKB;
-  if (typeof totalAssetsMax === "number" && result.totalAssetsKB > totalAssetsMax) {
+  if (typeof totalAssetsMax === "number" && kb1(result.totalAssetsKB) > kb1(totalAssetsMax)) {
     failures.push(`total-assets: ${result.totalAssetsKB.toFixed(1)} KB gzip > budget ${totalAssetsMax} KB`);
   }
   // Item 238 (UX-193): teto por chunk nomeado (ex.: `layout`), para um recurso
@@ -149,7 +156,7 @@ export function evaluate(result, budgets) {
       failures.push(`chunk:${nome}: chunk nao existe no build (grupo removido do vite.config.ts?)`);
       continue;
     }
-    if (chunk.gzipKB > valor.maxKB) {
+    if (kb1(chunk.gzipKB) > kb1(valor.maxKB)) {
       failures.push(`chunk:${nome}: ${chunk.gzipKB.toFixed(1)} KB gzip > budget ${valor.maxKB} KB`);
     }
   }
