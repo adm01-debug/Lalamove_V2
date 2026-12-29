@@ -112,10 +112,10 @@ const CASOS: [Record<string, unknown>, number][] = [
   [{ action: "edit-order", orderId: "1", stops: PARADAS }, 4],
   [{ action: "change-driver", orderId: "1", driverId: "d1", reason: "DRIVER_LATE" }, 5],
   [{ action: "priority-fee", orderId: "1", amount: 10 }, 5],
-  [{ action: "fetch-orders-bulk", orderIds: [] }, 5],
+  [{ action: "fetch-orders-bulk", orderIds: ["1"] }, 5],
   [{ action: "sync" }, 5],
   [{ action: "set-webhook", url: "https://exemplo.com/w" }, 6],
-  [{ action: "webhook-selftest" }, 6],
+  [{ action: "webhook-selftest", orderId: "E2E-SELFTEST-1" }, 6],
 ];
 
 for (const [corpo, primeiro] of CASOS) {
@@ -134,7 +134,7 @@ for (const [corpo, primeiro] of CASOS) {
 Deno.test("os casos cobrem todas as acoes do contrato e da tabela", () => {
   const testadas = CASOS.map(([c]) => String(c.action)).sort();
   // deno-lint-ignore no-explicit-any
-  const doContrato = ((getSchema("lalamove-api", "v1") as any).options ?? []) as any[];
+  const doContrato = ((getSchema("lalamove-api", "v1") as any)._def.schema.options ?? []) as any[];
   const acoes = doContrato.map((o) => o.shape?.action?.value ?? o._def?.shape?.()?.action?._def?.value).filter(Boolean).sort();
   assertEquals(testadas, Object.keys(PAPEIS_POR_ACAO).sort());
   assertEquals(acoes, testadas);
