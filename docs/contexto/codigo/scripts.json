@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 150,
+ "total": 151,
  "nota": "scripts soltos na raiz de scripts/ são legado de sessões antigas (alguns com segredo commitado) — ver AGENTS.md; automação nova vai em scripts/<nome>/ com README.",
  "scripts": [
   {
@@ -328,6 +328,17 @@
    "workflows": [
     "ci.yml"
    ],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-migration-reversao.mjs",
+   "pasta": "scripts/ci",
+   "descricao": "Guard de reversao documentada nas migrations com DDL destrutivo. Contexto (auditoria de 12/2026): as migrations nao tem arquivo de reversao e",
+   "linhas": 178,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
    "solto_na_raiz_de_scripts": false,
    "orfao": false
   },

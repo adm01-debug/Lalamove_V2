@@ -14,12 +14,12 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 700,
+ "total": 701,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
   "edge (deno)": 187,
-  "guard (node --test)": 57,
+  "guard (node --test)": 58,
   "unit (vitest)": 390
  },
  "onde_ficam": [
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "guards em scripts/",
-   "arquivos": 73
+   "arquivos": 74
   },
   {
    "padrao": "e2e/",
@@ -512,6 +512,15 @@
     "scripts/ci/check-migration-data-futura.mjs"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "scripts/ci/check-migration-reversao.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 98,
+   "testa": [
+    "scripts/ci/check-migration-reversao.mjs"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "scripts/ci/check-migrations-least-privilege.unit.mjs",
@@ -6341,6 +6350,7 @@
   "scripts/ci/check-functions-config.mjs": 2,
   "scripts/ci/check-i18n-parity.mjs": 1,
   "scripts/ci/check-migration-data-futura.mjs": 1,
+  "scripts/ci/check-migration-reversao.mjs": 1,
   "scripts/ci/check-migrations-least-privilege.mjs": 1,
   "scripts/ci/check-migrations-rls.mjs": 1,
   "scripts/ci/check-pr-workflow-secrets.mjs": 1,

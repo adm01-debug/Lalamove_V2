@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "e99970fe42c81a29f89d97ab72bbbe86f2bbe990",
+  "commit": "f6e1b6d5d537a73516eaa2d7873cd143fad5841a",
   "branch": "main",
-  "data_commit": "2026-12-28T22:26:57Z",
+  "data_commit": "2026-12-28T23:20:10Z",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "f6e1b6d",
+    "data": "2026-12-28",
+    "assunto": "chore(inventario): estado real do repo e do banco [auto] (#1854)"
+   },
+   {
+    "sha": "b039022",
+    "data": "2026-12-28",
+    "assunto": "fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)"
+   },
+   {
+    "sha": "c70ad56",
+    "data": "2026-12-28",
+    "assunto": "chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)"
+   },
    {
     "sha": "e99970f",
     "data": "2026-12-28",
@@ -116,24 +131,9 @@
     "sha": "cf4f36f",
     "data": "2026-12-27",
     "assunto": "perf(relatorios): agrega métricas de entrega e mapa de calor no banco (#1801)"
-   },
-   {
-    "sha": "9a335b7",
-    "data": "2026-12-27",
-    "assunto": "fix(banco): restringe system_logs em banco recriado pelas migrations (#1799)"
-   },
-   {
-    "sha": "9cad8a6",
-    "data": "2026-12-27",
-    "assunto": "chore(ci): guarda de RLS para migrations novas (#1802)"
-   },
-   {
-    "sha": "bf02a0d",
-    "data": "2026-12-27",
-    "assunto": "fix(login-guard): exige sessão para limpar tentativas e freia o registro anônimo (#1794)"
    }
   ],
-  "arquivos_mudados_7d": 496,
+  "arquivos_mudados_7d": 500,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -145,15 +145,15 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 144
+    "mudancas": 141
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 139
+    "mudancas": 134
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 135
+    "mudancas": 134
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,19 +161,19 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 90
+    "mudancas": 88
    },
    {
     "pasta": "supabase/functions/lalamove-api",
     "mudancas": 62
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": "supabase/functions/lalamove-webhook",
     "mudancas": 56
    },
    {
-    "pasta": "supabase/functions/lalamove-webhook",
-    "mudancas": 56
+    "pasta": "src/components/dashboard",
+    "mudancas": 55
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 126
+    "mudancas": 123
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -226,16 +226,16 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/layout/Header.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/components/layout/Sidebar.tsx",
     "mudancas": 12
    },
    {
     "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/layout/Header.tsx",
+    "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -250,15 +250,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/layout/AppLayout.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "supabase/functions/lalamove-webhook/index.ts",
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/layout/MobileBottomNav.tsx",
+    "arquivo": "src/components/layout/AppLayout.tsx",
     "mudancas": 9
    },
    {
@@ -286,6 +282,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/layout/MobileBottomNav.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/hooks/useCommandPaletteSearch.ts",
     "mudancas": 8
    },
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 273
+    "commits": 272
    },
    {
     "autor": "dependabot[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 9
+    "commits": 10
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 2453,
-  "arquivos_codigo": 1674,
-  "linhas_codigo": 244129,
+  "arquivos_total": 2456,
+  "arquivos_codigo": 1676,
+  "linhas_codigo": 244405,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -328,9 +328,9 @@
   "tabelas": 107,
   "migrations": 375,
   "cron_jobs": 39,
-  "testes": 700,
+  "testes": 701,
   "workflows": 13,
-  "scripts": 150,
+  "scripts": 151,
   "docs_md": 193
  },
  "por_pasta": {
@@ -499,8 +499,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 98,
-   "linhas": 16326
+   "arquivos": 100,
+   "linhas": 16602
   },
   "scripts/contratos": {
    "arquivos": 2,
@@ -735,10 +735,10 @@
  ],
  "qualidade": {
   "any": 166,
-  "console_log": 480,
+  "console_log": 482,
   "ts_ignore": 0,
   "eslint_disable": 1,
-  "todos": 9,
+  "todos": 10,
   "arquivos_acima_500_linhas": 29
  },
  "todos": [
@@ -747,6 +747,12 @@
    "linha": 176,
    "tipo": "TODO",
    "texto": "|FIXME|HACK|XXX)\\b[:\\s-]*([^\\n]{0,100})/.exec(line); if (m) todos.push({ linha: ln, tipo: m[1], text"
+  },
+  {
+   "arquivo": "scripts/ci/check-migration-reversao.unit.mjs",
+   "linha": 74,
+   "tipo": "TODO",
+   "texto": "\\n'));"
   },
   {
    "arquivo": "scripts/docs/verificar-docs-realtime.mjs",

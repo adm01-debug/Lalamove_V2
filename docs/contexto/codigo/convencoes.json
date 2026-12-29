@@ -28,7 +28,7 @@
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/ci (49)",
+   "scripts/ci (50)",
    "scripts/legacy (21)",
    "scripts/db-audit (20)"
   ],
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "chore(inventario): estado real do repo e do banco [auto] (#1854)",
+   "fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)",
+   "chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)",
    "fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)",
-   "fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)",
-   "chore(lint): passa a lintar as edge functions no eslint e no ratchet (#1839)",
-   "chore: atualiza o grafo do Graphify [auto] (#1852)",
-   "chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)"
+   "fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

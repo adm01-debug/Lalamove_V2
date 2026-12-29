@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `e99970fe42c81a29f89d97ab72bbbe86f2bbe990` (2026-12-28T22:26:57Z).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `f6e1b6d5d537a73516eaa2d7873cd143fad5841a` (2026-12-28T23:20:10Z).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1508), SQL (425), Markdown (193), JavaScript (168), JSON (59), YAML (19), Shell (11), Python (8)
+- linguagens: TypeScript (1508), SQL (425), Markdown (193), JavaScript (170), JSON (60), YAML (19), Shell (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2453 |
-| arquivos_codigo | 1674 |
-| linhas_codigo | 244129 |
+| arquivos_total | 2456 |
+| arquivos_codigo | 1676 |
+| linhas_codigo | 244405 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -49,9 +49,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 107 |
 | migrations | 375 |
 | cron_jobs | 39 |
-| testes | 700 |
+| testes | 701 |
 | workflows | 13 |
-| scripts | 150 |
+| scripts | 151 |
 | docs_md | 193 |
 
 ## Onde ficam as coisas
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - testes: co-localizado (__tests__) (300), supabase/functions/<edge> (190), co-localizado (*.test) (78)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/ci (49), scripts/legacy (21), scripts/db-audit (20)
+- scripts: scripts/ci (50), scripts/legacy (21), scripts/db-audit (20)
 - rotas: src/App.tsx
 - menu: src/components/layout/AppLayout.tsx, src/components/layout/MobileBottomNav.tsx, src/components/layout/sidebar-config.ts, src/lib/shortcuts.ts, src/routes/route-config.ts
 - docs: docs (42), (raiz) (5), .github (1)
@@ -327,26 +327,26 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16801 nós · 37377 arestas · 1115 comunidades · grafo do commit `e99970fe`
-- comunidades maiores: card.tsx (237), vitest (211), icones-lucide.tsx (198), cn (195), jsonResponse (191), @tanstack/react-query (184), RolesPage.tsx (159), schemas.ts (151), drivers.ts (141), ref_node_url (137), ref_node_fs (136), NewOrderDialog (132)
+- 16816 nós · 37411 arestas · 1157 comunidades · grafo do commit `f6e1b6d5`
+- comunidades maiores: cn (276), lucide-react (271), vitest (213), react (208), icones-lucide.tsx (198), contract.ts (180), App.tsx (161), useMessaging.ts (159), @tanstack/react-query (156), OrdersPage.tsx (147), ref_node_url (140), ref_node_fs (138)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), jsonResponse() (supabase/functions/_shared/contract.ts), useAuth() (src/hooks/useAuth.tsx), resolveContractVersion() (supabase/functions/_shared/contract.ts), buildErrorBody() (supabase/functions/_shared/contract.ts), usePermissions() (src/hooks/usePermissions.ts), corsFor() (supabase/functions/_shared/cors.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (126)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (123)
 - inventario/estado/rotas.json (27)
 - package-lock.json (22)
 - supabase/migrations-ledger.txt (22)
 - package.json (20)
 - supabase/functions/lalamove-api/index.ts (16)
 - docs/ci/MATRIZ_EDGE_TABELA.md (12)
-- src/components/layout/Header.tsx (12)
 - src/components/layout/Sidebar.tsx (12)
 - supabase/functions/send-notification/index.ts (12)
+- src/components/layout/Header.tsx (11)
 - .github/workflows/ci.yml (10)
 - docs/agentes/mapa-repo.md (10)
 - performance-budget.json (10)
-- src/components/layout/AppLayout.tsx (10)
 - supabase/functions/lalamove-webhook/index.ts (10)
+- src/components/layout/AppLayout.tsx (9)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -442,6 +442,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-28 `f6e1b6d` chore(inventario): estado real do repo e do banco [auto] (#1854)
+- 2026-12-28 `b039022` fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)
+- 2026-12-28 `c70ad56` chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)
 - 2026-12-28 `e99970f` fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)
 - 2026-12-28 `efefe13` fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)
 - 2026-12-28 `e40f95c` chore(lint): passa a lintar as edge functions no eslint e no ratchet (#1839)
@@ -454,9 +457,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-27 `d94a213` ci(db): replay das migrations do zero em Postgres descartavel (#1838)
 - 2026-12-27 `cfad6b3` fix(ci): o job "E2E por papel" roda so o RBAC (#1834)
 - 2026-12-27 `a104e67` fix(ci): guarda local de segredos aceita nome longo que ja esta na main (#1831)
-- 2026-12-27 `4b90049` fix(tests): timeout real e DOM limpo nos 9 testes herdados (#1825)
-- 2026-12-27 `8ae39f9` chore(db): permissoes das visoes de operador (#1828)
-- 2026-12-27 `50f3d5b` ci: aviso de falha guarda na fila só o último de cada workflow (#1827)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
