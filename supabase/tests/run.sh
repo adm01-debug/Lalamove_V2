@@ -276,6 +276,13 @@ run_sql() {
 
 if [ "$EXTERNAL_PG" = 1 ]; then
   echo "usando Postgres externo em $PGHOST:${PGPORT:-5432}"
+  # Uma checagem so perdia a corrida: o container do service passa pelo init
+  # (server stopped) e o job comeca antes do segundo start, com "Postgres
+  # externo nao respondeu" mesmo com o banco bom.
+  for _ in $(seq 1 60); do
+    if pg_isready -q 2>/dev/null; then break; fi
+    sleep 1
+  done
   pg_isready -q || { echo "Postgres externo nao respondeu"; exit 1; }
 else
   echo "subindo $CONT (postgres:16-alpine na porta $PORT)..."

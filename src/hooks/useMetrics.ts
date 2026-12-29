@@ -124,7 +124,7 @@ async function fetchApprovalMetrics(): Promise<ApprovalMetrics> {
 
   const { count: totalDrivers } = await supabase
     .from('drivers')
-    .select('*', { count: 'exact', head: true });
+    .select('id', { count: 'exact', head: true });
 
   const rate = autoApprovalRate(totalDrivers || 0, (approvals || []).map((a) => a.driver_id));
 

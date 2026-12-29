@@ -43,6 +43,7 @@ import { useHighlightParam } from '@/hooks/useHighlightParam';
 import { useOverlayParam } from '@/hooks/useOverlayParam';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { concluirTarefa, iniciarTarefa } from '@/services/navigationTelemetry';
+import { TELEFONE_RESTRITO } from '@/lib/telefoneRestrito';
 
 /** `?status=` fora da lista cai em ALL; `normalizarTamanho` ja cobre `size`. */
 const OPCOES_STATUS = { replace: true, resetar: ['page'] } as const;
@@ -275,11 +276,11 @@ export function OrdersPage() {
         'Pedido interno': o.internalOrderId ?? '',
         Status: o.status,
         Cliente: o.customerName,
-        'Telefone cliente': o.customerPhone,
+        'Telefone cliente': o.customerPhone === TELEFONE_RESTRITO ? '' : o.customerPhone,
         Coleta: o.pickupAddress,
         Entrega: o.deliveryAddress,
         Motorista: o.driverName ?? '',
-        'Telefone motorista': o.driverPhone ?? '',
+        'Telefone motorista': o.driverPhone === TELEFONE_RESTRITO ? '' : (o.driverPhone ?? ''),
         'Agendado para': o.scheduledAt ? format(o.scheduledAt, 'dd/MM/yyyy HH:mm') : '',
         'Entrega estimada': o.estimatedDelivery ? format(o.estimatedDelivery, 'dd/MM/yyyy HH:mm') : '',
         'Entrega realizada': o.actualDelivery ? format(o.actualDelivery, 'dd/MM/yyyy HH:mm') : '',

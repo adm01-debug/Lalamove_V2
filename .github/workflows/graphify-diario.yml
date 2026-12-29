@@ -33,7 +33,7 @@ defaults:
 jobs:
   regerar:
     name: Regerar o grafo
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     timeout-minutes: 30
     permissions:  # zizmor: ignore[excessive-permissions]
       contents: write

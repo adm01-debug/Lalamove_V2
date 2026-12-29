@@ -33,7 +33,7 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     # cabe publicar tudo e, se preciso, voltar atras
     timeout-minutes: 25
     env:

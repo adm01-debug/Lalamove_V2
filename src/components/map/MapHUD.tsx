@@ -87,6 +87,7 @@ export function MapHUD({
     const phone = selectedTracking.driver?.phone || '';
     const link = toConversaUrl(phone);
     if (link) openExternal(link);
+    else toast.info('Telefone do motorista não disponível para conversa.');
   };
 
   const dispararAlertaCritico = async () => {
