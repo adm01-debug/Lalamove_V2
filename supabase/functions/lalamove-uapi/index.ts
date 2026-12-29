@@ -14,7 +14,8 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
-import { ocultarTelefones, papeisDaAcao } from "./acesso.ts";
+import { papeisDaAcao } from "./acesso.ts";
+import { ocultarTelefones } from "../_shared/telefoneRestrito.ts";
 import { enfileirarEscrita, resolverEscrita, vaiParaFila } from "./escritaUapi.ts";
 import { statusPodeAvancar, UAPI_STATUS_PARA_LOCAL } from "./import-status.ts";
 import {
