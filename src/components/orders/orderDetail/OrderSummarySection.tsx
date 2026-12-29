@@ -1,7 +1,10 @@
 import { MapPin, Phone, User } from 'lucide-react';
 import type { Order } from './tipos';
+import { TELEFONE_RESTRITO } from '@/lib/telefoneRestrito';
 
 export function OrderSummarySection({ order }: { order: Order }) {
+  // A visao entrega a mascara no lugar do numero para quem nao pode ver contato.
+  const telefoneVisivel = !!order.customerPhone && order.customerPhone !== TELEFONE_RESTRITO;
   return (
     <>
       {/* Customer Info */}
@@ -11,7 +14,7 @@ export function OrderSummarySection({ order }: { order: Order }) {
           Cliente
         </h3>
         <p className="font-medium text-foreground">{order.customerName}</p>
-        {order.customerPhone && (
+        {telefoneVisivel && (
           <div className="flex items-center gap-2 mt-2 text-sm text-muted-foreground">
             <Phone aria-hidden="true" className="w-4 h-4" />
             {order.customerPhone}
