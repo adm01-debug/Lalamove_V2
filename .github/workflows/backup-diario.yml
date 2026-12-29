@@ -14,6 +14,7 @@
 # GitHub, que sobrevive a perder o acesso ao painel.
 #
 # Secrets:
+#   BACKUP_ENCRYPTION_KEY — obrigatorio. Sem ele o job FALHA e nada e publicado.
 #   SUPABASE_DB_URL  — obrigatorio. O job sai VERDE com aviso quando ele nao
 #                      existe (mesma convencao do job `banco` de contexto.yml),
 #                      para que a falta do secret nao vire 30 runs vermelhos por
@@ -99,12 +100,30 @@ jobs:
             exit 1
           fi
 
+      - name: Criptografar o backup
+        if: env.BACKUP_SKIPPED != '1'
+        env:
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BACKUP_ENCRYPTION_KEY:-}" ]; then
+            rm -f ./backups/*.sql.gz
+            echo "::error::Secret BACKUP_ENCRYPTION_KEY nao definido — backup NAO publicado."
+            exit 1
+          fi
+          for f in ./backups/*.sql.gz; do
+            openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in "$f" -out "$f.enc" -pass env:BACKUP_ENCRYPTION_KEY
+            # So apaga o original depois de provar que a copia abre e e identica.
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in "$f.enc" -pass env:BACKUP_ENCRYPTION_KEY | cmp - "$f"
+            rm -f "$f"
+          done
+
       - name: Publicar o backup como artefato (retencao de 35 dias)
         if: env.BACKUP_SKIPPED != '1'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: backup-banco
-          path: backups/*.sql.gz
+          path: backups/*.sql.gz.enc
           if-no-files-found: error
           retention-days: 35
 

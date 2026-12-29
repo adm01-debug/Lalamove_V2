@@ -10,7 +10,7 @@ o plano.
 
 | Peça | O que faz | Quando roda |
 | --- | --- | --- |
-| `.github/workflows/backup-diario.yml` | `pg_dump` de `public`, comprime, verifica e publica como artefato `backup-banco` (retenção 35 dias) | todo dia, 05:17 UTC (02:17 BRT) |
+| `.github/workflows/backup-diario.yml` | `pg_dump` de `public`, comprime, verifica, criptografa (AES-256) e publica como artefato `backup-banco` (retenção 35 dias) | todo dia, 05:17 UTC (02:17 BRT) |
 | `scripts/backup.sh` | o dump em si + as verificações (tamanho mínimo, `gzip -t`, presença das tabelas centrais) | chamado pelo workflow |
 | `.github/workflows/restore-drill.yml` | baixa o último `backup-banco`, restaura num Postgres descartável e compara linha a linha com o dump | dia 1 de cada mês, 05:47 UTC |
 | `scripts/restore-drill.sh` | o restore e a conferência | chamado pelo workflow |
@@ -32,6 +32,9 @@ session). Sem ele:
 Essa é a mesma convenção do job `banco` de `contexto.yml`: falta de secret não pinta 30 runs vermelhos por
 mês, mas também não finge que existe backup.
 
+`BACKUP_ENCRYPTION_KEY` — a senha dos arquivos publicados. Sem ela o backup diário **falha** e nada é
+publicado. Guardar uma cópia fora do GitHub: sem a senha, nenhum backup criptografado abre.
+
 ## Como conferir que o backup está rodando
 
 ```sh
@@ -48,7 +51,9 @@ Só o dono faz, e só quando precisar. O dump **não** contém `auth` e `storage
 arquivos voltam pelo backup nativo do Supabase.
 
 1. Baixar o artefato do run desejado (Actions → Backup diario do banco → Artifacts → `backup-banco`).
-2. Descomprimir: `gunzip backup_AAAAMMDD_HHMMSS.sql.gz`.
+2. Abrir e descomprimir (com a senha em `BACKUP_ENCRYPTION_KEY`):
+   `openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in backup_AAAAMMDD_HHMMSS.sql.gz.enc -out backup.sql.gz -pass env:BACKUP_ENCRYPTION_KEY`
+   e depois `gunzip backup.sql.gz`.
 3. Escolher o destino:
    - **projeto Supabase novo** (recomendado para ensaio): criar projeto, pegar a URL direta do banco e
      rodar `psql "$URL" -v ON_ERROR_STOP=1 -f backup_....sql`;
