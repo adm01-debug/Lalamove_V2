@@ -1,6 +1,6 @@
--- Telas leem paradas e mensagens por `lalamove_stops_operator_view` e
--- `notification_messages_operator_view` (20270110009000). As tabelas passam a liberar
--- coluna a coluna; coluna nova entra liberada quando este bloco for repetido.
+-- Telefone por papel, parte 2: telas leem paradas, mensagens, pedidos e motoristas pelas visoes (20270110009000 e
+-- 20270110012000). As tabelas passam a liberar coluna a coluna, sem telefone nem observacao; coluna nova entra liberada
+-- quando este bloco for repetido.
 -- Aplicar SO depois que as telas publicadas lerem pelas visoes.
 -- Gravacao, regras de linha e chave de servico nao mudam.
 -- Rodar de novo da o mesmo resultado. Volta: supabase/rollbacks/, mesmo nome.
@@ -12,12 +12,16 @@ DECLARE
 BEGIN
   FOR alvo IN
     SELECT * FROM (VALUES
-      ('lalamove_stops',        'lalamove_stops_operator_view',        ARRAY['contact_phone']),
-      ('notification_messages', 'notification_messages_operator_view', ARRAY['recipient_phone', 'body_preview', 'metadata'])
+      ('lalamove_stops',        'lalamove_stops_operator_view',        ARRAY['contact_phone', 'remarks']),
+      ('notification_messages', 'notification_messages_operator_view', ARRAY['recipient_phone', 'body_preview', 'metadata',
+                                                                             'error_code', 'client_message_id', 'provider_message_id']),
+      ('drivers',               'drivers_safe_view',                   ARRAY['phone', 'notes', 'blacklist_reason']),
+      ('lalamove_orders',       'orders_operator_view',                ARRAY['customer_phone', 'driver_phone', 'pickup_contact_phone',
+                                                                             'internal_notes', 'cancellation_notes', 'metadata'])
     ) AS t(tabela, visao, pela_visao)
   LOOP
     IF to_regclass('public.' || alvo.visao) IS NULL THEN
-      RAISE EXCEPTION 'falta a visao %: aplique a 20270110009000 antes', alvo.visao;
+      RAISE EXCEPTION 'falta a visao %: aplique antes a migration que a cria', alvo.visao;
     END IF;
 
     SELECT string_agg(quote_ident(attname), ', ' ORDER BY attnum)

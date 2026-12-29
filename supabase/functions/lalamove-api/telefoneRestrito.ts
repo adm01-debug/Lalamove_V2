@@ -23,8 +23,9 @@ export const ACOES_COM_TELEFONE = new Set([
  * acusa o padrao por heuristica, mas nao ha alternancia aninhada nem repeticao
  * sobre grupo ambiguo: cada trecho tem tamanho fixo e o pior caso e linear.
  */
-// eslint-disable-next-line security/detect-unsafe-regex
-const TELEFONE_NO_TEXTO = /(?<!\d)(\+?55[\s.-]?)?\(?\d{2}\)?[\s.-]?9?[\s.-]?\d{4}[\s.-]?\d{4}(?!\d)/g;
+const TELEFONE_NO_TEXTO =
+  // eslint-disable-next-line security/detect-unsafe-regex
+  /(?<!\d)(?:(?:\+?55[\s.-]?)?\(?\d{2}\)?[\s.-]?9?[\s.-]?\d{4}[\s.-]?\d{4}|9\d{4}[\s.-]?\d{4}|[2-5]\d{3}-\d{4})(?!\d)/g;
 
 export const mascararTelefones = (texto: string) => texto.replace(TELEFONE_NO_TEXTO, TELEFONE_RESTRITO);
 

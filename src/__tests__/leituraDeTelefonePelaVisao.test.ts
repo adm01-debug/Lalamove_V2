@@ -11,6 +11,13 @@ const FONTES = import.meta.glob<string>(
 );
 
 const LEITURA_DIRETA = /\.from\(\s*['"](lalamove_orders|drivers|lalamove_stops|notification_messages)['"]\s*\)\s*\.select\(/g;
+/** O que a tabela nao entrega: telefone, e texto livre onde alguem pode ter digitado um. */
+const SO_PELA_VISAO: Record<string, RegExp> = {
+  lalamove_orders: /\*|phone|internal_notes|cancellation_notes|\bmetadata\b/,
+  drivers: /\*|\bphone\b|\bnotes\b|blacklist_reason/,
+  lalamove_stops: /\*|phone|remarks/,
+  notification_messages: /\*|phone|body_preview|metadata|error_code|_message_id/,
+};
 /** Vinculos que chegam nessas tabelas, pelo nome ou pela coluna, sem e com `!dica`. */
 const VINCULOS = [
   /(?<![\w.])(lalamove_orders|drivers|lalamove_stops|notification_messages|driver_id|order_id|stop_id)\s*\(([^()]*)\)/g,
@@ -31,11 +38,10 @@ function problemas(fonte: string): string[] {
   for (const m of fonte.matchAll(LEITURA_DIRETA)) {
     // Tira os vinculos entre parenteses: eles sao conferidos na regra de baixo.
     const colunas = colunasDoSelect(fonte, fonte.slice(m.index + m[0].length)).replace(/\([^()]*\)/g, '');
-    const soPelaVisao = m[1] === 'notification_messages' ? /\*|phone|body_preview|metadata/ : /\*|phone/;
-    if (soPelaVisao.test(colunas)) achados.push(`${m[1]}: ${colunas.trim().slice(0, 60)}`);
+    if (SO_PELA_VISAO[m[1]].test(colunas)) achados.push(`${m[1]}: ${colunas.trim().slice(0, 60)}`);
   }
   for (const m of VINCULOS.flatMap((v) => [...fonte.matchAll(v)])) {
-    if (/\*|\bphone\b|_phone\b/.test(m[2])) achados.push(`${m[1]}(${m[2].trim().slice(0, 60)})`);
+    if (/\*|\bphone\b|_phone\b|\b(internal_|cancellation_)?notes\b|\bremarks\b|\bblacklist_reason\b/.test(m[2])) achados.push(`${m[1]}(${m[2].trim().slice(0, 60)})`);
   }
   return achados;
 }
@@ -49,6 +55,8 @@ describe('telefone so se le pelas visoes', () => {
     expect(problemas(".from('lalamove_stops')\n .select('address, contact_phone')")).toHaveLength(1);
     expect(problemas(".from('notification_messages').select('status, body_preview')")).toHaveLength(1);
     expect(problemas(".from('notification_messages').select('status, created_at')")).toEqual([]);
+    expect(problemas(".from('lalamove_stops').select('address, remarks')")).toHaveLength(1);
+    expect(problemas(".from('drivers').select('id, notes')")).toHaveLength(1);
     expect(problemas(".from('lalamove_orders').select('id, drivers:drivers_safe_view (name, phone)')")).toEqual([]);
   });
 

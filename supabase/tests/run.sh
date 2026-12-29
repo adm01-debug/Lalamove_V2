@@ -354,6 +354,13 @@ cat "$HERE/telefone_digitado.setup.sql" \
   "$MIG/20270110009500_telefone_digitado_fica_no_pedido.sql" \
   "$HERE/telefone_digitado.test.sql" | run_sql
 
+# Operador, leitor e conta sem papel nao leem telefone inteiro. Banco proprio; as migrations entram duas vezes.
+echo "--- telefone_por_papel.test.sql"
+P1="$MIG/20270110012000_telefone_por_papel_cadastros_e_observacoes.sql"
+P2="$MIG/20270110013000_leitura_pelas_visoes.sql"
+cat "$HERE/telefone_por_papel.setup.sql" "$MIG/20270110009000_visoes_de_paradas_e_mensagens.sql" \
+  "$P1" "$P2" "$P1" "$P2" "$HERE/telefone_por_papel.test.sql" | run_sql
+
 # RPCs de Metricas de Entregas e Mapa de Calor, sobre a migration real e o
 # mesmo fixture do vitest de paridade. Banco proprio (ver o setup).
 echo "--- agregados_de_entrega.test.sql"

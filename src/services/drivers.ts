@@ -565,7 +565,7 @@ export type RiskState = {
 };
 
 export async function captureRiskState(driverId: string): Promise<RiskState | null> {
-  const { data } = await supabase.from('drivers')
+  const { data } = await supabase.from('drivers_safe_view')
     .select('status, blacklisted, whitelisted, risk_level, risk_score, blacklist_reason')
     .eq('id', driverId)
     .maybeSingle();

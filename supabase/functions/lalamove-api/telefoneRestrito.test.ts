@@ -38,6 +38,7 @@ Deno.test("so telefone e mascarado no texto", () => {
   const texto = "Pedido 12345678, sala 101, 0800 123 4567, CEP 80000-000";
   assertEquals(mascararTelefones(texto), texto);
   assertEquals(ocultarTelefones({ stops: [{ remarks: "Zap 5562988887777" }] }), { stops: [{ remarks: `Zap ${TELEFONE_RESTRITO}` }] });
+  assertEquals(mascararTelefones("Ligar 98888-7777, 988887777 ou 3222-1111"), `Ligar ${TELEFONE_RESTRITO}, ${TELEFONE_RESTRITO} ou ${TELEFONE_RESTRITO}`);
 });
 
 Deno.test("sem mascara nao consulta o banco", async () => {

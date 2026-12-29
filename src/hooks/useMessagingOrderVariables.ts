@@ -21,7 +21,6 @@ const COLUNAS_PEDIDO = [
   'scheduled_at',
   'estimated_delivery',
   'share_link',
-  'internal_notes',
   'requires_pod',
   'pickup_latitude',
   'pickup_longitude',
@@ -137,12 +136,12 @@ export function useVariaveisDoPedido(orderId: string | null) {
     staleTime: 60_000,
     queryFn: async (): Promise<VariaveisDePrevia> => {
       if (!orderId) return {};
-      // Telefone vem da visao, que decide pelo papel; a tabela nao o entrega.
+      // Telefone e observacao vem da visao, que decide pelo papel; a tabela nao os entrega.
       const [{ data: pedido, error }, { data: telefones, error: erroTelefones }] = await Promise.all([
         supabase.from('lalamove_orders').select(COLUNAS_PEDIDO).eq('id', orderId).maybeSingle(),
         supabase
           .from('orders_operator_view')
-          .select('customer_phone, pickup_contact_phone')
+          .select('customer_phone, pickup_contact_phone, internal_notes')
           .eq('id', orderId)
           .maybeSingle(),
       ]);
