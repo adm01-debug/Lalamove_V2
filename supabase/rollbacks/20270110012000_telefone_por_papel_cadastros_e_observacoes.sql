@@ -22,6 +22,10 @@ END
 $$;
 GRANT ALL ON public.vw_cadastros_externos, public.vw_colaboradores TO authenticated;
 
+-- Leitura das tabelas base que esta migration liberou. Desfaz antes das visoes voltarem a rodar como o
+-- dono. O ACL por coluna que existia antes continua intacto: nao se recria aqui.
+REVOKE SELECT ON public.drivers, public.lalamove_orders FROM authenticated;
+
 CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text)
 RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
   SELECT regexp_replace(

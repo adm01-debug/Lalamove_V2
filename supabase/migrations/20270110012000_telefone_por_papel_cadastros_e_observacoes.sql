@@ -54,6 +54,38 @@ $$;
 REVOKE ALL ON public.vw_cadastros_externos, public.vw_colaboradores FROM anon, authenticated;
 GRANT SELECT ON public.vw_cadastros_externos, public.vw_colaboradores TO authenticated;
 
+-- Sem security_invoker as visoes liam a base como o dono. Com true quem consulta precisa do SELECT da
+-- tabela base, senao a tela para para todos com `permission denied for table` (42501). Medido nas cinco
+-- personas antes e depois desta migration (ver cabecalho).
+DO $$
+DECLARE
+  tabela text;
+  tinha_escrita boolean;
+BEGIN
+  FOREACH tabela IN ARRAY ARRAY['drivers', 'lalamove_orders'] LOOP
+    IF to_regclass('public.' || tabela) IS NULL THEN
+      RAISE EXCEPTION 'falta a tabela public.%', tabela;
+    END IF;
+
+    tinha_escrita := has_table_privilege('authenticated', 'public.' || tabela,
+                                         'INSERT, UPDATE, DELETE, TRUNCATE');
+
+    EXECUTE format('GRANT SELECT ON public.%I TO authenticated', tabela);
+
+    IF NOT has_table_privilege('authenticated', 'public.' || tabela, 'SELECT') THEN
+      RAISE EXCEPTION '%: authenticated ficou sem leitura da base', tabela;
+    END IF;
+    IF NOT tinha_escrita AND has_table_privilege('authenticated', 'public.' || tabela,
+                                                 'INSERT, UPDATE, DELETE, TRUNCATE') THEN
+      RAISE EXCEPTION '%: a migration liberou escrita nova', tabela;
+    END IF;
+    IF has_table_privilege('anon', 'public.' || tabela, 'SELECT') THEN
+      RAISE EXCEPTION '%: anon passou a ler a base', tabela;
+    END IF;
+  END LOOP;
+END
+$$;
+
 -- Numero em texto livre. Alem do numero com DDD, o celular e o fixo escritos sem DDD.
 CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text)
 RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
