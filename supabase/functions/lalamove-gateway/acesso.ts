@@ -9,10 +9,10 @@ const GERENCIA = ["admin", "manager"];
 export const PAPEIS_POR_ACAO: Readonly<Record<string, readonly string[]>> = {
   // Cartoes do painel inicial
   status: [...GERENCIA, "operator", "viewer"],
+  cities: [...GERENCIA, "operator", "viewer"],
   wallet: [...GERENCIA, "operator"],
   // Telas de configuracao, que ja exigem gerente
   test: GERENCIA,
-  cities: GERENCIA,
   vehicles: GERENCIA,
   service_areas: GERENCIA,
   user: GERENCIA,

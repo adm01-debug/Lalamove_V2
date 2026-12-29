@@ -31,6 +31,8 @@ import { corsFor } from "../_shared/cors.ts";
 import { checkNetworkAccess, mensagemDeRecusa, type NetworkAccess } from "../_shared/networkGuard.ts";
 import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
+import { ACOES_COM_TELEFONE, completarTelefones, ocultarTelefones } from "../_shared/telefoneRestrito.ts";
+import { papeisDaAcao, VE_TELEFONE } from "./acesso.ts";
 import { normalizePhone } from "../_shared/phone.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
@@ -1504,34 +1506,16 @@ serve(async (req) => {
     // C-005: a função só era protegida por `verify_jwt = true` (existe sessão,
     // não que o papel autorize). O cliente é service_role, então a RLS não
     // segurava nada: viewer criava pedido pago, cancelava e repontava o webhook
-    // da conta. Papel mínimo por ação, abaixo.
-    const PAPEIS_POR_ACAO: Record<string, string[]> = {
-      cities: ['viewer'],
-      'get-order': ['viewer'],
-      'fetch-order': ['viewer'],
-      'user-info': ['viewer'],
-      'city-info': ['viewer'],
-      'get-driver': ['viewer'],
-      quotation: ['operator'],
-      'comparar-cotacao': ['operator'],
-      order: ['operator'],
-      cancel: ['operator'],
-      'edit-order': ['operator'],
-      'change-driver': ['manager'],
-      'priority-fee': ['manager'],
-      'fetch-orders-bulk': ['manager'],
-      sync: ['manager'],
-      'set-webhook': ['admin'],
-      'webhook-selftest': ['admin'],
-    };
-    const papeisAceitos = PAPEIS_POR_ACAO[action];
+    // da conta. Papéis por ação em `acesso.ts`.
+    const papeisAceitos = papeisDaAcao(action);
+    if (!papeisAceitos) return erro(req, 'Invalid action', 400);
     const authHeader = req.headers.get('Authorization') ?? '';
     const bearer = authHeader.replace(/^Bearer\s+/i, '').trim();
     const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
     // Chamadas internas (job-worker) usam a service_role e não têm linha em
     // user_roles — sem esta saída o sync de pedidos pararia.
     const chamadorServico = serviceKey.length > 0 && bearer === serviceKey;
-    if (papeisAceitos && !chamadorServico) {
+    if (!chamadorServico) {
       const authCheck = await requireRole(req, papeisAceitos, corsFor(req));
       if (authCheck.error) return authCheck.error;
     }
@@ -1940,7 +1924,20 @@ serve(async (req) => {
         const editOrderId = body.orderId as string;
         // `orderId` identifica o pedido na URL do PATCH e não pode viajar
         // dentro do `data` enviado à Lalamove.
-        const { orderId: _editOrderIdField, ...editPatch } = body;
+        const editPatch = { ...body };
+        delete editPatch.orderId;
+        if (Array.isArray(editPatch.stops)) {
+          const stops = await completarTelefones(editPatch.stops, async () => {
+            const { data, error } = await supabase
+              .from('lalamove_stops')
+              .select('stop_index, stop_id, contact_phone, remarks, lalamove_orders!inner(lalamove_id)')
+              .eq('lalamove_orders.lalamove_id', editOrderId);
+            if (error) throw error;
+            return data ?? [];
+          });
+          if (!stops) return erro(req, 'Telefone da parada nao encontrado. Informe o numero, no telefone ou na observacao, e tente de novo.', 422);
+          editPatch.stops = stops;
+        }
         result = await editOrder(editOrderId, editPatch);
         break;
       }
@@ -2441,6 +2438,9 @@ serve(async (req) => {
     // e o pedido JA foi cancelado nesse ponto - antes o erro virava 500 e o
     // front dizia que o cancelamento falhou. O corpo `{data:{success:true}}`
     // existe e o lalamove-gateway/ o front esperam JSON, entao sai como 200.
+    if (ACOES_COM_TELEFONE.has(action) && !chamadorServico && (await requireRole(req, [...VE_TELEFONE], corsFor(req))).error) {
+      result = { ...result, data: ocultarTelefones(result.data) };
+    }
     return jsonResponse(result, statusDaBorda(result.status), { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
 
   } catch (error) {

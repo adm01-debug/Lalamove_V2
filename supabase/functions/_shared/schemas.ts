@@ -718,6 +718,8 @@ const lalamoveUapiV1 = z.discriminatedUnion("action", [
   }),
   z.object({ action: z.literal("status") }),
   z.object({ action: z.literal("refresh-token") }),
+  // So diz se as chaves da API v3 estao configuradas; exige administrador no handler.
+  z.object({ action: z.literal("v3-keys-status") }),
   // ── pedidos ──
   z.object({
     action: z.literal("list-orders"),

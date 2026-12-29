@@ -46,19 +46,3 @@ export const PAPEIS_POR_ACAO: Readonly<Record<string, readonly string[]>> = {
 export function papeisDaAcao(acao: string | null): string[] | null {
   return acao !== null && Object.hasOwn(PAPEIS_POR_ACAO, acao) ? [...PAPEIS_POR_ACAO[acao]] : null;
 }
-
-const TELEFONE_RESTRITO = "***RESTRITO***";
-
-/** Copia a resposta trocando todo campo de telefone. Abaixo de gerente, a tela nao mostra o numero. */
-export function ocultarTelefones(valor: unknown): unknown {
-  if (Array.isArray(valor)) return valor.map(ocultarTelefones);
-  if (!valor || typeof valor !== "object") return valor;
-  return Object.fromEntries(
-    Object.entries(valor).map(([chave, v]) => [
-      chave,
-      /phone|mobile|telefone|celular/i.test(chave) && (typeof v === "string" || typeof v === "number") && v !== ""
-        ? TELEFONE_RESTRITO
-        : ocultarTelefones(v),
-    ]),
-  );
-}
