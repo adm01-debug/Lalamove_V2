@@ -29,7 +29,7 @@
 - **P-15** (2026-12-07): pipeline de escalonamento de alertas — **verificado em produção**. Migration `20261121193000` aplicada, `alert_configurations` com 16 linhas, tela com switch + destinatários funcionando (`AlertConfigCard.tsx` L238/L251-256). `escalated_at` = 0 porque o seed nasce desligado — ligar é decisão de operação. Ver `P-15-pipeline-escalonamento-alertas.md`.
 
 ## Itens obsoletos (2026-11-20)
-- **P-07, P-08, P-09**: marcados OBSOLETOS após verificação no banco de produção (2026-11-20). As lacunas listadas no `docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md` já estavam resolvidas no schema real (search_path 47/47, RLS de geo_blocks com 5 policies, enums de status). Os arquivos individuais guardam a evidência da verificação.
+- **P-07, P-08, P-09**: marcados OBSOLETOS após verificação no banco de produção (2026-11-20). As lacunas listadas no glossário/lacunas gerado na branch `contexto` já estavam resolvidas no schema real (search_path 47/47, RLS de geo_blocks com 5 policies, enums de status). Os arquivos individuais guardam a evidência da verificação.
 
 ## Adiados para a V3 (decisão do dono, 2026-11-21)
 A **V3 será concorrente do Lalamove** (plataforma própria de motoristas); a **V2 atual é parceira** (opera via operador/parceiros). P-02 e P-03 NÃO são executados no escopo V2:

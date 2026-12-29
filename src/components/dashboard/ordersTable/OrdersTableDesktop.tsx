@@ -68,6 +68,10 @@ const OrderRow = memo(function OrderRow({
       <td className="p-4" onClick={(e) => e.stopPropagation()}>
         <Checkbox
           checked={isSelected}
+          // Sem nome, o leitor de tela anuncia so "caixa de selecao, nao marcada"
+          // em cada linha: nao da para saber qual pedido se esta selecionando antes
+          // de uma acao em lote. WCAG 4.1.2.
+          aria-label={`Selecionar pedido ${order.internalOrderId || order.lalamoveId}`}
           onCheckedChange={(checked) => onToggleSelect(order.id, checked as boolean)}
           className="rounded-md border-primary/20"
         />
@@ -210,6 +214,7 @@ export function OrdersTableDesktop({
             <th scope="col" className="p-4 w-[40px]">
               <Checkbox
                 checked={isAllSelected}
+                aria-label="Selecionar todos os pedidos da página"
                 onCheckedChange={(checked) => onToggleAll(checked as boolean)}
                 className="rounded-md border-primary/20"
               />

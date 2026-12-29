@@ -127,6 +127,15 @@ export function ApprovalsPage() {
   // detalhe, então rola até o card pedido e o destaca.
   const { highlightId, clearHighlight } = useHighlightParam();
   useHighlightScroll(highlightId);
+  /**
+   * WCAG 2.1.4 (Character Key Shortcuts): `a`/`x`/`j`/`k` sao teclas unicas sem
+   * modificador. O criterio aceita tres remedios — desligar, remapear, ou valer
+   * so com foco — e este ref implementa o terceiro: o listener vive na fila, nao
+   * em `window`. Em `window`, letra solta no modo de navegacao do leitor de tela
+   * (onde `k`, `x` e `a` sao navegacao rapida do NVDA/JAWS) aprovava ou
+   * reprovava motorista sem o operador querer.
+   */
+  const filaRef = useRef<HTMLDivElement>(null);
   const highlightConsumidoRef = useRef(false);
   useEffect(() => {
     if (!highlightId || highlightConsumidoRef.current || !pendingApprovals.length) return;
@@ -280,8 +289,13 @@ export function ApprovalsPage() {
       if (acao === 'aprovar') handleApprove(alvo);
       else handleReject(alvo);
     };
-    window.addEventListener('keydown', aoTeclar);
-    return () => window.removeEventListener('keydown', aoTeclar);
+    // Preso a fila: a tecla so chega quando o foco esta dentro dela (os botoes
+    // de cada card ja sao focaveis por Tab, e o proprio container aceita foco
+    // programatico por `tabIndex={-1}`).
+    const fila = filaRef.current;
+    if (!fila) return;
+    fila.addEventListener('keydown', aoTeclar);
+    return () => fila.removeEventListener('keydown', aoTeclar);
   }, [aba, itemFoco, pendingApprovals, isProcessing, permanent, setItemFoco, handleApprove, handleReject]);
   // Guarda a fila para leitura offline.
   useEffect(() => {
@@ -602,7 +616,10 @@ export function ApprovalsPage() {
                 />
               ) : (
                 <motion.div
-                  className="space-y-4 overflow-y-auto"
+                  ref={filaRef}
+                  tabIndex={-1}
+                  aria-label="Fila de aprovações pendentes. Com o foco aqui: A aprova, X reprova, J e K andam na fila."
+                  className="space-y-4 overflow-y-auto outline-none"
                   variants={containerVariants}
                   initial="hidden"
                   animate="visible"

@@ -160,7 +160,7 @@ export function useUpdateGeoDefaults() {
       const { data: userData } = await supabase.auth.getUser();
       const { error } = await supabase
         .from('geo_defaults')
-        .update({ ...args, updated_by: userData.user?.id ?? null, updated_at: new Date().toISOString() })
+        .update({ ...args, updated_by: userData.user?.id ?? null })
         .eq('id', true);
       if (error) throw error;
     },
@@ -273,7 +273,6 @@ export function useUpdateGeoSetting() {
             function: args.function,
             provider: args.provider,
             fallback_provider: args.fallback_provider,
-            updated_at: new Date().toISOString(),
           },
           { onConflict: 'function' },
         );
@@ -303,7 +302,6 @@ export function useUpdateGeoBudget() {
             monthly_limit_usd: args.monthly_limit_usd,
             hard_stop: args.hard_stop,
             alert_at_pct: args.alert_at_pct,
-            updated_at: new Date().toISOString(),
           },
           { onConflict: 'provider' },
         );

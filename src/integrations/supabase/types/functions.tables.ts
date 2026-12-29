@@ -47,6 +47,7 @@ export type functions_t = {
           p_metadata?: Json
           p_payload: Json
           p_priority?: number
+          p_run_at?: string | null
           p_type: string
         }
         Returns: string
@@ -138,6 +139,19 @@ export type functions_t = {
         }
         Returns: undefined
       }
+      delivery_metrics_manager: {
+        Args: { p_days?: number }
+        Returns: {
+          avg_value: number | null
+          cached_at: string | null
+          cancelled_orders: number | null
+          completed_orders: number | null
+          delivery_date: string
+          in_progress_orders: number | null
+          total_orders: number | null
+          total_value: number | null
+        }[]
+      }
       driver_stats_manager: {
         Args: { p_limit?: number; p_metrica?: string }
         Returns: {
@@ -159,6 +173,17 @@ export type functions_t = {
       ensure_tracking_events_partition: {
         Args: { p_month: string }
         Returns: string
+      }
+      hourly_metrics_manager: {
+        Args: { p_hours?: number }
+        Returns: {
+          avg_value: number | null
+          cached_at: string | null
+          completed_orders: number | null
+          hour: string
+          total_orders: number | null
+          total_value: number | null
+        }[]
       }
       get_sla_metrics: {
         Args: { p_from: string; p_now?: string }
@@ -491,6 +516,8 @@ export type functions_t = {
           p_payload: Json
           p_priority?: number
           p_max_attempts?: number
+          p_run_at?: string | null
+          p_metadata?: Json
         }
         Returns: Json
       }
@@ -523,6 +550,18 @@ export type functions_t = {
         Args: { p_ip_address?: unknown; p_token_hash: string }
         Returns: boolean
       }
+      get_metricas_de_entrega: {
+        Args: { p_from: string; p_hoje: string }
+        Returns: Json
+      }
+      get_entregas_por_motorista: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      get_mapa_de_calor_de_entregas: {
+        Args: { p_from: string }
+        Returns: Json
+      }
       get_performance_por_periodo: {
         Args: { p_from: string; p_to: string }
         Returns: {
@@ -546,6 +585,88 @@ export type functions_t = {
           p50: number
           p75: number
           fora_do_bom: number
+        }[]
+      }
+      registrar_eventos_navegacao: {
+        Args: { _eventos: Json }
+        Returns: number
+      }
+      navegacao_visao_geral: {
+        Args: { _horas?: number }
+        Returns: {
+          to_path: string
+          visitas: number
+          voltar_app: number
+          voltar_navegador: number
+          becos_sem_saida: number
+          cliques_de_frustracao: number
+          ms_mediana_troca: number | null
+          rota_nova: boolean | null
+        }[]
+      }
+      limpar_eventos_de_navegacao_antigos: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      navegacao_tarefas_resumo: {
+        Args: { _semanas?: number }
+        Returns: {
+          task_id: string
+          semana: string
+          amostras: number
+          p50: number
+          p90: number
+        }[]
+      }
+      navegacao_wizard_funil: {
+        Args: { _horas?: number }
+        Returns: {
+          passo: string
+          iniciaram: number
+          concluiram: number
+          abandonaram: number
+        }[]
+      }
+      navegacao_profundidade_largura: {
+        Args: { _dias?: number }
+        Returns: {
+          papel: string
+          sessoes: number
+          rotas_distintas: number
+          profundidade_media: number | null
+          profundidade_p50: number | null
+          profundidade_p90: number | null
+        }[]
+      }
+      navegacao_rotas_sem_visita: {
+        Args: { _rotas: string[]; _dias?: number }
+        Returns: {
+          rota: string
+        }[]
+      }
+      navegacao_heatmap_cliques: {
+        Args: { _dias?: number }
+        Returns: {
+          rota: string
+          viewport: string
+          celula: string
+          cliques: number
+        }[]
+      }
+      navegacao_experimentos: {
+        Args: { _dias?: number }
+        Returns: {
+          experimento: string
+          variante: string
+          usuarios: number
+          sessoes: number
+          cliques_no_voltar: number
+          cliques_no_fab: number
+          tarefas_concluidas: number
+          voltar_do_navegador: number
+          rage_clicks: number
+          cliques_canto_inferior: number
+          usuarios_com_fab: number
         }[]
       }
 };

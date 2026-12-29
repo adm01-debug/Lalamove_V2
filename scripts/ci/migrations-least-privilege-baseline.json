@@ -288,7 +288,6 @@
   "20261231140000_process_job_queue_stale_attempts.sql",
   "20261231150000_audit_log_insert_fechado.sql",
   "20261231160000_login_lockout_so_service_role.sql",
-  "20261231170000_bitrix24_sync_claim_devolve_pending.sql",
   "20261231180000_edge_secrets_resend.sql",
   "20261231190000_recupera_migrations_orfas.sql",
   "20261231200000_escalonamento_inclui_canal_zapp.sql",

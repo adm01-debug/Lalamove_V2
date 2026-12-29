@@ -3,6 +3,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { logger } from "../_shared/logger.ts";
 import {
   jsonResponse,
+  buildErrorBody,
+  errorCodeForStatus,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -27,6 +29,21 @@ interface PendingEscalation {
   driver_id: string | null;
   created_at: string;
   escalation_after_seconds: number;
+}
+
+/**
+ * Toda falha sai no envelope unico do contrato (code/message/fields), igual ao
+ * 422 da validacao: antes cada 500 daqui saia como `{ error: "texto" }`.
+ * Mantem os mesmos headers (CORS) e a mesma versao de contrato de antes.
+ */
+function erro(req: Request, message: string, status: number): Response {
+  const version = resolveContractVersion(req);
+  return jsonResponse(
+    buildErrorBody(errorCodeForStatus(status), message, [], version),
+    status,
+    { ...corsFor(req), "Content-Type": "application/json" },
+    version,
+  );
 }
 
 /**
@@ -70,7 +87,7 @@ serve(async (req) => {
     const { data, error } = await supabase.rpc("get_pending_escalations");
     if (error) {
       logger.error("[Escalate] Failed to load pending escalations:", error);
-      return jsonResponse({ error: "Failed to load pending escalations" }, 500, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
+      return erro(req, "Failed to load pending escalations", 500);
     }
 
     // Etapa 237: uma linha por alerta, nao uma por configuracao do tipo.
@@ -104,6 +121,6 @@ serve(async (req) => {
     return jsonResponse({ success: true, pending: pending.length, escalated, results }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
   } catch (error: unknown) {
     logger.error("[Escalate] Internal error:", error);
-    return jsonResponse({ error: "Internal server error" }, 500, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
+    return erro(req, "Internal server error", 500);
   }
 });

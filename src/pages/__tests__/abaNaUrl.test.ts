@@ -8,7 +8,6 @@ import { join } from 'node:path';
  */
 const PAGINAS = [
   'MessagingSettingsPage.tsx',
-  'Bitrix24Page.tsx',
   'MapToolsPage.tsx',
   'ReportsPage.tsx',
   'RolesPage.tsx',

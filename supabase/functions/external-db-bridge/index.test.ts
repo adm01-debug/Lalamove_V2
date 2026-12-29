@@ -235,7 +235,9 @@ Deno.test({ name: "external-db-bridge: rejects unauthenticated requests", ignore
   // O gate da plataforma barra antes da funcao e devolve
   // {"code":"UNAUTHORIZED_NO_AUTH_HEADER","message":"Missing authorization header"},
   // que nao casa com "Unauthorized" nem com "error". Quando a requisicao chega na
-  // funcao, o corpo e {"error":"Unauthorized"}. Aceitar os dois formatos: o que o
+  // funcao, o corpo e o envelope unico do contrato
+  // ({"error":{"code":"UNAUTHORIZED","message":"Unauthorized",...}}).
+  // Aceitar os dois formatos: o que o
   // teste prova e que a porta esta fechada, nao qual camada fechou.
   assert(
     /unauthori[sz]ed/i.test(body) || body.includes("error"),

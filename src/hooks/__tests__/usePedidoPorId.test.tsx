@@ -11,7 +11,7 @@ import { supabase } from '@/integrations/supabase/client';
 
 function chainable(value: unknown) {
   const self: Record<string, unknown> = {};
-  for (const m of ['select', 'eq', 'maybeSingle']) self[m] = vi.fn().mockReturnValue(self);
+  for (const m of ['select', 'eq', 'in', 'maybeSingle']) self[m] = vi.fn().mockReturnValue(self);
   self.maybeSingle = vi.fn().mockResolvedValue(value);
   return self;
 }

@@ -57,6 +57,7 @@ const alertIcons: Record<AlertType, typeof AlertTriangle> = {
   MESSAGING_CHANNEL_DOWN: PlugZap,
   OPERATOR_ATTENTION: MessageSquare,
   DRIVER_OPT_OUT: UserMinus,
+  NAVIGATION_REGRESSION: Navigation,
 };
 
 interface AlertsDetailDialogProps {

@@ -251,6 +251,17 @@ export function AddressAutocomplete({
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
+          onKeyDown={(e) => {
+            // Esc fecha a LISTA, nao o wizard. Sem isto o evento subia ate o
+            // Dialog do Radix (NewOrderDialog.tsx:87) e, com dado digitado, o
+            // operador que so queria sumir com as sugestoes levava o pedido de
+            // descarte do pedido inteiro. E tambem o que o padrao ARIA de
+            // combobox manda: Esc fecha o popup antes de qualquer outra coisa.
+            if (e.key !== 'Escape' || !(open && hasResults)) return;
+            e.preventDefault();
+            e.stopPropagation();
+            setOpen(false);
+          }}
           placeholder={placeholder}
           className="pl-10"
           role="combobox"

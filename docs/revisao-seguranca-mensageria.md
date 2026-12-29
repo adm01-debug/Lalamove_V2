@@ -22,7 +22,7 @@ validação é fail-closed: sem segredo a edge fica fora do ar em vez de aceitar
 
 ✅ Cada tentativa é reassinada com timestamp fresco, porque a Lalamove rejeita HMAC vencido —
 `supabase/functions/lalamove-api/index.ts:209`, assinatura em
-`supabase/functions/lalamove-api/signature.ts:24` (HMAC-SHA256 hex minúsculo, corpo vazio em
+`supabase/functions/_shared/lalamove/signature.ts:24` (HMAC-SHA256 hex minúsculo, corpo vazio em
 GET/DELETE). Para o Zapp a saída usa `Authorization: Bearer` (`_shared/channels/zapp.ts`).
 
 ## 3. Rotação de chave

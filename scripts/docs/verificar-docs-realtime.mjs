@@ -10,7 +10,11 @@
  *
  * Confere:
  *   1. todo `arquivo:linha` citado em `docs/**.md` existe e a linha citada
- *      existe no arquivo;
+ *      existe no arquivo — exceto nos relatórios datados (`docs/auditorias/`,
+ *      `docs/backups/`, `docs/qa/`, `docs/planos/`, `docs/auditoria-design/`) e em
+ *      `docs/ci/AUDITORIA_BRANCHES.md`, onde a citação é registro histórico de
+ *      um estado antigo do repositório (ou de arquivo que só existiu numa
+ *      branch) e não referência viva;
  *   2. toda tabela assinada em `postgres_changes` no `src/` está na publication
  *      `supabase_realtime`, provado por REPLAY das migrations (comentário de
  *      linha é ignorado, então rollback documentado não conta);
@@ -84,6 +88,27 @@ function documentos() {
     .sort();
 }
 
+/**
+ * Relatórios datados: documento de auditoria, plano concluído ou backup que descreve um estado
+ * antigo do repositório. Ali `arquivo:linha` é REGISTRO HISTÓRICO, não referência viva — o arquivo
+ * pode ter sido apagado de propósito (o próprio documento costuma registrar o veredito) ou o número
+ * de linha mudou depois. Cobrar citação viva desses relatórios nunca fecha, e foi isso que manteve
+ * este verificador fora do CI (item 870). Eles continuam entrando na checagem de Realtime, que é
+ * sobre o código e o banco atuais.
+ */
+const PREFIXO_RELATORIO = /^docs\/(?:auditorias|auditoria-design|backups|qa|planos)\//;
+
+/** Documento que descreve arquivos que só existem em branch — citação não é referência viva. */
+const RELATORIOS_PONTUAIS = new Set(['docs/ci/AUDITORIA_BRANCHES.md']);
+
+const relatorios = new Set();
+const vivos = new Set();
+for (const doc of documentos()) {
+  const chave = doc.split(sep).join('/');
+  const conjunto = PREFIXO_RELATORIO.test(chave) || RELATORIOS_PONTUAIS.has(chave) ? relatorios : vivos;
+  conjunto.add(doc);
+}
+
 function semComentarioDeLinha(sql) {
   return sql.split('\n').map((l) => l.replace(/--.*$/, '')).join('\n');
 }
@@ -136,7 +161,7 @@ function assinaturasDoCodigo() {
 
 let citacoes = 0;
 
-for (const doc of documentos()) {
+for (const doc of vivos) {
   const texto = ler(doc);
   for (const m of texto.matchAll(CITACAO)) {
     const [, rel, inicio] = m;
@@ -188,7 +213,8 @@ if (erros.length > 0) {
 }
 
 console.log(
-  `OK: ${documentos().length} documentos, ${citacoes} citacoes arquivo:linha, ` +
+  `OK: ${documentos().length} documentos (${vivos.size} vivos, ${relatorios.size} relatórios datados fora da checagem de citação), ` +
+    `${citacoes} citacoes arquivo:linha nos vivos, ` +
     `${assinadas.size} tabelas assinadas, ${publicadas.size} publicadas ` +
     `(replay de ${migrations} migrations).`,
 );

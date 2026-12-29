@@ -139,8 +139,8 @@ Deno.test("provedor desligado é skipped, não failed — não queima tentativa"
 Deno.test("status ativo é processado primeiro", async () => {
   const seen: string[] = [];
   const orders = [
-    { id: "velho", pickup_address: "Rua A, 1", delivery_address: null, pickup_latitude: null, delivery_latitude: null, lalamove_status: "CANCELLED" },
-    { id: "ativo", pickup_address: "Rua B, 1", delivery_address: null, pickup_latitude: null, delivery_latitude: null, lalamove_status: "ON_GOING" },
+    { id: "velho", pickup_address: "Rua A, 1", delivery_address: null, pickup_latitude: null, delivery_latitude: null, status: "CANCELLED" },
+    { id: "ativo", pickup_address: "Rua B, 1", delivery_address: null, pickup_latitude: null, delivery_latitude: null, status: "ON_GOING" },
   ];
   const { client } = fakeSupabase(orders, (a) => { seen.push(a); return exact(-25.1, -49.1); });
 

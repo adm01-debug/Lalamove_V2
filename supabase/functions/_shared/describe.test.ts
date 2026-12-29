@@ -95,8 +95,10 @@ Deno.test("GET ?contract=schema responde 200 com versions/default/deprecated", a
 });
 
 Deno.test("edge sem contrato registrado responde 404 UNKNOWN_CONTRACT", async () => {
-  const req = new Request("https://x.supabase.co/functions/v1/dp-sync?contract=schema");
-  const res = contractSchemaResponse(req, "dp-sync")!;
+  // `eventos-inbox` fica fora do registro de proposito: o contrato do corpo e do
+  // ecossistema da malha (contratos/eventos/*), nao desta camada.
+  const req = new Request("https://x.supabase.co/functions/v1/eventos-inbox?contract=schema");
+  const res = contractSchemaResponse(req, "eventos-inbox")!;
   assertEquals(res.status, 404);
   const body = await res.json();
   assertEquals(body.error.code, "UNKNOWN_CONTRACT");

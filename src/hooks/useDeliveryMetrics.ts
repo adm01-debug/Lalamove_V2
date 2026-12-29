@@ -4,6 +4,8 @@ import { format, subDays } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import type { OrderStatus } from '@/types';
 import { deliveryDurationMinutes } from '@/lib/deliveryDuration';
+import { rpcAusente } from '@/lib/rpcAusente';
+import { STATUS_LIVE } from '../../supabase/functions/_shared/order-status-vocabulary';
 
 export interface DeliveryMetrics {
   totalOrders: number;
@@ -41,9 +43,55 @@ export interface DeliveryTrend {
   total: number;
 }
 
+/** "Em andamento" nos dois calculos: pela RPC e no navegador. */
+const STATUS_EM_ANDAMENTO: readonly string[] = STATUS_LIVE;
+
+interface MetricasDoBanco {
+  total: number;
+  today_total: number;
+  today_completed: number;
+  today_cancelled: number;
+  duration_sum_ms: number;
+  duration_count: number;
+  by_status: Record<string, number>;
+  by_vehicle_type: Record<string, number>;
+}
+
+function metricasDoBanco(m: MetricasDoBanco): DeliveryMetrics {
+  const soma = (...status: string[]) => status.reduce((acc, s) => acc + (m.by_status[s] ?? 0), 0);
+  const completedOrders = soma('COMPLETED');
+  const cancelledOrders = soma('CANCELLED', 'REJECTED');
+  return {
+    totalOrders: m.total,
+    completedOrders,
+    cancelledOrders,
+    pendingOrders: soma(...STATUS_EM_ANDAMENTO),
+    completionRate: m.total > 0 ? (completedOrders / m.total) * 100 : 0,
+    cancellationRate: m.total > 0 ? (cancelledOrders / m.total) * 100 : 0,
+    avgDeliveryTimeMinutes: m.duration_count > 0 ? m.duration_sum_ms / 60000 / m.duration_count : 0,
+    todayOrders: m.today_total,
+    todayCompleted: m.today_completed,
+    todayCancelled: m.today_cancelled,
+    byStatus: m.by_status,
+    byVehicleType: m.by_vehicle_type,
+    totalInPeriod: m.total,
+  };
+}
+
 async function fetchDeliveryMetrics(daysBack: number = 90): Promise<DeliveryMetrics> {
   const periodoISO = subDays(new Date(), daysBack).toISOString();
   const PAGE_SIZE = 1000;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const agregado = await supabase.rpc('get_metricas_de_entrega', {
+    p_from: periodoISO,
+    p_hoje: today.toISOString(),
+  });
+  if (!rpcAusente(agregado.error)) {
+    if (agregado.error) throw agregado.error;
+    return metricasDoBanco(agregado.data as unknown as MetricasDoBanco);
+  }
 
   // Primeira página com count exact para saber o total
   const { data: firstPage, error: firstError, count: totalCount } = await supabase
@@ -82,8 +130,6 @@ async function fetchDeliveryMetrics(daysBack: number = 90): Promise<DeliveryMetr
   let totalDeliveryTime = 0;
   let deliveriesWithTime = 0;
   
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
   let todayOrders = 0;
   let todayCompleted = 0;
   let todayCancelled = 0;
@@ -106,7 +152,7 @@ async function fetchDeliveryMetrics(daysBack: number = 90): Promise<DeliveryMetr
       }
     } else if (order.status === 'CANCELLED' || order.status === 'REJECTED') {
       cancelledCount++;
-    } else if (['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP'].includes(order.status)) {
+    } else if (STATUS_EM_ANDAMENTO.includes(order.status)) {
       pendingCount++;
     }
     
@@ -143,13 +189,22 @@ async function fetchDeliveryMetrics(daysBack: number = 90): Promise<DeliveryMetr
   };
 }
 
-async function fetchDriverDeliveryStats(): Promise<DriverDeliveryStats[]> {
-  // Fetch drivers with their delivery stats
-  const { data: drivers, error: driversError } = await supabase
-    .from('drivers')
-    .select('id, name, rating, risk_level, completed_deliveries, total_deliveries');
+interface EntregasDoMotorista {
+  driver_id: string;
+  total: number;
+  completed: number;
+  cancelled: number;
+  duration_sum_ms: number;
+  duration_count: number;
+}
 
-  if (driversError) throw driversError;
+async function fetchEntregasPorMotorista(): Promise<Map<string, EntregasDoMotorista>> {
+  const agregado = await supabase.rpc('get_entregas_por_motorista');
+  if (!rpcAusente(agregado.error)) {
+    if (agregado.error) throw agregado.error;
+    const linhas = agregado.data as unknown as EntregasDoMotorista[];
+    return new Map(linhas.map((l) => [l.driver_id, l]));
+  }
 
   // Etapa 215: percursos paginados. Antes era um select unico, que o PostgREST
   // cortava em 1000 linhas sem aviso — com a operacao crescendo, taxa de
@@ -170,39 +225,53 @@ async function fetchDriverDeliveryStats(): Promise<DriverDeliveryStats[]> {
     if (!page || page.length < PAGE_SIZE) break;
   }
 
-  const ordersByDriver: Record<string, typeof pedidos> = {};
+  const porMotorista = new Map<string, EntregasDoMotorista>();
   for (const order of pedidos) {
     if (!order.driver_id) continue;
-    (ordersByDriver[order.driver_id] ??= []).push(order);
+    let resumo = porMotorista.get(order.driver_id);
+    if (!resumo) {
+      resumo = { driver_id: order.driver_id, total: 0, completed: 0, cancelled: 0, duration_sum_ms: 0, duration_count: 0 };
+      porMotorista.set(order.driver_id, resumo);
+    }
+    resumo.total++;
+    if (order.status === 'COMPLETED') {
+      resumo.completed++;
+      if (order.actual_delivery && order.scheduled_at) {
+        const actualTime = new Date(order.actual_delivery).getTime();
+        const scheduledTime = new Date(order.scheduled_at).getTime();
+        const deliveryMs = actualTime - scheduledTime;
+        if (deliveryMs > 0 && deliveryMs < 1440 * 60000) {
+          resumo.duration_sum_ms += deliveryMs;
+          resumo.duration_count++;
+        }
+      }
+    } else if (order.status === 'CANCELLED' || order.status === 'REJECTED') {
+      resumo.cancelled++;
+    }
   }
+  return porMotorista;
+}
+
+async function fetchDriverDeliveryStats(): Promise<DriverDeliveryStats[]> {
+  // Fetch drivers with their delivery stats
+  const { data: drivers, error: driversError } = await supabase
+    .from('drivers')
+    .select('id, name, rating, risk_level, completed_deliveries, total_deliveries');
+
+  if (driversError) throw driversError;
+
+  const porMotorista = await fetchEntregasPorMotorista();
 
   const stats: DriverDeliveryStats[] = [];
 
   for (const driver of (drivers || [])) {
-    const driverOrders = ordersByDriver[driver.id] || [];
-    let completedDeliveries = 0;
-    let cancelledDeliveries = 0;
-    let totalDeliveryTime = 0;
-    let deliveriesWithTime = 0;
+    const resumo = porMotorista.get(driver.id);
+    const totalDeliveries = resumo?.total ?? 0;
+    const completedDeliveries = resumo?.completed ?? 0;
+    const cancelledDeliveries = resumo?.cancelled ?? 0;
+    const totalDeliveryTime = (resumo?.duration_sum_ms ?? 0) / 60000;
+    const deliveriesWithTime = resumo?.duration_count ?? 0;
 
-    for (const order of driverOrders) {
-      if (order.status === 'COMPLETED') {
-        completedDeliveries++;
-        if (order.actual_delivery && order.scheduled_at) {
-          const actualTime = new Date(order.actual_delivery).getTime();
-          const scheduledTime = new Date(order.scheduled_at).getTime();
-          const deliveryTime = (actualTime - scheduledTime) / 60000;
-          if (deliveryTime > 0 && deliveryTime < 1440) {
-            totalDeliveryTime += deliveryTime;
-            deliveriesWithTime++;
-          }
-        }
-      } else if (order.status === 'CANCELLED' || order.status === 'REJECTED') {
-        cancelledDeliveries++;
-      }
-    }
-
-    const totalDeliveries = driverOrders.length;
     const completionRate = totalDeliveries > 0 ? (completedDeliveries / totalDeliveries) * 100 : 0;
     const avgDeliveryTimeMinutes = deliveriesWithTime > 0 ? totalDeliveryTime / deliveriesWithTime : 0;
 

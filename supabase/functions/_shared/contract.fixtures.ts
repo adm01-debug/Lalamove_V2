@@ -56,12 +56,20 @@ export const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
   "geo-gateway": { action: "provider-status" },
   // Contratos de corpo opcional: a Edge Function não lê a entrada, então `{}`
   // é o payload mínimo válido (ver OPTIONAL_BODY_CONTRACTS em schemas.ts).
-  "bitrix24-process-queue": {},
   "check-driver-alerts": {},
   "escalate-alerts": {},
   "get-mapbox-token": {},
   "lalamove-token-refresh": {},
-  "rotate-tokens": {},
+  "dp-sync": {},
+  "singu-sync": {},
+  "mfa-session-log": {},
+  "telemetry-csp-report": {
+    "csp-report": {
+      "violated-directive": "script-src",
+      "document-uri": "https://app.example.com/orders?id=1",
+      "blocked-uri": "https://cdn.exemplo.com/x.js",
+    },
+  },
   "simulate-driver-movement": {},
   "llm-wh": {
     eventType: "ORDER_STATUS_CHANGED",
@@ -72,8 +80,13 @@ export const VALID_PAYLOADS: Record<ContractName, Record<string, unknown>> = {
     type: "sms.status",
     data: { id: "dlr-1", status: "entregue", receiver: "5511999999999" },
   },
-  "bitrix24-sync": { action: "get_connection_status" },
-  "bitrix24-spa-sync": { action: "preview_order", orderId: "3f2b6d1e-0c4a-4d7a-9a1e-2b7c5d8e9f10" },
+  "zapp-callback": {
+    event: "message.status",
+    message_id: "zapp-1",
+    status: "delivered",
+    occurred_at: "2026-12-25T12:00:00Z",
+    sequence: 7,
+  },
   "external-companies": { action: "stats" },
   "external-db-bridge": { operation: "select", table: "drivers" },
   "lalamove-gateway": { action: "cities" },
@@ -134,25 +147,26 @@ export const WRONG_TYPE: Record<ContractName, FieldCase> = {
     payload: { action: "place-details", place_id: 123 },
     field: "place_id",
   },
-  "bitrix24-process-queue": { payload: { time: 123 }, field: "time" },
   "check-driver-alerts": { payload: { time: 123 }, field: "time" },
   "escalate-alerts": { payload: { time: 123 }, field: "time" },
+  "dp-sync": { payload: { time: 123 }, field: "time" },
+  "singu-sync": { payload: { time: 123 }, field: "time" },
+  "mfa-session-log": { payload: { time: 123 }, field: "time" },
+  "telemetry-csp-report": {
+    payload: { "csp-report": "script-src" },
+    field: "csp-report",
+  },
   "get-mapbox-token": {
     payload: { healthCheck: "true" },
     field: "healthCheck",
   },
   "lalamove-token-refresh": { payload: { time: 123 }, field: "time" },
-  "rotate-tokens": { payload: { source: 123 }, field: "source" },
   "simulate-driver-movement": { payload: { cursor: "1" }, field: "cursor" },
   "llm-wh": { payload: { event: 123 }, field: "event" },
   "sms-callback": { payload: { type: 123 }, field: "type" },
-  "bitrix24-sync": {
-    payload: { action: "sync_order", orderId: 123, dealId: 42 },
-    field: "orderId",
-  },
-  "bitrix24-spa-sync": {
-    payload: { action: "sync_order", orderId: 123 },
-    field: "orderId",
+  "zapp-callback": {
+    payload: { event: "message.status", sequence: "sete" },
+    field: "sequence",
   },
   "external-companies": {
     payload: { action: "list", table: "companies", limit: "cinquenta" },
@@ -221,23 +235,19 @@ export const EMPTY_VALUE: Record<ContractName, FieldCase | null> = {
   },
   // Contratos de corpo opcional não leem campo nenhum: `null` em campo tipado
   // é o único "vazio" que o contrato rejeita.
-  "bitrix24-process-queue": { payload: { time: 123 }, field: "time" },
   "check-driver-alerts": { payload: { time: 123 }, field: "time" },
   "escalate-alerts": { payload: { time: 123 }, field: "time" },
+  "dp-sync": { payload: { time: 123 }, field: "time" },
+  "singu-sync": { payload: { time: 123 }, field: "time" },
+  "mfa-session-log": { payload: { time: 123 }, field: "time" },
+  // String vazia onde se espera o objeto do relatório.
+  "telemetry-csp-report": { payload: { "csp-report": "" }, field: "csp-report" },
   "get-mapbox-token": { payload: { healthCheck: null }, field: "healthCheck" },
   "lalamove-token-refresh": { payload: { time: 123 }, field: "time" },
-  "rotate-tokens": { payload: { source: 123 }, field: "source" },
   "simulate-driver-movement": { payload: { steps: 0 }, field: "steps" },
   "llm-wh": { payload: { event: "" }, field: "event" },
   "sms-callback": { payload: { type: "" }, field: "type" },
-  "bitrix24-sync": {
-    payload: { action: "sync_order", orderId: "", dealId: 42 },
-    field: "orderId",
-  },
-  "bitrix24-spa-sync": {
-    payload: { action: "sync_order", orderId: "" },
-    field: "orderId",
-  },
+  "zapp-callback": { payload: { event: "" }, field: "event" },
   "external-companies": {
     payload: { action: "get", table: "companies", id: "" },
     field: "id",

@@ -5,7 +5,8 @@ workflow falhar de forma estranha.
 
 ## Escrita no GitHub
 
-- Repo `adm01-debug/Lalamove_V2` (grafia canônica), branch `main`, **privado**.
+- Repo `adm01-debug/Lalamove_V2` (grafia canônica), branch `main`, **público** — nunca credencial ou dado
+  pessoal em commit, PR, issue ou log.
 - **Escrita: preferir o MCP `GITHUB - MCP - FOREVER`** (`github_push_files`). O MCP padrão do GitHub
   retorna 403 em write nos repos `adm01-debug`. `github_push_files` sobrescreve o arquivo — mande o
   conteúdo integral com apenas a mudança semântica e confira depois que o remoto bate com o que você
@@ -29,7 +30,7 @@ workflow falhar de forma estranha.
 
 | Campo | Estado canônico | Lido por |
 |---|---|---|
-| Visibilidade | **privado**; `has_issues` e `has_wiki` ligados, `has_discussions` desligado | `github_get_repo` |
+| Visibilidade | **público**; `has_issues` e `has_wiki` ligados, `has_discussions` desligado | `github_get_repo` |
 | Branch protection em `main` | **ativa**: `required_status_checks` com 10 contexts (lista na linha seguinte), `enforce_admins=true`, `required_approving_review_count=0` (merge sem aprovacao humana), `allow_force_pushes=false`, `allow_deletions=false` | `gh api repos/:owner/:repo/branches/main/protection` |
 | Rulesets | **nenhum** (`[]`) — toda a protecao vem da branch protection acima, nao de ruleset | `gh api repos/:owner/:repo/rulesets` |
 | Required status checks | **10**, todos obrigatorios: `lint-and-typecheck`, `test`, `build`, `security`, `Deno Contract Tests`, `E2E (Playwright)`, `Guarda AGENTS.md / docs/agentes`, `SQL Geo Trigger Tests`, `Geo geometry SQL tests`, `Geo trigger SQL tests` (etapa 112). Required vermelho = merge recusado (HTTP 405). `Deno Edge Function I/O Integration Tests` **nao** esta na lista | `gh api .../branches/main/protection` |
@@ -59,7 +60,7 @@ Consequências práticas, não teóricas:
 
 ## Workflows
 
-Há **10** arquivos em `.github/workflows/` (mais os workflows dinâmicos do GitHub: Dependabot,
+Há **12** arquivos em `.github/workflows/` (mais os workflows dinâmicos do GitHub: Dependabot,
 Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 
 | Workflow | `name:` | Gatilho |
@@ -74,6 +75,8 @@ Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 | `backup-diario.yml` | `Backup diario do banco` | `schedule` (diário 05:17 UTC) + `workflow_dispatch` — `pg_dump` de `public` para artefato do GitHub usando `SUPABASE_DB_URL`; sem o secret sai verde com aviso |
 | `restore-drill.yml` | `Restore drill mensal` | `schedule` (dia 1, 05:47 UTC) + `workflow_dispatch` — restaura o último artefato `backup-banco` num Postgres descartável e compara contagem por tabela |
 | `kpi-actions.yml` | `KPI do GitHub Actions (semanal)` | `schedule` (segunda 08:23 UTC) + `workflow_dispatch` — publica o KPI de uso do Actions no resumo e na issue rotativa `[kpi-actions]` |
+| `graphify-diario.yml` | `Grafo do Graphify (diario)` | `schedule` (diário 06:17 UTC) + `workflow_dispatch` — refaz `graphify-out/` e abre PR |
+| `avisa-falha.yml` | `Avisa falha de workflow` | `workflow_run` na `main` (CI, deploy de edges, migrations, backup, restore drill, E2E autenticado, contexto) — abre a issue `alerta-ci` mencionando o dono (comenta só quando um job novo falha) e a fecha quando os jobs que falharam rodarem de novo e passarem; job que estoura `timeout-minutes` chega como `cancelled` e é reconhecido pela anotação do check run (concorrência/manual continua ignorado); casa por `name:`, renomeou um vigiado → atualize a lista |
 
 | Job | `name:` | O que roda | Depende de | Required |
 |---|---|---|---|---|
@@ -85,8 +88,8 @@ Dependency Graph, Copilot). Confirmar com `ls .github/workflows/`:
 | `guards-seguranca` | `Guardas de seguranca (bundle, e2e, edge, workflow)` | `check-bundle-secrets`, `check-e2e-artifact-secrets`, `check-edge-error-exposure`, `check-pr-workflow-secrets` | `build` | — |
 | `guards-perimetro` | `Guardas de perimetro (pins, invariantes, matriz edge, settings)` | `check-workflow-pins(+resolvem)`, `workflow-invariants`, `gerar-matriz-edge-tabela --check`, `github-settings-guard` | — | não |
 | `guards-qualidade` | `Guardas de qualidade (lint, tipos, a11y, i18n, bundle)` | `lint-ratchet`, `typecheck-ratchet`, `implicit-any-ratchet`, `a11y-button-name-ratchet`, `check-i18n-parity`, `bundle-budget`, `check-edge-contracts`, `check-test-inventory` | `build` | — |
-| `migrations-gate` | `Migrations da PR ja estao em producao` | confere o `supabase/migrations-ledger.txt` contra os arquivos da PR | — | não |
-| `security` | (id) | `npm audit --audit-level=critical` | — | sim |
+| `migrations-gate` | `Migrations da PR ja estao em producao` | confere o `supabase/migrations-ledger.txt` contra os arquivos da PR; nao roda em branch `claude/chore-recupera-migrations-*`, que so traz byte a byte a migration de uma PR ja parada neste mesmo gate | — | não |
+| `security` | (id) | `npm audit --audit-level=high --omit=dev`, guardas de credencial e de migrations | — | sim |
 | `contract-tests` | `Deno Contract Tests` | `contrato-zapp.mjs` + `deno test --allow-all --no-check` em **todos** os `supabase/functions/**/*.test.ts` (exceto os 2 de integracao, que rodam em `edge-integration-tests`); Deno `v2.x` | — | sim |
 | `sql-geo-tests` | `SQL Geo Trigger Tests` | testes SQL de trigger geo contra o banco | — | sim |
 | `geo-sql-tests` | `Geo geometry SQL tests` | testes SQL de geometria geo | `lint-and-typecheck` | sim |
@@ -126,14 +129,14 @@ Armadilhas deste CI:
 
 - **O job `e2e` e o `edge-integration-tests` batem na produção** (secrets do projeto real). Spec ou teste
   de contrato que escreve dado deixa lixo em produção — leia `docs/agentes/banco.md` antes de alterá-los.
-- **`npm ci` é obrigatório**: o repo usa `package-lock.json`; não existe `bun.lock`. Lockfile desatualizado
-  derruba todos os jobs no primeiro passo.
-- **Actions sem pin de SHA** (`actions/checkout@v7`, `actions/setup-node@v7`, `actions/upload-artifact@v7`,
-  `denoland/setup-deno@v2`) e `allowed_actions=all`: qualquer mudança de tag upstream entra sem revisão.
-- **Node divergente**: CI em `22`, Vercel em `24.x` (`docs/agentes/deploy.md`). Build que passa no CI pode
-  falhar no deploy — foi isso que derrubou o último deploy do Vercel.
-- `npm audit --audit-level=high` sem `continue-on-error`: aviso novo de dependência reprova o job
-  `security` sem ter relação com o seu diff (não é required check, mas pinta a PR de vermelho).
+- **`npm ci` é obrigatório**: o CI usa `package-lock.json`; lockfile desatualizado derruba os jobs no primeiro
+  passo. O `bun.lock` que existe na raiz não é usado pelo CI e diverge do `package.json`.
+- **Actions pinadas por SHA** (guardas `check-workflow-pins*`): action nova entra com o SHA completo e a tag
+  no comentário. O repo segue com `allowed_actions=all`.
+- **Node divergente**: CI em `22`; no Vercel o `engines` `>=22` vence o 24.x do projeto
+  (`docs/agentes/deploy.md`). Build que passa no CI pode falhar no deploy.
+- `npm audit --audit-level=high --omit=dev` sem `continue-on-error`: aviso novo em dependência de produção
+  reprova o job `security`, que **é required check**, mesmo sem relação com o seu diff.
 - `develop` aparece no gatilho e **não existe** no remoto: `github_list_branches` devolve 25 branches e
   nenhuma é `develop`. O remoto carrega lixo de sessões antigas — `master` (parada em `b4d7a5d`), quatro
   `lovable-sync-*`, seis `fix/*`, `chore/deps-batch-2026-09`, `deps/all-bumps-consolidated`,

@@ -60,7 +60,13 @@ const PADROES = [
 // Sem excecao por nome de funcao: qualquer corpo (objeto literal, template ou
 // chamada) com `.message`/`.stack` num 5xx e achado.
 // `errorResponse(msg, 5xx)` já é coberto pelos PADROES acima.
-const RESPOSTAS_MANUAIS = /\bnew\s+Response\s*\(|\bjsonResponse\s*\(/gu;
+// `erro(req, message, status)` entra aqui porque 16 edges passaram a montar TODA
+// falha por esse helper (envelope unico do contrato). Sem ele o guarda ficava cego:
+// `erro(req, error.message, 500)` nao casava com `new Response(` nem com
+// `jsonResponse(`, e o vazamento que o alerta #13 pegou voltaria a passar.
+// `\berro\s*\(` nao casa `erroContrato(` (vem letra, nao parentese) nem `logErro(`
+// (sem fronteira de palavra antes de `erro`, e a comparacao e sensivel a caixa).
+const RESPOSTAS_MANUAIS = /\bnew\s+Response\s*\(|\bjsonResponse\s*\(|\berro\s*\(/gu;
 
 
 /**
@@ -211,11 +217,21 @@ function exposicoesEmRespostasManuais(limpo) {
     // `jsonResponse(corpo, status, headers)`: o status e o segundo argumento. No
     // `new Response` o status esta no inicializador (`{ status: 5xx }`).
     const ehJsonResponse = chamada[0].startsWith("jsonResponse");
+    // O helper `erro()` nao tem assinatura unica entre as edges: `zapp-callback` usa
+    // `(message, status)`, `lalamove-uapi` usa `(req, message, status, fields)` e
+    // `send-manual-message` usa `(status, payload, req)`. Regra posicional erraria em
+    // alguma delas, entao aqui se olha TODOS os argumentos: 5xx em qualquer posicao
+    // conta como 5xx, e `.message`/`.stack` em qualquer posicao conta como vazamento.
+    const ehErroHelper = /^erro\s*\(/u.test(chamada[0]);
+    const todos = args.join(",");
+    const corpoLido = ehErroHelper ? todos : corpo;
     const cincoXX = ehJsonResponse
       ? /^\s*5\d\d\b/u.test(args[1] ?? "")
-      : /status\s*:\s*5\d\d\b/u.test(args.slice(1).join(","));
-    const vazaStack = /\.stack\b/u.test(corpo);
-    const vazaMensagem = /\.message\b/u.test(corpo);
+      : ehErroHelper
+        ? /\b5\d\d\b/u.test(todos)
+        : /status\s*:\s*5\d\d\b/u.test(args.slice(1).join(","));
+    const vazaStack = /\.stack\b/u.test(corpoLido);
+    const vazaMensagem = /\.message\b/u.test(corpoLido);
     const padrao = vazaStack
       ? ".stack na resposta HTTP"
       : cincoXX && vazaMensagem

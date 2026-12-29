@@ -97,6 +97,17 @@ async function instalarFixtures(
   await page.route(/\/rest\/v1\/rpc\/get_user_permissions/, (rota) =>
     rota.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
+  // RPCs de agregados sao POST: respondidas como "funcao ausente", a tela calcula
+  // a partir das tabelas das fixtures.
+  await page.route(
+    /\/rest\/v1\/rpc\/(get_metricas_de_entrega|get_entregas_por_motorista|get_mapa_de_calor_de_entregas)(\?|$)/,
+    (rota) =>
+      rota.fulfill({
+        status: 404,
+        contentType: 'application/json',
+        body: JSON.stringify({ code: 'PGRST202', message: 'Funcao ausente' }),
+      }),
+  );
   // Sem papel o ProtectedRoute cai em /unauthorized: a fixture precisa conceder
   // o papel que a rota exige (admin passa em todas as rotas do app).
   await page.route(/\/rest\/v1\/user_roles(\?|$)/, (rota) =>
@@ -108,6 +119,39 @@ async function instalarFixtures(
       ]),
     }),
   );
+  // RPC de telemetria: e `POST` (a rede de seguranca acima so cobre GET/HEAD) e
+  // o app chama a cada navegacao com a rede real do Supabase no CI — dezenas de
+  // requests por segundo que atrasam o `load` e vazam para o console
+  // ("[nav-telemetry] lote descartado"). O evento nao e o objeto destes specs.
+  await page.route(/\/rest\/v1\/rpc\/registrar_eventos_navegacao/, (rota) =>
+    rota.fulfill({ status: 204, contentType: 'application/json', body: '' }),
+  );
+  // Item 796: a leitura de pedido do app sai de `orders_operator_view`, nao de
+  // `lalamove_orders`. Sem esta rota a rede de seguranca acima responde lista
+  // vazia, o detalhe `?pedido=<id>` conclui "nao encontrado" e o modal nunca abre.
+  await page.route(/\/rest\/v1\/orders_operator_view(\?|$)/, (rota) => {
+    const objetoUnico = (rota.request().headers()['accept'] ?? '').includes('vnd.pgrst.object');
+    const corpo = linhas['lalamove_orders'] ?? [];
+    if (objetoUnico && corpo.length === 0) {
+      return rota.fulfill({
+        status: 406,
+        contentType: 'application/json',
+        headers: { 'content-range': '*/0', 'content-profile': 'public' },
+        body: JSON.stringify({ code: 'PGRST116', message: 'Nenhuma linha encontrada' }),
+      });
+    }
+    const faixa = corpo.length === 0 ? '0-0/0' : `0-${corpo.length - 1}/${corpo.length}`;
+    return rota.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      headers: {
+        'content-range': faixa,
+        'content-profile': 'public',
+        'access-control-expose-headers': 'content-range, content-profile',
+      },
+      body: JSON.stringify(objetoUnico ? corpo[0] : corpo),
+    });
+  });
   // Item 547: tabela extra pedida pela fixture (ex.: notification_messages,
   // lalamove_status_history) tambem responde o corpo da fixture.
   const tabelas = Array.from(new Set([...TABELAS_VAZIAS, ...Object.keys(linhas)]));

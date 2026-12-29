@@ -55,11 +55,6 @@ vi.mock('@/hooks/useReportPresets', () => ({
   useReportPresets: () => ({ presets: [], savePreset: vi.fn(), deletePreset: vi.fn() }),
 }));
 
-const mockBitrix = vi.fn();
-vi.mock('@/hooks/useBitrix24', () => ({
-  useBitrix24: () => mockBitrix(),
-}));
-
 const mockSlo = vi.fn();
 // Default { data: undefined }: o SystemHealthPage (etapa 149) tambem consome esta
 // metrica e so precisa dela opcionalmente. Os testes do SLO definem o retorno.
@@ -69,7 +64,6 @@ vi.mock('@/hooks/useSLOMetrics', async (importOriginal) => ({
 }));
 
 import AdvancedReportsPage from './AdvancedReportsPage';
-import Bitrix24Page from './Bitrix24Page';
 import SLODashboardPage from './SLODashboardPage';
 
 function renderPage(node: React.ReactNode) {
@@ -204,38 +198,6 @@ describe('estado de erro em paginas de dados (item 421, rodada 2)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Tentar novamente/ }));
     expect(fetchData).toHaveBeenCalled();
-  });
-
-  it('Bitrix24Page: falha na conexao e nos pedidos mostra aviso com retry', () => {
-    const refetchConnection = vi.fn();
-    const refetchUnlinkedOrders = vi.fn();
-    mockBitrix.mockReturnValue({
-      connection: undefined,
-      isLoadingConnection: false,
-      connectionError: new Error('bitrix fora do ar'),
-      refetchConnection,
-      stageMappings: undefined,
-      syncHistory: undefined,
-      unlinkedOrders: undefined,
-      isLoadingUnlinkedOrders: false,
-      unlinkedOrdersError: new Error('pedidos indisponiveis'),
-      refetchUnlinkedOrders,
-      isConnecting: false,
-      connect: vi.fn(),
-      disconnect: vi.fn(),
-      updateStageMapping: vi.fn(),
-      linkOrder: vi.fn(),
-      isLinking: false,
-    });
-
-    renderPage(<Bitrix24Page />);
-
-    expect(screen.getByText(/verificar a conex.o com o Bitrix24/)).toBeTruthy();
-    expect(screen.getByText(/carregar os pedidos para vincular/)).toBeTruthy();
-
-    const buttons = screen.getAllByRole('button', { name: /Tentar novamente/ });
-    fireEvent.click(buttons[buttons.length - 1]);
-    expect(refetchUnlinkedOrders).toHaveBeenCalledTimes(1);
   });
 
   it('SLODashboardPage: falha mostra aviso com retry e nao deixa skeleton eterno', () => {

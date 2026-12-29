@@ -12,7 +12,7 @@ export interface ComponentHealth {
 
 export interface ExternalAPIHealth {
   lalamove: ComponentHealth;
-  bitrix24: ComponentHealth;
+  cadastrosExternos: ComponentHealth;
   evolutionApi: ComponentHealth;
   mapbox: ComponentHealth;
 }
@@ -112,8 +112,8 @@ export async function checkRealtime(): Promise<ComponentHealth> {
 export async function checkCache(): Promise<ComponentHealth> {
   const startTime = performance.now();
   try {
-    const { count: ordersCount, error: ordersError } = await supabase.from('lalamove_orders').select('*', { count: 'exact', head: true });
-    const { count: driversCount, error: driversError } = await supabase.from('drivers').select('*', { count: 'exact', head: true });
+    const { count: ordersCount, error: ordersError } = await supabase.from('lalamove_orders').select('id', { count: 'exact', head: true });
+    const { count: driversCount, error: driversError } = await supabase.from('drivers').select('id', { count: 'exact', head: true });
     const latency = performance.now() - startTime;
     if (ordersError || driversError) {
       return { status: 'degraded', latency, message: 'Some tables unreachable', lastChecked: new Date().toISOString() };
@@ -157,12 +157,11 @@ export async function checkQueue(): Promise<ComponentHealth> {
   const startTime = performance.now();
   try {
     const { count: pendingWebhooks, error: webhooksError } = await supabase.from('webhook_events').select('*', { count: 'exact', head: true }).eq('processed', false);
-    const { count: pendingSyncs, error: syncsError } = await supabase.from('bitrix24_sync').select('*', { count: 'exact', head: true }).eq('sync_status', 'pending');
     const latency = performance.now() - startTime;
-    if (webhooksError || syncsError) {
+    if (webhooksError) {
       return { status: 'degraded', latency, message: 'Unable to check queue status', lastChecked: new Date().toISOString() };
     }
-    const totalPending = (pendingWebhooks || 0) + (pendingSyncs || 0);
+    const totalPending = pendingWebhooks || 0;
     let status: HealthStatus = 'ok';
     let message = `${totalPending} jobs pendentes`;
     if (totalPending > 100) {
@@ -187,13 +186,13 @@ async function checkExternalAPI(service: string): Promise<ComponentHealth> {
       return { status: 'down', latency, message: error.message, lastChecked: new Date().toISOString() };
     }
     return { status: data?.status || 'unknown', latency, message: data?.message, lastChecked: new Date().toISOString() };
-  } catch (error) {
+  } catch {
     return { status: 'unknown', message: 'Unable to check', lastChecked: new Date().toISOString() };
   }
 }
 
 export const checkLalamoveAPI = () => checkExternalAPI('lalamove');
-export const checkBitrix24API = () => checkExternalAPI('bitrix24');
+export const checkCadastrosExternosAPI = () => checkExternalAPI('cadastros-externos');
 export const checkEvolutionAPI = () => checkExternalAPI('evolution');
 export const checkMapboxAPI = () => checkExternalAPI('mapbox');
 
@@ -201,7 +200,7 @@ export function getOverallStatus(health: Omit<SystemHealth, 'overall'>): HealthS
   const statuses: HealthStatus[] = [
     health.frontend.status, health.database.status, health.edgeFunctions.status,
     health.realtime.status, health.cache.status, health.queue.status,
-    health.externalAPIs.lalamove.status, health.externalAPIs.bitrix24.status,
+    health.externalAPIs.lalamove.status, health.externalAPIs.cadastrosExternos.status,
     health.externalAPIs.evolutionApi.status, health.externalAPIs.mapbox.status,
   ];
   if (health.database.status === 'down' || health.edgeFunctions.status === 'down') return 'down';

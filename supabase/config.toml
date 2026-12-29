@@ -73,26 +73,6 @@ verify_jwt = true
 [functions.lalamove-token-refresh]
 verify_jwt = true
 
-# bitrix24-sync: sincroniza pedidos com o Bitrix24. Chamado por functions
-# internas/n8n com Bearer service_role.
-[functions.bitrix24-sync]
-verify_jwt = true
-
-# bitrix24-spa-sync: SPA 1690 (crm.item.*), o processo real da operacao. Chamada
-# pelo job-worker (Bearer de service_role) a cada mudanca de status; humano so
-# com admin/manager. verify_jwt = true mantem o gateway exigindo JWT.
-[functions.bitrix24-spa-sync]
-verify_jwt = true
-
-# bitrix24-oauth-callback: retorno do OAuth do Bitrix24 (etapa 280, M-142). O
-# Bitrix24 devolve o navegador com GET e sem header Authorization — com
-# verify_jwt = true o gateway respondia 401 e a integracao nunca conectava.
-# Publica por natureza; a autorizacao e o `state` HMAC emitido por get_auth_url
-# (que continua atras do verify_jwt de bitrix24-sync) e o dominio vem so do
-# secret BITRIX24_DOMAIN, nunca da requisicao.
-[functions.bitrix24-oauth-callback]
-verify_jwt = false
-
 # geo-gateway: camada única de acesso a provedores de mapa (Mapbox/Google) — lê geo_settings, mede
 # custo em geo_usage e usa o token Mapbox de servidor. Sem auth qualquer caller gastaria a cota paga.
 # O front chama via supabase.functions.invoke() (JWT da sessão); edges internas usam service_role.
@@ -132,6 +112,11 @@ verify_jwt = false
 [functions.web-vitals]
 verify_jwt = false
 
+# health: "estou vivo" para monitor externo (GET/HEAD). Publica de proposito — o
+# monitor nao tem JWT; a resposta e so 200/503 e a consulta ao banco tem cache.
+[functions.health]
+verify_jwt = false
+
 # sms-callback: recebe o DLR (recibo de entrega) do provedor de SMS. Quem chama
 # e o provedor (Comtele/Zenvia), que nao tem JWT do Supabase; a autenticacao e o
 # segredo combinado SMS_WEBHOOK_SECRET comparado no codigo.
@@ -156,11 +141,6 @@ verify_jwt = false
 # codigo rodar. Os valores abaixo sao os medidos na Management API no mesmo dia;
 # declarar aqui nao muda o que esta no ar, so impede que o proximo deploy mude.
 # ---------------------------------------------------------------------------
-
-# Front chama via supabase.functions.invoke() (JWT da sessao); internos usam
-# service_role. Em producao esta como publica no gateway.
-[functions.bitrix24-process-queue]
-verify_jwt = false
 
 # Chamada por simulate-driver-movement e pelo fluxo de avaliacao — Bearer interno.
 [functions.check-driver-alerts]
@@ -206,10 +186,6 @@ verify_jwt = true
 [functions.passkey-register]
 verify_jwt = true
 
-# Rotacao de tokens, operacao administrativa (admin/manager no codigo).
-[functions.rotate-tokens]
-verify_jwt = true
-
 # Mensagem manual pelo painel de mensageria (JWT da sessao).
 [functions.send-manual-message]
 verify_jwt = true
@@ -232,4 +208,10 @@ verify_jwt = false
 # assinatura HMAC do envelope, conferida dentro da funcao: por isso verify_jwt
 # fica false — quem chama e outro sistema, nao um usuario logado.
 [functions.eventos-inbox]
+verify_jwt = false
+
+# Despachante da malha de eventos (kit promo-tarefas): entrega a outbox aos
+# destinos, assinada. Quem chama e o pg_cron via pg_net, sem JWT; a funcao
+# recusa com 401 quem nao mandar o x-cron-secret certo.
+[functions.eventos-despachante]
 verify_jwt = false

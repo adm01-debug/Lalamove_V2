@@ -8,6 +8,8 @@
  * escalacao.
  */
 
+import { isServiceKeyToken } from "../_shared/serviceKey.ts";
+
 /** `true` quando o token do header e de `service_role`. O gateway ja validou o JWT. */
 export function isServiceRoleCaller(req: Request): boolean {
   try {
@@ -15,6 +17,7 @@ export function isServiceRoleCaller(req: Request): boolean {
       /^Bearer\s+/i,
       "",
     );
+    if (isServiceKeyToken(token)) return true;
     const payload = JSON.parse(
       atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")),
     );

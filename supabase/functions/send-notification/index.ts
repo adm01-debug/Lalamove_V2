@@ -3,6 +3,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { comRequestId, logger, requestIdAtual } from "../_shared/logger.ts";
 import { requestIdFrom } from "../_shared/request-id.ts";
 import {
+  buildErrorBody,
+  errorCodeForStatus,
   jsonResponse,
   errorResponse,
   parseJsonBody,
@@ -32,6 +34,7 @@ import {
   integracaoAtiva,
   type LeitorFlag,
 } from "../_shared/resilienciaIntegracao.ts";
+import { resolverDestinosColaborador } from "../_shared/messaging/colaboradores-dp.ts";
 import { smsChannelFromEnv } from "../_shared/channels/sms.ts";
 import {
   loadMessagingSettings,
@@ -73,6 +76,7 @@ import {
 } from "./static-map.ts";
 
 import { corsFor } from "../_shared/cors.ts";
+import { requireRole } from "../_shared/auth.ts";
 import { isFallbackChannelSuportado } from "./fallback-channels.ts";
 import { escalacaoAutorizada, isServiceRoleCaller, skipDedupAutorizado } from "./escalation.ts";
 import {
@@ -156,6 +160,24 @@ serve((req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsFor(req) });
   }
+
+  /**
+   * `verify_jwt = true` (supabase/config.toml:25) so exige sessao valida: um
+   * `viewer` autenticado conseguia disparar `title`/`message` arbitrarios nos
+   * canais configurados (WhatsApp/e-mail/Slack/Zapp) como se fosse alerta do
+   * sistema. Os gatilhos privilegiados ja eram de service_role
+   * (`escalacaoAutorizada`, `skipDedupAutorizado`, `recipients`), mas o ENVIO
+   * em si nao tinha gate de papel nenhum.
+   *
+   * Papeis do enum `app_role`: admin, manager, operator, viewer. O corte em
+   * operator+ e o mesmo de `send-manual-message/index.ts:85`, que tambem e
+   * envio disparado por gente; `requireRole` libera service_role sem consultar
+   * `user_roles` (_shared/auth.ts:74-79), entao as 8 edges que chamam esta aqui
+   * (job-worker, escalate-alerts, lalamove-webhook, lalamove-api e as demais)
+   * seguem passando.
+   */
+  const auth = await requireRole(req, ["operator", "manager", "admin"], corsFor(req));
+  if (auth.error) return auth.error;
 
   try {
     const supabase = createClient(
@@ -1176,7 +1198,8 @@ serve((req) => {
 
       // Grupos de trabalho do WhatsApp (regra do dono, 14/12/2026: aviso a
       // colaborador sai no contato e aviso a equipe sai no grupo, ambos pelo
-      // Zapp). O Bitrix24 segue fora do despacho (ver bloco acima).
+      // Zapp). O Bitrix24 segue fora do despacho: colaborador recebe por
+      // `notify_zapp_message` (bloco abaixo).
       const zappGroupJids = cfg.zapp_group_jids ?? [];
       if (cfg.notify_zapp_group && zappGroupJids.length > 0) {
         for (const jid of zappGroupJids) {
@@ -1184,17 +1207,45 @@ serve((req) => {
         }
       }
 
-      // Zapp — contatos diretos (substituto da tarefa do Bitrix24, migration
-      // 20261229000000). O telefone vai pelo mesmo `whatsapp` do despacho, que
-      // prefere o Zapp e mantém opt-out e ledger; o JID `@g.us` vira grupo.
+      // Colaboradores (DP): decisão do dono (14/12/2026) — aviso a colaborador
+      // da Promo Brindes sai no contato individual do WhatsApp do Zapp Web V2,
+      // nunca mais por tarefa no Bitrix24. `zapp_recipients` aceita telefone com
+      // DDI, e-mail (telefone resolvido no espelho do DP, `ext_colaboradores`)
+      // ou JID de grupo; o envio usa os canais que já preferem o Zapp e mantêm
+      // opt-out, dedup e ledger. Substitui o bloco `notify_bitrix24_task`.
       const zappRecipients = cfg.zapp_recipients ?? [];
       if (cfg.notify_zapp_message && zappRecipients.length > 0) {
-        for (const destino of zappRecipients) {
-          const canalDaDirecao = isWhatsAppGroupJid(destino) ? "zapp_grupo" : "whatsapp";
-          await dispatchIfNew(canalDaDirecao, destino);
+        anyAttempted = true;
+        const plano = await resolverDestinosColaborador(supabase, zappRecipients);
+        for (const destino of plano.destinos) {
+          if (destino.tipo === "grupo") {
+            await dispatchIfNew("zapp_grupo", destino.grupo);
+            continue;
+          }
+          await dispatchIfNew("whatsapp", destino.telefone, {
+            collaboratorEmail: destino.email,
+          });
+        }
+        // `recipient_unmapped`: sem telefone no espelho (ou valor inválido), o
+        // motivo fica explícito no ledger do alerta em vez de silêncio.
+        if (plano.semDestino.length > 0) {
+          const pendentes = plano.semDestino.join(",");
+          results.push({
+            channel: "zapp_message",
+            success: false,
+            error: "recipient_unmapped",
+          });
+          acct(false, "recipient_unmapped");
+          await recordNotificationLog(
+            supabase,
+            alert_id,
+            "zapp_message",
+            plano.semDestino[0],
+            false,
+            `recipient_unmapped: ${pendentes}`,
+          );
         }
       }
-
 
       // N8N Webhook
       if (cfg.notify_n8n_webhook && cfg.n8n_webhook_url) {
@@ -1218,10 +1269,10 @@ serve((req) => {
       const needFallback = deliveredCount === 0 && suppressedCount === 0;
       if (needFallback && cfg.fallback_channel) {
         const fallbackRecipients = cfg.fallback_recipients ?? [];
-        // O CHECK de fallback_channel ainda aceita 'bitrix24' (migration
-        // 20260712221144), mas o canal Bitrix24 saiu do despacho: aviso interno
-        // agora e WhatsApp pelo Zapp Web V2. Recusa aqui, com motivo, e registra
-        // em alerts_sent para o alerta nao sumir sem rastro.
+        // O CHECK de fallback_channel so aceita os canais de `dispatch` desde
+        // 20261221150000 (o valor 'bitrix24' saiu do banco junto com o canal).
+        // A recusa aqui, com motivo, e o que registra em alerts_sent para o
+        // alerta nao sumir sem rastro quando a configuracao antiga reaparecer.
         if (!isFallbackChannelSuportado(cfg.fallback_channel)) {
           logger.error(
             `[Notification] fallback_channel '${cfg.fallback_channel}' nao e valido como canal de contingencia ` +
@@ -1310,7 +1361,10 @@ serve((req) => {
     }, 200, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
   } catch (error: unknown) {
     logger.error("Notification Internal Error:", error);
-    return jsonResponse({ error: "Internal server error" }, 500, { ...corsFor(req), "Content-Type": "application/json" }, resolveContractVersion(req));
+    // Falha sai no envelope unico do contrato (code/message/fields), igual ao
+    // 422 da validacao: antes este 500 saia como `{ error: "texto" }`.
+    const versao = resolveContractVersion(req);
+    return jsonResponse(buildErrorBody(errorCodeForStatus(500), "Internal server error", [], versao), 500, { ...corsFor(req), "Content-Type": "application/json" }, versao);
   }
   }).then((resposta) => {
     const headers = new Headers(resposta.headers);

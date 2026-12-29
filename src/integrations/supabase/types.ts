@@ -8,7 +8,6 @@ export type Json =
 
 import type { acesso_t } from "./types/acesso.tables";
 import type { alerts_t } from "./types/alerts.tables";
-import type { bitrix24_t } from "./types/bitrix24.tables";
 import type { contrato_t } from "./types/contrato.tables";
 import type { credenciais_t } from "./types/credenciais.tables";
 import type { drivers_t } from "./types/drivers.tables";
@@ -30,7 +29,7 @@ export type Database = {
     PostgrestVersion: "14.15"
   }
   public: {
-    Tables: acesso_t & alerts_t & bitrix24_t & contrato_t & credenciais_t & drivers_t &
+    Tables: acesso_t & alerts_t & contrato_t & credenciais_t & drivers_t &
       externos_t & geo_t & lalamove_t & lalamove_api_t & lalamove_pedido_t & mensageria_t & pedidos_t &
       risco_t & sistema_t & tracking_t;
     Views: views_t;
@@ -62,6 +61,7 @@ export type Database = {
         | "MESSAGING_CHANNEL_DOWN"
         | "OPERATOR_ATTENTION"
         | "DRIVER_OPT_OUT"
+        | "NAVIGATION_REGRESSION"
       app_role: "admin" | "manager" | "operator" | "viewer"
       approval_priority: "LOW" | "MEDIUM" | "HIGH" | "URGENT" | "CRITICAL"
       approval_status: "PENDING" | "APPROVED" | "REJECTED"
@@ -253,6 +253,7 @@ export const Constants = {
         "MESSAGING_CHANNEL_DOWN",
         "OPERATOR_ATTENTION",
         "DRIVER_OPT_OUT",
+        "NAVIGATION_REGRESSION",
       ],
       app_role: ["admin", "manager", "operator", "viewer"],
       approval_priority: ["LOW", "MEDIUM", "HIGH", "URGENT", "CRITICAL"],

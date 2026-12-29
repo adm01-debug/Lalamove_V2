@@ -13,6 +13,7 @@ import {
 import { getSchema } from '../_shared/schemas.ts';
 import { classifyLalamoveStatus } from './classify.ts';
 import { comCache } from './cache.ts';
+import { classificarEspelhos, type ResultadoEspelho } from './espelhos.ts';
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from '../_shared/auth.ts';
 import { MapboxProvider } from '../geo-gateway/providers/mapbox.ts';
@@ -50,7 +51,7 @@ Deno.serve(async (req) => {
 
     // M-006: o endpoint nao tinha autorizacao nenhuma alem do JWT do projeto (a chave
     // publicavel serve), e cada chamada gasta credencial paga — geocodificacao real na
-    // Mapbox/Google, ping autenticado na Lalamove, GET no webhook Bitrix24 e health na
+    // Mapbox/Google, ping autenticado na Lalamove, contagem nos espelhos Singu e health na
     // Evolution. Fora do geo-gateway, esse gasto nao entra em geo_usage nem respeita
     // geo_budget. Os probes geo (manager) revelam se a credencial esta valida e alimentam
     // /settings/maps (requiredRole="manager"); os pings de integracao (operator) alimentam
@@ -74,8 +75,14 @@ Deno.serve(async (req) => {
         ({ status, message } = await checkLalamove());
         break;
 
+      case 'cadastros-externos':
+        ({ status, message } = await checkCadastrosExternos());
+        break;
+
+      // Nome legado: builds antigos do front ainda pedem 'bitrix24'; responde a
+      // sonda dos espelhos do Singu, sem tocar em nada do Bitrix24.
       case 'bitrix24':
-        ({ status, message } = await checkBitrix24());
+        ({ status, message } = await checkCadastrosExternos());
         break;
 
       case 'evolution':
@@ -187,34 +194,29 @@ async function checkLalamove(): Promise<{ status: string; message: string }> {
   }
 }
 
-async function checkBitrix24(): Promise<{ status: string; message: string }> {
+// Espelhos do Singu no proprio banco (ver `external-companies` e a migration
+// `20261214090000_espelho_cadastros_singu.sql`). Substitui o ping no webhook do
+// Bitrix24 no painel de saude: diz se a sincronizacao dos cadastros esta viva.
+async function checkCadastrosExternos(): Promise<{ status: string; message: string }> {
   try {
-    const BITRIX24_URL = Deno.env.get('BITRIX24_WEBHOOK_URL');
-
-    if (!BITRIX24_URL) {
-      return {
-        status: 'unknown',
-        message: 'Webhook URL not configured',
-      };
-    }
-
-    // Chamar método simples (profile)
-    const response = await fetch(`${BITRIX24_URL}/profile.json`, {
-      method: 'GET',
-      signal: AbortSignal.timeout(5000),
-    });
-
-    if (response.ok) {
-      return {
-        status: 'ok',
-        message: 'Webhook responding',
-      };
-    } else {
-      return {
-        status: 'degraded',
-        message: `Webhook returned ${response.status}`,
-      };
-    }
+    const db = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+      { auth: { persistSession: false, autoRefreshToken: false } },
+    );
+    // Nomes de tabela literais para a matriz edge x tabela rastrear as leituras.
+    const consultas: Array<{ nome: string; contar: () => PromiseLike<{ count: number | null; error: { message: string } | null }> }> = [
+      { nome: 'empresas', contar: () => db.from('ext_empresas').select('*', { count: 'exact', head: true }) },
+      { nome: 'contatos', contar: () => db.from('ext_contatos').select('*', { count: 'exact', head: true }) },
+      { nome: 'colaboradores', contar: () => db.from('vw_colaboradores').select('*', { count: 'exact', head: true }) },
+    ];
+    const resultados: ResultadoEspelho[] = await Promise.all(
+      consultas.map(async ({ nome, contar }) => {
+        const { count, error } = await contar();
+        return { nome, count: count ?? 0, erro: error ? error.message : null };
+      }),
+    );
+    return classificarEspelhos(resultados);
   } catch (error) {
     return {
       status: 'down',

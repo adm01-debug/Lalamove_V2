@@ -35,9 +35,14 @@ Deno.test('cancel: 549 — pedido coletado responde 409 com codigo estavel', () 
 });
 
 Deno.test('cancel: 549 — falha ao ler o status nao cancela as cegas', () => {
-  assertStringIncludes(blocoCancel, "'ERR_ORDER_STATUS_UNKNOWN'");
+  // Envelope unico (contract.ts): o codigo saiu de `code:` e foi para o inicio
+  // da message, porque nao existe em ERROR_CODES. O trecho asserido abaixo e o
+  // do LITERAL, nao do comentario acima dele: senao o teste passaria mesmo com
+  // o `return` apagado, e a guarda que impede cancelar as cegas viraria enfeite.
+  const literal = "'ERR_ORDER_STATUS_UNKNOWN: Nao foi possivel confirmar o status do pedido'";
+  assertStringIncludes(blocoCancel, literal);
   assert(
-    blocoCancel.indexOf('ERR_ORDER_STATUS_UNKNOWN') < blocoCancel.indexOf('cancelOrder('),
+    blocoCancel.indexOf(literal) < blocoCancel.indexOf('cancelOrder('),
     'o retorno por falha de leitura precisa vir antes do cancelamento',
   );
 });

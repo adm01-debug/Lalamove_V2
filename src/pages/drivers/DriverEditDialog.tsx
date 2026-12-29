@@ -95,9 +95,10 @@ function FormularioDeEdicao({
               value={nome}
               onChange={(e) => setNome(e.target.value)}
               aria-invalid={nomeLimpo.length === 0}
+              aria-describedby={nomeLimpo.length === 0 ? 'motorista-nome-erro' : undefined}
             />
             {nomeLimpo.length === 0 && (
-              <p className="text-xs text-destructive">O nome não pode ficar em branco.</p>
+              <p id="motorista-nome-erro" role="alert" className="text-xs text-destructive">O nome não pode ficar em branco.</p>
             )}
           </div>
 

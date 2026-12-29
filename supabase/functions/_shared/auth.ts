@@ -4,6 +4,7 @@
 // de TODAS as edges que importam este arquivo (14) falhava com
 // "failed to create the graph". Pin concreto e via esm.sh, igual aos irmaos.
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
+import { isServiceKeyToken } from "./serviceKey.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -72,7 +73,7 @@ export async function requireRole(
   // Bearer da service_role e não têm linha em user_roles; sem esta saída todo
   // job agendado viraria 403 depois que uma edge ganha gate de papel.
   const bearer = authHeader.replace(/^Bearer\s+/i, "").trim();
-  if (SUPABASE_SERVICE_ROLE_KEY && bearer === SUPABASE_SERVICE_ROLE_KEY) {
+  if ((SUPABASE_SERVICE_ROLE_KEY && bearer === SUPABASE_SERVICE_ROLE_KEY) || isServiceKeyToken(bearer)) {
     return { error: null };
   }
 
@@ -115,6 +116,7 @@ export async function isServiceRoleCaller(req: Request): Promise<boolean> {
   const token = authHeader.replace(/^Bearer\s+/i, "").trim();
   if (!token) return false;
   if (SUPABASE_SERVICE_ROLE_KEY && token === SUPABASE_SERVICE_ROLE_KEY) return true;
+  if (isServiceKeyToken(token)) return true;
 
   const payload = decodeJwtPayload(token);
   if (payload?.role !== "service_role") return false;
@@ -223,14 +225,16 @@ export async function fetchRoleResolution(
     const claimsResult = await anonClient.auth.getClaims(token);
     const claims = claimsResult.data?.claims as { sub?: unknown; aal?: unknown } | undefined;
     if (typeof claims?.aal === "string") aal = claims.aal;
-    const sub = claims?.sub ?? decoded.sub;
-    if (claimsResult.error && typeof decoded.sub !== "string") {
+    // SEGURANCA: o `sub` so pode vir de `getClaims`, que confere a ASSINATURA do
+    // JWT. `decodeJwtPayload` e so `atob`: quando o fallback aceitava o `sub`
+    // dele, bastava forjar `cabecalho.payload.assinatura-qualquer` com o uuid de
+    // um usuario que tenha papel para passar neste gate — o papel e lido logo
+    // abaixo com service_role, sem outra barreira. Em `evaluate-driver`
+    // (config.toml: verify_jwt = false) nem o gateway validava o token antes.
+    if (claimsResult.error || typeof claims?.sub !== "string") {
       return { status: 401, userId: null, aal: null };
     }
-    if (typeof sub !== "string") {
-      return { status: 401, userId: null, aal: null };
-    }
-    userId = sub;
+    userId = claims.sub;
   }
 
   const adminClient = createClient(supabaseUrl, serviceRoleKey, {

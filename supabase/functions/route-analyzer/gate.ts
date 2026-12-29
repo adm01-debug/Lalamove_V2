@@ -1,3 +1,5 @@
+import { isServiceKeyToken } from "../_shared/serviceKey.ts";
+
 // verify_jwt=true ja validou a assinatura; aqui so lemos o payload para saber
 // quem chamou (mesmo padrao de geo-admin/simulate-driver-movement).
 export function getCaller(
@@ -8,6 +10,7 @@ export function getCaller(
       /^Bearer\s+/i,
       "",
     );
+    if (isServiceKeyToken(token)) return { uid: null, isServiceRole: true };
     const payload = JSON.parse(
       atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")),
     );

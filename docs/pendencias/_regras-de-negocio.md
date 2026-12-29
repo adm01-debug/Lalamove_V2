@@ -1,6 +1,6 @@
 # Regras de negócio (resumo para executar pendências)
 
-> Compilado da Fase 0. Fonte autoritativa: docs/agentes/regras-dominio.md e docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md.
+> Compilado da Fase 0. Fonte autoritativa: docs/agentes/regras-dominio.md e as regras de negócio geradas na branch `contexto`.
 
 ## Papéis e MFA
 - Roles: admin > manager > operator > viewer (numérico em src/components/auth/ProtectedRoute.tsx: viewer 1 < operator 2 < manager 3 < admin 4). requiredRole="operator" libera operator+manager+admin.

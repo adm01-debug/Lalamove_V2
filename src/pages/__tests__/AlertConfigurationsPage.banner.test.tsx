@@ -45,7 +45,6 @@ function configComCanalSemDestino(id: string) {
     notify_email: false,
     notify_slack: false,
     notify_sms: false,
-    notify_bitrix24_task: false,
     whatsapp_numbers: [],
     email_addresses: [],
     slack_channels: [],

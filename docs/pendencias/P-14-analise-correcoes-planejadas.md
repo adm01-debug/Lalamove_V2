@@ -9,7 +9,7 @@
 - `docs/LALAMOVE_MASTER_ANALYSIS.md` — Roteiro de 30 etapas (Blocos A–E), seção 3 (errata), seção 9 (matriz cobertura), seção 11 (riscos).
 - `docs/LALAMOVE_SCORECARD.md` — 22 dimensões (etapa 30), média 10/10 + lacunas conscientes.
 - `docs/pendencias/_ordem.md` + P-01..P-13 — backlog oficial.
-- `docs/SECURITY_CHECKLIST.md` e `docs/SECURITY.md` — checklists (template sem marcação de status).
+- `SECURITY_CHECKLIST.md` e `docs/SECURITY.md` — checklists (template sem marcação de status).
 - Real (código): árvore do main `a614869`.
 - Real (banco): query ao vivo no Supabase produção (2026-11-21, pós P-13).
 

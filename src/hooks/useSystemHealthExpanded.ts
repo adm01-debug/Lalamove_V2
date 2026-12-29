@@ -9,7 +9,7 @@ import {
   checkCache,
   checkQueue,
   checkLalamoveAPI,
-  checkBitrix24API,
+  checkCadastrosExternosAPI,
   checkEvolutionAPI,
   checkMapboxAPI,
   comCacheDeSonda,
@@ -27,14 +27,14 @@ export const useSystemHealthExpanded = (refetchInterval = 60000) => {
       
       const [
         database, edgeFunctions, realtime, cache, queue,
-        lalamove, bitrix24, evolution, mapbox,
+        lalamove, cadastrosExternos, evolution, mapbox,
       ] = await Promise.all([
         checkDatabase(), checkRealtime(), checkCache(), checkQueue(),
         // Sondas que gastam requisicao de terceiro passam pelo cache (FE-093):
         // as de banco/realtime sao locais e rodam em todo ciclo.
         comCacheDeSonda('edge-functions', checkEdgeFunctions),
         comCacheDeSonda('api:lalamove', checkLalamoveAPI),
-        comCacheDeSonda('api:bitrix24', checkBitrix24API),
+        comCacheDeSonda('api:cadastros-externos', checkCadastrosExternosAPI),
         comCacheDeSonda('api:evolution', checkEvolutionAPI),
         comCacheDeSonda('api:mapbox', checkMapboxAPI),
       ]);
@@ -46,7 +46,7 @@ export const useSystemHealthExpanded = (refetchInterval = 60000) => {
       
       const health = {
         frontend, database, edgeFunctions, realtime, cache, queue,
-        externalAPIs: { lalamove, bitrix24, evolutionApi: evolution, mapbox },
+        externalAPIs: { lalamove, cadastrosExternos, evolutionApi: evolution, mapbox },
       };
       
       return { overall: getOverallStatus(health), ...health };

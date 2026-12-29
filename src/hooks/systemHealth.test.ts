@@ -22,6 +22,12 @@ describe('painel de saude nao mostra numero inventado (M-067)', () => {
   it('latencia da funcao continua sendo medicao real', () => {
     expect(hook).toContain('const fnLatency = Date.now() - fnStart;');
   });
+
+  it('o cartao de CRM do Bitrix24 deu lugar ao espelho Singu', () => {
+    expect(page).not.toContain("'Bitrix24'");
+    expect(page).toContain("'Cadastros Externos'");
+    expect(page).toContain('health.externalAPIs.cadastrosExternos');
+  });
 });
 
 describe('health check nao devolve o token do Mapbox', () => {

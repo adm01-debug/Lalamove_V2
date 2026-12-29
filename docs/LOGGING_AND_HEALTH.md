@@ -50,9 +50,10 @@ O monitoramento de erro do navegador é ligado em `src/main.tsx:38` (`initErrorM
 - A tela é `/error-monitoring` (`ErrorMonitoringPage.tsx`, `useErrorLogs` / `useErrorStats`,
   papel `manager`).
 
-> `system_logs` existe no banco mas **não recebe escrita do navegador** desde a migration
-> `20270109130000` (a policy de INSERT foi fechada e nenhuma edge function escreve nela). Não use a
-> tabela para acompanhar erro de front — use `runtime_error_logs` e a tela acima.
+> `system_logs` **não existe em produção** e nenhum código a lê ou grava. Em banco recriado pelas
+> migrations ela existe, com escrita só por `service_role` e leitura só de `admin`
+> (`20261226161602`). Não use a tabela para acompanhar erro de front — use `runtime_error_logs` e a
+> tela acima.
 
 ### Medição de performance
 
@@ -79,8 +80,8 @@ Para medir um trecho pontual, use `performance.now()` em volta da operação e r
 | Edge Functions | `checkEdgeFunctions` | `invoke('get-mapbox-token', { healthCheck: true })` |
 | Realtime | `checkRealtime` | canais do Supabase com estado `joined` |
 | Cache | `checkCache` | tabelas + `cache_status` (views vencidas) |
-| Queue | `checkQueue` | `webhook_events` não processados e `bitrix24_sync` pendentes |
-| Lalamove / Bitrix24 / Evolution / Mapbox | `checkExternalAPI` | edge `check-external-api` (secret fica no servidor) |
+| Queue | `checkQueue` | `webhook_events` não processados e `job_queue` pendentes |
+| Lalamove / Evolution / Mapbox | `checkExternalAPI` | edge `check-external-api` (secret fica no servidor) |
 
 Sondas que gastam requisito de terceiro passam por `comCacheDeSonda` (FE-093); banco e realtime rodam
 em todo ciclo.
@@ -167,7 +168,7 @@ const lalamove = await checkLalamoveAPI();   // healthChecks.ts:195
 
 // Por dentro (healthChecks.ts:184):
 const { data } = await supabase.functions.invoke('check-external-api', {
-  body: { service: 'lalamove' },             // 'lalamove' | 'bitrix24' | 'evolution' | 'mapbox'
+  body: { service: 'lalamove' },             // 'lalamove' | 'evolution' | 'mapbox' (o nome legado 'bitrix24' ainda responde à sonda dos espelhos do Singu)
 });
 
 // A edge check-external-api faz a chamada com as secrets do projeto

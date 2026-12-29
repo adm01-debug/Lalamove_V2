@@ -28,8 +28,9 @@ trap cleanup EXIT
 # Copia os blocos literais para garantir que o teste exercita o codigo real, e
 # nao uma parafrase que pode divergir.
 python3 - "$MIG" "$HERE" <<'PY'
-import sys, pathlib
+import sys, pathlib, re
 mig, here = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+FIM = re.compile(r'\$[A-Za-z_]*\$;\s*$')
 
 def block(path, name):
     """Do 'CREATE OR REPLACE FUNCTION public.<name>' ate o terminador '$$;'."""
@@ -39,7 +40,7 @@ def block(path, name):
     out = []
     for l in lines[start:]:
         out.append(l)
-        if l.rstrip().endswith('$$;'):
+        if FIM.search(l):
             break
     return '\n'.join(out)
 
@@ -52,7 +53,7 @@ def privileges(path, name):
     start = next(i for i, l in enumerate(lines) if l.startswith(marker))
     end = start
     for i, l in enumerate(lines[start:], start):
-        if l.rstrip().endswith('$$;'):
+        if FIM.search(l):
             end = i
             break
     out = []
@@ -77,6 +78,14 @@ LOCKOUT = '20260109204414_4f9e55d1-a4a0-41ad-b2c3-e7bc13f39347.sql'
 # Etapa 234: versao canonica (ACTIVE/ENDED) do encerramento de tracking.
 OPTEND = '20261208140100_tracking_status_normalizacao.sql'
 CLEAR = '20251231132341_0338fc6c-b0df-47d7-8654-d5a5f4795c13.sql'
+# DT-11 (item 718): add_job/enfileirar_job com p_run_at (agendamento).
+AGENDA = '20261219120000_agenda_job_para_o_futuro.sql'
+# A reconciliacao (era 20270111090000) recria `enfileirar_job` com 6 args e da
+# DROP na sobrecarga de 4 ? as duas precisam entrar na mesma ordem, senao o
+# 01_functions.sql fica com o GRANT apontando para uma assinatura ja removida.
+AGENDA_RECONCILIA = '20261224230000_enfileirar_job_reconcilia_agenda_e_metadata.sql'
+# DT-12 (item 719): entrega do webhook de status e alerta de job que falhou.
+WEBHOOKJOB = '20261219140000_webhook_status_de_job.sql'
 
 parts = ['-- GERADO por supabase/tests/run.sh — nao editar a mao.',
          '-- Funcoes reais copiadas das migrations, sem alteracao de logica.', '']
@@ -84,15 +93,18 @@ for fn, src in [('geo_haversine_m', FOUNDATION),
                 ('geo_point_to_segment_m', FOUNDATION),
                 ('geo_point_to_polyline_m', FOUNDATION),
                 ('geo_emit_event', FOUNDATION),
-                ('add_job', JOBQUEUE),
+                ('add_job', AGENDA),
                 ('mark_job_failed', JOBQUEUE),
+                ('enfileirar_job', AGENDA),
                 ('retry_job', '20261231130000_retry_job_manual.sql'),
                 ('process_job_queue', PROCJOB),
                 ('geo_evaluate_tracking', ETA),
                 ('end_order_tracking', OPTEND),
                 ('check_login_lockout_v2', LOCKOUT),
                 ('record_failed_login_v2', LOCKOUT),
-                ('clear_login_attempts', CLEAR)]:
+                ('clear_login_attempts', CLEAR),
+                ('entregar_webhook_status_job', WEBHOOKJOB),
+                ('registrar_alerta_status_job', WEBHOOKJOB)]:
     txt = block(src, fn)
     # O harness nao cria os roles anon/authenticated (nao tem RLS): o REVOKE da
     # migration nao e logica da funcao e derrubaria o carregamento.
@@ -102,8 +114,20 @@ for fn, src in [('geo_haversine_m', FOUNDATION),
 # authenticated e o harness carrega como superuser, sem precisar delas.
 parts += ['-- privilegios de retry_job (REVOKE/GRANT reais da migration)',
           privileges('20261231130000_retry_job_manual.sql', 'retry_job'), '']
+parts += ['-- privilegios de add_job/enfileirar_job (REVOKE/GRANT reais da migration)',
+          privileges(AGENDA, 'add_job'),
+          privileges(AGENDA_RECONCILIA, 'enfileirar_job'), '']
 (here / '01_functions.sql').write_text('\n'.join(parts) + '\n', encoding='utf-8')
 print('01_functions.sql regenerado a partir das migrations')
+# get_next_jobs real fica fora de 01_functions.sql: 02_scenarios.sql troca a
+# funcao por um stub para exercitar o laco do dispatcher e o stub nao tem o
+# default de p_limit (CREATE OR REPLACE nao remove default). O teste de
+# agendamento (agenda_job.test.sql) recarrega a versao real a partir daqui.
+(here / '06_get_next_jobs_real.sql').write_text(
+    '-- GERADO por supabase/tests/run.sh — get_next_jobs real de ' + JOBQUEUE + '.\n'
+    + 'DROP FUNCTION IF EXISTS public.get_next_jobs(integer, text[]);\n'
+    + block(JOBQUEUE, 'get_next_jobs') + '\n', encoding='utf-8')
+print('06_get_next_jobs_real.sql gerado')
 PY
 
 # --- 2. carrega a fixture num formato consultavel ---------------------------
@@ -140,6 +164,9 @@ TABELAS = ('active_tracking', 'tracking_events', 'alerts', 'alerts_sent',
 # DROP tambem: sem os DROP das migrations de correcao, policies permissivas
 # antigas sobrevivem e o teste acusaria um vazamento que a producao ja fechou.
 alvo = re.compile(r'^(?:CREATE|DROP) POLICY\b.*?\bON public\.(' + '|'.join(TABELAS) + r')\b', re.I)
+# RBAC: ha policies dessas tabelas que quebram a linha antes do ON.
+rbac = re.compile(r'^(CREATE|DROP) POLICY (?:IF EXISTS )?("[^"]+"|\w+)\s+ON public\.'
+                  r'(user_roles|permissions|role_permissions)\b', re.I)
 
 out = ['-- GERADO por supabase/tests/run.sh — nao editar a mao.',
        '-- Policies RLS reais, copiadas das migrations na ordem dos arquivos.', '']
@@ -156,6 +183,19 @@ for path in sorted(mig.glob('*.sql')):
                     break
                 i += 1
             out.append('')
+        elif linha.strip().upper().startswith(('CREATE POLICY', 'DROP POLICY')):
+            fim = i
+            while not lines[fim].split('--')[0].rstrip().endswith(';'):
+                fim += 1
+            m = rbac.match(' '.join(l.split('--')[0].strip() for l in lines[i:fim + 1]))
+            if m:
+                out.append(f'-- {path.name}:{i + 1}')
+                # CREATE condicional (DO ... IF NOT EXISTS) sai daqui sem a
+                # condicao; o DROP antes evita "policy already exists".
+                if m[1].upper() == 'CREATE':
+                    out.append(f'DROP POLICY IF EXISTS {m[2]} ON public.{m[3]};')
+                out += lines[i:fim + 1] + ['']
+            i = fim
         i += 1
 if not out[2:]:
     raise SystemExit('nenhuma policy RLS encontrada nas migrations — alvo do gerador errado?')
@@ -163,30 +203,39 @@ if not out[2:]:
 print('05_policies_rls.sql gerado com %d policies' % sum(1 for l in out if l.startswith('-- ') and '.sql:' in l))
 PY
 
-# --- 2c. has_role real, RLS ligada e GRANT nas tabelas do teste ------------
+# --- 2c. funcoes reais, RLS ligada e GRANT nas tabelas do teste ------------
 python3 - "$MIG" "$HERE" <<'PY'
 import sys, pathlib
 mig, here = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 
 TABELAS = ('active_tracking', 'tracking_events', 'alerts', 'alerts_sent',
            'lalamove_orders', 'lalamove_stops', 'drivers', 'driver_approval_queue',
-           'driver_incidents', 'lalamove_status_history')
+           'driver_incidents', 'lalamove_status_history',
+           'user_roles', 'permissions', 'role_permissions')
 
-src = mig / '20260712210653_6e89d2ad-c5be-4089-8af5-661a47ae8899.sql'
-lines = src.read_text(encoding='utf-8').split('\n')
-start = next(i for i, l in enumerate(lines) if l.startswith('CREATE OR REPLACE FUNCTION public.has_role('))
-bloco = []
+def funcao(arquivo, nome):
+    """Do 'CREATE OR REPLACE FUNCTION public.<nome>(' ate o ';' depois do corpo $...$."""
+    lines = (mig / arquivo).read_text(encoding='utf-8', errors='replace').split('\n')
+    marca = 'create or replace function public.' + nome + '('
+    start = next(i for i, l in enumerate(lines) if l.lower().startswith(marca))
+    bloco = []
+    for l in lines[start:]:
+        bloco.append(l)
+        if len(re.findall(r'\$[A-Za-z_]*\$', '\n'.join(bloco))) >= 2 and l.rstrip().endswith(';'):
+            return '\n'.join(bloco)
+
 import re
-FIM = re.compile(r'\$[A-Za-z_]*\$;\s*$')
-for l in lines[start:]:
-    bloco.append(l)
-    if FIM.search(l):  # termina em $$; ou $function$; / $body$;
-        break
+# is_aal2 so existe porque policies antigas de user_roles (depois removidas) a citam.
+funcoes = '\n'.join(funcao(a, n) for a, n in [
+    ('20260712210653_6e89d2ad-c5be-4089-8af5-661a47ae8899.sql', 'has_role'),
+    ('20260516112923_4931320e-6f67-4667-8eae-490bb7d9564c.sql', 'is_aal2'),
+    ('20261203190000_user_roles_gestao_com_mfa.sql', 'current_aal2'),
+])
 
 tabelas_sql = ',\n    '.join(f"'{t}'" for t in TABELAS)
 extra = f"""
--- has_role() real (20260712210653), sem alteracao de logica.
-{chr(10).join(bloco)}
+-- has_role()/is_aal2()/current_aal2() reais, sem alteracao de logica.
+{funcoes}
 -- O teste mede a RLS, nao a falta de GRANT: anon e authenticated recebem
 -- EXECUTE em has_role e DML nas tabelas, como no Supabase de producao.
 -- auth.uid() vive no schema auth: no Supabase, anon e authenticated tem USAGE nele.
@@ -206,7 +255,7 @@ BEGIN
   END LOOP;
 END $rls$;
 """
-# has_role() tem de existir ANTES das policies: varias delas chamam
+# As funcoes tem de existir ANTES das policies: varias delas chamam
 # has_role(auth.uid(), 'admin') e o corpo da policy e validado no CREATE.
 gerado = (here / '05_policies_rls.sql').read_text(encoding='utf-8')
 policies = gerado.split('\n', 2)[2]
@@ -227,6 +276,13 @@ run_sql() {
 
 if [ "$EXTERNAL_PG" = 1 ]; then
   echo "usando Postgres externo em $PGHOST:${PGPORT:-5432}"
+  # Uma checagem so perdia a corrida: o container do service passa pelo init
+  # (server stopped) e o job comeca antes do segundo start, com "Postgres
+  # externo nao respondeu" mesmo com o banco bom.
+  for _ in $(seq 1 60); do
+    if pg_isready -q 2>/dev/null; then break; fi
+    sleep 1
+  done
   pg_isready -q || { echo "Postgres externo nao respondeu"; exit 1; }
 else
   echo "subindo $CONT (postgres:16-alpine na porta $PORT)..."
@@ -268,6 +324,46 @@ run_sql < "$HERE/geo_trigger_recuperado.test.sql"
 # Postgres descartavel e as tabelas de 00_stubs.sql.
 echo "--- retry_job.test.sql"
 run_sql < "$HERE/retry_job.test.sql"
+
+# DT-11 (item 718): job agendado para o futuro via add_job/enfileirar_job.
+# Devolve o get_next_jobs real (02_scenarios.sql o substituiu por um stub).
+echo "--- 06_get_next_jobs_real.sql"
+run_sql < "$HERE/06_get_next_jobs_real.sql"
+echo "--- agenda_job.test.sql"
+run_sql < "$HERE/agenda_job.test.sql"
+# DT-12 (item 719): o desfecho do job (COMPLETED/FAILED) alimenta a tela de
+# Alertas e entregou o webhook de status. net.http_post vira tabela-sombra
+# dentro do proprio teste.
+echo "--- webhook_status_job.test.sql"
+run_sql < "$HERE/webhook_status_job.test.sql"
+
+# RPC de transicao + historico do webhook. Banco proprio (enum e historico reais);
+# o default privilege imita o Supabase, que da EXECUTE direto a anon/authenticated.
+echo "--- transicao_status_pedido.test.sql"
+{
+  printf '%s\n' 'DROP DATABASE IF EXISTS lalamove_transicao;' 'CREATE DATABASE lalamove_transicao;' \
+    '\c lalamove_transicao' \
+    'ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO anon, authenticated, service_role;'
+  cat "$MIG/20261226161603_transicao_status_pedido_atomica.sql" "$HERE/transicao_status_pedido.test.sql"
+} | run_sql
+
+# O telefone digitado num pedido nao some. Banco proprio; a migration entra duas vezes.
+echo "--- telefone_digitado.test.sql"
+cat "$HERE/telefone_digitado.setup.sql" \
+  "$MIG/20270110009500_telefone_digitado_fica_no_pedido.sql" \
+  "$MIG/20270110009500_telefone_digitado_fica_no_pedido.sql" \
+  "$HERE/telefone_digitado.test.sql" | run_sql
+
+# RPCs de Metricas de Entregas e Mapa de Calor, sobre a migration real e o
+# mesmo fixture do vitest de paridade. Banco proprio (ver o setup).
+echo "--- agregados_de_entrega.test.sql"
+{
+  cat "$HERE/agregados_de_entrega.setup.sql" "$MIG/20261226161604_agregados_de_entrega_no_banco.sql"
+  printf 'SET teste.fixture = $fx$'
+  cat "$HERE/fixtures/agregados_de_entrega.json"
+  printf '$fx$;\n'
+  cat "$HERE/agregados_de_entrega.test.sql"
+} | run_sql
 
 # AT-12: suite negativa de RLS. Roda por ultimo porque liga RLS nas tabelas
 # (05_policies_rls.sql), o que mudaria o resultado dos cenarios acima caso

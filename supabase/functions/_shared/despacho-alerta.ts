@@ -28,6 +28,7 @@ const CAMPOS_DE_CANAL = [
   'notify_email',
   'notify_slack',
   'notify_zapp_group',
+  'notify_zapp_message',
   'notify_n8n_webhook',
 ] as const;
 

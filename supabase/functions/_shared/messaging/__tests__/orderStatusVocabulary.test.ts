@@ -1,6 +1,5 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
-  bitrixStageFor,
   GEO_DELIVERY_STATUSES,
   GEO_PICKUP_STATUSES,
   STATUS_FINISHED,
@@ -29,20 +28,4 @@ Deno.test("vocabulario: encerrados ficam fora do pedido vivo", () => {
   const vivos: readonly string[] = STATUS_LIVE;
   const encerrados: readonly string[] = STATUS_FINISHED;
   for (const s of encerrados) assertEquals(vivos.includes(s), false);
-});
-
-Deno.test("bitrixStageFor: sem mapeamento e sem padrao devolve null (etapa preservada)", () => {
-  assertEquals(bitrixStageFor("PIXELADO", new Map([["ON_GOING", "X"]])), null);
-  assertEquals(bitrixStageFor(null, new Map()), null);
-  assertEquals(bitrixStageFor(undefined, new Map()), null);
-});
-
-Deno.test("bitrixStageFor: mapeamento cadastrado vence o padrao do status", () => {
-  assertEquals(bitrixStageFor("DELIVERING", new Map([["DELIVERING", "DT1690_730:WON"]])), "DT1690_730:WON");
-  assertEquals(bitrixStageFor("ON_GOING", new Map([["ON_GOING", "PREPARATION"]])), "PREPARATION");
-});
-
-Deno.test("bitrixStageFor: status novo nao joga o negocio de volta para a primeira coluna", () => {
-  assertEquals(bitrixStageFor("ASSIGNING_DRIVER", new Map()), "PREPARATION");
-  assertEquals(bitrixStageFor("DELIVERING", new Map()), "EXECUTING");
 });

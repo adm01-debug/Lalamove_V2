@@ -43,6 +43,7 @@ function OrderCardBase({ order, onViewDetails, isSelected, onSelect, openAlerts 
       <div className="absolute top-3 left-3 z-10">
         <Checkbox
           checked={isSelected}
+          aria-label={`Selecionar pedido ${order.internalOrderId || order.lalamoveId}`}
           onClick={(e) => e.stopPropagation()}
           onCheckedChange={(checked) => onSelect(order.id, checked as boolean)}
           className="rounded-md border-primary/20 data-[state=checked]:bg-primary"

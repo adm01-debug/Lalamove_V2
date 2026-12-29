@@ -1,6 +1,4 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import {
   routeConfig,
   routeLabels,
@@ -9,29 +7,20 @@ import {
   segmentoDePath,
   rotaPorPath,
   cadeiaDeAncestrais,
-  ALIASES_DE_ROTA,
   destinoDeVoltar,
+  ROTAS_INTERNAS,
 } from '../route-config';
 import { sectionConfig } from '@/components/ui/breadcrumb-config';
 import { ROLE_ORDER } from '@/lib/roles';
 
-const ROTAS_PUBLICAS = [
-  '/auth',
-  '/forgot-password',
-  '/reset-password',
-  '/mfa-verify',
-  '/mfa-enroll',
-  '/unauthorized',
-];
-
+/**
+ * Item 458 (UX-002): as rotas internas montadas pelo `App.tsx` sao as de
+ * `ROTAS_INTERNAS` (o arquivo percorre a tabela; nao ha mais `<Route>` literal
+ * la). UX-019: alias (ex.: /dashboard) e `<Navigate replace>`, vive em
+ * `ALIASES_DE_ROTA`/`REDIRECIONAMENTOS` e nao precisa de entrada no routeConfig.
+ */
 function rotasInternasDoApp(): string[] {
-  const fonte = readFileSync(join(process.cwd(), 'src/App.tsx'), 'utf8');
-  // UX-019: alias (ex.: /dashboard) e <Navigate replace>, nao rota propria —
-  // ele vive em ALIASES_DE_ROTA e nao precisa de entrada no routeConfig.
-  const aliases = Object.keys(ALIASES_DE_ROTA);
-  return [...fonte.matchAll(/path="([^"]*)"/g)]
-    .map((m) => m[1])
-    .filter((p) => p !== '*' && !ROTAS_PUBLICAS.includes(p) && !aliases.includes(p));
+  return ROTAS_INTERNAS.map((rota) => rota.path);
 }
 
 describe('route-config e a fonte unica das rotas (UX-001 / UX-005 / UX-041)', () => {

@@ -9,7 +9,7 @@ Tudo abaixo foi lido em 2026-11-08 (HEAD `924454e`) pelo MCP `Vercel` e pelo MCP
 |---|---|
 | Projeto Vercel | `lalamove-v2` · `prj_RNi6mWRC2uXguu4HqiWhliR9Xhzv` |
 | Team | `promo-brindes-2027` · `team_MhzzrRgj5WOTw9VgJ1lmV9HD` |
-| Framework / Node / região | `vite` · **24.x** · `iad1` |
+| Framework / Node / região | `vite` · projeto em 24.x, mas o `engines` `>=22` do `package.json` prevalece (build de 26/12/2026: **26.x**) · `iad1` |
 | Domínios de produção | `lalamove-v2.vercel.app`, `lalamove-v2-juca1.vercel.app` e `lalamove-v2-git-main-juca1.vercel.app` — os três são alias do **mesmo** deploy de produção (`dpl_5Rh9kCvk2tPjqBsf46xt1c5fxuWx`) |
 | Proteção | `ssoProtection = all_except_custom_domains` (todo `*.vercel.app` pede login no Vercel) · sem password protection |
 | Origem dos deploys | Git (integração GitHub): `source: "git"` com `githubOrg/githubRepo = adm01-debug/Lalamove_V2`; environments `Preview` e `Production` existem no GitHub |
@@ -23,14 +23,21 @@ Em todo commit de `main` aparecem **dois** status de Vercel, e isso confunde:
 
 | Status | Projeto | Resultado |
 |---|---|---|
-| `Vercel – lalamove-v2-pro` | conta **`promo-brindes-2027`** — é o projeto que serve a produção | `success` |
-| `Vercel – lalamove-v2` | conta **`tipromos-projects`** — integração antiga, ainda conectada ao repo | `failure` |
+| `Vercel – lalamove-v2` | `prj_RNi6mWRC2uXguu4HqiWhliR9Xhzv` (team `promo-brindes-2027`) — **serve a produção**: dono do domínio `lalamove-v2.vercel.app` | `success` na `main` |
+| `Vercel – lalamove-v2-pro` | `prj_u03AHcOrQeO7nf3oZk9pVOngGCcE` (mesmo team) — parado: `live: false`, deploys `CANCELED` | ignorado |
 
 Medido em 12/12/2026 no commit `db357528` (`gh api .../commits/<sha>/status`): `lalamove-v2-pro` = `success`,
 `lalamove-v2` = `failure`. O domínio `https://lalamove-v2.vercel.app` respondeu `200` no mesmo momento, então
 **a falha do `lalamove-v2` não afeta produção** e não é um dos 10 required checks da branch protection —
 mergear não depende dele. Para parar o ruído, o dono precisa remover a integração GitHub do projeto
 `lalamove-v2` na conta `tipromos-projects` (ação de painel, não de código).
+
+**Atualizado em 23/12/2026 (MCP `Vercel`, `list_project_domains` + `list_deployments`):** a medição de 12/12 acima
+inverteu os papéis. O domínio oficial `lalamove-v2.vercel.app` pertence ao projeto `lalamove-v2`, que publicou a
+`main` em produção (`dpl_41eqc1Bs7xeucUxVPmacHwxSNd5T`, commit `3f7dbaf`, READY). O `lalamove-v2-pro` só tem
+`lalamove-v2-pro.vercel.app`, está com `live: false` e cancela os deploys; o último deploy de produção dele que ficou READY
+é de 21/12 (`f176f86`). **Não pause nem desconecte o `lalamove-v2`**: isso tira o sistema do ar. Para confirmar deploy,
+use `list_deployments` com `projectId=prj_RNi6mWRC2uXguu4HqiWhliR9Xhzv` e `sha=<commit>`.
 
 **Limite de evidência (não é configuração errada):** com o token desta sessão,
 `mcp__Vercel__list_deployments` responde **403**, `get_project` com `teamId` explícito responde **404**
@@ -40,17 +47,16 @@ sessão também **bloqueia** `https://lalamove-v2*.vercel.app` e `https://lalamo
 (por id e por hostname), mas **o log de build e o histórico completo de deploys ficam `NÃO VERIFICADO`** —
 a causa exata do `npm install` falhando só sai no painel do Vercel ou por `npx vercel inspect <dpl> --logs`.
 Para confirmar **o que foi construido**, use `github_list_workflow_runs?branch=main` (o run do merge) e
-`github_get_run_failure_summary` quando vermelho; o `deploy` do `ci.yml` so imprime uma linha e **nao implanta
-nada**. Para confirmar **o que esta no ar**, painel do Vercel ou `npx vercel ls lalamove-v2` ? `get_deployment`
+`github_get_run_failure_summary` quando vermelho; o `ci.yml` **nao implanta nada**. Para confirmar **o que esta
+no ar**, painel do Vercel ou `npx vercel ls lalamove-v2` ? `get_deployment`
 por id/hostname esta fora do escopo do token.
 
 ## Lovable
 
 O repo nasceu na Lovable e ainda carrega a dependência (`lovable-tagger` em `vite.config.ts`,
 `@lovable.dev/cloud-auth-js` e `src/integrations/lovable/index.ts`, branches `lovable-sync-*` no remoto).
-`docs/DEPLOYMENT.md` descreve a produção como `https://lalamove-guardian.lovable.app` com auto-deploy e
-migrations aplicadas pela Lovable, e o job `deploy` do `.github/workflows/ci.yml` só imprime
-O doc antigo nunca foi retificado. **Hoje quem constroi o front e a Vercel a partir do GitHub**; a Lovable
+`docs/DEPLOYMENT.md` foi retificado em 2026-11-29: o auto-deploy pela Lovable não vale mais.
+**Hoje quem constroi o front e a Vercel a partir do GitHub**; a Lovable
 so aparece como dependencia de build (`lovable-tagger`) e no historico de branches. Antes de afirmar onde um
 merge sobe, confirme no painel do Vercel — nao repita o doc.
 
@@ -62,6 +68,14 @@ merge sobe, confirme no painel do Vercel — nao repita o doc.
   `SUPABASE_ACCESS_TOKEN`. **Merge em `main` que toque `supabase/functions/**` publica em producao** —
   nao e um passo manual.
   - `workflow_dispatch` tambem esta habilitado, para reimplantar sem novo commit.
+  - Antes e depois de publicar, o run faz health check (OPTIONS) das edges afetadas desde o ultimo run
+    verde (`scripts/ci/edges-afetadas.mjs`: pasta, import de `_shared` ou de outra edge, bloco do
+    `config.toml`; no `workflow_dispatch`, todas). Falhou a publicacao, republica as afetadas do ultimo
+    SHA verde; falhou o health check, so as que respondiam antes e pararam. O run fica vermelho; function
+    nova nao tem para onde voltar. A volta nao desfaz migration nem a `main`.
+    Smoke test vermelho do `geo-gateway` republica so o `geo-gateway`, e so se ele estiver afetado.
+  - Edge que ja nao respondia antes do deploy e continua sem responder gera so um aviso (`::warning::`)
+    no run: nao e republicada e nao segura o SHA verde. Olhe os avisos.
   - O workflow le `supabase/config.toml`. Declarar ali uma funcao que nao existe em
     `supabase/functions/` **derruba o deploy inteiro** — ver o aviso em `supabase/config.toml` perto do
     fim do arquivo, antes de acrescentar entrada nova.
@@ -81,7 +95,7 @@ fica o que muda a decisão do agente.
 | Peça | Como volta | O que NÃO volta |
 |---|---|---|
 | Front (Vercel) | `npx vercel rollback <url-do-deploy-anterior>` ou painel > Deployments > `⋯` > Promote to Production no build antigo | nada — o código da `main` continua o novo |
-| Edge functions | `git revert <sha>` + push em `main` (o `deploy-edges.yml` republica todas as funções do novo HEAD) | publicar um SHA antigo sem revert exige `SUPABASE_ACCESS_TOKEN` local e é manual |
+| Edge functions | automático se o deploy falhar (afetadas) ou se o health check falhar (só as que pararam de responder), do último SHA verde; senão `git revert <sha>` + push em `main` | publicar um SHA antigo sem revert, fora desse caso, exige `SUPABASE_ACCESS_TOKEN` local e é manual |
 | Migration | **não tem rollback**: escreva outra migration que desfaça o DDL e aplique por `apply-migrations.yml` | o ledger (`schema_migrations`) não apaga a versão aplicada |
 
 - `git revert` restaura código, **não** desfaz migration aplicada nem deploy já promovido. Depois do
@@ -114,5 +128,4 @@ Estado atual: **19 env vars em `production`**, 17 delas criadas pela integraçã
    bloqueia deploy hoje é **cobrança**, não compilação: as PRs e a `main` reprovam em
    "Deployment was blocked" no time `promo-brindes-2027`. Sem isso resolvido, nenhum merge em `main`
    chega à produção — é ação no painel da Vercel, com o dono.
-4. Alinhar o Node do CI (22) com o do Vercel (24.x) e corrigir `docs/DEPLOYMENT.md`, que ainda aponta a
-   produção para a Lovable.
+4. Alinhar o Node do CI (22) com o do Vercel (o `engines` `>=22` leva o build ao major mais novo).

@@ -166,12 +166,37 @@ test("arquivo REAL limpo nao da falso positivo (lalamove-webhook/index.ts)", () 
   // Se o corpo generico virasse o detalhe interno, a guarda reprovaria o arquivo real.
   // A regressao usa o acesso `error.message` no proprio corpo: a guarda casa com acesso a
   // membro, nao com variavel intermediaria (ver "Limitacao conhecida" no cabecalho).
+  // A ancora e a chamada do helper `erro()`, que substituiu o `jsonResponse` com corpo
+  // plano quando as edges passaram ao envelope unico.
   const comRegressao = fonte.replace(
-    "{ error: 'Internal server error' }",
-    "JSON.stringify({ error: error instanceof Error ? error.message : 'Unknown error' })",
+    "erro(req, 'Internal server error', 500",
+    "erro(req, error instanceof Error ? error.message : 'Unknown error', 500",
   );
   assert.notEqual(comRegressao, fonte, "o corpo generico precisa ser substituivel");
   assert.equal(acharExposicoes(comRegressao, rel).length, 1);
+});
+
+test("vazamento pelo helper erro() tambem e achado, em qualquer assinatura", () => {
+  // Regressao propria: as edges passaram a montar toda falha por um helper local
+  // `erro()`, com assinaturas diferentes entre si. Enquanto RESPOSTAS_MANUAIS so
+  // olhava `new Response(` e `jsonResponse(`, `erro(req, error.message, 500)` nao
+  // era visto por NENHUMA das 16 edges convertidas.
+  const casos = [
+    ["(req, message, status)", "return erro(req, error instanceof Error ? error.message : 'x', 500);"],
+    ["(message, status)", "return erro(err.message, 500);"],
+    ["(status, payload, req)", "return erro(500, { outcome: 'failed', reason: e.message }, req);"],
+    ["(req, message, status, fields)", "return erro(req, erro2.message, 502, []);"],
+  ];
+  for (const [assinatura, linha] of casos) {
+    assert.equal(acharExposicoes(linha, "x/index.ts").length, 1, `assinatura ${assinatura} deveria acusar`);
+  }
+  // Sem 5xx nao e achado: 4xx pode levar mensagem de validacao.
+  assert.deepEqual(acharExposicoes("return erro(req, e.message, 400);", "x/index.ts"), []);
+  // Sem `.message`/`.stack` nao e achado, mesmo em 5xx.
+  assert.deepEqual(acharExposicoes("return erro(req, 'Internal server error', 500);", "x/index.ts"), []);
+  // Nome parecido nao conta: `erroContrato(` e `logErro(` nao sao o helper.
+  assert.deepEqual(acharExposicoes("return erroContrato(req, e.message, 500);", "x/index.ts"), []);
+  assert.deepEqual(acharExposicoes("logErro(req, e.message, 500);", "x/index.ts"), []);
 });
 
 test("baseline: ocorrencia conhecida nao e nova; ocorrencia inedita e", async () => {

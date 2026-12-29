@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { SaidaProtegidaProvider } from '../saida-protegida';
 import { useSaidaProtegida } from '../saida-protegida-contexto';
 import { useBloqueioDeSaida } from '@/hooks/useDirtyTracker';
@@ -109,5 +110,40 @@ describe('SaidaProtegidaProvider (item 278)', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: /ir para outra/i }));
     expect(screen.queryByText(/sair desta tela/i)).toBeNull();
+  });
+
+  // Item 649 (UX-128): a guarda so existe para o que o usuario clica (menu,
+  // FAB e atalho, que passam por `sairPara`). O redirecionamento que o proprio
+  // formulario faz depois de salvar usa `navigate` e nunca abre o aviso.
+  it('navegacao do proprio fluxo depois de salvar nao abre o aviso', async () => {
+    function TelaQueSalva() {
+      const [sujo, setSujo] = useState(true);
+      useBloqueioDeSaida(sujo, () => {});
+      const navegar = useNavigate();
+      return (
+        <button
+          type="button"
+          onClick={() => {
+            setSujo(false);
+            navegar('/outra', { replace: true });
+          }}
+        >
+          salvar e voltar para a lista
+        </button>
+      );
+    }
+    render(
+      <MemoryRouter initialEntries={['/atual']}>
+        <SaidaProtegidaProvider>
+          <Routes>
+            <Route path="/atual" element={<TelaQueSalva />} />
+            <Route path="/outra" element={<Destino />} />
+          </Routes>
+        </SaidaProtegidaProvider>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /salvar e voltar para a lista/i }));
+    expect(screen.queryByText(/sair desta tela/i)).toBeNull();
+    expect(await screen.findByText('estou em /outra')).toBeTruthy();
   });
 });

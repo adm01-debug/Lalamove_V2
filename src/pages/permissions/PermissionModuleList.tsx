@@ -81,6 +81,7 @@ export function PermissionModuleList({
                     <div className="flex items-center gap-2">
                       <Checkbox
                         checked={allEnabled}
+                        aria-label={`Todas as permissões de ${module}`}
                         onCheckedChange={(checked) => handleToggleModuleAll(module, !!checked)}
                         onClick={(e) => e.stopPropagation()}
                         className={cn(someEnabled && "data-[state=checked]:bg-primary/50")}
@@ -115,6 +116,11 @@ export function PermissionModuleList({
                         </div>
                         <Switch
                           checked={isEnabled}
+                          // O nome da permissao fica num <span> irmao (linha acima), sem
+                          // associacao: ao tabular, o leitor de tela anunciava so
+                          // "interruptor, ligado". Em RBAC, ligar a permissao errada e
+                          // pior que nao conseguir ligar. WCAG 4.1.2.
+                          aria-label={`${permission.name} (${permission.action})`}
                           onCheckedChange={() => handleTogglePermission(permission.id)}
                           disabled={selectedRole === 'admin'}
                           className={cn(

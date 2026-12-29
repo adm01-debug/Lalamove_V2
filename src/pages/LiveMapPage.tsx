@@ -175,17 +175,6 @@ export function LiveMapPage() {
 
   return (
     <div className="p-6 h-[calc(100vh-4rem)]">
-      {fetchError && (
-        <div className="mb-3 flex items-center justify-between rounded-md border border-destructive/30 bg-destructive/10 px-4 py-2 text-sm text-destructive">
-          <span>{fetchError}</span>
-          <button
-            className="ml-4 underline hover:no-underline"
-            onClick={() => { setFetchError(null); fetchDeliveries(); }}
-          >
-            Tentar agora
-          </button>
-        </div>
-      )}
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div>
@@ -257,8 +246,9 @@ export function LiveMapPage() {
       </div>
 
       {/* Error banner */}
+      {/* 4.1.3: o erro mudava a tela sem aviso a quem usa leitor de tela. */}
       {fetchError && (
-        <div className="flex items-center justify-between gap-3 mb-3 px-4 py-2 rounded-lg bg-destructive/10 border border-destructive/30 text-destructive text-sm">
+        <div role="alert" className="flex items-center justify-between gap-3 mb-3 px-4 py-2 rounded-lg bg-destructive/10 border border-destructive/30 text-destructive text-sm">
           <span>{fetchError}</span>
           <Button size="sm" variant="ghost" className="h-7 text-destructive hover:text-destructive" onClick={fetchDeliveries} disabled={isRefreshing}>
             <RefreshCw aria-hidden="true" className={`w-3.5 h-3.5 mr-1 ${isRefreshing ? 'animate-spin' : ''}`} />

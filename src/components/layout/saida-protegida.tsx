@@ -3,6 +3,8 @@ import { ConfirmarDescarte } from '@/components/ui/confirmar-descarte';
 import { CtxBloqueio, type ContextoBloqueio } from '@/hooks/useDirtyTracker';
 import { CtxSaida } from '@/components/layout/saida-protegida-contexto';
 import { useTransicaoDeRota } from '@/hooks/useTransicaoDeRota';
+import { marcarVia } from '@/hooks/useRegistroDeNavegacao';
+import { trackNavigation } from '@/services/navigationTelemetry';
 
 /**
  * Item 278 / UX-125: o `BrowserRouter` nao tem `useBlocker`, entao trocar de
@@ -37,10 +39,14 @@ export function SaidaProtegidaProvider({ children }: { children: React.ReactNode
 
   const sairPara = useCallback((destino: string) => {
     if (sujasRef.current > 0) {
+      // Etapa 167: quantas vezes o aviso de "sair sem salvar" apareceu.
+      trackNavigation({ event: 'guard_blocked', to_path: destino, via: 'menu' });
       destinoPendenteRef.current = destino;
       setDestinoPendente(destino);
       return;
     }
+    // Quem navega pelo menu/FAB/atalho: a telemetria usa a marca na troca de rota.
+    marcarVia('menu');
     navigate(destino);
   }, [navigate]);
 

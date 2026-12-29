@@ -35,9 +35,13 @@ export function corsOrigin(req: Request): string | null {
 export function corsFor(req: Request): Record<string, string> {
   const origin = corsOrigin(req);
   const headers: Record<string, string> = {
-    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version, x-lalamove-signature, x-request-id',
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version, x-lalamove-signature, x-request-id, x-contract-version',
     'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS, PATCH',
     'Access-Control-Max-Age': '86400',
+    // Sem isto o navegador esconde do front a versao negociada e os avisos de
+    // descontinuacao (`Warning: 299`, RFC 7234; `Sunset`, RFC 8594) que
+    // `jsonResponse` ja manda — ver _shared/contract.ts > deprecationNotice.
+    'Access-Control-Expose-Headers': 'x-contract-version, warning, sunset, x-request-id',
     'Vary': 'Origin',
   };
   if (origin) headers['Access-Control-Allow-Origin'] = origin;
@@ -50,7 +54,7 @@ export function corsFor(req: Request): Record<string, string> {
  */
 export const corsHeaders = {
   'Access-Control-Allow-Origin': ORIGENS_PERMITIDAS[0] ?? '',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version, x-lalamove-signature, x-request-id',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version, x-lalamove-signature, x-request-id, x-contract-version',
   'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS, PATCH',
   'Access-Control-Max-Age': '86400',
   'Vary': 'Origin',

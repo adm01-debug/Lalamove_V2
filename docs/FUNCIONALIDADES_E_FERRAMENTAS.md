@@ -74,7 +74,7 @@
 - Filtros por status, data, motorista
 - Detalhes do pedido em modal
 - Histórico de status
-- Integração com Bitrix24
+- Timeline interna de status (substitui o card do Bitrix24)
 
 ### 3. Motoristas (`/drivers`)
 **Arquivo:** `src/pages/DriversPage.tsx`
@@ -137,7 +137,7 @@
 ### 11. Configuração de Alertas (`/alert-configurations`)
 **Arquivo:** `src/pages/AlertConfigurationsPage.tsx`
 - Configuração de regras de alerta
-- Canais: Email, SMS, WhatsApp, Slack, Bitrix24, N8N Webhook
+- Canais: Email, SMS, WhatsApp, Slack, Zapp (grupos), N8N Webhook
 - Templates de mensagem
 - Intervalo mínimo entre alertas
 - Condições personalizadas
@@ -176,12 +176,13 @@
 - Status de processamento
 - Erros
 
-### 17. Bitrix24 (`/bitrix24`)
-**Arquivo:** `src/pages/Bitrix24Page.tsx`
-- Integração com CRM Bitrix24
-- Sincronização de deals
-- Mapeamento de estágios
-- Tokens OAuth2
+### 17. Bitrix24 (retirado do front)
+A tela `/bitrix24` foi removida junto com `useBitrix24` e o `postMessage` do OAuth.
+O substituto do card do pedido é a timeline interna (`StatusTimeline` sobre
+`lalamove_status_history`, exibida no detalhe do pedido) e os eventos publicados
+na malha (`corrida.status`) para o Promo Champions; alertas e avisos saem pelo
+Zapp Web. O histórico de notificações mantém o rótulo "Bitrix24 (desativado)"
+para os envios antigos.
 
 ### 18. Cache Monitor (`/cache-monitoring`)
 **Arquivo:** `src/pages/CacheMonitoringPage.tsx`
@@ -291,9 +292,6 @@
 |----------------|----------------------|---------|
 | Lalamove API | Edge Function Proxy | `lalamove-api/index.ts` |
 | Lalamove Webhook | Edge Function | `lalamove-webhook/index.ts` |
-| Bitrix24 Sync | Edge Function | `bitrix24-sync/index.ts` |
-| Bitrix24 Queue | Edge Function | `bitrix24-process-queue/index.ts` |
-| Token Rotation | Edge Function | `rotate-tokens/index.ts` |
 
 ### 🔧 Infraestrutura
 | Funcionalidade | Ferramenta/Tecnologia | Arquivo |
@@ -432,7 +430,6 @@
 | `useActiveAlerts` | `useActiveAlerts.ts` | Alertas ativos |
 | `useAlertConfigurations` | `useAlertConfigurations.ts` | Configurações de alerta |
 | `useApprovalRealtime` | `useApprovalRealtime.ts` | Aprovações em tempo real |
-| `useBitrix24` | `useBitrix24.ts` | Integração Bitrix24 |
 | `useCacheViews` | `useCacheViews.ts` | Views de cache |
 | `useCachedStats` | `useCachedStats.ts` | Estatísticas em cache |
 | `useDashboardStats` | `useDashboardStats.ts` | Stats do dashboard |
@@ -463,8 +460,6 @@
 
 | Função | Diretório | Funcionalidade |
 |--------|-----------|----------------|
-| `bitrix24-process-queue` | `supabase/functions/` | Processa fila de sync Bitrix24 |
-| `bitrix24-sync` | `supabase/functions/` | Sincroniza com Bitrix24 |
 | `check-driver-alerts` | `supabase/functions/` | Verifica alertas de motoristas |
 | `check-external-api` | `supabase/functions/` | Verifica APIs externas |
 | `evaluate-driver` | `supabase/functions/` | Avalia risco do motorista |
@@ -472,7 +467,6 @@
 | `job-worker` | `supabase/functions/` | Worker de jobs assíncronos |
 | `lalamove-api` | `supabase/functions/` | Proxy para API Lalamove |
 | `lalamove-webhook` | `supabase/functions/` | Processa webhooks Lalamove |
-| `rotate-tokens` | `supabase/functions/` | Rotaciona tokens OAuth |
 | `route-analyzer` | `supabase/functions/` | Analisa rotas |
 | `send-notification` | `supabase/functions/` | Envia notificações multicanal |
 | `simulate-driver-movement` | `supabase/functions/` | Simula movimento de motorista |
@@ -485,7 +479,7 @@
 | Serviço | Uso | Autenticação |
 |---------|-----|--------------|
 | **Lalamove API** | API de entregas | HMAC-SHA256 |
-| **Bitrix24** | CRM e gestão de deals | OAuth2 |
+| ~~Bitrix24~~ | CRM — **desligado** (migrations `20261221153101`/`20261221150000`; dados arquivados em `bitrix24_legado_*`) | — |
 | **Mapbox** | Mapas e geocoding | API Key |
 | **WhatsApp (Evolution API)** | Notificações | API Key |
 | **Slack** | Notificações | Webhook URL |
@@ -607,10 +601,8 @@
 | `alert_configurations` | Configurações de alerta |
 | `risk_rules` | Regras de risco |
 | `webhook_events` | Eventos de webhook |
-| `bitrix24_sync` | Sync com Bitrix24 |
-| `bitrix24_tokens` | Tokens OAuth |
-| `bitrix24_activities` | Atividades Bitrix24 |
-| `bitrix24_stage_mappings` | Mapeamento de estágios |
+| `bitrix24_legado_arquivado` | Arquivo das tabelas `bitrix24_*` desligadas (somente leitura) |
+| `bitrix24_legado_tokens` | Tokens OAuth do Bitrix24 revogados (acesso só service_role) |
 
 ### Enums
 | Enum | Valores |
@@ -636,7 +628,6 @@
 | **Autenticação** | Supabase Auth |
 | **RLS (Row Level Security)** | Todas as tabelas |
 | **HMAC Webhook Validation** | Lalamove webhooks |
-| **OAuth2** | Bitrix24 integration |
 | **Secrets Management** | Supabase Secrets |
 | **Rate Limiting** | 100 req/min webhooks |
 | **IP Whitelist** | Lalamove AWS IPs |
@@ -711,7 +702,6 @@
 
 ### Integrações
 - Lalamove API
-- Bitrix24 CRM
 - Mapbox
 - WhatsApp (Evolution API)
 - Slack

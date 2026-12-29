@@ -8,7 +8,7 @@
  *
  * Ficam de fora as chaves de dispositivo/transitorias: `lalamove-ui-evento`
  * (canal entre abas), `fab-shortcut-hint`, `lalamove:retry-reload` e cache de
- * configuracao de integracao (ex.: bitrix24_configured).
+ * configuracao de integracao (ex.: external_data_enabled).
  */
 export const CHAVES_LOCAIS_POR_USUARIO: readonly string[] = [
   'lalamove-guardian-theme',

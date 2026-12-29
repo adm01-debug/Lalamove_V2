@@ -191,6 +191,7 @@ import {
   UserCog as UserCogReal,
   UserMinus as UserMinusReal,
   UserPlus as UserPlusReal,
+  UserRound as UserRoundReal,
   UserX as UserXReal,
   Users as UsersReal,
   Volume2 as Volume2Real,
@@ -419,6 +420,7 @@ export const User: LucideIcon = decorar(UserReal);
 export const UserCog: LucideIcon = decorar(UserCogReal);
 export const UserMinus: LucideIcon = decorar(UserMinusReal);
 export const UserPlus: LucideIcon = decorar(UserPlusReal);
+export const UserRound: LucideIcon = decorar(UserRoundReal);
 export const UserX: LucideIcon = decorar(UserXReal);
 export const Users: LucideIcon = decorar(UsersReal);
 export const Volume2: LucideIcon = decorar(Volume2Real);

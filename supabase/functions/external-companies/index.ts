@@ -7,8 +7,11 @@ import {
   resolveContractVersion,
   jsonResponse,
   buildErrorBody,
+  errorCodeForStatus,
   ERROR_CODES,
   validateContract,
+  type ContractFieldError,
+  type ContractVersion,
 } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
@@ -98,6 +101,26 @@ const VIEW_ROLE: Record<string, string> = {
   carriers: "carrier",
 };
 
+/**
+ * Toda falha sai no envelope unico do contrato (code/message/fields), igual ao
+ * 422 da validacao e ao 500 do `catch`: antes cada 400 daqui saia como
+ * `{ error: "texto" }`, formato que o front (`parseEdgeError`) nao le.
+ */
+function erro(
+  req: Request,
+  message: string,
+  status: number,
+  version: ContractVersion,
+  fields: ContractFieldError[] = [],
+): Response {
+  return jsonResponse(
+    buildErrorBody(errorCodeForStatus(status), message, fields, version),
+    status,
+    { ...corsFor(req), 'Content-Type': 'application/json' },
+    version,
+  );
+}
+
 serve(async (req) => {
   const contractRes = contractSchemaResponse(req, "external-companies");
   if (contractRes) return contractRes;
@@ -147,7 +170,7 @@ serve(async (req) => {
         const { table = 'companies', search, limit = 50, offset = 0 } = params;
 
         if (!ALLOWED_TABLES.includes(table as AllowedTable)) {
-          return jsonResponse({ error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}`, 400, resolveContractVersion(req));
         }
 
         const listConfig = EXTERNAL_TABLES[table];
@@ -180,11 +203,11 @@ serve(async (req) => {
         const { table = 'companies', id } = params;
 
         if (!ALLOWED_TABLES.includes(table as AllowedTable)) {
-          return jsonResponse({ error: `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}` }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}`, 400, resolveContractVersion(req));
         }
 
         if (!id) {
-          return jsonResponse({ error: 'Missing required parameter: id' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'Missing required parameter: id', 400, resolveContractVersion(req));
         }
 
         const getConfig = EXTERNAL_TABLES[table];
@@ -239,6 +262,33 @@ serve(async (req) => {
         return jsonResponse({ results }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, contractVersion);
       }
 
+      // Resgate da lote edge/front (branch claude/fix-lote-edge-front-261217-2145):
+      // a tela de dados externos precisa listar as colunas reais da tabela, e a
+      // unica forma sem expor o banco era esta acao. Devolve so os nomes das
+      // colunas e ate 3 linhas de amostra.
+      case 'schema': {
+        const { table = 'companies' } = params;
+
+        if (!ALLOWED_TABLES.includes(table as AllowedTable)) {
+          return erro(
+            req,
+            `Invalid table. Allowed: ${ALLOWED_TABLES.join(', ')}`,
+            400,
+            contractVersion,
+          );
+        }
+
+        const { data, error } = await supabase
+          .from(EXTERNAL_TABLES[table]?.table ?? 'ext_empresas')
+          .select('*')
+          .limit(3);
+
+        if (error) throw error;
+
+        const columns = data && data.length > 0 ? Object.keys(data[0]) : [];
+        return jsonResponse({ columns, sample: data, table }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, contractVersion);
+      }
+
       case 'stats': {
         const counts: Record<string, number> = {};
         const unavailable: string[] = [];
@@ -265,7 +315,15 @@ serve(async (req) => {
       }
 
       default:
-        return jsonResponse({ error: 'Invalid action', available: ['list', 'get', 'search_address', 'stats'] }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        // A lista de acoes aceitas (antes `available`) continua no corpo, agora
+        // dentro de `fields`, para o cliente nao perder essa informacao.
+        return erro(req, 'Invalid action', 400, resolveContractVersion(req), [
+          {
+            field: 'action',
+            message: ['list', 'get', 'search_address', 'schema', 'stats'].join(', '),
+            code: 'available',
+          },
+        ]);
     }
   } catch (error) {
     console.error('External companies error:', error);

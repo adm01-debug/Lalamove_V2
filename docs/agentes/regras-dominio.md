@@ -12,9 +12,9 @@ Ler quando mexer em papéis/MFA, aprovações, score de risco, alertas, fila de 
   `requiredRole` explícito — sem isso a tela fica aberta para qualquer sessão autenticada — e no menu
   (`src/components/layout/sidebar-config.ts`, lido por `Sidebar.tsx` e `MobileSidebar.tsx`), senão a tela
   existe e ninguém chega nela.
-- `requireMFA` (fator obrigatorio) hoje esta em **17** rotas — `/security`, `/roles`, `/permissions`,
+- `requireMFA` (fator obrigatorio) hoje esta em **16** rotas — `/security`, `/roles`, `/permissions`,
   `/ip-whitelist`, `/rate-limiting`, `/geo-blocking`, `/password-reset-approvals`, `/telemetria`,
-  `/risk-rules`, `/webhooks`, `/bitrix24`, `/settings/uapi`, `/settings/lalamove`, `/settings/maps`,
+  `/risk-rules`, `/webhooks`, `/settings/uapi`, `/settings/lalamove`, `/settings/maps`,
   `/settings/messaging`, `/external-data` e `/lalamove-quota`. A lista viva sai de contar as ocorrencias
   da forma curta (`requireMFA` ou `requireMFA>`) e descontar as 29 com `requireMFA={false}` —
   `grep -c "requireMFA" src/App.tsx` conta as duas formas e engana. Nao crave numero sem conferir.
@@ -100,8 +100,8 @@ duplicados de propósito e travados por `risk.test.ts` nos dois lados: mude os d
   (`verify_jwt = true` justamente para ninguém injetar posição de fora). Nunca rode contra produção para
   "ver a tela funcionando".
 - Trabalho assíncrono vai para a fila do banco (`job_queue` + edge `job-worker`): ver
-  `docs/JOB_QUEUE_SYSTEM.md` e `docs/QUEUE_SYSTEM.md` antes de criar outra fila. Integração Bitrix24 tem a
-  própria fila (`bitrix24-process-queue`).
+  `docs/JOB_QUEUE_SYSTEM.md` e `docs/QUEUE_SYSTEM.md` antes de criar outra fila. A fila do Bitrix24 foi
+  descontinuada junto com a integração: não existe canal novo por lá.
 - Há cache de views/estatística (`useCacheViews`, `useCachedStats`, telas `/cache-status` e
   `/cache-monitoring`, `docs/CACHE_SYSTEM.md`): número "errado" na tela costuma ser cache, não cálculo —
   confira a origem antes de corrigir a conta.

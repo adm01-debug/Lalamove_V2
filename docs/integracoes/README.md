@@ -1,4 +1,4 @@
-# Integrações Lalamove × Bitrix24 × n8n
+# Integrações Lalamove × n8n (Bitrix24 desligado)
 
 Referência de arquitetura das integrações que hoje vivem nas edge functions
 (`supabase/functions/`), nos workflows n8n (`n8n/workflows/`) e no coletor da

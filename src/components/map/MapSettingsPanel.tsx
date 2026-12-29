@@ -144,7 +144,7 @@ export function MapSettingsPanel({ show, onClose, activeContext = 'default' }: M
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         exit={{ opacity: 0, x: -20 }}
-        className="absolute top-6 left-[340px] z-30 w-80 glass-card bg-background/80 backdrop-blur-xl border-primary/20 shadow-2xl rounded-xl overflow-hidden"
+        className="absolute top-6 left-4 md:left-[340px] z-30 w-[calc(100%-2rem)] md:w-80 glass-card bg-background/80 backdrop-blur-xl border-primary/20 shadow-2xl rounded-xl overflow-hidden"
       >
         <div className="p-4 space-y-6">
           <div className="flex items-center justify-between">

@@ -14,6 +14,8 @@ import {
   generateSignature,
 } from './signature.ts';
 import {
+  buildErrorBody,
+  errorCodeForStatus,
   jsonResponse,
   errorResponse,
   parseJsonBody,
@@ -32,9 +34,13 @@ import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 import { normalizePhone } from "../_shared/phone.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
+import { STATUS_LIVE } from "../_shared/order-status-vocabulary.ts";
+import { statusDaImportacao } from "./statusImportacao.ts";
+import { publicarTransicao } from "../_shared/corridaEventos.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
 import { calcularEsperaDeCota, type CotaRegistrada } from "./cotaPreventiva.ts";
 import { descreverCotacao, QUOTATION_TTL_MS } from "./cotacaoPersistida.ts";
+import { compararCotacoes } from "./compararCotacao.ts";
 import { enfileirarNotificacao } from "../lalamove-webhook/notificationQueue.ts";
 import { toServiceTypeColumn, toVehicleTypeEnum } from "../_shared/vehicleType.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
@@ -647,6 +653,44 @@ interface QuotationRequest {
   };
 }
 
+/**
+ * Chama a edge lalamove-uapi (action price-calculate) com a service_role.
+ * Devolve null quando a edge nao responde, para a comparacao ser best-effort.
+ */
+async function cotarNaUapi(
+  req: Request,
+  args: {
+    from?: { lat?: number; lng?: number };
+    to?: { lat?: number; lng?: number };
+    service_id?: string;
+    send_time?: string;
+  },
+): Promise<{ ret?: number; data?: unknown; msg?: string } | null> {
+  const base = Deno.env.get('SUPABASE_URL');
+  const chave = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  if (!base || !chave) return null;
+  try {
+    const resposta = await fetch(base.replace(/\/$/, '') + '/functions/v1/lalamove-uapi', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + chave,
+        apikey: chave,
+        ...(req.headers.get('x-contract-version')
+          ? { 'x-contract-version': req.headers.get('x-contract-version') as string }
+          : {}),
+      },
+      body: JSON.stringify({ action: 'price-calculate', ...args }),
+      signal: AbortSignal.timeout(TIMEOUT_CURTO_MS * 3),
+    });
+    if (!resposta.ok) return { ret: resposta.status, msg: 'lalamove-uapi respondeu ' + resposta.status };
+    return await resposta.json();
+  } catch (err) {
+    logger.warn('[comparar-cotacao] uapi falhou: ' + String((err as Error)?.message ?? err));
+    return null;
+  }
+}
+
 async function createQuotation(request: QuotationRequest) {
   const { clean, dropped, incompatible } = sanitizeSpecialRequests(
     request.serviceType,
@@ -697,10 +741,11 @@ async function persistirCotacao(
     const linha = descreverCotacao(result.data, request, createdBy);
     if (!linha) return;
 
-    await adminDb.from('lalamove_quotations').upsert(
+    const { error } = await adminDb.from('lalamove_quotations').upsert(
       { ...linha, request_payload: request as unknown as Record<string, unknown> },
       { onConflict: 'quotation_id' },
     );
+    if (error) console.warn('[lalamove-api] Falha ao persistir cotacao (item 557):', error);
   } catch (error) {
     console.warn('[lalamove-api] Falha ao persistir cotacao (item 557):', error);
   }
@@ -901,11 +946,12 @@ async function registrarWebhookConfig(
       registeredBy = userData.user?.id ?? null;
     }
     const environment = Deno.env.get('LALAMOVE_ENVIRONMENT') === 'sandbox' ? 'sandbox' : 'production';
-    await adminDb
+    const { error: deactivateError } = await adminDb
       .from('lalamove_webhook_config')
       .update({ is_active: false, updated_at: new Date().toISOString() })
       .eq('environment', environment)
       .eq('is_active', true);
+    if (deactivateError) console.warn('[lalamove-api] Falha ao desativar webhook config anterior:', deactivateError);
     const { error } = await adminDb.from('lalamove_webhook_config').insert({
       environment,
       url,
@@ -971,7 +1017,8 @@ async function syncOrderToDatabase(
         vehicle_plate: driverData?.plateNumber as string || null,
       };
       if (normalizedDriverPhone) driverUpsert.phone = normalizedDriverPhone;
-      await supabase.from('drivers').upsert(driverUpsert, { onConflict: 'lalamove_id' });
+      const { error: driverError } = await supabase.from('drivers').upsert(driverUpsert, { onConflict: 'lalamove_id' });
+      if (driverError) logger.error('[Sync] Motorista nao gravado:', driverError.message);
 
       const { data: driverRecord } = await supabase
         .from('drivers')
@@ -1044,20 +1091,23 @@ async function syncOrderToDatabase(
       .eq('id', updatedOrder.driver_id)
       .maybeSingle();
     if (driver) {
-      await supabase.from('drivers').update({
+      // So registra: o status ja foi gravado, o proximo sync nao reconta a entrega.
+      const { error: countError } = await supabase.from('drivers').update({
         completed_deliveries: ((driver.completed_deliveries as number) || 0) + 1,
         total_deliveries: ((driver.total_deliveries as number) || 0) + 1,
         last_active_at: new Date().toISOString(),
       }).eq('id', updatedOrder.driver_id);
+      if (countError) logger.error('[Sync] Contador de entregas nao gravado:', countError.message);
     }
   }
 
   // Insert status history
-  await supabase.from('lalamove_status_history').insert({
+  const { error: historyError } = await supabase.from('lalamove_status_history').insert({
     order_id: updatedOrder.id,
     status: mappedStatus ?? (orderData.status as string),
     metadata: { source: 'api_sync' },
   });
+  if (historyError) logger.error('[Sync] Historico nao gravado:', historyError.message);
 
   // GET /v3/orders/{id} devolve stops[].coordinates: pedidos antigos (criados antes
   // desta correção) ganham a coordenada no primeiro sync, sem depender de nova cotação.
@@ -1133,23 +1183,17 @@ async function upsertOrderToDatabase(
   const distance = orderData.distance as Record<string, string> | undefined;
   const stops = orderData.stops as Array<Record<string, unknown>> | undefined;
 
-  // Map Lalamove status to our enum
-  const statusMap: Record<string, string> = {
-    'ASSIGNING_DRIVER': 'PENDING',
-    'ON_GOING': 'ON_GOING',
-    'PICKED_UP': 'PICKED_UP',
-    'DELIVERING': 'ON_GOING',
-    'COMPLETED': 'COMPLETED',
-    'CANCELED': 'CANCELLED',
-    'REJECTED': 'REJECTED',
-    'EXPIRED': 'EXPIRED',
-  };
-  const mappedStatus = statusMap[orderData.status as string] || 'PENDING';
+  const mappedStatus = await statusDaImportacao(
+    supabase,
+    logger,
+    orderData.orderId as string,
+    orderData.status,
+  );
 
   const order: Record<string, unknown> = {
     lalamove_id: orderData.orderId as string,
     quotation_id: orderData.quotationId as string || null,
-    status: mappedStatus,
+    ...(mappedStatus ? { status: mappedStatus } : {}),
     total_cost: priceBreakdown ? parseFloat(priceBreakdown.total) : 0,
     currency: priceBreakdown?.currency || 'BRL',
     share_link: orderData.shareLink as string || null,
@@ -1179,7 +1223,8 @@ async function upsertOrderToDatabase(
         vehicle_plate: driverData?.plateNumber as string || null,
       };
       if (normalizedDriverPhone) driverUpsert.phone = normalizedDriverPhone;
-      await supabase.from('drivers').upsert(driverUpsert, { onConflict: 'lalamove_id' });
+      const { error: driverError } = await supabase.from('drivers').upsert(driverUpsert, { onConflict: 'lalamove_id' });
+      if (driverError) logger.error('[Sync] Motorista nao gravado:', driverError.message);
 
       const { data: driverRecord } = await supabase
         .from('drivers')
@@ -1321,7 +1366,7 @@ async function syncActiveOrders(
   const { data: activeOrders, error } = await supabase
     .from('lalamove_orders')
     .select('id, lalamove_id')
-    .in('status', ['ASSIGNING_DRIVER', 'PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'DELIVERING']);
+    .in('status', [...STATUS_LIVE]);
 
   if (error || !activeOrders) {
     logger.error('Error fetching active orders:', error);
@@ -1389,6 +1434,22 @@ async function registrarRecusaDeRede(
   }
 }
 
+/**
+ * Toda falha desta edge sai no envelope unico do contrato (code/message/fields),
+ * igual ao 422 da validacao: antes cada status daqui saia como
+ * `{ error: "texto" }`, que o front so lia pelo fallback de
+ * `src/lib/edge-error.ts`. Mantem os mesmos headers (CORS + versao) de antes.
+ */
+function erro(req: Request, message: string, status: number): Response {
+  const version = resolveContractVersion(req);
+  return jsonResponse(
+    buildErrorBody(errorCodeForStatus(status), message, [], version),
+    status,
+    { ...corsFor(req), 'Content-Type': 'application/json' },
+    version,
+  );
+}
+
 // ========== Main Handler ==========
 serve(async (req) => {
   const contractRes = contractSchemaResponse(req, "lalamove-api");
@@ -1398,7 +1459,7 @@ serve(async (req) => {
   }
 
   if (!LALAMOVE_API_KEY || !LALAMOVE_API_SECRET) {
-    return jsonResponse({ error: 'Lalamove API credentials not configured' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+    return erro(req, 'Lalamove API credentials not configured', 500);
   }
 
   const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
@@ -1452,6 +1513,7 @@ serve(async (req) => {
       'city-info': ['viewer'],
       'get-driver': ['viewer'],
       quotation: ['operator'],
+      'comparar-cotacao': ['operator'],
       order: ['operator'],
       cancel: ['operator'],
       'edit-order': ['operator'],
@@ -1485,7 +1547,9 @@ serve(async (req) => {
       });
       if (!acesso.allowed) {
         await registrarRecusaDeRede(adminDb, req.headers, acesso, action);
-        return jsonResponse({ error: 'NETWORK_ACCESS_DENIED', message: mensagemDeRecusa(acesso) }, 403, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+        // `NETWORK_ACCESS_DENIED` nao existe em ERROR_CODES: segue no inicio da
+        // message para o envelope nao perder o motivo da recusa.
+        return erro(req, `NETWORK_ACCESS_DENIED: ${mensagemDeRecusa(acesso)}`, 403);
       }
     }
 
@@ -1509,7 +1573,7 @@ serve(async (req) => {
           // serviceType fora do catalogo BR e erro de entrada: 400 antes de gastar chamada.
           const pre = sanitizeSpecialRequests(String(body.serviceType ?? ''));
           if (pre.error) {
-            return jsonResponse({ error: pre.error }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+            return erro(req, pre.error, 400);
           }
         }
         result = await createQuotation(body as unknown as QuotationRequest);
@@ -1517,6 +1581,33 @@ serve(async (req) => {
         // perdia o preco e o operador nao tinha como saber quando expirava.
         await persistirCotacao(req, body as unknown as QuotationRequest, result);
         break;
+
+      // Item AI-4.7r: cota o mesmo trecho nas duas APIs e devolve a diferenca.
+      // A UAPI roda em outra edge, entao a comparacao e best-effort: se ela nao
+      // responder, a cotacao v3 ainda volta para o operador.
+      case 'comparar-cotacao': {
+        const trecho = body as unknown as QuotationRequest;
+        if (!Array.isArray(trecho?.stops) || trecho.stops.length < 2) {
+          return erro(req, 'stops precisa ter origem e destino', 400);
+        }
+        result = await createQuotation(trecho);
+        const cotacaoV3 = (result as { data?: unknown }).data as { total?: unknown } | undefined;
+        const v3 = (cotacaoV3 ?? {}) as Record<string, unknown>;
+        const primeira = trecho.stops[0]?.coordinates;
+        const ultima = trecho.stops[trecho.stops.length - 1]?.coordinates;
+        const uapi = await cotarNaUapi(req, {
+          from: primeira ? { lat: Number(primeira.lat), lng: Number(primeira.lng) } : undefined,
+          to: ultima ? { lat: Number(ultima.lat), lng: Number(ultima.lng) } : undefined,
+          service_id: trecho.serviceType,
+          send_time: trecho.scheduleAt,
+        });
+        const comparacao = compararCotacoes(
+          v3 as { total?: string | number | null },
+          uapi ?? { ret: -1, msg: 'lalamove-uapi indisponivel' },
+        );
+        result = { ...result, comparacao } as unknown as ApiResult;
+        break;
+      }
 
       // --- Conta (gateway `user`/`vehicles`/`service_areas`) ---
       case 'user-info':
@@ -1802,6 +1893,8 @@ serve(async (req) => {
         result = await getOrder(fetchOrderId);
         if (result.data && !result.error) {
           const saved = await upsertOrderToDatabase(supabase, result.data as Record<string, unknown>);
+          // Sem erro a tela anunciava "importada" e o job encerrava sem nova tentativa.
+          if (!saved) return erro(req, 'Pedido encontrado na Lalamove, mas nao foi gravado aqui. Tente novamente.', 500);
           result = { data: { lalamove: (result.data as Record<string, unknown>).data, saved }, status: 200 };
         }
         break;
@@ -1828,8 +1921,10 @@ serve(async (req) => {
           }
           const r = await getOrder(oid);
           if (r.data && !r.error) {
-            await upsertOrderToDatabase(supabase, r.data as Record<string, unknown>);
-            results.push({ orderId: oid, success: true });
+            const saved = await upsertOrderToDatabase(supabase, r.data as Record<string, unknown>);
+            results.push(saved
+              ? { orderId: oid, success: true }
+              : { orderId: oid, success: false, error: 'gravação local falhou' });
           } else {
             results.push({ orderId: oid, success: false, error: r.error });
           }
@@ -1881,7 +1976,10 @@ serve(async (req) => {
           .maybeSingle();
         if (erroPedido) {
           logger.error('[lalamove-api] cancel: falha ao ler o status local', erroPedido);
-          return jsonResponse({ error: 'Nao foi possivel confirmar o status do pedido', code: 'ERR_ORDER_STATUS_UNKNOWN' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          // `ERR_ORDER_STATUS_UNKNOWN` nao existe em ERROR_CODES: segue no
+          // inicio da message (como em evaluate-driver) para a tela continuar
+          // distinguindo "nao consegui ler o status" de falha generica.
+          return erro(req, 'ERR_ORDER_STATUS_UNKNOWN: Nao foi possivel confirmar o status do pedido', 500);
         }
         const statusLocal = pedidoLocal?.status ?? null;
         if (statusLocal === 'PICKED_UP' || statusLocal === 'DELIVERING' || statusLocal === 'ON_GOING') {
@@ -2018,6 +2116,33 @@ serve(async (req) => {
                 erro: String(alertaErro),
               });
             }
+
+            // LA-06: o cancelamento pelo painel acontece em transacao propria e
+            // nao passa pelo webhook; sem isto o Loggi que pediu a corrida nunca
+            // saberia que ela nao vai sair.
+            try {
+              const malha = await publicarTransicao(supabase, {
+                corrida_id: pedidoId ?? cancelOrderId,
+                lalamove_id: cancelOrderId,
+                motorista_id: motoristaId ?? null,
+                pedido_origem_id: null,
+                motivo,
+                atualizado_em: new Date().toISOString(),
+                de: null,
+                para: 'CANCELLED',
+              });
+              if (malha.falhas > 0) {
+                logger.error('Cancel: corrida.status nao publicado', {
+                  orderId: cancelOrderId,
+                  erro: malha.erro,
+                });
+              }
+            } catch (malhaErro) {
+              logger.error('Cancel: falha ao avisar a malha', {
+                orderId: cancelOrderId,
+                erro: String(malhaErro),
+              });
+            }
           }
         }
         break;
@@ -2032,13 +2157,13 @@ serve(async (req) => {
         const reason = typeof body.reason === 'string' ? body.reason.slice(0, 200) : null;
 
         if (!pfOrderId || rawAmount === undefined || rawAmount === null) {
-          return jsonResponse({ error: 'orderId e amount são obrigatórios' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'orderId e amount são obrigatórios', 400);
         }
 
         // Validação numérica: > 0, até 2 casas decimais, teto de segurança R$500.
         const amountNum = Number.parseFloat(String(rawAmount));
         if (!Number.isFinite(amountNum) || amountNum <= 0 || amountNum > 500) {
-          return jsonResponse({ error: 'Valor inválido (deve ser numérico, > 0 e ≤ 500)' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'Valor inválido (deve ser numérico, > 0 e ≤ 500)', 400);
         }
         const amountStr = amountNum.toFixed(2);
 
@@ -2051,7 +2176,7 @@ serve(async (req) => {
 
         const previous = current?.priority_fee != null ? Number(current.priority_fee) : null;
         if (previous !== null && amountNum <= previous) {
-          return jsonResponse({ error: `Novo valor deve ser maior que o atual (R$ ${previous.toFixed(2)})` }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, `Novo valor deve ser maior que o atual (R$ ${previous.toFixed(2)})`, 400);
         }
 
         // Identifica o usuário para trilha de auditoria.
@@ -2083,7 +2208,7 @@ serve(async (req) => {
 
         // Persistência local (fire-and-forget não é aceitável aqui: precisa auditar).
         if (current?.id) {
-          await adminDb
+          const { error: feeError } = await adminDb
             .from('lalamove_orders')
             .update({
               priority_fee: amountNum,
@@ -2091,8 +2216,23 @@ serve(async (req) => {
               priority_fee_updated_at: new Date().toISOString(),
             })
             .eq('id', current.id);
+          // A Lalamove ja cobrou: erro puro faria o operador somar a taxa de novo.
+          if (feeError) {
+            logger.error('[lalamove-api] priority-fee aceita mas nao gravada:', feeError.message);
+            result = { ...result, warning: 'Taxa aceita pela Lalamove, mas a gravacao local falhou.', db_sync: false };
+            try {
+              await gravarAlertaComDespacho(adminDb, {
+                type: 'INTEGRATION_FAILURE',
+                severity: 'CRITICAL',
+                title: 'Taxa de prioridade cobrada sem reflexo no banco',
+                message: `A Lalamove aceitou a taxa de R$ ${amountStr} no pedido ${pfOrderId}, mas o valor nao foi gravado: ${feeError.message}. Nao envie de novo; reconcilie manualmente.`,
+                order_id: current.id,
+                metadata: { lalamove_id: pfOrderId, priority_fee: amountNum, db_sync: false },
+              });
+            } catch (_) { /* o alerta e best-effort; o log acima e a garantia */ }
+          }
 
-          await adminDb
+          const { error: feeHistoryError } = await adminDb
             .from('lalamove_priority_fee_history')
             .insert({
               order_id: current.id,
@@ -2103,6 +2243,9 @@ serve(async (req) => {
               reason,
               changed_by: changedBy,
             });
+          if (feeHistoryError) {
+            logger.error('[lalamove-api] priority-fee: historico nao gravado:', feeHistoryError.message);
+          }
         }
         break;
       }
@@ -2112,11 +2255,11 @@ serve(async (req) => {
         const dOrderId = (body.orderId as string | undefined) ?? null;
         const dDriverId = (body.driverId as string | undefined) ?? null;
         if (!dOrderId || !dDriverId) {
-          return jsonResponse({ error: 'orderId and driverId are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'orderId and driverId are required', 400);
         }
         // ERRATA: driverId is always string, never null. Only call when !== ""
         if (dDriverId === "") {
-          return jsonResponse({ error: 'driverId is empty — no driver assigned yet' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'driverId is empty — no driver assigned yet', 400);
         }
         result = await getDriver(dOrderId, dDriverId);
         break;
@@ -2129,7 +2272,7 @@ serve(async (req) => {
         const cdDriverId = body.driverId as string;
         const cdReason = (body.reason as string) || '';
         if (!cdOrderId || !cdDriverId || !cdReason) {
-          return jsonResponse({ error: 'orderId, driverId and reason are required' }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, 'orderId, driverId and reason are required', 400);
         }
         if (!CHANGE_DRIVER_REASONS.includes(cdReason as typeof CHANGE_DRIVER_REASONS[number])) {
           return jsonResponse({
@@ -2147,7 +2290,7 @@ serve(async (req) => {
           .maybeSingle();
         result = await changeDriver(cdOrderId, cdDriverId, cdReason as typeof CHANGE_DRIVER_REASONS[number]);
         if (!result.error) {
-          await supabase
+          const { error: cdUpdateError } = await supabase
             .from('lalamove_orders')
             .update({
               driver_id: null,
@@ -2158,6 +2301,21 @@ serve(async (req) => {
               updated_at: new Date().toISOString(),
             })
             .eq('lalamove_id', cdOrderId);
+          // A troca ja valeu na Lalamove: sucesso parcial, para o operador nao repetir.
+          if (cdUpdateError) {
+            logger.error('[lalamove-api] change-driver: pedido nao atualizado:', cdUpdateError.message);
+            result = { ...result, warning: 'Motorista trocado na Lalamove, mas a gravacao local falhou.', db_sync: false };
+            try {
+              await gravarAlertaComDespacho(supabase, {
+                type: 'INTEGRATION_FAILURE',
+                severity: 'CRITICAL',
+                title: 'Troca de motorista sem reflexo no banco',
+                message: `O motorista do pedido ${cdOrderId} foi trocado na Lalamove, mas o pedido local nao foi atualizado: ${cdUpdateError.message}. Reconcilie manualmente.`,
+                order_id: cdOrder?.id ?? null,
+                metadata: { lalamove_id: cdOrderId, db_sync: false },
+              });
+            } catch (_) { /* o alerta e best-effort; o log acima e a garantia */ }
+          }
           if (cdOrder?.id) {
             const { error: cdHistoryError } = await supabase.from('lalamove_status_history').insert({
               order_id: cdOrder.id,
@@ -2198,7 +2356,7 @@ serve(async (req) => {
         const SELFTEST_PREFIX = 'E2E-SELFTEST-';
         const orderId = typeof body.orderId === 'string' ? body.orderId : '';
         if (!orderId.startsWith(SELFTEST_PREFIX)) {
-          return jsonResponse({ error: `orderId deve comecar com ${SELFTEST_PREFIX}` }, 400, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          return erro(req, `orderId deve comecar com ${SELFTEST_PREFIX}`, 400);
         }
         const eventType = typeof body.eventType === 'string' ? body.eventType : 'ORDER_STATUS_CHANGED';
         const status = typeof body.status === 'string' ? body.status : 'ON_GOING';
@@ -2287,7 +2445,7 @@ serve(async (req) => {
 
   } catch (error) {
     logger.error('Lalamove API error:', error);
-    return jsonResponse({ error: 'Internal server error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+    return erro(req, 'Internal server error', 500);
   } finally {
     // Nao deixa a correlacao de uma requisicao vazar para a proxima (item 804).
     requestIdDaRequisicao = undefined;

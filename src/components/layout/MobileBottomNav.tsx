@@ -28,6 +28,14 @@ import { useNavigationHistory, useOverlayRegistrado, useOverlayStack } from '@/h
 import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
 import { useVoltarBloqueado } from '@/components/layout/voltar-bloqueado-contexto';
 import { IndicadorItemAtivo } from '@/components/layout/IndicadorItemAtivo';
+import { useExperiment } from '@/hooks/useExperiment';
+import {
+  EXPERIMENTO_FAB_MOBILE,
+  VARIANTES_FAB_MOBILE,
+  rotuloDoBraco,
+  viaComAtribuicao,
+} from '@/lib/experiment';
+import { trackNavigation } from '@/services/navigationTelemetry';
 
 interface NavItem {
   id: string;
@@ -52,6 +60,9 @@ export function MobileBottomNav() {
   // quickActionsOpen removed
   const { getPrefetchProps } = usePrefetch();
   const acaoPrimaria = acaoPrimariaDaRota(location.pathname);
+  // Etapa 180 (UX-180): A = FAB com acao primaria; B = sem FAB.
+  const { atribuicao: atribuicaoDoFab } = useExperiment(EXPERIMENTO_FAB_MOBILE, VARIANTES_FAB_MOBILE);
+  const fabVisivel = atribuicaoDoFab?.variante !== 'sem';
   
   const { userRoles } = usePermissions();
   const userRole = getHighestRole(userRoles);
@@ -297,7 +308,7 @@ export function MobileBottomNav() {
       </Drawer>
 
       {/* Floating Quick Action Button: executa a acao primaria da rota (etapa 82) */}
-      {!moreOpen && can('operator') && acaoPrimaria && (
+      {!moreOpen && fabVisivel && can('operator') && acaoPrimaria && (
           <button
             type="button"
             className={cn(
@@ -310,7 +321,16 @@ export function MobileBottomNav() {
               "touch-manipulation active:scale-95",
               "transition-transform duration-200"
             )}
-            onClick={() => document.dispatchEvent(new CustomEvent(acaoPrimaria.evento))}
+            onClick={() => {
+              // Etapa 178/180: o uso do FAB leva o braco do experimento no evento.
+              trackNavigation({
+                event: 'fab_click',
+                from_path: location.pathname,
+                via: viaComAtribuicao('fab', atribuicaoDoFab),
+                variante: atribuicaoDoFab ? rotuloDoBraco(atribuicaoDoFab) : undefined,
+              });
+              document.dispatchEvent(new CustomEvent(acaoPrimaria.evento));
+            }}
             aria-label={acaoPrimaria.rotulo}
           >
             <acaoPrimaria.icone className="h-6 w-6" />

@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { ROTAS_INTERNAS } from '@/routes/route-config';
 
 /**
  * Etapa 37 — rotas que concedem privilégio exigem o segundo fator.
@@ -25,31 +24,22 @@ const ROTAS_COM_PRIVILEGIO = [
   '/lalamove-quota',
 ];
 
-/** `requireMFA` nu ou `requireMFA={true}`; nunca `requireMFA={false}`. */
-const MFA_ATIVO = /requireMFA(?!=\{false\})/;
-
-function blocoDaRota(app: string, rota: string): string {
-  const inicio = app.indexOf(`path="${rota}"`);
-  if (inicio === -1) throw new Error(`rota ${rota} não existe em src/App.tsx`);
-  const fim = app.indexOf('/>', inicio);
-  return app.slice(inicio, fim === -1 ? undefined : fim);
-}
-
 describe('MFA nas rotas de privilégio (etapa 37)', () => {
-  const app = readFileSync(join(process.cwd(), 'src/App.tsx'), 'utf-8');
-
+  // Item 458 (UX-002): o App.tsx deriva cada rota de ROTAS_INTERNAS; a flag e o
+  // papel sao lidos da tabela (fonte unica).
   for (const rota of ROTAS_COM_PRIVILEGIO) {
     it(`${rota} declara requireMFA ativo`, () => {
-      const bloco = blocoDaRota(app, rota);
-      expect(bloco).toMatch(MFA_ATIVO);
-      expect(bloco).toContain('requiredRole="admin"');
+      const config = ROTAS_INTERNAS.find((r) => r.path === rota);
+      expect(config, `${rota} não existe em ROTAS_INTERNAS`).toBeTruthy();
+      expect(config!.requireMFA).toBe(true);
+      expect(config!.papel).toBe('admin');
     });
   }
 
   it('toda rota admin exige MFA, para não sobrar brecha nova', () => {
-    const semMfa = [...app.matchAll(/<Route[^>]*requiredRole="admin"[^>]*>/g)]
-      .map(m => m[0])
-      .filter(tag => !MFA_ATIVO.test(tag));
+    const admins = ROTAS_INTERNAS.filter((r) => r.papel === 'admin');
+    expect(admins.length).toBeGreaterThan(0);
+    const semMfa = admins.filter((r) => r.requireMFA !== true).map((r) => r.path);
     expect(semMfa).toEqual([]);
   });
 });

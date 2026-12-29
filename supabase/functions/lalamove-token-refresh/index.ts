@@ -1,6 +1,8 @@
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { corsFor } from "../_shared/cors.ts";
 import {
+  buildErrorBody,
+  errorCodeForStatus,
   errorResponse,
   parseJsonBody,
   resolveContractVersion,
@@ -555,6 +557,13 @@ Deno.serve(async (req) => {
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Erro desconhecido';
     await raiseAlert(admin, 'CRITICAL', 'Erro no worker de refresh UAPI', message, {});
-    return json({ ok: false, error: message }, 500);
+    // Falha sai no envelope unico do contrato (code/message/fields), igual ao 422
+    // da validacao: antes era `{ error: "texto" }`. `ok: false` continua no corpo
+    // porque `lalamove-uapi` (acao `refresh-token`) le `workerBody?.ok` e repassa
+    // o corpo inteiro em `worker`.
+    return json(
+      { ok: false, ...buildErrorBody(errorCodeForStatus(500), message, [], DEFAULT_VERSION) },
+      500,
+    );
   }
 });

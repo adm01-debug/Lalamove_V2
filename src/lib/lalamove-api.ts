@@ -154,17 +154,12 @@ async function invokeAdminAction(
 ): Promise<{ ok: boolean; message?: string }> {
   const { data, error } = await supabase.functions.invoke(fn, { body: payload });
   if (error) {
-    let message: string | undefined;
-    const context = (error as unknown as { context?: Response }).context;
-    if (context && typeof context.json === 'function') {
-      try {
-        const body2 = (await context.json()) as { error?: string; message?: string };
-        message = body2?.message ?? body2?.error;
-      } catch {
-        // corpo não-JSON: cai na mensagem padrão abaixo
-      }
-    }
-    return { ok: false, message: message ?? error.message };
+    // `parseEdgeError` lê as duas formas: o envelope único
+    // (`{ error: { code, message } }`) e o legado plano (`{ error: 'texto' }`).
+    // Antes isto lia `body2.message ?? body2.error` na mão; com o envelope,
+    // `error` virou objeto e a tela mostrava "[object Object]".
+    const edge = await parseEdgeError(error);
+    return { ok: false, message: edge?.message ?? error.message };
   }
   const body = (data ?? {}) as { success?: boolean; message?: string; error?: string };
   return { ok: body.success === true, message: body.message ?? body.error };

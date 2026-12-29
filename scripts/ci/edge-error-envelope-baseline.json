@@ -1,0 +1,10 @@
+{
+  "baseline": {
+    "lalamove-api": 5,
+    "lalamove-gateway": 1,
+    "lalamove-uapi": 1,
+    "telemetry-csp-report": 4
+  },
+  "total": 11,
+  "schemaVersion": 1
+}

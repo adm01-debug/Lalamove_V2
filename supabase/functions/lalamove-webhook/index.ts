@@ -5,7 +5,7 @@ import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { logger } from "../_shared/logger.ts";
 import { comRequestId } from '../_shared/logger.ts';
 import { requestIdFrom } from '../_shared/request-id.ts';
-import { jsonResponse, resolveContractVersion, parseJsonBody, validateContract, errorResponse } from "../_shared/contract.ts";
+import { jsonResponse, resolveContractVersion, parseJsonBody, validateContract, errorResponse, buildErrorBody, errorCodeForStatus, type ContractFieldError } from "../_shared/contract.ts";
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { validateHmacSignature, validateLalamoveV3Signature, classifySignatureFailure } from "./security.ts";
@@ -25,6 +25,7 @@ import {
   type RateLimitState,
 } from "./replay.ts";
 import { applyOrderStatusUpdate } from "./orderStatusUpdate.ts";
+import { exigirGravacao, exigirLeitura, marcarProcessado, reenvioSuperado, registrarFalha } from "./gravacao.ts";
 import { enfileirarNotificacao, descreverResultadoDaFila } from "./notificationQueue.ts";
 import { diffOrderEdit, type StoredStop } from "./editSummary.ts";
 import { normalizePhone } from "../_shared/phone.ts";
@@ -220,6 +221,22 @@ async function recordRejectedSignature(
   }
 }
 
+/**
+ * Toda falha sai no envelope unico do contrato (code/message/fields), igual ao
+ * 422 da validacao: antes cada status daqui saia como `{ error: "texto" }`.
+ * Os headers (CORS, rate limit, Retry-After) continuam sendo os de cada chamada.
+ */
+function erro(
+  req: Request,
+  message: string,
+  status: number,
+  headers: Record<string, string>,
+  fields: ContractFieldError[] = [],
+): Response {
+  const version = resolveContractVersion(req);
+  return jsonResponse(buildErrorBody(errorCodeForStatus(status), message, fields, version), status, headers, version);
+}
+
 serve((req) => {
   const requestId = requestIdFrom(req);
   return comRequestId(requestId, async () => {
@@ -249,7 +266,7 @@ serve((req) => {
   };
   
   if (!rateLimit.allowed) {
-    return jsonResponse({ error: "Rate limit exceeded" }, 429, { ...rateLimitHeaders, 'Content-Type': 'application/json', "Retry-After": rateLimit.resetIn.toString() }, resolveContractVersion(req));
+    return erro(req, "Rate limit exceeded", 429, { ...rateLimitHeaders, 'Content-Type': 'application/json', "Retry-After": rateLimit.resetIn.toString() });
   }
 
   try {
@@ -289,7 +306,7 @@ serve((req) => {
         body: rawBody,
         signature,
       });
-      return jsonResponse({ error: "Invalid apiKey" }, 401, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+      return erro(req, "Invalid apiKey", 401, { ...corsFor(req), 'Content-Type': 'application/json' });
     }
     // Etapa 048: o proxy llm-wh repassa a requisicao, mas a assinatura v3 foi calculada
     // com o caminho registrado na Lalamove (o do proxy). Ele manda esse caminho em
@@ -321,7 +338,7 @@ serve((req) => {
         body: rawBody,
         signature,
       });
-      return jsonResponse({ error: 'Invalid signature' }, 401, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+      return erro(req, 'Invalid signature', 401, { ...corsFor(req), 'Content-Type': 'application/json' });
     }
     
     // Normalizacao v3 -> contrato interno: a Lalamove envia eventType +
@@ -380,14 +397,17 @@ serve((req) => {
     const freshness = validateTimestampFreshness(freshnessSource);
     if (!freshness.valid) {
       logger.warn(`[Webhook] Rejected replay: ${freshness.reason}`);
-      await supabase.from('webhook_events').insert({
+      registrarFalha('auditoria de replay', await supabase.from('webhook_events').insert({
         event_type: 'REPLAY_REJECTED',
         lalamove_order_id: lalamoveOrderId,
         raw_payload: { event: eventType, timestamp: freshnessSource ?? null, reason: freshness.reason },
         processed: true,
         error_message: freshness.reason,
-      });
-      return jsonResponse({ error: 'Stale webhook payload', reason: freshness.reason }, 409, { ...rateLimitHeaders, 'Content-Type': 'application/json' }, resolveContractVersion(req));
+      }));
+      // O `reason` do frescor nao se perde: vai em `fields` do envelope.
+      return erro(req, 'Stale webhook payload', 409, { ...rateLimitHeaders, 'Content-Type': 'application/json' }, [
+        { field: 'reason', message: String(freshness.reason ?? ''), code: 'detail' },
+      ]);
     }
 
     // Idempotency: dedup by content hash. If the same payload was already stored
@@ -401,29 +421,29 @@ serve((req) => {
     const idempotencyKey = await dedupeKey(eventId, rawBody);
     const { data: anterior } = await supabase
       .from('webhook_events')
-      .select('id, processed, error_message')
+      .select('id, processed, error_message, received_at')
       .eq('idempotency_key', idempotencyKey)
       .maybeSingle();
     // AI-B20: retentativa de evento que NAO terminou (a edge caiu entre gravar e
     // concluir) e reprocessada em vez de virar replay.
     const decisao = decideDelivery(anterior as { processed?: boolean | null; error_message?: string | null } | null);
-    const legacyRetry = decisao === "legacy-retry" ? (anterior as { id: unknown }) : null;
+    const legacyRetry = decisao === "legacy-retry" ? (anterior as { id: unknown; received_at?: string }) : null;
     const duplicate = decisao === "duplicate" ? (anterior as { id: unknown; processed?: boolean | null } | null) : null;
     if (legacyRetry) {
       logger.log(`[Webhook] Legacy retry reprocessado (eventId=${eventId}, webhookId=${String(legacyRetry.id)})`);
-      await supabase
+      registrarFalha('payload do reenvio', await supabase
         .from('webhook_events')
         .update({ raw_payload: payload })
-        .eq('id', legacyRetry.id);
+        .eq('id', legacyRetry.id));
     }
     if (duplicate) {
       logger.log(`[Webhook] Duplicate delivery ignored (idempotency_key=${idempotencyKey.substring(0, 12)}…, eventId=${eventId ?? '-'})`);
-      await supabase.from('webhook_events').insert({
+      registrarFalha('auditoria de duplicata', await supabase.from('webhook_events').insert({
         event_type: 'DUPLICATE_IGNORED',
         lalamove_order_id: lalamoveOrderId,
         raw_payload: { event: eventType, originalWebhookId: (duplicate as WebhookRecord).id, idempotencyPrefix: idempotencyKey.substring(0, 16) },
         processed: true,
-      });
+      }));
       return jsonResponse({ success: true, duplicate: true, webhookId: (duplicate as WebhookRecord).id }, 200, { ...rateLimitHeaders, 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
@@ -449,11 +469,18 @@ serve((req) => {
       if (error) throw error;
       webhookId = (webhook as WebhookRecord).id;
     }
+
+    if (legacyRetry && await reenvioSuperado(supabase, eventType, lalamoveOrderId, legacyRetry.received_at)) {
+      logger.error(`[Webhook] Reenvio atrasado de ${eventType} ignorado: evento posterior ja processado (webhookId=${webhookId})`);
+      await marcarProcessado(supabase, webhookId);
+      return jsonResponse({ success: true, webhookId, eventType }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+    }
     
     // ── Helpers ──
     async function getOrderUuid(lalamoveId: string): Promise<string | null> {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('lalamove_orders').select('id').eq('lalamove_id', lalamoveId).maybeSingle();
+      exigirLeitura(`pedido ${lalamoveId}`, { error }, eventType);
       return data ? (data as OrderIdRecord).id : null;
     }
 
@@ -483,6 +510,7 @@ serve((req) => {
         : (stopId ? alvo.eq('stop_id', stopId) : null);
       if (!filtro) return null;
       const { data, error } = await filtro.maybeSingle();
+      exigirLeitura(`parada do pedido ${orderUuid}`, { error }, eventType);
       if (error) {
         logger.error(`[Webhook] Falha ao localizar parada do pedido ${orderUuid}: ${error.message}`);
         return null;
@@ -496,7 +524,8 @@ serve((req) => {
     // funcoes locais chamadas pelos dois caminhos, sem duplicar regra.
     async function efeitoPickedUp(orderUuid: string, payload: any) {
       const stopIndex = payload.data?.stopIndex || 0;
-      await supabase.from('lalamove_stops').update({ completed_at: new Date().toISOString() }).eq('order_id', orderUuid).eq('stop_index', stopIndex);
+      registrarFalha('conclusao da parada', await supabase.from('lalamove_stops')
+        .update({ completed_at: new Date().toISOString() }).eq('order_id', orderUuid).eq('stop_index', stopIndex));
 
       // M5 (etapa 96): pos-coleta com endereco/recebedor/janela de entrega.
       const { data: pickedOrder } = await supabase.from('lalamove_orders')
@@ -525,11 +554,11 @@ serve((req) => {
         const driverStats = driver as DriverStatsRecord | null;
 
         if (driverStats) {
-          await supabase.from('drivers').update({
+          registrarFalha('contador de entregas do motorista', await supabase.from('drivers').update({
             completed_deliveries: (driverStats.completed_deliveries || 0) + 1,
             total_deliveries: (driverStats.total_deliveries || 0) + 1,
             last_active_at: new Date().toISOString(),
-          }).eq('id', orderData.driver_id);
+          }).eq('id', orderData.driver_id));
         }
       }
       logger.log(`[Webhook] Order ${lalamoveOrderId} completed`);
@@ -730,12 +759,13 @@ serve((req) => {
 
             const orderPatch: Record<string, unknown> = { driver_id: driverId };
             if (normalizedDriverPhone) orderPatch.driver_phone = normalizedDriverPhone;
-            const { data: orderData } = await supabase
+            const { data: orderData, error: linkError } = await supabase
               .from('lalamove_orders')
               .update(orderPatch)
               .eq('id', orderUuid)
               .select('auto_notify_supplier, supplier_contact, customer_name, internal_order_id, pickup_address')
               .single();
+            exigirGravacao('vinculo do motorista ao pedido', { error: linkError });
             
             logger.log(`[Webhook] Linked driver ${driverId} to order ${orderUuid}`);
 
@@ -813,13 +843,13 @@ serve((req) => {
             const mappedStatus = mapLalamoveStatus(newLalamoveStatus);
             if (mappedStatus === null) {
               logger.warn(`[Webhook] Status Lalamove desconhecido ignorado: ${String(newLalamoveStatus)}`);
-              await supabase.from('webhook_events').insert({
+              registrarFalha('auditoria de status desconhecido', await supabase.from('webhook_events').insert({
                 event_type: 'UNKNOWN_STATUS_IGNORED',
                 lalamove_order_id: lalamoveOrderId,
                 raw_payload: { status: newLalamoveStatus ?? null, timestamp: payload.timestamp ?? null },
                 processed: true,
                 error_message: `status desconhecido: ${String(newLalamoveStatus)}`,
-              });
+              }));
               break;
             }
             const { oldStatus, applied } = await updateOrderStatus(orderUuid, mappedStatus, {
@@ -917,17 +947,17 @@ serve((req) => {
             }
 
             if (trackingId) {
-              await supabase.from('driver_locations').insert({
+              registrarFalha('posicao do motorista', await supabase.from('driver_locations').insert({
                 tracking_id: trackingId,
                 latitude: locationData.latitude,
                 longitude: locationData.longitude,
                 speed_kmh: locationData.speed || 0,
                 heading_degrees: locationData.heading || 0,
-              });
+              }));
             }
             
             if (orderData?.driver_id) {
-              await supabase.from('tracking_events').insert({
+              registrarFalha('evento de rastreio', await supabase.from('tracking_events').insert({
                 order_id: orderUuid,
                 driver_id: orderData.driver_id,
                 latitude: locationData.latitude,
@@ -935,7 +965,7 @@ serve((req) => {
                 speed: locationData.speed || 0,
                 heading: locationData.heading || 0,
                 event_type: 'LOCATION_UPDATE',
-              });
+              }));
             }
           }
         }
@@ -973,9 +1003,8 @@ serve((req) => {
             // parada unica nao escreve, igual ao caso de pedido sem driver_id acima.
             const stopRow = await resolveStopRow(orderUuid, stopIndex, stopId);
             if (stopRow) {
-              const { error: podErr } = await supabase.from('lalamove_stops')
-                .update(updates).eq('id', stopRow.id);
-              if (podErr) logger.error(`[Webhook] POD update failed: ${podErr.message}`);
+              exigirGravacao('comprovante da parada', await supabase.from('lalamove_stops')
+                .update(updates).eq('id', stopRow.id));
             } else {
               logger.error(
                 `[Webhook] POD ${stopStatus} do pedido ${lalamoveOrderId} sem parada identificada ` +
@@ -987,34 +1016,37 @@ serve((req) => {
             if (stopRow?.id) {
               // Mesma regra do UPDATE acima: upsert por stop_id sobrescreve a linha
               // inteira, entao campo ausente no evento NAO pode virar null.
-              const { data: currentProof } = await supabase.from('lalamove_stop_proofs')
+              const leituraProva = await supabase.from('lalamove_stop_proofs')
                 .select('pod_image_url, pod_delivered_at')
                 .eq('stop_id', stopRow.id)
                 .maybeSingle();
+              // Lida com falha, o upsert abaixo zeraria a imagem ja gravada.
+              exigirLeitura('prova atual', leituraProva, eventType);
+              const { data: currentProof } = leituraProva;
               const proofAtual = currentProof as { pod_image_url?: string | null; pod_delivered_at?: string | null } | null;
-              const { error: proofErr } = await supabase.from('lalamove_stop_proofs').upsert({
+              exigirGravacao('stop_proof POD', await supabase.from('lalamove_stop_proofs').upsert({
                 stop_id: stopRow.id,
                 order_id: orderUuid,
                 pod_status: normalizedPod,
                 pod_image_url: imageUrl ?? proofAtual?.pod_image_url ?? null,
                 pod_delivered_at: deliveredIso ?? proofAtual?.pod_delivered_at ?? null,
                 raw_payload: payload as unknown as Record<string, unknown>,
-              }, { onConflict: 'stop_id' });
-              if (proofErr) logger.error(`[Webhook] stop_proof POD upsert failed: ${proofErr.message}`);
+              }, { onConflict: 'stop_id' }));
             }
 
             if (stopStatus === 'DELIVERED' || stopStatus === 'SIGNED') {
-              await supabase.from('lalamove_orders').update({ pod_received: true }).eq('id', orderUuid);
+              exigirGravacao('pod_received', await supabase.from('lalamove_orders')
+                .update({ pod_received: true }).eq('id', orderUuid));
             }
 
             // Etapa 130: status REAL do pedido — este evento nao muda estado.
             const podStatusAtual = await statusAtualDoPedido(lalamoveOrderId);
-            if (podStatusAtual) await supabase.from('lalamove_status_history').insert({
+            if (podStatusAtual) registrarFalha('historico', await supabase.from('lalamove_status_history').insert({
               order_id: orderUuid,
               status: podStatusAtual,
               change_reason: `POD_STATUS_CHANGED: ${stopStatus}`,
               metadata: { stopId, stopIndex, image: imageUrl, deliveredAt },
-            });
+            }));
 
             if (stopStatus === 'FAILED') {
               await sendNotification('POD_FAILED', 'Falha na Prova de Entrega',
@@ -1049,23 +1081,22 @@ serve((req) => {
               );
             }
             if (sRow?.id) {
-              const { error: proofErr } = await supabase.from('lalamove_stop_proofs').upsert({
+              exigirGravacao('stop_proof POP', await supabase.from('lalamove_stop_proofs').upsert({
                 stop_id: sRow.id,
                 order_id: orderUuid,
                 pop_status: 'picked_up',
                 pop_image_url: imageUrl ?? null,
                 pop_picked_up_at: pickedUpAt ?? new Date().toISOString(),
                 raw_payload: payload as unknown as Record<string, unknown>,
-              }, { onConflict: 'stop_id' });
-              if (proofErr) logger.error(`[Webhook] stop_proof POP upsert failed: ${proofErr.message}`);
+              }, { onConflict: 'stop_id' }));
             }
 
-            await supabase.from('lalamove_status_history').insert({
+            registrarFalha('historico', await supabase.from('lalamove_status_history').insert({
               order_id: orderUuid,
               status: 'PICKED_UP',
               change_reason: 'POP_STATUS_CHANGED',
               metadata: { stopId, stopIndex, pop_image_url: imageUrl, picked_up_at: pickedUpAt },
-            });
+            }));
             logger.log(`[Webhook] POP received for order ${lalamoveOrderId} stop ${stopIndex}`);
           }
         }
@@ -1083,12 +1114,12 @@ serve((req) => {
           if (orderUuid) {
             // Etapa 130: codigo de entrega nao muda o estado do pedido.
             const codeStatusAtual = await statusAtualDoPedido(lalamoveOrderId);
-            if (codeStatusAtual) await supabase.from('lalamove_status_history').insert({
+            if (codeStatusAtual) registrarFalha('historico', await supabase.from('lalamove_status_history').insert({
               order_id: orderUuid,
               status: codeStatusAtual,
               change_reason: `DELIVERY_CODE_STATUS_CHANGED: ${codeStatus ?? 'UNKNOWN'}`,
               metadata: { delivery_code: code, delivery_code_status: codeStatus },
-            });
+            }));
             logger.log(`[Webhook] Delivery code ${code} status=${codeStatus} for order ${lalamoveOrderId}`);
           }
         }
@@ -1150,20 +1181,18 @@ serve((req) => {
           .eq('lalamove_id', previousOrderId)
           .select('id, driver_id');
 
-        if (updateError) {
-          logger.error('[Webhook] ORDER_REPLACED: falha ao atualizar lalamove_id', updateError);
-        }
+        exigirGravacao('lalamove_id do pedido substituido', { error: updateError });
 
         // Só registra no histórico quando a substituição foi efetivamente aplicada agora.
         if (updated && updated.length > 0) {
           // Etapa 130: trocar o ID Lalamove nao muda o estado do pedido.
           const replacedStatusAtual = await statusAtualDoPedido(lalamoveOrderId);
-          if (replacedStatusAtual) await supabase.from('lalamove_status_history').insert({
+          if (replacedStatusAtual) registrarFalha('historico', await supabase.from('lalamove_status_history').insert({
             order_id: orderUuid,
             status: replacedStatusAtual,
             change_reason: `ORDER_REPLACED: ${previousOrderId} -> ${lalamoveOrderId}`,
             metadata: { previous_order_id: previousOrderId, new_order_id: lalamoveOrderId, reason },
-          });
+          }));
 
           // Etapa 100: o motorista antigo fica com um pedido que nao e mais dele.
           // Sem aviso ele segue para uma coleta que a Lalamove ja repassou, e o
@@ -1208,9 +1237,9 @@ serve((req) => {
             if (priceBreakdown?.total !== undefined) {
               const totalNum = Number(priceBreakdown.total);
               if (!Number.isNaN(totalNum)) {
-                await supabase.from('lalamove_orders')
+                exigirGravacao('total do pedido', await supabase.from('lalamove_orders')
                   .update({ total_cost: totalNum, updated_at: new Date().toISOString() })
-                  .eq('id', orderUuid);
+                  .eq('id', orderUuid));
               }
             }
             // M7: horario agendado tambem muda no ORDER_EDITED; gravar para a
@@ -1223,12 +1252,12 @@ serve((req) => {
             }
             // Etapa 130: editar o pedido nao muda o estado.
             const editStatusAtual = await statusAtualDoPedido(lalamoveOrderId);
-            if (editStatusAtual) await supabase.from('lalamove_status_history').insert({
+            if (editStatusAtual) registrarFalha('historico', await supabase.from('lalamove_status_history').insert({
               order_id: orderUuid,
               status: editStatusAtual,
               change_reason: 'ORDER_EDITED',
               metadata: { priceBreakdown, stops: (editData as Record<string, unknown>).stops },
-            });
+            }));
             // Etapa 107: sem atualizar a parada, a proxima edicao compararia com
             // dado velho e o aviso sairia errado.
             for (const patch of diff.patches) {
@@ -1259,7 +1288,7 @@ serve((req) => {
             logger.log(`[Webhook] External ORDER_CREATED ${lalamoveOrderId} — not in our DB, registering minimal record`);
             const veiculoExterno = veiculoDoEvento(createData as Record<string, unknown>, null);
             const servicoExterno = veiculoExterno ? String((createData as Record<string, unknown>).serviceType ?? '').trim().toUpperCase() : '';
-            await supabase.from('lalamove_orders').insert({
+            exigirGravacao('pedido externo', await supabase.from('lalamove_orders').insert({
               lalamove_id: lalamoveOrderId,
               status: 'ASSIGNING_DRIVER',
               pickup_address: (createData as Record<string, unknown>).pickupAddress as string ?? 'External',
@@ -1272,7 +1301,7 @@ serve((req) => {
               share_link: (createData as Record<string, unknown>).shareLink as string ?? null,
               tags: ['external'],
               metadata: createData,
-            });
+            }));
           } else {
             logger.log(`[Webhook] ORDER_CREATED ${lalamoveOrderId} already known internally`);
           }
@@ -1292,19 +1321,19 @@ serve((req) => {
             if (priceBreakdown?.total !== undefined) {
               const totalNum = Number(priceBreakdown.total);
               if (!Number.isNaN(totalNum)) {
-                await supabase.from('lalamove_orders')
+                exigirGravacao('total do pedido', await supabase.from('lalamove_orders')
                   .update({ total_cost: totalNum, updated_at: new Date().toISOString() })
-                  .eq('id', orderUuid);
+                  .eq('id', orderUuid));
               }
             }
             // Etapa 130: mudanca de preco nao muda o estado.
             const amountStatusAtual = await statusAtualDoPedido(lalamoveOrderId);
-            if (amountStatusAtual) await supabase.from('lalamove_status_history').insert({
+            if (amountStatusAtual) registrarFalha('historico', await supabase.from('lalamove_status_history').insert({
               order_id: orderUuid,
               status: amountStatusAtual,
               change_reason: `ORDER_AMOUNT_CHANGED (priorityFee=${priorityFee ?? 'n/a'})`,
               metadata: { priceBreakdown, priorityFee },
-            });
+            }));
             logger.log(`[Webhook] Order ${lalamoveOrderId} amount changed. Priority fee: ${priorityFee}`);
           }
         }
@@ -1334,16 +1363,14 @@ serve((req) => {
     }
     
     // Mark processed
-    await supabase.from('webhook_events')
-      .update({ processed: true, processed_at: new Date().toISOString() })
-      .eq('id', webhookId);
+    await marcarProcessado(supabase, webhookId);
     
     return jsonResponse({ success: true, webhookId, eventType }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     
   } catch (error: unknown) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     logger.error("[Webhook] Internal Error:", errorMessage);
-    return jsonResponse({ error: 'Internal server error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+    return erro(req, 'Internal server error', 500, { ...corsFor(req), 'Content-Type': 'application/json' });
   }
   });
 });

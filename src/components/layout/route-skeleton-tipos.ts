@@ -11,7 +11,7 @@ const ROTAS_DE_LISTA = [
   '/telemetria', '/error-monitoring',
 ];
 const ROTAS_DE_FORMULARIO = [
-  '/settings', '/profile', '/user-preferences', '/bitrix24', '/uapi-settings', '/lalamove-settings',
+  '/settings', '/profile', '/user-preferences', '/uapi-settings', '/lalamove-settings',
   '/maps-settings', '/messaging-settings', '/security', '/risk-rules',
 ];
 const ROTAS_DE_MAPA = ['/live-map', '/map', '/heatmap', '/map-tools', '/lalamove-operations'];

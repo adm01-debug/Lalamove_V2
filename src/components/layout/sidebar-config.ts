@@ -2,7 +2,7 @@ import { meetsRole, type AppRole } from '@/lib/roles';
 import {
   LayoutDashboard, Package, Users, Map, Bell, Settings,
   Shield, BarChart3, Truck, Flame, Activity,
-  Scale, Webhook, Briefcase, AlertTriangle, History,
+  Scale, Webhook, AlertTriangle, History,
   ClipboardCheck, HardDrive, Globe, KeyRound,
   Gauge, Database, Lock, Zap, Bug, FileBarChart, Contact, MessageSquare
 } from 'lucide-react';
@@ -75,7 +75,6 @@ export const menuCategories: MenuCategory[] = [
     id: 'integrations', label: 'Integrações', icon: Webhook,
     items: [
       { id: 'webhooks', path: '/webhooks', label: 'Webhooks', icon: Webhook, requiredRole: 'manager' },
-      { id: 'bitrix24', path: '/bitrix24', label: 'Bitrix24', icon: Briefcase, requiredRole: 'manager' },
       { id: 'lalamove', path: '/settings/lalamove', label: 'Lalamove API', icon: Zap, requiredRole: 'manager' },
       { id: 'messaging', path: '/settings/messaging', label: 'Mensageria', icon: MessageSquare, requiredRole: 'admin' },
       { id: 'maps-providers', path: '/settings/maps', label: 'Provedores de Mapa', icon: Map, requiredRole: 'manager' },

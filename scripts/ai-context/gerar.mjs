@@ -264,8 +264,33 @@ const joinPath = (parent, child) => { if (child === undefined || child === null 
 const mk = (o) => ({ caminho: null, componente: null, arquivo: null, tipo: 'tela', protegida: false, papel_requerido: null, requer_mfa: false, permissao_requerida: null, wrappers: [], pai: null, indice: false, lazy: false, ...o });
 const rotas = [];
 // `<Route>` do react-router; `<Route className=...>` é o ícone lucide-react com o mesmo nome.
+// Item 458 (UX-002): o App.tsx monta as rotas a partir das tabelas de route-config.ts
+// (ROTAS_PUBLICAS, ROTA_INICIAL + ROTAS_ADMIN/ROTAS_COM_MFA/ROTAS_SEM_MFA, ALIASES_DE_ROTA e
+// REDIRECIONAMENTOS). Quando esse arquivo existe, as rotas saem das tabelas; o JSX continua
+// sendo lido para catch-all/layout de apps que ainda declaram <Route path="..."> a mao.
+const tabelaRotas = [...FILE.entries()].find(([f, d]) => !d.teste && isSrc(f) && /export\s+const\s+ROTAS_INTERNAS\b/.test(d.conteudo || ''));
+const blocoTabela = (texto, nome) => {
+  const m = new RegExp(`(?:export\\s+)?const\\s+${nome}\\b[^=]*=\\s*([\\[{])`).exec(texto);
+  if (!m) return '';
+  const abre = m[1]; const fecha = abre === '[' ? ']' : '}'; let nivel = 1; let i = m.index + m[0].length;
+  for (; i < texto.length && nivel > 0; i += 1) { if (texto[i] === abre) nivel += 1; else if (texto[i] === fecha) nivel -= 1; }
+  return texto.slice(m.index + m[0].length, i - 1);
+};
 const routeFiles = uniq([...CODE_FILES.filter((f) => { const c = FILE.get(f)?.conteudo || ''; return !FILE.get(f)?.teste && isSrc(f) && /<Routes[\s>]/.test(c) && /<Route\b/.test(c) && (/\bpath\s*[=:]\s*['"]/.test(c) || /<Route\b[^>]*\bindex\b/.test(c)); }), ...(CFG.routeFiles || [])]);
 secao('rotas-jsx', () => {
+  if (tabelaRotas) {
+    const [rf, d] = tabelaRotas; const src = d.conteudo || '';
+    const criar = (caminho, comp, extras) => rotas.push(mk({ caminho, componente: comp, arquivo: comp ? componentFile(comp, rf) : null, definida_em: rf, lazy: comp ? lazyMap.has(comp) : false, wrappers: ['ProtectedRoute', 'SuspenseWrapper'], ...extras }));
+    for (const m of blocoTabela(src, 'ROTAS_PUBLICAS').matchAll(/\{\s*path:\s*['"]([^'"]+)['"]\s*,\s*componente:\s*['"]([^'"]+)['"]\s*\}/g)) criar(m[1], m[2], { tipo: 'tela', protegida: false, wrappers: [] });
+    const internas = ['ROTAS_ADMIN', 'ROTAS_COM_MFA', 'ROTAS_SEM_MFA'].map((n) => blocoTabela(src, n)).concat(`{${blocoTabela(src, 'ROTA_INICIAL')}}`).join('\n');
+    for (const m of internas.matchAll(/\{\s*path:\s*['"]([^'"]+)['"]([^}]*)\}/g)) {
+      const attrs = m[2];
+      criar(m[1], (attrs.match(/componente:\s*['"]([^'"]+)['"]/) || [])[1] || null, { tipo: 'tela', protegida: true, papel_requerido: (attrs.match(/papel:\s*['"]([\w-]+)['"]/) || [])[1] || null, requer_mfa: /requireMFA\s*:\s*true/.test(attrs) });
+    }
+    const redir = (de, para) => criar(de, null, { tipo: 'redirect', redireciona: para, wrappers: ['Navigate'] });
+    for (const m of blocoTabela(src, 'ALIASES_DE_ROTA').matchAll(/(['"])([^'"]+)\1:\s*(['"])([^'"]+)\3/g)) redir(m[2], m[4]);
+    for (const m of blocoTabela(src, 'REDIRECIONAMENTOS').matchAll(/\{\s*de:\s*['"]([^'"]+)['"]\s*,\s*para:\s*['"]([^'"]+)['"]\s*\}/g)) redir(m[1], m[2]);
+  }
   for (const rf of routeFiles) {
     const src = FILE.get(rf)?.conteudo || ''; const stack = [];
     const re = /<Route\b((?:[^>{/]|\/(?!>)|\{(?:[^{}]|\{[^{}]*\})*\})*)(\/?)>|<\/Route\s*>/g; let m;

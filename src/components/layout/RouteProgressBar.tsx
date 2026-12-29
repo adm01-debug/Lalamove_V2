@@ -1,11 +1,13 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { RouteSkeleton } from '@/components/layout/RouteSkeleton';
 import { assinarProgresso, concluirProgresso, iniciarProgresso, lerProgresso } from './route-progresso';
+import { useNavV2Ativa } from '@/hooks/navV2Contexto';
 
 export function RouteProgressBar() {
   const { ativo, valor } = useSyncExternalStore(assinarProgresso, lerProgresso, lerProgresso);
+  const navV2Ativa = useNavV2Ativa();
 
-  if (!ativo) return null;
+  if (!navV2Ativa || !ativo) return null;
 
   return (
     <div

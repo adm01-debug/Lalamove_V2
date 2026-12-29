@@ -1,12 +1,12 @@
 {
   "format_version": 1,
-  "fonte": "scripts/inventario/gerar-rotas.mjs (le src/App.tsx, src/components/layout/sidebar-config.ts e os imports de cada pagina)",
+  "fonte": "scripts/inventario/gerar-rotas.mjs (le src/routes/route-config.ts, src/App.tsx, src/components/layout/sidebar-config.ts e os imports de cada pagina)",
   "resumo": {
-    "rotas": 57,
-    "rotas_protegidas": 46,
-    "rotas_com_mfa": 17,
-    "itens_de_menu": 46,
-    "hooks_distintos": 232,
+    "rotas": 56,
+    "rotas_protegidas": 45,
+    "rotas_com_mfa": 16,
+    "itens_de_menu": 45,
+    "hooks_distintos": 239,
     "problemas": 0
   },
   "rotas": [
@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 67,
+      "arquivos_lidos": 68,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -138,8 +138,10 @@
         "driver_approval_queue",
         "driver_incidents",
         "drivers",
+        "drivers_safe_view",
         "feature_flags",
         "lalamove_orders",
+        "orders_operator_view",
         "permissions",
         "role_permissions",
         "user_roles"
@@ -165,7 +167,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAlertConfigurations",
@@ -229,7 +231,7 @@
         "papel_efetivo": "operator",
         "badge": "alerts"
       },
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -292,6 +294,7 @@
       "edges": [],
       "rpcs": [
         "acknowledge_alert",
+        "registrar_eventos_navegacao",
         "upsert_runtime_error"
       ],
       "tabelas": [
@@ -419,7 +422,8 @@
       "tabelas": [
         "driver_approval_queue",
         "driver_incidents",
-        "drivers"
+        "drivers",
+        "drivers_safe_view"
       ],
       "imports_quebrados": []
     },
@@ -461,50 +465,6 @@
       ],
       "tabelas": [
         "user_passkeys"
-      ],
-      "imports_quebrados": []
-    },
-    {
-      "caminho": "/bitrix24",
-      "componente": "Bitrix24Page",
-      "arquivo": "src/pages/Bitrix24Page.tsx",
-      "layout": "AppLayout",
-      "protegida": true,
-      "papel": "manager",
-      "requer_mfa": true,
-      "redireciona": null,
-      "menu": {
-        "id": "bitrix24",
-        "rotulo": "Bitrix24",
-        "categoria": "integrations",
-        "categoria_rotulo": "Integrações",
-        "papel": "manager",
-        "papel_categoria": null,
-        "papel_efetivo": "manager",
-        "badge": null
-      },
-      "arquivos_lidos": 9,
-      "hooks": [
-        {
-          "nome": "useBitrix24",
-          "arquivo": "src/hooks/useBitrix24.ts"
-        },
-        {
-          "nome": "useSearchParamsState",
-          "arquivo": "src/hooks/useSearchParamsState.ts"
-        }
-      ],
-      "buckets": [],
-      "edges": [
-        "bitrix24-oauth-callback",
-        "bitrix24-process-queue",
-        "bitrix24-sync"
-      ],
-      "rpcs": [],
-      "tabelas": [
-        "bitrix24_stage_mappings",
-        "bitrix24_sync",
-        "lalamove_orders"
       ],
       "imports_quebrados": []
     },
@@ -573,16 +533,16 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "delivery_metrics_manager",
         "driver_stats_manager",
         "get_user_permissions",
+        "hourly_metrics_manager",
         "refresh_cache_view",
         "upsert_runtime_error"
       ],
       "tabelas": [
         "cache_refresh_log",
         "cache_status",
-        "delivery_metrics_cache",
-        "hourly_metrics_cache",
         "permissions",
         "role_permissions",
         "user_roles"
@@ -690,7 +650,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useDeliveryMetrics",
@@ -707,7 +667,10 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "get_entregas_por_motorista",
+        "get_metricas_de_entrega"
+      ],
       "tabelas": [
         "drivers",
         "lalamove_orders"
@@ -733,7 +696,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 43,
+      "arquivos_lidos": 44,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -827,6 +790,7 @@
       "rpcs": [
         "classificar_motorista_da_fila",
         "get_user_permissions",
+        "registrar_eventos_navegacao",
         "upsert_runtime_error"
       ],
       "tabelas": [
@@ -834,6 +798,7 @@
         "driver_evaluations",
         "driver_incidents",
         "drivers",
+        "drivers_safe_view",
         "permissions",
         "role_permissions",
         "user_roles"
@@ -1067,7 +1032,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useDeliveryHeatmapData",
@@ -1084,6 +1049,7 @@
         "get-mapbox-token"
       ],
       "rpcs": [
+        "get_mapa_de_calor_de_entregas",
         "upsert_runtime_error"
       ],
       "tabelas": [
@@ -1110,7 +1076,7 @@
         "papel_efetivo": "operator",
         "badge": "incidents"
       },
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useCreateIncident",
@@ -1159,12 +1125,14 @@
       ],
       "rpcs": [
         "classificar_motorista_da_fila",
+        "registrar_eventos_navegacao",
         "upsert_runtime_error"
       ],
       "tabelas": [
         "driver_approval_queue",
         "driver_incidents",
-        "drivers"
+        "drivers",
+        "drivers_safe_view"
       ],
       "imports_quebrados": []
     },
@@ -1605,7 +1573,8 @@
       ],
       "rpcs": [],
       "tabelas": [
-        "lalamove_orders"
+        "lalamove_orders",
+        "orders_operator_view"
       ],
       "imports_quebrados": []
     },
@@ -1794,7 +1763,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 60,
+      "arquivos_lidos": 62,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1890,6 +1859,7 @@
       "rpcs": [
         "get_user_permissions",
         "listar_operadores_mensagem",
+        "registrar_eventos_navegacao",
         "upsert_runtime_error"
       ],
       "tabelas": [
@@ -1898,6 +1868,7 @@
         "lalamove_orders",
         "lalamove_stops",
         "notification_messages",
+        "orders_operator_view",
         "permissions",
         "role_permissions",
         "user_roles"
@@ -2887,7 +2858,8 @@
         "messaging_usage",
         "notification_messages",
         "notification_optouts",
-        "notification_routes"
+        "notification_routes",
+        "orders_operator_view"
       ],
       "imports_quebrados": []
     },
@@ -3087,7 +3059,6 @@
         "upsert_runtime_error"
       ],
       "tabelas": [
-        "bitrix24_sync",
         "cache_status",
         "drivers",
         "lalamove_orders",
@@ -3134,7 +3105,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useContractV1SunsetReadiness",
@@ -3153,17 +3124,61 @@
           "arquivo": "src/hooks/useQueryTelemetry.ts"
         },
         {
+          "nome": "useNavegacaoExperimentos",
+          "arquivo": "src/hooks/useNavegacaoExperimentos.ts"
+        },
+        {
+          "nome": "useNavegacaoHeatmapCliques",
+          "arquivo": "src/hooks/useNavegacaoHeatmapCliques.ts"
+        },
+        {
+          "nome": "useNavegacaoProfundidadeLargura",
+          "arquivo": "src/hooks/useNavegacaoProfundidadeLargura.ts"
+        },
+        {
+          "nome": "useNavegacaoRegressoes",
+          "arquivo": "src/hooks/useNavegacaoRegressoes.ts"
+        },
+        {
+          "nome": "useNavegacaoRotasSemVisita",
+          "arquivo": "src/hooks/useNavegacaoRotasSemVisita.ts"
+        },
+        {
+          "nome": "useNavegacaoTarefas",
+          "arquivo": "src/hooks/useNavegacaoTarefas.ts"
+        },
+        {
+          "nome": "useNavegacaoVisaoGeral",
+          "arquivo": "src/hooks/useNavegacaoVisaoGeral.ts"
+        },
+        {
+          "nome": "useNavegacaoWizardFunil",
+          "arquivo": "src/hooks/useNavegacaoWizardFunil.ts"
+        },
+        {
           "nome": "useQueryTelemetry",
           "arquivo": "src/hooks/useQueryTelemetry.ts"
+        },
+        {
+          "nome": "useSearchParamsState",
+          "arquivo": "src/hooks/useSearchParamsState.ts"
         }
       ],
       "buckets": [],
       "edges": [],
       "rpcs": [
         "get_contract_v1_sunset_readiness",
+        "navegacao_experimentos",
+        "navegacao_heatmap_cliques",
+        "navegacao_profundidade_largura",
+        "navegacao_rotas_sem_visita",
+        "navegacao_tarefas_resumo",
+        "navegacao_visao_geral",
+        "navegacao_wizard_funil",
         "upsert_runtime_error"
       ],
       "tabelas": [
+        "alerts",
         "contract_version_usage",
         "contract_version_usage_monthly",
         "query_telemetry"
@@ -3462,12 +3477,6 @@
       "arquivo": "src/hooks/useCacheViews.ts",
       "rotas": [
         "/cache-monitoring"
-      ]
-    },
-    "useBitrix24": {
-      "arquivo": "src/hooks/useBitrix24.ts",
-      "rotas": [
-        "/bitrix24"
       ]
     },
     "useBlockDriver": {
@@ -4170,6 +4179,54 @@
         "/settings/messaging"
       ]
     },
+    "useNavegacaoExperimentos": {
+      "arquivo": "src/hooks/useNavegacaoExperimentos.ts",
+      "rotas": [
+        "/telemetria"
+      ]
+    },
+    "useNavegacaoHeatmapCliques": {
+      "arquivo": "src/hooks/useNavegacaoHeatmapCliques.ts",
+      "rotas": [
+        "/telemetria"
+      ]
+    },
+    "useNavegacaoProfundidadeLargura": {
+      "arquivo": "src/hooks/useNavegacaoProfundidadeLargura.ts",
+      "rotas": [
+        "/telemetria"
+      ]
+    },
+    "useNavegacaoRegressoes": {
+      "arquivo": "src/hooks/useNavegacaoRegressoes.ts",
+      "rotas": [
+        "/telemetria"
+      ]
+    },
+    "useNavegacaoRotasSemVisita": {
+      "arquivo": "src/hooks/useNavegacaoRotasSemVisita.ts",
+      "rotas": [
+        "/telemetria"
+      ]
+    },
+    "useNavegacaoTarefas": {
+      "arquivo": "src/hooks/useNavegacaoTarefas.ts",
+      "rotas": [
+        "/telemetria"
+      ]
+    },
+    "useNavegacaoVisaoGeral": {
+      "arquivo": "src/hooks/useNavegacaoVisaoGeral.ts",
+      "rotas": [
+        "/telemetria"
+      ]
+    },
+    "useNavegacaoWizardFunil": {
+      "arquivo": "src/hooks/useNavegacaoWizardFunil.ts",
+      "rotas": [
+        "/telemetria"
+      ]
+    },
     "useNewOrderController": {
       "arquivo": "src/components/orders/newOrder/useNewOrderController.ts",
       "rotas": [
@@ -4499,7 +4556,6 @@
         "/alerts",
         "/analytics",
         "/approvals",
-        "/bitrix24",
         "/contacts",
         "/drivers",
         "/map-tools",
@@ -4510,7 +4566,8 @@
         "/reports",
         "/reports/advanced",
         "/roles",
-        "/settings/messaging"
+        "/settings/messaging",
+        "/telemetria"
       ]
     },
     "useSecurityPushNotifications": {

@@ -24,8 +24,10 @@ import { trackContractUsage } from "../_shared/telemetry.ts";
 import { notifyDriver } from '../_shared/messaging/notify-driver.ts';
 import { normalizePhone, resolveGeoRecipient } from '../_shared/phone.ts';
 import { processMessageFallback } from './message-fallback.ts';
+import { concluirJob, falharJob } from './finalizacao.ts';
 import { isTrackingFresh, trackingAgeMinutes } from '../_shared/guardian-freshness.ts';
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { STATUS_CLOSED_ANY_SPELLING, STATUS_LIVE } from '../_shared/order-status-vocabulary.ts';
 
 // ============================================================================
 // TIPOS
@@ -34,11 +36,11 @@ import { contractSchemaResponse } from "../_shared/describe.ts";
 // Espelha o CHECK de job_queue.type (20261122130100_geo_foundation.sql:271).
 // Tipos sem caso no switch caem no default e queimam as 3 tentativas.
 type JobType =
-  | 'webhook' | 'notification' | 'evaluation' | 'bitrix_sync'
+  | 'webhook' | 'notification' | 'evaluation'
   | 'email' | 'whatsapp' | 'slack'
   | 'lalamove_sync' | 'pod_fetch'
   | 'geo_backfill' | 'route_plan' | 'eta_refresh'
-  | 'message_fallback' | 'bitrix_activity';
+  | 'message_fallback';
 
 interface JobPayload {
   jobId: string;
@@ -172,89 +174,6 @@ async function processEvaluation(supabase: any, payload: any): Promise<any> {
   return data;
 }
 
-/**
- * `bitrix_sync` — leva o pedido para o Bitrix24.
- *
- * Dois canais, nesta ordem:
- *  1. SPA 1690 (`bitrix24-spa-sync`) — o processo que a operacao realmente usa.
- *     Se a edge devolve `skipped` (integracao ainda sem webhook/OAuth), cai no
- *     canal 2 sem tratar como falha.
- *  2. Deals (`bitrix24-sync`) — instalacao antiga, mantida para nao regredir.
- *
- * Defeito corrigido aqui: o trigger da etapa 218 enfileira
- * `{order_id, deal_id, status}`, mas `bitrix24-sync` exige
- * `{action:'sync_order', orderId, dealId}`. Mandar o payload cru dava 422 em
- * TODA mudanca de status — o job era retentado 3x e o CRM nunca era atualizado.
- */
-async function processBitrixSync(supabase: any, payload: any): Promise<any> {
-  internalLogger('info', 'Processing Bitrix24 sync job', { payload });
-
-  const orderId = payload?.order_id ?? payload?.orderId ?? null;
-  const dealId = payload?.deal_id ?? payload?.dealId ?? null;
-  if (!orderId) throw new Error('payload sem order_id; nada a sincronizar no Bitrix24');
-
-  let spaResposta: any = null;
-  let spaFalha: string | null = null;
-  try {
-    spaResposta = await invokeEdge(supabase, 'bitrix24-spa-sync', {
-      action: 'sync_order',
-      orderId: String(orderId),
-      ...(payload?.status ? { status: String(payload.status) } : {}),
-    });
-  } catch (erro) {
-    spaFalha = erro instanceof Error ? erro.message : String(erro);
-  }
-
-  if (spaResposta && spaResposta.skipped !== true && spaResposta.success === true) {
-    return { canal: 'spa', ...spaResposta };
-  }
-
-  if (spaFalha) {
-    internalLogger('warn', 'SPA 1690 falhou; seguindo no fluxo de deals', { orderId, erro: spaFalha });
-  }
-
-  if (!dealId) {
-    // Sem `deal_id` nao ha deal para atualizar: devolver sucesso esconderia o
-    // pedido sem CRM. Erro faz o dispatcher retentar com backoff e alertar.
-    throw new Error(
-      `Bitrix24 nao sincronizou o pedido ${orderId}: ${spaFalha ?? spaResposta?.error ?? 'SPA sem spa_id e pedido sem deal_id'}`,
-    );
-  }
-
-  const deals = await invokeEdge(supabase, 'bitrix24-sync', {
-    action: 'sync_order',
-    orderId: String(orderId),
-    dealId,
-  });
-  return { canal: 'deals', ...(deals ?? {}) };
-}
-
-/**
- * `bitrix_activity` — etapa 118: mensagem do ledger para a timeline do card.
- *
- * O trigger de `notification_messages` enfileira com `{orderId, messageId}`. A
- * edge `bitrix24-spa-sync` (action `activity`) resolve o card, deduplica por
- * `bitrix24_activities.notification_message_id` e escreve o comentario.
- *
- * Devolver `skipped` como sucesso, e nao erro, e deliberado: pedido ainda sem
- * `spa_id` nao tem card e vai ganhar um no proximo `sync_order` — retentar aqui
- * nao cria card nenhum, so enche a fila.
- */
-async function processBitrixActivity(supabase: any, payload: any): Promise<any> {
-  internalLogger('info', 'Processing bitrix_activity job', { payload });
-
-  const orderId = payload?.orderId ?? payload?.order_id ?? null;
-  const messageId = payload?.messageId ?? payload?.message_id ?? null;
-  if (!orderId || !messageId) {
-    throw new Error('payload sem orderId/messageId; nada a registrar no Bitrix24');
-  }
-
-  return await invokeEdge(supabase, 'bitrix24-spa-sync', {
-    action: 'activity',
-    orderId: String(orderId),
-    messageId: String(messageId),
-  });
-}
 
 
 /** Valores de `public.alert_type` (enum do banco). Canais nao sao tipos de alerta. */
@@ -267,6 +186,8 @@ export const ALERT_TYPES: ReadonlySet<string> = new Set([
   // job de canal termina em `payload.type ausente ou invalido` e o aviso nunca sai —
   // a tela liga o canal em `alert_configurations` e a entrega falha em silencio.
   'OPERATOR_ATTENTION', 'DRIVER_OPT_OUT',
+  // Etapa 181 (UX-181, migration 20261219120010): alerta semanal de regressão de navegação.
+  'NAVIGATION_REGRESSION',
   'MESSAGING_BUDGET_WARNING', 'MESSAGING_BUDGET_EXCEEDED', 'MESSAGING_FAILURE_RATE',
   'MESSAGING_CALLBACK_STUCK', 'MESSAGING_CHANNEL_DOWN',
 ]);
@@ -543,12 +464,12 @@ async function processGeoBackfill(supabase: any, payload: any): Promise<any> {
  */
 export async function processGeoBackfillOrders(supabase: any, payload: any): Promise<any> {
   const limit = Math.min(Math.max(Number(payload.limit) || 100, 1), 500);
-  const activeStatuses = ['ASSIGNING_DRIVER', 'ON_GOING', 'PICKED_UP', 'COMPLETED'];
+  const activeStatuses: readonly string[] = STATUS_LIVE;
 
   // Pedido entra no backfill quando falta o ponto de coleta OU o de entrega.
   const { data: orders, error } = await supabase
     .from('lalamove_orders')
-    .select('id, pickup_address, delivery_address, pickup_latitude, delivery_latitude, lalamove_status, created_at')
+    .select('id, pickup_address, delivery_address, pickup_latitude, delivery_latitude, status, created_at')
     .or('pickup_latitude.is.null,delivery_latitude.is.null')
     .order('created_at', { ascending: false })
     .limit(limit);
@@ -558,8 +479,8 @@ export async function processGeoBackfillOrders(supabase: any, payload: any): Pro
   const rows = (orders ?? []) as Array<Record<string, any>>;
   // Ativos primeiro (sort estável), o resto na ordem em que veio.
   rows.sort((a, b) => {
-    const ai = activeStatuses.includes(String(a.lalamove_status ?? '')) ? 0 : 1;
-    const bi = activeStatuses.includes(String(b.lalamove_status ?? '')) ? 0 : 1;
+    const ai = activeStatuses.includes(String(a.status ?? '')) ? 0 : 1;
+    const bi = activeStatuses.includes(String(b.status ?? '')) ? 0 : 1;
     return ai - bi;
   });
 
@@ -896,7 +817,7 @@ export async function maybeEmitEtaDelay(
 
   // Alerta so faz sentido para pedido vivo: encerrado/cancelado nao atrasa.
   const status = String(order.status ?? '').toUpperCase();
-  if (['COMPLETED', 'CANCELLED', 'CANCELED', 'REJECTED', 'EXPIRED', 'DELIVERED'].includes(status)) return false;
+  if ((STATUS_CLOSED_ANY_SPELLING as readonly string[]).includes(status)) return false;
 
   // Etapa 092: a tolerancia de atraso tem UMA fonte, `geo_defaults.late_tolerance_min`
   // (DEFAULT 15, `20261122131000:32`), que e a mesma que o trigger
@@ -1335,14 +1256,6 @@ async function processJob(jobPayload: JobPayload): Promise<JobResult> {
         result = await processEvaluation(supabase, jobPayload.payload);
         break;
         
-      case 'bitrix_sync':
-        result = await processBitrixSync(supabase, jobPayload.payload);
-        break;
-
-      case 'bitrix_activity':
-        result = await processBitrixActivity(supabase, jobPayload.payload);
-        break;
-        
       case 'email':
         result = await processChannelNotification(supabase, 'email', jobPayload.payload);
         break;
@@ -1395,10 +1308,7 @@ async function processJob(jobPayload: JobPayload): Promise<JobResult> {
     });
     
     // Marcar job como completo
-    await supabase.rpc('mark_job_completed', {
-      p_job_id: jobPayload.jobId,
-      p_result: result
-    });
+    await concluirJob(supabase, jobPayload.jobId, result);
     
     return {
       success: true,
@@ -1420,11 +1330,7 @@ async function processJob(jobPayload: JobPayload): Promise<JobResult> {
     });
     
     // Marcar job como falhado (com retry automático)
-    await supabase.rpc('mark_job_failed', {
-      p_job_id: jobPayload.jobId,
-      p_error_message: errorMessage,
-      p_error_stack: errorStack
-    });
+    await falharJob(supabase, jobPayload.jobId, errorMessage, errorStack);
     
     // Item 771: mensagem e pilha cruas ficam no log interno, nao no corpo da
     // resposta - a edge e chamada por quem esta logado, e `error.message` de
@@ -1490,10 +1396,7 @@ Deno.serve(async (req: Request) => {
       if (typeof rejectedJobId === 'string' && rejectedJobId) {
         // best-effort: o 422 é devolvido mesmo se a marcação falhar.
         try {
-          await createSupabaseClient().rpc('mark_job_failed', {
-            p_job_id: rejectedJobId,
-            p_error_message: 'Envelope do job rejeitado pelo contrato (422)',
-          });
+          await falharJob(createSupabaseClient(), rejectedJobId, 'Envelope do job rejeitado pelo contrato (422)');
         } catch (markError) {
           internalLogger('warn', 'Falha ao marcar job rejeitado como FAILED', {
             jobId: rejectedJobId,

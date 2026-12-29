@@ -6,19 +6,22 @@
 // front passava `undefined` nos dois parâmetros, então o freio de 20 tentativas
 // por IP e a detecção de "mesmo IP, muitos e-mails" nunca disparavam (etapa 123).
 //
-// A regra é: IP só vem do header `x-forwarded-for`, que é escrito pelo proxy do
-// Supabase. Valor vindo do corpo é IGNORADO de propósito — quem escolhe o IP
-// escolhe qual IP será bloqueado, e isso não pode ficar na mão do atacante.
+// A regra é: IP só vem dos headers da borda (ver `request.ts`). Valor vindo do
+// corpo é IGNORADO de propósito — quem escolhe o IP escolhe qual IP será
+// bloqueado, e isso não pode ficar na mão do atacante.
 //
-// É pública por natureza (`verify_jwt = false`): é chamada enquanto o usuário
-// ainda tenta entrar. O que ela devolve não expõe nada (bloqueado? quantos
-// segundos?), e todo o resto quem decide são as RPCs com SECURITY DEFINER.
+// `verify_jwt = false` porque `check` e `record` acontecem antes de haver sessão:
+// `record` tem freio por IP. `clear` exige o token do próprio e-mail, conferido
+// aqui pelo Auth.
 // ============================================================================
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { clientIp, clientUserAgent } from "./request.ts";
+import { criarLimitador } from "../web-vitals/payload.ts";
 import {
+  buildErrorBody,
   DEFAULT_VERSION,
+  ERROR_CODES,
   errorResponse,
   jsonResponse,
   parseJsonBody,
@@ -32,7 +35,8 @@ import { contractSchemaResponse } from "../_shared/describe.ts";
 
 export type LoginGuardAction = "check" | "record" | "clear";
 
-
+// Em memória, por instância; entre instâncias vale o bloqueio por IP do banco.
+const aceitarRegistro = criarLimitador(20, 10 * 60_000);
 
 const NO_LOCK = { is_locked: false, remaining_seconds: 0, attempt_count: 0 };
 
@@ -52,9 +56,17 @@ Deno.serve(async (req: Request): Promise<Response> => {
   const json = (body: unknown, status = 200, version: ContractVersion = DEFAULT_VERSION): Response =>
     jsonResponse(body, status, CORS, version);
 
+  // Falha sempre no envelope unico do contrato, igual ao 422 da validacao.
+  const erro = (
+    code: typeof ERROR_CODES[keyof typeof ERROR_CODES],
+    message: string,
+    status: number,
+    version: ContractVersion = DEFAULT_VERSION,
+  ): Response => jsonResponse(buildErrorBody(code, message, [], version), status, CORS, version);
+
   const version = resolveContractVersion(req);
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsFor(req) });
-  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, version);
+  if (req.method !== "POST") return erro(ERROR_CODES.INVALID_REQUEST, "method_not_allowed", 405, version);
 
   // Etapa 44: o schema saiu daqui para o registro central (etapa 123 já o
   // tinha adicionado em `_shared/schemas.ts`, mas a edge seguia com a cópia
@@ -80,10 +92,16 @@ Deno.serve(async (req: Request): Promise<Response> => {
   );
 
   if (action === "clear") {
+    const token = req.headers.get("Authorization")?.match(/^Bearer\s+(\S+)$/i)?.[1];
+    const user = token ? (await supabase.auth.getUser(token)).data.user : null;
+    if (!user) return erro(ERROR_CODES.UNAUTHORIZED, "auth_required", 401, version);
+    if (user.email?.toLowerCase() !== email) {
+      return erro(ERROR_CODES.FORBIDDEN, "email_mismatch", 403, version);
+    }
     const { error } = await supabase.rpc("clear_login_attempts", { p_email: email });
     if (error) {
       console.error(`[login_guard] clear falhou: ${error.code ?? ""} ${error.message}`);
-      return json({ error: "rpc_failed" }, 500, version);
+      return erro(ERROR_CODES.INTERNAL_ERROR, "rpc_failed", 500, version);
     }
     return json(NO_LOCK, 200, version);
   }
@@ -100,6 +118,28 @@ Deno.serve(async (req: Request): Promise<Response> => {
       return json({ ...NO_LOCK, degraded: true }, 200, version);
     }
     return json(data?.[0] ?? NO_LOCK, 200, version);
+  }
+
+  if (ip && !aceitarRegistro(ip)) {
+    return erro(ERROR_CODES.RATE_LIMITED, "too_many_attempts", 429, version);
+  }
+
+  // O bloqueio por IP só é avaliado no `check`; sem isto, quem chama só o `record` passa por ele.
+  const { data: atual } = await supabase.rpc("check_login_lockout_v2", {
+    p_email: email,
+    p_ip_address: ip,
+  });
+  if (atual?.[0]?.is_ip_blocked) {
+    return json(
+      {
+        is_locked: true,
+        lockout_seconds: atual[0].remaining_seconds,
+        attempt_count: atual[0].attempt_count,
+        is_suspicious: true,
+      },
+      200,
+      version,
+    );
   }
 
   const { data, error } = await supabase.rpc("record_failed_login_v2", {

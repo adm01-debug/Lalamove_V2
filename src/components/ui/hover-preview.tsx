@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { MOTION_FAST } from "@/lib/motion";
@@ -40,6 +40,33 @@ export function HoverPreview({
     setIsOpen(false);
   };
 
+  /**
+   * WCAG 2.1.1 e 1.4.13: so havia onMouseEnter/onMouseLeave, entao quem navega
+   * por teclado nunca via a previa do pedido. O gatilho tem um <Link> focavel e
+   * onFocus/onBlur do React sao focusin/focusout, que borbulham — por isso
+   * funcionam aqui no container. Sem atraso: focar e ato deliberado, nao
+   * passagem do ponteiro.
+   */
+  const handleFocus = () => {
+    if (timeoutId) {
+      clearTimeout(timeoutId);
+      setTimeoutId(null);
+    }
+    setIsOpen(true);
+  };
+
+  // 1.4.13 "Dismissible": da para fechar a previa sem tirar o foco do gatilho.
+  // O listener fica em document (e nao num onKeyDown no container) para nao
+  // transformar a <div> em elemento interativo.
+  useEffect(() => {
+    if (!isOpen) return;
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    document.addEventListener("keydown", aoTeclar);
+    return () => document.removeEventListener("keydown", aoTeclar);
+  }, [isOpen]);
+
   const getPositionClasses = () => {
     const positions = {
       top: "bottom-full mb-2",
@@ -72,6 +99,8 @@ export function HoverPreview({
       className={cn("relative inline-block", className)}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onFocus={handleFocus}
+      onBlur={handleMouseLeave}
     >
       {trigger}
       

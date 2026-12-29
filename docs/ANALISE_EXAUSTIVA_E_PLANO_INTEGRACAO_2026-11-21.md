@@ -330,7 +330,7 @@ Sete fases, em ordem de dependência. Cada item é uma branch/PR (`claude/<tipo>
 
 | # | Entrega | Critério |
 | --- | --- | --- |
-| 2.1 | Trocar `SPECIAL_REQUESTS_BY_SERVICE` pelo catálogo BR (importar de um módulo compartilhado `supabase/functions/_shared/lalamoveCatalog.ts` gerado de `src/lib/lalamoveCatalog.ts`) | SR válido nunca é descartado; SR inválido vira 400 com mensagem |
+| 2.1 | Trocar `SPECIAL_REQUESTS_BY_SERVICE` pelo catálogo BR (importar de um módulo compartilhado gerado do catálogo do front, ex.: `_shared/lalamove/catalog.ts`) | SR válido nunca é descartado; SR inválido vira 400 com mensagem |
 | 2.2 | `quotation`: persistir `QUOTED` em `lalamove_orders` com `quotation_id`, `quotation_expires_at`, `service_type`, preço, distância, `lalamove_stops` com `stop_id` | linha criada; TTL visível |
 | 2.3 | `order`: revalidar cotação (`GET /v3/quotations/{id}` se > 4 min, recotar se expirada), gravar `status ASSIGNING_DRIVER`, `lalamove_status`, `share_link`, `metadata.spa_id`; **verificar erro do INSERT** e, se falhar, registrar em `alerts` CRITICAL com o `orderId` | pedido sandbox criado → linha com `lalamove_id` em < 2 s; falha de banco gera alerta |
 | 2.4 | `cancel`: aplicar regra oficial (ASSIGNING\_DRIVER ou ≤ 5 min de ON\_GOING), mapear 409 `ERR_CANCELLATION_FORBIDDEN`, gravar `CANCELLED` | cancelamento sandbox reflete em 1 chamada |

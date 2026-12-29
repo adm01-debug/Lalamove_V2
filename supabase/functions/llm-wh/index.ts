@@ -11,13 +11,13 @@ import { corsFor } from "../_shared/cors.ts";
 import { TIMEOUT_MEDIO_MS } from "../_shared/httpTimeout.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
+import { cabecalhosDeRepasse } from "./forward.ts";
 
 // This is a lightweight proxy that forwards Lalamove webhook calls
 // to the main lalamove-webhook edge function.
 // It exists because the Lalamove API URL validator rejects long Supabase URLs.
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL');
-const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
 
 serve(async (req) => {
   const contractRes = contractSchemaResponse(req, "llm-wh");
@@ -26,8 +26,8 @@ serve(async (req) => {
     return new Response(null, { headers: corsFor(req) });
   }
   try {
-    if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
-      console.error('[Webhook Proxy] Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY');
+    if (!SUPABASE_URL) {
+      console.error('[Webhook Proxy] Missing SUPABASE_URL');
       return jsonResponse({ error: 'Server configuration error' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
     }
 
@@ -47,28 +47,7 @@ serve(async (req) => {
     );
     if (!contract.ok) return errorResponse(contract, corsFor(req));
     
-    // Forward all relevant headers
-    const forwardHeaders: Record<string, string> = {
-      'Content-Type': req.headers.get('content-type') || 'application/json',
-      'Authorization': `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
-    };
-
-    // Forward Lalamove signature header
-    const sig = req.headers.get('x-lalamove-signature');
-    if (sig) {
-      forwardHeaders['x-lalamove-signature'] = sig;
-    }
-
-    // Forward client IP
-    const clientIp = req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || '';
-    if (clientIp) {
-      forwardHeaders['x-forwarded-for'] = clientIp;
-    }
-
-    // Etapa 048: a assinatura v3 inclui o caminho da URL registrada na Lalamove.
-    // Se a URL cadastrada for este proxy, a assinatura foi calculada com
-    // /functions/v1/llm-wh, que o lalamove-webhook nao tem como adivinhar.
-    forwardHeaders['x-original-path'] = new URL(req.url).pathname;
+    const forwardHeaders = cabecalhosDeRepasse(req.headers);
 
     console.log(`[Webhook Proxy] Forwarding ${req.method} to lalamove-webhook`);
 

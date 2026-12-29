@@ -118,6 +118,10 @@ export function useNewOrderForm() {
         senderPhone: maskedPhone,
         ...(contact.address ? { pickupAddress: contact.address } : {}),
       }));
+      // O endereco do contato nao traz coordenada: manter a do autocomplete
+      // anterior faria a cotacao e o pedido saírem no ponto do endereco antigo.
+      // Mesma invariante das outras trocas de texto (SenderSection/CepQuickFill).
+      if (contact.address) setPickupGeo(null);
     } else {
       setForm(prev => ({
         ...prev,
@@ -125,6 +129,7 @@ export function useNewOrderForm() {
         recipientPhone: maskedPhone,
         ...(contact.address ? { deliveryAddress: contact.address } : {}),
       }));
+      if (contact.address) setDeliveryGeo(null);
     }
     setServerFieldError(null);
   };

@@ -1,1271 +1,958 @@
-[
-  {
-    "id": "llm-f00",
-    "name": "⚙️ LLM-BOOTSTRAP — Deploy Lalamove",
-    "active": false,
-    "nodes": [
-      {
-        "id": "bs",
-        "name": "📋",
-        "type": "n8n-nodes-base.stickyNote",
-        "typeVersion": 1,
-        "position": [
-          -220,
-          -200
-        ],
-        "parameters": {
-          "width": 720,
-          "height": 180,
-          "content": "## ⚙️ Bootstrap — Deploy Lalamove Flows\n\n**Pré-requisitos:**\n1. `Settings → Variables → N8N_API_KEY` = sua API key\n2. `Settings → Variables → B24_TOKEN` = token webhook Bitrix24\n\n**Execute uma vez:** ▶️ Manual → cria F01, F02, F03, F04 automaticamente\n\n> F04 v2: captura POP (coleta) + POD (entrega) + timeline comment no Bitrix24"
-        }
-      },
-      {
-        "id": "mt",
-        "name": "▶️ Manual",
-        "type": "n8n-nodes-base.manualTrigger",
-        "typeVersion": 1,
-        "position": [
-          260,
-          320
-        ],
-        "parameters": {}
-      },
-      {
-        "id": "bk",
-        "name": "🚀 Bootstrap",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          480,
-          320
-        ],
-        "parameters": {
-          "jsCode": "// Bootstrap: cria os 4 flows Lalamove via n8n REST API\nconst API_KEY  = $env.N8N_API_KEY;\nconst N8N_BASE = 'https://n8n.atomicabr.com.br';\nconst B24_TOKEN = $env.B24_TOKEN;\n\nif (!API_KEY)   throw new Error('Defina N8N_API_KEY em Settings > Variables');\nif (!B24_TOKEN) throw new Error('Defina B24_TOKEN em Settings > Variables');\n\nconst FLOWS = [{\"id\": \"llm-f01\", \"name\": \"🚚 LLM-F01 — Cotação Lalamove\", \"active\": true, \"nodes\": [{\"id\": \"s1\", \"name\": \"📋\", \"type\": \"n8n-nodes-base.stickyNote\", \"typeVersion\": 1, \"position\": [-220, -200], \"parameters\": {\"width\": 680, \"height\": 160, \"content\": \"## 🚚 F01 — Cotação Lalamove\\n**POST** `/webhook/lalamove-cotacao`\\n\\n**Envia:** spa_id + campos endereço → **Recebe:** quotationId + stopIds + preço\\n\\n> Configurar em n8n → Settings → Variables: `B24_TOKEN` e `SUPABASE_SERVICE_ROLE_KEY` (geocode via `geo-gateway`, etapa 42)\", \"color\": 4}}, {\"id\": \"wh\", \"name\": \"🎯 Webhook\", \"type\": \"n8n-nodes-base.webhook\", \"typeVersion\": 2, \"position\": [260, 320], \"parameters\": {\"httpMethod\": \"POST\", \"path\": \"lalamove-cotacao\", \"responseMode\": \"lastNode\", \"options\": {}}}, {\"id\": \"p1\", \"name\": \"📥 Parse\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [480, 320], \"parameters\": {\"jsCode\": \"const b = $input.first().json.body || $input.first().json;\\nconst spa_id = String(b.spa_id || b.id || '');\\nif (!spa_id) throw new Error('spa_id obrigatório');\\nreturn [{ json: {\\n  spa_id,\\n  end_coleta:  b['ufCrm276_1758913732']  || b.end_coleta  || '',\\n  end_entrega: b['ufCrm276_1758913724'] || b.end_entrega || '',\\n  tel_coleta:  b['ufCrm276_1758913712']  || b.tel_coleta  || '',\\n  tel_dest:    b['ufCrm276_1758913684']    || b.tel_dest    || '',\\n  nome_dest:   b['ufCrm276_1758913742']   || b.nome_dest   || '',\\n  referencia:  b['ufCrm276_1758913748']  || b.referencia  || '',\\n  veiculo:     (b['ufCrm276_1764346660'] || ['120767'])[0]   || '120767',\\n  category_id: b.categoryId         || 730,\\n} }];\"}}, {\"id\": \"g0\", \"name\": \"🌍 Geo Coleta\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [700, 240], \"parameters\": {\"method\": \"POST\", \"url\": \"=https://iecgydonctmabiijadsf.supabase.co/functions/v1/geo-gateway\", \"sendHeaders\": true, \"headerParameters\": {\"parameters\": [{\"name\": \"Authorization\", \"value\": \"=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}\"}, {\"name\": \"Content-Type\", \"value\": \"application/json\"}]}, \"sendBody\": true, \"specifyBody\": \"json\", \"jsonBody\": \"={{ JSON.stringify({ action: 'geocode', address: $json.end_coleta, country: 'BR', language: 'pt-BR', limit: 1, persist: true }) }}\", \"options\": {}}}, {\"id\": \"g1\", \"name\": \"🌍 Geo Entrega\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [700, 400], \"parameters\": {\"method\": \"POST\", \"url\": \"=https://iecgydonctmabiijadsf.supabase.co/functions/v1/geo-gateway\", \"sendHeaders\": true, \"headerParameters\": {\"parameters\": [{\"name\": \"Authorization\", \"value\": \"=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}\"}, {\"name\": \"Content-Type\", \"value\": \"application/json\"}]}, \"sendBody\": true, \"specifyBody\": \"json\", \"jsonBody\": \"={{ JSON.stringify({ action: 'geocode', address: $json.end_entrega, country: 'BR', language: 'pt-BR', limit: 1, persist: true }) }}\", \"options\": {}}}, {\"id\": \"bp\", \"name\": \"📐 Build Payload\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [940, 320], \"parameters\": {\"jsCode\": \"// Etapa 42: geocode vem do geo-gateway (action \\\"geocode\\\"); coordenada em `location`.\\nconst r0 = $('🌍 Geo Coleta').first().json;\\nconst r1 = $('🌍 Geo Entrega').first().json;\\nconst g0 = r0?.[0]?.location;   // antes: r0.results[0].geometry.location\\nconst g1 = r1?.[0]?.location;\\nif (!g0) throw new Error('Geocode coleta falhou: ' + JSON.stringify(r0).slice(0,200));\\nif (!g1) throw new Error('Geocode entrega falhou: ' + JSON.stringify(r1).slice(0,200));\\nconst p = $('📥 Parse').first().json;\\n// Mapeamento vehicle_id → serviceType\\nconst SVC = {'120767':'MOTORCYCLE','121120':'MPV','666':'VAN','120768':'TRUCK550'};\\nconst payload = {\\n  serviceType: SVC[p.veiculo] || 'MOTORCYCLE',\\n  language: 'pt_BR',\\n  stops: [\\n    { coordinates:{lat:String(g0.lat),lng:String(g0.lng)}, address:p.end_coleta,\\n      phone:{displayNumber:p.tel_coleta,countryCode:'+55'} },\\n    { coordinates:{lat:String(g1.lat),lng:String(g1.lng)}, address:p.end_entrega,\\n      phone:{displayNumber:p.tel_dest,countryCode:'+55'},\\n      ...(p.nome_dest ? {poc:p.nome_dest} : {}) }\\n  ],\\n  requesterContact:{name:'Promo Brindes',phone:{displayNumber:'1146375517',countryCode:'+55'}},\\n  specialRequests:[], isRouteOptimized:false\\n};\\nreturn [{ json:{\\n  spa_id:p.spa_id, category_id:p.category_id,\\n  http_method:'POST', http_path:'/v3/quotations',\\n  http_body:JSON.stringify(payload)\\n}}];\"}}, {\"id\": \"hm\", \"name\": \"🔐 HMAC\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [1160, 320], \"parameters\": {\"jsCode\": \"const crypto = require('crypto');\\nconst ts  = Date.now().toString();\\nconst method  = $json.http_method || 'POST';\\nconst path    = $json.http_path;\\nconst bodyStr = $json.http_body || '';\\nconst raw = ts + '\\\\r\\\\n' + method + '\\\\r\\\\n' + path + '\\\\r\\\\n\\\\r\\\\n' + bodyStr;\\nconst sig = crypto.createHmac('sha256', '{{ $env.LALAMOVE_HMAC_SECRET }}').update(raw).digest('hex');\\nreturn [{ json: { ...$json,\\n  _auth: 'hmac {{ $env.LALAMOVE_API_KEY }}:' + ts + ':' + sig,\\n  _ts: ts\\n}}];\"}}, {\"id\": \"rq\", \"name\": \"🚀 POST Quotation\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [1380, 320], \"parameters\": {\"method\": \"POST\", \"url\": \"https://rest.lalamove.com/v3/quotations\", \"sendHeaders\": true, \"headerParameters\": {\"parameters\": [{\"name\": \"Authorization\", \"value\": \"={{ $json._auth }}\"}, {\"name\": \"Market\", \"value\": \"BR\"}, {\"name\": \"Content-Type\", \"value\": \"application/json\"}]}, \"sendBody\": true, \"specifyBody\": \"json\", \"jsonBody\": \"={{ $json.http_body }}\", \"options\": {}}}, {\"id\": \"pq\", \"name\": \"📊 Parse Quote\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [1600, 320], \"parameters\": {\"jsCode\": \"const q = $('🚀 POST Quotation').first().json;\\nconst d = $('📐 Build Payload').first().json;\\nif (!q.quotationId) throw new Error('Sem quotationId: ' + JSON.stringify(q).slice(0,200));\\nconst stops = q.stops || [];\\nconst total  = parseInt(q.priceBreakdown?.total || '0');\\nconst taxas  = parseInt(q.priceBreakdown?.specialRequests || '0');\\nconst dist   = q.distance?.value ? ((q.distance.value/1000).toFixed(1)+' km') : '';\\nconst tempo  = q.duration?.value ? (Math.round(q.duration.value/60)+' mins') : '';\\nreturn [{ json:{\\n  spa_id: d.spa_id, category_id: d.category_id,\\n  quotation_id: q.quotationId,\\n  stop_coleta:  stops[0]?.stopId || '',\\n  stop_entrega: stops[1]?.stopId || '',\\n  b24_fields: {\\n    'ufCrm276_1758655595': q.quotationId,\\n    'ufCrm276_1758654848':  stops[0]?.stopId || '',\\n    'ufCrm276_1758654830': stops[1]?.stopId || '',\\n    'ufCrm276_1758654032':  (total/100).toFixed(2)+'|BRL',\\n    'ufCrm276_1759402004059':    (taxas/100).toFixed(2)+'|BRL',\\n    'ufCrm276_1759098131243':    dist,\\n    'ufCrm276_1759098064876':    tempo,\\n  }\\n} }];\"}}, {\"id\": \"bu\", \"name\": \"🔗 Build B24\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [1820, 320], \"parameters\": {\"jsCode\": \"const d = $input.first().json;\\nconst token = $env.B24_TOKEN;\\nconst url = 'https://promobrindes.bitrix24.com.br/rest/1/'+token+'/crm.item.update';\\nconst body = {entityTypeId:1690,id:parseInt(d.spa_id),fields:d.b24_fields};\\nreturn [{ json:{ _url:url, _body:JSON.stringify(body) } }];\"}}, {\"id\": \"b4\", \"name\": \"💾 Bitrix24 Update\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [2040, 320], \"parameters\": {\"method\": \"POST\", \"url\": \"={{ $json._url }}\", \"sendBody\": true, \"specifyBody\": \"json\", \"jsonBody\": \"={{ $json._body }}\", \"options\": {}}}, {\"id\": \"ok\", \"name\": \"✅ Respond\", \"type\": \"n8n-nodes-base.respondToWebhook\", \"typeVersion\": 1.1, \"position\": [2260, 320], \"parameters\": {\"respondWith\": \"json\", \"responseBody\": \"={\\\"ok\\\":true,\\\"quotationId\\\":\\\"{{ $json.quotationId }}\\\"}\", \"options\": {\"responseCode\": 200}}}], \"connections\": {\"🎯 Webhook\": {\"main\": [[{\"node\": \"📥 Parse\", \"type\": \"main\", \"index\": 0}]]}, \"📥 Parse\": {\"main\": [[{\"node\": \"🌍 Geo Coleta\", \"type\": \"main\", \"index\": 0}, {\"node\": \"🌍 Geo Entrega\", \"type\": \"main\", \"index\": 0}]]}, \"🌍 Geo Coleta\": {\"main\": [[{\"node\": \"📐 Build Payload\", \"type\": \"main\", \"index\": 0}]]}, \"🌍 Geo Entrega\": {\"main\": [[{\"node\": \"📐 Build Payload\", \"type\": \"main\", \"index\": 0}]]}, \"📐 Build Payload\": {\"main\": [[{\"node\": \"🔐 HMAC\", \"type\": \"main\", \"index\": 0}]]}, \"🔐 HMAC\": {\"main\": [[{\"node\": \"🚀 POST Quotation\", \"type\": \"main\", \"index\": 0}]]}, \"🚀 POST Quotation\": {\"main\": [[{\"node\": \"📊 Parse Quote\", \"type\": \"main\", \"index\": 0}]]}, \"📊 Parse Quote\": {\"main\": [[{\"node\": \"🔗 Build B24\", \"type\": \"main\", \"index\": 0}]]}, \"🔗 Build B24\": {\"main\": [[{\"node\": \"💾 Bitrix24 Update\", \"type\": \"main\", \"index\": 0}]]}, \"💾 Bitrix24 Update\": {\"main\": [[{\"node\": \"✅ Respond\", \"type\": \"main\", \"index\": 0}]]}}, \"settings\": {\"executionOrder\": \"v1\", \"callerPolicy\": \"workflowsFromSameOwner\", \"availableInMCP\": true}, \"meta\": {}}, {\"id\": \"llm-f02\", \"name\": \"📦 LLM-F02 — Pedido Lalamove\", \"active\": true, \"nodes\": [{\"id\": \"s2\", \"name\": \"📋\", \"type\": \"n8n-nodes-base.stickyNote\", \"typeVersion\": 1, \"position\": [-220, -200], \"parameters\": {\"width\": 700, \"height\": 160, \"content\": \"## 📦 F02 — Pedido Lalamove\\n**POST** `/webhook/lalamove-pedido`  \\nPré-req: F01 executado (quotationId + stopIds no SPA)\\n\\n**Envia:** spa_id → **Recebe:** orderId gravado → stage IN_PROCESS\", \"color\": 5}}, {\"id\": \"wh\", \"name\": \"🎯 Webhook\", \"type\": \"n8n-nodes-base.webhook\", \"typeVersion\": 2, \"position\": [260, 320], \"parameters\": {\"httpMethod\": \"POST\", \"path\": \"lalamove-pedido\", \"responseMode\": \"lastNode\", \"options\": {}}}, {\"id\": \"gs\", \"name\": \"🔗 Get SPA\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [480, 320], \"parameters\": {\"jsCode\": \"const spa_id = String($input.first().json.body?.spa_id || $input.first().json.spa_id || '');\\nif (!spa_id) throw new Error('spa_id obrigatório');\\nconst token = $env.B24_TOKEN;\\nreturn [{ json:{\\n  spa_id,\\n  _url: 'https://promobrindes.bitrix24.com.br/rest/1/'+token+'/crm.item.get?entityTypeId=1690&id='+spa_id\\n} }];\"}}, {\"id\": \"gr\", \"name\": \"📋 GET SPA\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [700, 320], \"parameters\": {\"method\": \"GET\", \"url\": \"={{ $json._url }}\", \"options\": {}}}, {\"id\": \"bo\", \"name\": \"📐 Build Order\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [920, 320], \"parameters\": {\"jsCode\": \"const item = $('📋 GET SPA').first().json?.result?.item || {};\\nconst d    = $('🔗 Get SPA').first().json;\\nconst qid  = item['ufCrm276_1758655595'];\\nconst sc   = item['ufCrm276_1758654848'];\\nconst se   = item['ufCrm276_1758654830'];\\nif (!qid) throw new Error('Execute F01 primeiro — quotationId não encontrado no SPA '+d.spa_id);\\nif (!sc || !se) throw new Error('stopIds não encontrados no SPA '+d.spa_id);\\nconst nome_dest  = item['ufCrm276_1758913742']  || '';\\nconst tel_dest   = item['ufCrm276_1758913684']   || '';\\nconst referencia = item['ufCrm276_1758913748'] || '';\\nconst payload = {\\n  quotationId: qid,\\n  stops: [\\n    { stopId: sc },\\n    { stopId: se,\\n       recipient: { name: nome_dest, phone: { displayNumber: tel_dest, countryCode: '+55' } },\\n       remarks: referencia }\\n  ],\\n  isPODEnabled: true,\\n  driverNote: referencia || '',\\n};\\nreturn [{ json:{\\n  spa_id: d.spa_id,\\n  category_id: item.categoryId || 730,\\n  http_method: 'POST', http_path: '/v3/orders',\\n  http_body: JSON.stringify(payload)\\n} }];\"}}, {\"id\": \"hm\", \"name\": \"🔐 HMAC\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [1140, 320], \"parameters\": {\"jsCode\": \"const crypto = require('crypto');\\nconst ts  = Date.now().toString();\\nconst method  = $json.http_method || 'POST';\\nconst path    = $json.http_path;\\nconst bodyStr = $json.http_body || '';\\nconst raw = ts + '\\\\r\\\\n' + method + '\\\\r\\\\n' + path + '\\\\r\\\\n\\\\r\\\\n' + bodyStr;\\nconst sig = crypto.createHmac('sha256', '{{ $env.LALAMOVE_HMAC_SECRET }}').update(raw).digest('hex');\\nreturn [{ json: { ...$json,\\n  _auth: 'hmac {{ $env.LALAMOVE_API_KEY }}:' + ts + ':' + sig,\\n  _ts: ts\\n}}];\"}}, {\"id\": \"po\", \"name\": \"🚀 POST Order\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [1360, 320], \"parameters\": {\"method\": \"POST\", \"url\": \"https://rest.lalamove.com/v3/orders\", \"sendHeaders\": true, \"headerParameters\": {\"parameters\": [{\"name\": \"Authorization\", \"value\": \"={{ $json._auth }}\"}, {\"name\": \"Market\", \"value\": \"BR\"}, {\"name\": \"Content-Type\", \"value\": \"application/json\"}]}, \"sendBody\": true, \"specifyBody\": \"json\", \"jsonBody\": \"={{ $json.http_body }}\", \"options\": {}}}, {\"id\": \"po2\", \"name\": \"📊 Parse Order\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [1580, 320], \"parameters\": {\"jsCode\": \"const o = $('🚀 POST Order').first().json;\\nconst d = $('📐 Build Order').first().json;\\nif (!o.orderId) throw new Error('Sem orderId: '+JSON.stringify(o).slice(0,200));\\nreturn [{ json:{\\n  spa_id:      d.spa_id,\\n  category_id: d.category_id,\\n  orderId:     o.orderId,\\n  shareLink:   o.shareLink || '',\\n  status:      o.status || 'MATCHING',\\n  b24_fields: {\\n    'ufCrm276_1758817942': o.orderId,\\n    stageId: 'DT1690_'+d.category_id+':IN_PROCESS',\\n  },\\n} }];\"}}, {\"id\": \"bu\", \"name\": \"🔗 Build B24\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [1800, 320], \"parameters\": {\"jsCode\": \"const d = $input.first().json;\\nconst token = $env.B24_TOKEN;\\nconst url   = 'https://promobrindes.bitrix24.com.br/rest/1/'+token+'/crm.item.update';\\nconst body  = {entityTypeId:1690,id:parseInt(d.spa_id),fields:d.b24_fields};\\nreturn [{ json:{ _url:url, _body:JSON.stringify(body), orderId:d.orderId } }];\"}}, {\"id\": \"b4\", \"name\": \"💾 Bitrix24 Update\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [2020, 320], \"parameters\": {\"method\": \"POST\", \"url\": \"={{ $json._url }}\", \"sendBody\": true, \"specifyBody\": \"json\", \"jsonBody\": \"={{ $json._body }}\", \"options\": {}}}, {\"id\": \"ok\", \"name\": \"✅ Respond\", \"type\": \"n8n-nodes-base.respondToWebhook\", \"typeVersion\": 1.1, \"position\": [2240, 320], \"parameters\": {\"respondWith\": \"json\", \"responseBody\": \"={\\\"ok\\\":true,\\\"orderId\\\":\\\"{{ $json.orderId }}\\\"}\", \"options\": {\"responseCode\": 200}}}], \"connections\": {\"🎯 Webhook\": {\"main\": [[{\"node\": \"🔗 Get SPA\", \"type\": \"main\", \"index\": 0}]]}, \"🔗 Get SPA\": {\"main\": [[{\"node\": \"📋 GET SPA\", \"type\": \"main\", \"index\": 0}]]}, \"📋 GET SPA\": {\"main\": [[{\"node\": \"📐 Build Order\", \"type\": \"main\", \"index\": 0}]]}, \"📐 Build Order\": {\"main\": [[{\"node\": \"🔐 HMAC\", \"type\": \"main\", \"index\": 0}]]}, \"🔐 HMAC\": {\"main\": [[{\"node\": \"🚀 POST Order\", \"type\": \"main\", \"index\": 0}]]}, \"🚀 POST Order\": {\"main\": [[{\"node\": \"📊 Parse Order\", \"type\": \"main\", \"index\": 0}]]}, \"📊 Parse Order\": {\"main\": [[{\"node\": \"🔗 Build B24\", \"type\": \"main\", \"index\": 0}]]}, \"🔗 Build B24\": {\"main\": [[{\"node\": \"💾 Bitrix24 Update\", \"type\": \"main\", \"index\": 0}]]}, \"💾 Bitrix24 Update\": {\"main\": [[{\"node\": \"✅ Respond\", \"type\": \"main\", \"index\": 0}]]}}, \"settings\": {\"executionOrder\": \"v1\", \"callerPolicy\": \"workflowsFromSameOwner\", \"availableInMCP\": true}, \"meta\": {}}, {\"id\": \"llm-f03\", \"name\": \"📡 LLM-F03 — Rastreamento Lalamove\", \"active\": true, \"nodes\": [{\"id\": \"s3\", \"name\": \"📋\", \"type\": \"n8n-nodes-base.stickyNote\", \"typeVersion\": 1, \"position\": [-220, -200], \"parameters\": {\"width\": 760, \"height\": 180, \"content\": \"## 📡 F03 — Rastreamento (Lalamove → Bitrix24)\\n**POST** `/webhook/lalamove-eventos`  \\nRegistrar esta URL no **Lalamove Dashboard → Webhooks**\\n\\nEventos: ORDER_ACCEPTED · DRIVER_ARRIVED · ORDER_PICKED_UP · ORDER_DELIVERED · ORDER_CANCELLED\", \"color\": 6}}, {\"id\": \"wh\", \"name\": \"🎯 Webhook Eventos\", \"type\": \"n8n-nodes-base.webhook\", \"typeVersion\": 2, \"position\": [260, 320], \"parameters\": {\"httpMethod\": \"POST\", \"path\": \"lalamove-eventos\", \"responseMode\": \"onReceived\", \"options\": {}}}, {\"id\": \"rv\", \"name\": \"✅ Respond 200\", \"type\": \"n8n-nodes-base.respondToWebhook\", \"typeVersion\": 1.1, \"position\": [480, 320], \"parameters\": {\"respondWith\": \"json\", \"responseBody\": \"{\\\"ok\\\":true}\", \"options\": {\"responseCode\": 200}}}, {\"id\": \"vl\", \"name\": \"🔒 Valida HMAC\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [480, 480], \"parameters\": {\"jsCode\": \"const crypto = require('crypto');\\nconst body  = $input.first().json;\\nconst ts    = body.headers?.['x-llm-timestamp'] || body.headers?.['x-request-timestamp'] || '';\\nconst sig   = body.headers?.['x-llm-signature']  || body.headers?.['x-request-signature']  || '';\\nif (!ts || !sig) return [{ json:{ valid:false, reason:'Missing signature headers', body } }];\\nconst payload = JSON.stringify(body.body || body);\\nconst raw     = ts + '\\\\r\\\\nPOST\\\\r\\\\n/webhook/lalamove-eventos\\\\r\\\\n\\\\r\\\\n' + payload;\\nconst expected = crypto.createHmac('sha256','{{ $env.LALAMOVE_HMAC_SECRET }}').update(raw).digest('hex');\\nreturn [{ json:{ valid: sig === expected, body: body.body || body } }];\"}}, {\"id\": \"if\", \"name\": \"❓ Sig OK?\", \"type\": \"n8n-nodes-base.if\", \"typeVersion\": 2, \"position\": [700, 480], \"parameters\": {\"conditions\": {\"conditions\": [{\"id\": \"v\", \"leftValue\": \"={{ $json.valid }}\", \"rightValue\": true, \"operator\": {\"type\": \"boolean\", \"operation\": \"equals\"}}], \"options\": {}}}}, {\"id\": \"rj\", \"name\": \"⛔ Rejeitar 401\", \"type\": \"n8n-nodes-base.noOp\", \"typeVersion\": 1, \"position\": [920, 600], \"parameters\": {}}, {\"id\": \"mp\", \"name\": \"🗺️ Map Event\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [920, 360], \"parameters\": {\"jsCode\": \"const body      = $input.first().json.body || $input.first().json;\\nconst eventType = body.eventType || body.event;\\nconst orderId   = body.orderId || body.data?.orderId || '';\\nconst driver    = body.data?.driver || body.driver || {};\\n// Mapeamento evento → estágio B24\\nconst STAGE = {\\n  'ORDER_ACCEPTED':  'PREPARATION',\\n  'DRIVER_ARRIVED':  'IN_PROCESS',\\n  'ORDER_PICKED_UP': 'IN_PROCESS',\\n  'ORDER_COMPLETED': 'WON',\\n  'ORDER_DELIVERED': 'WON',\\n  'ORDER_CANCELLED': 'LOSE',\\n  'DRIVER_REJECTED': 'LOSE',\\n};\\nconst stage_key = STAGE[eventType] || null;\\nreturn [{ json:{\\n  eventType, orderId, driver, stage_key,\\n  is_final: ['ORDER_COMPLETED','ORDER_DELIVERED','ORDER_CANCELLED','DRIVER_REJECTED'].includes(eventType),\\n  trigger_pod: ['ORDER_COMPLETED','ORDER_DELIVERED'].includes(eventType),\\n} }];\"}}, {\"id\": \"fs\", \"name\": \"🔗 Build Search\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [1140, 360], \"parameters\": {\"jsCode\": \"const d     = $input.first().json;\\nconst token = $env.B24_TOKEN;\\nreturn [{ json:{\\n  ...d,\\n  _url: 'https://promobrindes.bitrix24.com.br/rest/1/'+token+'/crm.item.list?entityTypeId=1690&filter[ufCrm276_1758817942]='+d.orderId+'&select[]=id&select[]=stageId&select[]=categoryId'\\n} }];\"}}, {\"id\": \"fi\", \"name\": \"🔍 Find SPA\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [1360, 360], \"parameters\": {\"method\": \"GET\", \"url\": \"={{ $json._url }}\", \"options\": {}}}, {\"id\": \"up\", \"name\": \"📝 Build Update\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [1580, 360], \"parameters\": {\"jsCode\": \"const evtData = $('🗺️ Map Event').first().json;\\nconst items   = $('🔍 Find SPA').first().json?.result?.items || [];\\nconst token   = $env.B24_TOKEN;\\nif (!items.length) return [{ json:{ skipped:true, reason:'orderId '+evtData.orderId+' não encontrado', _trigger_pod:false } }];\\nconst item     = items[0];\\nconst stageId  = evtData.stage_key ? 'DT1690_'+item.categoryId+':'+evtData.stage_key : null;\\nconst fields   = stageId ? {stageId} : {};\\nconst body     = {entityTypeId:1690,id:parseInt(item.id),fields};\\nreturn [{ json:{\\n  spa_id:       item.id,\\n  orderId:      evtData.orderId,\\n  eventType:    evtData.eventType,\\n  _trigger_pod: evtData.trigger_pod,\\n  _url:  'https://promobrindes.bitrix24.com.br/rest/1/'+token+'/crm.item.update',\\n  _body: JSON.stringify(body),\\n} }];\"}}, {\"id\": \"b4\", \"name\": \"💾 Bitrix24 Update\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [1800, 360], \"parameters\": {\"method\": \"POST\", \"url\": \"={{ $json._url }}\", \"sendBody\": true, \"specifyBody\": \"json\", \"jsonBody\": \"={{ $json._body }}\", \"options\": {}}}, {\"id\": \"pt\", \"name\": \"🖼️ Trigger POD\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [2020, 360], \"parameters\": {\"jsCode\": \"const d = $input.first().json;\\nif (!d._trigger_pod || d.skipped) return [{ json:{ skipped:true } }];\\ntry {\\n  await this.helpers.httpRequest({\\n    method:'POST', url:'https://webhook.atomicabr.com.br/webhook/lalamove-pod',\\n    body:{spa_id:d.spa_id, orderId:d.orderId},\\n    headers:{'Content-Type':'application/json'},\\n    timeout:5000, ignoreHttpStatusErrors:true,\\n  });\\n} catch(e) { /* timeout esperado — F04 responde async */ }\\nreturn [{ json:{ pod_triggered:true, spa_id:d.spa_id } }];\"}}], \"connections\": {\"🎯 Webhook Eventos\": {\"main\": [[{\"node\": \"✅ Respond 200\", \"type\": \"main\", \"index\": 0}, {\"node\": \"🔒 Valida HMAC\", \"type\": \"main\", \"index\": 0}]]}, \"🔒 Valida HMAC\": {\"main\": [[{\"node\": \"❓ Sig OK?\", \"type\": \"main\", \"index\": 0}]]}, \"❓ Sig OK?\": {\"main\": [[{\"node\": \"🗺️ Map Event\", \"type\": \"main\", \"index\": 0}], [{\"node\": \"⛔ Rejeitar 401\", \"type\": \"main\", \"index\": 0}]]}, \"🗺️ Map Event\": {\"main\": [[{\"node\": \"🔗 Build Search\", \"type\": \"main\", \"index\": 0}]]}, \"🔗 Build Search\": {\"main\": [[{\"node\": \"🔍 Find SPA\", \"type\": \"main\", \"index\": 0}]]}, \"🔍 Find SPA\": {\"main\": [[{\"node\": \"📝 Build Update\", \"type\": \"main\", \"index\": 0}]]}, \"📝 Build Update\": {\"main\": [[{\"node\": \"💾 Bitrix24 Update\", \"type\": \"main\", \"index\": 0}]]}, \"💾 Bitrix24 Update\": {\"main\": [[{\"node\": \"🖼️ Trigger POD\", \"type\": \"main\", \"index\": 0}]]}}, \"settings\": {\"executionOrder\": \"v1\", \"callerPolicy\": \"workflowsFromSameOwner\", \"availableInMCP\": true}, \"meta\": {}}, {\"id\": \"llm-f04\", \"name\": \"🖼️ LLM-F04 — POP+POD Lalamove\", \"active\": true, \"nodes\": [{\"id\": \"s4\", \"name\": \"📋\", \"type\": \"n8n-nodes-base.stickyNote\", \"typeVersion\": 1, \"position\": [-220, -200], \"parameters\": {\"width\": 820, \"height\": 180, \"content\": \"## 🖼️ F04 — POP + POD (Proof of Pickup + Delivery)\\n**POST** `/webhook/lalamove-pod`  \\nChamado automaticamente pelo F03 em ORDER_DELIVERED/ORDER_COMPLETED\\n\\n**Fluxo:** spa_id + orderId → GET /v3/orders → extrai POP (coleta) + POD (entrega) → atualiza B24 (flags + stage WON) + adiciona comment de timeline com as fotos\\n\\n> `stops[0].POP.imageUrls[]` = fotos coleta | `stops[-1].POD.image` = foto entrega\", \"color\": 3}}, {\"id\": \"wh\", \"name\": \"🎯 Webhook POD\", \"type\": \"n8n-nodes-base.webhook\", \"typeVersion\": 2, \"position\": [260, 320], \"parameters\": {\"httpMethod\": \"POST\", \"path\": \"lalamove-pod\", \"responseMode\": \"lastNode\", \"options\": {}}}, {\"id\": \"pp\", \"name\": \"📥 Parse Input\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [480, 320], \"parameters\": {\"jsCode\": \"const b = ($input.first().json.body || $input.first().json);\\nif (!b.orderId) throw new Error('orderId ausente');\\nif (!b.spa_id)  throw new Error('spa_id ausente');\\nreturn [{ json: {\\n  spa_id:      String(b.spa_id),\\n  orderId:     String(b.orderId),\\n  category_id: b.category_id || 730,\\n} }];\"}}, {\"id\": \"hg\", \"name\": \"🔐 HMAC GET\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [700, 320], \"parameters\": {\"jsCode\": \"const crypto  = require('crypto');\\nconst orderId = $json.orderId;\\nconst path    = '/v3/orders/' + orderId;\\nconst ts      = Date.now().toString();\\nconst raw     = ts + '\\\\r\\\\nGET\\\\r\\\\n' + path + '\\\\r\\\\n\\\\r\\\\n';\\nconst sig     = crypto.createHmac('sha256','{{ $env.LALAMOVE_HMAC_SECRET }}').update(raw).digest('hex');\\nreturn [{ json: { ...$json,\\n  _auth: 'hmac {{ $env.LALAMOVE_API_KEY }}:' + ts + ':' + sig,\\n  _url:  'https://rest.lalamove.com' + path,\\n} }];\"}}, {\"id\": \"go\", \"name\": \"📦 GET Order\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [920, 320], \"parameters\": {\"method\": \"GET\", \"url\": \"={{ $json._url }}\", \"sendHeaders\": true, \"headerParameters\": {\"parameters\": [{\"name\": \"Authorization\", \"value\": \"={{ $json._auth }}\"}, {\"name\": \"Market\", \"value\": \"BR\"}]}, \"options\": {}}}, {\"id\": \"pa\", \"name\": \"📊 Parse POP+POD\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [1140, 320], \"parameters\": {\"jsCode\": \"const o = $('📦 GET Order').first().json;\\nconst d = $('📥 Parse Input').first().json;\\n\\n// A resposta real é: { data: { stops: [...] } }\\nconst stops = (o.data?.stops || o.stops || []);\\nif (!stops.length) throw new Error('Nenhum stop retornado para orderId=' + d.orderId);\\n\\n// ── Stop 0 = COLETA → campo POP\\nconst firstStop = stops[0] || {};\\nconst popImages  = firstStop.POP?.imageUrls || [];   // array de URLs\\nconst pickedUpAt = firstStop.POP?.pickedUpAt || '';  // ISO timestamp\\n\\n// ── Stop final = ENTREGA → campo POD\\nconst lastStop    = stops[stops.length - 1] || {};\\nconst podImage    = lastStop.POD?.image || '';         // URL única (string)\\nconst deliveredAt = lastStop.POD?.deliveredAt || '';  // ISO timestamp\\nconst podStatus   = lastStop.POD?.status || '';       // 'DELIVERED'\\n\\nconst hasPOD = !!podImage;\\nconst hasPOP = popImages.length > 0;\\n\\nconst token = $env.B24_TOKEN;\\nif (!token) throw new Error('B24_TOKEN não configurado em n8n → Settings → Variables');\\n\\n// ── Montar texto do comentário de timeline\\nconst lines = ['📦 Pedido Lalamove concluído — ' + d.orderId];\\nif (hasPOP) {\\n  lines.push('');\\n  lines.push('📷 Foto de Coleta (POP):');\\n  popImages.forEach((url, i) => lines.push('  ' + (i+1) + '. ' + url));\\n  if (pickedUpAt) lines.push('  ⏱ Coletado em: ' + pickedUpAt);\\n}\\nif (hasPOD) {\\n  lines.push('');\\n  lines.push('✅ Foto de Entrega (POD):');\\n  lines.push('  ' + podImage);\\n  if (deliveredAt) lines.push('  ⏱ Entregue em: ' + deliveredAt);\\n}\\nif (!hasPOP && !hasPOD) lines.push('⚠️ Sem fotos registradas.');\\nconst commentText = lines.join('\\\\n');\\n\\nconst B24 = 'https://promobrindes.bitrix24.com.br/rest/1/' + token;\\n\\nreturn [{ json: {\\n  orderId:      d.orderId,\\n  spa_id:       d.spa_id,\\n  category_id:  d.category_id || 730,\\n  // POP\\n  popImages, pickedUpAt, hasPOP,\\n  // POD\\n  podImage, deliveredAt, podStatus, hasPOD,\\n  // Texto timeline\\n  commentText,\\n  // URLs Bitrix24\\n  _update_url:   B24 + '/crm.item.update',\\n  _update_body:  JSON.stringify({\\n    entityTypeId: 1690,\\n    id: parseInt(d.spa_id),\\n    fields: {\\n      stageId:               'DT1690_' + (d.category_id || 730) + ':WON',\\n      ufCrm276_1760014914:   'Y',\\n      ufCrm276_1760015259:   hasPOD ? 'Y' : 'N',\\n    }\\n  }),\\n  _comment_url:  B24 + '/crm.timeline.comment.add',\\n  _comment_body: JSON.stringify({\\n    fields: {\\n      ENTITY_TYPE: 'dynamic_1690',\\n      ENTITY_ID:   parseInt(d.spa_id),\\n      COMMENT:     commentText,\\n    }\\n  }),\\n} }];\"}}, {\"id\": \"b4\", \"name\": \"💾 B24 → WON\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [1360, 320], \"parameters\": {\"method\": \"POST\", \"url\": \"={{ $json._update_url }}\", \"sendBody\": true, \"specifyBody\": \"json\", \"jsonBody\": \"={{ $json._update_body }}\", \"options\": {}}}, {\"id\": \"tc\", \"name\": \"📝 Timeline Comment\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [1580, 320], \"parameters\": {\"method\": \"POST\", \"url\": \"={{ $('📊 Parse POP+POD').first().json._comment_url }}\", \"sendBody\": true, \"specifyBody\": \"json\", \"jsonBody\": \"={{ $('📊 Parse POP+POD').first().json._comment_body }}\", \"options\": {\"response\": {\"response\": {\"neverError\": true}}}}}, {\"id\": \"ok\", \"name\": \"✅ Respond\", \"type\": \"n8n-nodes-base.respondToWebhook\", \"typeVersion\": 1.1, \"position\": [1800, 320], \"parameters\": {\"respondWith\": \"json\", \"responseBody\": \"={{ JSON.stringify({ ok: true, orderId: $('📊 Parse POP+POD').first().json.orderId, pop_images: $('📊 Parse POP+POD').first().json.popImages.length, pod_image: $('📊 Parse POP+POD').first().json.hasPOD }) }}\", \"options\": {\"responseCode\": 200}}}], \"connections\": {\"🎯 Webhook POD\": {\"main\": [[{\"node\": \"📥 Parse Input\", \"type\": \"main\", \"index\": 0}]]}, \"📥 Parse Input\": {\"main\": [[{\"node\": \"🔐 HMAC GET\", \"type\": \"main\", \"index\": 0}]]}, \"🔐 HMAC GET\": {\"main\": [[{\"node\": \"📦 GET Order\", \"type\": \"main\", \"index\": 0}]]}, \"📦 GET Order\": {\"main\": [[{\"node\": \"📊 Parse POP+POD\", \"type\": \"main\", \"index\": 0}]]}, \"📊 Parse POP+POD\": {\"main\": [[{\"node\": \"💾 B24 → WON\", \"type\": \"main\", \"index\": 0}]]}, \"💾 B24 → WON\": {\"main\": [[{\"node\": \"📝 Timeline Comment\", \"type\": \"main\", \"index\": 0}]]}, \"📝 Timeline Comment\": {\"main\": [[{\"node\": \"✅ Respond\", \"type\": \"main\", \"index\": 0}]]}}, \"settings\": {\"executionOrder\": \"v1\", \"callerPolicy\": \"workflowsFromSameOwner\", \"availableInMCP\": true}, \"meta\": {}}];\n\nconst headers = {\n  'X-N8N-API-KEY': API_KEY,\n  'Content-Type': 'application/json',\n};\n\nconst results = [];\n\nfor (const flow of FLOWS) {\n  try {\n    const list = await this.helpers.httpRequest({\n      method: 'GET',\n      url: N8N_BASE + '/api/v1/workflows?limit=100',\n      headers,\n    });\n    const existing = (list.data || []).find(w => w.name === flow.name);\n\n    if (existing) {\n      results.push({ name: flow.name, status: 'SKIP', id: existing.id, reason: 'já existe' });\n      continue;\n    }\n\n    const created = await this.helpers.httpRequest({\n      method: 'POST',\n      url: N8N_BASE + '/api/v1/workflows',\n      headers,\n      body: flow,\n    });\n\n    await this.helpers.httpRequest({\n      method: 'PATCH',\n      url: N8N_BASE + '/api/v1/workflows/' + created.id,\n      headers,\n      body: { active: true },\n    });\n\n    results.push({ name: flow.name, status: 'CREATED', id: created.id });\n\n  } catch(e) {\n    results.push({ name: flow.name, status: 'ERROR', error: e.message?.slice(0,200) });\n  }\n}\n\nreturn [{ json: {\n  summary: results,\n  webhooks: [\n    'POST https://webhook.atomicabr.com.br/webhook/lalamove-cotacao',\n    'POST https://webhook.atomicabr.com.br/webhook/lalamove-pedido',\n    'POST https://webhook.atomicabr.com.br/webhook/lalamove-eventos',\n    'POST https://webhook.atomicabr.com.br/webhook/lalamove-pod',\n  ],\n  next_steps: [\n    '1. Registrar /webhook/lalamove-eventos no Lalamove Dashboard',\n    '2. Bitrix24 SPA 1690: Automação stage NEW → POST /lalamove-cotacao',\n    '3. Bitrix24 SPA 1690: Automação stage APPROVAL → POST /lalamove-pedido',\n  ]\n} }];"
-        }
-      }
-    ],
-    "connections": {
-      "▶️ Manual": {
-        "main": [
-          [
-            {
-              "node": "🚀 Bootstrap",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      }
-    },
-    "settings": {
-      "executionOrder": "v1",
-      "callerPolicy": "workflowsFromSameOwner",
-      "availableInMCP": true
-    },
-    "meta": {}
-  },
-  {
-    "id": "llm-f01",
-    "name": "🚚 LLM-F01 — Cotação Lalamove",
-    "active": true,
-    "nodes": [
-      {
-        "id": "s1",
-        "name": "📋",
-        "type": "n8n-nodes-base.stickyNote",
-        "typeVersion": 1,
-        "position": [
-          -220,
-          -200
-        ],
-        "parameters": {
-          "width": 680,
-          "height": 160,
-          "content": "## 🚚 F01 — Cotação Lalamove\n**POST** `/webhook/lalamove-cotacao`\n\n**Envia:** spa_id + campos endereço → **Recebe:** quotationId + stopIds + preço\n\n> Configurar em n8n → Settings → Variables: `B24_TOKEN` e `SUPABASE_SERVICE_ROLE_KEY` (geocode via `geo-gateway`, etapa 42)",
-          "color": 4
-        }
-      },
-      {
-        "id": "wh",
-        "name": "🎯 Webhook",
-        "type": "n8n-nodes-base.webhook",
-        "typeVersion": 2,
-        "position": [
-          260,
-          320
-        ],
-        "parameters": {
-          "httpMethod": "POST",
-          "path": "lalamove-cotacao",
-          "responseMode": "lastNode",
-          "options": {}
-        }
-      },
-      {
-        "id": "p1",
-        "name": "📥 Parse",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          480,
-          320
-        ],
-        "parameters": {
-          "jsCode": "const b = $input.first().json.body || $input.first().json;\nconst spa_id = String(b.spa_id || b.id || '');\nif (!spa_id) throw new Error('spa_id obrigatório');\nreturn [{ json: {\n  spa_id,\n  end_coleta:  b['ufCrm276_1758913732']  || b.end_coleta  || '',\n  end_entrega: b['ufCrm276_1758913724'] || b.end_entrega || '',\n  tel_coleta:  b['ufCrm276_1758913712']  || b.tel_coleta  || '',\n  tel_dest:    b['ufCrm276_1758913684']    || b.tel_dest    || '',\n  nome_dest:   b['ufCrm276_1758913742']   || b.nome_dest   || '',\n  referencia:  b['ufCrm276_1758913748']  || b.referencia  || '',\n  veiculo:     (b['ufCrm276_1764346660'] || ['120767'])[0]   || '120767',\n  category_id: b.categoryId         || 730,\n} }];"
-        }
-      },
-      {
-        "id": "g0",
-        "name": "🌍 Geo Coleta",
-        "type": "n8n-nodes-base.httpRequest",
-        "typeVersion": 4.2,
-        "position": [
-          700,
-          240
-        ],
-        "parameters": {
-          "method": "POST",
-          "url": "=https://iecgydonctmabiijadsf.supabase.co/functions/v1/geo-gateway",
-          "sendHeaders": true,
-          "headerParameters": {
-            "parameters": [
-              {
-                "name": "Authorization",
-                "value": "=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}"
-              },
-              {
-                "name": "Content-Type",
-                "value": "application/json"
-              }
-            ]
-          },
-          "sendBody": true,
-          "specifyBody": "json",
-          "jsonBody": "={{ JSON.stringify({ action: 'geocode', address: $json.end_coleta, country: 'BR', language: 'pt-BR', limit: 1, persist: true }) }}",
-          "options": {}
-        }
-      },
-      {
-        "id": "g1",
-        "name": "🌍 Geo Entrega",
-        "type": "n8n-nodes-base.httpRequest",
-        "typeVersion": 4.2,
-        "position": [
-          700,
-          400
-        ],
-        "parameters": {
-          "method": "POST",
-          "url": "=https://iecgydonctmabiijadsf.supabase.co/functions/v1/geo-gateway",
-          "sendHeaders": true,
-          "headerParameters": {
-            "parameters": [
-              {
-                "name": "Authorization",
-                "value": "=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}"
-              },
-              {
-                "name": "Content-Type",
-                "value": "application/json"
-              }
-            ]
-          },
-          "sendBody": true,
-          "specifyBody": "json",
-          "jsonBody": "={{ JSON.stringify({ action: 'geocode', address: $json.end_entrega, country: 'BR', language: 'pt-BR', limit: 1, persist: true }) }}",
-          "options": {}
-        }
-      },
-      {
-        "id": "bp",
-        "name": "📐 Build Payload",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          940,
-          320
-        ],
-        "parameters": {
-          "jsCode": "// Etapa 42: geocode vem do geo-gateway (action \"geocode\"); coordenada em `location`.\nconst r0 = $('🌍 Geo Coleta').first().json;\nconst r1 = $('🌍 Geo Entrega').first().json;\nconst g0 = r0?.[0]?.location;   // antes: r0.results[0].geometry.location\nconst g1 = r1?.[0]?.location;\nif (!g0) throw new Error('Geocode coleta falhou: ' + JSON.stringify(r0).slice(0,200));\nif (!g1) throw new Error('Geocode entrega falhou: ' + JSON.stringify(r1).slice(0,200));\nconst p = $('📥 Parse').first().json;\n// Mapeamento vehicle_id → serviceType\nconst SVC = {'120767':'MOTORCYCLE','121120':'MPV','666':'VAN','120768':'TRUCK550'};\nconst payload = {\n  serviceType: SVC[p.veiculo] || 'MOTORCYCLE',\n  language: 'pt_BR',\n  stops: [\n    { coordinates:{lat:String(g0.lat),lng:String(g0.lng)}, address:p.end_coleta,\n      phone:{displayNumber:p.tel_coleta,countryCode:'+55'} },\n    { coordinates:{lat:String(g1.lat),lng:String(g1.lng)}, address:p.end_entrega,\n      phone:{displayNumber:p.tel_dest,countryCode:'+55'},\n      ...(p.nome_dest ? {poc:p.nome_dest} : {}) }\n  ],\n  requesterContact:{name:'Promo Brindes',phone:{displayNumber:'1146375517',countryCode:'+55'}},\n  specialRequests:[], isRouteOptimized:false\n};\nreturn [{ json:{\n  spa_id:p.spa_id, category_id:p.category_id,\n  http_method:'POST', http_path:'/v3/quotations',\n  http_body:JSON.stringify(payload)\n}}];"
-        }
-      },
-      {
-        "id": "hm",
-        "name": "🔐 HMAC",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          1160,
-          320
-        ],
-        "parameters": {
-          "jsCode": "const crypto = require('crypto');\nconst ts  = Date.now().toString();\nconst method  = $json.http_method || 'POST';\nconst path    = $json.http_path;\nconst bodyStr = $json.http_body || '';\nconst raw = ts + '\\r\\n' + method + '\\r\\n' + path + '\\r\\n\\r\\n' + bodyStr;\nconst sig = crypto.createHmac('sha256', '{{ $env.LALAMOVE_HMAC_SECRET }}').update(raw).digest('hex');\nreturn [{ json: { ...$json,\n  _auth: 'hmac {{ $env.LALAMOVE_API_KEY }}:' + ts + ':' + sig,\n  _ts: ts\n}}];"
-        }
-      },
-      {
-        "id": "rq",
-        "name": "🚀 POST Quotation",
-        "type": "n8n-nodes-base.httpRequest",
-        "typeVersion": 4.2,
-        "position": [
-          1380,
-          320
-        ],
-        "parameters": {
-          "method": "POST",
-          "url": "https://rest.lalamove.com/v3/quotations",
-          "sendHeaders": true,
-          "headerParameters": {
-            "parameters": [
-              {
-                "name": "Authorization",
-                "value": "={{ $json._auth }}"
-              },
-              {
-                "name": "Market",
-                "value": "BR"
-              },
-              {
-                "name": "Content-Type",
-                "value": "application/json"
-              }
-            ]
-          },
-          "sendBody": true,
-          "specifyBody": "json",
-          "jsonBody": "={{ $json.http_body }}",
-          "options": {}
-        }
-      },
-      {
-        "id": "pq",
-        "name": "📊 Parse Quote",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          1600,
-          320
-        ],
-        "parameters": {
-          "jsCode": "const q = $('🚀 POST Quotation').first().json;\nconst d = $('📐 Build Payload').first().json;\nif (!q.quotationId) throw new Error('Sem quotationId: ' + JSON.stringify(q).slice(0,200));\nconst stops = q.stops || [];\nconst total  = parseInt(q.priceBreakdown?.total || '0');\nconst taxas  = parseInt(q.priceBreakdown?.specialRequests || '0');\nconst dist   = q.distance?.value ? ((q.distance.value/1000).toFixed(1)+' km') : '';\nconst tempo  = q.duration?.value ? (Math.round(q.duration.value/60)+' mins') : '';\nreturn [{ json:{\n  spa_id: d.spa_id, category_id: d.category_id,\n  quotation_id: q.quotationId,\n  stop_coleta:  stops[0]?.stopId || '',\n  stop_entrega: stops[1]?.stopId || '',\n  b24_fields: {\n    'ufCrm276_1758655595': q.quotationId,\n    'ufCrm276_1758654848':  stops[0]?.stopId || '',\n    'ufCrm276_1758654830': stops[1]?.stopId || '',\n    'ufCrm276_1758654032':  (total/100).toFixed(2)+'|BRL',\n    'ufCrm276_1759402004059':    (taxas/100).toFixed(2)+'|BRL',\n    'ufCrm276_1759098131243':    dist,\n    'ufCrm276_1759098064876':    tempo,\n  }\n} }];"
-        }
-      },
-      {
-        "id": "bu",
-        "name": "🔗 Build B24",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          1820,
-          320
-        ],
-        "parameters": {
-          "jsCode": "const d = $input.first().json;\nconst token = $env.B24_TOKEN;\nconst url = 'https://promobrindes.bitrix24.com.br/rest/1/'+token+'/crm.item.update';\nconst body = {entityTypeId:1690,id:parseInt(d.spa_id),fields:d.b24_fields};\nreturn [{ json:{ _url:url, _body:JSON.stringify(body) } }];"
-        }
-      },
-      {
-        "id": "b4",
-        "name": "💾 Bitrix24 Update",
-        "type": "n8n-nodes-base.httpRequest",
-        "typeVersion": 4.2,
-        "position": [
-          2040,
-          320
-        ],
-        "parameters": {
-          "method": "POST",
-          "url": "={{ $json._url }}",
-          "sendBody": true,
-          "specifyBody": "json",
-          "jsonBody": "={{ $json._body }}",
-          "options": {}
-        }
-      },
-      {
-        "id": "ok",
-        "name": "✅ Respond",
-        "type": "n8n-nodes-base.respondToWebhook",
-        "typeVersion": 1.1,
-        "position": [
-          2260,
-          320
-        ],
-        "parameters": {
-          "respondWith": "json",
-          "responseBody": "={\"ok\":true,\"quotationId\":\"{{ $json.quotationId }}\"}",
-          "options": {
-            "responseCode": 200
+{
+  "versao": "2026-12-sem-bitrix",
+  "descricao": "Importa F00..F04 no n8n. Sem Bitrix24: cotacao e pedido usam a edge lalamove-api; eventos e POP/POD usam lalamove-webhook e get-order.",
+  "workflows": [
+    {
+      "id": "llm-f00",
+      "name": "LLM-F00 - Bootstrap Lalamove",
+      "active": true,
+      "nodes": [
+        {
+          "id": "s0",
+          "name": "nota",
+          "type": "n8n-nodes-base.stickyNote",
+          "typeVersion": 1,
+          "position": [
+            -220,
+            -200
+          ],
+          "parameters": {
+            "width": 760,
+            "height": 240,
+            "content": "F00 - Bootstrap\\nCria/atualiza e ativa **F01..F04** no n8n.\\n\\n> Precisa de `N8N_API_KEY` e `SUPABASE_SERVICE_ROLE_KEY` em Settings -> Variables.\\n> Nao usa mais `B24_TOKEN` (Bitrix24 descomissionado).",
+            "color": 4
           }
-        }
-      }
-    ],
-    "connections": {
-      "🎯 Webhook": {
-        "main": [
-          [
-            {
-              "node": "📥 Parse",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "📥 Parse": {
-        "main": [
-          [
-            {
-              "node": "🌍 Geo Coleta",
-              "type": "main",
-              "index": 0
-            },
-            {
-              "node": "🌍 Geo Entrega",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "🌍 Geo Coleta": {
-        "main": [
-          [
-            {
-              "node": "📐 Build Payload",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "🌍 Geo Entrega": {
-        "main": [
-          [
-            {
-              "node": "📐 Build Payload",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "📐 Build Payload": {
-        "main": [
-          [
-            {
-              "node": "🔐 HMAC",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "🔐 HMAC": {
-        "main": [
-          [
-            {
-              "node": "🚀 POST Quotation",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "🚀 POST Quotation": {
-        "main": [
-          [
-            {
-              "node": "📊 Parse Quote",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "📊 Parse Quote": {
-        "main": [
-          [
-            {
-              "node": "🔗 Build B24",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "🔗 Build B24": {
-        "main": [
-          [
-            {
-              "node": "💾 Bitrix24 Update",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "💾 Bitrix24 Update": {
-        "main": [
-          [
-            {
-              "node": "✅ Respond",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      }
-    },
-    "settings": {
-      "executionOrder": "v1",
-      "callerPolicy": "workflowsFromSameOwner",
-      "availableInMCP": true
-    },
-    "meta": {}
-  },
-  {
-    "id": "llm-f02",
-    "name": "📦 LLM-F02 — Pedido Lalamove",
-    "active": true,
-    "nodes": [
-      {
-        "id": "s2",
-        "name": "📋",
-        "type": "n8n-nodes-base.stickyNote",
-        "typeVersion": 1,
-        "position": [
-          -220,
-          -200
-        ],
-        "parameters": {
-          "width": 700,
-          "height": 160,
-          "content": "## 📦 F02 — Pedido Lalamove\n**POST** `/webhook/lalamove-pedido`  \nPré-req: F01 executado (quotationId + stopIds no SPA)\n\n**Envia:** spa_id → **Recebe:** orderId gravado → stage IN_PROCESS",
-          "color": 5
-        }
-      },
-      {
-        "id": "wh",
-        "name": "🎯 Webhook",
-        "type": "n8n-nodes-base.webhook",
-        "typeVersion": 2,
-        "position": [
-          260,
-          320
-        ],
-        "parameters": {
-          "httpMethod": "POST",
-          "path": "lalamove-pedido",
-          "responseMode": "lastNode",
-          "options": {}
-        }
-      },
-      {
-        "id": "gs",
-        "name": "🔗 Get SPA",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          480,
-          320
-        ],
-        "parameters": {
-          "jsCode": "const spa_id = String($input.first().json.body?.spa_id || $input.first().json.spa_id || '');\nif (!spa_id) throw new Error('spa_id obrigatório');\nconst token = $env.B24_TOKEN;\nreturn [{ json:{\n  spa_id,\n  _url: 'https://promobrindes.bitrix24.com.br/rest/1/'+token+'/crm.item.get?entityTypeId=1690&id='+spa_id\n} }];"
-        }
-      },
-      {
-        "id": "gr",
-        "name": "📋 GET SPA",
-        "type": "n8n-nodes-base.httpRequest",
-        "typeVersion": 4.2,
-        "position": [
-          700,
-          320
-        ],
-        "parameters": {
-          "method": "GET",
-          "url": "={{ $json._url }}",
-          "options": {}
-        }
-      },
-      {
-        "id": "bo",
-        "name": "📐 Build Order",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          920,
-          320
-        ],
-        "parameters": {
-          "jsCode": "const item = $('📋 GET SPA').first().json?.result?.item || {};\nconst d    = $('🔗 Get SPA').first().json;\nconst qid  = item['ufCrm276_1758655595'];\nconst sc   = item['ufCrm276_1758654848'];\nconst se   = item['ufCrm276_1758654830'];\nif (!qid) throw new Error('Execute F01 primeiro — quotationId não encontrado no SPA '+d.spa_id);\nif (!sc || !se) throw new Error('stopIds não encontrados no SPA '+d.spa_id);\nconst nome_dest  = item['ufCrm276_1758913742']  || '';\nconst tel_dest   = item['ufCrm276_1758913684']   || '';\nconst referencia = item['ufCrm276_1758913748'] || '';\nconst payload = {\n  quotationId: qid,\n  stops: [\n    { stopId: sc },\n    { stopId: se,\n       recipient: { name: nome_dest, phone: { displayNumber: tel_dest, countryCode: '+55' } },\n       remarks: referencia }\n  ],\n  isPODEnabled: true,\n  driverNote: referencia || '',\n};\nreturn [{ json:{\n  spa_id: d.spa_id,\n  category_id: item.categoryId || 730,\n  http_method: 'POST', http_path: '/v3/orders',\n  http_body: JSON.stringify(payload)\n} }];"
-        }
-      },
-      {
-        "id": "hm",
-        "name": "🔐 HMAC",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          1140,
-          320
-        ],
-        "parameters": {
-          "jsCode": "const crypto = require('crypto');\nconst ts  = Date.now().toString();\nconst method  = $json.http_method || 'POST';\nconst path    = $json.http_path;\nconst bodyStr = $json.http_body || '';\nconst raw = ts + '\\r\\n' + method + '\\r\\n' + path + '\\r\\n\\r\\n' + bodyStr;\nconst sig = crypto.createHmac('sha256', '{{ $env.LALAMOVE_HMAC_SECRET }}').update(raw).digest('hex');\nreturn [{ json: { ...$json,\n  _auth: 'hmac {{ $env.LALAMOVE_API_KEY }}:' + ts + ':' + sig,\n  _ts: ts\n}}];"
-        }
-      },
-      {
-        "id": "po",
-        "name": "🚀 POST Order",
-        "type": "n8n-nodes-base.httpRequest",
-        "typeVersion": 4.2,
-        "position": [
-          1360,
-          320
-        ],
-        "parameters": {
-          "method": "POST",
-          "url": "https://rest.lalamove.com/v3/orders",
-          "sendHeaders": true,
-          "headerParameters": {
-            "parameters": [
-              {
-                "name": "Authorization",
-                "value": "={{ $json._auth }}"
-              },
-              {
-                "name": "Market",
-                "value": "BR"
-              },
-              {
-                "name": "Content-Type",
-                "value": "application/json"
-              }
-            ]
-          },
-          "sendBody": true,
-          "specifyBody": "json",
-          "jsonBody": "={{ $json.http_body }}",
-          "options": {}
-        }
-      },
-      {
-        "id": "po2",
-        "name": "📊 Parse Order",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          1580,
-          320
-        ],
-        "parameters": {
-          "jsCode": "const o = $('🚀 POST Order').first().json;\nconst d = $('📐 Build Order').first().json;\nif (!o.orderId) throw new Error('Sem orderId: '+JSON.stringify(o).slice(0,200));\nreturn [{ json:{\n  spa_id:      d.spa_id,\n  category_id: d.category_id,\n  orderId:     o.orderId,\n  shareLink:   o.shareLink || '',\n  status:      o.status || 'MATCHING',\n  b24_fields: {\n    'ufCrm276_1758817942': o.orderId,\n    stageId: 'DT1690_'+d.category_id+':IN_PROCESS',\n  },\n} }];"
-        }
-      },
-      {
-        "id": "bu",
-        "name": "🔗 Build B24",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          1800,
-          320
-        ],
-        "parameters": {
-          "jsCode": "const d = $input.first().json;\nconst token = $env.B24_TOKEN;\nconst url   = 'https://promobrindes.bitrix24.com.br/rest/1/'+token+'/crm.item.update';\nconst body  = {entityTypeId:1690,id:parseInt(d.spa_id),fields:d.b24_fields};\nreturn [{ json:{ _url:url, _body:JSON.stringify(body), orderId:d.orderId } }];"
-        }
-      },
-      {
-        "id": "b4",
-        "name": "💾 Bitrix24 Update",
-        "type": "n8n-nodes-base.httpRequest",
-        "typeVersion": 4.2,
-        "position": [
-          2020,
-          320
-        ],
-        "parameters": {
-          "method": "POST",
-          "url": "={{ $json._url }}",
-          "sendBody": true,
-          "specifyBody": "json",
-          "jsonBody": "={{ $json._body }}",
-          "options": {}
-        }
-      },
-      {
-        "id": "ok",
-        "name": "✅ Respond",
-        "type": "n8n-nodes-base.respondToWebhook",
-        "typeVersion": 1.1,
-        "position": [
-          2240,
-          320
-        ],
-        "parameters": {
-          "respondWith": "json",
-          "responseBody": "={\"ok\":true,\"orderId\":\"{{ $json.orderId }}\"}",
-          "options": {
-            "responseCode": 200
-          }
-        }
-      }
-    ],
-    "connections": {
-      "🎯 Webhook": {
-        "main": [
-          [
-            {
-              "node": "🔗 Get SPA",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "🔗 Get SPA": {
-        "main": [
-          [
-            {
-              "node": "📋 GET SPA",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "📋 GET SPA": {
-        "main": [
-          [
-            {
-              "node": "📐 Build Order",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "📐 Build Order": {
-        "main": [
-          [
-            {
-              "node": "🔐 HMAC",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "🔐 HMAC": {
-        "main": [
-          [
-            {
-              "node": "🚀 POST Order",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "🚀 POST Order": {
-        "main": [
-          [
-            {
-              "node": "📊 Parse Order",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "📊 Parse Order": {
-        "main": [
-          [
-            {
-              "node": "🔗 Build B24",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "🔗 Build B24": {
-        "main": [
-          [
-            {
-              "node": "💾 Bitrix24 Update",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "💾 Bitrix24 Update": {
-        "main": [
-          [
-            {
-              "node": "✅ Respond",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      }
-    },
-    "settings": {
-      "executionOrder": "v1",
-      "callerPolicy": "workflowsFromSameOwner",
-      "availableInMCP": true
-    },
-    "meta": {}
-  },
-  {
-    "id": "llm-f03",
-    "name": "📡 LLM-F03 — Rastreamento Lalamove",
-    "active": true,
-    "nodes": [
-      {
-        "id": "s3",
-        "name": "📋",
-        "type": "n8n-nodes-base.stickyNote",
-        "typeVersion": 1,
-        "position": [
-          -220,
-          -200
-        ],
-        "parameters": {
-          "width": 760,
-          "height": 180,
-          "content": "## 📡 F03 — Rastreamento (Lalamove → Bitrix24)\n**POST** `/webhook/lalamove-eventos`  \nRegistrar esta URL no **Lalamove Dashboard → Webhooks**\n\nEventos: ORDER_ACCEPTED · DRIVER_ARRIVED · ORDER_PICKED_UP · ORDER_DELIVERED · ORDER_CANCELLED",
-          "color": 6
-        }
-      },
-      {
-        "id": "wh",
-        "name": "🎯 Webhook Eventos",
-        "type": "n8n-nodes-base.webhook",
-        "typeVersion": 2,
-        "position": [
-          260,
-          320
-        ],
-        "parameters": {
-          "httpMethod": "POST",
-          "path": "lalamove-eventos",
-          "responseMode": "onReceived",
-          "options": {}
-        }
-      },
-      {
-        "id": "rv",
-        "name": "✅ Respond 200",
-        "type": "n8n-nodes-base.respondToWebhook",
-        "typeVersion": 1.1,
-        "position": [
-          480,
-          320
-        ],
-        "parameters": {
-          "respondWith": "json",
-          "responseBody": "{\"ok\":true}",
-          "options": {
-            "responseCode": 200
-          }
-        }
-      },
-      {
-        "id": "vl",
-        "name": "🔒 Valida HMAC",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          480,
-          480
-        ],
-        "parameters": {
-          "jsCode": "const crypto = require('crypto');\nconst body  = $input.first().json;\nconst ts    = body.headers?.['x-llm-timestamp'] || body.headers?.['x-request-timestamp'] || '';\nconst sig   = body.headers?.['x-llm-signature']  || body.headers?.['x-request-signature']  || '';\nif (!ts || !sig) return [{ json:{ valid:false, reason:'Missing signature headers', body } }];\nconst payload = JSON.stringify(body.body || body);\nconst raw     = ts + '\\r\\nPOST\\r\\n/webhook/lalamove-eventos\\r\\n\\r\\n' + payload;\nconst expected = crypto.createHmac('sha256','{{ $env.LALAMOVE_HMAC_SECRET }}').update(raw).digest('hex');\nreturn [{ json:{ valid: sig === expected, body: body.body || body } }];"
-        }
-      },
-      {
-        "id": "if",
-        "name": "❓ Sig OK?",
-        "type": "n8n-nodes-base.if",
-        "typeVersion": 2,
-        "position": [
-          700,
-          480
-        ],
-        "parameters": {
-          "conditions": {
-            "conditions": [
-              {
-                "id": "v",
-                "leftValue": "={{ $json.valid }}",
-                "rightValue": true,
-                "operator": {
-                  "type": "boolean",
-                  "operation": "equals"
-                }
-              }
-            ],
+        },
+        {
+          "id": "wh",
+          "name": "WEBHOOK",
+          "type": "n8n-nodes-base.webhook",
+          "typeVersion": 2,
+          "position": [
+            260,
+            320
+          ],
+          "parameters": {
+            "httpMethod": "POST",
+            "path": "lalamove-bootstrap",
+            "responseMode": "lastNode",
             "options": {}
           }
-        }
-      },
-      {
-        "id": "rj",
-        "name": "⛔ Rejeitar 401",
-        "type": "n8n-nodes-base.noOp",
-        "typeVersion": 1,
-        "position": [
-          920,
-          600
-        ],
-        "parameters": {}
-      },
-      {
-        "id": "mp",
-        "name": "🗺️ Map Event",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          920,
-          360
-        ],
-        "parameters": {
-          "jsCode": "const body      = $input.first().json.body || $input.first().json;\nconst eventType = body.eventType || body.event;\nconst orderId   = body.orderId || body.data?.orderId || '';\nconst driver    = body.data?.driver || body.driver || {};\n// Mapeamento evento → estágio B24\nconst STAGE = {\n  'ORDER_ACCEPTED':  'PREPARATION',\n  'DRIVER_ARRIVED':  'IN_PROCESS',\n  'ORDER_PICKED_UP': 'IN_PROCESS',\n  'ORDER_COMPLETED': 'WON',\n  'ORDER_DELIVERED': 'WON',\n  'ORDER_CANCELLED': 'LOSE',\n  'DRIVER_REJECTED': 'LOSE',\n};\nconst stage_key = STAGE[eventType] || null;\nreturn [{ json:{\n  eventType, orderId, driver, stage_key,\n  is_final: ['ORDER_COMPLETED','ORDER_DELIVERED','ORDER_CANCELLED','DRIVER_REJECTED'].includes(eventType),\n  trigger_pod: ['ORDER_COMPLETED','ORDER_DELIVERED'].includes(eventType),\n} }];"
-        }
-      },
-      {
-        "id": "fs",
-        "name": "🔗 Build Search",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          1140,
-          360
-        ],
-        "parameters": {
-          "jsCode": "const d     = $input.first().json;\nconst token = $env.B24_TOKEN;\nreturn [{ json:{\n  ...d,\n  _url: 'https://promobrindes.bitrix24.com.br/rest/1/'+token+'/crm.item.list?entityTypeId=1690&filter[ufCrm276_1758817942]='+d.orderId+'&select[]=id&select[]=stageId&select[]=categoryId'\n} }];"
-        }
-      },
-      {
-        "id": "fi",
-        "name": "🔍 Find SPA",
-        "type": "n8n-nodes-base.httpRequest",
-        "typeVersion": 4.2,
-        "position": [
-          1360,
-          360
-        ],
-        "parameters": {
-          "method": "GET",
-          "url": "={{ $json._url }}",
-          "options": {}
-        }
-      },
-      {
-        "id": "up",
-        "name": "📝 Build Update",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          1580,
-          360
-        ],
-        "parameters": {
-          "jsCode": "const evtData = $('🗺️ Map Event').first().json;\nconst items   = $('🔍 Find SPA').first().json?.result?.items || [];\nconst token   = $env.B24_TOKEN;\nif (!items.length) return [{ json:{ skipped:true, reason:'orderId '+evtData.orderId+' não encontrado', _trigger_pod:false } }];\nconst item     = items[0];\nconst stageId  = evtData.stage_key ? 'DT1690_'+item.categoryId+':'+evtData.stage_key : null;\nconst fields   = stageId ? {stageId} : {};\nconst body     = {entityTypeId:1690,id:parseInt(item.id),fields};\nreturn [{ json:{\n  spa_id:       item.id,\n  orderId:      evtData.orderId,\n  eventType:    evtData.eventType,\n  _trigger_pod: evtData.trigger_pod,\n  _url:  'https://promobrindes.bitrix24.com.br/rest/1/'+token+'/crm.item.update',\n  _body: JSON.stringify(body),\n} }];"
-        }
-      },
-      {
-        "id": "b4",
-        "name": "💾 Bitrix24 Update",
-        "type": "n8n-nodes-base.httpRequest",
-        "typeVersion": 4.2,
-        "position": [
-          1800,
-          360
-        ],
-        "parameters": {
-          "method": "POST",
-          "url": "={{ $json._url }}",
-          "sendBody": true,
-          "specifyBody": "json",
-          "jsonBody": "={{ $json._body }}",
-          "options": {}
-        }
-      },
-      {
-        "id": "pt",
-        "name": "🖼️ Trigger POD",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          2020,
-          360
-        ],
-        "parameters": {
-          "jsCode": "const d = $input.first().json;\nif (!d._trigger_pod || d.skipped) return [{ json:{ skipped:true } }];\ntry {\n  await this.helpers.httpRequest({\n    method:'POST', url:'https://webhook.atomicabr.com.br/webhook/lalamove-pod',\n    body:{spa_id:d.spa_id, orderId:d.orderId},\n    headers:{'Content-Type':'application/json'},\n    timeout:5000, ignoreHttpStatusErrors:true,\n  });\n} catch(e) { /* timeout esperado — F04 responde async */ }\nreturn [{ json:{ pod_triggered:true, spa_id:d.spa_id } }];"
-        }
-      }
-    ],
-    "connections": {
-      "🎯 Webhook Eventos": {
-        "main": [
-          [
-            {
-              "node": "✅ Respond 200",
-              "type": "main",
-              "index": 0
-            },
-            {
-              "node": "🔒 Valida HMAC",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "🔒 Valida HMAC": {
-        "main": [
-          [
-            {
-              "node": "❓ Sig OK?",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "❓ Sig OK?": {
-        "main": [
-          [
-            {
-              "node": "🗺️ Map Event",
-              "type": "main",
-              "index": 0
-            }
+        },
+        {
+          "id": "bs",
+          "name": "BOOTSTRAP",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "position": [
+            480,
+            320
           ],
-          [
-            {
-              "node": "⛔ Rejeitar 401",
-              "type": "main",
-              "index": 0
+          "parameters": {
+            "jsCode": "// Bootstrap dos fluxos LLM-F00..F04 dentro do proprio n8n.\n// Antes: exigia N8N_API_KEY + B24_TOKEN (os fluxos falavam direto com o Bitrix24).\n// Agora: as edges `lalamove-api`, `lalamove-webhook` e `geo-gateway` substituem o\n// Bitrix, entao basta criar/atualizar os workflows.\nconst vars = (typeof $vars !== 'undefined' && $vars) || (typeof $env !== 'undefined' ? $env : {});\nconst API_KEY = vars.N8N_API_KEY || '';\nconst SUPA_KEY = vars.SUPABASE_SERVICE_ROLE_KEY || '';\nconst API_URL = (vars.N8N_API_URL || 'https://n8n.atomicabr.com.br/api/v1').replace(/\\/+$/, '');\n\nif (!API_KEY) throw new Error('Variavel N8N_API_KEY nao configurada em Settings > Variables');\nif (!SUPA_KEY) throw new Error('Variavel SUPABASE_SERVICE_ROLE_KEY nao configurada em Settings > Variables');\n\nconst FLOWS = [{\"id\": \"llm-f01\", \"name\": \"LLM-F01 - Cotacao Lalamove\", \"active\": true, \"nodes\": [{\"id\": \"s1\", \"name\": \"nota\", \"type\": \"n8n-nodes-base.stickyNote\", \"typeVersion\": 1, \"position\": [-220, -200], \"parameters\": {\"width\": 760, \"height\": 240, \"content\": \"F01 - Cotacao Lalamove\\\\n**POST** `/webhook/lalamove-cotacao`\\\\n\\\\n**Envia:** origem, destino, contatos, veiculo -> **Recebe:** quotationId, stopIds, preco\\\\n\\\\n> Grava em `lalamove_quotations` pela edge `lalamove-api` (action `quotation`).\\\\n> n8n -> Settings -> Variables: `SUPABASE_SERVICE_ROLE_KEY` (geocode via `geo-gateway`).\", \"color\": 4}}, {\"id\": \"wh\", \"name\": \"WEBHOOK\", \"type\": \"n8n-nodes-base.webhook\", \"typeVersion\": 2, \"position\": [260, 320], \"parameters\": {\"httpMethod\": \"POST\", \"path\": \"lalamove-cotacao\", \"responseMode\": \"lastNode\", \"options\": {}}}, {\"id\": \"p1\", \"name\": \"PARSE\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [480, 320], \"parameters\": {\"jsCode\": \"// Item Bitrix24->proprio: nao le mais campos do SPA (ufCrm276_*).\\n// Aceita o formato proprio e o formato antigo em que a automacao do Bitrix\\n// mandava o item do SPA inteiro (os mesmos dados sem o prefixo ufCrm276_).\\nconst i = $input.first().json;\\nconst b = i.body || i;\\n\\nconst txt = (v) => (typeof v === 'string' ? v.trim() : (v === undefined || v === null ? '' : String(v).trim()));\\nconst primeiro = (v) => (Array.isArray(v) ? txt(v[0]) : txt(v));\\n\\nconst end_coleta = txt(b.end_coleta);\\nconst end_entrega = txt(b.end_entrega);\\nif (!end_coleta) throw new Error('end_coleta obrigatorio');\\nif (!end_entrega) throw new Error('end_entrega obrigatorio');\\n\\nconst tel_coleta = primeiro(b.tel_coleta);\\nif (!tel_coleta) throw new Error('tel_coleta obrigatorio (DDD + numero, ex.: 11999998888)');\\n\\nreturn [{ json: {\\n  pedido_referencia: txt(b.pedido_referencia),\\n  end_coleta,\\n  end_entrega,\\n  tel_coleta,\\n  tel_dest: primeiro(b.tel_dest),\\n  nome_dest: txt(b.nome_dest),\\n  referencia: txt(b.referencia),\\n  veiculo: primeiro(b.veiculo) || '120767',\\n  service_type: txt(b.service_type),\\n  schedule_at: txt(b.schedule_at),\\n} }];\"}}, {\"id\": \"g0\", \"name\": \"GEO-COLETA\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [700, 180], \"parameters\": {\"method\": \"POST\", \"url\": \"https://iecgydonctmabiijadsf.supabase.co/functions/v1/geo-gateway\", \"sendHeaders\": true, \"headerParameters\": {\"parameters\": [{\"name\": \"Authorization\", \"value\": \"=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}\"}, {\"name\": \"Content-Type\", \"value\": \"application/json\"}]}, \"sendBody\": true, \"specifyBody\": \"json\", \"jsonBody\": \"={{ JSON.stringify({ action: 'geocode', address: $json.end_coleta, country: 'BR', language: 'pt-BR', limit: 1 }) }}\", \"options\": {}}}, {\"id\": \"g1\", \"name\": \"GEO-ENTREGA\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [700, 460], \"parameters\": {\"method\": \"POST\", \"url\": \"https://iecgydonctmabiijadsf.supabase.co/functions/v1/geo-gateway\", \"sendHeaders\": true, \"headerParameters\": {\"parameters\": [{\"name\": \"Authorization\", \"value\": \"=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}\"}, {\"name\": \"Content-Type\", \"value\": \"application/json\"}]}, \"sendBody\": true, \"specifyBody\": \"json\", \"jsonBody\": \"={{ JSON.stringify({ action: 'geocode', address: $json.end_entrega, country: 'BR', language: 'pt-BR', limit: 1 }) }}\", \"options\": {}}}, {\"id\": \"bp\", \"name\": \"BUILD\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [920, 320], \"parameters\": {\"jsCode\": \"// Etapa 42: geocode vem do geo-gateway (action \\\"geocode\\\"); coordenada em `location`.\\n// A edge devolve a lista de enderecos direto no corpo; erro vem como { error: { message } }.\\nconst r0 = $('GEO-COLETA').first().json;\\nconst r1 = $('GEO-ENTREGA').first().json;\\nif (r0 && r0.error) throw new Error('Geocode coleta falhou: ' + (r0.error.message || JSON.stringify(r0).slice(0, 200)));\\nif (r1 && r1.error) throw new Error('Geocode entrega falhou: ' + (r1.error.message || JSON.stringify(r1).slice(0, 200)));\\nconst c0 = Array.isArray(r0) ? r0[0] : null;\\nconst c1 = Array.isArray(r1) ? r1[0] : null;\\nif (!c0 || !c0.location) throw new Error('Geocode coleta falhou: ' + JSON.stringify(r0).slice(0, 200));\\nif (!c1 || !c1.location) throw new Error('Geocode entrega falhou: ' + JSON.stringify(r1).slice(0, 200));\\n\\nconst p = $('PARSE').first().json;\\n\\n// Telefones que a automacao antiga mandava crus viram E.164 (+55...).\\nfunction e164(bruto) {\\n  const digitos = String(bruto || '').replace(/[^0-9]/g, '');\\n  if (!digitos) return '';\\n  const nacional = digitos.startsWith('55') && digitos.length >= 12 ? digitos.slice(2) : digitos;\\n  if (nacional.length < 10 || nacional.length > 11) return '';\\n  return '+55' + nacional;\\n}\\n\\n// vehicle_id (numerico) / serviceType (v3) -> serviceType da Lalamove.\\nconst POR_ID = { '120767': 'MOTORCYCLE', '121120': 'MPV', '666': 'VAN', '120768': 'TRUCK550' };\\nconst POR_NOME = {\\n  MOTORCYCLE: 'MOTORCYCLE', CAR: 'CAR', MPV: 'MPV', VAN: 'VAN',\\n  FRAGILE: 'FRAGILE', TRUCK330: 'TRUCK330', TRUCK550: 'TRUCK550',\\n  TRUCK_LORRY_14FT: 'TRUCK_LORRY_14FT', TRUCK14FT: 'TRUCK_LORRY_14FT',\\n  TRUCK_LORRY_24FT: 'TRUCK_LORRY_24FT', TRUCK24FT: 'TRUCK_LORRY_24FT',\\n};\\nconst serviceType = POR_NOME[(p.service_type || '').toUpperCase()] || POR_ID[p.veiculo] || 'MOTORCYCLE';\\n\\nconst stops = [{\\n  coordinates: { lat: String(c0.location.lat), lng: String(c0.location.lng) },\\n  address: p.end_coleta,\\n}];\\nstops.push({\\n  coordinates: { lat: String(c1.location.lat), lng: String(c1.location.lng) },\\n  address: p.end_entrega,\\n});\\n\\n// A edge persiste a cotacao (persistirCotacao -> lalamove_quotations).\\n// sender/recipients com telefone so existem no pedido (F02).\\nconst corpo = { action: 'quotation', serviceType, language: 'pt_BR', stops, isRouteOptimized: false };\\nif (p.schedule_at) corpo.scheduleAt = p.schedule_at;\\n\\nconst tels = { coleta: e164(p.tel_coleta), entrega: e164(p.tel_dest) };\\n\\nreturn [{ json: {\\n  pedido_referencia: p.pedido_referencia,\\n  service_type: serviceType,\\n  _body: JSON.stringify(corpo),\\n  _tels: JSON.stringify(tels),\\n} }];\"}}, {\"id\": \"rq\", \"name\": \"COTAR\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [1140, 320], \"parameters\": {\"method\": \"POST\", \"url\": \"https://iecgydonctmabiijadsf.supabase.co/functions/v1/lalamove-api\", \"sendHeaders\": true, \"headerParameters\": {\"parameters\": [{\"name\": \"Authorization\", \"value\": \"=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}\"}, {\"name\": \"Content-Type\", \"value\": \"application/json\"}]}, \"sendBody\": true, \"specifyBody\": \"json\", \"jsonBody\": \"={{ $json._body }}\", \"options\": {\"timeout\": 30000}}}, {\"id\": \"pq\", \"name\": \"PARSE-QUOTE\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [1360, 320], \"parameters\": {\"jsCode\": \"const r = $input.first().json;\\nif (r && r.error) {\\n  const msg = typeof r.error === 'string' ? r.error : (r.error.message || JSON.stringify(r.error));\\n  throw new Error('Lalamove recusou a cotacao: ' + msg);\\n}\\nconst q = (r && r.data) || {};\\nif (!q.quotationId) throw new Error('Sem quotationId: ' + JSON.stringify(r).slice(0, 300));\\n\\nconst stops = Array.isArray(q.stops) ? q.stops : [];\\nconst pb = q.priceBreakdown || {};\\nconst dist = q.distance && q.distance.value ? (Number(q.distance.value) / 1000).toFixed(1) + ' km' : '';\\nconst tempo = q.duration && q.duration.value ? Math.round(Number(q.duration.value) / 60) + ' min' : '';\\n\\nreturn [{ json: {\\n  pedido_referencia: $('PARSE').first().json.pedido_referencia,\\n  service_type: $('BUILD').first().json.service_type,\\n  quotation_id: q.quotationId,\\n  stop_coleta: stops[0] ? stops[0].stopId || '' : '',\\n  stop_entrega: stops.length > 1 ? stops[stops.length - 1].stopId || '' : '',\\n  total: pb.total !== undefined ? String(pb.total) : '',\\n  currency: pb.currency || 'BRL',\\n  distancia: dist,\\n  tempo,\\n  expires_at: q.expiresAt || '',\\n  _tels: $('BUILD').first().json._tels,\\n} }];\"}}, {\"id\": \"tr\", \"name\": \"GUARDAR-REF\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [1580, 320], \"parameters\": {\"jsCode\": \"// Guarda os telefones (E.164) da cotacao para o F02, que nao os recebe no webhook.\\n// `lalamove_quotations` nao tem coluna de telefone; a referencia vive em\\n// `lalamove_cotacao_ref`, gravada pela RPC `lalamove_api_gravar_cotacao_ref`\\n// (migration 20261222121500_lalamove_cotacao_ref.sql).\\nconst d = $input.first().json;\\nif (!d.quotation_id) throw new Error('Cotacao sem quotationId: ' + JSON.stringify(d).slice(0, 200));\\nconst tels = JSON.parse(d._tels || '{}');\\n\\nlet ref_ok = true;\\nlet ref_erro = '';\\ntry {\\n  await this.helpers.httpRequest({\\n    method: 'POST',\\n    url: SUPABASE + '/rest/v1/rpc/lalamove_api_gravar_cotacao_ref',\\n    headers: HEADERS,\\n    body: {\\n      p_quotation_id: d.quotation_id,\\n      p_pedido_referencia: d.pedido_referencia || null,\\n      p_tel_coleta: tels.coleta || null,\\n      p_tel_entrega: tels.entrega || null,\\n      p_service_type: d.service_type || null,\\n    },\\n    json: true,\\n    timeout: 10000,\\n  });\\n} catch (e) {\\n  ref_ok = false;\\n  ref_erro = e.message || String(e);\\n}\\n\\nreturn [{ json: { ...d, ref_ok, ref_erro } }];\"}}, {\"id\": \"ok\", \"name\": \"RESPOND\", \"type\": \"n8n-nodes-base.respondToWebhook\", \"typeVersion\": 1.1, \"position\": [1800, 320], \"parameters\": {\"respondWith\": \"json\", \"responseBody\": \"={{ JSON.stringify({\\n  ok: true,\\n  quotationId: $json.quotation_id,\\n  stopIds: [$json.stop_coleta, $json.stop_entrega],\\n  total: $json.total,\\n  totalCurrency: $json.currency,\\n  distancia: $json.distancia,\\n  tempo: $json.tempo,\\n  expiresAt: $json.expires_at,\\n  pedido_referencia: $json.pedido_referencia,\\n  referencia_guardada: $json.ref_ok,\\n}) }}\", \"options\": {\"responseCode\": 200}}}], \"connections\": {\"WEBHOOK\": {\"main\": [[{\"node\": \"PARSE\", \"type\": \"main\", \"index\": 0}]]}, \"PARSE\": {\"main\": [[{\"node\": \"GEO-COLETA\", \"type\": \"main\", \"index\": 0}, {\"node\": \"GEO-ENTREGA\", \"type\": \"main\", \"index\": 0}]]}, \"GEO-COLETA\": {\"main\": [[{\"node\": \"BUILD\", \"type\": \"main\", \"index\": 0}]]}, \"GEO-ENTREGA\": {\"main\": [[{\"node\": \"BUILD\", \"type\": \"main\", \"index\": 0}]]}, \"BUILD\": {\"main\": [[{\"node\": \"COTAR\", \"type\": \"main\", \"index\": 0}]]}, \"COTAR\": {\"main\": [[{\"node\": \"PARSE-QUOTE\", \"type\": \"main\", \"index\": 0}]]}, \"PARSE-QUOTE\": {\"main\": [[{\"node\": \"GUARDAR-REF\", \"type\": \"main\", \"index\": 0}]]}, \"GUARDAR-REF\": {\"main\": [[{\"node\": \"RESPOND\", \"type\": \"main\", \"index\": 0}]]}}, \"settings\": {\"executionOrder\": \"v1\", \"callerPolicy\": \"workflowsFromSameOwner\", \"availableInMCP\": true}, \"meta\": {}}, {\"id\": \"llm-f02\", \"name\": \"LLM-F02 - Pedido Lalamove\", \"active\": true, \"nodes\": [{\"id\": \"s2\", \"name\": \"nota\", \"type\": \"n8n-nodes-base.stickyNote\", \"typeVersion\": 1, \"position\": [-220, -200], \"parameters\": {\"width\": 760, \"height\": 240, \"content\": \"F02 - Pedido Lalamove\\\\n**POST** `/webhook/lalamove-pedido`\\\\n\\\\n**Envia:** `quotation_id` (ou `pedido_referencia`) -> **Recebe:** orderId, link de acompanhamento\\\\n\\\\n> Le a cotacao em `lalamove_quotations` e cria o pedido pela edge `lalamove-api`\\\\n> (action `order`), que grava em `lalamove_orders` e `lalamove_stops`.\", \"color\": 4}}, {\"id\": \"wh\", \"name\": \"WEBHOOK\", \"type\": \"n8n-nodes-base.webhook\", \"typeVersion\": 2, \"position\": [260, 320], \"parameters\": {\"httpMethod\": \"POST\", \"path\": \"lalamove-pedido\", \"responseMode\": \"lastNode\", \"options\": {}}}, {\"id\": \"lr\", \"name\": \"LER-COTACAO\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [480, 320], \"parameters\": {\"jsCode\": \"// Le a cotacao (lalamove_quotations, gravada pelo F01 via lalamove-api) e a\\n// referencia que o F01 guardou em lalamove_cotacao_ref. Substitui o `crm.item.get`.\\nconst i = $input.first().json;\\nconst b = i.body || i;\\nconst txt = (v) => (typeof v === 'string' ? v.trim() : (v === undefined || v === null ? '' : String(v).trim()));\\n\\nconst quotation_id = txt(b.quotation_id);\\nconst pedido_referencia = txt(b.pedido_referencia);\\nif (!quotation_id && !pedido_referencia) {\\n  throw new Error('Informe quotation_id (saida do F01) ou pedido_referencia');\\n}\\n\\nconst base = SUPABASE + '/rest/v1';\\nconst pedir = async (caminho) => {\\n  const resp = await this.helpers.httpRequest({\\n    method: 'GET', url: base + caminho, headers: HEADERS, json: true,\\n    timeout: 10000, ignoreHttpStatusErrors: true,\\n  });\\n  return Array.isArray(resp) ? resp : [];\\n};\\n\\nconst filtro = quotation_id\\n  ? 'quotation_id=eq.' + encodeURIComponent(quotation_id)\\n  : 'pedido_referencia=eq.' + encodeURIComponent(pedido_referencia) + '&order=created_at.desc';\\nconst cotacoes = await pedir('/lalamove_quotations?' + filtro + '&select=*&limit=1');\\nif (!cotacoes.length) {\\n  throw new Error('Cotacao nao encontrada em lalamove_quotations (' + (quotation_id || pedido_referencia) + '). Rode o F01 primeiro.');\\n}\\nconst cot = cotacoes[0];\\n\\nif (cot.expires_at && Date.parse(cot.expires_at) <= Date.now()) {\\n  throw new Error('Cotacao ' + cot.quotation_id + ' venceu em ' + cot.expires_at + '. Cote novamente (F01).');\\n}\\n\\nconst refs = await pedir('/lalamove_cotacao_ref?quotation_id=eq.' + encodeURIComponent(cot.quotation_id) + '&select=*&limit=1');\\nconst ref = refs[0] || {};\\n\\nconst stops = Array.isArray(cot.stops) ? cot.stops : [];\\nconst sc = stops[0] && stops[0].stopId ? stops[0].stopId : '';\\nconst se = stops.length > 1 && stops[stops.length - 1].stopId ? stops[stops.length - 1].stopId : '';\\nif (!sc || !se) throw new Error('A cotacao ' + cot.quotation_id + ' nao veio com stopIds (paradas: ' + stops.length + ')');\\n\\nreturn [{ json: {\\n  quotation_id: cot.quotation_id,\\n  pedido_referencia: pedido_referencia || ref.pedido_referencia || '',\\n  service_type: txt(b.service_type) || cot.service_type || '',\\n  nome_dest: txt(b.nome_dest) || txt(b.destinatario_nome),\\n  nome_remetente: txt(b.nome_remetente),\\n  tel_coleta: txt(b.tel_coleta) || ref.tel_coleta || '',\\n  tel_dest: txt(b.tel_dest) || ref.tel_entrega || '',\\n  referencia: txt(b.referencia) || txt(b.remarks),\\n  stop_coleta: sc,\\n  stop_entrega: se,\\n} }];\"}}, {\"id\": \"bo\", \"name\": \"BUILD\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [700, 320], \"parameters\": {\"jsCode\": \"const d = $('LER-COTACAO').first().json;\\n\\nfunction e164(bruto) {\\n  const digitos = String(bruto || '').replace(/[^0-9]/g, '');\\n  if (!digitos) return '';\\n  const nacional = digitos.startsWith('55') && digitos.length >= 12 ? digitos.slice(2) : digitos;\\n  if (nacional.length < 10 || nacional.length > 11) return '';\\n  return '+55' + nacional;\\n}\\n\\nconst telColeta = e164(d.tel_coleta);\\nconst telDest = e164(d.tel_dest);\\nif (!telColeta) throw new Error('tel_coleta obrigatorio para criar o pedido (ex.: +5511999998888)');\\nif (!telDest) throw new Error('tel_dest obrigatorio para criar o pedido (ex.: +5511999998888)');\\n\\n// A edge revalida preco e, se a cotacao venceu, recota sozinha.\\nconst corpo = {\\n  action: 'order',\\n  quotationId: d.quotation_id,\\n  isPODEnabled: true,\\n  sender: { stopId: d.stop_coleta, name: d.nome_remetente || 'Promo Brindes', phone: telColeta },\\n  recipients: [{\\n    stopId: d.stop_entrega,\\n    name: d.nome_dest || 'Destinatario',\\n    phone: telDest,\\n    ...(d.referencia ? { remarks: d.referencia } : {}),\\n  }],\\n  metadata: {\\n    requiresPod: true,\\n    quotationId: d.quotation_id,\\n    ...(d.pedido_referencia ? { internalOrderId: d.pedido_referencia } : {}),\\n  },\\n};\\nif (d.service_type) corpo.serviceType = d.service_type;\\n\\nreturn [{ json: {\\n  pedido_referencia: d.pedido_referencia,\\n  quotation_id: d.quotation_id,\\n  _body: JSON.stringify(corpo),\\n} }];\"}}, {\"id\": \"po\", \"name\": \"CRIAR-PEDIDO\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [920, 320], \"parameters\": {\"method\": \"POST\", \"url\": \"https://iecgydonctmabiijadsf.supabase.co/functions/v1/lalamove-api\", \"sendHeaders\": true, \"headerParameters\": {\"parameters\": [{\"name\": \"Authorization\", \"value\": \"=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}\"}, {\"name\": \"Content-Type\", \"value\": \"application/json\"}]}, \"sendBody\": true, \"specifyBody\": \"json\", \"jsonBody\": \"={{ $json._body }}\", \"options\": {\"timeout\": 30000}}}, {\"id\": \"p2\", \"name\": \"PARSE-ORDER\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [1140, 320], \"parameters\": {\"jsCode\": \"const r = $input.first().json;\\nif (r && r.error) {\\n  const msg = typeof r.error === 'string' ? r.error : (r.error.message || JSON.stringify(r.error));\\n  throw new Error('Lalamove recusou o pedido: ' + msg);\\n}\\nconst o = (r && r.data) || {};\\nif (!o.orderId) throw new Error('Sem orderId na resposta da edge: ' + JSON.stringify(r).slice(0, 300));\\n\\nconst stops = Array.isArray(o.stops) ? o.stops : [];\\nconst pb = o.priceBreakdown || {};\\n\\nreturn [{ json: {\\n  orderId: o.orderId,\\n  pedido_referencia: $('LER-COTACAO').first().json.pedido_referencia,\\n  quotation_id: $('LER-COTACAO').first().json.quotation_id,\\n  share_link: o.shareLink || '',\\n  status: o.status || '',\\n  total: pb.total !== undefined ? String(pb.total) : '',\\n  stop_coleta: stops[0] ? stops[0].stopId || '' : '',\\n  stop_entrega: stops.length > 1 ? stops[stops.length - 1].stopId || '' : '',\\n} }];\"}}, {\"id\": \"ok\", \"name\": \"RESPOND\", \"type\": \"n8n-nodes-base.respondToWebhook\", \"typeVersion\": 1.1, \"position\": [1360, 320], \"parameters\": {\"respondWith\": \"json\", \"responseBody\": \"={{ JSON.stringify({\\n  ok: true,\\n  orderId: $json.orderId,\\n  shareLink: $json.share_link,\\n  status: $json.status,\\n  total: $json.total,\\n  stopIds: [$json.stop_coleta, $json.stop_entrega],\\n  pedido_referencia: $json.pedido_referencia,\\n}) }}\", \"options\": {\"responseCode\": 200}}}], \"connections\": {\"WEBHOOK\": {\"main\": [[{\"node\": \"LER-COTACAO\", \"type\": \"main\", \"index\": 0}]]}, \"LER-COTACAO\": {\"main\": [[{\"node\": \"BUILD\", \"type\": \"main\", \"index\": 0}]]}, \"BUILD\": {\"main\": [[{\"node\": \"CRIAR-PEDIDO\", \"type\": \"main\", \"index\": 0}]]}, \"CRIAR-PEDIDO\": {\"main\": [[{\"node\": \"PARSE-ORDER\", \"type\": \"main\", \"index\": 0}]]}, \"PARSE-ORDER\": {\"main\": [[{\"node\": \"RESPOND\", \"type\": \"main\", \"index\": 0}]]}}, \"settings\": {\"executionOrder\": \"v1\", \"callerPolicy\": \"workflowsFromSameOwner\", \"availableInMCP\": true}, \"meta\": {}}, {\"id\": \"llm-f03\", \"name\": \"LLM-F03 - Eventos Lalamove\", \"active\": true, \"nodes\": [{\"id\": \"s3\", \"name\": \"nota\", \"type\": \"n8n-nodes-base.stickyNote\", \"typeVersion\": 1, \"position\": [-220, -200], \"parameters\": {\"width\": 760, \"height\": 240, \"content\": \"F03 - Eventos / rastreamento Lalamove\\\\n**POST** `/webhook/lalamove-eventos` -> **Responde 200 na hora**\\\\n\\\\n> Desde o desligamento do Bitrix24 o webhook oficial da Lalamove e a edge\\\\n> `lalamove-webhook`, que grava status, historico, POP e POD. Este fluxo\\\\n> fica como ponte opcional: recebe o evento, normaliza e, quando o pedido\\\\n> e concluido, aciona o F04 para conferir as provas.\", \"color\": 4}}, {\"id\": \"wh\", \"name\": \"WEBHOOK\", \"type\": \"n8n-nodes-base.webhook\", \"typeVersion\": 2, \"position\": [260, 320], \"parameters\": {\"httpMethod\": \"POST\", \"path\": \"lalamove-eventos\", \"responseMode\": \"lastNode\", \"options\": {}}}, {\"id\": \"me\", \"name\": \"MAP-EVENT\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [480, 320], \"parameters\": {\"jsCode\": \"// Normaliza o evento da Lalamove. Substitui o mapeamento para os estagios do\\n// Bitrix (PREPARATION/IN_PROCESS/WON/LOSE): o status agora vive em\\n// `lalamove_orders.status` + `lalamove_status_history`, gravados pela edge\\n// `lalamove-webhook`, que e a URL oficial registrada na Lalamove.\\nconst i = $input.first().json;\\nconst b = i.body || i;\\nconst dados = (b && b.data && typeof b.data === 'object') ? b.data : b;\\n\\nconst txt = (v) => (typeof v === 'string' ? v.trim() : (v === undefined || v === null ? '' : String(v).trim()));\\n\\nconst orderId = txt(dados.orderId) || txt(dados.order_id);\\nif (!orderId) throw new Error('Evento sem orderId: ' + JSON.stringify(b).slice(0, 200));\\n\\nconst event = (txt(dados.status) || txt(dados.event) || '').toUpperCase();\\nconst eventId = txt(dados.eventId) || txt(dados.event_id);\\n\\n// POP/POD chegam no fim da entrega; o F04 confirma pela API.\\nconst precisaProva = ['COMPLETED', 'DELIVERED'].indexOf(event) >= 0;\\n\\nreturn [{ json: {\\n  orderId,\\n  event,\\n  eventId,\\n  precisa_prova: precisaProva,\\n  recebido_em: new Date().toISOString(),\\n} }];\"}}, {\"id\": \"ifp\", \"name\": \"PRECISA-PROVA\", \"type\": \"n8n-nodes-base.if\", \"typeVersion\": 2, \"position\": [700, 320], \"parameters\": {\"conditions\": {\"conditions\": [{\"id\": \"pp\", \"leftValue\": \"={{ $json.precisa_prova }}\", \"rightValue\": true, \"operator\": {\"type\": \"boolean\", \"operation\": \"equals\"}}], \"options\": {}}}}, {\"id\": \"ack\", \"name\": \"RESPOND-200\", \"type\": \"n8n-nodes-base.respondToWebhook\", \"typeVersion\": 1.1, \"position\": [920, 200], \"parameters\": {\"respondWith\": \"json\", \"responseBody\": \"={{ JSON.stringify({ ok: true, orderId: $json.orderId, event: $json.event }) }}\", \"options\": {\"responseCode\": 200}}}, {\"id\": \"wp\", \"name\": \"ACIONAR-F04\", \"type\": \"n8n-nodes-base.executeWorkflow\", \"typeVersion\": 1.2, \"position\": [920, 440], \"parameters\": {\"source\": \"database\", \"workflowId\": {\"__rl\": true, \"mode\": \"list\", \"value\": \"llm-f04\", \"cachedResultName\": \"LLM-F04 - POP/POD Lalamove\"}, \"workflowInputs\": {\"mappingMode\": \"defineBelow\", \"value\": {}}, \"options\": {}}}, {\"id\": \"fin\", \"name\": \"FIM\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [1140, 440], \"parameters\": {\"jsCode\": \"return [{ json: { ok: true, orderId: $json.orderId, event: $json.event, acao: 'sem prova a confirmar' } }];\"}}], \"connections\": {\"WEBHOOK\": {\"main\": [[{\"node\": \"MAP-EVENT\", \"type\": \"main\", \"index\": 0}]]}, \"MAP-EVENT\": {\"main\": [[{\"node\": \"PRECISA-PROVA\", \"type\": \"main\", \"index\": 0}]]}, \"ACIONAR-F04\": {\"main\": [[{\"node\": \"FIM\", \"type\": \"main\", \"index\": 0}]]}, \"PRECISA-PROVA\": {\"main\": [[{\"node\": \"RESPOND-200\", \"type\": \"main\", \"index\": 0}], [{\"node\": \"ACIONAR-F04\", \"type\": \"main\", \"index\": 0}]]}}, \"settings\": {\"executionOrder\": \"v1\", \"callerPolicy\": \"workflowsFromSameOwner\", \"availableInMCP\": true}, \"meta\": {}}, {\"id\": \"llm-f04\", \"name\": \"LLM-F04 - POP/POD Lalamove\", \"active\": true, \"nodes\": [{\"id\": \"s4\", \"name\": \"nota\", \"type\": \"n8n-nodes-base.stickyNote\", \"typeVersion\": 1, \"position\": [-220, -200], \"parameters\": {\"width\": 760, \"height\": 240, \"content\": \"F04 - POP/POD Lalamove\\\\n**POST** `/webhook/lalamove-pod` - orderId no corpo\\\\n\\\\n> Busca o pedido na Lalamove e confirma POP e POD. A gravacao e feita pela\\\\n> edge `lalamove-api` (action `get-order` -> `lalamove_stop_proofs`), a mesma\\\\n> que o webhook da Lalamove usa. Nao ha mais Bitrix no caminho.\", \"color\": 4}}, {\"id\": \"wh\", \"name\": \"WEBHOOK\", \"type\": \"n8n-nodes-base.webhook\", \"typeVersion\": 2, \"position\": [260, 320], \"parameters\": {\"httpMethod\": \"POST\", \"path\": \"lalamove-pod\", \"responseMode\": \"lastNode\", \"options\": {}}}, {\"id\": \"pi\", \"name\": \"PARSE-INPUT\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [480, 320], \"parameters\": {\"jsCode\": \"// POP/POD nao vao mais para o Bitrix (SPA 1690) nem geram comentario de timeline.\\n// A prova e buscada na Lalamove e gravada pela edge `lalamove-api` action\\n// `get-order`, que sincroniza `lalamove_stop_proofs` + `lalamove_orders.pod_received`.\\nconst i = $input.first().json;\\nconst b = i.body || i;\\nconst txt = (v) => (typeof v === 'string' ? v.trim() : (v === undefined || v === null ? '' : String(v).trim()));\\n\\nconst orderId = txt(b.orderId) || txt(b.order_id);\\nif (!orderId) throw new Error('orderId obrigatorio (saida do F02 ou do evento)');\\n\\nreturn [{ json: { orderId, _body: JSON.stringify({ action: 'get-order', orderId }) } }];\"}}, {\"id\": \"go\", \"name\": \"BUSCAR-PEDIDO\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [700, 320], \"parameters\": {\"method\": \"POST\", \"url\": \"https://iecgydonctmabiijadsf.supabase.co/functions/v1/lalamove-api\", \"sendHeaders\": true, \"headerParameters\": {\"parameters\": [{\"name\": \"Authorization\", \"value\": \"=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}\"}, {\"name\": \"Content-Type\", \"value\": \"application/json\"}]}, \"sendBody\": true, \"specifyBody\": \"json\", \"jsonBody\": \"={{ $json._body }}\", \"options\": {\"timeout\": 30000}}}, {\"id\": \"pp\", \"name\": \"PARSE-POP-POD\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [920, 320], \"parameters\": {\"jsCode\": \"const r = $input.first().json;\\nif (r && r.error) {\\n  const msg = typeof r.error === 'string' ? r.error : (r.error.message || JSON.stringify(r.error));\\n  throw new Error('Falha ao buscar o pedido na Lalamove: ' + msg);\\n}\\nconst pacote = (r && r.data) || {};\\nconst o = pacote.lalamove || pacote;\\n\\nconst stops = Array.isArray(o.stops) ? o.stops : [];\\nconst prova = (s) => {\\n  const p = (s && (s.proofOfDelivery || s.proofOfPickup)) || {};\\n  return !!(p.signature || p.photo || p.recipientName || p.time || (Array.isArray(p.proofs) && p.proofs.length));\\n};\\nconst pop = stops.length > 0 ? prova(stops[0]) : false;\\nconst pod = stops.length > 1 ? prova(stops[stops.length - 1]) : false;\\n\\nreturn [{ json: {\\n  ok: true,\\n  orderId: o.orderId || $('PARSE-INPUT').first().json.orderId,\\n  status: o.status || '',\\n  pop_realizado: pop,\\n  pod_realizado: pod,\\n  gravado_no_banco: true,\\n  pedido_referencia: (o.metadata && o.metadata.internalOrderId) || '',\\n} }];\"}}, {\"id\": \"ok\", \"name\": \"RESPOND\", \"type\": \"n8n-nodes-base.respondToWebhook\", \"typeVersion\": 1.1, \"position\": [1140, 320], \"parameters\": {\"respondWith\": \"json\", \"responseBody\": \"={{ JSON.stringify({\\n  ok: true,\\n  orderId: $json.orderId,\\n  status: $json.status,\\n  popRealizado: $json.pop_realizado,\\n  podRealizado: $json.pod_realizado,\\n}) }}\", \"options\": {\"responseCode\": 200}}}], \"connections\": {\"WEBHOOK\": {\"main\": [[{\"node\": \"PARSE-INPUT\", \"type\": \"main\", \"index\": 0}]]}, \"PARSE-INPUT\": {\"main\": [[{\"node\": \"BUSCAR-PEDIDO\", \"type\": \"main\", \"index\": 0}]]}, \"BUSCAR-PEDIDO\": {\"main\": [[{\"node\": \"PARSE-POP-POD\", \"type\": \"main\", \"index\": 0}]]}, \"PARSE-POP-POD\": {\"main\": [[{\"node\": \"RESPOND\", \"type\": \"main\", \"index\": 0}]]}}, \"settings\": {\"executionOrder\": \"v1\", \"callerPolicy\": \"workflowsFromSameOwner\", \"availableInMCP\": true}, \"meta\": {}}];\n\nconst H = { 'X-N8N-API-KEY': API_KEY, 'Content-Type': 'application/json' };\nconst api = async (metodo, caminho, corpo) => await this.helpers.httpRequest({\n  method: metodo,\n  url: API_URL + caminho,\n  headers: H,\n  body: corpo,\n  json: true,\n  timeout: 60000,\n  ignoreHttpStatusErrors: true,\n});\n\nconst existentes = await api('GET', '/workflows?limit=250');\nconst lista = (existentes && (existentes.data || existentes)) || [];\nconst porNome = {};\nfor (const w of (Array.isArray(lista) ? lista : [])) porNome[w.name] = w;\n\nconst summary = [];\nconst webhooks = [];\nfor (const f of FLOWS) {\n  const corpo = { name: f.name, nodes: f.nodes, connections: f.connections, settings: f.settings };\n  const atual = porNome[f.name];\n  let id = atual && atual.id;\n  if (id) {\n    await api('PUT', '/workflows/' + id, corpo);\n    summary.push({ fluxo: f.name, acao: 'ATUALIZADO', id });\n  } else {\n    const novo = await api('POST', '/workflows', corpo);\n    const criado = (novo && (novo.data || novo)) || {};\n    id = criado.id;\n    if (!id) throw new Error('n8n nao devolveu id para ' + f.name + ': ' + JSON.stringify(novo).slice(0, 300));\n    summary.push({ fluxo: f.name, acao: 'CRIADO', id });\n  }\n  await api('PATCH', '/workflows/' + id, { active: true });\n  for (const n of f.nodes) {\n    if (n.type === 'n8n-nodes-base.webhook') {\n      webhooks.push({ fluxo: f.name, metodo: 'POST',\n                      url: 'https://webhook.atomicabr.com.br/webhook/' + n.parameters.path });\n    }\n  }\n}\n\nconst next_steps = [\n  'Registrar o webhook oficial na Lalamove: POST /functions/v1/lalamove-api com {\"action\":\"set-webhook\",\"url\":\"https://iecgydonctmabiijadsf.supabase.co/functions/v1/lalamove-webhook\"}',\n  'Conferir em Settings > Variables que SUPABASE_SERVICE_ROLE_KEY existe e que a RPC lalamove_api_gravar_cotacao_ref foi aplicada (migration 20261222120000)',\n  'Disparar uma cotacao e um pedido reais e acompanhar em lalamove_quotations / lalamove_orders',\n];\n\nreturn [{ json: { summary, webhooks, next_steps } }];"
+          }
+        },
+        {
+          "id": "ok",
+          "name": "RESPOND",
+          "type": "n8n-nodes-base.respondToWebhook",
+          "typeVersion": 1.1,
+          "position": [
+            700,
+            320
+          ],
+          "parameters": {
+            "respondWith": "json",
+            "responseBody": "={{ JSON.stringify($json) }}",
+            "options": {
+              "responseCode": 200
             }
-          ]
-        ]
-      },
-      "🗺️ Map Event": {
-        "main": [
-          [
-            {
-              "node": "🔗 Build Search",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "🔗 Build Search": {
-        "main": [
-          [
-            {
-              "node": "🔍 Find SPA",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "🔍 Find SPA": {
-        "main": [
-          [
-            {
-              "node": "📝 Build Update",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "📝 Build Update": {
-        "main": [
-          [
-            {
-              "node": "💾 Bitrix24 Update",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "💾 Bitrix24 Update": {
-        "main": [
-          [
-            {
-              "node": "🖼️ Trigger POD",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      }
-    },
-    "settings": {
-      "executionOrder": "v1",
-      "callerPolicy": "workflowsFromSameOwner",
-      "availableInMCP": true
-    },
-    "meta": {}
-  },
-  {
-    "id": "llm-f04",
-    "name": "🖼️ LLM-F04 — POP+POD Lalamove",
-    "active": true,
-    "nodes": [
-      {
-        "id": "s4",
-        "name": "📋",
-        "type": "n8n-nodes-base.stickyNote",
-        "typeVersion": 1,
-        "position": [
-          -220,
-          -200
-        ],
-        "parameters": {
-          "width": 820,
-          "height": 180,
-          "content": "## 🖼️ F04 — POP + POD (Proof of Pickup + Delivery)\n**POST** `/webhook/lalamove-pod`  \nChamado automaticamente pelo F03 em ORDER_DELIVERED/ORDER_COMPLETED\n\n**Fluxo:** spa_id + orderId → GET /v3/orders → extrai POP (coleta) + POD (entrega) → atualiza B24 (flags + stage WON) + adiciona comment de timeline com as fotos\n\n> `stops[0].POP.imageUrls[]` = fotos coleta | `stops[-1].POD.image` = foto entrega",
-          "color": 3
+          }
         }
-      },
-      {
-        "id": "wh",
-        "name": "🎯 Webhook POD",
-        "type": "n8n-nodes-base.webhook",
-        "typeVersion": 2,
-        "position": [
-          260,
-          320
-        ],
-        "parameters": {
-          "httpMethod": "POST",
-          "path": "lalamove-pod",
-          "responseMode": "lastNode",
-          "options": {}
-        }
-      },
-      {
-        "id": "pp",
-        "name": "📥 Parse Input",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          480,
-          320
-        ],
-        "parameters": {
-          "jsCode": "const b = ($input.first().json.body || $input.first().json);\nif (!b.orderId) throw new Error('orderId ausente');\nif (!b.spa_id)  throw new Error('spa_id ausente');\nreturn [{ json: {\n  spa_id:      String(b.spa_id),\n  orderId:     String(b.orderId),\n  category_id: b.category_id || 730,\n} }];"
-        }
-      },
-      {
-        "id": "hg",
-        "name": "🔐 HMAC GET",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          700,
-          320
-        ],
-        "parameters": {
-          "jsCode": "const crypto  = require('crypto');\nconst orderId = $json.orderId;\nconst path    = '/v3/orders/' + orderId;\nconst ts      = Date.now().toString();\nconst raw     = ts + '\\r\\nGET\\r\\n' + path + '\\r\\n\\r\\n';\nconst sig     = crypto.createHmac('sha256','{{ $env.LALAMOVE_HMAC_SECRET }}').update(raw).digest('hex');\nreturn [{ json: { ...$json,\n  _auth: 'hmac {{ $env.LALAMOVE_API_KEY }}:' + ts + ':' + sig,\n  _url:  'https://rest.lalamove.com' + path,\n} }];"
-        }
-      },
-      {
-        "id": "go",
-        "name": "📦 GET Order",
-        "type": "n8n-nodes-base.httpRequest",
-        "typeVersion": 4.2,
-        "position": [
-          920,
-          320
-        ],
-        "parameters": {
-          "method": "GET",
-          "url": "={{ $json._url }}",
-          "sendHeaders": true,
-          "headerParameters": {
-            "parameters": [
+      ],
+      "connections": {
+        "WEBHOOK": {
+          "main": [
+            [
               {
-                "name": "Authorization",
-                "value": "={{ $json._auth }}"
-              },
-              {
-                "name": "Market",
-                "value": "BR"
+                "node": "BOOTSTRAP",
+                "type": "main",
+                "index": 0
               }
             ]
-          },
-          "options": {}
-        }
-      },
-      {
-        "id": "pa",
-        "name": "📊 Parse POP+POD",
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          1140,
-          320
-        ],
-        "parameters": {
-          "jsCode": "const o = $('📦 GET Order').first().json;\nconst d = $('📥 Parse Input').first().json;\n\n// A resposta real é: { data: { stops: [...] } }\nconst stops = (o.data?.stops || o.stops || []);\nif (!stops.length) throw new Error('Nenhum stop retornado para orderId=' + d.orderId);\n\n// ── Stop 0 = COLETA → campo POP\nconst firstStop = stops[0] || {};\nconst popImages  = firstStop.POP?.imageUrls || [];   // array de URLs\nconst pickedUpAt = firstStop.POP?.pickedUpAt || '';  // ISO timestamp\n\n// ── Stop final = ENTREGA → campo POD\nconst lastStop    = stops[stops.length - 1] || {};\nconst podImage    = lastStop.POD?.image || '';         // URL única (string)\nconst deliveredAt = lastStop.POD?.deliveredAt || '';  // ISO timestamp\nconst podStatus   = lastStop.POD?.status || '';       // 'DELIVERED'\n\nconst hasPOD = !!podImage;\nconst hasPOP = popImages.length > 0;\n\nconst token = $env.B24_TOKEN;\nif (!token) throw new Error('B24_TOKEN não configurado em n8n → Settings → Variables');\n\n// ── Montar texto do comentário de timeline\nconst lines = ['📦 Pedido Lalamove concluído — ' + d.orderId];\nif (hasPOP) {\n  lines.push('');\n  lines.push('📷 Foto de Coleta (POP):');\n  popImages.forEach((url, i) => lines.push('  ' + (i+1) + '. ' + url));\n  if (pickedUpAt) lines.push('  ⏱ Coletado em: ' + pickedUpAt);\n}\nif (hasPOD) {\n  lines.push('');\n  lines.push('✅ Foto de Entrega (POD):');\n  lines.push('  ' + podImage);\n  if (deliveredAt) lines.push('  ⏱ Entregue em: ' + deliveredAt);\n}\nif (!hasPOP && !hasPOD) lines.push('⚠️ Sem fotos registradas.');\nconst commentText = lines.join('\\n');\n\nconst B24 = 'https://promobrindes.bitrix24.com.br/rest/1/' + token;\n\nreturn [{ json: {\n  orderId:      d.orderId,\n  spa_id:       d.spa_id,\n  category_id:  d.category_id || 730,\n  // POP\n  popImages, pickedUpAt, hasPOP,\n  // POD\n  podImage, deliveredAt, podStatus, hasPOD,\n  // Texto timeline\n  commentText,\n  // URLs Bitrix24\n  _update_url:   B24 + '/crm.item.update',\n  _update_body:  JSON.stringify({\n    entityTypeId: 1690,\n    id: parseInt(d.spa_id),\n    fields: {\n      stageId:               'DT1690_' + (d.category_id || 730) + ':WON',\n      ufCrm276_1760014914:   'Y',\n      ufCrm276_1760015259:   hasPOD ? 'Y' : 'N',\n    }\n  }),\n  _comment_url:  B24 + '/crm.timeline.comment.add',\n  _comment_body: JSON.stringify({\n    fields: {\n      ENTITY_TYPE: 'dynamic_1690',\n      ENTITY_ID:   parseInt(d.spa_id),\n      COMMENT:     commentText,\n    }\n  }),\n} }];"
-        }
-      },
-      {
-        "id": "b4",
-        "name": "💾 B24 → WON",
-        "type": "n8n-nodes-base.httpRequest",
-        "typeVersion": 4.2,
-        "position": [
-          1360,
-          320
-        ],
-        "parameters": {
-          "method": "POST",
-          "url": "={{ $json._update_url }}",
-          "sendBody": true,
-          "specifyBody": "json",
-          "jsonBody": "={{ $json._update_body }}",
-          "options": {}
-        }
-      },
-      {
-        "id": "tc",
-        "name": "📝 Timeline Comment",
-        "type": "n8n-nodes-base.httpRequest",
-        "typeVersion": 4.2,
-        "position": [
-          1580,
-          320
-        ],
-        "parameters": {
-          "method": "POST",
-          "url": "={{ $('📊 Parse POP+POD').first().json._comment_url }}",
-          "sendBody": true,
-          "specifyBody": "json",
-          "jsonBody": "={{ $('📊 Parse POP+POD').first().json._comment_body }}",
-          "options": {
-            "response": {
-              "response": {
-                "neverError": true
+          ]
+        },
+        "BOOTSTRAP": {
+          "main": [
+            [
+              {
+                "node": "RESPOND",
+                "type": "main",
+                "index": 0
               }
+            ]
+          ]
+        }
+      },
+      "settings": {
+        "executionOrder": "v1",
+        "callerPolicy": "workflowsFromSameOwner",
+        "availableInMCP": true
+      },
+      "meta": {}
+    },
+    {
+      "id": "llm-f01",
+      "name": "LLM-F01 - Cotacao Lalamove",
+      "active": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "nota",
+          "type": "n8n-nodes-base.stickyNote",
+          "typeVersion": 1,
+          "position": [
+            -220,
+            -200
+          ],
+          "parameters": {
+            "width": 760,
+            "height": 240,
+            "content": "F01 - Cotacao Lalamove\\n**POST** `/webhook/lalamove-cotacao`\\n\\n**Envia:** origem, destino, contatos, veiculo -> **Recebe:** quotationId, stopIds, preco\\n\\n> Grava em `lalamove_quotations` pela edge `lalamove-api` (action `quotation`).\\n> n8n -> Settings -> Variables: `SUPABASE_SERVICE_ROLE_KEY` (geocode via `geo-gateway`).",
+            "color": 4
+          }
+        },
+        {
+          "id": "wh",
+          "name": "WEBHOOK",
+          "type": "n8n-nodes-base.webhook",
+          "typeVersion": 2,
+          "position": [
+            260,
+            320
+          ],
+          "parameters": {
+            "httpMethod": "POST",
+            "path": "lalamove-cotacao",
+            "responseMode": "lastNode",
+            "options": {}
+          }
+        },
+        {
+          "id": "p1",
+          "name": "PARSE",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "position": [
+            480,
+            320
+          ],
+          "parameters": {
+            "jsCode": "// Item Bitrix24->proprio: nao le mais campos do SPA (ufCrm276_*).\n// Aceita o formato proprio e o formato antigo em que a automacao do Bitrix\n// mandava o item do SPA inteiro (os mesmos dados sem o prefixo ufCrm276_).\nconst i = $input.first().json;\nconst b = i.body || i;\n\nconst txt = (v) => (typeof v === 'string' ? v.trim() : (v === undefined || v === null ? '' : String(v).trim()));\nconst primeiro = (v) => (Array.isArray(v) ? txt(v[0]) : txt(v));\n\nconst end_coleta = txt(b.end_coleta);\nconst end_entrega = txt(b.end_entrega);\nif (!end_coleta) throw new Error('end_coleta obrigatorio');\nif (!end_entrega) throw new Error('end_entrega obrigatorio');\n\nconst tel_coleta = primeiro(b.tel_coleta);\nif (!tel_coleta) throw new Error('tel_coleta obrigatorio (DDD + numero, ex.: 11999998888)');\n\nreturn [{ json: {\n  pedido_referencia: txt(b.pedido_referencia),\n  end_coleta,\n  end_entrega,\n  tel_coleta,\n  tel_dest: primeiro(b.tel_dest),\n  nome_dest: txt(b.nome_dest),\n  referencia: txt(b.referencia),\n  veiculo: primeiro(b.veiculo) || '120767',\n  service_type: txt(b.service_type),\n  schedule_at: txt(b.schedule_at),\n} }];"
+          }
+        },
+        {
+          "id": "g0",
+          "name": "GEO-COLETA",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 4.2,
+          "position": [
+            700,
+            180
+          ],
+          "parameters": {
+            "method": "POST",
+            "url": "https://iecgydonctmabiijadsf.supabase.co/functions/v1/geo-gateway",
+            "sendHeaders": true,
+            "headerParameters": {
+              "parameters": [
+                {
+                  "name": "Authorization",
+                  "value": "=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}"
+                },
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ]
+            },
+            "sendBody": true,
+            "specifyBody": "json",
+            "jsonBody": "={{ JSON.stringify({ action: 'geocode', address: $json.end_coleta, country: 'BR', language: 'pt-BR', limit: 1 }) }}",
+            "options": {}
+          }
+        },
+        {
+          "id": "g1",
+          "name": "GEO-ENTREGA",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 4.2,
+          "position": [
+            700,
+            460
+          ],
+          "parameters": {
+            "method": "POST",
+            "url": "https://iecgydonctmabiijadsf.supabase.co/functions/v1/geo-gateway",
+            "sendHeaders": true,
+            "headerParameters": {
+              "parameters": [
+                {
+                  "name": "Authorization",
+                  "value": "=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}"
+                },
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ]
+            },
+            "sendBody": true,
+            "specifyBody": "json",
+            "jsonBody": "={{ JSON.stringify({ action: 'geocode', address: $json.end_entrega, country: 'BR', language: 'pt-BR', limit: 1 }) }}",
+            "options": {}
+          }
+        },
+        {
+          "id": "bp",
+          "name": "BUILD",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "position": [
+            920,
+            320
+          ],
+          "parameters": {
+            "jsCode": "// Etapa 42: geocode vem do geo-gateway (action \"geocode\"); coordenada em `location`.\n// A edge devolve a lista de enderecos direto no corpo; erro vem como { error: { message } }.\nconst r0 = $('GEO-COLETA').first().json;\nconst r1 = $('GEO-ENTREGA').first().json;\nif (r0 && r0.error) throw new Error('Geocode coleta falhou: ' + (r0.error.message || JSON.stringify(r0).slice(0, 200)));\nif (r1 && r1.error) throw new Error('Geocode entrega falhou: ' + (r1.error.message || JSON.stringify(r1).slice(0, 200)));\nconst c0 = Array.isArray(r0) ? r0[0] : null;\nconst c1 = Array.isArray(r1) ? r1[0] : null;\nif (!c0 || !c0.location) throw new Error('Geocode coleta falhou: ' + JSON.stringify(r0).slice(0, 200));\nif (!c1 || !c1.location) throw new Error('Geocode entrega falhou: ' + JSON.stringify(r1).slice(0, 200));\n\nconst p = $('PARSE').first().json;\n\n// Telefones que a automacao antiga mandava crus viram E.164 (+55...).\nfunction e164(bruto) {\n  const digitos = String(bruto || '').replace(/[^0-9]/g, '');\n  if (!digitos) return '';\n  const nacional = digitos.startsWith('55') && digitos.length >= 12 ? digitos.slice(2) : digitos;\n  if (nacional.length < 10 || nacional.length > 11) return '';\n  return '+55' + nacional;\n}\n\n// vehicle_id (numerico) / serviceType (v3) -> serviceType da Lalamove.\nconst POR_ID = { '120767': 'MOTORCYCLE', '121120': 'MPV', '666': 'VAN', '120768': 'TRUCK550' };\nconst POR_NOME = {\n  MOTORCYCLE: 'MOTORCYCLE', CAR: 'CAR', MPV: 'MPV', VAN: 'VAN',\n  FRAGILE: 'FRAGILE', TRUCK330: 'TRUCK330', TRUCK550: 'TRUCK550',\n  TRUCK_LORRY_14FT: 'TRUCK_LORRY_14FT', TRUCK14FT: 'TRUCK_LORRY_14FT',\n  TRUCK_LORRY_24FT: 'TRUCK_LORRY_24FT', TRUCK24FT: 'TRUCK_LORRY_24FT',\n};\nconst serviceType = POR_NOME[(p.service_type || '').toUpperCase()] || POR_ID[p.veiculo] || 'MOTORCYCLE';\n\nconst stops = [{\n  coordinates: { lat: String(c0.location.lat), lng: String(c0.location.lng) },\n  address: p.end_coleta,\n}];\nstops.push({\n  coordinates: { lat: String(c1.location.lat), lng: String(c1.location.lng) },\n  address: p.end_entrega,\n});\n\n// A edge persiste a cotacao (persistirCotacao -> lalamove_quotations).\n// sender/recipients com telefone so existem no pedido (F02).\nconst corpo = { action: 'quotation', serviceType, language: 'pt_BR', stops, isRouteOptimized: false };\nif (p.schedule_at) corpo.scheduleAt = p.schedule_at;\n\nconst tels = { coleta: e164(p.tel_coleta), entrega: e164(p.tel_dest) };\n\nreturn [{ json: {\n  pedido_referencia: p.pedido_referencia,\n  service_type: serviceType,\n  _body: JSON.stringify(corpo),\n  _tels: JSON.stringify(tels),\n} }];"
+          }
+        },
+        {
+          "id": "rq",
+          "name": "COTAR",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 4.2,
+          "position": [
+            1140,
+            320
+          ],
+          "parameters": {
+            "method": "POST",
+            "url": "https://iecgydonctmabiijadsf.supabase.co/functions/v1/lalamove-api",
+            "sendHeaders": true,
+            "headerParameters": {
+              "parameters": [
+                {
+                  "name": "Authorization",
+                  "value": "=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}"
+                },
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ]
+            },
+            "sendBody": true,
+            "specifyBody": "json",
+            "jsonBody": "={{ $json._body }}",
+            "options": {
+              "timeout": 30000
+            }
+          }
+        },
+        {
+          "id": "pq",
+          "name": "PARSE-QUOTE",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "position": [
+            1360,
+            320
+          ],
+          "parameters": {
+            "jsCode": "const r = $input.first().json;\nif (r && r.error) {\n  const msg = typeof r.error === 'string' ? r.error : (r.error.message || JSON.stringify(r.error));\n  throw new Error('Lalamove recusou a cotacao: ' + msg);\n}\nconst q = (r && r.data) || {};\nif (!q.quotationId) throw new Error('Sem quotationId: ' + JSON.stringify(r).slice(0, 300));\n\nconst stops = Array.isArray(q.stops) ? q.stops : [];\nconst pb = q.priceBreakdown || {};\nconst dist = q.distance && q.distance.value ? (Number(q.distance.value) / 1000).toFixed(1) + ' km' : '';\nconst tempo = q.duration && q.duration.value ? Math.round(Number(q.duration.value) / 60) + ' min' : '';\n\nreturn [{ json: {\n  pedido_referencia: $('PARSE').first().json.pedido_referencia,\n  service_type: $('BUILD').first().json.service_type,\n  quotation_id: q.quotationId,\n  stop_coleta: stops[0] ? stops[0].stopId || '' : '',\n  stop_entrega: stops.length > 1 ? stops[stops.length - 1].stopId || '' : '',\n  total: pb.total !== undefined ? String(pb.total) : '',\n  currency: pb.currency || 'BRL',\n  distancia: dist,\n  tempo,\n  expires_at: q.expiresAt || '',\n  _tels: $('BUILD').first().json._tels,\n} }];"
+          }
+        },
+        {
+          "id": "tr",
+          "name": "GUARDAR-REF",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "position": [
+            1580,
+            320
+          ],
+          "parameters": {
+            "jsCode": "// Guarda os telefones (E.164) da cotacao para o F02, que nao os recebe no webhook.\n// `lalamove_quotations` nao tem coluna de telefone; a referencia vive em\n// `lalamove_cotacao_ref`, gravada pela RPC `lalamove_api_gravar_cotacao_ref`\n// (migration 20261222121500_lalamove_cotacao_ref.sql).\nconst d = $input.first().json;\nif (!d.quotation_id) throw new Error('Cotacao sem quotationId: ' + JSON.stringify(d).slice(0, 200));\nconst tels = JSON.parse(d._tels || '{}');\n\nlet ref_ok = true;\nlet ref_erro = '';\ntry {\n  await this.helpers.httpRequest({\n    method: 'POST',\n    url: SUPABASE + '/rest/v1/rpc/lalamove_api_gravar_cotacao_ref',\n    headers: HEADERS,\n    body: {\n      p_quotation_id: d.quotation_id,\n      p_pedido_referencia: d.pedido_referencia || null,\n      p_tel_coleta: tels.coleta || null,\n      p_tel_entrega: tels.entrega || null,\n      p_service_type: d.service_type || null,\n    },\n    json: true,\n    timeout: 10000,\n  });\n} catch (e) {\n  ref_ok = false;\n  ref_erro = e.message || String(e);\n}\n\nreturn [{ json: { ...d, ref_ok, ref_erro } }];"
+          }
+        },
+        {
+          "id": "ok",
+          "name": "RESPOND",
+          "type": "n8n-nodes-base.respondToWebhook",
+          "typeVersion": 1.1,
+          "position": [
+            1800,
+            320
+          ],
+          "parameters": {
+            "respondWith": "json",
+            "responseBody": "={{ JSON.stringify({\n  ok: true,\n  quotationId: $json.quotation_id,\n  stopIds: [$json.stop_coleta, $json.stop_entrega],\n  total: $json.total,\n  totalCurrency: $json.currency,\n  distancia: $json.distancia,\n  tempo: $json.tempo,\n  expiresAt: $json.expires_at,\n  pedido_referencia: $json.pedido_referencia,\n  referencia_guardada: $json.ref_ok,\n}) }}",
+            "options": {
+              "responseCode": 200
             }
           }
         }
+      ],
+      "connections": {
+        "WEBHOOK": {
+          "main": [
+            [
+              {
+                "node": "PARSE",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "PARSE": {
+          "main": [
+            [
+              {
+                "node": "GEO-COLETA",
+                "type": "main",
+                "index": 0
+              },
+              {
+                "node": "GEO-ENTREGA",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "GEO-COLETA": {
+          "main": [
+            [
+              {
+                "node": "BUILD",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "GEO-ENTREGA": {
+          "main": [
+            [
+              {
+                "node": "BUILD",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "BUILD": {
+          "main": [
+            [
+              {
+                "node": "COTAR",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "COTAR": {
+          "main": [
+            [
+              {
+                "node": "PARSE-QUOTE",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "PARSE-QUOTE": {
+          "main": [
+            [
+              {
+                "node": "GUARDAR-REF",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "GUARDAR-REF": {
+          "main": [
+            [
+              {
+                "node": "RESPOND",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
       },
-      {
-        "id": "ok",
-        "name": "✅ Respond",
-        "type": "n8n-nodes-base.respondToWebhook",
-        "typeVersion": 1.1,
-        "position": [
-          1800,
-          320
-        ],
-        "parameters": {
-          "respondWith": "json",
-          "responseBody": "={{ JSON.stringify({ ok: true, orderId: $('📊 Parse POP+POD').first().json.orderId, pop_images: $('📊 Parse POP+POD').first().json.popImages.length, pod_image: $('📊 Parse POP+POD').first().json.hasPOD }) }}",
-          "options": {
-            "responseCode": 200
+      "settings": {
+        "executionOrder": "v1",
+        "callerPolicy": "workflowsFromSameOwner",
+        "availableInMCP": true
+      },
+      "meta": {}
+    },
+    {
+      "id": "llm-f02",
+      "name": "LLM-F02 - Pedido Lalamove",
+      "active": true,
+      "nodes": [
+        {
+          "id": "s2",
+          "name": "nota",
+          "type": "n8n-nodes-base.stickyNote",
+          "typeVersion": 1,
+          "position": [
+            -220,
+            -200
+          ],
+          "parameters": {
+            "width": 760,
+            "height": 240,
+            "content": "F02 - Pedido Lalamove\\n**POST** `/webhook/lalamove-pedido`\\n\\n**Envia:** `quotation_id` (ou `pedido_referencia`) -> **Recebe:** orderId, link de acompanhamento\\n\\n> Le a cotacao em `lalamove_quotations` e cria o pedido pela edge `lalamove-api`\\n> (action `order`), que grava em `lalamove_orders` e `lalamove_stops`.",
+            "color": 4
+          }
+        },
+        {
+          "id": "wh",
+          "name": "WEBHOOK",
+          "type": "n8n-nodes-base.webhook",
+          "typeVersion": 2,
+          "position": [
+            260,
+            320
+          ],
+          "parameters": {
+            "httpMethod": "POST",
+            "path": "lalamove-pedido",
+            "responseMode": "lastNode",
+            "options": {}
+          }
+        },
+        {
+          "id": "lr",
+          "name": "LER-COTACAO",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "position": [
+            480,
+            320
+          ],
+          "parameters": {
+            "jsCode": "// Le a cotacao (lalamove_quotations, gravada pelo F01 via lalamove-api) e a\n// referencia que o F01 guardou em lalamove_cotacao_ref. Substitui o `crm.item.get`.\nconst i = $input.first().json;\nconst b = i.body || i;\nconst txt = (v) => (typeof v === 'string' ? v.trim() : (v === undefined || v === null ? '' : String(v).trim()));\n\nconst quotation_id = txt(b.quotation_id);\nconst pedido_referencia = txt(b.pedido_referencia);\nif (!quotation_id && !pedido_referencia) {\n  throw new Error('Informe quotation_id (saida do F01) ou pedido_referencia');\n}\n\nconst base = SUPABASE + '/rest/v1';\nconst pedir = async (caminho) => {\n  const resp = await this.helpers.httpRequest({\n    method: 'GET', url: base + caminho, headers: HEADERS, json: true,\n    timeout: 10000, ignoreHttpStatusErrors: true,\n  });\n  return Array.isArray(resp) ? resp : [];\n};\n\nconst filtro = quotation_id\n  ? 'quotation_id=eq.' + encodeURIComponent(quotation_id)\n  : 'pedido_referencia=eq.' + encodeURIComponent(pedido_referencia) + '&order=created_at.desc';\nconst cotacoes = await pedir('/lalamove_quotations?' + filtro + '&select=*&limit=1');\nif (!cotacoes.length) {\n  throw new Error('Cotacao nao encontrada em lalamove_quotations (' + (quotation_id || pedido_referencia) + '). Rode o F01 primeiro.');\n}\nconst cot = cotacoes[0];\n\nif (cot.expires_at && Date.parse(cot.expires_at) <= Date.now()) {\n  throw new Error('Cotacao ' + cot.quotation_id + ' venceu em ' + cot.expires_at + '. Cote novamente (F01).');\n}\n\nconst refs = await pedir('/lalamove_cotacao_ref?quotation_id=eq.' + encodeURIComponent(cot.quotation_id) + '&select=*&limit=1');\nconst ref = refs[0] || {};\n\nconst stops = Array.isArray(cot.stops) ? cot.stops : [];\nconst sc = stops[0] && stops[0].stopId ? stops[0].stopId : '';\nconst se = stops.length > 1 && stops[stops.length - 1].stopId ? stops[stops.length - 1].stopId : '';\nif (!sc || !se) throw new Error('A cotacao ' + cot.quotation_id + ' nao veio com stopIds (paradas: ' + stops.length + ')');\n\nreturn [{ json: {\n  quotation_id: cot.quotation_id,\n  pedido_referencia: pedido_referencia || ref.pedido_referencia || '',\n  service_type: txt(b.service_type) || cot.service_type || '',\n  nome_dest: txt(b.nome_dest) || txt(b.destinatario_nome),\n  nome_remetente: txt(b.nome_remetente),\n  tel_coleta: txt(b.tel_coleta) || ref.tel_coleta || '',\n  tel_dest: txt(b.tel_dest) || ref.tel_entrega || '',\n  referencia: txt(b.referencia) || txt(b.remarks),\n  stop_coleta: sc,\n  stop_entrega: se,\n} }];"
+          }
+        },
+        {
+          "id": "bo",
+          "name": "BUILD",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "position": [
+            700,
+            320
+          ],
+          "parameters": {
+            "jsCode": "const d = $('LER-COTACAO').first().json;\n\nfunction e164(bruto) {\n  const digitos = String(bruto || '').replace(/[^0-9]/g, '');\n  if (!digitos) return '';\n  const nacional = digitos.startsWith('55') && digitos.length >= 12 ? digitos.slice(2) : digitos;\n  if (nacional.length < 10 || nacional.length > 11) return '';\n  return '+55' + nacional;\n}\n\nconst telColeta = e164(d.tel_coleta);\nconst telDest = e164(d.tel_dest);\nif (!telColeta) throw new Error('tel_coleta obrigatorio para criar o pedido (ex.: +5511999998888)');\nif (!telDest) throw new Error('tel_dest obrigatorio para criar o pedido (ex.: +5511999998888)');\n\n// A edge revalida preco e, se a cotacao venceu, recota sozinha.\nconst corpo = {\n  action: 'order',\n  quotationId: d.quotation_id,\n  isPODEnabled: true,\n  sender: { stopId: d.stop_coleta, name: d.nome_remetente || 'Promo Brindes', phone: telColeta },\n  recipients: [{\n    stopId: d.stop_entrega,\n    name: d.nome_dest || 'Destinatario',\n    phone: telDest,\n    ...(d.referencia ? { remarks: d.referencia } : {}),\n  }],\n  metadata: {\n    requiresPod: true,\n    quotationId: d.quotation_id,\n    ...(d.pedido_referencia ? { internalOrderId: d.pedido_referencia } : {}),\n  },\n};\nif (d.service_type) corpo.serviceType = d.service_type;\n\nreturn [{ json: {\n  pedido_referencia: d.pedido_referencia,\n  quotation_id: d.quotation_id,\n  _body: JSON.stringify(corpo),\n} }];"
+          }
+        },
+        {
+          "id": "po",
+          "name": "CRIAR-PEDIDO",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 4.2,
+          "position": [
+            920,
+            320
+          ],
+          "parameters": {
+            "method": "POST",
+            "url": "https://iecgydonctmabiijadsf.supabase.co/functions/v1/lalamove-api",
+            "sendHeaders": true,
+            "headerParameters": {
+              "parameters": [
+                {
+                  "name": "Authorization",
+                  "value": "=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}"
+                },
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ]
+            },
+            "sendBody": true,
+            "specifyBody": "json",
+            "jsonBody": "={{ $json._body }}",
+            "options": {
+              "timeout": 30000
+            }
+          }
+        },
+        {
+          "id": "p2",
+          "name": "PARSE-ORDER",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "position": [
+            1140,
+            320
+          ],
+          "parameters": {
+            "jsCode": "const r = $input.first().json;\nif (r && r.error) {\n  const msg = typeof r.error === 'string' ? r.error : (r.error.message || JSON.stringify(r.error));\n  throw new Error('Lalamove recusou o pedido: ' + msg);\n}\nconst o = (r && r.data) || {};\nif (!o.orderId) throw new Error('Sem orderId na resposta da edge: ' + JSON.stringify(r).slice(0, 300));\n\nconst stops = Array.isArray(o.stops) ? o.stops : [];\nconst pb = o.priceBreakdown || {};\n\nreturn [{ json: {\n  orderId: o.orderId,\n  pedido_referencia: $('LER-COTACAO').first().json.pedido_referencia,\n  quotation_id: $('LER-COTACAO').first().json.quotation_id,\n  share_link: o.shareLink || '',\n  status: o.status || '',\n  total: pb.total !== undefined ? String(pb.total) : '',\n  stop_coleta: stops[0] ? stops[0].stopId || '' : '',\n  stop_entrega: stops.length > 1 ? stops[stops.length - 1].stopId || '' : '',\n} }];"
+          }
+        },
+        {
+          "id": "ok",
+          "name": "RESPOND",
+          "type": "n8n-nodes-base.respondToWebhook",
+          "typeVersion": 1.1,
+          "position": [
+            1360,
+            320
+          ],
+          "parameters": {
+            "respondWith": "json",
+            "responseBody": "={{ JSON.stringify({\n  ok: true,\n  orderId: $json.orderId,\n  shareLink: $json.share_link,\n  status: $json.status,\n  total: $json.total,\n  stopIds: [$json.stop_coleta, $json.stop_entrega],\n  pedido_referencia: $json.pedido_referencia,\n}) }}",
+            "options": {
+              "responseCode": 200
+            }
           }
         }
-      }
-    ],
-    "connections": {
-      "🎯 Webhook POD": {
-        "main": [
-          [
-            {
-              "node": "📥 Parse Input",
-              "type": "main",
-              "index": 0
-            }
+      ],
+      "connections": {
+        "WEBHOOK": {
+          "main": [
+            [
+              {
+                "node": "LER-COTACAO",
+                "type": "main",
+                "index": 0
+              }
+            ]
           ]
-        ]
+        },
+        "LER-COTACAO": {
+          "main": [
+            [
+              {
+                "node": "BUILD",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "BUILD": {
+          "main": [
+            [
+              {
+                "node": "CRIAR-PEDIDO",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "CRIAR-PEDIDO": {
+          "main": [
+            [
+              {
+                "node": "PARSE-ORDER",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "PARSE-ORDER": {
+          "main": [
+            [
+              {
+                "node": "RESPOND",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
       },
-      "📥 Parse Input": {
-        "main": [
-          [
-            {
-              "node": "🔐 HMAC GET",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
+      "settings": {
+        "executionOrder": "v1",
+        "callerPolicy": "workflowsFromSameOwner",
+        "availableInMCP": true
       },
-      "🔐 HMAC GET": {
-        "main": [
-          [
-            {
-              "node": "📦 GET Order",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "📦 GET Order": {
-        "main": [
-          [
-            {
-              "node": "📊 Parse POP+POD",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "📊 Parse POP+POD": {
-        "main": [
-          [
-            {
-              "node": "💾 B24 → WON",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "💾 B24 → WON": {
-        "main": [
-          [
-            {
-              "node": "📝 Timeline Comment",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "📝 Timeline Comment": {
-        "main": [
-          [
-            {
-              "node": "✅ Respond",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      }
+      "meta": {}
     },
-    "settings": {
-      "executionOrder": "v1",
-      "callerPolicy": "workflowsFromSameOwner",
-      "availableInMCP": true
+    {
+      "id": "llm-f03",
+      "name": "LLM-F03 - Eventos Lalamove",
+      "active": true,
+      "nodes": [
+        {
+          "id": "s3",
+          "name": "nota",
+          "type": "n8n-nodes-base.stickyNote",
+          "typeVersion": 1,
+          "position": [
+            -220,
+            -200
+          ],
+          "parameters": {
+            "width": 760,
+            "height": 240,
+            "content": "F03 - Eventos / rastreamento Lalamove\\n**POST** `/webhook/lalamove-eventos` -> **Responde 200 na hora**\\n\\n> Desde o desligamento do Bitrix24 o webhook oficial da Lalamove e a edge\\n> `lalamove-webhook`, que grava status, historico, POP e POD. Este fluxo\\n> fica como ponte opcional: recebe o evento, normaliza e, quando o pedido\\n> e concluido, aciona o F04 para conferir as provas.",
+            "color": 4
+          }
+        },
+        {
+          "id": "wh",
+          "name": "WEBHOOK",
+          "type": "n8n-nodes-base.webhook",
+          "typeVersion": 2,
+          "position": [
+            260,
+            320
+          ],
+          "parameters": {
+            "httpMethod": "POST",
+            "path": "lalamove-eventos",
+            "responseMode": "lastNode",
+            "options": {}
+          }
+        },
+        {
+          "id": "me",
+          "name": "MAP-EVENT",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "position": [
+            480,
+            320
+          ],
+          "parameters": {
+            "jsCode": "// Normaliza o evento da Lalamove. Substitui o mapeamento para os estagios do\n// Bitrix (PREPARATION/IN_PROCESS/WON/LOSE): o status agora vive em\n// `lalamove_orders.status` + `lalamove_status_history`, gravados pela edge\n// `lalamove-webhook`, que e a URL oficial registrada na Lalamove.\nconst i = $input.first().json;\nconst b = i.body || i;\nconst dados = (b && b.data && typeof b.data === 'object') ? b.data : b;\n\nconst txt = (v) => (typeof v === 'string' ? v.trim() : (v === undefined || v === null ? '' : String(v).trim()));\n\nconst orderId = txt(dados.orderId) || txt(dados.order_id);\nif (!orderId) throw new Error('Evento sem orderId: ' + JSON.stringify(b).slice(0, 200));\n\nconst event = (txt(dados.status) || txt(dados.event) || '').toUpperCase();\nconst eventId = txt(dados.eventId) || txt(dados.event_id);\n\n// POP/POD chegam no fim da entrega; o F04 confirma pela API.\nconst precisaProva = ['COMPLETED', 'DELIVERED'].indexOf(event) >= 0;\n\nreturn [{ json: {\n  orderId,\n  event,\n  eventId,\n  precisa_prova: precisaProva,\n  recebido_em: new Date().toISOString(),\n} }];"
+          }
+        },
+        {
+          "id": "ifp",
+          "name": "PRECISA-PROVA",
+          "type": "n8n-nodes-base.if",
+          "typeVersion": 2,
+          "position": [
+            700,
+            320
+          ],
+          "parameters": {
+            "conditions": {
+              "conditions": [
+                {
+                  "id": "pp",
+                  "leftValue": "={{ $json.precisa_prova }}",
+                  "rightValue": true,
+                  "operator": {
+                    "type": "boolean",
+                    "operation": "equals"
+                  }
+                }
+              ],
+              "options": {}
+            }
+          }
+        },
+        {
+          "id": "ack",
+          "name": "RESPOND-200",
+          "type": "n8n-nodes-base.respondToWebhook",
+          "typeVersion": 1.1,
+          "position": [
+            920,
+            200
+          ],
+          "parameters": {
+            "respondWith": "json",
+            "responseBody": "={{ JSON.stringify({ ok: true, orderId: $json.orderId, event: $json.event }) }}",
+            "options": {
+              "responseCode": 200
+            }
+          }
+        },
+        {
+          "id": "wp",
+          "name": "ACIONAR-F04",
+          "type": "n8n-nodes-base.executeWorkflow",
+          "typeVersion": 1.2,
+          "position": [
+            920,
+            440
+          ],
+          "parameters": {
+            "source": "database",
+            "workflowId": {
+              "__rl": true,
+              "mode": "list",
+              "value": "llm-f04",
+              "cachedResultName": "LLM-F04 - POP/POD Lalamove"
+            },
+            "workflowInputs": {
+              "mappingMode": "defineBelow",
+              "value": {}
+            },
+            "options": {}
+          }
+        },
+        {
+          "id": "fin",
+          "name": "FIM",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "position": [
+            1140,
+            440
+          ],
+          "parameters": {
+            "jsCode": "return [{ json: { ok: true, orderId: $json.orderId, event: $json.event, acao: 'sem prova a confirmar' } }];"
+          }
+        }
+      ],
+      "connections": {
+        "WEBHOOK": {
+          "main": [
+            [
+              {
+                "node": "MAP-EVENT",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "MAP-EVENT": {
+          "main": [
+            [
+              {
+                "node": "PRECISA-PROVA",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "ACIONAR-F04": {
+          "main": [
+            [
+              {
+                "node": "FIM",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "PRECISA-PROVA": {
+          "main": [
+            [
+              {
+                "node": "RESPOND-200",
+                "type": "main",
+                "index": 0
+              }
+            ],
+            [
+              {
+                "node": "ACIONAR-F04",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "settings": {
+        "executionOrder": "v1",
+        "callerPolicy": "workflowsFromSameOwner",
+        "availableInMCP": true
+      },
+      "meta": {}
     },
-    "meta": {}
-  }
-]
+    {
+      "id": "llm-f04",
+      "name": "LLM-F04 - POP/POD Lalamove",
+      "active": true,
+      "nodes": [
+        {
+          "id": "s4",
+          "name": "nota",
+          "type": "n8n-nodes-base.stickyNote",
+          "typeVersion": 1,
+          "position": [
+            -220,
+            -200
+          ],
+          "parameters": {
+            "width": 760,
+            "height": 240,
+            "content": "F04 - POP/POD Lalamove\\n**POST** `/webhook/lalamove-pod` - orderId no corpo\\n\\n> Busca o pedido na Lalamove e confirma POP e POD. A gravacao e feita pela\\n> edge `lalamove-api` (action `get-order` -> `lalamove_stop_proofs`), a mesma\\n> que o webhook da Lalamove usa. Nao ha mais Bitrix no caminho.",
+            "color": 4
+          }
+        },
+        {
+          "id": "wh",
+          "name": "WEBHOOK",
+          "type": "n8n-nodes-base.webhook",
+          "typeVersion": 2,
+          "position": [
+            260,
+            320
+          ],
+          "parameters": {
+            "httpMethod": "POST",
+            "path": "lalamove-pod",
+            "responseMode": "lastNode",
+            "options": {}
+          }
+        },
+        {
+          "id": "pi",
+          "name": "PARSE-INPUT",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "position": [
+            480,
+            320
+          ],
+          "parameters": {
+            "jsCode": "// POP/POD nao vao mais para o Bitrix (SPA 1690) nem geram comentario de timeline.\n// A prova e buscada na Lalamove e gravada pela edge `lalamove-api` action\n// `get-order`, que sincroniza `lalamove_stop_proofs` + `lalamove_orders.pod_received`.\nconst i = $input.first().json;\nconst b = i.body || i;\nconst txt = (v) => (typeof v === 'string' ? v.trim() : (v === undefined || v === null ? '' : String(v).trim()));\n\nconst orderId = txt(b.orderId) || txt(b.order_id);\nif (!orderId) throw new Error('orderId obrigatorio (saida do F02 ou do evento)');\n\nreturn [{ json: { orderId, _body: JSON.stringify({ action: 'get-order', orderId }) } }];"
+          }
+        },
+        {
+          "id": "go",
+          "name": "BUSCAR-PEDIDO",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 4.2,
+          "position": [
+            700,
+            320
+          ],
+          "parameters": {
+            "method": "POST",
+            "url": "https://iecgydonctmabiijadsf.supabase.co/functions/v1/lalamove-api",
+            "sendHeaders": true,
+            "headerParameters": {
+              "parameters": [
+                {
+                  "name": "Authorization",
+                  "value": "=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}"
+                },
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ]
+            },
+            "sendBody": true,
+            "specifyBody": "json",
+            "jsonBody": "={{ $json._body }}",
+            "options": {
+              "timeout": 30000
+            }
+          }
+        },
+        {
+          "id": "pp",
+          "name": "PARSE-POP-POD",
+          "type": "n8n-nodes-base.code",
+          "typeVersion": 2,
+          "position": [
+            920,
+            320
+          ],
+          "parameters": {
+            "jsCode": "const r = $input.first().json;\nif (r && r.error) {\n  const msg = typeof r.error === 'string' ? r.error : (r.error.message || JSON.stringify(r.error));\n  throw new Error('Falha ao buscar o pedido na Lalamove: ' + msg);\n}\nconst pacote = (r && r.data) || {};\nconst o = pacote.lalamove || pacote;\n\nconst stops = Array.isArray(o.stops) ? o.stops : [];\nconst prova = (s) => {\n  const p = (s && (s.proofOfDelivery || s.proofOfPickup)) || {};\n  return !!(p.signature || p.photo || p.recipientName || p.time || (Array.isArray(p.proofs) && p.proofs.length));\n};\nconst pop = stops.length > 0 ? prova(stops[0]) : false;\nconst pod = stops.length > 1 ? prova(stops[stops.length - 1]) : false;\n\nreturn [{ json: {\n  ok: true,\n  orderId: o.orderId || $('PARSE-INPUT').first().json.orderId,\n  status: o.status || '',\n  pop_realizado: pop,\n  pod_realizado: pod,\n  gravado_no_banco: true,\n  pedido_referencia: (o.metadata && o.metadata.internalOrderId) || '',\n} }];"
+          }
+        },
+        {
+          "id": "ok",
+          "name": "RESPOND",
+          "type": "n8n-nodes-base.respondToWebhook",
+          "typeVersion": 1.1,
+          "position": [
+            1140,
+            320
+          ],
+          "parameters": {
+            "respondWith": "json",
+            "responseBody": "={{ JSON.stringify({\n  ok: true,\n  orderId: $json.orderId,\n  status: $json.status,\n  popRealizado: $json.pop_realizado,\n  podRealizado: $json.pod_realizado,\n}) }}",
+            "options": {
+              "responseCode": 200
+            }
+          }
+        }
+      ],
+      "connections": {
+        "WEBHOOK": {
+          "main": [
+            [
+              {
+                "node": "PARSE-INPUT",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "PARSE-INPUT": {
+          "main": [
+            [
+              {
+                "node": "BUSCAR-PEDIDO",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "BUSCAR-PEDIDO": {
+          "main": [
+            [
+              {
+                "node": "PARSE-POP-POD",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "PARSE-POP-POD": {
+          "main": [
+            [
+              {
+                "node": "RESPOND",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "settings": {
+        "executionOrder": "v1",
+        "callerPolicy": "workflowsFromSameOwner",
+        "availableInMCP": true
+      },
+      "meta": {}
+    }
+  ]
+}

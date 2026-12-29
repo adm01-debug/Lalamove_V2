@@ -47,6 +47,7 @@ export const alertTypeLabels: Record<string, string> = {
   MESSAGING_CHANNEL_DOWN: 'WhatsApp ligado sem credencial',
   OPERATOR_ATTENTION: 'Mensagem do motorista aguardando operador',
   DRIVER_OPT_OUT: 'Motorista pediu para sair da mensageria',
+  NAVIGATION_REGRESSION: 'Regressão de navegação (Voltar / tela sem saída)',
 };
 export const alertTypeDescriptions: Record<string, string> = {
   DRIVER_BLOCKED: 'Notifica quando um motorista na blocklist é atribuído a um pedido',
@@ -55,7 +56,7 @@ export const alertTypeDescriptions: Record<string, string> = {
   LATE_DELIVERY: 'Notifica quando uma entrega ultrapassa o prazo estimado',
   APPROVAL_REQUIRED: 'Avisa quando um motorista precisa de aprovação manual',
   ORDER_CANCELLED: 'Notifica sobre cancelamentos de pedidos',
-  INTEGRATION_FAILURE: 'Notifica quando uma integração externa (Lalamove, UAPI, Bitrix24) falha',
+  INTEGRATION_FAILURE: 'Notifica quando uma integração externa (Lalamove, UAPI) falha',
   DRIVER_APPROACHING_PICKUP: 'Dispara quando o motorista entra no raio de aproximação da coleta',
   DRIVER_ARRIVED_PICKUP: 'Dispara quando o motorista chega na coleta (fora da janela de silêncio)',
   DRIVER_APPROACHING_DELIVERY: 'Dispara quando o motorista entra no raio de aproximação da entrega',
@@ -80,6 +81,8 @@ export const alertTypeDescriptions: Record<string, string> = {
     'Avisa quando o motorista escreve algo que o piloto automático não entende e alguém precisa responder',
   DRIVER_OPT_OUT:
     'Avisa quando o motorista responde SAIR: o canal automático é cortado e só o telefone resolve',
+  NAVIGATION_REGRESSION:
+    'Avisa quando o Voltar do navegador piora mais de 20% na semana ou quando uma tela nova passa a ter beco sem saída',
 };
 export const alertTypeIcons: Record<string, typeof Bell> = {
   DRIVER_BLOCKED: Zap,
@@ -107,6 +110,7 @@ export const alertTypeIcons: Record<string, typeof Bell> = {
   MESSAGING_CHANNEL_DOWN: Webhook,
   OPERATOR_ATTENTION: MessageSquare,
   DRIVER_OPT_OUT: UserMinus,
+  NAVIGATION_REGRESSION: Navigation,
 };
 export const channelIcons = {
   whatsapp: MessageCircle,
@@ -117,6 +121,8 @@ export const channelIcons = {
   // Grupos de trabalho da Promo: o Zapp Web V2 e o dono unico do WhatsApp
   // interno (ADR 006). `Users` diferencia grupo de contato individual.
   zapp_grupo: Users,
+  // Colaborador (DP): contato individual no WhatsApp do Zapp Web V2.
+  zapp: MessageCircle,
 };
 export const channelLabels = {
   whatsapp: 'WhatsApp',
@@ -125,6 +131,7 @@ export const channelLabels = {
   slack: 'Slack',
   n8n: 'N8N Webhook',
   zapp_grupo: 'Zapp (grupos)',
+  zapp: 'Zapp (colaborador)',
 };
 
 /**

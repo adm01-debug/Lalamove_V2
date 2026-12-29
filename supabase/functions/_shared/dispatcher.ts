@@ -16,6 +16,7 @@
  */
 import { isServiceRoleCaller } from "./auth.ts";
 import { corsFor } from "./cors.ts";
+import { buildErrorBody, DEFAULT_VERSION, ERROR_CODES, jsonResponse } from "./contract.ts";
 
 /** Token do header `Authorization: Bearer ...`, ou null quando ausente/malformado. */
 export function bearerToken(req: Request): string | null {
@@ -42,8 +43,17 @@ export async function isCronCaller(req: Request): Promise<boolean> {
 /** 401 pronto quando a chamada nao vem do agendador; `null` quando pode seguir. */
 export async function requireCronCaller(req: Request): Promise<Response | null> {
   if (await isCronCaller(req)) return null;
-  return new Response(
-    JSON.stringify({ error: "Forbidden: cron dispatcher key required", code: "FORBIDDEN" }),
-    { status: 401, headers: { ...corsFor(req), "Content-Type": "application/json" } },
+  // O codigo acompanha o status: era 401 carregando `code: "FORBIDDEN"` e texto
+  // de 403, e o corpo saia cru (sem `fields`, sem `meta`, sem x-contract-version).
+  return jsonResponse(
+    buildErrorBody(
+      ERROR_CODES.UNAUTHORIZED,
+      "Chamada restrita ao agendador: DISPATCHER_KEY ou service_role.",
+      [],
+      DEFAULT_VERSION,
+    ),
+    401,
+    { ...corsFor(req), "Content-Type": "application/json" },
+    DEFAULT_VERSION,
   );
 }

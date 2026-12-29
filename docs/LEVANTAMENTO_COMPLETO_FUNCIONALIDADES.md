@@ -38,9 +38,9 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 
 - **Triagem automática de motoristas** com scoring de risco (0-10)
 - **Rastreamento em tempo real** com detecção de anomalias
-- **Alertas multicanal** (WhatsApp, Email, Slack, SMS, Push, Bitrix24)
+- **Alertas multicanal** (WhatsApp, Email, Slack, SMS, Push, Zapp)
 - **Dashboards analíticos** com métricas de performance
-- **Integração CRM** com Bitrix24
+- **Timeline interna de status e malha de eventos** (substituem o CRM Bitrix24, desligado)
 
 ### Stack Tecnológico
 
@@ -172,7 +172,7 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 - Histórico de status (`lalamove_status_history`)
 - Paradas/stops (`lalamove_stops`)
 - Link de rastreamento Lalamove
-- Integração Bitrix24 (deal_id)
+- Timeline interna de status (substitui o `deal_id` do Bitrix24)
 
 ### 4.3 Buscar Pedido da Lalamove
 - **Componente:** `FetchOrderDialog.tsx`
@@ -435,7 +435,6 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 | **Slack** | Webhook URL |
 | **SMS** | Via provider |
 | **Push** | Web Push API |
-| **Bitrix24** | Tasks API |
 | **N8N** | Webhook |
 
 ### 10.7 Push Notifications
@@ -519,16 +518,6 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 - Assinatura HMAC-SHA256
 - Endpoints: cotação, criação de pedido, status, cancelamento
 - Webhook para atualizações de status
-
-### 12.2 Bitrix24 CRM
-- **Página:** `/bitrix24` → `Bitrix24Page.tsx`
-- **Hook:** `useBitrix24.ts`
-- **Edge Functions:** `bitrix24-sync`, `bitrix24-process-queue`
-- OAuth2 com refresh token (`bitrix24_tokens`)
-- Sincronização de deals
-- Mapeamento de estágios (`bitrix24_stage_mappings`)
-- Atividades/timeline (`bitrix24_activities`)
-- Fila de processamento
 
 ### 12.3 Mapbox
 - **Edge Function:** `get-mapbox-token`
@@ -637,7 +626,6 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 ### 14.8 Cron Jobs
 - Tabela `cron_job_logs`
 - Registro de execuções com duração e resultado
-- **Edge Function:** `rotate-tokens` - Rotação de tokens OAuth
 
 ### 14.9 Webhooks
 - **Página:** `/webhooks` → `WebhooksPage.tsx`
@@ -777,8 +765,6 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 
 | Função | Descrição | JWT |
 |--------|-----------|-----|
-| `bitrix24-process-queue` | Processa fila de sync Bitrix24 | ❌ |
-| `bitrix24-sync` | Sincroniza com Bitrix24 | ❌ |
 | `check-driver-alerts` | Verifica alertas de motoristas | ❌ |
 | `check-external-api` | Verifica APIs externas | ❌ |
 | `evaluate-driver` | Avalia risco do motorista | ❌ |
@@ -789,7 +775,6 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 | `lalamove-webhook` | Processa webhooks Lalamove | ❌ |
 | `llm-wh` | Webhook LLM / IA | - |
 | `new-device-alert` | Alerta de novo dispositivo | ❌ |
-| `rotate-tokens` | Rotaciona tokens OAuth | - |
 | `route-analyzer` | Analisa rotas com IA | ❌ |
 | `send-notification` | Envia notificações multicanal | ❌ |
 | `simulate-driver-movement` | Simula movimento de motorista | ❌ |
@@ -816,10 +801,8 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 | `alert_configurations` | Configurações de alertas |
 | `risk_rules` | Regras customizadas de risco |
 | `webhook_events` | Eventos de webhook recebidos |
-| `bitrix24_sync` | Sync com Bitrix24 |
-| `bitrix24_tokens` | Tokens OAuth2 |
-| `bitrix24_activities` | Atividades/timeline |
-| `bitrix24_stage_mappings` | Mapeamento de estágios |
+| `bitrix24_legado_arquivado` | Arquivo das tabelas `bitrix24_*` desligadas (somente leitura) |
+| `bitrix24_legado_tokens` | Tokens OAuth do Bitrix24 revogados (acesso só service_role) |
 | `auth_logs` | Logs de autenticação |
 | `login_attempts` | Tentativas de login |
 | `mfa_sessions` | Sessões MFA |
@@ -884,7 +867,7 @@ O **Lalamove Intelligence Hub** é uma plataforma proprietária da **Promo Brind
 | Script | Descrição |
 |--------|-----------|
 | `scripts/backup.sh` | Backup do sistema |
-| ~~`scripts/deploy.sh`~~ | Removido em 18/12/2026 — o deploy e por merge na main (CI + Vercel + `deploy-edges.yml`) |
+| ~~`deploy.sh`~~ | Removido em 18/12/2026 — o deploy e por merge na main (CI + Vercel + `deploy-edges.yml`) |
 | `scripts/health-check.sh` | Verificação de saúde |
 | `scripts/pre-commit-secrets.sh` | Verificação de secrets no commit |
 | `.github/workflows/ci.yml` | Pipeline de CI |

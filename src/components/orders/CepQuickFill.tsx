@@ -76,6 +76,9 @@ export function CepQuickFill({ accent = 'info', label = 'CEP', onResolved }: Cep
           inputMode="numeric"
           maxLength={9}
           aria-invalid={cep.length > 0 && !validation.valid}
+          // 3.3.1: o erro ja existia na tela, mas solto — sem ligacao com o campo
+          // e sem role, nada chegava a quem usa leitor de tela.
+          aria-describedby={error ? `${uid}-erro` : undefined}
         />
         <Button
           type="button"
@@ -88,13 +91,19 @@ export function CepQuickFill({ accent = 'info', label = 'CEP', onResolved }: Cep
           {loading ? <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" /> : <Search aria-hidden="true" className="w-4 h-4" />}
         </Button>
       </div>
-      {error && <p className="text-xs text-destructive">{error}</p>}
+      {/* Mesmo padrao de src/components/ui/form-field.tsx:73. */}
+      {error && <p id={`${uid}-erro`} role="alert" className="text-xs text-destructive">{error}</p>}
       {base && (
         <div className="space-y-2">
-          <p className="text-xs text-muted-foreground">
+          {/* 4.1.3: o endereco resolvido aparecia em silencio, e junto com ele
+              surgiam os campos Numero/Complemento. A regiao viva anuncia os dois
+              de uma vez, entao quem nao ve a tela sabe o que foi preenchido e o
+              que ainda falta. */}
+          <p className="text-xs text-muted-foreground" aria-live="polite">
             {base.logradouro ? `${base.logradouro}, ` : ''}
             {base.bairro ? `${base.bairro}, ` : ''}
             {base.cidade} - {base.uf}
+            <span className="sr-only">. Complete número e complemento.</span>
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <div className="space-y-1">

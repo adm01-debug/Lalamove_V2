@@ -1,7 +1,7 @@
 # P-08 · geo_blocks sem RLS (acesso do front)
 
 **Status:** RESOLVIDO — conferido no repo em 2026-12-19 (item 824 da auditoria)
-**Origem:** docs/contexto/regras/11-GLOSSARIO-E-LACUNAS.md (linha rls)
+**Origem:** o glossário/lacunas gerado na branch `contexto` (linha rls)
 
 > **Verificacao real (2026-11-20, banco de producao):** `geo_blocks` tem policies RLS ativas em producao: admin ALL + manager SELECT.
 >

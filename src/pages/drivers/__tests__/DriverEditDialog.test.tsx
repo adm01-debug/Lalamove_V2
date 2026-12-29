@@ -64,4 +64,24 @@ describe('DriverEditDialog', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Salvar' }));
     expect(mutateMock).not.toHaveBeenCalled();
   });
+
+  // WCAG 3.3.1: o campo se declarava invalido sem dizer por que — o texto do erro
+  // ja estava na tela, so nao estava ligado a ele.
+  it('o erro do nome vazio e anunciado e fica ligado ao campo', () => {
+    render(<DriverEditDialog driver={driver} open onOpenChange={vi.fn()} />);
+    const campo = screen.getByLabelText('Nome');
+    fireEvent.change(campo, { target: { value: '' } });
+
+    const alerta = screen.getByRole('alert');
+    expect(alerta.textContent).toMatch(/não pode ficar em branco/i);
+    expect(campo.getAttribute('aria-invalid')).toBe('true');
+    expect(campo.getAttribute('aria-describedby')).toBe(alerta.id);
+  });
+
+  it('com nome preenchido, nao sobra aria-describedby apontando para o nada', () => {
+    render(<DriverEditDialog driver={driver} open onOpenChange={vi.fn()} />);
+    const campo = screen.getByLabelText('Nome');
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(campo.getAttribute('aria-describedby')).toBeNull();
+  });
 });

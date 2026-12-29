@@ -21,15 +21,17 @@ Fonte de verdade: `cron.job` / `cron.job_run_details`. Última auditoria: 19/12/
 | `check-driver-alerts` | `*/2 * * * *` | 2 min | `/functions/v1/check-driver-alerts` (Guardian System) |
 | `escalate-unacknowledged-alerts` | `*/5 * * * *` | 5 min | `/functions/v1/escalate-alerts` |
 | `lalamove_uapi_token_refresh_hourly` | `17 * * * *` | 1 h | `/functions/v1/lalamove-token-refresh` |
-| `bitrix24-process-queue-drain` | `*/5 * * * *` | 5 min | `/functions/v1/bitrix24-process-queue` — **só quando** existe linha `sync_status = 'pending'` em `bitrix24_sync` |
-| `bitrix24_rotate_tokens_hourly` | `5 * * * *` | 1 h | `/functions/v1/rotate-tokens` (jobid 51) |
 | `singu-sync-espelho` | `5 * * * *` | 1 h | `/functions/v1/singu-sync` (jobid 54) |
 | `dp-sync-espelho` | `7 6,18 * * *` | 2×/dia | `/functions/v1/dp-sync` (jobid 55) |
 
 Migrations: `20261122140000_fix_crons_dispatcher.sql` (`process-job-queue`,
 `escalate-unacknowledged-alerts`, `lalamove_uapi_token_refresh_hourly`),
-`20261123190000_cron_check_driver_alerts.sql` (`check-driver-alerts`) e
-`20261221093000_cron_bitrix24_drain.sql` (`bitrix24-process-queue-drain`).
+`20261123190000_cron_check_driver_alerts.sql` (`check-driver-alerts`).
+
+> **Bitrix24 desagendado:** `20261221093000_cron_bitrix24_drain.sql` agendava
+> `bitrix24-process-queue-drain`; ele e o `bitrix24_rotate_tokens_hourly` (jobid 51)
+> saíram de `cron.job` pela migration `20261221150000_descomissiona_bitrix24.sql`.
+> Nenhum job ativo chama `/functions/v1/bitrix24-*` nem `/functions/v1/rotate-tokens`.
 
 A chave usada no header vem de `vault.decrypted_secrets` (nome `dispatcher_key`),
 nunca embutida no SQL. Sem esse secret o agendamento não é criado e a migration
@@ -81,6 +83,12 @@ Migrations: `20261121194500_geo_jobs_scheduler.sql`, `20261122130100_geo_foundat
 > chama `public.refresh_cache_view()` (singular) — nao existe
 > `public.refresh_cache_views()`.
 
+### Navegação (UX)
+
+| Job | Schedule | Frequência | O que faz |
+|-----|----------|------------|-----------|
+| `navegacao-alerta-regressao` | `0 11 * * 1` | segunda 11:00 UTC (08:00 de Brasília) | `public.navegacao_regressao()` — compara a janela de 7 dias com a anterior e cria alerta `NAVIGATION_REGRESSION` quando a taxa de Voltar do navegador piora mais de 20% (mínimo de 50 telas abertas em cada janela) ou quando uma rota ganha `dead_end` que não tinha; grava em `alerts` e enfileira `notification` (`20261219121010_navegacao_alerta_regressao.sql`). Canal semente em `alert_configurations` com `recipients` vazio até o dono apontar o WhatsApp em `/alert-configurations` |
+
 ### Limpeza e retenção
 
 | Job | Schedule | Frequência | O que remove |
@@ -88,13 +96,16 @@ Migrations: `20261121194500_geo_jobs_scheduler.sql`, `20261122130100_geo_foundat
 | `cleanup-old-job-queue` | `20 3 * * *` | diário 03:20 | `public.cleanup_old_jobs(30)` — `job_queue` com mais de 30 dias (jobid 69, migration `20261217180000_limpeza_fila_e_device_id.sql`) |
 | `cleanup_observability_logs_daily` | `15 3 * * *` | diário 03:15 | `public.cleanup_old_observability_logs(30, 14)` (jobid 66) |
 | `cleanup_processing_logs_daily` | `35 3 * * *` | diário 03:35 | `public.cleanup_processing_logs()` — `job_queue_processing_log` com mais de 7 dias (jobid 50) |
-| `cleanup-webauthn-challenges-daily` | `40 3 * * *` | diário 03:40 | `public.limpar_desafios_de_passkey_vencidos()` — desafios de passkey vencidos há mais de 1 h (**jobid 70**) |
-| `limpar_desafios_de_passkey_vencidos` | `40 3 * * *` | diário 03:40 | **Mesma função do job acima (jobid 77): duplicata em produção.** As migrations `20261217234500` e `20261217190001` agendam a mesma rotina com dois nomes; pendente de migration que desagende um dos dois |
+| `cleanup-webauthn-challenges-daily` | `40 3 * * *` | diário 03:40 | `public.limpar_desafios_de_passkey_vencidos()` — desafios de passkey vencidos há mais de 1 h (jobid 70). O job duplicado `limpar_desafios_de_passkey_vencidos` (jobid 77) é desagendado por `20261217190002_agenda_limpeza_desafio_passkey_job_unico.sql` (roda logo depois da `20261217190001`, que cria o job unico) |
 | `daily-cleanup-with-logging` | `45 3 * * *` | diário 03:45 | `public.run_daily_cleanup_with_logging()` — tokens de reset expirados e tentativas de login antigas, com registro em `cron_job_logs` (jobid 4) |
 | `cleanup-old-region-cache` | `50 3 * * *` | diário 03:50 | `public.cleanup_old_region_cache(90)` — cache de região com mais de 90 dias (jobid 6) |
 | `cleanup-old-cron-logs` | `15 4 * * 0` | domingo 04:15 | `public.cleanup_old_cron_logs()` — `cron_job_logs` com mais de 30 dias (jobid 5) |
 | `notification_messages_scrub_bodies` | `25 4 * * *` | diário 04:25 | `public.notification_messages_scrub_bodies(90)` — corpo das mensagens com mais de 90 dias (jobid 30) |
 | `web-vitals-retencao` | `30 4 * * *` | diário 04:30 | `public.limpar_web_vitals_antigas()` — beacons de Web Vitals com mais de 90 dias (jobid 56) |
+| `web-vitals-retencao` | `30 4 * * *` | diário 04:30 | `public.limpar_web_vitals_antigas()` — beacons de Web Vitals com mais de 90 dias (jobid 56) |
+| `ui-navigation-retencao` | `40 4 * * *` | diário 04:40 | `public.limpar_eventos_de_navegacao_antigos()` — eventos de navegação (`ui_navigation_events`) com mais de 90 dias (item 166) |
+
+
 
 `cleanup-old-jobs` (`0 3 * * *`, "jobs antigos da fila") **não existe** em
 `cron.job`; a rotina real é `cleanup-old-job-queue` (`20 3 * * *`, jobid 69),

@@ -56,6 +56,10 @@ const ALL_ALERT_TYPES: { value: string; label: string }[] = [
   { value: 'SUPPLIER_DELAY_NOTICE', label: 'Aviso de atraso ao fornecedor' },
   { value: 'MISSING_POD', label: 'POD não anexado' },
   { value: 'GEO_BUDGET_WARNING', label: 'Orçamento geo próximo do limite' },
+  // Etapa 181: alerta semanal de regressao de navegacao (cron
+  // navegacao-alerta-regressao). Sem esta linha o dono nao consegue apontar o
+  // WhatsApp que recebe o aviso.
+  { value: 'NAVIGATION_REGRESSION', label: 'Regressão de navegação (Voltar / tela sem saída)' },
 ];
 
 function LoadingSkeleton() {
@@ -103,6 +107,12 @@ export function AlertConfigurationsPage() {
       },
       { key: 'email', label: 'E-mail', secret: 'RESEND_API_KEY', enabled: 'notify_email' },
       { key: 'slack', label: 'Slack', secret: 'SLACK_WEBHOOK_URL', enabled: 'notify_slack' },
+      {
+        key: 'zapp',
+        label: 'Zapp (colaboradores)',
+        secret: 'ZAPP_API_URL',
+        enabled: 'notify_zapp_message',
+      },
     ] as const;
     type Config = NonNullable<typeof configs>[number];
     const comDestino = (c: Config, key: string) =>
@@ -110,7 +120,9 @@ export function AlertConfigurationsPage() {
         ? (c.slack_channels?.length ?? 0) > 0
         : key === 'email'
           ? (c.email_addresses?.length ?? 0) > 0
-          : (c.whatsapp_numbers?.length ?? 0) > 0;
+          : key === 'zapp'
+            ? (c.zapp_recipients?.length ?? 0) > 0
+            : (c.whatsapp_numbers?.length ?? 0) > 0;
     // QA-155: o aviso precisa apontar para o cartao que resolve o problema. Antes o
     // botao "Configurar" levava a `#configuracoes`, ancora que nao existe em nenhum
     // lugar do app — clicar nao fazia nada. Cada entrada carrega o id do primeiro
@@ -182,11 +194,14 @@ export function AlertConfigurationsPage() {
         notify_whatsapp: numeros.length > 0,
         notify_email: newEmails.trim().length > 0,
         notify_slack: newSlack.trim().length > 0,
-        notify_bitrix24_task: false,
         notify_n8n_webhook: false,
         notify_sms: false,
         notify_zapp_group: grupos.length > 0,
         zapp_group_jids: grupos,
+        // Canal Zapp por contato direto (20261229000000): a configuracao nova
+        // nasce sem contato e o cartao liga se precisar.
+        notify_zapp_message: false,
+        zapp_recipients: [],
         sms_numbers: [],
         whatsapp_numbers: numeros,
         email_addresses: newEmails
@@ -201,7 +216,6 @@ export function AlertConfigurationsPage() {
               .map((s) => s.trim())
               .filter(Boolean)
           : [],
-        bitrix24_user_ids: [],
         n8n_webhook_url: null,
         min_interval_seconds: 300,
         dedup_window_seconds: 300,

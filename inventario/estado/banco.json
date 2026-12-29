@@ -2,10 +2,18 @@
   "alertas": [
     {
       "detalhe": [
+        "bitrix24_legado_arquivado",
+        "contratos_produzidos",
         "edge_secrets",
+        "evento_destinos",
+        "evento_inbox",
+        "evento_inbox_erros",
+        "evento_publicacao_falha",
         "geo_cache",
         "lalamove_uapi_sessions",
-        "lalamove_uapi_statement_item"
+        "lalamove_uapi_statement_item",
+        "outbox",
+        "outbox_entregas"
       ],
       "tipo": "rls_sem_policy"
     },
@@ -20,12 +28,6 @@
         "tracking_events sem evento novo ha mais de 24 h"
       ],
       "tipo": "rastreamento_parado"
-    },
-    {
-      "detalhe": [
-        "job_queue com mais de 100 jobs FAILED"
-      ],
-      "tipo": "fila_de_jobs_com_falhas"
     }
   ],
   "cron": {
@@ -35,86 +37,38 @@
       "max_worker_processes": "6"
     },
     "historico": {
-      "bytes": 36405248,
-      "linhas": 96860,
+      "bytes": 45998080,
+      "linhas": 146887,
       "mais_antigo": "2026-08-21T12:55:00Z",
-      "mais_de_7_dias": 74875
+      "mais_de_7_dias": 118769
     },
     "horas_paradas_7d": [],
     "jobs": [
-      {
-        "agenda": "5 * * * *",
-        "ativo": true,
-        "chama": [
-          "public.invoke_edge"
-        ],
-        "duracao_max_s_7d": 1,
-        "execucoes_24h": 24,
-        "execucoes_7d": 168,
-        "falhas_24h": 0,
-        "falhas_7d": 0,
-        "nome": "bitrix24_rotate_tokens_hourly",
-        "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
-      },
-      {
-        "agenda": "*/5 * * * *",
-        "ativo": true,
-        "chama": [
-          "public.invoke_edge"
-        ],
-        "duracao_max_s_7d": 0,
-        "execucoes_24h": 288,
-        "execucoes_7d": 718,
-        "falhas_24h": 0,
-        "falhas_7d": 0,
-        "nome": "bitrix24-process-queue-drain",
-        "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
-      },
       {
         "agenda": "*/2 * * * *",
         "ativo": true,
         "chama": [
           "public.invoke_edge"
         ],
-        "duracao_max_s_7d": 2,
+        "duracao_max_s_7d": 1,
         "execucoes_24h": 720,
         "execucoes_7d": 5040,
         "falhas_24h": 0,
-        "falhas_7d": 0,
+        "falhas_7d": 1,
         "nome": "check-driver-alerts",
-        "startup_timeout_7d": 0,
+        "startup_timeout_7d": 1,
         "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
-      },
-      {
-        "agenda": "45 3 * * *",
-        "ativo": true,
-        "chama": [
-          "public.cleanup_old_audit_logs"
-        ],
-        "duracao_max_s_7d": 0,
-        "execucoes_24h": 1,
-        "execucoes_7d": 7,
-        "falhas_24h": 0,
-        "falhas_7d": 0,
-        "nome": "cleanup_audit_logs_daily",
-        "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
+        "ultima_falha": "2026-12-23T20:02:00Z"
       },
       {
         "agenda": "15 3 * * *",
-        "ativo": true,
+        "ativo": false,
         "chama": [
           "public.cleanup_old_observability_logs"
         ],
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 1,
-        "execucoes_7d": 7,
+        "execucoes_24h": 0,
+        "execucoes_7d": 4,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "cleanup_observability_logs_daily",
@@ -155,6 +109,22 @@
         "ultima_falha": null
       },
       {
+        "agenda": "20 3 * * *",
+        "ativo": false,
+        "chama": [
+          "public.cleanup_old_jobs"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 0,
+        "execucoes_7d": 4,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "cleanup-old-job-queue",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
         "agenda": "50 3 * * *",
         "ativo": true,
         "chama": [
@@ -166,6 +136,22 @@
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "cleanup-old-region-cache",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "*/5 * * * *",
+        "ativo": true,
+        "chama": [
+          "public.marcar_cotacoes_vencidas"
+        ],
+        "duracao_max_s_7d": 1,
+        "execucoes_24h": 288,
+        "execucoes_7d": 2016,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "cotacoes-vencidas",
         "startup_timeout_7d": 0,
         "taxa_falha_7d_pct": 0,
         "ultima_falha": null
@@ -249,14 +235,14 @@
         "ultima_falha": null
       },
       {
-        "agenda": "1-59/5 * * * *",
+        "agenda": "* * * * *",
         "ativo": true,
         "chama": [
           "public.refresh_geo_jobs"
         ],
         "duracao_max_s_7d": 1,
-        "execucoes_24h": 288,
-        "execucoes_7d": 2016,
+        "execucoes_24h": 1440,
+        "execucoes_7d": 6249,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "geo-jobs-refresh",
@@ -286,9 +272,9 @@
         "chama": [
           "public.monitor_stale_active_orders"
         ],
-        "duracao_max_s_7d": 1,
+        "duracao_max_s_7d": 2,
         "execucoes_24h": 144,
-        "execucoes_7d": 515,
+        "execucoes_7d": 1008,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "lalamove-stale-order-monitor",
@@ -304,7 +290,7 @@
         ],
         "duracao_max_s_7d": 1,
         "execucoes_24h": 144,
-        "execucoes_7d": 515,
+        "execucoes_7d": 1008,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "lalamove-sync-active",
@@ -313,14 +299,46 @@
         "ultima_falha": null
       },
       {
-        "agenda": "25 4 * * *",
+        "agenda": "40 3 * * *",
         "ativo": true,
         "chama": [
-          "public.notification_messages_scrub_bodies"
+          "public.limpar_desafios_de_passkey_vencidos"
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
         "execucoes_7d": 7,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "limpar_desafios_de_passkey_vencidos",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "0 11 * * 1",
+        "ativo": true,
+        "chama": [
+          "public.navegacao_regressao"
+        ],
+        "duracao_max_s_7d": null,
+        "execucoes_24h": 0,
+        "execucoes_7d": 0,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "navegacao-alerta-regressao",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "25 4 * * *",
+        "ativo": false,
+        "chama": [
+          "public.notification_messages_scrub_bodies"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 0,
+        "execucoes_7d": 4,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "notification_messages_scrub_bodies",
@@ -334,15 +352,15 @@
         "chama": [
           "public.process_job_queue"
         ],
-        "duracao_max_s_7d": 3,
+        "duracao_max_s_7d": 2,
         "execucoes_24h": 1440,
         "execucoes_7d": 10080,
         "falhas_24h": 0,
-        "falhas_7d": 0,
+        "falhas_7d": 1,
         "nome": "process-job-queue",
-        "startup_timeout_7d": 0,
+        "startup_timeout_7d": 1,
         "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
+        "ultima_falha": "2026-12-23T20:02:00Z"
       },
       {
         "agenda": "5 0 1 * *",
@@ -362,7 +380,7 @@
       },
       {
         "agenda": "20 0 2 * *",
-        "ativo": true,
+        "ativo": false,
         "chama": [
           "public.prune_tracking_events_partitions"
         ],
@@ -382,7 +400,7 @@
         "chama": [
           "public.refresh_cache_view"
         ],
-        "duracao_max_s_7d": 3,
+        "duracao_max_s_7d": 1,
         "execucoes_24h": 24,
         "execucoes_7d": 168,
         "falhas_24h": 0,
@@ -425,13 +443,29 @@
         "ultima_falha": null
       },
       {
+        "agenda": "40 4 * * *",
+        "ativo": false,
+        "chama": [
+          "public.limpar_eventos_de_navegacao_antigos"
+        ],
+        "duracao_max_s_7d": null,
+        "execucoes_24h": 0,
+        "execucoes_7d": 0,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "ui-navigation-retencao",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
         "agenda": "30 4 * * *",
-        "ativo": true,
+        "ativo": false,
         "chama": [
           "public.limpar_web_vitals_antigas"
         ],
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 1,
+        "execucoes_24h": 0,
         "execucoes_7d": 4,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -439,294 +473,271 @@
         "startup_timeout_7d": 0,
         "taxa_falha_7d_pct": 0,
         "ultima_falha": null
-      },
-      {
-        "agenda": "40 4 * * *",
-        "ativo": true,
-        "chama": [
-          "public.limpar_webhook_events_antigos"
-        ],
-        "duracao_max_s_7d": 0,
-        "execucoes_24h": 1,
-        "execucoes_7d": 4,
-        "falhas_24h": 0,
-        "falhas_7d": 0,
-        "nome": "webhook-events-retencao",
-        "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
       }
     ]
   },
   "edge_functions": {
-    "no_repo": 38,
+    "no_repo": 37,
     "no_repo_sem_deploy": [],
     "publicadas": [
       {
-        "atualizada_em": "2026-12-15T07:15Z",
-        "slug": "bitrix24-oauth-callback",
-        "status": "ACTIVE",
-        "verify_jwt": false,
-        "versao": 34
-      },
-      {
-        "atualizada_em": "2026-12-15T07:01Z",
-        "slug": "bitrix24-process-queue",
-        "status": "ACTIVE",
-        "verify_jwt": false,
-        "versao": 108
-      },
-      {
-        "atualizada_em": "2026-12-15T07:01Z",
-        "slug": "bitrix24-spa-sync",
-        "status": "ACTIVE",
-        "verify_jwt": true,
-        "versao": 29
-      },
-      {
-        "atualizada_em": "2026-12-15T07:01Z",
-        "slug": "bitrix24-sync",
-        "status": "ACTIVE",
-        "verify_jwt": true,
-        "versao": 186
-      },
-      {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "check-driver-alerts",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 116
+        "versao": 298
       },
       {
-        "atualizada_em": "2026-12-15T07:15Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "check-external-api",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 85
+        "versao": 255
       },
       {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "dp-sync",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 47
+        "versao": 222
       },
       {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "escalate-alerts",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 103
+        "versao": 280
       },
       {
-        "atualizada_em": "2026-12-15T07:15Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "evaluate-driver",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 87
+        "versao": 275
       },
       {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T15:38Z",
+        "slug": "eventos-despachante",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "versao": 9
+      },
+      {
+        "atualizada_em": "2026-12-27T15:38Z",
+        "slug": "eventos-inbox",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "versao": 28
+      },
+      {
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "external-companies",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 162
+        "versao": 345
       },
       {
-        "atualizada_em": "2026-12-15T07:15Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "external-db-bridge",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 77
+        "versao": 254
       },
       {
-        "atualizada_em": "2026-12-15T07:15Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "geo-admin",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 155
+        "versao": 320
       },
       {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "geo-gateway",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 170
+        "versao": 353
       },
       {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "get-mapbox-token",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 152
+        "versao": 322
       },
       {
-        "atualizada_em": "2026-12-15T07:15Z",
+        "atualizada_em": "2026-12-27T15:38Z",
+        "slug": "health",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "versao": 2
+      },
+      {
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "job-worker",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 210
+        "versao": 406
       },
       {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T15:38Z",
         "slug": "lalamove-api",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 195
+        "versao": 406
       },
       {
-        "atualizada_em": "2026-12-15T07:15Z",
+        "atualizada_em": "2026-12-27T15:38Z",
         "slug": "lalamove-gateway",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 196
+        "versao": 354
       },
       {
-        "atualizada_em": "2026-12-15T07:15Z",
+        "atualizada_em": "2026-12-27T15:38Z",
         "slug": "lalamove-token-refresh",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 191
+        "versao": 383
       },
       {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T15:38Z",
         "slug": "lalamove-uapi",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 169
+        "versao": 367
       },
       {
-        "atualizada_em": "2026-12-15T07:15Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "lalamove-webhook",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 210
+        "versao": 395
       },
       {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T15:38Z",
         "slug": "llm-wh",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 130
+        "versao": 266
       },
       {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T15:38Z",
         "slug": "login-guard",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 35
+        "versao": 183
       },
       {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "mcp-query",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 130
+        "versao": 257
       },
       {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T15:38Z",
         "slug": "mfa-session-log",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 35
+        "versao": 187
       },
       {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "new-device-alert",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 157
+        "versao": 323
       },
       {
-        "atualizada_em": "2026-12-15T07:15Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "passkey-login",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 31
+        "versao": 160
       },
       {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T14:05Z",
+        "slug": "passkey-register",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 111
+      },
+      {
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "password-reset-request",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 5
+        "versao": 135
       },
       {
-        "atualizada_em": "2026-12-15T07:01Z",
-        "slug": "rotate-tokens",
-        "status": "ACTIVE",
-        "verify_jwt": true,
-        "versao": 118
-      },
-      {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "route-analyzer",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 194
+        "versao": 358
       },
       {
-        "atualizada_em": "2026-12-15T07:15Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "send-manual-message",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 22
+        "versao": 206
       },
       {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "send-notification",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 198
+        "versao": 378
       },
       {
-        "atualizada_em": "2026-12-15T07:15Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "simulate-driver-movement",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 184
+        "versao": 351
       },
       {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "singu-sync",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 49
+        "versao": 226
       },
       {
-        "atualizada_em": "2026-12-15T07:15Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "sms-callback",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 21
+        "versao": 176
       },
       {
-        "atualizada_em": "2026-12-15T07:15Z",
+        "atualizada_em": "2026-12-27T15:38Z",
         "slug": "telemetry-csp-report",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 81
+        "versao": 195
       },
       {
-        "atualizada_em": "2026-12-15T07:15Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "test-notification",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 129
+        "versao": 318
       },
       {
-        "atualizada_em": "2026-12-15T07:15Z",
+        "atualizada_em": "2026-12-27T15:38Z",
         "slug": "web-vitals",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 25
+        "versao": 176
       },
       {
-        "atualizada_em": "2026-12-15T07:01Z",
+        "atualizada_em": "2026-12-27T14:05Z",
         "slug": "zapp-callback",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 67
+        "versao": 234
       }
     ],
     "publicadas_sem_codigo_no_repo": []
@@ -860,7 +871,7 @@
         "usd_por_1000": 0.75
       },
       {
-        "cota_gratis_mes": 0,
+        "cota_gratis_mes": 100000,
         "provedor": "mapbox",
         "sku": "isochrone",
         "usd_por_1000": 2
@@ -902,10 +913,10 @@
         "usd_por_1000": 1
       },
       {
-        "cota_gratis_mes": 0,
+        "cota_gratis_mes": 100000,
         "provedor": "mapbox",
         "sku": "tilequery",
-        "usd_por_1000": 2
+        "usd_por_1000": 1.5
       }
     ],
     "settings": [
@@ -999,7 +1010,35 @@
     ],
     "uso_mes": [
       {
-        "chamadas": 14,
+        "chamadas": 290,
+        "custo_usd": 0,
+        "funcao": "autocomplete",
+        "provedor": "google",
+        "sku": "places_autocomplete_request"
+      },
+      {
+        "chamadas": 106,
+        "custo_usd": 0,
+        "funcao": "static",
+        "provedor": "google",
+        "sku": "static_maps"
+      },
+      {
+        "chamadas": 801,
+        "custo_usd": 0,
+        "funcao": "autocomplete",
+        "provedor": "mapbox",
+        "sku": "searchbox_session"
+      },
+      {
+        "chamadas": 2,
+        "custo_usd": 0,
+        "funcao": "static",
+        "provedor": "mapbox",
+        "sku": "static_image"
+      },
+      {
+        "chamadas": 41,
         "custo_usd": 0,
         "funcao": "tiles",
         "provedor": "mapbox",
@@ -1009,9 +1048,9 @@
   },
   "lalamove": {
     "frescor": {
-      "alerta_mais_novo": "2026-12-15T02:17:02Z",
+      "alerta_mais_novo": "2026-12-28T09:17:02Z",
       "evento_rastreamento_mais_novo": "2026-08-31T16:11:55Z",
-      "job_mais_novo": "2026-12-15T07:10:00Z",
+      "job_mais_novo": "2026-12-28T09:30:00Z",
       "pedido_mais_novo": "2026-08-27T19:03:49Z",
       "posicao_motorista_mais_nova": null,
       "sessao_uapi_mais_nova": "2026-11-24T17:40:37Z",
@@ -1020,29 +1059,23 @@
     "grupos": {
       "aprovacoes_por_status": {},
       "fila_de_jobs_por_status": {
-        "COMPLETED": 2818,
-        "FAILED": 678
+        "COMPLETED": 2392,
+        "FAILED": 11
       },
       "fila_de_jobs_por_tipo": {
-        "eta_refresh": 3,
-        "geo_backfill": 1,
-        "lalamove_sync": 516,
-        "notification": 2,
-        "route_plan": 2974
+        "lalamove_sync": 2402,
+        "notification": 1
       },
       "incidentes_por_status": null,
       "motoristas_por_status": {
-        "APPROVED": 7,
+        "APPROVED": 8,
         "BLOCKED": 7,
-        "PENDING_APPROVAL": 6
+        "PENDING_APPROVAL": 5
       },
       "pedidos_por_status": {
         "CANCELLED": 5,
         "COMPLETED": 8,
-        "MATCHED": 5,
-        "ON_GOING": 13,
-        "PENDING": 11,
-        "PICKED_UP": 8
+        "EXPIRED": 37
       },
       "pedidos_por_veiculo": {
         "CAR": 18,
@@ -1053,7 +1086,7 @@
       "webhooks_por_status": null
     }
   },
-  "medido_em": "2026-12-15T07:15:49Z",
+  "medido_em": "2026-12-28T09:39:45Z",
   "particoes": {
     "tracking_events": {
       "cobre_agora": true,
@@ -1078,20 +1111,20 @@
     }
   },
   "resumo": {
-    "cron_ativos": 26,
-    "cron_jobs": 26,
-    "funcoes_public": 114,
-    "ledger_registros": 294,
-    "ledger_versao_max": "20261231200000",
+    "cron_ativos": 21,
+    "cron_jobs": 27,
+    "funcoes_public": 165,
+    "ledger_registros": 377,
+    "ledger_versao_max": "20270110009500",
     "max_connections": 60,
     "particoes_public": 10,
-    "policies": 236,
+    "policies": 226,
     "postgres": "17.6",
-    "tabelas_public": 85,
+    "tabelas_public": 94,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 152079507,
-    "triggers_public": 36,
-    "views_public": 10
+    "tamanho_bytes": 177810579,
+    "triggers_public": 52,
+    "views_public": 16
   },
   "tabelas": [
     {
@@ -1106,14 +1139,14 @@
       "rls_forcado": true,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 10,
+        "edges": 13,
         "src": 3
       }
     },
     {
       "bytes": 106496,
       "citada_no_banco": true,
-      "linhas": 22,
+      "linhas": 23,
       "linhas_exatas": true,
       "nome": "alert_configurations",
       "particionada": false,
@@ -1122,14 +1155,14 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 6,
+        "edges": 7,
         "src": 8
       }
     },
     {
       "bytes": 114688,
       "citada_no_banco": true,
-      "linhas": 16,
+      "linhas": 10,
       "linhas_exatas": true,
       "nome": "alert_dedup",
       "particionada": false,
@@ -1143,9 +1176,9 @@
       }
     },
     {
-      "bytes": 1736704,
+      "bytes": 1794048,
       "citada_no_banco": true,
-      "linhas": 1539,
+      "linhas": 1789,
       "linhas_exatas": true,
       "nome": "alerts",
       "particionada": false,
@@ -1154,12 +1187,12 @@
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 32,
-        "src": 14
+        "edges": 30,
+        "src": 17
       }
     },
     {
-      "bytes": 90112,
+      "bytes": 98304,
       "citada_no_banco": false,
       "linhas": 1,
       "linhas_exatas": true,
@@ -1197,7 +1230,7 @@
       "linhas_exatas": true,
       "nome": "auth_logs",
       "particionada": false,
-      "policies": 3,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
       "triggers": 1,
@@ -1207,67 +1240,19 @@
       }
     },
     {
-      "bytes": 40960,
-      "citada_no_banco": true,
-      "linhas": 0,
-      "linhas_exatas": true,
-      "nome": "bitrix24_activities",
-      "particionada": false,
-      "policies": 4,
-      "rls": true,
-      "rls_forcado": false,
-      "triggers": 0,
-      "uso_no_codigo": {
-        "edges": 5,
-        "src": 0
-      }
-    },
-    {
       "bytes": 32768,
       "citada_no_banco": false,
-      "linhas": 0,
+      "linhas": 4,
       "linhas_exatas": true,
-      "nome": "bitrix24_spa_sync",
+      "nome": "bitrix24_legado_arquivado",
       "particionada": false,
-      "policies": 1,
+      "policies": 0,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 2,
+        "edges": 0,
         "src": 0
-      }
-    },
-    {
-      "bytes": 49152,
-      "citada_no_banco": false,
-      "linhas": 2,
-      "linhas_exatas": true,
-      "nome": "bitrix24_stage_mappings",
-      "particionada": false,
-      "policies": 4,
-      "rls": true,
-      "rls_forcado": false,
-      "triggers": 0,
-      "uso_no_codigo": {
-        "edges": 3,
-        "src": 2
-      }
-    },
-    {
-      "bytes": 24576,
-      "citada_no_banco": true,
-      "linhas": 0,
-      "linhas_exatas": true,
-      "nome": "bitrix24_sync",
-      "particionada": false,
-      "policies": 4,
-      "rls": true,
-      "rls_forcado": false,
-      "triggers": 1,
-      "uso_no_codigo": {
-        "edges": 7,
-        "src": 4
       }
     },
     {
@@ -1275,14 +1260,14 @@
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
-      "nome": "bitrix24_tokens",
+      "nome": "bitrix24_legado_tokens",
       "particionada": false,
       "policies": 4,
       "rls": true,
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 17,
+        "edges": 0,
         "src": 0
       }
     },
@@ -1303,9 +1288,9 @@
       }
     },
     {
-      "bytes": 622592,
+      "bytes": 1155072,
       "citada_no_banco": true,
-      "linhas": 1677,
+      "linhas": 2619,
       "linhas_exatas": true,
       "nome": "cache_refresh_log",
       "particionada": false,
@@ -1315,7 +1300,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 0
+        "src": 1
       }
     },
     {
@@ -1335,9 +1320,9 @@
       }
     },
     {
-      "bytes": 311296,
+      "bytes": 352256,
       "citada_no_banco": true,
-      "linhas": 325,
+      "linhas": 460,
       "linhas_exatas": true,
       "nome": "contract_version_usage",
       "particionada": false,
@@ -1367,6 +1352,22 @@
       }
     },
     {
+      "bytes": 16384,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "contratos_produzidos",
+      "particionada": false,
+      "policies": 0,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
       "bytes": 81920,
       "citada_no_banco": true,
       "linhas": 0,
@@ -1383,7 +1384,7 @@
       }
     },
     {
-      "bytes": 155648,
+      "bytes": 163840,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -1392,10 +1393,10 @@
       "policies": 5,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 1,
-        "src": 18
+        "src": 16
       }
     },
     {
@@ -1416,7 +1417,7 @@
     },
     {
       "bytes": 98304,
-      "citada_no_banco": false,
+      "citada_no_banco": true,
       "linhas": 15,
       "linhas_exatas": true,
       "nome": "driver_incidents",
@@ -1426,8 +1427,8 @@
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 2,
-        "src": 17
+        "edges": 1,
+        "src": 18
       }
     },
     {
@@ -1458,8 +1459,8 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 20,
-        "src": 27
+        "edges": 23,
+        "src": 26
       }
     },
     {
@@ -1495,9 +1496,73 @@
       }
     },
     {
+      "bytes": 16384,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "evento_destinos",
+      "particionada": false,
+      "policies": 0,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 32768,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "evento_inbox",
+      "particionada": false,
+      "policies": 0,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 24576,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "evento_inbox_erros",
+      "particionada": false,
+      "policies": 0,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 32768,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "evento_publicacao_falha",
+      "particionada": false,
+      "policies": 0,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
       "bytes": 65536,
       "citada_no_banco": false,
-      "linhas": 14,
+      "linhas": 16,
       "linhas_exatas": true,
       "nome": "ext_cargos",
       "particionada": false,
@@ -1527,9 +1592,9 @@
       }
     },
     {
-      "bytes": 8773632,
+      "bytes": 8781824,
       "citada_no_banco": true,
-      "linhas": 25106,
+      "linhas": 25226,
       "linhas_exatas": true,
       "nome": "ext_contatos",
       "particionada": false,
@@ -1538,14 +1603,14 @@
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 1,
+        "edges": 2,
         "src": 0
       }
     },
     {
       "bytes": 65536,
       "citada_no_banco": false,
-      "linhas": 11,
+      "linhas": 12,
       "linhas_exatas": true,
       "nome": "ext_departamentos",
       "particionada": false,
@@ -1559,7 +1624,7 @@
       }
     },
     {
-      "bytes": 42754048,
+      "bytes": 42803200,
       "citada_no_banco": true,
       "linhas": 59346,
       "linhas_exatas": true,
@@ -1570,7 +1635,7 @@
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 1,
+        "edges": 2,
         "src": 0
       }
     },
@@ -1609,7 +1674,7 @@
     {
       "bytes": 49152,
       "citada_no_banco": false,
-      "linhas": 3,
+      "linhas": 4,
       "linhas_exatas": true,
       "nome": "feature_flags",
       "particionada": false,
@@ -1618,7 +1683,7 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 1,
+        "edges": 2,
         "src": 1
       }
     },
@@ -1655,9 +1720,9 @@
       }
     },
     {
-      "bytes": 557056,
+      "bytes": 770048,
       "citada_no_banco": false,
-      "linhas": 7,
+      "linhas": 2,
       "linhas_exatas": true,
       "nome": "geo_cache",
       "particionada": false,
@@ -1696,7 +1761,7 @@
       "policies": 2,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 1,
         "src": 1
@@ -1714,21 +1779,21 @@
       "rls_forcado": false,
       "triggers": 2,
       "uso_no_codigo": {
-        "edges": 1,
+        "edges": 2,
         "src": 2
       }
     },
     {
       "bytes": 81920,
       "citada_no_banco": true,
-      "linhas": 38,
+      "linhas": 56,
       "linhas_exatas": true,
       "nome": "geo_usage",
       "particionada": false,
       "policies": 1,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
         "src": 0
@@ -1751,27 +1816,43 @@
       }
     },
     {
-      "bytes": 3063808,
+      "bytes": 3842048,
       "citada_no_banco": true,
-      "linhas": 3496,
+      "linhas": 2403,
       "linhas_exatas": true,
       "nome": "job_queue",
       "particionada": false,
       "policies": 3,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 1,
+      "triggers": 3,
       "uso_no_codigo": {
         "edges": 2,
-        "src": 5
+        "src": 4
       }
     },
     {
       "bytes": 4087808,
       "citada_no_banco": true,
-      "linhas": 10300,
+      "linhas": 10443,
       "linhas_exatas": true,
       "nome": "job_queue_processing_log",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 49152,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "lalamove_cotacao_ref",
       "particionada": false,
       "policies": 1,
       "rls": true,
@@ -1799,7 +1880,7 @@
       }
     },
     {
-      "bytes": 294912,
+      "bytes": 327680,
       "citada_no_banco": true,
       "linhas": 50,
       "linhas_exatas": true,
@@ -1808,10 +1889,10 @@
       "policies": 6,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 4,
+      "triggers": 6,
       "uso_no_codigo": {
-        "edges": 55,
-        "src": 28
+        "edges": 64,
+        "src": 27
       }
     },
     {
@@ -1831,9 +1912,25 @@
       }
     },
     {
-      "bytes": 14999552,
+      "bytes": 81920,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "lalamove_quotations",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 2,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 17104896,
       "citada_no_banco": false,
-      "linhas": 19236,
+      "linhas": 28055,
       "linhas_exatas": true,
       "nome": "lalamove_rate_limits",
       "particionada": false,
@@ -1842,13 +1939,13 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 2,
+        "edges": 3,
         "src": 4
       }
     },
     {
       "bytes": 90112,
-      "citada_no_banco": false,
+      "citada_no_banco": true,
       "linhas": 128,
       "linhas_exatas": true,
       "nome": "lalamove_status_history",
@@ -1874,7 +1971,7 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 3,
+        "edges": 6,
         "src": 0
       }
     },
@@ -1888,14 +1985,14 @@
       "policies": 5,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
-        "edges": 13,
-        "src": 2
+        "edges": 17,
+        "src": 3
       }
     },
     {
-      "bytes": 49152,
+      "bytes": 65536,
       "citada_no_banco": true,
       "linhas": 1,
       "linhas_exatas": true,
@@ -1904,10 +2001,10 @@
       "policies": 0,
       "rls": true,
       "rls_forcado": true,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
-        "edges": 5,
-        "src": 0
+        "edges": 8,
+        "src": 1
       }
     },
     {
@@ -1920,14 +2017,14 @@
       "policies": 2,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
-        "edges": 3,
+        "edges": 4,
         "src": 0
       }
     },
     {
-      "bytes": 9207808,
+      "bytes": 11255808,
       "citada_no_banco": false,
       "linhas": 11599,
       "linhas_exatas": true,
@@ -1943,6 +2040,22 @@
       }
     },
     {
+      "bytes": 24576,
+      "citada_no_banco": false,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "lalamove_uapi_write_queue",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 1,
+        "src": 1
+      }
+    },
+    {
       "bytes": 65536,
       "citada_no_banco": false,
       "linhas": 1,
@@ -1952,10 +2065,10 @@
       "policies": 1,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
-        "edges": 0,
-        "src": 0
+        "edges": 2,
+        "src": 1
       }
     },
     {
@@ -2016,7 +2129,7 @@
       "policies": 3,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 1,
         "src": 4
@@ -2032,7 +2145,7 @@
       "policies": 3,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 1,
         "src": 2
@@ -2048,7 +2161,7 @@
       "policies": 2,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 1,
         "src": 1
@@ -2096,10 +2209,10 @@
       "policies": 2,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 2,
+      "triggers": 1,
       "uso_no_codigo": {
-        "edges": 29,
-        "src": 6
+        "edges": 30,
+        "src": 7
       }
     },
     {
@@ -2114,7 +2227,7 @@
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 1,
+        "edges": 2,
         "src": 3
       }
     },
@@ -2128,7 +2241,7 @@
       "policies": 3,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 2,
         "src": 2
@@ -2148,6 +2261,38 @@
       "uso_no_codigo": {
         "edges": 1,
         "src": 2
+      }
+    },
+    {
+      "bytes": 32768,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "outbox",
+      "particionada": false,
+      "policies": 0,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 32768,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "outbox_entregas",
+      "particionada": false,
+      "policies": 0,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
       }
     },
     {
@@ -2185,6 +2330,22 @@
     {
       "bytes": 49152,
       "citada_no_banco": true,
+      "linhas": 50,
+      "linhas_exatas": true,
+      "nome": "pedido_telefones_digitados",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 2,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 49152,
+      "citada_no_banco": true,
       "linhas": 30,
       "linhas_exatas": true,
       "nome": "permissions",
@@ -2199,9 +2360,9 @@
       }
     },
     {
-      "bytes": 1269760,
+      "bytes": 7323648,
       "citada_no_banco": true,
-      "linhas": 2411,
+      "linhas": 13467,
       "linhas_exatas": true,
       "nome": "query_telemetry",
       "particionada": false,
@@ -2285,7 +2446,7 @@
       "linhas_exatas": true,
       "nome": "role_permissions",
       "particionada": false,
-      "policies": 5,
+      "policies": 4,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -2295,9 +2456,9 @@
       }
     },
     {
-      "bytes": 131072,
+      "bytes": 163840,
       "citada_no_banco": true,
-      "linhas": 2,
+      "linhas": 8,
       "linhas_exatas": true,
       "nome": "runtime_error_logs",
       "particionada": false,
@@ -2343,6 +2504,22 @@
       }
     },
     {
+      "bytes": 106496,
+      "citada_no_banco": true,
+      "linhas": 131,
+      "linhas_exatas": true,
+      "nome": "ui_navigation_events",
+      "particionada": false,
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
       "bytes": 98304,
       "citada_no_banco": true,
       "linhas": 2,
@@ -2370,8 +2547,8 @@
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 2,
-        "src": 4
+        "edges": 4,
+        "src": 3
       }
     },
     {
@@ -2407,9 +2584,9 @@
       }
     },
     {
-      "bytes": 294912,
+      "bytes": 1466368,
       "citada_no_banco": true,
-      "linhas": 519,
+      "linhas": 5361,
       "linhas_exatas": true,
       "nome": "web_vitals",
       "particionada": false,
@@ -2423,8 +2600,8 @@
       }
     },
     {
-      "bytes": 24576,
-      "citada_no_banco": false,
+      "bytes": 81920,
+      "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "webauthn_challenges",
@@ -2434,14 +2611,14 @@
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 3,
-        "src": 2
+        "edges": 4,
+        "src": 0
       }
     },
     {
-      "bytes": 368640,
+      "bytes": 581632,
       "citada_no_banco": true,
-      "linhas": 543,
+      "linhas": 716,
       "linhas_exatas": true,
       "nome": "webhook_events",
       "particionada": false,
@@ -2450,7 +2627,7 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 11,
+        "edges": 13,
         "src": 10
       }
     }
@@ -2458,6 +2635,8 @@
   "tabelas_orfas": {
     "criterio": "0 linhas + nao citada em funcao/view do banco + nenhum .from() em src/ ou supabase/functions/",
     "lista": [
+      "bitrix24_legado_tokens",
+      "contratos_produzidos",
       "email_verifications"
     ]
   }

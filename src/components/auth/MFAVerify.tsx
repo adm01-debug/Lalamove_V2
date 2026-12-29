@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { motion } from 'framer-motion';
 import { Shield, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -21,6 +21,11 @@ export function MFAVerify({ onSuccess, onCancel }: MFAVerifyProps) {
   } = useMFA();
   const codeInputRef = useFocusOnMount<HTMLInputElement>();
 
+  // O campo so tinha `placeholder="000000"`, que nao e nome acessivel: some ao
+  // digitar e o leitor de tela anuncia "edicao, em branco". Com MFA obrigatorio
+  // isso trancava o login de quem usa leitor de tela. O texto do cartao vira a
+  // descricao do campo em vez de ficar solto.
+  const instrucaoId = useId();
   const [code, setCode] = useState('');
   const [challengeCreated, setChallengeCreated] = useState(false);
 
@@ -67,7 +72,7 @@ export function MFAVerify({ onSuccess, onCancel }: MFAVerifyProps) {
           <Shield aria-hidden="true" className="h-8 w-8 text-primary" />
         </motion.div>
         <CardTitle>Verificação MFA</CardTitle>
-        <CardDescription>
+        <CardDescription id={instrucaoId}>
           Insira o código de 6 dígitos do seu aplicativo autenticador
         </CardDescription>
       </CardHeader>
@@ -85,6 +90,9 @@ export function MFAVerify({ onSuccess, onCancel }: MFAVerifyProps) {
             value={code}
             onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
             onKeyDown={handleKeyDown}
+            aria-label="Código de verificação de 6 dígitos"
+            aria-describedby={instrucaoId}
+            autoComplete="one-time-code"
             placeholder="000000"
             className="text-center text-2xl tracking-widest font-mono"
             ref={codeInputRef}

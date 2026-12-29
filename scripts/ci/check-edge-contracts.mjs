@@ -9,7 +9,7 @@
 // mas ele parte do registro: uma edge nova que nunca foi registrada passava
 // liso. Esta guarda comeca pelo disco e cobra o caminho contrario.
 //
-// Excecoes: as 4 edges que de proposito nao validam payload de negocio
+// Excecoes: as 5 edges que de proposito nao validam payload de negocio
 // (legadas de manutencao, `report-uri` do navegador e webhook de terceiro com
 // corpo livre). Adicionar nome aqui exige motivo no comentario.
 //
@@ -32,10 +32,8 @@ export const SEM_CONTRATO_POR_DESENHO = new Map([
   // Legadas de manutencao manual, documentadas no AGENTS.md.
   ["apply-fixes", "edge legada de manutencao (AGENTS.md)"],
   ["seed-fix-rls", "edge legada de manutencao (AGENTS.md)"],
-  // Navegador so manda `report-uri`; nao ha campo de negocio.
-  ["telemetry-csp-report", "recebe apenas relatorio CSP do navegador"],
-  // Webhook de terceiro com corpo livre; autentica por assinatura.
-  ["zapp-callback", "webhook de terceiro, corpo opaco validado por assinatura"],
+  // Sonda publica para monitor externo: nao le corpo nem query do chamador.
+  ["health", "sonda de disponibilidade: GET/HEAD sem corpo nem parametro"],
   // Recebedor da malha de eventos (kit promo-tarefas vendorizado). O corpo JA tem
   // contrato, so nao e o desta casa: o envelope e conferido pelo kit contra os
   // contratos publicados do ecossistema (contratos/eventos/<tipo>/v1.json, modo
@@ -46,12 +44,9 @@ export const SEM_CONTRATO_POR_DESENHO = new Map([
   // evento da malha nasceria marcado como obsoleto; e o index.ts e copia literal
   // do kit, conferida por scripts/check-promo-tarefas.mjs, que reprova se editado.
   ["eventos-inbox", "recebedor da malha: contrato e do ecossistema (contratos/eventos/*), assinatura HMAC sobre bytes crus"],
-  // Retorno de OAuth: o portal manda `code`/`state`/`error` na QUERY, nunca corpo.
-  ["bitrix24-oauth-callback", "retorno de OAuth do Bitrix, parametros so na query"],
-  // Cron/acao autenticada por JWT: nenhuma le `req.json`/`req.text`.
-  ["dp-sync", "sincronizacao por cron sem corpo; papel vem do JWT"],
-  ["singu-sync", "sincronizacao por cron sem corpo; papel vem do JWT"],
-  ["mfa-session-log", "registro autenticado por Bearer, sem corpo"],
+  // Despachante da malha (mesmo kit): quem chama e o pg_cron, sem corpo; a
+  // autenticacao e o header x-cron-secret e o index.ts tambem e copia literal.
+  ["eventos-despachante", "despachante da malha: chamado pelo cron, nao le corpo, autentica por x-cron-secret"],
 ]);
 
 /** Nomes de contrato declarados em `CONTRACT_REGISTRY` (chaves no topo do objeto). */

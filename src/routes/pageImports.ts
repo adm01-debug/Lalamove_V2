@@ -17,7 +17,6 @@ export const pageImports: Record<string, () => Promise<unknown>> = {
   '/analytics': () => import('@/pages/AnalyticsDashboardPage'),
   '/approvals': () => import('@/pages/ApprovalsPage'),
   '/auth': () => import('@/pages/AuthPage'),
-  '/bitrix24': () => import('@/pages/Bitrix24Page'),
   '/cache-monitoring': () => import('@/pages/CacheMonitoringPage'),
   '/contacts': () => import('@/pages/ContactsPage'),
   '/delivery-metrics': () => import('@/pages/DeliveryMetricsPage'),

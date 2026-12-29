@@ -1,5 +1,7 @@
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import {
+  buildErrorBody,
+  ERROR_CODES,
   jsonResponse,
   errorResponse,
   parseJsonBody,
@@ -69,11 +71,19 @@ serve(async (req) => {
           ? 'MAPBOX_ACCESS_TOKEN not configured'
           : 'MAPBOX_ACCESS_TOKEN is not a public (pk.) token — refusing to expose it',
       );
-      return jsonResponse({
-        error: tokenCheck.reason === 'missing'
-          ? 'Mapbox token not configured'
-          : 'Mapbox token is not public',
-      }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+      return jsonResponse(
+        buildErrorBody(
+          ERROR_CODES.INTERNAL_ERROR,
+          tokenCheck.reason === 'missing'
+            ? 'Mapbox token not configured'
+            : 'Mapbox token is not public',
+          [],
+          contractVersion,
+        ),
+        500,
+        { ...corsFor(req), 'Content-Type': 'application/json' },
+        contractVersion,
+      );
     }
 
     console.log('Mapbox token retrieved successfully');
@@ -81,6 +91,12 @@ serve(async (req) => {
     return jsonResponse({ token: mapboxToken }, 200, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
   } catch (error) {
     console.error('Error fetching Mapbox token:', error);
-    return jsonResponse({ error: 'Internal server error occurred' }, 500, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+    const version = resolveContractVersion(req);
+    return jsonResponse(
+      buildErrorBody(ERROR_CODES.INTERNAL_ERROR, 'Internal server error occurred', [], version),
+      500,
+      { ...corsFor(req), 'Content-Type': 'application/json' },
+      version,
+    );
   }
 });

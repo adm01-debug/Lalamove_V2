@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 fd88b9d3881211822762b222abed825f9925ecf98752082b2c9d06e5931e5fac)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 e35c50c86c46239989d2a24e66cdd15aeba413a61b82f0c30b169ce1bfd8b634)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -167,7 +167,7 @@ const checkExternalApiV2 = checkExternalApiV1;
 // ── test-notification ────────────────────────────────────────────────────────
 
 const testNotificationV1 = z.object({
-  channel: z.enum(["whatsapp", "email", "slack", "n8n", "zapp_grupo"]),
+  channel: z.enum(["whatsapp", "email", "slack", "n8n", "zapp_grupo", "zapp"]),
   alertType: z.string().min(1, "alertType é obrigatório"),
   recipients: z.array(z.string()).optional(),
   webhookUrl: z.string().url().optional(),
@@ -337,11 +337,6 @@ const cronWorkerBody = z
   })
   .passthrough();
 
-// bitrix24-process-queue — processa a fila; o corpo é ignorado (index.ts:17-29).
-const bitrix24ProcessQueueV1 = cronWorkerBody;
-const bitrix24ProcessQueueV2 = bitrix24ProcessQueueV1;
-
-// check-driver-alerts — cron a cada 2 min; o corpo é ignorado.
 const checkDriverAlertsV1 = cronWorkerBody;
 const checkDriverAlertsV2 = checkDriverAlertsV1;
 
@@ -353,14 +348,51 @@ const escalateAlertsV2 = escalateAlertsV1;
 const lalamoveTokenRefreshV1 = cronWorkerBody;
 const lalamoveTokenRefreshV2 = lalamoveTokenRefreshV1;
 
-// rotate-tokens — rotação agendada; o corpo é ignorado.
-const rotateTokensV1 = cronWorkerBody.extend({
-  source: z.string().optional(),
-});
-const rotateTokensV2 = rotateTokensV1;
+// dp-sync / singu-sync — espelhamento por cron ou ação de admin; o corpo é
+// ignorado (o papel vem do JWT). Contrato registrado para que nenhuma edge que
+// aceite POST fique fora do registro e para servir `?contract=schema`.
+const dpSyncV1 = cronWorkerBody;
+const dpSyncV2 = dpSyncV1;
 
-// get-mapbox-token — devolve o token; `healthCheck` é o único campo que algum
-// chamador envia hoje (src/hooks/healthChecks.ts:49) e a edge não o lê.
+const singuSyncV1 = cronWorkerBody;
+const singuSyncV2 = singuSyncV1;
+
+// mfa-session-log — registro de sessão autenticado por Bearer; o corpo é ignorado.
+const mfaSessionLogV1 = cronWorkerBody;
+const mfaSessionLogV2 = mfaSessionLogV1;
+
+// telemetry-csp-report — relatório de violação de CSP mandado pelo NAVEGADOR em
+// dois formatos: legado (`report-uri`) `{ "csp-report": {...} }` e Reporting API
+// (`report-to`) `[{ type, body }]`. O array é normalizado para `{ reports: [...] }`
+// antes do parse para que a falha aponte um CAMPO, e não a raiz de uma união.
+// O corpo nunca é persistido e a edge responde 204 mesmo fora do contrato
+// (navegador ignora erro de report-uri) — ver telemetry-csp-report/index.ts.
+const cspReportItem = z
+  .object({
+    type: z.string().trim().max(64).optional(),
+    body: z.record(z.string(), z.unknown()).optional(),
+  })
+  .passthrough();
+
+const telemetryCspReportV1 = z.preprocess(
+  (valor) => (Array.isArray(valor) ? { reports: valor } : valor),
+  z
+    .object({
+      "csp-report": z.record(z.string(), z.unknown()).optional(),
+      reports: z.array(cspReportItem).max(20).optional(),
+    })
+    .passthrough()
+    .refine(
+      (corpo) => corpo["csp-report"] !== undefined || corpo.reports !== undefined,
+      {
+        path: ["csp-report"],
+        message:
+          "informe `csp-report` (report-uri) ou a lista `reports` (Reporting API)",
+      },
+    ),
+);
+const telemetryCspReportV2 = telemetryCspReportV1;
+
 const getMapboxTokenV1 = cronWorkerBody.extend({
   healthCheck: z.boolean().optional(),
 });
@@ -405,62 +437,6 @@ const simulateDriverMovementV1 = cronWorkerBody
   });
 const simulateDriverMovementV2 = simulateDriverMovementV1;
 
-// ── bitrix24-sync ────────────────────────────────────────────────────────────
-//
-// `action` é o discriminador (index.ts:44). `oauth_callback` recebe `code` pela
-// QUERY (index.ts:53), por isso a edge mescla o parâmetro no input antes de
-// validar. `domain` NÃO faz parte do contrato: o portal é fixado pelo secret
-// BITRIX24_DOMAIN (_shared/bitrix24-domain.ts, achado C-007). O campo continua
-// aceito e ignorado para não quebrar chamador antigo.
-const bitrix24SyncV1 = z.discriminatedUnion("action", [
-  z.object({
-    action: z.literal("get_auth_url"),
-    domain: z.string().optional(),
-  }),
-  z.object({
-    action: z.literal("oauth_callback"),
-    code: z.string().min(1, "code é obrigatório"),
-    domain: z.string().optional(),
-  }),
-  z.object({ action: z.literal("refresh_token") }),
-  // Espelha o z.object inline que já existia em index.ts:159-162.
-  z.object({
-    action: z.literal("sync_order"),
-    orderId: z.string().uuid("orderId deve ser um UUID"),
-    dealId: z.union([z.string().min(1, "dealId é obrigatório"), z.number()]),
-  }),
-  z.object({ action: z.literal("get_connection_status") }),
-  z.object({ action: z.literal("get_deals") }),
-  z.object({ action: z.literal("disconnect") }),
-]);
-const bitrix24SyncV2 = bitrix24SyncV1;
-
-// ── bitrix24-spa-sync ────────────────────────────────────────────────────────
-//
-// Sincronizacao do pedido com o SPA 1690 (`bitrix24-spa-sync/index.ts`). O
-// discriminador e `action`; `status` e opcional e serve para antecipar o stage
-// (o pedido ainda nao mudou no banco, mas o evento da Lalamove ja chegou).
-const bitrix24SpaSyncV1 = z.discriminatedUnion("action", [
-  z.object({
-    action: z.literal("sync_order"),
-    orderId: z.string().uuid("orderId deve ser um UUID"),
-    status: z.string().min(1).max(40).optional(),
-  }),
-  z.object({
-    action: z.literal("preview_order"),
-    orderId: z.string().uuid("orderId deve ser um UUID"),
-    status: z.string().min(1).max(40).optional(),
-  }),
-  // Etapa 118: mensagem do ledger -> atividade na timeline do card do SPA. O
-  // `messageId` e `notification_messages.id`; o handler resolve pedido/card e
-  // nao muda stage, por isso nao aceita `status`.
-  z.object({
-    action: z.literal("activity"),
-    orderId: z.string().uuid("orderId deve ser um UUID"),
-    messageId: z.string().uuid("messageId deve ser um UUID"),
-  }),
-]);
-const bitrix24SpaSyncV2 = bitrix24SpaSyncV1;
 // ── external-companies ───────────────────────────────────────────────────────
 //
 // `table` tem allowlist no próprio handler (index.ts:29) e `get` exige `id`
@@ -497,6 +473,10 @@ const externalCompaniesV1 = z.discriminatedUnion("action", [
     action: z.literal("search_address"),
     search: z.string().optional().nullable(),
     limit: z.number().int().positive().max(200).default(20),
+  }),
+  z.object({
+    action: z.literal("schema"),
+    table: externalCompaniesTable,
   }),
   z.object({ action: z.literal("stats") }),
 ]);
@@ -654,8 +634,8 @@ const llmWhV2 = llmWhV1;
 // desconhecido — index.ts:1078) tem de continuar sendo `throw` DENTRO de processJob, que grava
 // error_message e termina em FAILED após max_attempts.
 // Os 12 tipos aceitos ficam no CHECK job_queue_type_check (20261122130100_geo_foundation.sql:270-272)
-// e no switch de index.ts:1027-1079: webhook, notification, evaluation, bitrix_sync, email, whatsapp,
-// slack, lalamove_sync, pod_fetch, geo_backfill, route_plan, eta_refresh.
+// e no switch de index.ts:1027-1079: webhook, notification, evaluation, email, whatsapp,
+// slack, lalamove_sync, pod_fetch, geo_backfill, route_plan, eta_refresh, message_fallback.
 
 // `job_queue.payload` é jsonb NOT NULL sem checagem de tipo (20261122120200:20); o handler só exige
 // a chave presente (index.ts:1158). Qualquer valor JSON é aceito: um payload absurdo falha dentro de
@@ -862,6 +842,30 @@ const lalamoveApiV1 = z
     }),
 
     // Conta — o gateway roteia `user`/`vehicles`/`service_areas` para cá.
+    // Item AI-4.7r: cotacao comparativa. Mesmo corpo da quotation ? as duas
+    // APIs recebem o trecho e a resposta traz o bloco comparacao.
+    z
+      .object({
+        action: z.literal("comparar-cotacao"),
+        stops: z
+          .array(
+            z
+              .object({
+                address: z.string().optional(),
+                coordinates: z
+                  .object({
+                    lat: z.union([z.string(), z.number()]),
+                    lng: z.union([z.string(), z.number()]),
+                  })
+                  .passthrough()
+                  .optional(),
+              })
+              .passthrough(),
+          )
+          .min(2, "stops precisa ter origem e destino"),
+      })
+      .passthrough(),
+
     z.object({ action: z.literal("user-info") }),
     z.object({ action: z.literal("city-info") }),
 
@@ -1110,6 +1114,39 @@ const smsCallbackV1 = z
   .passthrough();
 const smsCallbackV2 = smsCallbackV1;
 
+// zapp-callback (etapa 400 / este contrato) -------------------------------
+/**
+ * Callback do Zapp Web V2: recibo de mensagem, resposta do motorista, aviso de
+ * instancia e descadastro. A edge autentica por HMAC sobre os BYTES CRUS, entao
+ * o contrato nunca substitui a assinatura — ele documenta o envelope e barra
+ * corpo que nao seja objeto.
+ *
+ * Dois envelopes convivem (`unwrapPayload`, zapp-callback/payload.ts:137): os
+ * campos na raiz, ou aninhados em `data` quando a raiz nao tem `event`. Por
+ * isso `data` e opcional e tudo passa com `.passthrough()`.
+ *
+ * Cada campo aparece sob varios nomes (`client_message_id`/`clientMessageId`,
+ * `message_id`/`messageId`/`id`, `phone`/`contact_phone`/`number`/`remote_jid`),
+ * e `payload.ts` normaliza com `asString`/`asNumber`. O contrato tipa os nomes
+ * canonicos, deixa os apelidos passarem e NAO fecha `event` no vocabulario de
+ * CALLBACK_EVENTS: evento novo do Zapp hoje responde 2xx ignorado, e o
+ * vocabulario ja e travado por scripts/ci/contrato-zapp.mjs contra a copia do
+ * outro lado. Fechar aqui transformaria "evento que ainda nao tratamos" em
+ * recusa — e o provedor reenfileira em nao-2xx.
+ */
+const zappCallbackV1 = z
+  .object({
+    event: z.string().trim().min(1).max(64).optional(),
+    client_message_id: z.string().trim().min(1).max(200).optional(),
+    message_id: z.string().trim().min(1).max(200).optional(),
+    status: z.string().trim().min(1).max(32).optional(),
+    occurred_at: z.string().trim().min(1).max(64).optional(),
+    sequence: z.number().int().optional(),
+    data: z.unknown().optional(),
+  })
+  .passthrough();
+const zappCallbackV2 = zappCallbackV1;
+
 // ── Registro central de contratos ────────────────────────────────────────────
 
 // send-manual-message (etapa 132) ------------------------------------------
@@ -1153,9 +1190,6 @@ export type ContractName =
   | "check-external-api"
   | "test-notification"
   | "geo-gateway"
-  | "bitrix24-process-queue"
-  | "bitrix24-sync"
-  | "bitrix24-spa-sync"
   | "check-driver-alerts"
   | "escalate-alerts"
   | "external-companies"
@@ -1165,7 +1199,6 @@ export type ContractName =
   | "lalamove-token-refresh"
   | "llm-wh"
   | "mcp-query"
-  | "rotate-tokens"
   | "simulate-driver-movement"
   | "job-worker"
   | "lalamove-api"
@@ -1175,7 +1208,12 @@ export type ContractName =
   | "web-vitals"
   | "sms-callback"
   | "send-manual-message"
-  | "password-reset-request";
+  | "password-reset-request"
+  | "zapp-callback"
+  | "dp-sync"
+  | "singu-sync"
+  | "mfa-session-log"
+  | "telemetry-csp-report";
 
 type VersionedSchema = Record<ContractVersion, z.ZodTypeAny>;
 
@@ -1190,12 +1228,6 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
   "check-external-api": { v1: checkExternalApiV1, v2: checkExternalApiV2 },
   "test-notification": { v1: testNotificationV1, v2: testNotificationV2 },
   "geo-gateway": { v1: geoGatewayV1, v2: geoGatewayV2 },
-  "bitrix24-process-queue": {
-    v1: bitrix24ProcessQueueV1,
-    v2: bitrix24ProcessQueueV2,
-  },
-  "bitrix24-sync": { v1: bitrix24SyncV1, v2: bitrix24SyncV2 },
-  "bitrix24-spa-sync": { v1: bitrix24SpaSyncV1, v2: bitrix24SpaSyncV2 },
   "check-driver-alerts": { v1: checkDriverAlertsV1, v2: checkDriverAlertsV2 },
   "escalate-alerts": { v1: escalateAlertsV1, v2: escalateAlertsV2 },
   "external-companies": { v1: externalCompaniesV1, v2: externalCompaniesV2 },
@@ -1206,9 +1238,15 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
     v1: lalamoveTokenRefreshV1,
     v2: lalamoveTokenRefreshV2,
   },
+  "dp-sync": { v1: dpSyncV1, v2: dpSyncV2 },
+  "singu-sync": { v1: singuSyncV1, v2: singuSyncV2 },
+  "mfa-session-log": { v1: mfaSessionLogV1, v2: mfaSessionLogV2 },
+  "telemetry-csp-report": {
+    v1: telemetryCspReportV1,
+    v2: telemetryCspReportV2,
+  },
   "llm-wh": { v1: llmWhV1, v2: llmWhV2 },
   "mcp-query": { v1: mcpQueryV1, v2: mcpQueryV2 },
-  "rotate-tokens": { v1: rotateTokensV1, v2: rotateTokensV2 },
   "simulate-driver-movement": {
     v1: simulateDriverMovementV1,
     v2: simulateDriverMovementV2,
@@ -1225,6 +1263,7 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
     v1: passwordResetRequestV1,
     v2: passwordResetRequestV2,
   },
+  "zapp-callback": { v1: zappCallbackV1, v2: zappCallbackV2 },
 };
 
 /**
@@ -1235,17 +1274,22 @@ export const CONTRACT_REGISTRY: Record<ContractName, VersionedSchema> = {
  * Usado pelos testes de contrato para escolher o caso correto por contrato.
  */
 export const OPTIONAL_BODY_CONTRACTS: readonly ContractName[] = [
-  "bitrix24-process-queue",
   "check-driver-alerts",
+  // Cron/ação de admin: o despachante manda `{time}` ou corpo nenhum.
+  "dp-sync",
+  "singu-sync",
+  "mfa-session-log",
   "escalate-alerts",
   "get-mapbox-token",
   "lalamove-token-refresh",
   "llm-wh",
-  "rotate-tokens",
   "simulate-driver-movement",
   // Webhook do provedor de SMS: o corpo é do provedor e varia por fornecedor.
   // Corpo que não reconhecemos responde 2xx sem gravar (ver sms-callback/index.ts).
   "sms-callback",
+  // Mesma razão no callback do Zapp: todo campo do envelope é opcional porque o
+  // provedor manda uns na raiz e outros em `data` (ver zappCallbackV1).
+  "zapp-callback",
 ] as const;
 
 /**

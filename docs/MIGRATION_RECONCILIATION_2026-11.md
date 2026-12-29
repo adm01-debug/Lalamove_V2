@@ -45,8 +45,9 @@ existem no banco (marcadas aplicadas sem rodar — padrão de sync Lovable):
 3. **`system_logs`, `audit_log`, `cache_views`, `saved_filters`,
    `entity_versions`: NÃO recriar.** Verificação por code search no `main`
    (c730393): as únicas referências estão em `supabase/migrations/`, `docs/` e
-   scripts one-off de reparo (`scripts/apply-sql-via-management-api.ts`,
-   `scripts/fix-dashboard-via-api.ts`, edge `apply-fixes`) — nenhuma em `src/`
+   scripts one-off de reparo (`apply-sql-via-management-api.ts`,
+   `fix-dashboard-via-api.ts`, edge `apply-fixes`; ambos os scripts já não estão
+   no repo) — nenhuma em `src/`
    nem nas edge functions de produto. São artefatos Lovable sem consumidor.
    O cache real do sistema é o da PR #106 (MVs + `cache_status` + RPC de
    refresh), confirmado presente na produção em 21/11.

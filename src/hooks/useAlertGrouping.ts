@@ -33,6 +33,7 @@ export const alertIcons: Record<AlertType, typeof AlertTriangle> = {
   MESSAGING_CHANNEL_DOWN: PlugZap,
   OPERATOR_ATTENTION: MessageSquare,
   DRIVER_OPT_OUT: UserMinus,
+  NAVIGATION_REGRESSION: Navigation,
 };
 
 export const severityConfig = {
@@ -55,6 +56,7 @@ export const alertTypeLabels: Record<AlertType, string> = {
   MESSAGING_CHANNEL_DOWN: 'Canal de WhatsApp Fora',
   OPERATOR_ATTENTION: 'Mensagem Aguardando Operador',
   DRIVER_OPT_OUT: 'Motorista Pediu para Sair',
+  NAVIGATION_REGRESSION: 'Regressão de Navegação',
 };
 
 export function formatTimeAgo(date: Date): string {

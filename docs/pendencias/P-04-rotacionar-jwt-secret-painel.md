@@ -39,5 +39,24 @@
   cliente externo que ainda carregue uma das chaves legacy em env — reconferir `ANON_KEY`/`SERVICE_ROLE_KEY`
   no Vercel e nos secrets do GitHub antes de confirmar. Depois, rodar P-05.
 
+## Passo a passo da migração de formato (preparado em 2026-12-24)
+Alternativa mais simples do que trocar o `JWT_SECRET`: **desligar as chaves legadas** (`anon` e `service_role`) no
+painel. É reversível em um clique, vale para as duas ao mesmo tempo e não derruba quem está logado, porque o
+`JWT_SECRET` das sessões não muda. É o mesmo roteiro já executado no Sentinela V2 em 2026-12-12.
+
+O código precisava de um ajuste antes: a chave `sb_secret_*` não é JWT, e cinco edges (`send-notification`,
+`geo-gateway`, `route-analyzer`, `geo-admin` e `simulate-driver-movement`) reconheciam a chamada interna só
+pelo claim `role`. Agora `_shared/serviceKey.ts` reconhece os dois formatos, então a ordem abaixo não tem janela de
+indisponibilidade.
+
+1. Mergear o ajuste e confirmar o deploy das edges (`deploy-edges.yml` verde).
+2. Conferir que `VITE_SUPABASE_PUBLISHABLE_KEY` começa com `sb_publishable_` na Vercel (produção) e nos secrets do
+   GitHub. Se não começar, trocar e publicar o front **antes** do passo 4.
+3. Conferir que nenhum consumidor externo (N8N, worker MCP, planilha) ainda usa `anon`/`service_role` legada.
+4. Painel Supabase → Settings → API Keys → Legacy → **Disable**.
+5. Provar em até 5 minutos: login e mapa no front; um ciclo de `job-worker` e de `check-driver-alerts` com 200;
+   nenhuma `send-notification` com 401/403 nos logs.
+6. Se algo falhar: mesmo painel → **Re-enable**. Volta em segundos, sem deploy.
+
 ## Relacionado
 - P-05 (revalidar mcp-query após rotação); PR #80/#81 (remover segredos do código, já no main).

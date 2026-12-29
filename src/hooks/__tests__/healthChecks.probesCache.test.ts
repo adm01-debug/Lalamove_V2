@@ -16,7 +16,7 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
-import { checkLalamoveAPI, checkMapboxAPI, comCacheDeSonda, esquecerSondas } from '@/hooks/healthChecks';
+import { checkCadastrosExternosAPI, checkLalamoveAPI, checkMapboxAPI, comCacheDeSonda, esquecerSondas } from '@/hooks/healthChecks';
 
 let agora = 1_700_000_000_000;
 
@@ -69,6 +69,12 @@ describe('FE-093 - sonda de API externa com memoria', () => {
     await comCacheDeSonda('api:lalamove', checkLalamoveAPI);
     await comCacheDeSonda('api:mapbox', checkMapboxAPI);
     expect(estado.invocacoes).toEqual(['lalamove', 'mapbox']);
+  });
+
+  it('cadastros externos sondam o espelho do Singu, nao o Bitrix24', async () => {
+    const r = await comCacheDeSonda('api:cadastros-externos', checkCadastrosExternosAPI);
+    expect(estado.invocacoes).toEqual(['cadastros-externos']);
+    expect(r.status).toBe('ok');
   });
 
   it('esquecerSondas libera a proxima rodada', async () => {

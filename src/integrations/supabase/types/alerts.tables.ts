@@ -4,7 +4,6 @@ export type alerts_t = {
   alert_configurations: {
         Row: {
           alert_type: Database["public"]["Enums"]["alert_type"]
-          bitrix24_user_ids: number[] | null
           channel: string
           conditions: Json | null
           config: Json | null
@@ -25,7 +24,6 @@ export type alerts_t = {
           min_interval_seconds: number | null
           n8n_webhook_url: string | null
           name: string | null
-          notify_bitrix24_task: boolean | null
           notify_email: boolean | null
           notify_n8n_webhook: boolean | null
           notify_slack: boolean | null
@@ -43,7 +41,6 @@ export type alerts_t = {
         }
         Insert: {
           alert_type: Database["public"]["Enums"]["alert_type"]
-          bitrix24_user_ids?: number[] | null
           channel: string
           conditions?: Json | null
           config?: Json | null
@@ -64,7 +61,6 @@ export type alerts_t = {
           min_interval_seconds?: number | null
           n8n_webhook_url?: string | null
           name?: string | null
-          notify_bitrix24_task?: boolean | null
           notify_email?: boolean | null
           notify_n8n_webhook?: boolean | null
           notify_slack?: boolean | null
@@ -82,7 +78,6 @@ export type alerts_t = {
         }
         Update: {
           alert_type?: Database["public"]["Enums"]["alert_type"]
-          bitrix24_user_ids?: number[] | null
           channel?: string
           conditions?: Json | null
           config?: Json | null
@@ -103,7 +98,6 @@ export type alerts_t = {
           min_interval_seconds?: number | null
           n8n_webhook_url?: string | null
           name?: string | null
-          notify_bitrix24_task?: boolean | null
           notify_email?: boolean | null
           notify_n8n_webhook?: boolean | null
           notify_slack?: boolean | null
