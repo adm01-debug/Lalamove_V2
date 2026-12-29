@@ -1,5 +1,5 @@
 -- Telas leem paradas e mensagens por `lalamove_stops_operator_view` e
--- `notification_messages_operator_view` (20270110009000). As tabelas passam a liberar
+-- `notification_messages_operator_view` (20261229120000). As tabelas passam a liberar
 -- coluna a coluna; coluna nova entra liberada quando este bloco for repetido.
 -- Aplicar SO depois que as telas publicadas lerem pelas visoes.
 -- Gravacao, regras de linha e chave de servico nao mudam.
@@ -17,7 +17,7 @@ BEGIN
     ) AS t(tabela, visao, pela_visao)
   LOOP
     IF to_regclass('public.' || alvo.visao) IS NULL THEN
-      RAISE EXCEPTION 'falta a visao %: aplique a 20270110009000 antes', alvo.visao;
+      RAISE EXCEPTION 'falta a visao %: aplique a 20261229120000 antes', alvo.visao;
     END IF;
 
     SELECT string_agg(quote_ident(attname), ', ' ORDER BY attnum)
