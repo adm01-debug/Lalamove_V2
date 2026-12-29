@@ -3,7 +3,8 @@
  * Lalamove sao simulados, e nenhuma chamada sai da maquina. Recusa nao pode chegar a Lalamove.
  */
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { ocultarTelefones, papeisDaAcao, PAPEIS_POR_ACAO } from "./acesso.ts";
+import { papeisDaAcao, PAPEIS_POR_ACAO } from "./acesso.ts";
+import { ocultarTelefones } from "../_shared/telefoneRestrito.ts";
 import { PAPEIS_POR_ACAO as PAPEIS_DO_GATEWAY } from "../lalamove-gateway/acesso.ts";
 import { getSchema } from "../_shared/schemas.ts";
 
@@ -116,6 +117,7 @@ for (
     [{ action: "exchange-coupon", code: "ABC" }, NEGA_ATE(5)],
     [{ action: "bulk-import" }, NEGA_ATE(6)],
     [{ action: "refresh-token" }, NEGA_ATE(6)],
+    [{ action: "v3-keys-status" }, NEGA_ATE(6)],
   ] as [Record<string, unknown>, Linha][]
 ) {
   Deno.test({ name: `lalamove-uapi ${corpo.action}: cada um no seu acesso`, ...opcoes, fn: async () => {
@@ -139,6 +141,12 @@ Deno.test({ name: "abaixo de gerente a resposta sai sem telefone", ...opcoes, fn
   assertEquals(ocultarTelefones({ a: [{ phone_no: 41987654321, nome: "x" }], n: null }), { a: [{ phone_no: "***RESTRITO***", nome: "x" }], n: null });
 } });
 
+Deno.test({ name: "a tela das chaves v3 recebe resposta, sem a chave inteira", ...opcoes, fn: async () => {
+  const r = await uapi("administrador", { action: "v3-keys-status" });
+  assertEquals([r.status, r.chamadas], [200, 0], r.texto.slice(0, 200));
+  assertEquals(typeof JSON.parse(r.texto).configured, "boolean");
+} });
+
 Deno.test({ name: "acao desconhecida e recusada, inclusive nome herdado de objeto", ...opcoes, fn: async () => {
   for (const acao of ["nao-existe", "toString", "__proto__", ""]) {
     assertEquals(papeisDaAcao(acao), null, acao);
@@ -159,6 +167,7 @@ Deno.test("toda acao do contrato esta na tabela de papeis", () => {
 for (
   const [acao, espera] of [
     ["status", NEGA_ATE(3)],
+    ["cities", NEGA_ATE(3)],
     ["wallet", NEGA_ATE(4)],
     ["wallet_flow_list", NEGA_ATE(5)],
     ["order_get", NEGA_ATE(5)],
