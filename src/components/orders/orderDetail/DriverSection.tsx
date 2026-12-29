@@ -4,6 +4,7 @@ import { Phone, PhoneCall, User, AlertTriangle, CheckCircle, Loader2, Shield, Ex
 import { RiskScoreGauge } from '@/components/dashboard/RiskScoreGauge';
 import type { Order } from './tipos';
 import { toChamadaUrl } from '@/lib/phone';
+import { TELEFONE_RESTRITO } from '@/lib/telefoneRestrito';
 import { useDriverEvaluation } from './useDriverEvaluation';
 
 export function DriverSection({ order, hasDriver }: { order: Order; hasDriver: boolean }) {
@@ -15,6 +16,9 @@ export function DriverSection({ order, hasDriver }: { order: Order; hasDriver: b
     ref: order.internalOrderId || order.lalamoveId,
     nome: order.driverName,
   });
+  // A visao entrega a mascara no lugar do numero para quem nao pode ver contato:
+  // nesse caso a tela nao mostra nem o icone de telefone nem o botao de ligar.
+  const telefoneVisivel = !!order.driverPhone && order.driverPhone !== TELEFONE_RESTRITO;
 
   return (
     <>
@@ -56,7 +60,7 @@ export function DriverSection({ order, hasDriver }: { order: Order; hasDriver: b
             </div>
             <div>
               <p className="font-medium text-foreground">{order.driverName}</p>
-              {order.driverPhone && (
+              {telefoneVisivel && (
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Phone aria-hidden="true" className="w-3 h-3" />
                   {order.driverPhone}
