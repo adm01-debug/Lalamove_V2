@@ -86,7 +86,7 @@ $$;
 REVOKE ALL ON FUNCTION public.mascarar_telefones_json(jsonb) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones_json(jsonb) TO authenticated, service_role;
 
-CREATE OR REPLACE VIEW public.drivers_safe_view WITH (security_invoker = false) AS
+CREATE OR REPLACE VIEW public.drivers_safe_view WITH (security_invoker = true) AS
  SELECT id,
     name,
     vehicle_type,
@@ -131,7 +131,7 @@ CREATE OR REPLACE VIEW public.drivers_safe_view WITH (security_invoker = false) 
    FROM drivers
   WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);
 
-CREATE OR REPLACE VIEW public.orders_operator_view WITH (security_invoker = false) AS
+CREATE OR REPLACE VIEW public.orders_operator_view WITH (security_invoker = true) AS
  SELECT id,
     lalamove_id,
     status,
@@ -187,7 +187,10 @@ CREATE OR REPLACE VIEW public.orders_operator_view WITH (security_invoker = fals
    FROM lalamove_orders
   WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);
 
--- Estas visoes decidem pelo papel de quem consulta e leem a tabela pelo dono. Com `security_invoker` elas pediriam a
--- quem consulta a coluna que a tabela nao entrega, e a tela ficaria vazia.
-COMMENT ON VIEW public.drivers_safe_view IS 'Motoristas para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false.';
-COMMENT ON VIEW public.orders_operator_view IS 'Pedidos para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false.';
+-- `security_invoker = true` e obrigatorio: o padrao do Postgres (`false`) faz a visao rodar como o dono e ignorar o
+-- RLS da tabela. Medido em banco descartavel: com `false`, usuario sem papel nenhum lia os pedidos pela visao
+-- (2 de 2) e nenhum pela tabela (0 de 2) -- vazamento total. Com `true`, quem tem papel le os mesmos registros e
+-- telefone inteiro para administrador e gerente, e quem nao tem papel le zero. A coluna nao se perde: `authenticated`
+-- tem SELECT em todas as colunas de `lalamove_orders` e de `drivers`.
+COMMENT ON VIEW public.drivers_safe_view IS 'Motoristas para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = true.';
+COMMENT ON VIEW public.orders_operator_view IS 'Pedidos para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = true.';
