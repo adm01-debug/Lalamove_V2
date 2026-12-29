@@ -1,3 +1,7 @@
+-- Reversao: as policies antigas de `alert_configurations` sao recriadas pelo
+-- rollback supabase/rollbacks/20261229160000_regra_unica_de_papel.sql, que devolve
+-- as tres policies `Operational roles`, `Admins managers` e `Viewers` como estavam.
+-- Nenhum dado e apagado aqui.
 -- Item 860 (C-banco §8.1): uma regra unica "tem pelo menos o papel X".
 --
 -- Antes desta migration cada policy repetia a lista de papeis na mao

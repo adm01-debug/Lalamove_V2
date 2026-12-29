@@ -60,6 +60,10 @@ $function$;
 
 -- Mesmos grants de antes (20270110002000 devolve EXECUTE a authenticated, porque
 -- as policies avaliam com o papel da sessao).
+-- O grant direto do Supabase vem do default privilegios; sem o REVOKE o anon
+-- continua executando estas funcoes SECURITY DEFINER.
+REVOKE ALL ON FUNCTION public.has_role(uuid, app_role) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.has_permission(uuid, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.has_role(uuid, app_role) TO authenticated, service_role;
 GRANT EXECUTE ON FUNCTION public.has_permission(uuid, text) TO authenticated, service_role;
 

@@ -24,6 +24,7 @@ DECLARE
   base text;
   visao text;
   achadas int := 0;
+  tinha_escrita boolean;
 BEGIN
   FOR base, visao IN
     SELECT * FROM (VALUES
@@ -38,15 +39,21 @@ BEGIN
       RAISE EXCEPTION 'falta a visao %: aplique a migration das visoes antes', visao;
     END IF;
 
+    -- Escrita que ja existia (o update do pedido) fica como esta; o que nao pode e
+    -- esta migration passar a liberar escrita nova.
+    tinha_escrita := has_table_privilege('authenticated', 'public.' || base,
+                       'INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER');
+
     EXECUTE format('GRANT SELECT ON TABLE public.%I TO authenticated', base);
     achadas := achadas + 1;
 
     IF NOT has_table_privilege('authenticated', 'public.' || base, 'SELECT') THEN
       RAISE EXCEPTION '%: authenticated continua sem ler a tabela', base;
     END IF;
-    -- Grant so de leitura: nunca escrita.
-    IF has_table_privilege('authenticated', 'public.' || base, 'INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER') THEN
-      RAISE EXCEPTION '%: authenticated ganhou mais que leitura', base;
+    -- Grant so de leitura: nunca escrita nova.
+    IF NOT tinha_escrita AND has_table_privilege('authenticated', 'public.' || base,
+         'INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER') THEN
+      RAISE EXCEPTION '%: authenticated ganhou escrita que nao existia', base;
     END IF;
     IF has_table_privilege('anon', 'public.' || base, 'SELECT') THEN
       RAISE EXCEPTION '%: anon passou a ler', base;
