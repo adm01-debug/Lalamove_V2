@@ -16,11 +16,11 @@ BEGIN
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', 'Cadastros externos: administrador e gerente leem', alvo.tabela);
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.regra, alvo.tabela);
     EXECUTE format('CREATE POLICY %I ON public.%I FOR SELECT TO authenticated USING (true)', alvo.regra, alvo.tabela);
-    EXECUTE format('GRANT ALL ON public.%I TO authenticated', alvo.tabela);
+    EXECUTE format('GRANT SELECT ON public.%I TO authenticated', alvo.tabela);
   END LOOP;
 END
 $$;
-GRANT ALL ON public.vw_cadastros_externos, public.vw_colaboradores TO authenticated;
+GRANT SELECT ON public.vw_cadastros_externos, public.vw_colaboradores TO authenticated;
 
 -- Leitura das tabelas base que esta migration liberou. Desfaz antes das visoes voltarem a rodar como o
 -- dono. O ACL por coluna que existia antes continua intacto: nao se recria aqui.
@@ -125,3 +125,22 @@ CREATE OR REPLACE VIEW public.orders_operator_view WITH (security_invoker = fals
    FROM lalamove_orders
   WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);
 DROP FUNCTION IF EXISTS public.mascarar_telefones_json(jsonb);
+
+-- A volta nao pode reabrir escrita nem devolver leitura a anon. Mede depois de desfazer.
+DO $$
+DECLARE
+  tabela text;
+BEGIN
+  FOREACH tabela IN ARRAY ARRAY['ext_empresas','ext_contatos','ext_fornecedores','ext_transportadoras',
+                                'ext_colaboradores','ext_cargos','ext_departamentos',
+                                'vw_cadastros_externos','vw_colaboradores'] LOOP
+    IF has_table_privilege('authenticated', 'public.' || tabela,
+                           'INSERT,UPDATE,DELETE,TRUNCATE') THEN
+      RAISE EXCEPTION '%: a volta reabriu escrita para authenticated', tabela;
+    END IF;
+    IF has_table_privilege('anon', 'public.' || tabela, 'SELECT') THEN
+      RAISE EXCEPTION '%: a volta devolveu leitura a anon', tabela;
+    END IF;
+  END LOOP;
+END
+$$;
