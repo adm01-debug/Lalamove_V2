@@ -24,6 +24,7 @@ export const PAPEIS_POR_ACAO: Readonly<Record<string, readonly string[]>> = {
   order: OPERADOR,
   cancel: OPERADOR,
   "edit-order": OPERADOR,
+  "corrida-solicitada": OPERADOR,
   // Custo extra, troca de motorista e carga
   "change-driver": GERENTE,
   "priority-fee": GERENTE,

@@ -4,6 +4,7 @@ import { UapiOrderHistoryPanel } from '@/components/lalamove/UapiOrderHistoryPan
 import { UapiStatementPanel } from '@/components/lalamove/UapiStatementPanel';
 import { UapiCouponsPanel } from '@/components/lalamove/UapiCouponsPanel';
 import { UapiFleetPanel } from '@/components/lalamove/UapiFleetPanel';
+import { CorridasDoLoggiPanel } from '@/components/lalamove/CorridasDoLoggiPanel';
 
 /**
  * Bloco D (Etapas 20–23) — superfície de UI para as capacidades UAPI que já
@@ -26,6 +27,7 @@ export default function LalamoveOperationsPage() {
       </header>
 
 
+      <CorridasDoLoggiPanel />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <UapiOrderHistoryPanel />
         <UapiStatementPanel />

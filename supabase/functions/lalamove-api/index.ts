@@ -33,6 +33,7 @@ import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
 import { ACOES_COM_TELEFONE, completarTelefones, ocultarTelefones } from "../_shared/telefoneRestrito.ts";
 import { papeisDaAcao, VE_TELEFONE } from "./acesso.ts";
+import { chamarCorridaSolicitada, type CorridaSolicitada } from "./corridaSolicitada.ts";
 import { normalizePhone } from "../_shared/phone.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
@@ -1593,6 +1594,64 @@ serve(async (req) => {
         break;
       }
 
+      // --- Corrida pedida pelo Loggi (E284) ---
+      case 'corrida-solicitada': {
+        const corridaId = body.corridaId as string;
+        const usuario = chamadorServico ? null : (await supabase.auth.getUser(bearer)).data.user?.id ?? null;
+        const { data: chave } = await supabase.from('corrida_automatica').select('ligada, teto_sem_aprovacao').eq('id', 1).maybeSingle();
+        // A chave pode ter sido desligada depois que o trabalho entrou na fila.
+        if (chamadorServico && !chave?.ligada) {
+          result = { data: { situacao: 'aguardando', motivo: 'chamada_automatica_desligada' }, status: 200 };
+          break;
+        }
+        const gravar = async (id: string, campos: Record<string, unknown>) => {
+          const { error } = await supabase.from('corridas_solicitadas').update({ ...campos, decidida_por: usuario }).eq('id', id);
+          if (error) throw new Error(`corrida ${id}: ${error.message}`);
+        };
+        if (body.decisao === 'devolver') {
+          const { data: devolvida, error } = await supabase.from('corridas_solicitadas')
+            .update({ situacao: 'devolvida', motivo: 'recusada_na_conferencia', decidida_por: usuario, situacao_em: new Date().toISOString() })
+            // Chamada que parou no meio: depois de 10 minutos, quem conferiu no aplicativo pode devolver.
+            .eq('id', corridaId)
+            .or(`situacao.in.(aguardando,conferir),and(situacao.eq.chamando,situacao_em.lt.${new Date(Date.now() - 600_000).toISOString()})`)
+            .select('id').maybeSingle();
+          if (error) throw error;
+          if (!devolvida) return erro(req, 'Esta corrida ja foi chamada ou devolvida. Atualize a lista.', 409);
+          result = { data: { situacao: 'devolvida', motivo: 'recusada_na_conferencia' }, status: 200 };
+          break;
+        }
+        const desfecho = await chamarCorridaSolicitada(corridaId, {
+          // O banco entrega o pedido a um chamador so.
+          reservar: async (id) => {
+            const { data, error } = await supabase.from('corridas_solicitadas')
+              .update({ situacao: 'chamando', motivo: null, decidida_por: usuario, situacao_em: new Date().toISOString() })
+              .eq('id', id).in('situacao', chamadorServico ? ['aguardando'] : ['aguardando', 'conferir'])
+              .select('id, loggi_corrida_id, paradas, veiculo, volumes, peso_kg, valor_maximo, retirar_a_partir_de').maybeSingle();
+            if (error) throw error;
+            return data as CorridaSolicitada | null;
+          },
+          tetoSemAprovacao: () => Promise.resolve(Number(chave?.teto_sem_aprovacao ?? 0)),
+          cotar: async (pedido) => {
+            const r = await createQuotation(pedido as unknown as QuotationRequest);
+            return { status: r.status ?? 500, corpo: r };
+          },
+          // Pela propria funcao: a acao `order` ja grava pedido, paradas, coordenadas e alerta de falha.
+          chamar: async (pedido) => {
+            const r = await fetch(`${SUPABASE_URL}/functions/v1/lalamove-api`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`, apikey: SUPABASE_SERVICE_ROLE_KEY },
+              body: JSON.stringify({ action: 'order', ...pedido }),
+              signal: AbortSignal.timeout(DEADLINE_MS + TIMEOUT_CURTO_MS),
+            });
+            return { status: r.status, corpo: await r.json() };
+          },
+          gravar,
+        });
+        if (desfecho.situacao === 'indisponivel') return erro(req, 'Esta corrida ja esta sendo chamada, ou ja foi resolvida. Atualize a lista.', 409);
+        result = { data: desfecho, status: 200 };
+        break;
+      }
+
       // --- Conta (gateway `user`/`vehicles`/`service_areas`) ---
       case 'user-info':
         result = await getUserInfo();
@@ -1688,6 +1747,8 @@ serve(async (req) => {
           // ficava fora do banco. Agora o tipo comercial vai para service_type e o
           // enum recebe o equivalente valido.
           const { data: insertedOrder, error: insertError } = await supabase.from('lalamove_orders').insert({
+            // Corrida pedida pelo Loggi: um id so do pedido ao fim. So a chamada interna define o id.
+            ...(chamadorServico && typeof requestMetadata?.corridaSolicitadaId === 'string' && { id: requestMetadata.corridaSolicitadaId }),
             lalamove_id: orderData.orderId,
             quotation_id: effectiveQuotationId,
             status: orderData.status, // ASSIGNING_DRIVER
@@ -2425,7 +2486,7 @@ serve(async (req) => {
             'user-info', 'city-info',
             'quotation',
             'order', 'get-order', 'fetch-order', 'fetch-orders-bulk', 'edit-order', 'cancel',
-            'priority-fee',
+            'priority-fee', 'corrida-solicitada',
             'get-driver', 'change-driver',
             'set-webhook', 'webhook-selftest',
             'sync',
