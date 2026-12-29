@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)",
+   "chore: atualiza o grafo do Graphify [auto] (#1865)",
    "chore(inventario): estado real do repo e do banco [auto] (#1854)",
    "fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)",
-   "chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)",
-   "fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)",
-   "fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)"
+   "chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

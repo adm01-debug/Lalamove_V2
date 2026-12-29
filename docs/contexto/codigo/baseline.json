@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "f6e1b6d5d537a73516eaa2d7873cd143fad5841a",
+  "commit": "40c73c44f65473ebfde180c19f1c0c3093ae0e39",
   "branch": "main",
-  "data_commit": "2026-12-28T23:20:10Z",
+  "data_commit": "2026-12-29T10:06:36-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "40c73c4",
+    "data": "2026-12-29",
+    "assunto": "fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)"
+   },
+   {
+    "sha": "623d550",
+    "data": "2026-12-29",
+    "assunto": "chore: atualiza o grafo do Graphify [auto] (#1865)"
+   },
    {
     "sha": "f6e1b6d",
     "data": "2026-12-28",
@@ -121,19 +131,9 @@
     "sha": "4fac1cb",
     "data": "2026-12-27",
     "assunto": "feat(health): endereco publico de disponibilidade para monitor externo (#1805)"
-   },
-   {
-    "sha": "c338a40",
-    "data": "2026-12-27",
-    "assunto": "chore(migrations): ledger registra as 5 migrations ja aplicadas em producao (#1820)"
-   },
-   {
-    "sha": "cf4f36f",
-    "data": "2026-12-27",
-    "assunto": "perf(relatorios): agrega métricas de entrega e mapa de calor no banco (#1801)"
    }
   ],
-  "arquivos_mudados_7d": 500,
+  "arquivos_mudados_7d": 506,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -145,14 +145,14 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 141
-   },
-   {
-    "pasta": "src/components/layout",
-    "mudancas": 134
+    "mudancas": 139
    },
    {
     "pasta": "src/components/orders",
+    "mudancas": 136
+   },
+   {
+    "pasta": "src/components/layout",
     "mudancas": 134
    },
    {
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "pasta": "supabase/functions/lalamove-webhook",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 123
+    "mudancas": 121
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
@@ -234,12 +234,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/layout/Header.tsx",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
+    "arquivo": "src/components/layout/Header.tsx",
+    "mudancas": 11
    },
    {
     "arquivo": "docs/agentes/mapa-repo.md",
@@ -266,8 +266,16 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/pages/OrdersPage.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "supabase/functions/job-worker/index.ts",
     "mudancas": 9
+   },
+   {
+    "arquivo": ".github/workflows/deploy-edges.yml",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/CRON_JOBS.md",
@@ -288,20 +296,12 @@
    {
     "arquivo": "src/hooks/useCommandPaletteSearch.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/OrdersPage.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/deploy-edges.yml",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 272
+    "commits": 271
    },
    {
     "autor": "dependabot[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 10
+    "commits": 11
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 2456,
+  "arquivos_total": 2457,
   "arquivos_codigo": 1676,
-  "linhas_codigo": 244405,
+  "linhas_codigo": 244431,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -500,7 +500,7 @@
   },
   "scripts/ci": {
    "arquivos": 100,
-   "linhas": 16602
+   "linhas": 16617
   },
   "scripts/contratos": {
    "arquivos": 2,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 405,
-   "linhas": 50991
+   "linhas": 50998
   },
   "src/contracts": {
    "arquivos": 3,
@@ -592,7 +592,7 @@
   },
   "src/pages": {
    "arquivos": 189,
-   "linhas": 33812
+   "linhas": 33816
   },
   "src/routes": {
    "arquivos": 8,
@@ -730,7 +730,7 @@
   },
   {
    "arquivo": "src/pages/OrdersPage.tsx",
-   "linhas": 516
+   "linhas": 517
   }
  ],
  "qualidade": {
@@ -768,7 +768,7 @@
   },
   {
    "arquivo": "src/pages/OrdersPage.tsx",
-   "linha": 198,
+   "linha": 199,
    "tipo": "XXX",
    "texto": "(item 572): `?page=999` levava o range para além do fim e a tela"
   },

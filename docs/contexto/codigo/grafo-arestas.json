@@ -1434,7 +1434,8 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/lib/icones-lucide.tsx",
-   "src/lib/phone.ts"
+   "src/lib/phone.ts",
+   "src/lib/telefoneRestrito.ts"
   ],
   "src/components/orders/orderDetail/EditOrderBox.tsx": [
    "src/components/orders/orderDetail/useOrderActionsController.ts",
@@ -1496,7 +1497,8 @@
   ],
   "src/components/orders/orderDetail/OrderSummarySection.tsx": [
    "src/components/orders/orderDetail/tipos.ts",
-   "src/lib/icones-lucide.tsx"
+   "src/lib/icones-lucide.tsx",
+   "src/lib/telefoneRestrito.ts"
   ],
   "src/components/orders/orderDetail/PriorityFeeBox.tsx": [
    "src/components/orders/orderDetail/useOrderActionsController.ts",
@@ -3187,6 +3189,7 @@
    "src/lib/icones-lucide.tsx",
    "src/lib/orderSearch.ts",
    "src/lib/queryKeys.ts",
+   "src/lib/telefoneRestrito.ts",
    "src/lib/utils.ts",
    "src/pages/orders/OrderCard.tsx",
    "src/services/navigationTelemetry.ts",
@@ -4032,6 +4035,7 @@
    "src/hooks/useFuseSearch.ts",
    "src/lib/format.ts",
    "src/lib/icones-lucide.tsx",
+   "src/lib/telefoneRestrito.ts",
    "src/types/index.ts"
   ],
   "src/pages/permissions/PermissionModuleList.tsx": [

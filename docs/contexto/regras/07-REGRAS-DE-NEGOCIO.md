@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f6e1b6d5d5` · branch `main` · 2026-12-29 06:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `40c73c44f6` · branch `main` · 2026-12-29 13:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3609,6 +3609,8 @@ _nenhum item encontrado_
 | apenas "Edge Function returned a non-2xx status code". | `src/components/orders/newOrder/useOrderSubmission.ts` |
 | operador NAO pode ver "sucesso" — o pedido existe, foi cobrado e nao esta | `src/components/orders/newOrder/useOrderSubmission.ts` |
 | silencioso: não deve bloquear o fluxo do pedido */}); | `src/components/orders/newOrder/useOrderSubmission.ts` |
+| A visao entrega a mascara no lugar do numero para quem nao pode ver contato: | `src/components/orders/orderDetail/DriverSection.tsx` |
+| A visao entrega a mascara no lugar do numero para quem nao pode ver contato. | `src/components/orders/orderDetail/OrderSummarySection.tsx` |
 | * A view (`OrderActions`) so compoe; toda a regra de negocio — invalidacao das | `src/components/orders/orderDetail/useOrderActionsController.ts` |
 | parentesco de negocio em `PAIS_DOS_ATALHOS`. | `src/components/ui/breadcrumb-config.ts` |
 | * Visible label used for aria-label and tooltip. Required for accessibility. */ | `src/components/ui/icon-button.tsx` |
@@ -3841,6 +3843,4 @@ _nenhum item encontrado_
 | ia de aviso de motorista que nunca sai a negocio do CRM que volta para | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | o chamador deve ignorar o evento em vez de assumir um estado (o antigo | `supabase/functions/_shared/orderStatus.ts` |
 | Mesmo limite do CHECK do banco: id curto é digitação faltando dígito, id | `supabase/functions/_shared/phone.ts` |
-| * Zapp Web V2 (regra de negocio do dono, 14/12/2026): mensagem para a equipe da | `supabase/functions/_shared/phone.ts` |
-| 1) o servidor emite o challenge (o cliente anonimo nao pode gravar em | `supabase/functions/_shared/schemas.ts` |
-| … +316 linhas — lista completa em `context.json` | |
+| … +318 linhas — lista completa em `context.json` | |

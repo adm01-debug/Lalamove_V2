@@ -392,11 +392,11 @@
   {
    "arquivo": "scripts/ci/bundle-budget.unit.mjs",
    "tipo": "guard (node --test)",
-   "linhas": 187,
+   "linhas": 195,
    "testa": [
     "scripts/ci/bundle-budget.mjs"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "scripts/ci/check-bundle-secrets.unit.mjs",

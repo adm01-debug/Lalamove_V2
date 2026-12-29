@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `f6e1b6d5d537a73516eaa2d7873cd143fad5841a` (2026-12-28T23:20:10Z).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `40c73c44f65473ebfde180c19f1c0c3093ae0e39` (2026-12-29T10:06:36-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1508), SQL (425), Markdown (193), JavaScript (170), JSON (60), YAML (19), Shell (11), Python (8)
+- linguagens: TypeScript (1508), SQL (425), Markdown (193), JavaScript (170), JSON (60), YAML (20), Shell (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2456 |
+| arquivos_total | 2457 |
 | arquivos_codigo | 1676 |
-| linhas_codigo | 244405 |
+| linhas_codigo | 244431 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -327,22 +327,20 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16816 nós · 37411 arestas · 1157 comunidades · grafo do commit `f6e1b6d5`
-- comunidades maiores: cn (276), lucide-react (271), vitest (213), react (208), icones-lucide.tsx (198), contract.ts (180), App.tsx (161), useMessaging.ts (159), @tanstack/react-query (156), OrdersPage.tsx (147), ref_node_url (140), ref_node_fs (138)
-- símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), jsonResponse() (supabase/functions/_shared/contract.ts), useAuth() (src/hooks/useAuth.tsx), resolveContractVersion() (supabase/functions/_shared/contract.ts), buildErrorBody() (supabase/functions/_shared/contract.ts), usePermissions() (src/hooks/usePermissions.ts), corsFor() (supabase/functions/_shared/cors.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
+- não gerado neste run (o gerador segue sem ele). npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (123)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (121)
 - inventario/estado/rotas.json (27)
 - package-lock.json (22)
 - supabase/migrations-ledger.txt (22)
 - package.json (20)
-- supabase/functions/lalamove-api/index.ts (16)
+- supabase/functions/lalamove-api/index.ts (15)
 - docs/ci/MATRIZ_EDGE_TABELA.md (12)
 - src/components/layout/Sidebar.tsx (12)
 - supabase/functions/send-notification/index.ts (12)
+- .github/workflows/ci.yml (11)
 - src/components/layout/Header.tsx (11)
-- .github/workflows/ci.yml (10)
 - docs/agentes/mapa-repo.md (10)
 - performance-budget.json (10)
 - supabase/functions/lalamove-webhook/index.ts (10)
@@ -442,6 +440,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-29 `40c73c4` fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)
+- 2026-12-29 `623d550` chore: atualiza o grafo do Graphify [auto] (#1865)
 - 2026-12-28 `f6e1b6d` chore(inventario): estado real do repo e do banco [auto] (#1854)
 - 2026-12-28 `b039022` fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)
 - 2026-12-28 `c70ad56` chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)
@@ -455,8 +455,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-27 `1a796e1` test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)
 - 2026-12-27 `2664c1a` ci(deploy-edges): confere as edges afetadas e volta ao SHA verde em falha (#1837)
 - 2026-12-27 `d94a213` ci(db): replay das migrations do zero em Postgres descartavel (#1838)
-- 2026-12-27 `cfad6b3` fix(ci): o job "E2E por papel" roda so o RBAC (#1834)
-- 2026-12-27 `a104e67` fix(ci): guarda local de segredos aceita nome longo que ja esta na main (#1831)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

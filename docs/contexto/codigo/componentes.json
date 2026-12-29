@@ -2026,7 +2026,7 @@
     "DriverSection"
    ],
    "export_default": null,
-   "linhas": 112,
+   "linhas": 116,
    "dominio": "components/orders",
    "hooks_locais": [
     "useDriverEvaluation"
@@ -2163,7 +2163,7 @@
     "OrderSummarySection"
    ],
    "export_default": null,
-   "linhas": 52,
+   "linhas": 55,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -5303,7 +5303,7 @@
     "OrderCard"
    ],
    "export_default": null,
-   "linhas": 153,
+   "linhas": 156,
    "dominio": "pages/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -5317,7 +5317,7 @@
     "OrdersPage"
    ],
    "export_default": null,
-   "linhas": 516,
+   "linhas": 517,
    "dominio": "pages",
    "hooks_locais": [
     "useHeaderActions",
