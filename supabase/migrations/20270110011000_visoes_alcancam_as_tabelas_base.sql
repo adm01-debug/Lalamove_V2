@@ -29,7 +29,8 @@ BEGIN
   FOR base, visao IN
     SELECT * FROM (VALUES
       ('lalamove_stops',        'lalamove_stops_operator_view'),
-      ('notification_messages', 'notification_messages_operator_view')
+      ('notification_messages', 'notification_messages_operator_view'),
+      ('lalamove_orders',       'orders_safe_view')
     ) AS t(base, visao)
   LOOP
     IF to_regclass('public.' || base) IS NULL THEN
@@ -60,8 +61,8 @@ BEGIN
     END IF;
   END LOOP;
 
-  IF achadas <> 2 THEN
-    RAISE EXCEPTION 'esperava 2 tabelas base, ajustei %', achadas;
+  IF achadas <> 3 THEN
+    RAISE EXCEPTION 'esperava 3 tabelas base, ajustei %', achadas;
   END IF;
 END
 $$;
