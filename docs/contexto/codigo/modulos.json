@@ -34,7 +34,7 @@
    "tabelas": [
     "alerts",
     "driver_approval_queue",
-    "drivers",
+    "drivers_safe_view",
     "lalamove_orders",
     "permissions",
     "role_permissions",
@@ -557,7 +557,8 @@
     "driver_approval_queue",
     "driver_evaluations",
     "driver_incidents",
-    "drivers"
+    "drivers",
+    "drivers_safe_view"
    ],
    "rpcs": [
     "classificar_motorista_da_fila",
@@ -1102,6 +1103,7 @@
     "driver_evaluations",
     "driver_incidents",
     "drivers",
+    "drivers_safe_view",
     "feature_flags",
     "geo_blocks",
     "geo_budget",
@@ -1126,6 +1128,7 @@
     "notification_optouts",
     "notification_routes",
     "order_geo_events",
+    "orders_operator_view",
     "password_reset_requests",
     "permissions",
     "query_telemetry",
@@ -1255,7 +1258,7 @@
    "modulo": "components/map",
    "arquivos": 38,
    "testes": 20,
-   "linhas": 6298,
+   "linhas": 6299,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -1540,6 +1543,7 @@
     "map_settings_overrides",
     "notification_messages",
     "order_geo_events",
+    "orders_operator_view",
     "permissions",
     "role_permissions",
     "user_roles"
@@ -2289,7 +2293,7 @@
    "modulo": "hooks",
    "arquivos": 131,
    "testes": 14,
-   "linhas": 19315,
+   "linhas": 19338,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2915,6 +2919,7 @@
     "driver_evaluations",
     "driver_incidents",
     "drivers",
+    "drivers_safe_view",
     "feature_flags",
     "geo_blocks",
     "geo_budget",
@@ -2939,6 +2944,7 @@
     "notification_optouts",
     "notification_routes",
     "order_geo_events",
+    "orders_operator_view",
     "password_reset_requests",
     "permissions",
     "query_telemetry",
@@ -3066,6 +3072,7 @@
      "driver_evaluations",
      "driver_incidents",
      "drivers",
+     "drivers_safe_view",
      "feature_flags",
      "geo_budget",
      "geo_defaults",
@@ -3087,6 +3094,7 @@
      "notification_optouts",
      "notification_routes",
      "order_geo_events",
+     "orders_operator_view",
      "password_reset_requests",
      "permissions",
      "query_telemetry",
@@ -3431,9 +3439,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 76,
+   "arquivos": 77,
    "testes": 29,
-   "linhas": 6198,
+   "linhas": 6216,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -3993,6 +4001,7 @@
     "driver_evaluations",
     "driver_incidents",
     "drivers",
+    "drivers_safe_view",
     "feature_flags",
     "geo_blocks",
     "geo_budget",
@@ -4017,6 +4026,7 @@
     "notification_optouts",
     "notification_routes",
     "order_geo_events",
+    "orders_operator_view",
     "password_reset_requests",
     "permissions",
     "query_telemetry",
@@ -4468,6 +4478,7 @@
     "geo_settings",
     "lalamove_orders",
     "map_settings_overrides",
+    "orders_operator_view",
     "permissions",
     "role_permissions",
     "tracking_events",
@@ -4526,7 +4537,7 @@
    "modulo": "pages/drivers",
    "arquivos": 8,
    "testes": 2,
-   "linhas": 1055,
+   "linhas": 1061,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -4556,7 +4567,8 @@
    "tabelas": [
     "driver_approval_queue",
     "driver_incidents",
-    "drivers"
+    "drivers",
+    "drivers_safe_view"
    ],
    "rpcs": [
     "classificar_motorista_da_fila",
@@ -4746,7 +4758,8 @@
    "tabelas": [
     "driver_approval_queue",
     "driver_incidents",
-    "drivers"
+    "drivers",
+    "drivers_safe_view"
    ],
    "rpcs": [
     "classificar_motorista_da_fila",
@@ -4928,7 +4941,8 @@
     "geo-gateway"
    ],
    "tabelas": [
-    "lalamove_orders"
+    "lalamove_orders",
+    "orders_operator_view"
    ],
    "rpcs": [],
    "buckets": [],
@@ -5078,7 +5092,8 @@
     "messaging_usage",
     "notification_messages",
     "notification_optouts",
-    "notification_routes"
+    "notification_routes",
+    "orders_operator_view"
    ],
    "rpcs": [
     "messaging_month_cost_cents"
@@ -5815,6 +5830,7 @@
     "driver_evaluations",
     "driver_incidents",
     "drivers",
+    "drivers_safe_view",
     "feature_flags",
     "geo_blocks",
     "geo_budget",
@@ -5839,6 +5855,7 @@
     "notification_optouts",
     "notification_routes",
     "order_geo_events",
+    "orders_operator_view",
     "password_reset_requests",
     "permissions",
     "query_telemetry",
@@ -5960,7 +5977,7 @@
    "modulo": "services",
    "arquivos": 11,
    "testes": 2,
-   "linhas": 1671,
+   "linhas": 1717,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -5978,9 +5995,11 @@
     "driver_evaluations",
     "driver_incidents",
     "drivers",
+    "drivers_safe_view",
     "geo_blocks",
     "ip_whitelist",
     "lalamove_orders",
+    "orders_operator_view",
     "password_reset_requests",
     "permissions",
     "role_permissions",
@@ -6013,9 +6032,11 @@
      "driver_evaluations",
      "driver_incidents",
      "drivers",
+     "drivers_safe_view",
      "geo_blocks",
      "ip_whitelist",
      "lalamove_orders",
+     "orders_operator_view",
      "password_reset_requests",
      "role_permissions"
     ],

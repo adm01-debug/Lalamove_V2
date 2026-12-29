@@ -1532,7 +1532,7 @@
     "MapHUD"
    ],
    "export_default": null,
-   "linhas": 414,
+   "linhas": 415,
    "dominio": "components/map",
    "hooks_locais": [],
    "tabelas": [
@@ -4332,7 +4332,7 @@
     "DriversPageController"
    ],
    "export_default": null,
-   "linhas": 437,
+   "linhas": 443,
    "dominio": "pages/drivers",
    "hooks_locais": [
     "useAddToBlacklist",

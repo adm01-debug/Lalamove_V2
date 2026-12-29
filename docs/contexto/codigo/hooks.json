@@ -1266,12 +1266,12 @@
    "hooks_exportados": [
     "useCommandPaletteSearch"
    ],
-   "linhas": 254,
+   "linhas": 269,
    "dominio": "hooks",
    "tabelas": [
     "alerts",
     "driver_approval_queue",
-    "drivers",
+    "drivers_safe_view",
     "lalamove_orders"
    ],
    "rpcs": [],
@@ -2027,10 +2027,11 @@
     "useCustomerSearchBias",
     "useFrequentAddresses"
    ],
-   "linhas": 270,
+   "linhas": 272,
    "dominio": "hooks",
    "tabelas": [
-    "lalamove_orders"
+    "lalamove_orders",
+    "orders_operator_view"
    ],
    "rpcs": [],
    "edges": [
@@ -2536,11 +2537,12 @@
     "usePedidosParaPrevia",
     "useVariaveisDoPedido"
    ],
-   "linhas": 157,
+   "linhas": 163,
    "dominio": "hooks",
    "tabelas": [
     "lalamove_orders",
-    "lalamove_stops"
+    "lalamove_stops",
+    "orders_operator_view"
    ],
    "rpcs": [],
    "edges": [],
@@ -4059,7 +4061,7 @@
    "hooks_exportados": [
     "useDriversPageController"
    ],
-   "linhas": 437,
+   "linhas": 443,
    "dominio": "pages/drivers",
    "tabelas": [],
    "rpcs": [],

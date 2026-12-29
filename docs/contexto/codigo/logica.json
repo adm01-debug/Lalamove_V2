@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 119,
+ "total": 120,
  "por_camada": {
   "i18n": 1,
   "integrations": 23,
-  "lib": 75,
+  "lib": 76,
   "services": 11,
   "types": 4,
   "utils": 5
@@ -151,7 +151,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 32,
+   "usado_por": 33,
    "usado_por_modulos": [
     "hooks",
     "integrations/supabase",
@@ -2274,6 +2274,32 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/telefoneRestrito.ts",
+   "camada": "lib",
+   "exports": [
+    "TELEFONE_INDISPONIVEL",
+    "TELEFONE_RESTRITO",
+    "colunasDaBuscaDeMotorista"
+   ],
+   "export_default": null,
+   "linhas": 18,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/toastErroComRetry.ts",
    "camada": "lib",
    "exports": [
@@ -2797,11 +2823,12 @@
     "updateDriver"
    ],
    "export_default": null,
-   "linhas": 628,
+   "linhas": 627,
    "tabelas": [
     "driver_approval_queue",
     "driver_incidents",
-    "drivers"
+    "drivers",
+    "drivers_safe_view"
    ],
    "rpcs": [
     "classificar_motorista_da_fila"
@@ -2992,9 +3019,10 @@
     "fetchOrders"
    ],
    "export_default": null,
-   "linhas": 206,
+   "linhas": 248,
    "tabelas": [
-    "lalamove_orders"
+    "lalamove_orders",
+    "orders_operator_view"
    ],
    "rpcs": [],
    "edges": [],
@@ -3007,7 +3035,7 @@
    "usado_por_modulos": [
     "hooks"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -3045,7 +3073,7 @@
     "fetchReportOrders"
    ],
    "export_default": null,
-   "linhas": 61,
+   "linhas": 66,
    "tabelas": [
     "driver_incidents",
     "drivers",
@@ -3378,7 +3406,7 @@
     "services",
     "utils"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

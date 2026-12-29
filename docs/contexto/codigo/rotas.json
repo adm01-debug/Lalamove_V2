@@ -207,10 +207,12 @@
     "driver_approval_queue",
     "driver_incidents",
     "drivers",
+    "drivers_safe_view",
     "feature_flags",
     "geo_settings",
     "lalamove_orders",
     "map_settings_overrides",
+    "orders_operator_view",
     "permissions",
     "role_permissions",
     "tracking_events",
@@ -252,7 +254,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 170
+   "arquivos_puxados": 171
   },
   {
    "caminho": "/*",
@@ -574,7 +576,8 @@
    "tabelas": [
     "driver_approval_queue",
     "driver_incidents",
-    "drivers"
+    "drivers",
+    "drivers_safe_view"
    ],
    "rpcs": [
     "classificar_motorista_da_fila",
@@ -979,6 +982,7 @@
     "driver_evaluations",
     "driver_incidents",
     "drivers",
+    "drivers_safe_view",
     "permissions",
     "role_permissions",
     "user_roles"
@@ -1369,7 +1373,8 @@
    "tabelas": [
     "driver_approval_queue",
     "driver_incidents",
-    "drivers"
+    "drivers",
+    "drivers_safe_view"
    ],
    "rpcs": [
     "classificar_motorista_da_fila",
@@ -1829,7 +1834,8 @@
     "useStaticMap"
    ],
    "tabelas": [
-    "lalamove_orders"
+    "lalamove_orders",
+    "orders_operator_view"
    ],
    "rpcs": [],
    "edges": [
@@ -2232,6 +2238,7 @@
     "map_settings_overrides",
     "notification_messages",
     "order_geo_events",
+    "orders_operator_view",
     "permissions",
     "role_permissions",
     "user_roles"
@@ -2272,7 +2279,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 196
+   "arquivos_puxados": 197
   },
   {
    "caminho": "/password-reset-approvals",
@@ -3211,7 +3218,8 @@
     "messaging_usage",
     "notification_messages",
     "notification_optouts",
-    "notification_routes"
+    "notification_routes",
+    "orders_operator_view"
    ],
    "rpcs": [
     "messaging_month_cost_cents"
@@ -4330,6 +4338,7 @@
     "driver_evaluations",
     "driver_incidents",
     "drivers",
+    "drivers_safe_view",
     "feature_flags",
     "geo_blocks",
     "geo_budget",
@@ -4354,6 +4363,7 @@
     "notification_optouts",
     "notification_routes",
     "order_geo_events",
+    "orders_operator_view",
     "password_reset_requests",
     "permissions",
     "query_telemetry",
@@ -4463,7 +4473,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 651
+   "arquivos_puxados": 652
   }
  ],
  "menu": [

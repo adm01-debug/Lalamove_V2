@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `efefe1324f` · branch `main` · 2026-12-28 23:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e99970fe42` · branch `main` · 2026-12-29 00:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -350,21 +350,12 @@ _nenhum item encontrado_
 | status | valor `string` para `lalamove_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/lalamove-webhook/orderStatusUpdate.ts` |
 | status | valor `valid` para `whatsapp_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/zapp-callback/ledger.ts` |
 | status | valor `invalid` para `whatsapp_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/zapp-callback/ledger.ts` |
-| coluna | coluna `avg_delay_minutes` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `blacklist_reason` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `blacklisted` usada no código não existe no schema de `drivers` |  |
-| coluna | coluna `cancelled_deliveries` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `count` usada no código não existe no schema de `drivers` |  |
-| coluna | coluna `external_success_rate` usada no código não existe no schema de `drivers` |  |
-| coluna | coluna `external_total_deliveries` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `failure_rate` usada no código não existe no schema de `drivers` |  |
-| coluna | coluna `first_seen_at` usada no código não existe no schema de `drivers` |  |
-| coluna | coluna `last_delivery_at` usada no código não existe no schema de `drivers` |  |
-| coluna | coluna `last_evaluated_at` usada no código não existe no schema de `drivers` |  |
-| coluna | coluna `notes` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `preferred_channel` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `risk_level` usada no código não existe no schema de `drivers` |  |
-| coluna | coluna `risk_reasons` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `success_rate` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `whitelisted` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `auto_notify_supplier` usada no código não existe no schema de `lalamove_orders` |  |

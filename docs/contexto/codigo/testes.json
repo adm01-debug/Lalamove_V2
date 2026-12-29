@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 697,
+ "total": 700,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
   "edge (deno)": 187,
   "guard (node --test)": 57,
-  "unit (vitest)": 387
+  "unit (vitest)": 390
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 297
+   "arquivos": 300
   },
   {
    "padrao": "supabase/functions/<edge>",
@@ -1034,6 +1034,13 @@
     "src/components/orders/OrderDetailModal.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/__tests__/leituraDeTelefonePelaVisao.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 57,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "src/__tests__/nav-escala-zoom.test.ts",
@@ -3060,7 +3067,7 @@
   {
    "arquivo": "src/hooks/__tests__/useRecentOrders.export.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 89,
+   "linhas": 90,
    "testa": [
     "src/hooks/useRecentOrders.ts"
    ],
@@ -3660,6 +3667,15 @@
     "src/lib/statusPalette.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/lib/__tests__/telefoneRestrito.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 11,
+   "testa": [
+    "src/lib/telefoneRestrito.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/lib/__tests__/uapiErrors.test.ts",
@@ -4462,6 +4478,17 @@
     "src/services/navigationTelemetry.ts"
    ],
    "casos": 18
+  },
+  {
+   "arquivo": "src/services/__tests__/orders.telefone.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 90,
+   "testa": [
+    "src/lib/telefoneRestrito.ts",
+    "src/services/orders.ts",
+    "src/utils/logger.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/services/__tests__/reportData.test.ts",
@@ -6645,6 +6672,7 @@
   "src/lib/roles.ts": 3,
   "src/lib/shortcuts.ts": 2,
   "src/lib/statusPalette.ts": 1,
+  "src/lib/telefoneRestrito.ts": 2,
   "src/lib/toastErroComRetry.ts": 1,
   "src/lib/uapiErrors.ts": 3,
   "src/lib/uapiSnapshot.ts": 1,
@@ -6718,10 +6746,12 @@
   "src/services/geoBlocks.ts": 1,
   "src/services/ipWhitelist.ts": 1,
   "src/services/navigationTelemetry.ts": 4,
+  "src/services/orders.ts": 1,
   "src/services/reportData.ts": 1,
   "src/types/index.ts": 15,
   "src/types/lalamove.ts": 6,
   "src/utils/circuitBreaker.ts": 1,
+  "src/utils/logger.ts": 1,
   "src/utils/timeUtils.ts": 1,
   "src/utils/webVitals.ts": 1,
   "supabase/functions/_shared/alert-rule.ts": 1,
@@ -6979,7 +7009,6 @@
    "src/services/alerts.ts",
    "src/services/drivers.ts",
    "src/services/evaluations.ts",
-   "src/services/orders.ts",
    "src/services/passwordResetRequests.ts",
    "src/services/rolePermissions.ts"
   ]

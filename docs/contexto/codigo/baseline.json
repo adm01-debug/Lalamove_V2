@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "efefe1324f418b66cbda5857e23a542fe7f4b058",
+  "commit": "e99970fe42c81a29f89d97ab72bbbe86f2bbe990",
   "branch": "main",
-  "data_commit": "2026-12-28T22:06:50Z",
+  "data_commit": "2026-12-28T22:26:57Z",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "e99970f",
+    "data": "2026-12-28",
+    "assunto": "fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)"
+   },
    {
     "sha": "efefe13",
     "data": "2026-12-28",
@@ -126,14 +131,9 @@
     "sha": "bf02a0d",
     "data": "2026-12-27",
     "assunto": "fix(login-guard): exige sessão para limpar tentativas e freia o registro anônimo (#1794)"
-   },
-   {
-    "sha": "d89e6c7",
-    "data": "2026-12-27",
-    "assunto": "fix(webhook): grava status do pedido e historico na mesma transacao (#1800)"
    }
   ],
-  "arquivos_mudados_7d": 479,
+  "arquivos_mudados_7d": 496,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 145
+    "mudancas": 144
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 141
+    "mudancas": 139
    },
    {
     "pasta": "src/components/orders",
@@ -157,11 +157,11 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 98
+    "mudancas": 100
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 89
+    "mudancas": 90
    },
    {
     "pasta": "supabase/functions/lalamove-api",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 127
+    "mudancas": 126
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "package-lock.json",
@@ -254,12 +254,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/layout/MobileBottomNav.tsx",
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
-    "mudancas": 10
+    "arquivo": "src/components/layout/MobileBottomNav.tsx",
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/layout/MobileSidebar.tsx",
@@ -286,15 +286,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/hooks/useCommandPaletteSearch.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/pages/OrdersPage.tsx",
     "mudancas": 8
    },
    {
     "arquivo": ".github/workflows/deploy-edges.yml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/App.tsx",
     "mudancas": 7
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2449,
-  "arquivos_codigo": 1670,
-  "linhas_codigo": 243876,
+  "arquivos_total": 2453,
+  "arquivos_codigo": 1674,
+  "linhas_codigo": 244129,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -328,7 +328,7 @@
   "tabelas": 107,
   "migrations": 375,
   "cron_jobs": 39,
-  "testes": 697,
+  "testes": 700,
   "workflows": 13,
   "scripts": 150,
   "docs_md": 193
@@ -559,12 +559,12 @@
    "linhas": 302
   },
   "src/__tests__": {
-   "arquivos": 11,
-   "linhas": 711
+   "arquivos": 12,
+   "linhas": 768
   },
   "src/components": {
    "arquivos": 405,
-   "linhas": 50990
+   "linhas": 50991
   },
   "src/contracts": {
    "arquivos": 3,
@@ -572,7 +572,7 @@
   },
   "src/hooks": {
    "arquivos": 237,
-   "linhas": 31201
+   "linhas": 31225
   },
   "src/i18n": {
    "arquivos": 2,
@@ -583,8 +583,8 @@
    "linhas": 6530
   },
   "src/lib": {
-   "arquivos": 140,
-   "linhas": 11201
+   "arquivos": 142,
+   "linhas": 11230
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -592,15 +592,15 @@
   },
   "src/pages": {
    "arquivos": 189,
-   "linhas": 33806
+   "linhas": 33812
   },
   "src/routes": {
    "arquivos": 8,
    "linhas": 1058
   },
   "src/services": {
-   "arquivos": 15,
-   "linhas": 2039
+   "arquivos": 16,
+   "linhas": 2175
   },
   "src/test": {
    "arquivos": 1,
@@ -702,7 +702,7 @@
   },
   {
    "arquivo": "src/services/drivers.ts",
-   "linhas": 628
+   "linhas": 627
   },
   {
    "arquivo": "src/integrations/supabase/types/sistema.tables.ts",

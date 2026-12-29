@@ -2066,6 +2066,7 @@
    "src/lib/linksCanonicos.ts",
    "src/lib/postgrest.ts",
    "src/lib/roles.ts",
+   "src/lib/telefoneRestrito.ts",
    "src/utils/logger.ts"
   ],
   "src/hooks/useContacts.ts": [
@@ -4238,6 +4239,7 @@
   ],
   "src/services/drivers.ts": [
    "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
    "src/lib/writeGuard.ts",
    "src/types/index.ts",
    "src/utils/logger.ts"
@@ -4265,6 +4267,7 @@
   "src/services/orders.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/orderSearch.ts",
+   "src/lib/telefoneRestrito.ts",
    "src/types/index.ts",
    "src/utils/logger.ts"
   ],

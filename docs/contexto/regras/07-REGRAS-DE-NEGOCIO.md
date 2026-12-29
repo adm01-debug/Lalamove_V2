@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `efefe1324f` · branch `main` · 2026-12-28 23:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e99970fe42` · branch `main` · 2026-12-29 00:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2226,6 +2226,8 @@ _nenhum item encontrado_
 | `RISK_MEDIUM_FROM` | `2.5` | `src/lib/riskLevel.ts` |
 | `RISK_HIGH_FROM` | `5` | `src/lib/riskLevel.ts` |
 | `RISK_CRITICAL_FROM` | `7.5` | `src/lib/riskLevel.ts` |
+| `TELEFONE_RESTRITO` | `'***RESTRITO***'` | `src/lib/telefoneRestrito.ts` |
+| `TELEFONE_INDISPONIVEL` | `'indisponível'` | `src/lib/telefoneRestrito.ts` |
 | `UAPI_SESSION_MISSING_MESSAGE` | `'Sessão UAPI não configurada.'` | `src/lib/uapiErrors.ts` |
 | `SNAPSHOT_STALE_MINUTES` | `60` | `src/lib/uapiSnapshot.ts` |
 | `CANAL_UI` | `'lalamove-ui'` | `src/lib/uiChannel.ts` |
@@ -2252,6 +2254,7 @@ _nenhum item encontrado_
 | `AMOSTRA_DO_HEATMAP` | `0.05` | `src/services/navigationTelemetry.ts` |
 | `SEMENTE_DO_LOTE` | `2` | `src/services/navigationTelemetry.ts` |
 | `PEDIDOS_PAGE_SIZE` | `20` | `src/services/orders.ts` |
+| `TELEFONES_POR_LOTE` | `100` | `src/services/orders.ts` |
 | `EXPORT_PAGE_SIZE` | `1000` | `src/services/orders.ts` |
 | `INCIDENT_SCAN_LIMIT` | `5000` | `src/services/reportData.ts` |
 | `REPORT_PAGE_SIZE` | `1000` | `src/services/reportData.ts` |
@@ -2999,7 +3002,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
 | `admin` | `supabase/migrations/20261219140000_webhook_status_de_job.sql` |
 
-## K. Testes como especificação (4708 testes em 580 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4719 testes em 583 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3285,6 +3288,7 @@ _nenhum item encontrado_
 | `src/routes/__tests__/inventario-rotas.test.ts` | 6 | ux-020 — inventario de rotas x consumidores · o parser encontra as rotas reais (nao pode passar em vazio) · tem linha na config de rotas · tem titulo de cabecalho proprio e breadcrumb que termina nela … |
 | `src/routes/__tests__/rotaAtiva.test.ts` | 6 | rotaAtiva — regra unica de item de menu ativo · acende a rota exata e as filhas de URL · a raiz so acende na raiz · nao acende por prefixo de texto (o bug do startsWith) … |
 | `src/routes/__tests__/tituloDaPagina.test.ts` | 6 | tituloDaPagina — fonte unica em route-config (item 604) · nenhuma rota cai no titulo padrao Dashboard · alias /dashboard devolve o mesmo titulo e subtitulo da raiz · preserva os titulos proprios que o menu abrevia … |
+| `src/services/__tests__/orders.telefone.test.ts` | 6 | telefone dos pedidos · nao pede telefone nem  · mostra o telefone como a visao devolve e mantem comprovante e fornecedor · falha ao ler telefone nao derruba a lista e fica visivel … |
 | `supabase/functions/_shared/lalamove/signature.test.ts` | 6 | [HMAC API] string canônica tem os 4 campos e o \\r\\n\\r\\n literal · [HMAC API] GET/DELETE vão com corpo vazio, mas o \\r\\n\\r\\n permanece · [HMAC API] corpo é serializado igual ao que vai no fio (sem espaço) · [HMAC API] assinatura bate com implementação de referência … |
 | `supabase/functions/evaluate-driver/fila.test.ts` | 6 | [F-9] revisao sem pedido vai para a fila (incidente nao se perde) · [F-9] bloqueio automatico tem precedencia sobre a fila manual · [F-9] aprovado sem pendencia nao cria nada · [F-9] prioridade: CRITICAL sobe para CRITICAL … |
 | `supabase/functions/evaluate-driver/risk.test.ts` | 6 | [risk 091] motorista limpo tem score zero e LOW · [risk 091] mais fatores de risco nunca baixam o score (divisor constante) · [risk 091] os pesos somam 1 e o score fica em 0-10 · [risk 091] criterio de bloqueio: acumulo de risco vira CRITICAL … |
@@ -3302,8 +3306,7 @@ _nenhum item encontrado_
 | `supabase/functions/password-reset-request/rules.test.ts` | 6 | normalizeEmail: caixa, espacos e formato · normalizeEmail aceita acento e mais na parte local · createLimiter bloqueia depois do teto e libera na janela seguinte · createLimiter: chave separada por e-mail nao interfere no IP … |
 | `supabase/functions/send-notification/recipients.test.ts` | 6 | normaliza o formato do trigger e descarta o que não tem canal ou destino · entrada que não é array devolve lista vazia, sem lançar · une pedido + configuração preservando os dois · mesmo destino no pedido e na configuração sai uma vez só … |
 | `supabase/functions/send-notification/sms-dispatch.test.ts` | 6 | buildSmsBody junta titulo, mensagem e pedido sem partes vazias · sem provedor configurado devolve erro explicito e nao envia · dispatchSms repassa o texto montado e a referencia do pedido · dispatchSms propaga a falha do provedor com o texto que tentou … |
-| `supabase/functions/sms-callback/convert.test.ts` | 6 | DLR entregue do Comtele vira status delivered · DLR entregue do Zenvia (codigo 400) vira status delivered · falha leva codigo de erro em vez de status vazio · status desconhecido e ignorado: webhook responde 2xx e o provedor nao reenvia … |
-| … +280 linhas — lista completa em `context.json` | | |
+| … +283 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3786,6 +3789,7 @@ _nenhum item encontrado_
 | Falha de telemetria nunca aparece para o operador (mesma regra do web-vitals). | `src/services/navigationTelemetry.ts` |
 | de tela nao pode depender da telemetria. | `src/services/navigationTelemetry.ts` |
 | de crescer sem limite. | `src/services/navigationTelemetry.ts` |
+| * Ids por consulta: 100 uuids cabem com folga no limite de tamanho da URL. */ | `src/services/orders.ts` |
 | Pagina de 1000 em 1000 (limite padrao do PostgREST) ate o setimo lote, para | `src/services/orders.ts` |
 | PostgREST devolve no maximo 1000 linhas por request. Sem paginar, o relatorio | `src/services/reportData.ts` |
 | subcontava total, concluidos, cancelados, taxa no prazo e distribuicoes. | `src/services/reportData.ts` |
@@ -3839,5 +3843,4 @@ _nenhum item encontrado_
 | Mesmo limite do CHECK do banco: id curto é digitação faltando dígito, id | `supabase/functions/_shared/phone.ts` |
 | * Zapp Web V2 (regra de negocio do dono, 14/12/2026): mensagem para a equipe da | `supabase/functions/_shared/phone.ts` |
 | 1) o servidor emite o challenge (o cliente anonimo nao pode gravar em | `supabase/functions/_shared/schemas.ts` |
-| validação (ou derrubava a função em 500, quando `req.json()` falhava). O | `supabase/functions/_shared/schemas.ts` |
-| … +315 linhas — lista completa em `context.json` | |
+| … +316 linhas — lista completa em `context.json` | |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "efefe1324f418b66cbda5857e23a542fe7f4b058",
+  "sha": "e99970fe42c81a29f89d97ab72bbbe86f2bbe990",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-28 23:22 UTC",
-  "files_total": 2417,
-  "code_files": 2097,
-  "code_lines": 292105
+  "generated_at": "2026-12-29 00:41 UTC",
+  "files_total": 2421,
+  "code_files": 2101,
+  "code_lines": 292358
  },
  "version": "1.3.2",
- "facts_hash": "aa728a36eb1de52c",
+ "facts_hash": "cf4a1a6bac0e4261",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -238,7 +238,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 972,
+   ".ts": 976,
    ".tsx": 531,
    ".sql": 425,
    ".mjs": 159,
@@ -28624,7 +28624,8 @@
     "tables_transitive": [
      "driver_approval_queue",
      "driver_incidents",
-     "drivers"
+     "drivers",
+     "drivers_safe_view"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -28694,7 +28695,9 @@
      "driver_approval_queue",
      "driver_incidents",
      "drivers",
-     "lalamove_orders"
+     "drivers_safe_view",
+     "lalamove_orders",
+     "orders_operator_view"
     ],
     "invokes_transitive": [
      "check-external-api",
@@ -28706,7 +28709,7 @@
      "classificar_motorista_da_fila",
      "upsert_runtime_error"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -28732,6 +28735,7 @@
      "driver_evaluations",
      "driver_incidents",
      "drivers",
+     "drivers_safe_view",
      "permissions",
      "role_permissions",
      "user_roles"
@@ -28853,7 +28857,8 @@
     "tables_transitive": [
      "driver_approval_queue",
      "driver_incidents",
-     "drivers"
+     "drivers",
+     "drivers_safe_view"
     ],
     "invokes_transitive": [
      "evaluate-driver"
@@ -28973,7 +28978,8 @@
     "file": "src/pages/MapToolsPage.tsx",
     "component": "MapToolsPage",
     "tables_transitive": [
-     "lalamove_orders"
+     "lalamove_orders",
+     "orders_operator_view"
     ],
     "invokes_transitive": [
      "geo-gateway"
@@ -29020,7 +29026,8 @@
      "messaging_usage",
      "notification_messages",
      "notification_optouts",
-     "notification_routes"
+     "notification_routes",
+     "orders_operator_view"
     ],
     "invokes_transitive": [
      "test-notification"
@@ -29043,7 +29050,8 @@
      "messaging_usage",
      "notification_messages",
      "notification_optouts",
-     "notification_routes"
+     "notification_routes",
+     "orders_operator_view"
     ],
     "invokes_transitive": [
      "test-notification"
@@ -29106,7 +29114,8 @@
     "file": "src/pages/OrdersPage.tsx",
     "component": "OrdersPage",
     "tables_transitive": [
-     "lalamove_orders"
+     "lalamove_orders",
+     "orders_operator_view"
     ],
     "invokes_transitive": [
      "lalamove-api"
@@ -29115,7 +29124,7 @@
      "registrar_eventos_navegacao",
      "upsert_runtime_error"
     ],
-    "deps_count": 67
+    "deps_count": 68
    },
    {
     "path": "",
@@ -32732,9 +32741,12 @@
   },
   {
    "module": "src/__tests__",
-   "files": 11,
-   "lines": 711,
-   "tables": [],
+   "files": 12,
+   "lines": 768,
+   "tables": [
+    "drivers",
+    "lalamove_orders"
+   ],
    "exports": [],
    "docs": [],
    "deps": [
@@ -32754,6 +32766,7 @@
     "src/__tests__/contraste-tokens.test.ts",
     "src/__tests__/csp-bloqueio.test.ts",
     "src/__tests__/etapa-104-dialogs-sob-demanda.test.ts",
+    "src/__tests__/leituraDeTelefonePelaVisao.test.ts",
     "src/__tests__/nav-escala-zoom.test.ts",
     "src/__tests__/perf-img-lazy.test.ts",
     "src/__tests__/queryKeysCentralizadas.test.ts"
@@ -32762,7 +32775,7 @@
   {
    "module": "src/components",
    "files": 405,
-   "lines": 50990,
+   "lines": 50991,
    "tables": [
     "active_tracking",
     "alerts",
@@ -32978,7 +32991,7 @@
   {
    "module": "src/hooks",
    "files": 237,
-   "lines": 31201,
+   "lines": 31225,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -32995,6 +33008,7 @@
     "driver_evaluations",
     "driver_incidents",
     "drivers",
+    "drivers_safe_view",
     "feature_flags",
     "geo_budget",
     "geo_defaults",
@@ -33016,6 +33030,7 @@
     "notification_optouts",
     "notification_routes",
     "order_geo_events",
+    "orders_operator_view",
     "password_reset_requests",
     "permissions",
     "query_telemetry",
@@ -33284,8 +33299,8 @@
   },
   {
    "module": "src/lib",
-   "files": 140,
-   "lines": 11201,
+   "files": 142,
+   "lines": 11230,
    "tables": [
     "active_tracking"
    ],
@@ -33453,7 +33468,7 @@
   {
    "module": "src/pages",
    "files": 189,
-   "lines": 33806,
+   "lines": 33812,
    "tables": [],
    "exports": [
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
@@ -33657,17 +33672,19 @@
   },
   {
    "module": "src/services",
-   "files": 15,
-   "lines": 2039,
+   "files": 16,
+   "lines": 2175,
    "tables": [
     "alerts",
     "driver_approval_queue",
     "driver_evaluations",
     "driver_incidents",
     "drivers",
+    "drivers_safe_view",
     "geo_blocks",
     "ip_whitelist",
     "lalamove_orders",
+    "orders_operator_view",
     "password_reset_requests",
     "role_permissions"
    ],
@@ -33710,6 +33727,7 @@
     "src/services/reportData.ts",
     "src/services/rolePermissions.ts",
     "src/services/__tests__/navigationTelemetry.test.ts",
+    "src/services/__tests__/orders.telefone.test.ts",
     "src/services/__tests__/reportData.test.ts"
    ]
   },
@@ -34423,9 +34441,9 @@
     "select": [
      "scripts/db-audit/select-star.test.mjs",
      "scripts/seed-database.ts",
+     "src/__tests__/leituraDeTelefonePelaVisao.test.ts",
      "src/hooks/healthChecks.ts",
      "src/hooks/useAnalyticsData.ts",
-     "src/hooks/useCommandPaletteSearch.ts",
      "src/hooks/useDashboardStats.ts",
      "src/hooks/useDeliveryMetrics.ts",
      "src/hooks/useMetrics.ts",
@@ -34454,6 +34472,12 @@
     ],
     "ref": [
      "supabase/functions/lalamove-api/index.ts"
+    ]
+   },
+   "drivers_safe_view": {
+    "select": [
+     "src/hooks/useCommandPaletteSearch.ts",
+     "src/services/drivers.ts"
     ]
    },
    "evento_destinos": {
@@ -34648,6 +34672,7 @@
     "select": [
      "scripts/ai-context/gerar.unit.mjs",
      "scripts/seed-database.ts",
+     "src/__tests__/leituraDeTelefonePelaVisao.test.ts",
      "src/components/orders/orderDetail/useOrderDetailData.ts",
      "src/hooks/advancedReports/fetchPeriodRange.ts",
      "src/hooks/healthChecks.ts",
@@ -34680,7 +34705,7 @@
     ],
     "ref": [
      "scripts/ci/check-camadas.unit.mjs",
-     "src/hooks/useGeoSearch.ts",
+     "src/__tests__/leituraDeTelefonePelaVisao.test.ts",
      "supabase/functions/job-worker/index.ts"
     ],
     "update": [
@@ -34934,6 +34959,15 @@
     ],
     "select": [
      "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
+    ]
+   },
+   "orders_operator_view": {
+    "ref": [
+     "src/hooks/useGeoSearch.ts"
+    ],
+    "select": [
+     "src/hooks/useMessagingOrderVariables.ts",
+     "src/services/orders.ts"
     ]
    },
    "password_reset_requests": {
@@ -35409,41 +35443,36 @@
     "recorded_at"
    ],
    "drivers": [
-    "avg_delay_minutes",
     "blacklist_reason",
     "blacklisted",
-    "cancelled_deliveries",
     "completed_deliveries",
     "count",
     "created_at",
-    "external_rating",
-    "external_success_rate",
-    "external_total_deliveries",
-    "failed_deliveries",
     "failure_rate",
-    "first_seen_at",
     "id",
     "lalamove_id",
-    "last_active_at",
-    "last_delivery_at",
-    "last_evaluated_at",
     "name",
-    "notes",
     "phone",
     "photo_url",
     "preferred_channel",
     "rating",
     "risk_level",
-    "risk_reasons",
     "risk_score",
     "status",
     "success_rate",
     "total_deliveries",
-    "updated_at",
     "vehicle_plate",
     "vehicle_type",
     "whatsapp_status",
     "whitelisted"
+   ],
+   "drivers_safe_view": [
+    "id",
+    "name",
+    "phone",
+    "risk_level",
+    "status",
+    "vehicle_type"
    ],
    "evento_destinos": [
     "ativo",
@@ -35796,6 +35825,11 @@
    ],
    "orders": [
     "id"
+   ],
+   "orders_operator_view": [
+    "customer_phone",
+    "id",
+    "pickup_contact_phone"
    ],
    "password_reset_requests": [
     "expires_at",
@@ -37162,10 +37196,6 @@
   "columns_unknown": [
    {
     "table": "drivers",
-    "column": "avg_delay_minutes"
-   },
-   {
-    "table": "drivers",
     "column": "blacklist_reason"
    },
    {
@@ -37174,39 +37204,11 @@
    },
    {
     "table": "drivers",
-    "column": "cancelled_deliveries"
-   },
-   {
-    "table": "drivers",
     "column": "count"
    },
    {
     "table": "drivers",
-    "column": "external_success_rate"
-   },
-   {
-    "table": "drivers",
-    "column": "external_total_deliveries"
-   },
-   {
-    "table": "drivers",
     "column": "failure_rate"
-   },
-   {
-    "table": "drivers",
-    "column": "first_seen_at"
-   },
-   {
-    "table": "drivers",
-    "column": "last_delivery_at"
-   },
-   {
-    "table": "drivers",
-    "column": "last_evaluated_at"
-   },
-   {
-    "table": "drivers",
-    "column": "notes"
    },
    {
     "table": "drivers",
@@ -37215,10 +37217,6 @@
    {
     "table": "drivers",
     "column": "risk_level"
-   },
-   {
-    "table": "drivers",
-    "column": "risk_reasons"
    },
    {
     "table": "drivers",
@@ -42523,6 +42521,10 @@
    {
     "file": "src/services/navigationTelemetry.ts",
     "text": "de crescer sem limite."
+   },
+   {
+    "file": "src/services/orders.ts",
+    "text": "* Ids por consulta: 100 uuids cabem com folga no limite de tamanho da URL. */"
    },
    {
     "file": "src/services/orders.ts",
@@ -48940,6 +48942,16 @@
     "value": "7.5"
    },
    {
+    "file": "src/lib/telefoneRestrito.ts",
+    "name": "TELEFONE_RESTRITO",
+    "value": "'***RESTRITO***'"
+   },
+   {
+    "file": "src/lib/telefoneRestrito.ts",
+    "name": "TELEFONE_INDISPONIVEL",
+    "value": "'indisponível'"
+   },
+   {
     "file": "src/lib/uapiErrors.ts",
     "name": "UAPI_SESSION_MISSING_MESSAGE",
     "value": "'Sessão UAPI não configurada.'"
@@ -49068,6 +49080,11 @@
     "file": "src/services/orders.ts",
     "name": "PEDIDOS_PAGE_SIZE",
     "value": "20"
+   },
+   {
+    "file": "src/services/orders.ts",
+    "name": "TELEFONES_POR_LOTE",
+    "value": "100"
    },
    {
     "file": "src/services/orders.ts",
@@ -57401,6 +57418,18 @@
    {
     "file": "src/__tests__/etapa-104-dialogs-sob-demanda.test.ts",
     "name": "Suspense mostra o skeleton do dialog em vez de tela vazia"
+   },
+   {
+    "file": "src/__tests__/leituraDeTelefonePelaVisao.test.ts",
+    "name": "telefone so se le pelas visoes"
+   },
+   {
+    "file": "src/__tests__/leituraDeTelefonePelaVisao.test.ts",
+    "name": "reconhece os formatos que quebram"
+   },
+   {
+    "file": "src/__tests__/leituraDeTelefonePelaVisao.test.ts",
+    "name": "nenhuma tela ou servico pede telefone as tabelas"
    },
    {
     "file": "src/__tests__/nav-escala-zoom.test.ts",
@@ -66619,6 +66648,14 @@
     "name": "mantém statusColor() com var() para uso em CSS/inline"
    },
    {
+    "file": "src/lib/__tests__/telefoneRestrito.test.ts",
+    "name": "colunasDaBuscaDeMotorista"
+   },
+   {
+    "file": "src/lib/__tests__/telefoneRestrito.test.ts",
+    "name": "procura no telefone so quando o termo tem numero"
+   },
+   {
     "file": "src/lib/__tests__/uapiErrors.test.ts",
     "name": "uapiErrors"
    },
@@ -68049,6 +68086,30 @@
    {
     "file": "src/services/__tests__/navigationTelemetry.test.ts",
     "name": "converte a coordenada do clique na celula da grade 20x20"
+   },
+   {
+    "file": "src/services/__tests__/orders.telefone.test.ts",
+    "name": "telefone dos pedidos"
+   },
+   {
+    "file": "src/services/__tests__/orders.telefone.test.ts",
+    "name": "nao pede telefone nem "
+   },
+   {
+    "file": "src/services/__tests__/orders.telefone.test.ts",
+    "name": "mostra o telefone como a visao devolve e mantem comprovante e fornecedor"
+   },
+   {
+    "file": "src/services/__tests__/orders.telefone.test.ts",
+    "name": "falha ao ler telefone nao derruba a lista e fica visivel"
+   },
+   {
+    "file": "src/services/__tests__/orders.telefone.test.ts",
+    "name": "divide os ids em lotes de 100 na planilha"
+   },
+   {
+    "file": "src/services/__tests__/orders.telefone.test.ts",
+    "name": "lista vazia nao consulta telefone"
    },
    {
     "file": "src/services/__tests__/reportData.test.ts",
@@ -96334,11 +96395,6 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `avg_delay_minutes` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `blacklist_reason` usada no código não existe no schema de `drivers`",
     "where": []
    },
@@ -96349,47 +96405,12 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `cancelled_deliveries` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `count` usada no código não existe no schema de `drivers`",
     "where": []
    },
    {
     "kind": "coluna",
-    "msg": "coluna `external_success_rate` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `external_total_deliveries` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `failure_rate` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `first_seen_at` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `last_delivery_at` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `last_evaluated_at` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `notes` usada no código não existe no schema de `drivers`",
     "where": []
    },
    {
@@ -96400,11 +96421,6 @@
    {
     "kind": "coluna",
     "msg": "coluna `risk_level` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `risk_reasons` usada no código não existe no schema de `drivers`",
     "where": []
    },
    {
@@ -103163,6 +103179,46 @@
     "Suspense mostra o skeleton do dialog em vez de tela vazia"
    ]
   },
+  "src/__tests__/leituraDeTelefonePelaVisao.test.ts": {
+   "path": "src/__tests__/leituraDeTelefonePelaVisao.test.ts",
+   "lines": 57,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "drivers",
+     "op": "select"
+    },
+    {
+     "table": "lalamove_orders",
+     "op": "ref"
+    },
+    {
+     "table": "lalamove_orders",
+     "op": "select"
+    },
+    {
+     "table": "lalamove_orders",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "drivers": [
+     "id",
+     "phone"
+    ],
+    "lalamove_orders": [
+     "id"
+    ]
+   },
+   "rule_comments": [
+    "Tira os vinculos entre parenteses: eles sao conferidos na regra de baixo."
+   ],
+   "tests": [
+    "telefone so se le pelas visoes",
+    "reconhece os formatos que quebram",
+    "nenhuma tela ou servico pede telefone as tabelas"
+   ]
+  },
   "src/__tests__/nav-escala-zoom.test.ts": {
    "path": "src/__tests__/nav-escala-zoom.test.ts",
    "lines": 51,
@@ -105683,7 +105739,7 @@
   },
   "src/components/map/MapHUD.tsx": {
    "path": "src/components/map/MapHUD.tsx",
-   "lines": 414,
+   "lines": 415,
    "exports": [
     "function MapHUD"
    ],
@@ -110101,6 +110157,9 @@
     "drivers": [
      "id"
     ],
+    "lalamove_orders": [
+     "id"
+    ],
     "cache_status": [
      "is_stale",
      "last_refresh",
@@ -111173,7 +111232,7 @@
   },
   "src/hooks/useCommandPaletteSearch.ts": {
    "path": "src/hooks/useCommandPaletteSearch.ts",
-   "lines": 254,
+   "lines": 269,
    "exports": [
     "interface SearchResult",
     "interface RecentSearch",
@@ -111192,7 +111251,7 @@
      "op": "select"
     },
     {
-     "table": "drivers",
+     "table": "drivers_safe_view",
      "op": "select"
     },
     {
@@ -111213,7 +111272,7 @@
      "lalamove_id",
      "status"
     ],
-    "drivers": [
+    "drivers_safe_view": [
      "id",
      "name",
      "phone",
@@ -112464,7 +112523,7 @@
   },
   "src/hooks/useGeoSearch.ts": {
    "path": "src/hooks/useGeoSearch.ts",
-   "lines": 270,
+   "lines": 272,
    "exports": [
     "interface GeoSuggestion",
     "interface GeoAddress",
@@ -112478,7 +112537,7 @@
    ],
    "tables": [
     {
-     "table": "lalamove_orders",
+     "table": "orders_operator_view",
      "op": "ref"
     },
     {
@@ -113674,7 +113733,7 @@
   },
   "src/hooks/useMessagingOrderVariables.ts": {
    "path": "src/hooks/useMessagingOrderVariables.ts",
-   "lines": 157,
+   "lines": 163,
    "exports": [
     "type VariaveisDePrevia",
     "const LIMITE_PEDIDOS_PREVIA",
@@ -113695,6 +113754,10 @@
      "op": "select"
     },
     {
+     "table": "orders_operator_view",
+     "op": "select"
+    },
+    {
      "table": "lalamove_stops",
      "op": "select"
     }
@@ -113706,6 +113769,11 @@
      "id",
      "lalamove_id",
      "pickup_address"
+    ],
+    "orders_operator_view": [
+     "customer_phone",
+     "id",
+     "pickup_contact_phone"
     ],
     "lalamove_stops": [
      "address",
@@ -113791,6 +113859,7 @@
    "table_cols": {
     "drivers": [
      "blacklisted",
+     "id",
      "risk_level",
      "risk_score",
      "status",
@@ -117175,7 +117244,7 @@
   },
   "src/hooks/__tests__/useRecentOrders.export.test.ts": {
    "path": "src/hooks/__tests__/useRecentOrders.export.test.ts",
-   "lines": 89,
+   "lines": 90,
    "is_test": true,
    "tests": [
     "fetchAllOrders (etapa 193)",
@@ -119726,6 +119795,26 @@
     "index.html declara viewport-fit=cover"
    ]
   },
+  "src/lib/telefoneRestrito.ts": {
+   "path": "src/lib/telefoneRestrito.ts",
+   "lines": 18,
+   "exports": [
+    "const TELEFONE_RESTRITO",
+    "const TELEFONE_INDISPONIVEL",
+    "function colunasDaBuscaDeMotorista"
+   ],
+   "params": [
+    {
+     "name": "TELEFONE_RESTRITO",
+     "value": "'***RESTRITO***'"
+    },
+    {
+     "name": "TELEFONE_INDISPONIVEL",
+     "value": "'indisponível'"
+    }
+   ],
+   "doc": "Telefone de cliente e de motorista vem das visoes `drivers_safe_view` e `orders_operator_view`: inteiro para quem pode ver e com este texto no lugar para os demais papeis."
+  },
   "src/lib/toastErroComRetry.test.ts": {
    "path": "src/lib/toastErroComRetry.test.ts",
    "lines": 29,
@@ -120712,6 +120801,15 @@
     "não emite var() — o Mapbox não resolve variáveis CSS",
     "aplica alfa com hsla",
     "mantém statusColor() com var() para uso em CSS/inline"
+   ]
+  },
+  "src/lib/__tests__/telefoneRestrito.test.ts": {
+   "path": "src/lib/__tests__/telefoneRestrito.test.ts",
+   "lines": 11,
+   "is_test": true,
+   "tests": [
+    "colunasDaBuscaDeMotorista",
+    "procura no telefone so quando o termo tem numero"
    ]
   },
   "src/lib/__tests__/uapiErrors.test.ts": {
@@ -122774,7 +122872,7 @@
   },
   "src/pages/drivers/useDriversPageController.tsx": {
    "path": "src/pages/drivers/useDriversPageController.tsx",
-   "lines": 437,
+   "lines": 443,
    "exports": [
     "function useDriversPageController",
     "type DriversPageController"
@@ -123949,7 +124047,7 @@
   },
   "src/services/drivers.ts": {
    "path": "src/services/drivers.ts",
-   "lines": 628,
+   "lines": 627,
    "exports": [
     "interface DriverWithIncidents",
     "function fetchDrivers",
@@ -123984,15 +124082,11 @@
    ],
    "tables": [
     {
-     "table": "drivers",
+     "table": "drivers_safe_view",
      "op": "select"
     },
     {
      "table": "driver_incidents",
-     "op": "select"
-    },
-    {
-     "table": "drivers",
      "op": "select"
     },
     {
@@ -124083,37 +124177,12 @@
      "resolved"
     ],
     "drivers": [
-     "avg_delay_minutes",
      "blacklist_reason",
      "blacklisted",
-     "cancelled_deliveries",
-     "completed_deliveries",
-     "external_rating",
-     "external_success_rate",
-     "external_total_deliveries",
-     "failed_deliveries",
-     "first_seen_at",
      "id",
-     "lalamove_id",
-     "last_active_at",
-     "last_delivery_at",
-     "last_evaluated_at",
-     "name",
-     "notes",
-     "phone",
-     "photo_url",
-     "preferred_channel",
-     "rating",
      "risk_level",
-     "risk_reasons",
      "risk_score",
      "status",
-     "success_rate",
-     "total_deliveries",
-     "updated_at",
-     "vehicle_plate",
-     "vehicle_type",
-     "whatsapp_status",
      "whitelisted"
     ],
     "driver_approval_queue": [
@@ -124499,7 +124568,7 @@
   },
   "src/services/orders.ts": {
    "path": "src/services/orders.ts",
-   "lines": 206,
+   "lines": 248,
    "exports": [
     "type OrderStatusFilter",
     "interface OrdersResult",
@@ -124510,6 +124579,10 @@
     "function fetchOrderStats"
    ],
    "tables": [
+    {
+     "table": "orders_operator_view",
+     "op": "select"
+    },
     {
      "table": "lalamove_orders",
      "op": "select"
@@ -124528,6 +124601,10 @@
     }
    ],
    "table_cols": {
+    "orders_operator_view": [
+     "customer_phone",
+     "id"
+    ],
     "lalamove_orders": [
      "id"
     ]
@@ -124536,6 +124613,10 @@
     {
      "name": "PEDIDOS_PAGE_SIZE",
      "value": "20"
+    },
+    {
+     "name": "TELEFONES_POR_LOTE",
+     "value": "100"
     },
     {
      "name": "EXPORT_PAGE_SIZE",
@@ -124560,6 +124641,7 @@
     }
    ],
    "rule_comments": [
+    "* Ids por consulta: 100 uuids cabem com folga no limite de tamanho da URL. */",
     "Pagina de 1000 em 1000 (limite padrao do PostgREST) ate o setimo lote, para"
    ]
   },
@@ -124595,7 +124677,7 @@
   },
   "src/services/reportData.ts": {
    "path": "src/services/reportData.ts",
-   "lines": 61,
+   "lines": 66,
    "exports": [
     "function fetchReportOrders",
     "function fetchReportDrivers",
@@ -124697,6 +124779,19 @@
     "heatmap de cliques (etapa 176)",
     "sorteia cerca de 5% das sessoes para a amostra, de forma estavel",
     "converte a coordenada do clique na celula da grade 20x20"
+   ]
+  },
+  "src/services/__tests__/orders.telefone.test.ts": {
+   "path": "src/services/__tests__/orders.telefone.test.ts",
+   "lines": 90,
+   "is_test": true,
+   "tests": [
+    "telefone dos pedidos",
+    "nao pede telefone nem ",
+    "mostra o telefone como a visao devolve e mantem comprovante e fornecedor",
+    "falha ao ler telefone nao derruba a lista e fica visivel",
+    "divide os ids em lotes de 100 na planilha",
+    "lista vazia nao consulta telefone"
    ]
   },
   "src/services/__tests__/reportData.test.ts": {
@@ -139852,10 +139947,38 @@
   }
  },
  "git": {
-  "sha": "efefe1324f418b66cbda5857e23a542fe7f4b058",
+  "sha": "e99970fe42c81a29f89d97ab72bbbe86f2bbe990",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "e99970f",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)",
+    "files": [
+     "inventario/estado/rotas.json",
+     "src/__tests__/leituraDeTelefonePelaVisao.test.ts",
+     "src/components/CommandPaletteEnhanced.tsx",
+     "src/components/map/MapHUD.tsx",
+     "src/hooks/__tests__/usePedidoPorId.test.tsx",
+     "src/hooks/__tests__/useRecentOrders.export.test.ts",
+     "src/hooks/healthChecks.ts",
+     "src/hooks/useCommandPaletteSearch.ts",
+     "src/hooks/useGeoSearch.test.tsx",
+     "src/hooks/useGeoSearch.ts",
+     "src/hooks/useMessagingOrderVariables.ts",
+     "src/hooks/useMetrics.ts",
+     "src/lib/__tests__/telefoneRestrito.test.ts",
+     "src/lib/activeDeliveries.ts",
+     "src/lib/telefoneRestrito.ts",
+     "src/pages/drivers/useDriversPageController.tsx",
+     "src/services/__tests__/orders.telefone.test.ts",
+     "src/services/drivers.ts",
+     "src/services/orders.ts",
+     "src/services/reportData.ts"
+    ]
+   },
    {
     "sha": "efefe13",
     "date": "2026-12-28",
@@ -140253,15 +140376,6 @@
      "supabase/functions/route-analyzer/index.ts",
      "supabase/functions/route-analyzer/status-ativos.test.ts"
     ]
-   },
-   {
-    "sha": "810d20a",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1813)",
-    "files": [
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
@@ -140276,6 +140390,10 @@
    [
     "docs/ci/README.md",
     3
+   ],
+   [
+    "inventario/estado/rotas.json",
+    2
    ],
    [
     "e2e/helpers/fluxo.ts",
@@ -140340,10 +140458,6 @@
    [
     "docs/agentes/github-ci.md",
     2
-   ],
-   [
-    "e2e/confirmacoes-destrivas.e2e.ts",
-    1
    ]
   ]
  }
