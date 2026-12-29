@@ -4885,6 +4885,12 @@ components:
         - type: object
           properties:
             action:
+              const: v3-keys-status
+          required:
+            - action
+        - type: object
+          properties:
+            action:
               const: list-orders
             limit:
               type: number
@@ -5095,6 +5101,12 @@ components:
           properties:
             action:
               const: refresh-token
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: v3-keys-status
           required:
             - action
         - type: object
