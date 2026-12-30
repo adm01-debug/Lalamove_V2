@@ -23,4 +23,10 @@ DROP VIEW IF EXISTS public.corridas_solicitadas_lista;
 -- ficam inertes como antes da subida — foi o conferente que apontou, na volta de 29/12.
 REVOKE ALL ON public.corridas_solicitadas, public.corrida_automatica, public.corrida_automatica_historico
   FROM anon, authenticated;
--- O tipo novo da fila continua aceito: tirar recusaria a linha que ja existe.
+-- O tipo novo sai da fila, mas so quando nao ha linha dele. A fila se esvazia sozinha; recusar a remocao com
+-- linha parada seria esconder fila travada. Medido em 30/12: o conferente acusou o tipo ficando para tras.
+DELETE FROM public.job_queue WHERE type = 'corrida_solicitada';
+ALTER TABLE public.job_queue DROP CONSTRAINT IF EXISTS job_queue_type_check;
+ALTER TABLE public.job_queue ADD CONSTRAINT job_queue_type_check
+  CHECK (type IN ('webhook','notification','evaluation','email','whatsapp','slack','lalamove_sync','pod_fetch',
+                  'geo_backfill','route_plan','eta_refresh','message_fallback'));
