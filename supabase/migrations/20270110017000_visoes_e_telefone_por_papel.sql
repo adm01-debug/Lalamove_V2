@@ -58,6 +58,11 @@ ALTER VIEW public.drivers_safe_view SET (security_invoker = false);
 ALTER VIEW public.orders_operator_view SET (security_invoker = false);
 ALTER VIEW public.lalamove_stops_operator_view SET (security_invoker = false);
 ALTER VIEW public.notification_messages_operator_view SET (security_invoker = false);
+-- orders_safe_view: esta visao le a tabela lalamove_orders, e o papel de tela nao tem SELECT nela.
+-- Com security_invoker=true ela devolvia "permission denied for table lalamove_orders" para todo mundo
+-- que nao e o dono. Ela tem CASE por papel em todas as colunas de telefone, e quem consulta continua
+-- limitado pelo RLS da tabela (que enxerga o usuario, nao o dono da visao).
+ALTER VIEW public.orders_safe_view SET (security_invoker = false);
 
 COMMENT ON VIEW public.drivers_safe_view IS
   'Motoristas para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false: a visao decide pelo papel, nao abre a tabela.';
@@ -67,6 +72,13 @@ COMMENT ON VIEW public.lalamove_stops_operator_view IS
   'Paradas do pedido para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false.';
 COMMENT ON VIEW public.notification_messages_operator_view IS
   'Livro de mensagens para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false.';
+CREATE OR REPLACE VIEW public.orders_safe_view
+WITH (security_invoker = false) AS
+SELECT * FROM public.orders_safe_view
+WHERE has_role(uid(), 'admin'::app_role) OR has_role(uid(), 'manager'::app_role);
+
+COMMENT ON VIEW public.orders_safe_view IS
+  'Pedidos para admin e gerente, com telefone inteiro. Manter security_invoker = false: o papel de tela nao tem SELECT na tabela, e com security_invoker = true a visao negava leitura para todos.';
 
 -- ---------------------------------------------------------------------------
 -- 2. A leitura continua so pela visao: a coluna do telefone sai da tabela
@@ -139,7 +151,7 @@ BEGIN
   FOR espera IN
     SELECT * FROM (VALUES
       ('drivers_safe_view', true), ('orders_operator_view', true), ('lalamove_stops_operator_view', true),
-      ('notification_messages_operator_view', true), ('orders_safe_view', false)
+      ('notification_messages_operator_view', true), ('orders_safe_view', true)
     ) AS t(nome, decidir)
   LOOP
     SELECT coalesce(array_to_string(reloptions, ','), '') INTO opcoes
@@ -147,9 +159,7 @@ BEGIN
     IF espera.decidir AND opcoes LIKE '%security_invoker=true%' THEN
       RAISE EXCEPTION '%: visao continua ignorando a decisao por papel', espera.nome;
     END IF;
-    -- orders_safe_view fica com security_invoker=true de proposito: so admin e gerente
-    -- tem SELECT na tabela lalamove_orders, e o telefone ja sai mascarado pela propria visao.
-    IF (espera.decidir AND NOT has_table_privilege('authenticated', 'public.' || espera.nome, 'SELECT'))
+    IF espera.decidir AND NOT has_table_privilege('authenticated', 'public.' || espera.nome, 'SELECT')
        OR has_table_privilege('anon', 'public.' || espera.nome, 'SELECT') THEN
       RAISE EXCEPTION '%: permissao de leitura fora do esperado', espera.nome;
     END IF;

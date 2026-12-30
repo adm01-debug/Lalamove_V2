@@ -1,7 +1,8 @@
 -- Desfaz 20270110017000.
 --
 -- O que volta a ser como antes: as cinco visoes voltam a rodar com o dono sem decidir por papel (o estado do
--- banco antes desta migration, medido em producao: security_invoker=false).
+-- banco antes desta migration, medido em producao: security_invoker=false nas quatro primeiras, true na
+-- orders_safe_view).
 --
 -- O que NAO volta: o SELECT de `lalamove_stops.contact_phone` e de `notification_messages.recipient_phone`
 -- na tabela. A volta nunca devolve leitura de telefone direto na tabela, nem SELECT de tabela em `drivers`,
@@ -17,7 +18,7 @@ DECLARE
 BEGIN
   FOREACH alvo IN ARRAY ARRAY[
     'drivers_safe_view', 'orders_operator_view', 'lalamove_stops_operator_view',
-    'notification_messages_operator_view'
+    'notification_messages_operator_view', 'orders_safe_view'
   ] LOOP
     IF to_regclass('public.' || alvo) IS NULL THEN
       CONTINUE;

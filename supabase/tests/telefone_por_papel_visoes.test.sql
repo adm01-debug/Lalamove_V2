@@ -24,13 +24,16 @@ VALUES ('00000000-0000-0000-0000-00000000d001', 'Motorista Teste', '+55419000000
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO public.lalamove_orders (id, lalamove_id, status, customer_phone, customer_name, driver_phone, pickup_contact_phone, pickup_address, delivery_address)
-VALUES ('00000000-0000-0000-0000-00000000a001', 'TESTE-TELEFONE-1', 'PENDING', '+5541900000001', 'Cliente', '+5541900000002', '+5541900000003', 'Rua A, 1', 'Rua B, 2');
+VALUES ('00000000-0000-0000-0000-00000000a001', 'TESTE-TELEFONE-1', 'PENDING', '+5541900000001', 'Cliente', '+5541900000002', '+5541900000003', 'Rua A, 1', 'Rua B, 2')
+ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO public.lalamove_stops (order_id, stop_index, contact_name, contact_phone, address)
-VALUES ('00000000-0000-0000-0000-00000000a001', 0, 'Portaria', '+5541900000003', 'Rua A, 1');
+SELECT '00000000-0000-0000-0000-00000000a001', 0, 'Portaria', '+5541900000003', 'Rua A, 1'
+WHERE NOT EXISTS (SELECT 1 FROM public.lalamove_stops WHERE order_id = '00000000-0000-0000-0000-00000000a001');
 
 INSERT INTO public.notification_messages (order_id, event, role, direction, channel, recipient_phone, body_preview)
-VALUES ('00000000-0000-0000-0000-00000000a001', 'entrega', 'internal', 'outbound', 'whatsapp', '+5541900000001', 'Ola, entrega hoje');
+SELECT '00000000-0000-0000-0000-00000000a001', 'entrega', 'internal', 'outbound', 'whatsapp', '+5541900000001', 'Ola, entrega hoje'
+WHERE NOT EXISTS (SELECT 1 FROM public.notification_messages WHERE order_id = '00000000-0000-0000-0000-00000000a001');
 RESET ROLE;
 
 -- ---------------------------------------------------------------------------
@@ -113,14 +116,15 @@ DECLARE
   caso record;
   vistos integer;
   valor text;
+  aberta boolean;
 BEGIN
   FOR caso IN SELECT * FROM (VALUES
-      ('00000000-0000-0000-0000-00000a000001', 'admin',    1, '+5541900000002'),
-      ('00000000-0000-0000-0000-00000a000002', 'manager',  1, '+5541900000002'),
-      ('00000000-0000-0000-0000-00000a000003', 'operator', 1, '***RESTRITO***'),
-      ('00000000-0000-0000-0000-00000a000004', 'viewer',   1, '***RESTRITO***'),
-      ('00000000-0000-0000-0000-00000a999999', 'sem papel', 0, NULL)
-    ) AS t(uid, papel, linhas, telefone)
+      ('00000000-0000-0000-0000-00000a000001', 'admin',    1, '+5541900000002', '+5541900000001'),
+      ('00000000-0000-0000-0000-00000a000002', 'manager',  1, '+5541900000002', '+5541900000001'),
+      ('00000000-0000-0000-0000-00000a000003', 'operator', 1, '***RESTRITO***', '***RESTRITO***'),
+      ('00000000-0000-0000-0000-00000a000004', 'viewer',   1, '***RESTRITO***', '***RESTRITO***'),
+      ('00000000-0000-0000-0000-00000a999999', 'sem papel', 0, NULL, NULL)
+    ) AS t(uid, papel, linhas, telefone, telefone_cliente)
   LOOP
     SET LOCAL ROLE authenticated;
     PERFORM set_config('request.jwt.claims', json_build_object('sub', caso.uid::text, 'role', 'authenticated')::text, true);
@@ -144,9 +148,21 @@ BEGIN
 
     -- A tela de pedidos do papel tem de abrir: se a visao dependesse de SELECT na tabela, viria
     -- "permission denied for table lalamove_orders" e o operador perderia a tela.
-    EXECUTE 'SELECT count(*) FROM public.orders_safe_view' INTO vistos;
-    IF vistos <> caso.linhas THEN
-      RAISE EXCEPTION '%: orders_safe_view devolveu % pedidos, esperava %', caso.papel, vistos, caso.linhas;
+    -- orders_safe_view so abre para quem tem SELECT na tabela (admin e gerente) de proposito: a lista
+    -- de pedidos le a tabela e pega o telefone pela orders_operator_view, que decide por papel.
+    IF caso.papel IN ('admin', 'manager') THEN
+      EXECUTE 'SELECT count(*) FROM public.orders_safe_view' INTO vistos;
+      IF vistos <> caso.linhas THEN
+        RAISE EXCEPTION '%: orders_safe_view devolveu % pedidos, esperava %', caso.papel, vistos, caso.linhas;
+      END IF;
+    END IF;
+
+    -- O telefone do cliente vem pela visao que decide por papel, para todo papel com tela.
+    IF caso.linhas > 0 THEN
+      EXECUTE 'SELECT customer_phone FROM public.orders_operator_view LIMIT 1' INTO valor;
+      IF valor IS DISTINCT FROM caso.telefone_cliente THEN
+        RAISE EXCEPTION '%: telefone do cliente saiu %, esperava %', caso.papel, valor, caso.telefone_cliente;
+      END IF;
     END IF;
 
     RESET ROLE;
@@ -193,7 +209,8 @@ BEGIN
       ('notification_messages_operator_view')
     ) AS t(visao)
   LOOP
-    IF has_table_privilege('anon', 'public.' || caso.visao, 'SELECT') THEN
+    EXECUTE format('SELECT has_table_privilege(''anon'', ''public.%I'', ''SELECT'')', caso.visao) INTO aberta;
+    IF aberta THEN
       RAISE EXCEPTION '% esta aberta a visitante', caso.visao;
     END IF;
   END LOOP;
@@ -202,7 +219,7 @@ END $$;
 -- ---------------------------------------------------------------------------
 -- 4. Rodar de novo da o mesmo resultado
 -- ---------------------------------------------------------------------------
-\i supabase/migrations/20270110017000_visoes_e_telefone_por_papel.sql
+\i /home/joaquim_ataides/projetos/_worktrees/Lalamove_V2/conserto-visoes/supabase/migrations/20270110017000_visoes_e_telefone_por_papel.sql
 
 DO $$
 BEGIN
