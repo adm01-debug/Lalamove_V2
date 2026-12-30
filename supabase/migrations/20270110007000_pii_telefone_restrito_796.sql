@@ -151,9 +151,7 @@ DO $$
 DECLARE
   alvo record;
   cols text;
-  diag text;
 BEGIN
-  RAISE NOTICE 'DIAG ini'; 
   FOR alvo IN
     SELECT * FROM (VALUES
       ('lalamove_orders', ARRAY['customer_phone', 'driver_phone', 'pickup_contact_phone']),
@@ -176,22 +174,11 @@ BEGIN
     -- de tabela a `authenticated`, e so `REVOKE ALL` tira isso. Depois reconcede o
     -- SELECT coluna a coluna, sem as de telefone. Se alguma sobrar legivel, falha
     -- alto em vez de o deploy passar com o dado pessoal aberto.
-    RAISE NOTICE 'DIAG tabela %', alvo.tabela;
     EXECUTE format('REVOKE ALL ON TABLE public.%I FROM authenticated', alvo.tabela);
-    SELECT relacl::text INTO diag FROM pg_class WHERE relname = alvo.tabela;
-    RAISE NOTICE 'DIAG apos revoke: %', diag;
     EXECUTE format('REVOKE SELECT (%s) ON public.%I FROM authenticated',
                    array_to_string(ARRAY(SELECT quote_ident(c) FROM unnest(alvo.proibidas) c), ', '),
                    alvo.tabela);
     EXECUTE format('GRANT SELECT (%s) ON public.%I TO authenticated', cols, alvo.tabela);
-
-    SELECT relacl::text INTO diag FROM pg_class WHERE relname = alvo.tabela;
-    RAISE NOTICE 'DIAG apos grant: % / cols=%', diag, cols;
-    SELECT string_agg(attname, ',') INTO diag FROM unnest(alvo.proibidas) c
-      JOIN pg_attribute a ON a.attrelid = format('public.%I', alvo.tabela)::regclass
-       AND a.attname = c
-     WHERE has_column_privilege('authenticated', format('public.%I', alvo.tabela), c, 'SELECT');
-    RAISE NOTICE 'DIAG legiveis: %', coalesce(diag, 'nenhuma');
     IF EXISTS (
       SELECT 1 FROM unnest(alvo.proibidas) c
        WHERE has_column_privilege('authenticated', format('public.%I', alvo.tabela), c, 'SELECT')

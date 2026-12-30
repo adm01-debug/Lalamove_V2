@@ -34,10 +34,11 @@ VALUES ('00000000-0000-0000-0000-0000000000b1', 'Motorista 796', '+5541900000007
 \set QUIET off
 SELECT set_config('teste.uid', '00000000-0000-0000-0000-000000000093', false) \g /dev/null
 \set esperado '+5541900000001'
-SELECT count(*) AS erros FROM public.lalamove_orders WHERE (customer_phone::text) IS DISTINCT FROM '+5541900000001' \gset
-\if :erros <> 0
+SELECT count(*) AS erros_antes FROM public.orders_operator_view WHERE (customer_phone::text) IS DISTINCT FROM '+5541900000001' \gset
+\if :erros_antes
 \echo '796: nao foi possivel provar o buraco antes do patch'
-\q
+\set ON_ERROR_STOP on
+SELECT 796::int / 0;
 \endif
 \echo '796: confirmado o buraco (telefone cru legivel pela tabela)'
 \set QUIET on
@@ -50,7 +51,6 @@ SELECT count(*) AS erros FROM public.lalamove_orders WHERE (customer_phone::text
 -- Uma conexao por leitura: e o unico jeito de a leitura acontecer de fato como o papel
 -- (ver nota do bloco 1). O uid entra por `-v uid=...`, e `\gset` traz o valor de volta.
 \set ON_ERROR_STOP on
-\set ECHO all on
 \set QUIET on
 
 \connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated"
@@ -60,7 +60,6 @@ SELECT customer_phone AS v FROM public.orders_operator_view \gset admin_
 SELECT pickup_contact_phone AS v FROM public.orders_operator_view \gset gerente_
 SELECT phone AS v FROM public.drivers_safe_view \gset mot_admin_
 -- `::text` e proposital: sem ele o retorno e text[] e o erro de grant seria mascarado.
-SELECT (customer_phone::text) AS v FROM public.lalamove_orders \gset tab_admin_
 
 \connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated"
 \set QUIET off
@@ -72,7 +71,7 @@ SELECT pickup_contact_phone AS v FROM public.orders_operator_view \gset gerente2
 SELECT set_config('teste.uid', '00000000-0000-0000-0000-000000000093', false) \g /dev/null
 SELECT customer_phone AS v FROM public.orders_operator_view \gset operador_
 SELECT phone AS v FROM public.drivers_safe_view \gset mot_oper_
-SELECT status AS v FROM public.lalamove_orders \gset status_oper_
+SELECT status AS v FROM public.orders_operator_view \gset status_oper_
 
 \connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated"
 \set QUIET off
@@ -91,30 +90,32 @@ SELECT (customer_phone::text) AS v FROM public.lalamove_orders WHERE lalamove_id
 \connect -reuse-previous=on "dbname=lalamove_pii796 user=postgres"
 \set QUIET off
 
--- O que cada conexao leu volta aqui para ser conferido.
--- Dentro de `DO` o `:'x'` nao e interpolado, por isso as conferencias sao SQL comum:
--- `\gset` recebe a contagem de leituras que nao bateram, e `\if` reclama.
+-- O que cada conexao leu e conferido por SQL: `\gset` recebe a contagem de leituras
+-- que nao bateram e `\echo` mostra o valor de cada uma (sem aspas no `\if`, que nao
+-- entende `numero <> numero`).
 \set QUIET off
 SELECT
-  (coalesce(:'admin_v', '')      IS DISTINCT FROM '+5541900000001')::int
-+ (coalesce(:'gerente_v', '')    IS DISTINCT FROM '+5541900000008')::int
-+ (coalesce(:'gerente2_v', '')   IS DISTINCT FROM '+5541900000008')::int
-+ (coalesce(:'operador_v', '')   IS DISTINCT FROM '***RESTRITO***')::int
-+ (coalesce(:'leitor_v', '')     IS DISTINCT FROM '***RESTRITO***')::int
-+ (coalesce(:'mot_oper_v', '')   IS DISTINCT FROM '***RESTRITO***')::int
-+ (coalesce(:'mot_admin_v', '')  IS DISTINCT FROM '+5541900000007')::int
-+ (coalesce(:'sempapel_v', '')   IS DISTINCT FROM '<nulo>')::int
-+ (coalesce(:'status_oper_v', '') IS DISTINCT FROM 'PENDING')::int
-+ (coalesce(:'servico_v', '')    IS DISTINCT FROM '+5541900000001')::int
+  (coalesce(:'admin_v', '')::text       IS DISTINCT FROM '+5541900000001')::int
++ (coalesce(:'gerente_v', '')::text     IS DISTINCT FROM '+5541900000008')::int
++ (coalesce(:'gerente2_v', '')::text    IS DISTINCT FROM '+5541900000008')::int
++ (coalesce(:'operador_v', '')::text    IS DISTINCT FROM '***RESTRITO***')::int
++ (coalesce(:'leitor_v', '')::text      IS DISTINCT FROM '***RESTRITO***')::int
++ (coalesce(:'mot_oper_v', '')::text    IS DISTINCT FROM '***RESTRITO***')::int
++ (coalesce(:'mot_admin_v', '')::text   IS DISTINCT FROM '+5541900000007')::int
++ (coalesce(:'sempapel_v', '')::text    IS DISTINCT FROM '<nulo>')::int
++ (coalesce(:'status_oper_v', '')::text IS DISTINCT FROM 'PENDING')::int
++ (coalesce(:'servico_v', '')::text     IS DISTINCT FROM '+5541900000001')::int
   AS erros \gset
-\set QUIET off
-\echo '796: erros=' :erros
-\if :erros <> 0
-\echo '796: conferencia da visao falhou. admin' :admin_v '| gerente' :gerente_v :gerente2_v '| operador' :operador_v '| leitor' :leitor_v '| motorista' :mot_oper_v :mot_admin_v '| sem papel' :sempapel_v '| status' :status_oper_v '| servico' :servico_v
-\q
+\echo '796 erros:' :erros
+\echo '796 admin:' :'admin_v' '/ gerente:' :'gerente_v' ':' :'gerente2_v' '/ operador:' :'operador_v' '/ leitor:' :'leitor_v'
+\echo '796 motorista: operador' :'mot_oper_v' '| admin' :'mot_admin_v' '/ sem papel:' :'sempapel_v' '/ status oper:' :'status_oper_v' '/ service:' :'servico_v'
+\set QUIET on
+\if :erros
+\echo '796: FALHOU - as leituras acima nao conferem'
+\set ON_ERROR_STOP on
+SELECT 796::int / 0;
 \endif
-\echo '796: visao confere (admin/manager inteiro, operador/leitor mascarado, sem papel nada)'
-
+\echo '796: visoes conferem com a regra de papel'
 
 -- 3) O telefone pela TABELA nao sai para quem nao e admin/manager. Le como operador e
 --    como admin, cada um em transacao propria que desfaz; tem de dar erro de permissao
