@@ -29,8 +29,15 @@ GRANT SELECT ON public.vw_cadastros_externos, public.vw_colaboradores TO authent
 REVOKE SELECT ON public.drivers, public.lalamove_orders FROM authenticated;
 GRANT SELECT ON public.drivers, public.lalamove_orders TO authenticated;
 
--- O corpo da `mascarar_telefones(text)` nao muda na ida: a 012000 so ajusta a permissao. Recriar aqui daria
--- um corpo diferente do que esta em producao. A permissao volta com o revoke/grant abaixo.
+-- Devolve o corpo que esta em producao hoje (a 009000), que so pega "(DDD) 9xxxx-xxxx". Sem isso o desfazer
+-- deixaria o formato novo, que mascara mais do que o combinado.
+CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text)
+RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
+  SELECT regexp_replace(
+           p_texto,
+           '(?<!\d)(\+?55[\s.-]?)?\(?0?\d{2}\)?[\s.-]?((?:9\d|[2-5])\d{3})[\s.-]?\d{4}(?!\d)',
+           '***RESTRITO***', 'g');
+$$;
 REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
 

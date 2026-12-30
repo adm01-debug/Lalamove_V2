@@ -3,7 +3,8 @@
 --   * Cadastros externos (`ext_*`) e as visoes deles: administrador e gerente, com segundo fator, como a tela
 --     `/external-data` e a funcao `external-companies` ja exigem. As telas leem pela funcao, que nao muda.
 --   * Observacao do motorista e do pedido, nas visoes que as telas usam: abaixo de gerente, o numero digitado no texto
---     sai mascarado, como ja sai na observacao da parada.
+--     sai mascarado, como ja sai na observacao da parada. A mascara passa a reconhecer o numero escrito
+--     com ou sem DDD, com ou sem o zero da operadora, com ou sem o +55, celular e fixo.
 --
 -- Nenhum dado muda. Rodar de novo da o mesmo resultado.
 -- Reversao: \i supabase/rollbacks/20270110012000_telefone_por_papel_cadastros_e_observacoes.sql
@@ -86,9 +87,18 @@ BEGIN
 END
 $$;
 
--- Numero em texto livre. Alem do numero com DDD, o celular e o fixo escritos sem DDD.
--- `mascarar_telefones(text)` ja existe em producao (a 009000 a criou): recriar dava "already exists with
--- same argument types" e o conferente manda nao mexer no corpo dela. A 012000 so ajusta a permissao.
+-- Numero em texto livre, em qualquer formato que a pessoa escreve: com ou sem DDD, com ou sem o zero da
+-- operadora, com ou sem o 55, celular (9 digitos) e fixo (8 digitos), com espaco, ponto, hifen ou parenteses.
+-- A versao de producao so pegava "(DDD) 9xxxx-xxxx": fixo, celular sem DDD e numero com zero na frente
+-- passavam inteiros para o operador. Recria com CREATE OR REPLACE (a funcao ja existe), mantendo assinatura,
+-- volatilidade e search_path; a permissao vem logo abaixo.
+CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text)
+RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
+  SELECT regexp_replace(
+           p_texto,
+           '(?<![[:alnum:]-])(?:(?:\+?55[\s.-]?)?\(?[1-9]\d\)?[\s.-]?)?((?:9\d|[2-5])\d{3})[\s.-]?(\d{4})(?![[:alnum:]-])',
+           '***RESTRITO***', 'g');
+$$;
 REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
 
