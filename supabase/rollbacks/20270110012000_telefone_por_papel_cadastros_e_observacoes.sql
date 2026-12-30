@@ -29,7 +29,7 @@ GRANT SELECT ON public.vw_cadastros_externos, public.vw_colaboradores TO authent
 -- Leitura das tabelas base que esta migration liberou. Desfaz antes das visoes voltarem a rodar como o
 -- dono. O ACL por coluna que existia antes continua intacto e volta com o GRANT abaixo: sem ele a consulta
 -- que a main ja fazia perde a coluna.
-REVOKE ALL ON public.drivers, public.lalamove_orders FROM authenticated;
+REVOKE SELECT ON public.drivers, public.lalamove_orders FROM authenticated;
 GRANT SELECT ON public.drivers, public.lalamove_orders TO authenticated;
 
 CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text)
