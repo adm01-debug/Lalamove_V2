@@ -370,15 +370,23 @@ echo "--- agregados_de_entrega.test.sql"
 # so, e o teste precisa que o `CREATE DATABASE` do setup esteja commitado antes do
 # primeiro `\connect` e que a migration valha entre a parte "antes" e a "depois".
 echo "--- pii_telefone_796.test.sql"
+# O banco nasce em `-c` separado do setup: `-f -` poe o arquivo inteiro numa transacao
+# so, e o `CREATE DATABASE` nunca ficaria visivel para o `\connect` do arquivo.
 docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 \
-  -f - < "$HERE/pii_telefone_796.setup.sql"
+  -c "DROP DATABASE IF EXISTS lalamove_pii796" \
+  -c "CREATE DATABASE lalamove_pii796"
+docker cp "$HERE/pii_telefone_796.setup.sql" "$CONT":/setup796.sql
+docker exec -i "$CONT" psql -U postgres -d lalamove_pii796 -q -v ON_ERROR_STOP=1 \
+  -f /setup796.sql
+
+# O teste le por papel, e cada leitura e uma conexao propria (`\connect`): por isso vai
+# como ARQUIVO dentro do container, e nao por `-f -`, que poe tudo numa transacao so.
 python3 "$HERE/pii_telefone_796.dividir.py" "$HERE/pii_telefone_796.test.sql"
-docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 \
-  -f - < /tmp/796_antes.sql
-docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 \
-  -f - < "$MIG/20270110007000_pii_telefone_restrito_796.sql"
-docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 \
-  -f - < /tmp/796_depois.sql
+for parte in /tmp/796_antes.sql "$MIG/20270110007000_pii_telefone_restrito_796.sql" /tmp/796_depois.sql; do
+  docker cp "$parte" "$CONT":/"$(basename "$parte")"
+  docker exec -i "$CONT" psql -U postgres -d lalamove_pii796 -q -v ON_ERROR_STOP=1 \
+    -f /"$(basename "$parte")"
+done
 
 # AT-12: suite negativa de RLS. Roda por ultimo porque liga RLS nas tabelas
 # (05_policies_rls.sql), o que mudaria o resultado dos cenarios acima caso

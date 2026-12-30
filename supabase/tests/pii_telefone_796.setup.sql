@@ -1,9 +1,6 @@
 -- Minimo que a 20270110007000 usa, em banco proprio (ver run.sh). Colunas e opcoes
 -- das visoes como estao na main: invoker, mascara na expressao e sem guarda de papel.
 \set ON_ERROR_STOP on
-DROP DATABASE IF EXISTS lalamove_pii796;
-CREATE DATABASE lalamove_pii796;
-\c lalamove_pii796
 GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 CREATE SCHEMA auth;

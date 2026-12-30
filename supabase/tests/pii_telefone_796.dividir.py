@@ -1,4 +1,4 @@
-"""Separa o teste 796 na parte que roda ANTES da migration e na que roda DEPOIS.
+r"""Separa o teste 796 na parte que roda ANTES da migration e na que roda DEPOIS.
 
 O teste le por papel, e cada leitura e uma conexao propria (`\connect`), entao ele
 nao pode rodar como um `-f -` unico: `-f -` poe tudo numa transacao so e o
