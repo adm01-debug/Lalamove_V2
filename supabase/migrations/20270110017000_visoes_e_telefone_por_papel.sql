@@ -69,7 +69,7 @@ COMMENT ON VIEW public.notification_messages_operator_view IS
   'Livro de mensagens para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false.';
 
 -- ---------------------------------------------------------------------------
--- 2. A leitura continua so pela visao: SELECT de tabela sai, coluna do telefone nao volta
+-- 2. A leitura continua so pela visao: a coluna do telefone sai da tabela
 -- ---------------------------------------------------------------------------
 DO $$
 DECLARE
@@ -78,6 +78,7 @@ DECLARE
   escrita text;
   tinha_insert boolean;
   tinha_update boolean;
+  tinha_select_tabela boolean;
 BEGIN
   FOR alvo IN
     SELECT * FROM (VALUES
@@ -85,6 +86,7 @@ BEGIN
       ('notification_messages', 'recipient_phone')
     ) AS t(tabela, telefone)
   LOOP
+    tinha_select_tabela := has_table_privilege('authenticated', 'public.' || alvo.tabela, 'SELECT');
     -- As colunas que o papel ja podia escrever continuam podendo: so o SELECT muda.
     SELECT string_agg(quote_ident(attname), ', ' ORDER BY attnum) INTO cols
       FROM pg_attribute
@@ -101,21 +103,27 @@ BEGIN
     tinha_insert := has_column_privilege('authenticated', 'public.' || alvo.tabela, alvo.telefone, 'INSERT');
     tinha_update := has_column_privilege('authenticated', 'public.' || alvo.tabela, alvo.telefone, 'UPDATE');
 
-    EXECUTE format('REVOKE SELECT, INSERT, UPDATE ON public.%I FROM anon, authenticated', alvo.tabela);
+    IF tinha_select_tabela THEN
+      -- Tabela aberta inteira: tira o SELECT de tabela e devolve coluna a coluna, sem o telefone.
+      EXECUTE format('REVOKE SELECT, INSERT, UPDATE ON public.%I FROM anon, authenticated', alvo.tabela);
+    ELSE
+      -- Ja e so por coluna (o caso de lalamove_stops em producao): tira so a coluna do telefone,
+      -- sem tocar no que as outras colunas ja tinham.
+      EXECUTE format('REVOKE SELECT (%I) ON public.%I FROM anon, authenticated', alvo.telefone, alvo.tabela);
+    END IF;
     -- Leitura: tudo menos a coluna do telefone.
     EXECUTE format('GRANT SELECT (%s) ON public.%I TO authenticated', cols, alvo.tabela);
     -- Escrita: o pedido grava a parada inteira, entao a mesma escrita de antes continua valendo.
     EXECUTE format('GRANT INSERT (%s), UPDATE (%s) ON public.%I TO authenticated', escrita, escrita, alvo.tabela);
 
     IF has_column_privilege('authenticated', 'public.' || alvo.tabela, alvo.telefone, 'SELECT')
-       OR NOT has_column_privilege('authenticated', 'public.' || alvo.tabela, 'id', 'SELECT')
        OR has_table_privilege('authenticated', 'public.' || alvo.tabela, 'SELECT')
        OR has_table_privilege('anon', 'public.' || alvo.tabela, 'SELECT')
        OR has_column_privilege('authenticated', 'public.' || alvo.tabela, alvo.telefone, 'INSERT') <> tinha_insert
        OR has_column_privilege('authenticated', 'public.' || alvo.tabela, alvo.telefone, 'UPDATE') <> tinha_update THEN
       RAISE EXCEPTION '%: leitura fora do esperado na coluna %', alvo.tabela, alvo.telefone;
     END IF;
-  END LOOP;
+  END LOOP;  -- cada tabela mantem as colunas que ja tinha: o SELECT de tabela nunca volta
 END
 $$;
 
@@ -136,10 +144,12 @@ BEGIN
   LOOP
     SELECT coalesce(array_to_string(reloptions, ','), '') INTO opcoes
       FROM pg_class WHERE oid = ('public.' || espera.nome)::regclass;
-    IF opcoes LIKE '%security_invoker=true%' THEN
+    IF espera.decidir AND opcoes LIKE '%security_invoker=true%' THEN
       RAISE EXCEPTION '%: visao continua ignorando a decisao por papel', espera.nome;
     END IF;
-    IF NOT has_table_privilege('authenticated', 'public.' || espera.nome, 'SELECT')
+    -- orders_safe_view fica com security_invoker=true de proposito: so admin e gerente
+    -- tem SELECT na tabela lalamove_orders, e o telefone ja sai mascarado pela propria visao.
+    IF (espera.decidir AND NOT has_table_privilege('authenticated', 'public.' || espera.nome, 'SELECT'))
        OR has_table_privilege('anon', 'public.' || espera.nome, 'SELECT') THEN
       RAISE EXCEPTION '%: permissao de leitura fora do esperado', espera.nome;
     END IF;

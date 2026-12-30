@@ -13,7 +13,6 @@
 DO $$
 DECLARE
   alvo text;
-  cols text;
   escrita text;
 BEGIN
   FOREACH alvo IN ARRAY ARRAY[
@@ -27,16 +26,13 @@ BEGIN
   END LOOP;
 
   FOREACH alvo IN ARRAY ARRAY['lalamove_stops', 'notification_messages'] LOOP
-    SELECT string_agg(quote_ident(attname), ', ' ORDER BY attnum) INTO cols
-      FROM pg_attribute
-     WHERE attrelid = ('public.' || alvo)::regclass AND attnum > 0 AND NOT attisdropped
-       AND attname NOT IN ('contact_phone', 'recipient_phone');
     SELECT string_agg(quote_ident(attname), ', ' ORDER BY attnum) INTO escrita
       FROM pg_attribute
      WHERE attrelid = ('public.' || alvo)::regclass AND attnum > 0 AND NOT attisdropped;
 
     EXECUTE format('REVOKE SELECT, INSERT, UPDATE ON public.%I FROM anon, authenticated', alvo);
-    EXECUTE format('GRANT SELECT (%s) ON public.%I TO authenticated', cols, alvo);
+    -- Volta ao estado medido em producao: a leitura era por coluna, cobrindo a tabela inteira.
+    EXECUTE format('GRANT SELECT (%s) ON public.%I TO authenticated', escrita, alvo);
     EXECUTE format('GRANT INSERT (%s), UPDATE (%s) ON public.%I TO authenticated', escrita, escrita, alvo);
   END LOOP;
 END
