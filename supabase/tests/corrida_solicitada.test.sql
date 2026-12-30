@@ -1,4 +1,4 @@
--- Corrida pedida pelo Loggi (20270110016000): guarda uma vez, so chama com a chave ligada e devolve o andamento.
+-- Corrida pedida pelo Loggi (20261230120000): guarda uma vez, so chama com a chave ligada e devolve o andamento.
 -- Roda na estrutura completa do banco (kit de eventos e mascara de telefone aplicados). Desfaz tudo no fim.
 \set ON_ERROR_STOP on
 BEGIN;
