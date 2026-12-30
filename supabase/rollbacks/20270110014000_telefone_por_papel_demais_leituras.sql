@@ -26,20 +26,12 @@ DROP VIEW IF EXISTS public.alerts_sent_operator_view;
 -- O corpo da `mascarar_telefones(text)` nao muda na ida: a 014000 so mexe na permissao. A volta grava o
 -- corpo real de producao (regex de UMA linha, do 009000) e devolve a permissao que a main tinha.
 -- Gravar o da 010000 aqui devolveria um corpo diferente do que esta no ar.
-CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text)
-RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
-  SELECT regexp_replace(
-           p_texto,
-           '(?<!\d)(\+?55[\s.-]?)?\(?\d{2}\)?[\s.-]?9?[\s.-]?\d{4}[\s.-]?\d{4}(?!\d)',
-           '***RESTRITO***', 'g');
-$$;
-REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
-
+-- O corpo da `mascarar_telefones(text)` nao muda na ida: a 014000 so mexe na permissao. Nada a fazer aqui, e
+-- recriar a funcao na volta daria um corpo diferente do que esta em producao. So confere que ela existe.
 DO $$
 BEGIN
   IF to_regprocedure('public.mascarar_telefones(text)') IS NULL THEN
-    RAISE EXCEPTION 'a volta nao devolveu mascarar_telefones(text)';
+    RAISE EXCEPTION 'a volta nao encontrou mascarar_telefones(text)';
   END IF;
 END
 $$;
