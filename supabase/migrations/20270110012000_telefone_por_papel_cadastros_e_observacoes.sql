@@ -90,34 +90,13 @@ $$;
 -- `mascarar_telefones(text)` ja existe em producao (a 009000 a criou): recriar dava "already exists with
 -- same argument types" e o conferente manda nao mexer no corpo dela. A 012000 so ajusta a permissao.
 -- `mascarar_telefones_json(jsonb)` nasce aqui: por isso `CREATE FUNCTION`, que exige so o schema, e nao o
--- `CREATE OR REPLACE`, que exige ser o dono da funcao. Fica dentro de um `DO` que so cria quando ela nao
--- existe, porque a mesma migration e aplicada duas vezes no ensaio (aplicar e repetir) e o `CREATE FUNCTION`
--- puro falhava na segunda com "already exists".
+-- `CREATE OR REPLACE`, que exige ser o dono da funcao.
 REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
 
--- O mesmo dentro de um json: campo com nome de telefone sai inteiro; os outros textos passam pela funcao de cima.
-DO $cria$
-BEGIN
-  IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NULL THEN
-    EXECUTE $fn$CREATE FUNCTION public.mascarar_telefones_json(p_valor jsonb)
-RETURNS jsonb LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $corpo$
-BEGIN
-  RETURN CASE jsonb_typeof(p_valor)
-    WHEN 'object' THEN (
-      SELECT COALESCE(jsonb_object_agg(e.chave, CASE
-               WHEN e.chave ~* '(phone|telefone|celular|whats)' AND jsonb_typeof(e.valor) IN ('string', 'number')
-               THEN to_jsonb('***RESTRITO***'::text) ELSE public.mascarar_telefones_json(e.valor) END), '{}'::jsonb)
-        FROM jsonb_each(p_valor) e(chave, valor))
-    WHEN 'array' THEN (
-      SELECT COALESCE(jsonb_agg(public.mascarar_telefones_json(e.valor) ORDER BY e.n), '[]'::jsonb)
-        FROM jsonb_array_elements(p_valor) WITH ORDINALITY e(valor, n))
-    WHEN 'string' THEN to_jsonb(public.mascarar_telefones(p_valor #>> '{}'))
-    ELSE p_valor
-  END;
-END;
-$corpo$$fn$;
-  END IF;
+-- `mascarar_telefones_json(jsonb)` e criada pela 014000 (a gemea desta); aqui ela so e usada.
+-- Criar nos dois lados dava "already exists" na segunda passada do conferente, e dropa-la na volta daqui
+-- falhava com "must be owner" porque quem a criou foi a outra migration. Manter um dono so resolve os dois.  END IF;
 END
 $cria$;
 REVOKE ALL ON FUNCTION public.mascarar_telefones_json(jsonb) FROM PUBLIC, anon;

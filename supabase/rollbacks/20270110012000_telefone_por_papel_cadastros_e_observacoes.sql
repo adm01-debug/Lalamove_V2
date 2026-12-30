@@ -40,24 +40,8 @@ $$;
 REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
 
--- `mascarar_telefones_json` nasce na 012000 (nao existe em producao): a volta a tira, e falha em vez de
--- deixar o corpo da migration no ar, que seria o mesmo que nao desfazer.
-DO $do$
-DECLARE
-  v_dono text;
-BEGIN
-  IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NOT NULL THEN
-    SELECT pg_get_userbyid(p.proowner) INTO v_dono
-      FROM pg_proc p WHERE p.oid = to_regprocedure('public.mascarar_telefones_json(jsonb)');
-    EXECUTE format('SET LOCAL ROLE %I', v_dono);
-    EXECUTE 'DROP FUNCTION public.mascarar_telefones_json(jsonb)';
-    EXECUTE 'RESET ROLE';
-  END IF;
-  IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NOT NULL THEN
-    RAISE EXCEPTION 'a volta da 012000 nao conseguiu tirar mascarar_telefones_json';
-  END IF;
-END
-$do$;
+-- `mascarar_telefones_json` e criada pela 014000 (a gemea desta): a volta dela tira a funcao.
+
 
 CREATE OR REPLACE VIEW public.drivers_safe_view WITH (security_invoker = false) AS
  SELECT id,
