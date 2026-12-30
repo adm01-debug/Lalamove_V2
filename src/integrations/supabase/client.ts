@@ -11,7 +11,8 @@ const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 // aqui. Recusar no cliente devolve o mesmo formato de erro do supabase-js, entao
 // a tela mostra a mensagem em vez de aplicar em silencio no banco real.
 const METODOS_DE_ESCRITA = new Set([
-  'insert', 'update', 'upsert', 'delete', 'rpc',
+  'insert', 'update', 'upsert', 'delete',
+  'upload', 'update', 'remove', 'copy', 'move', 'createSignedUploadUrl',
 ]);
 
 function recusaDaPrevia(metodo: string) {
@@ -52,6 +53,24 @@ export const supabase = escritaBloqueada()
       get(alvo, prop, receptor) {
         if (prop === 'from') {
           return (tabela: string) => comTravaDePrevia(alvo.from(tabela as never), `from(${tabela})`);
+        }
+        // `rpc` mora no cliente, nao no construtor da consulta: sem este ramo a
+        // previa continuava chamando funcao do banco de producao.
+        if (prop === 'rpc') {
+          return (fn: string) => recusaDaPrevia(`rpc(${fn})`);
+        }
+        // Storage tambem grava: upload/remove/copy/move no bucket de producao
+        // mandariam arquivo de teste para o cliente ver.
+        if (prop === 'storage') {
+          const storage = Reflect.get(alvo, prop, receptor) as typeof alvo.storage;
+          return new Proxy(storage, {
+            get(alvoStorage, propStorage, receptorStorage) {
+              if (propStorage === 'from') {
+                return (bucket: string) => comTravaDePrevia(alvoStorage.from(bucket), `storage.from(${bucket})`);
+              }
+              return Reflect.get(alvoStorage, propStorage, receptorStorage);
+            },
+          });
         }
         return Reflect.get(alvo, prop, receptor);
       },

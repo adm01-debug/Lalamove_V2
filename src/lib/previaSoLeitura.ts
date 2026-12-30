@@ -10,7 +10,7 @@ import { isPreviewHost } from './previewHosts';
 
 /** Ref do projeto de producao. Vem por `define`; vazio quando o build nao informou. */
 const REF_PRODUCAO: string =
-  (import.meta.env.VITE_SUPABASE_REF_PRODUCAO as string | undefined) ?? '';
+  (import.meta.env.VITE_SUPABASE_REF_PRODUCAO__RAW as string | undefined) ?? '';
 
 function refDeUrl(url: string | undefined): string {
   if (!url) return '';
@@ -29,7 +29,10 @@ function refDeUrl(url: string | undefined): string {
 export function ehPreviaVercel(hostname: string): boolean {
   const host = hostname.toLowerCase();
   if (!host.endsWith('.vercel.app')) return false;
-  return host.slice(0, -'.vercel.app'.length).split('.').length > 1;
+  const antes = host.slice(0, host.length - '.vercel.app'.length);
+  // Producao: `<projeto>.vercel.app`, um rotulo so e sem hash de commit.
+  // Previa: `<projeto>-<hash>-<escopo>.vercel.app`, com o hash que a Vercel poe.
+  return antes.split('.').length > 1 || /-[a-z0-9]{6,}(-|$)/.test(antes);
 }
 
 /** Le uma vez, para o cabecalho e o cliente nao decidirem diferente. */
@@ -38,6 +41,9 @@ export const PREVIA_SO_LEITURA: boolean = (() => {
   const ref = refDeUrl(import.meta.env.VITE_SUPABASE_URL as string | undefined);
   if (!REF_PRODUCAO || !ref || ref !== REF_PRODUCAO.toLowerCase()) return false;
   const host = window.location.hostname;
+  // `isPreviewHost` tambem aceita localhost, e local nao e previa: quem desenvolve
+  // em casa aponta para o proprio banco e precisa gravar.
+  if (host === 'localhost' || host === '127.0.0.1') return false;
   return ehPreviaVercel(host) || isPreviewHost(host);
 })();
 

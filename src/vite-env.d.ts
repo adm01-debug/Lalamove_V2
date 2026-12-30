@@ -7,8 +7,11 @@
 declare global {
   var __APP_VERSION__: string | undefined;
   var __BUILD_ID__: string | undefined;
-  // E212: ref do Supabase de producao, para a previa recusar gravar.
-  var __SUPABASE_REF_PRODUCAO__: string | undefined;
+}
+
+interface ImportMetaEnv {
+  // E212: ref do Supabase de producao, injetado por `define` no build.
+  readonly VITE_SUPABASE_REF_PRODUCAO__RAW?: string;
 }
 
 export {};
