@@ -4162,6 +4162,23 @@ components:
         - type: object
           properties:
             action:
+              const: corrida-solicitada
+            corridaId:
+              type: string
+              rules:
+                - uuid
+            decisao:
+              type: string
+              enum:
+                - chamar
+                - devolver
+          required:
+            - action
+            - corridaId
+            - decisao
+        - type: object
+          properties:
+            action:
               const: user-info
           required:
             - action
@@ -4516,6 +4533,23 @@ components:
           required:
             - action
             - stops
+        - type: object
+          properties:
+            action:
+              const: corrida-solicitada
+            corridaId:
+              type: string
+              rules:
+                - uuid
+            decisao:
+              type: string
+              enum:
+                - chamar
+                - devolver
+          required:
+            - action
+            - corridaId
+            - decisao
         - type: object
           properties:
             action:
@@ -4885,6 +4919,12 @@ components:
         - type: object
           properties:
             action:
+              const: v3-keys-status
+          required:
+            - action
+        - type: object
+          properties:
+            action:
               const: list-orders
             limit:
               type: number
@@ -5095,6 +5135,12 @@ components:
           properties:
             action:
               const: refresh-token
+          required:
+            - action
+        - type: object
+          properties:
+            action:
+              const: v3-keys-status
           required:
             - action
         - type: object
