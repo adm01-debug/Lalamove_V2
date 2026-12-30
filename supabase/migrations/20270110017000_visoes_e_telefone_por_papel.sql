@@ -115,7 +115,6 @@ DECLARE
   escrita text;
   tinha_insert boolean;
   tinha_update boolean;
-  tinha_select_tabela boolean;
 BEGIN
   FOR alvo IN
     SELECT * FROM (VALUES
@@ -123,7 +122,6 @@ BEGIN
       ('notification_messages', 'recipient_phone')
     ) AS t(tabela, telefone)
   LOOP
-    tinha_select_tabela := has_table_privilege('authenticated', 'public.' || alvo.tabela, 'SELECT');
     -- As colunas que o papel ja podia escrever continuam podendo: so o SELECT muda.
     SELECT string_agg(quote_ident(attname), ', ' ORDER BY attnum) INTO cols
       FROM pg_attribute
@@ -140,14 +138,11 @@ BEGIN
     tinha_insert := has_column_privilege('authenticated', 'public.' || alvo.tabela, alvo.telefone, 'INSERT');
     tinha_update := has_column_privilege('authenticated', 'public.' || alvo.tabela, alvo.telefone, 'UPDATE');
 
-    IF tinha_select_tabela THEN
-      -- Tabela aberta inteira: tira o SELECT de tabela e devolve coluna a coluna, sem o telefone.
-      EXECUTE format('REVOKE SELECT, INSERT, UPDATE ON public.%I FROM anon, authenticated', alvo.tabela);
-    ELSE
-      -- Ja e so por coluna (o caso de lalamove_stops em producao): tira so a coluna do telefone,
-      -- sem tocar no que as outras colunas ja tinham.
-      EXECUTE format('REVOKE SELECT (%I) ON public.%I FROM anon, authenticated', alvo.telefone, alvo.tabela);
-    END IF;
+    -- `REVOKE ... FROM authenticated` so tira o que este dono concedeu. Em producao o GRANT de tabela do
+    -- `authenticated` veio de outro papel (`supabase_admin`), e o REVOKE do dono da tabela nao apaga esse
+    -- caminho: o SELECT continuava valendo e o telefone saia legivel direto na tabela (medido 30/12).
+    -- A leitura de TABELA sai por inteiro e volta so coluna a coluna, sem o telefone.
+    EXECUTE format('REVOKE SELECT, INSERT, UPDATE, TRUNCATE, REFERENCES, TRIGGER ON public.%I FROM anon, authenticated', alvo.tabela);
     -- Leitura: tudo menos a coluna do telefone.
     EXECUTE format('GRANT SELECT (%s) ON public.%I TO authenticated', cols, alvo.tabela);
     -- Escrita: o pedido grava a parada inteira, entao a mesma escrita de antes continua valendo.

@@ -40,7 +40,9 @@ BEGIN
 
     -- Sem o par de parenteses o plpgsql compila o REVOKE antes de o nome ser sabido e erra a tabela;
     -- monta a instrucao inteira em texto e executa.
-    EXECUTE 'REVOKE SELECT, INSERT, UPDATE ON public.' || quote_ident(alvo) || ' FROM anon, authenticated';
+    -- O REVOKE do dono da tabela nao apaga concessao feita por outro papel (o caso desta producao): a
+    -- leitura de tabela sai por inteiro e a escrita volta coluna a coluna.
+    EXECUTE 'REVOKE SELECT, INSERT, UPDATE, TRUNCATE, REFERENCES, TRIGGER ON public.' || quote_ident(alvo) || ' FROM anon, authenticated';
     -- Volta ao estado medido em producao: a leitura era por coluna, cobrindo a tabela inteira.
     EXECUTE 'GRANT SELECT (' || leitura || ') ON public.' || quote_ident(alvo) || ' TO authenticated';
     EXECUTE 'GRANT INSERT (' || escrita || '), UPDATE (' || escrita || ') ON public.' || quote_ident(alvo) || ' TO authenticated';
