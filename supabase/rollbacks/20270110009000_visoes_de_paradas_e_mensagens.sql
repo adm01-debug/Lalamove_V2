@@ -8,3 +8,4 @@
 -- migration; quem precisar remove-la usa o rollback de quem a criou (20270110008000).
 DROP VIEW IF EXISTS public.lalamove_stops_operator_view;
 DROP VIEW IF EXISTS public.notification_messages_operator_view;
+DROP FUNCTION IF EXISTS public.mascarar_telefones(text);
