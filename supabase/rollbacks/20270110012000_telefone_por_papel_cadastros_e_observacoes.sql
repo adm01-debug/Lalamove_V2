@@ -20,6 +20,19 @@ BEGIN
     EXECUTE format('REVOKE ALL ON public.%I FROM anon, authenticated', alvo.tabela);
     EXECUTE format('GRANT SELECT ON public.%I TO authenticated', alvo.tabela);
   END LOOP;
+  -- A regra antiga que estava antes desta migration volta: ela e que libera a leitura das colunas de
+  -- drivers, e a migration a tinha apagado.
+  FOR alvo IN SELECT * FROM (VALUES
+    ('ext_empresas',        'Cadastros externos: administrador e gerente leem'),
+    ('ext_contatos',        'Contatos externos: administrador e gerente leem'),
+    ('ext_fornecedores',    'Fornecedores externos: administrador e gerente leem'),
+    ('ext_transportadoras', 'Transportadoras externas: administrador e gerente leem'),
+    ('ext_colaboradores',   'Colaboradores externos: administrador e gerente leem'),
+    ('ext_cargos',          'Cargos externos: administrador e gerente leem'),
+    ('ext_departamentos',   'Departamentos externos: administrador e gerente leem')
+  ) AS t(tabela, regra) LOOP
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.regra, alvo.tabela);
+  END LOOP;
 END
 $$;
 GRANT SELECT ON public.vw_cadastros_externos, public.vw_colaboradores TO authenticated;
@@ -37,8 +50,6 @@ RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
 $$;
 REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
-
--- `mascarar_telefones_json` e criada pela 014000 (a gemea desta): a volta dela tira a funcao.
 
 CREATE OR REPLACE VIEW public.drivers_safe_view WITH (security_invoker = false) AS
  SELECT id,
@@ -128,8 +139,7 @@ CREATE OR REPLACE VIEW public.orders_operator_view WITH (security_invoker = fals
         END AS pickup_contact_phone
    FROM lalamove_orders
   WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);
--- `mascarar_telefones_json` fica para a volta da 014000: aqui ela seria dependencia desta migration,
--- e o DROP falharia com must be owner porque a dona da funcao e a outra migration.
+
 
 -- A volta nao pode reabrir escrita nem devolver leitura a anon. Mede depois de desfazer.
 DO $$
