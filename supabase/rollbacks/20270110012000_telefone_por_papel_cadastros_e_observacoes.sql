@@ -13,12 +13,9 @@ BEGIN
     ('ext_cargos',          'Cargos externos: leitura autenticada'),
     ('ext_departamentos',   'Departamentos externos: leitura autenticada')
   ) AS t(tabela, regra) LOOP
-    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', 'Cadastros externos: administrador e gerente leem', alvo.tabela);
+    -- A regra da equipe e a antiga existem ao mesmo tempo depois da volta, como antes da migration: a antiga
+    -- e que libera a coluna de drivers na consulta que a main ja fazia.
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.regra, alvo.tabela);
-    EXECUTE format('CREATE POLICY %I ON public.%I FOR SELECT TO authenticated USING (true)', alvo.regra, alvo.tabela);
-    -- So leitura. O `GRANT ALL` que estava aqui devolvia INSERT/UPDATE/DELETE/TRUNCATE nos cadastros
-    -- externos para qualquer usuario logado: escrita que a producao nunca deveria ter (quem grava e so a
-    -- sincronizacao, com chave de servico). A volta desfaz a regra de leitura, nao o furo de escrita.
     EXECUTE format('REVOKE ALL ON public.%I FROM anon, authenticated', alvo.tabela);
     EXECUTE format('GRANT SELECT ON public.%I TO authenticated', alvo.tabela);
   END LOOP;
@@ -27,16 +24,13 @@ $$;
 GRANT SELECT ON public.vw_cadastros_externos, public.vw_colaboradores TO authenticated;
 
 -- Leitura das tabelas base que esta migration liberou. Desfaz antes das visoes voltarem a rodar como o
--- dono. O ACL por coluna que existia antes continua intacto: nao se recria aqui.
+-- dono. O ACL por coluna que existia antes continua intacto e volta com o GRANT abaixo: sem ele a consulta
+-- que a main ja fazia perde a coluna.
 REVOKE SELECT ON public.drivers, public.lalamove_orders FROM authenticated;
+GRANT SELECT ON public.drivers, public.lalamove_orders TO authenticated;
 
-CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text)
-RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
-  SELECT regexp_replace(
-           p_texto,
-           '(?<!\d)(\+?55[\s.-]?)?\(?\d{2}\)?[\s.-]?9?[\s.-]?\d{4}[\s.-]?\d{4}(?!\d)',
-           '***RESTRITO***', 'g');
-$$;
+-- O corpo da `mascarar_telefones(text)` nao muda na ida: a 012000 so ajusta a permissao. Recriar aqui daria
+-- um corpo diferente do que esta em producao. A permissao volta com o revoke/grant abaixo.
 REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
 
@@ -128,7 +122,7 @@ CREATE OR REPLACE VIEW public.orders_operator_view WITH (security_invoker = fals
         END AS pickup_contact_phone
    FROM lalamove_orders
   WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);
-DROP FUNCTION IF EXISTS public.mascarar_telefones_json(jsonb);
+
 
 -- A volta nao pode reabrir escrita nem devolver leitura a anon. Mede depois de desfazer.
 DO $$
