@@ -38,7 +38,7 @@ globalThis.fetch = ((entrada: RequestInfo | URL, init?: RequestInit) => {
   // Consumo de mapa. A contagem de uso do contrato e a leitura do orcamento nao custam nada.
   if (/geo_usage/.test(url) && (init?.method ?? "GET") !== "GET") gravacoes++;
   return Promise.resolve(json([]));
-}) as typeof fetch;
+}) as unknown as typeof fetch;
 
 let mapa: (req: Request) => Promise<Response> = () => Promise.reject(new Error("a funcao nao subiu"));
 // deno-lint-ignore no-explicit-any
