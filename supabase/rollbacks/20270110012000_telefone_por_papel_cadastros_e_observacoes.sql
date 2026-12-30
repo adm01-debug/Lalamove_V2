@@ -13,12 +13,9 @@ BEGIN
     ('ext_cargos',          'Cargos externos: leitura autenticada'),
     ('ext_departamentos',   'Departamentos externos: leitura autenticada')
   ) AS t(tabela, regra) LOOP
-    -- A regra que a main tinha volta antes da da equipe: ela e que libera a leitura das colunas de drivers,
-    -- e a migration a apagou. Sem ela, a consulta que a main ja fazia perde a coluna.
-    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', 'Cadastros externos: administrador e gerente leem', alvo.tabela);
-    EXECUTE format('CREATE POLICY %I ON public.%I FOR SELECT TO authenticated USING (true)', 'Cadastros externos: administrador e gerente leem', alvo.tabela);
-    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.regra, alvo.tabela);
-    -- Se a regra da equipe ja esta de volta (segunda passada), nao recria: a antiga com o mesmo nome a substitui.
+    -- A regra da equipe e a antiga existem ao mesmo tempo depois da volta, como antes da migration: a antiga
+    -- e que libera a coluna de drivers na consulta que a main ja fazia.
+    -- Se a regra da equipe ja esta de volta (segunda passada), nao recria.
     IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND tablename = alvo.tabela AND policyname = alvo.regra) THEN
       EXECUTE format('CREATE POLICY %I ON public.%I FOR SELECT TO authenticated USING (true)', alvo.regra, alvo.tabela);
     END IF;
@@ -30,8 +27,10 @@ $$;
 GRANT SELECT ON public.vw_cadastros_externos, public.vw_colaboradores TO authenticated;
 
 -- Leitura das tabelas base que esta migration liberou. Desfaz antes das visoes voltarem a rodar como o
--- dono. O ACL por coluna que existia antes continua intacto: nao se recria aqui.
-REVOKE SELECT ON public.drivers, public.lalamove_orders FROM authenticated;
+-- dono. O ACL por coluna que existia antes continua intacto e volta com o GRANT abaixo: sem ele a consulta
+-- que a main ja fazia perde a coluna.
+REVOKE ALL ON public.drivers, public.lalamove_orders FROM authenticated;
+GRANT SELECT ON public.drivers, public.lalamove_orders TO authenticated;
 
 CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text)
 RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
