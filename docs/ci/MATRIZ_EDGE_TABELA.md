@@ -26,7 +26,7 @@
 | `get-mapbox-token` | — | — | — | — |
 | `health` | `geo_settings` | — | — | — |
 | `job-worker` | `active_tracking`, `alert_configurations`, `driver_locations`, `geo_defaults`, `lalamove_orders`, `lalamove_stops`, `notification_messages`, `tracking_events` | `geo_emit_event`, `mark_job_completed`, `mark_job_failed`, `record_messaging_usage` | — | — |
-| `lalamove-api` | `active_tracking`, `alerts`, `drivers`, `lalamove_orders`, `lalamove_priority_fee_history`, `lalamove_quotations`, `lalamove_rate_limits`, `lalamove_status_history`, `lalamove_stop_proofs`, `lalamove_stops`, `lalamove_webhook_config`, `rate_limit_logs` | `claim_alert_notification` | — | — |
+| `lalamove-api` | `active_tracking`, `alerts`, `corrida_automatica`, `corridas_solicitadas`, `drivers`, `lalamove_orders`, `lalamove_priority_fee_history`, `lalamove_quotations`, `lalamove_rate_limits`, `lalamove_status_history`, `lalamove_stop_proofs`, `lalamove_stops`, `lalamove_webhook_config`, `rate_limit_logs` | `claim_alert_notification` | — | — |
 | `lalamove-gateway` | `alerts`, `lalamove_rate_limits` | `claim_alert_notification` | — | — |
 | `lalamove-token-refresh` | `alerts`, `lalamove_uapi_sessions`, `lalamove_uapi_snapshot`, `webhook_events` | `claim_alert_notification`, `resolve_alerts_por_titulo` | — | — |
 | `lalamove-uapi` | `lalamove_orders`, `lalamove_uapi_sessions`, `lalamove_uapi_snapshot`, `lalamove_uapi_statement_item`, `lalamove_uapi_write_queue` | `get_active_uapi_token` | — | — |
@@ -60,6 +60,8 @@
 | `alerts_sent` | `send-notification` |
 | `audit_log` | `geo-admin` |
 | `auth_logs` | `new-device-alert` |
+| `corrida_automatica` | `lalamove-api` |
+| `corridas_solicitadas` | `lalamove-api` |
 | `driver_approval_queue` | `evaluate-driver` |
 | `driver_evaluations` | `evaluate-driver` |
 | `driver_incidents` | `zapp-callback` |
