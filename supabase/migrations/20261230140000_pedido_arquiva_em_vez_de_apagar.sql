@@ -28,6 +28,8 @@ CREATE INDEX IF NOT EXISTS lalamove_orders_arquivados_idx
   ON public.lalamove_orders (archived_at) WHERE archived_at IS NOT NULL;
 
 -- Apagar deixa de existir: a policy de DELETE sai. Desfazer NAO devolve DELETE.
+-- Reversao: supabase/rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql
+-- recria o UPDATE por papel; o DELETE nao volta (arquivar substitui apagar).
 DROP POLICY IF EXISTS "Managers can delete orders" ON public.lalamove_orders;
 DROP POLICY IF EXISTS "Admins can delete drivers"   ON public.drivers;
 
