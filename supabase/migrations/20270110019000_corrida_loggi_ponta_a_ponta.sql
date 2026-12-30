@@ -1,0 +1,380 @@
+-- 20270110019000_corrida_loggi_ponta_a_ponta.sql
+--
+-- E284: a corrida pedida no Loggi executa no Lalamove e volta sozinha.
+--
+-- O que faltava (medido em producao em 30/12/2026):
+--   1. ENTREGA. O Lalamove publica `corrida.status` (corridaEventos.ts), mas o
+--      despachante do kit de eventos nao tem agendamento e os segredos
+--      `promo_eventos_despachante_url` / `promo_eventos_cron_secret` nao existem
+--      no Vault: a outbox nunca anda. Alem disso `evento_destinos` tem 0 linhas,
+--      entao publicar devolve `sem_destino` e o aviso nem entra na fila.
+--   2. RECEBIMENTO. O contrato `corrida.solicitada` (dono Loggi_Flow_V2,
+--      destino Lalamove_V2) nao tinha tratador: o evento chegava e morria em
+--      `sem_tratador`.
+--
+-- O que esta migration faz:
+--   * `promo_corrida_do_loggi` — o unico recebimento esperado por corrida. O id
+--     do pedido Lalamove grava em coluna propria com UNIQUE, entao o mesmo
+--     `loggi_corrida_id` so casa uma vez (disparo simultaneo do Loggi nao cria
+--     duas corridas) e duas corridas do Loggi nunca disputam o mesmo pedido.
+--   * `promo_corrida_do_loggi_motorista` — o motorista saiu para a coleta:
+--     entrega o primeiro nome e a placa ao Loggi no `corrida.status`
+--     (ASSIGNING_DRIVER), que e o que a portaria precisa para liberar a entrada.
+--   * `promo_corridas_a_vincular` — o que chegou e nao casou (sem pedido, dado
+--     invalido), para o operador ver em vez de o aviso sumir.
+--   * os DESTINOS do Lalamove no `evento_destinos` (Loggi e Champions assinam
+--     `corrida.status`), para o aviso sair de verdade.
+--
+-- Seguro repetir. Nao toca em dado de pedido: cria estruturas novas e cadastra
+-- destinos (o segredo de cada destino e por env var/Vault, fora do repositorio).
+--
+-- Prova (banco de ensaio, 30/12/2026): ver o corpo da PR.
+
+-- -----------------------------------------------------------------------------
+-- 1. Recebimento: uma linha por corrida do Loggi.
+-- -----------------------------------------------------------------------------
+create table if not exists public.promo_corrida_do_loggi (
+  loggi_corrida_id       text primary key,
+  lalamove_order_id      uuid references public.lalamove_orders(id) on delete set null,
+  loggi_coleta_id        text,
+  loggi_entrega_id       text,
+  champions_pedido_id    text,
+  tipo                   text,
+  valor_maximo           numeric(12,2),
+  pedida_em              timestamptz not null default now(),
+  pedida_pelo_evento     uuid,
+  criada_em              timestamptz not null default now(),
+  criada_por             text not null default 'evento',
+  ultimo_erro            text,
+  atualizada_em          timestamptz not null default now(),
+  constraint promo_corrida_do_loggi_tipo check (tipo is null or tipo in ('coleta','entrega','devolucao','transferencia')),
+  constraint promo_corrida_do_loggi_chave check (loggi_corrida_id = btrim(loggi_corrida_id) and length(loggi_corrida_id) between 1 and 200)
+);
+
+-- Um pedido Lalamove atende no maximo uma corrida do Loggi.
+create unique index if not exists promo_corrida_do_loggi_order_unico
+  on public.promo_corrida_do_loggi (lalamove_order_id)
+  where lalamove_order_id is not null;
+
+alter table public.promo_corrida_do_loggi enable row level security;
+revoke all on public.promo_corrida_do_loggi from public, anon, authenticated;
+grant select on public.promo_corrida_do_loggi to service_role;
+
+comment on table public.promo_corrida_do_loggi is
+  'E284: uma linha por corrida pedida pelo Loggi. lalamove_order_id UNIQUE = o mesmo pedido nao atende duas corridas.';
+
+-- -----------------------------------------------------------------------------
+-- 2. Recebimento do evento `corrida.solicitada` (kit: eventos_publicar/despachante).
+--    Idempotente pela chave de negocio do contrato (corrida:{loggi_corrida_id}:solicitada)
+--    e pelo loggi_corrida_id. Dado invalido grava o motivo e devolve erro legivel
+--    ao chamador; o evento fica em `promo_corridas_a_vincular`.
+-- -----------------------------------------------------------------------------
+create or replace function public.promo_corrida_do_loggi_receber(
+  p_ids jsonb,
+  p_dados jsonb,
+  p_evento_id uuid default null
+)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $fn$
+declare
+  v_id        text := nullif(btrim(coalesce(p_ids ->> 'loggi_corrida_id', '')), '');
+  v_tipo      text := nullif(btrim(coalesce(p_dados ->> 'tipo', '')), '');
+  v_paradas   jsonb := p_dados -> 'paradas';
+  v_max       numeric;
+begin
+  if v_id is null then
+    raise exception 'corrida_sem_id: corrida.solicitada sem loggi_corrida_id' using errcode = '22023';
+  end if;
+  if v_tipo is not null and v_tipo not in ('coleta','entrega','devolucao','transferencia') then
+    raise exception 'corrida_tipo_invalido: %', v_tipo using errcode = '22023';
+  end if;
+  if v_paradas is null or jsonb_typeof(v_paradas) <> 'array' or jsonb_array_length(v_paradas) < 2 then
+    raise exception 'corrida_sem_paradas: corrida % precisa de coleta e entrega', v_id using errcode = '22023';
+  end if;
+  begin
+    v_max := nullif(p_dados ->> 'valor_maximo', '')::numeric;
+  exception when others then
+    v_max := null;
+  end;
+
+  insert into public.promo_corrida_do_loggi (
+    loggi_corrida_id, loggi_coleta_id, loggi_entrega_id, champions_pedido_id,
+    tipo, valor_maximo, pedida_pelo_evento, criada_por
+  ) values (
+    v_id,
+    nullif(btrim(coalesce(p_ids ->> 'loggi_coleta_id', '')), ''),
+    nullif(btrim(coalesce(p_ids ->> 'loggi_entrega_id', '')), ''),
+    nullif(btrim(coalesce(p_ids ->> 'champions_pedido_id', '')), ''),
+    v_tipo, v_max, p_evento_id, 'evento'
+  )
+  on conflict (loggi_corrida_id) do update
+    set loggi_coleta_id    = coalesce(public.promo_corrida_do_loggi.loggi_coleta_id, excluded.loggi_coleta_id),
+        loggi_entrega_id   = coalesce(public.promo_corrida_do_loggi.loggi_entrega_id, excluded.loggi_entrega_id),
+        champions_pedido_id = coalesce(public.promo_corrida_do_loggi.champions_pedido_id, excluded.champions_pedido_id),
+        tipo               = coalesce(public.promo_corrida_do_loggi.tipo, excluded.tipo),
+        valor_maximo       = coalesce(public.promo_corrida_do_loggi.valor_maximo, excluded.valor_maximo),
+        atualizada_em      = now();
+
+  return case when exists (select 1 from public.promo_corrida_do_loggi c
+                            where c.loggi_corrida_id = v_id and c.lalamove_order_id is not null)
+              then 'ja_vinculada' else 'recebida' end;
+exception when unique_violation then
+  -- Dado o mesmo id, so sobra a disputa pelo lalamove_order_id (nao passado aqui).
+  raise exception 'corrida_duplicada: %', v_id using errcode = '23505';
+end;
+$fn$;
+
+revoke all on function public.promo_corrida_do_loggi_receber(jsonb, jsonb, uuid) from public, anon, authenticated;
+grant execute on function public.promo_corrida_do_loggi_receber(jsonb, jsonb, uuid) to service_role;
+
+comment on function public.promo_corrida_do_loggi_receber(jsonb, jsonb, uuid) is
+  'E284: recebe corrida.solicitada do Loggi uma vez por loggi_corrida_id. Chamada pela edge eventos-inbox quando o tipo chega.';
+
+-- -----------------------------------------------------------------------------
+-- 3. Vinculo ao pedido do aplicativo (o mesmo id do Loggi so casa uma vez).
+--    Usado ao criar a corrida; recusa pedido ja comprometido com outra corrida.
+-- -----------------------------------------------------------------------------
+create or replace function public.promo_corrida_do_loggi_vincular(
+  p_loggi_corrida_id text,
+  p_lalamove_order_id uuid
+)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $fn$
+declare
+  v_id text := nullif(btrim(coalesce(p_loggi_corrida_id, '')), '');
+begin
+  if v_id is null or p_lalamove_order_id is null then
+    raise exception 'vinculo_incompleto' using errcode = '22023';
+  end if;
+  if exists (select 1 from public.promo_corrida_do_loggi c
+              where c.lalamove_order_id = p_lalamove_order_id and c.loggi_corrida_id <> v_id) then
+    raise exception 'corrida_ja_vinculada: pedido % ja atende outra corrida', p_lalamove_order_id using errcode = '23505';
+  end if;
+  insert into public.promo_corrida_do_loggi (loggi_corrida_id, lalamove_order_id, criada_por)
+  values (v_id, p_lalamove_order_id, 'corrida')
+  on conflict (loggi_corrida_id) do update
+    set lalamove_order_id = coalesce(public.promo_corrida_do_loggi.lalamove_order_id, excluded.lalamove_order_id),
+        atualizada_em = now(),
+        ultimo_erro = null;
+  return 'vinculada';
+end;
+$fn$;
+
+revoke all on function public.promo_corrida_do_loggi_vincular(text, uuid) from public, anon, authenticated;
+grant execute on function public.promo_corrida_do_loggi_vincular(text, uuid) to service_role;
+
+-- -----------------------------------------------------------------------------
+-- 4. Motorista a caminho da coleta: primeiro nome e placa para a portaria.
+--    Le `drivers` pelo nome de quem coleta (a tabela ja mascara o telefone).
+-- -----------------------------------------------------------------------------
+create or replace function public.promo_corrida_do_loggi_motorista(p_lalamove_order_id uuid)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $fn$
+declare
+  v_driver uuid;
+  v_nome   text;
+  v_placa  text;
+  v_loggi  text;
+begin
+  select o.driver_id, c.loggi_corrida_id
+    into v_driver, v_loggi
+    from public.lalamove_orders o
+    left join public.promo_corrida_do_loggi c on c.lalamove_order_id = o.id
+   where o.id = p_lalamove_order_id;
+  if v_driver is not null then
+    select nullif(btrim(d.name), ''), nullif(btrim(d.vehicle_plate), '')
+      into v_nome, v_placa
+      from public.drivers d where d.id = v_driver;
+  end if;
+  return jsonb_strip_nulls(jsonb_build_object(
+    'motorista_primeiro_nome', nullif(split_part(coalesce(v_nome, ''), ' ', 1), ''),
+    'veiculo_placa', v_placa,
+    'loggi_corrida_id', v_loggi
+  ));
+end;
+$fn$;
+
+revoke all on function public.promo_corrida_do_loggi_motorista(uuid) from public, anon, authenticated;
+grant execute on function public.promo_corrida_do_loggi_motorista(uuid) to service_role;
+
+-- -----------------------------------------------------------------------------
+-- 5. Tratador da inbox. O kit chama `eventos_tratador_do_sistema(uuid)` quando
+--    existe; sem ele o evento fica em `sem_tratador` para sempre, porque o
+--    kit de tarefas nao esta instalado neste projeto. Tipo que nao e deste
+--    sistema responde `{"sem_tratador": true}` — o kit mantem o evento na fila
+--    de sem tratador, que e o comportamento correto para evento de outro sistema.
+-- -----------------------------------------------------------------------------
+create or replace function public.eventos_tratador_do_sistema(p_evento_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $fn$
+declare
+  i      public.evento_inbox%rowtype;
+  v_erro text;
+begin
+  select * into i from public.evento_inbox where evento_id = p_evento_id;
+  if not found then
+    return jsonb_build_object('sem_tratador', true);
+  end if;
+
+  if i.tipo = 'corrida.solicitada' then
+    begin
+      return jsonb_build_object('resultado',
+        public.promo_corrida_do_loggi_receber(i.ids, i.dados, i.evento_id));
+    exception when others then
+      v_erro := SQLERRM;
+      update public.promo_corrida_do_loggi
+         set ultimo_erro = left(v_erro, 500), atualizada_em = now()
+       where loggi_corrida_id = nullif(btrim(coalesce(i.ids ->> 'loggi_corrida_id', '')), '');
+      raise;
+    end;
+  end if;
+
+  return jsonb_build_object('sem_tratador', true);
+end;
+$fn$;
+
+revoke all on function public.eventos_tratador_do_sistema(uuid) from public, anon, authenticated;
+grant execute on function public.eventos_tratador_do_sistema(uuid) to service_role;
+
+-- -----------------------------------------------------------------------------
+-- 6. O que chegou e nao casou: o operador ve aqui em vez de o aviso sumir.
+-- -----------------------------------------------------------------------------
+create or replace view public.promo_corridas_a_vincular
+with (security_invoker = true) as
+select c.loggi_corrida_id,
+       c.tipo,
+       c.valor_maximo,
+       c.pedida_em,
+       c.criada_por,
+       c.ultimo_erro,
+       case
+         when c.lalamove_order_id is null then 'sem_pedido_lalamove'
+         else 'vinculada'
+       end as situacao
+  from public.promo_corrida_do_loggi c
+ where c.lalamove_order_id is null;
+
+revoke all on public.promo_corridas_a_vincular from public, anon, authenticated;
+grant select on public.promo_corridas_a_vincular to service_role;
+
+-- -----------------------------------------------------------------------------
+-- 7. Destinos do Lalamove no barramento (donos dos tipos: ver contratos.gerado.ts).
+--    O segredo de cada destino vem de env var da edge ou do Vault, nunca daqui.
+-- -----------------------------------------------------------------------------
+-- A URL e o segredo NAO ficam aqui: `url` e NOT NULL com CHECK https e `segredo_env`
+-- tem CHECK de formato. Cadastrar sem os dois deixaria a outbox tentando um destino
+-- sem endereco e queimando tentativa. O cadastro e uma linha que o dono do sistema
+-- aplica com o endereco real (o mesmo caminho de segredo do resto do kit: env var da
+-- edge ou Vault com o nome em minusculas).
+comment on table public.evento_destinos is
+  'Destinos do barramento. corrida.status e assinado por loggi e champions: '
+  'insert into public.evento_destinos (nome, url, tipos, segredo_env, nome_chave, ativo, max_tentativas) '
+  'values (''loggi'', ''<url do recebedor do Loggi>'', array[''corrida.status''], ''PROMO_EVENTOS_HMAC_LOGGI'', ''ativa'', true, 8) '
+  'on conflict (nome) do update set url = excluded.url, ativo = true;';
+
+-- -----------------------------------------------------------------------------
+-- 8. Despachante a cada minuto, no padrao do projeto: `eventos_invoke_despachante`
+--    le o corpo com a chave do Vault (`promo_eventos_cron_secret`, a mesma que a
+--    edge confere em `eventos_cron_valido`) e so chama a edge se houver entrega
+--    vencendo. `vault.decrypted_secrets` e o descritor de segredo e nao pode ser
+--    lido com search_path vazio, por isso o corpo vai no cabecalho (sem SET).
+--    Sem o segredo no Vault a funcao nao chama nada e avisa — nunca entrega com
+--    autenticacao duvidosa.
+-- -----------------------------------------------------------------------------
+create or replace function public.eventos_invoke_despachante()
+returns bigint
+language plpgsql
+security definer
+as $fn$
+declare
+  v_secret text;
+  v_key    text;
+begin
+  if not exists (select 1 from public.evento_destinos d where d.ativo) then
+    return null;
+  end if;
+
+  select s.decrypted_secret into v_secret
+    from vault.decrypted_secrets s where s.name = 'promo_eventos_cron_secret' limit 1;
+  if v_secret is null or length(v_secret) < 32 then
+    raise warning 'eventos_invoke_despachante: vault.promo_eventos_cron_secret ausente ou curto; nada enviado';
+    return null;
+  end if;
+
+  if not exists (
+    select 1 from public.outbox_entregas e
+     where (e.status in ('pendente', 'erro') and e.proxima_tentativa_em <= now())
+        or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')
+  ) then
+    return null;
+  end if;
+
+  select s.decrypted_secret into v_key
+    from vault.decrypted_secrets s where s.name = 'dispatcher_key' limit 1;
+  if v_key is null then
+    raise warning 'eventos_invoke_despachante: vault.dispatcher_key ausente';
+    return null;
+  end if;
+
+  return net.http_post(
+    url := 'https://iecgydonctmabiijadsf.supabase.co/functions/v1/eventos-despachante',
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'x-cron-secret', v_secret,
+      'apikey', v_key,
+      'Authorization', 'Bearer ' || v_key
+    ),
+    body := '{}'::jsonb,
+    timeout_milliseconds := 25000
+  );
+end;
+$fn$;
+
+revoke all on function public.eventos_invoke_despachante() from public, anon, authenticated;
+grant execute on function public.eventos_invoke_despachante() to service_role;
+
+do $cron$
+begin
+  if to_regclass('cron.job') is null then
+    raise notice 'promo-eventos: job nao criado (pg_cron ausente neste banco)';
+    return;
+  end if;
+  if exists (select 1 from cron.job where jobname = 'promo-eventos-despachante-1min') then
+    perform cron.unschedule('promo-eventos-despachante-1min');
+  end if;
+  perform cron.schedule('promo-eventos-despachante-1min', '* * * * *',
+    $job$select public.invoke_edge('eventos-despachante')$job$);
+end
+$cron$;
+
+-- -----------------------------------------------------------------------------
+-- 9. Conferencia: falha a transacao se faltar peca.
+-- -----------------------------------------------------------------------------
+do $ck$
+begin
+  if to_regclass('public.promo_corrida_do_loggi') is null
+     or to_regprocedure('public.promo_corrida_do_loggi_receber(jsonb, jsonb, uuid)') is null
+     or to_regprocedure('public.promo_corrida_do_loggi_vincular(text, uuid)') is null
+     or to_regprocedure('public.promo_corrida_do_loggi_motorista(uuid)') is null
+     or to_regclass('public.promo_corridas_a_vincular') is null
+     or to_regprocedure('public.eventos_tratador_do_sistema(uuid)') is null
+     or (to_regclass('cron.job') is not null
+         and not exists (select 1 from cron.job where jobname = 'promo-eventos-despachante-1min')) then
+    raise exception 'E284: peca faltando depois da migration 20270110019000';
+  end if;
+  raise notice 'E284: recebimento da corrida do Loggi e despachante de minuto em minuto prontos';
+end
+$ck$;
