@@ -1,0 +1,148 @@
+-- Telefone por papel: as visoes decidem pelo papel, e o telefone sai mascarado da view sem
+-- precisar abrir a tabela.
+--
+-- POR QUE ESTA MIGRATION EXISTE
+--   A 20270110010000 ligava `security_invoker = true` nas quatro visoes de operador. Com a opcao ligada a
+--   visao le a tabela base como QUEM CONSULTA, e em producao o `authenticated` nao tem SELECT de tabela em
+--   `drivers`, `lalamove_orders` nem `lalamove_stops`: a visao passa a dar `permission denied for table`
+--   (42501) para todo papel, inclusive administrador, e a tela para inteira.
+--   O remendo (20270110011000) dava SELECT de TABELA nessas tres tabelas, e ai a coluna crua de telefone
+--   ficava legivel direto na tabela pela API: a tela mostrava `***RESTRITO***`, a API entregava o numero inteiro.
+--   As duas foram arquivadas em `docs/arquivo/migrations-nao-aplicadas/` (nunca rodaram em producao).
+--
+-- O QUE FAZ
+--   1. As cinco visoes de leitura ficam `security_invoker = false` (rodam com o dono) e decidem por papel
+--      dentro do proprio `WHERE`, como `alerts_sent_operator_view` da 20270110014000:
+--        drivers_safe_view                 admin, gerente, operador, leitor
+--        orders_operator_view              admin, gerente, operador, leitor
+--        lalamove_stops_operator_view      admin, gerente, operador
+--        notification_messages_operator_view  admin, gerente, operador
+--        orders_safe_view                  sem `WHERE` de proposito: so admin e gerente tem SELECT na tabela
+--      Quem nao tem papel le 0 linha. Telefone inteiro so para administrador e gerente; os demais recebem
+--      `***RESTRITO***` (ou o texto mascarado, quando o campo e texto livre).
+--   2. `lalamove_stops.contact_phone` e `notification_messages.recipient_phone` deixam de ser legiveis direto
+--      na tabela: o SELECT de tabela sai e volta coluna a coluna, menos a do telefone. A escrita (INSERT e
+--      UPDATE) que o papel ja tinha fica como estava, coluna a coluna. A leitura continua pela visao.
+--   3. O que a 20270110012000 traz de certo e preservado: a mascara nova e os cadastros externos so para
+--      gerencia nao mudam aqui.
+--
+-- NENHUM GRANT DE TABELA em `drivers`, `lalamove_orders` ou `lalamove_stops`. A volta nunca devolve SELECT de
+-- tabela: as tabelas ficam como estao hoje que e justamente o que esta migration fecha.
+--
+-- Rodar de novo da o mesmo resultado. Reversao: supabase/rollbacks/20270110017000_visoes_e_telefone_por_papel.sql
+
+-- ---------------------------------------------------------------------------
+-- 0. Guarda: sem estas visoes e sem a mascara, nao da para seguir.
+-- ---------------------------------------------------------------------------
+DO $$
+DECLARE alvo text;
+BEGIN
+  FOREACH alvo IN ARRAY ARRAY[
+    'drivers_safe_view', 'orders_operator_view', 'lalamove_stops_operator_view',
+    'notification_messages_operator_view', 'orders_safe_view'
+  ] LOOP
+    IF to_regclass('public.' || alvo) IS NULL THEN
+      RAISE EXCEPTION 'falta a visao %: aplique antes a migration das visoes', alvo;
+    END IF;
+  END LOOP;
+  IF to_regprocedure('public.mascarar_telefones(text)') IS NULL THEN
+    RAISE EXCEPTION 'falta public.mascarar_telefones(text): aplique antes a migration da mascara';
+  END IF;
+END
+$$;
+
+-- ---------------------------------------------------------------------------
+-- 1. As views decidem pelo papel de quem consulta
+-- ---------------------------------------------------------------------------
+ALTER VIEW public.drivers_safe_view SET (security_invoker = false);
+ALTER VIEW public.orders_operator_view SET (security_invoker = false);
+ALTER VIEW public.lalamove_stops_operator_view SET (security_invoker = false);
+ALTER VIEW public.notification_messages_operator_view SET (security_invoker = false);
+
+COMMENT ON VIEW public.drivers_safe_view IS
+  'Motoristas para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false: a visao decide pelo papel, nao abre a tabela.';
+COMMENT ON VIEW public.orders_operator_view IS
+  'Pedidos para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false.';
+COMMENT ON VIEW public.lalamove_stops_operator_view IS
+  'Paradas do pedido para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false.';
+COMMENT ON VIEW public.notification_messages_operator_view IS
+  'Livro de mensagens para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false.';
+
+-- ---------------------------------------------------------------------------
+-- 2. A leitura continua so pela visao: SELECT de tabela sai, coluna do telefone nao volta
+-- ---------------------------------------------------------------------------
+DO $$
+DECLARE
+  alvo record;
+  cols text;
+  escrita text;
+  tinha_insert boolean;
+  tinha_update boolean;
+BEGIN
+  FOR alvo IN
+    SELECT * FROM (VALUES
+      ('lalamove_stops',        'contact_phone'),
+      ('notification_messages', 'recipient_phone')
+    ) AS t(tabela, telefone)
+  LOOP
+    -- As colunas que o papel ja podia escrever continuam podendo: so o SELECT muda.
+    SELECT string_agg(quote_ident(attname), ', ' ORDER BY attnum) INTO cols
+      FROM pg_attribute
+     WHERE attrelid = ('public.' || alvo.tabela)::regclass AND attnum > 0 AND NOT attisdropped
+       AND attname <> alvo.telefone;
+    IF cols IS NULL THEN
+      RAISE EXCEPTION '%: nenhuma coluna alem de %', alvo.tabela, alvo.telefone;
+    END IF;
+    SELECT string_agg(quote_ident(attname), ', ' ORDER BY attnum) INTO escrita
+      FROM pg_attribute
+     WHERE attrelid = ('public.' || alvo.tabela)::regclass AND attnum > 0 AND NOT attisdropped;
+
+    -- Confere sobre o que o papel tinha ANTES de mexer, senao o REVOKE ja apagou a prova.
+    tinha_insert := has_column_privilege('authenticated', 'public.' || alvo.tabela, alvo.telefone, 'INSERT');
+    tinha_update := has_column_privilege('authenticated', 'public.' || alvo.tabela, alvo.telefone, 'UPDATE');
+
+    EXECUTE format('REVOKE SELECT, INSERT, UPDATE ON public.%I FROM anon, authenticated', alvo.tabela);
+    -- Leitura: tudo menos a coluna do telefone.
+    EXECUTE format('GRANT SELECT (%s) ON public.%I TO authenticated', cols, alvo.tabela);
+    -- Escrita: o pedido grava a parada inteira, entao a mesma escrita de antes continua valendo.
+    EXECUTE format('GRANT INSERT (%s), UPDATE (%s) ON public.%I TO authenticated', escrita, escrita, alvo.tabela);
+
+    IF has_column_privilege('authenticated', 'public.' || alvo.tabela, alvo.telefone, 'SELECT')
+       OR NOT has_column_privilege('authenticated', 'public.' || alvo.tabela, 'id', 'SELECT')
+       OR has_table_privilege('authenticated', 'public.' || alvo.tabela, 'SELECT')
+       OR has_table_privilege('anon', 'public.' || alvo.tabela, 'SELECT')
+       OR has_column_privilege('authenticated', 'public.' || alvo.tabela, alvo.telefone, 'INSERT') <> tinha_insert
+       OR has_column_privilege('authenticated', 'public.' || alvo.tabela, alvo.telefone, 'UPDATE') <> tinha_update THEN
+      RAISE EXCEPTION '%: leitura fora do esperado na coluna %', alvo.tabela, alvo.telefone;
+    END IF;
+  END LOOP;
+END
+$$;
+
+-- ---------------------------------------------------------------------------
+-- 3. Confere o resultado: nenhuma visao aberta a visitante, e nenhuma ignora o RLS por acidente
+-- ---------------------------------------------------------------------------
+DO $$
+DECLARE
+  visao text;
+  opcoes text;
+  espera record;
+BEGIN
+  FOR espera IN
+    SELECT * FROM (VALUES
+      ('drivers_safe_view', true), ('orders_operator_view', true), ('lalamove_stops_operator_view', true),
+      ('notification_messages_operator_view', true), ('orders_safe_view', false)
+    ) AS t(nome, decidir)
+  LOOP
+    SELECT coalesce(array_to_string(reloptions, ','), '') INTO opcoes
+      FROM pg_class WHERE oid = ('public.' || espera.nome)::regclass;
+    IF opcoes LIKE '%security_invoker=true%' THEN
+      RAISE EXCEPTION '%: visao continua ignorando a decisao por papel', espera.nome;
+    END IF;
+    IF NOT has_table_privilege('authenticated', 'public.' || espera.nome, 'SELECT')
+       OR has_table_privilege('anon', 'public.' || espera.nome, 'SELECT') THEN
+      RAISE EXCEPTION '%: permissao de leitura fora do esperado', espera.nome;
+    END IF;
+  END LOOP;
+END
+$$;
