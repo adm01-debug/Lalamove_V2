@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `40c73c44f6` · branch `main` · 2026-12-29 13:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05e7ae6747` · branch `main` · 2026-12-30 02:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -146,7 +146,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 278 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 279 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.mjs`
@@ -298,7 +298,7 @@
 - `supabase/migrations/20260715184538_b9d1dde2-5dfd-41f8-87f9-e4017f5a2acf.sql`
 - `supabase/migrations/20260723122332_c21c9304-eed8-478e-a96e-274111e49528.sql`
 - `supabase/migrations/20260723130425_76481d2c-7b89-4ed7-9e3c-b89a98051ac3.sql`
-- … +128 (lista completa em `context.json`)
+- … +129 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -549,13 +549,13 @@ Middleware matcher (Next.js): nenhum
 | grant | anon, authenticated, service_role | execute | `check_login_lockout_v2`, `record_failed_login_v2`, `check_login_lockout_v2`, `has_role` |
 | grant | authenticated | all | `public`, `public` |
 | grant | authenticated | execute | `is_aal2`, `log_mfa_session`, `get_cron_jobs_health`, `get_contract_v1_sunset_readiness`, `get_contract_v1_sunset_readiness`, `acknowledge_alert`, `mcp_introspect`, `can_run_db_diagnostics`, `get_http_cron_health`, `get_sla_metrics`, `registrar_eventos_navegacao`, `navegacao_visao_geral`, `navegacao_wizard_funil`, `navegacao_tarefas_resumo`, `upsert_runtime_error` … +20 |
-| grant | authenticated | select | `drivers_safe_view`, `orders_safe_view`, `orders_operator_view`, `security_test_logs`, `contract_version_usage`, `contract_version_usage_monthly`, `alert_dedup`, `lalamove_order_replacements`, `lalamove_rate_limits`, `cache_refresh_log`, `job_queue_processing_log`, `job_queue`, `lalamove_quotations`, `lalamove_uapi_write_queue`, `ui_navigation_events` … +10 |
+| grant | authenticated | select | `drivers_safe_view`, `orders_safe_view`, `orders_operator_view`, `security_test_logs`, `contract_version_usage`, `contract_version_usage_monthly`, `alert_dedup`, `lalamove_order_replacements`, `lalamove_rate_limits`, `cache_refresh_log`, `job_queue_processing_log`, `job_queue`, `lalamove_quotations`, `lalamove_uapi_write_queue`, `ui_navigation_events` … +12 |
 | grant | authenticated | select, insert | `lalamove_rate_limits`, `lalamove_priority_fee_history`, `region_cache`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos` |
 | grant | authenticated | select, insert, update | `region_cache` |
 | grant | authenticated | select, insert, update, delete | `report_presets`, `lalamove_stop_proofs`, `contacts`, `mcp_diagnostics_grants`, `webauthn_challenges`, `user_preferences` |
 | grant | authenticated, anon | select | `lalamove_orders` |
 | grant | authenticated, anon, service_role | select | `driver_stats_cache`, `delivery_metrics_cache`, `hourly_metrics_cache`, `cache_status` |
-| grant | authenticated, service_role | execute | `get_driver_stats`, `get_top_drivers`, `get_hourly_stats`, `get_risk_distribution`, `get_user_permissions`, `get_user_roles`, `has_permission`, `is_aal2`, `get_user_permissions`, `get_user_roles`, `has_role`, `has_permission`, `has_role`, `create_audit_log`, `refresh_cache_view` … +73 |
+| grant | authenticated, service_role | execute | `get_driver_stats`, `get_top_drivers`, `get_hourly_stats`, `get_risk_distribution`, `get_user_permissions`, `get_user_roles`, `has_permission`, `is_aal2`, `get_user_permissions`, `get_user_roles`, `has_role`, `has_permission`, `has_role`, `create_audit_log`, `refresh_cache_view` … +74 |
 | grant | authenticated, service_role | select | `driver_stats_cache`, `delivery_hourly_stats_cache`, `risk_level_distribution_cache`, `cache_status`, `pedido_telefones_digitados` |
 | grant | service_role | all | `security_test_logs`, `contract_version_usage`, `contract_version_usage_monthly`, `alert_dedup`, `report_presets`, `region_cache`, `lalamove_stop_proofs`, `lalamove_order_replacements`, `lalamove_rate_limits`, `lalamove_priority_fee_history`, `contacts`, `lalamove_rate_limits`, `mcp_diagnostics_grants`, `cache_refresh_log`, `job_queue_processing_log` … +12 |
 | grant | service_role | execute | `process_job_queue`, `get_cron_jobs_status`, `monitor_queue_health`, `is_country_blocked`, `refresh_all_caches`, `cleanup_expired_tokens`, `cleanup_old_cron_logs`, `cleanup_old_login_attempts`, `run_daily_cleanup`, `run_daily_cleanup_with_logging`, `run_rls_security_audit`, `get_active_uapi_token`, `is_known_device`, `is_country_blocked`, `is_ip_blocked` … +189 |
@@ -568,7 +568,7 @@ Middleware matcher (Next.js): nenhum
 | grant | service_role, authenticated | execute | `normalize_br_phone`, `is_phone_opted_out`, `end_order_tracking`, `messaging_month_cost_cents` |
 | revoke | PUBLIC | all | `is_country_blocked`, `mcp_introspect`, `can_run_db_diagnostics`, `create_audit_log`, `refresh_geo_jobs`, `geo_budget_notify_if_needed`, `normalize_br_phone`, `is_phone_opted_out`, `end_order_tracking`, `notification_messages_scrub_bodies`, `record_messaging_usage`, `messaging_month_cost_cents`, `refresh_geo_jobs`, `lalamove_uapi_sessions`, `get_sla_metrics` … +19 |
 | revoke | PUBLIC | execute | `is_aal2`, `log_mfa_session`, `get_contract_v1_sunset_readiness`, `rollup_contract_version_usage`, `rollup_contract_version_usage`, `clear_login_attempts`, `get_user_permissions`, `get_user_roles`, `has_role`, `has_permission`, `has_role`, `check_login_lockout_v2`, `record_failed_login_v2`, `refresh_cache_view`, `refresh_cache_view` … +1 |
-| revoke | PUBLIC, anon | all | `get_user_permissions`, `get_user_roles`, `has_permission`, `is_aal2`, `get_cron_jobs_health`, `mcp_introspect`, `can_run_db_diagnostics`, `get_http_cron_health`, `aprovar_motorista_da_fila`, `rejeitar_motorista_da_fila`, `classificar_motorista_da_fila`, `marcar_cotacoes_vencidas`, `aprovar_motorista_da_fila`, `rejeitar_motorista_da_fila`, `classificar_motorista_da_fila` … +36 |
+| revoke | PUBLIC, anon | all | `get_user_permissions`, `get_user_roles`, `has_permission`, `is_aal2`, `get_cron_jobs_health`, `mcp_introspect`, `can_run_db_diagnostics`, `get_http_cron_health`, `aprovar_motorista_da_fila`, `rejeitar_motorista_da_fila`, `classificar_motorista_da_fila`, `marcar_cotacoes_vencidas`, `aprovar_motorista_da_fila`, `rejeitar_motorista_da_fila`, `classificar_motorista_da_fila` … +37 |
 | revoke | PUBLIC, anon | execute | `refresh_cache_view`, `listar_operadores_mensagem`, `web_vitals_resumo` |
 | revoke | PUBLIC, anon, authenticated | all | `cleanup_expired_tokens`, `cleanup_old_cron_logs`, `cleanup_old_login_attempts`, `run_daily_cleanup`, `run_daily_cleanup_with_logging`, `run_rls_security_audit`, `get_active_uapi_token`, `is_known_device`, `invalidate_old_tokens`, `sanitize_auth_log_metadata`, `set_token_expiration`, `trigger_bitrix24_sync`, `log_mfa_session`, `is_country_blocked`, `is_ip_blocked` … +58 |
 | revoke | PUBLIC, anon, authenticated | execute | `process_job_queue`, `ensure_tracking_events_partition`, `provision_tracking_partitions`, `prune_tracking_events_partitions`, `cleanup_old_region_cache`, `check_login_lockout`, `record_failed_login`, `has_role`, `has_permission`, `is_aal2`, `get_user_roles`, `is_token_valid`, `use_reset_token`, `notify_lalamove_quota_low`, `notify_webhook_security_event` … +6 |
@@ -578,11 +578,12 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon | all privileges | `public`, `public` |
 | revoke | anon | execute | `get_contract_v1_sunset_readiness`, `rollup_contract_version_usage`, `rollup_contract_version_usage`, `get_cron_jobs_health`, `get_contract_v1_sunset_readiness`, `get_contract_v1_sunset_readiness`, `get_cron_jobs_health`, `get_active_uapi_token`, `get_user_permissions`, `get_user_roles`, `is_aal2`, `is_known_device`, `clear_login_attempts`, `clear_login_attempts`, `has_role` … +2 |
 | revoke | anon | select | `drivers_safe_view`, `orders_safe_view`, `orders_operator_view`, `driver_stats_cache`, `delivery_metrics_cache`, `hourly_metrics_cache`, `cache_status` |
-| revoke | anon, authenticated | all | `lalamove_uapi_statement_item`, `lalamove_uapi_sessions`, `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `devolver_bitrix24_sync_travado`, `pedir_desafio_de_passkey`, `limpar_desafios_de_passkey_vencidos`, `orders_operator_view`, `vw_chaves_sem_dono`, `acesso_auditoria_id_seq`, `evento_publicacao_falha_id_seq`, `tarefa_feriados`, `tarefa_ferias`, `tarefa_motivos_cancelamento` … +2 |
+| revoke | anon, authenticated | all | `lalamove_uapi_statement_item`, `lalamove_uapi_sessions`, `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `devolver_bitrix24_sync_travado`, `pedir_desafio_de_passkey`, `limpar_desafios_de_passkey_vencidos`, `orders_operator_view`, `lalamove_stops_operator_view`, `notification_messages_operator_view`, `vw_chaves_sem_dono`, `acesso_auditoria_id_seq`, `evento_publicacao_falha_id_seq`, `tarefa_feriados` … +4 |
 | revoke | anon, authenticated | execute | `cleanup_old_login_attempts`, `cleanup_expired_tokens`, `cleanup_old_cron_logs`, `run_daily_cleanup`, `run_daily_cleanup_with_logging`, `run_rls_security_audit`, `test_rls_policies`, `provision_tracking_partitions`, `prune_tracking_events_partitions`, `ensure_tracking_events_partition`, `rollup_contract_version_usage`, `increment_contract_usage`, `update_updated_at_column`, `trigger_bitrix24_sync`, `invalidate_old_tokens` … +22 |
 | revoke | anon, public | execute | `claim_alert_notification`, `get_pending_escalations`, `acknowledge_alert`, `claim_alert_notification` |
 | revoke | authenticated | all | `drivers_safe_view`, `orders_safe_view`, `orders_operator_view`, `resolve_alerts_por_titulo`, `enfileirar_sync_de_pedidos_ativos_antigos` |
 | revoke | authenticated | execute | `rollup_contract_version_usage`, `clear_login_attempts`, `clear_login_attempts` |
+| revoke | authenticated | select | `lalamove_stops`, `notification_messages`, `lalamove_orders` |
 | revoke | authenticated | update | `acesso_usuario` |
 | revoke | authenticated | update, delete, truncate, references, trigger | `audit_log` |
 | revoke | authenticated, anon | execute | `clear_login_attempts` |

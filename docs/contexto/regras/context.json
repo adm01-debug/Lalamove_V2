@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "40c73c44f65473ebfde180c19f1c0c3093ae0e39",
+  "sha": "05e7ae6747c6c176d6577f2742bf2dc105ca04fb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-29 13:27 UTC",
-  "files_total": 2425,
-  "code_files": 2103,
-  "code_lines": 292660
+  "generated_at": "2026-12-30 02:06 UTC",
+  "files_total": 2431,
+  "code_files": 2109,
+  "code_lines": 292959
  },
  "version": "1.3.2",
- "facts_hash": "4eb1718532a55452",
+ "facts_hash": "cf59985a3eb3061a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -240,7 +240,7 @@
   "languages": {
    ".ts": 976,
    ".tsx": 531,
-   ".sql": 425,
+   ".sql": 431,
    ".mjs": 161,
    ".js": 8,
    ".py": 8,
@@ -15293,6 +15293,17 @@
      "audit_log"
     ]
    },
+   "mascarar_telefones": {
+    "args": "p_texto text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT regexp_replace( p_texto, '(?<!\\d)(\\+?55[\\s.-]?)?\\(?\\d{2}\\)?[\\s.-]?9?[\\s.-]?\\d{4}[\\s.-]?\\d{4}(?!\\d)', '***RESTRITO***', 'g');",
+    "raises": [],
+    "tables": []
+   },
    "pedido_telefones_digitados_so_acrescenta": {
     "args": "",
     "returns": "trigger",
@@ -19844,6 +19855,14 @@
     "body": "select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.evento_inbox i where i.processado_em is null and (i.motivo = 'sem_tratador' or exists (select 1 from public.evento_inbox_erros x where x.evento_id = i.evento_id and x.resolvido_em is null and x.erro like 'tipo_nao_tratado%')) group by i.tipo, i.origem",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
+   "lalamove_stops_operator_view": {
+    "body": "SELECT s.id, s.order_id, s.stop_index, s.stop_id, s.address, s.latitude, s.longitude, s.contact_name, CASE WHEN s.contact_phone IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.contact_phone ELSE '***RESTRITO***'::text END AS contact_phone, CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.remarks ELSE public.mascarar_telefones(s.remarks) END AS remarks, s.arrived_at, s.completed_at, s.created_at, s.pod_status, s.pod_image_url, s.pod_delivered_at, s.place_id, s.address_componen …",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+   },
+   "notification_messages_operator_view": {
+    "body": "SELECT m.id, m.alert_id, m.order_id, m.driver_id, m.stop_id, m.event, m.role, m.direction, m.channel, m.provider, CASE WHEN m.recipient_phone IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.recipient_phone ELSE '***RESTRITO***'::text END AS recipient_phone, CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.client_message_id END AS client_message_id, CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.provider_message_id END AS …",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+   },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
     "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
@@ -20228,14 +20247,20 @@
    "supabase/migrations/20270110005000_driver_stats_cache_versao_correta.sql",
    "supabase/migrations/20270110006000_remove_mvs_mortas_do_replay.sql",
    "supabase/migrations/20270110008000_permissoes_visoes_de_operador.sql",
+   "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql",
    "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
+   "supabase/migrations/20270110010000_visoes_respeitam_quem_consulta.sql",
+   "supabase/migrations/20270110011000_visoes_alcancam_as_tabelas_base.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
    "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql",
+   "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
    "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql",
+   "supabase/rollbacks/20270110010000_visoes_respeitam_quem_consulta.sql",
+   "supabase/rollbacks/20270110011000_visoes_alcancam_as_tabelas_base.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/02_scenarios.sql",
@@ -26138,6 +26163,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lalamove_stops_operator_view",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_messages_operator_view",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "lalamove_stops_operator_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "notification_messages_operator_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "pedido_telefones_digitados",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated, service_role",
@@ -27686,6 +27759,30 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "lalamove_stops",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270110011000_visoes_alcancam_as_tabelas_base.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "notification_messages",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270110011000_visoes_alcancam_as_tabelas_base.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "lalamove_orders",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270110011000_visoes_alcancam_as_tabelas_base.sql"
    },
    {
     "kind": "grant",
@@ -34032,8 +34129,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 375,
-   "lines": 29325,
+   "files": 378,
+   "lines": 29570,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34141,8 +34238,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 2,
-   "lines": 12,
+   "files": 5,
+   "lines": 66,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34150,7 +34247,10 @@
    "imports_modules": [],
    "file_list": [
     "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql",
-    "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql"
+    "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
+    "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql",
+    "supabase/rollbacks/20270110010000_visoes_respeitam_quem_consulta.sql",
+    "supabase/rollbacks/20270110011000_visoes_alcancam_as_tabelas_base.sql"
    ]
   },
   {
@@ -81938,6 +82038,17 @@
      "audit_log"
     ]
    },
+   "mascarar_telefones": {
+    "args": "p_texto text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT regexp_replace( p_texto, '(?<!\\d)(\\+?55[\\s.-]?)?\\(?\\d{2}\\)?[\\s.-]?9?[\\s.-]?\\d{4}[\\s.-]?\\d{4}(?!\\d)', '***RESTRITO***', 'g');",
+    "raises": [],
+    "tables": []
+   },
    "pedido_telefones_digitados_so_acrescenta": {
     "args": "",
     "returns": "trigger",
@@ -84066,6 +84177,14 @@
    "evento_inbox_sem_tratador": {
     "body": "select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.evento_inbox i where i.processado_em is null and (i.motivo = 'sem_tratador' or exists (select 1 from public.evento_inbox_erros x where x.evento_id = i.evento_id and x.resolvido_em is null and x.erro like 'tipo_nao_tratado%')) group by i.tipo, i.origem",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   "lalamove_stops_operator_view": {
+    "body": "SELECT s.id, s.order_id, s.stop_index, s.stop_id, s.address, s.latitude, s.longitude, s.contact_name, CASE WHEN s.contact_phone IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.contact_phone ELSE '***RESTRITO***'::text END AS contact_phone, CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.remarks ELSE public.mascarar_telefones(s.remarks) END AS remarks, s.arrived_at, s.completed_at, s.created_at, s.pod_status, s.pod_image_url, s.pod_delivered_at, s.place_id, s.address_componen …",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+   },
+   "notification_messages_operator_view": {
+    "body": "SELECT m.id, m.alert_id, m.order_id, m.driver_id, m.stop_id, m.event, m.role, m.direction, m.channel, m.provider, CASE WHEN m.recipient_phone IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.recipient_phone ELSE '***RESTRITO***'::text END AS recipient_phone, CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.client_message_id END AS client_message_id, CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.provider_message_id END AS …",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
    },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
@@ -87682,6 +87801,7 @@
    "supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql",
    "supabase/migrations/20270110002000_grant_execute_helpers_para_authenticated.sql",
    "supabase/migrations/20270110005000_driver_stats_cache_versao_correta.sql",
+   "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql",
    "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
@@ -93668,6 +93788,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lalamove_stops_operator_view",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_messages_operator_view",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "lalamove_stops_operator_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "notification_messages_operator_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "pedido_telefones_digitados",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated, service_role",
@@ -95216,6 +95384,30 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "lalamove_stops",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270110011000_visoes_alcancam_as_tabelas_base.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "notification_messages",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270110011000_visoes_alcancam_as_tabelas_base.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "lalamove_orders",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270110011000_visoes_alcancam_as_tabelas_base.sql"
    },
    {
     "kind": "grant",
@@ -139784,10 +139976,23 @@
    "path": "supabase/migrations/20270110008000_permissoes_visoes_de_operador.sql",
    "lines": 34
   },
+  "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql": {
+   "path": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql",
+   "lines": 111,
+   "uses_service_role": true
+  },
   "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql": {
    "path": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
    "lines": 103,
    "uses_service_role": true
+  },
+  "supabase/migrations/20270110010000_visoes_respeitam_quem_consulta.sql": {
+   "path": "supabase/migrations/20270110010000_visoes_respeitam_quem_consulta.sql",
+   "lines": 65
+  },
+  "supabase/migrations/20270110011000_visoes_alcancam_as_tabelas_base.sql": {
+   "path": "supabase/migrations/20270110011000_visoes_alcancam_as_tabelas_base.sql",
+   "lines": 69
   },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
@@ -139834,9 +140039,21 @@
    "path": "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql",
    "lines": 5
   },
+  "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql": {
+   "path": "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
+   "lines": 11
+  },
   "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql": {
    "path": "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql",
    "lines": 7
+  },
+  "supabase/rollbacks/20270110010000_visoes_respeitam_quem_consulta.sql": {
+   "path": "supabase/rollbacks/20270110010000_visoes_respeitam_quem_consulta.sql",
+   "lines": 21
+  },
+  "supabase/rollbacks/20270110011000_visoes_alcancam_as_tabelas_base.sql": {
+   "path": "supabase/rollbacks/20270110011000_visoes_alcancam_as_tabelas_base.sql",
+   "lines": 22
   },
   "supabase/tests/00_stubs.sql": {
    "path": "supabase/tests/00_stubs.sql",
@@ -139989,12 +140206,39 @@
   }
  },
  "git": {
-  "sha": "40c73c44f65473ebfde180c19f1c0c3093ae0e39",
+  "sha": "05e7ae6747c6c176d6577f2742bf2dc105ca04fb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
    {
-    "sha": "40c73c4",
+    "sha": "05e7ae674",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): as quatro visoes de operador respeitam o RLS (#1859)",
+    "files": [
+     "scripts/ci/migration-data-futura-baseline.json",
+     "supabase/migrations-ledger.txt",
+     "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql",
+     "supabase/migrations/20270110010000_visoes_respeitam_quem_consulta.sql",
+     "supabase/migrations/20270110011000_visoes_alcancam_as_tabelas_base.sql",
+     "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
+     "supabase/rollbacks/20270110010000_visoes_respeitam_quem_consulta.sql",
+     "supabase/rollbacks/20270110011000_visoes_alcancam_as_tabelas_base.sql"
+    ]
+   },
+   {
+    "sha": "7f30b4d2f",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "infra(backup): criptografa o backup em repouso com prova de leitura antes de apagar o original (#1840)",
+    "files": [
+     ".github/workflows/backup-diario.yml",
+     ".github/workflows/restore-drill.yml",
+     "docs/BACKUP_E_RESTORE.md"
+    ]
+   },
+   {
+    "sha": "40c73c44f",
     "date": "2026-12-29",
     "author": "adm01-debug",
     "subject": "fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)",
@@ -140023,7 +140267,7 @@
     ]
    },
    {
-    "sha": "623d550",
+    "sha": "623d5505b",
     "date": "2026-12-29",
     "author": "github-actions[bot]",
     "subject": "chore: atualiza o grafo do Graphify [auto] (#1865)",
@@ -140033,7 +140277,7 @@
     ]
    },
    {
-    "sha": "f6e1b6d",
+    "sha": "f6e1b6d5d",
     "date": "2026-12-28",
     "author": "github-actions[bot]",
     "subject": "chore(inventario): estado real do repo e do banco [auto] (#1854)",
@@ -140043,7 +140287,7 @@
     ]
    },
    {
-    "sha": "b039022",
+    "sha": "b0390220f",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)",
@@ -140052,7 +140296,7 @@
     ]
    },
    {
-    "sha": "c70ad56",
+    "sha": "c70ad5668",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)",
@@ -140063,7 +140307,7 @@
     ]
    },
    {
-    "sha": "e99970f",
+    "sha": "e99970fe4",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)",
@@ -140091,7 +140335,7 @@
     ]
    },
    {
-    "sha": "efefe13",
+    "sha": "efefe1324",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)",
@@ -140101,7 +140345,7 @@
     ]
    },
    {
-    "sha": "e40f95c",
+    "sha": "e40f95c30",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "chore(lint): passa a lintar as edge functions no eslint e no ratchet (#1839)",
@@ -140111,7 +140355,7 @@
     ]
    },
    {
-    "sha": "3454713",
+    "sha": "34547131b",
     "date": "2026-12-28",
     "author": "github-actions[bot]",
     "subject": "chore: atualiza o grafo do Graphify [auto] (#1852)",
@@ -140121,7 +140365,7 @@
     ]
    },
    {
-    "sha": "cf00207",
+    "sha": "cf0020754",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)",
@@ -140130,7 +140374,7 @@
     ]
    },
    {
-    "sha": "97e298f",
+    "sha": "97e298fb0",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(ci): baseline do perimetro registra a trava de banco aprovada pelo dono (#1844)",
@@ -140139,7 +140383,7 @@
     ]
    },
    {
-    "sha": "1519b1c",
+    "sha": "1519b1ccf",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "feat(db): telefone digitado no pedido fica guardado para sempre (#1843)",
@@ -140154,7 +140398,7 @@
     ]
    },
    {
-    "sha": "1a796e1",
+    "sha": "1a796e134",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)",
@@ -140163,7 +140407,7 @@
     ]
    },
    {
-    "sha": "2664c1a",
+    "sha": "2664c1a73",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci(deploy-edges): confere as edges afetadas e volta ao SHA verde em falha (#1837)",
@@ -140180,7 +140424,7 @@
     ]
    },
    {
-    "sha": "d94a213",
+    "sha": "d94a21334",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci(db): replay das migrations do zero em Postgres descartavel (#1838)",
@@ -140209,7 +140453,7 @@
     ]
    },
    {
-    "sha": "cfad6b3",
+    "sha": "cfad6b371",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(ci): o job \"E2E por papel\" roda so o RBAC (#1834)",
@@ -140218,7 +140462,7 @@
     ]
    },
    {
-    "sha": "a104e67",
+    "sha": "a104e6731",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(ci): guarda local de segredos aceita nome longo que ja esta na main (#1831)",
@@ -140228,7 +140472,7 @@
     ]
    },
    {
-    "sha": "4b90049",
+    "sha": "4b90049ca",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(tests): timeout real e DOM limpo nos 9 testes herdados (#1825)",
@@ -140239,7 +140483,7 @@
     ]
    },
    {
-    "sha": "8ae39f9",
+    "sha": "8ae39f945",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(db): permissoes das visoes de operador (#1828)",
@@ -140250,7 +140494,7 @@
     ]
    },
    {
-    "sha": "50f3d5b",
+    "sha": "50f3d5b9e",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci: aviso de falha guarda na fila só o último de cada workflow (#1827)",
@@ -140259,7 +140503,7 @@
     ]
    },
    {
-    "sha": "e0fd95e",
+    "sha": "e0fd95e30",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(ci): destrava duas guardas estaticas quebradas na main (#1826)",
@@ -140269,7 +140513,7 @@
     ]
    },
    {
-    "sha": "cbfd833",
+    "sha": "cbfd8332a",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)",
@@ -140279,7 +140523,7 @@
     ]
    },
    {
-    "sha": "9cd86df",
+    "sha": "9cd86df03",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "security(rls): exige aal2 na escrita de role_permissions e testa o RBAC (#1798)",
@@ -140293,7 +140537,7 @@
     ]
    },
    {
-    "sha": "dab7eee",
+    "sha": "dab7eeeed",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "security(llm-wh): repassa webhook sem service_role e sem IP do chamador (#1795)",
@@ -140304,7 +140548,7 @@
     ]
    },
    {
-    "sha": "4fac1cb",
+    "sha": "4fac1cb60",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "feat(health): endereco publico de disponibilidade para monitor externo (#1805)",
@@ -140318,7 +140562,7 @@
     ]
    },
    {
-    "sha": "c338a40",
+    "sha": "c338a4014",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(migrations): ledger registra as 5 migrations ja aplicadas em producao (#1820)",
@@ -140327,7 +140571,7 @@
     ]
    },
    {
-    "sha": "cf4f36f",
+    "sha": "cf4f36f77",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "perf(relatorios): agrega métricas de entrega e mapa de calor no banco (#1801)",
@@ -140349,7 +140593,7 @@
     ]
    },
    {
-    "sha": "9a335b7",
+    "sha": "9a335b7b3",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(banco): restringe system_logs em banco recriado pelas migrations (#1799)",
@@ -140358,41 +140602,28 @@
      "docs/LOGGING_AND_HEALTH.md",
      "supabase/migrations/20261226161602_fecha_rls_system_logs.sql"
     ]
-   },
-   {
-    "sha": "9cad8a6",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "chore(ci): guarda de RLS para migrations novas (#1802)",
-    "files": [
-     "scripts/ci/check-migrations-rls.mjs",
-     "scripts/ci/check-migrations-rls.unit.mjs",
-     "scripts/ci/migrations-rls-baseline.json"
-    ]
-   },
-   {
-    "sha": "bf02a0d",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(login-guard): exige sessão para limpar tentativas e freia o registro anônimo (#1794)",
-    "files": [
-     "docs/agentes/banco.md",
-     "supabase/functions/login-guard/index.test.ts",
-     "supabase/functions/login-guard/index.ts",
-     "supabase/functions/login-guard/request.test.ts",
-     "supabase/functions/login-guard/request.ts",
-     "supabase/functions/password-reset-request/rules.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "scripts/ci/migration-data-futura-baseline.json",
+    4
+   ],
    [
     "supabase/tests/run.sh",
     4
    ],
    [
-    "scripts/ci/migration-data-futura-baseline.json",
+    "supabase/migrations-ledger.txt",
     3
+   ],
+   [
+    ".github/workflows/backup-diario.yml",
+    2
+   ],
+   [
+    ".github/workflows/restore-drill.yml",
+    2
    ],
    [
     ".github/workflows/avisa-falha.yml",
@@ -140431,10 +140662,6 @@
     2
    ],
    [
-    "supabase/migrations-ledger.txt",
-    2
-   ],
-   [
     "docs/LGPD_SISTEMA.md",
     2
    ],
@@ -140443,27 +140670,19 @@
     2
    ],
    [
-    "docs/agentes/banco.md",
-    2
-   ],
-   [
     "supabase/tests/README.md",
     2
    ],
    [
-    ".github/actionlint.yaml",
+    "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql",
     1
    ],
    [
-    ".github/workflows/apply-migrations.yml",
+    "supabase/migrations/20270110010000_visoes_respeitam_quem_consulta.sql",
     1
    ],
    [
-    ".github/workflows/backup-diario.yml",
-    1
-   ],
-   [
-    ".github/workflows/ci.yml",
+    "supabase/migrations/20270110011000_visoes_alcancam_as_tabelas_base.sql",
     1
    ]
   ]

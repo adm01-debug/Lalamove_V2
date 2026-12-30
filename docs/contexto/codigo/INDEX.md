@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `40c73c44f65473ebfde180c19f1c0c3093ae0e39` (2026-12-29T10:06:36-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `05e7ae6747c6c176d6577f2742bf2dc105ca04fb` (2026-12-30T01:36:29+00:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1508), SQL (425), Markdown (193), JavaScript (170), JSON (60), YAML (20), Shell (11), Python (8)
+- linguagens: TypeScript (1508), SQL (431), Markdown (193), JavaScript (170), JSON (60), YAML (20), Shell (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,7 +35,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2457 |
+| arquivos_total | 2463 |
 | arquivos_codigo | 1676 |
 | linhas_codigo | 244431 |
 | rotas | 56 |
@@ -47,7 +47,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | hooks | 158 |
 | edge_functions | 37 |
 | tabelas | 107 |
-| migrations | 375 |
+| migrations | 378 |
 | cron_jobs | 39 |
 | testes | 701 |
 | workflows | 13 |
@@ -330,21 +330,21 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - não gerado neste run (o gerador segue sem ele). npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (121)
-- inventario/estado/rotas.json (27)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (119)
+- inventario/estado/rotas.json (25)
+- supabase/migrations-ledger.txt (23)
 - package-lock.json (22)
-- supabase/migrations-ledger.txt (22)
 - package.json (20)
 - supabase/functions/lalamove-api/index.ts (15)
 - docs/ci/MATRIZ_EDGE_TABELA.md (12)
-- src/components/layout/Sidebar.tsx (12)
 - supabase/functions/send-notification/index.ts (12)
 - .github/workflows/ci.yml (11)
 - src/components/layout/Header.tsx (11)
+- src/components/layout/Sidebar.tsx (11)
 - docs/agentes/mapa-repo.md (10)
 - performance-budget.json (10)
 - supabase/functions/lalamove-webhook/index.ts (10)
-- src/components/layout/AppLayout.tsx (9)
+- src/components/layout/MobileSidebar.tsx (9)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -401,7 +401,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `docs/ARCHITECTURE.md` — 🏗️ Arquitetura - Lalamove Guardian (957 linhas)
 - `docs/AUDITORIA_PRS_FECHADAS_2026-11.md` — Auditoria das PRs fechadas sem merge — 2026-11-21 (byte a byte) (67 linhas)
 - `docs/AUDITORIA_TECNICA_2026-09.md` — 🔬 Auditoria Técnica — Lalamove V2 (223 linhas)
-- `docs/BACKUP_E_RESTORE.md` — Backup e restore do banco (83 linhas)
+- `docs/BACKUP_E_RESTORE.md` — Backup e restore do banco (88 linhas)
 - `docs/CACHE_SYSTEM.md` — 📊 Sistema de Cache - Materialized Views (52 linhas)
 - `docs/CONTRIBUTING.md` — 🤝 Contributing - Lalamove V2 (113 linhas)
 - `docs/CRON_JOBS.md` — ⏱️ Cron Jobs & Rotinas de Manutenção (192 linhas)
@@ -440,21 +440,21 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
-- 2026-12-29 `40c73c4` fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)
-- 2026-12-29 `623d550` chore: atualiza o grafo do Graphify [auto] (#1865)
-- 2026-12-28 `f6e1b6d` chore(inventario): estado real do repo e do banco [auto] (#1854)
-- 2026-12-28 `b039022` fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)
-- 2026-12-28 `c70ad56` chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)
-- 2026-12-28 `e99970f` fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)
-- 2026-12-28 `efefe13` fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)
-- 2026-12-28 `e40f95c` chore(lint): passa a lintar as edge functions no eslint e no ratchet (#1839)
-- 2026-12-28 `3454713` chore: atualiza o grafo do Graphify [auto] (#1852)
-- 2026-12-27 `cf00207` chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)
-- 2026-12-27 `97e298f` fix(ci): baseline do perimetro registra a trava de banco aprovada pelo dono (#1844)
-- 2026-12-27 `1519b1c` feat(db): telefone digitado no pedido fica guardado para sempre (#1843)
-- 2026-12-27 `1a796e1` test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)
-- 2026-12-27 `2664c1a` ci(deploy-edges): confere as edges afetadas e volta ao SHA verde em falha (#1837)
-- 2026-12-27 `d94a213` ci(db): replay das migrations do zero em Postgres descartavel (#1838)
+- 2026-12-30 `05e7ae67` fix(seguranca): as quatro visoes de operador respeitam o RLS (#1859)
+- 2026-12-29 `7f30b4d2` infra(backup): criptografa o backup em repouso com prova de leitura antes de apagar o original (#1840)
+- 2026-12-29 `40c73c44` fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)
+- 2026-12-29 `623d5505` chore: atualiza o grafo do Graphify [auto] (#1865)
+- 2026-12-28 `f6e1b6d5` chore(inventario): estado real do repo e do banco [auto] (#1854)
+- 2026-12-28 `b0390220` fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)
+- 2026-12-28 `c70ad566` chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)
+- 2026-12-28 `e99970fe` fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)
+- 2026-12-28 `efefe132` fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)
+- 2026-12-28 `e40f95c3` chore(lint): passa a lintar as edge functions no eslint e no ratchet (#1839)
+- 2026-12-28 `34547131` chore: atualiza o grafo do Graphify [auto] (#1852)
+- 2026-12-27 `cf002075` chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)
+- 2026-12-27 `97e298fb` fix(ci): baseline do perimetro registra a trava de banco aprovada pelo dono (#1844)
+- 2026-12-27 `1519b1cc` feat(db): telefone digitado no pedido fica guardado para sempre (#1843)
+- 2026-12-27 `1a796e13` test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

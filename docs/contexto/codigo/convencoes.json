@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(seguranca): as quatro visoes de operador respeitam o RLS (#1859)",
+   "infra(backup): criptografa o backup em repouso com prova de leitura antes de apagar o original (#1840)",
    "fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)",
    "chore: atualiza o grafo do Graphify [auto] (#1865)",
-   "chore(inventario): estado real do repo e do banco [auto] (#1854)",
-   "fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)",
-   "chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)"
+   "chore(inventario): estado real do repo e do banco [auto] (#1854)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

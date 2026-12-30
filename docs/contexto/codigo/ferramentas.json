@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (1508)",
-   "SQL (425)",
+   "SQL (431)",
    "Markdown (193)",
    "JavaScript (170)",
    "JSON (60)",
@@ -183,6 +183,7 @@
    ],
    "npm_scripts": [],
    "secrets": [
+    "BACKUP_ENCRYPTION_KEY",
     "SUPABASE_DB_URL"
    ],
    "actions": [
@@ -566,6 +567,7 @@
    ],
    "npm_scripts": [],
    "secrets": [
+    "BACKUP_ENCRYPTION_KEY",
     "GITHUB_TOKEN"
    ],
    "actions": [
@@ -642,7 +644,7 @@
   {
    "arquivo": "docs/BACKUP_E_RESTORE.md",
    "titulo": "Backup e restore do banco",
-   "linhas": 83
+   "linhas": 88
   },
   {
    "arquivo": "docs/CACHE_SYSTEM.md",
@@ -957,6 +959,7 @@
    "VITE_GOOGLE_MAPS_MAP_ID"
   ],
   "secrets_em_workflows": [
+   "BACKUP_ENCRYPTION_KEY",
    "E2E_ADMIN_EMAIL",
    "E2E_ADMIN_PASSWORD",
    "E2E_MANAGER_EMAIL",

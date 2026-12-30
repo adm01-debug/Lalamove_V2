@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 375,
+ "migrations": 378,
  "seeds": [],
  "avisos": [
-  "26 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "28 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -138,6 +138,8 @@
   "evento_rota_saude",
   "geo_usage_month",
   "job_queue_stats",
+  "lalamove_stops_operator_view",
+  "notification_messages_operator_view",
   "orders_operator_view",
   "orders_safe_view",
   "vw_cadastros_externos",
@@ -262,6 +264,7 @@
   "mark_job_completed",
   "mark_job_failed",
   "mark_job_processing",
+  "mascarar_telefones",
   "mcp_introspect",
   "messaging_month_cost_cents",
   "monitor_queue_health",
