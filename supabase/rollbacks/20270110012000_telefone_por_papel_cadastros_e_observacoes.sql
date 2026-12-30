@@ -18,7 +18,10 @@ BEGIN
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', 'Cadastros externos: administrador e gerente leem', alvo.tabela);
     EXECUTE format('CREATE POLICY %I ON public.%I FOR SELECT TO authenticated USING (true)', 'Cadastros externos: administrador e gerente leem', alvo.tabela);
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.regra, alvo.tabela);
-    EXECUTE format('CREATE POLICY %I ON public.%I FOR SELECT TO authenticated USING (true)', alvo.regra, alvo.tabela);
+    -- Se a regra da equipe ja esta de volta (segunda passada), nao recria: a antiga com o mesmo nome a substitui.
+    IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND tablename = alvo.tabela AND policyname = alvo.regra) THEN
+      EXECUTE format('CREATE POLICY %I ON public.%I FOR SELECT TO authenticated USING (true)', alvo.regra, alvo.tabela);
+    END IF;
     EXECUTE format('REVOKE ALL ON public.%I FROM anon, authenticated', alvo.tabela);
     EXECUTE format('GRANT SELECT ON public.%I TO authenticated', alvo.tabela);
   END LOOP;
