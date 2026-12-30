@@ -16,9 +16,15 @@ GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, serv
 -- `mascarar_telefones_json` nasce na 014000: a volta a tira. O bloco falha em vez de deixar o corpo da
 -- migration no ar, que seria o mesmo que nao desfazer.
 DO $do$
+DECLARE
+  v_dono text;
 BEGIN
   IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NOT NULL THEN
+    SELECT pg_get_userbyid(p.proowner) INTO v_dono
+      FROM pg_proc p WHERE p.oid = to_regprocedure('public.mascarar_telefones_json(jsonb)');
+    EXECUTE format('SET LOCAL ROLE %I', v_dono);
     EXECUTE 'DROP FUNCTION public.mascarar_telefones_json(jsonb)';
+    EXECUTE 'RESET ROLE';
   END IF;
   IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NOT NULL THEN
     RAISE EXCEPTION 'a volta da 014000 nao conseguiu tirar mascarar_telefones_json';
