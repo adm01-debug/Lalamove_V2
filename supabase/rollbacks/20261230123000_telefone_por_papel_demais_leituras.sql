@@ -1,4 +1,4 @@
--- Volta da 20270110014000. Fica fora de supabase/migrations para nunca ser aplicada em fila.
+-- Volta da 20261230123000. Fica fora de supabase/migrations para nunca ser aplicada em fila.
 -- So para emergencia, com decisao do dono: devolve a leitura e a mascara como a 20270110012000 deixou.
 -- A 014000 nao recria `mascarar_telefones`: ela so ajusta a permissao, e o corpo em producao nao muda.
 -- Conferido lendo o prosrc no banco de producao: o regex e o de UMA linha,

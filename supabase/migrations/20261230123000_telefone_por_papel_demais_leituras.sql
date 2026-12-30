@@ -8,7 +8,7 @@
 --   * A mascara reconhece mais formas de escrever o numero, e numero guardado como numero dentro de um json.
 --
 -- Nenhum registro muda nem e apagado. Rodar de novo da o mesmo resultado. Depende da 20270110012000.
--- Reversao: \i supabase/rollbacks/20270110014000_telefone_por_papel_demais_leituras.sql
+-- Reversao: \i supabase/rollbacks/20261230123000_telefone_por_papel_demais_leituras.sql
 
 -- ---------------------------------------------------------------------------
 -- 1. Mascara. Mesma expressao de `supabase/functions/lalamove-api/telefoneRestrito.ts`.

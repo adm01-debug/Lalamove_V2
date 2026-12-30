@@ -1,11 +1,11 @@
--- Fecha os quatro furos do laudo do conferente na 20270110014000 (alerts_sent_operator_view):
+-- Fecha os quatro furos do laudo do conferente na 20261230123000 (alerts_sent_operator_view):
 --   (1) error_message e metadata iam crus para o operador, com o numero inteiro dentro do texto e do json;
 --   (2) a visao era decorativa: o operator ja lia a tabela alerts_sent inteira pela policy da 20261203;
 --   (3) mascarar_telefones deixava passar celular sem DDD (98765-4321, 987654321, 9 8765-4321);
 --   (4) mascarar_telefones_json nao mascarava numero guardado como numero ({"tel": 11987654321}).
 --
 -- O QUE NAO FAZ: nao apaga aviso nenhum, nao mexe em quem envia e nao abre tabela para o visitante.
--- Rodar de novo da o mesmo resultado. Reversao: supabase/rollbacks/20270110018000_alerta_enviado_sem_telefone_cru.sql
+-- Rodar de novo da o mesmo resultado. Reversao: supabase/rollbacks/20261230124000_alerta_enviado_sem_telefone_cru.sql
 
 -- ---------------------------------------------------------------------------
 -- 1. A mascara de texto passa a cobrir a forma sem DDD

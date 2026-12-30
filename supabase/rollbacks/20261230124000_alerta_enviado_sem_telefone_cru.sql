@@ -1,6 +1,6 @@
--- Desfaz 20270110018000.
+-- Desfaz 20261230124000.
 --
--- O que volta: a visao alerts_sent_operator_view da 20270110014000 (mascara so o destinatario) e o SELECT
+-- O que volta: a visao alerts_sent_operator_view da 20261230123000 (mascara so o destinatario) e o SELECT
 -- da tabela alerts_sent para quem consulta.
 --
 -- O que NAO volta: a mascara nova. `mascarar_telefones` e `mascarar_telefones_json` ficam como estao, porque
