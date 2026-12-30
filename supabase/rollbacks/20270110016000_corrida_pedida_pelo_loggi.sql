@@ -18,4 +18,9 @@ DROP FUNCTION IF EXISTS public.corrida_solicitada_receber(uuid, jsonb, jsonb);
 DROP FUNCTION IF EXISTS public.corrida_solicitada_pendencias(jsonb);
 DROP FUNCTION IF EXISTS public.corrida_automatica_definir(boolean, numeric);
 DROP VIEW IF EXISTS public.corridas_solicitadas_lista;
+
+-- As tabelas ficam, de proposito: a linha da tabela nao e apagada em lugar nenhum. Sem a permissao, porem, elas
+-- ficam inertes como antes da subida — foi o conferente que apontou, na volta de 29/12.
+REVOKE ALL ON public.corridas_solicitadas, public.corrida_automatica, public.corrida_automatica_historico
+  FROM anon, authenticated;
 -- O tipo novo da fila continua aceito: tirar recusaria a linha que ja existe.
