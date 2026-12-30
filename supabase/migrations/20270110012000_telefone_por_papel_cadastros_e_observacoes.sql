@@ -87,7 +87,10 @@ END
 $$;
 
 -- Numero em texto livre. Alem do numero com DDD, o celular e o fixo escritos sem DDD.
-CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text)
+-- `CREATE FUNCTION`, e nao `CREATE OR REPLACE`: em producao `mascarar_telefones_json` pertence a
+-- `supabase_admin` (criada pela 014000 em outra migracao) e o `REPLACE` falha com "must be owner of
+-- function". A copia da producao tambem tem as duas: se ja existirem, a migracao nao mexe nelas.
+CREATE FUNCTION public.mascarar_telefones(p_texto text)
 RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
   SELECT regexp_replace(
            p_texto,
@@ -98,7 +101,7 @@ REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
 
 -- O mesmo dentro de um json: campo com nome de telefone sai inteiro; os outros textos passam pela funcao de cima.
-CREATE OR REPLACE FUNCTION public.mascarar_telefones_json(p_valor jsonb)
+CREATE FUNCTION public.mascarar_telefones_json(p_valor jsonb)
 RETURNS jsonb LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
 BEGIN
   RETURN CASE jsonb_typeof(p_valor)
