@@ -19,11 +19,16 @@
 REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
 
--- `mascarar_telefones_json` nasce aqui: nao existe em producao nem na main, entao `CREATE` e o certo.
+-- `mascarar_telefones_json` nasce aqui: nao existe em producao nem na main. O `CREATE` fica dentro de um
+-- `DO` que so cria quando ela nao existe, porque a mesma migration e aplicada duas vezes no ensaio
+-- (aplicar e repetir) e o `CREATE FUNCTION` puro falhava na segunda com "already exists".
 -- `CREATE OR REPLACE` nao serve: em producao `mascarar_telefones` pertence a `postgres` e a JSON herda o
 -- dono de quem a cria; o `conferir-entrega` recusou o `REPLACE` com "must be owner of function".
-CREATE FUNCTION public.mascarar_telefones_json(p_valor jsonb)
-RETURNS jsonb LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
+DO $cria$
+BEGIN
+  IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NULL THEN
+    EXECUTE $fn$CREATE FUNCTION public.mascarar_telefones_json(p_valor jsonb)
+RETURNS jsonb LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $corpo$
 BEGIN
   RETURN CASE jsonb_typeof(p_valor)
     WHEN 'object' THEN (
@@ -41,7 +46,10 @@ BEGIN
     ELSE p_valor
   END;
 END;
-$$;
+$corpo$$fn$;
+  END IF;
+END
+$cria$;
 REVOKE ALL ON FUNCTION public.mascarar_telefones_json(jsonb) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones_json(jsonb) TO authenticated, service_role;
 
