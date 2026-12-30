@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (1509)",
-   "SQL (431)",
-   "Markdown (193)",
+   "SQL (434)",
+   "Markdown (194)",
    "JavaScript (170)",
    "JSON (60)",
    "YAML (20)",
@@ -861,6 +861,10 @@
   {
    "pasta": "docs/integracoes",
    "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/arquivo",
+   "arquivos_md": 1
   },
   {
    "pasta": "docs/resgate-bd-docker",

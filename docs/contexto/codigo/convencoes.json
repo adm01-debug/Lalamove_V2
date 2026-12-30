@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(db): telefone sai da tabela e cada visao decide pelo papel (#1875)",
    "fix(tipos): os tipos do front voltam a bater com o banco (#1883)",
    "fix(seguranca): valida IP antes do INET, e itens.csv fala a realidade (24 itens ja entregues) (#1863)",
    "infra(ci): apply-migrations recusa aplicar em producao fora da main (#1874)",
-   "chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#1878)",
-   "feat(db): visões de paradas e de mensagens para as telas (#1842)"
+   "chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#1878)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
