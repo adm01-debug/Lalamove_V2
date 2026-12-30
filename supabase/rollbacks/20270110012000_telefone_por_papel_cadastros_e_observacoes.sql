@@ -16,6 +16,10 @@ BEGIN
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', 'Cadastros externos: administrador e gerente leem', alvo.tabela);
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.regra, alvo.tabela);
     EXECUTE format('CREATE POLICY %I ON public.%I FOR SELECT TO authenticated USING (true)', alvo.regra, alvo.tabela);
+    -- So leitura. O `GRANT ALL` que estava aqui devolvia INSERT/UPDATE/DELETE/TRUNCATE nos cadastros
+    -- externos para qualquer usuario logado: escrita que a producao nunca deveria ter (quem grava e so a
+    -- sincronizacao, com chave de servico). A volta desfaz a regra de leitura, nao o furo de escrita.
+    EXECUTE format('REVOKE ALL ON public.%I FROM anon, authenticated', alvo.tabela);
     EXECUTE format('GRANT SELECT ON public.%I TO authenticated', alvo.tabela);
   END LOOP;
 END
