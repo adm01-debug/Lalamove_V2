@@ -18,10 +18,12 @@ ALTER POLICY "Authorized roles can view webhook events" ON public.webhook_events
   USING (public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role)
       OR public.has_role((SELECT auth.uid()), 'viewer'::public.app_role));
 ALTER POLICY order_geo_events_read ON public.order_geo_events TO public USING ((SELECT auth.role()) = 'authenticated'::text);
+
+-- A visao chama a funcao; sai antes do DROP da funcao, senao o desfazer para no meio.
+DROP VIEW IF EXISTS public.alerts_sent_operator_view;
 -- O REVOKE da tabela tira junto a permissao por coluna que a subida deu.
 REVOKE SELECT ON public.order_geo_events, public.lalamove_order_replacements FROM authenticated;
 GRANT SELECT ON public.order_geo_events, public.lalamove_order_replacements TO authenticated;
-DROP VIEW IF EXISTS public.alerts_sent_operator_view;
 
 -- O corpo da `mascarar_telefones(text)` nao muda na ida: a 014000 so mexe na permissao. A volta grava o
 -- corpo real de producao (regex de UMA linha, do 009000) e devolve a permissao que a main tinha.
