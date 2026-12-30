@@ -50,7 +50,7 @@ SELECT count(*) AS erros FROM public.lalamove_orders WHERE (customer_phone::text
 -- Uma conexao por leitura: e o unico jeito de a leitura acontecer de fato como o papel
 -- (ver nota do bloco 1). O uid entra por `-v uid=...`, e `\gset` traz o valor de volta.
 \set ON_ERROR_STOP on
-\set ECHO queries on
+\set ECHO all on
 \set QUIET on
 
 \connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated"
@@ -94,18 +94,18 @@ SELECT (customer_phone::text) AS v FROM public.lalamove_orders WHERE lalamove_id
 -- O que cada conexao leu volta aqui para ser conferido.
 -- Dentro de `DO` o `:'x'` nao e interpolado, por isso as conferencias sao SQL comum:
 -- `\gset` recebe a contagem de leituras que nao bateram, e `\if` reclama.
-\set QUIET on
+\set QUIET off
 SELECT
-  (:admin_v      IS DISTINCT FROM '+5541900000001')::int
-+ (:gerente_v    IS DISTINCT FROM '+5541900000008')::int
-+ (:gerente2_v   IS DISTINCT FROM '+5541900000008')::int
-+ (:operador_v   IS DISTINCT FROM '***RESTRITO***')::int
-+ (:leitor_v     IS DISTINCT FROM '***RESTRITO***')::int
-+ (:mot_oper_v   IS DISTINCT FROM '***RESTRITO***')::int
-+ (:mot_admin_v  IS DISTINCT FROM '+5541900000007')::int
-+ (:sempapel_v   IS DISTINCT FROM '<nulo>')::int
-+ (:status_oper_v IS DISTINCT FROM 'PENDING')::int
-+ (:servico_v    IS DISTINCT FROM '+5541900000001')::int
+  (coalesce(:'admin_v', '')      IS DISTINCT FROM '+5541900000001')::int
++ (coalesce(:'gerente_v', '')    IS DISTINCT FROM '+5541900000008')::int
++ (coalesce(:'gerente2_v', '')   IS DISTINCT FROM '+5541900000008')::int
++ (coalesce(:'operador_v', '')   IS DISTINCT FROM '***RESTRITO***')::int
++ (coalesce(:'leitor_v', '')     IS DISTINCT FROM '***RESTRITO***')::int
++ (coalesce(:'mot_oper_v', '')   IS DISTINCT FROM '***RESTRITO***')::int
++ (coalesce(:'mot_admin_v', '')  IS DISTINCT FROM '+5541900000007')::int
++ (coalesce(:'sempapel_v', '')   IS DISTINCT FROM '<nulo>')::int
++ (coalesce(:'status_oper_v', '') IS DISTINCT FROM 'PENDING')::int
++ (coalesce(:'servico_v', '')    IS DISTINCT FROM '+5541900000001')::int
   AS erros \gset
 \set QUIET off
 \echo '796: erros=' :erros
