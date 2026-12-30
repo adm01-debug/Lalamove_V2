@@ -186,7 +186,12 @@ BEGIN
     EXECUTE format('GRANT SELECT (%s) ON public.%I TO authenticated', cols, alvo.tabela);
 
     SELECT relacl::text INTO diag FROM pg_class WHERE relname = alvo.tabela;
-    RAISE NOTICE 'DIAG apos grant: %', diag;
+    RAISE NOTICE 'DIAG apos grant: % / cols=%', diag, cols;
+    SELECT string_agg(attname, ',') INTO diag FROM unnest(alvo.proibidas) c
+      JOIN pg_attribute a ON a.attrelid = format('public.%I', alvo.tabela)::regclass
+       AND a.attname = c
+     WHERE has_column_privilege('authenticated', format('public.%I', alvo.tabela), c, 'SELECT');
+    RAISE NOTICE 'DIAG legiveis: %', coalesce(diag, 'nenhuma');
     IF EXISTS (
       SELECT 1 FROM unnest(alvo.proibidas) c
        WHERE has_column_privilege('authenticated', format('public.%I', alvo.tabela), c, 'SELECT')

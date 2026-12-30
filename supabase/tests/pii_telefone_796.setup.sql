@@ -13,6 +13,10 @@ CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS
 DO $$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 DO $$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 DO $$ BEGIN CREATE ROLE service_role NOLOGIN BYPASSRLS; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+-- Aqui `authenticated` precisa ser papel de LOGIN: cada leitura do teste e uma
+-- conexao propria (ver pii_telefone_796.test.sql), em banco descartavel.
+ALTER ROLE authenticated LOGIN PASSWORD 'x';
+ALTER ROLE service_role LOGIN PASSWORD 'x';
 CREATE TYPE public.app_role AS ENUM ('admin', 'manager', 'operator', 'viewer', 'user');
 CREATE TABLE public.user_roles (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
