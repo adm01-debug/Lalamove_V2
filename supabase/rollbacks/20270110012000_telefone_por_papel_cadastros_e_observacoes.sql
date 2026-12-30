@@ -13,25 +13,13 @@ BEGIN
     ('ext_cargos',          'Cargos externos: leitura autenticada'),
     ('ext_departamentos',   'Departamentos externos: leitura autenticada')
   ) AS t(tabela, regra) LOOP
+    -- A regra que a main tinha volta antes da da equipe: ela e que libera a leitura das colunas de drivers,
+    -- e a migration a apagou. Sem ela, a consulta que a main ja fazia perde a coluna.
     EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.regra, alvo.tabela);
-    -- A regra que a main ja tinha volta como estava: leitura pela equipe, nao pelo anonimo, e sem
-    -- escrita para usuario logado (quem grava e a sincronizacao, com chave de servico).
+    EXECUTE format('CREATE POLICY %I ON public.%I FOR SELECT TO authenticated USING (true)', 'Cadastros externos: administrador e gerente leem', alvo.tabela);
     EXECUTE format('CREATE POLICY %I ON public.%I FOR SELECT TO authenticated USING (true)', alvo.regra, alvo.tabela);
     EXECUTE format('REVOKE ALL ON public.%I FROM anon, authenticated', alvo.tabela);
     EXECUTE format('GRANT SELECT ON public.%I TO authenticated', alvo.tabela);
-  END LOOP;
-  -- A regra antiga que estava antes desta migration volta: ela e que libera a leitura das colunas de
-  -- drivers, e a migration a tinha apagado.
-  FOR alvo IN SELECT * FROM (VALUES
-    ('ext_empresas',        'Cadastros externos: administrador e gerente leem'),
-    ('ext_contatos',        'Contatos externos: administrador e gerente leem'),
-    ('ext_fornecedores',    'Fornecedores externos: administrador e gerente leem'),
-    ('ext_transportadoras', 'Transportadoras externas: administrador e gerente leem'),
-    ('ext_colaboradores',   'Colaboradores externos: administrador e gerente leem'),
-    ('ext_cargos',          'Cargos externos: administrador e gerente leem'),
-    ('ext_departamentos',   'Departamentos externos: administrador e gerente leem')
-  ) AS t(tabela, regra) LOOP
-    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.regra, alvo.tabela);
   END LOOP;
 END
 $$;
