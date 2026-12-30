@@ -40,6 +40,19 @@ $$;
 REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
 
+-- `mascarar_telefones_json` nasce na 012000 (nao existe em producao): a volta a tira, e falha em vez de
+-- deixar o corpo da migration no ar, que seria o mesmo que nao desfazer.
+DO $do$
+BEGIN
+  IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NOT NULL THEN
+    EXECUTE 'DROP FUNCTION public.mascarar_telefones_json(jsonb)';
+  END IF;
+  IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NOT NULL THEN
+    RAISE EXCEPTION 'a volta da 012000 nao conseguiu tirar mascarar_telefones_json';
+  END IF;
+END
+$do$;
+
 CREATE OR REPLACE VIEW public.drivers_safe_view WITH (security_invoker = false) AS
  SELECT id,
     name,

@@ -87,16 +87,10 @@ END
 $$;
 
 -- Numero em texto livre. Alem do numero com DDD, o celular e o fixo escritos sem DDD.
--- `CREATE FUNCTION`, e nao `CREATE OR REPLACE`: em producao `mascarar_telefones_json` pertence a
--- `supabase_admin` (criada pela 014000 em outra migracao) e o `REPLACE` falha com "must be owner of
--- function". A copia da producao tambem tem as duas: se ja existirem, a migracao nao mexe nelas.
-CREATE FUNCTION public.mascarar_telefones(p_texto text)
-RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
-  SELECT regexp_replace(
-           p_texto,
-           '(?<!\d)(?:(?:\+?55[\s.-]?)?\(?\d{2}\)?[\s.-]?9?[\s.-]?\d{4}[\s.-]?\d{4}|9\d{4}[\s.-]?\d{4}|[2-5]\d{3}-\d{4})(?!\d)',
-           '***RESTRITO***', 'g');
-$$;
+-- `mascarar_telefones(text)` ja existe em producao (a 009000 a criou): recriar dava "already exists with
+-- same argument types" e o conferente manda nao mexer no corpo dela. A 012000 so ajusta a permissao.
+-- `mascarar_telefones_json(jsonb)` nasce aqui: por isso `CREATE FUNCTION`, que exige so o schema, e nao o
+-- `CREATE OR REPLACE`, que exige ser o dono da funcao.
 REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
 
