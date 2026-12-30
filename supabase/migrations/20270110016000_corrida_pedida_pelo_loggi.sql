@@ -13,16 +13,19 @@
 -- O QUE NAO FAZ: nao chama corrida, nao gasta e nao envia aviso. Quem chama e a `lalamove-api`, e so com a chave ligada
 -- ou com o clique de uma pessoa.
 --
--- Contrato: `corrida.solicitada` v1 e `corrida.status` v1 do kit promo-tarefas. Depende da 20270110012000 (mascara).
--- A mascara de telefone e a do texto livre, que ja existe em producao. `mascarar_telefones_json` nasce na
--- 20270110014000; quando ela ainda nao esta no banco, a visao usa a de texto sobre o json, e a 014000 troca a
--- visao pela versao dela. Sem a guarda abaixo, porque `CREATE VIEW` resolve o nome puro na hora em que roda.
+-- Contrato: `corrida.solicitada` v1 e `corrida.status` v1 do kit promo-tarefas. Depende da mascara de telefone.
+-- A mascara de telefone e a do texto livre. `mascarar_telefones_json` nasce na 20270110014000; quando ela ainda nao
+-- esta no banco, a visao usa a de texto sobre o json, e a 014000 troca a visao pela versao dela. Sem a guarda abaixo,
+-- porque `CREATE VIEW` resolve o nome puro na hora em que roda.
 -- Rodar de novo da o mesmo resultado. Reversao: supabase/rollbacks/20270110016000_corrida_pedida_pelo_loggi.sql
 
+-- As duas entregas da mascara nascem nesta mesma janela: a 20270110012000 e a 20270110017000. Aqui o que se
+-- confere e o resultado, nao qual arquivo trouxe: sem a mascara, esta migration para em vez de criar uma visao que
+-- nao compila.
 DO $$
 BEGIN
   IF to_regprocedure('public.mascarar_telefones(text)') IS NULL THEN
-    RAISE EXCEPTION 'Aplique antes a 20270110012000 (mascara de telefone).';
+    RAISE EXCEPTION 'Aplique antes a migration que cria public.mascarar_telefones(text).';
   END IF;
 END $$;
 
