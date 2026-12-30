@@ -46,8 +46,16 @@ BEGIN
     RAISE EXCEPTION 'orders_operator_view continua em security_invoker = true';
   END IF;
 
+  -- No banco que nasceu do zero, 20260828000003:81 da GRANT ALL ON ALL TABLES em
+  -- todas as tabelas e quem fecha lalamove_orders e migration de PR irma. Em vez
+  -- de abortar o replay, revoga aqui o SELECT que tiver sobrado: a regra (tabela
+  -- sem SELECT para authenticated) e o que importa, nao quem fecha primeiro.
   IF has_table_privilege('authenticated', 'public.lalamove_orders', 'SELECT') THEN
-    RAISE EXCEPTION 'lalamove_orders ganhou SELECT de tabela para authenticated';
+    REVOKE SELECT ON public.lalamove_orders FROM authenticated;
+    RAISE WARNING 'lalamove_orders tinha SELECT para authenticated; revogado';
+  END IF;
+  IF has_table_privilege('authenticated', 'public.lalamove_orders', 'SELECT') THEN
+    RAISE EXCEPTION 'lalamove_orders continua com SELECT de tabela para authenticated';
   END IF;
 END
 $$;
