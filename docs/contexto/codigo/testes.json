@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 701,
+ "total": 702,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
   "edge (deno)": 187,
   "guard (node --test)": 58,
-  "unit (vitest)": 390
+  "unit (vitest)": 391
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 300
+   "arquivos": 301
   },
   {
    "padrao": "supabase/functions/<edge>",
@@ -3633,6 +3633,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/lib/__tests__/rateLimitIpInet.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 41,
+   "testa": [
+    "src/lib/ipValidation.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/__tests__/realtimeTopic.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 12,
@@ -6651,7 +6660,7 @@
   "src/lib/html.ts": 2,
   "src/lib/icones-lucide.tsx": 7,
   "src/lib/indicadorDeRisco.ts": 1,
-  "src/lib/ipValidation.ts": 1,
+  "src/lib/ipValidation.ts": 2,
   "src/lib/lalamove-config.ts": 1,
   "src/lib/lalamoveCatalog.ts": 5,
   "src/lib/lalamoveGuards.ts": 1,

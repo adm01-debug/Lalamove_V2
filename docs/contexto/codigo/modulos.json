@@ -3572,7 +3572,7 @@
    "modulo": "pages",
    "arquivos": 54,
    "testes": 5,
-   "linhas": 17883,
+   "linhas": 17909,
    "itens_menu": [
     "Alertas",
     "Aprovações",
@@ -5316,7 +5316,7 @@
    "modulo": "pages/ratelimit",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 179,
+   "linhas": 191,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],

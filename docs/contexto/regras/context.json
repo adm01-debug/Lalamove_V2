@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9daadbc741aa556547d577e705785f5099e24182",
+  "sha": "f12774808cfec2b7d1ead677f9c231703963f476",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-30 14:10 UTC",
-  "files_total": 2431,
-  "code_files": 2109,
-  "code_lines": 292960
+  "generated_at": "2026-12-30 19:22 UTC",
+  "files_total": 2432,
+  "code_files": 2110,
+  "code_lines": 293039
  },
  "version": "1.3.2",
- "facts_hash": "b20c8e8cacfba570",
+ "facts_hash": "e7b9c97de3819fef",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -238,7 +238,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 976,
+   ".ts": 977,
    ".tsx": 531,
    ".sql": 431,
    ".mjs": 161,
@@ -29285,7 +29285,7 @@
     "rpc_transitive": [
      "get_user_permissions"
     ],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "",
@@ -33385,8 +33385,8 @@
   },
   {
    "module": "src/lib",
-   "files": 142,
-   "lines": 11230,
+   "files": 143,
+   "lines": 11271,
    "tables": [
     "active_tracking"
    ],
@@ -33554,7 +33554,7 @@
   {
    "module": "src/pages",
    "files": 189,
-   "lines": 33816,
+   "lines": 33854,
    "tables": [],
    "exports": [
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
@@ -66567,6 +66567,26 @@
    {
     "file": "src/lib/__tests__/rascunhoPedido.test.ts",
     "name": "nao grava quando o storage esta bloqueado"
+   },
+   {
+    "file": "src/lib/__tests__/rateLimitIpInet.test.ts",
+    "name": "rate limit: endereco antes do insert em coluna INET"
+   },
+   {
+    "file": "src/lib/__tests__/rateLimitIpInet.test.ts",
+    "name": "aceita %s"
+   },
+   {
+    "file": "src/lib/__tests__/rateLimitIpInet.test.ts",
+    "name": "recusa %s e devolve mensagem para a tela"
+   },
+   {
+    "file": "src/lib/__tests__/rateLimitIpInet.test.ts",
+    "name": "normaliza o que vai para o banco (sem espacos nas pontas)"
+   },
+   {
+    "file": "src/lib/__tests__/rateLimitIpInet.test.ts",
+    "name": "cidr_range exige barra e prefixo valido"
    },
    {
     "file": "src/lib/__tests__/realtimeTopic.test.ts",
@@ -120929,6 +120949,22 @@
     "nao grava quando o storage esta bloqueado"
    ]
   },
+  "src/lib/__tests__/rateLimitIpInet.test.ts": {
+   "path": "src/lib/__tests__/rateLimitIpInet.test.ts",
+   "lines": 41,
+   "is_test": true,
+   "rule_comments": [
+    "Postgres (conferido em producao). A tela de rate limit aceitava qualquer"
+   ],
+   "doc": "`blocked_ips.ip_address` e `ip_whitelist.ip_address` sao coluna INET no Postgres (conferido em producao). A tela de rate limit aceitava qualquer texto nao vazio e mandava direto para o insert; \"abc\" voltava como erro de cast do banco. Estes casos travam o formato antes da chamada.",
+   "tests": [
+    "rate limit: endereco antes do insert em coluna INET",
+    "aceita %s",
+    "recusa %s e devolve mensagem para a tela",
+    "normaliza o que vai para o banco (sem espacos nas pontas)",
+    "cidr_range exige barra e prefixo valido"
+   ]
+  },
   "src/lib/__tests__/realtimeTopic.test.ts": {
    "path": "src/lib/__tests__/realtimeTopic.test.ts",
    "lines": 12,
@@ -121912,7 +121948,7 @@
   },
   "src/pages/RateLimitDashboardPage.tsx": {
    "path": "src/pages/RateLimitDashboardPage.tsx",
-   "lines": 489,
+   "lines": 515,
    "exports": [
     "function RateLimitDashboardPage"
    ]
@@ -123826,7 +123862,7 @@
   },
   "src/pages/ratelimit/RateLimitDialogs.tsx": {
    "path": "src/pages/ratelimit/RateLimitDialogs.tsx",
-   "lines": 179,
+   "lines": 191,
    "exports": [
     "function BlockIPDialog",
     "function WhitelistDialog"
@@ -140184,12 +140220,44 @@
   }
  },
  "git": {
-  "sha": "9daadbc741aa556547d577e705785f5099e24182",
+  "sha": "f12774808cfec2b7d1ead677f9c231703963f476",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
    {
-    "sha": "9daadbc7",
+    "sha": "f12774808",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): valida IP antes do INET, e itens.csv fala a realidade (24 itens ja entregues) (#1863)",
+    "files": [
+     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+     "inventario/estado/rotas.json",
+     "performance-budget.json",
+     "src/lib/__tests__/rateLimitIpInet.test.ts",
+     "src/pages/RateLimitDashboardPage.tsx",
+     "src/pages/ratelimit/RateLimitDialogs.tsx"
+    ]
+   },
+   {
+    "sha": "0dff10e5a",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "infra(ci): apply-migrations recusa aplicar em producao fora da main (#1874)",
+    "files": [
+     ".github/workflows/apply-migrations.yml"
+    ]
+   },
+   {
+    "sha": "027d01305",
+    "date": "2026-12-30",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#1878)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
+   {
+    "sha": "9daadbc74",
     "date": "2026-12-30",
     "author": "adm01-debug",
     "subject": "feat(db): visões de paradas e de mensagens para as telas (#1842)",
@@ -140198,7 +140266,7 @@
     ]
    },
    {
-    "sha": "05e7ae67",
+    "sha": "05e7ae674",
     "date": "2026-12-29",
     "author": "adm01-debug",
     "subject": "fix(seguranca): as quatro visoes de operador respeitam o RLS (#1859)",
@@ -140214,7 +140282,7 @@
     ]
    },
    {
-    "sha": "7f30b4d2",
+    "sha": "7f30b4d2f",
     "date": "2026-12-29",
     "author": "adm01-debug",
     "subject": "infra(backup): criptografa o backup em repouso com prova de leitura antes de apagar o original (#1840)",
@@ -140225,7 +140293,7 @@
     ]
    },
    {
-    "sha": "40c73c44",
+    "sha": "40c73c44f",
     "date": "2026-12-29",
     "author": "adm01-debug",
     "subject": "fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)",
@@ -140254,7 +140322,7 @@
     ]
    },
    {
-    "sha": "623d5505",
+    "sha": "623d5505b",
     "date": "2026-12-29",
     "author": "github-actions[bot]",
     "subject": "chore: atualiza o grafo do Graphify [auto] (#1865)",
@@ -140264,7 +140332,7 @@
     ]
    },
    {
-    "sha": "f6e1b6d5",
+    "sha": "f6e1b6d5d",
     "date": "2026-12-28",
     "author": "github-actions[bot]",
     "subject": "chore(inventario): estado real do repo e do banco [auto] (#1854)",
@@ -140274,7 +140342,7 @@
     ]
    },
    {
-    "sha": "b0390220",
+    "sha": "b0390220f",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)",
@@ -140283,7 +140351,7 @@
     ]
    },
    {
-    "sha": "c70ad566",
+    "sha": "c70ad5668",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)",
@@ -140294,7 +140362,7 @@
     ]
    },
    {
-    "sha": "e99970fe",
+    "sha": "e99970fe4",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)",
@@ -140322,7 +140390,7 @@
     ]
    },
    {
-    "sha": "efefe132",
+    "sha": "efefe1324",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)",
@@ -140332,7 +140400,7 @@
     ]
    },
    {
-    "sha": "e40f95c3",
+    "sha": "e40f95c30",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "chore(lint): passa a lintar as edge functions no eslint e no ratchet (#1839)",
@@ -140342,7 +140410,7 @@
     ]
    },
    {
-    "sha": "34547131",
+    "sha": "34547131b",
     "date": "2026-12-28",
     "author": "github-actions[bot]",
     "subject": "chore: atualiza o grafo do Graphify [auto] (#1852)",
@@ -140352,7 +140420,7 @@
     ]
    },
    {
-    "sha": "cf002075",
+    "sha": "cf0020754",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)",
@@ -140361,7 +140429,7 @@
     ]
    },
    {
-    "sha": "97e298fb",
+    "sha": "97e298fb0",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(ci): baseline do perimetro registra a trava de banco aprovada pelo dono (#1844)",
@@ -140370,7 +140438,7 @@
     ]
    },
    {
-    "sha": "1519b1cc",
+    "sha": "1519b1ccf",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "feat(db): telefone digitado no pedido fica guardado para sempre (#1843)",
@@ -140385,7 +140453,7 @@
     ]
    },
    {
-    "sha": "1a796e13",
+    "sha": "1a796e134",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)",
@@ -140394,7 +140462,7 @@
     ]
    },
    {
-    "sha": "2664c1a7",
+    "sha": "2664c1a73",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci(deploy-edges): confere as edges afetadas e volta ao SHA verde em falha (#1837)",
@@ -140411,7 +140479,7 @@
     ]
    },
    {
-    "sha": "d94a2133",
+    "sha": "d94a21334",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci(db): replay das migrations do zero em Postgres descartavel (#1838)",
@@ -140440,7 +140508,7 @@
     ]
    },
    {
-    "sha": "cfad6b37",
+    "sha": "cfad6b371",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(ci): o job \"E2E por papel\" roda so o RBAC (#1834)",
@@ -140449,7 +140517,7 @@
     ]
    },
    {
-    "sha": "a104e673",
+    "sha": "a104e6731",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(ci): guarda local de segredos aceita nome longo que ja esta na main (#1831)",
@@ -140459,7 +140527,7 @@
     ]
    },
    {
-    "sha": "4b90049c",
+    "sha": "4b90049ca",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(tests): timeout real e DOM limpo nos 9 testes herdados (#1825)",
@@ -140470,7 +140538,7 @@
     ]
    },
    {
-    "sha": "8ae39f94",
+    "sha": "8ae39f945",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(db): permissoes das visoes de operador (#1828)",
@@ -140481,7 +140549,7 @@
     ]
    },
    {
-    "sha": "50f3d5b9",
+    "sha": "50f3d5b9e",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci: aviso de falha guarda na fila só o último de cada workflow (#1827)",
@@ -140490,7 +140558,7 @@
     ]
    },
    {
-    "sha": "e0fd95e3",
+    "sha": "e0fd95e30",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(ci): destrava duas guardas estaticas quebradas na main (#1826)",
@@ -140500,7 +140568,7 @@
     ]
    },
    {
-    "sha": "cbfd8332",
+    "sha": "cbfd8332a",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)",
@@ -140510,7 +140578,7 @@
     ]
    },
    {
-    "sha": "9cd86df0",
+    "sha": "9cd86df03",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "security(rls): exige aal2 na escrita de role_permissions e testa o RBAC (#1798)",
@@ -140524,7 +140592,7 @@
     ]
    },
    {
-    "sha": "dab7eeee",
+    "sha": "dab7eeeed",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "security(llm-wh): repassa webhook sem service_role e sem IP do chamador (#1795)",
@@ -140532,51 +140600,6 @@
      "supabase/functions/llm-wh/forward.test.ts",
      "supabase/functions/llm-wh/forward.ts",
      "supabase/functions/llm-wh/index.ts"
-    ]
-   },
-   {
-    "sha": "4fac1cb6",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(health): endereco publico de disponibilidade para monitor externo (#1805)",
-    "files": [
-     "docs/ci/MATRIZ_EDGE_TABELA.md",
-     "scripts/ci/check-edge-contracts.mjs",
-     "supabase/config.toml",
-     "supabase/functions/health/index.ts",
-     "supabase/functions/health/probe.test.ts",
-     "supabase/functions/health/probe.ts"
-    ]
-   },
-   {
-    "sha": "c338a401",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "chore(migrations): ledger registra as 5 migrations ja aplicadas em producao (#1820)",
-    "files": [
-     "supabase/migrations-ledger.txt"
-    ]
-   },
-   {
-    "sha": "cf4f36f7",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "perf(relatorios): agrega métricas de entrega e mapa de calor no banco (#1801)",
-    "files": [
-     "e2e/helpers/fluxo.ts",
-     "inventario/estado/rotas.json",
-     "src/hooks/__tests__/agregadosDeEntrega.paridade.test.ts",
-     "src/hooks/__tests__/useDeliveryMetrics.test.ts",
-     "src/hooks/useDeliveryHeatmapData.ts",
-     "src/hooks/useDeliveryMetrics.ts",
-     "src/integrations/supabase/types/functions.tables.ts",
-     "src/lib/rpcAusente.ts",
-     "supabase/migrations/20261226161604_agregados_de_entrega_no_banco.sql",
-     "supabase/tests/README.md",
-     "supabase/tests/agregados_de_entrega.setup.sql",
-     "supabase/tests/agregados_de_entrega.test.sql",
-     "supabase/tests/fixtures/agregados_de_entrega.json",
-     "supabase/tests/run.sh"
     ]
    }
   ],
@@ -140587,14 +140610,22 @@
    ],
    [
     "supabase/tests/run.sh",
-    4
-   ],
-   [
-    "supabase/migrations-ledger.txt",
     3
    ],
    [
+    "inventario/estado/rotas.json",
+    2
+   ],
+   [
+    ".github/workflows/apply-migrations.yml",
+    2
+   ],
+   [
     "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
+    2
+   ],
+   [
+    "supabase/migrations-ledger.txt",
     2
    ],
    [
@@ -140634,31 +140665,23 @@
     2
    ],
    [
-    "inventario/estado/rotas.json",
-    2
-   ],
-   [
-    "e2e/helpers/fluxo.ts",
-    2
-   ],
-   [
     "docs/ci/README.md",
     2
    ],
    [
-    "supabase/tests/README.md",
-    2
-   ],
-   [
-    "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql",
+    "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
     1
    ],
    [
-    "supabase/migrations/20270110010000_visoes_respeitam_quem_consulta.sql",
+    "performance-budget.json",
     1
    ],
    [
-    "supabase/migrations/20270110011000_visoes_alcancam_as_tabelas_base.sql",
+    "src/lib/__tests__/rateLimitIpInet.test.ts",
+    1
+   ],
+   [
+    "src/pages/RateLimitDashboardPage.tsx",
     1
    ]
   ]

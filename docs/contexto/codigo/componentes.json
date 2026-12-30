@@ -5438,7 +5438,7 @@
     "WhitelistDialog"
    ],
    "export_default": null,
-   "linhas": 179,
+   "linhas": 191,
    "dominio": "pages/ratelimit",
    "hooks_locais": [],
    "tabelas": [],
@@ -5452,7 +5452,7 @@
     "RateLimitDashboardPage"
    ],
    "export_default": "RateLimitDashboardPage",
-   "linhas": 489,
+   "linhas": 515,
    "dominio": "pages",
    "hooks_locais": [
     "useFuseSearchWithMatches",

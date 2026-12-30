@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `9daadbc741aa556547d577e705785f5099e24182` (2026-12-30T03:23:14+00:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `f12774808cfec2b7d1ead677f9c231703963f476` (2026-12-30T15:34:01-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1508), SQL (431), Markdown (193), JavaScript (170), JSON (60), YAML (20), Shell (11), Python (8)
+- linguagens: TypeScript (1509), SQL (431), Markdown (193), JavaScript (170), JSON (60), YAML (20), Shell (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2463 |
-| arquivos_codigo | 1676 |
-| linhas_codigo | 244431 |
+| arquivos_total | 2464 |
+| arquivos_codigo | 1677 |
+| linhas_codigo | 244510 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 107 |
 | migrations | 378 |
 | cron_jobs | 39 |
-| testes | 701 |
+| testes | 702 |
 | workflows | 13 |
 | scripts | 151 |
 | docs_md | 193 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (213), src/pages (127), src/hooks (6)
 - hooks: src/hooks (125), src/components (27), src/pages (4)
 - servicos_logica: src/lib (76), src/integrations (23), src/services (11)
-- testes: co-localizado (__tests__) (300), supabase/functions/<edge> (190), co-localizado (*.test) (78)
+- testes: co-localizado (__tests__) (301), supabase/functions/<edge> (190), co-localizado (*.test) (78)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (50), scripts/legacy (21), scripts/db-audit (20)
@@ -330,19 +330,19 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - não gerado neste run (o gerador segue sem ele). npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (118)
-- inventario/estado/rotas.json (25)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (116)
+- inventario/estado/rotas.json (26)
+- package-lock.json (23)
 - supabase/migrations-ledger.txt (23)
-- package-lock.json (22)
 - package.json (20)
 - supabase/functions/lalamove-api/index.ts (14)
 - docs/ci/MATRIZ_EDGE_TABELA.md (12)
 - .github/workflows/ci.yml (11)
+- performance-budget.json (11)
 - src/components/layout/Header.tsx (11)
 - src/components/layout/Sidebar.tsx (11)
 - supabase/functions/send-notification/index.ts (11)
 - docs/agentes/mapa-repo.md (10)
-- performance-budget.json (10)
 - src/components/layout/MobileSidebar.tsx (9)
 - src/components/ui/smart-breadcrumbs.tsx (9)
 
@@ -440,6 +440,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-30 `f12774808` fix(seguranca): valida IP antes do INET, e itens.csv fala a realidade (24 itens ja entregues) (#1863)
+- 2026-12-30 `0dff10e5a` infra(ci): apply-migrations recusa aplicar em producao fora da main (#1874)
+- 2026-12-30 `027d01305` chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#1878)
 - 2026-12-30 `9daadbc74` feat(db): visões de paradas e de mensagens para as telas (#1842)
 - 2026-12-30 `05e7ae674` fix(seguranca): as quatro visoes de operador respeitam o RLS (#1859)
 - 2026-12-29 `7f30b4d2f` infra(backup): criptografa o backup em repouso com prova de leitura antes de apagar o original (#1840)
@@ -452,9 +455,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-28 `efefe1324` fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)
 - 2026-12-28 `e40f95c30` chore(lint): passa a lintar as edge functions no eslint e no ratchet (#1839)
 - 2026-12-28 `34547131b` chore: atualiza o grafo do Graphify [auto] (#1852)
-- 2026-12-27 `cf0020754` chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)
-- 2026-12-27 `97e298fb0` fix(ci): baseline do perimetro registra a trava de banco aprovada pelo dono (#1844)
-- 2026-12-27 `1519b1ccf` feat(db): telefone digitado no pedido fica guardado para sempre (#1843)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

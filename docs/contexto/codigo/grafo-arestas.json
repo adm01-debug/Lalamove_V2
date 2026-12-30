@@ -3275,6 +3275,7 @@
    "src/hooks/useRateLimiting.ts",
    "src/hooks/useSearchParamsState.ts",
    "src/lib/icones-lucide.tsx",
+   "src/lib/ipValidation.ts",
    "src/pages/ratelimit/RateLimitDialogs.tsx"
   ],
   "src/pages/ReportsPage.tsx": [

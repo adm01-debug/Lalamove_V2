@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "9daadbc741aa556547d577e705785f5099e24182",
+  "commit": "f12774808cfec2b7d1ead677f9c231703963f476",
   "branch": "main",
-  "data_commit": "2026-12-30T03:23:14+00:00",
+  "data_commit": "2026-12-30T15:34:01-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "f12774808",
+    "data": "2026-12-30",
+    "assunto": "fix(seguranca): valida IP antes do INET, e itens.csv fala a realidade (24 itens ja entregues) (#1863)"
+   },
+   {
+    "sha": "0dff10e5a",
+    "data": "2026-12-30",
+    "assunto": "infra(ci): apply-migrations recusa aplicar em producao fora da main (#1874)"
+   },
+   {
+    "sha": "027d01305",
+    "data": "2026-12-30",
+    "assunto": "chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#1878)"
+   },
    {
     "sha": "9daadbc74",
     "data": "2026-12-30",
@@ -116,24 +131,9 @@
     "sha": "8ae39f945",
     "data": "2026-12-27",
     "assunto": "chore(db): permissoes das visoes de operador (#1828)"
-   },
-   {
-    "sha": "50f3d5b9e",
-    "data": "2026-12-27",
-    "assunto": "ci: aviso de falha guarda na fila só o último de cada workflow (#1827)"
-   },
-   {
-    "sha": "e0fd95e30",
-    "data": "2026-12-27",
-    "assunto": "chore(ci): destrava duas guardas estaticas quebradas na main (#1826)"
-   },
-   {
-    "sha": "cbfd8332a",
-    "data": "2026-12-27",
-    "assunto": "fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)"
    }
   ],
-  "arquivos_mudados_7d": 501,
+  "arquivos_mudados_7d": 500,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -144,12 +144,12 @@
     "mudancas": 186
    },
    {
-    "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 136
-   },
-   {
     "pasta": "src/components/orders",
     "mudancas": 135
+   },
+   {
+    "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
+    "mudancas": 134
    },
    {
     "pasta": "src/components/layout",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 60
+    "mudancas": 56
    },
    {
     "pasta": "src/components/dashboard",
@@ -173,11 +173,11 @@
    },
    {
     "pasta": "supabase/functions/lalamove-webhook",
-    "mudancas": 54
+    "mudancas": 52
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,19 +199,19 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 118
+    "mudancas": 116
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 25
+    "mudancas": 26
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 23
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
     "mudancas": 23
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 22
    },
    {
     "arquivo": "package.json",
@@ -227,6 +227,10 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "performance-budget.json",
     "mudancas": 11
    },
    {
@@ -246,19 +250,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "performance-budget.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/components/layout/MobileSidebar.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
     "mudancas": 9
    },
    {
@@ -290,22 +286,26 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/job-worker/index.ts",
+    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
     "mudancas": 8
    },
    {
     "arquivo": "supabase/tests/run.sh",
     "mudancas": 8
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 271
+    "commits": 270
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 18
+    "commits": 19
    },
    {
     "autor": "github-actions[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2463,
-  "arquivos_codigo": 1676,
-  "linhas_codigo": 244431,
+  "arquivos_total": 2464,
+  "arquivos_codigo": 1677,
+  "linhas_codigo": 244510,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -328,7 +328,7 @@
   "tabelas": 107,
   "migrations": 378,
   "cron_jobs": 39,
-  "testes": 701,
+  "testes": 702,
   "workflows": 13,
   "scripts": 151,
   "docs_md": 193
@@ -583,8 +583,8 @@
    "linhas": 6530
   },
   "src/lib": {
-   "arquivos": 142,
-   "linhas": 11230
+   "arquivos": 143,
+   "linhas": 11271
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -592,7 +592,7 @@
   },
   "src/pages": {
    "arquivos": 189,
-   "linhas": 33816
+   "linhas": 33854
   },
   "src/routes": {
    "arquivos": 8,
@@ -739,7 +739,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 10,
-  "arquivos_acima_500_linhas": 29
+  "arquivos_acima_500_linhas": 30
  },
  "todos": [
   {
