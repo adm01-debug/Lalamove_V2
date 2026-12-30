@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "feat(db): visões de paradas e de mensagens para as telas (#1842)",
    "fix(seguranca): as quatro visoes de operador respeitam o RLS (#1859)",
    "infra(backup): criptografa o backup em repouso com prova de leitura antes de apagar o original (#1840)",
    "fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)",
-   "chore: atualiza o grafo do Graphify [auto] (#1865)",
-   "chore(inventario): estado real do repo e do banco [auto] (#1854)"
+   "chore: atualiza o grafo do Graphify [auto] (#1865)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

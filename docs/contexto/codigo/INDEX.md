@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `05e7ae6747c6c176d6577f2742bf2dc105ca04fb` (2026-12-30T01:36:29+00:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `9daadbc741aa556547d577e705785f5099e24182` (2026-12-30T03:23:14+00:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -330,21 +330,21 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - não gerado neste run (o gerador segue sem ele). npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (119)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (118)
 - inventario/estado/rotas.json (25)
 - supabase/migrations-ledger.txt (23)
 - package-lock.json (22)
 - package.json (20)
-- supabase/functions/lalamove-api/index.ts (15)
+- supabase/functions/lalamove-api/index.ts (14)
 - docs/ci/MATRIZ_EDGE_TABELA.md (12)
-- supabase/functions/send-notification/index.ts (12)
 - .github/workflows/ci.yml (11)
 - src/components/layout/Header.tsx (11)
 - src/components/layout/Sidebar.tsx (11)
+- supabase/functions/send-notification/index.ts (11)
 - docs/agentes/mapa-repo.md (10)
 - performance-budget.json (10)
-- supabase/functions/lalamove-webhook/index.ts (10)
 - src/components/layout/MobileSidebar.tsx (9)
+- src/components/ui/smart-breadcrumbs.tsx (9)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -440,21 +440,21 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
-- 2026-12-30 `05e7ae67` fix(seguranca): as quatro visoes de operador respeitam o RLS (#1859)
-- 2026-12-29 `7f30b4d2` infra(backup): criptografa o backup em repouso com prova de leitura antes de apagar o original (#1840)
-- 2026-12-29 `40c73c44` fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)
-- 2026-12-29 `623d5505` chore: atualiza o grafo do Graphify [auto] (#1865)
-- 2026-12-28 `f6e1b6d5` chore(inventario): estado real do repo e do banco [auto] (#1854)
-- 2026-12-28 `b0390220` fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)
-- 2026-12-28 `c70ad566` chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)
-- 2026-12-28 `e99970fe` fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)
-- 2026-12-28 `efefe132` fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)
-- 2026-12-28 `e40f95c3` chore(lint): passa a lintar as edge functions no eslint e no ratchet (#1839)
-- 2026-12-28 `34547131` chore: atualiza o grafo do Graphify [auto] (#1852)
-- 2026-12-27 `cf002075` chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)
-- 2026-12-27 `97e298fb` fix(ci): baseline do perimetro registra a trava de banco aprovada pelo dono (#1844)
-- 2026-12-27 `1519b1cc` feat(db): telefone digitado no pedido fica guardado para sempre (#1843)
-- 2026-12-27 `1a796e13` test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)
+- 2026-12-30 `9daadbc74` feat(db): visões de paradas e de mensagens para as telas (#1842)
+- 2026-12-30 `05e7ae674` fix(seguranca): as quatro visoes de operador respeitam o RLS (#1859)
+- 2026-12-29 `7f30b4d2f` infra(backup): criptografa o backup em repouso com prova de leitura antes de apagar o original (#1840)
+- 2026-12-29 `40c73c44f` fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)
+- 2026-12-29 `623d5505b` chore: atualiza o grafo do Graphify [auto] (#1865)
+- 2026-12-28 `f6e1b6d5d` chore(inventario): estado real do repo e do banco [auto] (#1854)
+- 2026-12-28 `b0390220f` fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)
+- 2026-12-28 `c70ad5668` chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)
+- 2026-12-28 `e99970fe4` fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)
+- 2026-12-28 `efefe1324` fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)
+- 2026-12-28 `e40f95c30` chore(lint): passa a lintar as edge functions no eslint e no ratchet (#1839)
+- 2026-12-28 `34547131b` chore: atualiza o grafo do Graphify [auto] (#1852)
+- 2026-12-27 `cf0020754` chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)
+- 2026-12-27 `97e298fb0` fix(ci): baseline do perimetro registra a trava de banco aprovada pelo dono (#1844)
+- 2026-12-27 `1519b1ccf` feat(db): telefone digitado no pedido fica guardado para sempre (#1843)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

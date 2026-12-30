@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "05e7ae6747c6c176d6577f2742bf2dc105ca04fb",
+  "sha": "9daadbc741aa556547d577e705785f5099e24182",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-30 02:06 UTC",
+  "generated_at": "2026-12-30 04:26 UTC",
   "files_total": 2431,
   "code_files": 2109,
-  "code_lines": 292959
+  "code_lines": 292960
  },
  "version": "1.3.2",
- "facts_hash": "cf59985a3eb3061a",
+ "facts_hash": "b20c8e8cacfba570",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -15292,17 +15292,6 @@
     "tables": [
      "audit_log"
     ]
-   },
-   "mascarar_telefones": {
-    "args": "p_texto text",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "SELECT regexp_replace( p_texto, '(?<!\\d)(\\+?55[\\s.-]?)?\\(?\\d{2}\\)?[\\s.-]?9?[\\s.-]?\\d{4}[\\s.-]?\\d{4}(?!\\d)', '***RESTRITO***', 'g');",
-    "raises": [],
-    "tables": []
    },
    "pedido_telefones_digitados_so_acrescenta": {
     "args": "",
@@ -34239,7 +34228,7 @@
   {
    "module": "supabase/rollbacks",
    "files": 5,
-   "lines": 66,
+   "lines": 67,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -82037,17 +82026,6 @@
     "tables": [
      "audit_log"
     ]
-   },
-   "mascarar_telefones": {
-    "args": "p_texto text",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "SELECT regexp_replace( p_texto, '(?<!\\d)(\\+?55[\\s.-]?)?\\(?\\d{2}\\)?[\\s.-]?9?[\\s.-]?\\d{4}[\\s.-]?\\d{4}(?!\\d)', '***RESTRITO***', 'g');",
-    "raises": [],
-    "tables": []
    },
    "pedido_telefones_digitados_so_acrescenta": {
     "args": "",
@@ -140041,7 +140019,7 @@
   },
   "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql": {
    "path": "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
-   "lines": 11
+   "lines": 12
   },
   "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql": {
    "path": "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql",
@@ -140206,10 +140184,19 @@
   }
  },
  "git": {
-  "sha": "05e7ae6747c6c176d6577f2742bf2dc105ca04fb",
+  "sha": "9daadbc741aa556547d577e705785f5099e24182",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "9daadbc74",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(db): visões de paradas e de mensagens para as telas (#1842)",
+    "files": [
+     "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql"
+    ]
+   },
    {
     "sha": "05e7ae674",
     "date": "2026-12-29",
@@ -140591,17 +140578,6 @@
      "supabase/tests/fixtures/agregados_de_entrega.json",
      "supabase/tests/run.sh"
     ]
-   },
-   {
-    "sha": "9a335b7b3",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(banco): restringe system_logs em banco recriado pelas migrations (#1799)",
-    "files": [
-     "docs/LGPD_SISTEMA.md",
-     "docs/LOGGING_AND_HEALTH.md",
-     "supabase/migrations/20261226161602_fecha_rls_system_logs.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -140616,6 +140592,10 @@
    [
     "supabase/migrations-ledger.txt",
     3
+   ],
+   [
+    "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
+    2
    ],
    [
     ".github/workflows/backup-diario.yml",
@@ -140659,10 +140639,6 @@
    ],
    [
     "e2e/helpers/fluxo.ts",
-    2
-   ],
-   [
-    "docs/LGPD_SISTEMA.md",
     2
    ],
    [
