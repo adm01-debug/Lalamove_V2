@@ -24,12 +24,24 @@ VALUES ('00000000-0000-0000-0000-0000000000b1', 'Motorista 796', '+5541900000007
 
 -- Le como o usuario `p_uid`, sem derrubar a sessao do harness: a transacao toda
 -- volta ao fim (EXCEPTION), inclusive o SET LOCAL ROLE.
-CREATE OR REPLACE FUNCTION pg_temp.como(p_uid uuid, p_sql text) RETURNS text
+CREATE OR REPLACE FUNCTION public.t796_como(p_uid uuid, p_sql text) RETURNS text
 LANGUAGE plpgsql AS $$
-DECLARE r text;
+DECLARE
+  r text;
+  a record;
 BEGIN
   PERFORM set_config('teste.uid', p_uid::text, true);
   EXECUTE 'SET LOCAL ROLE authenticated';
+  -- Diagnostico que sumiu de duas rodadas: sem isto o assert negativo mente.
+  -- (1) grant efetivo da coluna que o teste tenta ler; (2) o papel trocou de fato.
+  SELECT c.relname, att.attname, att.attacl::text AS cols_acl, c.relacl::text AS tabela_acl
+    INTO a
+    FROM pg_attribute att JOIN pg_class c ON c.oid = att.attrelid
+   WHERE c.relname IN ('lalamove_orders', 'drivers')
+     AND att.attname IN ('customer_phone', 'driver_phone', 'pickup_contact_phone', 'phone', 'status')
+   LIMIT 1;
+  RAISE NOTICE 'diagnostico: current_user=% attacl_%s=% tabela_acl=%',
+    current_user, a.attname, coalesce(a.cols_acl, 'NULL'), coalesce(a.tabela_acl, 'NULL');
   EXECUTE p_sql INTO r;
   RETURN r;
 EXCEPTION WHEN insufficient_privilege OR undefined_column OR undefined_table THEN
@@ -41,7 +53,7 @@ END $$;
 ------------------------------------------------------------------------------
 DO $$
 BEGIN
-  IF pg_temp.como('00000000-0000-0000-0000-000000000093',
+  IF public.t796_como('00000000-0000-0000-0000-000000000093',
        $q$SELECT (customer_phone::text) FROM public.lalamove_orders$q$) IS NULL THEN
     RAISE NOTICE '796: sem regressao (o grant de tabela ja nao existe neste banco)';
   ELSE
@@ -54,17 +66,17 @@ END $$;
 ------------------------------------------------------------------------------
 DO $$
 DECLARE
-  admin     text := pg_temp.como('00000000-0000-0000-0000-000000000091', $q$SELECT customer_phone FROM public.orders_operator_view$q$);
-  gerente   text := pg_temp.como('00000000-0000-0000-0000-000000000092', $q$SELECT pickup_contact_phone FROM public.orders_operator_view$q$);
-  operador  text := pg_temp.como('00000000-0000-0000-0000-000000000093', $q$SELECT customer_phone FROM public.orders_operator_view$q$);
-  leitor    text := pg_temp.como('00000000-0000-0000-0000-000000000094', $q$SELECT driver_phone FROM public.orders_operator_view$q$);
-  sempapel  text := pg_temp.como('00000000-0000-0000-0000-000000000095', $q$SELECT customer_phone FROM public.orders_operator_view$q$);
-  mot_oper  text := pg_temp.como('00000000-0000-0000-0000-000000000093', $q$SELECT phone FROM public.drivers_safe_view$q$);
-  mot_admin text := pg_temp.como('00000000-0000-0000-0000-000000000091', $q$SELECT phone FROM public.drivers_safe_view$q$);
+  admin     text := public.t796_como('00000000-0000-0000-0000-000000000091', $q$SELECT customer_phone FROM public.orders_operator_view$q$);
+  gerente   text := public.t796_como('00000000-0000-0000-0000-000000000092', $q$SELECT pickup_contact_phone FROM public.orders_operator_view$q$);
+  operador  text := public.t796_como('00000000-0000-0000-0000-000000000093', $q$SELECT customer_phone FROM public.orders_operator_view$q$);
+  leitor    text := public.t796_como('00000000-0000-0000-0000-000000000094', $q$SELECT driver_phone FROM public.orders_operator_view$q$);
+  sempapel  text := public.t796_como('00000000-0000-0000-0000-000000000095', $q$SELECT customer_phone FROM public.orders_operator_view$q$);
+  mot_oper  text := public.t796_como('00000000-0000-0000-0000-000000000093', $q$SELECT phone FROM public.drivers_safe_view$q$);
+  mot_admin text := public.t796_como('00000000-0000-0000-0000-000000000091', $q$SELECT phone FROM public.drivers_safe_view$q$);
   -- `::text` e proposital: sem ele o retorno e text[] e "NEGADO" seria falso positivo.
-  tab_oper  text := pg_temp.como('00000000-0000-0000-0000-000000000093', $q$SELECT (customer_phone::text) FROM public.lalamove_orders$q$);
-  tab_admin text := pg_temp.como('00000000-0000-0000-0000-000000000091', $q$SELECT (customer_phone::text) FROM public.lalamove_orders$q$);
-  status_oper text := pg_temp.como('00000000-0000-0000-0000-000000000093', $q$SELECT status FROM public.lalamove_orders$q$);
+  tab_oper  text := public.t796_como('00000000-0000-0000-0000-000000000093', $q$SELECT (customer_phone::text) FROM public.lalamove_orders$q$);
+  tab_admin text := public.t796_como('00000000-0000-0000-0000-000000000091', $q$SELECT (customer_phone::text) FROM public.lalamove_orders$q$);
+  status_oper text := public.t796_como('00000000-0000-0000-0000-000000000093', $q$SELECT status FROM public.lalamove_orders$q$);
   servico   text;
 BEGIN
   IF admin IS DISTINCT FROM '+5541900000001' THEN

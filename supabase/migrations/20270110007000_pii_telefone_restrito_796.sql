@@ -151,6 +151,7 @@ DO $$
 DECLARE
   alvo record;
   cols text;
+  diag text;
 BEGIN
   FOR alvo IN
     SELECT * FROM (VALUES
@@ -176,7 +177,16 @@ BEGIN
     -- engole o `EXECUTE` dentro do bloco). Entao o revoga COLUNA A COLUNA tambem,
     -- que e o que realmente barra o telefone em qualquer caso, e falha alto se no
     -- fim a coluna continuar legivel pelo papel.
+    BEGIN
     EXECUTE format('REVOKE SELECT ON TABLE public.%I FROM authenticated', alvo.tabela);
+    SELECT relacl::text INTO diag FROM pg_class WHERE oid = format('public.%I', alvo.tabela)::regclass;
+    RAISE NOTICE 'diag revoke tabela %: %', alvo.tabela, coalesce(diag, 'NULL');
+    EXECUTE format('REVOKE ALL ON TABLE public.%I FROM authenticated', alvo.tabela);
+    SELECT relacl::text INTO diag FROM pg_class WHERE oid = format('public.%I', alvo.tabela)::regclass;
+    RAISE NOTICE 'diag revoke all %: %', alvo.tabela, coalesce(diag, 'NULL');
+    EXCEPTION WHEN OTHERS THEN
+      RAISE NOTICE 'diag ERRO %: % (%)', alvo.tabela, SQLERRM, SQLSTATE;
+    END;
     EXECUTE format('REVOKE SELECT (%s) ON public.%I FROM authenticated',
                    array_to_string(ARRAY(SELECT quote_ident(c) FROM unnest(alvo.proibidas) c), ', '),
                    alvo.tabela);
