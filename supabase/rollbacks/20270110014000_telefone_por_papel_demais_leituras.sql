@@ -46,3 +46,17 @@ ALTER POLICY order_geo_events_read ON public.order_geo_events TO public USING ((
 REVOKE SELECT ON public.order_geo_events, public.lalamove_order_replacements FROM authenticated;
 GRANT SELECT ON public.order_geo_events, public.lalamove_order_replacements TO authenticated;
 DROP VIEW IF EXISTS public.alerts_sent_operator_view;
+
+-- A migration criou as duas funcoes de mascaramento de JSON e a volta nao as tirava: ficavam sobras.
+-- Ordem: depois das visoes, que podem cita-las.
+DROP FUNCTION IF EXISTS public.mascarar_telefones_json(jsonb);
+DROP FUNCTION IF EXISTS public.mascarar_telefones(text);
+
+DO $$
+BEGIN
+  IF to_regprocedure('public.mascarar_telefones(text)') IS NOT NULL
+     OR to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NOT NULL THEN
+    RAISE EXCEPTION 'a volta nao tirou as funcoes de mascaramento';
+  END IF;
+END
+$$;
