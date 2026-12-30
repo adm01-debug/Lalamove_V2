@@ -72,6 +72,14 @@ problema() {
 aplicadas=" "
 ja_aplicada() { case "$aplicadas" in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
 
+# Depuracao: REPLAY_ATE=arquivo.sql para o ensaio no arquivo, deixando o banco de pe para
+# consulta. So vale quando o script sobe o proprio cluster (sem PGHOST de fora).
+if [ -n "${REPLAY_ATE:-}" ]; then
+  limpar() { echo "banco deixado de pe: PGHOST=$PGHOST PGPORT=$PGPORT BANCO=$BANCO"; }
+  trap limpar EXIT
+fi
+parar_em() { [ -n "${REPLAY_ATE:-}" ] && [ "$1" = "$REPLAY_ATE" ]; }
+
 for arquivo in "$MIG"/*.sql; do
   nome="$(basename "$arquivo")"
   if ja_aplicada "$nome"; then
@@ -86,12 +94,16 @@ for arquivo in "$MIG"/*.sql; do
       if ja_aplicada "$exigida"; then continue; fi
       exigida_exc=()
       [ -f "$EXC/$exigida" ] && ! grep -q '^-- exige: ' "$EXC/$exigida" && exigida_exc=("$EXC/$exigida")
-      if aplicar "${exigida_exc[@]}" "$MIG/$exigida"; then        aplicadas="$aplicadas$exigida "
+      if aplicar "${exigida_exc[@]}" "$MIG/$exigida"; then
+        aplicadas="$aplicadas$exigida "
         echo "ADIANTADA $exigida (exigida por $nome)"
       else
+        echo "--- erro ao aplicar $exigida ---" >&2
+        cat "$TMP/erro" >&2
         problema "$nome exige $exigida, que falhou ao aplicar"
       fi
     done
+    parar_em "$nome" && exit 0
   fi
   total=$((total + 1))
   # pg_cron, pg_net e vault nao existem no Postgres puro: os schemas sao stubs.
