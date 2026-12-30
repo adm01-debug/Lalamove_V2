@@ -3,7 +3,7 @@
   "sha": "9daadbc741aa556547d577e705785f5099e24182",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-30 04:26 UTC",
+  "generated_at": "2026-12-30 14:10 UTC",
   "files_total": 2431,
   "code_files": 2109,
   "code_lines": 292960
@@ -140189,7 +140189,7 @@
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
    {
-    "sha": "9daadbc74",
+    "sha": "9daadbc7",
     "date": "2026-12-30",
     "author": "adm01-debug",
     "subject": "feat(db): visões de paradas e de mensagens para as telas (#1842)",
@@ -140198,7 +140198,7 @@
     ]
    },
    {
-    "sha": "05e7ae674",
+    "sha": "05e7ae67",
     "date": "2026-12-29",
     "author": "adm01-debug",
     "subject": "fix(seguranca): as quatro visoes de operador respeitam o RLS (#1859)",
@@ -140214,7 +140214,7 @@
     ]
    },
    {
-    "sha": "7f30b4d2f",
+    "sha": "7f30b4d2",
     "date": "2026-12-29",
     "author": "adm01-debug",
     "subject": "infra(backup): criptografa o backup em repouso com prova de leitura antes de apagar o original (#1840)",
@@ -140225,7 +140225,7 @@
     ]
    },
    {
-    "sha": "40c73c44f",
+    "sha": "40c73c44",
     "date": "2026-12-29",
     "author": "adm01-debug",
     "subject": "fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)",
@@ -140254,7 +140254,7 @@
     ]
    },
    {
-    "sha": "623d5505b",
+    "sha": "623d5505",
     "date": "2026-12-29",
     "author": "github-actions[bot]",
     "subject": "chore: atualiza o grafo do Graphify [auto] (#1865)",
@@ -140264,7 +140264,7 @@
     ]
    },
    {
-    "sha": "f6e1b6d5d",
+    "sha": "f6e1b6d5",
     "date": "2026-12-28",
     "author": "github-actions[bot]",
     "subject": "chore(inventario): estado real do repo e do banco [auto] (#1854)",
@@ -140274,7 +140274,7 @@
     ]
    },
    {
-    "sha": "b0390220f",
+    "sha": "b0390220",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)",
@@ -140283,7 +140283,7 @@
     ]
    },
    {
-    "sha": "c70ad5668",
+    "sha": "c70ad566",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)",
@@ -140294,7 +140294,7 @@
     ]
    },
    {
-    "sha": "e99970fe4",
+    "sha": "e99970fe",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)",
@@ -140322,7 +140322,7 @@
     ]
    },
    {
-    "sha": "efefe1324",
+    "sha": "efefe132",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)",
@@ -140332,7 +140332,7 @@
     ]
    },
    {
-    "sha": "e40f95c30",
+    "sha": "e40f95c3",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "chore(lint): passa a lintar as edge functions no eslint e no ratchet (#1839)",
@@ -140342,7 +140342,7 @@
     ]
    },
    {
-    "sha": "34547131b",
+    "sha": "34547131",
     "date": "2026-12-28",
     "author": "github-actions[bot]",
     "subject": "chore: atualiza o grafo do Graphify [auto] (#1852)",
@@ -140352,7 +140352,7 @@
     ]
    },
    {
-    "sha": "cf0020754",
+    "sha": "cf002075",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)",
@@ -140361,7 +140361,7 @@
     ]
    },
    {
-    "sha": "97e298fb0",
+    "sha": "97e298fb",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(ci): baseline do perimetro registra a trava de banco aprovada pelo dono (#1844)",
@@ -140370,7 +140370,7 @@
     ]
    },
    {
-    "sha": "1519b1ccf",
+    "sha": "1519b1cc",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "feat(db): telefone digitado no pedido fica guardado para sempre (#1843)",
@@ -140385,7 +140385,7 @@
     ]
    },
    {
-    "sha": "1a796e134",
+    "sha": "1a796e13",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)",
@@ -140394,7 +140394,7 @@
     ]
    },
    {
-    "sha": "2664c1a73",
+    "sha": "2664c1a7",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci(deploy-edges): confere as edges afetadas e volta ao SHA verde em falha (#1837)",
@@ -140411,7 +140411,7 @@
     ]
    },
    {
-    "sha": "d94a21334",
+    "sha": "d94a2133",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci(db): replay das migrations do zero em Postgres descartavel (#1838)",
@@ -140440,7 +140440,7 @@
     ]
    },
    {
-    "sha": "cfad6b371",
+    "sha": "cfad6b37",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(ci): o job \"E2E por papel\" roda so o RBAC (#1834)",
@@ -140449,7 +140449,7 @@
     ]
    },
    {
-    "sha": "a104e6731",
+    "sha": "a104e673",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(ci): guarda local de segredos aceita nome longo que ja esta na main (#1831)",
@@ -140459,7 +140459,7 @@
     ]
    },
    {
-    "sha": "4b90049ca",
+    "sha": "4b90049c",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(tests): timeout real e DOM limpo nos 9 testes herdados (#1825)",
@@ -140470,7 +140470,7 @@
     ]
    },
    {
-    "sha": "8ae39f945",
+    "sha": "8ae39f94",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(db): permissoes das visoes de operador (#1828)",
@@ -140481,7 +140481,7 @@
     ]
    },
    {
-    "sha": "50f3d5b9e",
+    "sha": "50f3d5b9",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci: aviso de falha guarda na fila só o último de cada workflow (#1827)",
@@ -140490,7 +140490,7 @@
     ]
    },
    {
-    "sha": "e0fd95e30",
+    "sha": "e0fd95e3",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(ci): destrava duas guardas estaticas quebradas na main (#1826)",
@@ -140500,7 +140500,7 @@
     ]
    },
    {
-    "sha": "cbfd8332a",
+    "sha": "cbfd8332",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)",
@@ -140510,7 +140510,7 @@
     ]
    },
    {
-    "sha": "9cd86df03",
+    "sha": "9cd86df0",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "security(rls): exige aal2 na escrita de role_permissions e testa o RBAC (#1798)",
@@ -140524,7 +140524,7 @@
     ]
    },
    {
-    "sha": "dab7eeeed",
+    "sha": "dab7eeee",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "security(llm-wh): repassa webhook sem service_role e sem IP do chamador (#1795)",
@@ -140535,7 +140535,7 @@
     ]
    },
    {
-    "sha": "4fac1cb60",
+    "sha": "4fac1cb6",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "feat(health): endereco publico de disponibilidade para monitor externo (#1805)",
@@ -140549,7 +140549,7 @@
     ]
    },
    {
-    "sha": "c338a4014",
+    "sha": "c338a401",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(migrations): ledger registra as 5 migrations ja aplicadas em producao (#1820)",
@@ -140558,7 +140558,7 @@
     ]
    },
    {
-    "sha": "cf4f36f77",
+    "sha": "cf4f36f7",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "perf(relatorios): agrega métricas de entrega e mapa de calor no banco (#1801)",

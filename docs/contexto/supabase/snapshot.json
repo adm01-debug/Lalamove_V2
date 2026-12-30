@@ -28713,7 +28713,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 94,
+          "code_total_files": 95,
           "cron": [],
           "db": [
             "public.acknowledge_alert",
@@ -29781,8 +29781,13 @@
       {
         "args": "p_texto text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
