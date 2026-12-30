@@ -67,9 +67,8 @@ problema() {
   return 0
 }
 
-# Marcador "exige:" em replay-excecoes: a migration daquele nome usa objeto que nasce numa
-# migration de carimbo posterior. No replay, a exigida roda aqui e volta a ser pulada na vez
-# dela. Sem guarda de ciclo: dependencia que volta para si mesma e erro de quem escreveu.
+# Marcador "exige:" em replay-excecoes: a migration daquele nome depende de uma migration de
+# carimbo posterior. O replay aplica as exigidas, nesta ordem, quando chega nesta migration.
 aplicadas=" "
 ja_aplicada() { case "$aplicadas" in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
 
@@ -81,14 +80,17 @@ for arquivo in "$MIG"/*.sql; do
     echo "ADIANTADA $nome"
     continue
   fi
-  if [ -f "$EXC/$nome" ]; then
-    while IFS= read -r exigida; do
+  if [ -f "$EXC/$nome" ] && grep -q '^-- exige: ' "$EXC/$nome"; then
+    for exigida in $(sed -n 's/^-- exige: //p' "$EXC/$nome"); do
       [ -f "$MIG/$exigida" ] || { problema "$nome exige $exigida, que nao existe"; continue; }
-      if ja_aplicada "$exigida"; then continue; fi
-      aplicar "$MIG/$exigida" || problema "$nome exige $exigida, que falhou ao aplicar"
-      aplicadas="$aplicadas$exigida "
-      echo "ADIANTADA $exigida (exigida por $nome)"
-    done < <(sed -n 's/^-- exige: //p' "$EXC/$nome")
+      ja_aplicada "$exigida" && continue
+      if aplicar "$MIG/$exigida"; then
+        aplicadas="$aplicadas$exigida "
+        echo "ADIANTADA $exigida (exigida por $nome)"
+      else
+        problema "$nome exige $exigida, que falhou ao aplicar"
+      fi
+    done
   fi
   total=$((total + 1))
   # pg_cron, pg_net e vault nao existem no Postgres puro: os schemas sao stubs.
@@ -100,7 +102,8 @@ for arquivo in "$MIG"/*.sql; do
 
   if aplicar "$TMP/$nome"; then
     limpas=$((limpas + 1))
-    [ -f "$excecao" ] && problema "$nome aplicou limpa: apague a excecao obsoleta ${excecao#"$REPO"/}"
+    aplicadas="$aplicadas$nome "
+    [ -f "$excecao" ] && ! grep -q '^-- exige: ' "$excecao" && problema "$nome aplicou limpa: apague a excecao obsoleta ${excecao#"$REPO"/}"
   elif [ ! -f "$excecao" ]; then
     problema "$nome quebra o replay do zero"
   else

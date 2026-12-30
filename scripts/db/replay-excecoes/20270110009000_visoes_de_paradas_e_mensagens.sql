@@ -1,6 +1,7 @@
--- exige: 20261230123000_corrida_pedida_pelo_loggi.sql
--- motivo: o replay aplica em ordem de carimbo, mas a corrida do Loggi (20261230123000) usa
--- mascarar_telefones(text), que nasce aqui. Em producao a mascara veio antes da corrida; o
--- carimbo diz o contrario. Em vez de mexer no carimbo (a corrida ja rodou em producao), o
--- replay ve esta linha, aplica a corrida neste ponto e volta para onde estava, seguindo a
--- ordem dos carimbos.
+-- exige: 20261230123000_corrida_pedida_pelo_loggi.sql 20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql
+-- motivo: o replay aplica em ordem de carimbo, mas as duas foram para producao depois desta
+-- e esta constroi as visoes sobre o que as duas deixam pronto. A 20270109090000 tira o UPDATE
+-- daqui e o refaz com o segundo fator; a corrida do Loggi precisa da funcao mascarar_telefones,
+-- que nasce nesta migration. O replay aplica as duas primeiro, na ordem acima, e so depois
+-- esta. Nao e excecao de erro: e o ensaio mudando a ordem para refletir o banco de verdade.
+-- Carimbo nao se mexe: as duas ja rodaram em producao.
