@@ -48,14 +48,14 @@ GRANT SELECT ON public.order_geo_events, public.lalamove_order_replacements TO a
 DROP VIEW IF EXISTS public.alerts_sent_operator_view;
 
 -- A migration criou as duas funcoes de mascaramento de JSON e a volta nao as tirava: ficavam sobras.
--- Ordem: depois das visoes, que podem cita-las.
+-- So dropa o que a migration criou. `mascarar_telefones(text)` fica: `drivers_safe_view` e
+-- `orders_operator_view` (as duas da main) dependem dela e o DROP derrubava a volta inteira com
+-- `cannot drop function ... other objects depend on it`, deixando o banco num estado misto.
 DROP FUNCTION IF EXISTS public.mascarar_telefones_json(jsonb);
-DROP FUNCTION IF EXISTS public.mascarar_telefones(text);
 
 DO $$
 BEGIN
-  IF to_regprocedure('public.mascarar_telefones(text)') IS NOT NULL
-     OR to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NOT NULL THEN
+  IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NOT NULL THEN
     RAISE EXCEPTION 'a volta nao tirou as funcoes de mascaramento';
   END IF;
 END
