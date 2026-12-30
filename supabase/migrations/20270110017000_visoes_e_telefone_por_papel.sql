@@ -72,29 +72,40 @@ COMMENT ON VIEW public.lalamove_stops_operator_view IS
   'Paradas do pedido para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false.';
 COMMENT ON VIEW public.notification_messages_operator_view IS
   'Livro de mensagens para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false.';
-ALTER VIEW public.orders_safe_view SET (security_invoker = false);
+-- orders_safe_view: reescrita por inteiro (nome de coluna e tipo lidos do catalogo, na ordem original),
+-- para nao depender do texto da definicao antiga e para trocar uid() por auth.uid().
 DO $filtro$
 DECLARE
+  cols text;
+  qtd integer;
   def text;
-  corte integer;
 BEGIN
-  def := pg_get_viewdef('public.orders_safe_view'::regclass, true);
-  IF def LIKE '%has_role(uid(), ''admin''::app_role) OR has_role(uid(), ''manager''::app_role);%' THEN
-    RETURN;
-  END IF;
-  -- Reescreve a visao com o mesmo corpo mais o filtro por papel. Sem o filtro, quem nao tem papel nenhum
-  -- lia a tabela pela visao: ela roda como o dono, e as regras da tabela valem para o dono, nao para quem consulta.
-  corte := length(def) - length(';');
-  def := rtrim(substr(def, 1, corte), E' \n\t');
-  EXECUTE 'CREATE OR REPLACE VIEW public.orders_safe_view WITH (security_invoker = false) AS '
-       || def || E'\n  WHERE (has_role(uid(), ''admin''::app_role) OR has_role(uid(), ''manager''::app_role))';
+  SELECT count(*) INTO qtd FROM pg_attribute
+   WHERE attrelid = 'public.orders_safe_view'::regclass AND attnum > 0 AND NOT attisdropped;
+  SELECT string_agg(
+           CASE WHEN a.attname IN ('customer_phone','driver_phone','pickup_contact_phone')
+                THEN format('CASE WHEN has_role(auth.uid(), ''admin''::app_role) OR has_role(auth.uid(), ''manager''::app_role) THEN %I ELSE ''***RESTRITO***''::text END AS %I',
+                            a.attname, a.attname)
+                ELSE format('t.%I', a.attname) END,
+           ', ' ORDER BY a.attnum)
+    INTO cols
+    FROM pg_attribute a
+   WHERE a.attrelid = 'public.orders_safe_view'::regclass AND a.attnum > 0 AND NOT a.attisdropped;
+  EXECUTE format(
+    'CREATE OR REPLACE VIEW public.orders_safe_view WITH (security_invoker = false) AS
+       SELECT %s
+         FROM public.lalamove_orders t
+        WHERE has_role(auth.uid(), ''admin''::app_role) OR has_role(auth.uid(), ''manager''::app_role)',
+    cols);
+  SELECT count(*) INTO qtd FROM pg_attribute
+   WHERE attrelid = 'public.orders_safe_view'::regclass AND attnum > 0 AND NOT attisdropped;
+  RAISE NOTICE 'orders_safe_view: % colunas', qtd;
 END
 $filtro$;
 
 COMMENT ON VIEW public.orders_safe_view IS
   'Pedidos para admin e gerente, com telefone inteiro. Manter security_invoker = false: o papel de tela nao tem SELECT na tabela, e com security_invoker = true a visao negava leitura para todos.';
 
--- ---------------------------------------------------------------------------
 -- 2. A leitura continua so pela visao: a coluna do telefone sai da tabela
 -- ---------------------------------------------------------------------------
 DO $$
