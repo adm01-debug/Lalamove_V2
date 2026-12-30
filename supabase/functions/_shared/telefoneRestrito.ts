@@ -25,6 +25,9 @@ export const ACOES_COM_TELEFONE = new Set([
  */
 const SEPARADOR = String.raw`[\s.\u00a0\u2010-\u2015-]`;
 const TELEFONE_NO_TEXTO = new RegExp(
+  // deno-lint-ignore security/detect-non-literal-regexp -- partes literais, sem entrada de usuario
+  // eslint-disable-next-line security/detect-non-literal-regexp
+ 
   String.raw`(?<!\d)(?:(?:\+?55${SEPARADOR}{0,2})?\(?0?\d{2}\)?${SEPARADOR}{0,3}9?${SEPARADOR}?\d{4}${SEPARADOR}{0,3}\d{4}` +
     String.raw`|9${SEPARADOR}?\d{4}${SEPARADOR}{0,3}\d{4}` +
     String.raw`|(?!(?:19|20)\d{2}${SEPARADOR}{0,3}(?:19|20)\d{2}(?!\d))(?!20\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])(?!\d))` +

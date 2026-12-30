@@ -158,6 +158,7 @@ Deno.test({ name: "acao desconhecida e recusada, inclusive nome herdado de objet
 
 Deno.test("toda acao do contrato esta na tabela de papeis", () => {
   // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const opcoesDoContrato = ((getSchema("lalamove-uapi", "v1") as any).options ?? []) as any[];
   const acoes = opcoesDoContrato.map((o) => o.shape?.action?.value ?? o._def?.shape?.()?.action?._def?.value).filter(Boolean);
   assert(acoes.length > 10, `li ${acoes.length} acoes`);
