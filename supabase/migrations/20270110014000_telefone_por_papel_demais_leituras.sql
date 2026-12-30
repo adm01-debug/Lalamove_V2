@@ -15,15 +15,14 @@
 --    Com DDD (e +55 ou 0 na frente), celular sem DDD e fixo sem DDD. Fica de fora periodo de anos ("2024-2025") e data
 --    escrita junta ("20261229").
 -- ---------------------------------------------------------------------------
--- `mascarar_telefones(text)` ja existe na main; a 014000 so ajusta a permissao, nao recria o corpo
-REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
-
--- `mascarar_telefones_json` nasce aqui: nao existe em producao nem na main, entao `CREATE` e o certo.
--- `CREATE OR REPLACE` nao serve: em producao `mascarar_telefones` pertence a `postgres` e a JSON herda o
--- dono de quem a cria; o `conferir-entrega` recusou o `REPLACE` com "must be owner of function".
-CREATE FUNCTION public.mascarar_telefones_json(p_valor jsonb)
-RETURNS jsonb LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
+-- `mascarar_telefones_json(jsonb)` nao existe em producao nem na main: nasce aqui. `CREATE FUNCTION` basta (so
+-- exige o schema) e, embrulhado no `to_regprocedure`, a segunda passada do conferente nao falha com
+-- "already exists". Quem cria e o dono, entao so esta migration consegue tira-la.
+DO $cria$
+BEGIN
+  IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NULL THEN
+    EXECUTE $fn$CREATE FUNCTION public.mascarar_telefones_json(p_valor jsonb)
+RETURNS jsonb LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $corpo$
 BEGIN
   RETURN CASE jsonb_typeof(p_valor)
     WHEN 'object' THEN (
@@ -35,13 +34,13 @@ BEGIN
       SELECT COALESCE(jsonb_agg(public.mascarar_telefones_json(e.valor) ORDER BY e.n), '[]'::jsonb)
         FROM jsonb_array_elements(p_valor) WITH ORDINALITY e(valor, n))
     WHEN 'string' THEN to_jsonb(public.mascarar_telefones(p_valor #>> '{}'))
-    -- Numero inteiro com cara de telefone brasileiro: DDD e celular (9...) ou fixo (2 a 5...), com ou sem 55.
-    WHEN 'number' THEN CASE WHEN (p_valor #>> '{}') ~ '^(55)?[1-9]\d(9\d{8}|[2-5]\d{7})$'
-                       THEN to_jsonb('***RESTRITO***'::text) ELSE p_valor END
     ELSE p_valor
   END;
 END;
-$$;
+$corpo$$fn$;
+  END IF;
+END
+$cria$;
 REVOKE ALL ON FUNCTION public.mascarar_telefones_json(jsonb) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones_json(jsonb) TO authenticated, service_role;
 
