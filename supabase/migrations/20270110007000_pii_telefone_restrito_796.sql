@@ -153,6 +153,7 @@ DECLARE
   cols text;
   diag text;
 BEGIN
+  RAISE NOTICE 'DIAG ini'; 
   FOR alvo IN
     SELECT * FROM (VALUES
       ('lalamove_orders', ARRAY['customer_phone', 'driver_phone', 'pickup_contact_phone']),
@@ -171,28 +172,22 @@ BEGIN
       RAISE EXCEPTION 'sem colunas liberaveis em %', alvo.tabela;
     END IF;
 
-    -- O `REVOKE` de tabela pode nao surtir efeito aqui: se o grant veio de
-    -- `ALTER DEFAULT PRIVILEGES` do projeto Supabase, ele e global e o Postgres
-    -- recusa mexer nele sem o `GRANT ... GRANTED BY ...` correspondente (erro que
-    -- engole o `EXECUTE` dentro do bloco). Entao o revoga COLUNA A COLUNA tambem,
-    -- que e o que realmente barra o telefone em qualquer caso, e falha alto se no
-    -- fim a coluna continuar legivel pelo papel.
-    BEGIN
-    EXECUTE format('REVOKE SELECT ON TABLE public.%I FROM authenticated', alvo.tabela);
-    SELECT relacl::text INTO diag FROM pg_class WHERE oid = format('public.%I', alvo.tabela)::regclass;
-    RAISE NOTICE 'diag revoke tabela %: %', alvo.tabela, coalesce(diag, 'NULL');
+    -- `REVOKE SELECT` nao basta: o setup deste projeto concede INSERT/UPDATE/DELETE
+    -- de tabela a `authenticated`, e so `REVOKE ALL` tira isso. Depois reconcede o
+    -- SELECT coluna a coluna, sem as de telefone. Se alguma sobrar legivel, falha
+    -- alto em vez de o deploy passar com o dado pessoal aberto.
+    RAISE NOTICE 'DIAG tabela %', alvo.tabela;
     EXECUTE format('REVOKE ALL ON TABLE public.%I FROM authenticated', alvo.tabela);
-    SELECT relacl::text INTO diag FROM pg_class WHERE oid = format('public.%I', alvo.tabela)::regclass;
-    RAISE NOTICE 'diag revoke all %: %', alvo.tabela, coalesce(diag, 'NULL');
-    EXCEPTION WHEN OTHERS THEN
-      RAISE NOTICE 'diag ERRO %: % (%)', alvo.tabela, SQLERRM, SQLSTATE;
-    END;
+    SELECT relacl::text INTO diag FROM pg_class WHERE relname = alvo.tabela;
+    RAISE NOTICE 'DIAG apos revoke: %', diag;
     EXECUTE format('REVOKE SELECT (%s) ON public.%I FROM authenticated',
                    array_to_string(ARRAY(SELECT quote_ident(c) FROM unnest(alvo.proibidas) c), ', '),
                    alvo.tabela);
     EXECUTE format('GRANT SELECT (%s) ON public.%I TO authenticated', cols, alvo.tabela);
 
-    IF array_length(alvo.proibidas, 1) > 1 AND EXISTS (
+    SELECT relacl::text INTO diag FROM pg_class WHERE relname = alvo.tabela;
+    RAISE NOTICE 'DIAG apos grant: %', diag;
+    IF EXISTS (
       SELECT 1 FROM unnest(alvo.proibidas) c
        WHERE has_column_privilege('authenticated', format('public.%I', alvo.tabela), c, 'SELECT')
     ) THEN

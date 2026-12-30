@@ -26,22 +26,10 @@ VALUES ('00000000-0000-0000-0000-0000000000b1', 'Motorista 796', '+5541900000007
 -- volta ao fim (EXCEPTION), inclusive o SET LOCAL ROLE.
 CREATE OR REPLACE FUNCTION public.t796_como(p_uid uuid, p_sql text) RETURNS text
 LANGUAGE plpgsql AS $$
-DECLARE
-  r text;
-  a record;
+DECLARE r text;
 BEGIN
   PERFORM set_config('teste.uid', p_uid::text, true);
   EXECUTE 'SET LOCAL ROLE authenticated';
-  -- Diagnostico que sumiu de duas rodadas: sem isto o assert negativo mente.
-  -- (1) grant efetivo da coluna que o teste tenta ler; (2) o papel trocou de fato.
-  SELECT c.relname, att.attname, att.attacl::text AS cols_acl, c.relacl::text AS tabela_acl
-    INTO a
-    FROM pg_attribute att JOIN pg_class c ON c.oid = att.attrelid
-   WHERE c.relname IN ('lalamove_orders', 'drivers')
-     AND att.attname IN ('customer_phone', 'driver_phone', 'pickup_contact_phone', 'phone', 'status')
-   LIMIT 1;
-  RAISE NOTICE 'diagnostico: current_user=% attacl_%s=% tabela_acl=%',
-    current_user, a.attname, coalesce(a.cols_acl, 'NULL'), coalesce(a.tabela_acl, 'NULL');
   EXECUTE p_sql INTO r;
   RETURN r;
 EXCEPTION WHEN insufficient_privilege OR undefined_column OR undefined_table THEN
