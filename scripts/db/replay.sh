@@ -67,8 +67,29 @@ problema() {
   return 0
 }
 
+# Marcador "exige:" em replay-excecoes: a migration daquele nome usa objeto que nasce numa
+# migration de carimbo posterior. No replay, a exigida roda aqui e volta a ser pulada na vez
+# dela. Sem guarda de ciclo: dependencia que volta para si mesma e erro de quem escreveu.
+aplicadas=" "
+ja_aplicada() { case "$aplicadas" in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
+
 for arquivo in "$MIG"/*.sql; do
   nome="$(basename "$arquivo")"
+  if ja_aplicada "$nome"; then
+    total=$((total + 1))
+    limpas=$((limpas + 1))
+    echo "ADIANTADA $nome"
+    continue
+  fi
+  if [ -f "$EXC/$nome" ]; then
+    while IFS= read -r exigida; do
+      [ -f "$MIG/$exigida" ] || { problema "$nome exige $exigida, que nao existe"; continue; }
+      if ja_aplicada "$exigida"; then continue; fi
+      aplicar "$MIG/$exigida" || problema "$nome exige $exigida, que falhou ao aplicar"
+      aplicadas="$aplicadas$exigida "
+      echo "ADIANTADA $exigida (exigida por $nome)"
+    done < <(sed -n 's/^-- exige: //p' "$EXC/$nome")
+  fi
   total=$((total + 1))
   # pg_cron, pg_net e vault nao existem no Postgres puro: os schemas sao stubs.
   # A segunda troca faz os blocos "so se houver pg_cron" rodarem, como na producao.
@@ -79,7 +100,8 @@ for arquivo in "$MIG"/*.sql; do
 
   if aplicar "$TMP/$nome"; then
     limpas=$((limpas + 1))
-    [ -f "$excecao" ] && problema "$nome aplicou limpa: apague a excecao obsoleta ${excecao#"$REPO"/}"
+    aplicadas="$aplicadas$nome "
+    [ -f "$excecao" ] && ! grep -q '^-- exige: ' "$excecao" && problema "$nome aplicou limpa: apague a excecao obsoleta ${excecao#"$REPO"/}"
   elif [ ! -f "$excecao" ]; then
     problema "$nome quebra o replay do zero"
   else

@@ -1,0 +1,6 @@
+-- exige: 20261230123000_corrida_pedida_pelo_loggi.sql
+-- motivo: o replay aplica em ordem de carimbo, mas a corrida do Loggi (20261230123000) usa
+-- mascarar_telefones(text), que nasce aqui. Em producao a mascara veio antes da corrida; o
+-- carimbo diz o contrario. Em vez de mexer no carimbo (a corrida ja rodou em producao), o
+-- replay ve esta linha, aplica a corrida neste ponto e volta para onde estava, seguindo a
+-- ordem dos carimbos.
