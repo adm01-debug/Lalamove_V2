@@ -42,7 +42,6 @@ GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, serv
 
 -- `mascarar_telefones_json` e criada pela 014000 (a gemea desta): a volta dela tira a funcao.
 
-
 CREATE OR REPLACE VIEW public.drivers_safe_view WITH (security_invoker = false) AS
  SELECT id,
     name,
@@ -131,7 +130,8 @@ CREATE OR REPLACE VIEW public.orders_operator_view WITH (security_invoker = fals
         END AS pickup_contact_phone
    FROM lalamove_orders
   WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);
-DROP FUNCTION IF EXISTS public.mascarar_telefones_json(jsonb);
+-- `mascarar_telefones_json` fica para a volta da 014000: aqui ela seria dependencia desta migration,
+-- e o DROP falharia com must be owner porque a dona da funcao e a outra migration.
 
 -- A volta nao pode reabrir escrita nem devolver leitura a anon. Mede depois de desfazer.
 DO $$
