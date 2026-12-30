@@ -134,10 +134,19 @@ COMMENT ON VIEW public.drivers_safe_view IS
 GRANT SELECT ON TABLE public.lalamove_orders TO authenticated;
 GRANT SELECT ON TABLE public.drivers TO authenticated;
 
--- 3) A tabela deixa de entregar os telefones crus. `REVOKE SELECT` de TABELA primeiro,
---    senao o grant de tabela continua autorizando todas as colunas e o REVOKE de coluna
---    nao tem efeito. Depois reconcede coluna a coluna, sem os telefones. A lista sai do
---    catalogo, entao coluna nova ja entra liberada e nada some da tela.
+-- 3) A tabela deixa de entregar os telefones crus, sem fechar o resto.
+--
+--    Armadilha do Postgres: `REVOKE SELECT (coluna)` NAO restringe enquanto existir
+--    `GRANT SELECT` de TABELA - o grant de tabela cobre todas as colunas. E
+--    `GRANT SELECT ON TABLE` reconcede tudo, inclusive o que foi revogado coluna a
+--    coluna. Logo o estado desejado e: `SELECT` concedido COLUNA A COLUNA, em todas
+--    menos as de telefone. Funciona igual ao grant de tabela para o app (leitura das
+--    outras colunas, e a view invoker continua autorizada), e as tres colunas de
+--    telefone so saem pela visao.
+--
+--    A lista de colunas sai do catalogo na hora: coluna criada depois desta migration
+--    nao entra sozinha (o efeito e "nao le ate alguem decidir"), o que e o lado seguro
+--    para dado pessoal.
 DO $$
 DECLARE
   alvo record;
@@ -149,8 +158,6 @@ BEGIN
       ('drivers',         ARRAY['phone'])
     ) AS t(tabela, proibidas)
   LOOP
-    EXECUTE format('REVOKE SELECT ON TABLE public.%I FROM authenticated', alvo.tabela);
-
     SELECT string_agg(quote_ident(attname), ', ' ORDER BY attnum)
       INTO cols
       FROM pg_attribute
@@ -163,14 +170,9 @@ BEGIN
       RAISE EXCEPTION 'sem colunas liberaveis em %', alvo.tabela;
     END IF;
 
+    EXECUTE format('REVOKE SELECT ON TABLE public.%I FROM authenticated', alvo.tabela);
     EXECUTE format('GRANT SELECT (%s) ON public.%I TO authenticated', cols, alvo.tabela);
-
-    -- O grant de TABELA ainda esta de pe (o app escreve e le outras colunas por ele).
-    EXECUTE format('GRANT SELECT ON TABLE public.%I TO authenticated', alvo.tabela);
-    -- ...e as tres colunas com dado pessoal saem dele coluna a coluna.
-    EXECUTE format('REVOKE SELECT (%s) ON public.%I FROM authenticated',
-                   array_to_string(ARRAY(SELECT quote_ident(c) FROM unnest(alvo.proibidas) c), ', '),
-                   alvo.tabela);
+    RAISE NOTICE 'DEBUG-MIG %', (SELECT count(*) FROM information_schema.column_privileges WHERE grantee='authenticated' AND table_name=alvo.tabela AND privilege_type='SELECT');
   END LOOP;
 END
 $$;
@@ -187,8 +189,9 @@ GRANT SELECT ON public.orders_operator_view TO authenticated;
 -- 5) Conferencia final: o que precisa estar aberto continua aberto e o telefone nao.
 DO $$
 BEGIN
-  IF NOT has_table_privilege('authenticated', 'public.lalamove_orders', 'SELECT') THEN
-    RAISE EXCEPTION 'lalamove_orders: authenticated perdeu o SELECT de tabela (a visao quebra)';
+  IF NOT has_column_privilege('authenticated', 'public.lalamove_orders', 'status', 'SELECT')
+     OR NOT has_column_privilege('authenticated', 'public.drivers', 'name', 'SELECT') THEN
+    RAISE EXCEPTION 'a leitura das colunas sem telefone ficou fechada (a tela quebra)';
   END IF;
   IF has_column_privilege('authenticated', 'public.lalamove_orders', 'customer_phone', 'SELECT')
      OR has_column_privilege('authenticated', 'public.lalamove_orders', 'driver_phone', 'SELECT')
@@ -197,9 +200,6 @@ BEGIN
   END IF;
   IF has_column_privilege('authenticated', 'public.drivers', 'phone', 'SELECT') THEN
     RAISE EXCEPTION 'drivers: telefone continua no grant de authenticated';
-  END IF;
-  IF NOT has_column_privilege('authenticated', 'public.lalamove_orders', 'status', 'SELECT') THEN
-    RAISE EXCEPTION 'lalamove_orders: coluna sem telefone ficou fechada';
   END IF;
   IF NOT has_table_privilege('service_role', 'public.lalamove_orders', 'SELECT') THEN
     RAISE EXCEPTION 'service_role perdeu o SELECT';
