@@ -252,8 +252,10 @@ grant execute on function public.eventos_tratador_do_sistema(uuid) to service_ro
 -- -----------------------------------------------------------------------------
 -- 6. O que chegou e nao casou: o operador ve aqui em vez de o aviso sumir.
 -- -----------------------------------------------------------------------------
+-- security_invoker=false: a tabela nao da SELECT a authenticated, entao a visao
+-- le como a dona e filtra por papel no WHERE (regra do conferente, mural 6151).
 create or replace view public.promo_corridas_a_vincular
-with (security_invoker = true) as
+with (security_invoker = false) as
 select c.loggi_corrida_id,
        c.tipo,
        c.valor_maximo,
@@ -265,10 +267,16 @@ select c.loggi_corrida_id,
          else 'vinculada'
        end as situacao
   from public.promo_corrida_do_loggi c
- where c.lalamove_order_id is null;
+ where c.lalamove_order_id is null
+   and (public.has_role(auth.uid(), 'admin')
+     or public.has_role(auth.uid(), 'manager')
+     or public.has_role(auth.uid(), 'operator'));
 
 revoke all on public.promo_corridas_a_vincular from public, anon, authenticated;
-grant select on public.promo_corridas_a_vincular to service_role;
+grant select on public.promo_corridas_a_vincular to authenticated, service_role;
+
+comment on view public.promo_corridas_a_vincular is
+  'E284: corrida do Loggi que chegou e nao casou com pedido Lalamove. security_invoker=false + WHERE por papel; a tabela base nao tem SELECT para authenticated.';
 
 -- -----------------------------------------------------------------------------
 -- 7. Destinos do Lalamove no barramento (donos dos tipos: ver contratos.gerado.ts).
@@ -374,6 +382,21 @@ begin
      or (to_regclass('cron.job') is not null
          and not exists (select 1 from cron.job where jobname = 'promo-eventos-despachante-1min')) then
     raise exception 'E284: peca faltando depois da migration 20270110019000';
+  end if;
+  -- A visao le a tabela como dona: tem de ser security_invoker=false e a tabela
+  -- base nao pode ter volta de SELECT para authenticated (mural 6143/6151).
+  if (select coalesce(array_to_string(c.reloptions, ','), '')
+        from pg_class c join pg_namespace n on n.oid = c.relnamespace
+       where n.nspname = 'public' and c.relname = 'promo_corridas_a_vincular')
+     not like '%security_invoker=false%' then
+    raise exception 'E284: promo_corridas_a_vincular tem de ser security_invoker=false';
+  end if;
+  if has_table_privilege('authenticated', 'public.promo_corrida_do_loggi', 'SELECT') then
+    revoke select on public.promo_corrida_do_loggi from authenticated;
+    raise warning 'E284: SELECT de authenticated em promo_corrida_do_loggi revogado';
+  end if;
+  if not has_table_privilege('authenticated', 'public.promo_corridas_a_vincular', 'SELECT') then
+    raise exception 'E284: authenticated precisa ler a visao promo_corridas_a_vincular';
   end if;
   raise notice 'E284: recebimento da corrida do Loggi e despachante de minuto em minuto prontos';
 end
