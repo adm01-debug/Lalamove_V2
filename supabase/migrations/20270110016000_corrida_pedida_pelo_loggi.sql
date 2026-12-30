@@ -14,12 +14,15 @@
 -- ou com o clique de uma pessoa.
 --
 -- Contrato: `corrida.solicitada` v1 e `corrida.status` v1 do kit promo-tarefas. Depende da 20270110012000 (mascara).
+-- A mascara de texto livre ja existe em producao; `mascarar_telefones_json` nasce na 20270110014000, a gemea dela.
+-- A guarda confere as duas pelo nome puro, porque esta pode entrar na main antes da gemea.
 -- Rodar de novo da o mesmo resultado. Reversao: supabase/rollbacks/20270110016000_corrida_pedida_pelo_loggi.sql
 
 DO $$
 BEGIN
-  IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NULL THEN
-    RAISE EXCEPTION 'Aplique antes a 20270110012000 (mascara de telefone).';
+  IF to_regprocedure('public.mascarar_telefones(text)') IS NULL
+     OR to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NULL THEN
+    RAISE EXCEPTION 'Aplique antes a 20270110012000 e a 20270110014000 (mascara de telefone).';
   END IF;
 END $$;
 
