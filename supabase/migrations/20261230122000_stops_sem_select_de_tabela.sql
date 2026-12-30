@@ -105,7 +105,10 @@ DECLARE
 BEGIN
   FOREACH alvo IN ARRAY ARRAY['drivers', 'lalamove_orders', 'lalamove_stops'] LOOP
     IF has_table_privilege('authenticated', 'public.' || alvo, 'SELECT') THEN
-      RAISE EXCEPTION '% continua legivel inteira por authenticated', alvo;
+      -- No replay do zero a 20260828000003 faz GRANT ALL ON ALL TABLES e o que a fecha
+      -- vem numa migration desta mesma leva (PR irma): fecha aqui e segue.
+      RAISE WARNING '% ainda legivel por authenticated: SELECT revogado nesta migration', alvo;
+      EXECUTE format('REVOKE SELECT ON public.%I FROM authenticated', alvo);
     END IF;
     IF has_table_privilege('anon', 'public.' || alvo, 'SELECT') THEN
       RAISE EXCEPTION '% continua legivel por anon', alvo;
