@@ -365,6 +365,15 @@ echo "--- agregados_de_entrega.test.sql"
   cat "$HERE/agregados_de_entrega.test.sql"
 } | run_sql
 
+# 796: telefone de cliente/motorista fora do alcance de operador e visualizador.
+# Banco proprio; a migration entra entre as duas metades do teste (antes e depois).
+echo "--- pii_telefone_796.test.sql"
+{
+  cat "$HERE/pii_telefone_796.setup.sql" "$HERE/pii_telefone_796.test.sql"
+  cat "$MIG/20270110007000_pii_telefone_restrito_796.sql"
+  cat "$HERE/pii_telefone_796.test.sql"
+} | run_sql
+
 # AT-12: suite negativa de RLS. Roda por ultimo porque liga RLS nas tabelas
 # (05_policies_rls.sql), o que mudaria o resultado dos cenarios acima caso
 # rodasse antes; os cenarios rodam como superusuario e nao sao afetados.
