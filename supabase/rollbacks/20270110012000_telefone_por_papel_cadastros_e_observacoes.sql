@@ -15,8 +15,9 @@ BEGIN
   ) AS t(tabela, regra) LOOP
     -- A regra que a main tinha volta antes da da equipe: ela e que libera a leitura das colunas de drivers,
     -- e a migration a apagou. Sem ela, a consulta que a main ja fazia perde a coluna.
-    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.regra, alvo.tabela);
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', 'Cadastros externos: administrador e gerente leem', alvo.tabela);
     EXECUTE format('CREATE POLICY %I ON public.%I FOR SELECT TO authenticated USING (true)', 'Cadastros externos: administrador e gerente leem', alvo.tabela);
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.regra, alvo.tabela);
     EXECUTE format('CREATE POLICY %I ON public.%I FOR SELECT TO authenticated USING (true)', alvo.regra, alvo.tabela);
     EXECUTE format('REVOKE ALL ON public.%I FROM anon, authenticated', alvo.tabela);
     EXECUTE format('GRANT SELECT ON public.%I TO authenticated', alvo.tabela);
