@@ -14,6 +14,9 @@ const SCRIPT = runOf(stepsOf(jobOf(FONTE, 'avisa'))[0]);
 const TITULO = 'Workflow falhando na main: CI/CD';
 
 // `gh` de mentira: responde os GETs a partir de GH_FIXTURE e anota as escritas.
+// Sem extensao nos dois arquivos, o Node 24 le `gh` como ES module e
+// `require` estoura ('require is not defined in ES module scope'). O .cjs
+// fixa CommonJS nos dois lados, sem depender da versao do Node.
 const GH = `#!/usr/bin/env node
 const fs = require('node:fs');
 const args = process.argv.slice(2);
@@ -55,13 +58,13 @@ const CONCORRENCIA = ['Canceling since a higher priority waiting request for eNe
 function rodar({ runs, evento = runs[0], aberta = false, pendentes = [], jobs = {}, notas = {}, nome = 'CI/CD' }) {
   const tmp = mkdtempSync(join(tmpdir(), 'avisa-'));
   try {
-    writeFileSync(join(tmp, 'gh'), GH);
-    chmodSync(join(tmp, 'gh'), 0o755);
+    writeFileSync(join(tmp, 'gh.cjs'), GH);
+    chmodSync(join(tmp, 'gh.cjs'), 0o755);
     const log = join(tmp, 'log');
     writeFileSync(log, '');
     const corpo = `Último run com falha: antigo\n<!-- pendentes:${JSON.stringify(pendentes)} -->`;
     const porRun = Object.fromEntries([...runs, evento].map((x) => [x.id, [job('build', x.conclusion)]]));
-    const r = spawnSync('bash', ['-c', SCRIPT], {
+    const r = spawnSync('bash', ['-c', SCRIPT.replace(/\bgh /g, 'gh.cjs ')], {
       encoding: 'utf8',
       env: {
         PATH: `${tmp}${delimiter}${process.env.PATH}`,
