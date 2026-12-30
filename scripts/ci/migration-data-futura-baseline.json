@@ -290,6 +290,7 @@
   "20261231160000_login_lockout_so_service_role.sql",
   "20261231170000_bitrix24_sync_claim_devolve_pending.sql",
   "20261231180000_edge_secrets_resend.sql",
+  "20261231123000_escrita_sensivel_exige_mfa.sql",
   "20261231190000_recupera_migrations_orfas.sql",
   "20261231200000_escalonamento_inclui_canal_zapp.sql",
   "20261231220000_cron_jobs_so_service_role.sql",
