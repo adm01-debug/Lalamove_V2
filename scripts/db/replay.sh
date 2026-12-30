@@ -67,11 +67,18 @@ problema() {
   return 0
 }
 
-# Marcador "exige:" em replay-excecoes: a migration daquele nome usa objeto que nasce numa
-# migration de carimbo posterior. No replay, a exigida roda aqui e volta a ser pulada na vez
-# dela. Sem guarda de ciclo: dependencia que volta para si mesma e erro de quem escreveu.
+# Marcador "exige:" em replay-excecoes: a migration daquele nome depende de uma migration de
+# carimbo posterior. O replay aplica as exigidas, nesta ordem, quando chega nesta migration.
 aplicadas=" "
 ja_aplicada() { case "$aplicadas" in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
+
+# Depuracao: REPLAY_ATE=arquivo.sql para o ensaio no arquivo, deixando o banco de pe para
+# consulta. So vale quando o script sobe o proprio cluster (sem PGHOST de fora).
+if [ -n "${REPLAY_ATE:-}" ]; then
+  limpar() { echo "banco deixado de pe: PGHOST=$PGHOST PGPORT=$PGPORT BANCO=$BANCO"; }
+  trap limpar EXIT
+fi
+parar_em() { [ -n "${REPLAY_ATE:-}" ] && [ "$1" = "$REPLAY_ATE" ]; }
 
 for arquivo in "$MIG"/*.sql; do
   nome="$(basename "$arquivo")"
@@ -81,14 +88,26 @@ for arquivo in "$MIG"/*.sql; do
     echo "ADIANTADA $nome"
     continue
   fi
-  if [ -f "$EXC/$nome" ]; then
-    while IFS= read -r exigida; do
+  if [ -f "$EXC/$nome" ] && grep -q '^-- exige: ' "$EXC/$nome"; then
+    for exigida in $(sed -n 's/^-- exige: //p' "$EXC/$nome" | tr ',' ' '); do
       [ -f "$MIG/$exigida" ] || { problema "$nome exige $exigida, que nao existe"; continue; }
       if ja_aplicada "$exigida"; then continue; fi
-      aplicar "$MIG/$exigida" || problema "$nome exige $exigida, que falhou ao aplicar"
-      aplicadas="$aplicadas$exigida "
-      echo "ADIANTADA $exigida (exigida por $nome)"
-    done < <(sed -n 's/^-- exige: //p' "$EXC/$nome")
+      # A exigida leva o proprio ajuste primeiro (a excecao sozinha pode nem ter "-- erro:").
+      arquivos=()
+      if [ -f "$EXC/$exigida" ] && ! grep -q '^-- exige: ' "$EXC/$exigida"; then
+        arquivos=("$EXC/$exigida")
+      fi
+      arquivos+=("$MIG/$exigida")
+      if aplicar "${arquivos[@]}"; then
+        aplicadas="$aplicadas$exigida "
+        echo "ADIANTADA $exigida (exigida por $nome)"
+      else
+        echo "--- erro ao aplicar $exigida ---" >&2
+        cat "$TMP/erro" >&2
+        problema "$nome exige $exigida, que falhou ao aplicar"
+      fi
+    done
+    parar_em "$nome" && exit 0
   fi
   total=$((total + 1))
   # pg_cron, pg_net e vault nao existem no Postgres puro: os schemas sao stubs.
