@@ -9,4 +9,9 @@ declare global {
   var __BUILD_ID__: string | undefined;
 }
 
+interface ImportMetaEnv {
+  // E212: ref do Supabase de producao, injetado por `define` no build.
+  readonly VITE_SUPABASE_REF_PRODUCAO__RAW?: string;
+}
+
 export {};
