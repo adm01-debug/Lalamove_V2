@@ -42,7 +42,7 @@ describe('cliente Supabase na previa', () => {
       expect(r.error?.code).toBe('PREVIA_SO_LEITURA');
       expect(r.status).toBe(403);
     }
-    expect(supabase.rpc('qualquer_coisa').error?.code).toBe('PREVIA_SO_LEITURA');
+    expect(supabase.rpc('acknowledge_alert').error?.code).toBe('PREVIA_SO_LEITURA');
   });
 
   it('deixa a leitura passar', async () => {
