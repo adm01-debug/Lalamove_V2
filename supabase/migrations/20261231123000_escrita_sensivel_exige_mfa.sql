@@ -10,6 +10,17 @@
 -- aqui (as visoes mascaradas tem PR propria). O service_role continua passando
 -- porque as edges e os cron rodam com ele, e ele ja e privilegio.
 --
+-- Reversao: desfaz a E166 e devolve as policies de escrita so por papel (sem segundo
+-- fator), como estavam antes. Os nomes abaixo sao os que a migration substitui.
+--   drop policy if exists "Operators can update orders" on public.lalamove_orders; recriar com USING/WITH CHECK por papel.
+--   drop policy if exists "Managers can delete orders" on public.lalamove_orders; recriar com USING/WITH CHECK por papel.
+--   drop policy if exists "Managers can insert drivers" on public.drivers; recriar com USING/WITH CHECK por papel.
+--   drop policy if exists "Managers can update drivers" on public.drivers; recriar com USING/WITH CHECK por papel.
+--   drop policy if exists "Admins can delete drivers" on public.drivers; recriar com USING/WITH CHECK por papel.
+--   drop policy if exists "Managers can update stops" on public.lalamove_stops; recriar com USING/WITH CHECK por papel.
+--   drop policy if exists "Admins can delete stops" on public.lalamove_stops; recriar com USING/WITH CHECK por papel.
+-- (o SQL completo de volta esta no historico; nao se recria DELETE sem pedido do dono)
+--
 -- Idempotente: drop + create das mesmas policies; o bloco final aborta se
 -- alguma escrita sensivel ficar sem o segundo fator.
 
