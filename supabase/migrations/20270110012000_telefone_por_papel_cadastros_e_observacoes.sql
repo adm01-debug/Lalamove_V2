@@ -96,9 +96,7 @@ GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, serv
 
 -- `mascarar_telefones_json(jsonb)` e criada pela 014000 (a gemea desta); aqui ela so e usada.
 -- Criar nos dois lados dava "already exists" na segunda passada do conferente, e dropa-la na volta daqui
--- falhava com "must be owner" porque quem a criou foi a outra migration. Manter um dono so resolve os dois.  END IF;
-END
-$cria$;
+-- falhava com "must be owner" porque quem a criou foi a outra migration. Manter um dono so resolve os dois.
 REVOKE ALL ON FUNCTION public.mascarar_telefones_json(jsonb) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones_json(jsonb) TO authenticated, service_role;
 
