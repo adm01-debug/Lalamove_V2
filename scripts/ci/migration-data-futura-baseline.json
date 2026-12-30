@@ -280,6 +280,7 @@
   "20261228140000_network_access_guard.sql",
   "20261229000000_alerta_canal_zapp_substitui_bitrix.sql",
   "20261230120000_network_access_blocked_ips.sql",
+  "20261230125000_orders_operator_view_le_pela_visao.sql",
   "20261230130000_rate_limit_logs_sem_insert_usuario.sql",
   "20261231100000_zapp_grupos_colaboradores.sql",
   "20261231110000_email_has_account.sql",
