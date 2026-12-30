@@ -1,34 +1,30 @@
 -- Volta da 20270110014000. Fica fora de supabase/migrations para nunca ser aplicada em fila.
 -- So para emergencia, com decisao do dono: devolve a leitura e a mascara como a 20270110012000 deixou.
+-- A 014000 nao recria `mascarar_telefones`: ela so ajusta a permissao, e o corpo em producao nao muda.
+-- Conferido no banco de producao (prosrc md5 bca77231d3a7f22d4b802641243a1d4a): o regex e o de UMA linha,
+-- sem o grupo de DDD e sem o ramo de fixo. Gravar o da 010000 aqui devolveria um corpo diferente do original.
 CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text)
 RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
   SELECT regexp_replace(
            p_texto,
-           '(?<!\d)(?:(?:\+?55[\s.-]?)?\(?\d{2}\)?[\s.-]?9?[\s.-]?\d{4}[\s.-]?\d{4}|9\d{4}[\s.-]?\d{4}|[2-5]\d{3}-\d{4})(?!\d)',
+           '(?<!\d)(\+?55[\s.-]?)?\(?\d{2}\)?[\s.-]?9?[\s.-]?\d{4}[\s.-]?\d{4}(?!\d)',
            '***RESTRITO***', 'g');
 $$;
 REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
 
-CREATE OR REPLACE FUNCTION public.mascarar_telefones_json(p_valor jsonb)
-RETURNS jsonb LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
+-- `mascarar_telefones_json` nasce na 014000: a volta a tira. O bloco falha em vez de deixar o corpo da
+-- migration no ar, que seria o mesmo que nao desfazer.
+DO $do$
 BEGIN
-  RETURN CASE jsonb_typeof(p_valor)
-    WHEN 'object' THEN (
-      SELECT COALESCE(jsonb_object_agg(e.chave, CASE
-               WHEN e.chave ~* '(phone|telefone|celular|whats)' AND jsonb_typeof(e.valor) IN ('string', 'number')
-               THEN to_jsonb('***RESTRITO***'::text) ELSE public.mascarar_telefones_json(e.valor) END), '{}'::jsonb)
-        FROM jsonb_each(p_valor) e(chave, valor))
-    WHEN 'array' THEN (
-      SELECT COALESCE(jsonb_agg(public.mascarar_telefones_json(e.valor) ORDER BY e.n), '[]'::jsonb)
-        FROM jsonb_array_elements(p_valor) WITH ORDINALITY e(valor, n))
-    WHEN 'string' THEN to_jsonb(public.mascarar_telefones(p_valor #>> '{}'))
-    ELSE p_valor
-  END;
-END;
-$$;
-REVOKE ALL ON FUNCTION public.mascarar_telefones_json(jsonb) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.mascarar_telefones_json(jsonb) TO authenticated, service_role;
+  IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NOT NULL THEN
+    EXECUTE 'DROP FUNCTION public.mascarar_telefones_json(jsonb)';
+  END IF;
+  IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NOT NULL THEN
+    RAISE EXCEPTION 'a volta da 014000 nao conseguiu tirar mascarar_telefones_json';
+  END IF;
+END
+$do$;
 
 DROP POLICY IF EXISTS "gerencia le snapshot uapi" ON public.lalamove_uapi_snapshot;
 DROP POLICY IF EXISTS "equipe le snapshot uapi" ON public.lalamove_uapi_snapshot;

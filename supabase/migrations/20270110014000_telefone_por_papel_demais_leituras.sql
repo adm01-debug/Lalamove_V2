@@ -19,7 +19,10 @@
 REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
 
-CREATE OR REPLACE FUNCTION public.mascarar_telefones_json(p_valor jsonb)
+-- `mascarar_telefones_json` nasce aqui: nao existe em producao nem na main, entao `CREATE` e o certo.
+-- `CREATE OR REPLACE` nao serve: em producao `mascarar_telefones` pertence a `postgres` e a JSON herda o
+-- dono de quem a cria; o `conferir-entrega` recusou o `REPLACE` com "must be owner of function".
+CREATE FUNCTION public.mascarar_telefones_json(p_valor jsonb)
 RETURNS jsonb LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
 BEGIN
   RETURN CASE jsonb_typeof(p_valor)
