@@ -371,8 +371,12 @@ echo "--- pii_telefone_796.test.sql"
 {
   cat "$HERE/pii_telefone_796.setup.sql" "$HERE/pii_telefone_796.test.sql"
   cat "$MIG/20270110007000_pii_telefone_restrito_796.sql"
+  # O teste le por papel: cada leitura e uma conexao propria (`\connect`), entao
+  # aqui e psql direto no container, sem o `-f -` do run_sql (uma transacao so).
+  docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 -f -
   cat "$HERE/pii_telefone_796.test.sql"
-} | run_sql
+  docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 -f -
+}
 
 # AT-12: suite negativa de RLS. Roda por ultimo porque liga RLS nas tabelas
 # (05_policies_rls.sql), o que mudaria o resultado dos cenarios acima caso

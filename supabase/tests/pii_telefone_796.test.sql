@@ -34,9 +34,9 @@ VALUES ('00000000-0000-0000-0000-0000000000b1', 'Motorista 796', '+5541900000007
 \set QUIET off
 SELECT set_config('teste.uid', '00000000-0000-0000-0000-000000000093', false) \g /dev/null
 \set esperado '+5541900000001'
-SELECT (customer_phone::text) AS v FROM public.lalamove_orders \gset
-\if :v <> :esperado
-\echo '796: nao foi possivel provar o buraco antes do patch (veio' :v)'
+SELECT count(*) AS erros FROM public.lalamove_orders WHERE (customer_phone::text) IS DISTINCT FROM '+5541900000001' \gset
+\if :erros <> 0
+\echo '796: nao foi possivel provar o buraco antes do patch'
 \q
 \endif
 \echo '796: confirmado o buraco (telefone cru legivel pela tabela)'
@@ -49,8 +49,9 @@ SELECT (customer_phone::text) AS v FROM public.lalamove_orders \gset
 --
 -- Uma conexao por leitura: e o unico jeito de a leitura acontecer de fato como o papel
 -- (ver nota do bloco 1). O uid entra por `-v uid=...`, e `\gset` traz o valor de volta.
-\set QUIET on
 \set ON_ERROR_STOP on
+\set ECHO queries on
+\set QUIET on
 
 \connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated"
 \set QUIET off
@@ -91,48 +92,25 @@ SELECT (customer_phone::text) AS v FROM public.lalamove_orders WHERE lalamove_id
 \set QUIET off
 
 -- O que cada conexao leu volta aqui para ser conferido.
--- Uma comparacao por leitura. Dentro de `DO` o `:'x'` nao e interpolado, por isso os
--- asserts sao condicionais do proprio psql: `\if :var <> texto`, sem aspas.
-\set mascara ***RESTRITO***
-\set nulo <nulo>
-\if :admin_v <> +5541900000001
-\echo '796: admin devia ver o numero inteiro, veio' :admin_v
-\q
-\endif
-\if :gerente_v <> +5541900000008
-\echo '796: manager devia ver o contato de coleta inteiro, veio' :gerente_v
-\q
-\endif
-\if :gerente2_v <> +5541900000008
-\echo '796: manager devia ver o contato de coleta inteiro, veio' :gerente2_v
-\q
-\endif
-\if :operador_v <> :mascara
-\echo '796: operador devia ver a mascara, veio' :operador_v
-\q
-\endif
-\if :leitor_v <> :mascara
-\echo '796: leitor devia ver a mascara, veio' :leitor_v
-\q
-\endif
-\if :mot_oper_v <> :mascara
-\echo '796: telefone do motorista devia sair mascarado para operador, veio' :mot_oper_v
-\q
-\endif
-\if :mot_admin_v <> +5541900000007
-\echo '796: admin devia ver o telefone do motorista, veio' :mot_admin_v
-\q
-\endif
-\if :sempapel_v <> :nulo
-\echo '796: quem nao tem papel leu o pedido pela visao:' :sempapel_v
-\q
-\endif
-\if :status_oper_v <> PENDING
-\echo '796: operador perdeu o SELECT das colunas sem telefone:' :status_oper_v
-\q
-\endif
-\if :servico_v <> +5541900000001
-\echo '796: service_role perdeu o numero inteiro:' :servico_v
+-- Dentro de `DO` o `:'x'` nao e interpolado, por isso as conferencias sao SQL comum:
+-- `\gset` recebe a contagem de leituras que nao bateram, e `\if` reclama.
+\set QUIET on
+SELECT
+  (:admin_v      IS DISTINCT FROM '+5541900000001')::int
++ (:gerente_v    IS DISTINCT FROM '+5541900000008')::int
++ (:gerente2_v   IS DISTINCT FROM '+5541900000008')::int
++ (:operador_v   IS DISTINCT FROM '***RESTRITO***')::int
++ (:leitor_v     IS DISTINCT FROM '***RESTRITO***')::int
++ (:mot_oper_v   IS DISTINCT FROM '***RESTRITO***')::int
++ (:mot_admin_v  IS DISTINCT FROM '+5541900000007')::int
++ (:sempapel_v   IS DISTINCT FROM '<nulo>')::int
++ (:status_oper_v IS DISTINCT FROM 'PENDING')::int
++ (:servico_v    IS DISTINCT FROM '+5541900000001')::int
+  AS erros \gset
+\set QUIET off
+\echo '796: erros=' :erros
+\if :erros <> 0
+\echo '796: conferencia da visao falhou. admin' :admin_v '| gerente' :gerente_v :gerente2_v '| operador' :operador_v '| leitor' :leitor_v '| motorista' :mot_oper_v :mot_admin_v '| sem papel' :sempapel_v '| status' :status_oper_v '| servico' :servico_v
 \q
 \endif
 \echo '796: visao confere (admin/manager inteiro, operador/leitor mascarado, sem papel nada)'
