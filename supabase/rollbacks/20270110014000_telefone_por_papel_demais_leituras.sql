@@ -3,8 +3,24 @@
 -- A 014000 nao recria `mascarar_telefones`: ela so ajusta a permissao, e o corpo em producao nao muda.
 -- Conferido lendo o prosrc no banco de producao: o regex e o de UMA linha,
 -- sem o grupo de DDD e sem o ramo de fixo. Gravar o da 010000 aqui devolveria um corpo diferente do original.
--- `mascarar_telefones_json` nasce na 012000: a volta dela tira a funcao, depois das views que a chamam.
--- Aqui nada a desfazer nela; so a permissao, que a 012000 restaura.
+-- `mascarar_telefones_json` nasce aqui: a volta a tira. `SET LOCAL ROLE` troca para o dono da funcao antes do
+-- DROP, porque quem aplica (postgres) pode nao ser o dono (no ensaio a funcao nasce de supabase_admin).
+DO $do$
+DECLARE
+  v_dono text;
+BEGIN
+  IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NOT NULL THEN
+    SELECT pg_get_userbyid(p.proowner) INTO v_dono
+      FROM pg_proc p WHERE p.oid = to_regprocedure('public.mascarar_telefones_json(jsonb)');
+    IF v_dono <> current_user THEN EXECUTE format('SET LOCAL ROLE %I', v_dono); END IF;
+    EXECUTE 'DROP FUNCTION public.mascarar_telefones_json(jsonb)';
+    EXECUTE 'RESET ROLE';
+  END IF;
+  IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NOT NULL THEN
+    RAISE EXCEPTION 'a volta da 014000 nao conseguiu tirar mascarar_telefones_json';
+  END IF;
+END
+$do$;
 DROP POLICY IF EXISTS "gerencia le snapshot uapi" ON public.lalamove_uapi_snapshot;
 DROP POLICY IF EXISTS "equipe le snapshot uapi" ON public.lalamove_uapi_snapshot;
 CREATE POLICY "equipe le snapshot uapi" ON public.lalamove_uapi_snapshot FOR SELECT TO authenticated

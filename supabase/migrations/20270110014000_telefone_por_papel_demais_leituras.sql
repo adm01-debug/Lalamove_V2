@@ -19,9 +19,32 @@
 REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
 
--- `mascarar_telefones_json(jsonb)` e criada pela 012000 (a gemea desta, que vem antes pela data): aqui ela
--- so e usada, e o grant reforca a permissao. Quem cria e sempre a primeira que escreve nela, e so a volta
--- dessa migration consegue dropa-la (o dono e ela).
+-- `mascarar_telefones_json(jsonb)` nao existe em producao nem na main: nasce aqui. `CREATE FUNCTION` basta (so
+-- exige o schema) e, embrulhado no `to_regprocedure`, a segunda passada do conferente nao falha com
+-- "already exists". Quem cria e o dono, entao so esta migration consegue tira-la.
+DO $cria$
+BEGIN
+  IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NULL THEN
+    EXECUTE $fn$CREATE FUNCTION public.mascarar_telefones_json(p_valor jsonb)
+RETURNS jsonb LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $corpo$
+BEGIN
+  RETURN CASE jsonb_typeof(p_valor)
+    WHEN 'object' THEN (
+      SELECT COALESCE(jsonb_object_agg(e.chave, CASE
+               WHEN e.chave ~* '(phone|telefone|celular|whats)' AND jsonb_typeof(e.valor) IN ('string', 'number')
+               THEN to_jsonb('***RESTRITO***'::text) ELSE public.mascarar_telefones_json(e.valor) END), '{}'::jsonb)
+        FROM jsonb_each(p_valor) e(chave, valor))
+    WHEN 'array' THEN (
+      SELECT COALESCE(jsonb_agg(public.mascarar_telefones_json(e.valor) ORDER BY e.n), '[]'::jsonb)
+        FROM jsonb_array_elements(p_valor) WITH ORDINALITY e(valor, n))
+    WHEN 'string' THEN to_jsonb(public.mascarar_telefones(p_valor #>> '{}'))
+    ELSE p_valor
+  END;
+END;
+$corpo$$fn$;
+  END IF;
+END
+$cria$;
 REVOKE ALL ON FUNCTION public.mascarar_telefones_json(jsonb) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones_json(jsonb) TO authenticated, service_role;
 
