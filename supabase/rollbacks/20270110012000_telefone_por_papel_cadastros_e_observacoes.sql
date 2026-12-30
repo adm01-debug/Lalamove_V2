@@ -15,10 +15,7 @@ BEGIN
   ) AS t(tabela, regra) LOOP
     -- A regra da equipe e a antiga existem ao mesmo tempo depois da volta, como antes da migration: a antiga
     -- e que libera a coluna de drivers na consulta que a main ja fazia.
-    -- Se a regra da equipe ja esta de volta (segunda passada), nao recria.
-    IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND tablename = alvo.tabela AND policyname = alvo.regra) THEN
-      EXECUTE format('CREATE POLICY %I ON public.%I FOR SELECT TO authenticated USING (true)', alvo.regra, alvo.tabela);
-    END IF;
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', alvo.regra, alvo.tabela);
     EXECUTE format('REVOKE ALL ON public.%I FROM anon, authenticated', alvo.tabela);
     EXECUTE format('GRANT SELECT ON public.%I TO authenticated', alvo.tabela);
   END LOOP;
@@ -32,8 +29,16 @@ GRANT SELECT ON public.vw_cadastros_externos, public.vw_colaboradores TO authent
 REVOKE SELECT ON public.drivers, public.lalamove_orders FROM authenticated;
 GRANT SELECT ON public.drivers, public.lalamove_orders TO authenticated;
 
--- O corpo da `mascarar_telefones(text)` nao muda na ida: a 012000 so ajusta a permissao. Recriar aqui daria
--- um corpo diferente do que esta em producao. A permissao volta com o revoke/grant abaixo.
+-- Devolve a mesma expressao da main (a 009000), sem o zero da operadora e sem o celular de 9 digitos que a
+-- ida passou a pegar. As bordas `(?<![[:alnum:]-])`/`(?![[:alnum:]-])` deixam passar periodo de anos
+-- ("2024-2025") e codigo com letra junto ("OS1234"), como a ida.
+CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text)
+RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
+  SELECT regexp_replace(
+           p_texto,
+           '(?<![[:alnum:]-])(?:(?:\+?55[\s.-]?)?\(?[1-9]\d\)?[\s.-]?)?(9\d{4}|[2-9]\d{3})[\s.-]?(\d{4})(?![[:alnum:]-])',
+           '***RESTRITO***', 'g');
+$$;
 REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
 
