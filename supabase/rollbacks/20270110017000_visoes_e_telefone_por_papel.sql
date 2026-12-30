@@ -14,6 +14,7 @@
 DO $$
 DECLARE
   alvo text;
+  leitura text;
   escrita text;
 BEGIN
   FOREACH alvo IN ARRAY ARRAY[
@@ -27,6 +28,12 @@ BEGIN
   END LOOP;
 
   FOREACH alvo IN ARRAY ARRAY['lalamove_stops', 'notification_messages'] LOOP
+    -- Leitura: todas menos a do telefone. A volta nunca devolve leitura de telefone direto na tabela,
+    -- nem que seja para "repor o original". Escrita: todas as colunas, como estava antes.
+    SELECT string_agg(quote_ident(attname), ', ' ORDER BY attnum) INTO leitura
+      FROM pg_attribute
+     WHERE attrelid = ('public.' || alvo)::regclass AND attnum > 0 AND NOT attisdropped
+       AND attname <> (CASE alvo WHEN 'lalamove_stops' THEN 'contact_phone' ELSE 'recipient_phone' END);
     SELECT string_agg(quote_ident(attname), ', ' ORDER BY attnum) INTO escrita
       FROM pg_attribute
      WHERE attrelid = ('public.' || alvo)::regclass AND attnum > 0 AND NOT attisdropped;
@@ -35,7 +42,7 @@ BEGIN
     -- monta a instrucao inteira em texto e executa.
     EXECUTE 'REVOKE SELECT, INSERT, UPDATE ON public.' || quote_ident(alvo) || ' FROM anon, authenticated';
     -- Volta ao estado medido em producao: a leitura era por coluna, cobrindo a tabela inteira.
-    EXECUTE 'GRANT SELECT (' || escrita || ') ON public.' || quote_ident(alvo) || ' TO authenticated';
+    EXECUTE 'GRANT SELECT (' || leitura || ') ON public.' || quote_ident(alvo) || ' TO authenticated';
     EXECUTE 'GRANT INSERT (' || escrita || '), UPDATE (' || escrita || ') ON public.' || quote_ident(alvo) || ' TO authenticated';
   END LOOP;
 END
