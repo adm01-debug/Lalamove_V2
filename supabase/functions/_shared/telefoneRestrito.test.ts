@@ -1,6 +1,4 @@
-// deno-lint-ignore no-unused-vars -- so para ver o aviso do ESLint
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import { assert, assertEquals, assertMatch } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { completarTelefones, mascararTelefones, ocultarTelefones, reporTelefones, TELEFONE_RESTRITO } from "./telefoneRestrito.ts";
 
 const GUARDADAS = [
