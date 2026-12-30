@@ -90,13 +90,18 @@ $$;
 -- `mascarar_telefones(text)` ja existe em producao (a 009000 a criou): recriar dava "already exists with
 -- same argument types" e o conferente manda nao mexer no corpo dela. A 012000 so ajusta a permissao.
 -- `mascarar_telefones_json(jsonb)` nasce aqui: por isso `CREATE FUNCTION`, que exige so o schema, e nao o
--- `CREATE OR REPLACE`, que exige ser o dono da funcao.
+-- `CREATE OR REPLACE`, que exige ser o dono da funcao. Fica dentro de um `DO` que so cria quando ela nao
+-- existe, porque a mesma migration e aplicada duas vezes no ensaio (aplicar e repetir) e o `CREATE FUNCTION`
+-- puro falhava na segunda com "already exists".
 REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
 
 -- O mesmo dentro de um json: campo com nome de telefone sai inteiro; os outros textos passam pela funcao de cima.
-CREATE FUNCTION public.mascarar_telefones_json(p_valor jsonb)
-RETURNS jsonb LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
+DO $cria$
+BEGIN
+  IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NULL THEN
+    EXECUTE $fn$CREATE FUNCTION public.mascarar_telefones_json(p_valor jsonb)
+RETURNS jsonb LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $corpo$
 BEGIN
   RETURN CASE jsonb_typeof(p_valor)
     WHEN 'object' THEN (
@@ -111,7 +116,10 @@ BEGIN
     ELSE p_valor
   END;
 END;
-$$;
+$corpo$$fn$;
+  END IF;
+END
+$cria$;
 REVOKE ALL ON FUNCTION public.mascarar_telefones_json(jsonb) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones_json(jsonb) TO authenticated, service_role;
 
