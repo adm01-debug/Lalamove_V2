@@ -123,17 +123,6 @@ export default function RateLimitDashboardPage() {
     setWhitelistData({ ip: '', description: '', cidrRange: '' });
   };
 
-  const parseDuration = (duration: string): number => {
-    const units: Record<string, number> = {
-      '1h': 3600000,
-      '6h': 21600000,
-      '24h': 86400000,
-      '7d': 604800000,
-      '30d': 2592000000,
-    };
-    return units[duration] || 86400000;
-  };
-
   if (isError) {
     return <QueryState isError error={error} onRetry={refetch} />;
   }
@@ -511,3 +500,15 @@ export default function RateLimitDashboardPage() {
     </PermissionGate>
   );
 }
+
+const UNIDADES_DE_DURACAO: Record<string, number> = {
+  '1h': 3600000,
+  '6h': 21600000,
+  '24h': 86400000,
+  '7d': 604800000,
+  '30d': 2592000000,
+};
+
+// Fica fora do componente: o corpo do componente e render, e `Date.now` la
+// dentro e apontado como impuro pelo react-hooks/purity.
+const parseDuration = (duration: string): number => UNIDADES_DE_DURACAO[duration] || 86400000;
