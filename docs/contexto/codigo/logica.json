@@ -215,7 +215,7 @@
     "barramento_t"
    ],
    "export_default": null,
-   "linhas": 209,
+   "linhas": 212,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -397,7 +397,7 @@
     "lalamove_pedido_t"
    ],
    "export_default": null,
-   "linhas": 472,
+   "linhas": 516,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -558,7 +558,7 @@
     "barramento_views_t"
    ],
    "export_default": null,
-   "linhas": 87,
+   "linhas": 97,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -579,7 +579,7 @@
     "views_t"
    ],
    "export_default": null,
-   "linhas": 467,
+   "linhas": 535,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

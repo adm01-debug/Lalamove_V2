@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `f12774808cfec2b7d1ead677f9c231703963f476` (2026-12-30T15:34:01-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `4977e48149f1868cc8955b9ea6cb5ecb9f0ee904` (2026-12-30T18:39:26-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -37,7 +37,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 |---|---|
 | arquivos_total | 2464 |
 | arquivos_codigo | 1677 |
-| linhas_codigo | 244510 |
+| linhas_codigo | 244635 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -330,8 +330,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - não gerado neste run (o gerador segue sem ele). npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (116)
-- inventario/estado/rotas.json (26)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (115)
+- inventario/estado/rotas.json (25)
 - package-lock.json (23)
 - supabase/migrations-ledger.txt (23)
 - package.json (20)
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-30 `4977e4814` fix(tipos): os tipos do front voltam a bater com o banco (#1883)
 - 2026-12-30 `f12774808` fix(seguranca): valida IP antes do INET, e itens.csv fala a realidade (24 itens ja entregues) (#1863)
 - 2026-12-30 `0dff10e5a` infra(ci): apply-migrations recusa aplicar em producao fora da main (#1874)
 - 2026-12-30 `027d01305` chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#1878)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-28 `e99970fe4` fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)
 - 2026-12-28 `efefe1324` fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)
 - 2026-12-28 `e40f95c30` chore(lint): passa a lintar as edge functions no eslint e no ratchet (#1839)
-- 2026-12-28 `34547131b` chore: atualiza o grafo do Graphify [auto] (#1852)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

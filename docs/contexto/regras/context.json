@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f12774808cfec2b7d1ead677f9c231703963f476",
+  "sha": "4977e48149f1868cc8955b9ea6cb5ecb9f0ee904",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-30 19:22 UTC",
+  "generated_at": "2026-12-30 21:50 UTC",
   "files_total": 2432,
   "code_files": 2110,
-  "code_lines": 293039
+  "code_lines": 293164
  },
  "version": "1.3.2",
- "facts_hash": "e7b9c97de3819fef",
+ "facts_hash": "27b9fb047b49bf23",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -33319,7 +33319,7 @@
   {
    "module": "src/integrations",
    "files": 23,
-   "lines": 6530,
+   "lines": 6655,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -118148,7 +118148,7 @@
   },
   "src/integrations/supabase/types/barramento.tables.ts": {
    "path": "src/integrations/supabase/types/barramento.tables.ts",
-   "lines": 209,
+   "lines": 212,
    "exports": [
     "type barramento_t"
    ]
@@ -118215,7 +118215,7 @@
   },
   "src/integrations/supabase/types/lalamove_pedido.tables.ts": {
    "path": "src/integrations/supabase/types/lalamove_pedido.tables.ts",
-   "lines": 472,
+   "lines": 516,
    "exports": [
     "type lalamove_pedido_t"
    ],
@@ -118260,14 +118260,14 @@
   },
   "src/integrations/supabase/types/views.barramento.tables.ts": {
    "path": "src/integrations/supabase/types/views.barramento.tables.ts",
-   "lines": 87,
+   "lines": 97,
    "exports": [
     "type barramento_views_t"
    ]
   },
   "src/integrations/supabase/types/views.tables.ts": {
    "path": "src/integrations/supabase/types/views.tables.ts",
-   "lines": 467,
+   "lines": 535,
    "exports": [
     "type views_t"
    ]
@@ -140220,10 +140220,22 @@
   }
  },
  "git": {
-  "sha": "f12774808cfec2b7d1ead677f9c231703963f476",
+  "sha": "4977e48149f1868cc8955b9ea6cb5ecb9f0ee904",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "4977e4814",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(tipos): os tipos do front voltam a bater com o banco (#1883)",
+    "files": [
+     "src/integrations/supabase/types/barramento.tables.ts",
+     "src/integrations/supabase/types/lalamove_pedido.tables.ts",
+     "src/integrations/supabase/types/views.barramento.tables.ts",
+     "src/integrations/supabase/types/views.tables.ts"
+    ]
+   },
    {
     "sha": "f12774808",
     "date": "2026-12-30",
@@ -140590,17 +140602,6 @@
      "supabase/tests/README.md",
      "supabase/tests/run.sh"
     ]
-   },
-   {
-    "sha": "dab7eeeed",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "security(llm-wh): repassa webhook sem service_role e sem IP do chamador (#1795)",
-    "files": [
-     "supabase/functions/llm-wh/forward.test.ts",
-     "supabase/functions/llm-wh/forward.ts",
-     "supabase/functions/llm-wh/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -140669,19 +140670,19 @@
     2
    ],
    [
-    "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
+    "src/integrations/supabase/types/barramento.tables.ts",
     1
    ],
    [
-    "performance-budget.json",
+    "src/integrations/supabase/types/lalamove_pedido.tables.ts",
     1
    ],
    [
-    "src/lib/__tests__/rateLimitIpInet.test.ts",
+    "src/integrations/supabase/types/views.barramento.tables.ts",
     1
    ],
    [
-    "src/pages/RateLimitDashboardPage.tsx",
+    "src/integrations/supabase/types/views.tables.ts",
     1
    ]
   ]

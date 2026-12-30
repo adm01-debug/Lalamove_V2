@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "f12774808cfec2b7d1ead677f9c231703963f476",
+  "commit": "4977e48149f1868cc8955b9ea6cb5ecb9f0ee904",
   "branch": "main",
-  "data_commit": "2026-12-30T15:34:01-03:00",
+  "data_commit": "2026-12-30T18:39:26-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "4977e4814",
+    "data": "2026-12-30",
+    "assunto": "fix(tipos): os tipos do front voltam a bater com o banco (#1883)"
+   },
    {
     "sha": "f12774808",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "4b90049ca",
     "data": "2026-12-27",
     "assunto": "fix(tests): timeout real e DOM limpo nos 9 testes herdados (#1825)"
-   },
-   {
-    "sha": "8ae39f945",
-    "data": "2026-12-27",
-    "assunto": "chore(db): permissoes das visoes de operador (#1828)"
    }
   ],
-  "arquivos_mudados_7d": 500,
+  "arquivos_mudados_7d": 502,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -144,12 +144,12 @@
     "mudancas": 186
    },
    {
-    "pasta": "src/components/orders",
-    "mudancas": 135
+    "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
+    "mudancas": 133
    },
    {
-    "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 134
+    "pasta": "src/components/orders",
+    "mudancas": 133
    },
    {
     "pasta": "src/components/layout",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 42
+    "mudancas": 46
    },
    {
     "pasta": "supabase/functions/geo-gateway",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 116
+    "mudancas": 115
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "package-lock.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2464,
   "arquivos_codigo": 1677,
-  "linhas_codigo": 244510,
+  "linhas_codigo": 244635,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -580,7 +580,7 @@
   },
   "src/integrations": {
    "arquivos": 23,
-   "linhas": 6530
+   "linhas": 6655
   },
   "src/lib": {
    "arquivos": 143,
@@ -725,12 +725,12 @@
    "linhas": 535
   },
   {
-   "arquivo": "src/pages/alert-configurations/AlertConfigCard.tsx",
-   "linhas": 534
+   "arquivo": "src/integrations/supabase/types/views.tables.ts",
+   "linhas": 535
   },
   {
-   "arquivo": "src/pages/OrdersPage.tsx",
-   "linhas": 517
+   "arquivo": "src/pages/alert-configurations/AlertConfigCard.tsx",
+   "linhas": 534
   }
  ],
  "qualidade": {
@@ -739,7 +739,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 10,
-  "arquivos_acima_500_linhas": 30
+  "arquivos_acima_500_linhas": 32
  },
  "todos": [
   {
