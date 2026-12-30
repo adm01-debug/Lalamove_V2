@@ -29,6 +29,10 @@ GRANT SELECT ON public.vw_cadastros_externos, public.vw_colaboradores TO authent
 REVOKE SELECT ON public.drivers, public.lalamove_orders FROM authenticated;
 GRANT SELECT ON public.drivers, public.lalamove_orders TO authenticated;
 
+-- A visao de avisos que a 014000 (a gemea desta) cria: sai na volta, senao fica lendo uma tabela que voltou
+-- a ser fechada. Se a gemea nao existir no banco, o DROP nao muda nada.
+DROP VIEW IF EXISTS public.alerts_sent_operator_view;
+
 -- Devolve a mesma expressao da main (a 009000), sem o zero da operadora e sem o celular de 9 digitos que a
 -- ida passou a pegar. As bordas `(?<![[:alnum:]-])`/`(?![[:alnum:]-])` deixam passar periodo de anos
 -- ("2024-2025") e codigo com letra junto ("OS1234"), como a ida.
