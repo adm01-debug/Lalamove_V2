@@ -47,6 +47,27 @@ REVOKE SELECT ON public.order_geo_events, public.lalamove_order_replacements FRO
 GRANT SELECT ON public.order_geo_events, public.lalamove_order_replacements TO authenticated;
 DROP VIEW IF EXISTS public.alerts_sent_operator_view;
 
+-- A 014000 recria `mascarar_telefones(text)` com regex novo e o CREATE OR REPLACE nao guarda o
+-- corpo anterior. O corpo anterior e o da 010000 (20270110009000), conferido byte a byte contra o
+-- que esta em producao (mesmo md5 do prosrc). A volta o devolve identico, com a permissao junto.
+CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text)
+RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
+  SELECT regexp_replace(
+           p_texto,
+           '(?<!\d)(\+?55[\s.-]?)?\(?\d{2}\)?[\s.-]?9?[\s.-]?\d{4}[\s.-]?\d{4}(?!\d)',
+           '***RESTRITO***', 'g');
+$$;
+REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
+
+DO $$
+BEGIN
+  IF to_regprocedure('public.mascarar_telefones(text)') IS NULL THEN
+    RAISE EXCEPTION 'a volta nao devolveu mascarar_telefones(text)';
+  END IF;
+END
+$$;
+
 -- A migration criou as duas funcoes de mascaramento de JSON e a volta nao as tirava: ficavam sobras.
 -- So dropa o que a migration criou. `mascarar_telefones(text)` fica: `drivers_safe_view` e
 -- `orders_operator_view` (as duas da main) dependem dela e o DROP derrubava a volta inteira com
