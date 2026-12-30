@@ -102,9 +102,8 @@ $$;
 REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
 
--- `mascarar_telefones_json(jsonb)` e criada pela 014000 (a gemea desta); aqui a permissao e reforcada.
-REVOKE ALL ON FUNCTION public.mascarar_telefones_json(jsonb) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.mascarar_telefones_json(jsonb) TO authenticated, service_role;
+-- `mascarar_telefones_json(jsonb)` nasce na 014000 (a gemea desta), que tambem poe a permissao; aqui so se usa.
+-- Esta migration pode entrar na main antes da gemea, entao aqui o nome nunca e citado isolado.
 
 CREATE OR REPLACE VIEW public.drivers_safe_view WITH (security_invoker = true) AS
  SELECT id,
@@ -192,7 +191,7 @@ CREATE OR REPLACE VIEW public.orders_operator_view WITH (security_invoker = true
     delivery_longitude,
         CASE
             WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN metadata
-            ELSE public.mascarar_telefones_json(metadata)
+            ELSE to_jsonb(public.mascarar_telefones(metadata::text))
         END AS metadata,
     created_at,
     updated_at,
