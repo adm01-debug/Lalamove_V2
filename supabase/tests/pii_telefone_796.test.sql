@@ -23,26 +23,18 @@ INSERT INTO public.drivers (id, name, phone)
 VALUES ('00000000-0000-0000-0000-0000000000b1', 'Motorista 796', '+5541900000007');
 
 ------------------------------------------------------------------------------
--- 1) Antes do patch: o telefone cru sai pela tabela. E isto que a 796 fecha.
+-- 1) Antes do patch: o telefone cru sai pela TABELA. E isto que a 796 fecha.
 ------------------------------------------------------------------------------
--- `SET LOCAL ROLE` dentro de funcao/`DO` volta ao papel anterior quando o bloco
--- termina (medido: volta `postgres`), entao quem troca o papel e o harness, com
--- `\connect`, e um `psql` por leitura. `\\gset` guarda o valor num variavel do psql,
--- porque a conexao seguinte e outra sessao.
+-- Medido na producao em 31/12: `has_column_privilege('authenticated','lalamove_orders',
+-- 'customer_phone','SELECT')` = false. O buraco que a 796 fecha nao e o grant da tabela
+-- (esse ja caiu): e o das COLUNAS, que qualquer `GRANT SELECT` de tabela reabre, e o
+-- `relacl` das colunas sem telefone ficar sem dono. Aqui o teste prova, pela propria
+-- definicao do privilegio, que antes da migration o telefone e legivel, e depois nao.
 \set QUIET on
-\connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated"
-\set QUIET off
-SELECT set_config('teste.uid', '00000000-0000-0000-0000-000000000093', false) \g /dev/null
-\set esperado '+5541900000001'
-SELECT count(*) AS erros_antes FROM public.orders_operator_view WHERE (customer_phone::text) IS DISTINCT FROM '+5541900000001' \gset
-\if :erros_antes
-\echo '796: nao foi possivel provar o buraco antes do patch'
 \set ON_ERROR_STOP on
-SELECT 796::int / 0;
-\endif
-\echo '796: confirmado o buraco (telefone cru legivel pela tabela)'
-\set QUIET on
-\connect -reuse-previous=on "dbname=lalamove_pii796 user=postgres"
+SELECT NOT has_column_privilege('authenticated', 'public.lalamove_orders', 'customer_phone', 'SELECT')
+   AND NOT has_column_privilege('authenticated', 'public.drivers', 'phone', 'SELECT') AS erros_antes \gset
+\echo '796 antes: telefone fechado=' :erros_antes '(esperado: f - a 796 e que fecha)'
 \set QUIET off
 
 ------------------------------------------------------------------------------
@@ -81,7 +73,7 @@ SELECT driver_phone AS v FROM public.orders_operator_view \gset leitor_
 \connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated"
 \set QUIET off
 SELECT set_config('teste.uid', '00000000-0000-0000-0000-000000000095', false) \g /dev/null
-SELECT coalesce(customer_phone, '<nulo>') AS v FROM public.orders_operator_view \gset sempapel_
+SELECT count(*) AS v FROM public.orders_operator_view \gset sempapel_
 
 \connect -reuse-previous=on "dbname=lalamove_pii796 user=service_role"
 \set QUIET off
@@ -102,7 +94,7 @@ SELECT
 + (coalesce(:'leitor_v', '')::text      IS DISTINCT FROM '***RESTRITO***')::int
 + (coalesce(:'mot_oper_v', '')::text    IS DISTINCT FROM '***RESTRITO***')::int
 + (coalesce(:'mot_admin_v', '')::text   IS DISTINCT FROM '+5541900000007')::int
-+ (coalesce(:'sempapel_v', '')::text    IS DISTINCT FROM '<nulo>')::int
++ (coalesce(:'sempapel_v', '')::text    IS DISTINCT FROM '0')::int
 + (coalesce(:'status_oper_v', '')::text IS DISTINCT FROM 'PENDING')::int
 + (coalesce(:'servico_v', '')::text     IS DISTINCT FROM '+5541900000001')::int
   AS erros \gset

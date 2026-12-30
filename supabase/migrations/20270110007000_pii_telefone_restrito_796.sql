@@ -26,7 +26,11 @@
 --    precisa continuar a mesma (o app le pelo nome, mas o `CREATE OR REPLACE` nao
 --    aceita reordenar). Os grants sao recolocados no fim.
 DROP VIEW IF EXISTS public.orders_operator_view;
-CREATE VIEW public.orders_operator_view WITH (security_invoker = true) AS
+-- `security_invoker` fica DESLIGADO de proposito: com ele a visao exigiria SELECT
+-- da TABELA base, e o unico jeito de ter SELECT de tabela e grant de tabela, que cobre
+-- as colunas de telefone e reabre o buraco. A visao roda como dona (postgres), mascara
+-- o telefone por papel e filtra por `has_role`, entao nao vira porta lateral.
+CREATE VIEW public.orders_operator_view AS
  SELECT id,
     lalamove_id,
     status,
@@ -83,7 +87,7 @@ COMMENT ON VIEW public.orders_operator_view IS
   'Pedidos para operador/visualizador com telefones mascarados; numero real so para admin/manager (item 796).';
 
 DROP VIEW IF EXISTS public.drivers_safe_view;
-CREATE VIEW public.drivers_safe_view WITH (security_invoker = true) AS
+CREATE VIEW public.drivers_safe_view AS
  SELECT id,
     name,
     vehicle_type,
@@ -128,11 +132,11 @@ CREATE VIEW public.drivers_safe_view WITH (security_invoker = true) AS
 COMMENT ON VIEW public.drivers_safe_view IS
   'Motoristas para operador/visualizador com telefone mascarado; numero real so para admin/manager (item 796).';
 
--- 2) As visoes falam com as tabelas base como quem consulta: sem SELECT de tabela da
---    42501 para todo mundo (ver 20270110011000). Devolve o grant de tabela que estava
---    faltando para as duas visoes acima e mantem o mesmo estado do resto do schema.
-GRANT SELECT ON TABLE public.lalamove_orders TO authenticated;
-GRANT SELECT ON TABLE public.drivers TO authenticated;
+-- 2) As visoes falam com as tabelas base como DONA (ver nota do `security_invoker`
+--    acima), porque `security_invoker` exigiria SELECT de TABELA na base e o unico jeito
+--    de ter SELECT de tabela e grant de tabela, que cobre as colunas de telefone e
+--    reabre o buraco. O RLS continua valendo para a tabela; a visao devolve so as linhas
+--    de quem tem papel, porque tem `WHERE has_role(...)`.
 
 -- 3) A tabela deixa de entregar os telefones crus, sem fechar o resto.
 --
@@ -174,8 +178,13 @@ BEGIN
     -- de tabela a `authenticated`, e so `REVOKE ALL` tira isso. Depois reconcede o
     -- SELECT coluna a coluna, sem as de telefone. Se alguma sobrar legivel, falha
     -- alto em vez de o deploy passar com o dado pessoal aberto.
+    -- A ordem importa e foi medida: o `REVOKE SELECT (coluna)` derruba o grant de
+    -- TABELA e, com ele, os grants de COLUNA das outras colunas. Se ele vier depois do
+    -- `GRANT`, a visao `security_invoker` herda "sem SELECT de tabela" e responde 42501
+    -- para todo mundo. Por isso: revoga TUDO, revoga as de telefone, e so entao concede
+    -- as legiveis - essas ficam com `attacl` e nao com `relacl`.
     EXECUTE format('REVOKE ALL ON TABLE public.%I FROM authenticated', alvo.tabela);
-    EXECUTE format('REVOKE SELECT (%s) ON public.%I FROM authenticated',
+    EXECUTE format('REVOKE ALL (%s) ON public.%I FROM authenticated',
                    array_to_string(ARRAY(SELECT quote_ident(c) FROM unnest(alvo.proibidas) c), ', '),
                    alvo.tabela);
     EXECUTE format('GRANT SELECT (%s) ON public.%I TO authenticated', cols, alvo.tabela);

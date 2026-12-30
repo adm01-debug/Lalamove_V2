@@ -366,17 +366,19 @@ echo "--- agregados_de_entrega.test.sql"
 } | run_sql
 
 # 796: telefone de cliente/motorista fora do alcance de operador e visualizador.
-# Banco proprio; a migration entra entre as duas metades do teste (antes e depois).
+# Banco proprio, tres psql separados: `-f -` faria o arquivo inteiro numa transacao
+# so, e o teste precisa que o `CREATE DATABASE` do setup esteja commitado antes do
+# primeiro `\connect` e que a migration valha entre a parte "antes" e a "depois".
 echo "--- pii_telefone_796.test.sql"
-{
-  cat "$HERE/pii_telefone_796.setup.sql" "$HERE/pii_telefone_796.test.sql"
-  cat "$MIG/20270110007000_pii_telefone_restrito_796.sql"
-  # O teste le por papel: cada leitura e uma conexao propria (`\connect`), entao
-  # aqui e psql direto no container, sem o `-f -` do run_sql (uma transacao so).
-  docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 -f -
-  cat "$HERE/pii_telefone_796.test.sql"
-  docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 -f -
-}
+docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 \
+  -f - < "$HERE/pii_telefone_796.setup.sql"
+python3 "$HERE/pii_telefone_796.dividir.py" "$HERE/pii_telefone_796.test.sql"
+docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 \
+  -f - < /tmp/796_antes.sql
+docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 \
+  -f - < "$MIG/20270110007000_pii_telefone_restrito_796.sql"
+docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 \
+  -f - < /tmp/796_depois.sql
 
 # AT-12: suite negativa de RLS. Roda por ultimo porque liga RLS nas tabelas
 # (05_policies_rls.sql), o que mudaria o resultado dos cenarios acima caso
