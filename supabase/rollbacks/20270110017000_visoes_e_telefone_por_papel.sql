@@ -5,11 +5,16 @@
 -- orders_safe_view).
 --
 -- O que NAO volta: o SELECT de `lalamove_stops.contact_phone` e de `notification_messages.recipient_phone`
--- na tabela. A volta nunca devolve leitura de telefone direto na tabela, nem SELECT de tabela em `drivers`,
--- `lalamove_orders` ou `lalamove_stops`. Essa e a parte da correcao que protege o dado: reaplicar a migration
--- restabelece a decisao por papel, e nao ha como voltar a exposicao por volta.
+-- na tabela, e a leitura de TABELA nas duas. A volta nunca devolve leitura de telefone direto na tabela, nem
+-- SELECT de tabela em `drivers`, `lalamove_orders` ou `lalamove_stops`. Essa e a parte da correcao que
+-- protege o dado: reaplicar a migration restabelece a decisao por papel, e nao ha como voltar a exposicao
+-- por volta.
 --
--- A escrita (INSERT/UPDATE) nao muda em nenhum dos dois sentidos.
+-- O que nao e devolvido de proposito: DELETE, TRUNCATE, REFERENCES e TRIGGER de `authenticated` nas duas
+-- tabelas. Nenhum deles le dado, e a 20270110010000 ja os tirou do caminho da tela; repor voltaria a abrir
+-- caminho que ninguem usava.
+--
+-- A escrita que a tela usa (INSERT e UPDATE) volta coluna a coluna, com todas as colunas.
 
 DO $$
 DECLARE

@@ -142,7 +142,7 @@ BEGIN
     -- `authenticated` veio de outro papel (`supabase_admin`), e o REVOKE do dono da tabela nao apaga esse
     -- caminho: o SELECT continuava valendo e o telefone saia legivel direto na tabela (medido 30/12).
     -- A leitura de TABELA sai por inteiro e volta so coluna a coluna, sem o telefone.
-    EXECUTE format('REVOKE SELECT, INSERT, UPDATE, TRUNCATE, REFERENCES, TRIGGER ON public.%I FROM anon, authenticated', alvo.tabela);
+    EXECUTE format('REVOKE SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON public.%I FROM anon, authenticated', alvo.tabela);
     -- Leitura: tudo menos a coluna do telefone.
     EXECUTE format('GRANT SELECT (%s) ON public.%I TO authenticated', cols, alvo.tabela);
     -- Escrita: o pedido grava a parada inteira, entao a mesma escrita de antes continua valendo.
