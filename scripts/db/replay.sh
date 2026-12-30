@@ -83,9 +83,10 @@ for arquivo in "$MIG"/*.sql; do
   if [ -f "$EXC/$nome" ] && grep -q '^-- exige: ' "$EXC/$nome"; then
     for exigida in $(sed -n 's/^-- exige: //p' "$EXC/$nome"); do
       [ -f "$MIG/$exigida" ] || { problema "$nome exige $exigida, que nao existe"; continue; }
-      ja_aplicada "$exigida" && continue
-      if aplicar "$MIG/$exigida"; then
-        aplicadas="$aplicadas$exigida "
+      if ja_aplicada "$exigida"; then continue; fi
+      exigida_exc=()
+      [ -f "$EXC/$exigida" ] && ! grep -q '^-- exige: ' "$EXC/$exigida" && exigida_exc=("$EXC/$exigida")
+      if aplicar "${exigida_exc[@]}" "$MIG/$exigida"; then        aplicadas="$aplicadas$exigida "
         echo "ADIANTADA $exigida (exigida por $nome)"
       else
         problema "$nome exige $exigida, que falhou ao aplicar"
