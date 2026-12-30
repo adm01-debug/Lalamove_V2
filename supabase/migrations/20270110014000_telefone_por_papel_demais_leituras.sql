@@ -15,15 +15,7 @@
 --    Com DDD (e +55 ou 0 na frente), celular sem DDD e fixo sem DDD. Fica de fora periodo de anos ("2024-2025") e data
 --    escrita junta ("20261229").
 -- ---------------------------------------------------------------------------
-CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text)
-RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
-  SELECT regexp_replace(
-           p_texto,
-           '(?<!\d)(?:(?:\+?55[\s.\u00a0\u2010-\u2015-]{0,2})?\(?0?\d{2}\)?[\s.\u00a0\u2010-\u2015-]{0,3}9?[\s.\u00a0\u2010-\u2015-]?\d{4}[\s.\u00a0\u2010-\u2015-]{0,3}\d{4}'
-           || '|9[\s.\u00a0\u2010-\u2015-]?\d{4}[\s.\u00a0\u2010-\u2015-]{0,3}\d{4}'
-           || '|(?!(?:19|20)\d{2}[\s.\u00a0\u2010-\u2015-]{0,3}(?:19|20)\d{2}(?!\d))(?!20\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])(?!\d))[2-5]\d{3}[\s.\u00a0\u2010-\u2015-]{0,3}\d{4})(?!\d)',
-           '***RESTRITO***', 'g');
-$$;
+-- `mascarar_telefones(text)` ja existe na main; a 014000 so ajusta a permissao, nao recria o corpo
 REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
 
