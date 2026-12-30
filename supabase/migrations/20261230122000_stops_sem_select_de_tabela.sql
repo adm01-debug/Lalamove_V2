@@ -69,8 +69,16 @@ BEGIN
 END
 $$;
 
-COMMENT ON VIEW public.lalamove_stops_operator_view IS
-  'Paradas do pedido para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false, WHERE por papel e lalamove_stops.contact_phone sem SELECT de tabela.';
+-- A visao de paradas nasce na 009000 (fora do replay do zero); o comentario so
+-- entra quando ela existe.
+DO $$
+BEGIN
+  IF to_regclass('public.lalamove_stops_operator_view') IS NOT NULL THEN
+    EXECUTE $c$COMMENT ON VIEW public.lalamove_stops_operator_view IS
+      'Paradas do pedido para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false, WHERE por papel e lalamove_stops.contact_phone sem SELECT de tabela.'$c$;
+  END IF;
+END
+$$;
 
 -- ---------------------------------------------------------------------------
 -- 2. orders_safe_view: mesmo WHERE por papel das outras visoes

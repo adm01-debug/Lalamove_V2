@@ -6,7 +6,13 @@ GRANT SELECT ON public.lalamove_stops TO authenticated;
 
 ALTER VIEW public.orders_safe_view SET (security_invoker = true);
 
-COMMENT ON VIEW public.lalamove_stops_operator_view IS
-  'Paradas do pedido para as telas; telefone inteiro so para administrador e gerente.';
+DO $$
+BEGIN
+  IF to_regclass('public.lalamove_stops_operator_view') IS NOT NULL THEN
+    EXECUTE $c$COMMENT ON VIEW public.lalamove_stops_operator_view IS
+      'Paradas do pedido para as telas; telefone inteiro so para administrador e gerente.'$c$;
+  END IF;
+END
+$$;
 
 COMMENT ON VIEW public.orders_safe_view IS NULL;
