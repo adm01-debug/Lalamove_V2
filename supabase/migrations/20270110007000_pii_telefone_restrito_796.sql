@@ -170,9 +170,24 @@ BEGIN
       RAISE EXCEPTION 'sem colunas liberaveis em %', alvo.tabela;
     END IF;
 
+    -- O `REVOKE` de tabela pode nao surtir efeito aqui: se o grant veio de
+    -- `ALTER DEFAULT PRIVILEGES` do projeto Supabase, ele e global e o Postgres
+    -- recusa mexer nele sem o `GRANT ... GRANTED BY ...` correspondente (erro que
+    -- engole o `EXECUTE` dentro do bloco). Entao o revoga COLUNA A COLUNA tambem,
+    -- que e o que realmente barra o telefone em qualquer caso, e falha alto se no
+    -- fim a coluna continuar legivel pelo papel.
     EXECUTE format('REVOKE SELECT ON TABLE public.%I FROM authenticated', alvo.tabela);
+    EXECUTE format('REVOKE SELECT (%s) ON public.%I FROM authenticated',
+                   array_to_string(ARRAY(SELECT quote_ident(c) FROM unnest(alvo.proibidas) c), ', '),
+                   alvo.tabela);
     EXECUTE format('GRANT SELECT (%s) ON public.%I TO authenticated', cols, alvo.tabela);
-    RAISE NOTICE 'DEBUG-MIG %', (SELECT count(*) FROM information_schema.column_privileges WHERE grantee='authenticated' AND table_name=alvo.tabela AND privilege_type='SELECT');
+
+    IF array_length(alvo.proibidas, 1) > 1 AND EXISTS (
+      SELECT 1 FROM unnest(alvo.proibidas) c
+       WHERE has_column_privilege('authenticated', format('public.%I', alvo.tabela), c, 'SELECT')
+    ) THEN
+      RAISE EXCEPTION 'coluna de telefone continua legivel em % depois do REVOKE', alvo.tabela;
+    END IF;
   END LOOP;
 END
 $$;

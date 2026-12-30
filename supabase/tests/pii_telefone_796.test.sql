@@ -28,8 +28,8 @@ CREATE OR REPLACE FUNCTION pg_temp.como(p_uid uuid, p_sql text) RETURNS text
 LANGUAGE plpgsql AS $$
 DECLARE r text;
 BEGIN
-  EXECUTE 'SET LOCAL ROLE authenticated';
   PERFORM set_config('teste.uid', p_uid::text, true);
+  EXECUTE 'SET LOCAL ROLE authenticated';
   EXECUTE p_sql INTO r;
   RETURN r;
 EXCEPTION WHEN insufficient_privilege OR undefined_column OR undefined_table THEN
@@ -42,7 +42,7 @@ END $$;
 DO $$
 BEGIN
   IF pg_temp.como('00000000-0000-0000-0000-000000000093',
-       $q$SELECT customer_phone::text FROM public.lalamove_orders$q$) IS NULL THEN
+       $q$SELECT (customer_phone::text) FROM public.lalamove_orders$q$) IS NULL THEN
     RAISE NOTICE '796: sem regressao (o grant de tabela ja nao existe neste banco)';
   ELSE
     RAISE NOTICE '796: confirmado o buraco (telefone cru legivel pela tabela)';
@@ -61,8 +61,9 @@ DECLARE
   sempapel  text := pg_temp.como('00000000-0000-0000-0000-000000000095', $q$SELECT customer_phone FROM public.orders_operator_view$q$);
   mot_oper  text := pg_temp.como('00000000-0000-0000-0000-000000000093', $q$SELECT phone FROM public.drivers_safe_view$q$);
   mot_admin text := pg_temp.como('00000000-0000-0000-0000-000000000091', $q$SELECT phone FROM public.drivers_safe_view$q$);
-  tab_oper  text := pg_temp.como('00000000-0000-0000-0000-000000000093', $q$SELECT customer_phone::text FROM public.lalamove_orders$q$);
-  tab_admin text := pg_temp.como('00000000-0000-0000-0000-000000000091', $q$SELECT customer_phone::text FROM public.lalamove_orders$q$);
+  -- `::text` e proposital: sem ele o retorno e text[] e "NEGADO" seria falso positivo.
+  tab_oper  text := pg_temp.como('00000000-0000-0000-0000-000000000093', $q$SELECT (customer_phone::text) FROM public.lalamove_orders$q$);
+  tab_admin text := pg_temp.como('00000000-0000-0000-0000-000000000091', $q$SELECT (customer_phone::text) FROM public.lalamove_orders$q$);
   status_oper text := pg_temp.como('00000000-0000-0000-0000-000000000093', $q$SELECT status FROM public.lalamove_orders$q$);
   servico   text;
 BEGIN
@@ -84,7 +85,6 @@ BEGIN
   IF sempapel IS NOT NULL THEN
     RAISE EXCEPTION '796: quem nao tem papel leu o pedido pela visao: %', sempapel;
   END IF;
-  RAISE NOTICE 'DEBUG3 %', (SELECT array_to_string(ARRAY(SELECT attname || '=' || COALESCE(attacl::text,'-') FROM pg_attribute WHERE attrelid='public.lalamove_orders'::regclass AND attname IN ('id','status','customer_phone')), ' | '));
   IF tab_oper IS DISTINCT FROM 'NEGADO' OR tab_admin IS DISTINCT FROM 'NEGADO' THEN
     RAISE EXCEPTION '796: telefone ainda sai direto da tabela (operador % / admin %)', tab_oper, tab_admin;
   END IF;
