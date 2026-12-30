@@ -23,7 +23,7 @@ BEGIN
     IF to_regclass('public.' || alvo) IS NULL THEN
       CONTINUE;
     END IF;
-    EXECUTE format('ALTER VIEW public.%I RESET (security_invoker)', alvo);
+    EXECUTE 'ALTER VIEW public.' || quote_ident(alvo) || ' RESET (security_invoker)';
   END LOOP;
 
   FOREACH alvo IN ARRAY ARRAY['lalamove_stops', 'notification_messages'] LOOP
@@ -31,10 +31,12 @@ BEGIN
       FROM pg_attribute
      WHERE attrelid = ('public.' || alvo)::regclass AND attnum > 0 AND NOT attisdropped;
 
-    EXECUTE format('REVOKE SELECT, INSERT, UPDATE ON public.%I FROM anon, authenticated', alvo);
+    -- Sem o par de parenteses o plpgsql compila o REVOKE antes de o nome ser sabido e erra a tabela;
+    -- monta a instrucao inteira em texto e executa.
+    EXECUTE 'REVOKE SELECT, INSERT, UPDATE ON public.' || quote_ident(alvo) || ' FROM anon, authenticated';
     -- Volta ao estado medido em producao: a leitura era por coluna, cobrindo a tabela inteira.
-    EXECUTE format('GRANT SELECT (%s) ON public.%I TO authenticated', escrita, alvo);
-    EXECUTE format('GRANT INSERT (%s), UPDATE (%s) ON public.%I TO authenticated', escrita, escrita, alvo);
+    EXECUTE 'GRANT SELECT (' || escrita || ') ON public.' || quote_ident(alvo) || ' TO authenticated';
+    EXECUTE 'GRANT INSERT (' || escrita || '), UPDATE (' || escrita || ') ON public.' || quote_ident(alvo) || ' TO authenticated';
   END LOOP;
 END
 $$;
