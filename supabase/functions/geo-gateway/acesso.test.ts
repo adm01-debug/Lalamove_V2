@@ -42,8 +42,11 @@ globalThis.fetch = ((entrada: RequestInfo | URL, init?: RequestInit) => {
 
 let mapa: (req: Request) => Promise<Response> = () => Promise.reject(new Error("a funcao nao subiu"));
 // deno-lint-ignore no-explicit-any
-(Deno as any).serve = (a: any, b: any) => {
-  mapa = typeof a === "function" ? a : b;
+(Deno as any).serve = (
+  a: unknown,
+  b: unknown,
+) => {
+  mapa = typeof a === "function" ? a as typeof mapa : b as typeof mapa;
   return { finished: Promise.resolve(), shutdown: () => Promise.resolve() };
 };
 await import("./index.ts");
