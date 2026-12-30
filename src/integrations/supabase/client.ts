@@ -2,17 +2,58 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 import { brokeredPreviewStorage } from './previewAuthStorage';
+import { escritaBloqueada, avisoPreviaSoLeitura } from '@/lib/previaSoLeitura';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
+// E212: numa previa apontando para o banco de producao, toda escrita passa por
+// aqui. Recusar no cliente devolve o mesmo formato de erro do supabase-js, entao
+// a tela mostra a mensagem em vez de aplicar em silencio no banco real.
+const METODOS_DE_ESCRITA = new Set([
+  'insert', 'update', 'upsert', 'delete', 'rpc',
+]);
+
+function recusaDaPrevia(metodo: string) {
+  const mensagem = `${avisoPreviaSoLeitura() ?? 'Somente leitura.'} (${metodo})`;
+  return {
+    data: null,
+    error: { name: 'PreviaSoLeituraError', message: mensagem, code: 'PREVIA_SO_LEITURA' },
+    count: null,
+    status: 403,
+    statusText: 'Forbidden',
+  };
+}
+
+function comTravaDePrevia<T extends object>(query: T, metodo: string): T {
+  return new Proxy(query, {
+    get(alvo, prop, receptor) {
+      if (METODOS_DE_ESCRITA.has(String(prop))) {
+        return () => recusaDaPrevia(metodo || String(prop));
+      }
+      return Reflect.get(alvo, prop, receptor);
+    },
+  });
+}
+
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";
 
-export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+const cliente = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
     storage: brokeredPreviewStorage(),
     persistSession: true,
     autoRefreshToken: true,
   }
 });
+
+export const supabase = escritaBloqueada()
+  ? (new Proxy(cliente, {
+      get(alvo, prop, receptor) {
+        if (prop === 'from') {
+          return (tabela: string) => comTravaDePrevia(alvo.from(tabela as never), `from(${tabela})`);
+        }
+        return Reflect.get(alvo, prop, receptor);
+      },
+    }) as typeof cliente)
+  : cliente;
