@@ -17,7 +17,7 @@
 -- A mascara de telefone e a do texto livre. `mascarar_telefones_json` nasce na 20270110014000; quando ela ainda nao
 -- esta no banco, a visao usa a de texto sobre o json, e a 014000 troca a visao pela versao dela. Sem a guarda abaixo,
 -- porque `CREATE VIEW` resolve o nome puro na hora em que roda.
--- Rodar de novo da o mesmo resultado. Reversao: supabase/rollbacks/20261230120000_corrida_pedida_pelo_loggi.sql
+-- Rodar de novo da o mesmo resultado. Reversao: supabase/rollbacks/20261230123000_corrida_pedida_pelo_loggi.sql
 
 -- As duas entregas da mascara nascem nesta mesma janela: a 20270110012000 e a 20270110017000. Aqui o que se
 -- confere e o resultado, nao qual arquivo trouxe: sem a mascara, esta migration para em vez de criar uma visao que

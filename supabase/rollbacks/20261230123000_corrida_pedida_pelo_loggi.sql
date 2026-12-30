@@ -1,4 +1,4 @@
--- Volta da 20261230120000. Fica fora de supabase/migrations para nunca ser aplicada em fila.
+-- Volta da 20261230123000. Fica fora de supabase/migrations para nunca ser aplicada em fila.
 -- Desliga a entrada e o envio. Os pedidos guardados ficam: nenhuma tabela e apagada.
 -- Antes, voltar a `lalamove-api` e a `job-worker` para a versao anterior.
 DO $$
