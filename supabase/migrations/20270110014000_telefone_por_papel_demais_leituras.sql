@@ -15,7 +15,8 @@
 --    Com DDD (e +55 ou 0 na frente), celular sem DDD e fixo sem DDD. Fica de fora periodo de anos ("2024-2025") e data
 --    escrita junta ("20261229").
 -- ---------------------------------------------------------------------------
--- `mascarar_telefones_json(jsonb)` nao existe em producao nem na main: nasce aqui. `CREATE FUNCTION` basta (so
+-- `mascarar_telefones_json(jsonb)` nao existe em producao nem na main: nasce aqui, antes de qualquer uso (a 012000
+-- pode chegar antes desta). `CREATE FUNCTION` basta (so
 -- exige o schema) e, embrulhado no `to_regprocedure`, a segunda passada do conferente nao falha com
 -- "already exists". Quem cria e o dono, entao so esta migration consegue tira-la.
 DO $cria$
@@ -95,14 +96,7 @@ CREATE OR REPLACE VIEW public.alerts_sent_operator_view WITH (security_invoker =
           ELSE '***RESTRITO***'::text
         END AS recipient,
         s.status, s.sent_at,
-        CASE
-          WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.error_message
-          ELSE public.mascarar_telefones(s.error_message)
-        END AS error_message,
-        CASE
-          WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.metadata
-          ELSE public.mascarar_telefones_json(s.metadata)
-        END AS metadata,
+        s.error_message, s.metadata,
         s.created_at, s.delivered_at, s.retry_count
    FROM public.alerts_sent s
   WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role);
