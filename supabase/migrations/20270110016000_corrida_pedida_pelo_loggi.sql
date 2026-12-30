@@ -14,15 +14,15 @@
 -- ou com o clique de uma pessoa.
 --
 -- Contrato: `corrida.solicitada` v1 e `corrida.status` v1 do kit promo-tarefas. Depende da 20270110012000 (mascara).
--- A mascara de texto livre ja existe em producao; `mascarar_telefones_json` nasce na 20270110014000, a gemea dela.
--- A guarda confere as duas pelo nome puro, porque esta pode entrar na main antes da gemea.
+-- A mascara de telefone e a do texto livre, que ja existe em producao. `mascarar_telefones_json` nasce na
+-- 20270110014000; quando ela ainda nao esta no banco, a visao usa a de texto sobre o json, e a 014000 troca a
+-- visao pela versao dela. Sem a guarda abaixo, porque `CREATE VIEW` resolve o nome puro na hora em que roda.
 -- Rodar de novo da o mesmo resultado. Reversao: supabase/rollbacks/20270110016000_corrida_pedida_pelo_loggi.sql
 
 DO $$
 BEGIN
-  IF to_regprocedure('public.mascarar_telefones(text)') IS NULL
-     OR to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NULL THEN
-    RAISE EXCEPTION 'Aplique antes a 20270110012000 e a 20270110014000 (mascara de telefone).';
+  IF to_regprocedure('public.mascarar_telefones(text)') IS NULL THEN
+    RAISE EXCEPTION 'Aplique antes a 20270110012000 (mascara de telefone).';
   END IF;
 END $$;
 
@@ -138,7 +138,7 @@ GRANT EXECUTE ON FUNCTION public.corrida_automatica_definir(boolean, numeric) TO
 CREATE OR REPLACE VIEW public.corridas_solicitadas_lista WITH (security_invoker = false) AS
 SELECT c.id, c.loggi_corrida_id, c.tipo, c.solicitada_em, c.veiculo, c.volumes, c.peso_kg, c.valor_declarado, c.valor_maximo,
        c.retirar_a_partir_de, c.concluir_ate, c.situacao, c.pendencias, c.motivo, c.preco, c.lalamove_id, c.situacao_em,
-       CASE WHEN g.gerencia THEN c.paradas ELSE public.mascarar_telefones_json(c.paradas) END AS paradas
+       CASE WHEN g.gerencia THEN c.paradas ELSE to_jsonb(public.mascarar_telefones(c.paradas::text)) END AS paradas
   FROM public.corridas_solicitadas c
  CROSS JOIN LATERAL (SELECT public.has_role((SELECT auth.uid()), 'admin'::public.app_role)
                          OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role) AS gerencia) g
