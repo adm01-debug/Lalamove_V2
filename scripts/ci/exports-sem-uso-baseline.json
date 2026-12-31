@@ -2144,6 +2144,22 @@
     "nome": "PedidoCorrida"
   },
   {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/api.ts",
+    "nome": "lerPedidoApi"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/api.ts",
+    "nome": "PedidoApi"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/api.ts",
+    "nome": "PedidoAtualizarSchema"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/api.ts",
+    "nome": "PedidoListarSchema"
+  },
+  {
     "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
     "nome": "JANELA_SEGUNDOS"
   },
@@ -2201,14 +2217,6 @@
   },
   {
     "arquivo": "supabase/functions/_shared/promo-tarefas/eventos.ts",
-    "nome": "criarFilaSupabase"
-  },
-  {
-    "arquivo": "supabase/functions/_shared/promo-tarefas/eventos.ts",
-    "nome": "EnvelopeSchema"
-  },
-  {
-    "arquivo": "supabase/functions/_shared/promo-tarefas/eventos.ts",
     "nome": "ResumoDespacho"
   },
   {
@@ -2238,6 +2246,26 @@
   {
     "arquivo": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
     "nome": "msDoDiaNoFuso"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/validacao.ts",
+    "nome": "CampoInvalidoSchema"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/validacao.ts",
+    "nome": "erroDeValidacao"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/validacao.ts",
+    "nome": "ErroDeValidacao"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/validacao.ts",
+    "nome": "mensagemDo"
+  },
+  {
+    "arquivo": "supabase/functions/_shared/promo-tarefas/validacao.ts",
+    "nome": "STATUS_VALIDACAO"
   },
   {
     "arquivo": "supabase/functions/_shared/request-id.ts",
