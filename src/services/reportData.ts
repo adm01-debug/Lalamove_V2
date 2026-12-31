@@ -9,6 +9,11 @@ const INCIDENT_SCAN_LIMIT = 5000;
 const REPORT_PAGE_SIZE = 1000;
 const REPORT_MAX_PAGES = 100;
 
+// So o que `useReportData` soma. `*` pediria tambem os telefones, que a tabela nao
+// entrega a quem esta logado, e derrubaria o relatorio inteiro.
+const REPORT_ORDER_COLUNAS =
+  'id, status, driver_id, vehicle_type, created_at, scheduled_at, estimated_delivery, actual_delivery, delay_minutes, driver:drivers(name, rating)';
+
 export async function fetchReportOrders(startDate: Date, endDate: Date) {
   const inicio = startDate.toISOString();
   const fim = endDate.toISOString();
@@ -16,7 +21,7 @@ export async function fetchReportOrders(startDate: Date, endDate: Date) {
   const buscarLote = (from: number) =>
     supabase
       .from('lalamove_orders')
-      .select('*, driver:drivers(name, rating)')
+      .select(REPORT_ORDER_COLUNAS)
       .gte('created_at', inicio)
       .lte('created_at', fim)
       .order('created_at', { ascending: false })

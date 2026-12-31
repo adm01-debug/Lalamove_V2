@@ -1,6 +1,7 @@
 import { logger } from '@/utils/logger';
 import type { DriverApproval, Order, Driver, OrderStatus } from '@/types';
 import { supabase } from '@/integrations/supabase/client';
+import type { Tables } from '@/integrations/supabase/types';
 import type { DriverStatus, VehicleType } from '@/types';
 import { exigirLinhasGravadas } from '@/lib/writeGuard';
 
@@ -31,15 +32,22 @@ export interface DriverWithIncidents {
 const DRIVERS_PAGE_SIZE = 1000;
 const DRIVERS_MAX_PAGES = 50;
 
-const DRIVERS_COLUNAS = `avg_delay_minutes,blacklist_reason,blacklisted,cancelled_deliveries,completed_deliveries,\
-created_at,external_rating,external_success_rate,external_total_deliveries,failed_deliveries,\
-failure_rate,first_seen_at,id,lalamove_id,last_active_at,last_delivery_at,last_evaluated_at,\
-last_reply_at,name,notes,phone,photo_url,preferred_channel,rating,risk_level,risk_reasons,\
-risk_score,status,success_rate,total_deliveries,updated_at,vehicle_plate,vehicle_type,\
-whatsapp_checked_at,whatsapp_status,whitelisted`;
+const DRIVERS_COLUNAS =
+  'id, lalamove_id, name, phone, photo_url, vehicle_type, vehicle_plate, risk_score, risk_level, status, total_deliveries, completed_deliveries, rating, whitelisted, blacklisted, blacklist_reason, notes, last_active_at, created_at, updated_at';
 
+// Os tipos gerados marcam toda coluna de visao como nula; a visao le `drivers` linha
+// a linha, entao vale a obrigatoriedade da tabela.
+type LinhaMotorista = Pick<
+  Tables<'drivers'>,
+  | 'id' | 'lalamove_id' | 'name' | 'phone' | 'photo_url' | 'vehicle_type' | 'vehicle_plate'
+  | 'risk_score' | 'risk_level' | 'status' | 'total_deliveries' | 'completed_deliveries' | 'rating'
+  | 'whitelisted' | 'blacklisted' | 'blacklist_reason' | 'notes' | 'last_active_at'
+  | 'created_at' | 'updated_at'
+>;
+
+/** Leitura pela visao: ela devolve o telefone inteiro ou mascarado conforme o papel. */
 function consultaDrivers() {
-  return supabase.from('drivers').select(DRIVERS_COLUNAS);
+  return supabase.from('drivers_safe_view').select(DRIVERS_COLUNAS);
 }
 
 async function carregarPaginaDeDrivers(inicio: number) {
@@ -47,17 +55,14 @@ async function carregarPaginaDeDrivers(inicio: number) {
     .order('created_at', { ascending: false })
     .order('id', { ascending: true })
     .range(inicio, inicio + DRIVERS_PAGE_SIZE - 1);
-  return { data: data ?? [], error };
+  return { data: (data ?? []) as LinhaMotorista[], error };
 }
 
 export async function fetchDrivers(): Promise<DriverWithIncidents[]> {
   // Fetch drivers
   // Item 135: a lista de motoristas vinha inteira e o PostgREST corta em 1000
   // linhas sem erro — acima disso o motorista mais antigo desaparecia da tela.
-  type DriverRow = Awaited<
-    ReturnType<typeof carregarPaginaDeDrivers>
-  >['data'][number];
-  const linhasDriver: DriverRow[] = [];
+  const linhasDriver: LinhaMotorista[] = [];
   let driversError: unknown = null;
   for (let pagina = 0; pagina < DRIVERS_MAX_PAGES; pagina++) {
     const inicio = pagina * DRIVERS_PAGE_SIZE;
@@ -129,16 +134,10 @@ export async function fetchDrivers(): Promise<DriverWithIncidents[]> {
 }
 
 export async function fetchDriverById(id: string): Promise<DriverWithIncidents | null> {
-  const { data: driver, error } = await supabase
-    .from('drivers')
-    .select(`avg_delay_minutes,blacklist_reason,blacklisted,cancelled_deliveries,completed_deliveries,\
-created_at,external_rating,external_success_rate,external_total_deliveries,failed_deliveries,\
-failure_rate,first_seen_at,id,lalamove_id,last_active_at,last_delivery_at,last_evaluated_at,\
-last_reply_at,name,notes,phone,photo_url,preferred_channel,rating,risk_level,risk_reasons,\
-risk_score,status,success_rate,total_deliveries,updated_at,vehicle_plate,vehicle_type,\
-whatsapp_checked_at,whatsapp_status,whitelisted`)
+  const { data, error } = await consultaDrivers()
     .eq('id', id)
     .maybeSingle();
+  const driver = data as LinhaMotorista | null;
 
   if (error) {
     logger.error('Error fetching driver:', error);
@@ -346,12 +345,12 @@ interface ApprovalDataRow {
 
 const SELECT_QUERY = `
   *,
-  drivers:driver_id (
+  drivers:drivers_safe_view (
     id, lalamove_id, name, phone, photo_url, vehicle_type, vehicle_plate,
     risk_score, status, total_deliveries, completed_deliveries, rating,
     last_active_at, created_at
   ),
-  lalamove_orders:order_id (
+  lalamove_orders:orders_operator_view (
     id, lalamove_id, internal_order_id, status, pickup_address, delivery_address,
     customer_name, customer_phone, scheduled_at, estimated_delivery, vehicle_type,
     total_cost, currency, tags, created_at, updated_at
@@ -446,7 +445,7 @@ export async function fetchApprovalHistory(): Promise<DriverApproval[]> {
     .from('driver_approval_queue').select(SELECT_QUERY)
     .in('status', ['APPROVED', 'REJECTED']).order('reviewed_at', { ascending: false }).limit(50);
   if (error) { logger.error('Error fetching approval history:', error); throw error; }
-  return mapApprovalData(data || []);
+  return mapApprovalData((data || []) as unknown as ApprovalDataRow[]);
 }
 
 const RISK_PAGE_SIZE = 1000;
