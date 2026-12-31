@@ -311,7 +311,7 @@ df1f4a7c17d7883b3285a67970d1747bb38b0b8d 1ffe1f42 resgate/20261223/tmp-aguarda-1
 | resgate/20261223/HEAD-solto-1246569 | `124656960e1bfc58be7497271ec00248df195ffe` | 37ca885d trocou onError por toastErroComRetry em useActiveAlerts |
 | resgate/20261223/HEAD-solto-62c310d | `62c310d70c1cd5c2edf5ba22de9445a09229ef8d` | itens.csv linha 37 já fechada |
 | resgate/20261223/HEAD-solto-b835d70 | `b835d702c8ed653bd34265459739810da89addcc` | 0 linhas inéditas, 0 remoções pendentes |
-| resgate/20261223/NAO-COMMITADO-0509c57 | `0509c5723cb025c546cbf53e4fe475240c10ebc1` | main proíbe a versão da branch: Header.tablet.test.tsx:41-43 |
+| resgate/20261223/NAO-COMMITADO-0509c57 | `0509c5723cb025c546cbf53e4fe475240c10ebc1` | ver correção em "Reanálise": a árvore é a `main` `718b79be` + 101 linhas que já estão na `main` |
 | resgate/20261223/basemain-refs-heads-claude-chore-recupera-migrations-fila-22-a484c48 | `a484c481968521bc8808b89539949da50443cbbb` | enfileirar_job de produção já é a versão de 6 argumentos; cron de passkey único (jobid 77) |
 | resgate/20261223/basemain-refs-heads-claude-docs-verdadeiros-2212-2310-8eef392 | `8eef392ee97726311bfdee5016370be421d15e35` | docs/MAPBOX.md e LALAMOVE_MASTER_ANALYSIS.md mais novos na main (19c5b655, 8072109d) |
 | resgate/20261223/basemain-refs-heads-claude-feat-fila-agendamento-e-dlq-2212--f0eb043 | `f0eb043de6a4f5201d666ef7dfd17c21ae31e3e8` | JobQueuePage.tsx:109,172 e useJobQueue.ts:213; 20261219120000 na main; enfileirar_job de 6 argumentos em produção |
@@ -394,8 +394,41 @@ Não analisadas para exclusão. Hora do último commit no fuso -03.
 
 ## Achados fora do escopo (nada foi alterado)
 
-- `docs/agentes/github-ci.md:167-171`: a regra do reverse-apply está invertida. Retorno 0 de `git apply --check --reverse` significa que o conteúdo ESTÁ na `main`.
+- `docs/agentes/github-ci.md:167-171`: a regra do reverse-apply estava invertida. Corrigida na reanálise abaixo.
 - A PR #1855 consta como merged, mas a base era outra branch; o conteúdo não chegou à `main`.
 - `20270110007000_pii_telefone_restrito_796` está aplicada em produção sem arquivo na `main`; a PR #1886 recupera.
 - Em produção, `edge_secrets`, `lalamove_cotacao_ref` e `lalamove_quotations` têm `updated_at` sem gatilho.
 - O token do banco do Lalamove usado pelo MCP está inválido (401).
+
+## Reanálise das 289 excluídas
+
+Feita no mesmo dia, para achar trabalho que não deveria ter sido descartado, inclusive parcial.
+
+A primeira passada comparou só a ponta de cada branch com a `main`. Esta conferiu também os 557 commits intermediários, os arquivos nunca commitados guardados nas branches de resgate, e as linhas que entraram na `main` e **saíram depois**. Os commits intermediários não tinham nada inédito. As perdas vieram do terceiro grupo: a branch entrou, e outra PR desfez sem querer.
+
+### O que se perdeu e para onde foi
+
+| Perda | Desde | Efeito | PR |
+|---|---|---|---|
+| Gravação na fila de aprovação de motoristas (E016) | #1329, #1339 | alerta saía, fila ficava vazia | #1897 |
+| Contagem diária dos Relatórios | #777 | "Entregas por Dia" e "Taxa de Conclusão" em zero | #1898 |
+| Mapa de Calor | #1591 | página em branco; peso, filtro e legenda errados | #1898 |
+| Aviso de falha e chave de Realtime no Mapa ao vivo | #777 | erro aparecia como "nenhuma entrega" | #1898 |
+| `%` e `_` como texto na busca | #938 | "100%" trazia "1000" | #1898 |
+| Motivo da recusa da Lalamove no pedido novo (parcial) | nunca entrou | aviso genérico, sem apontar o campo | #1896 |
+| Regra única de destino de grupo do Zapp (parcial) | nunca entrou | alerta em dobro ou descartado em silêncio | #1899 |
+| Leitura das mensagens pela visão por papel (parte da #1855) | #1855 foi para outra branch | registro de mensagens recusado pelo banco | #1902 |
+| Um só job de limpeza de passkey; SLA em hora de Brasília | nunca entrou | job repetido; gráfico 3 h adiantado | #1900, aberta: DDL |
+| Relatório do E2E por papel só após redação | nunca entrou | guarda não conhecia as credenciais por papel | #1901, aberta: CI |
+
+### Ainda fora da `main`
+
+- **`claude/feat-privacidade-telefone-271228-1620` (MANTIDA, não apagar):** `20261229160000_regra_unica_de_papel`, `20261229161000_has_role_so_responde_do_proprio_usuario`, o resumo do telefone em `clientMessageId` (`_shared/messaging/router.ts`) e a edição de parada com telefone restrito (`src/lib/lalamoveOrderEdit.ts`), que depende da #1871.
+- **`src/hooks/useNotificationHistory.ts:108`:** ainda lê `notification_messages` direto e é recusado pelo banco. O arquivo está na #1892, que não muda essa linha.
+- **`enfileirar_job` com 4 parâmetros:** volta em banco montado do zero, recriada pela `20270105091000`. A remoção precisa de migration com data posterior a 05/01/2027. A tela usa a de 6 e não é afetada.
+- **Visões de operador:** a versão da #1886 faz `REVOKE ALL` em `drivers` e `lalamove_orders`, que `src/services/drivers.ts` usa para gravar. Conferir antes de mergear.
+- **Sem tela, por falta de decisão:** avaliar motorista na Lalamove (item 752), ação `schema` de `external-companies` (item 757), telemetria do Voltar (E166, decisão D26), `eventos-despachante` sem agendamento.
+
+### Correção de prova
+
+`resgate/20261223/NAO-COMMITADO-0509c57`: o motivo registrado antes não provava nada. A árvore é igual à da `main` de 18/12 (`718b79be`) mais 101 linhas do item 474, todas presentes na `main`. O veredito não muda.

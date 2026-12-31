@@ -164,12 +164,13 @@ gravada no corpo da PR que fecha. A prova é o **reverse-apply**:
 ```bash
 MB=$(git merge-base <sha-da-pr> origin/main)
 git diff "$MB" <sha-da-pr> > /tmp/pr.diff
-git apply --check --reverse /tmp/pr.diff   # retorno 0 = a main ainda NÃO tem o conteúdo
+git apply --check --reverse /tmp/pr.diff   # retorno 0 = o conteúdo ESTÁ na main
 ```
 
-- **Retorno 0** → a `main` não tem o conteúdo: a PR **não** pode ser fechada; o trabalho é resgatado em branch nova.
-- **Retorno diferente de 0** → o conteúdo já está na `main` (ou foi reescrito lá) e a PR pode ser fechada,
-  citando o comando e o resultado no corpo.
+- **Retorno 0** → dá para desfazer o diff, logo o conteúdo já está na `main` e a PR pode ser fechada, citando
+  o comando e o resultado no corpo.
+- **Retorno diferente de 0** → a `main` **não** tem o conteúdo, ou ele foi reescrito lá. A PR **não** pode ser
+  fechada só com isso: leia o diff linha a linha e resgate em branch nova o que faltar.
 - **Diff vazio** → a PR não mudava nada; fechar apontando isso.
 
 Caso especial — **DDL**: reverse-apply nunca prova nada sobre o banco. Para migration, a prova é a consulta
