@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "f28364b1a5176f9e54f85ad157a4f81875477a5e",
+  "commit": "bf382ffb5315c3c3776693a8b276ff3d7c9272e6",
   "branch": "main",
-  "data_commit": "2026-12-31T16:36:58-03:00",
+  "data_commit": "2026-12-31T20:36:17-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "bf382ff",
+    "data": "2026-12-31",
+    "assunto": "feat(privacidade): telefone protegido na borda lalamove-api e idempotencia sem numero cru (#1908)"
+   },
    {
     "sha": "f28364b",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "1519b1c",
     "data": "2026-12-27",
     "assunto": "feat(db): telefone digitado no pedido fica guardado para sempre (#1843)"
-   },
-   {
-    "sha": "1a796e1",
-    "data": "2026-12-27",
-    "assunto": "test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)"
    }
   ],
   "arquivos_mudados_7d": 474,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 221
+    "mudancas": 223
    },
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 128
+    "mudancas": 127
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -164,11 +164,11 @@
     "mudancas": 88
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 55
+    "pasta": "supabase/functions/lalamove-api",
+    "mudancas": 57
    },
    {
-    "pasta": "supabase/functions/lalamove-api",
+    "pasta": "src/components/dashboard",
     "mudancas": 55
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 110
+    "mudancas": 109
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "performance-budget.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2470,
-  "arquivos_codigo": 1678,
-  "linhas_codigo": 244699,
+  "arquivos_total": 2473,
+  "arquivos_codigo": 1681,
+  "linhas_codigo": 244902,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -328,7 +328,7 @@
   "tabelas": 107,
   "migrations": 377,
   "cron_jobs": 39,
-  "testes": 704,
+  "testes": 705,
   "workflows": 13,
   "scripts": 151,
   "docs_md": 195
@@ -615,8 +615,8 @@
    "linhas": 816
   },
   "supabase/functions": {
-   "arquivos": 383,
-   "linhas": 63262
+   "arquivos": 386,
+   "linhas": 63465
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -634,7 +634,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "supabase/functions/lalamove-api/index.ts",
-   "linhas": 2454
+   "linhas": 2475
   },
   {
    "arquivo": "supabase/functions/send-notification/index.ts",

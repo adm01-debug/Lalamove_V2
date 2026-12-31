@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f28364b1a5` · branch `main` · 2026-12-31 20:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bf382ffb53` · branch `main` · 2026-12-31 23:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2345,6 +2345,7 @@ _nenhum item encontrado_
 | `BULK_DEADLINE_MS` | `240` | `supabase/functions/lalamove-api/index.ts` |
 | `QUOTATION_REVALIDATE_AFTER_MS` | `4` | `supabase/functions/lalamove-api/index.ts` |
 | `SYNC_404_PARA_ENCERRAR` | `2` | `supabase/functions/lalamove-api/index.ts` |
+| `TELEFONE_RESTRITO` | `"***RESTRITO***"` | `supabase/functions/lalamove-api/telefoneRestrito.ts` |
 | `TIMEOUT_MS` | `25` | `supabase/functions/lalamove-gateway/index.ts` |
 | `REFRESH_AFTER_HOURS` | `20` | `supabase/functions/lalamove-token-refresh/index.ts` |
 | `EXPIRY_HOURS` | `24` | `supabase/functions/lalamove-token-refresh/index.ts` |
@@ -3004,7 +3005,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
 | `admin` | `supabase/migrations/20261219140000_webhook_status_de_job.sql` |
 
-## K. Testes como especificação (4727 testes em 585 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4735 testes em 586 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3209,6 +3210,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/cors.test.ts` | 8 | cors: primeira origem permitida recebe eco · cors: SEGUNDA origem permitida também recebe eco (antes quebrava) · cors: origem desconhecida não recebe header e não cai em * · cors: Vary: Origin entra mesmo quando a origem é recusada … |
 | `supabase/functions/_shared/resilienciaIntegracao.test.ts` | 8 | statusDeQueda: 5xx, 429 e rede contam; 4xx de cliente nao · circuito fecha com falhas isoladas e abre apos o limite · circuito aberto bloqueia chamadas ate o cooldown · meia-abertura com sucesso fecha; com falha reabre por outro cooldown … |
 | `supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts` | 8 | lerModoContrato: so aceita avisar e exigir; qualquer outra coisa e off · off: nada muda — corpo fora do contrato ainda entra (como antes da etapa) · avisar: entra, mas o defeito fica no log em vez de sumir · exigir: 422 com o motivo, e a caixa de entrada nao e tocada … |
+| `supabase/functions/lalamove-api/telefoneRestrito.test.ts` | 8 | mascara intocada volta a ser o numero guardado; numero digitado fica · sem numero guardado nao manda a mascara a Lalamove · observacao: a mascara volta a ser o numero guardado, com o resto como a pessoa editou · so telefone e mascarado no texto … |
 | `supabase/functions/lalamove-webhook/signatureAggregate.test.ts` | 8 | windowStart alinha a janela em multiplos exatos · previousWindowStart devolve a janela anterior · primeira recusa da janela cria a linha com count 1 · recusa seguinte incrementa a contagem da MESMA linha … |
 | `supabase/functions/send-notification/quiet-hours.test.ts` | 8 | [quiet-hours] dentro da janela (10:00 UTC = 07:00 local, início inclusive) · [quiet-hours] 1 min antes do início é fora da janela · [quiet-hours] fim é exclusivo (23:00 UTC = 20:00 local) · [quiet-hours] madrugada (01:00 UTC = 22:00 local do dia anterior) é fora da janela … |
 | `supabase/functions/web-vitals/payload.test.ts` | 8 | normalizarPagina remove query string e fragmento · normalizarPagina prefixa barra e trata vazio · normalizarPagina limita o tamanho · linhaDaMetrica mapeia campo a campo … |
@@ -3307,8 +3309,7 @@ _nenhum item encontrado_
 | `supabase/functions/passkey-register/verifyRegistration.test.ts` | 6 | cadastro com desafio/origin/rpId certos passa e devolve a chave · desafio de outra cerimonia e recusado · origin de outro site e recusado · rpIdHash de outro dominio e recusado … |
 | `supabase/functions/password-reset-request/rules.test.ts` | 6 | normalizeEmail: caixa, espacos e formato · normalizeEmail aceita acento e mais na parte local · createLimiter bloqueia depois do teto e libera na janela seguinte · createLimiter: chave separada por e-mail nao interfere no IP … |
 | `supabase/functions/send-notification/recipients.test.ts` | 6 | normaliza o formato do trigger e descarta o que não tem canal ou destino · entrada que não é array devolve lista vazia, sem lançar · une pedido + configuração preservando os dois · mesmo destino no pedido e na configuração sai uma vez só … |
-| `supabase/functions/send-notification/sms-dispatch.test.ts` | 6 | buildSmsBody junta titulo, mensagem e pedido sem partes vazias · sem provedor configurado devolve erro explicito e nao envia · dispatchSms repassa o texto montado e a referencia do pedido · dispatchSms propaga a falha do provedor com o texto que tentou … |
-| … +285 linhas — lista completa em `context.json` | | |
+| … +286 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

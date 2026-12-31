@@ -4381,6 +4381,9 @@
   "supabase/functions/_shared/messaging/registry.ts": [
    "supabase/functions/_shared/messaging/router.ts"
   ],
+  "supabase/functions/_shared/messaging/router.ts": [
+   "supabase/functions/_shared/messaging/hash64.ts"
+  ],
   "supabase/functions/_shared/promo-tarefas/api.ts": [
    "supabase/functions/_shared/promo-tarefas/banco.ts",
    "supabase/functions/_shared/promo-tarefas/http.ts",
@@ -4665,6 +4668,7 @@
    "supabase/functions/lalamove-api/proofsSync.ts",
    "supabase/functions/lalamove-api/signature.ts",
    "supabase/functions/lalamove-api/statusImportacao.ts",
+   "supabase/functions/lalamove-api/telefoneRestrito.ts",
    "supabase/functions/lalamove-webhook/notificationQueue.ts"
   ],
   "supabase/functions/lalamove-api/proofsSync.ts": [

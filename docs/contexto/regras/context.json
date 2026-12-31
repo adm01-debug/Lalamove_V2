@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f28364b1a5176f9e54f85ad157a4f81875477a5e",
+  "sha": "bf382ffb5315c3c3776693a8b276ff3d7c9272e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-31 20:00 UTC",
-  "files_total": 2438,
-  "code_files": 2114,
-  "code_lines": 293701
+  "generated_at": "2026-12-31 23:36 UTC",
+  "files_total": 2441,
+  "code_files": 2117,
+  "code_lines": 293904
  },
  "version": "1.3.2",
- "facts_hash": "2b866a9e7e20133b",
+ "facts_hash": "2d619076fbedefc7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -238,7 +238,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 977,
+   ".ts": 980,
    ".tsx": 532,
    ".sql": 434,
    ".mjs": 161,
@@ -33926,8 +33926,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 383,
-   "lines": 63262,
+   "files": 386,
+   "lines": 63465,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -49642,6 +49642,11 @@
     "file": "supabase/functions/lalamove-api/index.ts",
     "name": "SYNC_404_PARA_ENCERRAR",
     "value": "2"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/telefoneRestrito.ts",
+    "name": "TELEFONE_RESTRITO",
+    "value": "\"***RESTRITO***\""
    },
    {
     "file": "supabase/functions/lalamove-gateway/index.ts",
@@ -73227,6 +73232,38 @@
    {
     "file": "supabase/functions/lalamove-api/sync-conclusao.test.ts",
     "name": "pedido terminal nao volta a ser reaberto pelo sync"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/telefoneRestrito.test.ts",
+    "name": "mascara intocada volta a ser o numero guardado; numero digitado fica"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/telefoneRestrito.test.ts",
+    "name": "sem numero guardado nao manda a mascara a Lalamove"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/telefoneRestrito.test.ts",
+    "name": "observacao: a mascara volta a ser o numero guardado, com o resto como a pessoa editou"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/telefoneRestrito.test.ts",
+    "name": "so telefone e mascarado no texto"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/telefoneRestrito.test.ts",
+    "name": "sem mascara nao consulta o banco"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/telefoneRestrito.test.ts",
+    "name": "resposta perde o telefone em qualquer nivel e mantem o resto"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/telefoneRestrito.test.ts",
+    "name": "a mascara e a mesma da tela"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/telefoneRestrito.test.ts",
+    "name": "o index oculta na saida e completa na edicao"
    },
    {
     "file": "supabase/functions/lalamove-gateway/route.test.ts",
@@ -128245,6 +128282,14 @@
     "notify"
    ]
   },
+  "supabase/functions/_shared/messaging/hash64.ts": {
+   "path": "supabase/functions/_shared/messaging/hash64.ts",
+   "lines": 14,
+   "exports": [
+    "function hash64"
+   ],
+   "doc": "FNV-1a de 32 bits, duas passadas com sementes diferentes = 64 bits."
+  },
   "supabase/functions/_shared/messaging/inbound-actions.test.ts": {
    "path": "supabase/functions/_shared/messaging/inbound-actions.test.ts",
    "lines": 215,
@@ -129054,7 +129099,7 @@
   },
   "supabase/functions/_shared/messaging/router.ts": {
    "path": "supabase/functions/_shared/messaging/router.ts",
-   "lines": 367,
+   "lines": 368,
    "exports": [
     "type MessageRole",
     "type MessageChannel",
@@ -133290,7 +133335,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 2454,
+   "lines": 2475,
    "exports": [
     "function fetchComTimeout",
     "const CHANGE_DRIVER_REASONS"
@@ -133401,6 +133446,10 @@
      "op": "update"
     },
     {
+     "table": "lalamove_stops",
+     "op": "select"
+    },
+    {
      "table": "lalamove_orders",
      "op": "select"
     },
@@ -133471,8 +133520,12 @@
      "quotation_id"
     ],
     "lalamove_stops": [
+     "contact_phone",
      "id",
-     "order_id"
+     "order_id",
+     "remarks",
+     "stop_id",
+     "stop_index"
     ]
    },
    "rpc": [
@@ -133829,6 +133882,40 @@
     "o contador do motorista sobe no sync e nao conta a mesma entrega duas vezes",
     "pedido terminal nao volta a ser reaberto pelo sync"
    ]
+  },
+  "supabase/functions/lalamove-api/telefoneRestrito.test.ts": {
+   "path": "supabase/functions/lalamove-api/telefoneRestrito.test.ts",
+   "lines": 71,
+   "is_test": true,
+   "tests": [
+    "mascara intocada volta a ser o numero guardado; numero digitado fica",
+    "sem numero guardado nao manda a mascara a Lalamove",
+    "observacao: a mascara volta a ser o numero guardado, com o resto como a pessoa editou",
+    "so telefone e mascarado no texto",
+    "sem mascara nao consulta o banco",
+    "resposta perde o telefone em qualquer nivel e mantem o resto",
+    "a mascara e a mesma da tela",
+    "o index oculta na saida e completa na edicao"
+   ]
+  },
+  "supabase/functions/lalamove-api/telefoneRestrito.ts": {
+   "path": "supabase/functions/lalamove-api/telefoneRestrito.ts",
+   "lines": 96,
+   "exports": [
+    "const TELEFONE_RESTRITO",
+    "const ACOES_COM_TELEFONE",
+    "const mascararTelefones",
+    "function reporTelefones",
+    "function ocultarTelefones",
+    "function completarTelefones"
+   ],
+   "params": [
+    {
+     "name": "TELEFONE_RESTRITO",
+     "value": "\"***RESTRITO***\""
+    }
+   ],
+   "doc": "Telefone nas respostas e nas edicoes do pedido. As telas leem o numero mascarado abaixo de gerente; o servidor faz o mesmo com o que devolve da Lalamove e, na edicao, troca a mascara intocada pelo numero guardado."
   },
   "supabase/functions/lalamove-gateway/index.ts": {
    "path": "supabase/functions/lalamove-gateway/index.ts",
@@ -140277,10 +140364,23 @@
   }
  },
  "git": {
-  "sha": "f28364b1a5176f9e54f85ad157a4f81875477a5e",
+  "sha": "bf382ffb5315c3c3776693a8b276ff3d7c9272e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "bf382ff",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(privacidade): telefone protegido na borda lalamove-api e idempotencia sem numero cru (#1908)",
+    "files": [
+     "supabase/functions/_shared/messaging/hash64.ts",
+     "supabase/functions/_shared/messaging/router.ts",
+     "supabase/functions/lalamove-api/index.ts",
+     "supabase/functions/lalamove-api/telefoneRestrito.test.ts",
+     "supabase/functions/lalamove-api/telefoneRestrito.ts"
+    ]
+   },
    {
     "sha": "f28364b",
     "date": "2026-12-31",
@@ -140662,17 +140762,6 @@
     "files": [
      "scripts/ci/pre-commit-secrets.unit.mjs",
      "scripts/pre-commit-secrets.sh"
-    ]
-   },
-   {
-    "sha": "4b90049",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(tests): timeout real e DOM limpo nos 9 testes herdados (#1825)",
-    "files": [
-     "src/hooks/__tests__/usePushNotifications.gate.test.ts",
-     "src/hooks/__tests__/usePushNotifications.serviceWorker.test.ts",
-     "src/pages/__tests__/AuthPage.campos.test.tsx"
     ]
    }
   ],

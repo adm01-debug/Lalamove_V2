@@ -14,11 +14,11 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 704,
+ "total": 705,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
-  "edge (deno)": 187,
+  "edge (deno)": 188,
   "guard (node --test)": 58,
   "unit (vitest)": 392
  },
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 190
+   "arquivos": 191
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -5789,6 +5789,15 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/lalamove-api/telefoneRestrito.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 71,
+   "testa": [
+    "supabase/functions/lalamove-api/telefoneRestrito.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "supabase/functions/lalamove-gateway/route.test.ts",
    "tipo": "edge (deno)",
    "linhas": 235,
@@ -6885,6 +6894,7 @@
   "supabase/functions/lalamove-api/index.ts": 1,
   "supabase/functions/lalamove-api/proofsSync.ts": 1,
   "supabase/functions/lalamove-api/statusImportacao.ts": 1,
+  "supabase/functions/lalamove-api/telefoneRestrito.ts": 1,
   "supabase/functions/lalamove-gateway/route.ts": 1,
   "supabase/functions/lalamove-token-refresh/integration-watchdog.ts": 1,
   "supabase/functions/lalamove-token-refresh/session-renewal.ts": 1,

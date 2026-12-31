@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (301)",
-   "supabase/functions/<edge> (190)",
+   "supabase/functions/<edge> (191)",
    "co-localizado (*.test) (79)"
   ],
   "edge_functions": "supabase/functions",
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "feat(privacidade): telefone protegido na borda lalamove-api e idempotencia sem numero cru (#1908)",
    "ci: tarefas dos workflows rodam no GitHub, nao no computador do dono (#1907)",
    "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1894)",
    "fix(alertas): historico de notificacoes filtra e rotula os envios do Zapp (#1893)",
-   "fix(ci): gh de mentira com sufixo .mjs para nao ser lido como ESM (#1891)",
-   "fix(db): telefone sai da tabela e cada visao decide pelo papel (#1875)"
+   "fix(ci): gh de mentira com sufixo .mjs para nao ser lido como ESM (#1891)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

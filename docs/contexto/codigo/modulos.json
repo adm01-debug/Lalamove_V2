@@ -1976,9 +1976,9 @@
   },
   {
    "modulo": "functions",
-   "arquivos": 191,
-   "testes": 192,
-   "linhas": 38560,
+   "arquivos": 193,
+   "testes": 193,
+   "linhas": 38692,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],

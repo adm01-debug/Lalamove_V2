@@ -87,6 +87,7 @@
   "supabase/functions/_shared/messaging/dispatch.ts",
   "supabase/functions/_shared/messaging/fallback.test.ts",
   "supabase/functions/_shared/messaging/fallback.ts",
+  "supabase/functions/_shared/messaging/hash64.ts",
   "supabase/functions/_shared/messaging/inbound-actions.test.ts",
   "supabase/functions/_shared/messaging/inbound-actions.ts",
   "supabase/functions/_shared/messaging/inbound-event.test.ts",
@@ -808,8 +809,8 @@
    "nome": "lalamove-api",
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
-   "arquivos": 14,
-   "linhas": 3429,
+   "arquivos": 15,
+   "linhas": 3546,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -885,7 +886,7 @@
    ],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 25
+   "testes": 26
   },
   {
    "nome": "lalamove-gateway",
