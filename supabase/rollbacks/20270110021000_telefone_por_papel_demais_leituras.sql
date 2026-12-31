@@ -16,9 +16,7 @@ DROP POLICY IF EXISTS "equipe le snapshot uapi" ON public.lalamove_uapi_snapshot
 CREATE POLICY "equipe le snapshot uapi" ON public.lalamove_uapi_snapshot FOR SELECT TO authenticated
   USING (public.has_role((SELECT auth.uid()), 'operator'::public.app_role) OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role)
       OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role));
-DROP POLICY IF EXISTS "Viewers can view alert configs" ON public.alert_configurations;
-CREATE POLICY "Viewers can view alert configs" ON public.alert_configurations FOR SELECT TO authenticated
-  USING (public.has_role((SELECT auth.uid()), 'viewer'::public.app_role));
+-- A policy "Viewers can view alert configs" nao volta: quem a derrubou foi a 20270110023000.
 DROP POLICY IF EXISTS "Authorized roles can view webhook events" ON public.webhook_events;
 CREATE POLICY "Authorized roles can view webhook events" ON public.webhook_events FOR SELECT TO authenticated
   USING (public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role)

@@ -1,7 +1,8 @@
 -- Reversao de 20270110023000_telefones_e_visoes_de_operador.sql
 -- Volta ao estado de producao registrado na migration: lalamove_stops com SELECT das colunas abertas
--- para authenticated (`contact_phone` continua SEM leitura, como a 20270110017000 deixou),
--- orders_safe_view e orders_operator_view com security_invoker = true.
+-- para authenticated (`contact_phone` continua SEM leitura, como a 20270110017000 deixou) e
+-- orders_safe_view com security_invoker = false, como esta no ar. As visoes de operador nao sao
+-- tocadas aqui: quem as recria e desfaz e a 20270110025000.
 -- Aplicar com: psql -v ON_ERROR_STOP=1 --single-transaction -f <este arquivo>
 
 BEGIN;
@@ -35,7 +36,7 @@ $$;
 GRANT SELECT ON public.alert_configurations TO authenticated;
 REVOKE SELECT ON public.alert_configurations_operator_view FROM authenticated;
 
-ALTER VIEW public.orders_safe_view SET (security_invoker = true);
+ALTER VIEW public.orders_safe_view SET (security_invoker = false);
 
 DO $$
 BEGIN
@@ -48,6 +49,8 @@ $$;
 
 COMMENT ON VIEW public.orders_safe_view IS NULL;
 
-ALTER VIEW public.orders_operator_view SET (security_invoker = true);
+-- A 20270110025000 recria as duas visoes de operador e e ela que as desfaz na ordem certa
+-- (DROP + CREATE, com os acessos de volta). Aqui nao se toca nelas: mexer aqui deixaria
+-- sobra para a volta da 025000.
 
 COMMIT;

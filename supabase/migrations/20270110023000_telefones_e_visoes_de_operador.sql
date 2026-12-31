@@ -166,6 +166,8 @@ BEGIN
     -- `GRANT ALL ON ALL TABLES` de 20260828000003 e a volta desta migration o devolve. Deixado aqui
     -- para o caminho de quem sobe esta leva sobre um banco que ja passou por outra revogacao.
     EXECUTE 'GRANT INSERT, UPDATE, DELETE ON public.alert_configurations TO authenticated';
+    -- Administrador e gerente continuam pela regra que ja existe; a policy do visitante sai.
+    EXECUTE 'DROP POLICY IF EXISTS "Viewers can view alert configs" ON public.alert_configurations';
     IF has_table_privilege('authenticated', 'public.alert_configurations', 'SELECT') THEN
       RAISE EXCEPTION 'alert_configurations continua com SELECT de tabela para authenticated';
     END IF;
