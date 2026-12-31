@@ -1867,7 +1867,7 @@
         "feature_flags",
         "lalamove_orders",
         "lalamove_stops",
-        "notification_messages",
+        "notification_messages_operator_view",
         "orders_operator_view",
         "permissions",
         "role_permissions",
@@ -2856,7 +2856,7 @@
         "message_templates",
         "messaging_settings",
         "messaging_usage",
-        "notification_messages",
+        "notification_messages_operator_view",
         "notification_optouts",
         "notification_routes",
         "orders_operator_view"
