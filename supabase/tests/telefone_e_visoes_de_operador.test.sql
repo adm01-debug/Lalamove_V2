@@ -77,6 +77,7 @@ $$;
 -- edita e exclui de verdade, um caso por papel, com a leitura da tabela fechada.
 DO $$
 DECLARE
+  v_antes constant uuid := '00000000-0000-0000-0000-000000000001';
   v_admin constant uuid := '00000000-0000-0000-0000-0000000000a1';
   v_operador constant uuid := '00000000-0000-0000-0000-0000000000b1';
   v_linhas integer;
@@ -84,6 +85,25 @@ DECLARE
 BEGIN
   INSERT INTO public.user_roles (user_id, role) VALUES (v_admin, 'admin'), (v_operador, 'operator')
   ON CONFLICT DO NOTHING;
+
+  -- Como logado sem papel (o caso que o conferente reprovou): nao edita nem exclui.
+  PERFORM set_config('request.jwt.claim.sub', v_antes::text, false);
+  INSERT INTO public.alert_configurations (created_by, alert_type, channel, name)
+  VALUES (v_antes, 'NO_DRIVER', 'email', 'para_tentar');
+  SET LOCAL ROLE authenticated;
+  UPDATE public.alert_configurations SET name = 'x' WHERE alert_type = 'NO_DRIVER'
+  RETURNING id INTO v_id;
+  GET DIAGNOSTICS v_linhas = ROW_COUNT;
+  IF v_linhas <> 0 THEN
+    RAISE EXCEPTION 'um usuario logado sem papel editou configuracao de alerta (% linhas)', v_linhas;
+  END IF;
+  DELETE FROM public.alert_configurations WHERE alert_type = 'NO_DRIVER'
+  RETURNING id INTO v_id;
+  GET DIAGNOSTICS v_linhas = ROW_COUNT;
+  RESET ROLE;
+  IF v_linhas <> 0 THEN
+    RAISE EXCEPTION 'um usuario logado sem papel excluiu configuracao de alerta (% linhas)', v_linhas;
+  END IF;
 
   -- Administrador: cria, edita e exclui, sempre com retorno de coluna liberada.
   PERFORM set_config('request.jwt.claim.sub', v_admin::text, false);
@@ -122,9 +142,9 @@ BEGIN
   GET DIAGNOSTICS v_linhas = ROW_COUNT;
   RESET ROLE;
   IF v_linhas <> 0 THEN
-    RAISE EXCEPTION 'o operador conseguiu editar configuracao de alerta (% linhas); uid=% admin=% operador=%', v_linhas, auth.uid(), public.has_role(auth.uid(), 'admin'), public.has_role(auth.uid(), 'operator');
+    RAISE EXCEPTION 'o operador conseguiu editar configuracao de alerta (% linhas)', v_linhas;
   END IF;
-  PERFORM set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001', false);
+  PERFORM set_config('request.jwt.claim.sub', v_antes::text, false);
   DELETE FROM public.alert_configurations WHERE alert_type = 'NO_DRIVER';
 
   RAISE NOTICE 'OK: configuracao de alerta grava, edita e exclui por papel';
