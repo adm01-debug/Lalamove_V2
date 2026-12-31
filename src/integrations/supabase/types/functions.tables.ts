@@ -510,6 +510,7 @@ export type functions_t = {
         }[]
       }
       retry_job: { Args: { p_job_id: string }; Returns: Json }
+      corrida_automatica_definir: { Args: { p_ligada: boolean; p_teto?: number }; Returns: undefined }
       enfileirar_job: {
         Args: {
           p_type: string

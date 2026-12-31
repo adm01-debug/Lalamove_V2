@@ -2,6 +2,8 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { recordQueryTelemetry } from "../_shared/queryTelemetry.ts";
 import { corsFor } from "../_shared/cors.ts";
 import { isUnsupported, localBodyFor, routeAction, translateParams } from './route.ts';
+import { papeisDaAcao } from './acesso.ts';
+import { requireRole } from "../_shared/auth.ts";
 import {
   buildErrorBody,
   errorCodeForStatus,
@@ -246,6 +248,12 @@ Deno.serve(async (req) => {
     const payload = contract.data as GatewayRequest;
     const target: Target = payload.target === 'uapi' ? 'uapi' : 'unified';
     const action = payload.action.trim();
+
+    // Sessao valida nao basta: cada acao tem os seus papeis, e a que nao esta na tabela e recusada.
+    const papeis = papeisDaAcao(action);
+    if (!papeis) return erro(`Ação "${action}" não é reconhecida`, 400);
+    const acesso = await requireRole(req, papeis, contractHeaders);
+    if (acesso.error) return acesso.error;
 
     const { urlEnv, keyEnv } = TARGETS[target];
     const baseUrl = Deno.env.get(urlEnv);

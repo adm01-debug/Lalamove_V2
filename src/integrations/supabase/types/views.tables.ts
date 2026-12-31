@@ -1,6 +1,29 @@
 import type { Database, Json } from "../types";
 
 export type views_t = {
+  corridas_solicitadas_lista: {
+        Row: {
+          concluir_ate: string | null
+          id: string
+          lalamove_id: string | null
+          loggi_corrida_id: string
+          motivo: string | null
+          paradas: Json
+          pendencias: string[]
+          peso_kg: number | null
+          preco: number | null
+          retirar_a_partir_de: string | null
+          situacao: string
+          situacao_em: string
+          solicitada_em: string
+          tipo: string
+          valor_declarado: number | null
+          valor_maximo: number | null
+          veiculo: string | null
+          volumes: number | null
+        }
+        Relationships: []
+  },
   cache_status: {
         Row: {
           is_stale: boolean | null
