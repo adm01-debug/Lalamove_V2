@@ -1,5 +1,5 @@
 // ARQUIVO GERADO — nao edite a mao.
-// Fonte: supabase/functions/_shared/schemas.ts (sha256 e35c50c86c46239989d2a24e66cdd15aeba413a61b82f0c30b169ce1bfd8b634)
+// Fonte: supabase/functions/_shared/schemas.ts (sha256 e46005c9025646a7f27be0ada993cc50e24064e62f3152a6169da12982f4e243)
 // Gere de novo com: node scripts/ci/gerar-esquemas-contrato.mjs
 // O comportamento e coberto por src/contracts/fixtures.test.ts, que roda as
 // mesmas 81 fixtures dos dois lados (Deno v3 x front v4).
@@ -721,6 +721,8 @@ const lalamoveUapiV1 = z.discriminatedUnion("action", [
   }),
   z.object({ action: z.literal("status") }),
   z.object({ action: z.literal("refresh-token") }),
+  // So diz se as chaves da API v3 estao configuradas; exige administrador no handler.
+  z.object({ action: z.literal("v3-keys-status") }),
   // ── pedidos ──
   z.object({
     action: z.literal("list-orders"),
