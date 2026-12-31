@@ -8,9 +8,10 @@ BEGIN;
 -- A 014000 nao recria `mascarar_telefones`: ela so ajusta a permissao, e o corpo em producao nao muda.
 -- Conferido lendo o prosrc no banco de producao: o regex e o de UMA linha,
 -- sem o grupo de DDD e sem o ramo de fixo. Gravar o da 010000 aqui devolveria um corpo diferente do original.
--- `mascarar_telefones_json` nasce aqui, mas fica no banco depois da volta de proposito: a 012000 (a gemea
--- desta) tambem a usa, e tira-la aqui derrubaria a leitura dos cadastros que a 012000 manteve. Ela e funcao
--- pura, so devolve o texto com o numero mascarado: nao abre escrita nem leitura nova.
+-- Sem EXECUTE, `alerts_sent_operator_view` (security_invoker = false) nao mascara para quem consulta: a tabela de
+-- funcao nasce com EXECUTE para PUBLIC. A visao nao devolve o texto cru, ela usa a funcao para mascarar.
+REVOKE ALL ON FUNCTION public.mascarar_telefones_json(jsonb) FROM anon;
+GRANT EXECUTE ON FUNCTION public.mascarar_telefones_json(jsonb) TO authenticated, service_role;
 DROP POLICY IF EXISTS "gerencia le snapshot uapi" ON public.lalamove_uapi_snapshot;
 DROP POLICY IF EXISTS "equipe le snapshot uapi" ON public.lalamove_uapi_snapshot;
 CREATE POLICY "equipe le snapshot uapi" ON public.lalamove_uapi_snapshot FOR SELECT TO authenticated
