@@ -6,12 +6,12 @@ describe('escapeIlike', () => {
     expect(escapeIlike('a,b)c')).toBe('"%a,b)c%"');
     expect(escapeIlike('a.b')).toBe('"%a.b%"');
     expect(escapeIlike('(')).toBe('"%(%"');
-    expect(escapeIlike('100%')).toBe('"%100%%"');
+    expect(escapeIlike('100%')).toBe('"%100\\\\%%"');
     expect(escapeIlike('a*b')).toBe('"%a*b%"');
   });
 
   it('escapa a aspa e a barra invertida, que fecham o valor', () => {
-    expect(escapeIlike('x\\y')).toBe('"%x\\\\y%"');
+    expect(escapeIlike('x\\y')).toBe('"%x\\\\\\\\y%"');
     expect(escapeIlike('a"b')).toBe('"%a\\"b%"');
   });
 

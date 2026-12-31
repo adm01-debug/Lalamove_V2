@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import { Loader2, MapPin, AlertTriangle } from 'lucide-react';
@@ -20,8 +20,8 @@ export interface GeoHeatmapProps {
   points: PontoDeCalor[];
   /** Métrica que define o peso de cada ponto no mapa de calor. */
   metric?: HeatmapMetric;
-  /** Altura do canvas do mapa em pixels. */
-  height?: number;
+  /** Altura do mapa: pixels ou qualquer valor CSS (`100%` ocupa o quadro da tela). */
+  height?: number | string;
   /**
    * Item 597: séries de calor. `entregas` (padrão) usa `points`; `coletas` usa
    * `pickupPoints`. Nada aqui é exclusivo de uma tela: a página `/heatmap` usa as
@@ -49,6 +49,25 @@ const CLUSTER_SOURCE = 'deliveries-clustered';
 const CLUSTER_LAYER = 'deliveries-clusters';
 const CLUSTER_COUNT_LAYER = 'deliveries-cluster-count';
 const POINT_LAYER = 'deliveries-point';
+
+// A legenda da pagina `/heatmap` anuncia rosa/violeta para entrega; o relatorio,
+// que so desenha entregas, usa a escala azul-vermelho da propria legenda.
+const CORES_ENTREGA = [
+  0, 'rgba(33,102,172,0)',
+  0.2, 'rgb(103,169,207)',
+  0.4, 'rgb(209,229,240)',
+  0.6, 'rgb(253,219,199)',
+  0.8, 'rgb(239,138,98)',
+  1, 'rgb(178,24,43)',
+];
+const CORES_ENTREGA_COM_COLETA = [
+  0, 'rgba(236,72,153,0)',
+  0.1, 'rgba(236,72,153,0.2)',
+  0.3, 'rgba(217,70,239,0.4)',
+  0.5, 'rgba(168,85,247,0.6)',
+  0.7, 'rgba(139,92,246,0.8)',
+  1, 'rgba(109,40,217,1)',
+];
 
 const VAZIO = { type: 'FeatureCollection' as const, features: [] };
 
@@ -78,12 +97,13 @@ export function GeoHeatmap({
 
   const comColetas = series.includes('coletas');
   const comEntregas = series.includes('entregas');
+  const telaComColetas = pickupPoints !== undefined;
   // Item 597: o peso do calor passou a ser compartilhado pela legenda.
   const fonteDaLegenda = !comEntregas && comColetas && pickupPoints ? pickupPoints : points;
 
   // GeoJSON estável a partir das coordenadas válidas, com peso normalizado (0–1)
   // conforme a métrica escolhida. Volume atribui peso uniforme a cada ponto.
-  const construirGeojson = (lista: PontoDeCalor[] | undefined) => {
+  const construirGeojson = useCallback((lista: PontoDeCalor[] | undefined) => {
     const valid = (lista ?? []).filter(
       (p) => Number.isFinite(p.lat) && Number.isFinite(p.lng) && !(p.lat === 0 && p.lng === 0),
     );
@@ -100,14 +120,25 @@ export function GeoHeatmap({
       },
     }));
     return { type: 'FeatureCollection' as const, features };
-  };
+  }, [metric]);
 
-  const geojsonEntregas = useMemo(() => construirGeojson(points), [points, metric]);
-  const geojsonColetas = useMemo(() => construirGeojson(pickupPoints), [pickupPoints, metric]);
+  const geojsonEntregas = useMemo(() => construirGeojson(points), [points, construirGeojson]);
+  const geojsonColetas = useMemo(() => construirGeojson(pickupPoints), [pickupPoints, construirGeojson]);
 
-  // Inicializa o mapa uma única vez quando o token estiver disponível.
+  // Só conta a série que a tela mandou desenhar: série de coletas não fica
+  // "vazia" porque não há entrega.
+  const semPontos =
+    (!comEntregas || geojsonEntregas.features.length === 0) &&
+    (!comColetas || geojsonColetas.features.length === 0);
+
+  // O mapa nasce com o primeiro ponto (sem dado nao gasta carga do Mapbox) e nao
+  // morre mais quando os pontos somem: trocar o periodo zera a lista por um instante.
+  const [jaTevePontos, setJaTevePontos] = useState(!semPontos);
+  if (!semPontos && !jaTevePontos) setJaTevePontos(true);
+
+  // Inicializa o mapa uma única vez quando houver token e ponto para mostrar.
   useEffect(() => {
-    if (!mapboxToken || mapRef.current || !containerRef.current) return;
+    if (!mapboxToken || !jaTevePontos || mapRef.current || !containerRef.current) return;
 
     mapboxgl.accessToken = mapboxToken;
     const map = new mapboxgl.Map({
@@ -129,17 +160,11 @@ export function GeoHeatmap({
         source: SOURCE_ID,
         maxzoom: 15,
         paint: {
-          'heatmap-weight':
-            metric === 'volume' ? 1 : ['interpolate', ['linear'], ['get', 'weight'], 0, 0, 1, 1],
+          'heatmap-weight': 1,
           'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 0, 1, 15, 3],
           'heatmap-color': [
             'interpolate', ['linear'], ['heatmap-density'],
-            0, 'rgba(33,102,172,0)',
-            0.2, 'rgb(103,169,207)',
-            0.4, 'rgb(209,229,240)',
-            0.6, 'rgb(253,219,199)',
-            0.8, 'rgb(239,138,98)',
-            1, 'rgb(178,24,43)',
+            ...CORES_ENTREGA,
           ],
           'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 0, 8, 15, 30],
           'heatmap-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0.9, 15, 0.4],
@@ -153,8 +178,7 @@ export function GeoHeatmap({
         source: PICKUP_SOURCE_ID,
         maxzoom: 15,
         paint: {
-          'heatmap-weight':
-            metric === 'volume' ? 1 : ['interpolate', ['linear'], ['get', 'weight'], 0, 0, 1, 1],
+          'heatmap-weight': 1,
           'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 0, 1, 15, 3],
           'heatmap-color': [
             'interpolate', ['linear'], ['heatmap-density'],
@@ -298,8 +322,8 @@ export function GeoHeatmap({
       mapRef.current = null;
       setReady(false);
     };
-    // `showClusters` e fixo por instancia: nao entra por dependencia de proposito.
-  }, [mapboxToken]);
+    // Peso e cor da metrica entram no efeito de atualizacao, logo abaixo.
+  }, [mapboxToken, jaTevePontos, showClusters]);
 
   // Atualiza os dados, o peso da métrica e reenquadra o mapa quando mudam.
   useEffect(() => {
@@ -313,7 +337,7 @@ export function GeoHeatmap({
       comColetas ? geojsonColetas : VAZIO,
     );
     (map.getSource(CLUSTER_SOURCE) as mapboxgl.GeoJSONSource | undefined)?.setData(
-      geojsonEntregas,
+      comEntregas ? geojsonEntregas : VAZIO,
     );
 
     const peso =
@@ -324,6 +348,13 @@ export function GeoHeatmap({
       if (map.getLayer(id)) map.setPaintProperty(id, 'heatmap-weight', peso);
     });
 
+    if (map.getLayer(HEATMAP_LAYER)) {
+      map.setPaintProperty(HEATMAP_LAYER, 'heatmap-color', [
+        'interpolate', ['linear'], ['heatmap-density'],
+        ...(telaComColetas ? CORES_ENTREGA_COM_COLETA : CORES_ENTREGA),
+      ]);
+    }
+
     const todos = [
       ...(comEntregas ? geojsonEntregas.features : []),
       ...(comColetas ? geojsonColetas.features : []),
@@ -333,13 +364,7 @@ export function GeoHeatmap({
       todos.forEach((f) => bounds.extend(f.geometry.coordinates as [number, number]));
       map.fitBounds(bounds, { padding: 48, maxZoom: 13, duration: 600 });
     }
-  }, [comColetas, comEntregas, geojsonColetas, geojsonEntregas, metric, ready]);
-
-  // Só conta a série que a tela mandou desenhar: série de coletas não fica
-  // "vazia" porque não há entrega.
-  const semPontos =
-    (!comEntregas || geojsonEntregas.features.length === 0) &&
-    (!comColetas || geojsonColetas.features.length === 0);
+  }, [comColetas, comEntregas, geojsonColetas, geojsonEntregas, metric, ready, telaComColetas]);
 
   if (tokenError) {
     return (
@@ -353,32 +378,28 @@ export function GeoHeatmap({
     );
   }
 
-  if (semPontos) {
-    return (
-      <div
-        className="flex flex-col items-center justify-center gap-2 rounded-lg border border-border bg-muted/40 text-sm text-muted-foreground"
-        style={{ height }}
-      >
-        <MapPin aria-hidden="true" className="w-5 h-5" />
-        <span>
-          {comColetas && !comEntregas
-            ? 'Sem coordenadas de coleta para exibir no mapa.'
-            : 'Sem coordenadas de entrega para exibir no mapa.'}
-        </span>
-      </div>
-    );
-  }
-
   return (
     <div className={cn('relative overflow-hidden rounded-lg border border-border', className)} style={{ height }}>
-      <div ref={containerRef} className="absolute inset-0" />
-      {!ready && (
+      {/* Nao usar `absolute inset-0`: o CSS do Mapbox impoe `position: relative`
+          neste elemento e o mapa ficava com altura 0. */}
+      <div ref={containerRef} className="h-full w-full" />
+      {semPontos && (
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-muted text-sm text-muted-foreground">
+          <MapPin aria-hidden="true" className="w-5 h-5" />
+          <span>
+            {comColetas && !comEntregas
+              ? 'Sem coordenadas de coleta para exibir no mapa.'
+              : 'Sem coordenadas de entrega para exibir no mapa.'}
+          </span>
+        </div>
+      )}
+      {!semPontos && !ready && (
         <div className="absolute inset-0 flex items-center justify-center gap-2 bg-muted/40 text-sm text-muted-foreground">
           <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin text-primary" />
           <span>Carregando mapa de calor…</span>
         </div>
       )}
-      {ready && showLegend && (
+      {!semPontos && ready && showLegend && (
         <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-background/85 px-3 py-2 shadow-sm backdrop-blur-sm">
           <p className="mb-1 text-xs font-medium text-foreground">{METRIC_LABEL[metric]}</p>
           <div

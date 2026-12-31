@@ -129,8 +129,18 @@ describe('LiveMapPage (etapa 229)', () => {
 
     fireEvent.click(screen.getByLabelText('Atualizar entregas'));
 
-    const avisos = await screen.findAllByText('Falha ao atualizar dados. Tentando de novo em 10 s.');
+    const avisos = await screen.findAllByText(/^Falha ao atualizar dados\./);
     expect(avisos.length).toBeGreaterThan(0);
     expect(screen.getAllByText('Tentar agora').length).toBeGreaterThan(0);
+  });
+
+  it('avisa quando a carga automatica falha, sem dizer que nao ha entrega', async () => {
+    fromMock.mockImplementation(() => cadeiaCom(Promise.resolve({ data: null, error: { message: 'boom' } })));
+
+    render(<LiveMapPage />);
+
+    expect(await screen.findByText(/^Falha ao atualizar dados\./)).toBeTruthy();
+    expect(screen.getByText('Não foi possível carregar as entregas')).toBeTruthy();
+    expect(screen.queryByText('Nenhuma entrega ativa no momento')).toBeNull();
   });
 });

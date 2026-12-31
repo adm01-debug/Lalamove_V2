@@ -4,7 +4,12 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LiveMap, VehicleFilter, StatusFilter } from '@/components/map/LiveMap';
-import { assinarActiveDeliveries, carregarActiveDeliveries, type ActiveDelivery } from '@/lib/activeDeliveries';
+import {
+  assinarActiveDeliveries,
+  carregarActiveDeliveries,
+  definirRealtimeDoMapa,
+  type ActiveDelivery,
+} from '@/lib/activeDeliveries';
 import { toast } from 'sonner';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { useFeatureFlag } from '@/hooks/useFeatureFlags';
@@ -55,6 +60,8 @@ const vehicleColors: Record<string, string> = {
   TRUCK: 'bg-destructive',
 };
 
+const ERRO_AO_CARREGAR = 'Falha ao atualizar dados. Nova tentativa automática em até 30 s.';
+
 export function LiveMapPage() {
   const [deliveries, setDeliveries] = useState<ActiveDelivery[]>([]);
   const [showList, setShowList] = useState(true);
@@ -79,7 +86,7 @@ export function LiveMapPage() {
     setIsRefreshing(true);
     const linhas = await carregarActiveDeliveries();
     if (linhas === null) {
-      setFetchError('Falha ao atualizar dados. Tentando de novo em 10 s.');
+      setFetchError(ERRO_AO_CARREGAR);
       setIsRefreshing(false);
       return;
     }
@@ -152,7 +159,7 @@ export function LiveMapPage() {
       setDeliveries(linhas);
       setFetchError(null);
       setLastRefresh(new Date());
-    });
+    }, undefined, () => setFetchError(ERRO_AO_CARREGAR));
     return () => {
       cancelar();
       simulationRunId.current += 1;
@@ -162,6 +169,10 @@ export function LiveMapPage() {
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (!flagsLoading) definirRealtimeDoMapa(realtimeEnabled);
+  }, [flagsLoading, realtimeEnabled]);
 
   const getStatusInfo = (delivery: ActiveDelivery) => {
     if (delivery.is_stopped) {
@@ -342,7 +353,9 @@ export function LiveMapPage() {
               <Card className="glass-card">
                 <CardContent className="p-6 text-center">
                   <p className="text-muted-foreground">
-                    Nenhuma entrega ativa no momento
+                    {fetchError
+                      ? 'Não foi possível carregar as entregas'
+                      : 'Nenhuma entrega ativa no momento'}
                   </p>
                 </CardContent>
               </Card>

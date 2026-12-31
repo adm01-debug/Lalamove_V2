@@ -68,6 +68,20 @@ export function acumularAvgTimeDiario(
   }
 }
 
+/** Entregas, concluidas e canceladas de cada dia; pedido fora do periodo e ignorado. */
+export function acumularContagemDiaria(
+  orders: Array<{ created_at: string; status: string }>,
+  dailyMap: Map<string, DailyStats>,
+): void {
+  for (const order of orders) {
+    const day = dailyMap.get(format(new Date(order.created_at), 'yyyy-MM-dd'));
+    if (!day) continue;
+    day.deliveries++;
+    if (order.status === 'COMPLETED') day.completed++;
+    if (order.status === 'CANCELLED') day.cancelled++;
+  }
+}
+
 export function useReportData(period: string) {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -135,6 +149,7 @@ export function useReportData(period: string) {
         const date = format(subDays(new Date(), i), 'yyyy-MM-dd');
         dailyMap.set(date, { date: format(subDays(new Date(), i), 'dd/MM', { locale: ptBR }), deliveries: 0, completed: 0, cancelled: 0, avgTime: 0 });
       }
+      acumularContagemDiaria(orders ?? [], dailyMap);
       // Etapa 251: avgTime saia sempre 0 no CSV/JSON. A duracao e acumulada aqui,
       // no mesmo laco, com a mesma regra (deliveryDurationMinutes descarta horario
       // invertido e outlier) e dividida so pelos dias com entrega mensuravel.

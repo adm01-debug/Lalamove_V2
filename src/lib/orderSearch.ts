@@ -29,9 +29,14 @@ export const UNSUPPORTED_OPERATORS = ['=', '^', '$', '!', "'", '|', '~'] as cons
  * `ilike.%Silva\, Maria%` com `PGRST100` (400, "unexpected %") — verificado
  * contra o banco em 12/12/2026. O valor só sobrevive inteiro entre aspas duplas,
  * `ilike."%Silva, Maria%"`, e aí só `"` e `\` precisam de escape.
+ *
+ * `%`, `_` e `\` digitados são texto, não curinga: ganham o escape do LIKE antes
+ * do escape das aspas (sem isso "100%" trazia "1000" e `c\d` não achava `c\d`).
+ * `*` continua curinga: o PostgREST o troca por `%` e não oferece escape.
  */
 export function escapeFilterValue(term: string): string {
-  const dentro = term.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+  const literal = term.replace(/[\\%_]/g, '\\$&');
+  const dentro = literal.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
   return `"%${dentro}%"`;
 }
 
