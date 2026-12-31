@@ -47,9 +47,6 @@ $corpo$$fn$;
   END IF;
 END
 $cria$;
--- Sem EXECUTE, `alerts_sent_operator_view` (security_invoker = false) nao mascara para quem consulta: a tabela de funcao
--- nasce com EXECUTE para PUBLIC, e e a visao que precisa rodar a funcao em nome de quem le. A visao nao devolve o
--- texto cru: ela usa a funcao para mascarar. O anon nao perde acesso a visao, que segue sem policy para ele.
 REVOKE ALL ON FUNCTION public.mascarar_telefones_json(jsonb) FROM PUBLIC, anon;
 
 -- ---------------------------------------------------------------------------

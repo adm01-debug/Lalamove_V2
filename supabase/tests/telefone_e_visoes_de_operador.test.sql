@@ -9,6 +9,9 @@ BEGIN
   IF has_table_privilege('authenticated', 'public.lalamove_stops', 'SELECT') THEN
     falhas := falhas || ' lalamove_stops com SELECT de tabela;';
   END IF;
+  IF has_column_privilege('authenticated', 'public.lalamove_stops_operator_view', 'contact_phone', 'SELECT') IS FALSE THEN
+    falhas := falhas || ' lalamove_stops_operator_view sem contact_phone;';
+  END IF;
   IF has_column_privilege('authenticated', 'public.lalamove_stops', 'contact_phone', 'SELECT') THEN
     falhas := falhas || ' contact_phone legivel na tabela;';
   END IF;
@@ -53,9 +56,9 @@ BEGIN
 END
 $$;
 
--- A volta devolve o que a subida tirou. O `\ir` resolve pelo CWD do psql, nao pelo arquivo: quando o
--- run.sh manda o teste por stdin o CWD e a raiz do repositorio. Por isso o caminho e relativo a raiz.
-\ir supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql
+-- A volta devolve o que a subida tirou. O `\ir` resolve pelo CWD do psql, e o `docker exec` de dentro do
+-- run_sql nao herda o `cd`: por isso o run.sh passa o caminho absoluto do rollback em `fila_volta`.
+\ir :fila_volta
 
 DO $$
 BEGIN

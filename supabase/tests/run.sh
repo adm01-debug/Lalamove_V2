@@ -274,9 +274,9 @@ PY
 # --- 3. sobe o Postgres descartavel (ou usa o service container do CI) -----
 run_sql() {
   if [ "$EXTERNAL_PG" = 1 ]; then
-    psql -q -v ON_ERROR_STOP=1 -f -
+    psql -q -v ON_ERROR_STOP=1 -f - "$@"
   else
-    docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 -f -
+    docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 -f - "$@"
   fi
 }
 
@@ -379,17 +379,24 @@ run_sql < "$HERE/04_rls_negativa.sql"
 
 # Telefone e visoes de operador: a base do 00_stubs.sql nao tem visao nem papel, entao o setup monta o
 # minimo, as duas migrations entram (cada uma duas vezes) e a conferencia falha se o telefone, o payload
-# bruto ou a tabela inteira voltarem a ser legiveis para quem consulta. Banco proprio. O `\ir` do teste
-# devolve a volta pelo caminho real de supabase/rollbacks; ele e relativo a raiz do repositorio, entao o psql
-# roda daqui.
+# bruto ou a tabela inteira voltarem a ser legiveis para quem consulta. Banco proprio. A volta roda pelo
+# caminho real de supabase/rollbacks; o psql do `docker exec` nao ve o repositorio, entao o run.sh copia o
+# arquivo para dentro do container e passa o caminho em `fila_volta`.
 echo "--- telefone_e_visoes_de_operador.test.sql"
-cd "$REPO" || exit 1
+# Dentro do container o `docker exec` nao ve o repositorio: a volta vai copiada para /tmp.
+TELEFONE_VOLTA="/tmp/lala_volta_20270110023000.sql"
+if [ "$EXTERNAL_PG" = 1 ]; then
+  TELEFONE_VOLTA="$HERE/../rollbacks/20270110023000_telefones_e_visoes_de_operador.sql"
+else
+  docker exec -i "$CONT" sh -c "cat > $TELEFONE_VOLTA" \
+    < "$HERE/../rollbacks/20270110023000_telefones_e_visoes_de_operador.sql"
+fi
 {
   cat "$HERE/telefone_e_visoes_de_operador.setup.sql"
   for m in 20270110023000_telefones_e_visoes_de_operador 20270110021000_telefone_por_papel_demais_leituras; do
     cat "$MIG/$m.sql" "$MIG/$m.sql"
   done
   cat "$HERE/telefone_e_visoes_de_operador.test.sql"
-} | run_sql
+} | run_sql -v fila_volta="$TELEFONE_VOLTA"
 
 echo "OK — harness completo"

@@ -3,8 +3,10 @@
 -- `security_invoker = true`, o que da `permission denied for table lalamove_orders` para o operador.
 --
 -- Esta migration junta as duas metades que estavam em PRs separadas (partes 20261230122000 e 20261230125000):
---   1. `lalamove_stops`: sai o SELECT de tabela e entram as colunas que nao sao de pessoa, como
---      `lalamove_orders` ja faz. A tela continua pela visao.
+--   1. `lalamove_stops`: sai o SELECT de tabela inteiro, como em `lalamove_orders`. Diferente da
+--      `20261230122000` (que deixava ler coluna por coluna), nao entra GRANT de coluna: `raw_payload`,
+--      `payload` e `contact_phone` vazariam texto cru, e a leitura passa inteira pela visao.
+--      Quem le parada do navegador usa `lalamove_stops_operator_view` (as 3 telas foram trocadas).
 --   2. `orders_safe_view` ganha o mesmo WHERE por papel das outras e o comentario que diz a regra.
 --   3. `orders_operator_view` passa a ler pelo dono da visao, como as outras tres; a visao ja tem o WHERE
 --      por papel, entao quem nao tem papel continua lendo 0 linhas.
@@ -19,12 +21,11 @@
 BEGIN;
 
 -- ---------------------------------------------------------------------------
--- 1. lalamove_stops: sai o SELECT de tabela, entram as colunas que nao sao de pessoa
+-- 1. lalamove_stops: sai o SELECT de tabela, sem GRANT de coluna (a leitura passa pela visao)
 -- ---------------------------------------------------------------------------
 DO $$
 DECLARE
   col text;
-  liberadas text;
   tinha_select boolean;
 BEGIN
   IF to_regclass('public.lalamove_stops') IS NULL THEN
@@ -35,27 +36,23 @@ BEGIN
 
   EXECUTE 'REVOKE SELECT ON public.lalamove_stops FROM anon, authenticated';
 
-  SELECT string_agg(quote_ident(a.attname), ', ' ORDER BY a.attnum) INTO liberadas
-    FROM pg_attribute a
-   WHERE a.attrelid = 'public.lalamove_stops'::regclass
-     AND a.attnum > 0
-     AND NOT a.attisdropped
-     AND a.attname <> 'contact_phone';
-
-  EXECUTE 'GRANT SELECT (' || liberadas || ') ON public.lalamove_stops TO authenticated';
-
   IF has_table_privilege('authenticated', 'public.lalamove_stops', 'SELECT') THEN
     RAISE EXCEPTION 'lalamove_stops: a leitura inteira da tabela continua liberada';
   END IF;
 
-  FOR col IN SELECT unnest(ARRAY['contact_name', 'remarks', 'contact_phone']) LOOP
-    IF col <> 'contact_phone' AND NOT has_column_privilege('authenticated', 'public.lalamove_stops', col, 'SELECT') THEN
-      RAISE EXCEPTION 'lalamove_stops.% ficou sem leitura: a tela de paradas pararia', col;
+  -- Nem coluna por coluna: `contact_phone` e o texto cru sao de quem manda para o servidor. A tela le pela visao.
+  FOR col IN SELECT unnest(ARRAY['contact_phone', 'raw_payload', 'payload']) LOOP
+    IF EXISTS (SELECT 1 FROM pg_attribute a
+                WHERE a.attrelid = 'public.lalamove_stops'::regclass
+                  AND a.attname = col AND a.attnum > 0 AND NOT a.attisdropped)
+       AND has_column_privilege('authenticated', 'public.lalamove_stops', col, 'SELECT') THEN
+      RAISE EXCEPTION 'lalamove_stops.% continua legivel pela tabela', col;
     END IF;
   END LOOP;
 
-  IF has_column_privilege('authenticated', 'public.lalamove_stops', 'contact_phone', 'SELECT') THEN
-    RAISE EXCEPTION 'lalamove_stops.contact_phone continua legivel pela tabela';
+  IF to_regclass('public.lalamove_stops_operator_view') IS NOT NULL
+     AND NOT has_table_privilege('authenticated', 'public.lalamove_stops_operator_view', 'SELECT') THEN
+    RAISE EXCEPTION 'lalamove_stops_operator_view ficou sem leitura: a tela de paradas pararia';
   END IF;
 END
 $$;
