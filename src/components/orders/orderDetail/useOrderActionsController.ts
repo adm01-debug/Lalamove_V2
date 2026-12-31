@@ -186,19 +186,19 @@ export function useOrderActionsController(order: Order, onOpenChange: (open: boo
   // Edicao do pedido (PATCH /v3/orders/{id}). O backender ja existia — case
   // 'edit-order' em lalamove-api e ORDER_EDITED no webhook —, mas nenhuma tela
   // chamava; o operador so via "Editar: motivo" quando a janela fechava.
-  // As paradas vem de `lalamove_stops` (mesma query key do useOrderDetailData,
-  // entao o cache e compartilhado e a invalidacao vale para os dois).
+  // Chave propria: o useOrderDetailData guarda a parada em outro formato, e dividir o
+  // cache com ele derrubava a janela do pedido. O prefixo comum mantem a invalidacao.
   const { data: editStopsData, isLoading: editStopsLoading } = useQuery({
-    queryKey: ['order-stops', order.id],
+    queryKey: ['order-stops', order.id, 'edicao'],
     queryFn: async (): Promise<EditableStop[]> => {
       const { data, error } = await supabase
-        .from('lalamove_stops')
+        .from('lalamove_stops_operator_view')
         .select('stop_index,stop_id,address,contact_name,contact_phone,remarks')
         .eq('order_id', order.id)
         .order('stop_index');
       if (error) throw error;
       return (data ?? []).map((s) => ({
-        stopIndex: s.stop_index,
+        stopIndex: s.stop_index ?? 0,
         stopId: s.stop_id,
         address: s.address ?? '',
         contactName: s.contact_name ?? '',
