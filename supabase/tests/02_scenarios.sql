@@ -715,11 +715,6 @@ DECLARE
   v_order uuid := '77777777-0000-4000-8000-000000000017';
   v_n integer;
 BEGIN
-  -- O harness roda mais de uma vez no mesmo banco do service container do CI;
-  -- limpar o pedido da rodada anterior deixa o cenario repetivel (as FKs do
-  -- stub nao tem ON DELETE CASCADE em active_tracking).
-  DELETE FROM active_tracking WHERE order_id = v_order;
-  DELETE FROM lalamove_orders WHERE id = v_order;
   INSERT INTO lalamove_orders (id, lalamove_id, lalamove_status, status,
       pickup_latitude, pickup_longitude, delivery_latitude, delivery_longitude,
       scheduled_at)
