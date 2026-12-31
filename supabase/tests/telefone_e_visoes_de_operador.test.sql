@@ -122,7 +122,7 @@ BEGIN
   GET DIAGNOSTICS v_linhas = ROW_COUNT;
   RESET ROLE;
   IF v_linhas <> 0 THEN
-    RAISE EXCEPTION 'o operador conseguiu editar configuracao de alerta (% linhas)', v_linhas;
+    RAISE EXCEPTION 'o operador conseguiu editar configuracao de alerta (% linhas); uid=% admin=% operador=%', v_linhas, auth.uid(), public.has_role(auth.uid(), 'admin'), public.has_role(auth.uid(), 'operator');
   END IF;
   PERFORM set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001', false);
   DELETE FROM public.alert_configurations WHERE alert_type = 'NO_DRIVER';
