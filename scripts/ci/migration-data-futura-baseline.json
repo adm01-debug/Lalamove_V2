@@ -324,5 +324,11 @@
   "20270110006000_remove_mvs_mortas_do_replay.sql",
   "20270110007000_pii_telefone_restrito_796.sql",
   "20270110008000_permissoes_visoes_de_operador.sql",
-  "20270110009500_telefone_digitado_fica_no_pedido.sql"
+  "20270110009000_visoes_de_paradas_e_mensagens.sql",
+  "20270110009500_telefone_digitado_fica_no_pedido.sql",
+  "20270110010000",
+  "20270110017000_visoes_e_telefone_por_papel.sql",
+  "20270110021000_telefone_por_papel_demais_leituras.sql",
+  "20270110023000_telefones_e_visoes_de_operador.sql",
+  "20270110024000_alerta_enviado_sem_telefone_cru.sql"
 ]

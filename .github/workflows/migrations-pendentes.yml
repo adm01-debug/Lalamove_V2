@@ -31,7 +31,7 @@ concurrency:
 
 jobs:
   pendentes:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, executor-local]
     timeout-minutes: 10
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
