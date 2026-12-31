@@ -177,11 +177,17 @@ for path in sorted(mig.glob('*.sql')):
         linha = lines[i]
         if alvo.match(linha.strip()):
             out.append(f'-- {path.name}:{i + 1}')
+            inicio = len(out)
             while True:
                 out.append(lines[i])
                 if lines[i].rstrip().endswith(';'):
                     break
                 i += 1
+            # O harness roda sobre banco que pode ja ter as policies (rodada repetida no
+            # mesmo Postgres): sem o DROP antes, um CREATE da propria migration derruba tudo.
+            m = re.match(r'\s*CREATE POLICY (?:IF NOT EXISTS )?("[^"]+"|\w+)', out[inicio], re.I)
+            if m:
+                out.insert(inicio, f'DROP POLICY IF EXISTS {m[1]} ON public.{alvo.match(linha.strip())[1]};')
             out.append('')
         elif linha.strip().upper().startswith(('CREATE POLICY', 'DROP POLICY')):
             fim = i
