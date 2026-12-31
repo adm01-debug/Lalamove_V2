@@ -37,12 +37,20 @@ defaults:
 
 jobs:
   apply:
-    runs-on: [self-hosted, Linux, X64, executor-local]
+    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && 'executor-local' || 'ubuntu-24.04' }}
     timeout-minutes: 15
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       PROJECT_REF: iecgydonctmabiijadsf
     steps:
+      # Guarda (29/12): so a main aplica em producao. Antes, um dispatch no nome de outro ramo aplicava o
+      # arquivo daquele ramo por cima do banco. O dry_run continua livre porque nao escreve nada.
+      - name: So a main aplica, a nao ser que seja dry_run
+        if: ${{ github.event.inputs.dry_run != 'true' && github.ref != 'refs/heads/main' }}
+        run: |
+          echo "::error::apply-migrations com dry_run diferente de true so roda no ramo principal (main). Este run esta em ${GITHUB_REF}."
+          exit 1
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Ledger antes
