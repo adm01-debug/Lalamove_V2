@@ -92,5 +92,6 @@ CREATE POLICY order_geo_events_read ON public.order_geo_events FOR SELECT TO aut
 CREATE POLICY "Viewers can view alert configs" ON public.alert_configurations FOR SELECT TO authenticated USING (true);
 -- Como na producao: a tabela tem RLS ligada. Sem isto as policies de alert_configurations ficam inertes
 -- e o proprio superusuario (que e o "role authenticated" do SET ROLE no harness) nao e filtrado por elas.
+
 ALTER TABLE public.alert_configurations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.alerts_sent ENABLE ROW LEVEL SECURITY;
