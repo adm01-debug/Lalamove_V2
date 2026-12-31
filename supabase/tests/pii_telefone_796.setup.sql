@@ -14,20 +14,12 @@ DO $$ BEGIN CREATE ROLE service_role NOLOGIN BYPASSRLS; EXCEPTION WHEN duplicate
 -- conexao propria (ver pii_telefone_796.test.sql), em banco descartavel.
 ALTER ROLE authenticated LOGIN PASSWORD 'x';
 ALTER ROLE service_role LOGIN PASSWORD 'x';
--- Banco proprio e novo: os papeis deixam de existir com o DROP DATABASE, mas o
--- service container do CI pode ja ter rodado o harness (papeis ficam orfaos) e
--- entao o dono deles, nao o postgres, e quem cria as tabelas abaixo.
-ALTER ROLE authenticated NOSUPERUSER NOBYPASSRLS NOLOGIN;
-ALTER ROLE service_role NOSUPERUSER BYPASSRLS NOLOGIN;
 CREATE TYPE public.app_role AS ENUM ('admin', 'manager', 'operator', 'viewer', 'user');
 CREATE TABLE public.user_roles (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid NOT NULL, role public.app_role NOT NULL,
   is_active boolean NOT NULL DEFAULT true, expires_at timestamptz
 );
--- Sem RLS de proposito: no banco do service container ela pode estar ligada por
--- outro harness, e policy de papel fecharia a leitura que has_role() faz.
-ALTER TABLE public.user_roles DISABLE ROW LEVEL SECURITY;
 CREATE FUNCTION public.has_role(p_user uuid, p_role public.app_role) RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER AS
   $$ SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = p_user AND role = p_role AND is_active) $$;
