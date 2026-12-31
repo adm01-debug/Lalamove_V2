@@ -418,14 +418,17 @@ A primeira passada comparou só a ponta de cada branch com a `main`. Esta confer
 | Motivo da recusa da Lalamove no pedido novo (parcial) | nunca entrou | aviso genérico, sem apontar o campo | #1896 |
 | Regra única de destino de grupo do Zapp (parcial) | nunca entrou | alerta em dobro ou descartado em silêncio | #1899 |
 | Leitura das mensagens pela visão por papel (parte da #1855) | #1855 foi para outra branch | registro de mensagens recusado pelo banco | #1902 |
-| Um só job de limpeza de passkey; SLA em hora de Brasília | nunca entrou | job repetido; gráfico 3 h adiantado | #1900, aberta: DDL |
+| Um só job de limpeza de passkey; SLA em hora de Brasília | nunca entrou | job repetido só em banco montado do zero; gráfico 3 h adiantado em produção | #1900, aberta: DDL |
 | Relatório do E2E por papel só após redação | nunca entrou | guarda não conhecia as credenciais por papel | #1901, aberta: CI |
 
 ### Ainda fora da `main`
 
-- **`claude/feat-privacidade-telefone-271228-1620` (MANTIDA, não apagar):** `20261229160000_regra_unica_de_papel`, `20261229161000_has_role_so_responde_do_proprio_usuario`, o resumo do telefone em `clientMessageId` (`_shared/messaging/router.ts`) e a edição de parada com telefone restrito (`src/lib/lalamoveOrderEdit.ts`), que depende da #1871.
-- **`src/hooks/useNotificationHistory.ts:108`:** ainda lê `notification_messages` direto e é recusado pelo banco. O arquivo está na #1892, que não muda essa linha.
-- **`enfileirar_job` com 4 parâmetros:** volta em banco montado do zero, recriada pela `20270105091000`. A remoção precisa de migration com data posterior a 05/01/2027. A tela usa a de 6 e não é afetada.
+- **Telas que o banco recusa desde 31/12, 07:51 (-03):** a `20270110017000` foi aplicada em produção nesse horário (`apply-migrations.yml`, run 52950681942) e tirou a leitura direta do telefone. A #1902 corrige Mensageria e mensagens do pedido. Paradas do pedido e variáveis de mensagem dependem da #1892. `src/hooks/useNotificationHistory.ts:108` tem o mesmo erro, está na #1892 e ela não muda essa linha.
+- **`claude/feat-privacidade-telefone-271228-1620` (MANTIDA):** resta aproveitar só a edição de parada com telefone restrito (`src/lib/lalamoveOrderEdit.ts`), que depende da #1871 para o servidor repor o número. O resto não falta:
+  - `20261229161000_has_role_so_responde_do_proprio_usuario`: `has_role` e `has_permission` já têm `auth.uid() = _user_id` na `main` (`20260712210653`) e em produção (coleta de 31/12, 03:24 -03);
+  - `20261229160000_regra_unica_de_papel`: abriria `alert_configurations` ao operador com telefone inteiro; a #1892 faz isso por visão que restringe o número;
+  - `clientMessageId` de `_shared/messaging/router.ts`: só os testes chamam essa função.
+- **`enfileirar_job` com 4 parâmetros:** volta em banco montado do zero, recriada pela `20270105091000`. A remoção precisa de migration com data posterior a 05/01/2027. Produção tem uma versão só.
 - **Visões de operador:** a versão da #1886 faz `REVOKE ALL` em `drivers` e `lalamove_orders`, que `src/services/drivers.ts` usa para gravar. Conferir antes de mergear.
 - **Sem tela, por falta de decisão:** avaliar motorista na Lalamove (item 752), ação `schema` de `external-companies` (item 757), telemetria do Voltar (E166, decisão D26), `eventos-despachante` sem agendamento.
 
