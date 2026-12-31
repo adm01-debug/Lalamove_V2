@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "a04d331e29255ca7a4f1b48d19d90951dd8082a6",
+  "commit": "2cd8733c74f857e4b251fc6ad817e412c1805133",
   "branch": "main",
-  "data_commit": "2026-12-30T18:41:13-03:00",
+  "data_commit": "2026-12-31T10:42:20-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "2cd8733c",
+    "data": "2026-12-31",
+    "assunto": "fix(alertas): historico de notificacoes filtra e rotula os envios do Zapp (#1893)"
+   },
+   {
+    "sha": "ad67549b",
+    "data": "2026-12-31",
+    "assunto": "fix(ci): gh de mentira com sufixo .mjs para nao ser lido como ESM (#1891)"
+   },
    {
     "sha": "a04d331e",
     "data": "2026-12-30",
@@ -121,19 +131,9 @@
     "sha": "d94a2133",
     "data": "2026-12-27",
     "assunto": "ci(db): replay das migrations do zero em Postgres descartavel (#1838)"
-   },
-   {
-    "sha": "cfad6b37",
-    "data": "2026-12-27",
-    "assunto": "fix(ci): o job \"E2E por papel\" roda so o RBAC (#1834)"
-   },
-   {
-    "sha": "a104e673",
-    "data": "2026-12-27",
-    "assunto": "fix(ci): guarda local de segredos aceita nome longo que ja esta na main (#1831)"
    }
   ],
-  "arquivos_mudados_7d": 510,
+  "arquivos_mudados_7d": 475,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -148,12 +148,12 @@
     "mudancas": 133
    },
    {
-    "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
+    "pasta": "src/components/layout",
     "mudancas": 132
    },
    {
-    "pasta": "src/components/layout",
-    "mudancas": 132
+    "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
+    "mudancas": 130
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 114
+    "mudancas": 112
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2468,
-  "arquivos_codigo": 1677,
-  "linhas_codigo": 244635,
+  "arquivos_total": 2469,
+  "arquivos_codigo": 1678,
+  "linhas_codigo": 244699,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -328,7 +328,7 @@
   "tabelas": 107,
   "migrations": 377,
   "cron_jobs": 39,
-  "testes": 703,
+  "testes": 704,
   "workflows": 13,
   "scripts": 151,
   "docs_md": 194
@@ -500,7 +500,7 @@
   },
   "scripts/ci": {
    "arquivos": 100,
-   "linhas": 16617
+   "linhas": 16626
   },
   "scripts/contratos": {
    "arquivos": 2,
@@ -591,8 +591,8 @@
    "linhas": 50
   },
   "src/pages": {
-   "arquivos": 189,
-   "linhas": 33854
+   "arquivos": 190,
+   "linhas": 33909
   },
   "src/routes": {
    "arquivos": 8,

@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `a04d331e29255ca7a4f1b48d19d90951dd8082a6` (2026-12-30T18:41:13-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `2cd8733c74f857e4b251fc6ad817e412c1805133` (2026-12-31T10:42:20-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1509), SQL (434), Markdown (194), JavaScript (170), JSON (60), YAML (20), Shell (11), Python (8)
+- linguagens: TypeScript (1510), SQL (434), Markdown (194), JavaScript (170), JSON (60), YAML (20), Shell (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2468 |
-| arquivos_codigo | 1677 |
-| linhas_codigo | 244635 |
+| arquivos_total | 2469 |
+| arquivos_codigo | 1678 |
+| linhas_codigo | 244699 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 107 |
 | migrations | 377 |
 | cron_jobs | 39 |
-| testes | 703 |
+| testes | 704 |
 | workflows | 13 |
 | scripts | 151 |
 | docs_md | 194 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (213), src/pages (127), src/hooks (6)
 - hooks: src/hooks (125), src/components (27), src/pages (4)
 - servicos_logica: src/lib (76), src/integrations (23), src/services (11)
-- testes: co-localizado (__tests__) (301), supabase/functions/<edge> (190), co-localizado (*.test) (78)
+- testes: co-localizado (__tests__) (301), supabase/functions/<edge> (190), co-localizado (*.test) (79)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (50), scripts/legacy (21), scripts/db-audit (20)
@@ -330,7 +330,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - não gerado neste run (o gerador segue sem ele). npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (114)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (112)
 - inventario/estado/rotas.json (25)
 - supabase/migrations-ledger.txt (24)
 - package-lock.json (23)
@@ -440,6 +440,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2026-12-31 `2cd8733c` fix(alertas): historico de notificacoes filtra e rotula os envios do Zapp (#1893)
+- 2026-12-31 `ad67549b` fix(ci): gh de mentira com sufixo .mjs para nao ser lido como ESM (#1891)
 - 2026-12-30 `a04d331e` fix(db): telefone sai da tabela e cada visao decide pelo papel (#1875)
 - 2026-12-30 `4977e481` fix(tipos): os tipos do front voltam a bater com o banco (#1883)
 - 2026-12-30 `f1277480` fix(seguranca): valida IP antes do INET, e itens.csv fala a realidade (24 itens ja entregues) (#1863)
@@ -453,8 +455,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-28 `f6e1b6d5` chore(inventario): estado real do repo e do banco [auto] (#1854)
 - 2026-12-28 `b0390220` fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)
 - 2026-12-28 `c70ad566` chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)
-- 2026-12-28 `e99970fe` fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)
-- 2026-12-28 `efefe132` fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

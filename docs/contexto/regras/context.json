@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a04d331e29255ca7a4f1b48d19d90951dd8082a6",
+  "sha": "2cd8733c74f857e4b251fc6ad817e412c1805133",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-30 22:22 UTC",
-  "files_total": 2436,
-  "code_files": 2113,
-  "code_lines": 293637
+  "generated_at": "2026-12-31 14:06 UTC",
+  "files_total": 2437,
+  "code_files": 2114,
+  "code_lines": 293701
  },
  "version": "1.3.2",
- "facts_hash": "bbf4a24853c324c8",
+ "facts_hash": "2b866a9e7e20133b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -239,7 +239,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 977,
-   ".tsx": 531,
+   ".tsx": 532,
    ".sql": 434,
    ".mjs": 161,
    ".js": 8,
@@ -29174,6 +29174,19 @@
    },
    {
     "path": "",
+    "file": "src/pages/NotificationHistoryPage.canais.test.tsx",
+    "component": "NotificationHistoryPage.canais.test",
+    "tables_transitive": [
+     "alerts_sent",
+     "notification_messages",
+     "order_geo_events"
+    ],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 25
+   },
+   {
+    "path": "",
     "file": "src/pages/NotificationHistoryPage.geo.test.tsx",
     "component": "NotificationHistoryPage.geo.test",
     "tables_transitive": [
@@ -32593,7 +32606,7 @@
   {
    "module": "scripts",
    "files": 216,
-   "lines": 41706,
+   "lines": 41715,
    "tables": [
     "...",
     "a",
@@ -33560,8 +33573,8 @@
   },
   {
    "module": "src/pages",
-   "files": 189,
-   "lines": 33854,
+   "files": 190,
+   "lines": 33909,
    "tables": [],
    "exports": [
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
@@ -33679,6 +33692,7 @@
     "src/pages/MetricsPage.panels.tsx",
     "src/pages/MetricsPage.tsx",
     "src/pages/NotFound.tsx",
+    "src/pages/NotificationHistoryPage.canais.test.tsx",
     "src/pages/NotificationHistoryPage.geo.test.tsx",
     "src/pages/NotificationHistoryPage.tsx",
     "src/pages/OrdersPage.tsx",
@@ -33723,8 +33737,7 @@
     "src/pages/__tests__/PerformanceDashboardPage.score.test.tsx",
     "src/pages/__tests__/PermissionsPage.cardsTeclado.test.tsx",
     "src/pages/__tests__/ResetPasswordPage.gate.test.tsx",
-    "src/pages/__tests__/RolesPage.permissions.test.tsx",
-    "src/pages/__tests__/SecurityDashboardPage.chaveEmail.test.tsx"
+    "src/pages/__tests__/RolesPage.permissions.test.tsx"
    ]
   },
   {
@@ -66980,6 +66993,18 @@
     "name": "canal pode ser removido e adicionado na ordem escolhida"
    },
    {
+    "file": "src/pages/NotificationHistoryPage.canais.test.tsx",
+    "name": "NotificationHistoryPage — canais do Zapp"
+   },
+   {
+    "file": "src/pages/NotificationHistoryPage.canais.test.tsx",
+    "name": "%s filtra o historico e tem rotulo, icone e cor"
+   },
+   {
+    "file": "src/pages/NotificationHistoryPage.canais.test.tsx",
+    "name": "canal desconhecido na URL volta para todos"
+   },
+   {
     "file": "src/pages/NotificationHistoryPage.geo.test.tsx",
     "name": "NotificationHistoryPage — avisos geo pendentes (etapa 73)"
    },
@@ -98991,7 +99016,7 @@
   },
   "scripts/ci/avisa-falha.unit.mjs": {
    "path": "scripts/ci/avisa-falha.unit.mjs",
-   "lines": 219,
+   "lines": 228,
    "env": [
     "GH_FIXTURE",
     "GH_LOG",
@@ -121836,6 +121861,16 @@
     "default NotFound"
    ]
   },
+  "src/pages/NotificationHistoryPage.canais.test.tsx": {
+   "path": "src/pages/NotificationHistoryPage.canais.test.tsx",
+   "lines": 45,
+   "is_test": true,
+   "tests": [
+    "NotificationHistoryPage — canais do Zapp",
+    "%s filtra o historico e tem rotulo, icone e cor",
+    "canal desconhecido na URL volta para todos"
+   ]
+  },
   "src/pages/NotificationHistoryPage.geo.test.tsx": {
    "path": "src/pages/NotificationHistoryPage.geo.test.tsx",
    "lines": 61,
@@ -121849,7 +121884,7 @@
   },
   "src/pages/NotificationHistoryPage.tsx": {
    "path": "src/pages/NotificationHistoryPage.tsx",
-   "lines": 202,
+   "lines": 204,
    "exports": [
     "function NotificationHistoryPage"
    ]
@@ -123806,7 +123841,7 @@
   },
   "src/pages/notificationHistory/labels.ts": {
    "path": "src/pages/notificationHistory/labels.ts",
-   "lines": 68,
+   "lines": 76,
    "exports": [
     "const channelIcons",
     "const channelLabels",
@@ -140242,12 +140277,32 @@
   }
  },
  "git": {
-  "sha": "a04d331e29255ca7a4f1b48d19d90951dd8082a6",
+  "sha": "2cd8733c74f857e4b251fc6ad817e412c1805133",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
    {
-    "sha": "a04d331",
+    "sha": "2cd8733c",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): historico de notificacoes filtra e rotula os envios do Zapp (#1893)",
+    "files": [
+     "src/pages/NotificationHistoryPage.canais.test.tsx",
+     "src/pages/NotificationHistoryPage.tsx",
+     "src/pages/notificationHistory/labels.ts"
+    ]
+   },
+   {
+    "sha": "ad67549b",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(ci): gh de mentira com sufixo .mjs para nao ser lido como ESM (#1891)",
+    "files": [
+     "scripts/ci/avisa-falha.unit.mjs"
+    ]
+   },
+   {
+    "sha": "a04d331e",
     "date": "2026-12-30",
     "author": "adm01-debug",
     "subject": "fix(db): telefone sai da tabela e cada visao decide pelo papel (#1875)",
@@ -140265,7 +140320,7 @@
     ]
    },
    {
-    "sha": "4977e48",
+    "sha": "4977e481",
     "date": "2026-12-30",
     "author": "adm01-debug",
     "subject": "fix(tipos): os tipos do front voltam a bater com o banco (#1883)",
@@ -140277,7 +140332,7 @@
     ]
    },
    {
-    "sha": "f127748",
+    "sha": "f1277480",
     "date": "2026-12-30",
     "author": "adm01-debug",
     "subject": "fix(seguranca): valida IP antes do INET, e itens.csv fala a realidade (24 itens ja entregues) (#1863)",
@@ -140291,7 +140346,7 @@
     ]
    },
    {
-    "sha": "0dff10e",
+    "sha": "0dff10e5",
     "date": "2026-12-30",
     "author": "adm01-debug",
     "subject": "infra(ci): apply-migrations recusa aplicar em producao fora da main (#1874)",
@@ -140300,7 +140355,7 @@
     ]
    },
    {
-    "sha": "027d013",
+    "sha": "027d0130",
     "date": "2026-12-30",
     "author": "dependabot[bot]",
     "subject": "chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#1878)",
@@ -140309,7 +140364,7 @@
     ]
    },
    {
-    "sha": "9daadbc",
+    "sha": "9daadbc7",
     "date": "2026-12-30",
     "author": "adm01-debug",
     "subject": "feat(db): visões de paradas e de mensagens para as telas (#1842)",
@@ -140318,7 +140373,7 @@
     ]
    },
    {
-    "sha": "05e7ae6",
+    "sha": "05e7ae67",
     "date": "2026-12-29",
     "author": "adm01-debug",
     "subject": "fix(seguranca): as quatro visoes de operador respeitam o RLS (#1859)",
@@ -140334,7 +140389,7 @@
     ]
    },
    {
-    "sha": "7f30b4d",
+    "sha": "7f30b4d2",
     "date": "2026-12-29",
     "author": "adm01-debug",
     "subject": "infra(backup): criptografa o backup em repouso com prova de leitura antes de apagar o original (#1840)",
@@ -140345,7 +140400,7 @@
     ]
    },
    {
-    "sha": "40c73c4",
+    "sha": "40c73c44",
     "date": "2026-12-29",
     "author": "adm01-debug",
     "subject": "fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)",
@@ -140374,7 +140429,7 @@
     ]
    },
    {
-    "sha": "623d550",
+    "sha": "623d5505",
     "date": "2026-12-29",
     "author": "github-actions[bot]",
     "subject": "chore: atualiza o grafo do Graphify [auto] (#1865)",
@@ -140384,7 +140439,7 @@
     ]
    },
    {
-    "sha": "f6e1b6d",
+    "sha": "f6e1b6d5",
     "date": "2026-12-28",
     "author": "github-actions[bot]",
     "subject": "chore(inventario): estado real do repo e do banco [auto] (#1854)",
@@ -140394,7 +140449,7 @@
     ]
    },
    {
-    "sha": "b039022",
+    "sha": "b0390220",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)",
@@ -140403,7 +140458,7 @@
     ]
    },
    {
-    "sha": "c70ad56",
+    "sha": "c70ad566",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)",
@@ -140414,7 +140469,7 @@
     ]
    },
    {
-    "sha": "e99970f",
+    "sha": "e99970fe",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)",
@@ -140442,7 +140497,7 @@
     ]
    },
    {
-    "sha": "efefe13",
+    "sha": "efefe132",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)",
@@ -140452,7 +140507,7 @@
     ]
    },
    {
-    "sha": "e40f95c",
+    "sha": "e40f95c3",
     "date": "2026-12-28",
     "author": "adm01-debug",
     "subject": "chore(lint): passa a lintar as edge functions no eslint e no ratchet (#1839)",
@@ -140462,7 +140517,7 @@
     ]
    },
    {
-    "sha": "3454713",
+    "sha": "34547131",
     "date": "2026-12-28",
     "author": "github-actions[bot]",
     "subject": "chore: atualiza o grafo do Graphify [auto] (#1852)",
@@ -140472,7 +140527,7 @@
     ]
    },
    {
-    "sha": "cf00207",
+    "sha": "cf002075",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)",
@@ -140481,7 +140536,7 @@
     ]
    },
    {
-    "sha": "97e298f",
+    "sha": "97e298fb",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(ci): baseline do perimetro registra a trava de banco aprovada pelo dono (#1844)",
@@ -140490,7 +140545,7 @@
     ]
    },
    {
-    "sha": "1519b1c",
+    "sha": "1519b1cc",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "feat(db): telefone digitado no pedido fica guardado para sempre (#1843)",
@@ -140505,7 +140560,7 @@
     ]
    },
    {
-    "sha": "1a796e1",
+    "sha": "1a796e13",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)",
@@ -140514,7 +140569,7 @@
     ]
    },
    {
-    "sha": "2664c1a",
+    "sha": "2664c1a7",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci(deploy-edges): confere as edges afetadas e volta ao SHA verde em falha (#1837)",
@@ -140531,7 +140586,7 @@
     ]
    },
    {
-    "sha": "d94a213",
+    "sha": "d94a2133",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci(db): replay das migrations do zero em Postgres descartavel (#1838)",
@@ -140560,7 +140615,7 @@
     ]
    },
    {
-    "sha": "cfad6b3",
+    "sha": "cfad6b37",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(ci): o job \"E2E por papel\" roda so o RBAC (#1834)",
@@ -140569,7 +140624,7 @@
     ]
    },
    {
-    "sha": "a104e67",
+    "sha": "a104e673",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(ci): guarda local de segredos aceita nome longo que ja esta na main (#1831)",
@@ -140579,7 +140634,7 @@
     ]
    },
    {
-    "sha": "4b90049",
+    "sha": "4b90049c",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "fix(tests): timeout real e DOM limpo nos 9 testes herdados (#1825)",
@@ -140590,7 +140645,7 @@
     ]
    },
    {
-    "sha": "8ae39f9",
+    "sha": "8ae39f94",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "chore(db): permissoes das visoes de operador (#1828)",
@@ -140601,39 +140656,19 @@
     ]
    },
    {
-    "sha": "50f3d5b",
+    "sha": "50f3d5b9",
     "date": "2026-12-27",
     "author": "adm01-debug",
     "subject": "ci: aviso de falha guarda na fila só o último de cada workflow (#1827)",
     "files": [
      ".github/workflows/avisa-falha.yml"
     ]
-   },
-   {
-    "sha": "e0fd95e",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "chore(ci): destrava duas guardas estaticas quebradas na main (#1826)",
-    "files": [
-     "scripts/ci/exports-sem-uso-baseline.json",
-     "scripts/ci/migration-data-futura-baseline.json"
-    ]
-   },
-   {
-    "sha": "cbfd833",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(cors): preflight de mfa-session-log e telemetry-csp-report devolve a origem (#1819)",
-    "files": [
-     "supabase/functions/mfa-session-log/index.ts",
-     "supabase/functions/telemetry-csp-report/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/ci/migration-data-futura-baseline.json",
-    5
+    4
    ],
    [
     "supabase/migrations-ledger.txt",
@@ -140696,19 +140731,19 @@
     2
    ],
    [
-    "docs/arquivo/migrations-nao-aplicadas/20270110010000_visoes_respeitam_quem_consulta.rollback.sql",
+    "src/pages/NotificationHistoryPage.canais.test.tsx",
     1
    ],
    [
-    "docs/arquivo/migrations-nao-aplicadas/20270110010000_visoes_respeitam_quem_consulta.sql",
+    "src/pages/NotificationHistoryPage.tsx",
     1
    ],
    [
-    "docs/arquivo/migrations-nao-aplicadas/20270110011000_visoes_alcancam_as_tabelas_base.rollback.sql",
+    "src/pages/notificationHistory/labels.ts",
     1
    ],
    [
-    "docs/arquivo/migrations-nao-aplicadas/20270110011000_visoes_alcancam_as_tabelas_base.sql",
+    "scripts/ci/avisa-falha.unit.mjs",
     1
    ]
   ]

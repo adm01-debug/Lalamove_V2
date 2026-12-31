@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a04d331e29` · branch `main` · 2026-12-30 22:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2cd8733c74` · branch `main` · 2026-12-31 14:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3004,7 +3004,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
 | `admin` | `supabase/migrations/20261219140000_webhook_status_de_job.sql` |
 
-## K. Testes como especificação (4724 testes em 584 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4727 testes em 585 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3308,7 +3308,7 @@ _nenhum item encontrado_
 | `supabase/functions/password-reset-request/rules.test.ts` | 6 | normalizeEmail: caixa, espacos e formato · normalizeEmail aceita acento e mais na parte local · createLimiter bloqueia depois do teto e libera na janela seguinte · createLimiter: chave separada por e-mail nao interfere no IP … |
 | `supabase/functions/send-notification/recipients.test.ts` | 6 | normaliza o formato do trigger e descarta o que não tem canal ou destino · entrada que não é array devolve lista vazia, sem lançar · une pedido + configuração preservando os dois · mesmo destino no pedido e na configuração sai uma vez só … |
 | `supabase/functions/send-notification/sms-dispatch.test.ts` | 6 | buildSmsBody junta titulo, mensagem e pedido sem partes vazias · sem provedor configurado devolve erro explicito e nao envia · dispatchSms repassa o texto montado e a referencia do pedido · dispatchSms propaga a falha do provedor com o texto que tentou … |
-| … +284 linhas — lista completa em `context.json` | | |
+| … +285 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

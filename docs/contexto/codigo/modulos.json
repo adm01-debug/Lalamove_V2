@@ -3571,8 +3571,8 @@
   {
    "modulo": "pages",
    "arquivos": 54,
-   "testes": 5,
-   "linhas": 17909,
+   "testes": 6,
+   "linhas": 17911,
    "itens_menu": [
     "Alertas",
     "Aprovações",
@@ -5130,7 +5130,7 @@
    "modulo": "pages/notificationHistory",
    "arquivos": 4,
    "testes": 0,
-   "linhas": 438,
+   "linhas": 446,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
