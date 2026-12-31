@@ -52,6 +52,16 @@ BEGIN
   IF falhas <> '' THEN
     RAISE EXCEPTION 'falhou:%', falhas;
   END IF;
+  -- 0124000: o aviso enviado sai da tabela e passa pela visao, que mascara texto de erro e json.
+  IF has_table_privilege('authenticated', 'public.alerts_sent', 'SELECT') THEN
+    falhas := falhas || ' alerts_sent com SELECT de tabela;';
+  END IF;
+  IF has_column_privilege('authenticated', 'public.alerts_sent_operator_view', 'error_message', 'SELECT') IS FALSE THEN
+    falhas := falhas || ' alerts_sent_operator_view sem error_message;';
+  END IF;
+  IF NOT has_function_privilege('anon', 'public.mascarar_telefones_json(jsonb)', 'EXECUTE') IS FALSE THEN
+    falhas := falhas || ' anon executa a mascara de json;';
+  END IF;
   RAISE NOTICE 'OK: stops, pedidos, drivers, evento e troca de pedido sem dado cru para quem consulta';
 END
 $$;

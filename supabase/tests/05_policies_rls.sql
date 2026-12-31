@@ -100,19 +100,16 @@ DROP POLICY IF EXISTS "Authenticated users can manage tracking" ON public.active
 DROP POLICY IF EXISTS "Service role has full access to tracking" ON public.active_tracking;
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:10
-DROP POLICY IF EXISTS "Managers can insert tracking" ON public.active_tracking;
 CREATE POLICY "Managers can insert tracking" ON public.active_tracking
 FOR INSERT TO authenticated
 WITH CHECK (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator'));
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:14
-DROP POLICY IF EXISTS "Managers can update tracking" ON public.active_tracking;
 CREATE POLICY "Managers can update tracking" ON public.active_tracking
 FOR UPDATE TO authenticated
 USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator'));
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:18
-DROP POLICY IF EXISTS "Admins can delete tracking" ON public.active_tracking;
 CREATE POLICY "Admins can delete tracking" ON public.active_tracking
 FOR DELETE TO authenticated
 USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
@@ -124,19 +121,16 @@ DROP POLICY IF EXISTS "Authenticated users can manage alerts" ON public.alerts;
 DROP POLICY IF EXISTS "Service role has full access to alerts" ON public.alerts;
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:42
-DROP POLICY IF EXISTS "Operators can insert alerts" ON public.alerts;
 CREATE POLICY "Operators can insert alerts" ON public.alerts
 FOR INSERT TO authenticated
 WITH CHECK (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator'));
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:46
-DROP POLICY IF EXISTS "Operators can update alerts" ON public.alerts;
 CREATE POLICY "Operators can update alerts" ON public.alerts
 FOR UPDATE TO authenticated
 USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator'));
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:50
-DROP POLICY IF EXISTS "Managers can delete alerts" ON public.alerts;
 CREATE POLICY "Managers can delete alerts" ON public.alerts
 FOR DELETE TO authenticated
 USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
@@ -148,19 +142,16 @@ DROP POLICY IF EXISTS "Authenticated users can manage alerts sent" ON public.ale
 DROP POLICY IF EXISTS "Service role has full access to alerts sent" ON public.alerts_sent;
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:58
-DROP POLICY IF EXISTS "System can insert alerts sent" ON public.alerts_sent;
 CREATE POLICY "System can insert alerts sent" ON public.alerts_sent
 FOR INSERT TO authenticated
 WITH CHECK (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator'));
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:62
-DROP POLICY IF EXISTS "Managers can update alerts sent" ON public.alerts_sent;
 CREATE POLICY "Managers can update alerts sent" ON public.alerts_sent
 FOR UPDATE TO authenticated
 USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:66
-DROP POLICY IF EXISTS "Admins can delete alerts sent" ON public.alerts_sent;
 CREATE POLICY "Admins can delete alerts sent" ON public.alerts_sent
 FOR DELETE TO authenticated
 USING (public.has_role(auth.uid(), 'admin'));
@@ -172,19 +163,16 @@ DROP POLICY IF EXISTS "Authenticated users can manage approvals" ON public.drive
 DROP POLICY IF EXISTS "Service role has full access to approvals" ON public.driver_approval_queue;
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:141
-DROP POLICY IF EXISTS "Managers can insert approvals" ON public.driver_approval_queue;
 CREATE POLICY "Managers can insert approvals" ON public.driver_approval_queue
 FOR INSERT TO authenticated
 WITH CHECK (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:145
-DROP POLICY IF EXISTS "Managers can update approvals" ON public.driver_approval_queue;
 CREATE POLICY "Managers can update approvals" ON public.driver_approval_queue
 FOR UPDATE TO authenticated
 USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:149
-DROP POLICY IF EXISTS "Admins can delete approvals" ON public.driver_approval_queue;
 CREATE POLICY "Admins can delete approvals" ON public.driver_approval_queue
 FOR DELETE TO authenticated
 USING (public.has_role(auth.uid(), 'admin'));
@@ -196,19 +184,16 @@ DROP POLICY IF EXISTS "Authenticated users can insert incidents" ON public.drive
 DROP POLICY IF EXISTS "Service role has full access to incidents" ON public.driver_incidents;
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:173
-DROP POLICY IF EXISTS "Operators can insert incidents" ON public.driver_incidents;
 CREATE POLICY "Operators can insert incidents" ON public.driver_incidents
 FOR INSERT TO authenticated
 WITH CHECK (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator'));
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:177
-DROP POLICY IF EXISTS "Managers can update incidents" ON public.driver_incidents;
 CREATE POLICY "Managers can update incidents" ON public.driver_incidents
 FOR UPDATE TO authenticated
 USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:181
-DROP POLICY IF EXISTS "Admins can delete incidents" ON public.driver_incidents;
 CREATE POLICY "Admins can delete incidents" ON public.driver_incidents
 FOR DELETE TO authenticated
 USING (public.has_role(auth.uid(), 'admin'));
@@ -223,19 +208,16 @@ DROP POLICY IF EXISTS "Authenticated users can update drivers" ON public.drivers
 DROP POLICY IF EXISTS "Service role has full access to drivers" ON public.drivers;
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:205
-DROP POLICY IF EXISTS "Managers can insert drivers" ON public.drivers;
 CREATE POLICY "Managers can insert drivers" ON public.drivers
 FOR INSERT TO authenticated
 WITH CHECK (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:209
-DROP POLICY IF EXISTS "Managers can update drivers" ON public.drivers;
 CREATE POLICY "Managers can update drivers" ON public.drivers
 FOR UPDATE TO authenticated
 USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:213
-DROP POLICY IF EXISTS "Admins can delete drivers" ON public.drivers;
 CREATE POLICY "Admins can delete drivers" ON public.drivers
 FOR DELETE TO authenticated
 USING (public.has_role(auth.uid(), 'admin'));
@@ -250,19 +232,16 @@ DROP POLICY IF EXISTS "Authenticated users can update orders" ON public.lalamove
 DROP POLICY IF EXISTS "Service role has full access to orders" ON public.lalamove_orders;
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:252
-DROP POLICY IF EXISTS "Operators can insert orders" ON public.lalamove_orders;
 CREATE POLICY "Operators can insert orders" ON public.lalamove_orders
 FOR INSERT TO authenticated
 WITH CHECK (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator'));
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:256
-DROP POLICY IF EXISTS "Operators can update orders" ON public.lalamove_orders;
 CREATE POLICY "Operators can update orders" ON public.lalamove_orders
 FOR UPDATE TO authenticated
 USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator'));
 
 -- 20260108144121_4432fc97-f0cf-4dab-95d5-4e66ed486768.sql:260
-DROP POLICY IF EXISTS "Managers can delete orders" ON public.lalamove_orders;
 CREATE POLICY "Managers can delete orders" ON public.lalamove_orders
 FOR DELETE TO authenticated
 USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
@@ -337,19 +316,16 @@ DROP POLICY IF EXISTS "Authenticated users can insert status history" ON public.
 DROP POLICY IF EXISTS "Service role has full access to status history" ON public.lalamove_status_history;
 
 -- 20260108144200_f760b5fc-115e-4968-850b-f169eb73680a.sql:24
-DROP POLICY IF EXISTS "Operators can insert status history" ON public.lalamove_status_history;
 CREATE POLICY "Operators can insert status history" ON public.lalamove_status_history
 FOR INSERT TO authenticated
 WITH CHECK (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator'));
 
 -- 20260108144200_f760b5fc-115e-4968-850b-f169eb73680a.sql:28
-DROP POLICY IF EXISTS "Managers can update status history" ON public.lalamove_status_history;
 CREATE POLICY "Managers can update status history" ON public.lalamove_status_history
 FOR UPDATE TO authenticated
 USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
 
 -- 20260108144200_f760b5fc-115e-4968-850b-f169eb73680a.sql:32
-DROP POLICY IF EXISTS "Admins can delete status history" ON public.lalamove_status_history;
 CREATE POLICY "Admins can delete status history" ON public.lalamove_status_history
 FOR DELETE TO authenticated
 USING (public.has_role(auth.uid(), 'admin'));
@@ -361,19 +337,16 @@ DROP POLICY IF EXISTS "Authenticated users can insert stops" ON public.lalamove_
 DROP POLICY IF EXISTS "Service role has full access to stops" ON public.lalamove_stops;
 
 -- 20260108144200_f760b5fc-115e-4968-850b-f169eb73680a.sql:40
-DROP POLICY IF EXISTS "Operators can insert stops" ON public.lalamove_stops;
 CREATE POLICY "Operators can insert stops" ON public.lalamove_stops
 FOR INSERT TO authenticated
 WITH CHECK (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator'));
 
 -- 20260108144200_f760b5fc-115e-4968-850b-f169eb73680a.sql:44
-DROP POLICY IF EXISTS "Managers can update stops" ON public.lalamove_stops;
 CREATE POLICY "Managers can update stops" ON public.lalamove_stops
 FOR UPDATE TO authenticated
 USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
 
 -- 20260108144200_f760b5fc-115e-4968-850b-f169eb73680a.sql:48
-DROP POLICY IF EXISTS "Admins can delete stops" ON public.lalamove_stops;
 CREATE POLICY "Admins can delete stops" ON public.lalamove_stops
 FOR DELETE TO authenticated
 USING (public.has_role(auth.uid(), 'admin'));
@@ -385,19 +358,16 @@ DROP POLICY IF EXISTS "Authenticated users can insert tracking events" ON public
 DROP POLICY IF EXISTS "Service role has full access to tracking events" ON public.tracking_events;
 
 -- 20260108144200_f760b5fc-115e-4968-850b-f169eb73680a.sql:61
-DROP POLICY IF EXISTS "Operators can insert tracking events" ON public.tracking_events;
 CREATE POLICY "Operators can insert tracking events" ON public.tracking_events
 FOR INSERT TO authenticated
 WITH CHECK (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator'));
 
 -- 20260108144200_f760b5fc-115e-4968-850b-f169eb73680a.sql:65
-DROP POLICY IF EXISTS "Managers can update tracking events" ON public.tracking_events;
 CREATE POLICY "Managers can update tracking events" ON public.tracking_events
 FOR UPDATE TO authenticated
 USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
 
 -- 20260108144200_f760b5fc-115e-4968-850b-f169eb73680a.sql:69
-DROP POLICY IF EXISTS "Admins can delete tracking events" ON public.tracking_events;
 CREATE POLICY "Admins can delete tracking events" ON public.tracking_events
 FOR DELETE TO authenticated
 USING (public.has_role(auth.uid(), 'admin'));
@@ -412,7 +382,6 @@ DROP POLICY IF EXISTS "Authorized roles can view alerts" ON public.alerts;
 DROP POLICY IF EXISTS "Authenticated users can view tracking" ON public.active_tracking;
 
 -- 20260109203903_cb6fe953-7015-4ae1-8a10-92aeb55e0171.sql:6
-DROP POLICY IF EXISTS "Authorized roles can view tracking" ON public.active_tracking;
 CREATE POLICY "Authorized roles can view tracking" ON public.active_tracking
   FOR SELECT USING (
     has_role(auth.uid(), 'admin'::app_role) OR 
@@ -424,7 +393,6 @@ CREATE POLICY "Authorized roles can view tracking" ON public.active_tracking
 DROP POLICY IF EXISTS "Authenticated users can view alerts sent" ON public.alerts_sent;
 
 -- 20260109203903_cb6fe953-7015-4ae1-8a10-92aeb55e0171.sql:24
-DROP POLICY IF EXISTS "Authorized roles can view alerts sent" ON public.alerts_sent;
 CREATE POLICY "Authorized roles can view alerts sent" ON public.alerts_sent
   FOR SELECT USING (
     has_role(auth.uid(), 'admin'::app_role) OR 
@@ -436,7 +404,6 @@ CREATE POLICY "Authorized roles can view alerts sent" ON public.alerts_sent
 DROP POLICY IF EXISTS "Authenticated users can view approvals" ON public.driver_approval_queue;
 
 -- 20260109203903_cb6fe953-7015-4ae1-8a10-92aeb55e0171.sql:65
-DROP POLICY IF EXISTS "Authorized roles can view approvals" ON public.driver_approval_queue;
 CREATE POLICY "Authorized roles can view approvals" ON public.driver_approval_queue
   FOR SELECT USING (
     has_role(auth.uid(), 'admin'::app_role) OR 
@@ -448,7 +415,6 @@ CREATE POLICY "Authorized roles can view approvals" ON public.driver_approval_qu
 DROP POLICY IF EXISTS "Authenticated users can view incidents" ON public.driver_incidents;
 
 -- 20260109203903_cb6fe953-7015-4ae1-8a10-92aeb55e0171.sql:83
-DROP POLICY IF EXISTS "Authorized roles can view incidents" ON public.driver_incidents;
 CREATE POLICY "Authorized roles can view incidents" ON public.driver_incidents
   FOR SELECT USING (
     has_role(auth.uid(), 'admin'::app_role) OR 
@@ -460,7 +426,6 @@ CREATE POLICY "Authorized roles can view incidents" ON public.driver_incidents
 DROP POLICY IF EXISTS "Authenticated users can view drivers" ON public.drivers;
 
 -- 20260109203903_cb6fe953-7015-4ae1-8a10-92aeb55e0171.sql:101
-DROP POLICY IF EXISTS "Authorized roles can view drivers" ON public.drivers;
 CREATE POLICY "Authorized roles can view drivers" ON public.drivers
   FOR SELECT USING (
     has_role(auth.uid(), 'admin'::app_role) OR 
@@ -472,7 +437,6 @@ CREATE POLICY "Authorized roles can view drivers" ON public.drivers
 DROP POLICY IF EXISTS "Authenticated users can view orders" ON public.lalamove_orders;
 
 -- 20260109203903_cb6fe953-7015-4ae1-8a10-92aeb55e0171.sql:110
-DROP POLICY IF EXISTS "Authorized roles can view orders" ON public.lalamove_orders;
 CREATE POLICY "Authorized roles can view orders" ON public.lalamove_orders
   FOR SELECT USING (
     has_role(auth.uid(), 'admin'::app_role) OR 
@@ -484,7 +448,6 @@ CREATE POLICY "Authorized roles can view orders" ON public.lalamove_orders
 DROP POLICY IF EXISTS "Authenticated users can view status history" ON public.lalamove_status_history;
 
 -- 20260109203903_cb6fe953-7015-4ae1-8a10-92aeb55e0171.sql:119
-DROP POLICY IF EXISTS "Authorized roles can view status history" ON public.lalamove_status_history;
 CREATE POLICY "Authorized roles can view status history" ON public.lalamove_status_history
   FOR SELECT USING (
     has_role(auth.uid(), 'admin'::app_role) OR 
@@ -496,7 +459,6 @@ CREATE POLICY "Authorized roles can view status history" ON public.lalamove_stat
 DROP POLICY IF EXISTS "Authenticated users can view stops" ON public.lalamove_stops;
 
 -- 20260109203903_cb6fe953-7015-4ae1-8a10-92aeb55e0171.sql:128
-DROP POLICY IF EXISTS "Authorized roles can view stops" ON public.lalamove_stops;
 CREATE POLICY "Authorized roles can view stops" ON public.lalamove_stops
   FOR SELECT USING (
     has_role(auth.uid(), 'admin'::app_role) OR 
@@ -508,7 +470,6 @@ CREATE POLICY "Authorized roles can view stops" ON public.lalamove_stops
 DROP POLICY IF EXISTS "Authenticated users can view tracking events" ON public.tracking_events;
 
 -- 20260109203903_cb6fe953-7015-4ae1-8a10-92aeb55e0171.sql:164
-DROP POLICY IF EXISTS "Authorized roles can view tracking events" ON public.tracking_events;
 CREATE POLICY "Authorized roles can view tracking events" ON public.tracking_events
   FOR SELECT USING (
     has_role(auth.uid(), 'admin'::app_role) OR 
@@ -626,19 +587,15 @@ DROP POLICY IF EXISTS "Authenticated users can update drivers" ON public.drivers
 DROP POLICY IF EXISTS "Service role has full access to drivers" ON public.drivers;
 
 -- 20260828000001_seed_fix_rls.sql:14
-DROP POLICY IF EXISTS "Public can view drivers" ON public.drivers;
 CREATE POLICY "Public can view drivers" ON public.drivers FOR SELECT TO anon USING (true);
 
 -- 20260828000001_seed_fix_rls.sql:15
-DROP POLICY IF EXISTS "Public can insert drivers" ON public.drivers;
 CREATE POLICY "Public can insert drivers" ON public.drivers FOR INSERT TO anon WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:16
-DROP POLICY IF EXISTS "Public can update drivers" ON public.drivers;
 CREATE POLICY "Public can update drivers" ON public.drivers FOR UPDATE TO anon USING (true);
 
 -- 20260828000001_seed_fix_rls.sql:17
-DROP POLICY IF EXISTS "Service role full access drivers" ON public.drivers;
 CREATE POLICY "Service role full access drivers" ON public.drivers FOR ALL TO service_role USING (true) WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:20
@@ -654,19 +611,15 @@ DROP POLICY IF EXISTS "Authenticated users can update orders" ON public.lalamove
 DROP POLICY IF EXISTS "Service role has full access to orders" ON public.lalamove_orders;
 
 -- 20260828000001_seed_fix_rls.sql:25
-DROP POLICY IF EXISTS "Public can view orders" ON public.lalamove_orders;
 CREATE POLICY "Public can view orders" ON public.lalamove_orders FOR SELECT TO anon USING (true);
 
 -- 20260828000001_seed_fix_rls.sql:26
-DROP POLICY IF EXISTS "Public can insert orders" ON public.lalamove_orders;
 CREATE POLICY "Public can insert orders" ON public.lalamove_orders FOR INSERT TO anon WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:27
-DROP POLICY IF EXISTS "Public can update orders" ON public.lalamove_orders;
 CREATE POLICY "Public can update orders" ON public.lalamove_orders FOR UPDATE TO anon USING (true);
 
 -- 20260828000001_seed_fix_rls.sql:28
-DROP POLICY IF EXISTS "Service role full access orders" ON public.lalamove_orders;
 CREATE POLICY "Service role full access orders" ON public.lalamove_orders FOR ALL TO service_role USING (true) WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:31
@@ -679,15 +632,12 @@ DROP POLICY IF EXISTS "Authenticated users can insert stops" ON public.lalamove_
 DROP POLICY IF EXISTS "Service role has full access to stops" ON public.lalamove_stops;
 
 -- 20260828000001_seed_fix_rls.sql:35
-DROP POLICY IF EXISTS "Public can view stops" ON public.lalamove_stops;
 CREATE POLICY "Public can view stops" ON public.lalamove_stops FOR SELECT TO anon USING (true);
 
 -- 20260828000001_seed_fix_rls.sql:36
-DROP POLICY IF EXISTS "Public can insert stops" ON public.lalamove_stops;
 CREATE POLICY "Public can insert stops" ON public.lalamove_stops FOR INSERT TO anon WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:37
-DROP POLICY IF EXISTS "Service role full access stops" ON public.lalamove_stops;
 CREATE POLICY "Service role full access stops" ON public.lalamove_stops FOR ALL TO service_role USING (true) WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:40
@@ -700,15 +650,12 @@ DROP POLICY IF EXISTS "Authenticated users can insert status history" ON public.
 DROP POLICY IF EXISTS "Service role has full access to status history" ON public.lalamove_status_history;
 
 -- 20260828000001_seed_fix_rls.sql:44
-DROP POLICY IF EXISTS "Public can view status history" ON public.lalamove_status_history;
 CREATE POLICY "Public can view status history" ON public.lalamove_status_history FOR SELECT TO anon USING (true);
 
 -- 20260828000001_seed_fix_rls.sql:45
-DROP POLICY IF EXISTS "Public can insert status history" ON public.lalamove_status_history;
 CREATE POLICY "Public can insert status history" ON public.lalamove_status_history FOR INSERT TO anon WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:46
-DROP POLICY IF EXISTS "Service role full access status history" ON public.lalamove_status_history;
 CREATE POLICY "Service role full access status history" ON public.lalamove_status_history FOR ALL TO service_role USING (true) WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:49
@@ -721,15 +668,12 @@ DROP POLICY IF EXISTS "Authenticated users can insert incidents" ON public.drive
 DROP POLICY IF EXISTS "Service role has full access to incidents" ON public.driver_incidents;
 
 -- 20260828000001_seed_fix_rls.sql:53
-DROP POLICY IF EXISTS "Public can view incidents" ON public.driver_incidents;
 CREATE POLICY "Public can view incidents" ON public.driver_incidents FOR SELECT TO anon USING (true);
 
 -- 20260828000001_seed_fix_rls.sql:54
-DROP POLICY IF EXISTS "Public can insert incidents" ON public.driver_incidents;
 CREATE POLICY "Public can insert incidents" ON public.driver_incidents FOR INSERT TO anon WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:55
-DROP POLICY IF EXISTS "Service role full access incidents" ON public.driver_incidents;
 CREATE POLICY "Service role full access incidents" ON public.driver_incidents FOR ALL TO service_role USING (true) WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:58
@@ -739,19 +683,15 @@ DROP POLICY IF EXISTS "Authenticated users can manage approvals" ON public.drive
 DROP POLICY IF EXISTS "Service role has full access to approvals" ON public.driver_approval_queue;
 
 -- 20260828000001_seed_fix_rls.sql:61
-DROP POLICY IF EXISTS "Public can view approvals" ON public.driver_approval_queue;
 CREATE POLICY "Public can view approvals" ON public.driver_approval_queue FOR SELECT TO anon USING (true);
 
 -- 20260828000001_seed_fix_rls.sql:62
-DROP POLICY IF EXISTS "Public can insert approvals" ON public.driver_approval_queue;
 CREATE POLICY "Public can insert approvals" ON public.driver_approval_queue FOR INSERT TO anon WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:63
-DROP POLICY IF EXISTS "Public can update approvals" ON public.driver_approval_queue;
 CREATE POLICY "Public can update approvals" ON public.driver_approval_queue FOR UPDATE TO anon USING (true);
 
 -- 20260828000001_seed_fix_rls.sql:64
-DROP POLICY IF EXISTS "Service role full access approvals" ON public.driver_approval_queue;
 CREATE POLICY "Service role full access approvals" ON public.driver_approval_queue FOR ALL TO service_role USING (true) WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:67
@@ -764,23 +704,18 @@ DROP POLICY IF EXISTS "Authenticated users can manage tracking" ON public.active
 DROP POLICY IF EXISTS "Service role has full access to tracking" ON public.active_tracking;
 
 -- 20260828000001_seed_fix_rls.sql:71
-DROP POLICY IF EXISTS "Public can view tracking" ON public.active_tracking;
 CREATE POLICY "Public can view tracking" ON public.active_tracking FOR SELECT TO anon USING (true);
 
 -- 20260828000001_seed_fix_rls.sql:72
-DROP POLICY IF EXISTS "Public can insert tracking" ON public.active_tracking;
 CREATE POLICY "Public can insert tracking" ON public.active_tracking FOR INSERT TO anon WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:73
-DROP POLICY IF EXISTS "Public can update tracking" ON public.active_tracking;
 CREATE POLICY "Public can update tracking" ON public.active_tracking FOR UPDATE TO anon USING (true);
 
 -- 20260828000001_seed_fix_rls.sql:74
-DROP POLICY IF EXISTS "Public can delete tracking" ON public.active_tracking;
 CREATE POLICY "Public can delete tracking" ON public.active_tracking FOR DELETE TO anon USING (true);
 
 -- 20260828000001_seed_fix_rls.sql:75
-DROP POLICY IF EXISTS "Service role full access tracking" ON public.active_tracking;
 CREATE POLICY "Service role full access tracking" ON public.active_tracking FOR ALL TO service_role USING (true) WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:78
@@ -793,15 +728,12 @@ DROP POLICY IF EXISTS "Authenticated users can insert tracking events" ON public
 DROP POLICY IF EXISTS "Service role has full access to tracking events" ON public.tracking_events;
 
 -- 20260828000001_seed_fix_rls.sql:82
-DROP POLICY IF EXISTS "Public can view tracking events" ON public.tracking_events;
 CREATE POLICY "Public can view tracking events" ON public.tracking_events FOR SELECT TO anon USING (true);
 
 -- 20260828000001_seed_fix_rls.sql:83
-DROP POLICY IF EXISTS "Public can insert tracking events" ON public.tracking_events;
 CREATE POLICY "Public can insert tracking events" ON public.tracking_events FOR INSERT TO anon WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:84
-DROP POLICY IF EXISTS "Service role full access tracking events" ON public.tracking_events;
 CREATE POLICY "Service role full access tracking events" ON public.tracking_events FOR ALL TO service_role USING (true) WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:87
@@ -814,23 +746,18 @@ DROP POLICY IF EXISTS "Authenticated users can manage alerts" ON public.alerts;
 DROP POLICY IF EXISTS "Service role has full access to alerts" ON public.alerts;
 
 -- 20260828000001_seed_fix_rls.sql:91
-DROP POLICY IF EXISTS "Public can view alerts" ON public.alerts;
 CREATE POLICY "Public can view alerts" ON public.alerts FOR SELECT TO anon USING (true);
 
 -- 20260828000001_seed_fix_rls.sql:92
-DROP POLICY IF EXISTS "Public can insert alerts" ON public.alerts;
 CREATE POLICY "Public can insert alerts" ON public.alerts FOR INSERT TO anon WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:93
-DROP POLICY IF EXISTS "Public can update alerts" ON public.alerts;
 CREATE POLICY "Public can update alerts" ON public.alerts FOR UPDATE TO anon USING (true);
 
 -- 20260828000001_seed_fix_rls.sql:94
-DROP POLICY IF EXISTS "Public can delete alerts" ON public.alerts;
 CREATE POLICY "Public can delete alerts" ON public.alerts FOR DELETE TO anon USING (true);
 
 -- 20260828000001_seed_fix_rls.sql:95
-DROP POLICY IF EXISTS "Service role full access alerts" ON public.alerts;
 CREATE POLICY "Service role full access alerts" ON public.alerts FOR ALL TO service_role USING (true) WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:98
@@ -843,15 +770,12 @@ DROP POLICY IF EXISTS "Authenticated users can manage alerts sent" ON public.ale
 DROP POLICY IF EXISTS "Service role has full access to alerts sent" ON public.alerts_sent;
 
 -- 20260828000001_seed_fix_rls.sql:102
-DROP POLICY IF EXISTS "Public can view alerts sent" ON public.alerts_sent;
 CREATE POLICY "Public can view alerts sent" ON public.alerts_sent FOR SELECT TO anon USING (true);
 
 -- 20260828000001_seed_fix_rls.sql:103
-DROP POLICY IF EXISTS "Public can insert alerts sent" ON public.alerts_sent;
 CREATE POLICY "Public can insert alerts sent" ON public.alerts_sent FOR INSERT TO anon WITH CHECK (true);
 
 -- 20260828000001_seed_fix_rls.sql:104
-DROP POLICY IF EXISTS "Service role full access alerts sent" ON public.alerts_sent;
 CREATE POLICY "Service role full access alerts sent" ON public.alerts_sent FOR ALL TO service_role USING (true) WITH CHECK (true);
 
 -- 20260828000002_dashboard_fixes.sql:8
