@@ -8,6 +8,21 @@ RETURNS boolean LANGUAGE sql STABLE AS $f$ SELECT EXISTS (SELECT 1 FROM public.u
 CREATE TABLE IF NOT EXISTS public.lalamove_uapi_snapshot(id uuid primary key default gen_random_uuid(), payload jsonb, expires_at timestamptz);
 CREATE POLICY "equipe le snapshot uapi" ON public.lalamove_uapi_snapshot FOR SELECT TO authenticated USING (true);
 CREATE TABLE IF NOT EXISTS public.alert_configurations(id uuid primary key default gen_random_uuid());
+-- Tabela real: a tela grava com `.select('id')` e guarda o resto em `config` (jsonb). A escrita depende de
+-- GRANT de coluna + policy por papel (20270109090000, MFA) — o que a base de stubs nao tinha.
+ALTER TABLE public.alert_configurations
+  ADD COLUMN IF NOT EXISTS created_by uuid, ADD COLUMN IF NOT EXISTS alert_type text,
+  ADD COLUMN IF NOT EXISTS channel text, ADD COLUMN IF NOT EXISTS name text,
+  ADD COLUMN IF NOT EXISTS config jsonb, ADD COLUMN IF NOT EXISTS is_active boolean default true,
+  ADD COLUMN IF NOT EXISTS created_at timestamptz default now(), ADD COLUMN IF NOT EXISTS updated_at timestamptz default now();
+GRANT INSERT, UPDATE, DELETE ON public.alert_configurations TO authenticated;
+CREATE OR REPLACE FUNCTION public.current_aal2() RETURNS boolean LANGUAGE sql STABLE AS $f$ SELECT true $f$;
+CREATE POLICY "Managers can insert alert configs" ON public.alert_configurations FOR INSERT TO authenticated
+  WITH CHECK ((public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2());
+CREATE POLICY "Managers can update alert configs" ON public.alert_configurations FOR UPDATE TO authenticated
+  USING ((public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2());
+CREATE POLICY "Admins can delete alert configs" ON public.alert_configurations FOR DELETE TO authenticated
+  USING (public.has_role(auth.uid(), 'admin'));
 CREATE TABLE IF NOT EXISTS public.webhook_events(id uuid primary key default gen_random_uuid());
 CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text) RETURNS text LANGUAGE sql IMMUTABLE AS $f$
   SELECT regexp_replace(coalesce(p_texto, ''), '(\d{2})\d{4,5}(\d{4})', '\1*****\2', 'g') $f$;

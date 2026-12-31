@@ -7,6 +7,11 @@ BEGIN;
 
 GRANT SELECT ON public.lalamove_stops TO authenticated;
 
+-- Configuracao de alerta volta ao estado anterior: a tabela inteira legivel por quem consulta (era o
+-- buraco que a 20270110023000 fechou, e a leitura passa de novo por esta tabela, nao pela visao).
+GRANT SELECT ON public.alert_configurations TO authenticated;
+REVOKE SELECT ON public.alert_configurations_operator_view FROM authenticated;
+
 ALTER VIEW public.orders_safe_view SET (security_invoker = true);
 
 DO $$

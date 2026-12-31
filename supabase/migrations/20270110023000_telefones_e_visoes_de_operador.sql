@@ -161,6 +161,11 @@ BEGIN
        AND c.column_name <> 'config';
     EXECUTE 'REVOKE SELECT (' || v_sem_config || ') ON public.alert_configurations FROM anon, authenticated';
     EXECUTE 'GRANT SELECT (' || v_sem_config || ') ON public.alert_configurations TO authenticated';
+    -- Gravar com retorno exige, alem da leitura da coluna devolvida, o direito de gravar na tabela.
+    -- A escrita ja era da tela (policies por papel de 20270109090000); o direito de tabela vinha do
+    -- `GRANT ALL ON ALL TABLES` de 20260828000003 e a volta desta migration o devolve. Deixado aqui
+    -- para o caminho de quem sobe esta leva sobre um banco que ja passou por outra revogacao.
+    EXECUTE 'GRANT INSERT, UPDATE, DELETE ON public.alert_configurations TO authenticated';
     IF has_table_privilege('authenticated', 'public.alert_configurations', 'SELECT') THEN
       RAISE EXCEPTION 'alert_configurations continua com SELECT de tabela para authenticated';
     END IF;
@@ -172,6 +177,11 @@ BEGIN
     END IF;
     IF NOT has_table_privilege('authenticated', 'public.alert_configurations_operator_view', 'SELECT') THEN
       RAISE EXCEPTION 'alert_configurations_operator_view sem leitura: a tela de configuracao pararia';
+    END IF;
+    IF NOT has_table_privilege('authenticated', 'public.alert_configurations', 'INSERT')
+       OR NOT has_table_privilege('authenticated', 'public.alert_configurations', 'UPDATE')
+       OR NOT has_table_privilege('authenticated', 'public.alert_configurations', 'DELETE') THEN
+      RAISE EXCEPTION 'alert_configurations sem direito de gravar: a tela de configuracao pararia';
     END IF;
   END IF;
 END

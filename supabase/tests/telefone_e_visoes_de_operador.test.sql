@@ -80,6 +80,7 @@ DECLARE
   v_admin constant uuid := '00000000-0000-0000-0000-0000000000a1';
   v_operador constant uuid := '00000000-0000-0000-0000-0000000000b1';
   v_linhas integer;
+  v_id uuid;
 BEGIN
   INSERT INTO public.user_roles (user_id, role) VALUES (v_admin, 'admin'), (v_operador, 'operator')
   ON CONFLICT DO NOTHING;
@@ -87,25 +88,44 @@ BEGIN
   -- Administrador: cria, edita e exclui, sempre com retorno de coluna liberada.
   PERFORM set_config('request.jwt.claim.sub', v_admin::text, false);
   SET LOCAL ROLE authenticated;
-  INSERT INTO public.alert_configurations (alert_type, channel, name) VALUES ('prova_9881', 'email', 'criada')
-  RETURNING id;
-  UPDATE public.alert_configurations SET name = 'editada' WHERE alert_type = 'prova_9881'
-  RETURNING id;
-  DELETE FROM public.alert_configurations WHERE alert_type = 'prova_9881'
-  RETURNING id;
+  INSERT INTO public.alert_configurations (created_by, alert_type, channel, name, config)
+  VALUES (v_admin, 'NO_DRIVER', 'email', 'criada', '{"x":1}'::jsonb)
+  RETURNING id INTO v_id;
+  UPDATE public.alert_configurations SET name = 'editada' WHERE alert_type = 'NO_DRIVER'
+  RETURNING id INTO v_id;
   RESET ROLE;
 
+  -- Le a config pela visao (a tabela fechou `config`) e confirma a edicao.
+  SET LOCAL ROLE authenticated;
+  SELECT count(*) INTO v_linhas FROM public.alert_configurations_operator_view WHERE alert_type = 'NO_DRIVER';
+  RESET ROLE;
+  IF v_linhas <> 1 THEN
+    RAISE EXCEPTION 'a visao de configuracao nao viu a linha criada';
+  END IF;
+
+  SET LOCAL ROLE authenticated;
+  DELETE FROM public.alert_configurations WHERE alert_type = 'NO_DRIVER'
+  RETURNING id INTO v_id;
+  GET DIAGNOSTICS v_linhas = ROW_COUNT;
+  RESET ROLE;
+  IF v_linhas <> 1 THEN
+    RAISE EXCEPTION 'o administrador nao conseguiu excluir: % linhas', v_linhas;
+  END IF;
+
   -- Operador: a policy de escrita continua barrando; o que muda e a coluna config, que segue fechada.
+  INSERT INTO public.alert_configurations (created_by, alert_type, channel, name)
+  VALUES (v_admin, 'NO_DRIVER', 'email', 'para_tentar');
   PERFORM set_config('request.jwt.claim.sub', v_operador::text, false);
   SET LOCAL ROLE authenticated;
-  UPDATE public.alert_configurations SET name = 'x' WHERE alert_type <> 'prova_9881'
-  RETURNING id;
+  UPDATE public.alert_configurations SET name = 'x' WHERE alert_type = 'NO_DRIVER'
+  RETURNING id INTO v_id;
   GET DIAGNOSTICS v_linhas = ROW_COUNT;
   RESET ROLE;
   IF v_linhas <> 0 THEN
     RAISE EXCEPTION 'o operador conseguiu editar configuracao de alerta (% linhas)', v_linhas;
   END IF;
   PERFORM set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001', false);
+  DELETE FROM public.alert_configurations WHERE alert_type = 'NO_DRIVER';
 
   RAISE NOTICE 'OK: configuracao de alerta grava, edita e exclui por papel';
 END
