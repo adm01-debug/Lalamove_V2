@@ -27,3 +27,11 @@ export function prioridadeDaFila(riskLevel: string): "CRITICAL" | "HIGH" | "MEDI
   if (riskLevel === "HIGH") return "HIGH";
   return "MEDIUM";
 }
+
+export type ResultadoDaFila = "CRIADA" | "JA_PENDENTE" | "FALHOU";
+
+/** 23505 e a pendencia que ja existia para o mesmo motorista e pedido: nao e falha nem alerta novo. */
+export function resultadoDaFila(error: { code?: string } | null): ResultadoDaFila {
+  if (!error) return "CRIADA";
+  return error.code === "23505" ? "JA_PENDENTE" : "FALHOU";
+}

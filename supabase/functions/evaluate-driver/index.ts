@@ -11,7 +11,7 @@ import { corsFor } from "../_shared/cors.ts";
 import { checkNetworkAccess, mensagemDeRecusa } from "../_shared/networkGuard.ts";
 import { riskLevelFromScore, type RiskLevel } from "../_shared/risk.ts";
 import { calculateRiskAnalysis, type RiskAnalysis, type RiskFactor } from "./risk.ts";
-import { destinoDaAvaliacao, prioridadeDaFila } from "./fila.ts";
+import { destinoDaAvaliacao, prioridadeDaFila, resultadoDaFila } from "./fila.ts";
 import { evaluateCondition, type CondicaoDeRegra } from "./condicao.ts";
 import { contractSchemaResponse } from "../_shared/describe.ts";
 import { despacharAlerta } from "../_shared/despacho-alerta.ts";
@@ -618,14 +618,13 @@ serve(async (req) => {
       logger.log('[evaluate-driver] Creating MANUAL APPROVAL request');
       
       // QA-131: o indice unico `uq_driver_approval_queue_pendente`
-      // (driver_id, order_id) WHERE status='PENDING' recusava o segundo par
-      // avaliado e o erro virava so log — o gestor recebia o alerta
-      // 'aprovação necessária' repetido sem pendencia nenhuma na fila.
-      // `ignoreDuplicates` mantem a pendencia que ja existe e conta se nasceu
-      // uma nova, que e o que decide o alerta.
-      const { data: filaCriada, error: queueError } = await supabase
+      // (driver_id, order_id) WHERE status='PENDING' segura uma pendencia por par.
+      // `insert`, e nao `upsert`: o indice e parcial e o supabase-js nao envia o
+      // predicado, entao o ON CONFLICT falhava com 42P10 em TODA gravacao e o
+      // gestor recebia o alerta sem pendencia nenhuma na fila.
+      const { error: queueError } = await supabase
         .from('driver_approval_queue')
-        .upsert({
+        .insert({
           driver_id: driverId,
           driver_name: evaluatedDriver.name,
           order_id: orderId,
@@ -634,17 +633,14 @@ serve(async (req) => {
           status: 'PENDING',
           approval_priority: prioridadeDaFila(result.riskLevel),
           notes: result.recommendation
-        }, {
-          onConflict: 'driver_id,order_id',
-          ignoreDuplicates: true,
-        })
-        .select('id');
+        });
 
-      if (queueError) {
+      const gravacao = resultadoDaFila(queueError);
+      if (gravacao === 'FALHOU') {
         logger.error('[evaluate-driver] Falha ao enfileirar aprovação manual:', queueError);
       }
 
-      if (!queueError && (filaCriada?.length ?? 0) === 0) {
+      if (gravacao === 'JA_PENDENTE') {
         logger.log('[evaluate-driver] Aprovação já estava pendente para este motorista/pedido; alerta não repetido');
       } else {
         const msgAprovacao = `Motorista ${evaluatedDriver.name} (Score: ${result.riskScore.toFixed(1)}) requer aprovação manual.`;
