@@ -15,14 +15,6 @@ INSERT INTO public.user_roles (user_id, role, is_active) VALUES
   ('00000000-0000-0000-0000-000000000094', 'viewer',   true),
   ('00000000-0000-0000-0000-000000000095', 'user',     true);
 
--- Repetivel: `\connect` no meio do arquivo deixa o estado anterior vivo; a limpeza
--- garante que a 2a rodada no mesmo Postgres nao morra na chave primaria.
-DELETE FROM public.lalamove_orders WHERE id = '00000000-0000-0000-0000-0000000000a1';
-DELETE FROM public.drivers WHERE id = '00000000-0000-0000-0000-0000000000b1';
-DELETE FROM public.user_roles WHERE user_id IN (
-  '00000000-0000-0000-0000-000000000091', '00000000-0000-0000-0000-000000000092',
-  '00000000-0000-0000-0000-000000000093', '00000000-0000-0000-0000-000000000094',
-  '00000000-0000-0000-0000-000000000095');
 INSERT INTO public.lalamove_orders (id, lalamove_id, status, customer_phone, driver_phone,
                                     pickup_contact_phone, pickup_address, delivery_address)
 VALUES ('00000000-0000-0000-0000-0000000000a1', 'LMV-796', 'PENDING',
@@ -53,7 +45,7 @@ SELECT NOT has_column_privilege('authenticated', 'public.lalamove_orders', 'cust
 \set ON_ERROR_STOP on
 \set QUIET on
 
-\connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated password=x"
+\connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated"
 \set QUIET off
 SELECT set_config('teste.uid', '00000000-0000-0000-0000-000000000091', false) \g /dev/null
 SELECT customer_phone AS v FROM public.orders_operator_view \gset admin_
@@ -61,29 +53,29 @@ SELECT pickup_contact_phone AS v FROM public.orders_operator_view \gset gerente_
 SELECT phone AS v FROM public.drivers_safe_view \gset mot_admin_
 -- `::text` e proposital: sem ele o retorno e text[] e o erro de grant seria mascarado.
 
-\connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated password=x"
+\connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated"
 \set QUIET off
 SELECT set_config('teste.uid', '00000000-0000-0000-0000-000000000092', false) \g /dev/null
 SELECT pickup_contact_phone AS v FROM public.orders_operator_view \gset gerente2_
 
-\connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated password=x"
+\connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated"
 \set QUIET off
 SELECT set_config('teste.uid', '00000000-0000-0000-0000-000000000093', false) \g /dev/null
 SELECT customer_phone AS v FROM public.orders_operator_view \gset operador_
 SELECT phone AS v FROM public.drivers_safe_view \gset mot_oper_
 SELECT status AS v FROM public.orders_operator_view \gset status_oper_
 
-\connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated password=x"
+\connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated"
 \set QUIET off
 SELECT set_config('teste.uid', '00000000-0000-0000-0000-000000000094', false) \g /dev/null
 SELECT driver_phone AS v FROM public.orders_operator_view \gset leitor_
 
-\connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated password=x"
+\connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated"
 \set QUIET off
 SELECT set_config('teste.uid', '00000000-0000-0000-0000-000000000095', false) \g /dev/null
 SELECT count(*) AS v FROM public.orders_operator_view \gset sempapel_
 
-\connect -reuse-previous=on "dbname=lalamove_pii796 user=service_role password=x"
+\connect -reuse-previous=on "dbname=lalamove_pii796 user=service_role"
 \set QUIET off
 SELECT (customer_phone::text) AS v FROM public.lalamove_orders WHERE lalamove_id = 'LMV-796' \gset servico_
 
@@ -120,7 +112,7 @@ SELECT 796::int / 0;
 -- 3) O telefone pela TABELA nao sai para quem nao e admin/manager. Le como operador e
 --    como admin, cada um em transacao propria que desfaz; tem de dar erro de permissao
 --    nos dois (admin tambem: o numero inteiro so vem pela visao).
-\connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated password=x"
+\connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated"
 \set QUIET off
 SELECT set_config('teste.uid', '00000000-0000-0000-0000-000000000093', false) \g /dev/null
 DO $$
@@ -131,7 +123,7 @@ EXCEPTION WHEN insufficient_privilege THEN
   RAISE NOTICE '796: telefone fechado na tabela para o operador';
 END $$;
 
-\connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated password=x"
+\connect -reuse-previous=on "dbname=lalamove_pii796 user=authenticated"
 \set QUIET off
 SELECT set_config('teste.uid', '00000000-0000-0000-0000-000000000091', false) \g /dev/null
 DO $$
