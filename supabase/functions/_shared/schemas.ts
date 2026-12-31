@@ -718,6 +718,8 @@ const lalamoveUapiV1 = z.discriminatedUnion("action", [
   }),
   z.object({ action: z.literal("status") }),
   z.object({ action: z.literal("refresh-token") }),
+  // So diz se as chaves da API v3 estao configuradas; exige administrador no handler.
+  z.object({ action: z.literal("v3-keys-status") }),
   // ── pedidos ──
   z.object({
     action: z.literal("list-orders"),
@@ -862,6 +864,13 @@ const lalamoveApiV1 = z
           .min(2, "stops precisa ter origem e destino"),
       })
       .passthrough(),
+
+    // Corrida pedida pelo Loggi (E284): chamar ou devolver sem contratar.
+    z.object({
+      action: z.literal("corrida-solicitada"),
+      corridaId: z.string().uuid("corridaId é obrigatório"),
+      decisao: z.enum(["chamar", "devolver"]),
+    }),
 
     z.object({ action: z.literal("user-info") }),
     z.object({ action: z.literal("city-info") }),

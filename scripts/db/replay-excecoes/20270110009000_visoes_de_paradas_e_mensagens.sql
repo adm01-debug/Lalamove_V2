@@ -1,0 +1,5 @@
+-- exige: 20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql
+-- motivo: o replay aplica em ordem de carimbo, mas a 20270109090000 foi para producao depois desta e
+-- refaz, com o segundo fator, o UPDATE das paradas que esta migration cria. A corrida do Loggi nao entra
+-- aqui: no replay ela e aplicada pelo seu proprio arquivo, pelo mesmo motivo (carimbo menor que o do
+-- que ela exige). Carimbo nao se mexe: as duas ja rodaram em producao.

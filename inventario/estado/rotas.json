@@ -6,7 +6,7 @@
     "rotas_protegidas": 45,
     "rotas_com_mfa": 16,
     "itens_de_menu": 45,
-    "hooks_distintos": 239,
+    "hooks_distintos": 242,
     "problemas": 0
   },
   "rotas": [
@@ -1268,11 +1268,23 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 34,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.tsx"
+        },
+        {
+          "nome": "useCorridaAutomatica",
+          "arquivo": "src/hooks/useCorridasDoLoggi.ts"
+        },
+        {
+          "nome": "useCorridasDoLoggi",
+          "arquivo": "src/hooks/useCorridasDoLoggi.ts"
+        },
+        {
+          "nome": "useDecidirCorrida",
+          "arquivo": "src/hooks/useCorridasDoLoggi.ts"
         },
         {
           "nome": "useDownloadReceipt",
@@ -1322,13 +1334,17 @@
       "buckets": [],
       "edges": [
         "check-external-api",
+        "lalamove-api",
         "lalamove-uapi"
       ],
       "rpcs": [
+        "corrida_automatica_definir",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
       "tabelas": [
+        "corrida_automatica",
+        "corridas_solicitadas_lista",
         "lalamove_uapi_write_queue",
         "permissions",
         "role_permissions",
@@ -3554,6 +3570,18 @@
         "/telemetria"
       ]
     },
+    "useCorridaAutomatica": {
+      "arquivo": "src/hooks/useCorridasDoLoggi.ts",
+      "rotas": [
+        "/lalamove-operacoes"
+      ]
+    },
+    "useCorridasDoLoggi": {
+      "arquivo": "src/hooks/useCorridasDoLoggi.ts",
+      "rotas": [
+        "/lalamove-operacoes"
+      ]
+    },
     "useCreateAlertConfiguration": {
       "arquivo": "src/hooks/useAlertConfigurations.ts",
       "rotas": [
@@ -3609,6 +3637,12 @@
         "/drivers",
         "/external-data",
         "/map-tools"
+      ]
+    },
+    "useDecidirCorrida": {
+      "arquivo": "src/hooks/useCorridasDoLoggi.ts",
+      "rotas": [
+        "/lalamove-operacoes"
       ]
     },
     "useDeleteAlertConfiguration": {
