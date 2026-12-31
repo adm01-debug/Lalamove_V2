@@ -31,6 +31,7 @@ import { corsFor } from "../_shared/cors.ts";
 import { checkNetworkAccess, mensagemDeRecusa, type NetworkAccess } from "../_shared/networkGuard.ts";
 import { TIMEOUT_CURTO_MS } from "../_shared/httpTimeout.ts";
 import { sanitizeSpecialRequests } from "../_shared/specialRequests.ts";
+import { ACOES_COM_TELEFONE, completarTelefones, ocultarTelefones } from "./telefoneRestrito.ts";
 import { normalizePhone } from "../_shared/phone.ts";
 import { notifyDriver } from "../_shared/messaging/notify-driver.ts";
 import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
@@ -1941,6 +1942,20 @@ serve(async (req) => {
         // `orderId` identifica o pedido na URL do PATCH e não pode viajar
         // dentro do `data` enviado à Lalamove.
         const { orderId: _editOrderIdField, ...editPatch } = body;
+        // Numero que sai da tela mascarado volta a ser o guardado aqui, na borda, antes da
+        // Lalamove. Sem numero guardado a edicao e recusada com 422.
+        if (Array.isArray(editPatch.stops)) {
+          const stops = await completarTelefones(editPatch.stops, async () => {
+            const { data, error } = await supabase
+              .from('lalamove_stops')
+              .select('stop_index, stop_id, contact_phone, remarks, lalamove_orders!inner(lalamove_id)')
+              .eq('lalamove_orders.lalamove_id', editOrderId);
+            if (error) throw error;
+            return data ?? [];
+          });
+          if (!stops) return erro(req, 'Telefone da parada nao encontrado. Informe o numero, no telefone ou na observacao, e tente de novo.', 422);
+          editPatch.stops = stops;
+        }
         result = await editOrder(editOrderId, editPatch);
         break;
       }
@@ -2441,6 +2456,11 @@ serve(async (req) => {
     // e o pedido JA foi cancelado nesse ponto - antes o erro virava 500 e o
     // front dizia que o cancelamento falhou. O corpo `{data:{success:true}}`
     // existe e o lalamove-gateway/ o front esperam JSON, entao sai como 200.
+    // Quem nao e servico e nao e gerente recebe o telefone mascarado, igual as telas:
+    // a borda nao devolve numero inteiro para operador nem para viewer.
+    if (ACOES_COM_TELEFONE.has(action) && !chamadorServico && (await requireRole(req, ['manager'], corsFor(req))).error) {
+      result = { ...result, data: ocultarTelefones(result.data) };
+    }
     return jsonResponse(result, statusDaBorda(result.status), { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
 
   } catch (error) {
