@@ -39,12 +39,17 @@ export const CAMINHOS_SENSIVEIS = ['playwright-report', 'test-results', 'e2e/.au
  * LOVABLE_BROWSER_SUPABASE_* sao as que o e2e/helpers/auth.ts do Lalamove_V2 le
  * (sessao Supabase injetada: o JSON tem access_token/refresh_token); E2E_TEST_*
  * ficam na lista porque sao o par padrao de login por senha nesta stack.
+ * E2E_<PAPEL>_* sao as do E2E por papel (`e2e/helpers/papeis.ts`).
  */
 export const VARIAVEIS_CREDENCIAL = [
   'LOVABLE_BROWSER_SUPABASE_SESSION_JSON',
   'LOVABLE_BROWSER_SUPABASE_STORAGE_KEY',
   'E2E_TEST_EMAIL',
   'E2E_TEST_PASSWORD',
+  ...['ADMIN', 'MANAGER', 'OPERATOR', 'VIEWER', 'MFA'].flatMap((papel) => [
+    `E2E_${papel}_EMAIL`,
+    `E2E_${papel}_PASSWORD`,
+  ]),
 ];
 
 /** Script que redige o report; a excecao exige a invocacao dele antes do upload. */
@@ -147,7 +152,7 @@ export function avaliarWorkflow(nome, fonte) {
     if (redigeAntesDoUpload(fonte, envio.linha)) continue;
     violations.push(
       `${nome}: linha ${envio.linha} publica "${envio.caminho}" (contem ${sensivel}) ` +
-        `num workflow que usa ${VARIAVEIS_CREDENCIAL.join('/')}. O report do Playwright ` +
+        `num workflow que usa ${credenciaisUsadas(fonte).join('/')}. O report do Playwright ` +
         'embute o error-context com o valor digitado no campo de senha e o JSON da sessao ' +
         `injetada. Ou tire a credencial deste workflow, ou nao publique o report, ou redija-o ` +
         `antes com ${REDATOR} ` +

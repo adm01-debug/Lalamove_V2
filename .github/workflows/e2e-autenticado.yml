@@ -58,8 +58,10 @@ jobs:
         # na main para sempre, e o check "E2E por papel" barrava toda PR.
         # Cada um desses specs tem o seu dono: `visual` no proprio workflow,
         # `new-order-autenticacao` no fluxo de pedidos. Aqui so o RBAC.
+        # `--trace off`: o trace guarda o token da sessao real, que o passo de
+        # redacao nao conhece (nao e um secret, nasce no login).
         run: >-
-          npx playwright test
+          npx playwright test --trace off
           e2e/rbac-autenticado.e2e.ts
           e2e/rbac-menu-por-papel.e2e.ts
           e2e/rbac.e2e.ts
@@ -76,7 +78,8 @@ jobs:
           E2E_VIEWER_EMAIL: ${{ secrets.E2E_VIEWER_EMAIL }}
           E2E_VIEWER_PASSWORD: ${{ secrets.E2E_VIEWER_PASSWORD }}
       - name: Redigir relatorio antes do upload
-        if: always()
+        id: redigir
+        if: ${{ !cancelled() && hashFiles('playwright-report/**') != '' }}
         # O script exige o diretorio e o NOME de cada segredo (o valor vem do
         # ambiente, nunca da linha de comando). Sem argumentos ele sai com 2 e
         # derrubava o job inteiro, escondendo o resultado dos testes.
@@ -98,7 +101,8 @@ jobs:
           E2E_VIEWER_PASSWORD: ${{ secrets.E2E_VIEWER_PASSWORD }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: always()
+        # Repo publico: se a redacao falhar, o relatorio nao sobe.
+        if: ${{ !cancelled() && steps.redigir.outcome == 'success' }}
         with:
           name: playwright-report-autenticado
           path: playwright-report/
