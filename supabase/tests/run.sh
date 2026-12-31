@@ -399,4 +399,41 @@ fi
   cat "$HERE/telefone_e_visoes_de_operador.test.sql"
 } | run_sql -v fila_volta="$TELEFONE_VOLTA"
 
+# Mural 9225: o desfazer do 20270110017000 tem de recusar de verdade. O conferente roda os arquivos de
+# desfazer sem `--single-transaction`, entao o isolamento tem de vir do proprio arquivo, com BEGIN/COMMIT:
+# quando o desfazer para no meio, o que ja rodou volta atras em vez de ficar aplicado pela metade.
+# A prova e o estado que este desfazer deixa nas visoes (security_invoker=true), que nao passa pelo
+# laco da 20270110023000 visto acima. Sem transacao, a primeira visao ficaria em true mesmo com o erro.
+echo "--- desfazer_em_transacao.test.sql"
+VOLTA_SOLTA="/tmp/lala_volta_017000.sql"
+if [ "$EXTERNAL_PG" = 1 ]; then
+  VOLTA_SOLTA="$HERE/../rollbacks/20270110017000_visoes_e_telefone_por_papel.sql"
+else
+  docker exec -i "$CONT" sh -c "cat > $VOLTA_SOLTA" \
+    < "$HERE/../rollbacks/20270110017000_visoes_e_telefone_por_papel.sql"
+fi
+{
+  # Estado conhecido antes: false, que e o que a subida deixa.
+  echo "ALTER VIEW public.orders_operator_view SET (security_invoker = false);"
+  echo "ALTER VIEW public.drivers_safe_view SET (security_invoker = false);"
+  echo "\\echo 'desfazer: recusa sem transacao solta'"
+  # Sem o `ON_ERROR_STOP` do laco: o desfazer vai parar no meio de proposito, como faria um operador.
+  echo "\\set ON_ERROR_STOP off"
+  echo "\\ir $VOLTA_SOLTA"
+  echo "\\set ON_ERROR_STOP on"
+  # `notification_messages` e o ultimo nome da lista: a primeira visao ja foi mudada quando o erro chega.
+  echo "DO \$\$ BEGIN"
+  echo "  IF to_regclass('public.notification_messages') IS NOT NULL THEN"
+  echo "    RAISE EXCEPTION 'o desfazer nao parou no meio: o caso de prova deixou de existir';"
+  echo "  END IF;"
+  echo "  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = 'public.orders_operator_view'::regclass"
+  echo "               AND coalesce(array_to_string(c.reloptions, ','), '') LIKE '%security_invoker=true%') THEN"
+  echo "    RAISE EXCEPTION 'desfazer abortado deixou a primeira visao mudada: falta BEGIN/COMMIT no arquivo';"
+  echo "  END IF;"
+  echo "  RAISE NOTICE 'OK: desfazer recusado volta atras inteiro';"
+  echo "END \$\$;"
+  echo "ALTER VIEW public.orders_operator_view SET (security_invoker = true);"
+  echo "ALTER VIEW public.drivers_safe_view SET (security_invoker = true);"
+} | run_sql
+
 echo "OK — harness completo"
