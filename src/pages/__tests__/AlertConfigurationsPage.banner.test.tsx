@@ -149,6 +149,22 @@ describe('AlertConfigurationsPage — destino único do campo WhatsApp', () => {
     });
   });
 
+  it('id de grupo colado sem o sufixo vira grupo (telefone nunca passa de 15 digitos)', () => {
+    expect(separarDestinos('120363021234567890')).toEqual({
+      numeros: [],
+      grupos: ['120363021234567890@g.us'],
+      invalidos: [],
+    });
+  });
+
+  it('telefone inutilizavel e recusado em vez de salvo em silencio', () => {
+    expect(separarDestinos('9999, (41) 99999-8888')).toEqual({
+      numeros: ['(41) 99999-8888'],
+      grupos: [],
+      invalidos: ['9999'],
+    });
+  });
+
   it('lista vazia ou so virgulas nao cria destino', () => {
     expect(separarDestinos(' , ')).toEqual({ numeros: [], grupos: [], invalidos: [] });
   });

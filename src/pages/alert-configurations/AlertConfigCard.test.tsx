@@ -218,6 +218,27 @@ describe('AlertConfigCard — configuração de alerta (etapa 191)', () => {
   });
 });
 
+describe('AlertConfigCard — Zapp (grupos)', () => {
+  beforeEach(() => mockMutate.mockReset());
+
+  it('aceita o id sem sufixo e recusa contato (@s.whatsapp.net) no lugar de grupo', () => {
+    render(
+      <AlertConfigCard
+        config={makeConfig({ notify_zapp_group: true, zapp_group_jids: ['120363000000000001@g.us'] })}
+        index={0}
+      />,
+    );
+    fireEvent.click(screen.getByLabelText('Editar configuração'));
+    fireEvent.change(screen.getByDisplayValue('120363000000000001@g.us'), {
+      target: { value: '120363000000000002, 5541999998888@s.whatsapp.net' },
+    });
+    fireEvent.click(screen.getByText('Salvar'));
+
+    const [payload] = mockMutate.mock.calls[0];
+    expect(payload.updates.zapp_group_jids).toEqual(['120363000000000002@g.us']);
+  });
+});
+
 describe('AlertConfigCard — escalonamento (etapa 237)', () => {
   beforeEach(() => mockMutate.mockReset());
 

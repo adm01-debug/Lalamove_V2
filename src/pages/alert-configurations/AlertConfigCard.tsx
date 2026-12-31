@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useState } from 'react';
 import { toast } from 'sonner';
-import { normalizePhone, isWhatsAppGroupJid } from '../../../supabase/functions/_shared/phone';
+import { normalizePhone, isWhatsAppGroupJid, normalizeGroupJid } from '../../../supabase/functions/_shared/phone';
 import { Bell, Edit, Power, PowerOff, Trash2 } from 'lucide-react';
 import {
   AlertDialog,
@@ -239,11 +239,8 @@ export function AlertConfigCard({
       .split(',')
       .map((s: string) => s.trim())
       .filter(Boolean)) {
-      const digits = (typed.includes('@') ? typed.slice(0, typed.indexOf('@')) : typed).replace(
-        /\D/g,
-        '',
-      );
-      if (digits.length >= 10 && digits.length <= 25) validGroups.push(`${digits}@g.us`);
+      const jid = normalizeGroupJid(typed);
+      if (jid) validGroups.push(jid);
       else invalidGroups.push(typed);
     }
     if (invalidGroups.length > 0) {

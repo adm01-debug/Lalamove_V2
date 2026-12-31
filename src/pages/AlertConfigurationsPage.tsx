@@ -181,7 +181,9 @@ export function AlertConfigurationsPage() {
     if (!newType) return;
     const { numeros, grupos, invalidos } = separarDestinos(newWhatsapp);
     if (invalidos.length > 0) {
-      toast.error(`Grupo do Zapp inválido: ${invalidos.join(', ')}. Use <id do grupo>@g.us.`);
+      toast.error(
+        `Destino de WhatsApp inválido: ${invalidos.join(', ')}. Use telefone com DDD ou <id do grupo>@g.us.`,
+      );
       return;
     }
     createMutation.mutate(

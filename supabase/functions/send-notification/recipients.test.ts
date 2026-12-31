@@ -64,3 +64,17 @@ Deno.test("chave ignora caixa e espaço nas pontas do destino", () => {
   assertEquals(recipientKey("Email", " Ops@X.com "), "Email:ops@x.com");
 });
 
+Deno.test("mesmo grupo pelos campos WhatsApp e Zapp (grupos) é um destino só", () => {
+  const jid = "120363021234567890@g.us";
+  assertEquals(recipientKey("whatsapp", jid), recipientKey("zapp_grupo", jid));
+  assertEquals(
+    recipientKey("whatsapp", jid.toUpperCase()),
+    recipientKey("zapp_grupo", "120363021234567890"),
+  );
+});
+
+Deno.test("telefone continua separado por canal", () => {
+  assertEquals(recipientKey("whatsapp", "+5541999998888"), "whatsapp:+5541999998888");
+  assertEquals(recipientKey("sms", "+5541999998888"), "sms:+5541999998888");
+});
+

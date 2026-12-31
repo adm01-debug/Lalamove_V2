@@ -11,7 +11,7 @@
  * caminho que já funciona em produção hoje.
  */
 
-import { isWhatsAppGroupJid } from "../phone.ts";
+import { isWhatsAppGroupJid, normalizeGroupJid } from "../phone.ts";
 import { CircuitoIntegracao, statusDeQueda } from "../resilienciaIntegracao.ts";
 
 /**
@@ -257,14 +257,7 @@ export function normalizeZappNumber(number: string): string {
  * aqui viraria conversa de grupo inexistente.
  */
 export function normalizeZappGroupId(groupId: string): string | null {
-  const raw = (groupId ?? "").trim();
-  if (!raw) return null;
-  const digits = raw.includes("@") ? raw.slice(0, raw.indexOf("@")) : raw;
-  const compact = digits.replace(/\D/g, "");
-  // Mesmo limite do contrato (`integration-messages`, GROUP_JID): id curto demais
-  // é digitação faltando dígito, id longo demais não é grupo do WhatsApp.
-  if (compact.length < 10 || compact.length > 25) return null;
-  return `${compact}@g.us`;
+  return normalizeGroupJid(groupId);
 }
 
 /**
