@@ -1,6 +1,22 @@
--- Pre-requisitos da 20270110020000 no banco de ensaio, na ordem em que rodam na main: a 20270110009000
--- cria as visoes de paradas, de mensagens e a mascara `mascarar_telefones`; a 20270110017000 liga as
--- visoes de operador na regra por papel. A propria 20270110020000 entra junto do .test.sql.
+-- Pre-requisitos da 20270110020000 no banco de ensaio.
+-- 1. Colunas que as visoes da main leem e o stub `00_stubs.sql` ainda nao tem (a 20270110009000 filtra
+--    nada tem de `lalamove_stops`). Aqui so se acrescentam colunas vazias: nenhum dado muda.
+-- 2. A 20270110009000 (visoes de paradas e de mensagens e a mascara `mascarar_telefones`) e a
+--    20270110017000 (visoes de operador na regra por papel). A 20270110020000 entra junto do .test.sql.
+
+ALTER TABLE public.lalamove_stops
+  ADD COLUMN IF NOT EXISTS stop_id text,
+  ADD COLUMN IF NOT EXISTS address text,
+  ADD COLUMN IF NOT EXISTS remarks text,
+  ADD COLUMN IF NOT EXISTS completed_at timestamptz,
+  ADD COLUMN IF NOT EXISTS created_at timestamptz NOT NULL DEFAULT now(),
+  ADD COLUMN IF NOT EXISTS pod_status text,
+  ADD COLUMN IF NOT EXISTS pod_image_url text,
+  ADD COLUMN IF NOT EXISTS pod_delivered_at timestamptz,
+  ADD COLUMN IF NOT EXISTS place_id text,
+  ADD COLUMN IF NOT EXISTS address_components jsonb,
+  ADD COLUMN IF NOT EXISTS geocode_precision text,
+  ADD COLUMN IF NOT EXISTS geocode_match_confidence numeric;
 
 -- >>> 20270110009000_visoes_de_paradas_e_mensagens.sql
 -- Visoes de leitura para as telas: paradas do pedido e livro de mensagens. Seguem
