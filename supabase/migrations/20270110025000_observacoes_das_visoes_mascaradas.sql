@@ -146,7 +146,19 @@ CREATE OR REPLACE VIEW public.orders_operator_view WITH (security_invoker = fals
           ELSE public.mascarar_telefones_json(o.metadata)
         END AS metadata,
         o.created_at,
-        o.updated_at
+        o.updated_at,
+        -- Produção (recado 10516): estas duas colunas ficam no fim, na mesma ordem da producao.
+        -- Tira-las reprova com "cannot drop columns from view".
+        CASE
+          WHEN o.driver_phone IS NULL THEN NULL
+          WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN o.driver_phone
+          ELSE '***RESTRITO***'::text
+        END AS driver_phone,
+        CASE
+          WHEN o.pickup_contact_phone IS NULL THEN NULL
+          WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN o.pickup_contact_phone
+          ELSE '***RESTRITO***'::text
+        END AS pickup_contact_phone
    FROM public.lalamove_orders o
   WHERE has_role(auth.uid(), 'admin'::app_role)
      OR has_role(auth.uid(), 'manager'::app_role)

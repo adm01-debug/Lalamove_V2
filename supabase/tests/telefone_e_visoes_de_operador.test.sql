@@ -183,7 +183,7 @@ BEGIN
   INSERT INTO public.lalamove_orders (lalamove_id, pickup_address, delivery_address, customer_name, customer_phone,
     internal_notes, metadata, status, vehicle_type, scheduled_at, total_cost, currency, is_urgent)
   VALUES ('TESTE-TELEFONE-0125000', 'Rua A', 'Rua B', 'Cliente Teste', '1198765-4321',
-    'cliente 11 98765-4321', '{"recado":"ligar 98765-4321","whatsapp":"11 98765-4321","obs":"sem telefone"}'::jsonb,
+    'cliente 11 98765-4321', '{"phone":"11 98765-4321","contato":{"celular":"98765-4321"},"obs":"sem telefone"}'::jsonb,
     'pending', 'motorcycle', now(), 10, 'BRL', false)
   RETURNING id INTO v_pedido;
 
@@ -198,7 +198,7 @@ BEGIN
     END IF;
     SELECT o.internal_notes, o.metadata, o.customer_phone INTO r FROM public.orders_operator_view o WHERE o.id = v_pedido;
     IF r.internal_notes IS DISTINCT FROM 'cliente 11 98765-4321' OR r.customer_phone IS DISTINCT FROM '1198765-4321'
-       OR r.metadata->>'recado' IS DISTINCT FROM 'ligar 98765-4321' THEN
+       OR r.metadata->>'phone' IS DISTINCT FROM '11 98765-4321' THEN
       RAISE EXCEPTION 'admin/gerente (%) deveria ver o texto cru do pedido: %, %, %', v_uuid, r.internal_notes, r.customer_phone, r.metadata;
     END IF;
     RESET ROLE;
@@ -225,7 +225,7 @@ BEGIN
     IF r.customer_phone IS DISTINCT FROM '***RESTRITO***' THEN
       RAISE EXCEPTION 'operador/leitor (%) le o telefone do cliente: %', v_uuid, r.customer_phone;
     END IF;
-    IF r.metadata->>'recado' IS DISTINCT FROM '***RESTRITO***' OR r.metadata->>'whatsapp' IS DISTINCT FROM '***RESTRITO***' THEN
+    IF r.metadata->>'phone' IS DISTINCT FROM '***RESTRITO***' OR r.metadata->'contato'->>'celular' IS DISTINCT FROM '***RESTRITO***' THEN
       RAISE EXCEPTION 'operador/leitor (%) le o telefone no metadata: %', v_uuid, r.metadata;
     END IF;
     IF r.metadata->>'obs' IS DISTINCT FROM 'sem telefone' THEN
