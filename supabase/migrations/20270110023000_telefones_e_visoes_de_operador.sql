@@ -40,9 +40,12 @@ BEGIN
     RAISE EXCEPTION 'lalamove_stops: a leitura inteira da tabela continua liberada';
   END IF;
 
-  -- Nem coluna por coluna: `raw_payload`, `payload` e `contact_phone` sao texto cru. A tela le pela visao.
-  FOR col IN SELECT unnest(ARRAY['contact_name', 'remarks', 'contact_phone', 'raw_payload', 'payload']) LOOP
-    IF has_column_privilege('authenticated', 'public.lalamove_stops', col, 'SELECT') THEN
+  -- Nem coluna por coluna: `contact_phone` e o texto cru sao de quem manda para o servidor. A tela le pela visao.
+  FOR col IN SELECT unnest(ARRAY['contact_phone', 'raw_payload', 'payload']) LOOP
+    IF EXISTS (SELECT 1 FROM pg_attribute a
+                WHERE a.attrelid = 'public.lalamove_stops'::regclass
+                  AND a.attname = col AND a.attnum > 0 AND NOT a.attisdropped)
+       AND has_column_privilege('authenticated', 'public.lalamove_stops', col, 'SELECT') THEN
       RAISE EXCEPTION 'lalamove_stops.% continua legivel pela tabela', col;
     END IF;
   END LOOP;

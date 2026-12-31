@@ -56,9 +56,9 @@ BEGIN
 END
 $$;
 
--- A volta devolve o que a subida tirou. O `\ir` resolve pelo CWD do psql, nao pelo arquivo: quando o
--- run.sh manda o teste por stdin o CWD e a raiz do repositorio. Por isso o caminho e relativo a raiz.
-\ir supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql
+-- A volta devolve o que a subida tirou. O `\ir` resolve pelo CWD do psql, e o `docker exec` de dentro do
+-- run_sql nao herda o `cd`: por isso o run.sh passa o caminho absoluto do rollback em `fila_volta`.
+\ir :fila_volta
 
 DO $$
 BEGIN
