@@ -43,10 +43,15 @@ BEGIN
                     AND qual LIKE '%has_role%') THEN
     falhas := falhas || ' evento de localizacao sem papel;';
   END IF;
-  IF EXISTS (SELECT 1 FROM pg_policies
-              WHERE schemaname = 'public' AND tablename = 'alert_configurations'
-                AND policyname = 'Viewers can view alert configs') THEN
-    falhas := falhas || ' configuracao de alerta aberta a visitante;';
+  -- Configuracao de alerta: a tabela fica fechada e a leitura passa pela visao com papel (0121000 + 0123000).
+  IF has_table_privilege('authenticated', 'public.alert_configurations', 'SELECT') THEN
+    falhas := falhas || ' alert_configurations com SELECT de tabela;';
+  END IF;
+  IF NOT has_table_privilege('authenticated', 'public.alert_configurations_operator_view', 'SELECT') THEN
+    falhas := falhas || ' alert_configurations_operator_view sem leitura;';
+  END IF;
+  IF pg_get_viewdef('public.alert_configurations_operator_view'::regclass) !~* 'has_role' THEN
+    falhas := falhas || ' visao de configuracao sem papel;';
   END IF;
 
   IF falhas <> '' THEN

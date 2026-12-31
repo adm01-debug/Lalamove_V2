@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { useOrderStopProofs } from '@/hooks/useOrderStopProofs';
 import { supabase } from '@/integrations/supabase/client';
 import type { Order } from '@/types';
 import type { Stop, StopProof, TrackingMapData } from './tipos';
@@ -37,19 +38,7 @@ export function useOrderDetailData(
     enabled: !!order?.id && open,
   });
 
-  const { data: proofsData } = useQuery({
-    queryKey: ['order-stop-proofs', order?.id],
-    queryFn: async (): Promise<StopProof[]> => {
-      if (!order?.id) return [];
-      const { data, error } = await supabase
-        .from('lalamove_stop_proofs')
-        .select('*')
-        .eq('order_id', order.id);
-      if (error) throw error;
-      return (data ?? []) as StopProof[];
-    },
-    enabled: !!order?.id && open,
-  });
+  const { data: proofsData } = useOrderStopProofs(order?.id, open);
 
   /**
    * Etapa 58 — dados do mini-mapa: coordenadas ficam em `lalamove_orders` (o objeto
