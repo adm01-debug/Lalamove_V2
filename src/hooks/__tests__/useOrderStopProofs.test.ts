@@ -6,7 +6,8 @@ import { useOrderStopProofs } from '../useOrderStopProofs';
 
 const mockEq = vi.fn();
 const mockSelect = vi.fn(() => ({ eq: mockEq }));
-const mockFrom = vi.fn<(table: string) => { select: typeof mockSelect }>()
+const mockFrom = vi
+  .fn<(table: string) => { select: typeof mockSelect }>()
   .mockReturnValue({ select: mockSelect });
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -33,18 +34,18 @@ describe('useOrderStopProofs', () => {
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(mockFrom).toHaveBeenCalledWith('lalamove_stop_proofs');
-    expect(mockSelect).toHaveBeenCalledWith('*');
+    expect(mockSelect).toHaveBeenCalledWith(expect.stringContaining('delivery_code'));
     expect(mockEq).toHaveBeenCalledWith('order_id', 'order-1');
     expect(result.current.data).toEqual(proofs);
   });
 
-  it.each([[undefined, true], ['order-1', false]] as const)(
-    'não busca sem pedido ou com o modal fechado',
-    (orderId, open) => {
-      renderHook(() => useOrderStopProofs(orderId, open), { wrapper: createWrapper() });
-      expect(mockFrom).not.toHaveBeenCalled();
-    },
-  );
+  it.each([
+    [undefined, true],
+    ['order-1', false],
+  ] as const)('não busca sem pedido ou com o modal fechado', (orderId, open) => {
+    renderHook(() => useOrderStopProofs(orderId, open), { wrapper: createWrapper() });
+    expect(mockFrom).not.toHaveBeenCalled();
+  });
 
   it('propaga erros da consulta', async () => {
     const error = new Error('Falha ao buscar comprovantes');
