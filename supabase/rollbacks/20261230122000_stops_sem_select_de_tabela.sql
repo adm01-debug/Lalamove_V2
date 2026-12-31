@@ -1,5 +1,6 @@
 -- Reversao de 20261230122000_stops_sem_select_de_tabela.sql
--- Volta ao estado de antes da migration: lalamove_stops aceita escrita (INSERT/UPDATE) e
+-- Volta ao estado de antes da migration: a leitura continua por coluna e a escrita fica como esta
+-- em producao (esta migration nao mexe em escrita; o desfazer tambem nao).
 -- leitura por coluna das colunas abertas - `contact_phone` fica SEM leitura para
 -- authenticated e anon (o numero so sai pela visao com mascara por papel). SELECT de tabela
 -- no lalamove_stops continua fechado. orders_safe_view volta a security_invoker = true.
@@ -9,8 +10,10 @@
 -- deixa as demais legiveis (a tela de paradas le `address`, `contact_name`, `remarks`
 -- e as colunas de POD direto da tabela). Sem esta linha o desfazer devolveria o numero
 -- inteiro a qualquer usuario logado.
--- Estado de antes da 20261230122000, com a excecao pedida: leitura de tabela devolvida, escrita
--- mantida e `contact_phone` SEM leitura.
+-- Estado de antes da 20261230122000, com a excecao pedida: a leitura volta por coluna (as colunas
+-- abertas) e `contact_phone` continua SEM leitura. Sem GRANT de escrita: INSERT e UPDATE de
+-- authenticated em lalamove_stops sao false em producao (medido), e o desfazer devolveria escrita
+-- que nao existia.
 --
 -- Medido neste Postgres (17):
 --   * `GRANT SELECT ON tabela` devolve a leitura de TODAS as colunas: o `REVOKE SELECT (coluna)`
@@ -37,8 +40,6 @@ BEGIN
   EXECUTE 'GRANT SELECT (' || cols || ') ON public.lalamove_stops TO authenticated';
 END
 $$;
-GRANT INSERT, UPDATE ON public.lalamove_stops TO authenticated;
-GRANT INSERT (contact_phone), UPDATE (contact_phone) ON public.lalamove_stops TO authenticated;
 
 DO $$
 BEGIN
