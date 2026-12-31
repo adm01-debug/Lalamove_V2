@@ -48,7 +48,6 @@ $corpo$$fn$;
 END
 $cria$;
 REVOKE ALL ON FUNCTION public.mascarar_telefones_json(jsonb) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.mascarar_telefones_json(jsonb) TO authenticated, service_role;
 
 -- ---------------------------------------------------------------------------
 -- 2. Quem le cada tabela

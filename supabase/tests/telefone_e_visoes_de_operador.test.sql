@@ -53,8 +53,9 @@ BEGIN
 END
 $$;
 
--- A volta devolve o que a subida tirou; o `\ir` e o caminho real de supabase/rollbacks.
-\ir rollback_20270110023000.sql
+-- A volta devolve o que a subida tirou. O `\ir` resolve pelo CWD do psql, nao pelo arquivo: quando o
+-- run.sh manda o teste por stdin o CWD e a raiz do repositorio. Por isso o caminho e relativo a raiz.
+\ir supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql
 
 DO $$
 BEGIN

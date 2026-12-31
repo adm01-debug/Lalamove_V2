@@ -3,8 +3,10 @@
 -- `security_invoker = true`, o que da `permission denied for table lalamove_orders` para o operador.
 --
 -- Esta migration junta as duas metades que estavam em PRs separadas (partes 20261230122000 e 20261230125000):
---   1. `lalamove_stops`: sai o SELECT de tabela e entram as colunas que nao sao de pessoa, como
---      `lalamove_orders` ja faz. A tela continua pela visao.
+--   1. `lalamove_stops`: sai o SELECT de tabela inteiro, como em `lalamove_orders`. Diferente da
+--      `20261230122000` (que deixava ler coluna por coluna), nao entra GRANT de coluna: `raw_payload`,
+--      `payload` e `contact_phone` vazariam texto cru, e a leitura passa inteira pela visao.
+--      Quem le parada do navegador usa `lalamove_stops_operator_view` (as 3 telas foram trocadas).
 --   2. `orders_safe_view` ganha o mesmo WHERE por papel das outras e o comentario que diz a regra.
 --   3. `orders_operator_view` passa a ler pelo dono da visao, como as outras tres; a visao ja tem o WHERE
 --      por papel, entao quem nao tem papel continua lendo 0 linhas.
@@ -19,7 +21,7 @@
 BEGIN;
 
 -- ---------------------------------------------------------------------------
--- 1. lalamove_stops: sai o SELECT de tabela, entram as colunas que nao sao de pessoa
+-- 1. lalamove_stops: sai o SELECT de tabela, sem GRANT de coluna (a leitura passa pela visao)
 -- ---------------------------------------------------------------------------
 DO $$
 DECLARE
