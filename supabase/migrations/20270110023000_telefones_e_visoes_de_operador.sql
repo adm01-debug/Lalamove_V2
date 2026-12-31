@@ -134,7 +134,16 @@ $$;
 -- A tela de configuracao ja exigia gerente; a visao passa a ser o unico caminho de leitura
 -- (as quatro policies de leitura da tabela perdem validade para quem consulta pela visao, e a
 -- visao decide pelo papel). Escrita (insert/update/delete) segue na tabela, como antes.
+--
+-- Recado do mural 9881: tirar TODO o SELECT da tabela quebra a escrita que pede retorno. O
+-- PostgREST traduz `.update().select('id')` e `.delete().select('id')` em `UPDATE ... RETURNING id`
+-- e `DELETE ... RETURNING id`, e RETURNING exige leitura da coluna devolvida. Resultado: editar e
+-- excluir davam `permission denied for table alert_configurations`, ate para administrador
+-- (useAlertConfigurations.ts:98 e :147 e useAlertSettings.ts:157). A coluna `config` continua
+-- fechada para a tabela: o que a tela le sai da visao.
 DO $$
+DECLARE
+  v_sem_config text;
 BEGIN
   IF to_regclass('public.alert_configurations') IS NOT NULL THEN
     EXECUTE 'REVOKE SELECT ON public.alert_configurations FROM anon, authenticated';
@@ -146,11 +155,33 @@ BEGIN
     END IF;
     EXECUTE 'REVOKE ALL ON public.alert_configurations_operator_view FROM anon, authenticated';
     EXECUTE 'GRANT SELECT ON public.alert_configurations_operator_view TO authenticated';
+    SELECT string_agg(c.column_name, ', ' ORDER BY c.ordinal_position) INTO v_sem_config
+      FROM information_schema.columns c
+     WHERE c.table_schema = 'public' AND c.table_name = 'alert_configurations'
+       AND c.column_name <> 'config';
+    EXECUTE 'REVOKE SELECT (' || v_sem_config || ') ON public.alert_configurations FROM anon, authenticated';
+    EXECUTE 'GRANT SELECT (' || v_sem_config || ') ON public.alert_configurations TO authenticated';
+    -- Gravar com retorno exige, alem da leitura da coluna devolvida, o direito de gravar na tabela.
+    -- A escrita ja era da tela (policies por papel de 20270109090000); o direito de tabela vinha do
+    -- `GRANT ALL ON ALL TABLES` de 20260828000003 e a volta desta migration o devolve. Deixado aqui
+    -- para o caminho de quem sobe esta leva sobre um banco que ja passou por outra revogacao.
+    EXECUTE 'GRANT INSERT, UPDATE, DELETE ON public.alert_configurations TO authenticated';
     IF has_table_privilege('authenticated', 'public.alert_configurations', 'SELECT') THEN
       RAISE EXCEPTION 'alert_configurations continua com SELECT de tabela para authenticated';
     END IF;
+    IF NOT has_column_privilege('authenticated', 'public.alert_configurations', 'id', 'SELECT') THEN
+      RAISE EXCEPTION 'alert_configurations sem leitura de id: editar e excluir pararia (RETURNING id)';
+    END IF;
+    IF has_column_privilege('authenticated', 'public.alert_configurations', 'config', 'SELECT') THEN
+      RAISE EXCEPTION 'alert_configurations.config ficou legivel direto: a tela deve ler pela visao';
+    END IF;
     IF NOT has_table_privilege('authenticated', 'public.alert_configurations_operator_view', 'SELECT') THEN
       RAISE EXCEPTION 'alert_configurations_operator_view sem leitura: a tela de configuracao pararia';
+    END IF;
+    IF NOT has_table_privilege('authenticated', 'public.alert_configurations', 'INSERT')
+       OR NOT has_table_privilege('authenticated', 'public.alert_configurations', 'UPDATE')
+       OR NOT has_table_privilege('authenticated', 'public.alert_configurations', 'DELETE') THEN
+      RAISE EXCEPTION 'alert_configurations sem direito de gravar: a tela de configuracao pararia';
     END IF;
   END IF;
 END
