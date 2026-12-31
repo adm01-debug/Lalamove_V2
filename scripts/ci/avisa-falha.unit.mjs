@@ -15,7 +15,7 @@ const TITULO = 'Workflow falhando na main: CI/CD';
 
 // `gh` de mentira: responde os GETs a partir de GH_FIXTURE e anota as escritas.
 const GH = `#!/usr/bin/env node
-const fs = require('node:fs');
+import fs from 'node:fs';
 const args = process.argv.slice(2);
 const fx = JSON.parse(process.env.GH_FIXTURE);
 const rota = args.find((a) => a.startsWith('repos/'));
@@ -54,9 +54,15 @@ const CONCORRENCIA = ['Canceling since a higher priority waiting request for eNe
 // Sem `jobs`, cada run tem um unico job `build` com a conclusao do run.
 function rodar({ runs, evento = runs[0], aberta = false, pendentes = [], jobs = {}, notas = {}, nome = 'CI/CD' }) {
   const tmp = mkdtempSync(join(tmpdir(), 'avisa-'));
+  const dirDoGh = mkdtempSync(join(tmpdir(), 'avisa-bin-'));
   try {
-    writeFileSync(join(tmp, 'gh'), GH);
-    chmodSync(join(tmp, 'gh'), 0o755);
+    // O `gh` de mentira fica num diretorio proprio com sufixo `.mjs`. Sem o
+    // sufixo, o node le o arquivo como ESM quando ha um `package.json` com
+    // `"type": "module"` num diretorio anterior do caminho (o `/tmp` deste
+    // ambiente tem um, de outro projeto) e o `require` quebra — era o que
+    // reprovava o job "test" dos PRs, sem nada errado no codigo do PR.
+    writeFileSync(join(dirDoGh, 'gh.mjs'), GH);
+    chmodSync(join(dirDoGh, 'gh.mjs'), 0o755);
     const log = join(tmp, 'log');
     writeFileSync(log, '');
     const corpo = `Último run com falha: antigo\n<!-- pendentes:${JSON.stringify(pendentes)} -->`;
@@ -64,7 +70,7 @@ function rodar({ runs, evento = runs[0], aberta = false, pendentes = [], jobs = 
     const r = spawnSync('bash', ['-c', SCRIPT], {
       encoding: 'utf8',
       env: {
-        PATH: `${tmp}${delimiter}${process.env.PATH}`,
+        PATH: `${dirDoGh}${delimiter}${process.env.PATH}`,
         GH_LOG: log,
         GH_FIXTURE: JSON.stringify({
           runs,
@@ -83,6 +89,7 @@ function rodar({ runs, evento = runs[0], aberta = false, pendentes = [], jobs = 
     return readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
   } finally {
     rmSync(tmp, { recursive: true, force: true });
+    rmSync(dirDoGh, { recursive: true, force: true });
   }
 }
 
