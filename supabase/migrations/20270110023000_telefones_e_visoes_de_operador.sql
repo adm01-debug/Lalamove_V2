@@ -127,7 +127,35 @@ END
 $$;
 
 -- ---------------------------------------------------------------------------
--- 4. Conferencia final: nenhuma das tres tabelas legivel inteira por quem consulta
+-- 4. Configuracao de alerta: a leitura passa pela visao, com papel
+-- ---------------------------------------------------------------------------
+-- A tela de configuracao ja exigia gerente; a visao passa a ser o unico caminho de leitura
+-- (as quatro policies de leitura da tabela perdem validade para quem consulta pela visao, e a
+-- visao decide pelo papel). Escrita (insert/update/delete) segue na tabela, como antes.
+DO $$
+BEGIN
+  IF to_regclass('public.alert_configurations') IS NOT NULL THEN
+    EXECUTE 'REVOKE SELECT ON public.alert_configurations FROM anon, authenticated';
+    IF to_regclass('public.alert_configurations_operator_view') IS NULL THEN
+      EXECUTE $v$CREATE VIEW public.alert_configurations_operator_view WITH (security_invoker = false) AS
+        SELECT c.* FROM public.alert_configurations c
+         WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)
+            OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role)$v$;
+    END IF;
+    EXECUTE 'REVOKE ALL ON public.alert_configurations_operator_view FROM anon, authenticated';
+    EXECUTE 'GRANT SELECT ON public.alert_configurations_operator_view TO authenticated';
+    IF has_table_privilege('authenticated', 'public.alert_configurations', 'SELECT') THEN
+      RAISE EXCEPTION 'alert_configurations continua com SELECT de tabela para authenticated';
+    END IF;
+    IF NOT has_table_privilege('authenticated', 'public.alert_configurations_operator_view', 'SELECT') THEN
+      RAISE EXCEPTION 'alert_configurations_operator_view sem leitura: a tela de configuracao pararia';
+    END IF;
+  END IF;
+END
+$$;
+
+-- ---------------------------------------------------------------------------
+-- 5. Conferencia final: nenhuma das tabelas legivel inteira por quem consulta
 -- ---------------------------------------------------------------------------
 DO $$
 DECLARE
