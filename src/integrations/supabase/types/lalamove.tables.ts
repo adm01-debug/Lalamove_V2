@@ -117,4 +117,34 @@ export type lalamove_t = {
           },
         ]
   },
+  lalamove_cotacao_ref: {
+        Row: {
+          created_at: string
+          pedido_referencia: string | null
+          quotation_id: string
+          service_type: string | null
+          tel_coleta: string | null
+          tel_entrega: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          pedido_referencia?: string | null
+          quotation_id: string
+          service_type?: string | null
+          tel_coleta?: string | null
+          tel_entrega?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          pedido_referencia?: string | null
+          quotation_id?: string
+          service_type?: string | null
+          tel_coleta?: string | null
+          tel_entrega?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+  },
 };
