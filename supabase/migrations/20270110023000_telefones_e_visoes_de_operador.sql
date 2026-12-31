@@ -7,6 +7,8 @@
 --      `20261230122000` (que deixava ler coluna por coluna), nao entra GRANT de coluna: `raw_payload`,
 --      `payload` e `contact_phone` vazariam texto cru, e a leitura passa inteira pela visao.
 --      Quem le parada do navegador usa `lalamove_stops_operator_view` (as 3 telas foram trocadas).
+--      A `20270110017000` (na main desde a #1875) ja fechou `lalamove_stops` e as visoes ja tem CASE por
+--      papel; esta secao refaz o mesmo de forma idempotente, por isso "ja no banco" ao aplicar de novo.
 --   2. `orders_safe_view` ganha o mesmo WHERE por papel das outras e o comentario que diz a regra.
 --   3. `orders_operator_view` passa a ler pelo dono da visao, como as outras tres; a visao ja tem o WHERE
 --      por papel, entao quem nao tem papel continua lendo 0 linhas.
