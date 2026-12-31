@@ -1,0 +1,59 @@
+-- Setup de `telefone_e_visoes_de_operador.test.sql`: o que o 00_stubs.sql nao tem e as migrations de
+-- telefone/visoes de operador usam (visoes, `has_role`, `auth.role()`, `auth.uid()`, tabelas de configuracao
+-- e o aviso que o PostgREST manda junto da conexao). Nao e o schema real: e so o minimo para as migrations
+-- rodarem e para a conferencia delas poder medir.
+ALTER TABLE public.lalamove_stops ADD COLUMN IF NOT EXISTS remarks text, ADD COLUMN IF NOT EXISTS completed_at timestamptz;
+CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role public.app_role)
+RETURNS boolean LANGUAGE sql STABLE AS $f$ SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role) $f$;
+CREATE TABLE IF NOT EXISTS public.lalamove_uapi_snapshot(id uuid primary key default gen_random_uuid(), payload jsonb, expires_at timestamptz);
+CREATE POLICY "equipe le snapshot uapi" ON public.lalamove_uapi_snapshot FOR SELECT TO authenticated USING (true);
+CREATE TABLE IF NOT EXISTS public.alert_configurations(id uuid primary key default gen_random_uuid());
+CREATE TABLE IF NOT EXISTS public.webhook_events(id uuid primary key default gen_random_uuid());
+CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text) RETURNS text LANGUAGE sql IMMUTABLE AS $f$
+  SELECT regexp_replace(coalesce(p_texto, ''), '(\d{2})\d{4,5}(\d{4})', '\1*****\2', 'g') $f$;
+CREATE TABLE IF NOT EXISTS public.lalamove_order_replacements(id uuid primary key default gen_random_uuid(), raw_payload text);
+-- O 00_stubs.sql deixa so o superusuario lendo; aqui a base fica como a producao de antes: tabela de
+-- configuracao legivel por qualquer logado (o que as migrations vao corrigir), evento e troca de pedido
+-- tambem por visitante.
+DO $f$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_proc WHERE pronamespace = 'auth'::regnamespace AND proname = 'role') THEN
+    EXECUTE 'DROP FUNCTION auth.role()';
+  END IF;
+END
+$f$;
+-- O que o PostgREST manda junto da conexao (role e sub). Sem isso o `auth.role()` do stub devolve NULL
+-- e a policy antiga de evento de localizacao deixa de valer, o que nao acontece em producao.
+SELECT set_config('request.jwt.claims', '{"role":"authenticated","sub":"00000000-0000-0000-0000-000000000001"}', false);
+CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $f$
+  SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), 'authenticated') $f$;
+CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $f$
+  SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $f$;
+CREATE OR REPLACE VIEW public.drivers_safe_view AS SELECT * FROM public.drivers;
+CREATE OR REPLACE VIEW public.lalamove_stops_operator_view AS
+ SELECT s.id, s.order_id, s.stop_index, CASE
+          WHEN public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') THEN s.contact_phone
+          ELSE CASE WHEN s.contact_phone IS NULL THEN NULL ELSE '***RESTRITO***' END END AS contact_phone
+   FROM public.lalamove_stops s;
+CREATE OR REPLACE VIEW public.orders_safe_view AS
+ SELECT o.* FROM public.lalamove_orders o
+  WHERE public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')
+     OR public.has_role(auth.uid(), 'operator') OR public.has_role(auth.uid(), 'viewer');
+CREATE OR REPLACE VIEW public.orders_operator_view AS
+ SELECT o.id, o.lalamove_id, o.status, o.pickup_contact_phone FROM public.lalamove_orders o
+  WHERE public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')
+     OR public.has_role(auth.uid(), 'operator');
+-- A conferencia das migrations exige que `drivers`, `lalamove_orders` e `lalamove_stops` nao estejam legiveis
+-- inteiras por quem consulta, e o anon nao le nenhuma delas (20260902000000 revogou tudo de anon em public).
+REVOKE SELECT ON public.drivers, public.lalamove_orders, public.lalamove_stops FROM anon;
+GRANT SELECT ON public.drivers_safe_view, public.lalamove_stops_operator_view, public.orders_safe_view,
+  public.orders_operator_view TO authenticated;
+GRANT SELECT ON public.lalamove_uapi_snapshot, public.order_geo_events, public.webhook_events,
+  public.lalamove_order_replacements TO authenticated;
+GRANT SELECT ON public.lalamove_uapi_snapshot, public.alert_configurations, public.webhook_events,
+  public.lalamove_order_replacements TO service_role;
+GRANT SELECT ON public.order_geo_events, public.lalamove_order_replacements TO anon;
+GRANT SELECT ON public.order_geo_events TO service_role;
+CREATE POLICY "Authorized roles can view webhook events" ON public.webhook_events FOR SELECT TO authenticated USING (true);
+CREATE POLICY order_geo_events_read ON public.order_geo_events FOR SELECT TO authenticated USING (true);
+CREATE POLICY "Viewers can view alert configs" ON public.alert_configurations FOR SELECT TO authenticated USING (true);

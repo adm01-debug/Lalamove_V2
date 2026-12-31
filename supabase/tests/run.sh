@@ -177,11 +177,17 @@ for path in sorted(mig.glob('*.sql')):
         linha = lines[i]
         if alvo.match(linha.strip()):
             out.append(f'-- {path.name}:{i + 1}')
+            inicio = len(out)
             while True:
                 out.append(lines[i])
                 if lines[i].rstrip().endswith(';'):
                     break
                 i += 1
+            # O harness roda sobre banco que pode ja ter as policies (rodada repetida no
+            # mesmo Postgres): sem o DROP antes, um CREATE da propria migration derruba tudo.
+            m = re.match(r'\s*CREATE POLICY (?:IF NOT EXISTS )?("[^"]+"|\w+)', out[inicio], re.I)
+            if m:
+                out.insert(inicio, f'DROP POLICY IF EXISTS {m[1]} ON public.{alvo.match(linha.strip())[1]};')
             out.append('')
         elif linha.strip().upper().startswith(('CREATE POLICY', 'DROP POLICY')):
             fim = i
@@ -370,5 +376,20 @@ echo "--- agregados_de_entrega.test.sql"
 # rodasse antes; os cenarios rodam como superusuario e nao sao afetados.
 echo "--- 04_rls_negativa.sql"
 run_sql < "$HERE/04_rls_negativa.sql"
+
+# Telefone e visoes de operador: a base do 00_stubs.sql nao tem visao nem papel, entao o setup monta o
+# minimo, as duas migrations entram (cada uma duas vezes) e a conferencia falha se o telefone, o payload
+# bruto ou a tabela inteira voltarem a ser legiveis para quem consulta. Banco proprio. O `\ir` do teste
+# devolve a volta pelo caminho real de supabase/rollbacks; ele e relativo a raiz do repositorio, entao o psql
+# roda daqui.
+echo "--- telefone_e_visoes_de_operador.test.sql"
+cd "$REPO" || exit 1
+{
+  cat "$HERE/telefone_e_visoes_de_operador.setup.sql"
+  for m in 20270110023000_telefones_e_visoes_de_operador 20270110021000_telefone_por_papel_demais_leituras; do
+    cat "$MIG/$m.sql" "$MIG/$m.sql"
+  done
+  cat "$HERE/telefone_e_visoes_de_operador.test.sql"
+} | run_sql
 
 echo "OK — harness completo"
