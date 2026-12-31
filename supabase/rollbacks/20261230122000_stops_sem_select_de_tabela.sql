@@ -3,7 +3,7 @@
 -- em producao (esta migration nao mexe em escrita; o desfazer tambem nao).
 -- leitura por coluna das colunas abertas - `contact_phone` fica SEM leitura para
 -- authenticated e anon (o numero so sai pela visao com mascara por papel). SELECT de tabela
--- no lalamove_stops continua fechado. orders_safe_view volta a security_invoker = true.
+-- no lalamove_stops continua fechado. orders_safe_view fica em security_invoker = false, como esta no ar
 
 -- `contact_phone` continua sem leitura de tabela mesmo depois do desfazer: a mascara
 -- por papel e feita pela visao `lalamove_stops_operator_view`, e o REVOKE por coluna
@@ -54,7 +54,7 @@ BEGIN
 END
 $$;
 
-ALTER VIEW public.orders_safe_view SET (security_invoker = true);
+ALTER VIEW public.orders_safe_view SET (security_invoker = false);
 
 DO $$
 BEGIN
