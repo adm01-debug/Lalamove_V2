@@ -101,7 +101,7 @@ async function updateAlertConfiguration(
 
 async function createAlertConfiguration(
   config: Omit<AlertConfiguration, 'id' | 'created_at' | 'updated_at'>
-) : Promise<Pick<AlertConfiguration, 'id'>> {
+): Promise<Pick<AlertConfiguration, 'id'>> {
   const insertData: AlertConfigInsert = {
     alert_type: config.alert_type,
     channel: config.channel,

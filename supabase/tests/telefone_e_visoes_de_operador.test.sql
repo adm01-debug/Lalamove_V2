@@ -153,6 +153,102 @@ BEGIN
 END
 $$;
 
+-- 0125000: o texto livre das observacoes (`notes`, `blacklist_reason`, `internal_notes`) e o `metadata`
+-- do pedido tambem carregam telefone digitado. A tela nao le a tabela: le `drivers_safe_view` e
+-- `orders_operator_view`. Aqui um motorista e um pedido sao gravados com telefone nessas colunas e lidos
+-- pela visao, um caso por papel, como usuario logado (`SET LOCAL ROLE authenticated`).
+DO $$
+DECLARE
+  v_admin constant uuid := '00000000-0000-0000-0000-0000000000a1';
+  v_gerente constant uuid := '00000000-0000-0000-0000-0000000000c1';
+  v_operador constant uuid := '00000000-0000-0000-0000-0000000000b1';
+  v_leitor constant uuid := '00000000-0000-0000-0000-0000000000d1';
+  v_sem_papel constant uuid := '00000000-0000-0000-0000-0000000000e1';
+  v_motorista uuid;
+  v_pedido uuid;
+  v_uuid uuid;
+  r record;
+  v_linhas integer;
+BEGIN
+  IF to_regprocedure('public.mascarar_telefones_json(jsonb)') IS NULL THEN
+    RAISE NOTICE 'pulado: harness sem mascarar_telefones_json (0125000 testa a mascarada)';
+    RETURN;
+  END IF;
+  INSERT INTO public.user_roles (user_id, role)
+  VALUES (v_admin, 'admin'), (v_gerente, 'manager'), (v_operador, 'operator'), (v_leitor, 'viewer')
+  ON CONFLICT DO NOTHING;
+  INSERT INTO public.drivers (name, phone, notes, blacklist_reason, status)
+  VALUES ('Motorista Teste', '1198765-4321', 'ligar 11 98765-4321 antes de sair', 'telefone 98765-4321', 'active')
+  RETURNING id INTO v_motorista;
+  INSERT INTO public.lalamove_orders (lalamove_id, pickup_address, delivery_address, customer_name, customer_phone,
+    internal_notes, metadata, status, vehicle_type, scheduled_at, total_cost, currency, is_urgent)
+  VALUES ('TESTE-TELEFONE-0125000', 'Rua A', 'Rua B', 'Cliente Teste', '1198765-4321',
+    'cliente 11 98765-4321', '{"recado":"ligar 98765-4321","whatsapp":"11 98765-4321","obs":"sem telefone"}'::jsonb,
+    'pending', 'motorcycle', now(), 10, 'BRL', false)
+  RETURNING id INTO v_pedido;
+
+  -- Admin e gerente continuam vendo o texto como foi digitado (a tela de edicao do motorista depende disso).
+  FOREACH v_uuid IN ARRAY ARRAY[v_admin, v_gerente] LOOP
+    PERFORM set_config('request.jwt.claim.sub', v_uuid::text, false);
+    SET LOCAL ROLE authenticated;
+    SELECT d.notes, d.blacklist_reason, d.phone INTO r FROM public.drivers_safe_view d WHERE d.id = v_motorista;
+    IF r.notes IS DISTINCT FROM 'ligar 11 98765-4321 antes de sair' OR r.blacklist_reason IS DISTINCT FROM 'telefone 98765-4321'
+       OR r.phone IS DISTINCT FROM '1198765-4321' THEN
+      RAISE EXCEPTION 'admin/gerente (%) deveria ver o texto cru do motorista: %, %, %', v_uuid, r.notes, r.blacklist_reason, r.phone;
+    END IF;
+    SELECT o.internal_notes, o.metadata, o.customer_phone INTO r FROM public.orders_operator_view o WHERE o.id = v_pedido;
+    IF r.internal_notes IS DISTINCT FROM 'cliente 11 98765-4321' OR r.customer_phone IS DISTINCT FROM '1198765-4321'
+       OR r.metadata->>'recado' IS DISTINCT FROM 'ligar 98765-4321' THEN
+      RAISE EXCEPTION 'admin/gerente (%) deveria ver o texto cru do pedido: %, %, %', v_uuid, r.internal_notes, r.customer_phone, r.metadata;
+    END IF;
+    RESET ROLE;
+  END LOOP;
+
+  -- Operador e leitor: o telefone some de todo campo de texto que a visao entrega.
+  FOREACH v_uuid IN ARRAY ARRAY[v_operador, v_leitor] LOOP
+    PERFORM set_config('request.jwt.claim.sub', v_uuid::text, false);
+    SET LOCAL ROLE authenticated;
+    SELECT d.notes, d.blacklist_reason, d.phone INTO r FROM public.drivers_safe_view d WHERE d.id = v_motorista;
+    IF r.notes IS NULL OR r.notes !~ '\*\*\*RESTRITO\*\*\*' OR r.notes ~ '[0-9]{4,}' THEN
+      RAISE EXCEPTION 'operador/leitor (%) le o telefone nas observacoes do motorista: %', v_uuid, r.notes;
+    END IF;
+    IF r.blacklist_reason IS NULL OR r.blacklist_reason !~ '\*\*\*RESTRITO\*\*\*' OR r.blacklist_reason ~ '[0-9]{4,}' THEN
+      RAISE EXCEPTION 'operador/leitor (%) le o telefone no motivo de bloqueio: %', v_uuid, r.blacklist_reason;
+    END IF;
+    IF r.phone IS DISTINCT FROM '***RESTRITO***' THEN
+      RAISE EXCEPTION 'operador/leitor (%) le o telefone do motorista: %', v_uuid, r.phone;
+    END IF;
+    SELECT o.internal_notes, o.metadata, o.customer_phone INTO r FROM public.orders_operator_view o WHERE o.id = v_pedido;
+    IF r.internal_notes IS NULL OR r.internal_notes !~ '\*\*\*RESTRITO\*\*\*' OR r.internal_notes ~ '[0-9]{4,}' THEN
+      RAISE EXCEPTION 'operador/leitor (%) le o telefone na observacao interna: %', v_uuid, r.internal_notes;
+    END IF;
+    IF r.customer_phone IS DISTINCT FROM '***RESTRITO***' THEN
+      RAISE EXCEPTION 'operador/leitor (%) le o telefone do cliente: %', v_uuid, r.customer_phone;
+    END IF;
+    IF r.metadata->>'recado' IS DISTINCT FROM '***RESTRITO***' OR r.metadata->>'whatsapp' IS DISTINCT FROM '***RESTRITO***' THEN
+      RAISE EXCEPTION 'operador/leitor (%) le o telefone no metadata: %', v_uuid, r.metadata;
+    END IF;
+    IF r.metadata->>'obs' IS DISTINCT FROM 'sem telefone' THEN
+      RAISE EXCEPTION 'operador/leitor (%) perdeu o metadata sem telefone: %', v_uuid, r.metadata;
+    END IF;
+    RESET ROLE;
+  END LOOP;
+
+  -- Sem papel: nenhuma linha, nem a sem telefone.
+  PERFORM set_config('request.jwt.claim.sub', v_sem_papel::text, false);
+  SET LOCAL ROLE authenticated;
+  SELECT count(*) INTO v_linhas FROM public.drivers_safe_view d WHERE d.id = v_motorista;
+  IF v_linhas <> 0 THEN RAISE EXCEPTION 'sem papel le % motorista(s)', v_linhas; END IF;
+  SELECT count(*) INTO v_linhas FROM public.orders_operator_view o WHERE o.id = v_pedido;
+  IF v_linhas <> 0 THEN RAISE EXCEPTION 'sem papel le % pedido(s)', v_linhas; END IF;
+  RESET ROLE;
+
+  DELETE FROM public.lalamove_orders WHERE id = v_pedido;
+  DELETE FROM public.drivers WHERE id = v_motorista;
+  RAISE NOTICE 'OK: observacoes e metadata das visoes mascarados para operador e leitor, crus para admin e gerente';
+END
+$$;
+
 -- A volta devolve o que a subida tirou. O `\ir` resolve pelo CWD do psql, e o `docker exec` de dentro do
 -- run_sql nao herda o `cd`: por isso o run.sh passa o caminho absoluto do rollback em `fila_volta`.
 \ir :fila_volta
