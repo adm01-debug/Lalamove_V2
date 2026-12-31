@@ -307,8 +307,10 @@ comment on table public.evento_destinos is
 -- 8. Despachante a cada minuto, no padrao do projeto: `eventos_invoke_despachante`
 --    le o corpo com a chave do Vault (`promo_eventos_cron_secret`, a mesma que a
 --    edge confere em `eventos_cron_valido`) e so chama a edge se houver entrega
---    vencendo. `vault.decrypted_secrets` e o descritor de segredo e nao pode ser
---    lido com search_path vazio, por isso o corpo vai no cabecalho (sem SET).
+--    vencendo. `vault.decrypted_secrets` e o descritor de segredo; a funcao tem
+--    poder de dono, entao traz `set search_path = ''` e cada nome vai
+--    qualificado (public., vault., net., pg_catalog.): sem isso um objeto no
+--    caminho de busca do chamador poderia trocar a funcao chamada.
 --    Sem o segredo no Vault a funcao nao chama nada e avisa — nunca entrega com
 --    autenticacao duvidosa.
 -- -----------------------------------------------------------------------------
@@ -316,6 +318,7 @@ create or replace function public.eventos_invoke_despachante()
 returns bigint
 language plpgsql
 security definer
+set search_path = ''
 as $fn$
 declare
   v_secret text;
@@ -327,15 +330,15 @@ begin
 
   select s.decrypted_secret into v_secret
     from vault.decrypted_secrets s where s.name = 'promo_eventos_cron_secret' limit 1;
-  if v_secret is null or length(v_secret) < 32 then
+  if v_secret is null or pg_catalog.length(v_secret) < 32 then
     raise warning 'eventos_invoke_despachante: vault.promo_eventos_cron_secret ausente ou curto; nada enviado';
     return null;
   end if;
 
   if not exists (
     select 1 from public.outbox_entregas e
-     where (e.status in ('pendente', 'erro') and e.proxima_tentativa_em <= now())
-        or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')
+     where (e.status in ('pendente', 'erro') and e.proxima_tentativa_em <= pg_catalog.now())
+        or (e.status = 'enviando' and e.reservado_em < pg_catalog.now() - interval '5 minutes')
   ) then
     return null;
   end if;
@@ -349,13 +352,13 @@ begin
 
   return net.http_post(
     url := 'https://iecgydonctmabiijadsf.supabase.co/functions/v1/eventos-despachante',
-    headers := jsonb_build_object(
+    headers := pg_catalog.jsonb_build_object(
       'Content-Type', 'application/json',
       'x-cron-secret', v_secret,
       'apikey', v_key,
       'Authorization', 'Bearer ' || v_key
     ),
-    body := '{}'::jsonb,
+    body := '{}'::pg_catalog.jsonb,
     timeout_milliseconds := 25000
   );
 end;
