@@ -208,11 +208,11 @@ revoke all on function public.promo_corrida_do_loggi_motorista(uuid) from public
 grant execute on function public.promo_corrida_do_loggi_motorista(uuid) to service_role;
 
 -- -----------------------------------------------------------------------------
--- 5. Tratador da inbox. O kit chama `eventos_tratador_do_sistema(uuid)` quando
---    existe; sem ele o evento fica em `sem_tratador` para sempre, porque o
---    kit de tarefas nao esta instalado neste projeto. Tipo que nao e deste
---    sistema responde `{"sem_tratador": true}` — o kit mantem o evento na fila
---    de sem tratador, que e o comportamento correto para evento de outro sistema.
+-- 5. Tratador da inbox. O `eventos_tratador_do_sistema(uuid)` ja existe e e da
+--    20270110025000 (`eventos_tratador_dos_alertas`): ela trata os alertas e
+--    devolve `{"sem_tratador": true}` para o resto. Esta migration acrescenta
+--    `corrida.solicitada` a ela e mantem o nome que o kit procura. Criar outro
+--    corpo com o mesmo nome apagaria o tratador dos alertas.
 -- -----------------------------------------------------------------------------
 create or replace function public.eventos_tratador_do_sistema(p_evento_id uuid)
 returns jsonb
@@ -223,6 +223,7 @@ as $fn$
 declare
   i      public.evento_inbox%rowtype;
   v_erro text;
+  v_ret  jsonb;
 begin
   select * into i from public.evento_inbox where evento_id = p_evento_id;
   if not found then
@@ -242,7 +243,16 @@ begin
     end;
   end if;
 
-  return jsonb_build_object('sem_tratador', true);
+  -- Resto dos tipos: quem responde e o tratador dos alertas (20270110025000).
+  -- Sem ele, o evento fica como sem tratador, que e o certo para tipo de outro sistema.
+  if to_regprocedure('public.eventos_tratador_dos_alertas(uuid)') is null then
+    return jsonb_build_object('sem_tratador', true);
+  end if;
+  v_ret := public.eventos_tratador_dos_alertas(p_evento_id);
+  if v_ret is not null and jsonb_typeof(v_ret) = 'object' and coalesce(v_ret ->> 'sem_tratador', '') = 'true' then
+    return jsonb_build_object('sem_tratador', true);
+  end if;
+  return jsonb_build_object('resultado', v_ret, 'tratado_por', 'alertas');
 end;
 $fn$;
 
