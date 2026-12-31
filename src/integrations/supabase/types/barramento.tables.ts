@@ -39,6 +39,7 @@ export type barramento_t = {
           dados: Json
           evento_id: string
           ids: Json
+          motivo: string | null
           ocorrido_em: string | null
           origem: string | null
           processado_em: string | null
@@ -49,6 +50,7 @@ export type barramento_t = {
           dados?: Json
           evento_id: string
           ids?: Json
+          motivo?: string | null
           ocorrido_em?: string | null
           origem?: string | null
           processado_em?: string | null
@@ -59,6 +61,7 @@ export type barramento_t = {
           dados?: Json
           evento_id?: string
           ids?: Json
+          motivo?: string | null
           ocorrido_em?: string | null
           origem?: string | null
           processado_em?: string | null

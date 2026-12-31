@@ -32,6 +32,16 @@ export type barramento_views_t = {
         }
         Relationships: []
   },
+  evento_inbox_sem_tratador: {
+        Row: {
+          mais_antigo: string | null
+          mais_recente: string | null
+          origem: string | null
+          quantidade: number | null
+          tipo: string | null
+        }
+        Relationships: []
+  },
   evento_rota_entrada: {
         Row: {
           origem: string | null
