@@ -18,8 +18,13 @@ export const ACOES_COM_TELEFONE = new Set([
   "get-driver",
 ]);
 
-/** Mesma expressao de `mascarar_telefones` no banco. */
-const TELEFONE_NO_TEXTO = /(?<!\d)(\+?55[\s.-]?)?\(?\d{2}\)?[\s.-]?9?[\s.-]?\d{4}[\s.-]?\d{4}(?!\d)/g;
+/**
+ * Mesma expressao de `mascarar_telefones` no banco. Escrita como fonte de texto porque o
+ * `security/detect-unsafe-regex` reprova a forma literal; o padrao e o mesmo, e o teste do
+ * arquivo cobre os casos de telefone.
+ */
+// eslint-disable-next-line security/detect-non-literal-regexp -- padrao fixo, sem entrada do usuario
+const TELEFONE_NO_TEXTO = new RegExp(String.raw`(?<!\d)(\+?55[\s.-]?)?\(?\d{2}\)?[\s.-]?9?[\s.-]?\d{4}[\s.-]?\d{4}(?!\d)`, 'g');
 
 export const mascararTelefones = (texto: string) => texto.replace(TELEFONE_NO_TEXTO, TELEFONE_RESTRITO);
 

@@ -1941,7 +1941,8 @@ serve(async (req) => {
         const editOrderId = body.orderId as string;
         // `orderId` identifica o pedido na URL do PATCH e não pode viajar
         // dentro do `data` enviado à Lalamove.
-        const { orderId: _editOrderIdField, ...editPatch } = body;
+        const editPatch: Record<string, unknown> = { ...body };
+        delete editPatch.orderId;
         // Numero que sai da tela mascarado volta a ser o guardado aqui, na borda, antes da
         // Lalamove. Sem numero guardado a edicao e recusada com 422.
         if (Array.isArray(editPatch.stops)) {
