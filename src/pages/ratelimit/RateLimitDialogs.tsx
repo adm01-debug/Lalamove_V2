@@ -19,11 +19,12 @@ interface BlockDialogProps {
   onOpenChange: (open: boolean) => void;
   blockData: { ip: string; reason: string; duration: string; isPermanent: boolean };
   setBlockData: (data: { ip: string; reason: string; duration: string; isPermanent: boolean }) => void;
+  errors?: Record<string, string>;
   onSubmit: () => void;
   isBlocking: boolean;
 }
 
-export function BlockIPDialog({ open, onOpenChange, blockData, setBlockData, onSubmit, isBlocking }: BlockDialogProps) {
+export function BlockIPDialog({ open, onOpenChange, blockData, setBlockData, onSubmit, isBlocking, errors }: BlockDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
@@ -45,7 +46,12 @@ export function BlockIPDialog({ open, onOpenChange, blockData, setBlockData, onS
               placeholder="192.168.1.1"
               value={blockData.ip}
               onChange={(e) => setBlockData({ ...blockData, ip: e.target.value })}
+              aria-invalid={!!errors?.ip}
+              aria-describedby={errors?.ip ? 'ip-error' : undefined}
             />
+            {errors?.ip && (
+              <p id="ip-error" className="text-xs text-destructive">{errors.ip}</p>
+            )}
           </div>
 
           <div className="space-y-2">
@@ -111,11 +117,12 @@ interface WhitelistDialogProps {
   onOpenChange: (open: boolean) => void;
   whitelistData: { ip: string; description: string; cidrRange: string };
   setWhitelistData: (data: { ip: string; description: string; cidrRange: string }) => void;
+  errors?: Record<string, string>;
   onSubmit: () => void;
   isAdding: boolean;
 }
 
-export function WhitelistDialog({ open, onOpenChange, whitelistData, setWhitelistData, onSubmit, isAdding }: WhitelistDialogProps) {
+export function WhitelistDialog({ open, onOpenChange, whitelistData, setWhitelistData, onSubmit, isAdding, errors }: WhitelistDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
@@ -137,7 +144,12 @@ export function WhitelistDialog({ open, onOpenChange, whitelistData, setWhitelis
               placeholder="192.168.1.1"
               value={whitelistData.ip}
               onChange={(e) => setWhitelistData({ ...whitelistData, ip: e.target.value })}
+              aria-invalid={!!errors?.ip}
+              aria-describedby={errors?.ip ? 'wl-ip-error' : undefined}
             />
+            {errors?.ip && (
+              <p id="wl-ip-error" className="text-xs text-destructive">{errors.ip}</p>
+            )}
           </div>
 
           <div className="space-y-2">
