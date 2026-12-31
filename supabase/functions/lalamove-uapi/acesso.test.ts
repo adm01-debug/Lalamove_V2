@@ -58,14 +58,15 @@ globalThis.fetch = (async (entrada: RequestInfo | URL, init?: RequestInit) => {
 /** `serve` do std abre uma porta: aqui, uma livre qualquer. `Deno.serve` so entrega a funcao. */
 let porta = 0;
 const escutar = Deno.listen;
-// deno-lint-ignore no-explicit-any
+// O `any` e o unico jeito de trocar a funcao do runtime: o tipo real de `Deno.listen` nao aceita substituicao.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 (Deno as any).listen = (o: any) => {
   const l = escutar({ ...o, hostname: "127.0.0.1", port: 0 });
   porta = (l.addr as Deno.NetAddr).port;
   return l;
 };
 let gateway: (req: Request) => Promise<Response> = () => Promise.reject(new Error("gateway nao subiu"));
-// deno-lint-ignore no-explicit-any
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 (Deno as any).serve = (f: any) => {
   gateway = f;
   return { finished: Promise.resolve(), shutdown: () => Promise.resolve() };
@@ -157,7 +158,8 @@ Deno.test({ name: "acao desconhecida e recusada, inclusive nome herdado de objet
 } });
 
 Deno.test("toda acao do contrato esta na tabela de papeis", () => {
-  // deno-lint-ignore no-explicit-any
+  // O contrato do zod nao expoe o formato das opcoes no tipo: le a forma real e desmonta.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const opcoesDoContrato = ((getSchema("lalamove-uapi", "v1") as any).options ?? []) as any[];
   const acoes = opcoesDoContrato.map((o) => o.shape?.action?.value ?? o._def?.shape?.()?.action?._def?.value).filter(Boolean);
   assert(acoes.length > 10, `li ${acoes.length} acoes`);
