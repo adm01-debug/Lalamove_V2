@@ -193,6 +193,17 @@ BEGIN
       RAISE EXCEPTION '%: WHERE por papel se perdeu', v_def;
     END IF;
   END LOOP;
+  -- Recado 10516: a producao tem 37 colunas nesta visao; a recriacao trouxe 35.
+  -- As duas que faltavam (driver_phone, pickup_contact_phone) voltam no fim, na
+  -- mesma ordem da producao, mascaradas por papel. CREATE OR REPLACE VIEW nao
+  -- aceita tirar coluna, entao aqui a conferencia tb compara nomes e ordem.
+  IF (SELECT string_agg(attname, ',' ORDER BY attnum)
+        FROM pg_attribute
+       WHERE attrelid = 'public.orders_operator_view'::regclass AND attnum > 0 AND NOT attisdropped)
+     IS DISTINCT FROM
+     'id,lalamove_id,status,pickup_address,delivery_address,customer_phone,customer_name,vehicle_type,total_cost,currency,scheduled_at,estimated_delivery,actual_delivery,driver_id,is_urgent,outcome,delay_minutes,duration_minutes,distance_meters,tags,department,cost_center,internal_status,internal_order_id,share_link,internal_notes,custom_rating,quotation_id,pickup_latitude,pickup_longitude,delivery_latitude,delivery_longitude,metadata,created_at,updated_at,driver_phone,pickup_contact_phone' THEN
+    RAISE EXCEPTION 'orders_operator_view: colunas fora da ordem da producao (37)';
+  END IF;
   RAISE NOTICE 'OK: observacoes e metadata das visoes de motorista e pedido mascaradas abaixo de administrador/gerente';
 END
 $$;

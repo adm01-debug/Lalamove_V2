@@ -9,7 +9,9 @@ export function useOrderStopProofs(orderId: string | undefined, open: boolean) {
       if (!orderId) return [];
       const { data, error } = await supabase
         .from('lalamove_stop_proofs')
-        .select('*')
+        .select(
+          'id, stop_id, pod_status, pod_image_url, pod_delivered_at, pop_status, pop_image_url, pop_picked_up_at, delivery_code, delivery_code_status',
+        )
         .eq('order_id', orderId);
       if (error) throw error;
       return (data ?? []) as StopProof[];

@@ -40,7 +40,7 @@ defaults:
 jobs:
   gerar:
     name: Refazer inventario/estado
-    runs-on: [self-hosted, Linux, X64, executor-local]
+    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && 'executor-local' || 'ubuntu-24.04' }}
     timeout-minutes: 15
     permissions:  # zizmor: ignore[excessive-permissions]
       contents: write       # branch do PR

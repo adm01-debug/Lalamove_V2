@@ -46,7 +46,7 @@ defaults:
 jobs:
   backup:
     name: pg_dump + verificacao
-    runs-on: [self-hosted, Linux, X64, executor-local]
+    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && 'executor-local' || 'ubuntu-24.04' }}
     timeout-minutes: 20
     steps:
       - name: Checkout
