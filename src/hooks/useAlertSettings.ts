@@ -149,7 +149,9 @@ recipients,slack_channels,sms_numbers,updated_at,whatsapp_numbers`)
               config: config.config,
               updated_at: new Date().toISOString(),
             })
-            .eq('id', existing.id);
+            // `.select('id')`: sem a leitura da tabela, o PostgREST so aceita
+            // retorno de coluna liberada; o erro nao pode passar em silencio.
+            .select('id');
           if (error) throw error;
         } else {
           const { error } = await supabase
