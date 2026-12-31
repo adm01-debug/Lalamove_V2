@@ -329,6 +329,7 @@
   "20270110010000",
   "20270110010000_visoes_respeitam_quem_consulta.sql",
   "20270110011000_visoes_alcancam_as_tabelas_base.sql",
+  "20270110017000_visoes_e_telefone_por_papel.sql",
   "20270110019000",
   "20270110019000_paradas_de_emergencia_das_integracoes.sql"
 ]
