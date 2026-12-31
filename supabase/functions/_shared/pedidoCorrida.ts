@@ -22,15 +22,15 @@ export interface PedidoCorrida {
 type Cliente = { from: (tabela: string) => any; rpc: (nome: string, args: Record<string, unknown>) => PromiseLike<{ data: unknown; error: { code?: string; message: string } | null }> };
 
 /**
- * Nome e placa vem da RPC `promo_corrida_do_loggi_motorista` (SECURITY DEFINER):
- * `drivers` nao da telefone a ninguem pelo grant, e o que a portaria precisa
- * aqui e so o primeiro nome e a placa, nunca o telefone.
+ * Nome e placa vem da RPC `promo_corrida_do_loggi_motorista` (SECURITY
+ * DEFINER): o operador nao le `drivers` pelo grant, e o que a portaria
+ * precisa aqui e so o primeiro nome e a placa, nunca o telefone.
  */
 async function lerOrigemEMotorista(supabase: Cliente, corridaId: string) {
   const vazio = { pedido_origem_id: null, motorista_primeiro_nome: null, veiculo_placa: null };
   const { data, error } = await supabase.rpc('promo_corrida_do_loggi_motorista', { p_lalamove_order_id: corridaId });
   if (error || !data || typeof data !== 'object') return vazio;
-  const d = data numbersaplenty as Record<string, unknown>;
+  const d = data as Record<string, unknown>;
   return {
     pedido_origem_id: typeof d.loggi_corrida_id === 'string' ? d.loggi_corrida_id : null,
     motorista_primeiro_nome: typeof d.motorista_primeiro_nome === 'string' ? d.motorista_primeiro_nome : null,

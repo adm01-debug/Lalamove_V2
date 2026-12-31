@@ -208,11 +208,11 @@ revoke all on function public.promo_corrida_do_loggi_motorista(uuid) from public
 grant execute on function public.promo_corrida_do_loggi_motorista(uuid) to service_role;
 
 -- -----------------------------------------------------------------------------
--- 5. Tratador da inbox. O kit chama `eventos_tratador_do_sistema(uuid)` quando
---    existe; sem ele o evento fica em `sem_tratador` para sempre, porque o
---    kit de tarefas nao esta instalado neste projeto. Tipo que nao e deste
---    sistema responde `{"sem_tratador": true}` — o kit mantem o evento na fila
---    de sem tratador, que e o comportamento correto para evento de outro sistema.
+-- 5. Tratador da inbox. O `eventos_tratador_do_sistema(uuid)` ja existe e e da
+--    20270110025000 (`eventos_tratador_dos_alertas`): ela trata os alertas e
+--    devolve `{"sem_tratador": true}` para o resto. Esta migration acrescenta
+--    `corrida.solicitada` a ela e mantem o nome que o kit procura. Criar outro
+--    corpo com o mesmo nome apagaria o tratador dos alertas.
 -- -----------------------------------------------------------------------------
 create or replace function public.eventos_tratador_do_sistema(p_evento_id uuid)
 returns jsonb
@@ -223,6 +223,7 @@ as $fn$
 declare
   i      public.evento_inbox%rowtype;
   v_erro text;
+  v_ret  jsonb;
 begin
   select * into i from public.evento_inbox where evento_id = p_evento_id;
   if not found then
@@ -242,7 +243,16 @@ begin
     end;
   end if;
 
-  return jsonb_build_object('sem_tratador', true);
+  -- Resto dos tipos: quem responde e o tratador dos alertas (20270110025000).
+  -- Sem ele, o evento fica como sem tratador, que e o certo para tipo de outro sistema.
+  if to_regprocedure('public.eventos_tratador_dos_alertas(uuid)') is null then
+    return jsonb_build_object('sem_tratador', true);
+  end if;
+  v_ret := public.eventos_tratador_dos_alertas(p_evento_id);
+  if v_ret is not null and jsonb_typeof(v_ret) = 'object' and coalesce(v_ret ->> 'sem_tratador', '') = 'true' then
+    return jsonb_build_object('sem_tratador', true);
+  end if;
+  return jsonb_build_object('resultado', v_ret, 'tratado_por', 'alertas');
 end;
 $fn$;
 
@@ -252,8 +262,10 @@ grant execute on function public.eventos_tratador_do_sistema(uuid) to service_ro
 -- -----------------------------------------------------------------------------
 -- 6. O que chegou e nao casou: o operador ve aqui em vez de o aviso sumir.
 -- -----------------------------------------------------------------------------
+-- security_invoker=false: a tabela nao da SELECT a authenticated, entao a visao
+-- le como a dona e filtra por papel no WHERE (regra do conferente, mural 6151).
 create or replace view public.promo_corridas_a_vincular
-with (security_invoker = true) as
+with (security_invoker = false) as
 select c.loggi_corrida_id,
        c.tipo,
        c.valor_maximo,
@@ -265,10 +277,16 @@ select c.loggi_corrida_id,
          else 'vinculada'
        end as situacao
   from public.promo_corrida_do_loggi c
- where c.lalamove_order_id is null;
+ where c.lalamove_order_id is null
+   and (public.has_role(auth.uid(), 'admin')
+     or public.has_role(auth.uid(), 'manager')
+     or public.has_role(auth.uid(), 'operator'));
 
 revoke all on public.promo_corridas_a_vincular from public, anon, authenticated;
-grant select on public.promo_corridas_a_vincular to service_role;
+grant select on public.promo_corridas_a_vincular to authenticated, service_role;
+
+comment on view public.promo_corridas_a_vincular is
+  'E284: corrida do Loggi que chegou e nao casou com pedido Lalamove. security_invoker=false + WHERE por papel; a tabela base nao tem SELECT para authenticated.';
 
 -- -----------------------------------------------------------------------------
 -- 7. Destinos do Lalamove no barramento (donos dos tipos: ver contratos.gerado.ts).
@@ -289,8 +307,10 @@ comment on table public.evento_destinos is
 -- 8. Despachante a cada minuto, no padrao do projeto: `eventos_invoke_despachante`
 --    le o corpo com a chave do Vault (`promo_eventos_cron_secret`, a mesma que a
 --    edge confere em `eventos_cron_valido`) e so chama a edge se houver entrega
---    vencendo. `vault.decrypted_secrets` e o descritor de segredo e nao pode ser
---    lido com search_path vazio, por isso o corpo vai no cabecalho (sem SET).
+--    vencendo. `vault.decrypted_secrets` e o descritor de segredo; a funcao tem
+--    poder de dono, entao traz `set search_path = ''` e cada nome vai
+--    qualificado (public., vault., net., pg_catalog.): sem isso um objeto no
+--    caminho de busca do chamador poderia trocar a funcao chamada.
 --    Sem o segredo no Vault a funcao nao chama nada e avisa — nunca entrega com
 --    autenticacao duvidosa.
 -- -----------------------------------------------------------------------------
@@ -298,6 +318,7 @@ create or replace function public.eventos_invoke_despachante()
 returns bigint
 language plpgsql
 security definer
+set search_path = ''
 as $fn$
 declare
   v_secret text;
@@ -309,15 +330,15 @@ begin
 
   select s.decrypted_secret into v_secret
     from vault.decrypted_secrets s where s.name = 'promo_eventos_cron_secret' limit 1;
-  if v_secret is null or length(v_secret) < 32 then
+  if v_secret is null or pg_catalog.length(v_secret) < 32 then
     raise warning 'eventos_invoke_despachante: vault.promo_eventos_cron_secret ausente ou curto; nada enviado';
     return null;
   end if;
 
   if not exists (
     select 1 from public.outbox_entregas e
-     where (e.status in ('pendente', 'erro') and e.proxima_tentativa_em <= now())
-        or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')
+     where (e.status in ('pendente', 'erro') and e.proxima_tentativa_em <= pg_catalog.now())
+        or (e.status = 'enviando' and e.reservado_em < pg_catalog.now() - interval '5 minutes')
   ) then
     return null;
   end if;
@@ -331,13 +352,13 @@ begin
 
   return net.http_post(
     url := 'https://iecgydonctmabiijadsf.supabase.co/functions/v1/eventos-despachante',
-    headers := jsonb_build_object(
+    headers := pg_catalog.jsonb_build_object(
       'Content-Type', 'application/json',
       'x-cron-secret', v_secret,
       'apikey', v_key,
       'Authorization', 'Bearer ' || v_key
     ),
-    body := '{}'::jsonb,
+    body := '{}'::pg_catalog.jsonb,
     timeout_milliseconds := 25000
   );
 end;
@@ -374,6 +395,21 @@ begin
      or (to_regclass('cron.job') is not null
          and not exists (select 1 from cron.job where jobname = 'promo-eventos-despachante-1min')) then
     raise exception 'E284: peca faltando depois da migration 20270110019000';
+  end if;
+  -- A visao le a tabela como dona: tem de ser security_invoker=false e a tabela
+  -- base nao pode ter volta de SELECT para authenticated (mural 6143/6151).
+  if (select coalesce(array_to_string(c.reloptions, ','), '')
+        from pg_class c join pg_namespace n on n.oid = c.relnamespace
+       where n.nspname = 'public' and c.relname = 'promo_corridas_a_vincular')
+     not like '%security_invoker=false%' then
+    raise exception 'E284: promo_corridas_a_vincular tem de ser security_invoker=false';
+  end if;
+  if has_table_privilege('authenticated', 'public.promo_corrida_do_loggi', 'SELECT') then
+    revoke select on public.promo_corrida_do_loggi from authenticated;
+    raise warning 'E284: SELECT de authenticated em promo_corrida_do_loggi revogado';
+  end if;
+  if not has_table_privilege('authenticated', 'public.promo_corridas_a_vincular', 'SELECT') then
+    raise exception 'E284: authenticated precisa ler a visao promo_corridas_a_vincular';
   end if;
   raise notice 'E284: recebimento da corrida do Loggi e despachante de minuto em minuto prontos';
 end
