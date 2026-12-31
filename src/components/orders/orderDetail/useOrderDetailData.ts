@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Order } from '@/types';
-import type { Stop, TrackingMapData } from './tipos';
+import type { Stop, StopProof, TrackingMapData } from './tipos';
 
 export function useOrderDetailData(
   order: Order | null,
@@ -11,6 +11,7 @@ export function useOrderDetailData(
   stopsError: boolean;
   refetchStops: () => unknown;
   stopsFetching: boolean;
+  proofsData: StopProof[] | undefined;
   trackingMapData: TrackingMapData | null | undefined;
 } {
   const {
@@ -18,19 +19,34 @@ export function useOrderDetailData(
     isError: stopsError,
     refetch: refetchStops,
     isFetching: stopsFetching,
-  // Fetch POD/POP stops data + proofs granulares (delivery code)
+  // Fetch POD/POP stops data (delivery code). A parada vem pela visao (sem `contact_phone`); o comprovante vem
+  // em consulta propria porque a visao nao tem chave para o embed `lalamove_stop_proofs`.
   } = useQuery({
     queryKey: ['order-stops', order?.id],
     queryFn: async (): Promise<Stop[]> => {
       if (!order?.id) return [];
       const { data, error } = await supabase
-        .from('lalamove_stops')
-        .select('*, lalamove_stop_proofs(*)')
+        .from('lalamove_stops_operator_view')
+        .select('*')
         .eq('order_id', order.id)
         .order('stop_index');
       // Sem o throw, isError nunca fica true e a falha aparece como "pedido sem paradas"
       if (error) throw error;
       return (data ?? []) as Stop[];
+    },
+    enabled: !!order?.id && open,
+  });
+
+  const { data: proofsData } = useQuery({
+    queryKey: ['order-stop-proofs', order?.id],
+    queryFn: async (): Promise<StopProof[]> => {
+      if (!order?.id) return [];
+      const { data, error } = await supabase
+        .from('lalamove_stop_proofs')
+        .select('*')
+        .eq('order_id', order.id);
+      if (error) throw error;
+      return (data ?? []) as StopProof[];
     },
     enabled: !!order?.id && open,
   });
@@ -80,5 +96,5 @@ export function useOrderDetailData(
     enabled: !!order?.id && open,
   });
 
-  return { stopsData, stopsError, refetchStops, stopsFetching, trackingMapData };
+  return { stopsData, stopsError, refetchStops, stopsFetching, proofsData, trackingMapData };
 }

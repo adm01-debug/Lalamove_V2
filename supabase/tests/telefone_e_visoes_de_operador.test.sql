@@ -9,6 +9,9 @@ BEGIN
   IF has_table_privilege('authenticated', 'public.lalamove_stops', 'SELECT') THEN
     falhas := falhas || ' lalamove_stops com SELECT de tabela;';
   END IF;
+  IF has_column_privilege('authenticated', 'public.lalamove_stops_operator_view', 'contact_phone', 'SELECT') IS FALSE THEN
+    falhas := falhas || ' lalamove_stops_operator_view sem contact_phone;';
+  END IF;
   IF has_column_privilege('authenticated', 'public.lalamove_stops', 'contact_phone', 'SELECT') THEN
     falhas := falhas || ' contact_phone legivel na tabela;';
   END IF;
