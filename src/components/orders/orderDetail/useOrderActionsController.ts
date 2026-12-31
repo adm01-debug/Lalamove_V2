@@ -192,13 +192,13 @@ export function useOrderActionsController(order: Order, onOpenChange: (open: boo
     queryKey: ['order-stops', order.id],
     queryFn: async (): Promise<EditableStop[]> => {
       const { data, error } = await supabase
-        .from('lalamove_stops_operator_view')
+        .from('lalamove_stops')
         .select('stop_index,stop_id,address,contact_name,contact_phone,remarks')
         .eq('order_id', order.id)
         .order('stop_index');
       if (error) throw error;
       return (data ?? []).map((s) => ({
-        stopIndex: s.stop_index ?? 0,
+        stopIndex: s.stop_index,
         stopId: s.stop_id,
         address: s.address ?? '',
         contactName: s.contact_name ?? '',

@@ -149,7 +149,7 @@ export function useVariaveisDoPedido(orderId: string | null) {
       if (error) throw error;
       if (erroTelefones) throw erroTelefones;
       const { data: stops } = await supabase
-        .from('lalamove_stops_operator_view')
+        .from('lalamove_stops')
         .select('address, contact_name, contact_phone, completed_at, stop_index')
         .eq('order_id', orderId)
         .order('stop_index', { ascending: true });

@@ -116,7 +116,7 @@ export function useOrderMessages(orderId: string | undefined, options?: { enable
     refetchInterval: 30000,
     queryFn: async (): Promise<OrderMessage[]> => {
       const { data, error } = await supabase
-        .from('notification_messages_operator_view')
+        .from('notification_messages')
         .select(
           'id, event, direction, channel, status, role, template_key, body_preview, recipient_phone, error_code, sent_at, delivered_at, read_at, failed_at, cost_cents, metadata, occurred_at, created_at',
         )
