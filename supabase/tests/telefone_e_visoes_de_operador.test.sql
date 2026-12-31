@@ -89,7 +89,7 @@ BEGIN
   -- Como logado sem papel (o caso que o conferente reprovou): nao edita nem exclui.
   PERFORM set_config('request.jwt.claim.sub', v_antes::text, false);
   INSERT INTO public.alert_configurations (created_by, alert_type, channel, name)
-  VALUES (v_antes, 'NO_DRIVER', 'email', 'para_tentar');
+  VALUES (v_antes, 'NO_DRIVER', 'sistemas', 'para_tentar');
   SET LOCAL ROLE authenticated;
   UPDATE public.alert_configurations SET name = 'x' WHERE alert_type = 'NO_DRIVER'
   RETURNING id INTO v_id;
@@ -111,20 +111,22 @@ BEGIN
   INSERT INTO public.alert_configurations (created_by, alert_type, channel, name, config)
   VALUES (v_admin, 'NO_DRIVER', 'email', 'criada', '{"x":1}'::jsonb)
   RETURNING id INTO v_id;
-  UPDATE public.alert_configurations SET name = 'editada' WHERE alert_type = 'NO_DRIVER'
+  UPDATE public.alert_configurations SET name = 'editada' WHERE name = 'criada'
   RETURNING id INTO v_id;
   RESET ROLE;
 
   -- Le a config pela visao (a tabela fechou `config`) e confirma a edicao.
   SET LOCAL ROLE authenticated;
-  SELECT count(*) INTO v_linhas FROM public.alert_configurations_operator_view WHERE alert_type = 'NO_DRIVER';
+  SELECT count(*) INTO v_linhas FROM public.alert_configurations_operator_view WHERE name IN ('criada', 'editada');
   RESET ROLE;
   IF v_linhas <> 1 THEN
     RAISE EXCEPTION 'a visao de configuracao nao viu a linha criada';
   END IF;
 
   SET LOCAL ROLE authenticated;
-  DELETE FROM public.alert_configurations WHERE alert_type = 'NO_DRIVER'
+  -- O nome muda na edicao: apagar pelo nome criado provaria so que nada foi editado.
+  DELETE FROM public.alert_configurations
+   WHERE alert_type = 'NO_DRIVER' AND name = 'editada'
   RETURNING id INTO v_id;
   GET DIAGNOSTICS v_linhas = ROW_COUNT;
   RESET ROLE;
@@ -134,7 +136,7 @@ BEGIN
 
   -- Operador: a policy de escrita continua barrando; o que muda e a coluna config, que segue fechada.
   INSERT INTO public.alert_configurations (created_by, alert_type, channel, name)
-  VALUES (v_admin, 'NO_DRIVER', 'email', 'para_tentar');
+  VALUES (v_admin, 'NO_DRIVER', 'in_app', 'para_tentar');
   PERFORM set_config('request.jwt.claim.sub', v_operador::text, false);
   SET LOCAL ROLE authenticated;
   UPDATE public.alert_configurations SET name = 'x' WHERE alert_type = 'NO_DRIVER'
