@@ -27,7 +27,6 @@ vi.mock('@/utils/logger', () => ({
 
 import {
   JANELA_EVENTOS_MS,
-  RECARGA_SEM_REALTIME_MS,
   REDE_SEGURANCA_CAIDA_MS,
   REDE_SEGURANCA_MS,
   assinarActiveDeliveries,
@@ -333,13 +332,13 @@ describe('fallback de polling quando o canal cai (etapa 84)', () => {
       expect(removeChannelMock).toHaveBeenCalledTimes(1);
       // O CLOSED do canal que acabou de sair nao pode mudar a cadencia.
       notificarStatus('CLOSED');
-      await vi.advanceTimersByTimeAsync(RECARGA_SEM_REALTIME_MS);
+      await vi.advanceTimersByTimeAsync(10_000);
       expect(fromMock).toHaveBeenCalledTimes(1);
 
       definirRealtimeDoMapa(true);
       expect(canalFalso.subscribe).toHaveBeenCalledTimes(2);
       fromMock.mockClear();
-      await vi.advanceTimersByTimeAsync(RECARGA_SEM_REALTIME_MS);
+      await vi.advanceTimersByTimeAsync(10_000);
       expect(fromMock).not.toHaveBeenCalled();
 
       sair();

@@ -1,7 +1,8 @@
 // "Entregas por Dia" e "Taxa de Conclusão" ficaram zeradas de 05/12 a 31/12/2026: o laco
 // que somava o dia saiu junto com a correcao do tempo medio (#777).
 import { describe, it, expect } from 'vitest';
-import { acumularContagemDiaria, type DailyStats } from './useReportData';
+import { acumularContagemDiaria } from './contagemDiaria';
+import type { DailyStats } from './useReportData';
 
 const dia = (date: string): DailyStats => ({ date, deliveries: 0, completed: 0, cancelled: 0, avgTime: 0 });
 

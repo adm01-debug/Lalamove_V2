@@ -105,7 +105,7 @@ export const REDE_SEGURANCA_MS = 30_000;
 export const REDE_SEGURANCA_CAIDA_MS = 15_000;
 
 /** Recarga quando o Realtime esta desligado pela flag `realtime_map_updates`. */
-export const RECARGA_SEM_REALTIME_MS = 10_000;
+const RECARGA_SEM_REALTIME_MS = 10_000;
 
 let realtimeLigado = true;
 /** Descarta o status tardio de um canal que ja foi fechado. */

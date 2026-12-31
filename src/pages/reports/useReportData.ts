@@ -6,6 +6,7 @@ import { averageDeliveryMinutes, deliveryDurationMinutes, type DeliveryTimes } f
 import { onTimeRate } from '@/lib/onTimeRate';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { acumularContagemDiaria } from './contagemDiaria';
 
 export interface DeliveryStats {
   totalDeliveries: number;
@@ -65,20 +66,6 @@ export function acumularAvgTimeDiario(
   for (const [date, acc] of porDia) {
     const day = dailyMap.get(date);
     if (day) day.avgTime = Math.round(acc.soma / acc.amostras);
-  }
-}
-
-/** Entregas, concluidas e canceladas de cada dia; pedido fora do periodo e ignorado. */
-export function acumularContagemDiaria(
-  orders: Array<{ created_at: string; status: string }>,
-  dailyMap: Map<string, DailyStats>,
-): void {
-  for (const order of orders) {
-    const day = dailyMap.get(format(new Date(order.created_at), 'yyyy-MM-dd'));
-    if (!day) continue;
-    day.deliveries++;
-    if (order.status === 'COMPLETED') day.completed++;
-    if (order.status === 'CANCELLED') day.cancelled++;
   }
 }
 
