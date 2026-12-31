@@ -393,7 +393,7 @@ else
 fi
 {
   cat "$HERE/telefone_e_visoes_de_operador.setup.sql"
-  for m in 20270110024000_alerta_enviado_sem_telefone_cru 20270110023000_telefones_e_visoes_de_operador 20270110021000_telefone_por_papel_demais_leituras; do
+  for m in 20270110024000_alerta_enviado_sem_telefone_cru 20270110023000_telefones_e_visoes_de_operador 20270110021000_telefone_por_papel_demais_leituras 20270110025000_observacoes_das_visoes_mascaradas; do
     cat "$MIG/$m.sql" "$MIG/$m.sql"
   done
   cat "$HERE/telefone_e_visoes_de_operador.test.sql"

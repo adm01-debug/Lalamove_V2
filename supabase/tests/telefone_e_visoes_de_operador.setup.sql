@@ -3,6 +3,38 @@
 -- e o aviso que o PostgREST manda junto da conexao). Nao e o schema real: e so o minimo para as migrations
 -- rodarem e para a conferencia delas poder medir.
 ALTER TABLE public.lalamove_stops ADD COLUMN IF NOT EXISTS remarks text, ADD COLUMN IF NOT EXISTS completed_at timestamptz;
+-- A 20270110025000 recria `drivers_safe_view` e `orders_operator_view` com todas as colunas reais (o
+-- stub de `drivers` so tem `id`). Aqui entra o minimo da base de stubs para a visao compilar; o resto
+-- das colunas do stub e mantido e so o que falta e adicionado.
+ALTER TABLE public.drivers
+  ADD COLUMN IF NOT EXISTS lalamove_id text, ADD COLUMN IF NOT EXISTS name text,
+  ADD COLUMN IF NOT EXISTS phone text, ADD COLUMN IF NOT EXISTS photo_url text,
+  ADD COLUMN IF NOT EXISTS vehicle_type text, ADD COLUMN IF NOT EXISTS vehicle_plate text,
+  ADD COLUMN IF NOT EXISTS risk_score numeric, ADD COLUMN IF NOT EXISTS status text,
+  ADD COLUMN IF NOT EXISTS total_deliveries integer, ADD COLUMN IF NOT EXISTS completed_deliveries integer,
+  ADD COLUMN IF NOT EXISTS failed_deliveries integer, ADD COLUMN IF NOT EXISTS cancelled_deliveries integer,
+  ADD COLUMN IF NOT EXISTS success_rate numeric, ADD COLUMN IF NOT EXISTS failure_rate numeric,
+  ADD COLUMN IF NOT EXISTS avg_delay_minutes numeric, ADD COLUMN IF NOT EXISTS rating numeric,
+  ADD COLUMN IF NOT EXISTS last_active_at timestamptz, ADD COLUMN IF NOT EXISTS last_delivery_at timestamptz,
+  ADD COLUMN IF NOT EXISTS last_evaluated_at timestamptz, ADD COLUMN IF NOT EXISTS first_seen_at timestamptz,
+  ADD COLUMN IF NOT EXISTS external_rating numeric, ADD COLUMN IF NOT EXISTS external_success_rate numeric,
+  ADD COLUMN IF NOT EXISTS external_total_deliveries integer, ADD COLUMN IF NOT EXISTS risk_reasons jsonb,
+  ADD COLUMN IF NOT EXISTS risk_level text, ADD COLUMN IF NOT EXISTS whitelisted boolean,
+  ADD COLUMN IF NOT EXISTS blacklisted boolean, ADD COLUMN IF NOT EXISTS blacklist_reason text,
+  ADD COLUMN IF NOT EXISTS notes text, ADD COLUMN IF NOT EXISTS created_at timestamptz, ADD COLUMN IF NOT EXISTS updated_at timestamptz;
+ALTER TABLE public.lalamove_orders
+  ADD COLUMN IF NOT EXISTS is_urgent boolean, ADD COLUMN IF NOT EXISTS outcome text,
+  ADD COLUMN IF NOT EXISTS delay_minutes integer, ADD COLUMN IF NOT EXISTS duration_minutes integer,
+  ADD COLUMN IF NOT EXISTS distance_meters integer, ADD COLUMN IF NOT EXISTS tags text[],
+  ADD COLUMN IF NOT EXISTS department text, ADD COLUMN IF NOT EXISTS cost_center text,
+  ADD COLUMN IF NOT EXISTS internal_status text, ADD COLUMN IF NOT EXISTS internal_order_id text,
+  ADD COLUMN IF NOT EXISTS internal_notes text, ADD COLUMN IF NOT EXISTS custom_rating numeric,
+  ADD COLUMN IF NOT EXISTS quotation_id text, ADD COLUMN IF NOT EXISTS currency text,
+  ADD COLUMN IF NOT EXISTS vehicle_type text, ADD COLUMN IF NOT EXISTS customer_name text,
+  ADD COLUMN IF NOT EXISTS customer_phone text, ADD COLUMN IF NOT EXISTS total_cost numeric,
+  ADD COLUMN IF NOT EXISTS estimated_delivery timestamptz, ADD COLUMN IF NOT EXISTS actual_delivery timestamptz,
+  ADD COLUMN IF NOT EXISTS driver_id uuid, ADD COLUMN IF NOT EXISTS metadata jsonb,
+  ADD COLUMN IF NOT EXISTS created_at timestamptz, ADD COLUMN IF NOT EXISTS updated_at timestamptz;
 -- Copia de supabase/tests/05_policies_rls.sql (o run.sh regenera aquele arquivo das migrations; este setup
 -- roda sozinho, antes dele): SECURITY DEFINER, `auth.uid() = _user_id` e vigencia. Sem isso a policy nao
 -- avalia como na producao — nem `permission denied for user_roles`, nem update do operador passando.
@@ -62,7 +94,19 @@ CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $f$
 -- Como na producao (o schema auth la e legivel por authenticated): sem isso a policy que chama
 -- auth.uid() estoura `permission denied for schema auth` e a escrita inteira falha.
 GRANT USAGE ON SCHEMA auth TO authenticated, anon;
-CREATE OR REPLACE VIEW public.drivers_safe_view AS SELECT * FROM public.drivers;
+-- Visao provisoria, so para as migrations do pacote rodarem neste banco: a 025000 faz CREATE OR REPLACE e
+-- nao aceita nome nem ordem de coluna diferente da visao real, que aqui e a da producao (20260315204037).
+CREATE VIEW public.drivers_safe_view AS
+ SELECT d.id, d.name, d.vehicle_type, d.status, d.rating, d.risk_score, d.risk_level,
+        d.total_deliveries, d.completed_deliveries, d.failed_deliveries, d.cancelled_deliveries,
+        d.success_rate, d.failure_rate, d.avg_delay_minutes, d.lalamove_id, d.vehicle_plate, d.photo_url,
+        d.blacklisted, d.blacklist_reason, d.whitelisted, d.notes, d.last_active_at, d.last_delivery_at,
+        d.last_evaluated_at, d.first_seen_at, d.external_rating, d.external_success_rate,
+        d.external_total_deliveries, d.risk_reasons, d.created_at, d.updated_at,
+        '***RESTRITO***'::text AS phone
+   FROM public.drivers d
+  WHERE public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')
+     OR public.has_role(auth.uid(), 'operator') OR public.has_role(auth.uid(), 'viewer');
 CREATE OR REPLACE VIEW public.lalamove_stops_operator_view AS
  SELECT s.id, s.order_id, s.stop_index, CASE
           WHEN public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') THEN s.contact_phone
@@ -72,10 +116,20 @@ CREATE OR REPLACE VIEW public.orders_safe_view AS
  SELECT o.* FROM public.lalamove_orders o
   WHERE public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')
      OR public.has_role(auth.uid(), 'operator') OR public.has_role(auth.uid(), 'viewer');
-CREATE OR REPLACE VIEW public.orders_operator_view AS
- SELECT o.id, o.lalamove_id, o.status, o.pickup_contact_phone FROM public.lalamove_orders o
+-- Visao provisoria na ordem da real (20261221150000): a 025000 faz CREATE OR REPLACE e exige os mesmos
+-- nomes, na mesma ordem. As colunas de coordenada do stub entram como NULL para manter a ordem.
+CREATE VIEW public.orders_operator_view AS
+ SELECT o.id, o.lalamove_id, o.status, o.pickup_address, o.delivery_address, o.customer_phone, o.customer_name,
+        o.vehicle_type, o.total_cost, o.currency, o.scheduled_at, o.estimated_delivery, o.actual_delivery,
+        o.driver_id, o.is_urgent, o.outcome, o.delay_minutes, o.duration_minutes, o.distance_meters, o.tags,
+        o.department, o.cost_center, o.internal_status, o.internal_order_id,
+        NULL::text AS share_link, o.internal_notes, o.custom_rating, o.quotation_id,
+        NULL::numeric(10,8) AS pickup_latitude, NULL::numeric(11,8) AS pickup_longitude,
+        NULL::numeric(10,8) AS delivery_latitude, NULL::numeric(11,8) AS delivery_longitude,
+        o.metadata, o.created_at, o.updated_at
+   FROM public.lalamove_orders o
   WHERE public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')
-     OR public.has_role(auth.uid(), 'operator');
+     OR public.has_role(auth.uid(), 'operator') OR public.has_role(auth.uid(), 'viewer');
 -- A conferencia das migrations exige que `drivers`, `lalamove_orders` e `lalamove_stops` nao estejam legiveis
 -- inteiras por quem consulta, e o anon nao le nenhuma delas (20260902000000 revogou tudo de anon em public).
 REVOKE SELECT ON public.drivers, public.lalamove_orders, public.lalamove_stops FROM anon;
