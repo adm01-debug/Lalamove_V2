@@ -57,17 +57,40 @@ DROP POLICY IF EXISTS "gerencia le snapshot uapi" ON public.lalamove_uapi_snapsh
 CREATE POLICY "gerencia le snapshot uapi" ON public.lalamove_uapi_snapshot FOR SELECT TO authenticated
   USING (public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role));
 
--- Administrador e gerente continuam pela regra que ja existe.
-DROP POLICY IF EXISTS "Viewers can view alert configs" ON public.alert_configurations;
+-- A tabela `alert_configurations` fica com esta migration: a 023000 a inclui na conferencia que exige papel
+-- (admin, manager, operator, viewer). Aqui so sai a regra que deixava o visitante ler.
 
-DROP POLICY IF EXISTS "Authorized roles can view webhook events" ON public.webhook_events;
-CREATE POLICY "Authorized roles can view webhook events" ON public.webhook_events FOR SELECT TO authenticated
-  USING (public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role));
+-- Aviso de webhook e evento de localizacao: a policy ja existe na main (nomes iguais aos de producao). Ela so
+-- decide quando a linha aparece; a coluna de conteudo bruto sai no bloco 3.
+DO $$
+BEGIN
+  IF to_regclass('public.webhook_events') IS NOT NULL THEN
+    DROP POLICY IF EXISTS "Authorized roles can view webhook events" ON public.webhook_events;
+    CREATE POLICY "Authorized roles can view webhook events" ON public.webhook_events FOR SELECT TO authenticated
+      USING (public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role));
+  END IF;
 
-DROP POLICY IF EXISTS order_geo_events_read ON public.order_geo_events;
-CREATE POLICY order_geo_events_read ON public.order_geo_events FOR SELECT TO authenticated
-  USING (public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role)
-      OR public.has_role((SELECT auth.uid()), 'operator'::public.app_role) OR public.has_role((SELECT auth.uid()), 'viewer'::public.app_role));
+  IF to_regclass('public.order_geo_events') IS NOT NULL THEN
+    DROP POLICY IF EXISTS order_geo_events_read ON public.order_geo_events;
+    CREATE POLICY order_geo_events_read ON public.order_geo_events FOR SELECT TO authenticated
+      USING (public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role)
+          OR public.has_role((SELECT auth.uid()), 'operator'::public.app_role) OR public.has_role((SELECT auth.uid()), 'viewer'::public.app_role));
+  END IF;
+END
+$$;
+
+-- ---------------------------------------------------------------------------
+-- 2b. Configuracao de alerta: a leitura passa pela visao da 023000, com papel
+-- ---------------------------------------------------------------------------
+DO $$
+BEGIN
+  IF to_regclass('public.alert_configurations') IS NOT NULL
+     AND to_regclass('public.alert_configurations_operator_view') IS NOT NULL THEN
+    EXECUTE 'COMMENT ON VIEW public.alert_configurations_operator_view IS '
+         || quote_literal('Configuracao de alerta para as telas; so admin, manager, operator e viewer. Manter security_invoker = false.');
+  END IF;
+END
+$$;
 
 -- ---------------------------------------------------------------------------
 -- 3. Conteudo bruto: so o servidor

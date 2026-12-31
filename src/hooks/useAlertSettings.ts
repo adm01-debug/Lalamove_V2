@@ -58,7 +58,7 @@ export function useAlertSettings() {
       // (in_app, a que este hook grava). Sem o filtro, um alerta com mais de
       // uma linha por canal exibia o toggle da linha errada.
       const { data, error } = await supabase
-        .from('alert_configurations')
+        .from('alert_configurations_operator_view')
         .select(`alert_type,channel,conditions,config,created_at,created_by,\
 dedup_window_seconds,email_addresses,escalation_after_seconds,escalation_email_addresses,\
 escalation_enabled,escalation_slack_channels,escalation_whatsapp_numbers,fallback_channel,\
@@ -132,7 +132,7 @@ recipients,slack_channels,sms_numbers,updated_at,whatsapp_numbers`)
 
       for (const config of configs) {
         const { data: existing, error: lookupError } = await supabase
-          .from('alert_configurations')
+          .from('alert_configurations_operator_view')
           .select('id')
           .eq('alert_type', config.alert_type)
           .eq('channel', config.channel)

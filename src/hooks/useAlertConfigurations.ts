@@ -59,7 +59,7 @@ export interface AlertConfiguration {
 
 async function fetchAlertConfigurations(): Promise<AlertConfiguration[]> {
   const { data, error } = await supabase
-    .from('alert_configurations')
+    .from('alert_configurations_operator_view')
     .select(`alert_type,channel,conditions,config,created_at,created_by,\
 dedup_window_seconds,email_addresses,escalation_after_seconds,escalation_email_addresses,\
 escalation_enabled,escalation_slack_channels,escalation_whatsapp_numbers,fallback_channel,\
