@@ -1,9 +1,13 @@
 /**
  * Telefone de cliente e de motorista vem das visoes `drivers_safe_view` e
- * `orders_operator_view`: inteiro para quem pode ver e com este texto no lugar para
+ * `*_operator_view`: inteiro para quem pode ver e com este texto no lugar para
  * os demais papeis.
  */
 export const TELEFONE_RESTRITO = '***RESTRITO***';
+
+export function ehTelefoneRestrito(telefone: string | null | undefined): boolean {
+  return telefone === TELEFONE_RESTRITO;
+}
 
 /** O que a tela mostra quando a consulta do telefone falha. */
 export const TELEFONE_INDISPONIVEL = 'indisponível';
