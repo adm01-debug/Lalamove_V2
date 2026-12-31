@@ -53,9 +53,9 @@ BEGIN
 END
 $$;
 
--- A volta, e a subida de novo depois da volta (o run.sh ja tocou cada migration duas vezes antes daqui).
-\ir supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql
-\i supabase/migrations/20270110023000_telefones_e_visoes_de_operador.sql
+-- A volta devolve o que a subida tirou; o `\ir` e o caminho real de supabase/rollbacks.
+\ir rollback_20270110023000.sql
+
 DO $$
 BEGIN
   IF NOT has_table_privilege('authenticated', 'public.lalamove_stops', 'SELECT') THEN

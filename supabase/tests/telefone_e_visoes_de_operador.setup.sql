@@ -43,6 +43,9 @@ CREATE OR REPLACE VIEW public.orders_operator_view AS
  SELECT o.id, o.lalamove_id, o.status, o.pickup_contact_phone FROM public.lalamove_orders o
   WHERE public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')
      OR public.has_role(auth.uid(), 'operator');
+-- A conferencia das migrations exige que `drivers`, `lalamove_orders` e `lalamove_stops` nao estejam legiveis
+-- inteiras por quem consulta, e o anon nao le nenhuma delas (20260902000000 revogou tudo de anon em public).
+REVOKE SELECT ON public.drivers, public.lalamove_orders, public.lalamove_stops FROM anon;
 GRANT SELECT ON public.drivers_safe_view, public.lalamove_stops_operator_view, public.orders_safe_view,
   public.orders_operator_view TO authenticated;
 GRANT SELECT ON public.lalamove_uapi_snapshot, public.order_geo_events, public.webhook_events,
