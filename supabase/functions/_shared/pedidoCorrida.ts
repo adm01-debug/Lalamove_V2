@@ -19,6 +19,7 @@ export interface PedidoCorrida {
 }
 
 // Formato, nao classe: as duas edges carregam versoes diferentes do client.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- formato externo das duas edges
 type Cliente = { from: (tabela: string) => any; rpc: (nome: string, args: Record<string, unknown>) => PromiseLike<{ data: unknown; error: { code?: string; message: string } | null }> };
 
 /**

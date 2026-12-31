@@ -16,7 +16,7 @@ function fakeSupabase(opts: {
       const q = { select: () => q, eq: () => q, maybeSingle: () => Promise.resolve({ data: pedido, error: null }) };
       return q;
     },
-    rpc: (_nome: string, _args: Record<string, unknown>) =>
+    rpc: (nome: string, args: Record<string, unknown>) =>
       Promise.resolve({ data: opts.rpcData ?? null, error: opts.rpcErro ? { message: "nao instalada" } : null }),
   } as never;
 }
