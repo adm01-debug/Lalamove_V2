@@ -3,8 +3,12 @@
 -- e o aviso que o PostgREST manda junto da conexao). Nao e o schema real: e so o minimo para as migrations
 -- rodarem e para a conferencia delas poder medir.
 ALTER TABLE public.lalamove_stops ADD COLUMN IF NOT EXISTS remarks text, ADD COLUMN IF NOT EXISTS completed_at timestamptz;
+-- SECURITY DEFINER como na producao: sem isso a policy que chama has_role estoura `permission denied
+-- for table user_roles` dentro do avaliador de RLS e a escrita inteira falha (o erro sai como
+-- permission denied da tabela alvo).
 CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role public.app_role)
-RETURNS boolean LANGUAGE sql STABLE AS $f$ SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role) $f$;
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $f$
+  SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role AND is_active) $f$;
 CREATE TABLE IF NOT EXISTS public.lalamove_uapi_snapshot(id uuid primary key default gen_random_uuid(), payload jsonb, expires_at timestamptz);
 CREATE POLICY "equipe le snapshot uapi" ON public.lalamove_uapi_snapshot FOR SELECT TO authenticated USING (true);
 CREATE TABLE IF NOT EXISTS public.alert_configurations(id uuid primary key default gen_random_uuid());
@@ -52,6 +56,9 @@ CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $f$
   SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), 'authenticated') $f$;
 CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $f$
   SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $f$;
+-- Como na producao (o schema auth la e legivel por authenticated): sem isso a policy que chama
+-- auth.uid() estoura `permission denied for schema auth` e a escrita inteira falha.
+GRANT USAGE ON SCHEMA auth TO authenticated, anon;
 CREATE OR REPLACE VIEW public.drivers_safe_view AS SELECT * FROM public.drivers;
 CREATE OR REPLACE VIEW public.lalamove_stops_operator_view AS
  SELECT s.id, s.order_id, s.stop_index, CASE
