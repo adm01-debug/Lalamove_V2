@@ -13,4 +13,8 @@ describe('mascararTelefone', () => {
   it('devolve travessão quando não há telefone', () => {
     expect(mascararTelefone(null)).toBe('—');
   });
+
+  it('avisa que o papel nao pode ver, em vez de parecer que nao ha telefone', () => {
+    expect(mascararTelefone('***RESTRITO***')).toBe('telefone restrito');
+  });
 });

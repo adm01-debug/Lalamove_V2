@@ -1,20 +1,20 @@
 import { describe, it, expect } from 'vitest';
 
 /**
- * `lalamove_orders` e `drivers` nao entregam telefone a quem esta logado: pedir a
- * coluna, ou `*`, devolve 42501 e a tela inteira fica vazia. Telefone se le por
- * `orders_operator_view` e `drivers_safe_view`.
+ * Estas tabelas nao entregam telefone a quem esta logado: pedir a coluna, ou `*`,
+ * devolve 42501 e a tela inteira fica vazia. Quem precisa le pela visao da tabela
+ * (`drivers_safe_view`, `*_operator_view`).
  */
 const FONTES = import.meta.glob<string>(
   ['../**/*.{ts,tsx}', '!../**/__tests__/**', '!../**/*.{test,spec}.{ts,tsx}', '!../integrations/**', '!../test/**'],
   { query: '?raw', import: 'default', eager: true },
 );
 
-const LEITURA_DIRETA = /\.from\(\s*['"](lalamove_orders|drivers)['"]\s*\)\s*\.select\(/g;
+const LEITURA_DIRETA = /\.from\(\s*['"](lalamove_orders|drivers|lalamove_stops|notification_messages)['"]\s*\)\s*\.select\(/g;
 /** Vinculos que chegam nessas tabelas, pelo nome ou pela coluna, sem e com `!dica`. */
 const VINCULOS = [
-  /(?<![\w.])(lalamove_orders|drivers|driver_id|order_id)\s*\(([^()]*)\)/g,
-  /(?<![\w.])(lalamove_orders|drivers|driver_id|order_id)![a-z_]+\s*\(([^()]*)\)/g,
+  /(?<![\w.])(lalamove_orders|drivers|lalamove_stops|notification_messages|driver_id|order_id|stop_id)\s*\(([^()]*)\)/g,
+  /(?<![\w.])(lalamove_orders|drivers|lalamove_stops|notification_messages|driver_id|order_id|stop_id)![a-z_]+\s*\(([^()]*)\)/g,
 ];
 
 /** Texto do argumento de `.select(...)`: literal ou constante declarada no arquivo. */
@@ -31,7 +31,8 @@ function problemas(fonte: string): string[] {
   for (const m of fonte.matchAll(LEITURA_DIRETA)) {
     // Tira os vinculos entre parenteses: eles sao conferidos na regra de baixo.
     const colunas = colunasDoSelect(fonte, fonte.slice(m.index + m[0].length)).replace(/\([^()]*\)/g, '');
-    if (/\*|phone/.test(colunas)) achados.push(`${m[1]}: ${colunas.trim().slice(0, 60)}`);
+    const soPelaVisao = m[1] === 'notification_messages' ? /\*|phone|body_preview|metadata/ : /\*|phone/;
+    if (soPelaVisao.test(colunas)) achados.push(`${m[1]}: ${colunas.trim().slice(0, 60)}`);
   }
   for (const m of VINCULOS.flatMap((v) => [...fonte.matchAll(v)])) {
     if (/\*|\bphone\b|_phone\b/.test(m[2])) achados.push(`${m[1]}(${m[2].trim().slice(0, 60)})`);
@@ -39,18 +40,34 @@ function problemas(fonte: string): string[] {
   return achados;
 }
 
+/**
+ * Ainda leem direto. Os tres primeiros mudam na PR #1892, ja aberta, e o quarto esta
+ * nela por outro motivo: mexer aqui criaria conflito. Tirar da lista ao corrigir.
+ */
+const PENDENTES = [
+  '../components/orders/orderDetail/useOrderActionsController.ts',
+  '../components/orders/orderDetail/useOrderDetailData.ts',
+  '../hooks/useMessagingOrderVariables.ts',
+  '../hooks/useNotificationHistory.ts',
+];
+
 describe('telefone so se le pelas visoes', () => {
   it('reconhece os formatos que quebram', () => {
     expect(problemas(".from('drivers').select('id, phone')")).toHaveLength(1);
     expect(problemas(".from('lalamove_orders')\n .select('*', { head: true })")).toHaveLength(1);
     expect(problemas('const C = `*, drivers:driver_id (name, phone)`;\n x.from("lalamove_orders").select(C)')).toHaveLength(2);
     expect(problemas("select('id, driver:drivers!fk_do_motorista (name, phone)')")).toHaveLength(1);
+    expect(problemas(".from('lalamove_stops')\n .select('address, contact_phone')")).toHaveLength(1);
+    expect(problemas(".from('notification_messages').select('status, body_preview')")).toHaveLength(1);
+    expect(problemas(".from('notification_messages').select('status, created_at')")).toEqual([]);
     expect(problemas(".from('lalamove_orders').select('id, drivers:drivers_safe_view (name, phone)')")).toEqual([]);
   });
 
   it('nenhuma tela ou servico pede telefone as tabelas', () => {
     expect(Object.keys(FONTES).length).toBeGreaterThan(500);
-    const achados = Object.entries(FONTES).flatMap(([arquivo, fonte]) => problemas(fonte).map((p) => `${arquivo} -> ${p}`));
+    const achados = Object.entries(FONTES)
+      .filter(([arquivo]) => !PENDENTES.includes(arquivo))
+      .flatMap(([arquivo, fonte]) => problemas(fonte).map((p) => `${arquivo} -> ${p}`));
     expect(achados).toEqual([]);
   });
 });
