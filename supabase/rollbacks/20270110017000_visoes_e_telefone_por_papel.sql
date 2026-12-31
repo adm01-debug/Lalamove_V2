@@ -58,8 +58,3 @@ END
 $$;
 
 COMMIT;
--- ---------------------------------------------------------------------------
--- Desfazer solto (mural 9225): `RAISE EXCEPTION` num `DO` aborta so o bloco; com `ON_ERROR_STOP=1`
--- o psql para, sem ele segue e executa o que vem depois. Rode sempre com
--- `psql -v ON_ERROR_STOP=1 --single-transaction -f <este arquivo>`; o BEGIN/COMMIT acima fecha a volta
--- inteira (este arquivo comeca em transacao), e um erro no meio nao deixa metade desfeita.
