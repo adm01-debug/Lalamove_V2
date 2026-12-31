@@ -18,7 +18,7 @@ const TITULO = 'Workflow falhando na main: CI/CD';
 // `require` estoura ('require is not defined in ES module scope'). O .cjs
 // fixa CommonJS nos dois lados, sem depender da versao do Node.
 const GH = `#!/usr/bin/env node
-const fs = require('node:fs');
+import fs from 'node:fs';
 const args = process.argv.slice(2);
 const fx = JSON.parse(process.env.GH_FIXTURE);
 const rota = args.find((a) => a.startsWith('repos/'));
@@ -57,9 +57,17 @@ const CONCORRENCIA = ['Canceling since a higher priority waiting request for eNe
 // Sem `jobs`, cada run tem um unico job `build` com a conclusao do run.
 function rodar({ runs, evento = runs[0], aberta = false, pendentes = [], jobs = {}, notas = {}, nome = 'CI/CD' }) {
   const tmp = mkdtempSync(join(tmpdir(), 'avisa-'));
+  const dirDoGh = mkdtempSync(join(tmpdir(), 'avisa-bin-'));
   try {
-    writeFileSync(join(tmp, 'gh.cjs'), GH);
-    chmodSync(join(tmp, 'gh.cjs'), 0o755);
+    // O `gh` de mentira e um `.mjs` com sufixo: sem ele, o node le o arquivo sem
+    // extensao como ESM quando ha um `package.json` `"type": "module"` num
+    // diretorio anterior (o `/tmp` deste ambiente tem um, de outro projeto) e o
+    // shebang quebra — era o que reprovava o job "test" dos PRs. O PATH so acha
+    // o nome exato `gh`, entao um `sh` de uma linha repassa os argumentos.
+    writeFileSync(join(dirDoGh, 'gh.mjs'), GH);
+    writeFileSync(join(dirDoGh, 'gh'), '#!/bin/sh\nexec node "$(dirname "$0")/gh.mjs" "$@"\n');
+    chmodSync(join(dirDoGh, 'gh.mjs'), 0o755);
+    chmodSync(join(dirDoGh, 'gh'), 0o755);
     const log = join(tmp, 'log');
     writeFileSync(log, '');
     const corpo = `Último run com falha: antigo\n<!-- pendentes:${JSON.stringify(pendentes)} -->`;
@@ -67,7 +75,7 @@ function rodar({ runs, evento = runs[0], aberta = false, pendentes = [], jobs = 
     const r = spawnSync('bash', ['-c', SCRIPT.replace(/\bgh /g, 'gh.cjs ')], {
       encoding: 'utf8',
       env: {
-        PATH: `${tmp}${delimiter}${process.env.PATH}`,
+        PATH: `${dirDoGh}${delimiter}${process.env.PATH}`,
         GH_LOG: log,
         GH_FIXTURE: JSON.stringify({
           runs,
@@ -86,6 +94,7 @@ function rodar({ runs, evento = runs[0], aberta = false, pendentes = [], jobs = 
     return readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
   } finally {
     rmSync(tmp, { recursive: true, force: true });
+    rmSync(dirDoGh, { recursive: true, force: true });
   }
 }
 
