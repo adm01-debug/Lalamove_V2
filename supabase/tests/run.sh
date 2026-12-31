@@ -371,4 +371,17 @@ echo "--- agregados_de_entrega.test.sql"
 echo "--- 04_rls_negativa.sql"
 run_sql < "$HERE/04_rls_negativa.sql"
 
+# Telefone e visoes de operador: a base do 00_stubs.sql nao tem visao nem papel, entao o setup monta o
+# minimo, as duas migrations entram (cada uma duas vezes) e a conferencia falha se o telefone, o payload
+# bruto ou a tabela inteira voltarem a ser legiveis para quem consulta. Banco proprio. O `\ir` do teste
+# devolve a volta pelo caminho real de supabase/rollbacks.
+echo "--- telefone_e_visoes_de_operador.test.sql"
+{
+  cat "$HERE/telefone_e_visoes_de_operador.setup.sql"
+  for m in 20270110023000_telefones_e_visoes_de_operador 20270110021000_telefone_por_papel_demais_leituras; do
+    cat "$MIG/$m.sql" "$MIG/$m.sql"
+  done
+  cat "$HERE/telefone_e_visoes_de_operador.test.sql"
+} | run_sql
+
 echo "OK — harness completo"
