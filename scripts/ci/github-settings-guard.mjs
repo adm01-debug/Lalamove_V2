@@ -92,7 +92,7 @@ export async function lerPerimetro({ repo = REPO_PADRAO, token, adminToken, fetc
 
   const bloco = async (chave, caminho, tok, transforma) => {
     try {
-      perimetro[chave] = transforma(await gh(caminho, { token: tok, fetchImpl }));
+      perimetro[chave] = await transforma(await gh(caminho, { token: tok, fetchImpl }));
     } catch (erro) {
       // 401 NAO e ponto cego: e token recusado. Ponto cego e "o token nao tem esse
       // escopo" (403/404 documentado no baseline); 401 significa que o token nao vale,
@@ -143,7 +143,24 @@ export async function lerPerimetro({ repo = REPO_PADRAO, token, adminToken, fetc
     allowed_actions: a.allowed_actions ?? null,
     sha_pinning_required: a.sha_pinning_required ?? null,
   }));
-  await bloco('rulesets_count', `/repos/${owner}/${nome}/rulesets`, token, (r) => (Array.isArray(r) ? r.length : null));
+  // Cada regra pelo nome, se esta ligada, em que ramo e o que exige. Contar so a quantidade
+  // nao acusaria alguem desligar a regra sem apaga-la.
+  await bloco('rulesets', `/repos/${owner}/${nome}/rulesets`, token, async (lista) => {
+    const regras = await Promise.all(
+      lista.map((r) => gh(`/repos/${owner}/${nome}/rulesets/${r.id}`, { token, fetchImpl })),
+    );
+    return regras
+      .map((r) => ({
+        nome: r.name,
+        situacao: r.enforcement,
+        ramos: r.conditions?.ref_name?.include ?? [],
+        verificacoes: (r.rules ?? [])
+          .flatMap((regra) => regra.parameters?.required_status_checks ?? [])
+          .map((v) => v.context)
+          .sort(),
+      }))
+      .sort((a, b) => (a.nome < b.nome ? -1 : 1));
+  });
   await bloco('environments', `/repos/${owner}/${nome}/environments`, token, (e) =>
     (e.environments ?? []).map((amb) => amb.name).sort(),
   );
