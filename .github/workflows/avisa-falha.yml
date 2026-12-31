@@ -38,7 +38,7 @@ jobs:
       github.event.workflow_run.head_repository.full_name == github.repository &&
       github.event.workflow_run.event != 'pull_request' &&
       contains(fromJSON('["success","failure","timed_out","startup_failure","cancelled"]'), github.event.workflow_run.conclusion)
-    runs-on: [self-hosted, Linux, X64, executor-local]
+    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && 'executor-local' || 'ubuntu-24.04' }}
     timeout-minutes: 5
     # No job, nao no workflow: run que o `if` pula nao pode derrubar um aviso na fila.
     concurrency:

@@ -328,6 +328,5 @@
   "20270110009000_visoes_de_paradas_e_mensagens.sql",
   "20270110009500_telefone_digitado_fica_no_pedido.sql",
   "20270110010000",
-  "20270110010000_visoes_respeitam_quem_consulta.sql",
-  "20270110011000_visoes_alcancam_as_tabelas_base.sql"
+  "20270110017000_visoes_e_telefone_por_papel.sql"
 ]
