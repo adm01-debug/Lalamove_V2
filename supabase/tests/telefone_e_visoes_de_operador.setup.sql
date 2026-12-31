@@ -11,6 +11,14 @@ CREATE TABLE IF NOT EXISTS public.alert_configurations(id uuid primary key defau
 CREATE TABLE IF NOT EXISTS public.webhook_events(id uuid primary key default gen_random_uuid());
 CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text) RETURNS text LANGUAGE sql IMMUTABLE AS $f$
   SELECT regexp_replace(coalesce(p_texto, ''), '(\d{2})\d{4,5}(\d{4})', '\1*****\2', 'g') $f$;
+-- `alerts_sent` real: o 00_stubs.sql cria so `id`, e a visao le as demais colunas.
+ALTER TABLE public.alerts_sent
+  ADD COLUMN IF NOT EXISTS alert_id uuid, ADD COLUMN IF NOT EXISTS channel text,
+  ADD COLUMN IF NOT EXISTS recipient text, ADD COLUMN IF NOT EXISTS status text,
+  ADD COLUMN IF NOT EXISTS sent_at timestamptz, ADD COLUMN IF NOT EXISTS error_message text,
+  ADD COLUMN IF NOT EXISTS metadata jsonb, ADD COLUMN IF NOT EXISTS created_at timestamptz default now(),
+  ADD COLUMN IF NOT EXISTS delivered_at timestamptz, ADD COLUMN IF NOT EXISTS retry_count integer default 0;
+GRANT SELECT ON public.alerts_sent TO authenticated;
 CREATE TABLE IF NOT EXISTS public.lalamove_order_replacements(id uuid primary key default gen_random_uuid(), raw_payload text);
 -- O 00_stubs.sql deixa so o superusuario lendo; aqui a base fica como a producao de antes: tabela de
 -- configuracao legivel por qualquer logado (o que as migrations vao corrigir), evento e troca de pedido
