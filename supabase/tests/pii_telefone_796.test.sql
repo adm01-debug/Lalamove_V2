@@ -15,14 +15,6 @@ INSERT INTO public.user_roles (user_id, role, is_active) VALUES
   ('00000000-0000-0000-0000-000000000094', 'viewer',   true),
   ('00000000-0000-0000-0000-000000000095', 'user',     true);
 
--- Repetivel: `\connect` no meio do arquivo deixa o estado anterior vivo; a limpeza
--- garante que a 2a rodada no mesmo Postgres nao morra na chave primaria.
-DELETE FROM public.lalamove_orders WHERE id = '00000000-0000-0000-0000-0000000000a1';
-DELETE FROM public.drivers WHERE id = '00000000-0000-0000-0000-0000000000b1';
-DELETE FROM public.user_roles WHERE user_id IN (
-  '00000000-0000-0000-0000-000000000091', '00000000-0000-0000-0000-000000000092',
-  '00000000-0000-0000-0000-000000000093', '00000000-0000-0000-0000-000000000094',
-  '00000000-0000-0000-0000-000000000095');
 INSERT INTO public.lalamove_orders (id, lalamove_id, status, customer_phone, driver_phone,
                                     pickup_contact_phone, pickup_address, delivery_address)
 VALUES ('00000000-0000-0000-0000-0000000000a1', 'LMV-796', 'PENDING',
