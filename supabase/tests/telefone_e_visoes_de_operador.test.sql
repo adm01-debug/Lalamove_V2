@@ -71,6 +71,46 @@ BEGIN
 END
 $$;
 
+-- Recado do mural 9881: tirar todo o SELECT de alert_configurations quebrava a escrita. O PostgREST
+-- traduz `.update().select('id')` / `.delete().select('id')` em RETURNING id, e RETURNING exige leitura
+-- da coluna devolvida: editar e excluir davam permission denied, ate para administrador. Aqui grava,
+-- edita e exclui de verdade, um caso por papel, com a leitura da tabela fechada.
+DO $$
+DECLARE
+  v_admin constant uuid := '00000000-0000-0000-0000-0000000000a1';
+  v_operador constant uuid := '00000000-0000-0000-0000-0000000000b1';
+  v_linhas integer;
+BEGIN
+  INSERT INTO public.user_roles (user_id, role) VALUES (v_admin, 'admin'), (v_operador, 'operator')
+  ON CONFLICT DO NOTHING;
+
+  -- Administrador: cria, edita e exclui, sempre com retorno de coluna liberada.
+  PERFORM set_config('request.jwt.claim.sub', v_admin::text, false);
+  SET LOCAL ROLE authenticated;
+  INSERT INTO public.alert_configurations (alert_type, channel, name) VALUES ('prova_9881', 'email', 'criada')
+  RETURNING id;
+  UPDATE public.alert_configurations SET name = 'editada' WHERE alert_type = 'prova_9881'
+  RETURNING id;
+  DELETE FROM public.alert_configurations WHERE alert_type = 'prova_9881'
+  RETURNING id;
+  RESET ROLE;
+
+  -- Operador: a policy de escrita continua barrando; o que muda e a coluna config, que segue fechada.
+  PERFORM set_config('request.jwt.claim.sub', v_operador::text, false);
+  SET LOCAL ROLE authenticated;
+  UPDATE public.alert_configurations SET name = 'x' WHERE alert_type <> 'prova_9881'
+  RETURNING id;
+  GET DIAGNOSTICS v_linhas = ROW_COUNT;
+  RESET ROLE;
+  IF v_linhas <> 0 THEN
+    RAISE EXCEPTION 'o operador conseguiu editar configuracao de alerta (% linhas)', v_linhas;
+  END IF;
+  PERFORM set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001', false);
+
+  RAISE NOTICE 'OK: configuracao de alerta grava, edita e exclui por papel';
+END
+$$;
+
 -- A volta devolve o que a subida tirou. O `\ir` resolve pelo CWD do psql, e o `docker exec` de dentro do
 -- run_sql nao herda o `cd`: por isso o run.sh passa o caminho absoluto do rollback em `fila_volta`.
 \ir :fila_volta
