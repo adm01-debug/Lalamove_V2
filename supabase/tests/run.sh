@@ -423,7 +423,7 @@ fi
   echo "\\set ON_ERROR_STOP on"
   # `notification_messages` e o ultimo nome da lista: a primeira visao ja foi mudada quando o erro chega.
   echo "DO \$\$ BEGIN"
-  echo "  IF NOT EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = 'public.notification_messages'::regclass) THEN"
+  echo "  IF to_regclass('public.notification_messages') IS NOT NULL THEN"
   echo "    RAISE EXCEPTION 'o desfazer nao parou no meio: o caso de prova deixou de existir';"
   echo "  END IF;"
   echo "  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = 'public.orders_operator_view'::regclass"

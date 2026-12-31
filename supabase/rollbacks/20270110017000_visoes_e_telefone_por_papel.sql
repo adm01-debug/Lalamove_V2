@@ -15,10 +15,6 @@
 -- caminho que ninguem usava.
 --
 -- A escrita que a tela usa (INSERT e UPDATE) volta coluna a coluna, com todas as colunas.
---
--- Desfazer solto (mural 9225): `RAISE EXCEPTION` num `DO` aborta so o bloco, e sem transacao o psql
--- segue executando o que vem depois. Por isso a volta inteira fica em BEGIN/COMMIT: rode com
--- `psql -v ON_ERROR_STOP=1 --single-transaction -f <este arquivo>`.
 
 BEGIN;
 

@@ -4,6 +4,9 @@ BEGIN;
 
 -- Telefone por papel, parte 3: as demais leituras e a mascara.
 --
+--   * Visoes de tela (`lalamove_stops_operator_view`, `orders_operator_view` e as demais): a
+--     20270110017000 (main, #1875) ja poe o CASE por papel; aqui so se confere que continua assim.
+--     Com essa migration na main, papel de operador e leitor recebe `***RESTRITO***` no telefone da parada.
 --   * Copia das respostas da Lalamove, configuracao de alerta e evento de webhook: administrador e gerente. As telas
 --     delas (`/settings/uapi`, `/alert-configurations`, `/settings`, `/webhooks`, `/slo`, `/system-health`) ja exigem gerente.
 --   * Evento de localizacao: quem tem papel. Hoje bastava estar logado.
