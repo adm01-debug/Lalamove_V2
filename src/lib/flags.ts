@@ -14,6 +14,13 @@ export const FLAG_NAV_V2 = 'nav-v2';
 export const FLAG_NAV_AB = 'nav-ab';
 
 /**
+ * Chave da exigencia de segundo fator (migration 20261231000600). Nasce
+ * desligada: a producao tinha 8 contas e nenhuma com fator verificado, entao
+ * ligar antes do cadastro trancaria todo mundo. Aviso: AvisoSegundoFator.
+ */
+export const FLAG_SEGUNDO_FATOR = 'segundo-fator-obrigatorio';
+
+/**
  * Resolve uma flag pelo nome usando `padrao` quando a lista ainda nao carregou
  * ou nao tem a linha — nunca inventa um terceiro estado.
  */
