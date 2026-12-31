@@ -133,6 +133,9 @@ export function SenderSection({
           customerPhone={form.senderPhone || null}
           placeholder="Endereço de coleta"
         />
+        {serverFieldError?.field === 'address' && (
+          <p className="text-xs text-destructive" role="alert">{serverFieldError.message}</p>
+        )}
         <ConfirmacaoNoMapa geo={pickupGeo} lado="coleta" />
       </div>
     </div>

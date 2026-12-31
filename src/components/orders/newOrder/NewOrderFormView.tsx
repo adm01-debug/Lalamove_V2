@@ -11,7 +11,7 @@ import { RouteVehicleSection } from './RouteVehicleSection';
 import { ScheduleSection } from './ScheduleSection';
 import { SenderSection } from './SenderSection';
 import { SpecialRequestsSection } from './SpecialRequestsSection';
-import { PASSOS_DO_PEDIDO, TOTAL_DE_PASSOS } from './passos';
+import { PASSOS_DO_PEDIDO, TOTAL_DE_PASSOS, passoDoCampo } from './passos';
 import type { NewOrderController } from './useNewOrderController';
 
 interface NewOrderFormViewProps {
@@ -25,7 +25,8 @@ interface NewOrderFormViewProps {
  */
 export function NewOrderFormView({ controller: c, onCancel }: NewOrderFormViewProps) {
   const uid = useId();
-  const [indice, setIndice] = useState(0);
+  // A cotacao desmonta esta tela; ao voltar com recusa, abre no passo do campo recusado.
+  const [indice, setIndice] = useState(() => passoDoCampo(c.serverFieldError?.field));
   const passo = PASSOS_DO_PEDIDO[indice];
   const motivo = passo.bloqueio(c);
   const ultimo = indice === TOTAL_DE_PASSOS - 1;
@@ -79,6 +80,7 @@ export function NewOrderFormView({ controller: c, onCancel }: NewOrderFormViewPr
             form={c.form}
             setField={c.updateField}
             availableVehicleTypes={c.availableVehicleTypes}
+            serverFieldError={c.serverFieldError}
           />
           {c.acceptsItem && (
             <CargoSection form={c.form} setField={c.updateField} weightOptions={c.weightOptions} />
@@ -93,6 +95,7 @@ export function NewOrderFormView({ controller: c, onCancel }: NewOrderFormViewPr
             activeService={c.activeService}
             availableSpecialRequests={c.availableSpecialRequests}
             onToggle={c.toggleSpecialRequest}
+            serverFieldError={c.serverFieldError}
           />
 
           <div className="space-y-2">
@@ -109,6 +112,7 @@ export function NewOrderFormView({ controller: c, onCancel }: NewOrderFormViewPr
             form={c.form}
             setField={c.updateField}
             scheduleValidation={c.scheduleValidation}
+            serverFieldError={c.serverFieldError}
           />
 
           <GuardianSection

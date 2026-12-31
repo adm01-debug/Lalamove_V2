@@ -60,6 +60,8 @@ export function useNewOrderForm() {
         scheduleAt: 'schedule',
         pickupAddress: 'address',
         deliveryAddress: 'address',
+        vehicleType: 'vehicle',
+        city: 'vehicle',
       };
       if (relatedByField[field] === serverFieldError.field) {
         setServerFieldError(null);
@@ -99,6 +101,7 @@ export function useNewOrderForm() {
   };
 
   const toggleSpecialRequest = (value: string) => {
+    if (serverFieldError?.field === 'specialRequests') setServerFieldError(null);
     setForm(prev => ({
       ...prev,
       specialRequests: prev.specialRequests.includes(value)

@@ -50,4 +50,10 @@ export const V3_ERROR_MAP: Readonly<Record<string, LalamoveErrorInfo>> = {
     description: 'Ainda não há motorista atribuído a este pedido.',
     retryable: false,
   },
+  ERR_OUT_OF_SERVICE_AREA: {
+    title: 'Endereço fora da área de atendimento',
+    description:
+      'A Lalamove não atende um dos endereços informados. Confira a coleta, a entrega e a cidade escolhida.',
+    retryable: false,
+  },
 };

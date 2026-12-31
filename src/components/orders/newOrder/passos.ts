@@ -1,4 +1,5 @@
 import { isValidPhoneKind } from '@/lib/masks';
+import type { OrderErrorField } from '@/lib/orderErrors';
 import type { NewOrderController } from './useNewOrderController';
 
 /**
@@ -71,3 +72,17 @@ export const PASSOS_DO_PEDIDO: PassoDoPedido[] = [
 ];
 
 export const TOTAL_DE_PASSOS = PASSOS_DO_PEDIDO.length;
+
+const PASSO_DO_CAMPO: Record<NonNullable<OrderErrorField>, PassoDoPedido['id']> = {
+  senderPhone: 'remetente',
+  address: 'remetente',
+  recipientPhone: 'destinatario',
+  vehicle: 'rota',
+  specialRequests: 'extras',
+  schedule: 'extras',
+};
+
+/** Passo em que esta o campo recusado pelo servidor; sem campo, o primeiro. */
+export function passoDoCampo(field: OrderErrorField | undefined): number {
+  return field ? PASSOS_DO_PEDIDO.findIndex((p) => p.id === PASSO_DO_CAMPO[field]) : 0;
+}

@@ -5,15 +5,21 @@ import { MapPin, Truck } from 'lucide-react';
 import { CITY_LABELS } from '@/lib/lalamoveCatalog';
 import { SERVICE_TYPES } from '@/types/lalamove';
 import { cityOptions } from './constantes';
-import type { FormFieldUpdater, NewOrderFormState } from './tipos';
+import type { FormFieldUpdater, NewOrderFormState, ServerFieldError } from './tipos';
 
 interface RouteVehicleSectionProps {
   form: NewOrderFormState;
   setField: FormFieldUpdater;
   availableVehicleTypes: { value: string; label: string; description: string }[];
+  serverFieldError?: ServerFieldError | null;
 }
 
-export function RouteVehicleSection({ form, setField, availableVehicleTypes }: RouteVehicleSectionProps) {
+export function RouteVehicleSection({
+  form,
+  setField,
+  availableVehicleTypes,
+  serverFieldError = null,
+}: RouteVehicleSectionProps) {
   const uid = useId();
   return (
     <>
@@ -46,7 +52,10 @@ export function RouteVehicleSection({ form, setField, availableVehicleTypes }: R
           Tipo de Veículo
         </Label>
         <Select value={form.vehicleType} onValueChange={v => setField('vehicleType', v)}>
-          <SelectTrigger aria-labelledby={`${uid}-vehicle`}>
+          <SelectTrigger
+            aria-labelledby={`${uid}-vehicle`}
+            aria-invalid={serverFieldError?.field === 'vehicle'}
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -60,6 +69,9 @@ export function RouteVehicleSection({ form, setField, availableVehicleTypes }: R
             ))}
           </SelectContent>
         </Select>
+        {serverFieldError?.field === 'vehicle' && (
+          <p className="text-xs text-destructive" role="alert">{serverFieldError.message}</p>
+        )}
       </div>
     </>
   );

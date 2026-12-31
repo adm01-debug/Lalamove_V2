@@ -3,13 +3,14 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { SERVICE_CATALOG } from '@/lib/lalamoveCatalog';
 import type { LalamoveServiceType } from '@/types/lalamove';
-import type { NewOrderFormState } from './tipos';
+import type { NewOrderFormState, ServerFieldError } from './tipos';
 
 interface SpecialRequestsSectionProps {
   form: NewOrderFormState;
   activeService: LalamoveServiceType;
   availableSpecialRequests: { value: string; label: string; restriction: string | null }[];
   onToggle: (value: string) => void;
+  serverFieldError?: ServerFieldError | null;
 }
 
 /** Special Requests — filtrados por tipo de veículo. */
@@ -18,6 +19,7 @@ export function SpecialRequestsSection({
   activeService,
   availableSpecialRequests,
   onToggle,
+  serverFieldError = null,
 }: SpecialRequestsSectionProps) {
   const uid = useId();
   return (
@@ -52,6 +54,9 @@ export function SpecialRequestsSection({
             </label>
           ))}
         </div>
+      )}
+      {serverFieldError?.field === 'specialRequests' && (
+        <p className="text-xs text-destructive" role="alert">{serverFieldError.message}</p>
       )}
     </div>
   );
