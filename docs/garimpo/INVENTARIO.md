@@ -14,7 +14,7 @@ Varredura só de leitura, sobre `origin/main` = `a04d331e`, e sobre os ramos rem
 | F5 Banco (produção, leitura) | projeto `iecgydonctmabiijadsf` | ver G-LAM-020 em diante |
 | F6 Planejado (`docs/`, 55 arquivos) | pendente | pendente |
 
-Números de antes (main `a04d331e`): ver `docs/NUMEROS-DE-ANTES.md` (gerado na segunda varredura).
+Números de antes (main `a04d331e`): saíram da segunda varredura e não foram versionados; os da rodada em curso estão nas linhas acima.
 
 ## Itens
 
