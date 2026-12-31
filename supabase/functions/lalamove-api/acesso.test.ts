@@ -64,7 +64,7 @@ globalThis.fetch = (async (entrada: RequestInfo | URL, init?: RequestInit) => {
 /** `serve` do std abre uma porta: aqui, uma livre qualquer. */
 let porta = 0;
 const escutar = Deno.listen;
-// deno-lint-ignore no-explicit-any
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 (Deno as any).listen = (o: any) => {
   const l = escutar({ ...o, hostname: "127.0.0.1", port: 0 });
   porta = (l.addr as Deno.NetAddr).port;
@@ -133,7 +133,7 @@ for (const [corpo, primeiro] of CASOS) {
 
 Deno.test("os casos cobrem todas as acoes do contrato e da tabela", () => {
   const testadas = CASOS.map(([c]) => String(c.action)).sort();
-  // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const doContrato = ((getSchema("lalamove-api", "v1") as any)._def.schema.options ?? []) as any[];
   const acoes = doContrato.map((o) => o.shape?.action?.value ?? o._def?.shape?.()?.action?._def?.value).filter(Boolean).sort();
   assertEquals(testadas, Object.keys(PAPEIS_POR_ACAO).sort());

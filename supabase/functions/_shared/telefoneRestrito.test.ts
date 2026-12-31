@@ -1,4 +1,4 @@
-import { assert, assertEquals, assertMatch } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { completarTelefones, mascararTelefones, ocultarTelefones, reporTelefones, TELEFONE_RESTRITO } from "./telefoneRestrito.ts";
 
 const GUARDADAS = [

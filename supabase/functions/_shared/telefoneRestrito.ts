@@ -24,6 +24,8 @@ export const ACOES_COM_TELEFONE = new Set([
  * ha repeticao sobre grupo.
  */
 const SEPARADOR = String.raw`[\s.\u00a0\u2010-\u2015-]`;
+// A expressao e montada de tres pedacos literais para caber legivel; nao ha entrada de usuario nela.
+// eslint-disable-next-line security/detect-non-literal-regexp
 const TELEFONE_NO_TEXTO = new RegExp(
   String.raw`(?<!\d)(?:(?:\+?55${SEPARADOR}{0,2})?\(?0?\d{2}\)?${SEPARADOR}{0,3}9?${SEPARADOR}?\d{4}${SEPARADOR}{0,3}\d{4}` +
     String.raw`|9${SEPARADOR}?\d{4}${SEPARADOR}{0,3}\d{4}` +
