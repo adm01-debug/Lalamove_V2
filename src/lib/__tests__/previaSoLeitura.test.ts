@@ -1,5 +1,4 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { ehPreviaVercel } from '@/lib/previaSoLeitura';
 import { isPreviewHost } from '@/lib/previewHosts';
 
 // A constante PREVIA_SO_LEITURA e decidida no import. Cada caso recarrega o modulo
@@ -27,19 +26,6 @@ afterEach(() => {
   vi.resetModules();
 });
 
-describe('ehPreviaVercel', () => {
-  it('reconhece a previa (hash e escopo no nome)', () => {
-    expect(ehPreviaVercel(HOST_PREVIA)).toBe(true);
-    expect(ehPreviaVercel('PROJETO-X1Y2Z3-TEAM.VERCEL.APP')).toBe(true);
-  });
-
-  it('nao trata o dominio de producao da Vercel nem alias proprio como previa', () => {
-    expect(ehPreviaVercel('lalamoveguardian.vercel.app')).toBe(false);
-    expect(ehPreviaVercel('app.lalamove.com')).toBe(false);
-    expect(ehPreviaVercel('localhost')).toBe(false);
-  });
-});
-
 describe('trava da previa (E212)', () => {
   it('previa + banco de producao = somente leitura', async () => {
     const m = await carregarPrevia(HOST_PREVIA, URL_PRODUCAO);
@@ -52,6 +38,20 @@ describe('trava da previa (E212)', () => {
     const m = await carregarPrevia('lalamoveguardian.vercel.app', URL_PRODUCAO);
     expect(m.PREVIA_SO_LEITURA).toBe(false);
     expect(m.avisoPreviaSoLeitura()).toBeNull();
+  });
+
+  it('host de previa com hash e de escopo (maiusculo tambem) trava', async () => {
+    const m = await carregarPrevia('PROJETO-X1Y2Z3-TEAM.VERCEL.APP', URL_PRODUCAO);
+    expect(m.PREVIA_SO_LEITURA).toBe(true);
+    expect(m.escritaBloqueada()).toBe(true);
+  });
+
+  it('dominio proprio, alias de producao da Vercel e localhost nao travam', async () => {
+    for (const host of ['lalamoveguardian.vercel.app', 'app.lalamove.com', 'localhost']) {
+      const m = await carregarPrevia(host, URL_PRODUCAO);
+      expect(m.PREVIA_SO_LEITURA).toBe(false);
+      expect(m.escritaBloqueada()).toBe(false);
+    }
   });
 
   it('previa apontando para OUTRO banco nao e bloqueada', async () => {

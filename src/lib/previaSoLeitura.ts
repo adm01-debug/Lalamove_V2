@@ -26,7 +26,7 @@ function refDeUrl(url: string | undefined): string {
  * `localhost` fica de fora de proposito: em casa o banco pode ser outro, e o caso
  * que importa e a previa publicada.
  */
-export function ehPreviaVercel(hostname: string): boolean {
+function ehPreviaVercel(hostname: string): boolean {
   const host = hostname.toLowerCase();
   if (!host.endsWith('.vercel.app')) return false;
   const antes = host.slice(0, host.length - '.vercel.app'.length);
