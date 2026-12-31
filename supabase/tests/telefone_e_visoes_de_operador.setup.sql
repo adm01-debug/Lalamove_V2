@@ -60,6 +60,10 @@ CREATE OR REPLACE FUNCTION public.current_aal2() RETURNS boolean LANGUAGE sql ST
   SELECT coalesce((auth.jwt() ->> 'aal') = 'aal2', false) $f$;
 CREATE POLICY "Managers can insert alert configs" ON public.alert_configurations FOR INSERT TO authenticated
   WITH CHECK ((public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2());
+-- `INSERT ... RETURNING id` / `DELETE ... RETURNING id` (o `.select('id')` do PostgREST) exigem SELECT da
+-- coluna devolvida, e a policy de leitura e por papel (20260306010037) — sem ela a escrita da tela falha.
+CREATE POLICY "Admins managers can view alert configs" ON public.alert_configurations FOR SELECT TO authenticated
+  USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
 CREATE POLICY "Managers can update alert configs" ON public.alert_configurations FOR UPDATE TO authenticated
   USING ((public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2());
 CREATE POLICY "Admins can delete alert configs" ON public.alert_configurations FOR DELETE TO authenticated
