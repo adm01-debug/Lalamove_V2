@@ -8,7 +8,8 @@ BEGIN;
 --     delas (`/settings/uapi`, `/alert-configurations`, `/settings`, `/webhooks`, `/slo`, `/system-health`) ja exigem gerente.
 --   * Evento de localizacao: quem tem papel. Hoje bastava estar logado.
 --   * Conteudo bruto do evento de localizacao e da troca de pedido: so o servidor. Nenhuma tela usa.
---   * Aviso enviado: visao com o destinatario mascarado abaixo de gerente, para a tela do historico.
+--   * Aviso enviado (`alerts_sent`) nao entra aqui: a visao com o destinatario mascarado fica na parte 3
+--     (20270110020000), que e a escolha do dono para a mascara.
 --   * A mascara reconhece mais formas de escrever o numero, e numero guardado como numero dentro de um json.
 --
 -- Nenhum registro muda nem e apagado. Rodar de novo da o mesmo resultado. Depende da 20270110020000.
